@@ -29,17 +29,18 @@ function candidates(): { label: string; t: ModeTuning }[] {
   const base = DEFAULT_TUNING[mode];
   const out: { label: string; t: ModeTuning }[] = [];
   if (mode === "drive") {
-    for (const f of [1.3, 1.5, 1.7, 1.9])
-      for (const urban of [1.0, 1.3])
-        for (const close of [400, 700])
-          out.push({
-            label: `factor ${f} urban ${urban} close ${close}`,
-            t: { ...base, closeRadiusM: close, fillHolesM2: 3_000_000, costs: { classFactor: new Array(16).fill(f), urbanFactor: urban } },
-          });
+    for (const f of (get("factors", "1.2,1.5,1.8") as string).split(",").map(Number))
+      for (const urban of (get("urban", "1.5,2.5,3.5") as string).split(",").map(Number))
+        for (const over of (get("overhead", "180,360") as string).split(",").map(Number))
+          for (const close of [400])
+            out.push({
+              label: `factor ${f} urban ${urban} overhead ${over} close ${close}`,
+              t: { ...base, closeRadiusM: close, fillHolesM2: 3_000_000, overheadS: over, costs: { classFactor: new Array(16).fill(f), urbanFactor: urban } },
+            });
   } else {
     for (const cap of [60, 120, 240])
       for (const close of [30, 60, 120])
-        for (const f of mode === "cycle" ? [1.0, 1.2] : [1.0])
+        for (const f of mode === "cycle" ? [0.75, 0.85, 1.0] : [1.0])
           out.push({
             label: `cap ${cap} close ${close} factor ${f}`,
             t: { ...base, offNetworkCapS: cap, closeRadiusM: close, costs: { classFactor: new Array(16).fill(f), urbanFactor: 1 } },

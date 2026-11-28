@@ -141,6 +141,7 @@ async function main() {
     if (o.offNetworkCapS !== undefined) t.offNetworkCapS = o.offNetworkCapS as number;
     if (o.closeRadiusM !== undefined) t.closeRadiusM = o.closeRadiusM as number;
     if (o.fillHolesM2 !== undefined) t.fillHolesM2 = o.fillHolesM2 as number;
+    if (o.overheadS !== undefined) t.overheadS = o.overheadS as number;
     if (o.classFactor) t.costs.classFactor = o.classFactor as number[];
     if (o.urbanFactor !== undefined) t.costs.urbanFactor = o.urbanFactor as number;
   }

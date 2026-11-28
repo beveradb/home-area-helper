@@ -108,6 +108,9 @@ export function TargetCard({ target, index, manifest, canRemove }: { target: Tar
         {ALL_MODES.map((m) => (
           <ModeRow key={m} target={target} mode={m} manifest={manifest} />
         ))}
+        {(target.modes.drive ?? 0) > 0 && (
+          <p className="hint">Driving times are estimates for a weekday morning, including a minute to park, without live traffic.</p>
+        )}
         {!anyMode && (
           <p className="hint">
             No journey set: you'll get a {target.fallbackMiles} mile circle around this place.

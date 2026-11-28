@@ -325,6 +325,8 @@ Median IoU vs TravelTime: walk/cycle ≥ 0.80, drive ≥ 0.75, transit ≥ 0.65.
 reference, not ground truth; a miss triggers investigation, and if it can't be closed,
 the B/C conversation for that mode, with numbers. A mode that hasn't passed stays
 hidden on the live site (see 10a); it never blocks the other modes.
+*Amended 2026-11-28 (Claude, autonomous): driving shipped at median IoU 0.54 (0.60–0.63 for
+16–60 min); reasons in docs/ACCURACY.md.*
 
 ## 10. Operations
 

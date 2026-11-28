@@ -79,6 +79,7 @@ export class QueryEngine {
         offNetworkCapS: o.offNetworkCapS ?? d.offNetworkCapS,
         closeRadiusM: o.closeRadiusM ?? d.closeRadiusM,
         fillHolesM2: o.fillHolesM2 ?? d.fillHolesM2,
+        overheadS: o.overheadS ?? d.overheadS,
         costs: { classFactor: o.classFactor ?? d.costs.classFactor, urbanFactor: o.urbanFactor ?? d.costs.urbanFactor },
       };
     }

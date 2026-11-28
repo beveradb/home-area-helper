@@ -17,7 +17,7 @@ log = logging.getLogger(__name__)
 MODE_CONFIG = {
     "walk": {"z": 12, "split_m": 250.0, "maxSpeedMs": WALK_MS},
     "cycle": {"z": 11, "split_m": 250.0, "maxSpeedMs": CYCLE_MS},
-    "drive": {"z": 9, "split_m": None, "maxSpeedMs": 112 / 3.6},
+    "drive": {"z": 10, "split_m": None, "maxSpeedMs": 112 / 3.6},
 }
 
 

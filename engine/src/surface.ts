@@ -32,13 +32,15 @@ export interface ModeTuning {
   closeRadiusM: number;
   /** Enclosed unreachable pockets smaller than this are filled (square metres). */
   fillHolesM2: number;
+  /** Fixed overhead per journey, e.g. getting to the car and parking at the target (seconds). */
+  overheadS: number;
 }
 
 const ones = () => new Array(16).fill(1);
 export const DEFAULT_TUNING: Record<RoadMode, ModeTuning> = {
-  walk: { costs: { classFactor: ones(), urbanFactor: 1 }, offNetworkCapS: 240, snapRadiusM: 120, closeRadiusM: 60, fillHolesM2: 20_000 },
-  cycle: { costs: { classFactor: ones(), urbanFactor: 1 }, offNetworkCapS: 180, snapRadiusM: 120, closeRadiusM: 150, fillHolesM2: 100_000 },
-  drive: { costs: { classFactor: ones(), urbanFactor: 1 }, offNetworkCapS: 120, snapRadiusM: 150, closeRadiusM: 400, fillHolesM2: 1_000_000 },
+  walk: { costs: { classFactor: ones(), urbanFactor: 1 }, offNetworkCapS: 240, snapRadiusM: 120, closeRadiusM: 60, fillHolesM2: 20_000, overheadS: 0 },
+  cycle: { costs: { classFactor: ones(), urbanFactor: 1 }, offNetworkCapS: 180, snapRadiusM: 120, closeRadiusM: 150, fillHolesM2: 100_000, overheadS: 0 },
+  drive: { costs: { classFactor: ones(), urbanFactor: 1 }, offNetworkCapS: 120, snapRadiusM: 150, closeRadiusM: 400, fillHolesM2: 1_000_000, overheadS: 0 },
 };
 
 const NO_PARK = new Set([0, 9]); // motorway, link roads
@@ -67,32 +69,30 @@ function parkable(mode: RoadMode, cls: number): boolean {
   return mode !== "drive" || !NO_PARK.has(cls & 0x7f);
 }
 
-/** Graph nodes to start from: every usable node within snapRadiusM, else the nearest within 2 km. */
+export const SNAP_NEAREST = 6;
+
+/**
+ * Graph nodes to start from: every usable node within snapRadiusM, plus the few nearest usable
+ * nodes within 2 km (so a pin on a one-way exit road or inside a station still connects).
+ */
 export async function snapToGraph(g: TiledGraph, at: LngLat, tuning: ModeTuning): Promise<SourceNode[]> {
   const c = lonLatToTile(at[0], at[1], g.z);
   const keys: number[] = [];
   for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) keys.push(tileKey(c.x + dx, c.y + dy));
   await g.ensureTiles(keys);
-  const near: SourceNode[] = [];
-  let best: SourceNode | null = null;
-  let bestD = Infinity;
+  const candidates: { src: SourceNode; d: number }[] = [];
   for (let s = 0; s < g.tiles.length; s++) {
     const t = g.tiles[s];
     for (let i = 0; i < t.n; i++) {
       if (!(t.flags[i] & 1)) continue;
       const d = haversineM(at, [t.lonE6[i] / 1e6, t.latE6[i] / 1e6]);
       if (d > MAX_SNAP_M) continue;
-      const src = { id: s * SLOT_SHIFT + i, seconds: d / WALK_MS };
-      if (d <= tuning.snapRadiusM) near.push(src);
-      if (d < bestD) {
-        bestD = d;
-        best = src;
-      }
+      candidates.push({ src: { id: s * SLOT_SHIFT + i, seconds: d / WALK_MS + tuning.overheadS }, d });
     }
   }
-  if (near.length) return near;
-  if (best) return [best];
-  throw new NoNetworkNearby(g.mode as RoadMode, at);
+  if (!candidates.length) throw new NoNetworkNearby(g.mode as RoadMode, at);
+  candidates.sort((a, b) => a.d - b.d);
+  return candidates.filter((c, k) => k < SNAP_NEAREST || c.d <= tuning.snapRadiusM).map((c) => c.src);
 }
 
 export async function computeReach(
