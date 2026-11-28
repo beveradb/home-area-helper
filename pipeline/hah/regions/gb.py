@@ -93,3 +93,54 @@ def build_roads(out_dir: Path) -> dict:
     from ..roads.build import build_roads as _build
 
     return _build(fetch(OSM_GB), out_dir)
+
+
+CODEPOINT_OPEN = Source(
+    key="geocode/codepo_gb.zip",
+    url="https://api.os.uk/downloads/v1/products/CodePointOpen/downloads?area=GB&format=CSV&redirect",
+    licence="OGL v3",
+    attribution="Contains OS data © Crown copyright and database right; Code-Point Open",
+)
+
+ATTRIBUTION = [
+    {"text": "© OpenStreetMap contributors", "url": "https://www.openstreetmap.org/copyright"},
+    {"text": "Protomaps", "url": "https://protomaps.com"},
+    {"text": "English Indices of Deprivation 2025 (MHCLG, OGL v3)",
+     "url": "https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025"},
+    {"text": "Welsh Index of Multiple Deprivation 2025 (Welsh Government, OGL v3)",
+     "url": "https://www.gov.wales/welsh-index-multiple-deprivation"},
+    {"text": "Scottish Index of Multiple Deprivation 2020v2 (Scottish Government, OGL v3)",
+     "url": "https://www.gov.scot/collections/scottish-index-of-multiple-deprivation-2020/"},
+    {"text": "Contains ONS and OS data © Crown copyright and database right (OGL v3)"},
+]
+PORTALS = ["zoopla", "rightmove", "onthemarket"]
+
+
+def build_geocode(out_dir: Path) -> dict:
+    import json as _json
+
+    from ..geocode import add_context, build_postcodes, read_places, write_gazetteer
+
+    pc = build_postcodes(fetch(CODEPOINT_OPEN), out_dir)
+    entries = read_places(fetch(OSM_GB))
+    add_context(entries)
+    names = write_gazetteer(entries, out_dir)
+    meta = {**pc, **names}
+    (out_dir / "geocode" / "geocode-meta.json").write_text(_json.dumps(meta, indent=1))
+    return meta
+
+
+def build_basemap(out_dir: Path) -> dict:
+    from ..basemap import build_basemap as _build
+
+    return _build(out_dir, REGION["bbox"], "gb", maxzoom=13)
+
+
+def build_manifest(out_dir: Path) -> dict:
+    import json as _json
+
+    from ..manifest import build_manifest as _build
+
+    tuning_file = Path(__file__).with_name("gb_tuning.json")
+    tuning = _json.loads(tuning_file.read_text()) if tuning_file.exists() else {}
+    return _build(out_dir, REGION, tuning=tuning, portals=PORTALS, attribution=ATTRIBUTION)
