@@ -1,0 +1,24 @@
+# homearea.info (Home Area Helper) — repo instructions
+
+Static site + browser routing engine + offline data pipeline. Start with `README.md`, then
+`docs/ARCHITECTURE.md` and `docs/DATA.md`.
+
+- **Default branch is `master`.** Merging to it deploys the app to Cloudflare Pages.
+- **Data is not deployed by CI.** It's built and published from the Mac:
+  `cd pipeline && uv run hah build gb && uv run hah publish gb` (see `docs/OPERATIONS.md`).
+- **Formats are shared across languages.** The HAHR road-tile format is written in
+  `pipeline/hah/roads/tiles.py` and read in `engine/src/roads.ts`; the manifest schema is
+  `pipeline/hah/manifest.schema.json` and `engine/src/manifest.ts`. Change both sides together,
+  then regenerate fixtures (`pipeline/scripts/make_engine_fixture.py`, `make_e2e_region.py`).
+- **No runtime third parties.** The app may only fetch from its own origin and
+  `data.homearea.info` (enforced by the CSP in `app/public/_headers`). Don't add tile servers,
+  geocoding APIs, analytics scripts or CDNs.
+- **Travel time means arriving at the target** (by `manifest.arriveBy`). Road graphs store
+  incoming edges for that reason.
+- Engine numbers: distances are stored as Float32; round with `Math.fround` before comparing
+  (see the regression test in `dijkstra.test.ts`).
+- Before changing speeds or tuning, run the accuracy benchmark (`docs/ACCURACY.md`) and record
+  before/after.
+- Tests: `npm test` (engine + app), `cd pipeline && uv run pytest`, `cd app && npx playwright test`.
+- Big local data lives in `~/Projects/beveradb/hah-data-cache` (sources) and `pipeline/out*`
+  (builds, git-ignored). The legacy app and its recovered data: `~/Projects/beveradb/home-area-helper-hf1`.
