@@ -79,3 +79,17 @@ def build_zones(out_dir: Path) -> dict:
     meta = zones_meta(counts, sources)
     (out_dir / "zones-meta.json").write_text(json.dumps(meta, indent=1))
     return meta
+
+
+OSM_GB = Source(
+    key="osm/great-britain-latest.osm.pbf",
+    url="https://download.geofabrik.de/europe/great-britain-latest.osm.pbf",
+    licence="ODbL 1.0",
+    attribution="© OpenStreetMap contributors",
+)
+
+
+def build_roads(out_dir: Path) -> dict:
+    from ..roads.build import build_roads as _build
+
+    return _build(fetch(OSM_GB), out_dir)

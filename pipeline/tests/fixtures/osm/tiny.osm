@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A tiny network near Peterborough, ~111 m per 0.001 deg of latitude.
+  n1 - n2 - n3 residential (two-way), n3 -> n4 one-way primary, n2 - n5 footway,
+  n6 - n7 motorway (one-way), n7 - n3 motorway_link, n8 - n1 private service road. -->
+<osm version="0.6" generator="hand">
+  <node id="1" lat="52.5700" lon="-0.2500"/>
+  <node id="2" lat="52.5710" lon="-0.2500"/>
+  <node id="10" lat="52.5715" lon="-0.2500"/>
+  <node id="3" lat="52.5720" lon="-0.2500"/>
+  <node id="4" lat="52.5740" lon="-0.2500"/>
+  <node id="5" lat="52.5710" lon="-0.2480"/>
+  <node id="6" lat="52.5600" lon="-0.2600"/>
+  <node id="7" lat="52.5700" lon="-0.2600"/>
+  <node id="8" lat="52.5690" lon="-0.2500"/>
+  <way id="100"><nd ref="1"/><nd ref="2"/><nd ref="10"/><nd ref="3"/><tag k="highway" v="residential"/><tag k="maxspeed" v="20 mph"/></way>
+  <way id="101"><nd ref="3"/><nd ref="4"/><tag k="highway" v="primary"/><tag k="oneway" v="yes"/></way>
+  <way id="102"><nd ref="2"/><nd ref="5"/><tag k="highway" v="footway"/></way>
+  <way id="103"><nd ref="6"/><nd ref="7"/><tag k="highway" v="motorway"/></way>
+  <way id="104"><nd ref="7"/><nd ref="3"/><tag k="highway" v="motorway_link"/></way>
+  <way id="105"><nd ref="8"/><nd ref="1"/><tag k="highway" v="service"/><tag k="access" v="private"/></way>
+</osm>
