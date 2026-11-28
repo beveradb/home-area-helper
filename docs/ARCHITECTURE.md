@@ -90,14 +90,16 @@ See [DATA.md](DATA.md) for the full contract: manifest, tile formats, geocoder s
   only what the region publishes and says which nations lack an indicator.
 - **Self-hosted basemap** (Protomaps extract on R2) instead of a tile service: no third party.
 
-## Performance (Cambridgeshire dev data, M-series Mac, Chrome)
+## Performance (measured 2026-11-28, M-series Mac, Chrome, data from localhost)
 
-| Query | Time |
-|---|---|
-| 20 min walk + cycle + drive, overall ≥ 7 (Peterborough) | ~1 s first run (incl. tile fetch from localhost), ~100–300 ms re-runs |
-| Benchmark per walk/cycle reference | 4–25 ms |
-| Benchmark per 20 min drive reference | ~130 ms |
+| Query | First run | Data fetched (uncompressed) |
+|---|---|---|
+| Peterborough station, 20 min walk + cycle + drive, overall ≥ 7 | 2.5 s | 5.2 MB |
+| Glasgow Central 45 min drive + crime ≥ 6, and Edinburgh Waverley 40 min drive + income ≥ 5 | 1.8–3.1 s | 10.7 MB |
+| Engine alone, per walk / cycle / 20 min drive / 60 min drive (benchmark, Node) | 9–30 / 19–156 / ~100 / ~240 ms | |
 
+Over the network the data is gzip-compressed (about half the size above) and cached
+immutably by the browser and Cloudflare's edge, so repeat searches in an area are fast.
 The 2019 app took 9.6 s and 32 s for comparable queries (see legacy/LEGACY-APP.md).
 
 ## Where things live

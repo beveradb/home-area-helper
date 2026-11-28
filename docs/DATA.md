@@ -101,5 +101,6 @@ and `sprites/v4/{light,dark}`. Styled in the app with `@protomaps/basemaps`.
 
 ## Storage budget (R2 free tier: 10 GB)
 
-Measured per GB version: basemap ~0.75 GB, zones ~55 MB, roads (see the GB build log in
-[PIPELINE.md](PIPELINE.md)), geocode ~25 MB, fonts ~10 MB. Two versions are kept.
+Measured for the first GB version (as stored, gzip where applicable): basemap 752 MB (incl.
+fonts/sprites), walk 207 MB, cycle 145 MB, drive 78 MB, zones 53 MB, geocode 15 MB:
+**1.25 GB per version**. Two versions are kept.
