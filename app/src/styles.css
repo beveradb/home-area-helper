@@ -142,7 +142,9 @@ input[type="range"] { width: 100%; accent-color: #2f7f72; }
 .sw { width: 1.4rem; height: 0.9rem; display: inline-block; flex: none; }
 .sw-hatch { border: 2px solid var(--ink); background: repeating-linear-gradient(-45deg, rgba(27,42,51,.55) 0 1.5px, rgba(176,48,106,.08) 1.5px 5px); }
 .sw-line { height: 0; border-top: 3px dashed; }
-.sw-pass { background: rgba(47, 127, 114, 0.3); }
+.sw-excluded { background: rgba(181, 71, 11, 0.3); }
+.more-parts summary { cursor: pointer; font-weight: 600; font-size: 0.92rem; }
+.more-parts { display: flex; flex-direction: column; gap: 0.5rem; }
 
 .prop-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 0.75rem; font-size: 0.92rem; }
 .prop-form > label { display: flex; flex-direction: column; gap: 0.2rem; }

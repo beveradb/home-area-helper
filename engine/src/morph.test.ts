@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { LocalProjection } from "./geo";
 import { Grid } from "./grid";
-import { closeMask, distanceTo } from "./morph";
+import { closeMask, distanceTo, fillHoles } from "./morph";
 
 const grid = new Grid(new LocalProjection([0, 52]), 10, 0, 0, 100, 60);
 const rect = (m: Uint8Array, x0: number, y0: number, x1: number, y1: number) => {
@@ -26,4 +26,15 @@ test("closing fills a narrow gap between two corridors but not a wide one, and d
   expect(closed[5 * grid.w + 50]).toBe(0); // no growth outwards
   expect(closed[12 * grid.w + 95]).toBe(0); // or beyond the ends
   expect(closeMask(m, grid, 5)).toBe(m); // radius below a cell is a no-op
+});
+
+test("fillHoles fills small enclosed pockets only", () => {
+  const m = new Uint8Array(grid.size);
+  rect(m, 10, 10, 60, 50);
+  for (let j = 20; j < 23; j++) for (let i = 20; i < 23; i++) m[j * grid.w + i] = 0; // 900 m2 pocket
+  for (let j = 30; j < 45; j++) for (let i = 30; i < 55; i++) m[j * grid.w + i] = 0; // 37,500 m2 pocket
+  const f = fillHoles(m, grid, 5000);
+  expect(f[21 * grid.w + 21]).toBe(1);
+  expect(f[35 * grid.w + 40]).toBe(0);
+  expect(f[5 * grid.w + 5]).toBe(0); // outside, touches the edge
 });

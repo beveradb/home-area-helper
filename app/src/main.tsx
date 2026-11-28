@@ -11,3 +11,8 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </StrictMode>,
 );
+
+if (import.meta.env.DEV) {
+  // dev-only handle for debugging in the browser console
+  void import("./state/store").then(({ useApp }) => Object.assign(window, { __hah: useApp }));
+}

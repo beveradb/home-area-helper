@@ -57,10 +57,10 @@ export function MapView() {
     map.on("load", () => {
       map.addImage("hatch", hatchImage(), { pixelRatio: 2 });
       map.addSource("modes", { type: "geojson", data: EMPTY });
-      map.addSource("passing", { type: "geojson", data: EMPTY });
+      map.addSource("excluded", { type: "geojson", data: EMPTY });
       map.addSource("result", { type: "geojson", data: EMPTY });
       const firstLabel = map.getStyle().layers.find((l: LayerSpecification) => l.type === "symbol")?.id;
-      map.addLayer({ id: "passing-fill", type: "fill", source: "passing", paint: { "fill-color": "#2F7F72", "fill-opacity": 0.12 } }, firstLabel);
+      map.addLayer({ id: "excluded-fill", type: "fill", source: "excluded", paint: { "fill-color": "#B5470B", "fill-opacity": 0.28 } }, firstLabel);
       map.addLayer(
         {
           id: "modes-line",
@@ -102,16 +102,16 @@ export function MapView() {
     const map = mapRef.current;
     if (!map || !ready || !map.getSource("result")) return;
     const modeFeatures: GeoJSON.Feature[] = [];
-    const passing: GeoJSON.Feature[] = [];
+    const excluded: GeoJSON.Feature[] = [];
     result?.targets.forEach((t, ti) => {
       for (const [mode, geom] of Object.entries(t.modes) as [Mode, GeoJSON.MultiPolygon][]) {
         if (hidden[`mode-${mode}`]) continue;
         modeFeatures.push({ type: "Feature", properties: { colour: MODE_COLOURS[mode], target: ti }, geometry: geom });
       }
-      if (t.zones && !hidden.passing) passing.push({ type: "Feature", properties: {}, geometry: t.zones });
+      if (t.excluded && !hidden.excluded) excluded.push({ type: "Feature", properties: {}, geometry: t.excluded });
     });
     (map.getSource("modes") as GeoJSONSource).setData({ type: "FeatureCollection", features: modeFeatures });
-    (map.getSource("passing") as GeoJSONSource).setData({ type: "FeatureCollection", features: passing });
+    (map.getSource("excluded") as GeoJSONSource).setData({ type: "FeatureCollection", features: excluded });
     (map.getSource("result") as GeoJSONSource).setData(
       result && !hidden.result ? { type: "Feature", properties: {}, geometry: result.result } : EMPTY,
     );

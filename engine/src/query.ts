@@ -12,7 +12,7 @@ import { contourMask, maskToPolygonsM, polygonAreaM2, polygonsToLngLat } from ".
 import type { DataSource } from "./data";
 import { type LngLat, LocalProjection } from "./geo";
 import { type BBoxM, emptyBBox, Grid, gridForBBox, unionBBox } from "./grid";
-import { closeMask } from "./morph";
+import { closeMask, fillHoles } from "./morph";
 import { ROAD_MODES, type Mode, type RegionManifest } from "./manifest";
 import type { RoadMode } from "./roads";
 import { computeReach, DEFAULT_TUNING, type ModeTuning, rasterizeReach, type Reach } from "./surface";
@@ -39,8 +39,8 @@ export interface TargetResult {
   label: string;
   at: LngLat;
   modes: Partial<Record<Mode, MultiPolygon>>;
-  /** zones passing the filters, within this target's search extent (null when no filters) */
-  zones: MultiPolygon | null;
+  /** reachable areas removed by the neighbourhood filters (null when no filters) */
+  excluded: MultiPolygon | null;
   area: MultiPolygon;
   areaKm2: number;
   warnings: string[];
@@ -78,6 +78,7 @@ export class QueryEngine {
         ...d,
         offNetworkCapS: o.offNetworkCapS ?? d.offNetworkCapS,
         closeRadiusM: o.closeRadiusM ?? d.closeRadiusM,
+        fillHolesM2: o.fillHolesM2 ?? d.fillHolesM2,
         costs: { classFactor: o.classFactor ?? d.costs.classFactor, urbanFactor: o.urbanFactor ?? d.costs.urbanFactor },
       };
     }
@@ -181,7 +182,7 @@ export class QueryEngine {
       const secs = rasterizeReach(r, grid, min * 60);
       let mm: Uint8Array = new Uint8Array(grid.size);
       for (let c = 0; c < mm.length; c++) if (secs[c] <= min * 60) mm[c] = 1;
-      mm = closeMask(mm, grid, this.tuning[m].closeRadiusM);
+      mm = fillHoles(closeMask(mm, grid, this.tuning[m].closeRadiusM), grid, this.tuning[m].fillHolesM2);
       modePolys[m] = contourMask(mm, grid);
       for (let c = 0; c < mm.length; c++) travel[c] |= mm[c];
     }
@@ -203,7 +204,9 @@ export class QueryEngine {
     if (active.length) {
       const zr = await this.zones(grid);
       const zm = zoneMask(zr, t.filters);
-      zonesPoly = contourMask(zm, grid);
+      const excluded = new Uint8Array(grid.size);
+      for (let c = 0; c < excluded.length; c++) excluded[c] = mask[c] & (zm[c] ^ 1);
+      zonesPoly = contourMask(excluded, grid);
       const before = mask.some((v) => v);
       mask = and(mask, zm);
       if (before && !mask.some((v) => v)) emptyBecause = explainFilters(zr, t, mask, travel, this.manifest);
@@ -212,7 +215,7 @@ export class QueryEngine {
     const polys = maskToPolygonsM(mask, grid);
     const areaKm2 = polys.reduce((a, p) => a + polygonAreaM2(p), 0) / 1e6;
     if (!polys.length && !emptyBecause) emptyBecause = `The area around ${t.label} is smaller than 2 hectares after the filters.`;
-    const result: TargetResult = { label: t.label, at: t.at, modes: modePolys, zones: zonesPoly, area: polygonsToLngLat(polys, grid), areaKm2, warnings };
+    const result: TargetResult = { label: t.label, at: t.at, modes: modePolys, excluded: zonesPoly, area: polygonsToLngLat(polys, grid), areaKm2, warnings };
     // mask must match what was vectorised for combination; drop slivers the same way
     return { grid, mask, polys, result, emptyBecause };
   }

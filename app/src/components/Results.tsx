@@ -69,11 +69,9 @@ function PropertyLinks() {
   if (!links.length) return null;
   const parts = [...new Set(links.map((l) => l.part))];
   const total = links[0].parts;
-  return (
-    <div className="links">
-      {parts.map((p) => {
+  const renderPart = (p: number) => {
         const ls = links.filter((l) => l.part === p);
-        return (
+    return (
           <div key={p} className="link-part">
             {total > 1 && (
               <p className="part-label">
@@ -89,8 +87,17 @@ function PropertyLinks() {
             </div>
           </div>
         );
-      })}
-      {total > parts.length && <p className="hint">Showing the {parts.length} largest of {total} areas.</p>}
+  };
+  return (
+    <div className="links">
+      {parts.slice(0, 3).map(renderPart)}
+      {parts.length > 3 && (
+        <details className="more-parts">
+          <summary>Links for {parts.length - 3} smaller areas</summary>
+          {parts.slice(3).map(renderPart)}
+        </details>
+      )}
+      {total > parts.length && <p className="hint">The {total - parts.length} smallest areas have no links; widen your search to merge them.</p>}
       <p className="hint">
         Each link opens that site's map search with this area drawn in. Save the search there to get alerts for new listings.
       </p>
@@ -105,11 +112,11 @@ function Legend() {
   const manifest = useApp((s) => s.manifest);
   if (!result || !manifest) return null;
   const modes = [...new Set(result.targets.flatMap((t) => Object.keys(t.modes)))] as Mode[];
-  const anyZones = result.targets.some((t) => t.zones);
+  const anyExcluded = result.targets.some((t) => t.excluded && t.excluded.coordinates.length);
   const items: { id: string; label: string; swatch: string }[] = [
     { id: "result", label: "Your search area", swatch: "hatch" },
     ...modes.map((m) => ({ id: `mode-${m}`, label: `${manifest.modes[m].label} reach`, swatch: MODE_COLOURS[m] })),
-    ...(anyZones ? [{ id: "passing", label: "Neighbourhoods passing your filters", swatch: "pass" }] : []),
+    ...(anyExcluded ? [{ id: "excluded", label: "Within reach, but ruled out by your filters", swatch: "excluded" }] : []),
   ];
   return (
     <ul className="legend" aria-label="Map layers">

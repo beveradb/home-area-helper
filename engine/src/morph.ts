@@ -53,3 +53,38 @@ export function closeMask(mask: Uint8Array, grid: Grid, radiusM: number): Uint8A
   for (let c = 0; c < out.length; c++) out[c] = mask[c] || toOutsideDilated[c] > radiusM ? 1 : 0;
   return out;
 }
+
+/**
+ * Fill enclosed holes (unreachable pockets fully surrounded by reachable cells) smaller than
+ * maxAreaM2: the middle of a field between village roads, not a lake or a filtered-out estate.
+ */
+export function fillHoles(mask: Uint8Array, grid: Grid, maxAreaM2: number): Uint8Array {
+  const maxCells = maxAreaM2 / (grid.cellM * grid.cellM);
+  if (maxCells < 1) return mask;
+  const { w, h } = grid;
+  const out = mask.slice();
+  const seen = new Uint8Array(mask.length);
+  const stack: number[] = [];
+  const comp: number[] = [];
+  for (let start = 0; start < mask.length; start++) {
+    if (mask[start] || seen[start]) continue;
+    // flood the unreachable component containing `start`
+    comp.length = 0;
+    let touchesEdge = false;
+    stack.push(start);
+    seen[start] = 1;
+    while (stack.length) {
+      const c = stack.pop()!;
+      comp.push(c);
+      const i = c % w;
+      const j = (c - i) / w;
+      if (i === 0 || j === 0 || i === w - 1 || j === h - 1) touchesEdge = true;
+      if (i > 0 && !mask[c - 1] && !seen[c - 1]) (seen[c - 1] = 1), stack.push(c - 1);
+      if (i < w - 1 && !mask[c + 1] && !seen[c + 1]) (seen[c + 1] = 1), stack.push(c + 1);
+      if (j > 0 && !mask[c - w] && !seen[c - w]) (seen[c - w] = 1), stack.push(c - w);
+      if (j < h - 1 && !mask[c + w] && !seen[c + w]) (seen[c + w] = 1), stack.push(c + w);
+    }
+    if (!touchesEdge && comp.length <= maxCells) for (const c of comp) out[c] = 1;
+  }
+  return out;
+}

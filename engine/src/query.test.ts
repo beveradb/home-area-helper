@@ -171,7 +171,7 @@ describe("QueryEngine on the fixture region", () => {
     expect(res.parts).toBeGreaterThan(0);
     expect(res.areaKm2).toBeGreaterThan(0.02);
     expect(res.targets[0].modes.walk!.coordinates.length).toBeGreaterThan(0);
-    expect(res.targets[0].zones).not.toBeNull();
+    expect(res.targets[0].excluded).not.toBeNull();
     expect(res.targets[0].warnings[0]).toMatch(/Bus isn't available/);
     expect(res.emptyBecause).toBeUndefined();
   });

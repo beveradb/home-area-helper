@@ -30,13 +30,15 @@ export interface ModeTuning {
   snapRadiusM: number;
   /** Morphological closing radius for the mode's area (fills gaps between nearby roads). */
   closeRadiusM: number;
+  /** Enclosed unreachable pockets smaller than this are filled (square metres). */
+  fillHolesM2: number;
 }
 
 const ones = () => new Array(16).fill(1);
 export const DEFAULT_TUNING: Record<RoadMode, ModeTuning> = {
-  walk: { costs: { classFactor: ones(), urbanFactor: 1 }, offNetworkCapS: 240, snapRadiusM: 120, closeRadiusM: 60 },
-  cycle: { costs: { classFactor: ones(), urbanFactor: 1 }, offNetworkCapS: 180, snapRadiusM: 120, closeRadiusM: 150 },
-  drive: { costs: { classFactor: ones(), urbanFactor: 1 }, offNetworkCapS: 120, snapRadiusM: 150, closeRadiusM: 400 },
+  walk: { costs: { classFactor: ones(), urbanFactor: 1 }, offNetworkCapS: 240, snapRadiusM: 120, closeRadiusM: 60, fillHolesM2: 20_000 },
+  cycle: { costs: { classFactor: ones(), urbanFactor: 1 }, offNetworkCapS: 180, snapRadiusM: 120, closeRadiusM: 150, fillHolesM2: 100_000 },
+  drive: { costs: { classFactor: ones(), urbanFactor: 1 }, offNetworkCapS: 120, snapRadiusM: 150, closeRadiusM: 400, fillHolesM2: 1_000_000 },
 };
 
 const NO_PARK = new Set([0, 9]); // motorway, link roads

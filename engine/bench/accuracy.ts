@@ -14,7 +14,7 @@ import type { MultiPolygon, Position } from "geojson";
 import { FsDataSource } from "../test/fsdata";
 import { LocalProjection, type LngLat } from "../src/geo";
 import { extendBBox, gridForBBox, unionBBox } from "../src/grid";
-import { closeMask } from "../src/morph";
+import { closeMask, fillHoles } from "../src/morph";
 import type { RoadMode } from "../src/roads";
 import { computeReach, DEFAULT_TUNING, type ModeTuning, rasterizeReach, type RoadsMeta } from "../src/surface";
 import { fillEvenOdd } from "../src/zones";
@@ -83,9 +83,9 @@ export async function scoreOne(dataDir: string, roads: RoadsMeta, ref: Ref, tuni
   bbox = unionBBox(bbox, rb);
   const grid = gridForBBox(proj, bbox, { padM: 300, minCellM: 25, maxCells: 1_500_000 });
   const secs = rasterizeReach(reach, grid, limit);
-  let mine = new Uint8Array(grid.size);
+  let mine: Uint8Array = new Uint8Array(grid.size);
   for (let c = 0; c < mine.length; c++) if (secs[c] <= limit) mine[c] = 1;
-  mine = closeMask(mine, grid, tuning.closeRadiusM);
+  mine = fillHoles(closeMask(mine, grid, tuning.closeRadiusM), grid, tuning.fillHolesM2);
   const theirs = new Int32Array(grid.size).fill(0);
   for (const poly of ref.geom.coordinates) {
     const rings = poly.map((ring: Position[]) =>
@@ -140,6 +140,7 @@ async function main() {
     const t = tuning[m];
     if (o.offNetworkCapS !== undefined) t.offNetworkCapS = o.offNetworkCapS as number;
     if (o.closeRadiusM !== undefined) t.closeRadiusM = o.closeRadiusM as number;
+    if (o.fillHolesM2 !== undefined) t.fillHolesM2 = o.fillHolesM2 as number;
     if (o.classFactor) t.costs.classFactor = o.classFactor as number[];
     if (o.urbanFactor !== undefined) t.costs.urbanFactor = o.urbanFactor as number;
   }
