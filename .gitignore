@@ -18,7 +18,7 @@ __pycache__/
 .pytest_cache/
 .coverage
 # pipeline outputs (published to R2, never committed)
-pipeline/out/
+pipeline/out*/
 bench/last-scores.json
 app/dist-e2e/
 engine/bench/tune-*
