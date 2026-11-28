@@ -1,0 +1,31 @@
+{
+  "name": "@homearea/engine",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "vitest run --coverage",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "bench:accuracy": "tsx bench/accuracy.ts"
+  },
+  "devDependencies": {
+    "@types/d3-contour": "^3.0.6",
+    "@types/geojson": "^7946.0.16",
+    "@types/mapbox__polyline": "^1.0.5",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@mapbox/polyline": "^1.2.1",
+    "@mapbox/vector-tile": "^3.0.0",
+    "d3-contour": "^4.0.3",
+    "pbf": "^5.2.1",
+    "pmtiles": "^4.5.0"
+  }
+}
