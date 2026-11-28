@@ -1,1 +1,20 @@
 export const ENGINE_VERSION = "2.0.0";
+
+export { type DataSource, getJSON, HttpDataSource, MapDataSource } from "./data";
+export { haversineM, LocalProjection, type LngLat } from "./geo";
+export {
+  ALL_MODES,
+  type IndicatorMeta,
+  type Mode,
+  type ModeMeta,
+  type RegionManifest,
+  type RegionsIndex,
+  ROAD_MODES,
+  type TransitMode,
+} from "./manifest";
+export { PMTilesZoneSource } from "./pmtilesSource";
+export { MAX_PARTS, type PortalId, type PortalLink, portalLinks, type PropertyPrefs } from "./portals";
+export { type Query, QueryEngine, type QueryResult, type TargetQuery, type TargetResult } from "./query";
+export type { RoadMode } from "./roads";
+export { NoNetworkNearby } from "./surface";
+export type { ZoneTileSource } from "./zones";

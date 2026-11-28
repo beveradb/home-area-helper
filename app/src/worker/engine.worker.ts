@@ -1,0 +1,33 @@
+/// <reference lib="webworker" />
+import { HttpDataSource, NoNetworkNearby, PMTilesZoneSource, type Query, QueryEngine, type RegionManifest } from "@homearea/engine";
+import { expose } from "comlink";
+import { PMTiles } from "pmtiles";
+
+let engine: QueryEngine | null = null;
+
+export interface RunOutcome {
+  ok: boolean;
+  result?: Awaited<ReturnType<QueryEngine["run"]>>;
+  error?: string;
+}
+
+const api = {
+  init(base: string, manifest: RegionManifest): void {
+    const ds = new HttpDataSource(base);
+    const zones = new PMTilesZoneSource(new PMTiles(`${base}/${manifest.zones.file}`));
+    engine = new QueryEngine(ds, zones, manifest);
+  },
+  async run(q: Query): Promise<RunOutcome> {
+    if (!engine) return { ok: false, error: "The search engine hasn't loaded yet." };
+    try {
+      return { ok: true, result: await engine.run(q) };
+    } catch (e) {
+      if (e instanceof NoNetworkNearby) return { ok: false, error: `${e.message}. Move the pin closer to a road or path.` };
+      console.error(e);
+      return { ok: false, error: e instanceof Error ? e.message : String(e) };
+    }
+  },
+};
+
+export type EngineApi = typeof api;
+expose(api);
