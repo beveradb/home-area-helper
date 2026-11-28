@@ -96,11 +96,11 @@ unless `oneway:bicycle=no` or contraflow cycleways; walk only `oneway:foot`.
 
 ## `basemap/`
 
-`gb.pmtiles` is a Protomaps planet extract (z0–13, ~750 MB), plus `fonts/` (Noto glyph PBFs)
+`gb.pmtiles` is a Protomaps planet extract (z0–12, 350 MB; MapLibre over-zooms beyond z12). Every object must stay under Cloudflare's 512 MB edge-cache limit: a z13 extract (746 MB) was served as full-file 200 responses to browser range requests, which broke the map, so `hah publish` refuses objects over 500 MB, plus `fonts/` (Noto glyph PBFs)
 and `sprites/v4/{light,dark}`. Styled in the app with `@protomaps/basemaps`.
 
 ## Storage budget (R2 free tier: 10 GB)
 
-Measured for the first GB version (as stored, gzip where applicable): basemap 752 MB (incl.
+Measured for the first GB version (as stored, gzip where applicable): basemap 356 MB (incl.
 fonts/sprites), walk 207 MB, cycle 145 MB, drive 78 MB, zones 53 MB, geocode 15 MB:
-**1.25 GB per version**. Two versions are kept.
+**about 0.85 GB per version**. Two versions are kept.

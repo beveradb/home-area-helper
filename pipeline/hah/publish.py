@@ -34,6 +34,7 @@ ZONE_NAME = "homearea.info"
 GZIP_SUFFIXES = {".json", ".bin", ".pbf"}
 IMMUTABLE = "public, max-age=31536000, immutable"
 SHORT = "public, max-age=300"
+MAX_OBJECT_BYTES = 500_000_000  # Cloudflare's edge won't cache > 512 MB, and then breaks range requests
 KEEP_VERSIONS = 3  # live + previous (rollback) + one more, so tabs opened before two publishes still work
 API = "https://api.cloudflare.com/client/v4"
 
@@ -79,6 +80,10 @@ def stage(region_dir: Path, staging: Path) -> tuple[int, int]:
         if rel.name.endswith("-meta.json") or rel.suffix in (".tmp",):
             continue  # build bookkeeping, not served
         real = src.resolve()
+        if real.stat().st_size > MAX_OBJECT_BYTES:
+            raise SystemExit(f"{rel} is {real.stat().st_size / 1e6:.0f} MB; objects over "
+                             f"{MAX_OBJECT_BYTES / 1e6:.0f} MB aren't edge-cached and range requests to them fail. "
+                             "Lower the basemap maxzoom or split the file.")
         if rel.suffix in GZIP_SUFFIXES:
             dest = staging / "gz" / rel
             dest.parent.mkdir(parents=True, exist_ok=True)

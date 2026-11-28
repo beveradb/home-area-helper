@@ -141,7 +141,9 @@ def build_geocode(out_dir: Path) -> dict:
 def build_basemap(out_dir: Path) -> dict:
     from ..basemap import build_basemap as _build
 
-    return _build(out_dir, REGION["bbox"], "gb", maxzoom=13)
+    # z12 keeps the archive under Cloudflare's 512 MB edge-cache limit (z13 is ~750 MB, which the
+    # edge then served as full 200 responses to range requests); MapLibre over-zooms beyond it.
+    return _build(out_dir, REGION["bbox"], "gb", maxzoom=12)
 
 
 def build_manifest(out_dir: Path) -> dict:
