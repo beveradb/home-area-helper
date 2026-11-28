@@ -59,6 +59,18 @@ describe.each(["walk", "drive"] as RoadMode[])("reverseDijkstra (%s) matches the
     if (mode === "drive") expect(unreachable.length).toBeGreaterThan(0); // one-way primary away from target
   });
 
+  test("source times that aren't exact in float32 still expand (regression)", async () => {
+    const exp = expected.modes[mode];
+    const g = new TiledGraph(new FsDataSource(FIXTURE), mode, expected.z);
+    const [lon, lat] = exp.target;
+    const t = lonLatToTile(lon, lat, expected.z);
+    await g.ensureTiles([tileKey(t.x, t.y)]);
+    const res = await reverseDijkstra(g, [{ id: findNode(g, lon, lat), seconds: 49.8708015068 }], 1e6);
+    const reached = res.seconds.reduce((a, arr) => a + arr.filter((s) => s < Infinity).length, 0);
+    const expectedReached = exp.nodes.filter((n: { seconds: number | null }) => n.seconds !== null).length;
+    expect(reached).toBe(expectedReached);
+  });
+
   test("limit cuts the search off", async () => {
     const exp = expected.modes[mode];
     const g = new TiledGraph(new FsDataSource(FIXTURE), mode, expected.z);

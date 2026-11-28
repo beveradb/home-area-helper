@@ -2,6 +2,8 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import type { LngLat, Mode } from "@homearea/engine";
 import * as maplibregl from "maplibre-gl";
 import type { GeoJSONSource, LayerSpecification, Map as MLMap, MapMouseEvent } from "maplibre-gl";
+// MapLibre 6 ships its worker separately; Vite bundles it and gives us its URL.
+import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { Protocol } from "pmtiles";
 import { useEffect, useRef, useState } from "react";
 import { useApp } from "../state/store";
@@ -35,6 +37,7 @@ export function MapView() {
   useEffect(() => {
     if (!manifest || !base || !el.current || mapRef.current) return;
     if (!protocolAdded) {
+      maplibregl.setWorkerUrl(maplibreWorkerUrl);
       maplibregl.addProtocol("pmtiles", new Protocol().tile);
       protocolAdded = true;
     }

@@ -36,7 +36,7 @@ a { color: var(--magenta-ink); }
   gap: 1rem;
 }
 .map-wrap { position: relative; min-height: 0; }
-.map { position: absolute; inset: 0; }
+.map-wrap .map { position: absolute; inset: 0; width: 100%; height: 100%; }
 .map-busy {
   position: absolute; left: 0; right: 0; top: 0; height: 3px;
   background: linear-gradient(90deg, transparent, var(--magenta), transparent);
@@ -96,7 +96,7 @@ fieldset.modes legend { font-weight: 600; font-size: 0.92rem; margin-bottom: 0.3
   background: none; border: 0; padding: 0.25rem 0; text-align: left; font-weight: 600; cursor: pointer; color: var(--ink);
   display: flex; align-items: center; gap: 0.4rem;
 }
-.disclosure::before { content: "▸"; transition: transform 0.15s; }
+.disclosure::before { content: "▸" / ""; transition: transform 0.15s; }
 .disclosure[aria-expanded="true"]::before { transform: rotate(90deg); }
 
 .filters { display: flex; flex-direction: column; gap: 0.55rem; padding-left: 0.2rem; }

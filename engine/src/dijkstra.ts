@@ -42,12 +42,17 @@ export async function reverseDijkstra(
   };
   ensureDist();
   const heap = new MinHeap();
+  // Distances live in Float32Arrays; every value is rounded to float32 *before* it is
+  // compared, stored or pushed, otherwise heap keys (float64) look "stale" against their own
+  // stored (rounded-down) distance and the search silently stops.
+  const f32 = Math.fround;
   for (const s of sources) {
     const slot = Math.floor(s.id / SLOT_SHIFT);
     const local = s.id % SLOT_SHIFT;
-    if (s.seconds < dist[slot][local] && s.seconds <= limitS) {
-      dist[slot][local] = s.seconds;
-      heap.push(s.seconds, s.id);
+    const sec = f32(s.seconds);
+    if (sec < dist[slot][local] && sec <= limitS) {
+      dist[slot][local] = sec;
+      heap.push(sec, s.id);
     }
   }
 
@@ -66,7 +71,7 @@ export async function reverseDijkstra(
       const t = g.tiles[slot];
       const ds = dist[slot];
       for (let e = t.inOffset[v], end = t.inOffset[v + 1]; e < end; e++) {
-        const nd = d + edgeSeconds(t.costDs[e], t.cls[e], costs);
+        const nd = f32(d + edgeSeconds(t.costDs[e], t.cls[e], costs));
         if (nd > limitS) continue;
         const ref = t.srcRef[e];
         if (ref & FOREIGN_BIT) {

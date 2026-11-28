@@ -42,6 +42,10 @@ def test_gazetteer_context_and_shards(tmp_path):
     add_context(entries)
     yax = next(e for e in entries if e[0] == "Yaxley")
     assert yax[5] == "Peterborough"
+    city = next(e for e in entries if e[1] == "city")
+    assert city[5] == ""  # nothing bigger nearby
+    station = next(e for e in entries if e[1] == "station")
+    assert station[5] == ""  # its own town is already in its name; don't name a neighbour
     stats = write_gazetteer(entries, tmp_path)
     assert stats["names"] == 3
     pe = json.loads((tmp_path / "geocode/names/pe.json").read_text())

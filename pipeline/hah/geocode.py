@@ -136,26 +136,37 @@ def dedupe(entries: list[list]) -> list[list]:
 
 
 def add_context(entries: list[list], max_km: float = 25.0) -> None:
-    """Append the nearest city/town name (other than the entry itself) for disambiguation."""
+    """Append a nearby city/town name for disambiguation ("Newport, near Cardiff").
+
+    Places (villages, suburbs...) take the nearest *bigger* city/town. Stations, universities
+    and hospitals take the nearest city/town; if that town's name is already in theirs
+    ("Peterborough station") the context is left empty rather than naming a further town.
+    """
     towns = [e for e in entries if e[1] in CONTEXT_KINDS]
     cell = 0.25
     grid: dict[tuple[int, int], list[list]] = defaultdict(list)
     for t in towns:
         grid[(int(t[2] // cell), int(t[3] // cell))].append(t)
     for e in entries:
+        is_place = e[1] in PLACE_RANK
         gx, gy = int(e[2] // cell), int(e[3] // cell)
-        best, best_d = None, max_km
+        best, best_score = None, float("inf")
         for dx in (-1, 0, 1):
             for dy in (-1, 0, 1):
                 for t in grid.get((gx + dx, gy + dy), ()):
-                    if t is e or normalise(t[0]) in normalise(e[0]):
+                    if t is e or (is_place and t[4] <= e[4]):
                         continue
                     d = math.hypot((t[2] - e[2]) * 111 * math.cos(math.radians(e[3])), (t[3] - e[3]) * 111)
+                    if d > max_km:
+                        continue
                     # prefer bigger places a little: a city 10 km away beats a town 8 km away
                     score = d / (1 + math.log10(max(t[4], 10)) / 10)
-                    if score < best_d:
-                        best, best_d = t, score
-        e.append(best[0] if best else "")
+                    if score < best_score:
+                        best, best_score = t, score
+        ctx = best[0] if best else ""
+        if ctx and normalise(ctx) in normalise(e[0]):
+            ctx = ""
+        e.append(ctx)
 
 
 def write_gazetteer(entries: list[list], out_dir: Path) -> dict:

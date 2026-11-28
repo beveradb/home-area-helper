@@ -89,10 +89,18 @@ OSM_GB = Source(
 )
 
 
+def osm_pbf() -> Path:
+    """The GB extract, or HAH_OSM_PBF (e.g. a county extract) for quick development builds."""
+    import os
+
+    override = os.environ.get("HAH_OSM_PBF")
+    return Path(override) if override else fetch(OSM_GB)
+
+
 def build_roads(out_dir: Path) -> dict:
     from ..roads.build import build_roads as _build
 
-    return _build(fetch(OSM_GB), out_dir)
+    return _build(osm_pbf(), out_dir)
 
 
 CODEPOINT_OPEN = Source(
@@ -122,7 +130,7 @@ def build_geocode(out_dir: Path) -> dict:
     from ..geocode import add_context, build_postcodes, read_places, write_gazetteer
 
     pc = build_postcodes(fetch(CODEPOINT_OPEN), out_dir)
-    entries = read_places(fetch(OSM_GB))
+    entries = read_places(osm_pbf())
     add_context(entries)
     names = write_gazetteer(entries, out_dir)
     meta = {**pc, **names}
