@@ -6,7 +6,8 @@ import { useApp } from "../state/store";
 const PORTAL_NAMES: Record<PortalId, string> = { zoopla: "Zoopla", rightmove: "Rightmove", onthemarket: "OnTheMarket" };
 
 function km2(v: number, imperial: boolean): string {
-  return imperial ? `${(v / 2.58999).toFixed(v < 2.6 ? 2 : 1)} sq miles` : `${v.toFixed(v < 1 ? 2 : 1)} km²`;
+  const x = imperial ? v / 2.58999 : v;
+  return `${x.toFixed(x < 1 ? 2 : 1)} ${imperial ? "sq miles" : "km²"}`;
 }
 
 function numOrUndef(v: string): number | undefined {

@@ -1,0 +1,186 @@
+"""Tests for the glue: sources cache, CLI, manifest, roads build, boundaries, basemap assets, dev server."""
+
+import json
+import shutil
+import sys
+import threading
+import types
+import zipfile
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+import jsonschema
+import pytest
+import requests
+
+from hah import cli, manifest, sources
+from hah.basemap import install_assets
+from hah.roads.build import build_roads
+from hah.roads.tiles import read_tile
+from hah.serve import RangeHandler
+from hah.zones import boundaries
+
+FIX = Path(__file__).parent / "fixtures"
+
+
+@pytest.fixture
+def http_dir(tmp_path):
+    """Serve tmp_path/www over HTTP on a free port."""
+    www = tmp_path / "www"
+    www.mkdir()
+    httpd = ThreadingHTTPServer(("127.0.0.1", 0), partial(RangeHandler, directory=str(www)))
+    t = threading.Thread(target=httpd.serve_forever, daemon=True)
+    t.start()
+    yield www, f"http://127.0.0.1:{httpd.server_address[1]}"
+    httpd.shutdown()
+
+
+@pytest.fixture
+def cache(tmp_path, monkeypatch):
+    c = tmp_path / "cache"
+    monkeypatch.setenv("HAH_CACHE", str(c))
+    return c
+
+
+def test_fetch_downloads_once_and_caches(http_dir, cache):
+    www, base = http_dir
+    (www / "data.csv").write_text("a,b\n1,2\n")
+    src = sources.Source("zones/data.csv", f"{base}/data.csv", "OGL", "test")
+    p = sources.fetch(src)
+    assert p == cache / "zones/data.csv" and p.read_text() == "a,b\n1,2\n"
+    (www / "data.csv").write_text("changed")
+    assert sources.fetch(src).read_text() == "a,b\n1,2\n"  # served from cache
+    assert sources.fetch(src, refresh=True).read_text() == "changed"
+
+
+def test_fetch_missing_reports_manual_instructions(http_dir, cache):
+    _, base = http_dir
+    src = sources.Source("zones/x.xlsx", f"{base}/missing.xlsx", "OGL", "t", manual="Download it by hand.")
+    with pytest.raises(sources.ManualDownloadRequired, match="Download it by hand"):
+        sources.fetch(src)
+    plain = sources.Source("zones/y.xlsx", f"{base}/missing.xlsx", "OGL", "t")
+    with pytest.raises(requests.HTTPError):
+        sources.fetch(plain)
+    assert not (cache / "zones/x.xlsx").exists()  # nothing half-written
+
+
+def test_range_handler_serves_partial_content(http_dir):
+    www, base = http_dir
+    (www / "f.bin").write_bytes(bytes(range(100)))
+    r = requests.get(f"{base}/f.bin", headers={"Range": "bytes=10-19"}, timeout=5)
+    assert r.status_code == 206 and r.content == bytes(range(10, 20))
+    assert r.headers["Content-Range"] == "bytes 10-19/100"
+    assert r.headers["Access-Control-Allow-Origin"] == "*"
+    assert r.headers["Cache-Control"] == "no-cache"
+    assert requests.get(f"{base}/f.bin", headers={"Range": "bytes=500-"}, timeout=5).status_code == 416
+    assert requests.get(f"{base}/f.bin", timeout=5).content == bytes(range(100))
+    assert requests.options(f"{base}/f.bin", timeout=5).status_code == 204
+
+
+def test_cli_build_runs_requested_steps(tmp_path, monkeypatch):
+    calls = []
+    fake = types.ModuleType("hah.regions.fake")
+    fake.build_zones = lambda out: calls.append(("zones", out))
+    fake.build_manifest = lambda out: calls.append(("manifest", out))
+    monkeypatch.setitem(sys.modules, "hah.regions.fake", fake)
+    cli.main(["build", "fake", "--only", "zones", "manifest", "roads", "--out", str(tmp_path)])
+    assert calls == [("zones", tmp_path / "fake"), ("manifest", tmp_path / "fake")]
+
+
+def _write_meta(out: Path) -> None:
+    (out / "roads").mkdir(parents=True)
+    (out / "basemap").mkdir()
+    (out / "zones-meta.json").write_text(json.dumps({
+        "layer": "zones", "minzoom": 8, "maxzoom": 12, "decileNote": "n",
+        "indicators": [{"id": "overall", "label": "Overall", "nations": {"eng": "IMD"}}],
+        "nations": {"eng": {"name": "England", "zones": 1}},
+    }))
+    (out / "roads/roads-meta.json").write_text(json.dumps({"walk": {"z": 12, "maxSpeedMs": 1.34, "tiles": 1}}))
+    (out / "basemap/basemap-meta.json").write_text(json.dumps(
+        {"file": "basemap/x.pmtiles", "glyphs": "g/{fontstack}/{range}.pbf", "sprite": "s", "maxzoom": 13}))
+
+
+def test_build_manifest_validates_and_writes(tmp_path):
+    _write_meta(tmp_path)
+    region = {"id": "test", "name": "Test", "bbox": [0, 0, 1, 1], "defaultView": {"center": [0.5, 0.5], "zoom": 8}, "units": "metric"}
+    m = manifest.build_manifest(tmp_path, region, version="v1", tuning={"walk": {"offNetworkCapS": 60}},
+                                portals=["zoopla"], attribution=[{"text": "x"}])
+    assert json.loads((tmp_path / "manifest.json").read_text()) == m
+    assert m["roads"] == {"walk": {"z": 12, "maxSpeedMs": 1.34}}
+    assert m["modes"]["bus"]["enabled"] is False
+    with pytest.raises(jsonschema.ValidationError):
+        manifest.build_manifest(tmp_path, {**region, "id": "Bad Id"}, portals=["zoopla"], attribution=[])
+
+
+def test_build_manifest_needs_step_outputs(tmp_path):
+    with pytest.raises(FileNotFoundError, match="run the step"):
+        manifest.build_manifest(tmp_path, {}, portals=[], attribution=[])
+
+
+@pytest.mark.skipif(shutil.which("osmium") is None, reason="osmium-tool not installed")
+def test_build_roads_end_to_end(tmp_path):
+    pbf = tmp_path / "e2e.osm.pbf"
+    shutil.copy(FIX / "e2e/peterborough.osm.pbf", pbf)
+    summary = build_roads(pbf, tmp_path / "out")
+    assert set(summary) == {"walk", "cycle", "drive"}
+    assert summary["walk"]["nodes"] > summary["drive"]["nodes"] > 0
+    tile = next((tmp_path / "out/roads/drive").rglob("*.bin"))
+    t = read_tile(tile.read_bytes())
+    assert t.z == summary["drive"]["z"] and len(t.lon) > 0
+    assert json.loads((tmp_path / "out/roads/roads-meta.json").read_text()) == summary
+
+
+def test_fetch_lsoa21_pages_until_short_page(cache, monkeypatch):
+    pages = []
+
+    class FakeResp:
+        def __init__(self, feats):
+            self.feats = feats
+
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"features": self.feats}
+
+    class FakeSession:
+        headers: dict = {}
+
+        def get(self, url, params, timeout):
+            pages.append(params["resultOffset"])
+            n = boundaries.ONS_PAGE if params["resultOffset"] < 34000 else 1700
+            return FakeResp([{"properties": {"LSOA21CD": "E1", "LSOA21NM": "x"},
+                              "geometry": {"type": "Point", "coordinates": [0, 0]}}] * n)
+
+    path = boundaries.fetch_lsoa21(session=FakeSession())
+    assert pages[-1] == 34000 and len(pages) == 18
+    assert sum(1 for _ in boundaries.iter_features(path)) == 17 * boundaries.ONS_PAGE + 1700
+    assert boundaries.fetch_lsoa21(session=FakeSession()) == path  # cached: no more requests
+    assert len(pages) == 18
+
+
+def test_fetch_lsoa21_rejects_incomplete_download(cache):
+    class Short:
+        headers: dict = {}
+
+        def get(self, url, params, timeout):
+            return types.SimpleNamespace(raise_for_status=lambda: None, json=lambda: {"features": []})
+
+    with pytest.raises(RuntimeError, match="incomplete"):
+        boundaries.fetch_lsoa21(session=Short())
+
+
+def test_install_assets_copies_fonts_and_light_dark_sprites(cache, tmp_path):
+    z = cache / "basemap/basemaps-assets.zip"
+    z.parent.mkdir(parents=True)
+    with zipfile.ZipFile(z, "w") as zf:
+        zf.writestr("basemaps-assets-main/fonts/Noto Sans Regular/0-255.pbf", b"pbf")
+        zf.writestr("basemaps-assets-main/sprites/v4/light.json", "{}")
+        zf.writestr("basemaps-assets-main/sprites/v4/light@2x.png", b"png")
+        zf.writestr("basemaps-assets-main/sprites/v4/black.json", "{}")
+        zf.writestr("basemaps-assets-main/README.md", "x")
+    info = install_assets(tmp_path)
+    assert info == {"fonts": 1, "sprites": 2}
+    assert (tmp_path / "basemap/fonts/Noto Sans Regular/0-255.pbf").read_bytes() == b"pbf"
+    assert not (tmp_path / "basemap/sprites/v4/black.json").exists()

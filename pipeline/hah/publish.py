@@ -48,7 +48,11 @@ def _token() -> tuple[str, str]:
 
 def rclone_env() -> dict[str, str]:
     tok, acct = _token()
-    r = requests.get(f"{API}/user/tokens/verify", headers={"Authorization": f"Bearer {tok}"}, timeout=30)
+    h = {"Authorization": f"Bearer {tok}"}
+    # user tokens verify at /user/..., account-owned tokens at /accounts/<id>/...
+    r = requests.get(f"{API}/user/tokens/verify", headers=h, timeout=30)
+    if r.status_code == 401:
+        r = requests.get(f"{API}/accounts/{acct}/tokens/verify", headers=h, timeout=30)
     r.raise_for_status()
     token_id = r.json()["result"]["id"]
     env = dict(os.environ)
