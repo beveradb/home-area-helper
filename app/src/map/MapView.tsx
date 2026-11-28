@@ -90,7 +90,10 @@ export function MapView() {
           .addTo(map);
     });
     mapRef.current = map;
+    const markerMap = markers.current;
     return () => {
+      markerMap.forEach((m) => m.remove());
+      markerMap.clear(); // markers belong to this map instance
       map.remove();
       mapRef.current = null;
       setReady(false);

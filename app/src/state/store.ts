@@ -70,6 +70,17 @@ const initialSearch = (): SearchState => ({ targets: [newTarget()], combine: "al
 
 let runSeq = 0;
 
+async function dataWasUpdated(manifest: RegionManifest | null): Promise<boolean> {
+  if (!manifest) return false;
+  try {
+    const idx = await (await fetch(`${DATA_URL}/regions.json`, { cache: "no-cache" })).json();
+    const live = idx.regions?.find((r: { id: string }) => r.id === manifest.id);
+    return !!live && live.version !== manifest.version;
+  } catch {
+    return false;
+  }
+}
+
 export const useApp = create<AppState>((set, get) => {
   const mutate = (fn: (s: SearchState) => SearchState) => set({ search: fn(get().search) });
   const mapTarget = (id: string, fn: (t: TargetDraft) => TargetDraft) =>
@@ -103,7 +114,7 @@ export const useApp = create<AppState>((set, get) => {
         return;
       }
       const hash = location.hash;
-      const v2 = decodeSearch(hash);
+      const v2 = decodeSearch(hash, get().manifest?.bbox);
       const legacy = v2 ? null : parseLegacyHash(hash);
       if (v2) await get().load(v2, { run: true });
       else if (legacy) {
@@ -137,14 +148,23 @@ export const useApp = create<AppState>((set, get) => {
       }
       const seq = ++runSeq;
       const key = JSON.stringify(q);
+      const ranWith = search;
       set({ status: "running", error: null });
       const out = await engineWorker().run(q);
       if (seq !== runSeq) return; // a newer run superseded this one
       if (out.ok && out.result) {
         set({ status: "done", result: out.result, resultFor: key, autoRun: true });
-        history.replaceState(null, "", `#${encodeSearch(get().search)}`);
+        history.replaceState(null, "", `#${encodeSearch(ranWith)}`);
       } else {
-        set({ status: "error", error: out.error ?? "Something went wrong running the search." });
+        // A search failing after the data was republished (old version pruned) looks like
+        // "no roads here"; check before blaming the user's pin.
+        const updated = await dataWasUpdated(get().manifest);
+        set({
+          status: "error",
+          error: updated
+            ? "The map data has been updated since this page loaded. Reload the page to use the new data."
+            : out.error ?? "Something went wrong running the search.",
+        });
       }
     },
 
@@ -166,7 +186,11 @@ export const useApp = create<AppState>((set, get) => {
     },
 
     save(name) {
-      set({ saved: saveSearch(name || "Untitled search", get().search) });
+      try {
+        set({ saved: saveSearch(name || "Untitled search", get().search) });
+      } catch (e) {
+        set({ notice: e instanceof Error ? e.message : "Couldn't save the search." });
+      }
     },
     removeSaved(id) {
       set({ saved: deleteSaved(id) });

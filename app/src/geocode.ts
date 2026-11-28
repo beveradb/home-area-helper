@@ -61,8 +61,12 @@ export class Geocoder {
   private getJSON<T>(path: string): Promise<T | null> {
     let p = this.cache.get(path) as Promise<T | null> | undefined;
     if (!p) {
-      p = this.fetchFn(`${this.base}/${path}`).then((r) => (r.ok ? (r.json() as Promise<T>) : null));
-      p.catch(() => this.cache.delete(path));
+      p = this.fetchFn(`${this.base}/${path}`).then((r) => {
+        if (r.ok) return r.json() as Promise<T>;
+        if (r.status === 404) return null; // no such shard: a real "no results"
+        throw new Error(`HTTP ${r.status}`);
+      });
+      p.catch(() => this.cache.delete(path)); // transient failures can be retried
       this.cache.set(path, p);
     }
     return p;
@@ -70,12 +74,12 @@ export class Geocoder {
 
   async postcode(full: string): Promise<LngLat | null> {
     const outward = full.slice(0, -3);
-    const shard = await this.getJSON<Record<string, LngLat>>(`geocode/pc/${outward}.json`);
+    const shard = await this.getJSON<Record<string, LngLat>>(`geocode/pc/${outward}.json`).catch(() => null);
     return shard?.[full] ?? null;
   }
 
   async outwardCentre(outward: string): Promise<LngLat | null> {
-    const shard = await this.getJSON<Record<string, LngLat>>(`geocode/pc/${outward.toUpperCase()}.json`);
+    const shard = await this.getJSON<Record<string, LngLat>>(`geocode/pc/${outward.toUpperCase()}.json`).catch(() => null);
     if (!shard) return null;
     const pts = Object.values(shard);
     if (!pts.length) return null;
@@ -89,7 +93,7 @@ export class Geocoder {
     const tokens = all.filter((t) => !(KIND_HINTS[t] && all.length > 1));
     const keyTok = tokens.find((t) => t.length >= 2);
     if (!keyTok) return [];
-    const shard = (await this.getJSON<NameEntry[]>(`geocode/names/${keyTok.slice(0, 2)}.json`)) ?? [];
+    const shard = (await this.getJSON<NameEntry[]>(`geocode/names/${keyTok.slice(0, 2)}.json`).catch(() => null)) ?? [];
     const ordered = hinted ? [...shard.filter((e) => e[1] === hinted), ...shard.filter((e) => e[1] !== hinted)] : shard;
     const out: PlaceResult[] = [];
     for (const e of ordered) {

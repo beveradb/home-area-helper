@@ -173,7 +173,13 @@ export function portalLinks(result: MultiPolygon, prefs: PropertyPrefs, portals:
   const links: PortalLink[] = [];
   parts.forEach(({ rings, area }, k) => {
     for (const portal of portals) {
-      const { ring, encoded } = fitPolygon(rings, POLYLINE_BUDGET[portal]);
+      let fitted: { ring: Position[]; encoded: string };
+      try {
+        fitted = fitPolygon(rings, POLYLINE_BUDGET[portal]);
+      } catch {
+        continue; // a pathological part that can't be simplified enough: no link rather than a crash
+      }
+      const { ring, encoded } = fitted;
       links.push({
         portal,
         part: k + 1,

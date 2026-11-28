@@ -34,7 +34,7 @@ ZONE_NAME = "homearea.info"
 GZIP_SUFFIXES = {".json", ".bin", ".pbf"}
 IMMUTABLE = "public, max-age=31536000, immutable"
 SHORT = "public, max-age=300"
-KEEP_VERSIONS = 2
+KEEP_VERSIONS = 3  # live + previous (rollback) + one more, so tabs opened before two publishes still work
 API = "https://api.cloudflare.com/client/v4"
 
 
@@ -102,6 +102,45 @@ def rclone_copy(src: Path, dest: str, env: dict, headers: list[str]) -> None:
     subprocess.run(cmd, check=True, env=env)
 
 
+class IndexReadError(RuntimeError):
+    pass
+
+
+def read_index(env: dict) -> dict:
+    """The live regions.json, read from R2 itself (never through the CDN cache).
+    Only a missing object counts as 'first publish'; any other failure aborts."""
+    r = subprocess.run(["rclone", "cat", f"hahr2:{BUCKET}/regions.json"], capture_output=True, text=True, env=env)
+    if r.returncode != 0:
+        exists = subprocess.run(["rclone", "lsf", f"hahr2:{BUCKET}/", "--include", "regions.json"],
+                                capture_output=True, text=True, env=env)
+        if exists.returncode == 0 and "regions.json" not in exists.stdout:
+            return {"regions": []}
+        raise IndexReadError(f"could not read regions.json from R2: {r.stderr.strip()[:300]}")
+    try:
+        index = json.loads(r.stdout)
+    except json.JSONDecodeError as e:
+        raise IndexReadError(f"regions.json in R2 is not valid JSON: {e}") from e
+    if not isinstance(index.get("regions"), list):
+        raise IndexReadError("regions.json in R2 has no 'regions' list")
+    return index
+
+
+def write_index(index: dict, env: dict) -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / "regions.json"
+        p.write_text(json.dumps(index, indent=1))
+        subprocess.run(["rclone", "copyto", str(p), f"hahr2:{BUCKET}/regions.json", "--s3-no-check-bucket",
+                        "--header-upload", f"Cache-Control: {SHORT}", "--header-upload", "Content-Type: application/json"],
+                       check=True, env=env)
+    purge([f"{PUBLIC_URL}/regions.json"])
+
+
+def prefix_exists(prefix: str, env: dict) -> bool:
+    r = subprocess.run(["rclone", "lsf", f"hahr2:{BUCKET}/{prefix}/", "--include", "manifest.json"],
+                       capture_output=True, text=True, env=env)
+    return r.returncode == 0 and "manifest.json" in r.stdout
+
+
 def validate(url_base: str, manifest: dict) -> None:
     s = requests.Session()
     m = s.get(f"{url_base}/manifest.json", timeout=30)
@@ -117,7 +156,11 @@ def validate(url_base: str, manifest: dict) -> None:
 def purge(urls: list[str]) -> None:
     tok, _ = _token()
     h = {"Authorization": f"Bearer {tok}"}
-    zone = requests.get(f"{API}/zones", params={"name": ZONE_NAME}, headers=h, timeout=30).json()["result"][0]["id"]
+    zones = requests.get(f"{API}/zones", params={"name": ZONE_NAME}, headers=h, timeout=30).json().get("result") or []
+    if not zones:
+        log.warning("cache purge skipped: zone %s not visible to this token", ZONE_NAME)
+        return
+    zone = zones[0]["id"]
     files = [{"url": u, "headers": {"Origin": o}} for u in urls for o in ("https://homearea.info", "https://www.homearea.info")]
     files += urls
     r = requests.post(f"{API}/zones/{zone}/purge_cache", headers=h, json={"files": files}, timeout=30)
@@ -125,7 +168,7 @@ def purge(urls: list[str]) -> None:
         log.warning("cache purge failed: %s", r.text[:300])
 
 
-def publish(out_root: Path, region: str, version: str | None, *, prune: bool = True) -> None:
+def publish(out_root: Path, region: str, version: str | None, *, prune: bool = True, force: bool = False) -> None:
     region_dir = out_root / region
     manifest = json.loads((region_dir / "manifest.json").read_text())
     version = version or manifest["version"]
@@ -134,6 +177,12 @@ def publish(out_root: Path, region: str, version: str | None, *, prune: bool = T
         (region_dir / "manifest.json").write_text(json.dumps(manifest, indent=1))
     env = rclone_env()
     prefix = f"{region}/{version}"
+    index = read_index(env)  # fail before uploading anything if the live index is unreadable
+    if prefix_exists(prefix, env) and not force:
+        # Versioned objects are cached as immutable; overwriting them would mix builds in
+        # clients' caches (HAHR foreign refs are indices into other tiles of the same build).
+        raise SystemExit(f"{prefix} is already published. Use a new --version (e.g. {version}b), or --force "
+                         "only if nothing has been served from it yet.")
     with tempfile.TemporaryDirectory(dir=out_root) as tmp:
         staging = Path(tmp)
         n_gz, n_raw = stage(region_dir, staging)
@@ -143,23 +192,13 @@ def publish(out_root: Path, region: str, version: str | None, *, prune: bool = T
     validate(f"{PUBLIC_URL}/{prefix}", manifest)
 
     # flip the pointer
-    try:
-        index = requests.get(f"{PUBLIC_URL}/regions.json", timeout=30, headers={"Cache-Control": "no-cache"}).json()
-    except Exception:  # first publish
-        index = {"regions": []}
     entry = {"id": region, "name": manifest["name"], "version": version, "path": prefix, "bbox": manifest["bbox"],
              "publishedAt": dt.datetime.now(dt.UTC).isoformat(timespec="seconds")}
     previous = [r for r in index.get("regions", []) if r["id"] == region]
     index["regions"] = [r for r in index.get("regions", []) if r["id"] != region] + [entry]
-    if previous:
+    if previous and previous[0]["path"] != prefix:
         entry["previous"] = previous[0]["path"]
-    with tempfile.TemporaryDirectory() as tmp:
-        p = Path(tmp) / "regions.json"
-        p.write_text(json.dumps(index, indent=1))
-        subprocess.run(["rclone", "copyto", str(p), f"hahr2:{BUCKET}/regions.json", "--s3-no-check-bucket",
-                        "--header-upload", f"Cache-Control: {SHORT}", "--header-upload", "Content-Type: application/json"],
-                       check=True, env=env)
-    purge([f"{PUBLIC_URL}/regions.json"])
+    write_index(index, env)
     log.info("live: %s -> %s", region, prefix)
     if prune:
         prune_versions(region, env, keep={prefix, *(r["path"] for r in previous)})
@@ -179,20 +218,18 @@ def prune_versions(region: str, env: dict, keep: set[str]) -> None:
 def rollback(region: str) -> None:
     """Point regions.json back at the previous version recorded in it."""
     env = rclone_env()
-    index = requests.get(f"{PUBLIC_URL}/regions.json", timeout=30, headers={"Cache-Control": "no-cache"}).json()
-    for r in index["regions"]:
-        if r["id"] == region:
-            if not r.get("previous"):
-                raise SystemExit("no previous version recorded")
-            r["path"], r["previous"] = r["previous"], r["path"]
-            r["version"] = r["path"].split("/")[-1]
-    with tempfile.TemporaryDirectory() as tmp:
-        p = Path(tmp) / "regions.json"
-        p.write_text(json.dumps(index, indent=1))
-        subprocess.run(["rclone", "copyto", str(p), f"hahr2:{BUCKET}/regions.json", "--s3-no-check-bucket",
-                        "--header-upload", f"Cache-Control: {SHORT}", "--header-upload", "Content-Type: application/json"],
-                       check=True, env=env)
-    purge([f"{PUBLIC_URL}/regions.json"])
+    index = read_index(env)
+    entries = [r for r in index["regions"] if r["id"] == region]
+    if not entries:
+        raise SystemExit(f"region {region} is not published")
+    r = entries[0]
+    if not r.get("previous"):
+        raise SystemExit("no previous version recorded")
+    if not prefix_exists(r["previous"], env):
+        raise SystemExit(f"previous version {r['previous']} no longer exists in R2")
+    r["path"], r["previous"] = r["previous"], r["path"]
+    r["version"] = r["path"].split("/")[-1]
+    write_index(index, env)
 
 
 def add_parser(sub: argparse._SubParsersAction) -> None:
@@ -203,7 +240,8 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
     p.add_argument("--version", help="defaults to the manifest's version (build date)")
     p.add_argument("--out", default=str(DEFAULT_OUT))
     p.add_argument("--no-prune", action="store_true")
-    p.set_defaults(func=lambda a: publish(Path(a.out), a.region, a.version, prune=not a.no_prune))
+    p.add_argument("--force", action="store_true", help="overwrite an already-published version (dangerous)")
+    p.set_defaults(func=lambda a: publish(Path(a.out), a.region, a.version, prune=not a.no_prune, force=a.force))
     r = sub.add_parser("rollback", help="point a region back at its previous published version")
     r.add_argument("region")
     r.set_defaults(func=lambda a: rollback(a.region))

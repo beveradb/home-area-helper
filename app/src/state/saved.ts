@@ -13,7 +13,20 @@ export interface SavedSearch {
   search: SearchState;
 }
 
-export function loadSaved(storage: Storage = localStorage): SavedSearch[] {
+/** localStorage can throw (Safari with storage blocked, quota): saving is best-effort. */
+function safely<T>(fn: () => T, fallback: T): T {
+  try {
+    return fn();
+  } catch {
+    return fallback;
+  }
+}
+
+export function loadSaved(storage?: Storage): SavedSearch[] {
+  return safely(() => loadSavedUnsafe(storage ?? localStorage), []);
+}
+
+function loadSavedUnsafe(storage: Storage): SavedSearch[] {
   let saved: SavedSearch[] = [];
   try {
     saved = JSON.parse(storage.getItem(SAVED_KEY) ?? "[]");
@@ -34,16 +47,17 @@ export function loadSaved(storage: Storage = localStorage): SavedSearch[] {
   return saved;
 }
 
-export function saveSearch(name: string, search: SearchState, storage: Storage = localStorage): SavedSearch[] {
+export function saveSearch(name: string, search: SearchState, storage?: Storage): SavedSearch[] {
   const list = loadSaved(storage);
   const item: SavedSearch = { id: `s${Date.now().toString(36)}`, name, savedAt: new Date().toISOString(), search };
   const next = [item, ...list];
-  storage.setItem(SAVED_KEY, JSON.stringify(next));
+  const ok = safely(() => ((storage ?? localStorage).setItem(SAVED_KEY, JSON.stringify(next)), true), false);
+  if (!ok) throw new Error("Your browser isn't letting this site save anything, so the search couldn't be saved. Use “Copy link” instead.");
   return next;
 }
 
-export function deleteSaved(id: string, storage: Storage = localStorage): SavedSearch[] {
+export function deleteSaved(id: string, storage?: Storage): SavedSearch[] {
   const next = loadSaved(storage).filter((s) => s.id !== id);
-  storage.setItem(SAVED_KEY, JSON.stringify(next));
+  safely(() => (storage ?? localStorage).setItem(SAVED_KEY, JSON.stringify(next)), undefined);
   return next;
 }

@@ -21,6 +21,7 @@ Layout (little-endian; all u32 arrays before u16/u8 so typed-array views stay al
 from __future__ import annotations
 
 import math
+import shutil
 import struct
 from dataclasses import dataclass
 from pathlib import Path
@@ -54,7 +55,12 @@ class TileStats:
     max_tile_bytes: int
 
 
+MAX_TILE_NODES = 1 << 22  # engine addresses nodes as slot * 2^22 + local index
+
+
 def write_tiles(g: Graph, mode: str, z: int, out_dir: Path) -> TileStats:
+    # start clean: stale tiles from an earlier build would be published alongside new ones
+    shutil.rmtree(out_dir / mode, ignore_errors=True)
     tx, ty = lonlat_to_tile(g.lon, g.lat, z)
     tile_key = (tx << 16) | ty
     # local index of each node within its tile (nodes sorted by tile, stable)
@@ -77,6 +83,8 @@ def write_tiles(g: Graph, mode: str, z: int, out_dir: Path) -> TileStats:
         e = starts[i + 1] if i + 1 < len(starts) else g.n_nodes
         key = int(sorted_keys[s])
         nodes = order[s:e]  # global ids, in local-index order
+        if len(nodes) >= MAX_TILE_NODES:
+            raise ValueError(f"tile {key >> 16}/{key & 0xFFFF} has {len(nodes)} nodes; use a higher zoom for {mode}")
         x, y = key >> 16, key & 0xFFFF
         es, ee = e_bounds.get(key, (0, 0))
         edges = e_order[es:ee]

@@ -33,9 +33,8 @@ export function maskToPolygonsM(mask: Uint8Array, grid: Grid, opts: ContourOptio
   const tol = opts.simplifyM ?? grid.cellM * 0.5;
   // d3-contour reads values row-major with row 0 first; our row 0 is the south edge, so
   // its "y" is our row index and coordinates map straight to metres.
-  const values = new Float64Array(mask.length);
-  for (let i = 0; i < mask.length; i++) values[i] = mask[i];
-  const [mp] = contours().size([grid.w, grid.h]).thresholds([0.5])(Array.from(values));
+  // d3-contour only indexes the array, so the mask can be passed as-is (no 2.5M-element copy)
+  const [mp] = contours().size([grid.w, grid.h]).thresholds([0.5])(mask as unknown as number[]);
   const out: PolygonM[] = [];
   for (const poly of mp.coordinates) {
     const rings = poly.map((ring) => ring.map(([i, j]) => [grid.x0 + i * grid.cellM, grid.y0 + j * grid.cellM] as Position));

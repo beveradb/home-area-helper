@@ -51,7 +51,7 @@ browser and save it to `$HAH_CACHE/zones/simd2020v2_ranks.xlsx`. It hasn't chang
 
 `hah publish gb` needs a Cloudflare API token with R2 write and zone cache-purge access,
 from `HAH_CF_TOKEN`/`HAH_CF_ACCOUNT` or `PERSONAL_CLOUDFLARE_API_TOKEN`/`PERSONAL_CLOUDFLARE_ACCOUNT_ID`
-(`source ~/Projects/nomadkaraoke/.envrc`). The R2 S3 key pair is derived from the token
+(kept in the maintainer's local env file, never in the repo). The R2 S3 key pair is derived from the token
 (key id = token id, secret = sha256(token)).
 
 1. Stage: `.json`/`.bin`/`.pbf` gzip-compressed (uploaded with `Content-Encoding: gzip`),

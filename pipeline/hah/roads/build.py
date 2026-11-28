@@ -34,5 +34,7 @@ def build_roads(pbf: Path, out_dir: Path, modes: list[str] | None = None) -> dic
                  stats.tiles, stats.bytes / 1e6, stats.max_tile_bytes / 1e3)
         summary[mode] = {"z": cfg["z"], "maxSpeedMs": cfg["maxSpeedMs"], "nodes": stats.nodes, "edges": stats.edges,
                          "tiles": stats.tiles, "bytes": stats.bytes, "maxTileBytes": stats.max_tile_bytes}
-    (roads_dir / "roads-meta.json").write_text(json.dumps(summary, indent=1))
+    meta_path = roads_dir / "roads-meta.json"
+    existing = json.loads(meta_path.read_text()) if meta_path.exists() and modes else {}
+    meta_path.write_text(json.dumps({**existing, **summary}, indent=1))  # building some modes keeps the others
     return summary

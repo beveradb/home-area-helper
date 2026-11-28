@@ -27,6 +27,16 @@ describe("v2 share URLs", () => {
     expect(back.targets[1]).toMatchObject({ at: null, fallbackMiles: 2.5 });
   });
 
+  test("untrusted links are clamped: minutes ≤ 120, deciles 2–10, coordinates inside the region", () => {
+    const evil = { v: 2, c: "all", t: [{ l: "x", a: [999, 52], m: { drive: 100000, walk: -5, "<img>": 10 }, f: { overall: 99, income: 1 }, r: 1e9, x: 1e9 }] };
+    const hash = `#s=${btoa(JSON.stringify(evil)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")}`;
+    const s = decodeSearch(hash, [-8.7, 49.8, 1.8, 60.9])!;
+    expect(s.targets[0]).toMatchObject({ at: null, modes: { drive: 120 }, filters: { overall: 10 }, fallbackMiles: 30, maxMiles: 100 });
+    const outside = { ...evil, t: [{ ...evil.t[0], a: [-80, 33] }] };
+    const h2 = `#s=${btoa(JSON.stringify(outside)).replace(/=+$/, "")}`;
+    expect(decodeSearch(h2, [-8.7, 49.8, 1.8, 60.9])!.targets[0].at).toBeNull();
+  });
+
   test("garbage hashes decode to null", () => {
     expect(decodeSearch("#s=!!!")).toBeNull();
     expect(decodeSearch("#nothing")).toBeNull();
@@ -67,5 +77,11 @@ describe("legacy imports", () => {
     expect(loadSaved()).toHaveLength(1); // not duplicated on the second load
     saveSearch("Mine", { targets: [], combine: "all", prefs: DEFAULT_PREFS });
     expect(JSON.parse(localStorage.getItem(SAVED_KEY)!)).toHaveLength(2);
+  });
+
+  test("blocked storage doesn't break loading, and saving reports why it failed", () => {
+    const blocked = { getItem: () => { throw new Error("SecurityError"); }, setItem: () => { throw new Error("SecurityError"); } } as unknown as Storage;
+    expect(loadSaved(blocked)).toEqual([]);
+    expect(() => saveSearch("x", { targets: [], combine: "all", prefs: DEFAULT_PREFS }, blocked)).toThrow(/isn't letting this site save/);
   });
 });

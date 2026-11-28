@@ -12,6 +12,7 @@ import { contourMask, maskToPolygonsM, polygonAreaM2, polygonsToLngLat } from ".
 import type { DataSource } from "./data";
 import { type LngLat, LocalProjection } from "./geo";
 import { type BBoxM, emptyBBox, Grid, gridForBBox, unionBBox } from "./grid";
+import { LRU } from "./lru";
 import { closeMask, fillHoles } from "./morph";
 import { ROAD_MODES, type Mode, type RegionManifest } from "./manifest";
 import type { RoadMode } from "./roads";
@@ -60,8 +61,10 @@ const MAX_CELLS = 2_500_000;
 const EMPTY: MultiPolygon = { type: "MultiPolygon", coordinates: [] };
 
 export class QueryEngine {
-  private reaches = new Map<string, Promise<Reach>>();
-  private zoneRasters = new Map<string, Promise<ZoneRaster>>();
+  // Bounded: each reach holds its graph tiles and distances (tens of MB for long drives), each
+  // zone raster up to ~10 MB. Enough for a few targets x modes while sliders move.
+  private reaches = new LRU<string, Promise<Reach>>(8);
+  private zoneRasters = new LRU<string, Promise<ZoneRaster>>(4);
   private tuning: Record<RoadMode, ModeTuning>;
 
   constructor(

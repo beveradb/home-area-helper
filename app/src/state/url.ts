@@ -5,7 +5,7 @@
  */
 
 import type { LngLat, PropertyPrefs } from "@homearea/engine";
-import { DEFAULT_PREFS, newTarget, type SearchState, type TargetDraft } from "./types";
+import { newTarget, type SearchState, type TargetDraft } from "./types";
 
 interface V2 {
   v: 2;
@@ -16,6 +16,62 @@ interface V2 {
 
 const nonZero = (o: Record<string, number | undefined>) =>
   Object.fromEntries(Object.entries(o).filter(([, v]) => typeof v === "number" && v > 0)) as Record<string, number>;
+
+export const MAX_MINUTES = 120;
+export const MAX_FALLBACK_MILES = 30;
+export const MAX_RADIUS_MILES = 100;
+const clamp = (v: unknown, lo: number, hi: number): number | null => {
+  const n = Number(v);
+  return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : null;
+};
+
+/** Untrusted link input: keep only sane, bounded values (a link can't trigger a GB-wide search). */
+function sanitiseModes(m: unknown): Record<string, number> {
+  if (!m || typeof m !== "object") return {};
+  const out: Record<string, number> = {};
+  for (const [k, v] of Object.entries(m)) {
+    const n = clamp(v, 0, MAX_MINUTES);
+    if (n && /^[a-z]+$/.test(k)) out[k] = Math.round(n);
+  }
+  return out;
+}
+
+function sanitiseFilters(f: unknown): Record<string, number> {
+  if (!f || typeof f !== "object") return {};
+  const out: Record<string, number> = {};
+  for (const [k, v] of Object.entries(f)) {
+    const n = clamp(v, 0, 10);
+    if (n && n > 1 && /^[a-z]+$/.test(k)) out[k] = Math.round(n);
+  }
+  return out;
+}
+
+function sanitiseAt(a: unknown, bbox?: [number, number, number, number]): LngLat | null {
+  if (!Array.isArray(a) || a.length !== 2) return null;
+  const [lon, lat] = a.map(Number);
+  if (!Number.isFinite(lon) || !Number.isFinite(lat) || Math.abs(lon) > 180 || Math.abs(lat) > 90) return null;
+  if (bbox && (lon < bbox[0] || lon > bbox[2] || lat < bbox[1] || lat > bbox[3])) return null;
+  return [lon, lat];
+}
+
+function sanitisePrefs(p: unknown): PropertyPrefs {
+  const o = (p && typeof p === "object" ? p : {}) as Record<string, unknown>;
+  const num = (v: unknown) => {
+    const n = clamp(v, 0, 1e9);
+    return n ? Math.round(n) : undefined;
+  };
+  return {
+    channel: o.channel === "buy" ? "buy" : "rent",
+    propertyType: o.propertyType === "flats" || o.propertyType === "houses" ? o.propertyType : "any",
+    minBeds: num(o.minBeds),
+    maxBeds: num(o.maxBeds),
+    minPrice: num(o.minPrice),
+    maxPrice: num(o.maxPrice),
+    includeShared: o.includeShared === true,
+    includeRetirement: o.includeRetirement === true,
+    keywords: typeof o.keywords === "string" ? o.keywords.slice(0, 100) : undefined,
+  };
+}
 
 function b64urlEncode(s: string): string {
   const bytes = new TextEncoder().encode(s);
@@ -47,23 +103,24 @@ export function encodeSearch(s: SearchState): string {
   return `s=${b64urlEncode(JSON.stringify(v))}`;
 }
 
-export function decodeSearch(hash: string): SearchState | null {
+export function decodeSearch(hash: string, bbox?: [number, number, number, number]): SearchState | null {
   const m = hash.replace(/^#/, "").match(/(?:^|&)s=([A-Za-z0-9_-]+)/);
   if (!m) return null;
   try {
     const v = JSON.parse(b64urlDecode(m[1])) as V2;
     if (v.v !== 2 || !Array.isArray(v.t)) return null;
-    const targets: TargetDraft[] = v.t.map((t) =>
+    const targets: TargetDraft[] = v.t.slice(0, 6).map((t) =>
       newTarget({
-        label: String(t.l ?? ""),
-        at: Array.isArray(t.a) && t.a.length === 2 ? [Number(t.a[0]), Number(t.a[1])] : null,
-        modes: nonZero(t.m ?? {}),
-        filters: nonZero(t.f ?? {}),
-        fallbackMiles: typeof t.r === "number" && t.r > 0 ? t.r : 1,
-        maxMiles: typeof t.x === "number" && t.x > 0 ? t.x : 0,
+        label: String(t.l ?? "").slice(0, 200),
+        at: sanitiseAt(t.a, bbox),
+        modes: sanitiseModes(t.m),
+        filters: sanitiseFilters(t.f),
+        fallbackMiles: clamp(t.r, 0.1, MAX_FALLBACK_MILES) ?? 1,
+        maxMiles: clamp(t.x, 0, MAX_RADIUS_MILES) ?? 0,
       }),
     );
-    return { targets, combine: v.c === "any" ? "any" : "all", prefs: { ...DEFAULT_PREFS, ...(v.p ?? {}) } };
+    if (!targets.length) return null;
+    return { targets, combine: v.c === "any" ? "any" : "all", prefs: sanitisePrefs(v.p) };
   } catch {
     return null;
   }
