@@ -102,6 +102,12 @@ function PropertyLinks() {
       <p className="hint">
         Each link opens that site's map search with this area drawn in. Save the search there to get alerts for new listings.
       </p>
+      {result!.result.coordinates.some((p) => p.length > 1) && (
+        <p className="hint warn">
+          Your area has neighbourhoods cut out of it. Zoopla and OnTheMarket leave them out; Rightmove can't, so its
+          results may include them.
+        </p>
+      )}
     </div>
   );
 }

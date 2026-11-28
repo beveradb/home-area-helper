@@ -25,9 +25,15 @@ export interface PropertyPrefs {
   keywords?: string;
 }
 
-/** Max characters for the URL-encoded polyline, per portal (measured; see docs/OPERATIONS.md). */
+/**
+ * Max characters for the URL-encoded polyline, per portal. Measured 2026-11-28 in Chrome: all
+ * three accepted ~2,700-character polylines (438 vertices) and returned listings; Zoopla and
+ * OnTheMarket honour keyhole holes, Rightmove ignores them (see docs/OPERATIONS.md).
+ */
 export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500 };
 export const MAX_PARTS = 8;
+/** Portals that respect keyhole holes; others search the whole outer ring. */
+export const HONOURS_HOLES: Record<PortalId, boolean> = { zoopla: true, rightmove: false, onthemarket: true };
 
 export interface PortalLink {
   portal: PortalId;

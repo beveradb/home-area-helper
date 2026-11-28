@@ -51,5 +51,15 @@ cd app && npx playwright test e2e/prod.spec.ts --config playwright.prod.config.t
 
 - Travel times are modelled (free-flow speeds × tuned peak factors), not live traffic.
 - Public transport isn't available yet (stage 2).
-- Portal URL budgets: polylines are simplified to ≤ 3,500 URL-encoded characters per portal.
+- Portal links (measured 2026-11-28 in Chrome, central Peterborough, rentals):
+
+  | Portal | 4 km square | same, city centre cut out (keyhole) | 438-vertex ring, ~2.7 KB URL |
+  |---|---|---|---|
+  | Zoopla | 223 | 153 (hole honoured) | 293 |
+  | OnTheMarket | 295 | 213 (hole honoured) | 340 |
+  | Rightmove | 348 | 348 (hole ignored) | 394 |
+
+  Polylines are simplified to ≤ 3,500 URL-encoded characters. Zoopla's page text contains a
+  stale "0 results" string; its real count is the "N of M" badge on the map. Re-check these
+  if a portal changes its URL scheme.
 - Deprivation deciles are relative within each nation.

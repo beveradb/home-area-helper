@@ -13,7 +13,7 @@ export {
   type TransitMode,
 } from "./manifest";
 export { PMTilesZoneSource } from "./pmtilesSource";
-export { MAX_PARTS, type PortalId, type PortalLink, portalLinks, type PropertyPrefs } from "./portals";
+export { HONOURS_HOLES, MAX_PARTS, type PortalId, type PortalLink, portalLinks, type PropertyPrefs } from "./portals";
 export { type Query, QueryEngine, type QueryResult, type TargetQuery, type TargetResult } from "./query";
 export type { RoadMode } from "./roads";
 export { NoNetworkNearby } from "./surface";
