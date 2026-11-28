@@ -1,0 +1,97 @@
+"""Join deprivation deciles to boundaries and write the zones PMTiles tileset.
+
+Output (in ``out_dir``):
+- ``zones.pmtiles``: vector layer ``zones``; properties ``c`` (code), ``n`` (name),
+  ``nat`` (eng/wal/sco) and one integer per canonical indicator the zone has.
+- ``zones-meta.json``: indicator labels, per-nation sources and zone counts.
+"""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import tempfile
+from collections import Counter
+from collections.abc import Iterable, Iterator
+from pathlib import Path
+
+from shapely.geometry import mapping, shape
+from shapely.validation import make_valid
+
+from .canonical import CANONICAL, LABELS, NATION_NAMES, NATION_SOURCES, ZoneData
+
+MIN_ZOOM = 8
+MAX_ZOOM = 12
+
+
+def join_features(
+    features: Iterable[dict], data: dict[str, ZoneData], code_key: str, name_key: str | None = None
+) -> Iterator[dict]:
+    """Yield GeoJSON features with canonical properties for every boundary that has data.
+
+    Invalid geometries are repaired; boundaries without data (e.g. LSOAs in the other
+    nation's file) are skipped by the caller's choice of ``data``.
+    """
+    for f in features:
+        code = f["properties"][code_key]
+        z = data.get(code)
+        if z is None:
+            continue
+        geom = shape(f["geometry"])
+        if not geom.is_valid:
+            geom = make_valid(geom)
+            # make_valid can return a collection with stray lines; keep polygonal parts only
+            if geom.geom_type == "GeometryCollection":
+                from shapely.geometry import MultiPolygon
+
+                polys = [g for g in geom.geoms if g.geom_type in ("Polygon", "MultiPolygon")]
+                geom = MultiPolygon([p for g in polys for p in getattr(g, "geoms", [g])])
+        name = z.name if z.name != z.code else (f["properties"].get(name_key) if name_key else z.code)
+        props = {"c": z.code, "n": name, "nat": z.nation, **z.deciles}
+        yield {"type": "Feature", "properties": props, "geometry": mapping(geom)}
+
+
+def write_pmtiles(features: Iterable[dict], out: Path) -> Counter:
+    """Write features with tippecanoe; returns per-nation counts."""
+    counts: Counter = Counter()
+    with tempfile.NamedTemporaryFile("w", suffix=".geojsonseq", delete=False) as tmp:
+        for f in features:
+            counts[f["properties"]["nat"]] += 1
+            tmp.write(json.dumps(f, separators=(",", ":")) + "\n")
+    out.unlink(missing_ok=True)
+    subprocess.run(
+        [
+            "tippecanoe", "-q", "-o", str(out), "-l", "zones",
+            f"-Z{MIN_ZOOM}", f"-z{MAX_ZOOM}",
+            "--detect-shared-borders",
+            "--no-feature-limit", "--no-tile-size-limit",
+            "--no-tiny-polygon-reduction-at-maximum-zoom",
+            "--buffer=8",
+            "-P", tmp.name,
+        ],
+        check=True,
+    )
+    Path(tmp.name).unlink()
+    return counts
+
+
+def zones_meta(counts: Counter, sources: list[dict]) -> dict:
+    present = {nat: sorted(NATION_SOURCES[nat], key=CANONICAL.index) for nat in counts}
+    return {
+        "layer": "zones",
+        "minzoom": MIN_ZOOM,
+        "maxzoom": MAX_ZOOM,
+        "indicators": [
+            {
+                "id": ind,
+                "label": LABELS[ind],
+                "nations": {nat: NATION_SOURCES[nat][ind] for nat in counts if ind in NATION_SOURCES[nat]},
+            }
+            for ind in CANONICAL
+            if any(ind in present[nat] for nat in counts)
+        ],
+        "nations": {nat: {"name": NATION_NAMES[nat], "zones": counts[nat]} for nat in sorted(counts)},
+        "decileNote": "Deciles run 1 (most deprived 10%) to 10 (least deprived 10%) and are relative "
+        "within each nation: England, Wales and Scotland each rank their own areas.",
+        "sources": sources,
+    }

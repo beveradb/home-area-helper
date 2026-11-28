@@ -1,0 +1,81 @@
+"""Great Britain (England, Wales, Scotland)."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from ..sources import Source, fetch
+from ..zones.boundaries import fetch_lsoa21, iter_features, scotland_dz2011
+from ..zones.build import join_features, write_pmtiles, zones_meta
+from ..zones.readers import read_england_iod2025, read_scotland_simd2020v2, read_wales_wimd2025
+
+REGION = {
+    "id": "gb",
+    "name": "Great Britain",
+    "bbox": [-8.7, 49.8, 1.8, 60.9],
+    "defaultView": {"center": [-2.5, 54.0], "zoom": 5.3},
+    "units": "imperial",
+}
+
+IOD2025 = Source(
+    key="zones/iod2025_file7.csv",
+    url="https://assets.publishing.service.gov.uk/media/691ded56d140bbbaa59a2a7d/"
+    "File_7_IoD2025_All_Ranks_Scores_Deciles_Population_Denominators.csv",
+    licence="OGL v3",
+    attribution="English Indices of Deprivation 2025, Ministry of Housing, Communities and Local Government",
+)
+WIMD2025 = Source(
+    key="zones/wimd2025_ranks.csv",
+    url="https://api.stats.gov.wales/v1/9706edd9-73ad-4902-bb12-7ccd7038626e/download/csv",
+    licence="OGL v3",
+    attribution="Welsh Index of Multiple Deprivation 2025, Welsh Government",
+)
+SIMD2020V2 = Source(
+    key="zones/simd2020v2_ranks.xlsx",
+    url="https://www.gov.scot/binaries/content/documents/govscot/publications/statistics/2020/01/"
+    "scottish-index-of-multiple-deprivation-2020-ranks-and-domain-ranks/documents/"
+    "scottish-index-of-multiple-deprivation-2020-ranks-and-domain-ranks/"
+    "scottish-index-of-multiple-deprivation-2020-ranks-and-domain-ranks/govscot%3Adocument/"
+    "SIMD%2B2020v2%2B-%2Branks.xlsx",
+    licence="OGL v3",
+    attribution="Scottish Index of Multiple Deprivation 2020v2, Scottish Government",
+    manual="gov.scot blocks scripted downloads. Open "
+    "https://www.gov.scot/publications/scottish-index-of-multiple-deprivation-2020v2-ranks/ "
+    "in a browser and download 'SIMD 2020v2 - ranks' (xlsx).",
+)
+BOUNDARY_SOURCES = [
+    {
+        "name": "LSOA (Dec 2021) Boundaries EW BFE V10",
+        "licence": "OGL v3",
+        "attribution": "Office for National Statistics; contains OS data © Crown copyright and database right",
+    },
+    {
+        "name": "Data Zone Boundaries 2011",
+        "licence": "OGL v3",
+        "attribution": "Scottish Government; contains OS data © Crown copyright and database right",
+    },
+]
+
+
+def build_zones(out_dir: Path) -> dict:
+    eng = read_england_iod2025(fetch(IOD2025))
+    wal = read_wales_wimd2025(fetch(WIMD2025))
+    sco = read_scotland_simd2020v2(fetch(SIMD2020V2))
+    ew = {**eng, **wal}
+
+    def features():
+        yield from join_features(iter_features(fetch_lsoa21()), ew, "LSOA21CD", "LSOA21NM")
+        yield from join_features(iter_features(scotland_dz2011()), sco, "DataZone", "Name")
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    counts = write_pmtiles(features(), out_dir / "zones.pmtiles")
+    expected = {"eng": len(eng), "wal": len(wal), "sco": len(sco)}
+    if dict(counts) != expected:
+        raise RuntimeError(f"zones missing boundaries: wrote {dict(counts)}, expected {expected}")
+    sources = [
+        {"name": s.attribution, "licence": s.licence, "url": s.url} for s in (IOD2025, WIMD2025, SIMD2020V2)
+    ] + BOUNDARY_SOURCES
+    meta = zones_meta(counts, sources)
+    (out_dir / "zones-meta.json").write_text(json.dumps(meta, indent=1))
+    return meta
