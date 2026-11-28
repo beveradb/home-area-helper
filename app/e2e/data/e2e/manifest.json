@@ -62,11 +62,62 @@
    "maxSpeedMs": 4.4
   },
   "drive": {
-   "z": 9,
+   "z": 10,
    "maxSpeedMs": 31.11111111111111
   }
  },
- "tuning": {},
+ "tuning": {
+  "walk": {
+   "offNetworkCapS": 120,
+   "closeRadiusM": 120
+  },
+  "cycle": {
+   "offNetworkCapS": 240,
+   "closeRadiusM": 60,
+   "classFactor": [
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85
+   ]
+  },
+  "drive": {
+   "urbanFactor": 3,
+   "overheadS": 60,
+   "closeRadiusM": 400,
+   "fillHolesM2": 3000000,
+   "classFactor": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ },
  "zones": {
   "file": "zones.pmtiles",
   "layer": "zones",

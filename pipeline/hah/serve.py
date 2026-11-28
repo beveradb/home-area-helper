@@ -34,6 +34,7 @@ class RangeHandler(SimpleHTTPRequestHandler):
         self.send_header("Access-Control-Allow-Headers", "Range")
         self.send_header("Access-Control-Expose-Headers", "Content-Length, Content-Range, ETag")
         self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Cache-Control", "no-cache")  # rebuilt data must never be served stale in dev
         super().end_headers()
 
     def do_OPTIONS(self) -> None:  # noqa: N802

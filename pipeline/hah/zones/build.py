@@ -65,7 +65,7 @@ def write_pmtiles(features: Iterable[dict], out: Path) -> Counter:
             f"-Z{MIN_ZOOM}", f"-z{MAX_ZOOM}",
             "--detect-shared-borders",
             "--no-feature-limit", "--no-tile-size-limit",
-            "--no-tiny-polygon-reduction-at-maximum-zoom",
+            "--no-tiny-polygon-reduction",  # small urban zones must survive at every zoom (the engine reads z8-12)
             "--buffer=8",
             "-P", tmp.name,
         ],
