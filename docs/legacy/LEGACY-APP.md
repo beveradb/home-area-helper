@@ -137,8 +137,8 @@ Copied to `~/Projects/beveradb/home-area-helper-hf1/` (outside git):
 
 - `hah-data/datasets/uk/` — `IMD_2019_WGS.*` (32,844 English LSOAs), `SG_SIMD_2016_WGS.*` (6,976 Scottish datazones)
 - `hah-data/datasets/europe/eurostat-cities-2019/` — Eurostat urban audit TSVs
-- `hah-data/caches/requests_cache.sqlite` — 249 cached TravelTime/Mapbox responses (useful as
-  reference isochrones when validating the new routing engine)
+- `hah-data/caches/requests_cache.sqlite` — 253 cached TravelTime isochrones (+3 Mapbox), extracted
+  with parameters to `reference-isochrones/traveltime-cache.geojson` for benchmarking the new engine
 - `hah-data/.env` — Mapbox, TravelTime, Google keys (Mapbox and TravelTime still valid on 2026-11-28)
 
 ## Running it locally (for reference)
