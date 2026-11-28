@@ -35,6 +35,26 @@ def reverse_times(g, target: int) -> dict[int, float]:
     return dist
 
 
+def write_zone_fixture() -> None:
+    """Three zones around the fixture network: an English square, a Welsh square with a
+    hole (the hole has no zone), and a Scottish-coded square, so filters can be checked
+    across nations with different indicator sets."""
+    from hah.zones.build import write_pmtiles
+
+    def sq(x, y, d):
+        return [[x, y], [x + d, y], [x + d, y + d], [x, y + d], [x, y]]
+
+    feats = [
+        {"type": "Feature", "properties": {"c": "E1", "n": "Eng", "nat": "eng", "overall": 8, "income": 3},
+         "geometry": {"type": "Polygon", "coordinates": [sq(-0.2600, 52.5650, 0.0100)]}},
+        {"type": "Feature", "properties": {"c": "W1", "n": "Wal", "nat": "wal", "overall": 4, "income": 9, "housing": 7},
+         "geometry": {"type": "Polygon", "coordinates": [sq(-0.2500, 52.5650, 0.0100), sq(-0.2470, 52.5680, 0.0040)[::-1]]}},
+        {"type": "Feature", "properties": {"c": "S1", "n": "Sco", "nat": "sco", "overall": 10, "housing": 2},
+         "geometry": {"type": "Polygon", "coordinates": [sq(-0.2600, 52.5750, 0.0200)]}},
+    ]
+    write_pmtiles(feats, OUT / "zones.pmtiles")
+
+
 def main() -> None:
     shutil.rmtree(OUT, ignore_errors=True)
     ways = read_ways(ROOT / "pipeline/tests/fixtures/osm/tiny.osm")
@@ -53,6 +73,7 @@ def main() -> None:
             ],
         }
     (OUT / "expected.json").write_text(json.dumps(expected, indent=1))
+    write_zone_fixture()
     print("wrote", OUT)
 
 

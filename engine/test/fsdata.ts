@@ -19,3 +19,24 @@ export class FsDataSource implements DataSource {
 }
 
 export const FIXTURE = new URL("./fixtures/tiny", import.meta.url).pathname;
+
+import { open } from "node:fs/promises";
+import type { RangeResponse, Source } from "pmtiles";
+
+/** PMTiles Source reading byte ranges from a local file. */
+export class FilePMTilesSource implements Source {
+  constructor(readonly path: string) {}
+  getKey(): string {
+    return this.path;
+  }
+  async getBytes(offset: number, length: number): Promise<RangeResponse> {
+    const fh = await open(this.path, "r");
+    try {
+      const buf = Buffer.alloc(length);
+      const { bytesRead } = await fh.read(buf, 0, length, offset);
+      return { data: buf.buffer.slice(buf.byteOffset, buf.byteOffset + bytesRead) };
+    } finally {
+      await fh.close();
+    }
+  }
+}
