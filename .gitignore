@@ -19,3 +19,4 @@ __pycache__/
 .coverage
 # pipeline outputs (published to R2, never committed)
 pipeline/out/
+bench/last-scores.json

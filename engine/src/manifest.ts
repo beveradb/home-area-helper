@@ -33,7 +33,7 @@ export interface RegionManifest {
   modes: Record<Mode, ModeMeta>;
   roads: RoadsMeta;
   /** Per-mode tuning overrides (class factors etc.); engine defaults otherwise. */
-  tuning?: Partial<Record<RoadMode, { classFactor?: number[]; urbanFactor?: number; offNetworkCapS?: number }>>;
+  tuning?: Partial<Record<RoadMode, { classFactor?: number[]; urbanFactor?: number; offNetworkCapS?: number; closeRadiusM?: number }>>;
   zones: {
     file: string;
     layer: string;

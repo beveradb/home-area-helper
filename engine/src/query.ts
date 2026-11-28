@@ -12,6 +12,7 @@ import { contourMask, maskToPolygonsM, polygonAreaM2, polygonsToLngLat } from ".
 import type { DataSource } from "./data";
 import { type LngLat, LocalProjection } from "./geo";
 import { type BBoxM, emptyBBox, Grid, gridForBBox, unionBBox } from "./grid";
+import { closeMask } from "./morph";
 import { ROAD_MODES, type Mode, type RegionManifest } from "./manifest";
 import type { RoadMode } from "./roads";
 import { computeReach, DEFAULT_TUNING, type ModeTuning, rasterizeReach, type Reach } from "./surface";
@@ -76,6 +77,7 @@ export class QueryEngine {
       this.tuning[m] = {
         ...d,
         offNetworkCapS: o.offNetworkCapS ?? d.offNetworkCapS,
+        closeRadiusM: o.closeRadiusM ?? d.closeRadiusM,
         costs: { classFactor: o.classFactor ?? d.costs.classFactor, urbanFactor: o.urbanFactor ?? d.costs.urbanFactor },
       };
     }
@@ -177,8 +179,9 @@ export class QueryEngine {
     const travel = new Uint8Array(grid.size);
     for (const [m, min, r] of reaches) {
       const secs = rasterizeReach(r, grid, min * 60);
-      const mm = new Uint8Array(grid.size);
+      let mm: Uint8Array = new Uint8Array(grid.size);
       for (let c = 0; c < mm.length; c++) if (secs[c] <= min * 60) mm[c] = 1;
+      mm = closeMask(mm, grid, this.tuning[m].closeRadiusM);
       modePolys[m] = contourMask(mm, grid);
       for (let c = 0; c < mm.length; c++) travel[c] |= mm[c];
     }

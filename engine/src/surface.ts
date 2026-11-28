@@ -28,13 +28,15 @@ export interface ModeTuning {
   offNetworkCapS: number;
   /** Graph nodes within this distance of the target all become sources. */
   snapRadiusM: number;
+  /** Morphological closing radius for the mode's area (fills gaps between nearby roads). */
+  closeRadiusM: number;
 }
 
 const ones = () => new Array(16).fill(1);
 export const DEFAULT_TUNING: Record<RoadMode, ModeTuning> = {
-  walk: { costs: { classFactor: ones(), urbanFactor: 1 }, offNetworkCapS: 240, snapRadiusM: 120 },
-  cycle: { costs: { classFactor: ones(), urbanFactor: 1 }, offNetworkCapS: 180, snapRadiusM: 120 },
-  drive: { costs: { classFactor: ones(), urbanFactor: 1 }, offNetworkCapS: 120, snapRadiusM: 150 },
+  walk: { costs: { classFactor: ones(), urbanFactor: 1 }, offNetworkCapS: 240, snapRadiusM: 120, closeRadiusM: 60 },
+  cycle: { costs: { classFactor: ones(), urbanFactor: 1 }, offNetworkCapS: 180, snapRadiusM: 120, closeRadiusM: 150 },
+  drive: { costs: { classFactor: ones(), urbanFactor: 1 }, offNetworkCapS: 120, snapRadiusM: 150, closeRadiusM: 400 },
 };
 
 const NO_PARK = new Set([0, 9]); // motorway, link roads
