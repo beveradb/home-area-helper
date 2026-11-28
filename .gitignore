@@ -1,8 +1,24 @@
 .DS_Store
-mapbox-polygon-temp.html
-__pycache__
-*.pyc
-*.swp
 .idea
-caches/*
-datasets/*/*
+.vscode
+node_modules/
+dist/
+coverage/
+.playwright-mcp/
+playwright-report/
+test-results/
+*.log
+.env
+.env.*
+!.env.example
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.coverage
+# pipeline outputs (published to R2, never committed)
+pipeline/out*/
+bench/last-scores.json
+app/dist-e2e/
+engine/bench/tune-*

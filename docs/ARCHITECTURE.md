@@ -1,0 +1,117 @@
+# Architecture
+
+How homearea.info works, why it's built this way, and where to change things. The design
+decisions are recorded in `docs/superpowers/specs/2026-11-28-static-rebuild-design.md`.
+
+## System overview
+
+```
+ OFFLINE (a Mac, monthly)                                         PUBLIC SOURCES
+ ┌──────────────────────────────────────────────────────────┐    Geofabrik GB OSM extract
+ │ pipeline/  `uv run hah build gb`                          │◄── IoD2025 · WIMD 2025 · SIMD 2020v2
+ │  zones → roads → geocode → basemap → manifest            │    ONS LSOA21 · SG data zones 2011
+ │ `uv run hah publish gb`  (rclone → R2, validate, flip)   │    OS Code-Point Open · Protomaps build
+ └────────────────────┬─────────────────────────────────────┘
+                      ▼
+ ┌──────────────────────────────────────────────────────────┐
+ │ R2 bucket homearea-data  →  https://data.homearea.info    │  edge-cached (zone cache rule),
+ │  regions.json  (pointer, 5 min)                           │  CORS *, gzip Content-Encoding
+ │  gb/<version>/manifest.json · zones.pmtiles ·             │  for json/bin/pbf
+ │    roads/{walk,cycle,drive}/z/x/y.bin · geocode/… ·        │
+ │    basemap/gb.pmtiles + fonts + sprites   (immutable)      │
+ └────────────────────┬─────────────────────────────────────┘
+                      ▼  fetch + HTTP range requests
+ ┌──────────────────────────────────────────────────────────┐
+ │ Cloudflare Pages: https://homearea.info  (app/)           │
+ │  React UI · MapLibre (pmtiles protocol)                   │
+ │  Web Worker: engine/  QueryEngine                          │
+ └──────────────────────────────────────────────────────────┘
+```
+
+There is no server-side code. hf1/hf2 aren't involved at runtime.
+
+## The query, step by step (`engine/src/query.ts`)
+
+For each target:
+
+1. **Snap** the pin to the road graph (`surface.ts:snapToGraph`): every usable node within
+   ~120 m becomes a source, costed at walking speed; failing that the nearest within 2 km;
+   failing that, "no roads near this point". For driving, motorway and slip-road nodes are
+   not usable (you can't start or stop there).
+2. **Arrive-by search** (`dijkstra.ts`): Dijkstra over *incoming* edges gives, for every
+   node, the time to travel from it to the target. Tiles load lazily as the frontier
+   reaches them; edges into unloaded tiles are parked and replayed once loaded
+   (label-correcting, so late improvements propagate). Edge times are free-flow times from
+   the pipeline × a per-road-class factor from the manifest's `tuning` (peak traffic).
+3. **Rasterise** (`surface.ts:rasterizeReach`) onto a local metre grid sized from what was
+   actually reached (≤ 2.5M cells, ≥ 15 m cells): node times plus samples along every edge,
+   then a capped walk off the network (two-pass chamfer transform).
+4. **Per-mode mask**: cells within the time limit, then a morphological **closing**
+   (`morph.ts`) that fills gaps between nearby reachable roads without growing the edge. The
+   union over modes is the travel area. No modes: a circle of the fallback radius.
+5. **Max radius** circle, if set.
+6. **Deprivation** (`zones.ts`): decode the zone vector tiles covering the grid (zoom chosen
+   from the cell size), scanline-fill each zone's index into a raster, then a lookup per zone
+   turns filters into a mask. A zone whose nation doesn't publish a filtered indicator fails
+   that filter.
+7. Mask = travel ∧ radius ∧ zones → **contours** (`contour.ts`, d3-contour; holes kept,
+   fragments < 2 ha dropped, simplified to half a cell).
+
+Then targets are resampled onto one grid and combined with AND ("near all of them", the
+default) or OR. If the result is empty, `emptyBecause` names the limit or filter responsible.
+
+Searches, zone rasters and per-mode results are memoised in the worker: one search at 30 min
+answers 20 min; changing a filter re-runs only steps 6–7. After the first search the app
+re-runs automatically (debounced) as inputs change.
+
+### Portal links (`portals.ts`)
+
+Each portal accepts one polygon per search, as a Google encoded polyline. For each separate
+part (largest first, up to 8) the polygon's holes are joined to the outer ring with zero-width
+"keyhole" slits, so excluded neighbourhoods stay excluded, and the ring is simplified until
+the URL-encoded polyline fits the portal's budget.
+
+## Data formats
+
+See [DATA.md](DATA.md) for the full contract: manifest, tile formats, geocoder shards.
+
+## Why these choices
+
+- **Fully static, computed in the browser**: no keys to expire (the 2019 site died when its
+  Google key did), no rate limits, free at any traffic level, survives everything being off.
+  The cost is a few MB of tiles per new area searched, cached by the browser and Cloudflare.
+- **Raster algebra instead of polygon booleans**: the old app spent most of its time in
+  shapely unions and "connecting line" joins. Grids make AND/OR/closing O(cells), robust to
+  invalid geometry, and keep holes.
+- **Arrive-by**: commuters care when they arrive. Road graphs are stored as incoming-edge
+  CSR so the reverse search is the natural one.
+- **One canonical indicator set**: each nation's domains map onto `overall, income,
+  employment, education, health, crime, access, housing, environment, safety`; the UI shows
+  only what the region publishes and says which nations lack an indicator.
+- **Self-hosted basemap** (Protomaps extract on R2) instead of a tile service: no third party.
+
+## Performance (measured 2026-11-28, M-series Mac, Chrome, data from localhost)
+
+| Query | First run | Data fetched (uncompressed) |
+|---|---|---|
+| Peterborough station, 20 min walk + cycle + drive, overall ≥ 7 | 2.5 s | 5.2 MB |
+| Glasgow Central 45 min drive + crime ≥ 6, and Edinburgh Waverley 40 min drive + income ≥ 5 | 1.8–3.1 s | 10.7 MB |
+| Engine alone, per walk / cycle / 20 min drive / 60 min drive (benchmark, Node) | 9–30 / 19–156 / ~100 / ~240 ms | |
+
+Over the network the data is gzip-compressed (about half the size above) and cached
+immutably by the browser and Cloudflare's edge, so repeat searches in an area are fast.
+The 2019 app took 9.6 s and 32 s for comparable queries (see legacy/LEGACY-APP.md).
+
+## Where things live
+
+| Concern | Code |
+|---|---|
+| OSM access/speed rules | `pipeline/hah/roads/profiles.py` |
+| Graph build / tiles | `pipeline/hah/roads/graph.py`, `tiles.py`; reader `engine/src/roads.ts` |
+| Deprivation readers / canonical ids | `pipeline/hah/zones/` |
+| Region adapter (GB) | `pipeline/hah/regions/gb.py`, tuning `gb_tuning.json` |
+| Travel-time model | `engine/src/dijkstra.ts`, `surface.ts`, `morph.ts` |
+| Combination, empty-reason | `engine/src/query.ts` |
+| Portal URLs | `engine/src/portals.ts` |
+| UI state, URLs, legacy import | `app/src/state/` |
+| Map rendering | `app/src/map/` |

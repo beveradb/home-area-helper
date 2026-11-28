@@ -1,0 +1,16 @@
+{
+ "regions": [
+  {
+   "id": "e2e",
+   "name": "Peterborough (test region)",
+   "version": "e2e",
+   "path": "e2e",
+   "bbox": [
+    -0.275,
+    52.56,
+    -0.225,
+    52.59
+   ]
+  }
+ ]
+}

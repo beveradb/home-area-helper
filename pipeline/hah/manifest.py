@@ -1,0 +1,55 @@
+"""Assemble a region's manifest.json from the per-step metadata files in its output dir."""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+from pathlib import Path
+
+import jsonschema
+
+SCHEMA = json.loads((Path(__file__).parent / "manifest.schema.json").read_text())
+
+MODES = {
+    "walk": {"label": "Walk", "enabled": True},
+    "cycle": {"label": "Cycle", "enabled": True},
+    "drive": {"label": "Drive", "enabled": True},
+    "bus": {"label": "Bus", "enabled": False, "note": "Coming soon"},
+    "coach": {"label": "Coach", "enabled": False, "note": "Coming soon"},
+    "train": {"label": "Train, Tube & tram", "enabled": False, "note": "Coming soon"},
+    "transit": {"label": "Any public transport", "enabled": False, "note": "Coming soon"},
+}
+
+
+def _read(path: Path) -> dict:
+    if not path.exists():
+        raise FileNotFoundError(f"{path} missing: run the step that produces it first")
+    return json.loads(path.read_text())
+
+
+def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, tuning: dict | None = None,
+                   portals: list[str], attribution: list[dict]) -> dict:
+    zones = _read(out_dir / "zones-meta.json")
+    roads = _read(out_dir / "roads" / "roads-meta.json")
+    basemap = _read(out_dir / "basemap" / "basemap-meta.json")
+    manifest = {
+        "id": region["id"],
+        "name": region["name"],
+        "version": version or dt.date.today().isoformat(),
+        "builtAt": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
+        "bbox": region["bbox"],
+        "defaultView": region["defaultView"],
+        "units": region["units"],
+        "arriveBy": "09:00",
+        "modes": MODES,
+        "roads": {m: {"z": v["z"], "maxSpeedMs": v["maxSpeedMs"]} for m, v in roads.items()},
+        "tuning": tuning or {},
+        "zones": {"file": "zones.pmtiles", **{k: zones[k] for k in ("layer", "minzoom", "maxzoom", "indicators", "nations", "decileNote")}},
+        "geocode": {"postcodes": "geocode/pc/{outward}.json", "names": "geocode/names/{key}.json"},
+        "basemap": {k: basemap[k] for k in ("file", "glyphs", "sprite", "maxzoom")},
+        "portals": portals,
+        "attribution": attribution,
+    }
+    jsonschema.validate(manifest, SCHEMA)
+    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=1))
+    return manifest

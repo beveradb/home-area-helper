@@ -1,0 +1,20 @@
+{
+  "name": "homearea",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Home Area Helper: find where to live from travel time and deprivation data (static, Cloudflare-hosted)",
+  "workspaces": [
+    "engine",
+    "app"
+  ],
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "license": "MIT",
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "fsevents@2.3.3": true
+  }
+}

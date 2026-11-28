@@ -1,0 +1,182 @@
+"""Static geocoder files: postcode lookups and a place-name gazetteer, sharded for the browser.
+
+- ``geocode/pc/<OUTWARD>.json``: ``{"CB21TN": [lon, lat], ...}`` (postcode without spaces)
+- ``geocode/names/<kk>.json``: ``[[name, kind, lon, lat, rank, context], ...]`` sorted by rank
+  descending, where ``kk`` is the first two characters of a normalised word of the name; each
+  entry is listed under every word so "waverley" finds "Edinburgh Waverley".
+"""
+
+from __future__ import annotations
+
+import csv
+import io
+import json
+import math
+import re
+import unicodedata
+import zipfile
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+import osmium
+from pyproj import Transformer
+
+PLACE_RANK = {"city": 100_000, "town": 20_000, "suburb": 5_000, "quarter": 3_000, "village": 1_000,
+              "neighbourhood": 500, "hamlet": 100}
+POI_RANK = {"station": 30_000, "university": 15_000, "hospital": 8_000}
+CONTEXT_KINDS = {"city", "town"}
+
+
+def normalise(text: str) -> str:
+    """Lowercase ASCII letters/digits and single spaces ('St. Albans' -> 'st albans')."""
+    t = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+    t = re.sub(r"[^a-z0-9]+", " ", t)
+    return t.strip()
+
+
+def shard_keys(name: str) -> set[str]:
+    return {w[:2] for w in normalise(name).split() if len(w) >= 2}
+
+
+def postcode_key(pc: str) -> tuple[str, str]:
+    """('CB2 1TN') -> ('CB2', 'CB21TN')."""
+    full = re.sub(r"\s+", "", pc.upper())
+    return full[:-3], full
+
+
+def build_postcodes(codepoint_zip: Path, out_dir: Path) -> dict:
+    to_wgs = Transformer.from_crs("EPSG:27700", "EPSG:4326", always_xy=True)
+    shards: dict[str, dict[str, list[float]]] = defaultdict(dict)
+    n = 0
+    with zipfile.ZipFile(codepoint_zip) as z:
+        for name in z.namelist():
+            if not (name.startswith("Data/CSV/") and name.endswith(".csv")):
+                continue
+            rows = list(csv.reader(io.TextIOWrapper(z.open(name), encoding="utf-8")))
+            if not rows:
+                continue
+            e = np.array([float(r[2]) for r in rows])
+            nn = np.array([float(r[3]) for r in rows])
+            ok = (e > 0) & (nn > 0)  # quality 90 rows have no coordinates
+            lon, lat = to_wgs.transform(e, nn)
+            for r, lo, la, good in zip(rows, lon, lat, ok):
+                if not good:
+                    continue
+                outward, full = postcode_key(r[0])
+                shards[outward][full] = [round(float(lo), 5), round(float(la), 5)]
+                n += 1
+    pc_dir = out_dir / "geocode" / "pc"
+    pc_dir.mkdir(parents=True, exist_ok=True)
+    for outward, entries in shards.items():
+        (pc_dir / f"{outward}.json").write_text(json.dumps(entries, separators=(",", ":")))
+    return {"postcodes": n, "outwards": len(shards)}
+
+
+class _PlaceHandler:
+    """Collects named places, stations, universities and hospitals from an OSM extract."""
+
+    def __init__(self) -> None:
+        self.entries: list[list] = []
+
+    def add(self, tags, kind: str, lon: float, lat: float) -> None:
+        name = tags.get("name")
+        if not name:
+            return
+        rank = PLACE_RANK.get(kind) or POI_RANK.get(kind, 100)
+        pop = tags.get("population", "")
+        if kind in PLACE_RANK and pop.replace(",", "").isdigit():
+            rank = max(rank, int(pop.replace(",", "")))
+        self.entries.append([name, kind, round(lon, 5), round(lat, 5), rank])
+
+    def classify(self, tags) -> str | None:
+        place = tags.get("place")
+        if place in PLACE_RANK:
+            return place
+        if tags.get("railway") == "station" or (tags.get("public_transport") == "station" and tags.get("train") == "yes"):
+            return "station"
+        amenity = tags.get("amenity")
+        if amenity in ("university", "hospital"):
+            return amenity
+        return None
+
+
+def read_places(pbf: Path) -> list[list]:
+    h = _PlaceHandler()
+    fp = osmium.FileProcessor(str(pbf), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(
+        osmium.filter.TagFilter(("place", "city"), ("place", "town"), ("place", "village"), ("place", "suburb"),
+                                ("place", "quarter"), ("place", "neighbourhood"), ("place", "hamlet"),
+                                ("railway", "station"), ("public_transport", "station"),
+                                ("amenity", "university"), ("amenity", "hospital"))
+    )
+    for obj in fp:
+        kind = h.classify(obj.tags)
+        if kind is None:
+            continue
+        if obj.is_node():
+            h.add(obj.tags, kind, obj.location.lon, obj.location.lat)
+        elif obj.is_way():
+            pts = [(nd.lon, nd.lat) for nd in obj.nodes if nd.location.valid()]
+            if pts:
+                h.add(obj.tags, kind, sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
+    return dedupe(h.entries)
+
+
+def dedupe(entries: list[list]) -> list[list]:
+    """Drop repeats of the same name+kind within ~1 km (station mapped as node and area, etc.)."""
+    seen: dict[tuple[str, str], list[tuple[float, float]]] = defaultdict(list)
+    out = []
+    for e in sorted(entries, key=lambda e: -e[4]):
+        key = (normalise(e[0]), e[1])
+        if any(abs(e[2] - lo) < 0.015 and abs(e[3] - la) < 0.01 for lo, la in seen[key]):
+            continue
+        seen[key].append((e[2], e[3]))
+        out.append(e)
+    return out
+
+
+def add_context(entries: list[list], max_km: float = 25.0) -> None:
+    """Append a nearby city/town name for disambiguation ("Newport, near Cardiff").
+
+    Places (villages, suburbs...) take the nearest *bigger* city/town. Stations, universities
+    and hospitals take the nearest city/town; if that town's name is already in theirs
+    ("Peterborough station") the context is left empty rather than naming a further town.
+    """
+    towns = [e for e in entries if e[1] in CONTEXT_KINDS]
+    cell = 0.25
+    grid: dict[tuple[int, int], list[list]] = defaultdict(list)
+    for t in towns:
+        grid[(int(t[2] // cell), int(t[3] // cell))].append(t)
+    for e in entries:
+        is_place = e[1] in PLACE_RANK
+        gx, gy = int(e[2] // cell), int(e[3] // cell)
+        best, best_score = None, float("inf")
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for t in grid.get((gx + dx, gy + dy), ()):
+                    if t is e or (is_place and t[4] <= e[4]):
+                        continue
+                    d = math.hypot((t[2] - e[2]) * 111 * math.cos(math.radians(e[3])), (t[3] - e[3]) * 111)
+                    if d > max_km:
+                        continue
+                    # prefer bigger places a little: a city 10 km away beats a town 8 km away
+                    score = d / (1 + math.log10(max(t[4], 10)) / 10)
+                    if score < best_score:
+                        best, best_score = t, score
+        ctx = best[0] if best else ""
+        if ctx and normalise(ctx) in normalise(e[0]):
+            ctx = ""
+        e.append(ctx)
+
+
+def write_gazetteer(entries: list[list], out_dir: Path) -> dict:
+    shards: dict[str, list[list]] = defaultdict(list)
+    for e in entries:
+        for k in shard_keys(e[0]):
+            shards[k].append(e)
+    names_dir = out_dir / "geocode" / "names"
+    names_dir.mkdir(parents=True, exist_ok=True)
+    for k, items in shards.items():
+        items.sort(key=lambda e: -e[4])
+        (names_dir / f"{k}.json").write_text(json.dumps(items, separators=(",", ":"), ensure_ascii=False))
+    return {"names": len(entries), "shards": len(shards)}

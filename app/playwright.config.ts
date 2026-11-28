@@ -1,0 +1,26 @@
+import { defineConfig, devices } from "@playwright/test";
+
+const DATA_PORT = 8799;
+const APP_PORT = 4317;
+
+export default defineConfig({
+  testDir: "e2e",
+  testMatch: /.*\.spec\.ts/,
+  testIgnore: /prod\.spec\.ts/,
+  timeout: 60_000,
+  retries: process.env.CI ? 1 : 0,
+  use: { baseURL: `http://localhost:${APP_PORT}`, trace: "retain-on-failure" },
+  projects: [
+    { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1400, height: 900 } } },
+    { name: "mobile", use: { ...devices["Pixel 7"] }, testMatch: /mobile\.spec\.ts/ },
+  ],
+  webServer: [
+    { command: `node e2e/serve-data.mjs`, port: DATA_PORT, env: { PORT: String(DATA_PORT) }, reuseExistingServer: !process.env.CI },
+    {
+      command: `VITE_DATA_URL=http://localhost:${DATA_PORT} npx vite build --outDir dist-e2e && npx vite preview --outDir dist-e2e --port ${APP_PORT} --strictPort`,
+      port: APP_PORT,
+      timeout: 120_000,
+      reuseExistingServer: !process.env.CI,
+    },
+  ],
+});

@@ -1,28 +1,66 @@
-# Home area helper
+# Home Area Helper
 
-If you've ever been looking for a property to rent or buy, but:
-- You know what town/city you want to live in, but you're unsure which areas of that city to look in?
-- You want to live in a safe area, but all you have to go on is your gut feeling about which areas are good/bad, or other peoples' anecdotal experiences? ("Oh yeah I lived in X for a bit, it was ok!", "Oh don't stay there, my cousin stays there and she got broken into last year"...)
-- You know there's a location which you want to commute to (e.g. a workplace), and you know what your personal tolerance for commute time is, but it's hard to know what areas of the city meet those criteria unless you're super familiar with that city?
-- You've seen the property search sites which let you draw a shape for the region you want to search in, but you're not sure what shape to draw because you don't know the area well enough?
+**https://homearea.info**: find where to live from your commute and the neighbourhoods
+around it, then search those areas for homes on Zoopla, Rightmove or OnTheMarket.
 
-Well, this tool is here to help solve that, with data! 😎
+You add the places you need to get to (a workplace, a station, a school), how long you're
+willing to travel to arrive there by 9am (walking, cycling, driving; public transport is
+coming), and how deprived you're willing for the neighbourhood to be, overall or on any
+of the official domains (income, crime, health, education, access to services, housing,
+living environment). The site draws the area that meets all of that, and gives you a
+property-portal link for each part of it, so you can set up alerts for new listings there.
 
-Latest release hosted on Heroku here: <https://homearea.info>
+It covers Great Britain: England (IoD2025), Wales (WIMD 2025) and Scotland (SIMD 2020v2).
 
-This should help you generate a meaningful search area which factors in your personal preferences for:
+## How it works
 
-- Maximum walking time from a desired location (optional)
-- Maximum public transport travel time from a desired location (optional)
-- Maximum drive time from a desired location (optional)
-- Level of deprivation in the area (according to the Scottish Index of Multiple Deprivations (https://simd.scot) or English Index of Multiple Deprivations (http://dclgapps.communities.gov.uk/imd/iod_index.html)
+Everything is static and free to host:
 
-It'll generate shapes for each of those filters based on the parameters you specify, then find the intersection of all of those shapes, representing the area you want to search in:
+- A **data pipeline** (`pipeline/`, Python) turns open data (OpenStreetMap roads and places,
+  the deprivation indices, ONS/Scottish Government boundaries, OS Code-Point Open postcodes,
+  a Protomaps basemap) into compact files, published to Cloudflare R2 at `data.homearea.info`.
+- A **routing engine** (`engine/`, TypeScript) runs in a Web Worker in your browser. It
+  searches backwards from each target over tiled road graphs to find how long it takes to
+  arrive from every point, rasterises that onto a grid together with the deprivation zones,
+  combines targets, and draws the result as polygons.
+- The **app** (`app/`, React + MapLibre) is a static site on Cloudflare Pages.
 
-![alt text](https://github.com/beveradb/home-area-helper/blob/master/screenshots/web-ui-example-1.png?raw=true "Web UI")
+No server, no API keys, no tracking; the site keeps working if every third party (and the
+author's home server) is down. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-It'll then produce an encoded URL which is compatible with the leading property search site in the UK, Zoopla, and launch that in a web browser for your convenience:
+## Repository layout
 
-![alt text](https://github.com/beveradb/home-area-helper/blob/master/screenshots/web-ui-example-3.png?raw=true "Zoopla Output")
+| Path | What |
+|---|---|
+| `pipeline/` | `hah` CLI: build, serve and publish region data ([docs/PIPELINE.md](docs/PIPELINE.md)) |
+| `engine/` | Routing, rasters, contours, portal links; unit tests and the accuracy benchmark |
+| `app/` | The website; unit tests and Playwright end-to-end tests |
+| `docs/` | Architecture, data contract, operations, accuracy, adding regions, legacy app |
 
-You can then set up an alert for that search on Zoopla's site so you get an immediate notification whenever a new property comes on the market in your budget in that area! 
+## Development
+
+```bash
+npm ci                                   # engine + app
+(cd pipeline && uv sync)                 # pipeline (needs osmium-tool, tippecanoe, pmtiles, gdal: brew install ...)
+
+npm test                                 # engine + app unit tests
+(cd pipeline && uv run pytest)           # pipeline tests
+(cd app && npx playwright test)          # end-to-end, against a committed test region
+
+# Run the app against real data you've built locally:
+(cd pipeline && uv run hah build gb && uv run hah serve)         # data on :8788
+(cd app && VITE_DATA_URL=http://localhost:8788 npm run dev)       # app on :5173
+```
+
+A quick development build of one county: `HAH_OSM_PBF=<county>.osm.pbf uv run hah build gb --out out-dev`.
+
+## History
+
+The 2019–2025 version was a Flask app using the TravelTime, Google and Mapbox APIs. It's
+documented in [docs/legacy/LEGACY-APP.md](docs/legacy/LEGACY-APP.md) and preserved at the git
+tag `legacy-flask-v0.7`. Links and saved searches made with it still open in the new site.
+
+## Licence
+
+Code: MIT. Data: see the site's "Data sources" section; OpenStreetMap data is © OpenStreetMap
+contributors (ODbL); deprivation data and boundaries are under the Open Government Licence v3.

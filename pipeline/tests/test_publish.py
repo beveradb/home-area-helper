@@ -1,0 +1,149 @@
+import gzip
+import json
+
+from hah.publish import stage
+from hah.serve import write_local_index
+
+
+def test_stage_splits_compressed_and_raw(tmp_path):
+    region = tmp_path / "out" / "gb"
+    (region / "roads/walk/12/1").mkdir(parents=True)
+    (region / "roads/walk/12/1/2.bin").write_bytes(b"HAHR" + b"\0" * 100)
+    (region / "manifest.json").write_text(json.dumps({"id": "gb"}))
+    (region / "zones-meta.json").write_text("{}")  # bookkeeping: not published
+    big = tmp_path / "big.pmtiles"
+    big.write_bytes(b"PMTiles" + b"\1" * 50)
+    (region / "basemap").mkdir()
+    (region / "basemap/gb.pmtiles").symlink_to(big)
+    staging = tmp_path / "stage"
+    staging.mkdir()
+    assert stage(region, staging) == (2, 1)
+    assert gzip.decompress((staging / "gz/roads/walk/12/1/2.bin").read_bytes()).startswith(b"HAHR")
+    assert (staging / "raw/basemap/gb.pmtiles").read_bytes().startswith(b"PMTiles")
+    assert not (staging / "gz/zones-meta.json").exists()
+
+
+def test_local_index(tmp_path):
+    (tmp_path / "gb").mkdir()
+    (tmp_path / "gb/manifest.json").write_text(json.dumps({"id": "gb", "name": "Great Britain", "version": "dev", "bbox": [0, 0, 1, 1]}))
+    (tmp_path / "empty").mkdir()
+    idx = write_local_index(tmp_path)
+    assert idx == {"regions": [{"id": "gb", "name": "Great Britain", "version": "dev", "path": "gb", "bbox": [0, 0, 1, 1]}]}
+
+
+import subprocess
+import types
+
+import pytest
+
+from hah import publish as pub
+
+
+class FakeR2:
+    """Stands in for `rclone` against an in-memory bucket."""
+
+    def __init__(self, objects=None, fail_cat=False):
+        self.objects = dict(objects or {})
+        self.fail_cat = fail_cat
+        self.copies = []
+
+    def run(self, cmd, capture_output=False, text=False, env=None, check=False):
+        op = cmd[1]
+        ok = types.SimpleNamespace(returncode=0, stdout="", stderr="")
+        if op == "cat":
+            key = cmd[2].split(":", 1)[1].split("/", 1)[1]
+            if self.fail_cat or key not in self.objects:
+                return types.SimpleNamespace(returncode=1, stdout="", stderr="boom" if self.fail_cat else "not found")
+            ok.stdout = self.objects[key]
+            return ok
+        if op == "lsf":
+            target = next(a for a in cmd if a.startswith("hahr2:"))
+            prefix = target.split(":", 1)[1].split("/", 1)[1]
+            names = [k[len(prefix):] for k in self.objects if k.startswith(prefix)]
+            if "--include" in cmd:
+                names = [n for n in names if n == cmd[cmd.index("--include") + 1]]
+            ok.stdout = "\n".join(sorted({n.split("/")[0] + ("/" if "/" in n else "") for n in names}))
+            return ok
+        if op == "copyto":
+            self.objects[cmd[3].split(":", 1)[1].split("/", 1)[1]] = open(cmd[2]).read()
+            return ok
+        if op == "copy":
+            self.copies.append(cmd[3])
+            return ok
+        if op == "purge":
+            prefix = cmd[2].split(":", 1)[1].split("/", 1)[1] + "/"
+            self.objects = {k: v for k, v in self.objects.items() if not k.startswith(prefix)}
+            return ok
+        raise AssertionError(cmd)
+
+
+@pytest.fixture
+def r2(monkeypatch):
+    fake = FakeR2()
+    monkeypatch.setattr(pub.subprocess, "run", fake.run)
+    monkeypatch.setattr(pub, "rclone_env", lambda: {})
+    monkeypatch.setattr(pub, "purge", lambda urls: None)
+    monkeypatch.setattr(pub, "validate", lambda url, m: None)
+    return fake
+
+
+def _built(tmp_path, version="2026-11-28"):
+    region = tmp_path / "out" / "gb"
+    region.mkdir(parents=True)
+    (region / "manifest.json").write_text(json.dumps({"id": "gb", "name": "GB", "version": version, "bbox": [0, 0, 1, 1]}))
+    return tmp_path / "out"
+
+
+def test_read_index_missing_is_first_publish_but_errors_abort(r2):
+    assert pub.read_index({}) == {"regions": []}
+    r2.objects["regions.json"] = "<html>oops"
+    with pytest.raises(pub.IndexReadError, match="not valid JSON"):
+        pub.read_index({})
+    r2.objects["regions.json"] = '{"regions": []}'
+    r2.fail_cat = True
+    with pytest.raises(pub.IndexReadError, match="could not read"):
+        pub.read_index({})
+
+
+def test_publish_flips_pointer_keeps_other_regions_and_records_previous(r2, tmp_path):
+    r2.objects["regions.json"] = json.dumps({"regions": [
+        {"id": "us-sc", "path": "us-sc/v1"}, {"id": "gb", "path": "gb/2026-10-01"}]})
+    r2.objects["gb/2026-10-01/manifest.json"] = "{}"
+    pub.publish(_built(tmp_path), "gb", None, prune=False)
+    idx = json.loads(r2.objects["regions.json"])
+    assert {r["id"] for r in idx["regions"]} == {"us-sc", "gb"}
+    gb = next(r for r in idx["regions"] if r["id"] == "gb")
+    assert gb["path"] == "gb/2026-11-28" and gb["previous"] == "gb/2026-10-01"
+    assert r2.copies == ["hahr2:homearea-data/gb/2026-11-28"] * 2
+
+
+def test_publish_refuses_to_overwrite_a_published_version(r2, tmp_path):
+    r2.objects["gb/2026-11-28/manifest.json"] = "{}"
+    with pytest.raises(SystemExit, match="already published"):
+        pub.publish(_built(tmp_path), "gb", None, prune=False)
+    assert r2.copies == []
+
+
+def test_publish_aborts_before_upload_when_index_unreadable(r2, tmp_path):
+    r2.objects["regions.json"] = "{}"
+    with pytest.raises(pub.IndexReadError):
+        pub.publish(_built(tmp_path), "gb", None)
+    assert r2.copies == []
+
+
+def test_rollback_swaps_and_checks_previous_exists(r2):
+    r2.objects["regions.json"] = json.dumps({"regions": [{"id": "gb", "path": "gb/b", "version": "b", "previous": "gb/a"}]})
+    with pytest.raises(SystemExit, match="no longer exists"):
+        pub.rollback("gb")
+    r2.objects["gb/a/manifest.json"] = "{}"
+    pub.rollback("gb")
+    gb = json.loads(r2.objects["regions.json"])["regions"][0]
+    assert (gb["path"], gb["previous"], gb["version"]) == ("gb/a", "gb/b", "a")
+
+
+def test_prune_keeps_live_and_previous(r2):
+    for v in ("a", "b", "c", "d", "e"):
+        r2.objects[f"gb/{v}/manifest.json"] = "{}"
+    pub.prune_versions("gb", {}, keep={"gb/e", "gb/a"})
+    left = sorted({k.split("/")[1] for k in r2.objects})
+    assert left == ["a", "c", "d", "e"]  # newest three + the protected one

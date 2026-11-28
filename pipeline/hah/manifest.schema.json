@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "homearea.info region manifest",
+  "type": "object",
+  "required": ["id", "name", "version", "builtAt", "bbox", "defaultView", "units", "arriveBy", "modes", "roads", "zones", "geocode", "basemap", "portals", "attribution"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$"},
+    "name": {"type": "string"},
+    "version": {"type": "string"},
+    "builtAt": {"type": "string"},
+    "bbox": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+    "defaultView": {
+      "type": "object",
+      "required": ["center", "zoom"],
+      "properties": {"center": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}, "zoom": {"type": "number"}}
+    },
+    "units": {"enum": ["imperial", "metric"]},
+    "arriveBy": {"type": "string", "pattern": "^\\d\\d:\\d\\d$"},
+    "modes": {
+      "type": "object",
+      "required": ["walk", "cycle", "drive", "bus", "coach", "train", "transit"],
+      "additionalProperties": {
+        "type": "object",
+        "required": ["label", "enabled"],
+        "properties": {"label": {"type": "string"}, "enabled": {"type": "boolean"}, "note": {"type": "string"}}
+      }
+    },
+    "roads": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["z", "maxSpeedMs"],
+        "properties": {"z": {"type": "integer", "minimum": 4, "maximum": 16}, "maxSpeedMs": {"type": "number", "exclusiveMinimum": 0}}
+      }
+    },
+    "tuning": {"type": "object"},
+    "zones": {
+      "type": "object",
+      "required": ["file", "layer", "minzoom", "maxzoom", "indicators", "nations", "decileNote"],
+      "properties": {
+        "indicators": {
+          "type": "array",
+          "items": {"type": "object", "required": ["id", "label", "nations"]}
+        }
+      }
+    },
+    "geocode": {"type": "object", "required": ["postcodes", "names"]},
+    "basemap": {"type": "object", "required": ["file", "glyphs", "sprite", "maxzoom"]},
+    "portals": {"type": "array", "items": {"enum": ["zoopla", "rightmove", "onthemarket"]}},
+    "attribution": {"type": "array", "items": {"type": "object", "required": ["text"]}}
+  }
+}
