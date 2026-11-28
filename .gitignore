@@ -20,3 +20,4 @@ __pycache__/
 # pipeline outputs (published to R2, never committed)
 pipeline/out/
 bench/last-scores.json
+app/dist-e2e/

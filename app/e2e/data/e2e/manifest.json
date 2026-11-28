@@ -1,0 +1,190 @@
+{
+ "id": "e2e",
+ "name": "Peterborough (test region)",
+ "version": "e2e",
+ "builtAt": "2026-11-28T00:00:00+00:00",
+ "bbox": [
+  -0.275,
+  52.56,
+  -0.225,
+  52.59
+ ],
+ "defaultView": {
+  "center": [
+   -0.25,
+   52.575
+  ],
+  "zoom": 12
+ },
+ "units": "imperial",
+ "arriveBy": "09:00",
+ "modes": {
+  "walk": {
+   "label": "Walk",
+   "enabled": true
+  },
+  "cycle": {
+   "label": "Cycle",
+   "enabled": true
+  },
+  "drive": {
+   "label": "Drive",
+   "enabled": true
+  },
+  "bus": {
+   "label": "Bus",
+   "enabled": false,
+   "note": "Coming soon"
+  },
+  "coach": {
+   "label": "Coach",
+   "enabled": false,
+   "note": "Coming soon"
+  },
+  "train": {
+   "label": "Train, Tube & tram",
+   "enabled": false,
+   "note": "Coming soon"
+  },
+  "transit": {
+   "label": "Any public transport",
+   "enabled": false,
+   "note": "Coming soon"
+  }
+ },
+ "roads": {
+  "walk": {
+   "z": 12,
+   "maxSpeedMs": 1.34
+  },
+  "cycle": {
+   "z": 11,
+   "maxSpeedMs": 4.4
+  },
+  "drive": {
+   "z": 9,
+   "maxSpeedMs": 31.11111111111111
+  }
+ },
+ "tuning": {},
+ "zones": {
+  "file": "zones.pmtiles",
+  "layer": "zones",
+  "minzoom": 8,
+  "maxzoom": 12,
+  "indicators": [
+   {
+    "id": "overall",
+    "label": "Overall deprivation",
+    "nations": {
+     "eng": "IMD 2025",
+     "wal": "WIMD 2025",
+     "sco": "SIMD 2020v2"
+    }
+   },
+   {
+    "id": "income",
+    "label": "Income",
+    "nations": {
+     "eng": "Income",
+     "wal": "Income",
+     "sco": "Income"
+    }
+   },
+   {
+    "id": "employment",
+    "label": "Employment",
+    "nations": {
+     "eng": "Employment",
+     "wal": "Employment",
+     "sco": "Employment"
+    }
+   },
+   {
+    "id": "education",
+    "label": "Education & skills",
+    "nations": {
+     "eng": "Education, Skills and Training",
+     "wal": "Education",
+     "sco": "Education, Skills and Training"
+    }
+   },
+   {
+    "id": "health",
+    "label": "Health",
+    "nations": {
+     "eng": "Health Deprivation and Disability",
+     "wal": "Health",
+     "sco": "Health"
+    }
+   },
+   {
+    "id": "crime",
+    "label": "Crime",
+    "nations": {
+     "eng": "Crime",
+     "sco": "Crime"
+    }
+   },
+   {
+    "id": "access",
+    "label": "Access to services",
+    "nations": {
+     "eng": "Barriers to Housing and Services",
+     "wal": "Access to services",
+     "sco": "Geographic Access to Services"
+    }
+   },
+   {
+    "id": "housing",
+    "label": "Housing",
+    "nations": {
+     "wal": "Housing",
+     "sco": "Housing"
+    }
+   },
+   {
+    "id": "environment",
+    "label": "Living environment",
+    "nations": {
+     "eng": "Living Environment",
+     "wal": "Physical environment"
+    }
+   },
+   {
+    "id": "safety",
+    "label": "Community safety",
+    "nations": {
+     "wal": "Community safety"
+    }
+   }
+  ],
+  "decileNote": "Deciles run 1 (most deprived 10%) to 10 (least deprived 10%) and are relative within each nation: England, Wales and Scotland each rank their own areas.",
+  "nations": {
+   "eng": {
+    "name": "England",
+    "zones": 38
+   }
+  }
+ },
+ "geocode": {
+  "postcodes": "geocode/pc/{outward}.json",
+  "names": "geocode/names/{key}.json"
+ },
+ "basemap": {
+  "file": "basemap/none.pmtiles",
+  "glyphs": "basemap/fonts/{fontstack}/{range}.pbf",
+  "sprite": "basemap/sprites/v4",
+  "maxzoom": 13
+ },
+ "portals": [
+  "zoopla",
+  "rightmove",
+  "onthemarket"
+ ],
+ "attribution": [
+  {
+   "text": "\u00a9 OpenStreetMap contributors"
+  }
+ ]
+}
