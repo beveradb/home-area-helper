@@ -147,3 +147,14 @@ def test_prune_keeps_live_and_previous(r2):
     pub.prune_versions("gb", {}, keep={"gb/e", "gb/a"})
     left = sorted({k.split("/")[1] for k in r2.objects})
     assert left == ["a", "c", "d", "e"]  # newest three + the protected one
+
+
+def test_stage_refuses_objects_too_big_for_the_edge(tmp_path, monkeypatch):
+    region = tmp_path / "out" / "gb"
+    region.mkdir(parents=True)
+    (region / "big.pmtiles").write_bytes(b"x" * 10)
+    monkeypatch.setattr(pub, "MAX_OBJECT_BYTES", 5)
+    staging = tmp_path / "stage"
+    staging.mkdir()
+    with pytest.raises(SystemExit, match="aren't edge-cached"):
+        stage(region, staging)

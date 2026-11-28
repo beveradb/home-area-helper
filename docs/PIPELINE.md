@@ -85,6 +85,6 @@ First full build, 2026-11-28 (M-series Mac, 36 GB RAM; peak RSS 7.3 GB):
 | roads: cycle (z11) | 1 min 15 s | 9.8M nodes, 21.0M edges, 2,179 tiles, 276 MB raw / 145 MB gzip |
 | roads: drive (z10) | 35 s | 5.4M nodes, 11.3M edges, 613 tiles, 149 MB raw / 78 MB gzip (largest tile, central London, 4.1 MB raw) |
 | geocode | 1 min 35 s | 1,748,497 postcodes in 2,863 outward shards; 53,292 place names in 352 shards |
-| basemap | 1 min | Protomaps z0–13 extract, 746 MB |
+| basemap | 1 min | Protomaps z0–12 extract, 350 MB (z13 was 746 MB: over the edge-cache limit) |
 | publish | 7 min 40 s | 15,015 objects, 1.25 GB in R2 |
 <!-- buildlog:end -->
