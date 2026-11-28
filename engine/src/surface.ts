@@ -122,10 +122,14 @@ export async function computeReach(
   return { mode, target, limitS, graph: g, seconds: res.seconds, tuning, bbox, settled: res.settled };
 }
 
-/** Write a reach onto `grid` as seconds-to-target (Float32, Infinity = unreachable). */
-export function rasterizeReach(reach: Reach, grid: Grid): Float32Array {
+/**
+ * Write a reach onto `grid` as seconds-to-target (Float32, Infinity = unreachable). `limitS`
+ * may be lower than the limit the reach was computed with, so one search serves smaller limits.
+ */
+export function rasterizeReach(reach: Reach, grid: Grid, limitS: number = reach.limitS): Float32Array {
+  if (limitS > reach.limitS) throw new Error("rasterizeReach: limit exceeds the computed reach");
   const out = new Float32Array(grid.size).fill(Infinity);
-  const { graph: g, seconds, limitS, mode } = reach;
+  const { graph: g, seconds, mode } = reach;
   const proj = grid.proj;
   const step = grid.cellM * 0.7;
   const put = (x: number, y: number, t: number) => {
