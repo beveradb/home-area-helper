@@ -29,6 +29,7 @@ export function legacyToSearch(raw: LegacySearch): SearchState | null {
   const list = Array.isArray(raw) ? raw : raw?.targets;
   if (!Array.isArray(list) || !list.length) return null;
   const targets = list
+    .slice(0, 6)
     .filter((t) => t && typeof t === "object" && String(t.target ?? "").trim())
     .map((t) => {
       const modes: Record<string, number> = {};
@@ -36,12 +37,12 @@ export function legacyToSearch(raw: LegacySearch): SearchState | null {
       const filters: Record<string, number> = {};
       for (const [k, f] of Object.entries(FILTER_KEYS)) if (num(t[k]) > 0) filters[f] = Math.min(10, Math.round(num(t[k])));
       return newTarget({
-        label: String(t.target).trim(),
+        label: String(t.target).trim().slice(0, 200),
         at: null, // geocoded on load
         modes,
         filters,
-        fallbackMiles: num(t.fallbackradius) > 0 ? num(t.fallbackradius) : 1,
-        maxMiles: num(t.maxradius) > 0 ? num(t.maxradius) : 0,
+        fallbackMiles: num(t.fallbackradius) > 0 ? Math.min(30, num(t.fallbackradius)) : 1,
+        maxMiles: num(t.maxradius) > 0 ? Math.min(100, num(t.maxradius)) : 0,
       });
     });
   if (!targets.length) return null;

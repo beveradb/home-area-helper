@@ -5,6 +5,12 @@ on:
   push:
     branches: [master]
 
+# One run per branch at a time; a newer push to master cancels the older run, so an older
+# commit can never finish CI last and be deployed over a newer one.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   js:
     name: Engine + app (typecheck, tests, build)

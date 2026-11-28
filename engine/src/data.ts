@@ -1,3 +1,5 @@
+import { LRU } from "./lru";
+
 /** Where the engine gets region data from: HTTP in the browser, the filesystem in tests. */
 
 export interface DataSource {
@@ -17,7 +19,9 @@ export async function getJSON<T>(ds: DataSource, path: string): Promise<T> {
  * so the browser decompresses them.
  */
 export class HttpDataSource implements DataSource {
-  private cache = new Map<string, Promise<Uint8Array | null>>();
+  // Bounded: searches keep the tiles they use; this only de-duplicates and serves recent repeats
+  // (the browser HTTP cache holds the rest). ~300 tiles is well under 200 MB even for drive tiles.
+  private cache = new LRU<string, Promise<Uint8Array | null>>(300);
   constructor(
     readonly baseUrl: string,
     private readonly fetchFn: typeof fetch = (...a) => fetch(...a),

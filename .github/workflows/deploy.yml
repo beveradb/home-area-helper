@@ -28,6 +28,9 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - name: Unit tests (manual runs skip the CI gate)
+        if: github.event_name == 'workflow_dispatch'
+        run: npm test
       - run: npm run build -w app
       - name: Deploy
         uses: cloudflare/wrangler-action@v3

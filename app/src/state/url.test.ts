@@ -57,6 +57,13 @@ describe("legacy imports", () => {
     expect(t.maxMiles).toBe(0);
   });
 
+  test("2019 links are bounded too: at most 6 targets, radii capped", () => {
+    const many = Array.from({ length: 20 }, (_, i) => ({ target: `Place ${i}`, walking: "10", fallbackradius: "999", maxradius: "999" }));
+    const s = legacyToSearch({ targets: many })!;
+    expect(s.targets).toHaveLength(6);
+    expect(s.targets[0]).toMatchObject({ fallbackMiles: 30, maxMiles: 100 });
+  });
+
   test("old array-only format, services→access, caps", () => {
     const s = legacyToSearch([{ target: "Leeds", driving: "300", services: "12", walking: "" }])!;
     expect(s.targets[0].modes).toEqual({ drive: 120 });

@@ -41,8 +41,12 @@ function loadSavedUnsafe(storage: Storage): SavedSearch[] {
       search: l.search,
     }));
     saved = [...saved, ...legacy];
-    storage.setItem(SAVED_KEY, JSON.stringify(saved));
-    storage.setItem(IMPORTED_FLAG, "1");
+    try {
+      storage.setItem(SAVED_KEY, JSON.stringify(saved));
+      storage.setItem(IMPORTED_FLAG, "1");
+    } catch {
+      // can't persist the import (quota): still show everything we read, and retry next time
+    }
   }
   return saved;
 }

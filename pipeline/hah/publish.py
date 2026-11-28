@@ -198,6 +198,8 @@ def publish(out_root: Path, region: str, version: str | None, *, prune: bool = T
     index["regions"] = [r for r in index.get("regions", []) if r["id"] != region] + [entry]
     if previous and previous[0]["path"] != prefix:
         entry["previous"] = previous[0]["path"]
+    elif previous and previous[0].get("previous"):
+        entry["previous"] = previous[0]["previous"]  # --force republish of the live version keeps rollback
     write_index(index, env)
     log.info("live: %s -> %s", region, prefix)
     if prune:

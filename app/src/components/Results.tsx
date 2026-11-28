@@ -1,4 +1,4 @@
-import { type Mode, type PortalId, portalLinks, type PropertyPrefs } from "@homearea/engine";
+import { HONOURS_HOLES, type Mode, type PortalId, portalLinks, type PropertyPrefs } from "@homearea/engine";
 import { useMemo, useState } from "react";
 import { MODE_COLOURS } from "../map/style";
 import { useApp } from "../state/store";
@@ -102,7 +102,7 @@ function PropertyLinks() {
       <p className="hint">
         Each link opens that site's map search with this area drawn in. Save the search there to get alerts for new listings.
       </p>
-      {result!.result.coordinates.some((p) => p.length > 1) && (
+      {result!.result.coordinates.some((p) => p.length > 1) && links.some((l) => !HONOURS_HOLES[l.portal]) && (
         <p className="hint warn">
           Your area has neighbourhoods cut out of it. Zoopla and OnTheMarket leave them out; Rightmove can't, so its
           results may include them.
