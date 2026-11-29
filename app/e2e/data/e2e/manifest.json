@@ -237,5 +237,13 @@
   {
    "text": "\u00a9 OpenStreetMap contributors"
   }
- ]
+ ],
+ "walkability": {
+  "file": "walkability.pmtiles",
+  "layer": "walk",
+  "minzoom": 8,
+  "maxzoom": 12,
+  "step": 10,
+  "note": "An open walkability score (0\u2013100) from OpenStreetMap: walking distance to everyday places (shops, food, caf\u00e9s, parks, schools, banks, libraries, entertainment), less a little where streets are poorly connected. Calibrated so it reads like Walk Score\u00ae: 70+ very walkable, 90+ a walker's paradise."
+ }
 }

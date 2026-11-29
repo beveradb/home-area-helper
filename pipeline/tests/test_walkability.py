@@ -95,3 +95,61 @@ def test_score_grid_town_centre_beats_outskirts():
     assert near > 80
     assert far < 5
     assert stats["cellsWithData"] > 0
+
+
+POI_OSM = """<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="test">
+  <node id="1" lat="52.570" lon="-0.250" version="1"><tag k="shop" v="supermarket"/></node>
+  <node id="2" lat="52.571" lon="-0.250" version="1"><tag k="amenity" v="cafe"/></node>
+  <node id="3" lat="52.572" lon="-0.250" version="1"><tag k="amenity" v="parking"/></node>
+  <node id="4" lat="52.573" lon="-0.250" version="1"><tag k="leisure" v="park"/><tag k="access" v="private"/></node>
+  <node id="10" lat="52.560" lon="-0.260" version="1"/>
+  <node id="11" lat="52.560" lon="-0.240" version="1"/>
+  <node id="12" lat="52.565" lon="-0.240" version="1"/>
+  <node id="13" lat="52.565" lon="-0.260" version="1"/>
+  <way id="100" version="1">
+    <nd ref="10"/><nd ref="11"/><nd ref="12"/><nd ref="13"/><nd ref="10"/>
+    <tag k="leisure" v="park"/><tag k="name" v="Big Park"/>
+  </way>
+</osm>
+"""
+
+
+def test_extract_pois_nodes_areas_and_park_edges(tmp_path):
+    from hah.walkability.pois import PARK_EDGE_STEP_M, extract_pois
+
+    src = tmp_path / "tiny.osm"
+    src.write_text(POI_OSM)
+    pois = extract_pois(src)
+    assert len(pois["grocery"]) == 1 and len(pois["coffee"]) == 1
+    assert sum(len(v) for c, v in pois.items() if c not in {"grocery", "coffee", "parks"}) == 0  # parking isn't a destination
+    # the private park node is skipped; the 1.4 x 0.56 km park counts inside and along its edge
+    perimeter_m = 2 * (1360 + 556)
+    assert len(pois["parks"]) >= 1 + perimeter_m // PARK_EDGE_STEP_M - 2
+    lon, lat = pois["parks"][:, 0], pois["parks"][:, 1]
+    assert lon.min() >= -0.2601 and lon.max() <= -0.2399 and lat.min() >= 52.5599 and lat.max() <= 52.5651
+
+
+def test_band_polygons_and_clip():
+    from hah.walkability.build import ScoreGrid, band_polygons, clip_grid, utm_crs
+
+    crs = utm_crs(-0.25, 52.57)
+    from pyproj import Transformer
+
+    x, y = Transformer.from_crs("EPSG:4326", crs, always_xy=True).transform(-0.25, 52.57)
+    score = np.full((20, 30), 5.0, dtype=np.float32)  # under 10: no polygon
+    score[2:8, 3:9] = 75  # band 70, near the south-west corner (row 0 = south)
+    score[10:12, 20:25] = 99.5  # band 90 (capped: 90 means 90-100)
+    score[15, 0] = np.nan
+    g = ScoreGrid(crs, x, y, 100.0, score)
+    bands = sorted(band_polygons(g), key=lambda b: b[0])
+    assert [b for b, _ in bands] == [70, 90]
+    p70 = bands[0][1]
+    assert p70.area > 0
+    # the 70 block sits 300-900 m east and 200-800 m north of the origin
+    c = Transformer.from_crs("EPSG:4326", crs, always_xy=True).transform(*p70.centroid.coords[0])
+    assert abs(c[0] - (x + 600)) < 60 and abs(c[1] - (y + 500)) < 60
+    sub = clip_grid(g, (p70.bounds[0], p70.bounds[1], p70.bounds[2], p70.bounds[3]))
+    assert sub.score.shape[0] <= 8 and sub.score.shape[1] <= 8
+    assert np.nanmax(sub.score) == 75
+    assert g.sample(np.array([p70.centroid.x]), np.array([p70.centroid.y]))[0] == 75

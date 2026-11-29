@@ -80,6 +80,9 @@ homearea.info's own walkability score, 0–100, computed in the pipeline
    already tracks Walk Score closely (Pearson 0.91 in Austin), so the calibration curve is the
    identity. See `docs/ACCURACY.md`.
 
+Known quirks: scores saturate near 100 in every city centre (as Walk Score's do), and small
+tourist villages with several pubs, cafés and hotels can score ~70 (Bibury, Cotswolds: 71).
+
 Not used: the Walk Score API. It needs keys at runtime and its terms don't allow publishing
 pre-computed scores. Ours is fully open (ODbL-derived) and can be built for any region with an
 OSM extract.
@@ -140,4 +143,5 @@ and `sprites/v4/{light,dark}`. Styled in the app with `@protomaps/basemaps`.
 
 Measured for the first GB version (as stored, gzip where applicable): basemap 356 MB (incl.
 fonts/sprites), walk 207 MB, cycle 145 MB, drive 78 MB, zones 53 MB, geocode 15 MB:
-**about 0.85 GB per version**. Two versions are kept.
+**about 0.85 GB per version**. Two versions are kept. Walkability (from 2026-11-29) adds 43 MB:
+346k band polygons from 13.8M scored 100 m cells (of 93.5M in the GB box).

@@ -69,7 +69,7 @@ export function TargetCard({ target, index, manifest, canRemove }: { target: Tar
         {(target.modes.drive ?? 0) > 0 && (
           <p className="hint">Driving times are estimates for a weekday morning, including a minute to park, without live traffic.</p>
         )}
-        {!anyMode && (
+        {!anyMode && target.at && (
           <p className="hint">
             No journey set: you'll get a {target.fallbackMiles} mile circle around this place.
           </p>

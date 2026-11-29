@@ -1,5 +1,5 @@
 import type { QueryResult, RegionManifest } from "@homearea/engine";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -68,12 +68,14 @@ describe("TargetCard", () => {
   }
   const card = () => render(<Live />);
 
-  test("offers enabled modes and marks transit as coming soon", () => {
+  test("offers enabled modes and marks transit as coming soon", async () => {
     card();
     expect(screen.getByRole("combobox", { name: "Walk" })).toBeInTheDocument();
     expect(screen.queryByRole("combobox", { name: "Bus" })).not.toBeInTheDocument();
     expect(screen.getAllByText("Coming soon")).toHaveLength(4);
-    expect(screen.getByText(/1 mile circle/)).toBeInTheDocument();
+    expect(screen.queryByText(/1 mile circle/)).not.toBeInTheDocument(); // not until it's placed
+    act(() => useApp.getState().updateTarget("t1", { at: [-0.25, 52.57] }));
+    expect(await screen.findByText(/1 mile circle/)).toBeInTheDocument();
   });
 
   test("choosing minutes updates the store", async () => {
