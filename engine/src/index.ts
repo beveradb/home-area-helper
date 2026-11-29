@@ -1,4 +1,4 @@
-export const ENGINE_VERSION = "2.0.0";
+export const ENGINE_VERSION = "2.1.0";
 
 export { type DataSource, getJSON, HttpDataSource, MapDataSource } from "./data";
 export { haversineM, LocalProjection, type LngLat } from "./geo";

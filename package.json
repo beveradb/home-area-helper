@@ -1,7 +1,7 @@
 {
   "name": "homearea",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Home Area Helper: find where to live from travel time and deprivation data (static, Cloudflare-hosted)",
   "workspaces": [
     "engine",
