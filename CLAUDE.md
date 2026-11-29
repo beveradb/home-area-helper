@@ -1,7 +1,7 @@
 # homearea.info (Home Area Helper) — repo instructions
 
-Static site + browser routing engine + offline data pipeline. Start with `README.md`, then
-`docs/ARCHITECTURE.md` and `docs/DATA.md`.
+Static site + browser routing engine + offline data pipeline. Start with the newest file in
+`docs/handoff/`, then `docs/roadmap/README.md`, `README.md`, `docs/ARCHITECTURE.md` and `docs/DATA.md`.
 
 - **Default branch is `master`.** Merging to it deploys the app to Cloudflare Pages.
 - **Data is not deployed by CI.** It's built and published from the Mac:
