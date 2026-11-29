@@ -1,13 +1,13 @@
 name: deploy
 
-# Build the app and deploy it to Cloudflare Pages on every push to master.
+# Build the app and deploy it to Cloudflare Pages on every push to main.
 # Data is published separately from a local machine with `uv run hah publish gb`.
-# Runs only after the full CI workflow (unit, pipeline and e2e tests) passes on master.
+# Runs only after the full CI workflow (unit, pipeline and e2e tests) passes on main.
 on:
   workflow_run:
     workflows: [ci]
     types: [completed]
-    branches: [master]
+    branches: [main]
   workflow_dispatch: {}
 
 concurrency:
@@ -37,4 +37,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy app/dist --project-name homearea --branch master
+          command: pages deploy app/dist --project-name homearea --branch main

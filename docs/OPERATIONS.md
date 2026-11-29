@@ -13,12 +13,12 @@ All in the personal Cloudflare account (token in the `PERSONAL_CLOUDFLARE_API_TO
 
 ## Deploying the app
 
-Merging to `master` runs CI; when it passes, `.github/workflows/deploy.yml` runs `vite build` and
+Merging to `main` runs CI; when it passes, `.github/workflows/deploy.yml` runs `vite build` and
 `wrangler pages deploy app/dist --project-name homearea`. The repo secret
 `CLOUDFLARE_API_TOKEN` is an account token limited to **Pages Read/Write** ("homearea.info
 GitHub Actions Pages deploy"); `CLOUDFLARE_ACCOUNT_ID` is the personal account.
 
-Manual deploy: `npm run build -w app && wrangler pages deploy app/dist --project-name homearea --branch master`.
+Manual deploy: `npm run build -w app && wrangler pages deploy app/dist --project-name homearea --branch main`.
 
 ## Refreshing data (monthly is plenty)
 

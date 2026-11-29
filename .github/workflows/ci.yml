@@ -3,9 +3,9 @@ name: ci
 on:
   pull_request:
   push:
-    branches: [master]
+    branches: [main]
 
-# One run per branch at a time; a newer push to master cancels the older run, so an older
+# One run per branch at a time; a newer push to main cancels the older run, so an older
 # commit can never finish CI last and be deployed over a newer one.
 concurrency:
   group: ci-${{ github.ref }}
