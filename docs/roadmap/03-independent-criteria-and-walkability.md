@@ -1,6 +1,20 @@
 # Phase: independent criteria + walkability filter
 
-**Status:** not started. Requested by Andrew on 2026-11-29.
+**Status:** done 2026-11-29 (PR "independent criteria and walkability"). What shipped:
+- Query model: `{ targets, combine, extent?, filters: { deprivation, walkability? } }`, any mix
+  of commute, neighbourhood and an extent (around a place, or the map view). Filters are
+  search-wide. v2 share links and older saved searches merge their per-target filters
+  (strictest wins). Share links are now v3.
+- Walkability: our own OSM score, calibrated against the Austin Walk Scores (Pearson 0.91, MAE
+  7.6, calibration curve ≈ identity); `walkability.pmtiles` of 10-point bands. Method in
+  `docs/DATA.md`, agreement in `docs/ACCURACY.md`.
+- UI: deliberately minimal ("Where to look" and "Neighbourhood filters" sections, a walkability
+  slider and map shading). The UX redesign (phase 01) owns the real information architecture.
+- Not done: bikeability; Overture/Foursquare POI fallback; towns as named extents (a circle
+  around the place stands in for "anywhere in Bristol"; a boundary-based extent would need
+  town boundaries in the data).
+
+Requested by Andrew on 2026-11-29.
 
 > "I wanted to fold in the walkability filtering functionality / concept from this
 > Austin-specific project, ideally making that just another filter criteria … some may care

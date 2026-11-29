@@ -1,9 +1,38 @@
 # Phase: UX redesign
 
-**Status:** not started. Andrew (2026-11-29): "I'm not sure I like the new UX design very much."
-Nothing specific has been said yet. **Start the session by asking what he dislikes and what he'd
-like instead**, ideally showing two or three quick visual alternatives (the brainstorming skill's
-visual companion is a good fit).
+**Status:** not started; next. Planned as its own session **on a more capable model (Fable)**,
+using the `/ux` toolkit (Impeccable `init`/`document` → `critique` with personas → `shape` →
+fixes → `polish`, plus `web-design-guidelines` and rendered checks at phone and desktop widths).
+
+**What Andrew said (2026-11-29).** Asked what he dislikes, he picked all four guesses: the form
+is too long, results sit below the form, the look and feel, and the flow / mental model. And:
+
+> "generally i feel like we ought to take a step back and consider the hypothetical users who
+> might try to use this, think about the varied real-world use cases and design the UX to be
+> intuitive, low cognitive load / easy to use for all of them."
+
+So: don't polish the current layout. Start from people and jobs, then design the flow.
+
+**Users and use cases to start from** (a starting list for `impeccable init` / `critique`;
+validate and extend it with Andrew):
+- A renter relocating for a new job: one workplace, a commute limit, a rough budget; wants a
+  shortlist of areas and portal alerts quickly. Probably no interest in deprivation domains.
+- A couple with two workplaces (different modes): "near all of them", trade-offs between them.
+- A family choosing a school catchment plus a commute: least-deprived or "education" domain,
+  maybe walkability for the kids.
+- Someone car-free who cares most about walkability: no commute target at all, "the most
+  walkable parts of Leeds" (now possible: Where to look → Around a place + Walkability).
+- Someone who already knows the town and wants to avoid the rough bits: deprivation only,
+  across the map view.
+- A returning user with a saved search or a shared link from a partner.
+- Phone users throughout: house-hunting happens on phones, so treat mobile as primary (there's
+  no traffic data for the site to say otherwise).
+
+**Functional state the redesign must cover** (shipped 2026-11-29, minimal UI on purpose): any
+mix of commute / walkability / deprivation; "Where to look" (around a place with a radius, or
+the map view); search-wide filters; walkability map shading; extent outline and "ruled out by
+your filters" layers. Components: `TargetCard`, `SearchArea`, `Neighbourhood`, `Results`,
+`About` (shading picker), `MapView`.
 
 ## What exists now (so you can describe it back)
 

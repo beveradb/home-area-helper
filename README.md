@@ -1,13 +1,20 @@
 # Home Area Helper
 
-**https://homearea.info**: find where to live from your commute and the neighbourhoods
-around it, then search those areas for homes on Zoopla, Rightmove or OnTheMarket.
+**https://homearea.info**: find where to live by commute, walkability and neighbourhood,
+then search those areas for homes on Zoopla, Rightmove or OnTheMarket.
 
-You add the places you need to get to (a workplace, a station, a school), how long you're
-willing to travel to arrive there by 9am (walking, cycling, driving; public transport is
-coming), and how deprived you're willing for the neighbourhood to be, overall or on any
-of the official domains (income, crime, health, education, access to services, housing,
-living environment). The site draws the area that meets all of that, and gives you a
+Use any mix of three criteria:
+- **Commute:** the places you need to get to (a workplace, a station, a school) and how long
+  you're willing to travel to arrive there by 9am (walking, cycling, driving; public
+  transport is coming).
+- **Walkability:** how many everyday places (shops, food, cafés, parks, schools) are a short
+  walk away, scored 0–100 like Walk Score, from OpenStreetMap.
+- **Deprivation:** how deprived you're willing for the neighbourhood to be, overall or on any
+  of the official domains (income, crime, health, education, access to services, housing,
+  living environment).
+
+Without a commute, search around a town ("the most walkable parts of Bristol") or across the
+map view. The site draws the area that meets everything you chose, and gives you a
 property-portal link for each part of it, so you can set up alerts for new listings there.
 
 It covers Great Britain: England (IoD2025), Wales (WIMD 2025) and Scotland (SIMD 2020v2).

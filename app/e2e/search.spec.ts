@@ -128,3 +128,58 @@ test("two places, near all of them vs any of them", async ({ page }) => {
   await page.getByRole("radio", { name: "Near any of them" }).click();
   await expect.poll(area, { timeout: 15_000 }).toBeGreaterThan(all);
 });
+
+test("walkability alone, around a place: no commute needed", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("radio", { name: "Around a place" }).click();
+  await page.getByRole("combobox", { name: "Town, city or place" }).fill("PE1 1QL");
+  await page.getByRole("option", { name: /PE1 1QL/ }).first().click();
+  await page.getByRole("spinbutton", { name: /Within/ }).fill("1");
+  const walk = page.getByRole("slider", { name: "Walkability" });
+  await walk.fill("4"); // 0, 30, 50, 60, [70]
+  await expect(page.getByText(/70\+ · very walkable/)).toBeVisible();
+  await runSearch(page);
+  await expect(page.getByRole("heading", { level: 2 })).toContainText(/sq miles/);
+  await expect(page.getByRole("checkbox", { name: "Where you chose to look" })).toBeChecked();
+  await expect(page.getByRole("checkbox", { name: "Ruled out by your filters" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Zoopla" }).first()).toHaveAttribute("href", /polyenc=/);
+  // the link carries the area and the filter, and reproduces the search
+  const url = page.url();
+  const title = await page.getByRole("heading", { level: 2 }).textContent();
+  await page.goto("about:blank");
+  await page.goto(url);
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(title!, { timeout: 30_000 });
+  await expect(page.getByRole("radio", { name: "Around a place" })).toBeChecked();
+});
+
+test("deprivation alone across the map view", async ({ page }) => {
+  await page.goto("/");
+  await page.waitForTimeout(1000); // map load reports its view
+  await page.getByRole("radio", { name: "The map view" }).click();
+  await page.getByRole("slider", { name: "Overall deprivation" }).fill("6");
+  await runSearch(page);
+  await expect(page.getByRole("heading", { level: 2 })).toContainText(/sq miles/);
+});
+
+test("walkability narrows a commute search", async ({ page }) => {
+  await page.goto("/");
+  await pickPlace(page, "peterborough station", /Peterborough.*Station/);
+  await page.getByRole("combobox", { name: "Cycle" }).selectOption("15");
+  await runSearch(page);
+  const area = async () => Number((await page.getByRole("heading", { level: 2 }).textContent())!.match(/[\d.]+/)?.[0] ?? 0);
+  const before = await area();
+  await page.getByRole("slider", { name: "Walkability" }).fill("5"); // 80+
+  await expect.poll(area, { timeout: 15_000 }).toBeLessThan(before);
+});
+
+test("with 'Around a place' chosen, a map click places the area, not a commute pin", async ({ page }) => {
+  await page.goto("/");
+  const map = page.getByTestId("map");
+  await page.waitForTimeout(1000); // map load
+  await page.getByRole("radio", { name: "Around a place" }).click();
+  const box = (await map.boundingBox())!;
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(page.getByRole("combobox", { name: "Town, city or place" })).toHaveValue("Dropped pin");
+  await expect(place(page)).toHaveValue("");
+  await expect(page.getByRole("button", { name: "Show where I could live" })).toBeEnabled();
+});

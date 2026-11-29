@@ -119,11 +119,14 @@ function Legend() {
   const manifest = useApp((s) => s.manifest);
   if (!result || !manifest) return null;
   const modes = [...new Set(result.targets.flatMap((t) => Object.keys(t.modes)))] as Mode[];
-  const anyExcluded = result.targets.some((t) => t.excluded && t.excluded.coordinates.length);
+  const anyExcluded = !!result.excluded?.coordinates.length;
   const items: { id: string; label: string; swatch: string }[] = [
     { id: "result", label: "Your search area", swatch: "hatch" },
     ...modes.map((m) => ({ id: `mode-${m}`, label: `${manifest.modes[m].label} reach`, swatch: MODE_COLOURS[m] })),
-    ...(anyExcluded ? [{ id: "excluded", label: "Within reach, but ruled out by your filters", swatch: "excluded" }] : []),
+    ...(result.extent ? [{ id: "extent", label: "Where you chose to look", swatch: "extent" }] : []),
+    ...(anyExcluded
+      ? [{ id: "excluded", label: result.targets.length ? "Within reach, but ruled out by your filters" : "Ruled out by your filters", swatch: "excluded" }]
+      : []),
   ];
   return (
     <ul className="legend" aria-label="Map layers">
@@ -158,7 +161,7 @@ export function Results() {
       </div>
     );
   if (!result) return null;
-  const warnings = [...new Set(result.targets.flatMap((t) => t.warnings))];
+  const warnings = [...new Set([...result.targets.flatMap((t) => t.warnings), ...(result.warnings ?? [])])];
 
   return (
     <div className="results" aria-live="polite">
@@ -200,7 +203,8 @@ export function Results() {
         <button
           className="btn"
           onClick={() => {
-            const name = prompt("Name this search", result.targets.map((t) => t.label).join(" + "));
+            const area = useApp.getState().search.area;
+            const name = prompt("Name this search", result.targets.map((t) => t.label).join(" + ") || area?.label || "My search");
             if (name !== null) save(name);
           }}
         >

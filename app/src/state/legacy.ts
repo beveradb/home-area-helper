@@ -4,7 +4,7 @@
  * radii in miles, and targets were free-text addresses (geocoded again on load).
  */
 
-import { DEFAULT_PREFS, newTarget, type SearchState } from "./types";
+import { DEFAULT_PREFS, newTarget, normaliseSearch, type SearchState } from "./types";
 
 type LegacyTarget = Record<string, string | number>;
 type LegacySearch = { saved_date?: string; name?: string; targets: LegacyTarget[] } | LegacyTarget[];
@@ -36,18 +36,20 @@ export function legacyToSearch(raw: LegacySearch): SearchState | null {
       for (const [k, m] of Object.entries(MODE_KEYS)) if (num(t[k]) > 0) modes[m] = Math.min(120, Math.round(num(t[k])));
       const filters: Record<string, number> = {};
       for (const [k, f] of Object.entries(FILTER_KEYS)) if (num(t[k]) > 0) filters[f] = Math.min(10, Math.round(num(t[k])));
-      return newTarget({
+      return {
+        ...newTarget({
         label: String(t.target).trim().slice(0, 200),
         at: null, // geocoded on load
         modes,
-        filters,
         fallbackMiles: num(t.fallbackradius) > 0 ? Math.min(30, num(t.fallbackradius)) : 1,
         maxMiles: num(t.maxradius) > 0 ? Math.min(100, num(t.maxradius)) : 0,
-      });
+        }),
+        filters,
+      };
     });
   if (!targets.length) return null;
   // The 2019 app combined targets with OR; keep that behaviour for imported searches.
-  return { targets, combine: "any", prefs: { ...DEFAULT_PREFS } };
+  return normaliseSearch({ targets, combine: "any", prefs: { ...DEFAULT_PREFS } });
 }
 
 /** `#%7B%22saved_date%22...` or `#{"targets":...}` */

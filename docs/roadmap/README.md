@@ -16,16 +16,16 @@ infrastructure stand right now, start with the latest handoff in `docs/handoff/`
 | 3 | All the old modes (bus, coach, train) | **Not yet**: shown as "coming soon" | [02-public-transport.md](02-public-transport.md) |
 | 4 | Research and plan more countries: USA state by state (South Carolina first), Europe | **Started**: starting points only | [05-new-regions.md](05-new-regions.md) |
 | — | (later) Revisit Target Cities as "City Finder" | Designed, not built | [06-city-finder.md](06-city-finder.md) |
-| — | (2026-11-29) Better UX design | Not started | [01-ux-redesign.md](01-ux-redesign.md) |
-| — | (2026-11-29) Walkability as an independent filter, from the walkable-streets-polyline project | Not started | [03-independent-criteria-and-walkability.md](03-independent-criteria-and-walkability.md) |
+| — | (2026-11-29) Better UX design | **Next**: a dedicated session on Fable with `/ux`; Andrew's answers recorded | [01-ux-redesign.md](01-ux-redesign.md) |
+| — | (2026-11-29) Walkability as an independent filter, from the walkable-streets-polyline project | Done 2026-11-29 (own OSM score, Pearson 0.91 vs Walk Score) | [03-independent-criteria-and-walkability.md](03-independent-criteria-and-walkability.md) |
+| — | (2026-11-29) Delete the legacy app and data from hf1, with a backup | Done 2026-11-29 | `TechUnsynced/home-area-helper-legacy-hf1-backup-2026-11-29.tar.zst` in Dropbox |
 
 ## Outstanding phases, suggested order
 
-1. **[UX redesign](01-ux-redesign.md).** Andrew doesn't like the current look and flow. It should
-   come first, because phases 3–6 all add UI.
-2. **[Independent criteria + walkability](03-independent-criteria-and-walkability.md).** Make
-   commute, deprivation and walkability separate, optional filters, and add an OSM-derived
-   walkability score. This changes the query model, so do it before adding more modes and regions.
+1. ~~Independent criteria + walkability~~ (done 2026-11-29, ahead of the UX work: Andrew asked
+   to do the functional changes first so the redesign covers the final feature set).
+2. **[UX redesign](01-ux-redesign.md).** Next, in its own session on Fable, starting from
+   personas and use cases, using the `/ux` toolkit. Phases 3–6 all add UI, so it comes before them.
 3. **[Public transport](02-public-transport.md)** (stage 2 of the original plan): bus and coach from
    BODS, then rail (Andrew registers a Rail Data Marketplace account) and metro/tram.
 4. **[Driving accuracy](04-driving-accuracy.md).** Close the gap to the 0.75 IoU target.

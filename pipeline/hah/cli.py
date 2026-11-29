@@ -8,7 +8,7 @@ import logging
 import time
 from pathlib import Path
 
-STEPS = ["zones", "roads", "geocode", "basemap", "manifest"]
+STEPS = ["zones", "roads", "geocode", "basemap", "walkability", "manifest"]
 DEFAULT_OUT = Path(__file__).resolve().parents[1] / "out"
 
 

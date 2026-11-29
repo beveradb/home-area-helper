@@ -46,8 +46,18 @@ function tileToLngLat(z: number, x: number, y: number, px: number, py: number, e
   return [lon, lat];
 }
 
-export async function loadZonesForGrid(src: ZoneTileSource, grid: Grid, opts: { maxZoom?: number } = {}): Promise<ZoneRaster> {
-  const z = zoneZoomForCell(grid.cellM, opts.maxZoom);
+/**
+ * Decode the vector tiles of `layer` covering a grid and hand each polygon to `each`, with its
+ * rings already in grid cell units (ready for fillEvenOdd).
+ */
+async function forEachPolygon(
+  src: ZoneTileSource,
+  grid: Grid,
+  layer: string,
+  maxZoom: number,
+  each: (props: Record<string, string | number>, rings: [number, number][][]) => void,
+): Promise<number> {
+  const z = zoneZoomForCell(grid.cellM, maxZoom);
   const sw = grid.proj.toLngLat(grid.x0, grid.y0);
   const ne = grid.proj.toLngLat(grid.x0 + grid.w * grid.cellM, grid.y0 + grid.h * grid.cellM);
   const a = lonLatToTile(sw[0], sw[1], z);
@@ -56,41 +66,68 @@ export async function loadZonesForGrid(src: ZoneTileSource, grid: Grid, opts: { 
   for (let x = Math.min(a.x, b.x); x <= Math.max(a.x, b.x); x++)
     for (let y = Math.min(a.y, b.y); y <= Math.max(a.y, b.y); y++) coords.push([x, y]);
   const tiles = await Promise.all(coords.map(([x, y]) => src.getTile(z, x, y)));
-
-  const zoneIndex = new Int32Array(grid.size).fill(-1);
-  const zones: ZoneInfo[] = [];
-  const byCode = new Map<string, number>();
   const proj = grid.proj;
   let tilesRead = 0;
   tiles.forEach((bytes, ti) => {
     if (!bytes) return;
     tilesRead++;
     const [tx, ty] = coords[ti];
-    const layer = new VectorTile(new PbfReader(bytes)).layers[ZONE_LAYER];
-    if (!layer) return;
-    for (let f = 0; f < layer.length; f++) {
-      const feat = layer.feature(f);
+    const vl = new VectorTile(new PbfReader(bytes)).layers[layer];
+    if (!vl) return;
+    for (let f = 0; f < vl.length; f++) {
+      const feat = vl.feature(f);
       if (feat.type !== 3) continue; // polygons only
-      const p = feat.properties as Record<string, string | number>;
-      const code = String(p.c);
-      let idx = byCode.get(code);
-      if (idx === undefined) {
-        const deciles: Record<string, number> = {};
-        for (const [k, v] of Object.entries(p)) if (!NON_INDICATOR.has(k) && typeof v === "number") deciles[k] = v;
-        idx = zones.length;
-        zones.push({ code, name: String(p.n ?? code), nat: String(p.nat ?? ""), deciles });
-        byCode.set(code, idx);
-      }
       const rings = feat.loadGeometry().map((ring) =>
         ring.map((pt) => {
-          const [x, y] = proj.toXY(tileToLngLat(z, tx, ty, pt.x, pt.y, layer.extent));
+          const [x, y] = proj.toXY(tileToLngLat(z, tx, ty, pt.x, pt.y, vl.extent));
           return [(x - grid.x0) / grid.cellM, (y - grid.y0) / grid.cellM] as [number, number];
         }),
       );
-      fillEvenOdd(rings, grid.w, grid.h, zoneIndex, idx);
+      each(feat.properties as Record<string, string | number>, rings);
     }
   });
+  return tilesRead;
+}
+
+export async function loadZonesForGrid(src: ZoneTileSource, grid: Grid, opts: { maxZoom?: number } = {}): Promise<ZoneRaster> {
+  const zoneIndex = new Int32Array(grid.size).fill(-1);
+  const zones: ZoneInfo[] = [];
+  const byCode = new Map<string, number>();
+  const tilesRead = await forEachPolygon(src, grid, ZONE_LAYER, opts.maxZoom ?? 12, (p, rings) => {
+    const code = String(p.c);
+    let idx = byCode.get(code);
+    if (idx === undefined) {
+      const deciles: Record<string, number> = {};
+      for (const [k, v] of Object.entries(p)) if (!NON_INDICATOR.has(k) && typeof v === "number") deciles[k] = v;
+      idx = zones.length;
+      zones.push({ code, name: String(p.n ?? code), nat: String(p.nat ?? ""), deciles });
+      byCode.set(code, idx);
+    }
+    fillEvenOdd(rings, grid.w, grid.h, zoneIndex, idx);
+  });
   return { zoneIndex, zones, tilesRead };
+}
+
+export const WALK_LAYER = "walk";
+
+/**
+ * Walkability score bands on the query grid: each cell gets the lower bound of its band
+ * (10, 20, ... 90), or 0 where no band polygon covers it (score under 10, or no data).
+ */
+export async function loadWalkabilityForGrid(src: ZoneTileSource, grid: Grid, opts: { maxZoom?: number; layer?: string } = {}): Promise<Uint8Array> {
+  const band = new Int32Array(grid.size);
+  await forEachPolygon(src, grid, opts.layer ?? WALK_LAYER, opts.maxZoom ?? 12, (p, rings) => {
+    const s = Number(p.s);
+    if (Number.isFinite(s) && s > 0) fillEvenOdd(rings, grid.w, grid.h, band, s);
+  });
+  return Uint8Array.from(band);
+}
+
+/** 1 where the walkability band is at least `min`. */
+export function walkMask(bands: Uint8Array, min: number): Uint8Array {
+  const m = new Uint8Array(bands.length);
+  for (let c = 0; c < m.length; c++) m[c] = bands[c] >= min ? 1 : 0;
+  return m;
 }
 
 /**
