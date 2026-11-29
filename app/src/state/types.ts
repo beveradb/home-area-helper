@@ -43,6 +43,14 @@ export function newTarget(partial: Partial<TargetDraft> = {}): TargetDraft {
   return { id: newId(), label: "", at: null, modes: {}, fallbackMiles: 1, maxMiles: 0, ...partial };
 }
 
+/** Walkability thresholds the UI offers (0 = off). Links snap to these. */
+export const WALK_CHOICES = [0, 30, 50, 60, 70, 80, 90];
+
+/** The strictest offered threshold that's no stricter than `v`. */
+export function snapWalk(v: number): number {
+  return WALK_CHOICES.filter((c) => c <= v).pop() ?? 0;
+}
+
 export const noFilters = (): NeighbourhoodFilters => ({ deprivation: {}, walkability: 0 });
 
 /**

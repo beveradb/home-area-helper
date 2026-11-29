@@ -65,6 +65,8 @@ def test_weights_total_matches_walk_score():
         ({"amenity": "post_office"}, ["banks"]),
         ({"leisure": "park"}, ["parks"]),
         ({"leisure": "garden", "access": "private"}, []),
+        ({"leisure": "park", "access": "private"}, []),
+        ({"leisure": "park", "access": "permissive"}, ["parks"]),
         ({"amenity": "school", "access": "private"}, []),
         ({"leisure": "sports_centre"}, ["entertainment"]),
         ({"amenity": "parking"}, []),

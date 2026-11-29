@@ -1,6 +1,7 @@
 import type { RegionManifest } from "@homearea/engine";
 import { useState } from "react";
 import { useApp } from "../state/store";
+import { WALK_CHOICES } from "../state/types";
 
 export function decileText(v: number): string {
   if (v <= 1) return "Any";
@@ -16,7 +17,6 @@ export function walkText(v: number): string {
   return `${v}+ · mostly car-dependent`;
 }
 
-export const WALK_CHOICES = [0, 30, 50, 60, 70, 80, 90];
 
 function Walkability({ manifest }: { manifest: RegionManifest }) {
   const v = useApp((s) => s.search.filters.walkability);

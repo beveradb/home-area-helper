@@ -65,7 +65,7 @@ describe("share URLs", () => {
     };
     const s = decodeSearch(b64(evil), GB)!;
     expect(s.targets[0]).toMatchObject({ at: null, modes: { drive: 120 }, fallbackMiles: 30, maxMiles: 100 });
-    expect(s.filters).toEqual({ deprivation: { overall: 10 }, walkability: 80 });
+    expect(s.filters).toEqual({ deprivation: { overall: 10 }, walkability: 70 }); // 77 snaps down to an offered 70
     expect(s.area).toMatchObject({ kind: "circle", miles: 50 });
     const outside = { ...evil, t: [{ ...evil.t[0], a: [-80, 33] }], e: { k: "b", l: "x", b: [-80, 33, -79, 34] } };
     const s2 = decodeSearch(b64(outside), GB)!;
@@ -127,9 +127,11 @@ describe("legacy imports", () => {
   test("searches saved with per-target filters load with search-wide filters", () => {
     localStorage.clear();
     const old = { id: "s1", name: "Old", savedAt: "2026-11-28T10:00:00Z", search: { combine: "all", prefs: DEFAULT_PREFS, targets: [{ ...newTarget({ label: "York" }), filters: { overall: 6 } }] } };
-    localStorage.setItem(SAVED_KEY, JSON.stringify([old, { broken: true }]));
-    const [s] = loadSaved();
-    expect(loadSaved()).toHaveLength(1);
+    const odd = { id: "s2", name: "Odd", savedAt: "2026-11-28T10:00:00Z", search: { targets: [null, { ...newTarget({ label: "Leeds" }) }], filters: null } };
+    localStorage.setItem(SAVED_KEY, JSON.stringify([old, { broken: true }, odd]));
+    const [s, s2] = loadSaved();
+    expect(loadSaved()).toHaveLength(2);
+    expect(s2.search.targets).toHaveLength(1);
     expect(s.search.filters).toEqual({ deprivation: { overall: 6 }, walkability: 0 });
     expect(s.search.area).toBeNull();
     expect(s.search.targets[0]).not.toHaveProperty("filters");

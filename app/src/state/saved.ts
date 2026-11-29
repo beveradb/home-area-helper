@@ -31,7 +31,14 @@ function loadSavedUnsafe(storage: Storage): SavedSearch[] {
   try {
     const raw = JSON.parse(storage.getItem(SAVED_KEY) ?? "[]") as (Omit<SavedSearch, "search"> & { search: AnySearch })[];
     // searches saved before filters became search-wide carry them per target
-    saved = raw.filter((s) => s?.search && Array.isArray(s.search.targets)).map((s) => ({ ...s, search: normaliseSearch(s.search) }));
+    saved = (Array.isArray(raw) ? raw : []).flatMap((s) => {
+      try {
+        if (!s?.search || !Array.isArray(s.search.targets)) return [];
+        return [{ ...s, search: normaliseSearch({ ...s.search, targets: s.search.targets.filter((t) => t && typeof t === "object") }) }];
+      } catch {
+        return []; // one malformed entry mustn't hide (and then overwrite) the others
+      }
+    });
   } catch {
     saved = [];
   }

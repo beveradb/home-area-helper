@@ -111,8 +111,8 @@ def k_nearest(indptr, nbr, metres, src_node, src_dist, k, cutoff):
     within ``cutoff``), sorted ascending. ``src_node``/``src_dist``: where each source joins
     the network and how far off it it is."""
     n = indptr.shape[0] - 1
-    out = np.full((n, k), np.inf)
-    got_src = np.full((n, k), -1, dtype=np.int64)
+    out = np.full((n, k), np.inf, dtype=np.float32)
+    got_src = np.full((n, k), -1, dtype=np.int32)
     got = np.zeros(n, dtype=np.int32)
     cap = max(1 << 20, 2 * src_node.shape[0])
     hd = np.empty(cap)
@@ -139,10 +139,18 @@ def k_nearest(indptr, nbr, metres, src_node, src_dist, k, cutoff):
         got[v] = c + 1
         for e in range(indptr[v], indptr[v + 1]):
             u = nbr[e]
-            if got[u] >= k:
+            cu = got[u]
+            if cu >= k:
                 continue
             nd = d + metres[e]
             if nd > cutoff:
+                continue
+            has = False
+            for j in range(cu):  # u already has this source, at a shorter distance
+                if got_src[u, j] == s:
+                    has = True
+                    break
+            if has:
                 continue
             if size + 1 > cap:
                 cap *= 2
@@ -174,7 +182,7 @@ def raw_scores(csr, xy_nodes: np.ndarray, pois_xy: dict[str, np.ndarray]) -> tup
     nearest distance (metres) for diagnostics."""
     indptr, nbr, metres = csr
     n = len(indptr) - 1
-    total = np.zeros(n)
+    total = np.zeros(n, dtype=np.float32)
     nearest: dict[str, np.ndarray] = {}
     for cat, weights in WEIGHTS.items():
         pts = pois_xy.get(cat, np.zeros((0, 2)))
@@ -184,8 +192,10 @@ def raw_scores(csr, xy_nodes: np.ndarray, pois_xy: dict[str, np.ndarray]) -> tup
             d = k_nearest(indptr, nbr, metres, nodes, off, k, CUTOFF_M)
         else:
             d = np.full((n, k), np.inf)
-        total += (decay(d) * np.asarray(weights)[None, :]).sum(axis=1)
-        nearest[cat] = d[:, 0]
+        for r, w in enumerate(weights):  # column by column: no n x k temporaries
+            total += (decay(d[:, r]) * w).astype(np.float32)
+        nearest[cat] = d[:, 0].copy()
+        del d
     return total / TOTAL_WEIGHT * 100.0, nearest
 
 

@@ -9,12 +9,16 @@ import { PlaceSearch } from "./PlaceSearch";
 export function SearchArea() {
   const area = useApp((s) => s.search.area);
   const setArea = useApp((s) => s.setArea);
+  const setActive = useApp((s) => s.setActive);
   const viewBBox = useApp((s) => s.viewBBox);
   const hasTarget = useApp((s) => s.search.targets.some((t) => t.at));
   const kind = area?.kind ?? "none";
   const choose = (k: "none" | "circle" | "bbox") => {
     if (k === "none") setArea(null);
-    else if (k === "circle") setArea({ kind: "circle", label: "", at: null, miles: 3 });
+    else if (k === "circle") {
+      setArea({ kind: "circle", label: "", at: null, miles: 3 });
+      setActive(null); // the next map click places the area, not a target
+    }
     else if (viewBBox) setArea({ kind: "bbox", label: "the map view", bbox: viewBBox });
   };
   return (
@@ -42,7 +46,12 @@ export function SearchArea() {
             value={area.label}
             placed={!!area.at}
             onPick={(r) => setArea({ ...area, label: r.label, at: r.at })}
-            hint="For example a town you're considering, to find its most walkable or least deprived parts."
+            onFocus={() => setActive(null)}
+            hint={
+              hasTarget
+                ? "Pick a place (or click the map) to limit your commute area to it; until then it's ignored."
+                : "For example a town you're considering, to find its most walkable or least deprived parts. Or click the map."
+            }
           />
           <label>
             Within

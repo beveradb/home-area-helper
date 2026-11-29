@@ -258,6 +258,16 @@ describe("QueryEngine on the fixture region", () => {
     ).rejects.toThrow(/too big/);
   });
 
+  test("a big extent is fine when targets bound the search", async () => {
+    const res = await engine().run({
+      targets: [{ ...target, modes: { walk: 5 } }],
+      combine: "all",
+      extent: { kind: "bbox", bbox: [-3, 51, 0, 53], label: "the map view" },
+      filters: none,
+    });
+    expect(res.parts).toBeGreaterThan(0);
+  });
+
   test("walkability without data for the region is skipped with a warning", async () => {
     const res = await engine(false).run({ targets: [{ ...target, modes: { walk: 5 } }], combine: "all", filters: { deprivation: {}, walkability: 70 } });
     expect(res.parts).toBeGreaterThan(0);

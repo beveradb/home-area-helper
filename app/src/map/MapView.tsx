@@ -82,14 +82,17 @@ export function MapView() {
     });
     map.on("click", (e: MapMouseEvent) => {
       const st = useApp.getState();
+      // An unplaced "around a place" area takes the click first: in a search without a
+      // commute there's always an empty target card, which would otherwise claim it.
+      const area = st.search.area;
+      const targetFocused = st.activeTarget !== null && st.search.targets.some((t) => t.id === st.activeTarget && !t.at);
+      if (area?.kind === "circle" && !area.at && !targetFocused) {
+        st.setArea({ ...area, at: [e.lngLat.lng, e.lngLat.lat], label: area.label || "Dropped pin" });
+        return;
+      }
       const active = st.search.targets.find((t) => t.id === st.activeTarget) ?? st.search.targets.find((t) => !t.at);
       if (active && !active.at) {
         st.updateTarget(active.id, { at: [e.lngLat.lng, e.lngLat.lat], label: active.label || "Dropped pin" });
-        return;
-      }
-      const area = st.search.area;
-      if (area?.kind === "circle" && !area.at) {
-        st.setArea({ ...area, at: [e.lngLat.lng, e.lngLat.lat], label: area.label || "Dropped pin" });
         return;
       }
       const f = map.queryRenderedFeatures(e.point, { layers: ["zones-fill"] })[0];

@@ -55,13 +55,14 @@ def classify(tags: dict[str, str]) -> list[str]:
     elif amenity in {"cinema", "theatre", "arts_centre", "community_centre"}:
         out.append("entertainment")
     if leisure in {"park", "recreation_ground", "common", "village_green", "playground", "garden"}:
-        if leisure != "garden" or tags.get("access") in {None, "yes", "public", "permissive"}:
+        # private squares and gardens (common in London) aren't somewhere you can walk to
+        if tags.get("access") in {None, "yes", "public", "permissive", "destination"}:
             out.append("parks")
     elif leisure in {"fitness_centre", "sports_centre"}:
         out.append("entertainment")
     if tourism == "museum":
         out.append("entertainment")
-    if tags.get("access") in {"private", "no"} and "parks" not in out:
+    if tags.get("access") in {"private", "no"}:
         return []
     return list(dict.fromkeys(out))
 

@@ -7,7 +7,7 @@
  */
 
 import { type LngLat, MAX_EXTENT_RADIUS_M, type PropertyPrefs } from "@homearea/engine";
-import { type AreaDraft, MILE_M, mergeTargetFilters, newTarget, type SearchState, type TargetDraft } from "./types";
+import { type AreaDraft, MILE_M, mergeTargetFilters, newTarget, type SearchState, snapWalk, type TargetDraft } from "./types";
 
 type LinkTarget = { l: string; a: LngLat | null; m: Record<string, number>; f?: Record<string, number>; r?: number; x?: number };
 type LinkArea = { k: "c"; l: string; a: LngLat | null; mi: number } | { k: "b"; l: string; b: [number, number, number, number] };
@@ -164,7 +164,7 @@ export function decodeSearch(hash: string, bbox?: [number, number, number, numbe
     return {
       targets: targets.length ? targets : [newTarget()],
       combine: v.c === "any" ? "any" : "all",
-      filters: { deprivation, walkability: w >= 10 ? Math.round(w / 10) * 10 : 0 },
+      filters: { deprivation, walkability: snapWalk(w) },
       area,
       prefs: sanitisePrefs(v.p),
     };

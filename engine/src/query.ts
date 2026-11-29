@@ -171,7 +171,8 @@ export class QueryEngine {
     const t0 = performance.now();
     const extent = q.extent ?? null;
     if (!q.targets.length && !extent) throw new Error("Add a place you need to get to, or choose an area to search.");
-    if (extent) checkExtent(extent);
+    // the cap protects target-less searches; with targets an extent only narrows the result
+    if (extent) checkExtent(extent, q.targets.length === 0);
     const warnings: string[] = [];
     const walkMin = q.filters.walkability ?? 0;
     if (walkMin > 0 && (!this.manifest.walkability || !this.walkSrc))
@@ -303,16 +304,16 @@ export class QueryEngine {
   }
 }
 
-function checkExtent(e: Extent): void {
+function checkExtent(e: Extent, capSize: boolean): void {
   if (e.kind === "circle") {
     if (!(e.radiusM > 0)) throw new Error("Choose how far around the place to search.");
-    if (e.radiusM > MAX_EXTENT_RADIUS_M) throw new Error("That search area is too big: choose up to 50 miles around a place.");
+    if (capSize && e.radiusM > MAX_EXTENT_RADIUS_M) throw new Error("That search area is too big: choose up to 50 miles around a place.");
   } else {
     const [w, s, east, n] = e.bbox;
     const width = haversineM([w, (s + n) / 2], [east, (s + n) / 2]);
     const height = haversineM([w, s], [w, n]);
     if (!(width > 0 && height > 0)) throw new Error("The search area is empty.");
-    if (Math.max(width, height) > MAX_EXTENT_SIDE_M) throw new Error("That area is too big to search in one go: zoom in to about the size of a county.");
+    if (capSize && Math.max(width, height) > MAX_EXTENT_SIDE_M) throw new Error("That area is too big to search in one go: zoom in to about the size of a county.");
   }
 }
 

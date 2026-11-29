@@ -171,3 +171,15 @@ test("walkability narrows a commute search", async ({ page }) => {
   await page.getByRole("slider", { name: "Walkability" }).fill("5"); // 80+
   await expect.poll(area, { timeout: 15_000 }).toBeLessThan(before);
 });
+
+test("with 'Around a place' chosen, a map click places the area, not a commute pin", async ({ page }) => {
+  await page.goto("/");
+  const map = page.getByTestId("map");
+  await page.waitForTimeout(1000); // map load
+  await page.getByRole("radio", { name: "Around a place" }).click();
+  const box = (await map.boundingBox())!;
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(page.getByRole("combobox", { name: "Town, city or place" })).toHaveValue("Dropped pin");
+  await expect(place(page)).toHaveValue("");
+  await expect(page.getByRole("button", { name: "Show where I could live" })).toBeEnabled();
+});
