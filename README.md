@@ -35,7 +35,7 @@ author's home server) is down. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 | `pipeline/` | `hah` CLI: build, serve and publish region data ([docs/PIPELINE.md](docs/PIPELINE.md)) |
 | `engine/` | Routing, rasters, contours, portal links; unit tests and the accuracy benchmark |
 | `app/` | The website; unit tests and Playwright end-to-end tests |
-| `docs/` | Architecture, data contract, operations, accuracy, adding regions, legacy app |
+| `docs/` | Architecture, data contract, operations, accuracy, adding regions, legacy app; **`docs/roadmap/`** (what's next) and **`docs/handoff/`** (latest session handoff) |
 
 ## Development
 

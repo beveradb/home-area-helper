@@ -1,0 +1,46 @@
+# Roadmap
+
+Status of everything Andrew asked for when the rebuild started (2026-11-28), and the plan for
+what's left. Each outstanding phase has its own file in this folder. For where the code and
+infrastructure stand right now, start with the latest handoff in `docs/handoff/`.
+
+## The original request, item by item
+
+| # | Asked for | Status | Where |
+|---|---|---|---|
+| 1 | Copy the UK datasets from hf1 | Done | `~/Projects/beveradb/home-area-helper-hf1` (code, data, caches, keys, 253 TravelTime reference isochrones) |
+| 1 | Run the old app locally, drive it in a browser, analyse performance and functionality, document it | Done | `docs/legacy/LEGACY-APP.md` |
+| 2 | Brainstorm better architectures; ideally static and free on Cloudflare with a local pipeline to R2; home server only if unavoidable; degrade gracefully | Done: fully static, no home server, no third parties at runtime | `docs/superpowers/specs/2026-11-28-static-rebuild-design.md`, `docs/ARCHITECTURE.md` |
+| 2 | Future-proof for new countries and regions | Done in the design (region adapters + manifest) | `docs/ADDING-A-REGION.md` |
+| 3 | Build and ship: homearea.info live, efficient code, free hosting, thorough tests, thorough docs | Shipped 2026-11-28: walk, cycle and drive, deprivation filters, portal links | PRs #26, #27; `docs/OPERATIONS.md` |
+| 3 | All the old modes (bus, coach, train) | **Not yet**: shown as "coming soon" | [02-public-transport.md](02-public-transport.md) |
+| 4 | Research and plan more countries: USA state by state (South Carolina first), Europe | **Started**: starting points only | [05-new-regions.md](05-new-regions.md) |
+| — | (later) Revisit Target Cities as "City Finder" | Designed, not built | [06-city-finder.md](06-city-finder.md) |
+| — | (2026-11-29) Better UX design | Not started | [01-ux-redesign.md](01-ux-redesign.md) |
+| — | (2026-11-29) Walkability as an independent filter, from the walkable-streets-polyline project | Not started | [03-independent-criteria-and-walkability.md](03-independent-criteria-and-walkability.md) |
+
+## Outstanding phases, suggested order
+
+1. **[UX redesign](01-ux-redesign.md).** Andrew doesn't like the current look and flow. It should
+   come first, because phases 3–6 all add UI.
+2. **[Independent criteria + walkability](03-independent-criteria-and-walkability.md).** Make
+   commute, deprivation and walkability separate, optional filters, and add an OSM-derived
+   walkability score. This changes the query model, so do it before adding more modes and regions.
+3. **[Public transport](02-public-transport.md)** (stage 2 of the original plan): bus and coach from
+   BODS, then rail (Andrew registers a Rail Data Marketplace account) and metro/tram.
+4. **[Driving accuracy](04-driving-accuracy.md).** Close the gap to the 0.75 IoU target.
+5. **[New regions](05-new-regions.md).** South Carolina first, then European candidates.
+6. **[City Finder](06-city-finder.md).**
+7. **[Hardening and housekeeping](07-hardening.md).** Small follow-ups from code review and operations.
+
+Phases 2 and 5 can overlap with others. 3 and 4 are mostly pipeline and engine work, separate
+from the UI.
+
+## Decisions already made (don't re-litigate without reason)
+
+- Fully static: the browser computes everything from pre-built data on R2. No runtime third
+  parties; enforced by the CSP.
+- Travel time means **arriving** at the target by 09:00 on a weekday.
+- Deprivation deciles are relative within each nation; 10 = least deprived.
+- Results are rasters combined with AND/OR, vectorised at the end; portal links use keyholes.
+- Driving shipped below its accuracy gate (see `docs/ACCURACY.md`); revisit in phase 4.
