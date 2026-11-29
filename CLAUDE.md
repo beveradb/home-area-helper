@@ -3,7 +3,7 @@
 Static site + browser routing engine + offline data pipeline. Start with the newest file in
 `docs/handoff/`, then `docs/roadmap/README.md`, `README.md`, `docs/ARCHITECTURE.md` and `docs/DATA.md`.
 
-- **Default branch is `master`.** Merging to it deploys the app to Cloudflare Pages.
+- **Default branch is `main`.** Merging to it deploys the app to Cloudflare Pages.
 - **Data is not deployed by CI.** It's built and published from the Mac:
   `cd pipeline && uv run hah build gb && uv run hah publish gb` (see `docs/OPERATIONS.md`).
 - **Formats are shared across languages.** The HAHR road-tile format is written in
