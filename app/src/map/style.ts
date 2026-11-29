@@ -17,6 +17,16 @@ export const MODE_COLOURS: Record<string, string> = {
 /** Decile 1 (most deprived) .. 10 (least deprived): rust through pale to deep teal. */
 export const DECILE_COLOURS = ["#8C2D04", "#B5470B", "#D66E2C", "#E9A06A", "#F2CFA8", "#CFE3DC", "#93C6B7", "#5BA394", "#2F7F72", "#155E54"];
 
+/** Choropleth id for walkability (the rest are deprivation indicator ids). */
+export const WALK_SHADE = "walkability";
+
+/** Walkability bands 10..90: pale through deep blue. */
+export const WALK_COLOURS = ["#EEF2F7", "#DCE6F1", "#C2D5EA", "#A3C1E0", "#7FA8D3", "#5A8EC5", "#3C74B3", "#255C9C", "#14437C"];
+
+export function walkColourExpr(): unknown {
+  return ["match", ["get", "s"], ...WALK_COLOURS.flatMap((c, i) => [(i + 1) * 10, c]), "rgba(0,0,0,0)"];
+}
+
 export function decileColourExpr(indicator: string): unknown {
   return ["match", ["get", indicator], ...DECILE_COLOURS.flatMap((c, i) => [i + 1, c]), "rgba(0,0,0,0)"];
 }
@@ -41,6 +51,7 @@ export function buildStyle(m: RegionManifest, base: string): StyleSpecification 
         url: `pmtiles://${base}/${m.zones.file}`,
         attribution: "IoD2025 · WIMD 2025 · SIMD 2020v2 (OGL)",
       },
+      ...(m.walkability ? { walk: { type: "vector" as const, url: `pmtiles://${base}/${m.walkability.file}` } } : {}),
     },
     layers: [
       ...baseLayers,
@@ -51,6 +62,17 @@ export function buildStyle(m: RegionManifest, base: string): StyleSpecification 
         "source-layer": m.zones.layer,
         paint: { "fill-color": decileColourExpr("overall") as never, "fill-opacity": 0 },
       },
+      ...(m.walkability
+        ? [
+            {
+              id: "walk-fill",
+              type: "fill",
+              source: "walk",
+              "source-layer": m.walkability.layer,
+              paint: { "fill-color": walkColourExpr() as never, "fill-opacity": 0 },
+            },
+          ]
+        : []),
       {
         id: "zones-line",
         type: "line",

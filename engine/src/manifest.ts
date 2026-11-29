@@ -15,6 +15,16 @@ export interface IndicatorMeta {
   nations: Record<string, string>;
 }
 
+export interface WalkabilityMeta {
+  file: string;
+  layer: string;
+  minzoom: number;
+  maxzoom: number;
+  /** band width; filters and shading use multiples of it */
+  step: number;
+  note: string;
+}
+
 export interface ModeMeta {
   label: string;
   enabled: boolean;
@@ -43,6 +53,8 @@ export interface RegionManifest {
     nations: Record<string, { name: string; zones: number }>;
     decileNote: string;
   };
+  /** Optional: regions without it can't filter or shade by walkability. */
+  walkability?: WalkabilityMeta;
   geocode: { postcodes: string; names: string };
   basemap: { file: string; glyphs: string; sprite: string; maxzoom: number };
   portals: ("zoopla" | "rightmove" | "onthemarket")[];

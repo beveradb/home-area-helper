@@ -103,6 +103,12 @@ def build_roads(out_dir: Path) -> dict:
     return _build(osm_pbf(), out_dir)
 
 
+def build_walkability(out_dir: Path) -> dict:
+    from ..walkability.build import build_walkability as _build
+
+    return _build(osm_pbf(), out_dir, tuple(REGION["bbox"]))
+
+
 CODEPOINT_OPEN = Source(
     key="geocode/codepo_gb.zip",
     url="https://api.os.uk/downloads/v1/products/CodePointOpen/downloads?area=GB&format=CSV&redirect",
@@ -120,6 +126,7 @@ ATTRIBUTION = [
     {"text": "Scottish Index of Multiple Deprivation 2020v2 (Scottish Government, OGL v3)",
      "url": "https://www.gov.scot/collections/scottish-index-of-multiple-deprivation-2020/"},
     {"text": "Contains ONS and OS data © Crown copyright and database right (OGL v3)"},
+    {"text": "Walkability: homearea.info's own score from OpenStreetMap (ODbL), calibrated against Walk Score® in Austin, TX"},
 ]
 PORTALS = ["zoopla", "rightmove", "onthemarket"]
 

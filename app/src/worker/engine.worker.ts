@@ -15,7 +15,8 @@ const api = {
   init(base: string, manifest: RegionManifest): void {
     const ds = new HttpDataSource(base);
     const zones = new PMTilesZoneSource(new PMTiles(`${base}/${manifest.zones.file}`));
-    engine = new QueryEngine(ds, zones, manifest);
+    const walk = manifest.walkability ? new PMTilesZoneSource(new PMTiles(`${base}/${manifest.walkability.file}`)) : null;
+    engine = new QueryEngine(ds, zones, manifest, walk);
   },
   async run(q: Query): Promise<RunOutcome> {
     if (!engine) return { ok: false, error: "The search engine hasn't loaded yet." };

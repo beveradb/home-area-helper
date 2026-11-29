@@ -7,11 +7,6 @@ import { PlaceSearch } from "./PlaceSearch";
 
 const MINUTE_CHOICES = [0, 5, 10, 15, 20, 25, 30, 40, 45, 50, 60, 75, 90, 105, 120];
 
-export function decileText(v: number): string {
-  if (v <= 1) return "Any";
-  return `Least deprived ${(11 - v) * 10}%`;
-}
-
 function ModeRow({ target, mode, manifest }: { target: TargetDraft; mode: Mode; manifest: RegionManifest }) {
   const setMode = useApp((s) => s.setMode);
   const meta = manifest.modes[mode];
@@ -36,54 +31,10 @@ function ModeRow({ target, mode, manifest }: { target: TargetDraft; mode: Mode; 
   );
 }
 
-function Filters({ target, manifest }: { target: TargetDraft; manifest: RegionManifest }) {
-  const setFilter = useApp((s) => s.setFilter);
-  const nations = Object.keys(manifest.zones.nations);
-  return (
-    <div className="filters">
-      {manifest.zones.indicators.map((ind) => {
-        const v = target.filters[ind.id] ?? 0;
-        const missing = nations.filter((n) => !ind.nations[n]).map((n) => manifest.zones.nations[n].name);
-        const id = `${target.id}-f-${ind.id}`;
-        return (
-          <div key={ind.id} className="filter-row">
-            <div className="filter-head">
-              <label htmlFor={id}>{ind.label}</label>
-              <output htmlFor={id} className={v > 1 ? "on" : ""}>
-                {decileText(v)}
-              </output>
-            </div>
-            <input
-              id={id}
-              type="range"
-              min={1}
-              max={10}
-              step={1}
-              value={Math.max(1, v)}
-              aria-valuetext={decileText(v)}
-              // decile 1 lets every area through, so it means "off" (and doesn't exclude
-              // nations that don't publish this indicator)
-              onChange={(e) => {
-                const n = Number(e.target.value);
-                setFilter(target.id, ind.id, n <= 1 ? 0 : n);
-              }}
-            />
-            {missing.length > 0 && v > 1 && (
-              <p className="hint warn">Not published for {missing.join(" or ")}: areas there are excluded by this filter.</p>
-            )}
-          </div>
-        );
-      })}
-      <p className="hint">{manifest.zones.decileNote}</p>
-    </div>
-  );
-}
-
 export function TargetCard({ target, index, manifest, canRemove }: { target: TargetDraft; index: number; manifest: RegionManifest; canRemove: boolean }) {
   const removeTarget = useApp((s) => s.removeTarget);
   const updateTarget = useApp((s) => s.updateTarget);
-  const activeFilters = Object.values(target.filters).filter((v) => v > 1).length;
-  const [showFilters, setShowFilters] = useState(activeFilters > 0 || index === 0);
+  const setActive = useApp((s) => s.setActive);
   const [showMore, setShowMore] = useState(false);
   const anyMode = Object.values(target.modes).some((v) => (v ?? 0) > 0);
 
@@ -94,7 +45,14 @@ export function TargetCard({ target, index, manifest, canRemove }: { target: Tar
           {index + 1}
         </span>
         <div className="grow">
-          <PlaceSearch target={target} index={index} />
+          <PlaceSearch
+            label={index === 0 ? "Where do you need to get to?" : "And where else?"}
+            value={target.label}
+            placed={!!target.at}
+            onPick={(r) => updateTarget(target.id, { label: r.label, at: r.at })}
+            onFocus={() => setActive(target.id)}
+            hint={index === 0 ? "Optional: work, school or family. Or click the map to drop a pin; drag pins to fine-tune." : "Or click the map to drop a pin. You can drag pins to fine-tune."}
+          />
         </div>
         {canRemove && (
           <button className="icon-btn" onClick={() => removeTarget(target.id)} aria-label={`Remove target ${index + 1}`} title="Remove">
@@ -117,11 +75,6 @@ export function TargetCard({ target, index, manifest, canRemove }: { target: Tar
           </p>
         )}
       </fieldset>
-
-      <button className="disclosure" aria-expanded={showFilters} onClick={() => setShowFilters((s) => !s)}>
-        Neighbourhood filters{activeFilters ? ` (${activeFilters} on)` : ""}
-      </button>
-      {showFilters && <Filters target={target} manifest={manifest} />}
 
       <button className="disclosure" aria-expanded={showMore} onClick={() => setShowMore((s) => !s)}>
         Distance limits

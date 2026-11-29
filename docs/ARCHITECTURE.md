@@ -32,6 +32,19 @@ There is no server-side code. hf1/hf2 aren't involved at runtime.
 
 ## The query, step by step (`engine/src/query.ts`)
 
+A search has three independent, optional criteria, ANDed (since 2026-11-29):
+
+| Criterion | Query field | Needs |
+|---|---|---|
+| Commute | `targets[]` (+ `combine`) | road graphs |
+| Where to look | `extent`: a circle around a place, or a lon/lat box (the map view) | nothing |
+| Neighbourhood | `filters.deprivation` (deciles), `filters.walkability` (score) | zones / walkability tiles |
+
+A search needs at least one target or an extent. Without targets the grid covers the extent
+(≤ 50 miles radius or a 160 km box, so ≥ ~100 m cells at the largest). Filters apply to the
+whole search, after targets are combined; before 2026-11-29 they were per target (old share
+links and saved searches are migrated by taking the strictest value per indicator).
+
 For each target:
 
 1. **Snap** the pin to the road graph (`surface.ts:snapToGraph`): every usable node within
@@ -50,18 +63,26 @@ For each target:
    (`morph.ts`) that fills gaps between nearby reachable roads without growing the edge. The
    union over modes is the travel area. No modes: a circle of the fallback radius.
 5. **Max radius** circle, if set.
-6. **Deprivation** (`zones.ts`): decode the zone vector tiles covering the grid (zoom chosen
+
+Then, for the search as a whole:
+
+6. **Combine** targets: resampled onto one grid and ANDed ("near all of them", the default)
+   or ORed. No targets: the extent's own grid, all cells in.
+7. **Extent** mask (circle or box), if set.
+8. **Deprivation** (`zones.ts`): decode the zone vector tiles covering the grid (zoom chosen
    from the cell size), scanline-fill each zone's index into a raster, then a lookup per zone
    turns filters into a mask. A zone whose nation doesn't publish a filtered indicator fails
    that filter.
-7. Mask = travel ∧ radius ∧ zones → **contours** (`contour.ts`, d3-contour; holes kept,
-   fragments < 2 ha dropped, simplified to half a cell).
+9. **Walkability** (`zones.ts:loadWalkabilityForGrid`): the same tile decoding and fill for
+   the 10-point score bands; cells in a band below the minimum (or in no band) fail.
+10. Mask = travel ∧ extent ∧ zones ∧ walkability → **contours** (`contour.ts`, d3-contour; holes
+   kept, fragments < 2 ha dropped, simplified to half a cell). The cells removed by steps 8–9
+   are returned as `excluded`, for the "ruled out by your filters" layer.
 
-Then targets are resampled onto one grid and combined with AND ("near all of them", the
-default) or OR. If the result is empty, `emptyBecause` names the limit or filter responsible.
+If the result is empty, `emptyBecause` names the limit or filter responsible.
 
-Searches, zone rasters and per-mode results are memoised in the worker: one search at 30 min
-answers 20 min; changing a filter re-runs only steps 6–7. After the first search the app
+Searches, zone and walkability rasters and per-mode results are memoised in the worker: one
+search at 30 min answers 20 min; changing a filter re-runs only steps 8–10. After the first search the app
 re-runs automatically (debounced) as inputs change.
 
 ### Portal links (`portals.ts`)

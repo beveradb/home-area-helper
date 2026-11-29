@@ -1,7 +1,7 @@
 /** Saved searches in localStorage, including a one-time import of the 2019 app's saves. */
 
 import { LEGACY_SAVED_KEY, readLegacySaved } from "./legacy";
-import type { SearchState } from "./types";
+import { type AnySearch, normaliseSearch, type SearchState } from "./types";
 
 export const SAVED_KEY = "homearea.saved.v2";
 const IMPORTED_FLAG = "homearea.legacyImported";
@@ -29,7 +29,9 @@ export function loadSaved(storage?: Storage): SavedSearch[] {
 function loadSavedUnsafe(storage: Storage): SavedSearch[] {
   let saved: SavedSearch[] = [];
   try {
-    saved = JSON.parse(storage.getItem(SAVED_KEY) ?? "[]");
+    const raw = JSON.parse(storage.getItem(SAVED_KEY) ?? "[]") as (Omit<SavedSearch, "search"> & { search: AnySearch })[];
+    // searches saved before filters became search-wide carry them per target
+    saved = raw.filter((s) => s?.search && Array.isArray(s.search.targets)).map((s) => ({ ...s, search: normaliseSearch(s.search) }));
   } catch {
     saved = [];
   }

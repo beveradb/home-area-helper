@@ -2,7 +2,7 @@
 
 Peterborough city centre (~3.4 x 3.3 km): roads and places from
 tests/fixtures/e2e/peterborough.osm.pbf, real deprivation zones and PE1/PE2/PE3 postcodes
-clipped from a full GB build. No basemap (the app must cope without one).
+clipped from a full GB build, and walkability clipped from that build's score grid. No basemap (the app must cope without one).
 
     uv run python scripts/make_e2e_region.py --gb out/gb
 """
@@ -30,11 +30,29 @@ OUT = ROOT / "app/e2e/data"
 BBOX = (-0.275, 52.560, -0.225, 52.590)
 
 
+def add_walkability(region: Path, gb: Path) -> dict:
+    """Walkability clipped from the full GB build's score grid (the test extract has no shops
+    or amenities to score from); writes walkability.pmtiles, returns the manifest entry."""
+    from hah.walkability.build import clip_grid, load_grid, write_pmtiles
+
+    write_pmtiles(clip_grid(load_grid(gb / "walkability-grid.npz"), BBOX), region / "walkability.pmtiles")
+    meta = json.loads((gb / "walkability-meta.json").read_text())
+    return {k: meta[k] for k in ("file", "layer", "minzoom", "maxzoom", "step", "note")}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--gb", default=str(ROOT / "pipeline/out/gb"), help="a full GB build to clip zones/postcodes from")
-    gb = Path(ap.parse_args().gb)
+    ap.add_argument("--walkability-only", action="store_true", help="only (re)build walkability into the existing region")
+    args = ap.parse_args()
+    gb = Path(args.gb)
     region = OUT / "e2e"
+    if args.walkability_only:
+        m = json.loads((region / "manifest.json").read_text())
+        m["walkability"] = add_walkability(region, gb)
+        (region / "manifest.json").write_text(json.dumps(m, indent=1))
+        print("added walkability to", region)
+        return
     shutil.rmtree(OUT, ignore_errors=True)
     region.mkdir(parents=True)
 
@@ -95,6 +113,7 @@ def main() -> None:
         else {},
         "zones": {"file": "zones.pmtiles", **{k: gb_meta[k] for k in ("layer", "minzoom", "maxzoom", "indicators", "decileNote")},
                   "nations": {"eng": {"name": "England", "zones": len(feats)}}},
+        "walkability": add_walkability(region, gb),
         "geocode": {"postcodes": "geocode/pc/{outward}.json", "names": "geocode/names/{key}.json"},
         "basemap": {"file": "basemap/none.pmtiles", "glyphs": "basemap/fonts/{fontstack}/{range}.pbf", "sprite": "basemap/sprites/v4", "maxzoom": 13},
         "portals": ["zoopla", "rightmove", "onthemarket"],

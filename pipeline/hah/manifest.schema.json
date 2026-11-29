@@ -34,6 +34,18 @@
       }
     },
     "tuning": {"type": "object"},
+    "walkability": {
+      "type": "object",
+      "required": ["file", "layer", "minzoom", "maxzoom", "step", "note"],
+      "properties": {
+        "file": {"type": "string"},
+        "layer": {"type": "string"},
+        "minzoom": {"type": "integer"},
+        "maxzoom": {"type": "integer"},
+        "step": {"type": "integer", "minimum": 1},
+        "note": {"type": "string"}
+      }
+    },
     "zones": {
       "type": "object",
       "required": ["file", "layer", "minzoom", "maxzoom", "indicators", "nations", "decileNote"],

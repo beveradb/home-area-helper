@@ -1,10 +1,12 @@
 import { useEffect, useMemo } from "react";
 import { About } from "./components/About";
 import { Results } from "./components/Results";
+import { Neighbourhood } from "./components/Neighbourhood";
 import { Saved } from "./components/Saved";
+import { SearchArea } from "./components/SearchArea";
 import { TargetCard } from "./components/TargetCard";
 import { MapView } from "./map/MapView";
-import { toQuery, useApp } from "./state/store";
+import { canRun, toQuery, useApp } from "./state/store";
 
 export function App() {
   const init = useApp((s) => s.init);
@@ -26,7 +28,7 @@ export function App() {
   }, [init]);
 
   const queryKey = useMemo(() => JSON.stringify(toQuery(search)), [search]);
-  const ready = search.targets.some((t) => t.at);
+  const ready = canRun(search);
   const stale = resultFor !== null && resultFor !== queryKey;
 
   // After the first search, keep the map in step with the form (debounced).
@@ -41,7 +43,7 @@ export function App() {
       <aside className="panel">
         <header className="brand">
           <h1>Home Area Helper</h1>
-          <p>Find where to live from your commute and the neighbourhoods around it, then search those areas for homes.</p>
+          <p>Find where to live by commute, walkability and neighbourhood (any mix of them), then search those areas for homes.</p>
         </header>
 
         {notice && (
@@ -76,11 +78,13 @@ export function App() {
                 </div>
               )}
             </div>
+            <SearchArea />
+            <Neighbourhood manifest={manifest} />
             <div className="run-row">
               <button className="btn primary" disabled={!ready || status === "running"} onClick={() => void run()}>
                 {status === "running" ? "Working it out…" : stale || !resultFor ? "Show where I could live" : "Up to date"}
               </button>
-              {(resultFor || search.targets.some((t) => t.label)) && (
+              {(resultFor || search.area || search.targets.some((t) => t.label)) && (
                 <button className="btn ghost" onClick={clear}>
                   Start again
                 </button>

@@ -75,3 +75,44 @@ The design doc's gate said a mode below target stays hidden. Driving is the exce
 The UI labels travel times as estimates without live traffic. Ideas for closing the gap
 (per-road-class factors fitted per time band, junction delays, traffic-signal counts from OSM)
 are listed in the plan's follow-ups.
+
+## Walkability vs Walk Score
+
+The walkability score (method in `docs/DATA.md`) is checked against real Walk Scores: 13,414
+Austin, TX streets with Walk, Bike and Transit Scores, collected in 2022 for the
+walkable-streets-polyline project (`~/Projects/beveradb/walkable-streets-polyline/data/`,
+one geocoded point per street). `pipeline/scripts/calibrate_walkability.py` clips a Geofabrik
+Texas extract to the streets' area, scores it with the pipeline's own code, and samples our
+100 m grid at each street's point.
+
+```bash
+cd pipeline
+uv run python scripts/calibrate_walkability.py \
+  --pbf ~/Projects/beveradb/hah-data-cache/us/texas-latest.osm.pbf \
+  --csv ~/Projects/beveradb/walkable-streets-polyline/data/batch-geocoder-output-filtered-formatted-with-walkscore.csv
+```
+
+Results (2026-11-29, OSM Texas extract of that day; 13,322 of the 13,414 streets sampled,
+the rest fall in cells with no walk-graph node within ~150 m):
+
+| Measure | Ours vs Walk Score |
+|---|---|
+| Pearson correlation | 0.91 |
+| Spearman (rank) correlation | 0.91 |
+| Mean absolute difference | 7.6 points |
+| Median absolute difference | 5.6 points |
+| Same named band (0–24, 25–49, 50–69, 70–89, 90–100) | 73% |
+| Of streets we score ≥ 70, Walk Score also ≥ 70 (precision) | 69% |
+| Of streets Walk Score scores ≥ 70, we also do (recall) | 72% |
+
+A quantile-mapping calibration curve fitted on these points comes out almost exactly the
+identity (our 72 ≈ their 70, our 92 ≈ their 90) and doesn't improve agreement (MAE 7.5,
+same band 73%), so the published score is uncalibrated (`CALIB_*` in `score.py` is the
+identity). Differences are what you'd expect: Walk Score's POI data is commercial
+(Google/Localeze-style listings) while ours is OSM, and its scores are per address while ours
+are per 100 m cell.
+
+Caveats: one city, in the US, and Walk Score itself is a model. OSM's coverage of shops and
+amenities differs between places, so agreement in GB may differ from Austin's; it hasn't been
+measured (Walk Score's GB coverage isn't something we have data for). Spot-check GB towns you
+know when changing the method.

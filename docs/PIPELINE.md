@@ -38,7 +38,8 @@ HAH_OSM_PBF=~/…/cambridgeshire-latest.osm.pbf uv run hah build gb --only roads
 | `roads` | Geofabrik `great-britain-latest.osm.pbf` (2.2 GB) → `osmium tags-filter w/highway` | `roads/{walk,cycle,drive}/…` | see the build log in this file |
 | `geocode` | OS Code-Point Open CSV, the same OSM extract | `geocode/pc`, `geocode/names` | ~1–2 min |
 | `basemap` | `pmtiles extract` from the latest Protomaps daily build; protomaps basemaps-assets | `basemap/` | ~1 min (range requests) |
-| `manifest` | the steps' `*-meta.json`, `regions/gb_tuning.json` | `manifest.json` (schema-validated) | instant |
+| `walkability` | the same OSM extract → `osmium tags-filter` for shops/amenities/leisure; walk graph rebuilt from the cached highways extract | `walkability.pmtiles`, `walkability-meta.json`, `walkability-grid.npz` (100 m raster, not published) | WALK_TIME |
+| `manifest` | the steps' `*-meta.json` (walkability optional), `regions/gb_tuning.json` | `manifest.json` (schema-validated) | instant |
 
 ### Manual step: SIMD
 

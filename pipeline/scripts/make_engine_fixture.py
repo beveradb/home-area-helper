@@ -55,6 +55,23 @@ def write_zone_fixture() -> None:
     write_pmtiles(feats, OUT / "zones.pmtiles")
 
 
+def write_walk_fixture() -> None:
+    """Walkability bands: 80 over the station's block, 40 in a ring around it, and nothing
+    (score under 10) beyond."""
+    from hah.walkability.build import write_band_features
+
+    def sq(x, y, d):
+        return [[x, y], [x + d, y], [x + d, y + d], [x, y + d], [x, y]]
+
+    inner = sq(-0.2540, 52.5690, 0.0080)
+    feats = [
+        {"type": "Feature", "properties": {"s": 80}, "geometry": {"type": "Polygon", "coordinates": [inner]}},
+        {"type": "Feature", "properties": {"s": 40},
+         "geometry": {"type": "Polygon", "coordinates": [sq(-0.2600, 52.5650, 0.0200), inner[::-1]]}},
+    ]
+    write_band_features(feats, OUT / "walkability.pmtiles")
+
+
 def main() -> None:
     shutil.rmtree(OUT, ignore_errors=True)
     ways = read_ways(ROOT / "pipeline/tests/fixtures/osm/tiny.osm")
@@ -74,6 +91,7 @@ def main() -> None:
         }
     (OUT / "expected.json").write_text(json.dumps(expected, indent=1))
     write_zone_fixture()
+    write_walk_fixture()
     print("wrote", OUT)
 
 

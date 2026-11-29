@@ -77,7 +77,7 @@ def stage(region_dir: Path, staging: Path) -> tuple[int, int]:
         if src.is_dir():
             continue
         rel = src.relative_to(region_dir)
-        if rel.name.endswith("-meta.json") or rel.suffix in (".tmp",):
+        if rel.name.endswith("-meta.json") or rel.suffix in (".tmp", ".npz"):  # build-only files
             continue  # build bookkeeping, not served
         real = src.resolve()
         if real.stat().st_size > MAX_OBJECT_BYTES:

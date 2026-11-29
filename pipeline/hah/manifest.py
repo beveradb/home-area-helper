@@ -32,6 +32,8 @@ def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, t
     zones = _read(out_dir / "zones-meta.json")
     roads = _read(out_dir / "roads" / "roads-meta.json")
     basemap = _read(out_dir / "basemap" / "basemap-meta.json")
+    walk_meta = out_dir / "walkability-meta.json"  # optional: regions can ship without it
+    walk = json.loads(walk_meta.read_text()) if walk_meta.exists() else None
     manifest = {
         "id": region["id"],
         "name": region["name"],
@@ -45,6 +47,7 @@ def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, t
         "roads": {m: {"z": v["z"], "maxSpeedMs": v["maxSpeedMs"]} for m, v in roads.items()},
         "tuning": tuning or {},
         "zones": {"file": "zones.pmtiles", **{k: zones[k] for k in ("layer", "minzoom", "maxzoom", "indicators", "nations", "decileNote")}},
+        **({"walkability": {k: walk[k] for k in ("file", "layer", "minzoom", "maxzoom", "step", "note")}} if walk else {}),
         "geocode": {"postcodes": "geocode/pc/{outward}.json", "names": "geocode/names/{key}.json"},
         "basemap": {k: basemap[k] for k in ("file", "glyphs", "sprite", "maxzoom")},
         "portals": portals,

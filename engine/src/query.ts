@@ -1,47 +1,71 @@
 /**
- * A whole search: per target, the cells reachable by any chosen mode within its time, inside
- * the radius limits, in zones passing every deprivation filter; then targets combined with
- * AND ("all targets") or OR ("any target"), vectorised for display and portal links.
+ * A whole search. Three independent, optional criteria, ANDed:
+ * - commute: per target, the cells reachable by any chosen mode within its time (inside its
+ *   radius limits); targets combined with AND ("all targets") or OR ("any target");
+ * - neighbourhood: deprivation deciles (per zone) and walkability (per 100 m cell);
+ * - an extent: around a place, or a box such as the map view. A search needs targets or an
+ *   extent (or both) so it knows where to look.
+ * The result is vectorised for display and portal links.
  *
- * Road searches and zone rasters are memoised, so changing a filter or shortening a time
+ * Road searches and area rasters are memoised, so changing a filter or shortening a time
  * re-uses earlier work and only re-runs the cheap mask and contour steps.
  */
 
 import type { MultiPolygon } from "geojson";
 import { contourMask, maskToPolygonsM, polygonAreaM2, polygonsToLngLat } from "./contour";
 import type { DataSource } from "./data";
-import { type LngLat, LocalProjection } from "./geo";
+import { haversineM, type LngLat, LocalProjection } from "./geo";
 import { type BBoxM, emptyBBox, Grid, gridForBBox, unionBBox } from "./grid";
 import { LRU } from "./lru";
 import { closeMask, fillHoles } from "./morph";
 import { ROAD_MODES, type Mode, type RegionManifest } from "./manifest";
 import type { RoadMode } from "./roads";
 import { computeReach, DEFAULT_TUNING, type ModeTuning, rasterizeReach, type Reach } from "./surface";
-import { activeFilters, type Filters, loadZonesForGrid, type ZoneRaster, type ZoneTileSource, zoneMask } from "./zones";
+import {
+  activeFilters,
+  type Filters,
+  loadWalkabilityForGrid,
+  loadZonesForGrid,
+  type ZoneRaster,
+  type ZoneTileSource,
+  walkMask,
+  zoneMask,
+} from "./zones";
 
 export interface TargetQuery {
   at: LngLat;
   label: string;
   /** minutes per mode; 0/undefined = not used */
   modes: Partial<Record<Mode, number>>;
-  filters: Filters;
   /** used when no mode is set (metres) */
   fallbackRadiusM: number;
   /** optional cap on distance from the target (metres) */
   maxRadiusM?: number | null;
 }
 
+/** Where to look when there's no commute (and a limit when there is). */
+export type Extent =
+  | { kind: "circle"; at: LngLat; radiusM: number; label: string }
+  | { kind: "bbox"; bbox: [number, number, number, number]; label: string };
+
+export interface AreaFilters {
+  /** minimum decile per indicator (0/absent = off) */
+  deprivation: Filters;
+  /** minimum walkability score, a multiple of the band step (0/absent = off) */
+  walkability?: number;
+}
+
 export interface Query {
   targets: TargetQuery[];
   combine: "all" | "any";
+  extent?: Extent | null;
+  filters: AreaFilters;
 }
 
 export interface TargetResult {
   label: string;
   at: LngLat;
   modes: Partial<Record<Mode, MultiPolygon>>;
-  /** reachable areas removed by the neighbourhood filters (null when no filters) */
-  excluded: MultiPolygon | null;
   area: MultiPolygon;
   areaKm2: number;
   warnings: string[];
@@ -49,13 +73,22 @@ export interface TargetResult {
 
 export interface QueryResult {
   targets: TargetResult[];
+  /** the extent's outline, when the search had one */
+  extent: MultiPolygon | null;
+  /** areas inside the commute/extent that the neighbourhood filters removed (null when no filters) */
+  excluded: MultiPolygon | null;
   result: MultiPolygon;
   areaKm2: number;
   parts: number;
+  warnings: string[];
   /** Why the result is empty, in plain words (only set when it is) */
   emptyBecause?: string;
   stats: { ms: number; bytes: number; cells: number };
 }
+
+/** Largest extent searched without a target (radius, or longest side of a box). */
+export const MAX_EXTENT_RADIUS_M = 50 * 1609.344;
+export const MAX_EXTENT_SIDE_M = 160_000;
 
 const MAX_CELLS = 2_500_000;
 const EMPTY: MultiPolygon = { type: "MultiPolygon", coordinates: [] };
@@ -65,12 +98,14 @@ export class QueryEngine {
   // zone raster up to ~10 MB. Enough for a few targets x modes while sliders move.
   private reaches = new LRU<string, Promise<Reach>>(8);
   private zoneRasters = new LRU<string, Promise<ZoneRaster>>(4);
+  private walkRasters = new LRU<string, Promise<Uint8Array>>(4);
   private tuning: Record<RoadMode, ModeTuning>;
 
   constructor(
     private readonly ds: DataSource,
     private readonly zoneSrc: ZoneTileSource,
     readonly manifest: RegionManifest,
+    private readonly walkSrc: ZoneTileSource | null = null,
   ) {
     this.tuning = { ...DEFAULT_TUNING };
     for (const m of ROAD_MODES) {
@@ -120,37 +155,95 @@ export class QueryEngine {
     return p;
   }
 
+  private walkability(grid: Grid): Promise<Uint8Array> {
+    const key = `${grid.proj.origin.join(",")}|${grid.cellM}|${grid.x0}|${grid.y0}|${grid.w}|${grid.h}`;
+    let p = this.walkRasters.get(key);
+    if (!p) {
+      const meta = this.manifest.walkability!;
+      p = loadWalkabilityForGrid(this.walkSrc!, grid, { maxZoom: meta.maxzoom, layer: meta.layer });
+      this.walkRasters.set(key, p);
+      p.catch(() => this.walkRasters.delete(key));
+    }
+    return p;
+  }
+
   async run(q: Query): Promise<QueryResult> {
     const t0 = performance.now();
-    if (!q.targets.length) throw new Error("add at least one target");
+    const extent = q.extent ?? null;
+    if (!q.targets.length && !extent) throw new Error("Add a place you need to get to, or choose an area to search.");
+    if (extent) checkExtent(extent);
+    const warnings: string[] = [];
+    const walkMin = q.filters.walkability ?? 0;
+    if (walkMin > 0 && (!this.manifest.walkability || !this.walkSrc))
+      warnings.push("Walkability isn't available for this region yet, so it was left out.");
+
     const per = await Promise.all(q.targets.map((t) => this.runTarget(t)));
-    let result: MultiPolygon;
-    let areaKm2: number;
-    let parts: number;
     let cells = per.reduce((a, p) => a + p.grid.size, 0);
     let emptyBecause = per.find((p) => p.emptyBecause)?.emptyBecause;
 
-    if (per.length === 1) {
-      const polys = per[0].polys;
-      result = polygonsToLngLat(polys, per[0].grid);
-      areaKm2 = polys.reduce((a, p) => a + polygonAreaM2(p), 0) / 1e6;
-      parts = polys.length;
-    } else {
-      const combined = combineTargets(per.map((p) => ({ grid: p.grid, mask: p.mask })), q.combine);
-      cells += combined.grid.size;
-      const polys = maskToPolygonsM(combined.mask, combined.grid);
-      result = polygonsToLngLat(polys, combined.grid);
-      areaKm2 = polys.reduce((a, p) => a + polygonAreaM2(p), 0) / 1e6;
-      parts = polys.length;
-      if (!parts && !emptyBecause && q.combine === "all")
+    // 1. The commute area (targets combined), or the extent alone, on one grid.
+    let grid: Grid;
+    let mask: Uint8Array;
+    if (per.length === 1) ({ grid, mask } = per[0]);
+    else if (per.length > 1) {
+      ({ grid, mask } = combineTargets(per.map((p) => ({ grid: p.grid, mask: p.mask })), q.combine));
+      cells += grid.size;
+      if (!emptyBecause && q.combine === "all" && !mask.some((v) => v))
         emptyBecause = "No place meets every target at once. Try longer times, fewer filters, or “any target”.";
+    } else {
+      grid = gridForExtent(extent!);
+      mask = new Uint8Array(grid.size).fill(1);
+      cells += grid.size;
     }
+
+    // 2. The extent limits the commute area (or is the whole area when there are no targets).
+    let extentPoly: MultiPolygon | null = null;
+    if (extent) {
+      const em = extentMask(grid, extent);
+      extentPoly = extentOutline(extent);
+      const before = mask.some((v) => v);
+      mask = and(mask, em);
+      if (before && !mask.some((v) => v) && !emptyBecause) emptyBecause = `Nothing within reach is inside ${extent.label}.`;
+    }
+
+    // 3. Neighbourhood filters, on the same grid.
+    const dep = activeFilters(q.filters.deprivation ?? {});
+    const useWalk = walkMin > 0 && !!this.manifest.walkability && !!this.walkSrc;
+    let excluded: MultiPolygon | null = null;
+    if (dep.length || useWalk) {
+      const area = mask;
+      let pass: Uint8Array = new Uint8Array(grid.size).fill(1);
+      let zr: ZoneRaster | null = null;
+      let bands: Uint8Array | null = null;
+      if (dep.length) {
+        zr = await this.zones(grid);
+        pass = and(pass, zoneMask(zr, q.filters.deprivation));
+      }
+      if (useWalk) {
+        bands = await this.walkability(grid);
+        pass = and(pass, walkMask(bands, walkMin));
+      }
+      const ex = new Uint8Array(grid.size);
+      for (let c = 0; c < ex.length; c++) ex[c] = area[c] & (pass[c] ^ 1);
+      excluded = contourMask(ex, grid);
+      mask = and(area, pass);
+      if (area.some((v) => v) && !mask.some((v) => v) && !emptyBecause)
+        emptyBecause = explainFilters(zr, bands, q.filters, area, this.manifest, describeWhere(q, extent));
+    }
+
+    const polys = maskToPolygonsM(mask, grid);
+    const result = polygonsToLngLat(polys, grid);
+    const areaKm2 = polys.reduce((a, p) => a + polygonAreaM2(p), 0) / 1e6;
+    const parts = polys.length;
     if (!parts && !emptyBecause) emptyBecause = "The area left after all limits is too small to show.";
     return {
       targets: per.map((p) => p.result),
+      extent: extentPoly,
+      excluded,
       result,
       areaKm2,
       parts,
+      warnings,
       ...(parts ? {} : { emptyBecause }),
       stats: { ms: Math.round(performance.now() - t0), bytes: this.bytesLoaded, cells },
     };
@@ -203,26 +296,83 @@ export class QueryEngine {
       if (anyTravel && !mask.some((v) => v)) emptyBecause = `Nothing reachable from ${t.label} is inside the max radius.`;
     }
 
-    let zonesPoly: MultiPolygon | null = null;
-    const active = activeFilters(t.filters);
-    if (active.length) {
-      const zr = await this.zones(grid);
-      const zm = zoneMask(zr, t.filters);
-      const excluded = new Uint8Array(grid.size);
-      for (let c = 0; c < excluded.length; c++) excluded[c] = mask[c] & (zm[c] ^ 1);
-      zonesPoly = contourMask(excluded, grid);
-      const before = mask.some((v) => v);
-      mask = and(mask, zm);
-      if (before && !mask.some((v) => v)) emptyBecause = explainFilters(zr, t, mask, travel, this.manifest);
-    }
-
     const polys = maskToPolygonsM(mask, grid);
     const areaKm2 = polys.reduce((a, p) => a + polygonAreaM2(p), 0) / 1e6;
-    if (!polys.length && !emptyBecause) emptyBecause = `The area around ${t.label} is smaller than 2 hectares after the filters.`;
-    const result: TargetResult = { label: t.label, at: t.at, modes: modePolys, excluded: zonesPoly, area: polygonsToLngLat(polys, grid), areaKm2, warnings };
-    // mask must match what was vectorised for combination; drop slivers the same way
+    const result: TargetResult = { label: t.label, at: t.at, modes: modePolys, area: polygonsToLngLat(polys, grid), areaKm2, warnings };
     return { grid, mask, polys, result, emptyBecause };
   }
+}
+
+function checkExtent(e: Extent): void {
+  if (e.kind === "circle") {
+    if (!(e.radiusM > 0)) throw new Error("Choose how far around the place to search.");
+    if (e.radiusM > MAX_EXTENT_RADIUS_M) throw new Error("That search area is too big: choose up to 50 miles around a place.");
+  } else {
+    const [w, s, east, n] = e.bbox;
+    const width = haversineM([w, (s + n) / 2], [east, (s + n) / 2]);
+    const height = haversineM([w, s], [w, n]);
+    if (!(width > 0 && height > 0)) throw new Error("The search area is empty.");
+    if (Math.max(width, height) > MAX_EXTENT_SIDE_M) throw new Error("That area is too big to search in one go: zoom in to about the size of a county.");
+  }
+}
+
+function extentCentre(e: Extent): LngLat {
+  return e.kind === "circle" ? e.at : [(e.bbox[0] + e.bbox[2]) / 2, (e.bbox[1] + e.bbox[3]) / 2];
+}
+
+function extentBBoxM(e: Extent, proj: LocalProjection): BBoxM {
+  if (e.kind === "circle") {
+    const [cx, cy] = proj.toXY(e.at);
+    return { minX: cx - e.radiusM, minY: cy - e.radiusM, maxX: cx + e.radiusM, maxY: cy + e.radiusM };
+  }
+  const sw = proj.toXY([e.bbox[0], e.bbox[1]]);
+  const ne = proj.toXY([e.bbox[2], e.bbox[3]]);
+  return { minX: sw[0], minY: sw[1], maxX: ne[0], maxY: ne[1] };
+}
+
+/** A grid covering the extent alone (target-less searches). Coarser for bigger areas. */
+export function gridForExtent(e: Extent): Grid {
+  const proj = new LocalProjection(extentCentre(e));
+  return gridForBBox(proj, extentBBoxM(e, proj), { padM: 100, minCellM: 15, maxCells: MAX_CELLS });
+}
+
+export function extentMask(grid: Grid, e: Extent): Uint8Array {
+  const m = new Uint8Array(grid.size);
+  if (e.kind === "circle") {
+    const [cx, cy] = grid.proj.toXY(e.at);
+    const r2 = e.radiusM * e.radiusM;
+    for (let c = 0; c < grid.size; c++) {
+      const [x, y] = grid.cellCenterXY(c);
+      if ((x - cx) ** 2 + (y - cy) ** 2 <= r2) m[c] = 1;
+    }
+    return m;
+  }
+  const [w, s, east, n] = e.bbox;
+  for (let c = 0; c < grid.size; c++) {
+    const [lon, lat] = grid.cellCenter(c);
+    if (lon >= w && lon <= east && lat >= s && lat <= n) m[c] = 1;
+  }
+  return m;
+}
+
+function extentOutline(e: Extent): MultiPolygon {
+  if (e.kind === "bbox") {
+    const [w, s, east, n] = e.bbox;
+    return { type: "MultiPolygon", coordinates: [[[[w, s], [east, s], [east, n], [w, n], [w, s]]]] };
+  }
+  const proj = new LocalProjection(e.at);
+  const ring: [number, number][] = [];
+  for (let i = 0; i <= 96; i++) {
+    const a = (i / 96) * 2 * Math.PI;
+    ring.push(proj.toLngLat(Math.cos(a) * e.radiusM, Math.sin(a) * e.radiusM));
+  }
+  return { type: "MultiPolygon", coordinates: [[ring]] };
+}
+
+function describeWhere(q: Query, extent: Extent | null): string {
+  if (q.targets.length === 1) return `near ${q.targets[0].label}`;
+  if (q.targets.length > 1) return "within reach";
+  return extent ? `in ${extent.label}` : "here";
 }
 
 function and(a: Uint8Array, b: Uint8Array): Uint8Array {
@@ -240,18 +390,25 @@ export function circleMask(grid: Grid, radiusM: number, out: Uint8Array): void {
 }
 
 /** Name the filter(s) that emptied the result, so the user knows what to relax. */
-function explainFilters(zr: ZoneRaster, t: TargetQuery, _mask: Uint8Array, travel: Uint8Array, m: RegionManifest): string {
+function explainFilters(
+  zr: ZoneRaster | null,
+  bands: Uint8Array | null,
+  f: AreaFilters,
+  area: Uint8Array,
+  m: RegionManifest,
+  where: string,
+): string {
   const labels = Object.fromEntries(m.zones.indicators.map((i) => [i.id, i.label]));
   const culprits: string[] = [];
-  for (const [k, v] of activeFilters(t.filters)) {
-    const zm = zoneMask(zr, { [k]: v });
-    let any = false;
-    for (let c = 0; c < zm.length && !any; c++) any = (zm[c] & travel[c]) === 1;
-    if (!any) culprits.push(`${labels[k] ?? k} ≥ ${v}`);
-  }
-  if (culprits.length === 1) return `No area near ${t.label} meets ${culprits[0]}.`;
-  if (culprits.length > 1) return `No area near ${t.label} meets ${culprits.join(" or ")}.`;
-  return `No area near ${t.label} meets all of the deprivation filters at once.`;
+  const meets = (pass: Uint8Array) => {
+    for (let c = 0; c < pass.length; c++) if (pass[c] & area[c]) return true;
+    return false;
+  };
+  if (zr) for (const [k, v] of activeFilters(f.deprivation)) if (!meets(zoneMask(zr, { [k]: v }))) culprits.push(`${labels[k] ?? k} ≥ ${v}`);
+  if (bands && f.walkability && !meets(walkMask(bands, f.walkability))) culprits.push(`walkability ≥ ${f.walkability}`);
+  if (culprits.length === 1) return `No area ${where} meets ${culprits[0]}.`;
+  if (culprits.length > 1) return `No area ${where} meets ${culprits.join(" or ")}.`;
+  return `No area ${where} meets all of the neighbourhood filters at once.`;
 }
 
 /** Resample each target's mask onto one grid and AND/OR them. */

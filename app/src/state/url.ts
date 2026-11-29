@@ -1,16 +1,24 @@
 /**
  * Shareable search URLs: `#s=<base64url(JSON)>`, compact and versioned.
- *   {v:2, c:"all"|"any", t:[{l, a:[lon,lat], m:{walk:20}, f:{overall:7}, r:fallbackMiles, x:maxMiles}], p:{...prefs}}
+ *   v3: {v:3, c:"all"|"any", t:[{l, a:[lon,lat], m:{walk:20}, r:fallbackMiles, x:maxMiles}],
+ *        f:{overall:7}, w:70, e:{k:"c", l, a, mi} | {k:"b", l, b:[w,s,e,n]}, p:{...prefs}}
+ *   v2 (2026-11-28): filters per target, t[].f; decoded by merging them (strictest wins).
  * Legacy (2019) URLs carried raw JSON in the hash and are handled by legacy.ts.
  */
 
-import type { LngLat, PropertyPrefs } from "@homearea/engine";
-import { newTarget, type SearchState, type TargetDraft } from "./types";
+import { type LngLat, MAX_EXTENT_RADIUS_M, type PropertyPrefs } from "@homearea/engine";
+import { type AreaDraft, MILE_M, mergeTargetFilters, newTarget, type SearchState, type TargetDraft } from "./types";
 
-interface V2 {
-  v: 2;
+type LinkTarget = { l: string; a: LngLat | null; m: Record<string, number>; f?: Record<string, number>; r?: number; x?: number };
+type LinkArea = { k: "c"; l: string; a: LngLat | null; mi: number } | { k: "b"; l: string; b: [number, number, number, number] };
+
+interface Link {
+  v: 2 | 3;
   c: "all" | "any";
-  t: { l: string; a: LngLat | null; m: Record<string, number>; f: Record<string, number>; r?: number; x?: number }[];
+  t: LinkTarget[];
+  f?: Record<string, number>;
+  w?: number;
+  e?: LinkArea;
   p?: Partial<PropertyPrefs>;
 }
 
@@ -20,6 +28,7 @@ const nonZero = (o: Record<string, number | undefined>) =>
 export const MAX_MINUTES = 120;
 export const MAX_FALLBACK_MILES = 30;
 export const MAX_RADIUS_MILES = 100;
+export const MAX_AREA_MILES = Math.floor(MAX_EXTENT_RADIUS_M / MILE_M);
 const clamp = (v: unknown, lo: number, hi: number): number | null => {
   const n = Number(v);
   return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : null;
@@ -54,6 +63,25 @@ function sanitiseAt(a: unknown, bbox?: [number, number, number, number]): LngLat
   return [lon, lat];
 }
 
+function sanitiseArea(e: unknown, bbox?: [number, number, number, number]): AreaDraft | null {
+  if (!e || typeof e !== "object") return null;
+  const o = e as Record<string, unknown>;
+  const label = String(o.l ?? "").slice(0, 200);
+  if (o.k === "c") {
+    const miles = clamp(o.mi, 0.1, MAX_AREA_MILES);
+    return miles ? { kind: "circle", label, at: sanitiseAt(o.a, bbox), miles } : null;
+  }
+  if (o.k === "b" && Array.isArray(o.b) && o.b.length === 4) {
+    const sw = sanitiseAt([o.b[0], o.b[1]], bbox);
+    const ne = sanitiseAt([o.b[2], o.b[3]], bbox);
+    if (!sw || !ne || ne[0] <= sw[0] || ne[1] <= sw[1]) return null;
+    return { kind: "bbox", label: label || "the map view", bbox: [sw[0], sw[1], ne[0], ne[1]] };
+  }
+  return null;
+}
+
+const r5 = (v: number) => Math.round(v * 1e5) / 1e5;
+
 function sanitisePrefs(p: unknown): PropertyPrefs {
   const o = (p && typeof p === "object" ? p : {}) as Record<string, unknown>;
   const num = (v: unknown) => {
@@ -87,17 +115,27 @@ function b64urlDecode(s: string): string {
 }
 
 export function encodeSearch(s: SearchState): string {
-  const v: V2 = {
-    v: 2,
+  const a = s.area;
+  const v: Link = {
+    v: 3,
     c: s.combine,
     t: s.targets.map((t) => ({
       l: t.label,
-      a: t.at ? [Math.round(t.at[0] * 1e5) / 1e5, Math.round(t.at[1] * 1e5) / 1e5] : null,
+      a: t.at ? [r5(t.at[0]), r5(t.at[1])] : null,
       m: nonZero(t.modes),
-      f: nonZero(t.filters),
       ...(t.fallbackMiles !== 1 ? { r: t.fallbackMiles } : {}),
       ...(t.maxMiles ? { x: t.maxMiles } : {}),
     })),
+    f: nonZero(s.filters.deprivation),
+    ...(s.filters.walkability > 0 ? { w: s.filters.walkability } : {}),
+    ...(a
+      ? {
+          e:
+            a.kind === "circle"
+              ? { k: "c" as const, l: a.label, a: a.at ? [r5(a.at[0]), r5(a.at[1])] : null, mi: a.miles }
+              : { k: "b" as const, l: a.label, b: a.bbox.map(r5) as [number, number, number, number] },
+        }
+      : {}),
     p: s.prefs,
   };
   return `s=${b64urlEncode(JSON.stringify(v))}`;
@@ -107,20 +145,29 @@ export function decodeSearch(hash: string, bbox?: [number, number, number, numbe
   const m = hash.replace(/^#/, "").match(/(?:^|&)s=([A-Za-z0-9_-]+)/);
   if (!m) return null;
   try {
-    const v = JSON.parse(b64urlDecode(m[1])) as V2;
-    if (v.v !== 2 || !Array.isArray(v.t)) return null;
-    const targets: TargetDraft[] = v.t.slice(0, 6).map((t) =>
+    const v = JSON.parse(b64urlDecode(m[1])) as Link;
+    if ((v.v !== 2 && v.v !== 3) || !Array.isArray(v.t)) return null;
+    const raw = v.t.slice(0, 6);
+    const targets: TargetDraft[] = raw.map((t) =>
       newTarget({
         label: String(t.l ?? "").slice(0, 200),
         at: sanitiseAt(t.a, bbox),
         modes: sanitiseModes(t.m),
-        filters: sanitiseFilters(t.f),
         fallbackMiles: clamp(t.r, 0.1, MAX_FALLBACK_MILES) ?? 1,
         maxMiles: clamp(t.x, 0, MAX_RADIUS_MILES) ?? 0,
       }),
     );
-    if (!targets.length) return null;
-    return { targets, combine: v.c === "any" ? "any" : "all", prefs: sanitisePrefs(v.p) };
+    const area = v.v === 3 ? sanitiseArea(v.e, bbox) : null;
+    if (!targets.length && !area) return null;
+    const deprivation = v.v === 2 ? mergeTargetFilters(raw.map((t) => sanitiseFilters(t.f))) : sanitiseFilters(v.f);
+    const w = clamp(v.w, 0, 90) ?? 0;
+    return {
+      targets: targets.length ? targets : [newTarget()],
+      combine: v.c === "any" ? "any" : "all",
+      filters: { deprivation, walkability: w >= 10 ? Math.round(w / 10) * 10 : 0 },
+      area,
+      prefs: sanitisePrefs(v.p),
+    };
   } catch {
     return null;
   }

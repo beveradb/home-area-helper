@@ -7,7 +7,7 @@ import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&ur
 import { Protocol } from "pmtiles";
 import { useEffect, useRef, useState } from "react";
 import { useApp } from "../state/store";
-import { buildStyle, decileColourExpr, hatchImage, INK, MAGENTA, MODE_COLOURS } from "./style";
+import { buildStyle, decileColourExpr, hatchImage, INK, MAGENTA, MODE_COLOURS, WALK_SHADE } from "./style";
 
 let protocolAdded = false;
 const EMPTY = { type: "FeatureCollection", features: [] } as GeoJSON.FeatureCollection;
@@ -58,8 +58,13 @@ export function MapView() {
       map.addImage("hatch", hatchImage(), { pixelRatio: 2 });
       map.addSource("modes", { type: "geojson", data: EMPTY });
       map.addSource("excluded", { type: "geojson", data: EMPTY });
+      map.addSource("extent", { type: "geojson", data: EMPTY });
       map.addSource("result", { type: "geojson", data: EMPTY });
       const firstLabel = map.getStyle().layers.find((l: LayerSpecification) => l.type === "symbol")?.id;
+      map.addLayer(
+        { id: "extent-line", type: "line", source: "extent", paint: { "line-color": INK, "line-width": 1.5, "line-dasharray": [1, 2], "line-opacity": 0.8 } },
+        firstLabel,
+      );
       map.addLayer({ id: "excluded-fill", type: "fill", source: "excluded", paint: { "fill-color": "#B5470B", "fill-opacity": 0.28 } }, firstLabel);
       map.addLayer(
         {
@@ -82,6 +87,11 @@ export function MapView() {
         st.updateTarget(active.id, { at: [e.lngLat.lng, e.lngLat.lat], label: active.label || "Dropped pin" });
         return;
       }
+      const area = st.search.area;
+      if (area?.kind === "circle" && !area.at) {
+        st.setArea({ ...area, at: [e.lngLat.lng, e.lngLat.lat], label: area.label || "Dropped pin" });
+        return;
+      }
       const f = map.queryRenderedFeatures(e.point, { layers: ["zones-fill"] })[0];
       if (f && st.manifest)
         new maplibregl.Popup({ closeButton: true, maxWidth: "280px" })
@@ -89,6 +99,12 @@ export function MapView() {
           .setHTML(zonePopupHtml(f.properties, st.manifest.zones.indicators))
           .addTo(map);
     });
+    const reportView = () => {
+      const b = map.getBounds();
+      useApp.getState().setViewBBox([b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]);
+    };
+    map.on("load", reportView);
+    map.on("moveend", reportView);
     mapRef.current = map;
     const markerMap = markers.current;
     return () => {
@@ -111,8 +127,11 @@ export function MapView() {
         if (hidden[`mode-${mode}`]) continue;
         modeFeatures.push({ type: "Feature", properties: { colour: MODE_COLOURS[mode], target: ti }, geometry: geom });
       }
-      if (t.excluded && !hidden.excluded) excluded.push({ type: "Feature", properties: {}, geometry: t.excluded });
     });
+    if (result?.excluded && !hidden.excluded) excluded.push({ type: "Feature", properties: {}, geometry: result.excluded });
+    (map.getSource("extent") as GeoJSONSource).setData(
+      result?.extent && !hidden.extent ? { type: "Feature", properties: {}, geometry: result.extent } : EMPTY,
+    );
     (map.getSource("modes") as GeoJSONSource).setData({ type: "FeatureCollection", features: modeFeatures });
     (map.getSource("excluded") as GeoJSONSource).setData({ type: "FeatureCollection", features: excluded });
     (map.getSource("result") as GeoJSONSource).setData(
@@ -127,6 +146,7 @@ export function MapView() {
     const pts: LngLat[] = [];
     const add = (g: GeoJSON.MultiPolygon) => g.coordinates.forEach((p) => p[0].forEach((c) => pts.push(c as LngLat)));
     if (result.result.coordinates.length) add(result.result);
+    else if (result.extent) add(result.extent);
     else result.targets.forEach((t) => Object.values(t.modes).forEach((g) => g && add(g)));
     result.targets.forEach((t) => pts.push(t.at));
     if (!pts.length) return;
@@ -140,9 +160,11 @@ export function MapView() {
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready || !map.getLayer("zones-fill")) return;
-    map.setPaintProperty("zones-fill", "fill-color", decileColourExpr(choropleth ?? "overall") as never);
-    map.setPaintProperty("zones-fill", "fill-opacity", choropleth ? 0.55 : 0);
-    map.setPaintProperty("zones-line", "line-opacity", choropleth ? 0.6 : 0);
+    const zones = choropleth && choropleth !== WALK_SHADE ? choropleth : null;
+    map.setPaintProperty("zones-fill", "fill-color", decileColourExpr(zones ?? "overall") as never);
+    map.setPaintProperty("zones-fill", "fill-opacity", zones ? 0.55 : 0);
+    map.setPaintProperty("zones-line", "line-opacity", zones ? 0.6 : 0);
+    if (map.getLayer("walk-fill")) map.setPaintProperty("walk-fill", "fill-opacity", choropleth === WALK_SHADE ? 0.6 : 0);
   }, [choropleth, ready]);
 
   // target markers

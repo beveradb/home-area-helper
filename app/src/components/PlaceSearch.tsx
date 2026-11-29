@@ -1,21 +1,28 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { PlaceResult } from "../geocode";
 import { useApp } from "../state/store";
-import type { TargetDraft } from "../state/types";
+
+interface Props {
+  label: string;
+  /** current text (a target's or area's label) */
+  value: string;
+  placed: boolean;
+  onPick(r: PlaceResult): void;
+  onFocus?(): void;
+  hint?: string;
+}
 
 /** Combobox: postcode or place name, with suggestions from the static gazetteer. */
-export function PlaceSearch({ target, index }: { target: TargetDraft; index: number }) {
+export function PlaceSearch({ label, value, placed, onPick, onFocus, hint }: Props) {
   const geocoder = useApp((s) => s.geocoder);
-  const updateTarget = useApp((s) => s.updateTarget);
-  const setActive = useApp((s) => s.setActive);
-  const [text, setText] = useState(target.label);
+  const [text, setText] = useState(value);
   const [results, setResults] = useState<PlaceResult[]>([]);
   const [open, setOpen] = useState(false);
   const [hi, setHi] = useState(0);
   const listId = useId();
   const seq = useRef(0);
 
-  useEffect(() => setText(target.label), [target.label]);
+  useEffect(() => setText(value), [value]);
 
   useEffect(() => {
     if (!geocoder || !open) return;
@@ -32,7 +39,7 @@ export function PlaceSearch({ target, index }: { target: TargetDraft; index: num
   }, [text, geocoder, open]);
 
   const pick = (r: PlaceResult) => {
-    updateTarget(target.id, { label: r.label, at: r.at });
+    onPick(r);
     setText(r.label);
     setOpen(false);
   };
@@ -40,7 +47,7 @@ export function PlaceSearch({ target, index }: { target: TargetDraft; index: num
   return (
     <div className="place-search">
       <label htmlFor={`${listId}-input`} className="field-label">
-        {index === 0 ? "Where do you need to get to?" : "And where else?"}
+        {label}
       </label>
       <input
         id={`${listId}-input`}
@@ -52,7 +59,7 @@ export function PlaceSearch({ target, index }: { target: TargetDraft; index: num
         placeholder="Postcode, town, station or place"
         value={text}
         onFocus={() => {
-          setActive(target.id);
+          onFocus?.();
           setOpen(true);
         }}
         onBlur={() => setTimeout(() => setOpen(false), 150)}
@@ -92,9 +99,7 @@ export function PlaceSearch({ target, index }: { target: TargetDraft; index: num
           ))}
         </ul>
       )}
-      {!target.at && (
-        <p className="hint">Or click the map to drop a pin. You can drag pins to fine-tune.</p>
-      )}
+      {!placed && hint && <p className="hint">{hint}</p>}
     </div>
   );
 }

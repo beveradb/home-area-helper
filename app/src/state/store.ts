@@ -1,4 +1,4 @@
-import type { Mode, Query, QueryResult, RegionManifest } from "@homearea/engine";
+import type { Extent, Mode, Query, QueryResult, RegionManifest } from "@homearea/engine";
 import { create } from "zustand";
 import { Geocoder } from "../geocode";
 import { DATA_URL } from "../config";
@@ -6,7 +6,7 @@ import { loadRegion } from "../data/region";
 import { engineWorker } from "../worker/client";
 import { parseLegacyHash } from "./legacy";
 import { deleteSaved, loadSaved, type SavedSearch, saveSearch } from "./saved";
-import { DEFAULT_PREFS, MILE_M, newTarget, type SearchState, type TargetDraft } from "./types";
+import { type AnySearch, type AreaDraft, DEFAULT_PREFS, MILE_M, newTarget, noFilters, normaliseSearch, type SearchState, type TargetDraft } from "./types";
 import { decodeSearch, encodeSearch } from "./url";
 
 export type Status = "idle" | "running" | "done" | "error";
@@ -29,11 +29,16 @@ export interface AppState {
   hiddenLayers: Record<string, boolean>;
   saved: SavedSearch[];
   notice: string | null;
+  /** the map's visible box [w, s, e, n], for "search the map view" */
+  viewBBox: [number, number, number, number] | null;
 
   init(): Promise<void>;
   updateTarget(id: string, patch: Partial<TargetDraft>): void;
   setMode(id: string, mode: Mode, minutes: number): void;
-  setFilter(id: string, indicator: string, min: number): void;
+  setFilter(indicator: string, min: number): void;
+  setWalkability(min: number): void;
+  setArea(area: AreaDraft | null): void;
+  setViewBBox(b: [number, number, number, number]): void;
   addTarget(): void;
   removeTarget(id: string): void;
   setCombine(c: "all" | "any"): void;
@@ -42,12 +47,19 @@ export interface AppState {
   setChoropleth(id: string | null): void;
   toggleLayer(id: string): void;
   run(): Promise<void>;
-  load(search: SearchState, opts?: { run?: boolean }): Promise<void>;
+  load(search: AnySearch, opts?: { run?: boolean }): Promise<void>;
   save(name: string): void;
   removeSaved(id: string): void;
   shareUrl(): string;
   clear(): void;
   dismissNotice(): void;
+}
+
+export function toExtent(a: AreaDraft | null): Extent | null {
+  if (!a) return null;
+  if (a.kind === "bbox") return { kind: "bbox", bbox: a.bbox, label: a.label || "the map view" };
+  if (!a.at || !(a.miles > 0)) return null;
+  return { kind: "circle", at: a.at, radiusM: a.miles * MILE_M, label: a.label || "the chosen area" };
 }
 
 export function toQuery(s: SearchState): Query {
@@ -59,14 +71,20 @@ export function toQuery(s: SearchState): Query {
         at: t.at!,
         label: t.label || "your target",
         modes: t.modes,
-        filters: t.filters,
         fallbackRadiusM: Math.max(0.05, t.fallbackMiles) * MILE_M,
         maxRadiusM: t.maxMiles > 0 ? t.maxMiles * MILE_M : null,
       })),
+    extent: toExtent(s.area),
+    filters: { deprivation: s.filters.deprivation, ...(s.filters.walkability > 0 ? { walkability: s.filters.walkability } : {}) },
   };
 }
 
-const initialSearch = (): SearchState => ({ targets: [newTarget()], combine: "all", prefs: { ...DEFAULT_PREFS } });
+/** Enough to run: a placed target, or an area to search. */
+export function canRun(s: SearchState): boolean {
+  return s.targets.some((t) => t.at) || toExtent(s.area) !== null;
+}
+
+const initialSearch = (): SearchState => ({ targets: [newTarget()], combine: "all", filters: noFilters(), area: null, prefs: { ...DEFAULT_PREFS } });
 
 let runSeq = 0;
 
@@ -102,6 +120,7 @@ export const useApp = create<AppState>((set, get) => {
     hiddenLayers: {},
     saved: [],
     notice: null,
+    viewBBox: null,
 
     async init() {
       set({ saved: loadSaved() });
@@ -125,7 +144,10 @@ export const useApp = create<AppState>((set, get) => {
 
     updateTarget: (id, patch) => mapTarget(id, (t) => ({ ...t, ...patch })),
     setMode: (id, mode, minutes) => mapTarget(id, (t) => ({ ...t, modes: { ...t.modes, [mode]: minutes } })),
-    setFilter: (id, ind, min) => mapTarget(id, (t) => ({ ...t, filters: { ...t.filters, [ind]: min } })),
+    setFilter: (ind, min) => mutate((s) => ({ ...s, filters: { ...s.filters, deprivation: { ...s.filters.deprivation, [ind]: min } } })),
+    setWalkability: (min) => mutate((s) => ({ ...s, filters: { ...s.filters, walkability: min } })),
+    setArea: (area) => mutate((s) => ({ ...s, area })),
+    setViewBBox: (viewBBox) => set({ viewBBox }),
     addTarget: () => {
       const t = newTarget();
       mutate((s) => ({ ...s, targets: [...s.targets, t] }));
@@ -142,8 +164,8 @@ export const useApp = create<AppState>((set, get) => {
       const { search, manifest } = get();
       if (!manifest) return;
       const q = toQuery(search);
-      if (!q.targets.length) {
-        set({ status: "error", error: "Pick a place for at least one target: search for it, or click the map." });
+      if (!canRun(search)) {
+        set({ status: "error", error: "Pick a place you need to get to (search for it, or click the map), or choose an area to search." });
         return;
       }
       const seq = ++runSeq;
@@ -168,9 +190,16 @@ export const useApp = create<AppState>((set, get) => {
       }
     },
 
-    async load(search, opts = {}) {
+    async load(raw, opts = {}) {
+      const search = normaliseSearch(raw);
       const geo = get().geocoder;
       const unresolved: string[] = [];
+      let area = search.area;
+      if (area?.kind === "circle" && !area.at && area.label && geo) {
+        const r = await geo.resolve(area.label);
+        if (r) area = { ...area, at: r.at };
+        else unresolved.push(area.label);
+      }
       const targets = await Promise.all(
         search.targets.map(async (t) => {
           if (t.at || !t.label || !geo) return t;
@@ -179,7 +208,7 @@ export const useApp = create<AppState>((set, get) => {
           return r ? { ...t, at: r.at } : t;
         }),
       );
-      set({ search: { ...search, targets }, result: null, resultFor: null, activeTarget: targets[0]?.id ?? null });
+      set({ search: { ...search, targets, area }, result: null, resultFor: null, activeTarget: targets[0]?.id ?? null });
       if (unresolved.length)
         set({ notice: `Couldn't find ${unresolved.map((u) => `“${u}”`).join(", ")}. Search for it again or click the map to place it.` });
       if (opts.run) await get().run();

@@ -25,6 +25,7 @@ attribution and file locations all come from here. Key fields:
 | `roads.<mode>.z` | Tile zoom of that mode's road graph |
 | `tuning.<mode>` | `classFactor[16]` (× free-flow time by road class), `urbanFactor` (extra × on roads ≤ 30 mph), `offNetworkCapS`, `closeRadiusM` |
 | `zones.indicators[]` | Canonical indicator ids with label and per-nation source domain |
+| `walkability` | Optional. `file`, `layer`, zoom range, band `step` and a plain-words `note`. Regions without it don't offer the walkability filter or shading |
 | `arriveBy` | The arrival time the model represents (display only for road modes) |
 
 ## `zones.pmtiles` (vector, layer `zones`, z8–12)
@@ -46,6 +47,42 @@ or community-safety domain and publishes only domain *ranks*, so its domain deci
 Built with tippecanoe (`--detect-shared-borders`, no feature dropping) from:
 - ONS "LSOA (Dec 2021) Boundaries EW BFE V10" (fetched via the ONS ArcGIS service, simplified 5 m)
 - Scottish Government data zone boundaries 2011 (reprojected from BNG, simplified 5 m)
+
+## `walkability.pmtiles` (vector, layer `walk`, z8–12)
+
+homearea.info's own walkability score, 0–100, computed in the pipeline
+(`pipeline/hah/walkability/`) and published as polygons of 10-point bands:
+
+| Property | Type | Meaning |
+|---|---|---|
+| `s` | int 10, 20 … 90 | the band's lower bound (90 = 90–100). No polygon = under 10, or no paths nearby |
+
+**Method** (after Walk Score's published methodology, with walking-network distances):
+1. **Destinations** from OSM (`pois.py`), in Walk Score's nine categories: grocery
+   (supermarket, convenience, greengrocer, butcher, deli…), restaurants and bars (incl. pubs,
+   fast food), other shops, coffee (cafés), banks and post offices, parks (counted along their
+   edges as well as inside), schools, books (bookshops, libraries), entertainment (cinema,
+   theatre, arts and community centres, sports and fitness centres, museums). Private ones
+   are skipped.
+2. For every walk-graph node, the **walking distance to the nearest k** destinations in each
+   category (k = 1, or 10 restaurants, 5 shops, 2 cafés), with a numba multi-source Dijkstra
+   over the walk graph that keeps the k best distinct sources per node (`score.py:k_nearest`).
+   Destinations join the network at their nearest node (≤ 400 m), plus that straight distance.
+3. **Points**: per-rank weights from Walk Score's table (grocery 3; restaurants .75, .45, .25,
+   .25, .225 ×4, .2 ×2; shops .5–.3; coffee 1.25, .75; the rest 1; total 15) × a distance decay
+   (full within ¼ mile, 70% at ½, 35% at ¾, 12.5% at 1 mile, 0 by 1½ miles). Score = points ÷ 15 × 100.
+4. **Connectivity penalty**: up to −10% where there are fewer than ~75 intersections per km²
+   (counted over 1.1 km squares), like Walk Score's intersection-density penalty.
+5. **Grid**: mean node score per 100 m cell (UTM zone of the region's centre); cells with no
+   path node take their best neighbour; then banded and polygonised (rasterio) and tiled
+   (tippecanoe, shared borders, no tiny-polygon reduction).
+6. **Calibration** against real Walk Scores (`scripts/calibrate_walkability.py`): the raw score
+   already tracks Walk Score closely (Pearson 0.91 in Austin), so the calibration curve is the
+   identity. See `docs/ACCURACY.md`.
+
+Not used: the Walk Score API. It needs keys at runtime and its terms don't allow publishing
+pre-computed scores. Ours is fully open (ODbL-derived) and can be built for any region with an
+OSM extract.
 
 ## `roads/<mode>/<z>/<x>/<y>.bin` (HAHR v1)
 
