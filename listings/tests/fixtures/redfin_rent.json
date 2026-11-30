@@ -1,0 +1,512 @@
+{
+ "homes": [
+  {
+   "homeData": {
+    "propertyId": "108107755",
+    "url": "/SC/Charleston/Radcliffe-Manor/apartment/108107755",
+    "propertyType": 5,
+    "photosInfo": {
+     "photoRanges": [
+      {
+       "startPos": 0,
+       "endPos": 3,
+       "version": "1"
+      }
+     ]
+    },
+    "staticMapUrl": "https://maps.google.com/maps/api/staticmap?sensor=false&style=feature%3Aadministrative.land_parcel%7Cvisibility%3Aoff&style=feature%3Alandscape.man_made%7Cvisibility%3Aoff&style=feature%3Atransit.station%7Chue%3A0xffa200&center=32.790296%2C-79.942333&channel=seekers-search_map&size=200x200&format=jpg&scale=1&zoom=11&key=REMOVED&signature=REMOVED",
+    "hasAttFiber": false,
+    "addressInfo": {
+     "centroid": {
+      "centroid": {
+       "latitude": 32.790296,
+       "longitude": -79.942333
+      }
+     },
+     "formattedStreetLine": "200 Coming St",
+     "city": "Charleston",
+     "state": "SC",
+     "zip": "29403",
+     "streetlineDisplayLevel": 1,
+     "unitNumberDisplayLevel": 1,
+     "locationDisplayLevel": 1,
+     "countryCode": 1,
+     "postalCodeDisplayLevel": 1
+    }
+   },
+   "rentalExtension": {
+    "rentalId": "ebacf8ef-3f7f-4309-a726-58e0e80fcd67",
+    "bedRange": {
+     "min": 2,
+     "max": 2
+    },
+    "bathRange": {
+     "min": 1.0,
+     "max": 1.0
+    },
+    "sqftRange": {
+     "min": 0,
+     "max": 0
+    },
+    "rentPriceRange": {
+     "min": 1350,
+     "max": 1350
+    },
+    "lastUpdated": "2026-11-30T16:50:17.362129Z",
+    "numAvailableUnits": 0,
+    "status": 1,
+    "propertyName": "Radcliffe Manor",
+    "rentalDetailsPageType": 6,
+    "rentalPropertyExternalUrl": "https://example.invalid/removed",
+    "searchRankScore": 1.0,
+    "freshnessTimestamp": "2026-09-22T21:30:07.345Z",
+    "description": "Radcliffe Manor is a senior affordable housing community offering an abundance of apartment and community amenities. Conveniently located near grocery stores, pharmacies, banks, restaurants, and...",
+    "revenuePerLead": 11.0,
+    "feedSourceInternalId": "lc6903616",
+    "isCommercialPaid": true,
+    "feedOriginalSource": "ZILLOW",
+    "feedSource": "ZILLOW",
+    "feedExternalId": "240ab213dyrzm",
+    "leadRequiresMoveInDate": true,
+    "isTotalPrice": false,
+    "isInTotalPriceState": false,
+    "isIncomeRestricted": true,
+    "isSeniorLiving": false,
+    "isStudent": false,
+    "isMilitary": false
+   }
+  },
+  {
+   "homeData": {
+    "propertyId": "198366741",
+    "url": "/SC/Charleston/LC-Line-Low/apartment/198366741",
+    "propertyType": 5,
+    "photosInfo": {
+     "photoRanges": [
+      {
+       "startPos": 0,
+       "endPos": 1,
+       "version": "4"
+      },
+      {
+       "startPos": 2,
+       "endPos": 3,
+       "version": "5"
+      },
+      {
+       "startPos": 4,
+       "endPos": 4,
+       "version": "6"
+      },
+      {
+       "startPos": 5,
+       "endPos": 5,
+       "version": "7"
+      },
+      {
+       "startPos": 6,
+       "endPos": 6,
+       "version": "6"
+      },
+      {
+       "startPos": 7,
+       "endPos": 13,
+       "version": "7"
+      },
+      {
+       "startPos": 14,
+       "endPos": 15,
+       "version": "6"
+      },
+      {
+       "startPos": 16,
+       "endPos": 27,
+       "version": "7"
+      },
+      {
+       "startPos": 28,
+       "endPos": 29,
+       "version": "6"
+      },
+      {
+       "startPos": 30,
+       "endPos": 31,
+       "version": "7"
+      },
+      {
+       "startPos": 32,
+       "endPos": 60,
+       "version": "6"
+      },
+      {
+       "startPos": 61,
+       "endPos": 61,
+       "version": "9"
+      },
+      {
+       "startPos": 62,
+       "endPos": 62,
+       "version": "5"
+      },
+      {
+       "startPos": 63,
+       "endPos": 63,
+       "version": "1"
+      },
+      {
+       "startPos": 64,
+       "endPos": 74,
+       "version": "2"
+      }
+     ]
+    },
+    "sashes": [
+     {
+      "sashTypeId": 7,
+      "sashTypeName": "New",
+      "sashTypeColor": "#2E7E36",
+      "timeOnRedfin": "56842634"
+     },
+     {
+      "sashTypeId": 35,
+      "sashTypeName": "2 MONTHS FREE",
+      "sashTypeColor": "#E96727"
+     }
+    ],
+    "staticMapUrl": "https://maps.google.com/maps/api/staticmap?sensor=false&style=feature%3Aadministrative.land_parcel%7Cvisibility%3Aoff&style=feature%3Alandscape.man_made%7Cvisibility%3Aoff&style=feature%3Atransit.station%7Chue%3A0xffa200&center=32.796049%2C-79.9412286&channel=seekers-search_map&size=200x200&format=jpg&scale=1&zoom=11&key=REMOVED&signature=REMOVED",
+    "hasAttFiber": false,
+    "addressInfo": {
+     "centroid": {
+      "centroid": {
+       "latitude": 32.796049,
+       "longitude": -79.9412286
+      }
+     },
+     "formattedStreetLine": "40 Line St",
+     "city": "Charleston",
+     "state": "SC",
+     "zip": "29403",
+     "streetlineDisplayLevel": 1,
+     "unitNumberDisplayLevel": 1,
+     "locationDisplayLevel": 1,
+     "countryCode": 1,
+     "postalCodeDisplayLevel": 1
+    }
+   },
+   "rentalExtension": {
+    "rentalId": "b68f6032-70dd-4ea2-94eb-05645db178c9",
+    "bedRange": {
+     "min": 0,
+     "max": 2
+    },
+    "bathRange": {
+     "min": 1.0,
+     "max": 2.0
+    },
+    "sqftRange": {
+     "min": 434,
+     "max": 1628
+    },
+    "rentPriceRange": {
+     "min": 2235,
+     "max": 10465
+    },
+    "lastUpdated": "2026-11-30T17:08:52.543809Z",
+    "numAvailableUnits": 59,
+    "status": 1,
+    "propertyName": "LC Line & Low",
+    "rentalDetailsPageType": 6,
+    "rentalPropertyExternalUrl": "https://example.invalid/removed",
+    "searchRankScore": 4.0,
+    "freshnessTimestamp": "2026-11-30T05:40:17.672Z",
+    "description": "If you're looking for a luxury apartment amongst the cobblestone streets, remarkable pastel houses, and historic sites of Charleston, then look no further! Conveniently located within a walkable...",
+    "revenuePerLead": 11.0,
+    "feedSourceInternalId": "lc6337915",
+    "isCommercialPaid": true,
+    "feedOriginalSource": "ZILLOW",
+    "feedSource": "ZILLOW",
+    "feedExternalId": "2pp2zn83eydun",
+    "leadRequiresMoveInDate": true,
+    "isTotalPrice": false,
+    "isInTotalPriceState": false,
+    "isIncomeRestricted": false,
+    "isSeniorLiving": false,
+    "isStudent": false,
+    "isMilitary": false
+   }
+  },
+  {
+   "homeData": {
+    "propertyId": "194889421",
+    "url": "/SC/Charleston/90-Hanover-St-29403/unit-B/home/194889421",
+    "propertyType": 6,
+    "photosInfo": {
+     "photoRanges": [
+      {
+       "startPos": 0,
+       "endPos": 13,
+       "version": "2"
+      }
+     ]
+    },
+    "staticMapUrl": "https://maps.google.com/maps/api/staticmap?sensor=false&style=feature%3Aadministrative.land_parcel%7Cvisibility%3Aoff&style=feature%3Alandscape.man_made%7Cvisibility%3Aoff&style=feature%3Atransit.station%7Chue%3A0xffa200&center=32.7977355%2C-79.9386254&channel=seekers-search_map&size=200x200&format=jpg&scale=1&zoom=11&key=REMOVED&signature=REMOVED",
+    "hasAttFiber": false,
+    "addressInfo": {
+     "centroid": {
+      "centroid": {
+       "latitude": 32.7977355,
+       "longitude": -79.9386254
+      }
+     },
+     "formattedStreetLine": "90 Hanover St Unit B",
+     "city": "Charleston",
+     "state": "SC",
+     "zip": "29403",
+     "unitNumber": "Unit B",
+     "streetlineDisplayLevel": 1,
+     "unitNumberDisplayLevel": 1,
+     "locationDisplayLevel": 1,
+     "countryCode": 1,
+     "postalCodeDisplayLevel": 1
+    }
+   },
+   "rentalExtension": {
+    "rentalId": "cd256db4-0785-4efb-8e72-9fcffc5c20cd",
+    "bedRange": {
+     "min": 2,
+     "max": 2
+    },
+    "bathRange": {
+     "min": 2.0,
+     "max": 2.0
+    },
+    "lastUpdated": "2026-11-03T07:53:24.971655Z",
+    "numAvailableUnits": 1,
+    "status": 1,
+    "propertyName": "90 Hanover St",
+    "rentalDetailsPageType": 6,
+    "rentalPropertyExternalUrl": "https://example.invalid/removed",
+    "searchRankScore": 133.0,
+    "freshnessTimestamp": "2026-11-02T22:21:36.224Z",
+    "description": "This beautifully renovated triplex is fully move-in ready and waiting for you to call it home. Ideally situated within walking distance of the College of Charleston and MUSC, this thoughtfully...",
+    "feedSourceInternalId": "194889421",
+    "isCommercialPaid": false,
+    "feedOriginalSource": "LOVELY",
+    "feedSource": "APPFOLIO_FREE",
+    "feedExternalId": "b1358c2d-2cee-11f0-92d6-0acfcda66f62_e1cb0317-2cee-11f0-92d6-0acfcda66f62",
+    "leadRequiresMoveInDate": true,
+    "isTotalPrice": false,
+    "isInTotalPriceState": false,
+    "isIncomeRestricted": false,
+    "isSeniorLiving": false,
+    "isStudent": false,
+    "isMilitary": false
+   }
+  },
+  {
+   "homeData": {
+    "propertyId": "108107843",
+    "url": "/SC/Charleston/73-Cooper-St-29403/home/108107843",
+    "propertyType": 6,
+    "photosInfo": {
+     "photoRanges": [
+      {
+       "startPos": 0,
+       "endPos": 26,
+       "version": "2"
+      }
+     ]
+    },
+    "staticMapUrl": "https://maps.google.com/maps/api/staticmap?sensor=false&style=feature%3Aadministrative.land_parcel%7Cvisibility%3Aoff&style=feature%3Alandscape.man_made%7Cvisibility%3Aoff&style=feature%3Atransit.station%7Chue%3A0xffa200&center=32.7981429%2C-79.9386214&channel=seekers-search_map&size=200x200&format=jpg&scale=1&zoom=11&key=REMOVED&signature=REMOVED",
+    "hasAttFiber": false,
+    "addressInfo": {
+     "centroid": {
+      "centroid": {
+       "latitude": 32.7981429,
+       "longitude": -79.9386214
+      }
+     },
+     "formattedStreetLine": "73 Cooper St",
+     "city": "Charleston",
+     "state": "SC",
+     "zip": "29403",
+     "streetlineDisplayLevel": 1,
+     "unitNumberDisplayLevel": 1,
+     "locationDisplayLevel": 1,
+     "countryCode": 1,
+     "postalCodeDisplayLevel": 1
+    }
+   },
+   "rentalExtension": {
+    "rentalId": "ed166fea-1c99-47dd-abdf-cb23b9aad237",
+    "bedRange": {
+     "min": 3,
+     "max": 3
+    },
+    "bathRange": {
+     "min": 3.0,
+     "max": 3.0
+    },
+    "sqftRange": {
+     "min": 1450,
+     "max": 1450
+    },
+    "rentPriceRange": {
+     "min": 6000,
+     "max": 6000
+    },
+    "lastUpdated": "2026-11-24T20:20:23.599739Z",
+    "numAvailableUnits": 1,
+    "status": 1,
+    "propertyName": "73 Cooper St",
+    "rentalDetailsPageType": 6,
+    "rentalPropertyExternalUrl": "https://example.invalid/removed",
+    "searchRankScore": 17.0,
+    "freshnessTimestamp": "2026-09-24T16:50:10.760Z",
+    "description": "Custom-built house completed in 2020. Features:\n- Three bedrooms \n- Three custom bathrooms with marble floors and custom showers\n- Custom kitchen with SMEG Italian appliances\n- Walnut floors and...",
+    "feedSourceInternalId": "113077",
+    "isCommercialPaid": false,
+    "feedOriginalSource": "REDFIN",
+    "feedSource": "REDFIN_DIY",
+    "feedExternalId": "113077",
+    "leadRequiresMoveInDate": true,
+    "isTotalPrice": false,
+    "isInTotalPriceState": false,
+    "isIncomeRestricted": false,
+    "isSeniorLiving": false,
+    "isStudent": false,
+    "isMilitary": false
+   }
+  },
+  {
+   "homeData": {
+    "propertyId": "195166980",
+    "url": "/SC/Charleston/655-E-Bay-St-29403/apartment/195166980",
+    "propertyType": 13,
+    "photosInfo": {
+     "photoRanges": [
+      {
+       "startPos": 0,
+       "endPos": 1,
+       "version": "6"
+      },
+      {
+       "startPos": 2,
+       "endPos": 5,
+       "version": "4"
+      },
+      {
+       "startPos": 6,
+       "endPos": 6,
+       "version": "5"
+      },
+      {
+       "startPos": 7,
+       "endPos": 8,
+       "version": "4"
+      },
+      {
+       "startPos": 9,
+       "endPos": 10,
+       "version": "6"
+      },
+      {
+       "startPos": 11,
+       "endPos": 11,
+       "version": "7"
+      },
+      {
+       "startPos": 12,
+       "endPos": 13,
+       "version": "6"
+      },
+      {
+       "startPos": 14,
+       "endPos": 14,
+       "version": "7"
+      },
+      {
+       "startPos": 15,
+       "endPos": 18,
+       "version": "6"
+      },
+      {
+       "startPos": 19,
+       "endPos": 24,
+       "version": "1"
+      }
+     ]
+    },
+    "sashes": [
+     {
+      "sashTypeId": 35,
+      "sashTypeName": "DEAL",
+      "sashTypeColor": "#E96727"
+     }
+    ],
+    "staticMapUrl": "https://maps.google.com/maps/api/staticmap?sensor=false&style=feature%3Aadministrative.land_parcel%7Cvisibility%3Aoff&style=feature%3Alandscape.man_made%7Cvisibility%3Aoff&style=feature%3Atransit.station%7Chue%3A0xffa200&center=32.7961825%2C-79.9334132&channel=seekers-search_map&size=200x200&format=jpg&scale=1&zoom=11&key=REMOVED&signature=REMOVED",
+    "hasAttFiber": false,
+    "addressInfo": {
+     "centroid": {
+      "centroid": {
+       "latitude": 32.7961825,
+       "longitude": -79.9334132
+      }
+     },
+     "formattedStreetLine": "655 E Bay St",
+     "city": "Charleston",
+     "state": "SC",
+     "zip": "29403",
+     "streetlineDisplayLevel": 1,
+     "unitNumberDisplayLevel": 1,
+     "locationDisplayLevel": 1,
+     "countryCode": 1,
+     "postalCodeDisplayLevel": 1
+    }
+   },
+   "rentalExtension": {
+    "rentalId": "e1fb6c5e-3e67-47c6-af04-ec7e1b64e639",
+    "bedRange": {
+     "min": 0,
+     "max": 0
+    },
+    "bathRange": {
+     "min": 1.0,
+     "max": 1.0
+    },
+    "sqftRange": {
+     "min": 516,
+     "max": 516
+    },
+    "rentPriceRange": {
+     "min": 1899,
+     "max": 1899
+    },
+    "lastUpdated": "2026-11-30T16:54:53.434023Z",
+    "numAvailableUnits": 1,
+    "status": 1,
+    "propertyName": "655 East Bay",
+    "rentalDetailsPageType": 6,
+    "rentalPropertyExternalUrl": "https://example.invalid/removed",
+    "searchRankScore": 14.0,
+    "freshnessTimestamp": "2026-11-10T19:30:36.223Z",
+    "description": "Discover sophisticated downtown living at 655 East Bay, a boutique apartment community in the heart of Charleston, SC. Choose from thoughtfully designed studio, one-, and two-bedroom residences in...",
+    "revenuePerLead": 6.0,
+    "feedSourceInternalId": "lc5909492",
+    "isCommercialPaid": true,
+    "feedOriginalSource": "ZILLOW",
+    "feedSource": "ZILLOW",
+    "feedExternalId": "1v3mf429r9pnf",
+    "leadRequiresMoveInDate": true,
+    "isTotalPrice": false,
+    "isInTotalPriceState": false,
+    "isIncomeRestricted": false,
+    "isSeniorLiving": false,
+    "isStudent": false,
+    "isMilitary": false
+   }
+  }
+ ],
+ "numMatchedHomes": 170,
+ "numMatchedUnits": 340
+}
