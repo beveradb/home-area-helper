@@ -143,11 +143,14 @@ class RedfinAdapter:
                 listings.append(listing)
         return listings, len(homes) >= self.s.source_cap
 
+    async def raw(self, channel: str, ring: Ring, bbox: BBox, filters: Filters, region: RegionConfig) -> str:
+        """One request: the body as the source sent it."""
+        return await self.fetch(self.build_url(channel, ring, filters, region))
+
     async def search(
         self, channel: str, ring: Ring, bbox: BBox, filters: Filters, region: RegionConfig
     ) -> tuple[list[Listing], bool]:
-        url = self.build_url(channel, ring, filters, region)
-        return self.parse(channel, await self.fetch(url), region)
+        return self.parse(channel, await self.raw(channel, ring, bbox, filters, region), region)
 
     @staticmethod
     def _sale(home: dict[str, Any], region: RegionConfig) -> Listing | None:

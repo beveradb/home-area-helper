@@ -1,0 +1,123 @@
+[
+  {
+    "id": "12-Example-St,-Charleston,-SC-29401",
+    "formattedAddress": "12 Example St, Charleston, SC 29401",
+    "addressLine1": "12 Example St",
+    "addressLine2": null,
+    "city": "Charleston",
+    "state": "SC",
+    "stateFips": "45",
+    "zipCode": "29401",
+    "county": "Charleston",
+    "countyFips": "019",
+    "latitude": 32.781234,
+    "longitude": -79.931234,
+    "propertyType": "Single Family",
+    "bedrooms": 4,
+    "bathrooms": 2.5,
+    "squareFootage": 2345,
+    "lotSize": 3284,
+    "yearBuilt": 1890,
+    "hoa": { "fee": 65 },
+    "status": "Active",
+    "price": 899000,
+    "listingType": "Standard",
+    "listedDate": "2026-10-24T00:00:00.000Z",
+    "removedDate": null,
+    "createdDate": "2021-06-25T00:00:00.000Z",
+    "lastSeenDate": "2026-11-30T13:11:47.157Z",
+    "daysOnMarket": 37,
+    "mlsName": "ExampleMLS",
+    "mlsNumber": "5519228",
+    "listingAgent": {
+      "name": "Fixture Agent",
+      "phone": "5550100001",
+      "email": "agent@example.com",
+      "website": "https://agent.example.com"
+    },
+    "listingOffice": {
+      "name": "Example Residential RE",
+      "phone": "5550100002",
+      "email": "office@example.com",
+      "website": "https://office.example.com"
+    },
+    "history": {
+      "2026-10-24": {
+        "event": "Sale Listing",
+        "price": 899000,
+        "listingType": "Standard",
+        "listedDate": "2026-10-24T00:00:00.000Z",
+        "removedDate": null,
+        "daysOnMarket": 37
+      }
+    }
+  },
+  {
+    "id": "40-Sample-Ave,-Apt-3,-Charleston,-SC-29403",
+    "formattedAddress": "40 Sample Ave, Apt 3, Charleston, SC 29403",
+    "addressLine1": "40 Sample Ave",
+    "addressLine2": "Apt 3",
+    "city": "Charleston",
+    "state": "SC",
+    "stateFips": "45",
+    "zipCode": "29403",
+    "county": "Charleston",
+    "countyFips": "019",
+    "latitude": 32.791,
+    "longitude": -79.941,
+    "propertyType": "Condo",
+    "bedrooms": 0,
+    "bathrooms": 1,
+    "squareFootage": 520,
+    "yearBuilt": 2027,
+    "status": "Active",
+    "price": 310000,
+    "listingType": "New Construction",
+    "listedDate": "2026-11-20T00:00:00.000Z",
+    "removedDate": null,
+    "createdDate": "2026-11-20T00:00:00.000Z",
+    "lastSeenDate": "2026-11-30T09:00:00.000Z",
+    "daysOnMarket": 10,
+    "builder": {
+      "name": "Example Homes",
+      "development": "Sample Lakes",
+      "phone": "5550100003",
+      "website": "https://builder.example.com"
+    },
+    "history": {
+      "2026-11-20": {
+        "event": "Sale Listing",
+        "price": 310000,
+        "listingType": "New Construction",
+        "listedDate": "2026-11-20T00:00:00.000Z",
+        "removedDate": null,
+        "daysOnMarket": 10
+      }
+    }
+  },
+  {
+    "id": "0-Vacant-Rd,-Charleston,-SC-29407",
+    "formattedAddress": "0 Vacant Rd, Charleston, SC 29407",
+    "addressLine1": "0 Vacant Rd",
+    "addressLine2": null,
+    "city": "Charleston",
+    "state": "SC",
+    "stateFips": "45",
+    "zipCode": "29407",
+    "county": "Charleston",
+    "countyFips": "019",
+    "latitude": 32.79,
+    "longitude": -79.99,
+    "propertyType": "Land",
+    "lotSize": 10890,
+    "status": "Active",
+    "price": 150000,
+    "listingType": "Standard",
+    "listedDate": "2026-09-01T00:00:00.000Z",
+    "removedDate": null,
+    "createdDate": "2026-09-01T00:00:00.000Z",
+    "lastSeenDate": "2026-11-30T09:00:00.000Z",
+    "daysOnMarket": 90,
+    "history": {}
+  }
+]

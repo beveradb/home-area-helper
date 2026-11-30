@@ -1,4 +1,4 @@
-"""Manual probe: `python -m hah_listings.cli probe redfin [--save DIR]`.
+"""Manual probe: `python -m hah_listings.cli probe redfin|realtor|rentcast [--save DIR]`.
 
 Makes one real request per channel, a pause apart, and stops at the first sign of a block.
 Run it from the machine the service runs on. Never used by tests or CI.
@@ -52,6 +52,7 @@ async def probe(args: argparse.Namespace, sleep: Callable[[float], Awaitable[Non
         print(f"unknown adapter {args.adapter}")
         return 2
     west, south, east, north = (float(v) for v in args.bbox.split(","))
+    bbox = (west, south, east, north)
     ring = [(west, south), (east, south), (east, north), (west, north), (west, south)]
     filters = Filters(minPrice=args.min_price, maxPrice=args.max_price, minBeds=args.min_beds, maxBeds=args.max_beds)
     channels = ["buy", "rent"] if args.channel == "both" else [args.channel]
@@ -64,8 +65,7 @@ async def probe(args: argparse.Namespace, sleep: Callable[[float], Awaitable[Non
             if i:
                 await sleep(args.pause)
             try:
-                url = adapter.build_url(channel, ring, filters, region)
-                body = await adapter.fetch(url)
+                body = await adapter.raw(channel, ring, bbox, filters, region)
                 if args.save:
                     out = Path(args.save) / f"{adapter.name}_{'rent' if channel == 'rent' else 'sale'}.raw"
                     out.parent.mkdir(parents=True, exist_ok=True)

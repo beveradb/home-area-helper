@@ -1,0 +1,42 @@
+{
+ "data": {
+  "homeSearch": null
+ },
+ "errors": [
+  {
+   "message": "\"limit\" must be less than or equal to 200",
+   "locations": [
+    {
+     "line": 1,
+     "column": 100
+    }
+   ],
+   "path": [
+    "homeSearch"
+   ],
+   "extensions": {
+    "message": "\"limit\" must be less than or equal to 200",
+    "name": "BadSearchError",
+    "time_thrown": "2026-11-30T22:13:31.602Z",
+    "data": {
+     "code": 400,
+     "error": "ValidationMessage",
+     "message": "\"limit\" must be less than or equal to 200",
+     "eCode": "BAD_SEARCH_ERROR",
+     "description": "A validation error occurred"
+    },
+    "path": [
+     "homeSearch"
+    ],
+    "locations": [
+     {
+      "line": 1,
+      "column": 100
+     }
+    ],
+    "code": "BAD_SEARCH_ERROR",
+    "service": "search-subgraph"
+   }
+  }
+ ]
+}
