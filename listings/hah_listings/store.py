@@ -58,6 +58,12 @@ class Store:
     def close(self) -> None:
         self._db.close()
 
+    def __del__(self) -> None:
+        try:
+            self._db.close()
+        except Exception:
+            pass
+
     def _run(self, sql: str, args: tuple = ()) -> list[tuple]:
         with self._lock:
             return self._db.execute(sql, args).fetchall()
