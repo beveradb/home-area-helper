@@ -7,6 +7,7 @@ import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&ur
 import { Protocol } from "pmtiles";
 import { useEffect, useRef, useState } from "react";
 import { splitAreas } from "../components/AreasView";
+import { scaleWords } from "../criteria";
 import { isPending, useApp } from "../state/store";
 import { ACTION, buildStyle, decileColourExpr, INK, RULED_OUT, WALK_SHADE } from "./style";
 
@@ -17,13 +18,13 @@ const EMPTY = { type: "FeatureCollection", features: [] } as GeoJSON.FeatureColl
 /** Areas that get their name written on the map (the rest are named in the list). */
 const MAX_LABELS = 6;
 
-function zonePopupHtml(props: Record<string, unknown>, indicators: { id: string; label: string }[]): string {
+function zonePopupHtml(props: Record<string, unknown>, indicators: { id: string; label: string }[], [low, high]: [string, string]): string {
   const esc = (s: unknown) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
   const rows = indicators
     .filter((i) => props[i.id] !== undefined)
     .map((i) => `<tr><td>${esc(i.label)}</td><td class="num">${esc(props[i.id])}</td></tr>`)
     .join("");
-  return `<div class="zone-pop"><strong>${esc(props.n)}</strong><div class="muted">${esc(props.c)} · scored 1 (worst) to 10 (best)</div><table>${rows}</table></div>`;
+  return `<div class="zone-pop"><strong>${esc(props.n)}</strong><div class="muted">${esc(props.c)} · scored 1 (${esc(low.toLowerCase())}) to 10 (${esc(high.toLowerCase())})</div><table>${rows}</table></div>`;
 }
 
 /** Everything a result should keep in view: the answer (or what stands in for it) and the pins. */
@@ -132,7 +133,7 @@ export function MapView() {
       if (f && st.manifest)
         new maplibregl.Popup({ closeButton: true, maxWidth: "280px" })
           .setLngLat(e.lngLat)
-          .setHTML(zonePopupHtml(f.properties, st.manifest.zones.indicators))
+          .setHTML(zonePopupHtml(f.properties, st.manifest.zones.indicators, scaleWords(st.manifest)))
           .addTo(map);
     });
     const reportView = () => {

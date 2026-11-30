@@ -4,7 +4,13 @@ Peterborough city centre (~3.4 x 3.3 km): roads and places from
 tests/fixtures/e2e/peterborough.osm.pbf, real deprivation zones and PE1/PE2/PE3 postcodes
 clipped from a full GB build, and walkability clipped from that build's score grid. No basemap (the app must cope without one).
 
+Two regions are written, so the tests can choose between them: ``gb`` (in the folder ``e2e``),
+and ``us-sc``, the same Peterborough data dressed as a US region (American English, ZIP codes,
+the economic-hardship wording, no property portals). Its two ZIP codes sit on real Peterborough
+postcodes (``US_ZIPS``): 29401 on PE1 1QL, by the station, and 29403 on PE1 1XS.
+
     uv run python scripts/make_e2e_region.py --gb out/gb
+    uv run python scripts/make_e2e_region.py --us-only     # just (re)make the second region
 """
 
 from __future__ import annotations
@@ -28,6 +34,52 @@ ROOT = Path(__file__).resolve().parents[2]
 PBF = ROOT / "pipeline/tests/fixtures/e2e/peterborough.osm.pbf"
 OUT = ROOT / "app/e2e/data"
 BBOX = (-0.275, 52.560, -0.225, 52.590)
+GB_NAME = "Peterborough (test region)"
+US_NAME = "South Carolina (test region)"
+# ZIP code -> the Peterborough postcode whose point it borrows
+US_ZIPS = {"29401": "PE11QL", "29403": "PE11XS"}
+
+
+def write_index(out: Path) -> None:
+    """regions.json for every region folder present, Great Britain first."""
+    regions = []
+    for folder in ("e2e", "us-sc"):
+        path = out / folder / "manifest.json"
+        if path.exists():
+            m = json.loads(path.read_text())
+            regions.append({"id": m["id"], "name": m["name"], "version": m["version"], "path": folder, "bbox": m["bbox"]})
+    (out / "regions.json").write_text(json.dumps({"regions": regions}, indent=1))
+
+
+def add_us_region(out: Path) -> None:
+    """A second region from the first one's files: same roads, zones, places and walkability,
+    with a US manifest (locale, ZIP codes, the hardship index's wording, no portals)."""
+    from hah.zones.acs import hardship_meta
+
+    src, dst = out / "e2e", out / "us-sc"
+    shutil.rmtree(dst, ignore_errors=True)
+    shutil.copytree(src, dst, ignore=shutil.ignore_patterns("pc"))
+    m = json.loads((src / "manifest.json").read_text())
+    # the zones keep their England nation code (the tiles are the same file)
+    meta = hardship_meta("eng", "South Carolina", m["zones"]["nations"]["eng"]["zones"], [])
+    m.update({"id": "us-sc", "name": US_NAME, "locale": "en-US", "portals": []})
+    m["zones"] = {**{k: m["zones"][k] for k in ("file", "layer", "minzoom", "maxzoom")},
+                  **{k: meta[k] for k in ("indicators", "nations", "decileNote", "coverageNote")}}
+    m["geocode"]["postcode"] = "us-zip"
+    m["attribution"] = [{"text": "© OpenStreetMap contributors"},
+                        {"text": "U.S. Census Bureau (test region: the data is Peterborough's)"}]
+    points = {}
+    for zip_code, postcode in US_ZIPS.items():
+        shard = json.loads((src / f"geocode/pc/{postcode[:-3]}.json").read_text())
+        points[zip_code] = shard[postcode]
+    by_prefix: dict[str, dict] = {}
+    for zip_code, at in points.items():
+        by_prefix.setdefault(zip_code[:3], {})[zip_code] = at
+    (dst / "geocode/pc").mkdir(parents=True)
+    for prefix, shard in by_prefix.items():
+        (dst / f"geocode/pc/{prefix}.json").write_text(json.dumps(shard, separators=(",", ":")))
+    (dst / "manifest.json").write_text(json.dumps(m, indent=1))
+    write_index(out)
 
 
 def add_walkability(region: Path, gb: Path) -> dict:
@@ -44,10 +96,17 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--gb", default=str(ROOT / "pipeline/out/gb"), help="a full GB build to clip zones/postcodes from")
     ap.add_argument("--walkability-only", action="store_true", help="only (re)build walkability into the existing region")
+    ap.add_argument("--out", default=str(OUT), help="the data root to write (default: app/e2e/data)")
+    ap.add_argument("--us-only", action="store_true", help="only (re)make the second, US-flavoured region from the existing first one")
     ap.add_argument("--near-only", action="store_true", help="only (re)build the places-by-cell files into the existing region")
     args = ap.parse_args()
     gb = Path(args.gb)
-    region = OUT / "e2e"
+    out = Path(args.out)
+    region = out / "e2e"
+    if args.us_only:
+        add_us_region(out)
+        print("added the US region to", out)
+        return
     if args.walkability_only:
         m = json.loads((region / "manifest.json").read_text())
         m["walkability"] = add_walkability(region, gb)
@@ -61,7 +120,7 @@ def main() -> None:
         (region / "manifest.json").write_text(json.dumps(m, indent=1))
         print("added places by cell to", region)
         return
-    shutil.rmtree(OUT, ignore_errors=True)
+    shutil.rmtree(out, ignore_errors=True)
     region.mkdir(parents=True)
 
     ways = read_ways(PBF)
@@ -107,13 +166,14 @@ def main() -> None:
     write_near(entries, region)
 
     manifest = {
-        "id": "e2e",
-        "name": "Peterborough (test region)",
+        "id": "gb",  # share links and saved searches without a region mean "gb"
+        "name": GB_NAME,
         "version": "e2e",
         "builtAt": "2026-11-28T00:00:00+00:00",
         "bbox": list(BBOX),
         "defaultView": {"center": [-0.25, 52.575], "zoom": 12},
         "units": "imperial",
+        "locale": "en-GB",
         "arriveBy": "09:00",
         "modes": MODES,
         "roads": roads_meta,
@@ -123,15 +183,15 @@ def main() -> None:
         "zones": {"file": "zones.pmtiles", **{k: gb_meta[k] for k in ("layer", "minzoom", "maxzoom", "indicators", "decileNote")},
                   "nations": {"eng": {"name": "England", "zones": len(feats)}}},
         "walkability": add_walkability(region, gb),
-        "geocode": {"postcodes": "geocode/pc/{outward}.json", "names": "geocode/names/{key}.json", "near": NEAR_META},
+        "geocode": {"postcodes": "geocode/pc/{outward}.json", "names": "geocode/names/{key}.json", "postcode": "uk", "near": NEAR_META},
         "basemap": {"file": "basemap/none.pmtiles", "glyphs": "basemap/fonts/{fontstack}/{range}.pbf", "sprite": "basemap/sprites/v4", "maxzoom": 13},
         "portals": ["zoopla", "rightmove", "onthemarket"],
         "attribution": [{"text": "© OpenStreetMap contributors"}],
     }
     (region / "manifest.json").write_text(json.dumps(manifest, indent=1))
-    (OUT / "regions.json").write_text(json.dumps({"regions": [{"id": "e2e", "name": manifest["name"], "version": "e2e", "path": "e2e", "bbox": list(BBOX)}]}, indent=1))
-    size = sum(p.stat().st_size for p in OUT.rglob("*") if p.is_file())
-    print(f"wrote {OUT} ({size / 1e6:.1f} MB, {len(feats)} zones)")
+    add_us_region(out)  # also writes regions.json
+    size = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
+    print(f"wrote {out} ({size / 1e6:.1f} MB, {len(feats)} zones)")
 
 
 if __name__ == "__main__":

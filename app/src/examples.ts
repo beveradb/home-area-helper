@@ -1,10 +1,12 @@
 /**
  * One worked search per region for the example card on the first screen. A region without an
- * entry doesn't show the card. Each image is a capture of this app's own map for that search
+ * entry doesn't show the card; nor does a cut-down build of a region (the test regions) that
+ * doesn't reach the example's places. Each image is a capture of this app's own map for that search
  * (see `assets/README.md`).
  */
 
 import leeds from "./assets/example-gb.jpg";
+import charleston from "./assets/example-us-sc.jpg";
 import { type AnySearch, DEFAULT_PREFS, newTarget } from "./state/types";
 
 export interface Example {
@@ -12,6 +14,17 @@ export interface Example {
   /** what the picture shows, in the words the chips would use */
   caption: string;
   image: string;
+}
+
+/** The region's example, when it has one and its places are inside the region's own data. */
+export function exampleFor(manifest: { id: string; bbox: [number, number, number, number] }): Example | undefined {
+  const ex = EXAMPLES[manifest.id];
+  if (!ex) return undefined;
+  const [w, s, e, n] = manifest.bbox;
+  const inside = (at: [number, number] | null | undefined) => !at || (at[0] >= w && at[0] <= e && at[1] >= s && at[1] <= n);
+  if (!ex.search.targets.every((t) => inside(t.at))) return undefined;
+  if (ex.search.area?.kind === "circle" && !inside(ex.search.area.at)) return undefined;
+  return ex;
 }
 
 export const EXAMPLES: Record<string, Example> = {
@@ -22,6 +35,17 @@ export const EXAMPLES: Record<string, Example> = {
       targets: [newTarget({ id: "example", label: "Leeds station", at: [-1.5476, 53.7949], modes: { cycle: 30 } })],
       combine: "all",
       filters: { deprivation: { overall: 6 }, walkability: 70 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
+  "us-sc": {
+    caption: "Within a 20 minute bike ride of the College of Charleston, very walkable",
+    image: charleston,
+    search: {
+      targets: [newTarget({ id: "example", label: "College of Charleston", at: [-79.9378, 32.7837], modes: { cycle: 20 } })],
+      combine: "all",
+      filters: { deprivation: {}, walkability: 70 },
       area: null,
       prefs: { ...DEFAULT_PREFS },
     },

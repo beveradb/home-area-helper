@@ -1,5 +1,15 @@
+/**
+ * Which region to show, and loading it. The rules, in order:
+ *   1. a share link names its region (one without a region means Great Britain);
+ *   2. then the address (`/us/sc`);
+ *   3. then the choice remembered from last time;
+ *   4. otherwise, with more than one region published, the app asks.
+ */
+
 import type { RegionManifest, RegionsIndex } from "@homearea/engine";
-import { DATA_URL, DEFAULT_REGION } from "../config";
+import { DATA_URL, DEFAULT_REGION, REGION_KEY, REGIONS } from "../config";
+
+export type RegionEntry = RegionsIndex["regions"][number];
 
 export interface LoadedRegion {
   manifest: RegionManifest;
@@ -7,11 +17,95 @@ export interface LoadedRegion {
   base: string;
 }
 
-export async function loadRegion(id = DEFAULT_REGION, dataUrl = DATA_URL, fetchFn: typeof fetch = fetch): Promise<LoadedRegion> {
-  const idx = (await (await fetchFn(`${dataUrl}/regions.json`, { cache: "no-cache" })).json()) as RegionsIndex;
-  const entry = idx.regions.find((r) => r.id === id) ?? idx.regions[0];
-  if (!entry) throw new Error("No regions are published yet.");
+async function getJSON<T>(url: string, fetchFn: typeof fetch, init?: RequestInit): Promise<T> {
+  const r = await (init ? fetchFn(url, init) : fetchFn(url));
+  if (!r.ok) throw new Error(`HTTP ${r.status} for ${url}`);
+  return (await r.json()) as T;
+}
+
+/** The regions that are published, in the catalogue's order. */
+export async function loadIndex(dataUrl = DATA_URL, fetchFn: typeof fetch = fetch): Promise<RegionEntry[]> {
+  const idx = await getJSON<RegionsIndex>(`${dataUrl}/regions.json`, fetchFn, { cache: "no-cache" });
+  if (!Array.isArray(idx?.regions) || !idx.regions.length) throw new Error("No regions are published yet.");
+  return idx.regions;
+}
+
+export async function loadManifest(entry: RegionEntry, dataUrl = DATA_URL, fetchFn: typeof fetch = fetch): Promise<LoadedRegion> {
   const base = `${dataUrl}/${entry.path}`;
-  const manifest = (await (await fetchFn(`${base}/manifest.json`)).json()) as RegionManifest;
-  return { manifest, base };
+  return { manifest: await getJSON<RegionManifest>(`${base}/manifest.json`, fetchFn), base };
+}
+
+/** The region an address names: "/us/sc" is "us-sc". Null for the bare site or anything else. */
+export function regionFromPath(pathname: string): string | null {
+  const path = pathname.toLowerCase().replace(/\/+$/, "");
+  return Object.keys(REGIONS).find((id) => REGIONS[id].path === path) ?? null;
+}
+
+export const pathFor = (id: string): string | null => REGIONS[id]?.path ?? null;
+
+/**
+ * Rules 1 to 3. Returns the region to load, or null when the person has to be asked (rule 4).
+ * `link` is the region a share link in the address means, when there is one.
+ */
+export function decideRegion(regions: RegionEntry[], from: { link: string | null; path: string | null; remembered: string | null }): string | null {
+  if (!regions.length) throw new Error("No regions are published yet.");
+  const published = (id: string | null): id is string => !!id && regions.some((r) => r.id === id);
+  // a link to somewhere not published opens the first region, as every link did before regions
+  if (from.link) return published(from.link) ? from.link : regions[0].id;
+  if (published(from.path)) return from.path;
+  if (published(from.remembered)) return from.remembered;
+  return regions.length === 1 ? regions[0].id : null;
+}
+
+/** A first guess from the browser's time zone (no network): the Americas mean a US region. */
+export function guessRegion(regions: RegionEntry[], timeZone: string | undefined): string {
+  const us = timeZone?.startsWith("America/") ? regions.find((r) => r.id.startsWith("us-")) : undefined;
+  return (us ?? regions.find((r) => r.id === DEFAULT_REGION) ?? regions[0]).id;
+}
+
+/** Every region, the guessed one first and the rest in the catalogue's order. */
+export function orderRegions(regions: RegionEntry[], first: string): RegionEntry[] {
+  return [...regions.filter((r) => r.id === first), ...regions.filter((r) => r.id !== first)];
+}
+
+export function browserTimeZone(): string | undefined {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone;
+  } catch {
+    return undefined;
+  }
+}
+
+/** localStorage can throw (blocked storage): remembering is best-effort. */
+export function rememberedRegion(): string | null {
+  try {
+    const chosen = localStorage.getItem(REGION_KEY);
+    if (chosen) return chosen;
+    // someone who used the site before there was a choice (anything of ours in storage) was
+    // using Great Britain: don't ask them
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i) ?? "";
+      if (k.startsWith("homearea.") || k.startsWith("hah_")) return DEFAULT_REGION;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+/** Remember `id` only if nothing was chosen yet (e.g. on saving a search opened from a link). */
+export function rememberRegionIfUnset(id: string): void {
+  try {
+    if (!localStorage.getItem(REGION_KEY)) localStorage.setItem(REGION_KEY, id);
+  } catch {
+    // best-effort
+  }
+}
+
+export function rememberRegion(id: string): void {
+  try {
+    localStorage.setItem(REGION_KEY, id);
+  } catch {
+    // not remembered: the address still carries the region
+  }
 }

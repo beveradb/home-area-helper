@@ -87,3 +87,29 @@ def test_write_near_groups_places_by_cell(tmp_path):
     assert [e[0] for e in cell] == ["Peterborough", "Woodston", "Yaxley"]  # rank order
     assert cell[1] == ["Woodston", "suburb", -0.2561, 52.5612, 5_000]  # rounded, no context
     assert not (tmp_path / "geocode/near/stale.json").exists()
+
+
+def test_build_zip_codes(tmp_path):
+    from hah.geocode import build_zip_codes
+
+    z = tmp_path / "gaz.zip"
+    with zipfile.ZipFile(z, "w") as zf:
+        zf.writestr(
+            "2026_Gaz_zcta_national.txt",
+            "GEOID|GEOIDFQ|ALAND|AWATER|ALAND_SQMI|AWATER_SQMI|INTPTLAT|INTPTLONG\n"
+            "29401|860Z200US29401|5000|100|1.9|0.04|32.779312|-79.935431\n"
+            "29403|860Z200US29403|5000|100|1.9|0.04|32.803500|-79.946000\n"
+            "29601|860Z200US29601|5000|100|1.9|0.04|34.848600|-82.402000\n"
+            "28202|860Z200US28202|5000|100|1.9|0.04|35.227200|-80.844200\n"  # Charlotte, NC: inside the buffer
+            "00601|860Z200US00601|5000|100|1.9|0.04|18.180621|-66.749931\n"  # Puerto Rico: outside
+            "30301|860Z200US30301|5000|100|1.9|0.04|33.750000|-84.390000    \n",  # Atlanta: just outside
+        )
+    stale = tmp_path / "out/geocode/pc/999.json"
+    stale.parent.mkdir(parents=True)
+    stale.write_text("{}")
+    stats = build_zip_codes(z, tmp_path / "out", [-83.9, 31.6, -78.0, 35.7])
+    assert stats == {"postcodes": 4, "outwards": 3}
+    pc = tmp_path / "out/geocode/pc"
+    assert sorted(p.name for p in pc.iterdir()) == ["282.json", "294.json", "296.json"]  # the stale shard is gone
+    assert json.loads((pc / "294.json").read_text()) == {"29401": [-79.93543, 32.77931], "29403": [-79.946, 32.8035]}
+    assert json.loads((pc / "282.json").read_text()) == {"28202": [-80.8442, 35.2272]}

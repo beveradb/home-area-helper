@@ -14,7 +14,7 @@ infrastructure stand right now, start with the latest handoff in `docs/handoff/`
 | 2 | Future-proof for new countries and regions | Done in the design (region adapters + manifest) | `docs/ADDING-A-REGION.md` |
 | 3 | Build and ship: homearea.info live, efficient code, free hosting, thorough tests, thorough docs | Shipped 2026-11-28: walk, cycle and drive, deprivation filters, portal links | PRs #26, #27; `docs/OPERATIONS.md` |
 | 3 | All the old modes (bus, coach, train) | **Not yet**: shown as "coming soon" | [02-public-transport.md](02-public-transport.md) |
-| 4 | Research and plan more countries: USA state by state (South Carolina first), Europe | **Started**: starting points only | [05-new-regions.md](05-new-regions.md) |
+| 4 | Research and plan more countries: USA state by state (South Carolina first), Europe | **South Carolina live 2026-11-30**; more states are mostly configuration; Europe not researched | [05-new-regions.md](05-new-regions.md) |
 | — | (later) Revisit Target Cities as "City Finder" | Designed, not built | [06-city-finder.md](06-city-finder.md) |
 | — | (2026-11-29) Better UX design | Built 2026-11-29: "Guided cards" (three questions, named areas, one-colour answer) | [01-ux-redesign.md](01-ux-redesign.md) |
 | — | (2026-11-29) Walkability as an independent filter, from the walkable-streets-polyline project | Done 2026-11-29 (own OSM score, Pearson 0.91 vs Walk Score) | [03-independent-criteria-and-walkability.md](03-independent-criteria-and-walkability.md) |
@@ -44,3 +44,15 @@ from the UI.
 - Deprivation deciles are relative within each nation; 10 = least deprived.
 - Results are rasters combined with AND/OR, vectorised at the end; portal links use keyholes.
 - Driving shipped below its accuracy gate (see `docs/ACCURACY.md`); revisit in phase 4.
+
+## Added 2026-11-30
+
+- **In-site listings** (homes on our own map): a listings service is live on hf2
+  (`listings/`, `docs/OPERATIONS.md`); the app side is next. Needed because no US portal
+  takes a drawn area in a link.
+- **Crime for the USA** (later phase, Andrew's request): no open small-area source exists for
+  South Carolina. Options recorded in `05-new-regions.md`: agency-level figures everywhere,
+  point feeds for cities that publish them (Charleston), records requests.
+- **ADI:** Andrew asked UW–Madison for permission to show it (sent via their contact form,
+  2026-11-30). If granted it can be added as a second indicator; nothing ADI-derived is
+  published until then.

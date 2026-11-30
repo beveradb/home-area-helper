@@ -7,8 +7,93 @@ import type { AreaDraft, NeighbourhoodFilters, TargetDraft } from "./state/types
 export const MINUTE_CHOICES = [5, 10, 15, 20, 25, 30, 40, 45, 50, 60, 75, 90, 105, 120];
 export const DEFAULT_MINUTES: Partial<Record<Mode, number>> = { walk: 20, cycle: 30, drive: 30 };
 
+export type Locale = "en-GB" | "en-US";
+
+/**
+ * The phrases that differ between regions' English. Everything else in the interface is shared.
+ * A region picks its set with `manifest.locale`; manifests without one are British.
+ */
+export interface Phrases {
+  locale: Locale;
+  /** lower case; capitalise with `cap()` */
+  neighbourhood: string;
+  neighbourhoods: string;
+  colour: string;
+  coloured: string;
+  /** what people call the code on their address */
+  postcode: string;
+  placePlaceholder: string;
+  areaPlaceholder: string;
+  noPlaces: string;
+  /** the kinds of place someone travels to regularly: "Work, a school, a station" */
+  placeKinds: string;
+  /** the name of each way of travelling, on its pill */
+  modeLabel: Record<string, string>;
+  /** "30 min cycle", "20 min bike ride" */
+  modeNoun: Record<string, string>;
+  comingSoon: string;
+  currency: string;
+  flats: string;
+}
+
+const EN_GB: Phrases = {
+  locale: "en-GB",
+  neighbourhood: "neighbourhood",
+  neighbourhoods: "neighbourhoods",
+  colour: "colour",
+  coloured: "coloured",
+  postcode: "postcode",
+  placePlaceholder: "Postcode, town or station",
+  areaPlaceholder: "Town, city or postcode",
+  noPlaces: "No places found. Try a postcode or a nearby town.",
+  placeKinds: "Work, a school, a station",
+  modeLabel: { walk: "Walk", cycle: "Cycle", drive: "Drive", bus: "Bus", coach: "Coach", train: "Train, Tube & tram", transit: "Any public transport" },
+  modeNoun: { walk: "walk", cycle: "cycle", drive: "drive", bus: "bus", coach: "coach", train: "train", transit: "public transport" },
+  comingSoon: "Bus, coach and train journeys are coming.",
+  currency: "£",
+  flats: "Flats",
+};
+
+const EN_US: Phrases = {
+  locale: "en-US",
+  neighbourhood: "neighborhood",
+  neighbourhoods: "neighborhoods",
+  colour: "color",
+  coloured: "colored",
+  postcode: "ZIP code",
+  placePlaceholder: "ZIP code, city or town",
+  areaPlaceholder: "Town, city or ZIP code",
+  noPlaces: "No places found. Try a ZIP code or a nearby town.",
+  placeKinds: "Work, a school, a hospital",
+  modeLabel: { walk: "Walk", cycle: "Bike", drive: "Drive", bus: "Bus", coach: "Intercity bus", train: "Train", transit: "Any public transit" },
+  modeNoun: { walk: "walk", cycle: "bike ride", drive: "drive", bus: "bus ride", coach: "intercity bus ride", train: "train ride", transit: "transit ride" },
+  comingSoon: "Bus and train journeys are coming.",
+  currency: "$",
+  flats: "Apartments",
+};
+
+/** The phrases for a region's locale (British when the manifest names none, or one we lack). */
+export function t(locale?: string | null): Phrases {
+  return locale === "en-US" ? EN_US : EN_GB;
+}
+
+export const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** The name of a way of travelling in the region's words (not the manifest's own label). */
+export function modeLabel(m: Mode, manifest: RegionManifest): string {
+  return t(manifest.locale).modeLabel[m] ?? manifest.modes[m]?.label ?? m;
+}
+
+/** The arrive-by time as the region writes it: "09:00", or "9 am". */
+export function clock(hhmm: string, locale?: string | null): string {
+  if (t(locale).locale !== "en-US") return hhmm;
+  const [h, min] = hhmm.split(":").map(Number);
+  if (!Number.isFinite(h) || !Number.isFinite(min)) return hhmm;
+  return `${h % 12 || 12}${min ? `:${String(min).padStart(2, "0")}` : ""} ${h < 12 ? "am" : "pm"}`;
+}
+
+// the same in every locale so far
 const BY: Record<string, string> = { walk: "on foot", cycle: "by bike", drive: "by car", bus: "by bus", coach: "by coach", train: "by train", transit: "by public transport" };
-const NOUN: Record<string, string> = { walk: "walk", cycle: "cycle", drive: "drive", bus: "bus", coach: "coach", train: "train", transit: "public transport" };
 
 export const byMode = (m: Mode): string => BY[m] ?? m;
 
@@ -17,24 +102,31 @@ export function areaSize(km2: number, imperial: boolean): string {
   return `${x.toFixed(x < 10 ? 1 : 0)} ${imperial ? "sq miles" : "km²"}`;
 }
 
-/** "30 min cycle to Leeds station" (or "Leeds station" until a way to travel is chosen). */
-export function targetChip(t: TargetDraft, manifest?: RegionManifest): string {
+/** "30 min cycle to Leeds station", "20 min bike ride to Work" (or just the place until a way to travel is chosen). */
+export function targetChip(target: TargetDraft, manifest?: RegionManifest): string {
   // ways of travelling the region can't answer yet (from older links) are left out of the words
-  const modes = (Object.entries(t.modes) as [Mode, number][]).filter(([m, v]) => v > 0 && manifest?.modes[m]?.enabled !== false);
-  const place = t.label || "a place";
+  const modes = (Object.entries(target.modes) as [Mode, number][]).filter(([m, v]) => v > 0 && manifest?.modes[m]?.enabled !== false);
+  const place = target.label || "a place";
   if (!modes.length) return place;
-  return `${modes.map(([m, v]) => `${v} min ${NOUN[m] ?? m}`).join(" or ")} to ${place}`;
+  const noun = t(manifest?.locale).modeNoun;
+  return `${modes.map(([m, v]) => `${v} min ${noun[m] ?? m}`).join(" or ")} to ${place}`;
+}
+
+/** A distance stored in miles, said in the region's units: "3 miles", "1 mile", "4.8 km". */
+export function distance(miles: number, imperial: boolean): string {
+  if (imperial) return `${miles} ${miles === 1 ? "mile" : "miles"}`;
+  const km = miles * 1.609344;
+  return `${km < 10 ? Math.round(km * 10) / 10 : Math.round(km)} km`;
 }
 
 export function areaChip(a: AreaDraft, imperial: boolean): string {
   if (a.kind === "bbox") return "In the map area";
-  const unit = imperial ? (a.miles === 1 ? "mile" : "miles") : "miles";
-  return `Within ${a.miles} ${unit} of ${a.label || "a place"}`;
+  return `Within ${distance(a.miles, imperial)} of ${a.label || "a place"}`;
 }
 
-export function neighbourhoodChip(f: NeighbourhoodFilters, criteria: Criterion[]): string {
+export function neighbourhoodChip(f: NeighbourhoodFilters, criteria: Criterion[], locale?: string | null): string {
   const on = activeCriteria(f, criteria);
-  if (!on.length) return "Any neighbourhood";
+  if (!on.length) return `Any ${t(locale).neighbourhood}`;
   const first = on.slice(0, 2).map((x) => chipText(x.criterion, x.value));
   return on.length > 2 ? `${first.join(", ")} +${on.length - 2}` : first.join(", ");
 }
@@ -53,5 +145,12 @@ export function homesIn(name: string): string {
 
 export function comingSoon(manifest: RegionManifest): string | null {
   const off = (Object.entries(manifest.modes) as [Mode, { label: string; enabled: boolean }][]).filter(([, m]) => !m.enabled);
-  return off.length ? "Bus, coach and train journeys are coming." : null;
+  return off.length ? t(manifest.locale).comingSoon : null;
+}
+
+/** "walkability and deprivation", "walkability and hardship": what the region's criteria are about. */
+export function criteriaNames(criteria: Criterion[]): string {
+  const walk = criteria.find((c) => c.kind === "walkability");
+  const index = criteria.find((c) => c.kind !== "walkability");
+  return [walk, index].filter((c): c is Criterion => !!c).map((c) => c.chip.toLowerCase()).join(" and ");
 }

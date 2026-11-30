@@ -1,0 +1,218 @@
+{
+ "id": "us-sc",
+ "name": "South Carolina (test region)",
+ "version": "e2e",
+ "builtAt": "2026-11-28T00:00:00+00:00",
+ "bbox": [
+  -0.275,
+  52.56,
+  -0.225,
+  52.59
+ ],
+ "defaultView": {
+  "center": [
+   -0.25,
+   52.575
+  ],
+  "zoom": 12
+ },
+ "units": "imperial",
+ "locale": "en-US",
+ "arriveBy": "09:00",
+ "modes": {
+  "walk": {
+   "label": "Walk",
+   "enabled": true
+  },
+  "cycle": {
+   "label": "Cycle",
+   "enabled": true
+  },
+  "drive": {
+   "label": "Drive",
+   "enabled": true
+  },
+  "bus": {
+   "label": "Bus",
+   "enabled": false,
+   "note": "Coming soon"
+  },
+  "coach": {
+   "label": "Coach",
+   "enabled": false,
+   "note": "Coming soon"
+  },
+  "train": {
+   "label": "Train, Tube & tram",
+   "enabled": false,
+   "note": "Coming soon"
+  },
+  "transit": {
+   "label": "Any public transport",
+   "enabled": false,
+   "note": "Coming soon"
+  }
+ },
+ "roads": {
+  "walk": {
+   "z": 12,
+   "maxSpeedMs": 1.34
+  },
+  "cycle": {
+   "z": 11,
+   "maxSpeedMs": 4.4
+  },
+  "drive": {
+   "z": 10,
+   "maxSpeedMs": 31.11111111111111
+  }
+ },
+ "tuning": {
+  "walk": {
+   "offNetworkCapS": 120,
+   "closeRadiusM": 120
+  },
+  "cycle": {
+   "offNetworkCapS": 240,
+   "closeRadiusM": 60,
+   "classFactor": [
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85,
+    0.85
+   ]
+  },
+  "drive": {
+   "urbanFactor": 3,
+   "overheadS": 60,
+   "closeRadiusM": 400,
+   "fillHolesM2": 3000000,
+   "classFactor": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ },
+ "zones": {
+  "file": "zones.pmtiles",
+  "layer": "zones",
+  "minzoom": 8,
+  "maxzoom": 12,
+  "indicators": [
+   {
+    "id": "overall",
+    "label": "Economic hardship",
+    "nations": {
+     "eng": "homearea.info index from ACS 2020\u20132024"
+    },
+    "featured": true,
+    "words": {
+     "chip": "Hardship",
+     "help": "Ten Census survey measures of an area's economic circumstances (income, poverty, unemployment, education, food assistance, crowded housing, and access to a car, internet and health insurance), weighted equally. Areas are compared with the rest of South Carolina. Survey estimates for small areas are approximate.",
+     "levels": [
+      {
+       "value": 0,
+       "label": "Any",
+       "short": "Any"
+      },
+      {
+       "value": 4,
+       "label": "Avoid the highest 30%",
+       "short": "Not top 30%"
+      },
+      {
+       "value": 6,
+       "label": "Lower half",
+       "short": "Lower half"
+      },
+      {
+       "value": 8,
+       "label": "Lowest 30%",
+       "short": "Lowest 30%"
+      },
+      {
+       "value": 10,
+       "label": "Lowest 10%",
+       "short": "Lowest 10%"
+      }
+     ],
+     "ends": [
+      "Anywhere",
+      "Only the lowest-hardship areas"
+     ],
+     "scale": [
+      "Most hardship",
+      "Least hardship"
+     ]
+    }
+   }
+  ],
+  "nations": {
+   "eng": {
+    "name": "South Carolina",
+    "zones": 38
+   }
+  },
+  "decileNote": "Ranked among South Carolina census block groups: 1 is the tenth with the most economic hardship, 10 the least.",
+  "coverageNote": "Economic hardship is only measured inside South Carolina. Places over the state line are left out when you use it."
+ },
+ "walkability": {
+  "file": "walkability.pmtiles",
+  "layer": "walk",
+  "minzoom": 8,
+  "maxzoom": 12,
+  "step": 10,
+  "note": "An open walkability score (0\u2013100) from OpenStreetMap: walking distance to everyday places (shops, food, caf\u00e9s, parks, schools, banks, libraries, entertainment), less a little where streets are poorly connected. Calibrated so it reads like Walk Score\u00ae: 70+ very walkable, 90+ a walker's paradise."
+ },
+ "geocode": {
+  "postcodes": "geocode/pc/{outward}.json",
+  "names": "geocode/names/{key}.json",
+  "postcode": "us-zip",
+  "near": {
+   "path": "geocode/near/{cell}.json",
+   "cellLon": 0.5,
+   "cellLat": 0.25
+  }
+ },
+ "basemap": {
+  "file": "basemap/none.pmtiles",
+  "glyphs": "basemap/fonts/{fontstack}/{range}.pbf",
+  "sprite": "basemap/sprites/v4",
+  "maxzoom": 13
+ },
+ "portals": [],
+ "attribution": [
+  {
+   "text": "\u00a9 OpenStreetMap contributors"
+  },
+  {
+   "text": "U.S. Census Bureau (test region: the data is Peterborough's)"
+  }
+ ]
+}

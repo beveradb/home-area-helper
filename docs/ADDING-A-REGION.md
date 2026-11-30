@@ -67,3 +67,17 @@ in the adapter; see the design doc's §7.4.
 - **Europe**: OSM everywhere; deprivation-style indices exist for e.g. the Netherlands (CBS
   wijken/buurten statistics), Ireland (Pobal HP Deprivation Index), France (IRIS-level
   INSEE Filosofi income data).
+
+## Adding another US state (since 2026-11-30)
+
+South Carolina (`pipeline/hah/regions/us_sc.py`) is the template. For a new state:
+
+1. Copy `us_sc.py` and change its `STATE` block: id (`us-xx`), name, FIPS code, zone code,
+   bbox (state plus about 30 miles), default view, and the Geofabrik extracts the bbox touches.
+   The ACS tables, the ZIP gazetteer and the index method (`zones/acs.py`) are national.
+2. App: add the id, path (`/us/xx`) and blurb to the table in `app/src/config.ts` and the path
+   to `app/public/_redirects`; add an example to `app/src/examples.ts`.
+3. Listings: add the region to `REGIONS` in `listings/hah_listings/config.py` (bbox, sources,
+   Redfin's market slug for the state) and redeploy the service (`docs/OPERATIONS.md`).
+4. `uv run hah build us-xx && uv run hah publish us-xx`, then check the R2 budget in
+   `docs/roadmap/05-new-regions.md` (South Carolina is about 300 MB per version as stored).

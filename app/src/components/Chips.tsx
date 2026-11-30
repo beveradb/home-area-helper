@@ -33,7 +33,7 @@ export function Chips({ manifest }: { manifest: RegionManifest }) {
       )}
       <li>
         <button className="chip" onClick={() => openSheet({ kind: "neighbourhood" })}>
-          {neighbourhoodChip(search.filters, criteria)}
+          {neighbourhoodChip(search.filters, criteria, manifest.locale)}
         </button>
       </li>
       <li className="adds">

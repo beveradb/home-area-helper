@@ -33,8 +33,18 @@ async function showAreas(page: Page) {
 
 const level = (page: Page, group: string, name: string) => page.getByRole("group", { name: group }).getByRole("radio", { name, exact: true });
 
+// The data root has two regions, so a first visit starts with "Where are you looking?"
+// (region.spec.ts). These tests are about searching: they start as someone who chose
+// Great Britain last time.
 test.beforeEach(async ({ page }) => {
   page.on("pageerror", (e) => console.log("pageerror:", e.message));
+  await page.addInitScript(() => {
+    try {
+      localStorage.setItem("homearea.region", "gb");
+    } catch {
+      // about:blank has no storage
+    }
+  });
 });
 
 test("three questions lead to named areas, and Homes carries preferences into portal links", async ({ page }) => {

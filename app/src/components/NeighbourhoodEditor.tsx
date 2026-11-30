@@ -1,7 +1,8 @@
 import type { RegionManifest } from "@homearea/engine";
 import { useId, useMemo } from "react";
-import { buildCriteria, type Criterion, getLevel, levelLabel, levelsFor, withLevel } from "../criteria";
+import { buildCriteria, type Criterion, getLevel, indicatorsNote, levelLabel, levelsFor, withLevel } from "../criteria";
 import { useApp } from "../state/store";
+import { cap, t } from "../words";
 
 function LevelPicker({ criterion }: { criterion: Criterion }) {
   const filters = useApp((s) => s.search.filters);
@@ -30,6 +31,7 @@ function LevelPicker({ criterion }: { criterion: Criterion }) {
       {criterion.missingIn.length > 0 && value > 0 && (
         <p className="hint warn">Not published for {criterion.missingIn.join(" or ")}, so areas there are left out.</p>
       )}
+      {criterion.coverageNote && value > 0 && <p className="hint">{criterion.coverageNote}</p>}
     </fieldset>
   );
 }
@@ -40,10 +42,10 @@ export function NeighbourhoodEditor({ manifest }: { manifest: RegionManifest }) 
   const criteria = useMemo(() => buildCriteria(manifest), [manifest]);
   const featured = criteria.filter((c) => c.featured);
   const rest = criteria.filter((c) => !c.featured);
-  const nations = Object.values(manifest.zones.nations ?? {}).map((n) => n.name);
+  const note = indicatorsNote(manifest);
   const restOn = rest.filter((c) => getLevel(filters, c) > 0).length;
   return (
-    <section className="editor" aria-label="Neighbourhood">
+    <section className="editor" aria-label={cap(t(manifest.locale).neighbourhood)}>
       {featured.map((c) => (
         <LevelPicker key={c.id} criterion={c} />
       ))}
@@ -55,9 +57,7 @@ export function NeighbourhoodEditor({ manifest }: { manifest: RegionManifest }) 
           ))}
         </details>
       )}
-      <p className="hint">
-        “Best” and “worst” compare neighbourhoods on official deprivation measures{nations.length > 1 ? `, within each nation (${nations.join(", ")}) separately` : ""}.
-      </p>
+      {note && <p className="hint">{note}</p>}
     </section>
   );
 }

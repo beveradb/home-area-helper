@@ -1,4 +1,5 @@
-import { useApp } from "../state/store";
+import { useApp, useWords } from "../state/store";
+import { distance } from "../words";
 import { MAX_AREA_MILES } from "../state/url";
 import { PlaceSearch } from "./PlaceSearch";
 
@@ -11,6 +12,8 @@ export function AreaEditor({ label = "Which town or area should I look in?" }: {
   const setActive = useApp((s) => s.setActive);
   const viewBBox = useApp((s) => s.viewBBox);
   const hasTarget = useApp((s) => s.search.targets.some((t) => t.at));
+  const imperial = useApp((s) => s.manifest?.units !== "metric");
+  const w = useWords();
   const circle = area?.kind === "circle" ? area : null;
   const choices = [...new Set([...MILES, ...(circle ? [circle.miles] : [])])].filter((m) => m <= MAX_AREA_MILES).sort((a, b) => a - b);
 
@@ -36,7 +39,7 @@ export function AreaEditor({ label = "Which town or area should I look in?" }: {
         label={label}
         value={a.label}
         placed={!!a.at}
-        placeholder="Town, city or postcode"
+        placeholder={w.areaPlaceholder}
         onPick={(r) => setArea({ ...a, label: r.label, at: r.at })}
         onFocus={() => setActive(null)}
         hint="A town you’re considering, for example."
@@ -47,7 +50,7 @@ export function AreaEditor({ label = "Which town or area should I look in?" }: {
         <select value={a.miles} onChange={(e) => setArea({ ...a, miles: Number(e.target.value) })}>
           {choices.map((m) => (
             <option key={m} value={m}>
-              Within {m} {m === 1 ? "mile" : "miles"}
+              Within {distance(m, imperial)}
             </option>
           ))}
         </select>

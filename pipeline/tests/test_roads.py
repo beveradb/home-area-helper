@@ -108,3 +108,55 @@ def test_tile_roundtrip_with_foreign_refs(ways, tmp_path):
     for t in tiles.values():
         x, y = lonlat_to_tile(t.lon, t.lat, z)
         assert np.all(x == t.x) and np.all(y == t.y)
+
+
+def test_zero_maxspeed_ignored():
+    """maxspeed=0 (seen in South Carolina) gave a zero speed and a divide-by-zero in the drive graph."""
+    for value in ("0", "0 mph", "0.0", "00"):
+        assert parse_maxspeed(value, "residential") is None
+        assert parse_maxspeed(value, "residential", "us") is None
+    for profile, default in (("gb", 30), ("us", 40)):
+        r = rule("drive", {"highway": "residential", "maxspeed": "0"}, profile)
+        assert r.speed_ms == pytest.approx(default / 3.6)  # the class default, as if untagged
+        assert r.road_class == CLASSES["residential"]  # and not marked as a low-limit street
+
+
+def test_us_profile_drive_defaults():
+    expected = {"motorway": 105, "trunk": 90, "primary": 72, "secondary": 64, "tertiary": 56, "unclassified": 48,
+                "road": 40, "residential": 40, "living_street": 16, "service": 16, "motorway_link": 64,
+                "trunk_link": 56, "primary_link": 48, "secondary_link": 40, "tertiary_link": 32}
+    for hw, kmh in expected.items():
+        assert rule("drive", {"highway": hw}, "us").speed_ms == pytest.approx(kmh / 3.6), hw
+    # the GB defaults are untouched, and remain the default profile
+    assert rule("drive", {"highway": "residential"}).speed_ms == pytest.approx(30 / 3.6)
+    assert rule("drive", {"highway": "motorway"}, "gb").speed_ms == pytest.approx(112 / 3.6)
+    with pytest.raises(ValueError, match="profile"):
+        rule("drive", {"highway": "residential"}, "mars")
+
+
+def test_us_profile_maxspeed():
+    assert parse_maxspeed("35 mph", "primary", "us") == pytest.approx(56.33, abs=0.01)
+    assert parse_maxspeed("national", "primary", "us") is None  # UK national limits mean nothing here
+    assert parse_maxspeed("gb:nsl_dual", "primary", "us") is None
+    assert parse_maxspeed("national", "primary", "gb") == pytest.approx(96.56, abs=0.01)
+    # a posted limit applies, capped at 1.25x the class default as in GB
+    assert rule("drive", {"highway": "primary", "maxspeed": "45 mph"}, "us").speed_ms == pytest.approx(45 * 1.609344 / 3.6)
+    assert rule("drive", {"highway": "residential", "maxspeed": "70 mph"}, "us").speed_ms == pytest.approx(40 * 1.25 / 3.6)
+    r = rule("drive", {"highway": "residential", "maxspeed": "25 mph"}, "us")
+    assert r.road_class == CLASSES["residential"] | URBAN_BIT
+    # walking and cycling don't depend on the profile
+    assert rule("walk", {"highway": "residential"}, "us") == rule("walk", {"highway": "residential"}, "gb")
+    assert rule("cycle", {"highway": "residential"}, "us") == rule("cycle", {"highway": "residential"}, "gb")
+
+
+def test_read_ways_uses_the_profile():
+    gb, us = read_ways(FIX), read_ways(FIX, profile="us")
+    assert gb.n_ways == us.n_ways
+    assert np.array_equal(gb.modes["walk"].speed, us.modes["walk"].speed)
+    assert not np.array_equal(gb.modes["drive"].speed, us.modes["drive"].speed)
+    assert us.modes["drive"].speed[us.modes["drive"].usable].min() > 0
+    from hah.roads.profiles import drive_max_ms
+
+    assert us.modes["drive"].speed.max() <= drive_max_ms("us") + 1e-6
+    assert drive_max_ms() == pytest.approx(112 / 3.6)  # GB publishes what it always has
+    assert rule("drive", {"highway": "motorway", "maxspeed": "85 mph"}, "us").speed_ms == pytest.approx(drive_max_ms("us"))

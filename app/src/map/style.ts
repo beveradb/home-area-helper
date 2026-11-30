@@ -25,6 +25,20 @@ export function decileColourExpr(indicator: string): unknown {
   return ["match", ["get", indicator], ...DECILE_COLOURS.flatMap((c, i) => [i + 1, c]), "rgba(0,0,0,0)"];
 }
 
+const GB_NATIONS = ["eng", "wal", "sco"];
+
+/**
+ * The short credit for the zone data in the map's corner. Great Britain's three indices keep
+ * the line they have always had; another region is credited with the source its manifest
+ * names for its first measure. (The full credits are in How this works.)
+ */
+export function zonesCredit(m: RegionManifest): string {
+  const nations = Object.keys(m.zones.nations ?? {});
+  if (!nations.length || nations.every((n) => GB_NATIONS.includes(n))) return "IoD2025 · WIMD 2025 · SIMD 2020v2 (OGL)";
+  const sources = [...new Set(Object.values(m.zones.indicators[0]?.nations ?? {}))];
+  return sources.join(" · ").replace(/[<>&]/g, "");
+}
+
 export function buildStyle(m: RegionManifest, base: string): StyleSpecification {
   // pale and warm, so the only strong colour on the map is the answer
   const flavor = { ...namedFlavor("light"), background: "#C9DDEA", earth: "#FBF4EC", water: "#C9DDEA", park_a: "#E4ECD9", park_b: "#DCE7D0" };
@@ -44,7 +58,7 @@ export function buildStyle(m: RegionManifest, base: string): StyleSpecification 
       zones: {
         type: "vector",
         url: `pmtiles://${base}/${m.zones.file}`,
-        attribution: "IoD2025 · WIMD 2025 · SIMD 2020v2 (OGL)",
+        attribution: zonesCredit(m),
       },
       ...(m.walkability ? { walk: { type: "vector" as const, url: `pmtiles://${base}/${m.walkability.file}` } } : {}),
     },

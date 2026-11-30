@@ -57,7 +57,32 @@ def prefilter(pbf: Path, out: Path) -> Path:
     return out
 
 
-def read_ways(pbf: Path) -> WaySet:
+def merge_and_clip(pbfs: list[Path], bbox: list[float], out: Path) -> Path:
+    """Merge several OSM extracts and keep what lies in ``bbox`` (west, south, east, north):
+    a region plus a margin across its borders, so journeys can start or end over the line.
+    Cached at ``out``; rebuilt when any input is newer. The merged intermediate is removed."""
+    for pbf in pbfs:
+        if not pbf.exists():
+            raise FileNotFoundError(pbf)
+    if out.exists() and out.stat().st_size > 0 and all(out.stat().st_mtime >= p.stat().st_mtime for p in pbfs):
+        return out
+    if shutil.which("osmium") is None:
+        raise RuntimeError("osmium-tool is required (brew install osmium-tool)")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    merged = out.with_name(out.name.replace(".osm.pbf", "") + ".merged.tmp.osm.pbf")
+    clipped = out.with_name(out.name.replace(".osm.pbf", "") + ".clip.tmp.osm.pbf")
+    try:
+        subprocess.run(["osmium", "merge", "--overwrite", "-o", str(merged), *map(str, pbfs)], check=True)
+        subprocess.run(["osmium", "extract", "--overwrite", "--bbox", ",".join(str(v) for v in bbox),
+                        "-o", str(clipped), str(merged)], check=True)
+        clipped.replace(out)  # atomic: a half-written extract never looks cached
+    finally:
+        merged.unlink(missing_ok=True)
+        clipped.unlink(missing_ok=True)
+    return out
+
+
+def read_ways(pbf: Path, profile: str = "gb") -> WaySet:
     refs, lons, lats = array("q"), array("d"), array("d")
     starts = array("q", [0])
     per_mode = {m: (array("b"), array("b"), array("b"), array("f"), array("B")) for m in MODES}
@@ -68,7 +93,7 @@ def read_ways(pbf: Path) -> WaySet:
         if not w.is_way() or "highway" not in w.tags:
             continue
         tags = {k: w.tags[k] for k in _KEYS if k in w.tags}
-        rules = {m: rule(m, tags) for m in MODES}
+        rules = {m: rule(m, tags, profile) for m in MODES}
         if not any(rules.values()):
             continue
         nodes = [(nd.ref, nd.lon, nd.lat) for nd in w.nodes if nd.location.valid()]

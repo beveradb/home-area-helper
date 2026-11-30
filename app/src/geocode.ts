@@ -1,6 +1,6 @@
 /**
  * Geocoding from static files on the data host (built by pipeline/hah/geocode.py):
- * postcodes (full or outward-only) and a gazetteer of places, stations, universities and
+ * postcodes (UK: full or outward-only; US: five-digit ZIP codes) and a gazetteer of places, stations, universities and
  * hospitals. No third-party service is involved.
  */
 
@@ -36,6 +36,10 @@ const KIND_HINTS: Record<string, string> = {
 };
 
 const FULL_PC = /\b([A-Z]{1,2}\d[A-Z\d]?)\s*(\d[A-Z]{2})\b/i;
+/** A whole US ZIP code as typed, with or without the +4. */
+const ZIP = /^(\d{5})(?:-\d{4})?$/;
+/** A ZIP code somewhere in free text ("…, Charleston, SC 29401"). */
+const ZIP_IN_TEXT = /\b(\d{5})(?:-\d{4})?\b/;
 const OUTWARD_PC = /^([A-Z]{1,2}\d[A-Z\d]?)$/i;
 
 export function normalise(text: string): string {
@@ -52,12 +56,25 @@ export function findPostcode(text: string): { outward: string; full: string } | 
   return m ? { outward: m[1], full: m[1] + m[2] } : null;
 }
 
+export interface GeocoderOptions {
+  /** how postcode-like input is read and sharded (the manifest's `geocode.postcode`) */
+  postcode?: "uk" | "us-zip";
+  /** the region's spelling, for the kind of place shown beside a name */
+  locale?: string;
+}
+
 export class Geocoder {
   private cache = new Map<string, Promise<unknown>>();
+  private readonly zip: boolean;
+  private readonly kindLabel: Record<string, string>;
   constructor(
     private readonly base: string,
     private readonly fetchFn: typeof fetch = (...a) => fetch(...a),
-  ) {}
+    opts: GeocoderOptions = {},
+  ) {
+    this.zip = opts.postcode === "us-zip";
+    this.kindLabel = opts.locale === "en-US" ? { ...KIND_LABEL, neighbourhood: "Neighborhood" } : KIND_LABEL;
+  }
 
   private getJSON<T>(path: string): Promise<T | null> {
     let p = this.cache.get(path) as Promise<T | null> | undefined;
@@ -77,6 +94,12 @@ export class Geocoder {
     const outward = full.slice(0, -3);
     const shard = await this.getJSON<Record<string, LngLat>>(`geocode/pc/${outward}.json`).catch(() => null);
     return shard?.[full] ?? null;
+  }
+
+  /** A US ZIP code's point, from the shard named by its first three digits. */
+  async zipCode(zip: string): Promise<LngLat | null> {
+    const shard = await this.getJSON<Record<string, LngLat>>(`geocode/pc/${zip.slice(0, 3)}.json`).catch(() => null);
+    return shard?.[zip] ?? null;
   }
 
   async outwardCentre(outward: string): Promise<LngLat | null> {
@@ -102,7 +125,7 @@ export class Geocoder {
       if (!tokens.every((t) => words.some((w) => w.startsWith(t)))) continue;
       out.push({
         label: e[0],
-        detail: [KIND_LABEL[e[1]] ?? e[1], e[5] ? `near ${e[5]}` : ""].filter(Boolean).join(", "),
+        detail: [this.kindLabel[e[1]] ?? e[1], e[5] ? `near ${e[5]}` : ""].filter(Boolean).join(", "),
         kind: e[1],
         at: [e[2], e[3]],
       });
@@ -130,6 +153,12 @@ export class Geocoder {
   async search(query: string): Promise<PlaceResult[]> {
     const q = query.trim();
     if (q.length < 2) return [];
+    if (this.zip) {
+      const zip = ZIP.exec(q)?.[1];
+      if (!zip) return this.names(q); // part of a ZIP, or a name: place matches only
+      const at = await this.zipCode(zip);
+      return at ? [{ label: zip, detail: "ZIP code", kind: "postcode", at }] : [];
+    }
     const pc = findPostcode(q);
     const results: PlaceResult[] = [];
     if (pc) {
@@ -146,7 +175,12 @@ export class Geocoder {
 
   /** Best single match for free text (used for imported 2019 searches). Postcodes win. */
   async resolve(text: string): Promise<PlaceResult | null> {
-    const pc = findPostcode(text);
+    const zip = this.zip ? ZIP_IN_TEXT.exec(text)?.[1] : undefined;
+    if (zip) {
+      const at = await this.zipCode(zip);
+      if (at) return { label: text, detail: "ZIP code", kind: "postcode", at };
+    }
+    const pc = this.zip ? null : findPostcode(text);
     if (pc) {
       const at = await this.postcode(pc.full);
       if (at) return { label: text, detail: "Postcode", kind: "postcode", at };

@@ -113,6 +113,76 @@ def test_build_manifest_validates_and_writes(tmp_path):
         manifest.build_manifest(tmp_path, {**region, "id": "Bad Id"}, portals=["zoopla"], attribution=[])
 
 
+REGION = {"id": "test", "name": "Test", "bbox": [0, 0, 1, 1], "defaultView": {"center": [0.5, 0.5], "zoom": 8}, "units": "metric"}
+
+
+def test_build_manifest_defaults_are_gb(tmp_path):
+    _write_meta(tmp_path)
+    m = manifest.build_manifest(tmp_path, REGION, portals=["zoopla", "rightmove", "onthemarket"], attribution=[])
+    assert m["locale"] == "en-GB"
+    assert m["geocode"]["postcode"] == "uk"
+    assert "listings" not in m
+    assert "coverageNote" not in m["zones"]  # only regions whose data stops at a border carry one
+
+
+def test_build_manifest_us_fields(tmp_path):
+    _write_meta(tmp_path)
+    zm = json.loads((tmp_path / "zones-meta.json").read_text())
+    zm["indicators"][0].update(featured=True, words={
+        "chip": "Hardship", "help": "h", "ends": ["Anywhere", "Only the lowest-hardship areas"],
+        "levels": [{"value": 0, "label": "Any", "short": "Any"}, {"value": 10, "label": "Lowest 10%", "short": "Lowest 10%"}]})
+    (tmp_path / "zones-meta.json").write_text(json.dumps(zm))
+    listings = {"url": "https://listings.homearea.info", "channels": ["buy", "rent"]}
+    m = manifest.build_manifest(tmp_path, REGION, portals=[], attribution=[], locale="en-US", postcode="us-zip", listings=listings)
+    assert m["locale"] == "en-US" and m["geocode"]["postcode"] == "us-zip"
+    assert m["portals"] == [] and m["listings"] == listings
+    assert m["zones"]["indicators"][0]["words"]["chip"] == "Hardship"
+    assert m["zones"]["indicators"][0]["featured"] is True
+
+
+def _valid_manifest(tmp_path) -> dict:
+    _write_meta(tmp_path)
+    return manifest.build_manifest(tmp_path, REGION, portals=["zoopla"], attribution=[])
+
+
+@pytest.mark.parametrize("drop", ["locale", "geocode.postcode", "none"])
+def test_schema_accepts_manifests_without_the_new_fields(tmp_path, drop):
+    m = _valid_manifest(tmp_path)
+    assert "words" not in m["zones"]["indicators"][0] and "featured" not in m["zones"]["indicators"][0]  # an old-style indicator
+    if drop == "locale":
+        del m["locale"]
+    elif drop == "geocode.postcode":
+        del m["geocode"]["postcode"]
+    jsonschema.validate(m, manifest.SCHEMA)
+
+
+@pytest.mark.parametrize("path,value", [
+    (("locale",), "fr-FR"),
+    (("geocode", "postcode"), "eircode"),
+    (("portals",), [3]),
+    (("listings",), {"url": "https://x"}),
+    (("listings",), {"url": "https://x", "channels": ["lease"]}),
+    (("zones", "indicators", 0, "featured"), "yes"),
+    (("zones", "indicators", 0, "words"), {"chip": "x", "ends": ["a", "b"]}),
+    (("zones", "indicators", 0, "words"), {"chip": "x", "levels": [{"value": 0, "label": "Any"}], "ends": ["a", "b"]}),
+    (("zones", "indicators", 0, "words"), {"chip": "x", "levels": [], "ends": ["a"]}),
+])
+def test_schema_rejects_bad_new_fields(tmp_path, path, value):
+    m = _valid_manifest(tmp_path)
+    node = m
+    for k in path[:-1]:
+        node = node[k]
+    node[path[-1]] = value
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(m, manifest.SCHEMA)
+
+
+def test_schema_accepts_any_portal_id_and_none(tmp_path):
+    m = _valid_manifest(tmp_path)
+    for portals in ([], ["zoopla"], ["some-future-portal"]):
+        jsonschema.validate({**m, "portals": portals}, manifest.SCHEMA)
+
+
 def test_build_manifest_needs_step_outputs(tmp_path):
     with pytest.raises(FileNotFoundError, match="run the step"):
         manifest.build_manifest(tmp_path, {}, portals=[], attribution=[])
@@ -184,3 +254,41 @@ def test_install_assets_copies_fonts_and_light_dark_sprites(cache, tmp_path):
     assert info == {"fonts": 1, "sprites": 2}
     assert (tmp_path / "basemap/fonts/Noto Sans Regular/0-255.pbf").read_bytes() == b"pbf"
     assert not (tmp_path / "basemap/sprites/v4/black.json").exists()
+
+
+def test_build_roads_us_profile_meta(tmp_path, monkeypatch):
+    """The profile reaches the ways reader and the published top speed."""
+    from hah.roads import build as roads_build
+
+    seen = {}
+    real = roads_build.read_ways
+
+    def spy(path, profile="gb"):
+        seen["profile"] = profile
+        return real(path, profile=profile)
+
+    monkeypatch.setattr(roads_build, "prefilter", lambda pbf, out: pbf)
+    monkeypatch.setattr(roads_build, "read_ways", spy)
+    summary = roads_build.build_roads(FIX / "osm/tiny.osm", tmp_path / "out", profile="us")
+    assert seen["profile"] == "us"
+    assert summary["drive"]["maxSpeedMs"] == pytest.approx(105 * 1.25 / 3.6)  # no US edge is faster
+    assert summary["walk"]["maxSpeedMs"] == pytest.approx(1.34)
+    gb = roads_build.build_roads(FIX / "osm/tiny.osm", tmp_path / "gb")
+    assert seen["profile"] == "gb" and gb["drive"]["maxSpeedMs"] == pytest.approx(112 / 3.6)
+
+
+@pytest.mark.skipif(shutil.which("osmium") is None, reason="osmium-tool not installed")
+def test_merge_and_clip(tmp_path):
+    from hah.roads.extract import merge_and_clip
+
+    a, b = tmp_path / "a.osm.pbf", tmp_path / "b.osm.pbf"
+    shutil.copy(FIX / "e2e/peterborough.osm.pbf", a)
+    shutil.copy(FIX / "e2e/peterborough.osm.pbf", b)
+    out = tmp_path / "cache" / "clipped.osm.pbf"
+    assert merge_and_clip([a, b], [-0.26, 52.565, -0.24, 52.58], out) == out
+    assert 0 < out.stat().st_size < a.stat().st_size  # duplicates merged away, then clipped
+    assert sorted(p.name for p in out.parent.iterdir()) == ["clipped.osm.pbf"]  # no intermediates left
+    stamp = out.stat().st_mtime_ns
+    assert merge_and_clip([a, b], [-0.26, 52.565, -0.24, 52.58], out).stat().st_mtime_ns == stamp  # cached
+    with pytest.raises(FileNotFoundError):
+        merge_and_clip([tmp_path / "missing.osm.pbf"], [0, 0, 1, 1], tmp_path / "x.osm.pbf")

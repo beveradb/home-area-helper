@@ -1,7 +1,7 @@
 import { ALL_MODES, type Mode, type RegionManifest } from "@homearea/engine";
 import { useApp } from "../state/store";
 import type { TargetDraft } from "../state/types";
-import { comingSoon, DEFAULT_MINUTES, MINUTE_CHOICES } from "../words";
+import { clock, comingSoon, DEFAULT_MINUTES, MINUTE_CHOICES, modeLabel, t } from "../words";
 import { Icon } from "./Icon";
 import { PlaceSearch } from "./PlaceSearch";
 
@@ -13,6 +13,7 @@ export function CommuteEditor({ target, index, manifest, canRemove }: { target: 
   const setActive = useApp((s) => s.setActive);
   const modes = ALL_MODES.filter((m) => manifest.modes[m]?.enabled);
   const soon = comingSoon(manifest);
+  const w = t(manifest.locale);
   const anyMode = Object.values(target.modes).some((v) => (v ?? 0) > 0);
 
   return (
@@ -24,7 +25,7 @@ export function CommuteEditor({ target, index, manifest, canRemove }: { target: 
           placed={!!target.at}
           onPick={(r) => updateTarget(target.id, { label: r.label, at: r.at })}
           onFocus={() => setActive(target.id)}
-          hint="Work, a school, a station."
+          hint={`${w.placeKinds}.`}
           mapHint="You can also click the map to drop a pin."
         />
         {canRemove && (
@@ -36,7 +37,7 @@ export function CommuteEditor({ target, index, manifest, canRemove }: { target: 
       <fieldset className="modes">
         <legend>How would you travel, and for how long at most?</legend>
         {modes.map((m: Mode) => {
-          const label = manifest.modes[m].label;
+          const label = modeLabel(m, manifest);
           const v = target.modes[m] ?? 0;
           const choices = v > 0 && !MINUTE_CHOICES.includes(v) ? [...MINUTE_CHOICES, v].sort((a, b) => a - b) : MINUTE_CHOICES;
           return (
@@ -61,7 +62,7 @@ export function CommuteEditor({ target, index, manifest, canRemove }: { target: 
         })}
         <p className="hint">
           {target.at && !anyMode ? "Choose at least one way to travel. " : ""}
-          Times are for arriving by {manifest.arriveBy} on a weekday.{(target.modes.drive ?? 0) > 0 ? " Driving times are estimates without live traffic." : ""}
+          Times are for arriving by {clock(manifest.arriveBy, manifest.locale)} on a weekday.{(target.modes.drive ?? 0) > 0 ? " Driving times are estimates without live traffic." : ""}
           {soon ? ` ${soon}` : ""}
         </p>
       </fieldset>

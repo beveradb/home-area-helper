@@ -1,17 +1,24 @@
 import type { AreaInfo, QueryResult, RegionManifest } from "@homearea/engine";
 import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 vi.mock("../worker/client", () => ({ engineWorker: () => ({ init: vi.fn(), run: vi.fn(), areaWalkability: vi.fn() }) }));
 
+import { exampleFor } from "../examples";
+import { saveSearch } from "../state/saved";
 import { canRun, kindOf, readyToRun, toQuery, useApp } from "../state/store";
 import { newTarget, noFilters } from "../state/types";
+import { targetChip } from "../words";
 import { AreaEditor } from "./AreaEditor";
 import { AreasView, splitAreas } from "./AreasView";
 import { Chips } from "./Chips";
 import { CommuteEditor } from "./CommuteEditor";
 import { HomesSheet } from "./HomesSheet";
+import { InfoSheet } from "./InfoSheet";
+import { PlaceSearch } from "./PlaceSearch";
+import { RegionStep } from "./RegionStep";
+import { SearchSummary } from "./SearchSummary";
 import { NeighbourhoodEditor } from "./NeighbourhoodEditor";
 import { SavedView } from "./SavedView";
 import { StepFlow } from "./StepFlow";
@@ -66,8 +73,13 @@ const result = (over: Partial<QueryResult> = {}): QueryResult => ({
 
 beforeEach(() => {
   history.replaceState(null, "", "/");
+  localStorage.clear();
   useApp.setState({
     manifest,
+    regions: null,
+    regionId: "gb",
+    regionAsk: null,
+    regionPending: false,
     search: { targets: [newTarget({ id: "t1" })], combine: "all", filters: noFilters(), area: null, prefs: { channel: "rent", propertyType: "any" } },
     result: null,
     resultFor: null,
@@ -328,6 +340,220 @@ describe("WhySheet", () => {
   });
 });
 
+/** A US region: its own index and wording, American spelling, ZIP codes, no property portals. */
+const usManifest = {
+  ...manifest,
+  id: "us-sc",
+  name: "South Carolina",
+  bbox: [-83.9, 31.6, -78.0, 35.7],
+  locale: "en-US",
+  portals: [],
+  zones: {
+    decileNote: "Ranked among South Carolina census block groups.",
+    coverageNote: "Economic hardship is only measured inside South Carolina. Places over the state line are left out when you use it.",
+    nations: { sc: { name: "South Carolina", zones: 3371 } },
+    indicators: [
+      {
+        id: "overall",
+        label: "Economic hardship",
+        featured: true,
+        nations: { sc: "homearea.info index" },
+        words: {
+          chip: "Hardship",
+          help: "Ten Census survey measures of an area's economic circumstances.",
+          levels: [
+            { value: 0, label: "Any", short: "Any" },
+            { value: 4, label: "Avoid the highest 30%", short: "Not top 30%" },
+            { value: 6, label: "Lower half", short: "Lower half" },
+            { value: 8, label: "Lowest 30%", short: "Lowest 30%" },
+            { value: 10, label: "Lowest 10%", short: "Lowest 10%" },
+          ],
+          ends: ["Anywhere", "Only the lowest-hardship areas"],
+          scale: ["Most hardship", "Least hardship"],
+        },
+      },
+    ],
+  },
+  geocode: { postcodes: "", names: "", postcode: "us-zip" },
+  attribution: [{ text: "© OpenStreetMap contributors" }, { text: "U.S. Census Bureau, 2020–2024 American Community Survey 5-Year Estimates." }],
+} as unknown as RegionManifest;
+
+describe("a region with its own words (South Carolina)", () => {
+  beforeEach(() => useApp.setState({ manifest: usManifest }));
+
+  test("the questions use the region's spelling, its ways of travelling and its place search", async () => {
+    const u = userEvent.setup();
+    render(<StepFlow manifest={usManifest} />);
+    expect(screen.getByRole("button", { name: /Yes, one place/ })).toHaveTextContent("Work, a school, a hospital");
+    expect(screen.getByRole("button", { name: /See an example first/ })).toHaveTextContent("Within a 20 minute bike ride of the College of Charleston, very walkable");
+    await u.click(screen.getByRole("button", { name: /Yes, one place/ }));
+    expect(screen.getByRole("combobox", { name: "Where do you need to get to?" })).toHaveAttribute("placeholder", "ZIP code, city or town");
+    expect(screen.getAllByRole("checkbox").map((c) => (c as HTMLInputElement).labels?.[0]?.textContent?.trim())).toEqual(["Walk", "Bike", "Drive"]);
+    expect(screen.getByText(/Times are for arriving by 9 am on a weekday\./)).toBeInTheDocument();
+    expect(screen.getByText(/Bus and train journeys are coming\./)).toBeInTheDocument();
+    await u.click(screen.getByRole("checkbox", { name: "Bike" }));
+    expect(screen.getByRole("combobox", { name: "Bike: longest journey" })).toBeInTheDocument();
+    act(() => useApp.getState().updateTarget("t1", { at: [-79.94, 32.78], label: "College of Charleston" }));
+    await u.click(screen.getByRole("button", { name: "Next" }));
+    expect(screen.getByRole("heading", { name: "What should the neighborhood be like?" })).toBeInTheDocument();
+    expect(document.body).not.toHaveTextContent(/neighbourhood|cycle|postcode|deprivation/i);
+  });
+
+  test("the hardship measure has its own levels, help and a note about the state line while in use", async () => {
+    const u = userEvent.setup();
+    render(<NeighbourhoodEditor manifest={usManifest} />);
+    const hardship = screen.getByRole("group", { name: "Economic hardship" });
+    expect(within(hardship).getAllByRole("radio").map((r) => r.getAttribute("aria-label"))).toEqual(["Any", "Avoid the highest 30%", "Lower half", "Lowest 30%", "Lowest 10%"]);
+    expect(within(hardship).getByText("Ten Census survey measures of an area's economic circumstances.")).toBeInTheDocument();
+    expect(within(hardship).getByText("Only the lowest-hardship areas")).toBeInTheDocument();
+    expect(screen.queryByText(/only measured inside South Carolina/)).not.toBeInTheDocument();
+    await u.click(within(hardship).getByRole("radio", { name: "Lower half" }));
+    expect(within(hardship).getByText(/only measured inside South Carolina\. Places over the state line are left out/)).toBeInTheDocument();
+    expect(screen.queryByText("More detail")).not.toBeInTheDocument();
+    expect(document.body).not.toHaveTextContent(/best|worst|deprivation|nation/i);
+    expect(screen.getByRole("region", { name: "Neighborhood" })).toBeInTheDocument();
+  });
+
+  test("an off-scale value from a link is worded the region's way", () => {
+    useApp.getState().setFilter("overall", 7);
+    render(<NeighbourhoodEditor manifest={usManifest} />);
+    expect(screen.getByRole("radio", { name: "Lowest 40%" })).toBeChecked();
+  });
+
+  test("chips and the summary say bike ride, hardship and neighborhood", () => {
+    useApp.setState({ search: { ...useApp.getState().search, targets: [newTarget({ id: "t1", label: "College of Charleston", at: [-79.94, 32.78], modes: { cycle: 20 } })] } });
+    const { unmount } = render(<Chips manifest={usManifest} />);
+    expect(screen.getByRole("button", { name: "20 min bike ride to College of Charleston" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Any neighborhood" })).toBeInTheDocument();
+    unmount();
+    act(() => useApp.getState().setFilters({ walkability: 70, deprivation: { overall: 6 } }));
+    render(<SearchSummary manifest={usManifest} />);
+    expect(screen.getByRole("button", { name: /Neighborhood\s*Very walkable, Hardship: lower half/ })).toBeInTheDocument();
+  });
+
+  test("with no property sites to hand an area to, area cards have no Homes button", () => {
+    useApp.setState({ result: result(), status: "done", view: "areas", areaNames: { 0: "Harleston Village" }, areaWalk: [84] });
+    render(<AreasView manifest={usManifest} />);
+    expect(screen.getByRole("button", { name: /Harleston Village/ })).toHaveTextContent("from 12 min by bike");
+    expect(screen.queryByRole("button", { name: /^Homes/ })).not.toBeInTheDocument();
+  });
+
+  test("the map key names the ends of the hardship scale, in American spelling", async () => {
+    const u = userEvent.setup();
+    useApp.setState({ result: result({ excluded: square }) });
+    render(<WhySheet manifest={usManifest} onClose={() => undefined} />);
+    expect(screen.getByText(/The colored areas are where you could live/)).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: /Ruled out by your neighborhood choices/ })).toBeInTheDocument();
+    await u.selectOptions(screen.getByRole("combobox", { name: "Color the whole map by" }), "overall");
+    expect(screen.getByText("Most hardship")).toBeInTheDocument();
+    expect(screen.getByText("Least hardship")).toBeInTheDocument();
+    expect(screen.queryByText("Worst")).not.toBeInTheDocument();
+  });
+
+  test("How this works describes this region's data, not Great Britain's", () => {
+    render(<InfoSheet manifest={usManifest} onClose={() => undefined} />);
+    expect(screen.getByText(/arrive by 9 am on a weekday/)).toBeInTheDocument();
+    expect(screen.getByText(/neighborhoods that don’t meet your walkability and hardship choices are taken out/)).toBeInTheDocument();
+    expect(screen.getByText(/Economic hardship: Ten Census survey measures/)).toBeInTheDocument();
+    expect(screen.getByText(/U\.S\. Census Bureau/)).toBeInTheDocument();
+    expect(document.body).not.toHaveTextContent(/deprivation|neighbourhood|England/i);
+  });
+
+  test("the place search says ZIP code when nothing is found", async () => {
+    const u = userEvent.setup();
+    useApp.setState({ geocoder: { search: async () => [] } as never });
+    render(<PlaceSearch label="Where?" value="" placed={false} onPick={() => undefined} />);
+    await u.type(screen.getByRole("combobox", { name: "Where?" }), "zzzz");
+    expect(await screen.findByText("No places found. Try a ZIP code or a nearby town.")).toBeInTheDocument();
+  });
+});
+
+describe("How this works (Great Britain)", () => {
+  test("the wording is unchanged for a manifest without the new fields", () => {
+    render(<InfoSheet manifest={manifest} onClose={() => undefined} />);
+    expect(
+      screen.getByText(
+        "For each place you need to get to, we work out where you could set off from and still arrive by 09:00 on a weekday, for each way of travelling you choose, using OpenStreetMap roads and paths. You can also look around a town without any journey. Then neighbourhoods that don’t meet your walkability and deprivation choices are taken out.",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Overall deprivation:/)).not.toBeInTheDocument();
+  });
+});
+
+describe("Where are you looking?", () => {
+  const regions = [
+    { id: "gb", name: "Great Britain", version: "v", path: "gb/v", bbox: [-8.7, 49.8, 1.8, 60.9] as [number, number, number, number] },
+    { id: "us-sc", name: "South Carolina", version: "v", path: "us-sc/v", bbox: [-83.9, 31.6, -78, 35.7] as [number, number, number, number] },
+  ];
+  const zone = (timeZone: string) => vi.spyOn(Intl.DateTimeFormat.prototype, "resolvedOptions").mockReturnValue({ timeZone } as Intl.ResolvedDateTimeFormatOptions);
+  afterEach(() => vi.restoreAllMocks());
+
+  test("the first of four questions: a row per region with a line about it, and tapping one moves on", async () => {
+    const u = userEvent.setup();
+    zone("Europe/London");
+    const chooseRegion = vi.fn(async () => undefined);
+    useApp.setState({ manifest: null, regionId: null, regions, regionAsk: { from: "first", view: "search" }, wizard: { active: true, step: 1, kind: null, region: true }, chooseRegion });
+    render(<StepFlow manifest={null} />);
+    expect(screen.getByRole("heading", { name: "Where are you looking?" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Step 1 of 4" })).toBeInTheDocument();
+    const rows = screen.getAllByRole("button");
+    expect(rows.map((r) => r.textContent)).toEqual(["Great BritainEngland, Scotland and Wales", "South CarolinaUnited States"]);
+    expect(rows.every((r) => !r.hasAttribute("aria-pressed") && !r.hasAttribute("aria-current"))).toBe(true); // rows have no chosen state
+    expect(screen.queryByRole("button", { name: /Yes, one place/ })).not.toBeInTheDocument(); // one question at a time
+    expect(screen.queryByRole("button", { name: "Next" })).not.toBeInTheDocument();
+    await u.click(screen.getByRole("button", { name: /South Carolina/ }));
+    expect(chooseRegion).toHaveBeenCalledWith("us-sc");
+  });
+
+  test("in the Americas the US region comes first", () => {
+    zone("America/New_York");
+    useApp.setState({ manifest: null, regionId: null, regions, regionAsk: { from: "first", view: "search" } });
+    render(<RegionStep />);
+    expect(screen.getAllByRole("button").map((r) => r.textContent)).toEqual(["South CarolinaUnited States", "Great BritainEngland, Scotland and Wales"]);
+  });
+
+  test("once answered, the three questions are steps 2 to 4", () => {
+    useApp.setState({ regions, wizard: { active: true, step: 1, kind: null, region: true } });
+    render(<StepFlow manifest={manifest} />);
+    expect(screen.getByRole("img", { name: "Step 2 of 4" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Yes, one place/ })).toBeInTheDocument();
+  });
+
+  test("changing with a search in hand says what it costs", () => {
+    zone("Europe/London");
+    useApp.setState({
+      regions,
+      regionAsk: { from: "change", view: "areas" },
+      search: { ...useApp.getState().search, targets: [newTarget({ id: "t1", label: "Leeds station", at: [-1.5, 53.8], modes: { walk: 10 } })] },
+    });
+    render(<RegionStep />);
+    expect(screen.getByText("You’re looking in Great Britain now. Choosing somewhere else clears your search.")).toBeInTheDocument();
+  });
+
+  test("How this works says which region is showing, with a way to change it when there is another", async () => {
+    const u = userEvent.setup();
+    const { unmount } = render(<InfoSheet manifest={usManifest} onClose={() => undefined} />);
+    expect(screen.queryByRole("button", { name: "Change" })).not.toBeInTheDocument(); // one region: nothing to change to
+    unmount();
+    useApp.setState({ regions, manifest: usManifest, regionId: "us-sc", view: "areas", sheet: { kind: "info" } });
+    render(<InfoSheet manifest={usManifest} onClose={() => undefined} />);
+    expect(screen.getByText("South Carolina").closest("p")).toHaveTextContent("Showing: South Carolina");
+    await u.click(screen.getByRole("button", { name: "Change" }));
+    expect(useApp.getState()).toMatchObject({ regionAsk: { from: "change", view: "areas" }, view: "search", sheet: null });
+  });
+
+  test("an example shows only where the region's data reaches it", () => {
+    expect(exampleFor({ id: "gb", bbox: [-8.7, 49.8, 1.8, 60.9] })?.caption).toMatch(/Leeds station/);
+    expect(exampleFor({ id: "gb", bbox: [-0.275, 52.56, -0.225, 52.59] })).toBeUndefined(); // the cut-down test region
+    expect(exampleFor({ id: "nowhere", bbox: [0, 0, 1, 1] })).toBeUndefined();
+    const sc = exampleFor({ id: "us-sc", bbox: [-83.9, 31.6, -78.0, 35.7] })!;
+    expect(sc.caption).toBe("Within a 20 minute bike ride of the College of Charleston, very walkable");
+    expect(targetChip(sc.search.targets[0], usManifest)).toBe("20 min bike ride to College of Charleston");
+    expect(sc.search.filters).toEqual({ deprivation: {}, walkability: 70 });
+    expect(exampleFor({ id: "us-sc", bbox: [-0.275, 52.56, -0.225, 52.59] })).toBeUndefined();
+  });
+});
+
 describe("Saved and tabs", () => {
   test("saves with an inline name, reopens, and deleting can be undone", async () => {
     const u = userEvent.setup();
@@ -344,6 +570,20 @@ describe("Saved and tabs", () => {
     expect(useApp.getState().saved).toHaveLength(0);
     act(() => useApp.getState().notice!.undo!());
     expect(useApp.getState().saved.map((s) => s.name)).toEqual(["Office walk"]);
+  });
+
+  test("the Saved list is the current region's only", () => {
+    const search = useApp.getState().search;
+    saveSearch("Leeds flat hunt", search, "gb");
+    useApp.setState({ saved: saveSearch("Charleston", search, "us-sc") });
+    const { unmount } = render(<SavedView />);
+    expect(screen.getByRole("button", { name: /^Leeds flat hunt/ })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Charleston/ })).not.toBeInTheDocument();
+    unmount();
+    useApp.setState({ regionId: "us-sc" });
+    render(<SavedView />);
+    expect(screen.getByRole("button", { name: /^Charleston/ })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Leeds flat hunt/ })).not.toBeInTheDocument();
   });
 
   test("the tab bar switches views and counts the main areas", async () => {

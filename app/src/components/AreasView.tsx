@@ -24,13 +24,15 @@ function AreaCard({ area, manifest }: { area: AreaInfo; manifest: RegionManifest
   const openSheet = useApp((s) => s.openSheet);
   const ref = useRef<HTMLLIElement>(null);
   const isSel = selected?.index === area.index;
+  // Homes hands the area to a property site; a region with none to hand it to has no button
+  const homes = (manifest.portals?.length ?? 0) > 0;
   useEffect(() => {
     if (isSel && selected?.from === "map") ref.current?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
   }, [isSel, selected]);
   // two fixed lines: the journey, then the neighbourhood facts (no line can end on a separator)
   const facts = [journeyText(area, targets), [walk != null ? `walkability ${walk}` : "", areaSize(area.areaKm2, manifest.units === "imperial")].filter(Boolean).join(" · ")].filter(Boolean);
   return (
-    <li ref={ref} className={`area ${isSel ? "sel" : ""}`}>
+    <li ref={ref} className={`area ${isSel ? "sel" : ""} ${homes ? "" : "solo"}`}>
       <button className="area-main" aria-pressed={isSel} onClick={() => selectArea(isSel ? null : area.index, "list")}>
         <b>{name}</b>
         <small>
@@ -39,9 +41,11 @@ function AreaCard({ area, manifest }: { area: AreaInfo; manifest: RegionManifest
           ))}
         </small>
       </button>
-      <button className="btn primary" aria-label={homesIn(name)} onClick={() => openSheet({ kind: "homes", index: area.index })}>
-        Homes
-      </button>
+      {homes && (
+        <button className="btn primary" aria-label={homesIn(name)} onClick={() => openSheet({ kind: "homes", index: area.index })}>
+          Homes
+        </button>
+      )}
     </li>
   );
 }

@@ -2,7 +2,7 @@ import type { RegionManifest } from "@homearea/engine";
 import { useMemo } from "react";
 import { buildCriteria } from "../criteria";
 import { useApp } from "../state/store";
-import { areaChip, neighbourhoodChip, targetChip } from "../words";
+import { areaChip, cap, neighbourhoodChip, t, targetChip } from "../words";
 import { Icon } from "./Icon";
 import { CombineChoice } from "./StepFlow";
 
@@ -39,7 +39,7 @@ export function SearchSummary({ manifest }: { manifest: RegionManifest }) {
           <Row key={t.id} label={placed.length > 1 ? `Place ${i + 1}` : "Getting to"} value={targetChip(t, manifest)} onClick={() => openSheet({ kind: "target", id: t.id })} />
         ))}
         {search.area && <Row label="Looking" value={areaChip(search.area, imperial).replace(/^(Within|In)/, (m) => m.toLowerCase())} onClick={() => openSheet({ kind: "area" })} />}
-        <Row label="Neighbourhood" value={neighbourhoodChip(search.filters, criteria)} onClick={() => openSheet({ kind: "neighbourhood" })} />
+        <Row label={cap(t(manifest.locale).neighbourhood)} value={neighbourhoodChip(search.filters, criteria, manifest.locale)} onClick={() => openSheet({ kind: "neighbourhood" })} />
       </ul>
       {placed.length > 1 && (
         <div className="plain">

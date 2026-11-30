@@ -12,11 +12,11 @@ nation (an England decile 7 and a Scotland decile 7 are not the same thing).
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Literal
-
 from shapely.geometry.base import BaseGeometry
 
-Nation = Literal["eng", "wal", "sco"]
+# A sub-area with its own index: "eng", "wal", "sco" in Great Britain; a US state uses its
+# postal code in lower case ("sc"). The GB tables below stay keyed by the three GB codes.
+Nation = str
 
 CANONICAL: list[str] = [
     "overall",

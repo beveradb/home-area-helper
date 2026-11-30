@@ -30,7 +30,10 @@ def _read(path: Path) -> dict:
 
 
 def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, tuning: dict | None = None,
-                   portals: list[str], attribution: list[dict]) -> dict:
+                   portals: list[str], attribution: list[dict], locale: str = "en-GB", postcode: str = "uk",
+                   listings: dict | None = None) -> dict:
+    """``locale`` picks the app's spelling and terms, ``postcode`` how it reads postcode-like
+    input (``uk`` or ``us-zip``), ``listings`` the in-site listings service, if the region has one."""
     zones = _read(out_dir / "zones-meta.json")
     roads = _read(out_dir / "roads" / "roads-meta.json")
     basemap = _read(out_dir / "basemap" / "basemap-meta.json")
@@ -44,16 +47,21 @@ def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, t
         "bbox": region["bbox"],
         "defaultView": region["defaultView"],
         "units": region["units"],
+        "locale": locale,
         "arriveBy": "09:00",
         "modes": MODES,
         "roads": {m: {"z": v["z"], "maxSpeedMs": v["maxSpeedMs"]} for m, v in roads.items()},
         "tuning": tuning or {},
-        "zones": {"file": "zones.pmtiles", **{k: zones[k] for k in ("layer", "minzoom", "maxzoom", "indicators", "nations", "decileNote")}},
+        "zones": {"file": "zones.pmtiles", **{k: zones[k] for k in ("layer", "minzoom", "maxzoom", "indicators", "nations", "decileNote")},
+                  # said beside a criterion in use, where the region's zone data stops at a border
+                  **({"coverageNote": zones["coverageNote"]} if zones.get("coverageNote") else {})},
         **({"walkability": {k: walk[k] for k in ("file", "layer", "minzoom", "maxzoom", "step", "note")}} if walk else {}),
         "geocode": {"postcodes": "geocode/pc/{outward}.json", "names": "geocode/names/{key}.json",
+                    "postcode": postcode,
                     **({"near": NEAR_META} if (out_dir / "geocode" / "near").is_dir() else {})},
         "basemap": {k: basemap[k] for k in ("file", "glyphs", "sprite", "maxzoom")},
         "portals": portals,
+        **({"listings": listings} if listings else {}),
         "attribution": attribution,
     }
     jsonschema.validate(manifest, SCHEMA)

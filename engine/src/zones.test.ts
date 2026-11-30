@@ -60,6 +60,14 @@ describe("zones raster from PMTiles", () => {
     expect(mask[grid.cellAt(...grid.proj.toXY([-0.2485, 52.567]))]).toBe(0);
     const open = zoneMask(zr, {});
     expect(open.every((v) => v === 1)).toBe(true);
+    // A place with no zone at all (here W1's hole; in a US state, a block group too small to
+    // score, or anywhere over the state line) fails any active filter, even one every zone
+    // passes: no data is not a pass. With the filter off it is kept.
+    const hole = grid.cellAt(...grid.proj.toXY([-0.245, 52.57]));
+    expect(zr.zoneIndex[hole]).toBe(-1);
+    expect(zoneMask(zr, { overall: 1 })[hole]).toBe(0);
+    expect(zoneMask(zr, { overall: 1 })[grid.cellAt(...grid.proj.toXY([-0.2485, 52.567]))]).toBe(1);
+    expect(open[hole]).toBe(1);
   });
 
   test("coarse grids read lower zooms", () => {

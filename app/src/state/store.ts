@@ -1,15 +1,16 @@
 import type { Extent, Mode, Query, QueryResult, RegionManifest } from "@homearea/engine";
 import { create } from "zustand";
 import { nameAreas } from "../areaNames";
-import { EXAMPLES } from "../examples";
+import { exampleFor } from "../examples";
 import { Geocoder } from "../geocode";
-import { DATA_URL } from "../config";
-import { loadRegion } from "../data/region";
+import { DATA_URL, DEFAULT_REGION } from "../config";
+import { decideRegion, loadIndex, loadManifest, pathFor, type RegionEntry, regionFromPath, rememberedRegion, rememberRegion, rememberRegionIfUnset } from "../data/region";
 import { engineWorker } from "../worker/client";
 import { parseLegacyHash } from "./legacy";
 import { deleteSaved, loadSaved, type SavedSearch, saveSearch } from "./saved";
 import { type AnySearch, type AreaDraft, DEFAULT_PREFS, MILE_M, newTarget, noFilters, normaliseSearch, type SearchState, type TargetDraft } from "./types";
-import { decodeSearch, encodeSearch } from "./url";
+import { type Phrases, t } from "../words";
+import { decodeSearch, encodeSearch, linkRegion } from "./url";
 
 export type Status = "idle" | "running" | "done" | "error";
 export type View = "search" | "areas" | "saved";
@@ -33,10 +34,30 @@ export interface WhyLayers {
 }
 export interface Notice {
   text: string;
-  undo?: () => void;
+  undo?: () => void | Promise<void>;
+}
+
+/** The first-visit questions. `region` is set when "Where are you looking?" is one of them. */
+export interface Wizard {
+  active: boolean;
+  step: 1 | 2 | 3;
+  kind: SearchKind | null;
+  region?: boolean;
 }
 
 export interface AppState {
+  /** the regions that are published (null until the catalogue has loaded) */
+  regions: RegionEntry[] | null;
+  /** the region loaded, or being loaded */
+  regionId: string | null;
+  /**
+   * "Where are you looking?" is on screen: on a first visit with several regions and nothing
+   * to decide between them, or because the person asked to change. `view` is where to return
+   * to if they keep the region they have.
+   */
+  regionAsk: { from: "first" | "change"; view: View } | null;
+  /** true until we know whether the question has to be asked (the catalogue is loading) */
+  regionPending: boolean;
   manifest: RegionManifest | null;
   regionBase: string | null;
   regionError: string | null;
@@ -49,7 +70,7 @@ export interface AppState {
   resultFor: string | null;
   view: View;
   /** the three first-visit questions; inactive once answered or when a search was loaded */
-  wizard: { active: boolean; step: 1 | 2 | 3; kind: SearchKind | null };
+  wizard: Wizard;
   sheet: Sheet | null;
   /** selected area (index into the result) and where it was chosen, so the other side follows */
   selectedArea: { index: number; from: "map" | "list" } | null;
@@ -69,6 +90,10 @@ export interface AppState {
   viewBBox: [number, number, number, number] | null;
 
   init(): Promise<void>;
+  /** Show "Where are you looking?" (from the info sheet, the back arrow, or a region that failed). */
+  askRegion(): void;
+  /** Answer it. A different region clears the search (with Undo); the same one changes nothing. */
+  chooseRegion(id: string): Promise<void>;
   updateTarget(id: string, patch: Partial<TargetDraft>): void;
   setMode(id: string, mode: Mode, minutes: number): void;
   setFilter(indicator: string, min: number): void;
@@ -167,6 +192,25 @@ function boundsOf(polys: number[][][][]): [number, number, number, number] | nul
 const initialSearch = (): SearchState => ({ targets: [newTarget()], combine: "all", filters: noFilters(), area: null, prefs: { ...DEFAULT_PREFS } });
 
 let runSeq = 0;
+let regionSeq = 0;
+
+/** A share link or a 2019 link in the address: the region it means (null when there's neither). */
+function regionOfLink(hash: string): string | null {
+  return linkRegion(hash) ?? (parseLegacyHash(hash) ? DEFAULT_REGION : null);
+}
+
+/** Nothing in the address or in memory says which region: the catalogue decides whether to ask. */
+function mustWaitToKnow(): boolean {
+  if (typeof location === "undefined") return false;
+  return !regionOfLink(location.hash) && !regionFromPath(location.pathname) && !rememberedRegion();
+}
+
+/** How far through the first-visit questions: null when they aren't on screen. */
+export function stepCount(s: Pick<AppState, "wizard" | "view" | "regionAsk">): { n: number; of: number } | null {
+  if (!s.wizard.active || s.view !== "search") return null;
+  const extra = s.wizard.region ? 1 : 0;
+  return { n: s.regionAsk ? 1 : s.wizard.step + extra, of: 3 + extra };
+}
 
 async function dataWasUpdated(manifest: RegionManifest | null): Promise<boolean> {
   if (!manifest) return false;
@@ -179,12 +223,57 @@ async function dataWasUpdated(manifest: RegionManifest | null): Promise<boolean>
   }
 }
 
+/** The phrases for the loaded region's locale (British until a region says otherwise). */
+export const useWords = (): Phrases => t(useApp((s) => s.manifest?.locale));
+
 export const useApp = create<AppState>((set, get) => {
   const mutate = (fn: (s: SearchState) => SearchState) => set({ search: fn(get().search) });
   const mapTarget = (id: string, fn: (t: TargetDraft) => TargetDraft) =>
     mutate((s) => ({ ...s, targets: s.targets.map((t) => (t.id === id ? fn(t) : t)) }));
 
+  const blank = () => ({
+    search: initialSearch(),
+    result: null,
+    resultFor: null,
+    status: "idle" as Status,
+    error: null,
+    sheet: null,
+    selectedArea: null,
+    areaNames: {},
+    areaWalk: null,
+    fallbackOk: {},
+  });
+
+  /** Load a region's data and make it the one on screen. False (with `regionError` set) when it fails. */
+  const enterRegion = async (id: string): Promise<boolean> => {
+    const seq = ++regionSeq;
+    const entry = get().regions?.find((r) => r.id === id) ?? get().regions?.[0];
+    if (!entry) return false;
+    set({ regionId: entry.id, manifest: null, regionBase: null, geocoder: null, regionError: null, choropleth: null, viewBBox: null });
+    try {
+      const { manifest, base } = await loadManifest(entry);
+      if (seq !== regionSeq) return false; // another region was chosen meanwhile
+      await engineWorker().init(base, manifest);
+      if (seq !== regionSeq) return false;
+      set({ manifest, regionBase: base, geocoder: new Geocoder(base, undefined, { postcode: manifest.geocode.postcode, locale: manifest.locale }) });
+      document.documentElement.lang = manifest.locale ?? "en-GB";
+    } catch (e) {
+      if (seq !== regionSeq) return false;
+      console.error(`Couldn't load map data for ${entry.id} from ${DATA_URL}`, e);
+      set({ regionError: "The map data didn’t load. Check your connection and try again." });
+      return false;
+    }
+    // the address names the region (no reload), keeping any search in it
+    const path = pathFor(entry.id);
+    if (path && location.pathname !== path) history.replaceState(null, "", `${path}${location.search}${location.hash}`);
+    return true;
+  };
+
   return {
+    regions: null,
+    regionId: null,
+    regionAsk: null,
+    regionPending: mustWaitToKnow(),
     manifest: null,
     regionBase: null,
     regionError: null,
@@ -211,16 +300,27 @@ export const useApp = create<AppState>((set, get) => {
 
     async init() {
       set({ saved: loadSaved(), regionError: null });
+      let regions: RegionEntry[];
       try {
-        const { manifest, base } = await loadRegion();
-        set({ manifest, regionBase: base, geocoder: new Geocoder(base) });
-        await engineWorker().init(base, manifest);
+        regions = await loadIndex();
       } catch (e) {
-        console.error(`Couldn't load map data from ${DATA_URL}`, e);
-        set({ regionError: "The map data didn’t load. Check your connection and try again." });
+        console.error(`Couldn't load the list of regions from ${DATA_URL}`, e);
+        set({ regionPending: false, regionError: "The map data didn’t load. Check your connection and try again." });
         return;
       }
       const hash = location.hash;
+      const path = regionFromPath(location.pathname);
+      const id = decideRegion(regions, { link: regionOfLink(hash), path, remembered: rememberedRegion() });
+      set({ regions, regionPending: false });
+      if (!id) {
+        // nothing decides it and there's a choice: ask, as the first of four questions
+        set({ regionAsk: { from: "first", view: "search" }, wizard: { ...get().wizard, region: true } });
+        return;
+      }
+      // an address someone typed or followed is a choice; opening a shared link isn't
+      if (id === path) rememberRegion(id);
+      if (!(await enterRegion(id))) return;
+      // the link's places are read against its own region's box, now that it's loaded
       const v2 = decodeSearch(hash, get().manifest?.bbox);
       const legacy = v2 ? null : parseLegacyHash(hash);
       if (v2) await get().load(v2, { run: true });
@@ -228,6 +328,48 @@ export const useApp = create<AppState>((set, get) => {
         set({ notice: { text: "This link was made with the 2019 version of Home Area Helper. It's been converted; times are now measured as arriving by 9am." } });
         await get().load(legacy, { run: true });
       }
+    },
+
+    askRegion() {
+      const s = get();
+      set({
+        regionAsk: { from: s.manifest ? "change" : "first", view: s.view },
+        view: "search",
+        sheet: null,
+        regionError: null,
+        // asked during the first-visit questions, it counts as one of them
+        wizard: s.wizard.active ? { ...s.wizard, region: true } : s.wizard,
+      });
+    },
+
+    async chooseRegion(id) {
+      const s = get();
+      rememberRegion(id);
+      if (s.manifest && s.regionId === id) {
+        set({ regionAsk: null, view: s.regionAsk?.view ?? s.view });
+        return;
+      }
+      // what Undo puts back: the region that was showing, and the search in it
+      const before = s.manifest && s.regionId ? { regionId: s.regionId, search: s.search, wizard: s.wizard, view: s.regionAsk?.view ?? s.view, fallbackOk: s.fallbackOk } : null;
+      const had = !!before && canRun(before.search);
+      runSeq++;
+      set({ ...blank(), regionAsk: null, notice: null, view: "search", wizard: { active: true, step: 1, kind: null, region: true } });
+      history.replaceState(null, "", location.pathname); // the old region's search leaves the address
+      await enterRegion(id);
+      if (before && had)
+        set({
+          notice: {
+            text: "Search cleared.",
+            undo: async () => {
+              const { regionId, ...rest } = before;
+              set({ notice: null });
+              rememberRegion(regionId);
+              runSeq++;
+              set({ ...blank(), regionAsk: null });
+              if (await enterRegion(regionId)) set(rest); // the search runs again by itself
+            },
+          },
+        });
     },
 
     updateTarget: (id, patch) => mapTarget(id, (t) => ({ ...t, ...patch })),
@@ -267,12 +409,13 @@ export const useApp = create<AppState>((set, get) => {
         // an area chosen for a search without a commute doesn't carry over unless it was placed
         if (area?.kind === "circle" && !area.at) area = null;
       }
-      set({ search: { ...s, targets, area }, wizard: { active: true, step: 2, kind }, activeTarget: kind === "none" ? null : targets[0].id });
+      set({ search: { ...s, targets, area }, wizard: { ...get().wizard, active: true, step: 2, kind }, activeTarget: kind === "none" ? null : targets[0].id });
     },
     wizardGo: (step) => set({ wizard: { ...get().wizard, step } }),
     finishWizard: () => set({ wizard: { ...get().wizard, active: false }, view: "areas" }),
     async loadExample() {
-      const ex = EXAMPLES[get().manifest?.id ?? ""];
+      const m = get().manifest;
+      const ex = m ? exampleFor(m) : undefined;
       if (ex) await get().load(ex.search, { run: true });
     },
 
@@ -305,7 +448,7 @@ export const useApp = create<AppState>((set, get) => {
           areasNamed: false,
           areaNames: nameAreas(result.areas, result.result.coordinates, null, place, imperial),
         });
-        history.replaceState(null, "", `#${encodeSearch(ranWith)}`);
+        history.replaceState(null, "", `#${encodeSearch(ranWith, manifest.id)}`);
         const bbox = boundsOf(result.result.coordinates);
         if (bbox)
           void get()
@@ -371,7 +514,10 @@ export const useApp = create<AppState>((set, get) => {
 
     save(name) {
       try {
-        set({ saved: saveSearch(name || "Untitled search", get().search) });
+        const region = get().regionId ?? DEFAULT_REGION;
+        // saving writes our storage, which would otherwise read as "used GB before regions"
+        rememberRegionIfUnset(region);
+        set({ saved: saveSearch(name || "Untitled search", get().search, region) });
       } catch (e) {
         set({ notice: { text: e instanceof Error ? e.message : "Couldn't save the search." } });
       }
@@ -380,25 +526,17 @@ export const useApp = create<AppState>((set, get) => {
       set({ saved: deleteSaved(id) });
     },
     shareUrl() {
-      return `${location.origin}${location.pathname}#${encodeSearch(get().search)}`;
+      return `${location.origin}${location.pathname}#${encodeSearch(get().search, get().regionId)}`;
     },
     clear() {
       runSeq++;
       const before = { search: get().search, wizard: get().wizard, view: get().view, fallbackOk: get().fallbackOk };
       const had = canRun(before.search);
       set({
-        search: initialSearch(),
-        result: null,
-        resultFor: null,
-        status: "idle",
-        error: null,
+        ...blank(),
         wizard: { active: true, step: 1, kind: null },
         view: "search",
-        sheet: null,
-        selectedArea: null,
-        areaNames: {},
-        areaWalk: null,
-        fallbackOk: {},
+        regionAsk: null,
         notice: had ? { text: "Search cleared.", undo: () => set({ ...before, notice: null }) } : null,
       });
       history.replaceState(null, "", location.pathname);
@@ -412,7 +550,7 @@ export const useApp = create<AppState>((set, get) => {
             text: `Deleted “${gone.name}”.`,
             undo: () => {
               try {
-                set({ saved: saveSearch(gone.name, gone.search), notice: null });
+                set({ saved: saveSearch(gone.name, gone.search, gone.region), notice: null });
               } catch {
                 set({ notice: { text: "Couldn't restore the search." } });
               }

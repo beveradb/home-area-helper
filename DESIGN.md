@@ -146,7 +146,7 @@ On a desktop the same cards sit in a 440 px column on the left and the map fills
 - A pale, warm map; explanatory layers are opt-in and carry their own key.
 - A five-step type scale in one family, Nunito, self-hosted.
 - Every control outside the map is at least 44 px in both directions.
-- Plain British English. No jargon without an explanation next to it.
+- Plain English in the region’s own spelling (British for Great Britain, American for the USA). No jargon without an explanation next to it.
 - Light theme only. There is no dark mode in the build.
 - No third-party requests: fonts, icons, map tiles and map glyphs are all self-hosted.
 
@@ -215,7 +215,7 @@ Text drawn on the map itself sits outside the scale because it has to stay small
 
 ## Layout
 
-The phone is the primary layout. The shell is a single column: a top bar with the product name, the step count during the questions and an info button (plus a back chevron at its left edge on steps 2 and 3); then the panel of cards; and a fixed tab bar at the bottom (72 px plus the safe-area inset) with Search, Areas and Saved. The panel has a 0.875rem side gutter and cards stack with a 0.75rem gap. Inside a card the padding is 1.25rem by 1.15rem and items are 1rem apart.
+The phone is the primary layout. The shell is a single column: a top bar with the product name, the step count during the questions and an info button (plus a back chevron at its left edge on every question that has one before it); then the panel of cards; and a fixed tab bar at the bottom (72 px plus the safe-area inset) with Search, Areas and Saved. The panel has a 0.875rem side gutter and cards stack with a 0.75rem gap. Inside a card the padding is 1.25rem by 1.15rem and items are 1rem apart.
 
 Spacing is written directly in rem; there are no spacing tokens. The values that recur are 0.35rem (text inset to line up with card edges), 0.5rem and 0.6rem (between small controls), 0.75rem (between cards), 0.875rem (the page gutter), 1rem (inside cards) and 1.15 to 1.25rem (card and sheet padding).
 
@@ -276,19 +276,19 @@ Controls are big, soft and obvious. A control's resting state is a quiet warm fi
 - **Hover / Press / Disabled:** primary darkens to Indigo Pressed; every button shrinks to 98% while pressed (0.12 s ease-out); disabled is a flat `#efe6de` with `#7b7382` text, and a line of help says what is missing.
 
 ### Option rows
-The step-1 answers: full-width rows (at least 66 px) in the ground colour on the white card, a t3/800 label with a small line beneath, and an indigo chevron on the right. Tapping one moves to the next step, so there is no Next button on step 1 and no chosen state to show. Hover washes the row in Indigo Wash.
+The answers to “Where are you looking?” and to step 1: full-width rows (at least 66 px) in the ground colour on the white card, a t3/800 label with a small line beneath, and an indigo chevron on the right. Tapping one moves to the next step, so there is no Next button on these cards and no chosen state to show. Hover washes the row in Indigo Wash.
 
 ### Pills and scales
 - **Pill:** a 46 px full pill in the ground colour, weight 700, wrapping a real radio or checkbox that fills it invisibly. Checked is solid indigo with white text. Used for travel modes (with an icon), near all / near any, rent / buy.
-- **Scale:** how an ordered choice is shown. A single track in the ground colour (16 px radius, 3 px inset) with equal cells at least 44 px tall holding the shortest form of each level in t1/700 ("Any", "50+", "70+" for walkability; "Top 70%", "Top half", "Top 30%", "Top 10%" for the deprivation measures). The chosen cell is solid indigo. The level is spelled out in words beside the name ("Very walkable", "Better half"), and captions under the track name its two ends.
+- **Scale:** how an ordered choice is shown. A single track in the ground colour (16 px radius, 3 px inset) with equal cells at least 44 px tall holding the shortest form of each level in t1/700 ("Any", "50+", "70+" for walkability; "Top 70%", "Top half", "Top 30%", "Top 10%" for Great Britain’s deprivation measures; "Not top 30%", "Lower half", "Lowest 30%", "Lowest 10%" for South Carolina’s economic hardship). The chosen cell is solid indigo. The level is spelled out in words beside the name ("Very walkable", "Better half", "Lower half"), and captions under the track name its two ends.
 
 ### Chips
-The search, restated above the map on the Areas view as a single scrolling row: white 44 px pills, t1/700, one per choice ("30 min cycle to Leeds", "Very walkable, Deprivation: better half"). Each opens its editor in a sheet. "Add" chips have no fill, a 2 px Field Grey inset outline, indigo text and a plus icon.
+The search, restated above the map on the Areas view as a single scrolling row: white 44 px pills, t1/700, one per choice ("30 min cycle to Leeds", "Very walkable, Deprivation: better half"; in South Carolina "20 min bike ride to College of Charleston", "Very walkable, Hardship: lower half"). Each opens its editor in a sheet. "Add" chips have no fill, a 2 px Field Grey inset outline, indigo text and a plus icon.
 
 ### Cards / Containers
 - **Question card:** white, 22 px radius, card edge, 1.25rem by 1.15rem padding. Holds one question (t5) and its controls.
 - **Summary list:** the Search tab after the questions. One white card of rows divided by hairlines; each row is a small Soft Ink label over the value in t3/700 with an indigo pencil, and opens that choice in an edit sheet.
-- **Area card:** white, 20 px radius. On the left a large pressable block with the area name (t3/800) and two fixed small lines of facts, the journey first ("from 11 min by bike") and then "walkability 85 · 5.4 sq miles", so no line can end on a separator; pressing it selects the area on the map; on the right a primary "Homes" button. The selected card swaps its edge for the 3 px indigo ring.
+- **Area card:** white, 20 px radius. On the left a large pressable block with the area name (t3/800) and two fixed small lines of facts, the journey first ("from 11 min by bike") and then "walkability 85 · 5.4 sq miles", so no line can end on a separator; pressing it selects the area on the map; on the right a primary "Homes" button. A region with no property site to hand an area to has no Homes button: the pressable block fills the card, with the same 0.5rem inset on both sides. The selected card swaps its edge for the 3 px indigo ring.
 - **Example card:** a capture of the app's own phone map, cropped to 16:7 with `object-fit: cover`, over an indigo "See an example first" line; the whole card is one button.
 - **Notice:** a solid ink bar with white text, a white Undo button and a white close icon. Appears for anything that can be undone.
 
@@ -304,20 +304,24 @@ A white tab bar with three tabs, each an icon (24 px) over a t1/700 label: Searc
 
 During the first-visit questions the top bar shows "Step 2 of 3" and a three-segment progress bar (6 px tall, filled segments in ink) sits above the card. On steps 2 and 3 a back chevron (an icon button) sits before the product name; there is no Back button in the page.
 
+**The region question.** When more than one region is published and nothing says which one the visitor wants (a share link, then the address such as `/us/sc`, then the choice remembered from last time, in that order), the questions start one earlier with “Where are you looking?”: a question card of option rows, one per region, with the region’s name and a small line placing it (“England, Scotland and Wales”, “United States”). The likeliest region is listed first, guessed from the browser’s time zone with no network call; it is not marked as chosen, because option rows have no chosen state. Tapping a row moves on. Only then does the count read "Step 1 of 4" with four segments, and the back chevron on the next card returns to it. A returning visitor never sees it. The region showing is named at the top of How this works ("Showing: South Carolina") beside a secondary Change button that brings the question back as a card on the Search tab, without the progress bar; choosing a different region clears the search behind the usual undo notice, and choosing the same one changes nothing.
+
 ### Sheets
 Built on the native `<dialog>`. A sheet rises from the bottom on a phone (0.22 s, 24 px) with rounded top corners, a sticky title row (t4) with a close icon, and a Done button at the foot. There are two variants and the choice is not cosmetic:
 
 - **`edit`** is for anything that changes the answer: a place, where to look, the neighbourhood choices, and "Why these areas?". It has no scrim, so the map stays visible and updates as you change things. On a phone it is at most 62dvh tall (55dvh with `short`); on desktop it docks over the left column (412 px wide) and leaves the whole map clear. Its Done button is primary.
-- **`modal`** (the default) is for things that are not about the map: Homes in an area, and How this works. It takes the screen behind a 50% ink scrim; on desktop it is a centred 30rem dialog. Its Done button is quiet.
+- **`modal`** (the default) is for things that are not about the map: Homes in an area, and How this works (which also names the region showing and offers to change it). It takes the screen behind a 50% ink scrim; on desktop it is a centred 30rem dialog. Its Done button is quiet.
 
 ### Why these areas?
 The map's key and its layer switches in one `edit` sheet, opened from a white pill on the map. The first row is a swatch of the answer colour ("Where you could live (always shown)"). Each explanatory layer below it is a checkbox with its own swatch drawn the way the layer is drawn: a grey block for ruled-out areas, a dashed box for travel reach, a dotted ring for where you chose to look. Choosing a measure to colour the whole map by adds a ramp with its two ends in words.
 
 ### Neighbourhood criteria
-Every screen that shows or edits a neighbourhood criterion reads one list, built by `buildCriteria()` in `app/src/criteria.ts` from the region's data manifest: the question card, the chips, the summary row, and the "Loosen to…" buttons when nothing matches. Each entry carries its own label, help text, levels (with words and a short form) and the captions for the ends of its scale. A region that publishes another measure gets it everywhere with no interface change; a new kind of criterion is added to that list, not to a component. Featured criteria show up front; the rest sit behind a "More detail" disclosure that opens itself if any of them is set.
+Every screen that shows or edits a neighbourhood criterion reads one list, built by `buildCriteria()` in `app/src/criteria.ts` from the region's data manifest: the question card, the chips, the summary row, and the "Loosen to…" buttons when nothing matches. Each entry carries its own label, help text, levels (with words and a short form), the captions for the ends of its scale and the name it goes by in chips. For a region’s own measures all of these are written in the pipeline and published in the manifest (`zones.indicators[].words`), so South Carolina’s index reads "Economic hardship" with "Lowest 30%" where Great Britain reads "Overall deprivation" with "Best 30%"; the constants in `criteria.ts` are only the fallback for a manifest published before that. A level an older link carries that the scale doesn’t offer is worded by copying the nearest offered level ("Lowest 40%" from "Lowest 30%"). A region that publishes another measure gets it everywhere with no interface change; a new kind of criterion is added to that list, not to a component. Where a region’s data stops at a border, the manifest’s `zones.coverageNote` appears as a t1 hint under a criterion while it is in use. Featured criteria show up front; the rest sit behind a "More detail" disclosure that opens itself if any of them is set.
 
 ### Wording
-The phrases shared between chips, rows, cards and sheets come from `app/src/words.ts`, so a choice reads the same wherever it appears. The voice is plain British English: "on foot", "by bike", "Better half", "Avoid the worst 30%", "Nowhere matches yet", "Worked out in your browser in 1.2 s". Questions are written as questions. Buttons say what will happen. Terms such as "decile" do not appear in the interface; where a number needs explaining ("scored 0 to 100", "compare neighbourhoods on official deprivation measures") the explanation sits beside it.
+The phrases shared between chips, rows, cards and sheets come from `app/src/words.ts`, so a choice reads the same wherever it appears. The voice is plain English in the region’s own spelling: "on foot", "by bike", "Better half", "Avoid the worst 30%", "Nowhere matches yet", "Worked out in your browser in 1.2 s". Questions are written as questions. Buttons say what will happen. Terms such as "decile" do not appear in the interface; where a number needs explaining ("scored 0 to 100", "compare neighbourhoods on official deprivation measures") the explanation sits beside it.
+
+The few phrases that differ between regions live in one small table in `words.ts`, chosen by the manifest’s `locale` (`en-GB` when it names none). In a US region: "neighborhood" for "neighbourhood", "Bike" and "20 min bike ride" for "Cycle" and "30 min cycle", "ZIP code" for "postcode", "$" for "£", "color" for "colour", "9 am" for "09:00". The names of the ways of travelling come from that table, not from the manifest. Words about a region’s own measure are not locale: they are the measure’s, and come from the manifest. A measure describes itself and never ranks places or people: South Carolina’s says "Lowest 30%" and "Most hardship", not "best" and "worst".
 
 ### Motion
 Short and functional: 0.12 s ease-out on fills and the press shrink, 0.25 s on progress segments, 0.22 s `cubic-bezier(0.16, 1, 0.3, 1)` for a sheet rising. On the map, the answer fades in over 350 ms and the camera moves take 500 to 600 ms. `prefers-reduced-motion` removes the interface transitions and sets the map's fade and camera moves to 0 ms.
@@ -330,8 +334,8 @@ Short and functional: 0.12 s ease-out on fills and the press shrink, 0.25 s on p
 - **Do** use the five type steps (`--t1` to `--t5`) and keep 800 for questions, titles, names and the words on buttons.
 - **Do** make every control outside the map at least 44 px in both directions, and keep `app/e2e/mobile.spec.ts` passing.
 - **Do** use an `edit` sheet for anything that changes the answer, so the map stays in view, and a `modal` sheet for everything else.
-- **Do** add or reword neighbourhood criteria in `criteria.ts` and shared phrases in `words.ts`, so chips, rows and sheets stay in step.
-- **Do** write in plain British English and explain any number or term beside it.
+- **Do** word a region’s measures in the pipeline (they reach the interface through the manifest and `criteria.ts`) and keep shared phrases in `words.ts`, so chips, rows and sheets stay in step.
+- **Do** write in plain English in the region’s own spelling, put any phrase that differs between regions in the locale table in `words.ts`, and explain any number or term beside it.
 - **Do** tint shadows and scrims with the ink colour, and reach for the hairline card edge before a heavier shadow.
 - **Do** draw new icons in the authored set: 24 px grid, 2 px round strokes, no fill.
 - **Do** honour `prefers-reduced-motion` for any new transition.
@@ -341,7 +345,7 @@ Short and functional: 0.12 s ease-out on fills and the press shrink, 0.25 s on p
 - **Don't** put a strong colour on the map that competes with the answer, or show a layer without its key.
 - **Don't** add a type size outside the scale, or set hints, paragraphs or labels in 800.
 - **Don't** cover the map with a scrim while someone is editing what it shows.
-- **Don't** hard-code a criterion's label, levels or wording inside a component.
+- **Don't** hard-code a criterion's label, levels or wording inside a component, or a British or American spelling of a phrase the other region also shows.
 - **Don't** use jargon ("decile", "isochrone", "LSOA") in the interface without an explanation next to it.
 - **Don't** load anything from a third party: no web-font service, icon CDN, hosted map tiles, geocoding API or analytics. The page may fetch only from its own origin and `data.homearea.info`, and the Content-Security-Policy in `app/public/_headers` enforces it.
 - **Don't** use neutral grey or black for shadows, or a red border for errors.
