@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef } from "react";
 import { AreaEditor } from "./components/AreaEditor";
 import { AreasView } from "./components/AreasView";
 import { Chips } from "./components/Chips";
@@ -18,6 +18,10 @@ import { MapView } from "./map/MapView";
 import { canRun, isPending, readyToRun, stepCount, toQuery, useApp, useWords } from "./state/store";
 import { cap } from "./words";
 
+// Homes on the map (and everything it needs: the listings client, Turnstile, the clipper) is
+// fetched only when someone opens Homes in a region that has listings.
+const ListingsSheet = lazy(() => import("./homes/ListingsSheet"));
+
 function Sheets() {
   const sheet = useApp((s) => s.sheet);
   const manifest = useApp((s) => s.manifest);
@@ -26,7 +30,14 @@ function Sheets() {
   const w = useWords();
   if (!sheet || !manifest) return null;
   const close = () => openSheet(null);
-  if (sheet.kind === "homes") return <HomesSheet index={sheet.index} onClose={close} />;
+  if (sheet.kind === "homes")
+    return manifest.listings ? (
+      <Suspense fallback={null}>
+        <ListingsSheet index={sheet.index} manifest={manifest} onClose={close} />
+      </Suspense>
+    ) : (
+      <HomesSheet index={sheet.index} onClose={close} />
+    );
   if (sheet.kind === "why") return <WhySheet manifest={manifest} onClose={close} />;
   if (sheet.kind === "info") return <InfoSheet manifest={manifest} onClose={close} />;
   if (sheet.kind === "neighbourhood")

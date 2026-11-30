@@ -18,6 +18,7 @@
     "comlink": "^4.4.2",
     "maplibre-gl": "^6.20.0",
     "pmtiles": "^4.5.0",
+    "polygon-clipping": "^0.15.7",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zustand": "^5.1.0"

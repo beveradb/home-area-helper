@@ -30,3 +30,4 @@ export {
 export type { RoadMode } from "./roads";
 export { NoNetworkNearby } from "./surface";
 export type { ZoneTileSource } from "./zones";
+export { simplifyRing } from "./simplify";
