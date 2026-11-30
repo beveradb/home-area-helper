@@ -1,0 +1,736 @@
+{
+ "version": 669,
+ "errorMessage": "Success",
+ "resultCode": 0,
+ "payload": {
+  "homes": [
+   {
+    "mlsId": {
+     "label": "MLS#",
+     "value": "26031538"
+    },
+    "showMlsId": false,
+    "mlsStatus": "Active",
+    "showDatasourceLogo": false,
+    "price": {
+     "value": 2800000,
+     "level": 1
+    },
+    "hideSalePrice": false,
+    "hoa": {
+     "level": 1
+    },
+    "isHoaFrequencyKnown": true,
+    "sqFt": {
+     "value": 3407,
+     "level": 1
+    },
+    "pricePerSqFt": {
+     "value": 822,
+     "level": 1
+    },
+    "lotSize": {
+     "value": 9147,
+     "level": 1
+    },
+    "beds": 4,
+    "baths": 3.5,
+    "fullBaths": 3,
+    "partialBaths": 1,
+    "location": {
+     "value": "Wraggborough",
+     "level": 1
+    },
+    "stories": 4.0,
+    "latLong": {
+     "value": {
+      "latitude": 32.7919555,
+      "longitude": -79.9360903
+     },
+     "level": 1
+    },
+    "streetLine": {
+     "value": "36 Mary St",
+     "level": 1
+    },
+    "unitNumber": {
+     "level": 1
+    },
+    "city": "Charleston",
+    "state": "SC",
+    "zip": "29403",
+    "postalCode": {
+     "value": "29403",
+     "level": 1
+    },
+    "countryCode": "US",
+    "showAddressOnMap": true,
+    "soldDate": 1655362800000,
+    "searchStatus": 1,
+    "propertyType": 6,
+    "uiPropertyType": 1,
+    "listingType": 1,
+    "propertyId": 68653687,
+    "listingId": 228435615,
+    "dataSourceId": 151,
+    "isEarlyAccess": false,
+    "marketId": 63,
+    "yearBuilt": {
+     "value": 1835,
+     "level": 1
+    },
+    "dom": {
+     "value": 1,
+     "level": 1
+    },
+    "timeOnRedfin": {
+     "value": 22209499,
+     "level": 1
+    },
+    "originalTimeOnRedfin": {
+     "value": 22209504,
+     "level": 1
+    },
+    "timeZone": "US/Eastern",
+    "primaryPhotoDisplayLevel": 1,
+    "photos": {
+     "value": "0-53:0",
+     "level": 1
+    },
+    "numPictures": 54,
+    "additionalPhotosInfo": [],
+    "photoFormat": "webp",
+    "url": "/SC/Charleston/36-Mary-St-29403/home/68653687",
+    "hasInsight": false,
+    "sashes": [
+     {
+      "sashType": 7,
+      "sashTypeId": 7,
+      "sashTypeName": "New",
+      "sashTypeColor": "#2E7E36",
+      "isRedfin": false,
+      "isActiveKeyListing": false,
+      "timeOnRedfin": 22209499,
+      "openHouseText": "",
+      "lastSaleDate": "",
+      "lastSalePrice": ""
+     }
+    ],
+    "keyFacts": [
+     {
+      "description": "Ceiling medallions",
+      "rank": 0
+     },
+     {
+      "description": "Multiple fireplaces",
+      "rank": 1
+     },
+     {
+      "description": "Heart pine floors",
+      "rank": 2
+     }
+    ],
+    "listingTags": [
+     "PRIVATE GATE",
+     "HISTORIC WRAGGBOROUGH",
+     "HEART PINE FLOORS",
+     "SUBSTANTIAL MOLDINGS",
+     "CEILING MEDALLIONS",
+     "MULTIPLE FIREPLACES"
+    ],
+    "isHot": false,
+    "hasVirtualTour": false,
+    "hasVideoTour": false,
+    "has3DTour": false,
+    "hasInteractiveFloorplan": false,
+    "newConstructionCommunityInfo": {},
+    "isRedfin": false,
+    "isNewConstruction": false,
+    "listingRemarks": "Behind a private gate in historic Wraggborough, the Thomas Ryan House at 36 Mary Street occupies an exceptionally deep lot in downtown Charleston. The 1830s residence has been thoughtfully restored as a single-family home, preserving heart pine floors, substantial moldings, ceiling medallions, multiple fireplaces, and graciously proportioned rooms. Measuring approximately 52 by 175 feet (0.21 acres), the lot offers space for gardens and outdoor entertaining in a private setting just blocks from King Street, Marion Square, downtown restaurants and shops. Select images are AI-generated concept renderings of a potential pool and landscaped backyard. The property currently has no pool. A future",
+    "remarksAccessLevel": 1,
+    "businessMarketId": 96,
+    "isShortlisted": false,
+    "isViewedListing": false,
+    "skGarageSpaces": 0,
+    "skParkingSpaces": 0,
+    "skPoolType": 5
+   },
+   {
+    "mlsId": {
+     "label": "MLS#",
+     "value": "26031209"
+    },
+    "showMlsId": false,
+    "mlsStatus": "Active",
+    "showDatasourceLogo": false,
+    "price": {
+     "value": 890000,
+     "level": 1
+    },
+    "hideSalePrice": false,
+    "hoa": {
+     "value": 594,
+     "level": 1
+    },
+    "isHoaFrequencyKnown": true,
+    "sqFt": {
+     "value": 1066,
+     "level": 1
+    },
+    "pricePerSqFt": {
+     "value": 835,
+     "level": 1
+    },
+    "lotSize": {
+     "level": 1
+    },
+    "beds": 2,
+    "baths": 2.0,
+    "fullBaths": 2,
+    "location": {
+     "value": "Downtown",
+     "level": 1
+    },
+    "stories": 1.0,
+    "latLong": {
+     "value": {
+      "latitude": 32.7832827,
+      "longitude": -79.9333921
+     },
+     "level": 1
+    },
+    "streetLine": {
+     "value": "79 Society St Unit A",
+     "level": 1
+    },
+    "unitNumber": {
+     "value": "Unit A",
+     "level": 1
+    },
+    "city": "Charleston",
+    "state": "SC",
+    "zip": "29401",
+    "postalCode": {
+     "value": "29401",
+     "level": 1
+    },
+    "countryCode": "US",
+    "showAddressOnMap": true,
+    "soldDate": 1366009200000,
+    "searchStatus": 1,
+    "propertyType": 3,
+    "uiPropertyType": 2,
+    "listingType": 1,
+    "propertyId": 108088718,
+    "listingId": 228317610,
+    "dataSourceId": 151,
+    "isEarlyAccess": false,
+    "marketId": 63,
+    "yearBuilt": {
+     "value": 1992,
+     "level": 1
+    },
+    "dom": {
+     "value": 9,
+     "level": 1
+    },
+    "timeOnRedfin": {
+     "value": 806762532,
+     "level": 1
+    },
+    "originalTimeOnRedfin": {
+     "value": 806762537,
+     "level": 1
+    },
+    "timeZone": "US/Eastern",
+    "primaryPhotoDisplayLevel": 1,
+    "photos": {
+     "value": "0-53:0",
+     "level": 1
+    },
+    "numPictures": 55,
+    "additionalPhotosInfo": [],
+    "photoFormat": "webp",
+    "url": "/SC/Charleston/79-Society-St-29401/unit-A/home/108088718",
+    "hasInsight": false,
+    "sashes": [
+     {
+      "sashType": 31,
+      "sashTypeId": 31,
+      "sashTypeName": "3D Walkthrough",
+      "sashTypeColor": "#7556F2",
+      "isRedfin": false,
+      "isActiveKeyListing": false,
+      "openHouseText": "",
+      "lastSaleDate": "",
+      "lastSalePrice": ""
+     }
+    ],
+    "keyFacts": [
+     {
+      "description": "Wrought iron gate",
+      "rank": 0
+     },
+     {
+      "description": "First-floor condo",
+      "rank": 1
+     },
+     {
+      "description": "Single-level living",
+      "rank": 2
+     }
+    ],
+    "listingTags": [
+     "SINGLE-LEVEL LIVING",
+     "FIRST-FLOOR CONDO",
+     "TANDEM OFF-STREET PARKING",
+     "WROUGHT IRON GATE"
+    ],
+    "isHot": false,
+    "hasVirtualTour": true,
+    "hasVideoTour": false,
+    "has3DTour": false,
+    "hasInteractiveFloorplan": false,
+    "newConstructionCommunityInfo": {},
+    "isRedfin": false,
+    "isNewConstruction": false,
+    "listingRemarks": "Just steps from King Street, 79 Society Street, Unit A pairs classic Charleston architecture with the ease of single-level living. Built in 1992 to evoke the city's historic homes, this first-floor condo features generously proportioned rooms, ceilings over 10 feet high accented by dentil molding, hardwood floors, and built-in armoires. With two bedrooms and two full baths, it's equally suited to a full-time residence or a second home in the heart of Charleston. Tandem off-street parking behind a wrought iron gate is a coveted feature in downtown Charleston, especially with King Street's restaurants, galleries, and boutiques just around the corner.",
+    "remarksAccessLevel": 1,
+    "businessMarketId": 96,
+    "isShortlisted": false,
+    "isViewedListing": false,
+    "skGarageSpaces": 0,
+    "skParkingSpaces": 0,
+    "skPoolType": 5
+   },
+   {
+    "mlsId": {
+     "label": "MLS#",
+     "value": "26031353"
+    },
+    "showMlsId": false,
+    "mlsStatus": "Active",
+    "showDatasourceLogo": false,
+    "price": {
+     "value": 3200000,
+     "level": 1
+    },
+    "hideSalePrice": false,
+    "hoa": {
+     "level": 1
+    },
+    "isHoaFrequencyKnown": true,
+    "sqFt": {
+     "value": 2862,
+     "level": 1
+    },
+    "pricePerSqFt": {
+     "value": 1118,
+     "level": 1
+    },
+    "lotSize": {
+     "value": 1306,
+     "level": 1
+    },
+    "beds": 4,
+    "baths": 3.5,
+    "fullBaths": 3,
+    "partialBaths": 1,
+    "location": {
+     "value": "South of Broad",
+     "level": 1
+    },
+    "stories": 4.0,
+    "latLong": {
+     "value": {
+      "latitude": 32.7761515,
+      "longitude": -79.9289466
+     },
+     "level": 1
+    },
+    "streetLine": {
+     "value": "36 Elliott St",
+     "level": 1
+    },
+    "unitNumber": {
+     "level": 1
+    },
+    "city": "Charleston",
+    "state": "SC",
+    "zip": "29401",
+    "postalCode": {
+     "value": "29401",
+     "level": 1
+    },
+    "countryCode": "US",
+    "showAddressOnMap": true,
+    "soldDate": 1641196800000,
+    "searchStatus": 1,
+    "propertyType": 13,
+    "uiPropertyType": 3,
+    "listingType": 1,
+    "propertyId": 68630252,
+    "listingId": 228361056,
+    "dataSourceId": 151,
+    "isEarlyAccess": false,
+    "marketId": 63,
+    "yearBuilt": {
+     "value": 1970,
+     "level": 1
+    },
+    "dom": {
+     "value": 5,
+     "level": 1
+    },
+    "timeOnRedfin": {
+     "value": 479417390,
+     "level": 1
+    },
+    "originalTimeOnRedfin": {
+     "value": 534950308,
+     "level": 1
+    },
+    "timeZone": "US/Eastern",
+    "primaryPhotoDisplayLevel": 1,
+    "photos": {
+     "value": "0-59:1",
+     "level": 1
+    },
+    "numPictures": 60,
+    "additionalPhotosInfo": [],
+    "photoFormat": "webp",
+    "url": "/SC/Charleston/36-Elliott-St-29401/home/68630252",
+    "hasInsight": false,
+    "sashes": [
+     {
+      "sashType": 31,
+      "sashTypeId": 31,
+      "sashTypeName": "3D Walkthrough",
+      "sashTypeColor": "#7556F2",
+      "isRedfin": false,
+      "isActiveKeyListing": false,
+      "openHouseText": "",
+      "lastSaleDate": "",
+      "lastSalePrice": ""
+     }
+    ],
+    "keyFacts": [
+     {
+      "description": "Primary suite",
+      "rank": 0
+     },
+     {
+      "description": "En suite bath",
+      "rank": 1
+     },
+     {
+      "description": "Jack-and-jill bath",
+      "rank": 2
+     }
+    ],
+    "listingTags": [
+     "SOUTH OF BROAD NEIGHBORHOOD",
+     "PRIVATE COURTYARD",
+     "SUSPENDED STAIRWELL",
+     "PRIMARY SUITE",
+     "EN SUITE BATH",
+     "JACK-AND-JILL BATH"
+    ],
+    "isHot": false,
+    "hasVirtualTour": true,
+    "hasVideoTour": false,
+    "has3DTour": false,
+    "hasInteractiveFloorplan": false,
+    "newConstructionCommunityInfo": {},
+    "isRedfin": false,
+    "isNewConstruction": false,
+    "listingRemarks": "Situated on high, dry ground in the highly coveted South of Broad neighborhood, 36 Elliott Street offers a rare blend of architectural pedigree and turn-key modern luxury. Originally custom-built in 1970 as an architect's personal residence, the home was masterfully reimagined in 2020 by Artis Construction. The main level is an entertainer's dream, featuring a wide-open floor plan, tall ceilings, and a sleek modern kitchen outfitted with Thermador appliances that flows seamlessly into an idyllic private courtyard. A striking, rare suspended stairwell serves as the artistic centerpiece of the home, connecting all four levels. The second floor hosts a beautifully designed family room and a lu",
+    "remarksAccessLevel": 1,
+    "businessMarketId": 96,
+    "isShortlisted": false,
+    "isViewedListing": false,
+    "skGarageSpaces": 0,
+    "skParkingSpaces": 0,
+    "skPoolType": 5
+   },
+   {
+    "mlsId": {
+     "label": "MLS#",
+     "value": "26031326"
+    },
+    "showMlsId": false,
+    "mlsStatus": "Active",
+    "showDatasourceLogo": false,
+    "price": {
+     "value": 550000,
+     "level": 1
+    },
+    "hideSalePrice": false,
+    "hoa": {
+     "level": 1
+    },
+    "isHoaFrequencyKnown": true,
+    "sqFt": {
+     "level": 1
+    },
+    "pricePerSqFt": {
+     "level": 1
+    },
+    "lotSize": {
+     "value": 2178,
+     "level": 1
+    },
+    "location": {
+     "value": "Eastside",
+     "level": 1
+    },
+    "latLong": {
+     "value": {
+      "latitude": 32.7956151,
+      "longitude": -79.9357213
+     },
+     "level": 1
+    },
+    "streetLine": {
+     "value": "84 America St",
+     "level": 1
+    },
+    "unitNumber": {
+     "level": 1
+    },
+    "city": "Charleston",
+    "state": "SC",
+    "zip": "29403",
+    "postalCode": {
+     "value": "29403",
+     "level": 1
+    },
+    "countryCode": "US",
+    "showAddressOnMap": true,
+    "soldDate": 1393401600000,
+    "searchStatus": 1,
+    "propertyType": 8,
+    "uiPropertyType": 5,
+    "listingType": 1,
+    "propertyId": 68962156,
+    "listingId": 228347676,
+    "dataSourceId": 151,
+    "isEarlyAccess": false,
+    "marketId": 63,
+    "yearBuilt": {
+     "level": 1
+    },
+    "dom": {
+     "value": 7,
+     "level": 1
+    },
+    "timeOnRedfin": {
+     "value": 603795960,
+     "level": 1
+    },
+    "originalTimeOnRedfin": {
+     "value": 603795989,
+     "level": 1
+    },
+    "timeZone": "US/Eastern",
+    "primaryPhotoDisplayLevel": 1,
+    "photos": {
+     "value": "0-5:1",
+     "level": 1
+    },
+    "numPictures": 6,
+    "additionalPhotosInfo": [],
+    "photoFormat": "webp",
+    "url": "/SC/Charleston/84-America-St-29403/home/68962156",
+    "hasInsight": false,
+    "sashes": [],
+    "keyFacts": [
+     {
+      "description": "Zoned residential",
+      "rank": 0
+     },
+     {
+      "description": "Custom home",
+      "rank": 1
+     },
+     {
+      "description": "Level lot",
+      "rank": 2
+     }
+    ],
+    "listingTags": [
+     "CUSTOM HOME",
+     "CORNER LOT",
+     "LEVEL LOT",
+     "FRONTAGE ON AMERICA ST",
+     "FRONTAGE ALONG E HAMPSTEAD SQ",
+     "ZONED RESIDENTIAL"
+    ],
+    "isHot": false,
+    "hasVirtualTour": false,
+    "hasVideoTour": false,
+    "has3DTour": false,
+    "hasInteractiveFloorplan": false,
+    "newConstructionCommunityInfo": {},
+    "isRedfin": false,
+    "isNewConstruction": false,
+    "listingRemarks": "This is a rare opportunity to build a custom home on a level, corner lot in the heart of Charleston's vibrant Eastside! Located at the corner of America Street and East Hampstead Square, directly across from a newly revitalized park, this 2,226 sq ft (0.051-acre) parcel offers approx. 33.4' of frontage on America St and 67' along E Hampstead Sq. Enjoy the ultimate downtown lifestyle--just blocks from King Street shopping, world-class dining, Hampstead Mall Park, and MUSC/CofC. Zoned residential with city street frontage and sidewalks in place. Boundary survey on file. Bring your architect and builder to create your dream Peninsula retreat in one of Charleston's fastest-growing neighborhoods",
+    "remarksAccessLevel": 1,
+    "businessMarketId": 96,
+    "isShortlisted": false,
+    "isViewedListing": false,
+    "skPoolType": 5
+   },
+   {
+    "mlsId": {
+     "label": "MLS#",
+     "value": "26028651"
+    },
+    "showMlsId": false,
+    "mlsStatus": "Active",
+    "showDatasourceLogo": false,
+    "price": {
+     "value": 35000000,
+     "level": 1
+    },
+    "hideSalePrice": false,
+    "hoa": {
+     "level": 1
+    },
+    "isHoaFrequencyKnown": true,
+    "sqFt": {
+     "value": 17142,
+     "level": 1
+    },
+    "pricePerSqFt": {
+     "value": 2042,
+     "level": 1
+    },
+    "lotSize": {
+     "value": 37897,
+     "level": 1
+    },
+    "beds": 11,
+    "baths": 14.5,
+    "fullBaths": 13,
+    "partialBaths": 3,
+    "location": {
+     "value": "South of Broad",
+     "level": 1
+    },
+    "stories": 4.0,
+    "latLong": {
+     "value": {
+      "latitude": 32.7740539,
+      "longitude": -79.9337036
+     },
+     "level": 1
+    },
+    "streetLine": {
+     "value": "32 Legare St",
+     "level": 1
+    },
+    "unitNumber": {
+     "level": 1
+    },
+    "city": "Charleston",
+    "state": "SC",
+    "zip": "29401",
+    "postalCode": {
+     "value": "29401",
+     "level": 1
+    },
+    "countryCode": "US",
+    "showAddressOnMap": true,
+    "soldDate": 1593586800000,
+    "searchStatus": 1,
+    "propertyType": 6,
+    "uiPropertyType": 1,
+    "listingType": 1,
+    "propertyId": 68558326,
+    "listingId": 224503711,
+    "dataSourceId": 151,
+    "isEarlyAccess": false,
+    "marketId": 63,
+    "yearBuilt": {
+     "value": 1803,
+     "level": 1
+    },
+    "dom": {
+     "value": 42,
+     "level": 1
+    },
+    "timeOnRedfin": {
+     "value": 3651365401,
+     "level": 1
+    },
+    "originalTimeOnRedfin": {
+     "value": 3651365413,
+     "level": 1
+    },
+    "timeZone": "US/Eastern",
+    "primaryPhotoDisplayLevel": 1,
+    "photos": {
+     "value": "0-175:J,176-178:I,179-187:F,188-198:E,199-207:D,208-218:C,219-221:B,222:A",
+     "level": 1
+    },
+    "numPictures": 223,
+    "additionalPhotosInfo": [],
+    "photoFormat": "webp",
+    "url": "/SC/Charleston/32-Legare-St-29401/home/68558326",
+    "hasInsight": false,
+    "sashes": [],
+    "keyFacts": [
+     {
+      "description": "Grand salons",
+      "rank": 0
+     },
+     {
+      "description": "Elegant ballrooms",
+      "rank": 1
+     },
+     {
+      "description": "Historic residence",
+      "rank": 2
+     }
+    ],
+    "listingTags": [
+     "HISTORIC RESIDENCE",
+     "SWORD GATE HOUSE",
+     "WROUGHT IRON GATES",
+     "FEDERAL-STYLE ARCHITECTURE",
+     "GRAND SALONS",
+     "ELEGANT BALLROOMS"
+    ],
+    "isHot": false,
+    "hasVirtualTour": false,
+    "hasVideoTour": false,
+    "has3DTour": false,
+    "hasInteractiveFloorplan": false,
+    "newConstructionCommunityInfo": {},
+    "isRedfin": false,
+    "isNewConstruction": false,
+    "listingRemarks": "Behind Charleston's most iconic wrought iron gates lies one of America's most extraordinary historic residences: the legendary Sword Gate House. Located along prestigious Legare Street in the heart of Charleston's coveted South of Broad neighborhood, this magnificent estate is a masterpiece of Federal-style architecture, layered with more than two centuries of history, timeless elegance, and architectural significance. Originally constructed in the early 1800s and expanded over generations, the residence is famed for its iconic sword-shaped wrought iron gates crafted by renowned Charleston ironworker Christopher Werner. Installed by British consul George Hopley in the mid-19th century, thes",
+    "remarksAccessLevel": 1,
+    "businessMarketId": 96,
+    "isShortlisted": false,
+    "isViewedListing": false,
+    "skGarageSpaces": 2,
+    "skParkingSpaces": 2,
+    "skPoolType": 2
+   }
+  ],
+  "dataSources": [],
+  "buildings": {},
+  "searchMedian": {
+   "price": 1675000,
+   "sqFt": 2200,
+   "pricePerSqFt": 901,
+   "dom": 74,
+   "beds": 3,
+   "baths": 2.5
+  },
+  "serviceRegionName": "chs-historic-charleston",
+  "csvDownloadLinkDisplayLevel": 3
+ }
+}
