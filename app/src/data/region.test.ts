@@ -87,3 +87,15 @@ describe("loading", () => {
     await expect(loadManifest(gb, "https://data.test", down)).rejects.toThrow();
   });
 });
+
+import { rememberRegionIfUnset } from "./region";
+import { REGION_KEY } from "../config";
+
+test("rememberRegionIfUnset keeps an existing choice and fills an empty one", () => {
+  localStorage.clear();
+  rememberRegionIfUnset("us-sc");
+  expect(localStorage.getItem(REGION_KEY)).toBe("us-sc");
+  rememberRegionIfUnset("gb");
+  expect(localStorage.getItem(REGION_KEY)).toBe("us-sc");
+  localStorage.clear();
+});

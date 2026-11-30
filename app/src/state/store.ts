@@ -4,7 +4,7 @@ import { nameAreas } from "../areaNames";
 import { exampleFor } from "../examples";
 import { Geocoder } from "../geocode";
 import { DATA_URL, DEFAULT_REGION } from "../config";
-import { decideRegion, loadIndex, loadManifest, pathFor, type RegionEntry, regionFromPath, rememberedRegion, rememberRegion } from "../data/region";
+import { decideRegion, loadIndex, loadManifest, pathFor, type RegionEntry, regionFromPath, rememberedRegion, rememberRegion, rememberRegionIfUnset } from "../data/region";
 import { engineWorker } from "../worker/client";
 import { parseLegacyHash } from "./legacy";
 import { deleteSaved, loadSaved, type SavedSearch, saveSearch } from "./saved";
@@ -514,7 +514,10 @@ export const useApp = create<AppState>((set, get) => {
 
     save(name) {
       try {
-        set({ saved: saveSearch(name || "Untitled search", get().search, get().regionId ?? DEFAULT_REGION) });
+        const region = get().regionId ?? DEFAULT_REGION;
+        // saving writes our storage, which would otherwise read as "used GB before regions"
+        rememberRegionIfUnset(region);
+        set({ saved: saveSearch(name || "Untitled search", get().search, region) });
       } catch (e) {
         set({ notice: { text: e instanceof Error ? e.message : "Couldn't save the search." } });
       }

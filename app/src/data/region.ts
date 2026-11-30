@@ -93,6 +93,15 @@ export function rememberedRegion(): string | null {
   }
 }
 
+/** Remember `id` only if nothing was chosen yet (e.g. on saving a search opened from a link). */
+export function rememberRegionIfUnset(id: string): void {
+  try {
+    if (!localStorage.getItem(REGION_KEY)) localStorage.setItem(REGION_KEY, id);
+  } catch {
+    // best-effort
+  }
+}
+
 export function rememberRegion(id: string): void {
   try {
     localStorage.setItem(REGION_KEY, id);
