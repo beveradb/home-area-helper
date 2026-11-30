@@ -81,16 +81,49 @@ Then, for the search as a whole:
 
 If the result is empty, `emptyBecause` names the limit or filter responsible.
 
+11. **Areas** (`areas.ts`): each polygon of the result is an area the app can name and link
+    to. Cells are labelled by polygon, and each area gets its size, a point inside it, and the
+    shortest journey to each target (the minimum of that target's per-mode time rasters over
+    the area's cells). `QueryResult.areas` lists them, largest first. Mean walkability per area
+    comes from a separate call, `areaWalkability()`, so a commute-only search isn't held up
+    fetching walkability tiles.
+
 Searches, zone and walkability rasters and per-mode results are memoised in the worker: one
-search at 30 min answers 20 min; changing a filter re-runs only steps 8–10. After the first search the app
-re-runs automatically (debounced) as inputs change.
+search at 30 min answers 20 min; changing a filter re-runs only steps 8–11. There is no run
+button: the app runs the search (debounced) whenever it can be answered, which means a place
+or an area is set and every placed target has a way of travelling.
 
 ### Portal links (`portals.ts`)
 
 Each portal accepts one polygon per search, as a Google encoded polyline. For each separate
 part (largest first, up to 8) the polygon's holes are joined to the outer ring with zero-width
 "keyhole" slits, so excluded neighbourhoods stay excluded, and the ring is simplified until
-the URL-encoded polyline fits the portal's budget.
+the URL-encoded polyline fits the portal's budget. `areaLinks` does this for one area, which
+is what the app's "Homes" sheet uses.
+
+## The app (`app/src`)
+
+The UI is "Guided cards" (see `PRODUCT.md`, `DESIGN.md` and
+`app/.impeccable/surfaces/src-app-tsx.md` for the brief and direction contract):
+
+- **Three views** behind a tab bar: Search, Areas, Saved. On a phone the map shows only on
+  Areas; on desktop the views sit in a left column and the map fills the rest.
+- **Search** is three questions on a first visit (`StepFlow`): somewhere to get to (one, two or
+  more, none), then the place and how you'd travel or a town to look in, then the
+  neighbourhood. After that, or when a link or saved search is opened, it's the whole search
+  on one screen (`SearchSummary`).
+- **Areas** shows chips for the search (each opens one editor in a sheet), the map, and a card
+  per area with its name, journey time, walkability and a Homes button. Small pockets (under
+  3% of the biggest area, or 0.08 km²) are folded away.
+- **Criteria are data-driven** (`criteria.ts`): walkability and every deprivation indicator in
+  the manifest become a criterion with levels in words. The steps, chips and empty-result
+  helpers all read that list, so a region with different indicators needs no UI change.
+  `FEATURED_INDICATORS` picks which show before "More detail".
+- **Area names** (`areaNames.ts`) come from `geocode/near/`: the best-ranked place inside the
+  area, or the nearest within 3 km, else its position relative to the search's first place.
+- **Map drawing** (`map/MapView.tsx`): the answer is the one strong colour (the action indigo,
+  white edge, names on the larger areas). Reach, ruled-out areas, the extent and whole-map
+  shading are off until asked for in "Why these areas?", which carries its own key.
 
 ## Data formats
 
@@ -134,5 +167,8 @@ The 2019 app took 9.6 s and 32 s for comparable queries (see legacy/LEGACY-APP.m
 | Travel-time model | `engine/src/dijkstra.ts`, `surface.ts`, `morph.ts` |
 | Combination, empty-reason | `engine/src/query.ts` |
 | Portal URLs | `engine/src/portals.ts` |
+| Per-area facts (size, journey, walkability) | `engine/src/areas.ts` |
 | UI state, URLs, legacy import | `app/src/state/` |
+| Criteria list, area names, phrases | `app/src/criteria.ts`, `areaNames.ts`, `words.ts` |
+| Screens | `app/src/components/` |
 | Map rendering | `app/src/map/` |

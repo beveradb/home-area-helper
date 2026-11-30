@@ -1,5 +1,7 @@
 import type { Extent, Mode, Query, QueryResult, RegionManifest } from "@homearea/engine";
 import { create } from "zustand";
+import { nameAreas } from "../areaNames";
+import { EXAMPLES } from "../examples";
 import { Geocoder } from "../geocode";
 import { DATA_URL } from "../config";
 import { loadRegion } from "../data/region";
@@ -10,6 +12,29 @@ import { type AnySearch, type AreaDraft, DEFAULT_PREFS, MILE_M, newTarget, noFil
 import { decodeSearch, encodeSearch } from "./url";
 
 export type Status = "idle" | "running" | "done" | "error";
+export type View = "search" | "areas" | "saved";
+/** How the first question was answered: one place to get to, several, or none. */
+export type SearchKind = "one" | "many" | "none";
+export type Sheet =
+  | { kind: "target"; id: string }
+  | { kind: "area" }
+  | { kind: "neighbourhood" }
+  | { kind: "homes"; index: number }
+  | { kind: "why" }
+  | { kind: "info" };
+/**
+ * Explanatory map layers. Ruled-out areas and reach are off unless asked for ("Why these
+ * areas?"); the outline of where you chose to look is on, because it is the edge of the answer.
+ */
+export interface WhyLayers {
+  excluded: boolean;
+  reach: boolean;
+  extent: boolean;
+}
+export interface Notice {
+  text: string;
+  undo?: () => void;
+}
 
 export interface AppState {
   manifest: RegionManifest | null;
@@ -22,13 +47,24 @@ export interface AppState {
   error: string | null;
   /** search state the current result was computed from (to show "results are out of date") */
   resultFor: string | null;
-  autoRun: boolean;
+  view: View;
+  /** the three first-visit questions; inactive once answered or when a search was loaded */
+  wizard: { active: boolean; step: 1 | 2 | 3; kind: SearchKind | null };
+  sheet: Sheet | null;
+  /** selected area (index into the result) and where it was chosen, so the other side follows */
+  selectedArea: { index: number; from: "map" | "list" } | null;
+  areaNames: Record<number, string>;
+  /** true once the names are real place names (they start as positions: "2 miles north of ...") */
+  areasNamed: boolean;
+  areaWalk: (number | null)[] | null;
+  /** targets that may run on their fallback circle alone (they came from a link or save) */
+  fallbackOk: Record<string, boolean>;
   activeTarget: string | null;
   /** indicator the neighbourhood choropleth is coloured by (null = hidden) */
   choropleth: string | null;
-  hiddenLayers: Record<string, boolean>;
+  why: WhyLayers;
   saved: SavedSearch[];
-  notice: string | null;
+  notice: Notice | null;
   /** the map's visible box [w, s, e, n], for "search the map view" */
   viewBBox: [number, number, number, number] | null;
 
@@ -45,13 +81,22 @@ export interface AppState {
   setPrefs(p: Partial<SearchState["prefs"]>): void;
   setActive(id: string | null): void;
   setChoropleth(id: string | null): void;
-  toggleLayer(id: string): void;
+  setWhy(patch: Partial<WhyLayers>): void;
+  setFilters(f: SearchState["filters"]): void;
+  setView(v: View): void;
+  chooseKind(kind: SearchKind): void;
+  wizardGo(step: 1 | 2 | 3): void;
+  finishWizard(): void;
+  loadExample(): Promise<void>;
+  openSheet(s: Sheet | null): void;
+  selectArea(index: number | null, from?: "map" | "list"): void;
   run(): Promise<void>;
   load(search: AnySearch, opts?: { run?: boolean }): Promise<void>;
   save(name: string): void;
   removeSaved(id: string): void;
   shareUrl(): string;
   clear(): void;
+  removeSavedWithUndo(id: string): void;
   dismissNotice(): void;
 }
 
@@ -84,6 +129,41 @@ export function canRun(s: SearchState): boolean {
   return s.targets.some((t) => t.at) || toExtent(s.area) !== null;
 }
 
+/**
+ * Ready to run without being asked: runnable, and no placed target is still waiting for a way
+ * to travel (which would flash a meaningless one-mile circle while the user is mid-answer).
+ */
+export function readyToRun(s: SearchState, fallbackOk: Record<string, boolean> = {}): boolean {
+  return canRun(s) && s.targets.every((t) => !t.at || fallbackOk[t.id] || Object.values(t.modes).some((m) => (m ?? 0) > 0));
+}
+
+/** True while the answer on screen is for an earlier version of the search (or there's none yet). */
+export function isPending(s: AppState): boolean {
+  return !!s.manifest && readyToRun(s.search, s.fallbackOk) && s.resultFor !== JSON.stringify(toQuery(s.search)) && s.status !== "error";
+}
+
+/** The first question's answer implied by a search (for searches loaded from links or saves). */
+export function kindOf(s: SearchState): SearchKind {
+  const placed = s.targets.filter((t) => t.at).length;
+  return placed > 1 ? "many" : placed === 1 ? "one" : "none";
+}
+
+/** [w, s, e, n] of a multipolygon's outer rings (null when empty). */
+function boundsOf(polys: number[][][][]): [number, number, number, number] | null {
+  let w = Infinity;
+  let s = Infinity;
+  let e = -Infinity;
+  let n = -Infinity;
+  for (const p of polys)
+    for (const [x, y] of p[0] ?? []) {
+      if (x < w) w = x;
+      if (x > e) e = x;
+      if (y < s) s = y;
+      if (y > n) n = y;
+    }
+  return Number.isFinite(w) ? [w, s, e, n] : null;
+}
+
 const initialSearch = (): SearchState => ({ targets: [newTarget()], combine: "all", filters: noFilters(), area: null, prefs: { ...DEFAULT_PREFS } });
 
 let runSeq = 0;
@@ -114,22 +194,30 @@ export const useApp = create<AppState>((set, get) => {
     result: null,
     error: null,
     resultFor: null,
-    autoRun: false,
+    view: "search",
+    wizard: { active: true, step: 1, kind: null },
+    sheet: null,
+    selectedArea: null,
+    areaNames: {},
+    areasNamed: false,
+    areaWalk: null,
+    fallbackOk: {},
     activeTarget: null,
     choropleth: null,
-    hiddenLayers: {},
+    why: { excluded: false, reach: false, extent: true },
     saved: [],
     notice: null,
     viewBBox: null,
 
     async init() {
-      set({ saved: loadSaved() });
+      set({ saved: loadSaved(), regionError: null });
       try {
         const { manifest, base } = await loadRegion();
         set({ manifest, regionBase: base, geocoder: new Geocoder(base) });
         await engineWorker().init(base, manifest);
       } catch (e) {
-        set({ regionError: `Couldn't load map data from ${DATA_URL}. ${e instanceof Error ? e.message : ""}`.trim() });
+        console.error(`Couldn't load map data from ${DATA_URL}`, e);
+        set({ regionError: "The map data didn’t load. Check your connection and try again." });
         return;
       }
       const hash = location.hash;
@@ -137,7 +225,7 @@ export const useApp = create<AppState>((set, get) => {
       const legacy = v2 ? null : parseLegacyHash(hash);
       if (v2) await get().load(v2, { run: true });
       else if (legacy) {
-        set({ notice: "This link was made with the 2019 version of Home Area Helper. It's been converted; times are now measured as arriving by 9am." });
+        set({ notice: { text: "This link was made with the 2019 version of Home Area Helper. It's been converted; times are now measured as arriving by 9am." } });
         await get().load(legacy, { run: true });
       }
     },
@@ -158,7 +246,35 @@ export const useApp = create<AppState>((set, get) => {
     setPrefs: (p) => mutate((s) => ({ ...s, prefs: { ...s.prefs, ...p } })),
     setActive: (activeTarget) => set({ activeTarget }),
     setChoropleth: (choropleth) => set({ choropleth }),
-    toggleLayer: (id) => set({ hiddenLayers: { ...get().hiddenLayers, [id]: !get().hiddenLayers[id] } }),
+    setWhy: (patch) => set({ why: { ...get().why, ...patch } }),
+    setFilters: (filters) => mutate((s) => ({ ...s, filters })),
+    setView: (view) => set({ view }),
+    openSheet: (sheet) => set({ sheet }),
+    selectArea: (index, from = "list") => set({ selectedArea: index === null ? null : { index, from } }),
+
+    chooseKind(kind) {
+      const s = get().search;
+      const placed = s.targets.filter((t) => t.at);
+      let targets = s.targets;
+      let area = s.area;
+      if (kind === "none") {
+        targets = [newTarget()];
+        area = area ?? { kind: "circle", label: "", at: null, miles: 3 };
+      } else {
+        const want = kind === "one" ? 1 : Math.max(2, placed.length);
+        targets = [...(placed.length ? placed : s.targets)].slice(0, kind === "one" ? 1 : undefined);
+        while (targets.length < want) targets = [...targets, newTarget()];
+        // an area chosen for a search without a commute doesn't carry over unless it was placed
+        if (area?.kind === "circle" && !area.at) area = null;
+      }
+      set({ search: { ...s, targets, area }, wizard: { active: true, step: 2, kind }, activeTarget: kind === "none" ? null : targets[0].id });
+    },
+    wizardGo: (step) => set({ wizard: { ...get().wizard, step } }),
+    finishWizard: () => set({ wizard: { ...get().wizard, active: false }, view: "areas" }),
+    async loadExample() {
+      const ex = EXAMPLES[get().manifest?.id ?? ""];
+      if (ex) await get().load(ex.search, { run: true });
+    },
 
     async run() {
       const { search, manifest } = get();
@@ -175,12 +291,41 @@ export const useApp = create<AppState>((set, get) => {
       const out = await engineWorker().run(q);
       if (seq !== runSeq) return; // a newer run superseded this one
       if (out.ok && out.result) {
-        set({ status: "done", result: out.result, resultFor: key, autoRun: true });
+        const result = out.result;
+        const origin = ranWith.targets.find((t) => t.at) ?? (ranWith.area?.kind === "circle" && ranWith.area.at ? ranWith.area : null);
+        const place = origin?.at ? { label: origin.label || "your pin", at: origin.at } : null;
+        const imperial = manifest.units === "imperial";
+        // names first from position alone; the gazetteer and walkability fill in when they arrive
+        set({
+          status: "done",
+          result,
+          resultFor: key,
+          selectedArea: null,
+          areaWalk: null,
+          areasNamed: false,
+          areaNames: nameAreas(result.areas, result.result.coordinates, null, place, imperial),
+        });
         history.replaceState(null, "", `#${encodeSearch(ranWith)}`);
+        const bbox = boundsOf(result.result.coordinates);
+        if (bbox)
+          void get()
+            .geocoder?.near(manifest.geocode.near, bbox)
+            .then((places) => {
+              if (places && seq === runSeq) set({ areasNamed: true, areaNames: nameAreas(result.areas, result.result.coordinates, places, place, imperial) });
+            })
+            .catch(() => undefined);
+        if (manifest.walkability && result.parts)
+          void engineWorker()
+            .areaWalkability()
+            .then((areaWalk) => {
+              if (seq === runSeq) set({ areaWalk });
+            })
+            .catch(() => undefined);
       } else {
         // A search failing after the data was republished (old version pruned) looks like
         // "no roads here"; check before blaming the user's pin.
         const updated = await dataWasUpdated(get().manifest);
+        if (seq !== runSeq) return; // a newer run (or "start again") has moved on since
         set({
           status: "error",
           error: updated
@@ -208,9 +353,19 @@ export const useApp = create<AppState>((set, get) => {
           return r ? { ...t, at: r.at } : t;
         }),
       );
-      set({ search: { ...search, targets, area }, result: null, resultFor: null, activeTarget: targets[0]?.id ?? null });
+      const loaded = { ...search, targets, area };
+      set({
+        search: loaded,
+        result: null,
+        resultFor: null,
+        activeTarget: targets[0]?.id ?? null,
+        fallbackOk: Object.fromEntries(targets.map((t) => [t.id, true])),
+        wizard: { active: false, step: 1, kind: kindOf(loaded) },
+        view: "areas",
+        sheet: null,
+      });
       if (unresolved.length)
-        set({ notice: `Couldn't find ${unresolved.map((u) => `“${u}”`).join(", ")}. Search for it again or click the map to place it.` });
+        set({ notice: { text: `Couldn't find ${unresolved.map((u) => `“${u}”`).join(", ")}. Search for it again or tap the map to place it.` } });
       if (opts.run) await get().run();
     },
 
@@ -218,7 +373,7 @@ export const useApp = create<AppState>((set, get) => {
       try {
         set({ saved: saveSearch(name || "Untitled search", get().search) });
       } catch (e) {
-        set({ notice: e instanceof Error ? e.message : "Couldn't save the search." });
+        set({ notice: { text: e instanceof Error ? e.message : "Couldn't save the search." } });
       }
     },
     removeSaved(id) {
@@ -229,8 +384,41 @@ export const useApp = create<AppState>((set, get) => {
     },
     clear() {
       runSeq++;
-      set({ search: initialSearch(), result: null, resultFor: null, status: "idle", error: null, autoRun: false });
+      const before = { search: get().search, wizard: get().wizard, view: get().view, fallbackOk: get().fallbackOk };
+      const had = canRun(before.search);
+      set({
+        search: initialSearch(),
+        result: null,
+        resultFor: null,
+        status: "idle",
+        error: null,
+        wizard: { active: true, step: 1, kind: null },
+        view: "search",
+        sheet: null,
+        selectedArea: null,
+        areaNames: {},
+        areaWalk: null,
+        fallbackOk: {},
+        notice: had ? { text: "Search cleared.", undo: () => set({ ...before, notice: null }) } : null,
+      });
       history.replaceState(null, "", location.pathname);
+    },
+    removeSavedWithUndo(id) {
+      const gone = get().saved.find((s) => s.id === id);
+      set({ saved: deleteSaved(id) });
+      if (gone)
+        set({
+          notice: {
+            text: `Deleted “${gone.name}”.`,
+            undo: () => {
+              try {
+                set({ saved: saveSearch(gone.name, gone.search), notice: null });
+              } catch {
+                set({ notice: { text: "Couldn't restore the search." } });
+              }
+            },
+          },
+        });
     },
     dismissNotice: () => set({ notice: null }),
   };

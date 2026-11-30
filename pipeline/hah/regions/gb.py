@@ -134,13 +134,13 @@ PORTALS = ["zoopla", "rightmove", "onthemarket"]
 def build_geocode(out_dir: Path) -> dict:
     import json as _json
 
-    from ..geocode import add_context, build_postcodes, read_places, write_gazetteer
+    from ..geocode import add_context, build_postcodes, read_places, write_gazetteer, write_near
 
     pc = build_postcodes(fetch(CODEPOINT_OPEN), out_dir)
     entries = read_places(osm_pbf())
     add_context(entries)
     names = write_gazetteer(entries, out_dir)
-    meta = {**pc, **names}
+    meta = {**pc, **names, **write_near(entries, out_dir)}
     (out_dir / "geocode" / "geocode-meta.json").write_text(_json.dumps(meta, indent=1))
     return meta
 

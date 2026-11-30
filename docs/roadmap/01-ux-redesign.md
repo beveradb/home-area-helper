@@ -1,6 +1,12 @@
 # Phase: UX redesign
 
-**Status:** not started; next. Planned as its own session **on a more capable model (Fable)**,
+**Status:** built 2026-11-29 on branch `feat/sess-20261129-1845-ux-redesign` as "Guided
+cards" (three questions, then a map and a card per named area). Andrew chose it from three
+directions because it extends best to more countries and filters. Product record:
+`PRODUCT.md`; brief and direction contract: `app/.impeccable/surfaces/src-app-tsx.md`; the
+critique of the old UI: `app/.impeccable/critique/`. The plan below is kept for history.
+
+**Original status:** not started; next. Planned as its own session **on a more capable model (Fable)**,
 using the `/ux` toolkit (Impeccable `init`/`document` → `critique` with personas → `shape` →
 fixes → `polish`, plus `web-design-guidelines` and rendered checks at phone and desktop widths).
 

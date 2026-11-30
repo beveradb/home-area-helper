@@ -1,0 +1,88 @@
+import { ALL_MODES, type Mode, type RegionManifest } from "@homearea/engine";
+import { useApp } from "../state/store";
+import type { TargetDraft } from "../state/types";
+import { comingSoon, DEFAULT_MINUTES, MINUTE_CHOICES } from "../words";
+import { Icon } from "./Icon";
+import { PlaceSearch } from "./PlaceSearch";
+
+/** One place to get to: where it is, how you'd travel and for how long. */
+export function CommuteEditor({ target, index, manifest, canRemove }: { target: TargetDraft; index: number; manifest: RegionManifest; canRemove: boolean }) {
+  const removeTarget = useApp((s) => s.removeTarget);
+  const updateTarget = useApp((s) => s.updateTarget);
+  const setMode = useApp((s) => s.setMode);
+  const setActive = useApp((s) => s.setActive);
+  const modes = ALL_MODES.filter((m) => manifest.modes[m]?.enabled);
+  const soon = comingSoon(manifest);
+  const anyMode = Object.values(target.modes).some((v) => (v ?? 0) > 0);
+
+  return (
+    <section className="editor" aria-label={`Place ${index + 1}`}>
+      <div className="editor-row">
+        <PlaceSearch
+          label={index === 0 ? "Where do you need to get to?" : "And where else?"}
+          value={target.label}
+          placed={!!target.at}
+          onPick={(r) => updateTarget(target.id, { label: r.label, at: r.at })}
+          onFocus={() => setActive(target.id)}
+          hint="Work, a school, a station."
+          mapHint="You can also click the map to drop a pin."
+        />
+        {canRemove && (
+          <button className="icon-btn" onClick={() => removeTarget(target.id)} aria-label={`Remove ${target.label || `place ${index + 1}`}`}>
+            <Icon name="bin" />
+          </button>
+        )}
+      </div>
+      <fieldset className="modes">
+        <legend>How would you travel, and for how long at most?</legend>
+        {modes.map((m: Mode) => {
+          const label = manifest.modes[m].label;
+          const v = target.modes[m] ?? 0;
+          const choices = v > 0 && !MINUTE_CHOICES.includes(v) ? [...MINUTE_CHOICES, v].sort((a, b) => a - b) : MINUTE_CHOICES;
+          return (
+            <div key={m} className="mode">
+              <label className="pill">
+                <input type="checkbox" checked={v > 0} onChange={(e) => setMode(target.id, m, e.target.checked ? (DEFAULT_MINUTES[m] ?? 30) : 0)} />
+                <span>
+                  <Icon name={m} size={20} /> {label}
+                </span>
+              </label>
+              {v > 0 && (
+                <select aria-label={`${label}: longest journey`} value={v} onChange={(e) => setMode(target.id, m, Number(e.target.value))}>
+                  {choices.map((c) => (
+                    <option key={c} value={c}>
+                      up to {c} min
+                    </option>
+                  ))}
+                </select>
+              )}
+            </div>
+          );
+        })}
+        <p className="hint">
+          {target.at && !anyMode ? "Choose at least one way to travel. " : ""}
+          Times are for arriving by {manifest.arriveBy} on a weekday.{(target.modes.drive ?? 0) > 0 ? " Driving times are estimates without live traffic." : ""}
+          {soon ? ` ${soon}` : ""}
+        </p>
+      </fieldset>
+      <details className="more">
+        <summary>More options</summary>
+        <label className="inline-field">
+          Never further than
+          <span className="unit-input">
+            <input
+              type="number"
+              inputMode="decimal"
+              min={0}
+              max={100}
+              step={0.5}
+              value={target.maxMiles}
+              onChange={(e) => updateTarget(target.id, { maxMiles: Math.max(0, Number(e.target.value) || 0) })}
+            />
+            miles (0 for no limit)
+          </span>
+        </label>
+      </details>
+    </section>
+  );
+}

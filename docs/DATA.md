@@ -133,6 +133,12 @@ unless `oneway:bicycle=no` or contraflow cycleways; walk only `oneway:foot`.
   is the first two letters of a normalised word in the name (each entry is listed under every
   word). Kinds: city, town, village, suburb, quarter, neighbourhood, hamlet, station,
   university, hospital. `context` is a nearby bigger city/town for disambiguation.
+- `near/<ix>_<iy>.json`: `[[name, kind, lon, lat, rank], …]`, sorted by rank: the places (not
+  stations, universities or hospitals) whose point falls in the map cell
+  `ix = floor(lon / cellLon)`, `iy = floor(lat / cellLat)`. The cell size and path are in
+  `manifest.geocode.near` (`{path, cellLon, cellLat}`; GB uses 0.5° x 0.25°, 367 cells, 2.9 MB).
+  The app uses it to name result areas ("Meanwood & Chapel Allerton"). It's optional: without
+  it, areas are described by position ("3 miles north of Leeds station").
 
 ## `basemap/`
 

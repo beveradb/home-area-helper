@@ -26,3 +26,6 @@ engine/bench/tune-*
 # osmium prefilter caches written next to source extracts
 *.highways.osm.pbf
 *.pois.osm.pbf
+
+# Impeccable reference images (downloaded craft-bar boards, not project assets)
+app/.impeccable/reference/

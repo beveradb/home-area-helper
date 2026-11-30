@@ -13,6 +13,7 @@ export interface PlaceResult {
   at: LngLat;
 }
 
+export type NearEntry = [name: string, kind: string, lon: number, lat: number, rank: number];
 type NameEntry = [name: string, kind: string, lon: number, lat: number, rank: number, ctx: string];
 
 const KIND_LABEL: Record<string, string> = {
@@ -108,6 +109,21 @@ export class Geocoder {
       if (out.length >= limit) break;
     }
     return out;
+  }
+
+  /**
+   * Places whose point falls in the map cells overlapping `bbox` [w, s, e, n], for naming
+   * areas. Null when the region has no such data or the box spans too many cells to be worth it.
+   */
+  async near(meta: { path: string; cellLon: number; cellLat: number } | undefined, bbox: [number, number, number, number], maxCells = 48): Promise<NearEntry[] | null> {
+    if (!meta) return null;
+    const [w, s, e, n] = bbox;
+    const keys: string[] = [];
+    for (let ix = Math.floor(w / meta.cellLon); ix <= Math.floor(e / meta.cellLon); ix++)
+      for (let iy = Math.floor(s / meta.cellLat); iy <= Math.floor(n / meta.cellLat); iy++) keys.push(`${ix}_${iy}`);
+    if (!keys.length || keys.length > maxCells) return null;
+    const cells = await Promise.all(keys.map((k) => this.getJSON<NearEntry[]>(meta.path.replace("{cell}", k)).catch(() => null)));
+    return cells.flatMap((c) => c ?? []);
   }
 
   /** Suggestions for what the user has typed (postcode first when it looks like one). */

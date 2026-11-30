@@ -1,5 +1,6 @@
-export const ENGINE_VERSION = "2.1.0";
+export const ENGINE_VERSION = "2.2.0";
 
+export type { AreaInfo, AreaMinutes } from "./areas";
 export { type DataSource, getJSON, HttpDataSource, MapDataSource } from "./data";
 export { haversineM, LocalProjection, type LngLat } from "./geo";
 export {
@@ -14,7 +15,7 @@ export {
   type WalkabilityMeta,
 } from "./manifest";
 export { PMTilesZoneSource } from "./pmtilesSource";
-export { HONOURS_HOLES, MAX_PARTS, type PortalId, type PortalLink, portalLinks, type PropertyPrefs } from "./portals";
+export { areaLinks, HONOURS_HOLES, MAX_PARTS, type PortalId, type PortalLink, portalLinks, type PropertyPrefs } from "./portals";
 export {
   type AreaFilters,
   type Extent,

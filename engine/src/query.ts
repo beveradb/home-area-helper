@@ -12,6 +12,7 @@
  */
 
 import type { MultiPolygon } from "geojson";
+import { type AreaInfo, describeAreas, labelAreas, meanWalkability, type TimeRaster } from "./areas";
 import { contourMask, maskToPolygonsM, polygonAreaM2, polygonsToLngLat } from "./contour";
 import type { DataSource } from "./data";
 import { haversineM, type LngLat, LocalProjection } from "./geo";
@@ -80,6 +81,8 @@ export interface QueryResult {
   result: MultiPolygon;
   areaKm2: number;
   parts: number;
+  /** one entry per polygon of `result`, largest first */
+  areas: AreaInfo[];
   warnings: string[];
   /** Why the result is empty, in plain words (only set when it is) */
   emptyBecause?: string;
@@ -121,6 +124,21 @@ export class QueryEngine {
         costs: { classFactor: o.classFactor ?? d.costs.classFactor, urbanFactor: o.urbanFactor ?? d.costs.urbanFactor },
       };
     }
+  }
+
+  /** The last result's grid and cell labels, kept for `areaWalkability`. */
+  private last: { grid: Grid; labels: Int32Array; n: number } | null = null;
+
+  /**
+   * Mean walkability of each area of the last result, indexed like `result.coordinates`.
+   * Separate from `run` so a commute-only search isn't held up fetching walkability tiles.
+   */
+  async areaWalkability(): Promise<(number | null)[] | null> {
+    const last = this.last;
+    const meta = this.manifest.walkability;
+    if (!last || !meta || !this.walkSrc) return null;
+    const bands = await this.walkability(last.grid);
+    return meanWalkability(last.labels, bands, last.n, meta.step);
   }
 
   /** Bytes fetched so far for road graphs (zones are fetched through the shared PMTiles reader). */
@@ -236,6 +254,10 @@ export class QueryEngine {
     const result = polygonsToLngLat(polys, grid);
     const areaKm2 = polys.reduce((a, p) => a + polygonAreaM2(p), 0) / 1e6;
     const parts = polys.length;
+    const labels = labelAreas(polys, grid);
+    this.last = { grid, labels, n: parts };
+    const times: TimeRaster[] = per.flatMap((p, target) => p.times.map((t) => ({ ...t, target, grid: p.grid })));
+    const areas = describeAreas(polys, grid, labels, times);
     if (!parts && !emptyBecause) emptyBecause = "The area left after all limits is too small to show.";
     return {
       targets: per.map((p) => p.result),
@@ -244,6 +266,7 @@ export class QueryEngine {
       result,
       areaKm2,
       parts,
+      areas,
       warnings,
       ...(parts ? {} : { emptyBecause }),
       stats: { ms: Math.round(performance.now() - t0), bytes: this.bytesLoaded, cells },
@@ -276,8 +299,10 @@ export class QueryEngine {
 
     const modePolys: Partial<Record<Mode, MultiPolygon>> = {};
     const travel = new Uint8Array(grid.size);
+    const times: { mode: Mode; secs: Float32Array; limitS: number }[] = [];
     for (const [m, min, r] of reaches) {
       const secs = rasterizeReach(r, grid, min * 60);
+      times.push({ mode: m, secs, limitS: min * 60 });
       let mm: Uint8Array = new Uint8Array(grid.size);
       for (let c = 0; c < mm.length; c++) if (secs[c] <= min * 60) mm[c] = 1;
       mm = fillHoles(closeMask(mm, grid, this.tuning[m].closeRadiusM), grid, this.tuning[m].fillHolesM2);
@@ -300,7 +325,7 @@ export class QueryEngine {
     const polys = maskToPolygonsM(mask, grid);
     const areaKm2 = polys.reduce((a, p) => a + polygonAreaM2(p), 0) / 1e6;
     const result: TargetResult = { label: t.label, at: t.at, modes: modePolys, area: polygonsToLngLat(polys, grid), areaKm2, warnings };
-    return { grid, mask, polys, result, emptyBecause };
+    return { grid, mask, polys, result, emptyBecause, times };
   }
 }
 

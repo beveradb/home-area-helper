@@ -56,7 +56,17 @@
         }
       }
     },
-    "geocode": {"type": "object", "required": ["postcodes", "names"]},
+    "geocode": {
+      "type": "object",
+      "required": ["postcodes", "names"],
+      "properties": {
+        "near": {
+          "type": "object",
+          "required": ["path", "cellLon", "cellLat"],
+          "properties": {"path": {"type": "string"}, "cellLon": {"type": "number", "exclusiveMinimum": 0}, "cellLat": {"type": "number", "exclusiveMinimum": 0}}
+        }
+      }
+    },
     "basemap": {"type": "object", "required": ["file", "glyphs", "sprite", "maxzoom"]},
     "portals": {"type": "array", "items": {"enum": ["zoopla", "rightmove", "onthemarket"]}},
     "attribution": {"type": "array", "items": {"type": "object", "required": ["text"]}}

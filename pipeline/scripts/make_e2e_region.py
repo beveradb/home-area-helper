@@ -16,7 +16,7 @@ from pathlib import Path
 
 from shapely.geometry import box, shape
 
-from hah.geocode import add_context, read_places, write_gazetteer
+from hah.geocode import NEAR_META, add_context, read_places, write_gazetteer, write_near
 from hah.manifest import MODES
 from hah.roads.build import MODE_CONFIG
 from hah.roads.extract import read_ways
@@ -44,6 +44,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--gb", default=str(ROOT / "pipeline/out/gb"), help="a full GB build to clip zones/postcodes from")
     ap.add_argument("--walkability-only", action="store_true", help="only (re)build walkability into the existing region")
+    ap.add_argument("--near-only", action="store_true", help="only (re)build the places-by-cell files into the existing region")
     args = ap.parse_args()
     gb = Path(args.gb)
     region = OUT / "e2e"
@@ -52,6 +53,13 @@ def main() -> None:
         m["walkability"] = add_walkability(region, gb)
         (region / "manifest.json").write_text(json.dumps(m, indent=1))
         print("added walkability to", region)
+        return
+    if args.near_only:
+        m = json.loads((region / "manifest.json").read_text())
+        write_near(read_places(PBF), region)
+        m["geocode"]["near"] = NEAR_META
+        (region / "manifest.json").write_text(json.dumps(m, indent=1))
+        print("added places by cell to", region)
         return
     shutil.rmtree(OUT, ignore_errors=True)
     region.mkdir(parents=True)
@@ -96,6 +104,7 @@ def main() -> None:
     entries = read_places(PBF)
     add_context(entries)
     write_gazetteer(entries, region)
+    write_near(entries, region)
 
     manifest = {
         "id": "e2e",
@@ -114,7 +123,7 @@ def main() -> None:
         "zones": {"file": "zones.pmtiles", **{k: gb_meta[k] for k in ("layer", "minzoom", "maxzoom", "indicators", "decileNote")},
                   "nations": {"eng": {"name": "England", "zones": len(feats)}}},
         "walkability": add_walkability(region, gb),
-        "geocode": {"postcodes": "geocode/pc/{outward}.json", "names": "geocode/names/{key}.json"},
+        "geocode": {"postcodes": "geocode/pc/{outward}.json", "names": "geocode/names/{key}.json", "near": NEAR_META},
         "basemap": {"file": "basemap/none.pmtiles", "glyphs": "basemap/fonts/{fontstack}/{range}.pbf", "sprite": "basemap/sprites/v4", "maxzoom": 13},
         "portals": ["zoopla", "rightmove", "onthemarket"],
         "attribution": [{"text": "© OpenStreetMap contributors"}],

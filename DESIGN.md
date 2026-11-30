@@ -1,0 +1,347 @@
+---
+name: Home Area Helper
+description: Answer three plain questions, then the map shows where you could live in one colour.
+colors:
+  action: "#4338f0"
+  action-press: "#3329c9"
+  action-soft: "#e9e7ff"
+  ground: "#fff1e6"
+  tint: "#fbe6d4"
+  card: "#ffffff"
+  rule: "#efd9c6"
+  ink: "#2a2233"
+  ink-2: "#6c6475"
+  field: "#8a7f8e"
+  warn: "#8a4b00"
+  error: "#a3182a"
+typography:
+  t5:
+    fontFamily: "Nunito Variable, Nunito, system-ui, sans-serif"
+    fontSize: "1.75rem"
+    fontWeight: 800
+    lineHeight: 1.15
+    letterSpacing: "-0.01em"
+  t4:
+    fontFamily: "Nunito Variable, Nunito, system-ui, sans-serif"
+    fontSize: "1.5rem"
+    fontWeight: 800
+    lineHeight: 1.2
+  t3:
+    fontFamily: "Nunito Variable, Nunito, system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 700
+    lineHeight: 1.45
+  t2:
+    fontFamily: "Nunito Variable, Nunito, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.45
+  t1:
+    fontFamily: "Nunito Variable, Nunito, system-ui, sans-serif"
+    fontSize: "0.9rem"
+    fontWeight: 400
+    lineHeight: 1.45
+rounded:
+  r-card: "22px"
+  r-ctl: "16px"
+components:
+  button:
+    backgroundColor: "{colors.tint}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.r-ctl}"
+    padding: "0 1.1rem"
+    height: "48px"
+  button-primary:
+    backgroundColor: "{colors.action}"
+    textColor: "{colors.card}"
+    rounded: "{rounded.r-ctl}"
+    padding: "0 1.1rem"
+    height: "48px"
+  button-primary-hover:
+    backgroundColor: "{colors.action-press}"
+    textColor: "{colors.card}"
+  button-primary-wide:
+    backgroundColor: "{colors.action}"
+    textColor: "{colors.card}"
+    typography: "{typography.t3}"
+    rounded: "{rounded.r-ctl}"
+    height: "54px"
+    width: "100%"
+  button-quiet:
+    textColor: "{colors.ink-2}"
+    rounded: "{rounded.r-ctl}"
+    height: "48px"
+  icon-button:
+    textColor: "{colors.ink-2}"
+    rounded: "50%"
+    size: "44px"
+  icon-button-hover:
+    backgroundColor: "{colors.tint}"
+    textColor: "{colors.ink}"
+  option-row:
+    backgroundColor: "{colors.ground}"
+    textColor: "{colors.ink}"
+    typography: "{typography.t3}"
+    rounded: "{rounded.r-ctl}"
+    padding: "0.7rem 1rem"
+    height: "66px"
+  option-row-hover:
+    backgroundColor: "{colors.action-soft}"
+  pill:
+    backgroundColor: "{colors.ground}"
+    textColor: "{colors.ink}"
+    rounded: "999px"
+    padding: "0 1rem"
+    height: "46px"
+  pill-checked:
+    backgroundColor: "{colors.action}"
+    textColor: "{colors.card}"
+  chip:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.ink}"
+    typography: "{typography.t1}"
+    rounded: "999px"
+    padding: "0 0.95rem"
+    height: "44px"
+  chip-hover:
+    backgroundColor: "{colors.action-soft}"
+  card:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.r-card}"
+    padding: "1.25rem 1.15rem"
+  area-card:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.ink}"
+    rounded: "20px"
+    padding: "0.5rem 0.75rem 0.5rem 0.5rem"
+  text-field:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.ink}"
+    rounded: "14px"
+    padding: "0 0.85rem"
+    height: "48px"
+  tab-bar:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.ink-2}"
+    typography: "{typography.t1}"
+    height: "72px"
+---
+
+# Design System: Home Area Helper
+
+## Overview
+
+**Creative North Star: "Guided cards"**
+
+Home Area Helper asks one question at a time on a white card that sits on a warm peach ground, then answers on a map in a single colour. The surface is a friendly consumer app: rounded Nunito, heavy for questions, large soft-cornered cards, big finger-sized controls, and very little else. It is built for a house-hunter on a phone who arrives knowing nothing about the tool, so every screen has one obvious next thing to press.
+
+The whole system hangs on one idea: indigo means "you can press this". Buttons, links, chosen options and the areas the map found all share that one colour, and nothing else on screen competes with it. The map is kept pale so the answer is the only strong colour on it. Layers that explain the answer (what was ruled out, how far you can travel, shading by a measure) stay off until someone asks for them, and each arrives with its own key.
+
+On a desktop the same cards sit in a 440 px column on the left and the map fills the rest. Nothing is redesigned for the wider screen; it is the phone layout with the map always in view.
+
+**Key Characteristics:**
+- One question per card; the first step has no Next button, the options themselves move you on.
+- One action colour, shared by controls and by the answer areas on the map.
+- A pale, warm map; explanatory layers are opt-in and carry their own key.
+- A five-step type scale in one family, Nunito, self-hosted.
+- Every control outside the map is at least 44 px in both directions.
+- Plain British English. No jargon without an explanation next to it.
+- Light theme only. There is no dark mode in the build.
+- No third-party requests: fonts, icons, map tiles and map glyphs are all self-hosted.
+
+## Colors
+
+A warm peach ground, white cards, plum-black ink and a single saturated indigo. Every shadow and scrim is the ink colour at low opacity, so nothing on the page is neutral grey.
+
+### Primary
+- **Action Indigo** (`action`): the fill of primary buttons, checked pills and scale cells, the tab you are on, link text, the chevrons and pencils on rows that open something, the 3 px focus ring, the 3 px ring round a selected area card, checkbox and caret colour, and the answer areas on the map. The map reads the same value from `ACTION` in `app/src/map/style.ts`; the two must change together.
+- **Indigo Pressed** (`action-press`): hover on a primary button. Nothing else.
+- **Indigo Wash** (`action-soft`): hover behind anything pressable that is not already indigo: option rows, summary rows, chips, unchecked pills and scale cells, the highlighted place suggestion.
+
+### Neutral
+- **Warm Ground** (`ground`): the page. Also the resting fill of controls that sit on a white card: option rows, unchecked pills, the track of a scale. It is the browser `theme-color` too.
+- **Peach Tint** (`tint`): the resting fill of an ordinary (secondary) button, and the hover disc behind an icon button.
+- **Card White** (`card`): cards, sheets, the tab bar, chips, text fields, and the pills that float on the map. Most rules in the stylesheet write this as a literal `#fff` rather than the token.
+- **Peach Rule** (`rule`): the 1 px hairline round every card, dividers between summary rows, and the unfilled segments of the step progress bar.
+- **Plum Ink** (`ink`): all primary text. Also the fill of the three things that report rather than ask: the filled progress segments, the undo notice bar and the "Updating…" pill on the map, plus map pins and the selected area label.
+- **Soft Ink** (`ink-2`): secondary text (ledes, hints, the small line under a label), idle tabs, icon buttons and quiet buttons. 5.1:1 on the ground, 5.65:1 on white.
+- **Field Grey** (`field`): the 2 px border of text fields and selects, and the inset outline of an "add" chip. 3.8:1 on white, so it works as a control boundary but not as text.
+
+### Tertiary
+- **Warning Amber** (`warn`): a hint that needs attention ("Driving times are estimates", a measure a nation does not publish). Text only, weight 600.
+- **Error Red** (`error`): a failed load. Text only, weight 700.
+
+### Map colours
+These live in `app/src/map/style.ts`, not in the stylesheet.
+- **The answer:** `ACTION` at 85% opacity (95% for the selected area, 30% while a new answer is being worked out), with a white edge 2.5 px wide (4 px when selected).
+- **The base map:** the Protomaps "light" flavour with land `#FBF4EC`, water `#C9DDEA` and parks `#E4ECD9` / `#DCE7D0`. Deliberately pale and warm.
+- **Ruled out** (`RULED_OUT`, the same value as Field Grey): a 30% fill. Never louder than the answer.
+- **Travel reach and search extent:** `INK` dashed and dotted lines (2 px at 75%, 1.5 px at 70%). No fill.
+- **Shading by a measure:** `DECILE_COLOURS`, ten steps from rust `#8C2D04` (worst) through pale to deep teal `#155E54` (best), at 55%; `WALK_COLOURS`, nine steps from `#EEF2F7` to deep blue `#14437C`, at 60%.
+
+### Named Rules
+**The One Action Colour Rule.** Indigo marks only things you can press. That includes the answer areas on the map, which are tappable and share the colour through `ACTION` in `map/style.ts`. Never use indigo for decoration, headings, progress, status or illustration. If it is indigo and nothing happens when you tap it, it is a bug.
+
+**The Quiet Map Rule.** The answer is the only strong colour on the map by default. Ruled-out patches, travel reach and whole-map shading are off until the person turns them on in "Why these areas?", and that sheet shows a swatch or a ramp for each one, so no layer ever appears without its key. (One line is on from the start: the dotted outline of a "where to look" limit, when the search has one.)
+
+**The Ink Reports Rule.** Solid ink blocks are for things that tell you something and ask nothing: progress, the undo notice, "Updating…", pins. Controls are never solid ink.
+
+## Typography
+
+**Display Font:** Nunito Variable (with Nunito, system-ui, sans-serif)
+**Body Font:** the same family
+**Label/Mono Font:** none
+
+**Character:** One rounded, friendly family doing every job, with weight carrying the hierarchy. Heavy and slightly tightened for questions, regular for reading. The font is the `@fontsource-variable/nunito` package, imported in `app/src/main.tsx` and served from the app's own origin.
+
+### Hierarchy
+The scale has five steps, declared as `--t1` to `--t5`. The base line height is 1.45.
+
+- **t5, the question** (800, line height 1.15, tracking -0.01em, balanced wrapping): the heading of a question card. One per card. The step itself grows to 2rem at 900 px and wider (`--t5` is redefined in the desktop media query), so it is still one step, not a sixth size.
+- **t4, the title** (800, line height 1.2): the title of a view ("14 areas match", "Your search") and of a sheet.
+- **t3, the label** (700 or 800): field labels and legends at 700; sub-headings, option rows, area names and the label of a full-width button at 800; summary rows at 700.
+- **t2, the body** (400): reading text, ledes, text in fields, the product name in the top bar (800) and ordinary button labels (800). Ledes are capped at 60ch, hints and sheet paragraphs at 65ch.
+- **t1, the small line** (400, 600 or 700): hints at 400; the second line under a label and warnings at 600; chips, tabs, scale cells and the step count at 700.
+
+Numbers that change or line up (the area count on the tab, scale cells, the figures in a map popup) use tabular numerals.
+
+Text drawn on the map itself sits outside the scale because it has to stay small against the tiles: area labels are 13 px and pins 12 px, both at 800, and the attribution and scale bar are 11 px at 600.
+
+### Named Rules
+**The Five Steps Rule.** Type in the interface uses `--t1` to `--t5` and nothing between. A new size is a decision about the scale, not about one screen.
+
+**The 800 Rule.** Weight 800 is for a question, a title, a name, or the words on something you press. Labels, legends, chips and tabs are 700. Supporting small lines are 600. Reading text is 400. Never set a paragraph or a hint in 800.
+
+## Layout
+
+The phone is the primary layout. The shell is a single column: a top bar with the product name, the step count during the questions and an info button (plus a back chevron at its left edge on steps 2 and 3); then the panel of cards; and a fixed tab bar at the bottom (72 px plus the safe-area inset) with Search, Areas and Saved. The panel has a 0.875rem side gutter and cards stack with a 0.75rem gap. Inside a card the padding is 1.25rem by 1.15rem and items are 1rem apart.
+
+Spacing is written directly in rem; there are no spacing tokens. The values that recur are 0.35rem (text inset to line up with card edges), 0.5rem and 0.6rem (between small controls), 0.75rem (between cards), 0.875rem (the page gutter), 1rem (inside cards) and 1.15 to 1.25rem (card and sheet padding).
+
+Where the map appears on a phone:
+- Step 1: no map. The question has the screen to itself.
+- Steps 2 and 3: once there is an answer or one is being worked out, the map joins above the question at 28dvh (at least 170 px).
+- Areas: the map is a rounded card stuck to the top of the screen at 42dvh (at least 240 px), with the search as a row of chips above it and a card per area scrolling beneath.
+- Search after the questions: the same 28dvh strip above the summary whenever there is an answer, so an edit sheet opened from a row still has the map behind it.
+- Saved: no map.
+
+On the phone Search view the strip is a preview only: the "Why these areas?" pill, the zoom buttons and the scale bar are hidden there and appear on the Areas view.
+
+The primary button on steps 2 and 3 sticks just above the tab bar, with a short fade of the ground colour behind it. It is the only thing in that bar; going back is the chevron in the header.
+
+At 900 px and wider the shell becomes a two-column grid: a 440 px column holding the top bar, notice, chips, panel and tab bar, and the map filling everything to its right as one rounded card with a 0.875rem margin. The panel scrolls inside its column; the page does not. 900 px is the only breakpoint, and the map code uses the same number for its fitting padding.
+
+### Named Rules
+**The 44 Rule.** Every button, link, select and input outside the map is at least 44 px wide and 44 px tall. `app/e2e/mobile.spec.ts` measures every visible control on the Areas screen and fails on anything smaller. In practice controls are larger: 48 px buttons and fields, 54 px full-width buttons, 46 px pills, 66 px option rows, 64 px summary rows.
+
+**The Map Is The Answer Rule.** Once there is an answer, an editing surface must not cover all of it. On a phone, inputs sit below or over the lower part of the map; on a desktop they stay in the left column.
+
+## Elevation & Depth
+
+Mostly flat. Cards are separated from the ground by a 1 px hairline and the faintest lift; real shadows are kept for things that float over other content: the map card, the tab bar, pills on the map, and sheets. Every shadow is Plum Ink (`rgba(42, 34, 51, …)`) at low opacity, never black.
+
+### Shadow Vocabulary
+- **Card edge** (`box-shadow: 0 0 0 1px var(--rule), 0 2px 6px -3px rgba(42, 34, 51, 0.18)`): question cards, the summary list, the example card, area cards. Secondary buttons that sit directly on the ground take only the 1 px ring.
+- **Map card** (`box-shadow: 0 6px 18px -10px rgba(42, 34, 51, 0.35)`): the sticky map on the phone Areas view. No shadow on desktop.
+- **Tab bar** (`box-shadow: 0 -6px 18px -12px rgba(42, 34, 51, 0.35)`): phone only.
+- **On the map** (`box-shadow: 0 2px 8px -2px rgba(42, 34, 51, 0.35)`): the "Why these areas?" pill. Area labels use `0 1px 4px rgba(42, 34, 51, 0.35)` and pins `0 2px 6px rgba(42, 34, 51, 0.4)`.
+- **Edit sheet** (`box-shadow: 0 -8px 30px -8px rgba(42, 34, 51, 0.45)` on a phone, `0 10px 40px -10px rgba(42, 34, 51, 0.5)` on desktop): the shadow stands in for the scrim the sheet does not have.
+- **Selected** (`box-shadow: 0 0 0 3px var(--action)`): the ring round the chosen area card, replacing its card edge.
+- **Scrim** (`rgba(42, 34, 51, 0.5)`): behind modal sheets only.
+
+### Named Rules
+**The Hairline First Rule.** A surface that sits in the flow gets the card edge and nothing more. A heavier shadow means "this is floating over something".
+
+## Shapes
+
+Everything is rounded and nothing is sharp. Cards, sheets, the map and the top corners of the tab bar use the large card radius (22 px, `--r-card`); area cards are a touch tighter at 20 px. Buttons, option rows and the notice bar use the control radius (16 px, `--r-ctl`). Text fields, selects and the suggestion list use 14 px, written as a literal. Anything small and self-contained is a full pill (999 px): chips, mode and choice pills, labels and status pills on the map. Icon buttons are circles.
+
+Borders are rare. Cards have a hairline ring, not a border. The only true borders are the 2 px Field Grey outline of a text field (which turns indigo on focus) and the 2 px ink outline of the open suggestion list.
+
+Focus is a 3 px indigo outline, 2 px clear of the control.
+
+Icons are one authored set in `app/src/components/Icon.tsx`: a 24 px grid, 2 px strokes with round caps and joins, no fills, drawn in the current text colour, shown at 18 to 24 px. They are inline SVG, always hidden from assistive technology, and always beside words or inside a labelled button.
+
+## Components
+
+Controls are big, soft and obvious. A control's resting state is a quiet warm fill; indigo arrives when it is the main action or when it is chosen.
+
+### Buttons
+- **Shape:** softly rounded (16 px), at least 48 px tall, 1.1rem side padding, weight 800, no border.
+- **Primary:** Action Indigo with white text. One per card or sheet at most. On steps 2 and 3 it is full width (54 px, t3). Step 2 says "Next"; the last step says what pressing it will show: "Show 14 areas", or "Working it out…" while the answer is in progress. The portal links in the Homes sheet are full-width primaries stacked in one column at every width.
+- **Secondary:** Peach Tint with ink text on a card; white with the hairline ring when it sits straight on the ground.
+- **Quiet:** no fill, Soft Ink text. For Start again and the Done of a modal sheet.
+- **Icon button:** a 44 px circle, Soft Ink icon, Peach Tint disc on hover. Always has an accessible name.
+- **Hover / Press / Disabled:** primary darkens to Indigo Pressed; every button shrinks to 98% while pressed (0.12 s ease-out); disabled is a flat `#efe6de` with `#7b7382` text, and a line of help says what is missing.
+
+### Option rows
+The step-1 answers: full-width rows (at least 66 px) in the ground colour on the white card, a t3/800 label with a small line beneath, and an indigo chevron on the right. Tapping one moves to the next step, so there is no Next button on step 1 and no chosen state to show. Hover washes the row in Indigo Wash.
+
+### Pills and scales
+- **Pill:** a 46 px full pill in the ground colour, weight 700, wrapping a real radio or checkbox that fills it invisibly. Checked is solid indigo with white text. Used for travel modes (with an icon), near all / near any, rent / buy.
+- **Scale:** how an ordered choice is shown. A single track in the ground colour (16 px radius, 3 px inset) with equal cells at least 44 px tall holding the shortest form of each level in t1/700 ("Any", "50+", "70+" for walkability; "Top 70%", "Top half", "Top 30%", "Top 10%" for the deprivation measures). The chosen cell is solid indigo. The level is spelled out in words beside the name ("Very walkable", "Better half"), and captions under the track name its two ends.
+
+### Chips
+The search, restated above the map on the Areas view as a single scrolling row: white 44 px pills, t1/700, one per choice ("30 min cycle to Leeds", "Very walkable, Deprivation: better half"). Each opens its editor in a sheet. "Add" chips have no fill, a 2 px Field Grey inset outline, indigo text and a plus icon.
+
+### Cards / Containers
+- **Question card:** white, 22 px radius, card edge, 1.25rem by 1.15rem padding. Holds one question (t5) and its controls.
+- **Summary list:** the Search tab after the questions. One white card of rows divided by hairlines; each row is a small Soft Ink label over the value in t3/700 with an indigo pencil, and opens that choice in an edit sheet.
+- **Area card:** white, 20 px radius. On the left a large pressable block with the area name (t3/800) and two fixed small lines of facts, the journey first ("from 11 min by bike") and then "walkability 85 · 5.4 sq miles", so no line can end on a separator; pressing it selects the area on the map; on the right a primary "Homes" button. The selected card swaps its edge for the 3 px indigo ring.
+- **Example card:** a capture of the app's own phone map, cropped to 16:7 with `object-fit: cover`, over an indigo "See an example first" line; the whole card is one button.
+- **Notice:** a solid ink bar with white text, a white Undo button and a white close icon. Appears for anything that can be undone.
+
+### Inputs / Fields
+- **Style:** white, 2 px Field Grey border, 14 px radius, 48 px tall. The label sits above in t3/700; a hint in t1 below.
+- **Focus:** the border turns indigo with the indigo outline tight against it.
+- **Place search:** a text field with a suggestion list in a white box with a 2 px ink border; rows are at least 48 px, the highlighted one washed in Indigo Wash.
+- **Checkbox:** a 22 px native box tinted indigo, inside a label row at least 44 px tall.
+- **Error / Disabled:** errors are a line of red or amber text next to the control, never a red border.
+
+### Navigation
+A white tab bar with three tabs, each an icon (24 px) over a t1/700 label: Search, Areas, Saved. The current tab is indigo, the others Soft Ink. The Areas tab carries the count of matching areas. Fixed to the bottom on a phone with rounded top corners; at the foot of the left column on desktop.
+
+During the first-visit questions the top bar shows "Step 2 of 3" and a three-segment progress bar (6 px tall, filled segments in ink) sits above the card. On steps 2 and 3 a back chevron (an icon button) sits before the product name; there is no Back button in the page.
+
+### Sheets
+Built on the native `<dialog>`. A sheet rises from the bottom on a phone (0.22 s, 24 px) with rounded top corners, a sticky title row (t4) with a close icon, and a Done button at the foot. There are two variants and the choice is not cosmetic:
+
+- **`edit`** is for anything that changes the answer: a place, where to look, the neighbourhood choices, and "Why these areas?". It has no scrim, so the map stays visible and updates as you change things. On a phone it is at most 62dvh tall (55dvh with `short`); on desktop it docks over the left column (412 px wide) and leaves the whole map clear. Its Done button is primary.
+- **`modal`** (the default) is for things that are not about the map: Homes in an area, and How this works. It takes the screen behind a 50% ink scrim; on desktop it is a centred 30rem dialog. Its Done button is quiet.
+
+### Why these areas?
+The map's key and its layer switches in one `edit` sheet, opened from a white pill on the map. The first row is a swatch of the answer colour ("Where you could live (always shown)"). Each explanatory layer below it is a checkbox with its own swatch drawn the way the layer is drawn: a grey block for ruled-out areas, a dashed box for travel reach, a dotted ring for where you chose to look. Choosing a measure to colour the whole map by adds a ramp with its two ends in words.
+
+### Neighbourhood criteria
+Every screen that shows or edits a neighbourhood criterion reads one list, built by `buildCriteria()` in `app/src/criteria.ts` from the region's data manifest: the question card, the chips, the summary row, and the "Loosen to…" buttons when nothing matches. Each entry carries its own label, help text, levels (with words and a short form) and the captions for the ends of its scale. A region that publishes another measure gets it everywhere with no interface change; a new kind of criterion is added to that list, not to a component. Featured criteria show up front; the rest sit behind a "More detail" disclosure that opens itself if any of them is set.
+
+### Wording
+The phrases shared between chips, rows, cards and sheets come from `app/src/words.ts`, so a choice reads the same wherever it appears. The voice is plain British English: "on foot", "by bike", "Better half", "Avoid the worst 30%", "Nowhere matches yet", "Worked out in your browser in 1.2 s". Questions are written as questions. Buttons say what will happen. Terms such as "decile" do not appear in the interface; where a number needs explaining ("scored 0 to 100", "compare neighbourhoods on official deprivation measures") the explanation sits beside it.
+
+### Motion
+Short and functional: 0.12 s ease-out on fills and the press shrink, 0.25 s on progress segments, 0.22 s `cubic-bezier(0.16, 1, 0.3, 1)` for a sheet rising. On the map, the answer fades in over 350 ms and the camera moves take 500 to 600 ms. `prefers-reduced-motion` removes the interface transitions and sets the map's fade and camera moves to 0 ms.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** keep indigo for things you can press, and make sure anything indigo responds to a tap. Change `--action` in `styles.css` and `ACTION` in `map/style.ts` together.
+- **Do** keep the base map pale and leave explanatory layers off by default. A new layer needs a switch and a swatch in "Why these areas?" before it ships.
+- **Do** use the five type steps (`--t1` to `--t5`) and keep 800 for questions, titles, names and the words on buttons.
+- **Do** make every control outside the map at least 44 px in both directions, and keep `app/e2e/mobile.spec.ts` passing.
+- **Do** use an `edit` sheet for anything that changes the answer, so the map stays in view, and a `modal` sheet for everything else.
+- **Do** add or reword neighbourhood criteria in `criteria.ts` and shared phrases in `words.ts`, so chips, rows and sheets stay in step.
+- **Do** write in plain British English and explain any number or term beside it.
+- **Do** tint shadows and scrims with the ink colour, and reach for the hairline card edge before a heavier shadow.
+- **Do** draw new icons in the authored set: 24 px grid, 2 px round strokes, no fill.
+- **Do** honour `prefers-reduced-motion` for any new transition.
+
+### Don't:
+- **Don't** introduce a second accent colour, or use indigo for a heading, a badge, a progress bar or a decoration.
+- **Don't** put a strong colour on the map that competes with the answer, or show a layer without its key.
+- **Don't** add a type size outside the scale, or set hints, paragraphs or labels in 800.
+- **Don't** cover the map with a scrim while someone is editing what it shows.
+- **Don't** hard-code a criterion's label, levels or wording inside a component.
+- **Don't** use jargon ("decile", "isochrone", "LSOA") in the interface without an explanation next to it.
+- **Don't** load anything from a third party: no web-font service, icon CDN, hosted map tiles, geocoding API or analytics. The page may fetch only from its own origin and `data.homearea.info`, and the Content-Security-Policy in `app/public/_headers` enforces it.
+- **Don't** use neutral grey or black for shadows, or a red border for errors.

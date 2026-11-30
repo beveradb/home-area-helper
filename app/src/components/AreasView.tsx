@@ -1,0 +1,165 @@
+import type { AreaInfo, RegionManifest } from "@homearea/engine";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { activeCriteria, buildCriteria, chipText, relaxed, withLevel } from "../criteria";
+import { canRun, useApp } from "../state/store";
+import { areaSize, homesIn, journeyText } from "../words";
+import { Icon } from "./Icon";
+
+/** Areas under this share of the biggest one are "small pockets": listed, but folded away. */
+const POCKET_SHARE = 0.03;
+const POCKET_KM2 = 0.08;
+
+export function splitAreas(areas: AreaInfo[]): { main: AreaInfo[]; pockets: AreaInfo[] } {
+  const floor = Math.max(POCKET_KM2, (areas[0]?.areaKm2 ?? 0) * POCKET_SHARE);
+  const main = areas.filter((a, i) => i === 0 || a.areaKm2 >= floor);
+  return { main, pockets: areas.filter((a) => !main.includes(a)) };
+}
+
+function AreaCard({ area, manifest }: { area: AreaInfo; manifest: RegionManifest }) {
+  const name = useApp((s) => s.areaNames[area.index]) ?? "This area";
+  const walk = useApp((s) => s.areaWalk?.[area.index]);
+  const targets = useApp((s) => s.result?.targets) ?? [];
+  const selected = useApp((s) => s.selectedArea);
+  const selectArea = useApp((s) => s.selectArea);
+  const openSheet = useApp((s) => s.openSheet);
+  const ref = useRef<HTMLLIElement>(null);
+  const isSel = selected?.index === area.index;
+  useEffect(() => {
+    if (isSel && selected?.from === "map") ref.current?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
+  }, [isSel, selected]);
+  // two fixed lines: the journey, then the neighbourhood facts (no line can end on a separator)
+  const facts = [journeyText(area, targets), [walk != null ? `walkability ${walk}` : "", areaSize(area.areaKm2, manifest.units === "imperial")].filter(Boolean).join(" · ")].filter(Boolean);
+  return (
+    <li ref={ref} className={`area ${isSel ? "sel" : ""}`}>
+      <button className="area-main" aria-pressed={isSel} onClick={() => selectArea(isSel ? null : area.index, "list")}>
+        <b>{name}</b>
+        <small>
+          {facts.map((f) => (
+            <span key={f}>{f}</span>
+          ))}
+        </small>
+      </button>
+      <button className="btn primary" aria-label={homesIn(name)} onClick={() => openSheet({ kind: "homes", index: area.index })}>
+        Homes
+      </button>
+    </li>
+  );
+}
+
+/** When nothing matches: say why, and offer to loosen each neighbourhood choice in one tap. */
+function EmptyHelp({ manifest }: { manifest: RegionManifest }) {
+  const filters = useApp((s) => s.search.filters);
+  const setFilters = useApp((s) => s.setFilters);
+  const criteria = useMemo(() => buildCriteria(manifest), [manifest]);
+  const on = activeCriteria(filters, criteria);
+  if (!on.length) return null;
+  return (
+    <div className="btn-row">
+      {on.map(({ criterion, value }) => {
+        const to = relaxed(criterion, value);
+        return (
+          <button key={criterion.id} className="btn" onClick={() => setFilters(withLevel(filters, criterion, to))}>
+            {to > 0 ? `Loosen to “${chipText(criterion, to)}”` : `Drop “${chipText(criterion, value)}”`}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+export function AreasView({ manifest }: { manifest: RegionManifest }) {
+  const status = useApp((s) => s.status);
+  const result = useApp((s) => s.result);
+  const error = useApp((s) => s.error);
+  const search = useApp((s) => s.search);
+  const setView = useApp((s) => s.setView);
+  const shareUrl = useApp((s) => s.shareUrl);
+  const [copied, setCopied] = useState(false);
+
+  if (!result && status === "error" && error)
+    return (
+      <div className="areas" role="alert">
+        <h2 className="view-title">That search didn’t work</h2>
+        <p className="lede">{error}</p>
+        <button className="btn primary wide" onClick={() => setView("search")}>
+          Change the search
+        </button>
+      </div>
+    );
+  if (!result)
+    return (
+      <div className="areas">
+        <h2 className="view-title">{canRun(search) ? "Working it out…" : "No search yet"}</h2>
+        {!canRun(search) && (
+          <>
+            <p className="lede">Answer three questions and your areas appear here.</p>
+            <button className="btn primary wide" onClick={() => setView("search")}>
+              Start a search
+            </button>
+          </>
+        )}
+      </div>
+    );
+
+  const { main, pockets } = splitAreas(result.areas);
+  const warnings = [...new Set([...result.targets.flatMap((t) => t.warnings), ...(result.warnings ?? [])])];
+  const n = result.parts ? main.length : 0;
+  return (
+    <div className="areas" aria-live="polite" aria-busy={status === "running"}>
+      <h2 className="view-title">{n === 0 ? "Nowhere matches yet" : n === 1 ? "1 area matches" : `${n} areas match`}</h2>
+      {status === "error" && error && <p className="hint warn">{error}</p>}
+      {n === 0 && (
+        <>
+          <p className="lede">{result.emptyBecause}</p>
+          <EmptyHelp manifest={manifest} />
+        </>
+      )}
+      {warnings.map((w) => (
+        <p key={w} className="hint warn">
+          {w}
+        </p>
+      ))}
+      {n > 0 && (
+        <ul className="area-list">
+          {main.map((a) => (
+            <AreaCard key={a.index} area={a} manifest={manifest} />
+          ))}
+        </ul>
+      )}
+      {pockets.length > 0 && (
+        <details className="more pockets">
+          <summary>
+            Plus {pockets.length} small {pockets.length === 1 ? "pocket" : "pockets"}
+          </summary>
+          <ul className="area-list">
+            {pockets.map((a) => (
+              <AreaCard key={a.index} area={a} manifest={manifest} />
+            ))}
+          </ul>
+        </details>
+      )}
+      <div className="btn-row">
+        <button
+          className="btn"
+          onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(shareUrl());
+            } catch {
+              // no clipboard (permissions, or not a secure page): the address bar has the same link
+              useApp.setState({ notice: { text: "Couldn’t copy the link. It’s in your browser’s address bar." } });
+              return;
+            }
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+          }}
+        >
+          <Icon name="link" size={18} /> {copied ? "Link copied" : "Copy link"}
+        </button>
+        <button className="btn" onClick={() => setView("saved")}>
+          <Icon name="saved" size={18} /> Save
+        </button>
+      </div>
+      <p className="hint">Worked out in your browser in {(result.stats.ms / 1000).toFixed(1)} s.</p>
+    </div>
+  );
+}

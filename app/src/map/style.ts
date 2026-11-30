@@ -2,17 +2,11 @@ import { layers, namedFlavor } from "@protomaps/basemaps";
 import type { RegionManifest } from "@homearea/engine";
 import type { StyleSpecification } from "maplibre-gl";
 
-export const INK = "#1B2A33";
-export const MAGENTA = "#B0306A";
-export const MODE_COLOURS: Record<string, string> = {
-  walk: "#1D4ED8",
-  cycle: "#7C3AED",
-  drive: "#A16207",
-  bus: "#0E7490",
-  coach: "#0E7490",
-  train: "#0E7490",
-  transit: "#0E7490",
-};
+export const INK = "#2A2233";
+/** The one action colour: buttons, and the answer on the map (both are things you can tap). */
+export const ACTION = "#4338F0";
+/** "Ruled out by your neighbourhood choices": a quiet plum-grey, never louder than the answer. */
+export const RULED_OUT = "#8A7F8E";
 
 /** Decile 1 (most deprived) .. 10 (least deprived): rust through pale to deep teal. */
 export const DECILE_COLOURS = ["#8C2D04", "#B5470B", "#D66E2C", "#E9A06A", "#F2CFA8", "#CFE3DC", "#93C6B7", "#5BA394", "#2F7F72", "#155E54"];
@@ -32,7 +26,8 @@ export function decileColourExpr(indicator: string): unknown {
 }
 
 export function buildStyle(m: RegionManifest, base: string): StyleSpecification {
-  const flavor = { ...namedFlavor("light"), background: "#E9EEEA", earth: "#F4F7F4", water: "#BFD6DE", park_a: "#DCE8DA", park_b: "#D3E3D1" };
+  // pale and warm, so the only strong colour on the map is the answer
+  const flavor = { ...namedFlavor("light"), background: "#C9DDEA", earth: "#FBF4EC", water: "#C9DDEA", park_a: "#E4ECD9", park_b: "#DCE7D0" };
   const all = layers("basemap", flavor, { lang: "en" });
   const baseLayers = all.filter((l) => l.type !== "symbol");
   const labels = all.filter((l) => l.type === "symbol");
@@ -84,22 +79,4 @@ export function buildStyle(m: RegionManifest, base: string): StyleSpecification 
       ...labels,
     ] as StyleSpecification["layers"],
   };
-}
-
-/** 16x16 diagonal hatch for the result area, drawn in survey ink. */
-export function hatchImage(): ImageData {
-  const size = 16;
-  const data = new Uint8ClampedArray(size * size * 4);
-  for (let y = 0; y < size; y++)
-    for (let x = 0; x < size; x++) {
-      const d = (x + y) % 8;
-      if (d === 0 || d === 1) {
-        const i = (y * size + x) * 4;
-        data[i] = 0x1b;
-        data[i + 1] = 0x2a;
-        data[i + 2] = 0x33;
-        data[i + 3] = d === 0 ? 150 : 70;
-      }
-    }
-  return new ImageData(data, size, size);
 }

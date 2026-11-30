@@ -55,7 +55,8 @@ export interface RegionManifest {
   };
   /** Optional: regions without it can't filter or shade by walkability. */
   walkability?: WalkabilityMeta;
-  geocode: { postcodes: string; names: string };
+  /** `near`: places by map cell, for naming result areas (optional; older data lacks it) */
+  geocode: { postcodes: string; names: string; near?: { path: string; cellLon: number; cellLat: number } };
   basemap: { file: string; glyphs: string; sprite: string; maxzoom: number };
   portals: ("zoopla" | "rightmove" | "onthemarket")[];
   attribution: { text: string; url?: string }[];

@@ -28,6 +28,14 @@ const api = {
       return { ok: false, error: e instanceof Error ? e.message : String(e) };
     }
   },
+  /** Mean walkability per area of the last result (null when the region has none). */
+  async areaWalkability(): Promise<(number | null)[] | null> {
+    try {
+      return (await engine?.areaWalkability()) ?? null;
+    } catch {
+      return null; // a nicety: the result stands without it
+    }
+  },
 };
 
 export type EngineApi = typeof api;

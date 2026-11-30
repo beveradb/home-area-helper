@@ -4,6 +4,10 @@
 - ``geocode/names/<kk>.json``: ``[[name, kind, lon, lat, rank, context], ...]`` sorted by rank
   descending, where ``kk`` is the first two characters of a normalised word of the name; each
   entry is listed under every word so "waverley" finds "Edinburgh Waverley".
+- ``geocode/near/<ix>_<iy>.json``: ``[[name, kind, lon, lat, rank], ...]`` sorted by rank
+  descending: the places (not stations etc.) whose point falls in the map cell
+  ``ix = floor(lon / NEAR_CELL_LON)``, ``iy = floor(lat / NEAR_CELL_LAT)``. The app uses it to
+  name result areas ("Headingley") without a reverse-geocoding service.
 """
 
 from __future__ import annotations
@@ -26,6 +30,9 @@ PLACE_RANK = {"city": 100_000, "town": 20_000, "suburb": 5_000, "quarter": 3_000
               "neighbourhood": 500, "hamlet": 100}
 POI_RANK = {"station": 30_000, "university": 15_000, "hospital": 8_000}
 CONTEXT_KINDS = {"city", "town"}
+NEAR_CELL_LON = 0.5
+NEAR_CELL_LAT = 0.25
+NEAR_META = {"path": "geocode/near/{cell}.json", "cellLon": NEAR_CELL_LON, "cellLat": NEAR_CELL_LAT}
 
 
 def normalise(text: str) -> str:
@@ -180,3 +187,24 @@ def write_gazetteer(entries: list[list], out_dir: Path) -> dict:
         items.sort(key=lambda e: -e[4])
         (names_dir / f"{k}.json").write_text(json.dumps(items, separators=(",", ":"), ensure_ascii=False))
     return {"names": len(entries), "shards": len(shards)}
+
+
+def near_cell(lon: float, lat: float) -> str:
+    return f"{math.floor(lon / NEAR_CELL_LON)}_{math.floor(lat / NEAR_CELL_LAT)}"
+
+
+def write_near(entries: list[list], out_dir: Path) -> dict:
+    """Places by map cell, for naming areas. Coordinates are rounded to ~10 m."""
+    cells: dict[str, list[list]] = defaultdict(list)
+    for e in entries:
+        if e[1] in PLACE_RANK:
+            cells[near_cell(e[2], e[3])].append([e[0], e[1], round(e[2], 4), round(e[3], 4), e[4]])
+    near_dir = out_dir / "geocode" / "near"
+    if near_dir.exists():
+        for old in near_dir.glob("*.json"):
+            old.unlink()
+    near_dir.mkdir(parents=True, exist_ok=True)
+    for k, items in cells.items():
+        items.sort(key=lambda e: -e[4])
+        (near_dir / f"{k}.json").write_text(json.dumps(items, separators=(",", ":"), ensure_ascii=False))
+    return {"nearPlaces": sum(len(v) for v in cells.values()), "nearCells": len(cells)}

@@ -220,7 +220,12 @@
  },
  "geocode": {
   "postcodes": "geocode/pc/{outward}.json",
-  "names": "geocode/names/{key}.json"
+  "names": "geocode/names/{key}.json",
+  "near": {
+   "path": "geocode/near/{cell}.json",
+   "cellLon": 0.5,
+   "cellLat": 0.25
+  }
  },
  "basemap": {
   "file": "basemap/none.pmtiles",

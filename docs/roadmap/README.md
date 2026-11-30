@@ -16,7 +16,7 @@ infrastructure stand right now, start with the latest handoff in `docs/handoff/`
 | 3 | All the old modes (bus, coach, train) | **Not yet**: shown as "coming soon" | [02-public-transport.md](02-public-transport.md) |
 | 4 | Research and plan more countries: USA state by state (South Carolina first), Europe | **Started**: starting points only | [05-new-regions.md](05-new-regions.md) |
 | — | (later) Revisit Target Cities as "City Finder" | Designed, not built | [06-city-finder.md](06-city-finder.md) |
-| — | (2026-11-29) Better UX design | **Next**: a dedicated session on Fable with `/ux`; Andrew's answers recorded | [01-ux-redesign.md](01-ux-redesign.md) |
+| — | (2026-11-29) Better UX design | Built 2026-11-29: "Guided cards" (three questions, named areas, one-colour answer) | [01-ux-redesign.md](01-ux-redesign.md) |
 | — | (2026-11-29) Walkability as an independent filter, from the walkable-streets-polyline project | Done 2026-11-29 (own OSM score, Pearson 0.91 vs Walk Score) | [03-independent-criteria-and-walkability.md](03-independent-criteria-and-walkability.md) |
 | — | (2026-11-29) Delete the legacy app and data from hf1, with a backup | Done 2026-11-29 | `TechUnsynced/home-area-helper-legacy-hf1-backup-2026-11-29.tar.zst` in Dropbox |
 
