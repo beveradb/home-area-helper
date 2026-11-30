@@ -1,0 +1,121 @@
+"""Settings (every tunable default in one place) and per-region configuration."""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field, fields, replace
+
+ENV_PREFIX = "HAH_LISTINGS_"
+
+# Secrets are read from these bare environment variables and nowhere else.
+SECRET_ENV = {
+    "turnstile_secret": "TURNSTILE_SECRET",
+    "session_key": "SESSION_KEY",
+    "rentcast_key": "RENTCAST_KEY",
+    "ntfy_token": "NTFY_TOKEN",
+}
+
+
+@dataclass(frozen=True)
+class Settings:
+    # Cells and request shape
+    cell_deg: float = 0.05
+    max_cells: int = 16
+    max_upstream_calls: int = 4
+    deadline_s: float = 20
+    max_vertices: int = 2000
+    max_body_bytes: int = 64 * 1024
+    # Cache
+    cache_fresh_s: int = 12 * 3600
+    cache_stale_s: int = 7 * 86400
+    # Sessions and quotas (counted in upstream calls)
+    session_ttl_s: int = 30 * 60
+    session_quota: int = 30
+    ip_daily_quota: int = 120
+    # Politeness to sources
+    pace_s: float = 2.0
+    pace_jitter_s: float = 0.5
+    budget_redfin: int = 400
+    budget_realtor: int = 200
+    budget_rentcast_month: int = 50
+    breaker_steps_s: tuple[int, ...] = (3600, 6 * 3600, 24 * 3600)
+    source_cap: int = 350
+    upstream_timeout_s: float = 10
+    # Housekeeping
+    log_retention_days: int = 14
+    cors_origins: tuple[str, ...] = (
+        "https://homearea.info",
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:4173",
+    )
+    db: str = "/data/listings.sqlite"
+    # Development mode: any non-empty Turnstile token is accepted when no secret is set.
+    dev: bool = False
+    # When set, siteverify's `hostname` must be one of these.
+    turnstile_hostnames: tuple[str, ...] = ()
+    ntfy_url: str = "https://notify.beveradb.com/homelab-andrew"
+    # Secrets: environment only, never shown in repr or logs.
+    turnstile_secret: str | None = field(default=None, repr=False)
+    session_key: str | None = field(default=None, repr=False)
+    rentcast_key: str | None = field(default=None, repr=False)
+    ntfy_token: str | None = field(default=None, repr=False)
+
+    def budget(self, source: str) -> tuple[int | None, str]:
+        """The request budget for a source and its window ("day" or "month")."""
+        if source == "rentcast":
+            return self.budget_rentcast_month, "month"
+        return getattr(self, f"budget_{source}", None), "day"
+
+
+def _parse(raw: str, default: object) -> object:
+    if isinstance(default, bool):
+        return raw.strip().lower() in ("1", "true", "yes", "on")
+    if isinstance(default, int):
+        return int(raw)
+    if isinstance(default, float):
+        return float(raw)
+    if isinstance(default, tuple):
+        parts = [p.strip() for p in raw.split(",") if p.strip()]
+        if default and isinstance(default[0], int):
+            return tuple(int(p) for p in parts)
+        return tuple(parts)
+    return raw
+
+
+def load_settings(env: dict[str, str] | None = None) -> Settings:
+    """Defaults overridden by HAH_LISTINGS_<FIELD> variables; secrets from their own names."""
+    env = os.environ if env is None else env
+    base = Settings()
+    changes: dict[str, object] = {}
+    for f in fields(Settings):
+        if f.name in SECRET_ENV:
+            value = (env.get(SECRET_ENV[f.name]) or "").strip()
+            if value:
+                changes[f.name] = value
+            continue
+        raw = env.get(ENV_PREFIX + f.name.upper())
+        if raw is not None and raw != "":
+            changes[f.name] = _parse(raw, getattr(base, f.name))
+    return replace(base, **changes)
+
+
+@dataclass(frozen=True)
+class RegionConfig:
+    id: str
+    bbox: tuple[float, float, float, float]  # west, south, east, north
+    adapters: list[str]
+    redfin_market: str | None
+    currency: str
+
+
+REGIONS: dict[str, RegionConfig] = {
+    # South Carolina plus a 30-mile buffer.
+    "us-sc": RegionConfig(
+        id="us-sc",
+        bbox=(-83.9, 31.6, -78.0, 35.7),
+        adapters=["redfin", "realtor", "rentcast"],
+        redfin_market="south-carolina",
+        currency="USD",
+    ),
+}

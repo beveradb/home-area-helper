@@ -39,6 +39,18 @@ jobs:
       - run: uv sync -p 3.13
       - run: uv run pytest -m "not network" --cov=hah --cov-report=term
 
+  listings:
+    name: Listings service (pytest, recorded fixtures only)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: listings
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync -p 3.12
+      - run: uv run pytest --cov=hah_listings --cov-report=term --cov-fail-under=80
+
   e2e:
     name: End-to-end (Playwright, committed Peterborough test region)
     runs-on: ubuntu-latest
