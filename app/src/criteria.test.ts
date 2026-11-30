@@ -3,6 +3,7 @@ import { describe, expect, test } from "vitest";
 import { type AreaInfo } from "@homearea/engine";
 import { inPolygon, nameAreas, relativeName, type NearPlace } from "./areaNames";
 import { activeCriteria, buildCriteria, chipText, getLevel, indicatorsNote, levelLabel, levelsFor, relaxed, scaleWords, withLevel } from "./criteria";
+import { zonesCredit } from "./map/style";
 import { noFilters, newTarget } from "./state/types";
 import { areaChip, areaSize, clock, comingSoon, homesIn, journeyText, modeLabel, neighbourhoodChip, t, targetChip } from "./words";
 
@@ -147,6 +148,8 @@ describe("criteria wording comes from the manifest", () => {
     expect(chipText(h, 6)).toBe("Hardship: lower half");
     expect(neighbourhoodChip({ walkability: 70, deprivation: { overall: 6 } }, criteria, "en-US")).toBe("Very walkable, Hardship: lower half");
     expect(indicatorsNote(us)).toBeNull(); // the indicator explains itself
+    expect(zonesCredit(us)).toBe("homearea.info index"); // the map's corner credits this region's data
+    expect(zonesCredit(manifest)).toBe("IoD2025 · WIMD 2025 · SIMD 2020v2 (OGL)");
     expect(scaleWords(us, "overall")).toEqual(["Most hardship", "Least hardship"]);
     // featured: false is respected even for an id the fallback list would feature
     const hidden = buildCriteria({ ...us, zones: { ...us.zones, indicators: [{ ...us.zones.indicators[0], featured: false }] } } as RegionManifest);

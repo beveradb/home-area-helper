@@ -9,6 +9,7 @@ import { exampleFor } from "../examples";
 import { saveSearch } from "../state/saved";
 import { canRun, kindOf, readyToRun, toQuery, useApp } from "../state/store";
 import { newTarget, noFilters } from "../state/types";
+import { targetChip } from "../words";
 import { AreaEditor } from "./AreaEditor";
 import { AreasView, splitAreas } from "./AreasView";
 import { Chips } from "./Chips";
@@ -344,6 +345,7 @@ const usManifest = {
   ...manifest,
   id: "us-sc",
   name: "South Carolina",
+  bbox: [-83.9, 31.6, -78.0, 35.7],
   locale: "en-US",
   portals: [],
   zones: {
@@ -383,6 +385,7 @@ describe("a region with its own words (South Carolina)", () => {
     const u = userEvent.setup();
     render(<StepFlow manifest={usManifest} />);
     expect(screen.getByRole("button", { name: /Yes, one place/ })).toHaveTextContent("Work, a school, a hospital");
+    expect(screen.getByRole("button", { name: /See an example first/ })).toHaveTextContent("Within a 20 minute bike ride of the College of Charleston, very walkable");
     await u.click(screen.getByRole("button", { name: /Yes, one place/ }));
     expect(screen.getByRole("combobox", { name: "Where do you need to get to?" })).toHaveAttribute("placeholder", "ZIP code, city or town");
     expect(screen.getAllByRole("checkbox").map((c) => (c as HTMLInputElement).labels?.[0]?.textContent?.trim())).toEqual(["Walk", "Bike", "Drive"]);
@@ -543,6 +546,11 @@ describe("Where are you looking?", () => {
     expect(exampleFor({ id: "gb", bbox: [-8.7, 49.8, 1.8, 60.9] })?.caption).toMatch(/Leeds station/);
     expect(exampleFor({ id: "gb", bbox: [-0.275, 52.56, -0.225, 52.59] })).toBeUndefined(); // the cut-down test region
     expect(exampleFor({ id: "nowhere", bbox: [0, 0, 1, 1] })).toBeUndefined();
+    const sc = exampleFor({ id: "us-sc", bbox: [-83.9, 31.6, -78.0, 35.7] })!;
+    expect(sc.caption).toBe("Within a 20 minute bike ride of the College of Charleston, very walkable");
+    expect(targetChip(sc.search.targets[0], usManifest)).toBe("20 min bike ride to College of Charleston");
+    expect(sc.search.filters).toEqual({ deprivation: {}, walkability: 70 });
+    expect(exampleFor({ id: "us-sc", bbox: [-0.275, 52.56, -0.225, 52.59] })).toBeUndefined();
   });
 });
 
