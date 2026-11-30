@@ -63,3 +63,40 @@ cd app && npx playwright test e2e/prod.spec.ts --config playwright.prod.config.t
   stale "0 results" string; its real count is the "N of M" badge on the map. Re-check these
   if a portal changes its URL scheme.
 - Deprivation deciles are relative within each nation.
+
+## Listings service (`listings/`)
+
+Homes for sale or to rent inside a polygon, for regions whose portals take no drawn area
+(design: `docs/superpowers/specs/2026-11-30-listings-service-design.md`; service notes:
+`listings/README.md`).
+
+| Thing | Where |
+|---|---|
+| Public address | `https://listings.homearea.info` (HomeFanless2 Cloudflare tunnel → `http://homearea-listings:8080`) |
+| Host | hf2 (`ssh homefanless2local`), Compose project `/home/andrew/services`, container `homearea-listings`, volume `homearea-listings-data` (SQLite cache and counters) |
+| Secrets | `/home/andrew/services/homearea-listings.env` on hf2 (mode 600, not in git): `TURNSTILE_SECRET`, `SESSION_KEY`, `NTFY_TOKEN`; optional `RENTCAST_KEY` |
+| Human check | Cloudflare Turnstile widget "homearea listings" (personal account). Site key `0x4AAAAAAGaPe-iw1hojtmwr` (public); hostnames `homearea.info`, `localhost`, `127.0.0.1` |
+| Alerts | ntfy topic `homelab-andrew`: a source blocked, a budget past 80%, all sources down |
+
+It runs on hf2, not hf1, because `home-servers-config` says hf1 is saturated; both share the
+home connection, so sources see the same residential address.
+
+Redeploy after changing `listings/`:
+
+```bash
+cd listings
+rsync -a --delete --exclude .venv --exclude .pytest_cache --exclude .coverage --exclude __pycache__ \
+  ./ homefanless2local:/home/andrew/services/homearea-listings/
+ssh homefanless2local 'cd /home/andrew/services && docker compose build homearea-listings && docker compose up -d homearea-listings'
+curl -s https://listings.homearea.info/healthz      # {"ok":true,"sources":{"redfin":"ok"}}
+```
+
+Watching it: `ssh homefanless2local 'docker logs --tail 50 homearea-listings'` (one line per
+lookup). `/healthz` shows each source as `ok`, `open` (blocked, backing off) or `budget`
+(daily budget spent). A blocked source recovers by itself after 1 h, then 6 h, then 24 h;
+don't work around a block. To stop everything: `docker compose stop homearea-listings`.
+The site keeps working without it; only homes on the map go away.
+
+Verified 2026-11-30: a real Turnstile token from a page on `localhost` got a session, and
+lookups for a Charleston polygon with a hole returned 29 homes for sale (filtered to under
+$900k and 2+ beds) and 87 rentals from Redfin, none in the hole or outside, in 6–8 s uncached.
