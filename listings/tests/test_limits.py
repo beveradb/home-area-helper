@@ -76,6 +76,24 @@ def test_budget_daily_and_monthly():
     assert limits.budget_ok("unknown-source") is True and limits.spend("unknown-source") is False
 
 
+def test_rentcast_budget_is_per_calendar_month_utc():
+    from datetime import datetime, timezone
+
+    assert Settings().budget("rentcast") == (50, "month")
+    assert Settings().budget("realtor") == (200, "day") and Settings().budget("redfin") == (400, "day")
+    limits, clock = make()
+    clock.now = datetime(2027, 1, 31, 23, 59, 30, tzinfo=timezone.utc).timestamp()
+    crossed = [limits.spend("rentcast") for _ in range(50)]
+    assert crossed.index(True) == 39 and crossed.count(True) == 1  # the 40th call is 80% of 50
+    assert limits.budget_ok("rentcast") is False
+    clock.now += 29  # 23:59:59 on the last day of the month
+    assert limits.budget_ok("rentcast") is False
+    clock.now += 1  # 1 February, 00:00:00 UTC
+    assert limits.budget_ok("rentcast") is True
+    assert limits.spend("rentcast") is False and limits.store.get("budget:rentcast", "2027-02") == 1
+    assert limits.store.get("budget:rentcast", "2027-01") == 50  # January's count is kept, not reused
+
+
 def test_breaker_steps_and_reset():
     limits, clock = make()
     assert limits.breaker_open("redfin") is False

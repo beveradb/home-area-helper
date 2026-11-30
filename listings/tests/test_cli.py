@@ -53,3 +53,51 @@ async def test_probe_reports_errors_and_unknowns(capsys):
 def test_main_runs_the_probe(capsys):
     respx.get(SALE_URL).respond(200, text="{}&&" + fixture_text("redfin_sale.json"))
     assert cli.main(["probe", "redfin", "--channel", "buy"]) == 0
+
+
+REALTOR_URL = "https://www.realtor.com/frontdoor/graphql"
+RENTCAST_SALE_URL = "https://api.rentcast.io/v1/listings/sale"
+RENTCAST_RENT_URL = "https://api.rentcast.io/v1/listings/rental/long-term"
+
+
+@respx.mock
+async def test_probe_realtor(tmp_path, capsys):
+    import json
+
+    route = respx.post(REALTOR_URL).mock(
+        side_effect=lambda request: respx.MockResponse(
+            200, text=fixture_text("realtor_rent.json" if "for_rent" in request.content.decode() else "realtor_sale.json")
+        )
+    )
+    code = await cli.probe(args("realtor", "--save", str(tmp_path), "--pause", "12", "--max-price", "5000000"), no_sleep)
+    assert code == 0 and route.call_count == 2 and no_sleep.calls == [12.0]
+    first = json.loads(route.calls[0].request.content)
+    assert first["variables"] == {"coordinates": [-79.925, 32.775], "radius": "2.3mi", "offset": 0}
+    assert "list_price: { max: 5000000 }" in first["query"]
+    assert json.loads((tmp_path / "realtor_sale.raw").read_text())["data"]["homeSearch"]["count"] == 5
+    out = capsys.readouterr().out
+    assert "buy: 5 homes, 5 inside the box, capped=False" in out
+    assert "rent: 5 homes, 5 inside the box" in out and "with photo: 4" in out
+
+
+@respx.mock
+async def test_probe_realtor_stops_at_a_block(capsys):
+    route = respx.post(REALTOR_URL).respond(403, text="denied")
+    assert await cli.probe(args("realtor"), no_sleep) == 3
+    assert route.call_count == 1 and "BLOCKED" in capsys.readouterr().out
+
+
+@respx.mock
+async def test_probe_rentcast_needs_its_key(monkeypatch, capsys):
+    sale = respx.get(RENTCAST_SALE_URL).respond(200, text=fixture_text("rentcast_sale.json"))
+    rent = respx.get(RENTCAST_RENT_URL).respond(200, text=fixture_text("rentcast_rent.json"))
+    assert await cli.probe(args("rentcast"), no_sleep) == 2
+    assert "rentcast is not configured" in capsys.readouterr().out
+    assert (sale.call_count, rent.call_count) == (0, 0)  # no key, no request
+    monkeypatch.setenv("RENTCAST_KEY", "rc-probe-key")
+    assert await cli.probe(args("rentcast", "--min-beds", "2"), no_sleep) == 0
+    assert (sale.call_count, rent.call_count) == (1, 1)
+    assert sale.calls.last.request.headers["x-api-key"] == "rc-probe-key"
+    assert sale.calls.last.request.url.params["bedrooms"] == "2:*"
+    out = capsys.readouterr().out
+    assert "buy: 3 homes, 2 inside the box, capped=False" in out and "rc-probe-key" not in out
