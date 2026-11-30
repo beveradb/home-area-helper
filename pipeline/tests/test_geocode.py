@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from hah.geocode import (add_context, build_postcodes, dedupe, normalise, postcode_key, read_places,
-                         shard_keys, write_gazetteer)
+                         shard_keys, write_gazetteer, write_near, near_cell)
 
 
 def test_normalise_and_keys():
@@ -68,3 +68,22 @@ def test_read_places_from_osm(tmp_path):
     assert kinds == {("Peterborough", "city"), ("Peterborough", "station"), ("Royston Hospital", "hospital")}
     city = next(e for e in entries if e[1] == "city")
     assert city[4] == 215700
+
+
+def test_write_near_groups_places_by_cell(tmp_path):
+    entries = [
+        ["Peterborough", "city", -0.24, 52.57, 100_000, ""],
+        ["Peterborough", "station", -0.25, 52.575, 30_000, ""],  # not a place: left out
+        ["Yaxley", "village", -0.26, 52.51, 1_000, "Peterborough"],
+        ["Woodston", "suburb", -0.2561234, 52.5612345, 5_000, "Peterborough"],
+        ["Leeds", "city", -1.55, 53.8, 100_000, ""],
+    ]
+    (tmp_path / "geocode/near").mkdir(parents=True)
+    (tmp_path / "geocode/near/stale.json").write_text("[]")
+    stats = write_near(entries, tmp_path)
+    assert stats == {"nearPlaces": 4, "nearCells": 2}
+    assert near_cell(-0.24, 52.57) == "-1_210"
+    cell = json.loads((tmp_path / "geocode/near/-1_210.json").read_text())
+    assert [e[0] for e in cell] == ["Peterborough", "Woodston", "Yaxley"]  # rank order
+    assert cell[1] == ["Woodston", "suburb", -0.2561, 52.5612, 5_000]  # rounded, no context
+    assert not (tmp_path / "geocode/near/stale.json").exists()

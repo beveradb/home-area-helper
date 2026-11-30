@@ -1,0 +1,63 @@
+import type { RegionManifest } from "@homearea/engine";
+import { useId, useMemo } from "react";
+import { buildCriteria, type Criterion, getLevel, levelLabel, levelsFor, withLevel } from "../criteria";
+import { useApp } from "../state/store";
+
+function LevelPicker({ criterion }: { criterion: Criterion }) {
+  const filters = useApp((s) => s.search.filters);
+  const setFilters = useApp((s) => s.setFilters);
+  const name = useId();
+  const value = getLevel(filters, criterion);
+  return (
+    <fieldset className="level scale-field" aria-labelledby={`${name}-l`}>
+      <div className="scale-head">
+        <span id={`${name}-l`}>{criterion.label}</span>
+        <span className="chosen">{levelLabel(criterion, value)}</span>
+      </div>
+      <div className="scale">
+        {levelsFor(criterion, value).map((l) => (
+          <label key={l.value} className="cell">
+            <input type="radio" name={name} aria-label={l.label} checked={value === l.value} onChange={() => setFilters(withLevel(filters, criterion, l.value))} />
+            <span aria-hidden>{l.short}</span>
+          </label>
+        ))}
+      </div>
+      <p className="ends" aria-hidden>
+        <span>{criterion.ends[0]}</span>
+        <span>{criterion.ends[1]}</span>
+      </p>
+      {criterion.help && <p className="hint">{criterion.help}</p>}
+      {criterion.missingIn.length > 0 && value > 0 && (
+        <p className="hint warn">Not published for {criterion.missingIn.join(" or ")}, so areas there are left out.</p>
+      )}
+    </fieldset>
+  );
+}
+
+/** Neighbourhood criteria for the whole search: a few up front, the rest behind "More detail". */
+export function NeighbourhoodEditor({ manifest }: { manifest: RegionManifest }) {
+  const filters = useApp((s) => s.search.filters);
+  const criteria = useMemo(() => buildCriteria(manifest), [manifest]);
+  const featured = criteria.filter((c) => c.featured);
+  const rest = criteria.filter((c) => !c.featured);
+  const nations = Object.values(manifest.zones.nations ?? {}).map((n) => n.name);
+  const restOn = rest.filter((c) => getLevel(filters, c) > 0).length;
+  return (
+    <section className="editor" aria-label="Neighbourhood">
+      {featured.map((c) => (
+        <LevelPicker key={c.id} criterion={c} />
+      ))}
+      {rest.length > 0 && (
+        <details className="more" open={restOn > 0 || undefined}>
+          <summary>More detail{restOn ? ` (${restOn} set)` : ""}</summary>
+          {rest.map((c) => (
+            <LevelPicker key={c.id} criterion={c} />
+          ))}
+        </details>
+      )}
+      <p className="hint">
+        “Best” and “worst” compare neighbourhoods on official deprivation measures{nations.length > 1 ? `, within each nation (${nations.join(", ")}) separately` : ""}.
+      </p>
+    </section>
+  );
+}

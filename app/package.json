@@ -1,6 +1,6 @@
 {
   "name": "@homearea/app",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,7 +12,7 @@
     "e2e": "playwright test"
   },
   "dependencies": {
-    "@fontsource/atkinson-hyperlegible-next": "^5.3.0",
+    "@fontsource-variable/nunito": "^5.3.0",
     "@homearea/engine": "^2.0.0",
     "@protomaps/basemaps": "^5.7.2",
     "comlink": "^4.4.2",

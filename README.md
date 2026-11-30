@@ -3,6 +3,18 @@
 **https://homearea.info**: find where to live by commute, walkability and neighbourhood,
 then search those areas for homes on Zoopla, Rightmove or OnTheMarket.
 
+![The Areas screen on a desktop: named areas listed beside a map where they are the only strong colour](docs/images/areas-desktop.jpg)
+
+<p>
+  <img src="docs/images/questions-phone.jpg" alt="The first of three questions on a phone" width="260">
+  <img src="docs/images/areas-phone.jpg" alt="The Areas screen on a phone: the map above a card per area" width="260">
+</p>
+
+You answer three questions (is there somewhere you need to get to, where and how, and what the
+neighbourhood should be like). The map then shows where you could live as named areas, and each
+area's **Homes** button opens it on a property site. There is no "run" button: the map follows
+your answers.
+
 Use any mix of three criteria:
 - **Commute:** the places you need to get to (a workplace, a station, a school) and how long
   you're willing to travel to arrive there by 9am (walking, cycling, driving; public
@@ -13,9 +25,9 @@ Use any mix of three criteria:
   of the official domains (income, crime, health, education, access to services, housing,
   living environment).
 
-Without a commute, search around a town ("the most walkable parts of Bristol") or across the
-map view. The site draws the area that meets everything you chose, and gives you a
-property-portal link for each part of it, so you can set up alerts for new listings there.
+Without a commute, look around a town ("the most walkable parts of Bristol") or across the
+area the map shows. The site draws the areas that meet everything you chose, names them, and
+gives you a property-portal link for each one, so you can set up alerts for new listings there.
 
 It covers Great Britain: England (IoD2025), Wales (WIMD 2025) and Scotland (SIMD 2020v2).
 
@@ -42,6 +54,7 @@ author's home server) is down. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 | `pipeline/` | `hah` CLI: build, serve and publish region data ([docs/PIPELINE.md](docs/PIPELINE.md)) |
 | `engine/` | Routing, rasters, contours, portal links; unit tests and the accuracy benchmark |
 | `app/` | The website; unit tests and Playwright end-to-end tests |
+| `PRODUCT.md`, `DESIGN.md` | Who the site is for and what it must do; the design system the UI follows |
 | `docs/` | Architecture, data contract, operations, accuracy, adding regions, legacy app; **`docs/roadmap/`** (what's next) and **`docs/handoff/`** (latest session handoff) |
 
 ## Development

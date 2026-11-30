@@ -19,6 +19,10 @@ Static site + browser routing engine + offline data pipeline. Start with the new
   (see the regression test in `dijkstra.test.ts`).
 - Before changing speeds or tuning, run the accuracy benchmark (`docs/ACCURACY.md`) and record
   before/after.
+- **UI:** read `PRODUCT.md` and `DESIGN.md` before UI work. Neighbourhood criteria are
+  data-driven (`app/src/criteria.ts`): add indicators in the pipeline, not in components. The
+  one action colour (indigo) marks only things you can press, including the answer on the map.
+  Every control is at least 44 px (`app/e2e/mobile.spec.ts` checks it).
 - Tests: `npm test` (engine + app), `cd pipeline && uv run pytest`, `cd app && npx playwright test`.
 - Big local data lives in `~/Projects/beveradb/hah-data-cache` (sources) and `pipeline/out*`
   (builds, git-ignored). The legacy app and its recovered data: `~/Projects/beveradb/home-area-helper-hf1`.

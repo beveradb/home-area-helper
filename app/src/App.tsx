@@ -1,105 +1,162 @@
-import { useEffect, useMemo } from "react";
-import { About } from "./components/About";
-import { Results } from "./components/Results";
-import { Neighbourhood } from "./components/Neighbourhood";
-import { Saved } from "./components/Saved";
-import { SearchArea } from "./components/SearchArea";
-import { TargetCard } from "./components/TargetCard";
+import { useEffect, useMemo, useRef } from "react";
+import { AreaEditor } from "./components/AreaEditor";
+import { AreasView } from "./components/AreasView";
+import { Chips } from "./components/Chips";
+import { CommuteEditor } from "./components/CommuteEditor";
+import { HomesSheet } from "./components/HomesSheet";
+import { Icon } from "./components/Icon";
+import { InfoSheet } from "./components/InfoSheet";
+import { NeighbourhoodEditor } from "./components/NeighbourhoodEditor";
+import { SavedView } from "./components/SavedView";
+import { SearchSummary } from "./components/SearchSummary";
+import { Sheet } from "./components/Sheet";
+import { StepFlow } from "./components/StepFlow";
+import { TabBar } from "./components/TabBar";
+import { WhySheet } from "./components/WhySheet";
 import { MapView } from "./map/MapView";
-import { canRun, toQuery, useApp } from "./state/store";
+import { canRun, isPending, readyToRun, toQuery, useApp } from "./state/store";
+
+function Sheets() {
+  const sheet = useApp((s) => s.sheet);
+  const manifest = useApp((s) => s.manifest);
+  const targets = useApp((s) => s.search.targets);
+  const openSheet = useApp((s) => s.openSheet);
+  if (!sheet || !manifest) return null;
+  const close = () => openSheet(null);
+  if (sheet.kind === "homes") return <HomesSheet index={sheet.index} onClose={close} />;
+  if (sheet.kind === "why") return <WhySheet manifest={manifest} onClose={close} />;
+  if (sheet.kind === "info") return <InfoSheet manifest={manifest} onClose={close} />;
+  if (sheet.kind === "neighbourhood")
+    return (
+      <Sheet title="Neighbourhood" onClose={close} variant="edit">
+        <NeighbourhoodEditor manifest={manifest} />
+      </Sheet>
+    );
+  if (sheet.kind === "area")
+    return (
+      <Sheet title="Where to look" onClose={close} variant="edit">
+        <AreaEditor label="Only look around this place" />
+      </Sheet>
+    );
+  const i = targets.findIndex((t) => t.id === sheet.id);
+  if (i < 0) return null;
+  return (
+    <Sheet title={targets[i].label ? `Getting to ${targets[i].label}` : "A place you need to get to"} onClose={close} variant="edit">
+      <CommuteEditor target={targets[i]} index={i} manifest={manifest} canRemove />
+    </Sheet>
+  );
+}
 
 export function App() {
   const init = useApp((s) => s.init);
   const manifest = useApp((s) => s.manifest);
   const regionError = useApp((s) => s.regionError);
   const search = useApp((s) => s.search);
+  const fallbackOk = useApp((s) => s.fallbackOk);
   const status = useApp((s) => s.status);
-  const autoRun = useApp((s) => s.autoRun);
   const resultFor = useApp((s) => s.resultFor);
   const run = useApp((s) => s.run);
-  const addTarget = useApp((s) => s.addTarget);
-  const setCombine = useApp((s) => s.setCombine);
-  const clear = useApp((s) => s.clear);
+  const view = useApp((s) => s.view);
+  const wizard = useApp((s) => s.wizard);
   const notice = useApp((s) => s.notice);
   const dismissNotice = useApp((s) => s.dismissNotice);
+  const openSheet = useApp((s) => s.openSheet);
+  const hasResult = useApp((s) => !!s.result);
 
   useEffect(() => {
     void init();
   }, [init]);
 
   const queryKey = useMemo(() => JSON.stringify(toQuery(search)), [search]);
-  const ready = canRun(search);
-  const stale = resultFor !== null && resultFor !== queryKey;
+  const ready = readyToRun(search, fallbackOk);
 
-  // After the first search, keep the map in step with the form (debounced).
+  // No run button: the map follows the search as soon as it can be answered (debounced).
   useEffect(() => {
-    if (!autoRun || !stale || !ready) return;
+    if (!manifest || !ready || resultFor === queryKey) return;
     const h = setTimeout(() => void run(), 350);
     return () => clearTimeout(h);
-  }, [autoRun, stale, ready, queryKey, run]);
+  }, [manifest, ready, queryKey, resultFor, run]);
 
+  // A search that can no longer run (its last place was removed) shouldn't leave a stale answer up.
+  useEffect(() => {
+    if (!canRun(search) && hasResult) useApp.setState({ result: null, resultFor: null, status: "idle", areaNames: {}, areaWalk: null, selectedArea: null });
+  }, [search, hasResult]);
+
+  // each screen starts at its top (the panel scrolls on desktop, the page on phones)
+  const panel = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    panel.current?.scrollTo?.(0, 0);
+    window.scrollTo?.(0, 0);
+  }, [view, wizard.step, wizard.active]);
+
+  const pending = useApp(isPending);
+  const busy = pending || status === "running";
+  const inWizard = wizard.active && view === "search";
+  // on a phone the map joins the questions once it has something to show
+  const live = view === "search" && (wizard.active ? wizard.step > 1 : true) && (hasResult || busy);
   return (
-    <div className="shell">
-      <aside className="panel">
-        <header className="brand">
-          <h1>Home Area Helper</h1>
-          <p>Find where to live by commute, walkability and neighbourhood (any mix of them), then search those areas for homes.</p>
-        </header>
+    <div className="shell" data-view={view} data-live={live ? "1" : undefined}>
+      <header className="top">
+        {inWizard && wizard.step > 1 && (
+          <button className="icon-btn back" onClick={() => useApp.getState().wizardGo(wizard.step === 3 ? 2 : 1)} aria-label="Back">
+            <Icon name="back" />
+          </button>
+        )}
+        <h1>Home Area Helper</h1>
+        {inWizard && <span className="step-count">Step {wizard.step} of 3</span>}
+        <button className="icon-btn" onClick={() => openSheet({ kind: "info" })} aria-label="How this works">
+          <Icon name="info" />
+        </button>
+      </header>
 
-        {notice && (
-          <div className="notice" role="status">
-            <p>{notice}</p>
-            <button className="icon-btn small" onClick={dismissNotice} aria-label="Dismiss">
-              ×
+      {notice && (
+        <div className="notice" role="status">
+          <p>{notice.text}</p>
+          {notice.undo && (
+            <button className="btn" onClick={notice.undo}>
+              Undo
+            </button>
+          )}
+          <button className="icon-btn" onClick={dismissNotice} aria-label="Dismiss">
+            <Icon name="close" />
+          </button>
+        </div>
+      )}
+
+      {manifest && view === "areas" && <Chips manifest={manifest} />}
+
+      <main className="map-wrap">
+        <MapView />
+        {busy && (
+          <p className="map-status" role="status">
+            Updating…
+          </p>
+        )}
+        {manifest && hasResult && (
+          <button className="map-why" onClick={() => openSheet({ kind: "why" })}>
+            <Icon name="layers" size={18} /> Why these areas?
+          </button>
+        )}
+      </main>
+
+      <div className="panel" ref={panel}>
+        {regionError && (
+          <div className="card" role="alert">
+            <p className="error">{regionError}</p>
+            <button className="btn primary" onClick={() => void init()}>
+              Try again
             </button>
           </div>
         )}
+        {!manifest && !regionError && !inWizard && <p className="lede">Loading map data…</p>}
+        {view === "search" && wizard.active && !regionError && <StepFlow manifest={manifest} />}
+        {manifest && view === "search" && !wizard.active && <SearchSummary manifest={manifest} />}
+        {manifest && view === "areas" && <AreasView manifest={manifest} />}
+        {manifest && view === "saved" && <SavedView />}
+      </div>
 
-        {regionError && <p className="error">{regionError}</p>}
-        {!manifest && !regionError && <p className="hint">Loading map data…</p>}
-
-        {manifest && (
-          <>
-            {search.targets.map((t, i) => (
-              <TargetCard key={t.id} target={t} index={i} manifest={manifest} canRemove={search.targets.length > 1} />
-            ))}
-            <div className="target-actions">
-              <button className="btn ghost" onClick={addTarget}>
-                Add another place
-              </button>
-              {search.targets.length > 1 && (
-                <div className="seg" role="radiogroup" aria-label="Combine places">
-                  <button role="radio" aria-checked={search.combine === "all"} className={search.combine === "all" ? "on" : ""} onClick={() => setCombine("all")}>
-                    Near all of them
-                  </button>
-                  <button role="radio" aria-checked={search.combine === "any"} className={search.combine === "any" ? "on" : ""} onClick={() => setCombine("any")}>
-                    Near any of them
-                  </button>
-                </div>
-              )}
-            </div>
-            <SearchArea />
-            <Neighbourhood manifest={manifest} />
-            <div className="run-row">
-              <button className="btn primary" disabled={!ready || status === "running"} onClick={() => void run()}>
-                {status === "running" ? "Working it out…" : stale || !resultFor ? "Show where I could live" : "Up to date"}
-              </button>
-              {(resultFor || search.area || search.targets.some((t) => t.label)) && (
-                <button className="btn ghost" onClick={clear}>
-                  Start again
-                </button>
-              )}
-            </div>
-            <Results />
-            <Saved />
-            <About />
-          </>
-        )}
-      </aside>
-      <main className="map-wrap">
-        <MapView />
-        {status === "running" && <div className="map-busy" aria-hidden />}
-      </main>
+      <TabBar />
+      <Sheets />
     </div>
   );
 }

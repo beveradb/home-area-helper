@@ -167,6 +167,19 @@ const BUILDERS: Record<PortalId, (enc: string, p: PropertyPrefs) => string> = {
   onthemarket: onthemarketUrl,
 };
 
+/** Links for one polygon of a result (one area), one per portal that can take it. */
+export function areaLinks(rings: Position[][], prefs: PropertyPrefs, portals: PortalId[] = ["zoopla", "rightmove", "onthemarket"]): { portal: PortalId; url: string }[] {
+  const out: { portal: PortalId; url: string }[] = [];
+  for (const portal of portals) {
+    try {
+      out.push({ portal, url: BUILDERS[portal](fitPolygon(rings, POLYLINE_BUDGET[portal]).encoded, prefs) });
+    } catch {
+      // a polygon that can't be simplified enough gets no link for this portal
+    }
+  }
+  return out;
+}
+
 export function portalLinks(result: MultiPolygon, prefs: PropertyPrefs, portals: PortalId[] = ["zoopla", "rightmove", "onthemarket"]): PortalLink[] {
   if (!result.coordinates.length) return [];
   const withArea = result.coordinates.map((rings) => {

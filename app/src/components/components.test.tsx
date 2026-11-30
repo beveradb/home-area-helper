@@ -1,19 +1,25 @@
-import type { QueryResult, RegionManifest } from "@homearea/engine";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import type { AreaInfo, QueryResult, RegionManifest } from "@homearea/engine";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
-vi.mock("../worker/client", () => ({ engineWorker: () => ({ init: vi.fn(), run: vi.fn() }) }));
+vi.mock("../worker/client", () => ({ engineWorker: () => ({ init: vi.fn(), run: vi.fn(), areaWalkability: vi.fn() }) }));
 
-import { canRun, toQuery, useApp } from "../state/store";
+import { canRun, kindOf, readyToRun, toQuery, useApp } from "../state/store";
 import { newTarget, noFilters } from "../state/types";
-import { decileText, Neighbourhood, walkText } from "./Neighbourhood";
-import { Results } from "./Results";
-import { SearchArea } from "./SearchArea";
-import { TargetCard } from "./TargetCard";
+import { AreaEditor } from "./AreaEditor";
+import { AreasView, splitAreas } from "./AreasView";
+import { Chips } from "./Chips";
+import { CommuteEditor } from "./CommuteEditor";
+import { HomesSheet } from "./HomesSheet";
+import { NeighbourhoodEditor } from "./NeighbourhoodEditor";
+import { SavedView } from "./SavedView";
+import { StepFlow } from "./StepFlow";
+import { TabBar } from "./TabBar";
+import { WhySheet } from "./WhySheet";
 
 const manifest = {
-  id: "gb",
+  id: "test",
   arriveBy: "09:00",
   units: "imperial",
   portals: ["zoopla", "rightmove", "onthemarket"],
@@ -31,141 +37,322 @@ const manifest = {
     nations: { eng: { name: "England", zones: 1 }, sco: { name: "Scotland", zones: 1 } },
     indicators: [
       { id: "overall", label: "Overall deprivation", nations: { eng: "IMD", sco: "SIMD" } },
+      { id: "crime", label: "Crime", nations: { eng: "Crime", sco: "Crime" } },
       { id: "environment", label: "Living environment", nations: { eng: "Living Environment" } },
     ],
   },
   walkability: { file: "walkability.pmtiles", layer: "walk", minzoom: 8, maxzoom: 12, step: 10, note: "An open score." },
+  geocode: { postcodes: "", names: "" },
+  attribution: [{ text: "© OpenStreetMap contributors" }],
+  version: "test",
 } as unknown as RegionManifest;
 
-const square = { type: "MultiPolygon" as const, coordinates: [[[[-0.26, 52.57], [-0.24, 52.57], [-0.24, 52.58], [-0.26, 52.58], [-0.26, 52.57]]]] };
+const ring = (x: number) => [[x, 52.57], [x + 0.02, 52.57], [x + 0.02, 52.58], [x, 52.58], [x, 52.57]];
+const square = { type: "MultiPolygon" as const, coordinates: [[ring(-0.26)]] };
+const area = (index: number, areaKm2: number, minutes = 12): AreaInfo => ({ index, areaKm2, centre: [-0.25, 52.575], minutes: [{ target: 0, mode: "cycle", minutes }] });
+
+const result = (over: Partial<QueryResult> = {}): QueryResult => ({
+  targets: [{ label: "Station", at: [-0.25, 52.575], modes: { walk: square }, area: square, areaKm2: 3, warnings: ["Bus isn't available yet, so it was left out."] }],
+  extent: null,
+  excluded: null,
+  warnings: [],
+  result: square,
+  areaKm2: 3,
+  parts: 1,
+  areas: [area(0, 3)],
+  stats: { ms: 1200, bytes: 1, cells: 1 },
+  ...over,
+});
 
 beforeEach(() => {
+  history.replaceState(null, "", "/");
   useApp.setState({
     manifest,
     search: { targets: [newTarget({ id: "t1" })], combine: "all", filters: noFilters(), area: null, prefs: { channel: "rent", propertyType: "any" } },
     result: null,
+    resultFor: null,
     status: "idle",
     error: null,
+    view: "search",
+    wizard: { active: true, step: 1, kind: null },
+    sheet: null,
+    selectedArea: null,
+    areaNames: {},
+    areasNamed: false,
+    areaWalk: null,
+    fallbackOk: {},
+    why: { excluded: false, reach: false, extent: true },
+    choropleth: null,
+    notice: null,
+    saved: [],
     viewBBox: [-0.3, 52.55, -0.2, 52.6],
   });
 });
 
-test("decileText and walkText", () => {
-  expect(decileText(0)).toBe("Any");
-  expect(decileText(1)).toBe("Any");
-  expect(decileText(7)).toBe("Least deprived 40%");
-  expect(decileText(10)).toBe("Least deprived 10%");
-  expect(walkText(0)).toBe("Any");
-  expect(walkText(70)).toMatch(/very walkable/);
-  expect(walkText(90)).toMatch(/walker's paradise/);
-  expect(walkText(30)).toMatch(/car-dependent/);
-});
-
-describe("TargetCard", () => {
-  function Live() {
-    const target = useApp((s) => s.search.targets[0]);
-    return <TargetCard target={target} index={0} manifest={manifest} canRemove={false} />;
-  }
-  const card = () => render(<Live />);
-
-  test("offers enabled modes and marks transit as coming soon", async () => {
-    card();
-    expect(screen.getByRole("combobox", { name: "Walk" })).toBeInTheDocument();
-    expect(screen.queryByRole("combobox", { name: "Bus" })).not.toBeInTheDocument();
-    expect(screen.getAllByText("Coming soon")).toHaveLength(4);
-    expect(screen.queryByText(/1 mile circle/)).not.toBeInTheDocument(); // not until it's placed
-    act(() => useApp.getState().updateTarget("t1", { at: [-0.25, 52.57] }));
-    expect(await screen.findByText(/1 mile circle/)).toBeInTheDocument();
-  });
-
-  test("choosing minutes updates the store", async () => {
+describe("the three questions", () => {
+  test("one place: answer, place it, choose a way to travel, then the neighbourhood, then areas", async () => {
     const u = userEvent.setup();
-    card();
-    await u.selectOptions(screen.getByRole("combobox", { name: "Drive" }), "30");
-    expect(useApp.getState().search.targets[0].modes.drive).toBe(30);
-    expect(screen.queryByRole("slider")).not.toBeInTheDocument(); // filters live outside targets now
-  });
-});
-
-describe("Neighbourhood", () => {
-  test("deprivation and walkability are search-wide; decile 1 and walkability 0 mean off", () => {
-    render(<Neighbourhood manifest={manifest} />);
-    const dep = screen.getByRole("slider", { name: "Overall deprivation" });
-    fireEvent.change(dep, { target: { value: "3" } });
-    expect(useApp.getState().search.filters.deprivation.overall).toBe(3);
-    expect(screen.getByText("Least deprived 80%")).toBeInTheDocument();
-    fireEvent.change(dep, { target: { value: "1" } });
-    expect(useApp.getState().search.filters.deprivation.overall).toBe(0);
-    const walk = screen.getByRole("slider", { name: "Walkability" });
-    fireEvent.change(walk, { target: { value: "4" } }); // 0, 30, 50, 60, [70]
-    expect(useApp.getState().search.filters.walkability).toBe(70);
-    expect(screen.getByText(/70\+ · very walkable/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /Neighbourhood filters \(1 on\)/ })).toBeInTheDocument();
-  });
-
-  test("warns when a filter isn't published for a nation", () => {
-    useApp.getState().setFilter("environment", 6);
-    render(<Neighbourhood manifest={manifest} />);
-    expect(screen.getByText(/Not published for Scotland/)).toBeInTheDocument();
+    render(<StepFlow manifest={manifest} />);
+    expect(screen.getByRole("img", { name: "Step 1 of 3" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Show me an example/ })).not.toBeInTheDocument(); // this region has none
+    await u.click(screen.getByRole("button", { name: /Yes, one place/ }));
+    expect(useApp.getState().wizard).toMatchObject({ step: 2, kind: "one" });
+    const next = screen.getByRole("button", { name: "Next" });
+    expect(next).toBeDisabled();
+    expect(screen.getByText("Choose a place to continue.")).toBeInTheDocument();
+    act(() => useApp.getState().updateTarget("t1", { at: [-0.25, 52.57], label: "Station" }));
+    expect(next).toBeDisabled(); // a pin with no way to travel would only draw a meaningless circle
+    expect(screen.getByText("Choose how you’d travel to continue.")).toBeInTheDocument();
+    await u.click(screen.getByRole("checkbox", { name: "Cycle" }));
+    expect(useApp.getState().search.targets[0].modes.cycle).toBe(30);
+    await u.selectOptions(screen.getByRole("combobox", { name: "Cycle: longest journey" }), "45");
+    expect(useApp.getState().search.targets[0].modes.cycle).toBe(45);
+    await u.click(next);
+    expect(screen.getByRole("heading", { name: "What should the neighbourhood be like?" })).toBeInTheDocument();
+    // the button says what it will show; with no engine in this test the answer never arrives
+    await u.click(screen.getByRole("button", { name: "Working it out…" }));
+    expect(useApp.getState()).toMatchObject({ view: "areas", wizard: { active: false } });
   });
 
-  test("no walkability control for a region without the data", () => {
-    render(<Neighbourhood manifest={{ ...manifest, walkability: undefined }} />);
-    expect(screen.queryByRole("slider", { name: "Walkability" })).not.toBeInTheDocument();
-  });
-});
-
-describe("SearchArea", () => {
-  test("around a place, or the map view", async () => {
+  test("two or more: a card per place, all-or-any, and more can be added", async () => {
     const u = userEvent.setup();
-    render(<SearchArea />);
-    expect(screen.getByRole("radio", { name: "Not set" })).toBeChecked();
-    await u.click(screen.getByRole("radio", { name: "Around a place" }));
+    render(<StepFlow manifest={manifest} />);
+    await u.click(screen.getByRole("button", { name: /Yes, two or more/ }));
+    expect(useApp.getState().search.targets).toHaveLength(2);
+    expect(screen.getByRole("combobox", { name: "And where else?" })).toBeInTheDocument();
+    await u.click(screen.getByRole("radio", { name: "Near any of them" }));
+    expect(useApp.getState().search.combine).toBe("any");
+    await u.click(screen.getByRole("button", { name: /Add another place/ }));
+    expect(useApp.getState().search.targets).toHaveLength(3);
+    expect(screen.getAllByRole("button", { name: /^Remove/ })).toHaveLength(3);
+  });
+
+  test("no commute: asks where to look, and going back to 'one place' drops the unplaced area", async () => {
+    const u = userEvent.setup();
+    render(<StepFlow manifest={manifest} />);
+    await u.click(screen.getByRole("button", { name: /No, just a good area/ }));
     expect(useApp.getState().search.area).toMatchObject({ kind: "circle", at: null, miles: 3 });
-    expect(screen.getByRole("combobox", { name: "Town, city or place" })).toBeInTheDocument();
-    fireEvent.change(screen.getByRole("spinbutton"), { target: { value: "500" } });
-    expect(useApp.getState().search.area).toMatchObject({ miles: 50 }); // capped
-    await u.click(screen.getByRole("radio", { name: "The map view" }));
-    expect(useApp.getState().search.area).toEqual({ kind: "bbox", label: "the map view", bbox: [-0.3, 52.55, -0.2, 52.6] });
-    await u.click(screen.getByRole("radio", { name: "Not set" }));
+    expect(screen.getByRole("combobox", { name: "Which town or area should I look in?" })).toBeInTheDocument();
+    expect(screen.getByText("Choose a place to look around to continue.")).toBeInTheDocument();
+    act(() => useApp.getState().wizardGo(1)); // Back lives in the header
+    await u.click(screen.getByRole("button", { name: /Yes, one place/ }));
     expect(useApp.getState().search.area).toBeNull();
   });
 });
 
-describe("Results", () => {
-  const result = (over: Partial<QueryResult> = {}): QueryResult => ({
-    targets: [{ label: "Station", at: [-0.25, 52.575], modes: { walk: square }, area: square, areaKm2: 3, warnings: ["Bus isn't available yet, so it was left out."] }],
-    extent: null,
-    excluded: null,
-    warnings: [],
-    result: square,
-    areaKm2: 3,
-    parts: 1,
-    stats: { ms: 1200, bytes: 1, cells: 1 },
-    ...over,
+describe("CommuteEditor", () => {
+  function Live() {
+    const target = useApp((s) => s.search.targets[0]);
+    return <CommuteEditor target={target} index={0} manifest={manifest} canRemove={false} />;
+  }
+
+  test("offers only the ways of travelling this region has, with one line for the rest", async () => {
+    const u = userEvent.setup();
+    render(<Live />);
+    expect(screen.getAllByRole("checkbox").map((c) => c.getAttribute("name") ?? (c as HTMLInputElement).labels?.[0]?.textContent?.trim())).toEqual(["Walk", "Cycle", "Drive"]);
+    expect(screen.getByText(/Bus, coach and train journeys are coming/)).toBeInTheDocument();
+    expect(screen.queryByRole("combobox", { name: /longest journey/ })).not.toBeInTheDocument();
+    await u.click(screen.getByRole("checkbox", { name: "Drive" }));
+    expect(screen.getByText(/Driving times are estimates/)).toBeInTheDocument();
+    await u.click(screen.getByRole("checkbox", { name: "Drive" }));
+    expect(useApp.getState().search.targets[0].modes.drive).toBe(0);
   });
 
-  test("shows the area, warnings, legend and portal links", () => {
-    useApp.setState({ result: result(), status: "done" });
-    render(<Results />);
-    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("1.2 sq miles");
+  test("a time from an older link that isn't on the list is still shown", () => {
+    act(() => useApp.getState().setMode("t1", "walk", 35));
+    render(<Live />);
+    expect(screen.getByRole("combobox", { name: "Walk: longest journey" })).toHaveValue("35");
+  });
+});
+
+describe("NeighbourhoodEditor", () => {
+  test("featured criteria up front in words, the rest behind More detail", async () => {
+    const u = userEvent.setup();
+    render(<NeighbourhoodEditor manifest={manifest} />);
+    const overall = screen.getByRole("group", { name: "Overall deprivation" });
+    await u.click(within(overall).getByRole("radio", { name: "Better half" }));
+    expect(useApp.getState().search.filters.deprivation.overall).toBe(6);
+    await u.click(within(screen.getByRole("group", { name: "Walkability" })).getByRole("radio", { name: "Very walkable" }));
+    expect(useApp.getState().search.filters.walkability).toBe(70);
+    await u.click(within(overall).getByRole("radio", { name: "Any" }));
+    expect(useApp.getState().search.filters.deprivation.overall).toBe(0);
+    const more = screen.getByText("More detail").closest("details")!;
+    expect(more).not.toHaveAttribute("open");
+    expect(within(more).getByRole("group", { name: "Living environment", hidden: true })).toBeInTheDocument();
+    expect(screen.getByText(/within each nation \(England, Scotland\) separately/)).toBeInTheDocument();
+  });
+
+  test("a set detail opens More detail, shows an off-scale value, and warns about missing nations", () => {
+    useApp.getState().setFilter("environment", 7);
+    render(<NeighbourhoodEditor manifest={manifest} />);
+    expect(screen.getByText("More detail (1 set)").closest("details")).toHaveAttribute("open");
+    expect(screen.getByRole("radio", { name: "Best 40%" })).toBeChecked();
+    expect(screen.getByText(/Not published for Scotland/)).toBeInTheDocument();
+  });
+
+  test("no walkability for a region without the data", () => {
+    render(<NeighbourhoodEditor manifest={{ ...manifest, walkability: undefined }} />);
+    expect(screen.queryByRole("group", { name: "Walkability" })).not.toBeInTheDocument();
+  });
+});
+
+describe("AreaEditor", () => {
+  test("around a place with a distance, or the area the map shows", async () => {
+    const u = userEvent.setup();
+    useApp.getState().setArea({ kind: "circle", label: "", at: null, miles: 3 });
+    render(<AreaEditor />);
+    await u.selectOptions(screen.getByRole("combobox", { name: "How far around it?" }), "10");
+    expect(useApp.getState().search.area).toMatchObject({ kind: "circle", miles: 10 });
+    await u.click(screen.getByRole("button", { name: "Use the area shown on the map" }));
+    expect(useApp.getState().search.area).toEqual({ kind: "bbox", label: "the map view", bbox: [-0.3, 52.55, -0.2, 52.6] });
+    await u.click(screen.getByRole("button", { name: "Choose a place instead" }));
+    expect(useApp.getState().search.area).toMatchObject({ kind: "circle", at: null });
+  });
+});
+
+describe("Chips", () => {
+  test("say the search in words and open the matching editor", async () => {
+    const u = userEvent.setup();
+    useApp.setState({
+      search: {
+        ...useApp.getState().search,
+        targets: [newTarget({ id: "t1", label: "Leeds station", at: [-1.55, 53.79], modes: { cycle: 30 } })],
+        filters: { deprivation: { overall: 6, crime: 8, environment: 4 }, walkability: 70 },
+        area: { kind: "circle", label: "Leeds", at: [-1.55, 53.8], miles: 1 },
+      },
+    });
+    render(<Chips manifest={manifest} />);
+    await u.click(screen.getByRole("button", { name: "30 min cycle to Leeds station" }));
+    expect(useApp.getState().sheet).toEqual({ kind: "target", id: "t1" });
+    expect(screen.getByRole("button", { name: "Within 1 mile of Leeds" })).toBeInTheDocument();
+    await u.click(screen.getByRole("button", { name: "Very walkable, Deprivation: better half +2" }));
+    expect(useApp.getState().sheet).toEqual({ kind: "neighbourhood" });
+    expect(screen.queryByRole("button", { name: /Area$/ })).not.toBeInTheDocument(); // one is already set
+    await u.click(screen.getByRole("button", { name: /Place$/ }));
+    expect(useApp.getState().search.targets).toHaveLength(2);
+    expect(useApp.getState().sheet).toMatchObject({ kind: "target" });
+  });
+});
+
+describe("AreasView", () => {
+  test("names each area with its journey, walkability and size; selecting and Homes work", async () => {
+    const u = userEvent.setup();
+    useApp.setState({ result: result(), status: "done", view: "areas", areaNames: { 0: "Woodston & Fletton" }, areaWalk: [84] });
+    render(<AreasView manifest={manifest} />);
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("1 area matches");
     expect(screen.getByText(/Bus isn't available yet/)).toBeInTheDocument();
-    expect(screen.getByRole("checkbox", { name: /Walk reach/ })).toBeChecked();
-    expect(screen.getByRole("link", { name: "Zoopla" })).toHaveAttribute("href", expect.stringContaining("polyenc="));
+    const card = screen.getByRole("button", { name: /Woodston & Fletton/, pressed: false });
+    expect(card).toHaveTextContent("from 12 min by bike");
+    expect(card).toHaveTextContent("walkability 84 · 1.2 sq miles");
+    await u.click(card);
+    expect(useApp.getState().selectedArea).toEqual({ index: 0, from: "list" });
+    await u.click(screen.getByRole("button", { name: "Homes in Woodston & Fletton" }));
+    expect(useApp.getState().sheet).toEqual({ kind: "homes", index: 0 });
   });
 
-  test("explains an empty result and offers no links", () => {
-    useApp.setState({ result: result({ result: { type: "MultiPolygon", coordinates: [] }, parts: 0, areaKm2: 0, emptyBecause: "No area near Station meets Income ≥ 10." }), status: "done" });
-    render(<Results />);
-    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("No matching area");
-    expect(screen.getByText(/meets Income ≥ 10/)).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Zoopla" })).not.toBeInTheDocument();
+  test("small pockets are folded away and not counted", () => {
+    const polys = { type: "MultiPolygon" as const, coordinates: [[ring(-0.26)], [ring(-0.2)], [ring(-0.1)]] };
+    const areas = [area(0, 5), area(1, 1), area(2, 0.05)];
+    expect(splitAreas(areas).main.map((a) => a.index)).toEqual([0, 1]);
+    useApp.setState({ result: result({ result: polys, parts: 3, areas }), status: "done", areaNames: { 0: "A", 1: "B", 2: "C" } });
+    render(<AreasView manifest={manifest} />);
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("2 areas match");
+    expect(screen.getByText("Plus 1 small pocket")).toBeInTheDocument();
   });
 
-  test("shows run errors as alerts", () => {
+  test("an empty result says why and loosens a choice in one tap", async () => {
+    const u = userEvent.setup();
+    useApp.getState().setFilter("crime", 10);
+    useApp.getState().setWalkability(50);
+    useApp.setState({ result: result({ result: { type: "MultiPolygon", coordinates: [] }, parts: 0, areaKm2: 0, areas: [], emptyBecause: "No area near Station meets Crime ≥ 10." }), status: "done" });
+    render(<AreasView manifest={manifest} />);
+    expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent("Nowhere matches yet");
+    expect(screen.getByText(/meets Crime ≥ 10/)).toBeInTheDocument();
+    await u.click(screen.getByRole("button", { name: "Loosen to “Crime: best 30%”" }));
+    expect(useApp.getState().search.filters.deprivation.crime).toBe(8);
+    await u.click(screen.getByRole("button", { name: "Drop “Somewhat walkable”" }));
+    expect(useApp.getState().search.filters.walkability).toBe(0);
+    expect(screen.queryByRole("button", { name: /^Homes/ })).not.toBeInTheDocument();
+  });
+
+  test("a failed search is an alert with a way back; no search yet invites one", async () => {
+    const u = userEvent.setup();
     useApp.setState({ status: "error", error: "No walkable roads within 2 km of this point." });
-    render(<Results />);
+    const { unmount } = render(<AreasView manifest={manifest} />);
     expect(screen.getByRole("alert")).toHaveTextContent("No walkable roads");
+    unmount();
+    useApp.setState({ status: "idle", error: null, view: "areas" });
+    render(<AreasView manifest={manifest} />);
+    await u.click(screen.getByRole("button", { name: "Start a search" }));
+    expect(useApp.getState().view).toBe("search");
+  });
+});
+
+describe("HomesSheet", () => {
+  test("preferences flow into the portal links for that area", async () => {
+    const u = userEvent.setup();
+    useApp.setState({ result: result(), areaNames: { 0: "Near Yaxley" } });
+    render(<HomesSheet index={0} onClose={() => undefined} />);
+    expect(screen.getByRole("heading", { name: "Homes near Yaxley" })).toBeInTheDocument();
+    const zoopla = () => screen.getByRole("link", { name: "Zoopla" });
+    expect(zoopla()).toHaveAttribute("href", expect.stringMatching(/to-rent.*polyenc=/));
+    await u.click(screen.getByRole("radio", { name: "Buy" }));
+    await u.type(screen.getByRole("textbox", { name: "Maximum price" }), "300000");
+    expect(zoopla()).toHaveAttribute("href", expect.stringMatching(/for-sale.*price_max=300000/));
+    expect(screen.getByRole("link", { name: "Rightmove" })).toHaveAttribute("target", "_blank");
+    expect(screen.queryByText(/patches cut out/)).not.toBeInTheDocument();
+  });
+
+  test("warns when the area has holes Rightmove can't honour", () => {
+    const holed = { type: "MultiPolygon" as const, coordinates: [[ring(-0.26), [[-0.255, 52.572], [-0.25, 52.572], [-0.25, 52.576], [-0.255, 52.572]]]] };
+    useApp.setState({ result: result({ result: holed }), areaNames: { 0: "Woodston" } });
+    render(<HomesSheet index={0} onClose={() => undefined} />);
+    expect(screen.getByText(/patches cut out/)).toBeInTheDocument();
+  });
+});
+
+describe("WhySheet", () => {
+  test("explanatory layers start off, carry their own key, and only offer what the result has", async () => {
+    const u = userEvent.setup();
+    useApp.setState({ result: result({ excluded: square }) });
+    render(<WhySheet manifest={manifest} onClose={() => undefined} />);
+    const ruledOut = screen.getByRole("checkbox", { name: /Ruled out/ });
+    expect(ruledOut).not.toBeChecked();
+    await u.click(ruledOut);
+    expect(useApp.getState().why.excluded).toBe(true);
+    expect(screen.queryByRole("checkbox", { name: /Where you chose to look/ })).not.toBeInTheDocument(); // no extent in this search
+    expect(screen.queryByRole("checkbox", { name: /How far/ })).toBeInTheDocument();
+    await u.selectOptions(screen.getByRole("combobox", { name: "Colour the whole map by" }), "crime");
+    expect(useApp.getState().choropleth).toBe("crime");
+    expect(screen.getByText("Worst")).toBeInTheDocument();
+  });
+});
+
+describe("Saved and tabs", () => {
+  test("saves with an inline name, reopens, and deleting can be undone", async () => {
+    const u = userEvent.setup();
+    localStorage.clear();
+    useApp.getState().updateTarget("t1", { at: [-0.25, 52.57], label: "Station" });
+    render(<SavedView />);
+    const name = screen.getByRole("textbox", { name: "Save the current search as" });
+    expect(name).toHaveValue("Station");
+    await u.clear(name);
+    await u.type(name, "Office walk");
+    await u.click(screen.getByRole("button", { name: "Save" }));
+    expect(screen.getByRole("button", { name: /^Office walk/ })).toBeInTheDocument();
+    await u.click(screen.getByRole("button", { name: "Delete Office walk" }));
+    expect(useApp.getState().saved).toHaveLength(0);
+    act(() => useApp.getState().notice!.undo!());
+    expect(useApp.getState().saved.map((s) => s.name)).toEqual(["Office walk"]);
+  });
+
+  test("the tab bar switches views and counts the main areas", async () => {
+    const u = userEvent.setup();
+    useApp.setState({ result: result({ areas: [area(0, 5), area(1, 1), area(2, 0.05)], parts: 3 }) });
+    render(<TabBar />);
+    expect(screen.getByRole("button", { name: "Search" })).toHaveAttribute("aria-current", "page");
+    await u.click(screen.getByRole("button", { name: /^Areas\s*2$/ }));
+    expect(useApp.getState().view).toBe("areas");
   });
 });
 
@@ -199,6 +386,31 @@ describe("store", () => {
     expect(canRun({ ...base, area: { kind: "circle", label: "Bath", at: null, miles: 2 } })).toBe(false);
     expect(canRun({ ...base, area: { kind: "circle", label: "Bath", at: [-2.36, 51.38], miles: 2 } })).toBe(true);
     expect(canRun({ ...base, area: { kind: "bbox", label: "the map view", bbox: [-2.4, 51.3, -2.3, 51.4] } })).toBe(true);
+  });
+
+  test("a placed target waits for a way to travel, unless it came from a link", () => {
+    const placed = { ...useApp.getState().search, targets: [newTarget({ id: "a", at: [0, 52] })] };
+    expect(readyToRun(placed)).toBe(false);
+    expect(readyToRun(placed, { a: true })).toBe(true);
+    expect(readyToRun({ ...placed, targets: [newTarget({ id: "a", at: [0, 52], modes: { walk: 10 } }), newTarget({ id: "b" })] })).toBe(true);
+    expect(kindOf(placed)).toBe("one");
+    expect(kindOf(useApp.getState().search)).toBe("none");
+  });
+
+  test("loading a search skips the questions and lands on Areas", async () => {
+    await useApp.getState().load({ targets: [newTarget({ id: "x", label: "Pin", at: [-0.25, 52.57] })], combine: "all" });
+    expect(useApp.getState()).toMatchObject({ view: "areas", wizard: { active: false, kind: "one" }, fallbackOk: { x: true } });
+  });
+
+  test("start again clears the search and can be undone", () => {
+    useApp.getState().updateTarget("t1", { at: [-0.25, 52.57], label: "Station" });
+    useApp.setState({ view: "areas", wizard: { active: false, step: 1, kind: "one" } });
+    useApp.getState().clear();
+    expect(useApp.getState()).toMatchObject({ view: "search", wizard: { active: true, step: 1 } });
+    expect(useApp.getState().search.targets[0].at).toBeNull();
+    act(() => useApp.getState().notice!.undo!());
+    expect(useApp.getState().search.targets[0].label).toBe("Station");
+    expect(useApp.getState().view).toBe("areas");
   });
 
   test("add and remove targets, never fewer than one", () => {
