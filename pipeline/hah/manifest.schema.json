@@ -51,6 +51,7 @@
       "type": "object",
       "required": ["file", "layer", "minzoom", "maxzoom", "indicators", "nations", "decileNote"],
       "properties": {
+        "coverageNote": {"type": "string"},
         "indicators": {
           "type": "array",
           "items": {
@@ -73,7 +74,8 @@
                       "properties": {"value": {"type": "integer", "minimum": 0, "maximum": 10}, "label": {"type": "string"}, "short": {"type": "string"}}
                     }
                   },
-                  "ends": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2}
+                  "ends": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2},
+                  "scale": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2}
                 }
               }
             }

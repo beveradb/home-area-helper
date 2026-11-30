@@ -14,13 +14,15 @@ import { StepFlow } from "./components/StepFlow";
 import { TabBar } from "./components/TabBar";
 import { WhySheet } from "./components/WhySheet";
 import { MapView } from "./map/MapView";
-import { canRun, isPending, readyToRun, toQuery, useApp } from "./state/store";
+import { canRun, isPending, readyToRun, toQuery, useApp, useWords } from "./state/store";
+import { cap } from "./words";
 
 function Sheets() {
   const sheet = useApp((s) => s.sheet);
   const manifest = useApp((s) => s.manifest);
   const targets = useApp((s) => s.search.targets);
   const openSheet = useApp((s) => s.openSheet);
+  const w = useWords();
   if (!sheet || !manifest) return null;
   const close = () => openSheet(null);
   if (sheet.kind === "homes") return <HomesSheet index={sheet.index} onClose={close} />;
@@ -28,7 +30,7 @@ function Sheets() {
   if (sheet.kind === "info") return <InfoSheet manifest={manifest} onClose={close} />;
   if (sheet.kind === "neighbourhood")
     return (
-      <Sheet title="Neighbourhood" onClose={close} variant="edit">
+      <Sheet title={cap(w.neighbourhood)} onClose={close} variant="edit">
         <NeighbourhoodEditor manifest={manifest} />
       </Sheet>
     );

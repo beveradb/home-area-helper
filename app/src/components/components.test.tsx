@@ -12,6 +12,9 @@ import { AreasView, splitAreas } from "./AreasView";
 import { Chips } from "./Chips";
 import { CommuteEditor } from "./CommuteEditor";
 import { HomesSheet } from "./HomesSheet";
+import { InfoSheet } from "./InfoSheet";
+import { PlaceSearch } from "./PlaceSearch";
+import { SearchSummary } from "./SearchSummary";
 import { NeighbourhoodEditor } from "./NeighbourhoodEditor";
 import { SavedView } from "./SavedView";
 import { StepFlow } from "./StepFlow";
@@ -325,6 +328,144 @@ describe("WhySheet", () => {
     await u.selectOptions(screen.getByRole("combobox", { name: "Colour the whole map by" }), "crime");
     expect(useApp.getState().choropleth).toBe("crime");
     expect(screen.getByText("Worst")).toBeInTheDocument();
+  });
+});
+
+/** A US region: its own index and wording, American spelling, ZIP codes, no property portals. */
+const usManifest = {
+  ...manifest,
+  id: "us-sc",
+  name: "South Carolina",
+  locale: "en-US",
+  portals: [],
+  zones: {
+    decileNote: "Ranked among South Carolina census block groups.",
+    coverageNote: "Economic hardship is only measured inside South Carolina. Places over the state line are left out when you use it.",
+    nations: { sc: { name: "South Carolina", zones: 3371 } },
+    indicators: [
+      {
+        id: "overall",
+        label: "Economic hardship",
+        featured: true,
+        nations: { sc: "homearea.info index" },
+        words: {
+          chip: "Hardship",
+          help: "Ten Census survey measures of an area's economic circumstances.",
+          levels: [
+            { value: 0, label: "Any", short: "Any" },
+            { value: 4, label: "Avoid the highest 30%", short: "Not top 30%" },
+            { value: 6, label: "Lower half", short: "Lower half" },
+            { value: 8, label: "Lowest 30%", short: "Lowest 30%" },
+            { value: 10, label: "Lowest 10%", short: "Lowest 10%" },
+          ],
+          ends: ["Anywhere", "Only the lowest-hardship areas"],
+          scale: ["Most hardship", "Least hardship"],
+        },
+      },
+    ],
+  },
+  geocode: { postcodes: "", names: "", postcode: "us-zip" },
+  attribution: [{ text: "© OpenStreetMap contributors" }, { text: "U.S. Census Bureau, 2020–2024 American Community Survey 5-Year Estimates." }],
+} as unknown as RegionManifest;
+
+describe("a region with its own words (South Carolina)", () => {
+  beforeEach(() => useApp.setState({ manifest: usManifest }));
+
+  test("the questions use the region's spelling, its ways of travelling and its place search", async () => {
+    const u = userEvent.setup();
+    render(<StepFlow manifest={usManifest} />);
+    expect(screen.getByRole("button", { name: /Yes, one place/ })).toHaveTextContent("Work, a school, a hospital");
+    await u.click(screen.getByRole("button", { name: /Yes, one place/ }));
+    expect(screen.getByRole("combobox", { name: "Where do you need to get to?" })).toHaveAttribute("placeholder", "ZIP code, city or town");
+    expect(screen.getAllByRole("checkbox").map((c) => (c as HTMLInputElement).labels?.[0]?.textContent?.trim())).toEqual(["Walk", "Bike", "Drive"]);
+    expect(screen.getByText(/Times are for arriving by 9 am on a weekday\./)).toBeInTheDocument();
+    expect(screen.getByText(/Bus and train journeys are coming\./)).toBeInTheDocument();
+    await u.click(screen.getByRole("checkbox", { name: "Bike" }));
+    expect(screen.getByRole("combobox", { name: "Bike: longest journey" })).toBeInTheDocument();
+    act(() => useApp.getState().updateTarget("t1", { at: [-79.94, 32.78], label: "College of Charleston" }));
+    await u.click(screen.getByRole("button", { name: "Next" }));
+    expect(screen.getByRole("heading", { name: "What should the neighborhood be like?" })).toBeInTheDocument();
+    expect(document.body).not.toHaveTextContent(/neighbourhood|cycle|postcode|deprivation/i);
+  });
+
+  test("the hardship measure has its own levels, help and a note about the state line while in use", async () => {
+    const u = userEvent.setup();
+    render(<NeighbourhoodEditor manifest={usManifest} />);
+    const hardship = screen.getByRole("group", { name: "Economic hardship" });
+    expect(within(hardship).getAllByRole("radio").map((r) => r.getAttribute("aria-label"))).toEqual(["Any", "Avoid the highest 30%", "Lower half", "Lowest 30%", "Lowest 10%"]);
+    expect(within(hardship).getByText("Ten Census survey measures of an area's economic circumstances.")).toBeInTheDocument();
+    expect(within(hardship).getByText("Only the lowest-hardship areas")).toBeInTheDocument();
+    expect(screen.queryByText(/only measured inside South Carolina/)).not.toBeInTheDocument();
+    await u.click(within(hardship).getByRole("radio", { name: "Lower half" }));
+    expect(within(hardship).getByText(/only measured inside South Carolina\. Places over the state line are left out/)).toBeInTheDocument();
+    expect(screen.queryByText("More detail")).not.toBeInTheDocument();
+    expect(document.body).not.toHaveTextContent(/best|worst|deprivation|nation/i);
+    expect(screen.getByRole("region", { name: "Neighborhood" })).toBeInTheDocument();
+  });
+
+  test("an off-scale value from a link is worded the region's way", () => {
+    useApp.getState().setFilter("overall", 7);
+    render(<NeighbourhoodEditor manifest={usManifest} />);
+    expect(screen.getByRole("radio", { name: "Lowest 40%" })).toBeChecked();
+  });
+
+  test("chips and the summary say bike ride, hardship and neighborhood", () => {
+    useApp.setState({ search: { ...useApp.getState().search, targets: [newTarget({ id: "t1", label: "College of Charleston", at: [-79.94, 32.78], modes: { cycle: 20 } })] } });
+    const { unmount } = render(<Chips manifest={usManifest} />);
+    expect(screen.getByRole("button", { name: "20 min bike ride to College of Charleston" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Any neighborhood" })).toBeInTheDocument();
+    unmount();
+    act(() => useApp.getState().setFilters({ walkability: 70, deprivation: { overall: 6 } }));
+    render(<SearchSummary manifest={usManifest} />);
+    expect(screen.getByRole("button", { name: /Neighborhood\s*Very walkable, Hardship: lower half/ })).toBeInTheDocument();
+  });
+
+  test("with no property sites to hand an area to, area cards have no Homes button", () => {
+    useApp.setState({ result: result(), status: "done", view: "areas", areaNames: { 0: "Harleston Village" }, areaWalk: [84] });
+    render(<AreasView manifest={usManifest} />);
+    expect(screen.getByRole("button", { name: /Harleston Village/ })).toHaveTextContent("from 12 min by bike");
+    expect(screen.queryByRole("button", { name: /^Homes/ })).not.toBeInTheDocument();
+  });
+
+  test("the map key names the ends of the hardship scale, in American spelling", async () => {
+    const u = userEvent.setup();
+    useApp.setState({ result: result({ excluded: square }) });
+    render(<WhySheet manifest={usManifest} onClose={() => undefined} />);
+    expect(screen.getByText(/The colored areas are where you could live/)).toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: /Ruled out by your neighborhood choices/ })).toBeInTheDocument();
+    await u.selectOptions(screen.getByRole("combobox", { name: "Color the whole map by" }), "overall");
+    expect(screen.getByText("Most hardship")).toBeInTheDocument();
+    expect(screen.getByText("Least hardship")).toBeInTheDocument();
+    expect(screen.queryByText("Worst")).not.toBeInTheDocument();
+  });
+
+  test("How this works describes this region's data, not Great Britain's", () => {
+    render(<InfoSheet manifest={usManifest} onClose={() => undefined} />);
+    expect(screen.getByText(/arrive by 9 am on a weekday/)).toBeInTheDocument();
+    expect(screen.getByText(/neighborhoods that don’t meet your walkability and hardship choices are taken out/)).toBeInTheDocument();
+    expect(screen.getByText(/Economic hardship: Ten Census survey measures/)).toBeInTheDocument();
+    expect(screen.getByText(/U\.S\. Census Bureau/)).toBeInTheDocument();
+    expect(document.body).not.toHaveTextContent(/deprivation|neighbourhood|England/i);
+  });
+
+  test("the place search says ZIP code when nothing is found", async () => {
+    const u = userEvent.setup();
+    useApp.setState({ geocoder: { search: async () => [] } as never });
+    render(<PlaceSearch label="Where?" value="" placed={false} onPick={() => undefined} />);
+    await u.type(screen.getByRole("combobox", { name: "Where?" }), "zzzz");
+    expect(await screen.findByText("No places found. Try a ZIP code or a nearby town.")).toBeInTheDocument();
+  });
+});
+
+describe("How this works (Great Britain)", () => {
+  test("the wording is unchanged for a manifest without the new fields", () => {
+    render(<InfoSheet manifest={manifest} onClose={() => undefined} />);
+    expect(
+      screen.getByText(
+        "For each place you need to get to, we work out where you could set off from and still arrive by 09:00 on a weekday, for each way of travelling you choose, using OpenStreetMap roads and paths. You can also look around a town without any journey. Then neighbourhoods that don’t meet your walkability and deprivation choices are taken out.",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Overall deprivation:/)).not.toBeInTheDocument();
   });
 });
 

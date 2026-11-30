@@ -263,10 +263,13 @@ def hardship_meta(nation: str, state_name: str, zones: int, sources: list[dict])
                 "Survey estimates for small areas are approximate.",
                 "levels": [dict(level) for level in HARDSHIP_LEVELS],
                 "ends": ["Anywhere", "Only the lowest-hardship areas"],
+                "scale": ["Most hardship", "Least hardship"],
             },
         }],
         "nations": {nation: {"name": state_name, "zones": zones}},
         "decileNote": f"Ranked among {state_name} census block groups: 1 is the tenth with the most economic "
         "hardship, 10 the least.",
+        "coverageNote": f"Economic hardship is only measured inside {state_name}. Places over the state line are "
+        "left out when you use it.",
         "sources": sources,
     }

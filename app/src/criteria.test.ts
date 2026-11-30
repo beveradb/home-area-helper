@@ -2,9 +2,9 @@ import type { RegionManifest } from "@homearea/engine";
 import { describe, expect, test } from "vitest";
 import { type AreaInfo } from "@homearea/engine";
 import { inPolygon, nameAreas, relativeName, type NearPlace } from "./areaNames";
-import { activeCriteria, buildCriteria, chipText, getLevel, levelLabel, levelsFor, relaxed, withLevel } from "./criteria";
+import { activeCriteria, buildCriteria, chipText, getLevel, indicatorsNote, levelLabel, levelsFor, relaxed, scaleWords, withLevel } from "./criteria";
 import { noFilters, newTarget } from "./state/types";
-import { areaChip, areaSize, homesIn, journeyText, neighbourhoodChip, targetChip } from "./words";
+import { areaChip, areaSize, clock, comingSoon, homesIn, journeyText, modeLabel, neighbourhoodChip, t, targetChip } from "./words";
 
 const manifest = {
   zones: {
@@ -73,6 +73,144 @@ describe("criteria registry", () => {
     expect(journeyText(a, [{ label: "Work" }, { label: "School" }])).toBe("9 min on foot to Work, 20 min by car to School");
     expect(journeyText({ ...a, minutes: a.minutes.slice(0, 1) }, [{ label: "Work" }])).toBe("from 9 min on foot");
     expect(journeyText({ ...a, minutes: [] }, [])).toBe("");
+  });
+});
+
+/** The wording the pipeline publishes for GB (pipeline/hah/zones/build.py): today's constants. */
+const GB_LEVELS = [
+  { value: 0, label: "Any", short: "Any" },
+  { value: 4, label: "Avoid the worst 30%", short: "Top 70%" },
+  { value: 6, label: "Better half", short: "Top half" },
+  { value: 8, label: "Best 30%", short: "Top 30%" },
+  { value: 10, label: "Best 10%", short: "Top 10%" },
+];
+const gbWords = (chip: string) => ({ chip, levels: GB_LEVELS, ends: ["Anywhere", "Only the best areas"] });
+
+const US_HELP = "Ten Census survey measures of an area's economic circumstances, weighted equally.";
+const us = {
+  locale: "en-US",
+  modes: { walk: { label: "Walk", enabled: true }, cycle: { label: "Cycle", enabled: true }, bus: { label: "Bus", enabled: false } },
+  zones: {
+    nations: { sc: { name: "South Carolina", zones: 3371 } },
+    coverageNote: "Economic hardship is only measured inside South Carolina. Places over the state line are left out when you use it.",
+    indicators: [
+      {
+        id: "overall",
+        label: "Economic hardship",
+        featured: true,
+        nations: { sc: "homearea.info index" },
+        words: {
+          chip: "Hardship",
+          help: US_HELP,
+          levels: [
+            { value: 0, label: "Any", short: "Any" },
+            { value: 4, label: "Avoid the highest 30%", short: "Not top 30%" },
+            { value: 6, label: "Lower half", short: "Lower half" },
+            { value: 8, label: "Lowest 30%", short: "Lowest 30%" },
+            { value: 10, label: "Lowest 10%", short: "Lowest 10%" },
+          ],
+          ends: ["Anywhere", "Only the lowest-hardship areas"],
+          scale: ["Most hardship", "Least hardship"],
+        },
+      },
+    ],
+  },
+  walkability: { step: 10 },
+} as unknown as RegionManifest;
+
+describe("criteria wording comes from the manifest", () => {
+  test("a manifest without the new fields, and GB's published wording, both give today's criteria", () => {
+    const old = buildCriteria(manifest);
+    const published = buildCriteria({
+      ...manifest,
+      locale: "en-GB",
+      zones: {
+        ...manifest.zones,
+        indicators: manifest.zones.indicators.map((i) => ({ ...i, featured: ["overall", "crime"].includes(i.id), words: gbWords(i.id === "overall" ? "Deprivation" : i.label) })),
+      },
+    } as RegionManifest);
+    expect(published).toEqual(old);
+    expect(old.find((c) => c.id === "overall")).toMatchObject({ chip: "Deprivation", ends: ["Anywhere", "Only the best areas"], levels: GB_LEVELS, scale: ["Worst", "Best"] });
+    expect(old.find((c) => c.id === "overall")!.help).toBeUndefined();
+    expect(indicatorsNote(manifest)).toBe("“Best” and “worst” compare neighbourhoods on official deprivation measures, within each nation (England, Wales) separately.");
+    expect(scaleWords(manifest, "crime")).toEqual(["Worst", "Best"]);
+  });
+
+  test("a region's own indicator: label, levels, captions, help, chip name and coverage note", () => {
+    const criteria = buildCriteria(us);
+    expect(criteria.map((c) => [c.id, c.featured])).toEqual([["walkability", true], ["overall", true]]);
+    const h = criteria[1];
+    expect(h).toMatchObject({ label: "Economic hardship", chip: "Hardship", help: US_HELP, ends: ["Anywhere", "Only the lowest-hardship areas"], missingIn: [] });
+    expect(h.coverageNote).toMatch(/only measured inside South Carolina/);
+    expect(criteria[0].coverageNote).toBeUndefined(); // walkability has no border
+    expect(h.levels.map((l) => l.label)).toEqual(["Any", "Avoid the highest 30%", "Lower half", "Lowest 30%", "Lowest 10%"]);
+    expect(chipText(h, 6)).toBe("Hardship: lower half");
+    expect(neighbourhoodChip({ walkability: 70, deprivation: { overall: 6 } }, criteria, "en-US")).toBe("Very walkable, Hardship: lower half");
+    expect(indicatorsNote(us)).toBeNull(); // the indicator explains itself
+    expect(scaleWords(us, "overall")).toEqual(["Most hardship", "Least hardship"]);
+    // featured: false is respected even for an id the fallback list would feature
+    const hidden = buildCriteria({ ...us, zones: { ...us.zones, indicators: [{ ...us.zones.indicators[0], featured: false }] } } as RegionManifest);
+    expect(hidden[1].featured).toBe(false);
+  });
+
+  test("values off the scale are worded in the indicator's own style, never “best” or “worst”", () => {
+    const h = buildCriteria(us)[1];
+    expect(levelLabel(h, 7)).toBe("Lowest 40%");
+    expect(levelLabel(h, 9)).toBe("Lowest 20%");
+    expect(levelLabel(h, 3)).toBe("Avoid the highest 20%");
+    expect(levelLabel(h, 5)).toBe("Avoid the highest 40%");
+    expect(levelsFor(h, 7).find((l) => l.value === 7)).toEqual({ value: 7, label: "Lowest 40%", short: "Lowest 40%" });
+    expect(levelsFor(h, 3).find((l) => l.value === 3)).toEqual({ value: 3, label: "Avoid the highest 20%", short: "Not top 20%" });
+    for (let v = 2; v <= 10; v++) expect(`${levelLabel(h, v)} ${levelsFor(h, v).map((l) => l.short).join(" ")} ${chipText(h, v)}`).not.toMatch(/best|worst/i);
+    // wording with no percentages to copy still says something true
+    const plain = { ...h, levels: [{ value: 0, label: "Any", short: "Any" }, { value: 6, label: "Lower half", short: "Lower half" }] };
+    expect(levelLabel(plain, 8)).toBe("8 or more out of 10");
+    expect(levelsFor(plain, 8).find((l) => l.value === 8)!.short).toBe("8+");
+  });
+});
+
+describe("locale words", () => {
+  test("British English is the default and is unchanged", () => {
+    const gb = t(undefined);
+    expect(gb).toBe(t("en-GB"));
+    expect(gb.neighbourhood).toBe("neighbourhood");
+    expect(gb.placePlaceholder).toBe("Postcode, town or station");
+    expect(gb.areaPlaceholder).toBe("Town, city or postcode");
+    expect(gb.noPlaces).toBe("No places found. Try a postcode or a nearby town.");
+    expect(gb.currency).toBe("£");
+    expect(modeLabel("cycle", manifest)).toBe("Cycle");
+    expect(clock("09:00", undefined)).toBe("09:00");
+    expect(comingSoon({ modes: { bus: { label: "Bus", enabled: false } } } as unknown as RegionManifest)).toBe("Bus, coach and train journeys are coming.");
+    expect(neighbourhoodChip(noFilters(), [])).toBe("Any neighbourhood");
+  });
+
+  test("American English: neighborhood, bike, ZIP code, dollars", () => {
+    const w = t("en-US");
+    expect(w.neighbourhood).toBe("neighborhood");
+    expect(w.placePlaceholder).toBe("ZIP code, city or town");
+    expect(w.areaPlaceholder).toBe("Town, city or ZIP code");
+    expect(w.noPlaces).toBe("No places found. Try a ZIP code or a nearby town.");
+    expect(w.currency).toBe("$");
+    expect(w.colour).toBe("color");
+    expect(modeLabel("cycle", us)).toBe("Bike"); // not the manifest's GB-flavoured "Cycle"
+    expect(modeLabel("walk", us)).toBe("Walk");
+    expect(clock("09:00", "en-US")).toBe("9 am");
+    expect(clock("08:30", "en-US")).toBe("8:30 am");
+    expect(comingSoon(us)).toBe("Bus and train journeys are coming.");
+    expect(neighbourhoodChip(noFilters(), [], "en-US")).toBe("Any neighborhood");
+    expect(targetChip(newTarget({ label: "College of Charleston", modes: { cycle: 20 } }), us)).toBe("20 min bike ride to College of Charleston");
+    expect(targetChip(newTarget({ label: "Work", modes: { walk: 15, cycle: 20 } }), us)).toBe("15 min walk or 20 min bike ride to Work");
+    const a: AreaInfo = { index: 0, areaKm2: 1, centre: [0, 0], minutes: [{ target: 0, mode: "cycle", minutes: 9 }] };
+    expect(journeyText(a, [{ label: "Work" }])).toBe("from 9 min by bike");
+  });
+
+  test("a search radius is stored in miles and said in the region's units", () => {
+    const a = { kind: "circle" as const, label: "Leeds", at: [-1.5, 53.8] as [number, number], miles: 3 };
+    expect(areaChip(a, true)).toBe("Within 3 miles of Leeds");
+    expect(areaChip({ ...a, miles: 1 }, true)).toBe("Within 1 mile of Leeds");
+    expect(areaChip(a, false)).toBe("Within 4.8 km of Leeds");
+    expect(areaChip({ ...a, miles: 25 }, false)).toBe("Within 40 km of Leeds");
+    expect(areaChip({ ...a, label: "" }, false)).toBe("Within 4.8 km of a place");
   });
 });
 

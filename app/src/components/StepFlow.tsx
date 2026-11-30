@@ -1,14 +1,15 @@
 import type { RegionManifest } from "@homearea/engine";
 import { EXAMPLES } from "../examples";
-import { isPending, readyToRun, type SearchKind, toExtent, useApp } from "../state/store";
+import { isPending, readyToRun, type SearchKind, toExtent, useApp, useWords } from "../state/store";
 import { splitAreas } from "./AreasView";
 import { AreaEditor } from "./AreaEditor";
 import { CommuteEditor } from "./CommuteEditor";
 import { Icon } from "./Icon";
 import { NeighbourhoodEditor } from "./NeighbourhoodEditor";
 
-const KINDS: { kind: SearchKind; label: string; detail: string }[] = [
-  { kind: "one", label: "Yes, one place", detail: "Work, a school, a station" },
+/** `detail` is left out where it names kinds of place, which differ by region (see words.ts). */
+const KINDS: { kind: SearchKind; label: string; detail?: string }[] = [
+  { kind: "one", label: "Yes, one place" },
   { kind: "many", label: "Yes, two or more", detail: "Both our workplaces, for example" },
   { kind: "none", label: "No, just a good area", detail: "Pick a town to look in" },
 ];
@@ -46,6 +47,7 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
   const pending = useApp(isPending);
   const running = useApp((s) => s.status === "running");
   const areas = useApp((s) => s.result?.areas);
+  const w = useWords();
   const { step, kind } = wizard;
   const ready = readyToRun(search, fallbackOk);
   const example = manifest ? EXAMPLES[manifest.id] : undefined;
@@ -78,7 +80,7 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
               <button key={k.kind} className="option" onClick={() => chooseKind(k.kind)}>
                 <span>
                   {k.label}
-                  <small>{k.detail}</small>
+                  <small>{k.detail ?? w.placeKinds}</small>
                 </span>
                 <Icon name="next" />
               </button>
@@ -127,7 +129,7 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
 
       {manifest && step === 3 && (
         <section className="card">
-          <h2>What should the neighbourhood be like?</h2>
+          <h2>What should the {w.neighbourhood} be like?</h2>
           <p className="lede">Leave anything on “Any” if you don’t mind.</p>
           <NeighbourhoodEditor manifest={manifest} />
         </section>

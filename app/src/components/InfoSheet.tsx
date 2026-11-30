@@ -1,15 +1,30 @@
 import type { RegionManifest } from "@homearea/engine";
+import { useMemo } from "react";
+import { buildCriteria } from "../criteria";
+import { clock, criteriaNames, t } from "../words";
 import { Sheet } from "./Sheet";
 
+/** How the answer is worked out, and what data this region's answer is made from. */
 export function InfoSheet({ manifest, onClose }: { manifest: RegionManifest; onClose(): void }) {
+  const w = t(manifest.locale);
+  const criteria = useMemo(() => buildCriteria(manifest), [manifest]);
+  const choices = criteriaNames(criteria);
+  // measures that explain themselves in the manifest are described here in its words
+  const explained = criteria.filter((c) => c.kind !== "walkability" && c.help);
   return (
     <Sheet title="How this works" onClose={onClose}>
       <p>
-        For each place you need to get to, we work out where you could set off from and still arrive by {manifest.arriveBy} on a
+        For each place you need to get to, we work out where you could set off from and still arrive by {clock(manifest.arriveBy, manifest.locale)} on a
         weekday, for each way of travelling you choose, using OpenStreetMap roads and paths. You can also look around a town
-        without any journey. Then neighbourhoods that don’t meet your walkability and deprivation choices are taken out.
+        without any journey.{choices ? ` Then ${w.neighbourhoods} that don’t meet your ${choices} choices are taken out.` : ""}
       </p>
       {manifest.walkability && <p>{manifest.walkability.note}</p>}
+      {explained.map((c) => (
+        <p key={c.id}>
+          {c.label}: {c.help}
+          {c.coverageNote ? ` ${c.coverageNote}` : ""}
+        </p>
+      ))}
       <p>Everything is calculated in your browser from open data. Nothing you search for is sent anywhere. Travel times are estimates without live traffic.</p>
       <h3>Data sources</h3>
       <ul className="sources">

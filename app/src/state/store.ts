@@ -9,6 +9,7 @@ import { engineWorker } from "../worker/client";
 import { parseLegacyHash } from "./legacy";
 import { deleteSaved, loadSaved, type SavedSearch, saveSearch } from "./saved";
 import { type AnySearch, type AreaDraft, DEFAULT_PREFS, MILE_M, newTarget, noFilters, normaliseSearch, type SearchState, type TargetDraft } from "./types";
+import { type Phrases, t } from "../words";
 import { decodeSearch, encodeSearch } from "./url";
 
 export type Status = "idle" | "running" | "done" | "error";
@@ -179,6 +180,9 @@ async function dataWasUpdated(manifest: RegionManifest | null): Promise<boolean>
   }
 }
 
+/** The phrases for the loaded region's locale (British until a region says otherwise). */
+export const useWords = (): Phrases => t(useApp((s) => s.manifest?.locale));
+
 export const useApp = create<AppState>((set, get) => {
   const mutate = (fn: (s: SearchState) => SearchState) => set({ search: fn(get().search) });
   const mapTarget = (id: string, fn: (t: TargetDraft) => TargetDraft) =>
@@ -213,7 +217,7 @@ export const useApp = create<AppState>((set, get) => {
       set({ saved: loadSaved(), regionError: null });
       try {
         const { manifest, base } = await loadRegion();
-        set({ manifest, regionBase: base, geocoder: new Geocoder(base) });
+        set({ manifest, regionBase: base, geocoder: new Geocoder(base, undefined, { postcode: manifest.geocode.postcode, locale: manifest.locale }) });
         await engineWorker().init(base, manifest);
       } catch (e) {
         console.error(`Couldn't load map data from ${DATA_URL}`, e);

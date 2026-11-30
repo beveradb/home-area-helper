@@ -56,8 +56,11 @@ def test_hardship_meta_wording():
     assert meta["indicators"] == [{
         "id": "overall", "label": "Economic hardship", "featured": True,
         "nations": {"sc": "homearea.info index from ACS 2020–2024"},
-        "words": {"chip": "Hardship", "help": HELP, "levels": LEVELS, "ends": ["Anywhere", "Only the lowest-hardship areas"]},
+        "words": {"chip": "Hardship", "help": HELP, "levels": LEVELS, "ends": ["Anywhere", "Only the lowest-hardship areas"],
+                  "scale": ["Most hardship", "Least hardship"]},
     }]
+    assert meta["coverageNote"] == ("Economic hardship is only measured inside South Carolina. Places over the state "
+                                    "line are left out when you use it.")
     text = json.dumps(meta).lower()
     assert "adi" not in text.replace("additional", "") and "deprivation" not in text
 
@@ -153,6 +156,8 @@ def test_build_manifest(tmp_path):
     assert m["tuning"] == {}  # engine defaults: US driving is unmeasured (docs/ACCURACY.md)
     assert m["zones"]["indicators"][0]["label"] == "Economic hardship"
     assert m["zones"]["nations"] == {"sc": {"name": "South Carolina", "zones": 3371}}
+    assert m["zones"]["coverageNote"].startswith("Economic hardship is only measured inside South Carolina.")
+    assert m["zones"]["indicators"][0]["words"]["scale"] == ["Most hardship", "Least hardship"]
     texts = [a["text"] for a in m["attribution"]]
     assert texts[0] == "© OpenStreetMap contributors" and texts[1] == "Protomaps"
     assert ("U.S. Census Bureau, 2020–2024 American Community Survey 5-Year Estimates and 2024 Cartographic Boundary "

@@ -434,7 +434,7 @@ function explainFilters(
   if (bands && f.walkability && !meets(walkMask(bands, f.walkability))) culprits.push(`walkability ≥ ${f.walkability}`);
   if (culprits.length === 1) return `No area ${where} meets ${culprits[0]}.`;
   if (culprits.length > 1) return `No area ${where} meets ${culprits.join(" or ")}.`;
-  return `No area ${where} meets all of the neighbourhood filters at once.`;
+  return `No area ${where} meets all of the ${m.locale === "en-US" ? "neighborhood" : "neighbourhood"} filters at once.`;
 }
 
 /** Resample each target's mask onto one grid and AND/OR them. */

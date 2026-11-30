@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { PlaceResult } from "../geocode";
-import { useApp } from "../state/store";
+import { useApp, useWords } from "../state/store";
 
 interface Props {
   label: string;
@@ -15,8 +15,9 @@ interface Props {
   placeholder?: string;
 }
 
-/** Combobox: postcode or place name, with suggestions from the static gazetteer. */
-export function PlaceSearch({ label, value, placed, onPick, onFocus, hint, mapHint, placeholder = "Postcode, town or station" }: Props) {
+/** Combobox: postcode (or ZIP code) or place name, with suggestions from the static gazetteer. */
+export function PlaceSearch({ label, value, placed, onPick, onFocus, hint, mapHint, placeholder }: Props) {
+  const w = useWords();
   const geocoder = useApp((s) => s.geocoder);
   const [text, setText] = useState(value);
   const [results, setResults] = useState<PlaceResult[] | null>(null);
@@ -64,7 +65,7 @@ export function PlaceSearch({ label, value, placed, onPick, onFocus, hint, mapHi
         autoComplete="off"
         spellCheck={false}
         enterKeyHint="search"
-        placeholder={placeholder}
+        placeholder={placeholder ?? w.placePlaceholder}
         value={text}
         onFocus={() => {
           onFocus?.();
@@ -109,7 +110,7 @@ export function PlaceSearch({ label, value, placed, onPick, onFocus, hint, mapHi
           ))}
           {results!.length === 0 && (
             <li className="none" role="option" aria-selected={false} aria-disabled>
-              No places found. Try a postcode or a nearby town.
+              {w.noPlaces}
             </li>
           )}
         </ul>

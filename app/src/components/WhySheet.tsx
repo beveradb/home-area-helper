@@ -1,6 +1,8 @@
 import type { RegionManifest } from "@homearea/engine";
+import { scaleWords } from "../criteria";
 import { DECILE_COLOURS, WALK_COLOURS, WALK_SHADE } from "../map/style";
 import { useApp } from "../state/store";
+import { cap, t } from "../words";
 import { Sheet } from "./Sheet";
 
 /** Explanatory map layers, each with its own key, off until asked for. */
@@ -10,10 +12,13 @@ export function WhySheet({ manifest, onClose }: { manifest: RegionManifest; onCl
   const result = useApp((s) => s.result);
   const choropleth = useApp((s) => s.choropleth);
   const setChoropleth = useApp((s) => s.setChoropleth);
+  const w = t(manifest.locale);
+  // the two ends of the ramp in the region's words for that measure
+  const ends = choropleth === WALK_SHADE ? ["Car-dependent", "Very walkable"] : scaleWords(manifest, choropleth ?? undefined);
   const hasReach = !!result?.targets.some((t) => Object.keys(t.modes).length);
   return (
     <Sheet title="Why these areas?" onClose={onClose} variant="edit" short>
-      <p className="lede">The coloured areas are where you could live. Turn these on to see what shaped them.</p>
+      <p className="lede">The {w.coloured} areas are where you could live. Turn these on to see what shaped them.</p>
       <ul className="why-list">
         <li>
           <span className="key key-answer" aria-hidden />
@@ -24,7 +29,7 @@ export function WhySheet({ manifest, onClose }: { manifest: RegionManifest; onCl
           <label className="check">
             <input type="checkbox" checked={why.excluded} onChange={(e) => setWhy({ excluded: e.target.checked })} />
             <span className="key key-excluded" aria-hidden />
-            Ruled out by your neighbourhood choices
+            Ruled out by your {w.neighbourhood} choices
           </label>
         </li>
         )}
@@ -48,7 +53,7 @@ export function WhySheet({ manifest, onClose }: { manifest: RegionManifest; onCl
         )}
       </ul>
       <label className="inline-field">
-        Colour the whole map by
+        {cap(w.colour)} the whole map by
         <select value={choropleth ?? ""} onChange={(e) => setChoropleth(e.target.value || null)}>
           <option value="">Nothing</option>
           {manifest.walkability && <option value={WALK_SHADE}>Walkability</option>}
@@ -61,9 +66,9 @@ export function WhySheet({ manifest, onClose }: { manifest: RegionManifest; onCl
       </label>
       {choropleth && (
         <div className="ramp">
-          <span>{choropleth === WALK_SHADE ? "Car-dependent" : "Worst"}</span>
+          <span>{ends[0]}</span>
           <span className="bar" style={{ background: `linear-gradient(90deg, ${(choropleth === WALK_SHADE ? WALK_COLOURS : DECILE_COLOURS).join(", ")})` }} aria-hidden />
-          <span>{choropleth === WALK_SHADE ? "Very walkable" : "Best"}</span>
+          <span>{ends[1]}</span>
         </div>
       )}
     </Sheet>

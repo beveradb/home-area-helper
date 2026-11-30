@@ -122,6 +122,7 @@ def test_build_manifest_defaults_are_gb(tmp_path):
     assert m["locale"] == "en-GB"
     assert m["geocode"]["postcode"] == "uk"
     assert "listings" not in m
+    assert "coverageNote" not in m["zones"]  # only regions whose data stops at a border carry one
 
 
 def test_build_manifest_us_fields(tmp_path):

@@ -52,7 +52,9 @@ def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, t
         "modes": MODES,
         "roads": {m: {"z": v["z"], "maxSpeedMs": v["maxSpeedMs"]} for m, v in roads.items()},
         "tuning": tuning or {},
-        "zones": {"file": "zones.pmtiles", **{k: zones[k] for k in ("layer", "minzoom", "maxzoom", "indicators", "nations", "decileNote")}},
+        "zones": {"file": "zones.pmtiles", **{k: zones[k] for k in ("layer", "minzoom", "maxzoom", "indicators", "nations", "decileNote")},
+                  # said beside a criterion in use, where the region's zone data stops at a border
+                  **({"coverageNote": zones["coverageNote"]} if zones.get("coverageNote") else {})},
         **({"walkability": {k: walk[k] for k in ("file", "layer", "minzoom", "maxzoom", "step", "note")}} if walk else {}),
         "geocode": {"postcodes": "geocode/pc/{outward}.json", "names": "geocode/names/{key}.json",
                     "postcode": postcode,

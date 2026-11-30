@@ -17,6 +17,8 @@ export interface IndicatorWords {
   levels: { value: number; label: string; short: string }[];
   /** captions for the two ends of the scale */
   ends: [string, string];
+  /** what scores 1 and 10 mean, for the map key: ["Most hardship", "Least hardship"]. Default: ["Worst", "Best"]. */
+  scale?: [string, string];
 }
 
 export interface IndicatorMeta {
@@ -69,6 +71,8 @@ export interface RegionManifest {
     indicators: IndicatorMeta[];
     nations: Record<string, { name: string; zones: number }>;
     decileNote: string;
+    /** Where the zone data stops at a border: said beside a criterion that is in use. */
+    coverageNote?: string;
   };
   /** Optional: regions without it can't filter or shade by walkability. */
   walkability?: WalkabilityMeta;
