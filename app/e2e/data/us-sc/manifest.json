@@ -129,7 +129,7 @@
     "id": "overall",
     "label": "Economic hardship",
     "nations": {
-     "eng": "homearea.info index from ACS 2020\u20132024"
+     "eng": "homearea.info index from ACS 2020–2024"
     },
     "featured": true,
     "words": {
@@ -188,7 +188,7 @@
   "minzoom": 8,
   "maxzoom": 12,
   "step": 10,
-  "note": "An open walkability score (0\u2013100) from OpenStreetMap: walking distance to everyday places (shops, food, caf\u00e9s, parks, schools, banks, libraries, entertainment), less a little where streets are poorly connected. Calibrated so it reads like Walk Score\u00ae: 70+ very walkable, 90+ a walker's paradise."
+  "note": "An open walkability score (0–100) from OpenStreetMap: walking distance to everyday places (shops, food, cafés, parks, schools, banks, libraries, entertainment), less a little where streets are poorly connected. Calibrated so it reads like Walk Score®: 70+ very walkable, 90+ a walker's paradise."
  },
  "geocode": {
   "postcodes": "geocode/pc/{outward}.json",
@@ -209,10 +209,17 @@
  "portals": [],
  "attribution": [
   {
-   "text": "\u00a9 OpenStreetMap contributors"
+   "text": "© OpenStreetMap contributors"
   },
   {
    "text": "U.S. Census Bureau (test region: the data is Peterborough's)"
   }
- ]
+ ],
+ "listings": {
+  "url": "http://localhost:8797",
+  "channels": [
+   "buy",
+   "rent"
+  ]
+ }
 }

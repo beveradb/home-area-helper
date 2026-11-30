@@ -5,7 +5,7 @@
 
 import { HomesError, isAbort, type LookupResult } from "./client";
 import { type BBox, type Attribution, type Channel, type Listing, type ListingFilters, type LookupRequest } from "./types";
-import { contains, inBox, planLookup, pointInArea, type Rings, simplifyArea } from "./geometry";
+import { bboxOf, contains, inBox, planLookup, pointInArea, type Rings, simplifyArea } from "./geometry";
 
 export type Status =
   | { kind: "idle" }
@@ -210,7 +210,8 @@ export class HomesController {
         incomplete ||= res.incomplete;
         this.set({ status: { kind: "loading", more: true }, homes: [...this.held.values()], attribution: res.attribution?.text ? res.attribution : this.state.attribution });
       }
-      if (!truncated && !incomplete) this.covered = [...this.covered.slice(-7), view];
+      // answered in full: this view needs no asking again, and if all of the area was in it, nor does any other
+      if (!truncated && !incomplete) this.covered = contains(view, bboxOf(this.rings[0])) ? [[-Infinity, -Infinity, Infinity, Infinity]] : [...this.covered.slice(-7), view];
       this.set({ status: { kind: "ready" }, truncated, incomplete });
     } catch (e) {
       if (isAbort(e) || !live()) return;
