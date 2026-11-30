@@ -79,7 +79,15 @@ export function browserTimeZone(): string | undefined {
 /** localStorage can throw (blocked storage): remembering is best-effort. */
 export function rememberedRegion(): string | null {
   try {
-    return localStorage.getItem(REGION_KEY);
+    const chosen = localStorage.getItem(REGION_KEY);
+    if (chosen) return chosen;
+    // someone who used the site before there was a choice (anything of ours in storage) was
+    // using Great Britain: don't ask them
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i) ?? "";
+      if (k.startsWith("homearea.") || k.startsWith("hah_")) return DEFAULT_REGION;
+    }
+    return null;
   } catch {
     return null;
   }

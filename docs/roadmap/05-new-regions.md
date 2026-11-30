@@ -1,8 +1,12 @@
 # Phase: new regions (USA state by state, South Carolina first; Europe)
 
-**Status:** research done 2026-11-29 for South Carolina (below). **Not built.** Three decisions
-are Andrew's before the build starts: which index, which portals, and how region choice works
-(see [Decisions for Andrew](#decisions-for-andrew)). Europe is still starting points only.
+**Status:** South Carolina is **live** (2026-11-30, app 2.3.0, data `us-sc/2026-11-30`): roads
+with a 30-mile border buffer, our own Census-based "Economic hardship" index, ZIP and place
+search, walkability, a z13 basemap, US wording, and a "Where are you looking?" question. The
+hand-off is the listings service (`listings/`, live on hf2); homes on the map are the next
+step (`docs/superpowers/specs/2026-11-30-listings-service-design.md`). Not done: crime and
+schools (no open small-area source), US driving accuracy (unmeasured), Europe (below). The
+research and decisions that led here follow.
 
 The architecture supports it (region adapters plus a manifest the app reads); the adapter
 contract is in `docs/ADDING-A-REGION.md`.
