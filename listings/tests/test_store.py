@@ -71,3 +71,22 @@ def test_file_store_persists(tmp_path):
     first.incr("budget:redfin", "2026-11-30")
     first.close()
     assert Store(path).get("budget:redfin", "2026-11-30") == 1
+
+
+def test_has_token_does_not_record():
+    store = Store()
+    assert store.has_token("abc") is False
+    assert store.has_token("abc") is False
+    assert store.seen_token("abc") is False
+    assert store.has_token("abc") is True
+
+
+def test_store_is_usable_from_other_threads(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+
+    store = Store(str(tmp_path / "t.sqlite"))
+    with ThreadPoolExecutor(8) as pool:
+        list(pool.map(lambda i: store.incr("n", "w"), range(200)))
+        cells = list(pool.map(lambda i: store.put_cell("us-sc", "buy|", (i, 0), [home(i)], "t", 1.0, False), range(20)))
+    assert store.get("n", "w") == 200 and len(cells) == 20
+    assert store.get_cell("us-sc", "buy|", (7, 0)).listings[0].id == "t:7"

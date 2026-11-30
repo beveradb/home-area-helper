@@ -4,7 +4,7 @@ import pytest
 
 from fakes import FakeClock
 from hah_listings.config import Settings
-from hah_listings.limits import Limits, QuotaExceeded
+from hah_listings.limits import Limits, QuotaExceeded, RateLimiter
 from hah_listings.store import Store
 
 
@@ -91,3 +91,61 @@ def test_breaker_steps_and_reset():
     clock.now += 24 * 3600 + 1
     limits.record_success("redfin")
     assert limits.record_block("redfin") == 3600
+
+
+def test_block_while_open_is_one_incident():
+    limits, clock = make()
+    assert limits.record_block("redfin") == 3600
+    clock.now += 10
+    assert limits.record_block("redfin") == 3590  # already open: nothing changes
+    assert limits.record_block("redfin") == 3590
+    assert limits.store.get_breaker("redfin")[0] == 1
+    clock.now += 3591
+    assert limits.record_block("redfin") == 6 * 3600  # a new incident takes the next step
+
+
+def test_can_charge_takes_nothing():
+    limits, _ = make(session_quota=1)
+    limits.check_quota("s1", "1.1.1.1")
+    assert limits.session_left("s1") == 1
+    limits.charge("s1", "1.1.1.1")
+    with pytest.raises(QuotaExceeded):
+        limits.check_quota("s1", "1.1.1.1")
+
+
+async def test_pace_wait_and_mark():
+    limits, clock = make()
+    assert limits.pace_wait("redfin") == 0
+    limits.mark_called("redfin")
+    assert limits.pace_wait("redfin") == 2.0
+    clock.now += 0.5
+    assert limits.pace_wait("redfin") == 1.5
+    assert limits.lock("redfin") is limits.lock("redfin") and limits.lock("redfin") is not limits.lock("realtor")
+
+
+def test_rate_limiter_sliding_window():
+    clock = FakeClock()
+    rate = RateLimiter(2, 60, clock)
+    assert rate.hit("a") is None
+    clock.now += 10
+    assert rate.hit("a") is None
+    assert rate.hit("a") == 50  # until the oldest hit leaves the window
+    assert rate.hit("b") is None  # keys are independent
+    clock.now += 50
+    assert rate.hit("a") is None
+    assert rate.hit("a") == 10
+    clock.now += 0.5
+    assert rate.hit("a") == 10  # rounded up to whole seconds
+
+
+def test_rate_limiter_forgets_idle_keys():
+    clock = FakeClock()
+    rate = RateLimiter(5, 60, clock, max_keys=10)
+    for i in range(10):
+        rate.hit(f"old{i}")
+    clock.now += 61
+    rate.hit("new")
+    assert len(rate) == 1
+    for i in range(30):  # a flood of new keys inside one window stays bounded
+        rate.hit(f"k{i}")
+    assert len(rate) <= 10

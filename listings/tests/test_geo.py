@@ -117,3 +117,38 @@ def test_filters_key_stable():
     assert a == b == "buy|maxBeds=3,minPrice=100000"
     assert filters_key("rent", Filters(minPrice=100000, maxBeds=3)) != a
     assert filters_key("buy", Filters(type="flats")) == "buy|type=flats"
+
+
+def test_bbox_alone_too_wide_is_refused_before_any_intersection(monkeypatch):
+    from dataclasses import replace
+
+    import hah_listings.geo as geo
+
+    # A thin diagonal sliver: its bounding box spans 21 x 21 = 441 cells though it touches far fewer.
+    sliver = gj([[-81.0, 33.0], [-80.0, 34.0], [-80.0, 34.001], [-81.0, 33.001], [-81.0, 33.0]])
+    roomy = replace(S, max_cells=1000)
+    poly = validate_polygon(sliver, SC, roomy)
+    assert S.max_bbox_cells == 256
+    made = []
+    monkeypatch.setattr(geo, "box", lambda *a: made.append(a) or box_shape(*a))
+    with pytest.raises(BadPolygon) as e:
+        cells_for(poly, roomy)
+    assert e.value.code == "too_wide" and made == []
+    assert len(cells_for(poly, replace(roomy, max_bbox_cells=441))) < 100 and made
+
+
+def box_shape(*a):
+    from shapely.geometry import box as shapely_box
+
+    return shapely_box(*a)
+
+
+def test_huge_integer_coordinate_is_invalid():
+    with pytest.raises(BadPolygon) as e:
+        validate_polygon(gj([[-79.95, 32.75], [10**400, 32.75], [-79.9, 32.8], [-79.95, 32.75]]), SC, S)
+    assert e.value.code == "invalid"
+
+
+def test_filters_key_keeps_every_digit():
+    assert filters_key("buy", Filters(minPrice=1234567.5)) != filters_key("buy", Filters(minPrice=1234568.25))
+    assert filters_key("buy", Filters(minPrice=1500.5)) == "buy|minPrice=1500.5"

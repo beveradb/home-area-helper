@@ -49,6 +49,7 @@ class Store:
         self.clock = clock
         self.cache_keep_s = cache_keep_s
         self.keep_s = keep_s
+        # One connection shared by the event loop and worker threads; every use takes the lock.
         self._lock = threading.Lock()
         self._db = sqlite3.connect(path, check_same_thread=False, isolation_level=None)
         if path != ":memory:":
@@ -117,6 +118,10 @@ class Store:
         )
 
     # Turnstile tokens
+
+    def has_token(self, token_hash: str) -> bool:
+        """Whether this token was recorded before. Records nothing."""
+        return bool(self._run("SELECT 1 FROM tokens WHERE hash=?", (token_hash,)))
 
     def seen_token(self, token_hash: str) -> bool:
         """Whether this token was seen before. Records it either way."""

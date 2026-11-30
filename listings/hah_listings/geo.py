@@ -14,10 +14,6 @@ from .models import Filters, Listing
 
 Cell = tuple[int, int]
 
-# A polygon's bounding box may span more cells than it touches; refuse absurd ones early.
-_MAX_BBOX_CELLS = 4096
-
-
 class BadPolygon(ValueError):
     """`code` is one of outside_region, too_many_vertices, too_wide, invalid."""
 
@@ -34,10 +30,18 @@ def _ring(raw: object) -> list[tuple[float, float]]:
         if not isinstance(pt, (list, tuple)) or len(pt) < 2:
             raise BadPolygon("invalid")
         lon, lat = pt[0], pt[1]
+        point = []
         for v in (lon, lat):
-            if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v):
+            if isinstance(v, bool) or not isinstance(v, (int, float)):
                 raise BadPolygon("invalid")
-        out.append((float(lon), float(lat)))
+            try:
+                number = float(v)
+            except OverflowError as exc:  # an integer too large for a float
+                raise BadPolygon("invalid") from exc
+            if not math.isfinite(number):
+                raise BadPolygon("invalid")
+            point.append(number)
+        out.append((point[0], point[1]))
     return out
 
 
@@ -92,7 +96,9 @@ def cells_for(poly: Polygon, s: Settings) -> list[Cell]:
     west, south, east, north = poly.bounds
     x0, x1 = math.floor(west / c), math.floor(east / c)
     y0, y1 = math.floor(south / c), math.floor(north / c)
-    if (x1 - x0 + 1) * (y1 - y0 + 1) > _MAX_BBOX_CELLS:
+    # The bounding box may span more cells than the polygon touches. Past the hard cap it is
+    # refused here, so a hostile shape cannot make us intersect thousands of cells.
+    if (x1 - x0 + 1) * (y1 - y0 + 1) > s.max_bbox_cells:
         raise BadPolygon("too_wide")
     cells: list[Cell] = []
     for ix in range(x0, x1 + 1):
@@ -111,7 +117,7 @@ def cells_for(poly: Polygon, s: Settings) -> list[Cell]:
 
 
 def _num(v: float) -> str:
-    return format(v, "g") if float(v) != int(v) else str(int(v))
+    return repr(float(v)) if float(v) != int(v) else str(int(v))
 
 
 def filters_key(channel: str, f: Filters) -> str:

@@ -12,4 +12,4 @@ VOLUME /data
 EXPOSE 8080
 HEALTHCHECK --interval=60s --timeout=5s --start-period=10s \
   CMD ["/app/.venv/bin/python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=4).status == 200 else 1)"]
-CMD ["/app/.venv/bin/uvicorn", "hah_listings.app:app", "--host", "0.0.0.0", "--port", "8080", "--proxy-headers", "--forwarded-allow-ips", "*"]
+CMD ["/app/.venv/bin/uvicorn", "hah_listings.app:app", "--host", "0.0.0.0", "--port", "8080"]

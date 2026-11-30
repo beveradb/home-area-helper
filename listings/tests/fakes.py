@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from dataclasses import replace
 
 from hah_listings.adapters.base import Blocked, SourceError
@@ -39,9 +40,12 @@ class FakeAdapter:
         self.homes: list[Listing] | None = None
         self.clock = clock
         self.takes_s = 0.0
+        self.delay = 0.0  # real seconds: lets other tasks run while a call is in flight
 
     async def search(self, channel, ring, bbox, filters, region):
         self.calls.append((channel, bbox, filters))
+        if self.delay:
+            await asyncio.sleep(self.delay)
         if self.clock:
             self.clock.now += self.takes_s
         if self.fail:

@@ -2,35 +2,39 @@
 
 from __future__ import annotations
 
+import asyncio
 import hashlib
 import importlib
+import ipaddress
 import json
 import logging
 import secrets
 import time
 from contextlib import asynccontextmanager
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from typing import Callable
 
 import httpx
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from pydantic import ValidationError
 
 from .adapters.base import Adapter
 from .config import REGIONS, RegionConfig, Settings, load_settings
 from .geo import BadPolygon
-from .limits import Limits, QuotaExceeded
-from .models import SearchRequest
+from .limits import Limits, QuotaExceeded, RateLimiter
+from .models import SearchRequest, SearchResponse
 from .notify import notify
 from .service import Deps, Unavailable, UnknownRegion, lookup
-from .session import BadSession, check, issue, verify_turnstile
+from .session import MAX_TURNSTILE_TOKEN_CHARS, BadSession, VerifyUnavailable, check, issue, verify_turnstile
 from .store import Store
 
 log = logging.getLogger("hah_listings")
 
 PURGE_EVERY_S = 3600
+BUSY_RETRY_S = 5
 
 
 class _TooLarge(Exception):
@@ -46,10 +50,49 @@ def error(status: int, code: str, retry_after: int | None = None) -> JSONRespons
     return JSONResponse(body, status_code=status, headers=headers)
 
 
-def client_ip(request: Request) -> str:
-    """Cloudflare's view of the caller when present, else the socket peer."""
+class NoClientIp(Exception):
+    """The request did not come through Cloudflare, so there is no caller address to trust."""
+
+
+@dataclass(frozen=True)
+class ClientIp:
+    address: str  # as Cloudflare gave it
+    key: str  # what quotas, rate limits and the session token are bound to
+
+
+def ip_key(raw: str) -> str:
+    """An IPv4 address as it is; an IPv6 address as its /64, which is what one customer holds."""
+    try:
+        address = ipaddress.ip_address(raw)
+    except ValueError:
+        return raw
+    if address.version == 4:
+        return str(address)
+    if address.ipv4_mapped is not None:
+        return str(address.ipv4_mapped)
+    return str(ipaddress.ip_network((int(address) >> 64 << 64, 64)))
+
+
+def client_ip(request: Request, dev: bool = False) -> ClientIp:
+    """The caller as Cloudflare saw it. The socket peer is used in development mode only:
+    behind the tunnel it is the tunnel, the same for every visitor."""
     forwarded = request.headers.get("cf-connecting-ip", "").strip()
-    return forwarded or (request.client.host if request.client else "unknown")
+    if forwarded:
+        try:
+            ipaddress.ip_address(forwarded)
+        except ValueError:
+            if not dev:
+                raise NoClientIp() from None
+        return ClientIp(forwarded, ip_key(forwarded))
+    if not dev:
+        raise NoClientIp()
+    peer = request.client.host if request.client else "unknown"
+    return ClientIp(peer, ip_key(peer))
+
+
+def render(result: SearchResponse) -> bytes:
+    """The response as JSON bytes, as JSONResponse would write it. Runs in a worker thread."""
+    return json.dumps(result.model_dump(), ensure_ascii=False, allow_nan=False, separators=(",", ":")).encode()
 
 
 async def read_body(request: Request, limit: int) -> bytes:
@@ -97,6 +140,11 @@ def check_startup(s: Settings) -> Settings:
         s = replace(s, session_key=secrets.token_hex(32))
     if not s.turnstile_secret:
         log.warning("development mode: any non-empty Turnstile token is accepted")
+    if not s.turnstile_hostnames and not s.dev:
+        log.warning(
+            "HAH_LISTINGS_TURNSTILE_HOSTNAMES is not set: a Turnstile token solved on any site "
+            "that uses this site key is accepted. Set it to the hostnames the widget runs on."
+        )
     return s
 
 
@@ -129,6 +177,10 @@ def create_app(
         deps.settings = s
         clock = clock or deps.clock
     state = {"purged_at": 0.0}
+    session_rate = RateLimiter(s.session_rate_per_10min, 600, clock)
+    listings_rate = RateLimiter(s.listings_rate_per_min, 60, clock)
+    listings_ip_rate = RateLimiter(s.listings_ip_rate_per_min, 60, clock)
+    lookups = asyncio.Semaphore(s.max_concurrent_lookups)
 
     def purge_if_due() -> None:
         now = clock()
@@ -153,6 +205,14 @@ def create_app(
     )
     app.state.deps = deps
 
+    @app.exception_handler(RequestValidationError)
+    async def invalid_request(request: Request, exc: RequestValidationError) -> JSONResponse:
+        return error(400, "bad_request")
+
+    @app.exception_handler(NoClientIp)
+    async def no_client_ip(request: Request, exc: NoClientIp) -> JSONResponse:
+        return error(400, "no_client_ip")
+
     @app.get("/healthz")
     async def healthz() -> dict:
         sources = {}
@@ -167,6 +227,11 @@ def create_app(
 
     @app.post("/v1/session")
     async def session(request: Request) -> JSONResponse:
+        # Before anything else is read or looked up: who is asking, and how often.
+        ip = client_ip(request, s.dev)
+        wait = session_rate.hit(ip.key)
+        if wait is not None:
+            return error(429, "rate", wait)
         try:
             body = json.loads(await read_body(request, s.max_body_bytes))
             token = body["turnstileToken"]
@@ -176,20 +241,33 @@ def create_app(
             return error(413, "too_large")
         except Exception:
             return error(400, "bad_request")
-        ip = client_ip(request)
-        if deps.store.seen_token(hashlib.sha256(token.encode()).hexdigest()):
+        try:
+            if len(token) > MAX_TURNSTILE_TOKEN_CHARS:
+                raise ValueError("too long")
+            token_hash = hashlib.sha256(token.encode()).hexdigest()  # raises on text that cannot be encoded
+        except ValueError:
             return error(401, "turnstile")
-        if not await verify_turnstile(token, ip, s, http):
+        if deps.store.has_token(token_hash):
             return error(401, "turnstile")
-        session_token, expires_at, session_id = issue(ip, request.headers.get("user-agent", ""), s, clock())
+        try:
+            verified = await verify_turnstile(token, ip.address, s, http)
+        except VerifyUnavailable:
+            # No answer either way: the token is not recorded, so the visitor can try it again.
+            return error(503, "verify_unavailable")
+        # A definite answer uses the token up. Recording it here also settles a race between
+        # two requests carrying the same token: only the first to record it gets a session.
+        replayed = deps.store.seen_token(token_hash)
+        if not verified or replayed:
+            return error(401, "turnstile")
+        session_token, expires_at, session_id = issue(ip.key, request.headers.get("user-agent", ""), s, clock())
         return JSONResponse(
             {"token": session_token, "expiresAt": expires_at, "lookupsLeft": deps.limits.session_left(session_id)}
         )
 
     @app.post("/v1/listings")
-    async def listings(request: Request) -> JSONResponse:
+    async def listings(request: Request) -> Response:
         # The session comes first: without one, nothing else is read or done.
-        ip = client_ip(request)
+        ip = client_ip(request, s.dev).key
         scheme, _, token = request.headers.get("authorization", "").partition(" ")
         try:
             if scheme.lower() != "bearer":
@@ -197,15 +275,23 @@ def create_app(
             session_id = check(token.strip(), ip, request.headers.get("user-agent", ""), s, clock())
         except BadSession:
             return error(401, "session")
+        waits = [w for w in (listings_rate.hit(session_id), listings_ip_rate.hit(ip)) if w is not None]
+        if waits:
+            return error(429, "rate", max(waits))
         try:
             search = SearchRequest.model_validate_json(await read_body(request, s.max_body_bytes))
         except _TooLarge:
             return error(413, "too_large")
         except ValidationError:
             return error(400, "bad_request")
-        purge_if_due()
         try:
+            await asyncio.wait_for(lookups.acquire(), s.lookup_queue_s)
+        except asyncio.TimeoutError:
+            return error(503, "busy", BUSY_RETRY_S)
+        try:
+            await asyncio.to_thread(purge_if_due)
             result = await lookup(search, session_id, ip, deps)
+            payload = await asyncio.to_thread(render, result)
         except UnknownRegion:
             return error(404, "unknown_region")
         except BadPolygon as exc:
@@ -214,7 +300,9 @@ def create_app(
             return error(429, "quota", exc.retry_after)
         except Unavailable as exc:
             return error(503, "unavailable", exc.retry_after)
-        return JSONResponse(result.model_dump())
+        finally:
+            lookups.release()
+        return Response(payload, media_type="application/json")
 
     return app
 

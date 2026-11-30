@@ -17,7 +17,7 @@ def test_listing_omits_unknown_nested_fields():
     listing = Listing(id="a", lat=1, lon=2, url="u", source="s", price=1200, units=Units(minPrice=1200))
     assert listing.model_dump()["units"] == {"minPrice": 1200}
     response = SearchResponse(
-        source="s", fetchedAt="2026-11-30T00:00:00Z", cached=False, partial=False, truncated=False,
+        source="s", fetchedAt="2026-11-30T00:00:00Z", cached=False, partial=False, incomplete=False, truncated=False,
         fields=["price", "units"], attribution={"text": "t", "url": "u"}, listings=[listing],
     )
     assert "beds" not in response.model_dump()["listings"][0]
@@ -92,3 +92,26 @@ def test_south_carolina_region():
     assert r.adapters == ["redfin", "realtor", "rentcast"]
     assert r.redfin_market == "south-carolina"
     assert r.currency == "USD"
+
+
+@pytest.mark.parametrize("bad", [
+    {"minPrice": float("inf")}, {"maxPrice": float("nan")}, {"minPrice": -1}, {"maxPrice": 1e9 + 1},
+    {"minPrice": float("-inf")}, {"minBeds": 51}, {"maxBeds": -1}, {"minBeds": 10**30},
+])
+def test_filter_numbers_are_bounded(bad):
+    with pytest.raises(ValidationError):
+        Filters(**bad)
+
+
+def test_filter_numbers_at_the_bounds():
+    f = Filters(minPrice=0, maxPrice=1e9, minBeds=0, maxBeds=50)
+    assert f.maxPrice == 1e9 and f.maxBeds == 50
+    for raw in ('{"minPrice": Infinity}', '{"maxPrice": NaN}', '{"minPrice": 1e400}', '{"minBeds": 1e400}'):
+        with pytest.raises(ValidationError):
+            Filters.model_validate_json(raw)
+
+
+def test_new_settings_defaults():
+    s = Settings()
+    assert (s.listings_rate_per_min, s.listings_ip_rate_per_min, s.session_rate_per_10min) == (30, 60, 10)
+    assert (s.max_concurrent_lookups, s.lookup_queue_s, s.max_bbox_cells) == (4, 5, 256)

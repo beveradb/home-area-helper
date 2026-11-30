@@ -10,6 +10,11 @@ Channel = Literal["buy", "rent"]
 PropertyType = Literal["house", "flat", "townhouse", "land", "other"]
 
 
+# Bounds on filter numbers: anything outside is a bad request, never a server error.
+MAX_PRICE = 1e9
+MAX_BEDS = 50
+
+
 class _Sparse(BaseModel):
     """Serialises without the fields that are None."""
 
@@ -21,10 +26,10 @@ class _Sparse(BaseModel):
 class Filters(_Sparse):
     model_config = ConfigDict(extra="forbid")
 
-    minPrice: float | None = Field(default=None, ge=0)
-    maxPrice: float | None = Field(default=None, ge=0)
-    minBeds: int | None = Field(default=None, ge=0, le=20)
-    maxBeds: int | None = Field(default=None, ge=0, le=20)
+    minPrice: float | None = Field(default=None, ge=0, le=MAX_PRICE, allow_inf_nan=False)
+    maxPrice: float | None = Field(default=None, ge=0, le=MAX_PRICE, allow_inf_nan=False)
+    minBeds: int | None = Field(default=None, ge=0, le=MAX_BEDS)
+    maxBeds: int | None = Field(default=None, ge=0, le=MAX_BEDS)
     type: Literal["any", "flats", "houses"] | None = None
 
 
@@ -81,7 +86,8 @@ class SearchResponse(BaseModel):
     source: str
     fetchedAt: str
     cached: bool
-    partial: bool
+    partial: bool  # some cells are missing and repeating the request can fetch more
+    incomplete: bool  # some cells are missing, whether or not a retry could help
     truncated: bool
     fields: list[str]
     attribution: Attribution

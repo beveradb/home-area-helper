@@ -20,6 +20,22 @@ HAH_LISTINGS_DEV=1 HAH_LISTINGS_DB=/tmp/listings.sqlite uv run uvicorn hah_listi
 Every default is a field of `Settings` in `hah_listings/config.py`. Override one with
 `HAH_LISTINGS_<FIELD>` (for example `HAH_LISTINGS_CELL_DEG=0.1`, `HAH_LISTINGS_DB=/data/listings.sqlite`).
 
+Limits on callers and load (all in memory, per process, reset on restart):
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `listings_rate_per_min` | 30 | `/v1/listings` requests a session may make per minute, cache hits included |
+| `listings_ip_rate_per_min` | 60 | The same, per client address across its sessions |
+| `session_rate_per_10min` | 10 | `/v1/session` requests per client address per 10 minutes |
+| `max_concurrent_lookups` | 4 | Lookups worked on at once |
+| `lookup_queue_s` | 5 | How long an extra lookup waits for a slot before `503 busy` |
+| `max_bbox_cells` | 256 | A polygon whose bounding box spans more cells is `too_wide` before any geometry is done |
+| `turnstile_hostnames` | empty | Hostnames a Turnstile token must have been solved on. Empty accepts any; the service logs a warning at startup when it is empty outside development mode. The deployment sets it |
+
+Upstream calls to one source go one at a time. A request that cannot get its turn within its
+deadline (`deadline_s`) returns what it has. Two requests that need the same missing cell share
+one upstream call; only the first is charged quota for it.
+
 Secrets come from the environment only and are never logged:
 
 | Variable | Use |
@@ -35,13 +51,46 @@ only for local development and tests.
 ## API
 
 - `GET /healthz` → `{ok, sources: {redfin: "ok" | "open" | "budget"}}`. No auth, no upstream calls.
-- `POST /v1/session` `{turnstileToken}` → `{token, expiresAt, lookupsLeft}`.
+- `POST /v1/session` `{turnstileToken}` → `{token, expiresAt, lookupsLeft}`. A Turnstile token
+  is used up once Cloudflare has given a definite answer about it, good or bad. If Cloudflare
+  cannot be reached the answer is `503 verify_unavailable` and the same token may be sent again.
 - `POST /v1/listings` with `Authorization: Bearer <token>` and
-  `{region, channel: "buy" | "rent", polygon, filters?}` → homes inside the polygon.
+  `{region, channel: "buy" | "rent", polygon, filters?}` →
+  `{source, fetchedAt, cached, partial, incomplete, truncated, fields, attribution, listings}`.
+  - `incomplete`: some part of the polygon could not be served at all (not even from an old
+    copy), so homes may be missing from the answer.
+  - `partial`: the answer is incomplete **and** repeating the same request will fetch more.
+    `incomplete` without `partial` means a retry now would not help (every source is paused
+    or out of budget for the missing part).
+  - `truncated`: a source hit its result cap for some part of the area.
+  - Filters: `minPrice`, `maxPrice` from 0 to 1e9; `minBeds`, `maxBeds` whole numbers from 0 to
+    50; `type` one of `any`, `flats`, `houses`. Anything else is `400 bad_request`.
 
-Errors are `{error, retryAfter?}`: 400 (`invalid`, `too_wide`, `too_many_vertices`,
-`outside_region`, `bad_request`), 401 (`session`, `turnstile`), 404 (`unknown_region`),
-413 (`too_large`), 429 (`quota`), 503 (`unavailable`).
+The caller's address is Cloudflare's `CF-Connecting-IP` header and nothing else. Outside
+development mode a request without it (one that did not come through Cloudflare) gets
+`400 no_client_ip` on `/v1/session` and `/v1/listings`; the socket peer and `X-Forwarded-For`
+are never used. An IPv6 address counts as its /64 for quotas, rate limits and the address a
+session token is bound to.
+
+Errors are `{error, retryAfter?}`:
+
+| Status | `error` | When |
+|---|---|---|
+| 400 | `bad_request` | Body is not valid JSON, a field is missing or of the wrong type, or a filter number is out of range |
+| 400 | `invalid`, `too_wide`, `too_many_vertices`, `outside_region` | The polygon |
+| 400 | `no_client_ip` | No `CF-Connecting-IP` header outside development mode |
+| 401 | `session` | Missing, malformed, forged or expired session token, or one from another address or browser |
+| 401 | `turnstile` | Turnstile token refused, already used, or longer than 2,048 characters |
+| 404 | `unknown_region` | No such region, or it has no listings source |
+| 413 | `too_large` | Body over `max_body_bytes` |
+| 429 | `rate` | Too many requests per minute (or sessions per 10 minutes); `retryAfter` says when |
+| 429 | `quota` | The session's or the address's allowance of upstream lookups is spent |
+| 503 | `busy` | Too many lookups under way; `retryAfter` 5 |
+| 503 | `unavailable` | No source could serve any of the area; `retryAfter` says when to try again |
+| 503 | `verify_unavailable` | Cloudflare's Turnstile check could not be reached; the token is still good |
+
+Only lookups that called a source are written to the `log` table. Cache hits are logged at
+debug level only.
 
 ## Redfin: what was probed (2026-11-30, from hf1)
 

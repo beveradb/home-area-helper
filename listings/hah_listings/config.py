@@ -21,6 +21,8 @@ class Settings:
     # Cells and request shape
     cell_deg: float = 0.05
     max_cells: int = 16
+    # Refused from the polygon's bounding box alone, before any per-cell geometry is done.
+    max_bbox_cells: int = 256
     max_upstream_calls: int = 4
     deadline_s: float = 20
     max_vertices: int = 2000
@@ -32,6 +34,12 @@ class Settings:
     session_ttl_s: int = 30 * 60
     session_quota: int = 30
     ip_daily_quota: int = 120
+    # Request rates (in memory, per process) and load
+    listings_rate_per_min: int = 30  # /v1/listings, per session
+    listings_ip_rate_per_min: int = 60  # /v1/listings, per client address
+    session_rate_per_10min: int = 10  # /v1/session, per client address
+    max_concurrent_lookups: int = 4
+    lookup_queue_s: float = 5  # how long an excess lookup waits for a slot before 503 busy
     # Politeness to sources
     pace_s: float = 2.0
     pace_jitter_s: float = 0.5
