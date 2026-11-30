@@ -4,7 +4,7 @@
 cards" (three questions, then a map and a card per named area). Andrew chose it from three
 directions because it extends best to more countries and filters. Product record:
 `PRODUCT.md`; brief and direction contract: `app/.impeccable/surfaces/src-app-tsx.md`; the
-critique of the old UI: `app/.impeccable/critique/`. The plan below is kept for history.
+critique of the old UI: `docs/roadmap/01-ux-critique-2026-11-29.md`. The plan below is kept for history.
 
 **Original status:** not started; next. Planned as its own session **on a more capable model (Fable)**,
 using the `/ux` toolkit (Impeccable `init`/`document` → `critique` with personas → `shape` →
