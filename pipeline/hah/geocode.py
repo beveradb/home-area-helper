@@ -80,6 +80,36 @@ def build_postcodes(codepoint_zip: Path, out_dir: Path) -> dict:
     return {"postcodes": n, "outwards": len(shards)}
 
 
+def build_zip_codes(gazetteer_zip: Path, out_dir: Path, bbox: list[float]) -> dict:
+    """US ZIP codes from the Census ZCTA gazetteer (pipe-delimited, national): one shard per
+    3-digit prefix, ``geocode/pc/294.json`` = ``{"29401": [lon, lat], ...}``, for the ZCTAs whose
+    internal point is inside ``bbox``. ZCTAs approximate USPS ZIPs; PO-box-only ZIPs are absent."""
+    w, s, e, n = bbox
+    shards: dict[str, dict[str, list[float]]] = defaultdict(dict)
+    count = 0
+    with zipfile.ZipFile(gazetteer_zip) as z:
+        for name in z.namelist():
+            if not name.endswith(".txt"):
+                continue
+            reader = csv.DictReader(io.TextIOWrapper(z.open(name), encoding="utf-8"), delimiter="|")
+            reader.fieldnames = [f.strip() for f in reader.fieldnames or []]
+            for row in reader:
+                code = row["GEOID"].strip()
+                lon, lat = float(row["INTPTLONG"]), float(row["INTPTLAT"])
+                if len(code) != 5 or not code.isdigit() or not (w <= lon <= e and s <= lat <= n):
+                    continue
+                shards[code[:3]][code] = [round(lon, 5), round(lat, 5)]
+                count += 1
+    pc_dir = out_dir / "geocode" / "pc"
+    if pc_dir.exists():
+        for old in pc_dir.glob("*.json"):
+            old.unlink()
+    pc_dir.mkdir(parents=True, exist_ok=True)
+    for prefix, entries in shards.items():
+        (pc_dir / f"{prefix}.json").write_text(json.dumps(dict(sorted(entries.items())), separators=(",", ":")))
+    return {"postcodes": count, "outwards": len(shards)}
+
+
 class _PlaceHandler:
     """Collects named places, stations, universities and hospitals from an OSM extract."""
 

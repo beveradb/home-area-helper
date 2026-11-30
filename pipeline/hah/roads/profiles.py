@@ -41,13 +41,37 @@ _HIGHWAY_CLASS = {
     "cycleway": "cycleway", "steps": "steps", "track": "track", "bridleway": "track",
 }
 
-# Free-flow drive speeds by highway type when maxspeed is missing (km/h).
+# Free-flow drive speeds by highway type when maxspeed is missing (km/h), per country profile.
+# "gb" is tuned against reference isochrones (docs/ACCURACY.md): don't edit it for another
+# country, add a profile. "us" is untuned: typical posted limits (65, 55, 45, 40, 35, 30 and
+# 25 mph), not yet measured against anything.
 _DRIVE_DEFAULT_KMH = {
     "motorway": 112, "trunk": 90, "primary": 80, "secondary": 65, "tertiary": 55,
     "unclassified": 45, "road": 40, "residential": 30, "living_street": 10, "service": 15,
     "motorway_link": 65, "trunk_link": 55, "primary_link": 45, "secondary_link": 40, "tertiary_link": 35,
 }
+_DRIVE_DEFAULT_KMH_US = {
+    "motorway": 105, "trunk": 90, "primary": 72, "secondary": 64, "tertiary": 56,
+    "unclassified": 48, "road": 40, "residential": 40, "living_street": 16, "service": 16,
+    "motorway_link": 64, "trunk_link": 56, "primary_link": 48, "secondary_link": 40, "tertiary_link": 32,
+}
+DRIVE_DEFAULTS_KMH = {"gb": _DRIVE_DEFAULT_KMH, "us": _DRIVE_DEFAULT_KMH_US}
+PROFILES = tuple(DRIVE_DEFAULTS_KMH)
 _DRIVABLE = set(_DRIVE_DEFAULT_KMH)
+
+
+_LIMIT_CAP = 1.25  # a posted limit counts up to this multiple of the class default
+
+
+def drive_max_ms(profile: str = "gb") -> float:
+    """The drive graph's top speed in m/s, published in the manifest (``roads.drive.maxSpeedMs``).
+
+    GB keeps the figure it has always published (the motorway default). Other profiles publish
+    the true ceiling: the fastest class default times the cap on posted limits, so no edge is
+    faster than it.
+    """
+    top = max(DRIVE_DEFAULTS_KMH[profile].values())
+    return (top if profile == "gb" else top * _LIMIT_CAP) / 3.6
 
 WALK_MS = 1.34  # 4.8 km/h
 CYCLE_MS = 4.4  # ~16 km/h
@@ -67,19 +91,23 @@ class EdgeRule:
     road_class: int
 
 
-def parse_maxspeed(value: str | None, highway: str) -> float | None:
-    """Return a speed limit in km/h, understanding mph and UK 'national' limits."""
+def parse_maxspeed(value: str | None, highway: str, profile: str = "gb") -> float | None:
+    """Return a speed limit in km/h, understanding mph and (in the "gb" profile) UK 'national'
+    limits. A limit of zero or less is a tagging mistake and is ignored, like no tag at all."""
     if not value:
         return None
     v = value.strip().lower()
-    if v in ("gb:nsl_single", "uk:nsl_single", "national"):
-        return 60 * _MPH if highway not in ("motorway", "motorway_link") else 70 * _MPH
-    if v in ("gb:nsl_dual", "uk:nsl_dual", "gb:motorway", "uk:motorway"):
-        return 70 * _MPH
+    if profile == "gb":
+        if v in ("gb:nsl_single", "uk:nsl_single", "national"):
+            return 60 * _MPH if highway not in ("motorway", "motorway_link") else 70 * _MPH
+        if v in ("gb:nsl_dual", "uk:nsl_dual", "gb:motorway", "uk:motorway"):
+            return 70 * _MPH
     m = re.match(r"^(\d+(?:\.\d+)?)\s*(mph|km/h|kmh|kph)?$", v)
     if not m:
         return None
     n = float(m.group(1))
+    if n <= 0:
+        return None
     return n * _MPH if m.group(2) == "mph" else n
 
 
@@ -105,15 +133,20 @@ def _denied(tags: dict[str, str], *keys: str) -> bool:
     return False
 
 
-def rule(mode: str, tags: dict[str, str]) -> EdgeRule | None:
-    """The rule for ``mode`` on a way with ``tags``, or None if the mode can't use it."""
+def rule(mode: str, tags: dict[str, str], profile: str = "gb") -> EdgeRule | None:
+    """The rule for ``mode`` on a way with ``tags``, or None if the mode can't use it.
+
+    ``profile`` picks the country conventions: default drive speeds and implied speed limits.
+    """
+    if profile not in DRIVE_DEFAULTS_KMH:
+        raise ValueError(f"unknown profile {profile}: expected one of {PROFILES}")
     hw = tags.get("highway")
     if hw is None or hw not in _HIGHWAY_CLASS or tags.get("area") == "yes":
         return None
     if tags.get("construction") or hw == "construction":
         return None
     cls_name = _HIGHWAY_CLASS[hw]
-    limit = parse_maxspeed(tags.get("maxspeed"), hw)
+    limit = parse_maxspeed(tags.get("maxspeed"), hw, profile)
     urban = URBAN_BIT if limit is not None and limit <= 30 * _MPH + 0.1 else 0
     cls = CLASSES[cls_name] | urban
 
@@ -150,9 +183,9 @@ def rule(mode: str, tags: dict[str, str]) -> EdgeRule | None:
         if _denied(tags, "motorcar", "motor_vehicle", "vehicle", "access"):
             return None
         ow = _oneway(tags)
-        kmh = _DRIVE_DEFAULT_KMH[hw]
+        kmh = DRIVE_DEFAULTS_KMH[profile][hw]
         if limit is not None:
-            kmh = min(limit, kmh * 1.25)
+            kmh = min(limit, kmh * _LIMIT_CAP)
         return EdgeRule(ow >= 0, ow <= 0, kmh / 3.6, cls)
 
     raise ValueError(f"unknown mode {mode}")

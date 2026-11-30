@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .extract import prefilter, read_ways
 from .graph import build_graph
-from .profiles import CYCLE_MS, WALK_MS
+from .profiles import CYCLE_MS, WALK_MS, drive_max_ms
 from .tiles import write_tiles
 
 log = logging.getLogger(__name__)
@@ -21,10 +21,11 @@ MODE_CONFIG = {
 }
 
 
-def build_roads(pbf: Path, out_dir: Path, modes: list[str] | None = None) -> dict:
+def build_roads(pbf: Path, out_dir: Path, modes: list[str] | None = None, profile: str = "gb") -> dict:
+    """``profile`` picks the country's drive speeds and speed-limit conventions (roads/profiles.py)."""
     roads_dir = out_dir / "roads"
     filtered = prefilter(pbf, pbf.with_name(pbf.stem.replace(".osm", "") + ".highways.osm.pbf"))
-    ways = read_ways(filtered)
+    ways = read_ways(filtered, profile=profile)
     summary = {}
     for mode in modes or list(MODE_CONFIG):
         cfg = MODE_CONFIG[mode]
@@ -32,7 +33,8 @@ def build_roads(pbf: Path, out_dir: Path, modes: list[str] | None = None) -> dic
         stats = write_tiles(g, mode, cfg["z"], roads_dir)
         log.info("%s: %d nodes, %d edges, %d tiles, %.1f MB (max tile %.0f KB)", mode, stats.nodes, stats.edges,
                  stats.tiles, stats.bytes / 1e6, stats.max_tile_bytes / 1e3)
-        summary[mode] = {"z": cfg["z"], "maxSpeedMs": cfg["maxSpeedMs"], "nodes": stats.nodes, "edges": stats.edges,
+        top = drive_max_ms(profile) if mode == "drive" else cfg["maxSpeedMs"]
+        summary[mode] = {"z": cfg["z"], "maxSpeedMs": top, "nodes": stats.nodes, "edges": stats.edges,
                          "tiles": stats.tiles, "bytes": stats.bytes, "maxTileBytes": stats.max_tile_bytes}
     meta_path = roads_dir / "roads-meta.json"
     existing = json.loads(meta_path.read_text()) if meta_path.exists() and modes else {}

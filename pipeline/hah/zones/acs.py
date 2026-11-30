@@ -219,7 +219,8 @@ def iter_block_groups(state_fips: str, *, refresh: bool = False) -> Iterator[dic
         tmp.unlink(missing_ok=True)
         subprocess.run(
             ["ogr2ogr", "-f", "GeoJSONSeq", str(tmp), f"/vsizip/{zipped}/{zipped.stem}.shp",
-             "-t_srs", "EPSG:4326", "-select", "GEOID", "-lco", "COORDINATE_PRECISION=6"],
+             "-t_srs", "EPSG:4326", "-ct_opt", "WARN_ABOUT_DIFFERENT_COORD_OP=NO",  # NAD83 to WGS84: about a metre
+             "-select", "GEOID", "-lco", "COORDINATE_PRECISION=6"],
             check=True,
         )
         tmp.replace(dest)
@@ -228,3 +229,44 @@ def iter_block_groups(state_fips: str, *, refresh: bool = False) -> Iterator[dic
             line = line.strip().lstrip("\x1e")
             if line:
                 yield json.loads(line)
+
+
+# Wording for the index, published in the manifest. It describes the measure and avoids
+# calling places or people "best" and "worst".
+HARDSHIP_LEVELS = [
+    {"value": 0, "label": "Any", "short": "Any"},
+    {"value": 4, "label": "Avoid the highest 30%", "short": "Not top 30%"},
+    {"value": 6, "label": "Lower half", "short": "Lower half"},
+    {"value": 8, "label": "Lowest 30%", "short": "Lowest 30%"},
+    {"value": 10, "label": "Lowest 10%", "short": "Lowest 10%"},
+]
+
+
+def hardship_meta(nation: str, state_name: str, zones: int, sources: list[dict]) -> dict:
+    """``zones-meta.json`` for a state whose only indicator is this index."""
+    from .build import MAX_ZOOM, MIN_ZOOM
+
+    return {
+        "layer": "zones",
+        "minzoom": MIN_ZOOM,
+        "maxzoom": MAX_ZOOM,
+        "indicators": [{
+            "id": "overall",
+            "label": "Economic hardship",
+            "nations": {nation: f"homearea.info index from ACS {PERIOD}"},
+            "featured": True,
+            "words": {
+                "chip": "Hardship",
+                "help": "Ten Census survey measures of an area's economic circumstances (income, poverty, "
+                "unemployment, education, food assistance, crowded housing, and access to a car, internet and "
+                f"health insurance), weighted equally. Areas are compared with the rest of {state_name}. "
+                "Survey estimates for small areas are approximate.",
+                "levels": [dict(level) for level in HARDSHIP_LEVELS],
+                "ends": ["Anywhere", "Only the lowest-hardship areas"],
+            },
+        }],
+        "nations": {nation: {"name": state_name, "zones": zones}},
+        "decileNote": f"Ranked among {state_name} census block groups: 1 is the tenth with the most economic "
+        "hardship, 10 the least.",
+        "sources": sources,
+    }

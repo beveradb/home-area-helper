@@ -25,6 +25,12 @@ attribution and file locations all come from here. Key fields:
 | `roads.<mode>.z` | Tile zoom of that mode's road graph |
 | `tuning.<mode>` | `classFactor[16]` (× free-flow time by road class), `urbanFactor` (extra × on roads ≤ 30 mph), `offNetworkCapS`, `closeRadiusM` |
 | `zones.indicators[]` | Canonical indicator ids with label and per-nation source domain |
+| `zones.indicators[].featured` | Optional. Shown without opening "More detail". Without it: `overall`, `crime` and `education` are |
+| `zones.indicators[].words` | Optional. The region's wording for the indicator: `chip` (its name in chips), `help`, `levels` (`{value, label, short}`, including value 0) and `ends` (captions for the two ends of the scale). Without it the app uses the GB deprivation wording |
+| `locale` | Optional: `en-GB` (default) or `en-US`. Spelling and terms |
+| `geocode.postcode` | Optional: `uk` (default; shard = the outward code) or `us-zip` (5 digits; shard = the first 3) |
+| `portals` | Portal ids the region links to (any string; an id without a builder in `engine/src/portals.ts` yields no link). May be empty |
+| `listings` | Optional. `{url, channels}`: the in-site listings service, for regions that have one |
 | `walkability` | Optional. `file`, `layer`, zoom range, band `step` and a plain-words `note`. Regions without it don't offer the walkability filter or shading |
 | `arriveBy` | The arrival time the model represents (display only for road modes) |
 
@@ -38,6 +44,14 @@ One feature per statistical zone (England/Wales LSOA 2021, Scotland data zone 20
 | `n` | string | zone name |
 | `nat` | `eng` \| `wal` \| `sco` | nation |
 | `overall`, `income`, `employment`, `education`, `health`, `crime`, `access`, `housing`, `environment`, `safety` | int 1–10 | decile, **10 = least deprived**, relative within the nation; absent when that nation doesn't publish it |
+
+**Places without data fail a filter.** When a zone filter is on, the engine keeps a location
+only if it lies in a zone that has that indicator and meets the threshold
+(`engine/src/zones.ts`, `zoneMask`). A location in no zone at all, or in a zone without the
+indicator, is left out of the answer: no data is not a pass, and it is not treated as the
+lowest decile either. With the filter off, those locations are kept. This is what happens to
+sea and anything outside the region, to Scotland under a filter only England publishes, and
+in a US state to block groups too small to score and to everywhere over the state line.
 
 Mapping from each nation's domains: `pipeline/hah/zones/canonical.py` (`NATION_SOURCES`).
 England has no separate housing or community-safety domain; Scotland has no living-environment
@@ -151,3 +165,133 @@ Measured for the first GB version (as stored, gzip where applicable): basemap 35
 fonts/sprites), walk 207 MB, cycle 145 MB, drive 78 MB, zones 53 MB, geocode 15 MB:
 **about 0.85 GB per version**. Two versions are kept. Walkability (from 2026-11-29) adds 43 MB:
 346k band polygons from 13.8M scored 100 m cells (of 93.5M in the GB box).
+
+## South Carolina (`us-sc`)
+
+The first US state. Adapter: `pipeline/hah/regions/us_sc.py` (everything that is South
+Carolina's is in its `STATE` block). First full build 2026-11-30; not yet published.
+
+### Extent
+
+The region box is `[-83.9, 31.6, -78.0, 35.7]`: the state plus about 30 miles, so a commute to
+Charlotte, Augusta or Savannah works. Roads, places, ZIP codes, the basemap and walkability
+cover the whole box. **The index covers South Carolina only**: over the state line there are
+no zones, so a hardship filter leaves those places out (see "Places without data fail a
+filter" above).
+
+### Sources and licences
+
+| Data | Source | Licence |
+|---|---|---|
+| Roads, places, walkability destinations | Geofabrik `north-america/us/{south-carolina,north-carolina,georgia}-latest.osm.pbf` (167, 432 and 359 MB), merged and clipped to the box with `osmium` into `hah-data-cache/us/us-sc-buffered.osm.pbf` (469 MB) | ODbL 1.0, © OpenStreetMap contributors |
+| Index | ACS 2020–2024 5-year "table-based summary file", eleven national tables (B01003, B25003, C17002, B19013, B23025, B15003, B22010, B25014, B25044, B28002, B27010; 679 MB), read as a stream for the state's block-group and tract rows | US government work, public domain. Credit: "U.S. Census Bureau, 2020–2024 American Community Survey 5-Year Estimates"; the index is ours and is not endorsed by the Census Bureau |
+| Block-group boundaries | Census cartographic boundary file `cb_2024_45_bg_500k.zip` (2 MB; NAD83 reprojected to WGS84) | US government work, public domain |
+| ZIP codes | Census gazetteer `2026_Gaz_zcta_national.zip` (1 MB): ZCTA internal points. ZCTAs approximate USPS ZIPs; PO-box-only ZIPs are absent | US government work, public domain |
+| Basemap | Protomaps daily build, z0–13 extract of the box | ODbL produced work; fonts OFL, sprites BSD-3 |
+
+### The index (`overall`, "Economic hardship")
+
+homearea.info's own index (`pipeline/hah/zones/acs.py`), because no published US index is both
+redistributable and free of protected characteristics (`docs/roadmap/05-new-regions.md`). It
+is never called "ADI".
+
+1. Ten measures per block group, each oriented so higher means more hardship: income under
+   1.5× the poverty line, median household income (negative log), unemployment, adults without
+   a high-school diploma, adults without a bachelor's degree, households on food assistance
+   (SNAP), more than one person per room, no vehicle, no internet subscription, and ages 19–64
+   without health insurance. None is a protected class.
+2. A rate with a zero denominator, or a suppressed cell, is missing, not zero. Block groups
+   with under 100 people or under 30 households, or with more than 2 missing measures, get no
+   score.
+3. A missing measure takes its census tract's value, or else the state median.
+4. Each measure becomes a z-score across the scored block groups, clipped to ±3; the score is
+   their plain mean.
+5. Deciles by rank within the state, `10 − floor(10·i/n)`, ties broken by GEOID.
+   **10 = least hardship**, like every zone indicator here.
+
+Zone properties: `c` = 12-digit block-group GEOID, `n` = "Block group 1, tract 21.03",
+`nat` = `sc`, `overall` = 1–10. South Carolina has 3,408 block groups in the ACS: **3,371 are
+scored** (337 per decile, 338 in decile 10) and 37 are not; of those 37, 31 have a boundary
+and 6 do not (water only). Unscored block groups are absent from the tileset, so they are
+neither shaded nor treated as the lowest decile, and a hardship filter leaves them out. The
+pipeline reproduces the validated prototype exactly (all 3,371 deciles; scores equal to
+1e-14), checked by the `network`-marked test in `pipeline/tests/test_acs_index.py`.
+
+Survey estimates for areas this small are noisy; the app's help text says so.
+
+### Roads
+
+The `us` profile (`pipeline/hah/roads/profiles.py`): default drive speeds of 105 (motorway),
+90, 72, 64, 56, 48, 40 (residential), 16 km/h and links 64–32 km/h; posted `maxspeed` in mph
+or km/h applies up to 1.25× the class default; UK "national" limits are not parsed; a
+`maxspeed` of zero is ignored (it used to give a zero speed and a divide-by-zero). No tuning
+file: the manifest's `tuning` is empty and the engine's defaults apply. **US driving times are
+unmeasured** (`docs/ACCURACY.md`). Walking and cycling rules are the same as GB.
+
+### Outputs (`pipeline/out/us-sc`, build of 2026-11-30)
+
+| Output | Files | Size | As stored (gzip where publish applies it) |
+|---|---|---|---|
+| `roads/walk` (z12) | 3,257 tiles | 128.7 MB | 68.2 MB |
+| `roads/cycle` (z11) | 844 tiles | 107.2 MB | 55.9 MB |
+| `roads/drive` (z10) | 224 tiles (largest 1.8 MB) | 52.9 MB | 27.9 MB |
+| `zones.pmtiles` (z8–12) | 1 | 2.9 MB | 2.9 MB |
+| `geocode/` (`pc` 39, `names` 252, `near` 172 files) | 463 | 2.3 MB | 0.7 MB |
+| `walkability.pmtiles` (z8–12) | 1 | 8.5 MB | 8.5 MB |
+| `basemap/us-sc.pmtiles` (z0–13) | 1 | 133.6 MB | 133.6 MB |
+| `basemap/fonts`, `basemap/sprites` | 1,032 | 11.6 MB | 6.4 MB |
+| **Total** | | **448 MB** | **about 304 MB** |
+
+The basemap is well under the 500 MB object limit at z13 (GB stops at z12 for that reason).
+`walkability-grid.npz` (11 MB, the 100 m score raster) stays local and is not published.
+
+Counts:
+
+| | |
+|---|---|
+| Block groups scored | 3,371 of 3,408 |
+| ZIP codes | 1,085 in 39 three-digit shards (the box takes in parts of North Carolina, Georgia and a corner of Tennessee) |
+| Places | 13,768 names in 252 shards; 13,320 places in 172 map cells |
+| Walk graph | 4,336,833 nodes, 10,168,673 edges |
+| Cycle graph | 3,747,139 nodes, 8,273,531 edges |
+| Drive graph | 1,812,638 nodes, 4,157,732 edges |
+| Highway ways read | 1,965,858 (19.4M node refs) |
+| Walkability | 8,581,262 scored 100 m cells of 25,486,648 in the box; 92,868 band polygons; 114,195 destinations |
+
+Build time (M-series Mac, sources already downloaded): **5 min 36 s**, peak memory 4.3 GB.
+
+| Step | Time |
+|---|---|
+| zones | 3 s |
+| roads | 2 min 31 s the first time (about 35 s of it merging and clipping the three extracts and filtering highways); 1 min 58 s after |
+| geocode | 13 s |
+| basemap | 9 s (134 MB over range requests) |
+| walkability | 2 min 39 s |
+| manifest | instant |
+
+### Spot checks (2026-11-30)
+
+Walkability, sampled from `walkability-grid.npz` (the score at the point, then the highest and
+the median over a box about 2 km across, 4 km for the rural points):
+
+| Place | At the point | Highest nearby | Median nearby |
+|---|---|---|---|
+| Charleston, King St at Calhoun St | 99 | 100 | 97 |
+| Columbia, Main St at Hampton St | 98 | 100 | 91 |
+| Greenville, Main St at Washington St | 99 | 100 | 88 |
+| Charlotte NC, Trade and Tryon (over the state line) | 96 | 99 | 90 |
+| Allendale town centre | 57 | 60 | 36 |
+| Rural Allendale County, near Sycamore | 4 | 6 | 1 (64% of cells have no paths nearby) |
+| Rural Allendale County, south-west of Martin | no data | 0 | 0 (86% no paths) |
+
+The three city centres saturate near 100, as every city centre does with this score. OSM shop
+and café coverage in South Carolina's cities is enough for the score to work; small towns
+have not been checked one by one.
+
+The index: both Kiawah Island block groups (450190021041, 450190021042) are decile 10.
+Allendale town centre (450059702012) and Fairfax (450059705002) are decile 1; Allendale
+County's ten block groups are five in decile 1, two in 2, one in 4 and two in 5. Mount
+Pleasant (I'On) and Columbia (Shandon) are decile 10.
+
+Geocoding: `29401` is in `geocode/pc/294.json` at (-79.932, 32.777); Charlotte (`28202`, and
+the city by name) is found too, being inside the box.

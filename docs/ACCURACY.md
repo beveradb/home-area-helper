@@ -49,6 +49,16 @@ _Generated 2026-11-28 by `npm run bench:accuracy` against data version 2026-11-2
 | **drive** | all | 35 | **0.54** | 0.96 | |
 <!-- accuracy:end -->
 
+## United States (unmeasured)
+
+South Carolina (`us-sc`) is built with the `us` road profile (`pipeline/hah/roads/profiles.py`):
+default drive speeds from typical posted limits (motorway 105 km/h down to residential
+40 km/h), no tuning file, engine defaults. **None of it is measured.** There are no US
+reference isochrones yet, so US driving accuracy is unknown; the Great Britain figures above
+say nothing about it, and the GB tuning (peak-hour factors on low-limit streets) is not
+applied. Walking and cycling use the same speeds as GB. Find or generate US references and
+record a baseline here before tuning anything.
+
 ## Tuning history
 
 Tuning lives in `pipeline/hah/regions/gb_tuning.json` (copied into the manifest) and was
