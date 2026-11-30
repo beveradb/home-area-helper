@@ -2,11 +2,14 @@
  * Shareable search URLs: `#s=<base64url(JSON)>`, compact and versioned.
  *   v3: {v:3, c:"all"|"any", t:[{l, a:[lon,lat], m:{walk:20}, r:fallbackMiles, x:maxMiles}],
  *        f:{overall:7}, w:70, e:{k:"c", l, a, mi} | {k:"b", l, b:[w,s,e,n]}, p:{...prefs}}
+ *        plus g:"us-sc", the region, on links for anywhere but Great Britain (a link without g
+ *        means "gb", so Great Britain's links are what they always were).
  *   v2 (2026-11-28): filters per target, t[].f; decoded by merging them (strictest wins).
  * Legacy (2019) URLs carried raw JSON in the hash and are handled by legacy.ts.
  */
 
 import { type LngLat, MAX_EXTENT_RADIUS_M, type PropertyPrefs } from "@homearea/engine";
+import { DEFAULT_REGION } from "../config";
 import { type AreaDraft, MILE_M, mergeTargetFilters, newTarget, type SearchState, snapWalk, type TargetDraft } from "./types";
 
 type LinkTarget = { l: string; a: LngLat | null; m: Record<string, number>; f?: Record<string, number>; r?: number; x?: number };
@@ -14,6 +17,7 @@ type LinkArea = { k: "c"; l: string; a: LngLat | null; mi: number } | { k: "b"; 
 
 interface Link {
   v: 2 | 3;
+  g?: string;
   c: "all" | "any";
   t: LinkTarget[];
   f?: Record<string, number>;
@@ -114,10 +118,12 @@ function b64urlDecode(s: string): string {
   return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
 }
 
-export function encodeSearch(s: SearchState): string {
+/** `region` is written only when it isn't Great Britain. */
+export function encodeSearch(s: SearchState, region?: string | null): string {
   const a = s.area;
   const v: Link = {
     v: 3,
+    ...(region && region !== DEFAULT_REGION ? { g: region } : {}),
     c: s.combine,
     t: s.targets.map((t) => ({
       l: t.label,
@@ -141,12 +147,32 @@ export function encodeSearch(s: SearchState): string {
   return `s=${b64urlEncode(JSON.stringify(v))}`;
 }
 
-export function decodeSearch(hash: string, bbox?: [number, number, number, number]): SearchState | null {
+function parseLink(hash: string): Link | null {
   const m = hash.replace(/^#/, "").match(/(?:^|&)s=([A-Za-z0-9_-]+)/);
   if (!m) return null;
   try {
     const v = JSON.parse(b64urlDecode(m[1])) as Link;
-    if ((v.v !== 2 && v.v !== 3) || !Array.isArray(v.t)) return null;
+    return v && (v.v === 2 || v.v === 3) && Array.isArray(v.t) ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The region a share link is for: its `g`, or Great Britain when it has none (every link made
+ * before regions). Null when the hash isn't a share link. Read this first: a link's places
+ * are only kept if they fall inside its own region (`decodeSearch(hash, bbox)`).
+ */
+export function linkRegion(hash: string): string | null {
+  const v = parseLink(hash);
+  if (!v) return null;
+  return typeof v.g === "string" && /^[a-z][a-z0-9-]{0,31}$/.test(v.g) ? v.g : DEFAULT_REGION;
+}
+
+export function decodeSearch(hash: string, bbox?: [number, number, number, number]): SearchState | null {
+  const v = parseLink(hash);
+  if (!v) return null;
+  try {
     const raw = v.t.slice(0, 6);
     const targets: TargetDraft[] = raw.map((t) =>
       newTarget({

@@ -13,8 +13,9 @@ import { Sheet } from "./components/Sheet";
 import { StepFlow } from "./components/StepFlow";
 import { TabBar } from "./components/TabBar";
 import { WhySheet } from "./components/WhySheet";
+import { RegionStep } from "./components/RegionStep";
 import { MapView } from "./map/MapView";
-import { canRun, isPending, readyToRun, toQuery, useApp, useWords } from "./state/store";
+import { canRun, isPending, readyToRun, stepCount, toQuery, useApp, useWords } from "./state/store";
 import { cap } from "./words";
 
 function Sheets() {
@@ -64,6 +65,10 @@ export function App() {
   const dismissNotice = useApp((s) => s.dismissNotice);
   const openSheet = useApp((s) => s.openSheet);
   const hasResult = useApp((s) => !!s.result);
+  const regionAsk = useApp((s) => s.regionAsk);
+  const regionPending = useApp((s) => s.regionPending);
+  const canChoose = useApp((s) => (s.regions?.length ?? 0) > 1);
+  const askRegion = useApp((s) => s.askRegion);
 
   useEffect(() => {
     void init();
@@ -89,23 +94,31 @@ export function App() {
   useEffect(() => {
     panel.current?.scrollTo?.(0, 0);
     window.scrollTo?.(0, 0);
-  }, [view, wizard.step, wizard.active]);
+  }, [view, wizard.step, wizard.active, regionAsk]);
 
   const pending = useApp(isPending);
   const busy = pending || status === "running";
+  const asking = !!regionAsk && view === "search";
   const inWizard = wizard.active && view === "search";
+  const count = stepCount({ wizard, view, regionAsk });
   // on a phone the map joins the questions once it has something to show
-  const live = view === "search" && (wizard.active ? wizard.step > 1 : true) && (hasResult || busy);
+  const live = view === "search" && !asking && (wizard.active ? wizard.step > 1 : true) && (hasResult || busy);
+  // back: to the question before, which on the first of the three is "Where are you looking?" when it was asked
+  const back = !inWizard || asking ? null : wizard.step > 1 ? () => useApp.getState().wizardGo(wizard.step === 3 ? 2 : 1) : wizard.region && canChoose ? askRegion : null;
   return (
     <div className="shell" data-view={view} data-live={live ? "1" : undefined}>
       <header className="top">
-        {inWizard && wizard.step > 1 && (
-          <button className="icon-btn back" onClick={() => useApp.getState().wizardGo(wizard.step === 3 ? 2 : 1)} aria-label="Back">
+        {back && (
+          <button className="icon-btn back" onClick={back} aria-label="Back">
             <Icon name="back" />
           </button>
         )}
         <h1>Home Area Helper</h1>
-        {inWizard && <span className="step-count">Step {wizard.step} of 3</span>}
+        {count && !regionPending && (
+          <span className="step-count">
+            Step {count.n} of {count.of}
+          </span>
+        )}
         <button className="icon-btn" onClick={() => openSheet({ kind: "info" })} aria-label="How this works">
           <Icon name="info" />
         </button>
@@ -145,14 +158,26 @@ export function App() {
         {regionError && (
           <div className="card" role="alert">
             <p className="error">{regionError}</p>
-            <button className="btn primary" onClick={() => void init()}>
-              Try again
-            </button>
+            <div className="btn-row">
+              <button className="btn primary" onClick={() => void init()}>
+                Try again
+              </button>
+              {canChoose && (
+                <button className="btn" onClick={askRegion}>
+                  Choose somewhere else
+                </button>
+              )}
+            </div>
           </div>
         )}
-        {!manifest && !regionError && !inWizard && <p className="lede">Loading map data…</p>}
-        {view === "search" && wizard.active && !regionError && <StepFlow manifest={manifest} />}
-        {manifest && view === "search" && !wizard.active && <SearchSummary manifest={manifest} />}
+        {!manifest && !regionError && (regionPending || !inWizard) && <p className="lede">Loading map data…</p>}
+        {view === "search" && wizard.active && !regionError && !regionPending && <StepFlow manifest={manifest} />}
+        {asking && !wizard.active && !regionError && (
+          <div className="steps">
+            <RegionStep />
+          </div>
+        )}
+        {manifest && view === "search" && !wizard.active && !asking && <SearchSummary manifest={manifest} />}
         {manifest && view === "areas" && <AreasView manifest={manifest} />}
         {manifest && view === "saved" && <SavedView />}
       </div>

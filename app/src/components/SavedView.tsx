@@ -3,7 +3,10 @@ import { canRun, useApp, useWords } from "../state/store";
 import { Icon } from "./Icon";
 
 export function SavedView() {
-  const saved = useApp((s) => s.saved);
+  // each region has its own list; before a region is chosen there is nothing to list
+  const region = useApp((s) => s.regionId);
+  const all = useApp((s) => s.saved);
+  const saved = all.filter((s) => s.region === region);
   const search = useApp((s) => s.search);
   const load = useApp((s) => s.load);
   const save = useApp((s) => s.save);

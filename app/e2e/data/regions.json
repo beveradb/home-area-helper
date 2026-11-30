@@ -1,10 +1,22 @@
 {
  "regions": [
   {
-   "id": "e2e",
+   "id": "gb",
    "name": "Peterborough (test region)",
    "version": "e2e",
    "path": "e2e",
+   "bbox": [
+    -0.275,
+    52.56,
+    -0.225,
+    52.59
+   ]
+  },
+  {
+   "id": "us-sc",
+   "name": "South Carolina (test region)",
+   "version": "e2e",
+   "path": "us-sc",
    "bbox": [
     -0.275,
     52.56,

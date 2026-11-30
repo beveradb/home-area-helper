@@ -1,6 +1,7 @@
 /**
  * One worked search per region for the example card on the first screen. A region without an
- * entry doesn't show the card. Each image is a capture of this app's own map for that search
+ * entry doesn't show the card; nor does a cut-down build of a region (the test regions) that
+ * doesn't reach the example's places. Each image is a capture of this app's own map for that search
  * (see `assets/README.md`).
  */
 
@@ -12,6 +13,17 @@ export interface Example {
   /** what the picture shows, in the words the chips would use */
   caption: string;
   image: string;
+}
+
+/** The region's example, when it has one and its places are inside the region's own data. */
+export function exampleFor(manifest: { id: string; bbox: [number, number, number, number] }): Example | undefined {
+  const ex = EXAMPLES[manifest.id];
+  if (!ex) return undefined;
+  const [w, s, e, n] = manifest.bbox;
+  const inside = (at: [number, number] | null | undefined) => !at || (at[0] >= w && at[0] <= e && at[1] >= s && at[1] <= n);
+  if (!ex.search.targets.every((t) => inside(t.at))) return undefined;
+  if (ex.search.area?.kind === "circle" && !inside(ex.search.area.at)) return undefined;
+  return ex;
 }
 
 export const EXAMPLES: Record<string, Example> = {

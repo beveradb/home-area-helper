@@ -2,7 +2,9 @@ import { describe, expect, test } from "vitest";
 import { legacyToSearch, parseLegacyHash, readLegacySaved } from "./legacy";
 import { loadSaved, SAVED_KEY, saveSearch } from "./saved";
 import { DEFAULT_PREFS, newTarget, noFilters, type SearchState } from "./types";
-import { decodeSearch, encodeSearch } from "./url";
+import { EXAMPLES } from "../examples";
+import { normaliseSearch } from "./types";
+import { decodeSearch, encodeSearch, linkRegion } from "./url";
 
 // The demo link that was live on homearea.info (see docs/legacy/LEGACY-APP.md)
 const LEGACY_DEMO =
@@ -140,6 +142,65 @@ describe("legacy imports", () => {
   test("blocked storage doesn't break loading, and saving reports why it failed", () => {
     const blocked = { getItem: () => { throw new Error("SecurityError"); }, setItem: () => { throw new Error("SecurityError"); } } as unknown as Storage;
     expect(loadSaved(blocked)).toEqual([]);
-    expect(() => saveSearch("x", { targets: [], combine: "all", filters: noFilters(), area: null, prefs: DEFAULT_PREFS }, blocked)).toThrow(/isn't letting this site save/);
+    expect(() => saveSearch("x", { targets: [], combine: "all", filters: noFilters(), area: null, prefs: DEFAULT_PREFS }, "gb", blocked)).toThrow(/isn't letting this site save/);
+  });
+
+  test("saved searches are tagged with their region; untagged ones are Great Britain's", () => {
+    localStorage.clear();
+    const search = { targets: [newTarget({ label: "York" })], combine: "all" as const, filters: noFilters(), area: null, prefs: DEFAULT_PREFS };
+    localStorage.setItem(SAVED_KEY, JSON.stringify([{ id: "s1", name: "Before regions", savedAt: "2026-11-28T10:00:00Z", search }]));
+    expect(loadSaved().map((s) => [s.name, s.region])).toEqual([["Before regions", "gb"]]);
+    saveSearch("Charleston", search, "us-sc");
+    saveSearch("Leeds", search); // no region given: Great Britain
+    expect(loadSaved().map((s) => [s.name, s.region])).toEqual([["Leeds", "gb"], ["Charleston", "us-sc"], ["Before regions", "gb"]]);
+    // the migration is written back the next time anything is saved
+    expect(JSON.parse(localStorage.getItem(SAVED_KEY)!).map((s: { region: string }) => s.region)).toEqual(["gb", "us-sc", "gb"]);
+    // 2019 saves were all Great Britain
+    localStorage.clear();
+    localStorage.setItem("hah_saved_searches", JSON.stringify([{ saved_date: "2020-01-01", targets: [{ target: "York", walking: "10" }] }]));
+    expect(loadSaved()[0].region).toBe("gb");
+  });
+});
+
+describe("regions in share links", () => {
+  // Captured from the code before regions existed (2026-11-30): a Great Britain link must not change by a byte.
+  const GB_EXAMPLE =
+    "s=eyJ2IjozLCJjIjoiYWxsIiwidCI6W3sibCI6IkxlZWRzIHN0YXRpb24iLCJhIjpbLTEuNTQ3Niw1My43OTQ5XSwibSI6eyJjeWNsZSI6MzB9fV0sImYiOnsib3ZlcmFsbCI6Nn0sInciOjcwLCJwIjp7ImNoYW5uZWwiOiJyZW50IiwicHJvcGVydHlUeXBlIjoiYW55In19";
+  const GB_AREA =
+    "s=eyJ2IjozLCJjIjoiYW55IiwidCI6W3sibCI6IiIsImEiOm51bGwsIm0iOnt9fV0sImYiOnsib3ZlcmFsbCI6NiwiY3JpbWUiOjh9LCJ3Ijo3MCwiZSI6eyJrIjoiYyIsImwiOiJMZWVkcyIsImEiOlstMS41NDkxMiw1My44XSwibWkiOjN9LCJwIjp7ImNoYW5uZWwiOiJidXkiLCJwcm9wZXJ0eVR5cGUiOiJmbGF0cyIsIm1heFByaWNlIjozMDAwMDB9fQ";
+  const area: SearchState = {
+    targets: [{ id: "a", label: "", at: null, modes: {}, fallbackMiles: 1, maxMiles: 0 }],
+    combine: "any",
+    filters: { deprivation: { overall: 6, crime: 8 }, walkability: 70 },
+    area: { kind: "circle", label: "Leeds", at: [-1.54912345, 53.8], miles: 3 },
+    prefs: { channel: "buy", propertyType: "flats", maxPrice: 300000 },
+  };
+
+  test("a Great Britain link is byte-identical to one made before regions existed", () => {
+    const example = normaliseSearch(EXAMPLES.gb.search);
+    expect(encodeSearch(example)).toBe(GB_EXAMPLE);
+    expect(encodeSearch(example, "gb")).toBe(GB_EXAMPLE);
+    expect(encodeSearch(area)).toBe(GB_AREA);
+    expect(encodeSearch(area, "gb")).toBe(GB_AREA);
+  });
+
+  test("another region's link carries its id, and reads back the same search", () => {
+    const hash = encodeSearch(area, "us-sc");
+    expect(hash).not.toBe(GB_AREA);
+    expect(JSON.parse(atob(hash.slice(2).replace(/-/g, "+").replace(/_/g, "/")))).toMatchObject({ v: 3, g: "us-sc" });
+    expect(linkRegion(`#${hash}`)).toBe("us-sc");
+    expect(decodeSearch(`#${hash}`)).toMatchObject({ combine: "any", filters: area.filters, area: { label: "Leeds", miles: 3 } });
+  });
+
+  test("a link without a region means Great Britain; something that isn't a link names none", () => {
+    expect(linkRegion(`#${GB_EXAMPLE}`)).toBe("gb");
+    expect(linkRegion(b64({ v: 2, c: "all", t: [{ l: "York", a: [-1.08, 53.96], m: { walk: 10 } }] }))).toBe("gb");
+    expect(linkRegion(b64({ v: 3, c: "all", t: [], g: "us-sc" }))).toBe("us-sc");
+    for (const g of [7, "", "US-SC", "../etc", "a".repeat(40), null, { id: "x" }]) expect(linkRegion(b64({ v: 3, c: "all", t: [], g }))).toBe("gb");
+    expect(linkRegion("")).toBeNull();
+    expect(linkRegion("#hello")).toBeNull();
+    expect(linkRegion("#s=!!!")).toBeNull();
+    expect(linkRegion(b64({ v: 9, t: [] }))).toBeNull();
+    expect(linkRegion(LEGACY_DEMO)).toBeNull(); // 2019 links are read by legacy.ts, and mean Great Britain
   });
 });

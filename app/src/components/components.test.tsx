@@ -1,10 +1,12 @@
 import type { AreaInfo, QueryResult, RegionManifest } from "@homearea/engine";
 import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 vi.mock("../worker/client", () => ({ engineWorker: () => ({ init: vi.fn(), run: vi.fn(), areaWalkability: vi.fn() }) }));
 
+import { exampleFor } from "../examples";
+import { saveSearch } from "../state/saved";
 import { canRun, kindOf, readyToRun, toQuery, useApp } from "../state/store";
 import { newTarget, noFilters } from "../state/types";
 import { AreaEditor } from "./AreaEditor";
@@ -14,6 +16,7 @@ import { CommuteEditor } from "./CommuteEditor";
 import { HomesSheet } from "./HomesSheet";
 import { InfoSheet } from "./InfoSheet";
 import { PlaceSearch } from "./PlaceSearch";
+import { RegionStep } from "./RegionStep";
 import { SearchSummary } from "./SearchSummary";
 import { NeighbourhoodEditor } from "./NeighbourhoodEditor";
 import { SavedView } from "./SavedView";
@@ -69,8 +72,13 @@ const result = (over: Partial<QueryResult> = {}): QueryResult => ({
 
 beforeEach(() => {
   history.replaceState(null, "", "/");
+  localStorage.clear();
   useApp.setState({
     manifest,
+    regions: null,
+    regionId: "gb",
+    regionAsk: null,
+    regionPending: false,
     search: { targets: [newTarget({ id: "t1" })], combine: "all", filters: noFilters(), area: null, prefs: { channel: "rent", propertyType: "any" } },
     result: null,
     resultFor: null,
@@ -469,6 +477,75 @@ describe("How this works (Great Britain)", () => {
   });
 });
 
+describe("Where are you looking?", () => {
+  const regions = [
+    { id: "gb", name: "Great Britain", version: "v", path: "gb/v", bbox: [-8.7, 49.8, 1.8, 60.9] as [number, number, number, number] },
+    { id: "us-sc", name: "South Carolina", version: "v", path: "us-sc/v", bbox: [-83.9, 31.6, -78, 35.7] as [number, number, number, number] },
+  ];
+  const zone = (timeZone: string) => vi.spyOn(Intl.DateTimeFormat.prototype, "resolvedOptions").mockReturnValue({ timeZone } as Intl.ResolvedDateTimeFormatOptions);
+  afterEach(() => vi.restoreAllMocks());
+
+  test("the first of four questions: a row per region with a line about it, and tapping one moves on", async () => {
+    const u = userEvent.setup();
+    zone("Europe/London");
+    const chooseRegion = vi.fn(async () => undefined);
+    useApp.setState({ manifest: null, regionId: null, regions, regionAsk: { from: "first", view: "search" }, wizard: { active: true, step: 1, kind: null, region: true }, chooseRegion });
+    render(<StepFlow manifest={null} />);
+    expect(screen.getByRole("heading", { name: "Where are you looking?" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Step 1 of 4" })).toBeInTheDocument();
+    const rows = screen.getAllByRole("button");
+    expect(rows.map((r) => r.textContent)).toEqual(["Great BritainEngland, Scotland and Wales", "South CarolinaUnited States"]);
+    expect(rows.every((r) => !r.hasAttribute("aria-pressed") && !r.hasAttribute("aria-current"))).toBe(true); // rows have no chosen state
+    expect(screen.queryByRole("button", { name: /Yes, one place/ })).not.toBeInTheDocument(); // one question at a time
+    expect(screen.queryByRole("button", { name: "Next" })).not.toBeInTheDocument();
+    await u.click(screen.getByRole("button", { name: /South Carolina/ }));
+    expect(chooseRegion).toHaveBeenCalledWith("us-sc");
+  });
+
+  test("in the Americas the US region comes first", () => {
+    zone("America/New_York");
+    useApp.setState({ manifest: null, regionId: null, regions, regionAsk: { from: "first", view: "search" } });
+    render(<RegionStep />);
+    expect(screen.getAllByRole("button").map((r) => r.textContent)).toEqual(["South CarolinaUnited States", "Great BritainEngland, Scotland and Wales"]);
+  });
+
+  test("once answered, the three questions are steps 2 to 4", () => {
+    useApp.setState({ regions, wizard: { active: true, step: 1, kind: null, region: true } });
+    render(<StepFlow manifest={manifest} />);
+    expect(screen.getByRole("img", { name: "Step 2 of 4" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Yes, one place/ })).toBeInTheDocument();
+  });
+
+  test("changing with a search in hand says what it costs", () => {
+    zone("Europe/London");
+    useApp.setState({
+      regions,
+      regionAsk: { from: "change", view: "areas" },
+      search: { ...useApp.getState().search, targets: [newTarget({ id: "t1", label: "Leeds station", at: [-1.5, 53.8], modes: { walk: 10 } })] },
+    });
+    render(<RegionStep />);
+    expect(screen.getByText("You’re looking in Great Britain now. Choosing somewhere else clears your search.")).toBeInTheDocument();
+  });
+
+  test("How this works says which region is showing, with a way to change it when there is another", async () => {
+    const u = userEvent.setup();
+    const { unmount } = render(<InfoSheet manifest={usManifest} onClose={() => undefined} />);
+    expect(screen.queryByRole("button", { name: "Change" })).not.toBeInTheDocument(); // one region: nothing to change to
+    unmount();
+    useApp.setState({ regions, manifest: usManifest, regionId: "us-sc", view: "areas", sheet: { kind: "info" } });
+    render(<InfoSheet manifest={usManifest} onClose={() => undefined} />);
+    expect(screen.getByText("South Carolina").closest("p")).toHaveTextContent("Showing: South Carolina");
+    await u.click(screen.getByRole("button", { name: "Change" }));
+    expect(useApp.getState()).toMatchObject({ regionAsk: { from: "change", view: "areas" }, view: "search", sheet: null });
+  });
+
+  test("an example shows only where the region's data reaches it", () => {
+    expect(exampleFor({ id: "gb", bbox: [-8.7, 49.8, 1.8, 60.9] })?.caption).toMatch(/Leeds station/);
+    expect(exampleFor({ id: "gb", bbox: [-0.275, 52.56, -0.225, 52.59] })).toBeUndefined(); // the cut-down test region
+    expect(exampleFor({ id: "nowhere", bbox: [0, 0, 1, 1] })).toBeUndefined();
+  });
+});
+
 describe("Saved and tabs", () => {
   test("saves with an inline name, reopens, and deleting can be undone", async () => {
     const u = userEvent.setup();
@@ -485,6 +562,20 @@ describe("Saved and tabs", () => {
     expect(useApp.getState().saved).toHaveLength(0);
     act(() => useApp.getState().notice!.undo!());
     expect(useApp.getState().saved.map((s) => s.name)).toEqual(["Office walk"]);
+  });
+
+  test("the Saved list is the current region's only", () => {
+    const search = useApp.getState().search;
+    saveSearch("Leeds flat hunt", search, "gb");
+    useApp.setState({ saved: saveSearch("Charleston", search, "us-sc") });
+    const { unmount } = render(<SavedView />);
+    expect(screen.getByRole("button", { name: /^Leeds flat hunt/ })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Charleston/ })).not.toBeInTheDocument();
+    unmount();
+    useApp.setState({ regionId: "us-sc" });
+    render(<SavedView />);
+    expect(screen.getByRole("button", { name: /^Charleston/ })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /^Leeds flat hunt/ })).not.toBeInTheDocument();
   });
 
   test("the tab bar switches views and counts the main areas", async () => {

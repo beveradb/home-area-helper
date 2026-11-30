@@ -1,11 +1,12 @@
 import type { RegionManifest } from "@homearea/engine";
-import { EXAMPLES } from "../examples";
-import { isPending, readyToRun, type SearchKind, toExtent, useApp, useWords } from "../state/store";
+import { exampleFor } from "../examples";
+import { isPending, readyToRun, type SearchKind, stepCount, toExtent, useApp, useWords } from "../state/store";
 import { splitAreas } from "./AreasView";
 import { AreaEditor } from "./AreaEditor";
 import { CommuteEditor } from "./CommuteEditor";
 import { Icon } from "./Icon";
 import { NeighbourhoodEditor } from "./NeighbourhoodEditor";
+import { RegionStep } from "./RegionStep";
 
 /** `detail` is left out where it names kinds of place, which differ by region (see words.ts). */
 const KINDS: { kind: SearchKind; label: string; detail?: string }[] = [
@@ -34,7 +35,10 @@ export function CombineChoice() {
   );
 }
 
-/** The three first-visit questions, one card at a time. */
+/**
+ * The first-visit questions, one card at a time: three, or four when "Where are you looking?"
+ * has to be asked first.
+ */
 export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
   const wizard = useApp((s) => s.wizard);
   const search = useApp((s) => s.search);
@@ -48,12 +52,17 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
   const running = useApp((s) => s.status === "running");
   const areas = useApp((s) => s.result?.areas);
   const w = useWords();
-  const { step, kind } = wizard;
+  const regionAsk = useApp((s) => s.regionAsk);
+  const asking = !!regionAsk;
+  const count = stepCount({ wizard, view: "search", regionAsk }) ?? { n: wizard.step, of: 3 };
+  const { kind } = wizard;
+  // while the region question is up, none of the three cards below it shows
+  const step = asking ? 0 : wizard.step;
   const ready = readyToRun(search, fallbackOk);
-  const example = manifest ? EXAMPLES[manifest.id] : undefined;
-  const count = areas?.length ? splitAreas(areas).main.length : 0;
+  const example = manifest ? exampleFor(manifest) : undefined;
+  const found = areas?.length ? splitAreas(areas).main.length : 0;
   // the button says what pressing it will show, and when the answer is still being worked out
-  const showLabel = pending || running ? "Working it out…" : count ? `Show ${count} ${count === 1 ? "area" : "areas"}` : "Show my areas";
+  const showLabel = pending || running ? "Working it out…" : found ? `Show ${found} ${found === 1 ? "area" : "areas"}` : "Show my areas";
   const whyNot =
     kind === "none"
       ? toExtent(search.area)
@@ -65,11 +74,13 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
 
   return (
     <div className="steps">
-      <div className="progress" role="img" aria-label={`Step ${step} of 3`}>
-        {[1, 2, 3].map((n) => (
-          <i key={n} className={n <= step ? "on" : ""} />
+      <div className="progress" role="img" aria-label={`Step ${count.n} of ${count.of}`}>
+        {Array.from({ length: count.of }, (_, i) => (
+          <i key={i} className={i < count.n ? "on" : ""} />
         ))}
       </div>
+
+      {asking && <RegionStep />}
 
       {step === 1 && (
         <section className="card">

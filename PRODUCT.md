@@ -8,8 +8,9 @@ web
 
 ## Users
 
-Public-first: design for a UK house-hunter who arrives cold (from search or a shared link),
-knows nothing about the tool, and decides within seconds whether it is useful. The owner's own
+Public-first: design for a house-hunter who arrives cold (from search or a shared link),
+knows nothing about the tool, and decides within seconds whether it is useful. They are looking
+in a region the site has data for: Great Britain, or South Carolina, the first US state. The owner's own
 power-user needs (several targets, fine-grained filters) must stay reachable, but not in the
 stranger's way. House-hunting happens on phones, so mobile is the primary device; there is no
 traffic data to say otherwise.
@@ -56,7 +57,14 @@ on the site's own map so users need not leave; the design should not rule that o
 - Searches are shared as links (format v3; v2 and 2019 links still import) and saved in the
   browser.
 - A search computes in the browser in seconds, and re-runs automatically when inputs change.
-- Coverage: Great Britain. England (IoD2025), Wales (WIMD 2025), Scotland (SIMD 2020v2).
+- Coverage: Great Britain, with deprivation from England (IoD2025), Wales (WIMD 2025) and
+  Scotland (SIMD 2020v2); and South Carolina, with the site's own economic-hardship index from
+  Census survey data. Each region is a separate data build with its own address (`/gb`,
+  `/us/sc`). On a first visit to the bare address the app asks "Where are you looking?"; after
+  that the choice is remembered, and a share link always opens in its own region (a link with
+  no region is Great Britain's). Saved searches are kept per region.
+- South Carolina has no property-portal links yet, so its area cards have no Homes button;
+  homes on the site's own map are the next phase.
 
 ## Capabilities and Constraints
 
@@ -70,6 +78,9 @@ on the site's own map so users need not leave; the design should not rule that o
   map shading.
 - Deprivation: deciles relative within each nation (10 = least deprived), overall and by
   domain (income, crime, health, education, access to services, housing, living environment).
+  In South Carolina the one measure is economic hardship: deciles among the state's census
+  block groups (10 = least hardship), which stops at the state line. A region's measures, and
+  the words for them, come from its data manifest.
 - Results: the matching area as polygons, areas ruled out by filters, per-area portal links
   for rent or buy.
 - No runtime third parties: the app may fetch only from its own origin and
@@ -82,7 +93,9 @@ on the site's own map so users need not leave; the design should not rule that o
 - Names: "Home Area Helper", homearea.info.
 - No visual identity is binding. The owner dislikes the current look, form length, layout
   (results below the form) and flow, and wants the redesign to start from people and jobs.
-- Voice: plain British English, no jargon without explanation (for example "deciles").
+- Voice: plain English in the region's own spelling (British for Great Britain, American for
+  the USA), no jargon without explanation (for example "deciles"). A measure describes itself
+  and does not rank places or people as "best" and "worst" in a new region.
 
 ## Evidence on Hand
 

@@ -1,0 +1,89 @@
+import { describe, expect, test, vi } from "vitest";
+import { decideRegion, guessRegion, loadIndex, loadManifest, orderRegions, pathFor, type RegionEntry, regionFromPath } from "./region";
+
+const entry = (id: string, name: string): RegionEntry => ({ id, name, version: "v1", path: `${id}/v1`, bbox: [0, 0, 1, 1] });
+const gb = entry("gb", "Great Britain");
+const sc = entry("us-sc", "South Carolina");
+const both = [gb, sc];
+
+describe("region paths", () => {
+  test("each region has an address, and the bare site has none", () => {
+    expect(regionFromPath("/gb")).toBe("gb");
+    expect(regionFromPath("/us/sc")).toBe("us-sc");
+    expect(regionFromPath("/us/sc/")).toBe("us-sc");
+    expect(regionFromPath("/US/SC")).toBe("us-sc");
+    expect(regionFromPath("/")).toBeNull();
+    expect(regionFromPath("")).toBeNull();
+    expect(regionFromPath("/us")).toBeNull();
+    expect(regionFromPath("/somewhere/else")).toBeNull();
+    expect(pathFor("gb")).toBe("/gb");
+    expect(pathFor("us-sc")).toBe("/us/sc");
+    expect(pathFor("e2e")).toBeNull();
+  });
+});
+
+describe("which region to show (the rules, in order)", () => {
+  test("1. a share link wins, even over a path and a remembered choice", () => {
+    expect(decideRegion(both, { link: "gb", path: "us-sc", remembered: "us-sc" })).toBe("gb");
+    expect(decideRegion(both, { link: "us-sc", path: "gb", remembered: "gb" })).toBe("us-sc");
+  });
+
+  test("1. a link to a region that isn't published falls back to the first one, as before regions", () => {
+    expect(decideRegion(both, { link: "fr", path: null, remembered: "us-sc" })).toBe("gb");
+    expect(decideRegion([sc], { link: "gb", path: null, remembered: null })).toBe("us-sc");
+  });
+
+  test("2. then the path", () => {
+    expect(decideRegion(both, { link: null, path: "us-sc", remembered: "gb" })).toBe("us-sc");
+    expect(decideRegion(both, { link: null, path: "gb", remembered: "us-sc" })).toBe("gb");
+  });
+
+  test("3. then the remembered choice", () => {
+    expect(decideRegion(both, { link: null, path: null, remembered: "us-sc" })).toBe("us-sc");
+    // a path or a memory of somewhere no longer published decides nothing
+    expect(decideRegion(both, { link: null, path: "fr", remembered: "us-sc" })).toBe("us-sc");
+    expect(decideRegion(both, { link: null, path: null, remembered: "fr" })).toBeNull();
+  });
+
+  test("4. otherwise ask, but only when there is a choice to make", () => {
+    expect(decideRegion(both, { link: null, path: null, remembered: null })).toBeNull();
+    expect(decideRegion([gb], { link: null, path: null, remembered: null })).toBe("gb");
+    expect(decideRegion([sc], { link: null, path: "gb", remembered: "fr" })).toBe("us-sc");
+    expect(() => decideRegion([], { link: null, path: null, remembered: null })).toThrow(/No regions/);
+  });
+
+  test("the question lists every region, the guessed one first", () => {
+    expect(guessRegion(both, "America/New_York")).toBe("us-sc");
+    expect(guessRegion(both, "America/Chicago")).toBe("us-sc");
+    expect(guessRegion(both, "Europe/London")).toBe("gb");
+    expect(guessRegion(both, "Asia/Tokyo")).toBe("gb");
+    expect(guessRegion(both, undefined)).toBe("gb");
+    expect(guessRegion([gb], "America/New_York")).toBe("gb");
+    expect(guessRegion([sc, entry("fr", "France")], "Europe/Paris")).toBe("us-sc"); // no gb: the first published
+    expect(orderRegions(both, "us-sc").map((r) => r.id)).toEqual(["us-sc", "gb"]);
+    expect(orderRegions(both, "gb").map((r) => r.id)).toEqual(["gb", "us-sc"]);
+    expect(orderRegions([gb, entry("fr", "France"), sc], "us-sc").map((r) => r.id)).toEqual(["us-sc", "gb", "fr"]);
+  });
+});
+
+describe("loading", () => {
+  test("the index, then one region's manifest from its versioned folder", async () => {
+    const fetchFn = vi.fn(async (url: string) => ({
+      ok: true,
+      json: async () => (String(url).endsWith("regions.json") ? { regions: both } : { id: "us-sc", version: "v1" }),
+    })) as unknown as typeof fetch;
+    const regions = await loadIndex("https://data.test", fetchFn);
+    expect(regions.map((r) => r.id)).toEqual(["gb", "us-sc"]);
+    const loaded = await loadManifest(regions[1], "https://data.test", fetchFn);
+    expect(loaded).toEqual({ manifest: { id: "us-sc", version: "v1" }, base: "https://data.test/us-sc/v1" });
+    expect(fetchFn).toHaveBeenLastCalledWith("https://data.test/us-sc/v1/manifest.json");
+  });
+
+  test("an empty or failing index is an error", async () => {
+    const empty = (async () => ({ ok: true, json: async () => ({ regions: [] }) })) as unknown as typeof fetch;
+    await expect(loadIndex("https://data.test", empty)).rejects.toThrow(/No regions/);
+    const down = (async () => ({ ok: false, status: 503, json: async () => ({}) })) as unknown as typeof fetch;
+    await expect(loadIndex("https://data.test", down)).rejects.toThrow();
+    await expect(loadManifest(gb, "https://data.test", down)).rejects.toThrow();
+  });
+});
