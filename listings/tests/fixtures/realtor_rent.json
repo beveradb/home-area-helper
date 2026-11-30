@@ -1,0 +1,378 @@
+{
+ "data": {
+  "homeSearch": {
+   "count": 5,
+   "total": 5,
+   "results": [
+    {
+     "property_id": "9845267587",
+     "listing_id": "3002538025",
+     "href": "https://www.realtor.com/rentals/details/58-12-Broad-St_Charleston_SC_29401_M98452-67587",
+     "permalink": "58-12-Broad-St_Charleston_SC_29401_M98452-67587",
+     "status": "for_rent",
+     "mls_status": "Active",
+     "list_date": "2026-10-27T17:34:20.000000Z",
+     "list_price": 14500,
+     "list_price_min": null,
+     "list_price_max": null,
+     "price_per_sqft": 6,
+     "tags": [
+      "central_air",
+      "dining_room",
+      "family_room",
+      "two_or_more_stories"
+     ],
+     "flags": {
+      "is_pending": null,
+      "is_contingent": null,
+      "is_new_construction": null
+     },
+     "description": {
+      "type": "single_family",
+      "sub_type": null,
+      "name": null,
+      "text": "Welcome to this stunning 4-bedroom, 3-bathroom fully furnished home in the heart of Charleston, SC. This historical gem boasts vaulted ceilings, exposed brick to compliment the open floor plan that is perfect for",
+      "beds": 4,
+      "beds_min": null,
+      "beds_max": null,
+      "baths": 3,
+      "baths_full": 3,
+      "baths_half": null,
+      "baths_min": null,
+      "baths_max": null,
+      "sqft": 2382,
+      "sqft_min": null,
+      "sqft_max": null,
+      "lot_sqft": null,
+      "year_built": 1800,
+      "stories": 3,
+      "garage": null
+     },
+     "hoa": {
+      "fee": null
+     },
+     "pet_policy": null,
+     "source": {
+      "id": "CHSC",
+      "listing_id": "26029244"
+     },
+     "location": {
+      "address": {
+       "line": "58 1/2 Broad St",
+       "unit": null,
+       "city": "Charleston",
+       "state_code": "SC",
+       "postal_code": "29401",
+       "coordinate": {
+        "lon": -79.929748,
+        "lat": 32.776923
+       }
+      },
+      "county": {
+       "name": "Charleston"
+      },
+      "neighborhoods": null
+     },
+     "primary_photo": {
+      "href": "https://ap.rdcpix.com/685d813088a3ce26bb3c8ea6addd2215l-m2239626678s.jpg"
+     }
+    },
+    {
+     "property_id": "9268457163",
+     "listing_id": "2974827361",
+     "href": "https://www.realtor.com/rentals/details/31-Laurens-St_Charleston_SC_29401_M92684-57163",
+     "permalink": "31-Laurens-St_Charleston_SC_29401_M92684-57163",
+     "status": "for_rent",
+     "mls_status": null,
+     "list_date": "2024-11-12T00:26:26.000000Z",
+     "list_price": null,
+     "list_price_min": 3495,
+     "list_price_max": 11850,
+     "price_per_sqft": null,
+     "tags": [
+      "community_elevator",
+      "community_gym",
+      "pets_allowed",
+      "community_no_fee"
+     ],
+     "flags": {
+      "is_pending": null,
+      "is_contingent": null,
+      "is_new_construction": null
+     },
+     "description": {
+      "type": "apartment",
+      "sub_type": null,
+      "name": "Society at Laurens",
+      "text": "UP TO 2 MONTHS RENT FREE! ASK ABOUT OUR LOOK & LEASE SPECIAL! Book Your Tour & Move In Today! Restrictions apply. Contact for details. High Society Living in Charleston in the Heart of Ansonborough! Anchored in the",
+      "beds": null,
+      "beds_min": 1,
+      "beds_max": 2,
+      "baths": null,
+      "baths_full": null,
+      "baths_half": null,
+      "baths_min": 1,
+      "baths_max": 2.5,
+      "sqft": null,
+      "sqft_min": 825,
+      "sqft_max": 2304,
+      "lot_sqft": null,
+      "year_built": null,
+      "stories": null,
+      "garage": null
+     },
+     "hoa": {
+      "fee": null
+     },
+     "pet_policy": {
+      "cats": true,
+      "dogs": true
+     },
+     "source": {
+      "id": "ZILL",
+      "listing_id": "37xjq6d0td1g3"
+     },
+     "location": {
+      "address": {
+       "line": "31 Laurens St",
+       "unit": null,
+       "city": "Charleston",
+       "state_code": "SC",
+       "postal_code": "29401",
+       "coordinate": {
+        "lon": -79.928505,
+        "lat": 32.785931
+       }
+      },
+      "county": {
+       "name": "Charleston"
+      },
+      "neighborhoods": null
+     },
+     "primary_photo": {
+      "href": "https://ar.rdcpix.com/a6d1ba7bf8b4ad37ecbd038fe23d675dc-f1743508848s.jpg"
+     }
+    },
+    {
+     "property_id": "5713905592",
+     "listing_id": "2935361047",
+     "href": "https://www.realtor.com/rentals/details/67-Legare-St-Apt-108_Charleston_SC_29401_M57139-05592",
+     "permalink": "67-Legare-St-Apt-108_Charleston_SC_29401_M57139-05592",
+     "status": "for_rent",
+     "mls_status": "Active",
+     "list_date": "2021-10-11T21:31:57.000000Z",
+     "list_price": 4950,
+     "list_price_min": null,
+     "list_price_max": null,
+     "price_per_sqft": 5,
+     "tags": [
+      "central_air",
+      "hardwood_floors",
+      "pets_allowed",
+      "master_suite"
+     ],
+     "flags": {
+      "is_pending": null,
+      "is_contingent": null,
+      "is_new_construction": null
+     },
+     "description": {
+      "type": "apartment",
+      "sub_type": null,
+      "name": null,
+      "text": "*30 NIGHT MINIMUM * Beautiful two bedroom, two bath apartment filled with lots of natural light. Enter through one of 2 doors. Main lobby door takes you right into the open living/dining area. Once inside the spacious",
+      "beds": 2,
+      "beds_min": null,
+      "beds_max": null,
+      "baths": 2,
+      "baths_full": 2,
+      "baths_half": null,
+      "baths_min": null,
+      "baths_max": null,
+      "sqft": 1016,
+      "sqft_min": null,
+      "sqft_max": null,
+      "lot_sqft": null,
+      "year_built": null,
+      "stories": null,
+      "garage": null
+     },
+     "hoa": {
+      "fee": null
+     },
+     "pet_policy": {
+      "cats": false,
+      "dogs": true
+     },
+     "source": {
+      "id": "TRBO",
+      "listing_id": "228473"
+     },
+     "location": {
+      "address": {
+       "line": "67 Legare St Apt 108",
+       "unit": "Apt 108",
+       "city": "Charleston",
+       "state_code": "SC",
+       "postal_code": "29401",
+       "coordinate": {
+        "lon": -79.935097,
+        "lat": 32.77727
+       }
+      },
+      "county": {
+       "name": "Charleston"
+      },
+      "neighborhoods": null
+     },
+     "primary_photo": {
+      "href": "https://ap.rdcpix.com/6bf1f3e0ac6414c55de52f6ac986dad0l-m1295495032s.jpg"
+     }
+    },
+    {
+     "property_id": "9334041554",
+     "listing_id": "2963461759",
+     "href": "https://www.realtor.com/rentals/details/1-Coming-St-Apt-A_Charleston_SC_29401_M93340-41554",
+     "permalink": "1-Coming-St-Apt-A_Charleston_SC_29401_M93340-41554",
+     "status": "for_rent",
+     "mls_status": "Active",
+     "list_date": "2024-01-25T00:18:51.000000Z",
+     "list_price": 2300,
+     "list_price_min": null,
+     "list_price_max": null,
+     "price_per_sqft": 4,
+     "tags": [
+      "carport",
+      "granite_kitchen",
+      "rental_property"
+     ],
+     "flags": {
+      "is_pending": null,
+      "is_contingent": null,
+      "is_new_construction": null
+     },
+     "description": {
+      "type": "apartment",
+      "sub_type": null,
+      "name": null,
+      "text": "Apartment A One Bedroom Apartment Perfect for a single tenant or couple. Ground floor to rear of building with separate entrances to Beaufain street and coming street. New stainless steel appliances in kitchen and",
+      "beds": 1,
+      "beds_min": null,
+      "beds_max": null,
+      "baths": 1,
+      "baths_full": 1,
+      "baths_half": null,
+      "baths_min": null,
+      "baths_max": null,
+      "sqft": 571,
+      "sqft_min": null,
+      "sqft_max": null,
+      "lot_sqft": null,
+      "year_built": null,
+      "stories": null,
+      "garage": null
+     },
+     "hoa": {
+      "fee": null
+     },
+     "pet_policy": null,
+     "source": {
+      "id": "REDI",
+      "listing_id": "-NoMXxxnaEinxHNeLuTr$A"
+     },
+     "location": {
+      "address": {
+       "line": "1 Coming St Apt A",
+       "unit": "Apt A",
+       "city": "Charleston",
+       "state_code": "SC",
+       "postal_code": "29401",
+       "coordinate": {
+        "lon": -79.937035,
+        "lat": 32.780136
+       }
+      },
+      "county": {
+       "name": "Charleston"
+      },
+      "neighborhoods": null
+     },
+     "primary_photo": null
+    },
+    {
+     "property_id": "5252057882",
+     "listing_id": "3003544024",
+     "href": "https://www.realtor.com/rentals/details/22-Wentworth-St_Charleston_SC_29401_M52520-57882",
+     "permalink": "22-Wentworth-St_Charleston_SC_29401_M52520-57882",
+     "status": "for_rent",
+     "mls_status": "Active",
+     "list_date": "2026-11-11T23:55:30.000000Z",
+     "list_price": 4950,
+     "list_price_min": null,
+     "list_price_max": null,
+     "price_per_sqft": 4,
+     "tags": [
+      "central_air",
+      "dining_room",
+      "fireplace",
+      "two_or_more_stories"
+     ],
+     "flags": {
+      "is_pending": null,
+      "is_contingent": null,
+      "is_new_construction": null
+     },
+     "description": {
+      "type": "townhomes",
+      "sub_type": "townhouse",
+      "name": null,
+      "text": "Fully furnished luxury townhome located in the desirable Ansonborough neighborhood, just steps from Charleston's best restaurants, shopping, galleries, and more. Originally built in 1840, this beautifully preserved home",
+      "beds": 2,
+      "beds_min": null,
+      "beds_max": null,
+      "baths": 3,
+      "baths_full": 2,
+      "baths_half": 1,
+      "baths_min": null,
+      "baths_max": null,
+      "sqft": 1275,
+      "sqft_min": null,
+      "sqft_max": null,
+      "lot_sqft": null,
+      "year_built": 1840,
+      "stories": 3,
+      "garage": null
+     },
+     "hoa": {
+      "fee": null
+     },
+     "pet_policy": null,
+     "source": {
+      "id": "CHSC",
+      "listing_id": "26030480"
+     },
+     "location": {
+      "address": {
+       "line": "22 Wentworth St",
+       "unit": null,
+       "city": "Charleston",
+       "state_code": "SC",
+       "postal_code": "29401",
+       "coordinate": {
+        "lon": -79.929963,
+        "lat": 32.784216
+       }
+      },
+      "county": {
+       "name": "Charleston"
+      },
+      "neighborhoods": null
+     },
+     "primary_photo": {
+      "href": "https://ap.rdcpix.com/a3abe9ac841ad1c93a05ef72c9745859l-m2347611492s.jpg"
+     }
+    }
+   ]
+  }
+ }
+}

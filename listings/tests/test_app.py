@@ -13,7 +13,8 @@ from fastapi.testclient import TestClient
 from fakes import T0, Blocked, FakeAdapter, box, make_deps
 from hah_listings import app as app_module
 from hah_listings.app import build_adapters, check_startup, create_app, ip_key
-from hah_listings.config import RegionConfig, Settings
+from conftest import fixture_text
+from hah_listings.config import REGIONS, RegionConfig, Settings
 from hah_listings.session import SITEVERIFY_URL
 
 DEV = dict(dev=True, session_key="test-signing-key")
@@ -225,12 +226,18 @@ def test_refuses_to_start_without_secrets():
         create_app(Settings())
 
 
-async def test_build_adapters_skips_modules_that_do_not_exist_yet():
+async def test_build_adapters_builds_what_exists_and_is_enabled_in_the_regions_order():
     async with httpx.AsyncClient() as client:
-        adapters = build_adapters(client, Settings())
-        assert list(adapters) == ["redfin"]  # realtor and rentcast are not built yet
-        regions = {"x": RegionConfig("x", (0, 0, 1, 1), ["nosuch", "redfin", "redfin"], None, "USD")}
+        assert REGIONS["us-sc"].adapters == ["redfin", "realtor", "rentcast"]
+        # RentCast declines without its key: it is not built, so /healthz does not list it.
+        assert list(build_adapters(client, Settings())) == ["redfin", "realtor"]
+        with_key = build_adapters(client, replace(Settings(), rentcast_key="rc-key"))
+        assert list(with_key) == ["redfin", "realtor", "rentcast"]
+        assert [a.name for a in with_key.values()] == ["redfin", "realtor", "rentcast"]
+        # A module that does not exist is skipped; a name listed twice is built once.
+        regions = {"x": RegionConfig("x", (0, 0, 1, 1), ["nosuch", "rentcast", "redfin", "redfin"], None, "USD")}
         assert list(build_adapters(client, Settings(), regions)) == ["redfin"]
+        assert list(build_adapters(client, replace(Settings(), rentcast_key="rc-key"), regions)) == ["rentcast", "redfin"]
 
 
 def test_real_wiring_and_module_level_app(tmp_path, monkeypatch):
@@ -240,9 +247,9 @@ def test_real_wiring_and_module_level_app(tmp_path, monkeypatch):
     app = app_module.app
     assert app_module.app is app
     deps = app.state.deps
-    assert list(deps.adapters) == ["redfin"] and deps.settings.db.endswith("listings.sqlite")
+    assert list(deps.adapters) == ["redfin", "realtor"] and deps.settings.db.endswith("listings.sqlite")
     with TestClient(app) as client:  # runs startup and shutdown
-        assert client.get("/healthz").json() == {"ok": True, "sources": {"redfin": "ok"}}
+        assert client.get("/healthz").json() == {"ok": True, "sources": {"redfin": "ok", "realtor": "ok"}}
         token = client.post("/v1/session", json={"turnstileToken": "dev"}).json()["token"]
         r = client.post("/v1/listings", json={**BODY, "region": "gb"}, headers={"Authorization": f"Bearer {token}"})
         assert r.status_code == 404
@@ -269,13 +276,41 @@ def test_alerts_go_to_ntfy_from_the_real_wiring(tmp_path, monkeypatch):
     redfin = respx.get("https://www.redfin.com/stingray/api/gis").respond(
         200, text="<html>Are you a human?</html>", headers={"content-type": "text/html"}
     )
+    monkeypatch.setenv("RENTCAST_KEY", "rc-wiring-key")
+    realtor = respx.post("https://www.realtor.com/frontdoor/graphql").respond(403, text="denied")
+    rentcast = respx.get("https://api.rentcast.io/v1/listings/sale").respond(429, text="slow down")
     client = TestClient(create_app(), headers=IP)
+    assert client.get("/healthz").json() == {"ok": True, "sources": {"redfin": "ok", "realtor": "ok", "rentcast": "ok"}}
     r = client.post("/v1/listings", json=BODY, headers=auth(client))
-    assert r.status_code == 503 and redfin.call_count == 1
-    assert [c.request.headers["title"] for c in ntfy.calls] == [
-        "[homearea-listings] Source blocked", "[homearea-listings] Every source down",
+    # Each source in the region's order, once, and no further.
+    assert r.status_code == 503 and (redfin.call_count, realtor.call_count, rentcast.call_count) == (1, 1, 1)
+    assert rentcast.calls.last.request.headers["x-api-key"] == "rc-wiring-key"
+    assert [c.request.headers["title"] for c in ntfy.calls] == ["[homearea-listings] Source blocked"] * 3 + [
+        "[homearea-listings] Every source down",
     ]
-    assert client.get("/healthz").json() == {"ok": False, "sources": {"redfin": "open"}}
+    assert all("rc-wiring-key" not in c.request.content.decode() for c in ntfy.calls)
+    assert client.get("/healthz").json() == {
+        "ok": False, "sources": {"redfin": "open", "realtor": "open", "rentcast": "open"},
+    }
+
+
+@respx.mock
+def test_real_wiring_falls_through_to_the_next_source(tmp_path, monkeypatch):
+    monkeypatch.setenv("HAH_LISTINGS_DEV", "1")
+    monkeypatch.setenv("HAH_LISTINGS_DB", str(tmp_path / "l.sqlite"))
+    monkeypatch.setenv("HAH_LISTINGS_PACE_S", "0")
+    monkeypatch.setenv("HAH_LISTINGS_PACE_JITTER_S", "0")
+    respx.get("https://www.redfin.com/stingray/api/gis").respond(429, text="slow down")
+    realtor = respx.post("https://www.realtor.com/frontdoor/graphql").respond(200, text=fixture_text("realtor_sale.json"))
+    client = TestClient(create_app(), headers=IP)
+    cell = box(-79.95, 32.75, -79.90, 32.80)
+    r = client.post("/v1/listings", json={**BODY, "polygon": cell}, headers=auth(client))
+    body = r.json()
+    assert r.status_code == 200 and body["source"] == "realtor" and realtor.call_count == 1
+    assert body["attribution"] == {"text": "Listings via Realtor.com", "url": "https://www.realtor.com"}
+    assert len(body["listings"]) == 5 and all(h["id"].startswith("realtor:") for h in body["listings"])
+    assert "photo" in body["fields"] and "remarks" in body["fields"]
+    assert client.get("/healthz").json() == {"ok": True, "sources": {"redfin": "open", "realtor": "ok"}}
 
 
 # Rate limits and load

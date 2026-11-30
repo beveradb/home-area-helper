@@ -1,0 +1,370 @@
+{
+ "data": {
+  "homeSearch": {
+   "count": 5,
+   "total": 5,
+   "results": [
+    {
+     "property_id": "6969542149",
+     "listing_id": "3002244795",
+     "href": "https://www.realtor.com/realestateandhomes-detail/17-Tradd-St_Charleston_SC_29401_M69695-42149",
+     "permalink": "17-Tradd-St_Charleston_SC_29401_M69695-42149",
+     "status": "for_sale",
+     "mls_status": "Active",
+     "list_date": "2026-10-23T17:52:35.000000Z",
+     "list_price": 4900000,
+     "list_price_min": null,
+     "list_price_max": null,
+     "price_per_sqft": 1604,
+     "tags": [
+      "central_air",
+      "community_outdoor_space",
+      "dining_room",
+      "fireplace"
+     ],
+     "flags": {
+      "is_pending": null,
+      "is_contingent": null,
+      "is_new_construction": null
+     },
+     "description": {
+      "type": "single_family",
+      "sub_type": null,
+      "name": null,
+      "text": "Circa 1754, the Charles Warham house. Lovingly restored, this fine 18th century masonry home features to-the-period woodwork, beautifully scaled rooms overlooking a private courtyard garden, and a separate guest house",
+      "beds": 3,
+      "beds_min": null,
+      "beds_max": null,
+      "baths": 4,
+      "baths_full": 3,
+      "baths_half": 1,
+      "baths_min": null,
+      "baths_max": null,
+      "sqft": 3054,
+      "sqft_min": null,
+      "sqft_max": null,
+      "lot_sqft": 2178,
+      "year_built": 1754,
+      "stories": 2,
+      "garage": null
+     },
+     "hoa": {
+      "fee": null
+     },
+     "pet_policy": null,
+     "source": {
+      "id": "CHSC",
+      "listing_id": "26029050"
+     },
+     "location": {
+      "address": {
+       "line": "17 Tradd St",
+       "unit": null,
+       "city": "Charleston",
+       "state_code": "SC",
+       "postal_code": "29401",
+       "coordinate": {
+        "lon": -79.928219,
+        "lat": 32.774781
+       }
+      },
+      "county": {
+       "name": "Charleston"
+      },
+      "neighborhoods": null
+     },
+     "primary_photo": {
+      "href": "https://ap.rdcpix.com/bb96fc881d719d2d7c44984b1878d205l-m1789032714s.jpg"
+     }
+    },
+    {
+     "property_id": "6129846916",
+     "listing_id": "3003708444",
+     "href": "https://www.realtor.com/realestateandhomes-detail/8-Elliott-St-Apt-B_Charleston_SC_29401_M61298-46916",
+     "permalink": "8-Elliott-St-Apt-B_Charleston_SC_29401_M61298-46916",
+     "status": "for_sale",
+     "mls_status": "Active",
+     "list_date": "2026-11-17T21:46:07.000000Z",
+     "list_price": 1250000,
+     "list_price_min": null,
+     "list_price_max": null,
+     "price_per_sqft": 1021,
+     "tags": [
+      "central_air",
+      "dining_room",
+      "forced_air",
+      "two_or_more_stories"
+     ],
+     "flags": {
+      "is_pending": null,
+      "is_contingent": true,
+      "is_new_construction": null
+     },
+     "description": {
+      "type": "condos",
+      "sub_type": "condo",
+      "name": null,
+      "text": "Exceptional South of Broad Pied-a-Terre in a Premier Downtown Location! Ideally situated on charming Four Post Alley in the heart of Charleston's coveted South of Broad neighborhood, this approximately 1,224-square-foot",
+      "beds": 2,
+      "beds_min": null,
+      "beds_max": null,
+      "baths": 1,
+      "baths_full": 1,
+      "baths_half": null,
+      "baths_min": null,
+      "baths_max": null,
+      "sqft": 1224,
+      "sqft_min": null,
+      "sqft_max": null,
+      "lot_sqft": 871,
+      "year_built": 1900,
+      "stories": 2,
+      "garage": null
+     },
+     "hoa": {
+      "fee": 0
+     },
+     "pet_policy": null,
+     "source": {
+      "id": "CHSC",
+      "listing_id": "26030927"
+     },
+     "location": {
+      "address": {
+       "line": "8 Elliott St Apt B",
+       "unit": "Apt B",
+       "city": "Charleston",
+       "state_code": "SC",
+       "postal_code": "29401",
+       "coordinate": {
+        "lon": -79.927826,
+        "lat": 32.776535
+       }
+      },
+      "county": {
+       "name": "Charleston"
+      },
+      "neighborhoods": null
+     },
+     "primary_photo": {
+      "href": "https://ap.rdcpix.com/28b29dd67a1c15af0cde54bf64463592l-m443845082s.jpg"
+     }
+    },
+    {
+     "property_id": "9919600761",
+     "listing_id": "2999777982",
+     "href": "https://www.realtor.com/realestateandhomes-detail/280-Meeting-St-140_Charleston_SC_29401_M99196-00761",
+     "permalink": "280-Meeting-St-140_Charleston_SC_29401_M99196-00761",
+     "status": "for_sale",
+     "mls_status": "Active",
+     "list_date": "2026-08-17T19:16:37.000000Z",
+     "list_price": 4750000,
+     "list_price_min": null,
+     "list_price_max": null,
+     "price_per_sqft": 1439,
+     "tags": [
+      "central_air",
+      "central_heat",
+      "community_outdoor_space",
+      "fireplace"
+     ],
+     "flags": {
+      "is_pending": null,
+      "is_contingent": null,
+      "is_new_construction": true
+     },
+     "description": {
+      "type": "townhomes",
+      "sub_type": "townhouse",
+      "name": null,
+      "text": "280 Meeting comprises seven luxury residences nestled in the exclusive Ansonborough neighborhood. These new construction residences are tucked between the rooftops of Charleston's historic Peninsula and the vibrant new",
+      "beds": 3,
+      "beds_min": null,
+      "beds_max": null,
+      "baths": 3,
+      "baths_full": 2,
+      "baths_half": 1,
+      "baths_min": null,
+      "baths_max": null,
+      "sqft": 3300,
+      "sqft_min": null,
+      "sqft_max": null,
+      "lot_sqft": null,
+      "year_built": 2028,
+      "stories": 3,
+      "garage": null
+     },
+     "hoa": {
+      "fee": null
+     },
+     "pet_policy": null,
+     "source": {
+      "id": "CHSC",
+      "listing_id": "26023369"
+     },
+     "location": {
+      "address": {
+       "line": "280 Meeting St Unit TH140",
+       "unit": "Unit TH140",
+       "city": "Charleston",
+       "state_code": "SC",
+       "postal_code": "29401",
+       "coordinate": {
+        "lon": -79.932404,
+        "lat": 32.784565
+       }
+      },
+      "county": {
+       "name": "Charleston"
+      },
+      "neighborhoods": null
+     },
+     "primary_photo": {
+      "href": "https://ap.rdcpix.com/87c46acd35f36d5a701900e253c115ael-m2626729758s.jpg"
+     }
+    },
+    {
+     "property_id": "5424941102",
+     "listing_id": "2989997880",
+     "href": "https://www.realtor.com/realestateandhomes-detail/29-Henrietta-St_Charleston_SC_29403_M54249-41102",
+     "permalink": "29-Henrietta-St_Charleston_SC_29403_M54249-41102",
+     "status": "for_sale",
+     "mls_status": "Active",
+     "list_date": "2026-01-05T20:46:58.000000Z",
+     "list_price": 550000,
+     "list_price_min": null,
+     "list_price_max": null,
+     "price_per_sqft": null,
+     "tags": [],
+     "flags": {
+      "is_pending": null,
+      "is_contingent": true,
+      "is_new_construction": null
+     },
+     "description": {
+      "type": "land",
+      "sub_type": null,
+      "name": null,
+      "text": "Excellent Location for an investment or personal home.Go and",
+      "beds": null,
+      "beds_min": null,
+      "beds_max": null,
+      "baths": null,
+      "baths_full": null,
+      "baths_half": null,
+      "baths_min": null,
+      "baths_max": null,
+      "sqft": null,
+      "sqft_min": null,
+      "sqft_max": null,
+      "lot_sqft": 3485,
+      "year_built": null,
+      "stories": null,
+      "garage": null
+     },
+     "hoa": {
+      "fee": null
+     },
+     "pet_policy": null,
+     "source": {
+      "id": "CHSC",
+      "listing_id": "26000279"
+     },
+     "location": {
+      "address": {
+       "line": "29 Henrietta St",
+       "unit": null,
+       "city": "Charleston",
+       "state_code": "SC",
+       "postal_code": "29403",
+       "coordinate": {
+        "lon": -79.933544,
+        "lat": 32.787679
+       }
+      },
+      "county": {
+       "name": "Charleston"
+      },
+      "neighborhoods": null
+     },
+     "primary_photo": {
+      "href": "https://ap.rdcpix.com/7b545e451d2e57a5d4b83e86cc9495c2l-m2839145672s.jpg"
+     }
+    },
+    {
+     "property_id": "9339476616",
+     "listing_id": "3001630882",
+     "href": "https://www.realtor.com/realestateandhomes-detail/18-Pinckney-St_Charleston_SC_29401_M93394-76616",
+     "permalink": "18-Pinckney-St_Charleston_SC_29401_M93394-76616",
+     "status": "for_sale",
+     "mls_status": "Active",
+     "list_date": "2026-10-07T21:49:16.000000Z",
+     "list_price": 1780000,
+     "list_price_min": null,
+     "list_price_max": null,
+     "price_per_sqft": 890000,
+     "tags": [
+      "two_or_more_stories",
+      "rental_property",
+      "den",
+      "shopping"
+     ],
+     "flags": {
+      "is_pending": null,
+      "is_contingent": null,
+      "is_new_construction": null
+     },
+     "description": {
+      "type": "multi_family",
+      "sub_type": null,
+      "name": null,
+      "text": "Rare opportunity to renovate and restore a historic Charleston residence in the heart of downtown. Situated on the corner of Pinckney Street and Motley Lane, 18 Pinckney offers classic Charleston character with its",
+      "beds": 3,
+      "beds_min": null,
+      "beds_max": null,
+      "baths": 1,
+      "baths_full": 1,
+      "baths_half": null,
+      "baths_min": null,
+      "baths_max": null,
+      "sqft": 2,
+      "sqft_min": null,
+      "sqft_max": null,
+      "lot_sqft": 3049,
+      "year_built": 1985,
+      "stories": 2,
+      "garage": null
+     },
+     "hoa": {
+      "fee": null
+     },
+     "pet_policy": null,
+     "source": {
+      "id": "CHSC",
+      "listing_id": "26027774"
+     },
+     "location": {
+      "address": {
+       "line": "18 Pinckney St",
+       "unit": null,
+       "city": "Charleston",
+       "state_code": "SC",
+       "postal_code": "29401",
+       "coordinate": {
+        "lon": -79.928696,
+        "lat": 32.782467
+       }
+      },
+      "county": {
+       "name": "Charleston"
+      },
+      "neighborhoods": null
+     },
+     "primary_photo": {
+      "href": "https://ap.rdcpix.com/e8b37233a5201012f7b20dd5afa0fd3dl-m3384473232s.jpg"
+     }
+    }
+   ]
+  }
+ }
+}

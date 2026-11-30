@@ -43,14 +43,16 @@ Secrets come from the environment only and are never logged:
 | `TURNSTILE_SECRET` | Verifies Turnstile tokens. Without it the service refuses to start, unless `HAH_LISTINGS_DEV=1` |
 | `SESSION_KEY` | Signs session tokens. Required unless `HAH_LISTINGS_DEV=1` (then a random key is made at start) |
 | `NTFY_TOKEN` | Alerts to ntfy. Without it alerts are skipped |
-| `RENTCAST_KEY` | For the RentCast adapter (not built yet) |
+| `RENTCAST_KEY` | The RentCast API key. Without it the RentCast source is not built and `/healthz` does not list it |
 
 `HAH_LISTINGS_DEV=1` with no `TURNSTILE_SECRET` accepts any non-empty Turnstile token. Use it
 only for local development and tests.
 
 ## API
 
-- `GET /healthz` → `{ok, sources: {redfin: "ok" | "open" | "budget"}}`. No auth, no upstream calls.
+- `GET /healthz` → `{ok, sources: {redfin: "ok" | "open" | "budget", realtor: …, rentcast: …}}`: one
+  entry per source that was built (`open`: paused after a block; `budget`: its request budget is
+  spent). No auth, no upstream calls.
 - `POST /v1/session` `{turnstileToken}` → `{token, expiresAt, lookupsLeft}`. A Turnstile token
   is used up once Cloudflare has given a definite answer about it, good or bad. If Cloudflare
   cannot be reached the answer is `503 verify_unavailable` and the same token may be sent again.
@@ -91,6 +93,110 @@ Errors are `{error, retryAfter?}`:
 
 Only lookups that called a source are written to the `log` table. Cache hits are logged at
 debug level only.
+
+## Sources
+
+A region lists its sources in order (`REGIONS` in `config.py`; `us-sc` is `redfin`, `realtor`,
+`rentcast`). Each missing cell is asked of the first source that is not paused and has budget
+left; if that one is blocked or fails, the next is tried. `app.py` builds only the sources whose
+module exists and which are enabled.
+
+| Source | How it is asked | What a home carries | Limits | Paused or disabled when |
+|---|---|---|---|---|
+| `redfin` | Redfin's own search endpoints, plain HTTP, the cell as a polygon | price, beds, baths, type, address, sqft, lot, year built, days on market, status, remarks; photo for about half the sale homes; rentals as price and beds ranges, no photo | 350 homes a request (`source_cap`); 400 requests a day (`budget_redfin`) | HTTP 403 or 429, or a page where JSON was expected: paused 1 h, then 6 h, then 24 h |
+| `realtor` | Realtor.com's GraphQL search endpoint, called directly with `httpx` (not through HomeHarvest; see below), as a circle around the cell | the same fields, **with a photo and remarks for nearly every home, sale and rent**; rental buildings as price and beds ranges; listing link on realtor.com | **200 homes a request** (the source refuses more); 200 requests a day (`budget_realtor`) | The same as Redfin. No retries |
+| `rentcast` | RentCast's official API with our key, as a circle around the cell | price, beds, baths, type, address, sqft, lot, year built, days on market, status; MLS name and number, office name. **No photo, no remarks, no listing link** (`url` is a web search for the address) | 500 homes a request; **50 requests a calendar month** (`budget_rentcast_month`, the free tier; UTC months) | **Not built without `RENTCAST_KEY`.** HTTP 429 pauses it like a block. 401 or 403 means our key was refused: logged as an error, treated as a failure, not as a block |
+
+Realtor.com and RentCast take a centre and a radius, not a polygon. The radius is the distance
+from the cell's centre to its corners (2.3 miles for a 0.05° cell in South Carolina), so the
+circle covers about 1.7 times the cell's area. The adapters return everything the source sent;
+the service trims to the polygon. `truncated` in the response means a source said it had more
+homes for some cell than one request returns.
+
+## Realtor.com: what was probed (2026-11-30, from hf1)
+
+**It works, and `realtor` is enabled for `us-sc`, after `redfin`.** Four requests to
+`https://www.realtor.com/frontdoor/graphql` (the limit set for this probe), at least 12 seconds
+apart, all HTTP 200, no block or challenge. The area was the same Charleston cell as for Redfin
+(centre -79.925, 32.775, radius 2.3 miles).
+
+| # | Request | Result |
+|---|---|---|
+| 1 | Sale, no filters, `limit: 200` | 200 homes of a `total` of 265. 192 inside the cell. Every home has a position, a link, a price and a photo |
+| 2 | Rent, no filters, `limit: 200` | 200 homes of a `total` of 465. 199 inside the cell. 198 with a photo; 16 are buildings given as ranges of price, beds and baths |
+| 3 | Sale, no filters, `limit: 350` | HTTP 200 with a GraphQL error: `"limit" must be less than or equal to 200`. **200 is the most one request returns** |
+| 4 | Rent with price 1,500 to 2,500 and 2 to 3 beds | The same error: the probe script still asked for 350. **A mistake in the probe; this request told us nothing new** |
+
+What that leaves open:
+
+- **The upstream price and beds filters are not confirmed by a probe.** The adapter sends
+  `list_price: { min, max }` and `beds: { min, max }`, the form HomeHarvest sends. The service
+  applies the filters again in code, so a filter the source ignored cannot show wrong homes; it
+  would only make `truncated` more likely. One filtered request would settle it:
+  `python -m hah_listings.cli probe realtor --channel rent --min-price 1500 --max-price 2500 --min-beds 2 --max-beds 3`.
+- **A busy cell is truncated.** Downtown Charleston has 265 homes for sale and 465 to rent in
+  the circle, and one request returns 200, in the source's own order. The adapter makes one
+  request per cell and sets the cap flag when `total` is larger than what came back. Filters
+  bring the count down. Fetching a second page (`offset: 200`) is not done.
+- The search schema also has a `boundary` (GeoJSON) argument, which might take the cell itself
+  instead of a circle. Not probed.
+
+What the recordings showed:
+
+- `description.baths` counts a half bath as one (4 full and 1 half is `5`). The adapter builds
+  4.5 from `baths_full` and `baths_half`, which is what Redfin reports.
+- Rentals often have no `list_date` (135 of 200), so no `daysOnMarket` for those.
+- `location.neighborhoods` was null for every home.
+- `primary_photo.href` is a small image on `ap.rdcpix.com` (file name ending `s.jpg`). The
+  adapter passes that URL on unchanged. No image was requested.
+- A contingent sale has `flags.is_contingent`; the adapter reports status `Contingent`
+  (35 of 200), `Pending` for `is_pending`, otherwise `Active`.
+
+### Why not the HomeHarvest library
+
+HomeHarvest 2.1.0 (MIT, released 2026-11-24) was read and measured in a throwaway container on
+hf1, without it making any request:
+
+- Its `scrape_property(location, listing_type, radius, …)` takes a place name, ZIP or street
+  address, **not coordinates**. `radius` applies only to an address, and every search first
+  makes a second request to look the location up. `listing_type` is `for_sale`, `for_rent`,
+  `sold`, `pending`; `return_type` is `pandas`, `pydantic` or `raw`; `limit` goes to 10,000 in
+  pages of 200 fetched four at a time.
+- It retries a 429 five times and a 5xx likewise. Our rule is to stop at the first refusal.
+- It depends on pandas, numpy and its own HTTP client: **177 MB of installed packages** (pandas 75 MB, numpy
+  66 MB), and importing pandas takes a fresh Python process from 40 MB to 83 MB of memory. The
+  container has 256 MB.
+
+Underneath, it posts one GraphQL query. The adapter posts the same kind of query itself with
+the `httpx` client the service already has: **no new dependency, no change to the image**, one
+request per cell, no retries. Its query asks for no agent, broker or office fields. It sends a
+browser `User-Agent`, `Origin`, `Referer` and the site's `rdc-client-name` and
+`rdc-client-version` headers, and not the `x-is-bot: false` or `sec-ch-ua` headers HomeHarvest
+adds.
+
+### Fixtures
+
+`tests/fixtures/realtor_sale.json` and `realtor_rent.json` are requests 1 and 2, cut to five
+homes each, remarks cut to about 200 characters, `count` and `total` set to 5. They hold no
+agent, broker, office, phone or email data, because the query never asked for any.
+`realtor_error.json` is request 3's answer as received.
+
+## RentCast
+
+Built from the public documentation (developers.rentcast.io). **No request has been made to
+RentCast: there is no key yet.** The fixtures `rentcast_sale.json` and `rentcast_rent.json` are
+hand-written in the documented shape, with made-up addresses and contacts.
+
+- `GET https://api.rentcast.io/v1/listings/sale` or `/v1/listings/rental/long-term` with
+  `latitude`, `longitude`, `radius` (miles), `status=Active`, `limit=500`, `offset=0`, and the
+  key in the `X-Api-Key` header. Filters go upstream as ranges: `price=1500:2500`,
+  `bedrooms=2:*`.
+- The API answers HTTP 404 when nothing matches; that is an empty cell, not an error.
+- The key is never logged and never part of an error message. `listingAgent` (name, phone,
+  email, website) and the office's and builder's phone, email and website are dropped. The
+  office name, builder name, MLS name and MLS number go in `extra`.
+- With a key set, check it with one request per channel (two of the month's 50):
+  `RENTCAST_KEY=… python -m hah_listings.cli probe rentcast`.
 
 ## Redfin: what was probed (2026-11-30, from hf1)
 
@@ -145,6 +251,7 @@ To probe again (from the machine the service runs on, sparingly):
 
 ```bash
 python -m hah_listings.cli probe redfin --channel buy --min-price 600000 --min-beds 3
+python -m hah_listings.cli probe realtor --pause 12 --save /tmp/probe
 ```
 
-It makes one request per channel, five seconds apart, and stops at the first block.
+It makes one request per channel, five seconds apart (`--pause`), and stops at the first block.
