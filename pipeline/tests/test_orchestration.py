@@ -113,6 +113,75 @@ def test_build_manifest_validates_and_writes(tmp_path):
         manifest.build_manifest(tmp_path, {**region, "id": "Bad Id"}, portals=["zoopla"], attribution=[])
 
 
+REGION = {"id": "test", "name": "Test", "bbox": [0, 0, 1, 1], "defaultView": {"center": [0.5, 0.5], "zoom": 8}, "units": "metric"}
+
+
+def test_build_manifest_defaults_are_gb(tmp_path):
+    _write_meta(tmp_path)
+    m = manifest.build_manifest(tmp_path, REGION, portals=["zoopla", "rightmove", "onthemarket"], attribution=[])
+    assert m["locale"] == "en-GB"
+    assert m["geocode"]["postcode"] == "uk"
+    assert "listings" not in m
+
+
+def test_build_manifest_us_fields(tmp_path):
+    _write_meta(tmp_path)
+    zm = json.loads((tmp_path / "zones-meta.json").read_text())
+    zm["indicators"][0].update(featured=True, words={
+        "chip": "Hardship", "help": "h", "ends": ["Anywhere", "Only the lowest-hardship areas"],
+        "levels": [{"value": 0, "label": "Any", "short": "Any"}, {"value": 10, "label": "Lowest 10%", "short": "Lowest 10%"}]})
+    (tmp_path / "zones-meta.json").write_text(json.dumps(zm))
+    listings = {"url": "https://listings.homearea.info", "channels": ["buy", "rent"]}
+    m = manifest.build_manifest(tmp_path, REGION, portals=[], attribution=[], locale="en-US", postcode="us-zip", listings=listings)
+    assert m["locale"] == "en-US" and m["geocode"]["postcode"] == "us-zip"
+    assert m["portals"] == [] and m["listings"] == listings
+    assert m["zones"]["indicators"][0]["words"]["chip"] == "Hardship"
+    assert m["zones"]["indicators"][0]["featured"] is True
+
+
+def _valid_manifest(tmp_path) -> dict:
+    _write_meta(tmp_path)
+    return manifest.build_manifest(tmp_path, REGION, portals=["zoopla"], attribution=[])
+
+
+@pytest.mark.parametrize("drop", ["locale", "geocode.postcode", "none"])
+def test_schema_accepts_manifests_without_the_new_fields(tmp_path, drop):
+    m = _valid_manifest(tmp_path)
+    assert "words" not in m["zones"]["indicators"][0] and "featured" not in m["zones"]["indicators"][0]  # an old-style indicator
+    if drop == "locale":
+        del m["locale"]
+    elif drop == "geocode.postcode":
+        del m["geocode"]["postcode"]
+    jsonschema.validate(m, manifest.SCHEMA)
+
+
+@pytest.mark.parametrize("path,value", [
+    (("locale",), "fr-FR"),
+    (("geocode", "postcode"), "eircode"),
+    (("portals",), [3]),
+    (("listings",), {"url": "https://x"}),
+    (("listings",), {"url": "https://x", "channels": ["lease"]}),
+    (("zones", "indicators", 0, "featured"), "yes"),
+    (("zones", "indicators", 0, "words"), {"chip": "x", "ends": ["a", "b"]}),
+    (("zones", "indicators", 0, "words"), {"chip": "x", "levels": [{"value": 0, "label": "Any"}], "ends": ["a", "b"]}),
+    (("zones", "indicators", 0, "words"), {"chip": "x", "levels": [], "ends": ["a"]}),
+])
+def test_schema_rejects_bad_new_fields(tmp_path, path, value):
+    m = _valid_manifest(tmp_path)
+    node = m
+    for k in path[:-1]:
+        node = node[k]
+    node[path[-1]] = value
+    with pytest.raises(jsonschema.ValidationError):
+        jsonschema.validate(m, manifest.SCHEMA)
+
+
+def test_schema_accepts_any_portal_id_and_none(tmp_path):
+    m = _valid_manifest(tmp_path)
+    for portals in ([], ["zoopla"], ["some-future-portal"]):
+        jsonschema.validate({**m, "portals": portals}, manifest.SCHEMA)
+
+
 def test_build_manifest_needs_step_outputs(tmp_path):
     with pytest.raises(FileNotFoundError, match="run the step"):
         manifest.build_manifest(tmp_path, {}, portals=[], attribution=[])

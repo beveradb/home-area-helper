@@ -15,6 +15,7 @@
       "properties": {"center": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}, "zoom": {"type": "number"}}
     },
     "units": {"enum": ["imperial", "metric"]},
+    "locale": {"enum": ["en-GB", "en-US"]},
     "arriveBy": {"type": "string", "pattern": "^\\d\\d:\\d\\d$"},
     "modes": {
       "type": "object",
@@ -52,7 +53,31 @@
       "properties": {
         "indicators": {
           "type": "array",
-          "items": {"type": "object", "required": ["id", "label", "nations"]}
+          "items": {
+            "type": "object",
+            "required": ["id", "label", "nations"],
+            "properties": {
+              "featured": {"type": "boolean"},
+              "words": {
+                "type": "object",
+                "required": ["chip", "levels", "ends"],
+                "properties": {
+                  "chip": {"type": "string"},
+                  "help": {"type": "string"},
+                  "levels": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "required": ["value", "label", "short"],
+                      "properties": {"value": {"type": "integer", "minimum": 0, "maximum": 10}, "label": {"type": "string"}, "short": {"type": "string"}}
+                    }
+                  },
+                  "ends": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2}
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -60,6 +85,7 @@
       "type": "object",
       "required": ["postcodes", "names"],
       "properties": {
+        "postcode": {"enum": ["uk", "us-zip"]},
         "near": {
           "type": "object",
           "required": ["path", "cellLon", "cellLat"],
@@ -68,7 +94,12 @@
       }
     },
     "basemap": {"type": "object", "required": ["file", "glyphs", "sprite", "maxzoom"]},
-    "portals": {"type": "array", "items": {"enum": ["zoopla", "rightmove", "onthemarket"]}},
+    "portals": {"type": "array", "items": {"type": "string"}},
+    "listings": {
+      "type": "object",
+      "required": ["url", "channels"],
+      "properties": {"url": {"type": "string"}, "channels": {"type": "array", "items": {"enum": ["buy", "rent"]}}}
+    },
     "attribution": {"type": "array", "items": {"type": "object", "required": ["text"]}}
   }
 }

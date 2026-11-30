@@ -17,6 +17,7 @@
   "zoom": 12
  },
  "units": "imperial",
+ "locale": "en-GB",
  "arriveBy": "09:00",
  "modes": {
   "walk": {
@@ -131,6 +132,41 @@
      "eng": "IMD 2025",
      "wal": "WIMD 2025",
      "sco": "SIMD 2020v2"
+    },
+    "featured": true,
+    "words": {
+     "chip": "Deprivation",
+     "levels": [
+      {
+       "value": 0,
+       "label": "Any",
+       "short": "Any"
+      },
+      {
+       "value": 4,
+       "label": "Avoid the worst 30%",
+       "short": "Top 70%"
+      },
+      {
+       "value": 6,
+       "label": "Better half",
+       "short": "Top half"
+      },
+      {
+       "value": 8,
+       "label": "Best 30%",
+       "short": "Top 30%"
+      },
+      {
+       "value": 10,
+       "label": "Best 10%",
+       "short": "Top 10%"
+      }
+     ],
+     "ends": [
+      "Anywhere",
+      "Only the best areas"
+     ]
     }
    },
    {
@@ -140,6 +176,41 @@
      "eng": "Income",
      "wal": "Income",
      "sco": "Income"
+    },
+    "featured": false,
+    "words": {
+     "chip": "Income",
+     "levels": [
+      {
+       "value": 0,
+       "label": "Any",
+       "short": "Any"
+      },
+      {
+       "value": 4,
+       "label": "Avoid the worst 30%",
+       "short": "Top 70%"
+      },
+      {
+       "value": 6,
+       "label": "Better half",
+       "short": "Top half"
+      },
+      {
+       "value": 8,
+       "label": "Best 30%",
+       "short": "Top 30%"
+      },
+      {
+       "value": 10,
+       "label": "Best 10%",
+       "short": "Top 10%"
+      }
+     ],
+     "ends": [
+      "Anywhere",
+      "Only the best areas"
+     ]
     }
    },
    {
@@ -149,6 +220,41 @@
      "eng": "Employment",
      "wal": "Employment",
      "sco": "Employment"
+    },
+    "featured": false,
+    "words": {
+     "chip": "Employment",
+     "levels": [
+      {
+       "value": 0,
+       "label": "Any",
+       "short": "Any"
+      },
+      {
+       "value": 4,
+       "label": "Avoid the worst 30%",
+       "short": "Top 70%"
+      },
+      {
+       "value": 6,
+       "label": "Better half",
+       "short": "Top half"
+      },
+      {
+       "value": 8,
+       "label": "Best 30%",
+       "short": "Top 30%"
+      },
+      {
+       "value": 10,
+       "label": "Best 10%",
+       "short": "Top 10%"
+      }
+     ],
+     "ends": [
+      "Anywhere",
+      "Only the best areas"
+     ]
     }
    },
    {
@@ -158,6 +264,41 @@
      "eng": "Education, Skills and Training",
      "wal": "Education",
      "sco": "Education, Skills and Training"
+    },
+    "featured": true,
+    "words": {
+     "chip": "Education & skills",
+     "levels": [
+      {
+       "value": 0,
+       "label": "Any",
+       "short": "Any"
+      },
+      {
+       "value": 4,
+       "label": "Avoid the worst 30%",
+       "short": "Top 70%"
+      },
+      {
+       "value": 6,
+       "label": "Better half",
+       "short": "Top half"
+      },
+      {
+       "value": 8,
+       "label": "Best 30%",
+       "short": "Top 30%"
+      },
+      {
+       "value": 10,
+       "label": "Best 10%",
+       "short": "Top 10%"
+      }
+     ],
+     "ends": [
+      "Anywhere",
+      "Only the best areas"
+     ]
     }
    },
    {
@@ -167,6 +308,41 @@
      "eng": "Health Deprivation and Disability",
      "wal": "Health",
      "sco": "Health"
+    },
+    "featured": false,
+    "words": {
+     "chip": "Health",
+     "levels": [
+      {
+       "value": 0,
+       "label": "Any",
+       "short": "Any"
+      },
+      {
+       "value": 4,
+       "label": "Avoid the worst 30%",
+       "short": "Top 70%"
+      },
+      {
+       "value": 6,
+       "label": "Better half",
+       "short": "Top half"
+      },
+      {
+       "value": 8,
+       "label": "Best 30%",
+       "short": "Top 30%"
+      },
+      {
+       "value": 10,
+       "label": "Best 10%",
+       "short": "Top 10%"
+      }
+     ],
+     "ends": [
+      "Anywhere",
+      "Only the best areas"
+     ]
     }
    },
    {
@@ -175,6 +351,41 @@
     "nations": {
      "eng": "Crime",
      "sco": "Crime"
+    },
+    "featured": true,
+    "words": {
+     "chip": "Crime",
+     "levels": [
+      {
+       "value": 0,
+       "label": "Any",
+       "short": "Any"
+      },
+      {
+       "value": 4,
+       "label": "Avoid the worst 30%",
+       "short": "Top 70%"
+      },
+      {
+       "value": 6,
+       "label": "Better half",
+       "short": "Top half"
+      },
+      {
+       "value": 8,
+       "label": "Best 30%",
+       "short": "Top 30%"
+      },
+      {
+       "value": 10,
+       "label": "Best 10%",
+       "short": "Top 10%"
+      }
+     ],
+     "ends": [
+      "Anywhere",
+      "Only the best areas"
+     ]
     }
    },
    {
@@ -184,6 +395,41 @@
      "eng": "Barriers to Housing and Services",
      "wal": "Access to services",
      "sco": "Geographic Access to Services"
+    },
+    "featured": false,
+    "words": {
+     "chip": "Access to services",
+     "levels": [
+      {
+       "value": 0,
+       "label": "Any",
+       "short": "Any"
+      },
+      {
+       "value": 4,
+       "label": "Avoid the worst 30%",
+       "short": "Top 70%"
+      },
+      {
+       "value": 6,
+       "label": "Better half",
+       "short": "Top half"
+      },
+      {
+       "value": 8,
+       "label": "Best 30%",
+       "short": "Top 30%"
+      },
+      {
+       "value": 10,
+       "label": "Best 10%",
+       "short": "Top 10%"
+      }
+     ],
+     "ends": [
+      "Anywhere",
+      "Only the best areas"
+     ]
     }
    },
    {
@@ -192,6 +438,41 @@
     "nations": {
      "wal": "Housing",
      "sco": "Housing"
+    },
+    "featured": false,
+    "words": {
+     "chip": "Housing",
+     "levels": [
+      {
+       "value": 0,
+       "label": "Any",
+       "short": "Any"
+      },
+      {
+       "value": 4,
+       "label": "Avoid the worst 30%",
+       "short": "Top 70%"
+      },
+      {
+       "value": 6,
+       "label": "Better half",
+       "short": "Top half"
+      },
+      {
+       "value": 8,
+       "label": "Best 30%",
+       "short": "Top 30%"
+      },
+      {
+       "value": 10,
+       "label": "Best 10%",
+       "short": "Top 10%"
+      }
+     ],
+     "ends": [
+      "Anywhere",
+      "Only the best areas"
+     ]
     }
    },
    {
@@ -200,6 +481,41 @@
     "nations": {
      "eng": "Living Environment",
      "wal": "Physical environment"
+    },
+    "featured": false,
+    "words": {
+     "chip": "Living environment",
+     "levels": [
+      {
+       "value": 0,
+       "label": "Any",
+       "short": "Any"
+      },
+      {
+       "value": 4,
+       "label": "Avoid the worst 30%",
+       "short": "Top 70%"
+      },
+      {
+       "value": 6,
+       "label": "Better half",
+       "short": "Top half"
+      },
+      {
+       "value": 8,
+       "label": "Best 30%",
+       "short": "Top 30%"
+      },
+      {
+       "value": 10,
+       "label": "Best 10%",
+       "short": "Top 10%"
+      }
+     ],
+     "ends": [
+      "Anywhere",
+      "Only the best areas"
+     ]
     }
    },
    {
@@ -207,6 +523,41 @@
     "label": "Community safety",
     "nations": {
      "wal": "Community safety"
+    },
+    "featured": false,
+    "words": {
+     "chip": "Community safety",
+     "levels": [
+      {
+       "value": 0,
+       "label": "Any",
+       "short": "Any"
+      },
+      {
+       "value": 4,
+       "label": "Avoid the worst 30%",
+       "short": "Top 70%"
+      },
+      {
+       "value": 6,
+       "label": "Better half",
+       "short": "Top half"
+      },
+      {
+       "value": 8,
+       "label": "Best 30%",
+       "short": "Top 30%"
+      },
+      {
+       "value": 10,
+       "label": "Best 10%",
+       "short": "Top 10%"
+      }
+     ],
+     "ends": [
+      "Anywhere",
+      "Only the best areas"
+     ]
     }
    }
   ],
@@ -218,9 +569,18 @@
    }
   }
  },
+ "walkability": {
+  "file": "walkability.pmtiles",
+  "layer": "walk",
+  "minzoom": 8,
+  "maxzoom": 12,
+  "step": 10,
+  "note": "An open walkability score (0\u2013100) from OpenStreetMap: walking distance to everyday places (shops, food, caf\u00e9s, parks, schools, banks, libraries, entertainment), less a little where streets are poorly connected. Calibrated so it reads like Walk Score\u00ae: 70+ very walkable, 90+ a walker's paradise."
+ },
  "geocode": {
   "postcodes": "geocode/pc/{outward}.json",
   "names": "geocode/names/{key}.json",
+  "postcode": "uk",
   "near": {
    "path": "geocode/near/{cell}.json",
    "cellLon": 0.5,
@@ -242,13 +602,5 @@
   {
    "text": "\u00a9 OpenStreetMap contributors"
   }
- ],
- "walkability": {
-  "file": "walkability.pmtiles",
-  "layer": "walk",
-  "minzoom": 8,
-  "maxzoom": 12,
-  "step": 10,
-  "note": "An open walkability score (0\u2013100) from OpenStreetMap: walking distance to everyday places (shops, food, caf\u00e9s, parks, schools, banks, libraries, entertainment), less a little where streets are poorly connected. Calibrated so it reads like Walk Score\u00ae: 70+ very walkable, 90+ a walker's paradise."
- }
+ ]
 }

@@ -8,11 +8,26 @@ export type Mode = RoadMode | TransitMode;
 export const ROAD_MODES: RoadMode[] = ["walk", "cycle", "drive"];
 export const ALL_MODES: Mode[] = ["walk", "cycle", "bus", "coach", "train", "transit", "drive"];
 
+/** The words a region uses for one indicator, so the app holds no region's wording. */
+export interface IndicatorWords {
+  /** name used in chips: "Deprivation", "Hardship" */
+  chip: string;
+  help?: string;
+  /** the offered thresholds, including value 0 ("Any") */
+  levels: { value: number; label: string; short: string }[];
+  /** captions for the two ends of the scale */
+  ends: [string, string];
+}
+
 export interface IndicatorMeta {
   id: string;
   label: string;
   /** nation code -> that nation's name for the domain; nations missing here lack it */
   nations: Record<string, string>;
+  /** Shown up front. Older manifests lack it: then overall, crime and education are. */
+  featured?: boolean;
+  /** Older manifests lack it: the app falls back to the GB deprivation wording. */
+  words?: IndicatorWords;
 }
 
 export interface WalkabilityMeta {
@@ -39,6 +54,8 @@ export interface RegionManifest {
   bbox: [number, number, number, number];
   defaultView: { center: [number, number]; zoom: number };
   units: "imperial" | "metric";
+  /** Spelling and terms. Older manifests lack it: "en-GB". */
+  locale?: "en-GB" | "en-US";
   arriveBy: string;
   modes: Record<Mode, ModeMeta>;
   roads: RoadsMeta;
@@ -56,9 +73,18 @@ export interface RegionManifest {
   /** Optional: regions without it can't filter or shade by walkability. */
   walkability?: WalkabilityMeta;
   /** `near`: places by map cell, for naming result areas (optional; older data lacks it) */
-  geocode: { postcodes: string; names: string; near?: { path: string; cellLon: number; cellLat: number } };
+  geocode: {
+    postcodes: string;
+    names: string;
+    /** How postcode-like input is read and sharded. Older manifests lack it: "uk". */
+    postcode?: "uk" | "us-zip";
+    near?: { path: string; cellLon: number; cellLat: number };
+  };
   basemap: { file: string; glyphs: string; sprite: string; maxzoom: number };
-  portals: ("zoopla" | "rightmove" | "onthemarket")[];
+  /** Portal ids with a link builder in portals.ts; may be empty (a region with in-site listings only). */
+  portals: string[];
+  /** The in-site listings service, where the region has one. */
+  listings?: { url: string; channels: ("buy" | "rent")[] };
   attribution: { text: string; url?: string }[];
 }
 

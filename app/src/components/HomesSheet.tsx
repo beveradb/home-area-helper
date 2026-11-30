@@ -71,7 +71,8 @@ export function HomesSheet({ index, onClose }: { index: number; onClose(): void 
   const rings = useApp((s) => s.result?.result.coordinates[index]);
   const name = useApp((s) => s.areaNames[index]) ?? "this area";
   const prefs = useApp((s) => s.search.prefs);
-  const portals = useApp((s) => s.manifest?.portals);
+  // the manifest lists portal ids as plain strings; ids without a builder yield no link
+  const portals = useApp((s) => s.manifest?.portals) as PortalId[] | undefined;
   const links = useMemo(() => (rings ? areaLinks(rings, prefs, portals) : []), [rings, prefs, portals]);
   const holes = (rings?.length ?? 0) > 1;
   const size = useApp((s) => s.result?.areas.find((a) => a.index === index)?.areaKm2);

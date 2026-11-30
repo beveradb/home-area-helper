@@ -23,6 +23,25 @@ from .canonical import CANONICAL, LABELS, NATION_NAMES, NATION_SOURCES, ZoneData
 MIN_ZOOM = 8
 MAX_ZOOM = 12
 
+# Wording for the GB deprivation indicators, published with each one so the app holds no
+# region's words. These equal what the app hard-coded before (app/src/criteria.ts keeps a copy
+# as the fallback for manifests older than this; tests/test_zones.py checks the two agree).
+GB_FEATURED = ("overall", "crime", "education")  # shown without opening "More detail"
+GB_LEVELS = [
+    {"value": 0, "label": "Any", "short": "Any"},
+    {"value": 4, "label": "Avoid the worst 30%", "short": "Top 70%"},
+    {"value": 6, "label": "Better half", "short": "Top half"},
+    {"value": 8, "label": "Best 30%", "short": "Top 30%"},
+    {"value": 10, "label": "Best 10%", "short": "Top 10%"},
+]
+GB_ENDS = ["Anywhere", "Only the best areas"]
+
+
+def gb_words(indicator: str) -> dict:
+    """The words the app shows for a GB indicator; chips call the overall one "Deprivation"."""
+    return {"chip": "Deprivation" if indicator == "overall" else LABELS[indicator],
+            "levels": [dict(level) for level in GB_LEVELS], "ends": list(GB_ENDS)}
+
 
 def join_features(
     features: Iterable[dict], data: dict[str, ZoneData], code_key: str, name_key: str | None = None
@@ -86,6 +105,8 @@ def zones_meta(counts: Counter, sources: list[dict]) -> dict:
                 "id": ind,
                 "label": LABELS[ind],
                 "nations": {nat: NATION_SOURCES[nat][ind] for nat in counts if ind in NATION_SOURCES[nat]},
+                "featured": ind in GB_FEATURED,
+                "words": gb_words(ind),
             }
             for ind in CANONICAL
             if any(ind in present[nat] for nat in counts)

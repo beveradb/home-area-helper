@@ -88,3 +88,44 @@ def test_write_pmtiles_and_meta(tmp_path):
     ids = [i["id"] for i in meta["indicators"]]
     assert "housing" in ids and "safety" not in ids
     assert json.dumps(meta)
+
+
+# What the app hard-coded before wording moved to the manifest (app/src/criteria.ts DECILE_LEVELS,
+# the "Deprivation" chip name and FEATURED_INDICATORS). GB must keep reading exactly this.
+GB_LEVELS = [
+    {"value": 0, "label": "Any", "short": "Any"},
+    {"value": 4, "label": "Avoid the worst 30%", "short": "Top 70%"},
+    {"value": 6, "label": "Better half", "short": "Top half"},
+    {"value": 8, "label": "Best 30%", "short": "Top 30%"},
+    {"value": 10, "label": "Best 10%", "short": "Top 10%"},
+]
+
+
+def test_gb_zones_meta_carries_featured_and_words():
+    meta = zones_meta({"eng": 3, "wal": 2, "sco": 1}, [])
+    by_id = {i["id"]: i for i in meta["indicators"]}
+    assert len(by_id) == 10
+    assert {k for k, i in by_id.items() if i["featured"]} == {"overall", "crime", "education"}
+    assert all(isinstance(i["featured"], bool) for i in by_id.values())
+    for ind in by_id.values():
+        assert ind["words"]["levels"] == GB_LEVELS
+        assert ind["words"]["ends"] == ["Anywhere", "Only the best areas"]
+        assert "help" not in ind["words"]
+        assert ind["words"]["chip"] == ("Deprivation" if ind["id"] == "overall" else ind["label"])
+    # nothing that was there before has changed
+    assert by_id["overall"]["label"] == "Overall deprivation"
+    assert by_id["overall"]["nations"] == {"eng": "IMD 2025", "wal": "WIMD 2025", "sco": "SIMD 2020v2"}
+    assert "within each nation" in meta["decileNote"]
+
+
+def test_gb_levels_match_the_app_constants():
+    """The app's fallback constants and the manifest words must not drift apart."""
+    import re
+
+    src = (Path(__file__).parents[2] / "app/src/criteria.ts").read_text()
+    block = src.split("const DECILE_LEVELS", 1)[1].split("];", 1)[0]
+    found = [
+        {"value": int(v), "label": label, "short": short}
+        for v, label, short in re.findall(r'value:\s*(\d+),\s*label:\s*"([^"]*)",\s*short:\s*"([^"]*)"', block)
+    ]
+    assert found == GB_LEVELS
