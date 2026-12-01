@@ -170,23 +170,22 @@ test("moving the map asks again, but only once it has stopped; filters ask again
 });
 
 test("with the area off the map nothing is asked, and one button brings it back", async ({ page }) => {
+  test.setTimeout(150_000);
   const seen = await start(page);
   await showHomes(page);
   await expect(count(page)).toHaveText(/homes? in view/);
   const before = seen.listings.length;
   // well away from the area (the test region's map lets you go a few degrees)
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 3; i++) {
     await page.getByRole("button", { name: "Zoom in" }).click();
     await page.waitForTimeout(450); // let each zoom settle: a drag during the animation is dropped
   }
-  const box = (await page.getByTestId("map").boundingBox())!;
-  // drag until the area has left the view (how far one drag goes depends on the runner's speed)
-  for (let i = 0; i < 12; i++) {
+  // pan with the keyboard until the area has left the view: a mouse drag can start on a pin,
+  // which presses the pin instead of moving the map
+  await page.locator(".maplibregl-canvas").focus();
+  for (let i = 0; i < 80; i++) {
     if ((await count(page).textContent())?.includes("isn’t on the map")) break;
-    await page.mouse.move(box.x + box.width * 0.85, box.y + box.height * 0.5);
-    await page.mouse.down();
-    await page.mouse.move(box.x + box.width * 0.15, box.y + box.height * 0.5, { steps: 8 });
-    await page.mouse.up();
+    for (let k = 0; k < 15; k++) await page.keyboard.press("ArrowRight");
     await page.waitForTimeout(900); // past the 600 ms settle
   }
   await expect(count(page)).toHaveText("This area isn’t on the map", { timeout: 15_000 });
