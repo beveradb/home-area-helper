@@ -175,13 +175,19 @@ test("with the area off the map nothing is asked, and one button brings it back"
   await expect(count(page)).toHaveText(/homes? in view/);
   const before = seen.listings.length;
   // well away from the area (the test region's map lets you go a few degrees)
-  for (let i = 0; i < 5; i++) await page.getByRole("button", { name: "Zoom in" }).click();
+  for (let i = 0; i < 5; i++) {
+    await page.getByRole("button", { name: "Zoom in" }).click();
+    await page.waitForTimeout(450); // let each zoom settle: a drag during the animation is dropped
+  }
   const box = (await page.getByTestId("map").boundingBox())!;
-  for (let i = 0; i < 4; i++) {
+  // drag until the area has left the view (how far one drag goes depends on the runner's speed)
+  for (let i = 0; i < 12; i++) {
+    if ((await count(page).textContent())?.includes("isn’t on the map")) break;
     await page.mouse.move(box.x + box.width * 0.85, box.y + box.height * 0.5);
     await page.mouse.down();
-    await page.mouse.move(box.x + box.width * 0.15, box.y + box.height * 0.5, { steps: 5 });
+    await page.mouse.move(box.x + box.width * 0.15, box.y + box.height * 0.5, { steps: 8 });
     await page.mouse.up();
+    await page.waitForTimeout(900); // past the 600 ms settle
   }
   await expect(count(page)).toHaveText("This area isn’t on the map", { timeout: 15_000 });
   await expect(pins(page)).toHaveCount(0);
