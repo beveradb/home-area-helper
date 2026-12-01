@@ -100,3 +100,32 @@ The site keeps working without it; only homes on the map go away.
 Verified 2026-11-30: a real Turnstile token from a page on `localhost` got a session, and
 lookups for a Charleston polygon with a hole returned 29 homes for sale (filtered to under
 $900k and 2+ beds) and 87 rentals from Redfin, none in the hole or outside, in 6–8 s uncached.
+
+## Asset caching (incident 2026-12-01)
+
+Cloudflare Pages answers a request for a file that doesn't exist with the app's HTML page
+(the single-page fallback). `_headers` used to mark everything under `/assets/` as
+`immutable` for a year. Right after the 2.4.0 deploy, a request for the new script reached
+Pages a moment before the file was live; the HTML answer was cached under the script's
+address at Cloudflare's edge, and browsers hitting that copy got a blank page ("Expected a
+JavaScript module script but the server responded with text/html").
+
+What fixed it and what prevents it:
+- Purged the edge cache for the host (below). Do this first if it ever recurs.
+- `_headers` no longer sets a cache lifetime for assets; Pages' default (`max-age=0,
+  must-revalidate` with an ETag) revalidates, so a wrong answer cannot stick. A test in
+  `app/src/csp.test.ts` guards it.
+- Asset file names carry the app version (`index-2.4.1-<hash>.js`), so every release has
+  fresh addresses.
+
+Purge the site's edge cache (personal Cloudflare token):
+
+```bash
+ZONE=$(curl -s -H "Authorization: Bearer $PERSONAL_CLOUDFLARE_API_TOKEN" \
+  "https://api.cloudflare.com/client/v4/zones?name=homearea.info" | jq -r '.result[0].id')
+curl -s -X POST -H "Authorization: Bearer $PERSONAL_CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" \
+  "https://api.cloudflare.com/client/v4/zones/$ZONE/purge_cache" -d '{"hosts":["homearea.info"]}'
+```
+
+After a deploy, check the script really is a script:
+`curl -sI https://homearea.info/$(curl -s https://homearea.info/ | grep -o 'assets/index-[^"]*\.js') | grep -i content-type`
