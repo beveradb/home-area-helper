@@ -1,5 +1,5 @@
 import type { RegionManifest } from "@homearea/engine";
-import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { PortalLinks, PropertyForm } from "../components/HomesSheet";
 import { Icon } from "../components/Icon";
@@ -8,11 +8,12 @@ import { LISTINGS_URL, TURNSTILE_SITE_KEY } from "../config";
 import { useMapInstance } from "../map/instance";
 import { isPending, useApp, useWords } from "../state/store";
 import { homesIn, type Phrases } from "../words";
-import { ListingsClient } from "./client";
+import { ListingsClient, safeUrl } from "./client";
 import { HomesController, type HomesState } from "./controller";
-import { detailsOf, factsOf, homeName, homesCount, priceText, sortHomes, viewLabel, waitText } from "./format";
+import { detailsOf, factsOf, homeName, priceText, sortHomes, viewLabel } from "./format";
 import { bboxOf, fitsInOneRequest, zoomByFor } from "./geometry";
 import { HomePins } from "./pins";
+import { HomesStatus, statusWords } from "./Status";
 import { HumanCheck } from "./turnstile";
 import type { Listing, ListingFilters } from "./types";
 
@@ -29,7 +30,11 @@ interface Service {
   onChecking: ((on: boolean) => void) | null;
 }
 const services = new Map<string, Service>();
-/** Someone has pressed "Show homes" since the page loaded. Never stored: each visit starts private. */
+/**
+ * Someone has pressed "Show homes" since the page loaded, and has not pressed "Hide homes"
+ * since. While it holds, homes load for each area opened without asking again (the sheet says
+ * so). Never stored: each visit starts private.
+ */
 let asked = false;
 
 function serviceFor(url: string): Service {
@@ -81,9 +86,10 @@ const IDLE: HomesState = { status: { kind: "idle" }, homes: [], inView: [], trun
 
 function Photo({ home }: { home: Listing }) {
   const [failed, setFailed] = useState(false);
-  if (!home.photo || failed || !/^https:\/\//.test(home.photo)) return null;
+  const src = safeUrl(home.photo);
+  if (!src || failed) return null;
   // straight from the source's own image host, which is told nothing about where it is shown
-  return <img className="home-photo" src={home.photo} alt={home.address ? `Photo of ${home.address}` : ""} width={120} height={90} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />;
+  return <img className="home-photo" src={src} alt={home.address ? `Photo of ${home.address}` : ""} width={120} height={90} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailed(true)} />;
 }
 
 /** One home: whatever the listing gave, and the one way on to it. */
@@ -121,7 +127,7 @@ function HomeCard({ home, w, spot, onClose, onStep }: { home: Listing; w: Phrase
         <button className="btn" onClick={onClose}>
           All homes
         </button>
-        <a className="btn primary" href={home.url} target="_blank" rel="noopener noreferrer">
+        <a className="btn primary" href={safeUrl(home.url) ?? undefined} target="_blank" rel="noopener noreferrer">
           {viewLabel(home)} <Icon name="out" size={18} />
         </a>
       </div>
@@ -141,7 +147,7 @@ function HomeList({ homes, w, onHot }: { homes: Listing[]; w: Phrases; onHot(id:
           const facts = factsOf(h, w);
           return (
             <li key={h.id}>
-              <a href={h.url} target="_blank" rel="noopener noreferrer" onMouseEnter={() => onHot(h.id)} onMouseLeave={() => onHot(null)} onFocus={() => onHot(h.id)} onBlur={() => onHot(null)}>
+              <a href={safeUrl(h.url) ?? undefined} target="_blank" rel="noopener noreferrer" onMouseEnter={() => onHot(h.id)} onMouseLeave={() => onHot(null)} onFocus={() => onHot(h.id)} onBlur={() => onHot(null)}>
                 <span>
                   <b>{price ?? h.address ?? "Home"}</b>
                   <small>{[...facts, price ? h.address : null].filter(Boolean).join(" · ")}</small>
@@ -163,7 +169,8 @@ function HomeList({ homes, w, onHot }: { homes: Listing[]; w: Phrases; onHot(id:
 
 /**
  * Homes in one area, on the map. Nothing is asked of any server until "Show homes" is pressed;
- * closing the sheet takes the pins away and stops every request.
+ * closing the sheet, by its close icon or by "Hide homes", takes the pins away and stops every
+ * request. "Hide homes" also withdraws the go-ahead, so the next area asks before it loads.
  */
 export default function ListingsSheet({ index, manifest, onClose }: { index: number; manifest: RegionManifest; onClose(): void }) {
   const rings = useApp((s) => s.result?.result.coordinates[index]);
@@ -224,8 +231,8 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
   }, [ctl, rings]);
   useEffect(() => ctl.setQuery(channel, filters), [ctl, channel, filters]);
   useEffect(() => {
-    if (view) ctl.setView(view);
-  }, [ctl, view]);
+    if (view) ctl.setView(view, map?.getZoom());
+  }, [ctl, view, map]);
   useEffect(() => {
     if (started) ctl.start();
   }, [ctl, started]);
@@ -274,6 +281,11 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
     if (id) requestAnimationFrame(() => pins.current?.focus(id));
   };
 
+  const hideHomes = () => {
+    asked = false;
+    onClose();
+  };
+
   const { status } = state;
   const n = state.inView.length;
   const zoomIn = () => {
@@ -295,51 +307,8 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
   const zoomLabel = status.kind === "away" ? "Go to this area" : fitsArea ? "Zoom to this area" : "Zoom in";
 
   // what to say, and the one thing to do about it
-  let title: string;
-  let detail: string | null = null;
-  let action: ReactNode = null;
-  const again = (
-    <button className="btn" onClick={() => ctl.retry()}>
-      Try again
-    </button>
-  );
-  if (checking) {
-    title = "Checking you’re a person…";
-    if (challenge) detail = "Please answer the check above.";
-  } else if (status.kind === "loading" || status.kind === "idle") {
-    title = status.kind === "loading" && status.more && n > 0 ? `${homesCount(n)} so far…` : "Finding homes…";
-  } else if (status.kind === "zoom") {
-    title = "Zoom in to see homes";
-    detail = "Homes load for the part of this area that’s on the map.";
-  } else if (status.kind === "away") {
-    title = "This area isn’t on the map";
-    detail = "Homes load for the part of this area that’s on the map.";
-  } else if (status.kind === "limit") {
-    title = "You’ve looked up a lot of homes";
-    const left = status.until === null ? null : Math.max(0, (status.until - Date.now()) / 1000);
-    detail = left === null ? "Try again later." : `Try again in ${waitText(left)}.`;
-    if (left === null) action = again;
-  } else if (status.kind === "unavailable") {
-    title = "Homes aren’t available right now";
-    detail = hasPortals ? "You can still search this area on a property site." : "Everything else still works. Try again in a little while.";
-    action = again;
-  } else if (status.kind === "offline") {
-    title = "You’re offline";
-    detail = "Homes will show when you’re back online.";
-  } else if (status.kind === "check") {
-    title = "Couldn’t check that you’re a person";
-    detail = "If you use a content blocker, allow this site, then try again.";
-    action = again;
-  } else if (n === 0) {
-    title = "No homes listed here right now";
-    detail = `Try a wider price range, ${channel === "rent" ? "homes to buy" : "homes to rent"}, or move the map.`;
-    if (!listings.channels.includes(channel === "rent" ? "buy" : "rent")) detail = "Try a wider price range, or move the map.";
-  } else {
-    title = `${homesCount(n)} in view`;
-    if (state.truncated) detail = "Showing some of the homes here. Zoom in to see them all.";
-    else if (state.incomplete) detail = "Some homes couldn’t be loaded.";
-  }
-  const busy = checking || status.kind === "loading" || status.kind === "idle";
+  const words = statusWords(state, { checking, challenge, channel, channels: listings.channels, hasPortals });
+  const { title, busy } = words;
   const credit = state.homes.length > 0 ? state.attribution?.text : null;
 
   const mapWrap = typeof document === "undefined" ? null : document.querySelector(".map-wrap");
@@ -364,20 +333,13 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
 
   const form = <PropertyForm prefs={prefs} channels={listings.channels} simple />;
   const hide = (
-    <button className="btn" onClick={onClose}>
+    <button className="btn" onClick={hideHomes}>
       Hide homes
     </button>
   );
-  const statusBlock = (
-    <div className="homes-status">
-      <div role="status" aria-live="polite">
-        <p className="homes-title">{title}</p>
-        {detail && <p className="hint">{detail}</p>}
-      </div>
-      {credit && <p className="hint">{credit}</p>}
-      {action}
-    </div>
-  );
+  // the go-ahead outlasts this sheet, so the sheet keeps saying so, next to the way to take it back
+  const reminder = <p className="hint homes-reminder">{w.homesReminder}</p>;
+  const statusBlock = <HomesStatus words={words} credit={credit} onRetry={() => ctl.retry()} />;
   const card = home && (
     <HomeCard
       home={home}
@@ -420,6 +382,7 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
         <>
           {card}
           {!card && statusBlock}
+          {!card && reminder}
           {!card && (
             <div className="homes-bar">
               <button className="btn" aria-expanded={panel === "filters"} aria-controls="homes-panel" onClick={() => setPanel(panel === "filters" ? null : "filters")}>
@@ -445,6 +408,7 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
           {card}
           <HomeList homes={state.inView} w={w} onHot={setHot} />
           {portals}
+          {reminder}
           {hide}
         </>
       )}

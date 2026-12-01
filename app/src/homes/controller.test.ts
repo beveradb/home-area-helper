@@ -110,6 +110,64 @@ test("a truncated answer is not taken as covering the view", async () => {
   expect(spy).toHaveBeenCalledTimes(2);
 });
 
+describe("a view answered with only some of its homes (truncated)", () => {
+  const INSIDE: BBox = [-79.97, 32.73, -79.93, 32.77];
+  const capped = async () => {
+    const t = setup(async () => result([home("a")], { truncated: true }));
+    t.ctl.setView(VIEW, 14);
+    t.ctl.start();
+    await tick(0);
+    expect(t.spy).toHaveBeenCalledTimes(1);
+    return t;
+  };
+
+  test("is not asked for again at the same zoom: the same view, or a part of it", async () => {
+    const { ctl, spy, last } = await capped();
+    ctl.setView([...VIEW], 14);
+    await tick(DEBOUNCE_MS);
+    ctl.setView(INSIDE, 14); // the map got smaller (a panel opened), not closer
+    await tick(DEBOUNCE_MS);
+    ctl.setView(INSIDE, 13.5);
+    await tick(DEBOUNCE_MS);
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(last()).toMatchObject({ status: { kind: "ready" }, truncated: true });
+    expect(last().homes.map((h) => h.id)).toEqual(["a"]);
+  });
+
+  test("is asked for again once the person zooms in", async () => {
+    const { ctl, spy } = await capped();
+    ctl.setView(INSIDE, 15);
+    await tick(DEBOUNCE_MS);
+    expect(spy).toHaveBeenCalledTimes(2);
+  });
+
+  test("does not cover a view that reaches outside it", async () => {
+    const { ctl, spy } = await capped();
+    ctl.setView([-79.97, 32.73, -79.9, 32.77], 14);
+    await tick(DEBOUNCE_MS);
+    expect(spy).toHaveBeenCalledTimes(2);
+  });
+
+  test("is asked for again when the question changes", async () => {
+    const { ctl, spy } = await capped();
+    ctl.setQuery("buy", { minBeds: 2 });
+    await tick(DEBOUNCE_MS);
+    expect(spy).toHaveBeenCalledTimes(2);
+  });
+
+  test("with no zoom given, a smaller view counts as zoomed in", async () => {
+    const t = setup(async () => result([home("a")], { truncated: true }));
+    t.ctl.start();
+    await tick(0);
+    t.ctl.setView([...VIEW]);
+    await tick(DEBOUNCE_MS);
+    expect(t.spy).toHaveBeenCalledTimes(1);
+    t.ctl.setView(INSIDE);
+    await tick(DEBOUNCE_MS);
+    expect(t.spy).toHaveBeenCalledTimes(2);
+  });
+});
+
 test("homes outside the area are never shown, whatever the service returns", async () => {
   const { ctl, last } = setup(async () => result([home("in"), home("out", -79.85, 32.75), home("nan", Number.NaN, 32.75)]));
   ctl.start();
@@ -196,6 +254,116 @@ describe("when it goes wrong", () => {
     long.ctl.setView([-79.97, 32.73, -79.93, 32.77]); // moving the map doesn't ask while limited
     await tick(DEBOUNCE_MS * 3);
     expect(long.spy).toHaveBeenCalledTimes(1);
+  });
+
+  test("a short limit is still waited out when the map is moved during the wait: one request, one timer", async () => {
+    let fail = true;
+    const { ctl, spy, last } = setup(async () => {
+      if (fail) throw new HomesError("limit", 30);
+      return result([home("a")]);
+    });
+    ctl.start();
+    await tick(0);
+    expect(last().status).toMatchObject({ kind: "limit", over: false });
+    expect(vi.getTimerCount()).toBe(1);
+    fail = false;
+    await tick(10_000);
+    ctl.moving(); // a pan, ten seconds in
+    expect(vi.getTimerCount()).toBe(1);
+    ctl.setView([-79.98, 32.72, -79.92, 32.78]);
+    expect(vi.getTimerCount()).toBe(1);
+    await tick(DEBOUNCE_MS * 2);
+    ctl.moving();
+    ctl.setView([-79.97, 32.73, -79.91, 32.79]);
+    ctl.retry();
+    expect(vi.getTimerCount()).toBe(1);
+    await tick(29_900 - 10_000 - DEBOUNCE_MS * 2);
+    expect(spy).toHaveBeenCalledTimes(1); // nothing before the wait is over
+    expect(last().status.kind).toBe("limit");
+    await tick(600);
+    expect(spy).toHaveBeenCalledTimes(2); // and exactly one when it is, for where the map is now
+    expect(spy.mock.calls[1][0].polygon.coordinates[0]).toEqual(expect.arrayContaining([[-79.97, 32.73]]));
+    expect(last().status.kind).toBe("ready");
+    await tick(120_000);
+    expect(spy).toHaveBeenCalledTimes(2);
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  test("a map still being dragged when the wait began doesn't strand it", async () => {
+    let fail = true;
+    const { ctl, spy, last } = setup(async () => {
+      if (fail) throw new HomesError("limit", 30);
+      return result([home("a")]);
+    });
+    ctl.start();
+    await tick(0);
+    fail = false;
+    ctl.moving(); // a move that ends where it began: no new view follows
+    await tick(31_000);
+    expect(spy).toHaveBeenCalledTimes(2);
+    expect(last().status.kind).toBe("ready");
+  });
+
+  test("a long limit ends with Try again on offer, by itself, and asks nothing until it is pressed", async () => {
+    let fail = true;
+    const { ctl, spy, states, last } = setup(async () => {
+      if (fail) throw new HomesError("limit", 600);
+      return result([home("a")]);
+    });
+    ctl.start();
+    await tick(0);
+    expect(last().status).toMatchObject({ kind: "limit", over: false });
+    expect(vi.getTimerCount()).toBe(1);
+    fail = false;
+    await tick(100_000);
+    ctl.moving();
+    ctl.setView([-79.98, 32.72, -79.92, 32.78]); // moved during the wait: still one timer, for what is left
+    expect(vi.getTimerCount()).toBe(1);
+    await tick(499_000);
+    expect(last().status).toMatchObject({ kind: "limit", over: false });
+    const before = states.length;
+    await tick(2000); // 601 s: the sheet is told, with no map move
+    expect(states.length).toBe(before + 1);
+    expect(last().status).toEqual({ kind: "limit", until: null, over: true });
+    expect(vi.getTimerCount()).toBe(0);
+    await tick(3_600_000);
+    expect(spy).toHaveBeenCalledTimes(1);
+    ctl.retry();
+    await tick(0);
+    expect(spy).toHaveBeenCalledTimes(2);
+    expect(last().status.kind).toBe("ready");
+  });
+
+  test("a wait is sat out for the person once: limited again straight after, it is theirs to retry", async () => {
+    const { spy, ctl, last } = setup(async () => {
+      throw new HomesError("limit", 30);
+    });
+    ctl.start();
+    await tick(0);
+    await tick(31_000);
+    expect(spy).toHaveBeenCalledTimes(2);
+    expect(last().status).toMatchObject({ kind: "limit", over: false });
+    await tick(31_000);
+    expect(spy).toHaveBeenCalledTimes(2);
+    expect(last().status).toEqual({ kind: "limit", until: null, over: true });
+    expect(vi.getTimerCount()).toBe(0);
+    ctl.retry(); // pressing Try again earns one more quiet wait
+    await tick(0);
+    expect(spy).toHaveBeenCalledTimes(3);
+    await tick(31_000);
+    expect(spy).toHaveBeenCalledTimes(4);
+  });
+
+  test("stopping during a wait leaves no timer behind", async () => {
+    const { ctl, spy } = setup(async () => {
+      throw new HomesError("limit", 30);
+    });
+    ctl.start();
+    await tick(0);
+    ctl.stop();
+    expect(vi.getTimerCount()).toBe(0);
+    await tick(60_000);
+    expect(spy).toHaveBeenCalledTimes(1);
   });
 
   for (const kind of ["unavailable", "offline", "check"] as const)

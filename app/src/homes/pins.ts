@@ -7,6 +7,7 @@
 import * as maplibregl from "maplibre-gl";
 import type { Map as MLMap } from "maplibre-gl";
 import type { Phrases } from "../words";
+import { safeUrl } from "./client";
 import { homeName, homesCount, pinText, sortHomes } from "./format";
 import { type Group, groupPins } from "./grouping";
 import type { Attribution, Listing } from "./types";
@@ -51,9 +52,10 @@ export class HomePins {
     if (!a?.text) return;
     const box = document.createElement("div");
     box.className = "maplibregl-ctrl homes-credit";
-    if (/^https:\/\//.test(a.url)) {
+    const url = safeUrl(a.url);
+    if (url) {
       const link = document.createElement("a");
-      link.href = a.url;
+      link.href = url;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.textContent = a.text;

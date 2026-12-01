@@ -69,6 +69,8 @@ test("on a phone: homes show on the map above a short sheet, with every control 
   expect(await tooSmall(page)).toEqual([]);
   await sheet.getByRole("button", { name: "Show homes" }).click();
   await expect(page.locator(".homes-title")).toHaveText(/homes? in view/);
+  // what "Show homes" covers stays on show in the short sheet, next to the way out
+  await expect(sheet.getByText("Homes load for each area you open. Hide homes to stop.")).toBeVisible();
   expect(await tooSmall(page)).toEqual([]);
   // the map is the answer: the sheet leaves all of it, and every pin, in the clear
   const map = (await page.getByTestId("map").boundingBox())!;

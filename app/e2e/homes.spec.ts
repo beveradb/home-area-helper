@@ -248,25 +248,63 @@ test("a human check that fails is explained, with a way to try again", async ({ 
   expect(seen.listings).toHaveLength(0);
 });
 
-test("Hide homes takes the pins away and stops asking; they come straight back when asked for again", async ({ page }) => {
+test("the close icon and Hide homes both take the pins away and stop asking; only Hide homes means being asked again", async ({ page }) => {
   const seen = await start(page);
-  await showHomes(page);
+  await page.getByRole("button", { name: /^Homes/ }).first().click();
+  const reminder = sheet(page).getByText("Homes load for each area you open. Hide homes to stop.");
+  await expect(reminder).toHaveCount(0); // nothing has been agreed to yet
+  await page.getByRole("button", { name: "Show homes" }).click();
   await expect(count(page)).toHaveText(/homes? in view/);
-  await sheet(page).getByRole("button", { name: "Hide homes" }).click();
-  await expect(sheet(page)).toHaveCount(0);
-  await expect(pins(page)).toHaveCount(0);
-  await expect(page.getByTestId("map").getByText("Listings via Redfin")).toHaveCount(0);
-  const before = seen.listings.length;
-  await page.getByRole("button", { name: "Zoom in" }).click();
-  await page.waitForTimeout(1500);
-  expect(seen.listings.length).toBe(before);
+  // what that press covers stays on show, with the way out
+  await expect(reminder).toBeVisible();
+  const gone = async () => {
+    await expect(sheet(page)).toHaveCount(0);
+    await expect(pins(page)).toHaveCount(0);
+    await expect(page.getByTestId("map").getByText("Listings via Redfin")).toHaveCount(0);
+    const before = seen.listings.length;
+    await page.getByRole("button", { name: "Zoom in" }).click();
+    await page.waitForTimeout(1500);
+    await page.getByRole("button", { name: "Zoom out" }).click(); // back to where the homes are
+    await page.waitForTimeout(1500);
+    expect(seen.listings.length).toBe(before);
+  };
+
+  // the close icon: gone, and nothing more asked
+  await sheet(page).getByRole("button", { name: "Close" }).click();
+  await gone();
   // asked for once already this visit: no second "Show homes", no second human check
   await page.getByRole("button", { name: /^Homes/ }).first().click();
   await expect(count(page)).toHaveText(/homes? in view/);
+  await expect(reminder).toBeVisible();
   expect(seen.session).toHaveLength(1);
+
+  // Hide homes: the same, and the go-ahead is withdrawn
+  await sheet(page).getByRole("button", { name: "Hide homes" }).click();
+  await gone();
+  const before = seen.listings.length;
+  await page.getByRole("button", { name: /^Homes/ }).first().click();
+  await expect(sheet(page).getByRole("button", { name: "Show homes" })).toBeVisible();
+  await expect(reminder).toHaveCount(0);
+  await page.waitForTimeout(1200);
+  expect(seen.listings.length).toBe(before);
+  await expect(pins(page)).toHaveCount(0);
+  await page.getByRole("button", { name: "Show homes" }).click();
+  await expect(count(page)).toHaveText(/homes? in view/);
+  expect(seen.listings.length).toBeGreaterThan(before);
+  expect(seen.session).toHaveLength(1); // the person was checked once; that session is still good
   // and the share link says nothing about homes
   const link = JSON.parse(Buffer.from(new URL(page.url()).hash.replace(/^#s=/, ""), "base64url").toString());
   expect(Object.keys(link).sort()).toEqual(["c", "f", "g", "p", "t", "v"]);
+});
+
+test("the count is on show but not read out as the map moves: the live region is separate and polite", async ({ page }) => {
+  await start(page);
+  await showHomes(page);
+  await expect(count(page)).toHaveText(/homes? in view/);
+  const status = sheet(page).getByRole("status");
+  await expect(status).toHaveAttribute("aria-live", "polite");
+  await expect(status).toHaveText(/homes? in view/);
+  expect(await status.evaluate((el) => !!el.querySelector(".homes-title") || !!el.closest(".homes-title"))).toBe(false);
 });
 
 test("Great Britain's Homes sheet is as it was: a modal with the property sites", async ({ page }) => {

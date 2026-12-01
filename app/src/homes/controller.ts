@@ -16,8 +16,11 @@ export type Status =
   | { kind: "zoom"; fitsArea: boolean; centre: [number, number]; zoomBy: number }
   /** none of the area is on screen */
   | { kind: "away" }
-  /** asked too often; `until` is when to try again (ms since epoch), if the service said */
-  | { kind: "limit"; until: number | null }
+  /**
+   * asked too often; `until` is when to try again (ms since epoch), if the service said.
+   * `over`: that time has come, and trying again is now the person's to ask for
+   */
+  | { kind: "limit"; until: number | null; over: boolean }
   | { kind: "unavailable" }
   | { kind: "offline" }
   | { kind: "check" };
@@ -47,19 +50,34 @@ export const DEBOUNCE_MS = 600;
 /** Homes kept while panning; past this the ones farthest from the view are dropped. */
 export const MAX_HELD = 2000;
 const KEEP_AFTER_TRIM = 1500;
+/** A wait this short (seconds) is sat out for the person; a longer one ends with "Try again". */
+export const AUTO_RETRY_S = 90;
+/** Asked this long after the service said to wait until, to be sure of being past it. */
+const LIMIT_MARGIN_MS = 250;
+/** Zooms closer than this apart are the same zoom. */
+const SAME_ZOOM = 0.01;
 
 export class HomesController {
   private rings: Rings = [];
   private channel: Channel = "buy";
   private filters: ListingFilters = {};
   private view: BBox | null = null;
+  private zoom = 0;
   private running = false;
+  /** the pause after the map stops (or none, for a first lookup or a retry) */
   private timer: ReturnType<typeof setTimeout> | undefined;
+  /** the wait the service asked for: while it lasts nothing is asked, and `limitTimer` ends it */
+  private limit: { until: number; auto: boolean } | null = null;
+  private limitTimer: ReturnType<typeof setTimeout> | undefined;
+  /** the last wait was sat out and retried without asking; a second in a row is not */
+  private autoRetried = false;
   private abort: AbortController | null = null;
   private gen = 0;
   private held = new Map<string, Listing>();
   /** views already answered in full for the current area and filters */
   private covered: BBox[] = [];
+  /** views answered with only some of their homes (the service's cap), and the zoom they were asked at */
+  private capped: { view: BBox; zoom: number }[] = [];
   private state: HomesState = { status: { kind: "idle" }, homes: [], inView: [], truncated: false, incomplete: false, attribution: null };
   private readonly debounceMs: number;
   private readonly now: () => number;
@@ -83,6 +101,7 @@ export class HomesController {
   private forget(): void {
     this.held.clear();
     this.covered = [];
+    this.capped = [];
     this.set({ homes: [], truncated: false, incomplete: false });
   }
 
@@ -103,9 +122,13 @@ export class HomesController {
     this.schedule();
   }
 
-  /** The map's visible box. Call when the map has stopped moving. */
-  setView(view: BBox): void {
+  /**
+   * The map's visible box, and its zoom. Call when the map has stopped moving. Without a zoom,
+   * one is worked out from the box's width, so a narrower view counts as closer in.
+   */
+  setView(view: BBox, zoom?: number): void {
     this.view = view;
+    this.zoom = zoom ?? -Math.log2(Math.max(view[2] - view[0], 1e-12));
     this.set({}); // what is already held shows for the new view at once
     this.schedule();
   }
@@ -120,33 +143,77 @@ export class HomesController {
   stop(): void {
     this.running = false;
     clearTimeout(this.timer);
+    this.timer = undefined;
+    this.endLimit();
+    this.autoRetried = false;
     this.abort?.abort();
     this.abort = null;
     this.gen++;
     this.held.clear();
     this.covered = [];
+    this.capped = [];
     this.state = { status: { kind: "idle" }, homes: [], inView: [], truncated: false, incomplete: false, attribution: null };
     this.deps.emit(this.state);
   }
 
-  /** The map has started moving: nothing is asked until it stops. */
+  /** The map has started moving: nothing is asked until it stops. (A wait for a limit runs on.) */
   moving(): void {
     clearTimeout(this.timer);
+    this.timer = undefined;
   }
 
   /** Ask again now (a "Try again" button, or the connection coming back). */
   retry(): void {
-    if (this.running) this.schedule(0);
+    if (!this.running) return;
+    if (!this.waiting()) this.autoRetried = false; // asked for by the person: the next short wait is sat out again
+    this.schedule(0);
+  }
+
+  /** True while the service has said to wait and that time has not come. */
+  private waiting(): boolean {
+    return !!this.limit && this.limit.until > this.now();
+  }
+
+  private endLimit(): void {
+    clearTimeout(this.limitTimer);
+    this.limitTimer = undefined;
+    this.limit = null;
+  }
+
+  /** One timer, for what is left of the wait. Safe to call again: it replaces, never adds. */
+  private armLimit(): void {
+    if (!this.limit) return;
+    clearTimeout(this.limitTimer);
+    this.limitTimer = setTimeout(() => this.limitOver(), Math.max(0, this.limit.until - this.now()) + LIMIT_MARGIN_MS);
+  }
+
+  private limitOver(): void {
+    const auto = !!this.limit?.auto;
+    this.endLimit();
+    if (!this.running) return;
+    if (auto) {
+      // a short wait: ask once more without being asked, for wherever the map is now
+      this.autoRetried = true;
+      return this.schedule(0);
+    }
+    // a long one: say so (the sheet shows "Try again"), and leave the asking to the person
+    this.set({ status: { kind: "limit", until: null, over: true } });
   }
 
   private schedule(delay = this.debounceMs): void {
     if (!this.running) return;
     clearTimeout(this.timer);
+    this.timer = undefined;
     // whatever was being fetched is for a question nobody is asking any more
     this.abort?.abort();
     this.abort = null;
     this.gen++;
-    this.timer = setTimeout(() => void this.run(), delay);
+    // told to wait: the one thing pending is the end of that wait, which asks for whatever is wanted then
+    if (this.waiting()) return this.armLimit();
+    this.timer = setTimeout(() => {
+      this.timer = undefined;
+      void this.run();
+    }, delay);
   }
 
   private request(polygon: Rings): LookupRequest {
@@ -170,23 +237,28 @@ export class HomesController {
       const byDistance = [...this.held.values()].sort((a, b) => Math.hypot(a.lon - cx, a.lat - cy) - Math.hypot(b.lon - cx, b.lat - cy));
       this.held = new Map(byDistance.slice(0, KEEP_AFTER_TRIM).map((l) => [l.id, l]));
       this.covered = []; // some of what those views held is gone
+      this.capped = [];
     }
   }
 
   private async run(): Promise<void> {
     if (!this.running || !this.view || !this.rings.length) return;
     const view = this.view;
-    const cur = this.state.status;
-    if (cur.kind === "limit" && cur.until !== null && cur.until > this.now()) return;
+    const zoom = this.zoom;
+    if (this.waiting()) return this.armLimit();
     const plan = planLookup(this.rings, view, this.deps.regionBBox);
     if (plan.kind === "away") return this.set({ status: { kind: "away" } });
     if (plan.kind === "wide") {
       // nothing is drawn while the view is too wide: a few leftover pins would look like the answer
       this.held.clear();
       this.covered = [];
+      this.capped = [];
       return this.set({ status: { kind: "zoom", fitsArea: plan.fitsArea, centre: plan.centre, zoomBy: plan.zoomBy }, homes: [], truncated: false, incomplete: false });
     }
     if (this.covered.some((c) => contains(c, view))) return this.set({ status: { kind: "ready" } });
+    // all of this view was asked for before, no closer in than this, and the service gave as many homes
+    // as it gives: asking again would get the same ones. Zooming in is what gets the rest.
+    if (this.capped.some((c) => contains(c.view, view) && zoom <= c.zoom + SAME_ZOOM)) return this.set({ status: { kind: "ready" }, truncated: true, incomplete: false });
 
     const gen = this.gen;
     const abort = (this.abort = new AbortController());
@@ -212,6 +284,8 @@ export class HomesController {
       }
       // answered in full: this view needs no asking again, and if all of the area was in it, nor does any other
       if (!truncated && !incomplete) this.covered = contains(view, bboxOf(this.rings[0])) ? [[-Infinity, -Infinity, Infinity, Infinity]] : [...this.covered.slice(-7), view];
+      else if (truncated && !incomplete) this.capped = [...this.capped.slice(-7), { view, zoom }];
+      this.autoRetried = false;
       this.set({ status: { kind: "ready" }, truncated, incomplete });
     } catch (e) {
       if (isAbort(e) || !live()) return;
@@ -222,13 +296,12 @@ export class HomesController {
       if (e.code) console.warn(`homes: ${e.kind} (${e.code})`);
       if (e.kind === "too_wide") return this.set({ status: { kind: "zoom", fitsArea: false, centre: [(view[0] + view[2]) / 2, (view[1] + view[3]) / 2], zoomBy: 1 }, homes: [] });
       if (e.kind === "limit") {
-        const until = e.retryAfter ? this.now() + e.retryAfter * 1000 : null;
-        // a short wait is sat out for the person; a long one is theirs to come back from
-        if (e.retryAfter && e.retryAfter <= 90) {
-          clearTimeout(this.timer);
-          this.timer = setTimeout(() => void this.run(), e.retryAfter * 1000 + 250);
-        }
-        return this.set({ status: { kind: "limit", until } });
+        this.endLimit();
+        if (!e.retryAfter) return this.set({ status: { kind: "limit", until: null, over: false } });
+        // a short wait is sat out for the person, once; a long one (or a second in a row) ends with "Try again"
+        this.limit = { until: this.now() + e.retryAfter * 1000, auto: e.retryAfter <= AUTO_RETRY_S && !this.autoRetried };
+        this.armLimit();
+        return this.set({ status: { kind: "limit", until: this.limit.until, over: false } });
       }
       this.set({ status: { kind: e.kind } });
     }

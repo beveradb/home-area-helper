@@ -1,5 +1,5 @@
 import { describe, expect, test, vi } from "vitest";
-import { HomesError, ListingsClient, MAX_REPEATS } from "./client";
+import { HomesError, ListingsClient, MAX_REPEATS, PARTIAL_PAUSE_MS, safeUrl } from "./client";
 import type { LookupRequest } from "./types";
 
 const REQ: LookupRequest = { region: "us-sc", channel: "buy", polygon: { type: "Polygon", coordinates: [[[-79.95, 32.77], [-79.93, 32.77], [-79.93, 32.79], [-79.95, 32.77]]] } };
@@ -29,11 +29,11 @@ function service(script: ((c: Call) => Response | Promise<Response>)[]) {
 
 const session = (token = "s1", expiresAt = 2_000_000) => () => json(200, { token, expiresAt, lookupsLeft: 30 });
 
-function client(script: Parameters<typeof service>[0], opts: { now?: () => number; online?: () => boolean } = {}) {
+function client(script: Parameters<typeof service>[0], opts: { now?: () => number; online?: () => boolean; sleep?: (ms: number, signal?: AbortSignal) => Promise<void> } = {}) {
   const svc = service(script);
   let n = 0;
   const humanCheck = vi.fn(async () => `turnstile-${++n}`);
-  const c = new ListingsClient({ url: "https://listings.test", fetch: svc.fetch, humanCheck, now: opts.now ?? (() => 1_000_000_000), online: opts.online, sleep: async () => undefined });
+  const c = new ListingsClient({ url: "https://listings.test", fetch: svc.fetch, humanCheck, now: opts.now ?? (() => 1_000_000_000), online: opts.online, sleep: opts.sleep ?? (async () => undefined) });
   return { c, humanCheck, calls: svc.calls };
 }
 
@@ -114,6 +114,78 @@ describe("partial answers", () => {
   test("truncated on any round stays truncated", async () => {
     const { c } = client([session(), () => json(200, answer(["a"], { partial: true, truncated: true })), () => json(200, answer(["b"]))]);
     expect((await c.lookup(REQ)).truncated).toBe(true);
+  });
+});
+
+describe("between the repeats of a partial answer", () => {
+  test("there is a short pause before each repeat, and none after the last answer", async () => {
+    const order: string[] = [];
+    const sleep = vi.fn(async (ms: number, _signal?: AbortSignal) => void order.push(`sleep ${ms}`));
+    const part = () => (order.push("ask"), json(200, answer(["a"], { partial: true })));
+    const { c } = client([session(), part, part, () => (order.push("ask"), json(200, answer(["a", "b"])))], { sleep });
+    const abort = new AbortController();
+    await c.lookup(REQ, { signal: abort.signal });
+    expect(PARTIAL_PAUSE_MS).toBe(400);
+    expect(order).toEqual(["ask", "sleep 400", "ask", "sleep 400", "ask"]);
+    expect(sleep.mock.calls.every((x) => x[1] === abort.signal)).toBe(true);
+  });
+
+  test("a lookup cancelled during the pause asks nothing more", async () => {
+    vi.useFakeTimers();
+    try {
+      const svc = service([session(), () => json(200, answer(["a"], { partial: true }))]);
+      // the real pause, on the real (faked) clock
+      const c = new ListingsClient({ url: "https://listings.test", fetch: svc.fetch, humanCheck: async () => "t", now: () => 1_000_000_000 });
+      const abort = new AbortController();
+      const done = c.lookup(REQ, { signal: abort.signal }).catch((e: unknown) => e);
+      await vi.advanceTimersByTimeAsync(PARTIAL_PAUSE_MS - 100);
+      expect(svc.calls).toHaveLength(2); // still pausing
+      abort.abort();
+      expect(await done).toMatchObject({ name: "AbortError" });
+      await vi.advanceTimersByTimeAsync(5000);
+      expect(svc.calls).toHaveLength(2);
+      expect(vi.getTimerCount()).toBe(0);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe("links that are not https", () => {
+  test("safeUrl gives back only an https address", () => {
+    expect(safeUrl("https://www.redfin.com/a?b=1")).toBe("https://www.redfin.com/a?b=1");
+    for (const bad of ["javascript:alert(1)", "data:text/html,<script>alert(1)</script>", "http://www.redfin.com/a", "//www.redfin.com/a", "/home/1", "not a url", "https://", " ", "", null, undefined, 7, {}, ["https://a.test"]]) expect(safeUrl(bad)).toBeNull();
+  });
+
+  test("a listing whose link is not https is dropped", async () => {
+    const urls = ["javascript:alert(1)", "data:text/html,hi", "http://www.redfin.com/b", "ht!tp://nope", undefined, "https://www.redfin.com/ok"];
+    const listings = urls.map((url, i) => ({ ...listing(`l${i}`), url }));
+    const seen: string[][] = [];
+    const { c } = client([session(), () => json(200, answer([], { listings, partial: true })), () => json(200, answer([], { listings }))]);
+    const res = await c.lookup(REQ, { onProgress: (l) => seen.push(l.map((x) => x.id)) });
+    expect(res.listings.map((l) => l.id)).toEqual(["l5"]);
+    expect(seen).toEqual([["l5"]]); // nor is it shown while more is being fetched
+  });
+
+  test("a photo that is not https is removed, and its listing kept", async () => {
+    const photos = ["http://img.test/a.jpg", "javascript:alert(1)", "data:image/png;base64,AAAA", "nope", "https://img.test/ok.jpg"];
+    const listings = photos.map((photo, i) => ({ ...listing(`p${i}`), photo }));
+    const { c } = client([session(), () => json(200, answer([], { listings }))]);
+    const res = await c.lookup(REQ);
+    expect(res.listings.map((l) => l.id)).toEqual(["p0", "p1", "p2", "p3", "p4"]);
+    expect(res.listings.map((l) => l.photo)).toEqual([undefined, undefined, undefined, undefined, "https://img.test/ok.jpg"]);
+    expect(res.listings.slice(0, 4).every((l) => !("photo" in l))).toBe(true);
+  });
+
+  test("the credit keeps its words but loses a link that is not https", async () => {
+    const { c } = client([session(), () => json(200, answer(["a"], { attribution: { text: "Listings via Redfin", url: "javascript:alert(1)" } })), () => json(200, answer(["a"]))]);
+    expect((await c.lookup(REQ)).attribution).toEqual({ text: "Listings via Redfin", url: "" });
+    expect((await c.lookup(REQ)).attribution).toEqual({ text: "Listings via Redfin", url: "https://www.redfin.com" });
+  });
+
+  test("things that are not listings at all are dropped", async () => {
+    const { c } = client([session(), () => json(200, answer([], { listings: [null, "x", 3, { url: "https://www.redfin.com/noid" }, listing("ok")] }))]);
+    expect((await c.lookup(REQ)).listings.map((l) => l.id)).toEqual(["ok"]);
   });
 });
 

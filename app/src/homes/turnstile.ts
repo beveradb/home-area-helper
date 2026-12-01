@@ -19,19 +19,35 @@ declare global {
 }
 
 export const TURNSTILE_SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-/** With no answer and nothing for the person to do after this long, the check has failed. */
+/** With no answer and nothing for the person to do after this long, the check (or the loading of its script) has failed. */
 const TIMEOUT_MS = 45_000;
 
 let loading: Promise<TurnstileApi> | null = null;
 
-function loadScript(src: string): Promise<TurnstileApi> {
+/**
+ * Turnstile's script, fetched once. A request that is refused fails at once; one that is
+ * neither answered nor refused (a stalled connection, a blocker that swallows it) fails after
+ * the same wait the check itself gets, so the sheet always ends up somewhere with "Try again".
+ */
+function loadScript(src: string, timeoutMs = TIMEOUT_MS): Promise<TurnstileApi> {
   if (window.turnstile) return Promise.resolve(window.turnstile);
   loading ??= new Promise<TurnstileApi>((resolve, reject) => {
     const s = document.createElement("script");
+    const fail = (why: string) => {
+      clearTimeout(timer);
+      s.onload = s.onerror = null;
+      s.remove(); // the next try asks afresh
+      reject(new Error(why));
+    };
+    const timer = setTimeout(() => fail("turnstile script timed out"), timeoutMs);
     s.src = src;
     s.async = true;
-    s.onload = () => (window.turnstile ? resolve(window.turnstile) : reject(new Error("turnstile missing")));
-    s.onerror = () => reject(new Error("turnstile script blocked"));
+    s.onload = () => {
+      if (!window.turnstile) return fail("turnstile missing");
+      clearTimeout(timer);
+      resolve(window.turnstile);
+    };
+    s.onerror = () => fail("turnstile script blocked");
     document.head.appendChild(s);
   }).catch((e) => {
     loading = null; // a later press may try again

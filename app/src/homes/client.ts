@@ -4,7 +4,36 @@
  * handed in, so the whole exchange can be tested.
  */
 
-import type { Listing, ListingsResponse, LookupRequest } from "./types";
+import type { Attribution, Listing, ListingsResponse, LookupRequest } from "./types";
+
+/**
+ * The address, if it is a whole https one; otherwise null. Everything a listing can make the
+ * page link to or load (its page, its photo, the credit) goes through this, so a `javascript:`
+ * or `data:` address from a source never becomes something to press.
+ */
+export function safeUrl(u: unknown): string | null {
+  if (typeof u !== "string") return null;
+  try {
+    return new URL(u).protocol === "https:" ? u : null;
+  } catch {
+    return null;
+  }
+}
+
+/** A listing as it may be shown: one with an id and an https page. A photo that isn't https is left out. */
+function cleanListing(raw: unknown): Listing | null {
+  if (!raw || typeof raw !== "object") return null;
+  const l = raw as Listing;
+  if (typeof l.id !== "string" || !safeUrl(l.url)) return null;
+  if (l.photo === undefined || safeUrl(l.photo)) return l;
+  const { photo: _dropped, ...rest } = l;
+  return rest;
+}
+
+function cleanAttribution(raw: unknown): Attribution {
+  const a = raw && typeof raw === "object" ? (raw as Partial<Attribution>) : {};
+  return { text: typeof a.text === "string" ? a.text : "", url: safeUrl(a.url) ?? "" };
+}
 
 /** What went wrong, in the terms the interface speaks in. */
 export type HomesErrorKind =
@@ -46,6 +75,8 @@ export interface ClientDeps {
 
 /** A request that answers `partial` is repeated at most this many times. */
 export const MAX_REPEATS = 4;
+/** The pause before each of those repeats, so a dense area isn't asked for in a burst. */
+export const PARTIAL_PAUSE_MS = 400;
 /** A session this close to its end is renewed before use rather than after a refusal. */
 const EXPIRY_MARGIN_MS = 15_000;
 
@@ -55,11 +86,16 @@ export interface LookupResult extends Omit<ListingsResponse, "listings"> {
 
 const defaultSleep = (ms: number, signal?: AbortSignal): Promise<void> =>
   new Promise((resolve, reject) => {
-    const h = setTimeout(resolve, ms);
-    signal?.addEventListener("abort", () => {
+    if (signal?.aborted) return reject(new DOMException("Aborted", "AbortError"));
+    const stop = () => {
       clearTimeout(h);
       reject(new DOMException("Aborted", "AbortError"));
-    });
+    };
+    const h = setTimeout(() => {
+      signal?.removeEventListener("abort", stop);
+      resolve();
+    }, ms);
+    signal?.addEventListener("abort", stop, { once: true });
   });
 
 interface Reply {
@@ -157,7 +193,11 @@ export class ListingsClient {
     for (;;) {
       const token = await this.token(signal);
       const reply = await this.post("/v1/listings", req, token, signal);
-      if (reply.status === 200 && Array.isArray(reply.body.listings)) return reply.body as unknown as ListingsResponse;
+      if (reply.status === 200 && Array.isArray(reply.body.listings)) {
+        // the one place an answer comes in: nothing unsafe to link to or load gets past here
+        const listings = reply.body.listings.map(cleanListing).filter((l): l is Listing => l !== null);
+        return { ...(reply.body as unknown as ListingsResponse), listings, attribution: cleanAttribution(reply.body.attribution) };
+      }
       if (reply.status === 401 && reply.body.error === "session" && !state.renewed) {
         // the session ran out (or the network changed): one new one, quietly, then ask again
         state.renewed = true;
@@ -175,7 +215,8 @@ export class ListingsClient {
 
   /**
    * The homes inside one polygon. A `partial` answer is asked for again (each repeat fetches
-   * more of the area) up to `MAX_REPEATS` times; `onProgress` gets what has arrived so far.
+   * more of the area) up to `MAX_REPEATS` times, a short pause before each; `onProgress` gets
+   * what has arrived so far.
    */
   async lookup(req: LookupRequest, opts: { signal?: AbortSignal; onProgress?(soFar: Listing[]): void } = {}): Promise<LookupResult> {
     const state = { renewed: false, waited: false };
@@ -188,6 +229,7 @@ export class ListingsClient {
       truncated ||= !!last.truncated;
       if (!last.partial || repeat >= MAX_REPEATS) break;
       opts.onProgress?.([...seen.values()]);
+      await this.sleep(PARTIAL_PAUSE_MS, opts.signal);
     }
     // still partial after every repeat: say so as "some homes couldn't be loaded"
     return { ...last, truncated, incomplete: !!last.incomplete || !!last.partial, partial: false, listings: [...seen.values()] };
