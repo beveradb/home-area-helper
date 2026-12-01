@@ -242,7 +242,7 @@ test("a session that has run out is renewed without a word", async ({ page }) =>
 test("a human check that fails is explained, with a way to try again", async ({ page }) => {
   const seen = await start(page, { turnstile: `window.turnstile = { render(el, o) { setTimeout(() => o["error-callback"]("110200"), 30); return "w"; }, reset() {}, remove() {} };` });
   await showHomes(page);
-  await expect(count(page)).toHaveText("We couldn’t check that you’re a person");
+  await expect(count(page)).toHaveText("Couldn’t check that you’re a person");
   await expect(sheet(page).getByRole("button", { name: "Try again" })).toBeVisible();
   expect(seen.session).toHaveLength(0);
   expect(seen.listings).toHaveLength(0);

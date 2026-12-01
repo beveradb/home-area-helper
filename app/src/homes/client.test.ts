@@ -176,3 +176,19 @@ test("a cancelled lookup stops with an AbortError and asks nothing more", async 
   await expect(c.lookup(REQ, { signal: abort.signal })).rejects.toMatchObject({ name: "AbortError" });
   expect(calls).toHaveLength(2);
 });
+
+test("a lookup overtaken during the human check doesn't waste the check: the next lookup uses its session", async () => {
+  const abort = new AbortController();
+  let pass!: (token: string) => void;
+  const svc = service([session(), () => json(200, answer(["a"]))]);
+  const humanCheck = vi.fn(() => new Promise<string>((resolve) => (pass = resolve)));
+  const c = new ListingsClient({ url: "https://listings.test", fetch: svc.fetch, humanCheck, now: () => 1_000_000_000 });
+  const first = c.lookup(REQ, { signal: abort.signal });
+  const second = c.lookup(REQ);
+  abort.abort(); // the map moved while the check was still running
+  pass("turnstile-1");
+  await expect(first).rejects.toMatchObject({ name: "AbortError" });
+  expect((await second).listings).toHaveLength(1);
+  expect(humanCheck).toHaveBeenCalledTimes(1);
+  expect(svc.calls.map((x) => x.path)).toEqual(["/v1/session", "/v1/listings"]);
+});

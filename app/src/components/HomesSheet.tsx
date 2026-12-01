@@ -52,15 +52,15 @@ export function PropertyForm({ prefs, channels = ["rent", "buy"], simple = false
         <label className={simple ? "span2" : undefined}>
           Bedrooms
           <span className="pair">
-            <input inputMode="numeric" placeholder="min" value={prefs.minBeds ?? ""} onChange={(e) => setPrefs({ minBeds: numOrUndef(e.target.value) })} aria-label="Minimum bedrooms" />
-            <input inputMode="numeric" placeholder="max" value={prefs.maxBeds ?? ""} onChange={(e) => setPrefs({ maxBeds: numOrUndef(e.target.value) })} aria-label="Maximum bedrooms" />
+            <input inputMode="numeric" placeholder="min" value={prefs.minBeds ?? ""} onChange={(e) => setPrefs({ minBeds: numOrUndef(e.target.value) })} aria-label="Minimum bedrooms" name="minBeds" autoComplete="off" />
+            <input inputMode="numeric" placeholder="max" value={prefs.maxBeds ?? ""} onChange={(e) => setPrefs({ maxBeds: numOrUndef(e.target.value) })} aria-label="Maximum bedrooms" name="maxBeds" autoComplete="off" />
           </span>
         </label>
         <label className="span2">
           {rent ? `Rent, ${w.currency} per month` : `Price, ${w.currency}`}
           <span className="pair">
-            <input inputMode="numeric" placeholder="min" value={prefs.minPrice ?? ""} onChange={(e) => setPrefs({ minPrice: numOrUndef(e.target.value) })} aria-label="Minimum price" />
-            <input inputMode="numeric" placeholder="max" value={prefs.maxPrice ?? ""} onChange={(e) => setPrefs({ maxPrice: numOrUndef(e.target.value) })} aria-label="Maximum price" />
+            <input inputMode="numeric" placeholder="min" value={prefs.minPrice ?? ""} onChange={(e) => setPrefs({ minPrice: numOrUndef(e.target.value) })} aria-label="Minimum price" name="minPrice" autoComplete="off" />
+            <input inputMode="numeric" placeholder="max" value={prefs.maxPrice ?? ""} onChange={(e) => setPrefs({ maxPrice: numOrUndef(e.target.value) })} aria-label="Maximum price" name="maxPrice" autoComplete="off" />
           </span>
         </label>
       </div>

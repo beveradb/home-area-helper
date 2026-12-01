@@ -6,7 +6,7 @@ import { createServer } from "node:http";
 const port = Number(process.env.PORT ?? 8798);
 const delay = Number(process.env.STUB_DELAY_MS ?? 120);
 const CELL = 0.05;
-const STEP = 0.006; // one made-up home about every 600 m
+const STEP = Number(process.env.STUB_STEP ?? 0.006); // one made-up home about every 600 m
 const STREETS = ["Wentworth St", "King St", "Rutledge Ave", "Bull St", "Ashley Ave", "Coming St", "Spring St", "Cannon St", "Line St", "Montagu St"];
 
 // a small deterministic hash of two lattice numbers, 0..1

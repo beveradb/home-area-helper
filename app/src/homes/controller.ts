@@ -219,7 +219,7 @@ export class HomesController {
         console.error("homes lookup failed", e);
         return this.set({ status: { kind: "unavailable" } });
       }
-      if (e.code) console.warn(`homes: the listings service answered "${e.code}"`);
+      if (e.code) console.warn(`homes: ${e.kind} (${e.code})`);
       if (e.kind === "too_wide") return this.set({ status: { kind: "zoom", fitsArea: false, centre: [(view[0] + view[2]) / 2, (view[1] + view[3]) / 2], zoomBy: 1 }, homes: [] });
       if (e.kind === "limit") {
         const until = e.retryAfter ? this.now() + e.retryAfter * 1000 : null;

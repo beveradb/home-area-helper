@@ -41,10 +41,10 @@ function serviceFor(url: string): Service {
       onChecking: null,
       client: new ListingsClient({
         url,
-        humanCheck: async (signal) => {
+        humanCheck: async () => {
           made.onChecking?.(true);
           try {
-            return await check.token(signal);
+            return await check.token();
           } finally {
             made.onChecking?.(false);
           }
@@ -305,25 +305,15 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
   );
   if (checking) {
     title = "Checking you’re a person…";
-    if (challenge) detail = "Please answer the check below.";
+    if (challenge) detail = "Please answer the check above.";
   } else if (status.kind === "loading" || status.kind === "idle") {
     title = status.kind === "loading" && status.more && n > 0 ? `${homesCount(n)} so far…` : "Finding homes…";
   } else if (status.kind === "zoom") {
     title = "Zoom in to see homes";
     detail = "Homes load for the part of this area that’s on the map.";
-    action = (
-      <button className="btn" onClick={zoomIn}>
-        {zoomLabel}
-      </button>
-    );
   } else if (status.kind === "away") {
     title = "This area isn’t on the map";
     detail = "Homes load for the part of this area that’s on the map.";
-    action = (
-      <button className="btn" onClick={zoomIn}>
-        {zoomLabel}
-      </button>
-    );
   } else if (status.kind === "limit") {
     title = "You’ve looked up a lot of homes";
     const left = status.until === null ? null : Math.max(0, (status.until - Date.now()) / 1000);
@@ -337,7 +327,7 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
     title = "You’re offline";
     detail = "Homes will show when you’re back online.";
   } else if (status.kind === "check") {
-    title = "We couldn’t check that you’re a person";
+    title = "Couldn’t check that you’re a person";
     detail = "If you use a content blocker, allow this site, then try again.";
     action = again;
   } else if (n === 0) {
@@ -356,7 +346,7 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
   const onMap =
     started && mapWrap
       ? createPortal(
-          busy ? (
+          busy && !checking ? (
             <p className="map-status" aria-hidden>
               {n > 0 ? "Finding more homes…" : "Finding homes…"}
             </p>

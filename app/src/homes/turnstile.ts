@@ -82,8 +82,17 @@ export class HumanCheck {
     const w = this.waiting;
     this.waiting = null;
     if (!w) return;
-    if (token) w.resolve(token);
-    else w.reject(new HomesError("check", undefined, why));
+    if (token) return w.resolve(token);
+    // a widget that failed is thrown away, so trying again starts a clean one
+    if (this.widget && this.api) {
+      try {
+        this.api.remove(this.widget);
+      } catch {
+        // already gone
+      }
+    }
+    this.widget = null;
+    w.reject(new HomesError("check", undefined, why));
   }
 
   private arm(): void {

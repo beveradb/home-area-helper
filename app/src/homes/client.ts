@@ -37,7 +37,7 @@ export interface ClientDeps {
   /** the service's address, from the region manifest */
   url: string;
   /** a fresh Turnstile token; each is good for one session request */
-  humanCheck(signal?: AbortSignal): Promise<string>;
+  humanCheck(): Promise<string>;
   fetch?: typeof fetch;
   now?: () => number;
   online?: () => boolean;
@@ -121,21 +121,28 @@ export class ListingsClient {
     return new HomesError("unavailable", retryAfter, code);
   }
 
-  /** A session token, opening a session (one human check) when there is none or it has run out. */
-  private token(signal?: AbortSignal): Promise<string> {
-    if (this.session && this.hasSession) return Promise.resolve(this.session.token);
-    this.session = null;
-    this.opening ??= this.open(signal).finally(() => {
-      this.opening = null;
-    });
-    return this.opening;
+  /**
+   * A session token, opening a session (one human check) when there is none or it has run out.
+   * Opening is not tied to the lookup that wanted it: that lookup may be overtaken by a map
+   * move a moment later, and the next one needs the same session.
+   */
+  private async token(signal?: AbortSignal): Promise<string> {
+    if (!(this.session && this.hasSession)) {
+      this.session = null;
+      this.opening ??= this.open().finally(() => {
+        this.opening = null;
+      });
+    }
+    const token = this.session ? this.session.token : await this.opening!;
+    if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
+    return token;
   }
 
-  private async open(signal?: AbortSignal): Promise<string> {
+  private async open(): Promise<string> {
     // a refused check is tried once more with a new token (the first may have gone stale)
     for (let attempt = 0; ; attempt++) {
-      const turnstileToken = await this.deps.humanCheck(signal);
-      const reply = await this.post("/v1/session", { turnstileToken }, null, signal);
+      const turnstileToken = await this.deps.humanCheck();
+      const reply = await this.post("/v1/session", { turnstileToken }, null);
       if (reply.status === 200 && typeof reply.body.token === "string") {
         const expiresAt = typeof reply.body.expiresAt === "number" ? reply.body.expiresAt * 1000 : this.now() + 30 * 60_000;
         this.session = { token: reply.body.token, expiresAt };
