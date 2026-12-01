@@ -33,12 +33,13 @@ their partner shared.
 ## Product Purpose
 
 Answer "where could I live?" on a map, from any mix of three independent criteria (commute,
-walkability, deprivation), then hand each matching area to a property portal so the user can
-browse homes and set up alerts there.
+walkability, deprivation), then show the homes in each matching area: as pins on the site's
+own map where the region has a listings service (South Carolina), or by handing the area to
+a property portal where it does not (Great Britain).
 
-Success today: the user sees an area that matches what they care about and clicks through to
-Zoopla, Rightmove or OnTheMarket for it. A future phase (not this one) may plot live listings
-on the site's own map so users need not leave; the design should not rule that out.
+Success today: the user sees an area that matches what they care about and opens a real
+listing from it, on Redfin or Realtor.com from a pin, or on Zoopla, Rightmove or OnTheMarket
+through the area's portal link.
 
 ## Positioning
 
@@ -46,8 +47,11 @@ on the site's own map so users need not leave; the design should not rule that o
   the user must already know.
 - Commute, walkability and deprivation are independent and optional: a search can have no
   commute at all.
-- Fully static and private: everything is computed in the browser from open data. No server,
-  no API keys, no tracking, no third-party requests.
+- Static and private: every search is computed in the browser from open data, with no
+  accounts, no API keys and no tracking. Nothing about a search is sent anywhere, with one
+  exception the person chooses: pressing "Show homes" sends that area's outline, rent or buy,
+  and the price and bedroom limits to homearea.info's own listings server, after a Cloudflare
+  check that a person is asking; listing photos then load from the property sites.
 - Free, with open and inspectable methods (OSM-based walkability, official deprivation indices).
 
 ## Operating Context
@@ -83,10 +87,15 @@ on the site's own map so users need not leave; the design should not rule that o
   the words for them, come from its data manifest.
 - Results: the matching area as polygons, areas ruled out by filters, per-area portal links
   for rent or buy.
-- No runtime third parties: the app may fetch only from its own origin and
+- Homes on the map, where a region's manifest names a listings service: for sale or to rent,
+  by price and bedrooms, for the part of an area that is in the map view. Each home opens
+  its listing on the source's site. There are no saved homes, alerts or accounts.
+- No runtime third parties, with two exceptions used only after someone presses "Show
+  homes": the listings service (and listing photos from the sources' image hosts) and
+  Cloudflare Turnstile. Otherwise the app may fetch only from its own origin and
   `data.homearea.info` (CSP in `app/public/_headers`). Fonts, tiles and icons are self-hosted.
 - Share links v3, and the v2 and 2019 imports, must keep working.
-- Undecided: in-site live property listings (future phase); the public-transport UI.
+- Undecided: listings for Great Britain; the public-transport UI.
 
 ## Brand Commitments
 

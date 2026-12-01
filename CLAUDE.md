@@ -10,9 +10,16 @@ Static site + browser routing engine + offline data pipeline. Start with the new
   `pipeline/hah/roads/tiles.py` and read in `engine/src/roads.ts`; the manifest schema is
   `pipeline/hah/manifest.schema.json` and `engine/src/manifest.ts`. Change both sides together,
   then regenerate fixtures (`pipeline/scripts/make_engine_fixture.py`, `make_e2e_region.py`).
-- **No runtime third parties.** The app may only fetch from its own origin and
-  `data.homearea.info` (enforced by the CSP in `app/public/_headers`). Don't add tile servers,
-  geocoding APIs, analytics scripts or CDNs.
+- **No runtime third parties, with two named exceptions.** The app may only fetch from its own
+  origin and `data.homearea.info` (enforced by the CSP in `app/public/_headers`, guarded by
+  `app/src/csp.test.ts`). The exceptions exist for homes on the map and are used only after
+  someone presses "Show homes": the listings service (`listings.homearea.info`, plus listing
+  photos from the sources' own image hosts) and Cloudflare Turnstile
+  (`challenges.cloudflare.com`). Neither may be touched on page load: the code is a lazy chunk
+  (`app/src/homes/`). Don't add tile servers, geocoding APIs, analytics scripts or CDNs.
+- **Homes on the map** never make live calls in tests: e2e uses `app/e2e/stub-listings.mjs`
+  and a fake Turnstile script; unit tests hand `fetch` in. A lookup sends only region, channel,
+  polygon and filters.
 - **Travel time means arriving at the target** (by `manifest.arriveBy`). Road graphs store
   incoming edges for that reason.
 - Engine numbers: distances are stored as Float32; round with `Math.fround` before comparing

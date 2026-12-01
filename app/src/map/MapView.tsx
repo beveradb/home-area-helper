@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { splitAreas } from "../components/AreasView";
 import { scaleWords } from "../criteria";
 import { isPending, useApp } from "../state/store";
+import { setMapInstance } from "./instance";
 import { ACTION, buildStyle, decileColourExpr, INK, RULED_OUT, WALK_SHADE } from "./style";
 
 let protocolAdded = false;
@@ -105,6 +106,7 @@ export function MapView() {
       map.on("mouseenter", "result-fill", () => (map.getCanvas().style.cursor = "pointer"));
       map.on("mouseleave", "result-fill", () => (map.getCanvas().style.cursor = ""));
       setReady(true);
+      setMapInstance(map);
     });
     map.on("click", (e: MapMouseEvent) => {
       const st = useApp.getState();
@@ -125,6 +127,14 @@ export function MapView() {
       const hit = map.getLayer("result-fill") ? map.queryRenderedFeatures(e.point, { layers: ["result-fill"] })[0] : undefined;
       if (hit) {
         const i = Number(hit.properties.i);
+        // with homes showing, tapping an area moves the homes to it (and never deselects it)
+        if (st.sheet?.kind === "homes" && st.manifest?.listings) {
+          if (st.sheet.index !== i) {
+            st.selectArea(i, "map");
+            st.openSheet({ kind: "homes", index: i });
+          }
+          return;
+        }
         st.selectArea(st.selectedArea?.index === i ? null : i, "map");
         return;
       }
@@ -151,6 +161,7 @@ export function MapView() {
     const labelList = labels;
     return () => {
       observer?.disconnect();
+      setMapInstance(null);
       markerMap.forEach((m) => m.remove());
       markerMap.clear(); // markers belong to this map instance
       labelList.current.forEach((m) => m.remove());

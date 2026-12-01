@@ -8,10 +8,32 @@ import { Icon } from "./Icon";
  * the left column on desktop, and the map stays usable underneath (you can click it to place
  * the pin a sheet is asking about). `modal` sheets (Homes, Info) take the screen.
  */
-export function Sheet({ title, onClose, children, variant = "modal", short = false }: { title: string; onClose(): void; children: ReactNode; variant?: "edit" | "modal"; short?: boolean }) {
+export function Sheet({
+  title,
+  onClose,
+  children,
+  variant = "modal",
+  short = false,
+  className = "",
+  foot,
+  onEscape,
+}: {
+  title: string;
+  onClose(): void;
+  children: ReactNode;
+  variant?: "edit" | "modal";
+  short?: boolean;
+  className?: string;
+  /** what stands in for the Done button at the foot (null: nothing; the sheet has its own way out) */
+  foot?: ReactNode;
+  /** an `edit` sheet may spend Escape on something inside it first: return true when it did */
+  onEscape?: () => boolean;
+}) {
   const ref = useRef<HTMLDialogElement>(null);
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
+  const escRef = useRef(onEscape);
+  escRef.current = onEscape;
 
   useEffect(() => {
     const d = ref.current;
@@ -26,7 +48,7 @@ export function Sheet({ title, onClose, children, variant = "modal", short = fal
     }
     // a non-modal dialog has no Escape handling of its own
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && variant === "edit") closeRef.current();
+      if (e.key === "Escape" && variant === "edit" && !escRef.current?.()) closeRef.current();
     };
     document.addEventListener("keydown", onKey);
     return () => {
@@ -38,7 +60,7 @@ export function Sheet({ title, onClose, children, variant = "modal", short = fal
   return (
     <dialog
       ref={ref}
-      className={`sheet ${variant}${short ? " short" : ""}`}
+      className={`sheet ${variant}${short ? " short" : ""}${className ? ` ${className}` : ""}`}
       aria-labelledby="sheet-title"
       onClose={onClose}
       onCancel={onClose}
@@ -54,9 +76,13 @@ export function Sheet({ title, onClose, children, variant = "modal", short = fal
           </button>
         </header>
         {children}
-        <button className={variant === "edit" ? "btn primary wide" : "btn quiet wide"} onClick={onClose}>
-          Done
-        </button>
+        {foot === undefined ? (
+          <button className={variant === "edit" ? "btn primary wide" : "btn quiet wide"} onClick={onClose}>
+            Done
+          </button>
+        ) : (
+          foot
+        )}
       </div>
     </dialog>
   );

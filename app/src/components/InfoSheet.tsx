@@ -40,7 +40,17 @@ export function InfoSheet({ manifest, onClose }: { manifest: RegionManifest; onC
           {c.coverageNote ? ` ${c.coverageNote}` : ""}
         </p>
       ))}
-      <p>Everything is calculated in your browser from open data. Nothing you search for is sent anywhere. Travel times are estimates without live traffic.</p>
+      <p>
+        Everything is calculated in your browser from open data. {manifest.listings ? "Nothing you search for is sent anywhere unless you ask to see homes." : "Nothing you search for is sent anywhere."} Travel
+        times are estimates without live traffic.
+      </p>
+      {manifest.listings && (
+        <p>
+          Homes: pressing “Show homes” sends that area’s outline, and whether you’re renting or buying, your price and bedrooms, to homearea.info’s own server, which
+          fetches listings from property sites. Cloudflare first checks that you’re a person. Photos load from the property sites. Nothing else about your search
+          is sent, there are no accounts, and the server keeps its record of lookups for 14 days.
+        </p>
+      )}
       <h3>Data sources</h3>
       <ul className="sources">
         {manifest.attribution.map((a) => (

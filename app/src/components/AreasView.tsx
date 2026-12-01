@@ -24,8 +24,8 @@ function AreaCard({ area, manifest }: { area: AreaInfo; manifest: RegionManifest
   const openSheet = useApp((s) => s.openSheet);
   const ref = useRef<HTMLLIElement>(null);
   const isSel = selected?.index === area.index;
-  // Homes hands the area to a property site; a region with none to hand it to has no button
-  const homes = (manifest.portals?.length ?? 0) > 0;
+  // Homes shows listings on the map, or hands the area to a property site; a region with neither has no button
+  const homes = (manifest.portals?.length ?? 0) > 0 || !!manifest.listings;
   useEffect(() => {
     if (isSel && selected?.from === "map") ref.current?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
   }, [isSel, selected]);

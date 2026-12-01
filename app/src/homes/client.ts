@@ -1,0 +1,237 @@
+/**
+ * Talks to the listings service: a session (one human check, good for 30 minutes), then
+ * lookups. Knows nothing about the map or React; `fetch`, the clock and the human check are
+ * handed in, so the whole exchange can be tested.
+ */
+
+import type { Attribution, Listing, ListingsResponse, LookupRequest } from "./types";
+
+/**
+ * The address, if it is a whole https one; otherwise null. Everything a listing can make the
+ * page link to or load (its page, its photo, the credit) goes through this, so a `javascript:`
+ * or `data:` address from a source never becomes something to press.
+ */
+export function safeUrl(u: unknown): string | null {
+  if (typeof u !== "string") return null;
+  try {
+    return new URL(u).protocol === "https:" ? u : null;
+  } catch {
+    return null;
+  }
+}
+
+/** A listing as it may be shown: one with an id and an https page. A photo that isn't https is left out. */
+function cleanListing(raw: unknown): Listing | null {
+  if (!raw || typeof raw !== "object") return null;
+  const l = raw as Listing;
+  if (typeof l.id !== "string" || !safeUrl(l.url)) return null;
+  if (l.photo === undefined || safeUrl(l.photo)) return l;
+  const { photo: _dropped, ...rest } = l;
+  return rest;
+}
+
+function cleanAttribution(raw: unknown): Attribution {
+  const a = raw && typeof raw === "object" ? (raw as Partial<Attribution>) : {};
+  return { text: typeof a.text === "string" ? a.text : "", url: safeUrl(a.url) ?? "" };
+}
+
+/** What went wrong, in the terms the interface speaks in. */
+export type HomesErrorKind =
+  /** asked too often, or the allowance is spent: wait `retryAfter` seconds */
+  | "limit"
+  /** the service, or every source behind it, can't answer now */
+  | "unavailable"
+  /** the polygon covers more than one request may */
+  | "too_wide"
+  | "offline"
+  /** the human check failed or didn't load */
+  | "check";
+
+export class HomesError extends Error {
+  constructor(
+    readonly kind: HomesErrorKind,
+    /** seconds */
+    readonly retryAfter?: number,
+    /** the service's own word for it, for the console */
+    readonly code?: string,
+  ) {
+    super(`homes: ${kind}${code ? ` (${code})` : ""}`);
+    this.name = "HomesError";
+  }
+}
+
+export const isAbort = (e: unknown): boolean => e instanceof DOMException && e.name === "AbortError";
+
+export interface ClientDeps {
+  /** the service's address, from the region manifest */
+  url: string;
+  /** a fresh Turnstile token; each is good for one session request */
+  humanCheck(): Promise<string>;
+  fetch?: typeof fetch;
+  now?: () => number;
+  online?: () => boolean;
+  sleep?: (ms: number, signal?: AbortSignal) => Promise<void>;
+}
+
+/** A request that answers `partial` is repeated at most this many times. */
+export const MAX_REPEATS = 4;
+/** The pause before each of those repeats, so a dense area isn't asked for in a burst. */
+export const PARTIAL_PAUSE_MS = 400;
+/** A session this close to its end is renewed before use rather than after a refusal. */
+const EXPIRY_MARGIN_MS = 15_000;
+
+export interface LookupResult extends Omit<ListingsResponse, "listings"> {
+  listings: Listing[];
+}
+
+const defaultSleep = (ms: number, signal?: AbortSignal): Promise<void> =>
+  new Promise((resolve, reject) => {
+    if (signal?.aborted) return reject(new DOMException("Aborted", "AbortError"));
+    const stop = () => {
+      clearTimeout(h);
+      reject(new DOMException("Aborted", "AbortError"));
+    };
+    const h = setTimeout(() => {
+      signal?.removeEventListener("abort", stop);
+      resolve();
+    }, ms);
+    signal?.addEventListener("abort", stop, { once: true });
+  });
+
+interface Reply {
+  status: number;
+  body: Record<string, unknown>;
+}
+
+export class ListingsClient {
+  private session: { token: string; expiresAt: number } | null = null;
+  private opening: Promise<string> | null = null;
+  private readonly doFetch: typeof fetch;
+  private readonly now: () => number;
+  private readonly online: () => boolean;
+  private readonly sleep: (ms: number, signal?: AbortSignal) => Promise<void>;
+
+  constructor(private readonly deps: ClientDeps) {
+    this.doFetch = deps.fetch ?? ((...a) => fetch(...a));
+    this.now = deps.now ?? (() => Date.now());
+    this.online = deps.online ?? (() => (typeof navigator === "undefined" ? true : navigator.onLine !== false));
+    this.sleep = deps.sleep ?? defaultSleep;
+  }
+
+  /** True once a human check has been passed and its session is still good. */
+  get hasSession(): boolean {
+    return !!this.session && this.session.expiresAt - EXPIRY_MARGIN_MS > this.now();
+  }
+
+  private async post(path: string, body: unknown, token: string | null, signal?: AbortSignal): Promise<Reply> {
+    let res: Response;
+    try {
+      res = await this.doFetch(`${this.deps.url}${path}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+        body: JSON.stringify(body),
+        signal,
+        // no cookies, and the service is told nothing about the page that asked
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+      });
+    } catch (e) {
+      if (isAbort(e) || signal?.aborted) throw new DOMException("Aborted", "AbortError");
+      throw new HomesError(this.online() ? "unavailable" : "offline", undefined, "network");
+    }
+    let parsed: unknown = null;
+    try {
+      parsed = await res.json();
+    } catch {
+      // an error page from something in between: the status says enough
+    }
+    return { status: res.status, body: parsed && typeof parsed === "object" ? (parsed as Record<string, unknown>) : {} };
+  }
+
+  private fail({ status, body }: Reply): HomesError {
+    const code = typeof body.error === "string" ? body.error : `http_${status}`;
+    const retryAfter = typeof body.retryAfter === "number" && body.retryAfter > 0 ? body.retryAfter : undefined;
+    if (status === 429) return new HomesError("limit", retryAfter, code);
+    if (code === "too_wide") return new HomesError("too_wide", undefined, code);
+    if (code === "turnstile") return new HomesError("check", undefined, code);
+    return new HomesError("unavailable", retryAfter, code);
+  }
+
+  /**
+   * A session token, opening a session (one human check) when there is none or it has run out.
+   * Opening is not tied to the lookup that wanted it: that lookup may be overtaken by a map
+   * move a moment later, and the next one needs the same session.
+   */
+  private async token(signal?: AbortSignal): Promise<string> {
+    if (!(this.session && this.hasSession)) {
+      this.session = null;
+      this.opening ??= this.open().finally(() => {
+        this.opening = null;
+      });
+    }
+    const token = this.session ? this.session.token : await this.opening!;
+    if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
+    return token;
+  }
+
+  private async open(): Promise<string> {
+    // a refused check is tried once more with a new token (the first may have gone stale)
+    for (let attempt = 0; ; attempt++) {
+      const turnstileToken = await this.deps.humanCheck();
+      const reply = await this.post("/v1/session", { turnstileToken }, null);
+      if (reply.status === 200 && typeof reply.body.token === "string") {
+        const expiresAt = typeof reply.body.expiresAt === "number" ? reply.body.expiresAt * 1000 : this.now() + 30 * 60_000;
+        this.session = { token: reply.body.token, expiresAt };
+        return reply.body.token;
+      }
+      const err = this.fail(reply);
+      if (err.kind !== "check" || attempt > 0) throw err;
+    }
+  }
+
+  private async ask(req: LookupRequest, signal: AbortSignal | undefined, state: { renewed: boolean; waited: boolean }): Promise<ListingsResponse> {
+    for (;;) {
+      const token = await this.token(signal);
+      const reply = await this.post("/v1/listings", req, token, signal);
+      if (reply.status === 200 && Array.isArray(reply.body.listings)) {
+        // the one place an answer comes in: nothing unsafe to link to or load gets past here
+        const listings = reply.body.listings.map(cleanListing).filter((l): l is Listing => l !== null);
+        return { ...(reply.body as unknown as ListingsResponse), listings, attribution: cleanAttribution(reply.body.attribution) };
+      }
+      if (reply.status === 401 && reply.body.error === "session" && !state.renewed) {
+        // the session ran out (or the network changed): one new one, quietly, then ask again
+        state.renewed = true;
+        this.session = null;
+        continue;
+      }
+      if (reply.status === 503 && reply.body.error === "busy" && !state.waited) {
+        state.waited = true;
+        await this.sleep(Math.min(10, Number(reply.body.retryAfter) || 5) * 1000, signal);
+        continue;
+      }
+      throw this.fail(reply);
+    }
+  }
+
+  /**
+   * The homes inside one polygon. A `partial` answer is asked for again (each repeat fetches
+   * more of the area) up to `MAX_REPEATS` times, a short pause before each; `onProgress` gets
+   * what has arrived so far.
+   */
+  async lookup(req: LookupRequest, opts: { signal?: AbortSignal; onProgress?(soFar: Listing[]): void } = {}): Promise<LookupResult> {
+    const state = { renewed: false, waited: false };
+    const seen = new Map<string, Listing>();
+    let last: ListingsResponse;
+    let truncated = false;
+    for (let repeat = 0; ; repeat++) {
+      last = await this.ask(req, opts.signal, state);
+      for (const l of last.listings) seen.set(l.id, l);
+      truncated ||= !!last.truncated;
+      if (!last.partial || repeat >= MAX_REPEATS) break;
+      opts.onProgress?.([...seen.values()]);
+      await this.sleep(PARTIAL_PAUSE_MS, opts.signal);
+    }
+    // still partial after every repeat: say so as "some homes couldn't be loaded"
+    return { ...last, truncated, incomplete: !!last.incomplete || !!last.partial, partial: false, listings: [...seen.values()] };
+  }
+}

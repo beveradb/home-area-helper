@@ -148,7 +148,7 @@ On a desktop the same cards sit in a 440 px column on the left and the map fills
 - Every control outside the map is at least 44 px in both directions.
 - Plain English in the region’s own spelling (British for Great Britain, American for the USA). No jargon without an explanation next to it.
 - Light theme only. There is no dark mode in the build.
-- No third-party requests: fonts, icons, map tiles and map glyphs are all self-hosted.
+- No third-party requests: fonts, icons, map tiles and map glyphs are all self-hosted. The one exception is homes on the map, and only once someone asks for them.
 
 ## Colors
 
@@ -181,11 +181,11 @@ These live in `app/src/map/style.ts`, not in the stylesheet.
 - **Shading by a measure:** `DECILE_COLOURS`, ten steps from rust `#8C2D04` (worst) through pale to deep teal `#155E54` (best), at 55%; `WALK_COLOURS`, nine steps from `#EEF2F7` to deep blue `#14437C`, at 60%.
 
 ### Named Rules
-**The One Action Colour Rule.** Indigo marks only things you can press. That includes the answer areas on the map, which are tappable and share the colour through `ACTION` in `map/style.ts`. Never use indigo for decoration, headings, progress, status or illustration. If it is indigo and nothing happens when you tap it, it is a bug.
+**The One Action Colour Rule.** Indigo marks only things you can press. That includes the answer areas on the map, which are tappable and share the colour through `ACTION` in `map/style.ts`. Never use indigo for decoration, headings, progress, status or illustration. If it is indigo and nothing happens when you tap it, it is a bug. A home's pin is pressable too, but it sits on the answer, where solid indigo would disappear: so it is a white pill with a 2 px indigo edge, and turns solid indigo only when it is the chosen one.
 
-**The Quiet Map Rule.** The answer is the only strong colour on the map by default. Ruled-out patches, travel reach and whole-map shading are off until the person turns them on in "Why these areas?", and that sheet shows a swatch or a ramp for each one, so no layer ever appears without its key. (One line is on from the start: the dotted outline of a "where to look" limit, when the search has one.)
+**The Quiet Map Rule.** The answer is the only strong colour on the map by default. Ruled-out patches, travel reach and whole-map shading are off until the person turns them on in "Why these areas?", and that sheet shows a swatch or a ramp for each one, so no layer ever appears without its key. (One line is on from the start: the dotted outline of a "where to look" limit, when the search has one.) Homes are a layer of the same kind: nothing is drawn until someone presses "Show homes" for an area, the pins are white so the answer stays the only strong colour, and their key is the source's credit ("Listings via Redfin"), which is on the map for as long as a home is.
 
-**The Ink Reports Rule.** Solid ink blocks are for things that tell you something and ask nothing: progress, the undo notice, "Updating…", pins. Controls are never solid ink.
+**The Ink Reports Rule.** Solid ink blocks are for things that tell you something and ask nothing: progress, the undo notice, "Updating…" and "Finding homes…", the pins of the places you travel to. Controls are never solid ink, which is why a home's pin is not.
 
 ## Typography
 
@@ -206,7 +206,7 @@ The scale has five steps, declared as `--t1` to `--t5`. The base line height is 
 
 Numbers that change or line up (the area count on the tab, scale cells, the figures in a map popup) use tabular numerals.
 
-Text drawn on the map itself sits outside the scale because it has to stay small against the tiles: area labels are 13 px and pins 12 px, both at 800, and the attribution and scale bar are 11 px at 600.
+Text drawn on the map itself sits outside the scale because it has to stay small against the tiles: area labels are 13 px and pins (the places you travel to, and homes) 12 px, both at 800, and the attribution, the listings credit and the scale bar are 11 px at 600.
 
 ### Named Rules
 **The Five Steps Rule.** Type in the interface uses `--t1` to `--t5` and nothing between. A new size is a decision about the scale, not about one screen.
@@ -235,7 +235,7 @@ At 900 px and wider the shell becomes a two-column grid: a 440 px column holding
 ### Named Rules
 **The 44 Rule.** Every button, link, select and input outside the map is at least 44 px wide and 44 px tall. `app/e2e/mobile.spec.ts` measures every visible control on the Areas screen and fails on anything smaller. In practice controls are larger: 48 px buttons and fields, 54 px full-width buttons, 46 px pills, 66 px option rows, 64 px summary rows.
 
-**The Map Is The Answer Rule.** Once there is an answer, an editing surface must not cover all of it. On a phone, inputs sit below or over the lower part of the map; on a desktop they stay in the left column.
+**The Map Is The Answer Rule.** Once there is an answer, an editing surface must not cover all of it. On a phone, inputs sit below or over the lower part of the map; on a desktop they stay in the left column. With homes showing the rule is stricter: the Homes sheet on a phone is only as tall as its count and three buttons, so it clears the whole map and no pin is ever under it (`app/e2e/mobile.spec.ts` measures this).
 
 ## Elevation & Depth
 
@@ -245,7 +245,7 @@ Mostly flat. Cards are separated from the ground by a 1 px hairline and the fain
 - **Card edge** (`box-shadow: 0 0 0 1px var(--rule), 0 2px 6px -3px rgba(42, 34, 51, 0.18)`): question cards, the summary list, the example card, area cards. Secondary buttons that sit directly on the ground take only the 1 px ring.
 - **Map card** (`box-shadow: 0 6px 18px -10px rgba(42, 34, 51, 0.35)`): the sticky map on the phone Areas view. No shadow on desktop.
 - **Tab bar** (`box-shadow: 0 -6px 18px -12px rgba(42, 34, 51, 0.35)`): phone only.
-- **On the map** (`box-shadow: 0 2px 8px -2px rgba(42, 34, 51, 0.35)`): the "Why these areas?" pill. Area labels use `0 1px 4px rgba(42, 34, 51, 0.35)` and pins `0 2px 6px rgba(42, 34, 51, 0.4)`.
+- **On the map** (`box-shadow: 0 2px 8px -2px rgba(42, 34, 51, 0.35)`): the "Why these areas?" pill and the zoom-in prompt. Area labels use `0 1px 4px rgba(42, 34, 51, 0.35)` and pins, homes included, `0 2px 6px rgba(42, 34, 51, 0.4)`.
 - **Edit sheet** (`box-shadow: 0 -8px 30px -8px rgba(42, 34, 51, 0.45)` on a phone, `0 10px 40px -10px rgba(42, 34, 51, 0.5)` on desktop): the shadow stands in for the scrim the sheet does not have.
 - **Selected** (`box-shadow: 0 0 0 3px var(--action)`): the ring round the chosen area card, replacing its card edge.
 - **Scrim** (`rgba(42, 34, 51, 0.5)`): behind modal sheets only.
@@ -309,8 +309,37 @@ During the first-visit questions the top bar shows "Step 2 of 3" and a three-seg
 ### Sheets
 Built on the native `<dialog>`. A sheet rises from the bottom on a phone (0.22 s, 24 px) with rounded top corners, a sticky title row (t4) with a close icon, and a Done button at the foot. There are two variants and the choice is not cosmetic:
 
-- **`edit`** is for anything that changes the answer: a place, where to look, the neighbourhood choices, and "Why these areas?". It has no scrim, so the map stays visible and updates as you change things. On a phone it is at most 62dvh tall (55dvh with `short`); on desktop it docks over the left column (412 px wide) and leaves the whole map clear. Its Done button is primary.
-- **`modal`** (the default) is for things that are not about the map: Homes in an area, and How this works (which also names the region showing and offers to change it). It takes the screen behind a 50% ink scrim; on desktop it is a centred 30rem dialog. Its Done button is quiet.
+- **`edit`** is for anything that changes what the map shows: a place, where to look, the neighbourhood choices, "Why these areas?", and Homes in a region that draws homes on the map. It has no scrim, so the map stays visible and updates as you change things. On a phone it is at most 62dvh tall (55dvh with `short`); on desktop it docks over the left column (412 px wide) and leaves the whole map clear. Its Done button is primary.
+- **`modal`** (the default) is for things that are not about the map: Homes in an area where that means links to property sites (Great Britain), and How this works (which also names the region showing and offers to change it). It takes the screen behind a 50% ink scrim; on desktop it is a centred 30rem dialog. Its Done button is quiet.
+
+A sheet may replace the Done button with its own way out (Homes on the map ends with "Hide homes"), and an `edit` sheet may spend Escape on something inside it first (an open home card closes before the sheet does).
+
+### Homes on the map
+In a region whose manifest names a listings service, an area card's Homes button opens an `edit` sheet and the homes are drawn on the map inside that area. Where a region has only property sites, Homes stays the `modal` sheet of links; where it has both, the links sit at the foot of this one.
+
+**Before first use.** The sheet asks what the portal sheet asks, less what only British portals understand: "Renting or buying?" as pills (only the channels the region lists), bedrooms and price as min and max fields, the currency from the locale table. Under them, in a t1 hint, the privacy line in full, then the sheet's one primary, "Show homes". Nothing is fetched, not even the human check, until it is pressed. One press covers the visit: homes then load for each area opened, and the sheet keeps a t1 Soft Ink line saying so with the way out ("Homes load for each area you open. Hide homes to stop."); the close icon and "Hide homes" both remove the pins and stop every request, and only "Hide homes" withdraws the go-ahead, so the next area asks again (as does a reload).
+
+**Pins.**
+- **A home:** a white pill 28 px tall with a 2 px indigo edge and the price in ink, 12 px/800 with tabular numerals: "$835k", "$1.2M", a rent in full ("$1,450"), a rental building as "from $1,450". The pin shadow.
+- **Chosen:** solid indigo, white text, a 2 px white edge and a 2 px indigo ring outside it, so it reads on the answer and off it.
+- **Hover, or its row in the list is pointed at:** Indigo Wash.
+- **A count:** where pills would overlap they become one 32 px white circle with the indigo edge and the number of homes. Pressing it zooms until they part; homes at a single address open in the card instead, cheapest first, with "Home 2 of 3 at this spot" and arrows.
+- **No price given:** a 22 px indigo dot with a white edge. Nothing is written on a pin that the listing did not say.
+- **Focus:** the pins are real buttons in the tab order, named in full ("$835,000, 2 beds, 158 Wentworth St"); their focus ring is ink, 3 px, because an indigo ring would vanish on the answer.
+
+**Density.** Pins are packed greedily in a fixed order (the chosen home first, then a stable shuffle, so pills don't swap places as the map moves): a pill that would come within 3 px of one already placed joins it as a count. The map carries at most one pin per 2,800 px² (about 45 on a phone, 300 on a large desktop map); if packing leaves more, pills are treated as 1.6 times larger and packed again. So 300 homes in view are a few dozen counts and pills, never a wall. While homes show, the area name labels are hidden (the sheet's title names the area).
+
+**The view decides what loads.** Homes load for the part of the area that is on the map, 600 ms after the map stops, never during a drag. If that part is more than one lookup may cover (16 cells of 0.05°, roughly 9 by 11 miles in South Carolina), no pins are drawn and a white prompt sits at the foot of the map: "Zoom in to see homes" with one primary, "Zoom to this area" when the whole area would fit, otherwise "Zoom in", which goes just far enough. With none of the area on the map the prompt is "This area isn’t on the map" and "Go to this area". Tapping another area on the map moves the homes to it.
+
+**The sheet once homes show.** On a phone it collapses to the title, the count in t3/800 ("23 homes in view"), the credit, and one row of three secondary buttons: Filters and List (each opens its panel in the sheet and is washed while open) and Hide homes. On desktop the docked column shows the form, the count, the list and Hide homes together. The count on show follows the map; a separate polite `aria-live` region, read out but not shown, speaks only when the state changes, and gives the count once per lookup that settles, not on every move of the map.
+
+**The home card** is in the sheet, not a popup on the map, so it never covers a pin: a block in the ground colour (16 px radius) with the photo if the listing has one (120 px wide, 4:3, cropped to fill, loaded lazily from the source's own host with no referrer, and simply absent if it fails), the price as a t3/800 heading, then beds, baths and size at 700, the address, and kind, year built and any status other than active in Soft Ink. Missing facts leave no gap and no placeholder. Two buttons: "All homes" (secondary, white on the ground) and the card's one primary, "View on Redfin" with the out icon, which opens the listing in a new tab. On a phone the card replaces the count and the three buttons while it is open.
+
+**The list** is the same homes for anyone not using the map: cheapest first, each row a link to its listing (price in 800, the facts and address in t1 Soft Ink, an indigo out icon), 20 at a time behind "Show 20 more". Pointing at a row washes its pin.
+
+**States, in the sheet and in the region's words.** "Checking you’re a person…" (the Cloudflare widget appears under the title only if it needs an answer); "Finding homes…" and "12 homes so far…" (with an ink "Finding homes…" pill on the map); "23 homes in view"; "No homes listed here right now" with what to try; "Showing some of the homes here. Zoom in to see them all."; "Some homes couldn’t be loaded."; "You’ve looked up a lot of homes. Try again in 25 minutes." (when that time comes it becomes "You can try again now." with Try again); "Homes aren’t available right now" with Try again (and the property-site links where the region has them); "You’re offline"; "Couldn’t check that you’re a person" with Try again. A wait of 90 seconds or less is sat out for the person, once.
+
+**The credit.** Wherever a home is drawn, the map's lower-left corner says where it came from, in the attribution's 11 px/600: "Listings via Redfin", linked to the source. The sheet repeats it as a hint under the count, and every button that leaves the site names the site.
 
 ### Why these areas?
 The map's key and its layer switches in one `edit` sheet, opened from a white pill on the map. The first row is a swatch of the answer colour ("Where you could live (always shown)"). Each explanatory layer below it is a checkbox with its own swatch drawn the way the layer is drawn: a grey block for ruled-out areas, a dashed box for travel reach, a dotted ring for where you chose to look. Choosing a measure to colour the whole map by adds a ramp with its two ends in words.
@@ -339,6 +368,7 @@ Short and functional: 0.12 s ease-out on fills and the press shrink, 0.25 s on p
 - **Do** tint shadows and scrims with the ink colour, and reach for the hairline card edge before a heavier shadow.
 - **Do** draw new icons in the authored set: 24 px grid, 2 px round strokes, no fill.
 - **Do** honour `prefers-reduced-motion` for any new transition.
+- **Do** keep homes behind "Show homes", credit their source on the map, and keep the phone sheet clear of the pins.
 
 ### Don't:
 - **Don't** introduce a second accent colour, or use indigo for a heading, a badge, a progress bar or a decoration.
@@ -347,5 +377,6 @@ Short and functional: 0.12 s ease-out on fills and the press shrink, 0.25 s on p
 - **Don't** cover the map with a scrim while someone is editing what it shows.
 - **Don't** hard-code a criterion's label, levels or wording inside a component, or a British or American spelling of a phrase the other region also shows.
 - **Don't** use jargon ("decile", "isochrone", "LSOA") in the interface without an explanation next to it.
-- **Don't** load anything from a third party: no web-font service, icon CDN, hosted map tiles, geocoding API or analytics. The page may fetch only from its own origin and `data.homearea.info`, and the Content-Security-Policy in `app/public/_headers` enforces it.
+- **Don't** load anything from a third party: no web-font service, icon CDN, hosted map tiles, geocoding API or analytics. The page may fetch only from its own origin and `data.homearea.info`, and the Content-Security-Policy in `app/public/_headers` enforces it. Homes on the map are the one exception (the listings service, the sources' photo hosts and Cloudflare's human check), and none of it loads before "Show homes" is pressed.
+- **Don't** draw a home as a solid indigo or solid ink pin, write on a pin or a card anything the listing didn't give, or open a home in a popup that covers other pins.
 - **Don't** use neutral grey or black for shadows, or a red border for errors.

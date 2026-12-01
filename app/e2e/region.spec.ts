@@ -2,7 +2,7 @@ import { expect, type Page, test } from "@playwright/test";
 
 // The e2e data root has two regions (pipeline/scripts/make_e2e_region.py): "gb", and "us-sc",
 // the same Peterborough data dressed as a US region (American English, ZIP codes, the
-// hardship wording, no property portals).
+// hardship wording, no property portals, homes from a stub of the listings service).
 
 const question = (page: Page) => page.getByRole("heading", { name: "Where are you looking?" });
 const firstOfThree = (page: Page) => page.getByRole("button", { name: /Yes, one place/ });
@@ -93,8 +93,8 @@ test("South Carolina: a ZIP code, a bike ride, the neighborhood and hardship, in
   await expect(page.getByRole("button", { name: "10 min bike ride to 29401" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Hardship: avoid the highest 30%" })).toBeVisible();
   await expect(cards(page).first()).toContainText(/from \d+ min by bike/);
-  // nowhere to hand an area to yet, so no Homes button
-  await expect(page.getByRole("button", { name: /^Homes/ })).toHaveCount(0);
+  // no property site to hand an area to, but homes can be shown on the map (homes.spec.ts)
+  await expect(page.getByRole("button", { name: /^Homes/ }).first()).toBeVisible();
   // the link says which region it is for
   await expect(page).toHaveURL(/\/us\/sc#s=/);
   expect(fromLink(page.url())).toMatchObject({ v: 3, g: "us-sc" });

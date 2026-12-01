@@ -264,6 +264,7 @@ dialog.sheet {
   margin: auto auto 0; width: 100%; max-width: 100%; max-height: 90dvh; padding: 0; border: 0; overflow: auto;
   border-radius: var(--r-card) var(--r-card) 0 0; background: #fff; color: var(--ink); animation: rise 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
+dialog.sheet { overscroll-behavior: contain; }
 dialog.sheet::backdrop { background: rgba(42, 34, 51, 0.5); }
 /* sheets that edit the answer leave the map in view */
 dialog.sheet.edit { position: fixed; inset: auto 0 0 0; z-index: 40; box-shadow: 0 -8px 30px -8px rgba(42, 34, 51, 0.45); max-height: 62dvh; }
@@ -316,6 +317,69 @@ dialog.sheet.short { max-height: 55dvh; }
 .zone-pop td { padding: 1px 0; }
 .zone-pop td.num { text-align: right; padding-left: 1rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .zone-pop .muted { color: var(--ink-2); }
+
+/* ---------- homes on the map ---------- */
+/* a home is pressable, so its pin carries the action colour: as an edge, because a solid
+   indigo pin would vanish into the answer it sits on */
+.home-pin {
+  display: grid; place-items: center; height: 28px; padding: 0 8px; border: 2px solid var(--action); border-radius: 999px; background: #fff; color: var(--ink);
+  font: 800 12px/1 "Nunito Variable", system-ui, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; touch-action: manipulation;
+  box-shadow: 0 2px 6px rgba(42, 34, 51, 0.4);
+}
+.home-pin.count { width: 32px; height: 32px; padding: 0; }
+.home-pin.dot { width: 22px; height: 22px; padding: 0; border-width: 6px; border-color: #fff; background: var(--action); }
+.home-pin:hover, .home-pin.hot { background: var(--action-soft); z-index: 2; }
+.home-pin.dot:hover, .home-pin.dot.hot { background: var(--action-press); }
+.home-pin.sel { background: var(--action); border-color: #fff; color: #fff; z-index: 3; box-shadow: 0 0 0 2px var(--action), 0 3px 10px rgba(42, 34, 51, 0.5); }
+.home-pin:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 999px; z-index: 4; }
+/* the sheet's title names the area while its homes are showing */
+.homes-on .area-label { display: none; }
+.homes-credit { padding: 2px 6px; border-radius: 6px; background: rgba(255, 255, 255, 0.85); color: var(--ink); font: 600 11px/1.3 "Nunito Variable", system-ui, sans-serif; }
+.homes-credit a { color: var(--ink); }
+.map-prompt {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 3; display: flex; align-items: center; gap: 0.75rem; max-width: calc(100% - 20px);
+  padding: 0.4rem 0.4rem 0.4rem 1rem; border-radius: var(--r-ctl); background: #fff; font-weight: 700; font-size: var(--t1); width: max-content;
+  box-shadow: 0 2px 8px -2px rgba(42, 34, 51, 0.35);
+}
+.map-prompt .btn { min-height: 44px; white-space: nowrap; flex: none; }
+/* the prompt has the foot of the map to itself */
+.map-wrap:has(.map-prompt) .maplibregl-ctrl-scale, .map-wrap:has(.map-prompt) .homes-credit { display: none; }
+
+/* read out, not shown: what the Homes sheet tells a screen reader when its state changes */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.homes-status { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+.homes-title { font-size: var(--t3); font-weight: 800; font-variant-numeric: tabular-nums; }
+.homes-bar { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.5rem; }
+.homes-bar .btn { padding: 0 0.75rem; }
+.homes-bar .btn[aria-expanded="true"] { background: var(--action-soft); }
+.homes-panel { display: flex; flex-direction: column; gap: 0.75rem; }
+.human-check { min-height: 65px; }
+
+.home-card { display: flex; flex-direction: column; gap: 0.75rem; padding: 0.75rem; border-radius: var(--r-ctl); background: var(--ground); }
+.home-card:focus-visible { border-radius: var(--r-ctl); }
+.home-list a:focus-visible { border-radius: 14px; }
+.home-top { display: flex; align-items: flex-start; gap: 0.75rem; }
+.home-photo { flex: none; width: 120px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; background: var(--tint); }
+.home-facts { flex: 1; min-width: 0; font-size: var(--t1); color: var(--ink-2); overflow-wrap: anywhere; }
+.home-facts h3 { color: var(--ink); font-variant-numeric: tabular-nums; }
+.home-facts .facts { color: var(--ink); font-weight: 700; }
+.home-actions { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem; }
+.home-actions .btn { min-height: 54px; }
+.home-actions .btn:not(.primary) { box-shadow: 0 0 0 1px var(--rule); background: #fff; }
+.home-spot { display: flex; align-items: center; justify-content: space-between; font-size: var(--t1); font-weight: 700; background: #fff; border-radius: var(--r-ctl); }
+.home-spot .icon-btn { color: var(--action); }
+
+.home-list-wrap { display: flex; flex-direction: column; gap: 0.75rem; }
+.home-list { display: flex; flex-direction: column; }
+.home-list li { content-visibility: auto; contain-intrinsic-size: auto 64px; }
+.home-list li + li { border-top: 1px solid var(--rule); }
+.home-list a { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 56px; padding: 0.5rem 0.35rem; border-radius: 14px; color: var(--ink); text-decoration: none; }
+.home-list a:hover { background: var(--action-soft); }
+.home-list a > span { min-width: 0; }
+.home-list b { display: block; font-weight: 800; font-variant-numeric: tabular-nums; }
+.home-list small { display: block; font-size: var(--t1); color: var(--ink-2); overflow-wrap: anywhere; }
+.home-list .icon { color: var(--action); }
+/* once homes are showing on a phone, the sheet is only as tall as what it holds, so the map and its pins stay clear */
 
 /* ---------- desktop: the same cards in a column, the map filling the rest ---------- */
 @media (min-width: 900px) {

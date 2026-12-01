@@ -34,6 +34,14 @@ export interface Phrases {
   comingSoon: string;
   currency: string;
   flats: string;
+  /** ISO code prices are formatted in when a listing names none */
+  currencyCode: string;
+  /** after a monthly rent: "$1,450/mo", "£950 pcm" */
+  perMonth: string;
+  /** one home of the kind `flats` names, lower case */
+  flat: string;
+  /** under homes on the map once "Show homes" has been pressed: what that press covers, and the way out */
+  homesReminder: string;
 }
 
 const EN_GB: Phrases = {
@@ -52,6 +60,10 @@ const EN_GB: Phrases = {
   comingSoon: "Bus, coach and train journeys are coming.",
   currency: "£",
   flats: "Flats",
+  currencyCode: "GBP",
+  perMonth: " pcm",
+  flat: "flat",
+  homesReminder: "Homes load for each area you open. Hide homes to stop.",
 };
 
 const EN_US: Phrases = {
@@ -70,6 +82,10 @@ const EN_US: Phrases = {
   comingSoon: "Bus and train journeys are coming.",
   currency: "$",
   flats: "Apartments",
+  currencyCode: "USD",
+  perMonth: "/mo",
+  flat: "apartment",
+  homesReminder: "Homes load for each area you open. Hide homes to stop.",
 };
 
 /** The phrases for a region's locale (British when the manifest names none, or one we lack). */

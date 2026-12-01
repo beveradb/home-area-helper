@@ -125,6 +125,64 @@ The UI is "Guided cards" (see `PRODUCT.md`, `DESIGN.md` and
   white edge, names on the larger areas). Reach, ruled-out areas, the extent and whole-map
   shading are off until asked for in "Why these areas?", which carries its own key.
 
+### Homes on the map (`app/src/homes`)
+
+Where a region's manifest has `listings: { url, channels }` (South Carolina), an area's Homes
+button opens `ListingsSheet` instead of the portal sheet. All of it, including the polygon
+clipper, is one lazy chunk fetched when Homes is first opened; Cloudflare Turnstile's script
+is fetched only when "Show homes" is first pressed. Until then no request leaves the page.
+
+```
+ListingsSheet (React)  ──▶  HomesController  ──▶  ListingsClient  ──▶  listings.homearea.info
+   form, states, card        when and what          session, retries       POST /v1/session
+   list, map prompt          to ask                 error mapping          POST /v1/listings
+        │                                                 ▲
+        ▼                                                 │ token
+   HomePins (markers on the MapLibre map)          HumanCheck (Turnstile widget in the sheet)
+```
+
+- **`geometry.ts`** turns "this area, this map view" into what one request may carry. The
+  area's polygon is simplified to at most 1,500 vertices at one-metre precision
+  (`simplifyRing` from the engine), then clipped to the view and the region's box with
+  `polygon-clipping`. Each piece becomes one request, largest first, at most three per map
+  move. A piece whose bounding box spans more than 16 cells of 0.05° (the service's
+  `max_cells`) is not asked for: the status becomes "zoom in". If the clipper throws, the
+  view's rectangle is sent instead and the homes are filtered against the area in the browser.
+- **`controller.ts`** owns the timing. A change of view, area, channel or filter schedules a
+  lookup 600 ms later and cancels anything in flight (`AbortController`); the map's
+  `movestart` cancels the timer, so nothing is asked mid-drag. Homes are kept in a map by id
+  (at most 2,000; past that the farthest from the view go), and every home is checked against
+  the area polygon before it is kept. A view that was answered in full is remembered, so
+  zooming in asks nothing; once the whole area has been answered, nor does panning.
+- **`client.ts`** is the protocol: a Turnstile token buys a session (30 minutes), and the
+  session token goes on each lookup as a bearer. `401 session` buys one new session with a
+  fresh Turnstile token and repeats the request once. `partial: true` repeats the same
+  request up to four times, merging homes as they arrive; still partial after that is
+  reported as incomplete. Errors become five states: `limit` (429, with `retryAfter`),
+  `too_wide`, `check` (Turnstile), `offline`, and `unavailable` (everything else).
+  A request body holds `region`, `channel`, `polygon` and `filters` only; it is sent with
+  `credentials: "omit"` and no referrer.
+- **`turnstile.ts`** renders the widget into an element in the sheet with
+  `appearance: "interaction-only"`, so it is invisible unless Cloudflare wants the person to
+  do something. Errors, expiry, an unsupported browser and a 45-second silence all end as the
+  `check` state with a Try again button.
+- **`pins.ts`** draws homes as HTML buttons (MapLibre markers), because each needs a name and
+  keyboard focus and the test regions ship no glyphs for a symbol layer. `grouping.ts` keeps
+  their number bounded: a pill that would overlap one already placed joins it as a count, and
+  the map never holds more than about one pin per 2,800 px². The map itself is reached through
+  `map/instance.ts`; nothing recreates it.
+- **State is not shared.** Whether homes were asked for and the session live in module
+  variables of the lazy chunk: not in the store, share links, saved searches or storage, so a
+  reload starts private again. Closing the sheet stops the controller and removes the pins;
+  a changed search closes the sheet.
+- **Local work and tests** use `app/e2e/stub-listings.mjs`, a dependency-free stand-in with
+  made-up homes on a fixed lattice (`VITE_LISTINGS_URL=http://localhost:8798` overrides the
+  manifest's address in a dev build). The e2e `us-sc` region's manifest names the stub.
+
+The Content-Security-Policy allows the service in `connect-src`, Turnstile in `script-src`
+and `frame-src`, and the photo hosts of the sources South Carolina uses in `img-src`
+(`ssl.cdn-redfin.com`, `*.rdcpix.com`). `app/src/csp.test.ts` fails if the policy changes.
+
 ## Data formats
 
 See [DATA.md](DATA.md) for the full contract: manifest, tile formats, geocoder shards.

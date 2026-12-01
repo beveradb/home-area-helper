@@ -17,3 +17,12 @@ export const REGIONS: Record<string, { path: string; blurb: string }> = {
 
 /** localStorage key for the region last chosen. */
 export const REGION_KEY = "homearea.region";
+
+/**
+ * In-site listings (a region's manifest names the service in `listings.url`). Development and
+ * the e2e tests may point somewhere else, such as `e2e/stub-listings.mjs`.
+ */
+export const LISTINGS_URL: string | null = (import.meta.env.VITE_LISTINGS_URL as string | undefined) || null;
+
+/** Cloudflare Turnstile site key for the listings service's human check. Public by design. */
+export const TURNSTILE_SITE_KEY = "0x4AAAAAAGaPe-iw1hojtmwr";

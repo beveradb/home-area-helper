@@ -6,7 +6,7 @@ clipped from a full GB build, and walkability clipped from that build's score gr
 
 Two regions are written, so the tests can choose between them: ``gb`` (in the folder ``e2e``),
 and ``us-sc``, the same Peterborough data dressed as a US region (American English, ZIP codes,
-the economic-hardship wording, no property portals). Its two ZIP codes sit on real Peterborough
+the economic-hardship wording, no property portals, in-site listings from a stub). Its two ZIP codes sit on real Peterborough
 postcodes (``US_ZIPS``): 29401 on PE1 1QL, by the station, and 29403 on PE1 1XS.
 
     uv run python scripts/make_e2e_region.py --gb out/gb
@@ -63,6 +63,8 @@ def add_us_region(out: Path) -> None:
     # the zones keep their England nation code (the tiles are the same file)
     meta = hardship_meta("eng", "South Carolina", m["zones"]["nations"]["eng"]["zones"], [])
     m.update({"id": "us-sc", "name": US_NAME, "locale": "en-US", "portals": []})
+    # homes come from the listings stub the e2e tests start (app/e2e/stub-listings.mjs)
+    m["listings"] = {"url": "http://localhost:8797", "channels": ["buy", "rent"]}
     m["zones"] = {**{k: m["zones"][k] for k in ("file", "layer", "minzoom", "maxzoom")},
                   **{k: meta[k] for k in ("indicators", "nations", "decileNote", "coverageNote")}}
     m["geocode"]["postcode"] = "us-zip"
