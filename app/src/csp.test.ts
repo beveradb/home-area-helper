@@ -33,3 +33,14 @@ test("the Content-Security-Policy allows exactly what the app needs", () => {
   });
   expect(new URL(TURNSTILE_SCRIPT).origin).toBe("https://challenges.cloudflare.com");
 });
+
+test("assets are not given a long cache lifetime in _headers", () => {
+  // Pages answers a missing /assets/ file with the app's HTML (single-page fallback). During a
+  // deploy switch-over a browser can ask for a new script a moment before it exists; with a
+  // year-long "immutable" header that HTML was cached under the script's address, at the edge
+  // and in browsers, and the site showed a blank page (2026-12-01). Pages' default
+  // (max-age=0, must-revalidate, with an ETag) revalidates instead.
+  const headers = readFileSync(resolve(process.cwd(), "public/_headers"), "utf8");
+  expect(headers).not.toMatch(/immutable/i);
+  expect(headers).not.toMatch(/max-age=(?!0\b)\d{3,}/);
+});
