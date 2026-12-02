@@ -11,8 +11,8 @@ Layout (``<kind>`` is ``find`` for named things, ``addr`` for streets):
   character ``c``. A count of ``-1`` means the key was split into longer keys because its shard
   was too big; words exactly as long as a split key live under ``<key>_``.
 - ``geocode/<kind>/<key>.json``: the shard. Keys are word prefixes, at least three characters.
-  ``find`` rows are ``[name, kind, lon, lat, rank, context]`` (the gazetteer's shape), sorted by
-  rank. ``addr`` rows are ``[street, context, [[number, lon, lat], ...]]``, one per street and
+  ``find`` rows are ``[name, kind, lon, lat, rank, context]`` (the gazetteer's shape), plus the
+  other names it goes by ("USC") as a seventh item when it has any, sorted by rank. ``addr`` rows are ``[street, context, [[number, lon, lat], ...]]``, one per street and
   town, filed under the street's distinctive words ("college" for "College Street").
 
 The app reads the keys for each word typed, fetches the smallest shard, and matches every word
@@ -32,7 +32,7 @@ from pathlib import Path
 
 import osmium
 
-from .geocode import CONTEXT_KINDS, PLACE_RANK, POI_RANK, _PlaceHandler, normalise
+from .geocode import CONTEXT_KINDS, PLACE_RANK, POI_RANK, _PlaceHandler, alt_names, normalise
 
 # Abbreviations people type, and the full words OSM uses. Keep in step with app/src/geocode.ts.
 STREET_WORDS = {
@@ -65,7 +65,8 @@ SKIP_VALUES = {
                 "parking_entrance", "toilets", "drinking_water", "telephone", "post_box", "recycling",
                 "shelter", "clock", "letter_box", "grit_bin", "hunting_stand", "waste_disposal",
                 "charging_station", "fuel_pump", "bbq", "fountain", "loading_dock", "lounger",
-                "picnic_table", "water_point", "trolley_bay", "smoking_area", "motorcycle_parking"},
+                "picnic_table", "water_point", "trolley_bay", "smoking_area", "motorcycle_parking",
+                "taxi", "parking", "bicycle_rental", "car_sharing", "post_box", "waste_transfer_station"},
     "man_made": {"pipeline", "pole", "manhole", "street_cabinet", "survey_point", "cutline", "embankment",
                  "utility_pole", "pumping_station", "dyke", "groyne", "breakwater", "petroleum_well"},
     "natural": {"tree", "tree_row", "scrub", "grassland", "heath", "wetland", "coastline", "cliff", "rock",
@@ -165,7 +166,7 @@ def centroid(obj) -> tuple[float, float] | None:
 class Collected:
     def __init__(self) -> None:
         self.places: list[list] = []  # the gazetteer's kinds (relations included)
-        self.pois: list[list] = []  # [name, kind, lon, lat, rank, street]
+        self.pois: list[list] = []  # [name, kind, lon, lat, rank, street, other names]
         self.addresses: list[tuple[str, str, str, str, float, float]] = []  # street, number, city, postcode, lon, lat
 
 
@@ -178,8 +179,15 @@ def prefilter(pbf: Path, work: Path) -> Path:
     if out.exists() and out.stat().st_mtime >= pbf.stat().st_mtime:
         return out
     work.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["osmium", "tags-filter", "-O", "-o", str(out), str(pbf), "nwr/name", "nwr/addr:housenumber"],
-                   check=True)
+    # written beside it and moved into place only once osmium has finished, so a run that dies
+    # half-way never leaves a file the next build would trust
+    tmp = out.with_name(out.name + ".partial.osm.pbf")
+    try:
+        subprocess.run(["osmium", "tags-filter", "-O", "-o", str(tmp), str(pbf), "nwr/name", "nwr/addr:housenumber"],
+                       check=True)
+        tmp.replace(out)
+    finally:
+        tmp.unlink(missing_ok=True)
     return out
 
 
@@ -194,8 +202,8 @@ def collect(pbf: Path) -> Collected:
     for obj in fp:
         if obj.is_relation():
             continue  # its area (multipolygons) is what has a shape
-        if obj.is_way() and obj.is_closed():
-            continue  # the area made from it follows
+        if obj.is_way() and obj.is_closed() and obj.tags.get("area") != "no":
+            continue  # the area made from it follows (area=no ways make none: they're read as ways)
         tags = obj.tags
         at = None
         kind = places.classify(tags) if "name" in tags else None
@@ -210,7 +218,7 @@ def collect(pbf: Path) -> Collected:
                 if at:
                     name = tags["name"]
                     street = " ".join(x for x in (tags.get("addr:housenumber", ""), tags.get("addr:street", "")) if x) if "addr:street" in tags else ""
-                    c.pois.append([name, poi[0], round(at[0], 5), round(at[1], 5), poi[1], street])
+                    c.pois.append([name, poi[0], round(at[0], 5), round(at[1], 5), poi[1], street, alt_names(tags)])
         number = tags.get("addr:housenumber")
         street = tags.get("addr:street") or tags.get("addr:place")
         if number and street:
@@ -258,7 +266,7 @@ def finish_pois(pois: list[list], places: list[list]) -> list[list]:
         seen[key].append((e[2], e[3]))
         town = _nearest_town(grid, cell, e[2], e[3])
         ctx = ", ".join(x for x in (e[5], town) if x and normalise(x) not in normalise(e[0]))
-        out.append([e[0], e[1], e[2], e[3], e[4], ctx])
+        out.append([e[0], e[1], e[2], e[3], e[4], ctx, *([e[6]] if len(e) > 6 and e[6] else [])])
     return out
 
 
@@ -356,7 +364,7 @@ def build_find(pbf: Path, out_dir: Path, work: Path, prefiltered: bool = False) 
     pois = finish_pois(c.pois, places)
     geo = out_dir / "geocode"
     # filed under its name's words and its street's distinctive ones (not the town's)
-    find = write_sharded(pois, lambda r: key_words(r[0]) + (street_key_words(r[5].split(",")[0]) if r[5] else []),
+    find = write_sharded(pois, lambda r: key_words(r[0]) + (key_words(r[6]) if len(r) > 6 else []) + (street_key_words(r[5].split(",")[0]) if r[5] else []),
                          geo / "find", sort_key=lambda r: -r[4])
     streets = group_streets(c.addresses, places)
     addr = write_sharded(streets, lambda r: street_key_words(r[0]), geo / "addr", sort_key=lambda r: -len(r[2]))

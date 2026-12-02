@@ -174,7 +174,7 @@ test("two places: near all of them vs any of them", async ({ page }) => {
 test("no commute: the most walkable parts around a place", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: /No, just a good area/ }).click();
-  await page.getByRole("combobox", { name: "Which town or area should I look in?" }).fill("PE1 1QL");
+  await page.getByRole("combobox", { name: "Which town or area do you want to look in?" }).fill("PE1 1QL");
   await page.getByRole("option", { name: /PE1 1QL/ }).first().click();
   await page.getByRole("combobox", { name: "How far around it?" }).selectOption("1");
   await page.getByRole("button", { name: "Next" }).click();
@@ -227,7 +227,7 @@ test("in a search without a commute, a map click places the area, not a commute 
   await page.getByRole("button", { name: /No, just a good area/ }).click();
   const box = (await map.boundingBox())!;
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-  await expect(page.getByRole("combobox", { name: "Which town or area should I look in?" })).toHaveValue("Dropped pin");
+  await expect(page.getByRole("combobox", { name: "Which town or area do you want to look in?" })).toHaveValue("Dropped pin");
   await expect(page.getByRole("button", { name: "Next" })).toBeEnabled();
 });
 

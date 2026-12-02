@@ -58,7 +58,7 @@ button:disabled { cursor: not-allowed; }
 .step-count { font-weight: 700; color: var(--ink-2); font-size: var(--t1); white-space: nowrap; }
 /* the region on screen, pressable: a quiet control, not the action colour's job to shout */
 .region-pill {
-  display: inline-flex; align-items: center; gap: 0.2rem; min-height: 44px; max-width: 48vw; padding: 0 0.55rem 0 0.8rem;
+  display: inline-flex; align-items: center; gap: 0.2rem; min-height: 44px; min-width: 0; max-width: 15rem; flex: 0 1 auto; padding: 0 0.55rem 0 0.8rem;
   border: 1.5px solid var(--rule); border-radius: 999px; background: var(--card); color: var(--ink); font-weight: 700; font-size: var(--t1);
 }
 /* a flag is a picture of the region, beside its name: rounded like everything else, with an
@@ -68,6 +68,9 @@ button:disabled { cursor: not-allowed; }
 .region-option { justify-content: flex-start; gap: 0.85rem; }
 .region-option > span { flex: 1; }
 .region-option .flag { border-radius: 4px; }
+/* the region showing now, when the question is asked again: a quiet label, not a choice made */
+.now-tag { flex: none; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--card); color: var(--ink-2); font-size: var(--t1); font-weight: 700; }
+.keep-region { margin-top: 0.75rem; }
 .suggestions li.s-group { flex-direction: row; align-items: center; gap: 0.5rem; }
 .showing .flag { vertical-align: -2px; margin-right: 0.25rem; }
 .region-pill span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -78,7 +81,9 @@ button:disabled { cursor: not-allowed; }
   .top[data-back] h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .top[data-back] .region-pill { margin-right: auto; }
 }
-.top h1 { white-space: nowrap; }
+/* a long region name gives way before the buttons do: nothing in the header may be pushed off it */
+.top h1 { white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; }
+.top .icon-btn { flex: none; }
 .progress-row { display: flex; align-items: center; gap: 0.6rem; padding-right: 0.35rem; }
 .progress-row .progress { flex: 1; }
 .panel { padding: 0 0.875rem 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }

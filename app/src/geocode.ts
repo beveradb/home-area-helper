@@ -22,7 +22,14 @@ export interface PlaceResult {
 }
 
 export type NearEntry = [name: string, kind: string, lon: number, lat: number, rank: number];
-type NameEntry = [name: string, kind: string, lon: number, lat: number, rank: number, ctx: string];
+/** `alt`: other names it goes by, "; "-separated ("USC"); newer data only */
+type NameEntry = [name: string, kind: string, lon: number, lat: number, rank: number, ctx: string, alt?: string];
+
+/** How well a row's name, or any of its other names, answers the query. */
+function bestFit(query: string[], e: NameEntry): number {
+  const names = [e[0], ...(e[6] ? e[6].split("; ") : [])];
+  return Math.max(...names.map((n) => nameFit(query, n)));
+}
 
 const KIND_LABEL: Record<string, string> = {
   city: "City",
@@ -239,41 +246,53 @@ export class Geocoder {
     const shard = (await this.getJSON<NameEntry[]>(`geocode/names/${keyTok.slice(0, 2)}.json`).catch(() => null)) ?? [];
     const out: { result: PlaceResult; score: number }[] = [];
     for (const e of shard) {
-      const words = normalise(`${e[0]} ${e[5] ?? ""}`).split(" ");
+      const words = normalise(`${e[0]} ${e[5] ?? ""} ${e[6] ?? ""}`).split(" ");
       if (!tokens.every((t) => (STOP.has(t) && all.length > 1) || words.some((w) => w.startsWith(t)))) continue;
       // "university of south carolina" is that university before its branch campuses; a hint
       // word ("station") puts that kind first among equally good names
-      const fit = nameFit(all.map((t) => STREET_WORDS[t] ?? t), e[0]) || nameFit(tokens.map((t) => STREET_WORDS[t] ?? t), e[0]);
+      const fit = bestFit(all.map((t) => STREET_WORDS[t] ?? t), e) || bestFit(tokens.map((t) => STREET_WORDS[t] ?? t), e);
       out.push({ result: this.nameResult(e), score: fit * 1e9 + (hinted && e[1] === hinted ? 5e8 : 0) + e[4] + this.closeness([e[2], e[3]]) - 50 * extraWords(all, e[0]) });
     }
     return out.sort((a, b) => b.score - a.score);
   }
 
-  /** Which shard a word's rows are in (see pipeline/hah/find.py), and how many rows it has. */
-  private async leaf(keysPath: string, word: string): Promise<{ key: string; count: number } | null> {
+  /**
+   * Which shards hold the rows for a word (see pipeline/hah/find.py), and how many rows that is.
+   * A word that stops at a split key ("sta") means every longer key under it as well as the
+   * exact-word shard; when there are too many of those, only the exact word is searched.
+   */
+  private async leaves(keysPath: string, word: string): Promise<{ keys: string[]; count: number } | null> {
     const keys = await this.getJSON<Record<string, number>>(keysPath.replace("{c}", word[0])).catch(() => null);
     if (!keys) return null;
     let key = word.slice(0, 3);
-    while (keys[key] === -1) {
-      if (word.length <= key.length) {
-        // a split key typed exactly: the rows whose word is just that
-        const exact = keys[`${key}_`];
-        return exact ? { key: `${key}_`, count: exact } : null;
-      }
-      key = word.slice(0, key.length + 1);
-    }
-    return keys[key] ? { key, count: keys[key] } : null;
+    while (keys[key] === -1 && word.length > key.length) key = word.slice(0, key.length + 1);
+    if (keys[key] !== -1) return keys[key] ? { keys: [key], count: keys[key] } : null;
+    const under = Object.keys(keys).filter((k) => k.startsWith(key) && keys[k] > 0);
+    const exact = keys[`${key}_`] ? [`${key}_`] : [];
+    const chosen = under.length <= 6 ? under : exact;
+    return chosen.length ? { keys: chosen, count: chosen.reduce((n, k) => n + keys[k], 0) } : null;
   }
 
-  /** The shards for the rarest of `words` first, up to `tries` of them. */
-  private async *shards<T>(keysPath: string, rowsPath: string, words: string[], tries = 2): AsyncGenerator<T[]> {
-    const leaves = (await Promise.all([...new Set(words)].map((w) => this.leaf(keysPath, w))))
-      .filter((l): l is { key: string; count: number } => !!l)
-      .sort((a, b) => a.count - b.count);
-    for (const l of leaves.slice(0, tries)) {
-      const rows = await this.getJSON<T[]>(rowsPath.replace("{key}", l.key)).catch(() => null);
-      if (rows) yield rows;
+  /**
+   * The rows filed under the rarest of `words`, and the next rarest (a row isn't filed under its
+   * town, so when the rarest word is a town the next one holds the match). Rows from both are
+   * returned together, once each.
+   */
+  private async rows<T extends unknown[]>(keysPath: string, rowsPath: string, words: string[], tries = 2): Promise<T[]> {
+    const found = (await Promise.all([...new Set(words)].map((w) => this.leaves(keysPath, w))))
+      .filter((l): l is { keys: string[]; count: number } => !!l)
+      .sort((a, b) => a.count - b.count)
+      .slice(0, tries);
+    const shards = await Promise.all(found.flatMap((l) => l.keys).map((k) => this.getJSON<T[]>(rowsPath.replace("{key}", k)).catch(() => null)));
+    const seen = new Set<string>();
+    const out: T[] = [];
+    for (const row of shards.flatMap((r) => r ?? [])) {
+      const id = JSON.stringify(row.slice(0, 4));
+      if (seen.has(id)) continue;
+      seen.add(id);
+      out.push(row);
     }
+    return out;
   }
 
   /** Every other named thing: shops, offices, schools, parks, campus buildings... */
@@ -283,20 +302,15 @@ export class Geocoder {
     const tokens = streetWords(query);
     const keyWords = tokens.filter((t) => t.length >= 3 && !STOP.has(t));
     if (!keyWords.length) return [];
-    for await (const rows of this.shards<NameEntry>(meta.findKeys, meta.find, keyWords)) {
-      const out: { result: PlaceResult; score: number }[] = [];
-      for (const e of rows) {
-        if (!matchesAll(tokens, streetWords(`${e[0]} ${e[5]}`))) continue;
-        out.push({
-          result: { label: e[0], detail: [e[1], e[5]].filter(Boolean).join(", "), kind: "poi", at: [e[2], e[3]] },
-          score: nameFit(tokens, e[0]) * 1e9 + e[4] + this.closeness([e[2], e[3]]) - 50 * extraWords(tokens, e[0]),
-        });
-      }
-      // the rarest word's shard holds every match; a second shard only helps when the rarest
-      // word was the town (not filed) and found nothing
-      if (out.length) return out.sort((a, b) => b.score - a.score);
+    const out: { result: PlaceResult; score: number }[] = [];
+    for (const e of await this.rows<NameEntry>(meta.findKeys, meta.find, keyWords)) {
+      if (!matchesAll(tokens, streetWords(`${e[0]} ${e[5]} ${e[6] ?? ""}`))) continue;
+      out.push({
+        result: { label: e[0], detail: [e[1], e[5]].filter(Boolean).join(", "), kind: "poi", at: [e[2], e[3]] },
+        score: bestFit(tokens, e) * 1e9 + e[4] + this.closeness([e[2], e[3]]) - 50 * extraWords(tokens, e[0]),
+      });
     }
-    return [];
+    return out.sort((a, b) => b.score - a.score);
   }
 
   /** "1620 College St", or a street on its own ("college street"). */
@@ -312,35 +326,32 @@ export class Geocoder {
     const core = usable.filter((w) => !GENERIC_STREET.has(w));
     const keyWords = core.length ? core : usable;
     if (!keyWords.length) return [];
-    // the rarest word may be the town ("main st columbia"): then the next shard has the street
-    for await (const rows of this.shards<StreetRow>(meta.addrKeys, meta.addr, keyWords, 2)) {
-      const streets = rows
-        .filter((r) => matchesAll(street, streetWords(`${r[0]} ${r[1]}`)) && matchesAll(rest, streetWords(r[1])))
-        .map((r) => ({ r, fit: nameFit(street, r[0]) }))
-        .sort((a, b) => b.fit - a.fit || this.streetCloseness(b.r) - this.streetCloseness(a.r) || b.r[2].length - a.r[2].length);
-      const out: PlaceResult[] = [];
-      for (const { r } of streets) {
-        const [name, ctx, nums] = r;
-        if (parsed) {
-          const hit = nums.find((n) => n[0].toLowerCase().replace(/\s+/g, "") === parsed.number);
-          if (hit) {
-            out.push({ label: `${hit[0]} ${name}`, detail: ["Address", ctx].filter(Boolean).join(", "), kind: "address", at: [hit[1], hit[2]] });
-            continue;
-          }
+    // the rarest word may be the town ("main st columbia"): the next shard has the street
+    const rows = await this.rows<StreetRow>(meta.addrKeys, meta.addr, keyWords, 2);
+    const streets = rows
+      .filter((r) => matchesAll(street, streetWords(`${r[0]} ${r[1]}`)) && matchesAll(rest, streetWords(r[1])))
+      .map((r) => ({ r, fit: nameFit(street, r[0]) }))
+      .sort((a, b) => b.fit - a.fit || this.streetCloseness(b.r) - this.streetCloseness(a.r) || b.r[2].length - a.r[2].length);
+    const out: PlaceResult[] = [];
+    for (const { r } of streets) {
+      const [name, ctx, nums] = r;
+      if (parsed) {
+        const hit = nums.find((n) => n[0].toLowerCase().replace(/\s+/g, "") === parsed.number);
+        if (hit) {
+          out.push({ label: `${hit[0]} ${name}`, detail: ["Address", ctx].filter(Boolean).join(", "), kind: "address", at: [hit[1], hit[2]] });
+          continue;
         }
-        // the street itself, at the address nearest the number asked for (or its middle one)
-        const want = parsed ? parseInt(parsed.number, 10) : NaN;
-        const mid = Number.isFinite(want)
-          ? nums.reduce((best, n) => (Math.abs(parseInt(n[0], 10) - want) < Math.abs(parseInt(best[0], 10) - want) ? n : best), nums[0])
-          : nums[Math.floor(nums.length / 2)];
-        const detail = parsed ? `Street (no number ${parsed.number} on our map)` : "Street";
-        out.push({ label: name, detail: [detail, ctx].filter(Boolean).join(", "), kind: "street", at: [mid[1], mid[2]] });
       }
-      if (!out.length) continue;
-      // exact addresses first; then streets
-      return out.sort((a, b) => Number(b.kind === "address") - Number(a.kind === "address"));
+      // the street itself, at the address nearest the number asked for (or its middle one)
+      const want = parsed ? parseInt(parsed.number, 10) : NaN;
+      const mid = Number.isFinite(want)
+        ? nums.reduce((best, n) => (Math.abs(parseInt(n[0], 10) - want) < Math.abs(parseInt(best[0], 10) - want) ? n : best), nums[0])
+        : nums[Math.floor(nums.length / 2)];
+      const detail = parsed ? `Street (no number ${parsed.number} on our map)` : "Street";
+      out.push({ label: name, detail: [detail, ctx].filter(Boolean).join(", "), kind: "street", at: [mid[1], mid[2]] });
     }
-    return [];
+    // exact addresses first; then streets (the sort is stable, so each keeps its order)
+    return out.sort((a, b) => Number(b.kind === "address") - Number(a.kind === "address"));
   }
 
   private streetCloseness(r: StreetRow): number {
@@ -380,10 +391,13 @@ export class Geocoder {
     if (p.kind === "text") return this.search(p.text, this.bias);
     let at: LngLat | null;
     let label: string | undefined;
+    let detail: string | undefined;
     if (p.kind === "short-plus-code") {
-      const ref = p.locality ? (await this.names(p.locality, 1))[0]?.at : undefined;
-      at = recoverPlusCode(p.code, ref ?? this.opts.centre ?? [0, 0]);
-      label = [p.code, p.locality].filter(Boolean).join(" ");
+      const ref = p.locality ? (await this.names(p.locality, 1))[0] : undefined;
+      at = recoverPlusCode(p.code, ref?.at ?? this.opts.centre ?? [0, 0]);
+      label = p.code;
+      // the town it was completed from, so a wrong guess is visible
+      detail = ref ? `Plus Code, near ${ref.label}` : "Plus Code";
     } else {
       const box = this.opts.bbox;
       at = box && p.alt && !inBBox(p.at, box) && inBBox(p.alt, box) ? p.alt : p.at;
@@ -391,7 +405,8 @@ export class Geocoder {
     }
     if (!at) return null;
     const outside = !!this.opts.bbox && !inBBox(at, this.opts.bbox);
-    return [{ label: label ?? formatPoint(at), detail: label ? `Pinned place, ${formatPoint(at)}` : "Coordinates", kind: "point", at, ...(outside ? { outside } : {}) }];
+    detail ??= label ? `Pinned place, ${formatPoint(at)}` : "Coordinates";
+    return [{ label: label ?? formatPoint(at), detail, kind: "point", at, ...(outside ? { outside } : {}) }];
   }
 
   /**

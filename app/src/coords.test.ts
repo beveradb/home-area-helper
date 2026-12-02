@@ -88,3 +88,27 @@ describe("Plus Codes", () => {
     expect(Math.abs(lat - 33.99886)).toBeLessThan(0.0002);
   });
 });
+
+describe("edge cases (from review)", () => {
+  test("an impossible full code is not a place", () => {
+    expect(decodePlusCode("XXXXXXXX+XX")).toBeNull();
+    expect(decodePlusCode("8F00VC00+")).toBeNull(); // padding only at the end
+    expect(decodePlusCode("8FVC0000+")).not.toBeNull();
+  });
+
+  test("short codes may drop two, four or six characters", () => {
+    expect(parsePlace("8F+6X Zurich")).toEqual({ kind: "short-plus-code", code: "8F+6X", locality: "Zurich" });
+    const [lng, lat] = recoverPlusCode("8F+6X", [8.52, 47.36])!;
+    expect(lat).toBeCloseTo(47.3655625, 4);
+    expect(lng).toBeCloseTo(8.5249375, 4);
+  });
+
+  test("a Google place link without its pin searches the name, not the map's centre", () => {
+    expect(parsePlace("https://www.google.com/maps/place/Riverbanks+Zoo/@34.1,-81.2,12z")).toEqual({ kind: "text", text: "Riverbanks Zoo" });
+    expect(at("https://www.google.com/maps/@34.1,-81.2,12z")).toEqual([-81.2, 34.1]); // no name: the centre is all there is
+  });
+
+  test("a query value with a percent sign is read once, not decoded twice", () => {
+    expect(parsePlace("https://www.google.com/maps/search/?api=1&query=100%25%20Pure")).toEqual({ kind: "text", text: "100% Pure" });
+  });
+});

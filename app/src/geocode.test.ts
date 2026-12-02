@@ -124,6 +124,10 @@ describe("named things and addresses (the find index)", () => {
       ["Main St", "Newberry, 29108", [["1400", -81.61801, 34.27486]]],
     ],
     "geocode/names/co.json": [["Columbia", "city", -81.035, 34.0, 139698, ""]],
+    "geocode/names/us.json": [
+      ["USC Union", "university", -81.6, 34.7, 15000, "Union"],
+      ["University of South Carolina", "university", -81.0439, 33.98618, 15000, "Columbia", "USC"],
+    ],
   };
   const calls: string[] = [];
   const fetchFn = (async (url: string) => {
@@ -147,6 +151,12 @@ describe("named things and addresses (the find index)", () => {
     expect(calls).not.toContain("geocode/find/sta.json");
   });
 
+  test("a word that stops at a split key searches the longer keys under it too", async () => {
+    calls.length = 0;
+    expect((await g().search("sta"))[0]?.label).toBe("Starbucks");
+    expect(calls).toContain("geocode/find/star.json");
+  });
+
   test("an address: number and street, with the town and country parts Google adds", async () => {
     const r = await g().search("1620 College St, Columbia, SC 29208, USA");
     expect(r[0]).toMatchObject({ label: "1620 College Street", detail: "Address, Columbia, 29201", kind: "address", at: [-81.02447, 33.99882] });
@@ -168,6 +178,15 @@ describe("named things and addresses (the find index)", () => {
     expect(r.map((x) => x.detail)).toEqual(["Cafe, Columbia", "Cafe, Charleston"]);
     const s = await g().search("1400 main st", [-81.6, 34.27]);
     expect(s[0].detail).toBe("Address, Newberry, 29108");
+  });
+
+  test("another name a place goes by finds it first: usc is the University of South Carolina", async () => {
+    expect((await g().search("usc"))[0]?.label).toBe("University of South Carolina");
+  });
+
+  test("a short Plus Code says which town completed it", async () => {
+    const r = (await g().search("XX6C+W8 Columbia"))[0];
+    expect(r).toMatchObject({ label: "XX6C+W8", detail: "Plus Code, near Columbia", kind: "point" });
   });
 
   test("a town still beats things named after it", async () => {

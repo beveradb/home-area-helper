@@ -73,7 +73,7 @@ test("South Carolina: a ZIP code, a bike ride, the neighborhood and hardship, in
   const place = page.getByRole("combobox", { name: "Where do you need to get to?" });
   // part of a ZIP code finds nothing and breaks nothing
   await place.fill("2940");
-  await expect(page.getByText(/^Nothing in South Carolina \(test region\) matches that\. Try a ZIP code/)).toBeVisible();
+  await expect(page.getByRole("listbox").getByText(/^Nothing in South Carolina \(test region\) matches that\. Try a ZIP code/)).toBeVisible();
   await place.fill("29401");
   await page.getByRole("option", { name: /29401\s*ZIP code/ }).click();
   await page.getByRole("checkbox", { name: "Bike" }).check();
@@ -152,11 +152,12 @@ test("changing region from How this works clears the search, and Undo brings bot
   await expect(question(page)).toBeVisible();
   await expect(page.getByText("You’re looking in Peterborough (test region) now. Choosing somewhere else clears your search.")).toBeVisible();
   // keeping the region keeps the search
-  await page.getByRole("button", { name: /Peterborough/ }).click();
+  await expect(page.getByRole("button", { name: /^Peterborough/ })).toHaveAccessibleDescription("Now");
+  await page.getByRole("button", { name: "Keep Peterborough (test region)" }).click();
   await expect(answer(page)).toBeVisible();
   await page.getByRole("button", { name: "How this works" }).click();
   await page.getByRole("button", { name: "Change", exact: true }).click();
-  await page.getByRole("button", { name: /South Carolina/ }).click();
+  await page.getByRole("button", { name: /^South Carolina/ }).click();
   await expect(firstOfThree(page)).toBeVisible();
   await expect(page.getByRole("img", { name: "Step 2 of 4" })).toBeVisible();
   await expect(page).toHaveURL(/\/us\/sc$/);
@@ -221,7 +222,7 @@ test("a place only another region has is offered there, and choosing it moves th
   const place = page.getByRole("combobox", { name: "Where do you need to get to?" });
   // a ZIP code means nothing in Great Britain, but South Carolina has it
   await place.fill("29401");
-  await expect(page.getByText("Not in Peterborough (test region). Found in South Carolina (test region):")).toBeVisible();
+  await expect(page.getByText("Not in Peterborough (test region). In South Carolina (test region), and choosing one moves your search there:")).toBeVisible();
   await page.getByRole("option", { name: /29401.*Switch to South Carolina \(test region\)/ }).click();
   await expect(page).toHaveURL(/\/us\/sc$/);
   await expect(page.getByRole("button", { name: /^Showing South Carolina \(test region\)/ })).toBeVisible();

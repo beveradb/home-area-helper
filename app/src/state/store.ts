@@ -378,17 +378,30 @@ export const useApp = create<AppState>((set, get) => {
     },
 
     async moveToRegion(id, place, role) {
-      const kind = get().wizard.kind;
+      const before = get();
+      const kind = before.wizard.kind;
+      // what the person meant carries over: how they'd travel, how far around, how walkable.
+      // Deprivation measures differ by region, so those start again.
+      const firstTarget = before.search.targets[0];
+      const modes = firstTarget?.modes;
+      const miles = before.search.area?.kind === "circle" ? before.search.area.miles : 3;
+      const walkability = before.search.filters.walkability;
       await get().chooseRegion(id);
-      if (get().regionId !== id || !get().manifest) return;
+      const s = get();
+      if (s.regionId !== id || !s.manifest) return;
       if (role === "area") {
-        get().chooseKind("none");
-        get().setArea({ kind: "circle", label: place.label, at: place.at, miles: 3 });
+        s.chooseKind("none");
+        s.setArea({ kind: "circle", label: place.label, at: place.at, miles });
       } else {
-        get().chooseKind(kind === "many" ? "many" : "one");
+        s.chooseKind(kind === "many" ? "many" : "one");
         const first = get().search.targets[0];
-        get().updateTarget(first.id, { label: place.label, at: place.at });
+        const usable = Object.fromEntries(Object.entries(modes ?? {}).filter(([m]) => s.manifest?.modes[m as Mode]?.enabled));
+        get().updateTarget(first.id, { label: place.label, at: place.at, ...(Object.keys(usable).length ? { modes: usable } : {}) });
       }
+      if (walkability && s.manifest.walkability) get().setWalkability(walkability);
+      const name = s.regions?.find((r) => r.id === id)?.name ?? s.manifest.name;
+      const notice = get().notice;
+      set({ notice: { text: `Now looking in ${name}.`, ...(notice?.undo ? { undo: notice.undo } : {}) } });
     },
 
     updateTarget: (id, patch) => mapTarget(id, (t) => ({ ...t, ...patch })),
@@ -409,7 +422,8 @@ export const useApp = create<AppState>((set, get) => {
     setChoropleth: (choropleth) => set({ choropleth }),
     setWhy: (patch) => set({ why: { ...get().why, ...patch } }),
     setFilters: (filters) => mutate((s) => ({ ...s, filters })),
-    setView: (view) => set({ view }),
+    // leaving Search while "Where are you looking?" is up to change region means not changing it
+    setView: (view) => set(get().regionAsk?.from === "change" && view !== "search" ? { view, regionAsk: null } : { view }),
     openSheet: (sheet) => set({ sheet }),
     selectArea: (index, from = "list") => set({ selectedArea: index === null ? null : { index, from } }),
 

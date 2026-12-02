@@ -39,7 +39,6 @@ function useAround(): LngLat | undefined {
   }, [search, view]);
 }
 
-const canLocate = typeof navigator !== "undefined" && "geolocation" in navigator;
 
 /**
  * Combobox: anything someone might copy from a map app (an address, a place's name, a postcode
@@ -52,6 +51,7 @@ export function PlaceSearch({ label, value, placed, onPick, role, onFocus, hint,
   const regionId = useApp((s) => s.regionId);
   const moveToRegion = useApp((s) => s.moveToRegion);
   const around = useAround();
+  const canLocate = typeof navigator !== "undefined" && "geolocation" in navigator;
   const manifestName = useApp((s) => s.manifest?.name);
   const regionName = regions?.find((r) => r.id === regionId)?.name ?? manifestName ?? "this area";
   const [text, setText] = useState(value);
@@ -60,8 +60,13 @@ export function PlaceSearch({ label, value, placed, onPick, role, onFocus, hint,
   const [open, setOpen] = useState(false);
   const [hi, setHi] = useState(0);
   const [locating, setLocating] = useState<string | null>(null);
+  // left with words typed but nothing chosen: the search still uses the old place, so say so
+  const [unchosen, setUnchosen] = useState(false);
   const listId = useId();
   const seq = useRef(0);
+  // the location request that's still wanted: typing or Escape cancels it, so a late answer
+  // can't replace what the person typed meanwhile
+  const locateSeq = useRef(0);
 
   useEffect(() => setText(value), [value]);
 
@@ -112,6 +117,7 @@ export function PlaceSearch({ label, value, placed, onPick, role, onFocus, hint,
   const choose = (item: Item) => {
     if (item.type === "locate") return locate();
     setOpen(false);
+    setUnchosen(false);
     if (item.type === "move") {
       setText(item.r.label);
       void moveToRegion(item.regionId, { label: item.r.label, at: item.r.at }, role);
@@ -122,16 +128,18 @@ export function PlaceSearch({ label, value, placed, onPick, role, onFocus, hint,
   };
 
   function locate() {
+    const n = ++locateSeq.current;
     setLocating("Finding where you are…");
     navigator.geolocation.getCurrentPosition(
       (pos) => {
+        if (n !== locateSeq.current) return;
         setLocating(null);
         const at: LngLat = [Math.round(pos.coords.longitude * 1e5) / 1e5, Math.round(pos.coords.latitude * 1e5) / 1e5];
         // through the same path as typed coordinates, so a point in another region is offered there
         setText(formatPoint(at));
         setOpen(true);
       },
-      (err) => setLocating(err.code === err.PERMISSION_DENIED ? "Location is turned off for this site. You can type a place instead." : "Couldn’t find where you are. Try typing a place."),
+      (err) => n === locateSeq.current && setLocating(err.code === err.PERMISSION_DENIED ? "Location is turned off for this site. You can type a place instead." : "Couldn’t find where you are. Try typing a place."),
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 },
     );
   }
@@ -159,11 +167,21 @@ export function PlaceSearch({ label, value, placed, onPick, role, onFocus, hint,
         onFocus={() => {
           onFocus?.();
           setOpen(true);
+          setUnchosen(false);
+          // "Use where I am now" is offered, not pre-chosen: Enter in an empty box does nothing
+          if (!q) setHi(-1);
         }}
-        onBlur={() => setTimeout(() => setOpen(false), 150)}
+        onBlur={() =>
+          setTimeout(() => {
+            setOpen(false);
+            setUnchosen(document.activeElement?.id !== `${listId}-input` && !!text.trim() && text.trim() !== value.trim());
+          }, 150)
+        }
         onChange={(e) => {
           setText(e.target.value);
+          locateSeq.current++;
           setLocating(null);
+          setUnchosen(false);
           setOpen(true);
         }}
         onKeyDown={(e) => {
@@ -177,7 +195,11 @@ export function PlaceSearch({ label, value, placed, onPick, role, onFocus, hint,
           } else if (e.key === "Enter" && showList && items[hi]) {
             e.preventDefault();
             choose(items[hi]);
-          } else if (e.key === "Escape") setOpen(false);
+          } else if (e.key === "Escape") {
+            setOpen(false);
+            locateSeq.current++;
+            setLocating(null);
+          }
         }}
       />
       {showList && (
@@ -190,7 +212,7 @@ export function PlaceSearch({ label, value, placed, onPick, role, onFocus, hint,
                 <li key={`group-${item.regionId}`} role="presentation" className="s-group">
                   <Flag region={item.regionId} width={21} />
                   <span>
-                    Not in {regionName}. Found in {item.regionName}:
+                    Not in {regionName}. In {item.regionName}, and choosing one moves your search there:
                   </span>
                 </li>
               ) : null,
@@ -243,6 +265,15 @@ export function PlaceSearch({ label, value, placed, onPick, role, onFocus, hint,
             </li>
           )}
         </ul>
+      )}
+      {/* what the list is doing, said once to screen readers (the rows themselves aren't announced) */}
+      <p className="sr-only" role="status">
+        {showList ? (searching ? "Searching" : nothing ? w.noPlaces(regionName) : items.length ? `${items.length} ${items.length === 1 ? "match" : "matches"}` : "") : ""}
+      </p>
+      {unchosen && (
+        <p className="hint warn" role="status">
+          {placed ? `Not changed: still “${value}”. Choose “${text.trim()}” from the list to use it.` : "Choose a place from the list to use it."}
+        </p>
       )}
       {locating && (
         <p className="hint" role="status">

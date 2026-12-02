@@ -79,7 +79,12 @@ function mapLink(text: string): ParsedPlace | null {
     return null;
   }
   if (!/\./.test(url.hostname) || !/(google|goo\.gl|apple|openstreetmap|osm\.org|bing|here\.com|waze)/i.test(url.hostname)) return null;
-  const whole = decodeURIComponent(url.href);
+  let whole = url.href;
+  try {
+    whole = decodeURIComponent(url.href);
+  } catch {
+    // a stray "%" in a link: read it as it is
+  }
   const name = placeName(url);
   // Google's pin ("!3d…!4d…") is where the place is; "@lat,lng" is only the map's centre
   const pin = /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/.exec(whole);
@@ -96,8 +101,8 @@ function mapLink(text: string): ParsedPlace | null {
   if (osm) return point(+osm[1], +osm[2], name);
   const search = /\/maps\/search\/(-?\d+(?:\.\d+)?),\s*\+?(-?\d+(?:\.\d+)?)/.exec(whole);
   if (search) return point(+search[1], +search[2], name);
+  // "@lat,lng" is where the map was looking, not where the named place is: search the name
   const at = /@(-?\d+\.\d+),(-?\d+\.\d+)/.exec(whole);
-  if (at && name) return point(+at[1], +at[2], name);
   if (name) return { kind: "text", text: name };
   if (at) return point(+at[1], +at[2]);
   return null;
@@ -106,9 +111,17 @@ function mapLink(text: string): ParsedPlace | null {
 /** The place a map link names: Google's "/place/<name>/", or a text "q=" or "address=". */
 function placeName(url: URL): string | undefined {
   const m = /\/place\/([^/]+)/.exec(url.pathname);
-  const raw = m?.[1] ?? url.searchParams.get("q") ?? url.searchParams.get("query") ?? url.searchParams.get("address") ?? url.searchParams.get("name") ?? undefined;
-  if (!raw) return undefined;
-  const text = decodeURIComponent(raw.replace(/\+/g, " ")).trim();
+  let text: string | undefined;
+  if (m) {
+    // a path is still percent-encoded; query values come decoded already (decoding twice breaks "100%")
+    try {
+      text = decodeURIComponent(m[1].replace(/\+/g, " "));
+    } catch {
+      text = m[1].replace(/\+/g, " ");
+    }
+  } else text = url.searchParams.get("q") ?? url.searchParams.get("query") ?? url.searchParams.get("address") ?? url.searchParams.get("name") ?? undefined;
+  text = text?.trim();
+  if (!text) return undefined;
   return text && !/^-?\d+(?:\.\d+)?\s*,\s*-?\d+(?:\.\d+)?$/.test(text) ? text : undefined;
 }
 
@@ -117,13 +130,20 @@ function placeName(url: URL): string | undefined {
 const OLC = "23456789CFGHJMPQRVWX";
 const PAIR_RES = [20, 1, 0.05, 0.0025, 0.000125];
 const FULL_CODE = /^([23456789CFGHJMPQRVWX]{2}[23456789CFGHJMPQRVWX0]{6})\+([23456789CFGHJMPQRVWX]{0,3})$/i;
-const SHORT_CODE = /^([23456789CFGHJMPQRVWX]{4,6})\+([23456789CFGHJMPQRVWX]{2,3})$/i;
+/** A code with 2, 4 or 6 leading characters dropped (the spec allows all three). */
+const SHORT_CODE = /^((?:[23456789CFGHJMPQRVWX]{2}){1,3})\+([23456789CFGHJMPQRVWX]{2,3})$/i;
 
 /** The centre of a full Plus Code ("87C4XX6C+W8"), as [lng, lat]. */
 export function decodePlusCode(code: string): LngLat | null {
   const m = FULL_CODE.exec(code.trim());
   if (!m) return null;
-  const digits = (m[1].replace(/0+$/, "") + m[2]).toUpperCase();
+  const head = m[1].toUpperCase();
+  // padding ("0") only in whole pairs at the end, and none after "+" then
+  const pad = /0+$/.exec(head)?.[0].length ?? 0;
+  if (head.slice(0, 8 - pad).includes("0") || pad % 2 || (pad && m[2])) return null;
+  // the first pair is 20-degree squares: latitude 0-8 and longitude 0-17 are the only real ones
+  if (OLC.indexOf(head[0]) > 8 || OLC.indexOf(head[1]) > 17) return null;
+  const digits = (head.slice(0, 8 - pad) + m[2]).toUpperCase();
   let lat = -90;
   let lng = -180;
   let latRes = 20;
@@ -143,7 +163,8 @@ export function decodePlusCode(code: string): LngLat | null {
     lng += (v % 4) * lngRes;
   }
   if (digits.length % 2 === 1 && digits.length < 10) return null;
-  return [round(lng + lngRes / 2), round(lat + latRes / 2)];
+  const at: LngLat = [round(lng + lngRes / 2), round(lat + latRes / 2)];
+  return okLng(at[0]) && okLat(at[1]) ? at : null;
 }
 
 /** The first ten characters of the Plus Code for a point, enough to complete a short code. */
@@ -166,7 +187,7 @@ export function encodePlusCode([lng, lat]: LngLat): string {
 export function recoverPlusCode(short: string, near: LngLat): LngLat | null {
   const code = short.trim().toUpperCase();
   const sep = code.indexOf("+");
-  if (sep < 0 || sep >= 8) return decodePlusCode(code);
+  if (sep < 0 || sep >= 8 || sep % 2) return decodePlusCode(code);
   const missing = 8 - sep;
   const res = 20 ** (2 - missing / 2);
   const full = encodePlusCode(near).slice(0, missing) + code;

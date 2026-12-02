@@ -47,6 +47,23 @@ def shard_keys(name: str) -> set[str]:
     return {w[:2] for w in normalise(name).split() if len(w) >= 2}
 
 
+ALT_NAME_TAGS = ("short_name", "alt_name", "official_name", "name:en")
+
+
+def alt_names(tags) -> str:
+    """The other names people use ("USC" for the University of South Carolina), joined by
+    "; ", leaving out any that are just the name itself."""
+    name = normalise(tags.get("name", ""))
+    seen, out = {name}, []
+    for k in ALT_NAME_TAGS:
+        for v in (tags.get(k) or "").split(";"):
+            v = v.strip()
+            if v and normalise(v) not in seen:
+                seen.add(normalise(v))
+                out.append(v)
+    return "; ".join(out)
+
+
 def postcode_key(pc: str) -> tuple[str, str]:
     """('CB2 1TN') -> ('CB2', 'CB21TN')."""
     full = re.sub(r"\s+", "", pc.upper())
@@ -125,7 +142,11 @@ class _PlaceHandler:
         pop = tags.get("population", "")
         if kind in PLACE_RANK and pop.replace(",", "").isdigit():
             rank = max(rank, int(pop.replace(",", "")))
-        self.entries.append([name, kind, round(lon, 5), round(lat, 5), rank])
+        e = [name, kind, round(lon, 5), round(lat, 5), rank]
+        alt = alt_names(tags)
+        if alt:
+            e.append(alt)  # becomes index 6 once add_context puts the context at 5
+        self.entries.append(e)
 
     def classify(self, tags) -> str | None:
         place = tags.get("place")
@@ -211,13 +232,13 @@ def add_context(entries: list[list], max_km: float = 25.0) -> None:
         ctx = best[0] if best else ""
         if ctx and normalise(ctx) in normalise(e[0]):
             ctx = ""
-        e.append(ctx)
+        e.insert(5, ctx)
 
 
 def write_gazetteer(entries: list[list], out_dir: Path) -> dict:
     shards: dict[str, list[list]] = defaultdict(list)
     for e in entries:
-        for k in shard_keys(e[0]):
+        for k in shard_keys(e[0]) | (shard_keys(e[6]) if len(e) > 6 else set()):
             shards[k].append(e)
     names_dir = out_dir / "geocode" / "names"
     names_dir.mkdir(parents=True, exist_ok=True)

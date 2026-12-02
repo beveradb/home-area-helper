@@ -96,7 +96,7 @@ export function AreasView({ manifest }: { manifest: RegionManifest }) {
         <h2 className="view-title">{canRun(search) ? "Working it out…" : "No search yet"}</h2>
         {!canRun(search) && (
           <>
-            <p className="lede">Answer three questions and your areas appear here.</p>
+            <p className="lede">Answer a few questions and your areas appear here.</p>
             <button className="btn primary wide" onClick={() => setView("search")}>
               Start a search
             </button>

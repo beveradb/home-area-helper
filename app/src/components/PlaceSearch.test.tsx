@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -45,10 +45,12 @@ describe("PlaceSearch", () => {
     let release: ((r: PlaceResult[]) => void) | null = null;
     const { input } = setup((q) => (q === "zz" ? Promise.resolve([]) : new Promise((r) => (release = r))));
     await u.type(input, "zz");
-    expect(await screen.findByText(/^Nothing in South Carolina matches that/)).toBeInTheDocument();
+    const list = () => within(screen.getByRole("listbox"));
+    expect(await list().findByText(/^Nothing in South Carolina matches that/)).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent(/^Nothing in South Carolina/); // said once to screen readers
     await u.type(input, "z");
-    expect(await screen.findByText("Searching…")).toBeInTheDocument();
-    expect(screen.queryByText(/^Nothing in South Carolina/)).not.toBeInTheDocument();
+    expect(await list().findByText("Searching…")).toBeInTheDocument();
+    expect(list().queryByText(/^Nothing in South Carolina/)).not.toBeInTheDocument();
     await vi.waitFor(() => expect(release).not.toBeNull()); // the search has started
     release!([{ label: "Zzz Cafe", detail: "Cafe", kind: "poi", at: [-81, 34] }]);
     expect(await screen.findByRole("option", { name: /Zzz Cafe/ })).toBeInTheDocument();
@@ -60,7 +62,7 @@ describe("PlaceSearch", () => {
     searchElsewhere.mockResolvedValue([{ region: regions[0], results: [waverley] }]);
     const { onPick, moveToRegion, input } = setup(async () => []);
     await u.type(input, "waverley");
-    expect(await screen.findByText("Not in South Carolina. Found in Great Britain:")).toBeInTheDocument();
+    expect(await screen.findByText("Not in South Carolina. In Great Britain, and choosing one moves your search there:")).toBeInTheDocument();
     await u.click(screen.getByRole("option", { name: /Edinburgh Waverley.*Switch to Great Britain/ }));
     expect(moveToRegion).toHaveBeenCalledWith("gb", { label: "Edinburgh Waverley", at: [-3.19, 55.952] }, "target");
     expect(onPick).not.toHaveBeenCalled();
@@ -97,7 +99,50 @@ describe("PlaceSearch", () => {
     useApp.setState({ search: { ...useApp.getState().search, area: { kind: "circle", label: "Columbia", at: [-81.03, 34], miles: 3 } } });
     const { input } = setup(search);
     await u.type(input, "publix");
-    await screen.findByText(/^Nothing in South Carolina/);
+    await within(screen.getByRole("listbox")).findByText(/^Nothing in South Carolina/);
     expect(search).toHaveBeenLastCalledWith("publix", [-81.03, 34]);
   });
+});
+
+test("leaving with words typed but nothing chosen says the search hasn't changed", async () => {
+  const u = userEvent.setup();
+  const onPick = vi.fn();
+  useApp.setState({ geocoder: { search: async () => [{ label: "Greenville", detail: "City", kind: "city", at: [-82.4, 34.85] }] } as never, regions, regionId: "us-sc" });
+  render(
+    <>
+      <PlaceSearch label="Where?" value="Forest Acres" placed onPick={onPick} role="area" />
+      <button>Next</button>
+    </>,
+  );
+  const input = screen.getByRole("combobox", { name: "Where?" });
+  await u.clear(input);
+  await u.type(input, "greenville");
+  await u.click(screen.getByRole("button", { name: "Next" }));
+  expect(await screen.findByText("Not changed: still “Forest Acres”. Choose “greenville” from the list to use it.")).toBeInTheDocument();
+  expect(onPick).not.toHaveBeenCalled();
+});
+
+test("Use where I am now is offered, not chosen: Enter in an empty box does nothing", async () => {
+  const u = userEvent.setup();
+  const getCurrentPosition = vi.fn();
+  Object.defineProperty(navigator, "geolocation", { value: { getCurrentPosition }, configurable: true });
+  useApp.setState({ geocoder: { search: async () => [] } as never, regions, regionId: "us-sc" });
+  render(<PlaceSearch label="Where?" value="" placed={false} onPick={() => undefined} role="target" />);
+  await u.click(screen.getByRole("combobox", { name: "Where?" }));
+  await u.keyboard("{Enter}");
+  expect(getCurrentPosition).not.toHaveBeenCalled();
+});
+
+test("a location that arrives after the person has started typing doesn't replace their words", async () => {
+  const u = userEvent.setup();
+  let answer: ((p: GeolocationPosition) => void) | null = null;
+  Object.defineProperty(navigator, "geolocation", { value: { getCurrentPosition: (ok: (p: GeolocationPosition) => void) => (answer = ok) }, configurable: true });
+  useApp.setState({ geocoder: { search: async () => [] } as never, regions, regionId: "us-sc" });
+  render(<PlaceSearch label="Where?" value="" placed={false} onPick={() => undefined} role="target" />);
+  const input = screen.getByRole("combobox", { name: "Where?" });
+  await u.click(input);
+  await u.click(screen.getByRole("option", { name: /Use where I am now/ }));
+  await u.type(input, "columbia");
+  answer!({ coords: { latitude: 34, longitude: -81 } } as GeolocationPosition);
+  expect(input).toHaveValue("columbia");
 });

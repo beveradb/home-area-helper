@@ -98,3 +98,51 @@ def test_build_find_from_osm(tmp_path):
     addr = json.loads((geo / "addr/col.json").read_text())
     assert addr == [["College Street", "Columbia", [["1620", addr[0][2][0][1], addr[0][2][0][2]]]]]
     assert set(FIND_META) == {"find", "findKeys", "addr", "addrKeys"}
+
+
+def test_other_names_are_searchable():
+    from hah.geocode import alt_names, write_gazetteer, add_context, _PlaceHandler
+    assert alt_names({"name": "University of South Carolina", "short_name": "USC", "official_name": "University of South Carolina"}) == "USC"
+    assert alt_names({"name": "X", "alt_name": "Y;Z"}) == "Y; Z"
+    h = _PlaceHandler()
+    h.add({"name": "University of South Carolina", "short_name": "USC"}, "university", -81.04, 33.99)
+    h.add({"name": "Columbia", "place": "city"}, "city", -81.03, 34.0)
+    add_context(h.entries)
+    usc = h.entries[0]
+    assert usc[5] == "Columbia" and usc[6] == "USC"  # context, then other names
+    import tempfile, pathlib
+    out = pathlib.Path(tempfile.mkdtemp())
+    write_gazetteer(h.entries, out)
+    assert json.loads((out / "geocode/names/us.json").read_text())[0][0] == "University of South Carolina"
+    assert classify_poi({"amenity": "taxi"}) is None
+
+
+def test_closed_way_marked_area_no_is_still_found(tmp_path):
+    osm = tmp_path / "p.osm"
+    osm.write_text(
+        """<?xml version="1.0"?><osm version="0.6">
+        <node id="1" lat="34.0" lon="-81.0"/><node id="2" lat="34.0" lon="-80.99"/><node id="3" lat="34.01" lon="-80.99"/>
+        <way id="9"><nd ref="1"/><nd ref="2"/><nd ref="3"/><nd ref="1"/><tag k="leisure" v="track"/><tag k="area" v="no"/>
+          <tag k="name" v="Oval Track"/></way>
+        </osm>"""
+    )
+    assert [p[0] for p in collect(osm).pois] == ["Oval Track"]
+
+
+def test_prefilter_leaves_no_partial_file_when_osmium_fails(tmp_path, monkeypatch):
+    import subprocess
+    import pytest
+    from hah import find
+
+    bad = tmp_path / "x.osm.pbf"
+    bad.write_bytes(b"not a pbf")
+    monkeypatch.setattr(find.shutil, "which", lambda _: "/usr/bin/osmium")
+
+    def boom(cmd, check):
+        open(cmd[cmd.index("-o") + 1], "wb").write(b"half")
+        raise subprocess.CalledProcessError(1, cmd)
+
+    monkeypatch.setattr(find.subprocess, "run", boom)
+    with pytest.raises(subprocess.CalledProcessError):
+        find.prefilter(bad, tmp_path / "work")
+    assert list((tmp_path / "work").iterdir()) == []  # nothing a later build would trust
