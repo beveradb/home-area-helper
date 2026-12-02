@@ -12,8 +12,11 @@ interface Props {
   value: string;
   placed: boolean;
   onPick(r: PlaceResult): void;
-  /** what the place is for: when it's found in another region, it moves there in this role */
-  role: "target" | "area";
+  /**
+   * What the place is for: when it's found in another region, it moves there in this role.
+   * "check" (looking a spot up on the answer's map) stays in this region.
+   */
+  role: "target" | "area" | "check";
   onFocus?(): void;
   hint?: string;
   /** extra hint shown only where the map is on screen beside the form */
@@ -78,14 +81,14 @@ export function PlaceSearch({ label, value, placed, onPick, role, onFocus, hint,
       const results = await geocoder.search(q, around).catch(() => []);
       // nothing here: perhaps it's in another region (only the first few words typed are skipped)
       const elsewhere =
-        !results.length && regions && regions.length > 1 && q.length >= 3 ? await searchElsewhere(regions, regionId, q).catch(() => []) : [];
+        role !== "check" && !results.length && regions && regions.length > 1 && q.length >= 3 ? await searchElsewhere(regions, regionId, q).catch(() => []) : [];
       if (n === seq.current) {
         setFound({ q, results, elsewhere });
         setHi(0);
       }
     }, 120);
     return () => clearTimeout(h);
-  }, [q, geocoder, open, around, regions, regionId]);
+  }, [q, geocoder, open, around, regions, regionId, role]);
 
   const edited = q !== value.trim();
   const current = found && found.q === q ? found : null;
@@ -101,7 +104,7 @@ export function PlaceSearch({ label, value, placed, onPick, role, onFocus, hint,
     for (const r of shown.results) {
       if (r.note) continue;
       if (r.outside) {
-        const other = regions ? regionAt(regions, r.at, regionId) : undefined;
+        const other = regions && role !== "check" ? regionAt(regions, r.at, regionId) : undefined;
         if (other) items.push({ type: "move", r, regionId: other.id, regionName: other.name });
         continue;
       }
@@ -110,7 +113,7 @@ export function PlaceSearch({ label, value, placed, onPick, role, onFocus, hint,
     for (const f of shown.elsewhere) for (const r of f.results) items.push({ type: "move", r, regionId: f.region.id, regionName: f.region.name });
   }
   const notes = shown?.results.filter((r) => r.note) ?? [];
-  const offMap = shown?.results.filter((r) => r.outside && !(regions && regionAt(regions, r.at, regionId))) ?? [];
+  const offMap = shown?.results.filter((r) => r.outside && !(regions && role !== "check" && regionAt(regions, r.at, regionId))) ?? [];
   const nothing = !!current && !items.length && !notes.length && !offMap.length;
   const showList = open && (q ? edited && q.length >= 2 : canLocate);
 
@@ -118,7 +121,7 @@ export function PlaceSearch({ label, value, placed, onPick, role, onFocus, hint,
     if (item.type === "locate") return locate();
     setOpen(false);
     setUnchosen(false);
-    if (item.type === "move") {
+    if (item.type === "move" && role !== "check") {
       setText(item.r.label);
       void moveToRegion(item.regionId, { label: item.r.label, at: item.r.at }, role);
       return;

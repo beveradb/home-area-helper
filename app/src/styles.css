@@ -78,6 +78,10 @@ button:disabled { cursor: not-allowed; }
 .region-pill:hover { border-color: var(--field); }
 /* on a phone, mid-questions, the region and Back matter more than the name: it stays for screen readers */
 @media (max-width: 479px) {
+  /* without Back, the name stays and the region button is its flag (the name still read out) */
+  .top:not([data-back]) .region-pill { padding: 0 0.45rem 0 0.6rem; }
+  .top:not([data-back]) .region-pill span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .top:not([data-back]) .region-pill .flag { margin-right: 0.15rem; }
   .top[data-back] h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .top[data-back] .region-pill { margin-right: auto; }
 }
@@ -336,6 +340,24 @@ dialog.sheet.short { max-height: 55dvh; }
   min-width: 24px; height: 24px; padding: 0 5px; border-radius: 12px; background: var(--ink); color: #fff; border: 3px solid #fff;
   display: grid; place-items: center; font: 800 12px/1 "Nunito Variable", system-ui, sans-serif; box-shadow: 0 2px 6px rgba(42, 34, 51, 0.4); cursor: grab;
 }
+/* the spot being checked: an ink ring (it reports, it isn't pressed) */
+.check-pin {
+  width: 22px; height: 22px; border-radius: 50%; border: 4px solid var(--ink); background: #fff;
+  box-shadow: 0 0 0 3px #fff, 0 2px 8px -2px rgba(42, 34, 51, 0.45);
+}
+.check-body { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.9rem; }
+.check-where { font-weight: 800; font-size: var(--t3); }
+.check-verdict { font-weight: 700; }
+.check-rows { display: flex; flex-direction: column; gap: 0.45rem; }
+.check-rows li { display: flex; gap: 0.55rem; align-items: flex-start; line-height: 1.4; }
+.check-mark { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; margin-top: -1px; }
+.check-rows .met .check-mark { background: var(--tint); color: var(--ink); }
+.check-rows .miss .check-mark { background: #fbe3d6; color: var(--warn); }
+.check-rows .miss { font-weight: 700; }
+.check-rows .fact { color: var(--ink-2); }
+.check-rows .fact .check-mark { color: var(--ink-2); font-weight: 800; }
+.check-invite { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; margin: 0 0.35rem; }
+.why-check { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; margin: 0.9rem 0; }
 .area-label {
   border: 0; padding: 4px 10px; min-height: 28px; border-radius: 999px; background: #fff; color: var(--ink);
   box-shadow: 0 1px 4px rgba(42, 34, 51, 0.35);

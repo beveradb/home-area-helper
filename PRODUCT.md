@@ -95,6 +95,9 @@ through the area's portal link.
   the words for them, come from its data manifest.
 - Results: the matching area as polygons, areas ruled out by filters, per-area portal links
   for rent or buy.
+- Why not here: tap anywhere on the map, or look a place up, to see each part of the search
+  met or missed at that spot, in plain words ("26 min by bike to Leeds station, over your 20",
+  "Overall deprivation: 3 out of 10 here … You asked for better half, 6 or more").
 - Homes on the map, where a region's manifest names a listings service: for sale or to rent,
   by price and bedrooms, for the part of an area that is in the map view. Each home opens
   its listing on the source's site. There are no saved homes, alerts or accounts.

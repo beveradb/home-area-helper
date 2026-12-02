@@ -1,4 +1,4 @@
-import type { Extent, LngLat, Mode, Query, QueryResult, RegionManifest } from "@homearea/engine";
+import type { Extent, LngLat, Mode, PointFacts, Query, QueryResult, RegionManifest } from "@homearea/engine";
 import { create } from "zustand";
 import { nameAreas } from "../areaNames";
 import { exampleFor } from "../examples";
@@ -22,7 +22,20 @@ export type Sheet =
   | { kind: "neighbourhood" }
   | { kind: "homes"; index: number }
   | { kind: "why" }
-  | { kind: "info" };
+  | { kind: "info" }
+  | { kind: "check" };
+
+/** A spot on the map being checked against the search ("why not here?"). */
+export interface PointCheck {
+  at: LngLat;
+  /** what was searched for, when it came from the search box */
+  label?: string;
+  /** for a tapped spot: the nearest named place ("Near Five Points") */
+  place?: string;
+  /** null while it's worked out */
+  facts: PointFacts | null;
+  error?: string;
+}
 /**
  * Explanatory map layers. Ruled-out areas and reach are off unless asked for ("Why these
  * areas?"); the outline of where you chose to look is on, because it is the edge of the answer.
@@ -120,6 +133,9 @@ export interface AppState {
   loadExample(): Promise<void>;
   openSheet(s: Sheet | null): void;
   selectArea(index: number | null, from?: "map" | "list"): void;
+  /** the spot being checked, shown with a pin and the "Why not here?" sheet */
+  check: PointCheck | null;
+  checkPoint(at: LngLat, label?: string): Promise<void>;
   run(): Promise<void>;
   load(search: AnySearch, opts?: { run?: boolean }): Promise<void>;
   save(name: string): void;
@@ -243,6 +259,7 @@ export const useApp = create<AppState>((set, get) => {
     status: "idle" as Status,
     error: null,
     sheet: null,
+    check: null,
     selectedArea: null,
     areaNames: {},
     areaWalk: null,
@@ -283,6 +300,7 @@ export const useApp = create<AppState>((set, get) => {
     regionBase: null,
     regionError: null,
     geocoder: null,
+    check: null,
     search: initialSearch(),
     status: "idle",
     result: null,
@@ -424,8 +442,31 @@ export const useApp = create<AppState>((set, get) => {
     setFilters: (filters) => mutate((s) => ({ ...s, filters })),
     // leaving Search while "Where are you looking?" is up to change region means not changing it
     setView: (view) => set(get().regionAsk?.from === "change" && view !== "search" ? { view, regionAsk: null } : { view }),
-    openSheet: (sheet) => set({ sheet }),
+    // the checked spot goes with its sheet: another sheet, or none, takes the pin away
+    openSheet: (sheet) => set(sheet?.kind === "check" ? { sheet } : { sheet, check: null }),
     selectArea: (index, from = "list") => set({ selectedArea: index === null ? null : { index, from } }),
+    async checkPoint(at, label) {
+      const resultFor = get().resultFor;
+      set({ check: { at, label, facts: null }, sheet: { kind: "check" } });
+      try {
+        const facts = await engineWorker().explain(at);
+        // a newer check, or a changed search, makes this one stale
+        if (get().check?.at !== at || get().resultFor !== resultFor) return;
+        set({ check: facts ? { at, label, facts } : { at, label, facts: null, error: "Search first, then check a spot." } });
+        // a tapped spot is named by the nearest place, so it reads "Near Five Points"
+        if (facts && !label) {
+          const m = get().manifest;
+          const near = await get().geocoder?.near(m?.geocode.near, [at[0] - 0.02, at[1] - 0.015, at[0] + 0.02, at[1] + 0.015]).catch(() => null);
+          const best = near
+            ?.map((p) => ({ name: p[0], d: Math.hypot((p[2] - at[0]) * Math.cos((at[1] * Math.PI) / 180), p[3] - at[1]) }))
+            .sort((a, b) => a.d - b.d)[0];
+          const c = get().check;
+          if (best && c?.at === at && !c.label) set({ check: { ...c, place: `Near ${best.name}` } });
+        }
+      } catch {
+        if (get().check?.at === at) set({ check: { at, label, facts: null, error: "Couldn’t check that spot. Try again." } });
+      }
+    },
 
     chooseKind(kind) {
       const s = get().search;

@@ -3,6 +3,7 @@ import { scaleWords } from "../criteria";
 import { DECILE_COLOURS, WALK_COLOURS, WALK_SHADE } from "../map/style";
 import { useApp } from "../state/store";
 import { cap, t } from "../words";
+import { Icon } from "./Icon";
 import { Sheet } from "./Sheet";
 
 /** Explanatory map layers, each with its own key, off until asked for. */
@@ -12,6 +13,7 @@ export function WhySheet({ manifest, onClose }: { manifest: RegionManifest; onCl
   const result = useApp((s) => s.result);
   const choropleth = useApp((s) => s.choropleth);
   const setChoropleth = useApp((s) => s.setChoropleth);
+  const openSheet = useApp((s) => s.openSheet);
   const w = t(manifest.locale);
   // the two ends of the ramp in the region's words for that measure
   const ends = choropleth === WALK_SHADE ? ["Car-dependent", "Very walkable"] : scaleWords(manifest, choropleth ?? undefined);
@@ -64,6 +66,12 @@ export function WhySheet({ manifest, onClose }: { manifest: RegionManifest; onCl
           ))}
         </select>
       </label>
+      <div className="why-check">
+        <p className="hint">Wondering why somewhere isn’t in? Tap it on the map, or look it up.</p>
+        <button className="btn" onClick={() => openSheet({ kind: "check" })}>
+          <Icon name="search" size={18} /> Check a place
+        </button>
+      </div>
       {choropleth && (
         <div className="ramp">
           <span>{ends[0]}</span>

@@ -4,6 +4,7 @@ import { AreasView } from "./components/AreasView";
 import { Chips } from "./components/Chips";
 import { CommuteEditor } from "./components/CommuteEditor";
 import { HomesSheet } from "./components/HomesSheet";
+import { CheckSheet } from "./components/CheckSheet";
 import { Flag } from "./components/Flag";
 import { Icon } from "./components/Icon";
 import { InfoSheet } from "./components/InfoSheet";
@@ -41,6 +42,7 @@ function Sheets() {
     );
   if (sheet.kind === "why") return <WhySheet manifest={manifest} onClose={close} />;
   if (sheet.kind === "info") return <InfoSheet manifest={manifest} onClose={close} />;
+  if (sheet.kind === "check") return <CheckSheet manifest={manifest} onClose={close} />;
   if (sheet.kind === "neighbourhood")
     return (
       <Sheet title={cap(w.neighbourhood)} onClose={close} variant="edit">

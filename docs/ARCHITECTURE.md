@@ -126,6 +126,15 @@ The UI is "Guided cards" (see `PRODUCT.md`, `DESIGN.md` and
   zoomed-in map. When nothing matches, the other regions are searched (`data/elsewhere.ts`)
   and a match is offered with "Switch to <region>", which moves the search there with that
   place filled in. "Use where I am now" asks the browser for a position.
+- **Why not here?** (`CheckSheet.tsx`, `explain.ts`, `QueryEngine.explain`): once there's an
+  answer, tapping the map anywhere outside it (or "Check a place" and a search) checks that spot
+  against each part of the search. The engine reads the last search's per-target travel-time
+  rasters at the point (minutes per way of travelling, or "more than" the limit, since reach
+  stops there), whether it's inside the chosen area, and loads the zone and walkability band
+  for a 90 m patch around it (outside the result's cached rasters). `explain.ts` turns that
+  into rows, met or missed, worded from the manifest's criteria; the spot is named after the
+  nearest place in `geocode/near`. The pin and the sheet go together, and the check reruns
+  when the search changes.
 - **The region** shows in the header on every screen; pressing it asks "Where are you
   looking?" again.
 - **Area names** (`areaNames.ts`) come from `geocode/near/`: the best-ranked place inside the

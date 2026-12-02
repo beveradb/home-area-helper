@@ -1,5 +1,5 @@
 /// <reference lib="webworker" />
-import { HttpDataSource, NoNetworkNearby, PMTilesZoneSource, type Query, QueryEngine, type RegionManifest } from "@homearea/engine";
+import { HttpDataSource, type LngLat, NoNetworkNearby, PMTilesZoneSource, type PointFacts, type Query, QueryEngine, type RegionManifest } from "@homearea/engine";
 import { expose } from "comlink";
 import { PMTiles } from "pmtiles";
 
@@ -27,6 +27,10 @@ const api = {
       console.error(e);
       return { ok: false, error: e instanceof Error ? e.message : String(e) };
     }
+  },
+  /** How one point measures up against the last search ("why not here?"); null before any search. */
+  async explain(at: LngLat): Promise<PointFacts | null> {
+    return (await engine?.explain(at)) ?? null;
   },
   /** Mean walkability per area of the last result (null when the region has none). */
   async areaWalkability(): Promise<(number | null)[] | null> {

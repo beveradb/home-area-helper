@@ -233,3 +233,29 @@ test("a place only another region has is offered there, and choosing it moves th
   await again.fill("52.5745, -0.2499");
   await expect(page.getByRole("option", { name: /52\.57450, -0\.24990\s*Coordinates/ })).toBeVisible();
 });
+
+test("why not here: a spot is checked against each part of the search, from a tap or a search, and the pin goes with the sheet", async ({ page }) => {
+  await page.goto(`/gb${OLD_GB_LINK}`);
+  await expect(answer(page)).toBeVisible({ timeout: 30_000 });
+  // look a spot up: 1.4 km north of the postcode, too far for a 10 minute walk
+  await page.getByRole("button", { name: "Check a place" }).click();
+  const sheet = page.getByRole("dialog");
+  await expect(sheet).toHaveAccessibleName("Check a place");
+  await sheet.getByRole("combobox", { name: "Look up an address or place" }).fill("52.5875, -0.2499");
+  await sheet.getByRole("option", { name: /52\.58750, -0\.24990/ }).click();
+  await expect(sheet).toHaveAccessibleName("Why not here?");
+  await expect(sheet).toContainText("It misses one thing:");
+  await expect(sheet.getByRole("listitem").first()).toContainText(/(More than 10 min|\d+ min) on foot to PE1 1QL/);
+  await expect(page.locator(".check-pin")).toBeVisible();
+  // the postcode itself is in the answer
+  await sheet.getByRole("combobox", { name: "Look up an address or place" }).fill("52.57453, -0.2499");
+  await sheet.getByRole("option", { name: /52\.57453, -0\.24990/ }).click();
+  await expect(page.getByRole("dialog", { name: "Why here?" })).toContainText("This spot is in your areas");
+  await page.getByRole("dialog").getByRole("button", { name: "Done" }).click();
+  await expect(page.locator(".check-pin")).toHaveCount(0);
+  // tapping the map away from the answer asks the same question
+  const map = page.getByTestId("map");
+  const box = (await map.boundingBox())!;
+  await page.mouse.click(box.x + 12, box.y + box.height - 12);
+  await expect(page.getByRole("dialog", { name: /Why (not )?here\?|Checking this spot/ })).toBeVisible();
+});

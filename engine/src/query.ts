@@ -72,6 +72,32 @@ export interface TargetResult {
   warnings: string[];
 }
 
+/** What one point is like against each part of the last search: the answer to "why not here?". */
+export interface PointFacts {
+  at: LngLat;
+  /** inside one of the result's areas */
+  inResult: boolean;
+  combine: "all" | "any";
+  /** one per place to get to, in the search's order */
+  targets: {
+    label: string;
+    /** this target counts the point as within reach (its area, holes filled, max radius) */
+    ok: boolean;
+    /** per way of travelling: minutes from the point (null: more than the limit, or no road near) */
+    modes: { mode: Mode; limitMin: number; minutes: number | null }[];
+    /** set when the target has a max radius and the point is beyond it */
+    beyondRadius?: boolean;
+  }[];
+  /** where the search was limited to, if it was */
+  extent: { label: string; inside: boolean } | null;
+  /** the deprivation zone here: its name and deciles (null: no zone data at this point) */
+  zone: { name: string; nat: string; deciles: Record<string, number> } | null;
+  /** walkability score band here (null: none, or the region has no walkability) */
+  walkability: number | null;
+  /** the neighbourhood filters the search used */
+  filters: AreaFilters;
+}
+
 export interface QueryResult {
   targets: TargetResult[];
   /** the extent's outline, when the search had one */
@@ -128,6 +154,67 @@ export class QueryEngine {
 
   /** The last result's grid and cell labels, kept for `areaWalkability`. */
   private last: { grid: Grid; labels: Int32Array; n: number } | null = null;
+  /** The last search and its per-target rasters, kept for `explain`. */
+  private lastRun: {
+    q: Query;
+    per: { grid: Grid; mask: Uint8Array; times: { mode: Mode; secs: Float32Array; limitS: number }[] }[];
+  } | null = null;
+
+  /**
+   * How one point measures up against the last search: journey times to each place, inside the
+   * chosen area or not, its deprivation deciles and walkability. Zones and walkability are read
+   * for a small patch around the point (not the result's cached rasters, which stay warm).
+   */
+  async explain(at: LngLat): Promise<PointFacts | null> {
+    const run = this.lastRun;
+    const last = this.last;
+    if (!run) return null;
+    const { q } = run;
+    let inResult = false;
+    if (last) {
+      const [x, y] = last.grid.proj.toXY(at);
+      const c = last.grid.cellAt(x, y);
+      inResult = c >= 0 && last.labels[c] >= 0;
+    }
+    const targets = q.targets.map((t, i) => {
+      const p = run.per[i];
+      const [x, y] = p.grid.proj.toXY(at);
+      const c = p.grid.cellAt(x, y);
+      const modes = p.times.map((tm) => {
+        const s = c >= 0 ? tm.secs[c] : Infinity;
+        return { mode: tm.mode, limitMin: Math.round(tm.limitS / 60), minutes: Number.isFinite(s) && s <= tm.limitS * 1.5 ? Math.max(1, Math.round(s / 60)) : null };
+      });
+      const beyondRadius = !!t.maxRadiusM && Math.hypot(x, y) > t.maxRadiusM;
+      return { label: t.label, ok: c >= 0 && p.mask[c] === 1, modes, ...(beyondRadius ? { beyondRadius } : {}) };
+    });
+    const extent = q.extent ? { label: q.extent.label, inside: pointInExtent(at, q.extent) } : null;
+    // a 90 m patch: enough to read the zone and walkability band under the point
+    const proj = new LocalProjection(at);
+    const patch = gridForBBox(proj, { minX: -45, minY: -45, maxX: 45, maxY: 45 }, { minCellM: 30, maxCells: 16 });
+    const mid = patch.cellAt(0, 0);
+    let zone: PointFacts["zone"] = null;
+    try {
+      const zr = await loadZonesForGrid(this.zoneSrc, patch, { maxZoom: this.manifest.zones.maxzoom });
+      const zi = mid >= 0 ? zr.zoneIndex[mid] : -1;
+      if (zi >= 0) {
+        const z = zr.zones[zi];
+        zone = { name: z.name, nat: z.nat, deciles: z.deciles };
+      }
+    } catch {
+      zone = null; // said as "no data here"
+    }
+    let walkability: number | null = null;
+    const wm = this.manifest.walkability;
+    if (wm && this.walkSrc) {
+      try {
+        const bands = await loadWalkabilityForGrid(this.walkSrc, patch, { maxZoom: wm.maxzoom, layer: wm.layer });
+        walkability = mid >= 0 && bands[mid] > 0 ? bands[mid] : null;
+      } catch {
+        walkability = null;
+      }
+    }
+    return { at, inResult, combine: q.combine, targets, extent, zone, walkability, filters: q.filters };
+  }
 
   /**
    * Mean walkability of each area of the last result, indexed like `result.coordinates`.
@@ -256,6 +343,7 @@ export class QueryEngine {
     const parts = polys.length;
     const labels = labelAreas(polys, grid);
     this.last = { grid, labels, n: parts };
+    this.lastRun = { q, per: per.map((p) => ({ grid: p.grid, mask: p.mask, times: p.times })) };
     const times: TimeRaster[] = per.flatMap((p, target) => p.times.map((t) => ({ ...t, target, grid: p.grid })));
     const areas = describeAreas(polys, grid, labels, times);
     if (!parts && !emptyBecause) emptyBecause = "The area left after all limits is too small to show.";
@@ -340,6 +428,12 @@ function checkExtent(e: Extent, capSize: boolean): void {
     if (!(width > 0 && height > 0)) throw new Error("The search area is empty.");
     if (capSize && Math.max(width, height) > MAX_EXTENT_SIDE_M) throw new Error("That area is too big to search in one go: zoom in to about the size of a county.");
   }
+}
+
+function pointInExtent(at: LngLat, e: Extent): boolean {
+  if (e.kind === "circle") return haversineM(at, e.at) <= e.radiusM;
+  const [w, s, east, n] = e.bbox;
+  return at[0] >= w && at[0] <= east && at[1] >= s && at[1] <= n;
 }
 
 function extentCentre(e: Extent): LngLat {

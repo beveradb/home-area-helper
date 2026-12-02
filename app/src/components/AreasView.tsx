@@ -112,6 +112,13 @@ export function AreasView({ manifest }: { manifest: RegionManifest }) {
     <div className="areas" aria-live="polite" aria-busy={status === "running"}>
       <h2 className="view-title">{n === 0 ? "Nowhere matches yet" : n === 1 ? "1 area matches" : `${n} areas match`}</h2>
       {status === "error" && error && <p className="hint warn">{error}</p>}
+      {/* the way to "why not here?": the map itself, or a search for a place */}
+      <div className="check-invite">
+        <p className="hint">Wondering why somewhere isn’t in? Tap it on the map, or look it up.</p>
+        <button className="btn" onClick={() => useApp.getState().openSheet({ kind: "check" })}>
+          <Icon name="search" size={18} /> Check a place
+        </button>
+      </div>
       {n === 0 && (
         <>
           <p className="lede">{result.emptyBecause}</p>
