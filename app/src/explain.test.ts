@@ -90,5 +90,10 @@ describe("why not here, in words", () => {
     });
     const e = explainPoint(f, manifest, s);
     expect(e.rows.filter((r) => r.met === false)).toEqual([]);
+    // both places are still listed: the one that's enough, then the other
+    expect(e.rows.map((r) => r.text)).toEqual(
+      expect.arrayContaining(["14 min by bike to Leeds station (up to 20 is fine)", "More than 10 min on foot to Work"]),
+    );
+    expect(e.rows.find((r) => r.text.endsWith("to Work"))!.met).toBeNull();
   });
 });

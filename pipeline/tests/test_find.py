@@ -146,3 +146,22 @@ def test_prefilter_leaves_no_partial_file_when_osmium_fails(tmp_path, monkeypatc
     with pytest.raises(subprocess.CalledProcessError):
         find.prefilter(bad, tmp_path / "work")
     assert list((tmp_path / "work").iterdir()) == []  # nothing a later build would trust
+
+
+def test_two_streets_of_one_name_in_one_town_stay_two():
+    places = [["London", "city", -0.12, 51.5, 9_000_000]]
+    rows = group_streets([
+        ("High Street", "10", "London", "", -0.2, 51.55),
+        ("High Street", "10", "London", "", 0.05, 51.45),  # another High Street, 20 km away
+        ("High Street", "10", "London", "", -0.20001, 51.55001),  # the first one mapped twice
+        ("High Street", "12", "London", "", -0.2, 51.5502),
+    ], places)
+    assert len(rows) == 2
+    assert sorted(len(r[2]) for r in rows) == [1, 2]
+
+
+def test_town_context_reaches_its_full_distance_far_north():
+    from hah.find import _nearest_town, _towns_grid
+    grid, cell = _towns_grid([["Lerwick", "town", -1.145, 60.155, 7000]])
+    # 14 km west at 60 degrees north is three 0.25-degree cells away in longitude
+    assert _nearest_town(grid, cell, -1.40, 60.155) == "Lerwick"

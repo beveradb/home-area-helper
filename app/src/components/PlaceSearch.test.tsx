@@ -146,3 +146,17 @@ test("a location that arrives after the person has started typing doesn't replac
   answer!({ coords: { latitude: 34, longitude: -81 } } as GeolocationPosition);
   expect(input).toHaveValue("columbia");
 });
+
+test("emptying the box after a search leaves Use where I am now unchosen", async () => {
+  const u = userEvent.setup();
+  const getCurrentPosition = vi.fn();
+  Object.defineProperty(navigator, "geolocation", { value: { getCurrentPosition }, configurable: true });
+  useApp.setState({ geocoder: { search: async () => [{ label: "Columbia", detail: "City", kind: "city", at: [-81, 34] }] } as never, regions, regionId: "us-sc" });
+  render(<PlaceSearch label="Where?" value="" placed={false} onPick={() => undefined} role="target" />);
+  const input = screen.getByRole("combobox", { name: "Where?" });
+  await u.type(input, "colu");
+  await screen.findByRole("option", { name: /Columbia/ });
+  await u.clear(input);
+  await u.keyboard("{Enter}");
+  expect(getCurrentPosition).not.toHaveBeenCalled();
+});

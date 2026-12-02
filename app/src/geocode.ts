@@ -114,6 +114,8 @@ const STOP = new Set(["the", "of", "and", "at", "in", "on", "for", "a", "an", "d
 /** Parts after a comma that only say which country or state: dropped before searching. */
 const COUNTRY_PART =
   /^(?:usa?|united states(?: of america)?|south carolina|sc|s c|uk|united kingdom|great britain|gb|england|scotland|wales|cymru)(?: \d{5}(?: \d{4})?)?$/;
+/** A part that names a flat or unit ("Flat 2", "Apt 3B", "Suite 100", "#4"): not a place to match. */
+const UNIT_PART = /^(?:flat|apt|apartment|unit|suite|ste|room|floor|#)\s*\S*$/i;
 /** A house number at the start of an address: "1620", "12a", "10-12", "4/2". */
 const HOUSE_NUMBER = /^(\d+[a-z]?(?:\s*[-/]\s*\d+[a-z]?)?)\s+(.+)$/i;
 
@@ -149,7 +151,8 @@ export function splitAddress(text: string): { number: string; street: string[]; 
   const m = HOUSE_NUMBER.exec(parts[i])!;
   const street = streetWords(m[2]);
   if (!street.some((w) => /[a-z]/.test(w))) return null;
-  return { number: m[1].replace(/\s+/g, "").toLowerCase(), street, rest: parts.filter((_, j) => j !== i).flatMap(streetWords) };
+  const rest = parts.filter((p, j) => j !== i && !UNIT_PART.test(p));
+  return { number: m[1].replace(/\s+/g, "").toLowerCase(), street, rest: rest.flatMap(streetWords) };
 }
 
 /** The text worth searching: country and state parts dropped ("…, Columbia, SC 29208, USA"). */

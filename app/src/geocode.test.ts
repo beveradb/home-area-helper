@@ -162,6 +162,11 @@ describe("named things and addresses (the find index)", () => {
     expect(r[0]).toMatchObject({ label: "1620 College Street", detail: "Address, Columbia, 29201", kind: "address", at: [-81.02447, 33.99882] });
   });
 
+  test("a flat or unit before the address doesn't stop it being found", async () => {
+    const r = await g().search("Flat 2, 1620 College St, Columbia");
+    expect(r[0]).toMatchObject({ label: "1620 College Street", kind: "address" });
+  });
+
   test("a number we don't have gives the street, at the nearest number we do", async () => {
     const r = await g().search("1610 college street");
     expect(r[0]).toMatchObject({ label: "College Street", kind: "street", at: [-81.0244, 33.9984] });
@@ -217,7 +222,7 @@ describe("query clean-up", () => {
     expect(cleanQuery("10 Downing St, London SW1A 2AA, UK")).toBe("10 Downing St, London SW1A 2AA");
     expect(cleanQuery("South Carolina State University")).toBe("South Carolina State University");
     expect(splitAddress("1620 College St, Columbia")).toEqual({ number: "1620", street: ["college", "street"], rest: ["columbia"] });
-    expect(splitAddress("Flat 2, 10a High St")).toEqual({ number: "10a", street: ["high", "street"], rest: ["flat", "2"] });
+    expect(splitAddress("Flat 2, 10a High St")).toEqual({ number: "10a", street: ["high", "street"], rest: [] }); // the flat is not a place
     expect(splitAddress("29401")).toBeNull();
   });
 });

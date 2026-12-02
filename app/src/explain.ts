@@ -93,7 +93,8 @@ export function explainPoint(facts: PointFacts, manifest: RegionManifest, search
   rows.push(...asked);
 
   const misses = rows.filter((r) => r.met === false);
-  const ordered = [...misses, ...rows.filter((r) => r.met === true), ...also];
+  // misses, then what it meets, then the other places when one of several was enough, then facts
+  const ordered = [...misses, ...rows.filter((r) => r.met === true), ...rows.filter((r) => r.met === null), ...also];
   let verdict: string;
   if (facts.inResult) verdict = "This spot is in your areas: it meets everything you asked for.";
   else if (!misses.length)

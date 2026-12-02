@@ -75,7 +75,10 @@ export function PlaceSearch({ label, value, placed, onPick, role, onFocus, hint,
 
   const q = text.trim();
   useEffect(() => {
-    if (!geocoder || !open || q.length < 2) return;
+    if (!geocoder || !open || q.length < 2) {
+      seq.current++; // a search still on its way answers text that's gone: drop it
+      return;
+    }
     const n = ++seq.current;
     const h = setTimeout(async () => {
       const results = await geocoder.search(q, around).catch(() => []);
@@ -182,6 +185,8 @@ export function PlaceSearch({ label, value, placed, onPick, role, onFocus, hint,
         }
         onChange={(e) => {
           setText(e.target.value);
+          // emptied: "Use where I am now" is offered again, not chosen
+          if (!e.target.value.trim()) setHi(-1);
           locateSeq.current++;
           setLocating(null);
           setUnchosen(false);

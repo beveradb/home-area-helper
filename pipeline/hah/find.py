@@ -235,8 +235,11 @@ def _nearest_town(towns_grid, cell: float, lon: float, lat: float, max_km: float
     after a street ("College Street, Columbia", not the neighbourhood)."""
     gx, gy = int(lon // cell), int(lat // cell)
     best: dict[bool, tuple[float, str]] = {}
-    for dx in (-1, 0, 1):
-        for dy in (-1, 0, 1):
+    # enough cells either side to cover max_km (a degree of longitude shrinks towards the poles)
+    span_x = math.ceil(max_km / (111 * max(math.cos(math.radians(lat)), 0.1) * cell))
+    span_y = math.ceil(max_km / (111 * cell))
+    for dx in range(-span_x, span_x + 1):
+        for dy in range(-span_y, span_y + 1):
             for t in towns_grid.get((gx + dx, gy + dy), ()):
                 d = math.hypot((t[2] - lon) * 111 * math.cos(math.radians(lat)), (t[3] - lat) * 111)
                 big = t[1] in CONTEXT_KINDS
@@ -280,16 +283,27 @@ def group_streets(addresses, places: list[list]) -> list[list]:
     the address's own city, or the nearest place; the context adds the postcode or ZIP code most
     of its addresses share, so "29208" or "CB2" narrows it down."""
     grid, cell = _towns_grid(places)
-    streets: dict[tuple[str, str], dict] = {}
+    # two streets of one name in one town (two High Streets in London) stay two: an address goes
+    # to the group that doesn't have its number yet, or has it at the same spot (a repeat mapping)
+    streets: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for street, number, city, postcode, lon, lat in addresses:
         town = city or _nearest_town(grid, cell, lon, lat)
         key = (" ".join(street_words(street)), normalise(town))  # "Main St" and "Main Street" are one
-        s = streets.setdefault(key, {"name": street, "town": town, "codes": defaultdict(int), "nums": {}})
+        groups = streets[key]
+        s = None
+        for g in groups:
+            have = g["nums"].get(number)
+            if have is None or (abs(have[1] - lon) < 0.003 and abs(have[2] - lat) < 0.002):
+                s = g
+                break
+        if s is None:
+            s = {"name": street, "town": town, "codes": defaultdict(int), "nums": {}}
+            groups.append(s)
         if postcode:
             s["codes"][postcode.upper()] += 1
         s["nums"].setdefault(number, [number, lon, lat])
     rows = []
-    for s in streets.values():
+    for s in (g for groups in streets.values() for g in groups):
         code = max(s["codes"].items(), key=lambda kv: kv[1])[0] if s["codes"] else ""
         ctx = ", ".join(x for x in (s["town"], code) if x)
         rows.append([s["name"], ctx, sorted(s["nums"].values(), key=lambda v: _number_key(v[0]))])
