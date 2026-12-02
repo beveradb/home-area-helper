@@ -134,6 +134,8 @@ describe("named things and addresses (the find index)", () => {
       ["Main St", "Newberry, 29108", [["1400", -81.61801, 34.27486]]],
     ],
     "geocode/addr/keys/n.json": {},
+    "geocode/addr/keys/w.json": { wil: 1 },
+    "geocode/addr/wil.json": [["Wildlife Parkway", "West Columbia, 29210", [["", -81.0745, 34.0085]]]],
     "geocode/addr/keys/l.json": { lak: 2 },
     "geocode/addr/lak.json": [
       ["Lakewood Drive", "Spartanburg, 29301", [["116", -81.95, 34.95]]],
@@ -253,6 +255,48 @@ describe("named things and addresses (the find index)", () => {
     // "station" is no town, and "queens" isn't Queensville: Queens Road is found, but in no town
     const r = await g().search("queens road station");
     expect(r[0]).toMatchObject({ label: "Queens Road", kind: "street" });
+  });
+
+  test("a named thing in a town its context doesn't mention: 'Riverbanks Zoo, Columbia'", async () => {
+    // the zoo's context says West Columbia; Columbia is a place close by
+    expect((await g().search("riverbanks zoo, columbia"))[0]).toMatchObject({ label: "Riverbanks Zoo" });
+    // a town far away doesn't make it a full match: it's offered only as a match for its name
+    files["geocode/names/gr.json"] = [["Greenville", "city", -82.4, 34.85, 70000, ""]];
+    files["geocode/addr/keys/g.json"] = {};
+    expect((await g().search("riverbanks zoo, greenville"))[0]).toMatchObject({ label: "Riverbanks Zoo" });
+  });
+
+  test("a building copied with its street address leads, even when the number isn't mapped", async () => {
+    expect((await g().search("Riverbanks Zoo, 500 Wildlife Pkwy, West Columbia, SC 29210"))[0]).toMatchObject({ label: "Riverbanks Zoo" });
+  });
+
+  test("a short Plus Code is completed from its town even with the state after it", async () => {
+    expect((await g().search("XX6C+W8 Columbia, South Carolina"))[0]).toMatchObject({ detail: "Plus Code, near Columbia" });
+  });
+
+  test("a first 'St' is Saint, not Street: a named thing, not a street", async () => {
+    files["geocode/find/keys/m.json"] = { mar: 1 };
+    files["geocode/find/mar.json"] = [["St Mary's School", "School", -81.03, 34.0, 10, "Columbia"]];
+    files["geocode/addr/keys/m.json"] = { mai: 2, mea: 2, mar: 1 };
+    files["geocode/addr/mar.json"] = [["St Mary's Mews", "Columbia, 29201", [["", -81.03, 34.01]]]];
+    expect((await g().search("st marys school columbia"))[0]).toMatchObject({ label: "St Mary's School" });
+    expect((await g().search("St Mary's Mews, Columbia"))[0]).toMatchObject({ label: "St Mary's Mews", kind: "street" });
+  });
+
+  test("a street filed under the town typed beats the number on one in a town nearby", async () => {
+    // Queens Road in Columbia has 391; one filed under Lexington (near Columbia) has 12
+    files["geocode/addr/que.json"] = [
+      ["Queens Road", "Lexington, 29072", [["12", -81.2, 33.98]]],
+      ["Queens Road", "Columbia, 29205", [["391", -81.0, 34.0]]],
+    ];
+    const r = await g().search("12 Queens Road, Columbia");
+    expect(r[0]).toMatchObject({ label: "Queens Road", detail: "Street (no number 12 on our map), Columbia, 29205" });
+    expect(r.map((x) => x.label)).toContain("12 Queens Road");
+  });
+
+  test("a number typed matches whole numbers only", async () => {
+    files["geocode/find/keys/w.json"] = { wel: 1, wil: 1 };
+    expect((await g().search("50 wildlife")).map((r) => r.label)).not.toContain("Riverbanks Zoo"); // its context has 500
   });
 
   test("a town nobody has heard of doesn't hide the street", async () => {

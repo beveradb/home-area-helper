@@ -171,7 +171,8 @@ export const streetWords = (text: string): string[] =>
 
 /** Every query word must start a word of the row; "of" and "the" may be left out. */
 function matchesAll(query: string[], words: string[]): boolean {
-  return query.every((t) => STOP.has(t) || words.some((w) => w.startsWith(t)));
+  // a number typed is a whole number: "12" isn't "121-147"
+  return query.every((t) => STOP.has(t) || words.some((w) => (/^\d+$/.test(t) ? w === t : w.startsWith(t))));
 }
 
 /** Words in the name beyond those typed: among equal matches, "University of South Carolina" before its campuses. */
@@ -391,9 +392,21 @@ export class Geocoder {
     const tokens = streetWords(query);
     const keyWords = tokens.filter((t) => t.length >= 3 && !STOP.has(t));
     if (!keyWords.length) return [];
+    const [first, ...after] = query.split(",");
+    const head = streetWords(first);
+    const town = streetWords(after.join(" "));
     const out: { result: PlaceResult; score: number }[] = [];
     for (const e of await this.rows<NameEntry>(meta.findKeys, meta.find, keyWords)) {
-      if (!matchesAll(tokens, streetWords(`${e[0]} ${e[5]} ${e[6] ?? ""}`))) continue;
+      if (!matchesAll(tokens, streetWords(`${e[0]} ${e[5]} ${e[6] ?? ""}`))) {
+        // "Riverbanks Zoo, Columbia": the parts after the first comma may name a place near it
+        // that its own context (a street, another town) doesn't mention. The name must answer
+        // the first part ("Fleet, Hampshire" is not Hampshire Health Consulting near Fleet).
+        if (!town.length || !matchesAll(head, streetWords(`${e[0]} ${e[6] ?? ""}`))) continue;
+        const left = town.filter((t) => !STOP.has(t) && !matchesAll([t], streetWords(`${e[0]} ${e[5]} ${e[6] ?? ""}`)));
+        if (!left.length || left.some((t) => /\d/.test(t))) continue;
+        const near = await this.placesNamed(left);
+        if (!near.some((p) => km(p.at, [e[2], e[3]]) <= p.km)) continue;
+      }
       out.push({
         result: { label: e[0], detail: [e[1], e[5]].filter(Boolean).join(", "), kind: "poi", at: [e[2], e[3]] },
         // words its context accounts for ("…, 1620 College St, Columbia") don't count against the name
@@ -410,7 +423,7 @@ export class Geocoder {
    * a place close to it (people write the post town or village, which often isn't the town the
    * map files the street under). Streets elsewhere still come back, after those.
    */
-  private async addresses(query: string, around?: LngLat): Promise<{ result: PlaceResult; inTown: boolean; townNamed: boolean }[]> {
+  private async addresses(query: string, around?: LngLat): Promise<{ result: PlaceResult; inTown: boolean; townNamed: boolean; town: number }[]> {
     const meta = this.opts.find;
     if (!meta) return [];
     const parsed = splitAddress(query);
@@ -418,10 +431,12 @@ export class Geocoder {
     // ZIP codes are a hint about where (handled by the caller), not words to match
     const street = typed.filter((w) => !/^\d{5}$/.test(w) || (!parsed && typed.indexOf(w) === 0));
     const rest = (parsed?.rest ?? []).filter((w) => !/^\d{5}$/.test(w));
+    // kinds of street typed after a name: a first "St" is Saint ("St Mary's Menston")
+    const types = street.filter((w, i) => i > 0 && STREET_TYPES.has(w));
     // a street on its own is only looked for when the words say it's a street ("south" doesn't)
-    if (!parsed && !street.some((w) => STREET_TYPES.has(w) || STREETISH.has(w))) return [];
+    if (!parsed && !types.length && !street.some((w, i) => i > 0 && STREETISH.has(w))) return [];
     // "Bank Foot station", "Gipsy Hill station": a kind of place, not a street, unless one is named
-    if (!parsed && street.some((w) => KIND_HINTS[w]) && !street.some((w) => STREET_TYPES.has(w))) return [];
+    if (!parsed && street.some((w) => KIND_HINTS[w]) && !types.length) return [];
     const usable = street.filter((w) => (w.length >= 3 || /^\d+$/.test(w)) && !STOP.has(w));
     const core = usable.filter((w) => !GENERIC_STREET.has(w));
     const keyWords = core.length ? core : usable;
@@ -429,22 +444,7 @@ export class Geocoder {
     // the rarest words may be the town ("main st columbia", "3 sweet hill drive bury st edmunds"):
     // the street is in one of the next shards
     const rows = await this.rows<StreetRow>(meta.addrKeys, meta.addr, keyWords, 3);
-    const townCache = new Map<string, Promise<{ at: LngLat; km: number }[]>>();
-    // places of that name, the best-fitting only ("Manchester", not "Manchester Square")
-    const towns = (words: string[]) => {
-      const key = words.join(" ");
-      let p = townCache.get(key);
-      if (!p) {
-        p = this.scoredNames(key).then((s) => {
-          // whole words: "gipsy" is not Gipsyville; "newcastle" is Newcastle upon Tyne
-          const places = s.filter((x) => PLACE_KINDS.has(x.result.kind) && startsWithWords(streetWords(x.result.label), words));
-          const best = Math.floor((places[0]?.score ?? 0) / 1e9);
-          return places.filter((x) => Math.floor(x.score / 1e9) === best).slice(0, 12).map((x) => ({ at: x.result.at, km: TOWN_KM[x.result.kind] ?? 6 }));
-        });
-        townCache.set(key, p);
-      }
-      return p;
-    };
+    const towns = (words: string[]) => this.placesNamed(words);
     const scored = await Promise.all(
       rows.map(async (r) => {
         const nameWords = streetWords(r[0]);
@@ -452,7 +452,7 @@ export class Geocoder {
         // matched on a real word of its name, not only "station" or "university"
         if (!inName.some((t) => keyWords.includes(t) && !KIND_HINTS[t])) return null;
         // a kind of street typed must be the street's kind ("main st" isn't Main Avenue)
-        if (street.some((t) => STREET_TYPES.has(t) && !nameWords.includes(t))) return null;
+        if (types.some((t) => !nameWords.includes(t))) return null;
         const left = [...street.filter((t) => !inName.includes(t)), ...rest].filter((t) => !STOP.has(t) && !GENERIC_STREET.has(t) && !KIND_HINTS[t]);
         const at = this.streetPoint(r);
         if (!at) return null;
@@ -491,7 +491,7 @@ export class Geocoder {
       const townNamed = inTown && named;
       if (parsed && number) {
         const approx = number.approx ? "Address (approximate position)" : "Address";
-        return { result: { label: `${number.label} ${name}`, detail: [approx, ctx].filter(Boolean).join(", "), kind: "address", at: number.at }, inTown, townNamed };
+        return { result: { label: `${number.label} ${name}`, detail: [approx, ctx].filter(Boolean).join(", "), kind: "address", at: number.at }, inTown, townNamed, town };
       }
       // the street itself, at the address nearest the number asked for (or its middle one)
       let where = at;
@@ -502,8 +502,29 @@ export class Geocoder {
         where = [mid[1], mid[2]];
       }
       const detail = parsed ? `Street (no number ${parsed.number} on our map)` : "Street";
-      return { result: { label: name, detail: [detail, ctx].filter(Boolean).join(", "), kind: "street", at: where }, inTown, townNamed };
+      return { result: { label: name, detail: [detail, ctx].filter(Boolean).join(", "), kind: "street", at: where }, inTown, townNamed, town };
     });
+  }
+
+  private placeCache = new Map<string, Promise<{ at: LngLat; km: number }[]>>();
+  /**
+   * Places a town part of what was typed may name, each with how far from it still counts as in
+   * it. Whole words only, and the best-fitting only: "manchester" is Manchester, not Manchester
+   * Square; "gipsy" is not Gipsyville.
+   */
+  private placesNamed(words: string[]): Promise<{ at: LngLat; km: number }[]> {
+    const key = words.join(" ");
+    let p = this.placeCache.get(key);
+    if (!p) {
+      p = this.scoredNames(key).then((s) => {
+        const places = s.filter((x) => PLACE_KINDS.has(x.result.kind) && startsWithWords(streetWords(x.result.label), words));
+        const best = Math.floor((places[0]?.score ?? 0) / 1e9);
+        return places.filter((x) => Math.floor(x.score / 1e9) === best).slice(0, 12).map((x) => ({ at: x.result.at, km: TOWN_KM[x.result.kind] ?? 6 }));
+      });
+      p.catch(() => this.placeCache.delete(key));
+      this.placeCache.set(key, p);
+    }
+    return p;
   }
 
   /** A house number on a street: mapped, or placed along its block from the Census ranges. */
@@ -557,7 +578,14 @@ export class Geocoder {
     let label: string | undefined;
     let detail: string | undefined;
     if (p.kind === "short-plus-code") {
-      const ref = p.locality ? (await this.names(p.locality, 1))[0] : undefined;
+      // "XX6C+W8 Columbia, South Carolina": the town, without its state (the longest run of
+      // words from the start that names a place)
+      let ref: PlaceResult | undefined;
+      const words = cleanQuery(p.locality).split(/[\s,]+/).filter(Boolean);
+      for (let n = words.length; n > 0 && !ref; n--) {
+        const typed = words.slice(0, n).join(" ");
+        ref = (await this.names(typed, 8)).find((r) => PLACE_KINDS.has(r.kind) && startsWithWords(streetWords(r.label), streetWords(typed)));
+      }
       at = recoverPlusCode(p.code, ref?.at ?? this.opts.centre ?? [0, 0]);
       label = p.code;
       // the town it was completed from, so a wrong guess is visible
@@ -613,9 +641,12 @@ export class Geocoder {
     const [addresses, scored] = await Promise.all([this.addresses(nameQuery, around), this.scoredText(nameQuery, around)]);
     // exact addresses in the town asked for first; then streets, those in that town first
     // ("Thompson Close, Maltby" is that street before an access point in Ilford named after one)
-    // (a street there without the number comes first only when no address there has it)
-    const hasAddress = addresses.some((a) => a.inTown && a.result.kind === "address");
-    const first = (a: (typeof addresses)[number]) => (hasAddress ? a.inTown && a.result.kind === "address" : a.townNamed);
+    // (a street there without the number comes first only when no address there has it; and a
+    // street filed under that town beats one in a town nearby: Leeds, not Huddersfield)
+    const tier = Math.max(0, ...addresses.filter((a) => a.inTown).map((a) => a.town));
+    const top = addresses.filter((a) => a.inTown && a.town === tier);
+    const hasAddress = top.some((a) => a.result.kind === "address");
+    const first = (a: (typeof addresses)[number]) => a.inTown && a.town === tier && (hasAddress ? a.result.kind === "address" : a.townNamed);
     const exact = addresses.filter(first).map((a) => a.result);
     const streets = addresses.filter((a) => !first(a)).sort((a, b) => Number(b.inTown) - Number(a.inTown)).map((a) => a.result);
     // a good name match ("Columbia" the city) beats a street named after it
@@ -624,7 +655,10 @@ export class Geocoder {
     // street in that town, unless it's at the address given (a building, then its address)
     const partial = scored.filter((s) => s.score >= 2e9 && s.partial).map((s) => s.result);
     const weak = scored.filter((s) => s.score < 2e9).map((s) => s.result);
-    const building = exact[0]?.kind === "address" ? [...strong, ...partial].find((p) => p.kind === "poi" && km(p.at, exact[0].at) < 0.05) : undefined;
+    // a named thing at the address or on the street given ("Prisma Health Richland Hospital, 5
+    // Medical Park Rd, Columbia") leads: it's what was copied
+    const reach = exact[0]?.kind === "address" ? 0.05 : 0.6;
+    const building = exact[0] ? [...strong, ...partial].find((p) => p.kind !== "street" && km(p.at, exact[0].at) < reach) : undefined;
     const order = [...(building ? [building] : []), ...exact, ...strong, ...partial];
     for (const r of [...order, ...streets.slice(0, 3), ...weak]) {
       if (results.length >= 8) break;
@@ -637,7 +671,7 @@ export class Geocoder {
   /** Gazetteer and named things together, best first. Comma parts after the first narrow it down. */
   private async scoredText(text: string, around?: LngLat): Promise<{ result: PlaceResult; score: number; partial?: boolean }[]> {
     const words = text.replace(/,/g, " ");
-    let [names, finds]: { result: PlaceResult; score: number; partial?: boolean }[][] = await Promise.all([this.scoredNames(words, around), this.scoredFind(words, around)]);
+    let [names, finds]: { result: PlaceResult; score: number; partial?: boolean }[][] = await Promise.all([this.scoredNames(words, around), this.scoredFind(text, around)]);
     // "Welsh Humanities Building, 1620 College St, Columbia": the whole may match nothing, the first part will
     if (!names.length && !finds.length && text.includes(",")) {
       const first = text.split(",")[0];
