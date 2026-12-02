@@ -74,7 +74,7 @@ Homes for sale or to rent inside a polygon, for regions whose portals take no dr
 |---|---|
 | Public address | `https://listings.homearea.info` (HomeFanless2 Cloudflare tunnel → `http://homearea-listings:8080`) |
 | Host | hf2 (`ssh homefanless2local`), Compose project `/home/andrew/services`, container `homearea-listings`, volume `homearea-listings-data` (SQLite cache and counters) |
-| Secrets | `/home/andrew/services/homearea-listings.env` on hf2 (mode 600, not in git): `TURNSTILE_SECRET`, `SESSION_KEY`, `NTFY_TOKEN`; optional `RENTCAST_KEY` |
+| Secrets | `/home/andrew/services/homearea-listings.env` on hf2 (mode 600, not in git): `TURNSTILE_SECRET`, `SESSION_KEY`, `NTFY_TOKEN`, `RENTCAST_KEY` (set 2026-12-01 from `RENTCAST_API_KEY` in the Mac clone's git-ignored `.envrc`) |
 | Human check | Cloudflare Turnstile widget "homearea listings" (personal account). Site key `0x4AAAAAAGaPe-iw1hojtmwr` (public); hostnames `homearea.info`, `localhost`, `127.0.0.1` |
 | Alerts | ntfy topic `homelab-andrew`: a source blocked, a budget past 80%, all sources down |
 

@@ -29,3 +29,8 @@ engine/bench/tune-*
 
 # Impeccable reference images (downloaded craft-bar boards, not project assets)
 app/.impeccable/reference/
+
+# local environment (holds secrets such as RENTCAST_API_KEY)
+.envrc
+.env
+.env.*
