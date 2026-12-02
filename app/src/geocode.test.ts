@@ -364,6 +364,24 @@ describe("named things and addresses (the find index)", () => {
   });
 });
 
+test("words that are Object's own property names don't break search", async () => {
+  const { streetWords } = await import("./geocode");
+  expect(streetWords("constructor toString valueOf __proto__ hasOwnProperty")).toEqual(["constructor", "tostring", "valueof", "proto", "hasownproperty"]);
+  const files: Record<string, unknown> = {
+    "geocode/addr/keys/c.json": { con: 1 },
+    "geocode/addr/con.json": [["Constructor Way", "Valueof, 12345", [["76", 0, 0]]]],
+    "geocode/names/co.json": [["Constructor", "constructor", 0, 0, 1, ""]],
+  };
+  const fetchFn = (async (url: string) => {
+    const body = files[String(url).replace("https://data.test/x/", "")];
+    return { ok: body !== undefined, status: body === undefined ? 404 : 200, json: async () => body } as Response;
+  }) as unknown as typeof fetch;
+  const find = { find: "geocode/find/{key}.json", findKeys: "geocode/find/keys/{c}.json", addr: "geocode/addr/{key}.json", addrKeys: "geocode/addr/keys/{c}.json" };
+  const g = new Geocoder("https://data.test/x", fetchFn, { find });
+  await expect(g.search("76 constructor way, tostring")).resolves.toBeInstanceOf(Array);
+  await expect(g.search("constructor")).resolves.toBeInstanceOf(Array);
+});
+
 describe("query clean-up", () => {
   test("country and state parts after a comma are dropped, the first part never is", async () => {
     const { cleanQuery, splitAddress } = await import("./geocode");

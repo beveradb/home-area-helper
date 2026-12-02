@@ -1,6 +1,6 @@
 import type { LngLat } from "@homearea/engine";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { formatPoint } from "../coords";
+import { formatPoint, inBBox } from "../coords";
 import { type FoundElsewhere, regionAt, searchElsewhere } from "../data/elsewhere";
 import type { PlaceResult } from "../geocode";
 import { useApp, useWords } from "../state/store";
@@ -56,6 +56,7 @@ export function PlaceSearch({ label, value, placed, onPick, role, onFocus, hint,
   const around = useAround();
   const canLocate = typeof navigator !== "undefined" && "geolocation" in navigator;
   const manifestName = useApp((s) => s.manifest?.name);
+  const bbox = useApp((s) => s.manifest?.bbox);
   const regionName = regions?.find((r) => r.id === regionId)?.name ?? manifestName ?? "this area";
   const [text, setText] = useState(value);
   // the results and the text they answer: while they differ, a search is under way
@@ -144,7 +145,15 @@ export function PlaceSearch({ label, value, placed, onPick, role, onFocus, hint,
         if (n !== locateSeq.current) return;
         setLocating(null);
         const at: LngLat = [Math.round(pos.coords.longitude * 1e5) / 1e5, Math.round(pos.coords.latitude * 1e5) / 1e5];
-        // through the same path as typed coordinates, so a point in another region is offered there
+        // here: used at once (a second tap on the coordinates was easy to miss on a phone)
+        if (bbox && inBBox(at, bbox)) {
+          setOpen(false);
+          setUnchosen(false);
+          setText(formatPoint(at));
+          onPick({ label: formatPoint(at), detail: "Where you are now", kind: "point", at });
+          return;
+        }
+        // elsewhere: through the same path as typed coordinates, so another region is offered
         setText(formatPoint(at));
         setOpen(true);
       },

@@ -8,7 +8,7 @@ const LISTINGS_PORT = 8797;
 export default defineConfig({
   testDir: "e2e",
   testMatch: /.*\.spec\.ts/,
-  testIgnore: /prod\.spec\.ts/,
+  testIgnore: [/prod\.spec\.ts/, /live\//],
   timeout: 60_000,
   retries: process.env.CI ? 1 : 0,
   use: { baseURL: `http://localhost:${APP_PORT}`, trace: "retain-on-failure" },

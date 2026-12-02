@@ -99,7 +99,14 @@ describe.skipIf(!DATA)(`search corpus against ${DATA}`, () => {
       const geo = geocoderFor(manifest, base);
       const cases: CorpusCase[] = readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l));
       const t0 = Date.now();
-      const results = await pool(cases, 8, (c) => geo.search(c.q).catch(() => [] as PlaceResult[]));
+      // a search that throws is a bug, not an empty answer: counted, listed, and failed on
+      const errors: { q: string; error: string }[] = [];
+      const results = await pool(cases, 8, (c) =>
+        geo.search(c.q).catch((e: unknown) => {
+          errors.push({ q: c.q, error: String(e) });
+          return [] as PlaceResult[];
+        }),
+      );
       const scores = scoreCases(cases, results);
       const all = scoreCases(cases.map((c) => ({ ...c, cat: "all" })), results)[0];
       const lines = [...scores, all].map((s) => `${s.cat.padEnd(28)} ${String(s.n).padStart(4)}  top1 ${pct(s.top1)}  top5 ${pct(s.top5)}  empty ${String(s.empty).padStart(3)}  median ${s.medianKm ?? "-"} km`);
@@ -108,7 +115,8 @@ describe.skipIf(!DATA)(`search corpus against ${DATA}`, () => {
       const misses = cases
         .map((c, i) => ({ ...c, got: results[i].slice(0, 3).map((r) => ({ label: r.label, detail: r.detail, kind: r.kind, km: Math.round(km(r.at, c.at) * 100) / 100 })) }))
         .filter((c, i) => !results[i].slice(0, c.top ?? 1).some((r) => answers(c, r)));
-      writeFileSync(join(DIR, "results", `${entry.id}.json`), JSON.stringify({ data: entry.path, scores: [...scores, all], misses }, null, 1));
+      writeFileSync(join(DIR, "results", `${entry.id}.json`), JSON.stringify({ data: entry.path, scores: [...scores, all], errors, misses }, null, 1));
+      expect(errors, "searches that threw").toEqual([]);
       const floor = thresholds[entry.id] ?? {};
       const below = [...scores, all].filter((s) => floor[s.cat] !== undefined && s.top1 < floor[s.cat]).map((s) => `${s.cat} ${pct(s.top1)} < ${pct(floor[s.cat])}`);
       expect(below, "categories below their floor").toEqual([]);

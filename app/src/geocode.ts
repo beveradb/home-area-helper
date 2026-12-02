@@ -25,6 +25,12 @@ export type NearEntry = [name: string, kind: string, lon: number, lat: number, r
 /** `alt`: other names it goes by, "; "-separated ("USC"); newer data only */
 type NameEntry = [name: string, kind: string, lon: number, lat: number, rank: number, ctx: string, alt?: string];
 
+/**
+ * A lookup table with no prototype: a word from the data ("constructor", "toString") must never
+ * find Object's own properties. (Found by comparing against Photon: a street word crashed search.)
+ */
+const table = <T,>(o: Record<string, T>): Record<string, T> => Object.assign(Object.create(null) as Record<string, T>, o);
+
 /** How well a row's name, or any of its other names, answers the query. */
 function bestFit(query: string[], e: NameEntry): number {
   const names = [e[0], ...(e[6] ? e[6].split("; ") : [])];
@@ -43,7 +49,7 @@ function contextFit(query: string[], e: NameEntry): number {
   );
 }
 
-const KIND_LABEL: Record<string, string> = {
+const KIND_LABEL: Record<string, string> = table({
   city: "City",
   town: "Town",
   village: "Village",
@@ -54,13 +60,13 @@ const KIND_LABEL: Record<string, string> = {
   station: "Station",
   university: "University",
   hospital: "Hospital",
-};
+});
 
 /** Words that describe a kind of place rather than name it: used to rank, not to match. */
-const KIND_HINTS: Record<string, string> = {
+const KIND_HINTS: Record<string, string> = table({
   station: "station", railway: "station", rail: "station", train: "station",
   hospital: "hospital", university: "university", uni: "university",
-};
+});
 
 const FULL_PC = /\b([A-Z]{1,2}\d[A-Z\d]?)\s*(\d[A-Z]{2})\b/i;
 /** A whole US ZIP code as typed, with or without the +4. */
@@ -130,13 +136,13 @@ export function placeInRanges(n: number, ranges: NonNullable<StreetRow[3]>): Lng
 }
 
 /** Abbreviations people type, spelled out. Keep in step with pipeline/hah/find.py. */
-export const STREET_WORDS: Record<string, string> = {
+export const STREET_WORDS: Record<string, string> = table({
   st: "street", rd: "road", ave: "avenue", av: "avenue", blvd: "boulevard", dr: "drive", ln: "lane", ct: "court",
   pl: "place", hwy: "highway", pkwy: "parkway", cir: "circle", ter: "terrace", sq: "square", cres: "crescent",
   gdns: "gardens", gr: "grove", cl: "close", mt: "mount", trl: "trail", xing: "crossing", expy: "expressway",
   fwy: "freeway", n: "north", s: "south", e: "east", w: "west", ne: "northeast", nw: "northwest", se: "southeast",
   sw: "southwest",
-};
+});
 /** Kinds of street and directions: never the word to look a street up by when it has another. */
 const GENERIC_STREET = new Set(
   ("street road avenue boulevard drive lane court place highway parkway circle terrace square crescent gardens " +
@@ -249,7 +255,7 @@ function startsWithWords(words: string[], typed: string[]): boolean {
 }
 
 /** How far from a named place a street can be and still be "in" it, km. */
-const TOWN_KM: Record<string, number> = { city: 20, town: 10 };
+const TOWN_KM: Record<string, number> = table({ city: 20, town: 10 });
 
 /** Kilometres between two points, near enough for ranking. */
 function km(a: LngLat, b: LngLat): number {
@@ -270,7 +276,7 @@ export class Geocoder {
     private readonly opts: GeocoderOptions = {},
   ) {
     this.zip = opts.postcode === "us-zip";
-    this.kindLabel = opts.locale === "en-US" ? { ...KIND_LABEL, neighbourhood: "Neighborhood" } : KIND_LABEL;
+    this.kindLabel = opts.locale === "en-US" ? table({ ...KIND_LABEL, neighbourhood: "Neighborhood" }) : KIND_LABEL;
   }
 
   private getJSON<T>(path: string): Promise<T | null> {
