@@ -199,8 +199,8 @@ def sc_street(r: dict, abbreviate: bool) -> str:
     fields = [(f, (r.get(f) or "").strip()) for f in ("St_PreMod", "St_PreDir", "St_PreTyp", "St_PreSep", "St_Name", "St_PosTyp", "St_PosDir", "St_PosMod")]
     for i, (f, v) in enumerate(fields):
         # Horry County fills St_PreMod with the name's first letters ("LAM" before "LAMPWICK")
-        nxt = next((w for _, w in fields[i + 1 :] if w and w != "null"), "")
-        if not v or v == "null" or (f == "St_PreMod" and nxt.upper().startswith(v.upper())):
+        later = [w.upper() for _, w in fields[i + 1 :] if w and w != "null"]
+        if not v or v == "null" or (f == "St_PreMod" and any(w.startswith(v.upper()) for w in later)):
             continue
         if abbreviate and f in ("St_PreDir", "St_PosTyp", "St_PosDir") and v.upper() in USPS:
             parts.append(USPS[v.upper()])

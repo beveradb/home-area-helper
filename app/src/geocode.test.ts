@@ -299,6 +299,25 @@ describe("named things and addresses (the find index)", () => {
     expect((await g().search("50 wildlife")).map((r) => r.label)).not.toContain("Riverbanks Zoo"); // its context has 500
   });
 
+  test("a whole name beats streets that share a word with it; a town comes after the street, not before", async () => {
+    files["geocode/find/keys/h.json"] = { hum: 1, hun: 1 };
+    files["geocode/find/hun.json"] = [["Hunting Island State Park", "Park", -80.45, 32.37, 100, ""]];
+    files["geocode/addr/keys/h.json"] = { hun: 1 };
+    files["geocode/addr/hun.json"] = [["Hunting Lane", "Wilmington Island, 31411", [["", -81.03, 31.94]]]];
+    files["geocode/names/wi.json"] = [["Wilmington Island", "town", -81.0, 31.95, 15000, ""]];
+    expect((await g().search("Hunting Island State Park"))[0]).toMatchObject({ label: "Hunting Island State Park" });
+    // "island" comes before "lane" here, so it isn't Hunting Lane's town
+    expect((await g().search("island hunting lane")).map((r) => r.label)).not.toContain("Hunting Lane");
+  });
+
+  test("a place merely on the street isn't put first: 'King Street Charleston' is the street", async () => {
+    files["geocode/addr/keys/k.json"] = { kin: 1 };
+    files["geocode/addr/kin.json"] = [["King Street", "Charleston, 29401", [["", -79.935, 32.784]]]];
+    files["geocode/find/keys/k.json"] = { kin: 1 };
+    files["geocode/find/kin.json"] = [["Kings Courtyard Inn", "Hotel", -79.933, 32.7796, 50, "198 King Street, Charleston"]];
+    expect((await g().search("King Street Charleston"))[0]).toMatchObject({ label: "King Street", kind: "street" });
+  });
+
   test("a town nobody has heard of doesn't hide the street", async () => {
     const r = await g().search("1620 College St, Nowhereville");
     expect(r.map((x) => x.label)).toContain("1620 College Street");

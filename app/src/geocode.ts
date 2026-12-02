@@ -169,11 +169,21 @@ const UNIT_PART = /^(?:flat|apt|apartment|unit|suite|ste|room|floor|#)\s*\S*$/i;
 /** A house number at the start of an address: "1620", "12a", "10-12", "4/2". */
 const HOUSE_NUMBER = /^(\d+[a-z]?(?:\s*[-/]\s*\d+[a-z]?)?)\s+(.+)$/i;
 
+/** Ordinals spelled out, as numbers: "Sixteenth Ave" is OSM's "16th Avenue". */
+const ORDINALS = table(
+  Object.fromEntries(
+    ("first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth " +
+      "sixteenth seventeenth eighteenth nineteenth twentieth")
+      .split(" ")
+      .map((w, i) => [w, `${i + 1}${i + 1 === 1 ? "st" : i + 1 === 2 ? "nd" : i + 1 === 3 ? "rd" : "th"}`]),
+  ),
+);
+
 export const streetWords = (text: string): string[] =>
   normalise(text)
     .split(" ")
     .filter(Boolean)
-    .map((w) => STREET_WORDS[w] ?? w);
+    .map((w) => STREET_WORDS[w] ?? ORDINALS[w] ?? w);
 
 /** Every query word must start a word of the row; "of" and "the" may be left out. */
 function matchesAll(query: string[], words: string[]): boolean {
@@ -439,13 +449,16 @@ export class Geocoder {
     const rest = (parsed?.rest ?? []).filter((w) => !/^\d{5}$/.test(w));
     // kinds of street typed after a name: a first "St" is Saint ("St Mary's Menston")
     const types = street.filter((w, i) => i > 0 && STREET_TYPES.has(w));
+    const firstType = street.findIndex((w, i) => i > 0 && STREET_TYPES.has(w));
     // a street on its own is only looked for when the words say it's a street ("south" doesn't)
     if (!parsed && !types.length && !street.some((w, i) => i > 0 && STREETISH.has(w))) return [];
     // "Bank Foot station", "Gipsy Hill station": a kind of place, not a street, unless one is named
     if (!parsed && street.some((w) => KIND_HINTS[w]) && !types.length) return [];
     const usable = street.filter((w) => (w.length >= 3 || /^\d+$/.test(w)) && !STOP.has(w));
     const core = usable.filter((w) => !GENERIC_STREET.has(w));
-    const keyWords = core.length ? core : usable;
+    // "185 park cir branchville": with commas missing, the only core word may be the town, so
+    // words like "park" and "hill" are looked up too (never kinds of street or directions)
+    const keyWords = core.length ? [...core, ...usable.filter((w) => STREETISH.has(w) && core.length < 3)] : usable;
     if (!keyWords.length) return [];
     // the rarest words may be the town ("main st columbia", "3 sweet hill drive bury st edmunds"):
     // the street is in one of the next shards
@@ -454,11 +467,20 @@ export class Geocoder {
     const scored = await Promise.all(
       rows.map(async (r) => {
         const nameWords = streetWords(r[0]);
-        const inName = street.filter((t) => nameWords.some((w) => w.startsWith(t)));
+        // whole words, except the last word typed, which may be unfinished ("sweet" isn't Sweetbank)
+        const last = street.length - 1;
+        const inName = street.filter((t, i) => nameWords.some((w) => (i === last && !parsed?.rest.length ? w.startsWith(t) : w === t)));
         // matched on a real word of its name, not only "station" or "university"
         if (!inName.some((t) => keyWords.includes(t) && !KIND_HINTS[t])) return null;
-        // a kind of street typed must be the street's kind ("main st" isn't Main Avenue)
-        if (types.some((t) => !nameWords.includes(t))) return null;
+        // a kind of street typed must be the street's kind ("main st" isn't Main Avenue). With
+        // commas, every one typed; without, the first, which ends the street's part ("3 sweet
+        // hill drive bury st edmunds": "St" there is the town's)
+        if (parsed?.rest.length ? types.some((t) => !nameWords.includes(t)) : firstType > 0 && !nameWords.includes(street[firstType])) return null;
+        // without commas, a town comes after the street ("main st columbia"), never before it
+        // ("Holland Park School" is not School Field in a hamlet called Holland)
+        const lastInName = Math.max(...inName.map((t) => street.lastIndexOf(t)));
+        const before = parsed?.rest.length ? [] : street.filter((t, i) => i < lastInName && !inName.includes(t) && !STOP.has(t) && !GENERIC_STREET.has(t) && !KIND_HINTS[t]);
+        if (before.length) return null;
         const left = [...street.filter((t) => !inName.includes(t)), ...rest].filter((t) => !STOP.has(t) && !GENERIC_STREET.has(t) && !KIND_HINTS[t]);
         const at = this.streetPoint(r);
         if (!at) return null;
@@ -657,6 +679,8 @@ export class Geocoder {
     const streets = addresses.filter((a) => !first(a)).sort((a, b) => Number(b.inTown) - Number(a.inTown)).map((a) => a.result);
     // a good name match ("Columbia" the city) beats a street named after it
     const strong = scored.filter((s) => s.score >= 2e9 && !s.partial).map((s) => s.result);
+    // a name matched whole ("Hunting Island State Park"): before streets that only share a word
+    const whole = scored.filter((s) => s.score >= 3e9 && !s.partial).map((s) => s.result);
     // matched by the first part only ("Thompson Close" of "Thompson Close, Maltby"): after the
     // street in that town, unless it's at the address given (a building, then its address)
     const partial = scored.filter((s) => s.score >= 2e9 && s.partial).map((s) => s.result);
@@ -664,8 +688,10 @@ export class Geocoder {
     // a named thing at the address or on the street given ("Prisma Health Richland Hospital, 5
     // Medical Park Rd, Columbia") leads: it's what was copied
     const reach = exact[0]?.kind === "address" ? 0.05 : 0.6;
-    const building = exact[0] ? [...strong, ...partial].find((p) => p.kind !== "street" && km(p.at, exact[0].at) < reach) : undefined;
-    const order = [...(building ? [building] : []), ...exact, ...strong, ...partial];
+    // (only a name typed in full, or Google's "Name, address": not a hotel that is merely on King Street)
+    const building = exact[0] ? [...whole, ...partial].find((p) => p.kind !== "street" && km(p.at, exact[0].at) < reach) : undefined;
+    const numbered = exact.filter((r) => r.kind === "address");
+    const order = [...(building ? [building] : []), ...numbered, ...whole, ...exact, ...strong, ...partial];
     for (const r of [...order, ...streets.slice(0, 3), ...weak]) {
       if (results.length >= 8) break;
       if (results.some((x) => normalise(x.label) === normalise(r.label) && near(x.at, r.at))) continue;

@@ -163,7 +163,7 @@
 {"q": "121 saddle horn dr mccormick sc 29835", "cat": "address-typed", "at": [-82.28083, 33.88923], "km": 0.3, "src": "sc-ng911-statewide", "county": "McCormick County"}
 {"q": "3024 Intracoastal View Dr", "cat": "address-street-only", "at": [-79.77186, 32.84886], "km": 0.3, "src": "sc-ng911-statewide", "county": "Charleston County", "top": 5}
 {"q": "13011 Augusta Ct, Indian Land, SC 29707, USA", "cat": "address-google", "at": [-80.8491, 34.93384], "km": 0.3, "src": "sc-ng911-statewide", "county": "Lancaster County"}
-{"q": "1300 Oce South Ocean Boulevard, Myrtle Beach", "cat": "address", "at": [-78.89982, 33.67545], "km": 0.3, "src": "sc-ng911-statewide", "county": "Horry County"}
+{"q": "1300 South Ocean Boulevard, Myrtle Beach", "cat": "address", "at": [-78.89982, 33.67545], "km": 0.3, "src": "sc-ng911-statewide", "county": "Horry County"}
 {"q": "133 main st summerton sc 29148", "cat": "address-typed", "at": [-80.34982, 33.60826], "km": 0.3, "src": "sc-ng911-statewide", "county": "Clarendon County"}
 {"q": "10293 Capewood Rd", "cat": "address-street-only", "at": [-82.27019, 34.73304], "km": 0.3, "src": "sc-ng911-statewide", "county": "Greenville County", "top": 5}
 {"q": "3119 Land Grant Dr, Timmonsville, SC 29161, USA", "cat": "address-google", "at": [-79.84114, 34.1437], "km": 0.3, "src": "sc-ng911-statewide", "county": "Florence County"}
@@ -189,7 +189,7 @@
 {"q": "343 Robin Helton Dr, Boiling Springs, SC 29316, USA", "cat": "address-google", "at": [-81.95785, 35.02196], "km": 0.3, "src": "sc-ng911-statewide", "county": "Spartanburg County"}
 {"q": "219 Dixie Street, Leesville", "cat": "address", "at": [-81.42727, 33.92193], "km": 0.3, "src": "sc-ng911-statewide", "county": "Lexington County"}
 {"q": "112 underwood dr lexington sc 29072", "cat": "address-typed", "at": [-81.17445, 34.02845], "km": 0.3, "src": "sc-ng911-statewide", "county": "Lexington County"}
-{"q": "861 348 Highway 348", "cat": "address-street-only", "at": [-78.82878, 34.00567], "km": 0.3, "src": "sc-ng911-statewide", "county": "Horry County", "top": 5}
+{"q": "861 Highway 348", "cat": "address-street-only", "at": [-78.82878, 34.00567], "km": 0.3, "src": "sc-ng911-statewide", "county": "Horry County", "top": 5}
 {"q": "310 Durham Dr, Greenville, SC 29615, USA", "cat": "address-google", "at": [-82.26803, 34.85309], "km": 0.3, "src": "sc-ng911-statewide", "county": "Greenville County"}
 {"q": "400326 Rhett Street, Greenville", "cat": "address", "at": [-82.40802, 34.84479], "km": 0.3, "src": "sc-ng911-statewide", "county": "Greenville County"}
 {"q": "690 wise ferry rd lexington sc 29072", "cat": "address-typed", "at": [-81.29371, 34.01503], "km": 0.3, "src": "sc-ng911-statewide", "county": "Lexington County"}
@@ -221,7 +221,7 @@
 {"q": "639 Meadow Bend Dr, York, SC 29745, USA", "cat": "address-google", "at": [-81.15684, 34.99135], "km": 0.3, "src": "sc-ng911-statewide", "county": "York County"}
 {"q": "6300305 Grain Way Southwest, Aiken", "cat": "address", "at": [-81.71991, 33.51492], "km": 0.3, "src": "sc-ng911-statewide", "county": "Aiken County"}
 {"q": "2143 smith rd clover sc 29710", "cat": "address-typed", "at": [-81.262, 35.0503], "km": 0.3, "src": "sc-ng911-statewide", "county": "York County"}
-{"q": "6606 Oce N Ocean Blvd", "cat": "address-street-only", "at": [-78.824, 33.73675], "km": 0.3, "src": "sc-ng911-statewide", "county": "Horry County", "top": 5}
+{"q": "6606 N Ocean Blvd", "cat": "address-street-only", "at": [-78.824, 33.73675], "km": 0.3, "src": "sc-ng911-statewide", "county": "Horry County", "top": 5}
 {"q": "104 Willow Run, North Augusta, SC 29841, USA", "cat": "address-google", "at": [-81.96014, 33.50032], "km": 0.3, "src": "sc-ng911-statewide", "county": "Aiken County"}
 {"q": "2117 McKenzie Road, Ninety Six", "cat": "address", "at": [-82.03899, 34.10972], "km": 0.3, "src": "sc-ng911-statewide", "county": "Greenwood County"}
 {"q": "206 williams st taylors sc 29687", "cat": "address-typed", "at": [-82.36021, 34.91366], "km": 0.3, "src": "sc-ng911-statewide", "county": "Greenville County"}
@@ -390,7 +390,7 @@
 {"q": "2856 Ebinwood Road, Rock Hill", "cat": "address", "at": [-81.03218, 34.97443], "km": 0.3, "src": "sc-ng911-statewide", "county": "York County"}
 {"q": "148 majestic ct lexington sc 29072", "cat": "address-typed", "at": [-81.19523, 34.01447], "km": 0.3, "src": "sc-ng911-statewide", "county": "Lexington County"}
 {"q": "1971 Augusta Hwy", "cat": "address-street-only", "at": [-81.32155, 33.01631], "km": 0.3, "src": "sc-ng911-statewide", "county": "Allendale County", "top": 5}
-{"q": "1629 544 Highway 544, Conway, SC 29526, USA", "cat": "address-google", "at": [-79.02035, 33.77301], "km": 0.3, "src": "sc-ng911-statewide", "county": "Horry County"}
+{"q": "1629 Highway 544, Conway, SC 29526, USA", "cat": "address-google", "at": [-79.02035, 33.77301], "km": 0.3, "src": "sc-ng911-statewide", "county": "Horry County"}
 {"q": "1520 Main Street, Columbia", "cat": "address", "at": [-81.03516, 34.00594], "km": 0.3, "src": "sc-ng911-statewide", "county": "Richland County"}
 {"q": "215 fell pt charleston sc 29492", "cat": "address-typed", "at": [-79.89035, 32.87378], "km": 0.3, "src": "sc-ng911-statewide", "county": "Berkeley County"}
 {"q": "108 Russell Ave", "cat": "address-street-only", "at": [-82.38873, 34.86348], "km": 0.3, "src": "sc-ng911-statewide", "county": "Greenville County", "top": 5}
@@ -428,7 +428,7 @@
 {"q": "624 Tailwater Bend", "cat": "address-street-only", "at": [-81.16607, 34.0385], "km": 0.3, "src": "sc-ng911-statewide", "county": "Lexington County", "top": 5}
 {"q": "2406 Capital Club Way, Apt 202, Indian Land, SC 29707, USA", "cat": "address-google", "at": [-80.86683, 35.00727], "km": 0.3, "src": "sc-ng911-statewide", "county": "Lancaster County"}
 {"q": "401 Wolf Creek School Road, Pickens", "cat": "address", "at": [-82.72645, 34.8747], "km": 0.3, "src": "sc-ng911-statewide", "county": "Pickens County"}
-{"q": "1701 oce n ocean blvd north myrtle beach sc 29582", "cat": "address-typed", "at": [-78.65242, 33.82584], "km": 0.3, "src": "sc-ng911-statewide", "county": "Horry County"}
+{"q": "1701 n ocean blvd north myrtle beach sc 29582", "cat": "address-typed", "at": [-78.65242, 33.82584], "km": 0.3, "src": "sc-ng911-statewide", "county": "Horry County"}
 {"q": "215 Black Pine Ct", "cat": "address-street-only", "at": [-81.17112, 33.98237], "km": 0.3, "src": "sc-ng911-statewide", "county": "Lexington County", "top": 5}
 {"q": "426 S Fairview Ave Extension, Spartanburg, SC 29302, USA", "cat": "address-google", "at": [-81.90746, 34.94654], "km": 0.3, "src": "sc-ng911-statewide", "county": "Spartanburg County"}
 {"q": "1576 Sunnyside Drive, Columbia", "cat": "address", "at": [-80.99389, 34.01726], "km": 0.3, "src": "sc-ng911-statewide", "county": "Richland County"}
