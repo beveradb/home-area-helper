@@ -173,7 +173,14 @@ def test_build_geocode_writes_zips_and_places(cache, tmp_path, monkeypatch):
     with zipfile.ZipFile(gaz, "w") as zf:
         zf.writestr("gaz.txt", "GEOID|INTPTLAT|INTPTLONG\n29401|32.779312|-79.935431\n99501|61.2|-149.9\n")
     monkeypatch.setenv("HAH_OSM_PBF", str(Path(__file__).parent / "fixtures/e2e/peterborough.osm.pbf"))
+    # the Census address ranges come from 154 county downloads: one block stands in for them
+    from hah import tiger
+
+    seen_bbox = []
+    monkeypatch.setattr(tiger, "read_ranges", lambda bbox: seen_bbox.append(bbox) or [("Joan St", "29203", 609, 699, -0.25, 52.57, -0.24, 52.57)])
     meta = us_sc.build_geocode(tmp_path)
+    assert seen_bbox == [us_sc.REGION["bbox"]]
+    assert meta["addressRanges"] == 1
     assert meta["postcodes"] == 1 and meta["outwards"] == 1 and meta["names"] > 0
     assert json.loads((tmp_path / "geocode/pc/294.json").read_text()) == {"29401": [-79.93543, 32.77931]}
     assert json.loads((tmp_path / "geocode/geocode-meta.json").read_text()) == meta
