@@ -194,6 +194,8 @@ input:focus-visible, select:focus-visible { border-color: var(--action); outline
 .suggestions li.hi, .suggestions li:hover { background: var(--action-soft); }
 .suggestions li.none { cursor: default; color: var(--ink-2); background: none; }
 .s-label { font-weight: 700; }
+/* the last query's rows while the next answer comes: visible, not choosable */
+.suggestions li.stale { opacity: 0.55; cursor: progress; }
 .s-detail { font-size: var(--t1); color: var(--ink-2); }
 .suggestions li.s-group { min-height: 0; padding: 0.6rem 0.85rem 0.15rem; cursor: default; background: none; font-size: var(--t1); font-weight: 700; color: var(--ink-2); border-top: 1px solid var(--rule); text-wrap: balance; }
 .suggestions li.s-group:first-child { border-top: 0; }

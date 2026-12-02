@@ -120,8 +120,11 @@ export function PlaceSearch({ label, value, placed, onPick, role, onFocus, hint,
   const nothing = !!current && !items.length && !notes.length && !offMap.length;
   const showList = open && (q ? edited && q.length >= 2 : canLocate);
 
+  // rows still showing from the last query can be seen but not chosen until this one answers
+  const stale = !!shown && shown !== current;
   const choose = (item: Item) => {
     if (item.type === "locate") return locate();
+    if (stale) return;
     setOpen(false);
     setUnchosen(false);
     if (item.type === "move" && role !== "check") {
@@ -200,7 +203,7 @@ export function PlaceSearch({ label, value, placed, onPick, role, onFocus, hint,
           } else if (e.key === "ArrowUp") {
             e.preventDefault();
             setHi((h) => Math.max(h - 1, 0));
-          } else if (e.key === "Enter" && showList && items[hi]) {
+          } else if (e.key === "Enter" && showList && items[hi] && (!stale || items[hi].type === "locate")) {
             e.preventDefault();
             choose(items[hi]);
           } else if (e.key === "Escape") {
@@ -229,7 +232,8 @@ export function PlaceSearch({ label, value, placed, onPick, role, onFocus, hint,
                 id={optionId(i)}
                 role="option"
                 aria-selected={i === hi}
-                className={i === hi ? "hi" : ""}
+                aria-disabled={stale && item.type !== "locate" ? true : undefined}
+                className={[i === hi ? "hi" : "", stale && item.type !== "locate" ? "stale" : ""].filter(Boolean).join(" ")}
                 onMouseDown={(e) => {
                   e.preventDefault();
                   choose(item);

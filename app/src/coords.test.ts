@@ -112,3 +112,23 @@ describe("edge cases (from review)", () => {
     expect(parsePlace("https://www.google.com/maps/search/?api=1&query=100%25%20Pure")).toEqual({ kind: "text", text: "100% Pure" });
   });
 });
+
+describe("edge cases (second review)", () => {
+  test("whole-number pairs with a comma, signs or not", () => {
+    expect(parsePlace("34, -81")).toMatchObject({ kind: "point", at: [-81, 34] });
+    expect(parsePlace("34,81")).toMatchObject({ kind: "point" });
+    expect(parsePlace("12 34")).toBeNull();
+  });
+
+  test("only real map sites, and their own short links", () => {
+    expect(parsePlace("https://notgoogle.example/?q=33.9,-81.0")).toBeNull();
+    expect(parsePlace("https://maps.app.goo.gl.example/x")).toBeNull();
+    expect(parsePlace("https://www.google.co.uk/maps?q=51.5,-0.12")).toMatchObject({ kind: "point", at: [-0.12, 51.5] });
+    expect(parsePlace("https://maps.app.goo.gl/x")).toEqual({ kind: "short-link" });
+  });
+
+  test("a geo: link that names its place in q", () => {
+    expect(parsePlace("geo:0,0?q=34,-81(Columbia)")).toEqual({ kind: "point", at: [-81, 34], label: "Columbia" });
+    expect(parsePlace("geo:0,0?q=1620+College+St")).toEqual({ kind: "text", text: "1620 College St" });
+  });
+});

@@ -194,6 +194,13 @@ describe("named things and addresses (the find index)", () => {
     expect(r).toMatchObject({ label: "XX6C+W8", detail: "Plus Code, near Columbia", kind: "point" });
   });
 
+  test("two searches at once each rank around their own spot", async () => {
+    const geo = g();
+    const [nearCol, nearChs] = await Promise.all([geo.search("starbucks", [-81.03, 34.0]), geo.search("starbucks", [-79.93, 32.78])]);
+    expect(nearCol[0].detail).toBe("Cafe, Columbia");
+    expect(nearChs[0].detail).toBe("Cafe, Charleston");
+  });
+
   test("a town still beats things named after it", async () => {
     expect((await g().search("columbia"))[0]).toMatchObject({ label: "Columbia", kind: "city" });
   });

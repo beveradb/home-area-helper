@@ -165,3 +165,36 @@ def test_town_context_reaches_its_full_distance_far_north():
     grid, cell = _towns_grid([["Lerwick", "town", -1.145, 60.155, 7000]])
     # 14 km west at 60 degrees north is three 0.25-degree cells away in longitude
     assert _nearest_town(grid, cell, -1.40, 60.155) == "Lerwick"
+
+
+def test_distant_streets_never_share_a_group_even_when_numbers_interleave():
+    places = [["London", "city", -0.12, 51.5, 9_000_000]]
+    a, b = (-0.2, 51.55), (0.05, 51.45)
+    rows = group_streets([
+        ("High Street", "10", "London", "N1", *a),
+        ("High Street", "10", "London", "SE9", *b),
+        ("High Street", "12", "London", "SE9", b[0] + 0.0003, b[1]),
+        ("High Street", "12", "London", "N1", a[0] + 0.0003, a[1]),
+    ], places)
+    by_code = {r[1]: sorted(n[0] for n in r[2]) for r in rows}
+    assert by_code == {"London, N1": ["10", "12"], "London, SE9": ["10", "12"]}
+
+
+def test_a_duplicate_place_gives_its_other_names_to_the_one_kept():
+    from hah.geocode import dedupe
+    kept = dedupe([
+        ["University of South Carolina", "university", -81.044, 33.986, 15000],
+        ["University of South Carolina", "university", -81.040, 33.990, 15000, "USC"],  # the campus outline
+    ])
+    assert len(kept) == 1 and kept[0][2:4] == [-81.044, 33.986] and kept[0][5] == "USC"
+
+
+def test_prefilter_cache_is_per_source_path(tmp_path, monkeypatch):
+    from hah import find
+    a, b = tmp_path / "a" / "x.osm.pbf", tmp_path / "b" / "x.osm.pbf"
+    for p in (a, b):
+        p.parent.mkdir()
+        p.write_bytes(b"x")
+    monkeypatch.setattr(find.shutil, "which", lambda _: "/usr/bin/osmium")
+    monkeypatch.setattr(find.subprocess, "run", lambda cmd, check: open(cmd[cmd.index("-o") + 1], "wb").write(b"ok"))
+    assert find.prefilter(a, tmp_path / "w") != find.prefilter(b, tmp_path / "w")

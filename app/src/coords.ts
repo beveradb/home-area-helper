@@ -28,21 +28,22 @@ function point(lat: number, lng: number, label?: string): ParsedPlace | null {
 
 const round = (v: number) => Math.round(v * 1e6) / 1e6;
 
-/** "33.9988, -81.0245", "33.9988 -81.0245", "33.9988° N, 81.0245° W", "(33.99, -81.02)". */
+/** "33.9988, -81.0245", "33.9988 -81.0245", "33.9988° N, 81.0245° W", "(33.99, -81.02)", "34, -81". */
 function decimalPair(text: string): ParsedPlace | null {
-  const re = new RegExp(String.raw`^\(?\s*(${NUM})\s*°?\s*([NSns])?\s*[,;\s]\s*(${NUM})\s*°?\s*([EWew])?\s*\)?$`);
+  const re = new RegExp(String.raw`^\(?\s*(${NUM})\s*°?\s*([NSns])?\s*(?:([,;])|\s)\s*(${NUM})\s*°?\s*([EWew])?\s*\)?$`);
   const m = re.exec(text.trim());
-  // "12 34" is more likely the start of something else: coordinates have decimals or N/S/E/W
-  if (!m || (!/[.]/.test(m[1] + m[3]) && !m[2] && !m[4] && !/;|\d,\d/.test(m[0]))) return null;
-  // a decimal comma only counts when the two numbers are split by a space or semicolon
-  const a = parseFloat(m[1].replace(",", "."));
-  const b = parseFloat(m[3].replace(",", "."));
-  let lat = /s/i.test(m[2] ?? "") ? -Math.abs(a) : a;
-  let lng = /w/i.test(m[4] ?? "") ? -Math.abs(b) : b;
-  if (!m[2] && !m[4] && !okLat(lat) && okLat(lng)) [lat, lng] = [lng, lat]; // written longitude first
+  if (!m) return null;
+  const [, n1, h1, sep, n2, h2] = m;
+  // "12 34" is more likely the start of something else: coordinates have decimals, N/S/E/W, or a comma between them
+  if (!/[.]/.test(n1 + n2) && !h1 && !h2 && !sep) return null;
+  const a = parseFloat(n1.replace(",", "."));
+  const b = parseFloat(n2.replace(",", "."));
+  let lat = /s/i.test(h1 ?? "") ? -Math.abs(a) : a;
+  let lng = /w/i.test(h2 ?? "") ? -Math.abs(b) : b;
+  if (!h1 && !h2 && !okLat(lat) && okLat(lng)) [lat, lng] = [lng, lat]; // written longitude first
   const p = point(lat, lng);
   // with no letters to say which is which, either order may be meant: the caller checks both
-  if (p?.kind === "point" && !m[2] && !m[4] && okLat(lng) && okLng(lat)) p.alt = [round(lat), round(lng)];
+  if (p?.kind === "point" && !h1 && !h2 && okLat(lng) && okLng(lat)) p.alt = [round(lat), round(lng)];
   return p;
 }
 
@@ -62,13 +63,34 @@ function dms(text: string): ParsedPlace | null {
   return point(lat, lng);
 }
 
-const SHORT_LINK = /^(?:https?:\/\/)?(?:maps\.app\.goo\.gl|goo\.gl\/maps|g\.co\/kgs|maps\.apple\/p|osm\.org\/go)\b/i;
+/** Short links, by host and path: only the map site itself knows where they lead. */
+const SHORT_LINKS: [RegExp, RegExp][] = [
+  [/^maps\.app\.goo\.gl$/, /./],
+  [/^goo\.gl$/, /^\/maps\b/],
+  [/^g\.co$/, /^\/kgs\b/],
+  [/^maps\.apple$/, /^\/p\b/],
+  [/^osm\.org$/, /^\/go\b/],
+];
+/** The map sites whose links are read: the whole host, or a subdomain of it. */
+const MAP_HOST = /(?:^|\.)(?:google\.[a-z]{2,3}(?:\.[a-z]{2})?|apple\.com|openstreetmap\.org|osm\.org|bing\.com|here\.com|waze\.com)$/;
 
 /** A link from a map site: the point in it, or the place it names. */
 function mapLink(text: string): ParsedPlace | null {
   const t = text.trim();
-  if (SHORT_LINK.test(t)) return { kind: "short-link" };
   if (/^geo:/i.test(t)) {
+    // geo:0,0?q=34,-81(Columbia) names its place in q; geo:34,-81 is the point itself
+    const q = /[?&]q=([^&]*)/i.exec(t)?.[1];
+    if (q) {
+      let v = q;
+      try {
+        v = decodeURIComponent(q.replace(/\+/g, " "));
+      } catch {
+        // read as it is
+      }
+      const c = /^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*(?:\((.*)\))?\s*$/.exec(v);
+      if (c) return point(+c[1], +c[2], c[3]?.trim() || undefined);
+      return v.trim() ? { kind: "text", text: v.trim() } : null;
+    }
     const m = /^geo:(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/i.exec(t);
     return m ? point(+m[1], +m[2]) : null;
   }
@@ -78,7 +100,9 @@ function mapLink(text: string): ParsedPlace | null {
   } catch {
     return null;
   }
-  if (!/\./.test(url.hostname) || !/(google|goo\.gl|apple|openstreetmap|osm\.org|bing|here\.com|waze)/i.test(url.hostname)) return null;
+  const host = url.hostname.toLowerCase();
+  if (SHORT_LINKS.some(([h, path]) => h.test(host) && path.test(url.pathname))) return { kind: "short-link" };
+  if (!MAP_HOST.test(host)) return null;
   let whole = url.href;
   try {
     whole = decodeURIComponent(url.href);

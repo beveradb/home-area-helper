@@ -22,6 +22,7 @@ against the row (``app/src/geocode.ts``). Street words are expanded the same way
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
@@ -175,7 +176,10 @@ def prefilter(pbf: Path, work: Path) -> Path:
     extract, so the Python pass is quick. Cached beside the extract until it changes."""
     if not shutil.which("osmium"):
         return pbf  # osmium-tool isn't installed: the Python pass reads everything, slowly
-    out = work / f"{pbf.stem}.find.osm.pbf"
+    # named after the source's full path as well as its name: two extracts called the same in
+    # different folders (HAH_OSM_PBF) never share a cache
+    tag = hashlib.sha1(str(pbf.resolve()).encode()).hexdigest()[:8]
+    out = work / f"{pbf.stem}.{tag}.find.osm.pbf"
     if out.exists() and out.stat().st_mtime >= pbf.stat().st_mtime:
         return out
     work.mkdir(parents=True, exist_ok=True)
@@ -278,13 +282,18 @@ def _number_key(n: str) -> tuple[int, str]:
     return (int(m.group()) if m else 1 << 30, n)
 
 
+NEAR_DEG = 0.012  # about 1 km: addresses on one street are never this far from the rest of it
+
+
 def group_streets(addresses, places: list[list]) -> list[list]:
     """One row per street and town: ``[street, context, [[number, lon, lat], ...]]``. The town is
     the address's own city, or the nearest place; the context adds the postcode or ZIP code most
     of its addresses share, so "29208" or "CB2" narrows it down."""
     grid, cell = _towns_grid(places)
-    # two streets of one name in one town (two High Streets in London) stay two: an address goes
-    # to the group that doesn't have its number yet, or has it at the same spot (a repeat mapping)
+    # two streets of one name in one town (two High Streets in London) stay two. Where a street
+    # is is decided first: an address joins a group whose addresses come within NEAR_DEG of it
+    # (a street is a line of them), and only then is its number checked: the same number at the
+    # same spot is a repeat mapping, at another spot a different street.
     streets: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for street, number, city, postcode, lon, lat in addresses:
         town = city or _nearest_town(grid, cell, lon, lat)
@@ -292,13 +301,18 @@ def group_streets(addresses, places: list[list]) -> list[list]:
         groups = streets[key]
         s = None
         for g in groups:
+            w, so, e, n = g["box"]
+            if not (w - NEAR_DEG <= lon <= e + NEAR_DEG and so - NEAR_DEG <= lat <= n + NEAR_DEG):
+                continue
             have = g["nums"].get(number)
             if have is None or (abs(have[1] - lon) < 0.003 and abs(have[2] - lat) < 0.002):
                 s = g
                 break
         if s is None:
-            s = {"name": street, "town": town, "codes": defaultdict(int), "nums": {}}
+            s = {"name": street, "town": town, "codes": defaultdict(int), "nums": {}, "box": [lon, lat, lon, lat]}
             groups.append(s)
+        b = s["box"]
+        s["box"] = [min(b[0], lon), min(b[1], lat), max(b[2], lon), max(b[3], lat)]
         if postcode:
             s["codes"][postcode.upper()] += 1
         s["nums"].setdefault(number, [number, lon, lat])

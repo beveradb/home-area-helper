@@ -189,14 +189,23 @@ DEDUPE_DEG = {"city": 0.12, "town": 0.06, "village": 0.03}
 def dedupe(entries: list[list]) -> list[list]:
     """Drop repeats of the same name+kind nearby (station mapped as node and area, a city as a
     point and a boundary). Points come before areas, so the point people put on the map is kept."""
-    seen: dict[tuple[str, str], list[tuple[float, float]]] = defaultdict(list)
     out = []
+    kept: dict[tuple[str, str], list[list]] = defaultdict(list)
     for e in sorted(entries, key=lambda e: -e[4]):
         key = (normalise(e[0]), e[1])
         r = DEDUPE_DEG.get(e[1], 0.015)
-        if any(abs(e[2] - lo) < r and abs(e[3] - la) < r * 0.66 for lo, la in seen[key]):
+        twin = next((k for k in kept[key] if abs(e[2] - k[2]) < r and abs(e[3] - k[3]) < r * 0.66), None)
+        if twin is not None:
+            # the repeat may carry the other names ("USC" on the campus outline, not its point)
+            if len(e) > 5 and e[5]:
+                names = [n for n in (twin[5].split("; ") if len(twin) > 5 and twin[5] else []) if n]
+                names += [n for n in e[5].split("; ") if n and n not in names]
+                if len(twin) > 5:
+                    twin[5] = "; ".join(names)
+                else:
+                    twin.append("; ".join(names))
             continue
-        seen[key].append((e[2], e[3]))
+        kept[key].append(e)
         out.append(e)
     return out
 

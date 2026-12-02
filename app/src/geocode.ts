@@ -173,8 +173,6 @@ const near = (a: LngLat, b: LngLat) => Math.abs(a[0] - b[0]) < 0.004 && Math.abs
 
 export class Geocoder {
   private cache = new Map<string, Promise<unknown>>();
-  /** where the person is searching around, if anywhere: nearer things rank a little higher */
-  private bias: LngLat | undefined;
   private readonly zip: boolean;
   private readonly kindLabel: Record<string, string>;
   constructor(
@@ -221,8 +219,8 @@ export class Geocoder {
   }
 
   /** Up to 2,000 rank points for being close to where the person is searching (none beyond ~100 km). */
-  private closeness(at: LngLat): number {
-    return this.bias ? 2000 * Math.exp(-km(at, this.bias) / 15) : 0;
+  private closeness(at: LngLat, around?: LngLat): number {
+    return around ? 2000 * Math.exp(-km(at, around) / 15) : 0;
   }
 
   private nameResult(e: NameEntry): PlaceResult {
@@ -239,7 +237,7 @@ export class Geocoder {
     return (await this.scoredNames(query)).slice(0, limit).map((s) => s.result);
   }
 
-  private async scoredNames(query: string): Promise<{ result: PlaceResult; score: number }[]> {
+  private async scoredNames(query: string, around?: LngLat): Promise<{ result: PlaceResult; score: number }[]> {
     const all = normalise(query).split(" ").filter(Boolean);
     const hinted = all.map((t) => KIND_HINTS[t]).find(Boolean);
     // hint words only count when they aren't the whole query ("station" alone still searches)
@@ -254,7 +252,7 @@ export class Geocoder {
       // "university of south carolina" is that university before its branch campuses; a hint
       // word ("station") puts that kind first among equally good names
       const fit = bestFit(all.map((t) => STREET_WORDS[t] ?? t), e) || bestFit(tokens.map((t) => STREET_WORDS[t] ?? t), e);
-      out.push({ result: this.nameResult(e), score: fit * 1e9 + (hinted && e[1] === hinted ? 5e8 : 0) + e[4] + this.closeness([e[2], e[3]]) - 50 * extraWords(all, e[0]) });
+      out.push({ result: this.nameResult(e), score: fit * 1e9 + (hinted && e[1] === hinted ? 5e8 : 0) + e[4] + this.closeness([e[2], e[3]], around) - 50 * extraWords(all, e[0]) });
     }
     return out.sort((a, b) => b.score - a.score);
   }
@@ -299,7 +297,7 @@ export class Geocoder {
   }
 
   /** Every other named thing: shops, offices, schools, parks, campus buildings... */
-  private async scoredFind(query: string): Promise<{ result: PlaceResult; score: number }[]> {
+  private async scoredFind(query: string, around?: LngLat): Promise<{ result: PlaceResult; score: number }[]> {
     const meta = this.opts.find;
     if (!meta) return [];
     const tokens = streetWords(query);
@@ -310,14 +308,14 @@ export class Geocoder {
       if (!matchesAll(tokens, streetWords(`${e[0]} ${e[5]} ${e[6] ?? ""}`))) continue;
       out.push({
         result: { label: e[0], detail: [e[1], e[5]].filter(Boolean).join(", "), kind: "poi", at: [e[2], e[3]] },
-        score: bestFit(tokens, e) * 1e9 + e[4] + this.closeness([e[2], e[3]]) - 50 * extraWords(tokens, e[0]),
+        score: bestFit(tokens, e) * 1e9 + e[4] + this.closeness([e[2], e[3]], around) - 50 * extraWords(tokens, e[0]),
       });
     }
     return out.sort((a, b) => b.score - a.score);
   }
 
   /** "1620 College St", or a street on its own ("college street"). */
-  private async addresses(query: string): Promise<PlaceResult[]> {
+  private async addresses(query: string, around?: LngLat): Promise<PlaceResult[]> {
     const meta = this.opts.find;
     if (!meta) return [];
     const parsed = splitAddress(query);
@@ -334,7 +332,7 @@ export class Geocoder {
     const streets = rows
       .filter((r) => matchesAll(street, streetWords(`${r[0]} ${r[1]}`)) && matchesAll(rest, streetWords(r[1])))
       .map((r) => ({ r, fit: nameFit(street, r[0]) }))
-      .sort((a, b) => b.fit - a.fit || this.streetCloseness(b.r) - this.streetCloseness(a.r) || b.r[2].length - a.r[2].length);
+      .sort((a, b) => b.fit - a.fit || this.streetCloseness(b.r, around) - this.streetCloseness(a.r, around) || b.r[2].length - a.r[2].length);
     const out: PlaceResult[] = [];
     for (const { r } of streets) {
       const [name, ctx, nums] = r;
@@ -357,9 +355,9 @@ export class Geocoder {
     return out.sort((a, b) => Number(b.kind === "address") - Number(a.kind === "address"));
   }
 
-  private streetCloseness(r: StreetRow): number {
+  private streetCloseness(r: StreetRow, around?: LngLat): number {
     const n = r[2][Math.floor(r[2].length / 2)];
-    return n ? this.closeness([n[1], n[2]]) : 0;
+    return n ? this.closeness([n[1], n[2]], around) : 0;
   }
 
   /**
@@ -378,7 +376,7 @@ export class Geocoder {
   }
 
   /** A point read from coordinates, a map link or a Plus Code; flagged when it's off this region's map. */
-  private async point(text: string): Promise<PlaceResult[] | null> {
+  private async point(text: string, around?: LngLat): Promise<PlaceResult[] | null> {
     const p = parsePlace(text);
     if (!p) return null;
     if (p.kind === "short-link")
@@ -391,7 +389,7 @@ export class Geocoder {
           note: true,
         },
       ];
-    if (p.kind === "text") return this.search(p.text, this.bias);
+    if (p.kind === "text") return this.search(p.text, around);
     let at: LngLat | null;
     let label: string | undefined;
     let detail: string | undefined;
@@ -418,10 +416,10 @@ export class Geocoder {
    * looking at), so the Starbucks nearby comes before one across the state.
    */
   async search(query: string, around?: LngLat): Promise<PlaceResult[]> {
-    this.bias = around;
     const raw = query.trim();
     if (raw.length < 2) return [];
-    const pt = await this.point(raw);
+    // `around` is passed down, not kept: two searches at once each rank around their own spot
+    const pt = await this.point(raw, around);
     if (pt) return pt;
     const q = cleanQuery(raw);
     const results: PlaceResult[] = [];
@@ -444,7 +442,7 @@ export class Geocoder {
       }
     }
     if (nameQuery.trim().length < 2) return results;
-    const [addresses, scored] = await Promise.all([this.addresses(nameQuery), this.scoredText(nameQuery)]);
+    const [addresses, scored] = await Promise.all([this.addresses(nameQuery, around), this.scoredText(nameQuery, around)]);
     const exact = addresses.filter((a) => a.kind === "address");
     const streets = addresses.filter((a) => a.kind !== "address");
     // a good name match ("Columbia" the city) beats a street named after it
@@ -459,13 +457,13 @@ export class Geocoder {
   }
 
   /** Gazetteer and named things together, best first. Comma parts after the first narrow it down. */
-  private async scoredText(text: string): Promise<{ result: PlaceResult; score: number }[]> {
+  private async scoredText(text: string, around?: LngLat): Promise<{ result: PlaceResult; score: number }[]> {
     const words = text.replace(/,/g, " ");
-    let [names, finds] = await Promise.all([this.scoredNames(words), this.scoredFind(words)]);
+    let [names, finds] = await Promise.all([this.scoredNames(words, around), this.scoredFind(words, around)]);
     // "Welsh Humanities Building, 1620 College St, Columbia": the whole may match nothing, the first part will
     if (!names.length && !finds.length && text.includes(",")) {
       const first = text.split(",")[0];
-      [names, finds] = await Promise.all([this.scoredNames(first), this.scoredFind(first)]);
+      [names, finds] = await Promise.all([this.scoredNames(first, around), this.scoredFind(first, around)]);
     }
     return [...names, ...finds].sort((a, b) => b.score - a.score);
   }

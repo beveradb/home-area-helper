@@ -160,3 +160,26 @@ test("emptying the box after a search leaves Use where I am now unchosen", async
   await u.keyboard("{Enter}");
   expect(getCurrentPosition).not.toHaveBeenCalled();
 });
+
+test("Enter while the next answer is coming doesn't choose a row from the last one", async () => {
+  const u = userEvent.setup();
+  const onPick = vi.fn();
+  let release: ((r: PlaceResult[]) => void) | null = null;
+  useApp.setState({
+    geocoder: { search: (q: string) => (q.startsWith("colu") ? Promise.resolve([{ label: "Columbia", detail: "City", kind: "city", at: [-81, 34] }]) : new Promise((r) => (release = r))) } as never,
+    regions,
+    regionId: "us-sc",
+  });
+  render(<PlaceSearch label="Where?" value="" placed={false} onPick={onPick} role="target" />);
+  const input = screen.getByRole("combobox", { name: "Where?" });
+  await u.type(input, "colu");
+  await screen.findByRole("option", { name: /Columbia/ });
+  await u.clear(input);
+  await u.type(input, "green");
+  await u.keyboard("{Enter}");
+  expect(onPick).not.toHaveBeenCalled();
+  expect(input).toHaveValue("green");
+  await vi.waitFor(() => expect(release).not.toBeNull());
+  release!([{ label: "Greenville", detail: "City", kind: "city", at: [-82.4, 34.85] }]);
+  expect(await screen.findByRole("option", { name: /Greenville/ })).not.toHaveAttribute("aria-disabled");
+});
