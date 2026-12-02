@@ -200,7 +200,13 @@ def publish(out_root: Path, region: str, version: str | None, *, prune: bool = T
     entry = {"id": region, "name": manifest["name"], "version": version, "path": prefix, "bbox": manifest["bbox"],
              "publishedAt": dt.datetime.now(dt.UTC).isoformat(timespec="seconds")}
     previous = [r for r in index.get("regions", []) if r["id"] == region]
-    index["regions"] = [r for r in index.get("regions", []) if r["id"] != region] + [entry]
+    # a republished region keeps its place in the list (the app's fallback is the first region);
+    # a new one goes at the end
+    regions = index.get("regions", [])
+    if previous:
+        index["regions"] = [entry if r["id"] == region else r for r in regions]
+    else:
+        index["regions"] = regions + [entry]
     if previous and previous[0]["path"] != prefix:
         entry["previous"] = previous[0]["path"]
     elif previous and previous[0].get("previous"):

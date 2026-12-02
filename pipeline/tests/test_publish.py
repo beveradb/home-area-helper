@@ -115,6 +115,15 @@ def test_publish_flips_pointer_keeps_other_regions_and_records_previous(r2, tmp_
     gb = next(r for r in idx["regions"] if r["id"] == "gb")
     assert gb["path"] == "gb/2026-11-28" and gb["previous"] == "gb/2026-10-01"
     assert r2.copies == ["hahr2:homearea-data/gb/2026-11-28"] * 2
+    # republishing keeps the region's place in the list (the app falls back to the first one)
+    assert [r["id"] for r in idx["regions"]] == ["us-sc", "gb"]
+
+
+def test_a_republished_region_stays_first_and_a_new_one_goes_last(r2, tmp_path):
+    r2.objects["regions.json"] = json.dumps({"regions": [{"id": "gb", "path": "gb/2026-10-01"}, {"id": "us-sc", "path": "us-sc/v1"}]})
+    r2.objects["gb/2026-10-01/manifest.json"] = "{}"
+    pub.publish(_built(tmp_path), "gb", None, prune=False)
+    assert [r["id"] for r in json.loads(r2.objects["regions.json"])["regions"]] == ["gb", "us-sc"]
 
 
 def test_publish_refuses_to_overwrite_a_published_version(r2, tmp_path):
