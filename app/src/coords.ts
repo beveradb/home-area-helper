@@ -28,9 +28,9 @@ function point(lat: number, lng: number, label?: string): ParsedPlace | null {
 
 const round = (v: number) => Math.round(v * 1e6) / 1e6;
 
-/** "33.9988, -81.0245", "33.9988 -81.0245", "33.9988° N, 81.0245° W", "(33.99, -81.02)", "34, -81". */
+/** "33.9988, -81.0245", "33.9988 -81.0245", "33.9988° N, 81.0245° W" (or º), "(33.99, -81.02)", "34, -81". */
 function decimalPair(text: string): ParsedPlace | null {
-  const re = new RegExp(String.raw`^\(?\s*(${NUM})\s*°?\s*([NSns])?\s*(?:([,;])|\s)\s*(${NUM})\s*°?\s*([EWew])?\s*\)?$`);
+  const re = new RegExp(String.raw`^\(?\s*(${NUM})\s*[°º]?\s*([NSns])?\s*(?:([,;])|\s)\s*(${NUM})\s*[°º]?\s*([EWew])?\s*\)?$`);
   const m = re.exec(text.trim());
   if (!m) return null;
   const [, n1, h1, sep, n2, h2] = m;
@@ -87,7 +87,7 @@ function mapLink(text: string): ParsedPlace | null {
       } catch {
         // read as it is
       }
-      const c = /^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*(?:\((.*)\))?\s*$/.exec(v);
+      const c = /^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*(?:\((.*)\))?\s*$/.exec(oneSpace(v));
       if (c) return point(+c[1], +c[2], c[3]?.trim() || undefined);
       return v.trim() ? { kind: "text", text: v.trim() } : null;
     }
@@ -115,7 +115,7 @@ function mapLink(text: string): ParsedPlace | null {
   if (pin) return point(+pin[1], +pin[2], name);
   for (const key of ["q", "query", "ll", "sll", "destination", "daddr", "center", "coordinate", "cp", "where1"]) {
     const v = url.searchParams.get(key);
-    const m = v && /^\s*(-?\d+(?:\.\d+)?)\s*[,~ ]\s*\+?(-?\d+(?:\.\d+)?)\s*$/.exec(v);
+    const m = v && /^\s*(-?\d+(?:\.\d+)?)\s*[,~ ]\s*\+?(-?\d+(?:\.\d+)?)\s*$/.exec(oneSpace(v));
     if (m) return point(+m[1], +m[2], name);
   }
   const mlat = url.searchParams.get("mlat");
@@ -223,7 +223,9 @@ export function recoverPlusCode(short: string, near: LngLat): LngLat | null {
   else if (near[1] - lat > res / 2) lat += res;
   if (lng - near[0] > res / 2) lng -= res;
   else if (near[0] - lng > res / 2) lng += res;
-  return [round(lng), round(lat)];
+  // across the antimeridian from the reference: back onto the map ([179, 10] near [-179, 10] was -181)
+  lng = ((((lng + 180) % 360) + 360) % 360) - 180;
+  return okLat(lat) ? [round(lng), round(lat)] : null;
 }
 
 function plusCode(text: string): ParsedPlace | null {
@@ -236,11 +238,25 @@ function plusCode(text: string): ParsedPlace | null {
   return null;
 }
 
+/**
+ * Runs of spaces as one. The patterns here allow spaces in several places next to each other,
+ * and a long run of them makes the regex engine try every way of sharing it out: "1", ten
+ * thousand spaces and "x" took longer than a minute before this (it was typed into a search box).
+ */
+const oneSpace = (s: string) => s.trim().replace(/\s+/g, " ");
+
+/** Longer than any way of writing a pair of coordinates (map links can be much longer). */
+const MAX_COORDS = 100;
+
 /** A place written as coordinates, a map link or a Plus Code; null for anything else. */
 export function parsePlace(text: string): ParsedPlace | null {
   const t = text.trim();
   if (t.length < 3) return null;
-  return mapLink(t) ?? plusCode(t) ?? decimalPair(t) ?? dms(t);
+  const link = mapLink(t);
+  if (link) return link;
+  const short = oneSpace(t);
+  if (short.length > MAX_COORDS) return null;
+  return plusCode(short) ?? decimalPair(short) ?? dms(short);
 }
 
 /** "33.99883, -81.02447" */

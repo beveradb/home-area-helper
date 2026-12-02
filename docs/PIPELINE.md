@@ -17,8 +17,9 @@ and never re-downloaded unless deleted.
 ```bash
 uv run hah build gb                       # all steps into pipeline/out/gb/
 uv run hah build gb --only zones roads    # selected steps
+uv run hah validate gb                    # data checks against the live version (runs after a full build)
 uv run hah serve                          # serve pipeline/out on http://localhost:8788 (Range + CORS)
-uv run hah publish gb                     # upload to R2, validate, make live
+uv run hah publish gb                     # validate, upload to R2, check it over HTTP, make live
 uv run hah rollback gb                    # point regions.json back at the previous version
 ```
 
@@ -55,6 +56,8 @@ from `HAH_CF_TOKEN`/`HAH_CF_ACCOUNT` or `PERSONAL_CLOUDFLARE_API_TOKEN`/`PERSONA
 (kept in the maintainer's local env file, never in the repo). The R2 S3 key pair is derived from the token
 (key id = token id, secret = sha256(token)).
 
+0. `hah validate` (see OPERATIONS.md): a failing build isn't published unless `--skip-validate`.
+   It writes `counts.json`, which is published, so the next build can be compared with it.
 1. Stage: `.json`/`.bin`/`.pbf` gzip-compressed (uploaded with `Content-Encoding: gzip`),
    PMTiles/images as-is. Build bookkeeping (`*-meta.json`) is skipped.
 2. `rclone copy` to `r2:homearea-data/gb/<version>/` with `Cache-Control: immutable`.

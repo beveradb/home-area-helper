@@ -1,0 +1,228 @@
+/**
+ * The people in PRODUCT.md, as scripts, against REAL data: the live site, or a local build of
+ * the app pointed at the live data host (playwright.live.config.ts). Every input is something
+ * a real person would type or paste, from a real place, and each journey checks a sanity bound
+ * on the answer, not exact polygons. Nightly (.github/workflows/nightly.yml) and after deploys.
+ *
+ * Nothing here presses "Show homes": the listings service and Turnstile are not exercised.
+ */
+import { expect, type Page, test } from "@playwright/test";
+
+const answer = (page: Page) => page.getByRole("heading", { level: 2, name: /areas? match|Nowhere matches yet/ });
+const cards = (page: Page) => page.locator(".area-list > li");
+const level = (page: Page, group: string, name: string) => page.getByRole("group", { name: group }).getByRole("radio", { name, exact: true });
+const show = (page: Page) => page.getByRole("button", { name: /^(Show (my|\d+) areas?|Working it out…)$/ });
+const place = (page: Page) => page.getByRole("combobox", { name: "Where do you need to get to?" });
+const tab = (page: Page, name: string) => page.getByRole("navigation", { name: "Sections" }).getByRole("button", { name: new RegExp(`^${name}`) });
+const remember = (page: Page, id: string) => page.addInitScript((region) => localStorage.setItem("homearea.region", region), id);
+
+/** Type what the person types, wait for suggestions, and pick the one they'd pick. */
+async function choose(page: Page, box: ReturnType<typeof place>, text: string, option: RegExp) {
+  await box.fill(text);
+  await page.getByRole("option", { name: option }).first().click({ timeout: 20_000 });
+}
+
+/** Minutes and destination from a "Why (not) here?" line: "18 min by bike to …". */
+async function minutesTo(page: Page, dest: RegExp): Promise<number> {
+  const line = page.getByRole("dialog").getByRole("listitem").filter({ hasText: dest }).first();
+  const text = (await line.textContent()) ?? "";
+  const m = /(\d+) min/.exec(text);
+  if (!m) throw new Error(`no minutes in: ${text}`);
+  return Number(m[1]);
+}
+
+/** Press Show and wait for the answer, logging how long it took (nightly runs keep the log). */
+async function showAndWait(page: Page, who: string) {
+  const t0 = Date.now();
+  await show(page).click();
+  await expect(answer(page)).toContainText(/areas? match/, { timeout: 120_000 });
+  console.log(`[timing] ${who}: first answer in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+}
+
+let offsite: string[];
+test.beforeEach(async ({ page }) => {
+  offsite = [];
+  page.on("pageerror", (e) => console.log("pageerror:", e.message));
+  page.on("request", (r) => {
+    const u = new URL(r.url());
+    if (["data:", "blob:"].includes(u.protocol)) return;
+    if (!/(^|\.)homearea\.info$|\.pages\.dev$|^localhost$|^127\.0\.0\.1$/.test(u.hostname)) offsite.push(r.url());
+  });
+});
+test.afterEach(() => {
+  // before "Show homes", nothing leaves the site
+  expect(offsite).toEqual([]);
+});
+
+test.describe("Andrew: moving from Britain to Columbia, bikes to the Welsh Humanities Building", () => {
+  test.use({ timezoneId: "America/New_York" });
+
+  test("pastes the building's Google address, wants walkable lower-hardship areas within 20 minutes, and checks his own street", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "Where are you looking?" })).toBeVisible();
+    await expect(page.locator(".option").first()).toContainText("South Carolina"); // the Americas: the US first
+    await page.locator(".option").first().click();
+    await page.getByRole("button", { name: /Yes, one place/ }).click();
+    await choose(page, place(page), "John R. Welsh Humanities Building, 1620 College St, Columbia, SC 29208", /Welsh Humanities/);
+    await page.getByRole("checkbox", { name: "Bike" }).check();
+    await page.getByRole("combobox", { name: "Bike: longest journey" }).selectOption("20");
+    await page.getByRole("button", { name: "Next" }).click();
+    await level(page, "Economic hardship", "Lower half").check();
+    await showAndWait(page, "andrew");
+    expect(await cards(page).count()).toBeGreaterThan(0);
+    await expect(cards(page).first()).toContainText(/from \d+ min by bike/);
+    // his house: 612 Joan St is about 5 km north of campus, roughly a quarter of an hour by bike
+    await page.getByRole("button", { name: "Check a place" }).click();
+    const sheet = page.getByRole("dialog");
+    await choose(page, sheet.getByRole("combobox", { name: "Look up an address or place" }), "612 Joan St, Columbia, SC 29203", /612 Joan Street/);
+    await expect(sheet).toHaveAccessibleName(/Why (not )?here\?/, { timeout: 30_000 });
+    const mins = await minutesTo(page, /by bike/);
+    expect(mins).toBeGreaterThanOrEqual(10);
+    expect(mins).toBeLessThanOrEqual(30);
+  });
+});
+
+test("a nurse starting at Prisma Health Richland: types the hospital's name, drives, 30 minutes", async ({ page }) => {
+  await page.goto("/us/sc");
+  await page.getByRole("button", { name: /Yes, one place/ }).click();
+  await choose(page, place(page), "Prisma Health Richland", /Prisma Health Richland/);
+  await page.getByRole("checkbox", { name: "Drive" }).check();
+  await page.getByRole("combobox", { name: "Drive: longest journey" }).selectOption("30");
+  await page.getByRole("button", { name: "Next" }).click();
+  await showAndWait(page, "nurse");
+  // 30 minutes' drive from central Columbia covers most of the metro area: one big area at least
+  await expect(cards(page).first()).toContainText(/sq miles/);
+  // then a ZIP code instead
+  await tab(page, "Search").click();
+  await page.getByRole("button", { name: /30 min drive to/ }).click();
+  const sheet = page.getByRole("dialog");
+  await choose(page, sheet.getByRole("combobox").first(), "29203", /29203\s*ZIP code/);
+  await page.getByRole("button", { name: "Done" }).click();
+  await tab(page, "Areas").click();
+  await expect(answer(page)).toContainText(/areas? match/, { timeout: 60_000 });
+});
+
+test("a couple in Leeds: one cycles to the station, one drives to Capitol Park by postcode; near both, then either", async ({ page }) => {
+  await remember(page, "gb");
+  await page.goto("/gb");
+  await page.getByRole("button", { name: /Yes, two or more/ }).click();
+  await choose(page, place(page), "Leeds station", /Leeds\s*Station/);
+  await page.getByRole("checkbox", { name: "Cycle" }).first().check();
+  await page.getByRole("combobox", { name: "Cycle: longest journey" }).first().selectOption("20");
+  await choose(page, page.getByRole("combobox", { name: "And where else?" }), "WF3 1EB", /WF3 1EB/);
+  await page.getByRole("checkbox", { name: "Drive" }).nth(1).check();
+  await page.getByRole("combobox", { name: "Drive: longest journey" }).selectOption("20"); // only place 2 drives
+  await page.getByRole("button", { name: "Next" }).click();
+  await showAndWait(page, "couple");
+  await expect(cards(page).first()).toContainText(/min by bike to Leeds.*min by car to WF3 1EB|min by car to WF3 1EB.*min by bike to Leeds/);
+  const both = await cards(page).count();
+  await tab(page, "Search").click();
+  await page.getByRole("radio", { name: "Near any of them" }).check();
+  await tab(page, "Areas").click();
+  await expect.poll(() => cards(page).count(), { timeout: 60_000 }).toBeGreaterThanOrEqual(both);
+});
+
+test("a family: drives to St Mary's in Menston, least deprived, good education, and opens Rightmove", async ({ page }) => {
+  await remember(page, "gb");
+  await page.goto("/gb");
+  await page.getByRole("button", { name: /Yes, one place/ }).click();
+  await choose(page, place(page), "St Mary's Menston", /St\. Mary's Menston/);
+  await page.getByRole("checkbox", { name: "Drive" }).check();
+  await page.getByRole("combobox", { name: "Drive: longest journey" }).selectOption("15");
+  await page.getByRole("button", { name: "Next" }).click();
+  await level(page, "Overall deprivation", "Better half").check();
+  await page.getByText("More detail").click();
+  await level(page, "Education", "Best 30%").check();
+  await showAndWait(page, "family");
+  await cards(page).first().getByRole("button", { name: /^Homes/ }).click();
+  await expect(page.getByRole("link", { name: "Rightmove" })).toHaveAttribute("href", /rightmove\.co\.uk.*USERDEFINEDAREA/);
+});
+
+test("neighbourhood-first in Charleston: the most walkable parts, then why not King Street?", async ({ page }) => {
+  await page.goto("/us/sc");
+  await page.getByRole("button", { name: /No, just a good area/ }).click();
+  await choose(page, page.getByRole("combobox", { name: "Which town or area do you want to look in?" }), "Charleston", /Charleston\s*City/);
+  await page.getByRole("combobox", { name: "How far around it?" }).selectOption("3");
+  await page.getByRole("button", { name: "Next" }).click();
+  await level(page, "Walkability", "Very walkable").check();
+  await showAndWait(page, "charleston");
+  await page.getByRole("button", { name: "Check a place" }).click();
+  const sheet = page.getByRole("dialog");
+  await choose(page, sheet.getByRole("combobox", { name: "Look up an address or place" }), "King Street, Charleston", /King Street.*Charleston/);
+  await expect(sheet).toHaveAccessibleName(/Why (not )?here\?/, { timeout: 30_000 });
+  await expect(sheet).toContainText(/[Ww]alkability/);
+});
+
+test("a car-free student: walks, 15 minutes, to a campus building given as a Plus Code", async ({ page }) => {
+  await page.goto("/us/sc");
+  await page.getByRole("button", { name: /Yes, one place/ }).click();
+  // the Welsh Humanities Building's Plus Code as Google shows it
+  await choose(page, place(page), "XXXG+G6 Columbia, SC", /XXXG\+G6\s*Plus Code, near Columbia/);
+  await page.getByRole("checkbox", { name: "Walk" }).check();
+  await page.getByRole("combobox", { name: "Walk: longest journey" }).selectOption("15");
+  await page.getByRole("button", { name: "Next" }).click();
+  await showAndWait(page, "student");
+  await expect(cards(page).first()).toContainText(/from \d+ min on foot/);
+});
+
+test("someone opening a partner's link on another device, in the other region, and changing one thing", async ({ browser }) => {
+  // the partner makes the search in South Carolina
+  const a = await (await browser.newContext()).newPage();
+  await remember(a, "us-sc");
+  await a.goto("/us/sc");
+  await a.getByRole("button", { name: /Yes, one place/ }).click();
+  await choose(a, place(a), "29201", /29201\s*ZIP code/);
+  await a.getByRole("checkbox", { name: "Bike" }).check();
+  await a.getByRole("combobox", { name: "Bike: longest journey" }).selectOption("15");
+  await a.getByRole("button", { name: "Next" }).click();
+  await showAndWait(a, "partner");
+  const link = a.url();
+  // the other person last used Great Britain
+  const b = await (await browser.newContext()).newPage();
+  await remember(b, "gb");
+  await b.goto(link);
+  await expect(answer(b)).toContainText(/areas? match/, { timeout: 60_000 });
+  await expect(b.getByRole("button", { name: /^Showing South Carolina/ })).toBeVisible();
+  await expect(b.getByRole("button", { name: "15 min bike ride to 29201" })).toBeVisible();
+  const before = await cards(b).count();
+  await tab(b, "Search").click();
+  await b.getByRole("button", { name: "15 min bike ride to 29201" }).click();
+  await b.getByRole("combobox", { name: "Bike: longest journey" }).selectOption("30");
+  await b.getByRole("button", { name: "Done" }).click();
+  await tab(b, "Areas").click();
+  await expect.poll(() => cards(b).count(), { timeout: 60_000 }).toBeGreaterThanOrEqual(before);
+});
+
+test.describe("not a native English speaker", () => {
+  test("Charleston SC 29401 USA and the American 'neighborhood' spelling both work", async ({ page }) => {
+    await page.goto("/us/sc");
+    await page.getByRole("button", { name: /Yes, one place/ }).click();
+    await choose(page, place(page), "Charleston SC 29401 USA", /Charleston/);
+    await expect(place(page)).toHaveValue(/Charleston/);
+  });
+
+  // Known gap (2026-12-02): no typo tolerance. When this starts passing, drop `fail`.
+  test("a misspelt street: 'Collage St, Columbia' offers College Street", async ({ page }) => {
+    test.fail();
+    await page.goto("/us/sc");
+    await page.getByRole("button", { name: /Yes, one place/ }).click();
+    await place(page).fill("Collage St, Columbia");
+    await expect(page.getByRole("option", { name: /College Street.*Columbia/ }).first()).toBeVisible({ timeout: 15_000 });
+  });
+});
+
+test.describe("on a phone in the street", () => {
+  test.use({ geolocation: { latitude: 53.7997, longitude: -1.5492 }, permissions: ["geolocation"], viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test("uses where they are now, walks 15 minutes, and gets areas", async ({ page }) => {
+    await remember(page, "gb");
+    await page.goto("/gb");
+    await page.getByRole("button", { name: /Yes, one place/ }).click();
+    await place(page).click();
+    await page.getByRole("option", { name: /Use where I am now/ }).click();
+    await expect(place(page)).not.toHaveValue("");
+    await page.getByRole("checkbox", { name: "Walk" }).check();
+    await page.getByRole("button", { name: "Next" }).click();
+    await showAndWait(page, "phone");
+  });
+});

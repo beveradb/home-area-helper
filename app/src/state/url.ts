@@ -8,7 +8,7 @@
  * Legacy (2019) URLs carried raw JSON in the hash and are handled by legacy.ts.
  */
 
-import { type LngLat, MAX_EXTENT_RADIUS_M, type PropertyPrefs } from "@homearea/engine";
+import { ALL_MODES, type LngLat, MAX_EXTENT_RADIUS_M, type PropertyPrefs } from "@homearea/engine";
 import { DEFAULT_REGION } from "../config";
 import { type AreaDraft, MILE_M, mergeTargetFilters, newTarget, type SearchState, snapWalk, type TargetDraft } from "./types";
 
@@ -33,44 +33,51 @@ export const MAX_MINUTES = 120;
 export const MAX_FALLBACK_MILES = 30;
 export const MAX_RADIUS_MILES = 100;
 export const MAX_AREA_MILES = Math.floor(MAX_EXTENT_RADIUS_M / MILE_M);
-const clamp = (v: unknown, lo: number, hi: number): number | null => {
-  const n = Number(v);
-  return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : null;
-};
+/** Links are written with numbers: anything else (a string, null, an array) is dropped, not coerced. */
+const clamp = (v: unknown, lo: number, hi: number): number | null =>
+  typeof v === "number" && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : null;
 
-/** Untrusted link input: keep only sane, bounded values (a link can't trigger a GB-wide search). */
+const text = (v: unknown): string => (typeof v === "string" ? v.slice(0, 200) : "");
+const isObject = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
+
+/**
+ * Untrusted link input: keep only sane, bounded values (a link can't trigger a GB-wide search).
+ * Only ways of travelling the app knows: "teleport" or "constructor" would reach the summary
+ * and the engine as a mode.
+ */
 function sanitiseModes(m: unknown): Record<string, number> {
-  if (!m || typeof m !== "object") return {};
+  if (!isObject(m)) return {};
   const out: Record<string, number> = {};
-  for (const [k, v] of Object.entries(m)) {
-    const n = clamp(v, 0, MAX_MINUTES);
-    if (n && /^[a-z]+$/.test(k)) out[k] = Math.round(n);
+  for (const mode of ALL_MODES) {
+    const n = Object.hasOwn(m, mode) ? clamp(m[mode], 0, MAX_MINUTES) : null;
+    if (n && Math.round(n) > 0) out[mode] = Math.round(n);
   }
   return out;
 }
 
-function sanitiseFilters(f: unknown): Record<string, number> {
-  if (!f || typeof f !== "object") return {};
+/** `indicators`: the region's own; a filter on one it hasn't got would empty the map, with nothing on screen to undo it. */
+function sanitiseFilters(f: unknown, indicators?: readonly string[]): Record<string, number> {
+  if (!isObject(f)) return {};
   const out: Record<string, number> = {};
   for (const [k, v] of Object.entries(f)) {
     const n = clamp(v, 0, 10);
-    if (n && n > 1 && /^[a-z]+$/.test(k)) out[k] = Math.round(n);
+    if (n && n > 1 && /^[a-z]+$/.test(k) && !(k in Object.prototype) && (!indicators || indicators.includes(k))) out[k] = Math.round(n);
   }
   return out;
 }
 
 function sanitiseAt(a: unknown, bbox?: [number, number, number, number]): LngLat | null {
-  if (!Array.isArray(a) || a.length !== 2) return null;
-  const [lon, lat] = a.map(Number);
+  if (!Array.isArray(a) || a.length !== 2 || typeof a[0] !== "number" || typeof a[1] !== "number") return null;
+  const [lon, lat] = a;
   if (!Number.isFinite(lon) || !Number.isFinite(lat) || Math.abs(lon) > 180 || Math.abs(lat) > 90) return null;
   if (bbox && (lon < bbox[0] || lon > bbox[2] || lat < bbox[1] || lat > bbox[3])) return null;
   return [lon, lat];
 }
 
 function sanitiseArea(e: unknown, bbox?: [number, number, number, number]): AreaDraft | null {
-  if (!e || typeof e !== "object") return null;
-  const o = e as Record<string, unknown>;
-  const label = String(o.l ?? "").slice(0, 200);
+  if (!isObject(e)) return null;
+  const o = e;
+  const label = text(o.l);
   if (o.k === "c") {
     const miles = clamp(o.mi, 0.1, MAX_AREA_MILES);
     return miles ? { kind: "circle", label, at: sanitiseAt(o.a, bbox), miles } : null;
@@ -87,7 +94,7 @@ function sanitiseArea(e: unknown, bbox?: [number, number, number, number]): Area
 const r5 = (v: number) => Math.round(v * 1e5) / 1e5;
 
 function sanitisePrefs(p: unknown): PropertyPrefs {
-  const o = (p && typeof p === "object" ? p : {}) as Record<string, unknown>;
+  const o = isObject(p) ? p : {};
   const num = (v: unknown) => {
     const n = clamp(v, 0, 1e9);
     return n ? Math.round(n) : undefined;
@@ -169,14 +176,23 @@ export function linkRegion(hash: string): string | null {
   return typeof v.g === "string" && /^[a-z][a-z0-9-]{0,31}$/.test(v.g) ? v.g : DEFAULT_REGION;
 }
 
-export function decodeSearch(hash: string, bbox?: [number, number, number, number]): SearchState | null {
+/** The most places a search takes (the editor's own limit): a link with more keeps the first six. */
+export const MAX_TARGETS = 6;
+
+/**
+ * The search in a share link, every value checked: null when it isn't one. `bbox`: the region's
+ * box (places outside it are dropped); `indicators`: the region's neighbourhood measures (filters
+ * on any other are dropped).
+ */
+export function decodeSearch(hash: string, bbox?: [number, number, number, number], indicators?: readonly string[]): SearchState | null {
   const v = parseLink(hash);
   if (!v) return null;
   try {
-    const raw = v.t.slice(0, 6);
+    // a target that isn't an object is skipped, not the whole link
+    const raw = (v.t as unknown[]).filter(isObject).slice(0, MAX_TARGETS) as LinkTarget[];
     const targets: TargetDraft[] = raw.map((t) =>
       newTarget({
-        label: String(t.l ?? "").slice(0, 200),
+        label: text(t.l),
         at: sanitiseAt(t.a, bbox),
         modes: sanitiseModes(t.m),
         fallbackMiles: clamp(t.r, 0.1, MAX_FALLBACK_MILES) ?? 1,
@@ -185,7 +201,7 @@ export function decodeSearch(hash: string, bbox?: [number, number, number, numbe
     );
     const area = v.v === 3 ? sanitiseArea(v.e, bbox) : null;
     if (!targets.length && !area) return null;
-    const deprivation = v.v === 2 ? mergeTargetFilters(raw.map((t) => sanitiseFilters(t.f))) : sanitiseFilters(v.f);
+    const deprivation = v.v === 2 ? mergeTargetFilters(raw.map((t) => sanitiseFilters(t.f, indicators))) : sanitiseFilters(v.f, indicators);
     const w = clamp(v.w, 0, 90) ?? 0;
     return {
       targets: targets.length ? targets : [newTarget()],

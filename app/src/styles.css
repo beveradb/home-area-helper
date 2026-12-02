@@ -277,6 +277,9 @@ details.more > .level { margin-bottom: 0.9rem; }
   display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; padding: 0 0.95rem; border: 0; border-radius: 999px;
   background: #fff; font-weight: 700; font-size: var(--t1); white-space: nowrap;
 }
+/* a long pasted place is cut short on the chip (its editor shows it whole), never wider than the screen */
+.chip { max-width: min(26rem, calc(100vw - 2.5rem)); }
+.chip-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .chip:hover { background: var(--action-soft); }
 .chip.add { background: none; box-shadow: inset 0 0 0 2px var(--field); color: var(--action); }
 

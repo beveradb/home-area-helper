@@ -29,6 +29,11 @@ def cmd_build(args: argparse.Namespace) -> None:
         logging.info("building %s/%s ...", args.region, step)
         fn(out)
         logging.info("built %s/%s in %.0fs", args.region, step, time.time() - t0)
+    if not args.only and not args.skip_validate:
+        from .validate import run
+
+        if run(Path(args.out), args.region).failed:
+            raise SystemExit(f"{args.region} built, but failed validation (see FAIL lines above); don't publish it")
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -39,8 +44,9 @@ def main(argv: list[str] | None = None) -> None:
     b.add_argument("region")
     b.add_argument("--only", nargs="+", choices=STEPS)
     b.add_argument("--out", default=str(DEFAULT_OUT))
+    b.add_argument("--skip-validate", action="store_true", help="don't run `hah validate` after a full build")
     b.set_defaults(func=cmd_build)
-    for name in ("publish", "serve"):
+    for name in ("publish", "serve", "validate"):
         try:
             mod = importlib.import_module(f"hah.{name}")
             mod.add_parser(sub)

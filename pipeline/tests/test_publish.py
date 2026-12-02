@@ -84,6 +84,8 @@ def r2(monkeypatch):
     monkeypatch.setattr(pub, "rclone_env", lambda: {})
     monkeypatch.setattr(pub, "purge", lambda urls: None)
     monkeypatch.setattr(pub, "validate", lambda url, m: None)
+    monkeypatch.setattr(pub, "validate_build", lambda out, region: None)  # tests/test_validate.py
+    monkeypatch.setattr(pub, "start_live_checks", lambda reason: None)
     return fake
 
 
@@ -167,3 +169,13 @@ def test_stage_refuses_objects_too_big_for_the_edge(tmp_path, monkeypatch):
     staging.mkdir()
     with pytest.raises(SystemExit, match="aren't edge-cached"):
         stage(region, staging)
+
+
+def test_start_live_checks_is_best_effort(monkeypatch):
+    calls = []
+    monkeypatch.setattr(pub.shutil, "which", lambda name: "/usr/bin/gh")
+    monkeypatch.setattr(pub.subprocess, "run", lambda args, **kw: calls.append(args) or type("R", (), {"returncode": 1, "stderr": "no auth"})())
+    pub.start_live_checks("published gb/x")  # a failure is logged, never raised
+    assert calls and calls[0][:4] == ["gh", "workflow", "run", "live-checks.yml"] and "reason=published gb/x" in calls[0]
+    monkeypatch.setattr(pub.shutil, "which", lambda name: None)
+    pub.start_live_checks("x")  # no gh: nothing to do

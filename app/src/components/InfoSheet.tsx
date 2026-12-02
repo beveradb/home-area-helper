@@ -56,7 +56,8 @@ export function InfoSheet({ manifest, onClose }: { manifest: RegionManifest; onC
       <ul className="sources">
         {manifest.attribution.map((a) => (
           <li key={a.text}>
-            {a.url ? (
+            {/* the manifest comes from the data host: only a whole https address becomes a link */}
+            {typeof a.url === "string" && /^https:\/\/[^/]/i.test(a.url) ? (
               <a href={a.url} target="_blank" rel="noopener noreferrer">
                 {a.text}
               </a>

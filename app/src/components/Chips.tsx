@@ -20,14 +20,14 @@ export function Chips({ manifest }: { manifest: RegionManifest }) {
         .map((t) => (
           <li key={t.id}>
             <button className="chip" onClick={() => openSheet({ kind: "target", id: t.id })}>
-              {targetChip(t, manifest)}
+              <span className="chip-text">{targetChip(t, manifest)}</span>
             </button>
           </li>
         ))}
       {search.area && (
         <li>
           <button className="chip" onClick={() => openSheet({ kind: "area" })}>
-            {areaChip(search.area, imperial)}
+            <span className="chip-text">{areaChip(search.area, imperial)}</span>
           </button>
         </li>
       )}

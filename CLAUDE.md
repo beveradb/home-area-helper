@@ -31,5 +31,9 @@ Static site + browser routing engine + offline data pipeline. Start with the new
   one action colour (indigo) marks only things you can press, including the answer on the map.
   Every control is at least 44 px (`app/e2e/mobile.spec.ts` checks it).
 - Tests: `npm test` (engine + app), `cd pipeline && uv run pytest`, `cd app && npx playwright test`.
+  **The data is part of the system under test** (`docs/TESTING.md`): a search change must keep the
+  scored corpus (`app/src/search.corpus.test.ts`) above its floors for both regions, against a
+  real build or live data; try queries with `npx tsx scripts/find.ts <region> "…"`. Real-data
+  checks run nightly and after deploys/publishes (`.github/workflows/live-checks.yml`, ntfy alerts).
 - Big local data lives in `~/Projects/beveradb/hah-data-cache` (sources) and `pipeline/out*`
   (builds, git-ignored). The legacy app and its recovered data: `~/Projects/beveradb/home-area-helper-hf1`.

@@ -173,8 +173,22 @@ def purge(urls: list[str]) -> None:
         log.warning("cache purge failed: %s", r.text[:300])
 
 
-def publish(out_root: Path, region: str, version: str | None, *, prune: bool = True, force: bool = False) -> None:
+def validate_build(out_root: Path, region: str) -> None:
+    """``hah validate`` against the live version; refuse to publish a build that fails it."""
+    from .validate import run
+
+    if run(out_root, region, against=PUBLIC_URL).failed:
+        raise SystemExit(f"{region} failed validation (see FAIL lines above); not publishing. "
+                         "Fix the build, or pass --skip-validate if you're sure.")
+
+
+def publish(out_root: Path, region: str, version: str | None, *, prune: bool = True, force: bool = False,
+            skip_validate: bool = False) -> None:
     region_dir = out_root / region
+    if skip_validate:
+        log.warning("--skip-validate: publishing %s without checking it", region)
+    else:
+        validate_build(out_root, region)  # also writes counts.json, published with the build
     manifest = json.loads((region_dir / "manifest.json").read_text())
     version = version or manifest["version"]
     if manifest["version"] != version:
@@ -215,6 +229,21 @@ def publish(out_root: Path, region: str, version: str | None, *, prune: bool = T
     log.info("live: %s -> %s", region, prefix)
     if prune:
         prune_versions(region, env, keep={prefix, *(r["path"] for r in previous)})
+    start_live_checks(f"published {prefix}")
+
+
+def start_live_checks(reason: str) -> None:
+    """Start the live-checks workflow (real searches and journeys against what's now live), if
+    the GitHub CLI is here. Best effort: a publish never fails because of it."""
+    if not shutil.which("gh"):
+        log.info("gh not found: run `gh workflow run live-checks.yml` to check the live site")
+        return
+    r = subprocess.run(["gh", "workflow", "run", "live-checks.yml", "-R", "beveradb/home-area-helper", "-f", f"reason={reason}"],
+                       capture_output=True, text=True, timeout=60)
+    if r.returncode == 0:
+        log.info("started live checks: gh run list -w live-checks.yml -R beveradb/home-area-helper")
+    else:
+        log.warning("couldn't start live checks (%s); run `gh workflow run live-checks.yml` yourself", r.stderr.strip()[:200])
 
 
 def prune_versions(region: str, env: dict, keep: set[str]) -> None:
@@ -254,7 +283,9 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
     p.add_argument("--out", default=str(DEFAULT_OUT))
     p.add_argument("--no-prune", action="store_true")
     p.add_argument("--force", action="store_true", help="overwrite an already-published version (dangerous)")
-    p.set_defaults(func=lambda a: publish(Path(a.out), a.region, a.version, prune=not a.no_prune, force=a.force))
+    p.add_argument("--skip-validate", action="store_true", help="publish even if `hah validate` fails")
+    p.set_defaults(func=lambda a: publish(Path(a.out), a.region, a.version, prune=not a.no_prune, force=a.force,
+                                          skip_validate=a.skip_validate))
     r = sub.add_parser("rollback", help="point a region back at its previous published version")
     r.add_argument("region")
     r.set_defaults(func=lambda a: rollback(a.region))

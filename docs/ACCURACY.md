@@ -59,6 +59,32 @@ say nothing about it, and the GB tuning (peak-hour factors on low-limit streets)
 applied. Walking and cycling use the same speeds as GB. Find or generate US references and
 record a baseline here before tuning anything.
 
+## Place search
+
+Scored against real queries with answers from outside the index (`app/corpus/search/`,
+`docs/TESTING.md`): the share whose first result is within the case's distance of the right
+answer (a postcode's point for Land Registry addresses: 0.6 km; a 911 address point: 0.3 km).
+
+| Region, data | Before (2026-12-02, app 2.5.1) | After this session's fixes |
+|---|---|---|
+| Great Britain, live `gb/2026-12-02` (no unnumbered streets) | 62% | 64% |
+| Great Britain, the 2.5.1 build (every street; live as `gb/2026-12-02d`) | 71% | 82% (top five: 86%) |
+| South Carolina, live `us-sc/2026-12-02b` | 49% | 82% (top five: 85%) |
+
+By kind, after (GB on the 2.5.1 build): pasted address with postcode 100%, address with town 85%,
+typed address 79%, flats 73%, roads 78%, towns 98% bare and 85% with county, villages 94% and 69%,
+hamlets 60% and 45%, suburbs 70% and 53%, stations 95%, postcodes 100%. South Carolina: Google's
+pasted address 82%, address with town 80%, typed without commas 83%, number and street only 84%
+(first five), ZIP codes 100%.
+
+Against Photon (the open-source OSM geocoder, public demo, same sampled cases): ours 78% vs 75%
+in GB and 79% vs 43% in South Carolina. Photon is better on "Place, County" and on small places
+our index lacks; ours on pasted addresses, flats, and US house numbers (Census ranges).
+
+Known gaps (from adversarial runs): no typo tolerance; the county after a place name is ignored;
+`place=locality` and named housing estates, apartment complexes and Welsh/Gaelic names aren't
+indexed; nothing ranks places by prominence; OS grid references and motorway junctions aren't read.
+
 ## Tuning history
 
 Tuning lives in `pipeline/hah/regions/gb_tuning.json` (copied into the manifest) and was

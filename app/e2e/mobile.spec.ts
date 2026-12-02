@@ -96,3 +96,66 @@ test("on a phone: homes show on the map above a short sheet, with every control 
   await expect(page.locator(".home-pin")).toHaveCount(0);
   await expect(page.getByRole("combobox", { name: "Walk: longest journey" })).toBeVisible();
 });
+
+/** Anything visible (outside the map) that runs off the side of the screen, and sideways scroll. */
+const offScreen = (page: Page) =>
+  page.evaluate(() => {
+    const w = window.innerWidth;
+    const out = [...document.querySelectorAll<HTMLElement>("body *")]
+      .filter((el) => !el.closest(".map, .maplibregl-map") && el.offsetParent !== null && el.getClientRects().length)
+      .filter((el) => {
+        const r = el.getBoundingClientRect();
+        // inside a strip that scrolls sideways (the chips), each item need only fit the screen itself
+        let s: HTMLElement | null = el.parentElement;
+        while (s && !(["auto", "scroll"].includes(getComputedStyle(s).overflowX) && s.scrollWidth > s.clientWidth + 1)) s = s.parentElement;
+        if (s && s !== document.documentElement && s !== document.body) return r.width > w - 8;
+        return r.width > 0 && (r.left < -1 || r.right > w + 1);
+      })
+      // report the outermost offenders only
+      .filter((el, _, all) => !all.some((o) => o !== el && o.contains(el)))
+      .map((el) => `${el.tagName.toLowerCase()}.${[...el.classList].join(".")} "${el.textContent?.trim().slice(0, 30)}" ${Math.round(el.getBoundingClientRect().left)}..${Math.round(el.getBoundingClientRect().right)}`);
+    if (document.documentElement.scrollWidth > w) out.push(`page scrolls sideways: ${document.documentElement.scrollWidth} > ${w}`);
+    return out;
+  });
+
+// The header overflow of 2026-12-02 was caught by luck. Every screen and sheet at phone width,
+// with the longest things people paste, must fit across the screen.
+test("on a phone: every screen and sheet fits across the screen, even with a long pasted place", async ({ page }) => {
+  const long = "John R. Welsh Humanities Building, 1620 College Street, Columbia, South Carolina 29208, United States of America";
+  const search = `#s=${b64({ v: 3, g: "us-sc", c: "all", t: [{ l: long, a: [-0.2499, 52.57453], m: { walk: 15, cycle: 10 } }], f: { overall: 5 }, p: { channel: "buy", propertyType: "any" } })}`;
+  const check = async (where: string) => expect(await offScreen(page), where).toEqual([]);
+  await page.goto(`/us/sc${search}`);
+  await expect(page.getByRole("heading", { level: 2, name: /areas? match|Nowhere matches yet/ })).toBeVisible({ timeout: 30_000 });
+  await check("areas, with the long place in a chip");
+  await page.getByRole("button", { name: "Why these areas?" }).click();
+  await check("why these areas");
+  await page.getByRole("button", { name: "Done" }).click();
+  await page.getByRole("button", { name: "Check a place" }).click();
+  await page.getByRole("dialog").getByRole("combobox").fill(long);
+  await page.waitForTimeout(500);
+  await check("check a place, long text typed");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "How this works" }).click();
+  await check("how this works");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: /^Showing South Carolina/ }).click();
+  await check("region menu");
+  await page.getByRole("button", { name: /^Keep South Carolina/ }).click();
+  await page.getByRole("navigation", { name: "Sections" }).getByRole("button", { name: /^Search/ }).click();
+  await check("search summary");
+  await page.getByRole("button", { name: new RegExp(`walk.*to ${long.slice(0, 20)}`) }).first().click();
+  await check("place edit sheet");
+  await page.keyboard.press("Escape");
+  await page.getByRole("navigation", { name: "Sections" }).getByRole("button", { name: /^Saved/ }).click();
+  await page.getByRole("textbox", { name: "Save the current search as" }).fill(long);
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await check("saved, with a long name");
+  // the questions from the start, with the long place typed in
+  await page.getByRole("navigation", { name: "Sections" }).getByRole("button", { name: /^Search/ }).click();
+  await page.getByRole("button", { name: "Start again" }).click();
+  await check("step 1");
+  await page.getByRole("button", { name: /Yes, one place/ }).click();
+  await page.getByRole("combobox", { name: "Where do you need to get to?" }).fill(long);
+  await page.waitForTimeout(500);
+  await check("step 2, long text typed");
+});

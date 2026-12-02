@@ -1,0 +1,16 @@
+{
+ "_comment": "Places `hah validate` looks up in a built region, the way the app does (app/src/geocode.ts). index: names (gazetteer: towns, stations, universities, hospitals; `kind` optional), pc (postcode or ZIP: `code`), find (named things), addr (streets: `town` is typed after the street and must be in its context; `noNumbers` means it must be a street OSM has no house numbers for). Add a line when a search that should work didn't.",
+ "gb": [
+  {"index": "names", "name": "Leeds", "kind": "city"},
+  {"index": "names", "name": "Edinburgh Waverley", "kind": "station"},
+  {"index": "pc", "code": "PE1 1QL"},
+  {"index": "find", "name": "British Museum"},
+  {"index": "addr", "name": "Duke Street", "town": "Peterborough", "noNumbers": true}
+ ],
+ "us-sc": [
+  {"index": "names", "name": "Columbia", "kind": "city"},
+  {"index": "names", "name": "University of South Carolina", "kind": "university"},
+  {"index": "pc", "code": "29401"},
+  {"index": "addr", "name": "Joan Street", "town": "Columbia"}
+ ]
+}

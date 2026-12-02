@@ -147,6 +147,22 @@ test("a location that arrives after the person has started typing doesn't replac
   expect(input).toHaveValue("columbia");
 });
 
+// Found by the "phone in the street" persona (e2e/live): the coordinates appeared in the box,
+// the person moved on, and the search had no place.
+test("Use where I am now, inside this region, is used straight away", async () => {
+  const u = userEvent.setup();
+  Object.defineProperty(navigator, "geolocation", {
+    value: { getCurrentPosition: (ok: (p: GeolocationPosition) => void) => ok({ coords: { latitude: 34.0, longitude: -81.03 } } as GeolocationPosition) },
+    configurable: true,
+  });
+  useApp.setState({ geocoder: { search: async () => [] } as never, regions, regionId: "us-sc", manifest: { bbox: [-83.9, 31.6, -78, 35.7] } as never });
+  const onPick = vi.fn();
+  render(<PlaceSearch label="Where?" value="" placed={false} onPick={onPick} role="target" />);
+  await u.click(screen.getByRole("combobox", { name: "Where?" }));
+  await u.click(screen.getByRole("option", { name: /Use where I am now/ }));
+  expect(onPick).toHaveBeenCalledWith(expect.objectContaining({ at: [-81.03, 34], kind: "point" }));
+});
+
 test("emptying the box after a search leaves Use where I am now unchosen", async () => {
   const u = userEvent.setup();
   const getCurrentPosition = vi.fn();
