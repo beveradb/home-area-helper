@@ -1,6 +1,6 @@
 # Real-world testing: a scored search corpus, personas on real data, live checks — 2026-12-02
 
-**Project:** home-area-helper (homearea.info)   **Branch:** `feat/sess-20261202-1022-real-world-testing` (from main @ bc83278)   **Status:** shipped as app 2.6.0 (data `gb/2026-12-02d`, `us-sc/2026-12-02b`)
+**Project:** home-area-helper (homearea.info)   **Branch/commit:** main @ 7e3a26b (PR #42, squash of `feat/sess-20261202-1022-real-world-testing`)   **Status:** shipped as app 2.6.0 (data `gb/2026-12-02d`, `us-sc/2026-12-02b`)
 
 ## Summary
 Started from `docs/handoff/2026-12-02-testing-handoff.md` and `PRODUCT.md`: make the site robust
@@ -60,6 +60,15 @@ went from 71% to 82% in GB (same data) and from 49% to 83% in South Carolina.
   links could set unknown filters, coerce wrong types or drop the whole link for one bad target.
 - A pasted Google address made a search chip 1,040 px wide (layout sweep): chips are capped.
 
+## Shipped and verified (2026-12-02, evening)
+- PR #42 merged at 22:31 UTC as 7e3a26b; deploy succeeded; production serves
+  `index-2.6.0-*.js` as `application/javascript` and the CSS as `text/css`.
+- GitHub Actions had a major outage from 17:02 UTC: the PR's CI never started (its events were
+  dropped, not queued). After recovery an empty commit triggered it; all checks passed first time.
+- The first `live-checks` run (started by the deploy, run 46986514148) passed against
+  homearea.info: named searches 21/21, corpus GB 82% / SC 83% (all floors met), personas 10/10.
+  Time to first answer: 0.7–2.0 s for every persona (the earlier 66 s did not recur).
+
 ## Andrew's decisions
 - Committing the SC address sample in the public repo is fine; ship with /shipit (after the
   other session published `gb/2026-12-02d`).
@@ -76,6 +85,8 @@ went from 71% to 82% in GB (same data) and from 49% to 83% in South Carolina.
   the map view settles it in the app).
 
 ## Learnings / gotchas
+- During a GitHub Actions outage, `pull_request` and `push` events are lost, not delayed: once
+  githubstatus.com is green, push again (an empty commit) to get CI.
 - A test that swallows errors hides crashes: the corpus caught `TypeError`s as "empty" until it
   was made to fail on them.
 - Ranking fixes trade one kind of query for another: the per-kind floors caught "Town, County"
