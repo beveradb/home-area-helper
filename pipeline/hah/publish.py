@@ -229,6 +229,21 @@ def publish(out_root: Path, region: str, version: str | None, *, prune: bool = T
     log.info("live: %s -> %s", region, prefix)
     if prune:
         prune_versions(region, env, keep={prefix, *(r["path"] for r in previous)})
+    start_live_checks(f"published {prefix}")
+
+
+def start_live_checks(reason: str) -> None:
+    """Start the live-checks workflow (real searches and journeys against what's now live), if
+    the GitHub CLI is here. Best effort: a publish never fails because of it."""
+    if not shutil.which("gh"):
+        log.info("gh not found: run `gh workflow run live-checks.yml` to check the live site")
+        return
+    r = subprocess.run(["gh", "workflow", "run", "live-checks.yml", "-R", "beveradb/home-area-helper", "-f", f"reason={reason}"],
+                       capture_output=True, text=True, timeout=60)
+    if r.returncode == 0:
+        log.info("started live checks: gh run list -w live-checks.yml -R beveradb/home-area-helper")
+    else:
+        log.warning("couldn't start live checks (%s); run `gh workflow run live-checks.yml` yourself", r.stderr.strip()[:200])
 
 
 def prune_versions(region: str, env: dict, keep: set[str]) -> None:

@@ -1,0 +1,109 @@
+name: live-checks
+
+# Real people's searches and journeys against the LIVE site and data (docs/TESTING.md):
+# - nightly, so a data problem or an outside change shows up within a day;
+# - after every deploy, as the production smoke test;
+# - on demand, and after a data publish (`hah publish` starts it; or `gh workflow run live-checks.yml`).
+# A failure pushes a note to Andrew's phone (ntfy topic homelab-andrew).
+on:
+  schedule:
+    - cron: '30 6 * * *' # 06:30 UTC: early morning in Britain, overnight in South Carolina
+  workflow_run:
+    workflows: [deploy]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: Why this run (shown in the alert)
+        required: false
+        default: manual
+
+concurrency:
+  group: live-checks
+  cancel-in-progress: false
+
+jobs:
+  search:
+    name: Place search against live data (corpus + named cases)
+    runs-on: ubuntu-latest
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Named real searches (src/search.data.test.ts)
+        working-directory: app
+        run: npx vitest run src/search.data.test.ts
+        env:
+          HAH_DATA_URL: https://data.homearea.info
+      - name: Scored corpus (src/search.corpus.test.ts)
+        if: always()
+        working-directory: app
+        run: npx vitest run src/search.corpus.test.ts --silent=false
+        env:
+          HAH_DATA_URL: https://data.homearea.info
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: search-corpus-results
+          path: app/corpus/search/results
+
+  journeys:
+    name: Persona journeys on homearea.info
+    runs-on: ubuntu-latest
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+        working-directory: app
+      - name: Personas (e2e/live)
+        working-directory: app
+        run: npx playwright test -c playwright.live.config.ts
+        env:
+          HAH_APP_URL: https://homearea.info
+      - name: Time to first answer
+        if: always()
+        working-directory: app
+        run: |
+          node -e '
+            const r = require("./test-results/live.json");
+            const lines = [];
+            const walk = (s) => { for (const x of s.suites ?? []) walk(x); for (const sp of s.specs ?? []) for (const t of sp.tests) for (const res of t.results) for (const o of res.stdout ?? []) if (/\[timing\]/.test(o.text ?? "")) lines.push(o.text.trim()); };
+            walk(r);
+            console.log(lines.join("\n") || "no timings");
+            require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY, "### Time to first answer\n\n" + lines.map((l) => "- " + l).join("\n") + "\n");
+          ' || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: persona-journeys
+          path: app/test-results
+
+  alert:
+    name: Tell Andrew if anything failed
+    runs-on: ubuntu-latest
+    needs: [search, journeys]
+    if: failure()
+    steps:
+      - name: ntfy
+        env:
+          NTFY_TOKEN: ${{ secrets.NTFY_PUBLISH_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          WHY: ${{ github.event_name == 'workflow_run' && 'after deploy' || github.event_name == 'schedule' && 'nightly' || inputs.reason || 'manual' }}
+          SEARCH: ${{ needs.search.result }}
+          JOURNEYS: ${{ needs.journeys.result }}
+        run: |
+          [ -n "$NTFY_TOKEN" ] || { echo "no NTFY_PUBLISH_TOKEN secret; not alerting"; exit 0; }
+          body=$(jq -n --arg why "$WHY" --arg s "$SEARCH" --arg j "$JOURNEYS" --arg url "$RUN_URL" \
+            '{topic:"homelab-andrew", title:("[homearea] live checks failed (" + $why + ")"),
+              message:("Search: " + $s + ". Journeys: " + $j + ". Tap for the run."),
+              tags:["warning"], priority:3, click:$url}')
+          curl -sS -A "homearea-live-checks/1.0" https://notify.beveradb.com -H "Authorization: Bearer $NTFY_TOKEN" -d "$body" > /dev/null
