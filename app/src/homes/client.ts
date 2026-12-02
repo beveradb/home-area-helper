@@ -20,14 +20,50 @@ export function safeUrl(u: unknown): string | null {
   }
 }
 
-/** A listing as it may be shown: one with an id and an https page. A photo that isn't https is left out. */
-function cleanListing(raw: unknown): Listing | null {
-  if (!raw || typeof raw !== "object") return null;
-  const l = raw as Listing;
-  if (typeof l.id !== "string" || !safeUrl(l.url)) return null;
-  if (l.photo === undefined || safeUrl(l.photo)) return l;
-  const { photo: _dropped, ...rest } = l;
-  return rest;
+const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
+const str = (v: unknown): string | undefined => (typeof v === "string" ? v : undefined);
+const num = (v: unknown): number | undefined => (typeof v === "number" && Number.isFinite(v) ? v : undefined);
+const TYPES: readonly NonNullable<Listing["type"]>[] = ["house", "flat", "townhouse", "land", "other"];
+
+/** Only the fields that are given, so `"beds" in listing` means what it says. */
+function defined<T extends object>(o: T): T {
+  return Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined)) as T;
+}
+
+/**
+ * A listing as it may be shown: one with an id, a place on the map, a source and an https page.
+ * Every other field is kept only when it has the type the page expects: an address that's an
+ * object would stop React drawing the card, and a latitude that isn't a number would make the
+ * map throw when the pin is placed. A photo that isn't https is left out.
+ */
+export function cleanListing(raw: unknown): Listing | null {
+  if (!isRecord(raw)) return null;
+  const { id, lat, lon, url, source, units } = raw;
+  if (typeof id !== "string" || !id || typeof source !== "string" || !safeUrl(url)) return null;
+  if (num(lat) === undefined || num(lon) === undefined || Math.abs(lat as number) > 90 || Math.abs(lon as number) > 180) return null;
+  return defined<Listing>({
+    id,
+    lat: lat as number,
+    lon: lon as number,
+    url: url as string,
+    source,
+    price: num(raw.price),
+    currency: str(raw.currency),
+    pricePeriod: raw.pricePeriod === "month" ? "month" : undefined,
+    beds: num(raw.beds),
+    baths: num(raw.baths),
+    type: TYPES.includes(raw.type as never) ? (raw.type as Listing["type"]) : undefined,
+    address: str(raw.address),
+    sqft: num(raw.sqft),
+    lotSqft: num(raw.lotSqft),
+    yearBuilt: num(raw.yearBuilt),
+    daysOnMarket: num(raw.daysOnMarket),
+    status: str(raw.status),
+    photo: safeUrl(raw.photo) ?? undefined,
+    remarks: str(raw.remarks),
+    units: isRecord(units) ? defined({ minPrice: num(units.minPrice), maxPrice: num(units.maxPrice), minBeds: num(units.minBeds), maxBeds: num(units.maxBeds) }) : undefined,
+    extra: isRecord(raw.extra) ? raw.extra : undefined,
+  });
 }
 
 function cleanAttribution(raw: unknown): Attribution {

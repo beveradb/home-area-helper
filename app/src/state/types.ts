@@ -60,7 +60,8 @@ export const noFilters = (): NeighbourhoodFilters => ({ deprivation: {}, walkabi
  */
 export function mergeTargetFilters(perTarget: Record<string, number>[]): Record<string, number> {
   const out: Record<string, number> = {};
-  for (const f of perTarget) for (const [k, v] of Object.entries(f ?? {})) if (v > 0) out[k] = Math.max(out[k] ?? 0, v);
+  // own keys only: "constructor" would otherwise start from Object's own function and come out NaN
+  for (const f of perTarget) for (const [k, v] of Object.entries(f ?? {})) if (v > 0) out[k] = Math.max(Object.hasOwn(out, k) ? out[k] : 0, v);
   return out;
 }
 

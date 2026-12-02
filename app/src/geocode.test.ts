@@ -401,6 +401,34 @@ test("words that are Object's own property names don't break search", async () =
   await expect(g.search("constructor")).resolves.toBeInstanceOf(Array);
 });
 
+describe("typos in place names", () => {
+  const files: Record<string, unknown> = {
+    "geocode/names/ch.json": [
+      ["Charleston", "city", -79.94, 32.78, 150000, ""],
+      ["Chapin", "town", -81.35, 34.16, 1500, ""],
+    ],
+    "geocode/names/mi.json": [["Middlesbrough", "town", -1.23, 54.57, 140000, ""]],
+    "geocode/names/st.json": [["Stoke-on-Trent", "city", -2.18, 53.0, 250000, ""]],
+  };
+  const fetchFn = (async (url: string) => {
+    const body = files[String(url).replace("https://data.test/x/", "")];
+    return { ok: body !== undefined, status: body === undefined ? 404 : 200, json: async () => body } as Response;
+  }) as unknown as typeof fetch;
+  const g = () => new Geocoder("https://data.test/x", fetchFn);
+
+  test("one letter out, swapped, missing or doubled still finds the town", async () => {
+    expect((await g().search("Charelston"))[0]?.label).toBe("Charleston");
+    expect((await g().search("charlston"))[0]?.label).toBe("Charleston");
+    expect((await g().search("Middlesborough"))[0]?.label).toBe("Middlesbrough");
+    expect((await g().search("StokeonTrent"))[0]?.label).toBe("Stoke-on-Trent");
+  });
+
+  test("short words aren't guessed at, and a real match isn't second-guessed", async () => {
+    expect(await g().search("chap")).toEqual([expect.objectContaining({ label: "Chapin" })]);
+    expect((await g().search("chx")).length).toBe(0);
+  });
+});
+
 describe("query clean-up", () => {
   test("country and state parts after a comma are dropped, the first part never is", async () => {
     const { cleanQuery, splitAddress } = await import("./geocode");

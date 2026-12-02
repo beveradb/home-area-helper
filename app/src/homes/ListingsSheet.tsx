@@ -93,7 +93,7 @@ function Photo({ home }: { home: Listing }) {
 }
 
 /** One home: whatever the listing gave, and the one way on to it. */
-function HomeCard({ home, w, spot, onClose, onStep }: { home: Listing; w: Phrases; spot: { i: number; of: number } | null; onClose(): void; onStep(by: number): void }) {
+export function HomeCard({ home, w, spot, onClose, onStep }: { home: Listing; w: Phrases; spot: { i: number; of: number } | null; onClose(): void; onStep(by: number): void }) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => ref.current?.focus({ preventScroll: true }), [home.id]);
   const price = priceText(home, w);
@@ -135,7 +135,7 @@ function HomeCard({ home, w, spot, onClose, onStep }: { home: Listing; w: Phrase
   );
 }
 
-function HomeList({ homes, w, onHot }: { homes: Listing[]; w: Phrases; onHot(id: string | null): void }) {
+export function HomeList({ homes, w, onHot }: { homes: Listing[]; w: Phrases; onHot(id: string | null): void }) {
   const [shown, setShown] = useState(LIST_STEP);
   const sorted = useMemo(() => sortHomes(homes), [homes]);
   if (!sorted.length) return null;

@@ -78,9 +78,10 @@ const OUTWARD_PC = /^([A-Z]{1,2}\d[A-Z\d]?)$/i;
 export function normalise(text: string): string {
   return text
     .replace(/['’`]/g, "") // "McDonald's" is "mcdonalds": an apostrophe joins, it doesn't split
+    .toLowerCase() // before the marks go: "İ" lower-cases to "i" plus a mark
+    .replace(/ß/g, "ss")
     .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 }
@@ -243,7 +244,8 @@ function stripTail(part: string): string {
 
 /** The text worth searching: country and state parts dropped ("…, Columbia, SC 29208, USA"). */
 export function cleanQuery(text: string): string {
-  const parts = text.split(",").map((p) => p.trim()).filter(Boolean);
+  // runs of spaces collapsed first: the end-anchored patterns below are slow on long runs
+  const parts = text.split(",").map((p) => p.trim().replace(/\s+/g, " ")).filter(Boolean);
   const kept = parts.filter((p, i) => i === 0 || !COUNTRY_PART.test(normalise(p)));
   if (kept.length) kept[kept.length - 1] = stripTail(kept[kept.length - 1]);
   return kept.join(", ");
@@ -257,6 +259,31 @@ export function zipInAddress(text: string): string | null {
 
 /** Kinds of gazetteer entry that a town part of an address can name. */
 const PLACE_KINDS = new Set(["city", "town", "village", "suburb", "quarter", "neighbourhood", "hamlet", "locality", "isolated_dwelling"]);
+/**
+ * Edits (insert, delete, change, swap two neighbours) from `a` to `b`, or `most + 1` as soon as
+ * it's clear there are more than `most`.
+ */
+export function editDistance(a: string, b: string, most: number): number {
+  if (Math.abs(a.length - b.length) > most) return most + 1;
+  let prev2: number[] = [];
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let best = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, prev2[j - 2] + 1);
+      cur.push(v);
+      best = Math.min(best, v);
+    }
+    if (best > most) return most + 1;
+    prev2 = prev;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
 /** Do `words` begin with `typed`, word for word ("of" and "the" aside)? */
 function startsWithWords(words: string[], typed: string[]): boolean {
   const w = words.filter((x) => !STOP.has(x));
@@ -358,6 +385,17 @@ export class Geocoder {
       // word ("station") puts that kind first among equally good names
       const fit = bestFit(all.map((t) => STREET_WORDS[t] ?? t), e) || bestFit(tokens.map((t) => STREET_WORDS[t] ?? t), e);
       out.push({ result: this.nameResult(e), score: fit * 1e9 + (hinted && e[1] === hinted ? 5e8 : 0) + e[4] + this.closeness([e[2], e[3]], around) - 50 * extraWords(all, e[0]) });
+    }
+    // nothing at all: a typo? ("Charelston", "Middlesborough", "StokeonTrent"). Names with the
+    // same first two letters (this shard) within an edit or two, spaces ignored; never strong.
+    if (!out.length) {
+      const want = tokens.join("");
+      const most = want.length >= 9 ? 2 : want.length >= 5 ? 1 : 0;
+      if (most)
+        for (const e of shard) {
+          const d = Math.min(...[e[0], ...(e[6] ? e[6].split("; ") : [])].map((n) => editDistance(want, normalise(n).replace(/ /g, ""), most)));
+          if (d <= most) out.push({ result: this.nameResult(e), score: 1e9 - d * 1e8 + e[4] + this.closeness([e[2], e[3]], around) });
+        }
     }
     return out.sort((a, b) => b.score - a.score);
   }
