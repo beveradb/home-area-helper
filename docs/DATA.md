@@ -186,6 +186,12 @@ Coordinates, map links (Google, Apple, OpenStreetMap, Bing, `geo:`) and Plus Cod
 data: `app/src/coords.ts` reads them. Short links (`maps.app.goo.gl`) can't be followed
 without asking Google, so the app explains how to get the full link instead.
 
+## `counts.json`
+
+Written by `hah validate` (after `hah build`, before `hah publish`) and published with the
+build: how many rows each index and layer holds. The next build's validation compares its counts
+with the live version's and fails on a drop over 10% (docs/OPERATIONS.md, "Validating a build").
+
 ## `basemap/`
 
 `gb.pmtiles` is a Protomaps planet extract (z0–12, 350 MB; MapLibre over-zooms beyond z12). Every object must stay under Cloudflare's 512 MB edge-cache limit: a z13 extract (746 MB) was served as full-file 200 responses to browser range requests, which broke the map, so `hah publish` refuses objects over 500 MB, plus `fonts/` (Noto glyph PBFs)

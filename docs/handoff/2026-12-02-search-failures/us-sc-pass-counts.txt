@@ -1,0 +1,18 @@
+us-sc adversarial run 2026-12-02 against live data, app code at 874cf95 (code changed during the run)
+kind            passed/tried   notes
+hospital        19/20
+university      27/31          plus "X University <town> SC" variants: 1 of 4 wrong
+employer/base   9/23           worst kind: abbreviations (AFB, MCAS, Ft, IATA), extra words ("plant"), missing sites
+attraction      31/46          state parks / gardens named after places; extra words; bridges
+neighbourhood   31/38          Columbia/Greenville districts missing from gazetteer
+shopping        9/15
+school          29/33          (several distance "fails" were bad reference coords; only no-comma town cases are real)
+apartment       2/20           complex names essentially not indexed
+real listing addresses 20/22   (homes.com / century21 / apartments.com addresses incl. Unit/#/APT)
+address formats/units/abbrev 57/62
+link            32/40          incl. 3 listing-site URLs (Zillow/Redfin/Realtor)
+coords          14/19
+pluscode        14/15
+town variants   59/69 (+ zip 5/7)
+typos           0/7
+streets (no number, named roads) 9/15
