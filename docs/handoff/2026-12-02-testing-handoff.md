@@ -1,7 +1,8 @@
 # Handoff: test everything we've built, the way people use it (written 2026-12-02)
 
-For a new session whose whole job is making homearea.info robust: realistic end-to-end coverage of
-every user journey, with real inputs, against real data. Read this, then `PRODUCT.md` (personas),
+For a new session whose whole job is making homearea.info robust: realistic personas walked
+through every journey with real inputs against real data, adversarial testing, and an evidence-
+based look at whether to keep our own place search or adopt an open-source geocoder. Read this, then `PRODUCT.md` (personas),
 `docs/ARCHITECTURE.md`, `docs/DATA.md` and `app/e2e/`.
 
 ## Why this session exists
@@ -76,6 +77,77 @@ real built data, and the inputs must come from outside the author's head.
    up (the header overflow on 2026-12-02 was caught only by luck).
 7. **Production smoke test after each deploy** (`/shipit` step 10, automated): load the site,
    answer the questions with a real address, get areas, open Why not here.
+
+## Personas that mean something
+
+`PRODUCT.md` has four personas. They describe *goals*; tests need *people*, each with a real
+place, real words and a definition of success. Write each as a script (`app/e2e/personas/`), with
+inputs taken from real places, not invented ones, and the answer they should get. Start with:
+
+- **Andrew** (real): moving from Britain to Columbia, SC; works in the John R. Welsh Humanities
+  Building; lives at 612 Joan St (29203); bikes; wants walkable, lower-hardship areas within 20
+  minutes; copies everything from Google Maps (names, full addresses, links). Used the site in
+  GB before.
+- **Single-commute relocator, US:** a nurse starting at Prisma Health Richland, driving, 30 min,
+  rent under $1,600, two bedrooms; types the hospital's name, then a ZIP code.
+- **Two-commute couple, GB:** one cycles to Leeds station, one drives to a business park off the
+  M62 by postcode; "near both"; then "near either".
+- **Family, GB:** a primary school by name (two schools share it in different towns), commute by
+  car, least deprived and good education; checks Homes on Rightmove.
+- **Neighbourhood-first, no commute:** "the most walkable parts of Charleston", via Why not here?
+  on a street they like.
+- **Car-free student:** walk only, 15 minutes to a campus building by Plus Code.
+- **Phone in the street:** "Use where I am now", one-handed, slow 4G, interrupted halfway.
+- **Screen-reader user:** the main journey by keyboard and VoiceOver/NVDA only.
+- **Someone opening a partner's link:** on another device and region, then changes one thing.
+- **Not a native English speaker:** "Collage St", "Charleston SC 29401 USA", British and American
+  spellings swapped, accents in names.
+
+For each: the exact inputs, the expected place (coordinates), what the areas should broadly
+contain or exclude (a sanity bound, not exact polygons), and the time it takes.
+
+## Adversarial testing
+
+Two kinds, both worth doing:
+
+1. **Agents that try to make it fail.** Give independent agents the live site and one job: find
+   realistic inputs that give a wrong or empty answer, by persona and by region, using sources
+   the builders didn't use (random addresses from county records, places from Wikipedia lists,
+   real estate listings' addresses, Google Maps share links from different devices). Every
+   failure found becomes a case in the corpus. Run it again after each fix: if it stops finding
+   failures, give it harder sources.
+2. **Hostile and broken inputs.** Fuzz and red-team what the app reads:
+   - the search box: 10,000-character input, emoji, right-to-left text, control characters,
+     only punctuation, a thousand commas, a URL with odd percent-encoding;
+   - share links (`#s=`): malformed base64, huge arrays, out-of-range coordinates and minutes,
+     unknown regions and modes, old formats (v2, 2019) with odd values;
+   - data treated as untrusted: OSM names containing HTML or script (`<img onerror>` in a shop
+     name must render as text everywhere, including MapLibre popups and area labels); a
+     manifest or shard that's truncated, missing or the wrong type;
+   - the listings service: abuse patterns against its rate limits and the human check (on a test
+     instance, not production);
+   - the CSP: no page state should ever fetch anything off the allow-list
+     (`app/src/csp.test.ts` checks the header; add a runtime check in e2e).
+
+## Should we keep our own place search?
+
+Open-source geocoders already do this: **Photon** (OSM, typo-tolerant type-ahead, needs
+OpenSearch), **Pelias** (OSM plus OpenAddresses plus gazetteers, libpostal address parsing,
+heavier), **Nominatim** (OSM's own; public instance forbids type-ahead). All need a server. We
+built a static index because the site may fetch only static files from its own data host, so a
+search sends nothing anywhere. That keeps it private, free and serverless, but we have
+reinvented parts of what these do, less well: address parsing, typo tolerance, ranking.
+
+Decide on evidence, after the corpus exists:
+- Run the same corpus against (a) our static index, (b) Photon on hf2 built from the same OSM
+  extracts, (c) Pelias with OpenAddresses if feasible. Compare top-1 and top-5 hit rates, distance
+  errors, latency on a phone, and the running cost and upkeep.
+- Options include: keep static and borrow ideas (libpostal-style parsing, a typo index);
+  self-host Photon as a named exception like the listings service (queries would then leave the
+  browser, though only to our own server: a change to "Nothing you enter leaves your browser"
+  that Andrew must agree to); or a mix (static first, a server fallback when nothing is found).
+- Separately, check **OpenAddresses** for US address points (more accurate than interpolating
+  Census ranges; licences vary by county) and what GB has openly beyond OSM.
 
 ## Constraints to keep
 
