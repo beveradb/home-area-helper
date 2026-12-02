@@ -99,3 +99,106 @@ describe("US ZIP codes", () => {
     expect(r).toEqual([]);
   });
 });
+
+describe("named things and addresses (the find index)", () => {
+  const welsh = ["John R. Welsh Humanities Building", "University building", -81.02447, 33.99882, 150, "1620 College Street, Columbia"];
+  const zoo = ["Riverbanks Zoo", "Zoo", -81.07364, 34.00934, 2000, "500 Wildlife Parkway, West Columbia"];
+  const near = ["Starbucks", "Cafe", -81.02486, 33.99904, 50, "Columbia"];
+  const far = ["Starbucks", "Cafe", -79.93, 32.78, 50, "Charleston"];
+  const files: Record<string, unknown> = {
+    "geocode/find/keys/w.json": { wel: 1, wil: 1 },
+    "geocode/find/keys/h.json": { hum: 1 },
+    "geocode/find/keys/r.json": { riv: 1 },
+    "geocode/find/keys/s.json": { sta: -1, star: 2 },
+    "geocode/find/keys/c.json": { col: 4 },
+    "geocode/find/wel.json": [welsh],
+    "geocode/find/hum.json": [welsh],
+    "geocode/find/riv.json": [zoo],
+    "geocode/find/star.json": [far, near],
+    "geocode/find/col.json": [zoo, welsh, near, far],
+    "geocode/addr/keys/c.json": { col: 1 },
+    "geocode/addr/keys/m.json": { mai: 2 },
+    "geocode/addr/col.json": [["College Street", "Columbia, 29201", [["1600", -81.0244, 33.9984], ["1620", -81.02447, 33.99882]]]],
+    "geocode/addr/mai.json": [
+      ["Main Street", "Columbia, 29201", [["1400", -81.03458, 34.00413]]],
+      ["Main St", "Newberry, 29108", [["1400", -81.61801, 34.27486]]],
+    ],
+    "geocode/names/co.json": [["Columbia", "city", -81.035, 34.0, 139698, ""]],
+  };
+  const calls: string[] = [];
+  const fetchFn = (async (url: string) => {
+    const path = String(url).replace("https://data.test/us-sc/", "");
+    calls.push(path);
+    const body = files[path];
+    return { ok: body !== undefined, status: body === undefined ? 404 : 200, json: async () => body } as Response;
+  }) as unknown as typeof fetch;
+  const find = { find: "geocode/find/{key}.json", findKeys: "geocode/find/keys/{c}.json", addr: "geocode/addr/{key}.json", addrKeys: "geocode/addr/keys/{c}.json" };
+  const g = () => new Geocoder("https://data.test/us-sc", fetchFn, { postcode: "us-zip", locale: "en-US", find, bbox: [-83.9, 31.6, -78, 35.7], centre: [-80.9, 33.9] });
+
+  test("a building by any of its words, typed partly", async () => {
+    expect((await g().search("welsh hum"))[0]).toMatchObject({ label: "John R. Welsh Humanities Building", detail: "University building, 1620 College Street, Columbia", kind: "poi" });
+    expect((await g().search("humanities building"))[0]?.label).toBe("John R. Welsh Humanities Building");
+  });
+
+  test("the rarest word's shard is the one fetched, and split keys are followed to the longer one", async () => {
+    calls.length = 0;
+    await g().search("starbucks");
+    expect(calls).toContain("geocode/find/star.json");
+    expect(calls).not.toContain("geocode/find/sta.json");
+  });
+
+  test("an address: number and street, with the town and country parts Google adds", async () => {
+    const r = await g().search("1620 College St, Columbia, SC 29208, USA");
+    expect(r[0]).toMatchObject({ label: "1620 College Street", detail: "Address, Columbia, 29201", kind: "address", at: [-81.02447, 33.99882] });
+  });
+
+  test("a number we don't have gives the street, at the nearest number we do", async () => {
+    const r = await g().search("1610 college street");
+    expect(r[0]).toMatchObject({ label: "College Street", kind: "street", at: [-81.0244, 33.9984] });
+    expect(r[0].detail).toMatch(/no number 1610/);
+  });
+
+  test("a pasted Google address finds the building by its first part", async () => {
+    const r = await g().search("John R. Welsh Humanities Building, 1620 College St, Columbia, SC 29208");
+    expect(r.map((x) => x.label)).toContain("John R. Welsh Humanities Building");
+  });
+
+  test("nearer things first when the search knows where you're looking", async () => {
+    const r = await g().search("starbucks", [-81.03, 34.0]);
+    expect(r.map((x) => x.detail)).toEqual(["Cafe, Columbia", "Cafe, Charleston"]);
+    const s = await g().search("1400 main st", [-81.6, 34.27]);
+    expect(s[0].detail).toBe("Address, Newberry, 29108");
+  });
+
+  test("a town still beats things named after it", async () => {
+    expect((await g().search("columbia"))[0]).toMatchObject({ label: "Columbia", kind: "city" });
+  });
+
+  test("coordinates and links come back as points; outside the region they are flagged", async () => {
+    expect(await g().search("33.99886, -81.02447")).toEqual([{ label: "33.99886, -81.02447", detail: "Coordinates", kind: "point", at: [-81.02447, 33.99886] }]);
+    // either order of an ambiguous pair: the one inside the region wins
+    expect((await g().search("-81.02447, 33.99886"))[0].at).toEqual([-81.02447, 33.99886]);
+    expect((await g().search("51.5, -0.12"))[0]).toMatchObject({ outside: true });
+    expect((await g().search("https://maps.app.goo.gl/x"))[0]).toMatchObject({ note: true });
+    expect((await g().search("https://www.google.com/maps/search/?api=1&query=Riverbanks+Zoo"))[0]?.label).toBe("Riverbanks Zoo");
+  });
+
+  test("a region without the index still searches its gazetteer", async () => {
+    const plain = new Geocoder("https://data.test/us-sc", fetchFn, { postcode: "us-zip", locale: "en-US" });
+    calls.length = 0;
+    expect((await plain.search("columbia"))[0]?.label).toBe("Columbia");
+    expect(calls.some((c) => c.startsWith("geocode/find") || c.startsWith("geocode/addr"))).toBe(false);
+  });
+});
+
+describe("query clean-up", () => {
+  test("country and state parts after a comma are dropped, the first part never is", async () => {
+    const { cleanQuery, splitAddress } = await import("./geocode");
+    expect(cleanQuery("1620 College St, Columbia, SC 29208, USA")).toBe("1620 College St, Columbia");
+    expect(cleanQuery("10 Downing St, London SW1A 2AA, UK")).toBe("10 Downing St, London SW1A 2AA");
+    expect(cleanQuery("South Carolina State University")).toBe("South Carolina State University");
+    expect(splitAddress("1620 College St, Columbia")).toEqual({ number: "1620", street: ["college", "street"], rest: ["columbia"] });
+    expect(splitAddress("Flat 2, 10a High St")).toEqual({ number: "10a", street: ["high", "street"], rest: ["flat", "2"] });
+    expect(splitAddress("29401")).toBeNull();
+  });
+});

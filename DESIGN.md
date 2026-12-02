@@ -263,6 +263,8 @@ Focus is a 3 px indigo outline, 2 px clear of the control.
 
 Icons are one authored set in `app/src/components/Icon.tsx`: a 24 px grid, 2 px strokes with round caps and joins, no fills, drawn in the current text colour, shown at 18 to 24 px. They are inline SVG, always hidden from assistive technology, and always beside words or inside a labelled button.
 
+Flags are the one full-colour picture in the interface, and they only ever mean a region: its row in "Where are you looking?" (36 px wide), the region button in the header, the "Found in…" label in the place search and "Showing" in How this works (21 px). A flag is drawn in `app/src/components/Flag.tsx` (no flag set or CDN), always 3:2 with a 3 to 4 px radius and an ink hairline, always beside the region's name (it helps the eye find the region; the name says which one) and hidden from assistive technology. A country region uses its national flag, a state its state flag. A region without a flag simply shows its name.
+
 ## Components
 
 Controls are big, soft and obvious. A control's resting state is a quiet warm fill; indigo arrives when it is the main action or when it is chosen.
@@ -367,6 +369,7 @@ Short and functional: 0.12 s ease-out on fills and the press shrink, 0.25 s on p
 - **Do** write in plain English in the region’s own spelling, put any phrase that differs between regions in the locale table in `words.ts`, and explain any number or term beside it.
 - **Do** tint shadows and scrims with the ink colour, and reach for the hairline card edge before a heavier shadow.
 - **Do** draw new icons in the authored set: 24 px grid, 2 px round strokes, no fill.
+- **Do** give a new region its flag in `Flag.tsx`, and keep flags to regions: not decoration, not languages, not currencies.
 - **Do** honour `prefers-reduced-motion` for any new transition.
 - **Do** keep homes behind "Show homes", credit their source on the map, and keep the phone sheet clear of the pins.
 

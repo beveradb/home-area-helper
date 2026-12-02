@@ -119,6 +119,15 @@ The UI is "Guided cards" (see `PRODUCT.md`, `DESIGN.md` and
   the manifest become a criterion with levels in words. The steps, chips and empty-result
   helpers all read that list, so a region with different indicators needs no UI change.
   `FEATURED_INDICATORS` picks which show before "More detail".
+- **Place search** (`PlaceSearch.tsx`, `geocode.ts`, `coords.ts`): one box takes what people
+  copy from a map app: an address, a business or building, a postcode or ZIP code, a town,
+  coordinates, a map link or a Plus Code. All of it is read from the region's own files (see
+  DATA.md `geocode/`), with nearer matches first when the search already has a place or a
+  zoomed-in map. When nothing matches, the other regions are searched (`data/elsewhere.ts`)
+  and a match is offered with "Switch to <region>", which moves the search there with that
+  place filled in. "Use where I am now" asks the browser for a position.
+- **The region** shows in the header on every screen; pressing it asks "Where are you
+  looking?" again.
 - **Area names** (`areaNames.ts`) come from `geocode/near/`: the best-ranked place inside the
   area, or the nearest within 3 km, else its position relative to the search's first place.
 - **Map drawing** (`map/MapView.tsx`): the answer is the one strong colour (the action indigo,

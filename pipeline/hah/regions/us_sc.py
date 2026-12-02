@@ -113,13 +113,15 @@ def build_walkability(out_dir: Path) -> dict:
 
 
 def build_geocode(out_dir: Path) -> dict:
-    from ..geocode import add_context, build_zip_codes, read_places, write_gazetteer, write_near
+    from ..geocode import add_context, build_zip_codes, write_gazetteer, write_near
+    from ..find import build_find
 
     zips = build_zip_codes(fetch(ZCTA_GAZETTEER), out_dir, REGION["bbox"])
-    entries = read_places(osm_pbf())
+    # one pass for the gazetteer's places and the index of everything else (find.py)
+    entries, found = build_find(osm_pbf(), out_dir, cache_dir() / "find")
     add_context(entries)
     names = write_gazetteer(entries, out_dir)
-    meta = {**zips, **names, **write_near(entries, out_dir)}
+    meta = {**zips, **names, **found, **write_near(entries, out_dir)}
     (out_dir / "geocode" / "geocode-meta.json").write_text(json.dumps(meta, indent=1))
     return meta
 

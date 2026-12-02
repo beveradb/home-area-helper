@@ -8,6 +8,7 @@ from pathlib import Path
 
 import jsonschema
 
+from .find import FIND_META
 from .geocode import NEAR_META
 
 SCHEMA = json.loads((Path(__file__).parent / "manifest.schema.json").read_text())
@@ -58,7 +59,8 @@ def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, t
         **({"walkability": {k: walk[k] for k in ("file", "layer", "minzoom", "maxzoom", "step", "note")}} if walk else {}),
         "geocode": {"postcodes": "geocode/pc/{outward}.json", "names": "geocode/names/{key}.json",
                     "postcode": postcode,
-                    **({"near": NEAR_META} if (out_dir / "geocode" / "near").is_dir() else {})},
+                    **({"near": NEAR_META} if (out_dir / "geocode" / "near").is_dir() else {}),
+                    **({"find": FIND_META} if (out_dir / "geocode" / "find" / "keys").is_dir() else {})},
         "basemap": {k: basemap[k] for k in ("file", "glyphs", "sprite", "maxzoom")},
         "portals": portals,
         **({"listings": listings} if listings else {}),

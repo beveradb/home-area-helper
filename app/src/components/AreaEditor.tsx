@@ -41,6 +41,7 @@ export function AreaEditor({ label = "Which town or area should I look in?" }: {
         placed={!!a.at}
         placeholder={w.areaPlaceholder}
         onPick={(r) => setArea({ ...a, label: r.label, at: r.at })}
+        role="area"
         onFocus={() => setActive(null)}
         hint="A town you’re considering, for example."
         mapHint="You can also click the map."

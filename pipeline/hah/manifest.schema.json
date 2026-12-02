@@ -88,6 +88,11 @@
       "required": ["postcodes", "names"],
       "properties": {
         "postcode": {"enum": ["uk", "us-zip"]},
+        "find": {
+          "type": "object",
+          "required": ["find", "findKeys", "addr", "addrKeys"],
+          "properties": {"find": {"type": "string"}, "findKeys": {"type": "string"}, "addr": {"type": "string"}, "addrKeys": {"type": "string"}}
+        },
         "near": {
           "type": "object",
           "required": ["path", "cellLon", "cellLat"],

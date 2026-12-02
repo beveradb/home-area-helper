@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { REGIONS } from "../config";
 import { browserTimeZone, guessRegion, orderRegions } from "../data/region";
 import { useApp } from "../state/store";
+import { Flag } from "./Flag";
 import { Icon } from "./Icon";
 
 /**
@@ -25,7 +26,8 @@ export function RegionStep() {
       )}
       <div className="options">
         {ordered.map((r) => (
-          <button key={r.id} className="option" onClick={() => void choose(r.id)}>
+          <button key={r.id} className="option region-option" onClick={() => void choose(r.id)}>
+            <Flag region={r.id} width={36} />
             <span>
               {r.name}
               {REGIONS[r.id]?.blurb && <small>{REGIONS[r.id].blurb}</small>}

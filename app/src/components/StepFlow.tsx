@@ -74,10 +74,15 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
 
   return (
     <div className="steps">
-      <div className="progress" role="img" aria-label={`Step ${count.n} of ${count.of}`}>
-        {Array.from({ length: count.of }, (_, i) => (
-          <i key={i} className={i < count.n ? "on" : ""} />
-        ))}
+      <div className="progress-row">
+        <div className="progress" role="img" aria-label={`Step ${count.n} of ${count.of}`}>
+          {Array.from({ length: count.of }, (_, i) => (
+            <i key={i} className={i < count.n ? "on" : ""} />
+          ))}
+        </div>
+        <span className="step-count" aria-hidden="true">
+          {count.n} of {count.of}
+        </span>
       </div>
 
       {asking && <RegionStep />}

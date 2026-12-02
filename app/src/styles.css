@@ -55,7 +55,32 @@ button:disabled { cursor: not-allowed; }
 .top { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.5rem 0.4rem 1.25rem; }
 .top .back { margin-left: -0.75rem; margin-right: -0.4rem; }
 .top h1 { font-size: var(--t2); font-weight: 800; margin-right: auto; }
-.step-count { font-weight: 700; color: var(--ink-2); font-size: var(--t1); }
+.step-count { font-weight: 700; color: var(--ink-2); font-size: var(--t1); white-space: nowrap; }
+/* the region on screen, pressable: a quiet control, not the action colour's job to shout */
+.region-pill {
+  display: inline-flex; align-items: center; gap: 0.2rem; min-height: 44px; max-width: 48vw; padding: 0 0.55rem 0 0.8rem;
+  border: 1.5px solid var(--rule); border-radius: 999px; background: var(--card); color: var(--ink); font-weight: 700; font-size: var(--t1);
+}
+/* a flag is a picture of the region, beside its name: rounded like everything else, with an
+   ink hairline so white edges (the Union Flag's) don't melt into a white button */
+.flag { flex: none; border-radius: 3px; box-shadow: 0 0 0 1px rgba(42, 34, 51, 0.14); }
+.region-pill .flag { margin-right: 0.3rem; }
+.region-option { justify-content: flex-start; gap: 0.85rem; }
+.region-option > span { flex: 1; }
+.region-option .flag { border-radius: 4px; }
+.suggestions li.s-group { flex-direction: row; align-items: center; gap: 0.5rem; }
+.showing .flag { vertical-align: -2px; margin-right: 0.25rem; }
+.region-pill span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.region-pill .icon { color: var(--action); }
+.region-pill:hover { border-color: var(--field); }
+/* on a phone, mid-questions, the region and Back matter more than the name: it stays for screen readers */
+@media (max-width: 479px) {
+  .top[data-back] h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .top[data-back] .region-pill { margin-right: auto; }
+}
+.top h1 { white-space: nowrap; }
+.progress-row { display: flex; align-items: center; gap: 0.6rem; padding-right: 0.35rem; }
+.progress-row .progress { flex: 1; }
 .panel { padding: 0 0.875rem 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
 
 .map-wrap { display: none; position: relative; }
@@ -153,13 +178,19 @@ input:focus-visible, select:focus-visible { border-color: var(--action); outline
 .place-search .hint { margin-top: 0.35rem; }
 .suggestions {
   position: absolute; z-index: 30; left: 0; right: 0; margin-top: 4px; background: #fff; border: 2px solid var(--ink); border-radius: 14px;
-  max-height: 17rem; overflow: auto;
+  /* room for five rows on a phone; past that it scrolls, and the last row shows it's cut */
+  max-height: min(24rem, 55dvh); overflow: auto; overscroll-behavior: contain;
 }
 .suggestions li { padding: 0.55rem 0.85rem; min-height: 48px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; }
 .suggestions li.hi, .suggestions li:hover { background: var(--action-soft); }
 .suggestions li.none { cursor: default; color: var(--ink-2); background: none; }
 .s-label { font-weight: 700; }
 .s-detail { font-size: var(--t1); color: var(--ink-2); }
+.suggestions li.s-group { min-height: 0; padding: 0.6rem 0.85rem 0.15rem; cursor: default; background: none; font-size: var(--t1); font-weight: 700; color: var(--ink-2); border-top: 1px solid var(--rule); text-wrap: balance; }
+.suggestions li.s-group:first-child { border-top: 0; }
+.s-move { font-size: var(--t1); font-weight: 700; color: var(--action); }
+/* said on every row to a screen reader, shown on the highlighted one: the group label already says where */
+.suggestions li:not(.hi):not(:hover) .s-move { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .editor { display: flex; flex-direction: column; gap: 0.9rem; }
 .editor-row { display: flex; align-items: flex-end; gap: 0.5rem; }

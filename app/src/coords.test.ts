@@ -1,0 +1,90 @@
+import { describe, expect, test } from "vitest";
+import { decodePlusCode, encodePlusCode, parsePlace, recoverPlusCode } from "./coords";
+
+const at = (text: string) => {
+  const p = parsePlace(text);
+  return p?.kind === "point" ? p.at : p;
+};
+
+describe("coordinates as people copy them", () => {
+  test("decimal pairs: Google's right-click, with or without a comma, signs or letters", () => {
+    expect(at("33.99886, -81.02447")).toEqual([-81.02447, 33.99886]);
+    expect(at("33.99886 -81.02447")).toEqual([-81.02447, 33.99886]);
+    expect(at("(33.99886,-81.02447)")).toEqual([-81.02447, 33.99886]);
+    expect(at("33.99886° N, 81.02447° W")).toEqual([-81.02447, 33.99886]);
+    expect(at("51.5074 N 0.1278 W")).toEqual([-0.1278, 51.5074]);
+  });
+
+  test("written longitude first: swapped when only that order makes sense, else both offered", () => {
+    expect(at("-120.5, 45.1")).toEqual([-120.5, 45.1]); // -120.5 can't be a latitude
+    // -81 could be either: both are offered so the region's box can decide (see geocode.ts)
+    expect(parsePlace("-81.02447, 33.99886")).toMatchObject({ kind: "point", at: [33.99886, -81.02447], alt: [-81.02447, 33.99886] });
+  });
+
+  test("degrees, minutes and seconds", () => {
+    expect(at(`33°59'55.9"N 81°01'28.4"W`)).toEqual([-81.024556, 33.998861]);
+    expect(at("51° 30′ 26″ N, 0° 7′ 39″ W")).toEqual([-0.1275, 51.507222]);
+  });
+
+  test("ordinary text is not coordinates", () => {
+    for (const t of ["1620 College St", "12 34", "29401", "Welsh Humanities", "PE1 1QL", "B1 1AA", "M1"]) expect(parsePlace(t)).toBeNull();
+  });
+});
+
+describe("map links", () => {
+  test("a Google place link: the pin, not the map's centre, and the place's name", () => {
+    const url = "https://www.google.com/maps/place/Welsh+Humanities+Building/@33.9988,-81.0250,17z/data=!3m1!4b1!4m6!3m5!1s0x0:0x0!8m2!3d33.99886!4d-81.02447!16s";
+    expect(parsePlace(url)).toEqual({ kind: "point", at: [-81.02447, 33.99886], label: "Welsh Humanities Building" });
+  });
+
+  test("Google search and query links, Apple, OpenStreetMap, Bing and geo:", () => {
+    expect(at("https://www.google.com/maps/search/33.99886,+-81.02447?entry=ttu")).toEqual([-81.02447, 33.99886]);
+    expect(at("https://www.google.com/maps?q=33.99886,-81.02447")).toEqual([-81.02447, 33.99886]);
+    expect(at("https://maps.apple.com/?ll=33.99886,-81.02447&q=Dropped%20Pin")).toEqual([-81.02447, 33.99886]);
+    expect(at("https://www.openstreetmap.org/#map=17/33.99886/-81.02447")).toEqual([-81.02447, 33.99886]);
+    expect(at("https://www.openstreetmap.org/?mlat=33.99886&mlon=-81.02447#map=17/34/-81")).toEqual([-81.02447, 33.99886]);
+    expect(at("https://www.bing.com/maps?cp=33.99886~-81.02447&lvl=17")).toEqual([-81.02447, 33.99886]);
+    expect(at("geo:33.99886,-81.02447?z=17")).toEqual([-81.02447, 33.99886]);
+  });
+
+  test("a link naming a place without a point searches for the name", () => {
+    expect(parsePlace("https://www.google.com/maps/search/?api=1&query=Riverbanks+Zoo")).toEqual({ kind: "text", text: "Riverbanks Zoo" });
+  });
+
+  test("short links can't be followed without asking Google", () => {
+    expect(parsePlace("https://maps.app.goo.gl/AbCdEf123")).toEqual({ kind: "short-link" });
+    expect(parsePlace("goo.gl/maps/xyz")).toEqual({ kind: "short-link" });
+  });
+
+  test("links to other sites are just text", () => {
+    expect(parsePlace("https://example.com/?q=33.9,-81.0")).toBeNull();
+  });
+});
+
+describe("Plus Codes", () => {
+  test("the reference library's example: 47.365590, 8.524997 is 8FVC9G8F+6X", () => {
+    expect(encodePlusCode([8.524997, 47.36559])).toBe("8FVC9G8F+6X");
+    const [lng, lat] = decodePlusCode("8FVC9G8F+6X")!;
+    expect(lat).toBeCloseTo(47.3655625, 5); // the middle of its 1/8000-degree square
+    expect(lng).toBeCloseTo(8.5249375, 5);
+    expect(decodePlusCode("8FVC9G8F+6XQ")).not.toEqual(decodePlusCode("8FVC9G8F+6X")); // an 11th character narrows it
+    expect(at("8FVC9G8F+6X")).toEqual(decodePlusCode("8FVC9G8F+6X"));
+  });
+
+  test("encoding and decoding agree", () => {
+    const code = encodePlusCode([-81.02447, 33.99886]);
+    expect(code).toMatch(/^[23456789CFGHJMPQRVWX]{8}\+[23456789CFGHJMPQRVWX]{2}$/);
+    const [lng, lat] = decodePlusCode(code)!;
+    expect(Math.abs(lng + 81.02447)).toBeLessThan(0.0002);
+    expect(Math.abs(lat - 33.99886)).toBeLessThan(0.0002);
+  });
+
+  test("a short code is completed from a place near it", () => {
+    const full = encodePlusCode([-81.02447, 33.99886]);
+    const short = full.slice(4);
+    expect(parsePlace(`${short} Columbia, South Carolina`)).toEqual({ kind: "short-plus-code", code: short, locality: "Columbia South Carolina" });
+    const [lng, lat] = recoverPlusCode(short, [-81.2, 34.1])!; // a reference ~20 km away
+    expect(Math.abs(lng + 81.02447)).toBeLessThan(0.0002);
+    expect(Math.abs(lat - 33.99886)).toBeLessThan(0.0002);
+  });
+});

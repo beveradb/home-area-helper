@@ -27,19 +27,19 @@ test.describe("first visit", () => {
   test("asks where you are looking; choosing South Carolina goes to step 1 at /us/sc and is remembered", async ({ page }) => {
     await page.goto("/");
     await expect(question(page)).toBeVisible();
-    await expect(page.getByText("Step 1 of 4")).toBeVisible();
+    await expect(page.getByRole("img", { name: "Step 1 of 4" })).toBeVisible();
     await expect(firstOfThree(page)).toHaveCount(0); // one question at a time
     const rows = page.locator(".option");
     await expect(rows).toHaveText([/Peterborough \(test region\)\s*England, Scotland and Wales/, /South Carolina \(test region\)\s*United States/]);
     await rows.nth(1).click();
     await expect(firstOfThree(page)).toBeVisible();
-    await expect(page.getByText("Step 2 of 4")).toBeVisible();
+    await expect(page.getByRole("img", { name: "Step 2 of 4" })).toBeVisible();
     await expect(page).toHaveURL(/\/us\/sc$/);
     expect(await page.evaluate(() => document.documentElement.lang)).toBe("en-US");
     // the bare address now goes straight there, with three steps
     await page.goto("/");
     await expect(firstOfThree(page)).toBeVisible();
-    await expect(page.getByText("Step 1 of 3")).toBeVisible();
+    await expect(page.getByRole("img", { name: "Step 1 of 3" })).toBeVisible();
     await expect(page).toHaveURL(/\/us\/sc$/);
     await expect(question(page)).toHaveCount(0);
   });
@@ -47,13 +47,13 @@ test.describe("first visit", () => {
   test("an address names its region: no question at /gb or /us/sc", async ({ page }) => {
     await page.goto("/gb");
     await expect(firstOfThree(page)).toBeVisible();
-    await expect(page.getByText("Step 1 of 3")).toBeVisible();
+    await expect(page.getByRole("img", { name: "Step 1 of 3" })).toBeVisible();
     await expect(question(page)).toHaveCount(0);
     await firstOfThree(page).click();
-    await expect(page.getByRole("combobox", { name: "Where do you need to get to?" })).toHaveAttribute("placeholder", "Postcode, town or station");
+    await expect(page.getByRole("combobox", { name: "Where do you need to get to?" })).toHaveAttribute("placeholder", "Address, place or postcode");
     await page.goto("/us/sc");
     await firstOfThree(page).click();
-    await expect(page.getByRole("combobox", { name: "Where do you need to get to?" })).toHaveAttribute("placeholder", "ZIP code, city or town");
+    await expect(page.getByRole("combobox", { name: "Where do you need to get to?" })).toHaveAttribute("placeholder", "Address, place or ZIP code");
   });
 });
 
@@ -73,7 +73,7 @@ test("South Carolina: a ZIP code, a bike ride, the neighborhood and hardship, in
   const place = page.getByRole("combobox", { name: "Where do you need to get to?" });
   // part of a ZIP code finds nothing and breaks nothing
   await place.fill("2940");
-  await expect(page.getByText("No places found. Try a ZIP code or a nearby town.")).toBeVisible();
+  await expect(page.getByText(/^Nothing in South Carolina \(test region\) matches that\. Try a ZIP code/)).toBeVisible();
   await place.fill("29401");
   await page.getByRole("option", { name: /29401\s*ZIP code/ }).click();
   await page.getByRole("checkbox", { name: "Bike" }).check();
@@ -148,17 +148,17 @@ test("changing region from How this works clears the search, and Undo brings bot
   await expect(answer(page)).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: "How this works" }).click();
   await expect(page.getByRole("dialog")).toContainText("Showing: Peterborough (test region)");
-  await page.getByRole("button", { name: "Change" }).click();
+  await page.getByRole("button", { name: "Change", exact: true }).click();
   await expect(question(page)).toBeVisible();
   await expect(page.getByText("You’re looking in Peterborough (test region) now. Choosing somewhere else clears your search.")).toBeVisible();
   // keeping the region keeps the search
   await page.getByRole("button", { name: /Peterborough/ }).click();
   await expect(answer(page)).toBeVisible();
   await page.getByRole("button", { name: "How this works" }).click();
-  await page.getByRole("button", { name: "Change" }).click();
+  await page.getByRole("button", { name: "Change", exact: true }).click();
   await page.getByRole("button", { name: /South Carolina/ }).click();
   await expect(firstOfThree(page)).toBeVisible();
-  await expect(page.getByText("Step 2 of 4")).toBeVisible();
+  await expect(page.getByRole("img", { name: "Step 2 of 4" })).toBeVisible();
   await expect(page).toHaveURL(/\/us\/sc$/);
   await expect(page.getByText("Search cleared.")).toBeVisible();
   await page.getByRole("button", { name: "Undo" }).click();
@@ -213,4 +213,22 @@ test("nothing is fetched from anywhere but the app and its data host", async ({ 
   await show(page).click();
   await expect(answer(page)).toBeVisible({ timeout: 30_000 });
   expect(elsewhere).toEqual([]);
+});
+
+test("a place only another region has is offered there, and choosing it moves the search with the place filled in", async ({ page }) => {
+  await page.goto("/gb");
+  await firstOfThree(page).click();
+  const place = page.getByRole("combobox", { name: "Where do you need to get to?" });
+  // a ZIP code means nothing in Great Britain, but South Carolina has it
+  await place.fill("29401");
+  await expect(page.getByText("Not in Peterborough (test region). Found in South Carolina (test region):")).toBeVisible();
+  await page.getByRole("option", { name: /29401.*Switch to South Carolina \(test region\)/ }).click();
+  await expect(page).toHaveURL(/\/us\/sc$/);
+  await expect(page.getByRole("button", { name: /^Showing South Carolina \(test region\)/ })).toBeVisible();
+  await expect(page.getByRole("combobox", { name: "Where do you need to get to?" })).toHaveValue("29401");
+  await expect(page.getByRole("checkbox", { name: "Bike" })).toBeVisible(); // still on the same question
+  // pasted coordinates are read without any lookup
+  const again = page.getByRole("combobox", { name: "Where do you need to get to?" });
+  await again.fill("52.5745, -0.2499");
+  await expect(page.getByRole("option", { name: /52\.57450, -0\.24990\s*Coordinates/ })).toBeVisible();
 });

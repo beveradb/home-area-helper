@@ -45,7 +45,17 @@ Tune `regions/<id>_tuning.json` with the accuracy benchmark if you have referenc
 Postcode-like data goes in `geocode/pc/<prefix>.json` (the app treats the part before the
 last three characters as the shard, which suits UK postcodes; for US ZIP codes use a
 `ZIP` → centroid file per 3-digit prefix and extend `app/src/geocode.ts` to recognise
-5-digit ZIPs). The OSM gazetteer needs no changes.
+5-digit ZIPs). The OSM gazetteer, and the index of named things and addresses
+(`build_find` in `find.py`, called from the region's `build_geocode`), need no changes. If the
+region's addresses use words the abbreviation list lacks, add them to `STREET_WORDS` in
+`find.py` and `app/src/geocode.ts` together. `COUNTRY_PART` in `geocode.ts` lists the state and
+country names a pasted address ends with: add the new state's.
+
+## 4b. Its flag and address
+
+Add the region to `REGIONS` in `app/src/config.ts` (its path and the small line under its name)
+and draw its flag in `app/src/components/Flag.tsx` (a US state uses the state flag; see
+DESIGN.md "Flags"). Without a flag the region still works and shows its name alone.
 
 ## 5. Property portals
 

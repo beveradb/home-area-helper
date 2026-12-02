@@ -8,6 +8,7 @@ const PATHS: Record<string, string> = {
   check: "M5 12.500l4.500 4.500L19 7.500",
   next: "M9 5l7 7l-7 7",
   back: "M15 5l-7 7l7 7",
+  down: "M6 9l6 6l6-6",
   plus: "M12 5v14M5 12h14",
   layers: "M12 4l9 5l-9 5l-9-5zM4 14l8 4.500l8-4.500",
   edit: "M4 20h4L19 9l-4-4L4 16zM13.500 6.500l4 4",

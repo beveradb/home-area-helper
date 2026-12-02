@@ -83,6 +83,8 @@ export interface RegionManifest {
     /** How postcode-like input is read and sharded. Older manifests lack it: "uk". */
     postcode?: "uk" | "us-zip";
     near?: { path: string; cellLon: number; cellLat: number };
+    /** Every other named thing and street addresses, from OSM (pipeline/hah/find.py). Optional. */
+    find?: { find: string; findKeys: string; addr: string; addrKeys: string };
   };
   basemap: { file: string; glyphs: string; sprite: string; maxzoom: number };
   /** Portal ids with a link builder in portals.ts; may be empty (a region with in-site listings only). */

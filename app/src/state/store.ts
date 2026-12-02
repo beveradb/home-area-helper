@@ -1,8 +1,8 @@
-import type { Extent, Mode, Query, QueryResult, RegionManifest } from "@homearea/engine";
+import type { Extent, LngLat, Mode, Query, QueryResult, RegionManifest } from "@homearea/engine";
 import { create } from "zustand";
 import { nameAreas } from "../areaNames";
 import { exampleFor } from "../examples";
-import { Geocoder } from "../geocode";
+import { geocoderFor, type Geocoder } from "../geocode";
 import { DATA_URL, DEFAULT_REGION } from "../config";
 import { decideRegion, loadIndex, loadManifest, pathFor, type RegionEntry, regionFromPath, rememberedRegion, rememberRegion, rememberRegionIfUnset } from "../data/region";
 import { engineWorker } from "../worker/client";
@@ -94,6 +94,11 @@ export interface AppState {
   askRegion(): void;
   /** Answer it. A different region clears the search (with Undo); the same one changes nothing. */
   chooseRegion(id: string): Promise<void>;
+  /**
+   * Switch region and use a place found there: as the first place to get to, or as the town
+   * to look around. Used when a search finds the place in another region.
+   */
+  moveToRegion(id: string, place: { label: string; at: LngLat }, role: "target" | "area"): Promise<void>;
   updateTarget(id: string, patch: Partial<TargetDraft>): void;
   setMode(id: string, mode: Mode, minutes: number): void;
   setFilter(indicator: string, min: number): void;
@@ -255,7 +260,7 @@ export const useApp = create<AppState>((set, get) => {
       if (seq !== regionSeq) return false; // another region was chosen meanwhile
       await engineWorker().init(base, manifest);
       if (seq !== regionSeq) return false;
-      set({ manifest, regionBase: base, geocoder: new Geocoder(base, undefined, { postcode: manifest.geocode.postcode, locale: manifest.locale }) });
+      set({ manifest, regionBase: base, geocoder: geocoderFor(manifest, base) });
       document.documentElement.lang = manifest.locale ?? "en-GB";
     } catch (e) {
       if (seq !== regionSeq) return false;
@@ -370,6 +375,20 @@ export const useApp = create<AppState>((set, get) => {
             },
           },
         });
+    },
+
+    async moveToRegion(id, place, role) {
+      const kind = get().wizard.kind;
+      await get().chooseRegion(id);
+      if (get().regionId !== id || !get().manifest) return;
+      if (role === "area") {
+        get().chooseKind("none");
+        get().setArea({ kind: "circle", label: place.label, at: place.at, miles: 3 });
+      } else {
+        get().chooseKind(kind === "many" ? "many" : "one");
+        const first = get().search.targets[0];
+        get().updateTarget(first.id, { label: place.label, at: place.at });
+      }
     },
 
     updateTarget: (id, patch) => mapTarget(id, (t) => ({ ...t, ...patch })),

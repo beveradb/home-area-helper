@@ -1,0 +1,368 @@
+"""Static search index for named things and street addresses, sharded for the browser.
+
+The gazetteer in ``geocode.py`` holds the few kinds of place people name a region by (towns,
+stations, universities, hospitals). This module adds everything else OpenStreetMap names (shops,
+offices, schools, parks, campus buildings, ...) and the addresses OSM maps, so the app can find
+"Welsh Humanities Building" or "1620 College Street" without a geocoding service.
+
+Layout (``<kind>`` is ``find`` for named things, ``addr`` for streets):
+
+- ``geocode/<kind>/keys/<c>.json``: ``{"<key>": count, ...}`` for every key starting with the
+  character ``c``. A count of ``-1`` means the key was split into longer keys because its shard
+  was too big; words exactly as long as a split key live under ``<key>_``.
+- ``geocode/<kind>/<key>.json``: the shard. Keys are word prefixes, at least three characters.
+  ``find`` rows are ``[name, kind, lon, lat, rank, context]`` (the gazetteer's shape), sorted by
+  rank. ``addr`` rows are ``[street, context, [[number, lon, lat], ...]]``, one per street and
+  town, filed under the street's distinctive words ("college" for "College Street").
+
+The app reads the keys for each word typed, fetches the smallest shard, and matches every word
+against the row (``app/src/geocode.ts``). Street words are expanded the same way on both sides
+(``STREET_WORDS`` here, ``STREET_WORDS`` there): change both together.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+import re
+import shutil
+import subprocess
+from collections import defaultdict
+from pathlib import Path
+
+import osmium
+
+from .geocode import CONTEXT_KINDS, PLACE_RANK, POI_RANK, _PlaceHandler, normalise
+
+# Abbreviations people type, and the full words OSM uses. Keep in step with app/src/geocode.ts.
+STREET_WORDS = {
+    "st": "street", "rd": "road", "ave": "avenue", "av": "avenue", "blvd": "boulevard", "dr": "drive",
+    "ln": "lane", "ct": "court", "pl": "place", "hwy": "highway", "pkwy": "parkway", "cir": "circle",
+    "ter": "terrace", "sq": "square", "cres": "crescent", "gdns": "gardens", "gr": "grove", "cl": "close",
+    "mt": "mount", "trl": "trail", "xing": "crossing", "expy": "expressway", "fwy": "freeway",
+    "n": "north", "s": "south", "e": "east", "w": "west",
+    "ne": "northeast", "nw": "northwest", "se": "southeast", "sw": "southwest",
+}
+# Words that say what kind of street it is, or which way: never the word a street is filed under
+# when it has a better one.
+GENERIC_STREET = {
+    "street", "road", "avenue", "boulevard", "drive", "lane", "court", "place", "highway", "parkway",
+    "circle", "terrace", "square", "crescent", "gardens", "grove", "close", "way", "trail", "crossing",
+    "expressway", "freeway", "walk", "row", "hill", "park", "view", "mews", "rise", "green", "loop",
+    "run", "path", "pike", "alley", "north", "south", "east", "west", "northeast", "northwest",
+    "southeast", "southwest", "old", "new", "the", "upper", "lower", "great", "little", "us", "sc",
+    "state", "route", "county", "of",
+}
+STOP_WORDS = {"the", "of", "and", "at", "in", "on", "for", "a", "an", "de", "la", "le", "by"}
+
+# What a named thing is, from its tags, in the order checked. The value of the first key present
+# (made readable: "fast_food" -> "Fast food") is the kind shown beside the name.
+POI_KEYS = ["amenity", "shop", "office", "tourism", "leisure", "healthcare", "craft", "historic",
+            "aeroway", "club", "sport", "man_made", "emergency", "natural", "boundary", "building"]
+# Kinds too small or too many to be worth finding by name.
+SKIP_VALUES = {
+    "amenity": {"bench", "waste_basket", "parking_space", "atm", "vending_machine", "bicycle_parking",
+                "parking_entrance", "toilets", "drinking_water", "telephone", "post_box", "recycling",
+                "shelter", "clock", "letter_box", "grit_bin", "hunting_stand", "waste_disposal",
+                "charging_station", "fuel_pump", "bbq", "fountain", "loading_dock", "lounger",
+                "picnic_table", "water_point", "trolley_bay", "smoking_area", "motorcycle_parking"},
+    "man_made": {"pipeline", "pole", "manhole", "street_cabinet", "survey_point", "cutline", "embankment",
+                 "utility_pole", "pumping_station", "dyke", "groyne", "breakwater", "petroleum_well"},
+    "natural": {"tree", "tree_row", "scrub", "grassland", "heath", "wetland", "coastline", "cliff", "rock",
+                "stone", "shrub", "sand", "bare_rock", "scree", "mud", "valley", "ridge", "arete"},
+    "boundary": {"administrative", "census", "postal_code", "political", "statistical", "census_designated"},
+    "building": {"house", "residential", "detached", "semidetached_house", "garage", "garages", "shed",
+                 "terrace", "bungalow", "hut", "cabin", "farm_auxiliary", "barn", "roof", "static_caravan",
+                 "carport", "greenhouse", "houseboat", "apartments", "dormitory_room"},
+    "historic": {"boundary_stone", "milestone", "memorial", "wayside_cross", "wayside_shrine", "tomb",
+                 "grave"},
+    "leisure": {"pitch", "picnic_table", "swimming_pool", "playground", "slipway", "firepit", "garden"},
+    "tourism": {"information", "picnic_site", "viewpoint", "artwork"},
+    "emergency": {"fire_hydrant", "defibrillator", "phone", "life_ring", "siren", "fire_extinguisher",
+                  "assembly_point", "access_point"},
+}
+# Named things people more often look for, ahead of the shop round the corner.
+KIND_RANK = {
+    "university": 15_000, "college": 3_000, "school": 1_500, "hospital": 8_000, "clinic": 600,
+    "townhall": 2_000, "courthouse": 1_500, "library": 1_200, "museum": 2_000, "stadium": 3_000,
+    "airport": 20_000, "aerodrome": 5_000, "park": 800, "nature_reserve": 600, "national_park": 5_000,
+    "protected_area": 500, "attraction": 1_500, "zoo": 2_000, "theme_park": 3_000, "theatre": 800,
+    "cinema": 600, "arts_centre": 600, "place_of_worship": 300, "supermarket": 400, "mall": 1_500,
+    "hotel": 300, "sports_centre": 400, "golf_course": 400, "police": 400, "fire_station": 300,
+    "community_centre": 300, "kindergarten": 300, "doctors": 300, "dentist": 150, "pharmacy": 150,
+    "bus_station": 2_000, "ferry_terminal": 2_000, "beach": 500, "peak": 300, "water": 300,
+    "office": 100, "company": 100, "government": 400, "industrial": 100, "commercial": 80,
+    "retail": 80, "yes": 60,
+}
+# The tags people know a kind of building by, when building= is all there is.
+BUILDING_LABEL = {"yes": "Building", "university": "University building", "school": "School building",
+                  "college": "College building", "hospital": "Hospital building", "church": "Church",
+                  "commercial": "Commercial building", "office": "Office building", "retail": "Shop",
+                  "industrial": "Industrial building", "public": "Public building", "civic": "Civic building",
+                  "government": "Government building", "warehouse": "Warehouse", "hotel": "Hotel",
+                  "stadium": "Stadium", "train_station": "Station", "transportation": "Transport building"}
+SHARD_BYTES = 250_000
+
+
+def street_words(text: str) -> list[str]:
+    """Normalised words with street abbreviations spelled out ("N Main St" -> north main street)."""
+    return [STREET_WORDS.get(w, w) for w in normalise(text).split()]
+
+
+def key_words(name: str) -> list[str]:
+    """The words a named thing is filed under: three characters or more, not "the" or "of"."""
+    return sorted({w for w in street_words(name) if len(w) >= 3 and w not in STOP_WORDS})
+
+
+def street_key_words(street: str) -> list[str]:
+    """The words a street is filed under: the distinctive ones, or all of them if it has none."""
+    words = [w for w in street_words(street) if len(w) >= 3 or w.isdigit()]
+    core = [w for w in words if w not in GENERIC_STREET]
+    return sorted(set(core or words))
+
+
+def label_for(key: str, value: str) -> str:
+    if key == "building":
+        return BUILDING_LABEL.get(value, value.replace("_", " ").capitalize() + " building")
+    if value == "yes":
+        return {"shop": "Shop", "office": "Office", "amenity": "Place", "tourism": "Attraction",
+                "leisure": "Leisure", "craft": "Workshop", "historic": "Historic site",
+                "healthcare": "Health care"}.get(key, key.replace("_", " ").capitalize())
+    return value.replace("_", " ").replace(";", ", ").capitalize()
+
+
+def classify_poi(tags) -> tuple[str, int] | None:
+    """(kind label, rank) for a named thing worth finding, or None."""
+    for key in POI_KEYS:
+        value = tags.get(key)
+        if not value or value == "no":
+            continue
+        value = value.split(";")[0].strip()
+        if value in SKIP_VALUES.get(key, ()):
+            return None
+        if key == "boundary" and value not in ("national_park", "protected_area"):
+            return None
+        # a campus's buildings come after the campus itself
+        rank = 150 if key == "building" else KIND_RANK.get(value, 50)
+        return label_for(key, value), rank + (300 if "wikidata" in tags else 0)
+    return None
+
+
+def centroid(obj) -> tuple[float, float] | None:
+    """A point for a node, way or area: the node, or the mean of the (first outer) ring's nodes."""
+    if obj.is_node():
+        return (obj.location.lon, obj.location.lat) if obj.location.valid() else None
+    if obj.is_area():
+        for ring in obj.outer_rings():
+            pts = [(n.lon, n.lat) for n in ring if n.location.valid()]
+            if pts:
+                return sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+        return None
+    pts = [(n.lon, n.lat) for n in obj.nodes if n.location.valid()]
+    return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)) if pts else None
+
+
+class Collected:
+    def __init__(self) -> None:
+        self.places: list[list] = []  # the gazetteer's kinds (relations included)
+        self.pois: list[list] = []  # [name, kind, lon, lat, rank, street]
+        self.addresses: list[tuple[str, str, str, str, float, float]] = []  # street, number, city, postcode, lon, lat
+
+
+def prefilter(pbf: Path, work: Path) -> Path:
+    """Only the objects with a name or a house number (and what they reference): a tenth of the
+    extract, so the Python pass is quick. Cached beside the extract until it changes."""
+    if not shutil.which("osmium"):
+        return pbf  # osmium-tool isn't installed: the Python pass reads everything, slowly
+    out = work / f"{pbf.stem}.find.osm.pbf"
+    if out.exists() and out.stat().st_mtime >= pbf.stat().st_mtime:
+        return out
+    work.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["osmium", "tags-filter", "-O", "-o", str(out), str(pbf), "nwr/name", "nwr/addr:housenumber"],
+                   check=True)
+    return out
+
+
+def collect(pbf: Path) -> Collected:
+    """One pass over the extract: places (for the gazetteer, now including multipolygons such as
+    campuses), named things and addresses. Closed ways arrive twice (as a way and as an area);
+    only the area is used."""
+    places = _PlaceHandler()
+    c = Collected()
+    fp = (osmium.FileProcessor(str(pbf), osmium.osm.NODE | osmium.osm.WAY | osmium.osm.RELATION)
+          .with_areas().with_filter(osmium.filter.KeyFilter("name", "addr:housenumber")))
+    for obj in fp:
+        if obj.is_relation():
+            continue  # its area (multipolygons) is what has a shape
+        if obj.is_way() and obj.is_closed():
+            continue  # the area made from it follows
+        tags = obj.tags
+        at = None
+        kind = places.classify(tags) if "name" in tags else None
+        if kind:
+            at = centroid(obj)
+            if at:
+                places.add(tags, kind, *at)
+        elif "name" in tags:
+            poi = classify_poi(tags)
+            if poi:
+                at = at or centroid(obj)
+                if at:
+                    name = tags["name"]
+                    street = " ".join(x for x in (tags.get("addr:housenumber", ""), tags.get("addr:street", "")) if x) if "addr:street" in tags else ""
+                    c.pois.append([name, poi[0], round(at[0], 5), round(at[1], 5), poi[1], street])
+        number = tags.get("addr:housenumber")
+        street = tags.get("addr:street") or tags.get("addr:place")
+        if number and street:
+            at = at or centroid(obj)
+            if at:
+                c.addresses.append((street.strip(), number.strip(), tags.get("addr:city", "").strip(),
+                                    tags.get("addr:postcode", "").strip(), round(at[0], 5), round(at[1], 5)))
+    c.places = places.entries
+    return c
+
+
+def _nearest_town(towns_grid, cell: float, lon: float, lat: float, max_km: float = 15.0) -> str:
+    """The nearest city or town within ``max_km``, else the nearest village: what people put
+    after a street ("College Street, Columbia", not the neighbourhood)."""
+    gx, gy = int(lon // cell), int(lat // cell)
+    best: dict[bool, tuple[float, str]] = {}
+    for dx in (-1, 0, 1):
+        for dy in (-1, 0, 1):
+            for t in towns_grid.get((gx + dx, gy + dy), ()):
+                d = math.hypot((t[2] - lon) * 111 * math.cos(math.radians(lat)), (t[3] - lat) * 111)
+                big = t[1] in CONTEXT_KINDS
+                if d < (max_km if big else max_km / 3) and d < best.get(big, (math.inf, ""))[0]:
+                    best[big] = (d, t[0])
+    return (best.get(True) or best.get(False) or (0, ""))[1]
+
+
+def _towns_grid(places: list[list], cell: float = 0.25):
+    grid: dict[tuple[int, int], list[list]] = defaultdict(list)
+    for t in places:
+        if t[1] in CONTEXT_KINDS or t[1] == "village":
+            grid[(int(t[2] // cell), int(t[3] // cell))].append(t)
+    return grid, cell
+
+
+def finish_pois(pois: list[list], places: list[list]) -> list[list]:
+    """Drop repeats (the same name and kind within ~150 m) and add context: "1620 College Street,
+    Columbia", or just the town."""
+    grid, cell = _towns_grid(places)
+    seen: dict[tuple[str, str], list[tuple[float, float]]] = defaultdict(list)
+    out = []
+    for e in sorted(pois, key=lambda e: -e[4]):
+        key = (normalise(e[0]), e[1])
+        if any(abs(e[2] - lo) < 0.002 and abs(e[3] - la) < 0.0015 for lo, la in seen[key]):
+            continue
+        seen[key].append((e[2], e[3]))
+        town = _nearest_town(grid, cell, e[2], e[3])
+        ctx = ", ".join(x for x in (e[5], town) if x and normalise(x) not in normalise(e[0]))
+        out.append([e[0], e[1], e[2], e[3], e[4], ctx])
+    return out
+
+
+def _number_key(n: str) -> tuple[int, str]:
+    m = re.match(r"\d+", n)
+    return (int(m.group()) if m else 1 << 30, n)
+
+
+def group_streets(addresses, places: list[list]) -> list[list]:
+    """One row per street and town: ``[street, context, [[number, lon, lat], ...]]``. The town is
+    the address's own city, or the nearest place; the context adds the postcode or ZIP code most
+    of its addresses share, so "29208" or "CB2" narrows it down."""
+    grid, cell = _towns_grid(places)
+    streets: dict[tuple[str, str], dict] = {}
+    for street, number, city, postcode, lon, lat in addresses:
+        town = city or _nearest_town(grid, cell, lon, lat)
+        key = (" ".join(street_words(street)), normalise(town))  # "Main St" and "Main Street" are one
+        s = streets.setdefault(key, {"name": street, "town": town, "codes": defaultdict(int), "nums": {}})
+        if postcode:
+            s["codes"][postcode.upper()] += 1
+        s["nums"].setdefault(number, [number, lon, lat])
+    rows = []
+    for s in streets.values():
+        code = max(s["codes"].items(), key=lambda kv: kv[1])[0] if s["codes"] else ""
+        ctx = ", ".join(x for x in (s["town"], code) if x)
+        rows.append([s["name"], ctx, sorted(s["nums"].values(), key=lambda v: _number_key(v[0]))])
+    return rows
+
+
+def write_sharded(rows: list[list], words_of, out_dir: Path, sort_key=None, limit: int = SHARD_BYTES) -> dict:
+    """File each row under every one of its words' keys (see the module docstring)."""
+    if out_dir.exists():
+        for old in out_dir.rglob("*.json"):
+            old.unlink()
+    (out_dir / "keys").mkdir(parents=True, exist_ok=True)
+    blobs = [len(json.dumps(r, separators=(",", ":"), ensure_ascii=False)) + 1 for r in rows]
+    by_word: dict[str, set[int]] = defaultdict(set)
+    for i, r in enumerate(rows):
+        for w in words_of(r):
+            by_word[w].add(i)
+    by_prefix: dict[str, list[str]] = defaultdict(list)
+    for w in by_word:
+        by_prefix[w[:3]].append(w)
+    keys: dict[str, int] = {}
+    shards = 0
+
+    def write(key: str, words: list[str]) -> None:
+        nonlocal shards
+        ids = sorted(set().union(*(by_word[w] for w in words)), key=(lambda i: sort_key(rows[i])) if sort_key else None)
+        # a word too common to split further ("church", "creek"): keep the best-ranked rows only
+        budget, kept = 4 * limit, []
+        for i in ids:
+            budget -= blobs[i]
+            if budget < 0:
+                break
+            kept.append(i)
+        ids = kept
+        (out_dir / f"{key}.json").write_text(json.dumps([rows[i] for i in ids], separators=(",", ":"), ensure_ascii=False))
+        keys[key] = len(ids)
+        shards += 1
+
+    def place(prefix: str, words: list[str]) -> None:
+        size = sum(blobs[i] for i in set().union(*(by_word[w] for w in words)))
+        longer = [w for w in words if len(w) > len(prefix)]
+        if size <= limit or not longer:
+            write(prefix, words)
+            return
+        keys[prefix] = -1
+        exact = [w for w in words if len(w) == len(prefix)]
+        if exact:
+            write(prefix + "_", exact)
+        groups: dict[str, list[str]] = defaultdict(list)
+        for w in longer:
+            groups[w[: len(prefix) + 1]].append(w)
+        for p, ws in groups.items():
+            place(p, ws)
+
+    for p, ws in by_prefix.items():
+        place(p, ws)
+    by_char: dict[str, dict[str, int]] = defaultdict(dict)
+    for k, n in keys.items():
+        by_char[k[0]][k] = n
+    for ch, ks in by_char.items():
+        (out_dir / "keys" / f"{ch}.json").write_text(json.dumps(dict(sorted(ks.items())), separators=(",", ":")))
+    return {"rows": len(rows), "shards": shards, "keys": len(keys)}
+
+
+def build_find(pbf: Path, out_dir: Path, work: Path, prefiltered: bool = False) -> tuple[list[list], dict]:
+    """Collect from the extract and write ``find`` and ``addr``. Returns the places (for the
+    gazetteer, which the caller writes as before) and stats."""
+    c = collect(pbf if prefiltered else prefilter(pbf, work))
+    from .geocode import dedupe
+
+    places = dedupe(c.places)
+    pois = finish_pois(c.pois, places)
+    geo = out_dir / "geocode"
+    # filed under its name's words and its street's distinctive ones (not the town's)
+    find = write_sharded(pois, lambda r: key_words(r[0]) + (street_key_words(r[5].split(",")[0]) if r[5] else []),
+                         geo / "find", sort_key=lambda r: -r[4])
+    streets = group_streets(c.addresses, places)
+    addr = write_sharded(streets, lambda r: street_key_words(r[0]), geo / "addr", sort_key=lambda r: -len(r[2]))
+    return places, {"findRows": find["rows"], "findShards": find["shards"], "addrStreets": addr["rows"],
+                    "addrShards": addr["shards"], "addresses": len(c.addresses)}
+
+
+FIND_META = {"find": "geocode/find/{key}.json", "findKeys": "geocode/find/keys/{c}.json",
+             "addr": "geocode/addr/{key}.json", "addrKeys": "geocode/addr/keys/{c}.json"}

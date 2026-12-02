@@ -1,16 +1,24 @@
 /**
- * Geocoding from static files on the data host (built by pipeline/hah/geocode.py):
- * postcodes (UK: full or outward-only; US: five-digit ZIP codes) and a gazetteer of places, stations, universities and
- * hospitals. No third-party service is involved.
+ * Geocoding from static files on the data host, with no third-party service:
+ * - coordinates, map links and Plus Codes, read here (coords.ts);
+ * - postcodes (UK: full or outward-only; US: five-digit ZIP codes) and a gazetteer of towns,
+ *   stations, universities and hospitals (pipeline/hah/geocode.py);
+ * - where the region has them, every other named thing in OpenStreetMap and its street
+ *   addresses (pipeline/hah/find.py, which documents the files).
  */
 
-import type { LngLat } from "@homearea/engine";
+import type { LngLat, RegionManifest } from "@homearea/engine";
+import { formatPoint, inBBox, parsePlace, recoverPlusCode } from "./coords";
 
 export interface PlaceResult {
   label: string;
   detail: string;
   kind: string;
   at: LngLat;
+  /** a point outside this region's map: shown, but it can't be chosen here */
+  outside?: boolean;
+  /** not a place but a line of advice in the list (a short link we can't open) */
+  note?: boolean;
 }
 
 export type NearEntry = [name: string, kind: string, lon: number, lat: number, rank: number];
@@ -44,6 +52,7 @@ const OUTWARD_PC = /^([A-Z]{1,2}\d[A-Z\d]?)$/i;
 
 export function normalise(text: string): string {
   return text
+    .replace(/['’`]/g, "") // "McDonald's" is "mcdonalds": an apostrophe joins, it doesn't split
     .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
@@ -61,16 +70,107 @@ export interface GeocoderOptions {
   postcode?: "uk" | "us-zip";
   /** the region's spelling, for the kind of place shown beside a name */
   locale?: string;
+  /** the named-things and address index (the manifest's `geocode.find`), where the region has one */
+  find?: FindMeta;
+  /** the region's box: points outside it are shown but can't be chosen */
+  bbox?: [number, number, number, number];
+  /** the region's middle, for completing short Plus Codes */
+  centre?: LngLat;
 }
+
+export interface FindMeta {
+  find: string;
+  findKeys: string;
+  addr: string;
+  addrKeys: string;
+}
+
+type StreetRow = [street: string, ctx: string, numbers: [number: string, lon: number, lat: number][]];
+
+/** Abbreviations people type, spelled out. Keep in step with pipeline/hah/find.py. */
+export const STREET_WORDS: Record<string, string> = {
+  st: "street", rd: "road", ave: "avenue", av: "avenue", blvd: "boulevard", dr: "drive", ln: "lane", ct: "court",
+  pl: "place", hwy: "highway", pkwy: "parkway", cir: "circle", ter: "terrace", sq: "square", cres: "crescent",
+  gdns: "gardens", gr: "grove", cl: "close", mt: "mount", trl: "trail", xing: "crossing", expy: "expressway",
+  fwy: "freeway", n: "north", s: "south", e: "east", w: "west", ne: "northeast", nw: "northwest", se: "southeast",
+  sw: "southwest",
+};
+/** Kinds of street and directions: never the word to look a street up by when it has another. */
+const GENERIC_STREET = new Set(
+  ("street road avenue boulevard drive lane court place highway parkway circle terrace square crescent gardens " +
+    "grove close way trail crossing expressway freeway walk row hill park view mews rise green loop run path pike " +
+    "alley north south east west northeast northwest southeast southwest old new the upper lower great little us sc " +
+    "state route county of").split(" "),
+);
+/** Words that are in names but that nobody needs to type. */
+const STOP = new Set(["the", "of", "and", "at", "in", "on", "for", "a", "an", "de", "la", "le", "by"]);
+/** Parts after a comma that only say which country or state: dropped before searching. */
+const COUNTRY_PART =
+  /^(?:usa?|united states(?: of america)?|south carolina|sc|s c|uk|united kingdom|great britain|gb|england|scotland|wales|cymru)(?: \d{5}(?: \d{4})?)?$/;
+/** A house number at the start of an address: "1620", "12a", "10-12", "4/2". */
+const HOUSE_NUMBER = /^(\d+[a-z]?(?:\s*[-/]\s*\d+[a-z]?)?)\s+(.+)$/i;
+
+export const streetWords = (text: string): string[] =>
+  normalise(text)
+    .split(" ")
+    .filter(Boolean)
+    .map((w) => STREET_WORDS[w] ?? w);
+
+/** Every query word must start a word of the row; "of" and "the" may be left out. */
+function matchesAll(query: string[], words: string[]): boolean {
+  return query.every((t) => STOP.has(t) || words.some((w) => w.startsWith(t)));
+}
+
+/** Words in the name beyond those typed: among equal matches, "University of South Carolina" before its campuses. */
+const extraWords = (query: string[], name: string) => Math.max(0, streetWords(name).length - query.length);
+
+/** How well the name itself (not its town) answers the query: 3 exact, 2 starts with it, 1 all words, 0 otherwise. */
+function nameFit(query: string[], name: string): number {
+  const words = streetWords(name);
+  const q = query.filter((t) => !STOP.has(t));
+  const n = words.filter((w) => !STOP.has(w));
+  if (q.join(" ") === n.join(" ")) return 3;
+  if (n.join(" ").startsWith(q.join(" "))) return 2;
+  return matchesAll(q, words) ? 1 : 0;
+}
+
+/** The address-search half of a query: house number, street words and the rest (town, ZIP). */
+export function splitAddress(text: string): { number: string; street: string[]; rest: string[] } | null {
+  const parts = text.split(",").map((p) => p.trim()).filter(Boolean);
+  const i = parts.findIndex((p) => HOUSE_NUMBER.test(p));
+  if (i < 0) return null;
+  const m = HOUSE_NUMBER.exec(parts[i])!;
+  const street = streetWords(m[2]);
+  if (!street.some((w) => /[a-z]/.test(w))) return null;
+  return { number: m[1].replace(/\s+/g, "").toLowerCase(), street, rest: parts.filter((_, j) => j !== i).flatMap(streetWords) };
+}
+
+/** The text worth searching: country and state parts dropped ("…, Columbia, SC 29208, USA"). */
+export function cleanQuery(text: string): string {
+  const parts = text.split(",").map((p) => p.trim()).filter(Boolean);
+  const kept = parts.filter((p, i) => i === 0 || !COUNTRY_PART.test(normalise(p)));
+  return kept.join(", ");
+}
+
+/** Kilometres between two points, near enough for ranking. */
+function km(a: LngLat, b: LngLat): number {
+  const dx = (a[0] - b[0]) * 111.32 * Math.cos(((a[1] + b[1]) / 2) * (Math.PI / 180));
+  const dy = (a[1] - b[1]) * 110.57;
+  return Math.hypot(dx, dy);
+}
+
+const near = (a: LngLat, b: LngLat) => Math.abs(a[0] - b[0]) < 0.004 && Math.abs(a[1] - b[1]) < 0.003;
 
 export class Geocoder {
   private cache = new Map<string, Promise<unknown>>();
+  /** where the person is searching around, if anywhere: nearer things rank a little higher */
+  private bias: LngLat | undefined;
   private readonly zip: boolean;
   private readonly kindLabel: Record<string, string>;
   constructor(
     private readonly base: string,
     private readonly fetchFn: typeof fetch = (...a) => fetch(...a),
-    opts: GeocoderOptions = {},
+    private readonly opts: GeocoderOptions = {},
   ) {
     this.zip = opts.postcode === "us-zip";
     this.kindLabel = opts.locale === "en-US" ? { ...KIND_LABEL, neighbourhood: "Neighborhood" } : KIND_LABEL;
@@ -110,28 +210,142 @@ export class Geocoder {
     return [pts.reduce((a, p) => a + p[0], 0) / pts.length, pts.reduce((a, p) => a + p[1], 0) / pts.length];
   }
 
+  /** Up to 2,000 rank points for being close to where the person is searching (none beyond ~100 km). */
+  private closeness(at: LngLat): number {
+    return this.bias ? 2000 * Math.exp(-km(at, this.bias) / 15) : 0;
+  }
+
+  private nameResult(e: NameEntry): PlaceResult {
+    return {
+      label: e[0],
+      detail: [this.kindLabel[e[1]] ?? e[1], e[5] ? `near ${e[5]}` : ""].filter(Boolean).join(", "),
+      kind: e[1],
+      at: [e[2], e[3]],
+    };
+  }
+
+  /** Towns, stations, universities and hospitals (the gazetteer), best first. */
   async names(query: string, limit = 8): Promise<PlaceResult[]> {
+    return (await this.scoredNames(query)).slice(0, limit).map((s) => s.result);
+  }
+
+  private async scoredNames(query: string): Promise<{ result: PlaceResult; score: number }[]> {
     const all = normalise(query).split(" ").filter(Boolean);
     const hinted = all.map((t) => KIND_HINTS[t]).find(Boolean);
     // hint words only count when they aren't the whole query ("station" alone still searches)
     const tokens = all.filter((t) => !(KIND_HINTS[t] && all.length > 1));
-    const keyTok = tokens.find((t) => t.length >= 2);
+    const keyTok = tokens.find((t) => t.length >= 2 && !STOP.has(t)) ?? tokens.find((t) => t.length >= 2);
     if (!keyTok) return [];
     const shard = (await this.getJSON<NameEntry[]>(`geocode/names/${keyTok.slice(0, 2)}.json`).catch(() => null)) ?? [];
-    const ordered = hinted ? [...shard.filter((e) => e[1] === hinted), ...shard.filter((e) => e[1] !== hinted)] : shard;
-    const out: PlaceResult[] = [];
-    for (const e of ordered) {
+    const out: { result: PlaceResult; score: number }[] = [];
+    for (const e of shard) {
       const words = normalise(`${e[0]} ${e[5] ?? ""}`).split(" ");
-      if (!tokens.every((t) => words.some((w) => w.startsWith(t)))) continue;
-      out.push({
-        label: e[0],
-        detail: [this.kindLabel[e[1]] ?? e[1], e[5] ? `near ${e[5]}` : ""].filter(Boolean).join(", "),
-        kind: e[1],
-        at: [e[2], e[3]],
-      });
-      if (out.length >= limit) break;
+      if (!tokens.every((t) => (STOP.has(t) && all.length > 1) || words.some((w) => w.startsWith(t)))) continue;
+      // "university of south carolina" is that university before its branch campuses; a hint
+      // word ("station") puts that kind first among equally good names
+      const fit = nameFit(all.map((t) => STREET_WORDS[t] ?? t), e[0]) || nameFit(tokens.map((t) => STREET_WORDS[t] ?? t), e[0]);
+      out.push({ result: this.nameResult(e), score: fit * 1e9 + (hinted && e[1] === hinted ? 5e8 : 0) + e[4] + this.closeness([e[2], e[3]]) - 50 * extraWords(all, e[0]) });
     }
-    return out;
+    return out.sort((a, b) => b.score - a.score);
+  }
+
+  /** Which shard a word's rows are in (see pipeline/hah/find.py), and how many rows it has. */
+  private async leaf(keysPath: string, word: string): Promise<{ key: string; count: number } | null> {
+    const keys = await this.getJSON<Record<string, number>>(keysPath.replace("{c}", word[0])).catch(() => null);
+    if (!keys) return null;
+    let key = word.slice(0, 3);
+    while (keys[key] === -1) {
+      if (word.length <= key.length) {
+        // a split key typed exactly: the rows whose word is just that
+        const exact = keys[`${key}_`];
+        return exact ? { key: `${key}_`, count: exact } : null;
+      }
+      key = word.slice(0, key.length + 1);
+    }
+    return keys[key] ? { key, count: keys[key] } : null;
+  }
+
+  /** The shards for the rarest of `words` first, up to `tries` of them. */
+  private async *shards<T>(keysPath: string, rowsPath: string, words: string[], tries = 2): AsyncGenerator<T[]> {
+    const leaves = (await Promise.all([...new Set(words)].map((w) => this.leaf(keysPath, w))))
+      .filter((l): l is { key: string; count: number } => !!l)
+      .sort((a, b) => a.count - b.count);
+    for (const l of leaves.slice(0, tries)) {
+      const rows = await this.getJSON<T[]>(rowsPath.replace("{key}", l.key)).catch(() => null);
+      if (rows) yield rows;
+    }
+  }
+
+  /** Every other named thing: shops, offices, schools, parks, campus buildings... */
+  private async scoredFind(query: string): Promise<{ result: PlaceResult; score: number }[]> {
+    const meta = this.opts.find;
+    if (!meta) return [];
+    const tokens = streetWords(query);
+    const keyWords = tokens.filter((t) => t.length >= 3 && !STOP.has(t));
+    if (!keyWords.length) return [];
+    for await (const rows of this.shards<NameEntry>(meta.findKeys, meta.find, keyWords)) {
+      const out: { result: PlaceResult; score: number }[] = [];
+      for (const e of rows) {
+        if (!matchesAll(tokens, streetWords(`${e[0]} ${e[5]}`))) continue;
+        out.push({
+          result: { label: e[0], detail: [e[1], e[5]].filter(Boolean).join(", "), kind: "poi", at: [e[2], e[3]] },
+          score: nameFit(tokens, e[0]) * 1e9 + e[4] + this.closeness([e[2], e[3]]) - 50 * extraWords(tokens, e[0]),
+        });
+      }
+      // the rarest word's shard holds every match; a second shard only helps when the rarest
+      // word was the town (not filed) and found nothing
+      if (out.length) return out.sort((a, b) => b.score - a.score);
+    }
+    return [];
+  }
+
+  /** "1620 College St", or a street on its own ("college street"). */
+  private async addresses(query: string): Promise<PlaceResult[]> {
+    const meta = this.opts.find;
+    if (!meta) return [];
+    const parsed = splitAddress(query);
+    const street = parsed?.street ?? streetWords(query);
+    const rest = parsed?.rest ?? [];
+    // a street on its own is only looked for when the words say it's a street
+    if (!parsed && !street.some((w) => GENERIC_STREET.has(w) && !STOP.has(w) && w.length > 2)) return [];
+    const usable = street.filter((w) => (w.length >= 3 || /^\d+$/.test(w)) && !STOP.has(w));
+    const core = usable.filter((w) => !GENERIC_STREET.has(w));
+    const keyWords = core.length ? core : usable;
+    if (!keyWords.length) return [];
+    // the rarest word may be the town ("main st columbia"): then the next shard has the street
+    for await (const rows of this.shards<StreetRow>(meta.addrKeys, meta.addr, keyWords, 2)) {
+      const streets = rows
+        .filter((r) => matchesAll(street, streetWords(`${r[0]} ${r[1]}`)) && matchesAll(rest, streetWords(r[1])))
+        .map((r) => ({ r, fit: nameFit(street, r[0]) }))
+        .sort((a, b) => b.fit - a.fit || this.streetCloseness(b.r) - this.streetCloseness(a.r) || b.r[2].length - a.r[2].length);
+      const out: PlaceResult[] = [];
+      for (const { r } of streets) {
+        const [name, ctx, nums] = r;
+        if (parsed) {
+          const hit = nums.find((n) => n[0].toLowerCase().replace(/\s+/g, "") === parsed.number);
+          if (hit) {
+            out.push({ label: `${hit[0]} ${name}`, detail: ["Address", ctx].filter(Boolean).join(", "), kind: "address", at: [hit[1], hit[2]] });
+            continue;
+          }
+        }
+        // the street itself, at the address nearest the number asked for (or its middle one)
+        const want = parsed ? parseInt(parsed.number, 10) : NaN;
+        const mid = Number.isFinite(want)
+          ? nums.reduce((best, n) => (Math.abs(parseInt(n[0], 10) - want) < Math.abs(parseInt(best[0], 10) - want) ? n : best), nums[0])
+          : nums[Math.floor(nums.length / 2)];
+        const detail = parsed ? `Street (no number ${parsed.number} on our map)` : "Street";
+        out.push({ label: name, detail: [detail, ctx].filter(Boolean).join(", "), kind: "street", at: [mid[1], mid[2]] });
+      }
+      if (!out.length) continue;
+      // exact addresses first; then streets
+      return out.sort((a, b) => Number(b.kind === "address") - Number(a.kind === "address"));
+    }
+    return [];
+  }
+
+  private streetCloseness(r: StreetRow): number {
+    const n = r[2][Math.floor(r[2].length / 2)];
+    return n ? this.closeness([n[1], n[2]]) : 0;
   }
 
   /**
@@ -149,32 +363,99 @@ export class Geocoder {
     return cells.flatMap((c) => c ?? []);
   }
 
-  /** Suggestions for what the user has typed (postcode first when it looks like one). */
-  async search(query: string): Promise<PlaceResult[]> {
-    const q = query.trim();
-    if (q.length < 2) return [];
+  /** A point read from coordinates, a map link or a Plus Code; flagged when it's off this region's map. */
+  private async point(text: string): Promise<PlaceResult[] | null> {
+    const p = parsePlace(text);
+    if (!p) return null;
+    if (p.kind === "short-link")
+      return [
+        {
+          label: "Short links can’t be opened here",
+          detail: "Open it in your maps app, then copy the coordinates or the full link from the address bar.",
+          kind: "note",
+          at: [0, 0],
+          note: true,
+        },
+      ];
+    if (p.kind === "text") return this.search(p.text, this.bias);
+    let at: LngLat | null;
+    let label: string | undefined;
+    if (p.kind === "short-plus-code") {
+      const ref = p.locality ? (await this.names(p.locality, 1))[0]?.at : undefined;
+      at = recoverPlusCode(p.code, ref ?? this.opts.centre ?? [0, 0]);
+      label = [p.code, p.locality].filter(Boolean).join(" ");
+    } else {
+      const box = this.opts.bbox;
+      at = box && p.alt && !inBBox(p.at, box) && inBBox(p.alt, box) ? p.alt : p.at;
+      label = p.label;
+    }
+    if (!at) return null;
+    const outside = !!this.opts.bbox && !inBBox(at, this.opts.bbox);
+    return [{ label: label ?? formatPoint(at), detail: label ? `Pinned place, ${formatPoint(at)}` : "Coordinates", kind: "point", at, ...(outside ? { outside } : {}) }];
+  }
+
+  /**
+   * Suggestions for what the user has typed: a point, a postcode, an address, then names.
+   * `around`: where the person is searching (another place in their search, the map they're
+   * looking at), so the Starbucks nearby comes before one across the state.
+   */
+  async search(query: string, around?: LngLat): Promise<PlaceResult[]> {
+    this.bias = around;
+    const raw = query.trim();
+    if (raw.length < 2) return [];
+    const pt = await this.point(raw);
+    if (pt) return pt;
+    const q = cleanQuery(raw);
+    const results: PlaceResult[] = [];
+    let nameQuery = q;
     if (this.zip) {
       const zip = ZIP.exec(q)?.[1];
-      if (!zip) return this.names(q); // part of a ZIP, or a name: place matches only
-      const at = await this.zipCode(zip);
-      return at ? [{ label: zip, detail: "ZIP code", kind: "postcode", at }] : [];
+      if (zip) {
+        const at = await this.zipCode(zip);
+        return at ? [{ label: zip, detail: "ZIP code", kind: "postcode", at }] : [];
+      }
+    } else {
+      const pc = findPostcode(q);
+      if (pc) {
+        const at = await this.postcode(pc.full);
+        if (at) results.push({ label: `${pc.outward} ${pc.full.slice(-3)}`, detail: "Postcode", kind: "postcode", at });
+        nameQuery = q.replace(FULL_PC, "").replace(/[,\s]+$/, "");
+      } else if (OUTWARD_PC.test(q)) {
+        const at = await this.outwardCentre(q);
+        if (at) results.push({ label: q.toUpperCase(), detail: "Postcode district", kind: "postcode", at });
+      }
     }
-    const pc = findPostcode(q);
-    const results: PlaceResult[] = [];
-    if (pc) {
-      const at = await this.postcode(pc.full);
-      if (at) results.push({ label: `${pc.outward} ${pc.full.slice(-3)}`, detail: "Postcode", kind: "postcode", at });
-    } else if (OUTWARD_PC.test(q)) {
-      const at = await this.outwardCentre(q);
-      if (at) results.push({ label: q.toUpperCase(), detail: "Postcode district", kind: "postcode", at });
+    if (nameQuery.trim().length < 2) return results;
+    const [addresses, scored] = await Promise.all([this.addresses(nameQuery), this.scoredText(nameQuery)]);
+    const exact = addresses.filter((a) => a.kind === "address");
+    const streets = addresses.filter((a) => a.kind !== "address");
+    // a good name match ("Columbia" the city) beats a street named after it
+    const strong = scored.filter((s) => s.score >= 2e9).map((s) => s.result);
+    const weak = scored.filter((s) => s.score < 2e9).map((s) => s.result);
+    for (const r of [...exact, ...strong, ...streets.slice(0, 3), ...weak]) {
+      if (results.length >= 8) break;
+      if (results.some((x) => normalise(x.label) === normalise(r.label) && near(x.at, r.at))) continue;
+      results.push(r);
     }
-    const nameQuery = pc ? q.replace(FULL_PC, "").replace(/[,\s]+$/, "") : q;
-    if (nameQuery.trim().length >= 2) results.push(...(await this.names(nameQuery)));
     return results;
+  }
+
+  /** Gazetteer and named things together, best first. Comma parts after the first narrow it down. */
+  private async scoredText(text: string): Promise<{ result: PlaceResult; score: number }[]> {
+    const words = text.replace(/,/g, " ");
+    let [names, finds] = await Promise.all([this.scoredNames(words), this.scoredFind(words)]);
+    // "Welsh Humanities Building, 1620 College St, Columbia": the whole may match nothing, the first part will
+    if (!names.length && !finds.length && text.includes(",")) {
+      const first = text.split(",")[0];
+      [names, finds] = await Promise.all([this.scoredNames(first), this.scoredFind(first)]);
+    }
+    return [...names, ...finds].sort((a, b) => b.score - a.score);
   }
 
   /** Best single match for free text (used for imported 2019 searches). Postcodes win. */
   async resolve(text: string): Promise<PlaceResult | null> {
+    const pt = parsePlace(text);
+    if (pt?.kind === "point") return { label: text, detail: "Coordinates", kind: "point", at: pt.at };
     const zip = this.zip ? ZIP_IN_TEXT.exec(text)?.[1] : undefined;
     if (zip) {
       const at = await this.zipCode(zip);
@@ -192,4 +473,15 @@ export class Geocoder {
     }
     return null;
   }
+}
+
+/** The geocoder for a loaded region. */
+export function geocoderFor(manifest: RegionManifest, base: string, fetchFn?: typeof fetch): Geocoder {
+  return new Geocoder(base, fetchFn, {
+    postcode: manifest.geocode.postcode,
+    locale: manifest.locale,
+    find: manifest.geocode.find,
+    bbox: manifest.bbox,
+    centre: manifest.defaultView?.center,
+  });
 }

@@ -387,7 +387,7 @@ describe("a region with its own words (South Carolina)", () => {
     expect(screen.getByRole("button", { name: /Yes, one place/ })).toHaveTextContent("Work, a school, a hospital");
     expect(screen.getByRole("button", { name: /See an example first/ })).toHaveTextContent("Within a 20 minute bike ride of the College of Charleston, very walkable");
     await u.click(screen.getByRole("button", { name: /Yes, one place/ }));
-    expect(screen.getByRole("combobox", { name: "Where do you need to get to?" })).toHaveAttribute("placeholder", "ZIP code, city or town");
+    expect(screen.getByRole("combobox", { name: "Where do you need to get to?" })).toHaveAttribute("placeholder", "Address, place or ZIP code");
     expect(screen.getAllByRole("checkbox").map((c) => (c as HTMLInputElement).labels?.[0]?.textContent?.trim())).toEqual(["Walk", "Bike", "Drive"]);
     expect(screen.getByText(/Times are for arriving by 9 am on a weekday\./)).toBeInTheDocument();
     expect(screen.getByText(/Bus and train journeys are coming\./)).toBeInTheDocument();
@@ -459,12 +459,12 @@ describe("a region with its own words (South Carolina)", () => {
     expect(document.body).not.toHaveTextContent(/deprivation|neighbourhood|England/i);
   });
 
-  test("the place search says ZIP code when nothing is found", async () => {
+  test("the place search says ZIP code, and names the region, when nothing is found", async () => {
     const u = userEvent.setup();
-    useApp.setState({ geocoder: { search: async () => [] } as never });
-    render(<PlaceSearch label="Where?" value="" placed={false} onPick={() => undefined} />);
+    useApp.setState({ geocoder: { search: async () => [] } as never, regions: null });
+    render(<PlaceSearch label="Where?" value="" placed={false} onPick={() => undefined} role="target" />);
     await u.type(screen.getByRole("combobox", { name: "Where?" }), "zzzz");
-    expect(await screen.findByText("No places found. Try a ZIP code or a nearby town.")).toBeInTheDocument();
+    expect(await screen.findByText(/^Nothing in .+ matches that\. Try a ZIP code, a street or a nearby town/)).toBeInTheDocument();
   });
 });
 

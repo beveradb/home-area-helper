@@ -1,6 +1,10 @@
-import { useEffect, useId, useRef, useState } from "react";
+import type { LngLat } from "@homearea/engine";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { formatPoint } from "../coords";
+import { type FoundElsewhere, regionAt, searchElsewhere } from "../data/elsewhere";
 import type { PlaceResult } from "../geocode";
 import { useApp, useWords } from "../state/store";
+import { Flag } from "./Flag";
 
 interface Props {
   label: string;
@@ -8,6 +12,8 @@ interface Props {
   value: string;
   placed: boolean;
   onPick(r: PlaceResult): void;
+  /** what the place is for: when it's found in another region, it moves there in this role */
+  role: "target" | "area";
   onFocus?(): void;
   hint?: string;
   /** extra hint shown only where the map is on screen beside the form */
@@ -15,40 +21,122 @@ interface Props {
   placeholder?: string;
 }
 
-/** Combobox: postcode (or ZIP code) or place name, with suggestions from the static gazetteer. */
-export function PlaceSearch({ label, value, placed, onPick, onFocus, hint, mapHint, placeholder }: Props) {
+/** One row of the list: a place here, a place in another region, or "where I am". */
+type Item =
+  | { type: "here"; r: PlaceResult }
+  | { type: "move"; r: PlaceResult; regionId: string; regionName: string }
+  | { type: "locate" };
+
+/** Where the person is already searching, so nearer matches rank first: their other places, else a zoomed-in map. */
+function useAround(): LngLat | undefined {
+  const search = useApp((s) => s.search);
+  const view = useApp((s) => s.viewBBox);
+  return useMemo(() => {
+    const placed = search.targets.find((t) => t.at)?.at ?? (search.area?.kind === "circle" ? search.area.at : null);
+    if (placed) return placed;
+    if (view && view[2] - view[0] < 1.5) return [(view[0] + view[2]) / 2, (view[1] + view[3]) / 2];
+    return undefined;
+  }, [search, view]);
+}
+
+const canLocate = typeof navigator !== "undefined" && "geolocation" in navigator;
+
+/**
+ * Combobox: anything someone might copy from a map app (an address, a place's name, a postcode
+ * or ZIP code, coordinates, a link, a Plus Code), with suggestions from the region's own files.
+ */
+export function PlaceSearch({ label, value, placed, onPick, role, onFocus, hint, mapHint, placeholder }: Props) {
   const w = useWords();
   const geocoder = useApp((s) => s.geocoder);
+  const regions = useApp((s) => s.regions);
+  const regionId = useApp((s) => s.regionId);
+  const moveToRegion = useApp((s) => s.moveToRegion);
+  const around = useAround();
+  const manifestName = useApp((s) => s.manifest?.name);
+  const regionName = regions?.find((r) => r.id === regionId)?.name ?? manifestName ?? "this area";
   const [text, setText] = useState(value);
-  const [results, setResults] = useState<PlaceResult[] | null>(null);
+  // the results and the text they answer: while they differ, a search is under way
+  const [found, setFound] = useState<{ q: string; results: PlaceResult[]; elsewhere: FoundElsewhere[] } | null>(null);
   const [open, setOpen] = useState(false);
   const [hi, setHi] = useState(0);
+  const [locating, setLocating] = useState<string | null>(null);
   const listId = useId();
   const seq = useRef(0);
 
   useEffect(() => setText(value), [value]);
 
+  const q = text.trim();
   useEffect(() => {
-    if (!geocoder || !open) return;
-    const q = text.trim();
+    if (!geocoder || !open || q.length < 2) return;
     const n = ++seq.current;
     const h = setTimeout(async () => {
-      const r = q.length >= 2 ? await geocoder.search(q).catch(() => []) : null;
+      const results = await geocoder.search(q, around).catch(() => []);
+      // nothing here: perhaps it's in another region (only the first few words typed are skipped)
+      const elsewhere =
+        !results.length && regions && regions.length > 1 && q.length >= 3 ? await searchElsewhere(regions, regionId, q).catch(() => []) : [];
       if (n === seq.current) {
-        setResults(r);
+        setFound({ q, results, elsewhere });
         setHi(0);
       }
     }, 120);
     return () => clearTimeout(h);
-  }, [text, geocoder, open]);
+  }, [q, geocoder, open, around, regions, regionId]);
 
-  const pick = (r: PlaceResult) => {
-    onPick(r);
-    setText(r.label);
+  const edited = q !== value.trim();
+  const current = found && found.q === q ? found : null;
+  const searching = edited && q.length >= 2 && !current;
+  // while the next answer comes, the last one stays up if it found anything (no flicker), but
+  // never a stale "nothing found"
+  const shown = current ?? (searching && found && (found.results.some((r) => !r.note) || found.elsewhere.length) ? found : null);
+
+  // the rows that can be chosen, in order
+  const items: Item[] = [];
+  if (!q && canLocate) items.push({ type: "locate" });
+  if (shown) {
+    for (const r of shown.results) {
+      if (r.note) continue;
+      if (r.outside) {
+        const other = regions ? regionAt(regions, r.at, regionId) : undefined;
+        if (other) items.push({ type: "move", r, regionId: other.id, regionName: other.name });
+        continue;
+      }
+      items.push({ type: "here", r });
+    }
+    for (const f of shown.elsewhere) for (const r of f.results) items.push({ type: "move", r, regionId: f.region.id, regionName: f.region.name });
+  }
+  const notes = shown?.results.filter((r) => r.note) ?? [];
+  const offMap = shown?.results.filter((r) => r.outside && !(regions && regionAt(regions, r.at, regionId))) ?? [];
+  const nothing = !!current && !items.length && !notes.length && !offMap.length;
+  const showList = open && (q ? edited && q.length >= 2 : canLocate);
+
+  const choose = (item: Item) => {
+    if (item.type === "locate") return locate();
     setOpen(false);
+    if (item.type === "move") {
+      setText(item.r.label);
+      void moveToRegion(item.regionId, { label: item.r.label, at: item.r.at }, role);
+      return;
+    }
+    onPick(item.r);
+    setText(item.r.label);
   };
-  const edited = text.trim() !== value.trim();
-  const showList = open && results !== null && edited;
+
+  function locate() {
+    setLocating("Finding where you are…");
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setLocating(null);
+        const at: LngLat = [Math.round(pos.coords.longitude * 1e5) / 1e5, Math.round(pos.coords.latitude * 1e5) / 1e5];
+        // through the same path as typed coordinates, so a point in another region is offered there
+        setText(formatPoint(at));
+        setOpen(true);
+      },
+      (err) => setLocating(err.code === err.PERMISSION_DENIED ? "Location is turned off for this site. You can type a place instead." : "Couldn’t find where you are. Try typing a place."),
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 },
+    );
+  }
+
+  const optionId = (i: number) => `${listId}-o${i}`;
 
   return (
     <div className="place-search">
@@ -61,7 +149,8 @@ export function PlaceSearch({ label, value, placed, onPick, onFocus, hint, mapHi
         aria-expanded={showList}
         aria-controls={listId}
         aria-autocomplete="list"
-        aria-activedescendant={showList && results![hi] ? `${listId}-o${hi}` : undefined}
+        aria-activedescendant={showList && items[hi] ? optionId(hi) : undefined}
+        aria-describedby={`${listId}-hint`}
         autoComplete="off"
         spellCheck={false}
         enterKeyHint="search"
@@ -74,53 +163,96 @@ export function PlaceSearch({ label, value, placed, onPick, onFocus, hint, mapHi
         onBlur={() => setTimeout(() => setOpen(false), 150)}
         onChange={(e) => {
           setText(e.target.value);
+          setLocating(null);
           setOpen(true);
         }}
         onKeyDown={(e) => {
-          const n = results?.length ?? 0;
           if (e.key === "ArrowDown") {
             e.preventDefault();
-            setHi((h) => Math.min(h + 1, n - 1));
+            setOpen(true);
+            setHi((h) => Math.min(h + 1, items.length - 1));
           } else if (e.key === "ArrowUp") {
             e.preventDefault();
             setHi((h) => Math.max(h - 1, 0));
-          } else if (e.key === "Enter" && results?.[hi]) {
+          } else if (e.key === "Enter" && showList && items[hi]) {
             e.preventDefault();
-            pick(results[hi]);
+            choose(items[hi]);
           } else if (e.key === "Escape") setOpen(false);
         }}
       />
       {showList && (
-        <ul id={listId} role="listbox" className="suggestions" aria-label={`${label} suggestions`}>
-          {results!.map((r, i) => (
-            <li
-              key={`${r.label}-${r.at.join()}`}
-              id={`${listId}-o${i}`}
-              role="option"
-              aria-selected={i === hi}
-              className={i === hi ? "hi" : ""}
-              onMouseDown={(e) => {
-                e.preventDefault();
-                pick(r);
-              }}
-            >
+        <ul id={listId} role="listbox" className="suggestions" aria-label={`${label} suggestions`} aria-busy={searching}>
+          {items.flatMap((item, i) => {
+            const prev = items[i - 1];
+            const groupStart = item.type === "move" && !(prev?.type === "move" && prev.regionId === item.regionId);
+            return [
+              groupStart && item.type === "move" ? (
+                <li key={`group-${item.regionId}`} role="presentation" className="s-group">
+                  <Flag region={item.regionId} width={21} />
+                  <span>
+                    Not in {regionName}. Found in {item.regionName}:
+                  </span>
+                </li>
+              ) : null,
+              <li
+                key={item.type === "locate" ? "locate" : `${item.type}-${item.r.label}-${item.r.at.join()}`}
+                id={optionId(i)}
+                role="option"
+                aria-selected={i === hi}
+                className={i === hi ? "hi" : ""}
+                onMouseDown={(e) => {
+                  e.preventDefault();
+                  choose(item);
+                }}
+              >
+                {item.type === "locate" ? (
+                  <>
+                    <span className="s-label">Use where I am now</span>
+                    <span className="s-detail">Your browser will ask first</span>
+                  </>
+                ) : (
+                  <>
+                    <span className="s-label">{item.r.label}</span>
+                    <span className="s-detail">{item.r.detail}</span>
+                    {item.type === "move" && <span className="s-move">Switch to {item.regionName}</span>}
+                  </>
+                )}
+              </li>,
+            ];
+          })}
+          {notes.map((r) => (
+            <li key={r.label} className="none" role="option" aria-selected={false} aria-disabled>
               <span className="s-label">{r.label}</span>
               <span className="s-detail">{r.detail}</span>
             </li>
           ))}
-          {results!.length === 0 && (
+          {offMap.map((r) => (
+            <li key={`off-${r.at.join()}`} className="none" role="option" aria-selected={false} aria-disabled>
+              <span className="s-label">{r.label}</span>
+              <span className="s-detail">That’s outside the places we have maps for.</span>
+            </li>
+          ))}
+          {searching && !items.length && (
             <li className="none" role="option" aria-selected={false} aria-disabled>
-              {w.noPlaces}
+              Searching…
+            </li>
+          )}
+          {!searching && nothing && (
+            <li className="none" role="option" aria-selected={false} aria-disabled>
+              {w.noPlaces(regionName)}
             </li>
           )}
         </ul>
       )}
-      {!placed && hint && (
-        <p className="hint">
-          {hint}
-          {mapHint && <span className="desk-only"> {mapHint}</span>}
+      {locating && (
+        <p className="hint" role="status">
+          {locating}
         </p>
       )}
+      <p className="hint" id={`${listId}-hint`} hidden={placed || !hint}>
+        {hint}
+        {mapHint && <span className="desk-only"> {mapHint}</span>}
+      </p>
     </div>
   );
 }

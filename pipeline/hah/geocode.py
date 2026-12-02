@@ -37,7 +37,8 @@ NEAR_META = {"path": "geocode/near/{cell}.json", "cellLon": NEAR_CELL_LON, "cell
 
 def normalise(text: str) -> str:
     """Lowercase ASCII letters/digits and single spaces ('St. Albans' -> 'st albans')."""
-    t = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+    # "McDonald's" -> "mcdonalds": an apostrophe joins, it doesn't split
+    t = unicodedata.normalize("NFKD", re.sub(r"['’`]", "", text)).encode("ascii", "ignore").decode().lower()
     t = re.sub(r"[^a-z0-9]+", " ", t)
     return t.strip()
 
@@ -159,13 +160,20 @@ def read_places(pbf: Path) -> list[list]:
     return dedupe(h.entries)
 
 
+# How far apart two things of the same name and kind must be to be two things: a city mapped as
+# a point and as its boundary can be several kilometres apart.
+DEDUPE_DEG = {"city": 0.12, "town": 0.06, "village": 0.03}
+
+
 def dedupe(entries: list[list]) -> list[list]:
-    """Drop repeats of the same name+kind within ~1 km (station mapped as node and area, etc.)."""
+    """Drop repeats of the same name+kind nearby (station mapped as node and area, a city as a
+    point and a boundary). Points come before areas, so the point people put on the map is kept."""
     seen: dict[tuple[str, str], list[tuple[float, float]]] = defaultdict(list)
     out = []
     for e in sorted(entries, key=lambda e: -e[4]):
         key = (normalise(e[0]), e[1])
-        if any(abs(e[2] - lo) < 0.015 and abs(e[3] - la) < 0.01 for lo, la in seen[key]):
+        r = DEDUPE_DEG.get(e[1], 0.015)
+        if any(abs(e[2] - lo) < r and abs(e[3] - la) < r * 0.66 for lo, la in seen[key]):
             continue
         seen[key].append((e[2], e[3]))
         out.append(e)

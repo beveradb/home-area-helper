@@ -1,0 +1,100 @@
+import json
+
+from hah.find import (FIND_META, build_find, classify_poi, collect, finish_pois, group_streets, key_words,
+                      street_key_words, street_words, write_sharded)
+from hah.geocode import normalise
+
+
+def test_words_and_abbreviations():
+    assert normalise("McDonald's") == "mcdonalds"  # an apostrophe joins
+    assert street_words("N Main St") == ["north", "main", "street"]
+    assert key_words("John R. Welsh Humanities Building") == ["building", "humanities", "john", "welsh"]
+    assert key_words("The Bank of England") == ["bank", "england"]
+    assert street_key_words("North Main Street") == ["main"]  # filed under what's distinctive
+    assert street_key_words("Avenue Road") == ["avenue", "road"]  # nothing distinctive: all of it
+    assert street_key_words("Highway 76") == ["76"]
+
+
+def test_classify_poi():
+    assert classify_poi({"amenity": "fast_food"}) == ("Fast food", 50)
+    assert classify_poi({"building": "university"}) == ("University building", 150)
+    assert classify_poi({"amenity": "university", "wikidata": "Q1"}) == ("University", 15_300)
+    assert classify_poi({"amenity": "bench"}) is None
+    assert classify_poi({"building": "house"}) is None
+    assert classify_poi({"boundary": "administrative"}) is None
+    assert classify_poi({"shop": "yes"}) == ("Shop", 60)
+    assert classify_poi({"highway": "residential"}) is None
+
+
+def test_finish_pois_dedupes_and_adds_town_and_street():
+    places = [["Columbia", "city", -81.035, 34.0, 130_000], ["Forest Acres", "village", -80.97, 34.02, 1000]]
+    pois = finish_pois([
+        ["Welsh Building", "University building", -81.0245, 33.9988, 150, "1620 College Street"],
+        ["Welsh Building", "University building", -81.0246, 33.9989, 150, ""],  # mapped twice
+        ["Starbucks", "Cafe", -80.97, 34.02, 50, ""],
+    ], places)
+    assert [p[0] for p in pois] == ["Welsh Building", "Starbucks"]
+    assert pois[0][5] == "1620 College Street, Columbia"
+    # a city within reach is named before a nearer village
+    assert pois[1][5] == "Columbia"
+
+
+def test_group_streets_merges_spellings_and_takes_the_usual_code():
+    places = [["Columbia", "city", -81.035, 34.0, 130_000]]
+    rows = group_streets([
+        ("College Street", "1620", "Columbia", "29201", -81.02447, 33.99882),
+        ("College St", "1600", "", "29201", -81.0244, 33.9984),
+        ("College Street", "12", "", "29208", -81.03, 33.99),
+        ("College Street", "1620", "Columbia", "29201", -81.02447, 33.99882),  # repeated
+    ], places)
+    assert len(rows) == 1
+    name, ctx, nums = rows[0]
+    assert ctx == "Columbia, 29201"
+    assert [n[0] for n in nums] == ["12", "1600", "1620"]  # in number order, once each
+
+
+def test_write_sharded_splits_big_keys(tmp_path):
+    rows = [[f"Starbucks {i}", "Cafe", 0, 0, i, ""] for i in range(40)] + [["Star Inn", "Pub", 0, 0, 5, ""], ["Sta", "x", 0, 0, 1, ""]]
+    stats = write_sharded(rows, lambda r: key_words(r[0]), tmp_path / "find", sort_key=lambda r: -r[4], limit=600)
+    keys = json.loads((tmp_path / "find/keys/s.json").read_text())
+    assert keys["sta"] == -1  # too big: split
+    assert keys["star"] == -1 or keys["star"] > 0
+    assert keys["sta_"] == 1  # "Sta" itself, exactly
+    leaf = next(k for k, v in keys.items() if k.startswith("star") and v > 0 and (tmp_path / f"find/{k}.json").exists())
+    data = json.loads((tmp_path / f"find/{leaf}.json").read_text())
+    assert data == sorted(data, key=lambda r: -r[4])  # best first
+    assert stats["rows"] == 42
+
+
+def test_build_find_from_osm(tmp_path):
+    osm = tmp_path / "p.osm"
+    osm.write_text(
+        """<?xml version="1.0"?><osm version="0.6">
+        <node id="1" lat="34.0" lon="-81.035"><tag k="place" v="city"/><tag k="name" v="Columbia"/><tag k="population" v="130000"/></node>
+        <node id="2" lat="34.0093" lon="-81.0736"><tag k="tourism" v="zoo"/><tag k="name" v="Riverbanks Zoo"/></node>
+        <node id="3" lat="33.998" lon="-81.025"/><node id="4" lat="33.998" lon="-81.024"/><node id="5" lat="33.999" lon="-81.024"/>
+        <way id="9"><nd ref="3"/><nd ref="4"/><nd ref="5"/><nd ref="3"/><tag k="building" v="university"/>
+          <tag k="name" v="John R. Welsh Humanities Building"/><tag k="addr:housenumber" v="1620"/><tag k="addr:street" v="College Street"/></way>
+        <node id="6" lat="34.004" lon="-81.0345"><tag k="addr:housenumber" v="1400"/><tag k="addr:street" v="Main Street"/></node>
+        <node id="10" lat="33.98" lon="-81.05"/><node id="11" lat="33.98" lon="-81.03"/><node id="12" lat="33.99" lon="-81.03"/><node id="13" lat="33.99" lon="-81.05"/>
+        <way id="20"><nd ref="10"/><nd ref="11"/><nd ref="12"/><nd ref="13"/><nd ref="10"/></way>
+        <relation id="30"><member type="way" ref="20" role="outer"/><tag k="type" v="multipolygon"/>
+          <tag k="amenity" v="university"/><tag k="name" v="University of South Carolina"/></relation>
+        </osm>"""
+    )
+    c = collect(osm)
+    names = {p[0] for p in c.places}
+    assert names == {"Columbia", "University of South Carolina"}  # the campus is a multipolygon
+    assert {p[0] for p in c.pois} == {"Riverbanks Zoo", "John R. Welsh Humanities Building"}
+    assert {(a[0], a[1]) for a in c.addresses} == {("College Street", "1620"), ("Main Street", "1400")}
+
+    places, stats = build_find(osm, tmp_path / "out", tmp_path / "work", prefiltered=True)
+    assert stats["findRows"] == 2 and stats["addresses"] == 2
+    geo = tmp_path / "out/geocode"
+    keys = json.loads((geo / "find/keys/w.json").read_text())
+    shard = json.loads((geo / f"find/{next(iter(keys))}.json").read_text())
+    assert shard[0][0] == "John R. Welsh Humanities Building"
+    assert shard[0][5] == "1620 College Street, Columbia"
+    addr = json.loads((geo / "addr/col.json").read_text())
+    assert addr == [["College Street", "Columbia", [["1620", addr[0][2][0][1], addr[0][2][0][2]]]]]
+    assert set(FIND_META) == {"find", "findKeys", "addr", "addrKeys"}

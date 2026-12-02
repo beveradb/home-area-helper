@@ -24,6 +24,7 @@ export function CommuteEditor({ target, index, manifest, canRemove }: { target: 
           value={target.label}
           placed={!!target.at}
           onPick={(r) => updateTarget(target.id, { label: r.label, at: r.at })}
+          role="target"
           onFocus={() => setActive(target.id)}
           hint={`${w.placeKinds}.`}
           mapHint="You can also click the map to drop a pin."
