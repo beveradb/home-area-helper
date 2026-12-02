@@ -67,6 +67,7 @@ ATTRIBUTION = [
      "Cartographic Boundary Files. Index calculated by homearea.info; not endorsed by the Census Bureau.",
      "url": "https://www.census.gov/programs-surveys/acs"},
     {"text": "Walkability: homearea.info's own score from OpenStreetMap (ODbL), calibrated against Walk Score® in Austin, TX"},
+    {"text": "Address ranges: U.S. Census Bureau, TIGER/Line Shapefiles", "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html"},
 ]
 
 
@@ -118,7 +119,10 @@ def build_geocode(out_dir: Path) -> dict:
 
     zips = build_zip_codes(fetch(ZCTA_GAZETTEER), out_dir, REGION["bbox"])
     # one pass for the gazetteer's places and the index of everything else (find.py)
-    entries, found = build_find(osm_pbf(), out_dir, cache_dir() / "find")
+    from ..tiger import read_ranges
+
+    # Census address ranges place house numbers OSM doesn't map ("612 Joan St")
+    entries, found = build_find(osm_pbf(), out_dir, cache_dir() / "find", ranges=read_ranges(REGION["bbox"]))
     add_context(entries)
     names = write_gazetteer(entries, out_dir)
     meta = {**zips, **names, **found, **write_near(entries, out_dir)}

@@ -198,3 +198,42 @@ def test_prefilter_cache_is_per_source_path(tmp_path, monkeypatch):
     monkeypatch.setattr(find.shutil, "which", lambda _: "/usr/bin/osmium")
     monkeypatch.setattr(find.subprocess, "run", lambda cmd, check: open(cmd[cmd.index("-o") + 1], "wb").write(b"ok"))
     assert find.prefilter(a, tmp_path / "w") != find.prefilter(b, tmp_path / "w")
+
+
+def test_osm_streets_and_census_ranges_join_the_same_street():
+    places = [["Columbia", "city", -81.035, 34.0, 130_000]]
+    rows = group_streets(
+        [("College Street", "1620", "Columbia", "29201", -81.0245, 33.9988)],
+        places,
+        ways=[("Joan Street", -81.0445, 34.0447), ("College Street", -81.024, 33.999)],
+        ranges=[("Joan St", "29203", 610, 698, -81.04422, 34.04471, -81.04277, 34.04455),
+                ("Joan St", "29203", 609, 699, -81.04422, 34.04471, -81.04277, 34.04455),
+                ("College St", "29201", 1600, 1698, -81.025, 33.998, -81.023, 33.9995)],
+    )
+    by = {r[0]: r for r in rows}
+    assert set(by) == {"College Street", "Joan Street"}  # OSM's spelled-out name is kept
+    joan = by["Joan Street"]
+    assert joan[1] == "Columbia, 29203"
+    assert joan[2] == [["", -81.0445, 34.0447]]  # no numbers: where the street is
+    assert [r[:2] for r in joan[3]] == [[609, 699], [610, 698]]
+    college = by["College Street"]
+    assert [n[0] for n in college[2]] == ["1620"] and len(college[3]) == 1
+
+
+def test_read_county_ranges(tmp_path, monkeypatch):
+    import json as _json
+    from hah import tiger
+
+    feature = {"type": "Feature", "properties": {"FULLNAME": "Joan St", "LFROMHN": "609", "LTOHN": "699", "RFROMHN": "610", "RTOHN": "698",
+                                                 "ZIPL": "29203", "ZIPR": "29203"},
+               "geometry": {"type": "LineString", "coordinates": [[-81.04422, 34.04471], [-81.0435, 34.0446], [-81.04277, 34.04455]]}}
+    odd = dict(feature, properties={**feature["properties"], "FULLNAME": "Queens Blvd", "LFROMHN": "4-10", "RFROMHN": ""})
+
+    class Done:
+        stdout = "\n".join(_json.dumps(f) for f in (feature, odd))
+
+    monkeypatch.setattr(tiger.subprocess, "run", lambda *a, **k: Done())
+    assert tiger.read_county(tmp_path / "tl_2025_45079_addrfeat.zip") == [
+        ("Joan St", "29203", 609, 699, -81.04422, 34.04471, -81.04277, 34.04455),
+        ("Joan St", "29203", 610, 698, -81.04422, 34.04471, -81.04277, 34.04455),
+    ]

@@ -49,7 +49,9 @@ last three characters as the shard, which suits UK postcodes; for US ZIP codes u
 (`build_find` in `find.py`, called from the region's `build_geocode`), need no changes. If the
 region's addresses use words the abbreviation list lacks, add them to `STREET_WORDS` in
 `find.py` and `app/src/geocode.ts` together. `COUNTRY_PART` in `geocode.ts` lists the state and
-country names a pasted address ends with: add the new state's.
+country names a pasted address ends with: add the new state's. A US state also passes
+`ranges=read_ranges(REGION["bbox"])` (`tiger.py`) to `build_find`, as `us_sc.py` does: OSM maps
+only some US house numbers, and the Census ranges cover nearly every street.
 
 ## 4b. Its flag and address
 
