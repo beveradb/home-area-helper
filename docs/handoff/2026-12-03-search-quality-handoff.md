@@ -13,9 +13,7 @@ backlog, for both regions, before and after.
 - Adversarial backlog: `docs/handoff/2026-12-02-search-failures/{gb,us-sc}.jsonl`. 309 real
   queries that failed on 2026-12-02 (each with source, answer and diagnosis); 51 pass now. Some GB
   reference coordinates were entered from memory: check one before trusting a "fail".
-- **GB live data is the 2.5.0 build** until the 2.5.1 build is published. Until then the nightly
-  live checks will fail on the GB corpus floors (live GB scores about 64%) and alert. Publishing
-  it (`hah publish gb --version 2026-12-02d` from the main clone, on home Wi-Fi) clears that.
+- GB live data is `gb/2026-12-02d` (the 2.5.1 build): the corpus scores the same live as locally.
 
 ## Data (pipeline changes, then a rebuild of both regions)
 

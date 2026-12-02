@@ -1,6 +1,6 @@
 # Real-world testing: a scored search corpus, personas on real data, live checks — 2026-12-02
 
-**Project:** home-area-helper (homearea.info)   **Branch:** `feat/sess-20261202-1022-real-world-testing` (from main @ bc83278)   **Status:** on the branch, not yet merged
+**Project:** home-area-helper (homearea.info)   **Branch:** `feat/sess-20261202-1022-real-world-testing` (from main @ bc83278)   **Status:** shipped as app 2.6.0 (data `gb/2026-12-02d`, `us-sc/2026-12-02b`)
 
 ## Summary
 Started from `docs/handoff/2026-12-02-testing-handoff.md` and `PRODUCT.md`: make the site robust
@@ -60,6 +60,10 @@ went from 71% to 82% in GB (same data) and from 49% to 83% in South Carolina.
   links could set unknown filters, coerce wrong types or drop the whole link for one bad target.
 - A pasted Google address made a search chip 1,040 px wide (layout sweep): chips are capped.
 
+## Andrew's decisions
+- Committing the SC address sample in the public repo is fine; ship with /shipit (after the
+  other session published `gb/2026-12-02d`).
+
 ## Decisions I made (check these)
 - **South Carolina NG911 addresses are committed** (600 sampled, `app/corpus/search/us-sc.jsonl`)
   in this public repo, as test cases: public records, no names attached, already redistributed by
@@ -68,7 +72,6 @@ went from 71% to 82% in GB (same data) and from 49% to 83% in South Carolina.
 - **Set the repo secret `NTFY_PUBLISH_TOKEN`** (piped from hf2, never printed).
 - **Kept our own index rather than Photon**, on the comparison's evidence; data improvements
   Photon pointed to are in the next handoff.
-- Live checks alert on GB until the 2.5.1 GB build is published (its floors are set from it).
 - Street-only SC corpus cases are judged on the first five (several towns share a street name;
   the map view settles it in the app).
 
@@ -84,7 +87,6 @@ went from 71% to 82% in GB (same data) and from 49% to 83% in South Carolina.
 - `stripTail`'s end-anchored patterns were quadratic on long runs of spaces: collapse them first.
 
 ## Open threads & next steps
-- **Publish the GB 2.5.1 build** (another session's thread; until then live checks alert on GB).
 - `docs/handoff/2026-12-03-search-quality-handoff.md`: county/state context, small places,
   apartments, other-language names, prominence; typos in streets; listing links; grid references.
 - Keyboard and screen-reader passes; listings service abuse tests on a test instance.

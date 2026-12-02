@@ -68,7 +68,7 @@ answer (a postcode's point for Land Registry addresses: 0.6 km; a 911 address po
 | Region, data | Before (2026-12-02, app 2.5.1) | After this session's fixes |
 |---|---|---|
 | Great Britain, live `gb/2026-12-02` (no unnumbered streets) | 62% | 64% |
-| Great Britain, the 2.5.1 build (every street) | 71% | 81% (top five: 86%) |
+| Great Britain, the 2.5.1 build (every street; live as `gb/2026-12-02d`) | 71% | 82% (top five: 86%) |
 | South Carolina, live `us-sc/2026-12-02b` | 49% | 82% (top five: 85%) |
 
 By kind, after (GB on the 2.5.1 build): pasted address with postcode 100%, address with town 85%,
