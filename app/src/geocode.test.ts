@@ -118,6 +118,16 @@ describe("named things and addresses (the find index)", () => {
     "geocode/find/col.json": [zoo, welsh, near, far],
     "geocode/addr/keys/c.json": { col: 1 },
     "geocode/addr/keys/m.json": { mai: 2 },
+    "geocode/addr/keys/j.json": { joa: 1 },
+    "geocode/addr/joa.json": [
+      // no numbers mapped in OSM: where the street is, then the Census ranges for each side of two blocks
+      ["Joan Street", "Columbia, 29203", [["", -81.0445, 34.0447]], [
+        [601, 607, -81.04587, 34.04467, -81.04422, 34.04471],
+        [600, 608, -81.04587, 34.04467, -81.04422, 34.04471],
+        [609, 699, -81.04422, 34.04471, -81.04277, 34.04455],
+        [610, 698, -81.04422, 34.04471, -81.04277, 34.04455],
+      ]],
+    ],
     "geocode/addr/col.json": [["College Street", "Columbia, 29201", [["1600", -81.0244, 33.9984], ["1620", -81.02447, 33.99882]]]],
     "geocode/addr/mai.json": [
       ["Main Street", "Columbia, 29201", [["1400", -81.03458, 34.00413]]],
@@ -165,6 +175,17 @@ describe("named things and addresses (the find index)", () => {
   test("a flat or unit before the address doesn't stop it being found", async () => {
     const r = await g().search("Flat 2, 1620 College St, Columbia");
     expect(r[0]).toMatchObject({ label: "1620 College Street", kind: "address" });
+  });
+
+  test("a house number OSM doesn't map is placed along its block from the Census ranges", async () => {
+    const r = (await g().search("612 joan st, columbia, sc 29203"))[0];
+    expect(r).toMatchObject({ label: "612 Joan Street", kind: "address", detail: "Address (approximate position), Columbia, 29203" });
+    // 612 is 2/88 of the way along the 610-698 block
+    expect(r.at[0]).toBeCloseTo(-81.04422 + (-81.04277 + 81.04422) * (2 / 88), 4);
+    // a street with no numbers at all is still found as a street
+    expect((await g().search("joan street"))[0]).toMatchObject({ label: "Joan Street", kind: "street", at: [-81.0445, 34.0447] });
+    // a number past every range: the street, said plainly
+    expect((await g().search("950 joan st"))[0]).toMatchObject({ label: "Joan Street", kind: "street" });
   });
 
   test("a number we don't have gives the street, at the nearest number we do", async () => {
@@ -232,4 +253,18 @@ describe("query clean-up", () => {
     expect(splitAddress("Flat 2, 10a High St")).toEqual({ number: "10a", street: ["high", "street"], rest: [] }); // the flat is not a place
     expect(splitAddress("29401")).toBeNull();
   });
+});
+
+test("placeInRanges keeps to the right side of the street and the right block", async () => {
+  const { placeInRanges } = await import("./geocode");
+  const ranges: [number, number, number, number, number, number][] = [
+    [101, 199, 0, 0, 1, 0],
+    [100, 198, 0, 0, 1, 0],
+    [201, 299, 1, 0, 2, 0],
+  ];
+  expect(placeInRanges(150, ranges)![0]).toBeCloseTo(50 / 98, 4); // the even side: 100-198
+  expect(placeInRanges(151, ranges)![0]).toBeCloseTo(0.5102, 3);
+  expect(placeInRanges(250, ranges)).toBeNull(); // even numbers 200+ aren't on any block here
+  expect(placeInRanges(201, ranges)).toEqual([1, 0]);
+  expect(placeInRanges(5, ranges)).toBeNull();
 });

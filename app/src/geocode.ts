@@ -92,7 +92,30 @@ export interface FindMeta {
   addrKeys: string;
 }
 
-type StreetRow = [street: string, ctx: string, numbers: [number: string, lon: number, lat: number][]];
+/**
+ * `numbers`: mapped addresses (an empty number marks just where a street is, for streets with
+ * none). `ranges`: US Census address ranges, one per side of a block: house numbers `from`..`to`
+ * running from the block's first point to its last.
+ */
+type StreetRow = [
+  street: string,
+  ctx: string,
+  numbers: [number: string, lon: number, lat: number][],
+  ranges?: [from: number, to: number, lon1: number, lat1: number, lon2: number, lat2: number][],
+];
+
+/** Where a house number falls along the block whose range holds it (same side: same odd/even). */
+export function placeInRanges(n: number, ranges: NonNullable<StreetRow[3]>): LngLat | null {
+  for (const [from, to, x1, y1, x2, y2] of ranges) {
+    const lo = Math.min(from, to);
+    const hi = Math.max(from, to);
+    if (n < lo || n > hi) continue;
+    if (from % 2 === to % 2 && n % 2 !== from % 2) continue; // the other side of the street
+    const t = to === from ? 0.5 : (n - from) / (to - from);
+    return [Math.round((x1 + (x2 - x1) * t) * 1e5) / 1e5, Math.round((y1 + (y2 - y1) * t) * 1e5) / 1e5];
+  }
+  return null;
+}
 
 /** Abbreviations people type, spelled out. Keep in step with pipeline/hah/find.py. */
 export const STREET_WORDS: Record<string, string> = {
@@ -335,21 +358,37 @@ export class Geocoder {
       .sort((a, b) => b.fit - a.fit || this.streetCloseness(b.r, around) - this.streetCloseness(a.r, around) || b.r[2].length - a.r[2].length);
     const out: PlaceResult[] = [];
     for (const { r } of streets) {
-      const [name, ctx, nums] = r;
+      const [name, ctx, nums, ranges] = r;
       if (parsed) {
-        const hit = nums.find((n) => n[0].toLowerCase().replace(/\s+/g, "") === parsed.number);
+        const hit = nums.find((n) => n[0] && n[0].toLowerCase().replace(/\s+/g, "") === parsed.number);
         if (hit) {
           out.push({ label: `${hit[0]} ${name}`, detail: ["Address", ctx].filter(Boolean).join(", "), kind: "address", at: [hit[1], hit[2]] });
+          continue;
+        }
+        // not mapped itself: placed along its block from the street's number ranges
+        const at = /^\d+$/.test(parsed.number) && ranges ? placeInRanges(parseInt(parsed.number, 10), ranges) : null;
+        if (at) {
+          out.push({ label: `${parsed.number} ${name}`, detail: ["Address (approximate position)", ctx].filter(Boolean).join(", "), kind: "address", at });
           continue;
         }
       }
       // the street itself, at the address nearest the number asked for (or its middle one)
       const want = parsed ? parseInt(parsed.number, 10) : NaN;
-      const mid = Number.isFinite(want)
-        ? nums.reduce((best, n) => (Math.abs(parseInt(n[0], 10) - want) < Math.abs(parseInt(best[0], 10) - want) ? n : best), nums[0])
-        : nums[Math.floor(nums.length / 2)];
+      const numbered = nums.filter((n) => n[0]);
+      let where: LngLat | null = null;
+      if (numbered.length) {
+        const mid = Number.isFinite(want)
+          ? numbered.reduce((best, n) => (Math.abs(parseInt(n[0], 10) - want) < Math.abs(parseInt(best[0], 10) - want) ? n : best), numbered[0])
+          : numbered[Math.floor(numbered.length / 2)];
+        where = [mid[1], mid[2]];
+      } else if (nums.length) where = [nums[0][1], nums[0][2]];
+      else if (ranges?.length) {
+        const b = ranges[Math.floor(ranges.length / 2)];
+        where = [(b[2] + b[4]) / 2, (b[3] + b[5]) / 2];
+      }
+      if (!where) continue;
       const detail = parsed ? `Street (no number ${parsed.number} on our map)` : "Street";
-      out.push({ label: name, detail: [detail, ctx].filter(Boolean).join(", "), kind: "street", at: [mid[1], mid[2]] });
+      out.push({ label: name, detail: [detail, ctx].filter(Boolean).join(", "), kind: "street", at: where });
     }
     // exact addresses first; then streets (the sort is stable, so each keeps its order)
     return out.sort((a, b) => Number(b.kind === "address") - Number(a.kind === "address"));
@@ -357,7 +396,9 @@ export class Geocoder {
 
   private streetCloseness(r: StreetRow, around?: LngLat): number {
     const n = r[2][Math.floor(r[2].length / 2)];
-    return n ? this.closeness([n[1], n[2]], around) : 0;
+    if (n) return this.closeness([n[1], n[2]], around);
+    const b = r[3]?.[0];
+    return b ? this.closeness([b[2], b[3]], around) : 0;
   }
 
   /**

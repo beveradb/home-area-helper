@@ -160,8 +160,15 @@ unless `oneway:bicycle=no` or contraflow cycleways; walk only `oneway:foot`.
   - `find/<key>.json`: `[[name, kind, lon, lat, rank, context], …]` (the gazetteer's shape),
     best first. `kind` is readable ("Fast food", "University building"); `context` is the
     thing's own address and the nearest town ("1620 College Street, Columbia").
-  - `addr/<key>.json`: `[[street, context, [[number, lon, lat], …]], …]`: one row per street
-    and town; `context` is the town and the postcode most of its addresses share.
+  - `addr/<key>.json`: `[[street, context, [[number, lon, lat], …], ranges?], …]`: one row per
+    street and town (two distant streets of one name stay two rows); `context` is the town and
+    the postcode most of its addresses share. Every named OSM street is included: one with no
+    mapped numbers has a single `["", lon, lat]` saying where it is. US regions add `ranges`,
+    the Census TIGER/Line address ranges for each side of each block, `[from, to, lon1, lat1,
+    lon2, lat2]` with numbers running from the first point to the last; the app places a number
+    OSM doesn't map along its block ("612 Joan St", shown as an approximate position). TIGER
+    ADDRFEAT is downloaded per county (every county whose internal point is in the region's box:
+    154 for South Carolina's) and cached in `hah-data-cache/us/tiger2025/`.
   - `<key>` is a word prefix, at least three characters. A row is filed under every word of its
     name (and the distinctive words of its street); a street under its distinctive words
     ("main" for "North Main Street"). `find/keys/<c>.json` and `addr/keys/<c>.json` map each key
