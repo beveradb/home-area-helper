@@ -84,6 +84,7 @@ def r2(monkeypatch):
     monkeypatch.setattr(pub, "rclone_env", lambda: {})
     monkeypatch.setattr(pub, "purge", lambda urls: None)
     monkeypatch.setattr(pub, "validate", lambda url, m: None)
+    monkeypatch.setattr(pub, "validate_build", lambda out, region: None)  # tests/test_validate.py
     return fake
 
 

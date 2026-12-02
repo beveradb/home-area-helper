@@ -1,0 +1,490 @@
+"""``hah validate``: checks on a built region, run at the end of ``hah build`` and before
+``hah publish``, so a bad build fails before it ships.
+
+1. **manifest**: it matches ``manifest.schema.json``; every file or template it names resolves
+   to files in the build; the find/addr key files and their shards agree; PMTiles files have a
+   valid header and the layers the app draws.
+2. **counts**: the build's counts (written to ``counts.json``, which is published with it)
+   against the live version of the region. A drop of more than ``max_drop`` fails, a rise of
+   more than ``max_rise`` warns. Live versions published before ``counts.json`` existed are
+   compared on what their manifest and key files show.
+3. **shards**: the largest search shards (find, addr, names, pc) stay under a limit.
+4. **places**: the places in ``known_places.json`` are found the way the app looks them up.
+5. **sizes**: no published file is over ``publish.MAX_OBJECT_BYTES``.
+
+Each line is PASS, WARN, FAIL or SKIP; any FAIL fails the run.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import string
+import struct
+import sys
+import zlib
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import jsonschema
+import requests
+
+from .find import GENERIC_STREET, STOP_WORDS, street_words
+from .geocode import normalise, postcode_key
+from .manifest import SCHEMA
+from .publish import MAX_OBJECT_BYTES, PUBLIC_URL
+
+KNOWN_PLACES = json.loads((Path(__file__).parent / "known_places.json").read_text())
+MAX_DROP = 0.10
+MAX_RISE = 0.10
+MAX_SHARD_BYTES = 3_000_000  # the app fetches a whole shard per word typed; addr's largest is ~1.6 MB raw
+COUNTS_FILE = "counts.json"
+SHARD_KINDS = ("find", "addr", "names", "pc")
+BASEMAP_LAYERS = ("earth", "water", "roads", "places")  # what the basemap style can't do without
+# words that say what kind of place, not which one (app/src/geocode.ts KIND_HINTS)
+KIND_HINTS = {"station", "railway", "rail", "train", "hospital", "university", "uni"}
+
+
+@dataclass
+class Report:
+    lines: list[tuple[str, str, str]] = field(default_factory=list)
+    echo: bool = True
+
+    def add(self, status: str, check: str, message: str) -> None:
+        self.lines.append((status, check, message))
+        if self.echo:
+            print(f"{status:<5} {check}: {message}", flush=True)
+
+    @property
+    def failed(self) -> list[tuple[str, str, str]]:
+        return [x for x in self.lines if x[0] == "FAIL"]
+
+
+def published(rel: Path) -> bool:
+    """Whether ``hah publish`` uploads this file (see ``publish.stage``)."""
+    return not (rel.name.endswith("-meta.json") or rel.suffix in (".tmp", ".npz"))
+
+
+def _json(path: Path):
+    return json.loads(path.read_text())
+
+
+def _mb(n: int) -> str:
+    return f"{n / 1e6:.2f} MB"
+
+
+# ---------------------------------------------------------------------------------------------
+# 1. manifest
+
+
+def templates(m: dict) -> list[tuple[str, str]]:
+    """(what, path template) for every file the manifest points the app at."""
+    out = [("zones", m["zones"]["file"]), ("basemap", m["basemap"]["file"]), ("glyphs", m["basemap"]["glyphs"]),
+           ("sprite", m["basemap"]["sprite"] + "{sprite}")]
+    if m.get("walkability"):
+        out.append(("walkability", m["walkability"]["file"]))
+    g = m["geocode"]
+    out += [("postcodes", g["postcodes"]), ("names", g["names"])]
+    if g.get("near"):
+        out.append(("near", g["near"]["path"]))
+    for k, v in (g.get("find") or {}).items():
+        out.append((k, v))
+    for mode, r in m["roads"].items():
+        out.append((f"roads.{mode}", f"roads/{mode}/{r['z']}/{{x}}/{{y}}.bin"))
+    return out
+
+
+def resolve(region_dir: Path, template: str) -> int:
+    """How many files a template matches ("{key}" etc. match anything, "/" included for sprites)."""
+    pattern = re.sub(r"\{[^}]+\}", "*", template)
+    n = sum(1 for p in region_dir.glob(pattern) if p.is_file())
+    if not n and template.endswith("{sprite}"):  # sprite is a prefix: "sprites/v4" + "/light.json"
+        n = sum(1 for p in region_dir.glob(pattern.rstrip("*") + "/**/*") if p.is_file())
+    return n
+
+
+def pmtiles_layers(path: Path) -> list[str]:
+    """The vector layer ids in a PMTiles v3 file's metadata; raises ValueError if it isn't one."""
+    with open(path, "rb") as f:
+        head = f.read(127)
+        if len(head) < 127 or not head.startswith(b"PMTiles"):
+            raise ValueError("not a PMTiles file")
+        if head[7] != 3:
+            raise ValueError(f"PMTiles version {head[7]}, expected 3")
+        meta_off, meta_len = struct.unpack("<QQ", head[24:40])
+        f.seek(meta_off)
+        raw = f.read(meta_len)
+    if len(raw) != meta_len:
+        raise ValueError("truncated (metadata past the end of the file)")
+    comp = head[97]  # internal compression: 1 none, 2 gzip
+    if comp == 2:
+        raw = zlib.decompress(raw, 31)
+    elif comp not in (0, 1):
+        raise ValueError(f"unsupported metadata compression {comp}")
+    return [layer["id"] for layer in json.loads(raw).get("vector_layers", [])]
+
+
+def load_keys(index_dir: Path) -> dict[str, int]:
+    keys: dict[str, int] = {}
+    for f in sorted((index_dir / "keys").glob("*.json")):
+        keys.update(_json(f))
+    return keys
+
+
+def check_manifest(region_dir: Path, report: Report) -> dict | None:
+    path = region_dir / "manifest.json"
+    if not path.exists():
+        report.add("FAIL", "manifest", f"{path} missing: run the manifest step")
+        return None
+    m = _json(path)
+    try:
+        jsonschema.validate(m, SCHEMA)
+    except jsonschema.ValidationError as e:
+        report.add("FAIL", "manifest", f"schema: {e.message} at {'/'.join(map(str, e.absolute_path))}")
+        return None
+    report.add("PASS", "manifest", f"version {m['version']} matches the schema")
+
+    found, missing = 0, []
+    for what, t in templates(m):
+        n = resolve(region_dir, t)
+        found += n
+        if not n:
+            missing.append(f"{what} ({t})")
+    if missing:
+        report.add("FAIL", "manifest", "no files for " + ", ".join(missing))
+    else:
+        report.add("PASS", "manifest", f"{len(templates(m))} paths resolve ({found:,} files)")
+
+    for kind in ("find", "addr") if m["geocode"].get("find") else ():
+        d = region_dir / "geocode" / kind
+        keys = load_keys(d)
+        want = {k for k, n in keys.items() if n >= 0}
+        have = {p.stem for p in d.glob("*.json")}
+        lost, stray = sorted(want - have), sorted(have - want)
+        if lost or stray:
+            report.add("FAIL", "manifest", f"geocode/{kind}: {len(lost)} keys without a shard {lost[:5]}, "
+                                           f"{len(stray)} shards without a key {stray[:5]}")
+        else:
+            report.add("PASS", "manifest", f"geocode/{kind}: {len(want):,} keys, each with its shard")
+
+    pm = [(m["zones"]["file"], [m["zones"]["layer"]]), (m["basemap"]["file"], list(BASEMAP_LAYERS))]
+    if m.get("walkability"):
+        pm.append((m["walkability"]["file"], [m["walkability"]["layer"]]))
+    for file, want_layers in pm:
+        p = region_dir / file
+        if not p.exists():
+            continue  # already reported above
+        try:
+            layers = pmtiles_layers(p)
+        except (ValueError, OSError, json.JSONDecodeError, zlib.error) as e:
+            report.add("FAIL", "manifest", f"{file}: {e}")
+            continue
+        lacking = [x for x in want_layers if x not in layers]
+        if lacking:
+            report.add("FAIL", "manifest", f"{file}: missing layers {lacking} (has {layers})")
+        else:
+            report.add("PASS", "manifest", f"{file}: {_mb(p.stat().st_size)}, layers {', '.join(want_layers)}")
+    return m
+
+
+# ---------------------------------------------------------------------------------------------
+# 2. counts
+
+
+def manifest_counts(m: dict) -> dict[str, int]:
+    c = {f"zones.{n}": v["zones"] for n, v in m["zones"]["nations"].items() if "zones" in v}
+    c["zones.indicators"] = len(m["zones"]["indicators"])
+    c["roads.modes"] = len(m["roads"])
+    return c
+
+
+def key_counts(kind: str, keys: dict[str, int]) -> dict[str, int]:
+    """Rows filed (a row is filed once per word, so this is filings, not distinct rows) and shards."""
+    return {f"{kind}.rowsFiled": sum(n for n in keys.values() if n > 0), f"{kind}.shards": sum(1 for n in keys.values() if n >= 0)}
+
+
+def build_counts(region_dir: Path, m: dict) -> dict[str, int]:
+    c = manifest_counts(m)
+    geo = region_dir / "geocode"
+    if m["geocode"].get("find"):
+        for kind in ("find", "addr"):
+            c.update(key_counts(kind, load_keys(geo / kind)))
+        no_numbers = 0
+        for f in (geo / "addr").glob("*.json"):
+            no_numbers += sum(1 for r in _json(f) if all(n[0] == "" for n in r[2]) and len(r) < 4)
+        c["addr.noNumberRowsFiled"] = no_numbers
+    pcs = list((geo / "pc").glob("*.json"))
+    c["geocode.postcodes"] = sum(len(_json(f)) for f in pcs)
+    c["geocode.pcShards"] = len(pcs)
+    names = set()
+    for f in (geo / "names").glob("*.json"):
+        names.update(json.dumps(r[:4]) for r in _json(f))
+    c["geocode.names"] = len(names)
+    if (geo / "near").is_dir():
+        c["geocode.nearPlaces"] = sum(len(_json(f)) for f in (geo / "near").glob("*.json"))
+    for mode, r in m["roads"].items():
+        c[f"roads.{mode}.tiles"] = sum(1 for _ in (region_dir / "roads" / mode / str(r["z"])).glob("*/*.bin"))
+    rm = region_dir / "roads" / "roads-meta.json"
+    if rm.exists():
+        for mode, v in _json(rm).items():
+            for k in ("nodes", "edges"):
+                if k in v:
+                    c[f"roads.{mode}.{k}"] = v[k]
+    wm = region_dir / "walkability-meta.json"
+    if wm.exists():
+        stats = _json(wm).get("stats", {})
+        if "cellsWithData" in stats:
+            c["walkability.cellsWithData"] = stats["cellsWithData"]
+        for k, v in stats.get("pois", {}).items():
+            c[f"walkability.pois.{k}"] = v
+    c["basemap.glyphs"] = resolve(region_dir, m["basemap"]["glyphs"])
+    return dict(sorted(c.items()))
+
+
+def fetch_json(url: str):
+    """JSON at a URL, or None if it isn't there (404/403: R2 answers both for a missing object)."""
+    r = requests.get(url, timeout=30, headers={"User-Agent": "hah-validate"})
+    if r.status_code in (403, 404):
+        return None
+    r.raise_for_status()
+    return r.json()
+
+
+def live_counts(base: str, region_dir: Path, fetch) -> tuple[dict[str, int], str]:
+    """The live version's counts: its counts.json, else what its manifest and key files show."""
+    c = fetch(f"{base}/{COUNTS_FILE}")
+    if c is not None:
+        return c, COUNTS_FILE
+    m = fetch(f"{base}/manifest.json")
+    if m is None:
+        raise RuntimeError(f"{base}/manifest.json not found")
+    c = manifest_counts(m)
+    if m["geocode"].get("find"):
+        for kind in ("find", "addr"):
+            chars = set(string.ascii_lowercase + string.digits) | {p.stem for p in (region_dir / "geocode" / kind / "keys").glob("*.json")}
+            with ThreadPoolExecutor(16) as pool:
+                parts = pool.map(lambda ch, kind=kind: fetch(f"{base}/geocode/{kind}/keys/{ch}.json"), sorted(chars))
+            keys: dict[str, int] = {}
+            for p in parts:
+                keys.update(p or {})
+            c.update(key_counts(kind, keys))
+    return c, "manifest and key files (published before counts.json)"
+
+
+def check_counts(region_dir: Path, m: dict, region: str, against: str | None, report: Report, *,
+                 max_drop: float = MAX_DROP, max_rise: float = MAX_RISE, fetch=None) -> dict[str, int]:
+    fetch = fetch or fetch_json
+    counts = build_counts(region_dir, m)
+    (region_dir / COUNTS_FILE).write_text(json.dumps(counts, indent=1))
+    if not against:
+        report.add("SKIP", "counts", f"{len(counts)} counts written; not compared (no --against)")
+        return counts
+    try:
+        index = fetch(f"{against}/regions.json") or {"regions": []}
+        entry = next((r for r in index.get("regions", []) if r["id"] == region), None)
+        if entry is None:
+            report.add("SKIP", "counts", f"{region} isn't published at {against}: nothing to compare with")
+            return counts
+        prev, source = live_counts(f"{against}/{entry['path']}", region_dir, fetch)
+    except Exception as e:  # noqa: BLE001 - offline or the live data is odd: say so, don't block
+        report.add("WARN", "counts", f"couldn't read the live version from {against}: {e}")
+        return counts
+    label = f"live {entry['path']}"
+    ok = 0
+    for k in sorted(prev):
+        before, now = prev[k], counts.get(k)
+        if now is None:
+            report.add("FAIL", "counts", f"{k}: {before:,} in {label}, missing from this build")
+        elif before > 0 and now < before * (1 - max_drop):
+            report.add("FAIL", "counts", f"{k}: {before:,} -> {now:,} ({(now - before) / before:+.1%}, limit -{max_drop:.0%})")
+        elif before > 0 and now > before * (1 + max_rise):
+            report.add("WARN", "counts", f"{k}: {before:,} -> {now:,} ({(now - before) / before:+.1%})")
+        elif before == 0 and now > 0:
+            report.add("WARN", "counts", f"{k}: 0 -> {now:,}")
+        else:
+            ok += 1
+    new = [k for k in counts if k not in prev]
+    report.add("PASS", "counts", f"{ok} of {len(prev)} counts within limits vs {label} (from {source})"
+               + (f"; {len(new)} not in it" if new else ""))
+    return counts
+
+
+# ---------------------------------------------------------------------------------------------
+# 3. shards
+
+
+def check_shards(region_dir: Path, report: Report, *, limit: int = MAX_SHARD_BYTES) -> None:
+    for kind in SHARD_KINDS:
+        d = region_dir / "geocode" / kind
+        if not d.is_dir():
+            continue
+        top = sorted(((p.stat().st_size, p.name) for p in d.glob("*.json")), reverse=True)[:3]
+        if not top:
+            report.add("FAIL", "shards", f"geocode/{kind}: no shards")
+            continue
+        listed = ", ".join(f"{n} {_mb(s)}" for s, n in top)
+        if top[0][0] > limit:
+            report.add("FAIL", "shards", f"geocode/{kind}: {listed} (limit {_mb(limit)})")
+        else:
+            report.add("PASS", "shards", f"geocode/{kind} largest: {listed}")
+
+
+# ---------------------------------------------------------------------------------------------
+# 4. known places (lookups as in app/src/geocode.ts)
+
+
+def leaves(keys_dir: Path, word: str) -> tuple[list[str], int] | None:
+    """``Geocoder.leaves``: the shards holding a word's rows, and how many rows that is."""
+    f = keys_dir / f"{word[0]}.json"
+    if not f.exists():
+        return None
+    keys = _json(f)
+    key = word[:3]
+    while keys.get(key) == -1 and len(word) > len(key):
+        key = word[: len(key) + 1]
+    if keys.get(key) != -1:
+        return ([key], keys[key]) if keys.get(key) else None
+    under = [k for k in keys if k.startswith(key) and keys[k] > 0]
+    exact = [f"{key}_"] if keys.get(f"{key}_") else []
+    chosen = under if len(under) <= 6 else exact
+    return (chosen, sum(keys[k] for k in chosen)) if chosen else None
+
+
+def rows(index_dir: Path, words: list[str], tries: int) -> list[list]:
+    """``Geocoder.rows``: the rows filed under the rarest ``tries`` words."""
+    found = sorted((x for x in (leaves(index_dir / "keys", w) for w in set(words)) if x), key=lambda x: x[1])[:tries]
+    out = []
+    for keys, _ in found:
+        for k in keys:
+            p = index_dir / f"{k}.json"
+            if p.exists():
+                out += _json(p)
+    return out
+
+
+def lookup(region_dir: Path, m: dict, place: dict) -> str | None:
+    """Where the app would find ``place`` (a short description), or None."""
+    geo = region_dir / "geocode"
+    idx = place["index"]
+    if idx == "pc":
+        code = place["code"]
+        if m["geocode"].get("postcode") == "us-zip":
+            shard, key = code[:3], code
+        else:
+            shard, key = postcode_key(code)
+        p = geo / "pc" / f"{shard}.json"
+        return f"pc/{shard}.json" if p.exists() and key in _json(p) else None
+    if idx == "names":
+        every = normalise(place["name"]).split()
+        tokens = [t for t in every if not (t in KIND_HINTS and len(every) > 1)]
+        tok = next((t for t in tokens if len(t) >= 2 and t not in STOP_WORDS), None) or next((t for t in tokens if len(t) >= 2), None)
+        p = geo / "names" / f"{tok[:2]}.json" if tok else None
+        if not p or not p.exists():
+            return None
+        want = normalise(place["name"])
+        hit = any(normalise(e[0]) == want and (not place.get("kind") or e[1] == place["kind"]) for e in _json(p))
+        return f"names/{tok[:2]}.json" if hit else None
+    if not m["geocode"].get("find"):
+        return None
+    want = street_words(place["name"])
+    if idx == "find":
+        words = [t for t in want if len(t) >= 3 and t not in STOP_WORDS]
+        hit = any(street_words(r[0]) == want for r in rows(geo / "find", words, 2))
+        return "find" if hit else None
+    if idx == "addr":
+        typed = street_words(f"{place['name']} {place.get('town', '')}")
+        usable = [w for w in typed if (len(w) >= 3 or w.isdigit()) and w not in STOP_WORDS]
+        words = [w for w in usable if w not in GENERIC_STREET] or usable
+        town = normalise(place.get("town", ""))
+        for r in rows(geo / "addr", words, 3):
+            if street_words(r[0]) != want or (town and not normalise(r[1]).startswith(town)):
+                continue
+            if place.get("noNumbers") and not all(n[0] == "" for n in r[2]):
+                continue
+            return f"addr, {r[1]}, {len(r[2])} points" + (f", {len(r[3])} ranges" if len(r) > 3 else "")
+        return None
+    raise ValueError(f"unknown index {idx!r} in known_places.json")
+
+
+def check_places(region_dir: Path, m: dict, region: str, report: Report, known: dict | None = None) -> None:
+    places = (known if known is not None else KNOWN_PLACES).get(region, [])
+    if not places:
+        report.add("SKIP", "places", f"no known places listed for {region} in known_places.json")
+        return
+    for place in places:
+        what = place.get("name") or place.get("code")
+        desc = " ".join(x for x in (what, f"({place['kind']})" if place.get("kind") else "",
+                                    f"in {place['town']}" if place.get("town") else "",
+                                    "with no house numbers" if place.get("noNumbers") else "") if x)
+        where = lookup(region_dir, m, place)
+        if where:
+            report.add("PASS", "places", f"{desc}: found ({where})")
+        else:
+            why = " (no find/addr index in the manifest)" if place["index"] in ("find", "addr") and not m["geocode"].get("find") else ""
+            report.add("FAIL", "places", f"{desc}: not found in {place['index']}{why}")
+
+
+# ---------------------------------------------------------------------------------------------
+# 5. file sizes
+
+
+def check_sizes(region_dir: Path, report: Report, *, limit: int = MAX_OBJECT_BYTES) -> None:
+    sizes = []
+    for p in region_dir.rglob("*"):
+        rel = p.relative_to(region_dir)
+        if p.is_file() and published(rel):
+            sizes.append((p.resolve().stat().st_size, str(rel)))
+    over = sorted(s for s in sizes if s[0] > limit)
+    biggest = max(sizes, default=(0, "-"))
+    if over:
+        report.add("FAIL", "sizes", f"over {_mb(limit)} (not edge-cached; range requests fail): "
+                   + ", ".join(f"{n} {_mb(s)}" for s, n in over))
+    else:
+        report.add("PASS", "sizes", f"{len(sizes):,} files, {_mb(sum(s for s, _ in sizes))}; largest {biggest[1]} {_mb(biggest[0])}")
+
+
+# ---------------------------------------------------------------------------------------------
+
+
+def run(out_root: Path, region: str, *, against: str | None = PUBLIC_URL, max_drop: float = MAX_DROP,
+        max_rise: float = MAX_RISE, max_shard_bytes: int = MAX_SHARD_BYTES, fetch=None,
+        known: dict | None = None, echo: bool = True) -> Report:
+    region_dir = Path(out_root) / region
+    report = Report(echo=echo)
+    if echo:
+        print(f"validating {region_dir}", flush=True)
+    m = check_manifest(region_dir, report)
+    if m is not None:
+        check_counts(region_dir, m, region, against, report, max_drop=max_drop, max_rise=max_rise, fetch=fetch)
+    check_shards(region_dir, report, limit=max_shard_bytes)
+    if m is not None:
+        check_places(region_dir, m, region, report, known)
+    check_sizes(region_dir, report)
+    if echo:
+        f = report.failed
+        warns = sum(1 for x in report.lines if x[0] == "WARN")
+        print(f"{region}: {len(f)} failed, {warns} warnings, {len(report.lines)} checks", flush=True)
+    return report
+
+
+def cmd_validate(args: argparse.Namespace) -> None:
+    report = run(Path(args.out), args.region, against=None if args.offline else args.against.rstrip("/"),
+                 max_drop=args.max_drop, max_rise=args.max_rise, max_shard_bytes=int(args.max_shard_mb * 1e6))
+    if report.failed:
+        sys.exit(1)
+
+
+def add_parser(sub: argparse._SubParsersAction) -> None:
+    from .cli import DEFAULT_OUT
+
+    p = sub.add_parser("validate", help="check a built region before publishing it")
+    p.add_argument("region")
+    p.add_argument("--out", default=str(DEFAULT_OUT))
+    p.add_argument("--against", default=PUBLIC_URL, help="data site to compare counts with (default: live)")
+    p.add_argument("--offline", action="store_true", help="don't compare counts with the live version")
+    p.add_argument("--max-drop", type=float, default=MAX_DROP, help="fail when a count falls by more than this (0.1 = 10%%)")
+    p.add_argument("--max-rise", type=float, default=MAX_RISE, help="warn when a count rises by more than this")
+    p.add_argument("--max-shard-mb", type=float, default=MAX_SHARD_BYTES / 1e6)
+    p.set_defaults(func=cmd_validate)

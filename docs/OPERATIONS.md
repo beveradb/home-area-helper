@@ -25,9 +25,38 @@ Manual deploy: `npm run build -w app && wrangler pages deploy app/dist --project
 ```bash
 cd pipeline
 rm ~/Projects/beveradb/hah-data-cache/osm/great-britain-latest.osm.pbf   # force a fresh OSM download
-uv run hah build gb
-uv run hah publish gb   # with the Cloudflare env vars set (see PIPELINE.md)
+uv run hah build gb      # ends with `hah validate gb`; exits non-zero if a check fails
+uv run hah publish gb   # validates again first, then uploads (Cloudflare env vars: see PIPELINE.md)
 ```
+
+### Validating a build
+
+`uv run hah validate gb [--out DIR] [--against URL]` checks a build before it ships. A full
+`hah build` runs it at the end, and `hah publish` runs it first and refuses a build that fails
+(`--skip-validate` overrides either, only when you're sure). Each line says PASS, WARN, FAIL or
+SKIP, with numbers; any FAIL exits 1. It exists because on 2026-12-02 a build silently lacked
+every street with no house numbers, and nothing noticed.
+
+1. **manifest**: matches the schema; every file and template it names (`{key}`, `{outward}`,
+   `{cell}`, road tiles, glyphs, sprite) has files; every find/addr key has its shard and vice
+   versa; PMTiles files open and have their layers (`zones`, `walk`; the basemap's earth, water,
+   roads, places).
+2. **counts**: the build's counts (postcodes, names, rows filed per search index, streets
+   with no numbers, road tiles/nodes/edges, zones per nation, walkability POIs, ...) are
+   written to `counts.json`, which is published with the build, and compared with the live
+   version (`--against`, default `https://data.homearea.info`). A drop of more than 10% fails
+   (`--max-drop 0.25` to allow more), a rise of more than 10% warns (`--max-rise`). Versions
+   published before `counts.json` existed are compared on their manifest and find/addr key files
+   only. A region that isn't live yet, or no network (`--offline`), skips this check.
+3. **shards**: the three largest find, addr, names and pc shards; fails above 3 MB
+   (`--max-shard-mb`). The app downloads a whole shard per word typed.
+4. **places**: the places in `pipeline/hah/known_places.json` are looked up the way the app
+   does (`leaves()`/`rows()` in `app/src/geocode.ts`) and must be there. Add a line when a search
+   that should work didn't.
+5. **sizes**: no published file over 500 MB (publish would refuse it after the upload started).
+
+A WARN on a count that rose is expected after a deliberate change (more data, a new index): read
+it, then publish. A FAIL on a drop needs a reason before you publish over it.
 
 Deprivation indices change every few years (IoD ~5 years; SIMD 2026 is due): update the
 source URL in `regions/gb.py`, re-run `build gb --only zones manifest`, publish.
