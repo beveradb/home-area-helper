@@ -134,13 +134,16 @@ PORTALS = ["zoopla", "rightmove", "onthemarket"]
 def build_geocode(out_dir: Path) -> dict:
     import json as _json
 
-    from ..geocode import add_context, build_postcodes, read_places, write_gazetteer, write_near
+    from ..geocode import add_context, build_postcodes, write_gazetteer, write_near
+    from ..find import build_find
+    from ..sources import cache_dir
 
     pc = build_postcodes(fetch(CODEPOINT_OPEN), out_dir)
-    entries = read_places(osm_pbf())
+    # one pass for the gazetteer's places and the index of everything else (find.py)
+    entries, found = build_find(osm_pbf(), out_dir, cache_dir() / "find")
     add_context(entries)
     names = write_gazetteer(entries, out_dir)
-    meta = {**pc, **names, **write_near(entries, out_dir)}
+    meta = {**pc, **names, **found, **write_near(entries, out_dir)}
     (out_dir / "geocode" / "geocode-meta.json").write_text(_json.dumps(meta, indent=1))
     return meta
 

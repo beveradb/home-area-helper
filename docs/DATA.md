@@ -29,6 +29,7 @@ attribution and file locations all come from here. Key fields:
 | `zones.indicators[].words` | Optional. The region's wording for the indicator: `chip` (its name in chips), `help`, `levels` (`{value, label, short}`, including value 0) and `ends` (captions for the two ends of the scale). Without it the app uses the GB deprivation wording |
 | `locale` | Optional: `en-GB` (default) or `en-US`. Spelling and terms |
 | `geocode.postcode` | Optional: `uk` (default; shard = the outward code) or `us-zip` (5 digits; shard = the first 3) |
+| `geocode.find` | Optional. `{find, findKeys, addr, addrKeys}` path templates for the index of named things and street addresses (below). Without it the app searches postcodes and the gazetteer only |
 | `portals` | Portal ids the region links to (any string; an id without a builder in `engine/src/portals.ts` yields no link). May be empty |
 | `listings` | Optional. `{url, channels}`: the in-site listings service, for regions that have one |
 | `walkability` | Optional. `file`, `layer`, zoom range, band `step` and a plain-words `note`. Regions without it don't offer the walkability filter or shading |
@@ -153,6 +154,30 @@ unless `oneway:bicycle=no` or contraflow cycleways; walk only `oneway:foot`.
   `manifest.geocode.near` (`{path, cellLon, cellLat}`; GB uses 0.5° x 0.25°, 367 cells, 2.9 MB).
   The app uses it to name result areas ("Meanwood & Chapel Allerton"). It's optional: without
   it, areas are described by position ("3 miles north of Leeds station").
+- `find/` and `addr/` (from 2026-12, `pipeline/hah/find.py`): everything else OpenStreetMap names
+  (shops, offices, schools, parks, campus buildings; not benches, ATMs or houses) and every
+  address OSM maps, so the search finds "Welsh Humanities Building" or "1620 College St".
+  - `find/<key>.json`: `[[name, kind, lon, lat, rank, context], …]` (the gazetteer's shape),
+    best first. `kind` is readable ("Fast food", "University building"); `context` is the
+    thing's own address and the nearest town ("1620 College Street, Columbia").
+  - `addr/<key>.json`: `[[street, context, [[number, lon, lat], …]], …]`: one row per street
+    and town; `context` is the town and the postcode most of its addresses share.
+  - `<key>` is a word prefix, at least three characters. A row is filed under every word of its
+    name (and the distinctive words of its street); a street under its distinctive words
+    ("main" for "North Main Street"). `find/keys/<c>.json` and `addr/keys/<c>.json` map each key
+    starting with `c` to its row count, or `-1` when its shard was over 250 KB and was split into
+    longer keys (words exactly that long are under `<key>_`). The app looks up the keys for the
+    words typed and fetches the smallest shard. A word too common to split ("church") keeps
+    its best-ranked rows only.
+  - Street abbreviations (`st`, `rd`, `n`, …) are spelled out on both sides: `STREET_WORDS` in
+    `find.py` and `geocode.ts` must match. Apostrophes join words ("McDonald's" = mcdonalds).
+  - Sizes (2026-12-02): GB 1.05M named things, 5.15M addresses on 255k streets, 26k files,
+    about 500 MB raw; South Carolina 141k named things, 858k addresses on 60k streets, 8.5k
+    files, 100 MB raw. Built in 7 min (GB) and 45 s (SC), most of it the single osmium pass.
+
+Coordinates, map links (Google, Apple, OpenStreetMap, Bing, `geo:`) and Plus Codes need no
+data: `app/src/coords.ts` reads them. Short links (`maps.app.goo.gl`) can't be followed
+without asking Google, so the app explains how to get the full link instead.
 
 ## `basemap/`
 

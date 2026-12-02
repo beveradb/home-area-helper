@@ -82,7 +82,9 @@ export function rememberedRegion(): string | null {
     const chosen = localStorage.getItem(REGION_KEY);
     if (chosen) return chosen;
     // someone who used the site before there was a choice (anything of ours in storage) was
-    // using Great Britain: don't ask them
+    // using Great Britain. Don't ask them, unless their clock says they're in the Americas now:
+    // then they may well be looking somewhere new, and one question is cheaper than the wrong map
+    if (browserTimeZone()?.startsWith("America/")) return null;
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i) ?? "";
       if (k.startsWith("homearea.") || k.startsWith("hah_")) return DEFAULT_REGION;

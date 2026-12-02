@@ -169,6 +169,30 @@ describe("changing region", () => {
     expect(app().notice).toBeNull();
   });
 
+  test("a place found in another region moves the search there, with how you'd travel and the walkability", async () => {
+    localStorage.setItem(REGION_KEY, "gb");
+    await app().init();
+    const s = search("Leeds station", LEEDS);
+    await app().load({ ...s, filters: { ...s.filters, walkability: 70 } });
+    const modes = app().search.targets[0].modes;
+    await app().moveToRegion("us-sc", { label: "29401", at: [-79.932, 32.777] }, "target");
+    expect(app().manifest!.id).toBe("us-sc");
+    expect(app().search.targets[0]).toMatchObject({ label: "29401", at: [-79.932, 32.777], modes });
+    expect(app().wizard).toMatchObject({ active: true, step: 2, kind: "one" });
+    expect(app().notice!.text).toBe("Now looking in South Carolina.");
+    expect(app().notice!.undo).toBeTypeOf("function"); // the search it replaced comes back with Undo
+  });
+
+  test("leaving Search while changing region keeps the region", async () => {
+    localStorage.setItem(REGION_KEY, "gb");
+    await app().init();
+    await app().load(search("Leeds station", LEEDS));
+    app().askRegion();
+    app().setView("saved");
+    expect(app().regionAsk).toBeNull();
+    expect(app().manifest!.id).toBe("gb");
+  });
+
   test("choosing another region clears the search, and Undo brings back both", async () => {
     localStorage.setItem(REGION_KEY, "gb");
     await app().init();

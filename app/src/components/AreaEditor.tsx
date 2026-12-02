@@ -6,7 +6,7 @@ import { PlaceSearch } from "./PlaceSearch";
 const MILES = [0.5, 1, 2, 3, 5, 10, 15, 25, 50];
 
 /** Where to look: around a place, or the area the map shows. Needed when there's no commute. */
-export function AreaEditor({ label = "Which town or area should I look in?" }: { label?: string }) {
+export function AreaEditor({ label = "Which town or area do you want to look in?" }: { label?: string }) {
   const area = useApp((s) => s.search.area);
   const setArea = useApp((s) => s.setArea);
   const setActive = useApp((s) => s.setActive);
@@ -14,6 +14,8 @@ export function AreaEditor({ label = "Which town or area should I look in?" }: {
   const hasTarget = useApp((s) => s.search.targets.some((t) => t.at));
   const imperial = useApp((s) => s.manifest?.units !== "metric");
   const w = useWords();
+  // during the questions a phone shows no map, so "the area shown on the map" means nothing there
+  const inQuestions = useApp((s) => s.wizard.active && s.view === "search");
   const circle = area?.kind === "circle" ? area : null;
   const choices = [...new Set([...MILES, ...(circle ? [circle.miles] : [])])].filter((m) => m <= MAX_AREA_MILES).sort((a, b) => a - b);
 
@@ -41,6 +43,7 @@ export function AreaEditor({ label = "Which town or area should I look in?" }: {
         placed={!!a.at}
         placeholder={w.areaPlaceholder}
         onPick={(r) => setArea({ ...a, label: r.label, at: r.at })}
+        role="area"
         onFocus={() => setActive(null)}
         hint="A town you’re considering, for example."
         mapHint="You can also click the map."
@@ -56,7 +59,7 @@ export function AreaEditor({ label = "Which town or area should I look in?" }: {
         </select>
       </label>
       <div className="btn-row">
-        <button className="btn" disabled={!viewBBox} onClick={() => viewBBox && setArea({ kind: "bbox", label: "the map view", bbox: viewBBox })}>
+        <button className={inQuestions ? "btn desk-only" : "btn"} disabled={!viewBBox} onClick={() => viewBBox && setArea({ kind: "bbox", label: "the map view", bbox: viewBBox })}>
           Use the area shown on the map
         </button>
         {hasTarget && area && (

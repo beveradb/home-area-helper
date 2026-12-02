@@ -4,6 +4,8 @@ import { AreasView } from "./components/AreasView";
 import { Chips } from "./components/Chips";
 import { CommuteEditor } from "./components/CommuteEditor";
 import { HomesSheet } from "./components/HomesSheet";
+import { CheckSheet } from "./components/CheckSheet";
+import { Flag } from "./components/Flag";
 import { Icon } from "./components/Icon";
 import { InfoSheet } from "./components/InfoSheet";
 import { NeighbourhoodEditor } from "./components/NeighbourhoodEditor";
@@ -40,6 +42,7 @@ function Sheets() {
     );
   if (sheet.kind === "why") return <WhySheet manifest={manifest} onClose={close} />;
   if (sheet.kind === "info") return <InfoSheet manifest={manifest} onClose={close} />;
+  if (sheet.kind === "check") return <CheckSheet manifest={manifest} onClose={close} />;
   if (sheet.kind === "neighbourhood")
     return (
       <Sheet title={cap(w.neighbourhood)} onClose={close} variant="edit">
@@ -80,6 +83,8 @@ export function App() {
   const regionPending = useApp((s) => s.regionPending);
   const canChoose = useApp((s) => (s.regions?.length ?? 0) > 1);
   const askRegion = useApp((s) => s.askRegion);
+  const regionName = useApp((s) => s.regions?.find((r) => r.id === s.regionId)?.name);
+  const regionId = useApp((s) => s.regionId);
 
   useEffect(() => {
     void init();
@@ -118,17 +123,20 @@ export function App() {
   const back = !inWizard || asking ? null : wizard.step > 1 ? () => useApp.getState().wizardGo(wizard.step === 3 ? 2 : 1) : wizard.region && canChoose ? askRegion : null;
   return (
     <div className="shell" data-view={view} data-live={live ? "1" : undefined}>
-      <header className="top">
+      <header className="top" data-back={back ? "1" : undefined}>
         {back && (
           <button className="icon-btn back" onClick={back} aria-label="Back">
             <Icon name="back" />
           </button>
         )}
         <h1>Home Area Helper</h1>
-        {count && !regionPending && (
-          <span className="step-count">
-            Step {count.n} of {count.of}
-          </span>
+        {/* which region this is, on every screen, and the way to another (it used to hide in "How this works") */}
+        {canChoose && manifest && regionName && !asking && (
+          <button className="region-pill" onClick={askRegion} aria-label={`Showing ${regionName}. Change where you’re looking`}>
+            {regionId && <Flag region={regionId} width={21} />}
+            <span>{regionName}</span>
+            <Icon name="down" size={18} />
+          </button>
         )}
         <button className="icon-btn" onClick={() => openSheet({ kind: "info" })} aria-label="How this works">
           <Icon name="info" />

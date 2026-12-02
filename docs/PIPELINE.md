@@ -36,7 +36,7 @@ HAH_OSM_PBF=~/…/cambridgeshire-latest.osm.pbf uv run hah build gb --only roads
 |---|---|---|---|
 | `zones` | IoD2025 File 7 CSV, WIMD 2025 (StatsWales API), SIMD 2020v2 ranks xlsx, ONS LSOA21 boundaries (ArcGIS, paged), SG data zones 2011 | `zones.pmtiles`, `zones-meta.json` | ~3 min |
 | `roads` | Geofabrik `great-britain-latest.osm.pbf` (2.2 GB) → `osmium tags-filter w/highway` | `roads/{walk,cycle,drive}/…` | see the build log in this file |
-| `geocode` | OS Code-Point Open CSV, the same OSM extract | `geocode/pc`, `geocode/names` | ~1–2 min |
+| `geocode` | OS Code-Point Open CSV, the same OSM extract (pre-filtered with `osmium tags-filter nwr/name nwr/addr:housenumber`, cached in `hah-data-cache/find/`) | `geocode/pc`, `geocode/names`, `geocode/near`, `geocode/find`, `geocode/addr` | ~7 min (GB) |
 | `basemap` | `pmtiles extract` from the latest Protomaps daily build; protomaps basemaps-assets | `basemap/` | ~1 min (range requests) |
 | `walkability` | the same OSM extract → `osmium tags-filter` for shops/amenities/leisure; walk graph rebuilt from the cached highways extract | `walkability.pmtiles`, `walkability-meta.json`, `walkability-grid.npz` (100 m raster, not published) | ~13 min (≈ 4 min reading ways, 3 min POIs, 5 min scoring 12.9M nodes); 8 GB peak RAM |
 | `manifest` | the steps' `*-meta.json` (walkability optional), `regions/gb_tuning.json` | `manifest.json` (schema-validated) | instant |
@@ -86,6 +86,7 @@ First full build, 2026-11-28 (M-series Mac, 36 GB RAM; peak RSS 7.3 GB):
 | roads: cycle (z11) | 1 min 15 s | 9.8M nodes, 21.0M edges, 2,179 tiles, 276 MB raw / 145 MB gzip |
 | roads: drive (z10) | 35 s | 5.4M nodes, 11.3M edges, 613 tiles, 149 MB raw / 78 MB gzip (largest tile, central London, 4.1 MB raw) |
 | geocode | 1 min 35 s | 1,748,497 postcodes in 2,863 outward shards; 53,292 place names in 352 shards |
+| geocode (2026-12-02, with `find`/`addr`) | 6 min 55 s | 53,588 place names (multipolygons now included); 1,052,331 named things in 19,838 shards; 5,152,909 addresses on 255,360 streets in 6,292 shards |
 | basemap | 1 min | Protomaps z0–12 extract, 350 MB (z13 was 746 MB: over the edge-cache limit) |
 | publish | 7 min 40 s | 15,015 objects, 1.25 GB in R2 |
 <!-- buildlog:end -->

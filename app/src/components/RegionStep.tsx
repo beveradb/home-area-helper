@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { REGIONS } from "../config";
 import { browserTimeZone, guessRegion, orderRegions } from "../data/region";
 import { useApp } from "../state/store";
+import { Flag } from "./Flag";
 import { Icon } from "./Icon";
 
 /**
@@ -15,25 +16,38 @@ export function RegionStep() {
   const choose = useApp((s) => s.chooseRegion);
   const ordered = useMemo(() => (regions ? orderRegions(regions, guessRegion(regions, browserTimeZone())) : []), [regions]);
   const now = regions?.find((r) => r.id === current)?.name;
+  const changing = useApp((s) => s.regionAsk?.from === "change");
   return (
     <section className="card">
       <h2>Where are you looking?</h2>
       {now && hasSearch ? (
         <p className="lede">You’re looking in {now} now. Choosing somewhere else clears your search.</p>
       ) : (
-        <p className="lede">These are the places we have map data for so far.</p>
+        <p className="lede">Choose where you’re house-hunting. We have maps for these places so far.</p>
       )}
       <div className="options">
         {ordered.map((r) => (
-          <button key={r.id} className="option" onClick={() => void choose(r.id)}>
+          <button key={r.id} className="option region-option" onClick={() => void choose(r.id)} aria-describedby={changing && r.id === current ? "region-now" : undefined}>
+            <Flag region={r.id} width={36} />
             <span>
               {r.name}
               {REGIONS[r.id]?.blurb && <small>{REGIONS[r.id].blurb}</small>}
             </span>
+            {changing && r.id === current && (
+              <span className="now-tag" id="region-now">
+                Now
+              </span>
+            )}
             <Icon name="next" />
           </button>
         ))}
       </div>
+      {/* opened to change region: a way back that changes nothing */}
+      {changing && now && current && (
+        <button className="btn wide keep-region" onClick={() => void choose(current)}>
+          Keep {now}
+        </button>
+      )}
     </section>
   );
 }

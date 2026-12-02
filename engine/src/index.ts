@@ -1,4 +1,4 @@
-export const ENGINE_VERSION = "2.2.0";
+export const ENGINE_VERSION = "2.3.0";
 
 export type { AreaInfo, AreaMinutes } from "./areas";
 export { type DataSource, getJSON, HttpDataSource, MapDataSource } from "./data";
@@ -21,6 +21,7 @@ export {
   type Extent,
   MAX_EXTENT_RADIUS_M,
   MAX_EXTENT_SIDE_M,
+  type PointFacts,
   type Query,
   QueryEngine,
   type QueryResult,

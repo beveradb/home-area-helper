@@ -66,7 +66,10 @@ through the area's portal link.
   Census survey data. Each region is a separate data build with its own address (`/gb`,
   `/us/sc`). On a first visit to the bare address the app asks "Where are you looking?"; after
   that the choice is remembered, and a share link always opens in its own region (a link with
-  no region is Great Britain's). Saved searches are kept per region.
+  no region is Great Britain's). Saved searches are kept per region. The region shows in the
+  header on every screen and changes from there. Someone who used the site before regions
+  existed is assumed to be in Great Britain, unless their browser's clock says they are in the
+  Americas, in which case they are asked.
 - South Carolina has no property-portal links yet, so its area cards have no Homes button;
   homes on the site's own map are the next phase.
 
@@ -76,6 +79,11 @@ through the area's portal link.
   drive), combined as "near all" or "near any". Travel time means arriving at the target by
   09:00 on a weekday. Public transport is planned, not built.
 - Driving times are less accurate than walking and cycling (see `docs/ACCURACY.md`).
+- Finding a place: one box takes what people copy from a map app (an address, a business or
+  building, a postcode or ZIP code, a town, coordinates, a map link, a Plus Code) or "where I
+  am now", all from the region's own files. A place in another region is offered there.
+  Google's short links can't be read without asking Google, so the app says how to get the
+  full link.
 - "Where to look": around a place with a radius, or the current map view. Required when there
   is no commute target.
 - Walkability: a 0 to 100 score like Walk Score, from OpenStreetMap; minimum-score filter and
@@ -87,6 +95,9 @@ through the area's portal link.
   the words for them, come from its data manifest.
 - Results: the matching area as polygons, areas ruled out by filters, per-area portal links
   for rent or buy.
+- Why not here: tap anywhere on the map, or look a place up, to see each part of the search
+  met or missed at that spot, in plain words ("26 min by bike to Leeds station, over your 20",
+  "Overall deprivation: 3 out of 10 here … You asked for better half, 6 or more").
 - Homes on the map, where a region's manifest names a listings service: for sale or to rent,
   by price and bedrooms, for the part of an area that is in the map view. Each home opens
   its listing on the source's site. There are no saved homes, alerts or accounts.

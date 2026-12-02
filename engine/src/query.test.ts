@@ -240,6 +240,39 @@ describe("QueryEngine on the fixture region", () => {
     expect(both.areaKm2).toBeLessThan(dep.areaKm2);
   });
 
+  test("explain: a point in the answer meets everything; one far away says which part it misses", async () => {
+    const e = engine();
+    expect(await e.explain(target.at)).toBeNull(); // nothing searched yet
+    const extent = { kind: "circle" as const, at: target.at, radiusM: 2000, label: "Peterborough" };
+    const res = await e.run({ targets: [{ ...target, modes: { walk: 10 } }], combine: "all", extent, filters: { deprivation: { overall: 5 } } });
+    expect(res.parts).toBeGreaterThan(0);
+    const inside = (await e.explain(res.areas[0].centre))!;
+    expect(inside.inResult).toBe(true);
+    expect(inside.targets[0]).toMatchObject({ label: "Station", ok: true });
+    expect(inside.targets[0].modes[0]).toMatchObject({ mode: "walk", limitMin: 10 });
+    expect(inside.targets[0].modes[0].minutes).toBeLessThanOrEqual(10);
+    expect(inside.extent).toEqual({ label: "Peterborough", inside: true });
+    expect(inside.zone!.deciles.overall).toBeGreaterThanOrEqual(5);
+    expect(inside.filters).toEqual({ deprivation: { overall: 5 } });
+    // 1.7 km north: inside the 2 km circle, but well past a 10 minute walk
+    const far = (await e.explain([-0.25, 52.5873]))!;
+    expect(far.inResult).toBe(false);
+    expect(far.targets[0].ok).toBe(false);
+    expect(far.targets[0].modes[0].minutes).toBeNull();
+    expect(far.extent!.inside).toBe(true);
+    // outside the circle altogether
+    expect((await e.explain([-0.2, 52.6]))!.extent!.inside).toBe(false);
+  });
+
+  test("explain reads walkability under the point", async () => {
+    const e = engine();
+    const extent = { kind: "circle" as const, at: [-0.25, 52.572] as LngLat, radiusM: 1500, label: "Peterborough" };
+    const res = await e.run({ targets: [], combine: "all", extent, filters: { deprivation: {}, walkability: 70 } });
+    const f = (await e.explain(res.areas[0].centre))!;
+    expect(f.walkability).toBeGreaterThanOrEqual(70);
+    expect(f.targets).toEqual([]);
+  });
+
   test("the extent limits a commute search", async () => {
     const q = { targets: [{ ...target, modes: { walk: 10 } }], combine: "all" as const, filters: none };
     const free = await engine().run(q);

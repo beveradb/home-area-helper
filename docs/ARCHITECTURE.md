@@ -119,6 +119,24 @@ The UI is "Guided cards" (see `PRODUCT.md`, `DESIGN.md` and
   the manifest become a criterion with levels in words. The steps, chips and empty-result
   helpers all read that list, so a region with different indicators needs no UI change.
   `FEATURED_INDICATORS` picks which show before "More detail".
+- **Place search** (`PlaceSearch.tsx`, `geocode.ts`, `coords.ts`): one box takes what people
+  copy from a map app: an address, a business or building, a postcode or ZIP code, a town,
+  coordinates, a map link or a Plus Code. All of it is read from the region's own files (see
+  DATA.md `geocode/`), with nearer matches first when the search already has a place or a
+  zoomed-in map. When nothing matches, the other regions are searched (`data/elsewhere.ts`)
+  and a match is offered with "Switch to <region>", which moves the search there with that
+  place filled in. "Use where I am now" asks the browser for a position.
+- **Why not here?** (`CheckSheet.tsx`, `explain.ts`, `QueryEngine.explain`): once there's an
+  answer, tapping the map anywhere outside it (or "Check a place" and a search) checks that spot
+  against each part of the search. The engine reads the last search's per-target travel-time
+  rasters at the point (minutes per way of travelling, or "more than" the limit, since reach
+  stops there), whether it's inside the chosen area, and loads the zone and walkability band
+  for a 90 m patch around it (outside the result's cached rasters). `explain.ts` turns that
+  into rows, met or missed, worded from the manifest's criteria; the spot is named after the
+  nearest place in `geocode/near`. The pin and the sheet go together, and the check reruns
+  when the search changes.
+- **The region** shows in the header on every screen; pressing it asks "Where are you
+  looking?" again.
 - **Area names** (`areaNames.ts`) come from `geocode/near/`: the best-ranked place inside the
   area, or the nearest within 3 km, else its position relative to the search's first place.
 - **Map drawing** (`map/MapView.tsx`): the answer is the one strong colour (the action indigo,

@@ -24,7 +24,8 @@ export interface Phrases {
   postcode: string;
   placePlaceholder: string;
   areaPlaceholder: string;
-  noPlaces: string;
+  /** when nothing matches, with the region's name */
+  noPlaces(region: string): string;
   /** the kinds of place someone travels to regularly: "Work, a school, a station" */
   placeKinds: string;
   /** the name of each way of travelling, on its pill */
@@ -51,9 +52,9 @@ const EN_GB: Phrases = {
   colour: "colour",
   coloured: "coloured",
   postcode: "postcode",
-  placePlaceholder: "Postcode, town or station",
-  areaPlaceholder: "Town, city or postcode",
-  noPlaces: "No places found. Try a postcode or a nearby town.",
+  placePlaceholder: "Address, place or postcode",
+  areaPlaceholder: "Town, address or postcode",
+  noPlaces: (region) => `Nothing in ${region} matches that. Try a postcode, a street or a nearby town, or paste coordinates or a link from a map app.`,
   placeKinds: "Work, a school, a station",
   modeLabel: { walk: "Walk", cycle: "Cycle", drive: "Drive", bus: "Bus", coach: "Coach", train: "Train, Tube & tram", transit: "Any public transport" },
   modeNoun: { walk: "walk", cycle: "cycle", drive: "drive", bus: "bus", coach: "coach", train: "train", transit: "public transport" },
@@ -73,9 +74,9 @@ const EN_US: Phrases = {
   colour: "color",
   coloured: "colored",
   postcode: "ZIP code",
-  placePlaceholder: "ZIP code, city or town",
-  areaPlaceholder: "Town, city or ZIP code",
-  noPlaces: "No places found. Try a ZIP code or a nearby town.",
+  placePlaceholder: "Address, place or ZIP code",
+  areaPlaceholder: "Town, address or ZIP code",
+  noPlaces: (region) => `Nothing in ${region} matches that. Try a ZIP code, a street or a nearby town, or paste coordinates or a link from a map app.`,
   placeKinds: "Work, a school, a hospital",
   modeLabel: { walk: "Walk", cycle: "Bike", drive: "Drive", bus: "Bus", coach: "Intercity bus", train: "Train", transit: "Any public transit" },
   modeNoun: { walk: "walk", cycle: "bike ride", drive: "drive", bus: "bus ride", coach: "intercity bus ride", train: "train ride", transit: "transit ride" },

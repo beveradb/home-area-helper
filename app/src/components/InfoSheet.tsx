@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import { buildCriteria } from "../criteria";
 import { useApp } from "../state/store";
 import { clock, criteriaNames, t } from "../words";
+import { Flag } from "./Flag";
 import { Sheet } from "./Sheet";
 
 /** How the answer is worked out, and what data this region's answer is made from. */
@@ -21,7 +22,7 @@ export function InfoSheet({ manifest, onClose }: { manifest: RegionManifest; onC
       {(regions?.length ?? 0) > 1 && (
         <p className="showing">
           <span>
-            Showing: <b>{showing}</b>
+            <Flag region={manifest.id} width={21} /> Showing: <b>{showing}</b>
           </span>
           <button className="btn" onClick={askRegion}>
             Change

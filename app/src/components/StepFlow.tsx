@@ -74,10 +74,15 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
 
   return (
     <div className="steps">
-      <div className="progress" role="img" aria-label={`Step ${count.n} of ${count.of}`}>
-        {Array.from({ length: count.of }, (_, i) => (
-          <i key={i} className={i < count.n ? "on" : ""} />
-        ))}
+      <div className="progress-row">
+        <div className="progress" role="img" aria-label={`Step ${count.n} of ${count.of}`}>
+          {Array.from({ length: count.of }, (_, i) => (
+            <i key={i} className={i < count.n ? "on" : ""} />
+          ))}
+        </div>
+        <span className="step-count" aria-hidden="true">
+          {count.n} of {count.of}
+        </span>
       </div>
 
       {asking && <RegionStep />}
@@ -85,7 +90,7 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
       {step === 1 && (
         <section className="card">
           <h2>Is there somewhere you need to get to regularly?</h2>
-          <p className="lede">Answer three questions and the map shows where you could live. Nothing you enter leaves your browser.</p>
+          <p className="lede">A few quick questions and the map shows where you could live. Nothing you enter leaves your browser.</p>
           <div className="options">
             {KINDS.map((k) => (
               <button key={k.kind} className="option" onClick={() => chooseKind(k.kind)}>

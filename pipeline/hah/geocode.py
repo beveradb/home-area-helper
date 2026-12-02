@@ -37,13 +37,31 @@ NEAR_META = {"path": "geocode/near/{cell}.json", "cellLon": NEAR_CELL_LON, "cell
 
 def normalise(text: str) -> str:
     """Lowercase ASCII letters/digits and single spaces ('St. Albans' -> 'st albans')."""
-    t = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+    # "McDonald's" -> "mcdonalds": an apostrophe joins, it doesn't split
+    t = unicodedata.normalize("NFKD", re.sub(r"['’`]", "", text)).encode("ascii", "ignore").decode().lower()
     t = re.sub(r"[^a-z0-9]+", " ", t)
     return t.strip()
 
 
 def shard_keys(name: str) -> set[str]:
     return {w[:2] for w in normalise(name).split() if len(w) >= 2}
+
+
+ALT_NAME_TAGS = ("short_name", "alt_name", "official_name", "name:en")
+
+
+def alt_names(tags) -> str:
+    """The other names people use ("USC" for the University of South Carolina), joined by
+    "; ", leaving out any that are just the name itself."""
+    name = normalise(tags.get("name", ""))
+    seen, out = {name}, []
+    for k in ALT_NAME_TAGS:
+        for v in (tags.get(k) or "").split(";"):
+            v = v.strip()
+            if v and normalise(v) not in seen:
+                seen.add(normalise(v))
+                out.append(v)
+    return "; ".join(out)
 
 
 def postcode_key(pc: str) -> tuple[str, str]:
@@ -124,7 +142,11 @@ class _PlaceHandler:
         pop = tags.get("population", "")
         if kind in PLACE_RANK and pop.replace(",", "").isdigit():
             rank = max(rank, int(pop.replace(",", "")))
-        self.entries.append([name, kind, round(lon, 5), round(lat, 5), rank])
+        e = [name, kind, round(lon, 5), round(lat, 5), rank]
+        alt = alt_names(tags)
+        if alt:
+            e.append(alt)  # becomes index 6 once add_context puts the context at 5
+        self.entries.append(e)
 
     def classify(self, tags) -> str | None:
         place = tags.get("place")
@@ -159,15 +181,31 @@ def read_places(pbf: Path) -> list[list]:
     return dedupe(h.entries)
 
 
+# How far apart two things of the same name and kind must be to be two things: a city mapped as
+# a point and as its boundary can be several kilometres apart.
+DEDUPE_DEG = {"city": 0.12, "town": 0.06, "village": 0.03}
+
+
 def dedupe(entries: list[list]) -> list[list]:
-    """Drop repeats of the same name+kind within ~1 km (station mapped as node and area, etc.)."""
-    seen: dict[tuple[str, str], list[tuple[float, float]]] = defaultdict(list)
+    """Drop repeats of the same name+kind nearby (station mapped as node and area, a city as a
+    point and a boundary). Points come before areas, so the point people put on the map is kept."""
     out = []
+    kept: dict[tuple[str, str], list[list]] = defaultdict(list)
     for e in sorted(entries, key=lambda e: -e[4]):
         key = (normalise(e[0]), e[1])
-        if any(abs(e[2] - lo) < 0.015 and abs(e[3] - la) < 0.01 for lo, la in seen[key]):
+        r = DEDUPE_DEG.get(e[1], 0.015)
+        twin = next((k for k in kept[key] if abs(e[2] - k[2]) < r and abs(e[3] - k[3]) < r * 0.66), None)
+        if twin is not None:
+            # the repeat may carry the other names ("USC" on the campus outline, not its point)
+            if len(e) > 5 and e[5]:
+                names = [n for n in (twin[5].split("; ") if len(twin) > 5 and twin[5] else []) if n]
+                names += [n for n in e[5].split("; ") if n and n not in names]
+                if len(twin) > 5:
+                    twin[5] = "; ".join(names)
+                else:
+                    twin.append("; ".join(names))
             continue
-        seen[key].append((e[2], e[3]))
+        kept[key].append(e)
         out.append(e)
     return out
 
@@ -203,13 +241,13 @@ def add_context(entries: list[list], max_km: float = 25.0) -> None:
         ctx = best[0] if best else ""
         if ctx and normalise(ctx) in normalise(e[0]):
             ctx = ""
-        e.append(ctx)
+        e.insert(5, ctx)
 
 
 def write_gazetteer(entries: list[list], out_dir: Path) -> dict:
     shards: dict[str, list[list]] = defaultdict(list)
     for e in entries:
-        for k in shard_keys(e[0]):
+        for k in shard_keys(e[0]) | (shard_keys(e[6]) if len(e) > 6 else set()):
             shards[k].append(e)
     names_dir = out_dir / "geocode" / "names"
     names_dir.mkdir(parents=True, exist_ok=True)

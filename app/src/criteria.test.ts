@@ -177,9 +177,9 @@ describe("locale words", () => {
     const gb = t(undefined);
     expect(gb).toBe(t("en-GB"));
     expect(gb.neighbourhood).toBe("neighbourhood");
-    expect(gb.placePlaceholder).toBe("Postcode, town or station");
-    expect(gb.areaPlaceholder).toBe("Town, city or postcode");
-    expect(gb.noPlaces).toBe("No places found. Try a postcode or a nearby town.");
+    expect(gb.placePlaceholder).toBe("Address, place or postcode");
+    expect(gb.areaPlaceholder).toBe("Town, address or postcode");
+    expect(gb.noPlaces("Great Britain")).toMatch(/^Nothing in Great Britain matches that\. Try a postcode,/);
     expect(gb.currency).toBe("£");
     expect(modeLabel("cycle", manifest)).toBe("Cycle");
     expect(clock("09:00", undefined)).toBe("09:00");
@@ -190,9 +190,9 @@ describe("locale words", () => {
   test("American English: neighborhood, bike, ZIP code, dollars", () => {
     const w = t("en-US");
     expect(w.neighbourhood).toBe("neighborhood");
-    expect(w.placePlaceholder).toBe("ZIP code, city or town");
-    expect(w.areaPlaceholder).toBe("Town, city or ZIP code");
-    expect(w.noPlaces).toBe("No places found. Try a ZIP code or a nearby town.");
+    expect(w.placePlaceholder).toBe("Address, place or ZIP code");
+    expect(w.areaPlaceholder).toBe("Town, address or ZIP code");
+    expect(w.noPlaces("South Carolina")).toMatch(/^Nothing in South Carolina matches that\. Try a ZIP code,/);
     expect(w.currency).toBe("$");
     expect(w.colour).toBe("color");
     expect(modeLabel("cycle", us)).toBe("Bike"); // not the manifest's GB-flavoured "Cycle"

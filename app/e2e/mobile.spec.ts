@@ -13,7 +13,7 @@ const tooSmall = (page: Page) =>
 test("on a phone: a first visit asks where you are looking, with finger-sized rows and no map", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Where are you looking?" })).toBeVisible();
-  await expect(page.getByText("Step 1 of 4")).toBeVisible();
+  await expect(page.getByRole("img", { name: "Step 1 of 4" })).toBeVisible();
   await expect(page.getByTestId("map")).toBeHidden();
   const rows = page.locator(".option");
   await expect(rows).toHaveCount(2);
@@ -22,7 +22,7 @@ test("on a phone: a first visit asks where you are looking, with finger-sized ro
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.getByRole("button", { name: /South Carolina/ }).click();
   await expect(page.getByRole("button", { name: /Yes, one place/ })).toBeVisible();
-  await expect(page.getByText("Step 2 of 4")).toBeVisible();
+  await expect(page.getByRole("img", { name: "Step 2 of 4" })).toBeVisible();
   // the back arrow returns to the question
   await page.getByRole("button", { name: "Back" }).click();
   await expect(page.getByRole("heading", { name: "Where are you looking?" })).toBeVisible();

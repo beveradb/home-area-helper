@@ -66,6 +66,8 @@ export function MapView() {
   const named = useApp((s) => s.areasNamed);
   const view = useApp((s) => s.view);
   const stale = useApp((s) => isPending(s) || s.status === "running");
+  const check = useApp((s) => s.check);
+  const checkMarker = useRef<maplibregl.Marker | null>(null);
   const [ready, setReady] = useState(false);
 
   // create the map once the region is known
@@ -136,6 +138,11 @@ export function MapView() {
           return;
         }
         st.selectArea(st.selectedArea?.index === i ? null : i, "map");
+        return;
+      }
+      // anywhere else, once there's an answer: why this spot is in or out
+      if (st.result && st.manifest) {
+        void st.checkPoint([e.lngLat.lng, e.lngLat.lat]);
         return;
       }
       if (!st.choropleth || st.choropleth === WALK_SHADE) return;
@@ -305,6 +312,29 @@ export function MapView() {
     const first = targets.find((t) => t.at)?.at ?? (area?.kind === "circle" ? area.at : null);
     if (first && !useApp.getState().result && map.getZoom() < 9) map.flyTo({ center: first, zoom: 12, duration: ms(600) });
   }, [targets, area, ready]);
+
+  // the spot being checked ("why not here?"): an ink ring, and in view when it came from a search
+  const checkAt = check?.at;
+  const checkLabel = check?.label;
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    if (!checkAt) {
+      checkMarker.current?.remove();
+      checkMarker.current = null;
+      return;
+    }
+    if (!checkMarker.current) {
+      const node = document.createElement("div");
+      node.className = "check-pin";
+      node.setAttribute("role", "img");
+      checkMarker.current = new maplibregl.Marker({ element: node, anchor: "center" }).setLngLat(checkAt).addTo(map);
+    }
+    checkMarker.current.setLngLat(checkAt);
+    checkMarker.current.getElement().setAttribute("aria-label", checkLabel ? `Checking ${checkLabel}` : "The spot being checked");
+    // only a new spot moves the camera (not its facts arriving): a searched one, or one out of view
+    if (checkLabel || !map.getBounds().contains(checkAt)) map.flyTo({ center: checkAt, zoom: Math.max(map.getZoom(), 14), duration: ms(600) });
+  }, [checkAt, checkLabel, ready]);
 
   return <div ref={el} className="map" role="region" aria-label="Map" data-testid="map" />;
 }

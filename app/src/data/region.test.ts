@@ -99,3 +99,28 @@ test("rememberRegionIfUnset keeps an existing choice and fills an empty one", ()
   expect(localStorage.getItem(REGION_KEY)).toBe("us-sc");
   localStorage.clear();
 });
+
+describe("someone who used the site before there were regions", () => {
+  const zone = (timeZone: string) => vi.spyOn(Intl.DateTimeFormat.prototype, "resolvedOptions").mockReturnValue({ timeZone } as Intl.ResolvedDateTimeFormatOptions);
+
+  test("in Britain: still Great Britain, without asking", async () => {
+    const { rememberedRegion } = await import("./region");
+    localStorage.clear();
+    localStorage.setItem("homearea.saved", "[]");
+    zone("Europe/London");
+    expect(rememberedRegion()).toBe("gb");
+    vi.restoreAllMocks();
+  });
+
+  test("in the Americas: asked once, since they may be looking somewhere new", async () => {
+    const { rememberedRegion, rememberRegion } = await import("./region");
+    localStorage.clear();
+    localStorage.setItem("homearea.saved", "[]");
+    zone("America/New_York");
+    expect(rememberedRegion()).toBeNull();
+    rememberRegion("us-sc"); // their answer is kept, wherever they are
+    expect(rememberedRegion()).toBe("us-sc");
+    vi.restoreAllMocks();
+    localStorage.clear();
+  });
+});
