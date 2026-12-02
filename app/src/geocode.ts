@@ -195,6 +195,9 @@ function matchesAll(query: string[], words: string[]): boolean {
 /** Words in the name beyond those typed: among equal matches, "University of South Carolina" before its campuses. */
 const extraWords = (query: string[], name: string) => Math.max(0, streetWords(name).length - query.length);
 
+/** A tie-break for words beyond those typed, small enough never to drop a match to a lower tier (ranks start at 50). */
+const extraPenalty = (query: string[], name: string) => Math.min(49, 10 * extraWords(query, name));
+
 /** How well the name itself (not its town) answers the query: 3 exact, 2 starts with it, 1 all words, 0 otherwise. */
 function nameFit(query: string[], name: string): number {
   const words = streetWords(name);
@@ -253,7 +256,15 @@ export function cleanQuery(text: string): string {
 
 /** A US ZIP code in an address ("…, SC 29108"): the last five digits that aren't its house number. */
 export function zipInAddress(text: string): string | null {
-  const all = [...text.matchAll(/\b(\d{5})(?:-\d{4})?\b/g)].filter((m) => m.index! > 0 || !HOUSE_NUMBER.test(text));
+  // not a five-digit house number starting any part ("Welsh Building, 29201 Broad River Rd")
+  const starts = new Set<number>();
+  let at = 0;
+  for (const part of text.split(",")) {
+    const lead = part.length - part.trimStart().length;
+    if (HOUSE_NUMBER.test(part.trim())) starts.add(at + lead);
+    at += part.length + 1;
+  }
+  const all = [...text.matchAll(/\b(\d{5})(?:-\d{4})?\b/g)].filter((m) => !starts.has(m.index!));
   return all.length ? all[all.length - 1][1] : null;
 }
 
@@ -369,31 +380,50 @@ export class Geocoder {
     return (await this.scoredNames(query)).slice(0, limit).map((s) => s.result);
   }
 
-  private async scoredNames(query: string, around?: LngLat): Promise<{ result: PlaceResult; score: number }[]> {
+  /** Each names shard's words, and its names without spaces for the typo check: worked out once. */
+  private shardWords = new WeakMap<NameEntry[], { words: string[]; compact: string[] }[]>();
+  private wordsOf(shard: NameEntry[]) {
+    let w = this.shardWords.get(shard);
+    if (!w) {
+      w = shard.map((e) => ({
+        words: normalise(`${e[0]} ${e[5] ?? ""} ${e[6] ?? ""}`).split(" "),
+        compact: [e[0], ...(e[6] ? e[6].split("; ") : [])].map((n) => normalise(n).replace(/ /g, "")),
+      }));
+      this.shardWords.set(shard, w);
+    }
+    return w;
+  }
+
+  /** `fuzzy`: when nothing matches, look for a typo (not when only checking a town's name). */
+  private async scoredNames(query: string, around?: LngLat, fuzzy = true): Promise<{ result: PlaceResult; score: number }[]> {
     const all = normalise(query).split(" ").filter(Boolean);
     const hinted = all.map((t) => KIND_HINTS[t]).find(Boolean);
     // hint words only count when they aren't the whole query ("station" alone still searches)
     const tokens = all.filter((t) => !(KIND_HINTS[t] && all.length > 1));
     const keyTok = tokens.find((t) => t.length >= 2 && !STOP.has(t)) ?? tokens.find((t) => t.length >= 2);
-    if (!keyTok) return [];
+    // "the of": nothing to look for
+    if (!keyTok || tokens.every((t) => STOP.has(t))) return [];
     const shard = (await this.getJSON<NameEntry[]>(`geocode/names/${keyTok.slice(0, 2)}.json`).catch(() => null)) ?? [];
     const out: { result: PlaceResult; score: number }[] = [];
-    for (const e of shard) {
-      const words = normalise(`${e[0]} ${e[5] ?? ""} ${e[6] ?? ""}`).split(" ");
+    const prepared = this.wordsOf(shard);
+    for (const [i, e] of shard.entries()) {
+      const words = prepared[i].words;
       if (!tokens.every((t) => (STOP.has(t) && all.length > 1) || words.some((w) => w.startsWith(t)))) continue;
       // "university of south carolina" is that university before its branch campuses; a hint
       // word ("station") puts that kind first among equally good names
       const fit = bestFit(all.map((t) => STREET_WORDS[t] ?? t), e) || bestFit(tokens.map((t) => STREET_WORDS[t] ?? t), e);
-      out.push({ result: this.nameResult(e), score: fit * 1e9 + (hinted && e[1] === hinted ? 5e8 : 0) + e[4] + this.closeness([e[2], e[3]], around) - 50 * extraWords(all, e[0]) });
+      out.push({ result: this.nameResult(e), score: fit * 1e9 + (hinted && e[1] === hinted ? 5e8 : 0) + e[4] + this.closeness([e[2], e[3]], around) - extraPenalty(all, e[0]) });
     }
     // nothing at all: a typo? ("Charelston", "Middlesborough", "StokeonTrent"). Names with the
     // same first two letters (this shard) within an edit or two, spaces ignored; never strong.
-    if (!out.length) {
+    // Only for a name typed on its own: not addresses ("main st columbia") or long phrases.
+    if (!out.length && fuzzy && tokens.length <= 3 && !tokens.some((t) => /\d/.test(t))) {
       const want = tokens.join("");
       const most = want.length >= 9 ? 2 : want.length >= 5 ? 1 : 0;
       if (most)
-        for (const e of shard) {
-          const d = Math.min(...[e[0], ...(e[6] ? e[6].split("; ") : [])].map((n) => editDistance(want, normalise(n).replace(/ /g, ""), most)));
+        for (const [i, e] of shard.entries()) {
+          let d = most + 1;
+          for (const n of prepared[i].compact) if (Math.abs(n.length - want.length) <= most) d = Math.min(d, editDistance(want, n, most));
           if (d <= most) out.push({ result: this.nameResult(e), score: 1e9 - d * 1e8 + e[4] + this.closeness([e[2], e[3]], around) });
         }
     }
@@ -431,7 +461,8 @@ export class Geocoder {
     const seen = new Set<string>();
     const out: T[] = [];
     for (const row of shards.flatMap((r) => r ?? [])) {
-      const id = JSON.stringify(row.slice(0, 4));
+      // name, context and where (street rows' number lists are long: only their first entry)
+      const id = row.slice(0, 4).map((v) => (Array.isArray(v) ? `${v.length}:${JSON.stringify(v[0])}` : String(v))).join("|");
       if (seen.has(id)) continue;
       seen.add(id);
       out.push(row);
@@ -464,7 +495,7 @@ export class Geocoder {
       out.push({
         result: { label: e[0], detail: [e[1], e[5]].filter(Boolean).join(", "), kind: "poi", at: [e[2], e[3]] },
         // words its context accounts for ("…, 1620 College St, Columbia") don't count against the name
-        score: contextFit(tokens, e) * 1e9 + e[4] + this.closeness([e[2], e[3]], around) - 50 * extraWords(tokens, e[0]),
+        score: contextFit(tokens, e) * 1e9 + e[4] + this.closeness([e[2], e[3]], around) - extraPenalty(tokens, e[0]),
       });
     }
     return out.sort((a, b) => b.score - a.score);
@@ -582,12 +613,13 @@ export class Geocoder {
     const key = words.join(" ");
     let p = this.placeCache.get(key);
     if (!p) {
-      p = this.scoredNames(key).then((s) => {
+      p = this.scoredNames(key, undefined, false).then((s) => {
         const places = s.filter((x) => PLACE_KINDS.has(x.result.kind) && startsWithWords(streetWords(x.result.label), words));
         const best = Math.floor((places[0]?.score ?? 0) / 1e9);
         return places.filter((x) => Math.floor(x.score / 1e9) === best).slice(0, 12).map((x) => ({ at: x.result.at, km: TOWN_KM[x.result.kind] ?? 6 }));
       });
-      p.catch(() => this.placeCache.delete(key));
+      // an empty answer may be a shard that failed to load: asked again next time
+      p.then((r) => r.length || this.placeCache.delete(key)).catch(() => this.placeCache.delete(key));
       this.placeCache.set(key, p);
     }
     return p;

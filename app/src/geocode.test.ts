@@ -429,6 +429,49 @@ describe("typos in place names", () => {
   });
 });
 
+describe("from the code review (2026-12-02)", () => {
+  const files: Record<string, unknown> = {
+    "geocode/names/th.json": [["The Hague", "city", 4.3, 52.07, 500000, ""]],
+    "geocode/names/co.json": [["Columbia", "city", -81.035, 34.0, 139698, ""]],
+    "geocode/find/keys/s.json": { sta: 1 },
+    "geocode/find/sta.json": [["Starbucks Coffee Company Store Downtown", "Cafe", -81.03, 34.0, 50, "Columbia"]],
+    "geocode/addr/keys/s.json": { sta: 1 },
+    "geocode/addr/sta.json": [["Starbucks Lane", "Columbia, 29201", [["", -81.04, 34.0]]], ["Starbucks Street", "Columbia, 29201", [["", -81.05, 34.0]]]],
+    "geocode/pc/292.json": { "29201": [-81.03, 34.0] },
+  };
+  let fail = false;
+  const fetchFn = (async (url: string) => {
+    const path = String(url).replace("https://data.test/x/", "");
+    if (fail && path === "geocode/names/co.json") return { ok: false, status: 503, json: async () => null } as Response;
+    const body = files[path];
+    return { ok: body !== undefined, status: body === undefined ? 404 : 200, json: async () => body } as Response;
+  }) as unknown as typeof fetch;
+  const find = { find: "geocode/find/{key}.json", findKeys: "geocode/find/keys/{c}.json", addr: "geocode/addr/{key}.json", addrKeys: "geocode/addr/keys/{c}.json" };
+  const g = () => new Geocoder("https://data.test/x", fetchFn, { find, postcode: "us-zip" });
+
+  test("only stop words find nothing", async () => {
+    expect(await g().search("the of")).toEqual([]);
+  });
+
+  test("a name that starts with what was typed stays a strong match however many words follow", async () => {
+    expect((await g().search("starbucks"))[0]).toMatchObject({ label: "Starbucks Coffee Company Store Downtown" });
+  });
+
+  test("a town that failed to load once is looked up again", async () => {
+    const geo = g();
+    fail = true;
+    await geo.search("1 starbucks lane, columbia");
+    fail = false;
+    expect((await geo.search("1 starbucks lane, columbia"))[0]).toMatchObject({ label: "Starbucks Lane", detail: expect.stringContaining("Columbia") });
+  });
+
+  test("a five-digit house number after a building's name isn't a ZIP code", async () => {
+    const { zipInAddress } = await import("./geocode");
+    expect(zipInAddress("Welsh Humanities Building, 29201 Broad River Rd, Columbia")).toBeNull();
+    expect(zipInAddress("1620 College St, Columbia, SC 29208")).toBe("29208");
+  });
+});
+
 describe("query clean-up", () => {
   test("country and state parts after a comma are dropped, the first part never is", async () => {
     const { cleanQuery, splitAddress } = await import("./geocode");

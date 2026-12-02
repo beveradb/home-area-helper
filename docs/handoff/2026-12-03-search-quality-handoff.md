@@ -53,7 +53,13 @@ backlog, for both regions, before and after.
 4. **More shapes of place**: OS grid references (TQ 30270 79641), motorway junctions (M62 J26),
    Waze/HERE links, decimal commas, `[lat, lng]`, "Latitude: … Longitude: …", a minus sign
    forgotten on US longitudes, postcode sectors ("LS6 1"), "W1"/"EC1" districts, "SC 29201".
-5. **Several places after a street** ("1 Bishops Road, Whitchurch, Cardiff"): try each comma part
+5. **State names are South Carolina's only** (`TAIL`, `COUNTRY_PART`, `GENERIC_STREET` in
+   geocode.ts): before a second US state, drive the state's name and abbreviation from the
+   manifest ("Charlotte NC 28202" would keep "nc" as a word). From the 2026-12-02 code review.
+6. **Abbreviations expand mid-word while typing** ("1620 Gr" becomes "grove"): for the last word,
+   try both the raw word and its expansion. Also from the review: cap the shards one search may
+   fetch (up to 18 now in the worst case) and cancel superseded searches' fetches.
+7. **Several places after a street** ("1 Bishops Road, Whitchurch, Cardiff"): try each comma part
    as the town, not all of them joined.
 
 ## Other testing still to do (from the 2026-12-02 handoff)
