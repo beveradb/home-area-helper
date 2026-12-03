@@ -1,22 +1,25 @@
 {
   "gb": {
-    "all": 0.77,
+    "all": 0.83,
     "address-with-postcode": 0.95,
-    "address": 0.8,
-    "address-typed": 0.74,
-    "road": 0.74,
-    "town-bare": 0.93,
-    "town": 0.78,
-    "village-bare": 0.88,
-    "station": 0.9,
+    "address": 0.84,
+    "address-typed": 0.76,
+    "road": 0.75,
+    "town-bare": 0.95,
+    "town": 0.9,
+    "village-bare": 0.92,
+    "village": 0.87,
+    "hamlet": 0.62,
+    "suburb": 0.7,
+    "station": 0.92,
     "postcode": 0.98
   },
   "us-sc": {
-    "all": 0.78,
-    "address-google": 0.77,
-    "address": 0.75,
-    "address-typed": 0.78,
-    "address-street-only": 0.79,
+    "all": 0.82,
+    "address-google": 0.79,
+    "address": 0.8,
+    "address-typed": 0.83,
+    "address-street-only": 0.82,
     "zip": 0.98
   }
 }

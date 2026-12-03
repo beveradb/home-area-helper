@@ -81,9 +81,32 @@ Against Photon (the open-source OSM geocoder, public demo, same sampled cases): 
 in GB and 79% vs 43% in South Carolina. Photon is better on "Place, County" and on small places
 our index lacks; ours on pasted addresses, flats, and US house numbers (Census ranges).
 
-Known gaps (from adversarial runs): no typo tolerance; the county after a place name is ignored;
-`place=locality` and named housing estates, apartment complexes and Welsh/Gaelic names aren't
-indexed; nothing ranks places by prominence; OS grid references and motorway junctions aren't read.
+### 2026-12-03: counties, more kinds of place, typos, more shapes
+
+From `docs/handoff/2026-12-03-search-quality-handoff.md`: counties, districts and states on every
+indexed place; localities, housing estates, US subdivisions, apartment complexes, bases,
+factories, tram and metro stops, motorway services and junctions; Welsh, Gaelic and former names
+and airport codes; Wikidata as prominence; typo correction for streets and named things; kind
+words; grid references, listing links and more coordinate and postcode shapes. Local builds of
+the same OSM extracts as the live data, scored before and after:
+
+| | Before (live `gb/2026-12-02d`, `us-sc/2026-12-02b`) | After |
+|---|---|---|
+| GB corpus, first result right | 82% (top five 86%) | 86% (top five 89%) |
+| South Carolina corpus | 83% (86%) | 85% (87%) |
+| GB adversarial backlog (209 queries that failed on 2026-12-02) | 16% (35%) | 63% (77%) |
+| South Carolina adversarial backlog (100) | 16% (29%) | 63% (71%) |
+
+By kind, GB: town with county 87% to 93%, village with county 70% to 90%, hamlet with county 45%
+to 68%, suburb with county 53% to 75%, flats 73% to 82%; no kind fell. South Carolina: address with
+town 79% to 83%, typed without commas 83% to 86%. The backlog's grid references, coordinates,
+links, postcode shapes, "nr" places, tram stops and Gaelic names now all pass; Welsh names 89%.
+
+Still failing (the backlog's misses are in `app/corpus/search/results/backlog/` after a run):
+landmarks OSM names differently ("Big Ben" is Elizabeth Tower), nicknames ("Jimmys", "Old Joe",
+"QEUH"), business parks and malls without a name match, apartment complexes not in OSM (about
+half of those tried), "SC State University" (the state's abbreviation inside a name), interstates
+by number ("I-26"), and hamlets OSM lacks.
 
 ## Tuning history
 

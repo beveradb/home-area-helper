@@ -555,21 +555,35 @@ def write_sharded(rows: list[list], words_of, out_dir: Path, sort_key=None, limi
 
 def junction_rows(junctions: dict[int, list]) -> list[list]:
     """Motorway junctions as named things: "M62 J26" (GB), "I 26 Exit 101" (US), with the other
-    ways people write them, and the junction's own name ("Chain Bar"), as other names."""
-    out = []
+    ways people write them, and the junction's own name ("Chain Bar"), as other names. A
+    junction is mapped once per carriageway: those within 3 km of each other become one, at their
+    middle."""
+    groups: dict[tuple[str, str], list[list]] = defaultdict(list)
     for number, name, lon, lat, road in junctions.values():
         if not road:
             continue
-        compact = road.replace("(M)", "M").replace(" ", "") if "(M)" in road else road
-        if road.startswith(("I ", "I-", "US ", "SC ")):
-            label, also = f"{road} Exit {number}", [f"Exit {number} {road}"]
+        for g in groups[(road, number)]:
+            if abs(g[0][2] - lon) < 0.04 and abs(g[0][3] - lat) < 0.027:
+                g.append([number, name, lon, lat, road])
+                break
         else:
-            label, also = f"{road} J{number}", [f"{compact} Junction {number}", f"J{number} {compact}"]
-            if compact != road:
-                also.append(f"{compact} J{number}")
-        if name:
-            also.append(name)
-        out.append([label, "Motorway junction", lon, lat, 2_000, "", "; ".join(also)])
+            groups[(road, number)].append([[number, name, lon, lat, road]])
+    out = []
+    for (road, number), gs in groups.items():
+        for g in gs:
+            lon = round(sum(j[2] for j in g) / len(g), 5)
+            lat = round(sum(j[3] for j in g) / len(g), 5)
+            name = next((j[1] for j in g if j[1]), "")
+            compact = road.replace("(M)", "M").replace(" ", "") if "(M)" in road else road
+            if road.startswith(("I ", "I-", "US ", "SC ")):
+                label, also = f"{road} Exit {number}", [f"Exit {number} {road}"]
+            else:
+                label, also = f"{road} J{number}", [f"{compact} Junction {number}", f"J{number} {compact}"]
+                if compact != road:
+                    also.append(f"{compact} J{number}")
+            if name:
+                also.append(name)
+            out.append([label, "Motorway junction", lon, lat, 2_000, "", "; ".join(also)])
     return out
 
 

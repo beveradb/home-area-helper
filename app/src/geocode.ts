@@ -64,9 +64,9 @@ function bestFit(query: string[], e: NameEntry): number {
  * Like bestFit, judged on the typed words found in the name, when the rest are in its context
  * (its town, county or kind). Words found only in the street of its address can't make it more
  * than a loose match ("Edinburgh Royal Infirmary" is not the Royal Oak on Infirmary Street),
- * unless `streetCounts` (the address was typed after a comma: "Riverbanks Zoo, 500 Wildlife Pkwy").
+ * unless they were typed after a comma (`afterComma`: "Riverbanks Zoo, 500 Wildlife Pkwy").
  */
-function contextFit(query: string[], e: NameEntry, streetCounts = false): number {
+function contextFit(query: string[], e: NameEntry, afterComma: string[] = []): number {
   const names = [e[0], ...(e[6] ? e[6].split("; ") : [])];
   const ctx = e[5] ?? "";
   const street = ctx.includes(",") ? streetWords(ctx.slice(0, ctx.lastIndexOf(","))) : [];
@@ -81,8 +81,8 @@ function contextFit(query: string[], e: NameEntry, streetCounts = false): number
       // a name is typed before where it is
       const first = query.findIndex((t) => own.includes(t));
       if (query.slice(0, first).some((t) => !STOP.has(t))) return Math.min(fit, 1);
-      const onStreet = query.some((t) => !own.includes(t) && !STOP.has(t) && street.some((w) => w.startsWith(t)) && !town.some((w) => w.startsWith(t)));
-      return onStreet && !streetCounts ? Math.min(fit, 1) : fit;
+      const onStreet = query.some((t) => !own.includes(t) && !STOP.has(t) && !afterComma.includes(t) && street.some((w) => w.startsWith(t)) && !town.some((w) => w.startsWith(t)));
+      return onStreet ? Math.min(fit, 1) : fit;
     }),
   );
 }
@@ -237,6 +237,8 @@ const STREET_TYPES = new Set(
 );
 /** Words that end street names but aren't kinds of street: enough to look for a street. */
 const STREETISH = new Set(["hill", "park", "view", "green", "run", "rise", "gate", "bank", "side", "end", "fields", "meadows", "heights"]);
+/** Welsh kinds of street, which come first ("Heol y Deri"): enough to look for a street. */
+const WELSH_STREET = new Set(["heol", "ffordd", "stryd", "lon", "rhodfa"]);
 /** Directions: when typed, they count towards which street it is ("N Lakewood Dr"). */
 const DIRECTIONS = new Set(["north", "south", "east", "west", "northeast", "northwest", "southeast", "southwest"]);
 /** Words that are in names but that nobody needs to type. */
@@ -510,7 +512,8 @@ export class Geocoder {
       .filter(([k]) => sector === undefined || (k.startsWith(head) && k.length === head.length + 2))
       .map(([, p]) => p);
     if (!pts.length) return null;
-    return [pts.reduce((a, p) => a + p[0], 0) / pts.length, pts.reduce((a, p) => a + p[1], 0) / pts.length];
+    const r5 = (v: number) => Math.round(v * 1e5) / 1e5;
+    return [r5(pts.reduce((a, p) => a + p[0], 0) / pts.length), r5(pts.reduce((a, p) => a + p[1], 0) / pts.length)];
   }
 
   /** Up to 2,000 rank points for being close to where the person is searching (none beyond ~100 km). */
@@ -580,11 +583,14 @@ export class Geocoder {
       // have the word in their name ("Bath uni" is the university, not Bath)
       const ofKind = !hinted || e[1] === hinted;
       // (a hint word must then be in the name or where it is: "Bath uni" is not Bath)
-      const fit =
+      let fit =
         bestFit(all, e) ||
         (ofKind ? bestFit(tokens, e) : 0) ||
         // "Wick, South Gloucestershire": the name typed, then where it is
         (ofKind || all.every((t) => STOP.has(t) || inWords(t) || inArea(t)) ? contextFit(ofKind ? tokens : all, e) : 0);
+      // the kind asked for, with every other word in its name ("Bath uni" is University of Bath):
+      // as good as a name typed from its start
+      if (hinted && e[1] === hinted && fit === 1 && tokens.every((t) => STOP.has(t) || streetWords(e[0]).some((w) => w.startsWith(t)))) fit = 2;
       const rank = area?.away ? e[4] * AWAY_RANK : e[4];
       out.push({ result: this.nameResult(e, area), score: fit * 1e9 + (hinted && e[1] === hinted ? 5e8 : 0) + rank + this.closeness([e[2], e[3]], around) - extraPenalty(all, e[0]) });
     }
@@ -692,7 +698,9 @@ export class Geocoder {
         // words its context accounts for ("…, 1620 College St, Columbia") don't count against the
         // name; nor does a kind typed that it is (a small tie-break for those)
         score:
-          contextFit(own, e, query.includes(",")) * 1e9 +
+          // a kind matched by a kind word, not the name, is at most a strong match: "Warwick
+          // University" is the University of Warwick before a university building called Warwick
+          Math.min(contextFit(own, e, town), kindTyped ? 2 : 3) * 1e9 +
           (kindTyped ? 1e8 : 0) +
           (area?.away ? e[4] * AWAY_RANK : e[4]) +
           this.closeness([e[2], e[3]], around) -
@@ -709,7 +717,7 @@ export class Geocoder {
    * a place close to it (people write the post town or village, which often isn't the town the
    * map files the street under). Streets elsewhere still come back, after those.
    */
-  private async addresses(query: string, around?: LngLat): Promise<{ result: PlaceResult; inTown: boolean; townNamed: boolean; town: number }[]> {
+  private async addresses(query: string, around?: LngLat, zip?: string | null): Promise<{ result: PlaceResult; inTown: boolean; townNamed: boolean; town: number }[]> {
     const meta = this.opts.find;
     if (!meta) return [];
     const parsed = splitAddress(query);
@@ -724,7 +732,7 @@ export class Geocoder {
     const types = street.filter((w, i) => i > 0 && STREET_TYPES.has(w));
     const firstType = street.findIndex((w, i) => i > 0 && STREET_TYPES.has(w) && !(unfinished && i === street.length - 1));
     // a street on its own is only looked for when the words say it's a street ("south" doesn't)
-    if (!parsed && !types.length && !street.some((w, i) => i > 0 && STREETISH.has(w))) return [];
+    if (!parsed && !types.length && !street.some((w, i) => i > 0 && STREETISH.has(w)) && !WELSH_STREET.has(street[0])) return [];
     // "Bank Foot station", "Gipsy Hill station": a kind of place, not a street, unless one is named
     if (!parsed && street.some((w) => KIND_HINTS[w]) && !types.length) return [];
     const usable = street.filter((w) => (w.length >= 3 || /^\d+$/.test(w)) && !STOP.has(w));
@@ -767,28 +775,45 @@ export class Geocoder {
         const left = parts.flat();
         const at = this.streetPoint(r);
         if (!at) return null;
-        // per part: 2 for its own town or county, 1 for a place of that name nearby; summed, but
-        // 0 when any part is neither (a street word its name lacks, a town far away). With no
-        // town given: 2.
-        let town = parts.length ? 0 : 2;
+        // per part: 3 for its own town, 2 for a place of that name nearby, 1 for its county or
+        // district alone ("…, Kent"; Keighley is in the district of Bradford, but "Bradford" means
+        // the town); summed, but 0 when any part is none of those (a town far away). With no town
+        // given: 3. With commas, street words its name lacks ("Daisy" of "Daisy Meadow") must be
+        // its own town's, and add nothing.
+        const ctxWords = streetWords(r[1]);
+        const adminWords = area?.words ?? [];
+        let town = parts.length ? 0 : 3;
         let fromTown = 0;
-        const own = [...streetWords(r[1]), ...(area?.words ?? [])];
-        for (const part of parts) {
-          // county words aside ("…, Kent"), a part names the town ("Staplehurst")
-          const place = part.filter((t) => !own.some((w) => w.startsWith(t)) && !ADMIN_FILLER.has(t));
+        const commas = !!parsed?.rest.length;
+        const wrongStreet = commas && leftOfStreet.some((t) => !ctxWords.includes(t));
+        const towns_ = wrongStreet ? [] : parts.filter((p) => !(commas && p === leftOfStreet));
+        if (!wrongStreet && !towns_.length) town = 3;
+        for (const part of towns_) {
+          const place = part.filter((t) => !ctxWords.some((w) => w.startsWith(t)));
           if (!place.length) {
-            town += 2;
+            town += 3;
             continue;
           }
-          const near = (await towns(place)).map((p) => ({ d: km(p.at, at), max: p.km })).filter((p) => p.d <= p.max);
+          // county words aside, a part names the town ("Staplehurst, Kent"); a district named
+          // like its town ("Chelmsford", "Glasgow City") counts most when the town is near too
+          const unnamed = place.filter((t) => !adminWords.includes(t) && !ADMIN_FILLER.has(t));
+          const near = (await towns(unnamed.length ? unnamed : place)).map((p) => ({ d: km(p.at, at), max: p.km })).filter((p) => p.d <= p.max);
+          if (!unnamed.length) {
+            town += 1 + (near.length ? 2 : 0);
+            // (Keighley is in Bradford's district and near it; a street in Bradford itself first)
+            fromTown = Math.max(fromTown, near.length ? Math.min(...near.map((p) => p.d)) : Infinity);
+            continue;
+          }
           if (!near.length) {
             town = 0;
             fromTown = Infinity;
             break;
           }
-          town += 1;
+          town += 2;
           fromTown = Math.max(fromTown, Math.min(...near.map((p) => p.d)));
         }
+        // the ZIP code typed is the street's own: it's in the place meant, whatever the town says
+        if (zip && !wrongStreet && r[1].split(/[\s,]+/).some((w) => w.slice(0, 5) === zip)) town += 2;
         const number = parsed ? this.numberOn(r, parsed.number) : null;
         // a direction typed but missing from the name counts against it
         const named = street.filter((t) => inName.includes(t) || DIRECTIONS.has(t));
@@ -1021,7 +1046,12 @@ export class Geocoder {
       const sector = SECTOR_PC.exec(q);
       // a district with a place's name beside it: "M14 Manchester", "Islington N1"
       const words = q.split(/[\s,]+/).filter(Boolean);
-      const district = OUTWARD_PC.test(q) ? q : words.length > 1 ? [words[0], words.at(-1)!].find((w) => OUTWARD_PC.test(w) && /\d/.test(w)) : undefined;
+      // (the rest must be words, not "J15": "M25 J15" is a motorway junction)
+      const district = OUTWARD_PC.test(q)
+        ? q
+        : words.length > 1 && words.filter((w) => OUTWARD_PC.test(w) && /\d/.test(w)).length === 1 && words.every((w) => OUTWARD_PC.test(w) || /^[a-z]{3,}$/i.test(w))
+          ? [words[0], words.at(-1)!].find((w) => OUTWARD_PC.test(w) && /\d/.test(w))
+          : undefined;
       if (pc) {
         const at = await this.postcode(pc.full);
         if (at) results.push({ label: `${pc.outward} ${pc.full.slice(-3)}`, detail: "Postcode", kind: "postcode", at });
@@ -1039,11 +1069,9 @@ export class Geocoder {
     }
     if (nameQuery.trim().length < 2) return results;
     // a ZIP code in an address says roughly where, when nothing else does
-    if (this.zip && !around) {
-      const zip = zipInAddress(raw);
-      if (zip) around = (await this.zipCode(zip)) ?? undefined;
-    }
-    const [addresses, scored] = await Promise.all([this.addresses(nameQuery, around), this.scoredText(nameQuery, around)]);
+    const typedZip = this.zip ? zipInAddress(raw) : null;
+    if (typedZip && !around) around = (await this.zipCode(typedZip)) ?? undefined;
+    const [addresses, scored] = await Promise.all([this.addresses(nameQuery, around, typedZip), this.scoredText(nameQuery, around)]);
     // exact addresses in the town asked for first; then streets, those in that town first
     // ("Thompson Close, Maltby" is that street before an access point in Ilford named after one)
     // (a street there without the number comes first only when no address there has it; and a

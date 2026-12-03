@@ -125,3 +125,10 @@ def test_other_language_and_former_names():
     assert alt_names({"name": "Cardiff", "name:cy": "Caerdydd"}) == "Caerdydd"
     assert alt_names({"name": "Principality Stadium", "old_name": "Millennium Stadium"}) == "Millennium Stadium"
     assert normalise("A1(M) J6") == "a1m j6"
+
+
+def test_a_junction_mapped_per_carriageway_is_one_place():
+    rows = junction_rows({1: ["26", "Chain Bar", -1.72, 53.742, "M62"], 2: ["26", "", -1.732, 53.730, "M62"],
+                          3: ["26", "", -0.5, 51.5, "M62"]})  # the same number far away is another junction
+    assert len(rows) == 2
+    assert rows[0][2:4] == [-1.726, 53.736] and "Chain Bar" in rows[0][6]
