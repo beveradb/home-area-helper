@@ -401,7 +401,7 @@ unless an entry says otherwise.
 - **Use: in the search index since data `us-sc/2026-12-03b` (app 2.8.0), and the answer key.**
   `pipeline/hah/address_points.py` reads the geodatabase (converted once with `ogr2ogr` into
   `corpus/sc-statewide-ng911.csv` beside the zip) and `find.group_streets` merges the points with
-  OSM's addresses and street lines and the Census ranges: 3,012,435 points in the index. The
+  OSM's addresses and street lines and the Census ranges: 3,012,427 points in the index. The
   register's point wins where both have a number; OSM's spelling of the street wins where both
   name it; units are dropped (one point per number per street).
 - **Held out:** Sumter County (urban: a city and Shaw AFB) and Williamsburg County (rural), 81,909
