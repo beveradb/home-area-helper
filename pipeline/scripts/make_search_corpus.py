@@ -39,6 +39,7 @@ import sys
 import zipfile
 from pathlib import Path
 
+from hah.address_points import nena_city, nena_number, nena_street, title
 from pyproj import Transformer
 
 CACHE = Path.home() / "Projects/beveradb/hah-data-cache"
@@ -52,14 +53,6 @@ BNG = Transformer.from_crs("EPSG:27700", "EPSG:4326", always_xy=True)
 def bng(x: float, y: float) -> list[float]:
     lon, lat = BNG.transform(x, y)
     return [round(lon, 5), round(lat, 5)]
-
-
-def title(s: str) -> str:
-    """'ASHWELLS ROAD' -> 'Ashwells Road', the way people type it (keeps 'McDonald', 'O'Neill')."""
-    out = s.title()
-    out = re.sub(r"\bMc([a-z])", lambda m: "Mc" + m.group(1).upper(), out)
-    out = re.sub(r"\b(\d+)(St|Nd|Rd|Th)\b", lambda m: m.group(1) + m.group(2).lower(), out)  # "9th"
-    return re.sub(r"'S\b", "'s", out)
 
 
 def code_point() -> dict[str, list[float]]:
@@ -193,60 +186,61 @@ USPS = {
 }
 
 
-def sc_street(r: dict, abbreviate: bool) -> str:
-    """NENA street parts joined: 'NORTH' 'GREENWOOD' 'AVENUE' -> 'N Greenwood Ave' or 'North Greenwood Avenue'."""
-    parts: list[str] = []
-    fields = [(f, (r.get(f) or "").strip()) for f in ("St_PreMod", "St_PreDir", "St_PreTyp", "St_PreSep", "St_Name", "St_PosTyp", "St_PosDir", "St_PosMod")]
-    for i, (f, v) in enumerate(fields):
-        # Horry County fills St_PreMod with the name's first letters ("LAM" before "LAMPWICK")
-        later = [w.upper() for _, w in fields[i + 1 :] if w and w != "null"]
-        if not v or v == "null" or (f == "St_PreMod" and any(w.startswith(v.upper()) for w in later)):
-            continue
-        if abbreviate and f in ("St_PreDir", "St_PosTyp", "St_PosDir") and v.upper() in USPS:
-            parts.append(USPS[v.upper()])
-        else:
-            parts.append(title(v))
-    return " ".join(parts)
-
-
 def us_sc() -> list[dict]:
     """South Carolina's statewide NG911 address points (via OpenAddresses' us/sc/statewide
-    source: 3.1M points; see docs/ACCURACY.md) and Census ZIP code centres."""
+    source: 3.1M points; see docs/ACCURACY.md) and Census ZIP code centres.
+
+    The points are in the index too, except in the counties ``ADDRESS_POINTS.hold_out`` keeps
+    out (Sumter, urban; Williamsburg, rural): the addresses are drawn from those alone, half from
+    each, so the corpus never grades the index against itself. The statewide cases drawn before
+    the points went in are kept in reference/us-sc.jsonl (a before-and-after comparison only)."""
+    from hah.regions.us_sc import ADDRESS_POINTS
+
+    held = ADDRESS_POINTS.hold_out["County"]
     rng = random.Random(SEED)
     out: list[dict] = []
+    by_county: dict[str, list[dict]] = {c: [] for c in sorted(held)}
     with open(CORPUS / "sc-addresses-all.csv", encoding="utf-8") as f:
-        rows = [r for r in csv.DictReader(f) if r["Add_Number"] and r["St_Name"] and r["X"]]
+        for r in csv.DictReader(f):
+            county = (r["County"] or "").strip().upper()
+            if county in by_county and r["Add_Number"] and r["St_Name"] and r["X"]:
+                by_county[county].append(r)
+    pools = [rng.sample(rows, min(2000, len(rows))) for rows in by_county.values()]
     picked = 0
-    for r in rng.sample(rows, 2000):
-        if picked >= 600:
-            break
-        city = title((r.get("Post_Comm") or r.get("City") or r.get("Inc_Muni") or "").strip())
-        zip_ = (r.get("Post_Code") or "").strip()
-        if not city or city == "Null" or not re.fullmatch(r"\d{5}", zip_):
-            continue
-        number = f"{(r.get('AddNum_Pre') or '').strip()}{r['Add_Number']}{(r.get('AddNum_Suf') or '').strip()}".replace("null", "")
-        unit = (r.get("Unit") or "").strip()
-        unit = "" if unit == "null" else unit
-        # a bare unit number is written "Apt 928" by Google
-        unit = f"Apt {unit}" if re.fullmatch(r"[0-9A-Za-z-]+", unit) else title(unit)
-        at = [round(float(r["X"]), 5), round(float(r["Y"]), 5)]
-        v = picked % 4
-        if v == 0:  # Google's shape
-            q, cat = f"{number} {sc_street(r, True)}{', ' + unit if unit else ''}, {city}, SC {zip_}, USA", "address-google"
-        elif v == 1:
-            q, cat = f"{number} {sc_street(r, False)}, {city}", "address"
-        elif v == 2:
-            q, cat = f"{number} {sc_street(r, True)} {city} sc {zip_}".lower(), "address-typed"
-        else:
-            q, cat = f"{number} {sc_street(r, True)}", "address-street-only"
-        picked += 1
-        # with no town, several streets share the name: the map view settles it in the app,
-        # so the right one need only be among the first five
-        top = {"top": 5} if cat == "address-street-only" else {}
-        # an address point is the door or the parcel; a block's interpolation can be half a
-        # block out, so 0.3 km for an address. A street with no number found still helps,
-        # so `want` isn't set: the scorecard's `address` share says how often it was exact
-        out.append({"q": q, "cat": cat, "at": at, "km": 0.3, "src": "sc-ng911-statewide", "county": title(r["County"]), **top})
+    per = 600 // len(pools)
+    for rows in pools:
+        n = 0
+        for r in rows:
+            if n >= per:
+                break
+            city = nena_city(r, ADDRESS_POINTS.city_fields)
+            zip_ = (r.get("Post_Code") or "").strip()
+            if not city or not re.fullmatch(r"\d{5}", zip_):
+                continue
+            number = nena_number(r)
+            unit = (r.get("Unit") or "").strip()
+            unit = "" if unit == "null" else unit
+            # a bare unit number is written "Apt 928" by Google
+            unit = f"Apt {unit}" if re.fullmatch(r"[0-9A-Za-z-]+", unit) else title(unit)
+            at = [round(float(r["X"]), 5), round(float(r["Y"]), 5)]
+            v = picked % 4
+            if v == 0:  # Google's shape
+                q, cat = f"{number} {nena_street(r, USPS)}{', ' + unit if unit else ''}, {city}, SC {zip_}, USA", "address-google"
+            elif v == 1:
+                q, cat = f"{number} {nena_street(r)}, {city}", "address"
+            elif v == 2:
+                q, cat = f"{number} {nena_street(r, USPS)} {city} sc {zip_}".lower(), "address-typed"
+            else:
+                q, cat = f"{number} {nena_street(r, USPS)}", "address-street-only"
+            picked += 1
+            n += 1
+            # with no town, several streets share the name: the map view settles it in the app,
+            # so the right one need only be among the first five
+            top = {"top": 5} if cat == "address-street-only" else {}
+            # an address point is the door or the parcel; a block's interpolation can be half a
+            # block out, so 0.3 km for an address. A street with no number found still helps,
+            # so `want` isn't set: the scorecard's `address` share says how often it was exact
+            out.append({"q": q, "cat": cat, "at": at, "km": 0.3, "src": "sc-ng911-statewide", "county": title(r["County"]), **top})
     zips = CACHE / "us/2026_Gaz_zcta_national.zip"
     if zips.exists():
         with zipfile.ZipFile(zips) as z:

@@ -2,6 +2,7 @@
 
 Everything the app reads, as published by `pipeline/` to `https://data.homearea.info`.
 Paths below are relative to a region version root (`gb/<version>/`) unless they start with `/`.
+Where each input comes from, its licence and why it was chosen: [`DATA-SOURCES.md`](DATA-SOURCES.md).
 
 ## `/regions.json` (5 min cache)
 
@@ -192,19 +193,25 @@ unless `oneway:bicycle=no` or contraflow cycleways; walk only `oneway:foot`.
     lon2, lat2]` with numbers running from the first point to the last; the app places a number
     OSM doesn't map along its block ("612 Joan St", shown as an approximate position). TIGER
     ADDRFEAT is downloaded per county (every county whose internal point is in the region's box:
-    154 for South Carolina's) and cached in `hah-data-cache/us/tiger2025/`.
+    154 for South Carolina's) and cached in `hah-data-cache/us/tiger2025/`. Where a region has
+    a public register of address points (South Carolina's NG911 points, from 2026-12-03b;
+    `pipeline/hah/address_points.py`), they join OSM's addresses in the numbers list, and the
+    register's point is kept where both have a number. Sources: `docs/DATA-SOURCES.md`.
   - `<key>` is a word prefix, at least three characters. A row is filed under every word of its
     name (and the distinctive words of its street); a street under its distinctive words
     ("main" for "North Main Street"). `find/keys/<c>.json` and `addr/keys/<c>.json` map each key
     starting with `c` to its row count, or `-1` when its shard was over 250 KB and was split into
     longer keys (words exactly that long are under `<key>_`). The app looks up the keys for the
     words typed and fetches the smallest shard. A word too common to split ("church") keeps
-    its best-ranked rows only.
+    its best-ranked rows only; in `addr`, a word whose rows weigh over 2 MB ("creek") keeps only
+    the streets filed under no lighter word (`WORD_CAP`).
   - Street abbreviations (`st`, `rd`, `n`, …) are spelled out on both sides: `STREET_WORDS` in
     `find.py` and `geocode.ts` must match. Apostrophes join words ("McDonald's" = mcdonalds).
   - Sizes (2026-12-02): GB 1.05M named things, 5.15M addresses on 255k streets, 26k files,
     about 500 MB raw; South Carolina 141k named things, 858k addresses on 60k streets, 8.5k
     files, 100 MB raw. Built in 7 min (GB) and 45 s (SC), most of it the single osmium pass.
+    South Carolina with its 911 points (2026-12-03b): 3.0M points and 858k OSM addresses on 460k
+    street rows, 10.3k addr files, 273 MB raw; largest `oak_` 1.7 MB; geocode step 4 min.
 
 Coordinates, map links (Google, Apple, OpenStreetMap, Bing, `geo:`) and Plus Codes need no
 data: `app/src/coords.ts` reads them. Short links (`maps.app.goo.gl`) can't be followed
@@ -231,7 +238,7 @@ fonts/sprites), walk 207 MB, cycle 145 MB, drive 78 MB, zones 53 MB, geocode 15 
 ## South Carolina (`us-sc`)
 
 The first US state. Adapter: `pipeline/hah/regions/us_sc.py` (everything that is South
-Carolina's is in its `STATE` block). First full build 2026-11-30; not yet published.
+Carolina's is in its `STATE` block). Live since 2026-11-30.
 
 ### Extent
 

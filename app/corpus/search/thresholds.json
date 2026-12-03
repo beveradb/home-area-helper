@@ -15,11 +15,11 @@
     "postcode": 0.98
   },
   "us-sc": {
-    "all": 0.82,
-    "address-google": 0.79,
-    "address": 0.8,
-    "address-typed": 0.83,
-    "address-street-only": 0.82,
+    "all": 0.88,
+    "address-google": 0.85,
+    "address": 0.85,
+    "address-typed": 0.9,
+    "address-street-only": 0.85,
     "zip": 0.98
   }
 }

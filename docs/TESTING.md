@@ -33,7 +33,7 @@ printf 'q1\nq2\n' | npx tsx scripts/find.ts gb --json -
 
 **The corpus** (`app/corpus/search/README.md`): about a thousand GB and 640 South Carolina
 queries, with answers from sources that aren't in the index (Land Registry addresses, OS Open
-Names, the South Carolina 911 address points). It prints a scorecard per kind of query and fails
+Names, the South Carolina 911 address points of two counties kept out of the index). It prints a scorecard per kind of query and fails
 when a kind drops below its floor in `thresholds.json`, or when any search throws.
 
 ```sh
@@ -71,5 +71,7 @@ summarised in `docs/sessions/2026-Q4/2026-12-02-real-world-testing.md`.
 
 - No live calls to third parties in CI except the data host and the site itself; listings and
   Turnstile stay stubbed in the fixture e2e.
-- Don't use a source that's in the index as an answer key (OpenStreetMap, Census TIGER).
+- Don't use a source that's in the index as an answer key (OpenStreetMap, Census TIGER). When a
+  source used as a key goes into the index, hold part of it out first (as with SC's 911 points:
+  `app/corpus/search/README.md`).
 - Keep PR checks fast; real-data runs are nightly.

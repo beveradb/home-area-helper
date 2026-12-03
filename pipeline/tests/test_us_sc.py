@@ -178,9 +178,12 @@ def test_build_geocode_writes_zips_and_places(cache, tmp_path, monkeypatch):
 
     seen_bbox = []
     monkeypatch.setattr(tiger, "read_ranges", lambda bbox: seen_bbox.append(bbox) or [("Joan St", "29203", 609, 699, -0.25, 52.57, -0.24, 52.57)])
+    from hah import address_points
+    monkeypatch.setattr(address_points, "read_points", lambda ap, bbox: ([("Joan Street", "612", "Columbia", "29203", -0.245, 52.57)], 7))
     meta = us_sc.build_geocode(tmp_path)
     assert seen_bbox == [us_sc.REGION["bbox"]]
     assert meta["addressRanges"] == 1
+    assert meta["addressPoints"] == 1 and meta["addressPointsHeldOut"] == 7
     assert meta["postcodes"] == 1 and meta["outwards"] == 1 and meta["names"] > 0
     assert json.loads((tmp_path / "geocode/pc/294.json").read_text()) == {"29401": [-79.93543, 32.77931]}
     assert json.loads((tmp_path / "geocode/geocode-meta.json").read_text()) == meta

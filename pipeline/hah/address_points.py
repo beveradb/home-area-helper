@@ -1,0 +1,172 @@
+"""Address points: one point per front door or driveway, from a public address register.
+
+OpenStreetMap maps only some addresses (858k in the South Carolina region, perhaps a third of
+them) and Census ranges only estimate where a number falls along its block. Where a government
+publishes its address points, they go into the street index (``find.group_streets``) beside OSM's,
+so "4 Oak Hill Ct, Sumter" lands on the house.
+
+A region names its file in an :class:`AddressPoints` (see ``regions/us_sc.py``). Two schemas:
+
+- ``nena``: the NENA NG911 GIS data model (NENA-STA-006), which US states' 911 address points
+  follow (``Add_Number``, ``St_Name``, ``St_PosTyp``, ``Post_Comm``, ``Post_Code``, ...). Read
+  from a file geodatabase in a zip with ``ogr2ogr`` (once, into a CSV beside it in the cache).
+- ``openaddresses``: OpenAddresses' processed output (``number``, ``street``, ``city``,
+  ``postcode``, with ``LON``/``LAT``), the same columns for every country it collects.
+
+Units ("Apt 3") are dropped: the index holds a point per number per street.
+
+``hold_out`` keeps some areas out of the index so the search corpus can be graded against
+points the index has never seen (``docs/TESTING.md``, "Rules"; ``app/corpus/search/README.md``).
+"""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import re
+import shutil
+import subprocess
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from .sources import Source, fetch
+
+# (street, number, city, postcode, lon, lat): the shape of OSM's addresses in find.collect
+Point = tuple[str, str, str, str, float, float]
+
+#: the NENA fields read, in order (street name parts, then the rest)
+NENA_STREET = ("St_PreMod", "St_PreDir", "St_PreTyp", "St_PreSep", "St_Name", "St_PosTyp", "St_PosDir", "St_PosMod")
+NENA_FIELDS = ("AddNum_Pre", "Add_Number", "AddNum_Suf", "Unit", *NENA_STREET, "Inc_Muni", "Uninc_Comm", "Post_Comm",
+               "Post_Code", "County")
+
+
+@dataclass(frozen=True)
+class AddressPoints:
+    source: Source
+    schema: str  # "nena" or "openaddresses"
+    #: inside the zip: the geodatabase and its layer (nena)
+    layer: str = ""
+    gdb: str = ""
+    #: column -> values (upper case) left out of the index: the answer key's areas
+    hold_out: dict[str, frozenset[str]] = field(default_factory=dict)
+    #: where the town is, first filled one wins (nena). States add their own columns: South
+    #: Carolina's ``City`` is filled for 98% of points, NENA's ``Post_Comm`` for a third.
+    city_fields: tuple[str, ...] = ("Post_Comm", "Inc_Muni", "Uninc_Comm")
+
+
+def title(s: str) -> str:
+    """'ASHWELLS ROAD' -> 'Ashwells Road' (keeps 'McDonald', '9th', "O'Neill's")."""
+    out = s.title()
+    out = re.sub(r"\bMc([a-z])", lambda m: "Mc" + m.group(1).upper(), out)
+    out = re.sub(r"\b(\d+)(St|Nd|Rd|Th)\b", lambda m: m.group(1) + m.group(2).lower(), out)
+    return re.sub(r"'S\b", "'s", out)
+
+
+def _v(r: dict, k: str) -> str:
+    v = (r.get(k) or "").strip()
+    return "" if v.lower() == "null" else v
+
+
+def nena_street(r: dict, abbreviate: dict[str, str] | None = None) -> str:
+    """NENA street parts joined and title-cased: 'NORTH' 'GREENWOOD' 'AVENUE' -> 'North Greenwood
+    Avenue' (or, given USPS abbreviations for directions and types, 'N Greenwood Ave')."""
+    parts: list[str] = []
+    fields = [(f, _v(r, f)) for f in NENA_STREET]
+    for i, (f, v) in enumerate(fields):
+        # Horry County fills St_PreMod with the name's first letters ("LAM" before "LAMPWICK")
+        later = [w.upper() for _, w in fields[i + 1:] if w]
+        if not v or (f == "St_PreMod" and any(w.startswith(v.upper()) for w in later)):
+            continue
+        if abbreviate and f in ("St_PreDir", "St_PosTyp", "St_PosDir") and v.upper() in abbreviate:
+            parts.append(abbreviate[v.upper()])
+        else:
+            parts.append(title(v))
+    return " ".join(parts)
+
+
+def nena_number(r: dict) -> str:
+    return f"{_v(r, 'AddNum_Pre')}{_v(r, 'Add_Number')}{_v(r, 'AddNum_Suf')}".replace(" ", "")
+
+
+#: what NENA files put where there is no town
+NOT_A_TOWN = {"UNINCORPORATED", "INCORPORATED", "UNKNOWN", "NONE", "COUNTY"}
+
+
+def nena_city(r: dict, fields: tuple[str, ...] = ("Post_Comm", "Inc_Muni", "Uninc_Comm")) -> str:
+    """The postal town people write after the street, else the municipality or community."""
+    for f in fields:
+        v = _v(r, f)
+        if v and v.upper() not in NOT_A_TOWN:
+            return title(v)
+    return ""
+
+
+def nena_csv(ap: AddressPoints) -> Path:
+    """The geodatabase's points as a CSV in WGS84 (``X``, ``Y`` and NENA_FIELDS), made once with
+    ogr2ogr beside the downloaded zip."""
+    zipped = fetch(ap.source)
+    fields = list(dict.fromkeys([*NENA_FIELDS, *ap.city_fields]))
+    # named after the columns it holds: a region asking for another column gets a new CSV
+    tag = hashlib.sha1(",".join(fields).encode()).hexdigest()[:8]
+    out = zipped.with_name(f"{zipped.stem}.{tag}.csv")
+    if out.exists() and out.stat().st_size > 0 and out.stat().st_mtime >= zipped.stat().st_mtime:
+        return out
+    if not shutil.which("ogr2ogr"):
+        raise RuntimeError("ogr2ogr (GDAL) is needed to read address points: brew install gdal")
+    tmp = out.with_name(out.name + ".partial.csv")
+    try:
+        subprocess.run(["ogr2ogr", "-f", "CSV", "-t_srs", "EPSG:4326", "-lco", "GEOMETRY=AS_XY", str(tmp),
+                        f"/vsizip/{zipped}/{ap.gdb}", ap.layer, "-select", ",".join(fields)], check=True)
+        tmp.replace(out)
+    finally:
+        tmp.unlink(missing_ok=True)
+    return out
+
+
+def _held(r: dict, hold_out: dict[str, frozenset[str]]) -> bool:
+    return any((r.get(k) or r.get(k.upper()) or "").strip().upper() in vs for k, vs in hold_out.items())
+
+
+def parse_rows(rows, schema: str, bbox: list[float], hold_out: dict[str, frozenset[str]] | None = None,
+               city_fields: tuple[str, ...] = ("Post_Comm", "Inc_Muni", "Uninc_Comm")) -> tuple[list[Point], int]:
+    """The points inside ``bbox`` with a number and a street, and how many were held out."""
+    w, s, e, n = bbox
+    out: list[Point] = []
+    held = 0
+    for r in rows:
+        if hold_out and _held(r, hold_out):
+            held += 1
+            continue
+        try:
+            lon, lat = (float(r["X"]), float(r["Y"])) if schema == "nena" else (float(r["LON"]), float(r["LAT"]))
+        except (KeyError, TypeError, ValueError):
+            continue
+        if not (w <= lon <= e and s <= lat <= n):
+            continue
+        if schema == "nena":
+            if not _v(r, "St_Name"):
+                continue  # a type ("Drive") with no name
+            number, street, city, code = nena_number(r), nena_street(r), nena_city(r, city_fields), _v(r, "Post_Code")
+            code = code if re.fullmatch(r"\d{5}(-?\d{4})?", code) else ""  # "0" where unknown
+            code = code[:5]
+        else:
+            number, street, city, code = _v(r, "NUMBER"), title(_v(r, "STREET")), title(_v(r, "CITY")), _v(r, "POSTCODE")
+        if not number or not street or not any(ch.isdigit() for ch in number):
+            continue
+        out.append((street, number, city, code, round(lon, 5), round(lat, 5)))
+    return out, held
+
+
+def read_points(ap: AddressPoints, bbox: list[float]) -> tuple[list[Point], int]:
+    """A region's address points, less those held out (and how many were)."""
+    if ap.schema == "nena":
+        path = nena_csv(ap)
+    elif ap.schema == "openaddresses":
+        path = fetch(ap.source)
+    else:
+        raise ValueError(f"unknown address point schema {ap.schema!r}")
+    with open(path, encoding="utf-8", newline="") as f:
+        reader = csv.DictReader(f)
+        if ap.schema == "openaddresses":
+            reader = ({k.upper(): v for k, v in r.items()} for r in reader)
+        return parse_rows(reader, ap.schema, bbox, ap.hold_out, ap.city_fields)

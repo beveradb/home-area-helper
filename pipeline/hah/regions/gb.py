@@ -126,6 +126,7 @@ ATTRIBUTION = [
     {"text": "Scottish Index of Multiple Deprivation 2020v2 (Scottish Government, OGL v3)",
      "url": "https://www.gov.scot/collections/scottish-index-of-multiple-deprivation-2020/"},
     {"text": "Contains ONS and OS data © Crown copyright and database right (OGL v3)"},
+    {"text": "Contains Royal Mail data © Royal Mail copyright and database right (Code-Point Open)"},
     {"text": "Walkability: homearea.info's own score from OpenStreetMap (ODbL), calibrated against Walk Score® in Austin, TX"},
 ]
 PORTALS = ["zoopla", "rightmove", "onthemarket"]
