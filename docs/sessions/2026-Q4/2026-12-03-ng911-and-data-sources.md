@@ -70,9 +70,9 @@ it found were filled.
 - Peak memory for the SC geocode step is now 4.2 GB (was 2.9 GB), and it takes 4 min.
 
 ## Open threads & next steps
-- **Needs Andrew:** HM Land Registry Price Paid terms allow the address fields for personal or
+- **Decided:** HM Land Registry Price Paid terms allow the address fields for personal or
   non-commercial use, or for property-price services. The GB corpus commits 300 of them to the
-  public repo (DATA-SOURCES.md has it as undecided).
+  public repo, and Andrew decided to keep them there (2026-12-03, recorded in DATA-SOURCES.md).
 - Doc contradictions the catalogue found, still open: roadmap 05's GB basemap size, the
   two-versus-three versions kept, `COUNTRY_PART` in ADDING-A-REGION §4, the listings design spec's
   HomeHarvest route.

@@ -531,9 +531,8 @@ Census TIGER are in the index, so neither may grade search.
   means postcode, house number or name, flat, street, locality, town, district and county.
 - **What that means for us:** the 300 sampled addresses are committed to this public repo as test
   cases. A free, non-commercial hobby project reads as "non-commercial use", but publishing them in
-  a public repo is a redistribution the passage doesn't name. **Andrew hasn't decided this**; if in
-  doubt, keep the GB address cases out of the repo and read them from `hah-data-cache` (as the
-  2026-12-02 session offered for the SC points). Never put Price Paid addresses in the index.
+  a public repo is a redistribution the passage doesn't name. **Andrew decided (2026-12-03) to keep
+  them in the repo.** Never put Price Paid addresses in the index.
 - **Gaps:** England and Wales only (no Scotland); only homes that sold; a postcode point isn't
   the door.
 
