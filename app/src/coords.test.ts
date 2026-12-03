@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { decodePlusCode, encodePlusCode, parsePlace, recoverPlusCode } from "./coords";
+import { decodePlusCode, encodePlusCode, osgbToWgs84, parsePlace, recoverPlusCode } from "./coords";
 
 const at = (text: string) => {
   const p = parsePlace(text);
@@ -131,4 +131,64 @@ describe("edge cases (second review)", () => {
     expect(parsePlace("geo:0,0?q=34,-81(Columbia)")).toEqual({ kind: "point", at: [-81, 34], label: "Columbia" });
     expect(parsePlace("geo:0,0?q=1620+College+St")).toEqual({ kind: "text", text: "1620 College St" });
   });
+});
+
+// From the 2026-12-02 adversarial backlog (docs/handoff/2026-12-02-search-failures/).
+describe("more ways people write a place", () => {
+  const point = (text: string) => {
+    const p = parsePlace(text);
+    return p?.kind === "point" ? p.at : null;
+  };
+
+  test("coordinates in brackets, with decimal commas, or labelled", () => {
+    expect(point("[34.00037, -81.03272]")).toEqual([-81.03272, 34.00037]);
+    expect(point("51,5007 -0,1246")).toEqual([-0.1246, 51.5007]);
+    expect(point("Latitude: 34.00037 Longitude: -81.03272")).toEqual([-81.03272, 34.00037]);
+    expect(point("lat 34.00037 lng -81.03272")).toEqual([-81.03272, 34.00037]);
+    expect(point("lng -81.03272, lat 34.00037")).toEqual([-81.03272, 34.00037]);
+    // a longitude without its sign may have lost it: flagged, for the region to decide
+    expect(parsePlace("34.00037, 81.03272")).toMatchObject({ bare: true });
+    expect(parsePlace("34.00037, -81.03272")).not.toHaveProperty("bare");
+  });
+
+  test("OS grid references and eastings and northings", () => {
+    for (const ref of ["TQ 30270 79641", "TQ302796", "TQ 302 796", "530270 179641", "530270, 179641"]) {
+      const p = point(ref)!;
+      expect(p[0], ref).toBeCloseTo(-0.1246, 2);
+      expect(p[1], ref).toBeCloseTo(51.5007, 2);
+    }
+    // Ben Nevis: NN 166 712
+    expect(point("NN 166 712")![1]).toBeCloseTo(56.797, 2);
+    // postcode districts aren't grid squares
+    expect(parsePlace("SO14")).toBeNull();
+    expect(parsePlace("NE12")).toBeNull();
+    // Big Ben's clock tower, 530268 179638, is at 51.50073, -0.12463 in WGS84 (the datum shift
+    // from OSGB36 is about 100 m here: without it this would fail)
+    const [lng, lat] = osgbToWgs84(530268, 179638)!;
+    expect(Math.abs(lat - 51.50073) * 111_000).toBeLessThan(6);
+    expect(Math.abs(lng + 0.12463) * 69_000).toBeLessThan(6);
+    expect(osgbToWgs84(-1, 0)).toBeNull();
+  });
+
+  test("more map sites' links", () => {
+    expect(point("https://www.waze.com/live-map/directions?to=ll.51.5007%2C-0.1246")).toEqual([-0.1246, 51.5007]);
+    expect(parsePlace("https://share.here.com/l/34.0003,-81.0327,State%20House?z=17")).toEqual({ kind: "point", at: [-81.0327, 34.0003], label: "State House" });
+    expect(point("https://wego.here.com/?map=34.0003,-81.0327,17,normal")).toEqual([-81.0327, 34.0003]);
+    expect(point("https://www.google.com/maps/dir/Current+Location/34.0003,-81.0331")).toEqual([-81.0331, 34.0003]);
+    expect(point("https://www.openstreetmap.org/directions?route=%3B34.00037%2C-81.03272")).toEqual([-81.03272, 34.00037]);
+  });
+
+  test("listing links are read as the address in them", () => {
+    expect(parsePlace("https://www.zillow.com/homedetails/1100-Gervais-St-Columbia-SC-29201/12345678_zpid/")).toEqual({ kind: "text", text: "1100 Gervais St Columbia SC 29201" });
+    expect(parsePlace("https://www.redfin.com/SC/Columbia/1100-Gervais-St-29201/home/12345678")).toEqual({ kind: "text", text: "1100 Gervais St, Columbia, SC 29201" });
+    expect(parsePlace("https://www.realtor.com/realestateandhomes-detail/1100-Gervais-St_Columbia_SC_29201_M00000-00000")).toEqual({ kind: "text", text: "1100 Gervais St, Columbia, SC 29201" });
+    // a listing site's other pages aren't places
+    expect(parsePlace("https://www.zillow.com/columbia-sc/")).toBeNull();
+  });
+});
+
+test("a listing link's flat or unit isn't part of the street or the town", () => {
+  expect(parsePlace("https://www.zillow.com/homedetails/1100-Gervais-St-APT-2-Columbia-SC-29201/1_zpid/")).toEqual({ kind: "text", text: "1100 Gervais St Columbia SC 29201" });
+  expect(parsePlace("https://www.realtor.com/realestateandhomes-detail/1100-Gervais-St_Apt-2_Columbia_SC_29201_M1-2")).toEqual({ kind: "text", text: "1100 Gervais St, Columbia, SC 29201" });
+  expect(parsePlace("SC 2920", { grid: false })).toBeNull();
 });

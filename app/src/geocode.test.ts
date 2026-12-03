@@ -475,11 +475,17 @@ describe("from the code review (2026-12-02)", () => {
 describe("query clean-up", () => {
   test("country and state parts after a comma are dropped, the first part never is", async () => {
     const { cleanQuery, splitAddress } = await import("./geocode");
-    expect(cleanQuery("1620 College St, Columbia, SC 29208, USA")).toBe("1620 College St, Columbia");
+    const sc = { name: "South Carolina", abbr: "SC" };
+    expect(cleanQuery("1620 College St, Columbia, SC 29208, USA", sc)).toBe("1620 College St, Columbia");
+    expect(cleanQuery("1620 College St, Columbia, SC 29208, USA")).toBe("1620 College St, Columbia, SC"); // no state: only the country goes
+    expect(cleanQuery("612 joan st columbia s.c.", sc)).toBe("612 joan st columbia");
+    expect(cleanQuery("Grantchester nr Cambridge")).toBe("Grantchester, Cambridge");
+    expect(cleanQuery("Shaw AFB")).toBe("Shaw air force base");
     expect(cleanQuery("10 Downing St, London SW1A 2AA, UK")).toBe("10 Downing St, London SW1A 2AA");
     expect(cleanQuery("South Carolina State University")).toBe("South Carolina State University");
-    expect(splitAddress("1620 College St, Columbia")).toEqual({ number: "1620", street: ["college", "street"], rest: ["columbia"] });
-    expect(splitAddress("Flat 2, 10a High St")).toEqual({ number: "10a", street: ["high", "street"], rest: [] }); // the flat is not a place
+    expect(splitAddress("1620 College St, Columbia")).toMatchObject({ number: "1620", street: ["college", "street"], rest: ["columbia"], parts: [["columbia"]] });
+    expect(splitAddress("1 Bishops Road, Whitchurch, Cardiff")?.parts).toEqual([["whitchurch"], ["cardiff"]]);
+    expect(splitAddress("Flat 2, 10a High St")).toMatchObject({ number: "10a", street: ["high", "street"], rest: [] }); // the flat is not a place
     expect(splitAddress("Flat 1, Regatta House, 21 Atlantis Avenue, London")?.rest).toEqual(["london"]); // nor is the building
     expect(splitAddress("29401")).toBeNull();
   });

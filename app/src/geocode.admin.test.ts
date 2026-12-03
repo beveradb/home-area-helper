@@ -1,0 +1,254 @@
+/**
+ * Search-quality behaviour from the 2026-12-03 handoff (docs/handoff/2026-12-03-search-quality-handoff.md):
+ * counties and states in each place's context, kinds typed after a name, typos in streets, and
+ * more shapes of postcode, ZIP and coordinates. Each case comes from a real query in the
+ * adversarial backlog or the scored corpus.
+ */
+import { describe, expect, test } from "vitest";
+import { Geocoder } from "./geocode";
+
+const find = { find: "geocode/find/{key}.json", findKeys: "geocode/find/keys/{c}.json", addr: "geocode/addr/{key}.json", addrKeys: "geocode/addr/keys/{c}.json" };
+
+function geocoder(files: Record<string, unknown>, opts: ConstructorParameters<typeof Geocoder>[2] = {}) {
+  const fetchFn = (async (url: string) => {
+    const body = files[String(url).replace("https://data.test/r/", "")];
+    return { ok: body !== undefined, status: body === undefined ? 404 : 200, json: async () => body } as Response;
+  }) as unknown as typeof fetch;
+  return new Geocoder("https://data.test/r", fetchFn, opts);
+}
+
+describe("counties and districts (GB)", () => {
+  const files: Record<string, unknown> = {
+    "geocode/admin.json": {
+      areas: [
+        { names: ["South Gloucestershire"], show: "South Gloucestershire" },
+        { names: ["Highland"], show: "Highland", also: ["Comhairle na Gàidhealtachd"] },
+        { names: ["County of Herefordshire"], show: "County of Herefordshire" },
+        { names: ["Kent"], show: "Kent" },
+        { names: ["Cardiff"], show: "Cardiff", also: ["Caerdydd"] },
+        { names: ["Shropshire"], show: "Shropshire" },
+        { names: ["City of Edinburgh"], show: "City of Edinburgh" },
+      ],
+    },
+    "geocode/names/wi.json": [
+      ["Wick", "town", -3.09, 58.44, 7000, "", "", 1],
+      ["Wick", "village", -2.43, 51.45, 1000, "Bristol", "", 0],
+    ],
+    "geocode/names/wh.json": [
+      ["Whitchurch", "town", -2.68, 52.97, 9000, "", "", 5],
+      ["Whitchurch", "suburb", -3.22, 51.52, 5000, "Cardiff", "", 4],
+    ],
+    "geocode/names/bi.json": [["Bishopstone", "village", -2.85, 52.06, 1000, "Hereford", "", 2]],
+    "geocode/names/ba.json": [
+      ["Bath", "city", -2.36, 51.38, 90000, "", ""],
+      ["University of Bath", "university", -2.33, 51.38, 15000, "Bath", ""],
+    ],
+    "geocode/names/un.json": [["University of Bath", "university", -2.33, 51.38, 15000, "Bath", ""]],
+    "geocode/names/ed.json": [
+      ["Edinburgh", "city", -3.19, 55.95, 500000, "", "", 6],
+      ["Royal Infirmary of Edinburgh", "hospital", -3.135, 55.92, 8000, "Edinburgh", "", 6],
+    ],
+    "geocode/names/ro.json": [["Royal Infirmary of Edinburgh", "hospital", -3.135, 55.92, 8000, "Edinburgh", "", 6]],
+    "geocode/names/st.json": [["Staplehurst", "village", 0.55, 51.16, 1000, "Maidstone", "", 3]],
+    "geocode/names/ca.json": [["Cardiff", "city", -3.18, 51.48, 360000, "", "Caerdydd", 4]],
+    "geocode/find/keys/r.json": { roy: 1 },
+    "geocode/find/roy.json": [["The Royal Oak", "Pub", -3.186, 55.947, 50, "Infirmary Street, Edinburgh", "", 6]],
+    "geocode/find/keys/i.json": { inf: 1 },
+    "geocode/find/inf.json": [["The Royal Oak", "Pub", -3.186, 55.947, 50, "Infirmary Street, Edinburgh", "", 6]],
+    "geocode/find/keys/s.json": { sta: 2 },
+    "geocode/find/sta.json": [
+      ["Stamford Bridge", "Stadium", -0.191, 51.481, 6000, "Fulham", ""],
+      ["Stamford Bridge", "Hamlet", -0.9, 53.99, 100, "York", ""],
+    ],
+    "geocode/find/keys/b.json": { bri: 1 },
+    "geocode/find/bri.json": [["Stamford Bridge", "Stadium", -0.191, 51.481, 6000, "Fulham", ""]],
+    "geocode/addr/keys/i.json": { ide: 1 },
+    "geocode/addr/ide.json": [["Iden Crescent", "Cranbrook, TN12", [["40", 0.555, 51.17]], [], 3]],
+    "geocode/addr/keys/b.json": { bis: 1 },
+    "geocode/addr/bis.json": [
+      ["Bishops Road", "Whitchurch, SY13", [["1", -2.69, 52.97]], [], 5],
+      ["Bishops Road", "Cardiff, CF14", [["1", -3.22, 51.52]], [], 4],
+    ],
+    "geocode/pc/SW1A.json": { SW1A0AA: [-0.1247, 51.4997], SW1A1AA: [-0.1419, 51.501] },
+    "geocode/pc/LS6.json": { LS61AA: [-1.57, 53.82], LS61AB: [-1.58, 53.83], LS62AA: [-1.6, 53.85] },
+    "geocode/pc/W1.json": { W1: [-0.14, 51.515] },
+    "geocode/pc/M14.json": { M146AA: [-2.22, 53.45] },
+    "geocode/names/ma.json": [["Manchester", "city", -2.24, 53.48, 500000, ""]],
+  };
+  const g = () => geocoder(files, { find, admin: "geocode/admin.json" });
+
+  test("a place named with its county is that place, and the county is shown", async () => {
+    const [first] = await g().search("Wick, South Gloucestershire");
+    expect(first).toMatchObject({ label: "Wick", at: [-2.43, 51.45], detail: "Village, near Bristol, South Gloucestershire" });
+    // without the county the bigger Wick still comes first, with its county to tell them apart
+    expect((await g().search("Wick"))[0].detail).toBe("Town, Highland");
+  });
+
+  test("county words people add or leave out", async () => {
+    expect((await g().search("Bishopstone, County of Herefordshire"))[0]).toMatchObject({ label: "Bishopstone" });
+    expect((await g().search("Bishopstone Herefordshire"))[0]).toMatchObject({ label: "Bishopstone" });
+  });
+
+  test("a street's county stands in for its town; each comma part may name the town", async () => {
+    expect((await g().search("40 Iden Crescent, Staplehurst, Kent"))[0]).toMatchObject({ label: "40 Iden Crescent" });
+    const r = await g().search("1 Bishops Road, Whitchurch, Cardiff");
+    expect(r[0], JSON.stringify(r)).toMatchObject({ label: "1 Bishops Road", at: [-3.22, 51.52] });
+  });
+
+  test("a kind word: 'Bath uni' is the university, not Bath", async () => {
+    expect((await g().search("Bath uni"))[0].label).toBe("University of Bath");
+    expect((await g().search("Stamford Bridge stadium"))[0]).toMatchObject({ label: "Stamford Bridge", at: [-0.191, 51.481] });
+  });
+
+  test("a word found only in a street's name doesn't make a strong match", async () => {
+    // the Royal Oak is on Infirmary Street: still the hospital first
+    expect((await g().search("Edinburgh Royal Infirmary"))[0].label).toBe("Royal Infirmary of Edinburgh");
+  });
+
+  test("postcodes as people write them", async () => {
+    expect((await g().search("SW1A OAA"))[0]).toMatchObject({ label: "SW1A 0AA", kind: "postcode" });
+    expect((await g().search("sw1a-1aa"))[0]).toMatchObject({ label: "SW1A 1AA" });
+    // a sector: the middle of LS6 1's postcodes
+    const sector = (await g().search("LS6 1"))[0];
+    expect(sector).toMatchObject({ label: "LS6 1", detail: "Postcode sector" });
+    expect(sector.at[0]).toBeCloseTo(-1.575, 5);
+    // Central London's districts by their parent ("W1"), and a district with its town
+    expect((await g().search("W1"))[0]).toMatchObject({ label: "W1", at: [-0.14, 51.515] });
+    expect((await g().search("M14 Manchester"))[0]).toMatchObject({ label: "M14", detail: "Postcode district" });
+  });
+
+  test("an OS grid reference is a point", async () => {
+    const [r] = await g().search("TQ 30270 79641");
+    expect(r.kind).toBe("point");
+    expect(r.at[0]).toBeCloseTo(-0.1246, 3);
+    expect(r.at[1]).toBeCloseTo(51.5007, 3);
+  });
+});
+
+describe("a US region: the home state, ZIPs, typos", () => {
+  const files: Record<string, unknown> = {
+    "geocode/admin.json": {
+      areas: [
+        { names: ["Georgetown County", "South Carolina"], show: "Georgetown County", also: ["SC"] },
+        { names: ["Chatham County"], show: "Chatham County", away: true },
+        { names: ["Richland County", "South Carolina"], show: "Richland County", also: ["SC"] },
+        { names: [], away: true },
+      ],
+    },
+    "geocode/names/ge.json": [
+      ["Georgetown", "town", -81.23, 31.98, 20050, "Pooler", "", 1],
+      ["Georgetown", "town", -79.29, 33.37, 20050, "", "", 0],
+    ],
+    "geocode/names/cl.json": [["Clemson University", "university", -82.84, 34.67, 15000, "", "", 2]],
+    "geocode/names/co.json": [["Columbia", "city", -81.035, 34.0, 139698, "", "", 2]],
+    "geocode/find/keys/c.json": { cla: 1, cle: 1, col: 1 },
+    "geocode/find/cla.json": [],
+    "geocode/find/col.json": [],
+    "geocode/find/cle.json": [["University Terrace", "Residential area", -82.83, 34.68, 300, "Clemson", "", 2]],
+    "geocode/find/keys/u.json": { uni: 1 },
+    "geocode/find/uni.json": [["University Terrace", "Residential area", -82.83, 34.68, 300, "Clemson", "", 2]],
+    "geocode/find/keys/b.json": { bmw: 1 },
+    "geocode/find/bmw.json": [["BMW Group Plant Spartanburg", "Factory", -82.18, 34.9, 800, "Greer", "", 2]],
+    "geocode/addr/keys/c.json": { col: -1, coll: -1, colla: 1, colle: 22, cola: 1, cir: 2 },
+    "geocode/addr/cir.json": [
+      ["Circle Drive", "Columbia, 29201", [["12", -81.01, 33.99]], [], 2],
+      ["Cirencester Road", "Columbia, 29201", [["12", -81.02, 33.99]], [], 2],
+    ],
+    "geocode/addr/colla.json": [["Collage Way", "Aiken, 29801", [["", -81.7, 33.56]], [], 2]],
+    // "college" is common, "collage" rare (one street): a typo for the common one
+    "geocode/addr/colle.json": [
+      ["College Street", "Columbia, 29201", [["1600", -81.0244, 33.9984]], [], 2],
+      ...Array.from({ length: 21 }, (_, i) => [`College Avenue`, `Town ${i}, 29631`, [["", -82.83 + i / 10, 34.68]], [], 2]),
+    ],
+    "geocode/addr/cola.json": [["Cola Road", "Gaston, 29053", [["", -81.1, 33.8]], [], 2]],
+    "geocode/addr/keys/s.json": { sun: 2 },
+    "geocode/addr/sun.json": [
+      ["Sunset Drive", "Athens, 30606", [["", -83.4, 33.95]], [], 3],
+      ["Sunset Drive", "Longs, 29568", [["", -78.73, 33.93]], [], 0],
+    ],
+    "geocode/addr/keys/g.json": { gre: 2 },
+    "geocode/addr/gre.json": [
+      ["Grove Street", "Columbia, 29201", [["1620", -81.02, 33.99]], [], 2],
+      ["Green Street", "Columbia, 29201", [["1620", -81.03, 33.99]], [], 2],
+    ],
+    "geocode/pc/292.json": { "29201": [-81.03, 33.98] },
+  };
+  const g = () =>
+    geocoder(files, {
+      postcode: "us-zip",
+      locale: "en-US",
+      find,
+      admin: "geocode/admin.json",
+      state: { name: "South Carolina", abbr: "SC" },
+      bbox: [-83.9, 31.6, -78, 35.7],
+    });
+
+  test("of two places with one name, the one in the home state comes first", async () => {
+    expect((await g().search("Georgetown, SC"))[0]).toMatchObject({ at: [-79.29, 33.37], detail: "Town, Georgetown County" });
+    expect((await g().search("Georgetown"))[0].at).toEqual([-79.29, 33.37]);
+  });
+
+  test("and of two streets: Sunset Drive in Athens, Georgia comes after the one at home", async () => {
+    const r = await g().search("Sunset Drive");
+    expect(r[0].detail).toContain("Longs");
+  });
+
+  test("a town typed before a name doesn't make a loose match strong", async () => {
+    expect((await g().search("Clemson University Clemson SC"))[0].label).toBe("Clemson University");
+  });
+
+  test("ZIP codes with the state or 'zip' before them", async () => {
+    expect((await g().search("SC 29201"))[0]).toMatchObject({ label: "29201", kind: "postcode" });
+    expect((await g().search("zip 29201"))[0]).toMatchObject({ label: "29201", kind: "postcode" });
+  });
+
+  test("a kind typed after a name: 'BMW plant'", async () => {
+    expect((await g().search("BMW plant"))[0].label).toBe("BMW Group Plant Spartanburg");
+  });
+
+  test("a misspelt street is found, even when the misspelling is a rare real word", async () => {
+    expect((await g().search("Collage St Columbia"))[0]).toMatchObject({ label: "College Street" });
+  });
+
+  test("an abbreviation still being typed may be another word: '12 Cir'", async () => {
+    const labels = (await g().search("12 Cir")).map((r) => r.label);
+    expect(labels).toContain("12 Circle Drive");
+    expect(labels).toContain("12 Cirencester Road");
+  });
+
+  test("coordinates with the longitude's minus sign forgotten are read onto the map", async () => {
+    expect((await g().search("34.00037, 81.03272"))[0]).toMatchObject({ kind: "point", at: [-81.03272, 34.00037] });
+  });
+
+  test("a listing link is searched as its address", async () => {
+    const r = await g().search("https://www.zillow.com/homedetails/1600-College-St-Columbia-SC-29201/12345678_zpid/");
+    expect(r[0]).toMatchObject({ label: "1600 College Street", kind: "address" });
+  });
+});
+
+describe("from the code review", () => {
+  test("'M6 services' is not postcode district M6; 'M14 Manchester' still is", async () => {
+    const files: Record<string, unknown> = {
+      "geocode/pc/M6.json": { M66AA: [-2.3, 53.49] },
+      "geocode/pc/M14.json": { M146AA: [-2.22, 53.45] },
+      "geocode/names/ma.json": [["Manchester", "city", -2.24, 53.48, 500000, ""]],
+      "geocode/find/keys/s.json": { ser: 1 },
+      "geocode/find/ser.json": [["Hilton Park Services", "Services", -2.05, 52.64, 2000, "", "M6 services"]],
+    };
+    const g = geocoder(files, { find });
+    expect((await g.search("M6 services")).map((r) => r.kind)).not.toContain("postcode");
+    expect((await g.search("M14 Manchester"))[0]).toMatchObject({ label: "M14", kind: "postcode" });
+  });
+
+  test("a ZIP being typed in a US region is never a GB grid square", async () => {
+    const g = geocoder({}, { postcode: "us-zip", bbox: [-83.9, 31.6, -78, 35.7] });
+    expect((await g.search("SC 2920")).some((r) => r.kind === "point")).toBe(false);
+  });
+
+  test("a long run of spaces doesn't make the ZIP check slow", async () => {
+    const g = geocoder({}, { postcode: "us-zip" });
+    const t0 = Date.now();
+    await g.search(`a${" ".repeat(50_000)}b`);
+    expect(Date.now() - t0).toBeLessThan(1000);
+  });
+});

@@ -121,9 +121,15 @@ The UI is "Guided cards" (see `PRODUCT.md`, `DESIGN.md` and
   `FEATURED_INDICATORS` picks which show before "More detail".
 - **Place search** (`PlaceSearch.tsx`, `geocode.ts`, `coords.ts`): one box takes what people
   copy from a map app: an address, a business or building, a postcode or ZIP code, a town,
-  coordinates, a map link or a Plus Code. All of it is read from the region's own files (see
-  DATA.md `geocode/`), with nearer matches first when the search already has a place or a
-  zoomed-in map. When nothing matches, the other regions are searched (`data/elsewhere.ts`)
+  coordinates, a map link or a Plus Code, an OS grid reference, or a Zillow, Redfin or
+  Realtor.com listing link (read as the address in it). All of it is read from the region's own
+  files (see DATA.md `geocode/`), with nearer matches first when the search already has a place
+  or a zoomed-in map. A town part may name the place's county or district ("Wick, South
+  Gloucestershire"), and each comma part is tried as the town; in a US region a place in the
+  home state wins a tie with one over the state line. A word naming a kind of thing may stand
+  in for one in the name ("Stamford Bridge stadium", "Bath uni", "BMW plant"). When nothing
+  matches well, misspelt words are put right from the words in the index files they'd be in
+  ("Collage St", "Picadilly Circus"), and place names within an edit or two ("Cheltnam"). When nothing matches, the other regions are searched (`data/elsewhere.ts`)
   and a match is offered with "Switch to <region>", which moves the search there with that
   place filled in. "Use where I am now" asks the browser for a position.
 - **Why not here?** (`CheckSheet.tsx`, `explain.ts`, `QueryEngine.explain`): once there's an

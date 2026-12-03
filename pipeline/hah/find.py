@@ -33,7 +33,8 @@ from pathlib import Path
 
 import osmium
 
-from .geocode import CONTEXT_KINDS, PLACE_RANK, POI_RANK, _PlaceHandler, alt_names, normalise
+from .admin import AdminAreas, write_admin
+from .geocode import CONTEXT_KINDS, PLACE_RANK, POI_RANK, _PlaceHandler, add_context, alt_names, normalise
 
 # Abbreviations people type, and the full words OSM uses. Keep in step with app/src/geocode.ts.
 STREET_WORDS = {
@@ -43,6 +44,7 @@ STREET_WORDS = {
     "mt": "mount", "trl": "trail", "xing": "crossing", "expy": "expressway", "fwy": "freeway",
     "n": "north", "s": "south", "e": "east", "w": "west",
     "ne": "northeast", "nw": "northwest", "se": "southeast", "sw": "southwest",
+    "ft": "fort", "pt": "point", "mtn": "mountain",
 }
 # Words that say what kind of street it is, or which way: never the word a street is filed under
 # when it has a better one.
@@ -52,14 +54,22 @@ GENERIC_STREET = {
     "expressway", "freeway", "walk", "row", "hill", "park", "view", "mews", "rise", "green", "loop",
     "run", "path", "pike", "alley", "north", "south", "east", "west", "northeast", "northwest",
     "southeast", "southwest", "old", "new", "the", "upper", "lower", "great", "little", "us", "sc",
-    "state", "route", "county", "of",
+    "state", "route", "county", "of", "heol", "ffordd", "stryd", "lon", "rhodfa",
 }
 STOP_WORDS = {"the", "of", "and", "at", "in", "on", "for", "a", "an", "de", "la", "le", "by"}
 
 # What a named thing is, from its tags, in the order checked. The value of the first key present
 # (made readable: "fast_food" -> "Fast food") is the kind shown beside the name.
 POI_KEYS = ["amenity", "shop", "office", "tourism", "leisure", "healthcare", "craft", "historic",
-            "aeroway", "club", "sport", "man_made", "emergency", "natural", "boundary", "building"]
+            "aeroway", "club", "sport", "man_made", "emergency", "natural", "boundary", "highway",
+            "military", "building", "industrial", "landuse"]
+# Keys where only some values name something people look for (everything else is skipped).
+ONLY_VALUES = {
+    "highway": {"services", "rest_area"},
+    # housing estates and US subdivisions and apartment complexes, bases, factories, retail parks
+    "landuse": {"residential", "military", "industrial", "retail", "commercial"},
+    "industrial": {"factory", "brewery", "distillery", "port", "shipyard"},
+}
 # Kinds too small or too many to be worth finding by name.
 SKIP_VALUES = {
     "amenity": {"bench", "waste_basket", "parking_space", "atm", "vending_machine", "bicycle_parking",
@@ -75,7 +85,7 @@ SKIP_VALUES = {
     "boundary": {"administrative", "census", "postal_code", "political", "statistical", "census_designated"},
     "building": {"house", "residential", "detached", "semidetached_house", "garage", "garages", "shed",
                  "terrace", "bungalow", "hut", "cabin", "farm_auxiliary", "barn", "roof", "static_caravan",
-                 "carport", "greenhouse", "houseboat", "apartments", "dormitory_room"},
+                 "carport", "greenhouse", "houseboat", "dormitory_room"},
     "historic": {"boundary_stone", "milestone", "memorial", "wayside_cross", "wayside_shrine", "tomb",
                  "grave"},
     "leisure": {"pitch", "picnic_table", "swimming_pool", "playground", "slipway", "firepit", "garden"},
@@ -94,15 +104,26 @@ KIND_RANK = {
     "community_centre": 300, "kindergarten": 300, "doctors": 300, "dentist": 150, "pharmacy": 150,
     "bus_station": 2_000, "ferry_terminal": 2_000, "beach": 500, "peak": 300, "water": 300,
     "office": 100, "company": 100, "government": 400, "industrial": 100, "commercial": 80,
-    "retail": 80, "yes": 60,
+    "retail": 80, "yes": 60, "services": 2_000, "rest_area": 300, "military": 3_000, "base": 3_000,
+    "airfield": 5_000, "barracks": 1_000, "residential": 300, "apartments": 300, "factory": 800,
+    "port": 1_000, "shipyard": 500, "brewery": 300, "distillery": 300,
 }
+# Labels clearer than the tag's value.
+VALUE_LABEL = {("landuse", "residential"): "Residential area", ("landuse", "military"): "Military base",
+               ("landuse", "industrial"): "Industrial area", ("landuse", "retail"): "Retail park",
+               ("landuse", "commercial"): "Business park", ("highway", "services"): "Services",
+               ("highway", "rest_area"): "Rest area", ("military", "base"): "Military base",
+               ("military", "airfield"): "Air base"}
+# Known to Wikipedia or Wikidata: what people mean when a name is shared ("Big Ben", "Selfridges").
+PROMINENT = 3_000
 # The tags people know a kind of building by, when building= is all there is.
 BUILDING_LABEL = {"yes": "Building", "university": "University building", "school": "School building",
                   "college": "College building", "hospital": "Hospital building", "church": "Church",
                   "commercial": "Commercial building", "office": "Office building", "retail": "Shop",
                   "industrial": "Industrial building", "public": "Public building", "civic": "Civic building",
                   "government": "Government building", "warehouse": "Warehouse", "hotel": "Hotel",
-                  "stadium": "Stadium", "train_station": "Station", "transportation": "Transport building"}
+                  "stadium": "Stadium", "train_station": "Station", "transportation": "Transport building",
+                  "apartments": "Apartments"}
 SHARD_BYTES = 250_000
 
 
@@ -124,6 +145,8 @@ def street_key_words(street: str) -> list[str]:
 
 
 def label_for(key: str, value: str) -> str:
+    if (key, value) in VALUE_LABEL:
+        return VALUE_LABEL[key, value]
     if key == "building":
         return BUILDING_LABEL.get(value, value.replace("_", " ").capitalize() + " building")
     if value == "yes":
@@ -140,13 +163,13 @@ def classify_poi(tags) -> tuple[str, int] | None:
         if not value or value == "no":
             continue
         value = value.split(";")[0].strip()
-        if value in SKIP_VALUES.get(key, ()):
+        if value in SKIP_VALUES.get(key, ()) or (key in ONLY_VALUES and value not in ONLY_VALUES[key]):
             return None
         if key == "boundary" and value not in ("national_park", "protected_area"):
             return None
         # a campus's buildings come after the campus itself
-        rank = 150 if key == "building" else KIND_RANK.get(value, 50)
-        return label_for(key, value), rank + (300 if "wikidata" in tags else 0)
+        rank = KIND_RANK.get(value, 150) if key == "building" and value == "apartments" else 150 if key == "building" else KIND_RANK.get(value, 50)
+        return label_for(key, value), rank + (PROMINENT if "wikidata" in tags or "wikipedia" in tags else 0)
     return None
 
 
@@ -170,6 +193,7 @@ class Collected:
         self.pois: list[list] = []  # [name, kind, lon, lat, rank, street, other names]
         self.addresses: list[tuple[str, str, str, str, float, float]] = []  # street, number, city, postcode, lon, lat
         self.ways: list[tuple[str, float, float]] = []  # named streets: name, and a point on them
+        self.junctions: dict[int, list] = {}  # motorway junction node id: [number, name, lon, lat, motorway]
 
 
 def prefilter(pbf: Path, work: Path) -> Path:
@@ -180,7 +204,8 @@ def prefilter(pbf: Path, work: Path) -> Path:
     # named after the source's full path as well as its name: two extracts called the same in
     # different folders (HAH_OSM_PBF) never share a cache
     tag = hashlib.sha1(str(pbf.resolve()).encode()).hexdigest()[:8]
-    out = work / f"{pbf.stem}.{tag}.find.osm.pbf"
+    # v2: motorway junctions and motorways kept too
+    out = work / f"{pbf.stem}.{tag}.find2.osm.pbf"
     if out.exists() and out.stat().st_mtime >= pbf.stat().st_mtime:
         return out
     work.mkdir(parents=True, exist_ok=True)
@@ -188,28 +213,48 @@ def prefilter(pbf: Path, work: Path) -> Path:
     # half-way never leaves a file the next build would trust
     tmp = out.with_name(out.name + ".partial.osm.pbf")
     try:
-        subprocess.run(["osmium", "tags-filter", "-O", "-o", str(tmp), str(pbf), "nwr/name", "nwr/addr:housenumber"],
-                       check=True)
+        subprocess.run(["osmium", "tags-filter", "-O", "-o", str(tmp), str(pbf), "nwr/name", "nwr/addr:housenumber",
+                        "n/highway=motorway_junction", "w/highway=motorway"], check=True)
         tmp.replace(out)
     finally:
         tmp.unlink(missing_ok=True)
     return out
 
 
-def collect(pbf: Path) -> Collected:
+def collect(pbf: Path, admin: AdminAreas | None = None) -> Collected:
     """One pass over the extract: places (for the gazetteer, now including multipolygons such as
-    campuses), named things and addresses. Closed ways arrive twice (as a way and as an area);
-    only the area is used."""
+    campuses), named things, addresses, motorway junctions and (into ``admin``) the boundaries
+    of counties and districts. Closed ways arrive twice (as a way and as an area); only the area
+    is used."""
     places = _PlaceHandler()
     c = Collected()
     fp = (osmium.FileProcessor(str(pbf), osmium.osm.NODE | osmium.osm.WAY | osmium.osm.RELATION)
-          .with_areas().with_filter(osmium.filter.KeyFilter("name", "addr:housenumber")))
+          .with_areas().with_filter(osmium.filter.KeyFilter("name", "addr:housenumber", "highway")))
     for obj in fp:
         if obj.is_relation():
             continue  # its area (multipolygons) is what has a shape
-        if obj.is_way() and obj.is_closed() and obj.tags.get("area") != "no":
-            continue  # the area made from it follows (area=no ways make none: they're read as ways)
         tags = obj.tags
+        hw = tags.get("highway")
+        if hw == "motorway_junction" and obj.is_node() and tags.get("ref") and obj.location.valid():
+            c.junctions[obj.id] = [tags["ref"], tags.get("name", ""), round(obj.location.lon, 5), round(obj.location.lat, 5), ""]
+            continue
+        if hw == "motorway" and obj.is_way() and tags.get("ref"):
+            # nodes come before ways in the file: the junctions on this motorway are known
+            for n in obj.nodes:
+                j = c.junctions.get(n.ref)
+                if j is not None and not j[4]:
+                    j[4] = tags["ref"].split(";")[0].strip()
+            if "name" not in tags:
+                continue
+        if admin is not None and obj.is_area():
+            level = admin.wants(tags)
+            if level is not None:
+                admin.add(obj, level)
+                continue
+        if obj.is_way() and obj.is_closed() and tags.get("area") != "no":
+            continue  # the area made from it follows (area=no ways make none: they're read as ways)
+        if "name" not in tags and "addr:housenumber" not in tags:
+            continue
         at = None
         kind = places.classify(tags) if "name" in tags else None
         if kind:
@@ -508,22 +553,85 @@ def write_sharded(rows: list[list], words_of, out_dir: Path, sort_key=None, limi
     return {"rows": len(rows), "shards": shards, "keys": len(keys), "largest": largest[0], "largestBytes": largest[1]}
 
 
-def build_find(pbf: Path, out_dir: Path, work: Path, prefiltered: bool = False, ranges=()) -> tuple[list[list], dict]:
-    """Collect from the extract and write ``find`` and ``addr``. Returns the places (for the
-    gazetteer, which the caller writes as before) and stats."""
-    c = collect(pbf if prefiltered else prefilter(pbf, work))
+def junction_rows(junctions: dict[int, list]) -> list[list]:
+    """Motorway junctions as named things: "M62 J26" (GB), "I 26 Exit 101" (US), with the other
+    ways people write them, and the junction's own name ("Chain Bar"), as other names. A
+    junction is mapped once per carriageway: those within 3 km of each other become one, at their
+    middle."""
+    groups: dict[tuple[str, str], list[list]] = defaultdict(list)
+    for number, name, lon, lat, road in junctions.values():
+        if not road:
+            continue
+        for g in groups[(road, number)]:
+            if abs(g[0][2] - lon) < 0.04 and abs(g[0][3] - lat) < 0.027:
+                g.append([number, name, lon, lat, road])
+                break
+        else:
+            groups[(road, number)].append([[number, name, lon, lat, road]])
+    out = []
+    for (road, number), gs in groups.items():
+        for g in gs:
+            lon = round(sum(j[2] for j in g) / len(g), 5)
+            lat = round(sum(j[3] for j in g) / len(g), 5)
+            name = next((j[1] for j in g if j[1]), "")
+            compact = road.replace("(M)", "M").replace(" ", "") if "(M)" in road else road
+            if re.match(r"(?:I|US|[A-Z]{2})[ -]\d", road):  # an interstate, US or state route
+                label, also = f"{road} Exit {number}", [f"Exit {number} {road}"]
+            else:
+                label, also = f"{road} J{number}", [f"{compact} Junction {number}", f"J{number} {compact}"]
+                if compact != road:
+                    also.append(f"{compact} J{number}")
+            if name:
+                also.append(name)
+            out.append([label, "Motorway junction", lon, lat, 2_000, "", "; ".join(also)])
+    return out
+
+
+def _row_point(row: list) -> tuple[float, float]:
+    """Where a street row is, for finding its county: an address on it, else its middle block."""
+    nums = row[2]
+    if nums:
+        n = nums[len(nums) // 2]
+        return n[1], n[2]
+    b = row[3][len(row[3]) // 2]
+    return (b[2] + b[4]) / 2, (b[3] + b[5]) / 2
+
+
+def build_find(pbf: Path, out_dir: Path, work: Path, prefiltered: bool = False, ranges=(),
+               admin: AdminAreas | None = None) -> tuple[list[list], dict]:
+    """Collect from the extract and write ``find``, ``addr`` and (given ``admin``) ``admin.json``.
+    Returns the places, with their context and admin areas, for the caller to write as the
+    gazetteer, and stats.
+
+    Rows gain their admin area's number (see admin.py) last: gazetteer and find rows at 7 (after
+    the other names, "" when there are none), street rows at 4 (after the ranges, [] when none)."""
+    c = collect(pbf if prefiltered else prefilter(pbf, work), admin)
     from .geocode import dedupe
 
     places = dedupe(c.places)
-    pois = finish_pois(c.pois, places)
+    if admin is not None:
+        places += admin.places(places)
+    add_context(places)
+    pois = finish_pois(c.pois + junction_rows(c.junctions), places)
+    streets = group_streets(c.addresses, places, ranges=ranges, ways=c.ways)
+    stats: dict = {}
+    if admin is not None:
+        rows = places + pois
+        pts = [(r[2], r[3]) for r in rows] + [_row_point(r) for r in streets]
+        ids, table = admin.assign([p[0] for p in pts], [p[1] for p in pts])
+        for r, i in zip(rows, ids):
+            del r[7:]
+            r += [""] * (7 - len(r)) + [i]
+        for r, i in zip(streets, ids[len(rows):]):
+            r += [[]] * (4 - len(r)) + [i]
+        stats = write_admin(table, out_dir)
     geo = out_dir / "geocode"
     # filed under its name's words and its street's distinctive ones (not the town's)
     find = write_sharded(pois, lambda r: key_words(r[0]) + (key_words(r[6]) if len(r) > 6 else []) + (street_key_words(r[5].split(",")[0]) if r[5] else []),
                          geo / "find", sort_key=lambda r: -r[4])
-    streets = group_streets(c.addresses, places, ranges=ranges, ways=c.ways)
     addr = write_sharded(streets, lambda r: street_key_words(r[0]), geo / "addr",
                          sort_key=lambda r: -(len(r[2]) + (len(r[3]) if len(r) > 3 else 0)), trim=False)
-    return places, {"findRows": find["rows"], "findShards": find["shards"], "addrStreets": addr["rows"],
+    return places, {**stats, "junctions": sum(1 for j in c.junctions.values() if j[4]), "findRows": find["rows"], "findShards": find["shards"], "addrStreets": addr["rows"],
                     "addrShards": addr["shards"], "addresses": len(c.addresses), "streetWays": len(c.ways),
                     "addressRanges": len(ranges), "addrLargestShard": f"{addr['largest']} ({addr['largestBytes'] // 1000} kB)",
                     "findLargestShard": f"{find['largest']} ({find['largestBytes'] // 1000} kB)"}

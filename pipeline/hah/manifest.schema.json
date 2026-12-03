@@ -93,6 +93,12 @@
           "required": ["find", "findKeys", "addr", "addrKeys"],
           "properties": {"find": {"type": "string"}, "findKeys": {"type": "string"}, "addr": {"type": "string"}, "addrKeys": {"type": "string"}}
         },
+        "admin": {"type": "string"},
+        "state": {
+          "type": "object",
+          "required": ["name", "abbr"],
+          "properties": {"name": {"type": "string"}, "abbr": {"type": "string"}}
+        },
         "near": {
           "type": "object",
           "required": ["path", "cellLon", "cellLat"],

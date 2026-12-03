@@ -85,6 +85,10 @@ export interface RegionManifest {
     near?: { path: string; cellLon: number; cellLat: number };
     /** Every other named thing and street addresses, from OSM (pipeline/hah/find.py). Optional. */
     find?: { find: string; findKeys: string; addr: string; addrKeys: string };
+    /** Which county, district or state each indexed place is in (pipeline/hah/admin.py). Optional. */
+    admin?: string;
+    /** A US region's home state: its name and abbreviation are dropped from the end of what's typed. */
+    state?: { name: string; abbr: string };
   };
   basemap: { file: string; glyphs: string; sprite: string; maxzoom: number };
   /** Portal ids with a link builder in portals.ts; may be empty (a region with in-site listings only). */

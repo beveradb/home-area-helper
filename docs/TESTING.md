@@ -27,6 +27,7 @@ by hand: `gh workflow run live-checks.yml`.
 cd app
 npx tsx scripts/find.ts us-sc "612 joan st columbia sc"
 npx tsx scripts/find.ts gb --data http://localhost:8788 "40 Iden Crescent, Staplehurst"   # a local build (hah serve)
+# (don't serve on 8799 or 8797: the fixture e2e reuses whatever is on those ports, and fails strangely)
 printf 'q1\nq2\n' | npx tsx scripts/find.ts gb --json -
 ```
 
@@ -37,6 +38,8 @@ when a kind drops below its floor in `thresholds.json`, or when any search throw
 
 ```sh
 HAH_DATA_URL=https://data.homearea.info npx vitest run src/search.corpus.test.ts --silent=false
+# the adversarial backlog, scored the same way (no floors): misses go to corpus/search/results/backlog/
+HAH_CORPUS_DIR=../docs/handoff/2026-12-02-search-failures HAH_DATA_URL=… npx vitest run src/search.corpus.test.ts --silent=false
 ```
 
 **When a real search fails**: add it to `search.data.test.ts`, write a unit test in

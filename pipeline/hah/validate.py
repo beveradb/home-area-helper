@@ -403,7 +403,7 @@ def lookup(region_dir: Path, m: dict, place: dict) -> str | None:
                 continue
             if place.get("noNumbers") and not all(n[0] == "" for n in r[2]):
                 continue
-            return f"addr, {r[1]}, {len(r[2])} points" + (f", {len(r[3])} ranges" if len(r) > 3 else "")
+            return f"addr, {r[1]}, {len(r[2])} points" + (f", {len(r[3])} ranges" if len(r) > 3 and r[3] else "")
         return None
     raise ValueError(f"unknown index {idx!r} in known_places.json")
 

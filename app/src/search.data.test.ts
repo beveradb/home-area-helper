@@ -47,6 +47,16 @@ const CASES: Record<string, Case[]> = {
       near: [-81.07364, 34.00934],
       km: 0.05,
     },
+    // 2026-12-03 (search-quality handoff): the home state first, counties, kinds, typos, links
+    { q: "Georgetown, SC", expect: { label: "Georgetown" }, near: [-79.29, 33.37], km: 5 },
+    { q: "Richland County", expect: { label: "Richland County", kind: "county" } },
+    { q: "Ft Mill", expect: { label: "Fort Mill" }, near: [-80.945, 35.007], km: 5 },
+    { q: "Shaw AFB", expect: { label: "Shaw Air Force Base" } },
+    { q: "CAE airport", expect: (r) => /Columbia Metropolitan Airport/.test(r.label) },
+    { q: "Collage St Columbia", expect: { label: "College Street" }, near: [-81.022, 33.9997], km: 1 },
+    { q: "SC 29201", expect: { label: "29201", kind: "postcode" } },
+    { q: "https://www.zillow.com/homedetails/1100-Gervais-St-Columbia-SC-29201/12345678_zpid/", expect: { label: "1100 Gervais Street" }, near: [-81.0332, 34.0003], km: 0.3 },
+    { q: "34.00037, 81.03272", expect: { kind: "point" }, near: [-81.03272, 34.00037], km: 0.05 },
   ],
   gb: [
     { q: "PE1 1QL", expect: { kind: "postcode" } },
@@ -55,6 +65,13 @@ const CASES: Record<string, Case[]> = {
     { q: "british museum", expect: { label: "British Museum" }, any: true },
     { q: "leeds", expect: { label: "Leeds", kind: "city" } },
     { q: "51.5007, -0.1246", expect: { kind: "point" }, near: [-0.1246, 51.5007], km: 0.05 },
+    // 2026-12-03 (search-quality handoff)
+    { q: "Wick, South Gloucestershire", expect: { label: "Wick" }, near: [-2.43, 51.45], km: 3 },
+    { q: "TQ 30270 79641", expect: { kind: "point" }, near: [-0.1246, 51.5007], km: 0.05 },
+    { q: "W1", expect: { label: "W1", kind: "postcode" }, near: [-0.14, 51.515], km: 2 },
+    { q: "Caerdydd", expect: { label: "Cardiff" } },
+    { q: "Picadilly Circus", expect: (r) => /Piccadilly Circus/.test(r.label), near: [-0.134, 51.51], km: 1 },
+    { q: "Grantchester nr Cambridge", expect: { label: "Grantchester" } },
   ],
 };
 
