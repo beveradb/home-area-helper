@@ -22,6 +22,7 @@ points the index has never seen (``docs/TESTING.md``, "Rules"; ``app/corpus/sear
 from __future__ import annotations
 
 import csv
+import hashlib
 import re
 import shutil
 import subprocess
@@ -104,7 +105,10 @@ def nena_csv(ap: AddressPoints) -> Path:
     """The geodatabase's points as a CSV in WGS84 (``X``, ``Y`` and NENA_FIELDS), made once with
     ogr2ogr beside the downloaded zip."""
     zipped = fetch(ap.source)
-    out = zipped.with_suffix(".csv")
+    fields = list(dict.fromkeys([*NENA_FIELDS, *ap.city_fields]))
+    # named after the columns it holds: a region asking for another column gets a new CSV
+    tag = hashlib.sha1(",".join(fields).encode()).hexdigest()[:8]
+    out = zipped.with_name(f"{zipped.stem}.{tag}.csv")
     if out.exists() and out.stat().st_size > 0 and out.stat().st_mtime >= zipped.stat().st_mtime:
         return out
     if not shutil.which("ogr2ogr"):
@@ -112,8 +116,7 @@ def nena_csv(ap: AddressPoints) -> Path:
     tmp = out.with_name(out.name + ".partial.csv")
     try:
         subprocess.run(["ogr2ogr", "-f", "CSV", "-t_srs", "EPSG:4326", "-lco", "GEOMETRY=AS_XY", str(tmp),
-                        f"/vsizip/{zipped}/{ap.gdb}", ap.layer, "-select",
-                        ",".join(dict.fromkeys([*NENA_FIELDS, *ap.city_fields]))], check=True)
+                        f"/vsizip/{zipped}/{ap.gdb}", ap.layer, "-select", ",".join(fields)], check=True)
         tmp.replace(out)
     finally:
         tmp.unlink(missing_ok=True)
@@ -121,7 +124,7 @@ def nena_csv(ap: AddressPoints) -> Path:
 
 
 def _held(r: dict, hold_out: dict[str, frozenset[str]]) -> bool:
-    return any((r.get(k) or "").strip().upper() in vs for k, vs in hold_out.items())
+    return any((r.get(k) or r.get(k.upper()) or "").strip().upper() in vs for k, vs in hold_out.items())
 
 
 def parse_rows(rows, schema: str, bbox: list[float], hold_out: dict[str, frozenset[str]] | None = None,

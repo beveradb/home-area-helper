@@ -520,7 +520,8 @@ def write_sharded(rows: list[list], words_of, out_dir: Path, sort_key=None, limi
         weight = {w: sum(blobs[i] for i in ids) for w, ids in by_word.items()}
         for w, ids in by_word.items():
             if weight[w] > cap:
-                keep = {i for i in ids if not any(weight[x] <= cap for x in row_words[i] if x != w)}
+                # (a stop word such as "and" is filed but never looked up: not a lighter word)
+                keep = {i for i in ids if not any(weight[x] <= cap for x in row_words[i] if x != w and x not in STOP_WORDS)}
                 dropped += len(ids) - len(keep)
                 by_word[w] = keep
     by_prefix: dict[str, list[str]] = defaultdict(list)

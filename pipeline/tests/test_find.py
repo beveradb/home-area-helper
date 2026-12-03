@@ -252,3 +252,11 @@ def test_a_heavy_street_word_keeps_only_streets_with_no_lighter_word(tmp_path):
     # "church" and "creek" are both heavy: it stays in both rather than in neither
     assert ("Church Creek Road", "Sumter") in creek
     assert ("Creek Road", "Town 3") in creek
+
+
+def test_a_stop_word_is_not_a_lighter_word(tmp_path):
+    from hah.find import street_key_words
+    rows = [["Creek Road", f"Town {i}", [["1", 0, 0]] * 20] for i in range(30)] + [["Creek and Road", "Sumter", [["1", 0, 0]] * 20]]
+    write_sharded(rows, lambda r: street_key_words(r[0]), tmp_path / "addr", trim=False, cap=5_000)
+    creek = next(p for p in (tmp_path / "addr").glob("cre*.json"))
+    assert any(r[0] == "Creek and Road" for r in json.loads(creek.read_text()))

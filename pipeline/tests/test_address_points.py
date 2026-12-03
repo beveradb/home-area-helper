@@ -104,3 +104,8 @@ def test_a_register_only_street_is_spelled_out_and_osm_spelling_wins():
                 ("North Greenwood Avenue", "2", "Sumter", "29150", -80.3001, 33.9001)],
     )
     assert sorted(r[0] for r in rows) == ["Christine Dr", "North Greenwood Avenue"]
+
+
+def test_openaddresses_hold_out_ignores_header_case():
+    rows = [{"LON": "4.9", "LAT": "52.4", "NUMBER": "1", "STREET": "DAM", "CITY": "AMSTERDAM", "POSTCODE": "", "DISTRICT": "NOORD"}]
+    assert ap.parse_rows(rows, "openaddresses", [3, 50, 8, 54], {"District": frozenset({"NOORD"})}) == ([], 1)
