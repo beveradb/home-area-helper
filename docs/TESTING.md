@@ -27,6 +27,7 @@ by hand: `gh workflow run live-checks.yml`.
 cd app
 npx tsx scripts/find.ts us-sc "612 joan st columbia sc"
 npx tsx scripts/find.ts gb --data http://localhost:8788 "40 Iden Crescent, Staplehurst"   # a local build (hah serve)
+# (don't serve on 8799 or 8797: the fixture e2e reuses whatever is on those ports, and fails strangely)
 printf 'q1\nq2\n' | npx tsx scripts/find.ts gb --json -
 ```
 
