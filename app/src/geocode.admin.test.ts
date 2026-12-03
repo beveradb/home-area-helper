@@ -73,6 +73,7 @@ describe("counties and districts (GB)", () => {
     "geocode/pc/LS6.json": { LS61AA: [-1.57, 53.82], LS61AB: [-1.58, 53.83], LS62AA: [-1.6, 53.85] },
     "geocode/pc/W1.json": { W1: [-0.14, 51.515] },
     "geocode/pc/M14.json": { M146AA: [-2.22, 53.45] },
+    "geocode/names/ma.json": [["Manchester", "city", -2.24, 53.48, 500000, ""]],
   };
   const g = () => geocoder(files, { find, admin: "geocode/admin.json" });
 
@@ -222,5 +223,32 @@ describe("a US region: the home state, ZIPs, typos", () => {
   test("a listing link is searched as its address", async () => {
     const r = await g().search("https://www.zillow.com/homedetails/1600-College-St-Columbia-SC-29201/12345678_zpid/");
     expect(r[0]).toMatchObject({ label: "1600 College Street", kind: "address" });
+  });
+});
+
+describe("from the code review", () => {
+  test("'M6 services' is not postcode district M6; 'M14 Manchester' still is", async () => {
+    const files: Record<string, unknown> = {
+      "geocode/pc/M6.json": { M66AA: [-2.3, 53.49] },
+      "geocode/pc/M14.json": { M146AA: [-2.22, 53.45] },
+      "geocode/names/ma.json": [["Manchester", "city", -2.24, 53.48, 500000, ""]],
+      "geocode/find/keys/s.json": { ser: 1 },
+      "geocode/find/ser.json": [["Hilton Park Services", "Services", -2.05, 52.64, 2000, "", "M6 services"]],
+    };
+    const g = geocoder(files, { find });
+    expect((await g.search("M6 services")).map((r) => r.kind)).not.toContain("postcode");
+    expect((await g.search("M14 Manchester"))[0]).toMatchObject({ label: "M14", kind: "postcode" });
+  });
+
+  test("a ZIP being typed in a US region is never a GB grid square", async () => {
+    const g = geocoder({}, { postcode: "us-zip", bbox: [-83.9, 31.6, -78, 35.7] });
+    expect((await g.search("SC 2920")).some((r) => r.kind === "point")).toBe(false);
+  });
+
+  test("a long run of spaces doesn't make the ZIP check slow", async () => {
+    const g = geocoder({}, { postcode: "us-zip" });
+    const t0 = Date.now();
+    await g.search(`a${" ".repeat(50_000)}b`);
+    expect(Date.now() - t0).toBeLessThan(1000);
   });
 });

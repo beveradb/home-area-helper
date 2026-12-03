@@ -186,3 +186,9 @@ describe("more ways people write a place", () => {
     expect(parsePlace("https://www.zillow.com/columbia-sc/")).toBeNull();
   });
 });
+
+test("a listing link's flat or unit isn't part of the street or the town", () => {
+  expect(parsePlace("https://www.zillow.com/homedetails/1100-Gervais-St-APT-2-Columbia-SC-29201/1_zpid/")).toEqual({ kind: "text", text: "1100 Gervais St Columbia SC 29201" });
+  expect(parsePlace("https://www.realtor.com/realestateandhomes-detail/1100-Gervais-St_Apt-2_Columbia_SC_29201_M1-2")).toEqual({ kind: "text", text: "1100 Gervais St, Columbia, SC 29201" });
+  expect(parsePlace("SC 2920", { grid: false })).toBeNull();
+});

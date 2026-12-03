@@ -575,7 +575,7 @@ def junction_rows(junctions: dict[int, list]) -> list[list]:
             lat = round(sum(j[3] for j in g) / len(g), 5)
             name = next((j[1] for j in g if j[1]), "")
             compact = road.replace("(M)", "M").replace(" ", "") if "(M)" in road else road
-            if road.startswith(("I ", "I-", "US ", "SC ")):
+            if re.match(r"(?:I|US|[A-Z]{2})[ -]\d", road):  # an interstate, US or state route
                 label, also = f"{road} Exit {number}", [f"Exit {number} {road}"]
             else:
                 label, also = f"{road} J{number}", [f"{compact} Junction {number}", f"J{number} {compact}"]

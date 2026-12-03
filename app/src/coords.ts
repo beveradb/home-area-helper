@@ -104,21 +104,23 @@ function listingAddress(url: URL): string | null {
     }
   });
   const words = (s: string) => s.replace(/[-_+]+/g, " ").trim();
+  // a flat or unit ("…-Apt-2-…", "…_Unit-4B_…") isn't part of the street or the town
+  const unit = /(?:^|-)(?:apt|unit|ste|suite|#)-?[a-z0-9]+(?=-|$)/gi;
   // realtor.com/realestateandhomes-detail/1100-Gervais-St_Columbia_SC_29201_M12345-67890
   const realtor = segs.find((p) => /_[A-Z]{2}_\d{5}/.test(p));
   if (/realtor\.com$/.test(host) && realtor) {
-    const parts = realtor.split("_").filter((x) => !/^M\d/.test(x));
+    const parts = realtor.split("_").filter((x) => !/^M\d/.test(x) && !/^(?:apt|unit|ste|suite)-/i.test(x));
     return parts.length >= 3 ? `${words(parts[0])}, ${parts.slice(1, -2).map(words).join(" ")}, ${parts.at(-2)} ${parts.at(-1)}` : null;
   }
   // redfin.com/SC/Columbia/1100-Gervais-St-29201/home/12345678
   if (/redfin\.com$/.test(host) && segs.length >= 3 && /^[A-Z]{2}$/.test(segs[0])) {
-    const street = segs[2].replace(/-\d{5}$/, "");
+    const street = segs[2].replace(/-\d{5}$/, "").replace(unit, "");
     const zip = /-(\d{5})$/.exec(segs[2])?.[1];
     return `${words(street)}, ${words(segs[1])}, ${segs[0]}${zip ? ` ${zip}` : ""}`;
   }
   // zillow.com/homedetails/1100-Gervais-St-Columbia-SC-29201/12345678_zpid/, trulia and homes.com alike
   const seg = segs.find((p) => /^\d+[a-z]?-.*-[A-Za-z]{2}-\d{5}$/.test(p));
-  return seg ? words(seg) : null;
+  return seg ? words(seg.replace(unit, "")) : null;
 }
 
 /** A link from a map site: the point in it, or the place it names. */
@@ -310,14 +312,14 @@ const oneSpace = (s: string) => s.trim().replace(/\s+/g, " ");
 const MAX_COORDS = 100;
 
 /** A place written as coordinates, a map link or a Plus Code; null for anything else. */
-export function parsePlace(text: string): ParsedPlace | null {
+export function parsePlace(text: string, opts: { grid?: boolean } = {}): ParsedPlace | null {
   const t = text.trim();
   if (t.length < 3) return null;
   const link = mapLink(t);
   if (link) return link;
   const short = oneSpace(t);
   if (short.length > MAX_COORDS) return null;
-  return plusCode(short) ?? gridRef(short) ?? decimalPair(short) ?? dms(short);
+  return plusCode(short) ?? (opts.grid === false ? null : gridRef(short)) ?? decimalPair(short) ?? dms(short);
 }
 
 // --- British National Grid references, converted here (the OS's published method) ---

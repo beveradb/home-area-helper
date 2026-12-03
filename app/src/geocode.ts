@@ -866,39 +866,43 @@ export class Geocoder {
   private async corrected(query: string): Promise<string | null> {
     const meta = this.opts.find;
     if (!meta) return null;
-    const words = normalise(query).split(" ");
+    // commas kept (an address needs them); at most the three longest words looked at, and only
+    // in a short query: each costs a few index files
+    const parts = query.split(",").map((p) => normalise(p).split(" ").filter(Boolean));
+    const all = parts.flat();
+    if (all.length > 8) return null;
+    const checked = new Set([...all].filter((w) => w.length >= 5 && !/\d/.test(w)).sort((a, b) => b.length - a.length).slice(0, 3));
     let changed = false;
-    const fixed = await Promise.all(
-      words.map(async (w) => {
-        if (w.length < 5 || /\d/.test(w) || STOP.has(w) || STREET_WORDS[w] || GENERIC_STREET.has(w)) return w;
-        const most = w.length >= 8 ? 2 : 1;
-        const type = [...STREET_TYPES].find((t) => t.length >= 4 && editDistance(w, t, 1) <= 1);
-        if (type) {
-          changed = true;
-          return type;
-        }
-        const counts = new Map<string, number>();
-        for (const [keys, path] of [
-          [meta.findKeys, meta.find],
-          [meta.addrKeys, meta.addr],
-        ] as const) {
-          const near = await this.nearbyKeys(keys, w);
-          const shards = await Promise.all(near.map((k) => this.getJSON<unknown[][]>(path.replace("{key}", k)).catch(() => null)));
-          for (const row of shards.flatMap((x) => x ?? [])) for (const v of normalise(String(row[0])).split(" ")) counts.set(v, (counts.get(v) ?? 0) + 1);
-        }
-        let best: [string, number, number] | null = null;
-        for (const [v, n] of counts) {
-          if (v === w || Math.abs(v.length - w.length) > most) continue;
-          const d = editDistance(w, v, most);
-          if (d <= most && (!best || d < best[1] || (d === best[1] && n > best[2]))) best = [v, d, n];
-        }
-        // a real but rare word ("Collage Way" somewhere) gives way to a far commoner one nearby
-        if (!best || best[2] < 20 * (counts.get(w) ?? 0)) return w;
+    const fixWord = async (w: string): Promise<string> => {
+      if (!checked.has(w) || STOP.has(w) || STREET_WORDS[w] || GENERIC_STREET.has(w)) return w;
+      const most = w.length >= 8 ? 2 : 1;
+      const type = [...STREET_TYPES].find((t) => t.length >= 4 && editDistance(w, t, 1) <= 1);
+      if (type) {
         changed = true;
-        return best[0];
-      }),
-    );
-    return changed ? fixed.join(" ") : null;
+        return type;
+      }
+      const counts = new Map<string, number>();
+      for (const [keys, path] of [
+        [meta.findKeys, meta.find],
+        [meta.addrKeys, meta.addr],
+      ] as const) {
+        const near = await this.nearbyKeys(keys, w);
+        const shards = await Promise.all(near.map((k) => this.getJSON<unknown[][]>(path.replace("{key}", k)).catch(() => null)));
+        for (const row of shards.flatMap((x) => x ?? [])) for (const v of normalise(String(row[0])).split(" ")) counts.set(v, (counts.get(v) ?? 0) + 1);
+      }
+      let best: [string, number, number] | null = null;
+      for (const [v, n] of counts) {
+        if (v === w || Math.abs(v.length - w.length) > most) continue;
+        const d = editDistance(w, v, most);
+        if (d <= most && (!best || d < best[1] || (d === best[1] && n > best[2]))) best = [v, d, n];
+      }
+      // a real but rare word ("Collage Way" somewhere) gives way to a far commoner one nearby
+      if (!best || best[2] < 20 * (counts.get(w) ?? 0)) return w;
+      changed = true;
+      return best[0];
+    };
+    const fixed = await Promise.all(parts.map(async (p) => (await Promise.all(p.map(fixWord))).join(" ")));
+    return changed ? fixed.join(", ") : null;
   }
 
   /**
@@ -975,7 +979,8 @@ export class Geocoder {
 
   /** A point read from coordinates, a map link or a Plus Code; flagged when it's off this region's map. */
   private async point(text: string, around?: LngLat): Promise<PlaceResult[] | null> {
-    const p = parsePlace(text);
+    // OS grid references only where they mean something: "SC 2920" is a ZIP being typed
+    const p = parsePlace(text, { grid: !this.zip });
     if (!p) return null;
     if (p.kind === "short-link")
       return [
@@ -1035,7 +1040,10 @@ export class Geocoder {
     if (this.zip) {
       // "29201", "SC 29201", "zip 29201", "ZIP code 29201"
       // (read from what was typed: the state and a ZIP at the end are what cleanQuery drops)
-      const typed = raw.replace(/,?\s*(?:usa?|united states)$/i, "").replace(/^(?:zip(?: ?code)?|postal code)[:\s]+/i, "");
+      const typed = raw
+        .replace(/\s+/g, " ") // first: the end-anchored pattern is slow on long runs of spaces
+        .replace(/(?:^|[ ,])(?:usa?|united states)$/i, "")
+        .replace(/^(?:zip(?: ?code)?|postal code)[: ]+/i, "");
       const zip = ZIP.exec(q)?.[1] ?? ZIP.exec(typed)?.[1] ?? (this.state ? new RegExp(String.raw`^(?:${escape(this.state.abbr)}|${escape(this.state.name)}),?\s+(\d{5})(?:-\d{4})?$`, "i").exec(typed)?.[1] : undefined);
       if (zip) {
         const at = await this.zipCode(zip);
@@ -1052,6 +1060,9 @@ export class Geocoder {
         : words.length > 1 && words.filter((w) => OUTWARD_PC.test(w) && /\d/.test(w)).length === 1 && words.every((w) => OUTWARD_PC.test(w) || /^[a-z]{3,}$/i.test(w))
           ? [words[0], words.at(-1)!].find((w) => OUTWARD_PC.test(w) && /\d/.test(w))
           : undefined;
+      // "M6 services" is no district: the other words must name a place ("M14 Manchester")
+      const besidePlace = async () =>
+        (await this.scoredNames(words.filter((w) => w !== district).join(" "), undefined, false)).some((s) => PLACE_KINDS.has(s.result.kind) && s.score >= 2e9);
       if (pc) {
         const at = await this.postcode(pc.full);
         if (at) results.push({ label: `${pc.outward} ${pc.full.slice(-3)}`, detail: "Postcode", kind: "postcode", at });
@@ -1060,7 +1071,7 @@ export class Geocoder {
         const at = await this.outwardCentre(sector[1], sector[2]);
         if (at) results.push({ label: `${sector[1].toUpperCase()} ${sector[2]}`, detail: "Postcode sector", kind: "postcode", at });
         if (at) return results;
-      } else if (district) {
+      } else if (district && (district === q || (await besidePlace()))) {
         const at = await this.outwardCentre(district);
         if (at) results.push({ label: district.toUpperCase(), detail: "Postcode district", kind: "postcode", at });
         // the rest is the place the district is in, said for clarity
