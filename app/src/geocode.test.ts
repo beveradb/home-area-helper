@@ -116,7 +116,7 @@ describe("named things and addresses (the find index)", () => {
     "geocode/find/riv.json": [zoo],
     "geocode/find/star.json": [far, near],
     "geocode/find/col.json": [zoo, welsh, near, far],
-    "geocode/addr/keys/c.json": { col: 1 },
+    "geocode/addr/keys/c.json": { col: 2 },
     "geocode/addr/keys/m.json": { mai: 2, mea: 2 },
     "geocode/addr/keys/j.json": { joa: 1 },
     "geocode/addr/joa.json": [
@@ -128,7 +128,11 @@ describe("named things and addresses (the find index)", () => {
         [610, 698, -81.04422, 34.04471, -81.04277, 34.04455],
       ]],
     ],
-    "geocode/addr/col.json": [["College Street", "Columbia, 29201", [["1600", -81.0244, 33.9984], ["1620", -81.02447, 33.99882]]]],
+    "geocode/addr/col.json": [
+      ["College Street", "Columbia, 29201", [["1600", -81.0244, 33.9984], ["1620", -81.02447, 33.99882]]],
+      // another College Street with more numbers mapped, but 1620 only along a block
+      ["College St", "Newberry, 29108", [["1", -81.62, 34.28], ["3", -81.6201, 34.2801], ["5", -81.6202, 34.2802]], [[1616, 1698, -81.622, 34.279, -81.621, 34.28]]],
+    ],
     "geocode/addr/mai.json": [
       ["Main Street", "Columbia, 29201", [["1400", -81.03458, 34.00413]]],
       ["Main St", "Newberry, 29108", [["1400", -81.61801, 34.27486]]],
@@ -195,6 +199,12 @@ describe("named things and addresses (the find index)", () => {
     expect(r[0]).toMatchObject({ label: "1620 College Street", detail: "Address, Columbia, 29201", kind: "address", at: [-81.02447, 33.99882] });
   });
 
+  test("with no town, a number on the map comes before one placed along a block elsewhere", async () => {
+    const r = await g().search("1620 College St");
+    expect(r[0]).toMatchObject({ label: "1620 College Street", detail: "Address, Columbia, 29201" });
+    expect(r[1]).toMatchObject({ label: "1620 College St", detail: "Address (approximate position), Newberry, 29108" });
+  });
+
   test("a flat or unit before the address doesn't stop it being found", async () => {
     const r = await g().search("Flat 2, 1620 College St, Columbia");
     expect(r[0]).toMatchObject({ label: "1620 College Street", kind: "address" });
@@ -212,7 +222,7 @@ describe("named things and addresses (the find index)", () => {
   });
 
   test("a number we don't have gives the street, at the nearest number we do", async () => {
-    const r = await g().search("1610 college street");
+    const r = await g().search("1610 college street columbia");
     expect(r[0]).toMatchObject({ label: "College Street", kind: "street", at: [-81.0244, 33.9984] });
     expect(r[0].detail).toMatch(/no number 1610/);
   });

@@ -10,6 +10,9 @@
 import type { LngLat, RegionManifest } from "@homearea/engine";
 import { formatPoint, inBBox, parsePlace, recoverPlusCode } from "./coords";
 
+/** 2 for a number on the map, 1 for one placed along its block (Census ranges), 0 for none */
+const numberRank = (n: { approx: boolean } | null) => (n ? (n.approx ? 1 : 2) : 0);
+
 export interface PlaceResult {
   label: string;
   detail: string;
@@ -831,7 +834,8 @@ export class Geocoder {
           Number(a.away) - Number(b.away) ||
           b.fit - a.fit ||
           b.town - a.town ||
-          Number(!!b.number) - Number(!!a.number) ||
+          // a mapped number (an address point) before one placed along its block, before none
+          numberRank(b.number) - numberRank(a.number) ||
           a.fromTown - b.fromTown ||
           this.closeness(b.at, around) - this.closeness(a.at, around) ||
           b.r[2].length - a.r[2].length,
