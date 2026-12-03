@@ -7,8 +7,12 @@
 import type { LngLat } from "@homearea/engine";
 
 export type ParsedPlace =
-  /** a point; `label` when the link names the place */
-  | { kind: "point"; at: LngLat; label?: string; alt?: LngLat }
+  /**
+   * a point; `label` when the link names the place. `alt`: the other way round, when nothing
+   * said which number is which; `bare`: no N/S/E/W or minus sign was given on the longitude, so
+   * a forgotten minus ("34.0, 81.0" for South Carolina) is possible.
+   */
+  | { kind: "point"; at: LngLat; label?: string; alt?: LngLat; bare?: boolean }
   /** a link that names a place but has no point in it: search for the name instead */
   | { kind: "text"; text: string }
   /** a short link (maps.app.goo.gl): only the map site can say where it goes */
@@ -28,14 +32,26 @@ function point(lat: number, lng: number, label?: string): ParsedPlace | null {
 
 const round = (v: number) => Math.round(v * 1e6) / 1e6;
 
-/** "33.9988, -81.0245", "33.9988 -81.0245", "33.9988° N, 81.0245° W" (or º), "(33.99, -81.02)", "34, -81". */
-function decimalPair(text: string): ParsedPlace | null {
-  const re = new RegExp(String.raw`^\(?\s*(${NUM})\s*[°º]?\s*([NSns])?\s*(?:([,;])|\s)\s*(${NUM})\s*[°º]?\s*([EWew])?\s*\)?$`);
-  const m = re.exec(text.trim());
+/**
+ * "33.9988, -81.0245", "33.9988 -81.0245", "33.9988° N, 81.0245° W" (or º), "(33.99, -81.02)",
+ * "[33.99, -81.02]", "34, -81", "51,5007 -0,1246" (decimal commas), "Latitude: 33.99 Longitude:
+ * -81.02", "lat 33.99 lng -81.02".
+ */
+function decimalPair(input: string): ParsedPlace | null {
+  let text = input.trim();
+  // labelled: "lat … lng …" (or the other way round)
+  const label = /^(?:(lat(?:itude)?)|(lo?ng(?:itude)?|lon))\s*[:=]?\s*(\S+?)\s*[,;]?\s*(?:(lat(?:itude)?)|(lo?ng(?:itude)?|lon))\s*[:=]?\s*(\S+)$/i.exec(text);
+  if (label) {
+    const [, la1, lo1, v1, la2, lo2, v2] = label;
+    if (!((la1 && lo2) || (lo1 && la2))) return null;
+    text = la1 ? `${v1}, ${v2}` : `${v2}, ${v1}`;
+  }
+  const re = new RegExp(String.raw`^[([]?\s*(${NUM})\s*[°º]?\s*([NSns])?\s*(?:([,;])|\s)\s*(${NUM})\s*[°º]?\s*([EWew])?\s*[)\]]?$`);
+  const m = re.exec(text);
   if (!m) return null;
   const [, n1, h1, sep, n2, h2] = m;
   // "12 34" is more likely the start of something else: coordinates have decimals, N/S/E/W, or a comma between them
-  if (!/[.]/.test(n1 + n2) && !h1 && !h2 && !sep) return null;
+  if (!/[.,]/.test(n1 + n2) && !h1 && !h2 && !sep) return null;
   const a = parseFloat(n1.replace(",", "."));
   const b = parseFloat(n2.replace(",", "."));
   let lat = /s/i.test(h1 ?? "") ? -Math.abs(a) : a;
@@ -44,6 +60,7 @@ function decimalPair(text: string): ParsedPlace | null {
   const p = point(lat, lng);
   // with no letters to say which is which, either order may be meant: the caller checks both
   if (p?.kind === "point" && !h1 && !h2 && okLat(lng) && okLng(lat)) p.alt = [round(lat), round(lng)];
+  if (p?.kind === "point" && !h2 && !/^-/.test(n2) && !label) p.bare = true;
   return p;
 }
 
@@ -73,6 +90,36 @@ const SHORT_LINKS: [RegExp, RegExp][] = [
 ];
 /** The map sites whose links are read: the whole host, or a subdomain of it. */
 const MAP_HOST = /(?:^|\.)(?:google\.[a-z]{2,3}(?:\.[a-z]{2})?|apple\.com|openstreetmap\.org|osm\.org|bing\.com|here\.com|waze\.com)$/;
+/** Listing sites whose links carry the home's address in their path. */
+const LISTING_HOST = /(?:^|\.)(?:zillow\.com|redfin\.com|realtor\.com|trulia\.com|homes\.com)$/;
+
+/** "1100-Gervais-St-Columbia-SC-29201" and the like, as an address to search for. */
+function listingAddress(url: URL): string | null {
+  const host = url.hostname.toLowerCase();
+  const segs = url.pathname.split("/").filter(Boolean).map((p) => {
+    try {
+      return decodeURIComponent(p);
+    } catch {
+      return p;
+    }
+  });
+  const words = (s: string) => s.replace(/[-_+]+/g, " ").trim();
+  // realtor.com/realestateandhomes-detail/1100-Gervais-St_Columbia_SC_29201_M12345-67890
+  const realtor = segs.find((p) => /_[A-Z]{2}_\d{5}/.test(p));
+  if (/realtor\.com$/.test(host) && realtor) {
+    const parts = realtor.split("_").filter((x) => !/^M\d/.test(x));
+    return parts.length >= 3 ? `${words(parts[0])}, ${parts.slice(1, -2).map(words).join(" ")}, ${parts.at(-2)} ${parts.at(-1)}` : null;
+  }
+  // redfin.com/SC/Columbia/1100-Gervais-St-29201/home/12345678
+  if (/redfin\.com$/.test(host) && segs.length >= 3 && /^[A-Z]{2}$/.test(segs[0])) {
+    const street = segs[2].replace(/-\d{5}$/, "");
+    const zip = /-(\d{5})$/.exec(segs[2])?.[1];
+    return `${words(street)}, ${words(segs[1])}, ${segs[0]}${zip ? ` ${zip}` : ""}`;
+  }
+  // zillow.com/homedetails/1100-Gervais-St-Columbia-SC-29201/12345678_zpid/, trulia and homes.com alike
+  const seg = segs.find((p) => /^\d+[a-z]?-.*-[A-Za-z]{2}-\d{5}$/.test(p));
+  return seg ? words(seg) : null;
+}
 
 /** A link from a map site: the point in it, or the place it names. */
 function mapLink(text: string): ParsedPlace | null {
@@ -102,6 +149,10 @@ function mapLink(text: string): ParsedPlace | null {
   }
   const host = url.hostname.toLowerCase();
   if (SHORT_LINKS.some(([h, path]) => h.test(host) && path.test(url.pathname))) return { kind: "short-link" };
+  if (LISTING_HOST.test(host)) {
+    const address = listingAddress(url);
+    return address ? { kind: "text", text: address } : null;
+  }
   if (!MAP_HOST.test(host)) return null;
   let whole = url.href;
   try {
@@ -113,9 +164,16 @@ function mapLink(text: string): ParsedPlace | null {
   // Google's pin ("!3d…!4d…") is where the place is; "@lat,lng" is only the map's centre
   const pin = /!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/.exec(whole);
   if (pin) return point(+pin[1], +pin[2], name);
-  for (const key of ["q", "query", "ll", "sll", "destination", "daddr", "center", "coordinate", "cp", "where1"]) {
-    const v = url.searchParams.get(key);
-    const m = v && /^\s*(-?\d+(?:\.\d+)?)\s*[,~ ]\s*\+?(-?\d+(?:\.\d+)?)\s*$/.exec(oneSpace(v));
+  // HERE: share.here.com/l/34.0003,-81.0327,State%20House
+  const here = /\/l\/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)(?:,([^/?]+))?/.exec(whole);
+  if (here && /here\.com$/.test(host)) return point(+here[1], +here[2], here[3]?.replace(/\+/g, " ").trim() || name);
+  for (const key of ["q", "query", "ll", "sll", "destination", "daddr", "center", "coordinate", "cp", "where1", "to", "map", "route"]) {
+    let v = url.searchParams.get(key);
+    if (!v) continue;
+    if (key === "route") v = v.split(";").at(-1) ?? v; // OSM directions: "from;to", the destination
+    if (key === "to") v = v.replace(/^ll\./, ""); // Waze: "to=ll.51.5,-0.12"
+    if (key === "map") v = v.split(",").slice(0, 2).join(","); // HERE WeGo: "map=lat,lng,zoom,style"
+    const m = /^\s*(-?\d+(?:\.\d+)?)\s*[,~ ]\s*\+?(-?\d+(?:\.\d+)?)\s*$/.exec(oneSpace(v));
     if (m) return point(+m[1], +m[2], name);
   }
   const mlat = url.searchParams.get("mlat");
@@ -125,6 +183,9 @@ function mapLink(text: string): ParsedPlace | null {
   if (osm) return point(+osm[1], +osm[2], name);
   const search = /\/maps\/search\/(-?\d+(?:\.\d+)?),\s*\+?(-?\d+(?:\.\d+)?)/.exec(whole);
   if (search) return point(+search[1], +search[2], name);
+  // directions: "/maps/dir/Current+Location/34.0003,-81.0331": the last stop
+  const dir = [...whole.matchAll(/\/maps\/dir\/(?:[^@]*\/)?(-?\d+(?:\.\d+)?),\s*\+?(-?\d+(?:\.\d+)?)(?=\/|$|\?)/g)].at(-1);
+  if (dir) return point(+dir[1], +dir[2], name);
   // "@lat,lng" is where the map was looking, not where the named place is: search the name
   const at = /@(-?\d+\.\d+),(-?\d+\.\d+)/.exec(whole);
   if (name) return { kind: "text", text: name };
@@ -256,7 +317,114 @@ export function parsePlace(text: string): ParsedPlace | null {
   if (link) return link;
   const short = oneSpace(t);
   if (short.length > MAX_COORDS) return null;
-  return plusCode(short) ?? decimalPair(short) ?? dms(short);
+  return plusCode(short) ?? gridRef(short) ?? decimalPair(short) ?? dms(short);
+}
+
+// --- British National Grid references, converted here (the OS's published method) ---
+
+/**
+ * "TQ 30270 79641", "TQ302796", "TQ 3079", or eastings and northings in metres ("530270,
+ * 179641"): the middle of the square the reference names, as WGS84 [lng, lat].
+ */
+function gridRef(text: string): ParsedPlace | null {
+  const t = text.trim().toUpperCase();
+  const full = /^(\d{6})\s*[,\s]\s*(\d{6,7})$/.exec(t);
+  let e: number;
+  let n: number;
+  if (full) {
+    e = +full[1] + 0.5;
+    n = +full[2] + 0.5;
+  } else {
+    const m = /^([HNOST])([A-HJ-Z])\s*(\d+)(?:\s+(\d+))?$/.exec(t);
+    if (!m) return null;
+    const digits = m[4] !== undefined ? [m[3], m[4]] : [m[3].slice(0, m[3].length / 2), m[3].slice(m[3].length / 2)];
+    const [de, dn] = digits;
+    // four digits at least: "SO14" and "NE12" are postcode districts, not 10 km squares
+    if (de.length !== dn.length || de.length < 2 || de.length > 5 || (m[4] === undefined && m[3].length % 2)) return null;
+    let l1 = m[1].charCodeAt(0) - 65;
+    let l2 = m[2].charCodeAt(0) - 65;
+    if (l1 > 7) l1--;
+    if (l2 > 7) l2--;
+    const e100 = ((l1 - 2) % 5) * 5 + (l2 % 5);
+    const n100 = 19 - Math.floor(l1 / 5) * 5 - Math.floor(l2 / 5);
+    if (e100 < 0 || e100 > 6 || n100 < 0 || n100 > 12) return null;
+    const unit = 10 ** (5 - de.length);
+    e = e100 * 100_000 + +de * unit + unit / 2;
+    n = n100 * 100_000 + +dn * unit + unit / 2;
+  }
+  const at = osgbToWgs84(e, n);
+  return at ? { kind: "point", at } : null;
+}
+
+/** OSGB36 eastings and northings to WGS84 longitude and latitude (good to about 5 m). */
+export function osgbToWgs84(E: number, N: number): LngLat | null {
+  if (!(E >= 0 && E <= 700_000 && N >= 0 && N <= 1_300_000)) return null;
+  // Airy 1830 and the National Grid's projection
+  const a = 6377563.396;
+  const b = 6356256.909;
+  const F0 = 0.9996012717;
+  const lat0 = (49 * Math.PI) / 180;
+  const lon0 = (-2 * Math.PI) / 180;
+  const N0 = -100_000;
+  const E0 = 400_000;
+  const e2 = 1 - (b * b) / (a * a);
+  const n = (a - b) / (a + b);
+  const meridian = (lat: number) =>
+    b *
+    F0 *
+    ((1 + n + (5 / 4) * n ** 2 + (5 / 4) * n ** 3) * (lat - lat0) -
+      (3 * n + 3 * n ** 2 + (21 / 8) * n ** 3) * Math.sin(lat - lat0) * Math.cos(lat + lat0) +
+      ((15 / 8) * n ** 2 + (15 / 8) * n ** 3) * Math.sin(2 * (lat - lat0)) * Math.cos(2 * (lat + lat0)) -
+      (35 / 24) * n ** 3 * Math.sin(3 * (lat - lat0)) * Math.cos(3 * (lat + lat0)));
+  let lat = lat0;
+  let M = 0;
+  do {
+    lat = (N - N0 - M) / (a * F0) + lat;
+    M = meridian(lat);
+  } while (Math.abs(N - N0 - M) >= 0.00001);
+  const s = Math.sin(lat);
+  const nu = (a * F0) / Math.sqrt(1 - e2 * s * s);
+  const rho = (a * F0 * (1 - e2)) / (1 - e2 * s * s) ** 1.5;
+  const eta2 = nu / rho - 1;
+  const t = Math.tan(lat);
+  const sec = 1 / Math.cos(lat);
+  const dE = E - E0;
+  const VII = t / (2 * rho * nu);
+  const VIII = (t / (24 * rho * nu ** 3)) * (5 + 3 * t * t + eta2 - 9 * t * t * eta2);
+  const IX = (t / (720 * rho * nu ** 5)) * (61 + 90 * t * t + 45 * t ** 4);
+  const X = sec / nu;
+  const XI = (sec / (6 * nu ** 3)) * (nu / rho + 2 * t * t);
+  const XII = (sec / (120 * nu ** 5)) * (5 + 28 * t * t + 24 * t ** 4);
+  const XIIA = (sec / (5040 * nu ** 7)) * (61 + 662 * t * t + 1320 * t ** 4 + 720 * t ** 6);
+  const phi = lat - VII * dE ** 2 + VIII * dE ** 4 - IX * dE ** 6;
+  const lam = lon0 + X * dE - XI * dE ** 3 + XII * dE ** 5 - XIIA * dE ** 7;
+  // OSGB36 to WGS84: through Cartesian coordinates, with the OS's Helmert transformation
+  const nuA = a / Math.sqrt(1 - e2 * Math.sin(phi) ** 2);
+  const x1 = nuA * Math.cos(phi) * Math.cos(lam);
+  const y1 = nuA * Math.cos(phi) * Math.sin(lam);
+  const z1 = (1 - e2) * nuA * Math.sin(phi);
+  const sec2rad = Math.PI / (180 * 3600);
+  const tx = 446.448;
+  const ty = -125.157;
+  const tz = 542.06;
+  const sc = -20.4894e-6;
+  const rx = 0.1502 * sec2rad;
+  const ry = 0.247 * sec2rad;
+  const rz = 0.8421 * sec2rad;
+  const x2 = tx + (1 + sc) * x1 - rz * y1 + ry * z1;
+  const y2 = ty + rz * x1 + (1 + sc) * y1 - rx * z1;
+  const z2 = tz - ry * x1 + rx * y1 + (1 + sc) * z1;
+  const aW = 6378137;
+  const bW = 6356752.3142;
+  const e2W = 1 - (bW * bW) / (aW * aW);
+  const p = Math.hypot(x2, y2);
+  let latW = Math.atan2(z2, p * (1 - e2W));
+  for (let i = 0; i < 10; i++) {
+    const nuW = aW / Math.sqrt(1 - e2W * Math.sin(latW) ** 2);
+    latW = Math.atan2(z2 + e2W * nuW * Math.sin(latW), p);
+  }
+  const lngW = Math.atan2(y2, x2);
+  return [round((lngW * 180) / Math.PI), round((latW * 180) / Math.PI)];
 }
 
 /** "33.99883, -81.02447" */

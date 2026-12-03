@@ -30,6 +30,8 @@ attribution and file locations all come from here. Key fields:
 | `locale` | Optional: `en-GB` (default) or `en-US`. Spelling and terms |
 | `geocode.postcode` | Optional: `uk` (default; shard = the outward code) or `us-zip` (5 digits; shard = the first 3) |
 | `geocode.find` | Optional. `{find, findKeys, addr, addrKeys}` path templates for the index of named things and street addresses (below). Without it the app searches postcodes and the gazetteer only |
+| `geocode.admin` | Optional. Path of the admin table (`geocode/admin.json`, below): which county, district or state each indexed place is in. Without it a town part must match a place's own name or context |
+| `geocode.state` | Optional. `{name, abbr}` of a US region's home state: dropped from the end of what's typed ("…, SC 29201"). Data built before 2026-12-03 lacks it; the app then assumes South Carolina for `us-zip` regions |
 | `portals` | Portal ids the region links to (any string; an id without a builder in `engine/src/portals.ts` yields no link). May be empty |
 | `listings` | Optional. `{url, channels}`: the in-site listings service, for regions that have one |
 | `walkability` | Optional. `file`, `layer`, zoom range, band `step` and a plain-words `note`. Regions without it don't offer the walkability filter or shading |
@@ -144,10 +146,25 @@ unless `oneway:bicycle=no` or contraflow cycleways; walk only `oneway:foot`.
 ## `geocode/`
 
 - `pc/<OUTWARD>.json`: `{"PE11QL": [lon, lat], …}` from OS Code-Point Open (BNG → WGS84).
-- `names/<kk>.json`: `[[name, kind, lon, lat, rank, context], …]`, sorted by rank, where `kk`
-  is the first two letters of a normalised word in the name (each entry is listed under every
-  word). Kinds: city, town, village, suburb, quarter, neighbourhood, hamlet, station,
-  university, hospital. `context` is a nearby bigger city/town for disambiguation.
+  Central London's lettered districts also have a parent (`W1.json`, `EC1.json`) holding one
+  entry, the middle of its postcodes, so "W1" can be searched.
+- `names/<kk>.json`: `[[name, kind, lon, lat, rank, context, alt, admin], …]`, sorted by rank,
+  where `kk` is the first two letters of a normalised word in the name (each entry is listed
+  under every word). Kinds: city, town, village, suburb, quarter, neighbourhood, hamlet,
+  locality, isolated_dwelling, island, county, station (railway stations, halts, tram, metro and
+  subway stops), university, hospital. `context` is a nearby bigger city/town for
+  disambiguation; `alt` the other names it goes by, `"; "`-separated (short, official, Welsh,
+  Gaelic and former names, and airport codes), or `""`; `admin` its entry in `admin.json`.
+  Older data stops after `context` or `alt`.
+- `admin.json` (from 2026-12-03, `pipeline/hah/admin.py`): `{"areas": [{names, show?, also?,
+  away?}, …]}`, one entry per combination of administrative areas a place can be in. `names`
+  are the areas, finest first (GB: district then county, from OSM `admin_level` 8, 6 and 5; US:
+  county then state, levels 6 and 4); `show` the one shown beside a result ("Village, near
+  Bristol, South Gloucestershire"); `also` other names that match but aren't shown (Welsh names,
+  "SC"); `away` when the place is outside a US region's home state (it then ranks after places
+  at home of the same name). "Wick, South Gloucestershire" and "Georgetown, SC" rely on it.
+  The counties themselves are also `names` rows of kind `county`, except where a town of the
+  same name is close by.
 - `near/<ix>_<iy>.json`: `[[name, kind, lon, lat, rank], …]`, sorted by rank: the places (not
   stations, universities or hospitals) whose point falls in the map cell
   `ix = floor(lon / cellLon)`, `iy = floor(lat / cellLat)`. The cell size and path are in
@@ -157,10 +174,17 @@ unless `oneway:bicycle=no` or contraflow cycleways; walk only `oneway:foot`.
 - `find/` and `addr/` (from 2026-12, `pipeline/hah/find.py`): everything else OpenStreetMap names
   (shops, offices, schools, parks, campus buildings; not benches, ATMs or houses) and every
   address OSM maps, so the search finds "Welsh Humanities Building" or "1620 College St".
-  - `find/<key>.json`: `[[name, kind, lon, lat, rank, context], …]` (the gazetteer's shape),
-    best first. `kind` is readable ("Fast food", "University building"); `context` is the
-    thing's own address and the nearest town ("1620 College Street, Columbia").
-  - `addr/<key>.json`: `[[street, context, [[number, lon, lat], …], ranges?], …]`: one row per
+  - `find/<key>.json`: `[[name, kind, lon, lat, rank, context, alt, admin], …]` (the
+    gazetteer's shape), best first. `kind` is readable ("Fast food", "University building",
+    "Residential area" for housing estates and US subdivisions, "Apartments", "Military base",
+    "Services", "Motorway junction"); `context` is the thing's own address and the nearest town
+    ("1620 College Street, Columbia"). Rank comes from the kind, plus 3,000 for things with a
+    Wikipedia or Wikidata link (the Big Ben people mean). Motorway junctions are named from the
+    motorway's ref and the junction's ("M62 J26", "I 26 Exit 101"), with the other ways people
+    write them as `alt`.
+  - `addr/<key>.json`: `[[street, context, [[number, lon, lat], …], ranges, admin], …]`
+    (`ranges` is `[]` when there are none; older data has no `admin` and may stop at the
+    numbers): one row per
     street and town (two distant streets of one name stay two rows); `context` is the town and
     the postcode most of its addresses share. Every named OSM street is included: one with no
     mapped numbers has a single `["", lon, lat]` saying where it is. US regions add `ranges`,

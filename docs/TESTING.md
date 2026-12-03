@@ -37,6 +37,8 @@ when a kind drops below its floor in `thresholds.json`, or when any search throw
 
 ```sh
 HAH_DATA_URL=https://data.homearea.info npx vitest run src/search.corpus.test.ts --silent=false
+# the adversarial backlog, scored the same way (no floors): misses go to corpus/search/results/backlog/
+HAH_CORPUS_DIR=../docs/handoff/2026-12-02-search-failures HAH_DATA_URL=… npx vitest run src/search.corpus.test.ts --silent=false
 ```
 
 **When a real search fails**: add it to `search.data.test.ts`, write a unit test in

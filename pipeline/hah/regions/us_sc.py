@@ -114,16 +114,18 @@ def build_walkability(out_dir: Path) -> dict:
 
 
 def build_geocode(out_dir: Path) -> dict:
-    from ..geocode import add_context, build_zip_codes, write_gazetteer, write_near
+    from ..admin import AdminAreas
     from ..find import build_find
+    from ..geocode import build_zip_codes, write_gazetteer, write_near
 
     zips = build_zip_codes(fetch(ZCTA_GAZETTEER), out_dir, REGION["bbox"])
     # one pass for the gazetteer's places and the index of everything else (find.py)
     from ..tiger import read_ranges
 
     # Census address ranges place house numbers OSM doesn't map ("612 Joan St")
-    entries, found = build_find(osm_pbf(), out_dir, cache_dir() / "find", ranges=read_ranges(REGION["bbox"]))
-    add_context(entries)
+    # states (4) and counties (6); places outside the home state rank after those in it
+    admin = AdminAreas((4, 6), show_level=6, home=STATE["name"])
+    entries, found = build_find(osm_pbf(), out_dir, cache_dir() / "find", ranges=read_ranges(REGION["bbox"]), admin=admin)
     names = write_gazetteer(entries, out_dir)
     meta = {**zips, **names, **found, **write_near(entries, out_dir)}
     (out_dir / "geocode" / "geocode-meta.json").write_text(json.dumps(meta, indent=1))
@@ -141,4 +143,4 @@ def build_manifest(out_dir: Path) -> dict:
 
     # no tuning file: engine defaults. US driving speeds are unmeasured (docs/ACCURACY.md).
     return _build(out_dir, REGION, tuning={}, portals=PORTALS, attribution=ATTRIBUTION, locale=LOCALE,
-                  postcode="us-zip", listings=LISTINGS)
+                  postcode="us-zip", listings=LISTINGS, state={"name": STATE["name"], "abbr": STATE["code"].upper()})

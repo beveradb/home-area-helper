@@ -27,8 +27,12 @@ import osmium
 from pyproj import Transformer
 
 PLACE_RANK = {"city": 100_000, "town": 20_000, "suburb": 5_000, "quarter": 3_000, "village": 1_000,
-              "neighbourhood": 500, "hamlet": 100}
+              "neighbourhood": 500, "island": 300, "hamlet": 100, "locality": 40, "isolated_dwelling": 20}
+# Too small or too vague to name an area of the map after (write_near), or to be a street's town.
+MINOR_PLACES = {"island", "locality", "isolated_dwelling"}
 POI_RANK = {"station": 30_000, "university": 15_000, "hospital": 8_000}
+# Stations people know less widely than a railway station: ranked below one of the same name.
+STATION_RANK = {"halt": 10_000, "tram_stop": 5_000, "light_rail": 10_000, "subway": 20_000}
 CONTEXT_KINDS = {"city", "town"}
 NEAR_CELL_LON = 0.5
 NEAR_CELL_LAT = 0.25
@@ -37,7 +41,8 @@ NEAR_META = {"path": "geocode/near/{cell}.json", "cellLon": NEAR_CELL_LON, "cell
 
 def normalise(text: str) -> str:
     """Lowercase ASCII letters/digits and single spaces ('St. Albans' -> 'st albans')."""
-    # "McDonald's" -> "mcdonalds": an apostrophe joins, it doesn't split
+    # "McDonald's" -> "mcdonalds": an apostrophe joins, it doesn't split; "A1(M)" is "a1m"
+    text = re.sub(r"\((m)\)", r"\1", text, flags=re.I)
     t = unicodedata.normalize("NFKD", re.sub(r"['’`]", "", text)).encode("ascii", "ignore").decode().lower()
     t = re.sub(r"[^a-z0-9]+", " ", t)
     return t.strip()
@@ -47,7 +52,10 @@ def shard_keys(name: str) -> set[str]:
     return {w[:2] for w in normalise(name).split() if len(w) >= 2}
 
 
-ALT_NAME_TAGS = ("short_name", "alt_name", "official_name", "name:en")
+# Other names people use: short and official forms, and Welsh and Gaelic names ("Caerdydd",
+# "Inbhir Nis"); a former name is still what many people call it ("Millennium Stadium"); and an
+# airport's code ("LHR", "CAE").
+ALT_NAME_TAGS = ("short_name", "alt_name", "official_name", "name:en", "name:cy", "name:gd", "old_name", "loc_name", "iata")
 
 
 def alt_names(tags) -> str:
@@ -95,7 +103,22 @@ def build_postcodes(codepoint_zip: Path, out_dir: Path) -> dict:
     pc_dir.mkdir(parents=True, exist_ok=True)
     for outward, entries in shards.items():
         (pc_dir / f"{outward}.json").write_text(json.dumps(entries, separators=(",", ":")))
-    return {"postcodes": n, "outwards": len(shards)}
+    parents = parent_districts(shards)
+    for parent, at in parents.items():
+        (pc_dir / f"{parent}.json").write_text(json.dumps({parent: at}, separators=(",", ":")))
+    return {"postcodes": n, "outwards": len(shards), "parentDistricts": len(parents)}
+
+
+def parent_districts(shards: dict[str, dict[str, list[float]]]) -> dict[str, list[float]]:
+    """Central London's districts are split by a letter (W1A ... W1W, EC1A ... EC1Y), but people
+    write "W1" and "EC1". Each such parent gets a one-entry shard of its own, at the middle of its
+    postcodes (the app's district search averages a shard's points)."""
+    pts: dict[str, list[list[float]]] = defaultdict(list)
+    for outward, entries in shards.items():
+        m = re.fullmatch(r"([A-Z]{1,2}\d)[A-Z]", outward)
+        if m and m.group(1) not in shards:
+            pts[m.group(1)] += entries.values()
+    return {k: [round(sum(p[0] for p in v) / len(v), 5), round(sum(p[1] for p in v) / len(v), 5)] for k, v in pts.items()}
 
 
 def build_zip_codes(gazetteer_zip: Path, out_dir: Path, bbox: list[float]) -> dict:
@@ -139,6 +162,10 @@ class _PlaceHandler:
         if not name:
             return
         rank = PLACE_RANK.get(kind) or POI_RANK.get(kind, 100)
+        if kind == "station":
+            rank = STATION_RANK.get(tags.get("railway", ""), STATION_RANK.get(tags.get("station", ""), rank))
+        if kind in PLACE_RANK and ("wikidata" in tags or "wikipedia" in tags):
+            rank += 50  # of two hamlets called the same, the one somebody wrote about
         pop = tags.get("population", "")
         if kind in PLACE_RANK and pop.replace(",", "").isdigit():
             rank = max(rank, int(pop.replace(",", "")))
@@ -152,7 +179,7 @@ class _PlaceHandler:
         place = tags.get("place")
         if place in PLACE_RANK:
             return place
-        if tags.get("railway") == "station" or (tags.get("public_transport") == "station" and tags.get("train") == "yes"):
+        if tags.get("railway") in ("station", "halt", "tram_stop") or tags.get("public_transport") == "station":
             return "station"
         amenity = tags.get("amenity")
         if amenity in ("university", "hospital"):
@@ -163,9 +190,9 @@ class _PlaceHandler:
 def read_places(pbf: Path) -> list[list]:
     h = _PlaceHandler()
     fp = osmium.FileProcessor(str(pbf), osmium.osm.NODE | osmium.osm.WAY).with_locations().with_filter(
-        osmium.filter.TagFilter(("place", "city"), ("place", "town"), ("place", "village"), ("place", "suburb"),
-                                ("place", "quarter"), ("place", "neighbourhood"), ("place", "hamlet"),
-                                ("railway", "station"), ("public_transport", "station"),
+        osmium.filter.TagFilter(*(("place", k) for k in PLACE_RANK),
+                                ("railway", "station"), ("railway", "halt"), ("railway", "tram_stop"),
+                                ("public_transport", "station"),
                                 ("amenity", "university"), ("amenity", "hospital"))
     )
     for obj in fp:
@@ -265,7 +292,7 @@ def write_near(entries: list[list], out_dir: Path) -> dict:
     """Places by map cell, for naming areas. Coordinates are rounded to ~10 m."""
     cells: dict[str, list[list]] = defaultdict(list)
     for e in entries:
-        if e[1] in PLACE_RANK:
+        if e[1] in PLACE_RANK and e[1] not in MINOR_PLACES:
             cells[near_cell(e[2], e[3])].append([e[0], e[1], round(e[2], 4), round(e[3], 4), e[4]])
     near_dir = out_dir / "geocode" / "near"
     if near_dir.exists():

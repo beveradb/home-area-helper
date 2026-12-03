@@ -18,7 +18,7 @@ def test_words_and_abbreviations():
 def test_classify_poi():
     assert classify_poi({"amenity": "fast_food"}) == ("Fast food", 50)
     assert classify_poi({"building": "university"}) == ("University building", 150)
-    assert classify_poi({"amenity": "university", "wikidata": "Q1"}) == ("University", 15_300)
+    assert classify_poi({"amenity": "university", "wikidata": "Q1"}) == ("University", 18_000)
     assert classify_poi({"amenity": "bench"}) is None
     assert classify_poi({"building": "house"}) is None
     assert classify_poi({"boundary": "administrative"}) is None

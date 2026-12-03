@@ -25,7 +25,7 @@ def test_build_postcodes(tmp_path):
             '"CB2 9ZZ",90,0,0,"E92000001","","","","",""\n',
         )
     stats = build_postcodes(z, tmp_path / "out")
-    assert stats == {"postcodes": 1, "outwards": 1}
+    assert stats == {"postcodes": 1, "outwards": 1, "parentDistricts": 0}
     data = json.loads((tmp_path / "out/geocode/pc/CB2.json").read_text())
     lon, lat = data["CB21TN"]
     assert 0.10 < lon < 0.14 and 52.19 < lat < 52.21  # central Cambridge

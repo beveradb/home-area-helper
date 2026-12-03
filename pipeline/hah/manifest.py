@@ -32,7 +32,7 @@ def _read(path: Path) -> dict:
 
 def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, tuning: dict | None = None,
                    portals: list[str], attribution: list[dict], locale: str = "en-GB", postcode: str = "uk",
-                   listings: dict | None = None) -> dict:
+                   listings: dict | None = None, state: dict | None = None) -> dict:
     """``locale`` picks the app's spelling and terms, ``postcode`` how it reads postcode-like
     input (``uk`` or ``us-zip``), ``listings`` the in-site listings service, if the region has one."""
     zones = _read(out_dir / "zones-meta.json")
@@ -59,8 +59,10 @@ def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, t
         **({"walkability": {k: walk[k] for k in ("file", "layer", "minzoom", "maxzoom", "step", "note")}} if walk else {}),
         "geocode": {"postcodes": "geocode/pc/{outward}.json", "names": "geocode/names/{key}.json",
                     "postcode": postcode,
+                    **({"state": state} if state else {}),
                     **({"near": NEAR_META} if (out_dir / "geocode" / "near").is_dir() else {}),
-                    **({"find": FIND_META} if (out_dir / "geocode" / "find" / "keys").is_dir() else {})},
+                    **({"find": FIND_META} if (out_dir / "geocode" / "find" / "keys").is_dir() else {}),
+                    **({"admin": "geocode/admin.json"} if (out_dir / "geocode" / "admin.json").is_file() else {})},
         "basemap": {k: basemap[k] for k in ("file", "glyphs", "sprite", "maxzoom")},
         "portals": portals,
         **({"listings": listings} if listings else {}),

@@ -7,7 +7,8 @@
  *
  * It prints a scorecard per category, writes every miss to app/corpus/search/results/, and
  * fails when a category scores below its floor in thresholds.json (a drop is a regression).
- * HAH_CORPUS_ONLY=gb limits it to one region.
+ * HAH_CORPUS_ONLY=gb limits it to one region. HAH_CORPUS_DIR=../docs/handoff/2026-12-02-search-failures
+ * scores the adversarial backlog instead (the same shape, no floors).
  */
 import type { RegionManifest, RegionsIndex } from "@homearea/engine";
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
@@ -18,7 +19,10 @@ import { geocoderFor, type PlaceResult } from "./geocode";
 
 const DATA = process.env.HAH_DATA_URL;
 const ONLY = process.env.HAH_CORPUS_ONLY;
-const DIR = join(dirname(fileURLToPath(import.meta.url)), "../corpus/search");
+/** HAH_CORPUS_DIR: score another set of cases in the same shape (the adversarial backlog); no floors apply */
+const CORPUS = join(dirname(fileURLToPath(import.meta.url)), "../corpus/search");
+const DIR = process.env.HAH_CORPUS_DIR ?? CORPUS;
+const RESULTS = join(CORPUS, "results", process.env.HAH_CORPUS_DIR ? "backlog" : "");
 
 export interface CorpusCase {
   q: string;
@@ -85,7 +89,7 @@ async function pool<T, R>(items: T[], width: number, fn: (t: T) => Promise<R>): 
 const pct = (x: number) => `${Math.round(x * 100)}%`.padStart(5);
 
 const index: RegionsIndex = DATA ? await (await fetch(`${DATA}/regions.json`, { cache: "no-store" })).json() : { regions: [] };
-const thresholds: Record<string, Record<string, number>> = existsSync(join(DIR, "thresholds.json"))
+const thresholds: Record<string, Record<string, number>> = !process.env.HAH_CORPUS_DIR && existsSync(join(DIR, "thresholds.json"))
   ? JSON.parse(readFileSync(join(DIR, "thresholds.json"), "utf8"))
   : {};
 
@@ -111,11 +115,11 @@ describe.skipIf(!DATA)(`search corpus against ${DATA}`, () => {
       const all = scoreCases(cases.map((c) => ({ ...c, cat: "all" })), results)[0];
       const lines = [...scores, all].map((s) => `${s.cat.padEnd(28)} ${String(s.n).padStart(4)}  top1 ${pct(s.top1)}  top5 ${pct(s.top5)}  empty ${String(s.empty).padStart(3)}  median ${s.medianKm ?? "-"} km`);
       console.log(`\n${entry.name} (${entry.path}), ${cases.length} queries in ${Math.round((Date.now() - t0) / 1000)} s\n${lines.join("\n")}`);
-      mkdirSync(join(DIR, "results"), { recursive: true });
+      mkdirSync(RESULTS, { recursive: true });
       const misses = cases
         .map((c, i) => ({ ...c, got: results[i].slice(0, 3).map((r) => ({ label: r.label, detail: r.detail, kind: r.kind, km: Math.round(km(r.at, c.at) * 100) / 100 })) }))
         .filter((c, i) => !results[i].slice(0, c.top ?? 1).some((r) => answers(c, r)));
-      writeFileSync(join(DIR, "results", `${entry.id}.json`), JSON.stringify({ data: entry.path, scores: [...scores, all], errors, misses }, null, 1));
+      writeFileSync(join(RESULTS, `${entry.id}.json`), JSON.stringify({ data: entry.path, scores: [...scores, all], errors, misses }, null, 1));
       expect(errors, "searches that threw").toEqual([]);
       const floor = thresholds[entry.id] ?? {};
       const below = [...scores, all].filter((s) => floor[s.cat] !== undefined && s.top1 < floor[s.cat]).map((s) => `${s.cat} ${pct(s.top1)} < ${pct(floor[s.cat])}`);
