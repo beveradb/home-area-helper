@@ -108,6 +108,27 @@ landmarks OSM names differently ("Big Ben" is Elizabeth Tower), nicknames ("Jimm
 half of those tried), "SC State University" (the state's abbreviation inside a name), interstates
 by number ("I-26"), and hamlets OSM lacks.
 
+### 2026-12-03: South Carolina's 911 address points in the index
+
+The state's NG911 address points (3.0M, `docs/DATA-SOURCES.md`) joined OSM's addresses and the
+Census ranges in the street index (data `us-sc/2026-12-03b`). Two counties are held out of the
+index, Sumter (urban) and Williamsburg (rural), and the SC corpus's 600 addresses now come from
+them alone; the statewide cases drawn before are in `app/corpus/search/reference/us-sc.jsonl`.
+
+| | Before (OSM + Census ranges) | With the 911 points |
+|---|---|---|
+| SC corpus, held-out counties, first result right (top five) | 90% (90%) | 90% (90%) |
+| Old statewide cases (an upper bound: answers now in the index) | 85% (87%) | 98% (99%) |
+| …first answer on the house (not "approximate position") | 63 of 600 | 558 of 600 |
+| …first answer within 50 m | 196 | 538 |
+| SC adversarial backlog (100) | 63% | 65% (its 3 addresses: 1 to 3) |
+
+By kind on the held-out counties: Google's pasted address 87%, address with town 88%, typed
+without commas 93%, number and street only 87%, ZIP codes 100%; Sumter 277 of 300 right,
+Williamsburg 256 of 300. The held-out counties can't show a gain (they get no points), only that
+nothing got worse; GB's index is unchanged. A cold address search downloads 85 kB gzipped at the
+median (was 79 kB), 268 kB at the 90th percentile (was 240 kB), 776 kB at most (was 1,046 kB).
+
 ## Tuning history
 
 Tuning lives in `pipeline/hah/regions/gb_tuning.json` (copied into the manifest) and was

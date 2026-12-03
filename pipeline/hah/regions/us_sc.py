@@ -3,7 +3,9 @@
 Everything that is South Carolina's is in the ``STATE`` block; the rest is the same for any
 state. A second state is this file with another block: its id and name, Census FIPS code,
 zone code, bbox (the state plus a margin), default view and the Geofabrik extracts the bbox
-touches. The ACS tables, the ZIP gazetteer and the wording are national and need nothing new.
+touches, plus its address points if it publishes them (``ADDRESS_POINTS``, NENA schema). The
+ACS tables, the ZIP gazetteer and the wording are national. Also check ``GENERIC_STREET`` in
+``find.py`` (it has "us" and "sc") and the sources plan in ``docs/DATA-SOURCES.md``.
 """
 
 from __future__ import annotations
@@ -12,6 +14,7 @@ import json
 import os
 from pathlib import Path
 
+from ..address_points import AddressPoints
 from ..roads.extract import merge_and_clip
 from ..sources import Source, cache_dir, fetch
 from ..zones import acs
@@ -30,6 +33,23 @@ STATE = {
     "extracts": ["south-carolina", "north-carolina", "georgia"],
     "basemapMaxZoom": 13,
 }
+# The state's 911 address points (NENA schema), as OpenAddresses collects them (us/sc/statewide).
+# Two counties are held out of the index: the search corpus's addresses come from them, so it's
+# graded against points the index has never seen (app/corpus/search/README.md). Sumter has a
+# city and an air base; Williamsburg is rural.
+ADDRESS_POINTS = AddressPoints(
+    source=Source(
+        key="corpus/sc-statewide-ng911.zip",
+        url="https://data.openaddresses.io/cache/uploads/jeffdefacto/2025-11-11-05ekg/SC.zip",
+        licence="Public record; not for commercial solicitation (S.C. Code 30-2-50)",
+        attribution="South Carolina statewide NG911 address points, via OpenAddresses (us/sc/statewide)",
+    ),
+    schema="nena",
+    gdb="SC/StatewideAddresses.gdb",
+    layer="StatewideAddresses",
+    hold_out={"County": frozenset({"SUMTER COUNTY", "WILLIAMSBURG COUNTY"})},
+    city_fields=("City", "Post_Comm", "Inc_Muni", "Uninc_Comm"),
+)
 PORTALS: list[str] = []  # no US portal takes a drawn area in a link; homes come from the listings service
 LISTINGS = {"url": "https://listings.homearea.info", "channels": ["buy", "rent"]}
 # ------------------------------------------------------------------------------------------
@@ -68,6 +88,7 @@ ATTRIBUTION = [
      "url": "https://www.census.gov/programs-surveys/acs"},
     {"text": "Walkability: homearea.info's own score from OpenStreetMap (ODbL), calibrated against Walk Score® in Austin, TX"},
     {"text": "Address ranges: U.S. Census Bureau, TIGER/Line Shapefiles", "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html"},
+    {"text": "Address points: South Carolina NG911, via OpenAddresses", "url": "https://openaddresses.io"},
 ]
 
 
@@ -114,6 +135,7 @@ def build_walkability(out_dir: Path) -> dict:
 
 
 def build_geocode(out_dir: Path) -> dict:
+    from ..address_points import read_points
     from ..admin import AdminAreas
     from ..find import build_find
     from ..geocode import build_zip_codes, write_gazetteer, write_near
@@ -125,7 +147,11 @@ def build_geocode(out_dir: Path) -> dict:
     # Census address ranges place house numbers OSM doesn't map ("612 Joan St")
     # states (4) and counties (6); places outside the home state rank after those in it
     admin = AdminAreas((4, 6), show_level=6, home=STATE["name"])
-    entries, found = build_find(osm_pbf(), out_dir, cache_dir() / "find", ranges=read_ranges(REGION["bbox"]), admin=admin)
+    # HAH_NO_ADDRESS_POINTS=1: build without them (to compare)
+    points, held = ([], 0) if os.environ.get("HAH_NO_ADDRESS_POINTS") else read_points(ADDRESS_POINTS, REGION["bbox"])
+    entries, found = build_find(osm_pbf(), out_dir, cache_dir() / "find", ranges=read_ranges(REGION["bbox"]), admin=admin,
+                                points=points)
+    found["addressPointsHeldOut"] = held
     names = write_gazetteer(entries, out_dir)
     meta = {**zips, **names, **found, **write_near(entries, out_dir)}
     (out_dir / "geocode" / "geocode-meta.json").write_text(json.dumps(meta, indent=1))

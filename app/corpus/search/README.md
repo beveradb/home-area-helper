@@ -11,10 +11,23 @@ the data. See `docs/handoff/2026-12-02-testing-handoff.md`.
 | gb | HM Land Registry Price Paid (real addresses, England and Wales), located by OS Code-Point Open | OGL v3 |
 | gb | OS Open Names: roads, towns, villages, hamlets, suburbs, stations | OGL v3 |
 | gb | OS Code-Point Open: postcodes | OGL v3 |
-| us-sc | South Carolina statewide NG911 address points (3.1M, via OpenAddresses `us/sc/statewide`) | public record; not for commercial solicitation (SC Code 30-2-50) |
+| us-sc | South Carolina statewide NG911 address points (via OpenAddresses `us/sc/statewide`), **Sumter and Williamsburg counties only** | public record; not for commercial solicitation (SC Code 30-2-50) |
 | us-sc | Census ZIP Code Tabulation Area gazetteer | public domain |
 
 Not answer keys: OpenStreetMap and Census TIGER (both are in the index).
+
+**The held-out counties.** Since 2026-12-03 the 911 points are in the index too, except in two
+counties kept out of it (`ADDRESS_POINTS.hold_out` in `pipeline/hah/regions/us_sc.py`): Sumter,
+a city with an air base and suburbs, and Williamsburg, rural. The SC addresses are drawn from
+those two alone, 300 each, so the corpus never grades the index against itself. They are
+mid-sized on purpose: holding out Richland (Columbia) would cost the most-searched county the
+exact points for good. Those two counties stay on OSM and Census ranges, as before; their
+answers are what search does where no address register exists, which is most of the world.
+
+`reference/us-sc.jsonl` holds the statewide cases drawn before the points went in. Its answers
+are now in the index, so it isn't scored nightly; score it by hand to compare builds
+(`HAH_CORPUS_DIR=$PWD/corpus/search/reference …`). Don't hold out a different county without
+re-drawing the corpus (`make_search_corpus.py us-sc` reads the hold-out from the region).
 
 ## Run it
 

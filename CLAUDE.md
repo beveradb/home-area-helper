@@ -1,11 +1,15 @@
 # homearea.info (Home Area Helper) — repo instructions
 
 Static site + browser routing engine + offline data pipeline. Start with the newest file in
-`docs/handoff/`, then `docs/roadmap/README.md`, `README.md`, `docs/ARCHITECTURE.md` and `docs/DATA.md`.
+`docs/handoff/`, then `docs/roadmap/README.md`, `README.md`, `docs/ARCHITECTURE.md`, `docs/DATA.md` and
+`docs/DATA-SOURCES.md` (every data source, and the playbook for new regions).
 
 - **Default branch is `main`.** Merging to it deploys the app to Cloudflare Pages.
 - **Data is not deployed by CI.** It's built and published from the Mac:
   `cd pipeline && uv run hah build gb && uv run hah publish gb` (see `docs/OPERATIONS.md`).
+- **Data sources are catalogued in `docs/DATA-SOURCES.md`.** Any session that tests, adopts or
+  rejects a data source updates `docs/DATA-SOURCES.md` with what it found and why (status,
+  licence checked against the publisher's page, numbers).
 - **Formats are shared across languages.** The HAHR road-tile format is written in
   `pipeline/hah/roads/tiles.py` and read in `engine/src/roads.ts`; the manifest schema is
   `pipeline/hah/manifest.schema.json` and `engine/src/manifest.ts`. Change both sides together,

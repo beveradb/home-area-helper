@@ -4,7 +4,7 @@ Returns homes for sale or to rent inside a polygon, for the map on homearea.info
 `docs/superpowers/specs/2026-11-30-listings-service-design.md`. Plan:
 `docs/superpowers/plans/2026-11-30-listings-service.md`.
 
-It runs on the home server (hf1) behind the Cloudflare Tunnel. The static site works without it.
+It runs on the home server hf2 (moved from hf1, which is saturated) behind the Cloudflare Tunnel. The static site works without it.
 
 ## Run and test
 

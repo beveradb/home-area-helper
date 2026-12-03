@@ -1,0 +1,1107 @@
+# Data sources: catalogue and playbook
+
+Every data source homearea.info has used, tested, rejected or researched, for Great Britain
+(`gb`) and South Carolina (`us-sc`), and a playbook for finding sources for the next region.
+Two jobs, in that order:
+
+1. **A record.** What each source is, where it comes from, what licence it has, what the app
+   uses it for and which code reads it, how well it worked (with numbers), and what went wrong
+   on the way.
+2. **A playbook.** What kinds of source have worked for each thing the app needs, where to look
+   first in a new country or state, and how to decide a source is good enough. The aim, in
+   Andrew's words (2026-12-03), is to reuse "common patterns and ideas which worked in one
+   location … rather than reinventing the wheel", towards "as close to global coverage as is
+   realistically possible".
+
+What this document is not: file formats are in [`DATA.md`](DATA.md); the steps to add a region
+are in [`ADDING-A-REGION.md`](ADDING-A-REGION.md); build commands are in
+[`PIPELINE.md`](PIPELINE.md) and [`OPERATIONS.md`](OPERATIONS.md); accuracy numbers are kept
+in [`ACCURACY.md`](ACCURACY.md) and quoted here.
+
+**Keeping it current.** Any session that tests, adopts or rejects a data source updates this
+file with what it found and why (`CLAUDE.md` says so). Add a row to the summary table and an
+entry below; change a status rather than deleting an entry (a rejected source is as useful to
+the next session as an adopted one). Date every licence check and every number. Where a
+licence wasn't checked against the publisher's own page, say "unverified".
+
+Status words used throughout:
+
+| Status | Meaning |
+|---|---|
+| **in use** | Read by the pipeline or the listings service; its data reaches the live site |
+| **answer key** | Used only to test (search corpus, accuracy benchmark, calibration); nothing from it is published |
+| **tested, rejected** | Downloaded, probed or compared, and turned down, with a reason |
+| **researched, not tried** | Looked into on paper (terms, coverage, format), never downloaded or run |
+| **retired** | Used by the 2019 app (`docs/legacy/LEGACY-APP.md`) and replaced |
+
+Most GB sources are under the **Open Government Licence v3.0**, which permits copying,
+publishing, adapting and commercial use, on condition that we include each provider's own
+attribution statement (or, if none, "Contains public sector information licensed under the Open
+Government Licence v3.0") and link the licence where possible; it does not cover personal data or
+third-party rights the provider can't license (that's the catch with Land Registry addresses and
+Royal Mail postcode data). US federal data is not copyrighted; credit the agency.
+
+Licences: "republish" means whether we may publish the data, or something derived from it, on
+`data.homearea.info`. Licence checks were made against the publishers' pages on 2026-12-03
+unless an entry says otherwise.
+
+---
+
+## Summary
+
+| Source | Region | Used for | Status | Licence; may we republish? |
+|---|---|---|---|---|
+| [OpenStreetMap via Geofabrik](#openstreetmap-via-geofabrik) | gb, us-sc (+ NC, GA, TX) | roads, places, named things, addresses, admin areas, walkability destinations | in use | ODbL 1.0; yes, with attribution, derived databases share-alike |
+| [Protomaps daily build + basemaps-assets](#protomaps-basemap) | gb, us-sc | basemap tiles, fonts, sprites | in use | ODbL (produced work); fonts OFL, sprites BSD-3; yes |
+| [English IoD 2025, File 7](#english-indices-of-deprivation-2025) | gb (England) | deprivation index and 7 domains | in use | OGL v3; yes |
+| [Welsh IMD 2025](#welsh-index-of-multiple-deprivation-2025) | gb (Wales) | deprivation index and 8 domains | in use | OGL v3; yes |
+| [Scottish IMD 2020v2](#scottish-index-of-multiple-deprivation-2020v2) | gb (Scotland) | deprivation index and 7 domains | in use | OGL v3; yes |
+| [ONS LSOA 2021 boundaries](#ons-lsoa-2021-boundaries) | gb (England, Wales) | zone shapes | in use | OGL v3; yes |
+| [Scottish data zones 2011](#scottish-data-zone-boundaries-2011) | gb (Scotland) | zone shapes | in use | OGL v3; yes |
+| [OS Code-Point Open](#os-code-point-open) | gb | postcode search; answer key for postcodes and for locating Land Registry addresses | in use | OS OpenData (OGL v3); yes, with three attribution lines |
+| [Census ACS 5-year summary files](#census-acs-5-year-summary-files) | us-sc | our "Economic hardship" index | in use | US government work, public domain; yes |
+| [Census cartographic boundaries (block groups)](#census-cartographic-boundary-files) | us-sc | zone shapes | in use | public domain; yes |
+| [Census ZCTA gazetteer](#census-zcta-gazetteer) | us-sc | ZIP search; answer key for ZIP cases | in use | public domain; yes |
+| [Census county gazetteer](#census-county-gazetteer) | us-sc | which counties' TIGER files to fetch | in use (build only) | public domain |
+| [Census TIGER/Line ADDRFEAT](#census-tigerline-address-ranges-addrfeat) | us-sc | house-number ranges per block side | in use | public domain; yes |
+| [SC NG911 address points (OpenAddresses)](#sc-ng911-address-points-via-openaddresses-usscstatewide) | us-sc | addresses in the search index; answer key (two held-out counties) | in use (2026-12-03b) | public record; no commercial solicitation (SC Code 30-2-50); Andrew accepted republishing if the trial is worth it |
+| [Redfin](#redfin) | us-sc | homes for sale and to rent (listings service) | in use | against Redfin's terms; Andrew accepted low-volume use |
+| [Realtor.com](#realtorcom) | us-sc | listings, second source | in use | against its terms; same decision |
+| [RentCast API](#rentcast) | us-sc | listings, last fallback | in use (50 requests a month) | official API, our key; display allowed per its terms (see entry) |
+| [Zoopla, Rightmove, OnTheMarket links](#zoopla-rightmove-onthemarket-links) | gb | hand-off: the area as a link | in use (links only, no data) | nothing fetched |
+| [HM Land Registry Price Paid](#hm-land-registry-price-paid) | gb (England, Wales) | answer key: real addresses | answer key | OGL v3 plus address-data terms (see entry) |
+| [OS Open Names](#os-open-names) | gb | answer key: roads, towns, villages, stations | answer key | OGL v3 |
+| [TravelTime isochrones (2019 cache)](#traveltime-isochrones) | gb | travel-time accuracy reference | answer key | commercial API; cached responses kept privately, not published |
+| [Walk Score (Austin streets, 2022)](#walk-score) | Austin, TX | walkability calibration | answer key; API rejected for use | commercial terms; scores not published |
+| [CDC/ATSDR SVI 2022](#cdcatsdr-social-vulnerability-index) | us-sc | validation of our index (Spearman 0.85); index candidate | tested, rejected as the index | unverified (no terms stated; federal work) |
+| [Photon (public demo)](#photon) | gb, us-sc | geocoder comparison (501 cases) | tested, rejected as the search | software Apache-2.0; demo has a fair-use policy |
+| [Wikipedia and other outside pages](#outside-pages-for-adversarial-testing) | gb, us-sc | adversarial search backlog (309 failures) | answer key | facts only; nothing published |
+| [Neighborhood Atlas ADI](#neighborhood-atlas-adi) | us-sc | index candidate | rejected on licence (permission asked 2026-11-30) | no redistribution without written permission |
+| [Census Data API](#census-data-api) | us | ACS access | rejected (needs a key; bulk files don't) | public domain data |
+| [Walk Score API](#walk-score) | any | walkability | rejected | keyed; no publishing pre-computed scores |
+| [Google Geocoding / Places](#google-geocoding-and-places) | any | search | rejected (retired from the 2019 app) | keyed, paid, caching restricted |
+| [Zillow](#zillow) | us-sc | links; listings | tested, rejected | bot wall; server-minted region ids |
+| [Compass, Redfin and Realtor.com links](#us-portal-links) | us-sc | links | tested, rejected (bounding box only) | links only |
+| [HomeHarvest](#homeharvest) | us | Realtor.com client library | tested, rejected | MIT library; Realtor.com terms apply |
+| [MLS feeds, scraper services](#mls-feeds-and-scraper-services) | us | listings | researched, rejected | broker sponsorship or cost |
+| [Nominatim, Pelias](#nominatim-and-pelias) | any | search | researched, not tried | servers; Nominatim forbids type-ahead on its public instance |
+| [Overture Maps](#overture-maps) | any | POI fallback; addresses | researched, not tried | CDLA Permissive 2.0 / ODbL by theme |
+| [Foursquare Open Source Places](#foursquare-open-source-places) | any | POI fallback | researched, not tried | Apache 2.0 inside Overture places; standalone unverified |
+| [EPA National Walkability Index](#epa-national-walkability-index) | us | walkability sanity check | researched, not tried | public domain (EPA) |
+| [US crime sources](#us-crime) | us-sc | crime criterion | researched; none usable statewide | varies |
+| [GB crime (police.uk)](#gb-crime-policeuk) | gb | crime point data | not researched (IoD's crime domain is used) | see entry |
+| [US schools sources](#us-schools) | us-sc | education criterion | researched; none usable | varies |
+| [Other US indices](#other-us-indices) | us | index candidates | researched, not tried | varies |
+| [Transit feeds (BODS, rail, GTFS)](#transit-feeds) | gb, us-sc | public transport (phase 02) | researched, not tried | see entry |
+| [Broadband (Ofcom, Ookla)](#broadband-for-city-finder) | gb | City Finder (phase 06) | researched, not tried | Ookla CC BY-NC-SA |
+| [OpenFreeMap](#openfreemap) | any | alternative basemap | researched, not tried | unverified |
+| [Mapbox, IoD 2019, SIMD16, Eurostat cities](#retired-2019-app-sources) | gb, EU | the 2019 app | retired | — |
+| [European candidates](#european-candidates) | NL, IE, FR, BE, DK | future regions | researched, not tried | see playbook |
+
+---
+
+## Detail: what the live site uses
+
+### OpenStreetMap via Geofabrik
+
+- **What:** the OpenStreetMap database, cut into country and state extracts by Geofabrik.
+  Publisher: OpenStreetMap contributors (data), Geofabrik GmbH (extracts).
+- **Files:** `https://download.geofabrik.de/europe/great-britain-latest.osm.pbf` (2.2 GB,
+  cached as `hah-data-cache/osm/great-britain-latest.osm.pbf`);
+  `https://download.geofabrik.de/north-america/us/{south-carolina,north-carolina,georgia}-latest.osm.pbf`
+  (167, 432 and 359 MB, in `hah-data-cache/us/`), merged and clipped to the region box with
+  `osmium` into `us/us-sc-buffered.osm.pbf` (469 MB). `-latest` redirects to a dated file.
+  Texas (`us/texas-latest.osm.pbf`, 729 MB) is cached for walkability calibration only.
+  Sources: `OSM_GB` in `pipeline/hah/regions/gb.py`, `OSM_EXTRACTS` in `regions/us_sc.py`.
+- **Update:** daily. We refresh monthly at most: delete the cached file to force a download
+  (`OPERATIONS.md`). Derived caches next to it (`*.highways.osm.pbf`, `*.pois.osm.pbf`, and
+  `hah-data-cache/find/*.find2.osm.pbf`) are keyed on the source path and must be deleted with it.
+- **Used for:** every road graph (`pipeline/hah/roads/`), the gazetteer, named things and
+  addresses (`geocode.py`, `find.py`), county/district/state context (`admin.py`, OSM
+  `admin_level` 8/6/5 in GB, 6/4 in the US), walkability destinations
+  (`walkability/pois.py`), and the basemap (through Protomaps, below).
+- **Licence:** ODbL 1.0. Credit "© OpenStreetMap contributors" with a link to
+  `openstreetmap.org/copyright`, and say the data is ODbL. Our road tiles, indices and
+  walkability score are derived databases: published under the same terms, which is fine for us.
+  On the site: the first line of every region's `ATTRIBUTION` list. Geofabrik offers the
+  extracts free and states no rate limits or usage rules (checked 2026-12-03); be reasonable.
+- **Coverage and gaps (measured):**
+  - Roads: complete enough everywhere we've looked. Driving accuracy against TravelTime in GB:
+    median IoU walk 0.80, cycle 0.81, drive 0.54 (`ACCURACY.md`). US driving is unmeasured.
+  - Addresses: GB 5.15M addresses on 255k streets; the SC region 858k addresses on 60k
+    streets (2026-12-02, `DATA.md`). The SC statewide 911 file has 3,094,572 points for the state
+    alone, so **OSM holds perhaps a third of SC's addresses** and fewer in the suburbs. Every named
+    street is indexed anyway (877k GB, 444k SC region), and the US adds Census ranges.
+  - Named things: GB 1.05M, SC region 141k. About half of the SC apartment complexes tried by
+    the adversarial run were missing; landmarks are sometimes named differently ("Big Ben" is
+    Elizabeth Tower); nicknames aren't there.
+  - POIs: good enough for walkability in GB and SC cities (spot checks in `DATA.md`); thinner
+    in small Southern towns, not measured.
+  - Admin boundaries: present in both regions, but **an extract cuts boundaries at its edge**:
+    neighbour states' counties are often missing in the SC region, so out-of-state rows have
+    only a county or nothing (`docs/sessions/2026-Q4/2026-12-03-search-quality.md`).
+- **Gotchas:**
+  - A region that crosses a border needs several extracts merged and clipped
+    (`roads/extract.py` `merge_and_clip`); the roads go 30 miles past the state line, zones stop at it.
+  - `maxspeed=0` exists in US data and gave a zero speed and a divide-by-zero; ignored now.
+  - UK "national" speed limits are parsed only in the `gb` profile; mph and km/h are both read.
+  - `osmium` prefilter caches are written next to the source extract: keep them git-ignored
+    (they were nearly committed from `tests/fixtures/e2e/`).
+  - Wikidata/Wikipedia tags are a cheap prominence signal (+3,000 rank in `find.py`).
+- **Status:** in use, both regions, from the first build (2026-11-28).
+
+### Protomaps basemap
+
+- **What:** Protomaps' daily planet build of OSM vector tiles (PMTiles), plus
+  `protomaps/basemaps-assets` (Noto glyph PBFs and light/dark sprites). Publisher: Protomaps.
+- **Files:** `pmtiles extract https://build.protomaps.com/<build>.pmtiles --bbox=… --maxzoom=N`,
+  where `<build>` is the second-newest key in `https://build-metadata.protomaps.dev/builds.json`
+  (the newest can still be uploading). Assets:
+  `https://github.com/protomaps/basemaps-assets/archive/refs/heads/main.zip`. Code:
+  `pipeline/hah/basemap.py`. Cached in `hah-data-cache/basemap/` (`gb-z12.pmtiles`,
+  `us-sc-z13.pmtiles`, `basemaps-assets.zip`).
+- **Size:** GB z0–12 350 MB; SC z0–13 134 MB. Dry-run sizes for SC: z12 39 MB, z13 88 MB,
+  z14 186 MB, z15 386 MB (`roadmap/05-new-regions.md`, at the state's own box).
+- **Licence:** the tiles are an "ODbL Produced Work (OpenStreetMap attribution required)"
+  (docs.protomaps.com, checked 2026-12-03); we also credit "Protomaps". Fonts OFL; sprites
+  BSD-3 (`ASSETS.licence` in `basemap.py`). Protomaps discourages hotlinking its builds and says
+  download URLs may change: copy the extract to our own storage, as we do.
+- **Used for:** the map under everything; styled in the app with `@protomaps/basemaps`.
+- **Gotchas:** Cloudflare doesn't edge-cache objects over 512 MB and then answered browser
+  range requests with full 200 responses, which broke the map. GB stops at z12 (z13 was 746 MB);
+  `hah publish` refuses objects over 500 MB. Choose each region's max zoom by that limit
+  (`basemapMaxZoom` in the US `STATE` block).
+- **Status:** in use, both regions. OpenFreeMap was named in the design spec as a switchable
+  alternative and never tried.
+
+### English Indices of Deprivation 2025
+
+- **What:** MHCLG's official deprivation index for England's 33,755 LSOAs (2021 boundaries):
+  overall IMD and seven domains, with ranks, deciles and scores.
+- **File:** File 7 ("All ranks, scores, deciles and population denominators"), CSV:
+  `https://assets.publishing.service.gov.uk/media/691ded56d140bbbaa59a2a7d/File_7_IoD2025_All_Ranks_Scores_Deciles_Population_Denominators.csv`
+  (10 MB; `IOD2025` in `regions/gb.py`, cached as `zones/iod2025_file7.csv`). Landing page:
+  `https://www.gov.uk/government/statistics/english-indices-of-deprivation-2025`.
+- **Used for:** `overall`, `income`, `employment`, `education`, `health`, `crime`, `access`
+  (Barriers to Housing and Services) and `environment` (Living Environment). England has no
+  separate housing or community-safety domain. Read by `zones/readers.py`
+  (`read_england_iod2025`, matching decile columns by header prefix).
+- **Licence:** OGL v3 (gov.uk page, checked 2026-12-03; released 2025-10-30). No specific
+  attribution is set, so the OGL default applies; we credit "English Indices of Deprivation 2025,
+  Ministry of Housing, Communities and Local Government".
+- **Update:** about every five years (IoD2019 before this). When the next one comes, change the
+  URL in `regions/gb.py` and rebuild zones.
+- **Note:** this is GB's **crime** and **education** criterion. Crime and education are domains
+  of the national indices, not separate sources. That's why GB has them and SC doesn't.
+- **Status:** in use since 2026-11-28 (the 2019 app used IoD2019).
+
+### Welsh Index of Multiple Deprivation 2025
+
+- **What:** Welsh Government's index for Wales's 1,917 LSOAs: overall and eight domains.
+- **File:** StatsWales CSV, `https://api.stats.gov.wales/v1/9706edd9-73ad-4902-bb12-7ccd7038626e/download/csv`
+  (4 MB; `WIMD2025`, cached as `zones/wimd2025_ranks.csv`). The pattern is
+  `api.stats.gov.wales/v1/<dataset id>/download/csv`.
+- **Used for:** `overall`, `income`, `employment`, `education`, `health`, `access`, `housing`,
+  `safety` (Community safety, Wales's name for its crime-like domain), `environment` (Physical
+  environment). Read by `read_wales_wimd2025`. Ranks become deciles within Wales.
+- **Licence:** OGL, via gov.wales's site-wide copyright statement (the WIMD page names none;
+  checked 2026-12-03; released 2025-11-27). StatsWales now redirects to stats.gov.wales. We credit
+  "Welsh Index of Multiple Deprivation 2025, Welsh Government".
+- **Status:** in use since 2026-11-28.
+
+### Scottish Index of Multiple Deprivation 2020v2
+
+- **What:** Scottish Government's index for 6,976 data zones (2011 boundaries): overall and
+  seven domains, published as **ranks only**.
+- **File:** "SIMD 2020v2 - ranks" xlsx, landing page
+  `https://www.gov.scot/publications/scottish-index-of-multiple-deprivation-2020v2-ranks/`
+  (0.5 MB; `SIMD2020V2`, cached as `zones/simd2020v2_ranks.xlsx`).
+- **Used for:** `overall`, `income`, `employment`, `education`, `health`, `crime`, `access`,
+  `housing`. No living-environment or community-safety domain. Domain deciles are
+  `ceil(rank × 10 / 6976)` (`canonical.rank_to_decile`).
+- **Licence:** OGL v3, © Crown copyright (gov.scot, checked 2026-12-03). We credit "Scottish
+  Index of Multiple Deprivation 2020v2, Scottish Government".
+- **Gotcha:** **gov.scot blocks scripted downloads** (a bot challenge). `fetch` raises
+  `ManualDownloadRequired` with instructions: download it in a browser and save it under the
+  cache key. This is the only source with a manual step.
+- **Update:** SIMD 2026 is planned for "toward the end of 2026", on 2022 data zones (a gov.scot FOI
+  release and a statistics blog seen in search results; the SIMD page itself still says to use
+  2020v2 and gives no date; unverified, not out as of 2026-12-03). Data zones will change to 2022 boundaries with it, which means a new boundary
+  source too.
+- **Status:** in use since 2026-11-28 (the 2019 app used SIMD16).
+
+### ONS LSOA 2021 boundaries
+
+- **What:** "LSOA (Dec 2021) Boundaries EW BFE V10", full-resolution clipped boundaries for
+  England and Wales, from the ONS Open Geography Portal's ArcGIS feature service.
+- **Endpoint:** `https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/LSOA_2021_EW_BFE_V10_RUC/FeatureServer/3/query`,
+  paged 2,000 at a time, `outSR=4326`, `maxAllowableOffset=0.00005` (about 5 m of
+  simplification done by the server), `f=geojson`. Code: `zones/boundaries.py`
+  `fetch_lsoa21`; cached as `zones/lsoa21_bfe.geojsonseq` (108 MB). Fails if fewer than 35,000
+  features arrive.
+- **Licence:** OGL v3 (ONS geography licences page, checked 2026-12-03). Boundaries need two
+  lines: "Source: Office for National Statistics licensed under the Open Government Licence v.3.0"
+  and "Contains OS data © Crown copyright and database right [year]". (A Royal Mail line is needed
+  only for ONS postcode products.)
+- **Gotcha:** ArcGIS layer URLs and version suffixes (`V10`, `_RUC`) change when ONS republishes.
+  If the query 404s, find the current layer on the portal.
+- **Status:** in use.
+
+### Scottish data zone boundaries 2011
+
+- **What:** Scottish Government data zone boundaries, shapefile in British National Grid.
+- **File:** `https://maps.gov.scot/ATOM/shapefiles/SG_DataZoneBdry_2011.zip` (19 MB), reprojected
+  and simplified 5 m with `ogr2ogr` (`scotland_dz2011`), cached as `zones/sco_dz2011.geojsonseq`.
+- **Licence:** OGL (data.gov.uk copy of the record, checked 2026-12-03): "© Scottish Government,
+  contains Ordnance Survey data © Crown copyright and database right".
+- **Status:** in use. Will need replacing with 2022 data zones when SIMD moves to them.
+
+### OS Code-Point Open
+
+- **What:** Ordnance Survey's point for every GB postcode unit (about 1.75M), in BNG.
+- **Endpoint:** `https://api.os.uk/downloads/v1/products/CodePointOpen/downloads?area=GB&format=CSV&redirect`
+  (14 MB zip, no key needed; `CODEPOINT_OPEN` in `regions/gb.py`, cached as
+  `geocode/codepo_gb.zip`). The October 2026 copy is dataset version 2021.4.0.
+- **Used for:** `geocode/pc/<OUTWARD>.json` (`geocode.py` `build_postcodes`, BNG → WGS84 with
+  pyproj), the "W1"/"EC1" parent districts, and in the search corpus to place Land Registry
+  addresses (0.6 km tolerance) and as 40 postcode cases.
+- **Licence:** OS OpenData, which is the OGL v3 (os.uk/opendata/licence redirects to it; "free to
+  use for everyone"; checked 2026-12-03). The zip's own `Doc/licence.txt` requires
+  **three** lines: "Contains OS data © Crown copyright and database right <year>", "Contains
+  Royal Mail data © Royal Mail copyright and database right <year>", "Contains National
+  Statistics data © Crown copyright and database right <year>". **Our GB attribution has the OS
+  and ONS lines but not the Royal Mail one** (`ATTRIBUTION` in `regions/gb.py`, and
+  `CODEPOINT_OPEN.attribution`). Fix at the next GB manifest build.
+- **Gotchas:** quality-90 rows (postcodes with no position) have zero eastings and northings:
+  skip them (`ok = (e > 0) & (nn > 0)`), or they land in the Atlantic. Updated quarterly.
+- **Status:** in use since 2026-11-28; also an answer key.
+
+### Census ACS 5-year summary files
+
+- **What:** the US Census Bureau's American Community Survey 2020–2024 5-year estimates, as the
+  "table-based summary file": one national pipe-delimited file per table, estimates and margins
+  side by side, every geography in one file.
+- **Files:** `https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/5YRData/acsdt5y2024-<table>.dat`
+  for eleven tables (B01003, B25003, C17002, B19013, B23025, B15003, B22010, B25014, B25044,
+  B28002, B27010; 679 MB in all), cached in `hah-data-cache/us/acs/`. Code: `pipeline/hah/zones/acs.py`
+  (`acs_source`, `load`), which streams each file keeping only the state's block-group
+  (`1500000US45…`) and tract (`1400000US45…`) rows. The prototype that validated the method is in
+  `hah-data-cache/us/acs-prototype/deprivation_prototype.py` (16 tables, sensitivity tests, SVI comparison).
+- **Used for:** "Economic hardship", homearea.info's own index: ten standardised measures
+  (poverty under 1.5×, median income, unemployment, no diploma, no degree, SNAP, crowding, no
+  vehicle, no internet, no health insurance), equal weights, block groups, deciles within the
+  state, 10 = least hardship. Method in `DATA.md`. **No ingredient is a protected
+  characteristic** (no race, age, disability, family status or language): Andrew's condition.
+- **Licence:** US government work, so not copyrighted (17 U.S.C. § 105). Census's own pages
+  don't say "public domain" in so many words; they ask users to "cite the Census Bureau as the
+  source of the original data", and not to imply endorsement (checked 2026-12-03). We credit
+  "U.S. Census Bureau, 2020–2024 American Community Survey 5-Year Estimates … Index calculated
+  by homearea.info; not endorsed by the Census Bureau." Never call it "ADI".
+- **Evidence:** 3,371 of SC's 3,408 block groups scored; Spearman 0.85 against CDC SVI 2022
+  theme 1 (tract level); reproduces the prototype exactly (`pipeline/tests/test_acs_index.py`).
+- **Gotchas:**
+  - **The Census API now needs a key for every query; the bulk summary files don't.** Use the
+    files.
+  - "Jam values" (-666666666, -222222222, …) mean no estimate: treat anything ≤ -1e8 as missing.
+  - B19013's top code (250001) and bottom code (2499) are real values, not missing.
+  - A rate with a zero denominator is missing, not zero; block-group estimates are noisy (the
+    app says so). Block groups under 100 people or 30 households get no score.
+  - The files are national: one download serves every state. A new state changes only the FIPS code.
+- **Status:** in use since 2026-11-30.
+
+### Census cartographic boundary files
+
+- **What:** generalised (1:500k) Census boundaries; we use block groups.
+- **File:** `https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_45_bg_500k.zip` (2 MB; the
+  pattern is `cb_<vintage>_<state FIPS>_bg_500k.zip`), NAD83 reprojected to WGS84
+  (`acs.boundary_source`, `iter_block_groups`), cached in `hah-data-cache/us/`.
+- **Licence:** not copyrighted. The data.gov record for TIGER/Line (Census as publisher) says the
+  files "are not copyrighted however TIGER/Line and Census TIGER are registered trademarks …
+  acknowledgement must be given to the U.S. Census Bureau as the source" (checked 2026-12-03).
+  So: credit Census, and don't put "TIGER" in a product name.
+- **Gotcha:** the boundary vintage must match the ACS vintage's geography (2024 ACS uses 2020
+  census geography). 6 of SC's unscored block groups are water only and have no boundary.
+- **Status:** in use.
+
+### Census ZCTA gazetteer
+
+- **What:** the internal point of every ZIP Code Tabulation Area, national, pipe-delimited.
+- **File:** `https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_zcta_national.zip`
+  (1 MB; `ZCTA_GAZETTEER` in `regions/us_sc.py`). Read by `geocode.py` `build_zip_codes`, keeping
+  ZCTAs whose point is inside the region box (1,085 for SC's box), sharded by 3-digit prefix.
+- **Licence:** public domain.
+- **Gaps:** ZCTAs approximate USPS ZIPs; **PO-box-only ZIPs are absent**; there are no place
+  names in the file. There is no open USPS ZIP point file.
+- **Used as an answer key too:** 40 ZIP cases in the SC corpus. That's a weak key (it's also the
+  index), acceptable only because a ZIP lookup is a table lookup.
+- **Status:** in use since 2026-11-30.
+
+### Census county gazetteer
+
+- **What:** every county's internal point. `https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_counties_national.zip`
+  (`COUNTY_GAZETTEER` in `pipeline/hah/tiger.py`).
+- **Used for:** choosing which counties' TIGER ADDRFEAT files to download (those whose internal
+  point is in the region box: 154 for SC's). Nothing from it is published.
+- **Status:** in use (build only).
+
+### Census TIGER/Line address ranges (ADDRFEAT)
+
+- **What:** for each side of each road segment, the house numbers it carries (from, to), the
+  ZIP and the full street name. One shapefile per county.
+- **Files:** `https://www2.census.gov/geo/tiger/TIGER2025/ADDRFEAT/tl_2025_<county FIPS>_addrfeat.zip`,
+  cached in `hah-data-cache/us/tiger2025/addrfeat/` (154 files). Code: `pipeline/hah/tiger.py`
+  (`read_ranges`), passed to `find.build_find(ranges=…)`. 1.8M block sides for the SC region.
+- **Used for:** placing a house number OSM doesn't map along its block ("612 Joan St"), shown in
+  the app as an approximate position (`app/src/geocode.ts` interpolates). This was the fix for
+  Andrew's own address finding nothing on 2026-12-02.
+- **Licence:** not copyrighted; credit Census (see the boundary files above). Credit line in
+  `us_sc.ATTRIBUTION`. The 2026 vintage came out on 2026-10-14; we use 2025.
+- **Gotchas:** ranges like "12A" or "4-10" (Queens style) are skipped; numbers run from a
+  segment's first point to its last, so keep the geometry's direction; parity (odd/even sides)
+  isn't modelled beyond side. Interpolation can be a block or more out on long rural segments.
+- **Evidence:** SC corpus first-result right went from 49% to 83% across the 2026-12-02 fixes,
+  of which the ranges and the every-street index were the main data part (`ACCURACY.md`).
+- **Not an answer key:** it's in the index (`TESTING.md`, "Rules").
+- **Status:** in use since 2026-12-02 (app 2.5.1).
+
+### SC NG911 address points (via OpenAddresses `us/sc/statewide`)
+
+> **Placeholder: the trial of these points in the index is running in parallel (2026-12-03).
+> The outcome, with numbers, goes below.**
+
+- **What:** South Carolina's statewide Next Generation 911 address points: one point per
+  address, on the building or the driveway, maintained for emergency dispatch.
+  3,094,572 points (rows in the CSV export below). The download also contains
+  `StatewideParcels.gdb`, which we haven't used.
+- **Where from:** OpenAddresses lists it as source `us/sc/statewide`; our copy came from
+  `https://data.openaddresses.io/cache/uploads/jeffdefacto/2025-11-11-05ekg/SC.zip` (dated
+  2025-11-10 inside). Cached as `hah-data-cache/corpus/sc-statewide-ng911.zip` (702 MB, the
+  original file geodatabase, `SC/StatewideAddresses.gdb`) and
+  `hah-data-cache/corpus/sc-addresses-all.csv` (325 MB). The CSV was made with
+  `ogr2ogr -f CSV -t_srs EPSG:4326 -lco GEOMETRY=AS_XY … StatewideAddresses -select AddNum_Pre,Add_Number,AddNum_Suf,Unit,St_PreMod,St_PreDir,St_PreTyp,St_PreSep,St_Name,St_PosTyp,St_PosDir,St_PosMod,Inc_Muni,Uninc_Comm,Post_Comm,Post_Code,County,City`
+  (docstring of `pipeline/scripts/make_search_corpus.py`). The fields follow the NENA NG911
+  address standard (`St_PreDir`, `St_PosTyp`, …), which other states' NG911 data shares.
+- **Publisher:** the SC Revenue and Fiscal Affairs Office (RFA), State 9-1-1 program, which
+  maintains statewide road centrelines and address points for the local 911 centres. RFA's GIS
+  hub (`gis-rfa.hub.arcgis.com`) has no public address-points download (checked 2026-12-03): a
+  fresh copy probably means asking RFA's mapping team, or a newer OpenAddresses upload.
+- **Terms:** public record. The bundled `TERMS_OF_USE.txt` quotes SC Code Ann. § 30-2-50(B):
+  obtaining or using public records "for commercial solicitation directed to any person in this
+  State is prohibited". The statute (read at `scstatehouse.gov/code/t30c002.php`, 2026-12-03):
+  (A) forbids knowingly using *personal information* from a public body for commercial
+  solicitation; § 30-2-30 defines that as "contact by telephone, mail, or electronic mail for the
+  purpose of selling or marketing a consumer product or service"; breaking it is a misdemeanour.
+  It's about marketing contact, not displaying data. We don't solicit; the points carry no names;
+  OpenAddresses already redistributes the whole file. OpenAddresses' source definition
+  (`sources/us/sc/statewide.json`, added 2025-11-11) first carried that notice as its `license`
+  text; a commit on 2025-11-13 removed it, and the definition now has no licence field.
+  OpenAddresses itself doesn't relicense data: "Individual sources will have their own licenses." **Andrew accepted republishing it in our data on 2026-12-03, if
+  the trial proves worthwhile.** He also accepted committing the 600 sampled corpus cases to
+  this public repo (2026-12-02).
+- **Use: in the search index since data `us-sc/2026-12-03b` (app 2.8.0), and the answer key.**
+  `pipeline/hah/address_points.py` reads the geodatabase (converted once with `ogr2ogr` into
+  `corpus/sc-statewide-ng911.csv` beside the zip) and `find.group_streets` merges the points with
+  OSM's addresses and street lines and the Census ranges: 3,012,435 points in the index. The
+  register's point wins where both have a number; OSM's spelling of the street wins where both
+  name it; units are dropped (one point per number per street).
+- **Held out:** Sumter County (urban: a city and Shaw AFB) and Williamsburg County (rural), 81,909
+  points, are kept out of the index (`ADDRESS_POINTS.hold_out` in `regions/us_sc.py`). The
+  corpus's 600 addresses (`app/corpus/search/us-sc.jsonl`) come from them alone, 300 each, so it
+  never grades the index against itself. The statewide cases drawn before are kept in
+  `app/corpus/search/reference/us-sc.jsonl` for before-and-after comparisons only. Columbia
+  (Richland) was not held out on purpose: it's where people search most.
+- **Trial (2026-12-03), evidence:**
+
+  | | Before (OSM + Census ranges) | With the 911 points |
+  |---|---|---|
+  | Held-out key, right first (honest; no 911 points there) | 90% | 90% (no harm) |
+  | Old statewide cases, right first (an upper bound: the answers are now in the index) | 85% | 98% |
+  | …first answer on the house / "approximate position" / street only / empty | 63 / 433 / 94 / 10 | 558 / 31 / 7 / 4 |
+  | …first answer within 50 m | 196 of 600 | 538 of 600 |
+  | Adversarial backlog (100), right first; its 3 addresses | 63%; 1 of 3 | 65%; 3 of 3 |
+  | Street rows / addr files / addr size | 443,269 / 8,462 / 189 MB | 459,974 / 10,339 / 273 MB |
+  | Largest addr file | `creek_` 2.4 MB | `oak_` 1.74 MB (see below) |
+  | Cold address search, download gzipped: median / p90 / max | 79 / 240 / 1,046 kB | 85 / 268 / 776 kB |
+  | Geocode build time / peak memory | 171 s / 2.9 GB | 241 s / 4.2 GB |
+
+  The held-out key can't show the gain (those counties get no points by design); it shows nothing
+  got worse. The gain is measured on points that are in the index, so read 98% as an upper bound;
+  the change it rests on (the first answer on the house rather than estimated along the block)
+  is real, and the extra download is ~6 kB per search at the median (~30 ms on slow 4G).
+- **Gotchas:** SC fills NENA's `Post_Comm` for only a third of points; its own `City` column for
+  98% (so `city_fields` is per source). `Inc_Muni` says "UNINCORPORATED" and `Post_Code` "0" where
+  unknown. 235 points have a street type and no name. With 3M points, `creek_` (every street with
+  "creek" in its name) grew to 3.4 MB, over `hah validate`'s 3 MB: a street word heavier than
+  2 MB (`WORD_CAP` in `find.py`) now keeps only the streets with no lighter word, as the app
+  fetches the lightest of the words typed. ~10% of points carry a unit (`Unit`).
+
+### Redfin
+
+- **What:** Redfin's own (undocumented) web search endpoints, called by the listings service
+  (`listings/hah_listings/adapters/`), first in the order for `us-sc`.
+- **Requests:** sale `GET /stingray/api/gis?al=1&include_nearby_homes=true&market=south-carolina&…&poly=<ring>&user_poly=<ring>`;
+  rent `GET /stingray/api/v1/search/rentals?…&market=south-carolina&poly=<ring>`. Rings are
+  `lon lat` pairs, comma-separated, closed, percent-encoded. Full detail in `listings/README.md`.
+- **Gives:** price, beds, baths, type, address, area, lot, year built, days on market, status,
+  remarks; a photo for about half the homes for sale (built from `mlsId`, `dataSourceId` and the
+  photo version), none for rentals. 350 homes a request; budget 400 requests a day.
+- **Terms:** using the endpoint is against Redfin's terms (section 2.3.5, read 2026-12-03: "You
+  may not automatedly crawl or query the Services for any purpose or by any means … without"
+  written permission). **Andrew accepted that for a
+  low-volume, rate-limited, non-commercial service that can't easily be abused (2026-11-30).**
+  Nothing is stored beyond a 12-hour cache; photos load from Redfin's CDN, never copied.
+- **Gotchas (learned 2026-11-30/12-01):**
+  - The polygon is honoured **only with `market=<state>` and both `poly` and `user_poly`**;
+    without `market` it's silently ignored. A browser `User-Agent` is needed.
+  - Sale responses start with `{}&&`; rental responses don't, and have a different shape.
+  - Beds filters are `num_beds` and `max_num_beds` (`min_beds`/`max_beds` are ignored).
+  - Rental `propertyType` 13 covers some apartment buildings as well as townhouses.
+  - Holes in the polygon are ignored; the service trims to the polygon itself.
+- **Status:** in use since 2026-12-01 (app 2.4.0). A new US state needs its `redfin_market`
+  slug in `listings/hah_listings/config.py`.
+
+### Realtor.com
+
+- **What:** Realtor.com's GraphQL search endpoint `https://www.realtor.com/frontdoor/graphql`,
+  called directly with `httpx` as a circle around each 0.05° cell. Second in the `us-sc` order.
+- **Gives:** the same fields as Redfin, with a photo and remarks for nearly every home, sale and
+  rent. **200 homes a request at most** (asking for 350 returns a GraphQL error); budget 200 a day.
+- **Terms:** as Redfin: against its terms ("Except with the express written permission of Move,
+  you shall not … access … collect, scrape … by any automated means", read 2026-12-03), accepted
+  by Andrew on the same conditions.
+- **Gotchas:** the website blocks automated browsers within a few page loads (Kasada, HTTP 429),
+  but the GraphQL endpoint answered four probes from hf1 without a challenge; `description.baths`
+  counts a half bath as one (use `baths_full` and `baths_half`); 135 of 200 rentals had no
+  `list_date`; photos come from `ap.rdcpix.com` (so the CSP allows `https://*.rdcpix.com`).
+  Upstream price and beds filters are sent in HomeHarvest's form and not yet confirmed by a probe.
+- **Status:** in use since 2026-12-01.
+
+### RentCast
+
+- **What:** RentCast's official listings API, with our key (`RENTCAST_KEY` on hf2). Last in the order.
+- **Requests:** `GET https://api.rentcast.io/v1/listings/sale` or `/v1/listings/rental/long-term`
+  with latitude, longitude, radius (miles), `status=Active`, `limit=500`, key in `X-Api-Key`.
+  HTTP 404 means nothing matched.
+- **Gives:** price, beds, baths, type, address, area, year built, days on market, MLS name and
+  number. **No photo, no remarks, no listing link.** Agent contact fields are dropped.
+- **Limits:** the free Developer plan is **50 requests a calendar month**, then $0.20 a request;
+  paid plans start at $74 a month for 1,000 (rentcast.io/api, 2026-12-03). That's why it's the
+  last fallback.
+- **Terms:** a legitimate API. Its pages allow "any use case that is not specifically prohibited
+  under our Terms of Use", list giving data to an app's end users as allowed, and say "We do not
+  require you to add attribution or RentCast branding" (checked 2026-12-03; the full Terms of Use
+  not read).
+- **Status:** in use since 2026-12-01; one real probe returned 204 homes for a Charleston cell.
+
+### Zoopla, Rightmove, OnTheMarket links
+
+- **What:** not a data source: GB's hand-off is a link to the portal's own map search with the
+  answer drawn as an encoded polyline (`engine/src/portals.ts`). Nothing is fetched by us.
+- **Findings (2026-11-28, real browser):** Zoopla and OnTheMarket honour keyhole holes,
+  Rightmove ignores them (the UI warns). Zoopla's page has a stale "0 results" string: read the
+  "N of M" badge. URL length matters: the 2019 app's 4,053-character polyline made a 6.5 KB URL.
+- **Status:** in use for GB. No US portal takes a drawn polygon in a link, which is why the US
+  has in-site listings instead (below).
+
+---
+
+## Detail: answer keys and references (nothing published)
+
+The rule (`TESTING.md`): **an answer key must not be a source that's in the index.** OSM and
+Census TIGER are in the index, so neither may grade search.
+
+### HM Land Registry Price Paid
+
+- **What:** every residential sale in England and Wales, with the full address and postcode.
+- **File:** the monthly update,
+  `http://prod.publicdata.landregistry.gov.uk.s3-website-eu-west-1.amazonaws.com/pp-monthly-update-new-version.csv`
+  (17 MB, about 95k rows), cached as `hah-data-cache/corpus/pp-monthly.csv`. The full file is
+  much larger and wasn't needed.
+- **Used for:** 300 GB corpus cases (`src: land-registry-price-paid`): real addresses in the
+  shapes people paste them (with postcode, with town, typed, flats), located by the postcode's
+  Code-Point point with a 0.6 km tolerance. No coordinates of its own.
+- **Licence:** OGL v3, with the credit "Contains HM Land Registry data © Crown copyright and
+  database right <year>. This data is licensed under the Open Government Licence v3.0." **But the
+  address fields aren't fully covered by the OGL** (gov.uk Price Paid page, checked 2026-12-03):
+  "Price Paid Data contains address data processed against Ordnance Survey's AddressBase Premium
+  product, which incorporates Royal Mail's PAF® database (Address Data). Royal Mail and Ordnance
+  Survey permit your use of Address Data in the Price Paid Data: for personal and/or non-commercial
+  use; to display for the purpose of providing residential property price information services. If
+  you want to use the Address Data in any other way, you must contact Royal Mail." Address Data
+  means postcode, house number or name, flat, street, locality, town, district and county.
+- **What that means for us:** the 300 sampled addresses are committed to this public repo as test
+  cases. A free, non-commercial hobby project reads as "non-commercial use", but publishing them in
+  a public repo is a redistribution the passage doesn't name. **Andrew hasn't decided this**; if in
+  doubt, keep the GB address cases out of the repo and read them from `hah-data-cache` (as the
+  2026-12-02 session offered for the SC points). Never put Price Paid addresses in the index.
+- **Gaps:** England and Wales only (no Scotland); only homes that sold; a postcode point isn't
+  the door.
+
+### OS Open Names
+
+- **What:** Ordnance Survey's gazetteer of GB roads, settlements (city, town, village, hamlet,
+  suburban area), postcodes and named places, with points in BNG.
+- **File:** `https://api.os.uk/downloads/v1/products/OpenNames/downloads?area=GB&format=CSV&redirect`
+  (103 MB zip, 824 files), cached as `hah-data-cache/corpus/opname_csv_gb.zip`.
+- **Used for:** 647 GB corpus cases (`src: os-open-names`): roads, towns, villages, hamlets,
+  suburbs and stations, bare and as "Place, County".
+- **Licence:** OGL v3 (OS OpenData). Its `Doc/licence.txt` asks for the same three lines as
+  Code-Point Open (OS, Royal Mail, National Statistics), if it is ever published.
+- **Could it go in the index?** It would fill GB hamlets and small places OSM lacks (a known
+  failure), but then GB would need another answer key. Not tried.
+
+### TravelTime isochrones
+
+- **What:** 253 responses from TravelTime's commercial `/time-map` API (58 origins, 2019–2026),
+  recovered from the 2019 app's request cache: `~/Projects/beveradb/home-area-helper-hf1/reference-isochrones/traveltime-cache.geojson`
+  (outside git).
+- **Used for:** the travel-time accuracy benchmark (`engine/bench/accuracy.ts`; results and caveats
+  in `ACCURACY.md`). TravelTime is a reference, not ground truth.
+- **Terms:** a keyed commercial API; the responses are kept privately and never published. The key
+  in the legacy `.env` still worked on 2026-11-28; about 100 calls for a public-transport
+  reference set would fit its free testing tier (`roadmap/02-public-transport.md`).
+- **Gap:** no US references, so US driving accuracy is unmeasured.
+
+### Walk Score
+
+- **What:** 13,414 Austin, TX streets with Walk, Bike and Transit Scores, collected from the Walk
+  Score API in 2022 for Andrew's `walkable-streets-polyline` project
+  (`~/Projects/beveradb/walkable-streets-polyline/data/batch-geocoder-output-filtered-formatted-with-walkscore.csv`).
+- **Used for:** calibrating our walkability score (`pipeline/scripts/calibrate_walkability.py`):
+  Pearson 0.91, Spearman 0.91, mean absolute difference 7.6 points, same named band 73%; the
+  fitted curve came out the identity, so the published score is uncalibrated (`ACCURACY.md`).
+- **The API itself: rejected** for the app. It needs keys at runtime, and its terms (read
+  2026-12-03) say "not to cache (unless approved by WS in writing), store, reproduce, modify,
+  distribute" scores; display is allowed only unmodified, on the licensee's own site. Ours is ODbL-derived and works
+  anywhere with an OSM extract. Andrew agreed (2026-11-29).
+- **Gap:** one city, in the US. GB agreement is unmeasured (no GB Walk Score data).
+
+### CDC/ATSDR Social Vulnerability Index
+
+- **What:** CDC/ATSDR's SVI 2022, census tracts, four themes as percentiles (higher = more
+  vulnerable). State file: `https://svi.cdc.gov/Documents/Data/2022/csv/states/SouthCarolina.csv`
+  (1 MB; US file `SVI_2022_US.csv` 61 MB). 1,317 SC tracts. `-999` means missing.
+- **Tested as:** the recommended index in the first research pass (2026-11-29), then the
+  validation for our own (Spearman 0.85 between our block-group index and SVI theme 1).
+- **Rejected as the index because** themes 2 (age, disability, single parents, English
+  proficiency) and 3 (racial and ethnic minority status) are protected characteristics, and the
+  overall figure includes them. A home-search tool ranking neighbourhoods "better" by those is
+  steering. Theme 1 alone was the fallback; our ACS index is finer (block groups vs tracts).
+- **Licence: unverified.** The SVI download pages state no terms; as federal work it's presumably
+  public domain. CDC suggests a citation ("Centers for Disease Control and Prevention/ Agency for
+  Toxic Substances and Disease Registry/ Geospatial Research, Analysis, and Services Program.
+  CDC/ATSDR Social Vulnerability Index [year] Database [US/State]", with access date and URL).
+  2022 is still the latest release (checked 2026-12-03; the pages are now under
+  `atsdr.cdc.gov/place-health/php/svi/`). The site went offline in early 2025 and came back;
+  mirrors exist. Keep a cached copy.
+
+### Photon
+
+- **What:** Komoot's open-source OSM geocoder (Apache-2.0, needs OpenSearch). Public demo at
+  `photon.komoot.io`, whose only terms are "please be fair - extensive usage will be throttled"
+  and no availability guarantee (checked 2026-12-03). One request a second was fine.
+- **Tested:** 501 sampled corpus cases at one request a second against the demo (2026-12-02).
+  First result right: ours 78% vs Photon 75% in GB; ours 79% vs 43% in SC. Photon was better on
+  "Place, County" and small places our index lacked (since fixed with admin areas); ours on
+  pasted addresses, flats and US house numbers (Census ranges).
+- **Rejected as the search** on that evidence, and because a geocoder needs a server: queries
+  would leave the browser, against "nothing you enter leaves your browser". Self-hosting Photon
+  on hf2 as a named exception is still an option if evidence changes; Andrew would need to agree.
+- **Also useful:** a second opinion on hard cases; it found the "constructor" crash.
+
+### Outside pages for adversarial testing
+
+- Wikipedia articles (95 GB cases, most of SC's), Redfin's rental sitemap pages (SC apartment
+  names), unitedstateszipcodes.org, company sites, and generated shapes (typos, grid refs, links).
+  309 failures from 2026-12-02 are in `docs/handoff/2026-12-02-search-failures/`; 63% pass now.
+  Only facts are taken; nothing is published. Some GB reference coordinates were entered from
+  memory: check one before trusting a "fail".
+
+---
+
+## Detail: tested and rejected
+
+### Neighborhood Atlas ADI
+
+- **What:** UW–Madison's Area Deprivation Index, block groups, national percentiles and state
+  deciles (v4.0.1, 2024).
+- **Rejected on licence (2026-11-29):** a login, use limited to "internal non-profit educational,
+  research, and public health purposes", and no right to "republish, or redistribute" without
+  written permission. "Neighborhood Atlas" is a registered trademark.
+- **Also weak as a measure:** its inputs aren't standardised before weighting, so median income
+  and median home value account for nearly all of the score (Petterson 2023: 98.8%; Hannan et al.,
+  Health Affairs 2023). For a house-hunting tool it's close to a home-value ranking.
+- **If ever granted:** the terms also require a citation (Kind & Buckingham, NEJM 2018, with the
+  ADI version and download date) and forbid using the university's or the Atlas's names in
+  publicity without approval.
+- **Decision:** Andrew asked UW–Madison for permission through their contact form on
+  2026-11-30. Nothing ADI-derived is published until they agree. No reply recorded as of 2026-12-03.
+- **Alternative that worked:** an index computed from ACS ourselves (above). Open implementations of
+  published methods if a citable method is wanted: `sociome` (R, MIT), `ndi` (R, Apache-2.0);
+  methods: Messer's NDI, Singh/ADI standardised, Robert Graham Center SDI, NCI/Yost, ICE.
+
+### Census Data API
+
+- Simpler than the bulk files, but every query now needs a (free) key ("An API key must be used
+  with all data queries", API user guide, checked 2026-12-03), and output carries the notice
+  "This product uses the Census Bureau Data API but is not endorsed or certified by the Census
+  Bureau". Not used: the table-based summary files need no key and serve every state at once.
+
+### Google Geocoding and Places
+
+- The 2019 app geocoded with Google; **its key stopped working and the live site died with it**
+  (`docs/legacy/LEGACY-APP.md`). That's why the rebuild has no keyed API on the critical path.
+- Rejected again for place search on 2026-12-02: a third party, paid, and its terms forbid what
+  we do. Google Maps Platform service terms §15 (read 2026-12-03): "Customer must not use Google
+  Maps Content from the Places API in conjunction with a non-Google map"; coordinates may be
+  cached for 30 days only (place IDs indefinitely). Geocoding has the same non-Google-map clause. Short links (`maps.app.goo.gl`) can't be
+  followed without asking Google, so the app explains how to get the full link.
+
+### Zillow
+
+- Bounding box in a link works (`searchQueryState.mapBounds`). A drawn polygon needs a
+  `customRegionId` minted by `POST /search/GetSearchPageCustomRegion.htm` with
+  `clipPolygon=lat,lon|…`: ids came back without login (a 500-vertex ring yes, 3,000 vertices
+  `null`), but the response has no CORS header, so a page can't read it, and our CSP forbids the
+  request. A Worker could do it: rejected (a server, an undocumented endpoint behind a bot wall).
+  The "press and hold" wall appeared after about ten automated page loads.
+- As a listings source: rejected (blocks even paid proxies; design spec).
+- Untested: whether an id-based link honours holes; how long ids last.
+
+### US portal links
+
+- **Redfin:** `/city/<id>/SC/Charleston/filter/viewport=N:S:E:W` (bounding box; needs Redfin's
+  numeric city id). Its internal API takes `user_poly`, but six page-URL variants carrying it all
+  redirected to the plain city page.
+- **Compass:** `/homes-for-sale/_map/mapview=N,E,S,W/` (bounding box only).
+- **Realtor.com:** reported `?view=map&pos=…` and `&qdm=true&points=<encoded polyline, lng/lat>`;
+  never tested (HTTP 429 to the automated browser both times).
+- **Apartments.com, Homes.com, HotPads, Trulia, Zumper, Movoto:** opaque tokens or undocumented.
+- **Decision (Andrew, 2026-11-30):** no bounding-box links; build in-site listings instead.
+  "This system won't be useful at all in the US until we figure that out."
+
+### HomeHarvest
+
+- MIT Python client for Realtor.com (2.1.0, 2026-11-24). Read and measured on hf1 without
+  requests: takes a place name, not coordinates; retries a 429 five times (our rule: stop at the
+  first refusal); 177 MB of dependencies (pandas, numpy) in a 256 MB container. Rejected; the
+  adapter posts the same kind of GraphQL query itself. The design spec also notes it broke
+  repeatedly in December 2025.
+
+### MLS feeds and scraper services
+
+- MLS/IDX feeds need broker sponsorship; scraper-as-a-service products cost money or search by
+  keyword only. Rejected in the listings design (`docs/superpowers/specs/2026-11-30-listings-service-design.md`).
+
+---
+
+## Detail: researched, not tried
+
+### Nominatim and Pelias
+
+- **Nominatim:** OSM's own geocoder. The public instance's policy (read 2026-12-03) allows at most
+  one request a second, needs a real User-Agent, says of autocomplete "you must not implement
+  such a service on the client side using the API", and discourages bulk geocoding. Self-hosting
+  needs a large server.
+- **Pelias:** MIT software over OSM (ODbL), OpenAddresses (licence per source), Who's On First
+  and Geonames (CC BY), with libpostal address parsing. Heavier than Photon. Worth trying only as
+  a self-hosted fallback.
+- Both need a server, which the "static files only" rule forbids without Andrew's agreement.
+  Ideas worth borrowing instead: libpostal-style parsing, a typo index.
+
+### Overture Maps
+
+- Overture Maps Foundation's open map data, in GeoParquet: places, buildings, transportation,
+  divisions (admin areas), addresses.
+- **Licences by theme** (docs.overturemaps.org/attribution, read 2026-12-03): base, buildings,
+  divisions and transportation are **ODbL** (they're largely OSM; transportation also credits
+  TomTom). Places has no single licence: Meta, Microsoft and PinMeTo data CDLA Permissive 2.0,
+  Foursquare Apache 2.0, AllThePlaces CC0. Addresses: licence **per source** (175+ sources).
+- **Addresses theme:** Alpha; 41 countries and 475M+ points; the US, Germany and Taiwan only
+  partly. Mostly from OpenAddresses, AddressForAll and the US National Address Database, so it is
+  **not independent** of those as an answer key. IDs aren't stable; the point may be a building,
+  an entrance, a parcel or a road.
+- Named as the POI fallback for walkability if OSM shops and cafés are thin (`roadmap/05`,
+  `roadmap/03`), and for City Finder's categories. The addresses theme is the quickest way to see
+  whether a country has open address points at all. **Never downloaded.**
+
+### Foursquare Open Source Places
+
+- Named with Overture as a POI fallback (`roadmap/03`, design spec §12). Foursquare's places
+  reach Overture's places theme under Apache 2.0, so Overture is the easier way to get them.
+  The standalone dataset's licence is unverified.
+
+### EPA National Walkability Index
+
+- Block groups, 2021; suggested as a sanity check for our US walkability. Not tried. Still
+  published as a ZIP and web services at `epa.gov/smartgrowth/smart-location-mapping` (page
+  updated 2026-09-08). EPA data is public domain unless stated otherwise (EPA Data License); no
+  attribution required (checked 2026-12-03).
+
+### US crime
+
+From the second research pass (2026-11-30, `roadmap/05-new-regions.md`). **No open crime data
+below agency level covers South Carolina.**
+
+| Option | Coverage | Verdict |
+|---|---|---|
+| FBI/SLED agency figures joined to Census places, sheriffs taking the county remainder | statewide; about 71% of SC's 288 agencies reported a full 2024 | the only statewide option; city or county level, not neighbourhood |
+| Charleston PD incidents (`services2.arcgis.com/tQaXW7Zb1Vphzvgd/arcgis/rest/services/PDI_Reported_Incidents/FeatureServer/0`) | City of Charleston, 2021 to Nov 2026, 25,520 rows, weekly | probably usable: the city's open-data policy (2021) says data "can be viewed, downloaded, and transformed into anything the public wishes", but names no licence; the item itself carries only a no-warranty disclaimer (checked 2026-12-03). 60% drug and weapon offences, no general theft or vandalism: use violent and property rows only |
+| North Charleston, Mount Pleasant, West Columbia, Greenville feeds | one city each | stale (last data 2020 to Feb 2025); no licence stated |
+| Columbia PD | city | arrests only, to 2024; arrests aren't crimes |
+| Horry County PD | unincorporated Horry | a rolling 24–48 hour window |
+| LexisNexis Community Crime Map, CrimeMapping.com | several | copying prohibited: do not use |
+| CrimeRisk, NeighborhoodScout, Crimeometer | national | commercial |
+
+NIBRS has no coordinates. Andrew wants crime added later "for as many states, or cities where a
+state has nothing, as possible" (agency figures, city point feeds, records requests).
+
+### GB crime (police.uk)
+
+- GB's crime criterion comes from the deprivation indices' crime domains (England, Scotland) and
+  Wales's community-safety domain, so police.uk street-level data has never been needed or tried.
+  It's the obvious source if a separate GB crime layer is ever wanted. Checked 2026-12-03
+  (`data.police.uk/about/`): OGL v3; each crime is snapped to the nearest "map point" whose
+  catchment has at least eight postal addresses (or none); geocoding accuracy 60–97% by force;
+  covers the 43 forces of England and Wales, British Transport Police and Northern Ireland, **not
+  Scotland**.
+
+### US schools
+
+- SC School Report Cards: per-school files, no terms of use found. NCES school locations: open,
+  but attendance boundaries date from 2015–16. Stanford SEDA: forbids republishing. None used.
+  "Distance to a well-rated school" could come later if report-card terms are clarified.
+
+### Other US indices
+
+- Census Community Resilience Estimates (tract, open; about disaster resilience). Opportunity
+  Atlas (tract, 2018, no licence text). Child Opportunity Index (licence unverified). EPA EJScreen
+  (removed by EPA in 2025; mirrors only). Distressed Communities Index (ZIP only, proprietary).
+  None tried.
+
+### Transit feeds
+
+Phase 02, not started (`roadmap/02-public-transport.md`).
+
+| What | Source | Notes |
+|---|---|---|
+| GB bus, coach, tram, ferry | BODS GTFS, `https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/{all\|scotland\|wales\|london\|…}/` | about 2.2 GB zipped, rebuilt daily; drop `shapes.txt`. "Free open data, and does not require a licence" (site footer: OGL v3); the GTFS file downloads without signing in (checked 2026-12-03). **The site describes its coverage as local bus services across England**: check what the `scotland` and `wales` files actually hold before relying on them |
+| GB National Rail | Rail Data Marketplace (free account required for every product; **Andrew agreed to register when sent exact steps**), converted with UK2GTFS | Checked 2026-12-03 in a signed-out browser: **NWR Schedule** (Network Rail's SCHEDULE feed) is OGL v3, "may be made freely available or otherwise distributed": the safe choice. RDG's "Timetable – Full Refresh" (the old NRE timetable) is for "research & analysis purposes only": **not publishable**. RDG's Darwin Timetable Files are for "internal business purposes only": avoid. Fallback: Interline's UK National Rail GTFS on Transitland (licence unverified) |
+| London Underground, DLR, Overground, Elizabeth line; Glasgow Subway; Tyne & Wear Metro | TfL open data and operators' feeds | check which BODS already includes |
+| SC | CARTA (`data.trilliumtransit.com/gtfs/carta-sc-us/carta-sc-us.zip`), COMET (`comet.mapstrat.com/current/google_transit.zip`), Greenlink (URL unconfirmed) | no licence stated; 1–2 MB each |
+
+Transitland and the Mobility Database are the places to look for any other region's GTFS.
+
+### Broadband for City Finder
+
+- Ofcom Connected Nations (GB) and Ookla open performance tiles (CC BY-NC-SA, so check it fits
+  before using). Phase 06, not started.
+
+### OpenFreeMap
+
+- Named in the 2026-11-28 design spec as a config-switchable alternative to the Protomaps
+  extract. Never tried; it would be a runtime third party unless self-hosted.
+
+### Retired 2019 app sources
+
+- Mapbox GL and Mapbox geocoding (a shim for the dead Google key), Google Geocoding, TravelTime
+  API at query time, IoD2019 and SIMD16 shapefiles, Eurostat "City statistics" (Urban Audit,
+  for the Target Cities page). All replaced; documented in `docs/legacy/LEGACY-APP.md` and
+  `docs/legacy/dataset-info/`.
+
+### European candidates
+
+Listed in `roadmap/05-new-regions.md` without research: Ireland (Pobal HP Deprivation Index),
+Netherlands (CBS wijken en buurten, Leefbaarometer), France (INSEE Filosofi income per IRIS and
+200 m grid), Belgium and Denmark (statistics offices' small-area data). Portals per country
+(Daft.ie, Funda, SeLoger/Leboncoin) and whether they take polygons in URLs. Northern Ireland:
+NIMDM 2017, 890 super output areas (design spec non-goal); NISRA content is OGL (checked
+2026-12-03) except Land & Property Services / OSNI mapping, which needs an LPS licence; 2017 is
+still the current measure. The playbook below has a longer list
+to verify.
+
+---
+
+## Playbook: sources for a new geography
+
+### What the app needs, and what has worked
+
+| Need | Worked so far | Look first | Tier |
+|---|---|---|---|
+| Roads (walk, cycle, drive) | OSM via Geofabrik | Geofabrik extract(s) covering the region plus a commuting buffer | global |
+| Basemap | Protomaps planet build, extracted per region | the same; pick a max zoom under 500 MB | global |
+| Walkability destinations | OSM POIs | OSM; Overture Places if thin | global (quality varies) |
+| Gazetteer, named things, admin areas | OSM (`place=*`, names, `admin_level`) | OSM; check which `admin_level`s the country uses | global |
+| Streets | OSM named highways (every one, numbered or not) | OSM | global |
+| Addresses | OSM (GB: good; SC: a third), plus Census ranges in the US | the national or state address register, 911 points, OpenAddresses, Overture addresses | usually national |
+| Postcodes / ZIPs | Code-Point Open (GB), Census ZCTA gazetteer (US) | the national postal or mapping agency's open centroid file; GeoNames postal codes as a last resort | usually national |
+| Neighbourhood index | official deprivation indices (GB); our own index from census tables (US) | a published small-area deprivation index; else the statistics office's small-area census tables | hard |
+| Index boundaries | ONS, Scottish Government, Census cartographic files | the same publisher as the index | national |
+| Crime, schools | GB: domains of the deprivation index; US: nothing usable | the index's own domains; city open-data portals | hard |
+| Listings | GB: portal links; US: Redfin, Realtor.com, RentCast | does a portal take a polygon in a URL? Then an API with a free tier | hard |
+| Answer keys | Land Registry, OS Open Names, Code-Point (GB); NG911 points, ZCTA (US) | an address source that is not in the index; a national gazetteer | national |
+| Travel-time reference | TravelTime cache (GB only) | none open; a small TravelTime capture | hard |
+
+### Tier 1: global, works anywhere (start here)
+
+- **OSM extracts from Geofabrik** (`download.geofabrik.de`): continents, countries, US states,
+  and many sub-national regions (German Länder, French régions, …). If the region crosses a
+  border or needs a buffer, fetch the neighbours and use `roads/extract.py` `merge_and_clip`.
+  The roads, walkability, gazetteer, find, admin and basemap steps then work unchanged.
+- **OSM admin boundaries:** in the same pass (`admin.py`). Check which `admin_level` holds what
+  in that country (the OSM wiki's `admin_level` table per country): GB uses 8 (district), 6
+  (county), 5; US 6 (county), 4 (state). The adapter passes the levels and the one to show.
+- **Protomaps:** any bbox; any max zoom under 500 MB a file. Size it first:
+  `pmtiles extract https://build.protomaps.com/<build>.pmtiles /tmp/x.pmtiles --bbox=w,s,e,n --maxzoom=13 --dry-run`
+  (the build key from `https://build-metadata.protomaps.dev/builds.json`).
+- **Overture Maps** (unverified here): places, divisions, addresses (where it has them),
+  buildings. The fastest check for whether a country has open address points at all. Read each
+  theme's licence first.
+- **OpenAddresses** (`batch.openaddresses.io`): a catalogue of address sources by country, state
+  and county, each with its own licence. Our SC points came through it. Its source JSON names the
+  original publisher; go to that publisher for terms.
+- **GeoNames** postal codes and places: broad but uneven; use only when nothing national exists,
+  and check its licence and per-country completeness first.
+
+What OSM won't give you reliably: complete addresses outside Europe's best-mapped countries,
+postcode points (OSM has `addr:postcode` on addresses but no centroid file), and any
+socio-economic measure.
+
+### Tier 2: national, usually exists (find it per country)
+
+- **A statistics office's small-area tables.** Every census country publishes counts for small
+  areas (GB: LSOA/data zone; US: block group/tract; NL: buurt; FR: IRIS; IE: small area). If a
+  deprivation index isn't published, these are the ingredients for one, as we did with the ACS.
+- **Postal-code centroids.** Usually the postal operator's (often paid) or the mapping agency's
+  open derivative (Code-Point Open in GB). In the US the Census ZCTA file stands in for ZIPs.
+- **National address registers.** Several European countries publish every address with
+  coordinates as open data. These both fill the `addr` index and, held out by area, give an
+  answer key.
+- **911-style address points** (US): statewide NG911 data in the NENA field standard; some states
+  publish it openly, some through OpenAddresses, some not at all. The US DOT National Address
+  Database collects contributed state files.
+- **Boundaries** for whatever geography the index uses, from the same publisher.
+
+### Tier 3: hard (expect to compromise)
+
+- **A neighbourhood index.** Check four things: is it published for small areas (not just
+  districts)? Can we republish it, or something derived? Does any ingredient measure a protected
+  characteristic (race, ethnicity, age, disability, family status, religion, language)? If so,
+  leave that ingredient or theme out, even if it's in the official overall figure. Is its method
+  sound (ADI's unstandardised inputs)? If nothing passes, build one from census tables (`acs.py`
+  is the template: standardise, equal weights, rank within the region, 10 = least deprived),
+  validate it against whatever published index exists (we got Spearman 0.85 against SVI theme 1),
+  and never give it another index's name.
+- **Crime.** Small-area open crime data is rare. GB gets it inside the deprivation indices. In the
+  US, expect agency-level figures and a few city point feeds. Prefer a domain of an official index.
+- **Schools.** Ratings are rarely open and republishable; locations usually are.
+- **Listings.** Test in a real browser whether each portal accepts a drawn polygon in a URL (GB's
+  three do; no US one does). If not, the listings service with polite adapters, a free-tier API
+  as fallback, and Andrew's sign-off on terms. Probe from the machine the service runs on, a
+  handful of requests, and stop at the first block.
+
+### Known equivalents to check (a starting list, all **to verify**)
+
+None of these has been downloaded or built by this project. A research pass on 2026-12-03 read
+the publishers' pages where it could ("page read") or relied on search results ("search only").
+Treat every licence and URL as a lead: before using one, read the publisher's own page, record
+the result in an entry above, and change its status.
+
+**United States**
+
+| Need | Candidate | What's known (2026-12-03) | Questions |
+|---|---|---|---|
+| index, ZIPs, ranges for any state | ACS summary files, ZCTA gazetteer, TIGER ADDRFEAT | national, already used: change the FIPS code (NC is 37, GA 13) and the box; the cartographic block-group file is per state | none new |
+| listings for any state | Redfin, Realtor.com, RentCast | add the region to `listings/hah_listings/config.py` with Redfin's `market` slug (SC's is `south-carolina`; check the slug Redfin's own site sends for the new state) | — |
+| address points, national | US DOT **National Address Database (NAD)**, `transportation.gov/gis/national-address-database`; text and file-geodatabase downloads on data.transportation.gov | voluntary compilation of state, tribal and local points (about 90M records at release 19); coverage partial; licence unverified (DOT pages refused automated reads; catalogue says "public") | does it hold the state, complete? how fresh? |
+| address points, North Carolina | **AddressNC** (NC 911 Board / NC OneMap), ArcGIS service `services.nconemap.gov/secure/rest/services/AddressNC/NC1Map_Addresses/MapServer/0` | statewide; credits all 100 counties; no bulk download found, only the service; five counties partly from non-NG911 sources; licence unverified (service metadata read) | bulk download? terms? would fill SC's 30-mile strip around Charlotte |
+| address points, Georgia | Georgia GIO NG911 Data Program (`gio.ga.gov`) | no statewide address-points download found (search only; a 2024 list of state address sources has GA as "none") | NAD or county data instead |
+| address points, any state | OpenAddresses `us/<st>/…` sources (`batch.openaddresses.io`) | licence per source; check the original publisher | statewide or per county? NENA fields? |
+| ZIP points | USPS | no open ZIP point data found; ZCTA is the route | — |
+
+**Europe**
+
+| Country | Need | Candidate | What's known (2026-12-03) |
+|---|---|---|---|
+| Netherlands | addresses, buildings | **BAG** (Kadaster) via PDOK: GeoPackage and BAG Extract (ATOM), OGC API, WFS | listed as public domain / CC0 on data.overheid.nl (Kadaster's own page not read); the WFS/OGC services carry only a building's main address: use the GeoPackage or Extract |
+| Netherlands | index | **Leefbaarometer** (`leefbaarometer.nl/page/Opendata`) | CC0, no attribution required (page read); 100 m grid, buurt, wijk, PC4, gemeente on the map; Excel and GeoPackage 2016–2024; every two years. Check which levels the downloads hold, and whether any ingredient is a protected characteristic |
+| Netherlands | boundaries, key figures | **CBS Wijk- en Buurtkaart** | publishing the geometry allowed with credit to CBS and Kadaster (page read; full terms PDF not read) |
+| Netherlands | postcodes | **CBS PC6/PC5/PC4 statistics**, PDOK `cbs/postcode6` | CC BY 4.0 per CBS and PDOK (search only); polygons, not points: centroids from BAG may be better |
+| Ireland | index | **Pobal HP Deprivation Index** (data.gov.ie) | CC BY 4.0 **at Electoral Division level only**; Small Area scores need a licence from the authors (search only). Too coarse as published |
+| Ireland | boundaries | CSO Small Areas 2022 (Tailte Éireann, data.gov.ie) | CC BY 4.0 (search only) |
+| Ireland | addresses, postcodes | Eircode (ECAD), GeoDirectory | **not open**: sold through resellers; GeoNames has only routing keys. The address answer key will be the hard part |
+| France | addresses | **Base Adresse Nationale** (`adresse.data.gouv.fr/donnees-nationales`) | Licence Ouverte 2.0 (etalab-2.0) (page read); CSV and more, daily |
+| France | index | **INSEE Filosofi 200 m grid** (`insee.fr/fr/statistiques/7655475`) | 2019 incomes; cells with fewer than 11 tax households are imputed (`i_est_200`); licence not on the page (INSEE usually uses Licence Ouverte: unverified). Income only |
+| Denmark | addresses | DAR / DAWA | DAR must be free by law; **the free DAWA API is being shut down** in favour of Datafordeler (account needed) (search only) |
+| Norway | addresses | Kartverket Matrikkelen Adresse via Geonorge | CC BY 4.0, CSV/FGDB/GML (search only) |
+| Belgium | addresses | BeST Address (national merge of the three regions) | licence conflicting between catalogues (CC BY 4.0 vs CC0): unverified |
+| EU | postcodes | **Eurostat GISCO postal code points** 2020 and 2024 | **CC BY-SA 4.0** (page read): share-alike may bind what we derive; some codes missing or misplaced |
+| EU | population grid | GISCO Census 2021 1 km grid (V3, 2026-05-30) | licence not stated on the page (refers to Eurostat's copyright notice): unverified; too coarse for an index alone |
+| EU | boundaries | GISCO NUTS, LAU | licence unclear: the administrative-units page suggests non-commercial use, with commercial use through EuroGeographics. Prefer national boundaries or OSM |
+| EU | addresses | INSPIRE addresses theme | every member state must publish one; format, access and licence vary by country |
+
+**Global**
+
+| Need | Candidate | What's known (2026-12-03) |
+|---|---|---|
+| addresses | OpenAddresses | "all data openly licensed", licence per source; coverage report on batch.openaddresses.io |
+| addresses | Overture addresses theme | see the Overture entry: 41 countries, per-source licences, not independent of OpenAddresses |
+| postcodes | GeoNames postal codes (`download.geonames.org/export/zip/`) | CC BY 4.0 (GB also Royal Mail copyright). Partial: GB, CA, NL outward codes only in the main file (full codes in `_full` files); IE and MT first letters only; AR, BR, CL, CN truncated |
+| places | Who's On First | licence per source (312 sources); credit and a link to its licence page required |
+| index proxy | Meta Relative Wealth Index | low- and middle-income countries only, about 2.4 km² cells; licence unverified (CC BY-NC is often cited) |
+| population | WorldPop; GHSL GHS-POP/SMOD | population and urbanisation, not deprivation; WorldPop licence unverified (probably CC BY 4.0); GHSL CC BY 4.0 per its AWS listing |
+
+Ask of every candidate: who publishes it; the exact file and version; licence and attribution,
+from the publisher's own page; may we republish it or a derivative (watch share-alike and
+non-commercial clauses); geography and resolution; coverage and known gaps (count it against OSM
+and against a published total); update cadence; size; how it's fetched (scriptable, or a browser
+step like gov.scot); coordinate system; and whether any field is personal or a protected
+characteristic.
+
+### Checklist: is a source good enough?
+
+1. **Licence.** Read the publisher's page. Can we publish the data or a derivative on a public
+   site, free, with attribution? Note any extra terms (address data, non-commercial, "no
+   solicitation"). If it needs Andrew's decision, ask before building.
+2. **Fit with the rules.** Nothing at runtime except our own data host (`CLAUDE.md`). No keyed API
+   on the critical path. Nothing that measures a protected characteristic as a "better area" filter.
+3. **Coverage.** Count rows against an outside total (the census's household count, the 911
+   file's points, the postal operator's code count). The SC lesson: 858k OSM addresses looked like
+   a lot until compared with 3.1M real ones.
+4. **Accuracy against an independent key.** Build the corpus first (next section), measure the
+   baseline, add the source, measure again: first result right, top five, empty answers, median
+   distance, by kind of query, **both regions** (a change for one must not move the other).
+5. **Cost to the phone.** Shard sizes (`hah validate` fails above 3 MB), file count, total size
+   per version (R2's free 10 GB is shared by every region, three versions each), time to first
+   result on a throttled connection.
+6. **Upkeep.** Scriptable download (`Source(...)` with a cache key), a stable URL or a documented
+   way to find the new one, an update cadence we can follow, and a `hah validate` count that
+   would notice it shrinking.
+7. **Record it here,** whatever the answer.
+
+### Building an independent answer key for a new region
+
+From `TESTING.md` and `app/corpus/search/README.md`:
+
+- **Never grade the index against itself.** If a source goes into the index, it can't be the key.
+  Either use a different source, or hold out a whole area (a county, or an urban and a rural one)
+  from the index and sample the key from there only.
+- **Addresses:** sample real addresses (a national register, 911 points, sales records) and write
+  them the ways people type and paste them: Google's full form, with town, without commas, number
+  and street only, flats and units. Tolerance: about 0.3 km for an address point, about 0.6 km for
+  a postcode point.
+- **Places:** a national gazetteer that isn't OSM, bare and as "Place, County": OS Open Names in
+  GB; candidates elsewhere (to verify): USGS GNIS for US place names (a federal dataset), the BAG's
+  `woonplaats` and `openbare ruimte` layers in the Netherlands, BAN's `lieux-dits` in France. The
+  SC corpus has no place cases from an outside gazetteer yet, only addresses and ZIPs.
+- **Postcodes:** a sample from the postcode file (weak, since it's also the index, but it catches
+  parsing bugs).
+- **Adversarial:** give an agent the find script (`app/scripts/find.ts`) and sources the builders
+  didn't use (Wikipedia lists, listing sites, employers, map-app links). Keep every failure.
+- Seed the sampling; commit the cases (they're facts, not the dataset); set floors per kind in
+  `thresholds.json`; run nightly against live data (`.github/workflows/live-checks.yml`).
+- For travel times there's no open key: budget a small TravelTime capture per region (about 100
+  calls fitted its free testing tier in 2026; ask Andrew first, it's a keyed account); for walkability, Walk Score data where someone already
+  has it (Austin); for an index, a published one to correlate against.
+
+### What's region-specific in the code today
+
+`ADDING-A-REGION.md` has the steps; these are the places that assume GB or South Carolina and
+would need generalising (found by grepping on 2026-12-03):
+
+| Where | What | For a new US state | For a new country |
+|---|---|---|---|
+| `pipeline/hah/regions/<id>.py` | one module per region; `us_sc.py`'s `STATE` block holds everything SC's | copy and change `STATE` | new module: sources, `build_*` functions, attribution |
+| `GENERIC_STREET` in `pipeline/hah/find.py` **and** `app/src/geocode.ts` (must match) | contains `"us"` and `"sc"` | add the state's abbreviation, or better, drive it from the manifest's `geocode.state` | add the language's street words |
+| `STREET_WORDS` in `find.py` and `geocode.ts` | English and Welsh street abbreviations | usually none | the language's abbreviations (straat, str., rue, av.) |
+| `app/src/geocode.ts` `tailsFor` | strips "USA", "UK", "England", "Scotland", "Wales", "Cymru" and the manifest's state from the end of a query | none (state comes from `geocode.state`) | add the country's own names |
+| `app/src/geocode.ts` (constructor) | data without `geocode.state` is assumed to be South Carolina when it uses ZIPs | rebuild so the manifest names the state | — |
+| `geocode.postcode` (`uk` \| `us-zip`), `geocode.ts`, `geocode.py` | two postcode schemes; `build_postcodes` reads Code-Point in BNG (EPSG:27700); `parent_districts` is London's lettered districts | none | a new scheme (NL "1234 AB", IE Eircode, FR 5 digits) in the manifest, the parser, and a pipeline reader |
+| `app/src/coords.ts` | OS grid references (on when the region isn't `us-zip`), a forgotten minus on US longitudes, Zillow/Redfin/Realtor.com link parsing | none | grid refs must be switched off by region, not by postcode scheme |
+| `pipeline/hah/admin.py` | `levels`, `show_level`, `home` passed by the adapter; `ISO3166-2` suffix as an alternative name ("SC") | pass the state's name as `home` | choose the `admin_level`s |
+| `pipeline/hah/tiger.py` | US Census address ranges | works for any state | US only |
+| `pipeline/hah/zones/canonical.py` | `NATION_SOURCES` keyed `eng`/`wal`/`sco`; labels deprivation-centric | the US index has its own meta (`acs.hardship_meta`) | add a reader and nation code; add canonical ids rather than overload |
+| `pipeline/hah/zones/acs.py` | the US index | change FIPS only | template for an own index |
+| `pipeline/hah/roads/profiles.py` | drive speed defaults per profile (`gb`, `us`); UK "national" limits parsed only in `gb` | `us` | add a profile; check `maxspeed` conventions |
+| `pipeline/hah/regions/gb_tuning.json` | GB's fitted drive factors | none (untuned) | none until there are references |
+| `manifest.locale` | `en-GB` or `en-US` only | none | a non-English region needs translation work across the app |
+| `pipeline/hah/known_places.json`, `app/corpus/search/*.jsonl`, `thresholds.json`, `pipeline/scripts/make_search_corpus.py` | per-region checks and corpus builders (`gb()`, `us_sc()`) | add the region's known places and a corpus | the same |
+| `app/src/config.ts` `REGIONS`, `app/public/_redirects`, `app/src/components/Flag.tsx`, `app/src/examples.ts` | region path, blurb, flag, example | add | add |
+| `listings/hah_listings/config.py` `REGIONS` | bbox, adapters, Redfin's `market` slug | add | portals differ entirely |
+| `engine/src/portals.ts` | GB portal link builders | — | new builders if a portal takes polygons |
+| `pipeline/scripts/calibrate_walkability.py` | calibrated on Austin only | — | spot-check towns you know |
+
+### Order of work for a new region
+
+1. **Tier 1 first:** an OSM-only build (roads, walkability, gazetteer, find, admin, basemap) with no
+   index is already a working region for commuters. Choose the box (the region plus a commuting
+   buffer) and the extracts it touches.
+2. **The answer key before any address or place source:** pick sources that won't go in the index
+   (or hold out an area), build the corpus, and measure what OSM alone gives. Every later source is
+   judged against this baseline.
+3. **The index** (Tier 3) and its boundaries. Decide anything borderline with Andrew (licence,
+   protected characteristics, an own index vs a published one).
+4. **Postcodes and addresses** (Tier 2), measured against step 2's key.
+5. **Listings or portal links.**
+6. **Record every source here as you go:** status, licence (checked), numbers.
+
+### Wiring in a new source
+
+A downloadable source is a `Source` (`pipeline/hah/sources.py`) in the region's module:
+
+```python
+BAG = Source(
+    key="nl/bag-light.gpkg",                 # path under hah-data-cache/; the cache key
+    url="https://…",                         # the publisher's stable download URL
+    licence="CC0 1.0",                       # as read on the publisher's page
+    attribution="Kadaster, Basisregistratie Adressen en Gebouwen (BAG)",
+    manual=None,                             # instructions, if scripted downloads are blocked
+)
+path = fetch(BAG)                            # downloads once, then reads the cache
+```
+
+(The BAG URL and licence above are placeholders until verified.) Then: read it in a `build_*`
+function of the region module; add a line to the region's `ATTRIBUTION` list (shown in the app's
+"Data sources" panel, `app/src/components/InfoSheet.tsx`) and, for zones, to the `sources` in
+`zones-meta.json`; add a count to `hah validate` if it fills an index; and stub the download in
+pipeline tests (CI has no network and no GDAL). Paged APIs that aren't a single file (the ONS
+ArcGIS service) get their own fetch function with its own cache file (`zones/boundaries.py`).
+
+### Choosing the zone geography and admin levels
+
+- **Zones:** use the smallest areas the index is published for, as long as that's roughly
+  neighbourhood-sized: GB's LSOAs hold about 1,500 people, data zones 500–1,000, US block groups
+  600–3,000. Areas of tens of thousands (Ireland's Electoral Divisions, ZIPs, districts) are too
+  coarse to say "this side of town, not that side": say so in the entry, and prefer an own index
+  from finer census tables if one is possible. Size is rarely the constraint: SC's 3,371 block
+  groups make a 2.9 MB tileset, GB's 42,000 zones 53 MB.
+- **Admin levels:** look up the country on the OSM wiki's `admin_level` table and pick two: the
+  level people add after a place name ("…, Kent", "…, SC") as `show_level`, and the one below or
+  above it. GB passes `(6, 8)` showing 6; SC `(4, 6)` showing 6 with `home` set to the state.
+  Check a few real queries ("Place, County") in the corpus before and after.
+
+### A first non-English or metric country
+
+Not yet faced. What will come up, and what needs Andrew's decision first:
+- **Language of the UI:** `manifest.locale` is `en-GB` or `en-US` only. Ship in English for a
+  first European country, or translate? (A decision for Andrew; translation touches every string.)
+- **Search words:** street abbreviations (`STREET_WORDS`), street kinds (`GENERIC_STREET`,
+  `STREET_TYPES`), stop words and country names in `find.py` and `geocode.ts`; accents need folding.
+- **Postcodes:** a new `geocode.postcode` scheme and reader.
+- **Units:** `units: "metric"` is in the schema and `words.ts` handles it, but no metric region has
+  shipped: check every distance and area label.
+- **Roads:** a new speed profile; check national cycling conventions (Dutch `fietspad`,
+  `bicycle=designated`, moped rules) against the cycle rules in `roads/profiles.py`.
+- **Grid references:** `coords.ts` reads OS grid refs whenever the region isn't `us-zip`; switch them
+  off for any other country.
+
+### Listings outside GB and the US
+
+No decision yet. Andrew's US decision (2026-11-30) was specific: low volume, rate limited, hard to
+abuse, a legitimate cheap source preferred. Before building anything for a new country:
+1. Test, in a real browser, whether each main portal (Funda, Daft.ie, SeLoger, …) takes a drawn
+   polygon in a URL, with holes, and how long a URL it accepts. If one does, portal links are
+   enough (the GB pattern), and nothing is fetched by us.
+2. If none does, look for an official API with a free tier (the RentCast pattern).
+3. Only then consider the listings service with an adapter, and **ask Andrew first** with what
+   the terms say.

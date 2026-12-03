@@ -60,7 +60,7 @@ working if that service, and every third party, is down. See
 | `engine/` | Routing, rasters, contours, portal links; unit tests and the accuracy benchmark |
 | `app/` | The website; unit tests and Playwright end-to-end tests |
 | `PRODUCT.md`, `DESIGN.md` | Who the site is for and what it must do; the design system the UI follows |
-| `docs/` | Architecture, data contract, operations, accuracy, adding regions, legacy app; **`docs/roadmap/`** (what's next) and **`docs/handoff/`** (latest session handoff) |
+| `docs/` | Architecture, data contract, [data sources](docs/DATA-SOURCES.md), operations, accuracy, adding regions, legacy app; **`docs/roadmap/`** (what's next) and **`docs/handoff/`** (latest session handoff) |
 
 ## Development
 

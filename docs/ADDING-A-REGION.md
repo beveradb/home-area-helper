@@ -3,6 +3,10 @@
 A region (a country, or a US state) is a pipeline adapter plus data. The engine and app read
 everything region-specific from the manifest, so most regions need no frontend changes.
 
+Finding the data comes first: [`DATA-SOURCES.md`](DATA-SOURCES.md) records every source used or
+rejected so far and has a playbook (what's global, what's usually national, what's hard, a list of
+candidates per country, and what in the code is still GB- or South Carolina-specific).
+
 ## 1. Create the adapter
 
 `pipeline/hah/regions/<id>.py` (id like `us-sc` → module `us_sc.py`) exposing:
@@ -70,15 +74,11 @@ its manifest. New portals need a builder and a measured URL budget. Research for
 Stage 2 adds GTFS-based public transport (BODS for GB). A region will declare its GTFS feeds
 in the adapter; see the design doc's §7.4.
 
-## Phase 4 starting points
+## Where to find the data
 
-- **South Carolina**: Geofabrik `north-america/us/south-carolina`; zones from CDC/ATSDR SVI
-  (census tracts, public domain) or Neighborhood Atlas ADI (block groups, licence terms to
-  check); ZIP centroids from Census ZCTA gazetteer files; GTFS from CARTA (Charleston), COMET
-  (Columbia), Greenlink (Greenville).
-- **Europe**: OSM everywhere; deprivation-style indices exist for e.g. the Netherlands (CBS
-  wijken/buurten statistics), Ireland (Pobal HP Deprivation Index), France (IRIS-level
-  INSEE Filosofi income data).
+Superseded starting points (SVI or ADI for South Carolina) were replaced by what was decided:
+see [`DATA-SOURCES.md`](DATA-SOURCES.md) for every source used or rejected and why, and its
+playbook for candidates per country.
 
 ## Adding another US state (since 2026-11-30)
 

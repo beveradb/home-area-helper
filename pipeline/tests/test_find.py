@@ -237,3 +237,18 @@ def test_read_county_ranges(tmp_path, monkeypatch):
         ("Joan St", "29203", 609, 699, -81.04422, 34.04471, -81.04277, 34.04455),
         ("Joan St", "29203", 610, 698, -81.04422, 34.04471, -81.04277, 34.04455),
     ]
+
+
+def test_a_heavy_street_word_keeps_only_streets_with_no_lighter_word(tmp_path):
+    rows = [[f"Creek Road", f"Town {i}", [["1", 0, 0]] * 20] for i in range(30)]  # "creek" alone: kept
+    rows += [["Bear Creek Road", "Sumter", [["1", 0, 0]] * 20], ["Church Creek Road", "Sumter", [["1", 0, 0]] * 20]]
+    rows += [[f"Church Street", f"Town {i}", [["1", 0, 0]] * 20] for i in range(30)]
+    from hah.find import street_key_words
+    write_sharded(rows, lambda r: street_key_words(r[0]), tmp_path / "addr", trim=False, cap=5_000)
+    shard = lambda k: {(r[0], r[1]) for r in json.loads((tmp_path / f"addr/{k}.json").read_text())}
+    creek = shard(next(p.stem for p in (tmp_path / "addr").glob("cre*.json")))
+    assert ("Bear Creek Road", "Sumter") not in creek  # found under "bear"
+    assert ("Bear Creek Road", "Sumter") in shard("bea")
+    # "church" and "creek" are both heavy: it stays in both rather than in neither
+    assert ("Church Creek Road", "Sumter") in creek
+    assert ("Creek Road", "Town 3") in creek

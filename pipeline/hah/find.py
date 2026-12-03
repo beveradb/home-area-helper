@@ -359,13 +359,17 @@ def _grow(g: dict, lon: float, lat: float) -> None:
     g["box"] = [min(b[0], lon), min(b[1], lat), max(b[2], lon), max(b[3], lat)]
 
 
-def group_streets(addresses, places: list[list], ranges=(), ways=()) -> list[list]:
+def group_streets(addresses, places: list[list], ranges=(), ways=(), points=()) -> list[list]:
     """One row per street: ``[street, context, [[number, lon, lat], ...], ranges?]``.
 
     A street is a name and a place: pieces of the same name (addresses, OSM's street lines, Census
     ranges) come together when they are within ``NEAR_DEG`` of each other, so two High Streets
     in London stay two and one long road is one. The context is the town most of its addresses
-    give (else the nearest town) and the postcode or ZIP code most of them share."""
+    give (else the nearest town) and the postcode or ZIP code most of them share.
+
+    ``points`` are a public register's address points (``address_points.py``), in the shape of
+    ``addresses``. They go first, so where both have a number the register's point is the one
+    kept; OSM's spelling of the name still wins, and either beats the Census's abbreviations."""
     grid, cell = _towns_grid(places)
     streets: dict[str, list[dict]] = defaultdict(list)
 
@@ -373,7 +377,8 @@ def group_streets(addresses, places: list[list], ranges=(), ways=()) -> list[lis
         return {"name": name, "towns": defaultdict(int), "codes": defaultdict(int), "nums": {}, "box": [lon, lat, lon, lat],
                 "ranges": [], "pt": None, "osm_name": False}
 
-    for street, number, city, postcode, lon, lat in addresses:
+    tagged = [(p, False) for p in points] + [(a, True) for a in addresses]
+    for (street, number, city, postcode, lon, lat), from_osm in tagged:
         groups = streets[" ".join(street_words(street))]  # "Main St" and "Main Street" are one
         s = None
         for g in groups:
@@ -388,7 +393,8 @@ def group_streets(addresses, places: list[list], ranges=(), ways=()) -> list[lis
         if s is None:
             s = new_group(street, lon, lat)
             groups.append(s)
-        s["osm_name"] = True
+        if from_osm and not s["osm_name"]:
+            s["name"], s["osm_name"] = street, True
         if city:
             s["towns"][city] += 1
         if postcode:
@@ -489,17 +495,34 @@ def _merge_near(groups: list[dict]) -> list[dict]:
     return groups
 
 
-def write_sharded(rows: list[list], words_of, out_dir: Path, sort_key=None, limit: int = SHARD_BYTES, trim: bool = True) -> dict:
-    """File each row under every one of its words' keys (see the module docstring)."""
+#: A street word whose rows weigh more than this ("creek", in South Carolina with its 911 points)
+#: keeps only the streets filed under no lighter word: the app fetches the lightest few of the
+#: words typed, so "Bear Creek Road" is found under "bear". (``hah validate`` allows 3 MB.)
+WORD_CAP = 2_000_000
+
+
+def write_sharded(rows: list[list], words_of, out_dir: Path, sort_key=None, limit: int = SHARD_BYTES, trim: bool = True,
+                  cap: int | None = None) -> dict:
+    """File each row under every one of its words' keys (see the module docstring). Given ``cap``,
+    a word heavier than that keeps only the rows with no lighter word."""
     if out_dir.exists():
         for old in out_dir.rglob("*.json"):
             old.unlink()
     (out_dir / "keys").mkdir(parents=True, exist_ok=True)
     blobs = [len(json.dumps(r, separators=(",", ":"), ensure_ascii=False)) + 1 for r in rows]
     by_word: dict[str, set[int]] = defaultdict(set)
-    for i, r in enumerate(rows):
-        for w in words_of(r):
+    row_words = [words_of(r) for r in rows]
+    for i, ws in enumerate(row_words):
+        for w in ws:
             by_word[w].add(i)
+    dropped = 0
+    if cap:
+        weight = {w: sum(blobs[i] for i in ids) for w, ids in by_word.items()}
+        for w, ids in by_word.items():
+            if weight[w] > cap:
+                keep = {i for i in ids if not any(weight[x] <= cap for x in row_words[i] if x != w)}
+                dropped += len(ids) - len(keep)
+                by_word[w] = keep
     by_prefix: dict[str, list[str]] = defaultdict(list)
     for w in by_word:
         by_prefix[w[:3]].append(w)
@@ -550,7 +573,8 @@ def write_sharded(rows: list[list], words_of, out_dir: Path, sort_key=None, limi
         by_char[k[0]][k] = n
     for ch, ks in by_char.items():
         (out_dir / "keys" / f"{ch}.json").write_text(json.dumps(dict(sorted(ks.items())), separators=(",", ":")))
-    return {"rows": len(rows), "shards": shards, "keys": len(keys), "largest": largest[0], "largestBytes": largest[1]}
+    return {"rows": len(rows), "shards": shards, "keys": len(keys), "largest": largest[0], "largestBytes": largest[1],
+            "lighterWord": dropped}
 
 
 def junction_rows(junctions: dict[int, list]) -> list[list]:
@@ -598,7 +622,7 @@ def _row_point(row: list) -> tuple[float, float]:
 
 
 def build_find(pbf: Path, out_dir: Path, work: Path, prefiltered: bool = False, ranges=(),
-               admin: AdminAreas | None = None) -> tuple[list[list], dict]:
+               admin: AdminAreas | None = None, points=()) -> tuple[list[list], dict]:
     """Collect from the extract and write ``find``, ``addr`` and (given ``admin``) ``admin.json``.
     Returns the places, with their context and admin areas, for the caller to write as the
     gazetteer, and stats.
@@ -613,7 +637,7 @@ def build_find(pbf: Path, out_dir: Path, work: Path, prefiltered: bool = False, 
         places += admin.places(places)
     add_context(places)
     pois = finish_pois(c.pois + junction_rows(c.junctions), places)
-    streets = group_streets(c.addresses, places, ranges=ranges, ways=c.ways)
+    streets = group_streets(c.addresses, places, ranges=ranges, ways=c.ways, points=points)
     stats: dict = {}
     if admin is not None:
         rows = places + pois
@@ -630,10 +654,11 @@ def build_find(pbf: Path, out_dir: Path, work: Path, prefiltered: bool = False, 
     find = write_sharded(pois, lambda r: key_words(r[0]) + (key_words(r[6]) if len(r) > 6 else []) + (street_key_words(r[5].split(",")[0]) if r[5] else []),
                          geo / "find", sort_key=lambda r: -r[4])
     addr = write_sharded(streets, lambda r: street_key_words(r[0]), geo / "addr",
-                         sort_key=lambda r: -(len(r[2]) + (len(r[3]) if len(r) > 3 else 0)), trim=False)
+                         sort_key=lambda r: -(len(r[2]) + (len(r[3]) if len(r) > 3 else 0)), trim=False, cap=WORD_CAP)
     return places, {**stats, "junctions": sum(1 for j in c.junctions.values() if j[4]), "findRows": find["rows"], "findShards": find["shards"], "addrStreets": addr["rows"],
-                    "addrShards": addr["shards"], "addresses": len(c.addresses), "streetWays": len(c.ways),
+                    "addrShards": addr["shards"], "addresses": len(c.addresses), "addressPoints": len(points), "streetWays": len(c.ways),
                     "addressRanges": len(ranges), "addrLargestShard": f"{addr['largest']} ({addr['largestBytes'] // 1000} kB)",
+                    "addrLeftToLighterWord": addr["lighterWord"],
                     "findLargestShard": f"{find['largest']} ({find['largestBytes'] // 1000} kB)"}
 
 
