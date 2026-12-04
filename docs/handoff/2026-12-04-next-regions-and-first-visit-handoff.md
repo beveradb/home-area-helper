@@ -1,7 +1,6 @@
 # Handoff: the next ten regions, and a better first visit (written 2026-12-04)
 
-**Status: Andrew's priorities captured; the "what North Carolina taught us" section is filled
-in when that work ships.** For a new session. Read `CLAUDE.md`, `docs/DATA-SOURCES.md` (the
+**Status: complete.** Andrew's priorities, the constraints, and what North Carolina taught us. For a new session. Read `CLAUDE.md`, `docs/DATA-SOURCES.md` (the
 catalogue and the new-region playbook), `docs/ADDING-A-REGION.md`, `docs/TESTING.md`,
 `PRODUCT.md` and `DESIGN.md` first. Work in a worktree (`/start`).
 
@@ -47,12 +46,12 @@ the design has to answer:
   already exists and could offer the region you're standing in.
 
 ## Constraints the new session will hit early
-- **Mac disk:** about 28 GB free (2026-12-04). Germany's OSM extract alone is several GB and
+- **Mac disk:** about 20 GB free (2026-12-04, after North Carolina). Germany's OSM extract alone is several GB and
   France's is similar, before any build output. Free space first, or build one country at a
   time and delete intermediates. `~/Projects/beveradb/hah-data-cache` and each worktree's
   `pipeline/out` are the big users.
-- **R2 storage:** 3.3 GB of the free 10 GB is used (GB about 1.07 GB per version, South
-  Carolina about 0.39 GB, three versions each). Large countries will pass the free tier
+- **R2 storage:** about 5 GB of the free 10 GB is used (GB about 1.07 GB per version, South
+  Carolina about 0.39 GB, North Carolina about 0.58 GB, three versions each). Large countries will pass the free tier
   ($0.015 per GB-month beyond it). Size each country before building: Andrew has not yet
   been asked to approve a monthly cost. Ways to cut it: keep two versions, split big
   countries into states or regions (Germany by Land, France by région), or publish
@@ -83,9 +82,36 @@ the design has to answer:
    storage and cross-border commutes).
 5. Which neighbourhood measure to show where a country has several candidates.
 
-## What North Carolina taught us
-*(to be filled in when the North Carolina work ships: what the playbook got wrong, what was
-generalised for a third US state, sizes and timings, and what a fourth state now needs)*
+## What North Carolina taught us (shipped 2026-12-04, app 2.9.0, data `us-nc/2026-12-04`)
+
+North Carolina was built by following `docs/DATA-SOURCES.md` and `docs/ADDING-A-REGION.md`
+end to end. The full lessons are in DATA-SOURCES.md ("What the first run of this playbook
+taught"); the ones that change the plan for the ten:
+
+- **A US state is now mostly configuration, and took one session.** `us_nc.py` is a near-copy
+  of `us_sc.py`; the corpus builder, the home state in search, clip areas and the listings
+  config are all generic. A third state is the moment to merge the two region modules into
+  one parameterised module (Texas, California and New York would otherwise be three more copies).
+- **Storage is the real limit.** North Carolina is 582 MB a version as stored (1.1 GB raw):
+  address data and search grew what a region costs since the first estimate. R2 now holds
+  about 5 GB of the free 10 GB with three regions at three versions each. Texas, California
+  and New York are each larger than North Carolina. **Ask Andrew about cost and versions kept
+  before building the next one.**
+- **Regions overlap, and that needs care.** Deciding which region a point is in uses each
+  state's outline (`pipeline/scripts/make_home_outline.py`, pasted into `app/src/config.ts`);
+  re-run it with every US region's FIPS code when adding a state, and for a neighbour of an
+  existing region. A region's data area can be a ring, not its rectangle (`area` in the
+  manifest and `regions.json`).
+- **Look for a statewide address-point file first.** North Carolina had one in a public bucket
+  that the catalogue had missed; hold out two counties as the answer key.
+- **Use same-day OSM extracts** when merging neighbours, or the merge fails.
+- **Build numbers for sizing:** 14 minutes, 6.9 GB peak memory, 5 GB of disk for sources and
+  intermediates. The Mac had 20 GB free afterwards.
+- **A new region finds bugs in the old ones:** North Carolina's named searches found a lookup
+  bug affecting every region. Expect the same from the first European country, and from the
+  first metric, non-English one.
+- **Order of operations when shipping a region:** redeploy the listings service, publish the
+  data, then merge at once. Merging first fails the live checks and alerts Andrew's phone.
 
 ## Still open from earlier sessions
 See the newest session records' "Open threads": landmark and nickname search misses, keyboard
