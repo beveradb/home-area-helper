@@ -1,7 +1,6 @@
 """A region's clip area, and the steps that keep only what is inside it."""
 
 import json
-import subprocess
 import zipfile
 
 import pytest
@@ -51,6 +50,7 @@ def test_merge_and_clip_to_a_polygon(tmp_path, monkeypatch):
 
     monkeypatch.setattr(extract.shutil, "which", lambda _: "/usr/bin/osmium")
     monkeypatch.setattr(extract.subprocess, "run", run)
+    monkeypatch.setattr(extract, "snapshot", lambda p: "2026-12-03T23:00:51Z")
     out = tmp_path / "region.osm.pbf"
     assert extract.merge_and_clip([a, b], [0, 0, 4, 4], out, polygon=poly) == out
     merge, clip = calls
@@ -81,3 +81,15 @@ def test_counties_inside_the_area_only(tmp_path, monkeypatch):
     monkeypatch.setattr(tiger, "read_county", lambda path: read.append(path) or [("Main St", "27601", 1, 99, 1.0, 1.0, 1.1, 1.0)])
     monkeypatch.setattr(tiger, "county_source", lambda fips: fips)
     assert len(tiger.read_ranges([0, 0, 4, 4], within=Area(ELL).contains)) == 1 and read == [gaz]
+
+
+def test_extracts_from_different_days_are_refused_before_osmium_fails(tmp_path, monkeypatch):
+    a, b = tmp_path / "a.osm.pbf", tmp_path / "b.osm.pbf"
+    a.write_bytes(b"a")
+    b.write_bytes(b"b")
+    monkeypatch.setattr(extract.shutil, "which", lambda _: "/usr/bin/osmium")
+    monkeypatch.setattr(extract.subprocess, "run", lambda *a, **k: pytest.fail("osmium was run"))
+    monkeypatch.setattr(extract, "snapshot", lambda p: {"a.osm.pbf": "2026-11-29T21:21:19Z", "b.osm.pbf": "2026-12-03T23:00:51Z"}[p.name])
+    with pytest.raises(RuntimeError, match=r"different days.*a\.osm\.pbf \(2026-11-29T21:21:19Z\)"):
+        extract.merge_and_clip([a, b], [0, 0, 4, 4], tmp_path / "out.osm.pbf")
+    assert not (tmp_path / "out.osm.pbf").exists()

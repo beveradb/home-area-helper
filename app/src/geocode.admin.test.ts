@@ -252,3 +252,55 @@ describe("from the code review", () => {
     expect(Date.now() - t0).toBeLessThan(1000);
   });
 });
+
+describe("a second US state: nothing about the home state is South Carolina's", () => {
+  const files: Record<string, unknown> = {
+    "geocode/admin.json": {
+      areas: [
+        { names: ["Wake County", "North Carolina"], show: "Wake County", also: ["NC"] },
+        { names: ["York County", "South Carolina"], show: "York County", also: ["SC"], away: true },
+        { names: ["Durham County", "North Carolina"], show: "Durham County", also: ["NC"] },
+      ],
+    },
+    "geocode/names/ra.json": [["Raleigh", "city", -78.64, 35.78, 30000, "", "", 0]],
+    "geocode/names/du.json": [["Durham", "city", -78.9, 35.99, 20000, "", "", 2]],
+    "geocode/names/cl.json": [
+      ["Clover", "town", -81.23, 35.11, 7000, "", "", 1],
+      ["Clover", "town", -78.6, 35.9, 7000, "Raleigh", "", 0],
+    ],
+    "geocode/addr/keys/m.json": { mai: 2 },
+    "geocode/addr/mai.json": [
+      ["Main Street", "Durham, 27701", [["100", -78.9, 35.99]], [], 2],
+      ["Main Street", "Raleigh, 27601", [["100", -78.64, 35.78]], [], 0],
+    ],
+    "geocode/addr/keys/5.json": { "54": 1 },
+    "geocode/addr/54.json": [["NC 54", "Durham, 27713", [["2400", -78.92, 35.9]], [], 2]],
+    "geocode/pc/276.json": { "27601": [-78.64, 35.78] },
+  };
+  const opts = { postcode: "us-zip" as const, locale: "en-US" as const, find, admin: "geocode/admin.json", bbox: [-84.9, 33.4, -75.2, 37.05] as [number, number, number, number] };
+  const nc = () => geocoder(files, { ...opts, state: { name: "North Carolina", abbr: "NC" } });
+
+  test("the state named in the manifest is dropped from the end of what's typed", async () => {
+    const { cleanQuery } = await import("./geocode");
+    const state = { name: "North Carolina", abbr: "NC" };
+    expect(cleanQuery("100 Main St, Raleigh, NC 27601, USA", state)).toBe("100 Main St, Raleigh");
+    expect(cleanQuery("100 main st raleigh n.c.", state)).toBe("100 main st raleigh");
+    expect(cleanQuery("University of NC", state)).toBe("University of NC");
+    expect((await nc().search("100 Main St, Raleigh, NC 27601, USA"))[0]).toMatchObject({ label: "100 Main Street", at: [-78.64, 35.78] });
+    expect((await nc().search("NC 27601"))[0]).toMatchObject({ label: "27601", kind: "postcode" });
+  });
+
+  test("its letters in the middle of an address are not a town: '100 main st nc raleigh'", async () => {
+    expect((await nc().search("100 main st nc raleigh"))[0]).toMatchObject({ label: "100 Main Street", at: [-78.64, 35.78] });
+    expect((await nc().search("100 main st, nc, durham"))[0]).toMatchObject({ label: "100 Main Street", at: [-78.9, 35.99] });
+  });
+
+  test("a state highway is found by its number: '2400 NC 54, Durham'", async () => {
+    expect((await nc().search("2400 NC 54, Durham, NC 27713"))[0]).toMatchObject({ label: "2400 NC 54", kind: "address" });
+    expect((await nc().search("2400 nc 54 durham"))[0]).toMatchObject({ label: "2400 NC 54" });
+  });
+
+  test("of two places with one name, the one in North Carolina comes before the one over the line", async () => {
+    expect((await nc().search("Clover, NC"))[0].at).toEqual([-78.6, 35.9]);
+  });
+});

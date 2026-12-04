@@ -1,7 +1,8 @@
 # Data sources: catalogue and playbook
 
 Every data source homearea.info has used, tested, rejected or researched, for Great Britain
-(`gb`) and South Carolina (`us-sc`), and a playbook for finding sources for the next region.
+(`gb`), South Carolina (`us-sc`) and North Carolina (`us-nc`, built 2026-12-04, the playbook's
+first run), and a playbook for finding sources for the next region.
 Two jobs, in that order:
 
 1. **A record.** What each source is, where it comes from, what licence it has, what the app
@@ -43,7 +44,7 @@ Royal Mail postcode data). US federal data is not copyrighted; credit the agency
 
 Licences: "republish" means whether we may publish the data, or something derived from it, on
 `data.homearea.info`. Licence checks were made against the publishers' pages on 2026-12-03
-unless an entry says otherwise.
+unless an entry says otherwise (North Carolina's: 2026-12-04).
 
 ---
 
@@ -51,29 +52,32 @@ unless an entry says otherwise.
 
 | Source | Region | Used for | Status | Licence; may we republish? |
 |---|---|---|---|---|
-| [OpenStreetMap via Geofabrik](#openstreetmap-via-geofabrik) | gb, us-sc (+ NC, GA, TX) | roads, places, named things, addresses, admin areas, walkability destinations | in use | ODbL 1.0; yes, with attribution, derived databases share-alike |
-| [Protomaps daily build + basemaps-assets](#protomaps-basemap) | gb, us-sc | basemap tiles, fonts, sprites | in use | ODbL (produced work); fonts OFL, sprites BSD-3; yes |
+| [OpenStreetMap via Geofabrik](#openstreetmap-via-geofabrik) | gb, us-sc, us-nc (+ GA, TN, VA, TX) | roads, places, named things, addresses, admin areas, walkability destinations | in use | ODbL 1.0; yes, with attribution, derived databases share-alike |
+| [Protomaps daily build + basemaps-assets](#protomaps-basemap) | gb, us-sc, us-nc | basemap tiles, fonts, sprites | in use | ODbL (produced work); fonts OFL, sprites BSD-3; yes |
 | [English IoD 2025, File 7](#english-indices-of-deprivation-2025) | gb (England) | deprivation index and 7 domains | in use | OGL v3; yes |
 | [Welsh IMD 2025](#welsh-index-of-multiple-deprivation-2025) | gb (Wales) | deprivation index and 8 domains | in use | OGL v3; yes |
 | [Scottish IMD 2020v2](#scottish-index-of-multiple-deprivation-2020v2) | gb (Scotland) | deprivation index and 7 domains | in use | OGL v3; yes |
 | [ONS LSOA 2021 boundaries](#ons-lsoa-2021-boundaries) | gb (England, Wales) | zone shapes | in use | OGL v3; yes |
 | [Scottish data zones 2011](#scottish-data-zone-boundaries-2011) | gb (Scotland) | zone shapes | in use | OGL v3; yes |
 | [OS Code-Point Open](#os-code-point-open) | gb | postcode search; answer key for postcodes and for locating Land Registry addresses | in use | OS OpenData (OGL v3); yes, with three attribution lines |
-| [Census ACS 5-year summary files](#census-acs-5-year-summary-files) | us-sc | our "Economic hardship" index | in use | US government work, public domain; yes |
-| [Census cartographic boundaries (block groups)](#census-cartographic-boundary-files) | us-sc | zone shapes | in use | public domain; yes |
-| [Census ZCTA gazetteer](#census-zcta-gazetteer) | us-sc | ZIP search; answer key for ZIP cases | in use | public domain; yes |
-| [Census county gazetteer](#census-county-gazetteer) | us-sc | which counties' TIGER files to fetch | in use (build only) | public domain |
-| [Census TIGER/Line ADDRFEAT](#census-tigerline-address-ranges-addrfeat) | us-sc | house-number ranges per block side | in use | public domain; yes |
+| [Census ACS 5-year summary files](#census-acs-5-year-summary-files) | us-sc, us-nc | our "Economic hardship" index | in use | US government work, public domain; yes |
+| [Census cartographic boundaries (block groups)](#census-cartographic-boundary-files) | us-sc, us-nc | zone shapes | in use | public domain; yes |
+| [Census ZCTA gazetteer](#census-zcta-gazetteer) | us-sc, us-nc | ZIP search; answer key for ZIP cases | in use | public domain; yes |
+| [Census county gazetteer](#census-county-gazetteer) | us-sc, us-nc | which counties' TIGER files to fetch | in use (build only) | public domain |
+| [Census TIGER/Line ADDRFEAT](#census-tigerline-address-ranges-addrfeat) | us-sc, us-nc | house-number ranges per block side | in use | public domain; yes |
 | [SC NG911 address points (OpenAddresses)](#sc-ng911-address-points-via-openaddresses-usscstatewide) | us-sc | addresses in the search index; answer key (two held-out counties) | in use (2026-12-03b) | public record; no commercial solicitation (SC Code 30-2-50); Andrew accepted republishing if the trial is worth it |
-| [Redfin](#redfin) | us-sc | homes for sale and to rent (listings service) | in use | against Redfin's terms; Andrew accepted low-volume use |
-| [Realtor.com](#realtorcom) | us-sc | listings, second source | in use | against its terms; same decision |
-| [RentCast API](#rentcast) | us-sc | listings, last fallback | in use (50 requests a month) | official API, our key; display allowed per its terms (see entry) |
+| [AddressNC address points (NC OneMap)](#addressnc-address-points-nc-onemap) | us-nc | addresses in the search index; answer key (two held-out counties) | in use (built 2026-12-04) | "free and unrestricted use" (NC OneMap terms); yes |
+| [Redfin](#redfin) | us-sc, us-nc | homes for sale and to rent (listings service) | in use | against Redfin's terms; Andrew accepted low-volume use |
+| [Realtor.com](#realtorcom) | us-sc, us-nc | listings, second source | in use | against its terms; same decision |
+| [RentCast API](#rentcast) | us-sc, us-nc | listings, last fallback | in use (50 requests a month) | official API, our key; display allowed per its terms (see entry) |
 | [Zoopla, Rightmove, OnTheMarket links](#zoopla-rightmove-onthemarket-links) | gb | hand-off: the area as a link | in use (links only, no data) | nothing fetched |
 | [HM Land Registry Price Paid](#hm-land-registry-price-paid) | gb (England, Wales) | answer key: real addresses | answer key | OGL v3 plus address-data terms (see entry) |
 | [OS Open Names](#os-open-names) | gb | answer key: roads, towns, villages, stations | answer key | OGL v3 |
+| [Census place gazetteer](#census-place-gazetteer) | us-nc | answer key: cities, towns, villages, census-designated places | answer key | public domain |
 | [TravelTime isochrones (2019 cache)](#traveltime-isochrones) | gb | travel-time accuracy reference | answer key | commercial API; cached responses kept privately, not published |
 | [Walk Score (Austin streets, 2022)](#walk-score) | Austin, TX | walkability calibration | answer key; API rejected for use | commercial terms; scores not published |
 | [CDC/ATSDR SVI 2022](#cdcatsdr-social-vulnerability-index) | us-sc | validation of our index (Spearman 0.85); index candidate | tested, rejected as the index | unverified (no terms stated; federal work) |
+| [OpenAddresses `us/nc/statewide`](#openaddresses-usncstatewide) | us-nc | address points | tested, rejected (its copy is from July 2024; the publisher's own file is current) | as the publisher's |
 | [Photon (public demo)](#photon) | gb, us-sc | geocoder comparison (501 cases) | tested, rejected as the search | software Apache-2.0; demo has a fair-use policy |
 | [Wikipedia and other outside pages](#outside-pages-for-adversarial-testing) | gb, us-sc | adversarial search backlog (309 failures) | answer key | facts only; nothing published |
 | [Neighborhood Atlas ADI](#neighborhood-atlas-adi) | us-sc | index candidate | rejected on licence (permission asked 2026-11-30) | no redistribution without written permission |
@@ -111,8 +115,11 @@ unless an entry says otherwise.
   `https://download.geofabrik.de/north-america/us/{south-carolina,north-carolina,georgia}-latest.osm.pbf`
   (167, 432 and 359 MB, in `hah-data-cache/us/`), merged and clipped to the region box with
   `osmium` into `us/us-sc-buffered.osm.pbf` (469 MB). `-latest` redirects to a dated file.
+  North Carolina (2026-12-04) merges five: `{north-carolina,south-carolina,georgia,tennessee,virginia}-latest.osm.pbf`
+  (432, 167, 359, 192 and 430 MB), clipped to a ring around the state (`STATE["area"]`,
+  `hah/area.py`) into `us/us-nc-buffered.osm.pbf` (⟦NCPBF⟧ MB).
   Texas (`us/texas-latest.osm.pbf`, 729 MB) is cached for walkability calibration only.
-  Sources: `OSM_GB` in `pipeline/hah/regions/gb.py`, `OSM_EXTRACTS` in `regions/us_sc.py`.
+  Sources: `OSM_GB` in `pipeline/hah/regions/gb.py`, `OSM_EXTRACTS` in `regions/us_sc.py` and `us_nc.py`.
 - **Update:** daily. We refresh monthly at most: delete the cached file to force a download
   (`OPERATIONS.md`). Derived caches next to it (`*.highways.osm.pbf`, `*.pois.osm.pbf`, and
   `hah-data-cache/find/*.find2.osm.pbf`) are keyed on the source path and must be deleted with it.
@@ -143,12 +150,25 @@ unless an entry says otherwise.
 - **Gotchas:**
   - A region that crosses a border needs several extracts merged and clipped
     (`roads/extract.py` `merge_and_clip`); the roads go 30 miles past the state line, zones stop at it.
+  - **The extracts merged must be the same day's.** North Carolina's first build merged three
+    extracts cached on 2026-11-29 with two downloaded on 2026-12-04, and `osmium extract` stopped
+    with "Node ID twice in input": things on a shared border were in two versions. All five were
+    downloaded again; `merge_and_clip` now compares the extracts' snapshot times
+    (`osmosis_replication_timestamp` in the header) and says which to delete. Refreshing one
+    state's extract means refreshing its neighbours' too.
+  - Geofabrik slows a client down after a few hundred MB: five state extracts (1.6 GB) took ⟦DLTIME⟧
+    on 2026-12-04, the last three at 0.3 to 1 MB/s each.
+  - **A rectangle is a poor fit for a state that isn't one.** North Carolina's (the state plus 30
+    miles) takes in Atlanta, Columbia, Athens and Knoxville's far side, none within 60 miles of
+    the state line. `us-nc` is clipped to a 14-corner ring instead (`hah/area.py`: `osmium extract
+    --polygon`, and the ZIPs and Census counties are kept by the same test); its `bbox` is the
+    ring's bounds, and inside the bounds but outside the ring there are no roads, like the sea.
   - `maxspeed=0` exists in US data and gave a zero speed and a divide-by-zero; ignored now.
   - UK "national" speed limits are parsed only in the `gb` profile; mph and km/h are both read.
   - `osmium` prefilter caches are written next to the source extract: keep them git-ignored
     (they were nearly committed from `tests/fixtures/e2e/`).
   - Wikidata/Wikipedia tags are a cheap prominence signal (+3,000 rank in `find.py`).
-- **Status:** in use, both regions, from the first build (2026-11-28).
+- **Status:** in use, every region, from the first build (2026-11-28).
 
 ### Protomaps basemap
 
@@ -160,7 +180,7 @@ unless an entry says otherwise.
   `https://github.com/protomaps/basemaps-assets/archive/refs/heads/main.zip`. Code:
   `pipeline/hah/basemap.py`. Cached in `hah-data-cache/basemap/` (`gb-z12.pmtiles`,
   `us-sc-z13.pmtiles`, `basemaps-assets.zip`).
-- **Size:** GB z0–12 350 MB; SC z0–13 134 MB. Dry-run sizes for SC: z12 39 MB, z13 88 MB,
+- **Size:** GB z0–12 350 MB; SC z0–13 134 MB; NC z0–13 ⟦NCBASE⟧ MB (dry runs for its box: z12 96 MB, z13 228 MB). Dry-run sizes for SC: z12 39 MB, z13 88 MB,
   z14 186 MB, z15 386 MB (`roadmap/05-new-regions.md`, at the state's own box).
 - **Licence:** the tiles are an "ODbL Produced Work (OpenStreetMap attribution required)"
   (docs.protomaps.com, checked 2026-12-03); we also credit "Protomaps". Fonts OFL; sprites
@@ -171,7 +191,7 @@ unless an entry says otherwise.
   range requests with full 200 responses, which broke the map. GB stops at z12 (z13 was 746 MB);
   `hah publish` refuses objects over 500 MB. Choose each region's max zoom by that limit
   (`basemapMaxZoom` in the US `STATE` block).
-- **Status:** in use, both regions. OpenFreeMap was named in the design spec as a switchable
+- **Status:** in use, every region. OpenFreeMap was named in the design spec as a switchable
   alternative and never tried.
 
 ### English Indices of Deprivation 2025
@@ -307,6 +327,8 @@ unless an entry says otherwise.
   - A rate with a zero denominator is missing, not zero; block-group estimates are noisy (the
     app says so). Block groups under 100 people or 30 households get no score.
   - The files are national: one download serves every state. A new state changes only the FIPS code.
+- **North Carolina (FIPS 37, 2026-12-04):** the same eleven cached files, no new download;
+  ⟦NCBG⟧. Deciles are ranked within North Carolina.
 - **Status:** in use since 2026-11-30.
 
 ### Census cartographic boundary files
@@ -321,6 +343,7 @@ unless an entry says otherwise.
   So: credit Census, and don't put "TIGER" in a product name.
 - **Gotcha:** the boundary vintage must match the ACS vintage's geography (2024 ACS uses 2020
   census geography). 6 of SC's unscored block groups are water only and have no boundary.
+  North Carolina's file is `cb_2024_37_bg_500k.zip` (⟦NCBGZIP⟧ MB), fetched by the build.
 - **Status:** in use.
 
 ### Census ZCTA gazetteer
@@ -328,7 +351,8 @@ unless an entry says otherwise.
 - **What:** the internal point of every ZIP Code Tabulation Area, national, pipe-delimited.
 - **File:** `https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_zcta_national.zip`
   (1 MB; `ZCTA_GAZETTEER` in `regions/us_sc.py`). Read by `geocode.py` `build_zip_codes`, keeping
-  ZCTAs whose point is inside the region box (1,085 for SC's box), sharded by 3-digit prefix.
+  ZCTAs whose point is inside the region box (1,085 for SC's box; ⟦NCZIP⟧ inside North Carolina's
+  ring), sharded by 3-digit prefix.
 - **Licence:** public domain.
 - **Gaps:** ZCTAs approximate USPS ZIPs; **PO-box-only ZIPs are absent**; there are no place
   names in the file. There is no open USPS ZIP point file.
@@ -341,7 +365,8 @@ unless an entry says otherwise.
 - **What:** every county's internal point. `https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_counties_national.zip`
   (`COUNTY_GAZETTEER` in `pipeline/hah/tiger.py`).
 - **Used for:** choosing which counties' TIGER ADDRFEAT files to download (those whose internal
-  point is in the region box: 154 for SC's). Nothing from it is published.
+  point is in the region box: 154 for SC's; ⟦NCCOUNTIES⟧ inside North Carolina's ring). Nothing from it
+  is published.
 - **Status:** in use (build only).
 
 ### Census TIGER/Line address ranges (ADDRFEAT)
@@ -349,8 +374,10 @@ unless an entry says otherwise.
 - **What:** for each side of each road segment, the house numbers it carries (from, to), the
   ZIP and the full street name. One shapefile per county.
 - **Files:** `https://www2.census.gov/geo/tiger/TIGER2025/ADDRFEAT/tl_2025_<county FIPS>_addrfeat.zip`,
-  cached in `hah-data-cache/us/tiger2025/addrfeat/` (154 files). Code: `pipeline/hah/tiger.py`
-  (`read_ranges`), passed to `find.build_find(ranges=…)`. 1.8M block sides for the SC region.
+  cached in `hah-data-cache/us/tiger2025/addrfeat/` (⟦TIGERFILES⟧ files, ⟦TIGERMB⟧ MB, for both states). Code:
+  `pipeline/hah/tiger.py` (`read_ranges`), passed to `find.build_find(ranges=…)`. 1.8M block
+  sides for the SC region, ⟦NCRANGES⟧ for North Carolina's. The county files download at about
+  three a second; a new state's first geocode build spends a minute or two fetching them.
 - **Used for:** placing a house number OSM doesn't map along its block ("612 Joan St"), shown in
   the app as an approximate position (`app/src/geocode.ts` interpolates). This was the fix for
   Andrew's own address finding nothing on 2026-12-02.
@@ -435,6 +462,56 @@ unless an entry says otherwise.
   2 MB (`WORD_CAP` in `find.py`) now keeps only the streets with no lighter word, as the app
   fetches the lightest of the words typed. ~10% of points carry a unit (`Unit`).
 
+### AddressNC address points (NC OneMap)
+
+- **What:** North Carolina's statewide address points: one point per address (and per unit, where
+  a county maps units), from each county's authoritative provider. 6,313,827 rows in the
+  2026-11-24 file; 5.33M distinct number-and-street pairs (16% of rows carry a unit).
+- **Publisher:** NC OneMap, run by the NC Center for Geographic Information and Analysis (CGIA,
+  NC Department of Information Technology). The AddressNC program "runs parallel to and is derived
+  from the North Carolina 911 Board Next Generation 911 (NG911) Program": counties upload to
+  NG911, CGIA extracts monthly, standardises the values and fills empty state, county,
+  municipality and ZIP fields by overlay (`nconemap.gov/pages/addresses`, read 2026-12-04).
+- **File: there is a bulk download** (the 2026-12-03 note below said none had been found).
+  `https://s3.amazonaws.com/dit-cgia-gis-data/NCOM-data/addresses/AddressNC-addresses-11-24-2026.zip`
+  (1,019 MB), one Esri file geodatabase `AddressNC.gdb`, layer `AddressNC`, in the NC state plane
+  (reprojected by `ogr2ogr`). The file name carries its date, and old ones are deleted in time:
+  list what's there with
+  `https://s3.amazonaws.com/dit-cgia-gis-data/?prefix=NCOM-data/addresses/AddressNC` (the bucket
+  lists publicly; statewide files roughly monthly, plus one zip per county and Esri locator
+  packages). NC OneMap's home page links the same files under "Direct Data Downloads". Cached as
+  `hah-data-cache/us/addressnc-addresses-11-24-2026.zip`, with the CSV the pipeline makes of it
+  beside it (594 MB). To refresh: list the bucket, change the `url` and `key` of
+  `ADDRESS_POINTS.source` in `regions/us_nc.py`, rebuild `geocode`.
+- **Terms (read 2026-12-04, `nconemap.gov/pages/terms`, which every NC OneMap item names as its
+  licence):** CGIA "is committed to offering access to current State geospatial information at no
+  charge. By sharing their content, all partner organizations understand this free and
+  unrestricted use policy." "Written release agreements to authorize use … are not required and
+  will not be issued." "Any sale of this data must not violate applicable state laws or
+  regulations" (we don't sell it). No warranty. Citation asked for: "NC OneMap (2019). North
+  Carolina Department of Information Technology, Government Data Analytics Center, Center for
+  Geographic Information and Analysis. Available at www.nconemap.gov." Clearer than South
+  Carolina's: nothing here needed Andrew's decision. Credit line in `us_nc.ATTRIBUTION`.
+- **Schema:** NENA field names (`Add_Number`, `St_PreDir`, `St_Name`, `St_PosTyp`, `Post_Comm`,
+  `Post_Code`, `County`, …), so `address_points.py`'s `nena` reader reads it, with two
+  differences from South Carolina's file that the reader now handles for any state: there is no
+  `AddNum_Pre` (only the fields a layer has are selected, in the layer's own spelling), and
+  `Post_Comm` is filled for every row (so the standard `city_fields` order works; South Carolina
+  needed its own `City` column). `County` is the bare name in capitals ("WAYNE").
+  `Inc_Muni` is filled for 59%, `Uninc_Comm` for 1%, `St_PosTyp` for 96%. Also in the file and
+  unused: `Placement` (how the point was placed), `LandmkName`, `PlusCode`, census block.
+- **Held out:** Wayne County (Goldsboro, Seymour Johnson Air Force Base, farmland; 71,229 rows)
+  and Ashe County (rural, Blue Ridge mountains; 20,480 rows). The corpus's 600 North Carolina
+  addresses come from them alone (`ADDRESS_POINTS.hold_out`). Wake and Mecklenburg, the
+  most-searched counties, keep their points.
+- **Evidence (2026-12-04):** ⟦NCEVIDENCE⟧
+- **Gotchas:** five counties are partly from non-NG911 sources (the service's metadata, read
+  2026-12-03); 3 rows are filed under "SEVIER" (Tennessee); 50 rows have no postal community.
+  The points also cover nothing over the state line: the 30-mile margin in South Carolina,
+  Virginia, Tennessee and Georgia has OSM's addresses and Census ranges only (South Carolina's
+  911 points could fill its side; not done).
+- **Status:** in use from North Carolina's first build (2026-12-04), and the answer key.
+
 ### Redfin
 
 - **What:** Redfin's own (undocumented) web search endpoints, called by the listings service
@@ -457,8 +534,15 @@ unless an entry says otherwise.
   - Beds filters are `num_beds` and `max_num_beds` (`min_beds`/`max_beds` are ignored).
   - Rental `propertyType` 13 covers some apartment buildings as well as townhouses.
   - Holes in the polygon are ignored; the service trims to the polygon itself.
+- **North Carolina (probed 2026-12-04 from hf2, three requests, 15 s apart, all HTTP 200):** the
+  slug is `north-carolina`. One Raleigh cell (-78.65, 35.75 to -78.60, 35.80): 214 homes for sale,
+  all inside the cell, 87 with a photo; 158 rentals, all inside. One cell over the state line
+  (Fort Mill, SC, -80.95, 34.98 to -80.90, 35.03) asked with `market=north-carolina`: 63 homes for
+  sale, all inside, with `/SC/Fort-Mill/…` links. So **`market` switches the polygon on but does
+  not confine results to that state**: a region's 30-mile margin gets homes too.
 - **Status:** in use since 2026-12-01 (app 2.4.0). A new US state needs its `redfin_market`
-  slug in `listings/hah_listings/config.py`.
+  slug in `listings/hah_listings/config.py`: the state's name in lower case with hyphens worked
+  for both Carolinas.
 
 ### Realtor.com
 
@@ -535,6 +619,21 @@ Census TIGER are in the index, so neither may grade search.
   them in the repo.** Never put Price Paid addresses in the index.
 - **Gaps:** England and Wales only (no Scotland); only homes that sold; a postcode point isn't
   the door.
+
+### Census place gazetteer
+
+- **What:** the internal point, land area and name of every incorporated place (city, town,
+  village) and census-designated place (a named community with no government of its own), national.
+- **File:** `https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_place_national.zip`
+  (1.2 MB, pipe-delimited), cached as `hah-data-cache/us/2025_Gaz_place_national.zip`. Public domain.
+- **Used for:** 240 North Carolina corpus cases (`src: census-place-gazetteer`): 80 incorporated
+  places and 40 CDPs, bare and with ", NC" (`us_places` in `make_search_corpus.py`). The first
+  place cases for a US region from outside OSM (the playbook suggested GNIS, but OSM's US place
+  names were imported from GNIS, so it isn't independent; the Census list is a different one).
+- **Limits:** the answer is the middle of the place's outline, not its centre, so the tolerance is
+  the place's radius (at least 2 km); "(part)" and hyphenated twin places are skipped; CDPs are a
+  statistical convenience and some carry names nobody uses.
+- **Status:** answer key since 2026-12-04. Never put it in the index without replacing it here.
 
 ### OS Open Names
 
@@ -619,6 +718,19 @@ Census TIGER are in the index, so neither may grade search.
 ---
 
 ## Detail: tested and rejected
+
+### OpenAddresses `us/nc/statewide`
+
+- OpenAddresses' source for North Carolina (`sources/us/nc/statewide.json`, last changed
+  2024-07-09) points at `…/NCOM-data/addresses/AddressNC-addresses-07-03-2024.zip`, which NC
+  OneMap has since deleted (HTTP 404 with a delete marker, 2026-12-04). Its last processed
+  output is from 2024-07-12 (186 MB; `batch.openaddresses.io/api/data?source=us/nc/statewide`),
+  29 months old. Its licence field is just NC OneMap's terms page.
+- **Rejected (2026-12-04):** the publisher's own current file is one request away (above), so there
+  is nothing to gain from a stale copy. What OpenAddresses was good for: its source file named
+  the bucket, which is how the bulk download was found. **For any state: read the OpenAddresses
+  source JSON for the publisher's URL, then go to the publisher.** The `openaddresses` schema
+  reader in `address_points.py` is still unit-tested only.
 
 ### Neighborhood Atlas ADI
 
@@ -911,11 +1023,11 @@ the result in an entry above, and change its status.
 | Need | Candidate | What's known (2026-12-03) | Questions |
 |---|---|---|---|
 | index, ZIPs, ranges for any state | ACS summary files, ZCTA gazetteer, TIGER ADDRFEAT | national, already used: change the FIPS code (NC is 37, GA 13) and the box; the cartographic block-group file is per state | none new |
-| listings for any state | Redfin, Realtor.com, RentCast | add the region to `listings/hah_listings/config.py` with Redfin's `market` slug (SC's is `south-carolina`; check the slug Redfin's own site sends for the new state) | — |
+| listings for any state | Redfin, Realtor.com, RentCast | add the region to `listings/hah_listings/config.py` with Redfin's `market` slug (`south-carolina`, `north-carolina`: confirm a new state's with one probe from hf2) | Realtor.com and RentCast are not probed per state |
 | address points, national | US DOT **National Address Database (NAD)**, `transportation.gov/gis/national-address-database`; text and file-geodatabase downloads on data.transportation.gov | voluntary compilation of state, tribal and local points (about 90M records at release 19); coverage partial; licence unverified (DOT pages refused automated reads; catalogue says "public") | does it hold the state, complete? how fresh? |
-| address points, North Carolina | **AddressNC** (NC 911 Board / NC OneMap), ArcGIS service `services.nconemap.gov/secure/rest/services/AddressNC/NC1Map_Addresses/MapServer/0` | statewide; credits all 100 counties; no bulk download found, only the service; five counties partly from non-NG911 sources; licence unverified (service metadata read) | bulk download? terms? would fill SC's 30-mile strip around Charlotte |
+| address points, North Carolina | **AddressNC** (NC OneMap) | **verified and adopted 2026-12-04**: a monthly statewide file geodatabase in a public bucket, "free and unrestricted use" (entry above). The ArcGIS service was never paged | could also fill South Carolina's 30-mile strip around Charlotte (not done) |
 | address points, Georgia | Georgia GIO NG911 Data Program (`gio.ga.gov`) | no statewide address-points download found (search only; a 2024 list of state address sources has GA as "none") | NAD or county data instead |
-| address points, any state | OpenAddresses `us/<st>/…` sources (`batch.openaddresses.io`) | licence per source; check the original publisher | statewide or per county? NENA fields? |
+| address points, any state | OpenAddresses `us/<st>/…` sources (`batch.openaddresses.io`) | licence per source; check the original publisher. Its copy can be years old (North Carolina's was from 2024): use the source JSON to find the publisher's file | statewide or per county? NENA fields? |
 | ZIP points | USPS | no open ZIP point data found; ZCTA is the route | — |
 
 **Europe**
@@ -1005,16 +1117,18 @@ From `TESTING.md` and `app/corpus/search/README.md`:
 
 ### What's region-specific in the code today
 
-`ADDING-A-REGION.md` has the steps; these are the places that assume GB or South Carolina and
-would need generalising (found by grepping on 2026-12-03):
+`ADDING-A-REGION.md` has the steps; these are the places that assume GB or a particular state
+(found by grepping on 2026-12-03; the rows marked **done** were generalised when North Carolina
+was added on 2026-12-04):
 
 | Where | What | For a new US state | For a new country |
 |---|---|---|---|
-| `pipeline/hah/regions/<id>.py` | one module per region; `us_sc.py`'s `STATE` block holds everything SC's | copy and change `STATE` | new module: sources, `build_*` functions, attribution |
-| `GENERIC_STREET` in `pipeline/hah/find.py` **and** `app/src/geocode.ts` (must match) | contains `"us"` and `"sc"` | add the state's abbreviation, or better, drive it from the manifest's `geocode.state` | add the language's street words |
+| `pipeline/hah/regions/<id>.py` | one module per region; `us_sc.py`'s and `us_nc.py`'s `STATE` block and `ADDRESS_POINTS` hold everything the state's. The two modules are near-copies (about 100 shared lines: a third state is the moment to move them into one) | copy and change `STATE` and `ADDRESS_POINTS` | new module: sources, `build_*` functions, attribution |
+| `STATE["area"]` (`hah/area.py`) | optional ring a region is clipped to instead of its rectangle (`us_nc.py` has one, `us_sc.py` doesn't) | draw one if the state's rectangle takes in far-off cities | the same |
+| `GENERIC_STREET` in `pipeline/hah/find.py` **and** `app/src/geocode.ts` (must match) | **done:** no state's letters in either list; the app adds the home state's from the manifest's `geocode.state` (`Geocoder.generic`) | none | add the language's street words |
 | `STREET_WORDS` in `find.py` and `geocode.ts` | English and Welsh street abbreviations | usually none | the language's abbreviations (straat, str., rue, av.) |
 | `app/src/geocode.ts` `tailsFor` | strips "USA", "UK", "England", "Scotland", "Wales", "Cymru" and the manifest's state from the end of a query | none (state comes from `geocode.state`) | add the country's own names |
-| `app/src/geocode.ts` (constructor) | data without `geocode.state` is assumed to be South Carolina when it uses ZIPs | rebuild so the manifest names the state | — |
+| `app/src/geocode.ts` (constructor) | data without `geocode.state` is assumed to be South Carolina when it uses ZIPs (only South Carolina data older than 2026-12-03 lacks it) | none: every state's manifest names its state | — |
 | `geocode.postcode` (`uk` \| `us-zip`), `geocode.ts`, `geocode.py` | two postcode schemes; `build_postcodes` reads Code-Point in BNG (EPSG:27700); `parent_districts` is London's lettered districts | none | a new scheme (NL "1234 AB", IE Eircode, FR 5 digits) in the manifest, the parser, and a pipeline reader |
 | `app/src/coords.ts` | OS grid references (on when the region isn't `us-zip`), a forgotten minus on US longitudes, Zillow/Redfin/Realtor.com link parsing | none | grid refs must be switched off by region, not by postcode scheme |
 | `pipeline/hah/admin.py` | `levels`, `show_level`, `home` passed by the adapter; `ISO3166-2` suffix as an alternative name ("SC") | pass the state's name as `home` | choose the `admin_level`s |
@@ -1024,8 +1138,10 @@ would need generalising (found by grepping on 2026-12-03):
 | `pipeline/hah/roads/profiles.py` | drive speed defaults per profile (`gb`, `us`); UK "national" limits parsed only in `gb` | `us` | add a profile; check `maxspeed` conventions |
 | `pipeline/hah/regions/gb_tuning.json` | GB's fitted drive factors | none (untuned) | none until there are references |
 | `manifest.locale` | `en-GB` or `en-US` only | none | a non-English region needs translation work across the app |
-| `pipeline/hah/known_places.json`, `app/corpus/search/*.jsonl`, `thresholds.json`, `pipeline/scripts/make_search_corpus.py` | per-region checks and corpus builders (`gb()`, `us_sc()`) | add the region's known places and a corpus | the same |
+| `pipeline/hah/known_places.json`, `app/corpus/search/*.jsonl`, `thresholds.json`, `pipeline/scripts/make_search_corpus.py`, `app/src/search.data.test.ts`, `app/e2e/live/personas.spec.ts` | per-region checks, named cases, journeys and corpus builders (`gb()`, `us_sc()`, `us_nc()`; **done:** `us_addresses`, `us_zips` and `us_places` serve any state) | add the region's known places, a few lines for its corpus, floors, named cases and a journey | the same |
+| `pipeline/hah/address_points.py` | **done:** the `nena` reader selects only the fields a state's layer has, in its spelling | name the file, layer and held-out counties | a reader for the country's register, or the `openaddresses` schema |
 | `app/src/config.ts` `REGIONS`, `app/public/_redirects`, `app/src/components/Flag.tsx`, `app/src/examples.ts` | region path, blurb, flag, example | add | add |
+| `app/src/data/region.ts`, `app/src/data/elsewhere.ts` | **done:** the region question lists a country's regions together, by name; where two regions' boxes overlap, a point belongs to the one it is deepest inside | none | none |
 | `listings/hah_listings/config.py` `REGIONS` | bbox, adapters, Redfin's `market` slug | add | portals differ entirely |
 | `engine/src/portals.ts` | GB portal link builders | — | new builders if a portal takes polygons |
 | `pipeline/scripts/calibrate_walkability.py` | calibrated on Austin only | — | spot-check towns you know |

@@ -14,6 +14,7 @@ candidates per country, and what in the code is still GB- or South Carolina-spec
 ```python
 REGION = {"id": "us-sc", "name": "South Carolina", "bbox": [w, s, e, n],
           "defaultView": {"center": [lon, lat], "zoom": 7}, "units": "imperial"}
+# optional: AREA = Area([[lon, lat], ...]), a ring to clip to when the rectangle is a poor fit
 
 def build_zones(out_dir): ...     # → zones.pmtiles + zones-meta.json
 def build_roads(out_dir): ...     # usually: roads.build.build_roads(fetch(OSM_EXTRACT), out_dir)
@@ -52,8 +53,10 @@ last three characters as the shard, which suits UK postcodes; for US ZIP codes u
 5-digit ZIPs). The OSM gazetteer, and the index of named things and addresses
 (`build_find` in `find.py`, called from the region's `build_geocode`), need no changes. If the
 region's addresses use words the abbreviation list lacks, add them to `STREET_WORDS` in
-`find.py` and `app/src/geocode.ts` together. `COUNTRY_PART` in `geocode.ts` lists the state and
-country names a pasted address ends with: add the new state's. A US state also passes
+`find.py` and `app/src/geocode.ts` together. `tailsFor` in `geocode.ts` lists the country names
+a pasted address ends with (add a new country's); a US state's own name and abbreviation come
+from the manifest (`geocode.state`, which the region's `build_manifest` passes), and its
+address points from `ADDRESS_POINTS` (`address_points.py`). A US state also passes
 `ranges=read_ranges(REGION["bbox"])` (`tiger.py`) to `build_find`, as `us_sc.py` does: OSM maps
 only some US house numbers, and the Census ranges cover nearly every street.
 
@@ -66,8 +69,9 @@ DESIGN.md "Flags"). Without a flag the region still works and shows its name alo
 ## 5. Property portals
 
 Portal URL builders live in `engine/src/portals.ts`; a region lists the ones it supports in
-its manifest. New portals need a builder and a measured URL budget. Research for the US
-(Zillow, Redfin, Realtor.com custom-area URLs) is part of phase 4.
+its manifest. New portals need a builder and a measured URL budget. No US portal takes a drawn
+area in a link (`DATA-SOURCES.md`, "US portal links"), so US states list no portals and name the
+listings service in their manifest instead (`LISTINGS` in the region module).
 
 ## 6. Transit
 
@@ -80,16 +84,71 @@ Superseded starting points (SVI or ADI for South Carolina) were replaced by what
 see [`DATA-SOURCES.md`](DATA-SOURCES.md) for every source used or rejected and why, and its
 playbook for candidates per country.
 
-## Adding another US state (since 2026-11-30)
+## Adding another US state (since 2026-11-30; corrected 2026-12-04 after North Carolina)
 
-South Carolina (`pipeline/hah/regions/us_sc.py`) is the template. For a new state:
+South Carolina (`pipeline/hah/regions/us_sc.py`) is the template and North Carolina
+(`us_nc.py`) the first state made from it. This list is what that run needed, in order. Budget
+a day: most of the time goes on downloads, the address points, and measuring search.
 
-1. Copy `us_sc.py` and change its `STATE` block: id (`us-xx`), name, FIPS code, zone code,
-   bbox (state plus about 30 miles), default view, and the Geofabrik extracts the bbox touches.
-   The ACS tables, the ZIP gazetteer and the index method (`zones/acs.py`) are national.
-2. App: add the id, path (`/us/xx`) and blurb to the table in `app/src/config.ts` and the path
-   to `app/public/_redirects`; add an example to `app/src/examples.ts`.
-3. Listings: add the region to `REGIONS` in `listings/hah_listings/config.py` (bbox, sources,
-   Redfin's market slug for the state) and redeploy the service (`docs/OPERATIONS.md`).
-4. `uv run hah build us-xx && uv run hah publish us-xx`, then check the R2 budget in
-   `docs/roadmap/05-new-regions.md` (South Carolina is about 300 MB per version as stored).
+1. **Sources** (`DATA-SOURCES.md`, the playbook and the to-verify table). National and already
+   cached: the ACS tables, the ZIP and county gazetteers. Fetched by the build: the state's
+   block-group boundaries and the Census address ranges for its counties (a minute or two the
+   first time). To find: **the state's address points**. Read OpenAddresses' source JSON for
+   the state (`sources/us/<st>/statewide.json`) to learn who publishes them and where, then go
+   to the publisher for the current file and its terms. If the terms need a decision (South
+   Carolina's "no commercial solicitation"), ask Andrew before building; if there is no bulk
+   file, ship on OSM and the Census ranges and say so.
+2. **Extent.** The state plus about 30 miles. If the state is roughly a rectangle, a `bbox` is
+   enough (South Carolina). If its rectangle takes in cities far from the state line (North
+   Carolina's holds Atlanta and Columbia), give `STATE` an `area`: a ring of a dozen or so
+   corners drawn around the state and its margin (`hah/area.py`). Check it with a list of
+   places that must be in and out (`tests/test_us_nc.py`). List the Geofabrik extracts the
+   area touches. **All of them must be the same day's download** (delete the cached ones and
+   let the build fetch all of them again, or `merge_and_clip` refuses).
+3. **Copy `us_sc.py`** (or `us_nc.py`, for a state with an `area`) and change `STATE` (id
+   `us-xx`, name, FIPS code, zone code, bbox or area, default view, extracts, basemap max zoom)
+   and `ADDRESS_POINTS` (the file, its geodatabase and layer, `city_fields` if the state fills
+   its own column, and two held-out counties: one with a city, one rural, neither the
+   most-searched). Change the address-points line in `ATTRIBUTION`. Size the basemap first
+   (`pmtiles extract … --dry-run`, `DATA-SOURCES.md` "Protomaps"): each file must stay under
+   500 MB.
+4. **Tests** (`pipeline/tests/test_us_nc.py` is the pattern): the config, the area, the
+   manifest (state name and abbreviation, no other state's wording), and `build_geocode` with
+   **every source stubbed** (CI has no network and no GDAL).
+5. **Build:** `uv run hah build us-xx`. It ends with `hah validate`, which needs the state's
+   entries in `pipeline/hah/known_places.json` (a city, a university, a ZIP, a named thing, a
+   street with its town). Build once more with `HAH_NO_ADDRESS_POINTS=1 … --only geocode
+   manifest` into another `--out` if you want the before-and-after of the address points.
+6. **Measure search before anything ships** (`TESTING.md`): add the state to
+   `pipeline/scripts/make_search_corpus.py` (`us_addresses` from the held-out counties,
+   `us_zips` with the state's ZIP prefixes, `us_places` from the Census place gazetteer), run
+   it, serve the build and score it (`app/corpus/search/README.md`), and set the floors in
+   `thresholds.json` a point or two under what was measured. Run the other regions' corpora
+   too: they must not move. Add named real searches to `app/src/search.data.test.ts` and a
+   journey or two to `app/e2e/live/personas.spec.ts` (both run against live data, so they
+   pass only after publishing). Serve several builds for this without touching the main
+   clone's `out/regions.json`: a scratch folder of symlinks to each `out/<region>`, served
+   with `hah.serve.serve(folder, port)` on a port other than 8799 and 8797.
+7. **App:** the id, path (`/us/xx`) and blurb in `app/src/config.ts`; the path in
+   `app/public/_redirects`; the state flag in `app/src/components/Flag.tsx`; an example in
+   `app/src/examples.ts` with its picture (`app/src/assets/README.md`). The state's name and
+   abbreviation reach the search from the manifest (`geocode.state`, passed by the region
+   module's `build_manifest`): nothing in `geocode.ts` names a state. The region question
+   orders states by name.
+8. **Listings:** add the region to `REGIONS` in `listings/hah_listings/config.py` (bbox,
+   sources, Redfin's market slug: the state's name in lower case with hyphens, confirmed for
+   both Carolinas), with a test; confirm the slug with at most three requests from hf2 (a
+   throwaway container from the running image with the new `hah_listings/` mounted over
+   `/app/hah_listings`; never the running container), then redeploy the service
+   (`docs/OPERATIONS.md`).
+9. **Docs:** a section in `DATA.md` (sources, sizes, counts, build time, spot checks), the
+   scorecard in `ACCURACY.md`, every source in `DATA-SOURCES.md`, the status lines in
+   `docs/roadmap/`, coverage in `PRODUCT.md`.
+10. **Publish, then ship the app:** `uv run hah publish us-xx` first (the app shows whatever
+    `regions.json` lists, and the named cases, corpus and journeys for the new state need its
+    data live), then merge. Check the R2 budget in `docs/roadmap/05-new-regions.md`.
+
+What turned out wrong or missing in this page when North Carolina followed it: section 4 said
+to add the state's name to `COUNTRY_PART` in `geocode.ts` (it comes from the manifest); nothing
+mentioned address points, the answer key, `known_places.json`, the flag, the example's picture,
+same-day extracts, or that a state's rectangle can be far bigger than the state.

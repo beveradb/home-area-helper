@@ -57,10 +57,18 @@ def prefilter(pbf: Path, out: Path) -> Path:
     return out
 
 
+def snapshot(pbf: Path) -> str:
+    """When the extract was cut from the planet (Geofabrik writes it in the header), or ""."""
+    r = subprocess.run(["osmium", "fileinfo", "-g", "header.option.osmosis_replication_timestamp", str(pbf)],
+                       capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else ""
+
+
 def merge_and_clip(pbfs: list[Path], bbox: list[float], out: Path, polygon: Path | None = None) -> Path:
     """Merge several OSM extracts and keep what lies in ``bbox`` (west, south, east, north):
     a region plus a margin across its borders, so journeys can start or end over the line.
     With ``polygon`` (a GeoJSON file, see ``hah/area.py``) the clip is to that shape instead.
+    The extracts must be the same day's (see ``snapshot``).
     Cached at ``out``; rebuilt when any input is newer. The merged intermediate is removed."""
     inputs = [*pbfs, *([polygon] if polygon else [])]
     for pbf in inputs:
@@ -70,6 +78,13 @@ def merge_and_clip(pbfs: list[Path], bbox: list[float], out: Path, polygon: Path
         return out
     if shutil.which("osmium") is None:
         raise RuntimeError("osmium-tool is required (brew install osmium-tool)")
+    # Extracts cut on different days hold different versions of the things on their shared
+    # borders, and osmium then stops with "Node ID twice in input": say which to refresh.
+    cut = {p.name: snapshot(p) for p in pbfs}
+    if len({t for t in cut.values() if t}) > 1:
+        raise RuntimeError("these extracts are from different days and can't be merged: "
+                           + ", ".join(f"{n} ({t})" for n, t in cut.items())
+                           + ". Delete the older ones from the cache so they download again.")
     out.parent.mkdir(parents=True, exist_ok=True)
     merged = out.with_name(out.name.replace(".osm.pbf", "") + ".merged.tmp.osm.pbf")
     clipped = out.with_name(out.name.replace(".osm.pbf", "") + ".clip.tmp.osm.pbf")
