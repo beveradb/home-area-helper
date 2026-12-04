@@ -10,6 +10,7 @@
 
 import { ALL_MODES, type LngLat, MAX_EXTENT_RADIUS_M, type PropertyPrefs } from "@homearea/engine";
 import { DEFAULT_REGION } from "../config";
+import { inRegion, type RegionExtent } from "../coords";
 import { type AreaDraft, MILE_M, mergeTargetFilters, newTarget, type SearchState, snapWalk, type TargetDraft } from "./types";
 
 type LinkTarget = { l: string; a: LngLat | null; m: Record<string, number>; f?: Record<string, number>; r?: number; x?: number };
@@ -66,25 +67,29 @@ function sanitiseFilters(f: unknown, indicators?: readonly string[]): Record<str
   return out;
 }
 
-function sanitiseAt(a: unknown, bbox?: [number, number, number, number]): LngLat | null {
+/** A place: a real point, and inside `region` (its box, and its area when it has one) when one is given. */
+function sanitiseAt(a: unknown, region?: RegionExtent): LngLat | null {
   if (!Array.isArray(a) || a.length !== 2 || typeof a[0] !== "number" || typeof a[1] !== "number") return null;
   const [lon, lat] = a;
   if (!Number.isFinite(lon) || !Number.isFinite(lat) || Math.abs(lon) > 180 || Math.abs(lat) > 90) return null;
-  if (bbox && (lon < bbox[0] || lon > bbox[2] || lat < bbox[1] || lat > bbox[3])) return null;
+  if (region && !inRegion([lon, lat], region)) return null;
   return [lon, lat];
 }
 
-function sanitiseArea(e: unknown, bbox?: [number, number, number, number]): AreaDraft | null {
+function sanitiseArea(e: unknown, region?: RegionExtent): AreaDraft | null {
   if (!isObject(e)) return null;
   const o = e;
   const label = text(o.l);
   if (o.k === "c") {
     const miles = clamp(o.mi, 0.1, MAX_AREA_MILES);
-    return miles ? { kind: "circle", label, at: sanitiseAt(o.a, bbox), miles } : null;
+    return miles ? { kind: "circle", label, at: sanitiseAt(o.a, region), miles } : null;
   }
   if (o.k === "b" && Array.isArray(o.b) && o.b.length === 4) {
-    const sw = sanitiseAt([o.b[0], o.b[1]], bbox);
-    const ne = sanitiseAt([o.b[2], o.b[3]], bbox);
+    // a map view is a rectangle: its corners are held to the region's box, not to its area (a
+    // view of Charlotte's surroundings has corners outside North Carolina's ring)
+    const box = region && { bbox: region.bbox };
+    const sw = sanitiseAt([o.b[0], o.b[1]], box);
+    const ne = sanitiseAt([o.b[2], o.b[3]], box);
     if (!sw || !ne || ne[0] <= sw[0] || ne[1] <= sw[1]) return null;
     return { kind: "bbox", label: label || "the map view", bbox: [sw[0], sw[1], ne[0], ne[1]] };
   }
@@ -168,7 +173,7 @@ function parseLink(hash: string): Link | null {
 /**
  * The region a share link is for: its `g`, or Great Britain when it has none (every link made
  * before regions). Null when the hash isn't a share link. Read this first: a link's places
- * are only kept if they fall inside its own region (`decodeSearch(hash, bbox)`).
+ * are only kept if they fall inside its own region (`decodeSearch(hash, manifest)`).
  */
 export function linkRegion(hash: string): string | null {
   const v = parseLink(hash);
@@ -180,26 +185,27 @@ export function linkRegion(hash: string): string | null {
 export const MAX_TARGETS = 6;
 
 /**
- * The search in a share link, every value checked: null when it isn't one. `bbox`: the region's
- * box (places outside it are dropped); `indicators`: the region's neighbourhood measures (filters
- * on any other are dropped).
+ * The search in a share link, every value checked: null when it isn't one. `within`: the region
+ * (its manifest, or just its box): places outside its box, or outside its area when it has one,
+ * are dropped. `indicators`: the region's neighbourhood measures (filters on any other are dropped).
  */
-export function decodeSearch(hash: string, bbox?: [number, number, number, number], indicators?: readonly string[]): SearchState | null {
+export function decodeSearch(hash: string, within?: RegionExtent | [number, number, number, number], indicators?: readonly string[]): SearchState | null {
   const v = parseLink(hash);
   if (!v) return null;
+  const region = Array.isArray(within) ? { bbox: within } : within;
   try {
     // a target that isn't an object is skipped, not the whole link
     const raw = (v.t as unknown[]).filter(isObject).slice(0, MAX_TARGETS) as LinkTarget[];
     const targets: TargetDraft[] = raw.map((t) =>
       newTarget({
         label: text(t.l),
-        at: sanitiseAt(t.a, bbox),
+        at: sanitiseAt(t.a, region),
         modes: sanitiseModes(t.m),
         fallbackMiles: clamp(t.r, 0.1, MAX_FALLBACK_MILES) ?? 1,
         maxMiles: clamp(t.x, 0, MAX_RADIUS_MILES) ?? 0,
       }),
     );
-    const area = v.v === 3 ? sanitiseArea(v.e, bbox) : null;
+    const area = v.v === 3 ? sanitiseArea(v.e, region) : null;
     if (!targets.length && !area) return null;
     const deprivation = v.v === 2 ? mergeTargetFilters(raw.map((t) => sanitiseFilters(t.f, indicators))) : sanitiseFilters(v.f, indicators);
     const w = clamp(v.w, 0, 90) ?? 0;

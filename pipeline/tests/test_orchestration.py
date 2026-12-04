@@ -125,6 +125,27 @@ def test_build_manifest_defaults_are_gb(tmp_path):
     assert "coverageNote" not in m["zones"]  # only regions whose data stops at a border carry one
 
 
+def test_build_manifest_area_is_optional_and_closed(tmp_path):
+    _write_meta(tmp_path)
+    plain = manifest.build_manifest(tmp_path, REGION, portals=[], attribution=[])
+    assert "area" not in plain  # a region clipped to its box (gb, us-sc) says nothing
+    ring = [[0, 0], [1, 0], [1, 1], [0.2, 0.9]]
+    m = manifest.build_manifest(tmp_path, {**REGION, "area": ring}, portals=[], attribution=[])
+    assert m["area"] == [*ring, ring[0]]  # one closed ring of [lon, lat]
+    assert json.loads((tmp_path / "manifest.json").read_text())["area"] == m["area"]
+    already = manifest.build_manifest(tmp_path, {**REGION, "area": [*ring, ring[0]]}, portals=[], attribution=[])
+    assert already["area"] == [*ring, ring[0]]
+
+
+@pytest.mark.parametrize("area", [[[0, 0], [1, 0], [0, 0]], [[0, 0], [1, 0], [1, 1], [0, 1]], [[0, 0, 5], [1, 0], [1, 1], [0, 0]], "ring", [[0, "0"], [1, 0], [1, 1], [0, "0"]]])
+def test_schema_rejects_an_area_that_is_not_a_closed_ring_of_points(tmp_path, area):
+    m = _valid_manifest(tmp_path)
+    jsonschema.validate(m, manifest.SCHEMA)  # without an area
+    jsonschema.validate({**m, "area": [[0, 0], [1, 0], [1, 1], [0, 0]]}, manifest.SCHEMA)
+    with pytest.raises((jsonschema.ValidationError, ValueError)):
+        manifest.check({**m, "area": area})
+
+
 def test_build_manifest_us_fields(tmp_path):
     _write_meta(tmp_path)
     zm = json.loads((tmp_path / "zones-meta.json").read_text())

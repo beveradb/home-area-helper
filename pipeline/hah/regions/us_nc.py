@@ -68,6 +68,7 @@ REGION = {
     "id": STATE["id"],
     "name": STATE["name"],
     "bbox": STATE["bbox"],
+    "area": STATE["area"],  # published in the manifest: the app takes a place only inside it
     "defaultView": STATE["defaultView"],
     "units": "imperial",
 }

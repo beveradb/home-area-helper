@@ -14,6 +14,13 @@ Where each input comes from, its licence and why it was chosen: [`DATA-SOURCES.m
 The only mutable object. Publishing a new version uploads everything under a new prefix, then
 rewrites this file (and purges it from the edge). `previous` enables `hah rollback gb`.
 
+An entry also carries the manifest's `area` when it has one (optional; from 2026-12-04, so
+entries published before then, and regions clipped to their box, lack it): the ring inside
+`bbox` where the region has data. The app uses the list to answer "which region is this point
+in?" without loading each region's manifest (`regionAt`, `app/src/data/elsewhere.ts`): first the
+coarse outline of each state held in the app (`REGIONS[id].home`, `app/src/config.ts`, made by
+`pipeline/scripts/make_home_outline.py`), then `bbox` and `area`.
+
 ## `manifest.json`
 
 Schema: `pipeline/hah/manifest.schema.json`; TypeScript type: `engine/src/manifest.ts`.
@@ -28,6 +35,8 @@ attribution and file locations all come from here. Key fields:
 | `zones.indicators[]` | Canonical indicator ids with label and per-nation source domain |
 | `zones.indicators[].featured` | Optional. Shown without opening "More detail". Without it: `overall`, `crime` and `education` are |
 | `zones.indicators[].words` | Optional. The region's wording for the indicator: `chip` (its name in chips), `help`, `levels` (`{value, label, short}`, including value 0) and `ends` (captions for the two ends of the scale). Without it the app uses the GB deprivation wording |
+| `bbox` | `[west, south, east, north]`: the map's extent, and the basemap's |
+| `area` | Optional (from 2026-12-04). Where the region has data, when that is less than `bbox`: one closed ring of `[lon, lat]` (first corner repeated last), the pipeline's clip ring (`pipeline/hah/area.py`). The app takes a place only inside `bbox` and, when there is one, inside `area` (`inRegion`, `app/src/coords.ts`): typed coordinates, "Use where I am now" and places in share links. Without it the data fills the box (`gb`, `us-sc`) |
 | `locale` | Optional: `en-GB` (default) or `en-US`. Spelling and terms |
 | `geocode.postcode` | Optional: `uk` (default; shard = the outward code) or `us-zip` (5 digits; shard = the first 3) |
 | `geocode.find` | Optional. `{find, findKeys, addr, addrKeys}` path templates for the index of named things and street addresses (below). Without it the app searches postcodes and the gazetteer only |
@@ -383,7 +392,18 @@ Spartanburg, Myrtle Beach, Florence, the Tri-Cities, Knoxville, Danville and Nor
 Atlanta, Columbia and Kentucky are out. The roads, places, ZIP codes and Census address ranges
 stop at the ring; the manifest's `bbox` is the ring's bounds, and the basemap covers the whole
 rectangle, so the map never goes blank. Inside the rectangle but outside the ring there is a map
-and no roads: a search there finds nothing to travel on, like the sea.
+and no roads, so the ring is published as the manifest's `area` (and in `regions.json`), and the
+app treats a point outside it as outside the region: coordinates in Columbia typed on North
+Carolina's map offer "Switch to South Carolina"; coordinates in Atlanta are "outside the places
+we have maps for".
+
+**Whose town is it?** The two Carolinas' data overlaps for 30 miles either side of their line,
+so a point there is in both regions. The app decides by the state itself: a coarse outline of
+each state (about 60 corners, within a kilometre or two of the shared line, pushed out to sea
+along the coast) is held in `app/src/config.ts`, made by `pipeline/scripts/make_home_outline.py
+45 37`. Greenville, Rock Hill and Fort Mill are South Carolina's; Charlotte and Gastonia North
+Carolina's. Outside both outlines, the region whose data reaches the point (Augusta: South
+Carolina; Knoxville: North Carolina).
 
 **The index covers North Carolina only**, ranked within North Carolina (a decile here is not
 comparable with South Carolina's). The two states' regions overlap around Charlotte, Gastonia and

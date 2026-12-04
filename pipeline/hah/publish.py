@@ -213,6 +213,10 @@ def publish(out_root: Path, region: str, version: str | None, *, prune: bool = T
     # flip the pointer
     entry = {"id": region, "name": manifest["name"], "version": version, "path": prefix, "bbox": manifest["bbox"],
              "publishedAt": dt.datetime.now(dt.UTC).isoformat(timespec="seconds")}
+    if manifest.get("area"):
+        # where in the bbox the region has data: the app asks "which region is this point in?"
+        # of this list, without loading each region's manifest
+        entry["area"] = manifest["area"]
     previous = [r for r in index.get("regions", []) if r["id"] == region]
     # a republished region keeps its place in the list (the app's fallback is the first region);
     # a new one goes at the end

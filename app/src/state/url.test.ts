@@ -76,6 +76,31 @@ describe("share URLs", () => {
     expect(decodeSearch(b64({ v: 3, c: "all", t: [], w: 120 }), GB)).toBeNull(); // nothing to search
   });
 
+  test("a region with an area: a place in its box but outside its ring is dropped, like one outside the box", () => {
+    // North Carolina's clip ring (pipeline/hah/regions/us_nc.py)
+    const area: [number, number][] = [
+      [-82.2, 37.05], [-75.2, 37.05], [-75.2, 35.0], [-76.2, 34.2], [-77.6, 33.4], [-79.0, 33.4], [-80.0, 34.3], [-81.3, 34.35],
+      [-82.6, 34.6], [-83.3, 34.5], [-84.9, 34.5], [-84.9, 35.5], [-84.2, 36.0], [-83.2, 36.6], [-82.2, 37.05],
+    ];
+    const bbox: [number, number, number, number] = [-84.9, 33.4, -75.2, 37.05];
+    const link = (a: [number, number]) => b64({ v: 3, c: "all", t: [{ l: "x", a, m: { drive: 20 } }], e: { k: "c", l: "y", a, mi: 3 } });
+    const atlanta: [number, number] = [-84.388, 33.749];
+    const charlotte: [number, number] = [-80.8431, 35.2271];
+    const inside = decodeSearch(link(charlotte), { bbox, area })!;
+    expect(inside.targets[0].at).toEqual(charlotte);
+    expect(inside.area).toMatchObject({ kind: "circle", at: charlotte });
+    const outside = decodeSearch(link(atlanta), { bbox, area })!;
+    expect(outside.targets[0]).toMatchObject({ label: "x", at: null }); // exactly as a point outside the box
+    expect(outside.area).toMatchObject({ kind: "circle", at: null });
+    expect(decodeSearch(link([-0.12, 51.5]), { bbox, area })!.targets[0].at).toBeNull();
+    // a manifest without an area, and the box alone: as before
+    expect(decodeSearch(link(atlanta), { bbox })!.targets[0].at).toEqual(atlanta);
+    expect(decodeSearch(link(atlanta), bbox)!.targets[0].at).toEqual(atlanta);
+    // a map view is a rectangle: its corners are held to the box, not the ring
+    const view = decodeSearch(b64({ v: 3, c: "all", t: [], e: { k: "b", l: "", b: [-84.6, 33.6, -80, 36] } }), { bbox, area })!;
+    expect(view.area).toMatchObject({ kind: "bbox", bbox: [-84.6, 33.6, -80, 36] });
+  });
+
   test("garbage hashes decode to null", () => {
     expect(decodeSearch("#s=!!!")).toBeNull();
     expect(decodeSearch("#nothing")).toBeNull();

@@ -199,3 +199,66 @@ test("Enter while the next answer is coming doesn't choose a row from the last o
   release!([{ label: "Greenville", detail: "City", kind: "city", at: [-82.4, 34.85] }]);
   expect(await screen.findByRole("option", { name: /Greenville/ })).not.toHaveAttribute("aria-disabled");
 });
+
+// North Carolina's box takes in Atlanta and Columbia; its data (the ring) doesn't
+const NC_AREA: [number, number][] = [
+  [-82.2, 37.05], [-75.2, 37.05], [-75.2, 35.0], [-76.2, 34.2], [-77.6, 33.4], [-79.0, 33.4], [-80.0, 34.3], [-81.3, 34.35],
+  [-82.6, 34.6], [-83.3, 34.5], [-84.9, 34.5], [-84.9, 35.5], [-84.2, 36.0], [-83.2, 36.6], [-82.2, 37.05],
+];
+const ncEntry = { id: "us-nc", name: "North Carolina", version: "v", path: "us-nc/v", bbox: [-84.9, 33.4, -75.2, 37.05] as [number, number, number, number], area: NC_AREA };
+
+function locateAt(longitude: number, latitude: number) {
+  Object.defineProperty(navigator, "geolocation", {
+    value: { getCurrentPosition: (ok: (p: GeolocationPosition) => void) => ok({ coords: { latitude, longitude } } as GeolocationPosition) },
+    configurable: true,
+  });
+}
+
+test("Use where I am now, in the region's box but outside its area, offers the region it belongs to", async () => {
+  const u = userEvent.setup();
+  locateAt(-81.0348, 34.0007); // Columbia SC, on North Carolina's map
+  const search = vi.fn(async (): Promise<PlaceResult[]> => [{ label: "34.00070, -81.03480", detail: "Coordinates", kind: "point", at: [-81.0348, 34.0007], outside: true }]);
+  useApp.setState({ geocoder: { search } as never, regions: [...regions, ncEntry], regionId: "us-nc", manifest: { bbox: ncEntry.bbox, area: NC_AREA } as never });
+  const onPick = vi.fn();
+  render(<PlaceSearch label="Where?" value="" placed={false} onPick={onPick} role="target" />);
+  await u.click(screen.getByRole("combobox", { name: "Where?" }));
+  await u.click(screen.getByRole("option", { name: /Use where I am now/ }));
+  expect(await screen.findByRole("option", { name: /34\.00070, -81\.03480.*Switch to South Carolina/ })).toBeInTheDocument();
+  expect(onPick).not.toHaveBeenCalled();
+});
+
+test("Use where I am now, outside the area and in no other region, says it's off our maps", async () => {
+  const u = userEvent.setup();
+  locateAt(-84.388, 33.749); // Atlanta
+  const search = vi.fn(async (): Promise<PlaceResult[]> => [{ label: "33.74900, -84.38800", detail: "Coordinates", kind: "point", at: [-84.388, 33.749], outside: true }]);
+  useApp.setState({ geocoder: { search } as never, regions: [...regions, ncEntry], regionId: "us-nc", manifest: { bbox: ncEntry.bbox, area: NC_AREA } as never });
+  const onPick = vi.fn();
+  render(<PlaceSearch label="Where?" value="" placed={false} onPick={onPick} role="target" />);
+  await u.click(screen.getByRole("combobox", { name: "Where?" }));
+  await u.click(screen.getByRole("option", { name: /Use where I am now/ }));
+  expect(await screen.findByText("That’s outside the places we have maps for.")).toBeInTheDocument();
+  expect(onPick).not.toHaveBeenCalled();
+});
+
+test("Use where I am now, inside the region's area, is used straight away", async () => {
+  const u = userEvent.setup();
+  locateAt(-80.8431, 35.2271); // Charlotte
+  useApp.setState({ geocoder: { search: async () => [] } as never, regions: [...regions, ncEntry], regionId: "us-nc", manifest: { bbox: ncEntry.bbox, area: NC_AREA } as never });
+  const onPick = vi.fn();
+  render(<PlaceSearch label="Where?" value="" placed={false} onPick={onPick} role="target" />);
+  await u.click(screen.getByRole("combobox", { name: "Where?" }));
+  await u.click(screen.getByRole("option", { name: /Use where I am now/ }));
+  expect(onPick).toHaveBeenCalledWith(expect.objectContaining({ at: [-80.8431, 35.2271], kind: "point" }));
+});
+
+test("typed coordinates in Greenville SC, from Great Britain, offer South Carolina and not North Carolina", async () => {
+  const u = userEvent.setup();
+  useApp.setState({
+    geocoder: { search: async () => [{ label: "34.85260, -82.39400", detail: "Coordinates", kind: "point", at: [-82.394, 34.8526], outside: true }] } as never,
+    regions: [...regions, ncEntry],
+    regionId: "gb",
+  });
+  render(<PlaceSearch label="Where?" value="" placed={false} onPick={() => undefined} role="target" />);
+  await u.type(screen.getByRole("combobox", { name: "Where?" }), "34.8526, -82.394");
+  expect(await screen.findByRole("option", { name: /Switch to South Carolina/ })).toBeInTheDocument();
+});

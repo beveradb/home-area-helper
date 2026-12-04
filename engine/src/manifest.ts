@@ -54,6 +54,11 @@ export interface RegionManifest {
   version: string;
   builtAt: string;
   bbox: [number, number, number, number];
+  /**
+   * Where the region has data, when that is less than its `bbox`: one closed ring of [lon, lat]
+   * (the pipeline's clip ring, pipeline/hah/area.py). Without it the data fills the box.
+   */
+  area?: [number, number][];
   defaultView: { center: [number, number]; zoom: number };
   units: "imperial" | "metric";
   /** Spelling and terms. Older manifests lack it: "en-GB". */
@@ -100,5 +105,13 @@ export interface RegionManifest {
 
 /** Top-level catalogue at the data root: which version of each region is live. */
 export interface RegionsIndex {
-  regions: { id: string; name: string; version: string; path: string; bbox: [number, number, number, number] }[];
+  regions: {
+    id: string;
+    name: string;
+    version: string;
+    path: string;
+    bbox: [number, number, number, number];
+    /** the manifest's `area`, where it has one (entries published before 2026-12-04 lack it) */
+    area?: [number, number][];
+  }[];
 }

@@ -8,7 +8,7 @@
  */
 
 import type { LngLat, RegionManifest } from "@homearea/engine";
-import { formatPoint, inBBox, parsePlace, recoverPlusCode } from "./coords";
+import { formatPoint, inRegion, parsePlace, recoverPlusCode } from "./coords";
 
 /** 2 for a number on the map, 1 for one placed along its block (Census ranges), 0 for none */
 const numberRank = (n: { approx: boolean } | null) => (n ? (n.approx ? 1 : 2) : 0);
@@ -175,6 +175,8 @@ export interface GeocoderOptions {
   find?: FindMeta;
   /** the region's box: points outside it are shown but can't be chosen */
   bbox?: [number, number, number, number];
+  /** where in the box the region has data (the manifest's `area`): points outside it can't be chosen either */
+  area?: [number, number][];
   /** the region's middle, for completing short Plus Codes */
   centre?: LngLat;
   /** the admin table's path (the manifest's `geocode.admin`), where the region has one */
@@ -466,6 +468,11 @@ export class Geocoder {
 
   /** Set on the copy `search` makes of itself when the query names the home state ("…, NC"). */
   private readonly homeTyped: boolean = false;
+
+  /** where a point can be chosen: the region's box, and its area when it has one */
+  private get region(): { bbox: [number, number, number, number]; area?: [number, number][] } | null {
+    return this.opts.bbox ? { bbox: this.opts.bbox, area: this.opts.area } : null;
+  }
 
   /**
    * What an away place's rank counts for: a fraction (a tie goes to the place at home), or, when
@@ -1053,13 +1060,13 @@ export class Geocoder {
     } else {
       // the numbers the other way round, or a longitude's minus sign forgotten ("34.0, 81.0" in
       // South Carolina): whichever reading falls on this region's map
-      const box = this.opts.bbox;
+      const region = this.region;
       const readings: LngLat[] = [p.at, ...(p.alt ? [p.alt] : []), ...(p.bare ? [[-p.at[0], p.at[1]] as LngLat] : [])];
-      at = (box && readings.find((r) => inBBox(r, box))) || p.at;
+      at = (region && readings.find((r) => inRegion(r, region))) || p.at;
       label = p.label;
     }
     if (!at) return null;
-    const outside = !!this.opts.bbox && !inBBox(at, this.opts.bbox);
+    const outside = !!this.region && !inRegion(at, this.region);
     detail ??= label ? `Pinned place, ${formatPoint(at)}` : "Coordinates";
     return [{ label: label ?? formatPoint(at), detail, kind: "point", at, ...(outside ? { outside } : {}) }];
   }
@@ -1219,6 +1226,7 @@ export function geocoderFor(manifest: RegionManifest, base: string, fetchFn?: ty
     locale: manifest.locale,
     find: manifest.geocode.find,
     bbox: manifest.bbox,
+    area: manifest.area,
     centre: manifest.defaultView?.center,
   });
 }

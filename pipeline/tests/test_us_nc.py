@@ -24,7 +24,7 @@ def cache(tmp_path, monkeypatch):
 
 def test_region_config():
     assert us_nc.REGION == {
-        "id": "us-nc", "name": "North Carolina", "bbox": BBOX,
+        "id": "us-nc", "name": "North Carolina", "bbox": BBOX, "area": us_nc.STATE["area"],
         "defaultView": {"center": [-79.8, 35.4], "zoom": 6}, "units": "imperial",
     }
     assert us_nc.STATE["fips"] == "37" and us_nc.STATE["code"] == "nc"
@@ -120,6 +120,9 @@ def test_build_manifest(tmp_path):
     jsonschema.validate(m, manifest_mod.SCHEMA)
     assert (m["id"], m["name"], m["units"], m["locale"]) == ("us-nc", "North Carolina", "imperial", "en-US")
     assert m["bbox"] == BBOX and m["defaultView"] == {"center": [-79.8, 35.4], "zoom": 6}
+    # the clip ring, closed: the app accepts a place only inside it (Atlanta is in the bbox)
+    assert m["area"] == [*us_nc.STATE["area"], us_nc.STATE["area"][0]] and len(m["area"]) == 15
+    assert us_nc.AREA.contains(-80.84, 35.23) and not us_nc.AREA.contains(-84.39, 33.75)
     assert m["portals"] == []
     assert m["listings"] == {"url": "https://listings.homearea.info", "channels": ["buy", "rent"]}
     assert m["geocode"]["postcode"] == "us-zip"

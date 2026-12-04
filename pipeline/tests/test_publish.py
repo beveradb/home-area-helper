@@ -31,6 +31,16 @@ def test_local_index(tmp_path):
     assert idx == {"regions": [{"id": "gb", "name": "Great Britain", "version": "dev", "path": "gb", "bbox": [0, 0, 1, 1]}]}
 
 
+def test_local_index_carries_a_regions_area(tmp_path):
+    ring = [[0, 0], [1, 0], [1, 1], [0, 0]]
+    for name, extra in (("gb", {}), ("us-nc", {"area": ring})):
+        (tmp_path / name).mkdir()
+        (tmp_path / name / "manifest.json").write_text(json.dumps({"id": name, "name": name, "version": "dev", "bbox": [0, 0, 1, 1], **extra}))
+    idx = write_local_index(tmp_path)
+    assert idx["regions"] == [{"id": "gb", "name": "gb", "version": "dev", "path": "gb", "bbox": [0, 0, 1, 1]},
+                              {"id": "us-nc", "name": "us-nc", "version": "dev", "path": "us-nc", "bbox": [0, 0, 1, 1], "area": ring}]
+
+
 import subprocess
 import types
 
@@ -126,6 +136,20 @@ def test_a_republished_region_stays_first_and_a_new_one_goes_last(r2, tmp_path):
     r2.objects["gb/2026-10-01/manifest.json"] = "{}"
     pub.publish(_built(tmp_path), "gb", None, prune=False)
     assert [r["id"] for r in json.loads(r2.objects["regions.json"])["regions"]] == ["gb", "us-sc"]
+
+
+def test_publish_copies_the_area_into_the_index_when_the_manifest_has_one(r2, tmp_path):
+    out = _built(tmp_path)
+    pub.publish(out, "gb", None, prune=False)
+    entry = json.loads(r2.objects["regions.json"])["regions"][0]
+    assert set(entry) == {"id", "name", "version", "path", "bbox", "publishedAt"}  # no area: nothing new
+    ring = [[0, 0], [1, 0], [1, 1], [0, 0]]
+    m = json.loads((out / "gb/manifest.json").read_text())
+    (out / "gb/manifest.json").write_text(json.dumps({**m, "version": "2026-12-04", "area": ring}))
+    pub.publish(out, "gb", None, prune=False)
+    entry = json.loads(r2.objects["regions.json"])["regions"][0]
+    assert entry["area"] == ring and entry["bbox"] == [0, 0, 1, 1] and entry["previous"] == "gb/2026-11-28"
+    assert list(entry)[:5] == ["id", "name", "version", "path", "bbox"]
 
 
 def test_publish_refuses_to_overwrite_a_published_version(r2, tmp_path):
