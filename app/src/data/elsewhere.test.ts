@@ -15,6 +15,18 @@ describe("other regions", () => {
     expect(regionAt(regions, [-74, 40.7], "gb")).toBeUndefined();
   });
 
+  test("where neighbouring states' boxes overlap, the one the point is deepest inside", () => {
+    const nc = { id: "us-nc", name: "North Carolina", version: "v1", path: "us-nc/v1", bbox: [-84.9, 33.4, -75.2, 37.05] as [number, number, number, number] };
+    for (const three of [[...regions, nc], [regions[0], nc, regions[1]]]) {
+      expect(regionAt(three, [-80.843, 35.227], "gb")?.id).toBe("us-nc"); // Charlotte
+      expect(regionAt(three, [-82.554, 35.595], "gb")?.id).toBe("us-nc"); // Asheville
+      expect(regionAt(three, [-78.638, 35.78], "gb")?.id).toBe("us-nc"); // Raleigh: only in North Carolina's box
+      expect(regionAt(three, [-81.035, 34.0], "gb")?.id).toBe("us-sc"); // Columbia
+      expect(regionAt(three, [-79.931, 32.776], "gb")?.id).toBe("us-sc"); // Charleston: only in South Carolina's
+      expect(regionAt(three, [-80.843, 35.227], "us-nc")?.id).toBe("us-sc"); // never the current one
+    }
+  });
+
   test("each other region is searched with its own manifest, once; a failing one is skipped", async () => {
     const calls: string[] = [];
     vi.stubGlobal(

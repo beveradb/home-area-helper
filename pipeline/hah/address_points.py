@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import json
 import re
 import shutil
 import subprocess
@@ -101,6 +102,18 @@ def nena_city(r: dict, fields: tuple[str, ...] = ("Post_Comm", "Inc_Muni", "Unin
     return ""
 
 
+def present_fields(gdb: str, layer: str, wanted: list[str]) -> list[str]:
+    """Those of ``wanted`` the layer has, spelled as the layer spells them. States keep to the
+    NENA names but not all of them (North Carolina's AddressNC has no ``AddNum_Pre``), and
+    ogr2ogr refuses a ``-select`` that names a missing field."""
+    info = subprocess.run(["ogrinfo", "-so", "-json", gdb, layer], check=True, capture_output=True, text=True)
+    have = {f["name"].lower(): f["name"] for lyr in json.loads(info.stdout)["layers"] for f in lyr["fields"]}
+    missing = [f for f in wanted if f.lower() not in have]
+    if any(f in ("Add_Number", "St_Name") for f in missing):
+        raise RuntimeError(f"{gdb} {layer} has no {' or '.join(missing)}: not a NENA address layer")
+    return [have[f.lower()] for f in wanted if f.lower() in have]
+
+
 def nena_csv(ap: AddressPoints) -> Path:
     """The geodatabase's points as a CSV in WGS84 (``X``, ``Y`` and NENA_FIELDS), made once with
     ogr2ogr beside the downloaded zip."""
@@ -114,9 +127,10 @@ def nena_csv(ap: AddressPoints) -> Path:
     if not shutil.which("ogr2ogr"):
         raise RuntimeError("ogr2ogr (GDAL) is needed to read address points: brew install gdal")
     tmp = out.with_name(out.name + ".partial.csv")
+    gdb = f"/vsizip/{zipped}/{ap.gdb}"
     try:
         subprocess.run(["ogr2ogr", "-f", "CSV", "-t_srs", "EPSG:4326", "-lco", "GEOMETRY=AS_XY", str(tmp),
-                        f"/vsizip/{zipped}/{ap.gdb}", ap.layer, "-select", ",".join(fields)], check=True)
+                        gdb, ap.layer, "-select", ",".join(present_fields(gdb, ap.layer, fields))], check=True)
         tmp.replace(out)
     finally:
         tmp.unlink(missing_ok=True)
@@ -169,4 +183,8 @@ def read_points(ap: AddressPoints, bbox: list[float]) -> tuple[list[Point], int]
         reader = csv.DictReader(f)
         if ap.schema == "openaddresses":
             reader = ({k.upper(): v for k, v in r.items()} for r in reader)
+        else:
+            # a state may spell a NENA field in another case ("add_number"): read by the standard's
+            canon = {f.lower(): f for f in dict.fromkeys([*NENA_FIELDS, *ap.city_fields, *ap.hold_out])}
+            reader.fieldnames = [canon.get(f.lower(), f) for f in reader.fieldnames or []]
         return parse_rows(reader, ap.schema, bbox, ap.hold_out, ap.city_fields)

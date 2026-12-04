@@ -33,8 +33,9 @@ COUNTY_GAZETTEER = Source(
 Range = tuple[str, str, int, int, float, float, float, float]
 
 
-def counties_in(bbox: list[float]) -> list[str]:
-    """County FIPS codes whose internal point is inside ``bbox`` [w, s, e, n]."""
+def counties_in(bbox: list[float], within=None) -> list[str]:
+    """County FIPS codes whose internal point is inside ``bbox`` [w, s, e, n] (and, given
+    ``within(lon, lat)``, inside the region's clip area)."""
     w, s, e, n = bbox
     out = []
     with zipfile.ZipFile(fetch(COUNTY_GAZETTEER)) as z:
@@ -43,7 +44,8 @@ def counties_in(bbox: list[float]) -> list[str]:
         head = [h.strip() for h in next(reader)]
         gi, la, lo = head.index("GEOID"), head.index("INTPTLAT"), head.index("INTPTLONG")
         for row in reader:
-            if w <= float(row[lo]) <= e and s <= float(row[la]) <= n:
+            lon, lat = float(row[lo]), float(row[la])
+            if w <= lon <= e and s <= lat <= n and (within is None or within(lon, lat)):
                 out.append(row[gi].strip())
     return sorted(out)
 
@@ -89,9 +91,9 @@ def read_county(zipped: Path) -> list[Range]:
     return out
 
 
-def read_ranges(bbox: list[float]) -> list[Range]:
+def read_ranges(bbox: list[float], within=None) -> list[Range]:
     """Every county's ranges for the region (downloaded once, then cached)."""
     out: list[Range] = []
-    for fips in counties_in(bbox):
+    for fips in counties_in(bbox, within):
         out.extend(read_county(fetch(county_source(fips))))
     return out

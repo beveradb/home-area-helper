@@ -57,14 +57,16 @@ def prefilter(pbf: Path, out: Path) -> Path:
     return out
 
 
-def merge_and_clip(pbfs: list[Path], bbox: list[float], out: Path) -> Path:
+def merge_and_clip(pbfs: list[Path], bbox: list[float], out: Path, polygon: Path | None = None) -> Path:
     """Merge several OSM extracts and keep what lies in ``bbox`` (west, south, east, north):
     a region plus a margin across its borders, so journeys can start or end over the line.
+    With ``polygon`` (a GeoJSON file, see ``hah/area.py``) the clip is to that shape instead.
     Cached at ``out``; rebuilt when any input is newer. The merged intermediate is removed."""
-    for pbf in pbfs:
+    inputs = [*pbfs, *([polygon] if polygon else [])]
+    for pbf in inputs:
         if not pbf.exists():
             raise FileNotFoundError(pbf)
-    if out.exists() and out.stat().st_size > 0 and all(out.stat().st_mtime >= p.stat().st_mtime for p in pbfs):
+    if out.exists() and out.stat().st_size > 0 and all(out.stat().st_mtime >= p.stat().st_mtime for p in inputs):
         return out
     if shutil.which("osmium") is None:
         raise RuntimeError("osmium-tool is required (brew install osmium-tool)")
@@ -73,8 +75,8 @@ def merge_and_clip(pbfs: list[Path], bbox: list[float], out: Path) -> Path:
     clipped = out.with_name(out.name.replace(".osm.pbf", "") + ".clip.tmp.osm.pbf")
     try:
         subprocess.run(["osmium", "merge", "--overwrite", "-o", str(merged), *map(str, pbfs)], check=True)
-        subprocess.run(["osmium", "extract", "--overwrite", "--bbox", ",".join(str(v) for v in bbox),
-                        "-o", str(clipped), str(merged)], check=True)
+        clip = ["--polygon", str(polygon)] if polygon else ["--bbox", ",".join(str(v) for v in bbox)]
+        subprocess.run(["osmium", "extract", "--overwrite", *clip, "-o", str(clipped), str(merged)], check=True)
         clipped.replace(out)  # atomic: a half-written extract never looks cached
     finally:
         merged.unlink(missing_ok=True)

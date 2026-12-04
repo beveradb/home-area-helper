@@ -13,6 +13,7 @@ export const DEFAULT_REGION = "gb";
 export const REGIONS: Record<string, { path: string; blurb: string }> = {
   gb: { path: "/gb", blurb: "England, Scotland and Wales" },
   "us-sc": { path: "/us/sc", blurb: "United States" },
+  "us-nc": { path: "/us/nc", blurb: "United States" },
 };
 
 /** localStorage key for the region last chosen. */

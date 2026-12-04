@@ -94,6 +94,19 @@ def test_south_carolina_region():
     assert r.currency == "USD"
 
 
+def test_north_carolina_region():
+    r = REGIONS["us-nc"]
+    assert r.id == "us-nc"
+    assert r.bbox == (-84.9, 33.4, -75.2, 37.05)
+    assert r.adapters == REGIONS["us-sc"].adapters == ["redfin", "realtor", "rentcast"]
+    assert r.redfin_market == "north-carolina"
+    assert r.currency == "USD"
+    # the two states overlap on purpose (each reaches about 30 miles over the line): Charlotte is in both
+    for region in (r, REGIONS["us-sc"]):
+        w, s, e, n = region.bbox
+        assert w < -80.84 < e and s < 35.23 < n
+
+
 @pytest.mark.parametrize("bad", [
     {"minPrice": float("inf")}, {"maxPrice": float("nan")}, {"minPrice": -1}, {"maxPrice": 1e9 + 1},
     {"minPrice": float("-inf")}, {"minBeds": 51}, {"maxBeds": -1}, {"minBeds": 10**30},

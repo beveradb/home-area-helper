@@ -58,7 +58,36 @@ function southCarolina() {
   );
 }
 
+/**
+ * North Carolina: a blue bar at the hoist with a white star between a gold N and C and a gold
+ * scroll above and below; the fly red over white.
+ */
+function northCarolina() {
+  const gold = "#F2C230";
+  // a five-pointed star: outer radius 21, centred in the bar
+  const star = Array.from({ length: 10 }, (_, i) => {
+    const r = i % 2 ? 8.4 : 21;
+    const a = (-90 + i * 36) * (Math.PI / 180);
+    return `${(50 + Math.cos(a) * r).toFixed(1)},${(101 + Math.sin(a) * r).toFixed(1)}`;
+  }).join(" ");
+  return (
+    <>
+      <rect width="300" height="100" fill="#BB133E" />
+      <rect y="100" width="300" height="100" fill="#fff" />
+      <rect width="100" height="200" fill="#0A2A66" />
+      <polygon points={star} fill="#fff" />
+      <g fill="none" stroke={gold} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M10 112 V90 L24 112 V90" />
+        <path d="M90 94 A11 11 0 1 0 90 108" />
+        <path d="M20 60 Q50 38 80 60" strokeWidth="8" />
+        <path d="M20 142 Q50 164 80 142" strokeWidth="8" />
+      </g>
+    </>
+  );
+}
+
 const FLAGS: Record<string, (id: string) => ReactNode> = {
   gb: unionFlag,
   "us-sc": southCarolina,
+  "us-nc": northCarolina,
 };

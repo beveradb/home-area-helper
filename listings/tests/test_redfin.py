@@ -207,3 +207,18 @@ async def test_create_and_attribution():
         adapter = create(client, S)
         assert adapter.name == "redfin"
         assert adapter.attribution == {"text": "Listings via Redfin", "url": "https://www.redfin.com"}
+
+
+@respx.mock
+async def test_each_region_sends_its_own_market():
+    """North Carolina's searches name Redfin's north-carolina market (without `market` the polygon is ignored)."""
+    nc = REGIONS["us-nc"]
+    sale = respx.get(SALE_URL).respond(200, text=sale_body())
+    rent = respx.get(RENT_URL).respond(200, text=fixture_text("redfin_rent.json"))
+    async with httpx.AsyncClient() as client:
+        adapter = RedfinAdapter(client, S)
+        await adapter.search("buy", RING, BBOX, Filters(), nc)
+        await adapter.search("rent", RING, BBOX, Filters(), nc)
+    for route in (sale, rent):
+        parts = route.calls.last.request.url.query.decode().split("&")
+        assert "market=north-carolina" in parts and "market=south-carolina" not in parts

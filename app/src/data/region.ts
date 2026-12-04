@@ -57,15 +57,29 @@ export function decideRegion(regions: RegionEntry[], from: { link: string | null
   return regions.length === 1 ? regions[0].id : null;
 }
 
-/** A first guess from the browser's time zone (no network): the Americas mean a US region. */
+/** "us" for "us-sc": regions of one country are listed together. */
+const countryOf = (id: string) => id.split("-")[0];
+
+/** Regions of one country in a fixed order, whatever order they were published in: by name. */
+const byName = (a: RegionEntry, b: RegionEntry) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+
+/**
+ * A first guess from the browser's time zone (no network): the Americas mean a US region. The
+ * time zone can't tell one US state from another (both Carolinas are America/New_York), so it is
+ * the first state by name; `orderRegions` then lists every state before anything else.
+ */
 export function guessRegion(regions: RegionEntry[], timeZone: string | undefined): string {
-  const us = timeZone?.startsWith("America/") ? regions.find((r) => r.id.startsWith("us-")) : undefined;
+  const us = timeZone?.startsWith("America/") ? regions.filter((r) => countryOf(r.id) === "us").sort(byName)[0] : undefined;
   return (us ?? regions.find((r) => r.id === DEFAULT_REGION) ?? regions[0]).id;
 }
 
-/** Every region, the guessed one first and the rest in the catalogue's order. */
+/**
+ * Every region: the guessed one's country first (all of its regions, by name), then the other
+ * countries in the catalogue's order, each country's regions by name.
+ */
 export function orderRegions(regions: RegionEntry[], first: string): RegionEntry[] {
-  return [...regions.filter((r) => r.id === first), ...regions.filter((r) => r.id !== first)];
+  const countries = [...new Set([countryOf(first), ...regions.map((r) => countryOf(r.id))])];
+  return countries.flatMap((c) => regions.filter((r) => countryOf(r.id) === c).sort(byName));
 }
 
 export function browserTimeZone(): string | undefined {

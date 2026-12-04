@@ -1,3 +1,4 @@
 # Each region has an address; all of them are the one app (the list is REGIONS in app/src/config.ts).
 /gb / 200
 /us/sc / 200
+/us/nc / 200

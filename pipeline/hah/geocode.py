@@ -121,10 +121,11 @@ def parent_districts(shards: dict[str, dict[str, list[float]]]) -> dict[str, lis
     return {k: [round(sum(p[0] for p in v) / len(v), 5), round(sum(p[1] for p in v) / len(v), 5)] for k, v in pts.items()}
 
 
-def build_zip_codes(gazetteer_zip: Path, out_dir: Path, bbox: list[float]) -> dict:
+def build_zip_codes(gazetteer_zip: Path, out_dir: Path, bbox: list[float], within=None) -> dict:
     """US ZIP codes from the Census ZCTA gazetteer (pipe-delimited, national): one shard per
     3-digit prefix, ``geocode/pc/294.json`` = ``{"29401": [lon, lat], ...}``, for the ZCTAs whose
-    internal point is inside ``bbox``. ZCTAs approximate USPS ZIPs; PO-box-only ZIPs are absent."""
+    internal point is inside ``bbox`` (and, given ``within(lon, lat)``, inside the region's clip
+    area). ZCTAs approximate USPS ZIPs; PO-box-only ZIPs are absent."""
     w, s, e, n = bbox
     shards: dict[str, dict[str, list[float]]] = defaultdict(dict)
     count = 0
@@ -138,6 +139,8 @@ def build_zip_codes(gazetteer_zip: Path, out_dir: Path, bbox: list[float]) -> di
                 code = row["GEOID"].strip()
                 lon, lat = float(row["INTPTLONG"]), float(row["INTPTLAT"])
                 if len(code) != 5 or not code.isdigit() or not (w <= lon <= e and s <= lat <= n):
+                    continue
+                if within and not within(lon, lat):
                     continue
                 shards[code[:3]][code] = [round(lon, 5), round(lat, 5)]
                 count += 1

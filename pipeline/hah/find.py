@@ -48,12 +48,14 @@ STREET_WORDS = {
 }
 # Words that say what kind of street it is, or which way: never the word a street is filed under
 # when it has a better one.
+# (A state's letters, "SC 34" or "NC 54", are too short to be filed under at all; the app adds
+# the home state's from the manifest's geocode.state.)
 GENERIC_STREET = {
     "street", "road", "avenue", "boulevard", "drive", "lane", "court", "place", "highway", "parkway",
     "circle", "terrace", "square", "crescent", "gardens", "grove", "close", "way", "trail", "crossing",
     "expressway", "freeway", "walk", "row", "hill", "park", "view", "mews", "rise", "green", "loop",
     "run", "path", "pike", "alley", "north", "south", "east", "west", "northeast", "northwest",
-    "southeast", "southwest", "old", "new", "the", "upper", "lower", "great", "little", "us", "sc",
+    "southeast", "southwest", "old", "new", "the", "upper", "lower", "great", "little", "us",
     "state", "route", "county", "of", "heol", "ffordd", "stryd", "lon", "rhodfa",
 }
 STOP_WORDS = {"the", "of", "and", "at", "in", "on", "for", "a", "an", "de", "la", "le", "by"}

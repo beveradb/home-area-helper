@@ -229,7 +229,7 @@ export const STREET_WORDS: Record<string, string> = table({
 const GENERIC_STREET = new Set(
   ("street road avenue boulevard drive lane court place highway parkway circle terrace square crescent gardens " +
     "grove close way trail crossing expressway freeway walk row hill park view mews rise green loop run path pike " +
-    "alley north south east west northeast northwest southeast southwest old new the upper lower great little us sc " +
+    "alley north south east west northeast northwest southeast southwest old new the upper lower great little us " +
     // Welsh kinds of street come first ("Heol y Deri"): never the word to look one up by
     "state route county of heol ffordd stryd lon rhodfa").split(" "),
 );
@@ -448,6 +448,7 @@ export class Geocoder {
   private readonly zip: boolean;
   private readonly kindLabel: Record<string, string>;
   private readonly state?: StateNames;
+  private readonly stateWord: string | null;
   constructor(
     private readonly base: string,
     private readonly fetchFn: typeof fetch = (...a) => fetch(...a),
@@ -457,6 +458,15 @@ export class Geocoder {
     this.kindLabel = opts.locale === "en-US" ? table({ ...KIND_LABEL, neighbourhood: "Neighborhood" }) : KIND_LABEL;
     // data built before 2026-12-03 doesn't name its state; the only US region then was South Carolina
     this.state = opts.state ?? (this.zip ? { name: "South Carolina", abbr: "SC" } : undefined);
+    this.stateWord = this.state ? normalise(this.state.abbr) : null;
+  }
+
+  /**
+   * A word that says what kind of street it is or which way, never which street: GENERIC_STREET,
+   * and the home state's letters ("SC 34", "NC 54": state highways are named that way).
+   */
+  private generic(w: string): boolean {
+    return GENERIC_STREET.has(w) || w === this.stateWord;
   }
 
   private adminP?: Promise<(AdminInfo | undefined)[]>;
@@ -739,7 +749,7 @@ export class Geocoder {
     // "Bank Foot station", "Gipsy Hill station": a kind of place, not a street, unless one is named
     if (!parsed && street.some((w) => KIND_HINTS[w]) && !types.length) return [];
     const usable = street.filter((w) => (w.length >= 3 || /^\d+$/.test(w)) && !STOP.has(w));
-    const core = usable.filter((w) => !GENERIC_STREET.has(w));
+    const core = usable.filter((w) => !this.generic(w));
     // "185 park cir branchville": with commas missing, the only core word may be the town, so
     // words like "park" and "hill" are looked up too (never kinds of street or directions)
     const keyWords = core.length ? [...core, ...usable.filter((w) => STREETISH.has(w) && core.length < 3)] : usable;
@@ -767,9 +777,9 @@ export class Geocoder {
         // without commas, a town comes after the street ("main st columbia"), never before it
         // ("Holland Park School" is not School Field in a hamlet called Holland)
         const lastInName = Math.max(...inName.map((t) => street.lastIndexOf(t)));
-        const before = parsed?.rest.length ? [] : street.filter((t, i) => i < lastInName && !inName.includes(t) && !STOP.has(t) && !GENERIC_STREET.has(t) && !KIND_HINTS[t]);
+        const before = parsed?.rest.length ? [] : street.filter((t, i) => i < lastInName && !inName.includes(t) && !STOP.has(t) && !this.generic(t) && !KIND_HINTS[t]);
         if (before.length) return null;
-        const keep = (t: string) => !STOP.has(t) && !GENERIC_STREET.has(t) && !KIND_HINTS[t];
+        const keep = (t: string) => !STOP.has(t) && !this.generic(t) && !KIND_HINTS[t];
         const leftOfStreet = street.filter((t) => !inName.includes(t)).filter(keep);
         // what's left to say where: the street part's leftover words (no commas: "main st
         // columbia"), and each part after a comma ("…, Whitchurch, Cardiff")
@@ -878,7 +888,7 @@ export class Geocoder {
     const checked = new Set([...all].filter((w) => w.length >= 5 && !/\d/.test(w)).sort((a, b) => b.length - a.length).slice(0, 3));
     let changed = false;
     const fixWord = async (w: string): Promise<string> => {
-      if (!checked.has(w) || STOP.has(w) || STREET_WORDS[w] || GENERIC_STREET.has(w)) return w;
+      if (!checked.has(w) || STOP.has(w) || STREET_WORDS[w] || this.generic(w)) return w;
       const most = w.length >= 8 ? 2 : 1;
       const type = [...STREET_TYPES].find((t) => t.length >= 4 && editDistance(w, t, 1) <= 1);
       if (type) {

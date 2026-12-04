@@ -4,8 +4,9 @@ Everything that is South Carolina's is in the ``STATE`` block; the rest is the s
 state. A second state is this file with another block: its id and name, Census FIPS code,
 zone code, bbox (the state plus a margin), default view and the Geofabrik extracts the bbox
 touches, plus its address points if it publishes them (``ADDRESS_POINTS``, NENA schema). The
-ACS tables, the ZIP gazetteer and the wording are national. Also check ``GENERIC_STREET`` in
-``find.py`` (it has "us" and "sc") and the sources plan in ``docs/DATA-SOURCES.md``.
+ACS tables, the ZIP gazetteer and the wording are national. ``us_nc.py`` is the second state, and
+also shows a region clipped to a ring around the state rather than to its rectangle. Sources:
+``docs/DATA-SOURCES.md``.
 """
 
 from __future__ import annotations
