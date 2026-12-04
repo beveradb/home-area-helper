@@ -3,8 +3,7 @@
 Everything that is North Carolina's is in the ``STATE`` block and ``ADDRESS_POINTS``; the rest is
 the same for any state. Unlike South Carolina, the region is clipped to a ring drawn around the
 state (``area``) rather than to its rectangle: North Carolina is long and slanted, and its
-rectangle takes in Atlanta, Columbia and Chattanooga's side of Tennessee, none of them within
-60 miles of the state line. Sources and why: ``docs/DATA-SOURCES.md``.
+rectangle takes in Atlanta, Athens and Columbia, none of them within 60 miles of the state line. Sources and why: ``docs/DATA-SOURCES.md``.
 """
 
 from __future__ import annotations
@@ -43,7 +42,7 @@ AREA = Area(STATE["area"])
 STATE["bbox"] = AREA.bbox
 # The state's address points: AddressNC, which NC OneMap (the state's Center for Geographic
 # Information and Analysis) derives monthly from the counties' NG911 submissions and publishes as
-# one file geodatabase (NENA field names, in lower case). "Free and unrestricted use"
+# one file geodatabase (NENA field names, without ``AddNum_Pre``). "Free and unrestricted use"
 # (nconemap.gov/pages/terms). Two counties are held out of the index: the search corpus's
 # addresses come from them, so it's graded against points the index has never seen
 # (app/corpus/search/README.md). Wayne has a city (Goldsboro) and an air base; Ashe is rural and

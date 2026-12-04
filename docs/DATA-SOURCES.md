@@ -1119,9 +1119,16 @@ From `TESTING.md` and `app/corpus/search/README.md`:
   and street only, flats and units. Tolerance: about 0.3 km for an address point, about 0.6 km for
   a postcode point.
 - **Places:** a national gazetteer that isn't OSM, bare and as "Place, County": OS Open Names in
-  GB; candidates elsewhere (to verify): USGS GNIS for US place names (a federal dataset), the BAG's
-  `woonplaats` and `openbare ruimte` layers in the Netherlands, BAN's `lieux-dits` in France. The
-  SC corpus has no place cases from an outside gazetteer yet, only addresses and ZIPs.
+  GB; in the US the **Census place gazetteer** (used for North Carolina: incorporated places and
+  census-designated places, bare and as "Place, NC"; tolerance the place's own radius). Not USGS
+  GNIS: OSM's US place names were imported from it, so it would grade the index against itself.
+  Candidates elsewhere (to verify): the BAG's `woonplaats` and `openbare ruimte` layers in the
+  Netherlands, BAN's `lieux-dits` in France. The SC corpus still has no place cases, only
+  addresses and ZIPs (`us_places("SC", …)` in `make_search_corpus.py` would add them).
+- **Write the queries the way people write them, not the way the key spells them.** North
+  Carolina's register says "North Carolina Highway 16"; Google says "NC-16" and people say "NC
+  Highway 16". Scored the register's way, a kind of address that is 7% of the rural key looked
+  almost entirely broken (3 of 43), which was the key's spelling, not the search.
 - **Postcodes:** a sample from the postcode file (weak, since it's also the index, but it catches
   parsing bugs).
 - **Adversarial:** give an agent the find script (`app/scripts/find.ts`) and sources the builders
@@ -1162,6 +1169,22 @@ was added on 2026-12-04):
 | `listings/hah_listings/config.py` `REGIONS` | bbox, adapters, Redfin's `market` slug | add | portals differ entirely |
 | `engine/src/portals.ts` | GB portal link builders | — | new builders if a portal takes polygons |
 | `pipeline/scripts/calibrate_walkability.py` | calibrated on Austin only | — | spot-check towns you know |
+
+### What the first run of this playbook taught (North Carolina, 2026-12-04)
+
+- **Look for the bulk file before believing there isn't one.** The catalogue said AddressNC had
+  only a feature service. OpenAddresses' source JSON named a (dead) file in a public bucket; the
+  bucket lists, and the publisher's own download page reads the same listing.
+- **Measure before and after, in a held-out area and outside it.** The held-out counties showed
+  the address points did no harm (and cost three street-only cases); only the statewide reference
+  showed what they add (84% to 98%). Either number alone would have misled.
+- **A new region finds bugs in the old ones.** Named searches for North Carolina found a lookup
+  bug that had been hiding every street spelled with an ordinal word in Great Britain too.
+- **Check the neighbours.** A state with a 30-mile margin has four neighbours' towns in it; people
+  type their states. Boundaries must survive the clip.
+- **Draw the area, don't box it,** when the state isn't a rectangle; and size the storage before
+  the build (`roadmap/05-new-regions.md`: about 580 MB a version for this state).
+- **Same-day extracts**, or the merge fails.
 
 ### Order of work for a new region
 

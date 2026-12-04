@@ -213,12 +213,13 @@ GB-month. Objects over 512 MB are not edge-cached. Three versions of each region
 | Whole USA (extrapolated from 12.3 GB of OSM at SC's ratio) | 8–10 GB | 25–30 GB, about $0.30–0.45 a month |
 
 **As of 2026-12-04 the estimate above is out of date.** The search index and the address points
-were not in it: a state with its address register is 400 to 600 MB a version, not 170. Great
-Britain (1.25 GB a version in R2 since the every-street index), South Carolina and North
-Carolina at three versions each come to about 6.7 GB of the 10 GB. **Three or four more states
-of this size fit, not fourteen.** The levers, in order of what they save: keep two versions of a
-region instead of three (a third), a z12 basemap for a state (North Carolina's would be 96 MB
-instead of 228), clip the basemap to the region's ring, or pay ($0.015 per GB-month).
+were not in it: a state with its address register is 400 to 600 MB a version, not 170. R2 held
+3.3 GB before North Carolina (Great Britain and South Carolina, up to three versions each);
+North Carolina adds 0.58 GB a version, 1.75 GB once it has three: **about 5 GB of the 10 GB.
+Three or four more states of this size fit, not fourteen.** The levers, in order of what they
+save: keep two versions of a region instead of three (a third), a z12 basemap for a state (North
+Carolina's would be 96 MB instead of 228), clip the basemap to the region's ring, or pay ($0.015
+per GB-month; Andrew hasn't been asked).
 
 (The original estimate:) GB plus roughly 14 SC-sized states fits in the free tier with three versions each. Larger
 states scale with their extract (Texas 729 MB and California 1.34 GB of OSM against SC's 167).

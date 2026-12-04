@@ -84,6 +84,7 @@ test.describe("Andrew: moving from Britain to Columbia, bikes to the Welsh Human
   });
 });
 
+// North Carolina (2026-12-04). These two need `us-nc` on the data host: they fail until it is published.
 test.describe("A researcher moving to Durham for a job at Duke University Hospital", () => {
   test.use({ timezoneId: "America/New_York" });
 
