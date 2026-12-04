@@ -303,6 +303,9 @@ const ORDINALS = table(
   ),
 );
 
+/** The other way: "9th" is filed under "ninth" where a source spells the street out. */
+const SPELLED_ORDINALS = table(Object.fromEntries(Object.entries(ORDINALS).map(([word, numeral]) => [numeral, word])));
+
 export const streetWords = (text: string): string[] =>
   normalise(text)
     .split(" ")
@@ -461,6 +464,18 @@ export class Geocoder {
     this.stateWord = this.state ? normalise(this.state.abbr) : null;
   }
 
+  /** Set on the copy `search` makes of itself when the query names the home state ("…, NC"). */
+  private readonly homeTyped: boolean = false;
+
+  /**
+   * What an away place's rank counts for: a fraction (a tie goes to the place at home), or, when
+   * the home state was typed, less than any place at home that fits as well ("Conway, NC" is the
+   * town in North Carolina, not the city of that name 30 miles into South Carolina).
+   */
+  private awayRank(rank: number): number {
+    return this.homeTyped ? -1e8 : rank * AWAY_RANK;
+  }
+
   /**
    * A word that says what kind of street it is or which way, never which street: GENERIC_STREET,
    * and the home state's letters ("SC 34", "NC 54": state highways are named that way).
@@ -604,7 +619,7 @@ export class Geocoder {
       // the kind asked for, with every other word in its name ("Bath uni" is University of Bath):
       // as good as a name typed from its start
       if (hinted && e[1] === hinted && fit === 1 && tokens.every((t) => STOP.has(t) || streetWords(e[0]).some((w) => w.startsWith(t)))) fit = 2;
-      const rank = area?.away ? e[4] * AWAY_RANK : e[4];
+      const rank = area?.away ? this.awayRank(e[4]) : e[4];
       out.push({ result: this.nameResult(e, area), score: fit * 1e9 + (hinted && e[1] === hinted ? 5e8 : 0) + rank + this.closeness([e[2], e[3]], around) - extraPenalty(all, e[0]) });
     }
     // nothing at all: a typo? ("Charelston", "Middlesborough", "StokeonTrent"). Names with the
@@ -622,7 +637,7 @@ export class Geocoder {
           for (const n of prepared[i].compact) if (Math.abs(n.length - want.length) <= most) d = Math.min(d, editDistance(want, n, most));
           if (d <= most) {
             const area = e[7] !== undefined ? areas[e[7]] : undefined;
-            const rank = area?.away ? e[4] * AWAY_RANK : e[4];
+            const rank = area?.away ? this.awayRank(e[4]) : e[4];
             out.push({ result: this.nameResult(e, area), score: 1e9 - d * 1e8 + rank + this.closeness([e[2], e[3]], around) });
           }
         }
@@ -648,12 +663,24 @@ export class Geocoder {
   }
 
   /**
+   * `leaves` for a word in every spelling it is filed under. Typed words become numerals
+   * ("ninth" is "9th", as OpenStreetMap usually has it), but a street the data spells out
+   * ("Ninth Street", "Second Avenue") is filed under the word: both shards hold rows for it.
+   */
+  private async leavesOf(keysPath: string, word: string): Promise<{ keys: string[]; count: number } | null> {
+    const spelled = SPELLED_ORDINALS[word];
+    const [a, b] = await Promise.all([this.leaves(keysPath, word), spelled ? this.leaves(keysPath, spelled) : null]);
+    if (!a || !b) return a ?? b;
+    return { keys: [...new Set([...a.keys, ...b.keys])], count: a.count + b.count };
+  }
+
+  /**
    * The rows filed under the rarest of `words`, and the next rarest (a row isn't filed under its
    * town, so when the rarest word is a town the next one holds the match). Rows from both are
    * returned together, once each.
    */
   private async rows<T extends unknown[]>(keysPath: string, rowsPath: string, words: string[], tries = 2): Promise<T[]> {
-    const found = (await Promise.all([...new Set(words)].map((w) => this.leaves(keysPath, w))))
+    const found = (await Promise.all([...new Set(words)].map((w) => this.leavesOf(keysPath, w))))
       .filter((l): l is { keys: string[]; count: number } => !!l)
       .sort((a, b) => a.count - b.count)
       .slice(0, tries);
@@ -715,7 +742,7 @@ export class Geocoder {
           // University" is the University of Warwick before a university building called Warwick
           Math.min(contextFit(own, e, town), kindTyped ? 2 : 3) * 1e9 +
           (kindTyped ? 1e8 : 0) +
-          (area?.away ? e[4] * AWAY_RANK : e[4]) +
+          (area?.away ? this.awayRank(e[4]) : e[4]) +
           this.closeness([e[2], e[3]], around) -
           extraPenalty(own, e[0]),
       });
@@ -1049,6 +1076,12 @@ export class Geocoder {
     const pt = await this.point(raw, around);
     if (pt) return pt;
     const q = cleanQuery(raw, this.state);
+    // the home state typed: the same search, with places over the state line after those in it
+    // (a copy, not a field set here: two searches at once each keep their own)
+    if (this.state && !this.homeTyped && q !== cleanQuery(raw)) {
+      const home: Geocoder = Object.assign(Object.create(this), { homeTyped: true });
+      return home.search(query, around, fixTypos);
+    }
     const results: PlaceResult[] = [];
     let nameQuery = q;
     if (this.zip) {

@@ -40,6 +40,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import os
 import random
 import re
 import sys
@@ -193,6 +194,28 @@ USPS = {
 }
 
 
+#: How a register spells a numbered highway (NENA ``St_PreTyp``), and the letters people write.
+#: North Carolina's register has "NORTH CAROLINA HIGHWAY" "16"; nobody types that. South
+#: Carolina's has plain "HIGHWAY", which is what people type, so it needs no entry.
+ROUTES = {"NORTH CAROLINA HIGHWAY": "NC", "UNITED STATES HIGHWAY": "US", "INTERSTATE": "I"}
+
+
+def route_street(r: dict, variant: int) -> str | None:
+    """A numbered highway the way people write it, one way per query shape: Google's "NC-16 S",
+    a letter's "NC Highway 16 South", typed "nc 16 s", a listing's "NC Hwy 16 S". None when the
+    street isn't one (or HAH_CORPUS_REGISTER_SPELLING=1 asks for the register's own words)."""
+    letters = ROUTES.get((r.get("St_PreTyp") or "").strip().upper())
+    number = (r.get("St_Name") or "").strip()
+    if not letters or not re.fullmatch(r"\d+[A-Za-z]?", number) or os.environ.get("HAH_CORPUS_REGISTER_SPELLING"):
+        return None
+    before = " ".join(title(v) for v in ((r.get(k) or "").strip() for k in ("St_PreMod", "St_PreDir")) if v and v.lower() != "null")
+    way = (r.get("St_PosDir") or "").strip().upper()
+    short = USPS.get(way, title(way))
+    middle = [f"{letters}-{number}", f"{letters} Highway {number}", f"{letters} {number}", f"{letters} Hwy {number}"][variant]
+    after = title(way) if variant == 1 else short
+    return " ".join(x for x in (before, middle, after) if x)
+
+
 def us_addresses(rng: random.Random, ap, rows_csv: Path, abbr: str, src: str, n: int = 600) -> list[dict]:
     """Real addresses from a state's NENA address points, in the shapes people type and paste
     them, drawn only from the counties the region holds out of its index (the same number from
@@ -224,14 +247,15 @@ def us_addresses(rng: random.Random, ap, rows_csv: Path, abbr: str, src: str, n:
             unit = f"Apt {unit}" if re.fullmatch(r"[0-9A-Za-z-]+", unit) else title(unit)
             at = [round(float(r["X"]), 5), round(float(r["Y"]), 5)]
             v = picked % 4
+            short, long = route_street(r, v) or nena_street(r, USPS), route_street(r, v) or nena_street(r)
             if v == 0:  # Google's shape
-                q, cat = f"{number} {nena_street(r, USPS)}{', ' + unit if unit else ''}, {city}, {abbr} {zip_}, USA", "address-google"
+                q, cat = f"{number} {short}{', ' + unit if unit else ''}, {city}, {abbr} {zip_}, USA", "address-google"
             elif v == 1:
-                q, cat = f"{number} {nena_street(r)}, {city}", "address"
+                q, cat = f"{number} {long}, {city}", "address"
             elif v == 2:
-                q, cat = f"{number} {nena_street(r, USPS)} {city} {abbr} {zip_}".lower(), "address-typed"
+                q, cat = f"{number} {short} {city} {abbr} {zip_}".lower(), "address-typed"
             else:
-                q, cat = f"{number} {nena_street(r, USPS)}", "address-street-only"
+                q, cat = f"{number} {short}", "address-street-only"
             picked += 1
             k += 1
             # with no town, several streets share the name: the map view settles it in the app,

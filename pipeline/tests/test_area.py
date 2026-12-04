@@ -57,11 +57,13 @@ def test_merge_and_clip_to_a_polygon(tmp_path, monkeypatch):
     assert merge[:2] == ["osmium", "merge"] and merge[-2:] == [str(a), str(b)]
     assert clip[:2] == ["osmium", "extract"] and "--bbox" not in clip
     assert clip[clip.index("--polygon") + 1] == str(poly)
+    # boundaries that cross the shape's edge are kept whole, so a neighbouring state can be named
+    assert clip[clip.index("--strategy") + 1] == "smart" and clip[clip.index("-S") + 1] == "types=boundary"
     assert not list(tmp_path.glob("*.tmp.osm.pbf"))  # the merged intermediate is removed
     # cached; without a polygon the clip is to the box, as before
     assert extract.merge_and_clip([a, b], [0, 0, 4, 4], out, polygon=poly) == out and len(calls) == 2
     extract.merge_and_clip([a, b], [0, 0, 4, 4], tmp_path / "box.osm.pbf")
-    assert calls[-1][calls[-1].index("--bbox") + 1] == "0,0,4,4" and "--polygon" not in calls[-1]
+    assert calls[-1][calls[-1].index("--bbox") + 1] == "0,0,4,4" and "--polygon" not in calls[-1] and "--strategy" not in calls[-1]
     with pytest.raises(FileNotFoundError):
         extract.merge_and_clip([a, b], [0, 0, 4, 4], tmp_path / "x.osm.pbf", polygon=tmp_path / "missing.geojson")
 

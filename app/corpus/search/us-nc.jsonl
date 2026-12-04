@@ -15,7 +15,7 @@
 {"q": "155 panther den estates jefferson nc 28640", "cat": "address-typed", "at": [-81.44387, 36.39579], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "1458 Golf Course Rd", "cat": "address-street-only", "at": [-81.53619, 36.37658], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "2222 Buck Mountain Rd, West Jefferson, NC 28694, USA", "cat": "address-google", "at": [-81.52177, 36.40334], "km": 0.3, "src": "addressnc", "county": "Ashe"}
-{"q": "4868 Old North Carolina Highway 16, Lansing", "cat": "address", "at": [-81.4323, 36.47381], "km": 0.3, "src": "addressnc", "county": "Ashe"}
+{"q": "4868 Old NC Highway 16, Lansing", "cat": "address", "at": [-81.4323, 36.47381], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "277 indian lake dr west jefferson nc 28694", "cat": "address-typed", "at": [-81.52809, 36.33989], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "3369 Silas Creek Rd", "cat": "address-street-only", "at": [-81.45533, 36.51541], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "1330 Rash School Rd, Creston, NC 28615, USA", "cat": "address-google", "at": [-81.69111, 36.47888], "km": 0.3, "src": "addressnc", "county": "Ashe"}
@@ -39,7 +39,7 @@
 {"q": "1248 green meadows dr todd nc 28684", "cat": "address-typed", "at": [-81.54889, 36.28142], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "430 E Second St", "cat": "address-street-only", "at": [-81.48808, 36.40772], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "1394 Old Wilkesboro Rd, Jefferson, NC 28640, USA", "cat": "address-google", "at": [-81.39046, 36.37055], "km": 0.3, "src": "addressnc", "county": "Ashe"}
-{"q": "7370 Old North Carolina Highway 16, Crumpler", "cat": "address", "at": [-81.4085, 36.48598], "km": 0.3, "src": "addressnc", "county": "Ashe"}
+{"q": "7370 Old NC Highway 16, Crumpler", "cat": "address", "at": [-81.4085, 36.48598], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "217 hidden spring rd west jefferson nc 28694", "cat": "address-typed", "at": [-81.3874, 36.29957], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "213 Blevins Express Rd", "cat": "address-street-only", "at": [-81.48486, 36.41147], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "447 Oakwood Rd, West Jefferson, NC 28694, USA", "cat": "address-google", "at": [-81.47366, 36.38629], "km": 0.3, "src": "addressnc", "county": "Ashe"}
@@ -60,7 +60,7 @@
 {"q": "546 Frontier Dr", "cat": "address-street-only", "at": [-81.54546, 36.37511], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "323 Deep Ford Rd, Lansing, NC 28643, USA", "cat": "address-google", "at": [-81.44153, 36.47177], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "4275 Rich Hill Road, Creston", "cat": "address", "at": [-81.61725, 36.50222], "km": 0.3, "src": "addressnc", "county": "Ashe"}
-{"q": "353 north carolina highway 16 s jefferson nc 28640", "cat": "address-typed", "at": [-81.43911, 36.41833], "km": 0.3, "src": "addressnc", "county": "Ashe"}
+{"q": "353 nc 16 s jefferson nc 28640", "cat": "address-typed", "at": [-81.43911, 36.41833], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "115 Laurel Trl", "cat": "address-street-only", "at": [-81.5417, 36.29998], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "313 Jordan Dr, West Jefferson, NC 28694, USA", "cat": "address-google", "at": [-81.50127, 36.39324], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "470 Moon Ridge Road, Crumpler", "cat": "address", "at": [-81.33451, 36.52097], "km": 0.3, "src": "addressnc", "county": "Ashe"}
@@ -83,7 +83,7 @@
 {"q": "197 ferguson rd west jefferson nc 28694", "cat": "address-typed", "at": [-81.46492, 36.37444], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "2648 Roundabout Rd", "cat": "address-street-only", "at": [-81.68727, 36.45919], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "510 Lauren Ln, West Jefferson, NC 28694, USA", "cat": "address-google", "at": [-81.51651, 36.39964], "km": 0.3, "src": "addressnc", "county": "Ashe"}
-{"q": "21257 North Carolina Highway 88 West, Creston", "cat": "address", "at": [-81.69199, 36.39315], "km": 0.3, "src": "addressnc", "county": "Ashe"}
+{"q": "21257 NC Highway 88 West, Creston", "cat": "address", "at": [-81.69199, 36.39315], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "314 jordan rd fleetwood nc 28626", "cat": "address-typed", "at": [-81.53549, 36.31928], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "582 Ore Valley Rd", "cat": "address-street-only", "at": [-81.32114, 36.40033], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "2232 Shatley Springs Rd, Crumpler, NC 28617, USA", "cat": "address-google", "at": [-81.42452, 36.4877], "km": 0.3, "src": "addressnc", "county": "Ashe"}
@@ -99,9 +99,9 @@
 {"q": "837 golf course rd west jefferson nc 28694", "cat": "address-typed", "at": [-81.52612, 36.37653], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "499 Laurel Fork Rd", "cat": "address-street-only", "at": [-81.28344, 36.4092], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "566 Seats Rd, Todd, NC 28684, USA", "cat": "address-google", "at": [-81.56184, 36.28368], "km": 0.3, "src": "addressnc", "county": "Ashe"}
-{"q": "9464 North Carolina Highway 16 North, Grassy Creek", "cat": "address", "at": [-81.4188, 36.53361], "km": 0.3, "src": "addressnc", "county": "Ashe"}
+{"q": "9464 NC Highway 16 North, Grassy Creek", "cat": "address", "at": [-81.4188, 36.53361], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "180 andy fowler rd crumpler nc 28617", "cat": "address-typed", "at": [-81.40348, 36.44994], "km": 0.3, "src": "addressnc", "county": "Ashe"}
-{"q": "1462 United States Highway 221 N", "cat": "address-street-only", "at": [-81.44574, 36.41799], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
+{"q": "1462 US Hwy 221 N", "cat": "address-street-only", "at": [-81.44574, 36.41799], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "476 Mountain Aire Ln, West Jefferson, NC 28694, USA", "cat": "address-google", "at": [-81.53079, 36.37414], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "206 Briar Forest View, West Jefferson", "cat": "address", "at": [-81.48706, 36.41437], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "591 aubrey turner rd crumpler nc 28617", "cat": "address-typed", "at": [-81.42384, 36.49662], "km": 0.3, "src": "addressnc", "county": "Ashe"}
@@ -112,7 +112,7 @@
 {"q": "180 Northwest School Rd", "cat": "address-street-only", "at": [-81.51696, 36.46078], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "1820 Rich Hill Rd, Creston, NC 28615, USA", "cat": "address-google", "at": [-81.61743, 36.4717], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "166 Preacher Blackburn Road, Todd", "cat": "address", "at": [-81.60237, 36.31567], "km": 0.3, "src": "addressnc", "county": "Ashe"}
-{"q": "2008 north carolina highway 163 west jefferson nc 28694", "cat": "address-typed", "at": [-81.47749, 36.37544], "km": 0.3, "src": "addressnc", "county": "Ashe"}
+{"q": "2008 nc 163 west jefferson nc 28694", "cat": "address-typed", "at": [-81.47749, 36.37544], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "407 Blue Ridge Church Rd", "cat": "address-street-only", "at": [-81.4143, 36.28451], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "2561 Long Branch Rd, Lansing, NC 28643, USA", "cat": "address-google", "at": [-81.55122, 36.49197], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "291 Hewed Log Gap Road, Fleetwood", "cat": "address", "at": [-81.4947, 36.29093], "km": 0.3, "src": "addressnc", "county": "Ashe"}
@@ -144,7 +144,7 @@
 {"q": "3177 Mulatto Mountain Rd", "cat": "address-street-only", "at": [-81.51579, 36.34213], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "315 Elk Crossing Dr, Todd, NC 28684, USA", "cat": "address-google", "at": [-81.58474, 36.32978], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "339 South Highlands Trail, Grassy Creek", "cat": "address", "at": [-81.41161, 36.5148], "km": 0.3, "src": "addressnc", "county": "Ashe"}
-{"q": "3937 north carolina highway 163 west jefferson nc 28694", "cat": "address-typed", "at": [-81.44773, 36.36795], "km": 0.3, "src": "addressnc", "county": "Ashe"}
+{"q": "3937 nc 163 west jefferson nc 28694", "cat": "address-typed", "at": [-81.44773, 36.36795], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "113 Woodside Ln", "cat": "address-street-only", "at": [-81.46171, 36.41535], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "1468 Wade Bare Rd, Jefferson, NC 28640, USA", "cat": "address-google", "at": [-81.46021, 36.43451], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "169 Campbell Glen Lane, Fleetwood", "cat": "address", "at": [-81.50433, 36.26808], "km": 0.3, "src": "addressnc", "county": "Ashe"}
@@ -153,7 +153,7 @@
 {"q": "321 Skin Camp Creek Rd, Todd, NC 28684, USA", "cat": "address-google", "at": [-81.60305, 36.37283], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "182 Wade E Vannoy Drive, West Jefferson", "cat": "address", "at": [-81.48206, 36.40919], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "205 acorn dr west jefferson nc 28694", "cat": "address-typed", "at": [-81.50577, 36.37992], "km": 0.3, "src": "addressnc", "county": "Ashe"}
-{"q": "3617 North Carolina Highway 163", "cat": "address-street-only", "at": [-81.45225, 36.37065], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
+{"q": "3617 NC Hwy 163", "cat": "address-street-only", "at": [-81.45225, 36.37065], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "4209 Pine Swamp Rd, Fleetwood, NC 28626, USA", "cat": "address-google", "at": [-81.48292, 36.25627], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "340 Spring Oak Street, Jefferson", "cat": "address", "at": [-81.45228, 36.4059], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "272 monroe miller rd lansing nc 28643", "cat": "address-typed", "at": [-81.55439, 36.49469], "km": 0.3, "src": "addressnc", "county": "Ashe"}
@@ -173,15 +173,15 @@
 {"q": "1516 Mount Jefferson Rd, West Jefferson, NC 28694, USA", "cat": "address-google", "at": [-81.48246, 36.39089], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "243 Hickory Trail, Warrensville", "cat": "address", "at": [-81.53334, 36.45831], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "180 laurel mountain estates dr todd nc 28684", "cat": "address-typed", "at": [-81.57881, 36.33016], "km": 0.3, "src": "addressnc", "county": "Ashe"}
-{"q": "5455 North Carolina Highway 88 W", "cat": "address-street-only", "at": [-81.52526, 36.45797], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
-{"q": "7008 North Carolina Highway 16 S, West Jefferson, NC 28694, USA", "cat": "address-google", "at": [-81.38321, 36.3494], "km": 0.3, "src": "addressnc", "county": "Ashe"}
+{"q": "5455 NC Hwy 88 W", "cat": "address-street-only", "at": [-81.52526, 36.45797], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
+{"q": "7008 NC-16 S, West Jefferson, NC 28694, USA", "cat": "address-google", "at": [-81.38321, 36.3494], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "853 Cox Road, Jefferson", "cat": "address", "at": [-81.41459, 36.38671], "km": 0.3, "src": "addressnc", "county": "Ashe"}
-{"q": "8441 united states highway 221 n crumpler nc 28617", "cat": "address-typed", "at": [-81.36523, 36.46485], "km": 0.3, "src": "addressnc", "county": "Ashe"}
-{"q": "10626 North Carolina Highway 88 W", "cat": "address-street-only", "at": [-81.58918, 36.44899], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
+{"q": "8441 us 221 n crumpler nc 28617", "cat": "address-typed", "at": [-81.36523, 36.46485], "km": 0.3, "src": "addressnc", "county": "Ashe"}
+{"q": "10626 NC Hwy 88 W", "cat": "address-street-only", "at": [-81.58918, 36.44899], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "544 Severt Ridge Rd, West Jefferson, NC 28694, USA", "cat": "address-google", "at": [-81.43637, 36.35527], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "3585 Phillips Gap Road, West Jefferson", "cat": "address", "at": [-81.43552, 36.27223], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "2180 roundabout rd creston nc 28615", "cat": "address-typed", "at": [-81.67636, 36.45938], "km": 0.3, "src": "addressnc", "county": "Ashe"}
-{"q": "6392 North Carolina Highway 16 S", "cat": "address-street-only", "at": [-81.38691, 36.3573], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
+{"q": "6392 NC Hwy 16 S", "cat": "address-street-only", "at": [-81.38691, 36.3573], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "325 Perry Hollow Rd, Lansing, NC 28643, USA", "cat": "address-google", "at": [-81.60993, 36.54794], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "4891 Little Laurel Road, Creston", "cat": "address", "at": [-81.69326, 36.46787], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "389 bare trl jefferson nc 28640", "cat": "address-typed", "at": [-81.33516, 36.41655], "km": 0.3, "src": "addressnc", "county": "Ashe"}
@@ -206,7 +206,7 @@
 {"q": "216 Roundabout Road, Creston", "cat": "address", "at": [-81.65294, 36.44154], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "853 stanley rd warrensville nc 28693", "cat": "address-typed", "at": [-81.50352, 36.45565], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "242 Ladd Parson Rd", "cat": "address-street-only", "at": [-81.3718, 36.54772], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
-{"q": "4344 North Carolina Highway 163, West Jefferson, NC 28694, USA", "cat": "address-google", "at": [-81.44741, 36.3619], "km": 0.3, "src": "addressnc", "county": "Ashe"}
+{"q": "4344 NC-163, West Jefferson, NC 28694, USA", "cat": "address-google", "at": [-81.44741, 36.3619], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "230 Annapurna Drive, Todd", "cat": "address", "at": [-81.55798, 36.36002], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "390 gap trl fleetwood nc 28626", "cat": "address-typed", "at": [-81.53907, 36.3071], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "170 Dannys Ridge Rd", "cat": "address-street-only", "at": [-81.48275, 36.41265], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
@@ -216,7 +216,7 @@
 {"q": "163 Warrensville Dr", "cat": "address-street-only", "at": [-81.51583, 36.46039], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "365 Witherspoon Heights Rd, Jefferson, NC 28640, USA", "cat": "address-google", "at": [-81.43774, 36.42597], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "672 Creekside Meadows Drive, Fleetwood", "cat": "address", "at": [-81.50898, 36.28035], "km": 0.3, "src": "addressnc", "county": "Ashe"}
-{"q": "17041 north carolina highway 88 w creston nc 28615", "cat": "address-typed", "at": [-81.6559, 36.42779], "km": 0.3, "src": "addressnc", "county": "Ashe"}
+{"q": "17041 nc 88 w creston nc 28615", "cat": "address-typed", "at": [-81.6559, 36.42779], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "264 Deep Ford Rd", "cat": "address-street-only", "at": [-81.43963, 36.47267], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "1306 E Big Springs Rd, Lansing, NC 28643, USA", "cat": "address-google", "at": [-81.61105, 36.52123], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "11 East First Street, West Jefferson", "cat": "address", "at": [-81.49213, 36.40287], "km": 0.3, "src": "addressnc", "county": "Ashe"}
@@ -225,7 +225,7 @@
 {"q": "1321 Mount Jefferson Rd, West Jefferson, NC 28694, USA", "cat": "address-google", "at": [-81.48062, 36.39349], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "8124 Three Top Road, Todd", "cat": "address", "at": [-81.59204, 36.34305], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "327 badger st jefferson nc 28640", "cat": "address-typed", "at": [-81.48384, 36.41467], "km": 0.3, "src": "addressnc", "county": "Ashe"}
-{"q": "7479 North Carolina Highway 16 S", "cat": "address-street-only", "at": [-81.38077, 36.34413], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
+{"q": "7479 NC Hwy 16 S", "cat": "address-street-only", "at": [-81.38077, 36.34413], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "162 Twin Oaks Dr, West Jefferson, NC 28694, USA", "cat": "address-google", "at": [-81.43207, 36.34268], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "404 South Jefferson Avenue, West Jefferson", "cat": "address", "at": [-81.49113, 36.39795], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "1496 joe hampton rd lansing nc 28643", "cat": "address-typed", "at": [-81.56289, 36.51808], "km": 0.3, "src": "addressnc", "county": "Ashe"}
@@ -239,11 +239,11 @@
 {"q": "586 luther rd jefferson nc 28640", "cat": "address-typed", "at": [-81.45431, 36.41368], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "641 Colvard Farm Rd", "cat": "address-street-only", "at": [-81.43011, 36.40085], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "278 Majestic View Ln, Todd, NC 28684, USA", "cat": "address-google", "at": [-81.58298, 36.33141], "km": 0.3, "src": "addressnc", "county": "Ashe"}
-{"q": "7148 North Carolina Highway 16 South, West Jefferson", "cat": "address", "at": [-81.38127, 36.34847], "km": 0.3, "src": "addressnc", "county": "Ashe"}
+{"q": "7148 NC Highway 16 South, West Jefferson", "cat": "address", "at": [-81.38127, 36.34847], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "315 w main st jefferson nc 28640", "cat": "address-typed", "at": [-81.47934, 36.42029], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "305 E Fourth St", "cat": "address-street-only", "at": [-81.49134, 36.4057], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "319 Big Tree Rd, West Jefferson, NC 28694, USA", "cat": "address-google", "at": [-81.54538, 36.36087], "km": 0.3, "src": "addressnc", "county": "Ashe"}
-{"q": "3815 United States Highway 221 North, Crumpler", "cat": "address", "at": [-81.42486, 36.44265], "km": 0.3, "src": "addressnc", "county": "Ashe"}
+{"q": "3815 US Highway 221 North, Crumpler", "cat": "address", "at": [-81.42486, 36.44265], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "785 little tree rd west jefferson nc 28694", "cat": "address-typed", "at": [-81.55405, 36.36832], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "1254 Big Windfall Rd", "cat": "address-street-only", "at": [-81.54727, 36.54164], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "418 Dishman Severt Rd, Jefferson, NC 28640, USA", "cat": "address-google", "at": [-81.38831, 36.39818], "km": 0.3, "src": "addressnc", "county": "Ashe"}
@@ -251,7 +251,7 @@
 {"q": "467 temple baptist church rd west jefferson nc 28694", "cat": "address-typed", "at": [-81.49695, 36.41977], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "196 Little Peak Creek Rd", "cat": "address-street-only", "at": [-81.32669, 36.39423], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "3494 Railroad Grade Rd, Fleetwood, NC 28626, USA", "cat": "address-google", "at": [-81.53602, 36.29461], "km": 0.3, "src": "addressnc", "county": "Ashe"}
-{"q": "5024 United States Highway 221 North, Crumpler", "cat": "address", "at": [-81.40547, 36.43822], "km": 0.3, "src": "addressnc", "county": "Ashe"}
+{"q": "5024 US Highway 221 North, Crumpler", "cat": "address", "at": [-81.40547, 36.43822], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "5381 silas creek rd lansing nc 28643", "cat": "address-typed", "at": [-81.46225, 36.53554], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "634 Andy Fowler Rd", "cat": "address-street-only", "at": [-81.40153, 36.45616], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "177 Eagle Nest Ln, Fleetwood, NC 28626, USA", "cat": "address-google", "at": [-81.55163, 36.30582], "km": 0.3, "src": "addressnc", "county": "Ashe"}
@@ -274,11 +274,11 @@
 {"q": "7611 Big Laurel Road, Creston", "cat": "address", "at": [-81.69169, 36.4929], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "530 john griffith rd lansing nc 28643", "cat": "address-typed", "at": [-81.48823, 36.54949], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "178 Trails End Ln", "cat": "address-street-only", "at": [-81.47868, 36.38603], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
-{"q": "6767 North Carolina Highway 88 E, Laurel Springs, NC 28644, USA", "cat": "address-google", "at": [-81.32284, 36.39421], "km": 0.3, "src": "addressnc", "county": "Ashe"}
+{"q": "6767 NC-88 E, Laurel Springs, NC 28644, USA", "cat": "address-google", "at": [-81.32284, 36.39421], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "740 Flat Rock Road, Crumpler", "cat": "address", "at": [-81.41925, 36.45553], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "717 village pine dr jefferson nc 28640", "cat": "address-typed", "at": [-81.4073, 36.41899], "km": 0.3, "src": "addressnc", "county": "Ashe"}
-{"q": "19998 North Carolina Highway 88 W", "cat": "address-street-only", "at": [-81.68879, 36.4032], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
-{"q": "4406 Old North Carolina Highway 16, Lansing, NC 28643, USA", "cat": "address-google", "at": [-81.43806, 36.47031], "km": 0.3, "src": "addressnc", "county": "Ashe"}
+{"q": "19998 NC Hwy 88 W", "cat": "address-street-only", "at": [-81.68879, 36.4032], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
+{"q": "4406 Old NC-16, Lansing, NC 28643, USA", "cat": "address-google", "at": [-81.43806, 36.47031], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "301 College Avenue, West Jefferson", "cat": "address", "at": [-81.49584, 36.40346], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "1282 indian lake dr west jefferson nc 28694", "cat": "address-typed", "at": [-81.5218, 36.34127], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "170 Summit View Ln", "cat": "address-street-only", "at": [-81.50961, 36.27313], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
@@ -291,7 +291,7 @@
 {"q": "611 pounding mill rd warrensville nc 28693", "cat": "address-typed", "at": [-81.51606, 36.47849], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "1023 W Deep Ford Rd", "cat": "address-street-only", "at": [-81.48178, 36.48562], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "802 Foster Oliver Ln, Lansing, NC 28643, USA", "cat": "address-google", "at": [-81.43026, 36.50788], "km": 0.3, "src": "addressnc", "county": "Ashe"}
-{"q": "5121 North Carolina Highway 88 West, Warrensville", "cat": "address", "at": [-81.51889, 36.46041], "km": 0.3, "src": "addressnc", "county": "Ashe"}
+{"q": "5121 NC Highway 88 West, Warrensville", "cat": "address", "at": [-81.51889, 36.46041], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "603 water tank st west jefferson nc 28694", "cat": "address-typed", "at": [-81.49974, 36.39653], "km": 0.3, "src": "addressnc", "county": "Ashe"}
 {"q": "147 River Knoll Dr", "cat": "address-street-only", "at": [-81.41262, 36.40529], "km": 0.3, "src": "addressnc", "county": "Ashe", "top": 5}
 {"q": "600 Tomahawk Dr, Todd, NC 28684, USA", "cat": "address-google", "at": [-81.56228, 36.35323], "km": 0.3, "src": "addressnc", "county": "Ashe"}
@@ -306,15 +306,15 @@
 {"q": "804 South Taylor Street, Goldsboro", "cat": "address", "at": [-77.97396, 35.36661], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "205 timber ridge dr pikeville nc 27863", "cat": "address-typed", "at": [-78.00802, 35.49548], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "323 Paul Hare Rd", "cat": "address-street-only", "at": [-78.17628, 35.3012], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
-{"q": "850 S North Carolina Highway 581, Goldsboro, NC 27530, USA", "cat": "address-google", "at": [-78.06837, 35.40376], "km": 0.3, "src": "addressnc", "county": "Wayne"}
+{"q": "850 South NC-581, Goldsboro, NC 27530, USA", "cat": "address-google", "at": [-78.06837, 35.40376], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "105 Fig Tree Court, Pikeville", "cat": "address", "at": [-78.0189, 35.47386], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "420 wilson st goldsboro nc 27530", "cat": "address-typed", "at": [-77.98294, 35.40212], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "115 Quail Dr", "cat": "address-street-only", "at": [-77.96338, 35.39394], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
 {"q": "3160 Emmaus Church Rd, Mount Olive, NC 28365, USA", "cat": "address-google", "at": [-77.98793, 35.226], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "104 Hillwinds Place, Goldsboro", "cat": "address", "at": [-77.89465, 35.31783], "km": 0.3, "src": "addressnc", "county": "Wayne"}
-{"q": "1550 n north carolina highway 581 pikeville nc 27863", "cat": "address-typed", "at": [-78.05463, 35.47329], "km": 0.3, "src": "addressnc", "county": "Wayne"}
+{"q": "1550 north nc 581 pikeville nc 27863", "cat": "address-typed", "at": [-78.05463, 35.47329], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "3429 Indian Springs Rd", "cat": "address-street-only", "at": [-77.93604, 35.23323], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
-{"q": "3784 United States Highway 117 Alternate, Dudley, NC 28333, USA", "cat": "address-google", "at": [-78.03942, 35.2919], "km": 0.3, "src": "addressnc", "county": "Wayne"}
+{"q": "3784 US-117, Dudley, NC 28333, USA", "cat": "address-google", "at": [-78.03942, 35.2919], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "104 Addison Circle, Goldsboro", "cat": "address", "at": [-78.03874, 35.43907], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "105 edgebrook dr pikeville nc 27863", "cat": "address-typed", "at": [-78.06687, 35.48695], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "701 S George St", "cat": "address-street-only", "at": [-78.00443, 35.37653], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
@@ -323,7 +323,7 @@
 {"q": "378 davis street ext fremont nc 27830", "cat": "address-typed", "at": [-77.87594, 35.55331], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "102 Clay Brook Dr", "cat": "address-street-only", "at": [-77.99849, 35.45886], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
 {"q": "382 Peele Rd, Goldsboro, NC 27534, USA", "cat": "address-google", "at": [-77.83879, 35.41706], "km": 0.3, "src": "addressnc", "county": "Wayne"}
-{"q": "915 South United States Highway 117 Bypass, Goldsboro", "cat": "address", "at": [-78.01305, 35.37139], "km": 0.3, "src": "addressnc", "county": "Wayne"}
+{"q": "915 South US Highway 117, Goldsboro", "cat": "address", "at": [-78.01305, 35.37139], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "1819 mark edwards rd goldsboro nc 27534", "cat": "address-typed", "at": [-77.8516, 35.42141], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "871 W New Hope Rd", "cat": "address-street-only", "at": [-77.92962, 35.40278], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
 {"q": "355 Sleepy Hollow Rd, Fremont, NC 27830, USA", "cat": "address-google", "at": [-78.01539, 35.53039], "km": 0.3, "src": "addressnc", "county": "Wayne"}
@@ -341,7 +341,7 @@
 {"q": "112 Collingwood Dr, Pikeville, NC 27863, USA", "cat": "address-google", "at": [-77.9925, 35.50169], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "309 Central Drive, Goldsboro", "cat": "address", "at": [-77.9074, 35.38161], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "2602 old mt olive hwy dudley nc 28333", "cat": "address-typed", "at": [-78.03878, 35.26018], "km": 0.3, "src": "addressnc", "county": "Wayne"}
-{"q": "3787 N North Carolina Highway 111", "cat": "address-street-only", "at": [-77.92533, 35.46279], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
+{"q": "3787 North NC Hwy 111", "cat": "address-street-only", "at": [-77.92533, 35.46279], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
 {"q": "902 Millers Chapel Rd, Apt A, Goldsboro, NC 27534, USA", "cat": "address-google", "at": [-77.88992, 35.36402], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "508 West New Hope Road, Goldsboro", "cat": "address", "at": [-77.92946, 35.39194], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "435 durham lake rd dudley nc 28333", "cat": "address-typed", "at": [-78.05041, 35.31286], "km": 0.3, "src": "addressnc", "county": "Wayne"}
@@ -357,7 +357,7 @@
 {"q": "119 Mill Creek Ct, Goldsboro, NC 27534, USA", "cat": "address-google", "at": [-77.91055, 35.39861], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "108 Windemere Lane, Pikeville", "cat": "address", "at": [-77.96314, 35.4488], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "149 salem country ln goldsboro nc 27530", "cat": "address-typed", "at": [-77.99798, 35.43183], "km": 0.3, "src": "addressnc", "county": "Wayne"}
-{"q": "4586 S United States Highway 13", "cat": "address-street-only", "at": [-78.21603, 35.29295], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
+{"q": "4586 South US Hwy 13", "cat": "address-street-only", "at": [-78.21603, 35.29295], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
 {"q": "407 Clemens Dr, Pikeville, NC 27863, USA", "cat": "address-google", "at": [-78.03123, 35.48992], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "128 Country Run Lane, Goldsboro", "cat": "address", "at": [-78.05997, 35.31562], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "912 mill rd goldsboro nc 27534", "cat": "address-typed", "at": [-77.88257, 35.30836], "km": 0.3, "src": "addressnc", "county": "Wayne"}
@@ -374,7 +374,7 @@
 {"q": "336 East Nelson Street, Mount Olive", "cat": "address", "at": [-78.06414, 35.1863], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "209 grove ln goldsboro nc 27534", "cat": "address-typed", "at": [-77.97012, 35.40448], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "106 Dennis Dr", "cat": "address-street-only", "at": [-78.12295, 35.43245], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
-{"q": "4526 N United States Highway 13, Goldsboro, NC 27534, USA", "cat": "address-google", "at": [-77.83167, 35.4391], "km": 0.3, "src": "addressnc", "county": "Wayne"}
+{"q": "4526 North US-13, Goldsboro, NC 27534, USA", "cat": "address-google", "at": [-77.83167, 35.4391], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "660 East New Hope Road, Goldsboro", "cat": "address", "at": [-77.90111, 35.38188], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "104 emmitt and angies dr la grange nc 28551", "cat": "address-typed", "at": [-77.85732, 35.28542], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "113 Stephen St", "cat": "address-street-only", "at": [-78.06809, 35.23917], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
@@ -384,7 +384,7 @@
 {"q": "174 Stagecoach Ln", "cat": "address-street-only", "at": [-77.98336, 35.29156], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
 {"q": "206 McCullen Ln, Dudley, NC 28333, USA", "cat": "address-google", "at": [-77.98363, 35.28924], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "712 Clarence Court, Goldsboro", "cat": "address", "at": [-77.99706, 35.41403], "km": 0.3, "src": "addressnc", "county": "Wayne"}
-{"q": "2421 w united states highway 70 goldsboro nc 27530", "cat": "address-typed", "at": [-78.0494, 35.41838], "km": 0.3, "src": "addressnc", "county": "Wayne"}
+{"q": "2421 west us 70 goldsboro nc 27530", "cat": "address-typed", "at": [-78.0494, 35.41838], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "108 Springwood Dr", "cat": "address-street-only", "at": [-78.02834, 35.40866], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
 {"q": "107 Kuwicki Rd, Pikeville, NC 27863, USA", "cat": "address-google", "at": [-78.02731, 35.46845], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "142 Mills Loop Road, Mount Olive", "cat": "address", "at": [-78.12319, 35.26757], "km": 0.3, "src": "addressnc", "county": "Wayne"}
@@ -413,7 +413,7 @@
 {"q": "883 Buck Swamp Rd, Goldsboro, NC 27530, USA", "cat": "address-google", "at": [-78.02522, 35.45139], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "1506 Wayne Memorial Drive, Goldsboro", "cat": "address", "at": [-77.97368, 35.39288], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "130 titleist dr goldsboro nc 27530", "cat": "address-typed", "at": [-78.00082, 35.42729], "km": 0.3, "src": "addressnc", "county": "Wayne"}
-{"q": "4109 United States Highway 117 Alternate", "cat": "address-street-only", "at": [-78.03741, 35.2797], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
+{"q": "4109 US Hwy 117", "cat": "address-street-only", "at": [-78.03741, 35.2797], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
 {"q": "1689 Piney Grove Church Rd, La Grange, NC 28551, USA", "cat": "address-google", "at": [-77.85631, 35.25901], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "607 Crawford Street, Goldsboro", "cat": "address", "at": [-77.98907, 35.37381], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "711 lionel st goldsboro nc 27530", "cat": "address-typed", "at": [-77.98273, 35.38752], "km": 0.3, "src": "addressnc", "county": "Wayne"}
@@ -485,7 +485,7 @@
 {"q": "175 Ivey Ln, Pikeville, NC 27863, USA", "cat": "address-google", "at": [-78.0045, 35.49946], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "207 Gator Drive, Goldsboro", "cat": "address", "at": [-78.04669, 35.4389], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "501 n berkeley blvd goldsboro nc 27534", "cat": "address-typed", "at": [-77.94557, 35.37491], "km": 0.3, "src": "addressnc", "county": "Wayne"}
-{"q": "3883 W United States Highway 70", "cat": "address-street-only", "at": [-78.10429, 35.44327], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
+{"q": "3883 West US Hwy 70", "cat": "address-street-only", "at": [-78.10429, 35.44327], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
 {"q": "104 Gainey Dr, Goldsboro, NC 27530, USA", "cat": "address-google", "at": [-78.04966, 35.32462], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "1020 Lincoln Circle, Goldsboro", "cat": "address", "at": [-77.9839, 35.36898], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "105 hampton ln princeton nc 27569", "cat": "address-typed", "at": [-78.11424, 35.48139], "km": 0.3, "src": "addressnc", "county": "Wayne"}
@@ -503,8 +503,8 @@
 {"q": "408 w vine st goldsboro nc 27530", "cat": "address-typed", "at": [-78.00023, 35.38961], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "207 Burden Branch Dr", "cat": "address-street-only", "at": [-78.13821, 35.41417], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
 {"q": "303 Wayne Ave, Apt A, Goldsboro, NC 27530, USA", "cat": "address-google", "at": [-77.9967, 35.37018], "km": 0.3, "src": "addressnc", "county": "Wayne"}
-{"q": "5144 East North Carolina Highway 222, Kenly", "cat": "address", "at": [-78.05241, 35.56014], "km": 0.3, "src": "addressnc", "county": "Wayne"}
-{"q": "3449 s north carolina highway 111 seven springs nc 28578", "cat": "address-typed", "at": [-77.89841, 35.23341], "km": 0.3, "src": "addressnc", "county": "Wayne"}
+{"q": "5144 East NC Highway 222, Kenly", "cat": "address", "at": [-78.05241, 35.56014], "km": 0.3, "src": "addressnc", "county": "Wayne"}
+{"q": "3449 south nc 111 seven springs nc 28578", "cat": "address-typed", "at": [-77.89841, 35.23341], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "103 Riverview Cir", "cat": "address-street-only", "at": [-77.86969, 35.4177], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
 {"q": "303 S Hudson Village Rd, La Grange, NC 28551, USA", "cat": "address-google", "at": [-77.84752, 35.3079], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "308 Pickens Drive, Goldsboro", "cat": "address", "at": [-77.95804, 35.4291], "km": 0.3, "src": "addressnc", "county": "Wayne"}
@@ -518,7 +518,7 @@
 {"q": "595 Slapout Road, Mount Olive", "cat": "address", "at": [-78.23947, 35.2599], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "109 northfield dr goldsboro nc 27534", "cat": "address-typed", "at": [-77.91159, 35.45808], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "286 Waller Rd", "cat": "address-street-only", "at": [-78.12498, 35.20192], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
-{"q": "3463 N North Carolina Highway 111, Pikeville, NC 27863, USA", "cat": "address-google", "at": [-77.93429, 35.45618], "km": 0.3, "src": "addressnc", "county": "Wayne"}
+{"q": "3463 North NC-111, Pikeville, NC 27863, USA", "cat": "address-google", "at": [-77.93429, 35.45618], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "221 Burden Branch Drive, Princeton", "cat": "address", "at": [-78.13935, 35.4136], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "1027 lincoln dr goldsboro nc 27530", "cat": "address-typed", "at": [-77.98442, 35.3699], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "407 Talton Rd", "cat": "address-street-only", "at": [-78.15234, 35.41597], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
@@ -540,7 +540,7 @@
 {"q": "1300 S Harding Dr", "cat": "address-street-only", "at": [-77.93884, 35.38804], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
 {"q": "589 S Landfill Rd, Dudley, NC 28333, USA", "cat": "address-google", "at": [-78.07593, 35.28804], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "819 Southeast Center Street, Mount Olive", "cat": "address", "at": [-78.07284, 35.18874], "km": 0.3, "src": "addressnc", "county": "Wayne"}
-{"q": "6121 e united states highway 70 la grange nc 28551", "cat": "address-typed", "at": [-77.84674, 35.31706], "km": 0.3, "src": "addressnc", "county": "Wayne"}
+{"q": "6121 east us 70 la grange nc 28551", "cat": "address-typed", "at": [-77.84674, 35.31706], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "400 N Taylor St", "cat": "address-street-only", "at": [-77.96644, 35.37899], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
 {"q": "2816 Salem Church Rd, Goldsboro, NC 27530, USA", "cat": "address-google", "at": [-77.99362, 35.43783], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "722 Isler Street, Goldsboro", "cat": "address", "at": [-77.99319, 35.37247], "km": 0.3, "src": "addressnc", "county": "Wayne"}
@@ -557,16 +557,16 @@
 {"q": "212 N Johnson St, Mount Olive, NC 28365, USA", "cat": "address-google", "at": [-78.06168, 35.19497], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "905 South Slocumb Street, Goldsboro", "cat": "address", "at": [-77.99127, 35.37036], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "2101 oberry center rd goldsboro nc 27530", "cat": "address-typed", "at": [-78.03882, 35.41143], "km": 0.3, "src": "addressnc", "county": "Wayne"}
-{"q": "1707 N North Carolina Highway 581", "cat": "address-street-only", "at": [-78.05661, 35.47773], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
+{"q": "1707 North NC Hwy 581", "cat": "address-street-only", "at": [-78.05661, 35.47773], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
 {"q": "314 Richard Smith Rd, Four Oaks, NC 27524, USA", "cat": "address-google", "at": [-78.24676, 35.31726], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "306 Wayne Avenue, Goldsboro", "cat": "address", "at": [-77.99658, 35.36985], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "697 lake wackena rd goldsboro nc 27534", "cat": "address-typed", "at": [-77.88692, 35.31245], "km": 0.3, "src": "addressnc", "county": "Wayne"}
-{"q": "724 S United States Highway 13", "cat": "address-street-only", "at": [-78.06153, 35.32004], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
+{"q": "724 South US Hwy 13", "cat": "address-street-only", "at": [-78.06153, 35.32004], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
 {"q": "802 Scott St, Goldsboro, NC 27534, USA", "cat": "address-google", "at": [-77.9155, 35.31468], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "793 Sandhill Drive, Dudley", "cat": "address", "at": [-78.05093, 35.32008], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "373 lees country club rd mount olive nc 28365", "cat": "address-typed", "at": [-78.08953, 35.18394], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "1145 Mills Rd", "cat": "address-street-only", "at": [-78.12994, 35.25944], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
-{"q": "1746 N North Carolina Highway 111, Goldsboro, NC 27530, USA", "cat": "address-google", "at": [-77.96254, 35.43585], "km": 0.3, "src": "addressnc", "county": "Wayne"}
+{"q": "1746 North NC-111, Goldsboro, NC 27530, USA", "cat": "address-google", "at": [-77.96254, 35.43585], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "1755 Old Grantham Road, Goldsboro", "cat": "address", "at": [-78.09647, 35.33719], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "402 wood st goldsboro nc 27534", "cat": "address-typed", "at": [-77.89993, 35.37565], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "124 Doris Dr", "cat": "address-street-only", "at": [-77.89891, 35.37267], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
@@ -579,7 +579,7 @@
 {"q": "223 s spence ave goldsboro nc 27534", "cat": "address-typed", "at": [-77.95959, 35.37076], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "318 E Evans Rd", "cat": "address-street-only", "at": [-78.12095, 35.4326], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
 {"q": "207 Lancaster Pointe Dr, Pikeville, NC 27863, USA", "cat": "address-google", "at": [-77.84466, 35.44726], "km": 0.3, "src": "addressnc", "county": "Wayne"}
-{"q": "1845 West North Carolina Highway 55, Mount Olive", "cat": "address", "at": [-78.14093, 35.21136], "km": 0.3, "src": "addressnc", "county": "Wayne"}
+{"q": "1845 West NC Highway 55, Mount Olive", "cat": "address", "at": [-78.14093, 35.21136], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "215 w station st mount olive nc 28365", "cat": "address-typed", "at": [-78.06581, 35.20049], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "413 W Walnut St", "cat": "address-street-only", "at": [-78.00274, 35.38482], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
 {"q": "106 Parker Dr, Princeton, NC 27569, USA", "cat": "address-google", "at": [-78.10696, 35.48476], "km": 0.3, "src": "addressnc", "county": "Wayne"}
@@ -593,7 +593,7 @@
 {"q": "207 E Kornegay St, Mount Olive, NC 28365, USA", "cat": "address-google", "at": [-78.06821, 35.19023], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "305 East April Lane, Goldsboro", "cat": "address", "at": [-77.99734, 35.4472], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "341 bryan blvd goldsboro nc 27530", "cat": "address-typed", "at": [-78.03164, 35.34179], "km": 0.3, "src": "addressnc", "county": "Wayne"}
-{"q": "3063 N United States Highway 117", "cat": "address-street-only", "at": [-77.98154, 35.43034], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
+{"q": "3063 North US Hwy 117", "cat": "address-street-only", "at": [-77.98154, 35.43034], "km": 0.3, "src": "addressnc", "county": "Wayne", "top": 5}
 {"q": "101 Moss Hill Dr, Goldsboro, NC 27530, USA", "cat": "address-google", "at": [-78.05291, 35.41066], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "307 Phillips Ridge Lane, Goldsboro", "cat": "address", "at": [-78.10996, 35.32287], "km": 0.3, "src": "addressnc", "county": "Wayne"}
 {"q": "109 clay brook dr goldsboro nc 27530", "cat": "address-typed", "at": [-77.99911, 35.45969], "km": 0.3, "src": "addressnc", "county": "Wayne"}

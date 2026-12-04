@@ -8,6 +8,15 @@ step (`docs/superpowers/specs/2026-11-30-listings-service-design.md`). Not done:
 schools (no open small-area source), US driving accuracy (unmeasured), Europe (below). The
 research and decisions that led here follow.
 
+**North Carolina** (`us-nc`, `/us/nc`) was built on 2026-12-04 as the second state and the
+first run of the playbook in `docs/DATA-SOURCES.md`: the same Census index (ranked within North
+Carolina), roads clipped to a ring around the state rather than its rectangle, the state's own
+address points (AddressNC, 6.3M rows, "free and unrestricted use") with two counties held out
+as the answer key, and a scored corpus of 880 queries (⟦NCSCORE⟧). Sources, sizes and spot checks:
+`docs/DATA.md` "North Carolina"; what the run corrected in the instructions:
+`docs/ADDING-A-REGION.md`. Next states: Georgia has no statewide address points (it would ship
+on OSM and Census ranges); Virginia and Tennessee are unresearched.
+
 The architecture supports it (region adapters plus a manifest the app reads); the adapter
 contract is in `docs/ADDING-A-REGION.md`.
 

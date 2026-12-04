@@ -364,3 +364,47 @@ Pleasant (I'On) and Columbia (Shandon) are decile 10.
 
 Geocoding: `29401` is in `geocode/pc/294.json` at (-79.932, 32.777); Charlotte (`28202`, and
 the city by name) is found too, being inside the box.
+
+## North Carolina (`us-nc`)
+
+The second US state, and the first built by following the playbook in
+[`DATA-SOURCES.md`](DATA-SOURCES.md). Adapter: `pipeline/hah/regions/us_nc.py` (a near-copy of
+South Carolina's with its own `STATE` block and `ADDRESS_POINTS`). Built 2026-12-04. Everything
+not said here is as for South Carolina above: the index method, the road profile (`us`, no
+tuning, driving times unmeasured), the file formats.
+
+### Extent: a ring, not a rectangle
+
+North Carolina is long and slanted. Its rectangle with a 30-mile margin,
+`[-84.9, 33.4, -75.2, 37.05]`, takes in Atlanta, Athens, Columbia and the far side of Knoxville,
+none within 60 miles of the state line. So the region is clipped to a 14-corner ring around the
+state and its margin (`STATE["area"]`, `pipeline/hah/area.py`): Rock Hill, Greenville and
+Spartanburg, Myrtle Beach, Florence, the Tri-Cities, Knoxville, Danville and Norfolk are in;
+Atlanta, Columbia and Kentucky are out. The roads, places, ZIP codes and Census address ranges
+stop at the ring; the manifest's `bbox` is the ring's bounds, and the basemap covers the whole
+rectangle, so the map never goes blank. Inside the rectangle but outside the ring there is a map
+and no roads: a search there finds nothing to travel on, like the sea.
+
+**The index covers North Carolina only**, ranked within North Carolina (a decile here is not
+comparable with South Carolina's). The two states' regions overlap around Charlotte, Gastonia and
+Rock Hill on purpose; each ranks hardship only on its own side.
+
+### Sources and licences
+
+| Data | Source | Licence |
+|---|---|---|
+| Roads, places, walkability destinations | Geofabrik `north-america/us/{north-carolina,south-carolina,georgia,tennessee,virginia}-latest.osm.pbf` (432, 167, 359, 192 and 430 MB, all cut 2026-12-03 23:00 UTC), merged and clipped to the ring with `osmium` into `hah-data-cache/us/us-nc-buffered.osm.pbf` (683 MB) | ODbL 1.0, © OpenStreetMap contributors |
+| Index | The same eleven national ACS 2020–2024 tables as South Carolina (already cached), rows for state 37 | US government work, public domain; credited as for South Carolina |
+| Block-group boundaries | Census cartographic boundary file `cb_2024_37_bg_500k.zip` (⟦NCBGZIP⟧ MB) | US government work, public domain |
+| ZIP codes | Census gazetteer `2026_Gaz_zcta_national.zip`, ZCTAs whose point is inside the ring | public domain |
+| Address ranges | Census TIGER/Line 2025 ADDRFEAT for the 182 counties whose point is inside the ring (100 in North Carolina, 33 in Virginia, 21 in Tennessee, 17 in South Carolina, 11 in Georgia) | public domain |
+| Address points | AddressNC, NC OneMap's statewide file of 2026-11-24 (`AddressNC-addresses-11-24-2026.zip`, 1,019 MB; 6,313,827 rows), less Wayne and Ashe counties, held out as the search answer key | "free and unrestricted use" (nconemap.gov/pages/terms) |
+| Basemap | Protomaps daily build, z0–13 extract of the rectangle | ODbL produced work; fonts OFL, sprites BSD-3 |
+
+### Outputs (`pipeline/out/us-nc`, build of 2026-12-04)
+
+⟦NCOUTPUTS⟧
+
+### Spot checks (2026-12-04)
+
+⟦NCSPOT⟧

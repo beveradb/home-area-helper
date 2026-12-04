@@ -67,7 +67,9 @@ def snapshot(pbf: Path) -> str:
 def merge_and_clip(pbfs: list[Path], bbox: list[float], out: Path, polygon: Path | None = None) -> Path:
     """Merge several OSM extracts and keep what lies in ``bbox`` (west, south, east, north):
     a region plus a margin across its borders, so journeys can start or end over the line.
-    With ``polygon`` (a GeoJSON file, see ``hah/area.py``) the clip is to that shape instead.
+    With ``polygon`` (a GeoJSON file, see ``hah/area.py``) the clip is to that shape instead,
+    and administrative boundaries that cross its edge are kept whole (``admin.py`` can then say
+    which state a place over the line is in).
     The extracts must be the same day's (see ``snapshot``).
     Cached at ``out``; rebuilt when any input is newer. The merged intermediate is removed."""
     inputs = [*pbfs, *([polygon] if polygon else [])]
@@ -90,7 +92,11 @@ def merge_and_clip(pbfs: list[Path], bbox: list[float], out: Path, polygon: Path
     clipped = out.with_name(out.name.replace(".osm.pbf", "") + ".clip.tmp.osm.pbf")
     try:
         subprocess.run(["osmium", "merge", "--overwrite", "-o", str(merged), *map(str, pbfs)], check=True)
-        clip = ["--polygon", str(polygon)] if polygon else ["--bbox", ",".join(str(v) for v in bbox)]
+        # A shape reaches into several neighbours, and the default clip cuts their boundaries where
+        # they leave it: no "South Carolina" for Rock Hill to be in. The smart strategy keeps every
+        # boundary relation that touches the shape whole (its outline only, nothing inside it).
+        clip = (["--polygon", str(polygon), "--strategy", "smart", "-S", "types=boundary"] if polygon
+                else ["--bbox", ",".join(str(v) for v in bbox)])
         subprocess.run(["osmium", "extract", "--overwrite", *clip, "-o", str(clipped), str(merged)], check=True)
         clipped.replace(out)  # atomic: a half-written extract never looks cached
     finally:

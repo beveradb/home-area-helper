@@ -151,7 +151,7 @@ The UI is "Guided cards" (see `PRODUCT.md`, `DESIGN.md` and
 
 ### Homes on the map (`app/src/homes`)
 
-Where a region's manifest has `listings: { url, channels }` (South Carolina), an area's Homes
+Where a region's manifest has `listings: { url, channels }` (the US states), an area's Homes
 button opens `ListingsSheet` instead of the portal sheet. All of it, including the polygon
 clipper, is one lazy chunk fetched when Homes is first opened; Cloudflare Turnstile's script
 is fetched only when "Show homes" is first pressed. Until then no request leaves the page.
@@ -204,7 +204,7 @@ ListingsSheet (React)  ──▶  HomesController  ──▶  ListingsClient  �
   manifest's address in a dev build). The e2e `us-sc` region's manifest names the stub.
 
 The Content-Security-Policy allows the service in `connect-src`, Turnstile in `script-src`
-and `frame-src`, and the photo hosts of the sources South Carolina uses in `img-src`
+and `frame-src`, and the photo hosts of the sources the US states use in `img-src`
 (`ssl.cdn-redfin.com`, `*.rdcpix.com`). `app/src/csp.test.ts` fails if the policy changes.
 
 ## Data formats
