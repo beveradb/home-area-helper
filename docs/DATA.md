@@ -395,7 +395,7 @@ Rock Hill on purpose; each ranks hardship only on its own side.
 |---|---|---|
 | Roads, places, walkability destinations | Geofabrik `north-america/us/{north-carolina,south-carolina,georgia,tennessee,virginia}-latest.osm.pbf` (432, 167, 359, 192 and 430 MB, all cut 2026-12-03 23:00 UTC), merged and clipped to the ring with `osmium` into `hah-data-cache/us/us-nc-buffered.osm.pbf` (683 MB) | ODbL 1.0, © OpenStreetMap contributors |
 | Index | The same eleven national ACS 2020–2024 tables as South Carolina (already cached), rows for state 37 | US government work, public domain; credited as for South Carolina |
-| Block-group boundaries | Census cartographic boundary file `cb_2024_37_bg_500k.zip` (⟦NCBGZIP⟧ MB) | US government work, public domain |
+| Block-group boundaries | Census cartographic boundary file `cb_2024_37_bg_500k.zip` (3.9 MB) | US government work, public domain |
 | ZIP codes | Census gazetteer `2026_Gaz_zcta_national.zip`, ZCTAs whose point is inside the ring | public domain |
 | Address ranges | Census TIGER/Line 2025 ADDRFEAT for the 182 counties whose point is inside the ring (100 in North Carolina, 33 in Virginia, 21 in Tennessee, 17 in South Carolina, 11 in Georgia) | public domain |
 | Address points | AddressNC, NC OneMap's statewide file of 2026-11-24 (`AddressNC-addresses-11-24-2026.zip`, 1,019 MB; 6,313,827 rows), less Wayne and Ashe counties, held out as the search answer key | "free and unrestricted use" (nconemap.gov/pages/terms) |

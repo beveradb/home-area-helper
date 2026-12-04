@@ -10,3 +10,12 @@
 - `example-us-sc.jpg`: the same for South Carolina (20 minute bike ride to the College of
   Charleston, very walkable), taken 2026-11-30 from the us-sc data build of that day, in the
   same way and at the same size. Map data © OpenStreetMap contributors; basemap by Protomaps.
+- `example-us-nc.jpg`: the same for North Carolina (20 minute bike ride to NC State University,
+  very walkable: Raleigh from the university to downtown, and College Park), taken 2026-12-04
+  from the us-nc data build of that day, in the same way and at the same size. Map data ©
+  OpenStreetMap contributors; basemap by Protomaps.
+
+To retake one without the live site: serve the build (`docs/ADDING-A-REGION.md`, step 6), run
+the app against it on its own port (`VITE_DATA_URL=http://localhost:<port> npx vite --port 5180`),
+open `/us/nc` at 390 px wide and 2x, press "See an example first", set `.map-wrap` and `.map`
+to 158 px high, zoom, hide `.maplibregl-ctrl`, `.map-why` and `.target-pin`, and capture `.map`.

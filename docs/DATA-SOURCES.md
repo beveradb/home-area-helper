@@ -117,7 +117,7 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
   `osmium` into `us/us-sc-buffered.osm.pbf` (469 MB). `-latest` redirects to a dated file.
   North Carolina (2026-12-04) merges five: `{north-carolina,south-carolina,georgia,tennessee,virginia}-latest.osm.pbf`
   (432, 167, 359, 192 and 430 MB), clipped to a ring around the state (`STATE["area"]`,
-  `hah/area.py`) into `us/us-nc-buffered.osm.pbf` (⟦NCPBF⟧ MB).
+  `hah/area.py`) into `us/us-nc-buffered.osm.pbf` (684 MB).
   Texas (`us/texas-latest.osm.pbf`, 729 MB) is cached for walkability calibration only.
   Sources: `OSM_GB` in `pipeline/hah/regions/gb.py`, `OSM_EXTRACTS` in `regions/us_sc.py` and `us_nc.py`.
 - **Update:** daily. We refresh monthly at most: delete the cached file to force a download
@@ -156,7 +156,7 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
     downloaded again; `merge_and_clip` now compares the extracts' snapshot times
     (`osmosis_replication_timestamp` in the header) and says which to delete. Refreshing one
     state's extract means refreshing its neighbours' too.
-  - Geofabrik slows a client down after a few hundred MB: five state extracts (1.6 GB) took ⟦DLTIME⟧
+  - Geofabrik slows a client down after a few hundred MB: five state extracts (1.6 GB) took about 20 minutes
     on 2026-12-04, the last three at 0.3 to 1 MB/s each.
   - **A rectangle is a poor fit for a state that isn't one.** North Carolina's (the state plus 30
     miles) takes in Atlanta, Columbia, Athens and Knoxville's far side, none within 60 miles of
@@ -180,7 +180,7 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
   `https://github.com/protomaps/basemaps-assets/archive/refs/heads/main.zip`. Code:
   `pipeline/hah/basemap.py`. Cached in `hah-data-cache/basemap/` (`gb-z12.pmtiles`,
   `us-sc-z13.pmtiles`, `basemaps-assets.zip`).
-- **Size:** GB z0–12 350 MB; SC z0–13 134 MB; NC z0–13 ⟦NCBASE⟧ MB (dry runs for its box: z12 96 MB, z13 228 MB). Dry-run sizes for SC: z12 39 MB, z13 88 MB,
+- **Size:** GB z0–12 350 MB; SC z0–13 134 MB; NC z0–13 228 MB (dry runs for its box: z12 96 MB, z13 228 MB). Dry-run sizes for SC: z12 39 MB, z13 88 MB,
   z14 186 MB, z15 386 MB (`roadmap/05-new-regions.md`, at the state's own box).
 - **Licence:** the tiles are an "ODbL Produced Work (OpenStreetMap attribution required)"
   (docs.protomaps.com, checked 2026-12-03); we also credit "Protomaps". Fonts OFL; sprites
@@ -328,7 +328,7 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
     app says so). Block groups under 100 people or 30 households get no score.
   - The files are national: one download serves every state. A new state changes only the FIPS code.
 - **North Carolina (FIPS 37, 2026-12-04):** the same eleven cached files, no new download;
-  ⟦NCBG⟧. Deciles are ranked within North Carolina.
+  7,036 of its 7,111 block groups scored (704 or 703 per decile); of the 75 unscored, 47 have a boundary and 28 are water only. Deciles are ranked within North Carolina.
 - **Status:** in use since 2026-11-30.
 
 ### Census cartographic boundary files
@@ -343,7 +343,7 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
   So: credit Census, and don't put "TIGER" in a product name.
 - **Gotcha:** the boundary vintage must match the ACS vintage's geography (2024 ACS uses 2020
   census geography). 6 of SC's unscored block groups are water only and have no boundary.
-  North Carolina's file is `cb_2024_37_bg_500k.zip` (⟦NCBGZIP⟧ MB), fetched by the build.
+  North Carolina's file is `cb_2024_37_bg_500k.zip` (3.9 MB), fetched by the build.
 - **Status:** in use.
 
 ### Census ZCTA gazetteer
@@ -351,7 +351,7 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 - **What:** the internal point of every ZIP Code Tabulation Area, national, pipe-delimited.
 - **File:** `https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_zcta_national.zip`
   (1 MB; `ZCTA_GAZETTEER` in `regions/us_sc.py`). Read by `geocode.py` `build_zip_codes`, keeping
-  ZCTAs whose point is inside the region box (1,085 for SC's box; ⟦NCZIP⟧ inside North Carolina's
+  ZCTAs whose point is inside the region box (1,085 for SC's box; 1,416 inside North Carolina's
   ring), sharded by 3-digit prefix.
 - **Licence:** public domain.
 - **Gaps:** ZCTAs approximate USPS ZIPs; **PO-box-only ZIPs are absent**; there are no place
@@ -365,7 +365,7 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 - **What:** every county's internal point. `https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_counties_national.zip`
   (`COUNTY_GAZETTEER` in `pipeline/hah/tiger.py`).
 - **Used for:** choosing which counties' TIGER ADDRFEAT files to download (those whose internal
-  point is in the region box: 154 for SC's; ⟦NCCOUNTIES⟧ inside North Carolina's ring). Nothing from it
+  point is in the region box: 154 for SC's; 182 inside North Carolina's ring). Nothing from it
   is published.
 - **Status:** in use (build only).
 
@@ -374,9 +374,9 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 - **What:** for each side of each road segment, the house numbers it carries (from, to), the
   ZIP and the full street name. One shapefile per county.
 - **Files:** `https://www2.census.gov/geo/tiger/TIGER2025/ADDRFEAT/tl_2025_<county FIPS>_addrfeat.zip`,
-  cached in `hah-data-cache/us/tiger2025/addrfeat/` (⟦TIGERFILES⟧ files, ⟦TIGERMB⟧ MB, for both states). Code:
+  cached in `hah-data-cache/us/tiger2025/addrfeat/` (277 files, 273 MB, for both states). Code:
   `pipeline/hah/tiger.py` (`read_ranges`), passed to `find.build_find(ranges=…)`. 1.8M block
-  sides for the SC region, ⟦NCRANGES⟧ for North Carolina's. The county files download at about
+  sides for the SC region, 2.4M for North Carolina's. The county files download at about
   three a second; a new state's first geocode build spends a minute or two fetching them.
 - **Used for:** placing a house number OSM doesn't map along its block ("612 Joan St"), shown in
   the app as an approximate position (`app/src/geocode.ts` interpolates). This was the fix for

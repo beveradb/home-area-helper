@@ -149,6 +149,17 @@ def test_build_geocode_keeps_to_the_area(cache, tmp_path, monkeypatch):
     monkeypatch.setenv("HAH_OSM_PBF", str(Path(__file__).parent / "fixtures/e2e/peterborough.osm.pbf"))
     from hah import address_points, tiger
 
+    # the fixture is Peterborough: stretch the area to it, less its northern half (beyond 52.575)
+    ring = us_nc.AREA
+    asked_of_area = []
+
+    class Stretched:
+        @staticmethod
+        def contains(lon, lat):
+            asked_of_area.append((lon, lat))
+            return ring.contains(lon, lat) or (-1 < lon < 1 and 52 < lat < 52.575)
+
+    monkeypatch.setattr(us_nc, "AREA", Stretched)
     seen = []
 
     def ranges(bbox, within=None):
@@ -168,6 +179,10 @@ def test_build_geocode_keeps_to_the_area(cache, tmp_path, monkeypatch):
     assert json.loads((tmp_path / "geocode/pc/276.json").read_text()) == {"27601": [-78.63275, 35.77445]}
     assert not (tmp_path / "geocode/pc/303.json").exists()
     assert json.loads((tmp_path / "geocode/geocode-meta.json").read_text()) == meta
+    # the places and named things are kept by the same test: nothing north of the line is indexed
+    names = [e for f in (tmp_path / "geocode/names").glob("*.json") for e in json.loads(f.read_text())]
+    assert names and all(e[3] < 52.575 for e in names)
+    assert any(lat > 52.575 for _, lat in asked_of_area)  # the fixture does reach north of it
 
 
 def test_build_geocode_without_address_points(cache, tmp_path, monkeypatch):
@@ -178,6 +193,8 @@ def test_build_geocode_without_address_points(cache, tmp_path, monkeypatch):
     monkeypatch.setenv("HAH_OSM_PBF", str(Path(__file__).parent / "fixtures/e2e/peterborough.osm.pbf"))
     monkeypatch.setenv("HAH_NO_ADDRESS_POINTS", "1")
     from hah import address_points, tiger
+
+    monkeypatch.setattr(us_nc, "AREA", type("Everywhere", (), {"contains": staticmethod(lambda lon, lat: True)}))
 
     monkeypatch.setattr(tiger, "read_ranges", lambda bbox, within=None: [])
     monkeypatch.setattr(address_points, "read_points", lambda ap, bbox: pytest.fail("the points were read"))

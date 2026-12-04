@@ -21,5 +21,17 @@
     "address-typed": 0.9,
     "address-street-only": 0.85,
     "zip": 0.98
+  },
+  "us-nc": {
+    "all": 0.81,
+    "address-google": 0.76,
+    "address": 0.76,
+    "address-typed": 0.79,
+    "address-street-only": 0.78,
+    "zip": 0.98,
+    "town-bare": 0.97,
+    "town": 0.95,
+    "cdp-bare": 0.82,
+    "cdp": 0.72
   }
 }

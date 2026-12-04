@@ -29,6 +29,7 @@ Sampling is seeded, so the same sources give the same corpus. Run from pipeline/
     uv run python scripts/make_search_corpus.py gb
     uv run python scripts/make_search_corpus.py us-sc
     uv run python scripts/make_search_corpus.py us-nc
+    uv run python scripts/make_search_corpus.py us-nc-reference   # reference/us-nc.jsonl: not an answer key
 
 Each line: {"q", "cat", "at": [lon, lat], "km", "src", "want"?}. `km` is how far from `at` a
 result may be and still count: a postcode's point is not the house, a road's point is somewhere
@@ -216,17 +217,29 @@ def route_street(r: dict, variant: int) -> str | None:
     return " ".join(x for x in (before, middle, after) if x)
 
 
-def us_addresses(rng: random.Random, ap, rows_csv: Path, abbr: str, src: str, n: int = 600) -> list[dict]:
+def us_addresses(rng: random.Random, ap, rows_csv: Path, abbr: str, src: str, n: int = 600, statewide: bool = False) -> list[dict]:
     """Real addresses from a state's NENA address points, in the shapes people type and paste
     them, drawn only from the counties the region holds out of its index (the same number from
-    each), so the corpus never grades the index against itself."""
+    each), so the corpus never grades the index against itself.
+
+    ``statewide`` draws from every other county instead: addresses that ARE in the index. Not an
+    answer key (see reference/ in the corpus README): it shows what the points changed."""
     held = ap.hold_out["County"]
     out: list[dict] = []
-    by_county: dict[str, list[dict]] = {c: [] for c in sorted(held)}
+    by_county: dict[str, list[dict]] = {"": []} if statewide else {c: [] for c in sorted(held)}
     with open(rows_csv, encoding="utf-8") as f:
-        for r in csv.DictReader(f):
+        for i, r in enumerate(csv.DictReader(f)):
             county = (r["County"] or "").strip().upper()
-            if county in by_county and r["Add_Number"] and r["St_Name"] and r["X"]:
+            if not (r["Add_Number"] and r["St_Name"] and r["X"]):
+                continue
+            if statewide and county not in held:
+                # a reservoir of 4n rows: the file has millions
+                pool = by_county[""]
+                if len(pool) < 4 * n:
+                    pool.append(r)
+                elif (j := rng.randrange(i + 1)) < 4 * n:
+                    pool[j] = r
+            elif not statewide and county in by_county:
                 by_county[county].append(r)
     pools = [rng.sample(rows, min(2000, len(rows))) for rows in by_county.values()]
     picked = 0
@@ -350,11 +363,22 @@ def us_nc() -> list[dict]:
     return out + us_places(rng, "NC", {"town": 80, "cdp": 40})
 
 
+def us_nc_reference() -> list[dict]:
+    """600 North Carolina addresses from the counties whose points ARE in the index: written to
+    reference/us-nc.jsonl, to compare a build with the address points against one without."""
+    from hah.address_points import nena_csv
+    from hah.regions.us_nc import ADDRESS_POINTS
+
+    return us_addresses(random.Random(SEED), ADDRESS_POINTS, nena_csv(ADDRESS_POINTS), "NC", "addressnc", statewide=True)
+
+
 def main() -> None:
     region = sys.argv[1] if len(sys.argv) > 1 else "gb"
-    cases = {"gb": gb, "us-sc": us_sc, "us-nc": us_nc}[region]()
+    cases = {"gb": gb, "us-sc": us_sc, "us-nc": us_nc, "us-nc-reference": us_nc_reference}[region]()
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"{region}.jsonl"
+    if region.endswith("-reference"):
+        path = OUT / "reference" / f"{region.removesuffix('-reference')}.jsonl"
     with path.open("w") as f:
         for c in cases:
             f.write(json.dumps(c, ensure_ascii=False) + "\n")

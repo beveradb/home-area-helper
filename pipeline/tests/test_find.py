@@ -99,6 +99,15 @@ def test_build_find_from_osm(tmp_path):
     assert addr == [["College Street", "Columbia", [["1620", addr[0][2][0][1], addr[0][2][0][2]]]]]
     assert set(FIND_META) == {"find", "findKeys", "addr", "addrKeys"}
 
+    # a region clipped to a shape keeps only what is inside it: here, east of the zoo and south of Main Street's number
+    inside = lambda lon, lat: lon > -81.06 and lat < 34.002  # noqa: E731
+    places, stats = build_find(osm, tmp_path / "in", tmp_path / "work", prefiltered=True, within=inside)
+    assert {p[0] for p in places} == {"Columbia", "University of South Carolina"}
+    assert stats["findRows"] == 1 and stats["addresses"] == 1  # no zoo, no 1400 Main Street
+    geo = tmp_path / "in/geocode"
+    assert not (geo / "find/keys/r.json").exists() and not (geo / "addr/keys/m.json").exists()
+    assert json.loads((geo / "addr/col.json").read_text())[0][0] == "College Street"
+
 
 def test_other_names_are_searchable():
     from hah.geocode import alt_names, write_gazetteer, add_context, _PlaceHandler

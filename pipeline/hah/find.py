@@ -624,20 +624,37 @@ def _row_point(row: list) -> tuple[float, float]:
     return (b[2] + b[4]) / 2, (b[3] + b[5]) / 2
 
 
+def keep_within(c: Collected, within) -> Collected:
+    """Drop what lies outside a region's clip area (``within(lon, lat)``). The clipped extract
+    still holds a few things beyond it: the outlines of boundaries that cross its edge, and the
+    places those boundaries name as their centre (a neighbouring state's capital)."""
+    c.places = [p for p in c.places if within(p[2], p[3])]
+    c.pois = [p for p in c.pois if within(p[2], p[3])]
+    c.addresses = [a for a in c.addresses if within(a[4], a[5])]
+    c.ways = [w for w in c.ways if within(w[1], w[2])]
+    c.junctions = {k: j for k, j in c.junctions.items() if within(j[2], j[3])}
+    return c
+
+
 def build_find(pbf: Path, out_dir: Path, work: Path, prefiltered: bool = False, ranges=(),
-               admin: AdminAreas | None = None, points=()) -> tuple[list[list], dict]:
+               admin: AdminAreas | None = None, points=(), within=None) -> tuple[list[list], dict]:
     """Collect from the extract and write ``find``, ``addr`` and (given ``admin``) ``admin.json``.
     Returns the places, with their context and admin areas, for the caller to write as the
     gazetteer, and stats.
 
+    ``within(lon, lat)`` keeps only what is inside a region's clip area (``hah/area.py``).
+
     Rows gain their admin area's number (see admin.py) last: gazetteer and find rows at 7 (after
     the other names, "" when there are none), street rows at 4 (after the ranges, [] when none)."""
     c = collect(pbf if prefiltered else prefilter(pbf, work), admin)
+    if within is not None:
+        c = keep_within(c, within)
     from .geocode import dedupe
 
     places = dedupe(c.places)
     if admin is not None:
-        places += admin.places(places)
+        # (a county that straddles the clip area's edge may have its point outside it)
+        places += [p for p in admin.places(places) if within is None or within(p[2], p[3])]
     add_context(places)
     pois = finish_pois(c.pois + junction_rows(c.junctions), places)
     streets = group_streets(c.addresses, places, ranges=ranges, ways=c.ways, points=points)

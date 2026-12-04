@@ -6,6 +6,7 @@
  */
 
 import leeds from "./assets/example-gb.jpg";
+import raleigh from "./assets/example-us-nc.jpg";
 import charleston from "./assets/example-us-sc.jpg";
 import { type AnySearch, DEFAULT_PREFS, newTarget } from "./state/types";
 
@@ -44,6 +45,17 @@ export const EXAMPLES: Record<string, Example> = {
     image: charleston,
     search: {
       targets: [newTarget({ id: "example", label: "College of Charleston", at: [-79.9378, 32.7837], modes: { cycle: 20 } })],
+      combine: "all",
+      filters: { deprivation: {}, walkability: 70 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
+  "us-nc": {
+    caption: "Within a 20 minute bike ride of NC State University, very walkable",
+    image: raleigh,
+    search: {
+      targets: [newTarget({ id: "example", label: "NC State University", at: [-78.6635, 35.7861], modes: { cycle: 20 } })],
       combine: "all",
       filters: { deprivation: {}, walkability: 70 },
       area: null,

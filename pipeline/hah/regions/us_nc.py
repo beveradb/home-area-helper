@@ -162,8 +162,7 @@ def build_geocode(out_dir: Path) -> dict:
     # HAH_NO_ADDRESS_POINTS=1: build without them (to compare)
     points, held = ([], 0) if os.environ.get("HAH_NO_ADDRESS_POINTS") else read_points(ADDRESS_POINTS, REGION["bbox"])
     entries, found = build_find(osm_pbf(), out_dir, cache_dir() / "find", ranges=read_ranges(REGION["bbox"], within=AREA.contains),
-                                admin=admin,
-                                points=points)
+                                admin=admin, points=points, within=AREA.contains)
     found["addressPointsHeldOut"] = held
     names = write_gazetteer(entries, out_dir)
     meta = {**zips, **names, **found, **write_near(entries, out_dir)}
