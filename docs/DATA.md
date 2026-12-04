@@ -14,6 +14,13 @@ Where each input comes from, its licence and why it was chosen: [`DATA-SOURCES.m
 The only mutable object. Publishing a new version uploads everything under a new prefix, then
 rewrites this file (and purges it from the edge). `previous` enables `hah rollback gb`.
 
+An entry also carries the manifest's `area` when it has one (optional; from 2026-12-04, so
+entries published before then, and regions clipped to their box, lack it): the ring inside
+`bbox` where the region has data. The app uses the list to answer "which region is this point
+in?" without loading each region's manifest (`regionAt`, `app/src/data/elsewhere.ts`): first the
+coarse outline of each state held in the app (`REGIONS[id].home`, `app/src/config.ts`, made by
+`pipeline/scripts/make_home_outline.py`), then `bbox` and `area`.
+
 ## `manifest.json`
 
 Schema: `pipeline/hah/manifest.schema.json`; TypeScript type: `engine/src/manifest.ts`.
@@ -28,6 +35,8 @@ attribution and file locations all come from here. Key fields:
 | `zones.indicators[]` | Canonical indicator ids with label and per-nation source domain |
 | `zones.indicators[].featured` | Optional. Shown without opening "More detail". Without it: `overall`, `crime` and `education` are |
 | `zones.indicators[].words` | Optional. The region's wording for the indicator: `chip` (its name in chips), `help`, `levels` (`{value, label, short}`, including value 0) and `ends` (captions for the two ends of the scale). Without it the app uses the GB deprivation wording |
+| `bbox` | `[west, south, east, north]`: the map's extent, and the basemap's |
+| `area` | Optional (from 2026-12-04). Where the region has data, when that is less than `bbox`: one closed ring of `[lon, lat]` (first corner repeated last), the pipeline's clip ring (`pipeline/hah/area.py`). The app takes a place only inside `bbox` and, when there is one, inside `area` (`inRegion`, `app/src/coords.ts`): typed coordinates, "Use where I am now" and places in share links. Without it the data fills the box (`gb`, `us-sc`) |
 | `locale` | Optional: `en-GB` (default) or `en-US`. Spelling and terms |
 | `geocode.postcode` | Optional: `uk` (default; shard = the outward code) or `us-zip` (5 digits; shard = the first 3) |
 | `geocode.find` | Optional. `{find, findKeys, addr, addrKeys}` path templates for the index of named things and street addresses (below). Without it the app searches postcodes and the gazetteer only |
@@ -364,3 +373,167 @@ Pleasant (I'On) and Columbia (Shandon) are decile 10.
 
 Geocoding: `29401` is in `geocode/pc/294.json` at (-79.932, 32.777); Charlotte (`28202`, and
 the city by name) is found too, being inside the box.
+
+## North Carolina (`us-nc`)
+
+The second US state, and the first built by following the playbook in
+[`DATA-SOURCES.md`](DATA-SOURCES.md). Adapter: `pipeline/hah/regions/us_nc.py` (a near-copy of
+South Carolina's with its own `STATE` block and `ADDRESS_POINTS`). Built 2026-12-04. Everything
+not said here is as for South Carolina above: the index method, the road profile (`us`, no
+tuning, driving times unmeasured), the file formats.
+
+### Extent: a ring, not a rectangle
+
+North Carolina is long and slanted. Its rectangle with a 30-mile margin,
+`[-84.9, 33.4, -75.2, 37.05]`, takes in Atlanta, Athens, Columbia and the far side of Knoxville,
+none within 60 miles of the state line. So the region is clipped to a 14-corner ring around the
+state and its margin (`STATE["area"]`, `pipeline/hah/area.py`): Rock Hill, Greenville and
+Spartanburg, Myrtle Beach, Florence, the Tri-Cities, Knoxville, Danville and Norfolk are in;
+Atlanta, Columbia and Kentucky are out. The roads, places, ZIP codes and Census address ranges
+stop at the ring; the manifest's `bbox` is the ring's bounds, and the basemap covers the whole
+rectangle, so the map never goes blank. Inside the rectangle but outside the ring there is a map
+and no roads, so the ring is published as the manifest's `area` (and in `regions.json`), and the
+app treats a point outside it as outside the region: coordinates in Columbia typed on North
+Carolina's map offer "Switch to South Carolina"; coordinates in Atlanta are "outside the places
+we have maps for".
+
+**Whose town is it?** The two Carolinas' data overlaps for 30 miles either side of their line,
+so a point there is in both regions. The app decides by the state itself: a coarse outline of
+each state (about 60 corners, within a kilometre or two of the shared line, pushed out to sea
+along the coast) is held in `app/src/config.ts`, made by `pipeline/scripts/make_home_outline.py
+45 37`. Greenville, Rock Hill and Fort Mill are South Carolina's; Charlotte and Gastonia North
+Carolina's. Outside both outlines, the region whose data reaches the point (Augusta: South
+Carolina; Knoxville: North Carolina).
+
+**The index covers North Carolina only**, ranked within North Carolina (a decile here is not
+comparable with South Carolina's). The two states' regions overlap around Charlotte, Gastonia and
+Rock Hill on purpose; each ranks hardship only on its own side.
+
+### Sources and licences
+
+| Data | Source | Licence |
+|---|---|---|
+| Roads, places, walkability destinations | Geofabrik `north-america/us/{north-carolina,south-carolina,georgia,tennessee,virginia}-latest.osm.pbf` (432, 167, 359, 192 and 430 MB, all cut 2026-12-03 23:00 UTC), merged and clipped to the ring with `osmium` into `hah-data-cache/us/us-nc-buffered.osm.pbf` (683 MB) | ODbL 1.0, © OpenStreetMap contributors |
+| Index | The same eleven national ACS 2020–2024 tables as South Carolina (already cached), rows for state 37 | US government work, public domain; credited as for South Carolina |
+| Block-group boundaries | Census cartographic boundary file `cb_2024_37_bg_500k.zip` (3.9 MB) | US government work, public domain |
+| ZIP codes | Census gazetteer `2026_Gaz_zcta_national.zip`, ZCTAs whose point is inside the ring | public domain |
+| Address ranges | Census TIGER/Line 2025 ADDRFEAT for the 182 counties whose point is inside the ring (100 in North Carolina, 33 in Virginia, 21 in Tennessee, 17 in South Carolina, 11 in Georgia) | public domain |
+| Address points | AddressNC, NC OneMap's statewide file of 2026-11-24 (`AddressNC-addresses-11-24-2026.zip`, 1,019 MB; 6,313,827 rows), less Wayne and Ashe counties, held out as the search answer key | "free and unrestricted use" (nconemap.gov/pages/terms) |
+| Basemap | Protomaps daily build, z0–13 extract of the rectangle | ODbL produced work; fonts OFL, sprites BSD-3 |
+
+### Outputs (`pipeline/out/us-nc`, build of 2026-12-04)
+
+| Output | Files | Size | As stored (gzip where publish applies it) |
+|---|---|---|---|
+| `roads/walk` (z12) | 3,773 tiles (largest 2.8 MB) | 167.6 MB | 88.3 MB |
+| `roads/cycle` (z11) | 999 tiles | 137.4 MB | 71.6 MB |
+| `roads/drive` (z10) | 268 tiles (largest 1.8 MB) | 64.0 MB | 34.1 MB |
+| `zones.pmtiles` (z8–12) | 1 | 5.5 MB | 5.5 MB |
+| `geocode/addr` (streets, addresses, ranges) | 13,989 (largest `main_` 1.95 MB) | 388.7 MB | 110.4 MB |
+| `geocode/find` (named things) | 6,920 (largest `church_` 1.0 MB) | 76.0 MB | 24.1 MB |
+| `geocode/` the rest (`pc` 47, `names` 284, `near` 215 files, `admin.json`) | 547 | 4.0 MB | 1.2 MB |
+| `walkability.pmtiles` (z8–12) | 1 | 11.7 MB | 11.7 MB |
+| `basemap/us-nc.pmtiles` (z0–13, the whole rectangle) | 1 | 228.3 MB | 228.3 MB |
+| `basemap/fonts`, `basemap/sprites` | 1,032 | 11.6 MB | 6.4 MB |
+| **Total** | 27,533 | **1,095 MB** | **about 582 MB** |
+
+That is nearly twice South Carolina's (about 390 MB as stored with its address points): the
+state has twice the people, and the address index alone is 110 MB. The basemap at z13 is 228 MB
+for the rectangle (z12 would be 96 MB); it stays the rectangle so the map is never blank beside
+the ring. `walkability-grid.npz` (16 MB) stays local.
+
+Counts:
+
+| | |
+|---|---|
+| Block groups scored | 7,036 of 7,111 (704 or 703 per decile); of the 75 unscored, 47 have a boundary and 28 are water only |
+| ZIP codes | 1,416 in 47 three-digit shards (inside the ring: all of North Carolina's, and the margin's) |
+| Places | 21,768 names in 284 shards; 19,987 places in 215 map cells; 232 combinations of county and state (every neighbouring state is named: see below) |
+| Named things | 197,459 rows in 6,884 shards; 2,868 motorway junctions |
+| Streets | 603,526 rows in 13,953 shards, from 712,596 named OSM street ways, 1,645,082 OSM addresses, 2,401,529 Census block sides (182 counties) and 6,222,075 AddressNC rows (91,709 more held out) |
+| Walk graph | 5,664,817 nodes, 13,208,751 edges |
+| Cycle graph | 4,825,415 nodes, 10,581,217 edges |
+| Drive graph | 2,210,750 nodes, 5,008,330 edges |
+| Walkability | 10,481,456 scored 100 m cells of 37,349,588 in the rectangle; 154,598 destinations |
+
+Build time (M-series Mac, 36 GB, sources already downloaded): **13 min 31 s** with the merged
+extract cached, 14 min 54 s the first time; peak memory **6.9 GB** (the geocode step, holding
+6.2M address rows; 3.4 GB without them).
+
+| Step | Time |
+|---|---|
+| zones | 3 s |
+| roads | 3 min 54 s the first time (about 50 s merging and clipping five extracts, then filtering highways); 2 min 53 s after |
+| geocode | 6 min 20 s to 6 min 30 s (3 min 53 s with `HAH_NO_ADDRESS_POINTS=1`); the first time, a minute or two more fetching 123 counties' address ranges |
+| basemap | 11 s (228 MB over range requests) |
+| walkability | 3 min 57 s |
+| manifest | instant |
+| `hah validate` | 17 s: 0 failed, 0 warnings, 21 checks (the counts check is skipped until the region is live) |
+
+**Neighbouring states are named.** A clip cuts a neighbour's boundary where it leaves the area,
+and a cut boundary can't say what is inside it: in the first build Rock Hill was in "York County"
+and no state, so "Rock Hill, SC" found a school in Tennessee. Regions clipped to a ring now keep
+every boundary relation that touches the ring whole (`osmium extract --strategy smart -S
+types=boundary`, +0.9 MB of extract), and `build_find(within=…)` drops the few things that come
+with them from beyond the ring (a state's capital is a member of its boundary). The admin table
+went from 104 entries with a state, all North Carolina, to 231: North Carolina 105, Virginia 51,
+Tennessee 31, South Carolina 26, Georgia 18. South Carolina's region is still clipped the old
+way (its neighbours have counties and no state) until its extract is rebuilt.
+
+### Spot checks (2026-12-04)
+
+Walkability, sampled from `walkability-grid.npz` as for South Carolina (the score at the point,
+then the highest and the median over a box about 2 km across, 4 km for the rural points):
+
+| Place | At the point | Highest nearby | Median nearby |
+|---|---|---|---|
+| Raleigh, Fayetteville St at Hargett St | 96 | 100 | 88 |
+| Charlotte, Trade and Tryon | 96 | 99 | 88 |
+| Asheville, Pack Square | 95 | 96 | 81 |
+| Wilmington, Front St at Market St | 99 | 100 | 71 |
+| Durham, Main St at Corcoran St | 87 | 98 | 80 |
+| Chapel Hill, Franklin St at Columbia St | 96 | 98 | 74 |
+| Boone, King St | 93 | 93 | 75 |
+| Goldsboro town centre | 98 | 99 | 68 |
+| Cary, a subdivision off Davis Drive | 25 | 53 | 15 |
+| Rock Hill SC, Main St (over the state line) | 73 | 78 | 50 |
+| Swan Quarter, Hyde County (a village) | 14 | 14 | 1 (49% of cells have no paths nearby) |
+| Rural Hyde County, near Fairfield | no data | 33 | 0 (72% no paths) |
+| Rural Ashe County, near Creston | no data | 0 | 0 (59% no paths) |
+
+City and college-town centres are in the 90s, a car suburb in the 20s, the countryside near
+zero: the same picture as South Carolina, so OpenStreetMap's shops and cafés are mapped well
+enough in North Carolina's towns for the score to work. Small towns were not checked one by one.
+
+The index, by the block group containing a point (the points were chosen by hand for
+neighbourhoods with a well-known reputation; they are a sanity check, not a validation):
+
+| Place | Block group | Decile (10 = least hardship) |
+|---|---|---|
+| Raleigh, Hayes Barton | 371830516003 | 10 |
+| Chapel Hill, Meadowmont | 371350121031 | 10 |
+| Charlotte, Myers Park | 371190027021 | 10 |
+| Charlotte, Ballantyne | 371190058601 | 10 |
+| Asheville, Biltmore Forest | 370210021011 | 10 |
+| Cary, Preston | 371830536161 | 9 |
+| Wilmington, Landfall | 371290117031 | 9 |
+| Wilmington, Porters Neck | 371290123004 | 9 |
+| Durham, East Durham (Driver St) | 370630010014 | 7 |
+| Goldsboro, south of the centre | 371910014012 | 3 |
+| Charlotte, Grier Heights | 371190023002 | 1 |
+| Charlotte, West Boulevard | 371190039022 | 1 |
+| Raleigh, South Park | 371830509003 | 1 |
+| Rocky Mount, the Edgecombe side | 370650203001 | 1 |
+| Lumberton, south side | 371559608021 | 1 |
+| Kinston, east side | 371070102003 | 1 |
+| Scotland Neck, Halifax County | 370839311021 | 1 |
+
+The affluent places are 9 or 10 and the poor ones 1, with one surprise: the East Durham point
+is decile 7 (that block group has been changing fast; a block group is small, and the survey
+covers 2020 to 2024).
+
+Search: the scorecard is in `ACCURACY.md` ("North Carolina"). The example on the first screen
+(20 minute bike ride to NC State University, very walkable) returns two areas, "Raleigh" (4.5
+sq miles, walkability 85) and "College Park & Lincoln Park". Listings: Redfin's
+`north-carolina` market honours a polygon in Raleigh and over the line in Fort Mill
+(`listings/README.md`).

@@ -437,3 +437,29 @@ export function formatPoint([lng, lat]: LngLat): string {
 export function inBBox([lng, lat]: LngLat, [w, s, e, n]: [number, number, number, number]): boolean {
   return lng >= w && lng <= e && lat >= s && lat <= n;
 }
+
+/** Whether a ring of [lon, lat] corners (closed or not) holds a point, by the even-odd rule. */
+export function inRing([lng, lat]: LngLat, ring: readonly (readonly [number, number])[]): boolean {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if (yi > lat !== yj > lat && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+/** A region as far as "is this point in it?" goes: a manifest, or its entry in `regions.json`. */
+export interface RegionExtent {
+  bbox: [number, number, number, number];
+  /** where the data is, when that is less than the box (the manifest's `area`) */
+  area?: readonly (readonly [number, number])[];
+}
+
+/**
+ * Whether a region has data at a point: inside its box, and inside its area when it names one
+ * (North Carolina's box takes in Atlanta and Columbia; its roads stop at a ring round the state).
+ */
+export function inRegion(at: LngLat, region: RegionExtent): boolean {
+  return inBBox(at, region.bbox) && (!region.area || inRing(at, region.area));
+}

@@ -96,7 +96,7 @@ debug level only.
 
 ## Sources
 
-A region lists its sources in order (`REGIONS` in `config.py`; `us-sc` is `redfin`, `realtor`,
+A region lists its sources in order (`REGIONS` in `config.py`; `us-sc` and `us-nc` are `redfin`, `realtor`,
 `rentcast`). Each missing cell is asked of the first source that is not paused and has budget
 left; if that one is blocked or fails, the next is tried. `app.py` builds only the sources whose
 module exists and which are enabled.
@@ -210,6 +210,29 @@ The test area was one grid cell of downtown Charleston (lon -79.95 to -79.90, la
 | 3 | Sale with `min_price=600000&max_price=1500000&min_beds=3&max_beds=4` | 70 homes. Prices all in range, beds from 1 to 9: **the price names work, `min_beds` and `max_beds` are ignored** |
 | 4 | Sale with `min_price`, `max_price`, `num_beds=3&max_num_beds=4` | 23 homes, exactly the homes from request 1 that match. **Beds are `num_beds` (minimum) and `max_num_beds`** |
 | 5 | Rent with `min_price=1500&max_price=2500&num_beds=2&max_num_beds=3` | 11 homes, every one with a price range and a beds range that overlaps the filter. The same four names work for rentals |
+
+### A second state: North Carolina (2026-12-04, from hf2)
+
+Three requests, 15 seconds apart, all HTTP 200, made with the probe in a throwaway container
+started from the running service's image with the new `hah_listings/` mounted over
+`/app/hah_listings` (the running container was not touched):
+
+```bash
+docker run --rm -v /tmp/<dir>/hah_listings:/app/hah_listings:ro homearea-listings:0.2.0 \
+  /app/.venv/bin/python -m hah_listings.cli probe redfin --region us-nc --channel both --pause 15 \
+  --bbox=-78.65,35.75,-78.60,35.80
+```
+
+| # | Request (`market=north-carolina`) | Result |
+|---|---|---|
+| 1 | Sale, one cell of downtown Raleigh (-78.65, 35.75 to -78.60, 35.80) | 214 homes, all inside the cell, 87 with a photo |
+| 2 | Rent, the same cell | 158 homes, all inside the cell |
+| 3 | Sale, one cell of Fort Mill, **South Carolina** (-80.95, 34.98 to -80.90, 35.03) | 63 homes, all inside the cell, links under `/SC/Fort-Mill/` |
+
+So the market slug is the state's name in lower case with hyphens, and **`market` only switches
+the polygon on: it does not confine the answer to that state.** A region's margin over the state
+line gets homes from the same request. Realtor.com and RentCast take no state and were not
+probed for North Carolina.
 
 So the adapter sends `min_price`, `max_price`, `num_beds` and `max_num_beds` on both channels.
 The service applies the filters again in code. The property type filter is not sent upstream

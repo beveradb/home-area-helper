@@ -31,9 +31,10 @@ npx tsx scripts/find.ts gb --data http://localhost:8788 "40 Iden Crescent, Stapl
 printf 'q1\nq2\n' | npx tsx scripts/find.ts gb --json -
 ```
 
-**The corpus** (`app/corpus/search/README.md`): about a thousand GB and 640 South Carolina
-queries, with answers from sources that aren't in the index (Land Registry addresses, OS Open
-Names, the South Carolina 911 address points of two counties kept out of the index). It prints a scorecard per kind of query and fails
+**The corpus** (`app/corpus/search/README.md`): about a thousand GB, 640 South Carolina and 880
+North Carolina queries, with answers from sources that aren't in the index (Land Registry
+addresses, OS Open Names, each Carolina's address points in two counties kept out of the index,
+the Census place gazetteer). It prints a scorecard per kind of query and fails
 when a kind drops below its floor in `thresholds.json`, or when any search throws.
 
 ```sh
@@ -43,8 +44,8 @@ HAH_CORPUS_DIR=../docs/handoff/2026-12-02-search-failures HAH_DATA_URL=… npx v
 ```
 
 **When a real search fails**: add it to `search.data.test.ts`, write a unit test in
-`geocode.test.ts` that reproduces it with a small fixture, fix it, then re-run the corpus for both
-regions to see nothing else dropped (ranking changes often trade one kind of query for another:
+`geocode.test.ts` that reproduces it with a small fixture, fix it, then re-run the corpus for every
+region to see nothing else dropped (ranking changes often trade one kind of query for another:
 the floors exist to catch that).
 
 ## Persona journeys

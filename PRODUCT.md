@@ -10,7 +10,8 @@ web
 
 Public-first: design for a house-hunter who arrives cold (from search or a shared link),
 knows nothing about the tool, and decides within seconds whether it is useful. They are looking
-in a region the site has data for: Great Britain, or South Carolina, the first US state. The owner's own
+in a region the site has data for: Great Britain, or one of the first two US states, South
+Carolina and North Carolina. The owner's own
 power-user needs (several targets, fine-grained filters) must stay reachable, but not in the
 stranger's way. House-hunting happens on phones, so mobile is the primary device; there is no
 traffic data to say otherwise.
@@ -34,7 +35,7 @@ their partner shared.
 
 Answer "where could I live?" on a map, from any mix of three independent criteria (commute,
 walkability, deprivation), then show the homes in each matching area: as pins on the site's
-own map where the region has a listings service (South Carolina), or by handing the area to
+own map where the region has a listings service (the US states), or by handing the area to
 a property portal where it does not (Great Britain).
 
 Success today: the user sees an area that matches what they care about and opens a real
@@ -62,16 +63,19 @@ through the area's portal link.
   browser.
 - A search computes in the browser in seconds, and re-runs automatically when inputs change.
 - Coverage: Great Britain, with deprivation from England (IoD2025), Wales (WIMD 2025) and
-  Scotland (SIMD 2020v2); and South Carolina, with the site's own economic-hardship index from
-  Census survey data. Each region is a separate data build with its own address (`/gb`,
-  `/us/sc`). On a first visit to the bare address the app asks "Where are you looking?"; after
+  Scotland (SIMD 2020v2); and South Carolina and North Carolina, each with the site's own
+  economic-hardship index from Census survey data, ranked within the state. Each region is a
+  separate data build with its own address (`/gb`, `/us/sc`, `/us/nc`). Each state's map
+  reaches about 30 miles over its line, so the two Carolinas overlap around Charlotte. On a
+  first visit to the bare address the app asks "Where are you looking?"; after
   that the choice is remembered, and a share link always opens in its own region (a link with
   no region is Great Britain's). Saved searches are kept per region. The region shows in the
   header on every screen and changes from there. Someone who used the site before regions
   existed is assumed to be in Great Britain, unless their browser's clock says they are in the
-  Americas, in which case they are asked.
-- South Carolina has no property-portal links yet, so its area cards have no Homes button;
-  homes on the site's own map are the next phase.
+  Americas, in which case they are asked. The question lists a country's regions together, by
+  name; in the Americas the US states come first (the clock can't tell one state from another).
+- The US states have no property-portal links (no US portal takes a drawn area in a link);
+  their homes come from the site's own listings service and are shown on its map.
 
 ## Capabilities and Constraints
 
@@ -90,7 +94,7 @@ through the area's portal link.
   map shading.
 - Deprivation: deciles relative within each nation (10 = least deprived), overall and by
   domain (income, crime, health, education, access to services, housing, living environment).
-  In South Carolina the one measure is economic hardship: deciles among the state's census
+  In a US state the one measure is economic hardship: deciles among that state's census
   block groups (10 = least hardship), which stops at the state line. A region's measures, and
   the words for them, come from its data manifest.
 - Results: the matching area as polygons, areas ruled out by filters, per-area portal links

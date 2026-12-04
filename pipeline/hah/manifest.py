@@ -24,6 +24,19 @@ MODES = {
 }
 
 
+def check(manifest: dict) -> None:
+    """The schema, and what it can't say: an ``area`` is a closed ring."""
+    jsonschema.validate(manifest, SCHEMA)
+    area = manifest.get("area")
+    if area is not None and area[0] != area[-1]:
+        raise ValueError("manifest area must be a closed ring: its first corner repeated last")
+
+
+def _closed(ring: list[list[float]]) -> list[list[float]]:
+    ring = [[float(x), float(y)] for x, y in ring]
+    return ring if ring[0] == ring[-1] else [*ring, ring[0]]
+
+
 def _read(path: Path) -> dict:
     if not path.exists():
         raise FileNotFoundError(f"{path} missing: run the step that produces it first")
@@ -34,7 +47,9 @@ def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, t
                    portals: list[str], attribution: list[dict], locale: str = "en-GB", postcode: str = "uk",
                    listings: dict | None = None, state: dict | None = None) -> dict:
     """``locale`` picks the app's spelling and terms, ``postcode`` how it reads postcode-like
-    input (``uk`` or ``us-zip``), ``listings`` the in-site listings service, if the region has one."""
+    input (``uk`` or ``us-zip``), ``listings`` the in-site listings service, if the region has one.
+    A ``region`` clipped to a ring (``area``, see ``area.py``) publishes it, so the app accepts a
+    place only where there is data; one clipped to its ``bbox`` has no ``area``."""
     zones = _read(out_dir / "zones-meta.json")
     roads = _read(out_dir / "roads" / "roads-meta.json")
     basemap = _read(out_dir / "basemap" / "basemap-meta.json")
@@ -46,6 +61,7 @@ def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, t
         "version": version or dt.date.today().isoformat(),
         "builtAt": dt.datetime.now(dt.UTC).isoformat(timespec="seconds"),
         "bbox": region["bbox"],
+        **({"area": _closed(region["area"])} if region.get("area") else {}),
         "defaultView": region["defaultView"],
         "units": region["units"],
         "locale": locale,
@@ -68,6 +84,6 @@ def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, t
         **({"listings": listings} if listings else {}),
         "attribution": attribution,
     }
-    jsonschema.validate(manifest, SCHEMA)
+    check(manifest)
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=1))
     return manifest

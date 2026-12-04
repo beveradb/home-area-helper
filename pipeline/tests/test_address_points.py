@@ -1,4 +1,8 @@
 import csv
+import json
+from types import SimpleNamespace
+
+import pytest
 
 from hah import address_points as ap
 from hah.find import group_streets
@@ -62,7 +66,9 @@ def test_read_points_converts_the_geodatabase_once(tmp_path, monkeypatch):
     monkeypatch.setattr(ap.shutil, "which", lambda _: "/usr/bin/ogr2ogr")
     calls = []
 
-    def ogr(cmd, check):
+    def ogr(cmd, check, **kw):
+        if cmd[0] == "ogrinfo":  # the layer's fields: all the NENA ones, and the state's own
+            return SimpleNamespace(stdout=json.dumps({"layers": [{"fields": [{"name": f} for f in HEAD[2:]]}]}))
         calls.append(cmd)
         with open(cmd[cmd.index("GEOMETRY=AS_XY") + 1], "w", newline="") as f:
             w = csv.DictWriter(f, HEAD)
@@ -109,3 +115,41 @@ def test_a_register_only_street_is_spelled_out_and_osm_spelling_wins():
 def test_openaddresses_hold_out_ignores_header_case():
     rows = [{"LON": "4.9", "LAT": "52.4", "NUMBER": "1", "STREET": "DAM", "CITY": "AMSTERDAM", "POSTCODE": "", "DISTRICT": "NOORD"}]
     assert ap.parse_rows(rows, "openaddresses", [3, 50, 8, 54], {"District": frozenset({"NOORD"})}) == ([], 1)
+
+
+def test_a_layer_without_every_nena_field_is_read_by_the_ones_it_has(tmp_path, monkeypatch):
+    """North Carolina's AddressNC has no AddNum_Pre, and ogr2ogr refuses to select a missing field."""
+    zipped = tmp_path / "nc.zip"
+    zipped.write_bytes(b"zip")
+    monkeypatch.setattr(ap, "fetch", lambda src: zipped)
+    monkeypatch.setattr(ap.shutil, "which", lambda _: "/usr/bin/ogr2ogr")
+    have = [f for f in ap.NENA_FIELDS if f != "AddNum_Pre"]
+    selected = []
+
+    def ogr(cmd, check, **kw):
+        if cmd[0] == "ogrinfo":
+            # spelled in lower case, with columns of the state's own
+            return SimpleNamespace(stdout=json.dumps({"layers": [{"fields": [{"name": f.lower()} for f in [*have, "PlusCode"]]}]}))
+        selected.extend(cmd[cmd.index("-select") + 1].split(","))
+        with open(cmd[cmd.index("GEOMETRY=AS_XY") + 1], "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["X", "Y", *selected])
+            row = {"add_number": "413", "st_name": "PRESIDENTS", "st_postyp": "COURT", "post_comm": "CHARLOTTE",
+                   "post_code": "28217", "county": "MECKLENBURG"}
+            w.writerow(["-80.8996", "35.1469", *[row.get(f, "") for f in selected]])
+            w.writerow(["-77.99", "35.38", *[{**row, "county": "Wayne"}.get(f, "") for f in selected]])
+
+    monkeypatch.setattr(ap.subprocess, "run", ogr)
+    src = ap.AddressPoints(Source("x/nc.zip", "https://example.invalid/nc.zip", "", ""), "nena", layer="AddressNC",
+                           gdb="AddressNC.gdb", hold_out={"County": frozenset({"WAYNE"})})
+    points, held = ap.read_points(src, [-84.9, 33.4, -75.2, 37.05])
+    assert selected == [f.lower() for f in have]  # the layer's own spelling, and nothing it lacks
+    assert points == [("Presidents Court", "413", "Charlotte", "28217", -80.8996, 35.1469)]
+    assert held == 1
+
+
+def test_a_layer_that_is_not_addresses_is_refused(monkeypatch):
+    monkeypatch.setattr(ap.subprocess, "run", lambda cmd, **kw: SimpleNamespace(stdout=json.dumps(
+        {"layers": [{"fields": [{"name": "PARNO"}, {"name": "Post_Code"}]}]})))
+    with pytest.raises(RuntimeError, match="not a NENA address layer"):
+        ap.present_fields("/vsizip/x.zip/Parcels.gdb", "Parcels", list(ap.NENA_FIELDS))

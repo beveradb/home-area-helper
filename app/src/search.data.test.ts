@@ -58,6 +58,69 @@ const CASES: Record<string, Case[]> = {
     { q: "https://www.zillow.com/homedetails/1100-Gervais-St-Columbia-SC-29201/12345678_zpid/", expect: { label: "1100 Gervais Street" }, near: [-81.0332, 34.0003], km: 0.3 },
     { q: "34.00037, 81.03272", expect: { kind: "point" }, near: [-81.03272, 34.00037], km: 0.05 },
   ],
+  // 2026-12-04, North Carolina's first build. Addresses are organisations' own published
+  // addresses, checked against the state's address register (AddressNC) for where they are
+  "us-nc": [
+    // the cities
+    { q: "raleigh", expect: { label: "Raleigh", kind: "city" } },
+    { q: "charlotte", expect: { label: "Charlotte", kind: "city" } },
+    { q: "Greensboro, NC", expect: { label: "Greensboro" }, near: [-79.79, 36.07], km: 6 },
+    { q: "Winston-Salem", expect: { label: "Winston-Salem" }, near: [-80.24, 36.1], km: 6 },
+    { q: "asheville nc", expect: { label: "Asheville" }, near: [-82.55, 35.6], km: 6 },
+    { q: "Wilmington, NC", expect: { label: "Wilmington" }, near: [-77.94, 34.23], km: 8 },
+    // universities and hospitals, by the names people use
+    { q: "Duke University", expect: { label: "Duke University" }, near: [-78.94, 36.0], km: 3 },
+    // (a campus is a wide thing: its point is the middle of its grounds)
+    { q: "NC State University", expect: { label: "North Carolina State University", kind: "university" }, near: [-78.68, 35.785], km: 6 },
+    { q: "NC State", expect: { label: "North Carolina State University" } },
+    { q: "UNC Chapel Hill", expect: { label: "University of North Carolina at Chapel Hill", kind: "university" }, near: [-79.05, 35.905], km: 6 },
+    { q: "Duke University Hospital", expect: (r) => /Duke University Hospital/.test(r.label), near: [-78.937, 36.007], km: 1 },
+    { q: "WakeMed Raleigh Campus", expect: (r) => /WakeMed.*Raleigh Campus/.test(r.label) && r.kind === "hospital", near: [-78.587, 35.784], km: 1.5 },
+    // (typed loosely, the hospital's clinics at the same address come first: one of the first five is there)
+    { q: "WakeMed Raleigh", expect: (r) => /wakemed/i.test(r.label), any: true, near: [-78.587, 35.784], km: 1.5 },
+    { q: "Carolinas Medical Center", expect: { label: "Carolinas Medical Center", kind: "hospital" }, near: [-80.839, 35.204], km: 1 },
+    { q: "Mission Hospital Asheville", expect: (r) => /Mission Hospital/.test(r.label), near: [-82.549, 35.576], km: 1.5 },
+    // an Outer Banks town, a mountain town
+    { q: "Nags Head", expect: { label: "Nags Head" }, near: [-75.62, 35.95], km: 10 },
+    { q: "Ocracoke, NC", expect: { label: "Ocracoke" }, near: [-75.98, 35.11], km: 5 },
+    { q: "Boone, NC", expect: { label: "Boone" }, near: [-81.67, 36.21], km: 5 },
+    { q: "Blowing Rock", expect: { label: "Blowing Rock" }, near: [-81.68, 36.13], km: 5 },
+    // a Charlotte suburb: Matthews Town Hall
+    { q: "232 Matthews Station St, Matthews, NC 28105", expect: { label: "232 Matthews Station Street", kind: "address" }, near: [-80.7184, 35.1159], km: 0.3 },
+    // the Research Triangle: Cary Town Hall, SAS, and RTI in Research Triangle Park (a postal name, not a town)
+    { q: "316 N Academy St, Cary, NC 27513", expect: { label: "316 North Academy Street", kind: "address" }, near: [-78.7802, 35.7892], km: 0.3 },
+    { q: "100 SAS Campus Dr, Cary, NC 27513", expect: { label: "100 SAS Campus Drive", kind: "address" }, near: [-78.766, 35.8288], km: 0.5 },
+    // (the Census's estimate in the park's own ZIP comes first, a kilometre along the road; the mapped door is next)
+    { q: "3040 E Cornwallis Rd, Research Triangle Park, NC 27709", expect: (r) => /^3040 (East )?Cornwallis R/.test(r.label), near: [-78.8629, 35.9061], km: 1.2 },
+    { q: "3040 E Cornwallis Rd, Research Triangle Park, NC 27709", expect: { label: "3040 East Cornwallis Road", kind: "address" }, any: true, near: [-78.8629, 35.9061], km: 0.1 },
+    { q: "Research Triangle Park", expect: { label: "Research Triangle Park" }, near: [-78.87, 35.89], km: 5 },
+    // a rural route: Mount Mitchell State Park's office, on a state highway, as Google and the park write it
+    // (OpenStreetMap, the register and the Census each spell the road their own way, and each has a 2388:
+    // the register's and the Census's agree; OpenStreetMap's "NC-128" is the park office, 800 m up the road)
+    { q: "2388 NC-128, Burnsville, NC 28714", expect: (r) => /^2388 /.test(r.label) && r.kind === "address", near: [-82.2773, 35.7456], km: 1 },
+    { q: "2388 NC Hwy 128 Burnsville", expect: { label: "2388 North Carolina Highway 128", kind: "address" }, near: [-82.2773, 35.7456], km: 0.1 },
+    { q: "2388 N.C. 128, Burnsville", expect: (r) => /^2388 /.test(r.label), any: true, near: [-82.2773, 35.7456], km: 1 },
+    // a hospital's own ZIP (27710 has no area, so it isn't in the ZIP table): the address still lands
+    { q: "2301 Erwin Rd, Durham, NC 27710", expect: { label: "2301 Erwin Road", kind: "address" }, near: [-78.9362, 36.0073], km: 0.3 },
+    // a street the register spells out and OpenStreetMap numbers ("9th Street"): either way finds the door
+    { q: "715 ninth st durham", expect: { label: "715 Ninth Street", kind: "address" }, near: [-78.9229, 36.0082], km: 0.1 },
+    { q: "715 9th St, Durham, NC 27705", expect: { label: "715 Ninth Street", kind: "address" }, near: [-78.9229, 36.0082], km: 0.1 },
+    { q: "27601", expect: { label: "27601", kind: "postcode" } },
+    { q: "NC 28801", expect: { label: "28801", kind: "postcode" } },
+    { q: "Wake County", expect: { label: "Wake County", kind: "county" } },
+    { q: "RDU airport", expect: (r) => /Raleigh-Durham International Airport/.test(r.label) },
+    { q: "Biltmore Estate", expect: (r) => /Biltmore/.test(r.label), near: [-82.55, 35.54], km: 5 },
+    // over the state line, inside the 30-mile margin, with the neighbour's state typed
+    { q: "Rock Hill, SC", expect: { label: "Rock Hill", kind: "city" }, near: [-81.03, 34.93], km: 6 },
+    { q: "Greenville, SC", expect: { label: "Greenville" }, near: [-82.4, 34.85], km: 8 },
+    { q: "Johnson City, TN", expect: { label: "Johnson City" }, near: [-82.35, 36.31], km: 8 },
+    { q: "Danville, VA", expect: { label: "Danville" }, near: [-79.4, 36.59], km: 8 },
+    // and the home state typed: the place in North Carolina, not a bigger one of that name over the line
+    { q: "Greenville, NC", expect: { label: "Greenville" }, near: [-77.37, 35.61], km: 8 },
+    { q: "Conway, NC", expect: { label: "Conway" }, near: [-77.229, 36.437], km: 3 },
+    // a longitude's minus sign forgotten
+    { q: "35.7796, 78.6382", expect: { kind: "point" }, near: [-78.6382, 35.7796], km: 0.05 },
+  ],
   gb: [
     { q: "PE1 1QL", expect: { kind: "postcode" } },
     { q: "edinburgh waverley", expect: { label: "Edinburgh Waverley" } },
@@ -72,6 +135,8 @@ const CASES: Record<string, Case[]> = {
     { q: "Caerdydd", expect: { label: "Cardiff" } },
     { q: "Picadilly Circus", expect: (r) => /Piccadilly Circus/.test(r.label), near: [-0.134, 51.51], km: 1 },
     { q: "Grantchester nr Cambridge", expect: { label: "Grantchester" } },
+    // 2026-12-04: a street spelled out ("Second", which typing turns into "2nd") was never looked up
+    { q: "Second Avenue, Hove", expect: { label: "Second Avenue" }, near: [-0.1668, 50.8259], km: 0.5 },
   ],
 };
 

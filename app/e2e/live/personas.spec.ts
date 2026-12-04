@@ -60,8 +60,10 @@ test.describe("Andrew: moving from Britain to Columbia, bikes to the Welsh Human
   test("pastes the building's Google address, wants walkable lower-hardship areas within 20 minutes, and checks his own street", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Where are you looking?" })).toBeVisible();
-    await expect(page.locator(".option").first()).toContainText("South Carolina"); // the Americas: the US first
-    await page.locator(".option").first().click();
+    // the Americas: the US states first (the clock can't say which), Great Britain after them
+    await expect(page.locator(".option").first()).toContainText(/Carolina/);
+    await expect(page.locator(".option").last()).toContainText("Great Britain");
+    await page.getByRole("button", { name: /South Carolina/ }).click();
     await page.getByRole("button", { name: /Yes, one place/ }).click();
     await choose(page, place(page), "John R. Welsh Humanities Building, 1620 College St, Columbia, SC 29208", /Welsh Humanities/);
     await page.getByRole("checkbox", { name: "Bike" }).check();
@@ -80,6 +82,63 @@ test.describe("Andrew: moving from Britain to Columbia, bikes to the Welsh Human
     expect(mins).toBeGreaterThanOrEqual(10);
     expect(mins).toBeLessThanOrEqual(30);
   });
+});
+
+// North Carolina (2026-12-04). These two need `us-nc` on the data host: they fail until it is published.
+test.describe("A researcher moving to Durham for a job at Duke University Hospital", () => {
+  test.use({ timezoneId: "America/New_York" });
+
+  test("is asked where, picks North Carolina, pastes the hospital's address, bikes 20 minutes, and checks Ninth Street", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "Where are you looking?" })).toBeVisible();
+    // both US states before Great Britain, in a fixed order (by name)
+    const options = page.locator(".option");
+    await expect(options).toHaveCount(3);
+    await expect(options.nth(0)).toContainText("North Carolina");
+    await expect(options.nth(1)).toContainText("South Carolina");
+    await expect(options.nth(2)).toContainText("Great Britain");
+    await options.nth(0).click();
+    await expect(page).toHaveURL(/\/us\/nc/);
+    await page.getByRole("button", { name: /Yes, one place/ }).click();
+    // the hospital's address as its website gives it (27710 is the hospital's own ZIP, which has no area)
+    await choose(page, place(page), "2301 Erwin Rd, Durham, NC 27710", /2301 Erwin Road/);
+    await page.getByRole("checkbox", { name: "Bike" }).check();
+    await page.getByRole("combobox", { name: "Bike: longest journey" }).selectOption("20");
+    await page.getByRole("button", { name: "Next" }).click();
+    await level(page, "Economic hardship", "Lower half").check();
+    await showAndWait(page, "researcher");
+    expect(await cards(page).count()).toBeGreaterThan(0);
+    await expect(cards(page).first()).toContainText(/from \d+ min by bike/);
+    // Ninth Street's shops are about a mile east of the hospital: a few minutes by bike
+    await page.getByRole("button", { name: "Check a place" }).click();
+    const sheet = page.getByRole("dialog");
+    await choose(page, sheet.getByRole("combobox", { name: "Look up an address or place" }), "715 Ninth St, Durham, NC 27705", /715 Ninth Street/);
+    await expect(sheet).toHaveAccessibleName(/Why (not )?here\?/, { timeout: 30_000 });
+    const mins = await minutesTo(page, /by bike/);
+    expect(mins).toBeGreaterThanOrEqual(2);
+    expect(mins).toBeLessThanOrEqual(15);
+  });
+});
+
+test("a family moving to the Charlotte suburbs: drives to an uptown ZIP, lowest-hardship areas, and checks Matthews", async ({ page }) => {
+  await page.goto("/us/nc");
+  await page.getByRole("button", { name: /Yes, one place/ }).click();
+  await choose(page, place(page), "28202", /28202\s*ZIP code/);
+  await page.getByRole("checkbox", { name: "Drive" }).check();
+  await page.getByRole("combobox", { name: "Drive: longest journey" }).selectOption("30");
+  await page.getByRole("button", { name: "Next" }).click();
+  await level(page, "Economic hardship", "Lowest 30%").check();
+  await showAndWait(page, "charlotte-family");
+  // half an hour's drive from uptown reaches the suburbs on every side: at least one area of square miles
+  await expect(cards(page).first()).toContainText(/sq miles/);
+  // Matthews town hall, 10 miles south-east: inside half an hour, and never less than ten minutes
+  await page.getByRole("button", { name: "Check a place" }).click();
+  const sheet = page.getByRole("dialog");
+  await choose(page, sheet.getByRole("combobox", { name: "Look up an address or place" }), "232 Matthews Station St, Matthews, NC 28105", /232 Matthews Station Street/);
+  await expect(sheet).toHaveAccessibleName(/Why (not )?here\?/, { timeout: 30_000 });
+  const mins = await minutesTo(page, /by car/);
+  expect(mins).toBeGreaterThanOrEqual(10);
+  expect(mins).toBeLessThanOrEqual(40);
 });
 
 test("a nurse starting at Prisma Health Richland: types the hospital's name, drives, 30 minutes", async ({ page }) => {

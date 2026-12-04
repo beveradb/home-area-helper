@@ -150,6 +150,7 @@ def test_build_manifest(tmp_path):
     jsonschema.validate(m, manifest_mod.SCHEMA)
     assert (m["id"], m["name"], m["units"], m["locale"]) == ("us-sc", "South Carolina", "imperial", "en-US")
     assert m["bbox"] == [-83.9, 31.6, -78.0, 35.7] and m["defaultView"] == {"center": [-80.9, 33.9], "zoom": 6.6}
+    assert "area" not in m  # clipped to its box
     assert m["portals"] == []
     assert m["listings"] == {"url": "https://listings.homearea.info", "channels": ["buy", "rent"]}
     assert m["geocode"]["postcode"] == "us-zip" and "near" in m["geocode"]

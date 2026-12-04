@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { decodePlusCode, encodePlusCode, osgbToWgs84, parsePlace, recoverPlusCode } from "./coords";
+import { decodePlusCode, encodePlusCode, inRegion, inRing, osgbToWgs84, parsePlace, recoverPlusCode } from "./coords";
 
 const at = (text: string) => {
   const p = parsePlace(text);
@@ -191,4 +191,38 @@ test("a listing link's flat or unit isn't part of the street or the town", () =>
   expect(parsePlace("https://www.zillow.com/homedetails/1100-Gervais-St-APT-2-Columbia-SC-29201/1_zpid/")).toEqual({ kind: "text", text: "1100 Gervais St Columbia SC 29201" });
   expect(parsePlace("https://www.realtor.com/realestateandhomes-detail/1100-Gervais-St_Apt-2_Columbia_SC_29201_M1-2")).toEqual({ kind: "text", text: "1100 Gervais St, Columbia, SC 29201" });
   expect(parsePlace("SC 2920", { grid: false })).toBeNull();
+});
+
+describe("inside a region", () => {
+  // North Carolina's clip ring and its bounds (pipeline/hah/regions/us_nc.py)
+  const area: [number, number][] = [
+    [-82.2, 37.05], [-75.2, 37.05], [-75.2, 35.0], [-76.2, 34.2], [-77.6, 33.4], [-79.0, 33.4], [-80.0, 34.3], [-81.3, 34.35],
+    [-82.6, 34.6], [-83.3, 34.5], [-84.9, 34.5], [-84.9, 35.5], [-84.2, 36.0], [-83.2, 36.6], [-82.2, 37.05],
+  ];
+  const bbox: [number, number, number, number] = [-84.9, 33.4, -75.2, 37.05];
+
+  test("a ring holds a point by the even-odd rule, closed or not", () => {
+    const square: [number, number][] = [[0, 0], [2, 0], [2, 2], [0, 2]];
+    for (const ring of [square, [...square, square[0]]]) {
+      expect(inRing([1, 1], ring)).toBe(true);
+      expect(inRing([3, 1], ring)).toBe(false);
+      expect(inRing([1, -0.1], ring)).toBe(false);
+    }
+    expect(inRing([1, 1], [])).toBe(false);
+  });
+
+  test("with an area: inside the box and inside the ring", () => {
+    const nc = { bbox, area };
+    expect(inRegion([-80.8431, 35.2271], nc)).toBe(true); // Charlotte
+    expect(inRegion([-83.9207, 35.9606], nc)).toBe(true); // Knoxville
+    expect(inRegion([-84.388, 33.749], nc)).toBe(false); // Atlanta: in the box, outside the ring
+    expect(inRegion([-81.0348, 34.0007], nc)).toBe(false); // Columbia SC: the same
+    expect(inRegion([-0.12, 51.5], nc)).toBe(false); // London: outside the box
+  });
+
+  test("without an area: the box, as before", () => {
+    expect(inRegion([-84.388, 33.749], { bbox })).toBe(true);
+    expect(inRegion([-84.388, 33.749], { bbox, area: undefined })).toBe(true);
+    expect(inRegion([-0.12, 51.5], { bbox })).toBe(false);
+  });
 });

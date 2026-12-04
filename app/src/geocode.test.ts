@@ -1,5 +1,5 @@
 import { describe, expect, test, vi } from "vitest";
-import { findPostcode, Geocoder, normalise } from "./geocode";
+import { findPostcode, Geocoder, geocoderFor, normalise } from "./geocode";
 
 const files: Record<string, unknown> = {
   "geocode/pc/PE1.json": { PE11QL: [-0.25, 52.575], PE11AA: [-0.24, 52.57] },
@@ -383,6 +383,36 @@ describe("named things and addresses (the find index)", () => {
     expect((await g().search("51.5, -0.12"))[0]).toMatchObject({ outside: true });
     expect((await g().search("https://maps.app.goo.gl/x"))[0]).toMatchObject({ note: true });
     expect((await g().search("https://www.google.com/maps/search/?api=1&query=Riverbanks+Zoo"))[0]?.label).toBe("Riverbanks Zoo");
+  });
+
+  const NC_AREA: [number, number][] = [
+    [-82.2, 37.05], [-75.2, 37.05], [-75.2, 35.0], [-76.2, 34.2], [-77.6, 33.4], [-79.0, 33.4], [-80.0, 34.3], [-81.3, 34.35],
+    [-82.6, 34.6], [-83.3, 34.5], [-84.9, 34.5], [-84.9, 35.5], [-84.2, 36.0], [-83.2, 36.6], [-82.2, 37.05],
+  ];
+  const bbox: [number, number, number, number] = [-84.9, 33.4, -75.2, 37.05];
+
+  test("a region with an area: coordinates in its box but outside its ring are flagged too", async () => {
+    // North Carolina's clip ring (pipeline/hah/regions/us_nc.py): its box takes in Atlanta and Columbia
+    const area = NC_AREA;
+    const nc = new Geocoder("https://data.test/us-nc", fetchFn, { postcode: "us-zip", locale: "en-US", bbox, area, centre: [-79.8, 35.4] });
+    expect((await nc.search("33.749, -84.388"))[0]).toMatchObject({ at: [-84.388, 33.749], outside: true }); // Atlanta
+    expect((await nc.search("34.0007, -81.0348"))[0]).toMatchObject({ at: [-81.0348, 34.0007], outside: true }); // Columbia SC
+    expect((await nc.search("35.2271, -80.8431"))[0].outside).toBeUndefined(); // Charlotte
+    expect((await nc.search("35.9606, -83.9207"))[0].outside).toBeUndefined(); // Knoxville
+    // a forgotten minus sign is still read as the point on this region's map
+    expect((await nc.search("35.2271, 80.8431"))[0]).toMatchObject({ at: [-80.8431, 35.2271] });
+    // a manifest without an area: the box, as before
+    const boxOnly = new Geocoder("https://data.test/us-nc", fetchFn, { postcode: "us-zip", locale: "en-US", bbox, centre: [-79.8, 35.4] });
+    expect((await boxOnly.search("33.749, -84.388"))[0].outside).toBeUndefined();
+    expect((await boxOnly.search("51.5, -0.12"))[0]).toMatchObject({ outside: true });
+  });
+
+  test("the geocoder for a manifest takes its area", async () => {
+    const manifest = { geocode: { postcodes: "", names: "", postcode: "us-zip" }, locale: "en-US", bbox, area: NC_AREA, defaultView: { center: [-79.8, 35.4], zoom: 6 } };
+    const viaManifest = geocoderFor(manifest as never, "https://data.test/us-nc", fetchFn);
+    expect((await viaManifest.search("33.749, -84.388"))[0]).toMatchObject({ outside: true });
+    const { area: _, ...old } = manifest;
+    expect((await geocoderFor(old as never, "https://data.test/us-nc", fetchFn).search("33.749, -84.388"))[0].outside).toBeUndefined();
   });
 
   test("a region without the index still searches its gazetteer", async () => {

@@ -4,6 +4,7 @@ import { decideRegion, guessRegion, loadIndex, loadManifest, orderRegions, pathF
 const entry = (id: string, name: string): RegionEntry => ({ id, name, version: "v1", path: `${id}/v1`, bbox: [0, 0, 1, 1] });
 const gb = entry("gb", "Great Britain");
 const sc = entry("us-sc", "South Carolina");
+const nc = entry("us-nc", "North Carolina");
 const both = [gb, sc];
 
 describe("region paths", () => {
@@ -63,6 +64,20 @@ describe("which region to show (the rules, in order)", () => {
     expect(orderRegions(both, "us-sc").map((r) => r.id)).toEqual(["us-sc", "gb"]);
     expect(orderRegions(both, "gb").map((r) => r.id)).toEqual(["gb", "us-sc"]);
     expect(orderRegions([gb, entry("fr", "France"), sc], "us-sc").map((r) => r.id)).toEqual(["us-sc", "gb", "fr"]);
+  });
+
+  test("two US states: both before Great Britain in the Americas, by name whatever the catalogue's order", () => {
+    for (const published of [[gb, sc, nc], [gb, nc, sc], [nc, gb, sc]]) {
+      const guess = guessRegion(published, "America/New_York");
+      expect(guess).toBe("us-nc"); // the time zone can't tell the Carolinas apart: the first by name
+      expect(orderRegions(published, guess).map((r) => r.id)).toEqual(["us-nc", "us-sc", "gb"]);
+    }
+    // elsewhere Great Britain is first, and the states stay together in the same order
+    expect(guessRegion([gb, sc, nc], "Europe/London")).toBe("gb");
+    expect(orderRegions([gb, sc, nc], "gb").map((r) => r.id)).toEqual(["gb", "us-nc", "us-sc"]);
+    expect(orderRegions([sc, gb, nc], "gb").map((r) => r.id)).toEqual(["gb", "us-nc", "us-sc"]);
+    expect(regionFromPath("/us/nc")).toBe("us-nc");
+    expect(pathFor("us-nc")).toBe("/us/nc");
   });
 });
 

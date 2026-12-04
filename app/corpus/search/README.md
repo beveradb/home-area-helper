@@ -1,6 +1,6 @@
 # Place-search corpus
 
-Real queries, scored. Each region's file (`gb.jsonl`, `us-sc.jsonl`) holds a few hundred to a
+Real queries, scored. Each region's file (`gb.jsonl`, `us-sc.jsonl`, `us-nc.jsonl`) holds a few hundred to a
 thousand searches people would type or paste, each with the right answer taken from a source that
 is **not** part of our index. That independence is the point: on 2026-12-02 every test passed
 while ordinary home addresses found nothing, because the tests were written to fit the code and
@@ -13,6 +13,9 @@ the data. See `docs/handoff/2026-12-02-testing-handoff.md`.
 | gb | OS Code-Point Open: postcodes | OGL v3 |
 | us-sc | South Carolina statewide NG911 address points (via OpenAddresses `us/sc/statewide`), **Sumter and Williamsburg counties only** | public record; not for commercial solicitation (SC Code 30-2-50) |
 | us-sc | Census ZIP Code Tabulation Area gazetteer | public domain |
+| us-nc | AddressNC, North Carolina's statewide address points (NC OneMap), **Wayne and Ashe counties only** | free and unrestricted use (nconemap.gov/pages/terms) |
+| us-nc | Census place gazetteer: cities, towns and villages, and census-designated places | public domain |
+| us-nc | Census ZIP Code Tabulation Area gazetteer | public domain |
 
 Not answer keys: OpenStreetMap and Census TIGER (both are in the index).
 
@@ -23,6 +26,17 @@ those two alone, 300 each, so the corpus never grades the index against itself. 
 mid-sized on purpose: holding out Richland (Columbia) would cost the most-searched county the
 exact points for good. Those two counties stay on OSM and Census ranges, as before; their
 answers are what search does where no address register exists, which is most of the world.
+
+**North Carolina** follows the same rule from its first build (2026-12-04): AddressNC's points are
+in the index except in Wayne County (Goldsboro, Seymour Johnson Air Force Base and farmland) and
+Ashe County (rural, in the Blue Ridge), and its 600 addresses are drawn from those two, 300 each.
+Wake (Raleigh) and Mecklenburg (Charlotte) are not held out, for the same reason as Richland. It
+also has 240 place cases from the Census place gazetteer, a source OpenStreetMap's place names
+didn't come from: 80 incorporated places and 40 census-designated places, each bare ("Hobgood",
+judged on the first five) and with the state ("Hobgood, NC"). The answer is the middle of the
+place's own outline, so a result counts within the place's radius (at least 2 km). The ZIP cases
+are a weak key in both states (the gazetteer is also the index): they catch a broken parser, not
+missing data.
 
 `reference/us-sc.jsonl` holds the statewide cases drawn before the points went in. Its answers
 are now in the index, so it isn't scored nightly; score it by hand to compare builds
@@ -52,9 +66,11 @@ door, not at it) and, where `want` is set, of that kind. Cases with `top` are ju
 cd pipeline
 uv run python scripts/make_search_corpus.py gb      # needs hah-data-cache/corpus/{pp-monthly.csv,opname_csv_gb.zip}
 uv run python scripts/make_search_corpus.py us-sc   # needs hah-data-cache/corpus/sc-addresses-all.csv
+uv run python scripts/make_search_corpus.py us-nc   # needs the region's address points (downloaded by a build) and us/2025_Gaz_place_national.zip
 ```
 
-Sampling is seeded. Downloads and the SC export are described in the script's docstring.
+Sampling is seeded. Downloads and the SC export are described in the script's docstring. A new US
+state is a few lines there (`us_addresses`, `us_zips`, `us_places`).
 
 ## When a real search fails
 

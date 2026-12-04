@@ -20,7 +20,8 @@ def write_local_index(out_root: Path) -> dict:
     regions = []
     for d in sorted(p for p in out_root.iterdir() if (p / "manifest.json").exists()):
         m = json.loads((d / "manifest.json").read_text())
-        regions.append({"id": m["id"], "name": m["name"], "version": m["version"], "path": d.name, "bbox": m["bbox"]})
+        regions.append({"id": m["id"], "name": m["name"], "version": m["version"], "path": d.name, "bbox": m["bbox"],
+                        **({"area": m["area"]} if m.get("area") else {})})
     index = {"regions": regions}
     (out_root / "regions.json").write_text(json.dumps(index, indent=1))
     return index

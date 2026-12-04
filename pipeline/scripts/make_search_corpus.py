@@ -16,12 +16,20 @@ Sources, in ~/Projects/beveradb/hah-data-cache/corpus/:
 - sc-addresses-all.csv: unzip https://data.openaddresses.io/cache/uploads/jeffdefacto/2025-11-11-05ekg/SC.zip, then
   ogr2ogr -f CSV -t_srs EPSG:4326 -lco GEOMETRY=AS_XY sc-addresses-all.csv SC/StatewideAddresses.gdb StatewideAddresses \
     -select AddNum_Pre,Add_Number,AddNum_Suf,Unit,St_PreMod,St_PreDir,St_PreTyp,St_PreSep,St_Name,St_PosTyp,St_PosDir,St_PosMod,Inc_Muni,Uninc_Comm,Post_Comm,Post_Code,County,City
+- us-nc: AddressNC (NC OneMap's statewide address points; free and unrestricted use), the two
+  counties the region holds out of the index; Census ZIP centres; the Census place gazetteer
+  (us/2025_Gaz_place_national.zip, from
+  https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_place_national.zip).
+  The address points are the region's own file (hah.regions.us_nc.ADDRESS_POINTS), read from the
+  CSV the pipeline makes of it.
 - Code-Point Open and the ZCTA gazetteer are already in the cache (geocode/, us/).
 
 Sampling is seeded, so the same sources give the same corpus. Run from pipeline/:
 
     uv run python scripts/make_search_corpus.py gb
     uv run python scripts/make_search_corpus.py us-sc
+    uv run python scripts/make_search_corpus.py us-nc
+    uv run python scripts/make_search_corpus.py us-nc-reference   # reference/us-nc.jsonl: not an answer key
 
 Each line: {"q", "cat", "at": [lon, lat], "km", "src", "want"?}. `km` is how far from `at` a
 result may be and still count: a postcode's point is not the house, a road's point is somewhere
@@ -33,6 +41,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import os
 import random
 import re
 import sys
@@ -186,34 +195,61 @@ USPS = {
 }
 
 
-def us_sc() -> list[dict]:
-    """South Carolina's statewide NG911 address points (via OpenAddresses' us/sc/statewide
-    source: 3.1M points; see docs/ACCURACY.md) and Census ZIP code centres.
+#: How a register spells a numbered highway (NENA ``St_PreTyp``), and the letters people write.
+#: North Carolina's register has "NORTH CAROLINA HIGHWAY" "16"; nobody types that. South
+#: Carolina's has plain "HIGHWAY", which is what people type, so it needs no entry.
+ROUTES = {"NORTH CAROLINA HIGHWAY": "NC", "UNITED STATES HIGHWAY": "US", "INTERSTATE": "I"}
 
-    The points are in the index too, except in the counties ``ADDRESS_POINTS.hold_out`` keeps
-    out (Sumter, urban; Williamsburg, rural): the addresses are drawn from those alone, half from
-    each, so the corpus never grades the index against itself. The statewide cases drawn before
-    the points went in are kept in reference/us-sc.jsonl (a before-and-after comparison only)."""
-    from hah.regions.us_sc import ADDRESS_POINTS
 
-    held = ADDRESS_POINTS.hold_out["County"]
-    rng = random.Random(SEED)
+def route_street(r: dict, variant: int) -> str | None:
+    """A numbered highway the way people write it, one way per query shape: Google's "NC-16 S",
+    a letter's "NC Highway 16 South", typed "nc 16 s", a listing's "NC Hwy 16 S". None when the
+    street isn't one (or HAH_CORPUS_REGISTER_SPELLING=1 asks for the register's own words)."""
+    letters = ROUTES.get((r.get("St_PreTyp") or "").strip().upper())
+    number = (r.get("St_Name") or "").strip()
+    if not letters or not re.fullmatch(r"\d+[A-Za-z]?", number) or os.environ.get("HAH_CORPUS_REGISTER_SPELLING"):
+        return None
+    before = " ".join(title(v) for v in ((r.get(k) or "").strip() for k in ("St_PreMod", "St_PreDir")) if v and v.lower() != "null")
+    way = (r.get("St_PosDir") or "").strip().upper()
+    short = USPS.get(way, title(way))
+    middle = [f"{letters}-{number}", f"{letters} Highway {number}", f"{letters} {number}", f"{letters} Hwy {number}"][variant]
+    after = title(way) if variant == 1 else short
+    return " ".join(x for x in (before, middle, after) if x)
+
+
+def us_addresses(rng: random.Random, ap, rows_csv: Path, abbr: str, src: str, n: int = 600, statewide: bool = False) -> list[dict]:
+    """Real addresses from a state's NENA address points, in the shapes people type and paste
+    them, drawn only from the counties the region holds out of its index (the same number from
+    each), so the corpus never grades the index against itself.
+
+    ``statewide`` draws from every other county instead: addresses that ARE in the index. Not an
+    answer key (see reference/ in the corpus README): it shows what the points changed."""
+    held = ap.hold_out["County"]
     out: list[dict] = []
-    by_county: dict[str, list[dict]] = {c: [] for c in sorted(held)}
-    with open(CORPUS / "sc-addresses-all.csv", encoding="utf-8") as f:
-        for r in csv.DictReader(f):
+    by_county: dict[str, list[dict]] = {"": []} if statewide else {c: [] for c in sorted(held)}
+    with open(rows_csv, encoding="utf-8") as f:
+        for i, r in enumerate(csv.DictReader(f)):
             county = (r["County"] or "").strip().upper()
-            if county in by_county and r["Add_Number"] and r["St_Name"] and r["X"]:
+            if not (r["Add_Number"] and r["St_Name"] and r["X"]):
+                continue
+            if statewide and county not in held:
+                # a reservoir of 4n rows: the file has millions
+                pool = by_county[""]
+                if len(pool) < 4 * n:
+                    pool.append(r)
+                elif (j := rng.randrange(i + 1)) < 4 * n:
+                    pool[j] = r
+            elif not statewide and county in by_county:
                 by_county[county].append(r)
     pools = [rng.sample(rows, min(2000, len(rows))) for rows in by_county.values()]
     picked = 0
-    per = 600 // len(pools)
+    per = n // len(pools)
     for rows in pools:
-        n = 0
+        k = 0
         for r in rows:
-            if n >= per:
+            if k >= per:
                 break
-            city = nena_city(r, ADDRESS_POINTS.city_fields)
+            city = nena_city(r, ap.city_fields)
             zip_ = (r.get("Post_Code") or "").strip()
             if not city or not re.fullmatch(r"\d{5}", zip_):
                 continue
@@ -224,39 +260,125 @@ def us_sc() -> list[dict]:
             unit = f"Apt {unit}" if re.fullmatch(r"[0-9A-Za-z-]+", unit) else title(unit)
             at = [round(float(r["X"]), 5), round(float(r["Y"]), 5)]
             v = picked % 4
+            short, long = route_street(r, v) or nena_street(r, USPS), route_street(r, v) or nena_street(r)
             if v == 0:  # Google's shape
-                q, cat = f"{number} {nena_street(r, USPS)}{', ' + unit if unit else ''}, {city}, SC {zip_}, USA", "address-google"
+                q, cat = f"{number} {short}{', ' + unit if unit else ''}, {city}, {abbr} {zip_}, USA", "address-google"
             elif v == 1:
-                q, cat = f"{number} {nena_street(r)}, {city}", "address"
+                q, cat = f"{number} {long}, {city}", "address"
             elif v == 2:
-                q, cat = f"{number} {nena_street(r, USPS)} {city} sc {zip_}".lower(), "address-typed"
+                q, cat = f"{number} {short} {city} {abbr} {zip_}".lower(), "address-typed"
             else:
-                q, cat = f"{number} {nena_street(r, USPS)}", "address-street-only"
+                q, cat = f"{number} {short}", "address-street-only"
             picked += 1
-            n += 1
+            k += 1
             # with no town, several streets share the name: the map view settles it in the app,
             # so the right one need only be among the first five
             top = {"top": 5} if cat == "address-street-only" else {}
             # an address point is the door or the parcel; a block's interpolation can be half a
             # block out, so 0.3 km for an address. A street with no number found still helps,
             # so `want` isn't set: the scorecard's `address` share says how often it was exact
-            out.append({"q": q, "cat": cat, "at": at, "km": 0.3, "src": "sc-ng911-statewide", "county": title(r["County"]), **top})
-    zips = CACHE / "us/2026_Gaz_zcta_national.zip"
-    if zips.exists():
-        with zipfile.ZipFile(zips) as z:
-            name = next(n for n in z.namelist() if n.endswith(".txt"))
-            rows = [r for r in csv.reader(io.TextIOWrapper(z.open(name), encoding="utf-8"), delimiter="|")][1:]
-        sc = [r for r in rows if r[0].strip()[:3] in {f"{p}" for p in range(290, 300)}]
-        for r in rng.sample(sc, min(40, len(sc))):
-            out.append({"q": r[0].strip(), "cat": "zip", "at": [round(float(r[-1].strip()), 5), round(float(r[-2].strip()), 5)], "km": 3.0, "src": "census-zcta-gazetteer"})
+            county = title(r["County"])
+            out.append({"q": q, "cat": cat, "at": at, "km": 0.3, "src": src, "county": county, **top})
     return out
+
+
+def us_zips(rng: random.Random, prefixes: range, n: int = 40) -> list[dict]:
+    """ZIP codes from the Census ZCTA gazetteer. A weak key (it is also the index), kept because
+    a ZIP lookup is a table lookup and this catches a parser that breaks it."""
+    zips = CACHE / "us/2026_Gaz_zcta_national.zip"
+    if not zips.exists():
+        return []
+    with zipfile.ZipFile(zips) as z:
+        name = next(n for n in z.namelist() if n.endswith(".txt"))
+        rows = [r for r in csv.reader(io.TextIOWrapper(z.open(name), encoding="utf-8"), delimiter="|")][1:]
+    mine = [r for r in rows if r[0].strip()[:3] in {f"{p}" for p in prefixes}]
+    return [{"q": r[0].strip(), "cat": "zip", "at": [round(float(r[-1].strip()), 5), round(float(r[-2].strip()), 5)], "km": 3.0,
+             "src": "census-zcta-gazetteer"} for r in rng.sample(mine, min(n, len(mine)))]
+
+
+#: https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_place_national.zip
+PLACE_GAZETTEER = CACHE / "us/2025_Gaz_place_national.zip"
+#: what the gazetteer adds to a place's name to say what it is
+PLACE_KINDS = {" city": "town", " town": "town", " village": "town", " CDP": "cdp"}
+
+
+def us_places(rng: random.Random, usps: str, per: dict[str, int]) -> list[dict]:
+    """Cities, towns and villages (incorporated places) and census-designated places (named
+    communities with no government of their own) from the Census place gazetteer: the middle of
+    each place's own outline, which is not where OpenStreetMap puts its name. Not in the index
+    (OSM's US place names came from the USGS's GNIS, a different list)."""
+    buckets: dict[str, list[tuple[str, list[float], float]]] = {k: [] for k in per}
+    with zipfile.ZipFile(PLACE_GAZETTEER) as z:
+        name = next(n for n in z.namelist() if n.endswith(".txt"))
+        reader = csv.DictReader(io.TextIOWrapper(z.open(name), encoding="utf-8"), delimiter="|")
+        reader.fieldnames = [f.strip() for f in reader.fieldnames or []]
+        for r in reader:
+            if r["USPS"].strip() != usps:
+                continue
+            full = r["NAME"].strip()
+            suffix = next((s for s in PLACE_KINDS if full.endswith(s)), None)
+            if not suffix or "(" in full or "/" in full or "-" in full:
+                continue  # "Butner town (part)", consolidated and hyphenated twin places
+            k = PLACE_KINDS[suffix]
+            if k in buckets:
+                # how far a result may be: the place's own radius (as a circle of its land), at least 2 km
+                radius = (float(r["ALAND"]) / 3.14159) ** 0.5 / 1000
+                at = [round(float(r["INTPTLONG"]), 5), round(float(r["INTPTLAT"]), 5)]
+                buckets[k].append((full[: -len(suffix)], at, round(max(2.0, radius), 2)))
+    out: list[dict] = []
+    for k, rows in buckets.items():
+        for name, at, km in rng.sample(rows, min(per[k], len(rows))):
+            # a bare name is ambiguous (Jacksonville, Washington): judged on the first five
+            out.append({"q": name, "cat": f"{k}-bare", "at": at, "km": km, "src": "census-place-gazetteer", "top": 5})
+            out.append({"q": f"{name}, {usps}", "cat": k, "at": at, "km": km, "src": "census-place-gazetteer"})
+    return out
+
+
+def us_sc() -> list[dict]:
+    """South Carolina's statewide NG911 address points (via OpenAddresses' us/sc/statewide
+    source: 3.1M points; see docs/ACCURACY.md) and Census ZIP code centres.
+
+    The points are in the index too, except in the counties ``ADDRESS_POINTS.hold_out`` keeps
+    out (Sumter, urban; Williamsburg, rural): the addresses are drawn from those alone, half from
+    each, so the corpus never grades the index against itself. The statewide cases drawn before
+    the points went in are kept in reference/us-sc.jsonl (a before-and-after comparison only)."""
+    from hah.regions.us_sc import ADDRESS_POINTS
+
+    rng = random.Random(SEED)
+    out = us_addresses(rng, ADDRESS_POINTS, CORPUS / "sc-addresses-all.csv", "SC", "sc-ng911-statewide")
+    return out + us_zips(rng, range(290, 300))
+
+
+def us_nc() -> list[dict]:
+    """North Carolina: AddressNC address points (NC OneMap; 6.3M rows) from the two counties
+    ``ADDRESS_POINTS.hold_out`` keeps out of the index (Wayne: Goldsboro and an air base; Ashe:
+    rural, in the mountains), Census ZIP code centres, and places from the Census place
+    gazetteer."""
+    from hah.address_points import nena_csv
+    from hah.regions.us_nc import ADDRESS_POINTS
+
+    rng = random.Random(SEED)
+    out = us_addresses(rng, ADDRESS_POINTS, nena_csv(ADDRESS_POINTS), "NC", "addressnc")
+    out += us_zips(rng, range(270, 290))
+    return out + us_places(rng, "NC", {"town": 80, "cdp": 40})
+
+
+def us_nc_reference() -> list[dict]:
+    """600 North Carolina addresses from the counties whose points ARE in the index: written to
+    reference/us-nc.jsonl, to compare a build with the address points against one without."""
+    from hah.address_points import nena_csv
+    from hah.regions.us_nc import ADDRESS_POINTS
+
+    return us_addresses(random.Random(SEED), ADDRESS_POINTS, nena_csv(ADDRESS_POINTS), "NC", "addressnc", statewide=True)
 
 
 def main() -> None:
     region = sys.argv[1] if len(sys.argv) > 1 else "gb"
-    cases = {"gb": gb, "us-sc": us_sc}[region]()
+    cases = {"gb": gb, "us-sc": us_sc, "us-nc": us_nc, "us-nc-reference": us_nc_reference}[region]()
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"{region}.jsonl"
+    if region.endswith("-reference"):
+        path = OUT / "reference" / f"{region.removesuffix('-reference')}.jsonl"
     with path.open("w") as f:
         for c in cases:
             f.write(json.dumps(c, ensure_ascii=False) + "\n")

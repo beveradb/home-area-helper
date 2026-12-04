@@ -33,7 +33,7 @@ import requests
 
 from .find import GENERIC_STREET, STOP_WORDS, street_words
 from .geocode import normalise, postcode_key
-from .manifest import SCHEMA
+from .manifest import check
 from .publish import MAX_OBJECT_BYTES, PUBLIC_URL
 
 KNOWN_PLACES = json.loads((Path(__file__).parent / "known_places.json").read_text())
@@ -140,9 +140,12 @@ def check_manifest(region_dir: Path, report: Report) -> dict | None:
         return None
     m = _json(path)
     try:
-        jsonschema.validate(m, SCHEMA)
+        check(m)
     except jsonschema.ValidationError as e:
         report.add("FAIL", "manifest", f"schema: {e.message} at {'/'.join(map(str, e.absolute_path))}")
+        return None
+    except ValueError as e:
+        report.add("FAIL", "manifest", str(e))
         return None
     report.add("PASS", "manifest", f"version {m['version']} matches the schema")
 

@@ -8,6 +8,15 @@ step (`docs/superpowers/specs/2026-11-30-listings-service-design.md`). Not done:
 schools (no open small-area source), US driving accuracy (unmeasured), Europe (below). The
 research and decisions that led here follow.
 
+**North Carolina** (`us-nc`, `/us/nc`) was built on 2026-12-04 as the second state and the
+first run of the playbook in `docs/DATA-SOURCES.md`: the same Census index (ranked within North
+Carolina), roads clipped to a ring around the state rather than its rectangle, the state's own
+address points (AddressNC, 6.3M rows, "free and unrestricted use") with two counties held out
+as the answer key, and a scored corpus of 880 queries (84% first result right, 87% in the first five). Sources, sizes and spot checks:
+`docs/DATA.md` "North Carolina"; what the run corrected in the instructions:
+`docs/ADDING-A-REGION.md`. Next states: Georgia has no statewide address points (it would ship
+on OSM and Census ranges); Virginia and Tennessee are unresearched.
+
 The architecture supports it (region adapters plus a manifest the app reads); the adapter
 contract is in `docs/ADDING-A-REGION.md`.
 
@@ -25,6 +34,8 @@ contract is in `docs/ADDING-A-REGION.md`.
    The US launch would have walkability plus one socioeconomic measure.
 4. **Storage is not a constraint.** Roughly 14 SC-sized states fit in R2's free 10 GB beside
    GB; the whole USA would cost well under $1 a month.
+   (**Revised 2026-12-04:** it is becoming one. With the search index and address points a state
+   is 400 to 600 MB a version; see "R2 storage budget".)
 
 ## South Carolina sources (checked 2026-11-29)
 
@@ -196,10 +207,21 @@ GB-month. Objects over 512 MB are not edge-cached. Three versions of each region
 | Region | Per version | Three versions |
 |---|---|---|
 | Great Britain (measured) | 965 MB (roads 796, geocode 63, zones 53, walkability 43, basemap 15) | 2.9 GB |
-| South Carolina (roads measured, rest estimated) | about 170 MB at basemap z12 (roads 108, basemap 39, geocode under 10, walkability under 10, zones about 3); about 320 MB at z14 | 0.5–1.0 GB |
+| South Carolina (roads measured, rest estimated; 2026-11-29) | about 170 MB at basemap z12 (roads 108, basemap 39, geocode under 10, walkability under 10, zones about 3); about 320 MB at z14 | 0.5–1.0 GB |
+| South Carolina (measured 2026-12-04, build `2026-12-03b`: z13 basemap, the search index, 911 address points) | 392 MB (roads 152, basemap 140, addresses 71, named things 18, walkability 9, zones 3) | 1.2 GB |
+| North Carolina (measured 2026-12-04) | 582 MB (basemap 235, roads 194, addresses 110, named things 24, walkability 12, zones 6) | 1.75 GB |
 | Whole USA (extrapolated from 12.3 GB of OSM at SC's ratio) | 8–10 GB | 25–30 GB, about $0.30–0.45 a month |
 
-So GB plus roughly 14 SC-sized states fits in the free tier with three versions each. Larger
+**As of 2026-12-04 the estimate above is out of date.** The search index and the address points
+were not in it: a state with its address register is 400 to 600 MB a version, not 170. R2 held
+3.3 GB before North Carolina (Great Britain and South Carolina, up to three versions each);
+North Carolina adds 0.58 GB a version, 1.75 GB once it has three: **about 5 GB of the 10 GB.
+Three or four more states of this size fit, not fourteen.** The levers, in order of what they
+save: keep two versions of a region instead of three (a third), a z12 basemap for a state (North
+Carolina's would be 96 MB instead of 228), clip the basemap to the region's ring, or pay ($0.015
+per GB-month; Andrew hasn't been asked).
+
+(The original estimate:) GB plus roughly 14 SC-sized states fits in the free tier with three versions each. Larger
 states scale with their extract (Texas 729 MB and California 1.34 GB of OSM against SC's 167).
 Ways to stretch it if ever needed: keep two versions for regions that rarely change, or
 publish unchanged files once and point several versions at them.

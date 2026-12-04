@@ -345,7 +345,7 @@ export const useApp = create<AppState>((set, get) => {
       if (!(await enterRegion(id))) return;
       // the link's places are read against its own region's box, now that it's loaded
       const m = get().manifest;
-      const v2 = decodeSearch(hash, m?.bbox, m?.zones.indicators.map((i) => i.id));
+      const v2 = decodeSearch(hash, m ?? undefined, m?.zones.indicators.map((i) => i.id));
       const legacy = v2 ? null : parseLegacyHash(hash);
       if (v2) await get().load(v2, { run: true });
       else if (legacy) {

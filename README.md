@@ -29,7 +29,9 @@ Without a commute, look around a town ("the most walkable parts of Bristol") or 
 area the map shows. The site draws the areas that meet everything you chose, names them, and
 gives you a property-portal link for each one, so you can set up alerts for new listings there.
 
-It covers Great Britain: England (IoD2025), Wales (WIMD 2025) and Scotland (SIMD 2020v2).
+It covers Great Britain: England (IoD2025), Wales (WIMD 2025) and Scotland (SIMD 2020v2); and
+two US states, South Carolina and North Carolina, each with the site's own economic-hardship
+index from Census survey data and homes for sale or to rent on the site's own map.
 
 ## How it works
 
@@ -45,7 +47,7 @@ Everything is static and free to host:
 - The **app** (`app/`, React + MapLibre) is a static site on Cloudflare Pages.
 
 No accounts, no API keys, no tracking, and nothing you search for is sent anywhere. The one
-exception is yours to choose: in a region with homes on the map (South Carolina), pressing
+exception is yours to choose: in a region with homes on the map (the US states), pressing
 "Show homes" sends that area's outline and your rent-or-buy, price and bedroom choices to a
 small listings service (`listings/`, on the author's home server), after a Cloudflare check
 that you're a person; listing photos then load from the property sites. Everything else keeps

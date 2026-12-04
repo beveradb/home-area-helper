@@ -252,3 +252,88 @@ describe("from the code review", () => {
     expect(Date.now() - t0).toBeLessThan(1000);
   });
 });
+
+describe("a second US state: nothing about the home state is South Carolina's", () => {
+  const files: Record<string, unknown> = {
+    "geocode/admin.json": {
+      areas: [
+        { names: ["Wake County", "North Carolina"], show: "Wake County", also: ["NC"] },
+        { names: ["York County", "South Carolina"], show: "York County", also: ["SC"], away: true },
+        { names: ["Durham County", "North Carolina"], show: "Durham County", also: ["NC"] },
+      ],
+    },
+    "geocode/names/ra.json": [["Raleigh", "city", -78.64, 35.78, 30000, "", "", 0]],
+    "geocode/names/du.json": [["Durham", "city", -78.9, 35.99, 20000, "", "", 2]],
+    "geocode/names/cl.json": [
+      ["Clover", "town", -81.23, 35.11, 7000, "", "", 1],
+      ["Clover", "town", -78.6, 35.9, 7000, "Raleigh", "", 0],
+    ],
+    // a city over the line outranks a town at home, until the home state is typed
+    "geocode/names/co.json": [
+      ["Conway", "city", -79.05, 33.84, 100050, "", "", 1],
+      ["Conway", "village", -77.23, 36.44, 1000, "", "", 0],
+    ],
+    "geocode/names/ro.json": [["Rock Hill", "city", -81.03, 34.92, 30000, "", "", 1]],
+    // the register spells it out; OpenStreetMap and the Census write the numeral
+    "geocode/addr/keys/9.json": { "9th": 1 },
+    "geocode/addr/9th.json": [["9th Street", "Durham, 27705", [["", -78.9221, 36.0082]], [[701, 799, -78.9221, 36.007, -78.9221, 36.009]], 2]],
+    "geocode/addr/keys/n.json": { nin: 1 },
+    "geocode/addr/nin.json": [["Ninth Street", "Durham, 27705", [["715", -78.9229, 36.0082]], [], 2]],
+    "geocode/addr/keys/m.json": { mai: 2 },
+    "geocode/addr/mai.json": [
+      ["Main Street", "Durham, 27701", [["100", -78.9, 35.99]], [], 2],
+      ["Main Street", "Raleigh, 27601", [["100", -78.64, 35.78]], [], 0],
+    ],
+    "geocode/addr/keys/5.json": { "54": 1 },
+    "geocode/addr/54.json": [["NC 54", "Durham, 27713", [["2400", -78.92, 35.9]], [], 2]],
+    "geocode/pc/276.json": { "27601": [-78.64, 35.78] },
+  };
+  const opts = { postcode: "us-zip" as const, locale: "en-US" as const, find, admin: "geocode/admin.json", bbox: [-84.9, 33.4, -75.2, 37.05] as [number, number, number, number] };
+  const nc = () => geocoder(files, { ...opts, state: { name: "North Carolina", abbr: "NC" } });
+
+  test("the state named in the manifest is dropped from the end of what's typed", async () => {
+    const { cleanQuery } = await import("./geocode");
+    const state = { name: "North Carolina", abbr: "NC" };
+    expect(cleanQuery("100 Main St, Raleigh, NC 27601, USA", state)).toBe("100 Main St, Raleigh");
+    expect(cleanQuery("100 main st raleigh n.c.", state)).toBe("100 main st raleigh");
+    expect(cleanQuery("University of NC", state)).toBe("University of NC");
+    expect((await nc().search("100 Main St, Raleigh, NC 27601, USA"))[0]).toMatchObject({ label: "100 Main Street", at: [-78.64, 35.78] });
+    expect((await nc().search("NC 27601"))[0]).toMatchObject({ label: "27601", kind: "postcode" });
+  });
+
+  test("its letters in the middle of an address are not a town: '100 main st nc raleigh'", async () => {
+    expect((await nc().search("100 main st nc raleigh"))[0]).toMatchObject({ label: "100 Main Street", at: [-78.64, 35.78] });
+    expect((await nc().search("100 main st, nc, durham"))[0]).toMatchObject({ label: "100 Main Street", at: [-78.9, 35.99] });
+  });
+
+  test("a state highway is found by its number: '2400 NC 54, Durham'", async () => {
+    expect((await nc().search("2400 NC 54, Durham, NC 27713"))[0]).toMatchObject({ label: "2400 NC 54", kind: "address" });
+    expect((await nc().search("2400 nc 54 durham"))[0]).toMatchObject({ label: "2400 NC 54" });
+  });
+
+  test("of two places with one name, the one in North Carolina comes before the one over the line", async () => {
+    expect((await nc().search("Clover, NC"))[0].at).toEqual([-78.6, 35.9]);
+  });
+
+  test("the home state typed puts a village at home before a city over the line: 'Conway, NC'", async () => {
+    expect((await nc().search("Conway"))[0]).toMatchObject({ kind: "city", at: [-79.05, 33.84] }); // nothing says which
+    expect((await nc().search("Conway, NC"))[0]).toMatchObject({ kind: "village", at: [-77.23, 36.44] });
+    expect((await nc().search("conway nc"))[0].at).toEqual([-77.23, 36.44]);
+    expect((await nc().search("Conway, North Carolina"))[0].at).toEqual([-77.23, 36.44]);
+    // the city is still offered, after it; and a place only over the line is still found
+    expect((await nc().search("Conway, NC")).map((r) => r.kind)).toEqual(["village", "city"]);
+    expect((await nc().search("Rock Hill, NC"))[0]).toMatchObject({ label: "Rock Hill" });
+    // the neighbouring state typed finds the place there
+    expect((await nc().search("Conway, SC"))[0]).toMatchObject({ kind: "city", at: [-79.05, 33.84] });
+    expect((await nc().search("Rock Hill, SC"))[0]).toMatchObject({ label: "Rock Hill", detail: "City, York County" });
+  });
+
+  test("a street the register spells out is found by its numeral and by the word: '715 Ninth St', '715 9th St'", async () => {
+    for (const q of ["715 Ninth St, Durham, NC 27705", "715 9th St, Durham", "715 ninth street durham"]) {
+      const r = await nc().search(q);
+      expect(r[0], q).toMatchObject({ label: "715 Ninth Street", detail: "Address, Durham, 27705", at: [-78.9229, 36.0082] });
+      // the Census's estimate along the block comes after the mapped number
+      expect(r[1], q).toMatchObject({ label: "715 9th Street", detail: "Address (approximate position), Durham, 27705" });
+    }
+  });
+});

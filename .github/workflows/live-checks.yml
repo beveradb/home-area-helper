@@ -7,7 +7,7 @@ name: live-checks
 # A failure pushes a note to Andrew's phone (ntfy topic homelab-andrew).
 on:
   schedule:
-    - cron: '30 6 * * *' # 06:30 UTC: early morning in Britain, overnight in South Carolina
+    - cron: '30 6 * * *' # 06:30 UTC: early morning in Britain, overnight in the Carolinas
   workflow_run:
     workflows: [deploy]
     types: [completed]

@@ -12,5 +12,15 @@
   {"index": "names", "name": "University of South Carolina", "kind": "university"},
   {"index": "pc", "code": "29401"},
   {"index": "addr", "name": "Joan Street", "town": "Columbia"}
+ ],
+ "us-nc": [
+  {"index": "names", "name": "Raleigh", "kind": "city"},
+  {"index": "names", "name": "Charlotte", "kind": "city"},
+  {"index": "names", "name": "Duke University", "kind": "university"},
+  {"index": "pc", "code": "27601"},
+  {"index": "pc", "code": "28801"},
+  {"index": "find", "name": "Biltmore House"},
+  {"index": "addr", "name": "Fayetteville Street", "town": "Raleigh"},
+  {"index": "addr", "name": "Hillsborough Street", "town": "Raleigh"}
  ]
 }

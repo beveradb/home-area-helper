@@ -113,3 +113,7 @@ def test_build_zip_codes(tmp_path):
     assert sorted(p.name for p in pc.iterdir()) == ["282.json", "294.json", "296.json"]  # the stale shard is gone
     assert json.loads((pc / "294.json").read_text()) == {"29401": [-79.93543, 32.77931], "29403": [-79.946, 32.8035]}
     assert json.loads((pc / "282.json").read_text()) == {"28202": [-80.8442, 35.2272]}
+    # a region clipped to a shape (hah/area.py) keeps only the ZIPs inside it
+    stats = build_zip_codes(z, tmp_path / "out", [-83.9, 31.6, -78.0, 35.7], within=lambda lon, lat: lat > 34)
+    assert stats == {"postcodes": 2, "outwards": 2}
+    assert sorted(p.name for p in pc.iterdir()) == ["282.json", "296.json"]

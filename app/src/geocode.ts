@@ -8,7 +8,7 @@
  */
 
 import type { LngLat, RegionManifest } from "@homearea/engine";
-import { formatPoint, inBBox, parsePlace, recoverPlusCode } from "./coords";
+import { formatPoint, inRegion, parsePlace, recoverPlusCode } from "./coords";
 
 /** 2 for a number on the map, 1 for one placed along its block (Census ranges), 0 for none */
 const numberRank = (n: { approx: boolean } | null) => (n ? (n.approx ? 1 : 2) : 0);
@@ -175,6 +175,8 @@ export interface GeocoderOptions {
   find?: FindMeta;
   /** the region's box: points outside it are shown but can't be chosen */
   bbox?: [number, number, number, number];
+  /** where in the box the region has data (the manifest's `area`): points outside it can't be chosen either */
+  area?: [number, number][];
   /** the region's middle, for completing short Plus Codes */
   centre?: LngLat;
   /** the admin table's path (the manifest's `geocode.admin`), where the region has one */
@@ -229,7 +231,7 @@ export const STREET_WORDS: Record<string, string> = table({
 const GENERIC_STREET = new Set(
   ("street road avenue boulevard drive lane court place highway parkway circle terrace square crescent gardens " +
     "grove close way trail crossing expressway freeway walk row hill park view mews rise green loop run path pike " +
-    "alley north south east west northeast northwest southeast southwest old new the upper lower great little us sc " +
+    "alley north south east west northeast northwest southeast southwest old new the upper lower great little us " +
     // Welsh kinds of street come first ("Heol y Deri"): never the word to look one up by
     "state route county of heol ffordd stryd lon rhodfa").split(" "),
 );
@@ -302,6 +304,9 @@ const ORDINALS = table(
       .map((w, i) => [w, `${i + 1}${i + 1 === 1 ? "st" : i + 1 === 2 ? "nd" : i + 1 === 3 ? "rd" : "th"}`]),
   ),
 );
+
+/** The other way: "9th" is filed under "ninth" where a source spells the street out. */
+const SPELLED_ORDINALS = table(Object.fromEntries(Object.entries(ORDINALS).map(([word, numeral]) => [numeral, word])));
 
 export const streetWords = (text: string): string[] =>
   normalise(text)
@@ -448,6 +453,7 @@ export class Geocoder {
   private readonly zip: boolean;
   private readonly kindLabel: Record<string, string>;
   private readonly state?: StateNames;
+  private readonly stateWord: string | null;
   constructor(
     private readonly base: string,
     private readonly fetchFn: typeof fetch = (...a) => fetch(...a),
@@ -457,6 +463,32 @@ export class Geocoder {
     this.kindLabel = opts.locale === "en-US" ? table({ ...KIND_LABEL, neighbourhood: "Neighborhood" }) : KIND_LABEL;
     // data built before 2026-12-03 doesn't name its state; the only US region then was South Carolina
     this.state = opts.state ?? (this.zip ? { name: "South Carolina", abbr: "SC" } : undefined);
+    this.stateWord = this.state ? normalise(this.state.abbr) : null;
+  }
+
+  /** Set on the copy `search` makes of itself when the query names the home state ("…, NC"). */
+  private readonly homeTyped: boolean = false;
+
+  /** where a point can be chosen: the region's box, and its area when it has one */
+  private get region(): { bbox: [number, number, number, number]; area?: [number, number][] } | null {
+    return this.opts.bbox ? { bbox: this.opts.bbox, area: this.opts.area } : null;
+  }
+
+  /**
+   * What an away place's rank counts for: a fraction (a tie goes to the place at home), or, when
+   * the home state was typed, less than any place at home that fits as well ("Conway, NC" is the
+   * town in North Carolina, not the city of that name 30 miles into South Carolina).
+   */
+  private awayRank(rank: number): number {
+    return this.homeTyped ? -1e8 : rank * AWAY_RANK;
+  }
+
+  /**
+   * A word that says what kind of street it is or which way, never which street: GENERIC_STREET,
+   * and the home state's letters ("SC 34", "NC 54": state highways are named that way).
+   */
+  private generic(w: string): boolean {
+    return GENERIC_STREET.has(w) || w === this.stateWord;
   }
 
   private adminP?: Promise<(AdminInfo | undefined)[]>;
@@ -594,7 +626,7 @@ export class Geocoder {
       // the kind asked for, with every other word in its name ("Bath uni" is University of Bath):
       // as good as a name typed from its start
       if (hinted && e[1] === hinted && fit === 1 && tokens.every((t) => STOP.has(t) || streetWords(e[0]).some((w) => w.startsWith(t)))) fit = 2;
-      const rank = area?.away ? e[4] * AWAY_RANK : e[4];
+      const rank = area?.away ? this.awayRank(e[4]) : e[4];
       out.push({ result: this.nameResult(e, area), score: fit * 1e9 + (hinted && e[1] === hinted ? 5e8 : 0) + rank + this.closeness([e[2], e[3]], around) - extraPenalty(all, e[0]) });
     }
     // nothing at all: a typo? ("Charelston", "Middlesborough", "StokeonTrent"). Names with the
@@ -612,7 +644,7 @@ export class Geocoder {
           for (const n of prepared[i].compact) if (Math.abs(n.length - want.length) <= most) d = Math.min(d, editDistance(want, n, most));
           if (d <= most) {
             const area = e[7] !== undefined ? areas[e[7]] : undefined;
-            const rank = area?.away ? e[4] * AWAY_RANK : e[4];
+            const rank = area?.away ? this.awayRank(e[4]) : e[4];
             out.push({ result: this.nameResult(e, area), score: 1e9 - d * 1e8 + rank + this.closeness([e[2], e[3]], around) });
           }
         }
@@ -638,12 +670,24 @@ export class Geocoder {
   }
 
   /**
+   * `leaves` for a word in every spelling it is filed under. Typed words become numerals
+   * ("ninth" is "9th", as OpenStreetMap usually has it), but a street the data spells out
+   * ("Ninth Street", "Second Avenue") is filed under the word: both shards hold rows for it.
+   */
+  private async leavesOf(keysPath: string, word: string): Promise<{ keys: string[]; count: number } | null> {
+    const spelled = SPELLED_ORDINALS[word];
+    const [a, b] = await Promise.all([this.leaves(keysPath, word), spelled ? this.leaves(keysPath, spelled) : null]);
+    if (!a || !b) return a ?? b;
+    return { keys: [...new Set([...a.keys, ...b.keys])], count: a.count + b.count };
+  }
+
+  /**
    * The rows filed under the rarest of `words`, and the next rarest (a row isn't filed under its
    * town, so when the rarest word is a town the next one holds the match). Rows from both are
    * returned together, once each.
    */
   private async rows<T extends unknown[]>(keysPath: string, rowsPath: string, words: string[], tries = 2): Promise<T[]> {
-    const found = (await Promise.all([...new Set(words)].map((w) => this.leaves(keysPath, w))))
+    const found = (await Promise.all([...new Set(words)].map((w) => this.leavesOf(keysPath, w))))
       .filter((l): l is { keys: string[]; count: number } => !!l)
       .sort((a, b) => a.count - b.count)
       .slice(0, tries);
@@ -705,7 +749,7 @@ export class Geocoder {
           // University" is the University of Warwick before a university building called Warwick
           Math.min(contextFit(own, e, town), kindTyped ? 2 : 3) * 1e9 +
           (kindTyped ? 1e8 : 0) +
-          (area?.away ? e[4] * AWAY_RANK : e[4]) +
+          (area?.away ? this.awayRank(e[4]) : e[4]) +
           this.closeness([e[2], e[3]], around) -
           extraPenalty(own, e[0]),
       });
@@ -739,7 +783,7 @@ export class Geocoder {
     // "Bank Foot station", "Gipsy Hill station": a kind of place, not a street, unless one is named
     if (!parsed && street.some((w) => KIND_HINTS[w]) && !types.length) return [];
     const usable = street.filter((w) => (w.length >= 3 || /^\d+$/.test(w)) && !STOP.has(w));
-    const core = usable.filter((w) => !GENERIC_STREET.has(w));
+    const core = usable.filter((w) => !this.generic(w));
     // "185 park cir branchville": with commas missing, the only core word may be the town, so
     // words like "park" and "hill" are looked up too (never kinds of street or directions)
     const keyWords = core.length ? [...core, ...usable.filter((w) => STREETISH.has(w) && core.length < 3)] : usable;
@@ -767,9 +811,9 @@ export class Geocoder {
         // without commas, a town comes after the street ("main st columbia"), never before it
         // ("Holland Park School" is not School Field in a hamlet called Holland)
         const lastInName = Math.max(...inName.map((t) => street.lastIndexOf(t)));
-        const before = parsed?.rest.length ? [] : street.filter((t, i) => i < lastInName && !inName.includes(t) && !STOP.has(t) && !GENERIC_STREET.has(t) && !KIND_HINTS[t]);
+        const before = parsed?.rest.length ? [] : street.filter((t, i) => i < lastInName && !inName.includes(t) && !STOP.has(t) && !this.generic(t) && !KIND_HINTS[t]);
         if (before.length) return null;
-        const keep = (t: string) => !STOP.has(t) && !GENERIC_STREET.has(t) && !KIND_HINTS[t];
+        const keep = (t: string) => !STOP.has(t) && !this.generic(t) && !KIND_HINTS[t];
         const leftOfStreet = street.filter((t) => !inName.includes(t)).filter(keep);
         // what's left to say where: the street part's leftover words (no commas: "main st
         // columbia"), and each part after a comma ("…, Whitchurch, Cardiff")
@@ -878,7 +922,7 @@ export class Geocoder {
     const checked = new Set([...all].filter((w) => w.length >= 5 && !/\d/.test(w)).sort((a, b) => b.length - a.length).slice(0, 3));
     let changed = false;
     const fixWord = async (w: string): Promise<string> => {
-      if (!checked.has(w) || STOP.has(w) || STREET_WORDS[w] || GENERIC_STREET.has(w)) return w;
+      if (!checked.has(w) || STOP.has(w) || STREET_WORDS[w] || this.generic(w)) return w;
       const most = w.length >= 8 ? 2 : 1;
       const type = [...STREET_TYPES].find((t) => t.length >= 4 && editDistance(w, t, 1) <= 1);
       if (type) {
@@ -1016,13 +1060,13 @@ export class Geocoder {
     } else {
       // the numbers the other way round, or a longitude's minus sign forgotten ("34.0, 81.0" in
       // South Carolina): whichever reading falls on this region's map
-      const box = this.opts.bbox;
+      const region = this.region;
       const readings: LngLat[] = [p.at, ...(p.alt ? [p.alt] : []), ...(p.bare ? [[-p.at[0], p.at[1]] as LngLat] : [])];
-      at = (box && readings.find((r) => inBBox(r, box))) || p.at;
+      at = (region && readings.find((r) => inRegion(r, region))) || p.at;
       label = p.label;
     }
     if (!at) return null;
-    const outside = !!this.opts.bbox && !inBBox(at, this.opts.bbox);
+    const outside = !!this.region && !inRegion(at, this.region);
     detail ??= label ? `Pinned place, ${formatPoint(at)}` : "Coordinates";
     return [{ label: label ?? formatPoint(at), detail, kind: "point", at, ...(outside ? { outside } : {}) }];
   }
@@ -1039,6 +1083,12 @@ export class Geocoder {
     const pt = await this.point(raw, around);
     if (pt) return pt;
     const q = cleanQuery(raw, this.state);
+    // the home state typed: the same search, with places over the state line after those in it
+    // (a copy, not a field set here: two searches at once each keep their own)
+    if (this.state && !this.homeTyped && q !== cleanQuery(raw)) {
+      const home: Geocoder = Object.assign(Object.create(this), { homeTyped: true });
+      return home.search(query, around, fixTypos);
+    }
     const results: PlaceResult[] = [];
     let nameQuery = q;
     if (this.zip) {
@@ -1176,6 +1226,7 @@ export function geocoderFor(manifest: RegionManifest, base: string, fetchFn?: ty
     locale: manifest.locale,
     find: manifest.geocode.find,
     bbox: manifest.bbox,
+    area: manifest.area,
     centre: manifest.defaultView?.center,
   });
 }

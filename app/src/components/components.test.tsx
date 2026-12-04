@@ -562,6 +562,12 @@ describe("Where are you looking?", () => {
     expect(targetChip(sc.search.targets[0], usManifest)).toBe("20 min bike ride to College of Charleston");
     expect(sc.search.filters).toEqual({ deprivation: {}, walkability: 70 });
     expect(exampleFor({ id: "us-sc", bbox: [-0.275, 52.56, -0.225, 52.59] })).toBeUndefined();
+    const nc = exampleFor({ id: "us-nc", bbox: [-84.9, 33.4, -75.2, 37.05] })!;
+    expect(nc.caption).toBe("Within a 20 minute bike ride of NC State University, very walkable");
+    expect(targetChip(nc.search.targets[0], usManifest)).toBe("20 min bike ride to NC State University");
+    expect(nc.search.filters).toEqual({ deprivation: {}, walkability: 70 });
+    expect(nc.image).not.toBe(sc.image);
+    expect(exampleFor({ id: "us-nc", bbox: [-83.9, 31.6, -78.0, 35.7] })).toBeUndefined(); // Raleigh is not on South Carolina's map
   });
 });
 

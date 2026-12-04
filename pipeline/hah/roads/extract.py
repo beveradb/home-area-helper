@@ -57,24 +57,47 @@ def prefilter(pbf: Path, out: Path) -> Path:
     return out
 
 
-def merge_and_clip(pbfs: list[Path], bbox: list[float], out: Path) -> Path:
+def snapshot(pbf: Path) -> str:
+    """When the extract was cut from the planet (Geofabrik writes it in the header), or ""."""
+    r = subprocess.run(["osmium", "fileinfo", "-g", "header.option.osmosis_replication_timestamp", str(pbf)],
+                       capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else ""
+
+
+def merge_and_clip(pbfs: list[Path], bbox: list[float], out: Path, polygon: Path | None = None) -> Path:
     """Merge several OSM extracts and keep what lies in ``bbox`` (west, south, east, north):
     a region plus a margin across its borders, so journeys can start or end over the line.
+    With ``polygon`` (a GeoJSON file, see ``hah/area.py``) the clip is to that shape instead,
+    and administrative boundaries that cross its edge are kept whole (``admin.py`` can then say
+    which state a place over the line is in).
+    The extracts must be the same day's (see ``snapshot``).
     Cached at ``out``; rebuilt when any input is newer. The merged intermediate is removed."""
-    for pbf in pbfs:
+    inputs = [*pbfs, *([polygon] if polygon else [])]
+    for pbf in inputs:
         if not pbf.exists():
             raise FileNotFoundError(pbf)
-    if out.exists() and out.stat().st_size > 0 and all(out.stat().st_mtime >= p.stat().st_mtime for p in pbfs):
+    if out.exists() and out.stat().st_size > 0 and all(out.stat().st_mtime >= p.stat().st_mtime for p in inputs):
         return out
     if shutil.which("osmium") is None:
         raise RuntimeError("osmium-tool is required (brew install osmium-tool)")
+    # Extracts cut on different days hold different versions of the things on their shared
+    # borders, and osmium then stops with "Node ID twice in input": say which to refresh.
+    cut = {p.name: snapshot(p) for p in pbfs}
+    if len({t for t in cut.values() if t}) > 1:
+        raise RuntimeError("these extracts are from different days and can't be merged: "
+                           + ", ".join(f"{n} ({t})" for n, t in cut.items())
+                           + ". Delete the older ones from the cache so they download again.")
     out.parent.mkdir(parents=True, exist_ok=True)
     merged = out.with_name(out.name.replace(".osm.pbf", "") + ".merged.tmp.osm.pbf")
     clipped = out.with_name(out.name.replace(".osm.pbf", "") + ".clip.tmp.osm.pbf")
     try:
         subprocess.run(["osmium", "merge", "--overwrite", "-o", str(merged), *map(str, pbfs)], check=True)
-        subprocess.run(["osmium", "extract", "--overwrite", "--bbox", ",".join(str(v) for v in bbox),
-                        "-o", str(clipped), str(merged)], check=True)
+        # A shape reaches into several neighbours, and the default clip cuts their boundaries where
+        # they leave it: no "South Carolina" for Rock Hill to be in. The smart strategy keeps every
+        # boundary relation that touches the shape whole (its outline only, nothing inside it).
+        clip = (["--polygon", str(polygon), "--strategy", "smart", "-S", "types=boundary"] if polygon
+                else ["--bbox", ",".join(str(v) for v in bbox)])
+        subprocess.run(["osmium", "extract", "--overwrite", *clip, "-o", str(clipped), str(merged)], check=True)
         clipped.replace(out)  # atomic: a half-written extract never looks cached
     finally:
         merged.unlink(missing_ok=True)
