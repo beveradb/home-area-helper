@@ -104,7 +104,9 @@ a day: most of the time goes on downloads, the address points, and measuring sea
    corners drawn around the state and its margin (`hah/area.py`). Check it with a list of
    places that must be in and out (`tests/test_us_nc.py`). List the Geofabrik extracts the
    area touches. **All of them must be the same day's download** (delete the cached ones and
-   let the build fetch all of them again, or `merge_and_clip` refuses).
+   let the build fetch all of them again, or `merge_and_clip` refuses). A region with an
+   `area` keeps its neighbours' boundaries whole, so places over the line know their state
+   ("Rock Hill, SC"); a region clipped to a box doesn't.
 3. **Copy `us_sc.py`** (or `us_nc.py`, for a state with an `area`) and change `STATE` (id
    `us-xx`, name, FIPS code, zone code, bbox or area, default view, extracts, basemap max zoom)
    and `ADDRESS_POINTS` (the file, its geodatabase and layer, `city_fields` if the state fills
@@ -146,7 +148,9 @@ a day: most of the time goes on downloads, the address points, and measuring sea
    `docs/roadmap/`, coverage in `PRODUCT.md`.
 10. **Publish, then ship the app:** `uv run hah publish us-xx` first (the app shows whatever
     `regions.json` lists, and the named cases, corpus and journeys for the new state need its
-    data live), then merge. Check the R2 budget in `docs/roadmap/05-new-regions.md`.
+    data live), then merge. Check the R2 budget in `docs/roadmap/05-new-regions.md`: a state
+    with its address points is 400 to 600 MB a version as stored (South Carolina 392 MB, North
+    Carolina 582 MB), three versions are kept, and the free tier is 10 GB.
 
 What turned out wrong or missing in this page when North Carolina followed it: section 4 said
 to add the state's name to `COUNTRY_PART` in `geocode.ts` (it comes from the manifest); nothing

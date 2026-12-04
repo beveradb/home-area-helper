@@ -147,6 +147,12 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
   - Admin boundaries: present in both regions, but **an extract cuts boundaries at its edge**:
     neighbour states' counties are often missing in the SC region, so out-of-state rows have
     only a county or nothing (`docs/sessions/2026-Q4/2026-12-03-search-quality.md`).
+    **Fixed for regions clipped to a ring (North Carolina, 2026-12-04):** `osmium extract
+    --strategy smart -S types=boundary` keeps every boundary relation that touches the ring
+    whole, so all four neighbouring states and their counties are named ("Rock Hill, SC" works),
+    for 0.9 MB more extract; `build_find(within=…)` then drops the few places that come along
+    from beyond the ring. South Carolina's region still has the gap until its extract is
+    re-clipped the same way (give it an `area`, or pass the strategy for a box too).
 - **Gotchas:**
   - A region that crosses a border needs several extracts merged and clipped
     (`roads/extract.py` `merge_and_clip`); the roads go 30 miles past the state line, zones stop at it.
@@ -504,8 +510,19 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
   and Ashe County (rural, Blue Ridge mountains; 20,480 rows). The corpus's 600 North Carolina
   addresses come from them alone (`ADDRESS_POINTS.hold_out`). Wake and Mecklenburg, the
   most-searched counties, keep their points.
-- **Evidence (2026-12-04):** ⟦NCEVIDENCE⟧
-- **Gotchas:** five counties are partly from non-NG911 sources (the service's metadata, read
+- **Evidence (2026-12-04):** 6,222,075 rows read into the index (91,709 held out),
+  beside 1,645,082 OSM addresses and 2.4M Census block sides, on 603,526 street rows. Against a
+  build without them: the held-out key is unchanged at 84% (87% in the first five), as it must
+  be; on 600 addresses from the other 98 counties, first result right goes from 84% to 98%,
+  "on the house" from 98 to 583 of 600, within 50 m from 226 to 557. Cost: the address index
+  grows from 76 to 110 MB as stored (10,409 to 13,953 files, largest 1.95 MB), a cold address
+  search downloads 110 kB at the median (was 101), and the geocode step takes 6 min 26 s and
+  6.7 GB (was 3 min 53 s and 3.4 GB). Full table in `ACCURACY.md`.
+- **Gotchas:** numbered highways are spelled in full ("NORTH CAROLINA HIGHWAY" "16", 92,000
+  rows; "UNITED STATES HIGHWAY", 48,000), which is neither OSM's "NC-16" nor the Census's "State
+  Hwy 16": three rows for one road, and the register's spelling is not what anyone types
+  (`ACCURACY.md`, "Numbered highways"). Ordinals are spelled out ("NINTH STREET") where OSM has
+  "9th Street": the app now reads both shards. Five counties are partly from non-NG911 sources (the service's metadata, read
   2026-12-03); 3 rows are filed under "SEVIER" (Tennessee); 50 rows have no postal community.
   The points also cover nothing over the state line: the 30-mile margin in South Carolina,
   Virginia, Tennessee and Georgia has OSM's addresses and Census ranges only (South Carolina's

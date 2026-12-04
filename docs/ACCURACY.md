@@ -51,7 +51,7 @@ _Generated 2026-11-28 by `npm run bench:accuracy` against data version 2026-11-2
 
 ## United States (unmeasured)
 
-South Carolina (`us-sc`) is built with the `us` road profile (`pipeline/hah/roads/profiles.py`):
+South Carolina (`us-sc`) and North Carolina (`us-nc`) are built with the `us` road profile (`pipeline/hah/roads/profiles.py`):
 default drive speeds from typical posted limits (motorway 105 km/h down to residential
 40 km/h), no tuning file, engine defaults. **None of it is measured.** There are no US
 reference isochrones yet, so US driving accuracy is unknown; the Great Britain figures above
@@ -128,6 +128,97 @@ without commas 93%, number and street only 87%, ZIP codes 100%; Sumter 277 of 30
 Williamsburg 256 of 300. The held-out counties can't show a gain (they get no points), only that
 nothing got worse; GB's index is unchanged. A cold address search downloads 85 kB gzipped at the
 median (was 79 kB), 268 kB at the 90th percentile (was 240 kB), 776 kB at most (was 1,046 kB).
+
+### 2026-12-04: North Carolina's first build, and three fixes it found
+
+North Carolina (`us-nc`) was measured before anything shipped, as `TESTING.md` asks: an answer
+key first, then the sources. The key is 880 cases (`app/corpus/search/us-nc.jsonl`): 600 addresses
+from AddressNC in the two counties held out of the index (Wayne: Goldsboro, an air base and
+farmland; Ashe: rural, in the Blue Ridge), 240 place cases from the Census place gazetteer
+(a list OpenStreetMap's names didn't come from), and 40 ZIP codes (a weak key: the gazetteer is
+also the index).
+
+| North Carolina, local build of 2026-12-04 | First result right | In the first five | Empty | Median distance |
+|---|---|---|---|---|
+| Google's pasted address (150) | 78% | 83% | 1 | 0.10 km |
+| Address with town (150) | 79% | 83% | 1 | 0.10 km |
+| Typed without commas (150) | 81% | 84% | 4 | 0.10 km |
+| Number and street only (150; judged on the first five) | 80% | 80% | 0 | 0.20 km |
+| ZIP codes (40) | 100% | 100% | 0 | 0 km |
+| Cities, towns and villages, bare (80; first five) | 100% | 100% | 0 | 0.58 km |
+| …with ", NC" (80) | 98% | 100% | 0 | 0.55 km |
+| Census-designated places, bare (40; first five) | 85% | 85% | 1 | 1.05 km |
+| …with ", NC" (40) | 75% | 85% | 1 | 1.05 km |
+| **All (880)** | **84%** | **87%** | 8 | 0.16 km |
+
+Wayne County 248 of 300 addresses right, Ashe County 229 of 300. The floors in
+`thresholds.json` are these scores less two points.
+
+What the misses are (123 addresses): 46 land 0.3 to 1 km away (a number placed along a long
+rural road by the Census ranges: the mountains are where that estimate is worst); 19 are 1 to
+5 km out; 24 are a number and street with no town, answered by a street of the same name in
+another county (in the app the map view settles that); 28 with a town are more than 5 km out,
+mostly streets neither OpenStreetMap nor the Census has in those counties (new subdivisions,
+private lanes) and some whose postal town the index doesn't connect to the street; 6 found
+nothing. Places (18 misses): small places that share a name with something bigger ("Kings
+Grant", "Northchase", "Pleasant Hill"), places whose own point is 2 to 5 km from the middle of
+their census outline ("Lake Waccamaw", "James City"), and one the index doesn't have ("Blue Clay
+Farms").
+
+**Numbered highways.** 43 of the 600 addresses (7%; 24 in Ashe) are on one. The register spells
+it "North Carolina Highway 16", the Census "State Hwy 16", OpenStreetMap "NC-16", "NC Highway
+16" or "N.C. 16", and each is a separate row in the index. The corpus writes them as people do
+("NC-16 S" in Google's shape, "NC Highway 16 South", "nc 16 s", "NC Hwy 16 S"): 25 of 43 are
+right. Written the register's way (`HAH_CORPUS_REGISTER_SPELLING=1`), 3 of 43 are, and the whole
+corpus scores 81%. Not fixed: one row per road, whatever its sources call it, is the next thing
+to do for rural addresses in both Carolinas.
+
+**The address points.** Held-out counties can't show what the points add (they get none), so the
+same comparison as South Carolina's: a build without them (`HAH_NO_ADDRESS_POINTS=1`) against
+the build with them, on the held-out key and on 600 addresses drawn from the other 98 counties
+(`app/corpus/search/reference/us-nc.jsonl`; an upper bound, as those answers are in the index).
+
+| | OSM + Census ranges | With AddressNC |
+|---|---|---|
+| Held-out key (880), first result right (top five) | 84% (87%) | 84% (87%) |
+| …number and street only | 82% | 80% (three cases: with 600,000 more streets in the index, a same-named street elsewhere comes first) |
+| Statewide reference (600): first result right (top five) | 84% (86%) | 98% (99%) |
+| …first answer on the house / "approximate position" / street or other / empty | 98 / 429 / 66 / 7 | 583 / 7 / 8 / 2 |
+| …first answer within 50 m | 226 | 557 |
+| Street rows / addr files / addr size (as stored) | 556,180 / 10,409 / 264 MB (76 MB) | 603,526 / 13,953 / 389 MB (110 MB) |
+| Largest addr file | `mill_` 1.59 MB | `main_` 1.95 MB |
+| Cold address search, download gzipped: median / p90 / max | 101 / 323 / 638 kB | 110 / 333 / 981 kB |
+| Geocode build time / peak memory | 3 min 53 s / 3.4 GB | 6 min 26 s / 6.7 GB |
+
+North Carolina's OpenStreetMap is better than South Carolina's to start with (1.65M addresses;
+84% statewide without any register), and the register still takes "on the house" from 98 to 583
+of 600 for 9 kB more per search at the median.
+
+**Three fixes the run found**, each a real search that failed, each now a named case in
+`search.data.test.ts` and a unit test:
+
+1. **A street spelled out was never looked up** (every region). Typing turns "Ninth" into "9th",
+   which is how OpenStreetMap usually writes it, and only the "9th" shard was read; a street the
+   data spells out ("Ninth Street" in AddressNC, "Second Avenue" in Hove) is filed under the
+   word. Both shards are read now. "715 Ninth St, Durham" went from the Census's estimate to the
+   door; "Second Avenue, Hove" from nothing to the street.
+2. **"Conway, NC" gave Conway, South Carolina.** A city 30 miles over the line outranked a
+   village at home even with the home state typed. With the home state typed, places over the
+   line now come after places at home that fit as well.
+3. **"Rock Hill, SC" found nothing in North Carolina's region**: the clip had cut the neighbours'
+   state boundaries, so no place over the line was in any state (`DATA.md`, "Neighbouring states
+   are named").
+
+Every region before and after this session's changes to shared code (local builds; Great
+Britain and South Carolina data unchanged):
+
+| Corpus | Before | After |
+|---|---|---|
+| Great Britain (987) | 86% (top five 89%) | 87% (89%): typed addresses 79% to 80%, roads 79% to 80% |
+| South Carolina, held-out counties (640) | 90% (90%) | 90% (90%): address with town 88% to 89% (top five 89% to 91%) |
+| North Carolina (880) | (new) | 84% (87%) |
+
+No kind fell in either existing region. US driving times remain unmeasured for both states.
 
 ## Tuning history
 
