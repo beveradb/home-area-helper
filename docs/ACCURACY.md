@@ -218,7 +218,9 @@ Britain and South Carolina data unchanged):
 | South Carolina, held-out counties (640) | 90% (90%) | 90% (90%): address with town 88% to 89% (top five 89% to 91%) |
 | North Carolina (880) | (new) | 84% (87%) |
 
-No kind fell in either existing region. US driving times remain unmeasured for both states.
+No kind fell in either existing region, and their data is untouched: South Carolina's geocode
+step, rebuilt with this session's pipeline code, came out byte for byte the same as the existing
+build (all 16,801 files). US driving times remain unmeasured for both states.
 
 ## Tuning history
 
