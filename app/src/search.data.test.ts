@@ -8,10 +8,14 @@
  * Add a case whenever a real search fails: each one is a person's real query.
  */
 import type { RegionManifest, RegionsIndex } from "@homearea/engine";
-import { beforeAll, describe, expect, test } from "vitest";
+import { beforeAll, describe, expect, test, vi } from "vitest";
 import { geocoderFor, type PlaceResult } from "./geocode";
 
 const DATA = process.env.HAH_DATA_URL;
+
+// Each case fetches several files from the data host. The default 5 s was enough until one slow
+// fetch from a GitHub runner failed the live checks and paged Andrew for nothing (2026-12-04).
+vi.setConfig({ testTimeout: 30_000 });
 
 interface Case {
   q: string;
