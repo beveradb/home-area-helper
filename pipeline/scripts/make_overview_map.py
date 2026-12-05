@@ -27,19 +27,13 @@ from shapely.geometry import MultiPolygon, Polygon, box, shape
 from shapely.ops import unary_union
 
 sys.path.insert(0, ".")
-from hah.sources import Source, cache_dir, fetch  # noqa: E402
+from hah.sources import cache_dir, fetch  # noqa: E402
+from scripts.make_area import COUNTRIES  # noqa: E402
 from scripts.make_home_outline import states as census_states  # noqa: E402
-
-COUNTRIES = Source(
-    key="world/ne_10m_admin_0_countries.zip",
-    url="https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip",
-    licence="Public domain (Natural Earth terms of use)",
-    attribution="Made with Natural Earth",
-)
 
 OUT = Path(__file__).resolve().parents[2] / "app/src/data/overview-map.json"
 # what the map can ever show: North America and Europe, with room around them
-FRAME = (-140.0, 0.0, 50.0, 76.0)
+FRAME = (-140.0, -35.0, 60.0, 78.0)
 UNITS = 10  # map units per degree of longitude
 TOL_LAND = 3.0  # how far a simplified coast may stray, in map units (about 0.3°)
 TOL_FINE = 1.0  # for the states and regions people press (0.1°)
