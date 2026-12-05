@@ -120,7 +120,8 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
   North Carolina (2026-12-04) merges five: `{north-carolina,south-carolina,georgia,tennessee,virginia}-latest.osm.pbf`
   (432, 167, 359, 192 and 430 MB), clipped to a ring around the state (`STATE["area"]`,
   `hah/area.py`) into `us/us-nc-buffered.osm.pbf` (684 MB).
-  Texas (`us/texas-latest.osm.pbf`, 729 MB) is cached for walkability calibration only.
+  Texas (`us/texas-latest.osm.pbf`, 730 MB) is now a region's own extract (with Oklahoma, New
+  Mexico, Louisiana and Arkansas), and still the walkability calibration's.
   Sources: `OSM_GB` in `pipeline/hah/regions/gb.py`, each state's `extracts` in `regions/us_*.py` (`osm_extract` in `regions/us_state.py`).
 - **Update:** daily. We refresh monthly at most: delete the cached file to force a download
   (`OPERATIONS.md`). Derived caches next to it (`*.highways.osm.pbf`, `*.pois.osm.pbf`, and
@@ -565,7 +566,13 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
   Corpus Christi source either. Those places keep OSM's addresses and the Census ranges.
 - **Held out:** McLennan County (Waco, Baylor; 109,235 points) and Milam County (rural; 10,992
   points). The corpus's 600 Texas addresses come from them alone.
-- **Evidence:** see `ACCURACY.md` (Texas, 2026-12-04) and the numbers in `DATA.md`.
+- **Evidence (2026-12-04):** 12,020,243 points read into the index (120,227 held out), beside
+  1.8M OSM addresses and 3.2M Census block sides, on 897,062 street rows; 78% of points carry a
+  ZIP, 90% a town. On 600 addresses from the other 252 counties (in the index, so an upper
+  bound) first result right is 98%; in the held-out counties, which have only OSM and the
+  ranges, 85% in McLennan and 46% in rural Milam (`ACCURACY.md`). The address index is 169 MB as
+  stored (18,362 files, largest 2.31 MB); the geocode step takes 11 minutes and the build 9.3 GB
+  at its peak.
 - **Status:** in use from Texas's first build (2026-12-04), and the answer key.
 
 ### Natural Earth admin-0 countries

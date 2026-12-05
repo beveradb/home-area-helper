@@ -14,8 +14,14 @@ Carolina), roads clipped to a ring around the state rather than its rectangle, t
 address points (AddressNC, 6.3M rows, "free and unrestricted use") with two counties held out
 as the answer key, and a scored corpus of 880 queries (84% first result right, 87% in the first five). Sources, sizes and spot checks:
 `docs/DATA.md` "North Carolina"; what the run corrected in the instructions:
-`docs/ADDING-A-REGION.md`. Next states: Georgia has no statewide address points (it would ship
-on OSM and Census ranges); Virginia and Tennessee are unresearched.
+`docs/ADDING-A-REGION.md`.
+
+**Texas** (`us-tx`, `/us/tx`) followed on the same day, as the first of Andrew's ten (Texas,
+California, New York, then the Netherlands and the rest of Europe): every US state is now one
+`UsState` (`regions/us_state.py`), the ring is drawn by `scripts/make_area.py`, the address
+points are TxGIO's StratMap file (12.1M, CC0), and the corpus scores 72% first right (85% in
+Waco's county, 46% in rural Milam with no points; 98% where the points are). About 0.9 GB a
+version as stored. Details: `docs/DATA.md` "Texas", `docs/ACCURACY.md`.
 
 The architecture supports it (region adapters plus a manifest the app reads); the adapter
 contract is in `docs/ADDING-A-REGION.md`.
@@ -218,6 +224,7 @@ about $0.35 a month above the free tier with two versions kept.
 | South Carolina (roads measured, rest estimated; 2026-11-29) | about 170 MB at basemap z12 (roads 108, basemap 39, geocode under 10, walkability under 10, zones about 3); about 320 MB at z14 | 0.5–1.0 GB |
 | South Carolina (measured 2026-12-04, build `2026-12-03b`: z13 basemap, the search index, 911 address points) | 392 MB (roads 152, basemap 140, addresses 71, named things 18, walkability 9, zones 3) | 1.2 GB |
 | North Carolina (measured 2026-12-04) | 582 MB (basemap 235, roads 194, addresses 110, named things 24, walkability 12, zones 6) | 1.75 GB |
+| Texas (measured 2026-12-04) | about 900 MB (basemap 344, roads 317, addresses 169, named things 34, walkability 17, zones 11) | 2.7 GB (1.8 GB at the two versions now kept) |
 | Whole USA (extrapolated from 12.3 GB of OSM at SC's ratio) | 8–10 GB | 25–30 GB, about $0.30–0.45 a month |
 
 **As of 2026-12-04 the estimate above is out of date.** The search index and the address points

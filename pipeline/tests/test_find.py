@@ -1,3 +1,4 @@
+import pytest
 import json
 
 from hah.find import (FIND_META, build_find, classify_poi, collect, finish_pois, group_streets, key_words,
@@ -269,3 +270,15 @@ def test_a_stop_word_is_not_a_lighter_word(tmp_path):
     write_sharded(rows, lambda r: street_key_words(r[0]), tmp_path / "addr", trim=False, cap=5_000)
     creek = next(p for p in (tmp_path / "addr").glob("cre*.json"))
     assert any(r[0] == "Creek and Road" for r in json.loads(creek.read_text()))
+
+
+def test_an_areas_point_is_the_middle_of_its_largest_piece():
+    from hah.find import middle_of_largest, ring_area
+
+    campus = [(-97.74, 30.28), (-97.73, 30.28), (-97.73, 30.29), (-97.74, 30.29)]  # big
+    tract = [(-97.78, 30.28), (-97.779, 30.28), (-97.779, 30.281)]  # small, listed first
+    assert ring_area(campus) > ring_area(tract)
+    lon, lat = middle_of_largest([tract, campus])
+    assert (round(lon, 3), round(lat, 3)) == (-97.735, 30.285)
+    assert middle_of_largest([[], tract]) == pytest.approx((-97.7793333, 30.2803333))
+    assert middle_of_largest([]) is None

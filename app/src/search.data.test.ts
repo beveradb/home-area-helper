@@ -125,6 +125,43 @@ const CASES: Record<string, Case[]> = {
     // a longitude's minus sign forgotten
     { q: "35.7796, 78.6382", expect: { kind: "point" }, near: [-78.6382, 35.7796], km: 0.05 },
   ],
+  // 2026-12-04, Texas's first build. Addresses are city halls' and landmarks' own, checked
+  // against the state's address points (StratMap, TxGIO)
+  "us-tx": [
+    // the cities
+    { q: "houston", expect: { label: "Houston", kind: "city" } },
+    { q: "dallas", expect: { label: "Dallas", kind: "city" } },
+    { q: "austin", expect: { label: "Austin", kind: "city" } },
+    { q: "San Antonio", expect: { label: "San Antonio", kind: "city" } },
+    { q: "El Paso, TX", expect: { label: "El Paso" }, near: [-106.49, 31.76], km: 6 },
+    { q: "Fort Worth", expect: { label: "Fort Worth" }, near: [-97.33, 32.75], km: 6 },
+    { q: "Lubbock", expect: { label: "Lubbock" }, near: [-101.85, 33.58], km: 6 },
+    // (no address points for Corpus Christi: the place itself still comes first)
+    { q: "Corpus Christi", expect: { label: "Corpus Christi" }, near: [-97.4, 27.8], km: 6 },
+    { q: "Galveston", expect: { label: "Galveston" }, near: [-94.79, 29.3], km: 6 },
+    { q: "South Padre Island", expect: { label: "South Padre Island" }, near: [-97.17, 26.1], km: 6 },
+    { q: "Marfa", expect: { label: "Marfa" }, near: [-104.02, 30.31], km: 5 },
+    { q: "Harris County", expect: { label: "Harris County", kind: "county" } },
+    // universities, by the names people use; a campus is the middle of its main grounds, not of
+    // an outlying tract (UT's first ring is 4 km west)
+    { q: "UT Austin", expect: { label: "University of Texas at Austin", kind: "university" }, near: [-97.735, 30.285], km: 2 },
+    { q: "Texas A&M University", expect: { label: "Texas A&M University" }, near: [-96.34, 30.61], km: 6 },
+    { q: "Rice University", expect: { label: "Rice University" }, near: [-95.4, 29.717], km: 2 },
+    { q: "Baylor University", expect: { label: "Baylor University" }, near: [-97.115, 31.548], km: 3 },
+    { q: "Houston Methodist Hospital", expect: { label: "Houston Methodist Hospital", kind: "hospital" }, near: [-95.399, 29.71], km: 1 },
+    { q: "DFW airport", expect: (r) => /Dallas\/Fort Worth International Airport/.test(r.label), near: [-97.04, 32.9], km: 5 },
+    { q: "IAH", expect: (r) => /George Bush Intercontinental/.test(r.label), near: [-95.34, 29.98], km: 5 },
+    // city halls and a landmark, as their websites give them
+    { q: "1500 Marilla St, Dallas, TX 75201", expect: { label: "1500 Marilla Street", kind: "address" }, near: [-96.7968, 32.7763], km: 0.3 },
+    { q: "901 Bagby St, Houston, TX 77002", expect: { label: "901 Bagby Street", kind: "address" }, near: [-95.3694, 29.7602], km: 0.3 },
+    { q: "300 Alamo Plaza, San Antonio, TX 78205", expect: { label: "300 Alamo Plaza", kind: "address" }, near: [-98.4861, 29.4257], km: 0.3 },
+    { q: "1100 Congress Ave, Austin, TX 78701", expect: { label: "1100 Congress Avenue" }, near: [-97.7404, 30.2747], km: 0.4 },
+    { q: "Alamo Mission", expect: { label: "Alamo Mission" }, near: [-98.4861, 29.4257], km: 0.5 },
+    { q: "78701", expect: { label: "78701", kind: "postcode" } },
+    { q: "TX 77002", expect: { label: "77002", kind: "postcode" } },
+    // a neighbour state typed: places over the line know their state
+    { q: "Shreveport, LA", expect: { label: "Shreveport" }, near: [-93.75, 32.51], km: 6 },
+  ],
   gb: [
     { q: "PE1 1QL", expect: { kind: "postcode" } },
     { q: "edinburgh waverley", expect: { label: "Edinburgh Waverley" } },

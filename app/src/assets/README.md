@@ -14,6 +14,10 @@
   very walkable: Raleigh from the university to downtown, and College Park), taken 2026-12-04
   from the us-nc data build of that day, in the same way and at the same size. Map data ©
   OpenStreetMap contributors; basemap by Protomaps.
+- `example-us-tx.jpg`: the same for Texas (20 minute bike ride to the University of Texas at
+  Austin, very walkable: from Hyde Park down through the campus to downtown), taken 2026-12-04
+  from the us-tx data build of that day, in the same way and at the same size. Map data ©
+  OpenStreetMap contributors; basemap by Protomaps.
 
 To retake one without the live site: serve the build (`docs/ADDING-A-REGION.md`, step 6), run
 the app against it on its own port (`VITE_DATA_URL=http://localhost:<port> npx vite --port 5180`),
