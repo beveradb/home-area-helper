@@ -175,30 +175,33 @@ export function OverviewMap({ regions }: { regions: RegionEntry[] }) {
     () => (data ? Object.keys(data.countries).filter((c) => COUNTRIES[c] && regions.some((r) => r.id.includes("-") && countryOf(r.id) === c)) : []),
     [data, regions],
   );
-  // the regions drawn at this level: whole countries at the first, the country's parts at the second
-  const shown = useMemo(() => {
-    if (!data) return [];
-    const here = regions.filter((r) => (level ? r.id.includes("-") && countryOf(r.id) === level : !split.includes(countryOf(r.id))));
-    return here.map((r) => ({ r, d: shapeFor(data, r.id) })).filter((x): x is { r: RegionEntry; d: string } => !!x.d);
-  }, [data, regions, level, split]);
-  const covered = useMemo(() => new Set(shown.map((x) => x.r.id)), [shown]);
-  // states away from the country's shape (Alaska): land at the first level, saying so when pressed
+  // states away from the country's shape (Alaska): not in it at the first level, so drawn there
+  // on their own, as land (saying so when pressed) or, once published, as a region
   const apart = useMemo(() => {
     const us = data?.countries.us?.[1];
-    if (!data || !us) return [];
-    return Object.entries(data.states).filter(([, [, d]]) => {
+    if (!data || !us) return new Set<string>();
+    const out = Object.entries(data.states).filter(([, [, d]]) => {
       const [x0, y0, x1, y1] = pathBounds(d);
       return x1 < us[0] || x0 > us[2] || y1 < us[1] || y0 > us[3];
     });
+    return new Set(out.map(([abbr]) => `us-${abbr.toLowerCase()}`));
   }, [data]);
+  // the regions drawn at this level: whole countries at the first, the country's parts at the second
+  const shown = useMemo(() => {
+    if (!data) return [];
+    const here = regions.filter((r) => (level ? r.id.includes("-") && countryOf(r.id) === level : !split.includes(countryOf(r.id)) || apart.has(r.id)));
+    return here.map((r) => ({ r, d: shapeFor(data, r.id) })).filter((x): x is { r: RegionEntry; d: string } => !!x.d);
+  }, [data, regions, level, split, apart]);
+  const covered = useMemo(() => new Set(shown.map((x) => x.r.id)), [shown]);
   const target = useMemo(() => {
     if (!data) return null;
     const [cx0, cy0, cx1, cy1] = level ? (data.countries[level]?.[1] ?? data.bounds) : [0, 0, 0, 0];
+    // the second level: the country's view, and any published state away from it (Alaska)
     const frames: [number, number, number, number][] = level
-      ? [[cx0, cy0, cx1, cy1]]
+      ? [[cx0, cy0, cx1, cy1], ...shown.filter((x) => apart.has(x.r.id)).map((x) => pathBounds(x.d))]
       : [...shown.map((x) => pathBounds(x.d)), ...split.map((c) => data.countries[c][1])];
     return frameFor(data, frames, aspect);
-  }, [data, shown, split, level, aspect]);
+  }, [data, shown, split, apart, level, aspect]);
   const view = useEased(target, level);
 
   const hoverRegion = regions.find((r) => r.id === hover);
@@ -240,7 +243,10 @@ export function OverviewMap({ regions }: { regions: RegionEntry[] }) {
               <path key={c} d={d} className="overview-land" onClick={() => setNote(COUNTRIES[c]?.name ?? c.toUpperCase())} />
             ),
           )}
-          {!level && apart.map(([abbr, [name, d]]) => <path key={abbr} d={d} className="overview-land" onClick={() => setNote(name)} />)}
+          {!level &&
+            Object.entries(data.states).map(([abbr, [name, d]]) =>
+              apart.has(`us-${abbr.toLowerCase()}`) && !covered.has(`us-${abbr.toLowerCase()}`) ? <path key={abbr} d={d} className="overview-land" onClick={() => setNote(name)} /> : null,
+            )}
           {level === "us" &&
             Object.entries(data.states).map(([abbr, [name, d]]) =>
               covered.has(`us-${abbr.toLowerCase()}`) ? null : <path key={abbr} d={d} className="overview-land" onClick={() => setNote(name)} />,

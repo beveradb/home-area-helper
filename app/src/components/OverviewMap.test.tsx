@@ -154,6 +154,19 @@ describe("OverviewMap", () => {
     expect(screen.getByText("All countries").closest("button")).toHaveAttribute("tabindex", "-1");
   });
 
+  it("a published state away from the 48 (Alaska) is pressable at both levels, and in the states' view", async () => {
+    const chooseRegion = vi.fn(async () => {});
+    useApp.setState({ chooseRegion });
+    const ak = { id: "us-ak", name: "Alaska", version: "v1", path: "us-ak/v1", bbox: box(-170, 51, -130, 71.5) };
+    const { container } = render(<OverviewMap regions={[...regions, ak]} />);
+    await waitFor(() => expect(stateAt(container, "us-ak")).not.toBeNull());
+    fireEvent.click(stateAt(container, "us-ak"));
+    expect(chooseRegion).toHaveBeenCalledWith("us-ak");
+    fireEvent.click(container.querySelector('[data-country="us"]')!);
+    await waitFor(() => expect(stateAt(container, "us-sc")).not.toBeNull());
+    expect(stateAt(container, "us-ak")).not.toBeNull();
+  });
+
   it("a country with no published region is land like any other", async () => {
     useApp.setState({ chooseRegion: vi.fn(async () => {}) });
     const { container } = render(<OverviewMap regions={[regions[0]]} />);
