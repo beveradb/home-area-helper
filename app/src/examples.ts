@@ -10,6 +10,7 @@ import raleigh from "./assets/example-us-nc.jpg";
 import charleston from "./assets/example-us-sc.jpg";
 import austin from "./assets/example-us-tx.jpg";
 import nyu from "./assets/example-us-ny.jpg";
+import berkeley from "./assets/example-us-ca.jpg";
 import { type AnySearch, DEFAULT_PREFS, newTarget } from "./state/types";
 
 export interface Example {
@@ -69,6 +70,17 @@ export const EXAMPLES: Record<string, Example> = {
     image: austin,
     search: {
       targets: [newTarget({ id: "example", label: "University of Texas at Austin", at: [-97.7394, 30.2862], modes: { cycle: 20 } })],
+      combine: "all",
+      filters: { deprivation: {}, walkability: 70 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
+  "us-ca": {
+    caption: "Within a 20 minute bike ride of UC Berkeley, very walkable",
+    image: berkeley,
+    search: {
+      targets: [newTarget({ id: "example", label: "University of California, Berkeley", at: [-122.2585, 37.8719], modes: { cycle: 20 } })],
       combine: "all",
       filters: { deprivation: {}, walkability: 70 },
       area: null,

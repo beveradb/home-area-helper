@@ -204,3 +204,19 @@ def test_fields_are_read_from_the_text_summary_when_the_json_one_fails(monkeypat
     monkeypatch.setattr(ap.subprocess, "run", run)
     assert ap.present_fields("x.gdb", "L", ["AddressNumber", "StreetName", "ZipName"], ("AddressNumber", "StreetName")) == [
         "AddressNumber", "StreetName"]
+
+
+def test_a_ready_made_csv_with_nena_names_is_read_as_nena(tmp_path, monkeypatch):
+    """California: OpenAddresses' sources merged into one CSV, the whole street in St_Name."""
+    f = tmp_path / "oa.csv"
+    f.write_text("X,Y,Add_Number,St_Name,Unit,Post_Comm,Post_Code,County,Source\n"
+                 "-118.3015,33.9324,1438,West 112th Street,,Los Angeles,90047,Los Angeles,los_angeles--county\n"
+                 "-122.39,40.58,1500,MARKET ST,,REDDING,96001,Shasta,city_of_redding--city\n")
+    monkeypatch.setattr(ap, "cache_dir", lambda: tmp_path)
+    monkeypatch.setattr(ap, "fetch", lambda src: pytest.fail("a made file is never downloaded"))
+    src = ap.AddressPoints(Source("oa.csv", "https://example.invalid", "", "", manual="run the script"), "nena-csv",
+                           hold_out={"County": frozenset({"SHASTA"})})
+    assert ap.read_points(src, [-125, 32, -113, 43]) == ([("West 112th Street", "1438", "Los Angeles", "90047", -118.3015, 33.9324)], 1)
+    missing = ap.AddressPoints(Source("none.csv", "https://example.invalid", "", "", manual="run the script"), "nena-csv")
+    with pytest.raises(ap.ManualDownloadRequired, match="run the script"):
+        ap.read_points(missing, [-125, 32, -113, 43])

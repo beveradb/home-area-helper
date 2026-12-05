@@ -635,3 +635,39 @@ closing that does. The other three outlines are unchanged by it.
 "main", so `hah validate`'s shard limit went from 3 to 4.5 MB); walkability 14 MB; zones 6 MB.
 The build took 17 minutes and 9.0 GB at its peak (roads 3 min, geocode 9, walkability 5).
 
+
+## California (`us-ca`)
+
+The fifth US state (`pipeline/hah/regions/us_ca.py`). Built 2026-12-05. Everything not said here
+is as for the other states above.
+
+### Extent: a drawn ring, less Mexico (redrawn along the border)
+
+The ring (`scripts/make_area.py 06`) reaches Nevada (45,520 km² of the margin), Oregon (19,111)
+and Arizona (18,938): Reno, Carson City, Lake Tahoe's Nevada shore, Yuma, Lake Havasu City,
+Laughlin, Brookings, Klamath Falls and Medford are in; Las Vegas, Phoenix and Fallon are out.
+`make_area`'s ring reached 50 km into Baja California, taking in Tijuana and Mexicali, so its
+southern corners were redrawn by hand just south of the border (San Ysidro, Calexico and San Luis
+in; Tijuana, Mexicali and Ensenada out; `tests/test_us_ca.py`). The Census outline of the state is
+wholly inside. Bounds: `[-125.1, 32.23, -113.5, 42.54]`. Home outline: `make_home_outline.py 45 37
+48 36 06` (the other four unchanged).
+
+### Sources and licences
+
+| Data | Source | Licence |
+|---|---|---|
+| Roads, places, walkability destinations | Geofabrik `north-america/us/{california,nevada,oregon,arizona}-latest.osm.pbf` (1,339, 124, 256 and 307 MB, downloaded together 2026-12-05), merged and clipped to the ring | ODbL 1.0, © OpenStreetMap contributors |
+| Index | The national ACS 2020–2024 tables, rows for state 06: 25,416 block groups scored | public domain |
+| Block-group boundaries | `cb_2024_06_bg_500k.zip` | public domain |
+| ZIP codes | Census ZCTA gazetteer, inside the ring: 1,953 | public domain |
+| Address ranges | TIGER/Line 2025 ADDRFEAT for the counties inside the ring: 2,744,763 block sides | public domain |
+| Address points | **No statewide register.** OpenAddresses' 112 California sources (58 counties, 54 cities; with Andrew's account), merged by `scripts/make_openaddresses_csv.py ca 06` into `us/oa-ca-addresses.csv`: 15,043,227 points after 3.9M repeats, each tagged with its Census county. Less Solano and Shasta (250,084), held out as the search answer key: 14,789,395 read into the index | per source; used whatever the terms (Andrew, 2026-12-05; `DATA-SOURCES.md`) |
+| Basemap | Protomaps daily build, z0–13 extract of the rectangle (287 MB) | ODbL produced work; fonts OFL, sprites BSD-3 |
+
+### Outputs (`pipeline/out/us-ca`, build of 2026-12-05)
+
+43,886 files. Roads: walk 274 MB (8,848 tiles), cycle 190 MB, drive 87 MB; the search index 813 MB
+(739,149 street rows; largest address shard `street_.json` 2.3 MB, so no shard-format change was
+needed); walkability 17 MB; zones 10 MB. Roads 6 min, walkability 7, geocode 13; 9.0 GB at the
+peak. The OpenAddresses merge takes 4 minutes and 9 GB.
+

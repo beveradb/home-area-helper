@@ -162,6 +162,35 @@ const CASES: Record<string, Case[]> = {
     // a neighbour state typed: places over the line know their state
     { q: "Shreveport, LA", expect: { label: "Shreveport" }, near: [-93.75, 32.51], km: 6 },
   ],
+  "us-ca": [
+    // the cities
+    { q: "los angeles", expect: { label: "Los Angeles", kind: "city" } },
+    { q: "San Francisco", expect: { label: "San Francisco" }, near: [-122.42, 37.78], km: 5 },
+    { q: "San Diego", expect: { label: "San Diego" }, near: [-117.16, 32.72], km: 6 },
+    { q: "San Jose", expect: { label: "San Jose" }, near: [-121.89, 37.34], km: 6 },
+    { q: "Sacramento", expect: { label: "Sacramento" }, near: [-121.49, 38.58], km: 5 },
+    { q: "Fresno", expect: { label: "Fresno" }, near: [-119.79, 36.74], km: 5 },
+    { q: "Oakland", expect: { label: "Oakland" }, near: [-122.27, 37.8], km: 5 },
+    { q: "Pasadena", expect: { label: "Pasadena" }, near: [-118.14, 34.15], km: 4 },
+    { q: "Santa Monica", expect: { label: "Santa Monica" }, near: [-118.49, 34.02], km: 4 },
+    { q: "Lake Tahoe", expect: (r) => /Tahoe/.test(r.label), near: [-120.04, 39.09], km: 30 },
+    { q: "Orange County", expect: { label: "Orange County", kind: "county" } },
+    // universities, airports and landmarks
+    { q: "UCLA", expect: (r) => /University of California, Los Angeles|UCLA/.test(r.label), near: [-118.445, 34.069], km: 2 },
+    { q: "Stanford University", expect: { label: "Stanford University" }, near: [-122.17, 37.43], km: 3 },
+    { q: "UC Berkeley", expect: (r) => /Berkeley/.test(r.label), near: [-122.259, 37.872], km: 2 },
+    { q: "LAX", expect: (r) => /Los Angeles International Airport/.test(r.label), near: [-118.41, 33.94], km: 4 },
+    { q: "SFO", expect: (r) => /San Francisco International Airport/.test(r.label), near: [-122.38, 37.62], km: 4 },
+    { q: "Golden Gate Bridge", expect: { label: "Golden Gate Bridge" }, near: [-122.478, 37.819], km: 2 },
+    // city halls, as their websites give them
+    { q: "200 N Spring St, Los Angeles, CA 90012", expect: { label: "200 North Spring Street", kind: "address" }, near: [-118.2427, 34.0537], km: 0.3 },
+    { q: "1 Dr Carlton B Goodlett Pl, San Francisco, CA 94102", expect: (r) => r.kind === "address" || r.kind === "street", near: [-122.4193, 37.7793], km: 0.4 },
+    { q: "915 I St, Sacramento, CA 95814", expect: { label: "915 I Street", kind: "address" }, near: [-121.4936, 38.5822], km: 0.3 },
+    { q: "90012", expect: { label: "90012", kind: "postcode" } },
+    { q: "CA 94103", expect: { label: "94103", kind: "postcode" } },
+    // a neighbour state typed
+    { q: "Reno, NV", expect: { label: "Reno" }, near: [-119.81, 39.53], km: 6 },
+  ],
   "us-ny": [
     // the cities, and New York City's boroughs
     { q: "new york", expect: { label: "New York", kind: "city" } },

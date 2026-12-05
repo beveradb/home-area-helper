@@ -23,6 +23,16 @@
   {"index": "addr", "name": "Fayetteville Street", "town": "Raleigh"},
   {"index": "addr", "name": "Hillsborough Street", "town": "Raleigh"}
  ],
+ "us-ca": [
+  {"index": "names", "name": "Los Angeles", "kind": "city"},
+  {"index": "names", "name": "San Francisco", "kind": "city"},
+  {"index": "names", "name": "Sacramento", "kind": "city"},
+  {"index": "names", "name": "Stanford University", "kind": "university"},
+  {"index": "pc", "code": "90012"},
+  {"index": "pc", "code": "94103"},
+  {"index": "find", "name": "Golden Gate Bridge"},
+  {"index": "addr", "name": "Market Street", "town": "San Francisco"}
+ ],
  "us-ny": [
   {"index": "names", "name": "Buffalo", "kind": "city"},
   {"index": "names", "name": "Rochester", "kind": "city"},

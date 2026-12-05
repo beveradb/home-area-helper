@@ -130,6 +130,15 @@ def test_new_york_region():
     assert w < -74.07 < e and s < 40.72 < n  # Jersey City: in New York's commute shed
 
 
+def test_california_region():
+    r = REGIONS["us-ca"]
+    assert r.bbox == (-125.1, 32.23, -113.5, 42.54)  # the pipeline's us-ca bbox
+    assert r.adapters == REGIONS["us-sc"].adapters and r.redfin_market == "california"
+    w, s, e, n = r.bbox
+    assert w < -118.24 < e and s < 34.05 < n  # Los Angeles
+    assert w < -119.81 < e and s < 39.53 < n  # Reno: in the margin
+
+
 @pytest.mark.parametrize("bad", [
     {"minPrice": float("inf")}, {"maxPrice": float("nan")}, {"minPrice": -1}, {"maxPrice": 1e9 + 1},
     {"minPrice": float("-inf")}, {"minBeds": 51}, {"maxBeds": -1}, {"minBeds": 10**30},

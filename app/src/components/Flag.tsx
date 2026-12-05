@@ -88,6 +88,31 @@ function newYork(id: string) {
   );
 }
 
+/**
+ * California: the bear flag, as far as 36 px can carry it: a white field with a red star at the
+ * hoist, a brown grizzly walking on a patch of green, and a red band along the foot.
+ */
+function california() {
+  const star = Array.from({ length: 10 }, (_, i) => {
+    const r = i % 2 ? 7.6 : 19;
+    const a = (-90 + i * 36) * (Math.PI / 180);
+    return `${(40 + Math.cos(a) * r).toFixed(1)},${(40 + Math.sin(a) * r).toFixed(1)}`;
+  }).join(" ");
+  return (
+    <>
+      <rect width="300" height="200" fill="#fff" />
+      <rect y="166" width="300" height="34" fill="#B22234" />
+      <polygon points={star} fill="#B22234" />
+      <path d="M92 142 q58 -10 116 0 v6 h-116 z" fill="#5A8A3A" />
+      {/* the bear: body, head to the left, legs */}
+      <ellipse cx="156" cy="112" rx="48" ry="24" fill="#6B4226" />
+      <ellipse cx="104" cy="104" rx="18" ry="14" fill="#6B4226" />
+      <path d="M90 104 l-8 5 l10 2 z" fill="#6B4226" />
+      <path d="M118 126 h11 v18 h-11 z M140 128 h10 v16 h-10 z M170 128 h10 v16 h-10 z M190 124 h11 v20 h-11 z" fill="#6B4226" />
+    </>
+  );
+}
+
 /** South Carolina: a white crescent and palmetto on indigo blue. */
 function southCarolina() {
   const blue = "#0B2C5F";
@@ -162,4 +187,5 @@ const FLAGS: Record<string, (id: string) => ReactNode> = {
   "us-nc": northCarolina,
   "us-tx": texas,
   "us-ny": newYork,
+  "us-ca": california,
 };

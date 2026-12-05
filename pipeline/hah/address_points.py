@@ -12,6 +12,9 @@ A region names its file in an :class:`AddressPoints` (see ``regions/us_sc.py``).
   from a file geodatabase in a zip with ``ogr2ogr`` (once, into a CSV beside it in the cache).
   A register with the same parts under its own names (New York's SAM: ``AddressNumber``,
   ``StreetName``, ``ZipName``, ...) gives ``aliases``, and is read as NENA.
+- ``nena-csv``: a CSV already in the cache with NENA's column names and ``X``/``Y`` (WGS84), as
+  ``scripts/make_openaddresses_csv.py`` makes from OpenAddresses' sources for a state with no
+  register of its own (California); ``St_Name`` may hold the whole street.
 - ``openaddresses``: OpenAddresses' processed output (``number``, ``street``, ``city``,
   ``postcode``, with ``LON``/``LAT``), the same columns for every country it collects.
 
@@ -32,7 +35,7 @@ import subprocess
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from .sources import Source, fetch
+from .sources import ManualDownloadRequired, Source, cache_dir, fetch
 
 # (street, number, city, postcode, lon, lat): the shape of OSM's addresses in find.collect
 Point = tuple[str, str, str, str, float, float]
@@ -46,7 +49,7 @@ NENA_FIELDS = ("AddNum_Pre", "Add_Number", "AddNum_Suf", "Unit", *NENA_STREET, "
 @dataclass(frozen=True)
 class AddressPoints:
     source: Source
-    schema: str  # "nena" or "openaddresses"
+    schema: str  # "nena", "nena-csv" or "openaddresses"
     #: inside the zip: the geodatabase and its layer (nena)
     layer: str = ""
     gdb: str = ""
@@ -195,6 +198,11 @@ def read_points(ap: AddressPoints, bbox: list[float]) -> tuple[list[Point], int]
     """A region's address points, less those held out (and how many were)."""
     if ap.schema == "nena":
         path = nena_csv(ap)
+    elif ap.schema == "nena-csv":
+        # made by a script, never downloaded: the source's URL is a page about it, not the file
+        path = cache_dir() / ap.source.key
+        if not path.exists() or path.stat().st_size == 0:
+            raise ManualDownloadRequired(f"{path} is missing.\n{ap.source.manual or ''}")
     elif ap.schema == "openaddresses":
         path = fetch(ap.source)
     else:
@@ -208,4 +216,4 @@ def read_points(ap: AddressPoints, bbox: list[float]) -> tuple[list[Point], int]
             canon = {f.lower(): f for f in dict.fromkeys([*NENA_FIELDS, *ap.city_fields, *ap.hold_out])}
             canon |= {own.lower(): nena for nena, own in ap.aliases.items()}
             reader.fieldnames = [canon.get(f.lower(), f) for f in reader.fieldnames or []]
-        return parse_rows(reader, ap.schema, bbox, ap.hold_out, ap.city_fields)
+        return parse_rows(reader, "nena" if ap.schema == "nena-csv" else ap.schema, bbox, ap.hold_out, ap.city_fields)
