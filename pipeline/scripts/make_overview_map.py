@@ -7,7 +7,8 @@ kilobytes. Nothing here is fetched at runtime: the app bundles the file.
 Run from pipeline/ when a region is added that isn't a US state or Great Britain (a US state's
 shape is already in `states`, under its USPS code):
 
-    uv run python scripts/make_overview_map.py
+    uv run python scripts/make_overview_map.py                         # and the outlines of gb, us-sc, us-nc, us-tx
+    uv run python scripts/make_overview_map.py gb us-sc us-nc us-tx us-ca  # a new region's outline too
 
 Shapes: `land` is every country but the USA (name, path), `states` every US state (USPS code ->
 name, path), `regions` the regions that aren't a whole US state (id -> path). Paths are SVG, in
@@ -32,6 +33,11 @@ from scripts.make_area import COUNTRIES  # noqa: E402
 from scripts.make_home_outline import states as census_states  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[2] / "app/src/data/overview-map.json"
+# each region's own outline, finer, for its map (app/src/map/regionOutline.ts): one small file each,
+# loaded only with that region. Regions listed in app/src/config.ts get one; pass others by id.
+OUTLINES = OUT.parent / "outlines"
+OUTLINE_REGIONS = ["gb", "us-sc", "us-nc", "us-tx"]
+TOL_OUTLINE = 0.003  # degrees a region's own outline may stray (about 300 m)
 # what the map can ever show: North America and Europe, with room around them
 FRAME = (-140.0, -35.0, 60.0, 78.0)
 UNITS = 10  # map units per degree of longitude
@@ -93,6 +99,25 @@ def path(geom, tol: float, min_area: float) -> str:
     return "".join(parts)
 
 
+def outline_rings(geom, tol: float = TOL_OUTLINE, min_area: float = 1e-4) -> list[list[int]]:
+    """A region's outline for its own map: each ring (outer and inner) as whole thousandths of a
+    degree, the first point absolute and the rest as differences: [x0, y0, dx1, dy1, ...]."""
+    g = geom.simplify(tol, preserve_topology=True)
+    polys = [p for p in (g.geoms if hasattr(g, "geoms") else [g]) if isinstance(p, Polygon) and p.area >= min_area]
+    out = []
+    for p in polys:
+        for r in [p.exterior, *p.interiors]:
+            pts = [(round(x * 1000), round(y * 1000)) for x, y in r.coords[:-1]]
+            pts = [q for i, q in enumerate(pts) if i == 0 or q != pts[i - 1]]
+            if len(pts) < 3:
+                continue
+            flat = [pts[0][0], pts[0][1]]
+            for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+                flat += [bx - ax, by - ay]
+            out.append(flat)
+    return out
+
+
 def countries() -> list[tuple[str, str, object]]:
     """(ISO code, name, geometry) for every country, from the cached Natural Earth file."""
     import subprocess
@@ -123,12 +148,15 @@ def great_britain(uk) -> object:
 def main() -> None:
     frame = box(*FRAME)
     land, regions = [], {}
+    wanted = sys.argv[1:] or OUTLINE_REGIONS
+    shapes = {}  # region id -> its shape in degrees, for its outline file
     for code, name, geom in countries():
         if code == "USA" or not geom.intersects(frame):
             continue
         g = geom.intersection(frame)
         if code == "GBR":
-            regions["gb"] = path(projected(great_britain(g)), TOL_FINE, 0.5)
+            shapes["gb"] = great_britain(g)
+            regions["gb"] = path(projected(shapes["gb"]), TOL_FINE, 0.5)
         d = path(projected(g), TOL_LAND, 30.0)
         if d:
             land.append([name, d])
@@ -137,6 +165,7 @@ def main() -> None:
         if fips not in USPS:
             continue  # Puerto Rico and the territories
         g = make_valid(geom).intersection(frame)
+        shapes[f"us-{USPS[fips].lower()}"] = make_valid(geom)
         d = path(projected(g), TOL_FINE, 0.5)
         if d:
             states[USPS[fips]] = [STATE_NAMES[USPS[fips]], d]
@@ -153,6 +182,13 @@ def main() -> None:
     }
     OUT.write_text(json.dumps(data, separators=(",", ":")) + "\n")
     print(f"{OUT}: {OUT.stat().st_size / 1024:.0f} kB; {len(land)} countries, {len(states)} states, regions {sorted(regions)}")
+    OUTLINES.mkdir(exist_ok=True)
+    for rid in wanted:
+        if rid not in shapes:
+            raise SystemExit(f"no shape for {rid}: add it to this script")
+        f = OUTLINES / f"{rid}.json"
+        f.write_text(json.dumps({"rings": outline_rings(shapes[rid])}, separators=(",", ":")) + "\n")
+        print(f"{f}: {f.stat().st_size / 1024:.0f} kB")
 
 
 if __name__ == "__main__":
