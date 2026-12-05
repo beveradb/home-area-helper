@@ -62,6 +62,23 @@ export function MapView() {
   const checkMarker = useRef<maplibregl.Marker | null>(null);
   const [ready, setReady] = useState(false);
 
+  // the region's outline, once its map is ready (a small bundled file per region, loaded with it)
+  const regionId = manifest?.id;
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map || !regionId) return;
+    let live = true;
+    void import("./regionOutline").then(async (m) => {
+      const outline = live ? await m.regionOutline(regionId) : null;
+      if (!outline || !map.getSource("region-line")) return;
+      (map.getSource("region-line") as GeoJSONSource).setData(outline.line);
+      (map.getSource("region-mask") as GeoJSONSource).setData(outline.mask);
+    });
+    return () => {
+      live = false;
+    };
+  }, [ready, regionId]);
+
   // create the map once the region is known
   useEffect(() => {
     if (!manifest || !base || !el.current || mapRef.current) return;
@@ -86,8 +103,24 @@ export function MapView() {
     map.on("load", () => {
       // on a small map the credit starts folded so it doesn't cover the answer; its button opens it
       if ((el.current?.clientWidth ?? 0) < 600) el.current?.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
-      for (const id of ["modes", "excluded", "extent", "result"]) map.addSource(id, { type: "geojson", data: EMPTY });
+      for (const id of ["region-mask", "region-line", "modes", "excluded", "extent", "result"]) map.addSource(id, { type: "geojson", data: EMPTY });
       const firstLabel = map.getStyle().layers.find((l: LayerSpecification) => l.type === "symbol")?.id;
+      // the region itself (regionOutline.ts): the world outside it a shade darker, and its line;
+      // both fade as you zoom in, under everything the search draws
+      map.addLayer(
+        { id: "region-mask", type: "fill", source: "region-mask", paint: { "fill-color": INK, "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.09, 9, 0.05, 11, 0] } },
+        firstLabel,
+      );
+      map.addLayer(
+        {
+          id: "region-line",
+          type: "line",
+          source: "region-line",
+          layout: { "line-join": "round" },
+          paint: { "line-color": INK, "line-width": ["interpolate", ["linear"], ["zoom"], 5, 1.5, 10, 2], "line-opacity": ["interpolate", ["linear"], ["zoom"], 5, 0.6, 9, 0.4, 11, 0] },
+        },
+        firstLabel,
+      );
       map.addLayer({ id: "extent-line", type: "line", source: "extent", paint: { "line-color": INK, "line-width": 1.5, "line-dasharray": [1, 2], "line-opacity": 0.7 } }, firstLabel);
       map.addLayer({ id: "excluded-fill", type: "fill", source: "excluded", paint: { "fill-color": RULED_OUT, "fill-opacity": 0.3 } }, firstLabel);
       map.addLayer({ id: "modes-line", type: "line", source: "modes", paint: { "line-color": INK, "line-width": 2, "line-dasharray": [2, 1.5], "line-opacity": 0.75 } }, firstLabel);
