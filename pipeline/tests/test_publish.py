@@ -181,7 +181,7 @@ def test_prune_keeps_live_and_previous(r2):
         r2.objects[f"gb/{v}/manifest.json"] = "{}"
     pub.prune_versions("gb", {}, keep={"gb/e", "gb/a"})
     left = sorted({k.split("/")[1] for k in r2.objects})
-    assert left == ["a", "c", "d", "e"]  # newest three + the protected one
+    assert left == ["a", "d", "e"]  # newest two + the protected one
 
 
 def test_stage_refuses_objects_too_big_for_the_edge(tmp_path, monkeypatch):

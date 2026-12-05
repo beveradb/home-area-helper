@@ -135,4 +135,13 @@ REGIONS: dict[str, RegionConfig] = {
         redfin_market="north-carolina",
         currency="USD",
     ),
+    # Texas plus a 30-mile buffer (the bounds of the ring its data is clipped to:
+    # pipeline/hah/regions/us_tx.py).
+    "us-tx": RegionConfig(
+        id="us-tx",
+        bbox=(-107.23, 25.24, -92.87, 37.06),
+        adapters=["redfin", "realtor", "rentcast"],
+        redfin_market="texas",
+        currency="USD",
+    ),
 }

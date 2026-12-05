@@ -35,7 +35,7 @@ GZIP_SUFFIXES = {".json", ".bin", ".pbf"}
 IMMUTABLE = "public, max-age=31536000, immutable"
 SHORT = "public, max-age=300"
 MAX_OBJECT_BYTES = 500_000_000  # Cloudflare's edge won't cache > 512 MB, and then breaks range requests
-KEEP_VERSIONS = 3  # live + previous (rollback) + one more, so tabs opened before two publishes still work
+KEEP_VERSIONS = 2  # live + previous (rollback; a tab opened before the publish keeps working). Andrew, 2026-12-04
 API = "https://api.cloudflare.com/client/v4"
 
 

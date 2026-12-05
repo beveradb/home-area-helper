@@ -66,6 +66,14 @@ def test_the_area_leaves_out_what_is_far_from_the_state(name):
     assert not us_tx.STATE.clip.contains(*OUTSIDE[name])
 
 
+def test_address_points_are_the_states_own_with_two_counties_held_out():
+    ap = us_tx.ADDRESS_POINTS
+    assert ap.schema == "nena" and ap.layer == "stratmap_2026_address_points_48"
+    assert ap.source.url.startswith("https://data.geographic.texas.gov/") and ap.source.manual  # refuses scripts
+    assert ap.hold_out == {"County": frozenset({"MCLENNAN", "MILAM"})}  # upper case: compared that way
+    assert ap.source.key not in {us_sc.ADDRESS_POINTS.source.key, us_nc.ADDRESS_POINTS.source.key}
+
+
 def test_the_bbox_is_the_areas_bounds():
     assert us_tx.STATE.bbox == us_tx.STATE.clip.bbox == BBOX
 
@@ -115,8 +123,7 @@ def test_build_manifest(tmp_path):
     texts = [a["text"] for a in m["attribution"]]
     assert texts[:2] == ["© OpenStreetMap contributors", "Protomaps"]
     assert any(t.startswith("Address ranges: U.S. Census Bureau") for t in texts)
-    if us_tx.ADDRESS_POINTS is None:
-        assert not any(t.startswith("Address points") for t in texts)
+    assert any(t.startswith("Address points: StratMap Address Points, TxGIO") for t in texts)
 
 
 def test_build_geocode_keeps_to_the_area(cache, tmp_path, monkeypatch):
@@ -139,10 +146,12 @@ def test_build_geocode_keeps_to_the_area(cache, tmp_path, monkeypatch):
 
     seen = []
     monkeypatch.setattr(tiger, "read_ranges", lambda bbox, within=None: seen.append((bbox, within is not None)) or [])
-    monkeypatch.setattr(address_points, "read_points", lambda ap, bbox: pytest.fail("Texas has no address points yet"))
+    asked = []
+    monkeypatch.setattr(address_points, "read_points",
+                        lambda ap, bbox: asked.append((ap, bbox)) or ([("Congress Avenue", "100", "Austin", "78701", -0.245, 52.57)], 5))
     meta = us_tx.build_geocode(tmp_path)
-    assert seen == [(BBOX, True)]
-    assert meta["postcodes"] == 2 and meta["addressPointsHeldOut"] == 0
+    assert seen == [(BBOX, True)] and asked == [(us_tx.ADDRESS_POINTS, BBOX)]
+    assert meta["postcodes"] == 2 and meta["addressPoints"] == 1 and meta["addressPointsHeldOut"] == 5
     assert not (tmp_path / "geocode/pc/731.json").exists()
 
 

@@ -8,6 +8,8 @@ in ``us_state.py``; sources and why: ``docs/DATA-SOURCES.md``.
 
 from __future__ import annotations
 
+from ..address_points import AddressPoints
+from ..sources import Source
 from .us_state import UsState
 
 STATE = UsState(
@@ -32,6 +34,30 @@ STATE = UsState(
     extracts=["texas", "oklahoma", "new-mexico", "louisiana", "arkansas"],
     # z13 for the box is 344 MB (dry run, 2026-12-04), under the 500 MB a file may be
     basemap_max_zoom=13,
+    # StratMap Address Points (TxGIO, the Texas Geographic Information Office), 2026 edition: the
+    # 9-1-1 districts' points gathered by the state, 12.1M in all 254 counties, NENA field names,
+    # CC0 (TxGIO DataHub). Nueces County holds only Port Aransas and Robstown (Corpus Christi is
+    # missing) and Gregg only half of Longview: OSM and the Census ranges cover them. Its server
+    # refuses scripted downloads, so it is fetched once in a browser (``manual``). Two counties
+    # are held out of the index for the search corpus (app/corpus/search/README.md): McLennan
+    # (Waco, a city and Baylor) and Milam (rural).
+    address_points=AddressPoints(
+        source=Source(
+            key="us/stratmap-2026-address-points_48_ap.zip",
+            url="https://data.geographic.texas.gov/be6d5f05-2f5f-4bb6-9717-1165de96e6cb/resources/"
+                "stratmap-2026-address-points_48_ap.zip",
+            licence="CC0 1.0 (TxGIO DataHub)",
+            attribution="StratMap Address Points 2026, Texas Geographic Information Office (TxGIO); Texas 9-1-1 districts",
+            manual="TxGIO's download server refuses scripted requests. Open the URL in a browser "
+                   "(or data.geographic.texas.gov, search \"address points\", the 2026 statewide zip, 331 MB).",
+        ),
+        schema="nena",
+        gdb="stratmap-2026-address-points_48.gdb",
+        layer="stratmap_2026_address_points_48",
+        hold_out={"County": frozenset({"MCLENNAN", "MILAM"})},
+    ),
+    address_points_credit={"text": "Address points: StratMap Address Points, TxGIO (Texas's 9-1-1 districts)",
+                           "url": "https://geographic.texas.gov/stratmap/address-points.html"},
 )
 
 REGION = STATE.region
