@@ -1,6 +1,6 @@
-# The two-level region picker, and New York — 2026-12-05
+# The two-level region picker, New York and California — 2026-12-05
 
-**Project:** home-area-helper (homearea.info)   **Branch/commit:** main @ 7d395fd (PRs #55, #56, #59, #60)   **Status:** shipped as app 2.13.0 → 2.15.0, data `us-ny/2026-12-05`, listings redeployed with New York
+**Project:** home-area-helper (homearea.info)   **Branch/commit:** main @ 6ee84e5 (PRs #55, #56, #59, #60, #64)   **Status:** shipped as app 2.13.0 → 2.16.0, data `us-ny/2026-12-05` and `us-ca/2026-12-05`, listings 0.3.2
 
 ## Summary
 Andrew asked for a recap and then the handoff `docs/handoff/2026-12-05-california-new-york-handoff.md`.
@@ -42,6 +42,26 @@ statewide address-point file, and one county's terms need his decision.
 - **PR #60:** the Durham live journey assumed North Carolina was the first state; New York sorts
   before it. The 2.15.0 post-deploy live checks failed on that alone (an ntfy alert); fixed, then passed.
 
+## California (later the same day)
+- **Andrew's decision:** "everything we can reasonably access data for [should] be included
+  regardless of license … this is a public good, non commercial project". He signed up to
+  OpenAddresses (and donated); the API key is `OPENADDRESSES_API_KEY` in the git-ignored `.env`.
+  Recorded in `DATA-SOURCES.md` (the playbook) and `ADDING-A-REGION.md`.
+- **PR #64 (2.16.0):** `scripts/make_openaddresses_csv.py` merges OpenAddresses' 112 California
+  sources into one CSV (15.0M points, county-tagged) read as `nena-csv`; Solano and Shasta held
+  out; corpus 90% (reference 99%); the ring redrawn along the Mexican border (make_area's reached
+  Tijuana and Mexicali); "Orange County" is the county (the named-things rule now applies to places,
+  with words after a comma passed through); listings 0.3.2 deployed with `listings/deploy.sh`,
+  contract check 20/20; post-deploy live checks passed.
+- The largest California address shard is 2.3 MB: the shard-format change wasn't needed.
+
+## The listings outage (my mistake)
+At 07:17 UTC I deployed the listings service for New York from a worktree cut before the home
+filters merged (PR #57). The 2.15.0 app's `filters.more` got 400s, and "Show homes" failed for
+everyone until the home-filters session redeployed at 16:58 UTC and added `listings/deploy.sh`
+(refuses code behind origin/main) and a contract check. My post-deploy check had been `/healthz`
+only. Deploy listings only with `deploy.sh`, from code merged with main.
+
 ## Numbers
 | | |
 |---|---|
@@ -49,6 +69,8 @@ statewide address-point file, and one county's terms need his decision.
 | New York search | 92% first right (Broome 95%, rural Schoharie 87%); statewide reference 97% |
 | Other regions with the new search code | GB 87%, SC 90%, NC 84%, TX 72% (unchanged) |
 | Tests at ship | engine 51, app 419, e2e 44, pipeline and listings pass; 14 live journeys pass |
+| California build | roads 6 min, walkability 7, geocode 13; 9.0 GB peak; 43,881 files, 1,646 MB raw; upload 12 min |
+| California search | 90% first right (held-out Solano and Shasta); statewide reference 99% |
 
 ## Decisions I made (check these)
 - The two-level map's USA is the 48 contiguous states; Alaska and Hawaii are land unless published.
@@ -69,8 +91,9 @@ statewide address-point file, and one county's terms need his decision.
   session; possibly another session's worktree tidy. Move a build out of a worktree before merging.
 
 ## Open threads & next steps
-- **California** (handoff §2): new readers for paged ArcGIS services and a Socrata CSV; split heavy
-  whole-word shards by town first; San Diego awaits Andrew.
+- **The Netherlands** next (handoff): the first metric, non-English country; ask which
+  neighbourhood measure.
+- New York's local build was lost with its worktree: rebuild it (17 min) before the next NY change.
 - Rebuild GB, SC, NC and TX for the same-side context and the largest-ring point.
 - Then the Netherlands (first metric, non-English country).
 
