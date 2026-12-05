@@ -116,18 +116,14 @@ class AddressBook:
     def __init__(self, client: httpx.AsyncClient, base: str, clock: Callable[[], float], keep: int = 400, ttl_s: float = 3600):
         self.client, self.base, self.clock, self.keep, self.ttl_s = client, base.rstrip("/"), clock, keep, ttl_s
         self._files: OrderedDict[str, Any] = OrderedDict()
-        self._pending: dict[str, asyncio.Future] = {}
+        self._pending: dict[str, asyncio.Task] = {}
         self._regions: tuple[float, dict[str, tuple[str, str, str] | None]] = (-math.inf, {})
+        self._refresh = asyncio.Lock()
+        # after the data host fails, no checks for a while: a lookup shouldn't wait out its budget on a host that's down
+        self.down_until = -math.inf
+        self.pause_s = 300.0
 
-    async def _get(self, url: str) -> Any:
-        """A JSON file, or None if there is none. Other failures raise (and nothing is remembered)."""
-        if url in self._files:
-            self._files.move_to_end(url)
-            return self._files[url]
-        if url in self._pending:
-            return await asyncio.shield(self._pending[url])
-        fut: asyncio.Future = asyncio.get_running_loop().create_future()
-        self._pending[url] = fut
+    async def _fetch(self, url: str) -> Any:
         try:
             r = await self.client.get(url, timeout=10, headers={"User-Agent": "homearea-listings"})
             if r.status_code == 404:
@@ -135,33 +131,53 @@ class AddressBook:
             else:
                 r.raise_for_status()
                 data = r.json()
-            self._files[url] = data
-            while len(self._files) > self.keep:
-                self._files.popitem(last=False)
-            fut.set_result(data)
-            return data
-        except BaseException as exc:
-            fut.set_exception(exc)
-            fut.exception()  # read, so an unawaited one isn't reported
+        except Exception:
+            self.down_until = self.clock() + self.pause_s
             raise
-        finally:
-            del self._pending[url]
+        self._files[url] = data
+        while len(self._files) > self.keep:
+            self._files.popitem(last=False)
+        return data
+
+    async def _get(self, url: str) -> Any:
+        """A JSON file, or None if there is none. Other failures raise (and nothing is remembered).
+
+        Each file is fetched by a task of its own that every caller waits on through a shield, so a
+        lookup that gives up (its budget spent) can't cancel the fetch another lookup is waiting for.
+        """
+        if url in self._files:
+            self._files.move_to_end(url)
+            return self._files[url]
+        task = self._pending.get(url)
+        if task is None:
+            task = self._pending[url] = asyncio.ensure_future(self._fetch(url))
+            task.add_done_callback(lambda t, u=url: (self._pending.pop(u, None), t.cancelled() or t.exception()))
+        return await asyncio.shield(task)
 
     async def _region(self, region: str) -> tuple[str, str, str] | None:
         """(the region's folder, its addr shard template, its addr keys template), or None without them."""
-        at, known = self._regions
-        if self.clock() - at > self.ttl_s:
-            index = await self.client.get(f"{self.base}/regions.json", timeout=10, headers={"User-Agent": "homearea-listings"})
-            index.raise_for_status()
-            paths = {r["id"]: r["path"] for r in index.json().get("regions", [])}
-            known = {}
-            for rid, path in paths.items():
-                known[rid] = None
-                manifest = await self._get(f"{self.base}/{path}/manifest.json")
-                find = ((manifest or {}).get("geocode") or {}).get("find") or {}
-                if find.get("addr") and find.get("addrKeys"):
-                    known[rid] = (f"{self.base}/{path}", find["addr"], find["addrKeys"])
-            self._regions = (self.clock(), known)
+        async with self._refresh:
+            at, known = self._regions
+            if self.clock() - at > self.ttl_s:
+                try:
+                    index = await self.client.get(f"{self.base}/regions.json", timeout=10, headers={"User-Agent": "homearea-listings"})
+                    index.raise_for_status()
+                    paths = {r["id"]: r["path"] for r in index.json().get("regions", [])}
+                except Exception:
+                    self.down_until = self.clock() + self.pause_s
+                    raise
+                fresh: dict[str, tuple[str, str, str] | None] = {}
+                for rid, path in paths.items():
+                    try:
+                        manifest = await self._get(f"{self.base}/{path}/manifest.json")
+                    except Exception:
+                        fresh[rid] = known.get(rid)  # one region's manifest failing doesn't stop the others
+                        continue
+                    find = ((manifest or {}).get("geocode") or {}).get("find") or {}
+                    ok = find.get("addr") and find.get("addrKeys")
+                    fresh[rid] = (f"{self.base}/{path}", find["addr"], find["addrKeys"]) if ok else None
+                known = fresh
+                self._regions = (self.clock(), known)
         return known.get(region)
 
     async def _shard(self, folder: str, addr: str, keys: str, word: str) -> list | None:
@@ -186,6 +202,8 @@ class AddressBook:
 
     async def check(self, region: str, street: str, lon: float, lat: float) -> bool | None:
         """True: the number is on that street, near here; False: the street is here, with numbers, but not that one; None: can't say."""
+        if self.clock() < self.down_until:
+            return None
         found = await self._region(region)
         if found is None:
             return None

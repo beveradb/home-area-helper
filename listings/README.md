@@ -95,7 +95,7 @@ only for local development and tests.
     address isn't real and whose rent is under 60% of the median for its bedrooms in its ZIP code
     (8 or more rentals, copied texts left out). "Real" means the number is on that street, near
     the listing, in the region's own published address files (`geocode/addr`, read from
-    `data_url` and kept in memory); a street with fewer than 5 numbers there says nothing. The
+    `data_url` and kept in memory); a street with fewer than 5 numbers there says nothing. A number that only falls inside a Census block's address range isn't counted as real: an invented number does too, and every US region has an address-point register (NG911, AddressNC, StratMap, NYS SAM, OpenAddresses). If the data host fails, checks pause for 5 minutes. The
     tag is added on each lookup (never cached with the cell) with the evidence in
     `extra.bait`: `copies`, `copiesNotFound` (a share), `notFound`, `rentShare`. Each lookup
     spends at most `bait_check_s` (6 s) checking new addresses; what's left is checked on a later

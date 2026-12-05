@@ -187,3 +187,40 @@ async def test_lookup_survives_a_failing_check():
     poly = {"type": "Polygon", "coordinates": [[[-79.95, 32.75], [-79.90, 32.75], [-79.90, 32.80], [-79.95, 32.80], [-79.95, 32.75]]]}
     r = await lookup(SearchRequest(region="us-sc", channel="rent", polygon=poly), "s1", "1.1.1.1", deps)
     assert [h.id for h in r.listings] == ["redfin:1"] and "bait" not in (r.listings[0].tags or [])
+
+
+@respx.mock
+async def test_a_lookup_that_gives_up_doesnt_spoil_a_shared_fetch():
+    _data(respx.mock)
+    gate = asyncio.Event()
+
+    async def slow(request):
+        await gate.wait()
+        return httpx.Response(200, json=[_row("Rainey Street", [70, 71, 73, 74, 90, 91])])
+
+    respx.get(f"{DATA}/us-tx/v1/geocode/addr/rai.json").mock(side_effect=slow)
+    async with httpx.AsyncClient() as c:
+        book = AddressBook(c, DATA, lambda: 0.0)
+        first = asyncio.ensure_future(book.check("us-tx", "107 rainey street", -97.7385, 30.259))
+        second = asyncio.ensure_future(book.check("us-tx", "70 rainey street", -97.7385, 30.259))
+        await asyncio.sleep(0.05)
+        first.cancel()  # its lookup's budget ran out
+        await asyncio.sleep(0)
+        gate.set()
+        assert await second is True
+
+
+@respx.mock
+async def test_a_failing_data_host_pauses_the_checks():
+    now = [0.0]
+    respx.get(f"{DATA}/regions.json").respond(503)
+    async with httpx.AsyncClient() as c:
+        book = AddressBook(c, DATA, lambda: now[0])
+        with pytest.raises(httpx.HTTPStatusError):
+            await book.check("us-tx", "107 rainey street", -97.7385, 30.259)
+        calls = respx.calls.call_count
+        assert await book.check("us-tx", "107 rainey street", -97.7385, 30.259) is None
+        assert respx.calls.call_count == calls  # nothing asked while paused
+        now[0] = 301
+        with pytest.raises(httpx.HTTPStatusError):
+            await book.check("us-tx", "107 rainey street", -97.7385, 30.259)

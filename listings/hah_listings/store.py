@@ -153,10 +153,16 @@ class Store:
         """Rows of (id, street, words, zip, beds, price, found)."""
         now = self.clock()
         with self._lock:
-            self._db.executemany(
-                "INSERT OR REPLACE INTO seen (region, id, street, words, zip, beds, price, found, seen_at) VALUES (?,?,?,?,?,?,?,?,?)",
-                [(region, *r, now) for r in rows],
-            )
+            self._db.execute("BEGIN")
+            try:
+                self._db.executemany(
+                    "INSERT OR REPLACE INTO seen (region, id, street, words, zip, beds, price, found, seen_at) VALUES (?,?,?,?,?,?,?,?,?)",
+                    [(region, *r, now) for r in rows],
+                )
+                self._db.execute("COMMIT")
+            except BaseException:
+                self._db.execute("ROLLBACK")
+                raise
 
     def word_groups(self, region: str, words: list[str]) -> dict[str, tuple[int, int, int]]:
         """For each text: (different streets it's used at, how many of those were checked, how many weren't found)."""
@@ -197,10 +203,16 @@ class Store:
     def put_addresses(self, region: str, found: dict[str, bool | None]) -> None:
         now = self.clock()
         with self._lock:
-            self._db.executemany(
-                "INSERT OR REPLACE INTO addresses (region, street, found, checked_at) VALUES (?,?,?,?)",
-                [(region, k, None if v is None else int(v), now) for k, v in found.items()],
-            )
+            self._db.execute("BEGIN")
+            try:
+                self._db.executemany(
+                    "INSERT OR REPLACE INTO addresses (region, street, found, checked_at) VALUES (?,?,?,?)",
+                    [(region, k, None if v is None else int(v), now) for k, v in found.items()],
+                )
+                self._db.execute("COMMIT")
+            except BaseException:
+                self._db.execute("ROLLBACK")
+                raise
 
     # Housekeeping
 

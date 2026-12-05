@@ -59,7 +59,8 @@ def test_says_not_house(text):
     ["This property is a single-family residential home and is not an apartment, as it is incorrectly listed on Zillow.",
      "Bright, open floor plan designed for comfortable everyday living", "Charming 1-bedroom, 1-bath home with a loft",
      "On the first floor of the home you will find a spacious kitchen", "very large 1-car garage, and bonus room above the garage",
-     "Cute duplex unit in great central Austin location", "Spacious 3 bedroom home with a great community pool", ""],
+     "Cute duplex unit in great central Austin location", "Spacious 3 bedroom home with a great community pool",
+     "This isn't an apartment, it's a whole house", "It isn’t a condo: no HOA, your own yard", ""],
 )
 def test_does_not_say_not_house(text):
     assert not says_not_house(text)
@@ -86,6 +87,8 @@ def test_whole_house():
     # what the listing says beats its address
     assert not whole_house("5414 Grover Ave", "Charming 1-bedroom garage apartment with a detached feel")
     assert whole_house("1403 Barton Hills Dr #203", "One of only three exclusive detached residences in Barton Hills")
+    # a detached garage says nothing about the home itself
+    assert not whole_house("2304 Barton Village Cir Apt 104", "Two bedrooms with a detached garage and a yard")
 
 
 def test_key_facts_and_sashes():

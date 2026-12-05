@@ -22,10 +22,10 @@ _NOT_HOUSE = re.compile(
     re.I,
 )
 # "is not an apartment, as it is incorrectly listed on Zillow": a "not" just before the word cancels it
-_NEGATED = re.compile(r"\b(not|n't|no|never)\b(\s+\w+){0,2}\s*$", re.I)
+_NEGATED = re.compile(r"(\b(not|no|never)\b|n['’]t\b)(\s+\w+){0,2}\s*$", re.I)
 # A home that says it stands on its own, even with "Unit B" in its address: a back house, a cottage
 _HOUSE = re.compile(
-    r"\b(cottage|bungalow|back ?house|rear house|casita|tiny (house|home)|guest ?house|carriage house|detached"
+    r"\b(cottage|bungalow|back ?house|rear house|casita|tiny (house|home)|guest ?house|carriage house|detached(?! (garage|carport|shed|workshop|studio|office))"
     r"|stand[- ]?alone|free[- ]?standing|single[- ]family|no shared walls|fully independent)\b",
     re.I,
 )
