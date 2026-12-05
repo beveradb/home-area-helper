@@ -72,3 +72,8 @@ test("a change of state is said: zoom in, unavailable, offline, the limit and it
   await userEvent.click(screen.getByRole("button", { name: "Try again" }));
   expect(retry).toHaveBeenCalledTimes(1);
 });
+
+test("with filters on and nothing left, the hint says to loosen the filters", () => {
+  const words = statusWords(state({ kind: "ready" }, 0), { checking: false, challenge: false, channel: "rent", channels: ["buy", "rent"], hasPortals: false, filtered: true });
+  expect(words.detail).toBe("Try fewer filters, a wider price range, or move the map.");
+});

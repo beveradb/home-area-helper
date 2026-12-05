@@ -1,5 +1,6 @@
 import type { PropertyPrefs } from "@homearea/engine";
 import { type JSX, useId } from "react";
+import { Icon } from "../components/Icon";
 import { useApp, useWords } from "../state/store";
 import { activeCount, choicesFor, effective, entriesFor, entry, type Entry, type FilterValue, type More, SECTIONS, withLegacy } from "./filters";
 import type { Channel } from "./types";
@@ -107,7 +108,7 @@ function Row({ e, value, channel, set }: { e: Entry; value: FilterValue | undefi
       return (
         <label className="filter-row inline-field">
           {e.label}
-          <select value={value === undefined ? "" : String(value)} onChange={(ev) => set(ev.target.value === "" ? undefined : Number(ev.target.value))}>
+          <select name={e.id} value={value === undefined ? "" : String(value)} onChange={(ev) => set(ev.target.value === "" ? undefined : Number(ev.target.value))}>
             <option value="">Any</option>
             {choicesFor(e, channel).map(([c, label]) => (
               <option key={String(c)} value={String(c)}>
@@ -122,7 +123,7 @@ function Row({ e, value, channel, set }: { e: Entry; value: FilterValue | undefi
       return (
         <label className="filter-row inline-field">
           {e.label}
-          <input type="date" value={(value as string | undefined) ?? ""} onChange={(ev) => set(ev.target.value || undefined)} />
+          <input type="date" name={e.id} value={(value as string | undefined) ?? ""} onChange={(ev) => set(ev.target.value || undefined)} />
           {hint}
         </label>
       );
@@ -130,7 +131,7 @@ function Row({ e, value, channel, set }: { e: Entry; value: FilterValue | undefi
       return (
         <label className="filter-row inline-field">
           {e.label}
-          <input type="text" maxLength={100} value={(value as string | undefined) ?? ""} onChange={(ev) => set(ev.target.value.trim() ? ev.target.value : undefined)} autoComplete="off" />
+          <input type="text" name={e.id} maxLength={100} value={(value as string | undefined) ?? ""} onChange={(ev) => set(ev.target.value.trim() ? ev.target.value : undefined)} autoComplete="off" />
           {hint}
         </label>
       );
@@ -202,7 +203,12 @@ export function FilterPanel({ prefs, channels = ["rent", "buy"], source }: { pre
             return (
               <details key={s} className="filter-section">
                 <summary>
-                  <span className="filter-title">{title}</span>
+                  <span className="filter-title">
+                    {title}
+                    <span className="filter-chevron">
+                      <Icon name="down" size={18} />
+                    </span>
+                  </span>
                   {summary && <span className="hint">{summary}</span>}
                 </summary>
                 <div className="filter-rows">
@@ -266,12 +272,14 @@ export function FilterNotes({ prefs, source, channel, without, unchecked, lookup
       setPrefs(p);
     };
     notes.push(
-      <p key="hidden" className="hint filter-note">
-        {hidden.toLocaleString()} {orList(hiddenIds.map((k) => entry(k)!.label.toLowerCase()))} {hidden === 1 ? "home is" : "homes are"} hidden here.{" "}
+      <div key="hidden" className="filter-note">
+        <p className="hint">
+          {hidden.toLocaleString()} {orList(hiddenIds.map((k) => entry(k)!.label.toLowerCase()))} {hidden === 1 ? "home is" : "homes are"} hidden here.
+        </p>
         <button className="btn" onClick={show}>
           Show {hidden === 1 ? "it" : "them"}
         </button>
-      </p>,
+      </div>,
     );
   }
   if (ready && count === 0) {
@@ -279,25 +287,27 @@ export function FilterNotes({ prefs, source, channel, without, unchecked, lookup
     if (best) {
       const e = entry(best[0])!;
       notes.push(
-        <p key="without" className="hint filter-note">
-          Without <strong>{sectionSummary([e], eff, channel) || e.label}</strong> there would be {best[1].toLocaleString()} {best[1] === 1 ? "home" : "homes"} here.{" "}
+        <div key="without" className="filter-note">
+          <p className="hint">
+            Without <strong>{sectionSummary([e], eff, channel) || e.label}</strong> there would be {best[1].toLocaleString()} {best[1] === 1 ? "home" : "homes"} here.
+          </p>
           <button className="btn" onClick={() => setPrefs(changed({ ...prefs, channel }, source, e.id, undefined))}>
             Remove that filter
           </button>
-        </p>,
+        </div>,
       );
     }
   }
   if (unchecked?.length) {
     notes.push(
-      <p key="unchecked" className="hint filter-note">
+      <p key="unchecked" className="hint">
         Some homes here couldn’t be checked for {orList(unchecked.map((k) => entry(k)?.label.toLowerCase() ?? k))}, so they’re left out.
       </p>,
     );
   }
   if (lookupsLeft !== undefined && lookupsLeft <= 5) {
     notes.push(
-      <p key="left" className="hint filter-note">
+      <p key="left" className="hint">
         {lookupsLeft === 0 ? "No more new lookups this visit." : `A few more new lookups left this visit (${lookupsLeft}).`} Narrowing what’s already loaded doesn’t use them.
       </p>,
     );

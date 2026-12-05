@@ -520,8 +520,9 @@ dialog.sheet.short { max-height: 55dvh; }
 .filter-section > summary { display: flex; flex-direction: column; justify-content: center; gap: 0.1rem; min-height: 52px; padding: 0.35rem 0; cursor: pointer; list-style: none; }
 .filter-section > summary::-webkit-details-marker { display: none; }
 .filter-section > summary .filter-title { font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
-.filter-section > summary .filter-title::after { content: "⌄"; color: var(--ink-2); font-size: 1.1em; transition: transform 0.15s ease-out; }
-.filter-section[open] > summary .filter-title::after { transform: rotate(180deg); }
+.filter-chevron { display: inline-flex; color: var(--ink-2); flex: none; transition: transform 0.15s ease-out; }
+.filter-section[open] > summary .filter-chevron { transform: rotate(180deg); }
+.more-filters[open] > summary { margin-bottom: 0; }
 .filter-section > summary .hint { overflow-wrap: anywhere; }
 .filter-rows { display: flex; flex-direction: column; gap: 0.6rem; padding: 0.25rem 0 0.9rem; }
 .filter-row { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; border: 0; padding: 0; margin: 0; }
@@ -532,6 +533,6 @@ dialog.sheet.short { max-height: 55dvh; }
 .filter-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .filter-chips .chip { min-height: 44px; background: var(--ground); }
 .filter-notes { display: flex; flex-direction: column; gap: 0.5rem; }
-.filter-note { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.6rem; }
+.filter-note { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; }
 .filter-note .btn { min-height: 44px; }
-@media (prefers-reduced-motion: reduce) { .filter-section > summary .filter-title::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .filter-chevron { transition: none; } }

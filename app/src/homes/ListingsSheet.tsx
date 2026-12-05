@@ -11,7 +11,7 @@ import { homesIn, type Phrases } from "../words";
 import { ListingsClient, safeUrl } from "./client";
 import { HomesController, type HomesState } from "./controller";
 import { FilterChips, FilterNotes, FilterPanel } from "./FilterPanel";
-import { effective, sourceFor, withLegacy } from "./filters";
+import { activeCount, effective, sourceFor, withLegacy } from "./filters";
 import { detailsOf, factsOf, homeName, priceText, saysText, sortHomes, viewLabel } from "./format";
 import { bboxOf, fitsInOneRequest, zoomByFor } from "./geometry";
 import { HomePins } from "./pins";
@@ -316,7 +316,8 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
   const zoomLabel = status.kind === "away" ? "Go to this area" : fitsArea ? "Zoom to this area" : "Zoom in";
 
   // what to say, and the one thing to do about it
-  const words = statusWords(state, { checking, challenge, channel, channels: listings.channels, hasPortals });
+  const filtered = activeCount(withLegacy(prefs, source), source, channel) > 0 || !!filters.more?.types;
+  const words = statusWords(state, { checking, challenge, channel, channels: listings.channels, hasPortals, filtered });
   const { title, busy } = words;
   const credit = state.homes.length > 0 ? state.attribution?.text : null;
 
@@ -415,10 +416,10 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
         </>
       ) : (
         <>
-          {form}
           {statusBlock}
           {notes}
           {card}
+          {form}
           <HomeList homes={state.inView} w={w} onHot={setHot} />
           {portals}
           {reminder}
