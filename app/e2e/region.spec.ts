@@ -30,7 +30,7 @@ test.describe("first visit", () => {
     await expect(page.getByRole("img", { name: "Step 1 of 4" })).toBeVisible();
     await expect(firstOfThree(page)).toHaveCount(0); // one question at a time
     const rows = page.locator(".option");
-    await expect(rows).toHaveText([/Peterborough \(test region\)\s*England, Scotland and Wales/, /South Carolina \(test region\)\s*United States/]);
+    await expect(rows).toHaveText([/Peterborough \(test region\)\s*England, Scotland and Wales/, /South Carolina \(test region\)$/]);
     await rows.nth(1).click();
     await expect(firstOfThree(page)).toBeVisible();
     await expect(page.getByRole("img", { name: "Step 2 of 4" })).toBeVisible();
@@ -44,19 +44,34 @@ test.describe("first visit", () => {
     await expect(question(page)).toHaveCount(0);
   });
 
-  test("on a desktop the map pane shows where there are maps: pressing a region chooses it", async ({ page }) => {
+  test("on a desktop the map pane shows where there are maps: countries, then a country's states", async ({ page }) => {
     await page.goto("/");
     await expect(question(page)).toBeVisible();
     const overview = page.locator(".overview");
     await expect(overview).toBeVisible();
+    await expect(overview).toHaveAttribute("data-level", "world");
+    // the world: Great Britain (a region) and the USA (a country of them), no states
     await expect(overview.locator(".overview-region")).toHaveCount(2);
+    await expect(overview.locator('[data-region="us-sc"]')).toHaveCount(0);
     await expect(page.locator(".overview-caption")).toHaveText("Press a highlighted place to start there");
-    // pointing at a row lights up its shape, and the other way round
+    // the list keeps one level: a country's states sit under its name
+    await expect(page.getByRole("group", { name: "United States" })).toContainText("South Carolina");
+    // pointing at a row lights up its shape (a state lights its country), and the other way round
     await page.locator(".option").nth(1).hover();
-    await expect(overview.locator('[data-region="us-sc"]')).toHaveAttribute("data-hover", "1");
+    await expect(overview.locator('[data-country="us"]')).toHaveAttribute("data-hover", "1");
     await overview.locator('[data-region="gb"]').hover();
     await expect(page.locator(".overview-caption")).toHaveText("Peterborough (test region)");
     await expect(page.locator(".option").nth(0)).toHaveAttribute("data-hover", "1");
+    await overview.locator('[data-country="us"]').hover();
+    await expect(page.locator(".overview-caption")).toHaveText("United States: maps of 1 state");
+    await expect(page.locator(".option").nth(1)).toHaveAttribute("data-hover", "1");
+    // pressing the USA opens its states; "All countries" goes back
+    await overview.locator('[data-country="us"]').click();
+    await expect(overview).toHaveAttribute("data-level", "us");
+    await expect(page.locator(".overview-caption")).toHaveText("Press a highlighted state to start there");
+    await page.getByRole("button", { name: "All countries", includeHidden: true }).click();
+    await expect(overview).toHaveAttribute("data-level", "world");
+    await overview.locator('[data-country="us"]').click();
     await overview.locator('[data-region="us-sc"]').click();
     await expect(firstOfThree(page)).toBeVisible();
     await expect(page).toHaveURL(/\/us\/sc$/);

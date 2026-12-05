@@ -497,7 +497,9 @@ describe("Where are you looking?", () => {
     expect(screen.getByRole("heading", { name: "Where are you looking?" })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Step 1 of 4" })).toBeInTheDocument();
     const rows = screen.getAllByRole("button");
-    expect(rows.map((r) => r.textContent)).toEqual(["Great BritainEngland, Scotland and Wales", "South CarolinaUnited States"]);
+    expect(rows.map((r) => r.textContent)).toEqual(["Great BritainEngland, Scotland and Wales", "South Carolina"]);
+    // a country's regions sit under its name, which isn't said again on each row
+    expect(screen.getByRole("group", { name: "United States" })).toContainElement(screen.getByRole("button", { name: /South Carolina/ }));
     expect(rows.every((r) => !r.hasAttribute("aria-pressed") && !r.hasAttribute("aria-current"))).toBe(true); // rows have no chosen state
     expect(screen.queryByRole("button", { name: /Yes, one place/ })).not.toBeInTheDocument(); // one question at a time
     expect(screen.queryByRole("button", { name: "Next" })).not.toBeInTheDocument();
@@ -520,7 +522,18 @@ describe("Where are you looking?", () => {
     zone("America/New_York");
     useApp.setState({ manifest: null, regionId: null, regions, regionAsk: { from: "first", view: "search" } });
     render(<RegionStep />);
-    expect(screen.getAllByRole("button").map((r) => r.textContent)).toEqual(["South CarolinaUnited States", "Great BritainEngland, Scotland and Wales"]);
+    expect(screen.getAllByRole("button").map((r) => r.textContent)).toEqual(["South Carolina", "Great BritainEngland, Scotland and Wales"]);
+  });
+
+  test("pointing at a whole country on the overview lights up all of its rows", () => {
+    zone("Europe/London");
+    const three = [...regions, { id: "us-tx", name: "Texas", version: "v", path: "us-tx/v", bbox: [-106.7, 25.8, -93.5, 36.5] as [number, number, number, number] }];
+    useApp.setState({ manifest: null, regionId: null, regions: three, regionAsk: { from: "first", view: "search" }, regionHover: null });
+    render(<RegionStep />);
+    act(() => useApp.setState({ regionHover: "country:us" }));
+    const lit = screen.getAllByRole("button").filter((b) => b.dataset.hover);
+    expect(lit.map((b) => b.textContent)).toEqual(["South Carolina", "Texas"]);
+    act(() => useApp.setState({ regionHover: null }));
   });
 
   test("a row pointed at lights up its shape on the overview, and is forgotten when the question closes", () => {
