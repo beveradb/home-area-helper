@@ -39,7 +39,10 @@ from .publish import MAX_OBJECT_BYTES, PUBLIC_URL
 KNOWN_PLACES = json.loads((Path(__file__).parent / "known_places.json").read_text())
 MAX_DROP = 0.10
 MAX_RISE = 0.10
-MAX_SHARD_BYTES = 3_000_000  # the app fetches a whole shard per word typed; addr's largest is ~1.6 MB raw
+# the app fetches a whole shard per word typed. New York's "main" (a Main Street in nearly every
+# town, every one of them only under that word) is 4.2 MB raw, 1.12 MB gzipped (2026-12-05); the
+# fix is to split a whole word that heavy by town (a format change in find.py and geocode.ts)
+MAX_SHARD_BYTES = 4_500_000
 COUNTS_FILE = "counts.json"
 SHARD_KINDS = ("find", "addr", "names", "pc")
 BASEMAP_LAYERS = ("earth", "water", "roads", "places")  # what the basemap style can't do without

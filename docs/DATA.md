@@ -591,3 +591,47 @@ Carolinas' outlines are unchanged by it.
 The build took 22 minutes (roads 5, geocode 11, walkability 5.5) with 9.3 GB peak memory, on
 the Mac. `hah validate`: 22 checks pass. Search: see `ACCURACY.md` (Texas, 2026-12-04).
 
+
+## New York (`us-ny`)
+
+The fourth US state, configuration only (`pipeline/hah/regions/us_ny.py`). Built 2026-12-05.
+Everything not said here is as for Texas and the Carolinas above.
+
+### Extent: a drawn ring, less Canada and a spike over Montreal
+
+The ring (`scripts/make_area.py 36`: the Census outline widened by 30 miles, less other
+countries' land) reaches Pennsylvania (24,023 km² of the margin), Vermont (12,680), Connecticut
+(8,426), New Jersey (8,246), Massachusetts (3,883) and Rhode Island (1,021). **New York City's
+commute shed is in New Jersey and Connecticut**: Jersey City, Newark, Hoboken, Paterson, Trenton,
+Stamford, Greenwich and Danbury are in. Where the ring subtracts Canada's land it left the St
+Lawrence's water, and the simplified ring bridged it to take in the island of Montreal; that
+spike was cut out by hand (four corners, noted in `us_ny.py`), and the Census outline of the
+state is still wholly inside (checked: 0 km² outside). Toronto, Kingston, Ottawa, Montreal,
+Harrisburg, State College, Hartford and Montpelier are out (`tests/test_us_ny.py`). Its bounds,
+the `bbox`, are `[-80.41, 40.0, -71.2, 45.15]`.
+
+The home outline (`app/src/config.ts`) comes from `make_home_outline.py 45 37 48 36`. New York's
+first came out in two pieces (Fishers Island, off Connecticut, where the outline isn't pushed out
+to sea because another state's waters are near); the script now joins pieces by the smallest
+closing that does. The other three outlines are unchanged by it.
+
+### Sources and licences
+
+| Data | Source | Licence |
+|---|---|---|
+| Roads, places, walkability destinations | Geofabrik `north-america/us/{new-york,pennsylvania,vermont,connecticut,new-jersey,massachusetts,rhode-island}-latest.osm.pbf` (500, 352, 46, 218, 166, 312 and 53 MB, the same day's, downloaded 2026-12-05), merged and clipped to the ring | ODbL 1.0, © OpenStreetMap contributors |
+| Index | The national ACS 2020–2024 tables, rows for state 36: 15,447 block groups scored | public domain |
+| Block-group boundaries | `cb_2024_36_bg_500k.zip` | public domain |
+| ZIP codes | Census ZCTA gazetteer, inside the ring: 2,894 | public domain |
+| Address ranges | TIGER/Line 2025 ADDRFEAT for the counties inside the ring: 2,109,018 block sides | public domain |
+| Address points | NYS SAM (`SAM_Master_Statewide_Database.gdb.zip`, 336 MB, 6.58M points, New York City included), primary and active points only, less Broome and Schoharie counties (109,021 points), held out as the search answer key: 5,347,522 points read into the index | CC0 |
+| Basemap | Protomaps daily build, z0–13 extract of the rectangle (405 MB) | ODbL produced work; fonts OFL, sprites BSD-3 |
+
+### Outputs (`pipeline/out/us-ny`, build of 2026-12-05)
+
+29,122 files, 1,278 MB raw. Roads: walk 179 MB, cycle 119 MB, drive 56 MB; the search index
+521 MB (484,147 street rows from 7.0M addresses, 313,544 named things; largest address shard
+`main_.json` 4.2 MB raw, 1.12 MB gzipped: a Main Street in nearly every town, filed only under
+"main", so `hah validate`'s shard limit went from 3 to 4.5 MB); walkability 14 MB; zones 6 MB.
+The build took 17 minutes and 9.0 GB at its peak (roads 3 min, geocode 9, walkability 5).
+

@@ -1,0 +1,880 @@
+{"q": "436 Glenwood Rd, Binghamton, NY 13905, USA", "cat": "address-google", "at": [-75.9299, 42.12971], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "204 Meadow Ln, Vestal", "cat": "address", "at": [-76.07892, 42.07999], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "510 pierce creek rd binghamton ny 13903", "cat": "address-typed", "at": [-75.87627, 42.04886], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "4 Sunrise Ter", "cat": "address-street-only", "at": [-75.4251, 42.07001], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "338 Alexander Rd, Chenango Forks, NY 13746, USA", "cat": "address-google", "at": [-75.87169, 42.28314], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "36 Deyo Hill Rd, Johnson City", "cat": "address", "at": [-75.94844, 42.13238], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "459 old state rd binghamton ny 13904", "cat": "address-typed", "at": [-75.85497, 42.13436], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "3619 Leonard Dr", "cat": "address-street-only", "at": [-76.01827, 42.12401], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "511 Nowlan Rd, Binghamton, NY 13904, USA", "cat": "address-google", "at": [-75.84428, 42.14953], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "290 Perry Rd, Nineveh", "cat": "address", "at": [-75.51531, 42.1918], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "234 cedarhurst rd kirkwood ny 13795", "cat": "address-typed", "at": [-75.79113, 42.04777], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "17 Lake Ave", "cat": "address-street-only", "at": [-75.94091, 42.11262], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "2041 Farm To Market Rd, Johnson City, NY 13790, USA", "cat": "address-google", "at": [-76.02024, 42.1603], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "1 Flanders Hill Rd, Windsor", "cat": "address", "at": [-75.60544, 42.0573], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "11 rutherford st binghamton ny 13901", "cat": "address-typed", "at": [-75.90183, 42.09906], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "175 Front St", "cat": "address-street-only", "at": [-76.05618, 42.08454], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "76 Treadwell Rd, Binghamton, NY 13905, USA", "cat": "address-google", "at": [-75.93498, 42.20453], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "976 E Maine Rd, Johnson City", "cat": "address", "at": [-75.9974, 42.19647], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "165 martin hill rd harpursville ny 13787", "cat": "address-typed", "at": [-75.67357, 42.15624], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "2002 Route 26", "cat": "address-street-only", "at": [-76.0692, 42.1553], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "160 Hancock Rd, Port Crane, NY 13833, USA", "cat": "address-google", "at": [-75.75436, 42.16764], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "26 Rutherford St, Binghamton", "cat": "address", "at": [-75.90214, 42.10062], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "345 stevens rd binghamton ny 13903", "cat": "address-typed", "at": [-75.88516, 42.05035], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "304 Harding Ave", "cat": "address-street-only", "at": [-76.06879, 42.07886], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "2821 Owego Rd, Vestal, NY 13850, USA", "cat": "address-google", "at": [-76.10659, 42.06654], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "1857 Peckham Rd, Binghamton", "cat": "address", "at": [-75.9321, 42.06265], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "434 grand ave johnson city ny 13790", "cat": "address-typed", "at": [-75.96741, 42.10963], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "500 Harvard St", "cat": "address-street-only", "at": [-75.99642, 42.08925], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "46 Pleasant Valley Rd, Port Crane, NY 13833, USA", "cat": "address-google", "at": [-75.83039, 42.19475], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "160 Riverside Dr, Johnson City", "cat": "address", "at": [-75.95449, 42.09868], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "2457 route 26 endicott ny 13760", "cat": "address-typed", "at": [-76.06374, 42.18578], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "3215 Wayne St", "cat": "address-street-only", "at": [-76.02384, 42.10985], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "10 John St, Kirkwood, NY 13795, USA", "cat": "address-google", "at": [-75.80705, 42.08007], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "205 Saint Charles St, Johnson City", "cat": "address", "at": [-75.96044, 42.10912], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "7322 119th st whitney point ny 13862", "cat": "address-typed", "at": [-75.9673, 42.3285], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "566 Bunn Hill Rd", "cat": "address-street-only", "at": [-75.99095, 42.06405], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "603 Winston Dr, Endicott, NY 13760, USA", "cat": "address-google", "at": [-76.0187, 42.12349], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "569 Ross Hill Rd, Vestal", "cat": "address", "at": [-76.09084, 42.05587], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "24 madison ave endicott ny 13760", "cat": "address-typed", "at": [-76.04964, 42.10281], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "2011 Bernard Blvd", "cat": "address-street-only", "at": [-76.04548, 42.13778], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "94 Marshman Rd, Chenango Forks, NY 13746, USA", "cat": "address-google", "at": [-75.82856, 42.23582], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "388 W Hill Rd, Vestal", "cat": "address", "at": [-76.02317, 42.02853], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "329 clinton st binghamton ny 13905", "cat": "address-typed", "at": [-75.93752, 42.11015], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "602 Chenango St", "cat": "address-street-only", "at": [-75.89806, 42.12419], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "20 Lincoln Ave, Binghamton, NY 13905, USA", "cat": "address-google", "at": [-75.92902, 42.09663], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "102 Carmichael Rd, Binghamton", "cat": "address", "at": [-75.88571, 42.16717], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "4222 cheryl dr binghamton ny 13903", "cat": "address-typed", "at": [-75.86685, 42.09486], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "197 Prospect St", "cat": "address-street-only", "at": [-75.93094, 42.11348], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "21/2 Julian St, Binghamton, NY 13905, USA", "cat": "address-google", "at": [-75.93868, 42.11248], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "273 Dorman Rd, Binghamton", "cat": "address", "at": [-75.90373, 42.1618], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "83 orchard ave johnson city ny 13790", "cat": "address-typed", "at": [-75.96258, 42.10438], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "68 Mary St", "cat": "address-street-only", "at": [-75.91173, 42.08744], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "18 Clearview Pl, Binghamton, NY 13901, USA", "cat": "address-google", "at": [-75.83781, 42.18022], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "112 Matthew Ln, Harpursville", "cat": "address", "at": [-75.65763, 42.16376], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "279 howland hill rd newark valley ny 13811", "cat": "address-typed", "at": [-76.08174, 42.27157], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "26 Rossmore Pl", "cat": "address-street-only", "at": [-75.87114, 42.10482], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "621/2 Harding Ave, Binghamton, NY 13903, USA", "cat": "address-google", "at": [-75.87712, 42.09497], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "69 Burdick Ave, Johnson City", "cat": "address", "at": [-75.95957, 42.10225], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "29 denton rd binghamton ny 13903", "cat": "address-typed", "at": [-75.92501, 42.08258], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "153 Rock Rd", "cat": "address-street-only", "at": [-76.01146, 42.04611], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "926 Springview Dr, Endicott, NY 13760, USA", "cat": "address-google", "at": [-76.08452, 42.12737], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "100 Main St, Binghamton", "cat": "address", "at": [-75.92567, 42.10099], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "38 edison ave binghamton ny 13903", "cat": "address-typed", "at": [-75.86368, 42.09794], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "46 Homer St", "cat": "address-street-only", "at": [-75.89074, 42.099], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "83 Schubert St, Binghamton, NY 13905, USA", "cat": "address-google", "at": [-75.93861, 42.10383], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "203 Brooks Rd, Binghamton", "cat": "address", "at": [-75.9461, 42.21198], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "44 milford st binghamton ny 13904", "cat": "address-typed", "at": [-75.87737, 42.10774], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "280 Front St", "cat": "address-street-only", "at": [-75.91408, 42.10822], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "2056 Conklin Rd, Conklin, NY 13748, USA", "cat": "address-google", "at": [-75.76538, 41.99815], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "2802 North St, Endicott", "cat": "address", "at": [-76.03097, 42.10661], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "612 river rd binghamton ny 13901", "cat": "address-typed", "at": [-75.87157, 42.16856], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "26 Lydia St", "cat": "address-street-only", "at": [-75.91894, 42.10775], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "26 Conklin Forks Rd, Binghamton, NY 13903, USA", "cat": "address-google", "at": [-75.85283, 42.02416], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "236 Smith Hill Rd, Binghamton", "cat": "address", "at": [-75.90985, 42.14581], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "234 state line rd binghamton ny 13903", "cat": "address-typed", "at": [-75.85469, 42.01374], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "399 W Hill Rd", "cat": "address-street-only", "at": [-76.02236, 42.02933], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "2721 King St, Endicott, NY 13760, USA", "cat": "address-google", "at": [-76.03228, 42.11408], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "15 Johnson Hill Rd, Lisle", "cat": "address", "at": [-75.99808, 42.35075], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "336 pease hill rd whitney point ny 13862", "cat": "address-typed", "at": [-75.95436, 42.30852], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "331 Cafferty Rd", "cat": "address-street-only", "at": [-75.73442, 42.1624], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "912 Farm To Market Rd, Endicott, NY 13760, USA", "cat": "address-google", "at": [-76.02255, 42.13124], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "66 Evans St, Binghamton", "cat": "address", "at": [-75.89431, 42.09323], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "133 w chenango rd castle creek ny 13744", "cat": "address-typed", "at": [-75.91915, 42.18266], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "603 Byford Blvd", "cat": "address-street-only", "at": [-76.02649, 42.11722], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "421 Country Knoll Dr, Endicott, NY 13760, USA", "cat": "address-google", "at": [-76.03403, 42.1473], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "1496 Route 7, Port Crane", "cat": "address", "at": [-75.72304, 42.18313], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "116 w valley st endicott ny 13760", "cat": "address-typed", "at": [-76.06685, 42.09181], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "14 Jefferson Ave", "cat": "address-street-only", "at": [-75.9368, 42.09953], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "1046 Elton Dr, Endicott, NY 13760, USA", "cat": "address-google", "at": [-76.04555, 42.13203], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "30 Dennison Ave, Binghamton", "cat": "address", "at": [-75.89792, 42.11957], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "32 albany st port crane ny 13833", "cat": "address-typed", "at": [-75.83464, 42.1644], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "1413 Glenwood Rd", "cat": "address-street-only", "at": [-76.04029, 42.05831], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "3120 Vestal Pkwy E, Vestal, NY 13850, USA", "cat": "address-google", "at": [-76.00059, 42.09386], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "8 Hillside Ave, Binghamton", "cat": "address", "at": [-75.90501, 42.08714], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "199 penelope rd greene ny 13778", "cat": "address-typed", "at": [-75.8782, 42.41408], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "2619 Route 12", "cat": "address-street-only", "at": [-75.84461, 42.23977], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "46 Helen St, Johnson City, NY 13790, USA", "cat": "address-google", "at": [-75.96288, 42.10861], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "7 Parsons Ave, Endicott", "cat": "address", "at": [-76.05615, 42.10172], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "25 orton ave binghamton ny 13905", "cat": "address-typed", "at": [-75.93819, 42.10304], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "16 Gregory Ave", "cat": "address-street-only", "at": [-75.89331, 42.13605], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "3120 King St, Endicott, NY 13760, USA", "cat": "address-google", "at": [-76.02466, 42.11359], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "26 Jewell Ave, Binghamton", "cat": "address", "at": [-75.87003, 42.1691], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "2624 princeton dr vestal ny 13850", "cat": "address-typed", "at": [-76.00382, 42.08596], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "3636 Carman Rd", "cat": "address-street-only", "at": [-75.90573, 42.06505], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "25 Sanitaria Springs Rd, Binghamton, NY 13904, USA", "cat": "address-google", "at": [-75.7491, 42.14088], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "137 Powderhouse Rd, Vestal", "cat": "address", "at": [-76.01298, 42.0351], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "237 airport rd endicott ny 13760", "cat": "address-typed", "at": [-76.0928, 42.08904], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "600 Midvale Rd", "cat": "address-street-only", "at": [-75.95697, 42.08516], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "67 W Hill Rd, Vestal, NY 13850, USA", "cat": "address-google", "at": [-76.05012, 42.02238], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "2625 Pinebluff Dr, Vestal", "cat": "address", "at": [-76.00419, 42.08728], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "210 deyo hill rd johnson city ny 13790", "cat": "address-typed", "at": [-75.95766, 42.13986], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "290 Lamb Rd", "cat": "address-street-only", "at": [-76.02522, 42.30646], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "809 Irving Ave, Endicott, NY 13760, USA", "cat": "address-google", "at": [-76.05217, 42.12057], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "801 Conklin Rd, Binghamton", "cat": "address", "at": [-75.84511, 42.09682], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "68 homer st binghamton ny 13903", "cat": "address-typed", "at": [-75.8905, 42.09711], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "226 Perry Rd", "cat": "address-street-only", "at": [-75.94797, 42.22503], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "291 Ransom Rd, Binghamton, NY 13901, USA", "cat": "address-google", "at": [-75.90648, 42.17509], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "106 I Highway 88, Port Crane", "cat": "address", "at": [-75.72545, 42.18309], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "91 clifton blvd binghamton ny 13903", "cat": "address-typed", "at": [-75.94321, 42.08628], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "144 Kent St", "cat": "address-street-only", "at": [-75.67822, 42.06446], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "127 N Broad St, Johnson City, NY 13790, USA", "cat": "address-google", "at": [-75.95681, 42.12032], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "98 Highland Ave, Binghamton", "cat": "address", "at": [-75.94614, 42.09996], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "1364 reynolds rd johnson city ny 13790", "cat": "address-typed", "at": [-75.96399, 42.15336], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "43 Hawkins Rd", "cat": "address-street-only", "at": [-75.52953, 42.16414], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "1288 Dunham Hill Rd, Binghamton, NY 13905, USA", "cat": "address-google", "at": [-75.9864, 42.24848], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "78 Route 369, Binghamton", "cat": "address", "at": [-75.83694, 42.16379], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "53 hazel st binghamton ny 13905", "cat": "address-typed", "at": [-75.93405, 42.11195], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "3563 Grandview St", "cat": "address-street-only", "at": [-75.90963, 42.07226], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "3548 Maplecrest Dr, Vestal, NY 13850, USA", "cat": "address-google", "at": [-75.98926, 42.09766], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "20 Blanchard Ave, Binghamton", "cat": "address", "at": [-75.89678, 42.12232], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "57 helen st johnson city ny 13790", "cat": "address-typed", "at": [-75.96239, 42.10825], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "27 Forest Hill Rd", "cat": "address-street-only", "at": [-75.87836, 42.09288], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "4011 Hand Rd, Binghamton, NY 13903, USA", "cat": "address-google", "at": [-75.8809, 42.07994], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "2302 E Main St, Endicott", "cat": "address", "at": [-76.03582, 42.10349], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "953 oakdale rd johnson city ny 13790", "cat": "address-typed", "at": [-75.98284, 42.14456], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "11 Hodge Ave", "cat": "address-street-only", "at": [-75.85513, 42.16855], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "105 Blueberry Dr, Deposit, NY 13754, USA", "cat": "address-google", "at": [-75.47285, 42.01498], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "2604 Ashton Ct, Endicott", "cat": "address", "at": [-76.03934, 42.12904], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "4 macon st binghamton ny 13903", "cat": "address-typed", "at": [-75.88438, 42.09757], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "212 Glendale Dr", "cat": "address-street-only", "at": [-76.08803, 42.09811], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "610 Barnes Ave, Endicott, NY 13760, USA", "cat": "address-google", "at": [-76.06365, 42.10415], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "28 Hotchkiss St, Binghamton", "cat": "address", "at": [-75.91998, 42.08078], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "100 main st windsor ny 13865", "cat": "address-typed", "at": [-75.6399, 42.0764], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "2612 Smith Dr", "cat": "address-street-only", "at": [-76.03781, 42.11708], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "3071/2 W Franklin St, Endicott, NY 13760, USA", "cat": "address-google", "at": [-76.06957, 42.10078], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "84 Burr Ave, Binghamton", "cat": "address", "at": [-75.88479, 42.09125], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "27 thorn hill rd nineveh ny 13813", "cat": "address-typed", "at": [-75.58156, 42.15058], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "9 Coolidge St", "cat": "address-street-only", "at": [-75.81201, 42.07005], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "504 Woodford Ave, Endicott, NY 13760, USA", "cat": "address-google", "at": [-76.06423, 42.10311], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "2200 Tracy St, Endicott", "cat": "address", "at": [-76.03647, 42.10201], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "3124 vestal pkwy e vestal ny 13850", "cat": "address-typed", "at": [-75.99993, 42.09389], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "1104 North St", "cat": "address-street-only", "at": [-76.05011, 42.10426], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "104 Bay St, Vestal, NY 13850, USA", "cat": "address-google", "at": [-75.94969, 42.08557], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "2756 Colesville Rd, Harpursville", "cat": "address", "at": [-75.63292, 42.17215], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "133 s jensen rd vestal ny 13850", "cat": "address-typed", "at": [-75.99513, 42.09417], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "22 Laurel Ave", "cat": "address-street-only", "at": [-75.92995, 42.09017], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "161 Oak St, Binghamton, NY 13905, USA", "cat": "address-google", "at": [-75.91872, 42.10318], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "634 Marcella St, Endicott", "cat": "address", "at": [-76.07812, 42.08786], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "596 fredericks rd johnson city ny 13790", "cat": "address-typed", "at": [-76.02055, 42.16734], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "16 Berkley St", "cat": "address-street-only", "at": [-75.9613, 42.10568], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "35 Port St, Port Crane, NY 13833, USA", "cat": "address-google", "at": [-75.82762, 42.17275], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "1302 E Main St, Endicott", "cat": "address", "at": [-76.04729, 42.0986], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "28 lincoln ave binghamton ny 13905", "cat": "address-typed", "at": [-75.92995, 42.09659], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "646 Laurel Lake Rd", "cat": "address-street-only", "at": [-75.48003, 42.01032], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "1038 Middle Stella Ireland Rd, Binghamton, NY 13905, USA", "cat": "address-google", "at": [-75.94109, 42.1449], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "42 Mountain View Dr, Windsor", "cat": "address", "at": [-75.55111, 42.05818], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "54 corbettsville rd conklin ny 13748", "cat": "address-typed", "at": [-75.79083, 42.01538], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "46 Seminary Ave", "cat": "address-street-only", "at": [-75.92492, 42.09784], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "261 Leekville Rd, Glen Aubrey, NY 13777, USA", "cat": "address-google", "at": [-75.98791, 42.25913], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "17 Baker Rd, Binghamton", "cat": "address", "at": [-75.89604, 42.16123], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "12 grant st binghamton ny 13901", "cat": "address-typed", "at": [-75.89692, 42.13818], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "417 Birdsall St", "cat": "address-street-only", "at": [-76.07339, 42.10222], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "4845 Country Club Rd, Vestal, NY 13850, USA", "cat": "address-google", "at": [-75.95088, 42.08364], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "2 Westwood Dr, Johnson City", "cat": "address", "at": [-76.02256, 42.18092], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "249 mountain rd windsor ny 13865", "cat": "address-typed", "at": [-75.62345, 42.12641], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "475 Nanticoke Rd", "cat": "address-street-only", "at": [-76.04074, 42.23266], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "819 Biscayne Ter, Endicott, NY 13760, USA", "cat": "address-google", "at": [-76.01324, 42.12867], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "4203 Watson Blvd, Johnson City", "cat": "address", "at": [-75.99216, 42.11931], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "192 hayes rd binghamton ny 13905", "cat": "address-typed", "at": [-75.96854, 42.18404], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "54 Rotary Ave", "cat": "address-street-only", "at": [-75.93578, 42.09673], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "3104 Andover Rd, Endicott, NY 13760, USA", "cat": "address-google", "at": [-76.02423, 42.10588], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "18 Penny St, Binghamton", "cat": "address", "at": [-75.86087, 42.20064], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "21 david rd conklin ny 13748", "cat": "address-typed", "at": [-75.81127, 42.05735], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "56 Whitney Ave", "cat": "address-street-only", "at": [-75.89571, 42.10964], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "384 Jennings Creek Rd, Marathon, NY 13803, USA", "cat": "address-google", "at": [-76.03734, 42.40365], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "35 Harvey Square Rd, Whitney Point", "cat": "address", "at": [-75.91655, 42.4005], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "524 airey ave endicott ny 13760", "cat": "address-typed", "at": [-76.07733, 42.08834], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "295 Hoadley Hill Rd", "cat": "address-street-only", "at": [-75.71133, 42.07506], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "1547 Route 12, Binghamton, NY 13901, USA", "cat": "address-google", "at": [-75.88493, 42.17613], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "803 Jennifer Ln, Endicott", "cat": "address", "at": [-76.08274, 42.11554], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "3510 route 11 lisle ny 13797", "cat": "address-typed", "at": [-75.99775, 42.36535], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "30 Front St", "cat": "address-street-only", "at": [-75.91858, 42.09396], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "1 Colville Ave, Johnson City, NY 13790, USA", "cat": "address-google", "at": [-75.94879, 42.12501], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "2 Jackson St, Binghamton", "cat": "address", "at": [-75.89815, 42.09705], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "300 norton ave endicott ny 13760", "cat": "address-typed", "at": [-76.02052, 42.11287], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "7315 Academy St", "cat": "address-street-only", "at": [-75.969, 42.32807], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "80 Kendall Ave, Binghamton, NY 13903, USA", "cat": "address-google", "at": [-75.92832, 42.08393], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "29 Linden St, Binghamton", "cat": "address", "at": [-75.89695, 42.12072], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "642 glendale dr endicott ny 13760", "cat": "address-typed", "at": [-76.07836, 42.10382], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "30 Concord St", "cat": "address-street-only", "at": [-75.95284, 42.1183], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "6 Livingston St, Binghamton, NY 13903, USA", "cat": "address-google", "at": [-75.90869, 42.09199], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "39 Second St, Deposit", "cat": "address", "at": [-75.43225, 42.05927], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "425 oakdale rd johnson city ny 13790", "cat": "address-typed", "at": [-75.97777, 42.13045], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "17 Billy Goat Hill Rd", "cat": "address-street-only", "at": [-75.55187, 42.05651], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "4609 Radcliffe Blvd, Vestal, NY 13850, USA", "cat": "address-google", "at": [-75.95461, 42.08033], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "305 Overton St, Endicott", "cat": "address", "at": [-76.06233, 42.10399], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "48 baxter st binghamton ny 13905", "cat": "address-typed", "at": [-75.93524, 42.113], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "300 Main St", "cat": "address-street-only", "at": [-75.95744, 42.1157], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "108 S Meadowbrook Ln, Vestal, NY 13850, USA", "cat": "address-google", "at": [-75.98921, 42.09588], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "1375 Route 11, Kirkwood", "cat": "address", "at": [-75.80092, 42.06244], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "68 pine st binghamton ny 13901", "cat": "address-typed", "at": [-75.90226, 42.10186], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "97 Academy St", "cat": "address-street-only", "at": [-75.9567, 42.12613], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "601 Harry L Dr, Johnson City, NY 13790, USA", "cat": "address-google", "at": [-75.97429, 42.12805], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "2926 Northwood Dr, Endicott", "cat": "address", "at": [-76.03053, 42.13082], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "1584 route 79 windsor ny 13865", "cat": "address-typed", "at": [-75.6413, 42.09228], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "1429 Campus Dr", "cat": "address-street-only", "at": [-75.95562, 42.06849], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "7 Hartley Rd, Binghamton, NY 13901, USA", "cat": "address-google", "at": [-75.87808, 42.16105], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "70 Moeller St, Binghamton", "cat": "address", "at": [-75.8864, 42.11035], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "1151 daisy dr binghamton ny 13905", "cat": "address-typed", "at": [-75.94173, 42.1479], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "266 Daugherty Rd", "cat": "address-street-only", "at": [-76.08665, 42.18748], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "900 Sarah Ln, Endicott, NY 13760, USA", "cat": "address-google", "at": [-76.08108, 42.10685], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "30 Pierce St, Binghamton", "cat": "address", "at": [-75.8861, 42.09098], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "44 s morningside dr binghamton ny 13905", "cat": "address-typed", "at": [-75.91105, 42.14104], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "825 Debonair Dr", "cat": "address-street-only", "at": [-76.01918, 42.12834], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "101 Jennings St, Endicott, NY 13760, USA", "cat": "address-google", "at": [-76.06598, 42.09964], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "11 Columbine Dr, Binghamton", "cat": "address", "at": [-75.85412, 42.16768], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "11 haskins rd kirkwood ny 13795", "cat": "address-typed", "at": [-75.81285, 42.09903], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "259 Ballyhack Rd", "cat": "address-street-only", "at": [-75.8162, 42.17719], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "32 New St, Binghamton, NY 13903, USA", "cat": "address-google", "at": [-75.91139, 42.09003], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "3216 Hance Rd, Binghamton", "cat": "address", "at": [-75.93019, 42.02109], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "29 may st binghamton ny 13905", "cat": "address-typed", "at": [-75.92989, 42.11122], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "36 Fairbanks Rd", "cat": "address-street-only", "at": [-76.01747, 42.31042], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "713 Grant St, Endicott, NY 13760, USA", "cat": "address-google", "at": [-76.07641, 42.10986], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "1328 River Rd, Binghamton", "cat": "address", "at": [-75.83374, 42.19604], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "99 wisconsin dr binghamton ny 13901", "cat": "address-typed", "at": [-75.85528, 42.1633], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "4139 Saint Clair Rd", "cat": "address-street-only", "at": [-75.87205, 42.0972], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "190 Riverside Dr, Binghamton, NY 13905, USA", "cat": "address-google", "at": [-75.93776, 42.09369], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "41 Tiona Rd, Newark Valley", "cat": "address", "at": [-76.0582, 42.20754], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "146 jennings rd richford ny 13835", "cat": "address-typed", "at": [-76.06728, 42.3807], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "14 Bradley St", "cat": "address-street-only", "at": [-75.87742, 42.10913], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "62 Country Pl, Nineveh, NY 13813, USA", "cat": "address-google", "at": [-75.55885, 42.17807], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "1236 Wildwood Ln, Vestal", "cat": "address", "at": [-75.95457, 42.07443], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "21 ford hill st deposit ny 13754", "cat": "address-typed", "at": [-75.42587, 42.06673], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "21 Corbett Ave", "cat": "address-street-only", "at": [-75.91355, 42.07987], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "19 Rexleigh St, Binghamton, NY 13903, USA", "cat": "address-google", "at": [-75.90372, 42.07955], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "449 Cherry Valley Hill Rd, Maine", "cat": "address", "at": [-76.03352, 42.29045], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "1613 carnegie dr vestal ny 13850", "cat": "address-typed", "at": [-75.96134, 42.06415], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "304 North St", "cat": "address-street-only", "at": [-76.06225, 42.09902], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "68 Village Dr, Endicott, NY 13760, USA", "cat": "address-google", "at": [-76.02006, 42.14926], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "19 Charlotte St, Binghamton", "cat": "address", "at": [-75.93163, 42.10505], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "40 everett st binghamton ny 13901", "cat": "address-typed", "at": [-75.88051, 42.15427], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "335 Ostrander Rd", "cat": "address-street-only", "at": [-75.59716, 42.08187], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "37 Albany Ave, Johnson City, NY 13790, USA", "cat": "address-google", "at": [-75.95181, 42.12304], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "860 Ideal Ter, Vestal", "cat": "address", "at": [-76.03842, 42.09485], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "2337 seneca st binghamton ny 13903", "cat": "address-typed", "at": [-75.8994, 42.08535], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "200 Floral Ave", "cat": "address-street-only", "at": [-75.95871, 42.10753], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "30 Carigan Rd, Whitney Point, NY 13862, USA", "cat": "address-google", "at": [-75.93515, 42.37219], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "3626 Lyndale Dr, Endicott", "cat": "address", "at": [-76.01718, 42.12289], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "79 bigelow st binghamton ny 13904", "cat": "address-typed", "at": [-75.8817, 42.1107], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "74 Burr Ave", "cat": "address-street-only", "at": [-75.88512, 42.09175], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "69 Victoria Dr, Binghamton, NY 13904, USA", "cat": "address-google", "at": [-75.83591, 42.11339], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "343 Conklin Ave, Binghamton", "cat": "address", "at": [-75.88529, 42.09825], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "409 larue ave endicott ny 13760", "cat": "address-typed", "at": [-76.0245, 42.11487], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "191 Lower Stella Ireland Rd", "cat": "address-street-only", "at": [-75.94534, 42.12599], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "33 Abbott St, Binghamton, NY 13904, USA", "cat": "address-google", "at": [-75.88733, 42.11359], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "7 Lafrance Rd, Binghamton", "cat": "address", "at": [-75.89008, 42.16264], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "1910 nanticoke dr endicott ny 13760", "cat": "address-typed", "at": [-76.06347, 42.15003], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "5 The Arena St", "cat": "address-street-only", "at": [-75.88911, 42.09559], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "250 Sycamore Rd, Vestal, NY 13850, USA", "cat": "address-google", "at": [-76.00742, 42.0999], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "34 King Rd, Windsor", "cat": "address", "at": [-75.64762, 42.07333], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "2416 theresa blvd binghamton ny 13903", "cat": "address-typed", "at": [-75.86743, 42.09085], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "2465 Route 12", "cat": "address-street-only", "at": [-75.84975, 42.23008], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "25 Adams Ave, Endicott, NY 13760, USA", "cat": "address-google", "at": [-76.04189, 42.10389], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "21 Poplar Hill Rd, Binghamton", "cat": "address", "at": [-75.85681, 42.16828], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "14 wren st johnson city ny 13790", "cat": "address-typed", "at": [-75.95184, 42.12831], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "301 Brookcrest Dr", "cat": "address-street-only", "at": [-76.02241, 42.11305], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "1234 Dunham Hill Rd, Binghamton, NY 13905, USA", "cat": "address-google", "at": [-75.98246, 42.24854], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "29 Avon St, Johnson City", "cat": "address", "at": [-75.97536, 42.11419], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "257 porter hollow rd port crane ny 13833", "cat": "address-typed", "at": [-75.77842, 42.1907], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "760 Conklin Rd", "cat": "address-street-only", "at": [-75.84959, 42.09756], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "15 Seneca Pl, Lisle, NY 13797, USA", "cat": "address-google", "at": [-75.9888, 42.34686], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "1827 Route 79, Windsor", "cat": "address", "at": [-75.65137, 42.10708], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "1813 vestal rd vestal ny 13850", "cat": "address-typed", "at": [-76.02408, 42.09726], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "346 Clinton St", "cat": "address-street-only", "at": [-75.9369, 42.11055], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "998 Castle Creek Rd, Castle Creek, NY 13744, USA", "cat": "address-google", "at": [-75.91585, 42.22142], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "609 Ventura Blvd, Endicott", "cat": "address", "at": [-76.01428, 42.12306], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "28 franklin ave binghamton ny 13901", "cat": "address-typed", "at": [-75.88757, 42.14502], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "65 Carmichael Rd", "cat": "address-street-only", "at": [-75.88849, 42.16606], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "612 North St, Endicott, NY 13760, USA", "cat": "address-google", "at": [-76.0556, 42.10251], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "46 Meadow Ln, Kirkwood", "cat": "address", "at": [-75.8075, 42.07903], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "3041 route 7 nineveh ny 13813", "cat": "address-typed", "at": [-75.60199, 42.19472], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "617 Ridge Rd", "cat": "address-street-only", "at": [-76.0734, 42.03888], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "44 Old Nanticoke Rd, Maine, NY 13802, USA", "cat": "address-google", "at": [-76.04556, 42.24973], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "1651/4 West End Ave, Binghamton", "cat": "address", "at": [-75.9467, 42.10679], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "11 dodd rd vestal ny 13850", "cat": "address-typed", "at": [-75.98815, 42.08611], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "425 Beaver Lake Rd", "cat": "address-street-only", "at": [-75.66156, 42.0451], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "275 Harpur Hill Rd, Nineveh, NY 13813, USA", "cat": "address-google", "at": [-75.56963, 42.13505], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "238 E Bosket Rd, Windsor", "cat": "address", "at": [-75.56991, 42.06195], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "27 patricia st binghamton ny 13905", "cat": "address-typed", "at": [-75.94815, 42.10023], "km": 0.3, "src": "nys-sam", "county": "Broome"}
+{"q": "23 Allen St", "cat": "address-street-only", "at": [-75.43207, 42.06071], "km": 0.3, "src": "nys-sam", "county": "Broome", "top": 5}
+{"q": "188 Engle Rd, Schoharie, NY 12157, USA", "cat": "address-google", "at": [-74.2838, 42.63701], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "2499 Highway Route 20, Carlisle", "cat": "address", "at": [-74.43732, 42.75703], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "343 dow st cobleskill ny 12043", "cat": "address-typed", "at": [-74.43266, 42.65671], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "123 Knox Rd", "cat": "address-street-only", "at": [-74.22647, 42.66354], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "151 Proper Rd, Middleburgh, NY 12122, USA", "cat": "address-google", "at": [-74.33119, 42.48727], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "128 Hillside Ave, Cobleskill", "cat": "address", "at": [-74.47497, 42.68791], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "1144 kingsley rd gilboa ny 12076", "cat": "address-typed", "at": [-74.42159, 42.46145], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "217 Coralline Rdg", "cat": "address-street-only", "at": [-74.46858, 42.68712], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "116 Windy Hill Rd, Stamford, NY 12167, USA", "cat": "address-google", "at": [-74.52622, 42.43016], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "233 Feuz Ter, Esperance", "cat": "address", "at": [-74.2603, 42.77293], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "123 overlook dr cobleskill ny 12043", "cat": "address-typed", "at": [-74.4831, 42.68974], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "2840 Highway Route 20", "cat": "address-street-only", "at": [-74.40492, 42.75665], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "693 Baldwin Rd, Summit, NY 12175, USA", "cat": "address-google", "at": [-74.59158, 42.5677], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "117 Maple Ln, Gilboa", "cat": "address", "at": [-74.32544, 42.38415], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "212 cornell rd stamford ny 12167", "cat": "address-typed", "at": [-74.54069, 42.44816], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "2153 State Route 10", "cat": "address-street-only", "at": [-74.61898, 42.53525], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "102 Spring St, Cobleskill, NY 12043, USA", "cat": "address-google", "at": [-74.48005, 42.67796], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "547 Clauverwie, Middleburgh", "cat": "address", "at": [-74.38633, 42.5411], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "193 keyserkill rd gilboa ny 12076", "cat": "address-typed", "at": [-74.35119, 42.46971], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "171 Dow St", "cat": "address-street-only", "at": [-74.44102, 42.66741], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "113 Milk Can Ln, Middleburgh, NY 12122, USA", "cat": "address-google", "at": [-74.33613, 42.61422], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "227 Shad Point Rd, Cobleskill", "cat": "address", "at": [-74.43292, 42.67674], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "308 ecker hollow rd schoharie ny 12157", "cat": "address-typed", "at": [-74.37089, 42.64353], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "121 Cleveland Ave", "cat": "address-street-only", "at": [-74.49175, 42.68212], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "152 Moxley St, Jefferson, NY 12093, USA", "cat": "address-google", "at": [-74.64794, 42.47678], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "657 Hubb Shutts Rd, Cobleskill", "cat": "address", "at": [-74.48652, 42.72783], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "1003 highway route 20 sharon springs ny 13459", "cat": "address-typed", "at": [-74.57895, 42.77776], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "106 Brookside Pl", "cat": "address-street-only", "at": [-74.31372, 42.66092], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "240 Allen Rd, Jefferson, NY 12093, USA", "cat": "address-google", "at": [-74.66275, 42.50083], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "472 W Clove Rd, Richmondville", "cat": "address", "at": [-74.64098, 42.67543], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "125 kenyon rd cobleskill ny 12043", "cat": "address-typed", "at": [-74.44268, 42.68327], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "365 Peraglie Rd", "cat": "address-street-only", "at": [-74.59956, 42.52689], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "1117 Clauverwie, Middleburgh, NY 12122, USA", "cat": "address-google", "at": [-74.35752, 42.57216], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "473 Gridley Rd, Middleburgh", "cat": "address", "at": [-74.27822, 42.57735], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "760 gates hill rd middleburgh ny 12122", "cat": "address-typed", "at": [-74.32696, 42.51132], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "308 Drebitko Rd", "cat": "address-street-only", "at": [-74.25458, 42.67074], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "214 Rainbow Rdg, Stamford, NY 12167, USA", "cat": "address-google", "at": [-74.58263, 42.44774], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "215 Mountain Pond View Rd, Gilboa", "cat": "address", "at": [-74.39946, 42.41159], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "1558 hauverville rd middleburgh ny 12122", "cat": "address-typed", "at": [-74.26353, 42.49498], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "280 Ridge Rd", "cat": "address-street-only", "at": [-74.24589, 42.52546], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "443 W Main St, Cobleskill, NY 12043, USA", "cat": "address-google", "at": [-74.49016, 42.67724], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "102 Creamery Rd, North Blenheim", "cat": "address", "at": [-74.45899, 42.4691], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "150 robert st richmondville ny 12149", "cat": "address-typed", "at": [-74.55717, 42.63099], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "1012 Keyserkill Rd", "cat": "address-street-only", "at": [-74.38227, 42.51602], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "523 Dyer Rd, Jefferson, NY 12093, USA", "cat": "address-google", "at": [-74.60845, 42.52624], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "354 State Route 7, Richmondville", "cat": "address", "at": [-74.6107, 42.65174], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "208 mary taylor rd middleburgh ny 12122", "cat": "address-typed", "at": [-74.29482, 42.56002], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "145 Teter Rd", "cat": "address-street-only", "at": [-74.28505, 42.4601], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "159 Fair St, Schoharie, NY 12157, USA", "cat": "address-google", "at": [-74.31848, 42.66512], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "194 Warnerville Cut Off, Cobleskill", "cat": "address", "at": [-74.51261, 42.66514], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "155 elm st cobleskill ny 12043", "cat": "address-typed", "at": [-74.49311, 42.6782], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "421 Howes Cave Rd", "cat": "address-street-only", "at": [-74.36728, 42.68816], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "1310 Highway Route 20, Sharon Springs, NY 13459, USA", "cat": "address-google", "at": [-74.55197, 42.76748], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "125 Sam Lape Rd, Summit", "cat": "address", "at": [-74.61893, 42.57166], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "345 proper rd middleburgh ny 12122", "cat": "address-typed", "at": [-74.33112, 42.50078], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "2930 State Route 7", "cat": "address-street-only", "at": [-74.39204, 42.68219], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "1241 Highway Route 20, Sharon Springs, NY 13459, USA", "cat": "address-google", "at": [-74.55777, 42.77005], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "251 Barnerville Rd, Cobleskill", "cat": "address", "at": [-74.46217, 42.68898], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "220 bell hill rd middleburgh ny 12122", "cat": "address-typed", "at": [-74.24457, 42.53737], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "1049 Clauverwie", "cat": "address-street-only", "at": [-74.36525, 42.57465], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "3699 State Route 7, Howes Cave, NY 12092, USA", "cat": "address-google", "at": [-74.32688, 42.70751], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "291 W Fulton Rd, West Fulton", "cat": "address", "at": [-74.429, 42.53945], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "164 martha rock rd gilboa ny 12076", "cat": "address-typed", "at": [-74.35949, 42.43425], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "1432 Shew Hollow Rd", "cat": "address-street-only", "at": [-74.47639, 42.42303], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "110 Hilgert Pkwy, Schoharie, NY 12157, USA", "cat": "address-google", "at": [-74.31344, 42.66143], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "807 W Fulton Rd, West Fulton", "cat": "address", "at": [-74.45796, 42.56272], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "371 woods rd middleburgh ny 12122", "cat": "address-typed", "at": [-74.31101, 42.54085], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "119 Zeller Rd", "cat": "address-street-only", "at": [-74.61272, 42.81663], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "1087 S Gilboa Rd, Gilboa, NY 12076, USA", "cat": "address-google", "at": [-74.48508, 42.3892], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "2589 State Route 162, Esperance", "cat": "address", "at": [-74.34879, 42.77543], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "110 rabbit run cobleskill ny 12043", "cat": "address-typed", "at": [-74.4777, 42.66816], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "177 Main St", "cat": "address-street-only", "at": [-74.61773, 42.79262], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "159 Creamery Rd, North Blenheim, NY 12131, USA", "cat": "address-google", "at": [-74.4613, 42.47196], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "112 Bear Kill Rd, Gilboa", "cat": "address", "at": [-74.37582, 42.3879], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "456 knox rd schoharie ny 12157", "cat": "address-typed", "at": [-74.19482, 42.66576], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "222 Northwestern Rd", "cat": "address-street-only", "at": [-74.41283, 42.43619], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "3087 State Route 7, Howes Cave, NY 12092, USA", "cat": "address-google", "at": [-74.37687, 42.68407], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "4453 State Route 30, Middleburgh", "cat": "address", "at": [-74.33845, 42.60955], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "105 clover ln schoharie ny 12157", "cat": "address-typed", "at": [-74.32859, 42.63671], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "267 Bush Rd", "cat": "address-street-only", "at": [-74.31579, 42.38369], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "251 Junction Rd, Howes Cave, NY 12092, USA", "cat": "address-google", "at": [-74.32489, 42.71996], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "150 G Westinghouse Rd, Howes Cave", "cat": "address", "at": [-74.33102, 42.70908], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "136 broome center rd gilboa ny 12076", "cat": "address-typed", "at": [-74.34801, 42.46341], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "836 Durham Rd", "cat": "address-street-only", "at": [-74.25732, 42.38362], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "584 Myers Rd, Howes Cave, NY 12092, USA", "cat": "address-google", "at": [-74.40864, 42.70808], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "4993 State Route 145, Cobleskill", "cat": "address", "at": [-74.50598, 42.70461], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "2094 state route 165 cobleskill ny 12043", "cat": "address-typed", "at": [-74.6278, 42.71222], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "412 Clove Rd", "cat": "address-street-only", "at": [-74.60311, 42.6795], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "423 Thorington Rd, Middleburgh, NY 12122, USA", "cat": "address-google", "at": [-74.27324, 42.53759], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "5820 State Route 30, Schoharie", "cat": "address", "at": [-74.30002, 42.69982], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "140 armlin hill rd middleburgh ny 12122", "cat": "address-typed", "at": [-74.38713, 42.53044], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "151 Mountain Crest Rd", "cat": "address-street-only", "at": [-74.53932, 42.53139], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "625 Myers Rd, Howes Cave, NY 12092, USA", "cat": "address-google", "at": [-74.40579, 42.70987], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "1000 State Route 443, Schoharie", "cat": "address", "at": [-74.22558, 42.66088], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "277 webster rd delanson ny 12053", "cat": "address-typed", "at": [-74.19022, 42.687], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "171 Trillium Ln", "cat": "address-street-only", "at": [-74.51062, 42.71936], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "459 Tinkley Hollow Rd, Warnerville, NY 12187, USA", "cat": "address-google", "at": [-74.43572, 42.6371], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "154 Nelson Ln, Middleburgh", "cat": "address", "at": [-74.40896, 42.52292], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "962 i 88 cobleskill ny 12043", "cat": "address-typed", "at": [-74.39374, 42.67982], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "129 Church St", "cat": "address-street-only", "at": [-74.51655, 42.78975], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "206 Frisbieville Rd, Schoharie, NY 12157, USA", "cat": "address-google", "at": [-74.33091, 42.64022], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "399 Snyder Rd, Cobleskill", "cat": "address", "at": [-74.45429, 42.73634], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "409 state route 10 stamford ny 12167", "cat": "address-typed", "at": [-74.5942, 42.4363], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "1804 State Route 165", "cat": "address-street-only", "at": [-74.65502, 42.71885], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "4217 Highway Route 20, Esperance, NY 12066, USA", "cat": "address-google", "at": [-74.26796, 42.75966], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "118 Clinton Cir, Cobleskill", "cat": "address", "at": [-74.48961, 42.67898], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "103 iroquois dr cobleskill ny 12043", "cat": "address-typed", "at": [-74.48613, 42.68445], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "623 Enders Ave", "cat": "address-street-only", "at": [-74.34038, 42.71084], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "304 Boughton Rd, Richmondville, NY 12149, USA", "cat": "address-google", "at": [-74.61482, 42.65266], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "192 S Grand St, Cobleskill", "cat": "address", "at": [-74.48339, 42.67529], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "1119 brooker hollow rd richmondville ny 12149", "cat": "address-typed", "at": [-74.56714, 42.6319], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "264 N Harpersfield Rd", "cat": "address-street-only", "at": [-74.65629, 42.47545], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "114 Grove St, Middleburgh, NY 12122, USA", "cat": "address-google", "at": [-74.33229, 42.59936], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "139 Ridge Ln, Esperance", "cat": "address", "at": [-74.2617, 42.78677], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "636 little york rd cobleskill ny 12043", "cat": "address-typed", "at": [-74.48583, 42.74508], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "123 Tompkins Hill Rd", "cat": "address-street-only", "at": [-74.6168, 42.47125], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "474 Ploss Rd, Richmondville, NY 12149, USA", "cat": "address-google", "at": [-74.5405, 42.63626], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "112 Child Ln, Schoharie", "cat": "address", "at": [-74.26005, 42.67798], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "119 main st schoharie ny 12157", "cat": "address-typed", "at": [-74.31983, 42.65396], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "346 E Conesville Rd", "cat": "address-street-only", "at": [-74.30582, 42.41689], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "282 Karker Rd, Warnerville, NY 12187, USA", "cat": "address-google", "at": [-74.47893, 42.62104], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "109 Aspen Way, Stamford", "cat": "address", "at": [-74.62751, 42.43808], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "3006 state route 30 fultonham ny 12071", "cat": "address-typed", "at": [-74.41046, 42.54221], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "1654 State Route 30", "cat": "address-street-only", "at": [-74.4646, 42.46787], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "957 I-88, Cobleskill, NY 12043, USA", "cat": "address-google", "at": [-74.40275, 42.68032], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "102 Otsego Ave, Cobleskill", "cat": "address", "at": [-74.49949, 42.67074], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "333 bear gulch rd summit ny 12175", "cat": "address-typed", "at": [-74.5928, 42.59585], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "618 Argusville Rd", "cat": "address-street-only", "at": [-74.51951, 42.79008], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "906 Rossman Hill Rd, West Fulton, NY 12194, USA", "cat": "address-google", "at": [-74.48081, 42.54871], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "127 Clauverwie, Middleburgh", "cat": "address", "at": [-74.40895, 42.52491], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "6747 state route 10 sharon springs ny 13459", "cat": "address-typed", "at": [-74.59983, 42.74876], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "5058 State Route 10", "cat": "address-street-only", "at": [-74.51016, 42.6718], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "287 Main St, Richmondville, NY 12149, USA", "cat": "address-google", "at": [-74.56348, 42.63451], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "873 I Highway 88, Richmondville", "cat": "address", "at": [-74.55353, 42.63861], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "1534 huntersland rd middleburgh ny 12122", "cat": "address-typed", "at": [-74.26774, 42.573], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "145 Kings Ln", "cat": "address-street-only", "at": [-74.58125, 42.71573], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "388 Little York Rd, Cobleskill, NY 12043, USA", "cat": "address-google", "at": [-74.49037, 42.73416], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "127 Parsons Hill Rd, Gilboa", "cat": "address", "at": [-74.40533, 42.4298], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "162 lorraine dr schoharie ny 12157", "cat": "address-typed", "at": [-74.34273, 42.63351], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "387 Green Rd", "cat": "address-street-only", "at": [-74.60878, 42.81029], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "513 Meade Rd, Jefferson, NY 12093, USA", "cat": "address-google", "at": [-74.63415, 42.53549], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "158 Taibbi Rd, Gilboa", "cat": "address", "at": [-74.45461, 42.40836], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "184 stony brook rd schoharie ny 12157", "cat": "address-typed", "at": [-74.31323, 42.64183], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "330 Arabia Rd", "cat": "address-street-only", "at": [-74.62908, 42.54757], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "195 N Main St, Howes Cave, NY 12092, USA", "cat": "address-google", "at": [-74.33764, 42.71269], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "445 Gordon Rd, Sloansville", "cat": "address", "at": [-74.36541, 42.76312], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "147 grand st schoharie ny 12157", "cat": "address-typed", "at": [-74.31214, 42.66596], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "149 Gunderson Path", "cat": "address-street-only", "at": [-74.35019, 42.41552], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "332 Caverns Rd, Howes Cave, NY 12092, USA", "cat": "address-google", "at": [-74.40919, 42.69198], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "114 Priddle Rd, Esperance", "cat": "address", "at": [-74.25477, 42.781], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "921 i 88 cobleskill ny 12043", "cat": "address-typed", "at": [-74.47205, 42.67385], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "821 Rossman Fly Rd", "cat": "address-street-only", "at": [-74.51279, 42.6022], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "4807 State Route 30, Schoharie, NY 12157, USA", "cat": "address-google", "at": [-74.32866, 42.63354], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "259 E Hill Rd, Middleburgh", "cat": "address", "at": [-74.24874, 42.55046], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "241 trout haven rd richmondville ny 12149", "cat": "address-typed", "at": [-74.52351, 42.63798], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "1164 Guinea Rd", "cat": "address-street-only", "at": [-74.39269, 42.51707], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "175 Greenbush Rd, Warnerville, NY 12187, USA", "cat": "address-google", "at": [-74.46304, 42.64475], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "3599 State Route 145, Schoharie", "cat": "address", "at": [-74.39486, 42.67447], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "153 discovery dr howes cave ny 12092", "cat": "address-typed", "at": [-74.40444, 42.6946], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "2423 State Route 7", "cat": "address-street-only", "at": [-74.44181, 42.68128], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "183 Terrace Mountain Rd, Schoharie, NY 12157, USA", "cat": "address-google", "at": [-74.32902, 42.6707], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "2915 State Route 7, Howes Cave", "cat": "address", "at": [-74.39362, 42.6826], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "2381 highway route 20 carlisle ny 12031", "cat": "address-typed", "at": [-74.449, 42.75698], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "3325 State Route 7", "cat": "address-street-only", "at": [-74.35692, 42.69275], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "889 S Mountain Rd, Gilboa, NY 12076, USA", "cat": "address-google", "at": [-74.29822, 42.38175], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "620 S Mountain Rd, Gilboa", "cat": "address", "at": [-74.32266, 42.37232], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "336 loonenbergh tpke cobleskill ny 12043", "cat": "address-typed", "at": [-74.53432, 42.72125], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "249 Sprakers Rd", "cat": "address-street-only", "at": [-74.34302, 42.76521], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "102 School St, Schoharie, NY 12157, USA", "cat": "address-google", "at": [-74.23557, 42.66174], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "883 State Route 146, Delanson", "cat": "address", "at": [-74.1746, 42.69324], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "155 union st middleburgh ny 12122", "cat": "address-typed", "at": [-74.32708, 42.60106], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "167 Havrish Rd", "cat": "address-street-only", "at": [-74.58608, 42.45058], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "143 Cook Rd, Schoharie, NY 12157, USA", "cat": "address-google", "at": [-74.24923, 42.6766], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "601 Argusville Rd, Sharon Springs", "cat": "address", "at": [-74.52033, 42.78895], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "102 lookout dr charlotteville ny 12036", "cat": "address-typed", "at": [-74.66553, 42.55184], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "5206 State Route 10", "cat": "address-street-only", "at": [-74.52263, 42.67315], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "1536 Cotton Hill Rd, Berne, NY 12023, USA", "cat": "address-google", "at": [-74.20487, 42.62423], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "232 Tompkins Hill Rd, Jefferson", "cat": "address", "at": [-74.60683, 42.47392], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "509 furnaceville rd richmondville ny 12149", "cat": "address-typed", "at": [-74.63904, 42.66413], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "128 Union St", "cat": "address-street-only", "at": [-74.48439, 42.68005], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "832 I-88, Richmondville, NY 12149, USA", "cat": "address-google", "at": [-74.62901, 42.65023], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "2616 State Route 162, Sloansville", "cat": "address", "at": [-74.35421, 42.77186], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "162 rockaway ln middleburgh ny 12122", "cat": "address-typed", "at": [-74.31231, 42.5198], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "255 Redtail Rdg", "cat": "address-street-only", "at": [-74.47372, 42.66845], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "130 Erie Dr, Stamford, NY 12167, USA", "cat": "address-google", "at": [-74.59546, 42.44242], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "140 Turner Rd, Schoharie", "cat": "address", "at": [-74.3469, 42.66137], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "121 palmer rd jefferson ny 12093", "cat": "address-typed", "at": [-74.56984, 42.52611], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "2096 State Route 30", "cat": "address-street-only", "at": [-74.43832, 42.48492], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "630 Center Valley Rd, Sharon Springs, NY 13459, USA", "cat": "address-google", "at": [-74.64911, 42.78281], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "182 Cemetery Rd, Richmondville", "cat": "address", "at": [-74.49757, 42.56699], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "141 flintlock way cobleskill ny 12043", "cat": "address-typed", "at": [-74.42798, 42.67791], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "840 W Fulton Rd", "cat": "address-street-only", "at": [-74.46084, 42.56385], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "135 Pangman Rd, Gilboa, NY 12076, USA", "cat": "address-google", "at": [-74.41111, 42.37485], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "529 W Main St, Cobleskill", "cat": "address", "at": [-74.48613, 42.67795], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "907 w richmondville rd cobleskill ny 12043", "cat": "address-typed", "at": [-74.62964, 42.69891], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "476 State Route 7", "cat": "address-street-only", "at": [-74.5995, 42.64906], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "1587 State Route 443, Berne, NY 12023, USA", "cat": "address-google", "at": [-74.18621, 42.63757], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "156 Swart Hollow Rd, West Fulton", "cat": "address", "at": [-74.44661, 42.5448], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "210 zellner rd summit ny 12175", "cat": "address-typed", "at": [-74.61612, 42.55755], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "155 Dolen Ln", "cat": "address-street-only", "at": [-74.34064, 42.63182], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "286 Myers Rd, Howes Cave, NY 12092, USA", "cat": "address-google", "at": [-74.43587, 42.70074], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "170 Mayberry Ln, Jefferson", "cat": "address", "at": [-74.61083, 42.53973], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "1673 state route 145 middleburgh ny 12122", "cat": "address-typed", "at": [-74.30602, 42.5587], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "199 Grovenors Corners Rd", "cat": "address-street-only", "at": [-74.45662, 42.69964], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "106 Davis Ln, Richmondville, NY 12149, USA", "cat": "address-google", "at": [-74.55453, 42.63505], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "248 Cole Hollow Rd, West Fulton", "cat": "address", "at": [-74.44214, 42.50331], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "110 davis rd summit ny 12175", "cat": "address-typed", "at": [-74.58092, 42.56915], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "254 S Mountain Rd", "cat": "address-street-only", "at": [-74.35652, 42.37701], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "132 Munsell Ln, Jefferson, NY 12093, USA", "cat": "address-google", "at": [-74.51564, 42.46933], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "1391 Grovenors Corners Rd, Central Bridge", "cat": "address", "at": [-74.36357, 42.72438], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "181 roberts rd cobleskill ny 12043", "cat": "address-typed", "at": [-74.43356, 42.67005], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "190 Mill Valley Rd", "cat": "address-street-only", "at": [-74.35555, 42.59511], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "629 Crommie Rd, Carlisle, NY 12031, USA", "cat": "address-google", "at": [-74.44611, 42.7563], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "139 Buck Hill Rd, Jefferson", "cat": "address", "at": [-74.63866, 42.4871], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "129 coons rd middleburgh ny 12122", "cat": "address-typed", "at": [-74.26471, 42.57327], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "388 High Pine Meadows Rd", "cat": "address-street-only", "at": [-74.36726, 42.50985], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "662 State Route 30, Gilboa, NY 12076, USA", "cat": "address-google", "at": [-74.4677, 42.4033], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "1330 State Route 443, Berne", "cat": "address", "at": [-74.20213, 42.64583], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "1905 w fulton rd warnerville ny 12187", "cat": "address-typed", "at": [-74.46688, 42.63419], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "187 Barkman Rd", "cat": "address-street-only", "at": [-74.41274, 42.57259], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "317 Crommie Rd, Cobleskill, NY 12043, USA", "cat": "address-google", "at": [-74.44568, 42.7345], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "129 Danforth Rd, Jefferson", "cat": "address", "at": [-74.57102, 42.48971], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "1102 brooker hollow rd richmondville ny 12149", "cat": "address-typed", "at": [-74.56826, 42.63085], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "182 Barnerville Rd", "cat": "address-street-only", "at": [-74.46485, 42.68371], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "4113 Highway Route 20, Esperance, NY 12066, USA", "cat": "address-google", "at": [-74.27816, 42.75908], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "1136 Clauverwie, Middleburgh", "cat": "address", "at": [-74.35485, 42.57109], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "662 e main st cobleskill ny 12043", "cat": "address-typed", "at": [-74.47968, 42.67867], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "163 Main St", "cat": "address-street-only", "at": [-74.32357, 42.59163], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "264 N Grand St, Cobleskill, NY 12043, USA", "cat": "address-google", "at": [-74.48714, 42.67939], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "167 Petersburg Mountain Rd, Warnerville", "cat": "address", "at": [-74.45061, 42.63147], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "116 high pine meadows rd middleburgh ny 12122", "cat": "address-typed", "at": [-74.37235, 42.50081], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "213 Orchard St", "cat": "address-street-only", "at": [-74.32193, 42.66445], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "309 Main St, Richmondville, NY 12149, USA", "cat": "address-google", "at": [-74.56134, 42.63479], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "141 Kennobey Ln, Schoharie", "cat": "address", "at": [-74.29508, 42.70369], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "290 beaver hill rd gilboa ny 12076", "cat": "address-typed", "at": [-74.32734, 42.38348], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "197 Goodfellow Rd", "cat": "address-street-only", "at": [-74.28678, 42.40836], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "480 Brooky Hollow Rd, Middleburgh, NY 12122, USA", "cat": "address-google", "at": [-74.26101, 42.60655], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "299 Windy Ridge Rd, Middleburgh", "cat": "address", "at": [-74.30391, 42.55527], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "103 decker rd middleburgh ny 12122", "cat": "address-typed", "at": [-74.28713, 42.61057], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "451 State Route 146", "cat": "address-street-only", "at": [-74.2164, 42.68479], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "126 Chase Dr, Howes Cave, NY 12092, USA", "cat": "address-google", "at": [-74.33886, 42.7091], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "921 Caverns Rd, Howes Cave", "cat": "address", "at": [-74.37157, 42.71891], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "151 sawmill rd sharon springs ny 13459", "cat": "address-typed", "at": [-74.63251, 42.79047], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "113 Dexter Ave", "cat": "address-street-only", "at": [-74.33611, 42.59797], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "228 Summit St, Richmondville, NY 12149, USA", "cat": "address-google", "at": [-74.56463, 42.63103], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "752 Armlin Hill Rd, Middleburgh", "cat": "address", "at": [-74.3355, 42.53958], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "633 gates hill rd middleburgh ny 12122", "cat": "address-typed", "at": [-74.33793, 42.50983], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "621 State Route 443", "cat": "address-street-only", "at": [-74.25278, 42.67551], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "586 Broome Center Rd, Preston Hollow, NY 12469, USA", "cat": "address-google", "at": [-74.30872, 42.45791], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "121 Dead End Rd, Jefferson", "cat": "address", "at": [-74.66588, 42.53169], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "120 north st cobleskill ny 12043", "cat": "address-typed", "at": [-74.48097, 42.68019], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "955 S Mountain Rd", "cat": "address-street-only", "at": [-74.29224, 42.38122], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "655 Bear Swamp Rd, Sprakers, NY 12166, USA", "cat": "address-google", "at": [-74.46552, 42.76791], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "179 Sitzer Rd, Warnerville", "cat": "address", "at": [-74.4743, 42.65394], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "109 penny ln sloansville ny 12160", "cat": "address-typed", "at": [-74.26445, 42.75926], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "109 Rossman Hill Rd", "cat": "address-street-only", "at": [-74.53538, 42.52594], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "106 North St, Cobleskill, NY 12043, USA", "cat": "address-google", "at": [-74.48029, 42.67924], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "476 Schoharie Hill Rd, Schoharie", "cat": "address", "at": [-74.34606, 42.66929], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "427 broome center rd preston hollow ny 12469", "cat": "address-typed", "at": [-74.32183, 42.46257], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "265 Sprakers Rd", "cat": "address-street-only", "at": [-74.34638, 42.76411], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "335 Lost Mountain Rd, Gilboa, NY 12076, USA", "cat": "address-google", "at": [-74.31892, 42.36497], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "492 W Main St, Cobleskill", "cat": "address", "at": [-74.48755, 42.67734], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "239 wetsel hollow rd schoharie ny 12157", "cat": "address-typed", "at": [-74.36609, 42.67877], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "129 Grand St", "cat": "address-street-only", "at": [-74.31359, 42.66515], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "167 Rogers Jones Rd, Jefferson, NY 12093, USA", "cat": "address-google", "at": [-74.49939, 42.47457], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "187 Vintonton Rd, Warnerville", "cat": "address", "at": [-74.47999, 42.61361], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "615 enders ave howes cave ny 12092", "cat": "address-typed", "at": [-74.34119, 42.71041], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "105 Valley Ct", "cat": "address-street-only", "at": [-74.34494, 42.63455], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "234 School Hill Rd, Cobleskill, NY 12043, USA", "cat": "address-google", "at": [-74.46561, 42.70631], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "355 Posson Hill Rd, Middleburgh", "cat": "address", "at": [-74.26958, 42.60757], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "599 myers rd howes cave ny 12092", "cat": "address-typed", "at": [-74.40822, 42.70954], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "347 Bremer Rd", "cat": "address-street-only", "at": [-74.39912, 42.47449], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "308 Spencer St, Gilboa, NY 12076, USA", "cat": "address-google", "at": [-74.39751, 42.44444], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "263 Quarry St, Cobleskill", "cat": "address", "at": [-74.48592, 42.69622], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "456 ecker hollow rd schoharie ny 12157", "cat": "address-typed", "at": [-74.38494, 42.64716], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "293 Knox Rd", "cat": "address-street-only", "at": [-74.21078, 42.6652], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "302 Yankee St, Summit, NY 12175, USA", "cat": "address-google", "at": [-74.54896, 42.54682], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "878 I Highway 88, Richmondville", "cat": "address", "at": [-74.54399, 42.64219], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "351 maybie rd gilboa ny 12076", "cat": "address-typed", "at": [-74.40799, 42.44123], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "109 Windward Rd", "cat": "address-street-only", "at": [-74.57177, 42.60582], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "308 Beechwood Rd, Sharon Springs, NY 13459, USA", "cat": "address-google", "at": [-74.62237, 42.80502], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "345 N Grand St, Cobleskill", "cat": "address", "at": [-74.49159, 42.68426], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "114 washington st sharon springs ny 13459", "cat": "address-typed", "at": [-74.61578, 42.79492], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "4445 State Route 30", "cat": "address-street-only", "at": [-74.33922, 42.6088], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "512 Mill Valley Rd, Middleburgh, NY 12122, USA", "cat": "address-google", "at": [-74.37931, 42.60596], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "677 State Route 10, Stamford", "cat": "address", "at": [-74.58095, 42.4506], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "5297 state route 10 cobleskill ny 12043", "cat": "address-typed", "at": [-74.53113, 42.67532], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "497 Blenheim Hill Rd", "cat": "address-street-only", "at": [-74.55042, 42.46448], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "121 Lorraine Dr, Schoharie, NY 12157, USA", "cat": "address-google", "at": [-74.34447, 42.63524], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "129 Raven Rd, Richmondville", "cat": "address", "at": [-74.59185, 42.65005], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "433 mickle hollow rd warnerville ny 12187", "cat": "address-typed", "at": [-74.47633, 42.66153], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "599 Enders Ave", "cat": "address-street-only", "at": [-74.34246, 42.70991], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "255 Main St, Middleburgh, NY 12122, USA", "cat": "address-google", "at": [-74.33049, 42.59581], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "145 Ackerley Rd, Gilboa", "cat": "address", "at": [-74.27566, 42.38468], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "138 moxley st jefferson ny 12093", "cat": "address-typed", "at": [-74.65032, 42.47651], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "519 Highway Route 20", "cat": "address-street-only", "at": [-74.62361, 42.79004], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "1339 Grovenors Corners Rd, Central Bridge, NY 12035, USA", "cat": "address-google", "at": [-74.36631, 42.72763], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "181 Bremer Rd, Gilboa", "cat": "address", "at": [-74.4116, 42.46714], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "140 warrior way middleburgh ny 12122", "cat": "address-typed", "at": [-74.33121, 42.58906], "km": 0.3, "src": "nys-sam", "county": "Schoharie"}
+{"q": "144 Union St", "cat": "address-street-only", "at": [-74.48486, 42.68077], "km": 0.3, "src": "nys-sam", "county": "Schoharie", "top": 5}
+{"q": "12959", "cat": "zip", "at": [-73.71991, 44.95235], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "12043", "cat": "zip", "at": [-74.53051, 42.69397], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "13314", "cat": "zip", "at": [-75.30103, 42.82755], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "11417", "cat": "zip", "at": [-73.84459, 40.67641], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "13329", "cat": "zip", "at": [-74.70843, 43.10746], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "12308", "cat": "zip", "at": [-73.92093, 42.82134], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "13158", "cat": "zip", "at": [-75.97341, 42.71735], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "10472", "cat": "zip", "at": [-73.86937, 40.82968], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "11509", "cat": "zip", "at": [-73.72853, 40.58796], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "10511", "cat": "zip", "at": [-73.94497, 41.26317], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "11370", "cat": "zip", "at": [-73.89422, 40.76539], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "12976", "cat": "zip", "at": [-74.23025, 44.50373], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "11372", "cat": "zip", "at": [-73.88367, 40.75172], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "13648", "cat": "zip", "at": [-75.30432, 44.1508], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "13144", "cat": "zip", "at": [-75.97702, 43.56876], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "13477", "cat": "zip", "at": [-75.51443, 43.03635], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "13063", "cat": "zip", "at": [-75.97796, 42.84786], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "14415", "cat": "zip", "at": [-77.01653, 42.75596], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "10541", "cat": "zip", "at": [-73.75177, 41.38197], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "12768", "cat": "zip", "at": [-74.73002, 41.86444], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "11787", "cat": "zip", "at": [-73.21126, 40.85292], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "14521", "cat": "zip", "at": [-76.805, 42.67664], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "12915", "cat": "zip", "at": [-74.03495, 44.85344], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "14098", "cat": "zip", "at": [-78.37831, 43.33463], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "13437", "cat": "zip", "at": [-75.80397, 43.58025], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "14519", "cat": "zip", "at": [-77.31463, 43.23397], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "13655", "cat": "zip", "at": [-74.64307, 44.97871], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "10006", "cat": "zip", "at": [-74.01305, 40.70949], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "13752", "cat": "zip", "at": [-74.90337, 42.17298], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "12550", "cat": "zip", "at": [-74.05722, 41.53957], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "10173", "cat": "zip", "at": [-73.97936, 40.75413], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "13611", "cat": "zip", "at": [-76.13113, 43.77013], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "13156", "cat": "zip", "at": [-76.66131, 43.32599], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "13623", "cat": "zip", "at": [-75.75305, 44.44869], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "12413", "cat": "zip", "at": [-74.0254, 42.3083], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "10996", "cat": "zip", "at": [-73.97897, 41.39252], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "12542", "cat": "zip", "at": [-74.01481, 41.61386], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "13077", "cat": "zip", "at": [-76.21104, 42.72797], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "14051", "cat": "zip", "at": [-78.6994, 43.04286], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "14556", "cat": "zip", "at": [-77.83222, 42.67904], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "Warsaw", "cat": "town-bare", "at": [-78.14079, 42.74279], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Warsaw, NY", "cat": "town", "at": [-78.14079, 42.74279], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Plandome Manor", "cat": "town-bare", "at": [-73.6987, 40.81291], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Plandome Manor, NY", "cat": "town", "at": [-73.6987, 40.81291], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Long Beach", "cat": "town-bare", "at": [-73.6654, 40.58584], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Long Beach, NY", "cat": "town", "at": [-73.6654, 40.58584], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Allegany", "cat": "town-bare", "at": [-78.48963, 42.09065], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Allegany, NY", "cat": "town", "at": [-78.48963, 42.09065], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Waterville", "cat": "town-bare", "at": [-75.3802, 42.93059], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Waterville, NY", "cat": "town", "at": [-75.3802, 42.93059], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Brushton", "cat": "town-bare", "at": [-74.51191, 44.83068], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Brushton, NY", "cat": "town", "at": [-74.51191, 44.83068], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Port Jefferson", "cat": "town-bare", "at": [-73.0528, 40.94218], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Port Jefferson, NY", "cat": "town", "at": [-73.0528, 40.94218], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Honeoye Falls", "cat": "town-bare", "at": [-77.59113, 42.95468], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Honeoye Falls, NY", "cat": "town", "at": [-77.59113, 42.95468], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Valatie", "cat": "town-bare", "at": [-73.67776, 42.41308], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Valatie, NY", "cat": "town", "at": [-73.67776, 42.41308], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Spring Valley", "cat": "town-bare", "at": [-74.04871, 41.11457], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Spring Valley, NY", "cat": "town", "at": [-74.04871, 41.11457], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Manorhaven", "cat": "town-bare", "at": [-73.71082, 40.83885], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Manorhaven, NY", "cat": "town", "at": [-73.71082, 40.83885], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Castorland", "cat": "town-bare", "at": [-75.51652, 43.88616], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Castorland, NY", "cat": "town", "at": [-75.51652, 43.88616], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Whitney Point", "cat": "town-bare", "at": [-75.97162, 42.33057], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Whitney Point, NY", "cat": "town", "at": [-75.97162, 42.33057], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Deposit", "cat": "town-bare", "at": [-75.42292, 42.06418], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Deposit, NY", "cat": "town", "at": [-75.42292, 42.06418], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Elba", "cat": "town-bare", "at": [-78.18891, 43.0768], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Elba, NY", "cat": "town", "at": [-78.18891, 43.0768], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hammondsport", "cat": "town-bare", "at": [-77.22286, 42.40874], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hammondsport, NY", "cat": "town", "at": [-77.22286, 42.40874], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "North Haven", "cat": "town-bare", "at": [-72.314, 41.02326], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "North Haven, NY", "cat": "town", "at": [-72.314, 41.02326], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Buchanan", "cat": "town-bare", "at": [-73.94497, 41.26317], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Buchanan, NY", "cat": "town", "at": [-73.94497, 41.26317], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Fort Plain", "cat": "town-bare", "at": [-74.6268, 42.93266], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Fort Plain, NY", "cat": "town", "at": [-74.6268, 42.93266], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Shortsville", "cat": "town-bare", "at": [-77.22262, 42.95566], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Shortsville, NY", "cat": "town", "at": [-77.22262, 42.95566], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Fabius", "cat": "town-bare", "at": [-75.98479, 42.83467], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Fabius, NY", "cat": "town", "at": [-75.98479, 42.83467], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Islandia", "cat": "town-bare", "at": [-73.17108, 40.80686], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Islandia, NY", "cat": "town", "at": [-73.17108, 40.80686], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Skaneateles", "cat": "town-bare", "at": [-76.42849, 42.94728], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Skaneateles, NY", "cat": "town", "at": [-76.42849, 42.94728], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Malverne", "cat": "town-bare", "at": [-73.6721, 40.67454], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Malverne, NY", "cat": "town", "at": [-73.6721, 40.67454], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "McGraw", "cat": "town-bare", "at": [-76.0975, 42.59376], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "McGraw, NY", "cat": "town", "at": [-76.0975, 42.59376], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "New Hyde Park", "cat": "town-bare", "at": [-73.68586, 40.73227], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "New Hyde Park, NY", "cat": "town", "at": [-73.68586, 40.73227], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Rye", "cat": "town-bare", "at": [-73.68637, 40.94474], "km": 2.2, "src": "census-place-gazetteer", "top": 5}
+{"q": "Rye, NY", "cat": "town", "at": [-73.68637, 40.94474], "km": 2.2, "src": "census-place-gazetteer"}
+{"q": "Buffalo", "cat": "town-bare", "at": [-78.85969, 42.89249], "km": 5.77, "src": "census-place-gazetteer", "top": 5}
+{"q": "Buffalo, NY", "cat": "town", "at": [-78.85969, 42.89249], "km": 5.77, "src": "census-place-gazetteer"}
+{"q": "Arcade", "cat": "town-bare", "at": [-78.43992, 42.53173], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Arcade, NY", "cat": "town", "at": [-78.43992, 42.53173], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Village of the Branch", "cat": "town-bare", "at": [-73.18223, 40.85337], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Village of the Branch, NY", "cat": "town", "at": [-73.18223, 40.85337], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "St. Johnsville", "cat": "town-bare", "at": [-74.67596, 43.00064], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "St. Johnsville, NY", "cat": "town", "at": [-74.67596, 43.00064], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Alfred", "cat": "town-bare", "at": [-77.78965, 42.25433], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Alfred, NY", "cat": "town", "at": [-77.78965, 42.25433], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Gouverneur", "cat": "town-bare", "at": [-75.46604, 44.33657], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Gouverneur, NY", "cat": "town", "at": [-75.46604, 44.33657], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Massena", "cat": "town-bare", "at": [-74.89297, 44.92902], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Massena, NY", "cat": "town", "at": [-74.89297, 44.92902], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Millport", "cat": "town-bare", "at": [-76.83624, 42.2681], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Millport, NY", "cat": "town", "at": [-76.83624, 42.2681], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Panama", "cat": "town-bare", "at": [-79.48719, 42.06857], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Panama, NY", "cat": "town", "at": [-79.48719, 42.06857], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Corfu", "cat": "town-bare", "at": [-78.40261, 42.96116], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Corfu, NY", "cat": "town", "at": [-78.40261, 42.96116], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Old Westbury", "cat": "town-bare", "at": [-73.59751, 40.78654], "km": 2.66, "src": "census-place-gazetteer", "top": 5}
+{"q": "Old Westbury, NY", "cat": "town", "at": [-73.59751, 40.78654], "km": 2.66, "src": "census-place-gazetteer"}
+{"q": "Dryden", "cat": "town-bare", "at": [-76.30139, 42.49083], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Dryden, NY", "cat": "town", "at": [-76.30139, 42.49083], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Harrison", "cat": "town-bare", "at": [-73.71928, 41.02354], "km": 3.72, "src": "census-place-gazetteer", "top": 5}
+{"q": "Harrison, NY", "cat": "town", "at": [-73.71928, 41.02354], "km": 3.72, "src": "census-place-gazetteer"}
+{"q": "Lewiston", "cat": "town-bare", "at": [-79.04067, 43.17193], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lewiston, NY", "cat": "town", "at": [-79.04067, 43.17193], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Newark Valley", "cat": "town-bare", "at": [-76.18678, 42.2229], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Newark Valley, NY", "cat": "town", "at": [-76.18678, 42.2229], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Broadalbin", "cat": "town-bare", "at": [-74.19542, 43.05553], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Broadalbin, NY", "cat": "town", "at": [-74.19542, 43.05553], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Warwick", "cat": "town-bare", "at": [-74.35472, 41.25524], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Warwick, NY", "cat": "town", "at": [-74.35472, 41.25524], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Baldwinsville", "cat": "town-bare", "at": [-76.33846, 43.15971], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Baldwinsville, NY", "cat": "town", "at": [-76.33846, 43.15971], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Russell Gardens", "cat": "town-bare", "at": [-73.72545, 40.78089], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Russell Gardens, NY", "cat": "town", "at": [-73.72545, 40.78089], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Mannsville", "cat": "town-bare", "at": [-76.06682, 43.71781], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Mannsville, NY", "cat": "town", "at": [-76.06682, 43.71781], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Cayuga", "cat": "town-bare", "at": [-76.72799, 42.91955], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cayuga, NY", "cat": "town", "at": [-76.72799, 42.91955], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Kinderhook", "cat": "town-bare", "at": [-73.70377, 42.39438], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Kinderhook, NY", "cat": "town", "at": [-73.70377, 42.39438], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Boonville", "cat": "town-bare", "at": [-75.32964, 43.48086], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Boonville, NY", "cat": "town", "at": [-75.32964, 43.48086], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Kiryas Joel", "cat": "town-bare", "at": [-74.16727, 41.34067], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Kiryas Joel, NY", "cat": "town", "at": [-74.16727, 41.34067], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Penn Yan", "cat": "town-bare", "at": [-77.05307, 42.66071], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Penn Yan, NY", "cat": "town", "at": [-77.05307, 42.66071], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Baxter Estates", "cat": "town-bare", "at": [-73.69476, 40.83377], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Baxter Estates, NY", "cat": "town", "at": [-73.69476, 40.83377], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Thomaston", "cat": "town-bare", "at": [-73.71516, 40.78752], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Thomaston, NY", "cat": "town", "at": [-73.71516, 40.78752], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Newburgh", "cat": "town-bare", "at": [-74.01964, 41.50325], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Newburgh, NY", "cat": "town", "at": [-74.01964, 41.50325], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Avon", "cat": "town-bare", "at": [-77.74649, 42.91284], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Avon, NY", "cat": "town", "at": [-77.74649, 42.91284], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lansing", "cat": "town-bare", "at": [-76.48652, 42.49015], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lansing, NY", "cat": "town", "at": [-76.48652, 42.49015], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "East Williston", "cat": "town-bare", "at": [-73.63361, 40.76085], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "East Williston, NY", "cat": "town", "at": [-73.63361, 40.76085], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hewlett Harbor", "cat": "town-bare", "at": [-73.6859, 40.63362], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hewlett Harbor, NY", "cat": "town", "at": [-73.6859, 40.63362], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Matinecock", "cat": "town-bare", "at": [-73.58047, 40.85935], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Matinecock, NY", "cat": "town", "at": [-73.58047, 40.85935], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "North Collins", "cat": "town-bare", "at": [-78.93694, 42.59482], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "North Collins, NY", "cat": "town", "at": [-78.93694, 42.59482], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Red Hook", "cat": "town-bare", "at": [-73.87651, 41.99578], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Red Hook, NY", "cat": "town", "at": [-73.87651, 41.99578], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Bellport", "cat": "town-bare", "at": [-72.94133, 40.75095], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bellport, NY", "cat": "town", "at": [-72.94133, 40.75095], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lattingtown", "cat": "town-bare", "at": [-73.59534, 40.89464], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lattingtown, NY", "cat": "town", "at": [-73.59534, 40.89464], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Sinclairville", "cat": "town-bare", "at": [-79.25904, 42.26534], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Sinclairville, NY", "cat": "town", "at": [-79.25904, 42.26534], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Cedarhurst", "cat": "town-bare", "at": [-73.72783, 40.6252], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cedarhurst, NY", "cat": "town", "at": [-73.72783, 40.6252], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "South Corning", "cat": "town-bare", "at": [-77.03556, 42.12618], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "South Corning, NY", "cat": "town", "at": [-77.03556, 42.12618], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Pulaski", "cat": "town-bare", "at": [-76.12604, 43.5655], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Pulaski, NY", "cat": "town", "at": [-76.12604, 43.5655], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Smyrna", "cat": "town-bare", "at": [-75.56869, 42.68693], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Smyrna, NY", "cat": "town", "at": [-75.56869, 42.68693], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lynbrook", "cat": "town-bare", "at": [-73.6742, 40.65788], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lynbrook, NY", "cat": "town", "at": [-73.6742, 40.65788], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hamilton", "cat": "town-bare", "at": [-75.55302, 42.82846], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hamilton, NY", "cat": "town", "at": [-75.55302, 42.82846], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Canandaigua", "cat": "town-bare", "at": [-77.28032, 42.889], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Canandaigua, NY", "cat": "town", "at": [-77.28032, 42.889], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Deferiet", "cat": "town-bare", "at": [-75.67935, 44.03232], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Deferiet, NY", "cat": "town", "at": [-75.67935, 44.03232], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Canaseraga", "cat": "town-bare", "at": [-77.77727, 42.46176], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Canaseraga, NY", "cat": "town", "at": [-77.77727, 42.46176], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Argyle", "cat": "town-bare", "at": [-73.49074, 43.23635], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Argyle, NY", "cat": "town", "at": [-73.49074, 43.23635], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Philmont", "cat": "town-bare", "at": [-73.6469, 42.249], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Philmont, NY", "cat": "town", "at": [-73.6469, 42.249], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hudson Falls", "cat": "town-bare", "at": [-73.58159, 43.30474], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hudson Falls, NY", "cat": "town", "at": [-73.58159, 43.30474], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Salamanca", "cat": "town-bare", "at": [-78.72516, 42.16333], "km": 2.22, "src": "census-place-gazetteer", "top": 5}
+{"q": "Salamanca, NY", "cat": "town", "at": [-78.72516, 42.16333], "km": 2.22, "src": "census-place-gazetteer"}
+{"q": "Cato", "cat": "town-bare", "at": [-76.56751, 43.16557], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cato, NY", "cat": "town", "at": [-76.56751, 43.16557], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "North Tonawanda", "cat": "town-bare", "at": [-78.87122, 43.04916], "km": 2.88, "src": "census-place-gazetteer", "top": 5}
+{"q": "North Tonawanda, NY", "cat": "town", "at": [-78.87122, 43.04916], "km": 2.88, "src": "census-place-gazetteer"}
+{"q": "Rosendale", "cat": "cdp-bare", "at": [-74.07358, 41.84908], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Rosendale, NY", "cat": "cdp", "at": [-74.07358, 41.84908], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Shelter Island", "cat": "cdp-bare", "at": [-72.29713, 41.05532], "km": 2.32, "src": "census-place-gazetteer", "top": 5}
+{"q": "Shelter Island, NY", "cat": "cdp", "at": [-72.29713, 41.05532], "km": 2.32, "src": "census-place-gazetteer"}
+{"q": "Ronkonkoma", "cat": "cdp-bare", "at": [-73.12455, 40.80353], "km": 2.59, "src": "census-place-gazetteer", "top": 5}
+{"q": "Ronkonkoma, NY", "cat": "cdp", "at": [-73.12455, 40.80353], "km": 2.59, "src": "census-place-gazetteer"}
+{"q": "Bridgehampton", "cat": "cdp-bare", "at": [-72.30571, 40.94113], "km": 3.28, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bridgehampton, NY", "cat": "cdp", "at": [-72.30571, 40.94113], "km": 3.28, "src": "census-place-gazetteer"}
+{"q": "Averill Park", "cat": "cdp-bare", "at": [-73.55382, 42.64441], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Averill Park, NY", "cat": "cdp", "at": [-73.55382, 42.64441], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Adams Center", "cat": "cdp-bare", "at": [-75.98866, 43.86999], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Adams Center, NY", "cat": "cdp", "at": [-75.98866, 43.86999], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Macedon", "cat": "cdp-bare", "at": [-77.30028, 43.06483], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Macedon, NY", "cat": "cdp", "at": [-77.30028, 43.06483], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "West Hills", "cat": "cdp-bare", "at": [-73.43392, 40.81994], "km": 2.01, "src": "census-place-gazetteer", "top": 5}
+{"q": "West Hills, NY", "cat": "cdp", "at": [-73.43392, 40.81994], "km": 2.01, "src": "census-place-gazetteer"}
+{"q": "Shenorock", "cat": "cdp-bare", "at": [-73.7406, 41.33096], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Shenorock, NY", "cat": "cdp", "at": [-73.7406, 41.33096], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Elwood", "cat": "cdp-bare", "at": [-73.33887, 40.8462], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Elwood, NY", "cat": "cdp", "at": [-73.33887, 40.8462], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Brentwood", "cat": "cdp-bare", "at": [-73.25223, 40.78392], "km": 3.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Brentwood, NY", "cat": "cdp", "at": [-73.25223, 40.78392], "km": 3.0, "src": "census-place-gazetteer"}
+{"q": "Gang Mills", "cat": "cdp-bare", "at": [-77.12761, 42.16038], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Gang Mills, NY", "cat": "cdp", "at": [-77.12761, 42.16038], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Kings Park", "cat": "cdp-bare", "at": [-73.24557, 40.88696], "km": 2.35, "src": "census-place-gazetteer", "top": 5}
+{"q": "Kings Park, NY", "cat": "cdp", "at": [-73.24557, 40.88696], "km": 2.35, "src": "census-place-gazetteer"}
+{"q": "Moriches", "cat": "cdp-bare", "at": [-72.82699, 40.80541], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Moriches, NY", "cat": "cdp", "at": [-72.82699, 40.80541], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Rifton", "cat": "cdp-bare", "at": [-74.03795, 41.82967], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Rifton, NY", "cat": "cdp", "at": [-74.03795, 41.82967], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Barnum Island", "cat": "cdp-bare", "at": [-73.64313, 40.60492], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Barnum Island, NY", "cat": "cdp", "at": [-73.64313, 40.60492], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "North Creek", "cat": "cdp-bare", "at": [-73.98552, 43.69129], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "North Creek, NY", "cat": "cdp", "at": [-73.98552, 43.69129], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hermon", "cat": "cdp-bare", "at": [-75.23125, 44.46705], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hermon, NY", "cat": "cdp", "at": [-75.23125, 44.46705], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "East Kingston", "cat": "cdp-bare", "at": [-73.9746, 41.95086], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "East Kingston, NY", "cat": "cdp", "at": [-73.9746, 41.95086], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "East Glenville", "cat": "cdp-bare", "at": [-73.9289, 42.86403], "km": 2.88, "src": "census-place-gazetteer", "top": 5}
+{"q": "East Glenville, NY", "cat": "cdp", "at": [-73.9289, 42.86403], "km": 2.88, "src": "census-place-gazetteer"}
+{"q": "Northeast Ithaca", "cat": "cdp-bare", "at": [-76.4634, 42.46857], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Northeast Ithaca, NY", "cat": "cdp", "at": [-76.4634, 42.46857], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Wheatley Heights", "cat": "cdp-bare", "at": [-73.37056, 40.76241], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Wheatley Heights, NY", "cat": "cdp", "at": [-73.37056, 40.76241], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Freedom Plains", "cat": "cdp-bare", "at": [-73.79862, 41.66537], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Freedom Plains, NY", "cat": "cdp", "at": [-73.79862, 41.66537], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Newfane", "cat": "cdp-bare", "at": [-78.69394, 43.28568], "km": 2.09, "src": "census-place-gazetteer", "top": 5}
+{"q": "Newfane, NY", "cat": "cdp", "at": [-78.69394, 43.28568], "km": 2.09, "src": "census-place-gazetteer"}
+{"q": "Amenia", "cat": "cdp-bare", "at": [-73.55558, 41.8482], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Amenia, NY", "cat": "cdp", "at": [-73.55558, 41.8482], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Apalachin", "cat": "cdp-bare", "at": [-76.15676, 42.06384], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Apalachin, NY", "cat": "cdp", "at": [-76.15676, 42.06384], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hannawa Falls", "cat": "cdp-bare", "at": [-74.97536, 44.60068], "km": 2.06, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hannawa Falls, NY", "cat": "cdp", "at": [-74.97536, 44.60068], "km": 2.06, "src": "census-place-gazetteer"}
+{"q": "Varna", "cat": "cdp-bare", "at": [-76.43821, 42.45258], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Varna, NY", "cat": "cdp", "at": [-76.43821, 42.45258], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Plessis", "cat": "cdp-bare", "at": [-75.85749, 44.27354], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Plessis, NY", "cat": "cdp", "at": [-75.85749, 44.27354], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Smallwood", "cat": "cdp-bare", "at": [-74.81422, 41.66032], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Smallwood, NY", "cat": "cdp", "at": [-74.81422, 41.66032], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Saugerties South", "cat": "cdp-bare", "at": [-73.95247, 42.06178], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Saugerties South, NY", "cat": "cdp", "at": [-73.95247, 42.06178], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Virgil", "cat": "cdp-bare", "at": [-76.20009, 42.51415], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Virgil, NY", "cat": "cdp", "at": [-76.20009, 42.51415], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Shokan", "cat": "cdp-bare", "at": [-74.21296, 41.98091], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Shokan, NY", "cat": "cdp", "at": [-74.21296, 41.98091], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "West End", "cat": "cdp-bare", "at": [-75.09235, 42.47629], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "West End, NY", "cat": "cdp", "at": [-75.09235, 42.47629], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "North Ballston Spa", "cat": "cdp-bare", "at": [-73.85217, 43.01956], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "North Ballston Spa, NY", "cat": "cdp", "at": [-73.85217, 43.01956], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Baiting Hollow", "cat": "cdp-bare", "at": [-72.74425, 40.96279], "km": 2.07, "src": "census-place-gazetteer", "top": 5}
+{"q": "Baiting Hollow, NY", "cat": "cdp", "at": [-72.74425, 40.96279], "km": 2.07, "src": "census-place-gazetteer"}
+{"q": "Springfield Center", "cat": "cdp-bare", "at": [-74.87214, 42.83503], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Springfield Center, NY", "cat": "cdp", "at": [-74.87214, 42.83503], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Parc", "cat": "cdp-bare", "at": [-73.45293, 44.6638], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Parc, NY", "cat": "cdp", "at": [-73.45293, 44.6638], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Watchtower", "cat": "cdp-bare", "at": [-74.26255, 41.63703], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Watchtower, NY", "cat": "cdp", "at": [-74.26255, 41.63703], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "East Northport", "cat": "cdp-bare", "at": [-73.32324, 40.87913], "km": 2.06, "src": "census-place-gazetteer", "top": 5}
+{"q": "East Northport, NY", "cat": "cdp", "at": [-73.32324, 40.87913], "km": 2.06, "src": "census-place-gazetteer"}

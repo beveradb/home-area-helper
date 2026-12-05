@@ -162,6 +162,42 @@ const CASES: Record<string, Case[]> = {
     // a neighbour state typed: places over the line know their state
     { q: "Shreveport, LA", expect: { label: "Shreveport" }, near: [-93.75, 32.51], km: 6 },
   ],
+  "us-ny": [
+    // the cities, and New York City's boroughs
+    { q: "new york", expect: { label: "New York", kind: "city" } },
+    { q: "buffalo", expect: { label: "Buffalo", kind: "city" } },
+    { q: "rochester", expect: { label: "Rochester", kind: "city" } },
+    { q: "Syracuse", expect: { label: "Syracuse" }, near: [-76.15, 43.05], km: 4 },
+    { q: "Albany", expect: { label: "Albany" }, near: [-73.75, 42.65], km: 4 },
+    { q: "Ithaca", expect: { label: "Ithaca" }, near: [-76.5, 42.44], km: 4 },
+    { q: "Saratoga Springs", expect: { label: "Saratoga Springs" }, near: [-73.79, 43.08], km: 4 },
+    { q: "Lake Placid", expect: { label: "Lake Placid" }, near: [-73.98, 44.28], km: 4 },
+    { q: "Brooklyn", expect: { label: "Brooklyn" }, near: [-73.95, 40.65], km: 6 },
+    { q: "Manhattan", expect: { label: "Manhattan" }, near: [-73.97, 40.78], km: 8 },
+    { q: "Westchester County", expect: { label: "Westchester County", kind: "county" } },
+    // universities, airports and landmarks
+    { q: "Columbia University", expect: { label: "Columbia University", kind: "university" }, near: [-73.962, 40.808], km: 1.5 },
+    { q: "Cornell University", expect: { label: "Cornell University" }, near: [-76.474, 42.452], km: 2 },
+    { q: "University at Buffalo", expect: { label: "University at Buffalo" }, near: [-78.787, 43.004], km: 3 },
+    { q: "JFK", expect: (r) => /John F\. Kennedy International Airport/.test(r.label), near: [-73.78, 40.64], km: 4 },
+    { q: "LaGuardia", expect: (r) => /LaGuardia Airport/.test(r.label), near: [-73.87, 40.777], km: 3 },
+    // "Building" is a kind word and "State" is in the state's own name: the Empire Building on
+    // Broadway came first until a name had to hold every word typed with it (2026-12-05)
+    { q: "Empire State Building", expect: { label: "Empire State Building" }, near: [-73.986, 40.748], km: 0.3 },
+    { q: "Central Park", expect: (r) => r.label === "Central Park" && !/Guttenberg/.test(r.detail), near: [-73.965, 40.783], km: 2 },
+    // city halls and a landmark, as their websites give them; "…, New York, NY" is the city
+    { q: "350 5th Ave, New York, NY 10118", expect: { label: "350 5th Avenue", kind: "address" }, near: [-73.9857, 40.7484], km: 0.3 },
+    { q: "65 Niagara Square, Buffalo, NY 14202", expect: { label: "65 Niagara Square", kind: "address" }, near: [-78.8794, 42.8864], km: 0.3 },
+    { q: "30 Church St, Rochester, NY 14614", expect: { label: "30 Church Street", kind: "address" }, near: [-77.6151, 43.1571], km: 0.3 },
+    { q: "233 Broadway, New York, NY 10279", expect: { label: "233 Broadway", kind: "address" }, near: [-74.0079, 40.7125], km: 0.3 },
+    // Queens's hyphenated numbers, as written ("31-00"), from the register's "31-" and 0
+    { q: "31-00 47th Ave, Long Island City, NY 11101", expect: { label: "31-00 47th Avenue", kind: "address" }, near: [-73.9354, 40.7428], km: 0.3 },
+    { q: "10001", expect: { label: "10001", kind: "postcode" } },
+    { q: "NY 14604", expect: { label: "14604", kind: "postcode" } },
+    // New York City's commute shed over the line
+    { q: "Hoboken, NJ", expect: { label: "Hoboken" }, near: [-74.03, 40.744], km: 3 },
+    { q: "Stamford, CT", expect: { label: "Stamford" }, near: [-73.54, 41.05], km: 4 },
+  ],
   gb: [
     { q: "PE1 1QL", expect: { kind: "postcode" } },
     { q: "edinburgh waverley", expect: { label: "Edinburgh Waverley" } },

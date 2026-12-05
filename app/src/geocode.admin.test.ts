@@ -337,3 +337,49 @@ describe("a second US state: nothing about the home state is South Carolina's", 
     }
   });
 });
+
+describe("New York: a state named like its biggest city", () => {
+  const files: Record<string, unknown> = {
+    "geocode/admin.json": {
+      areas: [
+        { names: ["New York", "New York County"], show: "New York County", also: ["NY", "New York State"] },
+        { names: ["New York", "Kings County"], show: "Kings County", also: ["NY", "New York State"] },
+      ],
+    },
+    "geocode/names/ne.json": [["New York", "city", -74.006, 40.7127, 900000, "", "", 0]],
+    "geocode/addr/keys/5.json": { "5th": 2 },
+    "geocode/addr/5th.json": [
+      // Brooklyn's 5th Avenue is the longer street: only the town typed tells them apart
+      ["5th Avenue", "Brooklyn, 11220", [["350", -73.9842, 40.672], ["352", -73.9841, 40.6719], ["354", -73.984, 40.6718]], [], 1],
+      ["5th Avenue", "New York, 10016", [["350", -73.9849, 40.7484]], [], 0],
+    ],
+    "geocode/find/keys/e.json": { emp: 1 },
+    "geocode/find/emp.json": [
+      ["Empire Building", "Building", -74.0126, 40.7075, 3150, "New York", "", 0],
+      ["Empire State Building", "Office", -73.986, 40.7485, 3060, "350 5th Avenue, New York", "ESB", 0],
+    ],
+    "geocode/find/keys/s.json": { sta: 1 },
+    "geocode/find/sta.json": [["Empire State Building", "Office", -73.986, 40.7485, 3060, "350 5th Avenue, New York", "ESB", 0]],
+    "geocode/find/keys/b.json": { bui: 1 },
+    "geocode/find/bui.json": [
+      ["Empire Building", "Building", -74.0126, 40.7075, 3150, "New York", "", 0],
+      ["Empire State Building", "Office", -73.986, 40.7485, 3060, "350 5th Avenue, New York", "ESB", 0],
+    ],
+  };
+  const ny = () =>
+    geocoder(files, { postcode: "us-zip", locale: "en-US", find, admin: "geocode/admin.json", bbox: [-80.41, 40.0, -71.2, 45.15], state: { name: "New York", abbr: "NY" } });
+
+  test("'…, New York' straight after an address is the city, not the state", async () => {
+    const { cleanQuery } = await import("./geocode");
+    const state = { name: "New York", abbr: "NY" };
+    expect(cleanQuery("350 5th Ave, New York, NY 10118", state)).toBe("350 5th Ave, New York");
+    expect(cleanQuery("65 Niagara Square, Buffalo, New York", state)).toBe("65 Niagara Square, Buffalo"); // the state, after a town
+    expect((await ny().search("350 5th Ave, New York, NY 10118"))[0]).toMatchObject({ label: "350 5th Avenue", at: [-73.9849, 40.7484] });
+    expect((await ny().search("350 5th Ave, Brooklyn"))[0]).toMatchObject({ label: "350 5th Avenue", at: [-73.9842, 40.672] });
+  });
+
+  test("a name lacking a word typed with it isn't an exact match, though its state has the word", async () => {
+    expect((await ny().search("Empire State Building"))[0]).toMatchObject({ label: "Empire State Building" });
+    expect((await ny().search("Empire Building"))[0]).toMatchObject({ label: "Empire Building" });
+  });
+});

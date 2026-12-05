@@ -240,19 +240,24 @@ def dedupe(entries: list[list]) -> list[list]:
     return out
 
 
-def add_context(entries: list[list], max_km: float = 25.0) -> None:
+def add_context(entries: list[list], max_km: float = 25.0, away: list[bool] | None = None) -> None:
     """Append a nearby city/town name for disambiguation ("Newport, near Cardiff").
 
     Places (villages, suburbs...) take the nearest *bigger* city/town. Stations, universities
     and hospitals take the nearest city/town; if that town's name is already in theirs
     ("Peterborough station") the context is left empty rather than naming a further town.
+
+    ``away`` (a US region): for each entry, whether it is outside the home state. A town on the
+    same side of the state line comes first: Times Square is near New York, not Weehawken.
     """
+    side = {id(e): a for e, a in zip(entries, away)} if away is not None else {}
     towns = [e for e in entries if e[1] in CONTEXT_KINDS]
     cell = 0.25
     grid: dict[tuple[int, int], list[list]] = defaultdict(list)
     for t in towns:
         grid[(int(t[2] // cell), int(t[3] // cell))].append(t)
     for e in entries:
+        mine = side.get(id(e))
         is_place = e[1] in PLACE_RANK
         gx, gy = int(e[2] // cell), int(e[3] // cell)
         best, best_score = None, float("inf")
@@ -264,8 +269,11 @@ def add_context(entries: list[list], max_km: float = 25.0) -> None:
                     d = math.hypot((t[2] - e[2]) * 111 * math.cos(math.radians(e[3])), (t[3] - e[3]) * 111)
                     if d > max_km:
                         continue
-                    # prefer bigger places a little: a city 10 km away beats a town 8 km away
+                    # prefer bigger places a little: a city 10 km away beats a town 8 km away;
+                    # and any town on its own side of the state line before one over it
                     score = d / (1 + math.log10(max(t[4], 10)) / 10)
+                    if mine is not None and side.get(id(t), mine) != mine:
+                        score += 1e6
                     if score < best_score:
                         best, best_score = t, score
         ctx = best[0] if best else ""

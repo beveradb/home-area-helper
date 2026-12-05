@@ -305,11 +305,14 @@ def collect(pbf: Path, admin: AdminAreas | None = None) -> Collected:
     return c
 
 
-def _nearest_town(towns_grid, cell: float, lon: float, lat: float, max_km: float = 15.0) -> str:
+def _nearest_town(towns_grid, cell: float, lon: float, lat: float, max_km: float = 15.0, away: bool | None = None) -> str:
     """The nearest city or town within ``max_km``, else the nearest village: what people put
-    after a street ("College Street, Columbia", not the neighbourhood)."""
+    after a street ("College Street, Columbia", not the neighbourhood). Given ``away`` (whether
+    the point is outside the region's home state), a town on the same side of the state line
+    comes first: Central Park is "New York", 8 km from its City Hall, not Guttenberg, New
+    Jersey, 3 km over the Hudson."""
     gx, gy = int(lon // cell), int(lat // cell)
-    best: dict[bool, tuple[float, str]] = {}
+    best: dict[tuple[bool, bool], tuple[float, str]] = {}
     # enough cells either side to cover max_km (a degree of longitude shrinks towards the poles)
     span_x = math.ceil(max_km / (111 * max(math.cos(math.radians(lat)), 0.1) * cell))
     span_y = math.ceil(max_km / (111 * cell))
@@ -318,23 +321,35 @@ def _nearest_town(towns_grid, cell: float, lon: float, lat: float, max_km: float
             for t in towns_grid.get((gx + dx, gy + dy), ()):
                 d = math.hypot((t[2] - lon) * 111 * math.cos(math.radians(lat)), (t[3] - lat) * 111)
                 big = t[1] in CONTEXT_KINDS
-                if d < (max_km if big else max_km / 3) and d < best.get(big, (math.inf, ""))[0]:
-                    best[big] = (d, t[0])
-    return (best.get(True) or best.get(False) or (0, ""))[1]
+                same = away is None or towns_grid.away.get(id(t), away) == away
+                if d < (max_km if big else max_km / 3) and d < best.get((same, big), (math.inf, ""))[0]:
+                    best[(same, big)] = (d, t[0])
+    return (best.get((True, True)) or best.get((True, False)) or best.get((False, True)) or best.get((False, False)) or (0, ""))[1]
 
 
-def _towns_grid(places: list[list], cell: float = 0.25):
-    grid: dict[tuple[int, int], list[list]] = defaultdict(list)
-    for t in places:
+class _Grid(dict):
+    """Towns by grid cell, and (``away``, by the row's id) which side of the home state's line each is."""
+
+    away: dict[int, bool] = {}
+
+
+def _towns_grid(places: list[list], cell: float = 0.25, away: list[bool] | None = None):
+    grid = _Grid()
+    grid.away = {}
+    for i, t in enumerate(places):
         if t[1] in CONTEXT_KINDS or t[1] == "village":
-            grid[(int(t[2] // cell), int(t[3] // cell))].append(t)
+            grid.setdefault((int(t[2] // cell), int(t[3] // cell)), []).append(t)
+            if away is not None:
+                grid.away[id(t)] = away[i]
     return grid, cell
 
 
-def finish_pois(pois: list[list], places: list[list]) -> list[list]:
+def finish_pois(pois: list[list], places: list[list], away: list[bool] | None = None) -> list[list]:
     """Drop repeats (the same name and kind within ~150 m) and add context: "1620 College Street,
-    Columbia", or just the town."""
-    grid, cell = _towns_grid(places)
+    Columbia", or just the town. ``away``: for each place, then each poi, whether it is outside
+    the home state (a US region), so a town over the state line isn't given first."""
+    grid, cell = _towns_grid(places, away=away[: len(places)] if away is not None else None)
+    poi_away = {id(e): a for e, a in zip(pois, away[len(places):])} if away is not None else {}
     seen: dict[tuple[str, str], list[tuple[float, float]]] = defaultdict(list)
     out = []
     for e in sorted(pois, key=lambda e: -e[4]):
@@ -342,7 +357,7 @@ def finish_pois(pois: list[list], places: list[list]) -> list[list]:
         if any(abs(e[2] - lo) < 0.002 and abs(e[3] - la) < 0.0015 for lo, la in seen[key]):
             continue
         seen[key].append((e[2], e[3]))
-        town = _nearest_town(grid, cell, e[2], e[3])
+        town = _nearest_town(grid, cell, e[2], e[3], away=poi_away.get(id(e)))
         ctx = ", ".join(x for x in (e[5], town) if x and normalise(x) not in normalise(e[0]))
         out.append([e[0], e[1], e[2], e[3], e[4], ctx, *([e[6]] if len(e) > 6 and e[6] else [])])
     return out
@@ -666,8 +681,14 @@ def build_find(pbf: Path, out_dir: Path, work: Path, prefiltered: bool = False, 
     if admin is not None:
         # (a county that straddles the clip area's edge may have its point outside it)
         places += [p for p in admin.places(places) if within is None or within(p[2], p[3])]
-    add_context(places)
-    pois = finish_pois(c.pois + junction_rows(c.junctions), places)
+    pois = c.pois + junction_rows(c.junctions)
+    away = None
+    if admin is not None and admin.home is not None:
+        # which side of the home state's line each place and poi is, for their "near" town
+        ids, table = admin.assign([r[2] for r in places + pois], [r[3] for r in places + pois])
+        away = [bool(table[i].get("away")) for i in ids]
+    add_context(places, away=away[: len(places)] if away is not None else None)
+    pois = finish_pois(pois, places, away)
     streets = group_streets(c.addresses, places, ranges=ranges, ways=c.ways, points=points)
     stats: dict = {}
     if admin is not None:

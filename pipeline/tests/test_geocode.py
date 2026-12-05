@@ -117,3 +117,20 @@ def test_build_zip_codes(tmp_path):
     stats = build_zip_codes(z, tmp_path / "out", [-83.9, 31.6, -78.0, 35.7], within=lambda lon, lat: lat > 34)
     assert stats == {"postcodes": 2, "outwards": 2}
     assert sorted(p.name for p in pc.iterdir()) == ["282.json", "296.json"]
+
+
+def test_context_prefers_a_town_on_the_same_side_of_the_state_line():
+    """Times Square is near New York (City Hall, 5 km), not Weehawken, New Jersey (2 km over the Hudson)."""
+    from hah.geocode import add_context
+
+    nyc = ["New York", "city", -74.006, 40.7127, 90000]
+    weehawken = ["Weehawken", "town", -74.021, 40.769, 2000]
+    station = ["Times Square", "station", -73.9858, 40.7556, 500]
+    entries = [nyc, weehawken, station]
+    add_context([list(e) for e in entries])  # (no state line: the nearest, weighted by size)
+    plain = [list(e) for e in entries]
+    add_context(plain)
+    assert plain[2][5] == "Weehawken"
+    sided = [list(e) for e in entries]
+    add_context(sided, away=[False, True, False])
+    assert sided[2][5] == "New York"

@@ -10,6 +10,8 @@ A region names its file in an :class:`AddressPoints` (see ``regions/us_sc.py``).
 - ``nena``: the NENA NG911 GIS data model (NENA-STA-006), which US states' 911 address points
   follow (``Add_Number``, ``St_Name``, ``St_PosTyp``, ``Post_Comm``, ``Post_Code``, ...). Read
   from a file geodatabase in a zip with ``ogr2ogr`` (once, into a CSV beside it in the cache).
+  A register with the same parts under its own names (New York's SAM: ``AddressNumber``,
+  ``StreetName``, ``ZipName``, ...) gives ``aliases``, and is read as NENA.
 - ``openaddresses``: OpenAddresses' processed output (``number``, ``street``, ``city``,
   ``postcode``, with ``LON``/``LAT``), the same columns for every country it collects.
 
@@ -53,6 +55,10 @@ class AddressPoints:
     #: where the town is, first filled one wins (nena). States add their own columns: South
     #: Carolina's ``City`` is filled for 98% of points, NENA's ``Post_Comm`` for a third.
     city_fields: tuple[str, ...] = ("Post_Comm", "Inc_Muni", "Uninc_Comm")
+    #: NENA name -> the layer's own name for the same thing (nena), for a register with its own names
+    aliases: dict[str, str] = field(default_factory=dict)
+    #: an OGR SQL filter on the layer, in its own names (nena): New York's "PrimaryPoint = 'Y'"
+    where: str = ""
 
 
 def title(s: str) -> str:
@@ -86,7 +92,11 @@ def nena_street(r: dict, abbreviate: dict[str, str] | None = None) -> str:
 
 
 def nena_number(r: dict) -> str:
-    return f"{_v(r, 'AddNum_Pre')}{_v(r, 'Add_Number')}{_v(r, 'AddNum_Suf')}".replace(" ", "")
+    pre, num = _v(r, "AddNum_Pre"), _v(r, "Add_Number")
+    # Queens's hyphenated numbers: "53-" and 7 is "53-07", as it's written (the number is an integer)
+    if pre.endswith("-") and num.isdigit() and len(num) == 1:
+        num = "0" + num
+    return f"{pre}{num}{_v(r, 'AddNum_Suf')}".replace(" ", "")
 
 
 #: what NENA files put where there is no town
@@ -102,14 +112,21 @@ def nena_city(r: dict, fields: tuple[str, ...] = ("Post_Comm", "Inc_Muni", "Unin
     return ""
 
 
-def present_fields(gdb: str, layer: str, wanted: list[str]) -> list[str]:
+def present_fields(gdb: str, layer: str, wanted: list[str], required: tuple[str, ...] = ("Add_Number", "St_Name")) -> list[str]:
     """Those of ``wanted`` the layer has, spelled as the layer spells them. States keep to the
     NENA names but not all of them (North Carolina's AddressNC has no ``AddNum_Pre``), and
     ogr2ogr refuses a ``-select`` that names a missing field."""
-    info = subprocess.run(["ogrinfo", "-so", "-json", gdb, layer], check=True, capture_output=True, text=True)
-    have = {f["name"].lower(): f["name"] for lyr in json.loads(info.stdout)["layers"] for f in lyr["fields"]}
+    try:
+        info = subprocess.run(["ogrinfo", "-so", "-json", gdb, layer], check=True, capture_output=True, text=True)
+        names = [f["name"] for lyr in json.loads(info.stdout)["layers"] for f in lyr["fields"]]
+    except subprocess.CalledProcessError:
+        # GDAL's JSON summary crashes on New York's SAM geodatabase (a segfault, GDAL 3.13.3): its
+        # text summary lists the fields as "Name: Type (width)"
+        info = subprocess.run(["ogrinfo", "-so", gdb, layer], check=True, capture_output=True, text=True)
+        names = re.findall(r"^(\w+): (?:String|Integer|Integer64|Real|Date|DateTime|Time|Binary)\b", info.stdout, re.M)
+    have = {n.lower(): n for n in names}
     missing = [f for f in wanted if f.lower() not in have]
-    if any(f in ("Add_Number", "St_Name") for f in missing):
+    if any(f in required for f in missing):
         raise RuntimeError(f"{gdb} {layer} has no {' or '.join(missing)}: not a NENA address layer")
     return [have[f.lower()] for f in wanted if f.lower() in have]
 
@@ -118,9 +135,10 @@ def nena_csv(ap: AddressPoints) -> Path:
     """The geodatabase's points as a CSV in WGS84 (``X``, ``Y`` and NENA_FIELDS), made once with
     ogr2ogr beside the downloaded zip."""
     zipped = fetch(ap.source)
-    fields = list(dict.fromkeys([*NENA_FIELDS, *ap.city_fields]))
-    # named after the columns it holds: a region asking for another column gets a new CSV
-    tag = hashlib.sha1(",".join(fields).encode()).hexdigest()[:8]
+    fields = [ap.aliases.get(f, f) for f in dict.fromkeys([*NENA_FIELDS, *ap.city_fields])]
+    required = tuple(ap.aliases.get(f, f) for f in ("Add_Number", "St_Name"))
+    # named after the columns it holds (and its filter): a region asking for another gets a new CSV
+    tag = hashlib.sha1((",".join(fields) + ap.where).encode()).hexdigest()[:8]
     out = zipped.with_name(f"{zipped.stem}.{tag}.csv")
     if out.exists() and out.stat().st_size > 0 and out.stat().st_mtime >= zipped.stat().st_mtime:
         return out
@@ -129,8 +147,10 @@ def nena_csv(ap: AddressPoints) -> Path:
     tmp = out.with_name(out.name + ".partial.csv")
     gdb = f"/vsizip/{zipped}/{ap.gdb}"
     try:
+        where = ["-where", ap.where] if ap.where else []
         subprocess.run(["ogr2ogr", "-f", "CSV", "-t_srs", "EPSG:4326", "-lco", "GEOMETRY=AS_XY", str(tmp),
-                        gdb, ap.layer, "-select", ",".join(present_fields(gdb, ap.layer, fields))], check=True)
+                        gdb, ap.layer, "-select", ",".join(present_fields(gdb, ap.layer, fields, required)), *where],
+                       check=True)
         tmp.replace(out)
     finally:
         tmp.unlink(missing_ok=True)
@@ -186,5 +206,6 @@ def read_points(ap: AddressPoints, bbox: list[float]) -> tuple[list[Point], int]
         else:
             # a state may spell a NENA field in another case ("add_number"): read by the standard's
             canon = {f.lower(): f for f in dict.fromkeys([*NENA_FIELDS, *ap.city_fields, *ap.hold_out])}
+            canon |= {own.lower(): nena for nena, own in ap.aliases.items()}
             reader.fieldnames = [canon.get(f.lower(), f) for f in reader.fieldnames or []]
         return parse_rows(reader, ap.schema, bbox, ap.hold_out, ap.city_fields)

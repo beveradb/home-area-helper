@@ -80,6 +80,12 @@ def outline(fips: str, all_states: dict[str, object], neighbours: list[str]) -> 
     others = unary_union([g for k, g in all_states.items() if k != fips and g.intersects(reach)])
     # out to sea, but not where another state is within the same distance (its land or its waters)
     generous = unary_union([state, reach.difference(others.buffer(SEA))])
+    # islands near another state's shore stay apart (New York's Fishers Island, off Connecticut):
+    # join them by the smallest closing that does, across the water between them
+    r = 0.01
+    while generous.geom_type != "Polygon" and r <= 0.2:
+        generous = unary_union([state, reach.difference(others.buffer(SEA))]).buffer(r).buffer(-r).union(state)
+        r += 0.01
     # a simplified line strays at most its tolerance, so each is drawn outside the state by more
     near = unary_union([all_states[k] for k in neighbours]).buffer(NEAR) if neighbours else Polygon()
     fine = generous.buffer(FINE * 1.5).simplify(FINE, preserve_topology=True).intersection(near)

@@ -1,0 +1,600 @@
+{"q": "74-25 43rd Ave, Elmhurst, NY 11373, USA", "cat": "address-google", "at": [-73.88973, 40.74251], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "29 Gridley Ave, Staten Island", "cat": "address", "at": [-74.15911, 40.63066], "km": 0.3, "src": "nys-sam", "county": "Richmond"}
+{"q": "6152 old lake shore rd lake view ny 14085", "cat": "address-typed", "at": [-78.95967, 42.72203], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "3642 Delilah Ln", "cat": "address-street-only", "at": [-78.85072, 42.75021], "km": 0.3, "src": "nys-sam", "county": "Erie", "top": 5}
+{"q": "143 Oliver Ave, Yonkers, NY 10701, USA", "cat": "address-google", "at": [-73.88531, 40.93275], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "211 N Gravel Rd, Medina", "cat": "address", "at": [-78.39642, 43.22868], "km": 0.3, "src": "nys-sam", "county": "Orleans"}
+{"q": "523 dr m l king jr blvd new york ny 10027", "cat": "address-typed", "at": [-73.95682, 40.81427], "km": 0.3, "src": "nys-sam", "county": "New York"}
+{"q": "3499 Genesee St", "cat": "address-street-only", "at": [-78.75569, 42.92644], "km": 0.3, "src": "nys-sam", "county": "Erie", "top": 5}
+{"q": "216 Route 100, Katonah, NY 10536, USA", "cat": "address-google", "at": [-73.70205, 41.29823], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "2411 Lavin Ct, Troy", "cat": "address", "at": [-73.67234, 42.73943], "km": 0.3, "src": "nys-sam", "county": "Rensselaer"}
+{"q": "667 jefferson ave rochester ny 14611", "cat": "address-typed", "at": [-77.62927, 43.14144], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "919 S Clinton Ave", "cat": "address-street-only", "at": [-77.59738, 43.14041], "km": 0.3, "src": "nys-sam", "county": "Monroe", "top": 5}
+{"q": "58 Norman Pl, Buffalo, NY 14226, USA", "cat": "address-google", "at": [-78.8016, 42.96083], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "6419 15th Ave, Brooklyn", "cat": "address", "at": [-73.99683, 40.62335], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "11 joyce ln staten island ny 10307", "cat": "address-typed", "at": [-74.24052, 40.51021], "km": 0.3, "src": "nys-sam", "county": "Richmond"}
+{"q": "20 Whooping Hollow Rd", "cat": "address-street-only", "at": [-72.23718, 40.98314], "km": 0.3, "src": "nys-sam", "county": "Suffolk", "top": 5}
+{"q": "1687 Croes Pl, Bronx, NY 10473, USA", "cat": "address-google", "at": [-73.86893, 40.82009], "km": 0.3, "src": "nys-sam", "county": "Bronx"}
+{"q": "54 Sherman Ave, New York", "cat": "address", "at": [-73.92736, 40.86325], "km": 0.3, "src": "nys-sam", "county": "New York"}
+{"q": "105-26 78th st ozone park ny 11417", "cat": "address-typed", "at": [-73.85952, 40.67856], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "4 Orchard Pl", "cat": "address-street-only", "at": [-73.80798, 41.58205], "km": 0.3, "src": "nys-sam", "county": "Dutchess", "top": 5}
+{"q": "11431 Tomarsue Dr, Marilla, NY 14102, USA", "cat": "address-google", "at": [-78.55943, 42.83075], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "1 Park Pl, Elmira", "cat": "address", "at": [-76.81557, 42.09715], "km": 0.3, "src": "nys-sam", "county": "Chemung"}
+{"q": "20 asbury ave westbury ny 11590", "cat": "address-typed", "at": [-73.59945, 40.75962], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "156 Cresthaven Dr", "cat": "address-street-only", "at": [-78.77036, 42.94944], "km": 0.3, "src": "nys-sam", "county": "Erie", "top": 5}
+{"q": "2254 Valentine Ave, Bronx, NY 10458, USA", "cat": "address-google", "at": [-73.89812, 40.85634], "km": 0.3, "src": "nys-sam", "county": "Bronx"}
+{"q": "11-24 123rd St, College Point", "cat": "address", "at": [-73.84487, 40.78727], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "206 shinnecock ln camillus ny 13031", "cat": "address-typed", "at": [-76.29572, 43.04584], "km": 0.3, "src": "nys-sam", "county": "Onondaga"}
+{"q": "6460 State Route 52", "cat": "address-street-only", "at": [-74.98016, 41.69669], "km": 0.3, "src": "nys-sam", "county": "Sullivan", "top": 5}
+{"q": "549 Meeker Ave, Brooklyn, NY 11222, USA", "cat": "address-google", "at": [-73.94311, 40.72109], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "3018 Mitchell Rd, Westhampton Beach", "cat": "address", "at": [-72.64319, 40.80695], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "582 south st highland ny 12528", "cat": "address-typed", "at": [-74.0338, 41.65998], "km": 0.3, "src": "nys-sam", "county": "Ulster"}
+{"q": "846 River Rd", "cat": "address-street-only", "at": [-75.09359, 41.7939], "km": 0.3, "src": "nys-sam", "county": "Sullivan", "top": 5}
+{"q": "8203 3rd Ave, Brooklyn, NY 11209, USA", "cat": "address-google", "at": [-74.02978, 40.62618], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "81 Glenridge Ln, Rochester", "cat": "address", "at": [-77.53349, 43.18953], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "601 pine ave niagara falls ny 14301", "cat": "address-typed", "at": [-79.05553, 43.09432], "km": 0.3, "src": "nys-sam", "county": "Niagara"}
+{"q": "9 Packard Way", "cat": "address-street-only", "at": [-79.3276, 42.10482], "km": 0.3, "src": "nys-sam", "county": "Chautauqua", "top": 5}
+{"q": "58-28 211th St, Oakland Gardens, NY 11364, USA", "cat": "address-google", "at": [-73.76661, 40.74743], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "76 Hatchery Rd, Gansevoort", "cat": "address", "at": [-73.66381, 43.23221], "km": 0.3, "src": "nys-sam", "county": "Saratoga"}
+{"q": "16 pebble beach rd medford ny 11763", "cat": "address-typed", "at": [-72.96365, 40.8432], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "1086 Helderberg Ave", "cat": "address-street-only", "at": [-73.96144, 42.79302], "km": 0.3, "src": "nys-sam", "county": "Schenectady", "top": 5}
+{"q": "473 Route 49, Cleveland, NY 13042, USA", "cat": "address-google", "at": [-75.85621, 43.23086], "km": 0.3, "src": "nys-sam", "county": "Oneida"}
+{"q": "263 Camelot Dr, Rochester", "cat": "address", "at": [-77.60466, 43.06129], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "233 lands end ct moriches ny 11955", "cat": "address-typed", "at": [-72.82825, 40.79618], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "107 Golden Pheasant Dr", "cat": "address-street-only", "at": [-78.74871, 43.028], "km": 0.3, "src": "nys-sam", "county": "Erie", "top": 5}
+{"q": "4662 Kerrick Hollow Rd, Corning, NY 14830, USA", "cat": "address-google", "at": [-76.99193, 42.22458], "km": 0.3, "src": "nys-sam", "county": "Steuben"}
+{"q": "65 Green Acres Rd, Hadley", "cat": "address", "at": [-73.96082, 43.33917], "km": 0.3, "src": "nys-sam", "county": "Saratoga"}
+{"q": "101 maple ave bellport ny 11713", "cat": "address-typed", "at": [-72.94548, 40.77267], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "6 Loretta Ln", "cat": "address-street-only", "at": [-73.68437, 42.52254], "km": 0.3, "src": "nys-sam", "county": "Rensselaer", "top": 5}
+{"q": "359 Bell Rd, New Berlin, NY 13411, USA", "cat": "address-google", "at": [-75.34659, 42.67844], "km": 0.3, "src": "nys-sam", "county": "Chenango"}
+{"q": "96 Bridge St, North Tonawanda", "cat": "address", "at": [-78.88253, 43.02687], "km": 0.3, "src": "nys-sam", "county": "Niagara"}
+{"q": "114 bald hill school rd brooktondale ny 14817", "cat": "address-typed", "at": [-76.37137, 42.36073], "km": 0.3, "src": "nys-sam", "county": "Tompkins"}
+{"q": "81-09 88th St", "cat": "address-street-only", "at": [-73.85925, 40.70388], "km": 0.3, "src": "nys-sam", "county": "Queens", "top": 5}
+{"q": "1119 E 54th St, Brooklyn, NY 11234, USA", "cat": "address-google", "at": [-73.92408, 40.63054], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "3901 Jean Ave, Bethpage", "cat": "address", "at": [-73.49082, 40.73449], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "7615 fowler rd port leyden ny 13433", "cat": "address-typed", "at": [-75.29427, 43.63013], "km": 0.3, "src": "nys-sam", "county": "Lewis"}
+{"q": "22 Roosevelt Ct", "cat": "address-street-only", "at": [-74.13231, 40.60472], "km": 0.3, "src": "nys-sam", "county": "Richmond", "top": 5}
+{"q": "10 N Parkway Dr, Baldwin Place, NY 10505, USA", "cat": "address-google", "at": [-73.74399, 41.33721], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "2475 I Highway 90, Rome", "cat": "address", "at": [-75.48113, 43.13627], "km": 0.3, "src": "nys-sam", "county": "Oneida"}
+{"q": "10-14 116th st college point ny 11356", "cat": "address-typed", "at": [-73.85161, 40.78823], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "14 Verona Ave", "cat": "address-street-only", "at": [-78.18951, 43.007], "km": 0.3, "src": "nys-sam", "county": "Genesee", "top": 5}
+{"q": "12 Ipswich Ln, Hurleyville, NY 12747, USA", "cat": "address-google", "at": [-74.63161, 41.80762], "km": 0.3, "src": "nys-sam", "county": "Sullivan"}
+{"q": "3223 County Road 9, Scio", "cat": "address", "at": [-78.01279, 42.13966], "km": 0.3, "src": "nys-sam", "county": "Allegany"}
+{"q": "1027 e 85th st brooklyn ny 11236", "cat": "address-typed", "at": [-73.90697, 40.63575], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "142 E 43rd St", "cat": "address-street-only", "at": [-73.9374, 40.65246], "km": 0.3, "src": "nys-sam", "county": "Kings", "top": 5}
+{"q": "210 N Main St, Herkimer, NY 13350, USA", "cat": "address-google", "at": [-74.98732, 43.02715], "km": 0.3, "src": "nys-sam", "county": "Herkimer"}
+{"q": "2018 Avenue X, Brooklyn", "cat": "address", "at": [-73.94937, 40.59271], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "38 fort van tyle rd port jervis ny 12771", "cat": "address-typed", "at": [-74.58985, 41.38895], "km": 0.3, "src": "nys-sam", "county": "Orange"}
+{"q": "3003 Kenyon Rd", "cat": "address-street-only", "at": [-77.23756, 43.24094], "km": 0.3, "src": "nys-sam", "county": "Wayne", "top": 5}
+{"q": "2630 Bullis Rd, Elma, NY 14059, USA", "cat": "address-google", "at": [-78.6209, 42.83849], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "14 Overlook Dr, Washingtonville", "cat": "address", "at": [-74.19508, 41.44302], "km": 0.3, "src": "nys-sam", "county": "Orange"}
+{"q": "648 stone rd rochester ny 14616", "cat": "address-typed", "at": [-77.64399, 43.22203], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "511 Beach 129th St", "cat": "address-street-only", "at": [-73.85052, 40.58], "km": 0.3, "src": "nys-sam", "county": "Queens", "top": 5}
+{"q": "5451 Little Rd, Cuba, NY 14727, USA", "cat": "address-google", "at": [-78.28275, 42.23756], "km": 0.3, "src": "nys-sam", "county": "Allegany"}
+{"q": "92 Oak Ave, Smithtown", "cat": "address", "at": [-73.19492, 40.85121], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "529 mundy ln mount vernon ny 10550", "cat": "address-typed", "at": [-73.83898, 40.89629], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "75A Morningside Dr", "cat": "address-street-only", "at": [-73.82263, 41.16911], "km": 0.3, "src": "nys-sam", "county": "Westchester", "top": 5}
+{"q": "1171 Brant Farnham Rd, Irving, NY 14081, USA", "cat": "address-google", "at": [-79.02542, 42.58792], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "1059 E 225th St, Bronx", "cat": "address", "at": [-73.84977, 40.88453], "km": 0.3, "src": "nys-sam", "county": "Bronx"}
+{"q": "298 mansion st poughkeepsie ny 12601", "cat": "address-typed", "at": [-73.9155, 41.70499], "km": 0.3, "src": "nys-sam", "county": "Dutchess"}
+{"q": "53 Hawthorne Ave", "cat": "address-street-only", "at": [-73.70104, 40.73173], "km": 0.3, "src": "nys-sam", "county": "Nassau", "top": 5}
+{"q": "12270 Stage Rd, Akron, NY 14001, USA", "cat": "address-google", "at": [-78.53304, 42.98529], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "559 Stowe Ave, Baldwin", "cat": "address", "at": [-73.61648, 40.66727], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "32-14 55th st woodside ny 11377", "cat": "address-typed", "at": [-73.90625, 40.75505], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "13227 State Route 38", "cat": "address-street-only", "at": [-76.64321, 43.25706], "km": 0.3, "src": "nys-sam", "county": "Cayuga", "top": 5}
+{"q": "18 Brookby Rd, Scarsdale, NY 10583, USA", "cat": "address-google", "at": [-73.77509, 40.98783], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "169 Chatterton Pkwy, White Plains", "cat": "address", "at": [-73.78265, 41.02717], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "458 lake rd chateaugay ny 12920", "cat": "address-typed", "at": [-74.02581, 44.81909], "km": 0.3, "src": "nys-sam", "county": "Franklin"}
+{"q": "9 Larchwood Ln", "cat": "address-street-only", "at": [-73.64988, 43.28714], "km": 0.3, "src": "nys-sam", "county": "Saratoga", "top": 5}
+{"q": "32 S Washington St, Athens, NY 12015, USA", "cat": "address-google", "at": [-73.81081, 42.25848], "km": 0.3, "src": "nys-sam", "county": "Greene"}
+{"q": "4908 Ledyard Dr, Manlius", "cat": "address", "at": [-75.99876, 43.01108], "km": 0.3, "src": "nys-sam", "county": "Onondaga"}
+{"q": "49585 state highway 30 roxbury ny 12474", "cat": "address-typed", "at": [-74.59907, 42.2359], "km": 0.3, "src": "nys-sam", "county": "Delaware"}
+{"q": "160 Arrowwood Pl", "cat": "address-street-only", "at": [-73.77838, 42.97519], "km": 0.3, "src": "nys-sam", "county": "Saratoga", "top": 5}
+{"q": "497 Hudson Ave, Rochester, NY 14605, USA", "cat": "address-google", "at": [-77.59996, 43.17327], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "11 Brentwood Dr, South Glens Falls", "cat": "address", "at": [-73.64521, 43.28451], "km": 0.3, "src": "nys-sam", "county": "Saratoga"}
+{"q": "279 new salem rd kingston ny 12401", "cat": "address-typed", "at": [-74.0074, 41.90118], "km": 0.3, "src": "nys-sam", "county": "Ulster"}
+{"q": "11 Lark St", "cat": "address-street-only", "at": [-74.18258, 42.93186], "km": 0.3, "src": "nys-sam", "county": "Montgomery", "top": 5}
+{"q": "4 Beth Ln, Congers, NY 10920, USA", "cat": "address-google", "at": [-73.93379, 41.1579], "km": 0.3, "src": "nys-sam", "county": "Rockland"}
+{"q": "7 Beverly Rd, New Rochelle", "cat": "address", "at": [-73.78933, 40.95982], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "524 jay st rochester ny 14611", "cat": "address-typed", "at": [-77.63436, 43.15962], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "169 E 91st St", "cat": "address-street-only", "at": [-73.95217, 40.78233], "km": 0.3, "src": "nys-sam", "county": "New York", "top": 5}
+{"q": "94 Alpine Knl, Fairport, NY 14450, USA", "cat": "address-google", "at": [-77.42728, 43.09902], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "43 N Eaglecrest Dr, Hamburg", "cat": "address", "at": [-78.84847, 42.76838], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "281 county road 101 gloversville ny 12078", "cat": "address-typed", "at": [-74.39623, 43.05316], "km": 0.3, "src": "nys-sam", "county": "Fulton"}
+{"q": "260 E 48th St", "cat": "address-street-only", "at": [-73.93298, 40.65578], "km": 0.3, "src": "nys-sam", "county": "Kings", "top": 5}
+{"q": "15 Sunset Ln, Staten Island, NY 10307, USA", "cat": "address-google", "at": [-74.23851, 40.50509], "km": 0.3, "src": "nys-sam", "county": "Richmond"}
+{"q": "6042 Emerson Dr, Orchard Park", "cat": "address", "at": [-78.7597, 42.77005], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "102 rosko ln southampton ny 11968", "cat": "address-typed", "at": [-72.41648, 40.89071], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "66 Sunrise Way", "cat": "address-street-only", "at": [-73.48627, 40.74031], "km": 0.3, "src": "nys-sam", "county": "Nassau", "top": 5}
+{"q": "133 E 25th St, Huntington Station, NY 11746, USA", "cat": "address-google", "at": [-73.39953, 40.83078], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "46 Sager Dr, Rochester", "cat": "address", "at": [-77.56993, 43.15056], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "208 skytop dr croton on hudson ny 10520", "cat": "address-typed", "at": [-73.92271, 41.23215], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "40 Old Montauk Hwy", "cat": "address-street-only", "at": [-72.24292, 40.94944], "km": 0.3, "src": "nys-sam", "county": "Suffolk", "top": 5}
+{"q": "179 Putnam Ave, Brooklyn, NY 11216, USA", "cat": "address-google", "at": [-73.95498, 40.6836], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "17 Tyler Dr, Saratoga Springs", "cat": "address", "at": [-73.74166, 43.04558], "km": 0.3, "src": "nys-sam", "county": "Saratoga"}
+{"q": "17 bayside breezy point ny 11697", "cat": "address-typed", "at": [-73.91418, 40.5638], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "737 State St", "cat": "address-street-only", "at": [-77.85527, 42.99528], "km": 0.3, "src": "nys-sam", "county": "Monroe", "top": 5}
+{"q": "116 Fawn Ridge Rd, Indian Lake, NY 12842, USA", "cat": "address-google", "at": [-74.25486, 43.78617], "km": 0.3, "src": "nys-sam", "county": "Hamilton"}
+{"q": "8 Pine St, Rushville", "cat": "address", "at": [-77.22197, 42.75605], "km": 0.3, "src": "nys-sam", "county": "Yates"}
+{"q": "3 berkeley st troy ny 12180", "cat": "address-typed", "at": [-73.66144, 42.69842], "km": 0.3, "src": "nys-sam", "county": "Rensselaer"}
+{"q": "340 Parkinson Ave", "cat": "address-street-only", "at": [-74.08081, 40.5932], "km": 0.3, "src": "nys-sam", "county": "Richmond", "top": 5}
+{"q": "2710 Stone Rd, McGraw, NY 13101, USA", "cat": "address-google", "at": [-76.04765, 42.53715], "km": 0.3, "src": "nys-sam", "county": "Cortland"}
+{"q": "18 Picadilly Cir, Rock Hill", "cat": "address", "at": [-74.57293, 41.60346], "km": 0.3, "src": "nys-sam", "county": "Sullivan"}
+{"q": "522 melville st rochester ny 14609", "cat": "address-typed", "at": [-77.56296, 43.16701], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "45 Ketay Dr N", "cat": "address-street-only", "at": [-73.30596, 40.85746], "km": 0.3, "src": "nys-sam", "county": "Suffolk", "top": 5}
+{"q": "7639 Whispers Ln, Ontario, NY 14519, USA", "cat": "address-google", "at": [-77.35466, 43.27268], "km": 0.3, "src": "nys-sam", "county": "Wayne"}
+{"q": "130-52 230th St, Springfield Gardens", "cat": "address", "at": [-73.73834, 40.68031], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "18 noelles ln east hampton ny 11937", "cat": "address-typed", "at": [-72.21953, 40.99775], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "47 Cindy Ln", "cat": "address-street-only", "at": [-73.76421, 42.84469], "km": 0.3, "src": "nys-sam", "county": "Saratoga", "top": 5}
+{"q": "432 Main St, New Rochelle, NY 10801, USA", "cat": "address-google", "at": [-73.77901, 40.91031], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "22 Birchgrove Dr, Central Islip", "cat": "address", "at": [-73.21575, 40.79577], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "9729 newton rd canaseraga ny 14822", "cat": "address-typed", "at": [-77.866, 42.42432], "km": 0.3, "src": "nys-sam", "county": "Allegany"}
+{"q": "37 Webster St", "cat": "address-street-only", "at": [-73.77787, 43.07331], "km": 0.3, "src": "nys-sam", "county": "Saratoga", "top": 5}
+{"q": "37 N Ann St, Little Falls, NY 13365, USA", "cat": "address-google", "at": [-74.85998, 43.04476], "km": 0.3, "src": "nys-sam", "county": "Herkimer"}
+{"q": "1364 Talmadge Hill Rd S, Waverly", "cat": "address", "at": [-76.50078, 42.03889], "km": 0.3, "src": "nys-sam", "county": "Tioga"}
+{"q": "14 janet st port jefferson station ny 11776", "cat": "address-typed", "at": [-73.05709, 40.90161], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "20 Hudson View Hl", "cat": "address-street-only", "at": [-73.86401, 41.17181], "km": 0.3, "src": "nys-sam", "county": "Westchester", "top": 5}
+{"q": "137-35 174th St, Jamaica, NY 11434, USA", "cat": "address-google", "at": [-73.76641, 40.67215], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "523 Gates Ave, Brooklyn", "cat": "address", "at": [-73.94595, 40.68689], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "402 village cir n manorville ny 11949", "cat": "address-typed", "at": [-72.79034, 40.83885], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "75 Purdy Ave", "cat": "address-street-only", "at": [-73.6631, 40.99703], "km": 0.3, "src": "nys-sam", "county": "Westchester", "top": 5}
+{"q": "252 Beaver Dr, Mastic Beach, NY 11951, USA", "cat": "address-google", "at": [-72.84338, 40.77079], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "999 Tonawanda St, Buffalo", "cat": "address", "at": [-78.90658, 42.95561], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "255 eastern pkwy brooklyn ny 11238", "cat": "address-typed", "at": [-73.96032, 40.67162], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "2A Baylis Pl", "cat": "address-street-only", "at": [-73.68049, 40.64441], "km": 0.3, "src": "nys-sam", "county": "Nassau", "top": 5}
+{"q": "128 Pen Creek Dr, Webster, NY 14580, USA", "cat": "address-google", "at": [-77.49707, 43.18352], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "26 Tilney Ave, Medford", "cat": "address", "at": [-72.96441, 40.84983], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "1905 ninth ave watervliet ny 12189", "cat": "address-typed", "at": [-73.70902, 42.7326], "km": 0.3, "src": "nys-sam", "county": "Albany"}
+{"q": "19 Norfolk St", "cat": "address-street-only", "at": [-73.83312, 42.67096], "km": 0.3, "src": "nys-sam", "county": "Albany", "top": 5}
+{"q": "158-14 Northern Blvd, Flushing, NY 11358, USA", "cat": "address-google", "at": [-73.80677, 40.76309], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "70 Beachwood Park, Hamlin", "cat": "address", "at": [-77.99252, 43.36381], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "25 e 19th st brooklyn ny 11226", "cat": "address-typed", "at": [-73.96191, 40.64916], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "15 Brenner Rd", "cat": "address-street-only", "at": [-74.57151, 41.87666], "km": 0.3, "src": "nys-sam", "county": "Sullivan", "top": 5}
+{"q": "320 Terrace Rd, Bayport, NY 11705, USA", "cat": "address-google", "at": [-73.04345, 40.75401], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "300 Andrews Rd, Mineola", "cat": "address", "at": [-73.65271, 40.74635], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "200 mcardell rd liverpool ny 13088", "cat": "address-typed", "at": [-76.18507, 43.09922], "km": 0.3, "src": "nys-sam", "county": "Onondaga"}
+{"q": "111-14 86th Ave", "cat": "address-street-only", "at": [-73.83733, 40.69877], "km": 0.3, "src": "nys-sam", "county": "Queens", "top": 5}
+{"q": "21 County Clare Cres, Fairport, NY 14450, USA", "cat": "address-google", "at": [-77.41918, 43.11007], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "8 Washington Ave, East Setauket", "cat": "address", "at": [-73.10958, 40.91253], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "63 miller st rochester ny 14605", "cat": "address-typed", "at": [-77.58957, 43.17405], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "163-25 Depot Rd", "cat": "address-street-only", "at": [-73.80202, 40.76199], "km": 0.3, "src": "nys-sam", "county": "Queens", "top": 5}
+{"q": "33 Cambridge Rd, Albany, NY 12203, USA", "cat": "address-google", "at": [-73.81497, 42.67656], "km": 0.3, "src": "nys-sam", "county": "Albany"}
+{"q": "560 Route 32, Stillwater", "cat": "address", "at": [-73.64262, 43.026], "km": 0.3, "src": "nys-sam", "county": "Saratoga"}
+{"q": "247-70a 77th cres bellerose ny 11426", "cat": "address-typed", "at": [-73.72229, 40.74401], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "4493 County Highway 36", "cat": "address-street-only", "at": [-74.5605, 42.23377], "km": 0.3, "src": "nys-sam", "county": "Delaware", "top": 5}
+{"q": "150 Davis Ave, Bronx, NY 10465, USA", "cat": "address-google", "at": [-73.82409, 40.81311], "km": 0.3, "src": "nys-sam", "county": "Bronx"}
+{"q": "2970 Ocean Ave, Brooklyn", "cat": "address", "at": [-73.94961, 40.58886], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "58 stevens rd lake placid ny 12946", "cat": "address-typed", "at": [-73.98586, 44.29321], "km": 0.3, "src": "nys-sam", "county": "Essex"}
+{"q": "7750 Clinton St", "cat": "address-street-only", "at": [-78.59975, 42.85562], "km": 0.3, "src": "nys-sam", "county": "Erie", "top": 5}
+{"q": "105-16 103rd Ave, Ozone Park, NY 11417, USA", "cat": "address-google", "at": [-73.83654, 40.68453], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "51-10 39th Ave, Woodside", "cat": "address", "at": [-73.91239, 40.74859], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "34-45 92nd st jackson heights ny 11372", "cat": "address-typed", "at": [-73.87537, 40.75345], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "4714 S Park Ave", "cat": "address-street-only", "at": [-78.82369, 42.76871], "km": 0.3, "src": "nys-sam", "county": "Erie", "top": 5}
+{"q": "2750 Sexton Pl, Bronx, NY 10469, USA", "cat": "address-google", "at": [-73.84809, 40.86831], "km": 0.3, "src": "nys-sam", "county": "Bronx"}
+{"q": "312 Palisades Blvd, Tarrytown", "cat": "address", "at": [-73.86998, 41.08594], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "545 stage rd buskirk ny 12028", "cat": "address-typed", "at": [-73.39529, 42.98077], "km": 0.3, "src": "nys-sam", "county": "Washington"}
+{"q": "67 Laurel Ln", "cat": "address-street-only", "at": [-72.2984, 40.98043], "km": 0.3, "src": "nys-sam", "county": "Suffolk", "top": 5}
+{"q": "1911 Route 9H, Hudson, NY 12534, USA", "cat": "address-google", "at": [-73.7048, 42.3328], "km": 0.3, "src": "nys-sam", "county": "Columbia"}
+{"q": "15-17 Utopia Pkwy, Bayside", "cat": "address", "at": [-73.79471, 40.78537], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "5 wineberry ln ballston spa ny 12020", "cat": "address-typed", "at": [-73.77628, 42.97574], "km": 0.3, "src": "nys-sam", "county": "Saratoga"}
+{"q": "2 Florence Ct", "cat": "address-street-only", "at": [-73.95259, 41.11745], "km": 0.3, "src": "nys-sam", "county": "Rockland", "top": 5}
+{"q": "46 W Castle Pl, New Rochelle, NY 10805, USA", "cat": "address-google", "at": [-73.7828, 40.89979], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "25 Regency Country Club Rd, Woodridge", "cat": "address", "at": [-74.55747, 41.71153], "km": 0.3, "src": "nys-sam", "county": "Sullivan"}
+{"q": "123 viewpoint ter peekskill ny 10566", "cat": "address-typed", "at": [-73.93352, 41.28047], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "1148 45th St", "cat": "address-street-only", "at": [-73.99313, 40.63914], "km": 0.3, "src": "nys-sam", "county": "Kings", "top": 5}
+{"q": "273 Wingham St, Staten Island, NY 10305, USA", "cat": "address-google", "at": [-74.06766, 40.61214], "km": 0.3, "src": "nys-sam", "county": "Richmond"}
+{"q": "7821 Pratts Falls Rd, Manlius", "cat": "address", "at": [-75.9846, 42.92779], "km": 0.3, "src": "nys-sam", "county": "Onondaga"}
+{"q": "40 schaefer st brooklyn ny 11207", "cat": "address-typed", "at": [-73.91185, 40.68541], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "202 E Route 59", "cat": "address-street-only", "at": [-74.00337, 41.0943], "km": 0.3, "src": "nys-sam", "county": "Rockland", "top": 5}
+{"q": "766 E 179th St, Bronx, NY 10460, USA", "cat": "address-google", "at": [-73.88754, 40.84547], "km": 0.3, "src": "nys-sam", "county": "Bronx"}
+{"q": "8280 County Route 333, Campbell", "cat": "address", "at": [-77.21076, 42.22762], "km": 0.3, "src": "nys-sam", "county": "Steuben"}
+{"q": "551 county route 42 fort covington ny 12937", "cat": "address-typed", "at": [-74.48868, 44.98025], "km": 0.3, "src": "nys-sam", "county": "Franklin"}
+{"q": "10 Days Ave", "cat": "address-street-only", "at": [-73.0447, 40.8743], "km": 0.3, "src": "nys-sam", "county": "Suffolk", "top": 5}
+{"q": "11 Central Ave, East Quogue, NY 11942, USA", "cat": "address-google", "at": [-72.58479, 40.84633], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "120 Canal Woods, Rochester", "cat": "address", "at": [-77.72308, 43.18513], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "571 lansingville rd lansing ny 14882", "cat": "address-typed", "at": [-76.55376, 42.59641], "km": 0.3, "src": "nys-sam", "county": "Tompkins"}
+{"q": "36 Willoughby Dr", "cat": "address-street-only", "at": [-73.85025, 42.75135], "km": 0.3, "src": "nys-sam", "county": "Albany", "top": 5}
+{"q": "9687 Golden Aster Ct, Clarence Center, NY 14032, USA", "cat": "address-google", "at": [-78.62793, 42.99615], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "31 Locust St, Pittsford", "cat": "address", "at": [-77.51335, 43.08815], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "346 rosewood ter rochester ny 14609", "cat": "address-typed", "at": [-77.56541, 43.1684], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "15 Deans Way", "cat": "address-street-only", "at": [-74.61359, 41.84634], "km": 0.3, "src": "nys-sam", "county": "Sullivan", "top": 5}
+{"q": "610 Hasbrouck Rd, Woodbourne, NY 12788, USA", "cat": "address-google", "at": [-74.62816, 41.81072], "km": 0.3, "src": "nys-sam", "county": "Sullivan"}
+{"q": "126 Corlies Ave, Poughkeepsie", "cat": "address", "at": [-73.9072, 41.70455], "km": 0.3, "src": "nys-sam", "county": "Dutchess"}
+{"q": "135 paddock st watertown ny 13601", "cat": "address-typed", "at": [-75.91386, 43.96825], "km": 0.3, "src": "nys-sam", "county": "Jefferson"}
+{"q": "21 Moore Rd", "cat": "address-street-only", "at": [-74.28302, 44.66616], "km": 0.3, "src": "nys-sam", "county": "Franklin", "top": 5}
+{"q": "20 Pond Park Rd, Woodstock, NY 12498, USA", "cat": "address-google", "at": [-74.10711, 42.02101], "km": 0.3, "src": "nys-sam", "county": "Ulster"}
+{"q": "68 Araca Rd, Babylon", "cat": "address", "at": [-73.32082, 40.68476], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "21 kings pkwy baldwin ny 11510", "cat": "address-typed", "at": [-73.60881, 40.67214], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "660 Marseille Path", "cat": "address-street-only", "at": [-73.0866, 40.75985], "km": 0.3, "src": "nys-sam", "county": "Suffolk", "top": 5}
+{"q": "954 Lyell Ave, Rochester, NY 14606, USA", "cat": "address-google", "at": [-77.6497, 43.16493], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "259 Abeel St, Kingston", "cat": "address", "at": [-73.99302, 41.91527], "km": 0.3, "src": "nys-sam", "county": "Ulster"}
+{"q": "112 e main st westfield ny 14787", "cat": "address-typed", "at": [-79.57373, 42.32378], "km": 0.3, "src": "nys-sam", "county": "Chautauqua"}
+{"q": "126 Whitehall Blvd", "cat": "address-street-only", "at": [-73.65713, 40.72686], "km": 0.3, "src": "nys-sam", "county": "Nassau", "top": 5}
+{"q": "57 Diddell Rd, Wappingers Falls, NY 12590, USA", "cat": "address-google", "at": [-73.84551, 41.62633], "km": 0.3, "src": "nys-sam", "county": "Dutchess"}
+{"q": "63 Lake Ave, Auburn", "cat": "address", "at": [-76.55376, 42.92096], "km": 0.3, "src": "nys-sam", "county": "Cayuga"}
+{"q": "1026 ackerman ave syracuse ny 13210", "cat": "address-typed", "at": [-76.12431, 43.03126], "km": 0.3, "src": "nys-sam", "county": "Onondaga"}
+{"q": "605 Reserve Rd", "cat": "address-street-only", "at": [-78.73967, 42.81088], "km": 0.3, "src": "nys-sam", "county": "Erie", "top": 5}
+{"q": "112 E Belle Terre Ave, Lindenhurst, NY 11757, USA", "cat": "address-google", "at": [-73.37753, 40.67113], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "27 Random Woods, Pittsford", "cat": "address", "at": [-77.50501, 43.10086], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "1728 white st bellmore ny 11710", "cat": "address-typed", "at": [-73.5281, 40.68345], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "11 Cayuga Rd", "cat": "address-street-only", "at": [-73.77034, 40.9967], "km": 0.3, "src": "nys-sam", "county": "Westchester", "top": 5}
+{"q": "189 N Michigan Ave, Massapequa, NY 11758, USA", "cat": "address-google", "at": [-73.45842, 40.71203], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "84-88 168th Pl, Jamaica", "cat": "address", "at": [-73.79591, 40.71401], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "37 cedar st gloversville ny 12078", "cat": "address-typed", "at": [-74.3375, 43.05293], "km": 0.3, "src": "nys-sam", "county": "Fulton"}
+{"q": "119 Willow Ln", "cat": "address-street-only", "at": [-78.53398, 43.00406], "km": 0.3, "src": "nys-sam", "county": "Erie", "top": 5}
+{"q": "4 Colonial Dr, Schenectady, NY 12306, USA", "cat": "address-google", "at": [-73.96011, 42.77728], "km": 0.3, "src": "nys-sam", "county": "Schenectady"}
+{"q": "4025 18th Ave, Brooklyn", "cat": "address", "at": [-73.97381, 40.63215], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "11137 w park st pavilion ny 14525", "cat": "address-typed", "at": [-78.02441, 42.87466], "km": 0.3, "src": "nys-sam", "county": "Genesee"}
+{"q": "238 Eldred Ave", "cat": "address-street-only", "at": [-75.17718, 43.09055], "km": 0.3, "src": "nys-sam", "county": "Herkimer", "top": 5}
+{"q": "103 Pine Cone Ln, Lake Pleasant, NY 12108, USA", "cat": "address-google", "at": [-74.40514, 43.46312], "km": 0.3, "src": "nys-sam", "county": "Hamilton"}
+{"q": "915 Trenton Falls St, Prospect", "cat": "address", "at": [-75.15165, 43.30094], "km": 0.3, "src": "nys-sam", "county": "Oneida"}
+{"q": "17 dunn ave corinth ny 12822", "cat": "address-typed", "at": [-73.84027, 43.24683], "km": 0.3, "src": "nys-sam", "county": "Saratoga"}
+{"q": "115-42 135th St", "cat": "address-street-only", "at": [-73.80589, 40.67958], "km": 0.3, "src": "nys-sam", "county": "Queens", "top": 5}
+{"q": "132 Layman Rd, Schenevus, NY 12155, USA", "cat": "address-google", "at": [-74.8009, 42.49618], "km": 0.3, "src": "nys-sam", "county": "Delaware"}
+{"q": "416 Harold St, Staten Island", "cat": "address", "at": [-74.13565, 40.60086], "km": 0.3, "src": "nys-sam", "county": "Richmond"}
+{"q": "187 dunsbach ferry rd cohoes ny 12047", "cat": "address-typed", "at": [-73.75675, 42.79016], "km": 0.3, "src": "nys-sam", "county": "Albany"}
+{"q": "6154 State Route 434", "cat": "address-street-only", "at": [-76.15857, 42.07886], "km": 0.3, "src": "nys-sam", "county": "Tioga", "top": 5}
+{"q": "134 Walworth Ave, White Plains, NY 10606, USA", "cat": "address-google", "at": [-73.78285, 41.02158], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "3098 Eckman Rd, Jamestown", "cat": "address", "at": [-79.22005, 42.13233], "km": 0.3, "src": "nys-sam", "county": "Chautauqua"}
+{"q": "51 acorn rd brewster ny 10509", "cat": "address-typed", "at": [-73.58876, 41.43603], "km": 0.3, "src": "nys-sam", "county": "Putnam"}
+{"q": "46 Barton St", "cat": "address-street-only", "at": [-74.02672, 41.51812], "km": 0.3, "src": "nys-sam", "county": "Orange", "top": 5}
+{"q": "841 Kings Rd, Schenectady, NY 12303, USA", "cat": "address-google", "at": [-73.91517, 42.76664], "km": 0.3, "src": "nys-sam", "county": "Schenectady"}
+{"q": "116 Waldorf Dr, Shirley", "cat": "address", "at": [-72.87023, 40.83809], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "421 locust st mount vernon ny 10552", "cat": "address-typed", "at": [-73.8426, 40.91991], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "114 Josephine St", "cat": "address-street-only", "at": [-76.14684, 43.06097], "km": 0.3, "src": "nys-sam", "county": "Onondaga", "top": 5}
+{"q": "23 Bramblewood Rd, Clinton, NY 13323, USA", "cat": "address-google", "at": [-75.36887, 43.09097], "km": 0.3, "src": "nys-sam", "county": "Oneida"}
+{"q": "395 Humphrey Rd, Narrowsburg", "cat": "address", "at": [-75.04346, 41.63303], "km": 0.3, "src": "nys-sam", "county": "Sullivan"}
+{"q": "11 canal st lyons ny 14489", "cat": "address-typed", "at": [-76.99138, 43.06431], "km": 0.3, "src": "nys-sam", "county": "Wayne"}
+{"q": "84-54 Eliot Ave", "cat": "address-street-only", "at": [-73.87322, 40.72775], "km": 0.3, "src": "nys-sam", "county": "Queens", "top": 5}
+{"q": "680 Hartley Dr, Angola, NY 14006, USA", "cat": "address-google", "at": [-79.05854, 42.6304], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "166 Mamaroneck Ave, White Plains", "cat": "address", "at": [-73.76535, 41.02855], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "105 kennedy cir rochester ny 14609", "cat": "address-typed", "at": [-77.54739, 43.19264], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "6895 Main Rd", "cat": "address-street-only", "at": [-72.34629, 41.12265], "km": 0.3, "src": "nys-sam", "county": "Suffolk", "top": 5}
+{"q": "263 Stratton Rd, Newark Valley, NY 13811, USA", "cat": "address-google", "at": [-76.11667, 42.18409], "km": 0.3, "src": "nys-sam", "county": "Tioga"}
+{"q": "35A Summit St, Huntington", "cat": "address", "at": [-73.43875, 40.87315], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "11667 state route 37 lisbon ny 13658", "cat": "address-typed", "at": [-75.24498, 44.84461], "km": 0.3, "src": "nys-sam", "county": "St Lawrence"}
+{"q": "2550 I Hwy 684", "cat": "address-street-only", "at": [-73.63243, 41.36217], "km": 0.3, "src": "nys-sam", "county": "Putnam", "top": 5}
+{"q": "44 Athem Dr, Glen Cove, NY 11542, USA", "cat": "address-google", "at": [-73.6217, 40.88689], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "965 Snyder Hill Rd, Ithaca", "cat": "address", "at": [-76.39185, 42.40361], "km": 0.3, "src": "nys-sam", "county": "Tompkins"}
+{"q": "18 denhelder dr ballston lake ny 12019", "cat": "address-typed", "at": [-73.8448, 42.90572], "km": 0.3, "src": "nys-sam", "county": "Saratoga"}
+{"q": "2496 Garrison Dr", "cat": "address-street-only", "at": [-73.69613, 42.57658], "km": 0.3, "src": "nys-sam", "county": "Rensselaer", "top": 5}
+{"q": "75 Sands Point Rd, Port Washington, NY 11050, USA", "cat": "address-google", "at": [-73.71245, 40.84654], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "2280 Milburn Ave, Baldwin", "cat": "address", "at": [-73.60556, 40.6552], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "5550 route 88 sodus ny 14551", "cat": "address-typed", "at": [-77.06529, 43.20215], "km": 0.3, "src": "nys-sam", "county": "Wayne"}
+{"q": "89-59 217th St", "cat": "address-street-only", "at": [-73.74521, 40.726], "km": 0.3, "src": "nys-sam", "county": "Queens", "top": 5}
+{"q": "249 Borden Rd, Buffalo, NY 14224, USA", "cat": "address-google", "at": [-78.70853, 42.8604], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "346 Cameco Cir, Liverpool", "cat": "address", "at": [-76.24601, 43.12782], "km": 0.3, "src": "nys-sam", "county": "Onondaga"}
+{"q": "4 gloria pl plainview ny 11803", "cat": "address-typed", "at": [-73.46468, 40.77], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "155 Stottle Rd", "cat": "address-street-only", "at": [-77.78267, 43.0793], "km": 0.3, "src": "nys-sam", "county": "Monroe", "top": 5}
+{"q": "43766 Stine Rd, Redwood, NY 13679, USA", "cat": "address-google", "at": [-75.79897, 44.30098], "km": 0.3, "src": "nys-sam", "county": "Jefferson"}
+{"q": "2591 Mecklenburg Rd, Ithaca", "cat": "address", "at": [-76.67965, 42.44899], "km": 0.3, "src": "nys-sam", "county": "Tompkins"}
+{"q": "5310 purdy creek rd hornell ny 14843", "cat": "address-typed", "at": [-77.67199, 42.25706], "km": 0.3, "src": "nys-sam", "county": "Steuben"}
+{"q": "4 Charwood Cir", "cat": "address-street-only", "at": [-77.55974, 43.18247], "km": 0.3, "src": "nys-sam", "county": "Monroe", "top": 5}
+{"q": "370 Lake View Park, Rochester, NY 14613, USA", "cat": "address-google", "at": [-77.64218, 43.18287], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "8 Barry Ln, Schenectady", "cat": "address", "at": [-73.95324, 42.86239], "km": 0.3, "src": "nys-sam", "county": "Schenectady"}
+{"q": "130-20 232nd st springfield gardens ny 11413", "cat": "address-typed", "at": [-73.73536, 40.68014], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "119 Brewster Rd", "cat": "address-street-only", "at": [-73.78761, 41.00846], "km": 0.3, "src": "nys-sam", "county": "Westchester", "top": 5}
+{"q": "322 E Olive St, Long Beach, NY 11561, USA", "cat": "address-google", "at": [-73.65453, 40.58679], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "21 Marion Ave, Hartsdale", "cat": "address", "at": [-73.80725, 41.01245], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "5225 electric ave hamburg ny 14075", "cat": "address-typed", "at": [-78.83043, 42.74499], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "6061 E Taft Rd", "cat": "address-street-only", "at": [-76.1011, 43.12556], "km": 0.3, "src": "nys-sam", "county": "Onondaga", "top": 5}
+{"q": "61 Brookside Loop, Staten Island, NY 10309, USA", "cat": "address-google", "at": [-74.2151, 40.53958], "km": 0.3, "src": "nys-sam", "county": "Richmond"}
+{"q": "97 Capitol St, Auburn", "cat": "address", "at": [-76.54612, 42.93767], "km": 0.3, "src": "nys-sam", "county": "Cayuga"}
+{"q": "148 walnut st buffalo ny 14204", "cat": "address-typed", "at": [-78.86015, 42.88569], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "65 3rd Ave", "cat": "address-street-only", "at": [-78.87998, 43.03783], "km": 0.3, "src": "nys-sam", "county": "Niagara", "top": 5}
+{"q": "1 Bloom St, Garnerville, NY 10923, USA", "cat": "address-google", "at": [-73.99601, 41.20295], "km": 0.3, "src": "nys-sam", "county": "Rockland"}
+{"q": "61-35 223rd Pl, Oakland Gardens", "cat": "address", "at": [-73.75374, 40.74851], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "117 broad st gloversville ny 12078", "cat": "address-typed", "at": [-74.35235, 43.04942], "km": 0.3, "src": "nys-sam", "county": "Fulton"}
+{"q": "110 E Bramley Mountain Rd", "cat": "address-street-only", "at": [-74.79153, 42.26162], "km": 0.3, "src": "nys-sam", "county": "Delaware", "top": 5}
+{"q": "84-34 169th St, Jamaica, NY 11432, USA", "cat": "address-google", "at": [-73.7955, 40.71526], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "25 Ivy St, Buffalo", "cat": "address", "at": [-78.82601, 42.90428], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "4052 ralph st s seaford ny 11783", "cat": "address-typed", "at": [-73.4834, 40.69152], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "304 Horner St", "cat": "address-street-only", "at": [-76.79572, 42.0817], "km": 0.3, "src": "nys-sam", "county": "Chemung", "top": 5}
+{"q": "195 Goodwin Dr, Ithaca, NY 14850, USA", "cat": "address-google", "at": [-76.57867, 42.4256], "km": 0.3, "src": "nys-sam", "county": "Tompkins"}
+{"q": "181 Deep Hole Rd, Calverton", "cat": "address", "at": [-72.72737, 40.93627], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "60-36 69th pl maspeth ny 11378", "cat": "address-typed", "at": [-73.89075, 40.72119], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "97 Pembrook Loop", "cat": "address-street-only", "at": [-74.2198, 40.53616], "km": 0.3, "src": "nys-sam", "county": "Richmond", "top": 5}
+{"q": "15-20 Central Ave, Far Rockaway, NY 11691, USA", "cat": "address-google", "at": [-73.7517, 40.60555], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "150 Peachtree Rd, Penfield", "cat": "address", "at": [-77.46844, 43.13672], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "164 abbey rd manhasset ny 11030", "cat": "address-typed", "at": [-73.68067, 40.79681], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "127 Fireside Ln", "cat": "address-street-only", "at": [-76.29749, 43.03117], "km": 0.3, "src": "nys-sam", "county": "Onondaga", "top": 5}
+{"q": "5424 W Genesee St, Camillus, NY 13031, USA", "cat": "address-google", "at": [-76.27909, 43.04113], "km": 0.3, "src": "nys-sam", "county": "Onondaga"}
+{"q": "43 Sterling Ave, Tappan", "cat": "address", "at": [-73.95708, 41.02617], "km": 0.3, "src": "nys-sam", "county": "Rockland"}
+{"q": "920 bridge st ravena ny 12143", "cat": "address-typed", "at": [-73.88173, 42.53306], "km": 0.3, "src": "nys-sam", "county": "Albany"}
+{"q": "47 Oakwood Rd", "cat": "address-street-only", "at": [-73.98614, 41.33269], "km": 0.3, "src": "nys-sam", "county": "Orange", "top": 5}
+{"q": "11185 Fox Ave, North Collins, NY 14111, USA", "cat": "address-google", "at": [-78.82674, 42.57838], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "190 Chestnut Dr, Roslyn", "cat": "address", "at": [-73.63581, 40.80321], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "5 ojibwa cir buffalo ny 14202", "cat": "address-typed", "at": [-78.88498, 42.88328], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "9625 Lewis St", "cat": "address-street-only", "at": [-75.42827, 43.88688], "km": 0.3, "src": "nys-sam", "county": "Lewis", "top": 5}
+{"q": "50 E Lido Prom, Lindenhurst, NY 11757, USA", "cat": "address-google", "at": [-73.37762, 40.6675], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "53 Wilmington Dr, Melville", "cat": "address", "at": [-73.38016, 40.77712], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "67 california ave freeport ny 11520", "cat": "address-typed", "at": [-73.59575, 40.66607], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "17 Buckner Ave", "cat": "address-street-only", "at": [-73.52749, 40.75083], "km": 0.3, "src": "nys-sam", "county": "Nassau", "top": 5}
+{"q": "1100 Sound Beach Dr, Mattituck, NY 11952, USA", "cat": "address-google", "at": [-72.56398, 41.00984], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "310 Furnace Dock Rd, Cortlandt Manor", "cat": "address", "at": [-73.8848, 41.25154], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "9080 lake shore rd angola ny 14006", "cat": "address-typed", "at": [-79.06956, 42.64015], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "127 N Titmus Dr", "cat": "address-street-only", "at": [-72.85407, 40.81428], "km": 0.3, "src": "nys-sam", "county": "Suffolk", "top": 5}
+{"q": "94-52 218th St, Queens Village, NY 11428, USA", "cat": "address-google", "at": [-73.73794, 40.71903], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "46 Miles Ln, East Berne", "cat": "address", "at": [-74.01891, 42.6075], "km": 0.3, "src": "nys-sam", "county": "Albany"}
+{"q": "30 jones dr garnerville ny 10923", "cat": "address-typed", "at": [-74.00146, 41.20363], "km": 0.3, "src": "nys-sam", "county": "Rockland"}
+{"q": "1124 Woodbine Ave", "cat": "address-street-only", "at": [-76.79818, 42.0623], "km": 0.3, "src": "nys-sam", "county": "Chemung", "top": 5}
+{"q": "1 Sawdey Rd, Horseheads, NY 14845, USA", "cat": "address-google", "at": [-76.90114, 42.215], "km": 0.3, "src": "nys-sam", "county": "Chemung"}
+{"q": "28 Briarcliff Dr, Monsey", "cat": "address", "at": [-74.07634, 41.11844], "km": 0.3, "src": "nys-sam", "county": "Rockland"}
+{"q": "144 rohr st rochester ny 14605", "cat": "address-typed", "at": [-77.58758, 43.17344], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "5375 United States Route 9W", "cat": "address-street-only", "at": [-74.00184, 41.56352], "km": 0.3, "src": "nys-sam", "county": "Orange", "top": 5}
+{"q": "2 Barbara Hall Ct, New Rochelle, NY 10801, USA", "cat": "address-google", "at": [-73.79045, 40.91884], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "6 Willowbank Dr, Churchville", "cat": "address", "at": [-77.87712, 43.10793], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "3300 chambers rd s horseheads ny 14845", "cat": "address-typed", "at": [-76.87278, 42.16005], "km": 0.3, "src": "nys-sam", "county": "Chemung"}
+{"q": "125 Hopper St", "cat": "address-street-only", "at": [-73.56624, 40.75733], "km": 0.3, "src": "nys-sam", "county": "Nassau", "top": 5}
+{"q": "206 Northwood Dr, Rochester, NY 14612, USA", "cat": "address-google", "at": [-77.701, 43.24093], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "168 W 123rd St, New York", "cat": "address", "at": [-73.94885, 40.80737], "km": 0.3, "src": "nys-sam", "county": "New York"}
+{"q": "30 brookridge ct port chester ny 10573", "cat": "address-typed", "at": [-73.68332, 40.99801], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "1801 McBurney Rd", "cat": "address-street-only", "at": [-77.07912, 42.97238], "km": 0.3, "src": "nys-sam", "county": "Ontario", "top": 5}
+{"q": "3028 Edgewood Ave, Schenectady, NY 12306, USA", "cat": "address-google", "at": [-73.97712, 42.79176], "km": 0.3, "src": "nys-sam", "county": "Schenectady"}
+{"q": "110 Clarkson Rd, Carmel", "cat": "address", "at": [-73.6673, 41.47052], "km": 0.3, "src": "nys-sam", "county": "Putnam"}
+{"q": "704 loretta st tonawanda ny 14150", "cat": "address-typed", "at": [-78.84118, 42.98627], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "17 Chestnut St", "cat": "address-street-only", "at": [-73.30311, 40.70575], "km": 0.3, "src": "nys-sam", "county": "Suffolk", "top": 5}
+{"q": "53 Wooded Ct, Calverton, NY 11933, USA", "cat": "address-google", "at": [-72.7384, 40.9009], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "25 Water St, Sinclairville", "cat": "address", "at": [-79.26011, 42.27019], "km": 0.3, "src": "nys-sam", "county": "Chautauqua"}
+{"q": "222 taft ave rochester ny 14609", "cat": "address-typed", "at": [-77.57532, 43.19222], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "7A Cypress Pt", "cat": "address-street-only", "at": [-73.80839, 42.894], "km": 0.3, "src": "nys-sam", "county": "Saratoga", "top": 5}
+{"q": "3541 Langford Rd, North Collins, NY 14111, USA", "cat": "address-google", "at": [-78.85421, 42.58713], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "210 Horseheads Blvd, Elmira", "cat": "address", "at": [-76.81635, 42.12876], "km": 0.3, "src": "nys-sam", "county": "Chemung"}
+{"q": "7 canal st auburn ny 13021", "cat": "address-typed", "at": [-76.56157, 42.93182], "km": 0.3, "src": "nys-sam", "county": "Cayuga"}
+{"q": "30 Boggs Hill Rd", "cat": "address-street-only", "at": [-74.10546, 42.05367], "km": 0.3, "src": "nys-sam", "county": "Ulster", "top": 5}
+{"q": "28 Canterbury Rd, Clifton Park, NY 12065, USA", "cat": "address-google", "at": [-73.81016, 42.87928], "km": 0.3, "src": "nys-sam", "county": "Saratoga"}
+{"q": "89-40 239th St, Bellerose", "cat": "address", "at": [-73.72914, 40.72725], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "999 main st holbrook ny 11741", "cat": "address-typed", "at": [-73.07523, 40.80891], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "188 Blue Hill Rd", "cat": "address-street-only", "at": [-73.8004, 41.54573], "km": 0.3, "src": "nys-sam", "county": "Dutchess", "top": 5}
+{"q": "81 Grove St, Brooklyn, NY 11221, USA", "cat": "address-google", "at": [-73.92149, 40.69274], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "161 Brown St, Albion", "cat": "address", "at": [-78.17791, 43.25414], "km": 0.3, "src": "nys-sam", "county": "Orleans"}
+{"q": "23 lindberg ln new city ny 10956", "cat": "address-typed", "at": [-74.00419, 41.13635], "km": 0.3, "src": "nys-sam", "county": "Rockland"}
+{"q": "1357 Cain Rd", "cat": "address-street-only", "at": [-79.008, 42.60936], "km": 0.3, "src": "nys-sam", "county": "Erie", "top": 5}
+{"q": "5246 Chestnut Ridge Rd, Orchard Park, NY 14127, USA", "cat": "address-google", "at": [-78.74852, 42.74154], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "8 Sagamore Rd, East Norwich", "cat": "address", "at": [-73.53105, 40.85148], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "176 s hudson st mechanicville ny 12118", "cat": "address-typed", "at": [-73.68134, 42.89894], "km": 0.3, "src": "nys-sam", "county": "Rensselaer"}
+{"q": "49 Walter St", "cat": "address-street-only", "at": [-73.26618, 40.78742], "km": 0.3, "src": "nys-sam", "county": "Suffolk", "top": 5}
+{"q": "4761 I-90, Brocton, NY 14716, USA", "cat": "address-google", "at": [-79.44011, 42.40913], "km": 0.3, "src": "nys-sam", "county": "Chautauqua"}
+{"q": "106 S Vacation Dr, Wappingers Falls", "cat": "address", "at": [-73.78924, 41.61674], "km": 0.3, "src": "nys-sam", "county": "Dutchess"}
+{"q": "2636 hawthorne ave hamburg ny 14075", "cat": "address-typed", "at": [-78.89896, 42.74377], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "2359 Valley Dr", "cat": "address-street-only", "at": [-76.15251, 42.99021], "km": 0.3, "src": "nys-sam", "county": "Onondaga", "top": 5}
+{"q": "9488 Bear Springs Rd, Brewerton, NY 13029, USA", "cat": "address-google", "at": [-76.15195, 43.22587], "km": 0.3, "src": "nys-sam", "county": "Onondaga"}
+{"q": "2 Draper St, Oneonta", "cat": "address", "at": [-75.05176, 42.45904], "km": 0.3, "src": "nys-sam", "county": "Otsego"}
+{"q": "805 w church st elmira ny 14905", "cat": "address-typed", "at": [-76.82675, 42.08418], "km": 0.3, "src": "nys-sam", "county": "Chemung"}
+{"q": "903 Onondaga Rd", "cat": "address-street-only", "at": [-76.23153, 43.03739], "km": 0.3, "src": "nys-sam", "county": "Onondaga", "top": 5}
+{"q": "1 Tempo Rd, New City, NY 10956, USA", "cat": "address-google", "at": [-74.01856, 41.1619], "km": 0.3, "src": "nys-sam", "county": "Rockland"}
+{"q": "837 Nicolls Rd, Deer Park", "cat": "address", "at": [-73.31786, 40.7678], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "902 route 6 mahopac ny 10541", "cat": "address-typed", "at": [-73.72584, 41.38732], "km": 0.3, "src": "nys-sam", "county": "Putnam"}
+{"q": "805 Genesee Park Blvd", "cat": "address-street-only", "at": [-77.65559, 43.13302], "km": 0.3, "src": "nys-sam", "county": "Monroe", "top": 5}
+{"q": "298 Logan St, Brooklyn, NY 11208, USA", "cat": "address-google", "at": [-73.87738, 40.67897], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "31 Windermere Ave, Greenwood Lake", "cat": "address", "at": [-74.29616, 41.22056], "km": 0.3, "src": "nys-sam", "county": "Orange"}
+{"q": "7417 13th ave brooklyn ny 11228", "cat": "address-typed", "at": [-74.00706, 40.62046], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "155 Birch Ln", "cat": "address-street-only", "at": [-73.91719, 42.87906], "km": 0.3, "src": "nys-sam", "county": "Schenectady", "top": 5}
+{"q": "17 Frank St, Warsaw, NY 14569, USA", "cat": "address-google", "at": [-78.13194, 42.74199], "km": 0.3, "src": "nys-sam", "county": "Wyoming"}
+{"q": "19 Knot St, East Patchogue", "cat": "address", "at": [-72.97076, 40.79157], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "41 louisiana ave bay shore ny 11706", "cat": "address-typed", "at": [-73.24717, 40.74708], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "428 Sixth Ave", "cat": "address-street-only", "at": [-73.71103, 42.71169], "km": 0.3, "src": "nys-sam", "county": "Albany", "top": 5}
+{"q": "526 54th St, Brooklyn, NY 11220, USA", "cat": "address-google", "at": [-74.01207, 40.64237], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "7100 State Route 104, Oswego", "cat": "address", "at": [-76.54583, 43.44483], "km": 0.3, "src": "nys-sam", "county": "Oswego"}
+{"q": "1313 princetown rd schenectady ny 12306", "cat": "address-typed", "at": [-73.9994, 42.80645], "km": 0.3, "src": "nys-sam", "county": "Schenectady"}
+{"q": "580 Port Douglas Rd", "cat": "address-street-only", "at": [-73.46296, 44.49858], "km": 0.3, "src": "nys-sam", "county": "Essex", "top": 5}
+{"q": "145 Rondaxe Rd, Old Forge, NY 13420, USA", "cat": "address-google", "at": [-74.9037, 43.74733], "km": 0.3, "src": "nys-sam", "county": "Herkimer"}
+{"q": "89 Rosalie Ct, East Meadow", "cat": "address", "at": [-73.57415, 40.72122], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "2670 old orchard rd corning ny 14830", "cat": "address-typed", "at": [-77.08381, 42.13115], "km": 0.3, "src": "nys-sam", "county": "Steuben"}
+{"q": "12 Elizabeth Way", "cat": "address-street-only", "at": [-72.87636, 40.89379], "km": 0.3, "src": "nys-sam", "county": "Suffolk", "top": 5}
+{"q": "110-60 Dunkirk St, Saint Albans, NY 11412, USA", "cat": "address-google", "at": [-73.77121, 40.69852], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "47378 County Route 1, Redwood", "cat": "address", "at": [-75.85367, 44.35466], "km": 0.3, "src": "nys-sam", "county": "Jefferson"}
+{"q": "10 cypress cir fairport ny 14450", "cat": "address-typed", "at": [-77.47604, 43.09334], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "9 Hickory St", "cat": "address-street-only", "at": [-74.03748, 41.43625], "km": 0.3, "src": "nys-sam", "county": "Orange", "top": 5}
+{"q": "1185 Archbald Rd, Waterport, NY 14571, USA", "cat": "address-google", "at": [-78.19938, 43.35605], "km": 0.3, "src": "nys-sam", "county": "Orleans"}
+{"q": "1821 Halesworth Ln, Ontario", "cat": "address", "at": [-77.37967, 43.21689], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "146 jamesville rd syracuse ny 13214", "cat": "address-typed", "at": [-76.06902, 43.03407], "km": 0.3, "src": "nys-sam", "county": "Onondaga"}
+{"q": "12 Ricky Ln", "cat": "address-street-only", "at": [-73.93146, 41.64247], "km": 0.3, "src": "nys-sam", "county": "Dutchess", "top": 5}
+{"q": "589 Auburn Rd, Groton, NY 13073, USA", "cat": "address-google", "at": [-76.48848, 42.57107], "km": 0.3, "src": "nys-sam", "county": "Tompkins"}
+{"q": "68 Scannell Rd, Chatham", "cat": "address", "at": [-73.59407, 42.31184], "km": 0.3, "src": "nys-sam", "county": "Columbia"}
+{"q": "19 bonita dr rochester ny 14616", "cat": "address-typed", "at": [-77.66455, 43.24857], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "1065 Hegeman Ave", "cat": "address-street-only", "at": [-73.87393, 40.66777], "km": 0.3, "src": "nys-sam", "county": "Kings", "top": 5}
+{"q": "1837 Fifth Ave, Watervliet, NY 12189, USA", "cat": "address-google", "at": [-73.70467, 42.73044], "km": 0.3, "src": "nys-sam", "county": "Albany"}
+{"q": "260 Traverse Blvd, Buffalo", "cat": "address", "at": [-78.863, 42.98427], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "152-35 118th ave jamaica ny 11434", "cat": "address-typed", "at": [-73.78953, 40.68084], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "619 Route 145", "cat": "address-street-only", "at": [-74.03824, 42.32135], "km": 0.3, "src": "nys-sam", "county": "Greene", "top": 5}
+{"q": "55 Barrington St, Westbury, NY 11590, USA", "cat": "address-google", "at": [-73.57196, 40.75507], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "11 Bridgewater Ct, Lancaster", "cat": "address", "at": [-78.66309, 42.91994], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "100-07 222nd st queens village ny 11429", "cat": "address-typed", "at": [-73.73067, 40.71518], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "505 Acorn Rd", "cat": "address-street-only", "at": [-77.15002, 42.59098], "km": 0.3, "src": "nys-sam", "county": "Yates", "top": 5}
+{"q": "550 Rockledge Rd, Hillsdale, NY 12529, USA", "cat": "address-google", "at": [-73.54815, 42.20475], "km": 0.3, "src": "nys-sam", "county": "Columbia"}
+{"q": "103 Cedar Dr W, Plainview", "cat": "address", "at": [-73.48892, 40.78235], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "571 mill creek rd otego ny 13825", "cat": "address-typed", "at": [-75.14467, 42.45243], "km": 0.3, "src": "nys-sam", "county": "Otsego"}
+{"q": "2715 Morgan Ave", "cat": "address-street-only", "at": [-73.84548, 40.86583], "km": 0.3, "src": "nys-sam", "county": "Bronx", "top": 5}
+{"q": "1536 Sleepy Hollow Rd, Athens, NY 12015, USA", "cat": "address-google", "at": [-73.81058, 42.31529], "km": 0.3, "src": "nys-sam", "county": "Greene"}
+{"q": "77-04 95th Ave, Ozone Park", "cat": "address", "at": [-73.8617, 40.68294], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "20 belvista dr rochester ny 14625", "cat": "address-typed", "at": [-77.50182, 43.17471], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "106 S Decatur St", "cat": "address-street-only", "at": [-76.86831, 42.37574], "km": 0.3, "src": "nys-sam", "county": "Schuyler", "top": 5}
+{"q": "13895 White St, Springville, NY 14141, USA", "cat": "address-google", "at": [-78.66834, 42.49802], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "227 Thornberry Ln, Rensselaer", "cat": "address", "at": [-73.71126, 42.66798], "km": 0.3, "src": "nys-sam", "county": "Rensselaer"}
+{"q": "14 hogarth ave geneva ny 14456", "cat": "address-typed", "at": [-76.97904, 42.87928], "km": 0.3, "src": "nys-sam", "county": "Ontario"}
+{"q": "9 Valley Dr", "cat": "address-street-only", "at": [-73.76902, 41.303], "km": 0.3, "src": "nys-sam", "county": "Westchester", "top": 5}
+{"q": "11503 New Oregon Rd, North Collins, NY 14111, USA", "cat": "address-google", "at": [-78.79787, 42.56878], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "120 Black Bridge Rd, Wells", "cat": "address", "at": [-74.32268, 43.36771], "km": 0.3, "src": "nys-sam", "county": "Hamilton"}
+{"q": "7576 tabors corners rd wayland ny 14572", "cat": "address-typed", "at": [-77.52837, 42.65365], "km": 0.3, "src": "nys-sam", "county": "Livingston"}
+{"q": "44 Alden Rd", "cat": "address-street-only", "at": [-73.91895, 41.67888], "km": 0.3, "src": "nys-sam", "county": "Dutchess", "top": 5}
+{"q": "444 Connecticut St, Buffalo, NY 14213, USA", "cat": "address-google", "at": [-78.88497, 42.90729], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "1459 Bellmore Ave, Bellmore", "cat": "address", "at": [-73.54208, 40.68546], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "2084 salt rd fairport ny 14450", "cat": "address-typed", "at": [-77.39946, 43.13196], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "10 Ferris St", "cat": "address-street-only", "at": [-76.49356, 42.21485], "km": 0.3, "src": "nys-sam", "county": "Tioga", "top": 5}
+{"q": "83 Ada Way, Kingston, NY 12401, USA", "cat": "address-google", "at": [-74.04599, 41.983], "km": 0.3, "src": "nys-sam", "county": "Ulster"}
+{"q": "10126 Muck Rd, Prattsburgh", "cat": "address", "at": [-77.27696, 42.49189], "km": 0.3, "src": "nys-sam", "county": "Steuben"}
+{"q": "63 wolverine st staten island ny 10306", "cat": "address-typed", "at": [-74.13006, 40.5674], "km": 0.3, "src": "nys-sam", "county": "Richmond"}
+{"q": "321 12th St", "cat": "address-street-only", "at": [-73.98625, 40.66677], "km": 0.3, "src": "nys-sam", "county": "Kings", "top": 5}
+{"q": "121 Hatfield Pl, Staten Island, NY 10302, USA", "cat": "address-google", "at": [-74.13857, 40.63359], "km": 0.3, "src": "nys-sam", "county": "Richmond"}
+{"q": "22 Woodruff Ct, Huntington", "cat": "address", "at": [-73.40157, 40.8819], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "303 parkdale ave east aurora ny 14052", "cat": "address-typed", "at": [-78.6233, 42.77092], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "63 Kensington Ave", "cat": "address-street-only", "at": [-78.84901, 42.92747], "km": 0.3, "src": "nys-sam", "county": "Erie", "top": 5}
+{"q": "442 Northrup Dr, Utica, NY 13502, USA", "cat": "address-google", "at": [-75.17388, 43.11357], "km": 0.3, "src": "nys-sam", "county": "Oneida"}
+{"q": "12448 Flatlands Ave, Brooklyn", "cat": "address", "at": [-73.875, 40.6574], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "184 lycoming rd rochester ny 14623", "cat": "address-typed", "at": [-77.59803, 43.07487], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "8548 Ridge Rd", "cat": "address-street-only", "at": [-78.55237, 43.23903], "km": 0.3, "src": "nys-sam", "county": "Niagara", "top": 5}
+{"q": "6108 State Route 415, Savona, NY 14879, USA", "cat": "address-google", "at": [-77.23452, 42.29604], "km": 0.3, "src": "nys-sam", "county": "Steuben"}
+{"q": "524 Birchwood Sq, Buffalo", "cat": "address", "at": [-78.76368, 42.8399], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "179 rose hill rd water mill ny 11976", "cat": "address-typed", "at": [-72.33987, 40.91469], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "27-25 Curtis St", "cat": "address-street-only", "at": [-73.86485, 40.76429], "km": 0.3, "src": "nys-sam", "county": "Queens", "top": 5}
+{"q": "317 Richs Dugway Rd, Rochester, NY 14625, USA", "cat": "address-google", "at": [-77.52007, 43.14657], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "1 Fox Run Ln, Orchard Park", "cat": "address", "at": [-78.77458, 42.76422], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "6 toilsome ln east hampton ny 11937", "cat": "address-typed", "at": [-72.19952, 40.96308], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "147 Wanda Ave", "cat": "address-street-only", "at": [-78.7869, 42.91165], "km": 0.3, "src": "nys-sam", "county": "Erie", "top": 5}
+{"q": "5974 Blackmans Corners Rd, Verona, NY 13478, USA", "cat": "address-google", "at": [-75.53288, 43.15141], "km": 0.3, "src": "nys-sam", "county": "Oneida"}
+{"q": "11 Summit Ave, Amsterdam", "cat": "address", "at": [-74.18732, 42.9499], "km": 0.3, "src": "nys-sam", "county": "Montgomery"}
+{"q": "132 northwood dr depew ny 14043", "cat": "address-typed", "at": [-78.69172, 42.88173], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "89-49 204th St", "cat": "address-street-only", "at": [-73.75897, 40.71769], "km": 0.3, "src": "nys-sam", "county": "Queens", "top": 5}
+{"q": "171 Tanzer Ln, Margaretville, NY 12455, USA", "cat": "address-google", "at": [-74.72902, 42.12201], "km": 0.3, "src": "nys-sam", "county": "Delaware"}
+{"q": "17 Morgans Way, Greenwood Lake", "cat": "address", "at": [-74.28345, 41.22225], "km": 0.3, "src": "nys-sam", "county": "Orange"}
+{"q": "429 e 238th st bronx ny 10470", "cat": "address-typed", "at": [-73.86414, 40.90013], "km": 0.3, "src": "nys-sam", "county": "Bronx"}
+{"q": "1814 Hone Ave", "cat": "address-street-only", "at": [-73.85488, 40.84938], "km": 0.3, "src": "nys-sam", "county": "Bronx", "top": 5}
+{"q": "1959 Route 22B, Morrisonville, NY 12962, USA", "cat": "address-google", "at": [-73.56134, 44.69569], "km": 0.3, "src": "nys-sam", "county": "Clinton"}
+{"q": "120 Glengariff Rd, Massapequa Park", "cat": "address", "at": [-73.45622, 40.67555], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "75 point rd piseco ny 12139", "cat": "address-typed", "at": [-74.58344, 43.39377], "km": 0.3, "src": "nys-sam", "county": "Hamilton"}
+{"q": "1411 Lancaster Ave", "cat": "address-street-only", "at": [-76.12171, 43.02584], "km": 0.3, "src": "nys-sam", "county": "Onondaga", "top": 5}
+{"q": "8295 High St, Harrisville, NY 13648, USA", "cat": "address-google", "at": [-75.31086, 44.14841], "km": 0.3, "src": "nys-sam", "county": "Lewis"}
+{"q": "36 Forestview Dr, Depew", "cat": "address", "at": [-78.68742, 42.92101], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "17 elizabeth ct hempstead ny 11550", "cat": "address-typed", "at": [-73.60858, 40.70992], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "739 Sugar Creek Trl", "cat": "address-street-only", "at": [-77.48083, 43.19837], "km": 0.3, "src": "nys-sam", "county": "Monroe", "top": 5}
+{"q": "1068 Shear Rd, Masonville, NY 13804, USA", "cat": "address-google", "at": [-75.37444, 42.18449], "km": 0.3, "src": "nys-sam", "county": "Delaware"}
+{"q": "1050 Fuller Rd, Peru", "cat": "address", "at": [-73.48792, 44.59183], "km": 0.3, "src": "nys-sam", "county": "Clinton"}
+{"q": "617 maris run webster ny 14580", "cat": "address-typed", "at": [-77.42434, 43.23628], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "30 Sparrowhawk Point Rd", "cat": "address-street-only", "at": [-75.34188, 44.79698], "km": 0.3, "src": "nys-sam", "county": "St Lawrence", "top": 5}
+{"q": "393 Spring Dr, East Meadow, NY 11554, USA", "cat": "address-google", "at": [-73.57869, 40.71404], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "245 Madison Ave E, Rensselaer", "cat": "address", "at": [-73.72107, 42.61702], "km": 0.3, "src": "nys-sam", "county": "Rensselaer"}
+{"q": "32-12 106th st east elmhurst ny 11369", "cat": "address-typed", "at": [-73.86324, 40.75938], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "148 Tejah Ave", "cat": "address-street-only", "at": [-76.12391, 43.01509], "km": 0.3, "src": "nys-sam", "county": "Onondaga", "top": 5}
+{"q": "101 Ryan Cir, Horseheads, NY 14845, USA", "cat": "address-google", "at": [-76.84357, 42.17219], "km": 0.3, "src": "nys-sam", "county": "Chemung"}
+{"q": "47-31 192nd St, Flushing", "cat": "address", "at": [-73.78805, 40.75052], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "26 beechwood ave new rochelle ny 10801", "cat": "address-typed", "at": [-73.78964, 40.9044], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "100 Giminski Dr", "cat": "address-street-only", "at": [-76.17192, 43.05865], "km": 0.3, "src": "nys-sam", "county": "Onondaga", "top": 5}
+{"q": "319 E 3rd St, Brooklyn, NY 11218, USA", "cat": "address-google", "at": [-73.97739, 40.64414], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "102 Holly Ln, Saratoga Springs", "cat": "address", "at": [-73.74187, 43.11428], "km": 0.3, "src": "nys-sam", "county": "Saratoga"}
+{"q": "181 e state st wellsville ny 14895", "cat": "address-typed", "at": [-77.93825, 42.12169], "km": 0.3, "src": "nys-sam", "county": "Allegany"}
+{"q": "2752 County Road 47", "cat": "address-street-only", "at": [-77.184, 42.89844], "km": 0.3, "src": "nys-sam", "county": "Ontario", "top": 5}
+{"q": "322 Nelson Ave, Saratoga Springs, NY 12866, USA", "cat": "address-google", "at": [-73.77783, 43.0872], "km": 0.3, "src": "nys-sam", "county": "Saratoga"}
+{"q": "32 Gardenia Ln, Levittown", "cat": "address", "at": [-73.51921, 40.73523], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "64 kelvin ave staten island ny 10306", "cat": "address-typed", "at": [-74.1353, 40.55498], "km": 0.3, "src": "nys-sam", "county": "Richmond"}
+{"q": "1549 Earl Rd", "cat": "address-street-only", "at": [-73.49935, 40.68368], "km": 0.3, "src": "nys-sam", "county": "Nassau", "top": 5}
+{"q": "6745 Packard Rd, Niagara Falls, NY 14304, USA", "cat": "address-google", "at": [-78.98606, 43.10794], "km": 0.3, "src": "nys-sam", "county": "Niagara"}
+{"q": "2 Buckwheat Dr, Fairport", "cat": "address", "at": [-77.43644, 43.10867], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "2010 gilbert st yorktown heights ny 10598", "cat": "address-typed", "at": [-73.78619, 41.27701], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "26 Wildwood Dr", "cat": "address-street-only", "at": [-74.00737, 41.05574], "km": 0.3, "src": "nys-sam", "county": "Rockland", "top": 5}
+{"q": "43 Valley Greens Dr, Valley Stream, NY 11581, USA", "cat": "address-google", "at": [-73.72039, 40.64708], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "137 Norfleet Ln, Medford", "cat": "address", "at": [-72.97203, 40.86589], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "3031 panama st niagara falls ny 14305", "cat": "address-typed", "at": [-79.02806, 43.11703], "km": 0.3, "src": "nys-sam", "county": "Niagara"}
+{"q": "46 Bell Rd", "cat": "address-street-only", "at": [-73.71583, 43.37126], "km": 0.3, "src": "nys-sam", "county": "Warren", "top": 5}
+{"q": "47 Herald Dr, Queensbury, NY 12804, USA", "cat": "address-google", "at": [-73.71962, 43.30296], "km": 0.3, "src": "nys-sam", "county": "Warren"}
+{"q": "14 Shoshone Dr, Katonah", "cat": "address", "at": [-73.62856, 41.29832], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "114-19 91st ave richmond hill ny 11418", "cat": "address-typed", "at": [-73.83245, 40.69501], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "473 81st St", "cat": "address-street-only", "at": [-74.02495, 40.62548], "km": 0.3, "src": "nys-sam", "county": "Kings", "top": 5}
+{"q": "17 Jacob Rd, Plainview, NY 11803, USA", "cat": "address-google", "at": [-73.47264, 40.76442], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "964 Marcel Rd, Baldwin", "cat": "address", "at": [-73.59834, 40.62307], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "3400 n shore rd hadley ny 12835", "cat": "address-typed", "at": [-73.89372, 43.31411], "km": 0.3, "src": "nys-sam", "county": "Saratoga"}
+{"q": "120 Marvin Ave", "cat": "address-street-only", "at": [-73.61134, 41.39525], "km": 0.3, "src": "nys-sam", "county": "Putnam", "top": 5}
+{"q": "1015 Bayside, Breezy Point, NY 11697, USA", "cat": "address-google", "at": [-73.91874, 40.56065], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "7200 Schuyler Rd, East Syracuse", "cat": "address", "at": [-76.07204, 43.12124], "km": 0.3, "src": "nys-sam", "county": "Onondaga"}
+{"q": "653 scranton ave lynbrook ny 11563", "cat": "address-typed", "at": [-73.67086, 40.64764], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "1 Pennsylvania Ave", "cat": "address-street-only", "at": [-74.83164, 44.22199], "km": 0.3, "src": "nys-sam", "county": "St Lawrence", "top": 5}
+{"q": "1 Hyman Ostrow Cir, Highland Mills, NY 10930, USA", "cat": "address-google", "at": [-74.14151, 41.3533], "km": 0.3, "src": "nys-sam", "county": "Orange"}
+{"q": "2101 Avenue J, Brooklyn", "cat": "address", "at": [-73.95517, 40.62603], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "14 marville dr albany ny 12211", "cat": "address-typed", "at": [-73.78375, 42.7183], "km": 0.3, "src": "nys-sam", "county": "Albany"}
+{"q": "13 Eagle St", "cat": "address-street-only", "at": [-77.6174, 43.15044], "km": 0.3, "src": "nys-sam", "county": "Monroe", "top": 5}
+{"q": "74 California Ave, Hempstead, NY 11550, USA", "cat": "address-google", "at": [-73.61435, 40.7126], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "267 Livingston Ave, Albany", "cat": "address", "at": [-73.75711, 42.66301], "km": 0.3, "src": "nys-sam", "county": "Albany"}
+{"q": "7 evergreen ln new hyde park ny 11040", "cat": "address-typed", "at": [-73.69424, 40.74786], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "311 Gracies Pl", "cat": "address-street-only", "at": [-75.35549, 43.08758], "km": 0.3, "src": "nys-sam", "county": "Oneida", "top": 5}
+{"q": "23 Upland Ln, Armonk, NY 10504, USA", "cat": "address-google", "at": [-73.67641, 41.14813], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "94 Lynnette Ct, Buffalo", "cat": "address", "at": [-78.70268, 42.86489], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "12 morris rd garrison ny 10524", "cat": "address-typed", "at": [-73.90154, 41.33094], "km": 0.3, "src": "nys-sam", "county": "Putnam"}
+{"q": "4525 Limestone Dr", "cat": "address-street-only", "at": [-75.96519, 42.99199], "km": 0.3, "src": "nys-sam", "county": "Onondaga", "top": 5}
+{"q": "444 Cedar St, Schenectady, NY 12306, USA", "cat": "address-google", "at": [-73.96934, 42.7979], "km": 0.3, "src": "nys-sam", "county": "Schenectady"}
+{"q": "24 S Clark Ave, Gloversville", "cat": "address", "at": [-74.35879, 43.04865], "km": 0.3, "src": "nys-sam", "county": "Fulton"}
+{"q": "918 40th st brooklyn ny 11219", "cat": "address-typed", "at": [-73.99519, 40.64494], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "8 Southgate Ave", "cat": "address-street-only", "at": [-73.86816, 40.98789], "km": 0.3, "src": "nys-sam", "county": "Westchester", "top": 5}
+{"q": "155 Heather Dale Cir, Henrietta, NY 14467, USA", "cat": "address-google", "at": [-77.60318, 43.0538], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "24 Sage Rd, Waterford", "cat": "address", "at": [-73.69486, 42.81462], "km": 0.3, "src": "nys-sam", "county": "Saratoga"}
+{"q": "356 lapham mills rd peru ny 12972", "cat": "address-typed", "at": [-73.47509, 44.60199], "km": 0.3, "src": "nys-sam", "county": "Clinton"}
+{"q": "102 Country Club Rd", "cat": "address-street-only", "at": [-73.7696, 41.59974], "km": 0.3, "src": "nys-sam", "county": "Dutchess", "top": 5}
+{"q": "110 Orchard St, Buffalo, NY 14221, USA", "cat": "address-google", "at": [-78.7425, 42.96675], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "750 Cleveland St, Brooklyn", "cat": "address", "at": [-73.88222, 40.66587], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "916 e 218th st bronx ny 10469", "cat": "address-typed", "at": [-73.85678, 40.8807], "km": 0.3, "src": "nys-sam", "county": "Bronx"}
+{"q": "173-15 143rd Rd", "cat": "address-street-only", "at": [-73.76659, 40.66935], "km": 0.3, "src": "nys-sam", "county": "Queens", "top": 5}
+{"q": "166 Spook Rock Rd, Suffern, NY 10901, USA", "cat": "address-google", "at": [-74.09567, 41.13802], "km": 0.3, "src": "nys-sam", "county": "Rockland"}
+{"q": "212-15 86th Ave, Queens Village", "cat": "address", "at": [-73.75578, 40.72835], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "120-09 111th ave south ozone park ny 11420", "cat": "address-typed", "at": [-73.82015, 40.681], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "1396 Master St", "cat": "address-street-only", "at": [-78.86897, 43.06102], "km": 0.3, "src": "nys-sam", "county": "Niagara", "top": 5}
+{"q": "32 Vail Ave, East Quogue, NY 11942, USA", "cat": "address-google", "at": [-72.58013, 40.84612], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "12 Irving Walk, Breezy Point", "cat": "address", "at": [-73.91907, 40.55766], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "47-15 102nd st corona ny 11368", "cat": "address-typed", "at": [-73.86154, 40.74451], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "426 2nd Ave", "cat": "address-street-only", "at": [-73.33065, 40.86607], "km": 0.3, "src": "nys-sam", "county": "Suffolk", "top": 5}
+{"q": "80 Williamsburg Rd, Pittsford, NY 14534, USA", "cat": "address-google", "at": [-77.58661, 43.06722], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "34 Red Barn Rd, Pine Bush", "cat": "address", "at": [-74.37977, 41.63171], "km": 0.3, "src": "nys-sam", "county": "Ulster"}
+{"q": "410a classon ave brooklyn ny 11238", "cat": "address-typed", "at": [-73.95961, 40.6861], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "264 Delaware Dr", "cat": "address-street-only", "at": [-75.07227, 41.60536], "km": 0.3, "src": "nys-sam", "county": "Sullivan", "top": 5}
+{"q": "5229 Route 9, Staatsburg, NY 12580, USA", "cat": "address-google", "at": [-73.92072, 41.84783], "km": 0.3, "src": "nys-sam", "county": "Dutchess"}
+{"q": "9690A Trevett Rd, Boston", "cat": "address", "at": [-78.73153, 42.61947], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "116 andrews st massena ny 13662", "cat": "address-typed", "at": [-74.89854, 44.93059], "km": 0.3, "src": "nys-sam", "county": "St Lawrence"}
+{"q": "35 Hillcrest Dr", "cat": "address-street-only", "at": [-72.75606, 40.9663], "km": 0.3, "src": "nys-sam", "county": "Suffolk", "top": 5}
+{"q": "34 N Emerson Ave, Copiague, NY 11726, USA", "cat": "address-google", "at": [-73.39851, 40.67159], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "157 Ashdown Rd, Ballston Lake", "cat": "address", "at": [-73.86784, 42.90107], "km": 0.3, "src": "nys-sam", "county": "Saratoga"}
+{"q": "23 fawn hill dr monsey ny 10952", "cat": "address-typed", "at": [-74.08417, 41.09699], "km": 0.3, "src": "nys-sam", "county": "Rockland"}
+{"q": "340 Crystal Ave", "cat": "address-street-only", "at": [-74.14268, 40.61524], "km": 0.3, "src": "nys-sam", "county": "Richmond", "top": 5}
+{"q": "6968 Caswell Rd, Byron, NY 14422, USA", "cat": "address-google", "at": [-78.07281, 43.07556], "km": 0.3, "src": "nys-sam", "county": "Genesee"}
+{"q": "83-23 169th St, Jamaica", "cat": "address", "at": [-73.79601, 40.71701], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "7401 harmony mls w cohoes ny 12047", "cat": "address-typed", "at": [-73.70628, 42.78173], "km": 0.3, "src": "nys-sam", "county": "Albany"}
+{"q": "101 Cornwall Dr", "cat": "address-street-only", "at": [-76.07034, 43.03485], "km": 0.3, "src": "nys-sam", "county": "Onondaga", "top": 5}
+{"q": "6806 Law Dr, East Syracuse, NY 13057, USA", "cat": "address-google", "at": [-76.06447, 43.0997], "km": 0.3, "src": "nys-sam", "county": "Onondaga"}
+{"q": "2871 Greenhurst Ave, Greenhurst", "cat": "address", "at": [-79.31005, 42.12019], "km": 0.3, "src": "nys-sam", "county": "Chautauqua"}
+{"q": "510 dawes ave utica ny 13502", "cat": "address-typed", "at": [-75.2167, 43.1214], "km": 0.3, "src": "nys-sam", "county": "Oneida"}
+{"q": "15 Hunting Rd", "cat": "address-street-only", "at": [-78.79423, 42.94796], "km": 0.3, "src": "nys-sam", "county": "Erie", "top": 5}
+{"q": "3311 Culver Rd, Rochester, NY 14622, USA", "cat": "address-google", "at": [-77.56148, 43.20934], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "20 Schuyler Dr, Commack", "cat": "address", "at": [-73.28854, 40.83814], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "42 munger st bergen ny 14416", "cat": "address-typed", "at": [-77.93457, 43.08287], "km": 0.3, "src": "nys-sam", "county": "Genesee"}
+{"q": "3211 Woodland Ave", "cat": "address-street-only", "at": [-78.98112, 43.11597], "km": 0.3, "src": "nys-sam", "county": "Niagara", "top": 5}
+{"q": "392 Wallabout St, Brooklyn, NY 11206, USA", "cat": "address-google", "at": [-73.94743, 40.70227], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "11 E Burtis St, Jamestown", "cat": "address", "at": [-79.28242, 42.10694], "km": 0.3, "src": "nys-sam", "county": "Chautauqua"}
+{"q": "6138 poplar bch romulus ny 14541", "cat": "address-typed", "at": [-76.76145, 42.72676], "km": 0.3, "src": "nys-sam", "county": "Seneca"}
+{"q": "61 Jeanmoor Rd", "cat": "address-street-only", "at": [-78.80733, 43.01083], "km": 0.3, "src": "nys-sam", "county": "Erie", "top": 5}
+{"q": "6 W Halley Ln, Central Islip, NY 11722, USA", "cat": "address-google", "at": [-73.20852, 40.7956], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "7 Broadway, Loch Sheldrake", "cat": "address", "at": [-74.65202, 41.77179], "km": 0.3, "src": "nys-sam", "county": "Sullivan"}
+{"q": "896 hancock st brooklyn ny 11233", "cat": "address-typed", "at": [-73.91959, 40.68589], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "101 Brookfield Rd", "cat": "address-street-only", "at": [-77.55786, 43.15585], "km": 0.3, "src": "nys-sam", "county": "Monroe", "top": 5}
+{"q": "41-45 Hampton St, Elmhurst, NY 11373, USA", "cat": "address-google", "at": [-73.87865, 40.74527], "km": 0.3, "src": "nys-sam", "county": "Queens"}
+{"q": "240 John St, Lawrence", "cat": "address", "at": [-73.73599, 40.61735], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "2367 e 17th st brooklyn ny 11229", "cat": "address-typed", "at": [-73.95313, 40.59292], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "3 Chilton Rd", "cat": "address-street-only", "at": [-75.87071, 43.43184], "km": 0.3, "src": "nys-sam", "county": "Oswego", "top": 5}
+{"q": "25 Zollars Ave, Buffalo, NY 14220, USA", "cat": "address-google", "at": [-78.82695, 42.83601], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "303 Corbin Ave, Staten Island", "cat": "address", "at": [-74.14868, 40.56301], "km": 0.3, "src": "nys-sam", "county": "Richmond"}
+{"q": "140 e 3rd st huntington station ny 11746", "cat": "address-typed", "at": [-73.40604, 40.85183], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "8006 W Hill Rd", "cat": "address-street-only", "at": [-78.82505, 42.34767], "km": 0.3, "src": "nys-sam", "county": "Cattaraugus", "top": 5}
+{"q": "917 Old Country Rd, Elmsford, NY 10523, USA", "cat": "address-google", "at": [-73.81122, 41.06734], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "1014 Main St, Peekskill", "cat": "address", "at": [-73.91918, 41.29192], "km": 0.3, "src": "nys-sam", "county": "Westchester"}
+{"q": "1130 rockland ave staten island ny 10314", "cat": "address-typed", "at": [-74.15468, 40.59202], "km": 0.3, "src": "nys-sam", "county": "Richmond"}
+{"q": "59 Brookside Ave", "cat": "address-street-only", "at": [-74.18595, 42.94232], "km": 0.3, "src": "nys-sam", "county": "Montgomery", "top": 5}
+{"q": "1712 E 4th St, Brooklyn, NY 11223, USA", "cat": "address-google", "at": [-73.97001, 40.60863], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "814 Montauk Hwy, Bayport", "cat": "address", "at": [-73.0517, 40.74667], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "191 stickles rd hudson ny 12534", "cat": "address-typed", "at": [-73.72782, 42.18177], "km": 0.3, "src": "nys-sam", "county": "Columbia"}
+{"q": "4015 Watkins Rd", "cat": "address-street-only", "at": [-76.83848, 42.24864], "km": 0.3, "src": "nys-sam", "county": "Chemung", "top": 5}
+{"q": "52 Wilbur Rd, Pleasant Valley, NY 12569, USA", "cat": "address-google", "at": [-73.83167, 41.73965], "km": 0.3, "src": "nys-sam", "county": "Dutchess"}
+{"q": "1824 Avenue S, Brooklyn", "cat": "address", "at": [-73.95363, 40.60374], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "13 beach rd olmstedville ny 12857", "cat": "address-typed", "at": [-73.97083, 43.78713], "km": 0.3, "src": "nys-sam", "county": "Essex"}
+{"q": "204 Aster St", "cat": "address-street-only", "at": [-73.44701, 40.70112], "km": 0.3, "src": "nys-sam", "county": "Nassau", "top": 5}
+{"q": "5 N Main St, Pearl River, NY 10965, USA", "cat": "address-google", "at": [-74.02177, 41.05936], "km": 0.3, "src": "nys-sam", "county": "Rockland"}
+{"q": "717 W 177th St, New York", "cat": "address", "at": [-73.93881, 40.84779], "km": 0.3, "src": "nys-sam", "county": "New York"}
+{"q": "88 summit rd port washington ny 11050", "cat": "address-typed", "at": [-73.67438, 40.83606], "km": 0.3, "src": "nys-sam", "county": "Nassau"}
+{"q": "20 Overhill Rd", "cat": "address-street-only", "at": [-73.72947, 41.53559], "km": 0.3, "src": "nys-sam", "county": "Dutchess", "top": 5}
+{"q": "124 Chapel Woods St, Buffalo, NY 14221, USA", "cat": "address-google", "at": [-78.72287, 43.00635], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "16 Shepherd Ave, Brooklyn", "cat": "address", "at": [-73.88308, 40.68446], "km": 0.3, "src": "nys-sam", "county": "Kings"}
+{"q": "3963 n creek rd palmyra ny 14522", "cat": "address-typed", "at": [-77.19056, 43.06958], "km": 0.3, "src": "nys-sam", "county": "Wayne"}
+{"q": "801 St Anns Ave", "cat": "address-street-only", "at": [-73.91077, 40.82086], "km": 0.3, "src": "nys-sam", "county": "Bronx", "top": 5}
+{"q": "79 N Ohioville Rd, New Paltz, NY 12561, USA", "cat": "address-google", "at": [-74.05329, 41.74873], "km": 0.3, "src": "nys-sam", "county": "Ulster"}
+{"q": "351 Selye Ter, Rochester", "cat": "address", "at": [-77.64171, 43.18151], "km": 0.3, "src": "nys-sam", "county": "Monroe"}
+{"q": "202 ardito ave kings park ny 11754", "cat": "address-typed", "at": [-73.25987, 40.87998], "km": 0.3, "src": "nys-sam", "county": "Suffolk"}
+{"q": "128 Duane Ave", "cat": "address-street-only", "at": [-73.94035, 42.80275], "km": 0.3, "src": "nys-sam", "county": "Schenectady", "top": 5}
+{"q": "1101 Meadowbrook Cir, New Paltz, NY 12561, USA", "cat": "address-google", "at": [-74.06977, 41.74661], "km": 0.3, "src": "nys-sam", "county": "Ulster"}
+{"q": "262 Crestwood Ave, Buffalo", "cat": "address", "at": [-78.86071, 42.95229], "km": 0.3, "src": "nys-sam", "county": "Erie"}
+{"q": "5618 griswold rd byron ny 14422", "cat": "address-typed", "at": [-78.11063, 43.03475], "km": 0.3, "src": "nys-sam", "county": "Genesee"}
+{"q": "4 Fern Ave", "cat": "address-street-only", "at": [-73.18195, 40.73356], "km": 0.3, "src": "nys-sam", "county": "Suffolk", "top": 5}

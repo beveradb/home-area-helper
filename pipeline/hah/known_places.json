@@ -23,6 +23,16 @@
   {"index": "addr", "name": "Fayetteville Street", "town": "Raleigh"},
   {"index": "addr", "name": "Hillsborough Street", "town": "Raleigh"}
  ],
+ "us-ny": [
+  {"index": "names", "name": "Buffalo", "kind": "city"},
+  {"index": "names", "name": "Rochester", "kind": "city"},
+  {"index": "names", "name": "Brooklyn"},
+  {"index": "names", "name": "Cornell University", "kind": "university"},
+  {"index": "pc", "code": "10001"},
+  {"index": "pc", "code": "14604"},
+  {"index": "find", "name": "Empire State Building"},
+  {"index": "addr", "name": "Broadway", "town": "New York"}
+ ],
  "us-tx": [
   {"index": "names", "name": "Houston", "kind": "city"},
   {"index": "names", "name": "Austin", "kind": "city"},
