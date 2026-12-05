@@ -521,6 +521,8 @@ describe("Where are you looking?", () => {
     // a pointer's press doesn't move the focus (a focused row would light its shape on the map)
     await u.click(screen.getByRole("button", { name: /United States/ }));
     expect(screen.getByRole("button", { name: "South Carolina" })).not.toHaveFocus();
+    // the focus isn't lost with the pressed row: it's on the new heading
+    expect(screen.getByRole("heading", { name: "Where in the United States?" })).toHaveFocus();
     await u.click(screen.getByRole("button", { name: "Texas" }));
     expect(chooseRegion).toHaveBeenCalledWith("us-tx");
   });

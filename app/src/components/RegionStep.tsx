@@ -53,12 +53,13 @@ export function RegionStep() {
   useEffect(() => {
     const sel = focusNext.current;
     focusNext.current = null;
-    if (sel) options.current?.querySelector<HTMLElement>(sel)?.focus();
+    if (sel) options.current?.closest("section")?.querySelector<HTMLElement>(sel)?.focus({ preventScroll: sel === "h2" });
   }, [level]);
-  // `keys`: from a keyboard (a click with no pointer, or Escape), so the focus follows; a pointer's
-  // press doesn't move it (a focused row lights up its shape on the map)
+  // `keys`: from a keyboard (a click with no pointer, or Escape), so the focus goes to the first
+  // row, or back to the country; otherwise to the new heading, which says where you are without
+  // lighting a row's shape on the map (the pressed button is gone, and focus mustn't fall to the page)
   const go = (to: string | null, keys = false) => {
-    focusNext.current = keys ? (to ? ".option" : `[data-country="${level}"]`) : null;
+    focusNext.current = keys ? (to ? ".option" : `[data-country="${level}"]`) : "h2";
     setLevel(to);
   };
   // Escape: changing region, it keeps the one you have, like "Keep …"; otherwise it goes back to
@@ -108,7 +109,7 @@ export function RegionStep() {
 
   return (
     <section className="card">
-      <h2>{countryName ? `Where in ${countryName}?` : "Where are you looking?"}</h2>
+      <h2 tabIndex={-1}>{countryName ? `Where in ${countryName}?` : "Where are you looking?"}</h2>
       {now && hasSearch ? (
         <p className="lede">You’re looking in {now} now. Choosing somewhere else clears your search.</p>
       ) : level ? (
