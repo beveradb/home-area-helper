@@ -21,12 +21,16 @@ test("on a phone: a first visit asks where you are looking, with finger-sized ro
   for (const box of await rows.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height))) expect(box).toBeGreaterThanOrEqual(66);
   expect(await tooSmall(page)).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  // the same two levels as on a desktop: the country, then its state
+  await page.getByRole("button", { name: /United States/ }).click();
+  await expect(page.getByRole("heading", { name: "Where in the United States?" })).toBeVisible();
+  expect(await tooSmall(page)).toEqual([]);
   await page.getByRole("button", { name: /South Carolina/ }).click();
   await expect(page.getByRole("button", { name: /Yes, one place/ })).toBeVisible();
   await expect(page.getByRole("img", { name: "Step 2 of 4" })).toBeVisible();
-  // the back arrow returns to the question
+  // the back arrow returns to the question, at the state's country
   await page.getByRole("button", { name: "Back" }).click();
-  await expect(page.getByRole("heading", { name: "Where are you looking?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Where in the United States?" })).toBeVisible();
   expect(await tooSmall(page)).toEqual([]);
 });
 

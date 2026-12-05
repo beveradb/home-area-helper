@@ -7,7 +7,7 @@
  */
 
 import type { RegionManifest, RegionsIndex } from "@homearea/engine";
-import { DATA_URL, DEFAULT_REGION, REGION_KEY, REGIONS } from "../config";
+import { COUNTRIES, DATA_URL, DEFAULT_REGION, REGION_KEY, REGIONS } from "../config";
 
 export type RegionEntry = RegionsIndex["regions"][number];
 
@@ -80,6 +80,14 @@ export function guessRegion(regions: RegionEntry[], timeZone: string | undefined
 export function orderRegions(regions: RegionEntry[], first: string): RegionEntry[] {
   const countries = [...new Set([countryOf(first), ...regions.map((r) => countryOf(r.id))])];
   return countries.flatMap((c) => regions.filter((r) => countryOf(r.id) === c).sort(byName));
+}
+
+/**
+ * The level "Where are you looking?" opens at: the countries (null), or, when changing from a
+ * region that is part of a country (a US state), that country's regions.
+ */
+export function startLevel(now: string | null): string | null {
+  return now && now.includes("-") && COUNTRIES[countryOf(now)] ? countryOf(now) : null;
 }
 
 export function browserTimeZone(): string | undefined {
