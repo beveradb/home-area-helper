@@ -120,17 +120,25 @@ def _num(v: float) -> str:
     return repr(float(v)) if float(v) != int(v) else str(int(v))
 
 
-def filters_key(channel: str, f: Filters) -> str:
-    """A stable cache key for a channel and filter set; no filters gives "buy|"."""
+def filters_key(channel: str, f: Filters, more_ids: Iterable[str] = ()) -> str:
+    """A stable cache key for a channel and filter set; no filters gives "buy|".
+
+    Of `more`, only the ids given count: those a source applies for us. Filters we apply
+    ourselves to the cached homes don't need cells of their own.
+    """
     parts = []
-    for name, value in sorted(f.model_dump().items()):
+    more = f.more or {}
+    for name in sorted(set(more_ids) & set(more)):
+        v = more[name]
+        parts.append(f"more.{name}={'true' if v is True else _num(v) if isinstance(v, (int, float)) else v}")
+    for name, value in sorted(f.model_dump(exclude={"more"}).items()):
         if name == "type":
             if value == "any":
                 continue
             parts.append(f"type={value}")
         else:
             parts.append(f"{name}={_num(value)}")
-    return f"{channel}|{','.join(parts)}"
+    return f"{channel}|{','.join(sorted(parts))}"
 
 
 def trim(listings: Iterable[Listing], poly: Polygon) -> list[Listing]:

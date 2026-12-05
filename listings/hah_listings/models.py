@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_serializer
+from pydantic import BaseModel, ConfigDict, Field, model_serializer, model_validator
+
+from .catalogue import Value, validate_more
 
 Channel = Literal["buy", "rent"]
 PropertyType = Literal["house", "flat", "townhouse", "land", "other"]
@@ -31,6 +33,8 @@ class Filters(_Sparse):
     minBeds: int | None = Field(default=None, ge=0, le=MAX_BEDS)
     maxBeds: int | None = Field(default=None, ge=0, le=MAX_BEDS)
     type: Literal["any", "flats", "houses"] | None = None
+    # every other filter, by its id in filters.json; checked against the channel by SearchRequest
+    more: dict[str, Value] | None = None
 
 
 class Units(_Sparse):
@@ -63,6 +67,14 @@ class Listing(_Sparse):
     photo: str | None = None
     remarks: str | None = None
     units: Units | None = None
+    hoa: float | None = None  # a month
+    stories: float | None = None
+    garage: float | None = None  # spaces
+    parking: float | None = None  # spaces
+    availableFrom: str | None = None  # YYYY-MM-DD
+    # what the listing says it is or has, in filters.json's words ("student", "dogs", "house"), and
+    # `ok:<id>` for each filter the source applied to it
+    tags: list[str] | None = None
     extra: dict[str, Any] | None = None
 
 
@@ -76,13 +88,19 @@ class SearchRequest(BaseModel):
     polygon: dict[str, Any]
     filters: Filters = Field(default_factory=Filters)
 
+    @model_validator(mode="after")
+    def _known_filters(self):
+        if self.filters.more:
+            validate_more(self.channel, self.filters.more)
+        return self
+
 
 class Attribution(BaseModel):
     text: str
     url: str
 
 
-class SearchResponse(BaseModel):
+class SearchResponse(_Sparse):
     source: str
     fetchedAt: str
     cached: bool
@@ -92,3 +110,9 @@ class SearchResponse(BaseModel):
     fields: list[str]
     attribution: Attribution
     listings: list[Listing]
+    # for each filter set, how many more homes there would be without it alone
+    without: dict[str, int] | None = None
+    # filters some of the area's homes couldn't be checked for, so were left out
+    unchecked: list[str] | None = None
+    # lookups this session may still make
+    lookupsLeft: int | None = None
