@@ -52,28 +52,30 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 
 | Source | Region | Used for | Status | Licence; may we republish? |
 |---|---|---|---|---|
-| [OpenStreetMap via Geofabrik](#openstreetmap-via-geofabrik) | gb, us-sc, us-nc (+ GA, TN, VA, TX) | roads, places, named things, addresses, admin areas, walkability destinations | in use | ODbL 1.0; yes, with attribution, derived databases share-alike |
-| [Protomaps daily build + basemaps-assets](#protomaps-basemap) | gb, us-sc, us-nc | basemap tiles, fonts, sprites | in use | ODbL (produced work); fonts OFL, sprites BSD-3; yes |
+| [OpenStreetMap via Geofabrik](#openstreetmap-via-geofabrik) | gb, us-sc, us-nc, us-tx (+ GA, TN, VA, OK, NM, LA, AR) | roads, places, named things, addresses, admin areas, walkability destinations | in use | ODbL 1.0; yes, with attribution, derived databases share-alike |
+| [Protomaps daily build + basemaps-assets](#protomaps-basemap) | gb, us-sc, us-nc, us-tx | basemap tiles, fonts, sprites | in use | ODbL (produced work); fonts OFL, sprites BSD-3; yes |
 | [English IoD 2025, File 7](#english-indices-of-deprivation-2025) | gb (England) | deprivation index and 7 domains | in use | OGL v3; yes |
 | [Welsh IMD 2025](#welsh-index-of-multiple-deprivation-2025) | gb (Wales) | deprivation index and 8 domains | in use | OGL v3; yes |
 | [Scottish IMD 2020v2](#scottish-index-of-multiple-deprivation-2020v2) | gb (Scotland) | deprivation index and 7 domains | in use | OGL v3; yes |
 | [ONS LSOA 2021 boundaries](#ons-lsoa-2021-boundaries) | gb (England, Wales) | zone shapes | in use | OGL v3; yes |
 | [Scottish data zones 2011](#scottish-data-zone-boundaries-2011) | gb (Scotland) | zone shapes | in use | OGL v3; yes |
 | [OS Code-Point Open](#os-code-point-open) | gb | postcode search; answer key for postcodes and for locating Land Registry addresses | in use | OS OpenData (OGL v3); yes, with three attribution lines |
-| [Census ACS 5-year summary files](#census-acs-5-year-summary-files) | us-sc, us-nc | our "Economic hardship" index | in use | US government work, public domain; yes |
-| [Census cartographic boundaries (block groups)](#census-cartographic-boundary-files) | us-sc, us-nc | zone shapes | in use | public domain; yes |
-| [Census ZCTA gazetteer](#census-zcta-gazetteer) | us-sc, us-nc | ZIP search; answer key for ZIP cases | in use | public domain; yes |
-| [Census county gazetteer](#census-county-gazetteer) | us-sc, us-nc | which counties' TIGER files to fetch | in use (build only) | public domain |
-| [Census TIGER/Line ADDRFEAT](#census-tigerline-address-ranges-addrfeat) | us-sc, us-nc | house-number ranges per block side | in use | public domain; yes |
+| [Census ACS 5-year summary files](#census-acs-5-year-summary-files) | us-sc, us-nc, us-tx | our "Economic hardship" index | in use | US government work, public domain; yes |
+| [Census cartographic boundaries (block groups)](#census-cartographic-boundary-files) | us-sc, us-nc, us-tx | zone shapes | in use | public domain; yes |
+| [Census ZCTA gazetteer](#census-zcta-gazetteer) | us-sc, us-nc, us-tx | ZIP search; answer key for ZIP cases | in use | public domain; yes |
+| [Census county gazetteer](#census-county-gazetteer) | us-sc, us-nc, us-tx | which counties' TIGER files to fetch | in use (build only) | public domain |
+| [Census TIGER/Line ADDRFEAT](#census-tigerline-address-ranges-addrfeat) | us-sc, us-nc, us-tx | house-number ranges per block side | in use | public domain; yes |
 | [SC NG911 address points (OpenAddresses)](#sc-ng911-address-points-via-openaddresses-usscstatewide) | us-sc | addresses in the search index; answer key (two held-out counties) | in use (2026-12-03b) | public record; no commercial solicitation (SC Code 30-2-50); Andrew accepted republishing if the trial is worth it |
 | [AddressNC address points (NC OneMap)](#addressnc-address-points-nc-onemap) | us-nc | addresses in the search index; answer key (two held-out counties) | in use (built 2026-12-04) | "free and unrestricted use" (NC OneMap terms); yes |
-| [Redfin](#redfin) | us-sc, us-nc | homes for sale and to rent (listings service) | in use | against Redfin's terms; Andrew accepted low-volume use |
-| [Realtor.com](#realtorcom) | us-sc, us-nc | listings, second source | in use | against its terms; same decision |
-| [RentCast API](#rentcast) | us-sc, us-nc | listings, last fallback | in use (50 requests a month) | official API, our key; display allowed per its terms (see entry) |
+| [StratMap Address Points (TxGIO)](#stratmap-address-points-txgio) | us-tx | addresses in the search index; answer key (two held-out counties) | in use (built 2026-12-04) | CC0 1.0 (TxGIO DataHub); yes |
+| [Natural Earth admin-0 countries](#natural-earth-admin-0-countries) | us-tx | drawing a state's clip area (`scripts/make_area.py`) | in use (build only) | public domain; yes |
+| [Redfin](#redfin) | us-sc, us-nc, us-tx | homes for sale and to rent (listings service) | in use | against Redfin's terms; Andrew accepted low-volume use |
+| [Realtor.com](#realtorcom) | us-sc, us-nc, us-tx | listings, second source | in use | against its terms; same decision |
+| [RentCast API](#rentcast) | us-sc, us-nc, us-tx | listings, last fallback | in use (50 requests a month) | official API, our key; display allowed per its terms (see entry) |
 | [Zoopla, Rightmove, OnTheMarket links](#zoopla-rightmove-onthemarket-links) | gb | hand-off: the area as a link | in use (links only, no data) | nothing fetched |
 | [HM Land Registry Price Paid](#hm-land-registry-price-paid) | gb (England, Wales) | answer key: real addresses | answer key | OGL v3 plus address-data terms (see entry) |
 | [OS Open Names](#os-open-names) | gb | answer key: roads, towns, villages, stations | answer key | OGL v3 |
-| [Census place gazetteer](#census-place-gazetteer) | us-nc | answer key: cities, towns, villages, census-designated places | answer key | public domain |
+| [Census place gazetteer](#census-place-gazetteer) | us-nc, us-tx | answer key: cities, towns, villages, census-designated places | answer key | public domain |
 | [TravelTime isochrones (2019 cache)](#traveltime-isochrones) | gb | travel-time accuracy reference | answer key | commercial API; cached responses kept privately, not published |
 | [Walk Score (Austin streets, 2022)](#walk-score) | Austin, TX | walkability calibration | answer key; API rejected for use | commercial terms; scores not published |
 | [CDC/ATSDR SVI 2022](#cdcatsdr-social-vulnerability-index) | us-sc | validation of our index (Spearman 0.85); index candidate | tested, rejected as the index | unverified (no terms stated; federal work) |
@@ -119,7 +121,7 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
   (432, 167, 359, 192 and 430 MB), clipped to a ring around the state (`STATE["area"]`,
   `hah/area.py`) into `us/us-nc-buffered.osm.pbf` (684 MB).
   Texas (`us/texas-latest.osm.pbf`, 729 MB) is cached for walkability calibration only.
-  Sources: `OSM_GB` in `pipeline/hah/regions/gb.py`, `OSM_EXTRACTS` in `regions/us_sc.py` and `us_nc.py`.
+  Sources: `OSM_GB` in `pipeline/hah/regions/gb.py`, each state's `extracts` in `regions/us_*.py` (`osm_extract` in `regions/us_state.py`).
 - **Update:** daily. We refresh monthly at most: delete the cached file to force a download
   (`OPERATIONS.md`). Derived caches next to it (`*.highways.osm.pbf`, `*.pois.osm.pbf`, and
   `hah-data-cache/find/*.find2.osm.pbf`) are keyed on the source path and must be deleted with it.
@@ -356,7 +358,7 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 
 - **What:** the internal point of every ZIP Code Tabulation Area, national, pipe-delimited.
 - **File:** `https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_zcta_national.zip`
-  (1 MB; `ZCTA_GAZETTEER` in `regions/us_sc.py`). Read by `geocode.py` `build_zip_codes`, keeping
+  (1 MB; `ZCTA_GAZETTEER` in `regions/us_state.py`). Read by `geocode.py` `build_zip_codes`, keeping
   ZCTAs whose point is inside the region box (1,085 for SC's box; 1,416 inside North Carolina's
   ring), sharded by 3-digit prefix.
 - **Licence:** public domain.
@@ -488,7 +490,7 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
   packages). NC OneMap's home page links the same files under "Direct Data Downloads". Cached as
   `hah-data-cache/us/addressnc-addresses-11-24-2026.zip`, with the CSV the pipeline makes of it
   beside it (594 MB). To refresh: list the bucket, change the `url` and `key` of
-  `ADDRESS_POINTS.source` in `regions/us_nc.py`, rebuild `geocode`.
+  `address_points.source` in `regions/us_nc.py`, rebuild `geocode`.
 - **Terms (read 2026-12-04, `nconemap.gov/pages/terms`, which every NC OneMap item names as its
   licence):** CGIA "is committed to offering access to current State geospatial information at no
   charge. By sharing their content, all partner organizations understand this free and
@@ -497,7 +499,7 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
   regulations" (we don't sell it). No warranty. Citation asked for: "NC OneMap (2019). North
   Carolina Department of Information Technology, Government Data Analytics Center, Center for
   Geographic Information and Analysis. Available at www.nconemap.gov." Clearer than South
-  Carolina's: nothing here needed Andrew's decision. Credit line in `us_nc.ATTRIBUTION`.
+  Carolina's: nothing here needed Andrew's decision. Credit line: `address_points_credit` in `us_nc.py`.
 - **Schema:** NENA field names (`Add_Number`, `St_PreDir`, `St_Name`, `St_PosTyp`, `Post_Comm`,
   `Post_Code`, `County`, …), so `address_points.py`'s `nena` reader reads it, with two
   differences from South Carolina's file that the reader now handles for any state: there is no
@@ -528,6 +530,56 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
   Virginia, Tennessee and Georgia has OSM's addresses and Census ranges only (South Carolina's
   911 points could fill its side; not done).
 - **Status:** in use from North Carolina's first build (2026-12-04), and the answer key.
+
+### StratMap Address Points (TxGIO)
+
+- **What:** Texas's statewide address points, 2026 edition: 12,142,647 points in all 254
+  counties (against 10.99M households in the 2024 ACS), gathered by the state from the 9-1-1
+  districts. Acquired March to July 2026, published 2026-07-28.
+- **Publisher:** the Texas Geographic Information Office (TxGIO, formerly TNRIS, part of the Texas
+  Water Development Board), through its StratMap program (`geographic.texas.gov/stratmap/address-points.html`)
+  and the TxGIO DataHub (`data.geographic.texas.gov`, collection `be6d5f05-2f5f-4bb6-9717-1165de96e6cb`).
+  Each point's `Source` names its 9-1-1 district ("Bexar Metro 911").
+- **File:** `https://data.geographic.texas.gov/be6d5f05-2f5f-4bb6-9717-1165de96e6cb/resources/stratmap-2026-address-points_48_ap.zip`
+  (331 MB; one file geodatabase `stratmap-2026-address-points_48.gdb`, layer
+  `stratmap_2026_address_points_48`, in Web Mercator, reprojected by `ogr2ogr`). There is also one
+  zip per county (`…_48NNN_ap.zip`, 254 of them). **The server (CloudFront) answers 403 to
+  scripted requests**, our pipeline's User-Agent included; a browser downloads it. So the
+  `Source` carries `manual=` instructions, and it was fetched once in a (signed-out) browser into
+  `hah-data-cache/us/stratmap-2026-address-points_48_ap.zip` (2026-12-04). OpenAddresses'
+  `us/tx/statewide` is its own upload of the 2025 edition.
+- **Terms (read 2026-12-04 from the DataHub's catalogue, the same for every edition since
+  2019):** "Creative Commons Zero v1.0 Universal" (CC0-1.0); the program page says the data is
+  "available to the public for FREE". "AS-IS", "not for detailed analysis"; TxGIO "takes no
+  responsibility for the spatial accuracy, completeness, or currency of the data". Copyright
+  text: "Texas Geographic Information Office, Various 911 Districts". Nothing needed Andrew's
+  decision. Credit line: `address_points_credit` in `regions/us_tx.py`.
+- **Schema:** NENA field names (`Add_Number` as text, `AddNum_Suf`, `St_PreMod` … `St_PosMod`,
+  `Unit`, `Post_Comm`, `Post_Code`, `County`, `FIPS`, `Source`), with no `AddNum_Pre`,
+  `Inc_Muni` or `Uninc_Comm`: the `nena` reader selects what's there. `County` is the name in
+  title case ("Bexar"); the hold-out compares in upper case.
+- **Coverage gaps (from TxGIO's own ArcGIS layer, 2026-12-04):** points per household are 0.75 to
+  1.05 in the five biggest counties (one point per apartment building explains the low ones), but
+  **Nueces holds 9,005 points for 131k households: only Port Aransas and Robstown, not Corpus
+  Christi**; Gregg 0.49 (Longview half missing); San Patricio 0.60. OpenAddresses has no Nueces or
+  Corpus Christi source either. Those places keep OSM's addresses and the Census ranges.
+- **Held out:** McLennan County (Waco, Baylor; 109,235 points) and Milam County (rural; 10,992
+  points). The corpus's 600 Texas addresses come from them alone.
+- **Evidence:** see `ACCURACY.md` (Texas, 2026-12-04) and the numbers in `DATA.md`.
+- **Status:** in use from Texas's first build (2026-12-04), and the answer key.
+
+### Natural Earth admin-0 countries
+
+- **What:** country outlines at 1:10m (`ne_10m_admin_0_countries.zip`, 4.9 MB,
+  `https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip`).
+- **Terms:** public domain ("No permission is needed to use Natural Earth"; naturalearthdata.com
+  terms of use); "Made with Natural Earth" is the suggested credit.
+- **Use:** `pipeline/scripts/make_area.py` cuts other countries' land out of a US state's
+  30-mile margin when drawing its clip `area` (Texas: Mexico). Build-time only: the ring it
+  prints is pasted into the region module, and nothing from Natural Earth is published. Its
+  borders differ from the Census's by a few hundred metres, so the state itself is always kept.
+  Also the likely source of a bundled world outline for the region picker (the 2026-12-04
+  handoff).
 
 ### Redfin
 
@@ -1147,8 +1199,8 @@ was added on 2026-12-04):
 
 | Where | What | For a new US state | For a new country |
 |---|---|---|---|
-| `pipeline/hah/regions/<id>.py` | one module per region; `us_sc.py`'s and `us_nc.py`'s `STATE` block and `ADDRESS_POINTS` hold everything the state's. The two modules are near-copies (about 100 shared lines: a third state is the moment to move them into one) | copy and change `STATE` and `ADDRESS_POINTS` | new module: sources, `build_*` functions, attribution |
-| `STATE["area"]` (`hah/area.py`) | optional ring a region is clipped to instead of its rectangle (`us_nc.py` has one, `us_sc.py` doesn't) | draw one if the state's rectangle takes in far-off cities | the same |
+| `pipeline/hah/regions/<id>.py` | one module per region. **Done (2026-12-04, Texas):** every US state is one `UsState` (`regions/us_state.py`); its module holds only its configuration | copy `us_tx.py` and change the `UsState` | new module: sources, `build_*` functions, attribution |
+| `area` (`hah/area.py`) | optional ring a region is clipped to instead of its rectangle (`us_nc.py` and `us_tx.py` have one, `us_sc.py` doesn't) | `scripts/make_area.py <fips>` draws one (the state plus 30 miles, less other countries) | the same |
 | `GENERIC_STREET` in `pipeline/hah/find.py` **and** `app/src/geocode.ts` (must match) | **done:** no state's letters in either list; the app adds the home state's from the manifest's `geocode.state` (`Geocoder.generic`) | none | add the language's street words |
 | `STREET_WORDS` in `find.py` and `geocode.ts` | English and Welsh street abbreviations | usually none | the language's abbreviations (straat, str., rue, av.) |
 | `app/src/geocode.ts` `tailsFor` | strips "USA", "UK", "England", "Scotland", "Wales", "Cymru" and the manifest's state from the end of a query | none (state comes from `geocode.state`) | add the country's own names |

@@ -202,7 +202,15 @@ metric regions too, and the search radius is stored in miles.
 ## R2 storage budget
 
 Free tier: 10 GB-month, 1M Class A and 10M Class B operations, free egress; then $0.015 per
-GB-month. Objects over 512 MB are not edge-cached. Three versions of each region are kept.
+GB-month. Objects over 512 MB are not edge-cached. Two versions of each region are kept since
+2026-12-04 (three before).
+
+**Andrew's decisions, 2026-12-04:** R2 may pass the free tier, up to about $5 a month; keep two
+versions of each region; the next ten regions are Texas, California, New York, then the
+Netherlands, then Germany, France, Italy, Spain, Sweden and Norway by how good their open data
+is; whole countries, one region each; the interface stays in English. Estimated storage for all
+ten: about 14 GB a version (from their OSM extract sizes at the Carolinas' and GB's ratios),
+about $0.35 a month above the free tier with two versions kept.
 
 | Region | Per version | Three versions |
 |---|---|---|

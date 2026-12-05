@@ -91,12 +91,12 @@ test.describe("A researcher moving to Durham for a job at Duke University Hospit
   test("is asked where, picks North Carolina, pastes the hospital's address, bikes 20 minutes, and checks Ninth Street", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Where are you looking?" })).toBeVisible();
-    // both US states before Great Britain, in a fixed order (by name)
+    // the US states before Great Britain, in a fixed order (by name)
     const options = page.locator(".option");
-    await expect(options).toHaveCount(3);
-    await expect(options.nth(0)).toContainText("North Carolina");
-    await expect(options.nth(1)).toContainText("South Carolina");
-    await expect(options.nth(2)).toContainText("Great Britain");
+    await expect(options.first()).toContainText("North Carolina");
+    const names = (await options.allTextContents()).map((t) => t.replace(/United States|England, Scotland and Wales/, "").trim());
+    expect(names.indexOf("South Carolina")).toBe(1);
+    expect(names.at(-1)).toBe("Great Britain");
     await options.nth(0).click();
     await expect(page).toHaveURL(/\/us\/nc/);
     await page.getByRole("button", { name: /Yes, one place/ }).click();

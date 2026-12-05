@@ -203,3 +203,14 @@ def test_start_live_checks_is_best_effort(monkeypatch):
     assert calls and calls[0][:4] == ["gh", "workflow", "run", "live-checks.yml"] and "reason=published gb/x" in calls[0]
     monkeypatch.setattr(pub.shutil, "which", lambda name: None)
     pub.start_live_checks("x")  # no gh: nothing to do
+
+
+def test_live_checks_start_after_a_publish_unless_asked_not_to(r2, tmp_path, monkeypatch):
+    started = []
+    monkeypatch.setattr(pub, "start_live_checks", lambda reason: started.append(reason))
+    out = _built(tmp_path)
+    pub.publish(out, "gb", None, prune=False)
+    assert started == ["published gb/2026-11-28"]
+    # a new region's checks are in the app's pull request, not on main yet: the deploy starts them
+    pub.publish(out, "gb", "2026-11-28b", prune=False, live_checks=False)
+    assert started == ["published gb/2026-11-28"]

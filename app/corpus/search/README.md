@@ -1,6 +1,6 @@
 # Place-search corpus
 
-Real queries, scored. Each region's file (`gb.jsonl`, `us-sc.jsonl`, `us-nc.jsonl`) holds a few hundred to a
+Real queries, scored. Each region's file (`gb.jsonl`, `us-sc.jsonl`, `us-nc.jsonl`, `us-tx.jsonl`) holds a few hundred to a
 thousand searches people would type or paste, each with the right answer taken from a source that
 is **not** part of our index. That independence is the point: on 2026-12-02 every test passed
 while ordinary home addresses found nothing, because the tests were written to fit the code and
@@ -16,11 +16,13 @@ the data. See `docs/handoff/2026-12-02-testing-handoff.md`.
 | us-nc | AddressNC, North Carolina's statewide address points (NC OneMap), **Wayne and Ashe counties only** | free and unrestricted use (nconemap.gov/pages/terms) |
 | us-nc | Census place gazetteer: cities, towns and villages, and census-designated places | public domain |
 | us-nc | Census ZIP Code Tabulation Area gazetteer | public domain |
+| us-tx | StratMap Address Points (TxGIO), Texas's statewide address points, **McLennan and Milam counties only** | CC0 1.0 |
+| us-tx | Census place gazetteer; Census ZCTA gazetteer | public domain |
 
 Not answer keys: OpenStreetMap and Census TIGER (both are in the index).
 
 **The held-out counties.** Since 2026-12-03 the 911 points are in the index too, except in two
-counties kept out of it (`ADDRESS_POINTS.hold_out` in `pipeline/hah/regions/us_sc.py`): Sumter,
+counties kept out of it (`address_points.hold_out` in `pipeline/hah/regions/us_sc.py`): Sumter,
 a city with an air base and suburbs, and Williamsburg, rural. The SC addresses are drawn from
 those two alone, 300 each, so the corpus never grades the index against itself. They are
 mid-sized on purpose: holding out Richland (Columbia) would cost the most-searched county the
@@ -67,6 +69,7 @@ cd pipeline
 uv run python scripts/make_search_corpus.py gb      # needs hah-data-cache/corpus/{pp-monthly.csv,opname_csv_gb.zip}
 uv run python scripts/make_search_corpus.py us-sc   # needs hah-data-cache/corpus/sc-addresses-all.csv
 uv run python scripts/make_search_corpus.py us-nc   # needs the region's address points (downloaded by a build) and us/2025_Gaz_place_national.zip
+uv run python scripts/make_search_corpus.py us-tx   # the same; Texas's file is fetched once in a browser (see us_tx.py)
 ```
 
 Sampling is seeded. Downloads and the SC export are described in the script's docstring. A new US

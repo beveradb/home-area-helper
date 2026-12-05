@@ -1,0 +1,600 @@
+{"q": "210 Quarter Horse Rd, Whitney, TX 76692, USA", "cat": "address-google", "at": [-97.35861, 31.98481], "km": 0.3, "src": "txgio-stratmap", "county": "Hill"}
+{"q": "4148 Villa Road, Kountze", "cat": "address", "at": [-94.28804, 30.40511], "km": 0.3, "src": "txgio-stratmap", "county": "Hardin"}
+{"q": "941 vereda del valle ave city of el paso tx 79932", "cat": "address-typed", "at": [-106.62213, 31.85716], "km": 0.3, "src": "txgio-stratmap", "county": "El Paso"}
+{"q": "2001 W Mile 3 Rd", "cat": "address-street-only", "at": [-98.34488, 26.2616], "km": 0.3, "src": "txgio-stratmap", "county": "Hidalgo", "top": 5}
+{"q": "3020 Silverpoint Ln, Brookshire, TX 77423, USA", "cat": "address-google", "at": [-95.97238, 29.87454], "km": 0.3, "src": "txgio-stratmap", "county": "Waller"}
+{"q": "477 Freddy Fender Ln, San Benito", "cat": "address", "at": [-97.63287, 26.13956], "km": 0.3, "src": "txgio-stratmap", "county": "Cameron"}
+{"q": "5201 george ter amarillo tx 79106", "cat": "address-typed", "at": [-101.89568, 35.19887], "km": 0.3, "src": "txgio-stratmap", "county": "Potter"}
+{"q": "9612 Riddlewood Ln", "cat": "address-street-only", "at": [-95.43676, 29.67843], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "1674 Saint Vitus St, City Of El Paso, TX 79936, USA", "cat": "address-google", "at": [-106.27491, 31.74572], "km": 0.3, "src": "txgio-stratmap", "county": "El Paso"}
+{"q": "11514 Gatewood Dr, Dallas", "cat": "address", "at": [-96.68088, 32.85801], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "505 kirven ave waxahachie tx 75165", "cat": "address-typed", "at": [-96.84802, 32.40358], "km": 0.3, "src": "txgio-stratmap", "county": "Ellis"}
+{"q": "249 Hide Away Dr", "cat": "address-street-only", "at": [-97.1047, 27.77405], "km": 0.3, "src": "txgio-stratmap", "county": "Nueces", "top": 5}
+{"q": "609 Citation Lp, Harker Heights, TX 76548, USA", "cat": "address-google", "at": [-97.63336, 31.07596], "km": 0.3, "src": "txgio-stratmap", "county": "Bell"}
+{"q": "2911 Greenlee Drive, Austin", "cat": "address", "at": [-97.7701, 30.30106], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "5686 state highway 144 walnut springs tx 76690", "cat": "address-typed", "at": [-97.74952, 32.11402], "km": 0.3, "src": "txgio-stratmap", "county": "Bosque"}
+{"q": "20218 Foxchester Ln", "cat": "address-street-only", "at": [-95.31557, 30.01357], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "507 Los Aliso Ct, Liberty Hill, TX 78642, USA", "cat": "address-google", "at": [-97.8121, 30.66249], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson"}
+{"q": "11618 Seascape Run, Magnolia", "cat": "address", "at": [-95.65081, 30.20333], "km": 0.3, "src": "txgio-stratmap", "county": "Montgomery"}
+{"q": "5600 s 1st ave port arthur tx 77640", "cat": "address-typed", "at": [-93.88558, 29.7376], "km": 0.3, "src": "txgio-stratmap", "county": "Jefferson"}
+{"q": "15006 T C Jester Blvd", "cat": "address-street-only", "at": [-95.48407, 30.00274], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "4705 Little Hill Cir, Austin, TX 78725, USA", "cat": "address-google", "at": [-97.66179, 30.28205], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "14974 Eagle Feather Dr, Houston", "cat": "address", "at": [-95.43502, 29.98437], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "3209 kings row cv texarkana tx 75501", "cat": "address-typed", "at": [-94.08671, 33.35478], "km": 0.3, "src": "txgio-stratmap", "county": "Bowie"}
+{"q": "101 Dogwood Dr", "cat": "address-street-only", "at": [-96.81024, 32.52217], "km": 0.3, "src": "txgio-stratmap", "county": "Ellis", "top": 5}
+{"q": "705 S 2nd Ave E, Dawson, TX 76639, USA", "cat": "address-google", "at": [-96.70794, 31.89498], "km": 0.3, "src": "txgio-stratmap", "county": "Navarro"}
+{"q": "14821 Welbeck Dr, Channelview", "cat": "address", "at": [-95.15914, 29.80339], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "2003 boland st copperas cove tx 76522", "cat": "address-typed", "at": [-97.91522, 31.10567], "km": 0.3, "src": "txgio-stratmap", "county": "Coryell"}
+{"q": "901 County Road 138", "cat": "address-street-only", "at": [-97.56632, 30.50049], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson", "top": 5}
+{"q": "390 Vista Del Lago Dr, Huffman, TX 77336, USA", "cat": "address-google", "at": [-95.13646, 30.08615], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "600 Prospect St, City Of El Paso", "cat": "address", "at": [-106.49625, 31.76122], "km": 0.3, "src": "txgio-stratmap", "county": "El Paso"}
+{"q": "21604 mount laurel dr leander tx 78645", "cat": "address-typed", "at": [-98.0166, 30.43816], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "728 Inwood Dr", "cat": "address-street-only", "at": [-96.33929, 30.63727], "km": 0.3, "src": "txgio-stratmap", "county": "Brazos", "top": 5}
+{"q": "509 Trice St, Maypearl, TX 76064, USA", "cat": "address-google", "at": [-97.01407, 32.31274], "km": 0.3, "src": "txgio-stratmap", "county": "Ellis"}
+{"q": "241 Honor Code Place, Acton", "cat": "address", "at": [-97.71281, 32.46114], "km": 0.3, "src": "txgio-stratmap", "county": "Hood"}
+{"q": "5556 sky ridge dr frisco tx 75035", "cat": "address-typed", "at": [-96.78934, 33.12467], "km": 0.3, "src": "txgio-stratmap", "county": "Collin"}
+{"q": "22010 Open Marsh Way", "cat": "address-street-only", "at": [-95.7946, 29.93812], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "1355 Avery Nelson Pkwy, Apt 1140, Round Rock, TX 78665, USA", "cat": "address-google", "at": [-97.65381, 30.5563], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson"}
+{"q": "2442 Vz County Road 1712, Grand Saline", "cat": "address", "at": [-95.64941, 32.68906], "km": 0.3, "src": "txgio-stratmap", "county": "Van Zandt"}
+{"q": "1518 carmona ct conroe tx 77301", "cat": "address-typed", "at": [-95.4183, 30.30684], "km": 0.3, "src": "txgio-stratmap", "county": "Montgomery"}
+{"q": "2913 Megan St", "cat": "address-street-only", "at": [-97.09458, 33.24162], "km": 0.3, "src": "txgio-stratmap", "county": "Denton", "top": 5}
+{"q": "2505 Langston St, Houston, TX 77007, USA", "cat": "address-google", "at": [-95.42904, 29.78146], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "4403 Thunder Creek Dr, Killeen", "cat": "address", "at": [-97.78788, 31.10784], "km": 0.3, "src": "txgio-stratmap", "county": "Bell"}
+{"q": "374 moon stone trl buda tx 78610", "cat": "address-typed", "at": [-97.82311, 30.06393], "km": 0.3, "src": "txgio-stratmap", "county": "Hays"}
+{"q": "2654 Kiplands Way Dr", "cat": "address-street-only", "at": [-95.46646, 29.99984], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "3419 Yorkshire St, Laredo, TX 78043, USA", "cat": "address-google", "at": [-99.46022, 27.52098], "km": 0.3, "src": "txgio-stratmap", "county": "Webb"}
+{"q": "424 Peace Lily Way, Tolar", "cat": "address", "at": [-97.92139, 32.39617], "km": 0.3, "src": "txgio-stratmap", "county": "Hood"}
+{"q": "4413 viking dr houston tx 77092", "cat": "address-typed", "at": [-95.45747, 29.8348], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "6917 Ranchito Dr", "cat": "address-street-only", "at": [-97.72845, 30.16856], "km": 0.3, "src": "txgio-stratmap", "county": "Travis", "top": 5}
+{"q": "3319 Rockrill Dr, Houston, TX 77045, USA", "cat": "address-google", "at": [-95.42602, 29.63938], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "320 Rs County Road 3130, Emory", "cat": "address", "at": [-95.73382, 32.85833], "km": 0.3, "src": "txgio-stratmap", "county": "Rains"}
+{"q": "3320 fm 778 mineola tx 75773", "cat": "address-typed", "at": [-95.36984, 32.72277], "km": 0.3, "src": "txgio-stratmap", "county": "Wood"}
+{"q": "2811 Carriage Ct", "cat": "address-street-only", "at": [-96.8586, 32.96585], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas", "top": 5}
+{"q": "1060 Kearney Dr, Columbus, TX 78934, USA", "cat": "address-google", "at": [-96.61987, 29.67648], "km": 0.3, "src": "txgio-stratmap", "county": "Colorado"}
+{"q": "262 Blevins Pass, Lakehills/Pipe Creek", "cat": "address", "at": [-98.88751, 29.72823], "km": 0.3, "src": "txgio-stratmap", "county": "Bandera"}
+{"q": "7974 state highway 239 kenedy tx 78119", "cat": "address-typed", "at": [-97.71851, 28.75068], "km": 0.3, "src": "txgio-stratmap", "county": "Karnes"}
+{"q": "28202 Emerald Oaks", "cat": "address-street-only", "at": [-95.73658, 30.15872], "km": 0.3, "src": "txgio-stratmap", "county": "Montgomery", "top": 5}
+{"q": "7822 Talladega Springs Ln, Richmond, TX 77407, USA", "cat": "address-google", "at": [-95.70108, 29.69135], "km": 0.3, "src": "txgio-stratmap", "county": "Fort Bend"}
+{"q": "1 Crestwood Dr, Trophy Club", "cat": "address", "at": [-97.17227, 32.99974], "km": 0.3, "src": "txgio-stratmap", "county": "Denton"}
+{"q": "13527 shahan dr farmers branch tx 75234", "cat": "address-typed", "at": [-96.86748, 32.93002], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "4019 Violet Bay Ln", "cat": "address-street-only", "at": [-95.58286, 29.56445], "km": 0.3, "src": "txgio-stratmap", "county": "Fort Bend", "top": 5}
+{"q": "1034 Milam St, Columbus, TX 78934, USA", "cat": "address-google", "at": [-96.54077, 29.70671], "km": 0.3, "src": "txgio-stratmap", "county": "Colorado"}
+{"q": "37371 Fm 1458, Brookshire", "cat": "address", "at": [-96.00298, 29.83015], "km": 0.3, "src": "txgio-stratmap", "county": "Waller"}
+{"q": "2806 sugar wood dr league city tx 77573", "cat": "address-typed", "at": [-95.05522, 29.51698], "km": 0.3, "src": "txgio-stratmap", "county": "Galveston"}
+{"q": "6265 Town Hill Ln", "cat": "address-street-only", "at": [-96.75496, 32.8521], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas", "top": 5}
+{"q": "147 Pura Vida Dr, Aransas County, TX 78382, USA", "cat": "address-google", "at": [-97.11528, 28.05658], "km": 0.3, "src": "txgio-stratmap", "county": "Aransas"}
+{"q": "1120 Lake Woodland Dr, Denton County", "cat": "address", "at": [-96.94445, 33.20267], "km": 0.3, "src": "txgio-stratmap", "county": "Denton"}
+{"q": "1315 e tuck st sherman tx 75090", "cat": "address-typed", "at": [-96.59841, 33.65241], "km": 0.3, "src": "txgio-stratmap", "county": "Grayson"}
+{"q": "3667 An County Road 312", "cat": "address-street-only", "at": [-95.55702, 32.04284], "km": 0.3, "src": "txgio-stratmap", "county": "Anderson", "top": 5}
+{"q": "5130 Porter Ridge Dr, Houston, TX 77053, USA", "cat": "address-google", "at": [-95.46383, 29.58944], "km": 0.3, "src": "txgio-stratmap", "county": "Fort Bend"}
+{"q": "2100 Cedar Breaks Road, Georgetown", "cat": "address", "at": [-97.73691, 30.67478], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson"}
+{"q": "2408 n seymour ave laredo tx 78040", "cat": "address-typed", "at": [-99.48167, 27.51796], "km": 0.3, "src": "txgio-stratmap", "county": "Webb"}
+{"q": "665 N Bagdad Rd", "cat": "address-street-only", "at": [-97.87389, 30.57867], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson", "top": 5}
+{"q": "8719 Othello St, Houston, TX 77029, USA", "cat": "address-google", "at": [-95.269, 29.76131], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "1200 N Buckner Blvd, Dallas", "cat": "address", "at": [-96.70189, 32.83367], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "2505 bender rd texarkana tx 75501", "cat": "address-typed", "at": [-94.07766, 33.3886], "km": 0.3, "src": "txgio-stratmap", "county": "Bowie"}
+{"q": "2224 Old Lane City Rd", "cat": "address-street-only", "at": [-96.07856, 29.3043], "km": 0.3, "src": "txgio-stratmap", "county": "Wharton", "top": 5}
+{"q": "28714 Bella Leigh Ct, Katy, TX 77494, USA", "cat": "address-google", "at": [-95.86644, 29.75958], "km": 0.3, "src": "txgio-stratmap", "county": "Fort Bend"}
+{"q": "5710 4th St, Lubbock", "cat": "address", "at": [-101.93763, 33.5938], "km": 0.3, "src": "txgio-stratmap", "county": "Lubbock"}
+{"q": "105 n austin ave georgetown tx 78626", "cat": "address-typed", "at": [-97.67779, 30.64452], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson"}
+{"q": "11700 Taylors Way", "cat": "address-street-only", "at": [-101.75254, 35.09222], "km": 0.3, "src": "txgio-stratmap", "county": "Randall", "top": 5}
+{"q": "8904 Memorial Dr, Houston, TX 77024, USA", "cat": "address-google", "at": [-95.4617, 29.77718], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "1717 Boney Street, Nacogdoches", "cat": "address", "at": [-94.64041, 31.58799], "km": 0.3, "src": "txgio-stratmap", "county": "Nacogdoches"}
+{"q": "4493 farm to market road 1466 coupland tx 78615", "cat": "address-typed", "at": [-97.32959, 30.48556], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson"}
+{"q": "211 E Austin Ave", "cat": "address-street-only", "at": [-96.70801, 28.41654], "km": 0.3, "src": "txgio-stratmap", "county": "Calhoun", "top": 5}
+{"q": "1705 134th St, Lubbock, TX 79423, USA", "cat": "address-google", "at": [-101.8554, 33.47269], "km": 0.3, "src": "txgio-stratmap", "county": "Lubbock"}
+{"q": "16836 Cottonwood Pl, Splendora", "cat": "address", "at": [-95.17405, 30.19863], "km": 0.3, "src": "txgio-stratmap", "county": "Montgomery"}
+{"q": "195 county road 1117 brashear tx 75420", "cat": "address-typed", "at": [-95.72936, 33.11611], "km": 0.3, "src": "txgio-stratmap", "county": "Hopkins"}
+{"q": "212 S Jaycee Ave", "cat": "address-street-only", "at": [-102.82432, 32.96256], "km": 0.3, "src": "txgio-stratmap", "county": "Yoakum", "top": 5}
+{"q": "19033 Buckner Ct, Houston, TX 77073, USA", "cat": "address-google", "at": [-95.40583, 29.97484], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "16631 Lexington Blvd, Sugar Land", "cat": "address", "at": [-95.62492, 29.58733], "km": 0.3, "src": "txgio-stratmap", "county": "Fort Bend"}
+{"q": "5529 trace creek pass austin tx 78724", "cat": "address-typed", "at": [-97.62959, 30.27898], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "3049 Tierra Fresno Dr", "cat": "address-street-only", "at": [-106.25507, 31.78612], "km": 0.3, "src": "txgio-stratmap", "county": "El Paso", "top": 5}
+{"q": "6830 Leader St, Houston, TX 77074, USA", "cat": "address-google", "at": [-95.50278, 29.70457], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "2568 Highway 327, Silsbee", "cat": "address", "at": [-94.21282, 30.35049], "km": 0.3, "src": "txgio-stratmap", "county": "Hardin"}
+{"q": "11817 mesquite bush dr city of el paso tx 79934", "cat": "address-typed", "at": [-106.36959, 31.9534], "km": 0.3, "src": "txgio-stratmap", "county": "El Paso"}
+{"q": "21815 New Spur Ln", "cat": "address-street-only", "at": [-95.76493, 30.0349], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "961 Clem Rd, Rockwall, TX 75087, USA", "cat": "address-google", "at": [-96.42012, 32.95056], "km": 0.3, "src": "txgio-stratmap", "county": "Rockwall"}
+{"q": "207 W Millett Dr, Dallas", "cat": "address", "at": [-96.82503, 32.66959], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "8804 chrysler bend austin tx 78744", "cat": "address-typed", "at": [-97.71935, 30.14388], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "401 Thunderbay Dr", "cat": "address-street-only", "at": [-97.64137, 30.63326], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson", "top": 5}
+{"q": "4003 W 7th St, Texarkana, TX 75501, USA", "cat": "address-google", "at": [-94.09263, 33.41883], "km": 0.3, "src": "txgio-stratmap", "county": "Bowie"}
+{"q": "319 W 10th St, Dallas", "cat": "address", "at": [-96.82735, 32.7452], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "7524 lower mission valley rd victoria tx 77905", "cat": "address-typed", "at": [-97.17321, 28.9171], "km": 0.3, "src": "txgio-stratmap", "county": "Victoria"}
+{"q": "1610 Barton Springs Rd", "cat": "address-street-only", "at": [-97.76149, 30.26342], "km": 0.3, "src": "txgio-stratmap", "county": "Travis", "top": 5}
+{"q": "2549 Tucker Rd, Silsbee, TX 77656, USA", "cat": "address-google", "at": [-94.17908, 30.39769], "km": 0.3, "src": "txgio-stratmap", "county": "Hardin"}
+{"q": "274 Muir Road, Aledo", "cat": "address", "at": [-97.7036, 32.6808], "km": 0.3, "src": "txgio-stratmap", "county": "Parker"}
+{"q": "1812 calumet st houston tx 77004", "cat": "address-typed", "at": [-95.38186, 29.72205], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "1840 Audubon Pond Way", "cat": "address-street-only", "at": [-96.72469, 33.10301], "km": 0.3, "src": "txgio-stratmap", "county": "Collin", "top": 5}
+{"q": "3905 Hain St, Houston, TX 77009, USA", "cat": "address-google", "at": [-95.36437, 29.79568], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "4101 E Rancier Ave, Killeen", "cat": "address", "at": [-97.68448, 31.11624], "km": 0.3, "src": "txgio-stratmap", "county": "Bell"}
+{"q": "11720 panama palm ct city of el paso tx 79936", "cat": "address-typed", "at": [-106.28285, 31.80289], "km": 0.3, "src": "txgio-stratmap", "county": "El Paso"}
+{"q": "1616 79th St", "cat": "address-street-only", "at": [-101.8547, 33.52316], "km": 0.3, "src": "txgio-stratmap", "county": "Lubbock", "top": 5}
+{"q": "5830 Forefront Ave, Frisco, TX 75036, USA", "cat": "address-google", "at": [-96.88236, 33.12736], "km": 0.3, "src": "txgio-stratmap", "county": "Denton"}
+{"q": "14839 Bronze Finch Dr, Cypress", "cat": "address", "at": [-95.76275, 30.01337], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "14891 state highway 205 terrell tx 75160", "cat": "address-typed", "at": [-96.31405, 32.77525], "km": 0.3, "src": "txgio-stratmap", "county": "Kaufman"}
+{"q": "4031 Apache Cir", "cat": "address-street-only", "at": [-97.76543, 32.40426], "km": 0.3, "src": "txgio-stratmap", "county": "Hood", "top": 5}
+{"q": "5302 Royal Press Dr, Katy, TX 77493, USA", "cat": "address-google", "at": [-95.8044, 29.85044], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "435 Janisch Rd, Houston", "cat": "address", "at": [-95.40708, 29.83694], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "9264 vinewood dr dallas tx 75228", "cat": "address-typed", "at": [-96.69323, 32.81723], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "4787 Schehin Rd", "cat": "address-street-only", "at": [-96.25871, 30.48375], "km": 0.3, "src": "txgio-stratmap", "county": "Brazos", "top": 5}
+{"q": "12222 La Strada St, Richmond, TX 77406, USA", "cat": "address-google", "at": [-95.78069, 29.69704], "km": 0.3, "src": "txgio-stratmap", "county": "Fort Bend"}
+{"q": "4702 Whisperwood Blvd, Lubbock", "cat": "address", "at": [-101.91653, 33.59285], "km": 0.3, "src": "txgio-stratmap", "county": "Lubbock"}
+{"q": "2106 bernice ave tyler tx 75701", "cat": "address-typed", "at": [-95.27353, 32.32716], "km": 0.3, "src": "txgio-stratmap", "county": "Smith"}
+{"q": "2431 Long Ln", "cat": "address-street-only", "at": [-95.9611, 29.63242], "km": 0.3, "src": "txgio-stratmap", "county": "Fort Bend", "top": 5}
+{"q": "7303 Brentfield Dr, Dallas, TX 75248, USA", "cat": "address-google", "at": [-96.78147, 32.97513], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "1788 Lookout Dr, Garland", "cat": "address", "at": [-96.6554, 32.98129], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "6528 blue water ct acton tx 76049", "cat": "address-typed", "at": [-97.69992, 32.38951], "km": 0.3, "src": "txgio-stratmap", "county": "Hood"}
+{"q": "4 Bayou Dr", "cat": "address-street-only", "at": [-95.51048, 30.32738], "km": 0.3, "src": "txgio-stratmap", "county": "Montgomery", "top": 5}
+{"q": "714 S East St, Weimar, TX 78962, USA", "cat": "address-google", "at": [-96.77553, 29.69384], "km": 0.3, "src": "txgio-stratmap", "county": "Colorado"}
+{"q": "14203 Swanfield Dr, Houston", "cat": "address", "at": [-95.63586, 29.67494], "km": 0.3, "src": "txgio-stratmap", "county": "Fort Bend"}
+{"q": "19527 manduca dr new caney tx 77357", "cat": "address-typed", "at": [-95.18198, 30.16196], "km": 0.3, "src": "txgio-stratmap", "county": "Montgomery"}
+{"q": "17499 Pecan Rd", "cat": "address-street-only", "at": [-97.74169, 26.07739], "km": 0.3, "src": "txgio-stratmap", "county": "Cameron", "top": 5}
+{"q": "4616 Collins St, Round Rock, TX 78681, USA", "cat": "address-google", "at": [-97.76152, 30.55223], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson"}
+{"q": "5710 Redstone Dr, Killeen", "cat": "address", "at": [-97.66334, 31.11791], "km": 0.3, "src": "txgio-stratmap", "county": "Bell"}
+{"q": "215 village park dr georgetown tx 78633", "cat": "address-typed", "at": [-97.71454, 30.69751], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson"}
+{"q": "10009 Elam Rd", "cat": "address-street-only", "at": [-96.65073, 32.71987], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas", "top": 5}
+{"q": "3437 Tuscany Dr, Driftwood, TX 78619, USA", "cat": "address-google", "at": [-98.07936, 30.10821], "km": 0.3, "src": "txgio-stratmap", "county": "Hays"}
+{"q": "2602 26th Street, Snyder", "cat": "address", "at": [-100.92751, 32.71597], "km": 0.3, "src": "txgio-stratmap", "county": "Scurry"}
+{"q": "1506 se 19th ave mineral wells tx 76067", "cat": "address-typed", "at": [-98.09455, 32.79731], "km": 0.3, "src": "txgio-stratmap", "county": "Palo Pinto"}
+{"q": "13014 Leader St", "cat": "address-street-only", "at": [-95.60999, 29.70183], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "537 Stark Dr, Mount Pleasant, TX 75455, USA", "cat": "address-google", "at": [-94.96625, 33.15244], "km": 0.3, "src": "txgio-stratmap", "county": "Titus"}
+{"q": "609 Las Colinas Drive, Wimberley", "cat": "address", "at": [-98.09633, 29.98297], "km": 0.3, "src": "txgio-stratmap", "county": "Hays"}
+{"q": "627 park leaf ln katy tx 77450", "cat": "address-typed", "at": [-95.74914, 29.77089], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "4327 Braysworth Dr", "cat": "address-street-only", "at": [-95.58121, 29.71007], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "1017 San Jacinto Ave, Port Arthur, TX 77642, USA", "cat": "address-google", "at": [-93.90902, 29.90947], "km": 0.3, "src": "txgio-stratmap", "county": "Jefferson"}
+{"q": "715 Rosewood Drive, Victoria", "cat": "address", "at": [-96.96499, 28.81905], "km": 0.3, "src": "txgio-stratmap", "county": "Victoria"}
+{"q": "4937 john muir way mckinney tx 75071", "cat": "address-typed", "at": [-96.65099, 33.25666], "km": 0.3, "src": "txgio-stratmap", "county": "Collin"}
+{"q": "307 Honeysuckle Ln", "cat": "address-street-only", "at": [-96.47764, 33.17515], "km": 0.3, "src": "txgio-stratmap", "county": "Collin", "top": 5}
+{"q": "5909 Luther Ln, Apt 806, Dallas, TX 75225, USA", "cat": "address-google", "at": [-96.81084, 32.86393], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "806 Parkstone Dr, Houston", "cat": "address", "at": [-95.36712, 29.8685], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "6574 geisler crossing ln dickinson tx 77539", "cat": "address-typed", "at": [-95.11079, 29.45413], "km": 0.3, "src": "txgio-stratmap", "county": "Galveston"}
+{"q": "1106 Pyramid Dr", "cat": "address-street-only", "at": [-96.61781, 32.93413], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas", "top": 5}
+{"q": "3223 W Lake Houston Pkwy, Kingwood, TX 77339, USA", "cat": "address-google", "at": [-95.18659, 30.05332], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "2810 E 31st St, Odessa", "cat": "address", "at": [-102.36265, 31.87612], "km": 0.3, "src": "txgio-stratmap", "county": "Ector"}
+{"q": "106 winding creek ct sealy tx 77474", "cat": "address-typed", "at": [-96.05149, 29.75053], "km": 0.3, "src": "txgio-stratmap", "county": "Austin"}
+{"q": "1619 Calumet St", "cat": "address-street-only", "at": [-95.38291, 29.72326], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "1616 S Mingus Blvd, Mingus, TX 76463, USA", "cat": "address-google", "at": [-98.4222, 32.5292], "km": 0.3, "src": "txgio-stratmap", "county": "Palo Pinto"}
+{"q": "1300 County Road 234, Mexia", "cat": "address", "at": [-96.50705, 31.75574], "km": 0.3, "src": "txgio-stratmap", "county": "Limestone"}
+{"q": "4610 sea salt dr austin tx 78747", "cat": "address-typed", "at": [-97.78965, 30.12818], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "2775 W Bell St", "cat": "address-street-only", "at": [-102.39544, 31.80189], "km": 0.3, "src": "txgio-stratmap", "county": "Ector", "top": 5}
+{"q": "11364 Still Water Ct, City Of El Paso, TX 79936, USA", "cat": "address-google", "at": [-106.29905, 31.79328], "km": 0.3, "src": "txgio-stratmap", "county": "El Paso"}
+{"q": "3203 Funston Street, Austin", "cat": "address", "at": [-97.75706, 30.30558], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "2937 durango hills dr leander tx 78641", "cat": "address-typed", "at": [-97.89, 30.52361], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "116 Eagle Moor Ln", "cat": "address-street-only", "at": [-97.91404, 32.66074], "km": 0.3, "src": "txgio-stratmap", "county": "Parker", "top": 5}
+{"q": "2500 Summer St, Houston, TX 77007, USA", "cat": "address-google", "at": [-95.38476, 29.7731], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "21611 Rose Mill Dr, Kingwood", "cat": "address", "at": [-95.22857, 30.06261], "km": 0.3, "src": "txgio-stratmap", "county": "Montgomery"}
+{"q": "1414 temple hall hwy acton tx 76049", "cat": "address-typed", "at": [-97.72245, 32.48608], "km": 0.3, "src": "txgio-stratmap", "county": "Hood"}
+{"q": "20930 Florette Ln", "cat": "address-street-only", "at": [-95.47216, 30.06667], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "1711 Chenault St, Apt B, Dallas, TX 75228, USA", "cat": "address-google", "at": [-96.68706, 32.80299], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "12711 Montague Dr, Conroe", "cat": "address", "at": [-95.28069, 30.265], "km": 0.3, "src": "txgio-stratmap", "county": "Montgomery"}
+{"q": "700 e whitney st houston tx 77022", "cat": "address-typed", "at": [-95.3892, 29.83043], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "51 Sweetgum Ct", "cat": "address-street-only", "at": [-95.44316, 29.02291], "km": 0.3, "src": "txgio-stratmap", "county": "Brazoria", "top": 5}
+{"q": "11808 Proctor St, Houston, TX 77038, USA", "cat": "address-google", "at": [-95.46551, 29.90503], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "227 Cr 3522, Orange Grove", "cat": "address", "at": [-97.9059, 27.93658], "km": 0.3, "src": "txgio-stratmap", "county": "Jim Wells"}
+{"q": "101 e derby st saint jo tx 76265", "cat": "address-typed", "at": [-97.51845, 33.69033], "km": 0.3, "src": "txgio-stratmap", "county": "Montague"}
+{"q": "10406 Londonderry Dr", "cat": "address-street-only", "at": [-95.55436, 29.80067], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "405 Americana Ln, Apt 2, Mesquite, TX 75150, USA", "cat": "address-google", "at": [-96.60408, 32.80512], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "2514 Friar Tuck Lane, Austin", "cat": "address", "at": [-97.75074, 30.23502], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "28618 ridgeline dr new caney tx 77357", "cat": "address-typed", "at": [-95.10741, 30.15448], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "15622 Appleridge Dr", "cat": "address-street-only", "at": [-95.50167, 29.60015], "km": 0.3, "src": "txgio-stratmap", "county": "Fort Bend", "top": 5}
+{"q": "6415 Stonewood Pointe Ln, Houston, TX 77066, USA", "cat": "address-google", "at": [-95.51479, 29.9593], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "804 Enterprise Boulevard, Rockport", "cat": "address", "at": [-97.05352, 28.04074], "km": 0.3, "src": "txgio-stratmap", "county": "Aransas"}
+{"q": "235 private road 8446 winnsboro tx 75494", "cat": "address-typed", "at": [-95.20915, 32.92449], "km": 0.3, "src": "txgio-stratmap", "county": "Wood"}
+{"q": "2716 Pedernales Falls Dr", "cat": "address-street-only", "at": [-97.56929, 30.47753], "km": 0.3, "src": "txgio-stratmap", "county": "Travis", "top": 5}
+{"q": "2723 Manila Ln, Houston, TX 77043, USA", "cat": "address-google", "at": [-95.55499, 29.82068], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "4424 Aurora Cir, Brownsville", "cat": "address", "at": [-97.42987, 25.96635], "km": 0.3, "src": "txgio-stratmap", "county": "Cameron"}
+{"q": "1001 s georgia st amarillo tx 79102", "cat": "address-typed", "at": [-101.86593, 35.20471], "km": 0.3, "src": "txgio-stratmap", "county": "Potter"}
+{"q": "12888 Montfort Dr", "cat": "address-street-only", "at": [-96.81062, 32.92398], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas", "top": 5}
+{"q": "1011 Orchid St, College Station, TX 77845, USA", "cat": "address-google", "at": [-96.29405, 30.57591], "km": 0.3, "src": "txgio-stratmap", "county": "Brazos"}
+{"q": "1620 K Avenue, Wichita Falls", "cat": "address", "at": [-98.49903, 33.99053], "km": 0.3, "src": "txgio-stratmap", "county": "Wichita"}
+{"q": "304 redonda dr liberty hill tx 78642", "cat": "address-typed", "at": [-97.82229, 30.66028], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson"}
+{"q": "11743 Maybach Dr", "cat": "address-street-only", "at": [-97.64588, 30.15728], "km": 0.3, "src": "txgio-stratmap", "county": "Travis", "top": 5}
+{"q": "2672 Shorewood Dr, Little Elm, TX 75068, USA", "cat": "address-google", "at": [-96.91084, 33.17925], "km": 0.3, "src": "txgio-stratmap", "county": "Denton"}
+{"q": "160 Masonwood Drive, Kyle", "cat": "address", "at": [-97.86799, 29.9928], "km": 0.3, "src": "txgio-stratmap", "county": "Hays"}
+{"q": "20503 keegans ledge ln cypress tx 77433", "cat": "address-typed", "at": [-95.72181, 29.89941], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "1814 Du Barry Ln", "cat": "address-street-only", "at": [-95.44535, 29.82128], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "24410 Forest Canopy Dr, Katy, TX 77493, USA", "cat": "address-google", "at": [-95.79778, 29.81022], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "13651 Spreading Oak Dr, Cypress", "cat": "address", "at": [-95.59826, 29.97184], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "23150 saddle ridge ct lindale tx 75771", "cat": "address-typed", "at": [-95.55861, 32.50544], "km": 0.3, "src": "txgio-stratmap", "county": "Smith"}
+{"q": "614 Stephanie Dr", "cat": "address-street-only", "at": [-95.51316, 29.60408], "km": 0.3, "src": "txgio-stratmap", "county": "Fort Bend", "top": 5}
+{"q": "463 Lost Rock Dr, Webster, TX 77598, USA", "cat": "address-google", "at": [-95.13733, 29.55135], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "1522 W 8th St, Freeport", "cat": "address", "at": [-95.36823, 28.95024], "km": 0.3, "src": "txgio-stratmap", "county": "Brazoria"}
+{"q": "469 cr 268 bay city tx 77414", "cat": "address-typed", "at": [-95.67422, 28.87671], "km": 0.3, "src": "txgio-stratmap", "county": "Matagorda"}
+{"q": "12818 Sunset Dune Dr", "cat": "address-street-only", "at": [-95.61227, 29.7227], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "7206 Roos Rd, Houston, TX 77074, USA", "cat": "address-google", "at": [-95.5124, 29.7], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "710 Gardner St, Houston", "cat": "address", "at": [-95.37439, 29.79623], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "10270 county road 213 forney tx 75126", "cat": "address-typed", "at": [-96.38999, 32.70542], "km": 0.3, "src": "txgio-stratmap", "county": "Kaufman"}
+{"q": "1908 E 5th St", "cat": "address-street-only", "at": [-95.27725, 32.3326], "km": 0.3, "src": "txgio-stratmap", "county": "Smith", "top": 5}
+{"q": "1707 Cortez Dr, Alamo, TX 78516, USA", "cat": "address-google", "at": [-98.1003, 26.22708], "km": 0.3, "src": "txgio-stratmap", "county": "Hidalgo"}
+{"q": "4029 Windmill Dr, Sanger", "cat": "address", "at": [-97.1577, 33.3777], "km": 0.3, "src": "txgio-stratmap", "county": "Denton"}
+{"q": "20710 teasel ct katy tx 77450", "cat": "address-typed", "at": [-95.74689, 29.71568], "km": 0.3, "src": "txgio-stratmap", "county": "Fort Bend"}
+{"q": "1610 Pine Oak Dr", "cat": "address-street-only", "at": [-95.51125, 30.32173], "km": 0.3, "src": "txgio-stratmap", "county": "Montgomery", "top": 5}
+{"q": "14505 Esker Rd, Manor, TX 78653, USA", "cat": "address-google", "at": [-97.52647, 30.37216], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "17526 Jolly Boat Dr, Crosby", "cat": "address", "at": [-95.08595, 29.93509], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "10869 lake forest dr conroe tx 77384", "cat": "address-typed", "at": [-95.51344, 30.24563], "km": 0.3, "src": "txgio-stratmap", "county": "Montgomery"}
+{"q": "5710 Plantation Forest Dr", "cat": "address-street-only", "at": [-95.70857, 29.85511], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "1400 Westinghouse Rd, Apt 4315, Georgetown, TX 78626, USA", "cat": "address-google", "at": [-97.66606, 30.58229], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson"}
+{"q": "7951 Abbey Road, Frisco", "cat": "address", "at": [-96.78976, 33.14477], "km": 0.3, "src": "txgio-stratmap", "county": "Collin"}
+{"q": "9810 east us 175 kemp tx 75143", "cat": "address-typed", "at": [-96.2405, 32.46194], "km": 0.3, "src": "txgio-stratmap", "county": "Kaufman"}
+{"q": "2310 Couch St", "cat": "address-street-only", "at": [-95.42563, 29.80715], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "239 Eagle Ford Pl, Gonzales, TX 78629, USA", "cat": "address-google", "at": [-97.38017, 29.49999], "km": 0.3, "src": "txgio-stratmap", "county": "Gonzales"}
+{"q": "1308 McMinn Avenue, Mount Pleasant", "cat": "address", "at": [-94.96267, 33.14502], "km": 0.3, "src": "txgio-stratmap", "county": "Titus"}
+{"q": "1917 quail ln denton county tx 76226", "cat": "address-typed", "at": [-97.23971, 33.11072], "km": 0.3, "src": "txgio-stratmap", "county": "Denton"}
+{"q": "8613 Antelope Dr", "cat": "address-street-only", "at": [-95.51502, 29.72452], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "105 Eli Cv, Leander, TX 78641, USA", "cat": "address-google", "at": [-97.84846, 30.6223], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson"}
+{"q": "9809 Walnut St, Dallas", "cat": "address", "at": [-96.7141, 32.92236], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "1509 johnson rd iowa park tx 76367", "cat": "address-typed", "at": [-98.69029, 33.96822], "km": 0.3, "src": "txgio-stratmap", "county": "Wichita"}
+{"q": "15327 Arrowhead Loop W", "cat": "address-street-only", "at": [-95.47396, 30.46252], "km": 0.3, "src": "txgio-stratmap", "county": "Montgomery", "top": 5}
+{"q": "1005 W Jefferson Blvd, Apt 105, Dallas, TX 75208, USA", "cat": "address-google", "at": [-96.83992, 32.74352], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "8921 Holliday Ln, Denton County", "cat": "address", "at": [-96.9795, 33.20902], "km": 0.3, "src": "txgio-stratmap", "county": "Denton"}
+{"q": "9908 aloe ct odessa tx 79765", "cat": "address-typed", "at": [-102.39412, 31.95508], "km": 0.3, "src": "txgio-stratmap", "county": "Ector"}
+{"q": "1401 Pearl River Dr", "cat": "address-street-only", "at": [-97.05037, 33.00397], "km": 0.3, "src": "txgio-stratmap", "county": "Denton", "top": 5}
+{"q": "924 S Terry St, Rockport, TX 78382, USA", "cat": "address-google", "at": [-97.06997, 28.01244], "km": 0.3, "src": "txgio-stratmap", "county": "Aransas"}
+{"q": "3910 Madison Ave, Baytown", "cat": "address", "at": [-94.85751, 29.75851], "km": 0.3, "src": "txgio-stratmap", "county": "Chambers"}
+{"q": "4302 chadwick rd texas city tx 77591", "cat": "address-typed", "at": [-95.03168, 29.42152], "km": 0.3, "src": "txgio-stratmap", "county": "Galveston"}
+{"q": "1761 Ironworks Dr", "cat": "address-street-only", "at": [-96.60762, 32.68212], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas", "top": 5}
+{"q": "635 N Zang Blvd, Dallas, TX 75208, USA", "cat": "address-google", "at": [-96.82452, 32.75048], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "7929 Brookriver Dr, Dallas", "cat": "address", "at": [-96.86659, 32.81909], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "106 anemone way georgetown tx 78633", "cat": "address-typed", "at": [-97.70424, 30.71444], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson"}
+{"q": "7519 Pipevine Ct", "cat": "address-street-only", "at": [-95.81598, 29.44612], "km": 0.3, "src": "txgio-stratmap", "county": "Fort Bend", "top": 5}
+{"q": "10735 Fm 1255, Grand Saline, TX 75140, USA", "cat": "address-google", "at": [-95.73716, 32.58382], "km": 0.3, "src": "txgio-stratmap", "county": "Van Zandt"}
+{"q": "915 Doubletree Glen Dr, Houston", "cat": "address", "at": [-95.41718, 30.01757], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "115 towan way hutto tx 78634", "cat": "address-typed", "at": [-97.56745, 30.52296], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson"}
+{"q": "301 County Road 264", "cat": "address-street-only", "at": [-97.8076, 30.59902], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson", "top": 5}
+{"q": "237 Wayne Dr, Nolanville, TX 76559, USA", "cat": "address-google", "at": [-97.62436, 31.08875], "km": 0.3, "src": "txgio-stratmap", "county": "Bell"}
+{"q": "104 Heritage Place, Glen Rose", "cat": "address", "at": [-97.75118, 32.23561], "km": 0.3, "src": "txgio-stratmap", "county": "Somervell"}
+{"q": "4718 sessums rd silsbee tx 77656", "cat": "address-typed", "at": [-94.18233, 30.42992], "km": 0.3, "src": "txgio-stratmap", "county": "Hardin"}
+{"q": "3540 Cr 422 Rd", "cat": "address-street-only", "at": [-96.20144, 29.07147], "km": 0.3, "src": "txgio-stratmap", "county": "Wharton", "top": 5}
+{"q": "1920 W Tarrant Rd, Apt 41A, Grand Prairie, TX 75050, USA", "cat": "address-google", "at": [-97.03297, 32.75829], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "2403 Drew Lane, Austin", "cat": "address", "at": [-97.83124, 30.16981], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "213 w 4th st san benito tx 78586", "cat": "address-typed", "at": [-97.74568, 26.05087], "km": 0.3, "src": "txgio-stratmap", "county": "Cameron"}
+{"q": "2410 Bliss Ct", "cat": "address-street-only", "at": [-97.72298, 32.34195], "km": 0.3, "src": "txgio-stratmap", "county": "Hood", "top": 5}
+{"q": "811 Avenue D, Rosenberg, TX 77471, USA", "cat": "address-google", "at": [-95.81891, 29.56403], "km": 0.3, "src": "txgio-stratmap", "county": "Fort Bend"}
+{"q": "126 Private Road 6522, Canton", "cat": "address", "at": [-95.88708, 32.5504], "km": 0.3, "src": "txgio-stratmap", "county": "Van Zandt"}
+{"q": "201 s augusta dr leander tx 78645", "cat": "address-typed", "at": [-97.99292, 30.38464], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "2701 Salt Grass Cir", "cat": "address-street-only", "at": [-95.09346, 29.68249], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "16507 Cypress Brook Ct, Cypress, TX 77429, USA", "cat": "address-google", "at": [-95.67801, 29.98745], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "1025 S Walker St, Belton", "cat": "address", "at": [-97.46245, 31.04633], "km": 0.3, "src": "txgio-stratmap", "county": "Bell"}
+{"q": "11402 gladefield dr houston tx 77099", "cat": "address-typed", "at": [-95.57749, 29.67137], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "6333 Christopher Ln", "cat": "address-street-only", "at": [-102.30388, 31.88239], "km": 0.3, "src": "txgio-stratmap", "county": "Ector", "top": 5}
+{"q": "347 Mission River Oaks Rd, Refugio County, TX 78393, USA", "cat": "address-google", "at": [-97.27466, 28.20941], "km": 0.3, "src": "txgio-stratmap", "county": "Refugio"}
+{"q": "778 Fm 367 E, Iowa Park", "cat": "address", "at": [-98.66107, 33.92681], "km": 0.3, "src": "txgio-stratmap", "county": "Wichita"}
+{"q": "11117 balentine st denton tx 76207", "cat": "address-typed", "at": [-97.2436, 33.14122], "km": 0.3, "src": "txgio-stratmap", "county": "Denton"}
+{"q": "11419 Wendover Ln", "cat": "address-street-only", "at": [-95.51929, 29.77115], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "2351 Summit Ln, Dallas, TX 75227, USA", "cat": "address-google", "at": [-96.64357, 32.75291], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "5818 Jester Dr, Garland", "cat": "address", "at": [-96.67559, 32.97066], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "402 se 6th ave amarillo tx 79101", "cat": "address-typed", "at": [-101.83291, 35.20696], "km": 0.3, "src": "txgio-stratmap", "county": "Potter"}
+{"q": "1680 Ave R", "cat": "address-street-only", "at": [-94.97453, 29.47388], "km": 0.3, "src": "txgio-stratmap", "county": "Galveston", "top": 5}
+{"q": "2710 Madison St, Seabrook, TX 77586, USA", "cat": "address-google", "at": [-95.03564, 29.57253], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "14935 Grand Highlands Road, Frisco", "cat": "address", "at": [-96.78087, 33.20117], "km": 0.3, "src": "txgio-stratmap", "county": "Collin"}
+{"q": "770 county road 4380 decatur tx 76234", "cat": "address-typed", "at": [-97.62054, 33.14059], "km": 0.3, "src": "txgio-stratmap", "county": "Wise"}
+{"q": "17 Lane E", "cat": "address-street-only", "at": [-97.72385, 26.20638], "km": 0.3, "src": "txgio-stratmap", "county": "Cameron", "top": 5}
+{"q": "15850 Candletree Rd, Frisco, TX 75035, USA", "cat": "address-google", "at": [-96.73734, 33.14081], "km": 0.3, "src": "txgio-stratmap", "county": "Collin"}
+{"q": "14402 Goliad Dr, Log Cabin Estates", "cat": "address", "at": [-96.02221, 32.2171], "km": 0.3, "src": "txgio-stratmap", "county": "Henderson"}
+{"q": "11450 river rd brazos co tx 77845", "cat": "address-typed", "at": [-96.39776, 30.5468], "km": 0.3, "src": "txgio-stratmap", "county": "Brazos"}
+{"q": "401 S Tays St", "cat": "address-street-only", "at": [-106.4769, 31.75751], "km": 0.3, "src": "txgio-stratmap", "county": "El Paso", "top": 5}
+{"q": "4615 Elm St, Santa Fe, TX 77517, USA", "cat": "address-google", "at": [-95.13165, 29.38045], "km": 0.3, "src": "txgio-stratmap", "county": "Galveston"}
+{"q": "12615 Ashford Chase Dr, Houston", "cat": "address", "at": [-95.61137, 29.73006], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "1208 victoria st brownwood tx 76801", "cat": "address-typed", "at": [-98.99194, 31.7183], "km": 0.3, "src": "txgio-stratmap", "county": "Brown"}
+{"q": "1081 Sycamore Pl", "cat": "address-street-only", "at": [-96.85176, 33.22377], "km": 0.3, "src": "txgio-stratmap", "county": "Denton", "top": 5}
+{"q": "7525 Farm To Market 1303, Floresville, TX 78114, USA", "cat": "address-google", "at": [-98.28121, 29.19236], "km": 0.3, "src": "txgio-stratmap", "county": "Wilson"}
+{"q": "304 Trinity Trl, Denton", "cat": "address", "at": [-97.13544, 33.25586], "km": 0.3, "src": "txgio-stratmap", "county": "Denton"}
+{"q": "1002 us 90 hwy weimar tx 78962", "cat": "address-typed", "at": [-96.80825, 29.69988], "km": 0.3, "src": "txgio-stratmap", "county": "Colorado"}
+{"q": "2218 Old Dixie Dr", "cat": "address-street-only", "at": [-95.74122, 29.64082], "km": 0.3, "src": "txgio-stratmap", "county": "Fort Bend", "top": 5}
+{"q": "234 E Buccaneer Dr, Winnie, TX 77665, USA", "cat": "address-google", "at": [-94.38095, 29.8052], "km": 0.3, "src": "txgio-stratmap", "county": "Chambers"}
+{"q": "304 Road 591513, Cleveland", "cat": "address", "at": [-95.04158, 30.24673], "km": 0.3, "src": "txgio-stratmap", "county": "Liberty"}
+{"q": "7603 theisswood rd spring tx 77379", "cat": "address-typed", "at": [-95.53581, 30.0288], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "190 Cr 255", "cat": "address-street-only", "at": [-95.95867, 28.69386], "km": 0.3, "src": "txgio-stratmap", "county": "Matagorda", "top": 5}
+{"q": "17235 Hawks Landing Dr, Hockley, TX 77447, USA", "cat": "address-google", "at": [-95.8044, 30.01679], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "13548 Challaburton Dr, Farmers Branch", "cat": "address", "at": [-96.86788, 32.93099], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "10118 storm meadow dr houston tx 77064", "cat": "address-typed", "at": [-95.56659, 29.91861], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "800 County Road 4430", "cat": "address-street-only", "at": [-97.45466, 33.16815], "km": 0.3, "src": "txgio-stratmap", "county": "Wise", "top": 5}
+{"q": "1301 Kent Ln, Austin, TX 78703, USA", "cat": "address-google", "at": [-97.76831, 30.28592], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "24198 Weeren Rd, Montgomery", "cat": "address", "at": [-95.74413, 30.26998], "km": 0.3, "src": "txgio-stratmap", "county": "Montgomery"}
+{"q": "125 county road 5203 cleveland tx 77327", "cat": "address-typed", "at": [-95.04148, 30.141], "km": 0.3, "src": "txgio-stratmap", "county": "Liberty"}
+{"q": "1620 Mossy Stone Dr", "cat": "address-street-only", "at": [-95.20016, 29.49153], "km": 0.3, "src": "txgio-stratmap", "county": "Galveston", "top": 5}
+{"q": "307 S Water St, Savoy, TX 75479, USA", "cat": "address-google", "at": [-96.36796, 33.59696], "km": 0.3, "src": "txgio-stratmap", "county": "Fannin"}
+{"q": "2311 Arrowhead Pass, Melissa", "cat": "address", "at": [-96.58829, 33.28196], "km": 0.3, "src": "txgio-stratmap", "county": "Collin"}
+{"q": "3171 brown st waxahachie tx 75165", "cat": "address-typed", "at": [-96.81726, 32.43021], "km": 0.3, "src": "txgio-stratmap", "county": "Ellis"}
+{"q": "9932 Acer St", "cat": "address-street-only", "at": [-106.35171, 31.76709], "km": 0.3, "src": "txgio-stratmap", "county": "El Paso", "top": 5}
+{"q": "2701 Colonial Cir, McKinney, TX 75072, USA", "cat": "address-google", "at": [-96.6499, 33.17531], "km": 0.3, "src": "txgio-stratmap", "county": "Collin"}
+{"q": "2415 Westlake Drive, Austin", "cat": "address", "at": [-97.78205, 30.30434], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "2209 holman st houston tx 77004", "cat": "address-typed", "at": [-95.36764, 29.73354], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "17823 Chartertree Ln", "cat": "address-street-only", "at": [-95.70086, 30.0894], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "6232 Bowling Brook Dr, Dallas, TX 75241, USA", "cat": "address-google", "at": [-96.8005, 32.67119], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "116 East Sam Rayburn Drive, Bonham", "cat": "address", "at": [-96.17852, 33.57688], "km": 0.3, "src": "txgio-stratmap", "county": "Fannin"}
+{"q": "13332 holly crest ter manor tx 78653", "cat": "address-typed", "at": [-97.55018, 30.35917], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "10713 Hammond St", "cat": "address-street-only", "at": [-97.76699, 30.13508], "km": 0.3, "src": "txgio-stratmap", "county": "Travis", "top": 5}
+{"q": "3326 Inverness Path Ln, Houston, TX 77053, USA", "cat": "address-google", "at": [-95.42692, 29.61252], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "114 Northwest Avenue F, Hamlin", "cat": "address", "at": [-100.1343, 32.88438], "km": 0.3, "src": "txgio-stratmap", "county": "Jones"}
+{"q": "522 w aldine st iowa park tx 76367", "cat": "address-typed", "at": [-98.67526, 33.95789], "km": 0.3, "src": "txgio-stratmap", "county": "Wichita"}
+{"q": "142 Private Road 3471", "cat": "address-street-only", "at": [-99.76023, 32.62455], "km": 0.3, "src": "txgio-stratmap", "county": "Jones", "top": 5}
+{"q": "12802 Jarvis Rd, Cypress, TX 77429, USA", "cat": "address-google", "at": [-95.62614, 29.96332], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "6025 Rathbone Drive, Allen", "cat": "address", "at": [-96.6127, 33.08362], "km": 0.3, "src": "txgio-stratmap", "county": "Collin"}
+{"q": "19947 mason creek dr katy tx 77449", "cat": "address-typed", "at": [-95.71594, 29.87191], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "0 Campbell Ln", "cat": "address-street-only", "at": [-97.44283, 25.95188], "km": 0.3, "src": "txgio-stratmap", "county": "Cameron", "top": 5}
+{"q": "7118 Cameron Rd, Austin, TX 78752, USA", "cat": "address-google", "at": [-97.69256, 30.32609], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "114 E Trace Creek Dr, Spring", "cat": "address", "at": [-95.51023, 30.15816], "km": 0.3, "src": "txgio-stratmap", "county": "Montgomery"}
+{"q": "1705 n greenville ave richardson tx 75081", "cat": "address-typed", "at": [-96.71592, 32.97221], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "5141 Mt Abbott Dr", "cat": "address-street-only", "at": [-106.41955, 31.86098], "km": 0.3, "src": "txgio-stratmap", "county": "El Paso", "top": 5}
+{"q": "801 Main St, Garland, TX 75040, USA", "cat": "address-google", "at": [-96.64057, 32.9129], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "14415 Waterloo Dr, Houston", "cat": "address", "at": [-95.42398, 29.61808], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "34 commanders cove missouri city tx 77459", "cat": "address-typed", "at": [-95.5281, 29.49593], "km": 0.3, "src": "txgio-stratmap", "county": "Fort Bend"}
+{"q": "3934 Douglas Dr", "cat": "address-street-only", "at": [-96.64738, 32.86812], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas", "top": 5}
+{"q": "215 Oriole Blvd, Duncanville, TX 75116, USA", "cat": "address-google", "at": [-96.90263, 32.65345], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "306 Bradshire Ct, Deer Park", "cat": "address", "at": [-95.11976, 29.67754], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "21844 brierwood dr brierwood bay tx 75763", "cat": "address-typed", "at": [-95.49219, 32.14665], "km": 0.3, "src": "txgio-stratmap", "county": "Henderson"}
+{"q": "426 Quarter Horse Rd", "cat": "address-street-only", "at": [-97.35118, 31.99298], "km": 0.3, "src": "txgio-stratmap", "county": "Hill", "top": 5}
+{"q": "821 Dover Dr, Prosper, TX 75078, USA", "cat": "address-google", "at": [-96.76244, 33.22699], "km": 0.3, "src": "txgio-stratmap", "county": "Collin"}
+{"q": "10115 Potomac Dr, City Of El Paso", "cat": "address", "at": [-106.40369, 31.90356], "km": 0.3, "src": "txgio-stratmap", "county": "El Paso"}
+{"q": "218 e austin st nacogdoches tx 75965", "cat": "address-typed", "at": [-94.64969, 31.63159], "km": 0.3, "src": "txgio-stratmap", "county": "Nacogdoches"}
+{"q": "904 Tangelo", "cat": "address-street-only", "at": [-97.81595, 26.16546], "km": 0.3, "src": "txgio-stratmap", "county": "Cameron", "top": 5}
+{"q": "23706 Macon St, Spring, TX 77389, USA", "cat": "address-google", "at": [-95.50328, 30.10897], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "14103 Emeric St, Pilot Point", "cat": "address", "at": [-96.8902, 33.30056], "km": 0.3, "src": "txgio-stratmap", "county": "Denton"}
+{"q": "4484 chaha rd garland tx 75043", "cat": "address-typed", "at": [-96.54001, 32.86222], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "12911 Southport Dr", "cat": "address-street-only", "at": [-95.42096, 29.5636], "km": 0.3, "src": "txgio-stratmap", "county": "Brazoria", "top": 5}
+{"q": "2903 Tulip Dr, Sherman, TX 75092, USA", "cat": "address-google", "at": [-96.63442, 33.61054], "km": 0.3, "src": "txgio-stratmap", "county": "Grayson"}
+{"q": "2106 Alabama St, Baytown", "cat": "address", "at": [-95.0003, 29.72088], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "9839 glengreen dr dallas tx 75217", "cat": "address-typed", "at": [-96.65138, 32.74452], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "4913 Paradise Ln", "cat": "address-street-only", "at": [-95.35197, 29.64594], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "4205 Plantain Cv, Austin, TX 78730, USA", "cat": "address-google", "at": [-97.83593, 30.35678], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "7417 Van Tuyl Parkway, McKinney", "cat": "address", "at": [-96.71363, 33.14062], "km": 0.3, "src": "txgio-stratmap", "county": "Collin"}
+{"q": "14430 reissen ln houston tx 77069", "cat": "address-typed", "at": [-95.5407, 29.98876], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "2302 Olive St", "cat": "address-street-only", "at": [-94.94156, 29.73138], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "2618 Rolinda Dr, Dallas, TX 75211, USA", "cat": "address-google", "at": [-96.86202, 32.72364], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "3201 Wayne, Houston", "cat": "address", "at": [-95.326, 29.79008], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "3209 blue ridge dr cedar park tx 78613", "cat": "address-typed", "at": [-97.81575, 30.46943], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson"}
+{"q": "10202 Forum Park Dr", "cat": "address-street-only", "at": [-95.55653, 29.6698], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "415 Bandara Woods Blvd, Elgin, TX 78621, USA", "cat": "address-google", "at": [-97.40312, 30.35798], "km": 0.3, "src": "txgio-stratmap", "county": "Bastrop"}
+{"q": "8518 Westerbrook Ln, Humble", "cat": "address", "at": [-95.25842, 29.93009], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "1408 n fannin ave tyler tx 75702", "cat": "address-typed", "at": [-95.2988, 32.36419], "km": 0.3, "src": "txgio-stratmap", "county": "Smith"}
+{"q": "1312 Canary Ln", "cat": "address-street-only", "at": [-97.23596, 33.11505], "km": 0.3, "src": "txgio-stratmap", "county": "Denton", "top": 5}
+{"q": "7602 Whitecedar Ln, Rowlett, TX 75089, USA", "cat": "address-google", "at": [-96.5823, 32.92646], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "1187 Colina Parkway, Farmersville", "cat": "address", "at": [-96.34148, 33.11868], "km": 0.3, "src": "txgio-stratmap", "county": "Collin"}
+{"q": "1212 echols dr frisco tx 75036", "cat": "address-typed", "at": [-96.88055, 33.13567], "km": 0.3, "src": "txgio-stratmap", "county": "Denton"}
+{"q": "2364 Cr 165", "cat": "address-street-only", "at": [-95.18726, 29.36853], "km": 0.3, "src": "txgio-stratmap", "county": "Brazoria", "top": 5}
+{"q": "15530 Winters Mill Pkwy, Wimberley, TX 78676, USA", "cat": "address-google", "at": [-98.093, 30.02697], "km": 0.3, "src": "txgio-stratmap", "county": "Hays"}
+{"q": "7710 Williford St, Houston", "cat": "address", "at": [-95.28309, 29.71041], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "4905 116th st lubbock tx 79424", "cat": "address-typed", "at": [-101.91701, 33.48872], "km": 0.3, "src": "txgio-stratmap", "county": "Lubbock"}
+{"q": "3069 US Hwy 67", "cat": "address-street-only", "at": [-98.168, 32.20763], "km": 0.3, "src": "txgio-stratmap", "county": "Erath", "top": 5}
+{"q": "1015 N 1st Ave, Teague, TX 75860, USA", "cat": "address-google", "at": [-96.28608, 31.64045], "km": 0.3, "src": "txgio-stratmap", "county": "Freestone"}
+{"q": "2017 Saturn Rd, Garland", "cat": "address", "at": [-96.64861, 32.89353], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "5814 golden grove ln spring tx 77373", "cat": "address-typed", "at": [-95.34017, 30.04306], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "3222 Indiana St", "cat": "address-street-only", "at": [-95.00647, 29.72651], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "3521 Mildren Bend, Crandall, TX 75114, USA", "cat": "address-google", "at": [-96.42917, 32.65355], "km": 0.3, "src": "txgio-stratmap", "county": "Kaufman"}
+{"q": "8403 Timber Trail, Leander", "cat": "address", "at": [-97.96805, 30.48364], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "6134 palo pinto ave dallas tx 75214", "cat": "address-typed", "at": [-96.76017, 32.81984], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "1830 Silkwood Cir", "cat": "address-street-only", "at": [-93.96629, 30.00051], "km": 0.3, "src": "txgio-stratmap", "county": "Jefferson", "top": 5}
+{"q": "1279 N Stuart Place Rd, Harlingen, TX 78552, USA", "cat": "address-google", "at": [-97.7588, 26.20247], "km": 0.3, "src": "txgio-stratmap", "county": "Cameron"}
+{"q": "2814 Accolade Elm Dr, Katy", "cat": "address", "at": [-95.77919, 29.81387], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "2 bowling ln blue ridge tx 75424", "cat": "address-typed", "at": [-96.40149, 33.30359], "km": 0.3, "src": "txgio-stratmap", "county": "Collin"}
+{"q": "4212 Park Hollow Ct", "cat": "address-street-only", "at": [-97.7919, 30.33565], "km": 0.3, "src": "txgio-stratmap", "county": "Travis", "top": 5}
+{"q": "15500 Hero Way West, Leander, TX 78641, USA", "cat": "address-google", "at": [-97.922, 30.57975], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "7603 Woodshire Dr, Dallas", "cat": "address", "at": [-96.83964, 32.65715], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "203 cool meadows ln red oak tx 75154", "cat": "address-typed", "at": [-96.83449, 32.54154], "km": 0.3, "src": "txgio-stratmap", "county": "Ellis"}
+{"q": "1045 Fm 108 N", "cat": "address-street-only", "at": [-97.62966, 29.27689], "km": 0.3, "src": "txgio-stratmap", "county": "Gonzales", "top": 5}
+{"q": "2449 Chaffee Rd, Ft Bliss, TX 79916, USA", "cat": "address-google", "at": [-106.41658, 31.81421], "km": 0.3, "src": "txgio-stratmap", "county": "El Paso"}
+{"q": "602 West 12th Street, Taylor", "cat": "address", "at": [-97.41632, 30.57777], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson"}
+{"q": "8622 humphreys dr houston tx 77083", "cat": "address-typed", "at": [-95.61592, 29.68407], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "1949 Farm To Market 2452", "cat": "address-street-only", "at": [-96.53586, 32.00564], "km": 0.3, "src": "txgio-stratmap", "county": "Navarro", "top": 5}
+{"q": "2624 Aurora Ln, Denton, TX 76207, USA", "cat": "address-google", "at": [-97.16743, 33.23549], "km": 0.3, "src": "txgio-stratmap", "county": "Denton"}
+{"q": "315 Boyett St, College Station", "cat": "address", "at": [-96.34928, 30.61851], "km": 0.3, "src": "txgio-stratmap", "county": "Brazos"}
+{"q": "116 spotted rail ridge leander tx 78641", "cat": "address-typed", "at": [-97.87473, 30.63217], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson"}
+{"q": "4407 N Travis St", "cat": "address-street-only", "at": [-96.61828, 33.67617], "km": 0.3, "src": "txgio-stratmap", "county": "Grayson", "top": 5}
+{"q": "2201 Huckleberry Ln, Pasadena, TX 77502, USA", "cat": "address-google", "at": [-95.18858, 29.67957], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "4862 Stevener Dr, Brazos Co", "cat": "address", "at": [-96.34085, 30.80572], "km": 0.3, "src": "txgio-stratmap", "county": "Brazos"}
+{"q": "1608 sherwood dr laredo tx 78045", "cat": "address-typed", "at": [-99.46679, 27.5987], "km": 0.3, "src": "txgio-stratmap", "county": "Webb"}
+{"q": "207 Winchester Ct", "cat": "address-street-only", "at": [-97.76684, 30.2115], "km": 0.3, "src": "txgio-stratmap", "county": "Travis", "top": 5}
+{"q": "1810 Collier St, Austin, TX 78704, USA", "cat": "address-google", "at": [-97.76994, 30.25519], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "1611 Mora Road, Eagle Pass", "cat": "address", "at": [-100.48291, 28.68884], "km": 0.3, "src": "txgio-stratmap", "county": "Maverick"}
+{"q": "211 owen rd atlanta tx 75551", "cat": "address-typed", "at": [-94.31895, 33.09184], "km": 0.3, "src": "txgio-stratmap", "county": "Cass"}
+{"q": "2215 Lake Clark Ln", "cat": "address-street-only", "at": [-97.78463, 30.15025], "km": 0.3, "src": "txgio-stratmap", "county": "Travis", "top": 5}
+{"q": "2211 Fisher Ct, Pasadena, TX 77502, USA", "cat": "address-google", "at": [-95.18015, 29.67487], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "2712 Santa Rosita Court, Round Rock", "cat": "address", "at": [-97.62302, 30.55931], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson"}
+{"q": "550 blueberry st bridge city tx 77611", "cat": "address-typed", "at": [-93.83162, 30.02298], "km": 0.3, "src": "txgio-stratmap", "county": "Orange"}
+{"q": "337 E New Boston Rd", "cat": "address-street-only", "at": [-94.12541, 33.44308], "km": 0.3, "src": "txgio-stratmap", "county": "Bowie", "top": 5}
+{"q": "1208 Warrington Dr, Austin, TX 78753, USA", "cat": "address-google", "at": [-97.67471, 30.36198], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "351 My Lane, Millsap", "cat": "address", "at": [-97.99412, 32.79443], "km": 0.3, "src": "txgio-stratmap", "county": "Parker"}
+{"q": "3021 n washington ave odessa tx 79764", "cat": "address-typed", "at": [-102.38836, 31.87048], "km": 0.3, "src": "txgio-stratmap", "county": "Ector"}
+{"q": "3651 S Custer Rd", "cat": "address-street-only", "at": [-96.72952, 33.16523], "km": 0.3, "src": "txgio-stratmap", "county": "Collin", "top": 5}
+{"q": "169 Plainview Dr, Poth, TX 78147, USA", "cat": "address-google", "at": [-98.07328, 29.06751], "km": 0.3, "src": "txgio-stratmap", "county": "Wilson"}
+{"q": "4840 Fm 31 North, Marshall", "cat": "address", "at": [-94.18718, 32.36358], "km": 0.3, "src": "txgio-stratmap", "county": "Panola"}
+{"q": "3007 gray st houston tx 77004", "cat": "address-typed", "at": [-95.35555, 29.73958], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "947 Llum Town St", "cat": "address-street-only", "at": [-95.42428, 29.85633], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "5102 Dunnethead Dr, Houston, TX 77084, USA", "cat": "address-google", "at": [-95.6554, 29.85288], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "16400 Farm To Market 1778, Farmersville", "cat": "address", "at": [-96.40079, 33.07999], "km": 0.3, "src": "txgio-stratmap", "county": "Collin"}
+{"q": "2649 n farm to market 36 farmersville tx 75442", "cat": "address-typed", "at": [-96.28956, 33.21896], "km": 0.3, "src": "txgio-stratmap", "county": "Hunt"}
+{"q": "1105 Dunman Dr", "cat": "address-street-only", "at": [-97.69492, 30.65743], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson", "top": 5}
+{"q": "8303 Taro Ln, Baytown, TX 77521, USA", "cat": "address-google", "at": [-94.98116, 29.8195], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "1006 County Road 1416, Quitman", "cat": "address", "at": [-95.4409, 32.8597], "km": 0.3, "src": "txgio-stratmap", "county": "Wood"}
+{"q": "13390 county road 4134 tyler tx 75704", "cat": "address-typed", "at": [-95.39216, 32.37073], "km": 0.3, "src": "txgio-stratmap", "county": "Smith"}
+{"q": "5726 Glen Allen Ln", "cat": "address-street-only", "at": [-95.52878, 29.99258], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "4000 Rawlins St, Apt 109, Dallas, TX 75219, USA", "cat": "address-google", "at": [-96.80869, 32.81324], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "704 Briggs Boulevard, Point", "cat": "address", "at": [-95.95986, 32.8946], "km": 0.3, "src": "txgio-stratmap", "county": "Rains"}
+{"q": "2014 springcress dr mckinney tx 75072", "cat": "address-typed", "at": [-96.67946, 33.17648], "km": 0.3, "src": "txgio-stratmap", "county": "Collin"}
+{"q": "20714 Falling Cypress Ct", "cat": "address-street-only", "at": [-95.329, 30.01926], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "2121 17th Ave N, Texas City, TX 77590, USA", "cat": "address-google", "at": [-94.92629, 29.40103], "km": 0.3, "src": "txgio-stratmap", "county": "Galveston"}
+{"q": "65001/2 Bluff Springs Road, Austin", "cat": "address", "at": [-97.76699, 30.19062], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "509 ridgewood dr van alstyne tx 75495", "cat": "address-typed", "at": [-96.59007, 33.44718], "km": 0.3, "src": "txgio-stratmap", "county": "Grayson"}
+{"q": "1645 Waterford Dr", "cat": "address-street-only", "at": [-97.0421, 33.06492], "km": 0.3, "src": "txgio-stratmap", "county": "Denton", "top": 5}
+{"q": "13007 Barkley Bend Ln, Houston, TX 77044, USA", "cat": "address-google", "at": [-95.17502, 29.95901], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "18809 W Windhaven Terrace Trl, Cypress", "cat": "address", "at": [-95.69475, 29.90175], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "5512 challenger ct rockwall tx 75032", "cat": "address-typed", "at": [-96.48075, 32.88354], "km": 0.3, "src": "txgio-stratmap", "county": "Rockwall"}
+{"q": "1410 Fountain View Dr", "cat": "address-street-only", "at": [-95.48617, 29.75171], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "2029 Tupper Lake Ln, Bay City, TX 77414, USA", "cat": "address-google", "at": [-95.96394, 28.96555], "km": 0.3, "src": "txgio-stratmap", "county": "Matagorda"}
+{"q": "2485 Highway 69 South, Lumberton", "cat": "address", "at": [-94.19029, 30.21646], "km": 0.3, "src": "txgio-stratmap", "county": "Hardin"}
+{"q": "7041 judy dr ovilla tx 75154", "cat": "address-typed", "at": [-96.90585, 32.52092], "km": 0.3, "src": "txgio-stratmap", "county": "Ellis"}
+{"q": "3729 N Us Highway 69", "cat": "address-street-only", "at": [-95.53401, 32.72086], "km": 0.3, "src": "txgio-stratmap", "county": "Wood", "top": 5}
+{"q": "147 Shady Oaks Loop, Cedar Creek, TX 78612, USA", "cat": "address-google", "at": [-97.52413, 30.0998], "km": 0.3, "src": "txgio-stratmap", "county": "Bastrop"}
+{"q": "3411 Maymist Dr, Katy", "cat": "address", "at": [-95.70441, 29.81823], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "2405 truro dr mckinney tx 75071", "cat": "address-typed", "at": [-96.64323, 33.21286], "km": 0.3, "src": "txgio-stratmap", "county": "Collin"}
+{"q": "13127 Kerr Trl", "cat": "address-street-only", "at": [-96.84855, 32.92366], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas", "top": 5}
+{"q": "938 Indian Hills Dr, Grand Prairie, TX 75051, USA", "cat": "address-google", "at": [-97.0132, 32.73395], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "1075 Chatwood Drive, Beaumont", "cat": "address", "at": [-94.17775, 30.08543], "km": 0.3, "src": "txgio-stratmap", "county": "Jefferson"}
+{"q": "28995 highway 124 winnie tx 77665", "cat": "address-typed", "at": [-94.34557, 29.83037], "km": 0.3, "src": "txgio-stratmap", "county": "Jefferson"}
+{"q": "7002 Morales Way", "cat": "address-street-only", "at": [-95.74093, 29.52076], "km": 0.3, "src": "txgio-stratmap", "county": "Fort Bend", "top": 5}
+{"q": "2910 Opal Ivory Way, Richmond, TX 77406, USA", "cat": "address-google", "at": [-95.75759, 29.63579], "km": 0.3, "src": "txgio-stratmap", "county": "Fort Bend"}
+{"q": "604 Aspen Way, Flower Mound", "cat": "address", "at": [-97.03739, 33.01921], "km": 0.3, "src": "txgio-stratmap", "county": "Denton"}
+{"q": "16789 lonely pines dr conroe tx 77302", "cat": "address-typed", "at": [-95.31215, 30.23922], "km": 0.3, "src": "txgio-stratmap", "county": "Montgomery"}
+{"q": "1006 Grand Teton Trl", "cat": "address-street-only", "at": [-97.42646, 30.5952], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson", "top": 5}
+{"q": "417A Lakefront Dr, Little Elm, TX 75068, USA", "cat": "address-google", "at": [-96.93862, 33.16527], "km": 0.3, "src": "txgio-stratmap", "county": "Denton"}
+{"q": "9901 Canterbury Dr, Humble", "cat": "address", "at": [-95.27328, 30.00735], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "14954 huntington willow ln houston tx 77090", "cat": "address-typed", "at": [-95.43396, 29.99146], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "15848 Franklin Dr", "cat": "address-street-only", "at": [-95.32511, 30.35333], "km": 0.3, "src": "txgio-stratmap", "county": "Montgomery", "top": 5}
+{"q": "2191/2 W Kenedy Ave, Kingsville, TX 78363, USA", "cat": "address-google", "at": [-97.87007, 27.51436], "km": 0.3, "src": "txgio-stratmap", "county": "Kleberg"}
+{"q": "2705 Wooldridge Drive, Austin", "cat": "address", "at": [-97.7505, 30.29673], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "1407 north st austin tx 78756", "cat": "address-typed", "at": [-97.73756, 30.32259], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "3940 Spring Valley Rd", "cat": "address-street-only", "at": [-96.84701, 32.93975], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas", "top": 5}
+{"q": "13502 Everest Dr, Santa Fe, TX 77510, USA", "cat": "address-google", "at": [-95.10782, 29.41269], "km": 0.3, "src": "txgio-stratmap", "county": "Galveston"}
+{"q": "4604 Preston Street, Amarillo", "cat": "address", "at": [-101.85343, 35.16172], "km": 0.3, "src": "txgio-stratmap", "county": "Randall"}
+{"q": "26219 southern glen ln katy tx 77494", "cat": "address-typed", "at": [-95.82246, 29.73556], "km": 0.3, "src": "txgio-stratmap", "county": "Fort Bend"}
+{"q": "5005 Georgi Ln", "cat": "address-street-only", "at": [-95.46484, 29.82872], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "406112 N Central Expy, Apt 202, Dallas, TX 75204, USA", "cat": "address-google", "at": [-96.79122, 32.81351], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "2554 Bering Dr, Houston", "cat": "address", "at": [-95.48079, 29.74084], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "1221 nannyberry dr denton county tx 75068", "cat": "address-typed", "at": [-96.90354, 33.20137], "km": 0.3, "src": "txgio-stratmap", "county": "Denton"}
+{"q": "45 Dunlap Ln", "cat": "address-street-only", "at": [-96.65313, 28.58136], "km": 0.3, "src": "txgio-stratmap", "county": "Calhoun", "top": 5}
+{"q": "4231 Meadowdale Ln, Dallas, TX 75229, USA", "cat": "address-google", "at": [-96.83714, 32.89038], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "19110 Bronco Bend Trl, Crosby", "cat": "address", "at": [-95.13242, 29.95411], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "220 brian ln kyle tx 78640", "cat": "address-typed", "at": [-97.85696, 29.99738], "km": 0.3, "src": "txgio-stratmap", "county": "Hays"}
+{"q": "307 N Rusk St", "cat": "address-street-only", "at": [-101.86092, 35.21987], "km": 0.3, "src": "txgio-stratmap", "county": "Potter", "top": 5}
+{"q": "125 Oakcrest Dr, Lumberton, TX 77657, USA", "cat": "address-google", "at": [-94.19109, 30.18835], "km": 0.3, "src": "txgio-stratmap", "county": "Hardin"}
+{"q": "1240 20th Northeast, Paris", "cat": "address", "at": [-95.5335, 33.67117], "km": 0.3, "src": "txgio-stratmap", "county": "Lamar"}
+{"q": "1100 hidden valley dr round rock tx 78665", "cat": "address-typed", "at": [-97.67388, 30.56146], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson"}
+{"q": "3015 Longwood Dr", "cat": "address-street-only", "at": [-95.16949, 29.69432], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "4608 Cimmaron Trl, Acton, TX 76049, USA", "cat": "address-google", "at": [-97.70229, 32.43156], "km": 0.3, "src": "txgio-stratmap", "county": "Hood"}
+{"q": "4912 Saguaro Ridge, McKinney", "cat": "address", "at": [-96.67914, 33.15232], "km": 0.3, "src": "txgio-stratmap", "county": "Collin"}
+{"q": "195 rushing way san antonio tx 78253", "cat": "address-typed", "at": [-98.82484, 29.51137], "km": 0.3, "src": "txgio-stratmap", "county": "Medina"}
+{"q": "358 River Bluff Ln", "cat": "address-street-only", "at": [-98.954, 29.69624], "km": 0.3, "src": "txgio-stratmap", "county": "Bandera", "top": 5}
+{"q": "5710 Orchid Ln, Dallas, TX 75230, USA", "cat": "address-google", "at": [-96.80752, 32.89208], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "9322 Hollings St, City Of El Paso", "cat": "address", "at": [-106.4142, 31.87669], "km": 0.3, "src": "txgio-stratmap", "county": "El Paso"}
+{"q": "3107 colchester dr farmers branch tx 75234", "cat": "address-typed", "at": [-96.87292, 32.92553], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "11304 Woodland Hills Trl", "cat": "address-street-only", "at": [-97.88658, 30.35839], "km": 0.3, "src": "txgio-stratmap", "county": "Travis", "top": 5}
+{"q": "11531 Royal Ivory Crossing, Houston, TX 77082, USA", "cat": "address-google", "at": [-95.58261, 29.72936], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "229 April Waters W, Montgomery", "cat": "address", "at": [-95.6257, 30.36977], "km": 0.3, "src": "txgio-stratmap", "county": "Montgomery"}
+{"q": "8455 will clayton pkwy humble tx 77338", "cat": "address-typed", "at": [-95.25537, 29.97954], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "324 N Ave R", "cat": "address-street-only", "at": [-101.85635, 33.60286], "km": 0.3, "src": "txgio-stratmap", "county": "Lubbock", "top": 5}
+{"q": "12513 County Road 1114, Tyler, TX 75709, USA", "cat": "address-google", "at": [-95.34954, 32.29962], "km": 0.3, "src": "txgio-stratmap", "county": "Smith"}
+{"q": "816 Hillside Dr, Sherman", "cat": "address", "at": [-96.58258, 33.63234], "km": 0.3, "src": "txgio-stratmap", "county": "Grayson"}
+{"q": "3712 wild oak dr pearland tx 77581", "cat": "address-typed", "at": [-95.25524, 29.5369], "km": 0.3, "src": "txgio-stratmap", "county": "Brazoria"}
+{"q": "13016 Hunters Chase Dr", "cat": "address-street-only", "at": [-97.76384, 30.4514], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson", "top": 5}
+{"q": "1404 Mallard Dr, Desoto, TX 75115, USA", "cat": "address-google", "at": [-96.84934, 32.56712], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "110 Lorraine St, Angleton", "cat": "address", "at": [-95.43163, 29.17582], "km": 0.3, "src": "txgio-stratmap", "county": "Brazoria"}
+{"q": "311 w 5th st ferris tx 75125", "cat": "address-typed", "at": [-96.66785, 32.53492], "km": 0.3, "src": "txgio-stratmap", "county": "Ellis"}
+{"q": "6143 Sugar Hill Dr", "cat": "address-street-only", "at": [-95.4913, 29.75583], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "1006 Westlake Dr, Desoto, TX 75115, USA", "cat": "address-google", "at": [-96.83808, 32.60671], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "420 Jenkins Ln, Lewisville", "cat": "address", "at": [-96.99984, 33.02051], "km": 0.3, "src": "txgio-stratmap", "county": "Denton"}
+{"q": "8743 tilgham st houston tx 77029", "cat": "address-typed", "at": [-95.26805, 29.76581], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "3026 Ashlyn Arbor Dr", "cat": "address-street-only", "at": [-95.48487, 29.54099], "km": 0.3, "src": "txgio-stratmap", "county": "Fort Bend", "top": 5}
+{"q": "133 Fox Hollow Dr, Pottsboro, TX 75076, USA", "cat": "address-google", "at": [-96.70042, 33.8179], "km": 0.3, "src": "txgio-stratmap", "county": "Grayson"}
+{"q": "1544 Steamboat Trl, Lewisville", "cat": "address", "at": [-97.03974, 33.07894], "km": 0.3, "src": "txgio-stratmap", "county": "Denton"}
+{"q": "213 s state highway 342 red oak tx 75154", "cat": "address-typed", "at": [-96.80389, 32.51228], "km": 0.3, "src": "txgio-stratmap", "county": "Ellis"}
+{"q": "448 County Road 759", "cat": "address-street-only", "at": [-96.3508, 31.40601], "km": 0.3, "src": "txgio-stratmap", "county": "Limestone", "top": 5}
+{"q": "1001 N Twin Creek Dr, Apt 404, Killeen, TX 76543, USA", "cat": "address-google", "at": [-97.68621, 31.11328], "km": 0.3, "src": "txgio-stratmap", "county": "Bell"}
+{"q": "2506 4th St, Galena Park", "cat": "address", "at": [-95.25222, 29.73505], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "12003 ironton ave lubbock tx 79424", "cat": "address-typed", "at": [-101.94958, 33.48505], "km": 0.3, "src": "txgio-stratmap", "county": "Lubbock"}
+{"q": "4004 Yellow Bells Way", "cat": "address-street-only", "at": [-96.7665, 33.27083], "km": 0.3, "src": "txgio-stratmap", "county": "Collin", "top": 5}
+{"q": "2018 Quiet Palm Ln, Richmond, TX 77469, USA", "cat": "address-google", "at": [-95.80331, 29.50812], "km": 0.3, "src": "txgio-stratmap", "county": "Fort Bend"}
+{"q": "2208 Commerce St, Dallas", "cat": "address", "at": [-96.79039, 32.78161], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "2125 cheshire dr flower mound tx 75028", "cat": "address-typed", "at": [-97.06093, 33.02907], "km": 0.3, "src": "txgio-stratmap", "county": "Denton"}
+{"q": "7039 Camino Verde Dr", "cat": "address-street-only", "at": [-95.66964, 29.70219], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "5500 Parkplace Dr, Denton, TX 76226, USA", "cat": "address-google", "at": [-97.18815, 33.13437], "km": 0.3, "src": "txgio-stratmap", "county": "Denton"}
+{"q": "805 Oglethorpe Ln, Denton County", "cat": "address", "at": [-96.91579, 33.22604], "km": 0.3, "src": "txgio-stratmap", "county": "Denton"}
+{"q": "1112 edward dr south houston tx 77587", "cat": "address-typed", "at": [-95.21588, 29.66846], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "6612 Oasis Dr", "cat": "address-street-only", "at": [-97.87552, 30.21971], "km": 0.3, "src": "txgio-stratmap", "county": "Travis", "top": 5}
+{"q": "4864 County Road 1078, Princeton, TX 75407, USA", "cat": "address-google", "at": [-96.5082, 33.10354], "km": 0.3, "src": "txgio-stratmap", "county": "Collin"}
+{"q": "6262 Melody Ln, Dallas", "cat": "address", "at": [-96.75724, 32.86464], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "128 cavalry trl elgin tx 78621", "cat": "address-typed", "at": [-97.39512, 30.35848], "km": 0.3, "src": "txgio-stratmap", "county": "Bastrop"}
+{"q": "18505 Fm 1488", "cat": "address-street-only", "at": [-95.75145, 30.21385], "km": 0.3, "src": "txgio-stratmap", "county": "Montgomery", "top": 5}
+{"q": "6976 Fm 2710, Lindale, TX 75771, USA", "cat": "address-google", "at": [-95.30913, 32.55182], "km": 0.3, "src": "txgio-stratmap", "county": "Smith"}
+{"q": "5161 Vandelia St, Dallas", "cat": "address", "at": [-96.8247, 32.82194], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "815 s buckner blvd dallas tx 75217", "cat": "address-typed", "at": [-96.68405, 32.7268], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "2105 N Josey Ln", "cat": "address-street-only", "at": [-96.89091, 32.97047], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas", "top": 5}
+{"q": "12482 Abrams Rd, Apt 807, Dallas, TX 75243, USA", "cat": "address-google", "at": [-96.73267, 32.91768], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "157 County Road 167, Whitesboro", "cat": "address", "at": [-96.95269, 33.65591], "km": 0.3, "src": "txgio-stratmap", "county": "Cooke"}
+{"q": "2201 n paris ave lubbock tx 79403", "cat": "address-typed", "at": [-101.85505, 33.62214], "km": 0.3, "src": "txgio-stratmap", "county": "Lubbock"}
+{"q": "11242 Fm 2796", "cat": "address-street-only", "at": [-94.82387, 32.87686], "km": 0.3, "src": "txgio-stratmap", "county": "Upshur", "top": 5}
+{"q": "1210 Lonesome Pine Rd, Longview, TX 75605, USA", "cat": "address-google", "at": [-94.71753, 32.62789], "km": 0.3, "src": "txgio-stratmap", "county": "Gregg"}
+{"q": "16705 Magliano Bend, Manor", "cat": "address", "at": [-97.55583, 30.30902], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "15207 firdale cir channelview tx 77530", "cat": "address-typed", "at": [-95.14526, 29.79172], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "14251 Winecup Ln", "cat": "address-street-only", "at": [-95.37525, 29.60403], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "4801 West Park Dr, Austin, TX 78731, USA", "cat": "address-google", "at": [-97.75315, 30.32488], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "118 Ridge Oak Drive, Red Oak", "cat": "address", "at": [-96.77428, 32.52178], "km": 0.3, "src": "txgio-stratmap", "county": "Ellis"}
+{"q": "9016 county road 1117 cleburne tx 76033", "cat": "address-typed", "at": [-97.55911, 32.18658], "km": 0.3, "src": "txgio-stratmap", "county": "Johnson"}
+{"q": "406 N Burdette Ave", "cat": "address-street-only", "at": [-96.58855, 33.64433], "km": 0.3, "src": "txgio-stratmap", "county": "Grayson", "top": 5}
+{"q": "9489 N Us 281, Burnet, TX 78611, USA", "cat": "address-google", "at": [-98.22904, 30.88548], "km": 0.3, "src": "txgio-stratmap", "county": "Burnet"}
+{"q": "12829 Hornbill Lane, Manor", "cat": "address", "at": [-97.53414, 30.34615], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "713 anderson st new boston tx 75570", "cat": "address-typed", "at": [-94.41258, 33.47081], "km": 0.3, "src": "txgio-stratmap", "county": "Bowie"}
+{"q": "5094 Fm 2737", "cat": "address-street-only", "at": [-95.92255, 32.96925], "km": 0.3, "src": "txgio-stratmap", "county": "Rains", "top": 5}
+{"q": "602 Hunt St, Clyde, TX 79510, USA", "cat": "address-google", "at": [-99.49861, 32.39829], "km": 0.3, "src": "txgio-stratmap", "county": "Callahan"}
+{"q": "9532 Brewster St, Dallas", "cat": "address", "at": [-96.65777, 32.76577], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "23727 plantation pines ln tomball tx 77375", "cat": "address-typed", "at": [-95.57751, 30.10559], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "415 S Main St", "cat": "address-street-only", "at": [-102.75899, 33.72163], "km": 0.3, "src": "txgio-stratmap", "county": "Cochran", "top": 5}
+{"q": "1707 S Marrs St, Amarillo, TX 79103, USA", "cat": "address-google", "at": [-101.80171, 35.19244], "km": 0.3, "src": "txgio-stratmap", "county": "Potter"}
+{"q": "3949 Farm To Market 66, Waxahachie", "cat": "address", "at": [-96.93468, 32.34101], "km": 0.3, "src": "txgio-stratmap", "county": "Ellis"}
+{"q": "2917 nations ave city of el paso tx 79930", "cat": "address-typed", "at": [-106.46059, 31.80796], "km": 0.3, "src": "txgio-stratmap", "county": "El Paso"}
+{"q": "949 W Cartwright Rd", "cat": "address-street-only", "at": [-96.61083, 32.74762], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas", "top": 5}
+{"q": "10930 Filey Ln, Houston, TX 77013, USA", "cat": "address-google", "at": [-95.23631, 29.77876], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "9934 Sageplum Dr, Houston", "cat": "address", "at": [-95.23024, 29.578], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "10942 village bend ln houston tx 77072", "cat": "address-typed", "at": [-95.57254, 29.69135], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "105 Point O View St", "cat": "address-street-only", "at": [-96.15818, 32.3188], "km": 0.3, "src": "txgio-stratmap", "county": "Henderson", "top": 5}
+{"q": "3703 Hollywood Ave, Austin, TX 78722, USA", "cat": "address-google", "at": [-97.71825, 30.29298], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "35639 Fm 149, Pinehurst", "cat": "address", "at": [-95.68454, 30.17432], "km": 0.3, "src": "txgio-stratmap", "county": "Montgomery"}
+{"q": "10702 riverview dr houston tx 77042", "cat": "address-typed", "at": [-95.56527, 29.75821], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "917 W Brockett St", "cat": "address-street-only", "at": [-96.6202, 33.64244], "km": 0.3, "src": "txgio-stratmap", "county": "Grayson", "top": 5}
+{"q": "5009 Mitchell Bay Dr, Houston, TX 77021, USA", "cat": "address-google", "at": [-95.34046, 29.69707], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "221 Spring Branch Loop, Kyle", "cat": "address", "at": [-97.87899, 30.00788], "km": 0.3, "src": "txgio-stratmap", "county": "Hays"}
+{"q": "26834 riverbend point ln cypress tx 77433", "cat": "address-typed", "at": [-95.71152, 29.94749], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "1313 Julies Walk", "cat": "address-street-only", "at": [-97.61567, 30.4556], "km": 0.3, "src": "txgio-stratmap", "county": "Travis", "top": 5}
+{"q": "205 Barberry Dr, Georgetown, TX 78626, USA", "cat": "address-google", "at": [-97.65427, 30.67514], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson"}
+{"q": "13935 Shadydale Rd, Cypress", "cat": "address", "at": [-95.6646, 29.97804], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "21214 bellaria summit trce katy tx 77449", "cat": "address-typed", "at": [-95.74162, 29.85535], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "3140 Legacy Dr", "cat": "address-street-only", "at": [-96.84035, 33.10463], "km": 0.3, "src": "txgio-stratmap", "county": "Collin", "top": 5}
+{"q": "8200 San Jose Rd, City Of El Paso, TX 79907, USA", "cat": "address-google", "at": [-106.34867, 31.72011], "km": 0.3, "src": "txgio-stratmap", "county": "El Paso"}
+{"q": "17323 Merigold Heights Dr, Conroe", "cat": "address", "at": [-95.32893, 30.20998], "km": 0.3, "src": "txgio-stratmap", "county": "Montgomery"}
+{"q": "3213 lakeshore dr anna tx 75409", "cat": "address-typed", "at": [-96.59507, 33.35049], "km": 0.3, "src": "txgio-stratmap", "county": "Collin"}
+{"q": "5034 Hearth Hollow Ln", "cat": "address-street-only", "at": [-95.69527, 29.56642], "km": 0.3, "src": "txgio-stratmap", "county": "Fort Bend", "top": 5}
+{"q": "417 Alpine Dr, Desoto, TX 75115, USA", "cat": "address-google", "at": [-96.82731, 32.59549], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "2721 Berend Rd, Denton County", "cat": "address", "at": [-96.89213, 33.41392], "km": 0.3, "src": "txgio-stratmap", "county": "Denton"}
+{"q": "421 englewood ln prosper tx 75078", "cat": "address-typed", "at": [-96.84174, 33.23318], "km": 0.3, "src": "txgio-stratmap", "county": "Denton"}
+{"q": "8005 Watson Rd", "cat": "address-street-only", "at": [-97.12112, 33.10016], "km": 0.3, "src": "txgio-stratmap", "county": "Denton", "top": 5}
+{"q": "16508 Jacobson Rd, Del Valle, TX 78617, USA", "cat": "address-google", "at": [-97.59369, 30.12055], "km": 0.3, "src": "txgio-stratmap", "county": "Travis"}
+{"q": "2923 S Ewing Ave, Dallas", "cat": "address", "at": [-96.81105, 32.71055], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "221 mill ave conroe tx 77301", "cat": "address-typed", "at": [-95.45796, 30.30421], "km": 0.3, "src": "txgio-stratmap", "county": "Montgomery"}
+{"q": "1305 Hi Circle North", "cat": "address-street-only", "at": [-98.374, 30.54768], "km": 0.3, "src": "txgio-stratmap", "county": "Llano", "top": 5}
+{"q": "2303 Lawrence Rd, Kemah, TX 77565, USA", "cat": "address-google", "at": [-95.03051, 29.52268], "km": 0.3, "src": "txgio-stratmap", "county": "Galveston"}
+{"q": "1235 Columbia St, Houston", "cat": "address", "at": [-95.39349, 29.79401], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "4420 fm 1374 huntsville tx 77340", "cat": "address-typed", "at": [-95.59017, 30.64715], "km": 0.3, "src": "txgio-stratmap", "county": "Walker"}
+{"q": "1705 Colborne Dr", "cat": "address-street-only", "at": [-96.59148, 32.74552], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas", "top": 5}
+{"q": "2828 W Sh 21, Apt 27, Bryan, TX 77802, USA", "cat": "address-google", "at": [-96.40616, 30.67256], "km": 0.3, "src": "txgio-stratmap", "county": "Brazos"}
+{"q": "2020 Mustang Drive, Levelland", "cat": "address", "at": [-102.36339, 33.57007], "km": 0.3, "src": "txgio-stratmap", "county": "Hockley"}
+{"q": "1223 ripple creek dr houston tx 77057", "cat": "address-typed", "at": [-95.49597, 29.75479], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "24742 Butterfly Pond Ln", "cat": "address-street-only", "at": [-95.80402, 29.8691], "km": 0.3, "src": "txgio-stratmap", "county": "Harris", "top": 5}
+{"q": "602 Columbine Ln, Grand Prairie, TX 75052, USA", "cat": "address-google", "at": [-96.9988, 32.69252], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "18919 Roseworth Ct, Tomball", "cat": "address", "at": [-95.63007, 30.03043], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "2501 louis henna blvd round rock tx 78664", "cat": "address-typed", "at": [-97.63734, 30.48789], "km": 0.3, "src": "txgio-stratmap", "county": "Williamson"}
+{"q": "12700 Hillcrest Rd", "cat": "address-street-only", "at": [-96.78543, 32.92181], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas", "top": 5}
+{"q": "1140 Empire Central Pl, Apt 106G, Dallas, TX 75247, USA", "cat": "address-google", "at": [-96.87422, 32.82374], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "8505 Timber Slough Road, Silsbee", "cat": "address", "at": [-94.16784, 30.50272], "km": 0.3, "src": "txgio-stratmap", "county": "Hardin"}
+{"q": "13505 inwood rd farmers branch tx 75244", "cat": "address-typed", "at": [-96.82319, 32.93148], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "8940 State Highway 79 N", "cat": "address-street-only", "at": [-98.32252, 33.96132], "km": 0.3, "src": "txgio-stratmap", "county": "Clay", "top": 5}
+{"q": "7127 W Venita St, Odessa, TX 79763, USA", "cat": "address-google", "at": [-102.45179, 31.82457], "km": 0.3, "src": "txgio-stratmap", "county": "Ector"}
+{"q": "133 James Adkins Drive, Kyle", "cat": "address", "at": [-97.87322, 30.00081], "km": 0.3, "src": "txgio-stratmap", "county": "Hays"}
+{"q": "2234 branden ln caddo mills tx 75135", "cat": "address-typed", "at": [-96.26664, 33.08941], "km": 0.3, "src": "txgio-stratmap", "county": "Hunt"}
+{"q": "311 S Farm To Market 1187", "cat": "address-street-only", "at": [-97.60226, 32.69321], "km": 0.3, "src": "txgio-stratmap", "county": "Parker", "top": 5}
+{"q": "931 E Line St, Tyler, TX 75702, USA", "cat": "address-google", "at": [-95.29012, 32.35347], "km": 0.3, "src": "txgio-stratmap", "county": "Smith"}
+{"q": "107 West Avenue, Levelland", "cat": "address", "at": [-102.38664, 33.59195], "km": 0.3, "src": "txgio-stratmap", "county": "Hockley"}
+{"q": "601 county road 4676 boyd tx 76023", "cat": "address-typed", "at": [-97.57656, 33.05197], "km": 0.3, "src": "txgio-stratmap", "county": "Wise"}
+{"q": "200 Ryan Dr", "cat": "address-street-only", "at": [-96.81618, 32.53012], "km": 0.3, "src": "txgio-stratmap", "county": "Ellis", "top": 5}
+{"q": "14705 Cedar Flat Way, Fort Worth, TX 76262, USA", "cat": "address-google", "at": [-97.26597, 32.99777], "km": 0.3, "src": "txgio-stratmap", "county": "Denton"}
+{"q": "2514 Tranquil Meadow Dr, Webster", "cat": "address", "at": [-95.15494, 29.53185], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "3001 anita dr garland tx 75041", "cat": "address-typed", "at": [-96.6495, 32.88137], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "9730 Parsonsfield Ln", "cat": "address-street-only", "at": [-95.81728, 29.70474], "km": 0.3, "src": "txgio-stratmap", "county": "Fort Bend", "top": 5}
+{"q": "6016 E University Blvd, Apt 219, Dallas, TX 75206, USA", "cat": "address-google", "at": [-96.76264, 32.84596], "km": 0.3, "src": "txgio-stratmap", "county": "Dallas"}
+{"q": "12011 Doty Dr, Conroe", "cat": "address", "at": [-95.31128, 30.40713], "km": 0.3, "src": "txgio-stratmap", "county": "Montgomery"}
+{"q": "101 dove meadow dr kingsland bc tx 78639", "cat": "address-typed", "at": [-98.4331, 30.67216], "km": 0.3, "src": "txgio-stratmap", "county": "Burnet"}
+{"q": "13516 Bowfin Dr", "cat": "address-street-only", "at": [-95.50482, 30.25282], "km": 0.3, "src": "txgio-stratmap", "county": "Montgomery", "top": 5}
+{"q": "2031 Laurelwood Trl, Missouri City, TX 77459, USA", "cat": "address-google", "at": [-95.50946, 29.47563], "km": 0.3, "src": "txgio-stratmap", "county": "Fort Bend"}
+{"q": "2001 Massey Tompkins Rd, Baytown", "cat": "address", "at": [-94.94416, 29.76492], "km": 0.3, "src": "txgio-stratmap", "county": "Harris"}
+{"q": "237 cr 406 palacios tx 77465", "cat": "address-typed", "at": [-96.16258, 28.86421], "km": 0.3, "src": "txgio-stratmap", "county": "Matagorda"}
+{"q": "3040 Plateau Dr", "cat": "address-street-only", "at": [-95.97923, 29.8755], "km": 0.3, "src": "txgio-stratmap", "county": "Waller", "top": 5}

@@ -183,7 +183,7 @@ def validate_build(out_root: Path, region: str) -> None:
 
 
 def publish(out_root: Path, region: str, version: str | None, *, prune: bool = True, force: bool = False,
-            skip_validate: bool = False) -> None:
+            skip_validate: bool = False, live_checks: bool = True) -> None:
     region_dir = out_root / region
     if skip_validate:
         log.warning("--skip-validate: publishing %s without checking it", region)
@@ -233,7 +233,10 @@ def publish(out_root: Path, region: str, version: str | None, *, prune: bool = T
     log.info("live: %s -> %s", region, prefix)
     if prune:
         prune_versions(region, env, keep={prefix, *(r["path"] for r in previous)})
-    start_live_checks(f"published {prefix}")
+    if live_checks:
+        start_live_checks(f"published {prefix}")
+    else:
+        log.info("live checks not started (--no-live-checks): the deploy of the app that needs this data starts them")
 
 
 def start_live_checks(reason: str) -> None:
@@ -288,8 +291,10 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
     p.add_argument("--no-prune", action="store_true")
     p.add_argument("--force", action="store_true", help="overwrite an already-published version (dangerous)")
     p.add_argument("--skip-validate", action="store_true", help="publish even if `hah validate` fails")
+    p.add_argument("--no-live-checks", action="store_true",
+                   help="don't start the live checks: for a new region, whose checks are in the app's PR, not yet on main")
     p.set_defaults(func=lambda a: publish(Path(a.out), a.region, a.version, prune=not a.no_prune, force=a.force,
-                                          skip_validate=a.skip_validate))
+                                          skip_validate=a.skip_validate, live_checks=not a.no_live_checks))
     r = sub.add_parser("rollback", help="point a region back at its previous published version")
     r.add_argument("region")
     r.set_defaults(func=lambda a: rollback(a.region))
