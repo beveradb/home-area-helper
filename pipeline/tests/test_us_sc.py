@@ -9,7 +9,7 @@ import jsonschema
 import pytest
 
 from hah import manifest as manifest_mod
-from hah.regions import us_sc
+from hah.regions import us_sc, us_state
 from hah.zones import acs
 
 from test_acs_index import bg, block_group, varied, write_acs
@@ -38,13 +38,13 @@ def test_region_config():
         "id": "us-sc", "name": "South Carolina", "bbox": [-83.9, 31.6, -78.0, 35.7],
         "defaultView": {"center": [-80.9, 33.9], "zoom": 6.6}, "units": "imperial",
     }
-    assert us_sc.STATE["fips"] == "45" and us_sc.STATE["code"] == "sc"
-    assert us_sc.PORTALS == []
-    assert [s.url for s in us_sc.OSM_EXTRACTS] == [
+    assert us_sc.STATE.fips == "45" and us_sc.STATE.code == "sc"
+    assert us_sc.STATE.portals == []
+    assert [s.url for s in us_sc.STATE.osm_extracts] == [
         f"https://download.geofabrik.de/north-america/us/{n}-latest.osm.pbf"
         for n in ("south-carolina", "north-carolina", "georgia")
     ]
-    assert us_sc.OSM_EXTRACTS[0].key == "us/south-carolina-latest.osm.pbf"
+    assert us_sc.STATE.osm_extracts[0].key == "us/south-carolina-latest.osm.pbf"
 
 
 def test_hardship_meta_wording():
@@ -67,7 +67,7 @@ def test_hardship_meta_wording():
 
 def test_osm_override(monkeypatch, tmp_path):
     monkeypatch.setenv("HAH_OSM_PBF", str(tmp_path / "dev.osm.pbf"))
-    assert us_sc.osm_pbf() == tmp_path / "dev.osm.pbf"
+    assert us_sc.STATE.osm_pbf() == tmp_path / "dev.osm.pbf"
 
 
 def test_osm_pbf_merges_the_neighbours_once(cache, monkeypatch):
@@ -79,13 +79,13 @@ def test_osm_pbf_merges_the_neighbours_once(cache, monkeypatch):
         out.write_bytes(b"x")
         return out
 
-    for s in us_sc.OSM_EXTRACTS:
+    for s in us_sc.STATE.osm_extracts:
         (cache / s.key).parent.mkdir(parents=True, exist_ok=True)
         (cache / s.key).write_bytes(b"pbf")
-    monkeypatch.setattr(us_sc, "merge_and_clip", fake_merge)
-    p = us_sc.osm_pbf()
+    monkeypatch.setattr(us_state, "merge_and_clip", fake_merge)
+    p = us_sc.STATE.osm_pbf()
     assert p == cache / "us/us-sc-buffered.osm.pbf"
-    assert us_sc.osm_pbf() == p
+    assert us_sc.STATE.osm_pbf() == p
     assert calls == [(["south-carolina-latest.osm.pbf", "north-carolina-latest.osm.pbf", "georgia-latest.osm.pbf"],
                       [-83.9, 31.6, -78.0, 35.7])]
 
@@ -169,7 +169,7 @@ def test_build_manifest(tmp_path):
 def test_build_geocode_writes_zips_and_places(cache, tmp_path, monkeypatch):
     import zipfile
 
-    gaz = cache / us_sc.ZCTA_GAZETTEER.key
+    gaz = cache / us_state.ZCTA_GAZETTEER.key
     gaz.parent.mkdir(parents=True)
     with zipfile.ZipFile(gaz, "w") as zf:
         zf.writestr("gaz.txt", "GEOID|INTPTLAT|INTPTLONG\n29401|32.779312|-79.935431\n99501|61.2|-149.9\n")
@@ -178,7 +178,7 @@ def test_build_geocode_writes_zips_and_places(cache, tmp_path, monkeypatch):
     from hah import tiger
 
     seen_bbox = []
-    monkeypatch.setattr(tiger, "read_ranges", lambda bbox: seen_bbox.append(bbox) or [("Joan St", "29203", 609, 699, -0.25, 52.57, -0.24, 52.57)])
+    monkeypatch.setattr(tiger, "read_ranges", lambda bbox, within=None: seen_bbox.append(bbox) or [("Joan St", "29203", 609, 699, -0.25, 52.57, -0.24, 52.57)])
     from hah import address_points
     monkeypatch.setattr(address_points, "read_points", lambda ap, bbox: ([("Joan Street", "612", "Columbia", "29203", -0.245, 52.57)], 7))
     meta = us_sc.build_geocode(tmp_path)

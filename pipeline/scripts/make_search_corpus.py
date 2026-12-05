@@ -22,6 +22,9 @@ Sources, in ~/Projects/beveradb/hah-data-cache/corpus/:
   https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_place_national.zip).
   The address points are the region's own file (hah.regions.us_nc.ADDRESS_POINTS), read from the
   CSV the pipeline makes of it.
+- us-tx: StratMap Address Points (TxGIO; CC0) from the two counties the region holds out
+  (McLennan and Milam); Census ZIP centres; the Census place gazetteer. The file is the region's
+  own (hah.regions.us_tx.ADDRESS_POINTS), fetched once in a browser (its server refuses scripts).
 - Code-Point Open and the ZCTA gazetteer are already in the cache (geocode/, us/).
 
 Sampling is seeded, so the same sources give the same corpus. Run from pipeline/:
@@ -30,6 +33,8 @@ Sampling is seeded, so the same sources give the same corpus. Run from pipeline/
     uv run python scripts/make_search_corpus.py us-sc
     uv run python scripts/make_search_corpus.py us-nc
     uv run python scripts/make_search_corpus.py us-nc-reference   # reference/us-nc.jsonl: not an answer key
+    uv run python scripts/make_search_corpus.py us-tx
+    uv run python scripts/make_search_corpus.py us-tx-reference
 
 Each line: {"q", "cat", "at": [lon, lat], "km", "src", "want"?}. `km` is how far from `at` a
 result may be and still count: a postcode's point is not the house, a road's point is somewhere
@@ -372,9 +377,31 @@ def us_nc_reference() -> list[dict]:
     return us_addresses(random.Random(SEED), ADDRESS_POINTS, nena_csv(ADDRESS_POINTS), "NC", "addressnc", statewide=True)
 
 
+def us_tx() -> list[dict]:
+    """Texas: StratMap Address Points (TxGIO; 12.1M) from the two counties
+    ``ADDRESS_POINTS.hold_out`` keeps out of the index (McLennan: Waco and Baylor; Milam: rural),
+    Census ZIP code centres (75x to 79x), and places from the Census place gazetteer."""
+    from hah.address_points import nena_csv
+    from hah.regions.us_tx import ADDRESS_POINTS
+
+    rng = random.Random(SEED)
+    out = us_addresses(rng, ADDRESS_POINTS, nena_csv(ADDRESS_POINTS), "TX", "txgio-stratmap")
+    out += us_zips(rng, range(750, 800))
+    return out + us_places(rng, "TX", {"town": 80, "cdp": 40})
+
+
+def us_tx_reference() -> list[dict]:
+    """600 Texas addresses from the counties whose points ARE in the index (reference/us-tx.jsonl)."""
+    from hah.address_points import nena_csv
+    from hah.regions.us_tx import ADDRESS_POINTS
+
+    return us_addresses(random.Random(SEED), ADDRESS_POINTS, nena_csv(ADDRESS_POINTS), "TX", "txgio-stratmap", statewide=True)
+
+
 def main() -> None:
     region = sys.argv[1] if len(sys.argv) > 1 else "gb"
-    cases = {"gb": gb, "us-sc": us_sc, "us-nc": us_nc, "us-nc-reference": us_nc_reference}[region]()
+    cases = {"gb": gb, "us-sc": us_sc, "us-nc": us_nc, "us-nc-reference": us_nc_reference,
+             "us-tx": us_tx, "us-tx-reference": us_tx_reference}[region]()
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"{region}.jsonl"
     if region.endswith("-reference"):

@@ -14,8 +14,14 @@ Carolina), roads clipped to a ring around the state rather than its rectangle, t
 address points (AddressNC, 6.3M rows, "free and unrestricted use") with two counties held out
 as the answer key, and a scored corpus of 880 queries (84% first result right, 87% in the first five). Sources, sizes and spot checks:
 `docs/DATA.md` "North Carolina"; what the run corrected in the instructions:
-`docs/ADDING-A-REGION.md`. Next states: Georgia has no statewide address points (it would ship
-on OSM and Census ranges); Virginia and Tennessee are unresearched.
+`docs/ADDING-A-REGION.md`.
+
+**Texas** (`us-tx`, `/us/tx`) followed on the same day, as the first of Andrew's ten (Texas,
+California, New York, then the Netherlands and the rest of Europe): every US state is now one
+`UsState` (`regions/us_state.py`), the ring is drawn by `scripts/make_area.py`, the address
+points are TxGIO's StratMap file (12.1M, CC0), and the corpus scores 72% first right (85% in
+Waco's county, 46% in rural Milam with no points; 98% where the points are). About 0.9 GB a
+version as stored. Details: `docs/DATA.md` "Texas", `docs/ACCURACY.md`.
 
 The architecture supports it (region adapters plus a manifest the app reads); the adapter
 contract is in `docs/ADDING-A-REGION.md`.
@@ -202,7 +208,15 @@ metric regions too, and the search radius is stored in miles.
 ## R2 storage budget
 
 Free tier: 10 GB-month, 1M Class A and 10M Class B operations, free egress; then $0.015 per
-GB-month. Objects over 512 MB are not edge-cached. Three versions of each region are kept.
+GB-month. Objects over 512 MB are not edge-cached. Two versions of each region are kept since
+2026-12-04 (three before).
+
+**Andrew's decisions, 2026-12-04:** R2 may pass the free tier, up to about $5 a month; keep two
+versions of each region; the next ten regions are Texas, California, New York, then the
+Netherlands, then Germany, France, Italy, Spain, Sweden and Norway by how good their open data
+is; whole countries, one region each; the interface stays in English. Estimated storage for all
+ten: about 14 GB a version (from their OSM extract sizes at the Carolinas' and GB's ratios),
+about $0.35 a month above the free tier with two versions kept.
 
 | Region | Per version | Three versions |
 |---|---|---|
@@ -210,6 +224,7 @@ GB-month. Objects over 512 MB are not edge-cached. Three versions of each region
 | South Carolina (roads measured, rest estimated; 2026-11-29) | about 170 MB at basemap z12 (roads 108, basemap 39, geocode under 10, walkability under 10, zones about 3); about 320 MB at z14 | 0.5–1.0 GB |
 | South Carolina (measured 2026-12-04, build `2026-12-03b`: z13 basemap, the search index, 911 address points) | 392 MB (roads 152, basemap 140, addresses 71, named things 18, walkability 9, zones 3) | 1.2 GB |
 | North Carolina (measured 2026-12-04) | 582 MB (basemap 235, roads 194, addresses 110, named things 24, walkability 12, zones 6) | 1.75 GB |
+| Texas (measured 2026-12-04) | about 900 MB (basemap 344, roads 317, addresses 169, named things 34, walkability 17, zones 11) | 2.7 GB (1.8 GB at the two versions now kept) |
 | Whole USA (extrapolated from 12.3 GB of OSM at SC's ratio) | 8–10 GB | 25–30 GB, about $0.30–0.45 a month |
 
 **As of 2026-12-04 the estimate above is out of date.** The search index and the address points
@@ -220,6 +235,11 @@ Three or four more states of this size fit, not fourteen.** The levers, in order
 save: keep two versions of a region instead of three (a third), a z12 basemap for a state (North
 Carolina's would be 96 MB instead of 228), clip the basemap to the region's ring, or pay ($0.015
 per GB-month; Andrew hasn't been asked).
+
+**Decided the same day (Andrew):** two versions kept, and up to about $5 a month beyond the
+free tier. With Texas (about 0.9 GB a version) and every region at two versions, R2 holds about
+2 × (1.07 + 0.39 + 0.58 + 0.9) ≈ 5.9 GB once each region has been republished once (old third
+versions go at a region's next publish).
 
 (The original estimate:) GB plus roughly 14 SC-sized states fits in the free tier with three versions each. Larger
 states scale with their extract (Texas 729 MB and California 1.34 GB of OSM against SC's 167).

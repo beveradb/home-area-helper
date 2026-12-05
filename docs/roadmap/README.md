@@ -14,7 +14,7 @@ infrastructure stand right now, start with the latest handoff in `docs/handoff/`
 | 2 | Future-proof for new countries and regions | Done in the design (region adapters + manifest) | `docs/ADDING-A-REGION.md` |
 | 3 | Build and ship: homearea.info live, efficient code, free hosting, thorough tests, thorough docs | Shipped 2026-11-28: walk, cycle and drive, deprivation filters, portal links | PRs #26, #27; `docs/OPERATIONS.md` |
 | 3 | All the old modes (bus, coach, train) | **Not yet**: shown as "coming soon" | [02-public-transport.md](02-public-transport.md) |
-| 4 | Research and plan more countries: USA state by state (South Carolina first), Europe | **South Carolina live 2026-11-30; North Carolina built 2026-12-04** (the second state and the first made by following `docs/DATA-SOURCES.md`'s playbook: its own address points, an answer key, a scored corpus); a further state is about a day, mostly downloads and measuring; Europe not researched | [05-new-regions.md](05-new-regions.md) |
+| 4 | Research and plan more countries: USA state by state (South Carolina first), Europe | **South Carolina live 2026-11-30; North Carolina 2026-12-04; Texas 2026-12-04** (US states are one module since Texas; Andrew's next ten: Texas, California, New York, then the Netherlands and the rest of Europe) (the second state and the first made by following `docs/DATA-SOURCES.md`'s playbook: its own address points, an answer key, a scored corpus); a further state is about a day, mostly downloads and measuring; Europe not researched | [05-new-regions.md](05-new-regions.md) |
 | — | (later) Revisit Target Cities as "City Finder" | Designed, not built | [06-city-finder.md](06-city-finder.md) |
 | — | (2026-11-29) Better UX design | Built 2026-11-29: "Guided cards" (three questions, named areas, one-colour answer) | [01-ux-redesign.md](01-ux-redesign.md) |
 | — | (2026-11-29) Walkability as an independent filter, from the walkable-streets-polyline project | Done 2026-11-29 (own OSM score, Pearson 0.91 vs Walk Score) | [03-independent-criteria-and-walkability.md](03-independent-criteria-and-walkability.md) |
@@ -29,8 +29,8 @@ infrastructure stand right now, start with the latest handoff in `docs/handoff/`
 3. **[Public transport](02-public-transport.md)** (stage 2 of the original plan): bus and coach from
    BODS, then rail (Andrew registers a Rail Data Marketplace account) and metro/tram.
 4. **[Driving accuracy](04-driving-accuracy.md).** Close the gap to the 0.75 IoU target.
-5. **[New regions](05-new-regions.md).** South Carolina, then North Carolina (2026-12-04); next
-   more states (Georgia has no statewide address points) and European candidates.
+5. **[New regions](05-new-regions.md).** South Carolina, North Carolina and Texas (2026-12-04);
+   next California and New York, then the Netherlands (Andrew's order, 2026-12-04).
 6. **[City Finder](06-city-finder.md).**
 7. **[Hardening and housekeeping](07-hardening.md).** Small follow-ups from code review and operations.
 

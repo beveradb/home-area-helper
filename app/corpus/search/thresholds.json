@@ -33,5 +33,17 @@
     "town": 0.95,
     "cdp-bare": 0.82,
     "cdp": 0.72
+  },
+  "us-tx": {
+    "all": 0.7,
+    "address-google": 0.65,
+    "address": 0.57,
+    "address-typed": 0.68,
+    "address-street-only": 0.64,
+    "zip": 0.98,
+    "town-bare": 0.91,
+    "town": 0.84,
+    "cdp-bare": 0.78,
+    "cdp": 0.66
   }
 }

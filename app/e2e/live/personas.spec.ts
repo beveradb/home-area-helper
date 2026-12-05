@@ -91,12 +91,12 @@ test.describe("A researcher moving to Durham for a job at Duke University Hospit
   test("is asked where, picks North Carolina, pastes the hospital's address, bikes 20 minutes, and checks Ninth Street", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Where are you looking?" })).toBeVisible();
-    // both US states before Great Britain, in a fixed order (by name)
+    // the US states before Great Britain, in a fixed order (by name)
     const options = page.locator(".option");
-    await expect(options).toHaveCount(3);
-    await expect(options.nth(0)).toContainText("North Carolina");
-    await expect(options.nth(1)).toContainText("South Carolina");
-    await expect(options.nth(2)).toContainText("Great Britain");
+    await expect(options.first()).toContainText("North Carolina");
+    const names = (await options.allTextContents()).map((t) => t.replace(/United States|England, Scotland and Wales/, "").trim());
+    expect(names.indexOf("South Carolina")).toBe(1);
+    expect(names.at(-1)).toBe("Great Britain");
     await options.nth(0).click();
     await expect(page).toHaveURL(/\/us\/nc/);
     await page.getByRole("button", { name: /Yes, one place/ }).click();
@@ -283,5 +283,34 @@ test.describe("on a phone in the street", () => {
     await page.getByRole("checkbox", { name: "Walk" }).check();
     await page.getByRole("button", { name: "Next" }).click();
     await showAndWait(page, "phone");
+  });
+});
+
+// Texas (2026-12-04). Needs `us-tx` on the data host: fails until it is published.
+test.describe("A nurse moving to Houston for a job at Houston Methodist Hospital", () => {
+  test.use({ timezoneId: "America/Chicago" });
+
+  test("is asked where, picks Texas, pastes the hospital's address, drives 20 minutes, and checks Rice Village", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "Where are you looking?" })).toBeVisible();
+    await page.locator(".option", { hasText: "Texas" }).click();
+    await expect(page).toHaveURL(/\/us\/tx/);
+    await page.getByRole("button", { name: /Yes, one place/ }).click();
+    await choose(page, place(page), "6565 Fannin St, Houston, TX 77030", /6565 Fannin Street/);
+    await page.getByRole("checkbox", { name: "Drive" }).check();
+    await page.getByRole("combobox", { name: "Drive: longest journey" }).selectOption("20");
+    await page.getByRole("button", { name: "Next" }).click();
+    await level(page, "Economic hardship", "Lower half").check();
+    await showAndWait(page, "houston-nurse");
+    expect(await cards(page).count()).toBeGreaterThan(0);
+    await expect(cards(page).first()).toContainText(/from \d+ min by car/);
+    // Rice Village's shops are about a mile and a half west of the Medical Center
+    await page.getByRole("button", { name: "Check a place" }).click();
+    const sheet = page.getByRole("dialog");
+    await choose(page, sheet.getByRole("combobox", { name: "Look up an address or place" }), "2400 University Blvd, Houston, TX 77005", /2400 University Boulevard/);
+    await expect(sheet).toHaveAccessibleName(/Why (not )?here\?/, { timeout: 30_000 });
+    const mins = await minutesTo(page, /by car/);
+    expect(mins).toBeGreaterThanOrEqual(2);
+    expect(mins).toBeLessThanOrEqual(15);
   });
 });

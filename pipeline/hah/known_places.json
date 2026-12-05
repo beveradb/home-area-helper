@@ -22,5 +22,16 @@
   {"index": "find", "name": "Biltmore House"},
   {"index": "addr", "name": "Fayetteville Street", "town": "Raleigh"},
   {"index": "addr", "name": "Hillsborough Street", "town": "Raleigh"}
+ ],
+ "us-tx": [
+  {"index": "names", "name": "Houston", "kind": "city"},
+  {"index": "names", "name": "Austin", "kind": "city"},
+  {"index": "names", "name": "El Paso", "kind": "city"},
+  {"index": "names", "name": "Texas A&M University", "kind": "university"},
+  {"index": "pc", "code": "78701"},
+  {"index": "pc", "code": "77002"},
+  {"index": "find", "name": "Alamo Mission"},
+  {"index": "addr", "name": "Congress Avenue", "town": "Austin"},
+  {"index": "addr", "name": "Main Street", "town": "Houston"}
  ]
 }

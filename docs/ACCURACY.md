@@ -222,6 +222,48 @@ No kind fell in either existing region, and their data is untouched: South Carol
 step, rebuilt with this session's pipeline code, came out byte for byte the same as the existing
 build (all 16,801 files). US driving times remain unmeasured for both states.
 
+### 2026-12-04: Texas's first build
+
+Texas (`us-tx`) was measured the same way, on a key of 880 cases (`app/corpus/search/us-tx.jsonl`):
+600 addresses from StratMap Address Points (TxGIO) in the two counties held out of the index
+(McLennan: Waco and Baylor; Milam: rural, county roads), 240 place cases from the Census place
+gazetteer, and 40 ZIP codes.
+
+| Texas, local build of 2026-12-04 | First result right | In the first five | Empty | Median distance |
+|---|---|---|---|---|
+| Google's pasted address (150) | 67% | 68% | 4 | 0.14 km |
+| Address with town (150) | 59% | 64% | 2 | 0.13 km |
+| Typed without commas (150) | 70% | 74% | 1 | 0.12 km |
+| Number and street only (150; first five) | 66% | 66% | 0 | 1.01 km |
+| ZIP codes (40) | 100% | 100% | 0 | 0 km |
+| Cities, towns and villages, bare (80; first five) | 93% | 93% | 0 | 0.6 km |
+| …with ", TX" (80) | 86% | 93% | 0 | 0.6 km |
+| Census-designated places, bare (40; first five) | 80% | 80% | 2 | 1.18 km |
+| …with ", TX" (40) | 68% | 80% | 2 | 1.18 km |
+| **All (880)** | **72%** | **75%** | 11 | 0.24 km |
+
+**Lower than North Carolina's 84%, and the reason is Milam County.** McLennan's addresses are
+right 255 of 300 times (85%, as North Carolina's counties); Milam's 138 of 300 (46%). Milam is
+county roads ("5778 County Road 342, Milano"), where neither OSM nor the Census ranges know
+most numbers: 76 misses are the right road with no such number on it, 66 an estimate along the
+road 0.3 km or more out, 14 a same-named road elsewhere. That is what search is where there is
+no address register, and it is why a held-out rural county is in the key. Outside the held-out
+counties the points cover the state: 600 addresses drawn from the other 252 counties
+(`reference/us-tx.jsonl`, an upper bound, since their answers are in the index) are right 98%
+of the time (99% in the first five), on the house at a median 0 km. Corpus Christi is the
+known exception (no points in the file; see `DATA-SOURCES.md`).
+
+Two fixes came from it. **An area's point is now the middle of its largest piece**, not of its
+first outer ring (`find.middle_of_largest`): the University of Texas at Austin's first ring is a
+tract 4 km west of the campus, so "UT Austin" landed in the hills. Every region gets this at its
+next build. **"The Alamo"** finds the town of Alamo (Hidalgo County) and a car rental first: OSM
+calls the mission "Alamo Mission" (`name:en` "The Alamo Mission"), and "the" is dropped from a
+query. Not fixed: a leading "The" is a hint for a landmark, but changing that is a ranking change
+for every region, to be measured on all three corpora (open thread).
+
+The floors in `thresholds.json` are these scores less two points. The other regions' data and
+search code are unchanged by Texas.
+
 ## Tuning history
 
 Tuning lives in `pipeline/hah/regions/gb_tuning.json` (copied into the manifest) and was

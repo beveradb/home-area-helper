@@ -86,8 +86,27 @@ function northCarolina() {
   );
 }
 
+/** Texas: a blue bar at the hoist with a white star; the fly white over red. Already 2:3. */
+function texas() {
+  // a five-pointed star, outer radius 37, centred in the bar (its points touch a circle a third of the bar's height)
+  const star = Array.from({ length: 10 }, (_, i) => {
+    const r = i % 2 ? 14.1 : 37;
+    const a = (-90 + i * 36) * (Math.PI / 180);
+    return `${(50 + Math.cos(a) * r).toFixed(1)},${(103 + Math.sin(a) * r).toFixed(1)}`;
+  }).join(" ");
+  return (
+    <>
+      <rect width="300" height="100" fill="#fff" />
+      <rect y="100" width="300" height="100" fill="#BF0A30" />
+      <rect width="100" height="200" fill="#002868" />
+      <polygon points={star} fill="#fff" />
+    </>
+  );
+}
+
 const FLAGS: Record<string, (id: string) => ReactNode> = {
   gb: unionFlag,
   "us-sc": southCarolina,
   "us-nc": northCarolina,
+  "us-tx": texas,
 };

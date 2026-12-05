@@ -377,8 +377,8 @@ the city by name) is found too, being inside the box.
 ## North Carolina (`us-nc`)
 
 The second US state, and the first built by following the playbook in
-[`DATA-SOURCES.md`](DATA-SOURCES.md). Adapter: `pipeline/hah/regions/us_nc.py` (a near-copy of
-South Carolina's with its own `STATE` block and `ADDRESS_POINTS`). Built 2026-12-04. Everything
+[`DATA-SOURCES.md`](DATA-SOURCES.md). Adapter: `pipeline/hah/regions/us_nc.py` (one `UsState`; what
+every state shares is in `us_state.py`). Built 2026-12-04. Everything
 not said here is as for South Carolina above: the index method, the road profile (`us`, no
 tuning, driving times unmeasured), the file formats.
 
@@ -537,3 +537,57 @@ Search: the scorecard is in `ACCURACY.md` ("North Carolina"). The example on the
 sq miles, walkability 85) and "College Park & Lincoln Park". Listings: Redfin's
 `north-carolina` market honours a polygon in Raleigh and over the line in Fort Mill
 (`listings/README.md`).
+
+## Texas (`us-tx`)
+
+The third US state, and the first made after US states were merged into one module
+(`pipeline/hah/regions/us_state.py`; Texas's own configuration is `us_tx.py`). Built
+2026-12-04. Everything not said here is as for South Carolina and North Carolina above.
+
+### Extent: a drawn ring, less Mexico
+
+Texas's rectangle with a 30-mile margin takes in a third of Oklahoma, half of Louisiana and much
+of northern Mexico. The ring (38 corners) is drawn by `pipeline/scripts/make_area.py 48`: the
+Census outline of the state widened by 30 miles in an equal-area projection, less every other
+country's land (Natural Earth 1:10m), simplified outwards. Its bounds, the `bbox`, are
+`[-107.23, 25.24, -92.87, 37.06]`. Shreveport, Texarkana, Lake Charles, Las Cruces, Hobbs,
+Lawton, Durant and Guymon are in; Oklahoma City, Albuquerque, Little Rock, Lafayette and
+Monterrey are out (`tests/test_us_tx.py`). The ring stays up to about 10 km outside the Rio
+Grande, so the edge of Ciudad Juárez, Nuevo Laredo and Matamoros is inside it; the US extracts
+have nothing there, so nothing is found or reached. Kansas is touched only by the simplified
+ring's overreach (0 km² within the true margin), so its extract isn't used.
+
+The home outline (`app/src/config.ts`) comes from `make_home_outline.py 45 37 48`; the two
+Carolinas' outlines are unchanged by it.
+
+### Sources and licences
+
+| Data | Source | Licence |
+|---|---|---|
+| Roads, places, walkability destinations | Geofabrik `north-america/us/{texas,oklahoma,new-mexico,louisiana,arkansas}-latest.osm.pbf` (730, 171, 137, 148 and 101 MB, all the same day's, downloaded 2026-12-04), merged and clipped to the ring | ODbL 1.0, © OpenStreetMap contributors |
+| Index | The same national ACS 2020–2024 tables, rows for state 48: 18,416 block groups scored | public domain |
+| Block-group boundaries | `cb_2024_48_bg_500k.zip` | public domain |
+| ZIP codes | Census ZCTA gazetteer, inside the ring: 2,335 | public domain |
+| Address ranges | TIGER/Line 2025 ADDRFEAT for the counties inside the ring: 3,159,467 block sides | public domain |
+| Address points | StratMap Address Points 2026 (TxGIO; `stratmap-2026-address-points_48_ap.zip`, 331 MB, 12.14M points), less McLennan and Milam counties (120,227 points), held out as the search answer key: 12,020,243 points read into the index. 78% carry a ZIP, 90% a town. **Corpus Christi (Nueces County) has none** | CC0 1.0 |
+| Basemap | Protomaps daily build, z0–13 extract of the rectangle (344 MB) | ODbL produced work; fonts OFL, sprites BSD-3 |
+
+### Outputs (`pipeline/out/us-tx`, build of 2026-12-04)
+
+| Output | Files | Size | As stored |
+|---|---|---|---|
+| `roads/walk` (z12) | 12,783 tiles (largest 1.7 MB) | 265.3 MB | 140.4 MB |
+| `roads/cycle` (z11) | 3,318 tiles | 220.1 MB | 114.8 MB |
+| `roads/drive` (z10) | 874 tiles (largest 4.9 MB) | 118.1 MB | 61.8 MB |
+| `zones.pmtiles` (z8–12) | 1 | 11.4 MB | 11.4 MB |
+| `geocode/addr` (897,062 street rows, 1.8M OSM addresses, 12.0M points, 3.2M ranges) | 18,362 (largest `main_` 2.31 MB) | 617.7 MB | 169.4 MB |
+| `geocode/find` (275,979 named things) | 9,139 (largest `church_` 1.0 MB) | 106.4 MB | 33.5 MB |
+| `geocode/` the rest (`pc`, `names` 18,027 places, `near`, `admin.json`) | 1,119 | 3.6 MB | 1.2 MB |
+| `walkability.pmtiles` (z8–12) | 1 | 16.8 MB | 16.8 MB |
+| `basemap/us-tx.pmtiles` (z0–13) | 1 | 343.9 MB | 343.9 MB |
+| `basemap/fonts`, `basemap/sprites` | 1,032 | 17 MB | about 6 MB |
+| **Total** | 46,631 | **1,715 MB** | **about 900 MB** |
+
+The build took 22 minutes (roads 5, geocode 11, walkability 5.5) with 9.3 GB peak memory, on
+the Mac. `hah validate`: 22 checks pass. Search: see `ACCURACY.md` (Texas, 2026-12-04).
+

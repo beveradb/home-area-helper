@@ -107,6 +107,18 @@ def test_north_carolina_region():
         assert w < -80.84 < e and s < 35.23 < n
 
 
+
+def test_texas_region():
+    r = REGIONS["us-tx"]
+    assert r.id == "us-tx"
+    assert r.bbox == (-107.23, 25.24, -92.87, 37.06)  # the pipeline's us-tx bbox
+    assert r.adapters == REGIONS["us-sc"].adapters
+    assert r.redfin_market == "texas"
+    assert r.currency == "USD"
+    w, s, e, n = r.bbox
+    assert w < -95.37 < e and s < 29.76 < n  # Houston
+
+
 @pytest.mark.parametrize("bad", [
     {"minPrice": float("inf")}, {"maxPrice": float("nan")}, {"minPrice": -1}, {"maxPrice": 1e9 + 1},
     {"minPrice": float("-inf")}, {"minBeds": 51}, {"maxBeds": -1}, {"minBeds": 10**30},

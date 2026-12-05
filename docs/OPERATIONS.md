@@ -63,8 +63,14 @@ source URL in `regions/gb.py`, re-run `build gb --only zones manifest`, publish.
 
 Versions are named by build date; publishing refuses to overwrite a version that already exists
 in R2 (versioned files are cached as immutable). For a second publish on the same day pass
-`--version 2026-11-28b`. Three versions are kept, so pages opened before a publish keep working;
+`--version 2026-11-28b`. Two versions are kept (the live one and the previous, for rollback;
+`KEEP_VERSIONS` in `publish.py`, Andrew's choice on 2026-12-04), so pages opened before a publish keep working;
 if a search fails because its data was pruned, the app tells the user to reload.
+
+**A new region's first publish**: `uv run hah publish us-xx --no-live-checks`, then merge the
+app's PR at once. Publishing normally starts the live checks, which run main's tests; until the
+PR is merged, main's tests don't know the new region (and may count the regions), so they would
+fail and alert. The deploy of the merged PR starts them with the new tests.
 
 **Rollback**: `uv run hah rollback gb` points `regions.json` back to the previous version.
 

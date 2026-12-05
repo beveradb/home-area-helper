@@ -57,7 +57,7 @@ region's addresses use words the abbreviation list lacks, add them to `STREET_WO
 a pasted address ends with (add a new country's); a US state's own name and abbreviation come
 from the manifest (`geocode.state`, which the region's `build_manifest` passes), and its
 address points from `ADDRESS_POINTS` (`address_points.py`). A US state also passes
-`ranges=read_ranges(REGION["bbox"])` (`tiger.py`) to `build_find`, as `us_sc.py` does: OSM maps
+`ranges=read_ranges(REGION["bbox"])` (`tiger.py`) to `build_find`, as `us_state.py` does: OSM maps
 only some US house numbers, and the Census ranges cover nearly every street.
 
 ## 4b. Its flag and address
@@ -84,11 +84,14 @@ Superseded starting points (SVI or ADI for South Carolina) were replaced by what
 see [`DATA-SOURCES.md`](DATA-SOURCES.md) for every source used or rejected and why, and its
 playbook for candidates per country.
 
-## Adding another US state (since 2026-11-30; corrected 2026-12-04 after North Carolina)
+## Adding another US state (since 2026-11-30; corrected after North Carolina and Texas)
 
-South Carolina (`pipeline/hah/regions/us_sc.py`) is the template and North Carolina
-(`us_nc.py`) the first state made from it. This list is what that run needed, in order. Budget
-a day: most of the time goes on downloads, the address points, and measuring search.
+Everything US states share is in `pipeline/hah/regions/us_state.py` (`UsState`: the build
+steps, the national sources, the wording, the listings service). A state's own module is one
+`UsState(...)` with its configuration: `us_sc.py` (a `bbox`), `us_nc.py` (a hand-drawn `area`)
+and `us_tx.py` (an `area` from `scripts/make_area.py`). This list is what North Carolina and
+Texas needed, in order. Budget a day: most of the time goes on downloads, the address points,
+and measuring search.
 
 1. **Sources** (`DATA-SOURCES.md`, the playbook and the to-verify table). National and already
    cached: the ACS tables, the ZIP and county gazetteers. Fetched by the build: the state's
@@ -100,21 +103,26 @@ a day: most of the time goes on downloads, the address points, and measuring sea
    file, ship on OSM and the Census ranges and say so.
 2. **Extent.** The state plus about 30 miles. If the state is roughly a rectangle, a `bbox` is
    enough (South Carolina). If its rectangle takes in cities far from the state line (North
-   Carolina's holds Atlanta and Columbia), give `STATE` an `area`: a ring of a dozen or so
-   corners drawn around the state and its margin (`hah/area.py`). Check it with a list of
-   places that must be in and out (`tests/test_us_nc.py`). List the Geofabrik extracts the
-   area touches. **All of them must be the same day's download** (delete the cached ones and
+   Carolina's holds Atlanta and Columbia; Texas's half of Louisiana and much of Mexico), give
+   it an `area`: `uv run python scripts/make_area.py <fips>` prints a ring of about 40 corners
+   (the state plus 30 miles, less other countries' land) and which neighbouring states it
+   reaches, with how much of each. Check it with a list of places that must be in and out
+   (`tests/test_us_tx.py`). List the Geofabrik extracts of the states it reaches (not those it
+   touches only by the simplified ring's overreach: Kansas for Texas). **All of them must be the same day's download** (delete the cached ones and
    let the build fetch all of them again, or `merge_and_clip` refuses). A region with an
    `area` keeps its neighbours' boundaries whole, so places over the line know their state
    ("Rock Hill, SC"); a region clipped to a box doesn't.
-3. **Copy `us_sc.py`** (or `us_nc.py`, for a state with an `area`) and change `STATE` (id
-   `us-xx`, name, FIPS code, zone code, bbox or area, default view, extracts, basemap max zoom)
-   and `ADDRESS_POINTS` (the file, its geodatabase and layer, `city_fields` if the state fills
-   its own column, and two held-out counties: one with a city, one rural, neither the
-   most-searched). Change the address-points line in `ATTRIBUTION`. Size the basemap first
+3. **Copy `us_tx.py`** to `us_xx.py` and change the `UsState` (id `us-xx`, name, FIPS code,
+   zone code, bbox or area, default view, extracts, basemap max zoom, `address_points`: the
+   file, its geodatabase and layer, `city_fields` if the state fills its own column, and two
+   held-out counties, one with a city, one rural, neither the most-searched, in upper case; and
+   `address_points_credit`, its line in the "Data sources" panel). A state with no address
+   points leaves both out. A publisher that refuses scripted downloads gets a `manual=` on its
+   `Source`: fetch it once in a browser into the cache (Texas's TxGIO did). Size the basemap first
    (`pmtiles extract … --dry-run`, `DATA-SOURCES.md` "Protomaps"): each file must stay under
    500 MB.
-4. **Tests** (`pipeline/tests/test_us_nc.py` is the pattern): the config, the area, the
+4. **Tests** (`pipeline/tests/test_us_tx.py` is the pattern; add the module to
+   `test_every_state_module_exposes_the_build_steps`): the config, the area, the
    manifest (state name and abbreviation, no other state's wording), and `build_geocode` with
    **every source stubbed** (CI has no network and no GDAL).
 5. **Build:** `uv run hah build us-xx`. It ends with `hah validate`, which needs the state's
@@ -150,7 +158,8 @@ a day: most of the time goes on downloads, the address points, and measuring sea
     `regions.json` lists, and the named cases, corpus and journeys for the new state need its
     data live), then merge. Check the R2 budget in `docs/roadmap/05-new-regions.md`: a state
     with its address points is 400 to 600 MB a version as stored (South Carolina 392 MB, North
-    Carolina 582 MB), three versions are kept, and the free tier is 10 GB.
+    Carolina 582 MB; Texas more), two versions are kept (Andrew, 2026-12-04), and R2 may pass its
+    free 10 GB: up to about $5 a month is approved.
 
 What turned out wrong or missing in this page when North Carolina followed it: section 4 said
 to add the state's name to `COUNTRY_PART` in `geocode.ts` (it comes from the manifest); nothing

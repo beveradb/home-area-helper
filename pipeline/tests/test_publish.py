@@ -181,7 +181,7 @@ def test_prune_keeps_live_and_previous(r2):
         r2.objects[f"gb/{v}/manifest.json"] = "{}"
     pub.prune_versions("gb", {}, keep={"gb/e", "gb/a"})
     left = sorted({k.split("/")[1] for k in r2.objects})
-    assert left == ["a", "c", "d", "e"]  # newest three + the protected one
+    assert left == ["a", "d", "e"]  # newest two + the protected one
 
 
 def test_stage_refuses_objects_too_big_for_the_edge(tmp_path, monkeypatch):
@@ -203,3 +203,14 @@ def test_start_live_checks_is_best_effort(monkeypatch):
     assert calls and calls[0][:4] == ["gh", "workflow", "run", "live-checks.yml"] and "reason=published gb/x" in calls[0]
     monkeypatch.setattr(pub.shutil, "which", lambda name: None)
     pub.start_live_checks("x")  # no gh: nothing to do
+
+
+def test_live_checks_start_after_a_publish_unless_asked_not_to(r2, tmp_path, monkeypatch):
+    started = []
+    monkeypatch.setattr(pub, "start_live_checks", lambda reason: started.append(reason))
+    out = _built(tmp_path)
+    pub.publish(out, "gb", None, prune=False)
+    assert started == ["published gb/2026-11-28"]
+    # a new region's checks are in the app's pull request, not on main yet: the deploy starts them
+    pub.publish(out, "gb", "2026-11-28b", prune=False, live_checks=False)
+    assert started == ["published gb/2026-11-28"]

@@ -175,16 +175,27 @@ def classify_poi(tags) -> tuple[str, int] | None:
     return None
 
 
+def ring_area(pts: list[tuple[float, float]]) -> float:
+    """A ring's area in square degrees (shoelace; only compared between one area's rings)."""
+    return abs(sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]))) / 2
+
+
+def middle_of_largest(rings: list[list[tuple[float, float]]]) -> tuple[float, float] | None:
+    """The mean of the nodes of an area's largest outer ring. The first ring can be an outlying
+    piece: the University of Texas at Austin's first is a tract 4 km west of its campus."""
+    rings = [r for r in rings if r]
+    if not rings:
+        return None
+    pts = max(rings, key=ring_area)
+    return sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+
+
 def centroid(obj) -> tuple[float, float] | None:
-    """A point for a node, way or area: the node, or the mean of the (first outer) ring's nodes."""
+    """A point for a node, way or area: the node, or the mean of the largest outer ring's nodes."""
     if obj.is_node():
         return (obj.location.lon, obj.location.lat) if obj.location.valid() else None
     if obj.is_area():
-        for ring in obj.outer_rings():
-            pts = [(n.lon, n.lat) for n in ring if n.location.valid()]
-            if pts:
-                return sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
-        return None
+        return middle_of_largest([[(n.lon, n.lat) for n in ring if n.location.valid()] for ring in obj.outer_rings()])
     pts = [(n.lon, n.lat) for n in obj.nodes if n.location.valid()]
     return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)) if pts else None
 

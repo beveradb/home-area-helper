@@ -568,6 +568,10 @@ describe("Where are you looking?", () => {
     expect(nc.search.filters).toEqual({ deprivation: {}, walkability: 70 });
     expect(nc.image).not.toBe(sc.image);
     expect(exampleFor({ id: "us-nc", bbox: [-83.9, 31.6, -78.0, 35.7] })).toBeUndefined(); // Raleigh is not on South Carolina's map
+    const tx = exampleFor({ id: "us-tx", bbox: [-107.23, 25.24, -92.87, 37.06] })!;
+    expect(tx.caption).toBe("Within a 20 minute bike ride of the University of Texas at Austin, very walkable");
+    expect(targetChip(tx.search.targets[0], usManifest)).toBe("20 min bike ride to University of Texas at Austin");
+    expect(new Set([sc.image, nc.image, tx.image]).size).toBe(3);
   });
 });
 
