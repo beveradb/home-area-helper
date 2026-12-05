@@ -122,7 +122,10 @@ Redeploy after changing `listings/`, **from a checkout that includes `origin/mai
 listings/deploy.sh     # refuses if HEAD is behind origin/main or listings/ has uncommitted changes
 ```
 
-It rsyncs `listings/` to hf2, rebuilds the container and prints `/healthz`. Two sessions working on
+It rsyncs `listings/` to hf2, rebuilds the container, prints `/healthz`, then runs
+`app/scripts/listings-contract.ts`: every region's requests, as the live app builds them, must be
+taken by `POST /v1/check`, and `/healthz`'s `catalogue` must match this checkout's `filters.json`.
+The live checks run the same script nightly and after every deploy, and alert on a mismatch. Two sessions working on
 `listings/` at once must both merge `origin/main` before deploying: on 2026-12-05 a branch cut before
 the home filters overwrote them on hf2 and every "Show homes" failed until it was redeployed from
 main. The service must also be live before an app release that sends new request fields: it rejects

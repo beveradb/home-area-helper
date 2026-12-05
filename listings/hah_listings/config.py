@@ -38,6 +38,7 @@ class Settings:
     listings_rate_per_min: int = 30  # /v1/listings, per session
     listings_ip_rate_per_min: int = 60  # /v1/listings, per client address
     session_rate_per_10min: int = 10  # /v1/session, per client address
+    check_rate_per_min: int = 60  # /v1/check, per client address
     max_concurrent_lookups: int = 4
     lookup_queue_s: float = 5  # how long an excess lookup waits for a slot before 503 busy
     # Politeness to sources
