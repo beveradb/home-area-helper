@@ -149,6 +149,25 @@ The UI is "Guided cards" (see `PRODUCT.md`, `DESIGN.md` and
   white edge, names on the larger areas). Reach, ruled-out areas, the extent and whole-map
   shading are off until asked for in "Why these areas?", which carries its own key.
 
+### Home filters (`listings/hah_listings/filters.json`)
+
+One catalogue of every home filter, shared by the service (`catalogue.py`), the engine
+(`homeFilters.ts`: defaults, old preferences, portal parameters) and the app (`homes/filters.ts`:
+the same checks as the service; `FilterPanel.tsx`: the form). Each entry has a kind (flag,
+three-way category, types, min, max, date, text), a section, channels, the sources that offer it,
+an optional default per source, the listing tag or field we can check it on (and whether that
+check sees every home: `complete`), and per source and channel the parameter the source is sent
+(`up`). Listings carry `tags` in the catalogue's words ("house", "student", "dogs"); a source that
+applied a filter stamps `ok:<id>` on what it returned.
+
+The service sends a filter upstream when the source takes it; the cache key holds only those.
+When the uncapped cached answer to the same question without the filters we can check ourselves
+is fresh, it answers from that with no request. Each answer carries `without` (homes that fail
+one filter alone), `unchecked` (filters a fallback source couldn't apply, so its homes were left
+out) and `lookupsLeft`. In the app a filter change narrows the homes already held at once and
+replaces them with the first new answer. Adding a filter is a catalogue entry (and a tag in an
+adapter if we check it ourselves), not a component.
+
 ### Homes on the map (`app/src/homes`)
 
 Where a region's manifest has `listings: { url, channels }` (the US states), an area's Homes

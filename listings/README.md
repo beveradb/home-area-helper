@@ -66,7 +66,18 @@ only for local development and tests.
     or out of budget for the missing part).
   - `truncated`: a source hit its result cap for some part of the area.
   - Filters: `minPrice`, `maxPrice` from 0 to 1e9; `minBeds`, `maxBeds` whole numbers from 0 to
-    50; `type` one of `any`, `flats`, `houses`. Anything else is `400 bad_request`.
+    50; `type` one of `any`, `flats`, `houses`; `more`, at most 40 filters from
+    `hah_listings/filters.json` by id (`true` for a flag, `only`/`hide`/`either` for a kind of
+    housing, a comma list of types, a number, `YYYY-MM-DD`, or text up to 100 characters), each
+    valid for the channel. Anything else is `400 bad_request`.
+  - Each home may carry `tags` (what its listing says, in the catalogue's words, and `ok:<id>` for
+    each filter its source applied), `hoa`, `stories`, `garage`, `parking` and `availableFrom`.
+  - `without`: for each filter, how many homes fail it alone (only counts above 0). `unchecked`:
+    filters some homes couldn't be checked for, so were left out. `lookupsLeft`: the session's
+    remaining upstream lookups.
+  - A filter the first source takes goes upstream and is part of the cache key; one we can check
+    on every home (`complete` in the catalogue) is applied to a fresh, uncapped cached answer
+    without it, so it costs no request. See `docs/ARCHITECTURE.md`, "Home filters".
 
 The caller's address is Cloudflare's `CF-Connecting-IP` header and nothing else. Outside
 development mode a request without it (one that did not come through Cloudflare) gets
@@ -278,3 +289,5 @@ python -m hah_listings.cli probe realtor --pause 12 --save /tmp/probe
 ```
 
 It makes one request per channel, five seconds apart (`--pause`), and stops at the first block.
+`--more ID=JSON` adds a catalogue filter (`--more garage=true`), `--extra NAME=VALUE` a raw
+Redfin parameter; the output summarises tags and fields, to see whether a filter took.
