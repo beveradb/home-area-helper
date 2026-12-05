@@ -9,7 +9,7 @@ import jsonschema
 import pytest
 
 from hah import manifest as manifest_mod
-from hah.regions import us_nc, us_sc
+from hah.regions import us_nc, us_sc, us_state
 from hah.zones import acs
 
 BBOX = [-84.9, 33.4, -75.2, 37.05]
@@ -24,19 +24,19 @@ def cache(tmp_path, monkeypatch):
 
 def test_region_config():
     assert us_nc.REGION == {
-        "id": "us-nc", "name": "North Carolina", "bbox": BBOX, "area": us_nc.STATE["area"],
+        "id": "us-nc", "name": "North Carolina", "bbox": BBOX, "area": us_nc.STATE.area,
         "defaultView": {"center": [-79.8, 35.4], "zoom": 6}, "units": "imperial",
     }
-    assert us_nc.STATE["fips"] == "37" and us_nc.STATE["code"] == "nc"
-    assert us_nc.PORTALS == [] and us_nc.LISTINGS == us_sc.LISTINGS
-    assert [s.url for s in us_nc.OSM_EXTRACTS] == [
+    assert us_nc.STATE.fips == "37" and us_nc.STATE.code == "nc"
+    assert us_nc.STATE.portals == [] and us_nc.STATE.listings == us_sc.STATE.listings
+    assert [s.url for s in us_nc.STATE.osm_extracts] == [
         f"https://download.geofabrik.de/north-america/us/{n}-latest.osm.pbf"
         for n in ("north-carolina", "south-carolina", "georgia", "tennessee", "virginia")
     ]
-    assert us_nc.OSM_EXTRACTS[0].key == "us/north-carolina-latest.osm.pbf"
-    assert acs.boundary_source(us_nc.STATE["fips"]).url.endswith("/cb_2024_37_bg_500k.zip")
+    assert us_nc.STATE.osm_extracts[0].key == "us/north-carolina-latest.osm.pbf"
+    assert acs.boundary_source(us_nc.STATE.fips).url.endswith("/cb_2024_37_bg_500k.zip")
     # South Carolina is untouched by its neighbour
-    assert us_sc.REGION["bbox"] == [-83.9, 31.6, -78.0, 35.7] and us_sc.STATE["fips"] == "45"
+    assert us_sc.REGION["bbox"] == [-83.9, 31.6, -78.0, 35.7] and us_sc.STATE.fips == "45"
 
 
 # (lon, lat): inside the ring, or not
@@ -58,16 +58,16 @@ OUTSIDE = {
 
 @pytest.mark.parametrize("name", sorted(INSIDE))
 def test_the_area_holds_the_state_and_its_margin(name):
-    assert us_nc.AREA.contains(*INSIDE[name])
+    assert us_nc.STATE.clip.contains(*INSIDE[name])
 
 
 @pytest.mark.parametrize("name", sorted(OUTSIDE))
 def test_the_area_leaves_out_what_is_far_from_the_state(name):
-    assert not us_nc.AREA.contains(*OUTSIDE[name])
+    assert not us_nc.STATE.clip.contains(*OUTSIDE[name])
 
 
 def test_the_bbox_is_the_areas_bounds():
-    assert us_nc.STATE["bbox"] == us_nc.AREA.bbox == BBOX
+    assert us_nc.STATE.bbox == us_nc.STATE.clip.bbox == BBOX
 
 
 def test_address_points_are_the_states_own_with_two_counties_held_out():
@@ -82,7 +82,7 @@ def test_address_points_are_the_states_own_with_two_counties_held_out():
 
 def test_osm_override(monkeypatch, tmp_path):
     monkeypatch.setenv("HAH_OSM_PBF", str(tmp_path / "dev.osm.pbf"))
-    assert us_nc.osm_pbf() == tmp_path / "dev.osm.pbf"
+    assert us_nc.STATE.osm_pbf() == tmp_path / "dev.osm.pbf"
 
 
 def test_osm_pbf_merges_the_neighbours_once_and_clips_to_the_ring(cache, monkeypatch):
@@ -95,16 +95,16 @@ def test_osm_pbf_merges_the_neighbours_once_and_clips_to_the_ring(cache, monkeyp
         out.write_bytes(b"x")
         return out
 
-    for s in us_nc.OSM_EXTRACTS:
+    for s in us_nc.STATE.osm_extracts:
         (cache / s.key).parent.mkdir(parents=True, exist_ok=True)
         (cache / s.key).write_bytes(b"pbf")
-    monkeypatch.setattr(us_nc, "merge_and_clip", fake_merge)
-    p = us_nc.osm_pbf()
+    monkeypatch.setattr(us_state, "merge_and_clip", fake_merge)
+    p = us_nc.STATE.osm_pbf()
     assert p == cache / "us/us-nc-buffered.osm.pbf"
-    assert us_nc.osm_pbf() == p
+    assert us_nc.STATE.osm_pbf() == p
     assert calls == [(["north-carolina-latest.osm.pbf", "south-carolina-latest.osm.pbf", "georgia-latest.osm.pbf",
                        "tennessee-latest.osm.pbf", "virginia-latest.osm.pbf"], BBOX, "us-nc-area.geojson",
-                      len(us_nc.STATE["area"]) + 1)]
+                      len(us_nc.STATE.area) + 1)]
 
 
 def test_build_manifest(tmp_path):
@@ -121,8 +121,8 @@ def test_build_manifest(tmp_path):
     assert (m["id"], m["name"], m["units"], m["locale"]) == ("us-nc", "North Carolina", "imperial", "en-US")
     assert m["bbox"] == BBOX and m["defaultView"] == {"center": [-79.8, 35.4], "zoom": 6}
     # the clip ring, closed: the app accepts a place only inside it (Atlanta is in the bbox)
-    assert m["area"] == [*us_nc.STATE["area"], us_nc.STATE["area"][0]] and len(m["area"]) == 15
-    assert us_nc.AREA.contains(-80.84, 35.23) and not us_nc.AREA.contains(-84.39, 33.75)
+    assert m["area"] == [*us_nc.STATE.area, us_nc.STATE.area[0]] and len(m["area"]) == 15
+    assert us_nc.STATE.clip.contains(-80.84, 35.23) and not us_nc.STATE.clip.contains(-84.39, 33.75)
     assert m["portals"] == []
     assert m["listings"] == {"url": "https://listings.homearea.info", "channels": ["buy", "rent"]}
     assert m["geocode"]["postcode"] == "us-zip"
@@ -141,7 +141,7 @@ def test_build_manifest(tmp_path):
 
 
 def test_build_geocode_keeps_to_the_area(cache, tmp_path, monkeypatch):
-    gaz = cache / us_nc.ZCTA_GAZETTEER.key
+    gaz = cache / us_state.ZCTA_GAZETTEER.key
     gaz.parent.mkdir(parents=True)
     with zipfile.ZipFile(gaz, "w") as zf:
         zf.writestr("gaz.txt", "GEOID|INTPTLAT|INTPTLONG\n"
@@ -153,7 +153,7 @@ def test_build_geocode_keeps_to_the_area(cache, tmp_path, monkeypatch):
     from hah import address_points, tiger
 
     # the fixture is Peterborough: stretch the area to it, less its northern half (beyond 52.575)
-    ring = us_nc.AREA
+    ring = us_nc.STATE.clip
     asked_of_area = []
 
     class Stretched:
@@ -162,7 +162,7 @@ def test_build_geocode_keeps_to_the_area(cache, tmp_path, monkeypatch):
             asked_of_area.append((lon, lat))
             return ring.contains(lon, lat) or (-1 < lon < 1 and 52 < lat < 52.575)
 
-    monkeypatch.setattr(us_nc, "AREA", Stretched)
+    monkeypatch.setattr(us_nc.STATE, "clip", Stretched)
     seen = []
 
     def ranges(bbox, within=None):
@@ -189,7 +189,7 @@ def test_build_geocode_keeps_to_the_area(cache, tmp_path, monkeypatch):
 
 
 def test_build_geocode_without_address_points(cache, tmp_path, monkeypatch):
-    gaz = cache / us_nc.ZCTA_GAZETTEER.key
+    gaz = cache / us_state.ZCTA_GAZETTEER.key
     gaz.parent.mkdir(parents=True)
     with zipfile.ZipFile(gaz, "w") as zf:
         zf.writestr("gaz.txt", "GEOID|INTPTLAT|INTPTLONG\n27601|35.774451|-78.632750\n")
@@ -197,7 +197,7 @@ def test_build_geocode_without_address_points(cache, tmp_path, monkeypatch):
     monkeypatch.setenv("HAH_NO_ADDRESS_POINTS", "1")
     from hah import address_points, tiger
 
-    monkeypatch.setattr(us_nc, "AREA", type("Everywhere", (), {"contains": staticmethod(lambda lon, lat: True)}))
+    monkeypatch.setattr(us_nc.STATE, "clip", type("Everywhere", (), {"contains": staticmethod(lambda lon, lat: True)}))
 
     monkeypatch.setattr(tiger, "read_ranges", lambda bbox, within=None: [])
     monkeypatch.setattr(address_points, "read_points", lambda ap, bbox: pytest.fail("the points were read"))
