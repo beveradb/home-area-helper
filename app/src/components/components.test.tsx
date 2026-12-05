@@ -539,6 +539,22 @@ describe("Where are you looking?", () => {
     expect(useApp.getState().regionHover).toBeNull();
   });
 
+  test("changing region: Escape keeps the one you have, as Keep does", () => {
+    const chooseRegion = vi.fn(async () => {});
+    useApp.setState({ manifest, regionId: "us-sc", regions, regionAsk: { from: "change", view: "areas" }, chooseRegion });
+    render(<RegionStep />);
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(chooseRegion).toHaveBeenCalledWith("us-sc");
+  });
+
+  test("on a first visit Escape does nothing: there is no region to keep", () => {
+    const chooseRegion = vi.fn(async () => {});
+    useApp.setState({ manifest: null, regionId: null, regions, regionAsk: { from: "first", view: "search" }, chooseRegion });
+    render(<RegionStep />);
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(chooseRegion).not.toHaveBeenCalled();
+  });
+
   test("once answered, the three questions are steps 2 to 4", () => {
     useApp.setState({ regions, wizard: { active: true, step: 1, kind: null, region: true } });
     render(<StepFlow manifest={manifest} />);

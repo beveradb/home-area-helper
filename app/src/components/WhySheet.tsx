@@ -1,5 +1,6 @@
 import type { RegionManifest } from "@homearea/engine";
 import { scaleWords } from "../criteria";
+import { hasOutline } from "../map/regionOutline";
 import { DECILE_COLOURS, WALK_COLOURS, WALK_SHADE } from "../map/style";
 import { useApp } from "../state/store";
 import { cap, t } from "../words";
@@ -26,6 +27,12 @@ export function WhySheet({ manifest, onClose }: { manifest: RegionManifest; onCl
           <span className="key key-answer" aria-hidden />
           <span>Where you could live (always shown)</span>
         </li>
+        {hasOutline(manifest.id) && (
+          <li>
+            <span className="key key-region" aria-hidden />
+            <span>{manifest.name} itself, when zoomed out. The map reaches a little past it</span>
+          </li>
+        )}
         {result?.excluded && (
         <li>
           <label className="check">

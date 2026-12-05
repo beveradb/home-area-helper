@@ -20,6 +20,15 @@ export function RegionStep() {
   const hover = useApp((s) => s.regionHover);
   // pressing a row closes the question with the pointer still on it: no mouseleave or blur comes
   useEffect(() => () => useApp.setState({ regionHover: null }), []);
+  // changing region: Escape keeps the one you have, like "Keep …" (a sheet open over it takes Escape first)
+  useEffect(() => {
+    if (!changing || !current) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !e.defaultPrevented && !document.querySelector("dialog[open]")) void choose(current);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [changing, current, choose]);
   return (
     <section className="card">
       <h2>Where are you looking?</h2>

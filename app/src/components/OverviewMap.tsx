@@ -56,8 +56,9 @@ export function frameFor(data: OverviewData, shapes: [number, number, number, nu
   let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
   for (const [ax, ay, bx, by] of shapes) [x0, y0, x1, y1] = [Math.min(x0, ax), Math.min(y0, ay), Math.max(x1, bx), Math.max(y1, by)];
   if (!Number.isFinite(x0)) [x0, y0, x1, y1] = data.bounds;
-  // room round the regions: a fifth of their span, and never closer than about 8 degrees
-  const pad = Math.max(0.2 * Math.max(x1 - x0, y1 - y0), 8 * data.units);
+  // room round the regions: a tenth of their span, and never closer than about 4 degrees, so the
+  // regions are as big as they can be (South Carolina was a 31 px target with a fifth)
+  const pad = Math.max(0.1 * Math.max(x1 - x0, y1 - y0), 4 * data.units);
   [x0, y0, x1, y1] = [x0 - pad, y0 - pad, x1 + pad, y1 + pad];
   let [w, h] = [x1 - x0, y1 - y0];
   const a = Math.max(0.3, aspect || 1.4);
@@ -82,6 +83,8 @@ export function OverviewMap({ regions }: { regions: RegionEntry[] }) {
   const hover = useApp((s) => s.regionHover);
   const setHover = (id: string | null) => useApp.setState({ regionHover: id });
   const choose = useApp((s) => s.chooseRegion);
+  // when changing region, the one you're in now
+  const now = useApp((s) => (s.regionAsk?.from === "change" && s.manifest ? s.regionId : null));
   const box = useRef<HTMLDivElement>(null);
 
   // pressing a shape closes the question with the pointer still on it: no mouseleave comes
@@ -108,7 +111,8 @@ export function OverviewMap({ regions }: { regions: RegionEntry[] }) {
   const bounds = useMemo(() => shown.map((x) => pathBounds(x.d)), [shown]);
   const view = data ? frameFor(data, bounds, aspect) : null;
   const hoverName = regions.find((r) => r.id === hover)?.name;
-  const caption = hoverName ? hoverName : note ? `No map of ${note} yet` : "Press a place in colour to start there";
+  // (no "colour"/"color": the question comes before a region, so before its spelling)
+  const caption = hoverName ? hoverName : note ? `No map of ${note} yet` : "Press a highlighted place to start there";
 
   return (
     <div className="overview" ref={box} aria-hidden="true" onMouseLeave={() => setHover(null)}>
@@ -127,6 +131,7 @@ export function OverviewMap({ regions }: { regions: RegionEntry[] }) {
               d={d}
               className="overview-region"
               data-hover={hover === r.id ? "1" : undefined}
+              data-now={now === r.id ? "1" : undefined}
               data-region={r.id}
               onMouseEnter={() => setHover(r.id)}
               onMouseLeave={() => setHover(null)}

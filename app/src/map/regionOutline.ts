@@ -1,7 +1,8 @@
 /**
- * The region's own outline on its map (the state, or Great Britain): a quiet ink line, and the
- * world outside it dimmed a shade, so a map with no answer yet still says where the region is.
- * Both fade out as you zoom in: the job is orientation, not a border to measure by.
+ * The region's own outline on its map (the state, or Great Britain): a quiet ink line, so a map
+ * with no answer yet still says where the region is. It fades out as you zoom in: the job is
+ * orientation, not a border to measure by. Nothing outside it is dimmed: each region's map
+ * reaches about 30 miles past its line, and an answer can be there.
  *
  * Each region's outline is its own small file (`data/outlines/<id>.json`, from
  * `pipeline/scripts/make_overview_map.py`: Census state outlines and Natural Earth, simplified to
@@ -23,53 +24,22 @@ export function decodeRings(rings: number[][]): Ring[] {
   });
 }
 
-function inside([px, py]: [number, number], ring: Ring): boolean {
-  let hit = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const [xi, yi] = ring[i];
-    const [xj, yj] = ring[j];
-    if (yi > py !== yj > py && px < ((xj - xi) * (py - yi)) / (yj - yi) + xi) hit = !hit;
-  }
-  return hit;
+export interface Outline {
+  line: GeoJSON.FeatureCollection;
 }
 
 const close = (r: Ring): Ring => [...r, r[0]];
 
-/** Twice the signed area: positive when the ring runs anticlockwise (longitude east, latitude north). */
-export function signedArea(r: Ring): number {
-  let a = 0;
-  for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += (r[j][0] - r[i][0]) * (r[j][1] + r[i][1]);
-  return a;
-}
-
-/** A hole winds clockwise against the anticlockwise world (MapLibre reads a ring wound like the outer one as another polygon). */
-const clockwise = (r: Ring): Ring => (signedArea(r) > 0 ? [...r].reverse() : r);
-
-export interface Outline {
-  line: GeoJSON.FeatureCollection;
-  mask: GeoJSON.FeatureCollection;
-}
-
-/**
- * The outline (every ring, as a line) and the mask (the world with the region's pieces cut
- * out). A ring inside another is a lake or an enclave: drawn as a line, not cut from the mask.
- */
+/** Every ring (outer pieces, lakes and enclaves alike) as one line feature. */
 export function outlineFrom(rings: Ring[]): Outline | null {
   if (!rings.length) return null;
-  const outer = rings.filter((r, i) => !rings.some((o, j) => j !== i && inside(r[0], o)));
-  const world: Ring = [
-    [-180, -85],
-    [180, -85],
-    [180, 85],
-    [-180, 85],
-  ];
-  return {
-    line: { type: "FeatureCollection", features: [{ type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: rings.map(close) } }] },
-    mask: { type: "FeatureCollection", features: [{ type: "Feature", properties: {}, geometry: { type: "Polygon", coordinates: [close(world), ...outer.map((r) => close(clockwise(r)))] } }] },
-  };
+  return { line: { type: "FeatureCollection", features: [{ type: "Feature", properties: {}, geometry: { type: "MultiLineString", coordinates: rings.map(close) } }] } };
 }
 
 const FILES = import.meta.glob<{ rings: number[][] }>("../data/outlines/*.json", { import: "default" });
+
+/** Whether a region has an outline file (its key in "Why these areas?" shows only then). */
+export const hasOutline = (id: string) => `../data/outlines/${id}.json` in FILES;
 
 /** The region's outline, or null when there is no file for it. */
 export async function regionOutline(id: string): Promise<Outline | null> {
