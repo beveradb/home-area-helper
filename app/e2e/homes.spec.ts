@@ -57,8 +57,9 @@ test("Homes opens a sheet that leaves the map usable, and nothing is asked of an
   await expect(sheet(page)).toContainText("Nothing else about your search is sent, and there are no accounts.");
   // the form is the region's: dollars, no British-only options, no portal links
   await expect(sheet(page).getByText("Price, $")).toBeVisible();
-  await expect(sheet(page).getByRole("checkbox")).toHaveCount(0);
-  await expect(sheet(page).getByRole("combobox")).toHaveCount(0);
+  await expect(sheet(page).getByRole("checkbox", { name: "Townhouse" })).toBeVisible();
+  await expect(sheet(page).getByRole("checkbox", { name: "Semi-detached" })).toHaveCount(0);
+  await expect(sheet(page).getByRole("checkbox", { name: "Garden" })).toHaveCount(0);
   await expect(sheet(page).getByRole("link")).toHaveCount(0);
   // changing what you're looking for asks nothing either
   await sheet(page).getByRole("radio", { name: "Rent" }).check();
@@ -78,7 +79,8 @@ test("Homes opens a sheet that leaves the map usable, and nothing is asked of an
   // only the region, the channel, the outline and the filters leave the browser
   for (const r of seen.listings) {
     const body = r.postDataJSON();
-    expect(Object.keys(body).sort()).toEqual(["channel", "polygon", "region"]);
+    expect(Object.keys(body).sort()).toEqual(["channel", "filters", "polygon", "region"]);
+    expect(body.filters).toEqual({ more: { senior: "hide" } }); // the one default for buying: 55+ communities hidden
     expect(body).toMatchObject({ region: "us-sc", channel: "buy", polygon: { type: "Polygon" } });
     expect(r.headers().authorization).toBe("Bearer stub-session");
     expect(r.postData()!.length).toBeLessThan(64 * 1024);
@@ -326,11 +328,38 @@ test("Great Britain's Homes sheet is as it was: a modal with the property sites"
   await expect(sheet(page).getByRole("link", { name: "Zoopla" })).toBeVisible();
   await expect(sheet(page).getByRole("link", { name: "Rightmove" })).toBeVisible();
   await expect(sheet(page).getByRole("link", { name: "OnTheMarket" })).toBeVisible();
-  await expect(sheet(page).getByRole("combobox", { name: "Type" })).toBeVisible();
-  await expect(sheet(page).getByRole("checkbox", { name: /Include shared ownership/ })).toBeVisible();
-  await expect(sheet(page).getByRole("checkbox", { name: "Include retirement homes" })).toBeVisible();
+  await expect(sheet(page).getByRole("checkbox", { name: "Semi-detached" })).toBeVisible();
+  await sheet(page).getByText(/^More filters/).click();
+  await sheet(page).getByText("Kinds of housing").click();
+  await expect(sheet(page).getByRole("radiogroup", { name: "Retirement homes" }).getByRole("radio", { name: "Hide" })).toBeChecked();
+  await sheet(page).getByRole("checkbox", { name: "Semi-detached" }).check();
+  await expect(sheet(page).getByRole("link", { name: "Rightmove" })).toHaveAttribute("href", /propertyTypes=semi-detached/);
   await expect(sheet(page).getByText("Price, £")).toBeVisible();
   await expect(sheet(page).getByRole("button", { name: "Done" })).toBeVisible();
   await expect(sheet(page).getByRole("button", { name: "Show homes" })).toHaveCount(0);
   expect(elsewhere).toEqual([]);
+});
+
+test("a renter after a whole house: students hidden by default, said so, and the filters narrow at once", async ({ page }) => {
+  const seen = await start(page);
+  await page.getByRole("button", { name: /^Homes/ }).first().click();
+  await sheet(page).getByRole("radio", { name: "Rent" }).check();
+  await page.getByRole("button", { name: "Show homes" }).click();
+  await expect(count(page)).toHaveText(/homes? in view/);
+  expect(seen.listings.at(-1)!.postDataJSON().filters.more).toEqual({ student: "hide", incomeRestricted: "hide", senior: "hide" });
+  await expect(sheet(page).getByText(/student housing homes? (is|are) hidden here/)).toBeVisible();
+  const all = Number((await count(page).textContent())!.replace(/\D/g, ""));
+
+  const asked = seen.listings.length;
+  await sheet(page).getByRole("checkbox", { name: "House", exact: true }).check();
+  await sheet(page).getByText(/^More filters/).click();
+  await sheet(page).getByText("Size").click();
+  await sheet(page).getByRole("checkbox", { name: "Whole house only" }).check();
+  await expect.poll(() => seen.listings.length, { timeout: 10_000 }).toBeGreaterThan(asked);
+  expect(seen.listings.at(-1)!.postDataJSON().filters.more).toMatchObject({ types: "house", wholeHouse: true, student: "hide" });
+  await expect(count(page)).toHaveText(/homes? in view/);
+  const houses = Number((await count(page).textContent())!.replace(/\D/g, ""));
+  expect(houses).toBeGreaterThan(0);
+  expect(houses).toBeLessThan(all);
+  await expect(sheet(page).getByText(/^More filters · 1 on/)).toBeVisible();
 });

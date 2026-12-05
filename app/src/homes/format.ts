@@ -1,6 +1,7 @@
 /** How a home is put into words: on its pin, in its card, in the list and to a screen reader. */
 
 import { cap, type Phrases } from "../words";
+import { ENTRIES } from "./filters";
 import type { Listing } from "./types";
 
 const SOURCES: Record<string, string> = { redfin: "Redfin", realtor: "Realtor.com", rentcast: "RentCast" };
@@ -105,3 +106,9 @@ export function waitText(seconds: number): string {
   const h = Math.round(min / 60);
   return h <= 1 ? "an hour" : `${h} hours`;
 }
+
+// tags shown on a card: what the listing itself says, not our inference from the address
+const SAYS = new Map(ENTRIES.filter((e) => e.tag && e.id !== "wholeHouse" && ["musthave", "kinds", "listing"].includes(e.section)).map((e) => [e.tag!, e.label]));
+
+/** "Student housing", "Dogs allowed": what the listing says that the filters go by. */
+export const saysText = (l: Listing): string[] => [...new Set((l.tags ?? []).map((t) => SAYS.get(t)).filter((x): x is string => !!x))].slice(0, 6);

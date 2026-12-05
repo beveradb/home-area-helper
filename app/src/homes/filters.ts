@@ -176,7 +176,7 @@ export function passes(h: Listing, f: ListingFilters): boolean {
 }
 
 /** The filters a search's preferences mean, including those set before the catalogue (propertyType, the two include boxes). */
-export function withLegacy(p: { propertyType?: "any" | "flats" | "houses"; includeShared?: boolean; includeRetirement?: boolean; more?: More }, source: string | null): More {
+export function withLegacy(p: { channel?: Channel; propertyType?: "any" | "flats" | "houses"; includeShared?: boolean; includeRetirement?: boolean; more?: More }, source: string | null): More {
   const out: More = { ...(p.more ?? {}) };
   const typeId = source === "rightmove" ? "propertyTypes" : "types";
   if (!(typeId in out) && p.propertyType && p.propertyType !== "any") {

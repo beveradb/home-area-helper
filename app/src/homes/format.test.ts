@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { t } from "../words";
-import { bedsText, detailsOf, factsOf, homeName, pinText, priceText, sortHomes, sourceName, viewLabel, waitText } from "./format";
+import { bedsText, detailsOf, factsOf, homeName, pinText, priceText, sortHomes, sourceName, viewLabel, saysText, waitText } from "./format";
 import { groupPins } from "./grouping";
 import type { Listing } from "./types";
 
@@ -83,5 +83,13 @@ describe("pins on the map", () => {
     const many = Array.from({ length: 300 }, (_, i) => at(`h${i}`, (i % 20) * 18, Math.floor(i / 20) * 22));
     expect(groupPins(many, null, 45).length).toBeLessThanOrEqual(45);
     expect(groupPins(many, null, 45).reduce((n, g) => n + g.members.length, 0)).toBe(300);
+  });
+});
+
+describe("what the listing says, for the card", () => {
+  test("its own tags, in the filters' words; never our guesses or a source's stamp", () => {
+    const l = { id: "a", lat: 1, lon: 2, url: "https://x", source: "redfin", tags: ["apartment", "student", "dogs", "wholeHouse", "ok:dogs", "deal"] };
+    expect(saysText(l)).toEqual(["Student housing", "Dogs allowed", "Has a deal or offer"]);
+    expect(saysText({ ...l, tags: undefined })).toEqual([]);
   });
 });

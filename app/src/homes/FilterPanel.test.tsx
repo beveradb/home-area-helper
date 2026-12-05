@@ -1,0 +1,91 @@
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, test } from "vitest";
+import { useApp } from "../state/store";
+import { DEFAULT_PREFS, newTarget, noFilters } from "../state/types";
+import { FilterChips, FilterNotes, FilterPanel, sectionSummary } from "./FilterPanel";
+import { entriesFor } from "./filters";
+
+const prefs = () => useApp.getState().search.prefs;
+beforeEach(() => useApp.setState({ search: { targets: [newTarget()], combine: "all", filters: noFilters(), area: null, prefs: { ...DEFAULT_PREFS, channel: "rent" } } }));
+
+function Panel({ source = "redfin" }: { source?: string }) {
+  const p = useApp((s) => s.search.prefs);
+  return <FilterPanel prefs={p} source={source} />;
+}
+
+describe("the filter panel", () => {
+  test("US rent: type pills, and the defaults are visible as hidden", async () => {
+    render(<Panel />);
+    expect(screen.getByRole("checkbox", { name: "House" })).toBeInTheDocument();
+    const more = screen.getByText(/^More filters/);
+    expect(more.textContent).toBe("More filters");
+    await userEvent.click(more);
+    expect(screen.getByText("Hiding student housing, income-restricted, senior (55+)")).toBeInTheDocument();
+    await userEvent.click(screen.getByText("Kinds of housing"));
+    const student = screen.getByRole("radiogroup", { name: "Student housing" });
+    expect(within(student).getByRole("radio", { name: "Hide" })).toBeChecked();
+    await userEvent.click(within(student).getByRole("radio", { name: "Either" }));
+    expect(prefs().more).toEqual({ student: "either" });
+  });
+
+  test("choosing house and dogs sets filters and counts them", async () => {
+    render(<Panel />);
+    await userEvent.click(screen.getByRole("checkbox", { name: "House" }));
+    await userEvent.click(screen.getByText(/^More filters/));
+    await userEvent.click(screen.getByText("Must haves"));
+    await userEvent.click(screen.getByRole("checkbox", { name: "Dogs allowed" }));
+    expect(prefs().more).toEqual({ types: "house", dogs: true });
+    expect(screen.getByText(/^More filters/).textContent).toBe("More filters · 1 on");
+    await userEvent.click(screen.getByRole("checkbox", { name: "House" }));
+    expect(prefs().more).toEqual({ dogs: true });
+  });
+
+  test("Great Britain: Rightmove's filters, and the old include boxes stay in step", async () => {
+    render(<Panel source="rightmove" />);
+    expect(screen.getByRole("checkbox", { name: "Semi-detached" })).toBeInTheDocument();
+    await userEvent.click(screen.getByText(/^More filters/));
+    await userEvent.click(screen.getByText("Must haves"));
+    expect(screen.getByRole("checkbox", { name: "Garden" })).toBeInTheDocument();
+    expect(screen.queryByRole("checkbox", { name: "Dogs allowed" })).toBeNull();
+    await userEvent.click(screen.getByRole("checkbox", { name: "Flat" }));
+    expect(prefs()).toMatchObject({ propertyType: "flats", includeShared: false, includeRetirement: false, more: { propertyTypes: "flat" } });
+  });
+
+  test("every control is a real control with a name", () => {
+    render(<Panel />);
+    for (const e of entriesFor("redfin", "rent")) if (e.kind === "category") expect(screen.getAllByRole("radiogroup", { name: e.label, hidden: true })).toHaveLength(1);
+  });
+});
+
+describe("chips and notes", () => {
+  test("chips list what's set beyond the defaults, and remove it", async () => {
+    useApp.getState().setPrefs({ more: { dogs: true, student: "only" } });
+    render(<FilterChips prefs={prefs()} source="redfin" channel="rent" />);
+    expect(screen.getAllByRole("button").map((b) => b.getAttribute("aria-label"))).toEqual(["Remove filter: Dogs allowed", "Remove filter: Only student housing"]);
+    await userEvent.click(screen.getByRole("button", { name: "Remove filter: Only student housing" }));
+    expect(prefs().more).toEqual({ dogs: true });
+  });
+
+  test("hidden homes are said, with a way to show them", async () => {
+    render(<FilterNotes prefs={prefs()} source="redfin" channel="rent" without={{ student: 10, incomeRestricted: 2, dogs: 4 }} count={5} ready />);
+    expect(screen.getByText(/12 student housing or income-restricted homes are hidden here/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Show them" }));
+    expect(prefs().more).toMatchObject({ student: "either", incomeRestricted: "either" });
+  });
+
+  test("nothing left: the filter that would bring most back", async () => {
+    useApp.getState().setPrefs({ more: { dogs: true, wholeHouse: true } });
+    render(<FilterNotes prefs={prefs()} source="redfin" channel="rent" without={{ dogs: 4, wholeHouse: 41 }} count={0} ready unchecked={["dogs"]} lookupsLeft={3} />);
+    expect(screen.getByText("Whole house only").closest("p")!.textContent).toMatch(/there would be 41 homes here/);
+    expect(screen.getByText(/couldn’t be checked for dogs allowed/)).toBeInTheDocument();
+    expect(screen.getByText(/A few more new lookups left this visit \(3\)/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Remove that filter" }));
+    expect(prefs().more).toEqual({ dogs: true });
+  });
+
+  test("section summaries", () => {
+    const kinds = entriesFor("redfin", "rent").filter((e) => e.section === "kinds");
+    expect(sectionSummary(kinds, { student: "only", senior: "hide" }, "rent")).toBe("Hiding senior (55+) · Only student housing");
+  });
+});
