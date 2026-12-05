@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from typing import Awaitable, Callable
 
 from .adapters.base import Adapter, Blocked, SourceError
+from .catalogue import CATALOGUE, base_ids, check, ours, upstream
 from .config import REGIONS, RegionConfig, Settings
 from .geo import Cell, cell_bbox, cell_ring, cells_for, filters_key, trim, validate_polygon
 from .limits import Limits, QuotaExceeded
@@ -66,8 +67,22 @@ def _overlaps(low: float | None, high: float | None, want_min: float | None, wan
     return True
 
 
+def active(f: Filters) -> dict:
+    """The filters from filters.json that ask anything ("either" asks nothing)."""
+    return {k: v for k, v in (f.more or {}).items() if v != "either"}
+
+
+def fails(home: Listing, f: Filters) -> list[str]:
+    """The filters.json filters a home fails."""
+    return [k for k, v in active(f).items() if not check(k, home, v)]
+
+
 def matches(home: Listing, f: Filters) -> bool:
-    """Filters applied in the service. A home with an unknown value is kept, not hidden."""
+    """Filters applied in the service. A home with an unknown price or size is kept, not hidden."""
+    return _matches_basic(home, f) and not fails(home, f)
+
+
+def _matches_basic(home: Listing, f: Filters) -> bool:
     units = home.units
     low_price = units.minPrice if units and units.minPrice is not None else home.price
     high_price = units.maxPrice if units and units.maxPrice is not None else home.price
@@ -169,6 +184,11 @@ async def _ask(adapter: Adapter, cell: Cell, run: _Run, deps: Deps, alerts: list
             log.warning("error from %s: %s", name, exc)
             run.retryable = True
             return None
+        _, applied = upstream(name, run.req.channel, run.req.filters.more)
+        if applied:
+            # the source chose these homes for these filters: they pass them, whatever their listings say
+            stamps = [f"ok:{i}" for i in applied]
+            listings = [h.model_copy(update={"tags": sorted(set(h.tags or ()) | set(stamps))}) for h in listings]
         now = deps.clock()
         await asyncio.to_thread(deps.store.put_cell, run.region.id, run.key, cell, listings, name, now, capped)
         limits.record_success(name)
@@ -238,7 +258,26 @@ def _assemble(
     """The response and its log line. Synchronous and possibly slow: runs in a worker thread."""
     req = run.req
     missing = [c for c in cells if c not in used]
-    homes = [h for h in trim((h for c in cells if c in used for h in used[c].listings), poly) if matches(h, req.filters)]
+    homes = []
+    without: Counter = Counter()
+    for h in trim((h for c in cells if c in used for h in used[c].listings), poly):
+        if not _matches_basic(h, req.filters):
+            continue
+        failed = fails(h, req.filters)
+        if not failed:
+            homes.append(h)
+        elif len(failed) == 1:
+            without[failed[0]] += 1
+    # filters a source that served part of the area couldn't apply, and we can't check ourselves
+    asked = active(req.filters)
+    unchecked = sorted(
+        {
+            k
+            for c in used.values()
+            for k, v in asked.items()
+            if v != "hide" and not ours(CATALOGUE[k]) and k not in upstream(c.source, req.channel, {k: v})[1]
+        }
+    )
     source = Counter(c.source for c in used.values()).most_common(1)[0][0]
     adapter = deps.adapters.get(source)
     attribution = adapter.attribution if adapter else {"text": f"Listings via {source}", "url": ""}
@@ -252,6 +291,9 @@ def _assemble(
         fields=[name for name in OPTIONAL_FIELDS if any(getattr(h, name) is not None for h in homes)],
         attribution=Attribution(**attribution),
         listings=homes,
+        without=dict(without) or None,
+        unchecked=unchecked or None,
+        lookupsLeft=deps.limits.session_left(run.session_id),
     )
     line = (
         f"{_iso(run.started)} ip={run.ip} session={run.session_id} region={run.region.id} {run.key} "
@@ -264,13 +306,24 @@ async def lookup(req: SearchRequest, session_id: str, ip: str, deps: Deps) -> Se
     s, store, limits = deps.settings, deps.store, deps.limits
     region, adapters = deps.region_adapters(req.region)
     started = deps.clock()
-    key = filters_key(req.channel, req.filters)
+    first = adapters[0].name
+    key = filters_key(req.channel, req.filters, upstream(first, req.channel, req.filters.more)[1])
+    # the same question without what we can apply ourselves: an uncapped answer to it holds every home we need
+    base = filters_key(req.channel, req.filters, base_ids(first, req.channel, req.filters.more))
 
     def plan():
         """Geometry and cache reads: synchronous, so off the event loop."""
         shape = validate_polygon(req.polygon, region, s)
         covering = cells_for(shape, s)
-        return shape, covering, {cell: store.get_cell(region.id, key, cell) for cell in covering}
+        found = {}
+        for cell in covering:
+            cached = store.get_cell(region.id, key, cell)
+            if base != key and not (cached and started - cached.fetched_at < s.cache_fresh_s):
+                wider = store.get_cell(region.id, base, cell)
+                if wider and not wider.capped and started - wider.fetched_at < s.cache_fresh_s:
+                    cached = wider
+            found[cell] = cached
+        return shape, covering, found
 
     poly, cells, cache = await asyncio.to_thread(plan)
 

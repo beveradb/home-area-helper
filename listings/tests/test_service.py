@@ -493,3 +493,70 @@ async def test_quota_cannot_be_overdrawn_by_concurrent_lookups():
     results = await asyncio.gather(*(run(deps, req(fresh_cell(i))) for i in range(3)), return_exceptions=True)
     assert len(redfin.calls) == 1 and deps.limits.session_left("s1") == 0
     assert sum(isinstance(r, QuotaExceeded) for r in results) == 2
+
+
+# filters from filters.json ("more")
+
+def _home(i, tags, **kw):
+    return Listing(id=f"redfin:{i}", lat=32.77 + i * 0.001, lon=-79.93, url="https://example.test/h", source=kw.pop("source", "redfin"),
+                   price=1200, pricePeriod="month", beds=2, tags=tags, **kw)
+
+
+def _rent(**more):
+    return SearchRequest(region="us-sc", channel="rent", polygon=ONE, filters=Filters(more=more or None))
+
+
+HOMES = [_home(0, ["house", "wholeHouse"]), _home(1, ["apartment", "student"]), _home(2, ["apartment", "incomeRestricted"]),
+         _home(3, ["house", "student", "dogs"])]
+
+
+async def test_hide_student_is_ours_and_reuses_the_cell():
+    deps = make_deps()
+    redfin = deps.adapters["redfin"]
+    redfin.homes = HOMES
+    everything = await run(deps, _rent())
+    assert len(everything.listings) == 4 and len(redfin.calls) == 1
+    hidden = await run(deps, _rent(student="hide"))
+    assert [h.id for h in hidden.listings] == ["redfin:0", "redfin:2"]
+    assert len(redfin.calls) == 1  # answered from the cell already held
+    assert hidden.without == {"student": 2}
+    assert (await run(deps, _rent(types="house", student="hide", incomeRestricted="hide"))).without == {"student": 1}
+    assert len(redfin.calls) == 1
+
+
+async def test_capped_base_not_reused():
+    deps = make_deps()
+    redfin = deps.adapters["redfin"]
+    redfin.homes, redfin.capped = HOMES, True
+    await run(deps, _rent())
+    await run(deps, _rent(types="house"))
+    assert len(redfin.calls) == 2  # some houses may not have come back in the first answer
+    assert redfin.calls[1][2].more == {"types": "house"}
+
+
+async def test_dogs_goes_upstream_and_is_stamped():
+    deps = make_deps()
+    redfin = deps.adapters["redfin"]
+    redfin.homes = HOMES
+    await run(deps, _rent())
+    r = await run(deps, _rent(dogs=True))
+    assert len(redfin.calls) == 2  # only Redfin can say which homes allow dogs
+    assert all("ok:dogs" in h.tags for h in r.listings) and len(r.listings) == 4
+    assert r.unchecked is None
+
+
+async def test_fallback_unchecked():
+    clock = FakeClock()
+    redfin, realtor = FakeAdapter("redfin", clock), FakeAdapter("realtor", clock)
+    deps = make_deps([redfin, realtor], clock=clock)
+    redfin.fail = Blocked("challenge page")
+    realtor.homes = [_home(0, ["house"], source="realtor"), _home(1, ["house", "dogs"], source="realtor")]
+    r = await run(deps, _rent(dogs=True, student="hide"))
+    assert [h.id for h in r.listings] == ["redfin:1"]  # the realtor home whose listing says dogs
+    assert r.unchecked == ["dogs"]  # a hide we can't check keeps homes: not "unchecked"
+
+
+async def test_lookups_left():
+    deps = make_deps()
+    r = await run(deps, _rent())
+    assert r.lookupsLeft == deps.settings.session_quota - 1
