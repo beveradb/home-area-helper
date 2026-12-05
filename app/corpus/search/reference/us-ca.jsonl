@@ -1,0 +1,600 @@
+{"q": "1560 San Tomas Aquino Rd, Unit 12, San Jose, CA 95130, USA", "cat": "address-google", "at": [-121.97557, 37.29515], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "7044 Via Cecilia, Bakersfield", "cat": "address", "at": [-118.9257, 35.34473], "km": 0.3, "src": "openaddresses-ca", "county": "Kern"}
+{"q": "7174 clydesdale st highland ca 92346", "cat": "address-typed", "at": [-117.18176, 34.12335], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "15059 Pajaro Ct", "cat": "address-street-only", "at": [-117.31086, 34.52451], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino", "top": 5}
+{"q": "1111 N Sycamore St, Porterville, CA 93257, USA", "cat": "address-google", "at": [-119.07285, 36.08565], "km": 0.3, "src": "openaddresses-ca", "county": "Tulare"}
+{"q": "12618 South Compton Avenue, Compton", "cat": "address", "at": [-118.24533, 33.91832], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "13647 woodlands st eastvale ca 92880", "cat": "address-typed", "at": [-117.5812, 33.96948], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "49 Miller Road", "cat": "address-street-only", "at": [-121.73113, 36.86956], "km": 0.3, "src": "openaddresses-ca", "county": "Monterey", "top": 5}
+{"q": "5374 Waring Rd, San Diego, CA 92120, USA", "cat": "address-google", "at": [-117.07695, 32.79676], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "17292 La Mesa Ln, Huntington Beach", "cat": "address", "at": [-118.02219, 33.71095], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "1180 tower pl vista ca 92083", "cat": "address-typed", "at": [-117.23198, 33.18572], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "1126 Grape St", "cat": "address-street-only", "at": [-117.13402, 33.13968], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego", "top": 5}
+{"q": "115 Navarra, Scotts Valley, CA 95066, USA", "cat": "address-google", "at": [-122.00129, 37.06089], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Cruz"}
+{"q": "300 E Coast Hwy, Newport Beach", "cat": "address", "at": [-117.90167, 33.61928], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "5053 n roosevelt ave fresno ca 93704", "cat": "address-typed", "at": [-119.805, 36.80965], "km": 0.3, "src": "openaddresses-ca", "county": "Fresno"}
+{"q": "5541 Santa Monica Ave", "cat": "address-street-only", "at": [-118.03637, 33.79041], "km": 0.3, "src": "openaddresses-ca", "county": "Orange", "top": 5}
+{"q": "106 3rd St, Niland, CA 92257, USA", "cat": "address-google", "at": [-115.51637, 33.23944], "km": 0.3, "src": "openaddresses-ca", "county": "Imperial"}
+{"q": "4419 19th St, San Francisco", "cat": "address", "at": [-122.43851, 37.75888], "km": 0.3, "src": "openaddresses-ca", "county": "San Francisco"}
+{"q": "2351 stearns rd paradise ca 95969", "cat": "address-typed", "at": [-121.57022, 39.74147], "km": 0.3, "src": "openaddresses-ca", "county": "Butte"}
+{"q": "725 S Idaho St", "cat": "address-street-only", "at": [-122.31157, 37.5673], "km": 0.3, "src": "openaddresses-ca", "county": "San Mateo", "top": 5}
+{"q": "3275 Wisconsin Avenue, South Gate, CA 90280, USA", "cat": "address-google", "at": [-118.21305, 33.94355], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "8432 Golden Ridge Rd, Lakeside", "cat": "address", "at": [-116.93435, 32.8298], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "8249 bernay way elk grove ca 95624", "cat": "address-typed", "at": [-121.40225, 38.4481], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento"}
+{"q": "6461 Casselberry Way", "cat": "address-street-only", "at": [-117.04867, 32.79412], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego", "top": 5}
+{"q": "461 Sunset Dr, Galt, CA 95632, USA", "cat": "address-google", "at": [-121.30125, 38.26343], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento"}
+{"q": "748 N J St, San Bernardino", "cat": "address", "at": [-117.30585, 34.11295], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "2679 beechnut dr san jose ca 95133", "cat": "address-typed", "at": [-121.84825, 37.3739], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "2513 Almaden Ct", "cat": "address-street-only", "at": [-121.31979, 37.92539], "km": 0.3, "src": "openaddresses-ca", "county": "San Joaquin", "top": 5}
+{"q": "1799 7th St, Firebaugh, CA 93622, USA", "cat": "address-google", "at": [-120.45699, 36.86492], "km": 0.3, "src": "openaddresses-ca", "county": "Fresno"}
+{"q": "339 N Batavia St, Orange", "cat": "address", "at": [-117.86161, 33.79233], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "25622 reed drive lomita ca 90717", "cat": "address-typed", "at": [-118.32443, 33.79048], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "44690 Monticello Ave", "cat": "address-street-only", "at": [-116.27097, 33.72421], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside", "top": 5}
+{"q": "1060 East 65th Street, Long Beach, CA 90805, USA", "cat": "address-google", "at": [-118.17976, 33.87257], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "6401 West View Dr, Riverside", "cat": "address", "at": [-117.34851, 33.93272], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "2462 village green dr santa maria ca 93455", "cat": "address-typed", "at": [-120.43996, 34.9157], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Barbara"}
+{"q": "42485 Roundup Dr", "cat": "address-street-only", "at": [-116.79049, 33.50498], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside", "top": 5}
+{"q": "25621 Lucille Avenue, Lomita, CA 90717, USA", "cat": "address-google", "at": [-118.32207, 33.79044], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "3075 Fourth St, Clearlake", "cat": "address", "at": [-122.65715, 38.97796], "km": 0.3, "src": "openaddresses-ca", "county": "Lake"}
+{"q": "2002 e orangeview ln orange ca 92867", "cat": "address-typed", "at": [-117.83328, 33.8321], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "9017 Calmada Avenue", "cat": "address-street-only", "at": [-118.02637, 33.95394], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "836 West 12th Street, San Pedro, CA 90731, USA", "cat": "address-google", "at": [-118.29536, 33.73346], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "9241 Bruceville Rd, Elk Grove", "cat": "address", "at": [-121.41569, 38.42175], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento"}
+{"q": "3656 west 111th street inglewood ca 90303", "cat": "address-typed", "at": [-118.33716, 33.9344], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "5515 Wendy Ct", "cat": "address-street-only", "at": [-116.93734, 33.93243], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside", "top": 5}
+{"q": "913 S Grand Ave, Apt 55, San Jacinto, CA 92582, USA", "cat": "address-google", "at": [-116.9797, 33.77775], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "508 Laverne Ave, Mill Valley", "cat": "address", "at": [-122.55141, 37.89845], "km": 0.3, "src": "openaddresses-ca", "county": "Marin"}
+{"q": "11906 ramona ave chino ca 91710", "cat": "address-typed", "at": [-117.70826, 34.03701], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "578 Simas Dr", "cat": "address-street-only", "at": [-121.88202, 37.44471], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara", "top": 5}
+{"q": "2710 Annandale Dr, Simi Valley, CA 93063, USA", "cat": "address-google", "at": [-118.69269, 34.28453], "km": 0.3, "src": "openaddresses-ca", "county": "Ventura"}
+{"q": "12905 Hawkins Dr, San Ramon", "cat": "address", "at": [-121.96077, 37.74601], "km": 0.3, "src": "openaddresses-ca", "county": "Contra Costa"}
+{"q": "107 avalon dr los altos ca 94022", "cat": "address-typed", "at": [-122.10428, 37.38346], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "2030 West 15th Street", "cat": "address-street-only", "at": [-118.21945, 33.78528], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "3064 Vaughn Wy, Roseville, CA 95747, USA", "cat": "address-google", "at": [-121.37526, 38.80275], "km": 0.3, "src": "openaddresses-ca", "county": "Placer"}
+{"q": "1148 Galaxy Drive, Yuba City", "cat": "address", "at": [-121.62957, 39.10725], "km": 0.3, "src": "openaddresses-ca", "county": "Sutter"}
+{"q": "1913 declaration street salinas ca 93906", "cat": "address-typed", "at": [-121.6058, 36.70703], "km": 0.3, "src": "openaddresses-ca", "county": "Monterey"}
+{"q": "22650 Burton Street", "cat": "address-street-only", "at": [-118.62087, 34.21831], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "1398 Warren Rd, Cambria, CA 93428, USA", "cat": "address-google", "at": [-121.08734, 35.55176], "km": 0.3, "src": "openaddresses-ca", "county": "San Luis Obispo"}
+{"q": "2110 Dalis Dr, Concord", "cat": "address", "at": [-122.04357, 37.9991], "km": 0.3, "src": "openaddresses-ca", "county": "Contra Costa"}
+{"q": "11512 burke street whittier ca 90606", "cat": "address-typed", "at": [-118.07256, 33.96143], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "770 West Imperial Avenue", "cat": "address-street-only", "at": [-118.4272, 33.93038], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "1717 Tachevah Dr, Palm Springs, CA 92262, USA", "cat": "address-google", "at": [-116.52776, 33.83685], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "1404 Burnett Way, Sacramento", "cat": "address", "at": [-121.49488, 38.5613], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento"}
+{"q": "115 east osgood street long beach ca 90805", "cat": "address-typed", "at": [-118.19337, 33.86368], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "8598 Holly Way", "cat": "address-street-only", "at": [-117.98265, 33.84], "km": 0.3, "src": "openaddresses-ca", "county": "Orange", "top": 5}
+{"q": "3330 East Saint Francis Place, Long Beach, CA 90805, USA", "cat": "address-google", "at": [-118.1536, 33.86397], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "305 West Magnolia Avenue, Inglewood", "cat": "address", "at": [-118.35979, 33.95465], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "40468 melrose ave hemet ca 92544", "cat": "address-typed", "at": [-116.95501, 33.74562], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "1901 Dayton Rd", "cat": "address-street-only", "at": [-121.84777, 39.70218], "km": 0.3, "src": "openaddresses-ca", "county": "Butte", "top": 5}
+{"q": "1409B Cardinal Wy, Roseville, CA 95661, USA", "cat": "address-google", "at": [-121.26812, 38.74218], "km": 0.3, "src": "openaddresses-ca", "county": "Placer"}
+{"q": "265 Montego Key, Novato", "cat": "address", "at": [-122.51774, 38.08889], "km": 0.3, "src": "openaddresses-ca", "county": "Marin"}
+{"q": "11936 valerio street north hollywood ca 91605", "cat": "address-typed", "at": [-118.39342, 34.20472], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "672 Ingleton Ln", "cat": "address-street-only", "at": [-121.13064, 37.482], "km": 0.3, "src": "openaddresses-ca", "county": "Stanislaus", "top": 5}
+{"q": "363 Ramona Avenue, Monterey, CA 93940, USA", "cat": "address-google", "at": [-121.86052, 36.60084], "km": 0.3, "src": "openaddresses-ca", "county": "Monterey"}
+{"q": "5898 Manichetti Ct, San Jose", "cat": "address", "at": [-121.8192, 37.24173], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "7400 center ave huntington beach ca 92647", "cat": "address-typed", "at": [-117.99887, 33.7331], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "13228 Dittmar Drive", "cat": "address-street-only", "at": [-118.03777, 33.9608], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "2146 Encinitas Blvd, Encinitas, CA 92024, USA", "cat": "address-google", "at": [-117.24041, 33.03844], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "2364 Honolulu Ave, Salton City", "cat": "address", "at": [-115.92344, 33.30059], "km": 0.3, "src": "openaddresses-ca", "county": "Imperial"}
+{"q": "2751 w river dr sacramento ca 95833", "cat": "address-typed", "at": [-121.52967, 38.61292], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento"}
+{"q": "17480 Tannin Ct", "cat": "address-street-only", "at": [-117.42498, 33.86313], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside", "top": 5}
+{"q": "3608 Granada Ave, Bakersfield, CA 93309, USA", "cat": "address-google", "at": [-119.04295, 35.34221], "km": 0.3, "src": "openaddresses-ca", "county": "Kern"}
+{"q": "5390 McKeon Ponderosa Way, Foresthill", "cat": "address", "at": [-120.90728, 38.99151], "km": 0.3, "src": "openaddresses-ca", "county": "Placer"}
+{"q": "11729 orr and day road norwalk ca 90650", "cat": "address-typed", "at": [-118.09081, 33.92542], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "2516 Farrier Ct", "cat": "address-street-only", "at": [-122.77157, 38.43335], "km": 0.3, "src": "openaddresses-ca", "county": "Sonoma", "top": 5}
+{"q": "17023 Edgewater Ln, Huntington Beach, CA 92649, USA", "cat": "address-google", "at": [-118.05589, 33.71363], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "1481 Galaxy Dr, Beaumont", "cat": "address", "at": [-116.95607, 33.95396], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "25 e court ln foster city ca 94404", "cat": "address-typed", "at": [-122.27513, 37.55897], "km": 0.3, "src": "openaddresses-ca", "county": "San Mateo"}
+{"q": "17800 Bosse Rd", "cat": "address-street-only", "at": [-120.69616, 38.36268], "km": 0.3, "src": "openaddresses-ca", "county": "Amador", "top": 5}
+{"q": "10390 Keystone Dr, Chowchilla, CA 93610, USA", "cat": "address-google", "at": [-120.22997, 37.11844], "km": 0.3, "src": "openaddresses-ca", "county": "Madera"}
+{"q": "2818 Chauncy St, Tracy", "cat": "address", "at": [-121.46703, 37.6652], "km": 0.3, "src": "openaddresses-ca", "county": "San Joaquin"}
+{"q": "1910 fernbrook ct el cajon ca 92019", "cat": "address-typed", "at": [-116.91111, 32.79765], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "4205 North Old Stage Road", "cat": "address-street-only", "at": [-122.36952, 41.35103], "km": 0.3, "src": "openaddresses-ca", "county": "Siskiyou", "top": 5}
+{"q": "7829 Sancola Avenue, Sun Valley, CA 91352, USA", "cat": "address-google", "at": [-118.35448, 34.21288], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "2007 Marine Avenue, Gardena", "cat": "address", "at": [-118.31403, 33.89493], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "819 mariposa street glendale ca 91205", "cat": "address-typed", "at": [-118.25012, 34.13641], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "1399 Sandia Ave", "cat": "address-street-only", "at": [-121.98737, 37.38921], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara", "top": 5}
+{"q": "55317 Onaga Trl, Yucca Valley, CA 92284, USA", "cat": "address-google", "at": [-116.45702, 34.11177], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "21295 Vintage Way, Lake Forest", "cat": "address", "at": [-117.65821, 33.65331], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "4550 wilshire boulevard los angeles ca 90010", "cat": "address-typed", "at": [-118.32903, 34.0617], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "1190 Woodflower Way", "cat": "address-street-only", "at": [-121.96669, 37.30358], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara", "top": 5}
+{"q": "4100 W Peltier Rd, Lodi, CA 95242, USA", "cat": "address-google", "at": [-121.36908, 38.18769], "km": 0.3, "src": "openaddresses-ca", "county": "San Joaquin"}
+{"q": "17995 Pine St, Hesperia", "cat": "address", "at": [-117.27052, 34.42375], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "1211/2 south avenue 58 los angeles ca 90042", "cat": "address-typed", "at": [-118.19128, 34.10953], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "2143 S Oak St", "cat": "address-street-only", "at": [-117.86232, 33.71812], "km": 0.3, "src": "openaddresses-ca", "county": "Orange", "top": 5}
+{"q": "4354 Mariota Avenue, North Hollywood, CA 91602, USA", "cat": "address-google", "at": [-118.3503, 34.15013], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "8101 La Riviera Dr, Sacramento", "cat": "address", "at": [-121.4033, 38.55864], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento"}
+{"q": "1904 san diego ci roseville ca 95747", "cat": "address-typed", "at": [-121.35672, 38.75212], "km": 0.3, "src": "openaddresses-ca", "county": "Placer"}
+{"q": "327 7th", "cat": "address-street-only", "at": [-121.92405, 36.55393], "km": 0.3, "src": "openaddresses-ca", "county": "Monterey", "top": 5}
+{"q": "1388 Hayne Rd, Hillsborough, CA 94010, USA", "cat": "address-google", "at": [-122.36499, 37.55316], "km": 0.3, "src": "openaddresses-ca", "county": "San Mateo"}
+{"q": "670 S Hidden Trails Rd, Escondido", "cat": "address", "at": [-117.02038, 33.13759], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "3024 ivory ct modesto ca 95355", "cat": "address-typed", "at": [-120.93749, 37.66752], "km": 0.3, "src": "openaddresses-ca", "county": "Stanislaus"}
+{"q": "722 West Hillcrest Boulevard", "cat": "address-street-only", "at": [-118.0142, 34.15463], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "3955 New York Ave, Fair Oaks, CA 95628, USA", "cat": "address-google", "at": [-121.27822, 38.63636], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento"}
+{"q": "165 Lincoln Ave, San Luis Obispo", "cat": "address", "at": [-120.66746, 35.28954], "km": 0.3, "src": "openaddresses-ca", "county": "San Luis Obispo"}
+{"q": "7113 woodrow wilson drive los angeles ca 90068", "cat": "address-typed", "at": [-118.34769, 34.12421], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "6003 Hardwick Street", "cat": "address-street-only", "at": [-118.11463, 33.85099], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "307 Center St, Jackson, CA 95642, USA", "cat": "address-google", "at": [-120.76958, 38.34719], "km": 0.3, "src": "openaddresses-ca", "county": "Amador"}
+{"q": "15412 Nordhoff Street, North Hills", "cat": "address", "at": [-118.46835, 34.23538], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "819 stoneyford dr colma ca 94015", "cat": "address-typed", "at": [-122.48866, 37.69174], "km": 0.3, "src": "openaddresses-ca", "county": "San Mateo"}
+{"q": "127 Crane Ct", "cat": "address-street-only", "at": [-122.26892, 38.00274], "km": 0.3, "src": "openaddresses-ca", "county": "Contra Costa", "top": 5}
+{"q": "7726 Robinette Rd, Sacramento, CA 95828, USA", "cat": "address-google", "at": [-121.41085, 38.47739], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento"}
+{"q": "2156 E Deer Springs Ln, Bre", "cat": "address", "at": [-117.87126, 33.91934], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "36534 peridot lane palmdale ca 93550", "cat": "address-typed", "at": [-118.06755, 34.54514], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "3463 Legato Court", "cat": "address-street-only", "at": [-117.79679, 34.04275], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "2160 Gold St, San Jose, CA 95002, USA", "cat": "address-google", "at": [-121.97101, 37.41965], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "20194 Galway Lane, Porter Ranch", "cat": "address", "at": [-118.57504, 34.28831], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "495 e 3rd st san bernardino ca 92410", "cat": "address-typed", "at": [-117.27561, 34.1034], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "22491 De Berry St", "cat": "address-street-only", "at": [-117.31609, 34.02924], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino", "top": 5}
+{"q": "1555 Orange Ave, Unit 405, Redlands, CA 92373, USA", "cat": "address-google", "at": [-117.2069, 34.05094], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "546 N Rick St, Orange", "cat": "address", "at": [-117.81146, 33.79594], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "1994 murguia ave santa clara ca 95050", "cat": "address-typed", "at": [-121.95702, 37.33968], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "760 N Hidden Trl", "cat": "address-street-only", "at": [-117.80058, 33.79986], "km": 0.3, "src": "openaddresses-ca", "county": "Orange", "top": 5}
+{"q": "1972 Caversham Way, Folsom, CA 95630, USA", "cat": "address-google", "at": [-121.10271, 38.6506], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento"}
+{"q": "176 Avenida Descanso, Oceanside", "cat": "address", "at": [-117.31495, 33.24628], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "3 eagle dr novato ca 94949", "cat": "address-typed", "at": [-122.56128, 38.06647], "km": 0.3, "src": "openaddresses-ca", "county": "Marin"}
+{"q": "2511 West Gregory Lane", "cat": "address-street-only", "at": [-117.97524, 33.93653], "km": 0.3, "src": "openaddresses-ca", "county": "Orange", "top": 5}
+{"q": "14827 Bledsoe Street, Sylmar, CA 91342, USA", "cat": "address-google", "at": [-118.45557, 34.31441], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "512 Quail Meadow, Irvine", "cat": "address", "at": [-117.77244, 33.652], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "1535 w nottingham ln anaheim ca 92802", "cat": "address-typed", "at": [-117.93413, 33.80298], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "31 Majorca Dr", "cat": "address-street-only", "at": [-116.41081, 33.74772], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside", "top": 5}
+{"q": "5208 Cervantes Ave, San Diego, CA 92114, USA", "cat": "address-google", "at": [-117.08247, 32.69329], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "2522 Stoughton Way, Sacramento", "cat": "address", "at": [-121.34448, 38.57513], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento"}
+{"q": "3630 cecchi court atwater ca 95388", "cat": "address-typed", "at": [-120.59772, 37.37393], "km": 0.3, "src": "openaddresses-ca", "county": "Merced"}
+{"q": "6359 Lupine Dr", "cat": "address-street-only", "at": [-119.29667, 36.79353], "km": 0.3, "src": "openaddresses-ca", "county": "Fresno", "top": 5}
+{"q": "1336 Sun Dial Dr, Tustin, CA 92782, USA", "cat": "address-google", "at": [-117.8055, 33.69998], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "340 Old Mill Rd, Santa Barbara Unincorporated", "cat": "address", "at": [-119.76451, 34.44709], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Barbara"}
+{"q": "9321 holt road carmel ca 93923", "cat": "address-typed", "at": [-121.80779, 36.51885], "km": 0.3, "src": "openaddresses-ca", "county": "Monterey"}
+{"q": "7123 Vanscoy Avenue", "cat": "address-street-only", "at": [-118.4066, 34.20005], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "3341 Wilton Street, Unit F, Long Beach, CA 90804, USA", "cat": "address-google", "at": [-118.15263, 33.78774], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "14045 Sweethaven Court, Grass Valley", "cat": "address", "at": [-121.05042, 39.16517], "km": 0.3, "src": "openaddresses-ca", "county": "Nevada"}
+{"q": "2657 gobat ave san diego ca 92122", "cat": "address-typed", "at": [-117.22815, 32.84768], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "14350 Rodeo Dr", "cat": "address-street-only", "at": [-117.30424, 34.51163], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino", "top": 5}
+{"q": "1110 Vintage Ct, San Martin, CA 95046, USA", "cat": "address-google", "at": [-121.61862, 37.07008], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "26063 Kaywood Ter, Escondido", "cat": "address", "at": [-117.08065, 33.18464], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "11407 acrux dr san diego ca 92126", "cat": "address-typed", "at": [-117.13944, 32.93248], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "11594 Kitetail Dr", "cat": "address-street-only", "at": [-116.56864, 33.96487], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside", "top": 5}
+{"q": "928 E Arlee Pl, Anaheim, CA 92805, USA", "cat": "address-google", "at": [-117.89972, 33.82339], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "132 N Jackson Ave, San Jose", "cat": "address", "at": [-121.84562, 37.36203], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "31 la venezia court altadena ca 91001", "cat": "address-typed", "at": [-118.1492, 34.18881], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "535 Ribier Av", "cat": "address-street-only", "at": [-121.28061, 38.11896], "km": 0.3, "src": "openaddresses-ca", "county": "San Joaquin", "top": 5}
+{"q": "2475 Williams Ave, Palermo, CA 95968, USA", "cat": "address-google", "at": [-121.54152, 39.4329], "km": 0.3, "src": "openaddresses-ca", "county": "Butte"}
+{"q": "579 Plymouth St, Cambria", "cat": "address", "at": [-121.10254, 35.56584], "km": 0.3, "src": "openaddresses-ca", "county": "San Luis Obispo"}
+{"q": "6672 alexandria dr huntington beach ca 92647", "cat": "address-typed", "at": [-118.01235, 33.74278], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "2880 Fairmont Dr", "cat": "address-street-only", "at": [-119.64024, 36.36287], "km": 0.3, "src": "openaddresses-ca", "county": "Kings", "top": 5}
+{"q": "617 Kleiber Hall Drive, Davis, CA 95616, USA", "cat": "address-google", "at": [-121.75754, 38.54086], "km": 0.3, "src": "openaddresses-ca", "county": "Yolo"}
+{"q": "1544 Paseo Avenue, La Verne", "cat": "address", "at": [-117.77636, 34.11109], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "2225 bar triangle st chico ca 95928", "cat": "address-typed", "at": [-121.79643, 39.72151], "km": 0.3, "src": "openaddresses-ca", "county": "Butte"}
+{"q": "5521 Drysdale Dr", "cat": "address-street-only", "at": [-121.90819, 37.2377], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara", "top": 5}
+{"q": "415 Herondo Street, Unit 230, Hermosa Beach, CA 90254, USA", "cat": "address-google", "at": [-118.39463, 33.85401], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "730 N Bonita Ct, Ontario", "cat": "address", "at": [-117.65675, 34.07155], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "7318 dieppe way sacramento ca 95842", "cat": "address-typed", "at": [-121.34517, 38.69946], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento"}
+{"q": "6600 Arlington Avenue", "cat": "address-street-only", "at": [-118.31847, 33.97912], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "81283 Merv Griffin Way, La Quinta, CA 92253, USA", "cat": "address-google", "at": [-116.24589, 33.6516], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "13956 Cascade Dr, Magalia", "cat": "address", "at": [-121.59428, 39.81636], "km": 0.3, "src": "openaddresses-ca", "county": "Butte"}
+{"q": "4301 robinson rd lucerne ca 95458", "cat": "address-typed", "at": [-122.78922, 39.09553], "km": 0.3, "src": "openaddresses-ca", "county": "Lake"}
+{"q": "40008 Annapolis Dr", "cat": "address-street-only", "at": [-117.16082, 33.53887], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside", "top": 5}
+{"q": "5987 Jadeite Ave, Rancho Cucamonga, CA 91737, USA", "cat": "address-google", "at": [-117.59363, 34.1453], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "1008 Calle Venezia, San Clemente", "cat": "address", "at": [-117.60043, 33.44418], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "440 camino mateo san marcos ca 92069", "cat": "address-typed", "at": [-117.13114, 33.14306], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "3424 Viking Dr", "cat": "address-street-only", "at": [-121.33089, 38.56304], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento", "top": 5}
+{"q": "18123 South Harvard Boulevard, Gardena, CA 90248, USA", "cat": "address-google", "at": [-118.3073, 33.86594], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "6775 Redwood Ave, Hesperia", "cat": "address", "at": [-117.34211, 34.37374], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "32681 highway 190 springville ca 93265", "cat": "address-typed", "at": [-118.84389, 36.10009], "km": 0.3, "src": "openaddresses-ca", "county": "Tulare"}
+{"q": "754 E Dudley Ave", "cat": "address-street-only", "at": [-119.80165, 36.75359], "km": 0.3, "src": "openaddresses-ca", "county": "Fresno", "top": 5}
+{"q": "6511 Montecito Blvd, Santa Rosa, CA 95409, USA", "cat": "address-google", "at": [-122.6739, 38.47572], "km": 0.3, "src": "openaddresses-ca", "county": "Sonoma"}
+{"q": "10320 Jackson Rd, Sacramento", "cat": "address", "at": [-121.30563, 38.51917], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento"}
+{"q": "4895 merlyn st hemet ca 92544", "cat": "address-typed", "at": [-116.91978, 33.74885], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "1030 East Pacific Coast Highway", "cat": "address-street-only", "at": [-118.24986, 33.79062], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "1504 King, Santa Cruz, CA 95060, USA", "cat": "address-google", "at": [-122.0453, 36.96616], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Cruz"}
+{"q": "2042 Rohdea Way, Oxnard", "cat": "address", "at": [-119.1528, 34.21457], "km": 0.3, "src": "openaddresses-ca", "county": "Ventura"}
+{"q": "1721 w montecito way san diego ca 92103", "cat": "address-typed", "at": [-117.179, 32.75263], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "684 Young Wy", "cat": "address-street-only", "at": [-121.27308, 38.76395], "km": 0.3, "src": "openaddresses-ca", "county": "Placer", "top": 5}
+{"q": "2406 Plaza A La Playa, San Clemente, CA 92672, USA", "cat": "address-google", "at": [-117.60832, 33.40794], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "19229 Pine Way, Apple Valley", "cat": "address", "at": [-117.24392, 34.46178], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "13534 cordary avenue hawthorne ca 90250", "cat": "address-typed", "at": [-118.34111, 33.90821], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "495 Main St", "cat": "address-street-only", "at": [-120.85021, 35.36174], "km": 0.3, "src": "openaddresses-ca", "county": "San Luis Obispo", "top": 5}
+{"q": "12753 Province St, Rancho Cucamonga, CA 91739, USA", "cat": "address-google", "at": [-117.52679, 34.12123], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "18008 Navarra Ln, Morgan Hill", "cat": "address", "at": [-121.65968, 37.13737], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "41854 carleton way temecula ca 92591", "cat": "address-typed", "at": [-117.14767, 33.52186], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "1212 09th St", "cat": "address-street-only", "at": [-117.17727, 32.68641], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego", "top": 5}
+{"q": "16319 Orange St, Hesperia, CA 92345, USA", "cat": "address-google", "at": [-117.30689, 34.41987], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "1690 Civic Center Dr, Santa Clara", "cat": "address", "at": [-121.95827, 37.35457], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "16301 meadowhouse ave chino ca 91708", "cat": "address-typed", "at": [-117.64102, 33.9572], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "716 Sunny Manor Way", "cat": "address-street-only", "at": [-122.73261, 38.43972], "km": 0.3, "src": "openaddresses-ca", "county": "Sonoma", "top": 5}
+{"q": "3861 Avocado St, Irvine, CA 92606, USA", "cat": "address-google", "at": [-117.7911, 33.70447], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "59050 Oasis Ln, Yucca Valley", "cat": "address", "at": [-116.37535, 34.14843], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "10582 katella ave garden grove ca 92840", "cat": "address-typed", "at": [-117.94876, 33.8028], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "16556 Lilac St", "cat": "address-street-only", "at": [-117.30209, 34.45105], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino", "top": 5}
+{"q": "21418 Nashville Street, Chatsworth, CA 91311, USA", "cat": "address-google", "at": [-118.59811, 34.26878], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "8683 Rawhide Ln, Wilton", "cat": "address", "at": [-121.20188, 38.44906], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento"}
+{"q": "5308 herbert dr san jose ca 95124", "cat": "address-typed", "at": [-121.92628, 37.24141], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "343 East Graves Avenue", "cat": "address-street-only", "at": [-118.11764, 34.05569], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "2457 Cedar Ave, Salton City, CA 92274, USA", "cat": "address-google", "at": [-115.9793, 33.30607], "km": 0.3, "src": "openaddresses-ca", "county": "Imperial"}
+{"q": "421 S Westridge Cir, Anaheim", "cat": "address", "at": [-117.7964, 33.84398], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "6825 butte dr riverside ca 92505", "cat": "address-typed", "at": [-117.47854, 33.95262], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "727 Lakemont Pl", "cat": "address-street-only", "at": [-121.94996, 37.78131], "km": 0.3, "src": "openaddresses-ca", "county": "Contra Costa", "top": 5}
+{"q": "1205 Bainum Ave, Corcoran, CA 93212, USA", "cat": "address-google", "at": [-119.5621, 36.09055], "km": 0.3, "src": "openaddresses-ca", "county": "Kings"}
+{"q": "345 Rimrock Ln, Hercules", "cat": "address", "at": [-122.28229, 38.01435], "km": 0.3, "src": "openaddresses-ca", "county": "Contra Costa"}
+{"q": "31931 calle tiara temecula ca 92592", "cat": "address-typed", "at": [-117.10102, 33.46629], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "36037 Cameron Pl", "cat": "address-street-only", "at": [-116.36393, 33.78499], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside", "top": 5}
+{"q": "13438 Silver Sky Rd, Rancho Cucamonga, CA 91739, USA", "cat": "address-google", "at": [-117.51114, 34.14212], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "1021 Lewis, Santa Cruz", "cat": "address", "at": [-121.97442, 36.96656], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Cruz"}
+{"q": "1000 e vista way vista ca 92084", "cat": "address-typed", "at": [-117.22956, 33.21242], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "12740 Venice Boulevard", "cat": "address-street-only", "at": [-118.43903, 34.00066], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "339 Summit Ave, Fallbrook, CA 92028, USA", "cat": "address-google", "at": [-117.25713, 33.37955], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "26903 Red Bluff Ct, Menifee", "cat": "address", "at": [-117.1906, 33.68106], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "14165 casablanca ct fontana ca 92336", "cat": "address-typed", "at": [-117.49515, 34.10691], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "13322 Kibbings Rd", "cat": "address-street-only", "at": [-117.23345, 32.96122], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego", "top": 5}
+{"q": "1571 Berryessa Ave, Ventura, CA 93004, USA", "cat": "address-google", "at": [-119.16201, 34.2704], "km": 0.3, "src": "openaddresses-ca", "county": "Ventura"}
+{"q": "5401 California Ave, Bakersfield", "cat": "address", "at": [-119.06052, 35.35809], "km": 0.3, "src": "openaddresses-ca", "county": "Kern"}
+{"q": "1309 w saint andrew pl santa ana ca 92704", "cat": "address-typed", "at": [-117.8859, 33.72328], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "9541 Charlene Cir", "cat": "address-street-only", "at": [-117.96622, 33.78278], "km": 0.3, "src": "openaddresses-ca", "county": "Orange", "top": 5}
+{"q": "1617 Winterwarm Dr, Fallbrook, CA 92028, USA", "cat": "address-google", "at": [-117.22522, 33.33968], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "11121 Legion Loop, El Monte", "cat": "address", "at": [-118.0308, 34.07353], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "1181 bent dr campbell ca 95008", "cat": "address-typed", "at": [-121.92837, 37.28339], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "249 E Muir Ct", "cat": "address-street-only", "at": [-117.64814, 34.13756], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino", "top": 5}
+{"q": "3423 Forest Dr, Stockton, CA 95205, USA", "cat": "address-google", "at": [-121.24383, 37.95944], "km": 0.3, "src": "openaddresses-ca", "county": "San Joaquin"}
+{"q": "4850 Hamilton Ave, San Jose", "cat": "address", "at": [-121.9869, 37.29011], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "5363 sunglow ct san diego ca 92117", "cat": "address-typed", "at": [-117.17555, 32.84096], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "119 Rugosa Dr", "cat": "address-street-only", "at": [-121.15631, 38.67775], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento", "top": 5}
+{"q": "1705 San Marcos Pass Rd, Santa Barbara Unincorporated, CA 93105, USA", "cat": "address-google", "at": [-119.78264, 34.47149], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Barbara"}
+{"q": "10180 Bausell Ct, San Diego", "cat": "address", "at": [-117.10963, 32.81396], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "1285 live oak boulevard yuba city ca 95991", "cat": "address-typed", "at": [-121.61944, 39.14821], "km": 0.3, "src": "openaddresses-ca", "county": "Sutter"}
+{"q": "676 Pine Ln", "cat": "address-street-only", "at": [-116.823, 34.23996], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino", "top": 5}
+{"q": "1167 Fairfield Av, Santa Clara, CA 95050, USA", "cat": "address-google", "at": [-121.95832, 37.34712], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "216 East Newmark Avenue, Monterey Park", "cat": "address", "at": [-118.12058, 34.05941], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "6038 n college ave fresno ca 93704", "cat": "address-typed", "at": [-119.79668, 36.82373], "km": 0.3, "src": "openaddresses-ca", "county": "Fresno"}
+{"q": "3965 Stanton St", "cat": "address-street-only", "at": [-117.4878, 34.01612], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside", "top": 5}
+{"q": "1436 S Stelling Rd, Cupertino, CA 95014, USA", "cat": "address-google", "at": [-122.041, 37.29718], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "4384 West Avenue J6, Lancaster", "cat": "address", "at": [-118.20859, 34.68409], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "1025 fraser avenue los angeles ca 90022", "cat": "address-typed", "at": [-118.1626, 34.01895], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "8175 9th St", "cat": "address-street-only", "at": [-117.6269, 34.09549], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino", "top": 5}
+{"q": "27622 Sweetbrier Ln, Mission Viejo, CA 92691, USA", "cat": "address-google", "at": [-117.64658, 33.6561], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "2232 Galvani Ln, Vista", "cat": "address", "at": [-117.20064, 33.17766], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "918 north hicks avenue los angeles ca 90063", "cat": "address-typed", "at": [-118.19059, 34.04656], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "3525 Hunter Street", "cat": "address-street-only", "at": [-118.20203, 34.01968], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "9342 Mayrene Dr, Garden Grove, CA 92841, USA", "cat": "address-google", "at": [-117.96925, 33.77824], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "1119 Morningside Ave, South San Francisco", "cat": "address", "at": [-122.43171, 37.66752], "km": 0.3, "src": "openaddresses-ca", "county": "San Mateo"}
+{"q": "5510 west blackwelder street los angeles ca 90016", "cat": "address-typed", "at": [-118.3646, 34.02854], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "5500 Via Sara", "cat": "address-street-only", "at": [-117.78324, 33.88004], "km": 0.3, "src": "openaddresses-ca", "county": "Orange", "top": 5}
+{"q": "40220 Calle El Clavelito, Santa Clarita, CA 91390, USA", "cat": "address-google", "at": [-118.40581, 34.62664], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "927 Victory Street, Tulare", "cat": "address", "at": [-119.37523, 36.19711], "km": 0.3, "src": "openaddresses-ca", "county": "Tulare"}
+{"q": "7276 21st st westminster ca 92683", "cat": "address-typed", "at": [-118.00193, 33.76268], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "12141/4 East 59th Street", "cat": "address-street-only", "at": [-118.25338, 33.98683], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "5635 Faculty Avenue, Lakewood, CA 90712, USA", "cat": "address-google", "at": [-118.13751, 33.85838], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "896 Dempsey Rd, Milpitas", "cat": "address", "at": [-121.88175, 37.42215], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "1738 west 41st drive los angeles ca 90062", "cat": "address-typed", "at": [-118.31039, 34.0088], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "1609 Pine Ave", "cat": "address-street-only", "at": [-120.15857, 39.14295], "km": 0.3, "src": "openaddresses-ca", "county": "Placer", "top": 5}
+{"q": "12456 Sunny Vista Ave, Victorville, CA 92395, USA", "cat": "address-google", "at": [-117.32731, 34.47714], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "27016 Whitestone Road, Rancho Palos Verdes", "cat": "address", "at": [-118.38498, 33.78271], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "120b n rengstorff ave mountain view ca 94043", "cat": "address-typed", "at": [-122.09755, 37.40447], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "8927 Bronson Dr", "cat": "address-street-only", "at": [-121.1642, 38.7374], "km": 0.3, "src": "openaddresses-ca", "county": "Placer", "top": 5}
+{"q": "14701 Garfield Avenue, Paramount, CA 90723, USA", "cat": "address-google", "at": [-118.16942, 33.89978], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "3029 Macdonald Ave, Richmond", "cat": "address", "at": [-122.3396, 37.93485], "km": 0.3, "src": "openaddresses-ca", "county": "Contra Costa"}
+{"q": "137 lakeview tract big bear city ca 92314", "cat": "address-typed", "at": [-116.89488, 34.26622], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "26769 Bermudez St", "cat": "address-street-only", "at": [-117.22019, 34.04595], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino", "top": 5}
+{"q": "5629 Twin Oaks Rd, Mariposa, CA 95338, USA", "cat": "address-google", "at": [-119.92563, 37.49488], "km": 0.3, "src": "openaddresses-ca", "county": "Mariposa"}
+{"q": "2040 Gregory Ln, La Habra", "cat": "address", "at": [-117.96911, 33.9365], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "5280 north long beach boulevard long beach ca 90805", "cat": "address-typed", "at": [-118.19538, 33.85192], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "4675 Quigg Dr", "cat": "address-street-only", "at": [-122.66827, 38.46238], "km": 0.3, "src": "openaddresses-ca", "county": "Sonoma", "top": 5}
+{"q": "4716 Lofty Grove Dr, Oceanside, CA 92056, USA", "cat": "address-google", "at": [-117.26454, 33.21173], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "0 Faivre St, San Diego", "cat": "address", "at": [-117.08267, 32.58965], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "2825 bell hill rd kelseyville ca 95451", "cat": "address-typed", "at": [-122.86122, 38.96921], "km": 0.3, "src": "openaddresses-ca", "county": "Lake"}
+{"q": "7472 Tulare Hill Ln", "cat": "address-street-only", "at": [-121.75904, 37.22736], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara", "top": 5}
+{"q": "13311 Twin Hills Dr, Apt B, Seal Beach, CA 90740, USA", "cat": "address-google", "at": [-118.08271, 33.76968], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "14840 E Jupiter St, Whittier", "cat": "address", "at": [-118.00863, 33.94755], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "555 maine avenue long beach ca 90802", "cat": "address-typed", "at": [-118.20109, 33.77366], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "320 29th St", "cat": "address-street-only", "at": [-121.46515, 38.58049], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento", "top": 5}
+{"q": "3108 Flower Circle, Marina, CA 93933, USA", "cat": "address-google", "at": [-121.78696, 36.67843], "km": 0.3, "src": "openaddresses-ca", "county": "Monterey"}
+{"q": "8379 Denise Lane, Canoga Park", "cat": "address", "at": [-118.63178, 34.22183], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "7 margaret ln danville ca 94526", "cat": "address-typed", "at": [-122.0127, 37.81578], "km": 0.3, "src": "openaddresses-ca", "county": "Contra Costa"}
+{"q": "34465 Hickory Ave", "cat": "address-street-only", "at": [-117.2817, 33.62043], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside", "top": 5}
+{"q": "2533 W McKinley Ave, Apt 78, Fresno, CA 93728, USA", "cat": "address-google", "at": [-119.84279, 36.76425], "km": 0.3, "src": "openaddresses-ca", "county": "Fresno"}
+{"q": "6238 N Constance Ave, Fresno", "cat": "address", "at": [-119.88641, 36.82467], "km": 0.3, "src": "openaddresses-ca", "county": "Fresno"}
+{"q": "3833 birch st newport beach ca 92660", "cat": "address-typed", "at": [-117.87163, 33.66313], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "4021 East 14th Street", "cat": "address-street-only", "at": [-118.14536, 33.78519], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "2427 Pinnacles Dr, Rocklin, CA 95677, USA", "cat": "address-google", "at": [-121.25948, 38.7822], "km": 0.3, "src": "openaddresses-ca", "county": "Placer"}
+{"q": "1173 Scott St, San Francisco", "cat": "address", "at": [-122.43742, 37.78055], "km": 0.3, "src": "openaddresses-ca", "county": "San Francisco"}
+{"q": "265 winton ave hayward ca 94544", "cat": "address-typed", "at": [-122.08723, 37.66168], "km": 0.3, "src": "openaddresses-ca", "county": "Alameda"}
+{"q": "9708 Shamrock Ave", "cat": "address-street-only", "at": [-117.95971, 33.72982], "km": 0.3, "src": "openaddresses-ca", "county": "Orange", "top": 5}
+{"q": "16042 Fantasia Ln, Huntington Beach, CA 92649, USA", "cat": "address-google", "at": [-118.04973, 33.72908], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "12402 E Beverly Dr, Whittier", "cat": "address", "at": [-118.0441, 33.99334], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "1521 lakehurst st oxnard ca 93030", "cat": "address-typed", "at": [-119.19157, 34.21654], "km": 0.3, "src": "openaddresses-ca", "county": "Ventura"}
+{"q": "349 West Doran Street", "cat": "address-street-only", "at": [-118.26026, 34.15449], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "971 Ashfield Avenue, Pomona, CA 91767, USA", "cat": "address-google", "at": [-117.73266, 34.08322], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "2079 East Crary Street, Pasadena", "cat": "address", "at": [-118.10774, 34.17391], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "15823 esquilime dr chino hills ca 91709", "cat": "address-typed", "at": [-117.78312, 33.96672], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "1934 Providence Wy", "cat": "address-street-only", "at": [-121.29585, 38.10623], "km": 0.3, "src": "openaddresses-ca", "county": "San Joaquin", "top": 5}
+{"q": "8864 Sheldon Oaks Ln, Elk Grove, CA 95624, USA", "cat": "address-google", "at": [-121.30657, 38.43581], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento"}
+{"q": "10328 Road 256, Terra Bella", "cat": "address", "at": [-118.99976, 35.97731], "km": 0.3, "src": "openaddresses-ca", "county": "Tulare"}
+{"q": "11006 race track rd sonora ca 95370", "cat": "address-typed", "at": [-120.40545, 37.99123], "km": 0.3, "src": "openaddresses-ca", "county": "Tuolumne"}
+{"q": "18400 Live Oak Ct", "cat": "address-street-only", "at": [-120.82625, 38.47651], "km": 0.3, "src": "openaddresses-ca", "county": "Amador", "top": 5}
+{"q": "65 Desmond Road, Salinas, CA 93907, USA", "cat": "address-google", "at": [-121.69516, 36.80521], "km": 0.3, "src": "openaddresses-ca", "county": "Monterey"}
+{"q": "955 Cherry Ave, San Jose", "cat": "address", "at": [-121.91127, 37.31054], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "430 franklin st mountain view ca 94041", "cat": "address-typed", "at": [-122.08314, 37.39187], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "16478 Apple Gate Dr", "cat": "address-street-only", "at": [-117.4454, 34.04599], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino", "top": 5}
+{"q": "11214 Gold Bar Way, Apt 136, Lakeside, CA 92040, USA", "cat": "address-google", "at": [-116.92769, 32.87981], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "115 Farnum St, San Francisco", "cat": "address", "at": [-122.43396, 37.73924], "km": 0.3, "src": "openaddresses-ca", "county": "San Francisco"}
+{"q": "11198 karen court smartsville ca 95977", "cat": "address-typed", "at": [-121.24728, 39.19293], "km": 0.3, "src": "openaddresses-ca", "county": "Nevada"}
+{"q": "2825 Shoreview Ct", "cat": "address-street-only", "at": [-118.82519, 34.1475], "km": 0.3, "src": "openaddresses-ca", "county": "Ventura", "top": 5}
+{"q": "1779 Emerald Drive, Salinas, CA 93906, USA", "cat": "address-google", "at": [-121.62702, 36.71066], "km": 0.3, "src": "openaddresses-ca", "county": "Monterey"}
+{"q": "21468 American River Dr, Sonora", "cat": "address", "at": [-120.2686, 38.01231], "km": 0.3, "src": "openaddresses-ca", "county": "Tuolumne"}
+{"q": "18941 flagstaff ln huntington beach ca 92646", "cat": "address-typed", "at": [-117.98095, 33.68753], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "6265 Commerce Blvd", "cat": "address-street-only", "at": [-122.71125, 38.34981], "km": 0.3, "src": "openaddresses-ca", "county": "Sonoma", "top": 5}
+{"q": "23440 Glenridge Drive, Newhall, CA 91321, USA", "cat": "address-google", "at": [-118.54276, 34.36483], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "7765 Navajoa Ave, Atascadero", "cat": "address", "at": [-120.66878, 35.47599], "km": 0.3, "src": "openaddresses-ca", "county": "San Luis Obispo"}
+{"q": "128 trevor street merced ca 95341", "cat": "address-typed", "at": [-120.42744, 37.29017], "km": 0.3, "src": "openaddresses-ca", "county": "Merced"}
+{"q": "14750 Olivera Rd", "cat": "address-street-only", "at": [-117.34166, 34.49132], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino", "top": 5}
+{"q": "55 Tollson, Irvine, CA 92620, USA", "cat": "address-google", "at": [-117.74668, 33.71296], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "1923 Keeler Street, Burbank", "cat": "address", "at": [-118.32807, 34.19617], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "1230 mission rd south san francisco ca 94080", "cat": "address-typed", "at": [-122.44077, 37.66296], "km": 0.3, "src": "openaddresses-ca", "county": "San Mateo"}
+{"q": "813 Yuba Ave", "cat": "address-street-only", "at": [-121.58307, 39.514], "km": 0.3, "src": "openaddresses-ca", "county": "Butte", "top": 5}
+{"q": "8445 Live Oak Ave, Fontana, CA 92335, USA", "cat": "address-google", "at": [-117.47964, 34.10025], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "872 Sierra Vista Dr, Twin Peaks", "cat": "address", "at": [-117.22114, 34.2376], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "150 stony point rd santa rosa ca 95401", "cat": "address-typed", "at": [-122.74247, 38.4376], "km": 0.3, "src": "openaddresses-ca", "county": "Sonoma"}
+{"q": "1800 Ely Ct", "cat": "address-street-only", "at": [-120.9251, 37.67009], "km": 0.3, "src": "openaddresses-ca", "county": "Stanislaus", "top": 5}
+{"q": "705 Andrew Drive, Yuba City, CA 95991, USA", "cat": "address-google", "at": [-121.62197, 39.11626], "km": 0.3, "src": "openaddresses-ca", "county": "Sutter"}
+{"q": "644 S Reese Pl, Burbank", "cat": "address", "at": [-118.31809, 34.15785], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "13965 houston ave hanford ca 93230", "cat": "address-typed", "at": [-119.70871, 36.29818], "km": 0.3, "src": "openaddresses-ca", "county": "Kings"}
+{"q": "55 Fairfax St", "cat": "address-street-only", "at": [-122.50346, 37.9652], "km": 0.3, "src": "openaddresses-ca", "county": "Marin", "top": 5}
+{"q": "13687 Aspen Leaf Ln, Eastvale, CA 92880, USA", "cat": "address-google", "at": [-117.58203, 33.95285], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "4114 Tropaz Ln, Tracy", "cat": "address", "at": [-121.44707, 37.70151], "km": 0.3, "src": "openaddresses-ca", "county": "San Joaquin"}
+{"q": "384 kilham rd auburn ca 95603", "cat": "address-typed", "at": [-121.04993, 38.91573], "km": 0.3, "src": "openaddresses-ca", "county": "Placer"}
+{"q": "336 Moffat Blvd", "cat": "address-street-only", "at": [-121.21357, 37.79392], "km": 0.3, "src": "openaddresses-ca", "county": "San Joaquin", "top": 5}
+{"q": "4444 Durfee Avenue, El Monte, CA 91732, USA", "cat": "address-google", "at": [-118.00328, 34.08027], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "837 Ibis Dr, Oakley", "cat": "address", "at": [-121.68407, 37.99506], "km": 0.3, "src": "openaddresses-ca", "county": "Contra Costa"}
+{"q": "1346 west 11th street merced ca 95341", "cat": "address-typed", "at": [-120.50017, 37.29963], "km": 0.3, "src": "openaddresses-ca", "county": "Merced"}
+{"q": "42711/2 Rosewood Avenue", "cat": "address-street-only", "at": [-118.29777, 34.0793], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "5060 Birchwood Rd, Santa Barbara Unincorporated, CA 93111, USA", "cat": "address-google", "at": [-119.79863, 34.44383], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Barbara"}
+{"q": "1020 Roundtree Ct, Sacramento", "cat": "address", "at": [-121.53749, 38.50205], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento"}
+{"q": "2681 e florida av stockton ca 95205", "cat": "address-typed", "at": [-121.2601, 37.98125], "km": 0.3, "src": "openaddresses-ca", "county": "San Joaquin"}
+{"q": "1570 Palou Ave", "cat": "address-street-only", "at": [-122.39011, 37.73382], "km": 0.3, "src": "openaddresses-ca", "county": "San Francisco", "top": 5}
+{"q": "431 Rosarita Dr, Fullerton, CA 92835, USA", "cat": "address-google", "at": [-117.92437, 33.90641], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "81536 San Nigel Ave, Indio", "cat": "address", "at": [-116.24201, 33.71791], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "27592 avenida larga san juan capistrano ca 92675", "cat": "address-typed", "at": [-117.64893, 33.49755], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "3805 E Cochran St", "cat": "address-street-only", "at": [-118.72222, 34.27927], "km": 0.3, "src": "openaddresses-ca", "county": "Ventura", "top": 5}
+{"q": "6813 North Longmont Avenue, San Gabriel, CA 91775, USA", "cat": "address-google", "at": [-118.08874, 34.12241], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "801 Hitching Post Rd, Vista", "cat": "address", "at": [-117.24632, 33.18162], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "14182 kiowa rd apple valley ca 92307", "cat": "address-typed", "at": [-117.19813, 34.50817], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "4832 Jerry Way", "cat": "address-street-only", "at": [-121.43892, 38.57596], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento", "top": 5}
+{"q": "12103 Nutwood St, Garden Grove, CA 92840, USA", "cat": "address-google", "at": [-117.95018, 33.78705], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "2505 Gough St, San Francisco", "cat": "address", "at": [-122.4272, 37.7966], "km": 0.3, "src": "openaddresses-ca", "county": "San Francisco"}
+{"q": "500 castilian way san mateo ca 94402", "cat": "address-typed", "at": [-122.32824, 37.55287], "km": 0.3, "src": "openaddresses-ca", "county": "San Mateo"}
+{"q": "811 S Fairview St", "cat": "address-street-only", "at": [-117.90498, 33.73674], "km": 0.3, "src": "openaddresses-ca", "county": "Orange", "top": 5}
+{"q": "30610 Ganado Drive, Rancho Palos Verdes, CA 90275, USA", "cat": "address-google", "at": [-118.33822, 33.74007], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "7183 9th St, Buena Park", "cat": "address", "at": [-118.00777, 33.86561], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "1062 golden sunray terrace davis ca 95616", "cat": "address-typed", "at": [-121.73993, 38.5649], "km": 0.3, "src": "openaddresses-ca", "county": "Yolo"}
+{"q": "5789 Magnetic Loop", "cat": "address-street-only", "at": [-121.78792, 37.24297], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara", "top": 5}
+{"q": "317 Deerfield Ave, Irvine, CA 92606, USA", "cat": "address-google", "at": [-117.79984, 33.70001], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "2749 Silver Spruce Dr, Roseville", "cat": "address", "at": [-121.38995, 38.76731], "km": 0.3, "src": "openaddresses-ca", "county": "Placer"}
+{"q": "7853 orien ave la mesa ca 91941", "cat": "address-typed", "at": [-117.02765, 32.75729], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "628 South Ridgeley Drive", "cat": "address-street-only", "at": [-118.35013, 34.06407], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "5850 E Santa Ana Canyon Rd, Anaheim, CA 92807, USA", "cat": "address-google", "at": [-117.78406, 33.8521], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "1863 N Nowak Ave, Thousand Oaks", "cat": "address", "at": [-118.88021, 34.20353], "km": 0.3, "src": "openaddresses-ca", "county": "Ventura"}
+{"q": "1460 west 80th street los angeles ca 90047", "cat": "address-typed", "at": [-118.30224, 33.96628], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "520 3rd St", "cat": "address-street-only", "at": [-122.27839, 38.29937], "km": 0.3, "src": "openaddresses-ca", "county": "Napa", "top": 5}
+{"q": "919 Bayside Dr, Apt E2, Newport Beach, CA 92660, USA", "cat": "address-google", "at": [-117.89306, 33.61037], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "2201 Ray Dr, Burlingame", "cat": "address", "at": [-122.38262, 37.58672], "km": 0.3, "src": "openaddresses-ca", "county": "San Mateo"}
+{"q": "5434 roundtree court concord ca 94521", "cat": "address-typed", "at": [-121.96263, 37.94729], "km": 0.3, "src": "openaddresses-ca", "county": "Contra Costa"}
+{"q": "25109 Avenue 18 1/4", "cat": "address-street-only", "at": [-120.0905, 37.01499], "km": 0.3, "src": "openaddresses-ca", "county": "Madera", "top": 5}
+{"q": "27542 Barcelona Ave, Hayward, CA 94545, USA", "cat": "address-google", "at": [-122.09049, 37.62913], "km": 0.3, "src": "openaddresses-ca", "county": "Alameda"}
+{"q": "206 E Amador St, Fresno", "cat": "address", "at": [-119.80981, 36.73466], "km": 0.3, "src": "openaddresses-ca", "county": "Fresno"}
+{"q": "13721 santa lucia ct rancho cucamonga ca 91739", "cat": "address-typed", "at": [-117.50303, 34.14962], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "170 Schindler St", "cat": "address-street-only", "at": [-122.66586, 39.02627], "km": 0.3, "src": "openaddresses-ca", "county": "Lake", "top": 5}
+{"q": "251 Menard Cir, Sacramento, CA 95835, USA", "cat": "address-google", "at": [-121.49871, 38.6652], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento"}
+{"q": "1100 South Diamond Bar Boulevard, Diamond Bar", "cat": "address", "at": [-117.80957, 34.003], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "5023 n varsity ave san bernardino ca 92407", "cat": "address-typed", "at": [-117.33531, 34.1739], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "3560 Santa Maria Avenue", "cat": "address-street-only", "at": [-120.49916, 37.32971], "km": 0.3, "src": "openaddresses-ca", "county": "Merced", "top": 5}
+{"q": "3107 Via Serena S, Unit P, Laguna Woods, CA 92637, USA", "cat": "address-google", "at": [-117.73271, 33.61645], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "6712 Quanah Way, Orangevale", "cat": "address", "at": [-121.24516, 38.68812], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento"}
+{"q": "825 north adams street glendale ca 91206", "cat": "address-typed", "at": [-118.23938, 34.15799], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "1137 El Centro Street", "cat": "address-street-only", "at": [-118.15492, 34.11443], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "4752 Hawley Blvd, Apt 1, San Diego, CA 92116, USA", "cat": "address-google", "at": [-117.11969, 32.76459], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "720 Thomas Street, Woodland", "cat": "address", "at": [-121.76119, 38.66969], "km": 0.3, "src": "openaddresses-ca", "county": "Yolo"}
+{"q": "1842 fairmount blvd riverside ca 92501", "cat": "address-typed", "at": [-117.36766, 34.00052], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "31282 Euclid Loop", "cat": "address-street-only", "at": [-117.11362, 33.60763], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside", "top": 5}
+{"q": "8228 Cichlid Way, San Diego, CA 92129, USA", "cat": "address-google", "at": [-117.14676, 32.94323], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "1272 Market St, Santa Clara", "cat": "address", "at": [-121.94554, 37.34472], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "25666 wisteria court salinas ca 93908", "cat": "address-typed", "at": [-121.65412, 36.60585], "km": 0.3, "src": "openaddresses-ca", "county": "Monterey"}
+{"q": "6710 El Montevideo", "cat": "address-street-only", "at": [-117.19252, 33.03276], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego", "top": 5}
+{"q": "1110 S Union Ave, Apt 6, Bakersfield, CA 93307, USA", "cat": "address-google", "at": [-119.0023, 35.3427], "km": 0.3, "src": "openaddresses-ca", "county": "Kern"}
+{"q": "16 Prairie Grass, Irvine", "cat": "address", "at": [-117.79115, 33.63753], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "25 cantata dr mission viejo ca 92692", "cat": "address-typed", "at": [-117.64572, 33.59851], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "1844 Estero Drive", "cat": "address-street-only", "at": [-120.88545, 37.05282], "km": 0.3, "src": "openaddresses-ca", "county": "Merced", "top": 5}
+{"q": "3068 Florence Ave, San Jose, CA 95127, USA", "cat": "address-google", "at": [-121.82612, 37.36261], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "373 Oriente St, Daly City", "cat": "address", "at": [-122.41594, 37.70177], "km": 0.3, "src": "openaddresses-ca", "county": "San Mateo"}
+{"q": "8299 n yorktown dr fresno ca 93720", "cat": "address-typed", "at": [-119.76142, 36.8568], "km": 0.3, "src": "openaddresses-ca", "county": "Fresno"}
+{"q": "7027 Via Califia", "cat": "address-street-only", "at": [-117.25583, 33.09962], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego", "top": 5}
+{"q": "650 Dennis Ave, Chula Vista, CA 91910, USA", "cat": "address-google", "at": [-117.05656, 32.63443], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "2042 S Seventh St, Fresno", "cat": "address", "at": [-119.7634, 36.72173], "km": 0.3, "src": "openaddresses-ca", "county": "Fresno"}
+{"q": "1466 caracara cir el cajon ca 92019", "cat": "address-typed", "at": [-116.92936, 32.78707], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "6988 Canosa Pl", "cat": "address-street-only", "at": [-117.55319, 34.12728], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino", "top": 5}
+{"q": "1 Del Fino Place, Apt A, Carmel Valley, CA 93924, USA", "cat": "address-google", "at": [-121.73231, 36.48038], "km": 0.3, "src": "openaddresses-ca", "county": "Monterey"}
+{"q": "30504 Sandtrap Drive, Agoura Hills", "cat": "address", "at": [-118.78535, 34.1583], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "413 south coronado street los angeles ca 90057", "cat": "address-typed", "at": [-118.27917, 34.06413], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "25043 Kay Ave", "cat": "address-street-only", "at": [-122.09855, 37.64572], "km": 0.3, "src": "openaddresses-ca", "county": "Alameda", "top": 5}
+{"q": "304 East Firebaugh Avenue, Exeter, CA 93221, USA", "cat": "address-google", "at": [-119.1352, 36.28965], "km": 0.3, "src": "openaddresses-ca", "county": "Tulare"}
+{"q": "2302 La Terrace Cir, San Jose", "cat": "address", "at": [-121.86572, 37.24177], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "9480 valley oak way salinas ca 93907", "cat": "address-typed", "at": [-121.70707, 36.77995], "km": 0.3, "src": "openaddresses-ca", "county": "Monterey"}
+{"q": "141 Silver Spruce Dr", "cat": "address-street-only", "at": [-117.1664, 34.2521], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino", "top": 5}
+{"q": "8104 Marbrisa Avenue, Huntington Park, CA 90255, USA", "cat": "address-google", "at": [-118.23092, 33.96566], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "1905 Golden Delicious Ct, Bakersfield", "cat": "address", "at": [-119.10766, 35.37696], "km": 0.3, "src": "openaddresses-ca", "county": "Kern"}
+{"q": "2214 graham avenue redondo beach ca 90278", "cat": "address-typed", "at": [-118.37145, 33.87908], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "2166 Rodeo Ct", "cat": "address-street-only", "at": [-118.8447, 34.1788], "km": 0.3, "src": "openaddresses-ca", "county": "Ventura", "top": 5}
+{"q": "24914 Chicory Court, Stevenson Ranch, CA 91381, USA", "cat": "address-google", "at": [-118.56979, 34.37224], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "3891 Marlette Dr, San Jose", "cat": "address", "at": [-121.81441, 37.29403], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "374 montcalm st chula vista ca 91911", "cat": "address-typed", "at": [-117.04279, 32.6217], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "16751 Arbor Cir", "cat": "address-street-only", "at": [-117.99244, 33.72001], "km": 0.3, "src": "openaddresses-ca", "county": "Orange", "top": 5}
+{"q": "374 West Sepulveda Street, San Pedro, CA 90731, USA", "cat": "address-google", "at": [-118.28506, 33.74522], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "4938 Clearview Way, La Mesa", "cat": "address", "at": [-117.02734, 32.76815], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "14900 ardere ct san diego ca 92127", "cat": "address-typed", "at": [-117.12721, 33.00069], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "821 Invergarry Street", "cat": "address-street-only", "at": [-117.87973, 34.13284], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "2961 Francis Avenue, Los Angeles, CA 90005, USA", "cat": "address-google", "at": [-118.29081, 34.05692], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "2169 Oak Hill Dr, Escondido", "cat": "address", "at": [-117.04297, 33.13301], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "614 washington st san francisco ca 94111", "cat": "address-typed", "at": [-122.40386, 37.79567], "km": 0.3, "src": "openaddresses-ca", "county": "San Francisco"}
+{"q": "628 California Blvd", "cat": "address-street-only", "at": [-120.65758, 35.28967], "km": 0.3, "src": "openaddresses-ca", "county": "San Luis Obispo", "top": 5}
+{"q": "812 Winery Way, Modesto, CA 95356, USA", "cat": "address-google", "at": [-121.00432, 37.68952], "km": 0.3, "src": "openaddresses-ca", "county": "Stanislaus"}
+{"q": "41559 County Road 29, Davis", "cat": "address", "at": [-121.73833, 38.58971], "km": 0.3, "src": "openaddresses-ca", "county": "Yolo"}
+{"q": "7342 milford st sacramento ca 95822", "cat": "address-typed", "at": [-121.49819, 38.49095], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento"}
+{"q": "2823 E Garfield Ave", "cat": "address-street-only", "at": [-117.82296, 33.80976], "km": 0.3, "src": "openaddresses-ca", "county": "Orange", "top": 5}
+{"q": "20011 Honey Hill Dr, Hidden Valley Lake, CA 95467, USA", "cat": "address-google", "at": [-122.53879, 38.79585], "km": 0.3, "src": "openaddresses-ca", "county": "Lake"}
+{"q": "1487 Revere Ave, San Francisco", "cat": "address", "at": [-122.3882, 37.73025], "km": 0.3, "src": "openaddresses-ca", "county": "San Francisco"}
+{"q": "7000 auburn st bakersfield ca 93306", "cat": "address-typed", "at": [-118.91919, 35.39848], "km": 0.3, "src": "openaddresses-ca", "county": "Kern"}
+{"q": "15 Carriage Ct", "cat": "address-street-only", "at": [-122.21186, 37.42679], "km": 0.3, "src": "openaddresses-ca", "county": "San Mateo", "top": 5}
+{"q": "4991 Concord Rd, Sacramento, CA 95820, USA", "cat": "address-google", "at": [-121.41739, 38.53004], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento"}
+{"q": "12127 Eleonore Ct, San Diego", "cat": "address", "at": [-117.06963, 32.93284], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "5351 47th ave sacramento ca 95824", "cat": "address-typed", "at": [-121.44252, 38.51197], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento"}
+{"q": "17826 Baintree Avenue", "cat": "address-street-only", "at": [-117.91985, 33.97892], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "2860 La Brucherie Rd, Imperial, CA 92251, USA", "cat": "address-google", "at": [-115.578, 32.85943], "km": 0.3, "src": "openaddresses-ca", "county": "Imperial"}
+{"q": "9431 Hazel Cir, Villa Park", "cat": "address", "at": [-117.80332, 33.82524], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "69 trestle dr hayward ca 94544", "cat": "address-typed", "at": [-122.08961, 37.65631], "km": 0.3, "src": "openaddresses-ca", "county": "Alameda"}
+{"q": "28653 Catherine Cir", "cat": "address-street-only", "at": [-120.02275, 36.94846], "km": 0.3, "src": "openaddresses-ca", "county": "Madera", "top": 5}
+{"q": "6841 Via Carona Dr, Huntington Beach, CA 92647, USA", "cat": "address-google", "at": [-118.00902, 33.70586], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "31909 Sapphire Lane, Castaic", "cat": "address", "at": [-118.6201, 34.49972], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "809 n sutter ct brea ca 92821", "cat": "address-typed", "at": [-117.8684, 33.93072], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "1935 Castro St", "cat": "address-street-only", "at": [-122.13055, 38.00985], "km": 0.3, "src": "openaddresses-ca", "county": "Contra Costa", "top": 5}
+{"q": "27050 Avenida Quintana, Cathedral City, CA 92234, USA", "cat": "address-google", "at": [-116.48217, 33.85166], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "401 North Keystone Street, Burbank", "cat": "address", "at": [-118.32839, 34.16822], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "517 10th st huntington beach ca 92648", "cat": "address-typed", "at": [-118.00285, 33.66471], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "10127 Mountair Avenue", "cat": "address-street-only", "at": [-118.29353, 34.25316], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "17184 Mustang Ct, Lower Lake, CA 95457, USA", "cat": "address-google", "at": [-122.5914, 38.91739], "km": 0.3, "src": "openaddresses-ca", "county": "Lake"}
+{"q": "4007 Moffett Rd, Turlock", "cat": "address", "at": [-120.94948, 37.45618], "km": 0.3, "src": "openaddresses-ca", "county": "Stanislaus"}
+{"q": "2212 north park drive pixley ca 93256", "cat": "address-typed", "at": [-119.29455, 35.98677], "km": 0.3, "src": "openaddresses-ca", "county": "Tulare"}
+{"q": "1458 Marble Canyon Way", "cat": "address-street-only", "at": [-116.94171, 32.63656], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego", "top": 5}
+{"q": "8300 Kern Canyon Rd, Apt 7, Bakersfield, CA 93306, USA", "cat": "address-google", "at": [-118.91191, 35.37689], "km": 0.3, "src": "openaddresses-ca", "county": "Kern"}
+{"q": "1197 West 37th Drive, Los Angeles", "cat": "address", "at": [-118.29424, 34.0192], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "8525 58th st jurupa valley ca 92509", "cat": "address-typed", "at": [-117.46923, 33.98307], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "1054 Alberdan Cir", "cat": "address-street-only", "at": [-122.30602, 37.99506], "km": 0.3, "src": "openaddresses-ca", "county": "Contra Costa", "top": 5}
+{"q": "22640 Garzota Drive, Unit 133, Santa Clarita, CA 91350, USA", "cat": "address-google", "at": [-118.53209, 34.43674], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "1616 Carlisle Ave, Modesto", "cat": "address", "at": [-121.02086, 37.69163], "km": 0.3, "src": "openaddresses-ca", "county": "Stanislaus"}
+{"q": "1 monroe irvine ca 92620", "cat": "address-typed", "at": [-117.77876, 33.70679], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "7717 Newlin Avenue", "cat": "address-street-only", "at": [-118.04112, 33.97126], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "1 Scenic Dr, Novato, CA 94949, USA", "cat": "address-google", "at": [-122.52677, 38.04369], "km": 0.3, "src": "openaddresses-ca", "county": "Marin"}
+{"q": "12408 Roseton Avenue, Norwalk", "cat": "address", "at": [-118.08765, 33.91858], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "336 n 12th st sacramento ca 95811", "cat": "address-typed", "at": [-121.48332, 38.59218], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento"}
+{"q": "28030 Northwood Dr", "cat": "address-street-only", "at": [-117.19934, 33.71426], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside", "top": 5}
+{"q": "3060 Giant Rd, San Pablo, CA 94806, USA", "cat": "address-google", "at": [-122.35341, 37.97742], "km": 0.3, "src": "openaddresses-ca", "county": "Contra Costa"}
+{"q": "19 Dorian, Newport Beach", "cat": "address", "at": [-117.83044, 33.60837], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "3804 atwater rd sacramento ca 95864", "cat": "address-typed", "at": [-121.37426, 38.60505], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento"}
+{"q": "215 East Woodward Avenue", "cat": "address-street-only", "at": [-118.12598, 34.09909], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "1074 W Pioneer Ave, Redlands, CA 92374, USA", "cat": "address-google", "at": [-117.19759, 34.08129], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "5816 Candlewood Street, Lakewood", "cat": "address", "at": [-118.11925, 33.85341], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "7808 laurelridge rd san diego ca 92120", "cat": "address-typed", "at": [-117.05148, 32.80634], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "5112 Ithaca Avenue", "cat": "address-street-only", "at": [-118.17529, 34.07223], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "5725 South Mullen Avenue, Los Angeles, CA 90043, USA", "cat": "address-google", "at": [-118.33912, 33.99013], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "835 East 74th Street, Los Angeles", "cat": "address", "at": [-118.25956, 33.97333], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "146 kellogg st ventura ca 93001", "cat": "address-typed", "at": [-119.29596, 34.2899], "km": 0.3, "src": "openaddresses-ca", "county": "Ventura"}
+{"q": "2045 Sharon Rd", "cat": "address-street-only", "at": [-122.19805, 37.4311], "km": 0.3, "src": "openaddresses-ca", "county": "San Mateo", "top": 5}
+{"q": "1837 Montecito Ln, Redlands, CA 92374, USA", "cat": "address-google", "at": [-117.13721, 34.05751], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "573 Lee Drive, Azusa", "cat": "address", "at": [-117.89998, 34.12929], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "19416 midtown ave carson ca 90746", "cat": "address-typed", "at": [-118.24682, 33.85418], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "2000 Nita Alexander Ct", "cat": "address-street-only", "at": [-121.03825, 37.64614], "km": 0.3, "src": "openaddresses-ca", "county": "Stanislaus", "top": 5}
+{"q": "932 Santa Estella, Solana Beach, CA 92075, USA", "cat": "address-google", "at": [-117.25479, 33.00427], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "4083 West 137th Street, Hawthorne", "cat": "address", "at": [-118.34601, 33.90781], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "954 terracina dr santa paula ca 93060", "cat": "address-typed", "at": [-119.06542, 34.36294], "km": 0.3, "src": "openaddresses-ca", "county": "Ventura"}
+{"q": "516 North Tipton Street", "cat": "address-street-only", "at": [-119.28642, 36.33487], "km": 0.3, "src": "openaddresses-ca", "county": "Tulare", "top": 5}
+{"q": "840 South Oxford Avenue, Los Angeles, CA 90005, USA", "cat": "address-google", "at": [-118.30762, 34.0565], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "12647 Kitching St, Moreno Valley", "cat": "address", "at": [-117.21801, 33.937], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "4073 knobby crest wy roseville ca 95747", "cat": "address-typed", "at": [-121.39078, 38.75652], "km": 0.3, "src": "openaddresses-ca", "county": "Placer"}
+{"q": "76859 New York Ave", "cat": "address-street-only", "at": [-116.32375, 33.73568], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside", "top": 5}
+{"q": "644 Sunnyhill Drive, Los Angeles, CA 90065, USA", "cat": "address-google", "at": [-118.21012, 34.10645], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "4209 Heights Ave, Pittsburg", "cat": "address", "at": [-121.88853, 37.99754], "km": 0.3, "src": "openaddresses-ca", "county": "Contra Costa"}
+{"q": "2822 s baker ave ontario ca 91761", "cat": "address-typed", "at": [-117.61559, 34.02256], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "9421 Retreat Pl", "cat": "address-street-only", "at": [-117.56194, 34.08258], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino", "top": 5}
+{"q": "1517 Cardinal Street, Los Banos, CA 93635, USA", "cat": "address-google", "at": [-120.82867, 37.08041], "km": 0.3, "src": "openaddresses-ca", "county": "Merced"}
+{"q": "7753 E Viewrim Dr, Anaheim", "cat": "address", "at": [-117.74342, 33.85297], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "1039 n ridgeline rd orange ca 92869", "cat": "address-typed", "at": [-117.77229, 33.80587], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "561 East Hillsdale Street", "cat": "address-street-only", "at": [-118.35008, 33.97714], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "441 S Genevieve Ln, San Jose, CA 95128, USA", "cat": "address-google", "at": [-121.94253, 37.32037], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "2220 Silverado Trl, St Helena", "cat": "address", "at": [-122.47441, 38.52253], "km": 0.3, "src": "openaddresses-ca", "county": "Napa"}
+{"q": "1670 creekside ter riverside ca 92507", "cat": "address-typed", "at": [-117.34714, 33.95918], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "98 Lucas Park Dr", "cat": "address-street-only", "at": [-122.54908, 38.02173], "km": 0.3, "src": "openaddresses-ca", "county": "Marin", "top": 5}
+{"q": "256 Alma St, San Francisco, CA 94117, USA", "cat": "address-google", "at": [-122.45194, 37.76296], "km": 0.3, "src": "openaddresses-ca", "county": "San Francisco"}
+{"q": "108 Loucks Av, Los Altos", "cat": "address", "at": [-122.11661, 37.39988], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "862 n olive st orange ca 92867", "cat": "address-typed", "at": [-117.85467, 33.8017], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "12105 Cranberry Rd", "cat": "address-street-only", "at": [-119.88625, 36.92457], "km": 0.3, "src": "openaddresses-ca", "county": "Madera", "top": 5}
+{"q": "707 College Av, Palo Alto, CA 94306, USA", "cat": "address-google", "at": [-122.14898, 37.42417], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "625 Acacia Ln, Santa Rosa", "cat": "address", "at": [-122.67046, 38.46317], "km": 0.3, "src": "openaddresses-ca", "county": "Sonoma"}
+{"q": "16925 eastwood avenue torrance ca 90504", "cat": "address-typed", "at": [-118.34633, 33.87541], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "6347 Stirling Tr", "cat": "address-street-only", "at": [-122.81105, 39.11777], "km": 0.3, "src": "openaddresses-ca", "county": "Lake", "top": 5}
+{"q": "7817 Poinsettia Dr, Buena Park, CA 90620, USA", "cat": "address-google", "at": [-117.99708, 33.85538], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "900 S Haley St, Bakersfield", "cat": "address", "at": [-118.98448, 35.36584], "km": 0.3, "src": "openaddresses-ca", "county": "Kern"}
+{"q": "7247 candlestick way sacramento ca 95842", "cat": "address-typed", "at": [-121.33153, 38.69943], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento"}
+{"q": "14920 Dillow St", "cat": "address-street-only", "at": [-117.96601, 33.7462], "km": 0.3, "src": "openaddresses-ca", "county": "Orange", "top": 5}
+{"q": "2390 W Middlefield Rd, Unit 11, Mountain View, CA 94043, USA", "cat": "address-google", "at": [-122.09715, 37.41213], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "44156 Calle Allicante, Temecula", "cat": "address", "at": [-117.09595, 33.48564], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "2238 almaden rd san jose ca 95125", "cat": "address-typed", "at": [-121.87846, 37.29365], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "2769 El Camino Real", "cat": "address-street-only", "at": [-121.97642, 37.35291], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara", "top": 5}
+{"q": "3911 E Santa Ana Canyon Rd, Orange, CA 92865, USA", "cat": "address-google", "at": [-117.83391, 33.84288], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "50 Cortona Point Dr, Goleta", "cat": "address", "at": [-119.86853, 34.4335], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Barbara"}
+{"q": "12831 texana st san diego ca 92129", "cat": "address-typed", "at": [-117.13386, 32.94832], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "11561 College Ave", "cat": "address-street-only", "at": [-117.93099, 33.77953], "km": 0.3, "src": "openaddresses-ca", "county": "Orange", "top": 5}
+{"q": "533 Darien Way, San Francisco, CA 94127, USA", "cat": "address-google", "at": [-122.46627, 37.73224], "km": 0.3, "src": "openaddresses-ca", "county": "San Francisco"}
+{"q": "16606 Nosoni Way, Apple Valley", "cat": "address", "at": [-117.24576, 34.55279], "km": 0.3, "src": "openaddresses-ca", "county": "San Bernardino"}
+{"q": "573 manzanita ave sunnyvale ca 94085", "cat": "address-typed", "at": [-122.02643, 37.38986], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "4214 W Roberts Dr", "cat": "address-street-only", "at": [-117.92548, 33.73555], "km": 0.3, "src": "openaddresses-ca", "county": "Orange", "top": 5}
+{"q": "243 Pageantry Dr, Placentia, CA 92870, USA", "cat": "address-google", "at": [-117.86344, 33.88166], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "123 Salinas Ct, Hemet", "cat": "address", "at": [-117.05821, 33.74477], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "5316 benecia dr riverside ca 92504", "cat": "address-typed", "at": [-117.41911, 33.95899], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "6455 Madden Avenue", "cat": "address-street-only", "at": [-121.66628, 39.22496], "km": 0.3, "src": "openaddresses-ca", "county": "Sutter", "top": 5}
+{"q": "910 South Record Avenue, Los Angeles, CA 90023, USA", "cat": "address-google", "at": [-118.1825, 34.02369], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "35453 Tule River Drive, Springville", "cat": "address", "at": [-118.81799, 36.12782], "km": 0.3, "src": "openaddresses-ca", "county": "Tulare"}
+{"q": "27347 duomo ct menifee ca 92585", "cat": "address-typed", "at": [-117.16932, 33.72295], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "1858 Gulfstream Dr", "cat": "address-street-only", "at": [-121.02538, 37.67203], "km": 0.3, "src": "openaddresses-ca", "county": "Stanislaus", "top": 5}
+{"q": "30435 Wickered Rd, Menifee, CA 92584, USA", "cat": "address-google", "at": [-117.12449, 33.6512], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "19964 Temescal Canyon Rd, Corona", "cat": "address", "at": [-117.51574, 33.83001], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside"}
+{"q": "1532 sherwood court los banos ca 93635", "cat": "address-typed", "at": [-120.82833, 37.07684], "km": 0.3, "src": "openaddresses-ca", "county": "Merced"}
+{"q": "8831 Bluffdale Drive", "cat": "address-street-only", "at": [-118.36024, 34.2294], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "1601 Jessica Way, San Jose, CA 95121, USA", "cat": "address-google", "at": [-121.82123, 37.31245], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "1402 Avenida Camisa, Roseville", "cat": "address", "at": [-121.33804, 38.77902], "km": 0.3, "src": "openaddresses-ca", "county": "Placer"}
+{"q": "3918 east 53rd street maywood ca 90270", "cat": "address-typed", "at": [-118.19401, 33.99356], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "855 Ridgeside Drive", "cat": "address-street-only", "at": [-118.1415, 34.05237], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "4029 Falcon St, San Diego, CA 92103, USA", "cat": "address-google", "at": [-117.17012, 32.75053], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "5128 Lanai Street, Long Beach", "cat": "address", "at": [-118.13274, 33.81579], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "1 appian way south san francisco ca 94080", "cat": "address-typed", "at": [-122.45197, 37.6429], "km": 0.3, "src": "openaddresses-ca", "county": "San Mateo"}
+{"q": "1047 Delna Manor Ln", "cat": "address-street-only", "at": [-121.93341, 37.30729], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara", "top": 5}
+{"q": "1322 Yosemite Drive, Los Angeles, CA 90041, USA", "cat": "address-google", "at": [-118.19437, 34.13297], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "10964 State Route 187 Boulevard, Culver City", "cat": "address", "at": [-118.41354, 34.0147], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "10360 manfre rd morgan hill ca 95037", "cat": "address-typed", "at": [-121.71617, 37.16763], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "14305 Hartsook Street", "cat": "address-street-only", "at": [-118.44471, 34.16407], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "4771 Kent Cir, La Palma, CA 90623, USA", "cat": "address-google", "at": [-118.04973, 33.84556], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "5444 Saloma Avenue, Van Nuys", "cat": "address", "at": [-118.4583, 34.16976], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "3118 pasadena avenue los angeles ca 90031", "cat": "address-typed", "at": [-118.21393, 34.08156], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "27647 Moonridge Dr", "cat": "address-street-only", "at": [-117.17747, 33.71628], "km": 0.3, "src": "openaddresses-ca", "county": "Riverside", "top": 5}
+{"q": "618 Pilgrim Terrace Dr, Santa Barbara, CA 93101, USA", "cat": "address-google", "at": [-119.72653, 34.42537], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Barbara"}
+{"q": "12378 Lakeview Dr, Clearlake Oaks", "cat": "address", "at": [-122.67966, 39.02428], "km": 0.3, "src": "openaddresses-ca", "county": "Lake"}
+{"q": "7682 callaway dr rancho murieta ca 95683", "cat": "address-typed", "at": [-121.06831, 38.49144], "km": 0.3, "src": "openaddresses-ca", "county": "Sacramento"}
+{"q": "25200 Carlos Bee Blvd", "cat": "address-street-only", "at": [-122.06649, 37.66059], "km": 0.3, "src": "openaddresses-ca", "county": "Alameda", "top": 5}
+{"q": "11042 Forest Place, Santa Fe Springs, CA 90670, USA", "cat": "address-google", "at": [-118.06546, 33.93007], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "27202 Via Burgos, Mission Viejo", "cat": "address", "at": [-117.65641, 33.62131], "km": 0.3, "src": "openaddresses-ca", "county": "Orange"}
+{"q": "1620 belleville way sunnyvale ca 94087", "cat": "address-typed", "at": [-122.06037, 37.34075], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "665 High St", "cat": "address-street-only", "at": [-121.56836, 39.5066], "km": 0.3, "src": "openaddresses-ca", "county": "Butte", "top": 5}
+{"q": "24111 Fulmar Avenue, Torrance, CA 90501, USA", "cat": "address-google", "at": [-118.30912, 33.8062], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "3874 E Pontiac Way, Fresno", "cat": "address", "at": [-119.75949, 36.78989], "km": 0.3, "src": "openaddresses-ca", "county": "Fresno"}
+{"q": "18312 gresham street northridge ca 91325", "cat": "address-typed", "at": [-118.53288, 34.23054], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "2324 Brentwood Ave", "cat": "address-street-only", "at": [-115.96666, 33.29671], "km": 0.3, "src": "openaddresses-ca", "county": "Imperial", "top": 5}
+{"q": "2572 E Hillview Ave, Fresno, CA 93720, USA", "cat": "address-google", "at": [-119.73749, 36.86761], "km": 0.3, "src": "openaddresses-ca", "county": "Fresno"}
+{"q": "812 Tolita Ave, Coronado", "cat": "address", "at": [-117.18365, 32.68554], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "1345 e milgeo av ripon ca 95366", "cat": "address-typed", "at": [-121.10829, 37.74707], "km": 0.3, "src": "openaddresses-ca", "county": "San Joaquin"}
+{"q": "2057 Manzana Way", "cat": "address-street-only", "at": [-117.02284, 32.6901], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego", "top": 5}
+{"q": "215 Guajome St, Vista, CA 92083, USA", "cat": "address-google", "at": [-117.24163, 33.19735], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "2344 Pine St, Martinez", "cat": "address", "at": [-122.12392, 38.00584], "km": 0.3, "src": "openaddresses-ca", "county": "Contra Costa"}
+{"q": "1604 valley view ct roseville ca 95661", "cat": "address-typed", "at": [-121.24777, 38.71977], "km": 0.3, "src": "openaddresses-ca", "county": "Placer"}
+{"q": "4170 161st Street", "cat": "address-street-only", "at": [-118.34859, 33.88434], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "5270 E Hamilton Ave, Fresno, CA 93727, USA", "cat": "address-google", "at": [-119.7153, 36.72453], "km": 0.3, "src": "openaddresses-ca", "county": "Fresno"}
+{"q": "517 W 15th St, Antioch", "cat": "address", "at": [-121.81338, 38.00729], "km": 0.3, "src": "openaddresses-ca", "county": "Contra Costa"}
+{"q": "1131 conroy ln apt 7 roseville ca 95661", "cat": "address-typed", "at": [-121.27337, 38.73813], "km": 0.3, "src": "openaddresses-ca", "county": "Placer"}
+{"q": "4209 Mandalay Drive", "cat": "address-street-only", "at": [-118.17534, 34.05768], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles", "top": 5}
+{"q": "1332 East 59th Place, Los Angeles, CA 90001, USA", "cat": "address-google", "at": [-118.25104, 33.98594], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "8602 Gardenia Ave, Parlier", "cat": "address", "at": [-119.55323, 36.61664], "km": 0.3, "src": "openaddresses-ca", "county": "Fresno"}
+{"q": "708 tramway dr milpitas ca 95035", "cat": "address-typed", "at": [-121.89555, 37.44256], "km": 0.3, "src": "openaddresses-ca", "county": "Santa Clara"}
+{"q": "211 Crenshaw Ct", "cat": "address-street-only", "at": [-121.22416, 38.73063], "km": 0.3, "src": "openaddresses-ca", "county": "Placer", "top": 5}
+{"q": "3947 Balboa St, San Francisco, CA 94121, USA", "cat": "address-google", "at": [-122.50133, 37.77539], "km": 0.3, "src": "openaddresses-ca", "county": "San Francisco"}
+{"q": "1309 W Kaweah Ave, Visalia", "cat": "address", "at": [-119.30606, 36.32535], "km": 0.3, "src": "openaddresses-ca", "county": "Tulare"}
+{"q": "8707 lind vern ct santee ca 92071", "cat": "address-typed", "at": [-116.97746, 32.83339], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "11911 Edgewood Ln", "cat": "address-street-only", "at": [-117.95549, 33.78974], "km": 0.3, "src": "openaddresses-ca", "county": "Orange", "top": 5}
+{"q": "4133 Sunset Ln, Oxnard, CA 93035, USA", "cat": "address-google", "at": [-119.23447, 34.17462], "km": 0.3, "src": "openaddresses-ca", "county": "Ventura"}
+{"q": "913 West 82nd Street, Los Angeles", "cat": "address", "at": [-118.2896, 33.9646], "km": 0.3, "src": "openaddresses-ca", "county": "Los Angeles"}
+{"q": "151 avenida de la madrid san ysidro ca 92173", "cat": "address-typed", "at": [-117.04415, 32.56271], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego"}
+{"q": "429 S Sierra Ave", "cat": "address-street-only", "at": [-117.27313, 32.98678], "km": 0.3, "src": "openaddresses-ca", "county": "San Diego", "top": 5}

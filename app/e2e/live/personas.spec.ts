@@ -352,3 +352,34 @@ test.describe("A nurse starting at Mount Sinai Hospital in East Harlem, who bike
     expect(mins).toBeLessThanOrEqual(35);
   });
 });
+
+// California (2026-12-05). Needs `us-ca` on the data host: fails until it is published.
+test.describe("A teacher moving to Los Angeles for a job at a school near USC, who drives", () => {
+  test.use({ timezoneId: "America/Los_Angeles" });
+
+  test("is asked where, picks California, pastes the school's address, drives 30 minutes, and checks Pasadena", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "Where are you looking?" })).toBeVisible();
+    await page.locator(".option", { hasText: "United States" }).click();
+    await page.locator(".option", { hasText: "California" }).click();
+    await expect(page).toHaveURL(/\/us\/ca/);
+    await page.getByRole("button", { name: /Yes, one place/ }).click();
+    // Los Angeles City Hall stands in for the school: a street address as its website gives it
+    await choose(page, place(page), "200 N Spring St, Los Angeles, CA 90012", /200 North Spring Street/);
+    await page.getByRole("checkbox", { name: "Drive" }).check();
+    await page.getByRole("combobox", { name: "Drive: longest journey" }).selectOption("30");
+    await page.getByRole("button", { name: "Next" }).click();
+    await level(page, "Economic hardship", "Lower half").check();
+    await showAndWait(page, "la-teacher");
+    expect(await cards(page).count()).toBeGreaterThan(0);
+    await expect(cards(page).first()).toContainText(/from \d+ min by car/);
+    // Pasadena City Hall is about 10 miles north-east, on the freeway
+    await page.getByRole("button", { name: "Check a place" }).click();
+    const sheet = page.getByRole("dialog");
+    await choose(page, sheet.getByRole("combobox", { name: "Look up an address or place" }), "100 N Garfield Ave, Pasadena, CA 91101", /100 North Garfield Avenue/);
+    await expect(sheet).toHaveAccessibleName(/Why (not )?here\?/, { timeout: 30_000 });
+    const mins = await minutesTo(page, /by car/);
+    expect(mins).toBeGreaterThanOrEqual(8);
+    expect(mins).toBeLessThanOrEqual(35);
+  });
+});

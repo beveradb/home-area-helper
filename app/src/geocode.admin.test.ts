@@ -392,3 +392,20 @@ describe("New York: a state named like its biggest city", () => {
     expect((await ny().search("Empire Building"))[0]).toMatchObject({ label: "Empire Building" });
   });
 });
+
+describe("California: a county named like a city in it", () => {
+  const files: Record<string, unknown> = {
+    "geocode/admin.json": { areas: [{ names: ["California", "Orange County"], show: "Orange County", also: ["CA"] }] },
+    "geocode/names/or.json": [
+      ["Orange", "city", -117.85, 33.787, 140000, "Santa Ana", "", 0],
+      ["Orange County", "county", -117.754, 33.647, 80000, "", "", 0],
+    ],
+  };
+  const ca = () => geocoder(files, { postcode: "us-zip", locale: "en-US", admin: "geocode/admin.json", bbox: [-125.1, 32.23, -113.5, 42.54], state: { name: "California", abbr: "CA" } });
+
+  test("'Orange County' is the county, though the city of Orange is in it and ranks higher", async () => {
+    expect((await ca().search("Orange County"))[0]).toMatchObject({ label: "Orange County" });
+    expect((await ca().search("Orange"))[0]).toMatchObject({ label: "Orange" });
+    expect((await ca().search("Orange, Orange County"))[0]).toMatchObject({ label: "Orange" }); // the place, then where it is
+  });
+});

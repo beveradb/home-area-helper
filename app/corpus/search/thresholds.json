@@ -57,5 +57,17 @@
     "town": 0.92,
     "cdp-bare": 0.9,
     "cdp": 0.87
+  },
+  "us-ca": {
+    "all": 0.87,
+    "address-google": 0.9,
+    "address": 0.89,
+    "address-typed": 0.83,
+    "address-street-only": 0.8,
+    "zip": 0.98,
+    "town-bare": 0.96,
+    "town": 0.88,
+    "cdp-bare": 0.87,
+    "cdp": 0.72
   }
 }

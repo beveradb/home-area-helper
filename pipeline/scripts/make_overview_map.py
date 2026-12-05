@@ -38,7 +38,7 @@ OUT = Path(__file__).resolve().parents[2] / "app/src/data/overview-map.json"
 # each region's own outline, finer, for its map (app/src/map/regionOutline.ts): one small file each,
 # loaded only with that region. Regions listed in app/src/config.ts get one; pass others by id.
 OUTLINES = OUT.parent / "outlines"
-OUTLINE_REGIONS = ["gb", "us-sc", "us-nc", "us-tx", "us-ny"]
+OUTLINE_REGIONS = ["gb", "us-sc", "us-nc", "us-tx", "us-ny", "us-ca"]
 TOL_OUTLINE = 0.003  # degrees a region's own outline may stray (about 300 m)
 # what the map can ever show: North America and Europe, with room around them
 FRAME = (-140.0, -35.0, 60.0, 78.0)

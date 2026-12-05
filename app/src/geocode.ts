@@ -601,7 +601,8 @@ export class Geocoder {
   }
 
   /** `fuzzy`: when nothing matches, look for a typo (not when only checking a town's name). */
-  private async scoredNames(query: string, around?: LngLat, fuzzy = true): Promise<{ result: PlaceResult; score: number }[]> {
+  /** `afterComma`: words typed after the first comma, which may name where the place is (the caller drops the commas). */
+  private async scoredNames(query: string, around?: LngLat, fuzzy = true, afterComma: string[] = []): Promise<{ result: PlaceResult; score: number }[]> {
     // words as the names are compared: "Mt Pleasant" is "mount pleasant", "Ft Mill" "fort mill"
     const all = streetWords(query);
     const hinted = all.map((t) => KIND_HINTS[t]).find(Boolean);
@@ -636,7 +637,9 @@ export class Geocoder {
         bestFit(all, e) ||
         (ofKind ? bestFit(tokens, e) : 0) ||
         // "Wick, South Gloucestershire": the name typed, then where it is
-        (ofKind || all.every((t) => STOP.has(t) || inWords(t) || inArea(t)) ? contextFit(ofKind ? tokens : all, e) : 0);
+        // (words typed with the name that only its area has cap it below exact: "Orange County" is
+        // the county before the city of Orange in it; words after a comma may be the area's)
+        (ofKind || all.every((t) => STOP.has(t) || inWords(t) || inArea(t)) ? contextFit(ofKind ? tokens : all, e, afterComma, true) : 0);
       // the kind asked for, with every other word in its name ("Bath uni" is University of Bath):
       // as good as a name typed from its start
       if (hinted && e[1] === hinted && fit === 1 && tokens.every((t) => STOP.has(t) || streetWords(e[0]).some((w) => w.startsWith(t)))) fit = 2;
@@ -1213,7 +1216,8 @@ export class Geocoder {
   /** Gazetteer and named things together, best first. Comma parts after the first narrow it down. */
   private async scoredText(text: string, around?: LngLat): Promise<{ result: PlaceResult; score: number; partial?: boolean }[]> {
     const words = text.replace(/,/g, " ");
-    let [names, finds]: { result: PlaceResult; score: number; partial?: boolean }[][] = await Promise.all([this.scoredNames(words, around), this.scoredFind(text, around)]);
+    const afterComma = streetWords(text.split(",").slice(1).join(" "));
+    let [names, finds]: { result: PlaceResult; score: number; partial?: boolean }[][] = await Promise.all([this.scoredNames(words, around, true, afterComma), this.scoredFind(text, around)]);
     // "Welsh Humanities Building, 1620 College St, Columbia": the whole may match nothing, the first part will
     if (!names.length && !finds.length && text.includes(",")) {
       const first = text.split(",")[0];

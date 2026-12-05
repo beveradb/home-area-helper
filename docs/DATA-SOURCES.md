@@ -60,19 +60,20 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 | [ONS LSOA 2021 boundaries](#ons-lsoa-2021-boundaries) | gb (England, Wales) | zone shapes | in use | OGL v3; yes |
 | [Scottish data zones 2011](#scottish-data-zone-boundaries-2011) | gb (Scotland) | zone shapes | in use | OGL v3; yes |
 | [OS Code-Point Open](#os-code-point-open) | gb | postcode search; answer key for postcodes and for locating Land Registry addresses | in use | OS OpenData (OGL v3); yes, with three attribution lines |
-| [Census ACS 5-year summary files](#census-acs-5-year-summary-files) | us-sc, us-nc, us-tx, us-ny | our "Economic hardship" index | in use | US government work, public domain; yes |
-| [Census cartographic boundaries (block groups)](#census-cartographic-boundary-files) | us-sc, us-nc, us-tx, us-ny | zone shapes | in use | public domain; yes |
-| [Census ZCTA gazetteer](#census-zcta-gazetteer) | us-sc, us-nc, us-tx, us-ny | ZIP search; answer key for ZIP cases | in use | public domain; yes |
-| [Census county gazetteer](#census-county-gazetteer) | us-sc, us-nc, us-tx, us-ny | which counties' TIGER files to fetch | in use (build only) | public domain |
-| [Census TIGER/Line ADDRFEAT](#census-tigerline-address-ranges-addrfeat) | us-sc, us-nc, us-tx, us-ny | house-number ranges per block side | in use | public domain; yes |
+| [Census ACS 5-year summary files](#census-acs-5-year-summary-files) | us-sc, us-nc, us-tx, us-ny, us-ca | our "Economic hardship" index | in use | US government work, public domain; yes |
+| [Census cartographic boundaries (block groups)](#census-cartographic-boundary-files) | us-sc, us-nc, us-tx, us-ny, us-ca | zone shapes | in use | public domain; yes |
+| [Census ZCTA gazetteer](#census-zcta-gazetteer) | us-sc, us-nc, us-tx, us-ny, us-ca | ZIP search; answer key for ZIP cases | in use | public domain; yes |
+| [Census county gazetteer](#census-county-gazetteer) | us-sc, us-nc, us-tx, us-ny, us-ca | which counties' TIGER files to fetch | in use (build only) | public domain |
+| [Census TIGER/Line ADDRFEAT](#census-tigerline-address-ranges-addrfeat) | us-sc, us-nc, us-tx, us-ny, us-ca | house-number ranges per block side | in use | public domain; yes |
 | [SC NG911 address points (OpenAddresses)](#sc-ng911-address-points-via-openaddresses-usscstatewide) | us-sc | addresses in the search index; answer key (two held-out counties) | in use (2026-12-03b) | public record; no commercial solicitation (SC Code 30-2-50); Andrew accepted republishing if the trial is worth it |
 | [AddressNC address points (NC OneMap)](#addressnc-address-points-nc-onemap) | us-nc | addresses in the search index; answer key (two held-out counties) | in use (built 2026-12-04) | "free and unrestricted use" (NC OneMap terms); yes |
 | [StratMap Address Points (TxGIO)](#stratmap-address-points-txgio) | us-tx | addresses in the search index; answer key (two held-out counties) | in use (built 2026-12-04) | CC0 1.0 (TxGIO DataHub); yes |
+| [OpenAddresses California sources](#openaddresses-california-sources-us-ca) | us-ca | addresses in the search index; answer key (two held-out counties) | in use (built 2026-12-05) | per source; used whatever the terms (Andrew, 2026-12-05) |
 | [NYS SAM address points](#nys-sam-address-points-nys-its) | us-ny | addresses in the search index; answer key (two held-out counties) | in use (built 2026-12-05) | CC0 (gis.ny.gov); yes |
-| [Natural Earth admin-0 countries](#natural-earth-admin-0-countries) | us-tx, us-ny; the app | drawing a state's clip area (`scripts/make_area.py`); the land on the region question's overview map | in use (build only; bundled shapes) | public domain; yes |
-| [Redfin](#redfin) | us-sc, us-nc, us-tx, us-ny | homes for sale and to rent (listings service) | in use | against Redfin's terms; Andrew accepted low-volume use |
-| [Realtor.com](#realtorcom) | us-sc, us-nc, us-tx, us-ny | listings, second source | in use | against its terms; same decision |
-| [RentCast API](#rentcast) | us-sc, us-nc, us-tx, us-ny | listings, last fallback | in use (50 requests a month) | official API, our key; display allowed per its terms (see entry) |
+| [Natural Earth admin-0 countries](#natural-earth-admin-0-countries) | us-tx, us-ny, us-ca; the app | drawing a state's clip area (`scripts/make_area.py`); the land on the region question's overview map | in use (build only; bundled shapes) | public domain; yes |
+| [Redfin](#redfin) | us-sc, us-nc, us-tx, us-ny, us-ca | homes for sale and to rent (listings service) | in use | against Redfin's terms; Andrew accepted low-volume use |
+| [Realtor.com](#realtorcom) | us-sc, us-nc, us-tx, us-ny, us-ca | listings, second source | in use | against its terms; same decision |
+| [RentCast API](#rentcast) | us-sc, us-nc, us-tx, us-ny, us-ca | listings, last fallback | in use (50 requests a month) | official API, our key; display allowed per its terms (see entry) |
 | [Zoopla, Rightmove, OnTheMarket links](#zoopla-rightmove-onthemarket-links) | gb | hand-off: the area as a link | in use (links only, no data) | nothing fetched |
 | [HM Land Registry Price Paid](#hm-land-registry-price-paid) | gb (England, Wales) | answer key: real addresses | answer key | OGL v3 plus address-data terms (see entry) |
 | [OS Open Names](#os-open-names) | gb | answer key: roads, towns, villages, stations | answer key | OGL v3 |
@@ -1058,6 +1059,30 @@ Transitland and the Mobility Database are the places to look for any other regio
   for the Target Cities page). All replaced; documented in `docs/legacy/LEGACY-APP.md` and
   `docs/legacy/dataset-info/`.
 
+### OpenAddresses California sources (us-ca)
+
+- **What:** every California address source OpenAddresses gathers: 112 with output (58 counties,
+  54 cities; `us/ca/city_of_long_beach` had none), 590 MB of `source.geojson.gz`, 18.9M points with
+  overlaps (a city's file repeats its county's). Each is the county's or city's own address points,
+  or for some rural counties parcel situs addresses.
+- **Access:** the list is public (`batch.openaddresses.io/api/data?source=us/ca&layer=addresses`);
+  **downloads need an account** (403 without). Andrew signed up (and donated) on 2026-12-05; the
+  API key is `OPENADDRESSES_API_KEY` in the git-ignored `.env` at the repo root, sent as
+  `Authorization: Bearer`. The download redirects to `v2.openaddresses.io/batch-prod/job/<id>/source.geojson.gz`.
+- **Made into one file:** `pipeline/scripts/make_openaddresses_csv.py ca 06` downloads each source
+  once into `cache/us/oa-ca/`, drops a number on a street at one spot seen before (counties first:
+  3.9M repeats), tags each point with its Census county (`cb_2024_us_county_500k`), and writes
+  `cache/us/oa-ca-addresses.csv` with NENA's column names: **15,043,227 points** (Los Angeles 3.71M,
+  Orange 1.53M, San Diego 0.95M; 1,218 outside every county; 10% with no city, 8% no ZIP). Read
+  with `schema="nena-csv"` (never downloaded: a missing file stops the build with the command).
+- **Terms:** each source's own (the table below for the big ones; most counties' sites state
+  none). **Andrew's rule (2026-12-05): use every source we can reasonably reach, whatever its
+  licence** ("this is a public good, non commercial project"). Credit: the region's
+  `address_points_credit` names the counties and cities, SanGIS and LA County, via OpenAddresses.
+- **Held out:** Solano (168,527 points) and Shasta (81,557), by the county tag, so the City of
+  Redding's own file is held out with its county's.
+- **Status:** in use from California's first build (2026-12-05), and the answer key.
+
 ### California address points (researched 2026-12-05, for us-ca)
 
 California has **no statewide address-point file**: Cal OES's statewide NG911 dataset isn't
@@ -1077,9 +1102,9 @@ by probes of each publisher's own service; no dataset downloaded):
 
 OpenAddresses lists all 58 counties and 55 cities, but many rural counties' files are parcel
 situs addresses, and each has its own terms. Its processed outputs answer 403 to scripts.
-Proposed route: NAD plus LA County and SF (and San Diego if Andrew agrees); held out: Solano and
-Shasta (both through NAD, public domain). Elsewhere OSM and the Census ranges, as in Texas's
-counties without points.
+Proposed route then: NAD plus LA County and SF (and San Diego if Andrew agreed). **Superseded the
+same day:** Andrew decided to include every reachable source whatever its terms, and his
+OpenAddresses account gave every county at once (the entry above). NAD wasn't needed.
 
 ### European candidates
 
@@ -1095,6 +1120,13 @@ to verify.
 ---
 
 ## Playbook: sources for a new geography
+
+**Licences (Andrew, 2026-12-05):** "everything we can reasonably access data for [should] be
+included regardless of license, I'm happy to be flexible with interpretations of licenses since
+this is a public good, non commercial project". So: use any source reachable from a public
+endpoint, or with the accounts Andrew has given (OpenAddresses), without asking about its terms;
+still record the terms here honestly and credit as they ask. Don't get round logins, paywalls,
+blocks or agreements signed for access.
 
 ### What the app needs, and what has worked
 
