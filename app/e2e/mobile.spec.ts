@@ -96,7 +96,7 @@ test("on a phone: homes show on the map above a short sheet, with every control 
   // every filter section, opened, is finger-sized too, and nothing runs off the side
   await sheet.getByText(/^More filters/).click();
   for (const section of ["Size", "Must haves", "Kinds of housing", "The listing"]) await sheet.getByText(section, { exact: true }).click();
-  await expect(sheet.getByRole("radiogroup", { name: "Senior (55+)" })).toBeVisible();
+  await expect(sheet.getByRole("group", { name: "Senior (55+)" })).toBeVisible();
   expect(await tooSmall(page)).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await sheet.getByRole("button", { name: "List" }).click();

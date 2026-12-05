@@ -331,7 +331,7 @@ test("Great Britain's Homes sheet is as it was: a modal with the property sites"
   await expect(sheet(page).getByRole("checkbox", { name: "Semi-detached" })).toBeVisible();
   await sheet(page).getByText(/^More filters/).click();
   await sheet(page).getByText("Kinds of housing").click();
-  await expect(sheet(page).getByRole("radiogroup", { name: "Retirement homes" }).getByRole("radio", { name: "Hide" })).toBeChecked();
+  await expect(sheet(page).getByRole("group", { name: "Retirement homes" }).getByRole("radio", { name: "Hide" })).toBeChecked();
   await sheet(page).getByRole("checkbox", { name: "Semi-detached" }).check();
   await expect(sheet(page).getByRole("link", { name: "Rightmove" })).toHaveAttribute("href", /propertyTypes=semi-detached/);
   await expect(sheet(page).getByText("Price, £")).toBeVisible();

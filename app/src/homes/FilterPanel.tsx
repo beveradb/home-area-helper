@@ -68,7 +68,7 @@ function Row({ e, value, channel, set }: { e: Entry; value: FilterValue | undefi
       return (
         <fieldset className="filter-row category">
           <legend>{e.label}</legend>
-          <div className="seg" role="radiogroup" aria-label={e.label}>
+          <div className="seg">
             {(["only", "either", "hide"] as const).map((o) => (
               <label key={o} className="pill">
                 <input type="radio" name={id} checked={v === o} onChange={() => set(o)} />
@@ -153,10 +153,15 @@ export function FilterPanel({ prefs, channels = ["rent", "buy"], source }: { pre
   const all = entriesFor(source, channel);
   const set = (id: string) => (v: FilterValue | undefined) => setPrefs(changed({ ...prefs, channel }, source, id, v));
   const typeEntry = all.find((e) => e.section === "basics" && e.kind === "types");
+  // "House" alone still lets in duplex and garage units: the check that keeps them out goes right under it
+  const wholeHouse = String(more.types ?? "").split(",").includes("house") ? all.find((e) => e.id === "wholeHouse") : undefined;
   const sections = SECTIONS.filter(([s]) => s !== "basics")
-    .map(([s, title]) => ({ s, title, entries: all.filter((e) => e.section === s) }))
+    .map(([s, title]) => ({ s, title, entries: all.filter((e) => e.section === s && e !== wholeHouse) }))
     .filter((x) => x.entries.length);
   const on = activeCount(more, source, channel);
+  // what the defaults hide, said where anyone looking for a filter will look
+  const hiddenByDefault = all.filter((e) => e.kind === "category" && source && e.default?.[source] === "hide" && eff[e.id] === "hide");
+  const defaultsLine = hiddenByDefault.length ? `Hiding ${hiddenByDefault.map((e) => e.label.toLowerCase()).join(", ")} homes` : "";
   // a value set by default reads as set: "Hide" for students shows as chosen
   const shown = (e: Entry) => (Object.hasOwn(more, e.id) ? more[e.id] : source ? e.default?.[source] : undefined);
   return (
@@ -193,10 +198,12 @@ export function FilterPanel({ prefs, channels = ["rent", "buy"], source }: { pre
         </label>
       </div>
       {typeEntry && <Row e={typeEntry} value={more[typeEntry.id]} channel={channel} set={set(typeEntry.id)} />}
+      {wholeHouse && <Row e={wholeHouse} value={shown(wholeHouse)} channel={channel} set={set(wholeHouse.id)} />}
       {sections.length > 0 && (
         <details className="more more-filters" open={on > 0 || undefined}>
           <summary>
-            More filters{on > 0 ? ` · ${on} on` : ""}
+            <span>More filters{on > 0 ? ` · ${on} on` : ""}</span>
+            {defaultsLine && <span className="hint">{defaultsLine}</span>}
           </summary>
           {sections.map(({ s, title, entries }) => {
             const summary = sectionSummary(entries, eff, channel);
@@ -212,6 +219,7 @@ export function FilterPanel({ prefs, channels = ["rent", "buy"], source }: { pre
                   {summary && <span className="hint">{summary}</span>}
                 </summary>
                 <div className="filter-rows">
+                  {s === "kinds" && <p className="hint">Only: just these homes. Hide: none of them. Either: no filter.</p>}
                   {entries.map((e) => (
                     <Row key={e.id} e={e} value={shown(e)} channel={channel} set={set(e.id)} />
                   ))}

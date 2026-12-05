@@ -23,7 +23,7 @@ describe("the filter panel", () => {
     await userEvent.click(more);
     expect(screen.getByText("Hiding student housing, income-restricted, senior (55+)")).toBeInTheDocument();
     await userEvent.click(screen.getByText("Kinds of housing"));
-    const student = screen.getByRole("radiogroup", { name: "Student housing" });
+    const student = screen.getByRole("group", { name: "Student housing" });
     expect(within(student).getByRole("radio", { name: "Hide" })).toBeChecked();
     await userEvent.click(within(student).getByRole("radio", { name: "Either" }));
     expect(prefs().more).toEqual({ student: "either" });
@@ -54,7 +54,7 @@ describe("the filter panel", () => {
 
   test("every control is a real control with a name", () => {
     render(<Panel />);
-    for (const e of entriesFor("redfin", "rent")) if (e.kind === "category") expect(screen.getAllByRole("radiogroup", { name: e.label, hidden: true })).toHaveLength(1);
+    for (const e of entriesFor("redfin", "rent")) if (e.kind === "category") expect(screen.getAllByRole("group", { name: e.label, hidden: true })).toHaveLength(1);
   });
 });
 
@@ -87,5 +87,23 @@ describe("chips and notes", () => {
   test("section summaries", () => {
     const kinds = entriesFor("redfin", "rent").filter((e) => e.section === "kinds");
     expect(sectionSummary(kinds, { student: "only", senior: "hide" }, "rent")).toBe("Hiding senior (55+) · Only student housing");
+  });
+});
+
+describe("review fixes", () => {
+  test("choosing House puts Whole house only right under the type pills", async () => {
+    render(<Panel />);
+    expect(screen.getByRole("checkbox", { name: "Whole house only" }).closest(".filter-section")).not.toBeNull(); // under Size, until House is chosen
+    await userEvent.click(screen.getByRole("checkbox", { name: "House" }));
+    const whole = screen.getByRole("checkbox", { name: "Whole house only" });
+    expect(whole.closest(".filter-section")).toBeNull(); // right under the pills, not inside a section
+    expect(screen.getAllByRole("checkbox", { name: "Whole house only" })).toHaveLength(1);
+    await userEvent.click(whole);
+    expect(prefs().more).toEqual({ types: "house", wholeHouse: true });
+  });
+
+  test("the defaults are said before More filters is opened", () => {
+    render(<Panel />);
+    expect(screen.getByText("Hiding student housing, income-restricted, senior (55+) homes")).toBeInTheDocument();
   });
 });

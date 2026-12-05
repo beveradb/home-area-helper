@@ -409,7 +409,20 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
           )}
           {!card && panel && (
             <div id="homes-panel" className="homes-panel">
-              {panel === "filters" ? form : <HomeList homes={state.inView} w={w} onHot={setHot} />}
+              {panel === "filters" ? (
+                <>
+                  {form}
+                  {/* the answer stays in sight while filtering: the count, live, and the way back to the map */}
+                  <div className="panel-foot">
+                    <p aria-hidden>{title}</p>
+                    <button className="btn" onClick={() => setPanel(null)}>
+                      Done
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <HomeList homes={state.inView} w={w} onHot={setHot} />
+              )}
             </div>
           )}
           {portals}

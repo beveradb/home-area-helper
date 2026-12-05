@@ -167,3 +167,23 @@ export function sourceParams(source: string, channel: Channel, more: More): [str
   }
   return [...merged].map(([n, vs]) => [n, vs.join(",")]);
 }
+
+/** What Zoopla's and OnTheMarket's links carry besides price and beds: houses or flats, and the shared and retirement flags. */
+const CARRIED_EVERYWHERE = new Set(["houseShare", "sharedOwnership", "retirement"]);
+const GB_HOUSES = ["detached", "semi-detached", "terraced", "bungalow"];
+
+/** The filters set (beyond the defaults) that only Rightmove's link can take, by label. */
+export function rightmoveOnly(p: { channel: Channel; propertyType?: "any" | "flats" | "houses"; includeShared?: boolean; includeRetirement?: boolean; more?: More }): string[] {
+  const eff = effective(withLegacy(p, "rightmove"), "rightmove", p.channel);
+  const out: string[] = [];
+  for (const k of Object.keys(eff)) {
+    const e = entry(k)!;
+    if (CARRIED_EVERYWHERE.has(k) || e.default?.rightmove === eff[k]) continue;
+    if (k === "propertyTypes") {
+      const t = String(eff[k]).split(",").sort().join(",");
+      if (t === "flat" || t === [...GB_HOUSES].sort().join(",")) continue;
+    }
+    out.push(e.label);
+  }
+  return out;
+}

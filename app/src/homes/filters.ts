@@ -6,7 +6,7 @@
 import { type Entry, entry, type FilterValue } from "@homearea/engine";
 import type { Listing, ListingFilters } from "./types";
 
-export { type Channel, type FilterValue, type More, type Kind, type Choice, type Entry, ENTRIES, SECTIONS, entry, MAX_KEYS, MAX_TEXT, sourceFor, entriesFor, choicesFor, sanitiseMore, effective, activeCount, upstreamIds, withLegacy, sourceParams } from "@homearea/engine";
+export { type Channel, type FilterValue, type More, type Kind, type Choice, type Entry, ENTRIES, SECTIONS, entry, MAX_KEYS, MAX_TEXT, sourceFor, entriesFor, choicesFor, sanitiseMore, effective, activeCount, upstreamIds, withLegacy, sourceParams, rightmoveOnly } from "@homearea/engine";
 
 const ours = (e: Entry) => !!e.complete && (e.tag !== undefined || e.field !== undefined || e.kind === "types");
 const typeTags = (e: Entry) => new Set((Array.isArray(e.choices) ? e.choices : Object.values(e.choices ?? {}).flat()).map(([v]) => String(v)));

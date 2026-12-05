@@ -23,7 +23,7 @@
   ],
   [
    "nearby",
-   "Nearby, from the listing site"
+   "Scores from the listing site"
   ]
  ],
  "filters": [
@@ -1588,7 +1588,7 @@
   },
   {
    "id": "walkScore",
-   "label": "Walk Score, at least",
+   "label": "Walk Score (Redfin), at least",
    "kind": "min",
    "section": "nearby",
    "channels": [
@@ -1626,7 +1626,7 @@
   },
   {
    "id": "transitScore",
-   "label": "Transit Score, at least",
+   "label": "Transit Score (Redfin), at least",
    "kind": "min",
    "section": "nearby",
    "channels": [
@@ -1664,7 +1664,7 @@
   },
   {
    "id": "bikeScore",
-   "label": "Bike Score, at least",
+   "label": "Bike Score (Redfin), at least",
    "kind": "min",
    "section": "nearby",
    "channels": [
@@ -1702,7 +1702,7 @@
   },
   {
    "id": "schoolRating",
-   "label": "School rating, at least",
+   "label": "School rating (Redfin), at least",
    "kind": "min",
    "section": "nearby",
    "channels": [

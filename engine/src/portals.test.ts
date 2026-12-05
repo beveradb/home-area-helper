@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import { rightmoveOnly } from "./homeFilters";
 import { type PropertyPrefs, rightmoveUrl } from "./portals";
 
 
@@ -22,4 +23,10 @@ describe("Rightmove links carry the home filters", () => {
     expect(url({ channel: "buy", includeShared: true, includeRetirement: true })).not.toContain("dontShow");
     expect(url({ more: { houseShare: "only" } })).toContain("mustHave=houseShare");
   });
+});
+
+test("the filters only Rightmove's link can take", () => {
+  expect(rightmoveOnly({ channel: "rent", propertyType: "any" })).toEqual([]);
+  expect(rightmoveOnly({ channel: "rent", propertyType: "houses" })).toEqual([]);
+  expect(rightmoveOnly({ channel: "rent", propertyType: "any", more: { propertyTypes: "detached", garden: true, houseShare: "only" } })).toEqual(["Type", "Garden"]);
 });
