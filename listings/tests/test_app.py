@@ -58,7 +58,7 @@ def test_session_then_listings():
     assert r.status_code == 200
     body = r.json()
     assert set(body) == {
-        "source", "fetchedAt", "cached", "partial", "incomplete", "truncated", "fields", "attribution", "listings",
+        "source", "fetchedAt", "cached", "partial", "incomplete", "truncated", "fields", "attribution", "listings", "lookupsLeft",
     }
     assert body["partial"] is False and body["incomplete"] is False
     assert body["source"] == "redfin" and body["cached"] is False

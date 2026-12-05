@@ -1,0 +1,1756 @@
+{
+ "version": 1,
+ "sections": [
+  [
+   "basics",
+   "Basics"
+  ],
+  [
+   "size",
+   "Size"
+  ],
+  [
+   "musthave",
+   "Must haves"
+  ],
+  [
+   "kinds",
+   "Kinds of housing"
+  ],
+  [
+   "listing",
+   "The listing"
+  ],
+  [
+   "nearby",
+   "Scores from the listing site"
+  ]
+ ],
+ "filters": [
+  {
+   "id": "types",
+   "label": "Type",
+   "kind": "types",
+   "section": "basics",
+   "channels": [
+    "rent",
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "tag": "types",
+   "complete": true,
+   "choices": {
+    "rent": [
+     [
+      "house",
+      "House"
+     ],
+     [
+      "townhouse",
+      "Townhouse"
+     ],
+     [
+      "condo",
+      "Condo"
+     ],
+     [
+      "apartment",
+      "Apartment"
+     ]
+    ],
+    "buy": [
+     [
+      "house",
+      "House"
+     ],
+     [
+      "townhouse",
+      "Townhouse"
+     ],
+     [
+      "condo",
+      "Condo"
+     ],
+     [
+      "multiFamily",
+      "Multi-family"
+     ],
+     [
+      "land",
+      "Land"
+     ],
+     [
+      "manufactured",
+      "Manufactured"
+     ]
+    ]
+   },
+   "up": {
+    "redfin": {
+     "rent": {
+      "house": "uipt=1",
+      "condo": "uipt=2",
+      "townhouse": "uipt=3",
+      "apartment": "uipt=4"
+     },
+     "buy": {
+      "house": "uipt=1",
+      "condo": "uipt=2,8",
+      "townhouse": "uipt=3",
+      "multiFamily": "uipt=4",
+      "land": "uipt=5",
+      "manufactured": "uipt=7"
+     }
+    }
+   }
+  },
+  {
+   "id": "propertyTypes",
+   "label": "Type",
+   "kind": "types",
+   "section": "basics",
+   "channels": [
+    "rent",
+    "buy"
+   ],
+   "sources": [
+    "rightmove"
+   ],
+   "choices": {
+    "rent": [
+     [
+      "detached",
+      "Detached"
+     ],
+     [
+      "semi-detached",
+      "Semi-detached"
+     ],
+     [
+      "terraced",
+      "Terraced"
+     ],
+     [
+      "flat",
+      "Flat"
+     ],
+     [
+      "bungalow",
+      "Bungalow"
+     ],
+     [
+      "park-home",
+      "Park home"
+     ],
+     [
+      "land",
+      "Land"
+     ],
+     [
+      "private-halls",
+      "Student halls"
+     ]
+    ],
+    "buy": [
+     [
+      "detached",
+      "Detached"
+     ],
+     [
+      "semi-detached",
+      "Semi-detached"
+     ],
+     [
+      "terraced",
+      "Terraced"
+     ],
+     [
+      "flat",
+      "Flat"
+     ],
+     [
+      "bungalow",
+      "Bungalow"
+     ],
+     [
+      "park-home",
+      "Park home"
+     ],
+     [
+      "land",
+      "Land"
+     ]
+    ]
+   },
+   "up": {
+    "rightmove": {
+     "rent": {
+      "detached": "propertyTypes=detached",
+      "semi-detached": "propertyTypes=semi-detached",
+      "terraced": "propertyTypes=terraced",
+      "flat": "propertyTypes=flat",
+      "bungalow": "propertyTypes=bungalow",
+      "park-home": "propertyTypes=park-home",
+      "land": "propertyTypes=land",
+      "private-halls": "propertyTypes=private-halls"
+     },
+     "buy": {
+      "detached": "propertyTypes=detached",
+      "semi-detached": "propertyTypes=semi-detached",
+      "terraced": "propertyTypes=terraced",
+      "flat": "propertyTypes=flat",
+      "bungalow": "propertyTypes=bungalow",
+      "park-home": "propertyTypes=park-home",
+      "land": "propertyTypes=land"
+     }
+    }
+   },
+   "complete": false
+  },
+  {
+   "id": "minBaths",
+   "label": "Bathrooms, at least",
+   "kind": "min",
+   "section": "size",
+   "channels": [
+    "rent",
+    "buy"
+   ],
+   "sources": [
+    "redfin",
+    "rightmove"
+   ],
+   "field": "baths",
+   "complete": true,
+   "choices": [
+    [
+     1,
+     "1"
+    ],
+    [
+     1.5,
+     "1.5"
+    ],
+    [
+     2,
+     "2"
+    ],
+    [
+     2.5,
+     "2.5"
+    ],
+    [
+     3,
+     "3"
+    ],
+    [
+     4,
+     "4"
+    ]
+   ],
+   "up": {
+    "redfin": {
+     "rent": {
+      "*": "num_baths={v}"
+     },
+     "buy": {
+      "*": "num_baths={v}"
+     }
+    },
+    "rightmove": {
+     "rent": {
+      "*": "minBathrooms={v}"
+     },
+     "buy": {
+      "*": "minBathrooms={v}"
+     }
+    }
+   }
+  },
+  {
+   "id": "minSqft",
+   "label": "Square feet, at least",
+   "kind": "min",
+   "section": "size",
+   "channels": [
+    "rent",
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "field": "sqft",
+   "complete": true,
+   "choices": [
+    [
+     500,
+     "500"
+    ],
+    [
+     750,
+     "750"
+    ],
+    [
+     1000,
+     "1,000"
+    ],
+    [
+     1250,
+     "1,250"
+    ],
+    [
+     1500,
+     "1,500"
+    ],
+    [
+     2000,
+     "2,000"
+    ],
+    [
+     2500,
+     "2,500"
+    ],
+    [
+     3000,
+     "3,000"
+    ],
+    [
+     4000,
+     "4,000"
+    ]
+   ],
+   "up": {
+    "redfin": {
+     "rent": {
+      "*": "min_sqft={v}&min_listing_approx_size={v}"
+     },
+     "buy": {
+      "*": "min_listing_approx_size={v}"
+     }
+    }
+   }
+  },
+  {
+   "id": "maxSqft",
+   "label": "Square feet, at most",
+   "kind": "max",
+   "section": "size",
+   "channels": [
+    "rent",
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "field": "sqft",
+   "complete": true,
+   "choices": [
+    [
+     500,
+     "500"
+    ],
+    [
+     750,
+     "750"
+    ],
+    [
+     1000,
+     "1,000"
+    ],
+    [
+     1250,
+     "1,250"
+    ],
+    [
+     1500,
+     "1,500"
+    ],
+    [
+     2000,
+     "2,000"
+    ],
+    [
+     2500,
+     "2,500"
+    ],
+    [
+     3000,
+     "3,000"
+    ],
+    [
+     4000,
+     "4,000"
+    ]
+   ],
+   "up": {
+    "redfin": {
+     "rent": {
+      "*": "max_sqft={v}&max_listing_approx_size={v}"
+     },
+     "buy": {
+      "*": "max_listing_approx_size={v}"
+     }
+    }
+   }
+  },
+  {
+   "id": "minLot",
+   "label": "Lot, at least",
+   "kind": "min",
+   "section": "size",
+   "channels": [
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "field": "lotSqft",
+   "complete": true,
+   "choices": [
+    [
+     2000,
+     "2,000 sq ft"
+    ],
+    [
+     4500,
+     "4,500 sq ft"
+    ],
+    [
+     6500,
+     "6,500 sq ft"
+    ],
+    [
+     10890,
+     "¼ acre"
+    ],
+    [
+     21780,
+     "½ acre"
+    ],
+    [
+     43560,
+     "1 acre"
+    ],
+    [
+     87120,
+     "2 acres"
+    ],
+    [
+     217800,
+     "5 acres"
+    ]
+   ],
+   "up": {
+    "redfin": {
+     "buy": {
+      "*": "min_parcel_size={v}"
+     }
+    }
+   }
+  },
+  {
+   "id": "minYear",
+   "label": "Built in or after",
+   "kind": "min",
+   "section": "size",
+   "channels": [
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "field": "yearBuilt",
+   "complete": true,
+   "choices": [
+    [
+     1900,
+     "1900"
+    ],
+    [
+     1950,
+     "1950"
+    ],
+    [
+     1970,
+     "1970"
+    ],
+    [
+     1990,
+     "1990"
+    ],
+    [
+     2000,
+     "2000"
+    ],
+    [
+     2010,
+     "2010"
+    ],
+    [
+     2020,
+     "2020"
+    ]
+   ],
+   "up": {
+    "redfin": {
+     "buy": {
+      "*": "min_year_built={v}"
+     }
+    }
+   }
+  },
+  {
+   "id": "maxYear",
+   "label": "Built in or before",
+   "kind": "max",
+   "section": "size",
+   "channels": [
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "field": "yearBuilt",
+   "complete": true,
+   "choices": [
+    [
+     1900,
+     "1900"
+    ],
+    [
+     1950,
+     "1950"
+    ],
+    [
+     1970,
+     "1970"
+    ],
+    [
+     1990,
+     "1990"
+    ],
+    [
+     2000,
+     "2000"
+    ],
+    [
+     2010,
+     "2010"
+    ],
+    [
+     2020,
+     "2020"
+    ]
+   ],
+   "up": {
+    "redfin": {
+     "buy": {
+      "*": "max_year_built={v}"
+     }
+    }
+   }
+  },
+  {
+   "id": "maxStories",
+   "label": "Stories, at most",
+   "kind": "max",
+   "section": "size",
+   "channels": [
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "field": "stories",
+   "complete": true,
+   "choices": [
+    [
+     1,
+     "1 (single story)"
+    ],
+    [
+     2,
+     "2"
+    ],
+    [
+     3,
+     "3"
+    ]
+   ],
+   "up": {
+    "redfin": {
+     "buy": {
+      "*": "max_stories={v}"
+     }
+    }
+   }
+  },
+  {
+   "id": "wholeHouse",
+   "label": "Whole house only",
+   "kind": "flag",
+   "section": "size",
+   "channels": [
+    "rent"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "tag": "wholeHouse",
+   "complete": true,
+   "hint": "Our check: a house with no unit or apartment number. Hides duplex, fourplex and garage units.",
+   "up": {}
+  },
+  {
+   "id": "dogs",
+   "label": "Dogs allowed",
+   "kind": "flag",
+   "section": "musthave",
+   "channels": [
+    "rent"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "tag": "dogs",
+   "complete": false,
+   "up": {
+    "redfin": {
+     "rent": {
+      "true": "dogs_allowed=true"
+     }
+    }
+   }
+  },
+  {
+   "id": "cats",
+   "label": "Cats allowed",
+   "kind": "flag",
+   "section": "musthave",
+   "channels": [
+    "rent"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "tag": "cats",
+   "complete": false,
+   "up": {
+    "redfin": {
+     "rent": {
+      "true": "cats_allowed=true"
+     }
+    }
+   }
+  },
+  {
+   "id": "parking",
+   "label": "Parking",
+   "kind": "flag",
+   "section": "musthave",
+   "channels": [
+    "rent",
+    "buy"
+   ],
+   "sources": [
+    "redfin",
+    "rightmove"
+   ],
+   "tag": "parking",
+   "complete": false,
+   "up": {
+    "redfin": {
+     "rent": {
+      "true": "has_parking=true"
+     }
+    },
+    "rightmove": {
+     "rent": {
+      "true": "mustHave=parking"
+     },
+     "buy": {
+      "true": "mustHave=parking"
+     }
+    }
+   }
+  },
+  {
+   "id": "garage",
+   "label": "Garage",
+   "kind": "flag",
+   "section": "musthave",
+   "channels": [
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "tag": "garage",
+   "complete": false,
+   "up": {
+    "redfin": {
+     "buy": {
+      "true": "gar=true"
+     }
+    }
+   }
+  },
+  {
+   "id": "garden",
+   "label": "Garden",
+   "kind": "flag",
+   "section": "musthave",
+   "channels": [
+    "rent",
+    "buy"
+   ],
+   "sources": [
+    "rightmove"
+   ],
+   "complete": false,
+   "up": {
+    "rightmove": {
+     "rent": {
+      "true": "mustHave=garden"
+     },
+     "buy": {
+      "true": "mustHave=garden"
+     }
+    }
+   }
+  },
+  {
+   "id": "laundryInUnit",
+   "label": "Washer and dryer in the home",
+   "kind": "flag",
+   "section": "musthave",
+   "channels": [
+    "rent"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "tag": "laundryInUnit",
+   "complete": false,
+   "up": {
+    "redfin": {
+     "rent": {
+      "true": "has_in_unit_laundry=true"
+     }
+    }
+   }
+  },
+  {
+   "id": "laundryOnSite",
+   "label": "Laundry on site",
+   "kind": "flag",
+   "section": "musthave",
+   "channels": [
+    "rent"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "tag": "laundryOnSite",
+   "complete": false,
+   "up": {
+    "redfin": {
+     "rent": {
+      "true": "has_laundry_facility=true"
+     }
+    }
+   }
+  },
+  {
+   "id": "laundryHookups",
+   "label": "Washer and dryer hookups",
+   "kind": "flag",
+   "section": "musthave",
+   "channels": [
+    "rent",
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "tag": "laundryHookups",
+   "complete": false,
+   "up": {
+    "redfin": {
+     "rent": {
+      "true": "has_laundry_hookups=true"
+     },
+     "buy": {
+      "true": "wd=true"
+     }
+    }
+   }
+  },
+  {
+   "id": "ac",
+   "label": "Air conditioning",
+   "kind": "flag",
+   "section": "musthave",
+   "channels": [
+    "rent",
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "tag": "ac",
+   "complete": false,
+   "up": {
+    "redfin": {
+     "rent": {
+      "true": "ac=true"
+     },
+     "buy": {
+      "true": "ac=true"
+     }
+    }
+   }
+  },
+  {
+   "id": "dishwasher",
+   "label": "Dishwasher",
+   "kind": "flag",
+   "section": "musthave",
+   "channels": [
+    "rent"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "tag": "dishwasher",
+   "complete": false,
+   "up": {
+    "redfin": {
+     "rent": {
+      "true": "has_dishwasher=true"
+     }
+    }
+   }
+  },
+  {
+   "id": "pool",
+   "label": "Pool",
+   "kind": "flag",
+   "section": "musthave",
+   "channels": [
+    "rent",
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "tag": "pool",
+   "complete": false,
+   "up": {
+    "redfin": {
+     "rent": {
+      "true": "has_pool=true&pool=true"
+     },
+     "buy": {
+      "true": "pool=true"
+     }
+    }
+   }
+  },
+  {
+   "id": "furnished",
+   "label": "Furnished",
+   "kind": "flag",
+   "section": "musthave",
+   "channels": [
+    "rent"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "complete": false,
+   "up": {
+    "redfin": {
+     "rent": {
+      "true": "is_furnished=true"
+     }
+    }
+   }
+  },
+  {
+   "id": "utilities",
+   "label": "Utilities included",
+   "kind": "flag",
+   "section": "musthave",
+   "channels": [
+    "rent"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "complete": false,
+   "up": {
+    "redfin": {
+     "rent": {
+      "true": "utilities_included=true"
+     }
+    }
+   }
+  },
+  {
+   "id": "basement",
+   "label": "Basement",
+   "kind": "flag",
+   "section": "musthave",
+   "channels": [
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "tag": "basement",
+   "complete": false,
+   "up": {
+    "redfin": {
+     "buy": {
+      "true": "basement=true"
+     }
+    }
+   }
+  },
+  {
+   "id": "fireplace",
+   "label": "Fireplace",
+   "kind": "flag",
+   "section": "musthave",
+   "channels": [
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "tag": "fireplace",
+   "complete": false,
+   "up": {
+    "redfin": {
+     "buy": {
+      "true": "fireplace=true"
+     }
+    }
+   }
+  },
+  {
+   "id": "waterfront",
+   "label": "Waterfront",
+   "kind": "flag",
+   "section": "musthave",
+   "channels": [
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "tag": "waterfront",
+   "complete": false,
+   "up": {
+    "redfin": {
+     "buy": {
+      "true": "wf=true"
+     }
+    }
+   }
+  },
+  {
+   "id": "view",
+   "label": "A view",
+   "kind": "flag",
+   "section": "musthave",
+   "channels": [
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "tag": "view",
+   "complete": false,
+   "up": {
+    "redfin": {
+     "buy": {
+      "true": "view=true"
+     }
+    }
+   }
+  },
+  {
+   "id": "furnishTypes",
+   "label": "Furnishing",
+   "kind": "types",
+   "section": "musthave",
+   "channels": [
+    "rent"
+   ],
+   "sources": [
+    "rightmove"
+   ],
+   "choices": {
+    "rent": [
+     [
+      "furnished",
+      "Furnished"
+     ],
+     [
+      "partFurnished",
+      "Part furnished"
+     ],
+     [
+      "unfurnished",
+      "Unfurnished"
+     ]
+    ]
+   },
+   "up": {
+    "rightmove": {
+     "rent": {
+      "furnished": "furnishTypes=furnished",
+      "partFurnished": "furnishTypes=partFurnished",
+      "unfurnished": "furnishTypes=unfurnished"
+     }
+    }
+   },
+   "complete": false
+  },
+  {
+   "id": "student",
+   "label": "Student housing",
+   "kind": "category",
+   "section": "kinds",
+   "channels": [
+    "rent"
+   ],
+   "sources": [
+    "redfin",
+    "rightmove"
+   ],
+   "tag": "student",
+   "complete": true,
+   "up": {
+    "redfin": {
+     "rent": {
+      "only": "is_student=true"
+     }
+    },
+    "rightmove": {
+     "rent": {
+      "only": "mustHave=student",
+      "hide": "dontShow=student"
+     }
+    }
+   },
+   "default": {
+    "redfin": "hide"
+   }
+  },
+  {
+   "id": "incomeRestricted",
+   "label": "Income-restricted",
+   "kind": "category",
+   "section": "kinds",
+   "channels": [
+    "rent"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "tag": "incomeRestricted",
+   "complete": true,
+   "up": {
+    "redfin": {
+     "rent": {
+      "only": "is_income_restricted=true"
+     }
+    }
+   },
+   "default": {
+    "redfin": "hide"
+   }
+  },
+  {
+   "id": "senior",
+   "label": "Senior (55+)",
+   "kind": "category",
+   "section": "kinds",
+   "channels": [
+    "rent",
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "tag": "senior",
+   "complete": {
+    "rent": true,
+    "buy": false
+   },
+   "up": {
+    "redfin": {
+     "rent": {
+      "only": "is_senior_living=true"
+     },
+     "buy": {
+      "hide": "excl_ar=true"
+     }
+    }
+   },
+   "default": {
+    "redfin": "hide"
+   }
+  },
+  {
+   "id": "military",
+   "label": "Military",
+   "kind": "category",
+   "section": "kinds",
+   "channels": [
+    "rent"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "tag": "military",
+   "complete": true,
+   "up": {
+    "redfin": {
+     "rent": {
+      "only": "is_military=true"
+     }
+    }
+   }
+  },
+  {
+   "id": "roomShare",
+   "label": "Rooms in a shared home",
+   "kind": "category",
+   "section": "kinds",
+   "channels": [
+    "rent"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "tag": "roomShare",
+   "complete": true,
+   "up": {},
+   "hint": "Our check on the listing’s words: rooms for rent, rent by the bed, roommates."
+  },
+  {
+   "id": "newHome",
+   "label": "New build",
+   "kind": "category",
+   "section": "kinds",
+   "channels": [
+    "buy"
+   ],
+   "sources": [
+    "redfin",
+    "rightmove"
+   ],
+   "tag": "newHome",
+   "complete": true,
+   "up": {
+    "rightmove": {
+     "buy": {
+      "only": "mustHave=newHome",
+      "hide": "dontShow=newHome"
+     }
+    }
+   }
+  },
+  {
+   "id": "houseShare",
+   "label": "House shares",
+   "kind": "category",
+   "section": "kinds",
+   "channels": [
+    "rent"
+   ],
+   "sources": [
+    "rightmove"
+   ],
+   "complete": false,
+   "up": {
+    "rightmove": {
+     "rent": {
+      "only": "mustHave=houseShare",
+      "hide": "dontShow=houseShare"
+     }
+    }
+   },
+   "default": {
+    "rightmove": "hide"
+   }
+  },
+  {
+   "id": "retirement",
+   "label": "Retirement homes",
+   "kind": "category",
+   "section": "kinds",
+   "channels": [
+    "rent",
+    "buy"
+   ],
+   "sources": [
+    "rightmove"
+   ],
+   "complete": false,
+   "up": {
+    "rightmove": {
+     "rent": {
+      "only": "mustHave=retirement",
+      "hide": "dontShow=retirement"
+     },
+     "buy": {
+      "only": "mustHave=retirement",
+      "hide": "dontShow=retirement"
+     }
+    }
+   },
+   "default": {
+    "rightmove": "hide"
+   }
+  },
+  {
+   "id": "sharedOwnership",
+   "label": "Shared ownership",
+   "kind": "category",
+   "section": "kinds",
+   "channels": [
+    "buy"
+   ],
+   "sources": [
+    "rightmove"
+   ],
+   "complete": false,
+   "up": {
+    "rightmove": {
+     "buy": {
+      "only": "mustHave=sharedOwnership",
+      "hide": "dontShow=sharedOwnership"
+     }
+    }
+   },
+   "default": {
+    "rightmove": "hide"
+   }
+  },
+  {
+   "id": "auction",
+   "label": "Auctions",
+   "kind": "category",
+   "section": "kinds",
+   "channels": [
+    "buy"
+   ],
+   "sources": [
+    "rightmove"
+   ],
+   "complete": false,
+   "up": {
+    "rightmove": {
+     "buy": {
+      "only": "mustHave=auction",
+      "hide": "dontShow=auction"
+     }
+    }
+   }
+  },
+  {
+   "id": "buildToRent",
+   "label": "Built for renters",
+   "kind": "category",
+   "section": "kinds",
+   "channels": [
+    "rent"
+   ],
+   "sources": [
+    "rightmove"
+   ],
+   "complete": false,
+   "up": {
+    "rightmove": {
+     "rent": {
+      "only": "mustHave=buildToRent",
+      "hide": "dontShow=buildToRent"
+     }
+    }
+   }
+  },
+  {
+   "id": "moveIn",
+   "label": "Move in by",
+   "kind": "date",
+   "section": "listing",
+   "channels": [
+    "rent"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "field": "availableFrom",
+   "complete": false,
+   "up": {
+    "redfin": {
+     "rent": {
+      "*": "move_in_date={mdy}"
+     }
+    }
+   }
+  },
+  {
+   "id": "shortTerm",
+   "label": "Short-term lease",
+   "kind": "flag",
+   "section": "listing",
+   "channels": [
+    "rent"
+   ],
+   "sources": [
+    "redfin",
+    "rightmove"
+   ],
+   "complete": false,
+   "up": {
+    "redfin": {
+     "rent": {
+      "true": "has_short_term_lease=true"
+     }
+    },
+    "rightmove": {
+     "rent": {
+      "true": "letType=shortTerm"
+     }
+    }
+   }
+  },
+  {
+   "id": "deal",
+   "label": "Has a deal or offer",
+   "kind": "flag",
+   "section": "listing",
+   "channels": [
+    "rent"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "tag": "deal",
+   "complete": true,
+   "up": {
+    "redfin": {
+     "rent": {
+      "true": "has_deal=true"
+     }
+    }
+   }
+  },
+  {
+   "id": "tour",
+   "label": "Has a 3D or video tour",
+   "kind": "flag",
+   "section": "listing",
+   "channels": [
+    "rent",
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "tag": "tour",
+   "complete": false,
+   "up": {
+    "redfin": {
+     "rent": {
+      "true": "has_virtual_tour=true&virtual_tour=true"
+     },
+     "buy": {
+      "true": "virtual_tour=true"
+     }
+    }
+   }
+  },
+  {
+   "id": "openHouse",
+   "label": "Open house planned",
+   "kind": "flag",
+   "section": "listing",
+   "channels": [
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "tag": "openHouse",
+   "complete": false,
+   "up": {
+    "redfin": {
+     "buy": {
+      "true": "open_house=1"
+     }
+    }
+   }
+  },
+  {
+   "id": "maxDays",
+   "label": "On the market, at most",
+   "kind": "max",
+   "section": "listing",
+   "channels": [
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "field": "daysOnMarket",
+   "complete": true,
+   "choices": [
+    [
+     1,
+     "1 day"
+    ],
+    [
+     7,
+     "7 days"
+    ],
+    [
+     14,
+     "14 days"
+    ],
+    [
+     30,
+     "30 days"
+    ],
+    [
+     90,
+     "90 days"
+    ]
+   ],
+   "up": {}
+  },
+  {
+   "id": "maxHoa",
+   "label": "HOA fee, at most per month",
+   "kind": "max",
+   "section": "listing",
+   "channels": [
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "field": "hoa",
+   "complete": true,
+   "choices": [
+    [
+     0,
+     "No HOA fee"
+    ],
+    [
+     100,
+     "$100"
+    ],
+    [
+     250,
+     "$250"
+    ],
+    [
+     500,
+     "$500"
+    ],
+    [
+     1000,
+     "$1,000"
+    ]
+   ],
+   "up": {
+    "redfin": {
+     "buy": {
+      "*": "hoa={v}"
+     }
+    }
+   }
+  },
+  {
+   "id": "hideShortSales",
+   "label": "Hide short sales",
+   "kind": "flag",
+   "section": "listing",
+   "channels": [
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "complete": false,
+   "up": {
+    "redfin": {
+     "buy": {
+      "true": "excl_ss=true"
+     }
+    }
+   }
+  },
+  {
+   "id": "addedDays",
+   "label": "Added within",
+   "kind": "max",
+   "section": "listing",
+   "channels": [
+    "rent",
+    "buy"
+   ],
+   "sources": [
+    "rightmove"
+   ],
+   "choices": [
+    [
+     1,
+     "24 hours"
+    ],
+    [
+     3,
+     "3 days"
+    ],
+    [
+     7,
+     "7 days"
+    ],
+    [
+     14,
+     "14 days"
+    ]
+   ],
+   "up": {
+    "rightmove": {
+     "rent": {
+      "*": "maxDaysSinceAdded={v}"
+     },
+     "buy": {
+      "*": "maxDaysSinceAdded={v}"
+     }
+    }
+   },
+   "complete": false
+  },
+  {
+   "id": "includeTaken",
+   "label": "Include let agreed / under offer",
+   "kind": "flag",
+   "section": "listing",
+   "channels": [
+    "rent",
+    "buy"
+   ],
+   "sources": [
+    "rightmove"
+   ],
+   "up": {
+    "rightmove": {
+     "rent": {
+      "true": "includeLetAgreed=true"
+     },
+     "buy": {
+      "true": "includeSSTC=true"
+     }
+    }
+   },
+   "complete": false
+  },
+  {
+   "id": "keywords",
+   "label": "Words in the description",
+   "kind": "text",
+   "section": "listing",
+   "channels": [
+    "rent",
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "field": "remarks",
+   "complete": {
+    "rent": true,
+    "buy": false
+   },
+   "up": {
+    "redfin": {
+     "buy": {
+      "*": "ft={v}"
+     }
+    }
+   },
+   "hint": "Every word must appear in the listing’s description."
+  },
+  {
+   "id": "walkScore",
+   "label": "Walk Score (Redfin), at least",
+   "kind": "min",
+   "section": "nearby",
+   "channels": [
+    "rent",
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "complete": false,
+   "choices": [
+    [
+     50,
+     "50"
+    ],
+    [
+     70,
+     "70"
+    ],
+    [
+     90,
+     "90"
+    ]
+   ],
+   "up": {
+    "redfin": {
+     "rent": {
+      "*": "walk_score={v}-"
+     },
+     "buy": {
+      "*": "walk_score={v}-"
+     }
+    }
+   }
+  },
+  {
+   "id": "transitScore",
+   "label": "Transit Score (Redfin), at least",
+   "kind": "min",
+   "section": "nearby",
+   "channels": [
+    "rent",
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "complete": false,
+   "choices": [
+    [
+     50,
+     "50"
+    ],
+    [
+     70,
+     "70"
+    ],
+    [
+     90,
+     "90"
+    ]
+   ],
+   "up": {
+    "redfin": {
+     "rent": {
+      "*": "transit_score={v}-"
+     },
+     "buy": {
+      "*": "transit_score={v}-"
+     }
+    }
+   }
+  },
+  {
+   "id": "bikeScore",
+   "label": "Bike Score (Redfin), at least",
+   "kind": "min",
+   "section": "nearby",
+   "channels": [
+    "rent",
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "complete": false,
+   "choices": [
+    [
+     50,
+     "50"
+    ],
+    [
+     70,
+     "70"
+    ],
+    [
+     90,
+     "90"
+    ]
+   ],
+   "up": {
+    "redfin": {
+     "rent": {
+      "*": "bike_score={v}-"
+     },
+     "buy": {
+      "*": "bike_score={v}-"
+     }
+    }
+   }
+  },
+  {
+   "id": "schoolRating",
+   "label": "School rating (Redfin), at least",
+   "kind": "min",
+   "section": "nearby",
+   "channels": [
+    "rent",
+    "buy"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "complete": false,
+   "choices": [
+    [
+     5,
+     "5"
+    ],
+    [
+     6,
+     "6"
+    ],
+    [
+     7,
+     "7"
+    ],
+    [
+     8,
+     "8"
+    ],
+    [
+     9,
+     "9"
+    ]
+   ],
+   "up": {
+    "redfin": {
+     "rent": {
+      "*": "school_rating={v}-&school_types=1,2,3"
+     },
+     "buy": {
+      "*": "school_rating={v}-&school_types=1,2,3"
+     }
+    }
+   }
+  }
+ ]
+}

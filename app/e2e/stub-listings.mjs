@@ -34,6 +34,7 @@ function homesIn(rings, channel, filters = {}) {
   const cells = (Math.floor(e / CELL) - Math.floor(w / CELL) + 1) * (Math.floor(n / CELL) - Math.floor(s / CELL) + 1);
   if (cells > 16) return { error: "too_wide" };
   const out = [];
+  const without = {};
   const rent = channel === "rent";
   for (let i = Math.ceil(w / STEP); i * STEP <= e; i++)
     for (let j = Math.ceil(s / STEP); j * STEP <= n; j++) {
@@ -52,7 +53,14 @@ function homesIn(rings, channel, filters = {}) {
           home.pricePeriod = "month";
           if (rnd(i, j, 30 + k) < 0.2) home.units = { minPrice: 1200 + Math.round(r * 20) * 50, maxPrice: 3400, minBeds: 0, maxBeds: 3 };
           else Object.assign(home, { price: 1100 + Math.round(r * 60) * 50 + beds * 250, beds, baths: 1 + Math.floor(beds / 2), sqft: 550 + beds * 320 });
-          home.type = "flat";
+          // half are houses (whole ones unless they're a unit); some apartments are student blocks; some allow dogs
+          const kind = rnd(i, j, 40 + k);
+          const house = here === 1 && kind < 0.5;
+          home.type = house ? "house" : "flat";
+          home.tags = [house ? "house" : "apartment"];
+          if (house) home.tags.push("wholeHouse");
+          else if (kind > 0.8) home.tags.push("student");
+          if (rnd(i, j, 41 + k) < 0.4) home.tags.push("dogs");
         } else if (rnd(i, j, 31 + k) < 0.04) {
           // a listing with almost nothing: no price, beds or photo
           home.type = "land";
@@ -68,10 +76,20 @@ function homesIn(rings, channel, filters = {}) {
         if (filters.maxPrice != null && (price == null || price > filters.maxPrice)) continue;
         if (filters.minBeds != null && (b == null || b < filters.minBeds)) continue;
         if (filters.maxBeds != null && (home.beds ?? home.units?.minBeds ?? 99) > filters.maxBeds) continue;
+        // filters.json filters, as the service applies them, for the few tags made here
+        const tags = home.tags ?? [];
+        const failed = Object.entries(filters.more ?? {}).filter(([id, v]) => {
+          if (v === "either") return false;
+          if (id === "types") return tags.some((t) => ["house", "apartment"].includes(t)) && !String(v).split(",").some((t) => tags.includes(t));
+          if (["student", "incomeRestricted", "senior", "military", "roomShare"].includes(id)) return v === "hide" ? tags.includes(id) : !tags.includes(id);
+          return !tags.includes(id);
+        }).map(([id]) => id);
+        if (failed.length === 1) without[failed[0]] = (without[failed[0]] ?? 0) + 1;
+        if (failed.length) continue;
         out.push(home);
       }
     }
-  return { listings: out.slice(0, 350), truncated: out.length > 350 };
+  return { listings: out.slice(0, 350), truncated: out.length > 350, without };
 }
 
 const send = (res, status, body) => {
@@ -117,6 +135,8 @@ createServer((req, res) => {
             fields: ["price", "beds", "baths", "sqft", "address", "type", "photo"],
             attribution: { text: "Listings via Redfin", url: "https://www.redfin.com" },
             listings: found.listings,
+            ...(Object.keys(found.without).length ? { without: found.without } : {}),
+            lookupsLeft: 25,
           }),
         delay,
       );

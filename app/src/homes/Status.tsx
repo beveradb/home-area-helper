@@ -14,7 +14,7 @@ export interface StatusWords {
   busy: boolean;
 }
 
-export function statusWords(state: HomesState, o: { checking: boolean; challenge: boolean; channel: Channel; channels: readonly Channel[]; hasPortals: boolean }): StatusWords {
+export function statusWords(state: HomesState, o: { checking: boolean; challenge: boolean; channel: Channel; channels: readonly Channel[]; hasPortals: boolean; filtered?: boolean }): StatusWords {
   const { status } = state;
   const n = state.inView.length;
   if (o.checking) return { key: o.challenge ? "challenge" : "checking", title: "Checking you’re a person…", detail: o.challenge ? "Please answer the check above." : null, canRetry: false, busy: true };
@@ -42,7 +42,9 @@ export function statusWords(state: HomesState, o: { checking: boolean; challenge
     case "ready": {
       if (n === 0) {
         const other: Channel = o.channel === "rent" ? "buy" : "rent";
-        const detail = o.channels.includes(other) ? `Try a wider price range, ${other === "buy" ? "homes to buy" : "homes to rent"}, or move the map.` : "Try a wider price range, or move the map.";
+        const detail = o.filtered
+          ? "Try fewer filters, a wider price range, or move the map."
+          : o.channels.includes(other) ? `Try a wider price range, ${other === "buy" ? "homes to buy" : "homes to rent"}, or move the map.` : "Try a wider price range, or move the map.";
         return { key: "ready", title: "No homes listed here right now", detail, canRetry: false, busy: false };
       }
       const detail = state.truncated ? "Showing some of the homes here. Zoom in to see them all." : state.incomplete ? "Some homes couldn’t be loaded." : null;

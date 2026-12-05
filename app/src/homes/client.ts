@@ -4,6 +4,7 @@
  * handed in, so the whole exchange can be tested.
  */
 
+import { entry } from "./filters";
 import type { Attribution, Listing, ListingsResponse, LookupRequest } from "./types";
 
 /**
@@ -62,8 +63,24 @@ export function cleanListing(raw: unknown): Listing | null {
     photo: safeUrl(raw.photo) ?? undefined,
     remarks: str(raw.remarks),
     units: isRecord(units) ? defined({ minPrice: num(units.minPrice), maxPrice: num(units.maxPrice), minBeds: num(units.minBeds), maxBeds: num(units.maxBeds) }) : undefined,
+    hoa: num(raw.hoa),
+    stories: num(raw.stories),
+    garage: num(raw.garage),
+    parking: num(raw.parking),
+    availableFrom: typeof raw.availableFrom === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.availableFrom) ? raw.availableFrom : undefined,
+    tags: Array.isArray(raw.tags) ? raw.tags.filter((t): t is string => typeof t === "string" && t.length <= 40).slice(0, 100) : undefined,
     extra: isRecord(raw.extra) ? raw.extra : undefined,
   });
+}
+
+/** The answer's notes on the filters: only known filter ids, only counts that are counts. */
+export function cleanNotes(body: Record<string, unknown>): Pick<ListingsResponse, "without" | "unchecked" | "lookupsLeft"> {
+  const without = isRecord(body.without)
+    ? Object.fromEntries(Object.entries(body.without).filter(([k, v]) => entry(k) && Number.isInteger(v) && (v as number) > 0) as [string, number][])
+    : {};
+  const unchecked = Array.isArray(body.unchecked) ? body.unchecked.filter((k): k is string => typeof k === "string" && !!entry(k)) : [];
+  const left = num(body.lookupsLeft);
+  return defined({ without: Object.keys(without).length ? without : undefined, unchecked: unchecked.length ? unchecked : undefined, lookupsLeft: left !== undefined && left >= 0 ? Math.floor(left) : undefined });
 }
 
 function cleanAttribution(raw: unknown): Attribution {
@@ -232,7 +249,8 @@ export class ListingsClient {
       if (reply.status === 200 && Array.isArray(reply.body.listings)) {
         // the one place an answer comes in: nothing unsafe to link to or load gets past here
         const listings = reply.body.listings.map(cleanListing).filter((l): l is Listing => l !== null);
-        return { ...(reply.body as unknown as ListingsResponse), listings, attribution: cleanAttribution(reply.body.attribution) };
+        const { without: _w, unchecked: _u, lookupsLeft: _l, ...rest } = reply.body as Record<string, unknown>;
+        return { ...(rest as unknown as ListingsResponse), ...cleanNotes(reply.body as Record<string, unknown>), listings, attribution: cleanAttribution(reply.body.attribution) };
       }
       if (reply.status === 401 && reply.body.error === "session" && !state.renewed) {
         // the session ran out (or the network changed): one new one, quietly, then ask again

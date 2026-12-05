@@ -1,7 +1,7 @@
 import type { RegionManifest } from "@homearea/engine";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { PortalLinks, PropertyForm } from "../components/HomesSheet";
+import { PortalLinks } from "../components/HomesSheet";
 import { Icon } from "../components/Icon";
 import { Sheet } from "../components/Sheet";
 import { LISTINGS_URL, TURNSTILE_SITE_KEY } from "../config";
@@ -10,7 +10,9 @@ import { isPending, useApp, useWords } from "../state/store";
 import { homesIn, type Phrases } from "../words";
 import { ListingsClient, safeUrl } from "./client";
 import { HomesController, type HomesState } from "./controller";
-import { detailsOf, factsOf, homeName, priceText, sortHomes, viewLabel } from "./format";
+import { FilterChips, FilterNotes, FilterPanel } from "./FilterPanel";
+import { activeCount, effective, sourceFor, withLegacy } from "./filters";
+import { detailsOf, factsOf, homeName, priceText, saysText, sortHomes, viewLabel } from "./format";
 import { bboxOf, fitsInOneRequest, zoomByFor } from "./geometry";
 import { HomePins } from "./pins";
 import { HomesStatus, statusWords } from "./Status";
@@ -99,6 +101,7 @@ export function HomeCard({ home, w, spot, onClose, onStep }: { home: Listing; w:
   const price = priceText(home, w);
   const facts = factsOf(home, w);
   const details = detailsOf(home, w);
+  const says = saysText(home);
   return (
     <section className="home-card" ref={ref} tabIndex={-1} aria-label={homeName(home, w)}>
       <div className="home-top">
@@ -108,6 +111,7 @@ export function HomeCard({ home, w, spot, onClose, onStep }: { home: Listing; w:
           {facts.length > 0 && <p className="facts">{facts.join(" · ")}</p>}
           {price && home.address && <p>{home.address}</p>}
           {details.length > 0 && <p>{details.join(" · ")}</p>}
+          {says.length > 0 && <p>{says.join(" · ")}</p>}
         </div>
       </div>
       {spot && (
@@ -225,7 +229,12 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
     setPicked(null);
   }, [index]);
 
-  const filters = useMemo<ListingFilters>(() => ({ minPrice: prefs.minPrice, maxPrice: prefs.maxPrice, minBeds: prefs.minBeds, maxBeds: prefs.maxBeds }), [prefs.minPrice, prefs.maxPrice, prefs.minBeds, prefs.maxBeds]);
+  const source = sourceFor(manifest);
+  const moreKey = JSON.stringify(effective(withLegacy(prefs, source), source, channel));
+  const filters = useMemo<ListingFilters>(
+    () => ({ minPrice: prefs.minPrice, maxPrice: prefs.maxPrice, minBeds: prefs.minBeds, maxBeds: prefs.maxBeds, more: JSON.parse(moreKey) }),
+    [prefs.minPrice, prefs.maxPrice, prefs.minBeds, prefs.maxBeds, moreKey],
+  );
   useEffect(() => {
     if (rings) ctl.setArea(rings);
   }, [ctl, rings]);
@@ -307,7 +316,8 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
   const zoomLabel = status.kind === "away" ? "Go to this area" : fitsArea ? "Zoom to this area" : "Zoom in";
 
   // what to say, and the one thing to do about it
-  const words = statusWords(state, { checking, challenge, channel, channels: listings.channels, hasPortals });
+  const filtered = activeCount(withLegacy(prefs, source), source, channel) > 0 || !!filters.more?.types;
+  const words = statusWords(state, { checking, challenge, channel, channels: listings.channels, hasPortals, filtered });
   const { title, busy } = words;
   const credit = state.homes.length > 0 ? state.attribution?.text : null;
 
@@ -331,7 +341,8 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
         )
       : null;
 
-  const form = <PropertyForm prefs={prefs} channels={listings.channels} simple />;
+  const form = <FilterPanel prefs={prefs} channels={listings.channels} source={source} />;
+  const notes = started && <FilterNotes prefs={prefs} source={source} channel={channel} without={state.without} unchecked={state.unchecked} lookupsLeft={state.lookupsLeft} count={n} ready={status.kind === "ready"} />;
   const hide = (
     <button className="btn" onClick={hideHomes}>
       Hide homes
@@ -382,6 +393,8 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
         <>
           {card}
           {!card && statusBlock}
+          {!card && <FilterChips prefs={prefs} source={source} channel={channel} />}
+          {!card && notes}
           {!card && reminder}
           {!card && (
             <div className="homes-bar">
@@ -396,16 +409,30 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
           )}
           {!card && panel && (
             <div id="homes-panel" className="homes-panel">
-              {panel === "filters" ? form : <HomeList homes={state.inView} w={w} onHot={setHot} />}
+              {panel === "filters" ? (
+                <>
+                  {form}
+                  {/* the answer stays in sight while filtering: the count, live, and the way back to the map */}
+                  <div className="panel-foot">
+                    <p aria-hidden>{title}</p>
+                    <button className="btn" onClick={() => setPanel(null)}>
+                      Done
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <HomeList homes={state.inView} w={w} onHot={setHot} />
+              )}
             </div>
           )}
           {portals}
         </>
       ) : (
         <>
-          {form}
           {statusBlock}
+          {notes}
           {card}
+          {form}
           <HomeList homes={state.inView} w={w} onHot={setHot} />
           {portals}
           {reminder}

@@ -5,6 +5,7 @@
 
 import { HomesError, isAbort, type LookupResult } from "./client";
 import { type BBox, type Attribution, type Channel, type Listing, type ListingFilters, type LookupRequest } from "./types";
+import { passes } from "./filters";
 import { bboxOf, contains, inBox, planLookup, pointInArea, type Rings, simplifyArea } from "./geometry";
 
 export type Status =
@@ -34,6 +35,12 @@ export interface HomesState {
   truncated: boolean;
   incomplete: boolean;
   attribution: Attribution | null;
+  /** for each filter, how many more homes there would be without it alone (the last answer's) */
+  without?: Record<string, number>;
+  /** filters some homes couldn't be checked for, so were left out */
+  unchecked?: string[];
+  /** lookups this visit may still make, when the service has said */
+  lookupsLeft?: number;
 }
 
 export interface ControllerDeps {
@@ -74,6 +81,8 @@ export class HomesController {
   private abort: AbortController | null = null;
   private gen = 0;
   private held = new Map<string, Listing>();
+  /** what is held answers an earlier question: shown narrowed by the new filters until the first new answer */
+  private stale = false;
   /** views already answered in full for the current area and filters */
   private covered: BBox[] = [];
   /** views answered with only some of their homes (the service's cap), and the zoom they were asked at */
@@ -92,13 +101,14 @@ export class HomesController {
   }
 
   private set(patch: Partial<HomesState>): void {
-    const homes = patch.homes ?? this.state.homes;
+    const homes = (patch.homes ?? this.state.homes).filter((h) => passes(h, this.filters));
     const v = this.view;
     this.state = { ...this.state, ...patch, homes, inView: v ? homes.filter((h) => inBox(h.lon, h.lat, v)) : [] };
     this.deps.emit(this.state);
   }
 
   private forget(): void {
+    this.stale = false;
     this.held.clear();
     this.covered = [];
     this.capped = [];
@@ -112,13 +122,23 @@ export class HomesController {
     this.schedule();
   }
 
-  /** For sale or to rent, and the price and bedroom limits. A change is a new question. */
+  /**
+   * For sale or to rent, and the filters. A change is a new question. With the same channel, the
+   * homes already held stay on show, narrowed by the new filters, until the new answer comes.
+   */
   setQuery(channel: Channel, filters: ListingFilters): void {
     const same = channel === this.channel && JSON.stringify(filters) === JSON.stringify(this.filters);
+    const sameChannel = channel === this.channel;
     this.channel = channel;
     this.filters = filters;
     if (same) return;
-    this.forget();
+    if (!sameChannel) this.forget();
+    else {
+      this.stale = this.held.size > 0;
+      this.covered = [];
+      this.capped = [];
+      this.set({ homes: [...this.held.values()], without: undefined, unchecked: undefined });
+    }
     this.schedule();
   }
 
@@ -220,6 +240,7 @@ export class HomesController {
     const f = this.filters;
     const filters: ListingFilters = {};
     for (const k of ["minPrice", "maxPrice", "minBeds", "maxBeds"] as const) if (f[k] != null) filters[k] = f[k];
+    if (f.more && Object.keys(f.more).length) filters.more = f.more;
     return {
       region: this.deps.region,
       channel: this.channel,
@@ -229,6 +250,11 @@ export class HomesController {
   }
 
   private hold(listings: Listing[]): void {
+    if (this.stale) {
+      // the first answer to the new question: what was held belonged to the old one
+      this.stale = false;
+      this.held.clear();
+    }
     // the service trims to the polygon; this guards against anything outside the area anyway
     for (const l of listings) if (Number.isFinite(l.lat) && Number.isFinite(l.lon) && pointInArea(l.lon, l.lat, this.rings)) this.held.set(l.id, l);
     if (this.held.size > MAX_HELD && this.view) {
@@ -280,7 +306,14 @@ export class HomesController {
         this.hold(res.listings);
         truncated ||= res.truncated;
         incomplete ||= res.incomplete;
-        this.set({ status: { kind: "loading", more: true }, homes: [...this.held.values()], attribution: res.attribution?.text ? res.attribution : this.state.attribution });
+        this.set({
+          status: { kind: "loading", more: true },
+          homes: [...this.held.values()],
+          attribution: res.attribution?.text ? res.attribution : this.state.attribution,
+          without: res.without,
+          unchecked: res.unchecked,
+          lookupsLeft: res.lookupsLeft ?? this.state.lookupsLeft,
+        });
       }
       // answered in full: this view needs no asking again, and if all of the area was in it, nor does any other
       if (!truncated && !incomplete) this.covered = contains(view, bboxOf(this.rings[0])) ? [[-Infinity, -Infinity, Infinity, Infinity]] : [...this.covered.slice(-7), view];

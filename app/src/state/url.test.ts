@@ -229,3 +229,21 @@ describe("regions in share links", () => {
     expect(linkRegion(LEGACY_DEMO)).toBeNull(); // 2019 links are read by legacy.ts, and mean Great Britain
   });
 });
+
+describe("home filters in share links", () => {
+  const withPrefs = (p: unknown) => `#s=${btoa(JSON.stringify({ v: 3, c: "all", t: [], e: { k: "b", l: "x", b: [-1, 51, 0, 52] }, p })).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")}`;
+
+  test("round-trip by catalogue id", () => {
+    const s = { targets: [], combine: "all" as const, filters: noFilters(), area: { kind: "bbox" as const, label: "x", bbox: [-1, 51, 0, 52] as [number, number, number, number] }, prefs: { ...DEFAULT_PREFS, more: { student: "either", dogs: true, types: "house" } } };
+    expect(decodeSearch(encodeSearch(s))!.prefs.more).toEqual({ student: "either", dogs: true, types: "house" });
+  });
+
+  test("unknown ids and bad values are dropped one by one", () => {
+    const back = decodeSearch(withPrefs({ channel: "rent", more: { dogs: true, nope: 1, student: "maybe", minBaths: 2 } }));
+    expect(back!.prefs.more).toEqual({ dogs: true, minBaths: 2 });
+  });
+
+  test("a link without filters has none", () => {
+    expect(decodeSearch(withPrefs({ channel: "rent" }))!.prefs.more).toBeUndefined();
+  });
+});

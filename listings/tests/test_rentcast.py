@@ -213,3 +213,10 @@ async def test_disabled_without_a_key():
         adapter = create(client, load_settings({"RENTCAST_KEY": KEY}))
         assert isinstance(adapter, RentCastAdapter) and adapter.name == "rentcast"
         assert adapter.attribution == {"text": "Listings via RentCast", "url": "https://www.rentcast.io"}
+
+
+@respx.mock
+async def test_type_tags():
+    respx.get(SALE_URL).respond(200, text=fixture_text("rentcast_sale.json"))
+    homes, _ = await search("buy")
+    assert "house" in homes[0].tags

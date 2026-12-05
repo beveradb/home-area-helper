@@ -186,8 +186,18 @@ class RentCastAdapter:
             yearBuilt=int(year) if year is not None else None,
             daysOnMarket=int(days) if days is not None and days >= 0 else None,
             status=_text(home.get("status")),
+            hoa=_number(_obj(home.get("hoa")).get("fee")),
+            tags=sorted(
+                {t for t in (TYPE_TAGS.get(home.get("propertyType")) if isinstance(home.get("propertyType"), str) else None,
+                             "newHome" if home.get("listingType") == "New Construction" else None) if t}
+            ) or None,
             extra=extra or None,
         )
+
+
+# `propertyType` in filters.json's words
+TYPE_TAGS = {"Single Family": "house", "Condo": "condo", "Townhouse": "townhouse", "Manufactured": "manufactured",
+             "Multi-Family": "multiFamily", "Apartment": "apartment", "Land": "land"}
 
 
 def create(client: httpx.AsyncClient, s: Settings) -> RentCastAdapter | None:

@@ -110,13 +110,13 @@ def test_self_touching_polygon_is_repaired():
 
 
 def test_filters_key_stable():
-    assert filters_key("buy", Filters()) == "buy|"
-    assert filters_key("rent", Filters(type="any")) == "rent|"
+    assert filters_key("buy", Filters()) == "f2:buy|"
+    assert filters_key("rent", Filters(type="any")) == "f2:rent|"
     a = filters_key("buy", Filters(minPrice=100000, maxBeds=3))
     b = filters_key("buy", Filters(maxBeds=3, minPrice=100000.0))
-    assert a == b == "buy|maxBeds=3,minPrice=100000"
+    assert a == b == "f2:buy|maxBeds=3,minPrice=100000"
     assert filters_key("rent", Filters(minPrice=100000, maxBeds=3)) != a
-    assert filters_key("buy", Filters(type="flats")) == "buy|type=flats"
+    assert filters_key("buy", Filters(type="flats")) == "f2:buy|type=flats"
 
 
 def test_bbox_alone_too_wide_is_refused_before_any_intersection(monkeypatch):
@@ -151,4 +151,4 @@ def test_huge_integer_coordinate_is_invalid():
 
 def test_filters_key_keeps_every_digit():
     assert filters_key("buy", Filters(minPrice=1234567.5)) != filters_key("buy", Filters(minPrice=1234568.25))
-    assert filters_key("buy", Filters(minPrice=1500.5)) == "buy|minPrice=1500.5"
+    assert filters_key("buy", Filters(minPrice=1500.5)) == "f2:buy|minPrice=1500.5"

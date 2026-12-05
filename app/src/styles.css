@@ -514,3 +514,31 @@ dialog.sheet.short { max-height: 55dvh; }
   .btn, .pill span, .cell span, .option, .progress i { transition: none; }
   .btn:active:not(:disabled) { transform: none; }
 }
+
+/* ---------- home filters (homes/FilterPanel.tsx) ---------- */
+.more-filters { gap: 0; }
+.filter-section { border-top: 1px solid var(--rule); }
+.filter-section:last-child { border-bottom: 1px solid var(--rule); }
+.filter-section > summary { display: flex; flex-direction: column; justify-content: center; gap: 0.1rem; min-height: 52px; padding: 0.35rem 0; cursor: pointer; list-style: none; }
+.filter-section > summary::-webkit-details-marker { display: none; }
+.filter-section > summary .filter-title { font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+.filter-chevron { display: inline-flex; color: var(--ink-2); flex: none; transition: transform 0.15s ease-out; }
+.filter-section[open] > summary .filter-chevron { transform: rotate(180deg); }
+details.more-filters[open] > summary { margin-bottom: 0; }
+details.more-filters > summary { flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.1rem; }
+details.more-filters > summary .hint { font-weight: 600; }
+.panel-foot { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.6rem 0 0.2rem; background: #fff; box-shadow: 0 -8px 12px -10px rgba(42, 34, 51, 0.3); z-index: 1; }
+.panel-foot p { font-weight: 800; }
+.filter-section > summary .hint { overflow-wrap: anywhere; }
+.filter-rows { display: flex; flex-direction: column; gap: 0.6rem; padding: 0.25rem 0 0.9rem; }
+.filter-row { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; border: 0; padding: 0; margin: 0; }
+.filter-row > legend { font-weight: 700; margin-bottom: 0.35rem; padding: 0; }
+.filter-row.inline-field select, .filter-row.inline-field input { width: 100%; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; }
+.seg .pill span { justify-content: center; width: 100%; padding: 0 0.5rem; }
+.filter-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.filter-chips .chip { min-height: 44px; background: var(--ground); }
+.filter-notes { display: flex; flex-direction: column; gap: 0.5rem; }
+.filter-note { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+.filter-note .btn { min-height: 44px; }
+@media (prefers-reduced-motion: reduce) { .filter-chevron { transition: none; } }

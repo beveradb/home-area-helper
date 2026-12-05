@@ -8,6 +8,7 @@
  * Legacy (2019) URLs carried raw JSON in the hash and are handled by legacy.ts.
  */
 
+import { sanitiseMore } from "../homes/filters";
 import { ALL_MODES, type LngLat, MAX_EXTENT_RADIUS_M, type PropertyPrefs } from "@homearea/engine";
 import { DEFAULT_REGION } from "../config";
 import { inRegion, type RegionExtent } from "../coords";
@@ -100,6 +101,7 @@ const r5 = (v: number) => Math.round(v * 1e5) / 1e5;
 
 function sanitisePrefs(p: unknown): PropertyPrefs {
   const o = isObject(p) ? p : {};
+  const more = sanitiseMore(o.more);
   const num = (v: unknown) => {
     const n = clamp(v, 0, 1e9);
     return n ? Math.round(n) : undefined;
@@ -114,6 +116,7 @@ function sanitisePrefs(p: unknown): PropertyPrefs {
     includeShared: o.includeShared === true,
     includeRetirement: o.includeRetirement === true,
     keywords: typeof o.keywords === "string" ? o.keywords.slice(0, 100) : undefined,
+    ...(Object.keys(more).length ? { more } : {}),
   };
 }
 

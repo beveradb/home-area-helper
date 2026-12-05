@@ -4,8 +4,9 @@ import { expect, type Page, test } from "@playwright/test";
 const tooSmall = (page: Page) =>
   page.evaluate(() =>
     [...document.querySelectorAll<HTMLElement>("button, a, select, input")]
-      .filter((el) => !el.closest(".map") && el.offsetParent !== null)
-      .map((el) => ({ name: el.getAttribute("aria-label") ?? el.textContent?.trim().slice(0, 30), r: el.getBoundingClientRect() }))
+      .filter((el) => !el.closest(".map") && el.offsetParent !== null && !el.closest("details:not([open]) > :not(summary)"))
+      // a box inside its label is pressed anywhere on the label: that's the target to measure
+      .map((el) => ({ name: el.getAttribute("aria-label") ?? el.closest("label")?.textContent?.trim().slice(0, 30) ?? el.textContent?.trim().slice(0, 30), r: (el.matches("input[type=checkbox], input[type=radio]") && el.closest("label") ? el.closest("label")! : el).getBoundingClientRect() }))
       .filter((x) => x.r.width < 44 || x.r.height < 44)
       .map((x) => `${x.name} ${Math.round(x.r.width)}x${Math.round(x.r.height)}`),
   );
@@ -92,6 +93,12 @@ test("on a phone: homes show on the map above a short sheet, with every control 
   await sheet.getByRole("button", { name: "Filters" }).click();
   await expect(sheet.getByRole("textbox", { name: "Maximum price" })).toBeVisible();
   expect(await tooSmall(page)).toEqual([]);
+  // every filter section, opened, is finger-sized too, and nothing runs off the side
+  await sheet.getByText(/^More filters/).click();
+  for (const section of ["Size", "Must haves", "Kinds of housing", "The listing"]) await sheet.getByText(section, { exact: true }).click();
+  await expect(sheet.getByRole("group", { name: "Senior (55+)" })).toBeVisible();
+  expect(await tooSmall(page)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await sheet.getByRole("button", { name: "List" }).click();
   await expect(sheet.getByRole("list", { name: "Homes in view, cheapest first" }).getByRole("link").first()).toBeVisible();
   expect(await tooSmall(page)).toEqual([]);

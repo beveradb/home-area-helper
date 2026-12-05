@@ -618,6 +618,18 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
   (Fort Mill, SC, -80.95, 34.98 to -80.90, 35.03) asked with `market=north-carolina`: 63 homes for
   sale, all inside, with `/SC/Fort-Mill/…` links. So **`market` switches the polygon on but does
   not confine results to that state**: a region's 30-mile margin gets homes too.
+- **Filters (2026-12-05, `docs/research/home-filters/`):** every rental filter in Redfin's panel was
+  captured with its upstream parameter in a signed-out browser (dogs, cats, laundry, parking, pool,
+  A/C, dishwasher, furnished, utilities included, short-term lease, deals, tours, move-in date, sqft,
+  baths, property type `uipt` 1 house / 2 condo / 3 townhouse / 4 apartment, minimum walk, transit
+  and bike score, school rating, and `is_student`, `is_income_restricted`, `is_senior_living`,
+  `is_military`). Rental records carry `isStudent`, `isIncomeRestricted`, `isSeniorLiving` and
+  `isMilitary` on every home, and `keyFacts` (about three each) with `includeKeyFacts=true`. The
+  sale parameter names came from the search page's own JavaScript bundles (no searches) and were
+  confirmed with 11 spaced probes from hf2 (`gar`, `hoa`, `min_year_built`, `ft`, `open_house`
+  work; `rd=1` did nothing). The site **blocked a research browser on this Mac** (CloudFront 403)
+  after about 70 requests in three minutes; the service on hf2 was unaffected. All of it is in
+  `listings/hah_listings/filters.json`, the catalogue the app and service share.
 - **Status:** in use since 2026-12-01 (app 2.4.0). A new US state needs its `redfin_market`
   slug in `listings/hah_listings/config.py`: the state's name in lower case with hyphens worked
   for both Carolinas.
@@ -636,6 +648,10 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
   counts a half bath as one (use `baths_full` and `baths_half`); 135 of 200 rentals had no
   `list_date`; photos come from `ap.rdcpix.com` (so the CSP allows `https://*.rdcpix.com`).
   Upstream price and beds filters are sent in HomeHarvest's form and not yet confirmed by a probe.
+  Its `tags` (snake_case amenity words) and `pet_policy` become filter tags (`adapters/realtor.py`
+  `TAG_WORDS`). On 2026-12-05 the website answered a signed-in browser with HTTP 429 on the first
+  page, so its filter variables were not captured; it is a fallback, so its homes are checked
+  against filters on their own tags only, and the sheet says when homes couldn't be checked.
 - **Status:** in use since 2026-12-01.
 
 ### RentCast
@@ -662,6 +678,14 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 - **Findings (2026-11-28, real browser):** Zoopla and OnTheMarket honour keyhole holes,
   Rightmove ignores them (the UI warns). Zoopla's page has a stale "0 results" string: read the
   "N of M" badge. URL length matters: the 2019 app's 4,053-character polyline made a 6.5 KB URL.
+- **Filters (2026-12-05, Leeds, signed-out browser):** Rightmove's URL names were read from its
+  filter panel and confirmed by a built link whose page title read them back: `propertyTypes`,
+  `minBathrooms`, `furnishTypes`, `letType=shortTerm`, `maxDaysSinceAdded`, `includeLetAgreed`,
+  `includeSSTC`, `mustHave=` and `dontShow=` (garden, parking, houseShare, retirement, student,
+  buildToRent, newHome, sharedOwnership, auction). Links now carry them all from the catalogue.
+  OnTheMarket's "More filters" were read (pet friendly, accessible, greener choice, recently
+  reduced) but its URL names weren't confirmed; Zoopla showed a Cloudflare challenge. Both keep
+  the earlier mapping.
 - **Status:** in use for GB. No US portal takes a drawn polygon in a link, which is why the US
   has in-site listings instead (below).
 

@@ -10,6 +10,7 @@ import type { MultiPolygon, Position } from "geojson";
 import { LocalProjection, type LngLat } from "./geo";
 import { ringArea } from "./contour";
 import { simplifyRing } from "./simplify";
+import { effective, sourceParams, withLegacy } from "./homeFilters";
 
 export type PortalId = "zoopla" | "rightmove" | "onthemarket";
 
@@ -23,6 +24,8 @@ export interface PropertyPrefs {
   includeShared?: boolean;
   includeRetirement?: boolean;
   keywords?: string;
+  /** home filters by their id in listings/hah_listings/filters.json */
+  more?: Record<string, boolean | string | number>;
 }
 
 /**
@@ -123,11 +126,8 @@ export function zooplaUrl(enc: string, p: PropertyPrefs): string {
 
 export function rightmoveUrl(enc: string, p: PropertyPrefs): string {
   const ch = p.channel === "buy" ? "for-sale" : "to-rent";
-  const types = { any: undefined, flats: "flat", houses: "detached,semi-detached,terraced,bungalow" }[p.propertyType];
-  const dontShow = [
-    ...(p.includeShared ? [] : ["houseShare", "sharedOwnership"]),
-    ...(p.includeRetirement ? [] : ["retirement"]),
-  ].join(",");
+  // every other filter from the catalogue (filters.json's "rightmove" templates), defaults and old preferences included
+  const more = effective(withLegacy(p, "rightmove"), "rightmove", p.channel);
   return (
     `https://www.rightmove.co.uk/property-${ch}/find.html?` +
     `locationIdentifier=${encodeURIComponent(`USERDEFINEDAREA^{"polylines":"${enc}"}`)}&` +
@@ -136,8 +136,7 @@ export function rightmoveUrl(enc: string, p: PropertyPrefs): string {
       maxBedrooms: p.maxBeds,
       minPrice: p.minPrice,
       maxPrice: p.maxPrice,
-      propertyTypes: types,
-      dontShow,
+      ...Object.fromEntries(sourceParams("rightmove", p.channel, more)),
       keywords: p.keywords,
     })
   );

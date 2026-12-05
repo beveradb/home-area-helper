@@ -6,6 +6,7 @@
 import fc from "fast-check";
 import { describe, expect, test } from "vitest";
 import { ALL_MODES } from "@homearea/engine";
+import { entry, sanitiseMore } from "../homes/filters";
 import { parseLegacyHash } from "./legacy";
 import { newTarget, type SearchState, WALK_CHOICES } from "./types";
 import { decodeSearch, encodeSearch, linkRegion, MAX_AREA_MILES, MAX_FALLBACK_MILES, MAX_MINUTES, MAX_RADIUS_MILES, MAX_TARGETS } from "./url";
@@ -68,6 +69,10 @@ function assertSafe(s: SearchState | null, bbox?: [number, number, number, numbe
   for (const k of ["minBeds", "maxBeds", "minPrice", "maxPrice"] as const)
     if (p[k] !== undefined) expect(Number.isInteger(p[k]) && p[k]! >= 0 && p[k]! <= 1e9).toBe(true);
   if (p.keywords !== undefined) expect(typeof p.keywords === "string" && p.keywords.length <= 100).toBe(true);
+  if (p.more !== undefined) {
+    expect(Object.keys(p.more).length).toBeLessThanOrEqual(40);
+    for (const [k, v] of Object.entries(p.more)) expect(entry(k) && sanitiseMore({ [k]: v })).toEqual({ [k]: v });
+  }
   // nothing reached Object.prototype
   expect(({} as Record<string, unknown>).polluted).toBeUndefined();
 }
@@ -281,5 +286,18 @@ describe("2019 links never throw and convert to safe searches", () => {
       fc.array(fc.constantFrom("%", "%7B", "%5B", "%22", "%E0%A4%A", "%FF", "{", "[", "\"targets\":", ":", ",", "]", "}", "x"), { maxLength: 30 }).map((a) => `#${a.join("")}`),
     );
     fc.assert(fc.property(hash, (h) => assertSafe(parseLegacyHash(h))), RUNS);
+  });
+});
+
+describe("home filters in links", () => {
+  const IDS = ["dogs", "student", "types", "minBaths", "moveIn", "keywords", "garage", "constructor", "__proto__", "nope"];
+  test("any filters object decodes to known filters with valid values, at most 40", () => {
+    fc.assert(
+      fc.property(fc.dictionary(fc.oneof(fc.constantFrom(...IDS), fc.string()), fc.jsonValue(), { maxKeys: 60 }), (more) => {
+        const s = decodeSearch(linkOf(JSON.stringify({ v: 3, c: "all", t: [], e: { k: "b", l: "x", b: [-1, 51, 0, 52] }, p: { channel: "rent", more } })));
+        assertSafe(s, GB, INDICATORS);
+      }),
+      RUNS,
+    );
   });
 });
