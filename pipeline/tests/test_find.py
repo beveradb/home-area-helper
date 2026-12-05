@@ -282,3 +282,19 @@ def test_an_areas_point_is_the_middle_of_its_largest_piece():
     assert (round(lon, 3), round(lat, 3)) == (-97.735, 30.285)
     assert middle_of_largest([[], tract]) == pytest.approx((-97.7793333, 30.2803333))
     assert middle_of_largest([]) is None
+
+
+def test_a_town_over_the_state_line_is_not_given_first():
+    """Central Park is New York (8 km from City Hall), not Guttenberg, New Jersey (3 km, over the Hudson)."""
+    from hah.find import _nearest_town, _towns_grid
+
+    places = [["New York", "city", -74.006, 40.7127, 90000, ""], ["Guttenberg", "town", -74.004, 40.792, 1000, ""]]
+    grid, cell = _towns_grid(places, away=[False, True])
+    assert _nearest_town(grid, cell, -73.9648, 40.7838, away=False) == "New York"
+    # over the line, its own side's town still comes first; and with nothing on its side, the other
+    assert _nearest_town(grid, cell, -74.01, 40.79, away=True) == "Guttenberg"
+    only_nj, c2 = _towns_grid(places[1:], away=[True])
+    assert _nearest_town(only_nj, c2, -73.9648, 40.7838, away=False) == "Guttenberg"
+    # with no state line (Great Britain), the nearest
+    plain, c3 = _towns_grid(places)
+    assert _nearest_town(plain, c3, -73.9648, 40.7838) == "Guttenberg"

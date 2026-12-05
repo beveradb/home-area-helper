@@ -264,6 +264,48 @@ for every region, to be measured on all three corpora (open thread).
 The floors in `thresholds.json` are these scores less two points. The other regions' data and
 search code are unchanged by Texas.
 
+### 2026-12-05: New York's first build, and three fixes for every region
+
+New York (`us-ny`) was measured the same way, on a key of 880 cases (`app/corpus/search/us-ny.jsonl`):
+600 addresses from the NYS SAM address points in the two counties held out of the index (Broome:
+Binghamton; Schoharie: rural), 240 place cases from the Census place gazetteer, and 40 ZIP codes.
+
+| New York, local build of 2026-12-05 | First result right | In the first five | Empty | Median distance |
+|---|---|---|---|---|
+| Google's pasted address (150) | 93% | 97% | 0 | 0 km |
+| Address with town (150) | 92% | 97% | 0 | 0 km |
+| Typed without commas (150) | 90% | 95% | 3 | 0 km |
+| Number and street only (150; first five) | 89% | 89% | 1 | 0 km |
+| ZIP codes (40) | 100% | 100% | 0 | 0 km |
+| Cities, towns and villages, bare (80; first five) | 98% | 98% | 0 | 0.38 km |
+| …with ", NY" (80) | 95% | 98% | 0 | 0.38 km |
+| Census-designated places, bare (40; first five) | 93% | 93% | 0 | 0.61 km |
+| …with ", NY" (40) | 90% | 93% | 0 | 0.61 km |
+| **All (880)** | **92%** | **95%** | 4 | 0 km |
+
+**The highest of any region, and mostly OpenStreetMap's doing.** The held-out counties have no
+SAM points in the index, yet Broome's addresses are right 95% of the time and rural Schoharie's
+87%: OSM has 59,080 addressed objects in a box round Binghamton against SAM's 28,599 points
+(none with a source tag; an earlier import of county or state data, the likely common origin of
+both). So here the key measures OSM's coverage more than SAM's. On 600 addresses from the other
+counties (`reference/us-ny.jsonl`, in the index, an upper bound) first result right is 97%.
+
+Named searches (`search.data.test.ts`) found three things, fixed for every region:
+
+- **"350 5th Ave, New York, NY 10118" went to Brooklyn.** New York's state and biggest city share a
+  name, and a part that is the state's name was dropped as the state. Now the state's own name
+  straight after an address is its town (`cleanQuery`), and the home state's name no longer
+  counts as an area word for a row at home (it told no row from another).
+- **"Empire State Building" found the Empire Building first.** A named thing's words include
+  its admin areas ("New York State" has "state"), so a name lacking a typed word still scored as
+  exact. A name must hold every word typed with it (before any comma) to be exact.
+- **Manhattan was "near Guttenberg" and "near Weehawken"**, the New Jersey towns over the Hudson,
+  closer than New York City's one point at City Hall. A town on the same side of the home state's
+  line now comes first, for places and named things alike (`add_context`, `_nearest_town`).
+
+The live corpora of the other four regions were unchanged by the two search fixes (GB 87%, SC
+90%, NC 84%, TX 72%). The context fix takes effect at each region's next build.
+
 ## Tuning history
 
 Tuning lives in `pipeline/hah/regions/gb_tuning.json` (copied into the manifest) and was

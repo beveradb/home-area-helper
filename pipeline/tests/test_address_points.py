@@ -153,3 +153,54 @@ def test_a_layer_that_is_not_addresses_is_refused(monkeypatch):
         {"layers": [{"fields": [{"name": "PARNO"}, {"name": "Post_Code"}]}]})))
     with pytest.raises(RuntimeError, match="not a NENA address layer"):
         ap.present_fields("/vsizip/x.zip/Parcels.gdb", "Parcels", list(ap.NENA_FIELDS))
+
+
+def test_a_register_with_its_own_names_is_read_as_nena(tmp_path, monkeypatch):
+    """New York's SAM: NENA's parts under its own names, primary points only, Queens's hyphens."""
+    zipped = tmp_path / "ny.zip"
+    zipped.write_bytes(b"zip")
+    monkeypatch.setattr(ap, "fetch", lambda src: zipped)
+    monkeypatch.setattr(ap.shutil, "which", lambda _: "/usr/bin/ogr2ogr")
+    aliases = {"AddNum_Pre": "PrefixAddressNumber", "Add_Number": "AddressNumber", "St_Name": "StreetName",
+               "St_PosTyp": "PostType", "Post_Comm": "ZipName", "Post_Code": "ZipCode", "County": "CountyName"}
+    calls = []
+
+    def ogr(cmd, check, **kw):
+        if cmd[0] == "ogrinfo":
+            return SimpleNamespace(stdout=json.dumps({"layers": [{"fields": [{"name": f} for f in [*aliases.values(), "PrimaryPoint"]]}]}))
+        calls.append(cmd)
+        selected = cmd[cmd.index("-select") + 1].split(",")
+        with open(cmd[cmd.index("GEOMETRY=AS_XY") + 1], "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["X", "Y", *selected])
+            for row in ({"PrefixAddressNumber": "53-", "AddressNumber": "7", "StreetName": "ROCKAWAY BEACH", "PostType": "BOULEVARD",
+                         "ZipName": "FAR ROCKAWAY", "ZipCode": "11692", "CountyName": "Queens"},
+                        {"AddressNumber": "12", "StreetName": "COURT", "PostType": "STREET", "ZipName": "BINGHAMTON",
+                         "ZipCode": "13901", "CountyName": "Broome"}):
+                w.writerow([-73.79 if row["CountyName"] == "Queens" else -75.91, 40.59 if row["CountyName"] == "Queens" else 42.1,
+                            *[row.get(c, "") for c in selected]])
+
+    monkeypatch.setattr(ap.subprocess, "run", ogr)
+    src = ap.AddressPoints(Source("x/ny.zip", "https://example.invalid/ny.zip", "", ""), "nena", layer="L", gdb="A.gdb",
+                           aliases=aliases, where="PrimaryPoint = 'Y'", hold_out={"County": frozenset({"BROOME"})})
+    points, held = ap.read_points(src, [-80.5, 40.0, -71.2, 45.6])
+    assert points == [("Rockaway Beach Boulevard", "53-07", "Far Rockaway", "11692", -73.79, 40.59)]
+    assert held == 1
+    cmd = calls[0]
+    assert cmd[cmd.index("-where") + 1] == "PrimaryPoint = 'Y'"
+    assert "AddressNumber" in cmd[cmd.index("-select") + 1].split(",")
+
+
+def test_fields_are_read_from_the_text_summary_when_the_json_one_fails(monkeypatch):
+    """GDAL's JSON summary segfaults on New York's SAM geodatabase; its text summary works."""
+    import subprocess
+
+    def run(cmd, **kw):
+        if "-json" in cmd:
+            raise subprocess.CalledProcessError(-11, cmd)
+        return SimpleNamespace(stdout="Layer name: L\nFeature Count: 2\nAddressNumber: Integer (0.0)\n"
+                                      "StreetName: String (60.0)\nDateUpdated: DateTime NOT NULL\n")
+
+    monkeypatch.setattr(ap.subprocess, "run", run)
+    assert ap.present_fields("x.gdb", "L", ["AddressNumber", "StreetName", "ZipName"], ("AddressNumber", "StreetName")) == [
+        "AddressNumber", "StreetName"]

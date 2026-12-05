@@ -60,18 +60,19 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 | [ONS LSOA 2021 boundaries](#ons-lsoa-2021-boundaries) | gb (England, Wales) | zone shapes | in use | OGL v3; yes |
 | [Scottish data zones 2011](#scottish-data-zone-boundaries-2011) | gb (Scotland) | zone shapes | in use | OGL v3; yes |
 | [OS Code-Point Open](#os-code-point-open) | gb | postcode search; answer key for postcodes and for locating Land Registry addresses | in use | OS OpenData (OGL v3); yes, with three attribution lines |
-| [Census ACS 5-year summary files](#census-acs-5-year-summary-files) | us-sc, us-nc, us-tx | our "Economic hardship" index | in use | US government work, public domain; yes |
-| [Census cartographic boundaries (block groups)](#census-cartographic-boundary-files) | us-sc, us-nc, us-tx | zone shapes | in use | public domain; yes |
-| [Census ZCTA gazetteer](#census-zcta-gazetteer) | us-sc, us-nc, us-tx | ZIP search; answer key for ZIP cases | in use | public domain; yes |
-| [Census county gazetteer](#census-county-gazetteer) | us-sc, us-nc, us-tx | which counties' TIGER files to fetch | in use (build only) | public domain |
-| [Census TIGER/Line ADDRFEAT](#census-tigerline-address-ranges-addrfeat) | us-sc, us-nc, us-tx | house-number ranges per block side | in use | public domain; yes |
+| [Census ACS 5-year summary files](#census-acs-5-year-summary-files) | us-sc, us-nc, us-tx, us-ny | our "Economic hardship" index | in use | US government work, public domain; yes |
+| [Census cartographic boundaries (block groups)](#census-cartographic-boundary-files) | us-sc, us-nc, us-tx, us-ny | zone shapes | in use | public domain; yes |
+| [Census ZCTA gazetteer](#census-zcta-gazetteer) | us-sc, us-nc, us-tx, us-ny | ZIP search; answer key for ZIP cases | in use | public domain; yes |
+| [Census county gazetteer](#census-county-gazetteer) | us-sc, us-nc, us-tx, us-ny | which counties' TIGER files to fetch | in use (build only) | public domain |
+| [Census TIGER/Line ADDRFEAT](#census-tigerline-address-ranges-addrfeat) | us-sc, us-nc, us-tx, us-ny | house-number ranges per block side | in use | public domain; yes |
 | [SC NG911 address points (OpenAddresses)](#sc-ng911-address-points-via-openaddresses-usscstatewide) | us-sc | addresses in the search index; answer key (two held-out counties) | in use (2026-12-03b) | public record; no commercial solicitation (SC Code 30-2-50); Andrew accepted republishing if the trial is worth it |
 | [AddressNC address points (NC OneMap)](#addressnc-address-points-nc-onemap) | us-nc | addresses in the search index; answer key (two held-out counties) | in use (built 2026-12-04) | "free and unrestricted use" (NC OneMap terms); yes |
 | [StratMap Address Points (TxGIO)](#stratmap-address-points-txgio) | us-tx | addresses in the search index; answer key (two held-out counties) | in use (built 2026-12-04) | CC0 1.0 (TxGIO DataHub); yes |
-| [Natural Earth admin-0 countries](#natural-earth-admin-0-countries) | us-tx; the app | drawing a state's clip area (`scripts/make_area.py`); the land on the region question's overview map | in use (build only; bundled shapes) | public domain; yes |
-| [Redfin](#redfin) | us-sc, us-nc, us-tx | homes for sale and to rent (listings service) | in use | against Redfin's terms; Andrew accepted low-volume use |
-| [Realtor.com](#realtorcom) | us-sc, us-nc, us-tx | listings, second source | in use | against its terms; same decision |
-| [RentCast API](#rentcast) | us-sc, us-nc, us-tx | listings, last fallback | in use (50 requests a month) | official API, our key; display allowed per its terms (see entry) |
+| [NYS SAM address points](#nys-sam-address-points-nys-its) | us-ny | addresses in the search index; answer key (two held-out counties) | in use (built 2026-12-05) | CC0 (gis.ny.gov); yes |
+| [Natural Earth admin-0 countries](#natural-earth-admin-0-countries) | us-tx, us-ny; the app | drawing a state's clip area (`scripts/make_area.py`); the land on the region question's overview map | in use (build only; bundled shapes) | public domain; yes |
+| [Redfin](#redfin) | us-sc, us-nc, us-tx, us-ny | homes for sale and to rent (listings service) | in use | against Redfin's terms; Andrew accepted low-volume use |
+| [Realtor.com](#realtorcom) | us-sc, us-nc, us-tx, us-ny | listings, second source | in use | against its terms; same decision |
+| [RentCast API](#rentcast) | us-sc, us-nc, us-tx, us-ny | listings, last fallback | in use (50 requests a month) | official API, our key; display allowed per its terms (see entry) |
 | [Zoopla, Rightmove, OnTheMarket links](#zoopla-rightmove-onthemarket-links) | gb | hand-off: the area as a link | in use (links only, no data) | nothing fetched |
 | [HM Land Registry Price Paid](#hm-land-registry-price-paid) | gb (England, Wales) | answer key: real addresses | answer key | OGL v3 plus address-data terms (see entry) |
 | [OS Open Names](#os-open-names) | gb | answer key: roads, towns, villages, stations | answer key | OGL v3 |
@@ -575,6 +576,41 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
   at its peak.
 - **Status:** in use from Texas's first build (2026-12-04), and the answer key.
 
+### NYS SAM address points (NYS ITS)
+
+- **What:** New York State's Street and Address Maintenance (SAM) address points: 6,581,632
+  points statewide, **New York City included** (Bronx 105,519, Kings 308,540, New York 63,240,
+  Queens 360,189, Richmond 129,775: 967,263, against 967,871 in NYC Open Data's own AddressPoint
+  layer, so NYC's file is in it). 5.46M are primary points (one per address; the rest are extra
+  entrances, units and structures). Updated quarterly as a file; the service every other Friday.
+- **Publisher:** the NYS Office of Information Technology Services (ITS) GIS Program Office,
+  `gis.ny.gov/streets-addresses`; the live layer is
+  `nysgeohub.ny.gov/arcgis/rest/services/Address/NYS_Address_Points/FeatureServer/0`.
+- **File:** `https://gisdata.ny.gov/GISData/State/Address_Points/SAM_Master_Statewide_Database.gdb.zip`
+  (335,946,849 bytes, Last-Modified 2026-10-16): one file geodatabase, nested twice
+  (`SAM_Master_Statewide_Database.gdb/SAM_Master_Statewide_Database.gdb`), layer
+  `AddressPoints_SAM`. A scripted download works (200, byte ranges). Per-county zips sit beside
+  it but leave out the five boroughs: use the statewide file. OpenAddresses' `us/ny/statewide` is
+  an older upload of the same data.
+- **Terms (read 2026-12-05 on gis.ny.gov/streets-addresses):** "Access to NYS Address Points is
+  governed by Creative Commons 0 (CC0)". The hub item adds an "as is" disclaimer only. Nothing
+  needed Andrew's decision. Credit line: `address_points_credit` in `regions/us_ny.py`.
+- **Schema:** not NENA's names but the same parts: `PrefixAddressNumber`, `AddressNumber` (an
+  integer), `SuffixAddressNumber`, `PreModifier` … `PostModifier`, `StreetName`, `PostType`
+  (already abbreviated, "St"), `ZipName`, `ZipCode`, `CountyName`, `IncorporatedMunicipality`,
+  `UnincorporatedMunicipality`, `PrimaryPoint`, `Status`. Read as NENA through `aliases` on the
+  region's `AddressPoints`, with `where = "PrimaryPoint = 'Y' AND (Status IS NULL OR Status = 'Active')"`.
+  - **The town is `ZipName`** ("Brooklyn", "Far Rockaway"): `CityTownName` is "New York" for
+    every Brooklyn point.
+  - **Queens's hyphenated numbers** are a prefix "53-" and an integer 7, which people write
+    "53-07": the reader pads a single digit after a hyphen.
+  - **GDAL 3.13.3's `ogrinfo -so -json` segfaults on this geodatabase**; its text summary works,
+    and `present_fields` falls back to it.
+- **Held out:** Broome County (Binghamton; 114,579 points) and Schoharie County (rural; 24,602).
+  The corpus's 600 New York addresses come from them alone.
+- **Evidence (2026-12-05):** see `ACCURACY.md` (New York) and `DATA.md` "New York".
+- **Status:** in use from New York's first build (2026-12-05), and the answer key.
+
 ### Natural Earth admin-0 countries
 
 - **What:** country outlines at 1:10m (`ne_10m_admin_0_countries.zip`, 4.9 MB,
@@ -1021,6 +1057,29 @@ Transitland and the Mobility Database are the places to look for any other regio
   API at query time, IoD2019 and SIMD16 shapefiles, Eurostat "City statistics" (Urban Audit,
   for the Target Cities page). All replaced; documented in `docs/legacy/LEGACY-APP.md` and
   `docs/legacy/dataset-info/`.
+
+### California address points (researched 2026-12-05, for us-ca)
+
+California has **no statewide address-point file**: Cal OES's statewide NG911 dataset isn't
+public, and gis.data.ca.gov has no address layer. What exists (rows and terms checked 2026-12-05
+by probes of each publisher's own service; no dataset downloaded):
+
+| Source | Rows | Terms | Verdict |
+|---|---|---|---|
+| US DOT National Address Database (NAD), `services.arcgis.com/xOi1kZaI0eWDREZv/.../Address_Points_from_National_Address_Database_view` | 99.2M nationally; in California only Costa Mesa, Merced, Sacramento, San Bernardino, Santa Barbara County Fire, Santa Cruz, Shasta, Solano, Stockton, Ventura (0 points in LA, SF, San Diego, San Jose, Oakland, Irvine) | "a work of the federal government … available for re-use without limitation or restriction"; not to be used as a mailing list | usable; covers none of the big seven counties. Fields near NENA (`Add_Number`, `St_Name`), city `Post_City`, ZIP `Zip_Code`. The bulk download answers 403 to scripts; the service pages |
+| Los Angeles County CAMS, `arcgis.gis.lacounty.gov/.../LACounty_Dynamic/CAMS/MapServer/1` | 2,693,378 | LA County Open Data Terms of Use §3: may "copy, publish, distribute … adapt … and exploit the Data for commercial and/or personal use", no suggestion of endorsement | usable (a paged service). The City of LA's own file (data.lacity.org `4ca8-mxuh`) is CC0 |
+| San Francisco EAS "Addresses with Units", data.sf.gov `ramy-di5m` | 388,548 (with units) | Open Data Commons PDDL | usable (Socrata CSV export) |
+| Sacramento County, `services1.arcgis.com/5NARefyPVtAeuJPU/.../Address/FeatureServer/0` | 711,421 | CC public domain dedication on the item (OpenAddresses says CC BY 4.0: conflicting) | usable; also in NAD |
+| San Diego (SANDAG/SanGIS) `Address_Points_NG911`; shapefile `geo.sandag.org/.../Address_Points_shapefile.zip` (76.8 MB) | 1,198,922 | SanGIS EULA: "discourages, but does not prohibit, the re-distribution"; no redistributing modified data as a SanGIS product; credit SanGIS | **needs Andrew's decision** (asked 2026-12-05) |
+| Orange County, `ocgis.com/arcpub/.../Address_Point_Final_Planning_Addressing/FeatureServer/0` | 1,165,670 | none stated; the county licenses its OC Landbase (situs addresses) under a confidentiality agreement; OpenAddresses' "CC0" label unsupported | not used unless OC Public Works says otherwise |
+| Santa Clara County, `maps.santaclaracounty.gov/.../SCCGISHUB/MapServer/8` | 504,386 | none stated ("AS IS" only); data.sccgov.org gone | not used until a licence is found |
+| Alameda County, `services5.arcgis.com/ROBnTHSNjoZ2Wm1P/.../Address_Points/FeatureServer/0` | 637,196 | none on the item; the terms page OpenAddresses cites is a 404 | not used until a licence is found |
+
+OpenAddresses lists all 58 counties and 55 cities, but many rural counties' files are parcel
+situs addresses, and each has its own terms. Its processed outputs answer 403 to scripts.
+Proposed route: NAD plus LA County and SF (and San Diego if Andrew agrees); held out: Solano and
+Shasta (both through NAD, public domain). Elsewhere OSM and the Census ranges, as in Texas's
+counties without points.
 
 ### European candidates
 

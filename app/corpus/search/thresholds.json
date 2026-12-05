@@ -45,5 +45,17 @@
     "town": 0.84,
     "cdp-bare": 0.78,
     "cdp": 0.66
+  },
+  "us-ny": {
+    "all": 0.89,
+    "address-google": 0.9,
+    "address": 0.89,
+    "address-typed": 0.87,
+    "address-street-only": 0.86,
+    "zip": 0.98,
+    "town-bare": 0.95,
+    "town": 0.92,
+    "cdp-bare": 0.9,
+    "cdp": 0.87
   }
 }

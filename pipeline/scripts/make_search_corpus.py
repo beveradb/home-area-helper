@@ -25,6 +25,9 @@ Sources, in ~/Projects/beveradb/hah-data-cache/corpus/:
 - us-tx: StratMap Address Points (TxGIO; CC0) from the two counties the region holds out
   (McLennan and Milam); Census ZIP centres; the Census place gazetteer. The file is the region's
   own (hah.regions.us_tx.ADDRESS_POINTS), fetched once in a browser (its server refuses scripts).
+- us-ny: NYS SAM address points (NYS ITS; CC0), primary points, from the two counties the region
+  holds out (Broome and Schoharie); Census ZIP centres; the Census place gazetteer. The file is the
+  region's own (hah.regions.us_ny.ADDRESS_POINTS), read by NENA's names through its aliases.
 - Code-Point Open and the ZCTA gazetteer are already in the cache (geocode/, us/).
 
 Sampling is seeded, so the same sources give the same corpus. Run from pipeline/:
@@ -35,6 +38,8 @@ Sampling is seeded, so the same sources give the same corpus. Run from pipeline/
     uv run python scripts/make_search_corpus.py us-nc-reference   # reference/us-nc.jsonl: not an answer key
     uv run python scripts/make_search_corpus.py us-tx
     uv run python scripts/make_search_corpus.py us-tx-reference
+    uv run python scripts/make_search_corpus.py us-ny
+    uv run python scripts/make_search_corpus.py us-ny-reference
 
 Each line: {"q", "cat", "at": [lon, lat], "km", "src", "want"?}. `km` is how far from `at` a
 result may be and still count: a postcode's point is not the house, a road's point is somewhere
@@ -232,8 +237,12 @@ def us_addresses(rng: random.Random, ap, rows_csv: Path, abbr: str, src: str, n:
     held = ap.hold_out["County"]
     out: list[dict] = []
     by_county: dict[str, list[dict]] = {"": []} if statewide else {c: [] for c in sorted(held)}
+    # a register with its own names (New York's SAM) is read by NENA's, as the index reads it
+    own = {v: k for k, v in getattr(ap, "aliases", {}).items()}
     with open(rows_csv, encoding="utf-8") as f:
-        for i, r in enumerate(csv.DictReader(f)):
+        reader = csv.DictReader(f)
+        reader.fieldnames = [own.get(c, c) for c in reader.fieldnames or []]
+        for i, r in enumerate(reader):
             county = (r["County"] or "").strip().upper()
             if not (r["Add_Number"] and r["St_Name"] and r["X"]):
                 continue
@@ -398,10 +407,31 @@ def us_tx_reference() -> list[dict]:
     return us_addresses(random.Random(SEED), ADDRESS_POINTS, nena_csv(ADDRESS_POINTS), "TX", "txgio-stratmap", statewide=True)
 
 
+def us_ny() -> list[dict]:
+    """New York: NYS SAM address points (CC0; 6.6M, primary points only) from the two counties
+    ``ADDRESS_POINTS.hold_out`` keeps out of the index (Broome: Binghamton; Schoharie: rural),
+    Census ZIP code centres (100x to 149x), and places from the Census place gazetteer."""
+    from hah.address_points import nena_csv
+    from hah.regions.us_ny import ADDRESS_POINTS
+
+    rng = random.Random(SEED)
+    out = us_addresses(rng, ADDRESS_POINTS, nena_csv(ADDRESS_POINTS), "NY", "nys-sam")
+    out += us_zips(rng, range(100, 150))
+    return out + us_places(rng, "NY", {"town": 80, "cdp": 40})
+
+
+def us_ny_reference() -> list[dict]:
+    """600 New York addresses from the counties whose points ARE in the index (reference/us-ny.jsonl)."""
+    from hah.address_points import nena_csv
+    from hah.regions.us_ny import ADDRESS_POINTS
+
+    return us_addresses(random.Random(SEED), ADDRESS_POINTS, nena_csv(ADDRESS_POINTS), "NY", "nys-sam", statewide=True)
+
+
 def main() -> None:
     region = sys.argv[1] if len(sys.argv) > 1 else "gb"
     cases = {"gb": gb, "us-sc": us_sc, "us-nc": us_nc, "us-nc-reference": us_nc_reference,
-             "us-tx": us_tx, "us-tx-reference": us_tx_reference}[region]()
+             "us-tx": us_tx, "us-tx-reference": us_tx_reference, "us-ny": us_ny, "us-ny-reference": us_ny_reference}[region]()
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"{region}.jsonl"
     if region.endswith("-reference"):

@@ -44,6 +44,28 @@ What to design (use `/ux`, Impeccable `shape` first):
 
 ## 2. California and New York
 
+**New York: done, 2026-12-05 (app 2.15.0, data `us-ny/2026-12-05`).** See `docs/DATA.md` "New
+York" and `docs/ACCURACY.md`. **California: next**, and its address points need care: there is no
+statewide file. The research (rows and terms checked on each publisher's service) is in
+`docs/DATA-SOURCES.md`, "California address points". The plan:
+
+- NAD (public domain) for the ten California partners it has, plus LA County CAMS (2.7M; its
+  open-data terms allow redistribution) and San Francisco's EAS (PDDL). These are paged ArcGIS
+  services or a Socrata export, not one file: a new reader (an ArcGIS paging `Source`, or one
+  CSV per county gathered once into the cache) and an `aliases` map each.
+- **San Diego (SanGIS: "discourages, but does not prohibit, the re-distribution") is Andrew's
+  call** (asked 2026-12-05). Orange, Santa Clara and Alameda state no licence: left out.
+- Held out: Solano and Shasta (both through NAD).
+- New York's "main" shard (4.2 MB raw) raised `hah validate`'s limit to 4.5 MB; Los Angeles will
+  have more Main Streets. Split a whole word that heavy by town (`find.write_sharded` and the
+  app's key lookup) before or with California.
+- The extracts for California and its neighbours (Nevada, Oregon, Arizona) were downloaded
+  2026-12-05: if California is built on another day, fetch all four again (`merge_and_clip`
+  refuses mixed days). The basemap at z13 is 288 MB (dry run): no need for z12.
+
+The New York notes below are kept for the record.
+
+
 Read `CLAUDE.md`, `docs/ADDING-A-REGION.md` ("Adding another US state": rewritten after Texas),
 `docs/DATA-SOURCES.md` (StratMap entry, the playbook) and `docs/TESTING.md`. Work in a worktree.
 

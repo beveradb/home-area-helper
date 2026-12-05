@@ -18,6 +18,10 @@
   Austin, very walkable: from Hyde Park down through the campus to downtown), taken 2026-12-04
   from the us-tx data build of that day, in the same way and at the same size. Map data ©
   OpenStreetMap contributors; basemap by Protomaps.
+- `example-us-ny.jpg`: the same for New York (20 minute bike ride to New York University, very
+  walkable: lower and Midtown Manhattan, Dumbo and Williamsburg over the East River), taken
+  2026-12-05 from the us-ny data build of that day, in the same way and at the same size. Map
+  data © OpenStreetMap contributors; basemap by Protomaps.
 
 To retake one without the live site: serve the build (`docs/ADDING-A-REGION.md`, step 6), run
 the app against it on its own port (`VITE_DATA_URL=http://localhost:<port> npx vite --port 5180`),

@@ -319,3 +319,34 @@ test.describe("A nurse moving to Houston for a job at Houston Methodist Hospital
     expect(mins).toBeLessThanOrEqual(15);
   });
 });
+
+// New York (2026-12-05). Needs `us-ny` on the data host: fails until it is published.
+test.describe("A nurse starting at Mount Sinai Hospital in East Harlem, who bikes", () => {
+  test.use({ timezoneId: "America/New_York" });
+
+  test("is asked where, picks New York, pastes the hospital's address, bikes 30 minutes, and checks a flat in Long Island City", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("heading", { name: "Where are you looking?" })).toBeVisible();
+    await page.locator(".option", { hasText: "United States" }).click();
+    await page.locator(".option", { hasText: "New York" }).click();
+    await expect(page).toHaveURL(/\/us\/ny/);
+    await page.getByRole("button", { name: /Yes, one place/ }).click();
+    // "…, New York, NY" is the city: before 2026-12-05 the state's name was dropped as a tail
+    await choose(page, place(page), "1468 Madison Ave, New York, NY 10029", /1468 Madison Avenue/);
+    await page.getByRole("checkbox", { name: "Bike" }).check();
+    await page.getByRole("combobox", { name: "Bike: longest journey" }).selectOption("30");
+    await page.getByRole("button", { name: "Next" }).click();
+    await level(page, "Economic hardship", "Lower half").check();
+    await showAndWait(page, "nyc-nurse");
+    expect(await cards(page).count()).toBeGreaterThan(0);
+    await expect(cards(page).first()).toContainText(/from \d+ min by bike/);
+    // over the Queensboro Bridge; the address is Queens's hyphenated kind
+    await page.getByRole("button", { name: "Check a place" }).click();
+    const sheet = page.getByRole("dialog");
+    await choose(page, sheet.getByRole("combobox", { name: "Look up an address or place" }), "31-00 47th Ave, Long Island City, NY 11101", /31-00 47th Avenue/);
+    await expect(sheet).toHaveAccessibleName(/Why (not )?here\?/, { timeout: 30_000 });
+    const mins = await minutesTo(page, /by bike/);
+    expect(mins).toBeGreaterThanOrEqual(10);
+    expect(mins).toBeLessThanOrEqual(35);
+  });
+});

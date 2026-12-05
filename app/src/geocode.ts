@@ -69,7 +69,7 @@ function bestFit(query: string[], e: NameEntry): number {
  * than a loose match ("Edinburgh Royal Infirmary" is not the Royal Oak on Infirmary Street),
  * unless they were typed after a comma (`afterComma`: "Riverbanks Zoo, 500 Wildlife Pkwy").
  */
-function contextFit(query: string[], e: NameEntry, afterComma: string[] = []): number {
+function contextFit(query: string[], e: NameEntry, afterComma: string[] = [], whole = false): number {
   const names = [e[0], ...(e[6] ? e[6].split("; ") : [])];
   const ctx = e[5] ?? "";
   const street = ctx.includes(",") ? streetWords(ctx.slice(0, ctx.lastIndexOf(","))) : [];
@@ -85,7 +85,13 @@ function contextFit(query: string[], e: NameEntry, afterComma: string[] = []): n
       const first = query.findIndex((t) => own.includes(t));
       if (query.slice(0, first).some((t) => !STOP.has(t))) return Math.min(fit, 1);
       const onStreet = query.some((t) => !own.includes(t) && !STOP.has(t) && !afterComma.includes(t) && street.some((w) => w.startsWith(t)) && !town.some((w) => w.startsWith(t)));
-      return onStreet ? Math.min(fit, 1) : fit;
+      if (onStreet) return Math.min(fit, 1);
+      // `whole` (named things, whose words include their context and areas): a word typed with the
+      // name (before any comma) that the name lacks is at most a strong match, whatever else
+      // accounts for it: "Empire State Building" is not the Empire Building, whose state ("New
+      // York State") has the word
+      const lacking = whole && query.some((t) => !own.includes(t) && !STOP.has(t) && !afterComma.includes(t));
+      return lacking ? Math.min(fit, 2) : fit;
     }),
   );
 }
@@ -258,6 +264,8 @@ const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 interface Tails {
   /** a part after a comma that only says which country or state */
   countryPart: RegExp;
+  /** the home state's name, normalised: kept as a town right after an address ("…, New York, NY") */
+  stateName: string | null;
   /** endings typed without a comma that only say which state or country */
   tail: RegExp[];
   /** the state's full name at the end: part of many names, so dropped only after an address */
@@ -273,6 +281,7 @@ function tailsFor(state?: StateNames): Tails {
     // "SC", "S.C.", "S C": the letters with or without stops
     const dotted = abbr ? abbr.split("").map(escape).join(String.raw`\.?\s?`) + String.raw`\.?` : null;
     t = {
+      stateName: state ? normalise(state.name) : null,
       countryPart: new RegExp(
         String.raw`^(?:usa?|united states(?: of america)?|uk|united kingdom|great britain|gb|england|scotland|wales|cymru` +
           (state ? `|${name}|${escape(abbr!)}|${abbr!.split("").join(" ")}` : "") +
@@ -373,14 +382,19 @@ function stripTail(part: string, t: Tails): string {
  * "near" read as a comma ("Grantchester nr Cambridge"), and abbreviations of several words
  * spelled out ("Shaw AFB").
  */
-export function cleanQuery(text: string, state?: StateNames): string {
+export function cleanQuery(text: string, state?: StateNames, stateIsPlace = false): string {
   const t = tailsFor(state);
   // runs of spaces collapsed first: the end-anchored patterns below are slow on long runs
   let q = text.replace(/\s+/g, " ");
   for (const [re, words] of PHRASES) q = q.replace(re, words);
   q = q.replace(/ (?:nr\.?|near) (?=\S)/gi, ", ");
   const parts = q.split(",").map((p) => p.trim()).filter(Boolean);
-  const kept = parts.filter((p, i) => i === 0 || !t.countryPart.test(normalise(p)));
+  // (`stateIsPlace`: a place in the region has the state's own name, so that name straight after
+  // the address is its town: "350 5th Ave, New York, NY 10118" is in New York City. Elsewhere
+  // it is the state: "123 Main St, South Carolina")
+  const kept = parts.filter(
+    (p, i) => i === 0 || !t.countryPart.test(normalise(p)) || (stateIsPlace && normalise(p) === t.stateName && HOUSE_NUMBER.test(parts[i - 1])),
+  );
   if (kept.length) kept[kept.length - 1] = stripTail(kept[kept.length - 1], t);
   return kept.join(", ");
 }
@@ -747,7 +761,7 @@ export class Geocoder {
         score:
           // a kind matched by a kind word, not the name, is at most a strong match: "Warwick
           // University" is the University of Warwick before a university building called Warwick
-          Math.min(contextFit(own, e, town), kindTyped ? 2 : 3) * 1e9 +
+          Math.min(contextFit(own, e, town, true), kindTyped ? 2 : 3) * 1e9 +
           (kindTyped ? 1e8 : 0) +
           (area?.away ? this.awayRank(e[4]) : e[4]) +
           this.closeness([e[2], e[3]], around) -
@@ -828,7 +842,11 @@ export class Geocoder {
         // given: 3. With commas, street words its name lacks ("Daisy" of "Daisy Meadow") must be
         // its own town's, and add nothing.
         const ctxWords = streetWords(r[1]);
-        const adminWords = area?.words ?? [];
+        // (not the home state's own name: every row at home has it, so it tells them apart no
+        // better than chance, and New York's is its biggest city's: "…, New York" for a
+        // Brooklyn street would count as its state and the city near it, ahead of Manhattan's)
+        const home = area && !area.away && this.state ? streetWords(this.state.name) : [];
+        const adminWords = (area?.words ?? []).filter((w) => !home.includes(w));
         let town = parts.length ? 0 : 3;
         let fromTown = 0;
         const commas = !!parsed?.rest.length;
@@ -977,6 +995,20 @@ export class Geocoder {
    * it. Whole words only, and the best-fitting only: "manchester" is Manchester, not Manchester
    * Square; "gipsy" is not Gipsyville.
    */
+  private stateIsPlaceP?: Promise<boolean>;
+  /** Whether a city or town in the region has the home state's own name (New York does). */
+  private stateIsPlace(): Promise<boolean> {
+    if (!this.state) return Promise.resolve(false);
+    const name = normalise(this.state.name);
+    this.stateIsPlaceP ??= this.scoredNames(name, undefined, false)
+      .then((s) => s.some((x) => PLACE_KINDS.has(x.result.kind) && normalise(x.result.label) === name))
+      .catch(() => {
+        this.stateIsPlaceP = undefined; // asked again next time
+        return false;
+      });
+    return this.stateIsPlaceP;
+  }
+
   private placesNamed(words: string[]): Promise<{ at: LngLat; km: number }[]> {
     const key = words.join(" ");
     let p = this.placeCache.get(key);
@@ -1082,7 +1114,7 @@ export class Geocoder {
     // `around` is passed down, not kept: two searches at once each rank around their own spot
     const pt = await this.point(raw, around);
     if (pt) return pt;
-    const q = cleanQuery(raw, this.state);
+    const q = cleanQuery(raw, this.state, this.state ? cleanQuery(raw, this.state, true) !== cleanQuery(raw, this.state) && (await this.stateIsPlace()) : false);
     // the home state typed: the same search, with places over the state line after those in it
     // (a copy, not a field set here: two searches at once each keep their own)
     if (this.state && !this.homeTyped && q !== cleanQuery(raw)) {

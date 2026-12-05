@@ -8,7 +8,7 @@ import jsonschema
 import pytest
 
 from hah import manifest as manifest_mod
-from hah.regions import us_nc, us_sc, us_state, us_tx
+from hah.regions import us_nc, us_ny, us_sc, us_state, us_tx
 from hah.regions.us_state import UsState
 from hah.zones import acs
 
@@ -180,7 +180,7 @@ def test_address_points_need_their_credit_line():
         UsState(**kw, address_points_credit={"text": "Address points: X"})
 
 
-@pytest.mark.parametrize("mod", [us_sc, us_nc, us_tx], ids=lambda m: m.REGION["id"])
+@pytest.mark.parametrize("mod", [us_sc, us_nc, us_tx, us_ny], ids=lambda m: m.REGION["id"])
 def test_every_state_module_exposes_the_build_steps(mod):
     from hah.cli import STEPS
 
@@ -190,9 +190,9 @@ def test_every_state_module_exposes_the_build_steps(mod):
 
 
 def test_states_dont_share_their_own_things():
-    states = [us_sc.STATE, us_nc.STATE, us_tx.STATE]
-    assert len({s.fips for s in states}) == len({s.code for s in states}) == len({s.id for s in states}) == 3
-    assert len({s.extracts[0] for s in states}) == 3  # each state's own extract first
+    states = [us_sc.STATE, us_nc.STATE, us_tx.STATE, us_ny.STATE]
+    assert len({s.fips for s in states}) == len({s.code for s in states}) == len({s.id for s in states}) == len(states)
+    assert len({s.extracts[0] for s in states}) == len(states)  # each state's own extract first
     # the defaults are copies: changing one state's listings can't change another's
     us_tx.STATE.listings["x"] = 1
     try:

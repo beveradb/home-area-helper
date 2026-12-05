@@ -23,6 +23,13 @@ points are TxGIO's StratMap file (12.1M, CC0), and the corpus scores 72% first r
 Waco's county, 46% in rural Milam with no points; 98% where the points are). About 0.9 GB a
 version as stored. Details: `docs/DATA.md` "Texas", `docs/ACCURACY.md`.
 
+**New York** (`us-ny`, `/us/ny`) was built on 2026-12-05, the second of the ten. Its address
+points are the state's SAM file (6.6M, CC0, New York City included), read as NENA through field
+aliases; the corpus scores 92% first right (OSM's own addresses are rich there). Its named
+searches found three ranking faults that applied everywhere ("…, New York" dropped as the state,
+a name matched through its state's words, towns over the state line given as context). California
+waits on its address points: no statewide file (`docs/DATA-SOURCES.md`, "California address points").
+
 The architecture supports it (region adapters plus a manifest the app reads); the adapter
 contract is in `docs/ADDING-A-REGION.md`.
 

@@ -59,6 +59,35 @@ function unitedStates() {
   );
 }
 
+/**
+ * New York: the state's arms on dark blue, as far as 36 px can carry them: a shield of sky, a gold
+ * sun and green hills over the river, Liberty and Justice standing either side in buff, and the
+ * eagle on its globe above.
+ */
+function newYork(id: string) {
+  return (
+    <>
+      <rect width="300" height="200" fill="#002D72" />
+      <clipPath id={`${id}sh`}>
+        <path d="M118 62 h64 v52 q0 28 -32 40 q-32 -12 -32 -40 z" />
+      </clipPath>
+      <g clipPath={`url(#${id}sh)`}>
+        <rect x="110" y="55" width="80" height="110" fill="#7FB2E5" />
+        <circle cx="150" cy="104" r="16" fill="#F2C230" />
+        <path d="M110 116 q20 -18 40 -6 q20 -14 40 4 v51 h-80 z" fill="#3C7A3A" />
+        <path d="M110 134 h80 v31 h-80 z" fill="#2E6FB5" />
+      </g>
+      <path d="M118 62 h64 v52 q0 28 -32 40 q-32 -12 -32 -40 z" fill="none" stroke="#F2C230" strokeWidth="4" />
+      {/* Liberty and Justice */}
+      <path d="M92 72 q8 -10 16 0 l4 88 h-24 z" fill="#E8C9A0" />
+      <path d="M192 72 q8 -10 16 0 l4 88 h-24 z" fill="#E8C9A0" />
+      {/* the eagle on its globe */}
+      <circle cx="150" cy="52" r="9" fill="#7FB2E5" />
+      <path d="M120 38 q30 -22 60 0 q-15 -4 -30 6 q-15 -10 -30 -6 z" fill="#5A3A1E" />
+    </>
+  );
+}
+
 /** South Carolina: a white crescent and palmetto on indigo blue. */
 function southCarolina() {
   const blue = "#0B2C5F";
@@ -132,4 +161,5 @@ const FLAGS: Record<string, (id: string) => ReactNode> = {
   "us-sc": southCarolina,
   "us-nc": northCarolina,
   "us-tx": texas,
+  "us-ny": newYork,
 };
