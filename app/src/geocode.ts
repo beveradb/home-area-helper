@@ -366,11 +366,7 @@ function stripTail(part: string, t: Tails): string {
   let out = part;
   for (let changed = true; changed; ) {
     changed = false;
-    // the state's name after an address, but not when it is the only part after the street: "350
-    // 5th Ave, New York" names the city (New York's state and biggest city share the name), while
-    // "…, Albany, New York" names the state
-    const stateTail = t.tailState && HOUSE_NUMBER.test(out) && !/^[^,]*,[^,]*$/.test(out) ? [t.tailState] : [];
-    for (const re of [...t.tail, ...stateTail]) {
+    for (const re of [...t.tail, ...(t.tailState && HOUSE_NUMBER.test(out) ? [t.tailState] : [])]) {
       const next = out.replace(re, "");
       if (next !== out && next.trim()) {
         out = next;
@@ -386,16 +382,19 @@ function stripTail(part: string, t: Tails): string {
  * "near" read as a comma ("Grantchester nr Cambridge"), and abbreviations of several words
  * spelled out ("Shaw AFB").
  */
-export function cleanQuery(text: string, state?: StateNames): string {
+export function cleanQuery(text: string, state?: StateNames, stateIsPlace = false): string {
   const t = tailsFor(state);
   // runs of spaces collapsed first: the end-anchored patterns below are slow on long runs
   let q = text.replace(/\s+/g, " ");
   for (const [re, words] of PHRASES) q = q.replace(re, words);
   q = q.replace(/ (?:nr\.?|near) (?=\S)/gi, ", ");
   const parts = q.split(",").map((p) => p.trim()).filter(Boolean);
-  // (the state's own name straight after the address is its town when they share it: "350 5th
-  // Ave, New York, NY 10118" is in New York City)
-  const kept = parts.filter((p, i) => i === 0 || !t.countryPart.test(normalise(p)) || (normalise(p) === t.stateName && HOUSE_NUMBER.test(parts[i - 1])));
+  // (`stateIsPlace`: a place in the region has the state's own name, so that name straight after
+  // the address is its town: "350 5th Ave, New York, NY 10118" is in New York City. Elsewhere
+  // it is the state: "123 Main St, South Carolina")
+  const kept = parts.filter(
+    (p, i) => i === 0 || !t.countryPart.test(normalise(p)) || (stateIsPlace && normalise(p) === t.stateName && HOUSE_NUMBER.test(parts[i - 1])),
+  );
   if (kept.length) kept[kept.length - 1] = stripTail(kept[kept.length - 1], t);
   return kept.join(", ");
 }
@@ -996,6 +995,20 @@ export class Geocoder {
    * it. Whole words only, and the best-fitting only: "manchester" is Manchester, not Manchester
    * Square; "gipsy" is not Gipsyville.
    */
+  private stateIsPlaceP?: Promise<boolean>;
+  /** Whether a city or town in the region has the home state's own name (New York does). */
+  private stateIsPlace(): Promise<boolean> {
+    if (!this.state) return Promise.resolve(false);
+    const name = normalise(this.state.name);
+    this.stateIsPlaceP ??= this.scoredNames(name, undefined, false)
+      .then((s) => s.some((x) => PLACE_KINDS.has(x.result.kind) && normalise(x.result.label) === name))
+      .catch(() => {
+        this.stateIsPlaceP = undefined; // asked again next time
+        return false;
+      });
+    return this.stateIsPlaceP;
+  }
+
   private placesNamed(words: string[]): Promise<{ at: LngLat; km: number }[]> {
     const key = words.join(" ");
     let p = this.placeCache.get(key);
@@ -1101,7 +1114,7 @@ export class Geocoder {
     // `around` is passed down, not kept: two searches at once each rank around their own spot
     const pt = await this.point(raw, around);
     if (pt) return pt;
-    const q = cleanQuery(raw, this.state);
+    const q = cleanQuery(raw, this.state, this.state ? cleanQuery(raw, this.state, true) !== cleanQuery(raw, this.state) && (await this.stateIsPlace()) : false);
     // the home state typed: the same search, with places over the state line after those in it
     // (a copy, not a field set here: two searches at once each keep their own)
     if (this.state && !this.homeTyped && q !== cleanQuery(raw)) {

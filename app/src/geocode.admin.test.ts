@@ -301,6 +301,14 @@ describe("a second US state: nothing about the home state is South Carolina's", 
     expect((await nc().search("NC 27601"))[0]).toMatchObject({ label: "27601", kind: "postcode" });
   });
 
+  test("the state's name alone after an address is the state, where no place has its name", async () => {
+    // (New York keeps it as the town: a city has the name. North Carolina has none)
+    const { cleanQuery } = await import("./geocode");
+    expect(cleanQuery("100 Main St, North Carolina", { name: "North Carolina", abbr: "NC" })).toBe("100 Main St");
+    const all = await nc().search("100 Main St, North Carolina");
+    expect(all[0]).toMatchObject({ label: "100 Main Street" });
+  });
+
   test("its letters in the middle of an address are not a town: '100 main st nc raleigh'", async () => {
     expect((await nc().search("100 main st nc raleigh"))[0]).toMatchObject({ label: "100 Main Street", at: [-78.64, 35.78] });
     expect((await nc().search("100 main st, nc, durham"))[0]).toMatchObject({ label: "100 Main Street", at: [-78.9, 35.99] });
@@ -372,8 +380,9 @@ describe("New York: a state named like its biggest city", () => {
   test("'…, New York' straight after an address is the city, not the state", async () => {
     const { cleanQuery } = await import("./geocode");
     const state = { name: "New York", abbr: "NY" };
-    expect(cleanQuery("350 5th Ave, New York, NY 10118", state)).toBe("350 5th Ave, New York");
-    expect(cleanQuery("65 Niagara Square, Buffalo, New York", state)).toBe("65 Niagara Square, Buffalo"); // the state, after a town
+    expect(cleanQuery("350 5th Ave, New York, NY 10118", state, true)).toBe("350 5th Ave, New York");
+    expect(cleanQuery("350 5th Ave, New York, NY 10118", state)).toBe("350 5th Ave"); // no place of the state's name
+    expect(cleanQuery("65 Niagara Square, Buffalo, New York", state, true)).toBe("65 Niagara Square, Buffalo"); // the state, after a town
     expect((await ny().search("350 5th Ave, New York, NY 10118"))[0]).toMatchObject({ label: "350 5th Avenue", at: [-73.9849, 40.7484] });
     expect((await ny().search("350 5th Ave, Brooklyn"))[0]).toMatchObject({ label: "350 5th Avenue", at: [-73.9842, 40.672] });
   });
