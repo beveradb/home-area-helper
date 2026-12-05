@@ -174,3 +174,20 @@ export function passes(h: Listing, f: ListingFilters): boolean {
   if (!overlaps(u?.minBeds ?? h.beds, u?.maxBeds ?? h.beds, f.minBeds, f.maxBeds)) return false;
   return Object.entries(f.more ?? {}).every(([k, v]) => v === "either" || check(k, h, v));
 }
+
+/** The filters a search's preferences mean, including those set before the catalogue (propertyType, the two include boxes). */
+export function withLegacy(p: { propertyType?: "any" | "flats" | "houses"; includeShared?: boolean; includeRetirement?: boolean; more?: More }, source: string | null): More {
+  const out: More = { ...(p.more ?? {}) };
+  const typeId = source === "rightmove" ? "propertyTypes" : "types";
+  if (!(typeId in out) && p.propertyType && p.propertyType !== "any") {
+    const us = { houses: "house,townhouse", flats: "condo,apartment" };
+    const gb = { houses: "detached,semi-detached,terraced,bungalow", flats: "flat" };
+    out[typeId] = (source === "rightmove" ? gb : us)[p.propertyType];
+  }
+  if (source === "rightmove") {
+    if (p.includeShared && !("houseShare" in out)) out.houseShare = "either";
+    if (p.includeShared && !("sharedOwnership" in out)) out.sharedOwnership = "either";
+    if (p.includeRetirement && !("retirement" in out)) out.retirement = "either";
+  }
+  return out;
+}

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { activeCount, check, effective, entriesFor, passes, sanitiseMore, sourceFor, upstreamIds } from "./filters";
+import { activeCount, check, effective, entriesFor, passes, sanitiseMore, sourceFor, upstreamIds, withLegacy } from "./filters";
 import type { Listing } from "./types";
 
 const home = (tags: string[] = [], more: Partial<Listing> = {}): Listing => ({ id: "redfin:1", lat: 1, lon: 2, url: "https://www.redfin.com/x", source: "redfin", tags, ...more });
@@ -65,5 +65,15 @@ describe("the catalogue in the app", () => {
     expect(sanitiseMore(raw)).toEqual({ dogs: true, minBaths: 2, moveIn: "2026-12-18", keywords: "x".repeat(100) });
     expect(sanitiseMore(Object.fromEntries(Array.from({ length: 1000 }, (_, i) => [`k${i}`, true])))).toEqual({});
     expect(sanitiseMore("x")).toEqual({});
+  });
+});
+
+describe("old preferences", () => {
+  test("propertyType and the include boxes become filters", () => {
+    expect(withLegacy({ channel: "rent", propertyType: "houses" }, "redfin")).toEqual({ types: "house,townhouse" });
+    expect(withLegacy({ channel: "rent", propertyType: "flats" }, "redfin")).toEqual({ types: "condo,apartment" });
+    expect(withLegacy({ channel: "rent", propertyType: "houses" }, "rightmove")).toEqual({ propertyTypes: "detached,semi-detached,terraced,bungalow" });
+    expect(withLegacy({ channel: "buy", propertyType: "any", includeShared: true, includeRetirement: true }, "rightmove")).toEqual({ houseShare: "either", sharedOwnership: "either", retirement: "either" });
+    expect(withLegacy({ channel: "rent", propertyType: "houses", more: { types: "apartment" } }, "redfin")).toEqual({ types: "apartment" });
   });
 });
