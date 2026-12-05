@@ -98,10 +98,12 @@ test.describe("A researcher moving to Durham for a job at Duke University Hospit
     await expect(options.last()).toContainText("Great Britain");
     await options.first().click();
     await expect(page.getByRole("heading", { name: "Where in the United States?" })).toBeVisible();
-    await expect(options.first()).toContainText("North Carolina");
+    // (by name: which state comes first depends on which are published, so none is assumed)
+    await expect(options.filter({ hasText: "North Carolina" })).toHaveCount(1);
     const names = (await options.allTextContents()).map((t) => t.trim());
-    expect(names.indexOf("South Carolina")).toBe(1);
-    await options.nth(0).click();
+    expect(names).toEqual([...names].sort());
+    expect(names.indexOf("South Carolina")).toBe(names.indexOf("North Carolina") + 1);
+    await options.filter({ hasText: "North Carolina" }).click();
     await expect(page).toHaveURL(/\/us\/nc/);
     await page.getByRole("button", { name: /Yes, one place/ }).click();
     // the hospital's address as its website gives it (27710 is the hospital's own ZIP, which has no area)
