@@ -361,6 +361,7 @@ export const useApp = create<AppState>((set, get) => {
       const s = get();
       set({
         regionAsk: { from: s.manifest ? "change" : "first", view: s.view },
+        regionHover: null,
         view: "search",
         sheet: null,
         regionError: null,

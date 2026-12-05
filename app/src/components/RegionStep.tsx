@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { REGIONS } from "../config";
 import { browserTimeZone, guessRegion, orderRegions } from "../data/region";
 import { useApp } from "../state/store";
@@ -18,6 +18,8 @@ export function RegionStep() {
   const now = regions?.find((r) => r.id === current)?.name;
   const changing = useApp((s) => s.regionAsk?.from === "change");
   const hover = useApp((s) => s.regionHover);
+  // pressing a row closes the question with the pointer still on it: no mouseleave or blur comes
+  useEffect(() => () => useApp.setState({ regionHover: null }), []);
   return (
     <section className="card">
       <h2>Where are you looking?</h2>

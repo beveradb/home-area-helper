@@ -84,6 +84,9 @@ export function OverviewMap({ regions }: { regions: RegionEntry[] }) {
   const choose = useApp((s) => s.chooseRegion);
   const box = useRef<HTMLDivElement>(null);
 
+  // pressing a shape closes the question with the pointer still on it: no mouseleave comes
+  useEffect(() => () => useApp.setState({ regionHover: null }), []);
+
   useEffect(() => {
     let live = true;
     void import("../data/overview-map.json").then((m) => live && setData(m.default as unknown as OverviewData));

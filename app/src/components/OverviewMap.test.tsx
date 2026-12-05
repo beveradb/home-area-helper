@@ -99,4 +99,14 @@ describe("OverviewMap", () => {
     expect(container.querySelector('[data-region="gb"]')).toHaveAttribute("data-hover", "1");
     expect(screen.getByText("Great Britain")).toBeInTheDocument();
   });
+
+  it("forgets the shape pointed at once it's gone: pressing one closes the question under the pointer", async () => {
+    useApp.setState({ chooseRegion: vi.fn(async () => {}) });
+    const { container, unmount } = render(<OverviewMap regions={regions} />);
+    await waitFor(() => expect(container.querySelector('[data-region="us-sc"]')).not.toBeNull());
+    fireEvent.mouseEnter(container.querySelector('[data-region="us-sc"]')!);
+    expect(useApp.getState().regionHover).toBe("us-sc");
+    unmount();
+    expect(useApp.getState().regionHover).toBeNull();
+  });
 });

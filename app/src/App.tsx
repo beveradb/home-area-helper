@@ -162,7 +162,10 @@ export function App() {
       {manifest && view === "areas" && <Chips manifest={manifest} />}
 
       <main className="map-wrap">
-        <MapView />
+        {/* under the overview the region's own map is out of reach, for the keyboard too */}
+        <div inert={asking || undefined}>
+          <MapView />
+        </div>
         {/* desktop: the blank map pane beside "Where are you looking?" shows where there are maps */}
         {asking && regions && regions.length > 1 && <OverviewMap regions={regions} />}
         {busy && (
@@ -170,7 +173,7 @@ export function App() {
             Updating…
           </p>
         )}
-        {manifest && hasResult && (
+        {manifest && hasResult && !asking && (
           <button className="map-why" onClick={() => openSheet({ kind: "why" })}>
             <Icon name="layers" size={18} /> Why these areas?
           </button>
