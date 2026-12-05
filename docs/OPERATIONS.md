@@ -116,15 +116,18 @@ Homes for sale or to rent inside a polygon, for regions whose portals take no dr
 It runs on hf2, not hf1, because `home-servers-config` says hf1 is saturated; both share the
 home connection, so sources see the same residential address.
 
-Redeploy after changing `listings/`:
+Redeploy after changing `listings/`, **from a checkout that includes `origin/main`**:
 
 ```bash
-cd listings
-rsync -a --delete --exclude .venv --exclude .pytest_cache --exclude .coverage --exclude __pycache__ \
-  ./ homefanless2local:/home/andrew/services/homearea-listings/
-ssh homefanless2local 'cd /home/andrew/services && docker compose build homearea-listings && docker compose up -d homearea-listings'
-curl -s https://listings.homearea.info/healthz      # {"ok":true,"sources":{"redfin":"ok"}}
+listings/deploy.sh     # refuses if HEAD is behind origin/main or listings/ has uncommitted changes
 ```
+
+It rsyncs `listings/` to hf2, rebuilds the container and prints `/healthz`. Two sessions working on
+`listings/` at once must both merge `origin/main` before deploying: on 2026-12-05 a branch cut before
+the home filters overwrote them on hf2 and every "Show homes" failed until it was redeployed from
+main. The service must also be live before an app release that sends new request fields: it rejects
+unknown fields with `400 bad_request`. Bump the image tag in home-servers-config
+(`homefanless2/services/docker-compose.yml`) when the service's version changes.
 
 Watching it: `ssh homefanless2local 'docker logs --tail 50 homearea-listings'` (one line per
 lookup). `/healthz` shows each source as `ok`, `open` (blocked, backing off) or `budget`
