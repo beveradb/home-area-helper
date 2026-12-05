@@ -50,6 +50,9 @@ class Settings:
     breaker_steps_s: tuple[int, ...] = (3600, 6 * 3600, 24 * 3600)
     source_cap: int = 350
     upstream_timeout_s: float = 10
+    # Possible bait listings (bait.py): our own address data, and how long a lookup may spend checking addresses
+    data_url: str = "https://data.homearea.info"
+    bait_check_s: float = 6
     # Housekeeping
     log_retention_days: int = 14
     cors_origins: tuple[str, ...] = (

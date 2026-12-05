@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { t } from "../words";
-import { bedsText, detailsOf, factsOf, homeName, pinText, priceText, sortHomes, sourceName, viewLabel, saysText, waitText } from "./format";
+import { baitText, bedsText, detailsOf, factsOf, homeName, pinText, priceText, sortHomes, sourceName, viewLabel, saysText, waitText } from "./format";
 import { groupPins } from "./grouping";
 import type { Listing } from "./types";
 
@@ -91,5 +91,22 @@ describe("what the listing says, for the card", () => {
     const l = { id: "a", lat: 1, lon: 2, url: "https://x", source: "redfin", tags: ["apartment", "student", "dogs", "wholeHouse", "ok:dogs", "deal"] };
     expect(saysText(l)).toEqual(["Student housing", "Dogs allowed", "Has a deal or offer"]);
     expect(saysText({ ...l, tags: undefined })).toEqual([]);
+  });
+});
+
+describe("possible bait listings", () => {
+  test("the evidence in words, and what to do", () => {
+    const l = home({ tags: ["bait", "flat"], extra: { bait: { copies: 396, copiesNotFound: 0.9, notFound: true, rentShare: 0.45 } } });
+    expect(baitText(l)).toBe(
+      "This may be a bait listing. The same words advertise 396 addresses, and 9 in 10 of them aren’t real addresses. " +
+        "This address isn’t in our address data. The rent is 45% of what homes like it nearby ask. See it in person before paying anything.",
+    );
+    expect(baitText(home({ tags: ["bait"], extra: { bait: { copies: 6, copiesNotFound: 1 } } }))).toContain("almost all of them");
+    expect(baitText(home({ tags: ["bait"] }))).toBe("This may be a bait listing. See it in person before paying anything.");
+    expect(baitText(home({ tags: ["flat"], extra: { bait: { copies: 6 } } }))).toBeNull();
+  });
+
+  test("said once, by the warning, not again among what the listing says", () => {
+    expect(saysText(home({ tags: ["bait", "student"] }))).toEqual(["Student housing"]);
   });
 });

@@ -12,7 +12,7 @@ import { ListingsClient, safeUrl } from "./client";
 import { HomesController, type HomesState } from "./controller";
 import { FilterChips, FilterNotes, FilterPanel } from "./FilterPanel";
 import { activeCount, effective, sourceFor, withLegacy } from "./filters";
-import { detailsOf, factsOf, homeName, priceText, saysText, sortHomes, viewLabel } from "./format";
+import { baitText, detailsOf, factsOf, homeName, priceText, saysText, sortHomes, viewLabel } from "./format";
 import { bboxOf, fitsInOneRequest, zoomByFor } from "./geometry";
 import { HomePins } from "./pins";
 import { HomesStatus, statusWords } from "./Status";
@@ -102,6 +102,7 @@ export function HomeCard({ home, w, spot, onClose, onStep }: { home: Listing; w:
   const facts = factsOf(home, w);
   const details = detailsOf(home, w);
   const says = saysText(home);
+  const bait = baitText(home);
   return (
     <section className="home-card" ref={ref} tabIndex={-1} aria-label={homeName(home, w)}>
       <div className="home-top">
@@ -114,6 +115,7 @@ export function HomeCard({ home, w, spot, onClose, onStep }: { home: Listing; w:
           {says.length > 0 && <p>{says.join(" · ")}</p>}
         </div>
       </div>
+      {bait && <p className="hint warn">{bait}</p>}
       {spot && (
         <div className="home-spot">
           <button className="icon-btn" onClick={() => onStep(-1)} aria-label="Previous home here">
@@ -154,7 +156,7 @@ export function HomeList({ homes, w, onHot }: { homes: Listing[]; w: Phrases; on
               <a href={safeUrl(h.url) ?? undefined} target="_blank" rel="noopener noreferrer" onMouseEnter={() => onHot(h.id)} onMouseLeave={() => onHot(null)} onFocus={() => onHot(h.id)} onBlur={() => onHot(null)}>
                 <span>
                   <b>{price ?? h.address ?? "Home"}</b>
-                  <small>{[...facts, price ? h.address : null].filter(Boolean).join(" · ")}</small>
+                  <small>{[h.tags?.includes("bait") ? "Possible bait" : null, ...facts, price ? h.address : null].filter(Boolean).join(" · ")}</small>
                 </span>
                 <Icon name="out" size={18} />
               </a>

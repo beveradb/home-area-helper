@@ -24,6 +24,7 @@ from fastapi.responses import JSONResponse, Response
 from pydantic import ValidationError
 
 from .adapters.base import Adapter
+from .bait import AddressBook
 from .config import REGIONS, RegionConfig, Settings, load_settings
 from .catalogue import CATALOGUE_HASH
 from .geo import BadPolygon, cells_for, validate_polygon
@@ -195,6 +196,7 @@ def create_app(
             adapters=build_adapters(http, s),
             clock=clock,
             notify=send_alert,
+            addresses=AddressBook(http, s.data_url, clock),
         )
     else:
         deps.settings = s

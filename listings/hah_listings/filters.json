@@ -600,7 +600,7 @@
    ],
    "tag": "wholeHouse",
    "complete": true,
-   "hint": "Our check: a house with no unit or apartment number. Hides duplex, fourplex and garage units.",
+   "hint": "Our check: the listing doesn’t call itself an apartment or condo, or have a big building’s unit number. A back house or duplex half with “Unit B” counts.",
    "up": {}
   },
   {
@@ -1103,6 +1103,25 @@
      }
     }
    },
+   "default": {
+    "redfin": "hide"
+   }
+  },
+  {
+   "id": "bait",
+   "label": "Possible bait",
+   "kind": "category",
+   "section": "kinds",
+   "channels": [
+    "rent"
+   ],
+   "sources": [
+    "redfin"
+   ],
+   "tag": "bait",
+   "complete": true,
+   "up": {},
+   "hint": "Our check: the same words at many addresses that mostly don’t exist, or an address that doesn’t exist at a rent far below the area’s.",
    "default": {
     "redfin": "hide"
    }

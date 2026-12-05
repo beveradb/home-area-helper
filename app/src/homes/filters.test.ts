@@ -21,9 +21,9 @@ describe("the catalogue in the app", () => {
     expect(sourceFor({})).toBeNull();
   });
 
-  test("defaults: students, income-restricted and 55+ hidden for US rentals only", () => {
-    expect(effective({}, "redfin", "rent")).toEqual({ student: "hide", incomeRestricted: "hide", senior: "hide" });
-    expect(effective({ student: "either" }, "redfin", "rent")).toEqual({ incomeRestricted: "hide", senior: "hide" });
+  test("defaults: students, income-restricted, 55+ and possible bait hidden for US rentals only", () => {
+    expect(effective({}, "redfin", "rent")).toEqual({ student: "hide", incomeRestricted: "hide", senior: "hide", bait: "hide" });
+    expect(effective({ student: "either" }, "redfin", "rent")).toEqual({ incomeRestricted: "hide", senior: "hide", bait: "hide" });
     expect(effective({}, "redfin", "buy")).toEqual({ senior: "hide" });
     expect(effective({}, "rightmove", "rent")).toEqual({ houseShare: "hide", retirement: "hide" });
     expect(effective({ dogs: true, garage: true }, "redfin", "rent")).toMatchObject({ dogs: true });

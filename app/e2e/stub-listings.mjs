@@ -60,6 +60,11 @@ function homesIn(rings, channel, filters = {}) {
           home.tags = [house ? "house" : "apartment"];
           if (house) home.tags.push("wholeHouse");
           else if (kind > 0.8) home.tags.push("student");
+          else if (kind > 0.72 && home.price) {
+            // a possible bait listing (listings/hah_listings/bait.py): cheap, its words copied at addresses that don't exist
+            Object.assign(home, { price: 650 + beds * 50, extra: { bait: { copies: 396, copiesNotFound: 0.9, notFound: true } } });
+            home.tags.push("bait");
+          }
           if (rnd(i, j, 41 + k) < 0.4) home.tags.push("dogs");
         } else if (rnd(i, j, 31 + k) < 0.04) {
           // a listing with almost nothing: no price, beds or photo
@@ -81,7 +86,7 @@ function homesIn(rings, channel, filters = {}) {
         const failed = Object.entries(filters.more ?? {}).filter(([id, v]) => {
           if (v === "either") return false;
           if (id === "types") return tags.some((t) => ["house", "apartment"].includes(t)) && !String(v).split(",").some((t) => tags.includes(t));
-          if (["student", "incomeRestricted", "senior", "military", "roomShare"].includes(id)) return v === "hide" ? tags.includes(id) : !tags.includes(id);
+          if (["student", "incomeRestricted", "senior", "military", "roomShare", "bait"].includes(id)) return v === "hide" ? tags.includes(id) : !tags.includes(id);
           return !tags.includes(id);
         }).map(([id]) => id);
         if (failed.length === 1) without[failed[0]] = (without[failed[0]] ?? 0) + 1;

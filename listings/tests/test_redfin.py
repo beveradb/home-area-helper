@@ -243,10 +243,13 @@ def _rental(kind=6, street="1133 Denfield St", url="/TX/Austin/1133-Denfield-St/
 @respx.mock
 async def test_whole_house_and_room_share():
     homes = [_rental(), _rental(street="5501 Rose Hill Cir Apt C"), _rental(kind=5, url="/TX/Austin/x/apartment/2"),
-             _rental(description="Private rooms available in a 4 bed house", isStudent=True, dateAvailable="2026-12-20T00:00:00Z")]
+             _rental(description="Private rooms available in a 4 bed house", isStudent=True, dateAvailable="2026-12-20T00:00:00Z"),
+             _rental(street="463 Navasota St", description="Looking for a one bedroom? This apartment puts you in the Plaza Saltillo area"),
+             _rental(street="301 W 29th St Unit D-203")]
     respx.get(RENT_URL).respond(200, json={"homes": homes})
     got, _ = await search("rent")
-    assert ["wholeHouse" in (h.tags or []) for h in got] == [True, False, False, True]
+    # "Apt C" alone doesn't make a flat (a back house has one); the listing's words and a building's unit number do
+    assert ["wholeHouse" in (h.tags or []) for h in got] == [True, True, False, True, False, False]
     assert {"roomShare", "student", "dogs", "cats"} <= set(got[3].tags)
     assert got[3].availableFrom == "2026-12-20"
 

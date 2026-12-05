@@ -346,8 +346,8 @@ test("a renter after a whole house: students hidden by default, said so, and the
   await sheet(page).getByRole("radio", { name: "Rent" }).check();
   await page.getByRole("button", { name: "Show homes" }).click();
   await expect(count(page)).toHaveText(/homes? in view/);
-  expect(seen.listings.at(-1)!.postDataJSON().filters.more).toEqual({ student: "hide", incomeRestricted: "hide", senior: "hide" });
-  await expect(sheet(page).getByText(/student housing homes? (is|are) hidden here/)).toBeVisible();
+  expect(seen.listings.at(-1)!.postDataJSON().filters.more).toEqual({ student: "hide", incomeRestricted: "hide", senior: "hide", bait: "hide" });
+  await expect(sheet(page).getByText(/student housing or possible bait homes? (is|are) hidden here/)).toBeVisible();
   const all = Number((await count(page).textContent())!.replace(/\D/g, ""));
 
   const asked = seen.listings.length;
@@ -362,4 +362,21 @@ test("a renter after a whole house: students hidden by default, said so, and the
   expect(houses).toBeGreaterThan(0);
   expect(houses).toBeLessThan(all);
   await expect(sheet(page).getByText(/^More filters · 1 on/)).toBeVisible();
+});
+
+test("possible bait listings are hidden by default; shown, each says so in the list", async ({ page }) => {
+  const seen = await start(page);
+  await page.getByRole("button", { name: /^Homes/ }).first().click();
+  await sheet(page).getByRole("radio", { name: "Rent" }).check();
+  await page.getByRole("button", { name: "Show homes" }).click();
+  await expect(count(page)).toHaveText(/homes? in view/);
+  const rows = sheet(page).getByRole("list", { name: "Homes in view, cheapest first" }).getByRole("link");
+  await expect(rows.first()).not.toContainText("Possible bait");
+  const asked = seen.listings.length;
+  await sheet(page).getByRole("button", { name: "Show them" }).click();
+  await expect.poll(() => seen.listings.length, { timeout: 10_000 }).toBeGreaterThan(asked);
+  // shown again: neither is asked to be hidden ("either" isn't sent)
+  expect(seen.listings.at(-1)!.postDataJSON().filters.more).toEqual({ incomeRestricted: "hide", senior: "hide" });
+  // the stub's bait listings are its cheapest rentals
+  await expect(rows.first()).toContainText("Possible bait");
 });
