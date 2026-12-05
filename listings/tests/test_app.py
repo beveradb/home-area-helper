@@ -24,6 +24,12 @@ BODY = {"region": "us-sc", "channel": "buy", "polygon": ONE}
 IP = {"CF-Connecting-IP": "203.0.113.7"}
 
 
+def health(r):
+    """/healthz's state: whether it's up and each source (what's running is tested on its own)."""
+    body = r.json()
+    return {"ok": body["ok"], "sources": body["sources"]}
+
+
 def make(adapters=None, **overrides):
     deps = make_deps(adapters, **{**DEV, **overrides})
     return TestClient(create_app(deps=deps), headers=IP), deps
@@ -195,14 +201,14 @@ def test_partial_flag_reaches_the_client():
 def test_healthz_shape():
     redfin, realtor, rentcast = FakeAdapter("redfin"), FakeAdapter("realtor"), FakeAdapter("rentcast")
     client, deps = make([redfin, realtor, rentcast], budget_realtor=1)
-    assert client.get("/healthz").json() == {"ok": True, "sources": {"redfin": "ok", "realtor": "ok", "rentcast": "ok"}}
+    assert health(client.get("/healthz")) == {"ok": True, "sources": {"redfin": "ok", "realtor": "ok", "rentcast": "ok"}}
     deps.limits.record_block("redfin")
     deps.limits.spend("realtor")
-    assert client.get("/healthz").json() == {"ok": True, "sources": {"redfin": "open", "realtor": "budget", "rentcast": "ok"}}
+    assert health(client.get("/healthz")) == {"ok": True, "sources": {"redfin": "open", "realtor": "budget", "rentcast": "ok"}}
     deps.limits.record_block("rentcast")
     assert client.get("/healthz").json()["ok"] is False
     assert redfin.calls == realtor.calls == rentcast.calls == []  # health makes no upstream calls
-    assert make(adapters=[])[0].get("/healthz").json() == {"ok": False, "sources": {}}
+    assert health(make(adapters=[])[0].get("/healthz")) == {"ok": False, "sources": {}}
 
 
 def test_socket_peer_is_the_ip_without_cloudflare():
@@ -249,7 +255,7 @@ def test_real_wiring_and_module_level_app(tmp_path, monkeypatch):
     deps = app.state.deps
     assert list(deps.adapters) == ["redfin", "realtor"] and deps.settings.db.endswith("listings.sqlite")
     with TestClient(app) as client:  # runs startup and shutdown
-        assert client.get("/healthz").json() == {"ok": True, "sources": {"redfin": "ok", "realtor": "ok"}}
+        assert health(client.get("/healthz")) == {"ok": True, "sources": {"redfin": "ok", "realtor": "ok"}}
         token = client.post("/v1/session", json={"turnstileToken": "dev"}).json()["token"]
         r = client.post("/v1/listings", json={**BODY, "region": "gb"}, headers={"Authorization": f"Bearer {token}"})
         assert r.status_code == 404
@@ -280,7 +286,7 @@ def test_alerts_go_to_ntfy_from_the_real_wiring(tmp_path, monkeypatch):
     realtor = respx.post("https://www.realtor.com/frontdoor/graphql").respond(403, text="denied")
     rentcast = respx.get("https://api.rentcast.io/v1/listings/sale").respond(429, text="slow down")
     client = TestClient(create_app(), headers=IP)
-    assert client.get("/healthz").json() == {"ok": True, "sources": {"redfin": "ok", "realtor": "ok", "rentcast": "ok"}}
+    assert health(client.get("/healthz")) == {"ok": True, "sources": {"redfin": "ok", "realtor": "ok", "rentcast": "ok"}}
     r = client.post("/v1/listings", json=BODY, headers=auth(client))
     # Each source in the region's order, once, and no further.
     assert r.status_code == 503 and (redfin.call_count, realtor.call_count, rentcast.call_count) == (1, 1, 1)
@@ -289,7 +295,7 @@ def test_alerts_go_to_ntfy_from_the_real_wiring(tmp_path, monkeypatch):
         "[homearea-listings] Every source down",
     ]
     assert all("rc-wiring-key" not in c.request.content.decode() for c in ntfy.calls)
-    assert client.get("/healthz").json() == {
+    assert health(client.get("/healthz")) == {
         "ok": False, "sources": {"redfin": "open", "realtor": "open", "rentcast": "open"},
     }
 
@@ -310,7 +316,7 @@ def test_real_wiring_falls_through_to_the_next_source(tmp_path, monkeypatch):
     assert body["attribution"] == {"text": "Listings via Realtor.com", "url": "https://www.realtor.com"}
     assert len(body["listings"]) == 5 and all(h["id"].startswith("realtor:") for h in body["listings"])
     assert "photo" in body["fields"] and "remarks" in body["fields"]
-    assert client.get("/healthz").json() == {"ok": True, "sources": {"redfin": "open", "realtor": "ok"}}
+    assert health(client.get("/healthz")) == {"ok": True, "sources": {"redfin": "open", "realtor": "ok"}}
 
 
 # Rate limits and load
@@ -585,3 +591,31 @@ def test_warns_once_at_startup_when_turnstile_hostnames_are_unset(caplog):
         check_startup(replace(ready, turnstile_hostnames=("homearea.info",)))
         check_startup(replace(Settings(), dev=True))
     assert not [r for r in caplog.records if "TURNSTILE_HOSTNAMES" in r.getMessage()]
+
+
+# what's running, and whether a request would be taken (for live checks and deploys)
+
+def test_healthz_says_what_is_running():
+    client, _ = make()
+    body = client.get("/healthz").json()
+    from hah_listings.catalogue import CATALOGUE_HASH
+    assert body["catalogue"] == CATALOGUE_HASH and len(CATALOGUE_HASH) == 12
+    assert body["version"] and "commit" in body
+
+
+def test_check_takes_what_listings_takes_without_a_session_or_a_source():
+    client, deps = make()
+    ok = client.post("/v1/check", json={**BODY, "filters": {"more": {"senior": "hide"}}}, headers=IP)
+    assert ok.status_code == 200 and ok.json() == {"ok": True}
+    assert deps.adapters["redfin"].calls == []
+    bad = client.post("/v1/check", json={**BODY, "filters": {"more": {"nope": True}}}, headers=IP)
+    assert (bad.status_code, bad.json()) == (400, {"error": "bad_request"})
+    assert client.post("/v1/check", json={**BODY, "region": "xx"}, headers=IP).json() == {"error": "unknown_region"}
+    wide = {**BODY, "polygon": box(-82.0, 32.0, -79.0, 34.5)}
+    assert client.post("/v1/check", json=wide, headers=IP).json()["error"] == "too_wide"
+
+
+def test_check_is_rate_limited():
+    client, _ = make(check_rate_per_min=2)
+    codes = [client.post("/v1/check", json=BODY, headers=IP).status_code for _ in range(3)]
+    assert codes == [200, 200, 429]

@@ -15,8 +15,11 @@ if [ -n "$(git status --porcelain -- .)" ] && [ "${ALLOW_DIRTY:-}" != 1 ]; then
 fi
 version=$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml)
 echo "deploying listings $version from $(git rev-parse --short HEAD)"
+git rev-parse --short HEAD > hah_listings/BUILD   # /healthz says which commit is running (git-ignored)
 rsync -a --delete --exclude .venv --exclude .pytest_cache --exclude .coverage --exclude __pycache__ \
   ./ homefanless2local:/home/andrew/services/homearea-listings/
 ssh homefanless2local 'cd /home/andrew/services && docker compose build -q homearea-listings && docker compose up -d homearea-listings'
 sleep 6
 curl -s https://listings.homearea.info/healthz; echo
+# the requests the live app sends must be taken, and the catalogue must be this checkout's
+(cd ../app && npx tsx scripts/listings-contract.ts)

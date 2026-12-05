@@ -87,10 +87,25 @@ jobs:
           name: persona-journeys
           path: app/test-results
 
+  listings:
+    name: Listings service takes what the app sends
+    runs-on: ubuntu-latest
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Every region's requests to /v1/check; /healthz catalogue against main's
+        working-directory: app
+        run: npx tsx scripts/listings-contract.ts
+
   alert:
     name: Tell Andrew if anything failed
     runs-on: ubuntu-latest
-    needs: [search, journeys]
+    needs: [search, journeys, listings]
     if: failure()
     steps:
       - name: ntfy
@@ -100,10 +115,11 @@ jobs:
           WHY: ${{ github.event_name == 'workflow_run' && 'after deploy' || github.event_name == 'schedule' && 'nightly' || inputs.reason || 'manual' }}
           SEARCH: ${{ needs.search.result }}
           JOURNEYS: ${{ needs.journeys.result }}
+          LISTINGS: ${{ needs.listings.result }}
         run: |
           [ -n "$NTFY_TOKEN" ] || { echo "no NTFY_PUBLISH_TOKEN secret; not alerting"; exit 0; }
-          body=$(jq -n --arg why "$WHY" --arg s "$SEARCH" --arg j "$JOURNEYS" --arg url "$RUN_URL" \
+          body=$(jq -n --arg why "$WHY" --arg s "$SEARCH" --arg j "$JOURNEYS" --arg l "$LISTINGS" --arg url "$RUN_URL" \
             '{topic:"homelab-andrew", title:("[homearea] live checks failed (" + $why + ")"),
-              message:("Search: " + $s + ". Journeys: " + $j + ". Tap for the run."),
+              message:("Search: " + $s + ". Journeys: " + $j + ". Listings: " + $l + ". Tap for the run."),
               tags:["warning"], priority:3, click:$url}')
           curl -sS -A "homearea-live-checks/1.0" https://notify.beveradb.com -H "Authorization: Bearer $NTFY_TOKEN" -d "$body" > /dev/null
