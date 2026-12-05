@@ -23,6 +23,8 @@ export interface PropertyPrefs {
   includeShared?: boolean;
   includeRetirement?: boolean;
   keywords?: string;
+  /** home filters by their id in listings/hah_listings/filters.json */
+  more?: Record<string, boolean | string | number>;
 }
 
 /**

@@ -95,7 +95,7 @@ test("zooming in after a whole answer asks nothing new; changing a filter does",
   expect(last().status.kind).toBe("ready");
   expect(last().inView.map((h) => h.id)).toEqual(["a"]); // the count follows the view
   ctl.setQuery("buy", { minBeds: 3 });
-  expect(last().homes).toEqual([]);
+  expect(last().homes.map((h) => h.id)).toEqual(["a", "b"]); // beds unknown: kept on show, narrowed, until the answer comes
   await tick(DEBOUNCE_MS);
   expect(spy).toHaveBeenCalledTimes(2);
 });
@@ -424,4 +424,56 @@ test("once the whole area has been answered, moving the map asks nothing more", 
   ctl.setView([-79.97, 32.6, -79.8, 32.77]); // a different part
   await tick(DEBOUNCE_MS);
   expect(spy).toHaveBeenCalledTimes(1);
+});
+
+describe("filters from the catalogue", () => {
+  const tagged = (id: string, tags: string[]): Listing => ({ ...home(id), tags });
+
+  test("the request carries them", async () => {
+    const { ctl, spy } = setup(async () => result([]));
+    ctl.setQuery("rent", { more: { student: "hide", dogs: true } });
+    ctl.start();
+    await tick(0);
+    expect(spy.mock.calls[0][0].filters).toEqual({ more: { student: "hide", dogs: true } });
+  });
+
+  test("a change narrows what is shown at once, then the answer replaces it", async () => {
+    let resolve: (r: LookupResult) => void = () => {};
+    const answers = [Promise.resolve(result([tagged("a", ["house"]), tagged("b", ["apartment", "student"])])), new Promise<LookupResult>((r) => (resolve = r))];
+    const { ctl, last } = setup(() => answers.shift()!);
+    ctl.setQuery("rent", {});
+    ctl.start();
+    await tick(0);
+    expect(last().homes.map((h) => h.id)).toEqual(["a", "b"]);
+    ctl.setQuery("rent", { more: { student: "hide" } });
+    expect(last().homes.map((h) => h.id)).toEqual(["a"]); // before anything is asked
+    await tick(DEBOUNCE_MS);
+    expect(last().status.kind).toBe("loading");
+    resolve(result([tagged("c", ["house"])], { without: { student: 4 }, lookupsLeft: 9 }));
+    await tick(0);
+    expect(last().homes.map((h) => h.id)).toEqual(["c"]);
+    expect(last()).toMatchObject({ without: { student: 4 }, lookupsLeft: 9 });
+  });
+
+  test("an answer to an older question never shows", async () => {
+    let first: (r: LookupResult) => void = () => {};
+    const answers = [new Promise<LookupResult>((r) => (first = r)), Promise.resolve(result([tagged("new", ["house"])]))];
+    const { ctl, last } = setup(() => answers.shift()!);
+    ctl.setQuery("rent", {});
+    ctl.start();
+    await tick(0);
+    ctl.setQuery("rent", { more: { types: "house" } });
+    first(result([tagged("old", ["house"])]));
+    await tick(DEBOUNCE_MS);
+    expect(last().homes.map((h) => h.id)).toEqual(["new"]);
+  });
+
+  test("changing rent to buy starts again", async () => {
+    const { ctl, last } = setup(async () => result([tagged("a", ["house"])]));
+    ctl.setQuery("rent", {});
+    ctl.start();
+    await tick(0);
+    ctl.setQuery("buy", {});
+    expect(last().homes).toEqual([]);
+  });
 });

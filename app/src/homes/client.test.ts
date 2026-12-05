@@ -1,5 +1,5 @@
 import { describe, expect, test, vi } from "vitest";
-import { HomesError, ListingsClient, MAX_REPEATS, PARTIAL_PAUSE_MS, safeUrl } from "./client";
+import { cleanListing, cleanNotes, HomesError, ListingsClient, MAX_REPEATS, PARTIAL_PAUSE_MS, safeUrl } from "./client";
 import type { LookupRequest } from "./types";
 
 const REQ: LookupRequest = { region: "us-sc", channel: "buy", polygon: { type: "Polygon", coordinates: [[[-79.95, 32.77], [-79.93, 32.77], [-79.93, 32.79], [-79.95, 32.77]]] } };
@@ -263,4 +263,17 @@ test("a lookup overtaken during the human check doesn't waste the check: the nex
   expect((await second).listings).toHaveLength(1);
   expect(humanCheck).toHaveBeenCalledTimes(1);
   expect(svc.calls.map((x) => x.path)).toEqual(["/v1/session", "/v1/listings"]);
+});
+
+describe("filters in answers", () => {
+  test("tags and the new fields are kept only when well formed", () => {
+    const base = { id: "a", lat: 1, lon: 2, url: "https://www.redfin.com/a", source: "redfin" };
+    expect(cleanListing({ ...base, tags: ["house", 3, "x".repeat(50)], hoa: 120, availableFrom: "2026-12-20", stories: "2" })).toMatchObject({ tags: ["house"], hoa: 120, availableFrom: "2026-12-20" });
+    expect(cleanListing({ ...base, tags: "house", availableFrom: "soon" })).not.toHaveProperty("tags");
+    expect(cleanListing({ ...base, availableFrom: "soon" })).not.toHaveProperty("availableFrom");
+  });
+  test("notes name known filters only", () => {
+    expect(cleanNotes({ without: { student: 12, nope: 3, dogs: -1, types: 1.5 }, unchecked: ["dogs", "nope", 4], lookupsLeft: 7.4 })).toEqual({ without: { student: 12 }, unchecked: ["dogs"], lookupsLeft: 7 });
+    expect(cleanNotes({ without: [1], unchecked: "dogs" })).toEqual({});
+  });
 });
