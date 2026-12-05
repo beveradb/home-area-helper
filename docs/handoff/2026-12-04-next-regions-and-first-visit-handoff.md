@@ -1,6 +1,6 @@
 # Handoff: the next ten regions, and a better first visit (written 2026-12-04)
 
-**Status: complete.** Andrew's priorities, the constraints, and what North Carolina taught us. For a new session. Read `CLAUDE.md`, `docs/DATA-SOURCES.md` (the
+**Status: complete. Progress (2026-12-04, night):** Andrew answered the questions (US states, then the Netherlands; up to $5 a month, two versions; English; whole countries). Texas shipped (2.10.0) and the first-visit overview map (2.11.0); next: `2026-12-05-california-new-york-handoff.md`. Andrew's priorities, the constraints, and what North Carolina taught us. For a new session. Read `CLAUDE.md`, `docs/DATA-SOURCES.md` (the
 catalogue and the new-region playbook), `docs/ADDING-A-REGION.md`, `docs/TESTING.md`,
 `PRODUCT.md` and `DESIGN.md` first. Work in a worktree (`/start`).
 
