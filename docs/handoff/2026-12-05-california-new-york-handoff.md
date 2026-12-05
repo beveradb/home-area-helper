@@ -1,9 +1,43 @@
-# Handoff: California and New York (written 2026-12-04, night)
+# Handoff: a two-level region picker, then California and New York (written 2026-12-04, extended 2026-12-05)
 
 For a new session. Andrew's order (2026-12-04): Texas (done), **California, New York**, then the
 Netherlands, then the rest of Europe. His answers to the cost, versions, language and
 whole-country questions are in `docs/roadmap/05-new-regions.md` and the session record
 `docs/sessions/2026-Q4/2026-12-04-texas-and-first-visit-map.md`: don't ask them again.
+
+Two jobs, in this order: the picker first (small, and every new region lands in it), then the
+regions.
+
+## 1. A two-level region picker (Andrew, 2026-12-05)
+"In future it'll probably make sense for the global view to only show countries, then if you
+select a country which has data split up by state (like the United States) then you'd see a second
+level region selection view zoomed in to show those states/sub-country regions on the map."
+
+Today (2.12.1): on a desktop, `app/src/components/OverviewMap.tsx` draws North America and Europe
+with every published region (GB, SC, NC, TX) in indigo, and `RegionStep.tsx` lists the regions.
+A `/ux` review found the US states tiny at world scale (South Carolina 39×31 px) and the view
+mostly ocean: the two-level picker solves both.
+
+What to design (use `/ux`, Impeccable `shape` first):
+- **Level 1, countries:** a country with at least one published region is pressable (indigo).
+  A country that *is* one region (Great Britain; the Netherlands next) chooses it directly. A
+  country split into regions (the USA) opens level 2. Others: "No map of France yet", as now.
+- **Level 2, that country:** the view zooms (animated, respecting reduced motion) to the country
+  with its sub-regions drawn; published ones pressable, the rest "No map of Ohio yet"; a back
+  control to the world. The list beside it should follow the same two levels (countries, then
+  that country's regions), or group by country with headings; decide in `shape`.
+- **Data:** `pipeline/scripts/make_overview_map.py` already writes every US state
+  (`states` in `overview-map.json`) and each region's fine outline (`data/outlines/`). A country
+  needs a "this is a country of regions" flag: derive it from region ids (`us-*`) or add a small
+  table in `app/src/config.ts` (`REGIONS` has the path and blurb per region).
+- **Keep:** the list as the keyboard/screen-reader/phone path; the map `aria-hidden`; shared hover
+  (`regionHover`); the ink ring for the current region when changing; Escape = keep; nothing
+  fetched (shapes bundled). Phone: still the list (consider the same two levels there).
+- **Tests to extend:** `OverviewMap.test.tsx`, `components.test.tsx` ("Where are you looking?"),
+  `e2e/region.spec.ts` (desktop overview journey), `e2e/live/personas.spec.ts` (the NC and Houston
+  journeys pick their region from the list).
+
+## 2. California and New York
 
 Read `CLAUDE.md`, `docs/ADDING-A-REGION.md` ("Adding another US state": rewritten after Texas),
 `docs/DATA-SOURCES.md` (StratMap entry, the playbook) and `docs/TESTING.md`. Work in a worktree.
@@ -40,4 +74,8 @@ known places, corpus, named searches, a journey. Publish with `--no-live-checks`
 ## Known gaps carried
 - A leading "The" (The Alamo) loses to a town of that name: a ranking change for every region.
 - GB, SC and NC haven't been rebuilt since the largest-ring fix.
-- The region list has 4 rows: group by country and add a search once it reaches about 8.
+- The region list has 4 rows: group by country (part of job 1) and add a search once it reaches about 8.
+- After California and New York: the Netherlands (BAG addresses, Leefbaarometer; draft plan in
+  `docs/DATA-SOURCES.md`). It is the first metric, non-English country: ask Andrew which
+  neighbourhood measure, and expect the "first non-English or metric country" list in
+  DATA-SOURCES.md to apply.
