@@ -71,6 +71,8 @@ export interface AppState {
   regionAsk: { from: "first" | "change"; view: View } | null;
   /** true until we know whether the question has to be asked (the catalogue is loading) */
   regionPending: boolean;
+  /** the region a row or a shape of "Where are you looking?" is pointed at (the list and the overview map light up together) */
+  regionHover: string | null;
   manifest: RegionManifest | null;
   regionBase: string | null;
   regionError: string | null;
@@ -295,6 +297,7 @@ export const useApp = create<AppState>((set, get) => {
     regions: null,
     regionId: null,
     regionAsk: null,
+    regionHover: null,
     regionPending: mustWaitToKnow(),
     manifest: null,
     regionBase: null,
@@ -358,6 +361,7 @@ export const useApp = create<AppState>((set, get) => {
       const s = get();
       set({
         regionAsk: { from: s.manifest ? "change" : "first", view: s.view },
+        regionHover: null,
         view: "search",
         sheet: null,
         regionError: null,

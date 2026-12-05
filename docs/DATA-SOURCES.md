@@ -68,7 +68,7 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 | [SC NG911 address points (OpenAddresses)](#sc-ng911-address-points-via-openaddresses-usscstatewide) | us-sc | addresses in the search index; answer key (two held-out counties) | in use (2026-12-03b) | public record; no commercial solicitation (SC Code 30-2-50); Andrew accepted republishing if the trial is worth it |
 | [AddressNC address points (NC OneMap)](#addressnc-address-points-nc-onemap) | us-nc | addresses in the search index; answer key (two held-out counties) | in use (built 2026-12-04) | "free and unrestricted use" (NC OneMap terms); yes |
 | [StratMap Address Points (TxGIO)](#stratmap-address-points-txgio) | us-tx | addresses in the search index; answer key (two held-out counties) | in use (built 2026-12-04) | CC0 1.0 (TxGIO DataHub); yes |
-| [Natural Earth admin-0 countries](#natural-earth-admin-0-countries) | us-tx | drawing a state's clip area (`scripts/make_area.py`) | in use (build only) | public domain; yes |
+| [Natural Earth admin-0 countries](#natural-earth-admin-0-countries) | us-tx; the app | drawing a state's clip area (`scripts/make_area.py`); the land on the region question's overview map | in use (build only; bundled shapes) | public domain; yes |
 | [Redfin](#redfin) | us-sc, us-nc, us-tx | homes for sale and to rent (listings service) | in use | against Redfin's terms; Andrew accepted low-volume use |
 | [Realtor.com](#realtorcom) | us-sc, us-nc, us-tx | listings, second source | in use | against its terms; same decision |
 | [RentCast API](#rentcast) | us-sc, us-nc, us-tx | listings, last fallback | in use (50 requests a month) | official API, our key; display allowed per its terms (see entry) |
@@ -585,8 +585,10 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
   30-mile margin when drawing its clip `area` (Texas: Mexico). Build-time only: the ring it
   prints is pasted into the region module, and nothing from Natural Earth is published. Its
   borders differ from the Census's by a few hundred metres, so the state itself is always kept.
-  Also the likely source of a bundled world outline for the region picker (the 2026-12-04
-  handoff).
+  Also the land on the overview map beside "Where are you looking?" (`scripts/make_overview_map.py`
+  writes `app/src/data/overview-map.json`, 44 kB, bundled with the app; with the Census state
+  outlines for the US states). Credited in the app's "Data sources" panel only through OSM and the
+  Census lines already there: public domain needs no credit, and the map shows no data from it.
 
 ### Redfin
 

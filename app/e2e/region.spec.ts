@@ -44,6 +44,25 @@ test.describe("first visit", () => {
     await expect(question(page)).toHaveCount(0);
   });
 
+  test("on a desktop the map pane shows where there are maps: pressing a region chooses it", async ({ page }) => {
+    await page.goto("/");
+    await expect(question(page)).toBeVisible();
+    const overview = page.locator(".overview");
+    await expect(overview).toBeVisible();
+    await expect(overview.locator(".overview-region")).toHaveCount(2);
+    await expect(page.locator(".overview-caption")).toHaveText("Press a place in colour to start there");
+    // pointing at a row lights up its shape, and the other way round
+    await page.locator(".option").nth(1).hover();
+    await expect(overview.locator('[data-region="us-sc"]')).toHaveAttribute("data-hover", "1");
+    await overview.locator('[data-region="gb"]').hover();
+    await expect(page.locator(".overview-caption")).toHaveText("Peterborough (test region)");
+    await expect(page.locator(".option").nth(0)).toHaveAttribute("data-hover", "1");
+    await overview.locator('[data-region="us-sc"]').click();
+    await expect(firstOfThree(page)).toBeVisible();
+    await expect(page).toHaveURL(/\/us\/sc$/);
+    await expect(overview).toHaveCount(0);
+  });
+
   test("an address names its region: no question at /gb or /us/sc", async ({ page }) => {
     await page.goto("/gb");
     await expect(firstOfThree(page)).toBeVisible();

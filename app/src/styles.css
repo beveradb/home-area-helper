@@ -107,6 +107,24 @@ button:disabled { cursor: not-allowed; }
   .shell[data-view="search"] .map-why, .shell[data-view="search"] .maplibregl-ctrl-top-right, .shell[data-view="search"] .maplibregl-ctrl-scale { display: none; }
 }
 .map-wrap .map { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* "Where are you looking?" on a desktop: where there are maps (OverviewMap.tsx). The map pane is
+   hidden on a phone during the question, so this is never drawn there. Water and land are the
+   base map's; the regions are the action colour because they are pressed to choose. */
+.overview { position: absolute; inset: 0; z-index: 3; background: #c9ddea; }
+.overview-map { display: block; width: 100%; height: 100%; }
+.overview-sea { fill: #c9ddea; }
+.overview-land { fill: #fbf4ec; stroke: #e3cdb9; stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.overview-region {
+  fill: var(--action); fill-opacity: 0.85; stroke: #fff; stroke-width: 1.5; vector-effect: non-scaling-stroke;
+  stroke-linejoin: round; cursor: pointer; transition: fill-opacity 0.12s ease-out;
+}
+.overview-region[data-hover], .overview-region:hover { fill-opacity: 1; fill: var(--action-press); stroke-width: 2.5; }
+.overview-caption {
+  position: absolute; left: 12px; top: 12px; margin: 0; padding: 0.55rem 0.95rem; border-radius: 999px;
+  background: var(--ink); color: #fff; font-size: var(--t1); font-weight: 700; pointer-events: none;
+  box-shadow: 0 2px 8px -2px rgba(42, 34, 51, 0.35);
+}
+@media (prefers-reduced-motion: reduce) { .overview-region { transition: none; } }
 .map-why {
   position: absolute; left: 10px; top: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 0.4rem;
   min-height: 44px; padding: 0 0.9rem; border: 0; border-radius: 999px; background: #fff; font-weight: 700; font-size: var(--t1);
@@ -171,7 +189,7 @@ button:disabled { cursor: not-allowed; }
 }
 .option small { display: block; font-size: var(--t1); font-weight: 600; color: var(--ink-2); }
 .option .icon { color: var(--action); }
-.option:hover { background: var(--action-soft); }
+.option:hover, .option[data-hover] { background: var(--action-soft); }
 .step-nav { display: flex; flex-direction: column; gap: 0.25rem; }
 .step-nav .hint { text-align: center; margin-bottom: 0.4rem; }
 .step-nav.sticky { position: sticky; bottom: calc(var(--tabbar) + env(safe-area-inset-bottom)); z-index: 4; margin: 0 -0.875rem; padding: 0.6rem 0.875rem 0.25rem; background: linear-gradient(to bottom, rgba(255, 241, 230, 0), var(--ground) 0.6rem); }

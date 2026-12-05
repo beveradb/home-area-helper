@@ -1,5 +1,5 @@
 import type { AreaInfo, QueryResult, RegionManifest } from "@homearea/engine";
-import { act, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -521,6 +521,22 @@ describe("Where are you looking?", () => {
     useApp.setState({ manifest: null, regionId: null, regions, regionAsk: { from: "first", view: "search" } });
     render(<RegionStep />);
     expect(screen.getAllByRole("button").map((r) => r.textContent)).toEqual(["South CarolinaUnited States", "Great BritainEngland, Scotland and Wales"]);
+  });
+
+  test("a row pointed at lights up its shape on the overview, and is forgotten when the question closes", () => {
+    zone("Europe/London");
+    useApp.setState({ manifest: null, regionId: null, regions, regionAsk: { from: "first", view: "search" }, regionHover: null });
+    const { unmount } = render(<RegionStep />);
+    const row = screen.getByRole("button", { name: /South Carolina/ });
+    fireEvent.mouseEnter(row);
+    expect(useApp.getState().regionHover).toBe("us-sc");
+    expect(row).toHaveAttribute("data-hover", "1");
+    fireEvent.mouseLeave(row);
+    expect(useApp.getState().regionHover).toBeNull();
+    fireEvent.focus(row);
+    expect(useApp.getState().regionHover).toBe("us-sc");
+    unmount(); // pressing it closes the question with the row still focused
+    expect(useApp.getState().regionHover).toBeNull();
   });
 
   test("once answered, the three questions are steps 2 to 4", () => {
