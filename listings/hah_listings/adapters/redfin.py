@@ -10,11 +10,14 @@ from __future__ import annotations
 import json
 import re
 from typing import Any
+from urllib.parse import quote
 
 import httpx
 
+from ..catalogue import upstream
 from ..config import RegionConfig, Settings
 from ..models import Filters, Listing, Units
+from ..tags import has_unit, key_fact_tags, room_share, sash_tags
 from .base import BBox, Blocked, Ring, SourceError
 
 ORIGIN = "https://www.redfin.com"
@@ -23,7 +26,10 @@ SALE_PATH = (
     "&ord=redfin-recommended-asc&page_number=1&sf=1,2,3,5,6,7&start=0&status=9&uipt=1,2,3,4,5,6,7,8"
     "{filters}&poly={ring}&user_poly={ring}"
 )
-RENT_PATH = "/stingray/api/v1/search/rentals?al=1&market={market}&num_homes={cap}&uipt=1,2,3,4&v=8{filters}&poly={ring}"
+RENT_PATH = (
+    "/stingray/api/v1/search/rentals?al=1&includeKeyFacts=true&isRentals=true&market={market}&num_homes={cap}"
+    "&uipt=1,2,3,4&v=8{filters}&poly={ring}"
+)
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) "
@@ -42,6 +48,11 @@ _FIRST_PHOTO_V0 = re.compile(r"^0(-\d+)?:0$")
 SALE_TYPES = {1: "house", 2: "flat", 3: "townhouse", 4: "other", 5: "land", 6: "other", 7: "other", 8: "flat"}
 # Rentals: `propertyType`. 6 house, 5 apartment, 3 condo, 13 townhouse, 4 multi-family, 8 land.
 RENT_TYPES = {6: "house", 5: "flat", 3: "flat", 13: "townhouse", 4: "other", 8: "land", 2: "other"}
+# The same codes in filters.json's words (its "types" choices).
+SALE_TYPE_TAGS = {1: "house", 2: "condo", 3: "townhouse", 4: "multiFamily", 5: "land", 7: "manufactured", 8: "condo"}
+RENT_TYPE_TAGS = {6: "house", 5: "apartment", 3: "condo", 13: "townhouse", 4: "multiFamily", 8: "land"}
+RENT_FLAGS = {"isStudent": "student", "isIncomeRestricted": "incomeRestricted", "isSeniorLiving": "senior", "isMilitary": "military"}
+_DAY = re.compile(r"^\d{4}-\d{2}-\d{2}")
 
 
 def _num(v: float) -> str:
@@ -53,16 +64,39 @@ def encode_ring(ring: Ring) -> str:
     return "%2C".join(f"{_num(lon)}%20{_num(lat)}" for lon, lat in ring)
 
 
-def _filter_params(f: Filters) -> str:
+def _filter_params(f: Filters, channel: str = "buy") -> tuple[str, str | None]:
+    """The filter parameters, and the property types (`uipt`) when a filter narrows them."""
     # Names confirmed by a probe on 2026-11-30 (README): the beds ones are not min_beds/max_beds.
     pairs = (("min_price", f.minPrice), ("max_price", f.maxPrice), ("num_beds", f.minBeds), ("max_num_beds", f.maxBeds))
-    return "".join(f"&{name}={_num(value)}" for name, value in pairs if value is not None)
+    out = "".join(f"&{name}={_num(value)}" for name, value in pairs if value is not None)
+    params, _ = upstream("redfin", channel, f.more)
+    uipt = None
+    for name, value in params:
+        if name == "uipt":
+            uipt = value
+        else:
+            out += f"&{name}={quote(value, safe=',-')}"
+    return out, uipt
+
+
+def _tags(*parts: Any) -> list[str] | None:
+    out: set[str] = set()
+    for p in parts:
+        if isinstance(p, str):
+            out.add(p)
+        elif p:
+            out |= set(p)
+    return sorted(out) or None
 
 
 def _value(obj: Any, key: str) -> Any:
     """Redfin wraps many fields as {"value": x, "level": n}; absent values have no "value"."""
     field = obj.get(key)
     return field.get("value") if isinstance(field, dict) else None
+
+
+def _number(v: Any) -> Any:
+    return v if isinstance(v, (int, float)) and not isinstance(v, bool) and v >= 0 else None
 
 
 def _positive(v: Any) -> Any:
@@ -103,9 +137,10 @@ class RedfinAdapter:
         if not region.redfin_market:
             raise SourceError(f"region {region.id} has no Redfin market")
         template = RENT_PATH if channel == "rent" else SALE_PATH
-        return ORIGIN + template.format(
-            market=region.redfin_market, cap=self.s.source_cap, filters=_filter_params(filters), ring=encode_ring(ring)
-        )
+        params, uipt = _filter_params(filters, channel)
+        if uipt:
+            template = re.sub(r"uipt=[\d,]+", f"uipt={uipt}", template)
+        return ORIGIN + template.format(market=region.redfin_market, cap=self.s.source_cap, filters=params, ring=encode_ring(ring))
 
     async def fetch(self, url: str) -> str:
         """The response body. Raises Blocked on 403 or 429, SourceError on other failures."""
@@ -180,6 +215,17 @@ class RedfinAdapter:
             status=home.get("mlsStatus"),
             photo=_photo(home),
             remarks=home.get("listingRemarks") or None,
+            hoa=_number(_value(home, "hoa")),
+            stories=_positive(home.get("stories")),
+            garage=_positive(home.get("skGarageSpaces")),
+            parking=_positive(home.get("skParkingSpaces")),
+            tags=_tags(
+                SALE_TYPE_TAGS.get(home.get("uiPropertyType")),
+                "garage" if _positive(home.get("skGarageSpaces")) else None,
+                "newHome" if home.get("isNewConstruction") else None,
+                sash_tags(home.get("sashes")),
+                key_fact_tags(home.get("keyFacts")),
+            ),
             extra=_compact(
                 {
                     "city": home.get("city"),
@@ -220,6 +266,18 @@ class RedfinAdapter:
         min_baths, max_baths = span("bathRange")
         min_sqft, max_sqft = span("sqftRange", positive=True)
         price = min_price if min_price is not None else max_price
+        street = address.get("formattedStreetLine") or None
+        kind = data.get("propertyType")
+        words = f"{rental.get('description') or ''} {rental.get('propertyName') or ''}"
+        available = rental.get("dateAvailable")
+        tags = _tags(
+            RENT_TYPE_TAGS.get(kind),
+            [tag for key, tag in RENT_FLAGS.items() if rental.get(key) is True],
+            sash_tags(data.get("sashes")),
+            key_fact_tags(home.get("keyFacts") or data.get("keyFacts")),
+            "roomShare" if room_share(words) else None,
+            "wholeHouse" if kind == 6 and not has_unit(street) and "/apartment/" not in path else None,
+        )
         units = Units(minPrice=min_price, maxPrice=max_price, minBeds=min_beds, maxBeds=max_beds)
         return Listing(
             id=f"redfin:{pid}",
@@ -233,10 +291,12 @@ class RedfinAdapter:
             beds=min_beds if min_beds == max_beds else None,
             baths=min_baths if min_baths == max_baths else None,
             type=RENT_TYPES.get(data.get("propertyType")),
-            address=address.get("formattedStreetLine") or None,
+            address=street,
             sqft=min_sqft if min_sqft == max_sqft else None,
             remarks=rental.get("description") or None,
             units=units if units.model_dump() else None,
+            availableFrom=available[:10] if isinstance(available, str) and _DAY.match(available) else None,
+            tags=tags,
             extra=_compact(
                 {
                     "name": rental.get("propertyName"),

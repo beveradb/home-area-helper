@@ -24,6 +24,7 @@ from typing import Any, Callable
 import httpx
 
 from ..config import RegionConfig, Settings
+from ..tags import room_share
 from ..models import Filters, Listing, Units
 from .base import BBox, Blocked, Ring, SourceError
 
@@ -112,6 +113,19 @@ TYPES = {
     "other": "other",
 }
 STATUSES = {"for_sale": "Active", "for_rent": "Active"}
+# `description.type` and `tags` in filters.json's words. Only what a listing says it has.
+TYPE_TAGS = {
+    "single_family": "house", "condos": "condo", "condo": "condo", "coop": "condo", "condo_townhome_rowhome_coop": "condo",
+    "condo_townhome": "condo", "apartment": "apartment", "townhomes": "townhouse", "townhouse": "townhouse",
+    "multi_family": "multiFamily", "duplex_triplex": "multiFamily", "land": "land", "farm": "land", "mobile": "manufactured",
+}
+TAG_WORDS = {
+    "central_air": "ac", "pets_allowed": ("dogs", "cats"), "dog_friendly": "dogs", "cat_friendly": "cats",
+    "garage_1_or_more": "garage", "garage_2_or_more": "garage", "garage_3_or_more": "garage", "swimming_pool": "pool",
+    "community_swimming_pool": "pool", "basement": "basement", "fireplace": "fireplace", "waterfront": "waterfront",
+    "view": "view", "dishwasher": "dishwasher", "washer_dryer": "laundryInUnit", "laundry_room": "laundryOnSite",
+    "furnished": "furnished", "utilities_included": "utilities", "senior_community": "senior", "parking": "parking",
+}
 MILES_PER_DEG = 69.0934  # of latitude
 
 
@@ -313,6 +327,22 @@ class RealtorAdapter:
         neighbourhoods = location.get("neighborhoods")
         neighbourhood = _obj(neighbourhoods[0]).get("name") if isinstance(neighbourhoods, list) and neighbourhoods else None
         pets = _obj(home.get("pet_policy"))
+        tags: set[str] = set()
+        if isinstance(d.get("type"), str) and d["type"] in TYPE_TAGS:
+            tags.add(TYPE_TAGS[d["type"]])
+        for t in home.get("tags") if isinstance(home.get("tags"), list) else []:
+            word = TAG_WORDS.get(t) if isinstance(t, str) else None
+            tags |= set(word) if isinstance(word, tuple) else {word} if word else set()
+        if pets.get("dogs") is True:
+            tags.add("dogs")
+        if pets.get("cats") is True:
+            tags.add("cats")
+        if flags.get("is_new_construction"):
+            tags.add("newHome")
+        if _positive(d.get("garage")):
+            tags.add("garage")
+        if rent and room_share(d.get("text") if isinstance(d.get("text"), str) else None):
+            tags.add("roomShare")
         return Listing(
             id=f"realtor:{pid}",
             lat=lat,
@@ -334,6 +364,10 @@ class RealtorAdapter:
             photo=photo if isinstance(photo, str) and photo.startswith("https://") else None,
             remarks=d.get("text") if isinstance(d.get("text"), str) and d.get("text") else None,
             units=units,
+            hoa=_number(_obj(home.get("hoa")).get("fee")),
+            stories=_positive(d.get("stories")),
+            garage=_positive(d.get("garage")),
+            tags=sorted(tags) or None,
             extra=_compact(
                 {
                     "name": d.get("name"),

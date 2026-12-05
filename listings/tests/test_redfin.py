@@ -222,3 +222,52 @@ async def test_each_region_sends_its_own_market():
     for route in (sale, rent):
         parts = route.calls.last.request.url.query.decode().split("&")
         assert "market=north-carolina" in parts and "market=south-carolina" not in parts
+
+
+@respx.mock
+async def test_rent_tags_from_the_record():
+    respx.get(RENT_URL).respond(200, json=fixture_json("redfin_rent.json"))
+    homes, _ = await search("rent")
+    radcliffe = next(h for h in homes if h.extra and h.extra.get("name") == "Radcliffe Manor")
+    assert {"incomeRestricted", "apartment"} <= set(radcliffe.tags)
+    assert "student" not in radcliffe.tags
+
+
+def _rental(kind=6, street="1133 Denfield St", url="/TX/Austin/1133-Denfield-St/home/1", **ext):
+    return {"homeData": {"propertyId": 1, "url": url, "propertyType": kind,
+                         "addressInfo": {"formattedStreetLine": street, "centroid": {"centroid": {"latitude": 32.77, "longitude": -79.93}}}},
+            "rentalExtension": {"rentPriceRange": {"min": 1400, "max": 1400}, **ext},
+            "keyFacts": [{"description": "Pets welcome"}]}
+
+
+@respx.mock
+async def test_whole_house_and_room_share():
+    homes = [_rental(), _rental(street="5501 Rose Hill Cir Apt C"), _rental(kind=5, url="/TX/Austin/x/apartment/2"),
+             _rental(description="Private rooms available in a 4 bed house", isStudent=True, dateAvailable="2026-12-20T00:00:00Z")]
+    respx.get(RENT_URL).respond(200, json={"homes": homes})
+    got, _ = await search("rent")
+    assert ["wholeHouse" in (h.tags or []) for h in got] == [True, False, False, True]
+    assert {"roomShare", "student", "dogs", "cats"} <= set(got[3].tags)
+    assert got[3].availableFrom == "2026-12-20"
+
+
+@respx.mock
+async def test_sale_fields_and_tags():
+    payload = fixture_json("redfin_sale.json")
+    payload["payload"]["homes"][4].update(skGarageSpaces=2, skParkingSpaces=3, isNewConstruction=True, hoa={"value": 120, "level": 1})
+    respx.get(SALE_URL).respond(200, text=sale_body(payload))
+    homes, _ = await search()
+    h = homes[4]
+    assert (h.garage, h.parking, h.hoa) == (2, 3, 120)
+    assert {"house", "garage", "newHome"} <= set(h.tags)
+    assert "condo" in homes[1].tags
+
+
+@respx.mock
+async def test_more_filters_go_upstream():
+    route = respx.get(RENT_URL).respond(200, json={"homes": []})
+    await search("rent", Filters(more={"types": "house,townhouse", "dogs": True, "student": "hide", "moveIn": "2026-12-18"}))
+    q = str(route.calls[0].request.url)
+    assert "uipt=1,3&" in q and "uipt=1,2,3,4" not in q
+    assert "dogs_allowed=true" in q and "move_in_date=12%2F18%2F2026" in q
+    assert "is_student" not in q

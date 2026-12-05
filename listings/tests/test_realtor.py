@@ -249,3 +249,12 @@ async def test_create_and_attribution():
         adapter = create(client, S)
         assert adapter.name == "realtor" and realtor.PAGE == 200
         assert adapter.attribution == {"text": "Listings via Realtor.com", "url": "https://www.realtor.com"}
+
+
+@respx.mock
+async def test_tags_in_filters_words():
+    respx.post(URL).respond(200, text=fixture_text("realtor_rent.json"))
+    homes, _ = await search("rent")
+    h = homes[0]  # single_family with central_air among its tags
+    assert {"house", "ac"} <= set(h.tags)
+    assert all(not t.startswith("ok:") for x in homes for t in (x.tags or []))
