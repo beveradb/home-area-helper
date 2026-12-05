@@ -5,6 +5,8 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import importlib
+import importlib.metadata
+import importlib.resources
 import ipaddress
 import json
 import logging
@@ -23,13 +25,34 @@ from pydantic import ValidationError
 
 from .adapters.base import Adapter
 from .config import REGIONS, RegionConfig, Settings, load_settings
-from .geo import BadPolygon
+from .catalogue import CATALOGUE_HASH
+from .geo import BadPolygon, cells_for, validate_polygon
 from .limits import Limits, QuotaExceeded, RateLimiter
 from .models import SearchRequest, SearchResponse
 from .notify import notify
 from .service import Deps, Unavailable, UnknownRegion, lookup
 from .session import MAX_TURNSTILE_TOKEN_CHARS, BadSession, VerifyUnavailable, check, issue, verify_turnstile
 from .store import Store
+
+
+def _version() -> str:
+    try:
+        return importlib.metadata.version("hah-listings")
+    except importlib.metadata.PackageNotFoundError:
+        return "unknown"
+
+
+def _commit() -> str:
+    """The commit deploy.sh deployed from: it writes hah_listings/BUILD (not in git) before copying."""
+    try:
+        text = importlib.resources.files("hah_listings").joinpath("BUILD").read_text("utf-8").strip()
+    except (FileNotFoundError, OSError):
+        return "unknown"
+    return text[:40] or "unknown"
+
+
+VERSION = _version()
+COMMIT = _commit()
 
 log = logging.getLogger("hah_listings")
 
@@ -180,6 +203,7 @@ def create_app(
     session_rate = RateLimiter(s.session_rate_per_10min, 600, clock)
     listings_rate = RateLimiter(s.listings_rate_per_min, 60, clock)
     listings_ip_rate = RateLimiter(s.listings_ip_rate_per_min, 60, clock)
+    check_rate = RateLimiter(s.check_rate_per_min, 60, clock)
     lookups = asyncio.Semaphore(s.max_concurrent_lookups)
 
     def purge_if_due() -> None:
@@ -223,7 +247,39 @@ def create_app(
                 sources[name] = "budget"
             else:
                 sources[name] = "ok"
-        return {"ok": any(v == "ok" for v in sources.values()), "sources": sources}
+        return {
+            "ok": any(v == "ok" for v in sources.values()),
+            "version": VERSION,
+            "commit": COMMIT,
+            "catalogue": CATALOGUE_HASH,
+            "sources": sources,
+        }
+
+    @app.post("/v1/check")
+    async def check_request(request: Request) -> JSONResponse:
+        """Whether /v1/listings would take this body: the same checks, no session, no source asked.
+
+        The live checks send it the requests the live app sends, so a service that would refuse
+        them (an old deploy, a field added on one side only) is caught (docs/OPERATIONS.md).
+        """
+        ip = client_ip(request, s.dev).key
+        wait = check_rate.hit(ip)
+        if wait is not None:
+            return error(429, "rate", wait)
+        try:
+            search = SearchRequest.model_validate_json(await read_body(request, s.max_body_bytes))
+        except _TooLarge:
+            return error(413, "too_large")
+        except ValidationError:
+            return error(400, "bad_request")
+        try:
+            region, _ = deps.region_adapters(search.region)
+            await asyncio.to_thread(lambda: cells_for(validate_polygon(search.polygon, region, s), s))
+        except UnknownRegion:
+            return error(404, "unknown_region")
+        except BadPolygon as exc:
+            return error(400, exc.code)
+        return JSONResponse({"ok": True})
 
     @app.post("/v1/session")
     async def session(request: Request) -> JSONResponse:

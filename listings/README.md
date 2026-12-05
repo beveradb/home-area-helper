@@ -50,9 +50,14 @@ only for local development and tests.
 
 ## API
 
-- `GET /healthz` → `{ok, sources: {redfin: "ok" | "open" | "budget", realtor: …, rentcast: …}}`: one
-  entry per source that was built (`open`: paused after a block; `budget`: its request budget is
-  spent). No auth, no upstream calls.
+- `GET /healthz` → `{ok, version, commit, catalogue, sources: {redfin: "ok" | "open" | "budget", realtor: …, rentcast: …}}`:
+  one entry per source that was built (`open`: paused after a block; `budget`: its request budget is
+  spent). `version` is the package's, `commit` the one `deploy.sh` deployed from (`unknown` otherwise),
+  `catalogue` the first 12 hex of `filters.json`'s SHA-256. No auth, no upstream calls.
+- `POST /v1/check` with the body `/v1/listings` takes → `{ok: true}`, or the error `/v1/listings`
+  would give for that body (`bad_request`, `unknown_region`, `too_wide`, …). No session, no source
+  asked, 60 a minute per address (`check_rate_per_min`). The live checks and `deploy.sh` send it the
+  requests the live app builds (`app/scripts/listings-contract.ts`).
 - `POST /v1/session` `{turnstileToken}` → `{token, expiresAt, lookupsLeft}`. A Turnstile token
   is used up once Cloudflare has given a definite answer about it, good or bad. If Cloudflare
   cannot be reached the answer is `503 verify_unavailable` and the same token may be sent again.

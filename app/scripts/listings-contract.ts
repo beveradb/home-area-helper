@@ -1,0 +1,99 @@
+/**
+ * Does the live listings service take what the app sends? For every region with listings, the
+ * requests the app builds (defaults, and every filter set) go to POST /v1/check, which validates
+ * them as /v1/listings would without asking any source; and /healthz's catalogue hash must match
+ * this checkout's listings/hah_listings/filters.json. Exits 1 on any mismatch.
+ *
+ *   npx tsx scripts/listings-contract.ts                      # live data and services
+ *   npx tsx scripts/listings-contract.ts --listings http://localhost:8080 --data http://localhost:8788
+ *
+ * Run by the live checks (.github/workflows/live-checks.yml) and by listings/deploy.sh. Born of
+ * 2026-12-05, when an old service deployed over a new one refused every lookup while /healthz said ok.
+ */
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import type { RegionManifest, RegionsIndex } from "@homearea/engine";
+import { contractRequests } from "../src/homes/contract";
+import type { Channel } from "../src/homes/types";
+
+const args = process.argv.slice(2);
+const opt = (name: string) => {
+  const i = args.indexOf(name);
+  return i >= 0 ? args.splice(i, 2)[1] : undefined;
+};
+const data = opt("--data") ?? process.env.HAH_DATA_URL ?? "https://data.homearea.info";
+const override = opt("--listings");
+const headers = { "Content-Type": "application/json", "User-Agent": "homearea-live-checks/1.0" };
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+const local = createHash("sha256")
+  .update(readFileSync(new URL("../../listings/hah_listings/filters.json", import.meta.url)))
+  .digest("hex")
+  .slice(0, 12);
+
+type WithListings = RegionManifest & { listings?: { url: string; channels: Channel[] }; portals?: string[]; area?: [number, number][] };
+
+const inRing = (x: number, y: number, ring: [number, number][]) => {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+};
+
+/** A point inside the region's data: its box's middle, or the nearest point to it inside its area ring. */
+function pointIn(m: WithListings): [number, number] {
+  const [w, s, e, n] = m.bbox;
+  const mid: [number, number] = [(w + e) / 2, (s + n) / 2];
+  const ring = m.area;
+  if (!ring || inRing(mid[0], mid[1], ring)) return mid;
+  let best: [number, number] = mid;
+  let bestD = Infinity;
+  for (let i = 1; i < 40; i++)
+    for (let j = 1; j < 40; j++) {
+      const x = w + ((e - w) * i) / 40;
+      const y = s + ((n - s) * j) / 40;
+      const d = Math.hypot(x - mid[0], y - mid[1]);
+      if (d < bestD && inRing(x, y, ring)) [best, bestD] = [[x, y], d];
+    }
+  return best;
+}
+const index: RegionsIndex = await (await fetch(`${data}/regions.json`, { cache: "no-store" })).json();
+const failures: string[] = [];
+const services = new Set<string>();
+let checked = 0;
+
+for (const entry of index.regions) {
+  const m = (await (await fetch(`${data}/${entry.path}/manifest.json`)).json()) as WithListings;
+  if (!m.listings) continue;
+  const at = pointIn(m);
+  const url = (override ?? m.listings.url).replace(/\/$/, "");
+  services.add(url);
+  for (const { name, body } of contractRequests(m, at)) {
+    const r = await fetch(`${url}/v1/check`, { method: "POST", headers, body: JSON.stringify(body) });
+    const text = await r.text();
+    checked++;
+    if (r.status === 200) console.log(`ok    ${name}`);
+    else {
+      console.log(`FAIL  ${name}: HTTP ${r.status} ${text.slice(0, 200)}`);
+      failures.push(`${name}: ${r.status} ${text.slice(0, 80)}`);
+    }
+    await sleep(300);
+  }
+}
+
+for (const url of services) {
+  const h = (await (await fetch(`${url}/healthz`, { headers })).json()) as { ok?: boolean; version?: string; commit?: string; catalogue?: string };
+  console.log(`${url}/healthz: ok=${h.ok} version=${h.version} commit=${h.commit} catalogue=${h.catalogue} (this checkout's: ${local})`);
+  if (h.catalogue !== local) failures.push(`${url} runs filters catalogue ${h.catalogue ?? "(none)"}, this checkout has ${local}: the service is out of step with the code`);
+  if (!h.ok) failures.push(`${url}/healthz says ok=false`);
+}
+
+if (!checked) failures.push(`no region at ${data} has listings: nothing was checked`);
+if (failures.length) {
+  console.error(`\n${failures.length} problem(s):\n- ${failures.join("\n- ")}`);
+  process.exit(1);
+}
+console.log(`\nall ${checked} requests taken; catalogue ${local} matches`);

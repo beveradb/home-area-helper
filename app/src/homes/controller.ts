@@ -64,6 +64,14 @@ const LIMIT_MARGIN_MS = 250;
 /** Zooms closer than this apart are the same zoom. */
 const SAME_ZOOM = 0.01;
 
+/** Exactly what a lookup sends (and what the live checks send to /v1/check: app/scripts/listings-contract.ts). */
+export function lookupBody(region: string, channel: Channel, polygon: Rings, f: ListingFilters): LookupRequest {
+  const filters: ListingFilters = {};
+  for (const k of ["minPrice", "maxPrice", "minBeds", "maxBeds"] as const) if (f[k] != null) filters[k] = f[k];
+  if (f.more && Object.keys(f.more).length) filters.more = f.more;
+  return { region, channel, polygon: { type: "Polygon", coordinates: polygon }, ...(Object.keys(filters).length ? { filters } : {}) };
+}
+
 export class HomesController {
   private rings: Rings = [];
   private channel: Channel = "buy";
@@ -237,16 +245,7 @@ export class HomesController {
   }
 
   private request(polygon: Rings): LookupRequest {
-    const f = this.filters;
-    const filters: ListingFilters = {};
-    for (const k of ["minPrice", "maxPrice", "minBeds", "maxBeds"] as const) if (f[k] != null) filters[k] = f[k];
-    if (f.more && Object.keys(f.more).length) filters.more = f.more;
-    return {
-      region: this.deps.region,
-      channel: this.channel,
-      polygon: { type: "Polygon", coordinates: polygon },
-      ...(Object.keys(filters).length ? { filters } : {}),
-    };
+    return lookupBody(this.deps.region, this.channel, polygon, this.filters);
   }
 
   private hold(listings: Listing[]): void {

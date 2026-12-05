@@ -6,6 +6,7 @@ listing's tags and fields. A source that applied one stamps `ok:<id>` on every h
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import re
@@ -40,8 +41,16 @@ class Entry:
         return {str(v) for v, _ in c or []}
 
 
+def _text() -> str:
+    return resources.files("hah_listings").joinpath("filters.json").read_text("utf-8")
+
+
+# which catalogue is running, for /healthz: the app's live checks compare it with main's filters.json
+CATALOGUE_HASH = hashlib.sha256(_text().encode("utf-8")).hexdigest()[:12]
+
+
 def _load() -> tuple[dict[str, Entry], list[tuple[str, str]]]:
-    raw = json.loads(resources.files("hah_listings").joinpath("filters.json").read_text("utf-8"))
+    raw = json.loads(_text())
     out = {}
     for e in raw["filters"]:
         out[e["id"]] = Entry(
