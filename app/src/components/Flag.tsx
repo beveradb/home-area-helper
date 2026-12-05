@@ -37,6 +37,28 @@ function unionFlag(id: string) {
   );
 }
 
+/**
+ * The United States: thirteen stripes and a blue canton. At the size a flag is shown (36 px) the
+ * fifty stars are a field of dots: nine rows, alternately six and five.
+ */
+function unitedStates() {
+  const h = 200 / 13;
+  const stars: [number, number][] = [];
+  for (let r = 0; r < 9; r++) for (let c = 0; c < (r % 2 ? 5 : 6); c++) stars.push([10 + (r % 2 ? 10 : 0) + c * 20, 7.5 + r * 10.8]);
+  return (
+    <>
+      <rect width="300" height="200" fill="#fff" />
+      {Array.from({ length: 7 }, (_, i) => (
+        <rect key={i} y={i * 2 * h} width="300" height={h} fill="#B31942" />
+      ))}
+      <rect width="120" height={h * 7} fill="#0A3161" />
+      {stars.map(([x, y]) => (
+        <circle key={`${x},${y}`} cx={x} cy={y} r="3.4" fill="#fff" />
+      ))}
+    </>
+  );
+}
+
 /** South Carolina: a white crescent and palmetto on indigo blue. */
 function southCarolina() {
   const blue = "#0B2C5F";
@@ -106,6 +128,7 @@ function texas() {
 
 const FLAGS: Record<string, (id: string) => ReactNode> = {
   gb: unionFlag,
+  us: unitedStates,
   "us-sc": southCarolina,
   "us-nc": northCarolina,
   "us-tx": texas,

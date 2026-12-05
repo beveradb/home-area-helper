@@ -1,30 +1,33 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { COUNTRIES, REGIONS } from "../config";
 import { browserTimeZone, countryOf, guessRegion, orderRegions, type RegionEntry } from "../data/region";
 import { useApp } from "../state/store";
 import { Flag } from "./Flag";
 import { Icon } from "./Icon";
-import { lit } from "./OverviewMap";
+import { countryHover, lit } from "./OverviewMap";
 
 /**
- * The rows in groups: a country split into regions (the USA) gets its name as a heading over its
- * regions; a country that is one region (Great Britain) is a row of its own.
+ * The countries, in the regions' order: a country split into regions (the USA) is one entry
+ * holding them; a country that is one region (Great Britain) is that region.
  */
 export function groupRegions(ordered: RegionEntry[]): { country: string | null; regions: RegionEntry[] }[] {
   const out: { country: string | null; regions: RegionEntry[] }[] = [];
   for (const r of ordered) {
     const c = r.id.includes("-") && COUNTRIES[countryOf(r.id)] ? countryOf(r.id) : null;
-    const last = out[out.length - 1];
-    if (c && last?.country === c) last.regions.push(r);
+    const same = c ? out.find((g) => g.country === c) : undefined;
+    if (same) same.regions.push(r);
     else out.push({ country: c, regions: [r] });
   }
   return out;
 }
 
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
 /**
- * "Where are you looking?": one row per published region, the likeliest first (guessed from
- * the browser's time zone, with no network call), a country's regions under its name. Tapping a
- * row moves on, like step 1. One level, whatever the map beside it shows: one tap to any region.
+ * "Where are you looking?", in the same two levels as the map beside it on a desktop: first the
+ * countries, the likeliest first (guessed from the browser's time zone, with no network call);
+ * pressing a country split into regions (the USA) shows its regions, with a way back. Pressing a
+ * region moves on, like step 1. This is the way for a keyboard, a screen reader and a phone.
  */
 export function RegionStep() {
   const regions = useApp((s) => s.regions);
@@ -32,64 +35,119 @@ export function RegionStep() {
   const hasSearch = useApp((s) => s.regionAsk?.from === "change" && (s.search.targets.some((t) => t.at) || !!s.search.area));
   const choose = useApp((s) => s.chooseRegion);
   const ordered = useMemo(() => (regions ? orderRegions(regions, guessRegion(regions, browserTimeZone())) : []), [regions]);
+  const groups = useMemo(() => groupRegions(ordered), [ordered]);
   const now = regions?.find((r) => r.id === current)?.name;
   const changing = useApp((s) => s.regionAsk?.from === "change");
   const hover = useApp((s) => s.regionHover);
+  const setLevel = useApp((s) => s.setRegionLevel);
+  const wanted = useApp((s) => s.regionLevel);
+  // a country's regions, if it has any here (a level with none shows the countries)
+  const inside = groups.find((g) => g.country && g.country === wanted);
+  const level = inside ? wanted : null;
+  const options = useRef<HTMLDivElement>(null);
+  // where the keyboard goes after the level changes from the list: the first row, or back to the country
+  const focusNext = useRef<string | null>(null);
+
   // pressing a row closes the question with the pointer still on it: no mouseleave or blur comes
   useEffect(() => () => useApp.setState({ regionHover: null }), []);
-  // changing region: Escape keeps the one you have, like "Keep …" (a sheet open over it takes Escape first)
   useEffect(() => {
-    if (!changing || !current) return;
+    const sel = focusNext.current;
+    focusNext.current = null;
+    if (sel) options.current?.querySelector<HTMLElement>(sel)?.focus();
+  }, [level]);
+  // `keys`: from a keyboard (a click with no pointer, or Escape), so the focus follows; a pointer's
+  // press doesn't move it (a focused row lights up its shape on the map)
+  const go = (to: string | null, keys = false) => {
+    focusNext.current = keys ? (to ? ".option" : `[data-country="${level}"]`) : null;
+    setLevel(to);
+  };
+  // Escape: changing region, it keeps the one you have, like "Keep …"; otherwise it goes back to
+  // the countries (a sheet open over it takes Escape first)
+  useEffect(() => {
+    if (!(changing && current) && !level) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !e.defaultPrevented && !document.querySelector("dialog[open]")) void choose(current);
+      if (e.key !== "Escape" || e.defaultPrevented || document.querySelector("dialog[open]")) return;
+      if (changing && current) void choose(current);
+      else go(null, true);
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [changing, current, choose]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [changing, current, choose, level]);
+
+  const hoverOn = (id: string) => ({
+    onMouseEnter: () => useApp.setState({ regionHover: id }),
+    onMouseLeave: () => useApp.setState({ regionHover: null }),
+    onFocus: () => useApp.setState({ regionHover: id }),
+    onBlur: () => useApp.setState({ regionHover: null }),
+  });
+  const nowTag = (
+    <span className="now-tag" id="region-now">
+      Now
+    </span>
+  );
+  const regionRow = (r: RegionEntry, blurb: boolean) => (
+    <button
+      key={r.id}
+      className="option region-option"
+      data-hover={lit(hover, r.id) ? "1" : undefined}
+      onClick={() => void choose(r.id)}
+      {...hoverOn(r.id)}
+      aria-describedby={changing && r.id === current ? "region-now" : undefined}
+    >
+      <Flag region={r.id} width={36} />
+      <span>
+        {r.name}
+        {blurb && REGIONS[r.id]?.blurb && <small>{REGIONS[r.id].blurb}</small>}
+      </span>
+      {changing && r.id === current && nowTag}
+      <Icon name="next" />
+    </button>
+  );
+  const countryName = level ? `${COUNTRIES[level].the ? "the " : ""}${COUNTRIES[level].name}` : null;
+
   return (
     <section className="card">
-      <h2>Where are you looking?</h2>
+      <h2>{countryName ? `Where in ${countryName}?` : "Where are you looking?"}</h2>
       {now && hasSearch ? (
         <p className="lede">You’re looking in {now} now. Choosing somewhere else clears your search.</p>
+      ) : level ? (
+        <p className="lede">We have maps of these {COUNTRIES[level].part}s so far.</p>
       ) : (
         <p className="lede">Choose where you’re house-hunting. We have maps for these places so far.</p>
       )}
-      <div className="options">
-        {groupRegions(ordered).map(({ country, regions: rows }) => {
-          const buttons = rows.map((r) => (
-            <button
-              key={r.id}
-              className="option region-option"
-              data-hover={lit(hover, r.id) ? "1" : undefined}
-              onClick={() => void choose(r.id)}
-              onMouseEnter={() => useApp.setState({ regionHover: r.id })}
-              onMouseLeave={() => useApp.setState({ regionHover: null })}
-              onFocus={() => useApp.setState({ regionHover: r.id })}
-              onBlur={() => useApp.setState({ regionHover: null })}
-              aria-describedby={changing && r.id === current ? "region-now" : undefined}
-            >
-              <Flag region={r.id} width={36} />
-              <span>
-                {r.name}
-                {/* under its country's heading, "United States" would say it twice */}
-                {!country && REGIONS[r.id]?.blurb && <small>{REGIONS[r.id].blurb}</small>}
-              </span>
-              {changing && r.id === current && (
-                <span className="now-tag" id="region-now">
-                  Now
-                </span>
-              )}
-              <Icon name="next" />
-            </button>
-          ));
-          if (!country) return buttons;
-          return (
-            <div key={country} className="region-group" role="group" aria-labelledby={`region-group-${country}`}>
-              <h3 id={`region-group-${country}`}>{COUNTRIES[country].name}</h3>
-              {buttons}
-            </div>
-          );
-        })}
+      {level && (
+        <button className="back-countries" onClick={(e) => go(null, e.detail === 0)}>
+          <Icon name="back" />
+          All countries
+        </button>
+      )}
+      <div className="options" ref={options}>
+        {inside
+          ? inside.regions.map((r) => regionRow(r, false))
+          : groups.map(({ country, regions: rows }) => {
+              if (!country) return rows.map((r) => regionRow(r, true));
+              const here = changing && !!current && countryOf(current) === country && current.includes("-");
+              return (
+                <button
+                  key={country}
+                  className="option region-option"
+                  data-country={country}
+                  data-hover={hover && rows.some((r) => lit(hover, r.id)) ? "1" : undefined}
+                  onClick={(e) => go(country, e.detail === 0)}
+                  {...hoverOn(countryHover(country))}
+                  aria-describedby={here ? "region-now" : undefined}
+                >
+                  <Flag region={country} width={36} />
+                  <span>
+                    {COUNTRIES[country].name}
+                    <small>Maps of {plural(rows.length, COUNTRIES[country].part)}</small>
+                  </span>
+                  {here && nowTag}
+                  <Icon name="next" />
+                </button>
+              );
+            })}
       </div>
       {/* opened to change region: a way back that changes nothing */}
       {changing && now && current && (

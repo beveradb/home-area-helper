@@ -2,7 +2,8 @@ import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest";
 import data from "../data/overview-map.json";
 import { useApp } from "../state/store";
-import { frameFor, lit, OverviewMap, type OverviewData, pathBounds, project, shapeFor, startLevel } from "./OverviewMap";
+import { startLevel } from "../data/region";
+import { frameFor, lit, OverviewMap, type OverviewData, pathBounds, project, shapeFor } from "./OverviewMap";
 
 const map = data as unknown as OverviewData;
 const box = (w: number, s: number, e: number, n: number) => [w, s, e, n] as [number, number, number, number];
@@ -94,7 +95,7 @@ describe("lit and startLevel", () => {
 });
 
 describe("OverviewMap", () => {
-  afterEach(() => useApp.setState({ regionHover: null, manifest: null, regionId: null, regionAsk: null }));
+  afterEach(() => useApp.setState({ regionHover: null, regionLevel: null, manifest: null, regionId: null, regionAsk: null }));
   const stateAt = (c: HTMLElement, id: string) => c.querySelector(`[data-region="${id}"]`)!;
   const landNamed = (c: HTMLElement, name: string) => [...c.querySelectorAll(".overview-land")].find((p) => p.getAttribute("d") === map.land.find(([n]) => n === name)![1])!;
 
@@ -199,7 +200,7 @@ describe("OverviewMap", () => {
   });
 
   it("changing from a state: opens at its country, with that state ringed; none ringed on a first visit", async () => {
-    useApp.setState({ chooseRegion: vi.fn(async () => {}), manifest: { id: "us-sc" } as never, regionId: "us-sc", regionAsk: { from: "change", view: "search" } });
+    useApp.setState({ chooseRegion: vi.fn(async () => {}), manifest: { id: "us-sc" } as never, regionId: "us-sc", regionAsk: { from: "change", view: "search" }, regionLevel: "us" });
     const { container, unmount } = render(<OverviewMap regions={regions} />);
     await waitFor(() => expect(stateAt(container, "us-sc")).not.toBeNull());
     expect(stateAt(container, "us-sc")).toHaveAttribute("data-now", "1");
@@ -209,7 +210,7 @@ describe("OverviewMap", () => {
     await waitFor(() => expect(container.querySelector('[data-country="us"]')).toHaveAttribute("data-now", "1"));
     expect(stateAt(container, "gb")).not.toHaveAttribute("data-now");
     unmount();
-    useApp.setState({ manifest: null, regionId: null, regionAsk: { from: "first", view: "search" } });
+    useApp.setState({ manifest: null, regionId: null, regionLevel: null, regionAsk: { from: "first", view: "search" } });
     const first = render(<OverviewMap regions={regions} />);
     await waitFor(() => expect(stateAt(first.container, "gb")).not.toBeNull());
     expect(first.container.querySelectorAll("[data-now]")).toHaveLength(0);

@@ -488,57 +488,96 @@ describe("Where are you looking?", () => {
   const zone = (timeZone: string) => vi.spyOn(Intl.DateTimeFormat.prototype, "resolvedOptions").mockReturnValue({ timeZone } as Intl.ResolvedDateTimeFormatOptions);
   afterEach(() => vi.restoreAllMocks());
 
-  test("the first of four questions: a row per region with a line about it, and tapping one moves on", async () => {
+  const tx = { id: "us-tx", name: "Texas", version: "v", path: "us-tx/v", bbox: [-106.7, 25.8, -93.5, 36.5] as [number, number, number, number] };
+  afterEach(() => useApp.setState({ regionLevel: null, regionHover: null }));
+
+  test("the first of four questions: countries first, then a country's states, and tapping one moves on", async () => {
     const u = userEvent.setup();
     zone("Europe/London");
     const chooseRegion = vi.fn(async () => undefined);
-    useApp.setState({ manifest: null, regionId: null, regions, regionAsk: { from: "first", view: "search" }, wizard: { active: true, step: 1, kind: null, region: true }, chooseRegion });
+    useApp.setState({ manifest: null, regionId: null, regions: [...regions, tx], regionAsk: { from: "first", view: "search" }, regionLevel: null, wizard: { active: true, step: 1, kind: null, region: true }, chooseRegion });
     render(<StepFlow manifest={null} />);
     expect(screen.getByRole("heading", { name: "Where are you looking?" })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Step 1 of 4" })).toBeInTheDocument();
     const rows = screen.getAllByRole("button");
-    expect(rows.map((r) => r.textContent)).toEqual(["Great BritainEngland, Scotland and Wales", "South Carolina"]);
-    // a country's regions sit under its name, which isn't said again on each row
-    expect(screen.getByRole("group", { name: "United States" })).toContainElement(screen.getByRole("button", { name: /South Carolina/ }));
+    expect(rows.map((r) => r.textContent)).toEqual(["Great BritainEngland, Scotland and Wales", "United StatesMaps of 2 states"]);
     expect(rows.every((r) => !r.hasAttribute("aria-pressed") && !r.hasAttribute("aria-current"))).toBe(true); // rows have no chosen state
     expect(screen.queryByRole("button", { name: /Yes, one place/ })).not.toBeInTheDocument(); // one question at a time
     expect(screen.queryByRole("button", { name: "Next" })).not.toBeInTheDocument();
-    await u.click(screen.getByRole("button", { name: /South Carolina/ }));
-    expect(chooseRegion).toHaveBeenCalledWith("us-sc");
+
+    // the USA: its states, and the keyboard goes with it
+    screen.getByRole("button", { name: /United States/ }).focus();
+    await u.keyboard("{Enter}");
+    expect(chooseRegion).not.toHaveBeenCalled();
+    expect(useApp.getState().regionLevel).toBe("us");
+    expect(screen.getByRole("heading", { name: "Where in the United States?" })).toBeInTheDocument();
+    expect(screen.getAllByRole("button").map((r) => r.textContent)).toEqual(["All countries", "South Carolina", "Texas"]);
+    expect(screen.getByRole("button", { name: "South Carolina" })).toHaveFocus();
+    // and back, to the country it came from
+    screen.getByRole("button", { name: "All countries" }).focus();
+    await u.keyboard("{Enter}");
+    expect(screen.getByRole("heading", { name: "Where are you looking?" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /United States/ })).toHaveFocus();
+    // a pointer's press doesn't move the focus (a focused row would light its shape on the map)
+    await u.click(screen.getByRole("button", { name: /United States/ }));
+    expect(screen.getByRole("button", { name: "South Carolina" })).not.toHaveFocus();
+    await u.click(screen.getByRole("button", { name: "Texas" }));
+    expect(chooseRegion).toHaveBeenCalledWith("us-tx");
+  });
+
+  test("Escape on a country's states goes back to the countries, on a first visit", async () => {
+    zone("Europe/London");
+    useApp.setState({ manifest: null, regionId: null, regions, regionAsk: { from: "first", view: "search" }, regionLevel: "us" });
+    render(<RegionStep />);
+    expect(screen.getByRole("heading", { name: "Where in the United States?" })).toBeInTheDocument();
+    act(() => void fireEvent.keyDown(document, { key: "Escape" }));
+    expect(screen.getByRole("heading", { name: "Where are you looking?" })).toBeInTheDocument();
   });
 
   test("asked again to change region: the current one is marked, and Keep changes nothing", async () => {
     const u = userEvent.setup();
     zone("Europe/London");
     const chooseRegion = vi.fn(async () => undefined);
-    useApp.setState({ manifest, regionId: "us-sc", regions, regionAsk: { from: "change", view: "areas" }, chooseRegion });
+    useApp.setState({ manifest, regionId: "us-sc", regions, regionAsk: { from: "change", view: "areas" }, regionLevel: "us", chooseRegion });
     render(<RegionStep />);
     expect(screen.getByRole("button", { name: /^South Carolina/ })).toHaveAccessibleDescription("Now");
+    // at the countries, its country carries the mark
+    await u.click(screen.getByRole("button", { name: "All countries" }));
+    expect(screen.getByRole("button", { name: /^United States/ })).toHaveAccessibleDescription("Now");
     await u.click(screen.getByRole("button", { name: "Keep South Carolina" }));
     expect(chooseRegion).toHaveBeenCalledWith("us-sc");
   });
 
-  test("in the Americas the US region comes first", () => {
+  test("changing from a state opens at its country's states", () => {
+    useApp.setState({ manifest, regionId: "us-sc", regions, regionAsk: null, regionLevel: null, view: "search" });
+    useApp.getState().askRegion();
+    expect(useApp.getState().regionLevel).toBe("us");
+  });
+
+  test("in the Americas the USA comes first", () => {
     zone("America/New_York");
     useApp.setState({ manifest: null, regionId: null, regions, regionAsk: { from: "first", view: "search" } });
     render(<RegionStep />);
-    expect(screen.getAllByRole("button").map((r) => r.textContent)).toEqual(["South Carolina", "Great BritainEngland, Scotland and Wales"]);
+    expect(screen.getAllByRole("button").map((r) => r.textContent)).toEqual(["United StatesMaps of 1 state", "Great BritainEngland, Scotland and Wales"]);
   });
 
-  test("pointing at a whole country on the overview lights up all of its rows", () => {
+  test("pointing at a country lights its row, whether at the row, the country's shape or one of its states", () => {
     zone("Europe/London");
-    const three = [...regions, { id: "us-tx", name: "Texas", version: "v", path: "us-tx/v", bbox: [-106.7, 25.8, -93.5, 36.5] as [number, number, number, number] }];
-    useApp.setState({ manifest: null, regionId: null, regions: three, regionAsk: { from: "first", view: "search" }, regionHover: null });
+    useApp.setState({ manifest: null, regionId: null, regions: [...regions, tx], regionAsk: { from: "first", view: "search" }, regionHover: null });
     render(<RegionStep />);
-    act(() => useApp.setState({ regionHover: "country:us" }));
-    const lit = screen.getAllByRole("button").filter((b) => b.dataset.hover);
-    expect(lit.map((b) => b.textContent)).toEqual(["South Carolina", "Texas"]);
-    act(() => useApp.setState({ regionHover: null }));
+    const us = screen.getByRole("button", { name: /United States/ });
+    fireEvent.mouseEnter(us);
+    expect(useApp.getState().regionHover).toBe("country:us");
+    expect(us).toHaveAttribute("data-hover", "1");
+    act(() => useApp.setState({ regionHover: "us-tx" }));
+    expect(us).toHaveAttribute("data-hover", "1");
+    act(() => useApp.setState({ regionHover: "gb" }));
+    expect(us).not.toHaveAttribute("data-hover");
   });
 
   test("a row pointed at lights up its shape on the overview, and is forgotten when the question closes", () => {
     zone("Europe/London");
-    useApp.setState({ manifest: null, regionId: null, regions, regionAsk: { from: "first", view: "search" }, regionHover: null });
+    useApp.setState({ manifest: null, regionId: null, regions, regionAsk: { from: "first", view: "search" }, regionLevel: "us", regionHover: null });
     const { unmount } = render(<RegionStep />);
     const row = screen.getByRole("button", { name: /South Carolina/ });
     fireEvent.mouseEnter(row);

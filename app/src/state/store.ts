@@ -4,7 +4,7 @@ import { nameAreas } from "../areaNames";
 import { exampleFor } from "../examples";
 import { geocoderFor, type Geocoder } from "../geocode";
 import { DATA_URL, DEFAULT_REGION } from "../config";
-import { decideRegion, loadIndex, loadManifest, pathFor, type RegionEntry, regionFromPath, rememberedRegion, rememberRegion, rememberRegionIfUnset } from "../data/region";
+import { decideRegion, loadIndex, startLevel, loadManifest, pathFor, type RegionEntry, regionFromPath, rememberedRegion, rememberRegion, rememberRegionIfUnset } from "../data/region";
 import { engineWorker } from "../worker/client";
 import { parseLegacyHash } from "./legacy";
 import { deleteSaved, loadSaved, type SavedSearch, saveSearch } from "./saved";
@@ -73,6 +73,8 @@ export interface AppState {
   regionPending: boolean;
   /** the region a row or a shape of "Where are you looking?" is pointed at (the list and the overview map light up together) */
   regionHover: string | null;
+  /** "Where are you looking?": null for the countries, or the country whose regions are shown */
+  regionLevel: string | null;
   manifest: RegionManifest | null;
   regionBase: string | null;
   regionError: string | null;
@@ -107,6 +109,8 @@ export interface AppState {
   init(): Promise<void>;
   /** Show "Where are you looking?" (from the info sheet, the back arrow, or a region that failed). */
   askRegion(): void;
+  /** Show the countries (null) or one country's regions, in the list and on the overview map. */
+  setRegionLevel(level: string | null): void;
   /** Answer it. A different region clears the search (with Undo); the same one changes nothing. */
   chooseRegion(id: string): Promise<void>;
   /**
@@ -298,6 +302,7 @@ export const useApp = create<AppState>((set, get) => {
     regionId: null,
     regionAsk: null,
     regionHover: null,
+    regionLevel: null,
     regionPending: mustWaitToKnow(),
     manifest: null,
     regionBase: null,
@@ -340,7 +345,7 @@ export const useApp = create<AppState>((set, get) => {
       set({ regions, regionPending: false });
       if (!id) {
         // nothing decides it and there's a choice: ask, as the first of four questions
-        set({ regionAsk: { from: "first", view: "search" }, wizard: { ...get().wizard, region: true } });
+        set({ regionAsk: { from: "first", view: "search" }, regionLevel: null, wizard: { ...get().wizard, region: true } });
         return;
       }
       // an address someone typed or followed is a choice; opening a shared link isn't
@@ -362,12 +367,18 @@ export const useApp = create<AppState>((set, get) => {
       set({
         regionAsk: { from: s.manifest ? "change" : "first", view: s.view },
         regionHover: null,
+        // changing from a state: its country's states, with it among them
+        regionLevel: s.manifest ? startLevel(s.regionId) : s.regionLevel,
         view: "search",
         sheet: null,
         regionError: null,
         // asked during the first-visit questions, it counts as one of them
         wizard: s.wizard.active ? { ...s.wizard, region: true } : s.wizard,
       });
+    },
+
+    setRegionLevel(level) {
+      set({ regionLevel: level, regionHover: null });
     },
 
     async chooseRegion(id) {

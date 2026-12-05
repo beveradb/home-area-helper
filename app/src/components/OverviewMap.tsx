@@ -11,7 +11,8 @@ import { Icon } from "./Icon";
  * opens the second level, that country with its parts, where a published state is pressed to
  * choose it. Pressing anywhere else says there is no map there yet. The list is the way for a
  * keyboard, a screen reader and a phone (where the map pane is hidden during the question), so
- * the picture is hidden from assistive technology, and its "All countries" button is for a pointer.
+ * the picture is hidden from assistive technology, and its "All countries" button is for a pointer
+ * (the list has its own). The level is the store's `regionLevel`: the list beside it shows the same.
  *
  * Drawn from `data/overview-map.json` (pipeline/scripts/make_overview_map.py: Natural Earth and
  * Census outlines, bundled; nothing is fetched from anywhere), loaded only when it is shown.
@@ -90,11 +91,6 @@ export function frameFor(data: OverviewData, shapes: [number, number, number, nu
   return [x0, y0, w, h];
 }
 
-/** The level the map opens at: the world, or, when changing from a state, that state's country. */
-export function startLevel(now: string | null): string | null {
-  return now && COUNTRIES[countryOf(now)] && now.includes("-") ? countryOf(now) : null;
-}
-
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 /** The view eased from where it was to where it is going (a level changed), or set at once. */
@@ -141,8 +137,9 @@ export function OverviewMap({ regions }: { regions: RegionEntry[] }) {
   const choose = useApp((s) => s.chooseRegion);
   // when changing region, the one you're in now
   const now = useApp((s) => (s.regionAsk?.from === "change" && s.manifest ? s.regionId : null));
-  // null: the world's countries; a country code: that country's parts
-  const [level, setLevel] = useState<string | null>(() => startLevel(now));
+  // null: the world's countries; a country code: that country's parts (shared with the list)
+  const level = useApp((s) => s.regionLevel);
+  const setLevel = useApp((s) => s.setRegionLevel);
   const box = useRef<HTMLDivElement>(null);
 
   // pressing a shape closes the question with the pointer still on it: no mouseleave comes
@@ -166,9 +163,10 @@ export function OverviewMap({ regions }: { regions: RegionEntry[] }) {
 
   const go = (to: string | null) => {
     setNote(null);
-    setHover(null);
     setLevel(to);
   };
+  // the list can change the level too: a note about the other level's land goes
+  useEffect(() => setNote(null), [level]);
 
   // a country split into regions, with at least one published: drawn whole at the first level
   const split = useMemo(
@@ -268,7 +266,7 @@ export function OverviewMap({ regions }: { regions: RegionEntry[] }) {
       )}
       <div className="overview-bar">
         {level && (
-          // for a pointer only: the list beside the map is the keyboard's way, and has every region
+          // for a pointer only: the list beside the map is the keyboard's way, with its own way back
           <button type="button" className="overview-back" tabIndex={-1} onClick={() => go(null)}>
             <Icon name="back" />
             All countries
