@@ -8,7 +8,12 @@ whole-country questions are in `docs/roadmap/05-new-regions.md` and the session 
 Two jobs, in this order: the picker first (small, and every new region lands in it), then the
 regions.
 
-## 1. A two-level region picker (Andrew, 2026-12-05)
+## 1. A two-level region picker (Andrew, 2026-12-05): done, app 2.13.0
+
+Shipped on 2026-12-05 (see that day's session record): the world's countries, then the USA's
+states; the list stays one level, grouped under "United States". A new region that is a US state
+lands in it with no picker work; a new country that is one region (the Netherlands) needs its
+shape in `regions` (`make_overview_map.py`), like Great Britain. The brief as written:
 "In future it'll probably make sense for the global view to only show countries, then if you
 select a country which has data split up by state (like the United States) then you'd see a second
 level region selection view zoomed in to show those states/sub-country regions on the map."

@@ -58,7 +58,7 @@ export function decideRegion(regions: RegionEntry[], from: { link: string | null
 }
 
 /** "us" for "us-sc": regions of one country are listed together. */
-const countryOf = (id: string) => id.split("-")[0];
+export const countryOf = (id: string) => id.split("-")[0];
 
 /** Regions of one country in a fixed order, whatever order they were published in: by name. */
 const byName = (a: RegionEntry, b: RegionEntry) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);

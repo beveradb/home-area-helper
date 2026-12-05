@@ -69,6 +69,10 @@ button:disabled { cursor: not-allowed; }
 .region-option > span:not(.now-tag) { flex: 1; }
 .region-option .flag { border-radius: 4px; }
 /* the region showing now, when the question is asked again: a quiet label, not a choice made */
+/* a country's regions under its name ("United States"): a label for the rows, not a question */
+.region-group { display: flex; flex-direction: column; gap: 0.6rem; }
+.region-group + .option, .option + .region-group { margin-top: 0.5rem; }
+.card .region-group h3 { margin: 0 0 -0.15rem 0.25rem; font-size: var(--t1); font-weight: 700; color: var(--ink-2); }
 .now-tag { flex: none; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--card); color: var(--ink-2); font-size: var(--t1); font-weight: 700; }
 .keep-region { margin-top: 0.75rem; }
 .suggestions li.s-group { flex-direction: row; align-items: center; gap: 0.5rem; }
@@ -122,9 +126,21 @@ button:disabled { cursor: not-allowed; }
 .overview-region[data-hover], .overview-region:hover { fill-opacity: 1; fill: var(--action-press); stroke-width: 2.5; }
 /* the region you're in, when changing: an ink ring reports where you are (ink, not indigo) */
 .overview-region[data-now] { stroke: var(--ink); stroke-width: 2.5; }
+/* the country you're in: the white edge only (its parts are what you choose there) */
+.overview-region[data-country] { stroke-width: 1.5; }
+.overview-bar {
+  position: absolute; left: 12px; top: 12px; right: 12px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  pointer-events: none;
+}
+.overview-back {
+  pointer-events: auto; display: inline-flex; align-items: center; gap: 0.3rem; min-height: 44px; padding: 0 1rem 0 0.6rem;
+  border: 0; border-radius: 999px; background: #fff; color: var(--action); font: inherit; font-size: var(--t1); font-weight: 700;
+  cursor: pointer; box-shadow: 0 2px 8px -2px rgba(42, 34, 51, 0.35);
+}
+.overview-back:hover { background: var(--action-soft); }
 .overview-caption {
-  position: absolute; left: 12px; top: 12px; margin: 0; padding: 0.55rem 0.95rem; border-radius: 999px;
-  max-width: calc(100% - 24px); overflow-wrap: anywhere;
+  margin: 0; padding: 0.55rem 0.95rem; border-radius: 999px;
+  max-width: 100%; overflow-wrap: anywhere;
   background: var(--ink); color: #fff; font-size: var(--t1); font-weight: 700; pointer-events: none;
   box-shadow: 0 2px 8px -2px rgba(42, 34, 51, 0.35);
 }

@@ -74,6 +74,16 @@ export const REGIONS: Record<string, { path: string; blurb: string; home?: [numb
   },
 };
 
+/**
+ * Countries whose regions are parts of them (a US state is "us-sc"), rather than the country
+ * itself (Great Britain is "gb"). On a desktop, "Where are you looking?" shows the world's
+ * countries first, and pressing one of these opens a second view of its parts; the list groups
+ * their regions under the country's name. `part` names one of them, for "maps of 3 states".
+ */
+export const COUNTRIES: Record<string, { name: string; part: string }> = {
+  us: { name: "United States", part: "state" },
+};
+
 /** localStorage key for the region last chosen. */
 export const REGION_KEY = "homearea.region";
 

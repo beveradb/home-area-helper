@@ -1,13 +1,30 @@
 import { useEffect, useMemo } from "react";
-import { REGIONS } from "../config";
-import { browserTimeZone, guessRegion, orderRegions } from "../data/region";
+import { COUNTRIES, REGIONS } from "../config";
+import { browserTimeZone, countryOf, guessRegion, orderRegions, type RegionEntry } from "../data/region";
 import { useApp } from "../state/store";
 import { Flag } from "./Flag";
 import { Icon } from "./Icon";
+import { lit } from "./OverviewMap";
+
+/**
+ * The rows in groups: a country split into regions (the USA) gets its name as a heading over its
+ * regions; a country that is one region (Great Britain) is a row of its own.
+ */
+export function groupRegions(ordered: RegionEntry[]): { country: string | null; regions: RegionEntry[] }[] {
+  const out: { country: string | null; regions: RegionEntry[] }[] = [];
+  for (const r of ordered) {
+    const c = r.id.includes("-") && COUNTRIES[countryOf(r.id)] ? countryOf(r.id) : null;
+    const last = out[out.length - 1];
+    if (c && last?.country === c) last.regions.push(r);
+    else out.push({ country: c, regions: [r] });
+  }
+  return out;
+}
 
 /**
  * "Where are you looking?": one row per published region, the likeliest first (guessed from
- * the browser's time zone, with no network call). Tapping a row moves on, like step 1.
+ * the browser's time zone, with no network call), a country's regions under its name. Tapping a
+ * row moves on, like step 1. One level, whatever the map beside it shows: one tap to any region.
  */
 export function RegionStep() {
   const regions = useApp((s) => s.regions);
@@ -38,31 +55,41 @@ export function RegionStep() {
         <p className="lede">Choose where you’re house-hunting. We have maps for these places so far.</p>
       )}
       <div className="options">
-        {ordered.map((r) => (
-          <button
-            key={r.id}
-            className="option region-option"
-            data-hover={hover === r.id ? "1" : undefined}
-            onClick={() => void choose(r.id)}
-            onMouseEnter={() => useApp.setState({ regionHover: r.id })}
-            onMouseLeave={() => useApp.setState({ regionHover: null })}
-            onFocus={() => useApp.setState({ regionHover: r.id })}
-            onBlur={() => useApp.setState({ regionHover: null })}
-            aria-describedby={changing && r.id === current ? "region-now" : undefined}
-          >
-            <Flag region={r.id} width={36} />
-            <span>
-              {r.name}
-              {REGIONS[r.id]?.blurb && <small>{REGIONS[r.id].blurb}</small>}
-            </span>
-            {changing && r.id === current && (
-              <span className="now-tag" id="region-now">
-                Now
+        {groupRegions(ordered).map(({ country, regions: rows }) => {
+          const buttons = rows.map((r) => (
+            <button
+              key={r.id}
+              className="option region-option"
+              data-hover={lit(hover, r.id) ? "1" : undefined}
+              onClick={() => void choose(r.id)}
+              onMouseEnter={() => useApp.setState({ regionHover: r.id })}
+              onMouseLeave={() => useApp.setState({ regionHover: null })}
+              onFocus={() => useApp.setState({ regionHover: r.id })}
+              onBlur={() => useApp.setState({ regionHover: null })}
+              aria-describedby={changing && r.id === current ? "region-now" : undefined}
+            >
+              <Flag region={r.id} width={36} />
+              <span>
+                {r.name}
+                {/* under its country's heading, "United States" would say it twice */}
+                {!country && REGIONS[r.id]?.blurb && <small>{REGIONS[r.id].blurb}</small>}
               </span>
-            )}
-            <Icon name="next" />
-          </button>
-        ))}
+              {changing && r.id === current && (
+                <span className="now-tag" id="region-now">
+                  Now
+                </span>
+              )}
+              <Icon name="next" />
+            </button>
+          ));
+          if (!country) return buttons;
+          return (
+            <div key={country} className="region-group" role="group" aria-labelledby={`region-group-${country}`}>
+              <h3 id={`region-group-${country}`}>{COUNTRIES[country].name}</h3>
+              {buttons}
+            </div>
+          );
+        })}
       </div>
       {/* opened to change region: a way back that changes nothing */}
       {changing && now && current && (

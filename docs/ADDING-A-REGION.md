@@ -66,6 +66,13 @@ Add the region to `REGIONS` in `app/src/config.ts` (its path and the small line 
 and draw its flag in `app/src/components/Flag.tsx` (a US state uses the state flag; see
 DESIGN.md "Flags"). Without a flag the region still works and shows its name alone.
 
+On a desktop, "Where are you looking?" shows a map of countries first (`OverviewMap.tsx`). A US
+state needs nothing more: its shape is already in `app/src/data/overview-map.json`, and it appears
+under the USA. A country that is one region (the Netherlands) needs its shape in that file's
+`regions` (`pipeline/scripts/make_overview_map.py`, as Great Britain's is). A country split into
+regions (Germany by Land, say) needs an entry in `COUNTRIES` (`config.ts`), its parts' shapes and
+its own `countries` entry in the script: the USA's is the template.
+
 ## 5. Property portals
 
 Portal URL builders live in `engine/src/portals.ts`; a region lists the ones it supports in
@@ -144,7 +151,8 @@ and measuring search.
    `app/src/examples.ts` with its picture (`app/src/assets/README.md`). The state's name and
    abbreviation reach the search from the manifest (`geocode.state`, passed by the region
    module's `build_manifest`): nothing in `geocode.ts` names a state. The region question
-   orders states by name.
+   lists states by name under "United States", and the overview map's USA level draws the new
+   state with no change there.
 8. **Listings:** add the region to `REGIONS` in `listings/hah_listings/config.py` (bbox,
    sources, Redfin's market slug: the state's name in lower case with hyphens, confirmed for
    both Carolinas), with a test; confirm the slug with at most three requests from hf2 (a

@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { afterEach, describe, expect, it, vi } from "vitest";
 import data from "../data/overview-map.json";
 import { useApp } from "../state/store";
-import { frameFor, OverviewMap, type OverviewData, pathBounds, project, shapeFor } from "./OverviewMap";
+import { frameFor, lit, OverviewMap, type OverviewData, pathBounds, project, shapeFor, startLevel } from "./OverviewMap";
 
 const map = data as unknown as OverviewData;
 const box = (w: number, s: number, e: number, n: number) => [w, s, e, n] as [number, number, number, number];
@@ -21,6 +21,18 @@ describe("the overview map's data", () => {
     const names = map.land.map(([n]) => n);
     expect(names).toEqual(expect.arrayContaining(["France", "Germany", "Mexico", "Canada", "Ireland"]));
     expect(names).not.toContain("United States of America");
+  });
+
+  it("has the USA whole, for the first level, and the view of its 48 contiguous states", () => {
+    const [d, frame] = map.countries.us;
+    expect(d).toMatch(/^M-?\d/);
+    const [x0, y0, x1, y1] = frame;
+    const [wx, ny] = project(-124.8, 49.4); // Cape Flattery-ish, the north-west corner
+    const [ex, sy] = project(-66.9, 24.5); // Maine's east, the Keys' south
+    expect(Math.abs(x0 - wx)).toBeLessThan(10);
+    expect(Math.abs(y0 - ny)).toBeLessThan(10);
+    expect(Math.abs(x1 - ex)).toBeLessThan(10);
+    expect(Math.abs(y1 - sy)).toBeLessThan(10);
   });
 
   it("stays small: it is bundled", () => {
@@ -65,61 +77,128 @@ describe("frameFor", () => {
   });
 });
 
-describe("OverviewMap", () => {
-  afterEach(() => useApp.setState({ regionHover: null }));
+describe("lit and startLevel", () => {
+  it("lights a region for itself or its whole country", () => {
+    expect(lit("us-sc", "us-sc")).toBe(true);
+    expect(lit("country:us", "us-tx")).toBe(true);
+    expect(lit("country:us", "gb")).toBe(false);
+    expect(lit("gb", "us-sc")).toBe(false);
+    expect(lit(null, "gb")).toBe(false);
+  });
 
-  it("draws the published regions, chooses one when pressed, and says where there is no map yet", async () => {
+  it("opens at the world, or at the country of the state you're changing from", () => {
+    expect(startLevel(null)).toBeNull();
+    expect(startLevel("gb")).toBeNull();
+    expect(startLevel("us-sc")).toBe("us");
+  });
+});
+
+describe("OverviewMap", () => {
+  afterEach(() => useApp.setState({ regionHover: null, manifest: null, regionId: null, regionAsk: null }));
+  const stateAt = (c: HTMLElement, id: string) => c.querySelector(`[data-region="${id}"]`)!;
+  const landNamed = (c: HTMLElement, name: string) => [...c.querySelectorAll(".overview-land")].find((p) => p.getAttribute("d") === map.land.find(([n]) => n === name)![1])!;
+
+  it("shows countries first: Great Britain chosen at once, the USA opening its states", async () => {
     const chooseRegion = vi.fn(async () => {});
     useApp.setState({ chooseRegion, regionHover: null });
     const { container } = render(<OverviewMap regions={regions} />);
-    await waitFor(() => expect(container.querySelectorAll(".overview-region")).toHaveLength(3));
+    await waitFor(() => expect(container.querySelector('[data-country="us"]')).not.toBeNull());
     expect(container.querySelector(".overview")).toHaveAttribute("aria-hidden", "true"); // the list is the accessible way
+    expect(container.querySelector(".overview")).toHaveAttribute("data-level", "world");
+    // the world: Great Britain and the USA, no states
+    expect([...container.querySelectorAll(".overview-region")].map((p) => p.getAttribute("data-region") ?? p.getAttribute("data-country"))).toEqual(["us", "gb"]);
+    expect(stateAt(container, "us-sc")).toBeNull();
     expect(screen.getByText("Press a highlighted place to start there")).toBeInTheDocument();
+    expect(screen.queryByText("All countries")).not.toBeInTheDocument();
 
-    const sc = container.querySelector('[data-region="us-sc"]')!;
-    fireEvent.mouseEnter(sc);
-    expect(useApp.getState().regionHover).toBe("us-sc");
+    const us = container.querySelector('[data-country="us"]')!;
+    fireEvent.mouseEnter(us);
+    expect(useApp.getState().regionHover).toBe("country:us");
+    expect(screen.getByText("United States: maps of 2 states")).toBeInTheDocument();
+    fireEvent.click(landNamed(container, "France"));
+    fireEvent.mouseLeave(us);
+    expect(screen.getByText("No map of France yet")).toBeInTheDocument();
+    // Alaska is apart from the 48 states' shape: land, and says so
+    fireEvent.click([...container.querySelectorAll(".overview-land")].find((p) => p.getAttribute("d") === map.states.AK[1])!);
+    expect(screen.getByText("No map of Alaska yet")).toBeInTheDocument();
+
+    fireEvent.click(us);
+    expect(chooseRegion).not.toHaveBeenCalled();
+    await waitFor(() => expect(stateAt(container, "us-sc")).not.toBeNull());
+    expect(container.querySelector(".overview")).toHaveAttribute("data-level", "us");
+    expect(container.querySelector('[data-country="us"]')).toBeNull();
+    expect(screen.getByText("Press a highlighted state to start there")).toBeInTheDocument();
+    // the states that aren't regions are land, each saying so
+    expect(container.querySelectorAll(".overview-land").length).toBe(map.land.length + Object.keys(map.states).length - 2);
+    const ohio = [...container.querySelectorAll(".overview-land")].find((p) => p.getAttribute("d") === map.states.OH[1])!;
+    fireEvent.click(ohio);
+    expect(screen.getByText("No map of Ohio yet")).toBeInTheDocument();
+    fireEvent.mouseEnter(stateAt(container, "us-sc"));
     expect(screen.getByText("South Carolina")).toBeInTheDocument();
-    fireEvent.click(sc);
+    fireEvent.click(stateAt(container, "us-sc"));
     expect(chooseRegion).toHaveBeenCalledWith("us-sc");
 
-    fireEvent.mouseLeave(sc);
-    const france = [...container.querySelectorAll(".overview-land")].find((p) => p.getAttribute("d") === map.land.find(([n]) => n === "France")![1])!;
-    fireEvent.click(france);
-    expect(screen.getByText("No map of France yet")).toBeInTheDocument();
-    // a state that isn't a region is land like any other
-    expect(container.querySelectorAll(".overview-land").length).toBe(map.land.length + Object.keys(map.states).length - 2);
+    // and back to the world
+    fireEvent.click(screen.getByText("All countries"));
+    await waitFor(() => expect(container.querySelector('[data-country="us"]')).not.toBeNull());
+    expect(stateAt(container, "us-sc")).toBeNull();
+    fireEvent.click(stateAt(container, "gb"));
+    expect(chooseRegion).toHaveBeenCalledWith("gb");
   });
 
-  it("lights up the region whose row is pointed at in the list", async () => {
+  it("the back button is for a pointer: the list beside it is the keyboard's way", async () => {
     useApp.setState({ chooseRegion: vi.fn(async () => {}) });
     const { container } = render(<OverviewMap regions={regions} />);
-    await waitFor(() => expect(container.querySelector('[data-region="gb"]')).not.toBeNull());
+    await waitFor(() => expect(container.querySelector('[data-country="us"]')).not.toBeNull());
+    fireEvent.click(container.querySelector('[data-country="us"]')!);
+    expect(screen.getByText("All countries").closest("button")).toHaveAttribute("tabindex", "-1");
+  });
+
+  it("a country with no published region is land like any other", async () => {
+    useApp.setState({ chooseRegion: vi.fn(async () => {}) });
+    const { container } = render(<OverviewMap regions={[regions[0]]} />);
+    await waitFor(() => expect(stateAt(container, "gb")).not.toBeNull());
+    expect(container.querySelector('[data-country="us"]')).toBeNull();
+    fireEvent.click([...container.querySelectorAll(".overview-land")].find((p) => p.getAttribute("d") === map.countries.us[0])!);
+    expect(screen.getByText("No map of United States yet")).toBeInTheDocument();
+  });
+
+  it("lights up the shape whose row is pointed at in the list: a state lights its country at the first level", async () => {
+    useApp.setState({ chooseRegion: vi.fn(async () => {}) });
+    const { container } = render(<OverviewMap regions={regions} />);
+    await waitFor(() => expect(stateAt(container, "gb")).not.toBeNull());
     act(() => useApp.setState({ regionHover: "gb" }));
-    expect(container.querySelector('[data-region="gb"]')).toHaveAttribute("data-hover", "1");
+    expect(stateAt(container, "gb")).toHaveAttribute("data-hover", "1");
     expect(screen.getByText("Great Britain")).toBeInTheDocument();
+    act(() => useApp.setState({ regionHover: "us-nc" }));
+    expect(container.querySelector('[data-country="us"]')).toHaveAttribute("data-hover", "1");
+    expect(screen.getByText("North Carolina")).toBeInTheDocument();
   });
 
   it("forgets the shape pointed at once it's gone: pressing one closes the question under the pointer", async () => {
     useApp.setState({ chooseRegion: vi.fn(async () => {}) });
     const { container, unmount } = render(<OverviewMap regions={regions} />);
-    await waitFor(() => expect(container.querySelector('[data-region="us-sc"]')).not.toBeNull());
-    fireEvent.mouseEnter(container.querySelector('[data-region="us-sc"]')!);
-    expect(useApp.getState().regionHover).toBe("us-sc");
+    await waitFor(() => expect(stateAt(container, "gb")).not.toBeNull());
+    fireEvent.mouseEnter(stateAt(container, "gb"));
+    expect(useApp.getState().regionHover).toBe("gb");
     unmount();
     expect(useApp.getState().regionHover).toBeNull();
   });
 
-  it("rings the region you're in when you're changing it, and none on a first visit", async () => {
+  it("changing from a state: opens at its country, with that state ringed; none ringed on a first visit", async () => {
     useApp.setState({ chooseRegion: vi.fn(async () => {}), manifest: { id: "us-sc" } as never, regionId: "us-sc", regionAsk: { from: "change", view: "search" } });
     const { container, unmount } = render(<OverviewMap regions={regions} />);
-    await waitFor(() => expect(container.querySelector('[data-region="us-sc"]')).not.toBeNull());
-    expect(container.querySelector('[data-region="us-sc"]')).toHaveAttribute("data-now", "1");
-    expect(container.querySelector('[data-region="gb"]')).not.toHaveAttribute("data-now");
+    await waitFor(() => expect(stateAt(container, "us-sc")).not.toBeNull());
+    expect(stateAt(container, "us-sc")).toHaveAttribute("data-now", "1");
+    expect(stateAt(container, "us-nc")).not.toHaveAttribute("data-now");
+    // at the world, the ring is on the whole country
+    fireEvent.click(screen.getByText("All countries"));
+    await waitFor(() => expect(container.querySelector('[data-country="us"]')).toHaveAttribute("data-now", "1"));
+    expect(stateAt(container, "gb")).not.toHaveAttribute("data-now");
     unmount();
     useApp.setState({ manifest: null, regionId: null, regionAsk: { from: "first", view: "search" } });
     const first = render(<OverviewMap regions={regions} />);
-    await waitFor(() => expect(first.container.querySelector('[data-region="us-sc"]')).not.toBeNull());
+    await waitFor(() => expect(stateAt(first.container, "gb")).not.toBeNull());
     expect(first.container.querySelectorAll("[data-now]")).toHaveLength(0);
   });
 });

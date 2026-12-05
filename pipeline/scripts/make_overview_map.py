@@ -11,7 +11,9 @@ shape is already in `states`, under its USPS code):
     uv run python scripts/make_overview_map.py gb us-sc us-nc us-tx us-ca  # a new region's outline too
 
 Shapes: `land` is every country but the USA (name, path), `states` every US state (USPS code ->
-name, path), `regions` the regions that aren't a whole US state (id -> path). Paths are SVG, in
+name, path), `regions` the regions that aren't a whole US state (id -> path), and `countries` the
+countries split into regions, for the picker's first level (code -> [the country's path, the
+view of its second level: [x0, y0, x1, y1]]): for the USA, the 48 contiguous states. Paths are SVG, in
 map units: x = 10 × longitude, y = 10 × the Mercator latitude in degrees (north is negative),
 so a degree of longitude is 10 units everywhere; whole units, relative moves (`l`).
 """
@@ -160,15 +162,22 @@ def main() -> None:
         d = path(projected(g), TOL_LAND, 30.0)
         if d:
             land.append([name, d])
-    states = {}
+    states, contiguous = {}, []
     for fips, geom in census_states().items():
         if fips not in USPS:
             continue  # Puerto Rico and the territories
         g = make_valid(geom).intersection(frame)
         shapes[f"us-{USPS[fips].lower()}"] = make_valid(geom)
+        if USPS[fips] not in ("AK", "HI"):
+            contiguous.append(projected(g))
         d = path(projected(g), TOL_FINE, 0.5)
         if d:
             states[USPS[fips]] = [STATE_NAMES[USPS[fips]], d]
+    # the 48 contiguous states as one shape (no lines between them), and the view they're seen in;
+    # Alaska and Hawaii are apart from it, and drawn as states (the app draws a state outside the view)
+    lower48 = unary_union(contiguous)
+    us = path(lower48, TOL_LAND, 30.0)  # seen only at world scale
+    countries_ = {"us": [us, [round(v) for v in lower48.bounds]]}
     x0, y1 = project(FRAME[0], FRAME[1])
     x1, y0 = project(FRAME[2], FRAME[3])
     data = {
@@ -179,6 +188,7 @@ def main() -> None:
         "land": land,
         "states": states,
         "regions": regions,
+        "countries": countries_,
     }
     OUT.write_text(json.dumps(data, separators=(",", ":")) + "\n")
     print(f"{OUT}: {OUT.stat().st_size / 1024:.0f} kB; {len(land)} countries, {len(states)} states, regions {sorted(regions)}")
