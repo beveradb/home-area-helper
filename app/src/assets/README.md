@@ -22,6 +22,10 @@
   walkable: lower and Midtown Manhattan, Dumbo and Williamsburg over the East River), taken
   2026-12-05 from the us-ny data build of that day, in the same way and at the same size. Map
   data © OpenStreetMap contributors; basemap by Protomaps.
+- `example-us-ca.jpg`: the same for California (20 minute bike ride to UC Berkeley, very
+  walkable: Berkeley from Albany down to Emeryville), taken 2026-12-05 from the us-ca data build
+  of that day, in the same way and at the same size. Map data © OpenStreetMap contributors;
+  basemap by Protomaps.
 
 To retake one without the live site: serve the build (`docs/ADDING-A-REGION.md`, step 6), run
 the app against it on its own port (`VITE_DATA_URL=http://localhost:<port> npx vite --port 5180`),

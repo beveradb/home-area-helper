@@ -105,9 +105,13 @@ and measuring search.
    block-group boundaries and the Census address ranges for its counties (a minute or two the
    first time). To find: **the state's address points**. Read OpenAddresses' source JSON for
    the state (`sources/us/<st>/statewide.json`) to learn who publishes them and where, then go
-   to the publisher for the current file and its terms. If the terms need a decision (South
-   Carolina's "no commercial solicitation"), ask Andrew before building; if there is no bulk
-   file, ship on OSM and the Census ranges and say so.
+   to the publisher for the current file and its terms. Terms don't need a decision: Andrew's
+   rule (2026-12-05) is to use every source we can reasonably reach, recording its terms in
+   `DATA-SOURCES.md`. **If the state has no statewide file** (California), use OpenAddresses'
+   county and city sources: `scripts/make_openaddresses_csv.py <st> <fips>` (needs
+   `OPENADDRESSES_API_KEY` from the repo's `.env`) makes one CSV, read with
+   `AddressPoints(schema="nena-csv")`; hold out two counties by its `County` column. A register
+   with its own field names (New York's SAM) is read as NENA through `aliases`.
 2. **Extent.** The state plus about 30 miles. If the state is roughly a rectangle, a `bbox` is
    enough (South Carolina). If its rectangle takes in cities far from the state line (North
    Carolina's holds Atlanta and Columbia; Texas's half of Louisiana and much of Mexico), give

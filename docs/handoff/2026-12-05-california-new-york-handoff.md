@@ -44,6 +44,11 @@ What to design (use `/ux`, Impeccable `shape` first):
 
 ## 2. California and New York
 
+**California: done too, 2026-12-05 (app 2.16.0, data `us-ca/2026-12-05`)**, from OpenAddresses
+with Andrew's account and his rule to use every reachable source (`docs/DATA.md` "California").
+The notes below on NAD and county services were the plan before that, kept for the record. Next
+in Andrew's order: the Netherlands.
+
 **New York: done, 2026-12-05 (app 2.15.0, data `us-ny/2026-12-05`).** See `docs/DATA.md` "New
 York" and `docs/ACCURACY.md`. **California: next**, and its address points need care: there is no
 statewide file. The research (rows and terms checked on each publisher's service) is in

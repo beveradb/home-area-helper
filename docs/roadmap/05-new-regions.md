@@ -27,8 +27,11 @@ version as stored. Details: `docs/DATA.md` "Texas", `docs/ACCURACY.md`.
 points are the state's SAM file (6.6M, CC0, New York City included), read as NENA through field
 aliases; the corpus scores 92% first right (OSM's own addresses are rich there). Its named
 searches found three ranking faults that applied everywhere ("…, New York" dropped as the state,
-a name matched through its state's words, towns over the state line given as context). California
-waits on its address points: no statewide file (`docs/DATA-SOURCES.md`, "California address points").
+a name matched through its state's words, towns over the state line given as context). 
+**California** (`us-ca`, `/us/ca`) followed on the same day, the third of the ten. It has no
+statewide address register: Andrew's OpenAddresses account gave all 112 county and city sources
+(15.0M points after repeats; `scripts/make_openaddresses_csv.py`), and his rule is to use every
+reachable source whatever its terms. The corpus scores 90% first right. Next: the Netherlands.
 
 The architecture supports it (region adapters plus a manifest the app reads); the adapter
 contract is in `docs/ADDING-A-REGION.md`.

@@ -354,7 +354,7 @@ test.describe("A nurse starting at Mount Sinai Hospital in East Harlem, who bike
 });
 
 // California (2026-12-05). Needs `us-ca` on the data host: fails until it is published.
-test.describe("A teacher moving to Los Angeles for a job at a school near USC, who drives", () => {
+test.describe("A teacher moving to Los Angeles for a job downtown, who drives", () => {
   test.use({ timezoneId: "America/Los_Angeles" });
 
   test("is asked where, picks California, pastes the school's address, drives 30 minutes, and checks Pasadena", async ({ page }) => {

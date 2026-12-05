@@ -306,6 +306,33 @@ Named searches (`search.data.test.ts`) found three things, fixed for every regio
 The live corpora of the other four regions were unchanged by the two search fixes (GB 87%, SC
 90%, NC 84%, TX 72%). The context fix takes effect at each region's next build.
 
+### 2026-12-05: California's first build
+
+California (`us-ca`) on a key of 880 cases (`app/corpus/search/us-ca.jsonl`): 600 addresses from
+OpenAddresses' sources in the two counties held out of the index (Solano: Vallejo, Fairfield;
+Shasta: Redding, rural), 240 place cases from the Census place gazetteer, 40 ZIP codes.
+
+| California, local build of 2026-12-05 | First result right | In the first five | Empty | Median distance |
+|---|---|---|---|---|
+| Google's pasted address (150) | 93% | 95% | 1 | 0.04 km |
+| Address with town (150) | 92% | 93% | 1 | 0.04 km |
+| Typed without commas (150) | 86% | 89% | 5 | 0.05 km |
+| Number and street only (150; first five) | 83% | 83% | 1 | 0.07 km |
+| ZIP codes (40) | 100% | 100% | 0 | 0 km |
+| Cities, towns and villages, bare (80; first five) | 99% | 99% | 0 | 1.2 km |
+| …with ", CA" (80) | 91% | 99% | 0 | 1.2 km |
+| Census-designated places, bare (40; first five) | 90% | 90% | 0 | 1.42 km |
+| …with ", CA" (40) | 75% | 90% | 0 | 1.42 km |
+| **All (880)** | **90%** | **92%** | 8 | 0.09 km |
+
+On 600 addresses from the other counties (`reference/us-ca.jsonl`, in the index, an upper bound)
+first result right is 99%. The named searches found one fault for every region: **"Orange
+County" found the city of Orange first** (the city's county gave it the word "county"); the rule
+for named things (a name must hold every word typed with it before any comma) now applies to
+places too, with the words after a comma passed through (they had been dropped before the place
+search, which is what broke Great Britain's "Village, County" cases on the first try). The other
+regions' corpora are unchanged by it (GB 87%, SC 90%, NC 84%, TX 72%, NY 92% on live data).
+
 ## Tuning history
 
 Tuning lives in `pipeline/hah/regions/gb_tuning.json` (copied into the manifest) and was
