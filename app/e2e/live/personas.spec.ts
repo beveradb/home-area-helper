@@ -60,9 +60,10 @@ test.describe("Andrew: moving from Britain to Columbia, bikes to the Welsh Human
   test("pastes the building's Google address, wants walkable lower-hardship areas within 20 minutes, and checks his own street", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Where are you looking?" })).toBeVisible();
-    // the Americas: the US states first (the clock can't say which), Great Britain after them
-    await expect(page.locator(".option").first()).toContainText(/Carolina/);
+    // the Americas: the USA first (the clock can't say which state), Great Britain after it
+    await expect(page.locator(".option").first()).toContainText("United States");
     await expect(page.locator(".option").last()).toContainText("Great Britain");
+    await page.getByRole("button", { name: /United States/ }).click();
     await page.getByRole("button", { name: /South Carolina/ }).click();
     await page.getByRole("button", { name: /Yes, one place/ }).click();
     await choose(page, place(page), "John R. Welsh Humanities Building, 1620 College St, Columbia, SC 29208", /Welsh Humanities/);
@@ -91,12 +92,15 @@ test.describe("A researcher moving to Durham for a job at Duke University Hospit
   test("is asked where, picks North Carolina, pastes the hospital's address, bikes 20 minutes, and checks Ninth Street", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Where are you looking?" })).toBeVisible();
-    // the US states before Great Britain, in a fixed order (by name)
+    // the USA before Great Britain; then its states, in a fixed order (by name)
     const options = page.locator(".option");
+    await expect(options.first()).toContainText("United States");
+    await expect(options.last()).toContainText("Great Britain");
+    await options.first().click();
+    await expect(page.getByRole("heading", { name: "Where in the United States?" })).toBeVisible();
     await expect(options.first()).toContainText("North Carolina");
-    const names = (await options.allTextContents()).map((t) => t.replace(/United States|England, Scotland and Wales/, "").trim());
+    const names = (await options.allTextContents()).map((t) => t.trim());
     expect(names.indexOf("South Carolina")).toBe(1);
-    expect(names.at(-1)).toBe("Great Britain");
     await options.nth(0).click();
     await expect(page).toHaveURL(/\/us\/nc/);
     await page.getByRole("button", { name: /Yes, one place/ }).click();
@@ -293,6 +297,7 @@ test.describe("A nurse moving to Houston for a job at Houston Methodist Hospital
   test("is asked where, picks Texas, pastes the hospital's address, drives 20 minutes, and checks Rice Village", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Where are you looking?" })).toBeVisible();
+    await page.locator(".option", { hasText: "United States" }).click();
     await page.locator(".option", { hasText: "Texas" }).click();
     await expect(page).toHaveURL(/\/us\/tx/);
     await page.getByRole("button", { name: /Yes, one place/ }).click();
