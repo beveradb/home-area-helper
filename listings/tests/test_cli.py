@@ -1,3 +1,4 @@
+import json
 import respx
 
 from conftest import fixture_text
@@ -101,3 +102,14 @@ async def test_probe_rentcast_needs_its_key(monkeypatch, capsys):
     assert sale.calls.last.request.url.params["bedrooms"] == "2:*"
     out = capsys.readouterr().out
     assert "buy: 3 homes, 2 inside the box, capped=False" in out and "rc-probe-key" not in out
+
+
+def test_more_and_extra_reach_the_url(monkeypatch, capsys):
+    import respx as _respx
+    from hah_listings import cli
+
+    with _respx.mock:
+        route = _respx.get("https://www.redfin.com/stingray/api/gis").respond(200, text="{}&&" + json.dumps({"payload": {"homes": []}}))
+        assert cli.main(["probe", "redfin", "--channel", "buy", "--more", "garage=true", "--extra", "time_on_market_range=7-"]) == 0
+    url = str(route.calls[0].request.url)
+    assert "gar=true" in url and "time_on_market_range=7-" in url

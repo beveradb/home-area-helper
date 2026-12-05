@@ -1398,27 +1398,6 @@
    }
   },
   {
-   "id": "priceReduced",
-   "label": "Price reduced",
-   "kind": "flag",
-   "section": "listing",
-   "channels": [
-    "buy"
-   ],
-   "sources": [
-    "redfin"
-   ],
-   "tag": "priceReduced",
-   "complete": false,
-   "up": {
-    "redfin": {
-     "buy": {
-      "true": "rd=1"
-     }
-    }
-   }
-  },
-  {
    "id": "maxDays",
    "label": "On the market, at most",
    "kind": "max",

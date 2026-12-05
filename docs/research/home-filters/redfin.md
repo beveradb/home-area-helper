@@ -142,3 +142,28 @@ Each should still be pushed upstream when the param is confirmed, because of the
 ## Samples saved
 - `redfin_rent_sample.json` — 3 apartments + 1 house + 1 condo from the live Austin responses (phones/emails redacted).
 - `redfin_sale_sample.json` — copy of the repo sale fixture (not live; see above).
+
+## Buy filters: names from Redfin's own JavaScript, values probed from hf2 (2026-12-05)
+
+The search page's bundles (`ssl.cdn-redfin.com/bundles/customer-pages-map-dp/*.js`, fetched once, no
+searches) list every sale search parameter: `min_year_built`, `max_year_built`, `min_parcel_size`,
+`max_parcel_size`, `min_stories`, `max_stories`, `gar`, `pkg`, `hoa`, `time_on_market_range`, `pool`,
+`pool_types`, `basement_types`, `ac`, `wd`, `fireplace`, `wf`, `view`, `open_house`, `rd`, `excl_ar`,
+`excl_ss`, `excl_ll`, `elevator`, `green`, `accessible`, `primary_bed_on_main`, `guest_house`,
+`rv_parking`, `pets_allowed`, `walk_score`, `bike_score`, `transit_score`, `school_rating`, and
+`ft` (words in the remarks).
+
+Probed from hf2 with `cli probe --more/--extra`, one Austin cell (-97.75,30.25 to -97.70,30.30), 15 s
+apart, 11 requests, no refusals:
+
+| Parameter | Result |
+|---|---|
+| none | 350 homes, capped |
+| `gar=true` | 321, uncapped; 305 say they have a garage |
+| `hoa=0` | 222, uncapped; none has an HOA fee |
+| `min_year_built=2010` | built 2010 to 2027 |
+| `time_on_market_range=7-` | days on market 6 to 195 (so `N-` is "at least N"); "at most" not probed, applied by us |
+| `ft=pool` | 219, uncapped |
+| `open_house=1` | 51, every one with an open house |
+| `excl_ar=true` | no change (no 55+ community in the cell): inconclusive, kept |
+| `rd=1` | no change: dropped (no "price reduced" filter) |

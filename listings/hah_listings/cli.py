@@ -9,7 +9,10 @@ from __future__ import annotations
 import argparse
 import asyncio
 import importlib
+import json
 import sys
+from collections import Counter
+from urllib.parse import quote
 from pathlib import Path
 from typing import Awaitable, Callable
 
@@ -37,7 +40,31 @@ def _parser() -> argparse.ArgumentParser:
     probe.add_argument("--max-price", type=float)
     probe.add_argument("--min-beds", type=int)
     probe.add_argument("--max-beds", type=int)
+    probe.add_argument("--more", action="append", default=[], metavar="ID=JSON", help="a filters.json filter, e.g. garage=true")
+    probe.add_argument("--extra", action="append", default=[], metavar="NAME=VALUE", help="a raw parameter added to the URL (redfin)")
     return parser
+
+
+def _more(pairs: list[str]) -> dict | None:
+    out = {}
+    for p in pairs:
+        k, _, v = p.partition("=")
+        try:
+            out[k] = json.loads(v)
+        except ValueError:
+            out[k] = v
+    return out or None
+
+
+def summary(homes) -> list[str]:
+    """What the homes say about the fields filters use, to see whether a filter took."""
+    tags = Counter(t for h in homes for t in (h.tags or ()))
+    lines = [f"  tags: {dict(tags.most_common(20))}"]
+    for name in ("yearBuilt", "hoa", "stories", "lotSqft", "sqft", "daysOnMarket", "garage", "parking", "baths"):
+        vals = sorted(v for h in homes if (v := getattr(h, name)) is not None)
+        if vals:
+            lines.append(f"  {name}: {len(vals)} known, {vals[0]:g} to {vals[-1]:g}")
+    return lines
 
 
 async def probe(args: argparse.Namespace, sleep: Callable[[float], Awaitable[None]] = asyncio.sleep) -> int:
@@ -54,7 +81,10 @@ async def probe(args: argparse.Namespace, sleep: Callable[[float], Awaitable[Non
     west, south, east, north = (float(v) for v in args.bbox.split(","))
     bbox = (west, south, east, north)
     ring = [(west, south), (east, south), (east, north), (west, north), (west, south)]
-    filters = Filters(minPrice=args.min_price, maxPrice=args.max_price, minBeds=args.min_beds, maxBeds=args.max_beds)
+    filters = Filters(
+        minPrice=args.min_price, maxPrice=args.max_price, minBeds=args.min_beds, maxBeds=args.max_beds, more=_more(args.more)
+    )
+    extra = "".join(f"&{k}={quote(v, safe=',-')}" for k, _, v in (p.partition("=") for p in args.extra))
     channels = ["buy", "rent"] if args.channel == "both" else [args.channel]
     async with httpx.AsyncClient() as client:
         adapter = module.create(client, settings)
@@ -65,7 +95,12 @@ async def probe(args: argparse.Namespace, sleep: Callable[[float], Awaitable[Non
             if i:
                 await sleep(args.pause)
             try:
-                body = await adapter.raw(channel, ring, bbox, filters, region)
+                if extra:
+                    url = adapter.build_url(channel, ring, filters, region) + extra
+                    print(f"{channel}: {url.split('&poly=')[0]}")
+                    body = await adapter.fetch(url)
+                else:
+                    body = await adapter.raw(channel, ring, bbox, filters, region)
                 if args.save:
                     out = Path(args.save) / f"{adapter.name}_{'rent' if channel == 'rent' else 'sale'}.raw"
                     out.parent.mkdir(parents=True, exist_ok=True)
@@ -85,6 +120,7 @@ async def probe(args: argparse.Namespace, sleep: Callable[[float], Awaitable[Non
             if prices:
                 print(f"  price {prices[0]:g} to {prices[-1]:g}; beds {beds}")
             print(f"  with photo: {sum(1 for h in homes if h.photo)}")
+            print("\n".join(summary(homes)))
             if homes:
                 print(f"  first: {homes[0].model_dump_json()[:300]}")
     return 0
