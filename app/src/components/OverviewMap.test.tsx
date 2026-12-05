@@ -74,7 +74,7 @@ describe("OverviewMap", () => {
     const { container } = render(<OverviewMap regions={regions} />);
     await waitFor(() => expect(container.querySelectorAll(".overview-region")).toHaveLength(3));
     expect(container.querySelector(".overview")).toHaveAttribute("aria-hidden", "true"); // the list is the accessible way
-    expect(screen.getByText("Press a place in colour to start there")).toBeInTheDocument();
+    expect(screen.getByText("Press a highlighted place to start there")).toBeInTheDocument();
 
     const sc = container.querySelector('[data-region="us-sc"]')!;
     fireEvent.mouseEnter(sc);
@@ -108,5 +108,18 @@ describe("OverviewMap", () => {
     expect(useApp.getState().regionHover).toBe("us-sc");
     unmount();
     expect(useApp.getState().regionHover).toBeNull();
+  });
+
+  it("rings the region you're in when you're changing it, and none on a first visit", async () => {
+    useApp.setState({ chooseRegion: vi.fn(async () => {}), manifest: { id: "us-sc" } as never, regionId: "us-sc", regionAsk: { from: "change", view: "search" } });
+    const { container, unmount } = render(<OverviewMap regions={regions} />);
+    await waitFor(() => expect(container.querySelector('[data-region="us-sc"]')).not.toBeNull());
+    expect(container.querySelector('[data-region="us-sc"]')).toHaveAttribute("data-now", "1");
+    expect(container.querySelector('[data-region="gb"]')).not.toHaveAttribute("data-now");
+    unmount();
+    useApp.setState({ manifest: null, regionId: null, regionAsk: { from: "first", view: "search" } });
+    const first = render(<OverviewMap regions={regions} />);
+    await waitFor(() => expect(first.container.querySelector('[data-region="us-sc"]')).not.toBeNull());
+    expect(first.container.querySelectorAll("[data-now]")).toHaveLength(0);
   });
 });

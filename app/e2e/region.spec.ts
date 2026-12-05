@@ -50,7 +50,7 @@ test.describe("first visit", () => {
     const overview = page.locator(".overview");
     await expect(overview).toBeVisible();
     await expect(overview.locator(".overview-region")).toHaveCount(2);
-    await expect(page.locator(".overview-caption")).toHaveText("Press a place in colour to start there");
+    await expect(page.locator(".overview-caption")).toHaveText("Press a highlighted place to start there");
     // pointing at a row lights up its shape, and the other way round
     await page.locator(".option").nth(1).hover();
     await expect(overview.locator('[data-region="us-sc"]')).toHaveAttribute("data-hover", "1");
