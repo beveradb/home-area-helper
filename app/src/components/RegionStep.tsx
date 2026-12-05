@@ -17,6 +17,7 @@ export function RegionStep() {
   const ordered = useMemo(() => (regions ? orderRegions(regions, guessRegion(regions, browserTimeZone())) : []), [regions]);
   const now = regions?.find((r) => r.id === current)?.name;
   const changing = useApp((s) => s.regionAsk?.from === "change");
+  const hover = useApp((s) => s.regionHover);
   return (
     <section className="card">
       <h2>Where are you looking?</h2>
@@ -27,7 +28,17 @@ export function RegionStep() {
       )}
       <div className="options">
         {ordered.map((r) => (
-          <button key={r.id} className="option region-option" onClick={() => void choose(r.id)} aria-describedby={changing && r.id === current ? "region-now" : undefined}>
+          <button
+            key={r.id}
+            className="option region-option"
+            data-hover={hover === r.id ? "1" : undefined}
+            onClick={() => void choose(r.id)}
+            onMouseEnter={() => useApp.setState({ regionHover: r.id })}
+            onMouseLeave={() => useApp.setState({ regionHover: null })}
+            onFocus={() => useApp.setState({ regionHover: r.id })}
+            onBlur={() => useApp.setState({ regionHover: null })}
+            aria-describedby={changing && r.id === current ? "region-now" : undefined}
+          >
             <Flag region={r.id} width={36} />
             <span>
               {r.name}

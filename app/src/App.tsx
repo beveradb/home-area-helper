@@ -17,6 +17,7 @@ import { TabBar } from "./components/TabBar";
 import { WhySheet } from "./components/WhySheet";
 import { RegionStep } from "./components/RegionStep";
 import { MapView } from "./map/MapView";
+import { OverviewMap } from "./components/OverviewMap";
 import { canRun, isPending, readyToRun, stepCount, toQuery, useApp, useWords } from "./state/store";
 import { cap } from "./words";
 
@@ -85,6 +86,7 @@ export function App() {
   const askRegion = useApp((s) => s.askRegion);
   const regionName = useApp((s) => s.regions?.find((r) => r.id === s.regionId)?.name);
   const regionId = useApp((s) => s.regionId);
+  const regions = useApp((s) => s.regions);
 
   useEffect(() => {
     void init();
@@ -161,6 +163,8 @@ export function App() {
 
       <main className="map-wrap">
         <MapView />
+        {/* desktop: the blank map pane beside "Where are you looking?" shows where there are maps */}
+        {asking && regions && regions.length > 1 && <OverviewMap regions={regions} />}
         {busy && (
           <p className="map-status" role="status">
             Updating…
