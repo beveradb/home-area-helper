@@ -84,7 +84,7 @@ def foreign_land() -> object:
     return make_valid(unary_union([make_valid(g) for g in parts]))
 
 
-def area(fips: str, miles: float, corners: int) -> tuple[Polygon, dict]:
+def area(fips: str, miles: float, corners: int) -> tuple[Polygon, dict, object]:
     all_states = states()
     state = make_valid(all_states[fips])
     margin = miles * METRES_PER_MILE
@@ -119,7 +119,7 @@ def area(fips: str, miles: float, corners: int) -> tuple[Polygon, dict]:
         # a state with almost none needs no extract
         "reaches": {f"{k} {GEOFABRIK[k]}": round(km2(make_valid(all_states[k]).intersection(keep))) for k in reaches},
     }
-    return ring, info
+    return ring, info, state
 
 
 def main(argv: list[str]) -> None:
@@ -128,7 +128,7 @@ def main(argv: list[str]) -> None:
     p.add_argument("--miles", type=float, default=30)
     p.add_argument("--corners", type=int, default=40)
     a = p.parse_args(argv)
-    ring, info = area(a.fips, a.miles, a.corners)
+    ring, info, state = area(a.fips, a.miles, a.corners)
     for k, v in info.items():
         print(f"# {k}: {v}", file=sys.stderr)
     # 2 decimals (about a kilometre), rounded away from the middle so rounding can't cut a corner off
@@ -137,6 +137,9 @@ def main(argv: list[str]) -> None:
     coords = [[away(x, cx), away(y, cy)] for x, y in ring.exterior.coords[:-1]]
     if not Polygon(coords).is_valid:
         raise RuntimeError("the rounded ring crosses itself")
+    # rounding away from the middle is not outward at a concave corner: check the state is still in
+    if not Polygon(coords).contains(state):
+        raise RuntimeError("the rounded ring cuts into the state: try more --corners or a wider --miles")
     rows = [coords[i:i + 6] for i in range(0, len(coords), 6)]
     print("[\n" + "\n".join("    " + " ".join(f"[{x}, {y}]," for x, y in row) for row in rows) + "\n]")
 

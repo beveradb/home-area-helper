@@ -67,6 +67,11 @@ in R2 (versioned files are cached as immutable). For a second publish on the sam
 `KEEP_VERSIONS` in `publish.py`, Andrew's choice on 2026-12-04), so pages opened before a publish keep working;
 if a search fails because its data was pruned, the app tells the user to reload.
 
+**A new region's first publish**: `uv run hah publish us-xx --no-live-checks`, then merge the
+app's PR at once. Publishing normally starts the live checks, which run main's tests; until the
+PR is merged, main's tests don't know the new region (and may count the regions), so they would
+fail and alert. The deploy of the merged PR starts them with the new tests.
+
 **Rollback**: `uv run hah rollback gb` points `regions.json` back to the previous version.
 
 ## Checking health

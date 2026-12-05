@@ -1159,7 +1159,7 @@ characteristic.
    baseline, add the source, measure again: first result right, top five, empty answers, median
    distance, by kind of query, **both regions** (a change for one must not move the other).
 5. **Cost to the phone.** Shard sizes (`hah validate` fails above 3 MB), file count, total size
-   per version (R2's free 10 GB is shared by every region, three versions each), time to first
+   per version (R2's free 10 GB is shared by every region, two versions each since 2026-12-04; Andrew approved up to about $5 a month beyond it), time to first
    result on a throttled connection.
 6. **Upkeep.** Scriptable download (`Source(...)` with a cache key), a stable URL or a documented
    way to find the new one, an update cadence we can follow, and a `hah validate` count that

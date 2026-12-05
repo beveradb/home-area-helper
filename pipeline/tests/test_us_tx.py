@@ -41,6 +41,10 @@ INSIDE = {
     "Houston": (-95.37, 29.76), "Dallas": (-96.8, 32.78), "Austin": (-97.74, 30.27), "San Antonio": (-98.49, 29.42),
     "El Paso": (-106.49, 31.76), "Amarillo": (-101.83, 35.22), "Brownsville": (-97.5, 25.9), "Laredo": (-99.49, 27.53),
     "South Padre Island": (-97.17, 26.1), "Galveston": (-94.8, 29.3), "Dalhart, the panhandle's corner": (-102.52, 36.06),
+    # the Rio Grande, where the ring runs close to the state (checked against the Census outline:
+    # the whole state is inside the ring, 2026-12-04)
+    "Big Bend": (-102.95, 29.19), "Boquillas": (-102.94, 29.18), "Presidio": (-104.37, 29.56), "Del Rio": (-100.9, 29.36),
+    "Eagle Pass": (-100.5, 28.71), "Rio Grande City": (-98.82, 26.38),
     # within about 30 miles over the line
     "Texarkana AR": (-94.04, 33.44), "Shreveport LA": (-93.75, 32.52), "Lake Charles LA": (-93.22, 30.23),
     "Las Cruces NM": (-106.78, 32.32), "Hobbs NM": (-103.14, 32.7), "Lawton OK": (-98.39, 34.6),

@@ -236,6 +236,11 @@ save: keep two versions of a region instead of three (a third), a z12 basemap fo
 Carolina's would be 96 MB instead of 228), clip the basemap to the region's ring, or pay ($0.015
 per GB-month; Andrew hasn't been asked).
 
+**Decided the same day (Andrew):** two versions kept, and up to about $5 a month beyond the
+free tier. With Texas (about 0.9 GB a version) and every region at two versions, R2 holds about
+2 × (1.07 + 0.39 + 0.58 + 0.9) ≈ 5.9 GB once each region has been republished once (old third
+versions go at a region's next publish).
+
 (The original estimate:) GB plus roughly 14 SC-sized states fits in the free tier with three versions each. Larger
 states scale with their extract (Texas 729 MB and California 1.34 GB of OSM against SC's 167).
 Ways to stretch it if ever needed: keep two versions for regions that rarely change, or
