@@ -21,7 +21,8 @@ export interface Entry {
   sources: string[];
   tag?: string;
   field?: string;
-  complete?: boolean;
+  /** our own check sees every home the source sends: true, or per channel */
+  complete?: boolean | Partial<Record<Channel, boolean>>;
   hint?: string;
   choices?: Choice[] | Partial<Record<Channel, Choice[]>>;
   default?: Record<string, string>;
@@ -122,7 +123,7 @@ export function upstreamIds(source: string, channel: Channel, more: More): strin
     .filter((k) => {
       const e = entry(k);
       const t = e?.up?.[source]?.[channel];
-      return !!t && tokens(e!, more[k]).some((x) => x in t);
+      return !!t && tokens(e!, more[k]).every((x) => x in t);
     });
 }
 
@@ -151,14 +152,15 @@ export function sourceParams(source: string, channel: Channel, more: More): [str
     const t = e?.up?.[source]?.[channel];
     if (!e || !t) continue;
     const v = more[k];
-    for (const tok of tokens(e, v)) {
-      const tpl = t[tok];
-      if (!tpl) continue;
-      const num = typeof v === "number" ? String(v) : String(v);
-      const m = typeof v === "string" ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(v) : null;
-      const filled = tpl.replaceAll("{v}", num).replaceAll("{mdy}", m ? `${m[2]}/${m[3]}/${m[1]}` : num);
-      for (const pair of filled.split("&")) {
-        const [name, val = ""] = pair.split("=");
+    const toks = tokens(e, v);
+    // a value the source can take only in part isn't sent
+    if (!toks.every((x) => x in t)) continue;
+    for (const tok of toks) {
+      // split the template before the value goes in, so a value can't add a parameter
+      for (const pair of t[tok].split("&")) {
+        const [name, tpl = ""] = pair.split("=");
+        const m = typeof v === "string" ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(v) : null;
+        const val = tpl.replaceAll("{v}", String(v)).replaceAll("{mdy}", m ? `${m[2]}/${m[3]}/${m[1]}` : String(v));
         const got = merged.get(name) ?? [];
         if (!got.includes(val)) got.push(val);
         merged.set(name, got);

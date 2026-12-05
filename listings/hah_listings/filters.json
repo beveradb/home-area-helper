@@ -1089,7 +1089,10 @@
     "redfin"
    ],
    "tag": "senior",
-   "complete": true,
+   "complete": {
+    "rent": true,
+    "buy": false
+   },
    "up": {
     "redfin": {
      "rent": {
@@ -1576,7 +1579,10 @@
     "redfin"
    ],
    "field": "remarks",
-   "complete": false,
+   "complete": {
+    "rent": true,
+    "buy": false
+   },
    "up": {
     "redfin": {
      "buy": {

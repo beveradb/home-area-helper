@@ -8,8 +8,10 @@ import type { Listing, ListingFilters } from "./types";
 
 export { type Channel, type FilterValue, type More, type Kind, type Choice, type Entry, ENTRIES, SECTIONS, entry, MAX_KEYS, MAX_TEXT, sourceFor, entriesFor, choicesFor, sanitiseMore, effective, activeCount, upstreamIds, withLegacy, sourceParams, rightmoveOnly } from "@homearea/engine";
 
-const ours = (e: Entry) => !!e.complete && (e.tag !== undefined || e.field !== undefined || e.kind === "types");
-const typeTags = (e: Entry) => new Set((Array.isArray(e.choices) ? e.choices : Object.values(e.choices ?? {}).flat()).map(([v]) => String(v)));
+// complete on both channels (every min/max entry is): an unknown value passes a check we make ourselves
+const ours = (e: Entry) => e.complete === true && (e.tag !== undefined || e.field !== undefined || e.kind === "types");
+// "otherType": a home that's none of the choices is still of a known type, so a type filter leaves it out (as the service)
+const typeTags = (e: Entry) => new Set(["otherType", ...(Array.isArray(e.choices) ? e.choices : Object.values(e.choices ?? {}).flat()).map(([v]) => String(v))]);
 
 /** Whether a home passes one filter: on what its listing says, or its source having applied it. As the service's `check`. */
 export function check(id: string, home: Listing, v: FilterValue): boolean {

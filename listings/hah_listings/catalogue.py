@@ -29,7 +29,8 @@ class Entry:
     sources: tuple[str, ...]
     tag: str | None = None
     field: str | None = None
-    complete: bool = False  # our own check sees every home the source sends
+    # our own check sees every home the source sends: true, or per channel ({"rent": true})
+    complete: bool | dict = False
     choices: Any = None
     default: dict[str, str] = dc_field(default_factory=dict)
     up: dict[str, dict[str, dict[str, str]]] = dc_field(default_factory=dict)
@@ -113,31 +114,39 @@ def upstream(source: str, channel: str, more: dict[str, Value] | None) -> tuple[
         templates = (e.up.get(source) or {}).get(channel) if e else None
         if not templates:
             continue
-        found = [templates[t] for t in _token(e, v) if t in templates]
-        if not found:
+        tokens = _token(e, v)
+        # a value the source can take only in part (one type of two) isn't sent: we apply it ourselves
+        if not all(t in templates for t in tokens):
             continue
         ids.append(k)
-        for t in found:
-            for pair in _fill(t, v).split("&"):
+        for t in (templates[t] for t in tokens):
+            # the template is split before the value goes in, so a value can't add a parameter
+            for pair in t.split("&"):
                 name, _, val = pair.partition("=")
+                val = _fill(val, v)
                 if val not in merged.setdefault(name, []):
                     merged[name].append(val)
     return [(n, ",".join(vs)) for n, vs in merged.items()], ids
 
 
-def ours(e: Entry) -> bool:
-    """We can apply it ourselves to every home a source sends."""
-    return e.complete and (e.tag is not None or e.field is not None or e.kind == "types")
+def ours(e: Entry, channel: str | None = None) -> bool:
+    """We can apply it ourselves to every home a source sends (on this channel)."""
+    complete = e.complete.get(channel, False) if isinstance(e.complete, dict) else e.complete
+    return bool(complete) and (e.tag is not None or e.field is not None or e.kind == "types")
 
 
 def base_ids(source: str, channel: str, more: dict[str, Value] | None) -> list[str]:
     """The upstream filters we couldn't apply ourselves: a cached answer without them can't stand in."""
     _, ids = upstream(source, channel, more)
-    return [i for i in ids if not ours(CATALOGUE[i])]
+    return [i for i in ids if not ours(CATALOGUE[i], channel)]
+
+
+# the type of a home that's none of the choices (Redfin's "other"): known, so a type filter leaves it out
+OTHER_TYPE = "otherType"
 
 
 def _type_tags(e: Entry) -> set[str]:
-    out: set[str] = set()
+    out: set[str] = {OTHER_TYPE}
     for c in (e.choices.values() if isinstance(e.choices, dict) else [e.choices or []]):
         out |= {str(v) for v, _ in c}
     return out
@@ -168,6 +177,7 @@ def check(id: str, home: Any, v: Value) -> bool:
         return stamped
     value = getattr(home, e.field, None) if e.field else None
     if value is None:
+        # an unknown size or year passes a check we make ourselves (every such entry is complete on both channels)
         return stamped or ours(e)
     if e.kind == "min":
         return value >= v

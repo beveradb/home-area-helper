@@ -30,3 +30,8 @@ test("the filters only Rightmove's link can take", () => {
   expect(rightmoveOnly({ channel: "rent", propertyType: "houses" })).toEqual([]);
   expect(rightmoveOnly({ channel: "rent", propertyType: "any", more: { propertyTypes: "detached", garden: true, houseShare: "only" } })).toEqual(["Type", "Garden"]);
 });
+
+test("a value can't add a parameter to a portal link", async () => {
+  const { sourceParams } = await import("./homeFilters");
+  expect(sourceParams("redfin", "buy", { keywords: "pool&uipt=5" })).toEqual([["ft", "pool&uipt=5"]]);
+});

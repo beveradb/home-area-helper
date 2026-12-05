@@ -77,3 +77,9 @@ describe("old preferences", () => {
     expect(withLegacy({ channel: "rent", propertyType: "houses", more: { types: "apartment" } }, "redfin")).toEqual({ types: "apartment" });
   });
 });
+
+describe("review fixes", () => {
+  test("a home of no listed type fails a type filter", () => {
+    expect(check("types", home(["otherType"]), "house")).toBe(false);
+  });
+});

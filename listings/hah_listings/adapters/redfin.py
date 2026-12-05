@@ -14,7 +14,7 @@ from urllib.parse import quote
 
 import httpx
 
-from ..catalogue import upstream
+from ..catalogue import OTHER_TYPE, upstream
 from ..config import RegionConfig, Settings
 from ..models import Filters, Listing, Units
 from ..tags import has_unit, key_fact_tags, room_share, sash_tags
@@ -220,7 +220,7 @@ class RedfinAdapter:
             garage=_positive(home.get("skGarageSpaces")),
             parking=_positive(home.get("skParkingSpaces")),
             tags=_tags(
-                SALE_TYPE_TAGS.get(home.get("uiPropertyType")),
+                SALE_TYPE_TAGS.get(home.get("uiPropertyType"), OTHER_TYPE),
                 "garage" if _positive(home.get("skGarageSpaces")) else None,
                 "newHome" if home.get("isNewConstruction") else None,
                 sash_tags(home.get("sashes")),
@@ -271,7 +271,7 @@ class RedfinAdapter:
         words = f"{rental.get('description') or ''} {rental.get('propertyName') or ''}"
         available = rental.get("dateAvailable")
         tags = _tags(
-            RENT_TYPE_TAGS.get(kind),
+            RENT_TYPE_TAGS.get(kind, OTHER_TYPE),
             [tag for key, tag in RENT_FLAGS.items() if rental.get(key) is True],
             sash_tags(data.get("sashes")),
             key_fact_tags(home.get("keyFacts") or data.get("keyFacts")),

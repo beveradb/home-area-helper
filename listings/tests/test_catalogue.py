@@ -64,7 +64,7 @@ def test_base_ids_leave_out_what_we_can_check_ourselves():
 def test_filters_key_counts_only_the_given_ids():
     f = Filters(maxPrice=1500, more={"student": "hide", "dogs": True})
     assert filters_key("rent", f, []) == filters_key("rent", Filters(maxPrice=1500))
-    assert filters_key("rent", f, ["dogs"]) == "rent|maxPrice=1500,more.dogs=true"
+    assert filters_key("rent", f, ["dogs"]) == "f2:rent|maxPrice=1500,more.dogs=true"
 
 
 def test_check_rules():
@@ -86,3 +86,42 @@ def test_check_rules():
     assert check("student", home(source="rentcast"), "hide") is True
     assert check("keywords", home(remarks="Big PORCH and yard"), "porch yard") is True
     assert check("keywords", home(remarks="Big porch"), "porch yard") is False
+
+
+# final review fixes
+
+def test_text_cannot_inject_parameters():
+    params, ids = upstream("redfin", "buy", {"keywords": "pool&uipt=5&num_homes=5000"})
+    assert params == [("ft", "pool&uipt=5&num_homes=5000")]  # one parameter; the adapter encodes its value
+    assert ids == ["keywords"]
+
+
+def test_keys_escape_values_and_carry_a_format_version():
+    a = filters_key("buy", Filters(more={"keywords": "foo,type=flats"}), ["keywords"])
+    b = filters_key("buy", Filters(type="flats", more={"keywords": "foo"}), ["keywords"])
+    assert a != b
+    assert filters_key("rent", Filters(), []).startswith("f2:")
+    assert filters_key("rent", Filters(more={"types": "house,condo"}), ["types"]) == filters_key("rent", Filters(more={"types": "condo,house"}), ["types"])
+
+
+def test_senior_for_buyers_is_redfins_to_apply():
+    # Redfin's sale records don't say which homes are in 55+ communities: a cached answer without excl_ar can't stand in
+    assert base_ids("redfin", "buy", {"senior": "hide"}) == ["senior"]
+    assert base_ids("redfin", "rent", {"student": "only"}) == []
+
+
+def test_a_type_redfin_cant_take_whole_is_not_sent_or_stamped(monkeypatch):
+    from hah_listings import catalogue
+    e = catalogue.CATALOGUE["types"]
+    monkeypatch.setitem(e.up["redfin"], "rent", {"house": "uipt=1"})
+    params, ids = upstream("redfin", "rent", {"types": "house,condo"})
+    assert params == [] and ids == []
+
+
+def test_a_home_of_no_listed_type_fails_a_type_filter():
+    assert check("types", home(tags=["otherType"]), "house") is False
+
+
+def test_rent_keywords_are_ours():
+    from hah_listings.catalogue import ours
+    assert ours(CATALOGUE["keywords"], "rent") and not ours(CATALOGUE["keywords"], "buy")

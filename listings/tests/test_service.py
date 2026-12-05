@@ -266,7 +266,7 @@ async def test_bad_polygon_makes_no_upstream_call():
 async def test_one_log_row_per_lookup_that_called_upstream(caplog):
     deps = make_deps()
     await run(deps, req(TWO_WEST))
-    line = "2027-01-15T08:00:00Z ip=1.1.1.1 session=s1 region=us-sc buy| cells=2/2 fetched=2 source=redfin count=2"
+    line = "2027-01-15T08:00:00Z ip=1.1.1.1 session=s1 region=us-sc f2:buy| cells=2/2 fetched=2 source=redfin count=2"
     assert deps.store.log_lines() == [line]
     with caplog.at_level(logging.DEBUG, logger="hah_listings"):
         await run(deps, req(TWO_WEST))  # served from the cache: no row, only a debug line
@@ -455,7 +455,7 @@ async def test_cell_stored_by_someone_else_meanwhile_is_not_fetched_again():
     async def search(channel, ring, bbox, filters, region):
         if not redfin.calls:  # while the first cell is fetched, another request stores the second
             other = (-1600, 655) if bbox[0] == -79.95 else (-1599, 655)
-            deps.store.put_cell("us-sc", "buy|", other, [], "redfin", deps.clock(), False)
+            deps.store.put_cell("us-sc", "f2:buy|", other, [], "redfin", deps.clock(), False)
         return await real_search(channel, ring, bbox, filters, region)
 
     redfin.search = search

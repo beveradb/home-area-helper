@@ -18,7 +18,7 @@
 - US rent defaults: `student`, `incomeRestricted`, `senior` = `hide`, visibly and one press from shown. Room shares default `either`.
 - `budget_redfin` stays 400; never retry a refusal; Redfin probes from hf2 are a handful, spaced ≥ 15 s, stop at the first refusal.
 - Old share links keep their meaning: `propertyType` and `includeShared`/`includeRetirement` map onto the new filters.
-- New response fields are optional: old app on new service and new app on old service both work.
+- New response fields are optional: the old app works on the new service. The new app does NOT work on the old service (its `Filters` forbids `more`, and default hides send `more` on every lookup): deploy the service first, and never roll it back past this change while the app is live.
 
 ## Review Focus
 
