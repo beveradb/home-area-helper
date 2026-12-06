@@ -85,7 +85,8 @@ def _member(src: Source, suffix: str, dest_key: str) -> Path:
         return dest
     zipped = fetch(src)
     with zipfile.ZipFile(zipped) as z:
-        names = [n for n in z.namelist() if n.lower().endswith(suffix.lower())]
+        # (the published zips carry macOS's "__MACOSX/._name" copies of each file: not the file)
+        names = [n for n in z.namelist() if n.lower().endswith(suffix.lower()) and not n.startswith("__MACOSX/")]
         if len(names) != 1:
             raise RuntimeError(f"{zipped}: expected one member ending {suffix!r}, found {names}")
         tmp = dest.with_name(dest.name + ".partial")

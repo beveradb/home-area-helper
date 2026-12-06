@@ -91,6 +91,7 @@ def test_members_come_out_of_the_zips_once(cache):
     with zipfile.ZipFile(z, "w") as zf:
         zf.writestr("Leefbaarometer 3.0 - meting 2024/Leefbaarometer-scores buurten 2002-2024.csv", "bu_code\n")
         zf.writestr("Leefbaarometer 3.0 - meting 2024/Leefbaarometer-scores grids 2002-2024.csv", "grid_id\n")
+        zf.writestr("__MACOSX/Leefbaarometer 3.0 - meting 2024/._Leefbaarometer-scores buurten 2002-2024.csv", "junk")
     p = nl.buurt_scores()
     assert p == cache / "nl/lbm-buurten-2002-2024.csv" and p.read_text() == "bu_code\n"
     z.unlink()  # not needed again
