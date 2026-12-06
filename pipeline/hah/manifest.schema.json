@@ -93,7 +93,8 @@
       "type": "object",
       "required": ["postcodes", "names"],
       "properties": {
-        "postcode": {"enum": ["uk", "us-zip"]},
+        "postcode": {"enum": ["uk", "us-zip", "nl"]},
+        "language": {"enum": ["nl"]},
         "find": {
           "type": "object",
           "required": ["find", "findKeys", "addr", "addrKeys"],
