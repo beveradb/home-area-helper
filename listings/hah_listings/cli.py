@@ -1,6 +1,7 @@
-"""Manual probe: `python -m hah_listings.cli probe redfin|realtor|rentcast [--save DIR]`.
+"""Manual probe: `python -m hah_listings.cli probe redfin|realtor|rentcast|funda [--save DIR]`.
 
 Makes one real request per channel, a pause apart, and stops at the first sign of a block.
+Funda pages: `--pages N` lets it fetch up to N pages per channel (one request each, paced).
 Run it from the machine the service runs on. Never used by tests or CI.
 """
 
@@ -24,6 +25,11 @@ from .models import Filters
 
 # A small square of downtown Charleston, one grid cell.
 DEFAULT_BBOX = "-79.95,32.75,-79.90,32.80"
+# Each source's home region and a cell in it (Woerden, for Funda); the US sources use the defaults above.
+DEFAULT_REGION = {"funda": "nl"}
+REGION_BBOX = {"nl": "4.85,52.05,4.90,52.10"}
+# what a Funda page says it read from the URL: shows whether a parameter took
+CRITERIA = ("offering_type", "page", "price", "bedrooms", "floor_area", "object_type", "availability")
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -31,9 +37,10 @@ def _parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
     probe = sub.add_parser("probe", help="one real request per channel to a source")
     probe.add_argument("adapter")
-    probe.add_argument("--region", default="us-sc")
+    probe.add_argument("--region", help="default: us-sc (nl for funda)")
     probe.add_argument("--channel", choices=["buy", "rent", "both"], default="both")
-    probe.add_argument("--bbox", default=DEFAULT_BBOX, help="west,south,east,north")
+    probe.add_argument("--bbox", help="west,south,east,north; default: one cell in the region")
+    probe.add_argument("--pages", type=int, default=1, help="result pages to fetch at most (funda; each is a request)")
     probe.add_argument("--save", metavar="DIR", help="write each raw response body here")
     probe.add_argument("--pause", type=float, default=5.0, help="seconds between requests")
     probe.add_argument("--min-price", type=float)
@@ -69,16 +76,17 @@ def summary(homes) -> list[str]:
 
 async def probe(args: argparse.Namespace, sleep: Callable[[float], Awaitable[None]] = asyncio.sleep) -> int:
     settings = load_settings()
-    region = REGIONS.get(args.region)
+    region_id = args.region or DEFAULT_REGION.get(args.adapter, "us-sc")
+    region = REGIONS.get(region_id)
     if region is None:
-        print(f"unknown region {args.region}")
+        print(f"unknown region {region_id}")
         return 2
     try:
         module = importlib.import_module(f"hah_listings.adapters.{args.adapter}")
     except ModuleNotFoundError:
         print(f"unknown adapter {args.adapter}")
         return 2
-    west, south, east, north = (float(v) for v in args.bbox.split(","))
+    west, south, east, north = (float(v) for v in (args.bbox or REGION_BBOX.get(region_id, DEFAULT_BBOX)).split(","))
     bbox = (west, south, east, north)
     ring = [(west, south), (east, south), (east, north), (west, north), (west, south)]
     filters = Filters(
@@ -91,38 +99,89 @@ async def probe(args: argparse.Namespace, sleep: Callable[[float], Awaitable[Non
         if adapter is None:
             print(f"adapter {args.adapter} is not configured")
             return 2
-        for i, channel in enumerate(channels):
-            if i:
-                await sleep(args.pause)
-            try:
-                if extra:
-                    url = adapter.build_url(channel, ring, filters, region) + extra
-                    print(f"{channel}: {url.split('&poly=')[0]}")
-                    body = await adapter.fetch(url)
-                else:
-                    body = await adapter.raw(channel, ring, bbox, filters, region)
-                if args.save:
-                    out = Path(args.save) / f"{adapter.name}_{'rent' if channel == 'rent' else 'sale'}.raw"
-                    out.parent.mkdir(parents=True, exist_ok=True)
-                    out.write_text(body)
-                    print(f"{channel}: saved {len(body)} bytes to {out}")
-                homes, capped = adapter.parse(channel, body, region)
-            except Blocked as exc:
-                print(f"{channel}: BLOCKED ({exc}). Stopping; do not retry.")
-                return 3
-            except SourceError as exc:
-                print(f"{channel}: error ({exc})")
-                return 1
-            inside = sum(1 for h in homes if west <= h.lon <= east and south <= h.lat <= north)
-            prices = sorted(h.price for h in homes if h.price is not None)
-            beds = sorted({h.beds for h in homes if h.beds is not None})
-            print(f"{channel}: {len(homes)} homes, {inside} inside the box, capped={capped}")
-            if prices:
-                print(f"  price {prices[0]:g} to {prices[-1]:g}; beds {beds}")
-            print(f"  with photo: {sum(1 for h in homes if h.photo)}")
-            print("\n".join(summary(homes)))
-            if homes:
-                print(f"  first: {homes[0].model_dump_json()[:300]}")
+        if getattr(adapter, "paged", False):
+            adapter.sleep = sleep  # its pace between pages
+        try:
+            for i, channel in enumerate(channels):
+                if i:
+                    await sleep(args.pause)
+                code = await (_paged if getattr(adapter, "paged", False) else _one)(adapter, args, channel, ring, bbox, filters, region, extra)
+                if code:
+                    return code
+        finally:
+            if hasattr(adapter, "aclose"):
+                await adapter.aclose()
+    return 0
+
+
+def _report(channel: str, homes, capped: bool, box: tuple[float, float, float, float]) -> None:
+    west, south, east, north = box
+    inside = sum(1 for h in homes if west <= h.lon <= east and south <= h.lat <= north)
+    prices = sorted(h.price for h in homes if h.price is not None)
+    beds = sorted({h.beds for h in homes if h.beds is not None})
+    print(f"{channel}: {len(homes)} homes, {inside} inside the box, capped={capped}")
+    if prices:
+        print(f"  price {prices[0]:g} to {prices[-1]:g}; beds {beds}")
+    print(f"  with photo: {sum(1 for h in homes if h.photo)}")
+    print("\n".join(summary(homes)))
+    if homes:
+        print(f"  first: {homes[0].model_dump_json()[:300]}")
+
+
+async def _paged(adapter, args, channel, ring, bbox, filters, region, extra) -> int:
+    """A source that pages (Funda): the whole search, at most `--pages` pages, each saved."""
+    from .adapters.funda import search_state
+
+    bodies: list[str] = []
+
+    def keep(page: int, body: str) -> None:
+        bodies.append(body)
+        if args.save:
+            out = Path(args.save) / f"{adapter.name}_{'rent' if channel == 'rent' else 'sale'}_p{page}.html"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(body)
+            print(f"{channel}: saved page {page}, {len(body)} bytes, to {out}")
+
+    adapter.max_pages, adapter.on_page, adapter.extra = max(1, args.pages), keep, extra
+    print(f"{channel}: {adapter.build_url(channel, ring, filters)}")
+    try:
+        items, total, pages = await adapter.pages(channel, ring, filters)
+        homes = await adapter.place(channel, items, ring, region)
+    except Blocked as exc:
+        print(f"{channel}: BLOCKED ({exc}). Stopping; do not retry.")
+        return 3
+    except SourceError as exc:
+        print(f"{channel}: error ({exc})")
+        return 1
+    criteria = search_state(bodies[-1]).get("criteria") or {}
+    print(f"{channel}: {pages} page(s), {len(items)} results of {total}; placed {len(homes)}")
+    print(f"  read from the URL: { {k: criteria.get(k) for k in CRITERIA} }")
+    _report(channel, homes, total > len(items), bbox)
+    return 0
+
+
+async def _one(adapter, args, channel, ring, bbox, filters, region, extra) -> int:
+    """One request, its body parsed."""
+    try:
+        if extra:
+            url = adapter.build_url(channel, ring, filters, region) + extra
+            print(f"{channel}: {url.split('&poly=')[0]}")
+            body = await adapter.fetch(url)
+        else:
+            body = await adapter.raw(channel, ring, bbox, filters, region)
+        if args.save:
+            out = Path(args.save) / f"{adapter.name}_{'rent' if channel == 'rent' else 'sale'}.raw"
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(body)
+            print(f"{channel}: saved {len(body)} bytes to {out}")
+        homes, capped = adapter.parse(channel, body, region)
+    except Blocked as exc:
+        print(f"{channel}: BLOCKED ({exc}). Stopping; do not retry.")
+        return 3
+    except SourceError as exc:
+        print(f"{channel}: error ({exc})")
+        return 1
+    _report(channel, homes, capped, bbox)
     return 0
 
 
