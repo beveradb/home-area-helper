@@ -271,9 +271,13 @@ def address(a: dict[str, Any]) -> str | None:
         return None
     line = street
     if number:
+        # "5A", "12-2" (Funda sends "2"), "12-2" (sent "-2"), "8 BS"
         suffix = _text(a.get("house_number_suffix")) or ""
-        joined = suffix[:1] in ("-", "/") or (suffix.isalpha() and len(suffix) <= 2)
-        line = f"{street} {number}{suffix if joined else (' ' + suffix if suffix else '')}"
+        if suffix.isdigit():
+            suffix = "-" + suffix
+        elif suffix and not (suffix[:1] in ("-", "/") or (suffix.isalpha() and len(suffix) == 1)):
+            suffix = " " + suffix
+        line = f"{street} {number}{suffix}"
     pc, city = postcode(a.get("postal_code")), _text(a.get("city"))
     place = " ".join(p for p in (f"{pc[:4]} {pc[4:]}" if pc else None, city) if p)
     return f"{line}, {place}" if place else line

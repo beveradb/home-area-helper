@@ -176,7 +176,8 @@ def test_mapping_details():
     [
         ({"street_name": "Kerkstraat", "house_number": "12", "house_number_suffix": "A", "postal_code": "1017gb", "city": "Amsterdam"}, "Kerkstraat 12A, 1017 GB Amsterdam"),
         ({"street_name": "Kerkstraat", "house_number": 12, "house_number_suffix": "-2", "postal_code": "1017 GB", "city": "Amsterdam"}, "Kerkstraat 12-2, 1017 GB Amsterdam"),
-        ({"street_name": "Kerkstraat", "house_number": "12", "house_number_suffix": "bis", "city": "Amsterdam"}, "Kerkstraat 12 bis, Amsterdam"),
+        ({"street_name": "Kerkstraat", "house_number": "12", "house_number_suffix": "2", "postal_code": "1017GB"}, "Kerkstraat 12-2, 1017 GB"),
+        ({"street_name": "Kerkstraat", "house_number": "12", "house_number_suffix": "BS", "city": "Amsterdam"}, "Kerkstraat 12 BS, Amsterdam"),
         ({"street_name": "Kerkstraat"}, "Kerkstraat"),
         ({"house_number": "12", "city": "Amsterdam"}, None),
     ],
