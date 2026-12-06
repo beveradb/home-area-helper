@@ -45,6 +45,8 @@ Sampling is seeded, so the same sources give the same corpus. Run from pipeline/
     uv run python scripts/make_search_corpus.py us-ny-reference
     uv run python scripts/make_search_corpus.py us-ca
     uv run python scripts/make_search_corpus.py us-ca-reference
+    uv run python scripts/make_search_corpus.py nl            # after `hah build nl` (its postcodes)
+    uv run python scripts/make_search_corpus.py nl-reference
 
 Each line: {"q", "cat", "at": [lon, lat], "km", "src", "want"?}. `km` is how far from `at` a
 result may be and still count: a postcode's point is not the house, a road's point is somewhere
@@ -455,11 +457,127 @@ def us_ca_reference() -> list[dict]:
     return us_addresses(random.Random(SEED), ADDRESS_POINTS, cache_dir() / ADDRESS_POINTS.source.key, "CA", "openaddresses-ca", statewide=True)
 
 
+# ---- the Netherlands ----------------------------------------------------------------------------
+#: the BAG's held-out municipalities (regions/nl.py): CBS code -> name, as people write the town
+NL_HELD = {"0150": "Deventer", "1950": "Westerwolde"}
+
+
+def nl_addresses(rng: random.Random, n: int = 600, statewide: bool = False) -> list[dict]:
+    """Real Dutch addresses from the BAG, drawn only from the municipalities held out of the index
+    (Deventer and Westerwolde, the same number from each), in the shapes people write them:
+    Google's "Brink 3, 7411 BR Deventer, Netherlands", a letter's "Brink 3, Deventer", typed
+    "brink 3 deventer", the street alone, and a postcode with the number ("7411 BR 3", the
+    Dutch shorthand: the postcode is a few doors, so its point counts).
+
+    ``statewide`` draws from every other municipality instead (reference/nl.jsonl)."""
+    from hah.address_points import bag_csvs, bag_number
+    from hah.regions.nl import ADDRESS_POINTS
+
+    path = bag_csvs(ADDRESS_POINTS)[0]  # verblijfsobject: homes, shops, offices
+    by: dict[str, list[dict]] = {"": []} if statewide else {c: [] for c in NL_HELD}
+    with open(path, encoding="utf-8") as f:
+        for i, r in enumerate(csv.DictReader(f)):
+            code = r["bronhouder_identificatie"]
+            if not (r["huisnummer"] and r["openbare_ruimte_naam"] and r["postcode"] and r["X"]):
+                continue
+            if statewide and code not in NL_HELD:
+                pool = by[""]
+                if len(pool) < 4 * n:
+                    pool.append(r)
+                elif (j := rng.randrange(i + 1)) < 4 * n:
+                    pool[j] = r
+            elif not statewide and code in by:
+                by[code].append(r)
+    out: list[dict] = []
+    per = n // len(by)
+    picked = 0
+    for code, rows in by.items():
+        k = 0
+        for r in rng.sample(rows, min(4 * per, len(rows))):
+            if k >= per:
+                break
+            street, number, town = r["openbare_ruimte_naam"], bag_number(r), r["woonplaats_naam"]
+            pc = f"{r['postcode'][:4]} {r['postcode'][4:]}"
+            at = [round(float(r["X"]), 5), round(float(r["Y"]), 5)]
+            v = picked % 5
+            if v == 0:
+                q, cat = f"{street} {number}, {pc} {town}, Netherlands", "address-google"
+            elif v == 1:
+                q, cat = f"{street} {number}, {town}", "address"
+            elif v == 2:
+                q, cat = f"{street} {number} {town}".lower(), "address-typed"
+            elif v == 3:
+                q, cat = f"{street} {number}", "address-street-only"
+            else:
+                q, cat = f"{pc} {number}", "postcode-number"
+            picked += 1
+            k += 1
+            top = {"top": 5} if cat == "address-street-only" else {}
+            out.append({"q": q, "cat": cat, "at": at, "km": 0.3, "src": "bag", "county": NL_HELD.get(code, town), **top})
+    return out
+
+
+def nl_places(rng: random.Random, n: int = 150) -> list[dict]:
+    """Woonplaatsen (the towns and villages addresses are registered in) from the BAG: the middle of
+    each one's own outline, which is not where OpenStreetMap puts its name, judged within its radius
+    (at least 2 km). Bare names repeat across provinces, so a bare one is judged on the first five."""
+    import subprocess
+
+    from hah.regions.nl import BAG
+    from hah.sources import fetch
+
+    out_csv = CACHE / "nl/bag-woonplaatsen.csv"
+    if not out_csv.exists():
+        subprocess.run(["ogr2ogr", "-f", "CSV", str(out_csv), str(fetch(BAG)), "-dialect", "SQLite", "-sql",
+                        "SELECT woonplaats, ST_Area(geom) AS m2, ST_X(ST_Transform(ST_PointOnSurface(geom), 4326)) AS lon, "
+                        "ST_Y(ST_Transform(ST_PointOnSurface(geom), 4326)) AS lat FROM woonplaats"], check=True)
+    with open(out_csv, encoding="utf-8") as f:
+        rows = [r for r in csv.DictReader(f) if r["woonplaats"] and r["lon"]]
+    out = []
+    for r in rng.sample(rows, min(n, len(rows))):
+        km = round(max(2.0, (float(r["m2"]) / 3.14159) ** 0.5 / 1000), 2)
+        out.append({"q": r["woonplaats"], "cat": "place-bare", "at": [round(float(r["lon"]), 5), round(float(r["lat"]), 5)],
+                    "km": km, "src": "bag-woonplaats", "top": 5})
+    return out
+
+
+def nl_postcodes(rng: random.Random, n: int = 60) -> list[dict]:
+    """Postcodes and four-digit areas, from the built index's own shards: a weak key (it is the
+    index), kept because it catches a parser that breaks them ("1012LG", "1012 lg", "1012")."""
+    shards = sorted((Path(__file__).resolve().parents[1] / "out/nl/geocode/pc").glob("*.json"))
+    if not shards:
+        return []
+    out = []
+    for p in rng.sample(shards, min(n, len(shards))):
+        d = json.loads(p.read_text())
+        full = sorted(k for k in d if len(k) == 6)
+        if not full:
+            continue
+        k = rng.choice(full)
+        shape = rng.randrange(3)
+        q = [f"{k[:4]} {k[4:]}", k.lower(), k[:4]][shape]
+        at = d[k] if shape < 2 else d[k[:4]]
+        out.append({"q": q, "cat": "postcode" if shape < 2 else "postcode-area", "at": at, "km": 0.5 if shape < 2 else 3.0,
+                    "src": "bag-postcodes"})
+    return out
+
+
+def nl() -> list[dict]:
+    """The Netherlands: 600 held-out BAG addresses, 150 woonplaatsen, 60 postcodes."""
+    rng = random.Random(SEED)
+    return nl_addresses(rng) + nl_places(rng) + nl_postcodes(rng)
+
+
+def nl_reference() -> list[dict]:
+    """600 Dutch addresses from the municipalities whose addresses ARE in the index (reference/nl.jsonl)."""
+    return nl_addresses(random.Random(SEED), statewide=True)
+
+
 def main() -> None:
     region = sys.argv[1] if len(sys.argv) > 1 else "gb"
     cases = {"gb": gb, "us-sc": us_sc, "us-nc": us_nc, "us-nc-reference": us_nc_reference,
              "us-tx": us_tx, "us-tx-reference": us_tx_reference, "us-ny": us_ny, "us-ny-reference": us_ny_reference,
-             "us-ca": us_ca, "us-ca-reference": us_ca_reference}[region]()
+             "us-ca": us_ca, "us-ca-reference": us_ca_reference, "nl": nl, "nl-reference": nl_reference}[region]()
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"{region}.jsonl"
     if region.endswith("-reference"):
