@@ -1538,6 +1538,23 @@ Andrew asked for an official API first (the RentCast pattern). Researched withou
   people draw an area; whether a drawn area or the box can be linked to is unverified: check by
   hand in a normal browser.
 - To watch: Homek, a broker-run rival to Funda planned for March 2027 (DutchNews, 2026-11).
+- **2026-12-06, with Andrew's OK for one visible Chrome window:** Funda's map search takes a
+  drawn area as `custom_area=<encoded polyline>`, **longitude first** in each pair (decoding
+  Funda's own gave `[4.85663, 52.1472]`); `/zoeken/kaart/huur?custom_area=…` alone works (no place
+  needed), for koop and huur; a 301-point ring (1,461 characters escaped) came back whole (1,626
+  homes). The app's builder: `fundaUrl` (`engine/src/portals.ts`, budget 1,450). Its deep links
+  from a fresh automated tab got 403 "Access Denied"; going there from its home page worked.
+- **Probes from hf2 (2026-12-06):** Pararius: 403, Cloudflare "Just a moment...". Funda's
+  website search: its bot check ("Je bent bijna op de pagina die je zoekt"). Funda's app search
+  API (`listing-search-wonen.funda.io`): 401 "no token provided" (pyfunda's issue #15); with
+  pyfunda's app fingerprint, HTTP/2 stream reset. **Funda's website search with `curl_cffi`
+  impersonating Safari returned the real page** with our polygon (`custom_area`): 7 rentals, the
+  same as the browser; Chrome's fingerprint got 403. Its `__NUXT_DATA__` holds each listing
+  (address with postcode and `is_bag_address`, price, bedrooms, m², type, energy label,
+  `photo_image_id` → `https://cloud.funda.nl/<id>?options=width=464`, agent, URL) but no
+  coordinates: the listings service places them at their postcode's point from our own published
+  BAG postcodes. Andrew approved getting round the bot checks (Funda's app API, Firecrawl,
+  ProxyEmpire; 2026-12-06).
 
 ### Homes for a new region (required before it ships)
 
@@ -1561,11 +1578,16 @@ and say in the region's PR which rungs it has.
    this is still to do: the 2026-11-29 test found no US portal taking a drawn area in a link, see
    "US portal links"; re-test Zillow, Redfin, Realtor.com and others, since Andrew believes Zillow
    takes an encoded polygon.)
-4. **Only when 1 to 3 all fail: an apology.** Where "Show homes" would be, say plainly that we
-   couldn't find any source of listings for this region that we can fetch from, and ask anyone who
-   knows one to email **feedback@homearea.info** (catch-all routing to Andrew's Gmail; verified
-   2026-12-06). Under it, offer basic links to the region's main portals around the area's middle
-   with a radius covering it, saying honestly that a circle loses the shape the search drew.
+4. **Only when 1 to 3 all fail: an apology** (built 2026-12-06, `app/src/components/HomesFallback.tsx`,
+   for every region). A region whose manifest has neither `listings` nor `portals` still shows the
+   Homes button; it opens "Sorry: no homes to show here yet", asking anyone who knows a source to
+   email **feedback@homearea.info** (catch-all routing to Andrew's Gmail; a test email reached the
+   inbox 2026-12-06), so a new region can ship before a source is found. The same block appears
+   **automatically when the listings service fails** ("Sorry: we can't fetch homes right now"),
+   in any region. Under it go the region's rough links, `homeLinks` in the manifest
+   (`build_manifest(home_links=…)`): URL templates filled with the area's middle, radius or box
+   (`roughLink` in `engine/src/portals.ts`: `{lat}`, `{lon}`, `{km}`, `{km:1,5,10}`, `{miles}`,
+   `{west}` …), said honestly to lose the area's shape. Add only templates tested on the site.
 
 How to test a portal (rungs 2 and 3), in order: read its JS bundles and its help pages for URL
 and API parameters; then a handful of spaced requests from hf2 (stop at the first refusal); a real
@@ -1575,6 +1597,6 @@ What each region has today:
 
 | Region | 1 API | 2 Scraped | 3 Area links | 4 Apology |
 |---|---|---|---|---|
-| gb | — | — | Zoopla, Rightmove, OnTheMarket (polygon) | — |
-| us-* | RentCast (last fallback) | Redfin, Realtor.com | none found (2026-11-29): re-test | — |
-| nl | none open to us (2026-12-05) | **to do**: Funda, Pararius | Funda unverified (box in its map URL); Pararius takes a place and radius only | **shipped without any rung: fix next** |
+| gb | — | — | Zoopla, Rightmove, OnTheMarket (polygon) | — (no listings service to fail) |
+| us-* | RentCast (last fallback) | Redfin, Realtor.com | none found (2026-11-29): re-test Zillow and others | the fallback, if the service fails (no rough links yet) |
+| nl | none open to us (2026-12-05) | Funda's web search with a Safari TLS fingerprint (`curl_cffi`), the polygon in `custom_area` (2026-12-06; Andrew approved; Pararius: Cloudflare challenge, Firecrawl and ProxyEmpire approved if needed) | **Funda** (`custom_area`, longitude first; tested 2026-12-06) | the fallback, if the service fails |
