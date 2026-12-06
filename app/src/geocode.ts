@@ -160,13 +160,16 @@ const NL_PC4 = /^[1-9]\d{3}$/;
  * The end of a Dutch street name written as one word ("Kalverstraat", "Prins Hendrikkade", and
  * "Kalverstr" half-typed): enough to look for a street with no number given.
  */
-const DUTCH_STREET_END =
-  /(?:straat|str|weg|laan|plein|gracht|kade|singel|dijk|steeg|dreef|hof|pad|plantsoen|markt|burgwal|wal|haven|baan|ring|park|allee|boulevard|plaats|erf|veld|hoven|kanaal|oord|kamp|brink|dam|zijde|pier)$/;
+// (not endings that towns share: "-dam", "-hoven", "-veld", "-park" would make Amsterdam,
+// Eindhoven and Vondelpark street searches too)
+const DUTCH_STREET_END = /(?:straat|str|weg|laan|plein|gracht|kade|singel|dijk|steeg|dreef|plantsoen|markt|burgwal|baan|allee|boulevard)$/;
+/** A Dutch street that starts with an ordinal ("2e Weteringdwarsstraat", "1ste …"): not a house number. */
+const DUTCH_ORDINAL = /^\d{1,2}(?:e|ste|de)\s+\D/i;
 /**
  * A Dutch street part with its house number after it, and maybe a house letter and an addition:
  * "Damrak 1", "Kalverstraat 92a", "Kalverstraat 92 A", "Keizersgracht 12-2", "Damrak 70 Amsterdam".
  */
-const NUMBER_AFTER = /^([^\d,]*[a-z\u00c0-\u024f.'’)])\s+(\d+)(?:\s?([a-z])(?![a-z]))?(?:\s?[-/]\s?[a-z\d]{1,4}(?![a-z\d])|\s+(?:i{1,3}|iv|hs|bis)(?![a-z]))?(?:\s+(\S.*))?$/i;
+const NUMBER_AFTER = /^((?:\d{1,2}(?:e|ste|de)\s+)?[^\d,]*[a-z\u00c0-\u024f.'’)])\s+(\d+)(?:\s?([a-z])(?![a-z]))?(?:\s?[-/]\s?[a-z\d]{1,4}(?![a-z\d])|\s+(?:i{1,3}|iv|hs|bis)(?![a-z]))?(?:\s+(\S.*))?$/i;
 
 /**
  * The house number moved before the street, as the address search reads it ("Damrak 1,
@@ -827,7 +830,8 @@ export class Geocoder {
   private async addresses(query: string, around?: LngLat, zip?: string | null): Promise<{ result: PlaceResult; inTown: boolean; townNamed: boolean; town: number }[]> {
     const meta = this.opts.find;
     if (!meta) return [];
-    const parsed = splitAddress(query);
+    // ("2e Weteringdwarsstraat" alone: its "2e" is part of its name, not a number)
+    const parsed = this.dutch && DUTCH_ORDINAL.test(query.trim()) ? null : splitAddress(query);
     const typed = parsed?.street ?? streetWords(query);
     // the last word as typed, while it may be unfinished: "1620 Gr" may be "Green", not "Grove"
     const rawLast = parsed ? parsed.rawLast : (normalise(query).split(" ").at(-1) ?? "");

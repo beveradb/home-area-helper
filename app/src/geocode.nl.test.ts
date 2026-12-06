@@ -29,6 +29,13 @@ const files: Record<string, unknown> = {
   ],
   "geocode/addr/keys/k.json": { kal: 1 },
   "geocode/addr/kal.json": [["Kalverstraat", "Amsterdam, 1012", [["92", 4.8915, 52.3702], ["92a", 4.8916, 52.3703]], [], 0]],
+  "geocode/addr/keys/w.json": { wet: 1 },
+  "geocode/addr/wet.json": [
+    ["2e Weteringdwarsstraat", "Amsterdam, 1017", [["10", 4.8935, 52.3612], ["12", 4.8937, 52.3612]], [], 0],
+    ["1e Weteringdwarsstraat", "Amsterdam, 1017", [["10", 4.8925, 52.3618]], [], 0],
+  ],
+  "geocode/addr/keys/a.json": { ams: 1 },
+  "geocode/addr/ams.json": [["Amsterdamsestraatweg", "Utrecht, 3513", [["1", 5.1, 52.1]], [], 1]],
   "geocode/addr/keys/p.json": { pri: 1 },
   "geocode/addr/pri.json": [["Prins Hendrikkade", "Amsterdam, 1012", [["33", 4.9001, 52.3772]], [], 0]],
 };
@@ -94,6 +101,25 @@ describe("Dutch addresses", () => {
 
   test("the number-first order still works", async () => {
     expect((await nl().search("1 Damrak, Amsterdam"))[0]).toMatchObject({ kind: "address", at: [4.8945, 52.3755] });
+  });
+});
+
+describe("streets that start with an ordinal (Amsterdam's 1e, 2e, 3e …)", () => {
+  test("'2e Weteringdwarsstraat 10' is number 10 on that street, not number 2", async () => {
+    expect((await nl().search("2e Weteringdwarsstraat 10, Amsterdam"))[0]).toMatchObject({ label: "2e Weteringdwarsstraat 10", kind: "address", at: [4.8935, 52.3612] });
+    expect((await nl().search("1e Weteringdwarsstraat 10"))[0]).toMatchObject({ label: "1e Weteringdwarsstraat 10", at: [4.8925, 52.3618] });
+  });
+
+  test("the street alone", async () => {
+    expect((await nl().search("2e Weteringdwarsstraat"))[0]).toMatchObject({ label: "2e Weteringdwarsstraat", kind: "street" });
+  });
+});
+
+describe("a town's name is not a street", () => {
+  test("'Amsterdam' is the city, with no street named after it in the way", async () => {
+    const r = await nl().search("Amsterdam");
+    expect(r[0]).toMatchObject({ label: "Amsterdam", kind: "city" });
+    expect(r.some((x) => x.kind === "street")).toBe(false);
   });
 });
 
