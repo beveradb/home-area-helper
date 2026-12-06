@@ -21,6 +21,12 @@ Static site + browser routing engine + offline data pipeline. Start with the new
   photos from the sources' own image hosts) and Cloudflare Turnstile
   (`challenges.cloudflare.com`). Neither may be touched on page load: the code is a lazy chunk
   (`app/src/homes/`). Don't add tile servers, geocoding APIs, analytics scripts or CDNs.
+- **No region ships without a way to find homes** (Andrew, 2026-12-06). Finding a property to
+  rent or buy is the last step of every journey: a new region is not done until it has one. Work
+  down the ladder in `docs/DATA-SOURCES.md`, "Homes for a new region": an API, else scraping on
+  demand through the listings service; and, as well, portal links that carry the drawn area
+  (an encoded polygon). Aim for both. Only when all fail, ship the apology (no sources found,
+  email feedback@homearea.info) with radius links. Record what was tried in `DATA-SOURCES.md`.
 - **Homes on the map** never make live calls in tests: e2e uses `app/e2e/stub-listings.mjs`
   and a fake Turnstile script; unit tests hand `fetch` in. A lookup sends only region, channel,
   polygon and filters.
