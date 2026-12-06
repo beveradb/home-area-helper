@@ -168,6 +168,13 @@ out) and `lookupsLeft`. In the app a filter change narrows the homes already hel
 replaces them with the first new answer. Adding a filter is a catalogue entry (and a tag in an
 adapter if we check it ourselves), not a component.
 
+Two tags are inferences of ours (`listings/README.md` has the rules and their measured results):
+`wholeHouse` from the listing's own words before its address, and `bait` (possible bait
+listings), added on each lookup from evidence across the region: a text copied at many
+addresses that mostly aren't real, or an unreal address at a rent far below the area's. "Real"
+is read from our own published address files (`geocode/addr` on `data.homearea.info`): the
+service fetches them, the app never does for this. US rentals hide `bait` by default.
+
 ### Homes on the map (`app/src/homes`)
 
 Where a region's manifest has `listings: { url, channels }` (the US states), an area's Homes

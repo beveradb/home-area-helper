@@ -83,6 +83,28 @@ only for local development and tests.
   - A filter the first source takes goes upstream and is part of the cache key; one we can check
     on every home (`complete` in the catalogue) is applied to a fresh, uncapped cached answer
     without it, so it costs no request. See `docs/ARCHITECTURE.md`, "Home filters".
+  - **Whole house** (`wholeHouse`, Redfin rentals typed house; `tags.py`): the listing's words decide
+    when they say anything ("This apartment…", "condo", "apartment complex", "second-floor unit",
+    "fourplex" → no; "cottage", "back house", "detached", "no shared walls" → yes, even with
+    "Unit B"); otherwise a big building's unit number ("Unit 203", "Apt H201", "D-203") says no and
+    anything else yes. "Unit B" alone doesn't: Andrew's own Austin back house had one. A duplex half
+    counts as a house (Andrew, 2026-12-05). Redfin sends only the first ~300 characters of a
+    description, so some listings say nothing either way.
+  - **Possible bait** (`bait`, rentals; `bait.py`): a rental whose words are used at 5 or more
+    different addresses, most of which (of those checked) aren't real addresses; or whose own
+    address isn't real and whose rent is under 60% of the median for its bedrooms in its ZIP code
+    (8 or more rentals, copied texts left out). "Real" means the number is on that street, near
+    the listing, in the region's own published address files (`geocode/addr`, read from
+    `data_url` and kept in memory); a street with fewer than 5 numbers there says nothing. A number that only falls inside a Census block's address range isn't counted as real: an invented number does too, and every US region has an address-point register (NG911, AddressNC, StratMap, NYS SAM, OpenAddresses). If the data host fails, checks pause for 5 minutes. The
+    tag is added on each lookup (never cached with the cell) with the evidence in
+    `extra.bait`: `copies`, `copiesNotFound` (a share), `notFound`, `rentShare`. Each lookup
+    spends at most `bait_check_s` (6 s) checking new addresses; what's left is checked on a later
+    one. The `seen` and `addresses` tables keep what each rental said and each address's answer
+    for 30 days, so a copied text is counted across every lookup in the region. Measured on the
+    cache on 2026-12-05: both Austin bait groups caught in full (396 "Looking for a one bedroom…"
+    ads, 132 ShowMojo ads with one phone number), none of the other 1,832 Austin rentals, one of
+    431 in Raleigh (an address AddressNC doesn't have, at half the area's rent), none in South
+    Carolina.
 
 The caller's address is Cloudflare's `CF-Connecting-IP` header and nothing else. Outside
 development mode a request without it (one that did not come through Cloudflare) gets

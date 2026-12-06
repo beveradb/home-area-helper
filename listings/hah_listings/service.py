@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from typing import Awaitable, Callable
 
 from .adapters.base import Adapter, Blocked, SourceError
+from .bait import AddressBook, assess
 from .catalogue import CATALOGUE, base_ids, check, ours, upstream
 from .config import REGIONS, RegionConfig, Settings
 from .geo import Cell, cell_bbox, cell_ring, cells_for, filters_key, trim, validate_polygon
@@ -49,6 +50,8 @@ class Deps:
     # Cells being fetched right now, by (region, filters key, cell). A second request for one
     # waits for the first's result instead of asking the source again.
     inflight: dict[tuple[str, str, Cell], asyncio.Future] = field(default_factory=dict)
+    # our own address data, for the bait check; without it no listing is called bait
+    addresses: AddressBook | None = None
 
     def region_adapters(self, region_id: str) -> tuple[RegionConfig, list[Adapter]]:
         region = self.regions.get(region_id)
@@ -302,6 +305,26 @@ def _assemble(
     return response, line
 
 
+async def _mark_bait(used: dict[Cell, CachedCell], run: _Run, deps: Deps) -> dict[Cell, CachedCell]:
+    """The cells with each possible bait listing tagged `bait`, its evidence in `extra.bait`. Never fails a lookup."""
+    homes = [h for c in used.values() for h in c.listings]
+    budget = min(deps.settings.bait_check_s, _time_left(run, deps) - 1)
+    try:
+        found = await assess(homes, run.region.id, deps.store, deps.addresses, budget)
+    except Exception as exc:  # the check is a help, not a gate: listings still show without it
+        log.warning("bait check failed: %s: %s", type(exc).__name__, exc)
+        return used
+    if not found:
+        return used
+
+    def mark(h: Listing) -> Listing:
+        if h.id not in found:
+            return h
+        return h.model_copy(update={"tags": sorted(set(h.tags or ()) | {"bait"}), "extra": {**(h.extra or {}), "bait": found[h.id]}})
+
+    return {c: CachedCell([mark(h) for h in cc.listings], cc.source, cc.fetched_at, cc.capped) for c, cc in used.items()}
+
+
 async def lookup(req: SearchRequest, session_id: str, ip: str, deps: Deps) -> SearchResponse:
     s, store, limits = deps.settings, deps.store, deps.limits
     region, adapters = deps.region_adapters(req.region)
@@ -358,6 +381,8 @@ async def lookup(req: SearchRequest, session_id: str, ip: str, deps: Deps) -> Se
             await deps.notify("Every source down", f"ACTION: no listings source is available for {region.id}.")
         raise Unavailable(int(min(waits)) + 1 if waits else 3600)
 
+    if req.channel == "rent" and deps.addresses is not None:
+        used = await _mark_bait(used, run, deps)
     response, line = await asyncio.to_thread(_assemble, run, cells, used, poly, deps)
     if run.calls:
         store.log(line)

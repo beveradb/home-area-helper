@@ -108,7 +108,32 @@ export function waitText(seconds: number): string {
 }
 
 // tags shown on a card: what the listing itself says, not our inference from the address
-const SAYS = new Map(ENTRIES.filter((e) => e.tag && e.id !== "wholeHouse" && ["musthave", "kinds", "listing"].includes(e.section)).map((e) => [e.tag!, e.label]));
+const SAYS = new Map(ENTRIES.filter((e) => e.tag && e.id !== "wholeHouse" && e.id !== "bait" && ["musthave", "kinds", "listing"].includes(e.section)).map((e) => [e.tag!, e.label]));
 
 /** "Student housing", "Dogs allowed": what the listing says that the filters go by. */
 export const saysText = (l: Listing): string[] => [...new Set((l.tags ?? []).map((t) => SAYS.get(t)).filter((x): x is string => !!x))].slice(0, 6);
+
+/** The listings service's evidence that a rental may be bait (listings/hah_listings/bait.py). */
+interface BaitEvidence {
+  copies?: number;
+  copiesNotFound?: number;
+  notFound?: boolean;
+  rentShare?: number;
+}
+
+const inTen = (share: number | undefined): string => {
+  const n = Math.round((share ?? 0) * 10);
+  return n >= 10 ? "almost all" : n < 1 ? "some" : `${n} in 10`;
+};
+
+/** Why a rental may be a bait listing, in words, with what to do; null when nothing says it is. */
+export function baitText(l: Listing): string | null {
+  if (!l.tags?.includes("bait")) return null;
+  const b = (l.extra?.bait ?? {}) as BaitEvidence;
+  const parts = ["This may be a bait listing."];
+  if (b.copies) parts.push(`The same words advertise ${b.copies.toLocaleString()} addresses, and ${inTen(b.copiesNotFound)} of them aren’t real addresses.`);
+  if (b.notFound) parts.push("This address isn’t in our address data.");
+  if (b.rentShare) parts.push(`The rent is ${Math.round(b.rentShare * 100)}% of what homes like it nearby ask.`);
+  parts.push("See it in person before paying anything.");
+  return parts.join(" ");
+}

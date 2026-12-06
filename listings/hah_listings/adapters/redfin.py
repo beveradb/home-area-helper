@@ -17,7 +17,7 @@ import httpx
 from ..catalogue import OTHER_TYPE, upstream
 from ..config import RegionConfig, Settings
 from ..models import Filters, Listing, Units
-from ..tags import has_unit, key_fact_tags, room_share, sash_tags
+from ..tags import key_fact_tags, room_share, sash_tags, whole_house
 from .base import BBox, Blocked, Ring, SourceError
 
 ORIGIN = "https://www.redfin.com"
@@ -276,7 +276,7 @@ class RedfinAdapter:
             sash_tags(data.get("sashes")),
             key_fact_tags(home.get("keyFacts") or data.get("keyFacts")),
             "roomShare" if room_share(words) else None,
-            "wholeHouse" if kind == 6 and not has_unit(street) and "/apartment/" not in path else None,
+            "wholeHouse" if kind == 6 and "/apartment/" not in path and whole_house(street, words) else None,
         )
         units = Units(minPrice=min_price, maxPrice=max_price, minBeds=min_beds, maxBeds=max_beds)
         return Listing(

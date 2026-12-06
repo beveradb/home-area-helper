@@ -27,6 +27,16 @@ CREATE TABLE IF NOT EXISTS breakers (source TEXT PRIMARY KEY, failures INTEGER N
 CREATE TABLE IF NOT EXISTS tokens (hash TEXT PRIMARY KEY, seen_at REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS log (ts REAL NOT NULL, line TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS log_ts ON log (ts);
+CREATE TABLE IF NOT EXISTS seen (
+  region TEXT NOT NULL, id TEXT NOT NULL, street TEXT, words TEXT, zip TEXT, beds REAL, price REAL,
+  found INTEGER, seen_at REAL NOT NULL,
+  PRIMARY KEY (region, id)
+);
+CREATE INDEX IF NOT EXISTS seen_words ON seen (region, words);
+CREATE TABLE IF NOT EXISTS addresses (
+  region TEXT NOT NULL, street TEXT NOT NULL, found INTEGER, checked_at REAL NOT NULL,
+  PRIMARY KEY (region, street)
+);
 """
 
 
@@ -137,6 +147,73 @@ class Store:
     def log_lines(self) -> list[str]:
         return [r[0] for r in self._run("SELECT line FROM log ORDER BY ts, rowid")]
 
+    # Rentals seen, for the bait check (bait.py): what each said, and whether its address is a real one
+
+    def put_seen(self, region: str, rows: list[tuple]) -> None:
+        """Rows of (id, street, words, zip, beds, price, found)."""
+        now = self.clock()
+        with self._lock:
+            self._db.execute("BEGIN")
+            try:
+                self._db.executemany(
+                    "INSERT OR REPLACE INTO seen (region, id, street, words, zip, beds, price, found, seen_at) VALUES (?,?,?,?,?,?,?,?,?)",
+                    [(region, *r, now) for r in rows],
+                )
+                self._db.execute("COMMIT")
+            except BaseException:
+                self._db.execute("ROLLBACK")
+                raise
+
+    def word_groups(self, region: str, words: list[str]) -> dict[str, tuple[int, int, int]]:
+        """For each text: (different streets it's used at, how many of those were checked, how many weren't found)."""
+        out: dict[str, tuple[int, int, int]] = {}
+        for i in range(0, len(words), 500):
+            part = words[i : i + 500]
+            rows = self._run(
+                "SELECT words, COUNT(DISTINCT street), COUNT(DISTINCT CASE WHEN found IS NOT NULL THEN street END), "
+                "COUNT(DISTINCT CASE WHEN found = 0 THEN street END) FROM seen "
+                f"WHERE region=? AND words IN ({','.join('?' * len(part))}) GROUP BY words",
+                (region, *part),
+            )
+            out.update({r[0]: (r[1], r[2], r[3]) for r in rows})
+        return out
+
+    def rents(self, region: str, zips: list[str]) -> list[tuple[str, float, float, str | None]]:
+        """(zip, beds, rent, words) of every rental seen in these ZIP codes."""
+        out: list = []
+        for i in range(0, len(zips), 500):
+            part = zips[i : i + 500]
+            out += self._run(
+                f"SELECT zip, beds, price, words FROM seen WHERE region=? AND zip IN ({','.join('?' * len(part))}) "
+                "AND beds IS NOT NULL AND price IS NOT NULL",
+                (region, *part),
+            )
+        return out
+
+    def get_addresses(self, region: str, streets: list[str]) -> dict[str, bool | None]:
+        out: dict[str, bool | None] = {}
+        for i in range(0, len(streets), 500):
+            part = streets[i : i + 500]
+            rows = self._run(
+                f"SELECT street, found FROM addresses WHERE region=? AND street IN ({','.join('?' * len(part))})", (region, *part)
+            )
+            out.update({r[0]: None if r[1] is None else bool(r[1]) for r in rows})
+        return out
+
+    def put_addresses(self, region: str, found: dict[str, bool | None]) -> None:
+        now = self.clock()
+        with self._lock:
+            self._db.execute("BEGIN")
+            try:
+                self._db.executemany(
+                    "INSERT OR REPLACE INTO addresses (region, street, found, checked_at) VALUES (?,?,?,?)",
+                    [(region, k, None if v is None else int(v), now) for k, v in found.items()],
+                )
+                self._db.execute("COMMIT")
+            except BaseException:
+                self._db.execute("ROLLBACK")
+                raise
+
     # Housekeeping
 
     def purge(self, now: float) -> None:
@@ -145,3 +222,6 @@ class Store:
         self._run("DELETE FROM counters WHERE updated_at < ?", (now - self.keep_s,))
         self._run("DELETE FROM tokens WHERE seen_at < ?", (now - self.keep_s,))
         self._run("DELETE FROM log WHERE ts < ?", (now - self.keep_s,))
+        # rentals and addresses last seen a month ago: listings come and go, and our address data is rebuilt
+        self._run("DELETE FROM seen WHERE seen_at < ?", (now - 30 * 86400,))
+        self._run("DELETE FROM addresses WHERE checked_at < ?", (now - 30 * 86400,))

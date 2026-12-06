@@ -667,6 +667,20 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
   work; `rd=1` did nothing). The site **blocked a research browser on this Mac** (CloudFront 403)
   after about 70 requests in three minutes; the service on hf2 was unaffected. All of it is in
   `listings/hah_listings/filters.json`, the catalogue the app and service share.
+- **What a rental's type is worth (2026-12-05, 3,193 cached rentals in TX, NC and SC):** the
+  `propertyType` is the lister's choice. Of 766 rentals typed "house", the descriptions of about
+  60 say apartment, condo or apartment complex; 322 have a unit in the address, and those include
+  detached cottages and back houses ("Unit D… detached one bedroom cottage"; Andrew's own Austin
+  back house's lease said "Unit B"). So `wholeHouse` reads the description first and the unit
+  second (`listings/README.md`). The description is only the first ~300 characters in search
+  results; ShowMojo ads often have none after their header.
+- **Bait listings in Redfin's rentals (2026-12-05):** 17% of Austin's cached rentals (396) open
+  with one text ("Looking for a one bedroom that feels easy to love…"), all one-beds at $800–$1,108;
+  132 more are ShowMojo ads with one phone number ("REF: # A104 Refer this number when you reaching
+  us about this AD"). Checked against our own address data (OSM and StratMap points in the
+  published `geocode/addr`), 358 of the first group's addresses and 111 of the second's don't
+  exist, against about 2% of other rentals (mostly new buildings). The listings service flags them
+  (`bait.py`) and US rentals hide them by default.
 - **Status:** in use since 2026-12-01 (app 2.4.0). A new US state needs its `redfin_market`
   slug in `listings/hah_listings/config.py`: the state's name in lower case with hyphens worked
   for both Carolinas.

@@ -21,7 +21,7 @@ describe("the filter panel", () => {
     const more = screen.getByText(/^More filters/);
     expect(more.textContent).toBe("More filters");
     await userEvent.click(more);
-    expect(screen.getByText("Hiding student housing, income-restricted, senior (55+)")).toBeInTheDocument();
+    expect(screen.getByText("Hiding student housing, income-restricted, senior (55+), possible bait")).toBeInTheDocument();
     await userEvent.click(screen.getByText("Kinds of housing"));
     const student = screen.getByRole("group", { name: "Student housing" });
     expect(within(student).getByRole("radio", { name: "Hide" })).toBeChecked();
@@ -104,6 +104,6 @@ describe("review fixes", () => {
 
   test("the defaults are said before More filters is opened", () => {
     render(<Panel />);
-    expect(screen.getByText("Hiding student housing, income-restricted, senior (55+) homes")).toBeInTheDocument();
+    expect(screen.getByText("Hiding student housing, income-restricted, senior (55+), possible bait homes")).toBeInTheDocument();
   });
 });
