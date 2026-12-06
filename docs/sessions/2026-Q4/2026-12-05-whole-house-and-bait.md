@@ -48,6 +48,19 @@ and filter out likely scams, then went autonomous.
 - "Garage apartment" stays "not a whole house"; "detached garage" doesn't make a home detached.
 - Words "may", "possible": the evidence is strong, not proof.
 
+## Learnings / gotchas
+- **Cloudflare Turnstile fails in the pooled Firefox** (signed out, fresh profile: its challenge
+  returned 401 and no lookup was sent); the signed-in pooled Chrome passed it. But Andrew asked the
+  same evening for **no pop-up Playwright windows without asking first** (memory
+  `no-popup-browsers`): this session's windows (01:35–01:43 UTC) likely appeared over his screen.
+  Verify live lookups with the contract check and `curl` where possible; ask before a browser.
+- Pressing a pin cluster on the homes map zooms in; finding one listing's pin by script is slow.
+  The list (`Homes in view, cheapest first`) is the easier place to check a listing live.
+- The listings cache on hf2 (`docker exec homearea-listings /app/.venv/bin/python`, SQLite at
+  `/data/listings.sqlite`, `cells.listings` JSON) is the quickest real corpus for testing a
+  listing rule: 3,193 US rentals on 2026-12-05.
+- hf2's container reaches `data.homearea.info` with a plain `User-Agent: homearea-listings`.
+
 ## Open threads
 - Four of the 8 whole houses left are ShowMojo ads with no description after the header
   (611 W 37th, 4908 Lynnwood, 1306 Walnut, 4233 Mattie: 400–525 sq ft one-beds). Redfin's search
