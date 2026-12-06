@@ -15,6 +15,11 @@ A region names its file in an :class:`AddressPoints` (see ``regions/us_sc.py``).
 - ``nena-csv``: a CSV already in the cache with NENA's column names and ``X``/``Y`` (WGS84), as
   ``scripts/make_openaddresses_csv.py`` makes from OpenAddresses' sources for a state with no
   register of its own (California); ``St_Name`` may hold the whole street.
+- ``bag``: the Netherlands' Basisregistratie Adressen en Gebouwen, as PDOK's ``bag-light.gpkg``
+  (Kadaster, CC0): its ``verblijfsobject`` points (homes, shops, offices) and the middle of each
+  ``ligplaats`` (a houseboat's berth) and ``standplaats`` (a mobile home's pitch), each with its
+  street, number, house letter, postcode and woonplaats. Read with ``ogr2ogr`` (once, into CSVs
+  beside it). ``hold_out`` names municipalities by their CBS code (``bronhouder_identificatie``).
 - ``openaddresses``: OpenAddresses' processed output (``number``, ``street``, ``city``,
   ``postcode``, with ``LON``/``LAT``), the same columns for every country it collects.
 
@@ -49,7 +54,7 @@ NENA_FIELDS = ("AddNum_Pre", "Add_Number", "AddNum_Suf", "Unit", *NENA_STREET, "
 @dataclass(frozen=True)
 class AddressPoints:
     source: Source
-    schema: str  # "nena", "nena-csv" or "openaddresses"
+    schema: str  # "nena", "nena-csv", "bag" or "openaddresses"
     #: inside the zip: the geodatabase and its layer (nena)
     layer: str = ""
     gdb: str = ""
@@ -160,6 +165,42 @@ def nena_csv(ap: AddressPoints) -> Path:
     return out
 
 
+#: the BAG's layers with addresses, and how each gives a point (``ogr2ogr``'s SQLite dialect)
+BAG_LAYERS = {"verblijfsobject": "geom", "ligplaats": "ST_Centroid(geom)", "standplaats": "ST_Centroid(geom)"}
+BAG_FIELDS = ("openbare_ruimte_naam", "huisnummer", "huisletter", "postcode", "woonplaats_naam", "bronhouder_identificatie")
+#: addresses withdrawn, never built or entered by mistake
+BAG_GONE = ("ingetrokken", "niet gerealiseerd", "ten onrechte")
+
+
+def bag_csvs(ap: AddressPoints) -> list[Path]:
+    """The BAG's addresses as CSVs in WGS84 (``X``, ``Y`` and BAG_FIELDS), one per layer, made once
+    with ogr2ogr beside the downloaded GeoPackage."""
+    gpkg = fetch(ap.source)
+    if not shutil.which("ogr2ogr"):
+        raise RuntimeError("ogr2ogr (GDAL) is needed to read address points: brew install gdal")
+    gone = " AND ".join(f"lower(status) NOT LIKE '%{g}%'" for g in BAG_GONE)
+    outs = []
+    for layer, point in BAG_LAYERS.items():
+        out = gpkg.with_name(f"{gpkg.stem}.{layer}.csv")
+        outs.append(out)
+        if out.exists() and out.stat().st_size > 0 and out.stat().st_mtime >= gpkg.stat().st_mtime:
+            continue
+        tmp = out.with_name(out.name + ".partial.csv")
+        sql = f"SELECT {', '.join(BAG_FIELDS)}, {point} AS geom FROM {layer} WHERE {gone}"
+        try:
+            subprocess.run(["ogr2ogr", "-f", "CSV", "-t_srs", "EPSG:4326", "-s_srs", "EPSG:28992",
+                            "-lco", "GEOMETRY=AS_XY", "-dialect", "SQLite", "-sql", sql, str(tmp), str(gpkg)], check=True)
+            tmp.replace(out)
+        finally:
+            tmp.unlink(missing_ok=True)
+    return outs
+
+
+def bag_number(r: dict) -> str:
+    """'92' and 'A' -> '92a', as the Dutch write it; an addition ("-2", "II": a flat) is dropped."""
+    return f"{_v(r, 'huisnummer')}{_v(r, 'huisletter').lower()}"
+
+
 def _held(r: dict, hold_out: dict[str, frozenset[str]]) -> bool:
     return any((r.get(k) or r.get(k.upper()) or "").strip().upper() in vs for k, vs in hold_out.items())
 
@@ -175,12 +216,14 @@ def parse_rows(rows, schema: str, bbox: list[float], hold_out: dict[str, frozens
             held += 1
             continue
         try:
-            lon, lat = (float(r["X"]), float(r["Y"])) if schema == "nena" else (float(r["LON"]), float(r["LAT"]))
+            lon, lat = (float(r["X"]), float(r["Y"])) if schema in ("nena", "bag") else (float(r["LON"]), float(r["LAT"]))
         except (KeyError, TypeError, ValueError):
             continue
         if not (w <= lon <= e and s <= lat <= n):
             continue
-        if schema == "nena":
+        if schema == "bag":
+            number, street, city, code = bag_number(r), _v(r, "openbare_ruimte_naam"), _v(r, "woonplaats_naam"), _v(r, "postcode")
+        elif schema == "nena":
             if not _v(r, "St_Name"):
                 continue  # a type ("Drive") with no name
             number, street, city, code = nena_number(r), nena_street(r), nena_city(r, city_fields), _v(r, "Post_Code")
@@ -196,6 +239,15 @@ def parse_rows(rows, schema: str, bbox: list[float], hold_out: dict[str, frozens
 
 def read_points(ap: AddressPoints, bbox: list[float]) -> tuple[list[Point], int]:
     """A region's address points, less those held out (and how many were)."""
+    if ap.schema == "bag":
+        points: list[Point] = []
+        held = 0
+        for path in bag_csvs(ap):
+            with open(path, encoding="utf-8", newline="") as f:
+                got, h = parse_rows(csv.DictReader(f), "bag", bbox, ap.hold_out)
+            points += got
+            held += h
+        return points, held
     if ap.schema == "nena":
         path = nena_csv(ap)
     elif ap.schema == "nena-csv":

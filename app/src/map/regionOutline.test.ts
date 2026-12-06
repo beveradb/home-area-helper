@@ -28,7 +28,8 @@ describe("the region's outline on its map", () => {
     expect(Math.max(...lats)).toBeCloseTo(36.5, 0);
     expect(lines((await regionOutline("gb"))!).length).toBeGreaterThan(10); // the mainland and the islands
     for (const id of ["gb", "us-sc", "us-nc", "us-tx"]) expect(hasOutline(id), id).toBe(true);
-    expect(hasOutline("nl")).toBe(false);
-    expect(await regionOutline("nl")).toBeNull();
+    expect(hasOutline("nl")).toBe(true);
+    expect(hasOutline("de")).toBe(false);
+    expect(await regionOutline("de")).toBeNull();
   });
 });
