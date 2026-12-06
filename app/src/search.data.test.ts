@@ -263,7 +263,10 @@ const CASES: Record<string, Case[]> = {
     { q: "Utrecht Centraal", expect: (r) => /Utrecht Centraal/.test(r.label), near: [5.11, 52.089], km: 1 },
     { q: "Amsterdam Centraal", expect: (r) => /Amsterdam Centraal/.test(r.label), near: [4.9, 52.379], km: 1 },
     { q: "TU Delft", expect: (r) => /Delft/.test(r.label), near: [4.37, 52.0], km: 2 },
-    { q: "Schiphol", expect: (r) => /Schiphol/.test(r.label), near: [4.76, 52.31], km: 4 },
+    // the airport is "Luchthaven Schiphol" in OSM; "Schiphol" alone puts the A4's junction of that name
+    // first (2026-12-05), with the airport's station, terminal and hamlet after it
+    { q: "Schiphol", expect: (r) => /Schiphol/.test(r.label), near: [4.76, 52.31], km: 4, any: true },
+    { q: "Luchthaven Schiphol", expect: { label: "Luchthaven Schiphol" }, near: [4.76, 52.31], km: 3 },
     { q: "Rijksmuseum", expect: (r) => /Rijksmuseum/.test(r.label), near: [4.885, 52.36], km: 0.6 },
     { q: "Anne Frank Huis", expect: (r) => /Anne Frank/.test(r.label), near: [4.884, 52.375], km: 0.6 },
     // city halls, as their websites give them: the number after the street, the postcode before the town

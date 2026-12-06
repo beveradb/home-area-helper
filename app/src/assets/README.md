@@ -26,6 +26,11 @@
   walkable: Berkeley from Albany down to Emeryville), taken 2026-12-05 from the us-ca data build
   of that day, in the same way and at the same size. Map data © OpenStreetMap contributors;
   basemap by Protomaps.
+- `example-nl.jpg`: the same for the Netherlands (20 minute bike ride to Utrecht Centraal, in the
+  better half for liveability: the old town, east to the Wilhelminapark and south to Lunetten),
+  taken 2026-12-05 from the nl data build of that day, headless, at the same size, one zoom step
+  in, with only the largest area's name shown. Map data © OpenStreetMap contributors; basemap by
+  Protomaps.
 
 To retake one without the live site: serve the build (`docs/ADDING-A-REGION.md`, step 6), run
 the app against it on its own port (`VITE_DATA_URL=http://localhost:<port> npx vite --port 5180`),
