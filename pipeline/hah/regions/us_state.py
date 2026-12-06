@@ -25,6 +25,21 @@ from ..zones.build import join_features, write_pmtiles
 PORTALS: list[str] = []  # no US portal takes a drawn area in a link; homes come from the listings service
 LISTINGS = {"url": "https://listings.homearea.info", "channels": ["buy", "rent"]}
 LOCALE = "en-US"
+
+# Rough links for the "can't fetch homes right now" fallback (app/src/components/HomesFallback.tsx):
+# Redfin takes a box, not a drawn shape, in a state page's URL (tested in Chrome 2026-12-06: Texas
+# rentals 3,586 and homes for sale 884 in a box over Austin; `user-poly` and `poly` were dropped).
+# Zillow showed a human check and Realtor.com a 429 to the automated browser: untested.
+REDFIN_BOX = "viewport={north}:{south}:{east}:{west}"
+
+
+def home_links(state_name: str) -> list[dict]:
+    """Redfin's box links for a state ("North Carolina" → /state/North-Carolina/…)."""
+    slug = state_name.replace(" ", "-")
+    return [
+        {"name": "Redfin: homes to rent", "url": f"https://www.redfin.com/state/{slug}/rentals/filter/{REDFIN_BOX}", "shape": "box"},
+        {"name": "Redfin: homes for sale", "url": f"https://www.redfin.com/state/{slug}/filter/{REDFIN_BOX}", "shape": "box"},
+    ]
 ROADS_PROFILE = "us"
 
 ZCTA_GAZETTEER = Source(
@@ -191,4 +206,4 @@ class UsState:
         # no tuning file: engine defaults. US driving speeds are unmeasured (docs/ACCURACY.md).
         return _build(out_dir, self.region, tuning={}, portals=self.portals, attribution=self.attribution,
                       locale=LOCALE, postcode="us-zip", listings=self.listings,
-                      state={"name": self.name, "abbr": self.code.upper()})
+                      state={"name": self.name, "abbr": self.code.upper()}, home_links=home_links(self.name))

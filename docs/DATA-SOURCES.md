@@ -1003,6 +1003,15 @@ Census TIGER are in the index, so neither may grade search.
 
 ### US portal links
 
+
+**Re-tested 2026-12-06 (Andrew's OK for a visible Chrome window):** Redfin's drawn area narrows
+the results (3,834 rentals) but its URL keeps only `viewport=north:south:east:west`; adding
+`user-poly=` or `poly=` (the API's parameter) to the URL is dropped. A box on a state page works:
+`/state/Texas/rentals/filter/viewport=30.32:30.25:-97.7:-97.8` (3,586 rentals) and
+`/state/Texas/filter/viewport=…` (884 homes for sale): the fallback's rough links
+(`home_links` in `regions/us_state.py`). Zillow answered its rentals page with "Press & Hold to
+confirm you are a human" (not attempted); Realtor.com with 429. Zillow is still untested: a person
+would have to pass its check and draw an area.
 - **Redfin:** `/city/<id>/SC/Charleston/filter/viewport=N:S:E:W` (bounding box; needs Redfin's
   numeric city id). Its internal API takes `user_poly`, but six page-URL variants carrying it all
   redirected to the plain city page.
@@ -1598,5 +1607,5 @@ What each region has today:
 | Region | 1 API | 2 Scraped | 3 Area links | 4 Apology |
 |---|---|---|---|---|
 | gb | — | — | Zoopla, Rightmove, OnTheMarket (polygon) | — (no listings service to fail) |
-| us-* | RentCast (last fallback) | Redfin, Realtor.com | none found (2026-11-29): re-test Zillow and others | the fallback, if the service fails (no rough links yet) |
+| us-* | RentCast (last fallback) | Redfin, Realtor.com | none: Redfin drops a drawn shape from its URLs (re-tested 2026-12-06); Zillow showed a human check and Realtor.com a 429 to the automated browser | the fallback if the service fails, with Redfin box links (state page + `viewport=`; from each state's next build) |
 | nl | none open to us (2026-12-05) | Funda's web search with a Safari TLS fingerprint (`curl_cffi`), the polygon in `custom_area` (2026-12-06; Andrew approved; Pararius: Cloudflare challenge, Firecrawl and ProxyEmpire approved if needed) | **Funda** (`custom_area`, longitude first; tested 2026-12-06) | the fallback, if the service fails |
