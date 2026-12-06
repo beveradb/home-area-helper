@@ -21,6 +21,7 @@ export const DEFAULT_REGION = "gb";
  */
 export const REGIONS: Record<string, { path: string; blurb: string; home?: [number, number][] }> = {
   gb: { path: "/gb", blurb: "England, Scotland and Wales" },
+  nl: { path: "/nl", blurb: "All twelve provinces" },
   "us-sc": {
     path: "/us/sc",
     blurb: "United States",

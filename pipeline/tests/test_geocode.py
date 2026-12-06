@@ -134,3 +134,27 @@ def test_context_prefers_a_town_on_the_same_side_of_the_state_line():
     sided = [list(e) for e in entries]
     add_context(sided, away=[False, True, False])
     assert sided[2][5] == "New York"
+
+
+def test_build_nl_postcodes(tmp_path):
+    """Dutch postcodes from the address points: each "1012LG" at the middle of its addresses, and
+    each four-digit area ("1012") at the middle of its postcodes, one shard per four digits."""
+    import json
+
+    from hah.geocode import build_nl_postcodes
+
+    points = [
+        ("Damrak", "1", "Amsterdam", "1012 LG", 4.894, 52.375),
+        ("Damrak", "3", "Amsterdam", "1012LG", 4.896, 52.377),
+        ("Kalverstraat", "92", "Amsterdam", "1012NX", 4.8915, 52.3702),
+        ("Oudegracht", "1", "Utrecht", "3511AB", 5.111, 52.091),
+        ("Nergens", "1", "Ergens", "", 5.0, 52.0),  # no postcode: left out
+        ("Fout", "1", "Ergens", "12345", 5.0, 52.0),  # not a Dutch postcode: left out
+    ]
+    stats = build_nl_postcodes(points, tmp_path)
+    assert stats == {"postcodes": 3, "outwards": 2}
+    a = json.loads((tmp_path / "geocode/pc/1012.json").read_text())
+    assert a["1012LG"] == [4.895, 52.376]
+    assert a["1012NX"] == [4.8915, 52.3702]
+    assert a["1012"] == [4.89325, 52.3731]  # the middle of its two postcodes
+    assert json.loads((tmp_path / "geocode/pc/3511.json").read_text()) == {"3511AB": [5.111, 52.091], "3511": [5.111, 52.091]}

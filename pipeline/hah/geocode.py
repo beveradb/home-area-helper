@@ -121,6 +121,38 @@ def parent_districts(shards: dict[str, dict[str, list[float]]]) -> dict[str, lis
     return {k: [round(sum(p[0] for p in v) / len(v), 5), round(sum(p[1] for p in v) / len(v), 5)] for k, v in pts.items()}
 
 
+NL_POSTCODE = re.compile(r"^([1-9]\d{3})\s?([A-Z]{2})$")
+
+
+def build_nl_postcodes(points, out_dir: Path) -> dict:
+    """Dutch postcodes from the address points (``address_points.Point``: the BAG gives every
+    address its postcode): ``geocode/pc/1012.json`` = ``{"1012LG": [lon, lat], ..., "1012": [lon,
+    lat]}``. A postcode is at the middle of its addresses; its four-digit area at the middle of
+    its postcodes (not of its addresses: a block of flats doesn't drag the area towards it)."""
+    sums: dict[str, list[float]] = defaultdict(lambda: [0.0, 0.0, 0])
+    for _street, _number, _city, postcode, lon, lat in points:
+        m = NL_POSTCODE.match((postcode or "").strip().upper())
+        if not m:
+            continue
+        s = sums[m.group(1) + m.group(2)]
+        s[0] += lon
+        s[1] += lat
+        s[2] += 1
+    shards: dict[str, dict[str, list[float]]] = defaultdict(dict)
+    for pc, (x, y, n) in sorted(sums.items()):
+        shards[pc[:4]][pc] = [round(x / n, 5), round(y / n, 5)]
+    pc_dir = out_dir / "geocode" / "pc"
+    if pc_dir.exists():
+        for old in pc_dir.glob("*.json"):
+            old.unlink()
+    pc_dir.mkdir(parents=True, exist_ok=True)
+    for digits, entries in shards.items():
+        pts = list(entries.values())
+        entries[digits] = [round(sum(p[0] for p in pts) / len(pts), 5), round(sum(p[1] for p in pts) / len(pts), 5)]
+        (pc_dir / f"{digits}.json").write_text(json.dumps(entries, separators=(",", ":")))
+    return {"postcodes": len(sums), "outwards": len(shards)}
+
+
 def build_zip_codes(gazetteer_zip: Path, out_dir: Path, bbox: list[float], within=None) -> dict:
     """US ZIP codes from the Census ZCTA gazetteer (pipe-delimited, national): one shard per
     3-digit prefix, ``geocode/pc/294.json`` = ``{"29401": [lon, lat], ...}``, for the ZCTAs whose

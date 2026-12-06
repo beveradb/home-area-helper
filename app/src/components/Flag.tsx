@@ -180,8 +180,20 @@ function texas() {
   );
 }
 
+/** The Netherlands: red, white and blue, in three equal bands. */
+function netherlands() {
+  return (
+    <g>
+      <rect width="300" height="200" fill="#21468B" />
+      <rect width="300" height="133.33" fill="#fff" />
+      <rect width="300" height="66.67" fill="#AE1C28" />
+    </g>
+  );
+}
+
 const FLAGS: Record<string, (id: string) => ReactNode> = {
   gb: unionFlag,
+  nl: netherlands,
   us: unitedStates,
   "us-sc": southCarolina,
   "us-nc": northCarolina,

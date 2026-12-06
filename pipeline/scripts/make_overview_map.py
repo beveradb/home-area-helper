@@ -38,7 +38,7 @@ OUT = Path(__file__).resolve().parents[2] / "app/src/data/overview-map.json"
 # each region's own outline, finer, for its map (app/src/map/regionOutline.ts): one small file each,
 # loaded only with that region. Regions listed in app/src/config.ts get one; pass others by id.
 OUTLINES = OUT.parent / "outlines"
-OUTLINE_REGIONS = ["gb", "us-sc", "us-nc", "us-tx", "us-ny", "us-ca"]
+OUTLINE_REGIONS = ["gb", "us-sc", "us-nc", "us-tx", "us-ny", "us-ca", "nl"]
 TOL_OUTLINE = 0.003  # degrees a region's own outline may stray (about 300 m)
 # what the map can ever show: North America and Europe, with room around them
 FRAME = (-140.0, -35.0, 60.0, 78.0)
@@ -147,6 +147,13 @@ def great_britain(uk) -> object:
     return unary_union(keep)
 
 
+def european_netherlands(nld) -> object:
+    """The Netherlands in Europe: Natural Earth's country less its Caribbean islands (Bonaire,
+    Sint Eustatius, Saba), which are west of the Atlantic."""
+    parts = nld.geoms if hasattr(nld, "geoms") else [nld]
+    return unary_union([p for p in parts if p.centroid.x > 0])
+
+
 def main() -> None:
     frame = box(*FRAME)
     land, regions = [], {}
@@ -159,6 +166,9 @@ def main() -> None:
         if code == "GBR":
             shapes["gb"] = great_britain(g)
             regions["gb"] = path(projected(shapes["gb"]), TOL_FINE, 0.5)
+        if code == "NLD":
+            shapes["nl"] = european_netherlands(geom)
+            regions["nl"] = path(projected(shapes["nl"]), TOL_FINE, 0.5)
         d = path(projected(g), TOL_LAND, 30.0)
         if d:
             land.append([name, d])
