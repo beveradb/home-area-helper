@@ -164,9 +164,10 @@ def build_geocode(out_dir: Path) -> dict:
     from ..find import build_find
     from ..geocode import build_nl_postcodes, write_gazetteer, write_near
 
-    # the country (2), provinces (4) and municipalities (8); the province is shown ("Hengelo,
-    # Overijssel" and "Hengelo, Gelderland"); places over the border rank after those at home
-    admin = AdminAreas((2, 4, 8), show_level=4, home="Nederland")
+    # the country (3: the European Netherlands; level 2, also "Nederland", is the whole Kingdom),
+    # provinces (4) and municipalities (8); the province is shown ("Hengelo, Overijssel" and
+    # "Hengelo, Gelderland"); places over the border rank after those at home
+    admin = AdminAreas((3, 4, 8), show_level=4, home="Nederland")
     # HAH_NO_ADDRESS_POINTS=1 builds without the BAG at all (no addresses, no postcodes): what
     # OpenStreetMap alone gives, to compare
     if os.environ.get("HAH_NO_ADDRESS_POINTS"):

@@ -70,6 +70,11 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 | [StratMap Address Points (TxGIO)](#stratmap-address-points-txgio) | us-tx | addresses in the search index; answer key (two held-out counties) | in use (built 2026-12-04) | CC0 1.0 (TxGIO DataHub); yes |
 | [OpenAddresses California sources](#openaddresses-california-sources-us-ca) | us-ca | addresses in the search index; answer key (two held-out counties) | in use (built 2026-12-05) | per source; used whatever the terms (Andrew, 2026-12-05) |
 | [NYS SAM address points](#nys-sam-address-points-nys-its) | us-ny | addresses in the search index; answer key (two held-out counties) | in use (built 2026-12-05) | CC0 (gis.ny.gov); yes |
+| [Leefbaarometer 3.0, 2024](#leefbaarometer-30-meting-2024) | nl | neighbourhood measure (overall and five dimensions) and the buurt shapes | in use (built 2026-12-05) | CC0 1.0 (leefbaarometer.nl/page/Opendata); yes |
+| [BAG via PDOK](#bag-basisregistratie-adressen-en-gebouwen-via-pdok) | nl | addresses in the search index, postcodes; answer key (two held-out municipalities, woonplaatsen) | in use (built 2026-12-05) | CC0 1.0 (PDOK's Atom feed); yes |
+| [OpenStreetMap via openstreetmap.fr](#openstreetmap-via-geofabrik) | nl | as Geofabrik's, for the Netherlands | in use (2026-12-05) | ODbL 1.0 |
+| [CBS Wijk- en Buurtkaart 2024](#leefbaarometer-30-meting-2024) | nl | buurt shapes | not used: the Leefbaarometer's own copy of the land buurten is CC0 | geometry with credit to CBS and Kadaster |
+| [Funda, Pararius links](#listings-outside-gb-and-the-us) | nl | the area as a link | tested 2026-12-05: blocked (bot checks); polygon parameter unknown | links only |
 | [Natural Earth admin-0 countries](#natural-earth-admin-0-countries) | us-tx, us-ny, us-ca; the app | drawing a state's clip area (`scripts/make_area.py`); the land on the region question's overview map | in use (build only; bundled shapes) | public domain; yes |
 | [Redfin](#redfin) | us-sc, us-nc, us-tx, us-ny, us-ca | homes for sale and to rent (listings service) | in use | against Redfin's terms; Andrew accepted low-volume use |
 | [Realtor.com](#realtorcom) | us-sc, us-nc, us-tx, us-ny, us-ca | listings, second source | in use | against its terms; same decision |
@@ -611,6 +616,70 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
   The corpus's 600 New York addresses come from them alone.
 - **Evidence (2026-12-05):** see `ACCURACY.md` (New York) and `DATA.md` "New York".
 - **Status:** in use from New York's first build (2026-12-05), and the answer key.
+
+### Leefbaarometer 3.0, meting 2024
+
+- **What:** the Dutch government's liveability measure (Ministry of the Interior, BZK; built by
+  Atlas Research), version 3.0, 2024 measurement, per CBS buurt on the 2024 boundaries: a score
+  (`lbm`, higher is more liveable; 3.16 to 4.83 in 2024), its difference from the 2018 reference
+  (`afw = lbm − 4.102265`), and five dimensions that add up to that difference: `won`
+  Woningvoorraad (housing), `fys` Fysieke omgeving (physical environment), `vrz` Voorzieningen
+  (amenities), `soc` Sociale samenhang (social cohesion), `onv` Overlast en onveiligheid
+  (nuisance and crime). 13,987 of the 14,574 land buurten have a 2024 score; the rest have too
+  few homes or measures. Also published per wijk, gemeente, PC4 and 100 m grid square (544,892
+  squares with at least five residents), and every measurement since 2002 on today's boundaries.
+- **Files:** `https://www.leefbaarometer.nl/resources/open-data-leefbaarometer-meting-2024.zip`
+  (511 MB; CSVs, not the Excel the page mentions: `Leefbaarometer-scores buurten 2002-2024.csv`,
+  16.7 MB, columns `bu_code, bu_naam, jaar, lbm, afw, fys, onv, soc, vrz, won`, "NA" where
+  missing) and `https://www.leefbaarometer.nl/resources/geometrie-lbm3-2024.zip` (282 MB;
+  `buurt 2024.gpkg`, layer `buurt 2024`, `bu_code, bu_naam, gm_naam`, EPSG:28992, the 14,574 land
+  buurten). Both zips carry macOS `__MACOSX/._*` copies: the reader skips them.
+- **Terms (read 2026-12-05 on leefbaarometer.nl/page/Opendata):** "Op deze data is de Creative
+  Commons Publieke Domein verklaring (CC0) van toepassing … ook naamsvermelding is daarbij geen
+  verplichting", with the request not to suggest the government endorses derived work. Credited
+  anyway, with that disclaimer (`ATTRIBUTION` in `regions/nl.py`).
+- **Protected characteristics (checked, Andrew's question):** version 3.0 dropped "alle
+  indicatoren die refereren aan migratieachtergrond, leeftijd, uitkeringsafhankelijkheid,
+  huishoudsamenstelling en opleiding" as potentially stigmatising ("Leefbaarometer 3.0
+  Instrumentontwikkeling", Atlas Research, December 2021, summary;
+  `zoek.officielebekendmakingen.nl/blg-1026260.pdf`). Version 2.0 had the share of non-Western
+  origin groups. What remains (figures 5.3 and 5.4 there: 40 local characteristics, 60
+  indicators) is about places: homes' size and type, green space, noise, fine dust, flood
+  depth, earthquakes, distances to amenities, jobs reachable, residential turnover, life-stage
+  mix, density, violent crime, vandalism, public disorder and residents' felt safety.
+- **How it's used:** `zones/leefbaarometer.py`. The score and each dimension are ranked into
+  deciles among the scored buurten (10 the most liveable), as six indicators: Liveability,
+  Nuisance and crime, Amenities, Social cohesion (a new canonical id, `cohesion`), Housing,
+  Physical environment. The CBS Wijk- en Buurtkaart 2024 (`geodata.cbs.nl/files/Wijkenbuurtkaart/
+  WijkBuurtkaart_2024_v3.zip`, 106.7 MB; 14,668 buurten, 14,574 with `water = 'NEE'`; publishing
+  the geometry is allowed with credit to CBS and Kadaster) has the same land buurten: not needed.
+- **Status:** in use from the Netherlands' first build (2026-12-05). Andrew chose it over an own
+  CBS income index (2026-12-05).
+
+### BAG (Basisregistratie Adressen en Gebouwen) via PDOK
+
+- **What:** the Netherlands' register of addresses and buildings (Kadaster), as PDOK's
+  `bag-light.gpkg`: one uncompressed GeoPackage (7,834,460,160 bytes, rebuilt daily), EPSG:28992.
+  Layers with addresses: `verblijfsobject` (points: homes, shops, offices; about 10.0M),
+  `ligplaats` (houseboat berths, 12.8k polygons) and `standplaats` (mobile-home pitches, 54.9k),
+  each with `openbare_ruimte_naam` (street), `huisnummer`, `huisletter`, `toevoeging`,
+  `postcode`, `woonplaats_naam`, `status` and `bronhouder_identificatie` (the municipality's CBS
+  code). Only each object's main address. Also `woonplaats` (2,503 multipolygons).
+- **File:** `https://service.pdok.nl/kadaster/bag/atom/downloads/bag-light.gpkg` (feed:
+  `service.pdok.nl/kadaster/bag/atom/bag.xml`). PDOK serves under 1 MB/s per connection
+  (2026-12-05): it was fetched in five byte ranges at once. The full XML extract
+  (`lvbag-extract-nl.zip`, 3.66 GB) needs parsing; NLExtract's CSVs are now paid.
+- **Terms:** the Atom feed's rights are CC0 1.0 (`creativecommons.org/publicdomain/zero/1.0`);
+  the NGR record says "Geen beperkingen" (public domain mark). Credited.
+- **How it's used:** the `bag` schema in `address_points.py` (ogr2ogr, SQLite dialect: the
+  polygons' centroids; withdrawn, never-built and mistaken objects left out). A house letter is
+  kept ("92a"), an addition ("-2", "II": a flat) dropped. Postcodes ("1012LG", and each
+  four-digit area) at the middle of their addresses (`geocode.build_nl_postcodes`): no open
+  PC6-to-point file exists (CBS publishes PC6 and PC4 polygons, CC BY 4.0).
+- **Held out:** Deventer (0150, a city of 100,000) and Westerwolde (1950, rural Groningen) are
+  left out of the index; the corpus's 600 Dutch addresses come from them. Their postcodes stay in.
+  The corpus's places are the BAG's woonplaatsen (not where OSM's place names come from).
+- **Status:** in use from the Netherlands' first build (2026-12-05).
 
 ### Natural Earth admin-0 countries
 
