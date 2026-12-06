@@ -5,9 +5,10 @@ only). Sources and why: ``docs/DATA-SOURCES.md``; the data: ``docs/DATA.md`` "Ne
 
 - Neighbourhoods: the Leefbaarometer 2024 per CBS buurt (``zones/leefbaarometer.py``), with the
   Leefbaarometer's own buurt boundaries (the 14,574 land buurten of CBS's 2024 map). CC0.
-- Roads, places, walkability: OpenStreetMap's Netherlands extract (Geofabrik's, which reaches a
-  few kilometres over the borders). Like Texas and California, the region doesn't take in the
-  neighbouring countries' extracts.
+- Roads, places, walkability: OpenStreetMap's Netherlands extract from openstreetmap.fr (Geofabrik's
+  crawled at 0.5 kB/s on 2026-12-05), which reaches a few kilometres over the borders, clipped to
+  the region's box. Like Texas and California, the region doesn't take in the neighbouring
+  countries' extracts.
 - Addresses and postcodes: the BAG (Kadaster via PDOK, CC0); postcodes at the middle of their
   addresses (``geocode.build_nl_postcodes``).
 """
@@ -50,8 +51,8 @@ LBM_GEOMETRY = Source(
     attribution="Leefbaarometer 3.0 geometry (CBS buurten 2024), Ministerie van Binnenlandse Zaken en Koninkrijksrelaties",
 )
 OSM_NL = Source(
-    key="osm/netherlands-latest.osm.pbf",
-    url="https://download.geofabrik.de/europe/netherlands-latest.osm.pbf",
+    key="osm/netherlands-osmfr.osm.pbf",
+    url="https://download.openstreetmap.fr/extracts/europe/netherlands-latest.osm.pbf",
     licence="ODbL 1.0",
     attribution="© OpenStreetMap contributors",
 )
@@ -127,9 +128,21 @@ def build_zones(out_dir: Path) -> dict:
 
 
 def osm_pbf() -> Path:
-    """The Netherlands extract, or HAH_OSM_PBF (a province, say) for quick development builds."""
+    """The Netherlands extract clipped to the region's box (boundaries that cross its edge kept
+    whole, so the country and its provinces are complete), or HAH_OSM_PBF (a province, say) for
+    quick development builds."""
+    from ..area import Area
+    from ..roads.extract import merge_and_clip
+
     override = os.environ.get("HAH_OSM_PBF")
-    return Path(override) if override else fetch(OSM_NL)
+    if override:
+        return Path(override)
+    dest = cache_dir() / "nl/nl-clipped.osm.pbf"
+    if dest.exists() and dest.stat().st_size > 0:
+        return dest  # like every cached source: delete it to rebuild from a fresh extract
+    w, s, e, n = REGION["bbox"]
+    box = Area([[w, s], [e, s], [e, n], [w, n]]).write(cache_dir() / "nl/nl-box.geojson")
+    return merge_and_clip([fetch(OSM_NL)], REGION["bbox"], dest, polygon=box)
 
 
 def build_roads(out_dir: Path) -> dict:
@@ -154,15 +167,16 @@ def build_geocode(out_dir: Path) -> dict:
     # the country (2), provinces (4) and municipalities (8); the province is shown ("Hengelo,
     # Overijssel" and "Hengelo, Gelderland"); places over the border rank after those at home
     admin = AdminAreas((2, 4, 8), show_level=4, home="Nederland")
-    # every postcode, the held-out municipalities' too (postcodes are their own search, and the
-    # answer key's addresses are graded on street and number): read whole, then let go
-    every = address_points.read_points(AddressPoints(source=BAG, schema="bag"), REGION["bbox"])[0]
-    pcs = build_nl_postcodes(every, out_dir)
-    del every
-    # the index's addresses; HAH_NO_ADDRESS_POINTS=1 builds without (to compare)
+    # HAH_NO_ADDRESS_POINTS=1 builds without the BAG at all (no addresses, no postcodes): what
+    # OpenStreetMap alone gives, to compare
     if os.environ.get("HAH_NO_ADDRESS_POINTS"):
-        points, held = [], 0
+        points, held, pcs = [], 0, build_nl_postcodes([], out_dir)
     else:
+        # every postcode, the held-out municipalities' too (postcodes are their own search, and
+        # the answer key's addresses are graded on street and number): read whole, then let go
+        every = address_points.read_points(AddressPoints(source=BAG, schema="bag"), REGION["bbox"])[0]
+        pcs = build_nl_postcodes(every, out_dir)
+        del every
         points, held = address_points.read_points(ADDRESS_POINTS, REGION["bbox"])
     entries, found = build_find(osm_pbf(), out_dir, cache_dir() / "find", admin=admin, points=points)
     found["addressPointsHeldOut"] = held
