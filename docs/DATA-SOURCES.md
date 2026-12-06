@@ -79,6 +79,7 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 | [Redfin](#redfin) | us-sc, us-nc, us-tx, us-ny, us-ca | homes for sale and to rent (listings service) | in use | against Redfin's terms; Andrew accepted low-volume use |
 | [Realtor.com](#realtorcom) | us-sc, us-nc, us-tx, us-ny, us-ca | listings, second source | in use | against its terms; same decision |
 | [RentCast API](#rentcast) | us-sc, us-nc, us-tx, us-ny, us-ca | listings, last fallback | in use (50 requests a month) | official API, our key; display allowed per its terms (see entry) |
+| [Funda](#funda) | nl | homes for sale and to rent (listings service) | tested; adapter built 2026-12-06, not yet in use | portals' terms forbid systematic reuse; Andrew approved getting round its bot check (2026-12-06) |
 | [Zoopla, Rightmove, OnTheMarket links](#zoopla-rightmove-onthemarket-links) | gb | hand-off: the area as a link | in use (links only, no data) | nothing fetched |
 | [HM Land Registry Price Paid](#hm-land-registry-price-paid) | gb (England, Wales) | answer key: real addresses | answer key | OGL v3 plus address-data terms (see entry) |
 | [OS Open Names](#os-open-names) | gb | answer key: roads, towns, villages, stations | answer key | OGL v3 |
@@ -790,6 +791,44 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
   require you to add attribution or RentCast branding" (checked 2026-12-03; the full Terms of Use
   not read).
 - **Status:** in use since 2026-12-01; one real probe returned 204 homes for a Charleston cell.
+
+### Funda
+
+- **What:** funda.nl's own website search, called by the listings service for `nl`
+  (`listings/hah_listings/adapters/funda.py`), its only source there.
+- **Requests:** `GET https://www.funda.nl/zoeken/huur/` (or `/zoeken/koop/`) with
+  `custom_area=<ring>` (a Google encoded polyline, precision 5, **longitude first** in each pair),
+  `availability=available,negotiations`, `object_type=house,apartment`, ranges `price=`,
+  `bedrooms=`, `floor_area=` as `min-max` (either end open) and `page=N` from 1. 15 homes a page.
+  Results are in the page's `<script id="__NUXT_DATA__">` (a Nuxt devalue array), `pinia.search`
+  (`listings`, `totalListingsCount`, and `criteria`: what Funda read from the URL).
+- **Bot check:** plain HTTP gets "Je bent bijna op de pagina die je zoekt"
+  (`__akam_recaptcha_validate`). curl_cffi impersonating Safari, `Accept-Language: nl-NL`, from
+  hf2 gets the page; impersonating Chrome got HTTP 403. **Andrew approved getting round the check
+  (2026-12-06).** A challenge page, 403 or 429 pauses the source (the breaker); no retries.
+- **Gives:** price (rent a month; sale asking price), bedrooms, rooms, floor area and plot in m²,
+  house or apartment, energy label, new build or not, status (`under_option` …), listing date,
+  address with postcode, the listing office, photos on `cloud.funda.nl`. **No coordinates**: the
+  service places each home at its postcode's middle from our own `geocode/pc` (BAG), and drops one
+  whose postcode we don't have.
+- **Probes (2026-12-06, from hf2 in a throwaway container):** a 4-point area around Woerden (rent,
+  no filters): HTTP 200, 7 results, Funda's `criteria.custom_area` echoing our points longitude
+  first; one was a parking space (`object_type=parking`), hence the type parameter. Then two
+  pages, 25 s apart, of one Utrecht cell (5.10, 52.05 to 5.15, 52.10) for sale with
+  `price=300000-600000&bedrooms=2-&floor_area=60-`: both HTTP 200, 15 + 15 different homes of 292,
+  every one within the filters (prices 389,000 to 600,000, 2+ bedrooms, 67 m² up), and the
+  criteria echo showing each parameter read; **all 30 placed by postcode, all inside the cell**.
+  Not probed: `object_type` with one value alone, and a polygon of 300 points (an earlier session
+  saw one accepted at about 1,460 encoded characters; the adapter simplifies above 1,400).
+- **Limits:** budget 300 lookups a day (`budget_funda`); each fetches up to 3 pages
+  (`funda_max_pages`, 45 homes) paced like separate calls, so a busy cell is `truncated` (Utrecht
+  had 292 for sale in one cell).
+- **Terms:** Funda's own terms page was not read (funda.nl bot-checks automated fetches). The
+  2026-12-05 research below found Dutch portals' terms forbid systematic reuse, and Funda enforced
+  its database right against Jaap.nl in 2007. Low volume, a 12-hour cache, photos loaded from
+  Funda's host, never copied; credited "Listings via Funda".
+- **Status:** tested; adapter built 2026-12-06 (listings 0.5.0), **not yet in use**: the app has
+  to offer Funda's filters for `nl` and the `nl` manifest needs its `listings` block.
 
 ### Zoopla, Rightmove, OnTheMarket links
 
@@ -1545,7 +1584,8 @@ Andrew asked for an official API first (the RentCast pattern). Researched withou
   `/zoeken/koop?selected_area=["<slug>,<N>km"]` (and `/zoeken/huur`; from a scraper's docs,
   unverified on funda.nl). Funda's map view puts a box (`top_left_lat` …) in its URL and lets
   people draw an area; whether a drawn area or the box can be linked to is unverified: check by
-  hand in a normal browser.
+  hand in a normal browser. **2026-12-06: Funda's search takes a drawn area (`custom_area`, an
+  encoded polyline); the listings service now has a Funda adapter ([Funda](#funda)).**
 - To watch: Homek, a broker-run rival to Funda planned for March 2027 (DutchNews, 2026-11).
 - **2026-12-06, with Andrew's OK for one visible Chrome window:** Funda's map search takes a
   drawn area as `custom_area=<encoded polyline>`, **longitude first** in each pair (decoding

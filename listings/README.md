@@ -50,7 +50,7 @@ only for local development and tests.
 
 ## API
 
-- `GET /healthz` → `{ok, version, commit, catalogue, sources: {redfin: "ok" | "open" | "budget", realtor: …, rentcast: …}}`:
+- `GET /healthz` → `{ok, version, commit, catalogue, sources: {redfin: "ok" | "open" | "budget", realtor: …, rentcast: …, funda: …}}`:
   one entry per source that was built (`open`: paused after a block; `budget`: its request budget is
   spent). `version` is the package's, `commit` the one `deploy.sh` deployed from (`unknown` otherwise),
   `catalogue` the first 12 hex of `filters.json`'s SHA-256. No auth, no upstream calls.
@@ -134,8 +134,8 @@ debug level only.
 
 ## Sources
 
-A region lists its sources in order (`REGIONS` in `config.py`; `us-sc` and `us-nc` are `redfin`, `realtor`,
-`rentcast`). Each missing cell is asked of the first source that is not paused and has budget
+A region lists its sources in order (`REGIONS` in `config.py`; every US state is `redfin`, `realtor`,
+`rentcast`; `nl` is `funda` alone). Each missing cell is asked of the first source that is not paused and has budget
 left; if that one is blocked or fails, the next is tried. `app.py` builds only the sources whose
 module exists and which are enabled.
 
@@ -144,6 +144,7 @@ module exists and which are enabled.
 | `redfin` | Redfin's own search endpoints, plain HTTP, the cell as a polygon | price, beds, baths, type, address, sqft, lot, year built, days on market, status, remarks; photo for about half the sale homes; rentals as price and beds ranges, no photo | 350 homes a request (`source_cap`); 400 requests a day (`budget_redfin`) | HTTP 403 or 429, or a page where JSON was expected: paused 1 h, then 6 h, then 24 h |
 | `realtor` | Realtor.com's GraphQL search endpoint, called directly with `httpx` (not through HomeHarvest; see below), as a circle around the cell | the same fields, **with a photo and remarks for nearly every home, sale and rent**; rental buildings as price and beds ranges; listing link on realtor.com | **200 homes a request** (the source refuses more); 200 requests a day (`budget_realtor`) | The same as Redfin. No retries |
 | `rentcast` | RentCast's official API with our key, as a circle around the cell | price, beds, baths, type, address, sqft, lot, year built, days on market, status; MLS name and number, office name. **No photo, no remarks, no listing link** (`url` is a web search for the address) | 500 homes a request; **50 requests a calendar month** (`budget_rentcast_month`, the free tier; UTC months) | **Not built without `RENTCAST_KEY`.** HTTP 429 pauses it like a block. 401 or 403 means our key was refused: logged as an error, treated as a failure, not as a block |
+| `funda` (`nl` only) | funda.nl's website search with the cell drawn as `custom_area`, fetched with curl_cffi as Safari; up to 3 pages of 15 (`funda_max_pages`), paced `pace_s` apart | price, beds, type (house or apartment), address in Dutch order, floor area (`m2`, and `sqft` from it), plot, days listed, status, photo, energy label and rooms in `extra`. **Placed at the postcode's middle** (our `geocode/pc`), not the door | 45 homes a lookup; 300 lookups a day (`budget_funda`) | Its bot check page, HTTP 403 or 429: as Redfin. Our data host failing is a failure (retryable) |
 
 Realtor.com and RentCast take a centre and a radius, not a polygon. The radius is the distance
 from the cell's centre to its corners (2.3 miles for a 0.05° cell in South Carolina), so the
@@ -235,6 +236,38 @@ hand-written in the documented shape, with made-up addresses and contacts.
   office name, builder name, MLS name and MLS number go in `extra`.
 - With a key set, check it with one request per channel (two of the month's 50):
   `RENTCAST_KEY=… python -m hah_listings.cli probe rentcast`.
+
+## Funda (the Netherlands)
+
+`adapters/funda.py`; the source's entry in `docs/DATA-SOURCES.md` has what was probed and the terms.
+
+- `GET https://www.funda.nl/zoeken/huur/` or `/zoeken/koop/` with `custom_area` (Google encoded
+  polyline, precision 5, **longitude first**), `availability=available,negotiations`,
+  `object_type=house,apartment` (else parking spaces come too), `price`, `bedrooms` and
+  `floor_area` as `min-max` with either end open, and `page=N` from 2 on. A ring longer than
+  1,400 encoded characters is simplified (a cell is 5 points, so only a caller's own ring would be).
+- The page's `__NUXT_DATA__` script is a Nuxt devalue array; `devalue()` is our own decoder (after
+  pyfunda, MIT). `pinia.search` has `listings`, `totalListingsCount` and `criteria`, which is what
+  Funda read from the URL: the probe prints it, so a parameter that didn't take shows.
+- Pages stop at a short page, at `totalListingsCount`, at a page with nothing new, or at
+  `funda_max_pages`; the budget counts lookups, so 300 lookups can be up to 900 page requests a
+  day. A block on page 2 is a block (page 1 is dropped).
+- No coordinates in the results: `Postcodes` reads `regions.json` (hourly) and
+  `<nl path>/geocode/pc/<4 digits>.json` from `data_url` (the last 1,000 shards kept), and a home
+  goes at its postcode's point, kept only inside the cell. A postcode we don't have drops it.
+- Filters (`filters.json`, `sources` has `funda`): `objectType` (house, apartment), `minM2`,
+  `maxM2` go upstream and are checked here too; `newHome` and `maxDays` are checked here only.
+  Each is complete, so a fresh unfiltered cell answers them with no request.
+- Fixtures: `funda_rent.html` is the real Woerden rentals page (7 results, 2026-12-06) with one
+  agent's personal name replaced; `funda_challenge.html` is hand-written.
+
+```bash
+python -m hah_listings.cli probe funda --channel buy --pages 2 --bbox=5.10,52.05,5.15,52.10 \
+  --min-price 300000 --max-price 600000 --min-beds 2 --more minM2=60 --save /tmp/probe
+```
+
+It defaults to `--region nl` and a Woerden cell. Run it from hf2, where Safari impersonation was
+tested, with `HAH_LISTINGS_PACE_S=25` to space pages.
 
 ## Redfin: what was probed (2026-11-30, from hf1)
 

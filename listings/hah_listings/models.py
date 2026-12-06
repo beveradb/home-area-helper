@@ -60,6 +60,7 @@ class Listing(_Sparse):
     type: PropertyType | None = None
     address: str | None = None
     sqft: float | None = None
+    m2: float | None = None  # floor area in square metres, as the source gave it (Funda); sqft is then converted from it
     lotSqft: float | None = None
     yearBuilt: int | None = None
     daysOnMarket: int | None = None
