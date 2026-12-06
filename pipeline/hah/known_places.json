@@ -53,5 +53,16 @@
   {"index": "find", "name": "Alamo Mission"},
   {"index": "addr", "name": "Congress Avenue", "town": "Austin"},
   {"index": "addr", "name": "Main Street", "town": "Houston"}
+ ],
+ "nl": [
+  {"index": "names", "name": "Amsterdam", "kind": "city"},
+  {"index": "names", "name": "Utrecht", "kind": "city"},
+  {"index": "names", "name": "Zwolle", "kind": "city"},
+  {"index": "names", "name": "Jordaan"},
+  {"index": "names", "name": "Technische Universiteit Delft", "kind": "university"},
+  {"index": "pc", "code": "1012 LG"},
+  {"index": "pc", "code": "3511"},
+  {"index": "find", "name": "Rijksmuseum"},
+  {"index": "addr", "name": "Kalverstraat", "town": "Amsterdam"}
  ]
 }

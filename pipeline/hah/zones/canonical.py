@@ -29,6 +29,7 @@ CANONICAL: list[str] = [
     "housing",
     "environment",
     "safety",
+    "cohesion",
 ]
 
 LABELS: dict[str, str] = {
@@ -42,6 +43,7 @@ LABELS: dict[str, str] = {
     "housing": "Housing",
     "environment": "Living environment",
     "safety": "Community safety",
+    "cohesion": "Social cohesion",
 }
 
 # What each nation calls the domain behind each canonical id (shown in the UI).

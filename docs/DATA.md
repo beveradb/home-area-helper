@@ -38,7 +38,8 @@ attribution and file locations all come from here. Key fields:
 | `bbox` | `[west, south, east, north]`: the map's extent, and the basemap's |
 | `area` | Optional (from 2026-12-04). Where the region has data, when that is less than `bbox`: one closed ring of `[lon, lat]` (first corner repeated last), the pipeline's clip ring (`pipeline/hah/area.py`). The app takes a place only inside `bbox` and, when there is one, inside `area` (`inRegion`, `app/src/coords.ts`): typed coordinates, "Use where I am now" and places in share links. Without it the data fills the box (`gb`, `us-sc`) |
 | `locale` | Optional: `en-GB` (default) or `en-US`. Spelling and terms |
-| `geocode.postcode` | Optional: `uk` (default; shard = the outward code) or `us-zip` (5 digits; shard = the first 3) |
+| `geocode.postcode` | Optional: `uk` (default; shard = the outward code), `us-zip` (5 digits; shard = the first 3) or `nl` (Dutch "1012 LG"; shard = the four digits, `geocode/pc/1012.json` = `{"1012LG": [lon, lat], …, "1012": [lon, lat]}`, the last the area's middle) |
+| `geocode.language` | Optional: `nl` where addresses are written the Dutch way (the number after the street, "Damrak 1"; streets as one word, "Kalverstraat"). Absent: English |
 | `geocode.find` | Optional. `{find, findKeys, addr, addrKeys}` path templates for the index of named things and street addresses (below). Without it the app searches postcodes and the gazetteer only |
 | `geocode.admin` | Optional. Path of the admin table (`geocode/admin.json`, below): which county, district or state each indexed place is in. Without it a town part must match a place's own name or context |
 | `geocode.state` | Optional. `{name, abbr}` of a US region's home state: dropped from the end of what's typed ("…, SC 29201"). Data built before 2026-12-03 lacks it; the app then assumes South Carolina for `us-zip` regions |
@@ -670,4 +671,61 @@ wholly inside. Bounds: `[-125.1, 32.23, -113.5, 42.54]`. Home outline: `make_hom
 (739,149 street rows; largest address shard `street_.json` 2.3 MB, so no shard-format change was
 needed); walkability 17 MB; zones 10 MB. Roads 6 min, walkability 7, geocode 13; 9.0 GB at the
 peak. The OpenAddresses merge takes 4 minutes and 9 GB.
+
+## Netherlands (`nl`)
+
+The first country after Great Britain, and the first metric, non-English region
+(`pipeline/hah/regions/nl.py`). Built 2026-12-05. The interface stays in English (Andrew,
+2026-12-04); distances are in kilometres (`units: "metric"`).
+
+### Extent: the whole European Netherlands, clipped to its box
+
+`[3.2, 50.7, 7.3, 53.7]`, from Cadzand to Eemshaven and Vaals. OpenStreetMap from
+openstreetmap.fr's Netherlands extract (1,649 MB, 2026-12-05; Geofabrik's crawled at 0.5 kB/s
+that evening), which reaches a few kilometres into Belgium and Germany; clipped to the box with
+boundaries that cross it kept whole (`osm_pbf`, `merge_and_clip` with the box as a polygon).
+Like Texas and California, the neighbouring countries' extracts aren't merged in. No `area` ring:
+nothing far from the country is inside the box. Places over the border are "away": the home
+area is OSM's level-3 "Nederland" (level 2, also "Nederland", is the whole Kingdom).
+
+### Sources and licences
+
+| Data | Source | Licence |
+|---|---|---|
+| Roads, places, walkability destinations | openstreetmap.fr `extracts/europe/netherlands-latest.osm.pbf`, clipped | ODbL 1.0, © OpenStreetMap contributors |
+| Neighbourhood measure | Leefbaarometer 3.0, 2024 measurement, per buurt: 13,987 of the 14,574 land buurten scored. The score and its five dimensions ranked into deciles among them (`zones/leefbaarometer.py`) | CC0 1.0 |
+| Buurt boundaries | The Leefbaarometer's `buurt 2024.gpkg` (CBS Wijk- en Buurtkaart 2024's land buurten) | CC0 1.0 |
+| Addresses | BAG via PDOK, `bag-light.gpkg` (7.83 GB, 2026-11-30): 10,073,150 addresses (10,005,463 verblijfsobjecten, 12,762 berths, 54,925 pitches), all with current statuses. Less Deventer and Westerwolde (70,512), held out as the search answer key: 10,002,635 read into the index | CC0 1.0 |
+| Postcodes | Made from every BAG address (held-out ones too): 467,565 postcodes in 4,075 four-digit areas | CC0 1.0 |
+| Basemap | Protomaps daily build, z0–13 extract of the box (399 MB; z14 would be 831 MB) | ODbL produced work; fonts OFL, sprites BSD-3 |
+
+**OpenStreetMap already has the BAG's addresses** (the Dutch community imported them): 10,248,038
+addressed objects. So the held-out key measures OSM's addresses more than the BAG's, as in New
+York, and an OSM-only build scores the same on addresses. The BAG adds the postcodes (none
+without it), its spellings and the woonplaats of every address.
+
+### Roads
+
+The `nl` profile (`roads/profiles.py`): km/h defaults (motorways 100, the daytime limit since 2020;
+"N" roads 80; residential 30; a woonerf 15) and the implied limits `NL:urban` (50), `NL:rural`
+(80), `NL:trunk` (100), `NL:motorway` (100), `NL:zone30`, `NL:zone60`, `NL:living_street`.
+Untuned: no reference isochrones. A road with a cycle path beside it (`bicycle=use_sidepath`) is
+closed to bikes, as everywhere; the path is mapped on its own.
+
+### Outputs (`pipeline/out/nl`, build of 2026-12-05)
+
+31,022 files, 1.1 GB. Roads 238 MB (walk 126, cycle 80, drive 40: 4.0M, 2.7M and 1.4M nodes);
+the search index 509 MB (277,388 street rows; largest address shard `der_.json` 1.8 MB, from
+"van der …"); basemap 399 MB; walkability 12 MB; zones 11 MB. Roads 3 min (4.6 GB), walkability
+4, geocode 8 (10.6 GB at the peak: the BAG is read twice, for the postcodes and the index).
+
+### Spot checks (2026-12-05)
+
+- Walkability: Amsterdam's Dam and Jordaan, Utrecht, Rotterdam, Groningen and Zwolle centres
+  96–100; Almere Buiten 71, Amersfoort's Vathorst 86, the village of Uithuizen 71; Flevoland
+  farmland 0.
+- Leefbaarometer deciles: Rotterdam's Tarwewijk and Utrecht's Kanaleneiland-Noord 1 (with
+  amenities 10), Utrecht's Wittevrouwen 9.
+- A 20-minute bike ride to the UMC Utrecht (Heidelberglaan 100), liveability better half: one
+  area of 27 km² from Wittevrouwen to De Bilt and Bunnik.
 

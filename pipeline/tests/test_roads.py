@@ -160,3 +160,27 @@ def test_read_ways_uses_the_profile():
     assert us.modes["drive"].speed.max() <= drive_max_ms("us") + 1e-6
     assert drive_max_ms() == pytest.approx(112 / 3.6)  # GB publishes what it always has
     assert rule("drive", {"highway": "motorway", "maxspeed": "85 mph"}, "us").speed_ms == pytest.approx(drive_max_ms("us"))
+
+
+def test_nl_profile_drive_defaults_and_implied_limits():
+    """The Netherlands: km/h, 100 on motorways by day, 30 in residential streets, walking pace in a woonerf."""
+    expected = {"motorway": 100, "trunk": 85, "primary": 80, "secondary": 70, "tertiary": 60, "unclassified": 60,
+                "road": 50, "residential": 30, "living_street": 15, "service": 15, "motorway_link": 70,
+                "trunk_link": 60, "primary_link": 50, "secondary_link": 45, "tertiary_link": 40}
+    for hw, kmh in expected.items():
+        assert rule("drive", {"highway": hw}, "nl").speed_ms == pytest.approx(kmh / 3.6), hw
+    # Dutch implied limits (OSM wiki "Default speed limits", NL)
+    assert parse_maxspeed("NL:urban", "residential", "nl") == 50
+    assert parse_maxspeed("NL:rural", "secondary", "nl") == 80
+    assert parse_maxspeed("NL:trunk", "trunk", "nl") == 100
+    assert parse_maxspeed("NL:motorway", "motorway", "nl") == 100  # the daytime limit since 2020
+    assert parse_maxspeed("NL:zone30", "residential", "nl") == 30
+    assert parse_maxspeed("NL:zone60", "unclassified", "nl") == 60
+    assert parse_maxspeed("NL:living_street", "living_street", "nl") == 15
+    assert parse_maxspeed("NL:urban", "residential", "gb") is None  # other countries' codes mean nothing in GB
+    assert parse_maxspeed("national", "primary", "nl") is None
+    r = rule("drive", {"highway": "residential", "maxspeed": "NL:zone30"}, "nl")
+    assert r.road_class == CLASSES["residential"] | URBAN_BIT
+    # a road with a cycle path beside it is no place to cycle ("use_sidepath"): the path is mapped on its own
+    assert rule("cycle", {"highway": "secondary", "bicycle": "use_sidepath"}, "nl") is None
+    assert rule("cycle", {"highway": "cycleway"}, "nl") is not None

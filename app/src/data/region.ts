@@ -64,14 +64,19 @@ export const countryOf = (id: string) => id.split("-")[0];
 const byName = (a: RegionEntry, b: RegionEntry) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
 
 /**
- * A first guess from the browser's time zone (no network): the Americas mean a US region. The
+ * A first guess from the browser's time zone (no network): the Americas mean a US region, and a
+ * time zone in `ZONE_REGIONS` that region (Amsterdam's, the Netherlands). The
  * time zone can't tell one US state from another (both Carolinas are America/New_York), so it is
  * the first state by name; `orderRegions` then lists every state before anything else.
  */
 export function guessRegion(regions: RegionEntry[], timeZone: string | undefined): string {
   const us = timeZone?.startsWith("America/") ? regions.filter((r) => countryOf(r.id) === "us").sort(byName)[0] : undefined;
-  return (us ?? regions.find((r) => r.id === DEFAULT_REGION) ?? regions[0]).id;
+  const zoned = timeZone ? regions.find((r) => r.id === ZONE_REGIONS[timeZone]) : undefined;
+  return (us ?? zoned ?? regions.find((r) => r.id === DEFAULT_REGION) ?? regions[0]).id;
 }
+
+/** Time zones that are one region's country: a clock on Amsterdam time puts the Netherlands first. */
+const ZONE_REGIONS: Record<string, string> = { "Europe/Amsterdam": "nl" };
 
 /**
  * Every region: the guessed one's country first (all of its regions, by name), then the other
@@ -106,7 +111,8 @@ export function rememberedRegion(): string | null {
     // someone who used the site before there was a choice (anything of ours in storage) was
     // using Great Britain. Don't ask them, unless their clock says they're in the Americas now:
     // then they may well be looking somewhere new, and one question is cheaper than the wrong map
-    if (browserTimeZone()?.startsWith("America/")) return null;
+    const tz = browserTimeZone();
+    if (tz?.startsWith("America/") || (tz && ZONE_REGIONS[tz])) return null;
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i) ?? "";
       if (k.startsWith("homearea.") || k.startsWith("hah_")) return DEFAULT_REGION;

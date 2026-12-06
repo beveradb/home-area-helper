@@ -10,8 +10,8 @@ web
 
 Public-first: design for a house-hunter who arrives cold (from search or a shared link),
 knows nothing about the tool, and decides within seconds whether it is useful. They are looking
-in a region the site has data for: Great Britain, or one of the first five US states, South
-Carolina, North Carolina, Texas, New York and California. The owner's own
+in a region the site has data for: Great Britain, the Netherlands, or one of the first five US
+states, South Carolina, North Carolina, Texas, New York and California. The owner's own
 power-user needs (several targets, fine-grained filters) must stay reachable, but not in the
 stranger's way. House-hunting happens on phones, so mobile is the primary device; there is no
 traffic data to say otherwise.
@@ -63,19 +63,25 @@ through the area's portal link.
   browser.
 - A search computes in the browser in seconds, and re-runs automatically when inputs change.
 - Coverage: Great Britain, with deprivation from England (IoD2025), Wales (WIMD 2025) and
-  Scotland (SIMD 2020v2); and South Carolina, North Carolina, Texas, New York and California, each with the site's own
+  Scotland (SIMD 2020v2); the Netherlands, with the government's Leefbaarometer 2024
+  (liveability, and its five dimensions) ranked among Dutch neighbourhoods, in English and in
+  kilometres; and South Carolina, North Carolina, Texas, New York and California, each with the site's own
   economic-hardship index from Census survey data, ranked within the state. Each region is a
-  separate data build with its own address (`/gb`, `/us/sc`, `/us/nc`, `/us/tx`, `/us/ny`, `/us/ca`). Each state's map
+  separate data build with its own address (`/gb`, `/nl`, `/us/sc`, `/us/nc`, `/us/tx`, `/us/ny`, `/us/ca`). Each state's map
   reaches about 30 miles over its line, so the two Carolinas overlap around Charlotte. On a
   first visit to the bare address the app asks "Where are you looking?"; after
   that the choice is remembered, and a share link always opens in its own region (a link with
   no region is Great Britain's). Saved searches are kept per region. The region shows in the
   header on every screen and changes from there. Someone who used the site before regions
   existed is assumed to be in Great Britain, unless their browser's clock says they are in the
-  Americas, in which case they are asked. The question lists a country's regions together, by
-  name; in the Americas the US states come first (the clock can't tell one state from another).
+  Americas or the Netherlands, in which case they are asked. The question lists a country's regions together, by
+  name; in the Americas the US states come first (the clock can't tell one state from another),
+  and on Amsterdam time the Netherlands.
 - The US states have no property-portal links (no US portal takes a drawn area in a link);
   their homes come from the site's own listings service and are shown on its map.
+- The Netherlands has no homes yet: neither a portal link (whether Funda or Pararius takes a
+  drawn area in a link is unknown: both stopped automated browsers, 2026-12-05) nor the listings
+  service. Its areas, criteria and travel times work as everywhere else.
 
 ## Capabilities and Constraints
 

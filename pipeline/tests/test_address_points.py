@@ -220,3 +220,25 @@ def test_a_ready_made_csv_with_nena_names_is_read_as_nena(tmp_path, monkeypatch)
     missing = ap.AddressPoints(Source("none.csv", "https://example.invalid", "", "", manual="run the script"), "nena-csv")
     with pytest.raises(ap.ManualDownloadRequired, match="run the script"):
         ap.read_points(missing, [-125, 32, -113, 43])
+
+
+def test_bag_rows():
+    """The Dutch register: street, number with its house letter (the addition dropped), postcode
+    and woonplaats; withdrawn addresses never reach here (filtered in ogr2ogr's SQL); a held-out
+    municipality is counted, not kept."""
+    from hah.address_points import parse_rows
+
+    rows = [
+        {"openbare_ruimte_naam": "Kalverstraat", "huisnummer": "92", "huisletter": "A", "postcode": "1012PH",
+         "woonplaats_naam": "Amsterdam", "bronhouder_identificatie": "0363", "X": "4.8915", "Y": "52.3702"},
+        {"openbare_ruimte_naam": "Damrak", "huisnummer": "1", "huisletter": "", "postcode": "1012LG",
+         "woonplaats_naam": "Amsterdam", "bronhouder_identificatie": "0363", "X": "4.8945", "Y": "52.3755"},
+        {"openbare_ruimte_naam": "Brink", "huisnummer": "3", "huisletter": "", "postcode": "7411BR",
+         "woonplaats_naam": "Deventer", "bronhouder_identificatie": "0150", "X": "6.16", "Y": "52.25"},
+        {"openbare_ruimte_naam": "Ver weg", "huisnummer": "1", "huisletter": "", "postcode": "",
+         "woonplaats_naam": "Elders", "bronhouder_identificatie": "0001", "X": "9.5", "Y": "52.0"},  # outside
+    ]
+    pts, held = parse_rows(rows, "bag", [3.3, 50.7, 7.3, 53.6], {"bronhouder_identificatie": frozenset({"0150"})})
+    assert held == 1
+    assert pts == [("Kalverstraat", "92a", "Amsterdam", "1012PH", 4.8915, 52.3702),
+                   ("Damrak", "1", "Amsterdam", "1012LG", 4.8945, 52.3755)]

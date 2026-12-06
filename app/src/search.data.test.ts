@@ -244,6 +244,41 @@ const CASES: Record<string, Case[]> = {
     // 2026-12-04: a street spelled out ("Second", which typing turns into "2nd") was never looked up
     { q: "Second Avenue, Hove", expect: { label: "Second Avenue" }, near: [-0.1668, 50.8259], km: 0.5 },
   ],
+  nl: [
+    // the cities, in Dutch and in English
+    { q: "Amsterdam", expect: { label: "Amsterdam", kind: "city" }, near: [4.9, 52.37], km: 4 },
+    { q: "Rotterdam", expect: { label: "Rotterdam" }, near: [4.48, 51.92], km: 5 },
+    { q: "Den Haag", expect: (r) => /Den Haag|Hague/.test(r.label), near: [4.3, 52.08], km: 5 },
+    { q: "The Hague", expect: (r) => /Den Haag|Hague/.test(r.label), near: [4.3, 52.08], km: 5 },
+    { q: "Utrecht", expect: { label: "Utrecht" }, near: [5.12, 52.09], km: 4 },
+    { q: "Eindhoven", expect: { label: "Eindhoven" }, near: [5.48, 51.44], km: 5 },
+    { q: "Groningen", expect: { label: "Groningen" }, near: [6.57, 53.22], km: 4 },
+    { q: "Maastricht", expect: { label: "Maastricht" }, near: [5.69, 50.85], km: 4 },
+    { q: "Den Bosch", expect: (r) => /Hertogenbosch|Den Bosch/.test(r.label), near: [5.3, 51.69], km: 4 },
+    // two towns of one name, told apart by their province
+    { q: "Hengelo, Overijssel", expect: { label: "Hengelo" }, near: [6.79, 52.265], km: 4 },
+    { q: "Hengelo, Gelderland", expect: { label: "Hengelo" }, near: [6.31, 52.05], km: 4 },
+    // a neighbourhood, stations, a university, the airport, museums
+    { q: "Jordaan", expect: { label: "Jordaan" }, near: [4.88, 52.375], km: 1.5 },
+    { q: "Utrecht Centraal", expect: (r) => /Utrecht Centraal/.test(r.label), near: [5.11, 52.089], km: 1 },
+    { q: "Amsterdam Centraal", expect: (r) => /Amsterdam Centraal/.test(r.label), near: [4.9, 52.379], km: 1 },
+    { q: "TU Delft", expect: (r) => /Delft/.test(r.label), near: [4.37, 52.0], km: 2 },
+    // the airport is "Luchthaven Schiphol" in OSM; "Schiphol" alone puts the A4's junction of that name
+    // first (2026-12-05), with the airport's station, terminal and hamlet after it
+    { q: "Schiphol", expect: (r) => /Schiphol/.test(r.label), near: [4.76, 52.31], km: 4, any: true },
+    { q: "Luchthaven Schiphol", expect: { label: "Luchthaven Schiphol" }, near: [4.76, 52.31], km: 3 },
+    { q: "Rijksmuseum", expect: (r) => /Rijksmuseum/.test(r.label), near: [4.885, 52.36], km: 0.6 },
+    { q: "Anne Frank Huis", expect: (r) => /Anne Frank/.test(r.label), near: [4.884, 52.375], km: 0.6 },
+    // city halls, as their websites give them: the number after the street, the postcode before the town
+    { q: "Coolsingel 40, 3011 AD Rotterdam", expect: { label: "Coolsingel 40", kind: "address" }, near: [4.4794, 51.9225], km: 0.3 },
+    { q: "Amstel 1, 1011 PN Amsterdam", expect: { label: "Amstel 1", kind: "address" }, near: [4.9008, 52.3675], km: 0.3 },
+    { q: "Stadsplateau 1, 3521 AZ Utrecht", expect: { label: "Stadsplateau 1", kind: "address" }, near: [5.1105, 52.088], km: 0.3 },
+    { q: "kalverstraat amsterdam", expect: { label: "Kalverstraat", kind: "street" }, near: [4.891, 52.37], km: 0.8 },
+    // postcodes, and their four-digit areas
+    { q: "1011 PN", expect: { label: "1011 PN", kind: "postcode" }, near: [4.9008, 52.3675], km: 0.5 },
+    { q: "3011ad", expect: { label: "3011 AD", kind: "postcode" }, near: [4.4794, 51.9225], km: 0.5 },
+    { q: "3511", expect: { label: "3511", kind: "postcode" }, near: [5.115, 52.092], km: 2 },
+  ],
 };
 
 const km = (a: [number, number], b: [number, number]) =>

@@ -55,7 +55,20 @@ _DRIVE_DEFAULT_KMH_US = {
     "unclassified": 48, "road": 40, "residential": 40, "living_street": 16, "service": 16,
     "motorway_link": 64, "trunk_link": 56, "primary_link": 48, "secondary_link": 40, "tertiary_link": 32,
 }
-DRIVE_DEFAULTS_KMH = {"gb": _DRIVE_DEFAULT_KMH, "us": _DRIVE_DEFAULT_KMH_US}
+# The Netherlands: untuned. Motorways 100 by day (the limit since 2020; 130 at night on many),
+# "N" roads 80, 30 in most residential streets, a woonerf at walking pace.
+_DRIVE_DEFAULT_KMH_NL = {
+    "motorway": 100, "trunk": 85, "primary": 80, "secondary": 70, "tertiary": 60,
+    "unclassified": 60, "road": 50, "residential": 30, "living_street": 15, "service": 15,
+    "motorway_link": 70, "trunk_link": 60, "primary_link": 50, "secondary_link": 45, "tertiary_link": 40,
+}
+DRIVE_DEFAULTS_KMH = {"gb": _DRIVE_DEFAULT_KMH, "us": _DRIVE_DEFAULT_KMH_US, "nl": _DRIVE_DEFAULT_KMH_NL}
+# Implied limits a profile understands (``maxspeed=NL:urban``; OSM wiki "Default speed limits").
+# NL motorways are 100 km/h from 06:00 to 19:00: the daytime figure, as for the default.
+IMPLIED_KMH = {
+    "nl": {"nl:urban": 50, "nl:rural": 80, "nl:trunk": 100, "nl:motorway": 100, "nl:zone30": 30,
+           "nl:zone60": 60, "nl:living_street": 15},
+}
 PROFILES = tuple(DRIVE_DEFAULTS_KMH)
 _DRIVABLE = set(_DRIVE_DEFAULT_KMH)
 
@@ -92,11 +105,13 @@ class EdgeRule:
 
 
 def parse_maxspeed(value: str | None, highway: str, profile: str = "gb") -> float | None:
-    """Return a speed limit in km/h, understanding mph and (in the "gb" profile) UK 'national'
-    limits. A limit of zero or less is a tagging mistake and is ignored, like no tag at all."""
+    """Return a speed limit in km/h, understanding mph, (in the "gb" profile) UK 'national'
+    limits and a profile's implied limits (``IMPLIED_KMH``). A limit of zero or less is a tagging mistake and is ignored, like no tag at all."""
     if not value:
         return None
     v = value.strip().lower()
+    if v in IMPLIED_KMH.get(profile, {}):
+        return float(IMPLIED_KMH[profile][v])
     if profile == "gb":
         if v in ("gb:nsl_single", "uk:nsl_single", "national"):
             return 60 * _MPH if highway not in ("motorway", "motorway_link") else 70 * _MPH

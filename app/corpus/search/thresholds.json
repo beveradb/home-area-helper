@@ -69,5 +69,16 @@
     "town": 0.88,
     "cdp-bare": 0.87,
     "cdp": 0.72
+  },
+  "nl": {
+    "all": 0.94,
+    "address-google": 0.97,
+    "address": 0.97,
+    "address-typed": 0.98,
+    "address-street-only": 0.81,
+    "postcode-number": 0.91,
+    "place-bare": 0.96,
+    "postcode": 0.97,
+    "postcode-area": 0.9
   }
 }

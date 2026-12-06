@@ -177,3 +177,26 @@ What turned out wrong or missing in this page when North Carolina followed it: s
 to add the state's name to `COUNTRY_PART` in `geocode.ts` (it comes from the manifest); nothing
 mentioned address points, the answer key, `known_places.json`, the flag, the example's picture,
 same-day extracts, or that a state's rectangle can be far bigger than the state.
+
+## Adding a country that is one region (the Netherlands, 2026-12-05)
+
+`pipeline/hah/regions/nl.py` is the template for a country: one module with its sources and the
+six `build_*` steps, like `gb.py`. What it took beyond a US state (the whole list, with what a
+non-English country needs in search: `DATA-SOURCES.md`, "A first non-English or metric country"):
+
+1. **The neighbourhood measure is Andrew's call**: ask which one before building. Read the index
+   (a reader like `zones/leefbaarometer.py`: deciles within the country, its own `zones-meta.json`
+   with labels, help and levels). Check for protected characteristics among its ingredients.
+2. **OSM:** one country extract, clipped to the box with boundaries kept whole (`osm_pbf` in
+   `nl.py`). If Geofabrik is slow, openstreetmap.fr serves the same extracts (`DATA-SOURCES.md`).
+   Find which `admin_level` names the country itself for `AdminAreas(home=…)`.
+3. **Addresses:** the national register (a schema in `address_points.py`: `bag`), two
+   municipalities held out; postcodes made from it when no open postcode-to-point file exists.
+4. **App:** `config.ts` (path, blurb), `_redirects`, `Flag.tsx`, its shape on the overview map
+   (`make_overview_map.py`: a `regions` entry and its outline), `examples.ts` and its picture,
+   `ZONE_REGIONS` in `data/region.ts` for its time zone.
+5. **Search:** the manifest's `geocode.postcode` and `geocode.language`, and their tests
+   (`geocode.nl.test.ts`); `known_places.json`; a corpus builder (`nl()` in
+   `make_search_corpus.py`); floors; named searches; a journey.
+6. **Homes:** test the country's portals for drawn-area links (`DATA-SOURCES.md`, "Listings
+   outside GB and the US"); the region works without them.

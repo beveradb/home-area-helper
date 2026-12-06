@@ -66,6 +66,14 @@ describe("which region to show (the rules, in order)", () => {
     expect(orderRegions([gb, entry("fr", "France"), sc], "us-sc").map((r) => r.id)).toEqual(["us-sc", "gb", "fr"]);
   });
 
+  test("a clock on Amsterdam time means the Netherlands, when it is published", () => {
+    const nl = entry("nl", "Netherlands");
+    expect(guessRegion([gb, sc, nl], "Europe/Amsterdam")).toBe("nl");
+    expect(orderRegions([gb, sc, nl], "nl").map((r) => r.id)).toEqual(["nl", "gb", "us-sc"]);
+    expect(guessRegion([gb, sc], "Europe/Amsterdam")).toBe("gb"); // not published: as before
+    expect(guessRegion([gb, sc, nl], "Europe/London")).toBe("gb");
+  });
+
   test("two US states: both before Great Britain in the Americas, by name whatever the catalogue's order", () => {
     for (const published of [[gb, sc, nc], [gb, nc, sc], [nc, gb, sc]]) {
       const guess = guessRegion(published, "America/New_York");
@@ -125,6 +133,16 @@ describe("someone who used the site before there were regions", () => {
     zone("Europe/London");
     expect(rememberedRegion()).toBe("gb");
     vi.restoreAllMocks();
+  });
+
+  test("in the Netherlands: asked once too", async () => {
+    const { rememberedRegion } = await import("./region");
+    localStorage.clear();
+    localStorage.setItem("homearea.saved", "[]");
+    zone("Europe/Amsterdam");
+    expect(rememberedRegion()).toBeNull();
+    vi.restoreAllMocks();
+    localStorage.clear();
   });
 
   test("in the Americas: asked once, since they may be looking somewhere new", async () => {

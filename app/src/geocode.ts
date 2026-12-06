@@ -152,6 +152,38 @@ const ZIP = /^(\d{5})(?:-\d{4})?$/;
 /** A ZIP code somewhere in free text ("…, Charleston, SC 29401"). */
 const ZIP_IN_TEXT = /\b(\d{5})(?:-\d{4})?\b/;
 const OUTWARD_PC = /^([A-Z]{1,2}\d[A-Z\d]?)$/i;
+/** A Dutch postcode: four digits, the first not 0, then two letters ("1012 LG", "1012lg"). */
+const NL_PC = /\b([1-9]\d{3})\s?([a-z]{2})\b/i;
+/** A Dutch postcode's four digits alone: its area ("1012"). */
+const NL_PC4 = /^[1-9]\d{3}$/;
+/**
+ * The end of a Dutch street name written as one word ("Kalverstraat", "Prins Hendrikkade", and
+ * "Kalverstr" half-typed): enough to look for a street with no number given.
+ */
+// (not endings that towns share: "-dam", "-hoven", "-veld", "-park" would make Amsterdam,
+// Eindhoven and Vondelpark street searches too)
+const DUTCH_STREET_END = /(?:straat|str|weg|laan|plein|gracht|kade|singel|dijk|steeg|dreef|plantsoen|markt|burgwal|baan|allee|boulevard)$/;
+/** A Dutch street that starts with an ordinal ("2e Weteringdwarsstraat", "1ste …"): not a house number. */
+const DUTCH_ORDINAL = /^\d{1,2}(?:e|ste|de)\s+\D/i;
+/**
+ * A Dutch street part with its house number after it, and maybe a house letter and an addition:
+ * "Damrak 1", "Kalverstraat 92a", "Kalverstraat 92 A", "Keizersgracht 12-2", "Damrak 70 Amsterdam".
+ */
+const NUMBER_AFTER = /^((?:\d{1,2}(?:e|ste|de)\s+)?[^\d,]*[a-z\u00c0-\u024f.'’)])\s+(\d+)(?:\s?([a-z])(?![a-z]))?(?:\s?[-/]\s?[a-z\d]{1,4}(?![a-z\d])|\s+(?:i{1,3}|iv|hs|bis)(?![a-z]))?(?:\s+(\S.*))?$/i;
+
+/**
+ * The house number moved before the street, as the address search reads it ("Damrak 1,
+ * Amsterdam" is "1 Damrak, Amsterdam"); a town after the number without a comma gets one. The
+ * first part with a number after its street is the address; any other is left alone.
+ */
+export function numberFirst(text: string): string {
+  const parts = text.split(",").map((p) => p.trim()).filter(Boolean);
+  const i = parts.findIndex((p) => NUMBER_AFTER.test(p));
+  if (i < 0 || parts.slice(0, i).some((p) => HOUSE_NUMBER.test(p))) return text;
+  const m = NUMBER_AFTER.exec(parts[i])!;
+  const moved = [`${m[2]}${(m[3] ?? "").toLowerCase()} ${m[1].trim()}`, ...(m[4] ? [m[4].trim()] : [])];
+  return [...parts.slice(0, i), ...moved, ...parts.slice(i + 1)].join(", ");
+}
 
 export function normalise(text: string): string {
   return text
@@ -174,7 +206,9 @@ export function findPostcode(text: string): { outward: string; full: string } | 
 
 export interface GeocoderOptions {
   /** how postcode-like input is read and sharded (the manifest's `geocode.postcode`) */
-  postcode?: "uk" | "us-zip";
+  postcode?: "uk" | "us-zip" | "nl";
+  /** the language addresses are written in, where it isn't English (the manifest's `geocode.language`) */
+  language?: "nl";
   /** the region's spelling, for the kind of place shown beside a name */
   locale?: string;
   /** the named-things and address index (the manifest's `geocode.find`), where the region has one */
@@ -283,13 +317,13 @@ function tailsFor(state?: StateNames): Tails {
     t = {
       stateName: state ? normalise(state.name) : null,
       countryPart: new RegExp(
-        String.raw`^(?:usa?|united states(?: of america)?|uk|united kingdom|great britain|gb|england|scotland|wales|cymru` +
+        String.raw`^(?:usa?|united states(?: of america)?|uk|united kingdom|great britain|gb|england|scotland|wales|cymru|nederland|(?:the )?netherlands|holland|nl` +
           (state ? `|${name}|${escape(abbr!)}|${abbr!.split("").join(" ")}` : "") +
           String.raw`)(?: \d{5}(?: \d{4})?)?$`,
       ),
       tail: [
         /[\s,]+\d{5}(?:-\d{4})?$/, // a ZIP code
-        /[\s,]+(?:usa?|u\.s\.a?\.?|united states(?: of america)?|uk|u\.k\.|united kingdom)$/i,
+        /[\s,]+(?:usa?|u\.s\.a?\.?|united states(?: of america)?|uk|u\.k\.|united kingdom|nederland|(?:the )?netherlands)$/i,
         // "SC", but not "University of SC"
         ...(dotted ? [new RegExp(String.raw`(?<!\bof)[\s,]+${dotted}$`, "i")] : []),
       ],
@@ -465,6 +499,10 @@ const near = (a: LngLat, b: LngLat) => Math.abs(a[0] - b[0]) < 0.004 && Math.abs
 export class Geocoder {
   private cache = new Map<string, Promise<unknown>>();
   private readonly zip: boolean;
+  /** Dutch postcodes ("1012 LG"), in shards by their four digits */
+  private readonly nl: boolean;
+  /** addresses written the Dutch way: the number after the street, streets as one word */
+  private readonly dutch: boolean;
   private readonly kindLabel: Record<string, string>;
   private readonly state?: StateNames;
   private readonly stateWord: string | null;
@@ -474,6 +512,8 @@ export class Geocoder {
     private readonly opts: GeocoderOptions = {},
   ) {
     this.zip = opts.postcode === "us-zip";
+    this.nl = opts.postcode === "nl";
+    this.dutch = opts.language === "nl";
     this.kindLabel = opts.locale === "en-US" ? table({ ...KIND_LABEL, neighbourhood: "Neighborhood" }) : KIND_LABEL;
     // data built before 2026-12-03 doesn't name its state; the only US region then was South Carolina
     this.state = opts.state ?? (this.zip ? { name: "South Carolina", abbr: "SC" } : undefined);
@@ -544,6 +584,12 @@ export class Geocoder {
     const outward = full.slice(0, -3);
     const shard = await this.getJSON<Record<string, LngLat>>(`geocode/pc/${outward}.json`).catch(() => null);
     return shard?.[full] ?? null;
+  }
+
+  /** A Dutch postcode's point ("1012", "LG"), or its four-digit area's middle without the letters. */
+  async nlPostcode(digits: string, letters = ""): Promise<LngLat | null> {
+    const shard = await this.getJSON<Record<string, LngLat>>(`geocode/pc/${digits}.json`).catch(() => null);
+    return shard?.[`${digits}${letters.toUpperCase()}`] ?? null;
   }
 
   /** A US ZIP code's point, from the shard named by its first three digits. */
@@ -781,10 +827,11 @@ export class Geocoder {
    * a place close to it (people write the post town or village, which often isn't the town the
    * map files the street under). Streets elsewhere still come back, after those.
    */
-  private async addresses(query: string, around?: LngLat, zip?: string | null): Promise<{ result: PlaceResult; inTown: boolean; townNamed: boolean; town: number }[]> {
+  private async addresses(query: string, around?: LngLat, zip?: string | null, noNumber = false): Promise<{ result: PlaceResult; inTown: boolean; townNamed: boolean; town: number }[]> {
     const meta = this.opts.find;
     if (!meta) return [];
-    const parsed = splitAddress(query);
+    // (`noNumber`: a number at the start is part of the street's name, "2e Weteringdwarsstraat")
+    const parsed = noNumber ? null : splitAddress(query);
     const typed = parsed?.street ?? streetWords(query);
     // the last word as typed, while it may be unfinished: "1620 Gr" may be "Green", not "Grove"
     const rawLast = parsed ? parsed.rawLast : (normalise(query).split(" ").at(-1) ?? "");
@@ -796,7 +843,7 @@ export class Geocoder {
     const types = street.filter((w, i) => i > 0 && STREET_TYPES.has(w));
     const firstType = street.findIndex((w, i) => i > 0 && STREET_TYPES.has(w) && !(unfinished && i === street.length - 1));
     // a street on its own is only looked for when the words say it's a street ("south" doesn't)
-    if (!parsed && !types.length && !street.some((w, i) => i > 0 && STREETISH.has(w)) && !WELSH_STREET.has(street[0])) return [];
+    if (!parsed && !types.length && !street.some((w, i) => i > 0 && STREETISH.has(w)) && !WELSH_STREET.has(street[0]) && !(this.dutch && street.some((w) => w.length >= 5 && DUTCH_STREET_END.test(w)))) return [];
     // "Bank Foot station", "Gipsy Hill station": a kind of place, not a street, unless one is named
     if (!parsed && street.some((w) => KIND_HINTS[w]) && !types.length) return [];
     const usable = street.filter((w) => (w.length >= 3 || /^\d+$/.test(w)) && !STOP.has(w));
@@ -912,7 +959,7 @@ export class Geocoder {
       const townNamed = inTown && named;
       if (parsed && number) {
         const approx = number.approx ? "Address (approximate position)" : "Address";
-        return { result: { label: `${number.label} ${name}`, detail: [approx, ctx].filter(Boolean).join(", "), kind: "address", at: number.at }, inTown, townNamed, town };
+        return { result: { label: this.dutch ? `${name} ${number.label}` : `${number.label} ${name}`, detail: [approx, ctx].filter(Boolean).join(", "), kind: "address", at: number.at }, inTown, townNamed, town };
       }
       // the street itself, at the address nearest the number asked for (or its middle one)
       let where = at;
@@ -1063,7 +1110,7 @@ export class Geocoder {
   /** A point read from coordinates, a map link or a Plus Code; flagged when it's off this region's map. */
   private async point(text: string, around?: LngLat): Promise<PlaceResult[] | null> {
     // OS grid references only where they mean something: "SC 2920" is a ZIP being typed
-    const p = parsePlace(text, { grid: !this.zip });
+    const p = parsePlace(text, { grid: !this.zip && !this.nl });
     if (!p) return null;
     if (p.kind === "short-link")
       return [
@@ -1126,6 +1173,8 @@ export class Geocoder {
     }
     const results: PlaceResult[] = [];
     let nameQuery = q;
+    // a Dutch postcode in an address: second, after the address it belongs to
+    let postcodeAfter: PlaceResult | null = null;
     if (this.zip) {
       // "29201", "SC 29201", "zip 29201", "ZIP code 29201"
       // (read from what was typed: the state and a ZIP at the end are what cleanQuery drops)
@@ -1137,6 +1186,23 @@ export class Geocoder {
       if (zip) {
         const at = await this.zipCode(zip);
         return at ? [{ label: zip, detail: "ZIP code", kind: "postcode", at }] : [];
+      }
+    } else if (this.nl) {
+      // "1012": the postcode's area; "1012 LG", alone or in an address, the postcode's point
+      if (NL_PC4.test(q.trim())) {
+        const at = await this.nlPostcode(q.trim());
+        return at ? [{ label: q.trim(), detail: "Postcode area", kind: "postcode", at }] : [];
+      }
+      const m = NL_PC.exec(q);
+      if (m) {
+        const at = await this.nlPostcode(m[1], m[2]);
+        if (at) postcodeAfter = { label: `${m[1]} ${m[2].toUpperCase()}`, detail: "Postcode", kind: "postcode", at };
+        // what's left is the address and its town; the postcode says roughly where
+        nameQuery = q.replace(NL_PC, " ").replace(/\s+/g, " ").replace(/\s*,\s*(?:,\s*)*/g, ", ").replace(/^[,\s]+|[,\s]+$/g, "");
+        if (at && !around) around = at;
+        // the postcode and the house number alone ("1012 LG 108"): the postcode is a few doors, and
+        // the number alone would find things numbered like it anywhere
+        if (/^\d+\s?[a-z]?(?:\s?[-/]\s?[a-z\d]{1,4})?$/i.test(nameQuery)) return postcodeAfter ? [postcodeAfter] : [];
       }
     } else {
       const pc = findPostcode(q);
@@ -1167,11 +1233,15 @@ export class Geocoder {
         if (at && district !== q) return results;
       }
     }
-    if (nameQuery.trim().length < 2) return results;
+    if (nameQuery.trim().length < 2) return postcodeAfter ? [postcodeAfter] : results;
+    // a Dutch street that starts with an ordinal and has no number after it ("2e Weteringdwarsstraat"):
+    // its "2e" is part of its name. (Checked before moving a number: "Hoofdweg 67e" is house 67e)
+    const ordinalStreet = this.dutch && DUTCH_ORDINAL.test(nameQuery.trim()) && numberFirst(nameQuery) === nameQuery;
+    if (this.dutch) nameQuery = numberFirst(nameQuery);
     // a ZIP code in an address says roughly where, when nothing else does
     const typedZip = this.zip ? zipInAddress(raw) : null;
     if (typedZip && !around) around = (await this.zipCode(typedZip)) ?? undefined;
-    const [addresses, scored] = await Promise.all([this.addresses(nameQuery, around, typedZip), this.scoredText(nameQuery, around)]);
+    const [addresses, scored] = await Promise.all([this.addresses(nameQuery, around, typedZip, ordinalStreet), this.scoredText(nameQuery, around)]);
     // exact addresses in the town asked for first; then streets, those in that town first
     // ("Thompson Close, Maltby" is that street before an access point in Ilford named after one)
     // (a street there without the number comes first only when no address there has it; and a
@@ -1210,7 +1280,8 @@ export class Geocoder {
       if (results.some((x) => normalise(x.label) === normalise(r.label) && near(x.at, r.at))) continue;
       results.push(r);
     }
-    return results;
+    if (postcodeAfter) results.splice(Math.min(1, results.length), 0, postcodeAfter);
+    return results.slice(0, 8);
   }
 
   /** Gazetteer and named things together, best first. Comma parts after the first narrow it down. */
@@ -1257,6 +1328,7 @@ export class Geocoder {
 export function geocoderFor(manifest: RegionManifest, base: string, fetchFn?: typeof fetch): Geocoder {
   return new Geocoder(base, fetchFn, {
     postcode: manifest.geocode.postcode,
+    language: manifest.geocode.language,
     admin: manifest.geocode.admin,
     state: manifest.geocode.state,
     locale: manifest.locale,

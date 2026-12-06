@@ -378,6 +378,9 @@ def lookup(region_dir: Path, m: dict, place: dict) -> str | None:
         code = place["code"]
         if m["geocode"].get("postcode") == "us-zip":
             shard, key = code[:3], code
+        elif m["geocode"].get("postcode") == "nl":
+            key = code.replace(" ", "").upper()  # "1012 LG", or a four-digit area "1012"
+            shard = key[:4]
         else:
             shard, key = postcode_key(code)
         p = geo / "pc" / f"{shard}.json"

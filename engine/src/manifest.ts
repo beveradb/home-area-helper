@@ -86,7 +86,9 @@ export interface RegionManifest {
     postcodes: string;
     names: string;
     /** How postcode-like input is read and sharded. Older manifests lack it: "uk". */
-    postcode?: "uk" | "us-zip";
+    postcode?: "uk" | "us-zip" | "nl";
+    /** The language addresses are written in, where it isn't English: Dutch puts the number after the street. */
+    language?: "nl";
     near?: { path: string; cellLon: number; cellLat: number };
     /** Every other named thing and street addresses, from OSM (pipeline/hah/find.py). Optional. */
     find?: { find: string; findKeys: string; addr: string; addrKeys: string };
