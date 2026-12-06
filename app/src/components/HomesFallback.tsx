@@ -28,7 +28,7 @@ export function HomesFallback({ reason, index }: { reason: "none" | "failed"; in
           <h3>Sorry: no homes to show here yet</h3>
           <p>
             We looked for property listings in {region} that this site could fetch and show on the map, and haven’t found a source we can use yet. If you know
-            of one worth trying (a listings site, an API or open data), please tell us at <a href={mail}>{FEEDBACK_EMAIL}</a>.
+            of one worth trying (a listings site, an API or open data), please tell us.
           </p>
         </>
       ) : (
@@ -36,10 +36,14 @@ export function HomesFallback({ reason, index }: { reason: "none" | "failed"; in
           <h3>Sorry: we can’t fetch homes right now</h3>
           <p>
             The sites we get listings from aren’t answering us at the moment (they may have changed, or be turning us away for a while). Everything else on
-            this site still works. If you know of another source worth trying, please tell us at <a href={mail}>{FEEDBACK_EMAIL}</a>.
+            this site still works. If you know of another source worth trying, please tell us.
           </p>
         </>
       )}
+      {/* a control of its own: 44 px, like every other (app/e2e/mobile.spec.ts) */}
+      <a className="btn wide" href={mail}>
+        Email {FEEDBACK_EMAIL}
+      </a>
       {links.length > 0 && (
         <>
           <p className="hint">

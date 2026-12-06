@@ -221,7 +221,7 @@ test("the service being down is said plainly, and Try again works once it is bac
   const note = sheet(page).getByRole("note");
   await expect(note.getByRole("heading", { name: /can’t fetch homes right now/ })).toBeVisible();
   await expect(note).toContainText("Everything else on this site still works.");
-  await expect(note.getByRole("link", { name: "feedback@homearea.info" })).toHaveAttribute("href", /^mailto:feedback@homearea\.info/);
+  await expect(note.getByRole("link", { name: "Email feedback@homearea.info" })).toHaveAttribute("href", /^mailto:feedback@homearea\.info/);
   await expect(pins(page)).toHaveCount(0);
   await page.unroute(`http://${LISTINGS}/v1/listings`);
   await sheet(page).getByRole("button", { name: "Try again" }).click();
