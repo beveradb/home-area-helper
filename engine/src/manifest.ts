@@ -107,7 +107,7 @@ export interface RegionManifest {
    */
   homeLinks?: { name: string; url: string; shape: "circle" | "box" }[];
   /** The in-site listings service, where the region has one. */
-  listings?: { url: string; channels: ("buy" | "rent")[] };
+  listings?: { url: string; channels: ("buy" | "rent")[]; source?: string };
   attribution: { text: string; url?: string }[];
 }
 

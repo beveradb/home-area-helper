@@ -63,7 +63,8 @@ export function bedsText(l: Listing): string | null {
 
 export const bathsText = (l: Listing): string | null => (l.baths != null ? `${trim(l.baths)} ${l.baths === 1 ? "bath" : "baths"}` : null);
 
-export const sizeText = (l: Listing, w: Phrases): string | null => (l.sqft != null && l.sqft > 0 ? `${Math.round(l.sqft).toLocaleString(w.locale)} sq ft` : null);
+export const sizeText = (l: Listing, w: Phrases): string | null =>
+  l.m2 != null && l.m2 > 0 ? `${Math.round(l.m2).toLocaleString(w.locale)} m²` : l.sqft != null && l.sqft > 0 ? `${Math.round(l.sqft).toLocaleString(w.locale)} sq ft` : null;
 
 export function typeText(l: Listing, w: Phrases): string | null {
   if (!l.type || l.type === "other") return null;

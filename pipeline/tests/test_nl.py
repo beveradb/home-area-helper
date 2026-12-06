@@ -52,6 +52,7 @@ def test_build_manifest(tmp_path):
     assert (m["id"], m["name"], m["units"], m["locale"]) == ("nl", "Netherlands", "metric", "en-GB")
     assert m["geocode"]["postcode"] == "nl" and m["geocode"]["language"] == "nl" and "state" not in m["geocode"]
     assert m["portals"] == ["funda"] and "homeLinks" not in m
+    assert m["listings"] == {"url": "https://listings.homearea.info", "channels": ["rent", "buy"], "source": "funda"}
     assert m["zones"]["indicators"][0]["label"] == "Liveability"
     texts = " ".join(a["text"] for a in m["attribution"])
     assert "Leefbaarometer" in texts and "BAG" in texts and "Census" not in texts

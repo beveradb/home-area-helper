@@ -126,7 +126,7 @@
     "listings": {
       "type": "object",
       "required": ["url", "channels"],
-      "properties": {"url": {"type": "string"}, "channels": {"type": "array", "items": {"enum": ["buy", "rent"]}}}
+      "properties": {"url": {"type": "string"}, "channels": {"type": "array", "items": {"enum": ["buy", "rent"]}}, "source": {"type": "string"}}
     },
     "attribution": {"type": "array", "items": {"type": "object", "required": ["text"]}}
   }
