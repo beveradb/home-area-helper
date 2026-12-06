@@ -1,6 +1,7 @@
 import type { RegionManifest } from "@homearea/engine";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { HomesFallback } from "../components/HomesFallback";
 import { PortalLinks } from "../components/HomesSheet";
 import { Icon } from "../components/Icon";
 import { Sheet } from "../components/Sheet";
@@ -363,6 +364,8 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
     />
   );
   const portals = hasPortals && (status.kind === "unavailable" || !started || !phone) ? <PortalLinks index={index} /> : null;
+  // the service or its sources failing: said plainly, with where to send a source and the region's rough links
+  const fallback = status.kind === "unavailable" ? <HomesFallback reason="failed" index={index} /> : null;
 
   return (
     <Sheet
@@ -395,6 +398,7 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
         <>
           {card}
           {!card && statusBlock}
+          {!card && fallback}
           {!card && <FilterChips prefs={prefs} source={source} channel={channel} />}
           {!card && notes}
           {!card && reminder}
@@ -432,6 +436,7 @@ export default function ListingsSheet({ index, manifest, onClose }: { index: num
       ) : (
         <>
           {statusBlock}
+          {fallback}
           {notes}
           {card}
           {form}

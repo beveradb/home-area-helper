@@ -100,6 +100,12 @@ export interface RegionManifest {
   basemap: { file: string; glyphs: string; sprite: string; maxzoom: number };
   /** Portal ids with a link builder in portals.ts; may be empty (a region with in-site listings only). */
   portals: string[];
+  /**
+   * Rough links for finding homes where no site takes an area's shape (a circle or box around it;
+   * `roughLink` in portals.ts fills the template). Shown with the "no homes source" apology and when
+   * the listings service fails. Only templates tested against the site. Optional.
+   */
+  homeLinks?: { name: string; url: string; shape: "circle" | "box" }[];
   /** The in-site listings service, where the region has one. */
   listings?: { url: string; channels: ("buy" | "rent")[] };
   attribution: { text: string; url?: string }[];

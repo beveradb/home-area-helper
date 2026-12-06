@@ -45,7 +45,8 @@ def _read(path: Path) -> dict:
 
 def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, tuning: dict | None = None,
                    portals: list[str], attribution: list[dict], locale: str = "en-GB", postcode: str = "uk",
-                   listings: dict | None = None, state: dict | None = None, language: str | None = None) -> dict:
+                   listings: dict | None = None, state: dict | None = None, language: str | None = None,
+                   home_links: list[dict] | None = None) -> dict:
     """``locale`` picks the app's spelling and terms, ``postcode`` how it reads postcode-like
     input (``uk``, ``us-zip`` or ``nl``), ``language`` the language addresses are written in where it
     isn't English (``nl``: the number after the street), ``listings`` the in-site listings service, if the region has one.
@@ -83,6 +84,8 @@ def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, t
                     **({"admin": "geocode/admin.json"} if (out_dir / "geocode" / "admin.json").is_file() else {})},
         "basemap": {k: basemap[k] for k in ("file", "glyphs", "sprite", "maxzoom")},
         "portals": portals,
+        # rough links (a circle or box around an area) for finding homes where no site takes its shape
+        **({"homeLinks": home_links} if home_links else {}),
         **({"listings": listings} if listings else {}),
         "attribution": attribution,
     }

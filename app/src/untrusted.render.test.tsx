@@ -129,7 +129,8 @@ describe("names from the data host are text, wherever they're shown", () => {
     const result: QueryResult = { targets: [{ label: EVIL, at: [-0.25, 52.575], modes: { cycle: sq }, area: sq, areaKm2: 3, warnings: [EVIL_SCRIPT] }], extent: null, excluded: null, warnings: [], result: sq, areaKm2: 3, parts: 1, areas: [area], stats: { ms: 1, bytes: 1, cells: 1 } };
     useApp.setState({ result, status: "done", view: "areas", areaNames: { 0: EVIL }, areaWalk: null });
     render(<AreasView manifest={manifest} />);
-    expect(screen.getByRole("button", { name: new RegExp(EVIL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) })).toBeInTheDocument();
+    // the area's own button and its Homes button both carry the name
+    expect(screen.getAllByRole("button", { name: new RegExp(EVIL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) })).toHaveLength(2);
     expectInert();
   });
 

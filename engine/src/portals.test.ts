@@ -35,3 +35,71 @@ test("a value can't add a parameter to a portal link", async () => {
   const { sourceParams } = await import("./homeFilters");
   expect(sourceParams("redfin", "buy", { keywords: "pool&uipt=5" })).toEqual([["ft", "pool&uipt=5"]]);
 });
+
+describe("Funda links carry the drawn area (the Netherlands)", () => {
+  // tested in Chrome on 2026-12-06: Funda reads `custom_area` as a Google encoded polyline with
+  // LONGITUDE first, for koop and huur; a 301-point ring (1,461 characters escaped) came back whole
+  const square: [number, number][] = [[4.85663, 52.1472], [4.97336, 52.15141], [4.95962, 52.04596], [4.84289, 52.05019], [4.85663, 52.1472]];
+
+  test("the area as Funda draws it: longitude first", async () => {
+    const { areaLinks } = await import("./portals");
+    const polyline = (await import("@mapbox/polyline")).default;
+    const [link] = areaLinks([square], { channel: "rent", propertyType: "any" }, ["funda"]);
+    const u = new URL(link.url);
+    expect(u.origin + u.pathname).toBe("https://www.funda.nl/zoeken/kaart/huur");
+    const back = polyline.decode(u.searchParams.get("custom_area")!, 5);
+    expect(back[0]).toEqual([4.85663, 52.1472]); // [lon, lat]: Funda's order, not Google's usual
+    expect(back).toHaveLength(5);
+  });
+
+  test("homes to buy, with a price range and bedrooms", async () => {
+    const { areaLinks } = await import("./portals");
+    const [link] = areaLinks([square], { channel: "buy", propertyType: "any", minPrice: 300000, maxPrice: 500000, minBeds: 2 }, ["funda"]);
+    const u = new URL(link.url);
+    expect(u.pathname).toBe("/zoeken/kaart/koop");
+    expect(u.searchParams.get("price")).toBe("300000-500000");
+    expect(u.searchParams.get("bedrooms")).toBe("2-");
+  });
+
+  test("a long ring is simplified to fit what was tested", async () => {
+    const { areaLinks, POLYLINE_BUDGET } = await import("./portals");
+    const ring: [number, number][] = [];
+    for (let i = 0; i <= 2000; i++) {
+      const t = (i / 2000) * 2 * Math.PI;
+      ring.push([5.12 + 0.05 * Math.cos(t) + 0.004 * Math.cos(37 * t), 52.09 + 0.03 * Math.sin(t) + 0.003 * Math.sin(41 * t)]);
+    }
+    ring[ring.length - 1] = ring[0];
+    const [link] = areaLinks([ring], { channel: "rent", propertyType: "any" }, ["funda"]);
+    expect(encodeURIComponent(new URL(link.url).searchParams.get("custom_area")!).length).toBeLessThanOrEqual(POLYLINE_BUDGET.funda + 20);
+  });
+});
+
+describe("rough links: a circle or box around an area, for regions with no site that takes its shape", () => {
+  const ring: [number, number][] = [[5.0, 52.0], [5.2, 52.0], [5.2, 52.1], [5.0, 52.1], [5.0, 52.0]];
+
+  test("the template's placeholders are the area's middle, radius and box", async () => {
+    const { roughLink } = await import("./portals");
+    const url = roughLink("https://example.test/?lat={lat}&lon={lon}&km={km}&mi={miles}&b={west},{south},{east},{north}", [ring]);
+    const u = new URL(url);
+    expect(Number(u.searchParams.get("lat"))).toBeCloseTo(52.05, 3);
+    expect(Number(u.searchParams.get("lon"))).toBeCloseTo(5.1, 3);
+    // from the middle to the farthest corner: 0.1° of longitude at 52° and 0.05° of latitude, about 9.0 km
+    expect(Number(u.searchParams.get("km"))).toBeGreaterThan(8.5);
+    expect(Number(u.searchParams.get("km"))).toBeLessThan(9.6);
+    expect(Number(u.searchParams.get("mi"))).toBeCloseTo(Number(u.searchParams.get("km")) / 1.609, 0);
+    expect(u.searchParams.get("b")).toBe("5,52,5.2,52.1");
+  });
+
+  test("a radius rounds up to one the site offers, when the template lists them", async () => {
+    const { roughLink } = await import("./portals");
+    expect(roughLink("https://example.test/r-{km:1,5,10,25,50}", [ring])).toBe("https://example.test/r-10");
+    // beyond the largest: the largest
+    const big: [number, number][] = [[3, 50], [7, 50], [7, 54], [3, 54], [3, 50]];
+    expect(roughLink("https://example.test/r-{km:1,5,10,25,50}", [big])).toBe("https://example.test/r-50");
+  });
+
+  test("a value can't add a parameter", async () => {
+    const { roughLink } = await import("./portals");
+    expect(roughLink("https://example.test/?q={lat}", [ring])).not.toContain("&");
+  });
+});

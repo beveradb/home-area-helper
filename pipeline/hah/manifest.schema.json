@@ -115,6 +115,14 @@
     },
     "basemap": {"type": "object", "required": ["file", "glyphs", "sprite", "maxzoom"]},
     "portals": {"type": "array", "items": {"type": "string"}},
+    "homeLinks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "url", "shape"],
+        "properties": {"name": {"type": "string"}, "url": {"type": "string", "pattern": "^https://"}, "shape": {"enum": ["circle", "box"]}}
+      }
+    },
     "listings": {
       "type": "object",
       "required": ["url", "channels"],

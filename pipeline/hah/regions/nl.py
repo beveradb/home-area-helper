@@ -67,7 +67,9 @@ BAG = Source(
 ADDRESS_POINTS = AddressPoints(source=BAG, schema="bag",
                                hold_out={"bronhouder_identificatie": frozenset({"0150", "1950"})})
 
-PORTALS: list[str] = []  # Funda's drawn search area isn't known to work in a link (docs/DATA-SOURCES.md)
+# Funda takes the drawn area as an encoded polyline, longitude first (`custom_area`; tested in Chrome
+# 2026-12-06, docs/DATA-SOURCES.md): the app's link builder is `fundaUrl` in engine/src/portals.ts
+PORTALS = ["funda"]
 ATTRIBUTION = [
     {"text": "© OpenStreetMap contributors", "url": "https://www.openstreetmap.org/copyright"},
     {"text": "Protomaps", "url": "https://protomaps.com"},

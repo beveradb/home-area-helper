@@ -2,4 +2,4 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(self), camera=(), microphone=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ssl.cdn-redfin.com https://*.rdcpix.com; font-src 'self'; connect-src 'self' https://data.homearea.info https://listings.homearea.info; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ssl.cdn-redfin.com https://*.rdcpix.com https://cloud.funda.nl; font-src 'self'; connect-src 'self' https://data.homearea.info https://listings.homearea.info; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'

@@ -12,7 +12,7 @@ import { ringArea } from "./contour";
 import { simplifyRing } from "./simplify";
 import { effective, sourceParams, withLegacy } from "./homeFilters";
 
-export type PortalId = "zoopla" | "rightmove" | "onthemarket";
+export type PortalId = "zoopla" | "rightmove" | "onthemarket" | "funda";
 
 export interface PropertyPrefs {
   channel: "buy" | "rent";
@@ -33,10 +33,10 @@ export interface PropertyPrefs {
  * three accepted ~2,700-character polylines (438 vertices) and returned listings; Zoopla and
  * OnTheMarket honour keyhole holes, Rightmove ignores them (see docs/OPERATIONS.md).
  */
-export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500 };
+export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500, funda: 1450 };
 export const MAX_PARTS = 8;
 /** Portals that respect keyhole holes; others search the whole outer ring. */
-export const HONOURS_HOLES: Record<PortalId, boolean> = { zoopla: true, rightmove: false, onthemarket: true };
+export const HONOURS_HOLES: Record<PortalId, boolean> = { zoopla: true, rightmove: false, onthemarket: true, funda: false };
 
 export interface PortalLink {
   portal: PortalId;
@@ -101,6 +101,24 @@ const qs = (params: Record<string, string | number | undefined | null>) =>
     .map(([k, v]) => `${k}=${encodeURIComponent(String(v))}`)
     .join("&");
 
+/**
+ * Funda (the Netherlands): `custom_area` is a Google encoded polyline with LONGITUDE first
+ * (tested in Chrome, 2026-12-06: koop and huur; a 301-point ring, 1,461 characters escaped, came
+ * back whole; 1,450 is the budget). Price and bedrooms as `min-max`, as Funda's own search pages
+ * write them (pyfunda's web search). Holes: untested, so not relied on.
+ */
+export function fundaUrl(_enc: string, p: PropertyPrefs, ring: Position[]): string {
+  const range = (min?: number, max?: number) => (min === undefined && max === undefined ? undefined : `${min ?? ""}-${max ?? ""}`);
+  return (
+    `https://www.funda.nl/zoeken/kaart/${p.channel === "buy" ? "koop" : "huur"}?` +
+    qs({
+      custom_area: polyline.encode(ring.map(([lon, lat]) => [lon, lat] as [number, number]), 5),
+      price: range(p.minPrice, p.maxPrice),
+      bedrooms: range(p.minBeds, p.maxBeds),
+    })
+  );
+}
+
 export function zooplaUrl(enc: string, p: PropertyPrefs): string {
   const ch = p.channel === "buy" ? "for-sale" : "to-rent";
   const type = p.propertyType === "any" ? "property" : p.propertyType;
@@ -160,10 +178,11 @@ export function onthemarketUrl(enc: string, p: PropertyPrefs): string {
   );
 }
 
-const BUILDERS: Record<PortalId, (enc: string, p: PropertyPrefs) => string> = {
+const BUILDERS: Record<PortalId, (enc: string, p: PropertyPrefs, ring: Position[]) => string> = {
   zoopla: zooplaUrl,
   rightmove: rightmoveUrl,
   onthemarket: onthemarketUrl,
+  funda: fundaUrl,
 };
 
 /** Links for one polygon of a result (one area), one per portal that can take it. */
@@ -171,7 +190,8 @@ export function areaLinks(rings: Position[][], prefs: PropertyPrefs, portals: Po
   const out: { portal: PortalId; url: string }[] = [];
   for (const portal of portals) {
     try {
-      out.push({ portal, url: BUILDERS[portal](fitPolygon(rings, POLYLINE_BUDGET[portal]).encoded, prefs) });
+      const fitted = fitPolygon(rings, POLYLINE_BUDGET[portal]);
+      out.push({ portal, url: BUILDERS[portal](fitted.encoded, prefs, fitted.ring) });
     } catch {
       // a polygon that can't be simplified enough gets no link for this portal
     }
@@ -203,10 +223,40 @@ export function portalLinks(result: MultiPolygon, prefs: PropertyPrefs, portals:
         part: k + 1,
         parts: withArea.length,
         areaKm2: area / 1e6,
-        url: BUILDERS[portal](encoded, prefs),
+        url: BUILDERS[portal](encoded, prefs, ring),
         vertices: ring.length,
       });
     }
   });
   return links;
 }
+
+/**
+ * A rough link for a region with no site that takes an area's shape (`manifest.homeLinks`): a URL
+ * template filled with the area's middle (`{lat}`, `{lon}`), the radius from there to its farthest
+ * point (`{km}`, `{miles}`, or `{km:1,5,10}` rounded up to one the site offers) and its box
+ * (`{west}`, `{south}`, `{east}`, `{north}`). Only templates tested against the site belong in a
+ * manifest: a circle or box loses the area's shape, and the app says so.
+ */
+export function roughLink(template: string, rings: Position[][]): string {
+  const outer = rings[0];
+  const lons = outer.map((p) => p[0]);
+  const lats = outer.map((p) => p[1]);
+  const [west, east, south, north] = [Math.min(...lons), Math.max(...lons), Math.min(...lats), Math.max(...lats)];
+  const mid: LngLat = [(west + east) / 2, (south + north) / 2];
+  const proj = new LocalProjection(mid);
+  const km = Math.max(...outer.map((p) => Math.hypot(...proj.toXY(p as LngLat)))) / 1000;
+  const r = (v: number, d: number) => String(Math.round(v * 10 ** d) / 10 ** d);
+  const values: Record<string, string> = {
+    lat: r(mid[1], 5), lon: r(mid[0], 5), km: r(Math.ceil(km * 10) / 10, 1), miles: r(Math.ceil((km / 1.609344) * 10) / 10, 1),
+    west: r(west, 5), south: r(south, 5), east: r(east, 5), north: r(north, 5),
+  };
+  return template.replace(/\{(\w+)(?::([\d.,]+))?\}/g, (all, name: string, steps?: string) => {
+    if (name === "km" && steps) {
+      const offered = steps.split(",").map(Number).filter((v) => v > 0).sort((a, b) => a - b);
+      return String(offered.find((v) => v >= km) ?? offered[offered.length - 1]);
+    }
+    return name in values ? encodeURIComponent(values[name]) : all;
+  });
+}
+

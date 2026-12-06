@@ -26,7 +26,7 @@ def test_region_config():
     for name, (lon, lat) in {"Cadzand": (3.38, 51.37), "Eemshaven": (6.83, 53.45), "Vaals": (6.02, 50.77),
                              "Den Helder": (4.76, 52.96), "Schiermonnikoog": (6.2, 53.48)}.items():
         assert w < lon < e and s < lat < n, name
-    assert nl.ROADS_PROFILE == "nl" and nl.PORTALS == []
+    assert nl.ROADS_PROFILE == "nl" and nl.PORTALS == ["funda"]
     assert nl.ADDRESS_POINTS.schema == "bag" and nl.ADDRESS_POINTS.hold_out == {"bronhouder_identificatie": frozenset({"0150", "1950"})}
     for s_ in (nl.LBM_SCORES, nl.LBM_GEOMETRY, nl.BAG):
         assert s_.licence == "CC0 1.0"
@@ -51,7 +51,7 @@ def test_build_manifest(tmp_path):
     jsonschema.validate(m, manifest_mod.SCHEMA)
     assert (m["id"], m["name"], m["units"], m["locale"]) == ("nl", "Netherlands", "metric", "en-GB")
     assert m["geocode"]["postcode"] == "nl" and m["geocode"]["language"] == "nl" and "state" not in m["geocode"]
-    assert m["portals"] == [] and "listings" not in m
+    assert m["portals"] == ["funda"] and "homeLinks" not in m
     assert m["zones"]["indicators"][0]["label"] == "Liveability"
     texts = " ".join(a["text"] for a in m["attribution"])
     assert "Leefbaarometer" in texts and "BAG" in texts and "Census" not in texts
