@@ -1496,18 +1496,26 @@ ArcGIS service) get their own fetch function with its own cache file (`zones/bou
 
 ### A first non-English or metric country
 
-Not yet faced. What will come up, and what needs Andrew's decision first:
-- **Language of the UI:** `manifest.locale` is `en-GB` or `en-US` only. Ship in English for a
-  first European country, or translate? (A decision for Andrew; translation touches every string.)
-- **Search words:** street abbreviations (`STREET_WORDS`), street kinds (`GENERIC_STREET`,
-  `STREET_TYPES`), stop words and country names in `find.py` and `geocode.ts`; accents need folding.
-- **Postcodes:** a new `geocode.postcode` scheme and reader.
-- **Units:** `units: "metric"` is in the schema and `words.ts` handles it, but no metric region has
-  shipped: check every distance and area label.
-- **Roads:** a new speed profile; check national cycling conventions (Dutch `fietspad`,
-  `bicycle=designated`, moped rules) against the cycle rules in `roads/profiles.py`.
-- **Grid references:** `coords.ts` reads OS grid refs whenever the region isn't `us-zip`; switch them
-  off for any other country.
+Faced with the Netherlands (2026-12-05). What it took, for the next one (Germany, France…):
+- **Language of the UI:** English (Andrew, 2026-12-04). `manifest.locale` stays `en-GB`; place
+  names stay as the country writes them.
+- **Search:** `geocode.language` (`nl`) in the manifest switches on what the language needs in
+  `geocode.ts`: the house number after the street ("Damrak 1", `numberFirst`), streets written
+  as one word and recognised by their ending (`DUTCH_STREET_END`; not endings towns share, "-dam",
+  "-hoven"), streets that start with an ordinal ("2e Weteringdwarsstraat"), and the label's order.
+  The country's names at the end of an address ("Nederland", "Netherlands", "Holland", "NL") are
+  dropped everywhere. Accents were already folded. A German region will need the same for
+  "Hauptstraße 1" and "-straße"/"-str."; a French one puts the number first, as English does.
+- **Postcodes:** a scheme per country (`geocode.postcode`: `nl`, shards by the four digits, with
+  each four-digit area's middle in its shard), the parser in `geocode.ts`, `validate.py`'s lookup,
+  and a builder (`build_nl_postcodes`, from the address register). "Postcode + house number" is
+  how the Dutch give an address: it returns the postcode.
+- **Units:** `units: "metric"` worked unchanged: km², km scale bar, kilometres in the area chips.
+- **Roads:** a profile per country (`nl`: km/h defaults and its implied limits, `NL:urban` …).
+- **Grid references:** OS grid references are off unless the postcode scheme is `uk`.
+- **Admin levels:** check which level names the country itself (`home`): the Netherlands' level 2
+  is the Kingdom, level 3 the European country; both are called "Nederland".
+- **The time zone** (`ZONE_REGIONS`, `app/src/data/region.ts`) puts the country first in the list.
 
 ### Listings outside GB and the US
 

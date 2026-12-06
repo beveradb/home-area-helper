@@ -333,6 +333,40 @@ places too, with the words after a comma passed through (they had been dropped b
 search, which is what broke Great Britain's "Village, County" cases on the first try). The other
 regions' corpora are unchanged by it (GB 87%, SC 90%, NC 84%, TX 72%, NY 92% on live data).
 
+### 2026-12-05: the Netherlands' first build
+
+The Netherlands (`nl`) on a key of 810 cases (`app/corpus/search/nl.jsonl`): 600 BAG addresses
+from the two municipalities held out of the index (Deventer, a city; Westerwolde, rural
+Groningen), in five shapes, 150 woonplaatsen from the BAG (the middle of each one's own outline;
+judged on the first five), 60 postcodes and four-digit areas.
+
+| Netherlands, local build of 2026-12-05 | First result right | In the first five | Empty | OSM only, no BAG |
+|---|---|---|---|---|
+| Google's "Brink 3, 7411 BR Deventer, Netherlands" (120) | 99% | 100% | 0 | 98% |
+| A letter's "Brink 3, Deventer" (120) | 99% | 99% | 0 | 99% |
+| Typed "brink 3 deventer" (120) | 100% | 100% | 0 | 100% |
+| Street and number only (120; first five) | 83% | 83% | 0 | 85% |
+| Postcode and number, "7411 BR 3" (120) | 93% | 93% | 0 | 0% |
+| Woonplaatsen, bare (150; first five) | 98% | 98% | 0 | 98% |
+| Postcodes "1012 LG", "1012lg" (47) | 100% | 100% | 0 | 0% |
+| Four-digit areas "1012" (13) | 100% | 100% | 0 | 0% |
+| **All (810)** | **96%** | **96%** | 0 | 75% |
+
+On 600 addresses from the other municipalities (`reference/nl.jsonl`, in the index) first result
+right is 96% (street only 86%). OpenStreetMap already holds the BAG's addresses (an import), so
+the held-out key measures OSM's addresses, and the BAG's own contribution is the postcodes: an
+OSM-only build answers none of them. "Street and number only" misses are the street's other
+towns (there are dozens of each Hoofdweg and Dahliastraat; the map view settles it in the app).
+
+Three faults the first scoring found, fixed before shipping: "7419 BH 108" found holiday chalets
+numbered 108 (the number alone was searched as a name: a postcode followed by only a number is
+now the postcode, 48% → 93%); "2e Weteringdwarsstraat 10" read "2e" as the house number (a code
+review); "hoofdweg 67e" read the house letter as an ordinal. The other regions' corpora are
+unchanged by the Dutch search (GB 87%, SC 90%, NC 84%, TX 72%, NY 92%, CA 90% on live data).
+The 26 named searches (`search.data.test.ts`) pass; "Schiphol" alone puts the A4's junction of
+that name first, the airport's station and terminal after it (OSM names the airport "Luchthaven
+Schiphol").
+
 ## Tuning history
 
 Tuning lives in `pipeline/hah/regions/gb_tuning.json` (copied into the manifest) and was

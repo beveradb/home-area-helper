@@ -31,7 +31,17 @@ a name matched through its state's words, towns over the state line given as con
 **California** (`us-ca`, `/us/ca`) followed on the same day, the third of the ten. It has no
 statewide address register: Andrew's OpenAddresses account gave all 112 county and city sources
 (15.0M points after repeats; `scripts/make_openaddresses_csv.py`), and his rule is to use every
-reachable source whatever its terms. The corpus scores 90% first right. Next: the Netherlands.
+reachable source whatever its terms. The corpus scores 90% first right.
+
+**The Netherlands** (`nl`, `/nl`) was built on 2026-12-05, the fourth of the ten and the first
+metric, non-English region: the whole country, in English. Its neighbourhood measure is the
+government's Leefbaarometer 2024 (CC0; Andrew's choice), as six filters (liveability and its five
+dimensions) over 13,987 buurten; addresses and postcodes from the BAG (CC0); Dutch search (the
+number after the street, compound street names, "1012 LG"). The corpus scores 96% first right.
+No homes yet: Funda and Pararius stopped automated browsers before it could be learnt whether a
+drawn area goes in a link. About 1.1 GB a version raw. Details: `docs/DATA.md` "Netherlands",
+`docs/ACCURACY.md`. Next in Andrew's order: Germany, France, Italy, Spain, Sweden and Norway, by
+how good their open data is.
 
 The architecture supports it (region adapters plus a manifest the app reads); the adapter
 contract is in `docs/ADDING-A-REGION.md`.

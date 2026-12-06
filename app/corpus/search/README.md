@@ -1,6 +1,6 @@
 # Place-search corpus
 
-Real queries, scored. Each region's file (`gb.jsonl`, `us-sc.jsonl`, `us-nc.jsonl`, `us-tx.jsonl`) holds a few hundred to a
+Real queries, scored. Each region's file (`gb.jsonl`, `nl.jsonl`, `us-sc.jsonl`, `us-nc.jsonl`, `us-tx.jsonl`, …) holds a few hundred to a
 thousand searches people would type or paste, each with the right answer taken from a source that
 is **not** part of our index. That independence is the point: on 2026-12-02 every test passed
 while ordinary home addresses found nothing, because the tests were written to fit the code and
@@ -18,6 +18,8 @@ the data. See `docs/handoff/2026-12-02-testing-handoff.md`.
 | us-nc | Census ZIP Code Tabulation Area gazetteer | public domain |
 | us-tx | StratMap Address Points (TxGIO), Texas's statewide address points, **McLennan and Milam counties only** | CC0 1.0 |
 | us-tx | Census place gazetteer; Census ZCTA gazetteer | public domain |
+| nl | BAG (Kadaster via PDOK), **Deventer and Westerwolde only**: addresses in five shapes; the BAG's woonplaatsen (places) | CC0 1.0 |
+| nl | Postcodes from the built index (weak: it is the index) | CC0 1.0 |
 
 Not answer keys: OpenStreetMap and Census TIGER (both are in the index).
 
