@@ -157,7 +157,8 @@ and measuring search.
    module's `build_manifest`): nothing in `geocode.ts` names a state. The region question
    lists states by name under "United States", and the overview map's USA level draws the new
    state with no change there.
-8. **Listings:** add the region to `REGIONS` in `listings/hah_listings/config.py` (bbox,
+8. **Listings (required: no region ships without a way to find homes; `DATA-SOURCES.md`, "Homes
+   for a new region"):** add the region to `REGIONS` in `listings/hah_listings/config.py` (bbox,
    sources, Redfin's market slug: the state's name in lower case with hyphens, confirmed for
    both Carolinas), with a test; confirm the slug with at most three requests from hf2 (a
    throwaway container from the running image with the new `hah_listings/` mounted over
@@ -198,5 +199,7 @@ non-English country needs in search: `DATA-SOURCES.md`, "A first non-English or 
 5. **Search:** the manifest's `geocode.postcode` and `geocode.language`, and their tests
    (`geocode.nl.test.ts`); `known_places.json`; a corpus builder (`nl()` in
    `make_search_corpus.py`); floors; named searches; a journey.
-6. **Homes:** test the country's portals for drawn-area links (`DATA-SOURCES.md`, "Listings
-   outside GB and the US"); the region works without them.
+6. **Homes (required before publishing):** work down the ladder in `DATA-SOURCES.md`, "Homes for
+   a new region": an API, else on-demand scraping in the listings service, and as well portal
+   links that carry the drawn area; only if all fail, the apology with radius links. A region is
+   not done without one of these (Andrew, 2026-12-06).

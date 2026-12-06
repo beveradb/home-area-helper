@@ -1539,13 +1539,42 @@ Andrew asked for an official API first (the RentCast pattern). Researched withou
   hand in a normal browser.
 - To watch: Homek, a broker-run rival to Funda planned for March 2027 (DutchNews, 2026-11).
 
-### Listings outside GB and the US
+### Homes for a new region (required before it ships)
 
-No decision yet. Andrew's US decision (2026-11-30) was specific: low volume, rate limited, hard to
-abuse, a legitimate cheap source preferred. Before building anything for a new country:
-1. Test, in a real browser, whether each main portal (Funda, Daft.ie, SeLoger, …) takes a drawn
-   polygon in a URL, with holes, and how long a URL it accepts. If one does, portal links are
-   enough (the GB pattern), and nothing is fetched by us.
-2. If none does, look for an official API with a free tier (the RentCast pattern).
-3. Only then consider the listings service with an adapter, and **ask Andrew first** with what
-   the terms say.
+**Andrew's rule (2026-12-06):** finding a home to rent or buy is the last step of every journey,
+so no region is published without some reasonable way to take it. Adding regions fast doesn't
+change this. Work down the ladder, record every rung tried (what, terms, numbers) in this file,
+and say in the region's PR which rungs it has.
+
+1. **Homes on our own map, from an API.** An official listings API with a free or cheap tier,
+   queried by the listings service (the RentCast pattern): low volume, rate limited, cached.
+2. **Homes on our own map, scraped on demand.** If no API is open to us, an adapter in the
+   listings service that fetches the portal's search for the drawn area when someone presses
+   "Show homes" (the Redfin and Realtor.com pattern: low volume, spaced, cached, budgeted, stop
+   at the first refusal). Portals' terms forbidding it don't stop us (Andrew's US decision,
+   2026-11-30, applies everywhere); getting round an active block (proxies, faked browsers)
+   needs his explicit yes first. Try every portal before giving up on this rung.
+3. **And as well: links that carry the drawn area.** A portal that takes the area as an encoded
+   polygon in its URL (Zoopla, Rightmove and OnTheMarket do for GB): the area goes with the
+   person, nothing is fetched by us. Offer these **in addition to** homes on our map wherever a
+   portal supports it, not only as a fallback: some people prefer their usual site. (For the US
+   this is still to do: the 2026-11-29 test found no US portal taking a drawn area in a link, see
+   "US portal links"; re-test Zillow, Redfin, Realtor.com and others, since Andrew believes Zillow
+   takes an encoded polygon.)
+4. **Only when 1 to 3 all fail: an apology.** Where "Show homes" would be, say plainly that we
+   couldn't find any source of listings for this region that we can fetch from, and ask anyone who
+   knows one to email **feedback@homearea.info** (catch-all routing to Andrew's Gmail; verified
+   2026-12-06). Under it, offer basic links to the region's main portals around the area's middle
+   with a radius covering it, saying honestly that a circle loses the shape the search drew.
+
+How to test a portal (rungs 2 and 3), in order: read its JS bundles and its help pages for URL
+and API parameters; then a handful of spaced requests from hf2 (stop at the first refusal); a real
+browser only with Andrew's OK (no pop-up windows: memory `no-popup-browsers`).
+
+What each region has today:
+
+| Region | 1 API | 2 Scraped | 3 Area links | 4 Apology |
+|---|---|---|---|---|
+| gb | — | — | Zoopla, Rightmove, OnTheMarket (polygon) | — |
+| us-* | RentCast (last fallback) | Redfin, Realtor.com | none found (2026-11-29): re-test | — |
+| nl | none open to us (2026-12-05) | **to do**: Funda, Pararius | Funda unverified (box in its map URL); Pararius takes a place and radius only | **shipped without any rung: fix next** |
