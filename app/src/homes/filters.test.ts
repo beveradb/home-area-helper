@@ -18,6 +18,10 @@ describe("the catalogue in the app", () => {
   test("where filters come from", () => {
     expect(sourceFor({ listings: { url: "x", channels: ["rent"] }, portals: [] })).toBe("redfin");
     expect(sourceFor({ portals: ["zoopla", "rightmove"] })).toBe("rightmove");
+    // the Netherlands names its listings' source: Funda's filters, not Redfin's (dogs, laundry …)
+    expect(sourceFor({ listings: { url: "x", channels: ["rent", "buy"], source: "funda" }, portals: ["funda"] })).toBe("funda");
+    expect(entriesFor("funda", "buy").map((e) => e.id)).toContain("objectType");
+    expect(entriesFor("funda", "rent").some((e) => e.id === "dogs")).toBe(false);
     expect(sourceFor({})).toBeNull();
   });
 

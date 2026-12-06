@@ -327,7 +327,6 @@ details.more > .level { margin-bottom: 0.9rem; }
 .area-list { display: flex; flex-direction: column; gap: 0.6rem; }
 .area { display: flex; align-items: center; gap: 0.6rem; padding: 0.5rem 0.75rem 0.5rem 0.5rem; background: #fff; border-radius: 20px; box-shadow: 0 0 0 1px var(--rule), 0 2px 6px -3px rgba(42, 34, 51, 0.18); scroll-margin: 46dvh 0 6rem; }
 .area.sel { box-shadow: 0 0 0 3px var(--action); }
-.area.solo { padding-right: 0.5rem; }
 .area-main { flex: 1; min-width: 0; min-height: 56px; padding: 0.35rem 0.6rem; border: 0; background: none; text-align: left; border-radius: 14px; }
 .area-main:hover { background: var(--ground); }
 .area-main b { display: block; font-size: var(--t3); font-weight: 800; overflow-wrap: anywhere; }
@@ -542,3 +541,9 @@ details.more-filters > summary .hint { font-weight: 600; }
 .filter-note { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; }
 .filter-note .btn { min-height: 44px; }
 @media (prefers-reduced-motion: reduce) { .filter-chevron { transition: none; } }
+
+/* No homes to show (a region without a listings source, or the service failing): HomesFallback */
+.homes-fallback { margin: 0.75rem 0; }
+.homes-fallback h3 { margin: 0 0 0.35rem; font-size: 1rem; }
+.homes-fallback p { margin: 0 0 0.6rem; }
+

@@ -34,7 +34,8 @@ export function statusWords(state: HomesState, o: { checking: boolean; challenge
       return { key: "limit", title, detail: `Try again in ${waitText(Math.max(0, (status.until - Date.now()) / 1000))}.`, canRetry: false, busy: false };
     }
     case "unavailable":
-      return { key: "unavailable", title: "Homes aren’t available right now", detail: o.hasPortals ? "You can still search this area on a property site." : "Everything else still works. Try again in a little while.", canRetry: true, busy: false };
+      // (the sheet adds the apology and where to send a source: HomesFallback)
+      return { key: "unavailable", title: "Homes aren’t available right now", detail: o.hasPortals ? "You can still search this area on a property site." : "Try again in a little while.", canRetry: true, busy: false };
     case "offline":
       return { key: "offline", title: "You’re offline", detail: "Homes will show when you’re back online.", canRetry: false, busy: false };
     case "check":

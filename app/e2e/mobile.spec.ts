@@ -170,3 +170,17 @@ test("on a phone: every screen and sheet fits across the screen, even with a lon
   await page.waitForTimeout(500);
   await check("step 2, long text typed");
 });
+
+test("on a phone: when homes can't be fetched, the apology and its email are finger-sized too", async ({ page }) => {
+  await page.route("https://challenges.cloudflare.com/**", (route) =>
+    route.fulfill({ contentType: "application/javascript", body: `window.turnstile = { render(el, o) { this.o = o; this.reset(); return "w"; }, reset() { setTimeout(() => this.o.callback("t" + Math.random()), 30); }, remove() {} };` }),
+  );
+  await page.route("**/v1/listings", (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "unavailable", retryAfter: 600 }) }));
+  await page.goto(`/us/sc${SC_SEARCH}`);
+  await expect(page.getByRole("heading", { level: 2, name: /areas? match/ })).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: /^Homes/ }).first().click();
+  const sheet = page.getByRole("dialog");
+  await sheet.getByRole("button", { name: "Show homes" }).click();
+  await expect(sheet.getByRole("note").getByRole("link", { name: "Email feedback@homearea.info" })).toBeVisible();
+  expect(await tooSmall(page)).toEqual([]);
+});

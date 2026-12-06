@@ -74,11 +74,12 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 | [BAG via PDOK](#bag-basisregistratie-adressen-en-gebouwen-via-pdok) | nl | addresses in the search index, postcodes; answer key (two held-out municipalities, woonplaatsen) | in use (built 2026-12-05) | CC0 1.0 (PDOK's Atom feed); yes |
 | [OpenStreetMap via openstreetmap.fr](#openstreetmap-via-geofabrik) | nl | as Geofabrik's, for the Netherlands | in use (2026-12-05) | ODbL 1.0 |
 | [CBS Wijk- en Buurtkaart 2024](#leefbaarometer-30-meting-2024) | nl | buurt shapes | not used: the Leefbaarometer's own copy of the land buurten is CC0 | geometry with credit to CBS and Kadaster |
-| [Dutch portals and listings APIs](#the-netherlands-portals-and-listings-apis-2026-12-05) | nl | homes for sale and to rent | researched 2026-12-05: no API open to us; Funda and Pararius take a place and a radius in a link | portals' terms forbid systematic reuse |
+| [Dutch portals and listings APIs](#the-netherlands-portals-and-listings-apis-2026-12-05) | nl | homes for sale and to rent | no API open to us; **Funda links take the drawn area** (`custom_area`, 2026-12-06); Funda's web search read by the listings service; Pararius behind a Cloudflare challenge | portals' terms forbid systematic reuse; Andrew approved getting round the bot checks (2026-12-06) |
 | [Natural Earth admin-0 countries](#natural-earth-admin-0-countries) | us-tx, us-ny, us-ca; the app | drawing a state's clip area (`scripts/make_area.py`); the land on the region question's overview map | in use (build only; bundled shapes) | public domain; yes |
 | [Redfin](#redfin) | us-sc, us-nc, us-tx, us-ny, us-ca | homes for sale and to rent (listings service) | in use | against Redfin's terms; Andrew accepted low-volume use |
 | [Realtor.com](#realtorcom) | us-sc, us-nc, us-tx, us-ny, us-ca | listings, second source | in use | against its terms; same decision |
 | [RentCast API](#rentcast) | us-sc, us-nc, us-tx, us-ny, us-ca | listings, last fallback | in use (50 requests a month) | official API, our key; display allowed per its terms (see entry) |
+| [Funda](#funda) | nl | homes for sale and to rent (listings service) | tested; adapter built 2026-12-06, not yet in use | portals' terms forbid systematic reuse; Andrew approved getting round its bot check (2026-12-06) |
 | [Zoopla, Rightmove, OnTheMarket links](#zoopla-rightmove-onthemarket-links) | gb | hand-off: the area as a link | in use (links only, no data) | nothing fetched |
 | [HM Land Registry Price Paid](#hm-land-registry-price-paid) | gb (England, Wales) | answer key: real addresses | answer key | OGL v3 plus address-data terms (see entry) |
 | [OS Open Names](#os-open-names) | gb | answer key: roads, towns, villages, stations | answer key | OGL v3 |
@@ -791,6 +792,44 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
   not read).
 - **Status:** in use since 2026-12-01; one real probe returned 204 homes for a Charleston cell.
 
+### Funda
+
+- **What:** funda.nl's own website search, called by the listings service for `nl`
+  (`listings/hah_listings/adapters/funda.py`), its only source there.
+- **Requests:** `GET https://www.funda.nl/zoeken/huur/` (or `/zoeken/koop/`) with
+  `custom_area=<ring>` (a Google encoded polyline, precision 5, **longitude first** in each pair),
+  `availability=available,negotiations`, `object_type=house,apartment`, ranges `price=`,
+  `bedrooms=`, `floor_area=` as `min-max` (either end open) and `page=N` from 1. 15 homes a page.
+  Results are in the page's `<script id="__NUXT_DATA__">` (a Nuxt devalue array), `pinia.search`
+  (`listings`, `totalListingsCount`, and `criteria`: what Funda read from the URL).
+- **Bot check:** plain HTTP gets "Je bent bijna op de pagina die je zoekt"
+  (`__akam_recaptcha_validate`). curl_cffi impersonating Safari, `Accept-Language: nl-NL`, from
+  hf2 gets the page; impersonating Chrome got HTTP 403. **Andrew approved getting round the check
+  (2026-12-06).** A challenge page, 403 or 429 pauses the source (the breaker); no retries.
+- **Gives:** price (rent a month; sale asking price), bedrooms, rooms, floor area and plot in m²,
+  house or apartment, energy label, new build or not, status (`under_option` …), listing date,
+  address with postcode, the listing office, photos on `cloud.funda.nl`. **No coordinates**: the
+  service places each home at its postcode's middle from our own `geocode/pc` (BAG), and drops one
+  whose postcode we don't have.
+- **Probes (2026-12-06, from hf2 in a throwaway container):** a 4-point area around Woerden (rent,
+  no filters): HTTP 200, 7 results, Funda's `criteria.custom_area` echoing our points longitude
+  first; one was a parking space (`object_type=parking`), hence the type parameter. Then two
+  pages, 25 s apart, of one Utrecht cell (5.10, 52.05 to 5.15, 52.10) for sale with
+  `price=300000-600000&bedrooms=2-&floor_area=60-`: both HTTP 200, 15 + 15 different homes of 292,
+  every one within the filters (prices 389,000 to 600,000, 2+ bedrooms, 67 m² up), and the
+  criteria echo showing each parameter read; **all 30 placed by postcode, all inside the cell**.
+  Not probed: `object_type` with one value alone, and a polygon of 300 points (an earlier session
+  saw one accepted at about 1,460 encoded characters; the adapter simplifies above 1,400).
+- **Limits:** budget 300 lookups a day (`budget_funda`); each fetches up to 3 pages
+  (`funda_max_pages`, 45 homes) paced like separate calls, so a busy cell is `truncated` (Utrecht
+  had 292 for sale in one cell).
+- **Terms:** Funda's own terms page was not read (funda.nl bot-checks automated fetches). The
+  2026-12-05 research below found Dutch portals' terms forbid systematic reuse, and Funda enforced
+  its database right against Jaap.nl in 2007. Low volume, a 12-hour cache, photos loaded from
+  Funda's host, never copied; credited "Listings via Funda".
+- **Status:** tested; adapter built 2026-12-06 (listings 0.5.0), **not yet in use**: the app has
+  to offer Funda's filters for `nl` and the `nl` manifest needs its `listings` block.
+
 ### Zoopla, Rightmove, OnTheMarket links
 
 - **What:** not a data source: GB's hand-off is a link to the portal's own map search with the
@@ -1003,6 +1042,15 @@ Census TIGER are in the index, so neither may grade search.
 
 ### US portal links
 
+
+**Re-tested 2026-12-06 (Andrew's OK for a visible Chrome window):** Redfin's drawn area narrows
+the results (3,834 rentals) but its URL keeps only `viewport=north:south:east:west`; adding
+`user-poly=` or `poly=` (the API's parameter) to the URL is dropped. A box on a state page works:
+`/state/Texas/rentals/filter/viewport=30.32:30.25:-97.7:-97.8` (3,586 rentals) and
+`/state/Texas/filter/viewport=…` (884 homes for sale): the fallback's rough links
+(`home_links` in `regions/us_state.py`). Zillow answered its rentals page with "Press & Hold to
+confirm you are a human" (not attempted); Realtor.com with 429. Zillow is still untested: a person
+would have to pass its check and draw an area.
 - **Redfin:** `/city/<id>/SC/Charleston/filter/viewport=N:S:E:W` (bounding box; needs Redfin's
   numeric city id). Its internal API takes `user_poly`, but six page-URL variants carrying it all
   redirected to the plain city page.
@@ -1536,8 +1584,26 @@ Andrew asked for an official API first (the RentCast pattern). Researched withou
   `/zoeken/koop?selected_area=["<slug>,<N>km"]` (and `/zoeken/huur`; from a scraper's docs,
   unverified on funda.nl). Funda's map view puts a box (`top_left_lat` …) in its URL and lets
   people draw an area; whether a drawn area or the box can be linked to is unverified: check by
-  hand in a normal browser.
+  hand in a normal browser. **2026-12-06: Funda's search takes a drawn area (`custom_area`, an
+  encoded polyline); the listings service now has a Funda adapter ([Funda](#funda)).**
 - To watch: Homek, a broker-run rival to Funda planned for March 2027 (DutchNews, 2026-11).
+- **2026-12-06, with Andrew's OK for one visible Chrome window:** Funda's map search takes a
+  drawn area as `custom_area=<encoded polyline>`, **longitude first** in each pair (decoding
+  Funda's own gave `[4.85663, 52.1472]`); `/zoeken/kaart/huur?custom_area=…` alone works (no place
+  needed), for koop and huur; a 301-point ring (1,461 characters escaped) came back whole (1,626
+  homes). The app's builder: `fundaUrl` (`engine/src/portals.ts`, budget 1,450). Its deep links
+  from a fresh automated tab got 403 "Access Denied"; going there from its home page worked.
+- **Probes from hf2 (2026-12-06):** Pararius: 403, Cloudflare "Just a moment...". Funda's
+  website search: its bot check ("Je bent bijna op de pagina die je zoekt"). Funda's app search
+  API (`listing-search-wonen.funda.io`): 401 "no token provided" (pyfunda's issue #15); with
+  pyfunda's app fingerprint, HTTP/2 stream reset. **Funda's website search with `curl_cffi`
+  impersonating Safari returned the real page** with our polygon (`custom_area`): 7 rentals, the
+  same as the browser; Chrome's fingerprint got 403. Its `__NUXT_DATA__` holds each listing
+  (address with postcode and `is_bag_address`, price, bedrooms, m², type, energy label,
+  `photo_image_id` → `https://cloud.funda.nl/<id>?options=width=464`, agent, URL) but no
+  coordinates: the listings service places them at their postcode's point from our own published
+  BAG postcodes. Andrew approved getting round the bot checks (Funda's app API, Firecrawl,
+  ProxyEmpire; 2026-12-06).
 
 ### Homes for a new region (required before it ships)
 
@@ -1561,11 +1627,16 @@ and say in the region's PR which rungs it has.
    this is still to do: the 2026-11-29 test found no US portal taking a drawn area in a link, see
    "US portal links"; re-test Zillow, Redfin, Realtor.com and others, since Andrew believes Zillow
    takes an encoded polygon.)
-4. **Only when 1 to 3 all fail: an apology.** Where "Show homes" would be, say plainly that we
-   couldn't find any source of listings for this region that we can fetch from, and ask anyone who
-   knows one to email **feedback@homearea.info** (catch-all routing to Andrew's Gmail; verified
-   2026-12-06). Under it, offer basic links to the region's main portals around the area's middle
-   with a radius covering it, saying honestly that a circle loses the shape the search drew.
+4. **Only when 1 to 3 all fail: an apology** (built 2026-12-06, `app/src/components/HomesFallback.tsx`,
+   for every region). A region whose manifest has neither `listings` nor `portals` still shows the
+   Homes button; it opens "Sorry: no homes to show here yet", asking anyone who knows a source to
+   email **feedback@homearea.info** (catch-all routing to Andrew's Gmail; a test email reached the
+   inbox 2026-12-06), so a new region can ship before a source is found. The same block appears
+   **automatically when the listings service fails** ("Sorry: we can't fetch homes right now"),
+   in any region. Under it go the region's rough links, `homeLinks` in the manifest
+   (`build_manifest(home_links=…)`): URL templates filled with the area's middle, radius or box
+   (`roughLink` in `engine/src/portals.ts`: `{lat}`, `{lon}`, `{km}`, `{km:1,5,10}`, `{miles}`,
+   `{west}` …), said honestly to lose the area's shape. Add only templates tested on the site.
 
 How to test a portal (rungs 2 and 3), in order: read its JS bundles and its help pages for URL
 and API parameters; then a handful of spaced requests from hf2 (stop at the first refusal); a real
@@ -1575,6 +1646,6 @@ What each region has today:
 
 | Region | 1 API | 2 Scraped | 3 Area links | 4 Apology |
 |---|---|---|---|---|
-| gb | — | — | Zoopla, Rightmove, OnTheMarket (polygon) | — |
-| us-* | RentCast (last fallback) | Redfin, Realtor.com | none found (2026-11-29): re-test | — |
-| nl | none open to us (2026-12-05) | **to do**: Funda, Pararius | Funda unverified (box in its map URL); Pararius takes a place and radius only | **shipped without any rung: fix next** |
+| gb | — | — | Zoopla, Rightmove, OnTheMarket (polygon) | — (no listings service to fail) |
+| us-* | RentCast (last fallback) | Redfin, Realtor.com | none: Redfin drops a drawn shape from its URLs (re-tested 2026-12-06); Zillow showed a human check and Realtor.com a 429 to the automated browser | the fallback if the service fails, with Redfin box links (state page + `viewport=`; from each state's next build) |
+| nl | none open to us (2026-12-05) | Funda's web search with a Safari TLS fingerprint (`curl_cffi`), the polygon in `custom_area` (2026-12-06; Andrew approved; Pararius: Cloudflare challenge, Firecrawl and ProxyEmpire approved if needed) | **Funda** (`custom_area`, longitude first; tested 2026-12-06) | the fallback, if the service fails |

@@ -210,6 +210,43 @@
    "complete": false
   },
   {
+   "id": "objectType",
+   "label": "Type",
+   "kind": "types",
+   "section": "basics",
+   "channels": [
+    "rent",
+    "buy"
+   ],
+   "sources": [
+    "funda"
+   ],
+   "tag": "types",
+   "complete": true,
+   "choices": [
+    [
+     "house",
+     "House"
+    ],
+    [
+     "apartment",
+     "Apartment"
+    ]
+   ],
+   "up": {
+    "funda": {
+     "rent": {
+      "house": "object_type=house",
+      "apartment": "object_type=apartment"
+     },
+     "buy": {
+      "house": "object_type=house",
+      "apartment": "object_type=apartment"
+     }
+    }
+   }
+  },
+  {
    "id": "minBaths",
    "label": "Bathrooms, at least",
    "kind": "min",
@@ -391,6 +428,124 @@
      },
      "buy": {
       "*": "max_listing_approx_size={v}"
+     }
+    }
+   }
+  },
+  {
+   "id": "minM2",
+   "label": "Floor area, at least",
+   "kind": "min",
+   "section": "size",
+   "channels": [
+    "rent",
+    "buy"
+   ],
+   "sources": [
+    "funda"
+   ],
+   "field": "m2",
+   "complete": true,
+   "choices": [
+    [
+     30,
+     "30 m²"
+    ],
+    [
+     50,
+     "50 m²"
+    ],
+    [
+     75,
+     "75 m²"
+    ],
+    [
+     100,
+     "100 m²"
+    ],
+    [
+     125,
+     "125 m²"
+    ],
+    [
+     150,
+     "150 m²"
+    ],
+    [
+     200,
+     "200 m²"
+    ],
+    [
+     250,
+     "250 m²"
+    ]
+   ],
+   "up": {
+    "funda": {
+     "rent": {
+      "*": "floor_area={v}-"
+     },
+     "buy": {
+      "*": "floor_area={v}-"
+     }
+    }
+   }
+  },
+  {
+   "id": "maxM2",
+   "label": "Floor area, at most",
+   "kind": "max",
+   "section": "size",
+   "channels": [
+    "rent",
+    "buy"
+   ],
+   "sources": [
+    "funda"
+   ],
+   "field": "m2",
+   "complete": true,
+   "choices": [
+    [
+     30,
+     "30 m²"
+    ],
+    [
+     50,
+     "50 m²"
+    ],
+    [
+     75,
+     "75 m²"
+    ],
+    [
+     100,
+     "100 m²"
+    ],
+    [
+     125,
+     "125 m²"
+    ],
+    [
+     150,
+     "150 m²"
+    ],
+    [
+     200,
+     "200 m²"
+    ],
+    [
+     250,
+     "250 m²"
+    ]
+   ],
+   "up": {
+    "funda": {
+     "rent": {
+      "*": "floor_area=-{v}"
+     },
+     "buy": {
+      "*": "floor_area=-{v}"
      }
     }
    }
@@ -1173,7 +1328,8 @@
    ],
    "sources": [
     "redfin",
-    "rightmove"
+    "rightmove",
+    "funda"
    ],
    "tag": "newHome",
    "complete": true,
@@ -1428,7 +1584,8 @@
     "buy"
    ],
    "sources": [
-    "redfin"
+    "redfin",
+    "funda"
    ],
    "field": "daysOnMarket",
    "complete": true,

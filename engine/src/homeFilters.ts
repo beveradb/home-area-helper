@@ -40,8 +40,9 @@ export const MAX_TEXT = 100;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 /** Where a region's filters come from: its listings service (Redfin first), or the British portals' links. */
-export function sourceFor(m: { listings?: { url: string; channels: Channel[] }; portals?: string[] }): string | null {
-  if (m.listings) return "redfin";
+export function sourceFor(m: { listings?: { url: string; channels: Channel[]; source?: string }; portals?: string[] }): string | null {
+  // the listings' first source, as the manifest names it (the Netherlands: "funda"); before 2026-12-06 only US regions had listings, from Redfin
+  if (m.listings) return m.listings.source ?? "redfin";
   if (m.portals?.includes("rightmove")) return "rightmove";
   return null;
 }

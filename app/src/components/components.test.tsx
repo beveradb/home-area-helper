@@ -321,6 +321,50 @@ describe("HomesSheet", () => {
     render(<HomesSheet index={0} onClose={() => undefined} />);
     expect(screen.getByText(/patches cut out/)).toBeInTheDocument();
   });
+
+  test("the Netherlands: Funda takes the area's shape, and the hints name only the sites offered", () => {
+    const holed = { type: "MultiPolygon" as const, coordinates: [[ring(4.9), [[4.905, 52.572], [4.91, 52.572], [4.91, 52.576], [4.905, 52.572]]]] };
+    useApp.setState({ manifest: { ...manifest, name: "Netherlands", units: "metric", portals: ["funda"] }, result: result({ result: holed }), areaNames: { 0: "Utrecht" } });
+    render(<HomesSheet index={0} onClose={() => undefined} />);
+    expect(screen.getByRole("link", { name: "Funda" })).toHaveAttribute("href", expect.stringMatching(/^https:\/\/www\.funda\.nl\/zoeken\/kaart\/huur\?custom_area=/));
+    expect(screen.queryByText(/Zoopla|Rightmove|OnTheMarket/)).not.toBeInTheDocument();
+    expect(screen.getByText(/patches cut out of it\. Funda can’t, so its results may include them/)).toBeInTheDocument();
+  });
+
+  test("a region with no source of homes yet says sorry, where to send one, and offers its rough links honestly", () => {
+    useApp.setState({
+      manifest: { ...manifest, name: "Germany", portals: [], homeLinks: [{ name: "Example Homes", url: "https://homes.example/search?lat={lat}&lon={lon}&r={km:1,5,10}", shape: "circle" }] },
+      result: result(),
+      areaNames: { 0: "Mitte" },
+    });
+    render(<HomesSheet index={0} onClose={() => undefined} />);
+    expect(screen.getByRole("heading", { name: /no homes to show here yet/ })).toBeInTheDocument();
+    expect(screen.getByText(/in Germany that this site could fetch/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Email feedback@homearea.info" })).toHaveAttribute("href", expect.stringMatching(/^mailto:feedback@homearea\.info\?subject=Listings%20source%20for%20Germany$/));
+    // a circle around the area's middle, rounded up to a radius the site offers
+    expect(screen.getByRole("link", { name: "Example Homes" })).toHaveAttribute("href", expect.stringMatching(/^https:\/\/homes\.example\/search\?lat=52\.575&lon=-0\.25&r=1$/));
+    expect(screen.getByText(/rather defeats the point of this site/)).toBeInTheDocument();
+    // nothing to filter, and no property sites to hand the shape to
+    expect(screen.queryByRole("radio", { name: "Buy" })).not.toBeInTheDocument();
+  });
+
+  test("with neither a source nor rough links: the apology and the address alone", () => {
+    useApp.setState({ manifest: { ...manifest, name: "Germany", portals: [] }, result: result(), areaNames: { 0: "Mitte" } });
+    render(<HomesSheet index={0} onClose={() => undefined} />);
+    expect(screen.getByRole("link", { name: "Email feedback@homearea.info" })).toBeInTheDocument();
+    expect(screen.queryByText(/defeats the point/)).not.toBeInTheDocument();
+  });
+});
+
+describe("HomesFallback when the listings service fails", () => {
+  test("says the sources aren't answering, not that the region has none", async () => {
+    const { HomesFallback } = await import("./HomesFallback");
+    useApp.setState({ manifest: { ...manifest, name: "Texas" }, result: result() });
+    render(<HomesFallback reason="failed" index={0} />);
+    expect(screen.getByRole("heading", { name: /can’t fetch homes right now/ })).toBeInTheDocument();
+    expect(screen.getByText(/Everything else on this site still works/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Email feedback@homearea.info" })).toBeInTheDocument();
+  });
 });
 
 describe("WhySheet", () => {
@@ -431,11 +475,12 @@ describe("a region with its own words (South Carolina)", () => {
     expect(screen.getByRole("button", { name: /Neighborhood\s*Very walkable, Hardship: lower half/ })).toBeInTheDocument();
   });
 
-  test("with no property sites to hand an area to, area cards have no Homes button", () => {
+  test("with no property sites to hand an area to, area cards still have Homes: every journey ends there", () => {
+    // (it opens the apology and where to send a source: HomesFallback; Andrew, 2026-12-06)
     useApp.setState({ result: result(), status: "done", view: "areas", areaNames: { 0: "Harleston Village" }, areaWalk: [84] });
     render(<AreasView manifest={usManifest} />);
-    expect(screen.getByRole("button", { name: /Harleston Village/ })).toHaveTextContent("from 12 min by bike");
-    expect(screen.queryByRole("button", { name: /^Homes/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Harleston Village/ })).toHaveTextContent("from 12 min by bike");
+    expect(screen.getByRole("button", { name: /^Homes/ })).toBeInTheDocument();
   });
 
   test("the map key names the ends of the hardship scale, in American spelling", async () => {

@@ -23,8 +23,9 @@ test("the Content-Security-Policy allows exactly what the app needs", () => {
     "script-src": ["'self'", "https://challenges.cloudflare.com"],
     "worker-src": ["'self'", "blob:"],
     "style-src": ["'self'", "'unsafe-inline'"],
-    // Redfin's photo CDN, and Realtor.com's (ap.rdcpix.com, ar.rdcpix.com and its other lettered hosts)
-    "img-src": ["'self'", "data:", "blob:", "https://ssl.cdn-redfin.com", "https://*.rdcpix.com"],
+    // Redfin's photo CDN, Realtor.com's (ap.rdcpix.com, ar.rdcpix.com and its other lettered hosts),
+    // and Funda's (the Netherlands: cloud.funda.nl/tiara-media/…)
+    "img-src": ["'self'", "data:", "blob:", "https://ssl.cdn-redfin.com", "https://*.rdcpix.com", "https://cloud.funda.nl"],
     "font-src": ["'self'"],
     "connect-src": ["'self'", "https://data.homearea.info", "https://listings.homearea.info"],
     "frame-src": ["https://challenges.cloudflare.com"],

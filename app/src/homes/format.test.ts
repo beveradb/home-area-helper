@@ -110,3 +110,13 @@ describe("possible bait listings", () => {
     expect(saysText(home({ tags: ["bait", "student"] }))).toEqual(["Student housing"]);
   });
 });
+
+test("a Funda home (the Netherlands): euros a month, square metres, Funda named", async () => {
+  const { sizeText } = await import("./format");
+  const home: Listing = { id: "funda:8107391", source: "funda", lat: 52.08, lon: 4.88, url: "https://www.funda.nl/detail/huur/woerden/huis-willem-van-naaldwijkstraat-5/44552754/", price: 2500, pricePeriod: "month", currency: "EUR", beds: 3, m2: 106, sqft: 1141, address: "Willem van Naaldwijkstraat 5, 3442 BT Woerden" } as Listing;
+  expect(priceText(home, gb)).toMatch(/^€2,500/);
+  expect(pinText(home, gb)).toBe("€2,500");
+  expect(sizeText(home, gb)).toBe("106 m²"); // the listing's own metres, not its converted feet
+  expect(sourceName("funda")).toBe("Funda");
+  expect(viewLabel(home)).toBe("View on Funda");
+});

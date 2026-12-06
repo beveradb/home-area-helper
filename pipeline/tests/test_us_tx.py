@@ -128,6 +128,13 @@ def test_build_manifest(tmp_path):
     assert texts[:2] == ["© OpenStreetMap contributors", "Protomaps"]
     assert any(t.startswith("Address ranges: U.S. Census Bureau") for t in texts)
     assert any(t.startswith("Address points: StratMap Address Points, TxGIO") for t in texts)
+    # the fallback's rough links: Redfin's box on the state's page (tested 2026-12-06)
+    assert [h["url"] for h in m["homeLinks"]] == [
+        "https://www.redfin.com/state/Texas/rentals/filter/viewport={north}:{south}:{east}:{west}",
+        "https://www.redfin.com/state/Texas/filter/viewport={north}:{south}:{east}:{west}"]
+    assert {h["shape"] for h in m["homeLinks"]} == {"box"}
+    from hah.regions.us_state import home_links
+    assert home_links("North Carolina")[0]["url"].startswith("https://www.redfin.com/state/North-Carolina/rentals/")
 
 
 def test_build_geocode_keeps_to_the_area(cache, tmp_path, monkeypatch):

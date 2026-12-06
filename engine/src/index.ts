@@ -16,7 +16,7 @@ export {
 } from "./manifest";
 export { PMTilesZoneSource } from "./pmtilesSource";
 export * from "./homeFilters";
-export { areaLinks, HONOURS_HOLES, MAX_PARTS, type PortalId, type PortalLink, portalLinks, type PropertyPrefs } from "./portals";
+export { areaLinks, HONOURS_HOLES, MAX_PARTS, type PortalId, type PortalLink, portalLinks, type PropertyPrefs, roughLink } from "./portals";
 export {
   type AreaFilters,
   type Extent,

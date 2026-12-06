@@ -47,6 +47,10 @@ class Settings:
     budget_redfin: int = 400
     budget_realtor: int = 200
     budget_rentcast_month: int = 50
+    # Funda counts lookups (cells), like the others; each may fetch up to funda_max_pages result pages
+    # of 15 homes, paced like separate calls (pace_s), so at most 3 page requests a lookup
+    budget_funda: int = 300
+    funda_max_pages: int = 3
     breaker_steps_s: tuple[int, ...] = (3600, 6 * 3600, 24 * 3600)
     source_cap: int = 350
     upstream_timeout_s: float = 10
@@ -165,5 +169,15 @@ REGIONS: dict[str, RegionConfig] = {
         adapters=["redfin", "realtor", "rentcast"],
         redfin_market="california",
         currency="USD",
+    ),
+    # The Netherlands (the bounds of the ring its data is clipped to: pipeline/hah/regions/nl.py).
+    # Funda places no coordinates in its search results: homes are placed at their postcode's
+    # middle from our own published data (adapters/funda.py).
+    "nl": RegionConfig(
+        id="nl",
+        bbox=(3.2, 50.7, 7.3, 53.7),
+        adapters=["funda"],
+        redfin_market=None,
+        currency="EUR",
     ),
 }

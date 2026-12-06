@@ -216,11 +216,17 @@ test("the service being down is said plainly, and Try again works once it is bac
   await page.route(`http://${LISTINGS}/v1/listings`, (route) => route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "unavailable", retryAfter: 600 }) }));
   await showHomes(page);
   await expect(count(page)).toHaveText("Homes aren’t available right now");
-  await expect(sheet(page).getByRole("status")).toContainText("Everything else still works.");
+  await expect(sheet(page).getByRole("status")).toContainText("Try again in a little while.");
+  // the apology, and where to send a source (HomesFallback): even a region that has homes says it
+  const note = sheet(page).getByRole("note");
+  await expect(note.getByRole("heading", { name: /can’t fetch homes right now/ })).toBeVisible();
+  await expect(note).toContainText("Everything else on this site still works.");
+  await expect(note.getByRole("link", { name: "Email feedback@homearea.info" })).toHaveAttribute("href", /^mailto:feedback@homearea\.info/);
   await expect(pins(page)).toHaveCount(0);
   await page.unroute(`http://${LISTINGS}/v1/listings`);
   await sheet(page).getByRole("button", { name: "Try again" }).click();
   await expect(count(page)).toHaveText(/homes? in view/);
+  await expect(sheet(page).getByRole("note")).toHaveCount(0); // back: the apology goes
 });
 
 test("a spent allowance says when to come back", async ({ page }) => {

@@ -16,6 +16,8 @@ export interface Listing {
   type?: "house" | "flat" | "townhouse" | "land" | "other";
   address?: string;
   sqft?: number;
+  /** floor area in square metres, where the source gives it (Funda); preferred over the converted `sqft` */
+  m2?: number;
   lotSqft?: number;
   yearBuilt?: number;
   daysOnMarket?: number;

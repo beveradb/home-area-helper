@@ -67,7 +67,12 @@ BAG = Source(
 ADDRESS_POINTS = AddressPoints(source=BAG, schema="bag",
                                hold_out={"bronhouder_identificatie": frozenset({"0150", "1950"})})
 
-PORTALS: list[str] = []  # Funda's drawn search area isn't known to work in a link (docs/DATA-SOURCES.md)
+# Funda takes the drawn area as an encoded polyline, longitude first (`custom_area`; tested in Chrome
+# 2026-12-06, docs/DATA-SOURCES.md): the app's link builder is `fundaUrl` in engine/src/portals.ts
+PORTALS = ["funda"]
+# Homes on the map: the listings service reads Funda's web search (listings/hah_listings/adapters/funda.py;
+# docs/DATA-SOURCES.md). `source` names the filter catalogue's source for the app (sourceFor).
+LISTINGS = {"url": "https://listings.homearea.info", "channels": ["rent", "buy"], "source": "funda"}
 ATTRIBUTION = [
     {"text": "© OpenStreetMap contributors", "url": "https://www.openstreetmap.org/copyright"},
     {"text": "Protomaps", "url": "https://protomaps.com"},
@@ -198,4 +203,4 @@ def build_manifest(out_dir: Path) -> dict:
 
     # no tuning file: engine defaults. Dutch driving speeds are unmeasured (docs/ACCURACY.md).
     return _build(out_dir, REGION, tuning={}, portals=PORTALS, attribution=ATTRIBUTION, locale=LOCALE,
-                  postcode="nl", language="nl")
+                  postcode="nl", language="nl", listings=LISTINGS)
