@@ -60,9 +60,10 @@ test.describe("Andrew: moving from Britain to Columbia, bikes to the Welsh Human
   test("pastes the building's Google address, wants walkable lower-hardship areas within 20 minutes, and checks his own street", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Where are you looking?" })).toBeVisible();
-    // the Americas: the USA first (the clock can't say which state), Great Britain after it
+    // the Americas: the USA first (the clock can't say which state), the other countries after it
+    // (not "Great Britain last": the list grows, as the Netherlands showed on 2026-12-05)
     await expect(page.locator(".option").first()).toContainText("United States");
-    await expect(page.locator(".option").last()).toContainText("Great Britain");
+    await expect(page.locator(".option", { hasText: "Great Britain" })).toHaveCount(1);
     await page.getByRole("button", { name: /United States/ }).click();
     await page.getByRole("button", { name: /South Carolina/ }).click();
     await page.getByRole("button", { name: /Yes, one place/ }).click();
@@ -92,10 +93,10 @@ test.describe("A researcher moving to Durham for a job at Duke University Hospit
   test("is asked where, picks North Carolina, pastes the hospital's address, bikes 20 minutes, and checks Ninth Street", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "Where are you looking?" })).toBeVisible();
-    // the USA before Great Britain; then its states, in a fixed order (by name)
+    // the USA before the other countries; then its states, in a fixed order (by name)
     const options = page.locator(".option");
     await expect(options.first()).toContainText("United States");
-    await expect(options.last()).toContainText("Great Britain");
+    await expect(page.locator(".option", { hasText: "Great Britain" })).toHaveCount(1);
     await options.first().click();
     await expect(page.getByRole("heading", { name: "Where in the United States?" })).toBeVisible();
     // (by name: which state comes first depends on which are published, so none is assumed)
