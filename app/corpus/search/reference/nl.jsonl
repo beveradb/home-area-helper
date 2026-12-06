@@ -1,0 +1,600 @@
+{"q": "Venelaan 1, 8313 AA Rutten, Netherlands", "cat": "address-google", "at": [5.69867, 52.80475], "km": 0.3, "src": "bag", "county": "Rutten"}
+{"q": "Loevesteinlaan 357s, 's-Gravenhage", "cat": "address", "at": [4.28031, 52.05105], "km": 0.3, "src": "bag", "county": "'s-Gravenhage"}
+{"q": "westerscheldestraat 4 middelburg", "cat": "address-typed", "at": [3.60433, 51.49151], "km": 0.3, "src": "bag", "county": "Middelburg"}
+{"q": "Oude Sluisweg 12", "cat": "address-street-only", "at": [6.01338, 52.29303], "km": 0.3, "src": "bag", "county": "Vaassen", "top": 5}
+{"q": "9715 SX 486", "cat": "postcode-number", "at": [6.56846, 53.23591], "km": 0.3, "src": "bag", "county": "Groningen"}
+{"q": "Essenlaan 6d, 2461 DH Ter Aar, Netherlands", "cat": "address-google", "at": [4.7084, 52.16662], "km": 0.3, "src": "bag", "county": "Ter Aar"}
+{"q": "Henk Curièrekade 40, Amsterdam", "cat": "address", "at": [4.88149, 52.38995], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "wildwal 15 veldhoven", "cat": "address-typed", "at": [5.40644, 51.43478], "km": 0.3, "src": "bag", "county": "Veldhoven"}
+{"q": "Park Zomerlust 118", "cat": "address-street-only", "at": [4.84425, 52.17856], "km": 0.3, "src": "bag", "county": "Zevenhoven", "top": 5}
+{"q": "2548 CH 266", "cat": "postcode-number", "at": [4.28609, 52.03288], "km": 0.3, "src": "bag", "county": "'s-Gravenhage"}
+{"q": "Manresapark 31, 5915 GR Venlo, Netherlands", "cat": "address-google", "at": [6.18781, 51.35884], "km": 0.3, "src": "bag", "county": "Venlo"}
+{"q": "Tjalk 7b, Bodegraven", "cat": "address", "at": [4.73619, 52.09189], "km": 0.3, "src": "bag", "county": "Bodegraven"}
+{"q": "leuvenaarstraat 239 breda", "cat": "address-typed", "at": [4.76628, 51.588], "km": 0.3, "src": "bag", "county": "Breda"}
+{"q": "Filips van Almondestraat 10c", "cat": "address-street-only", "at": [4.85832, 52.37017], "km": 0.3, "src": "bag", "county": "Amsterdam", "top": 5}
+{"q": "5672 VP 25", "cat": "postcode-number", "at": [5.55467, 51.46692], "km": 0.3, "src": "bag", "county": "Nuenen"}
+{"q": "Melkweg 40, 7871 PG Klijndijk, Netherlands", "cat": "address-google", "at": [6.86601, 52.83483], "km": 0.3, "src": "bag", "county": "Klijndijk"}
+{"q": "Julianalaan 294, Haarlem", "cat": "address", "at": [4.62099, 52.38785], "km": 0.3, "src": "bag", "county": "Haarlem"}
+{"q": "kasteel 12 scherpenzeel", "cat": "address-typed", "at": [5.4836, 52.07519], "km": 0.3, "src": "bag", "county": "Scherpenzeel"}
+{"q": "Kanaalstraat 61", "cat": "address-street-only", "at": [5.10314, 52.09169], "km": 0.3, "src": "bag", "county": "Utrecht", "top": 5}
+{"q": "3361 HN 7", "cat": "postcode-number", "at": [4.77135, 51.82032], "km": 0.3, "src": "bag", "county": "Sliedrecht"}
+{"q": "Beukenlaan 5, 6077 CH Sint Odiliënberg, Netherlands", "cat": "address-google", "at": [6.0057, 51.13946], "km": 0.3, "src": "bag", "county": "Sint Odiliënberg"}
+{"q": "Maasstraat 109, Amsterdam", "cat": "address", "at": [4.89606, 52.3438], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "andré van der louwbrug 308 rotterdam", "cat": "address-typed", "at": [4.48944, 51.91847], "km": 0.3, "src": "bag", "county": "Rotterdam"}
+{"q": "Soetendaalseweg 44d", "cat": "address-street-only", "at": [4.4822, 51.93936], "km": 0.3, "src": "bag", "county": "Rotterdam", "top": 5}
+{"q": "5751 VT 23", "cat": "postcode-number", "at": [5.8048, 51.46149], "km": 0.3, "src": "bag", "county": "Deurne"}
+{"q": "Stationsweg 21, 4811 AX Breda, Netherlands", "cat": "address-google", "at": [4.78172, 51.59485], "km": 0.3, "src": "bag", "county": "Breda"}
+{"q": "Molenveldstraat 7, Weert", "cat": "address", "at": [5.70045, 51.25], "km": 0.3, "src": "bag", "county": "Weert"}
+{"q": "lekstraat 166a 's-gravenhage", "cat": "address-typed", "at": [4.3306, 52.07501], "km": 0.3, "src": "bag", "county": "'s-Gravenhage"}
+{"q": "Westland 6", "cat": "address-street-only", "at": [4.96476, 52.49671], "km": 0.3, "src": "bag", "county": "Purmerend", "top": 5}
+{"q": "6181 AJ 10c", "cat": "postcode-number", "at": [5.76607, 50.9466], "km": 0.3, "src": "bag", "county": "Elsloo"}
+{"q": "Nieuwe Hoondertsedijk 2, 4431 RL 's-Gravenpolder, Netherlands", "cat": "address-google", "at": [3.90571, 51.44878], "km": 0.3, "src": "bag", "county": "'s-Gravenpolder"}
+{"q": "Loevesteinlaan 803, 's-Gravenhage", "cat": "address", "at": [4.28763, 52.04532], "km": 0.3, "src": "bag", "county": "'s-Gravenhage"}
+{"q": "boergoorn 10 assen", "cat": "address-typed", "at": [6.5882, 53.01436], "km": 0.3, "src": "bag", "county": "Assen"}
+{"q": "Groene Papegaai 185", "cat": "address-street-only", "at": [4.34923, 51.41692], "km": 0.3, "src": "bag", "county": "Hoogerheide", "top": 5}
+{"q": "6641 BS 12a", "cat": "postcode-number", "at": [5.77638, 51.86019], "km": 0.3, "src": "bag", "county": "Beuningen Gld"}
+{"q": "Oude Rijn 27a, 2312 HB Leiden, Netherlands", "cat": "address-google", "at": [4.49288, 52.15945], "km": 0.3, "src": "bag", "county": "Leiden"}
+{"q": "Lovensdijkstraat 7, Breda", "cat": "address", "at": [4.7892, 51.58572], "km": 0.3, "src": "bag", "county": "Breda"}
+{"q": "begijnenstraat 28f oss", "cat": "address-typed", "at": [5.5214, 51.77032], "km": 0.3, "src": "bag", "county": "Oss"}
+{"q": "Puccinistraat 471", "cat": "address-street-only", "at": [5.07175, 51.58814], "km": 0.3, "src": "bag", "county": "Tilburg", "top": 5}
+{"q": "8391 KD 9a", "cat": "postcode-number", "at": [6.14973, 52.87572], "km": 0.3, "src": "bag", "county": "Noordwolde"}
+{"q": "Dageraadstraat 2, 1502 NT Zaandam, Netherlands", "cat": "address-google", "at": [4.82395, 52.45157], "km": 0.3, "src": "bag", "county": "Zaandam"}
+{"q": "Ververij 13, Maassluis", "cat": "address", "at": [4.25245, 51.925], "km": 0.3, "src": "bag", "county": "Maassluis"}
+{"q": "crosestein 4402 zeist", "cat": "address-typed", "at": [5.21681, 52.09328], "km": 0.3, "src": "bag", "county": "Zeist"}
+{"q": "Blaauwslaan 1", "cat": "address-street-only", "at": [6.86476, 53.24982], "km": 0.3, "src": "bag", "county": "Siddeburen", "top": 5}
+{"q": "4207 MX 7", "cat": "postcode-number", "at": [4.99564, 51.83477], "km": 0.3, "src": "bag", "county": "Gorinchem"}
+{"q": "Paus Leo XIII plein 32, 6221 VJ Maastricht, Netherlands", "cat": "address-google", "at": [5.70674, 50.84295], "km": 0.3, "src": "bag", "county": "Maastricht"}
+{"q": "Goudenregenplein 1, Spijkenisse", "cat": "address", "at": [4.33258, 51.84235], "km": 0.3, "src": "bag", "county": "Spijkenisse"}
+{"q": "alexanderlaan 31 hilversum", "cat": "address-typed", "at": [5.18805, 52.21819], "km": 0.3, "src": "bag", "county": "Hilversum"}
+{"q": "Deventerstraat 87", "cat": "address-street-only", "at": [5.97858, 52.29035], "km": 0.3, "src": "bag", "county": "Vaassen", "top": 5}
+{"q": "1432 JJ 27", "cat": "postcode-number", "at": [4.79333, 52.2757], "km": 0.3, "src": "bag", "county": "Aalsmeer"}
+{"q": "Heiveldstraat 91, 6466 AH Kerkrade, Netherlands", "cat": "address-google", "at": [6.03903, 50.8634], "km": 0.3, "src": "bag", "county": "Kerkrade"}
+{"q": "Plotinusstraat 40, Rotterdam", "cat": "address", "at": [4.52632, 51.87949], "km": 0.3, "src": "bag", "county": "Rotterdam"}
+{"q": "sinopel 11 heerhugowaard", "cat": "address-typed", "at": [4.84435, 52.68412], "km": 0.3, "src": "bag", "county": "Heerhugowaard"}
+{"q": "Molendijk 79", "cat": "address-street-only", "at": [4.37651, 51.63587], "km": 0.3, "src": "bag", "county": "Dinteloord", "top": 5}
+{"q": "6075 EX 16", "cat": "postcode-number", "at": [6.07625, 51.15629], "km": 0.3, "src": "bag", "county": "Herkenbosch"}
+{"q": "Coupletweg 56, 5245 BA Rosmalen, Netherlands", "cat": "address-google", "at": [5.35428, 51.73244], "km": 0.3, "src": "bag", "county": "Rosmalen"}
+{"q": "Lokaalspoor 11, Arnhem", "cat": "address", "at": [5.84042, 51.95968], "km": 0.3, "src": "bag", "county": "Arnhem"}
+{"q": "bavelstraat 8 dorst", "cat": "address-typed", "at": [4.85545, 51.58848], "km": 0.3, "src": "bag", "county": "Dorst"}
+{"q": "Vurehout 19", "cat": "address-street-only", "at": [4.81145, 52.44079], "km": 0.3, "src": "bag", "county": "Zaandam", "top": 5}
+{"q": "2811 XS 27", "cat": "postcode-number", "at": [4.71779, 52.04622], "km": 0.3, "src": "bag", "county": "Reeuwijk"}
+{"q": "Burgemeester Pruissingel 102a, 3131 JS Vlaardingen, Netherlands", "cat": "address-google", "at": [4.33566, 51.91225], "km": 0.3, "src": "bag", "county": "Vlaardingen"}
+{"q": "Tugelaweg 52b, Amsterdam", "cat": "address", "at": [4.92149, 52.35588], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "hermanus reyntjeslaan 61 monnickendam", "cat": "address-typed", "at": [5.04364, 52.45601], "km": 0.3, "src": "bag", "county": "Monnickendam"}
+{"q": "Nieuweweg-noord 314b", "cat": "address-street-only", "at": [5.55987, 52.04768], "km": 0.3, "src": "bag", "county": "Veenendaal", "top": 5}
+{"q": "9243 KA 11", "cat": "postcode-number", "at": [6.25198, 53.07471], "km": 0.3, "src": "bag", "county": "Bakkeveen"}
+{"q": "Ringdijk 238, 1097 AH Amsterdam, Netherlands", "cat": "address-google", "at": [4.91395, 52.34821], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "Boswinde 16, 's-Gravenhage", "cat": "address", "at": [4.36737, 52.0457], "km": 0.3, "src": "bag", "county": "'s-Gravenhage"}
+{"q": "ds. syperdapad 8 appingedam", "cat": "address-typed", "at": [6.82849, 53.32341], "km": 0.3, "src": "bag", "county": "Appingedam"}
+{"q": "Boomstede 637", "cat": "address-street-only", "at": [5.03046, 52.1213], "km": 0.3, "src": "bag", "county": "Maarssen", "top": 5}
+{"q": "3083 XP 28c", "cat": "postcode-number", "at": [4.47505, 51.8888], "km": 0.3, "src": "bag", "county": "Rotterdam"}
+{"q": "Eikebladvlinder 24, 7534 LE Enschede, Netherlands", "cat": "address-google", "at": [6.95762, 52.20997], "km": 0.3, "src": "bag", "county": "Enschede"}
+{"q": "Biezenstraat 98, Nijmegen", "cat": "address", "at": [5.84629, 51.84869], "km": 0.3, "src": "bag", "county": "Nijmegen"}
+{"q": "st. annastraat 23 breda", "cat": "address-typed", "at": [4.77779, 51.5892], "km": 0.3, "src": "bag", "county": "Breda"}
+{"q": "Klokjeslaan 78", "cat": "address-street-only", "at": [5.04222, 52.14855], "km": 0.3, "src": "bag", "county": "Maarssen", "top": 5}
+{"q": "5721 KH 53", "cat": "postcode-number", "at": [5.73964, 51.39963], "km": 0.3, "src": "bag", "county": "Asten"}
+{"q": "Apollolaan 176, 1077 BH Amsterdam, Netherlands", "cat": "address-google", "at": [4.86737, 52.35074], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "Lewedijk 15g, Nieuwdorp", "cat": "address", "at": [3.74101, 51.47303], "km": 0.3, "src": "bag", "county": "Nieuwdorp"}
+{"q": "fazantenkamp 458 maarssen", "cat": "address-typed", "at": [5.01933, 52.12862], "km": 0.3, "src": "bag", "county": "Maarssen"}
+{"q": "Bauwemalaan 14", "cat": "address-street-only", "at": [6.76787, 53.42136], "km": 0.3, "src": "bag", "county": "Roodeschool", "top": 5}
+{"q": "2134 XP 89", "cat": "postcode-number", "at": [4.64281, 52.31773], "km": 0.3, "src": "bag", "county": "Hoofddorp"}
+{"q": "Koperwieklaan 3, 3722 CB Bilthoven, Netherlands", "cat": "address-google", "at": [5.21281, 52.12971], "km": 0.3, "src": "bag", "county": "Bilthoven"}
+{"q": "Roostenlaan 119, Eindhoven", "cat": "address", "at": [5.49218, 51.41869], "km": 0.3, "src": "bag", "county": "Eindhoven"}
+{"q": "carry van bruggenweg 20 assen", "cat": "address-typed", "at": [6.51517, 53.007], "km": 0.3, "src": "bag", "county": "Assen"}
+{"q": "Jan Steenstraat 3", "cat": "address-street-only", "at": [5.24825, 52.38255], "km": 0.3, "src": "bag", "county": "Almere", "top": 5}
+{"q": "4285 TC 10", "cat": "postcode-number", "at": [4.99565, 51.8098], "km": 0.3, "src": "bag", "county": "Woudrichem"}
+{"q": "Hoogeweg 32a, 6911 KS Pannerden, Netherlands", "cat": "address-google", "at": [6.03627, 51.89544], "km": 0.3, "src": "bag", "county": "Pannerden"}
+{"q": "Stephan Hanewinkellaan 15, Nuenen", "cat": "address", "at": [5.56032, 51.47201], "km": 0.3, "src": "bag", "county": "Nuenen"}
+{"q": "nederkwartier 33 's-hertogenbosch", "cat": "address-typed", "at": [5.30414, 51.72492], "km": 0.3, "src": "bag", "county": "'s-Hertogenbosch"}
+{"q": "Ambachtstraat 5", "cat": "address-street-only", "at": [6.25597, 51.87619], "km": 0.3, "src": "bag", "county": "'s-Heerenberg", "top": 5}
+{"q": "3607 PN 683", "cat": "postcode-number", "at": [5.0152, 52.14495], "km": 0.3, "src": "bag", "county": "Maarssen"}
+{"q": "Molefinne 35, 8621 DA Heeg, Netherlands", "cat": "address-google", "at": [5.60921, 52.97192], "km": 0.3, "src": "bag", "county": "Heeg"}
+{"q": "Planetenlaan 156, Spijkenisse", "cat": "address", "at": [4.32598, 51.8418], "km": 0.3, "src": "bag", "county": "Spijkenisse"}
+{"q": "lauriestraat 3 schagen", "cat": "address-typed", "at": [4.79793, 52.78464], "km": 0.3, "src": "bag", "county": "Schagen"}
+{"q": "Engerweg 47", "cat": "address-street-only", "at": [6.06136, 50.86387], "km": 0.3, "src": "bag", "county": "Kerkrade", "top": 5}
+{"q": "3817 AE 19", "cat": "postcode-number", "at": [5.38878, 52.15153], "km": 0.3, "src": "bag", "county": "Amersfoort"}
+{"q": "Streek 60, 8464 ND Sintjohannesga, Netherlands", "cat": "address-google", "at": [5.86209, 52.93457], "km": 0.3, "src": "bag", "county": "Sintjohannesga"}
+{"q": "Marathonstraat 11, Bergen op Zoom", "cat": "address", "at": [4.30324, 51.48159], "km": 0.3, "src": "bag", "county": "Bergen op Zoom"}
+{"q": "nieuwe stationsstraat 23a ede", "cat": "address-typed", "at": [5.66893, 52.04306], "km": 0.3, "src": "bag", "county": "Ede"}
+{"q": "Kievitsweg 34", "cat": "address-street-only", "at": [5.96229, 52.19908], "km": 0.3, "src": "bag", "county": "Apeldoorn", "top": 5}
+{"q": "5528 CH 7", "cat": "postcode-number", "at": [5.26342, 51.39992], "km": 0.3, "src": "bag", "county": "Hoogeloon"}
+{"q": "Laan van Kronenburg 2a, 1183 AS Amstelveen, Netherlands", "cat": "address-google", "at": [4.87879, 52.31932], "km": 0.3, "src": "bag", "county": "Amstelveen"}
+{"q": "Venenlaan 118, Hoorn", "cat": "address", "at": [5.07155, 52.6433], "km": 0.3, "src": "bag", "county": "Hoorn"}
+{"q": "rudyard kipling-erf 163 dordrecht", "cat": "address-typed", "at": [4.72168, 51.80055], "km": 0.3, "src": "bag", "county": "Dordrecht"}
+{"q": "Halvemaanstraat 5", "cat": "address-street-only", "at": [5.29799, 51.69292], "km": 0.3, "src": "bag", "county": "'s-Hertogenbosch", "top": 5}
+{"q": "7634 PK 10", "cat": "postcode-number", "at": [6.94421, 52.39864], "km": 0.3, "src": "bag", "county": "Tilligte"}
+{"q": "Sporenweide 15, 4824 ES Breda, Netherlands", "cat": "address-google", "at": [4.74851, 51.61072], "km": 0.3, "src": "bag", "county": "Breda"}
+{"q": "Alberickstraat 171, Venlo", "cat": "address", "at": [6.13676, 51.37393], "km": 0.3, "src": "bag", "county": "Venlo"}
+{"q": "orkaan 18 de meern", "cat": "address-typed", "at": [5.02942, 52.08747], "km": 0.3, "src": "bag", "county": "De Meern"}
+{"q": "Assendelftstraat 27c", "cat": "address-street-only", "at": [4.30429, 52.07576], "km": 0.3, "src": "bag", "county": "'s-Gravenhage", "top": 5}
+{"q": "6821 AG 49", "cat": "postcode-number", "at": [5.91134, 51.98762], "km": 0.3, "src": "bag", "county": "Arnhem"}
+{"q": "Hexelseweg 100, 7688 RZ Daarle, Netherlands", "cat": "address-google", "at": [6.55717, 52.41561], "km": 0.3, "src": "bag", "county": "Daarle"}
+{"q": "Graadt van Roggenweg 83, Utrecht", "cat": "address", "at": [5.09927, 52.08641], "km": 0.3, "src": "bag", "county": "Utrecht"}
+{"q": "begoniapad 13 valkenswaard", "cat": "address-typed", "at": [5.43134, 51.34665], "km": 0.3, "src": "bag", "county": "Valkenswaard"}
+{"q": "Eendrachtstraat 8", "cat": "address-street-only", "at": [6.1895, 52.7], "km": 0.3, "src": "bag", "county": "Meppel", "top": 5}
+{"q": "4464 BP 26", "cat": "postcode-number", "at": [3.90665, 51.51493], "km": 0.3, "src": "bag", "county": "Goes"}
+{"q": "Peizerweg 10, 9726 JH Groningen, Netherlands", "cat": "address-google", "at": [6.55472, 53.21176], "km": 0.3, "src": "bag", "county": "Groningen"}
+{"q": "Catharina van Rennesstraat 8a, 's-Gravenhage", "cat": "address", "at": [4.23728, 52.0612], "km": 0.3, "src": "bag", "county": "'s-Gravenhage"}
+{"q": "zieseniskade 9 amsterdam", "cat": "address-typed", "at": [4.88527, 52.36215], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "Wilgenlaan 18", "cat": "address-street-only", "at": [4.09694, 51.74344], "km": 0.3, "src": "bag", "county": "Dirksland", "top": 5}
+{"q": "4181 BN 8a", "cat": "postcode-number", "at": [5.25614, 51.83072], "km": 0.3, "src": "bag", "county": "Waardenburg"}
+{"q": "Gladiolenweg 18, 5915 EZ Venlo, Netherlands", "cat": "address-google", "at": [6.19021, 51.35867], "km": 0.3, "src": "bag", "county": "Venlo"}
+{"q": "Kanunnikensven 21, Eindhoven", "cat": "address", "at": [5.51223, 51.41747], "km": 0.3, "src": "bag", "county": "Eindhoven"}
+{"q": "achlumerdijk 65 harlingen", "cat": "address-typed", "at": [5.43803, 53.16409], "km": 0.3, "src": "bag", "county": "Harlingen"}
+{"q": "Prof. Lorentzlaan 28", "cat": "address-street-only", "at": [4.77915, 51.82236], "km": 0.3, "src": "bag", "county": "Sliedrecht", "top": 5}
+{"q": "7511 LM 2", "cat": "postcode-number", "at": [6.90822, 52.22316], "km": 0.3, "src": "bag", "county": "Enschede"}
+{"q": "Hessenweg 151, 6741 JP Lunteren, Netherlands", "cat": "address-google", "at": [5.60894, 52.12467], "km": 0.3, "src": "bag", "county": "Lunteren"}
+{"q": "Nesdijk 51, Bergen (NH)", "cat": "address", "at": [4.70457, 52.66064], "km": 0.3, "src": "bag", "county": "Bergen (NH)"}
+{"q": "botswanastraat 41 delft", "cat": "address-typed", "at": [4.33798, 51.98015], "km": 0.3, "src": "bag", "county": "Delft"}
+{"q": "de Eik 70", "cat": "address-street-only", "at": [4.1465, 51.82966], "km": 0.3, "src": "bag", "county": "Hellevoetsluis", "top": 5}
+{"q": "2408 TA 18", "cat": "postcode-number", "at": [4.65082, 52.11773], "km": 0.3, "src": "bag", "county": "Alphen aan den Rijn"}
+{"q": "Grasweg 3c, 1031 HW Amsterdam, Netherlands", "cat": "address-google", "at": [4.90304, 52.38821], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "Emmakade 104, Leeuwarden", "cat": "address", "at": [5.81116, 53.19953], "km": 0.3, "src": "bag", "county": "Leeuwarden"}
+{"q": "rosmolen 8 ridderkerk", "cat": "address-typed", "at": [4.61711, 51.86583], "km": 0.3, "src": "bag", "county": "Ridderkerk"}
+{"q": "Op de Bos 35", "cat": "address-street-only", "at": [5.70657, 50.89476], "km": 0.3, "src": "bag", "county": "Maastricht", "top": 5}
+{"q": "1325 KE 1", "cat": "postcode-number", "at": [5.23421, 52.37132], "km": 0.3, "src": "bag", "county": "Almere"}
+{"q": "Roemer Visscherstraat 3, 4873 AV Etten-Leur, Netherlands", "cat": "address-google", "at": [4.64192, 51.56709], "km": 0.3, "src": "bag", "county": "Etten-Leur"}
+{"q": "Molenweg 14, Haulerwijk", "cat": "address", "at": [6.32901, 53.06433], "km": 0.3, "src": "bag", "county": "Haulerwijk"}
+{"q": "pauwenkamp 11 haaften", "cat": "address-typed", "at": [5.20701, 51.81818], "km": 0.3, "src": "bag", "county": "Haaften"}
+{"q": "Hoge Nieuwstraat 99", "cat": "address-street-only", "at": [4.66239, 51.8162], "km": 0.3, "src": "bag", "county": "Dordrecht", "top": 5}
+{"q": "9472 RN 4", "cat": "postcode-number", "at": [6.69943, 53.07911], "km": 0.3, "src": "bag", "county": "Zuidlaren"}
+{"q": "Groenestein 28, 2394 AW Hazerswoude-Rijndijk, Netherlands", "cat": "address-google", "at": [4.55524, 52.13216], "km": 0.3, "src": "bag", "county": "Hazerswoude-Rijndijk"}
+{"q": "Spoorstokstraat 30, Purmerend", "cat": "address", "at": [4.98337, 52.5083], "km": 0.3, "src": "bag", "county": "Purmerend"}
+{"q": "kleine kromme elleboog 11c groningen", "cat": "address-typed", "at": [6.5617, 53.21852], "km": 0.3, "src": "bag", "county": "Groningen"}
+{"q": "Keerenderkerkweg 21", "cat": "address-street-only", "at": [5.76136, 50.96506], "km": 0.3, "src": "bag", "county": "Stein", "top": 5}
+{"q": "3739 NB 32", "cat": "postcode-number", "at": [5.16853, 52.17828], "km": 0.3, "src": "bag", "county": "Hollandsche Rading"}
+{"q": "Zuiderparklaan 32, 3404 DA IJsselstein, Netherlands", "cat": "address-google", "at": [5.03632, 52.00771], "km": 0.3, "src": "bag", "county": "IJsselstein"}
+{"q": "Flemingstraat 31, Heerhugowaard", "cat": "address", "at": [4.83063, 52.69501], "km": 0.3, "src": "bag", "county": "Heerhugowaard"}
+{"q": "baarsjesweg 139b amsterdam", "cat": "address-typed", "at": [4.86318, 52.36874], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "Gemondseweg 4", "cat": "address-street-only", "at": [5.42464, 51.62049], "km": 0.3, "src": "bag", "county": "Schijndel", "top": 5}
+{"q": "9244 EK 30", "cat": "postcode-number", "at": [6.07723, 53.05759], "km": 0.3, "src": "bag", "county": "Beetsterzwaag"}
+{"q": "IJssellaan 68, 6826 DW Arnhem, Netherlands", "cat": "address-google", "at": [5.944, 51.9825], "km": 0.3, "src": "bag", "county": "Arnhem"}
+{"q": "Berkenstraat 5, 's-Hertogenbosch", "cat": "address", "at": [5.32513, 51.69379], "km": 0.3, "src": "bag", "county": "'s-Hertogenbosch"}
+{"q": "prins hendrikkade 170 amsterdam", "cat": "address-typed", "at": [4.90959, 52.37185], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "Rietdekkershof 28", "cat": "address-street-only", "at": [6.96786, 52.74713], "km": 0.3, "src": "bag", "county": "Nieuw-Dordrecht", "top": 5}
+{"q": "5224 JH 13", "cat": "postcode-number", "at": [5.25686, 51.69975], "km": 0.3, "src": "bag", "county": "'s-Hertogenbosch"}
+{"q": "Stationsweg 5, 3764 CJ Soest, Netherlands", "cat": "address-google", "at": [5.31087, 52.1732], "km": 0.3, "src": "bag", "county": "Soest"}
+{"q": "Kraaipanstraat 74, Amsterdam", "cat": "address", "at": [4.91753, 52.35141], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "straat van gibraltar 168 amersfoort", "cat": "address-typed", "at": [5.42347, 52.1905], "km": 0.3, "src": "bag", "county": "Amersfoort"}
+{"q": "Beneluxlaan 319", "cat": "address-street-only", "at": [4.67802, 52.49535], "km": 0.3, "src": "bag", "county": "Heemskerk", "top": 5}
+{"q": "5653 HD 196", "cat": "postcode-number", "at": [5.44912, 51.42164], "km": 0.3, "src": "bag", "county": "Eindhoven"}
+{"q": "Terbregse Rechter Rottekade 103, 3055 XC Rotterdam, Netherlands", "cat": "address-google", "at": [4.51549, 51.95377], "km": 0.3, "src": "bag", "county": "Rotterdam"}
+{"q": "Pinksterbloemplein 19, 's-Gravenhage", "cat": "address", "at": [4.24115, 52.06716], "km": 0.3, "src": "bag", "county": "'s-Gravenhage"}
+{"q": "dokter w.m. blomsingel 27 krimpen aan den ijssel", "cat": "address-typed", "at": [4.59286, 51.92044], "km": 0.3, "src": "bag", "county": "Krimpen aan den IJssel"}
+{"q": "Grebbewijk 8", "cat": "address-street-only", "at": [5.43603, 52.1303], "km": 0.3, "src": "bag", "county": "Leusden", "top": 5}
+{"q": "9205 CA 6", "cat": "postcode-number", "at": [6.05442, 53.09477], "km": 0.3, "src": "bag", "county": "Drachten"}
+{"q": "Belle van Zuylenstraat 17, 6836 PX Arnhem, Netherlands", "cat": "address-google", "at": [5.88968, 51.94117], "km": 0.3, "src": "bag", "county": "Arnhem"}
+{"q": "Esdoorn 9, Maassluis", "cat": "address", "at": [4.25445, 51.93004], "km": 0.3, "src": "bag", "county": "Maassluis"}
+{"q": "langerekse leij 15 rijen", "cat": "address-typed", "at": [4.92919, 51.59704], "km": 0.3, "src": "bag", "county": "Rijen"}
+{"q": "Jaarlastins 43", "cat": "address-street-only", "at": [5.84491, 53.20722], "km": 0.3, "src": "bag", "county": "Leeuwarden", "top": 5}
+{"q": "6181 KS 7", "cat": "postcode-number", "at": [5.76672, 50.955], "km": 0.3, "src": "bag", "county": "Elsloo"}
+{"q": "Vondelstraat 7, 3131 WT Vlaardingen, Netherlands", "cat": "address-google", "at": [4.33744, 51.91085], "km": 0.3, "src": "bag", "county": "Vlaardingen"}
+{"q": "Prins Hendriklaan 101, Utrecht", "cat": "address", "at": [5.14714, 52.08511], "km": 0.3, "src": "bag", "county": "Utrecht"}
+{"q": "1e terralaan 16 capelle aan den ijssel", "cat": "address-typed", "at": [4.54836, 51.91644], "km": 0.3, "src": "bag", "county": "Capelle aan den IJssel"}
+{"q": "Rijksstraatweg 31", "cat": "address-street-only", "at": [4.48716, 52.20674], "km": 0.3, "src": "bag", "county": "Sassenheim", "top": 5}
+{"q": "2903 CE 42", "cat": "postcode-number", "at": [4.59644, 51.92713], "km": 0.3, "src": "bag", "county": "Capelle aan den IJssel"}
+{"q": "Prins Clausstraat 10, 3281 XW Numansdorp, Netherlands", "cat": "address-google", "at": [4.43453, 51.72841], "km": 0.3, "src": "bag", "county": "Numansdorp"}
+{"q": "Cremerstraat 188, Utrecht", "cat": "address", "at": [5.09841, 52.09592], "km": 0.3, "src": "bag", "county": "Utrecht"}
+{"q": "oranjelaan 111 't veld", "cat": "address-typed", "at": [4.85723, 52.73967], "km": 0.3, "src": "bag", "county": "'t Veld"}
+{"q": "Limbrichterstraat 42a", "cat": "address-street-only", "at": [5.8682, 50.99809], "km": 0.3, "src": "bag", "county": "Sittard", "top": 5}
+{"q": "7574 ZX 5", "cat": "postcode-number", "at": [6.93187, 52.30268], "km": 0.3, "src": "bag", "county": "Oldenzaal"}
+{"q": "De La Sallestraat 17, 5384 NK Heesch, Netherlands", "cat": "address-google", "at": [5.52067, 51.73526], "km": 0.3, "src": "bag", "county": "Heesch"}
+{"q": "Keizersgracht 58a, Amsterdam", "cat": "address", "at": [4.8882, 52.37828], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "jacob catsstraat 19 almere", "cat": "address-typed", "at": [5.17403, 52.35904], "km": 0.3, "src": "bag", "county": "Almere"}
+{"q": "Hoge Zijdeweg 50", "cat": "address-street-only", "at": [5.76265, 51.44551], "km": 0.3, "src": "bag", "county": "Vlierden", "top": 5}
+{"q": "1445 DB 136", "cat": "postcode-number", "at": [4.97826, 52.49834], "km": 0.3, "src": "bag", "county": "Purmerend"}
+{"q": "Hartenstraat 6, 1781 TB Den Helder, Netherlands", "cat": "address-google", "at": [4.77025, 52.95548], "km": 0.3, "src": "bag", "county": "Den Helder"}
+{"q": "Dokter de Boerstraat 20, Oostzaan", "cat": "address", "at": [4.87624, 52.44422], "km": 0.3, "src": "bag", "county": "Oostzaan"}
+{"q": "koopvaardersplantsoen 5 amsterdam", "cat": "address-typed", "at": [4.91573, 52.40568], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "Woestduinstraat 73", "cat": "address-street-only", "at": [4.84801, 52.35247], "km": 0.3, "src": "bag", "county": "Amsterdam", "top": 5}
+{"q": "5864 BE 4", "cat": "postcode-number", "at": [6.08423, 51.51506], "km": 0.3, "src": "bag", "county": "Meerlo"}
+{"q": "J.H. Hisgenpad 688, 1025 WK Amsterdam, Netherlands", "cat": "address-google", "at": [4.92689, 52.39962], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "Dr. Lelykade 34f, 's-Gravenhage", "cat": "address", "at": [4.27179, 52.099], "km": 0.3, "src": "bag", "county": "'s-Gravenhage"}
+{"q": "pieter doelmanstraat 7 alphen aan den rijn", "cat": "address-typed", "at": [4.66197, 52.1289], "km": 0.3, "src": "bag", "county": "Alphen aan den Rijn"}
+{"q": "De Wan 10", "cat": "address-street-only", "at": [6.03768, 52.38166], "km": 0.3, "src": "bag", "county": "Heerde", "top": 5}
+{"q": "9301 KN 11", "cat": "postcode-number", "at": [6.43891, 53.13936], "km": 0.3, "src": "bag", "county": "Roden"}
+{"q": "Houtzagersstraat 15, 9724 CV Groningen, Netherlands", "cat": "address-google", "at": [6.57745, 53.21316], "km": 0.3, "src": "bag", "county": "Groningen"}
+{"q": "Loverstraat 5, Nederweert", "cat": "address", "at": [5.74614, 51.28301], "km": 0.3, "src": "bag", "county": "Nederweert"}
+{"q": "koopmansstraat 1 rijswijk", "cat": "address-typed", "at": [4.33754, 52.04461], "km": 0.3, "src": "bag", "county": "Rijswijk"}
+{"q": "Sneeuwjacht 14", "cat": "address-street-only", "at": [5.85779, 51.92623], "km": 0.3, "src": "bag", "county": "Elst", "top": 5}
+{"q": "6321 BA 1a", "cat": "postcode-number", "at": [5.89954, 50.83072], "km": 0.3, "src": "bag", "county": "Wijlre"}
+{"q": "Oosterkade 8, 8911 KG Leeuwarden, Netherlands", "cat": "address-google", "at": [5.80267, 53.20239], "km": 0.3, "src": "bag", "county": "Leeuwarden"}
+{"q": "Renkumlaan 89, Tilburg", "cat": "address", "at": [4.9822, 51.58659], "km": 0.3, "src": "bag", "county": "Tilburg"}
+{"q": "sjees 23 hoorn", "cat": "address-typed", "at": [5.05939, 52.65428], "km": 0.3, "src": "bag", "county": "Hoorn"}
+{"q": "Prinsengracht 257", "cat": "address-street-only", "at": [4.88422, 52.37544], "km": 0.3, "src": "bag", "county": "Amsterdam", "top": 5}
+{"q": "1851 BB 79", "cat": "postcode-number", "at": [4.71466, 52.60589], "km": 0.3, "src": "bag", "county": "Heiloo"}
+{"q": "Jan Lutmastraat 33c, 2871 WL Schoonhoven, Netherlands", "cat": "address-google", "at": [4.84653, 51.95351], "km": 0.3, "src": "bag", "county": "Schoonhoven"}
+{"q": "De Riethof 30, Giessen", "cat": "address", "at": [5.03059, 51.7881], "km": 0.3, "src": "bag", "county": "Giessen"}
+{"q": "kepplerstraat 42 schiedam", "cat": "address-typed", "at": [4.40612, 51.91632], "km": 0.3, "src": "bag", "county": "Schiedam"}
+{"q": "Boerhaavelaan 198f", "cat": "address-street-only", "at": [4.48594, 52.1719], "km": 0.3, "src": "bag", "county": "Leiden", "top": 5}
+{"q": "1011 DD 83", "cat": "postcode-number", "at": [4.90662, 52.37646], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "Jan van Polanenstraat 92, 1962 XD Heemskerk, Netherlands", "cat": "address-google", "at": [4.67906, 52.50559], "km": 0.3, "src": "bag", "county": "Heemskerk"}
+{"q": "Hoogeweg 68, Groningen", "cat": "address", "at": [6.52532, 53.23716], "km": 0.3, "src": "bag", "county": "Groningen"}
+{"q": "bannerheerstraat 19 zeddam", "cat": "address-typed", "at": [6.26122, 51.89927], "km": 0.3, "src": "bag", "county": "Zeddam"}
+{"q": "Rietmees 60", "cat": "address-street-only", "at": [6.89843, 52.74485], "km": 0.3, "src": "bag", "county": "Emmen", "top": 5}
+{"q": "2133 DX 324", "cat": "postcode-number", "at": [4.67027, 52.30986], "km": 0.3, "src": "bag", "county": "Hoofddorp"}
+{"q": "Burgemeester Coenegrachtstraat 12, 5922 BK Venlo, Netherlands", "cat": "address-google", "at": [6.14171, 51.37344], "km": 0.3, "src": "bag", "county": "Venlo"}
+{"q": "van Arembergelaan 177, Voorburg", "cat": "address", "at": [4.34936, 52.07452], "km": 0.3, "src": "bag", "county": "Voorburg"}
+{"q": "jan steenstraat 14 hardenberg", "cat": "address-typed", "at": [6.60788, 52.56783], "km": 0.3, "src": "bag", "county": "Hardenberg"}
+{"q": "Vechtstraat 22", "cat": "address-street-only", "at": [4.57943, 51.89376], "km": 0.3, "src": "bag", "county": "Ridderkerk", "top": 5}
+{"q": "2641 XL 32", "cat": "postcode-number", "at": [4.42464, 52.02724], "km": 0.3, "src": "bag", "county": "Pijnacker"}
+{"q": "Ophelialaan 83, 1431 HB Aalsmeer, Netherlands", "cat": "address-google", "at": [4.75875, 52.26343], "km": 0.3, "src": "bag", "county": "Aalsmeer"}
+{"q": "Louise Kerlinghof 52, Heerhugowaard", "cat": "address", "at": [4.82345, 52.64374], "km": 0.3, "src": "bag", "county": "Heerhugowaard"}
+{"q": "plevier 19 staphorst", "cat": "address-typed", "at": [6.21341, 52.63692], "km": 0.3, "src": "bag", "county": "Staphorst"}
+{"q": "Lekstroom 56", "cat": "address-street-only", "at": [4.54447, 52.06175], "km": 0.3, "src": "bag", "county": "Zoetermeer", "top": 5}
+{"q": "3607 HS 307", "cat": "postcode-number", "at": [5.01668, 52.13347], "km": 0.3, "src": "bag", "county": "Maarssen"}
+{"q": "Pienemanstraat 21, 6717 WC Ede, Netherlands", "cat": "address-google", "at": [5.66058, 52.01807], "km": 0.3, "src": "bag", "county": "Ede"}
+{"q": "Anne Franklaan 389, Purmerend", "cat": "address", "at": [4.97146, 52.50923], "km": 0.3, "src": "bag", "county": "Purmerend"}
+{"q": "lekstraat 8 leiden", "cat": "address-typed", "at": [4.51782, 52.1537], "km": 0.3, "src": "bag", "county": "Leiden"}
+{"q": "Bilderdijklaan 61", "cat": "address-street-only", "at": [4.82746, 52.24319], "km": 0.3, "src": "bag", "county": "Uithoorn", "top": 5}
+{"q": "7905 HP 33", "cat": "postcode-number", "at": [6.4976, 52.71716], "km": 0.3, "src": "bag", "county": "Hoogeveen"}
+{"q": "Gouwe 84, 1703 HR Heerhugowaard, Netherlands", "cat": "address-google", "at": [4.8304, 52.65274], "km": 0.3, "src": "bag", "county": "Heerhugowaard"}
+{"q": "Burgemeester Krollaan 94, Helmond", "cat": "address", "at": [5.62346, 51.46769], "km": 0.3, "src": "bag", "county": "Helmond"}
+{"q": "huidekoperstraat 16 amsterdam", "cat": "address-typed", "at": [4.89735, 52.35966], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "Verlengde Asserstraat 69", "cat": "address-street-only", "at": [6.74904, 53.00082], "km": 0.3, "src": "bag", "county": "Gieten", "top": 5}
+{"q": "1328 CK 122", "cat": "postcode-number", "at": [5.26211, 52.38086], "km": 0.3, "src": "bag", "county": "Almere"}
+{"q": "Groenhof 19, 6715 EM Ede, Netherlands", "cat": "address-google", "at": [5.63241, 52.04488], "km": 0.3, "src": "bag", "county": "Ede"}
+{"q": "Johanna van Vlaanderenstraat 25, Helmond", "cat": "address", "at": [5.63942, 51.45812], "km": 0.3, "src": "bag", "county": "Helmond"}
+{"q": "hoofdstraat 63 gorredijk", "cat": "address-typed", "at": [6.06307, 53.00155], "km": 0.3, "src": "bag", "county": "Gorredijk"}
+{"q": "Prof. Einthovenstraat 23", "cat": "address-street-only", "at": [5.93688, 50.92158], "km": 0.3, "src": "bag", "county": "Hoensbroek", "top": 5}
+{"q": "8441 HB 21", "cat": "postcode-number", "at": [5.92273, 52.96774], "km": 0.3, "src": "bag", "county": "Heerenveen"}
+{"q": "Leeuwerikstraat 57, 9201 SP Drachten, Netherlands", "cat": "address-google", "at": [6.10479, 53.11062], "km": 0.3, "src": "bag", "county": "Drachten"}
+{"q": "Grevinckstraat 25, Nijmegen", "cat": "address", "at": [5.87317, 51.82495], "km": 0.3, "src": "bag", "county": "Nijmegen"}
+{"q": "nachtegaallaantje 1 esch", "cat": "address-typed", "at": [5.30529, 51.61285], "km": 0.3, "src": "bag", "county": "Esch"}
+{"q": "Lorentzstraat 49", "cat": "address-street-only", "at": [4.54568, 52.37945], "km": 0.3, "src": "bag", "county": "Zandvoort", "top": 5}
+{"q": "4826 CX 20", "cat": "postcode-number", "at": [4.7827, 51.61089], "km": 0.3, "src": "bag", "county": "Breda"}
+{"q": "Het Haagje 178, 7906 AE Hoogeveen, Netherlands", "cat": "address-google", "at": [6.48762, 52.72062], "km": 0.3, "src": "bag", "county": "Hoogeveen"}
+{"q": "Koningstraat 91, Rosmalen", "cat": "address", "at": [5.36775, 51.7158], "km": 0.3, "src": "bag", "county": "Rosmalen"}
+{"q": "kluutstraat 40 hellevoetsluis", "cat": "address-typed", "at": [4.12437, 51.83495], "km": 0.3, "src": "bag", "county": "Hellevoetsluis"}
+{"q": "Gerststraat 5", "cat": "address-street-only", "at": [6.50657, 52.23875], "km": 0.3, "src": "bag", "county": "Markelo", "top": 5}
+{"q": "3812 CM 184", "cat": "postcode-number", "at": [5.37436, 52.15898], "km": 0.3, "src": "bag", "county": "Amersfoort"}
+{"q": "Wissel 6, 1431 LP Aalsmeer, Netherlands", "cat": "address-google", "at": [4.75958, 52.26731], "km": 0.3, "src": "bag", "county": "Aalsmeer"}
+{"q": "Rijdersstraat 27, 't Veld", "cat": "address", "at": [4.85373, 52.73694], "km": 0.3, "src": "bag", "county": "'t Veld"}
+{"q": "noordersingel 59 voorthuizen", "cat": "address-typed", "at": [5.6003, 52.19093], "km": 0.3, "src": "bag", "county": "Voorthuizen"}
+{"q": "Dukatenburg 82b", "cat": "address-street-only", "at": [5.07873, 52.04086], "km": 0.3, "src": "bag", "county": "Nieuwegein", "top": 5}
+{"q": "2964 BW 8", "cat": "postcode-number", "at": [4.81898, 51.92412], "km": 0.3, "src": "bag", "county": "Groot-Ammers"}
+{"q": "Beukenhof 47, 8212 EG Lelystad, Netherlands", "cat": "address-google", "at": [5.50093, 52.50935], "km": 0.3, "src": "bag", "county": "Lelystad"}
+{"q": "Luit 6, Zevenaar", "cat": "address", "at": [6.05766, 51.93465], "km": 0.3, "src": "bag", "county": "Zevenaar"}
+{"q": "barneveldseweg 76 lunteren", "cat": "address-typed", "at": [5.60586, 52.11217], "km": 0.3, "src": "bag", "county": "Lunteren"}
+{"q": "Van Speijkstraat 135", "cat": "address-street-only", "at": [4.29136, 52.0825], "km": 0.3, "src": "bag", "county": "'s-Gravenhage", "top": 5}
+{"q": "1781 BW 33", "cat": "postcode-number", "at": [4.76791, 52.96282], "km": 0.3, "src": "bag", "county": "Den Helder"}
+{"q": "Sterappel 10, 8121 LC Olst, Netherlands", "cat": "address-google", "at": [6.10979, 52.3298], "km": 0.3, "src": "bag", "county": "Olst"}
+{"q": "Dross de Sauvetstraat 2, Elsloo", "cat": "address", "at": [5.76649, 50.95199], "km": 0.3, "src": "bag", "county": "Elsloo"}
+{"q": "schutterlaan 55 hengelo", "cat": "address-typed", "at": [6.81457, 52.26496], "km": 0.3, "src": "bag", "county": "Hengelo"}
+{"q": "Engelenland 1", "cat": "address-street-only", "at": [5.97828, 51.94373], "km": 0.3, "src": "bag", "county": "Westervoort", "top": 5}
+{"q": "1948 DA 69", "cat": "postcode-number", "at": [4.68962, 52.49068], "km": 0.3, "src": "bag", "county": "Beverwijk"}
+{"q": "Frans Halsstraat 14, 7141 XM Groenlo, Netherlands", "cat": "address-google", "at": [6.60379, 52.0431], "km": 0.3, "src": "bag", "county": "Groenlo"}
+{"q": "Dotterbloemstraat 51, Assen", "cat": "address", "at": [6.57988, 52.98768], "km": 0.3, "src": "bag", "county": "Assen"}
+{"q": "prins hendrikstraat 64b gouda", "cat": "address-typed", "at": [4.70321, 52.00865], "km": 0.3, "src": "bag", "county": "Gouda"}
+{"q": "Breewijd 36", "cat": "address-street-only", "at": [5.66098, 53.04383], "km": 0.3, "src": "bag", "county": "Sneek", "top": 5}
+{"q": "2201 KD 56", "cat": "postcode-number", "at": [4.44713, 52.23701], "km": 0.3, "src": "bag", "county": "Noordwijk"}
+{"q": "Reigershof 40, 2872 BH Schoonhoven, Netherlands", "cat": "address-google", "at": [4.87401, 51.94463], "km": 0.3, "src": "bag", "county": "Schoonhoven"}
+{"q": "Kloosterstraat 33, Grubbenvorst", "cat": "address", "at": [6.14362, 51.42076], "km": 0.3, "src": "bag", "county": "Grubbenvorst"}
+{"q": "zuidlarenstraat 70 's-gravenhage", "cat": "address-typed", "at": [4.26622, 52.04981], "km": 0.3, "src": "bag", "county": "'s-Gravenhage"}
+{"q": "Boeg 11", "cat": "address-street-only", "at": [7.00162, 52.71735], "km": 0.3, "src": "bag", "county": "Klazienaveen", "top": 5}
+{"q": "6041 TH 44", "cat": "postcode-number", "at": [5.98585, 51.19825], "km": 0.3, "src": "bag", "county": "Roermond"}
+{"q": "De Brink 2a, 7095 AD De Heurne, Netherlands", "cat": "address-google", "at": [6.4924, 51.8755], "km": 0.3, "src": "bag", "county": "De Heurne"}
+{"q": "Achterdijk 34a, Purmerend", "cat": "address", "at": [4.95002, 52.50909], "km": 0.3, "src": "bag", "county": "Purmerend"}
+{"q": "troelstralaan 33 heemstede", "cat": "address-typed", "at": [4.61311, 52.33076], "km": 0.3, "src": "bag", "county": "Heemstede"}
+{"q": "Doelstraat 1653", "cat": "address-street-only", "at": [4.47914, 51.92389], "km": 0.3, "src": "bag", "county": "Rotterdam", "top": 5}
+{"q": "5741 MV 10", "cat": "postcode-number", "at": [5.63883, 51.52277], "km": 0.3, "src": "bag", "county": "Beek en Donk"}
+{"q": "Roomtuintjes 229, 1093 TD Amsterdam, Netherlands", "cat": "address-google", "at": [4.92894, 52.36526], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "Germanenlaan 33, Apeldoorn", "cat": "address", "at": [5.93248, 52.20375], "km": 0.3, "src": "bag", "county": "Apeldoorn"}
+{"q": "bergerweg 25k horn", "cat": "address-typed", "at": [5.92829, 51.20765], "km": 0.3, "src": "bag", "county": "Horn"}
+{"q": "Boerenhoek 88", "cat": "address-street-only", "at": [4.36327, 51.86147], "km": 0.3, "src": "bag", "county": "Hoogvliet Rotterdam", "top": 5}
+{"q": "5275 LK 38", "cat": "postcode-number", "at": [5.37272, 51.66977], "km": 0.3, "src": "bag", "county": "Den Dungen"}
+{"q": "Matlingeweg 15, 3044 EV Rotterdam, Netherlands", "cat": "address-google", "at": [4.41098, 51.93568], "km": 0.3, "src": "bag", "county": "Rotterdam"}
+{"q": "Capricciostraat 2, Almere", "cat": "address", "at": [5.18739, 52.37783], "km": 0.3, "src": "bag", "county": "Almere"}
+{"q": "molenpad 2 aalsmeer", "cat": "address-typed", "at": [4.74438, 52.26972], "km": 0.3, "src": "bag", "county": "Aalsmeer"}
+{"q": "Snekerstraat 48", "cat": "address-street-only", "at": [5.53156, 53.06071], "km": 0.3, "src": "bag", "county": "Bolsward", "top": 5}
+{"q": "5754 AB 26a", "cat": "postcode-number", "at": [5.83125, 51.45121], "km": 0.3, "src": "bag", "county": "Deurne"}
+{"q": "Palestrinalaan 7, 3723 KM Bilthoven, Netherlands", "cat": "address-google", "at": [5.22079, 52.13677], "km": 0.3, "src": "bag", "county": "Bilthoven"}
+{"q": "Midden-Eng 11, Bennekom", "cat": "address", "at": [5.67828, 51.99542], "km": 0.3, "src": "bag", "county": "Bennekom"}
+{"q": "cremerplein 28 haarlem", "cat": "address-typed", "at": [4.65732, 52.3799], "km": 0.3, "src": "bag", "county": "Haarlem"}
+{"q": "Graaf Ottostraat 11", "cat": "address-street-only", "at": [5.8327, 52.44253], "km": 0.3, "src": "bag", "county": "Elburg", "top": 5}
+{"q": "2531 SG 60", "cat": "postcode-number", "at": [4.30668, 52.05653], "km": 0.3, "src": "bag", "county": "'s-Gravenhage"}
+{"q": "Bosmuis 24, 1422 WP Uithoorn, Netherlands", "cat": "address-google", "at": [4.80674, 52.24995], "km": 0.3, "src": "bag", "county": "Uithoorn"}
+{"q": "Groene Akker 17, Eindhoven", "cat": "address", "at": [5.4562, 51.43971], "km": 0.3, "src": "bag", "county": "Eindhoven"}
+{"q": "korte groningerweg 5 foxhol", "cat": "address-typed", "at": [6.71673, 53.17202], "km": 0.3, "src": "bag", "county": "Foxhol"}
+{"q": "Dahliastraat 16", "cat": "address-street-only", "at": [5.85354, 51.78552], "km": 0.3, "src": "bag", "county": "Malden", "top": 5}
+{"q": "2565 BB 53", "cat": "postcode-number", "at": [4.25395, 52.07707], "km": 0.3, "src": "bag", "county": "'s-Gravenhage"}
+{"q": "Vondelstraat 19, 1321 VV Almere, Netherlands", "cat": "address-google", "at": [5.17591, 52.36017], "km": 0.3, "src": "bag", "county": "Almere"}
+{"q": "Ooijenseweg 14, Blitterswijck", "cat": "address", "at": [6.10742, 51.52465], "km": 0.3, "src": "bag", "county": "Blitterswijck"}
+{"q": "boerkist 11 meppel", "cat": "address-typed", "at": [6.22297, 52.70066], "km": 0.3, "src": "bag", "county": "Meppel"}
+{"q": "Watermunt 4", "cat": "address-street-only", "at": [6.16889, 52.68161], "km": 0.3, "src": "bag", "county": "Meppel", "top": 5}
+{"q": "4417 BJ 39", "cat": "postcode-number", "at": [4.00532, 51.45214], "km": 0.3, "src": "bag", "county": "Hansweert"}
+{"q": "Kamerlingh Onnesstraat 87, 2984 ED Ridderkerk, Netherlands", "cat": "address-google", "at": [4.62241, 51.86687], "km": 0.3, "src": "bag", "county": "Ridderkerk"}
+{"q": "H.J.A. Hovens Grevestraat 17, Almere", "cat": "address", "at": [5.25412, 52.39847], "km": 0.3, "src": "bag", "county": "Almere"}
+{"q": "bornerveldstraat 61 born", "cat": "address-typed", "at": [5.81666, 51.0371], "km": 0.3, "src": "bag", "county": "Born"}
+{"q": "Gerbrandystraat 22", "cat": "address-street-only", "at": [5.05145, 52.14245], "km": 0.3, "src": "bag", "county": "Maarssen", "top": 5}
+{"q": "8622 DD 1", "cat": "postcode-number", "at": [5.65624, 52.97086], "km": 0.3, "src": "bag", "county": "Hommerts"}
+{"q": "Boomgaardstraat 14, 8933 GC Leeuwarden, Netherlands", "cat": "address-google", "at": [5.81659, 53.19687], "km": 0.3, "src": "bag", "county": "Leeuwarden"}
+{"q": "Wilgenstraat 4, Dalen", "cat": "address", "at": [6.75811, 52.70097], "km": 0.3, "src": "bag", "county": "Dalen"}
+{"q": "lange hofstraat 12 zutphen", "cat": "address-typed", "at": [6.19529, 52.14048], "km": 0.3, "src": "bag", "county": "Zutphen"}
+{"q": "Kloosterstraat 20a", "cat": "address-street-only", "at": [6.16377, 51.41665], "km": 0.3, "src": "bag", "county": "Velden", "top": 5}
+{"q": "3204 CC 50", "cat": "postcode-number", "at": [4.31581, 51.83873], "km": 0.3, "src": "bag", "county": "Spijkenisse"}
+{"q": "Wilgenoord 4, 2411 TE Bodegraven, Netherlands", "cat": "address-google", "at": [4.74222, 52.07762], "km": 0.3, "src": "bag", "county": "Bodegraven"}
+{"q": "Aalkeborg 4, Maastricht", "cat": "address", "at": [5.72771, 50.82771], "km": 0.3, "src": "bag", "county": "Maastricht"}
+{"q": "hegedyk 158 langezwaag", "cat": "address-typed", "at": [5.99609, 52.99152], "km": 0.3, "src": "bag", "county": "Langezwaag"}
+{"q": "Lavendelstraat 11", "cat": "address-street-only", "at": [4.90716, 52.39075], "km": 0.3, "src": "bag", "county": "Amsterdam", "top": 5}
+{"q": "3902 ST 54", "cat": "postcode-number", "at": [5.56422, 52.03196], "km": 0.3, "src": "bag", "county": "Veenendaal"}
+{"q": "Rapenburgerstraat 123h, 1011 VL Amsterdam, Netherlands", "cat": "address-google", "at": [4.90698, 52.3686], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "Gatherweg 2, Vaassen", "cat": "address", "at": [6.03431, 52.28619], "km": 0.3, "src": "bag", "county": "Vaassen"}
+{"q": "marinaweg 520 almere", "cat": "address-typed", "at": [5.1369, 52.34295], "km": 0.3, "src": "bag", "county": "Almere"}
+{"q": "Karspeldreef 16b", "cat": "address-street-only", "at": [4.95071, 52.30603], "km": 0.3, "src": "bag", "county": "Amsterdam", "top": 5}
+{"q": "6216 AD 77", "cat": "postcode-number", "at": [5.65582, 50.8543], "km": 0.3, "src": "bag", "county": "Maastricht"}
+{"q": "Peizerweg 265, 9744 BD Groningen, Netherlands", "cat": "address-google", "at": [6.53063, 53.20469], "km": 0.3, "src": "bag", "county": "Groningen"}
+{"q": "Van Lawick van Pabstlaan 180, De Meern", "cat": "address", "at": [5.01922, 52.08163], "km": 0.3, "src": "bag", "county": "De Meern"}
+{"q": "zenostraat 73 rotterdam", "cat": "address-typed", "at": [4.52581, 51.8803], "km": 0.3, "src": "bag", "county": "Rotterdam"}
+{"q": "Philip Vingboonsstraat 192", "cat": "address-street-only", "at": [4.539, 51.93838], "km": 0.3, "src": "bag", "county": "Rotterdam", "top": 5}
+{"q": "5165 KK 26", "cat": "postcode-number", "at": [4.95085, 51.68236], "km": 0.3, "src": "bag", "county": "Waspik"}
+{"q": "Lageweg 31, 2064 KZ Spaarndam, Netherlands", "cat": "address-google", "at": [4.68522, 52.41161], "km": 0.3, "src": "bag", "county": "Spaarndam"}
+{"q": "Lieftinckplein 8, Schiedam", "cat": "address", "at": [4.39213, 51.92211], "km": 0.3, "src": "bag", "county": "Schiedam"}
+{"q": "laan van vlaanderen 226 amsterdam", "cat": "address-typed", "at": [4.81541, 52.34573], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "Meerwijkselaan 15", "cat": "address-street-only", "at": [5.90027, 51.81212], "km": 0.3, "src": "bag", "county": "Berg en Dal", "top": 5}
+{"q": "7331 LB 107", "cat": "postcode-number", "at": [5.96625, 52.19456], "km": 0.3, "src": "bag", "county": "Apeldoorn"}
+{"q": "Buitenom 14a, 2512 XA 's-Gravenhage, Netherlands", "cat": "address-google", "at": [4.30403, 52.07223], "km": 0.3, "src": "bag", "county": "'s-Gravenhage"}
+{"q": "Oude IJsselmondsehoofd 218, Rotterdam", "cat": "address", "at": [4.54836, 51.90246], "km": 0.3, "src": "bag", "county": "Rotterdam"}
+{"q": "trompstraat 1c eindhoven", "cat": "address-typed", "at": [5.47067, 51.45138], "km": 0.3, "src": "bag", "county": "Eindhoven"}
+{"q": "Van Royenlaan 17", "cat": "address-street-only", "at": [6.57909, 53.19687], "km": 0.3, "src": "bag", "county": "Groningen", "top": 5}
+{"q": "1713 VR 31", "cat": "postcode-number", "at": [4.89653, 52.67786], "km": 0.3, "src": "bag", "county": "Obdam"}
+{"q": "Rapenburg 89a, 4581 AB Vogelwaarde, Netherlands", "cat": "address-google", "at": [3.98529, 51.32116], "km": 0.3, "src": "bag", "county": "Vogelwaarde"}
+{"q": "Graaf Florislaan 32, Medemblik", "cat": "address", "at": [5.09804, 52.7688], "km": 0.3, "src": "bag", "county": "Medemblik"}
+{"q": "jacob van maerlantstraat 77 ijsselstein", "cat": "address-typed", "at": [5.03039, 52.01392], "km": 0.3, "src": "bag", "county": "IJsselstein"}
+{"q": "Coudorpseweg 1", "cat": "address-street-only", "at": [3.80354, 51.4173], "km": 0.3, "src": "bag", "county": "Driewegen", "top": 5}
+{"q": "2543 TS 100", "cat": "postcode-number", "at": [4.26238, 52.04129], "km": 0.3, "src": "bag", "county": "'s-Gravenhage"}
+{"q": "Wytsmastraat 15, 9112 HN Burdaard, Netherlands", "cat": "address-google", "at": [5.87954, 53.29322], "km": 0.3, "src": "bag", "county": "Burdaard"}
+{"q": "Veestraat 11, Grubbenvorst", "cat": "address", "at": [6.14538, 51.4196], "km": 0.3, "src": "bag", "county": "Grubbenvorst"}
+{"q": "commissaris de vos van steenwijkstraat 11 ruinerwold", "cat": "address-typed", "at": [6.24816, 52.72561], "km": 0.3, "src": "bag", "county": "Ruinerwold"}
+{"q": "Biezendijk 34", "cat": "address-street-only", "at": [5.52778, 51.58178], "km": 0.3, "src": "bag", "county": "Veghel", "top": 5}
+{"q": "5672 BW 11", "cat": "postcode-number", "at": [5.54573, 51.46991], "km": 0.3, "src": "bag", "county": "Nuenen"}
+{"q": "Hoge Geeren 34, 3828 TJ Hoogland, Netherlands", "cat": "address-google", "at": [5.38504, 52.19463], "km": 0.3, "src": "bag", "county": "Hoogland"}
+{"q": "Leidenweg 8, Arnhem", "cat": "address", "at": [5.86015, 51.95727], "km": 0.3, "src": "bag", "county": "Arnhem"}
+{"q": "kamphuizenlaan 57 arnhem", "cat": "address-typed", "at": [5.96574, 51.98223], "km": 0.3, "src": "bag", "county": "Arnhem"}
+{"q": "Gravin Jacobastraat 43", "cat": "address-street-only", "at": [4.8142, 52.07563], "km": 0.3, "src": "bag", "county": "Nieuwerbrug aan den Rijn", "top": 5}
+{"q": "5241 LA 15", "cat": "postcode-number", "at": [5.35218, 51.72087], "km": 0.3, "src": "bag", "county": "Rosmalen"}
+{"q": "Breeksteeltje 74, 7324 BZ Apeldoorn, Netherlands", "cat": "address-google", "at": [6.00521, 52.24305], "km": 0.3, "src": "bag", "county": "Apeldoorn"}
+{"q": "Tweede Breeuwersstraat 3, Amsterdam", "cat": "address", "at": [4.88553, 52.38678], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "jeneverbeshof 10 ede", "cat": "address-typed", "at": [5.68025, 52.02925], "km": 0.3, "src": "bag", "county": "Ede"}
+{"q": "Werner Helmichstraat 33", "cat": "address-street-only", "at": [5.09268, 52.10746], "km": 0.3, "src": "bag", "county": "Utrecht", "top": 5}
+{"q": "3828 GE 85", "cat": "postcode-number", "at": [5.3735, 52.19226], "km": 0.3, "src": "bag", "county": "Hoogland"}
+{"q": "Sirenestraat 30, 1973 PP IJmuiden, Netherlands", "cat": "address-google", "at": [4.60064, 52.45786], "km": 0.3, "src": "bag", "county": "IJmuiden"}
+{"q": "Wijnbesstraat 5, Utrecht", "cat": "address", "at": [5.10163, 52.10781], "km": 0.3, "src": "bag", "county": "Utrecht"}
+{"q": "stellingmolen 298 papendrecht", "cat": "address-typed", "at": [4.69264, 51.83865], "km": 0.3, "src": "bag", "county": "Papendrecht"}
+{"q": "Bakboard 38", "cat": "address-street-only", "at": [5.80494, 52.9726], "km": 0.3, "src": "bag", "county": "Joure", "top": 5}
+{"q": "3371 SK 83", "cat": "postcode-number", "at": [4.8281, 51.82252], "km": 0.3, "src": "bag", "county": "Hardinxveld-Giessendam"}
+{"q": "West 38a, 1633 JC Avenhorn, Netherlands", "cat": "address-google", "at": [4.9468, 52.62016], "km": 0.3, "src": "bag", "county": "Avenhorn"}
+{"q": "Popart 18, Dronten", "cat": "address", "at": [5.68338, 52.53615], "km": 0.3, "src": "bag", "county": "Dronten"}
+{"q": "johan greivestraat 117 amsterdam", "cat": "address-typed", "at": [4.83506, 52.36531], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "Stokvisweg 14", "cat": "address-street-only", "at": [6.2624, 52.31325], "km": 0.3, "src": "bag", "county": "Heeten", "top": 5}
+{"q": "5971 CP 5", "cat": "postcode-number", "at": [6.14667, 51.4167], "km": 0.3, "src": "bag", "county": "Grubbenvorst"}
+{"q": "Kringloop 71, 3893 DL Zeewolde, Netherlands", "cat": "address-google", "at": [5.51898, 52.33224], "km": 0.3, "src": "bag", "county": "Zeewolde"}
+{"q": "Klaverbladstraat 88, Amsterdam", "cat": "address", "at": [4.98469, 52.31487], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "laura bassihof 80 almere", "cat": "address-typed", "at": [5.33251, 52.34378], "km": 0.3, "src": "bag", "county": "Almere"}
+{"q": "Kenau Hasselaarstraat 461", "cat": "address-street-only", "at": [3.55985, 51.44998], "km": 0.3, "src": "bag", "county": "Vlissingen", "top": 5}
+{"q": "8773 KM 31b", "cat": "postcode-number", "at": [5.60131, 53.0381], "km": 0.3, "src": "bag", "county": "Folsgare"}
+{"q": "Slenk 3, 1771 JH Wieringerwerf, Netherlands", "cat": "address-google", "at": [5.03401, 52.85397], "km": 0.3, "src": "bag", "county": "Wieringerwerf"}
+{"q": "Lipsstraat 13, Drunen", "cat": "address", "at": [5.1458, 51.68799], "km": 0.3, "src": "bag", "county": "Drunen"}
+{"q": "lierenbout 32 boxtel", "cat": "address-typed", "at": [5.34535, 51.58967], "km": 0.3, "src": "bag", "county": "Boxtel"}
+{"q": "Plantsoenlaan 19", "cat": "address-street-only", "at": [4.74566, 52.37799], "km": 0.3, "src": "bag", "county": "Zwanenburg", "top": 5}
+{"q": "8471 BA 27", "cat": "postcode-number", "at": [6.00148, 52.87792], "km": 0.3, "src": "bag", "county": "Wolvega"}
+{"q": "Alexandriet 11, 3643 BL Mijdrecht, Netherlands", "cat": "address-google", "at": [4.86064, 52.2168], "km": 0.3, "src": "bag", "county": "Mijdrecht"}
+{"q": "Mercuriusstraat 6, Breskens", "cat": "address", "at": [3.55738, 51.39515], "km": 0.3, "src": "bag", "county": "Breskens"}
+{"q": "kastanjesingel 170 rotterdam", "cat": "address-typed", "at": [4.46932, 51.95958], "km": 0.3, "src": "bag", "county": "Rotterdam"}
+{"q": "Havik 26", "cat": "address-street-only", "at": [6.60937, 53.30441], "km": 0.3, "src": "bag", "county": "Bedum", "top": 5}
+{"q": "2033 PZ 7h", "cat": "postcode-number", "at": [4.65306, 52.37319], "km": 0.3, "src": "bag", "county": "Haarlem"}
+{"q": "Oosteinde 175, 2611 VD Delft, Netherlands", "cat": "address-google", "at": [4.36385, 52.01198], "km": 0.3, "src": "bag", "county": "Delft"}
+{"q": "Mgr. van Hooydonkstraat 1, Breda", "cat": "address", "at": [4.79525, 51.58729], "km": 0.3, "src": "bag", "county": "Breda"}
+{"q": "van kinsbergenstraat 23 rotterdam", "cat": "address-typed", "at": [4.42038, 51.891], "km": 0.3, "src": "bag", "county": "Rotterdam"}
+{"q": "Wilhelminastraat 4", "cat": "address-street-only", "at": [5.74395, 51.40316], "km": 0.3, "src": "bag", "county": "Asten", "top": 5}
+{"q": "9413 AB 5a", "cat": "postcode-number", "at": [6.50785, 52.85109], "km": 0.3, "src": "bag", "county": "Beilen"}
+{"q": "Den Ekker 6, 5491 ZK Sint-Oedenrode, Netherlands", "cat": "address-google", "at": [5.40346, 51.58246], "km": 0.3, "src": "bag", "county": "Sint-Oedenrode"}
+{"q": "Haven 18, Lemelerveld", "cat": "address", "at": [6.34271, 52.44372], "km": 0.3, "src": "bag", "county": "Lemelerveld"}
+{"q": "meidoornstraat 2 nieuwleusen", "cat": "address-typed", "at": [6.28953, 52.5745], "km": 0.3, "src": "bag", "county": "Nieuwleusen"}
+{"q": "Dokter Rauppstraat 81", "cat": "address-street-only", "at": [5.36241, 51.31687], "km": 0.3, "src": "bag", "county": "Bergeijk", "top": 5}
+{"q": "7941 GE 67", "cat": "postcode-number", "at": [6.19116, 52.69179], "km": 0.3, "src": "bag", "county": "Meppel"}
+{"q": "Gorsveldweg 11, 7496 PJ Hengevelde, Netherlands", "cat": "address-google", "at": [6.66617, 52.19888], "km": 0.3, "src": "bag", "county": "Hengevelde"}
+{"q": "Strand 41, Scharendijke", "cat": "address", "at": [3.84759, 51.73307], "km": 0.3, "src": "bag", "county": "Scharendijke"}
+{"q": "hermanstraat 1 leiden", "cat": "address-typed", "at": [4.50529, 52.15984], "km": 0.3, "src": "bag", "county": "Leiden"}
+{"q": "Kempenaar 28 21", "cat": "address-street-only", "at": [5.46921, 52.5165], "km": 0.3, "src": "bag", "county": "Lelystad", "top": 5}
+{"q": "6659 CG 86b", "cat": "postcode-number", "at": [5.46434, 51.8808], "km": 0.3, "src": "bag", "county": "Wamel"}
+{"q": "Mercatorstraat 2b, 5911 AN Venlo, Netherlands", "cat": "address-google", "at": [6.17495, 51.37249], "km": 0.3, "src": "bag", "county": "Venlo"}
+{"q": "Dekkerpassage 130, Hoogeveen", "cat": "address", "at": [6.47703, 52.72737], "km": 0.3, "src": "bag", "county": "Hoogeveen"}
+{"q": "feersma hoekstrastrjitte 13 aldwâld", "cat": "address-typed", "at": [6.11233, 53.28335], "km": 0.3, "src": "bag", "county": "Aldwâld"}
+{"q": "Burgemeester van Duyvendijklaan 127", "cat": "address-street-only", "at": [4.3926, 52.09112], "km": 0.3, "src": "bag", "county": "Leidschendam", "top": 5}
+{"q": "1622 GX 174", "cat": "postcode-number", "at": [5.0282, 52.63919], "km": 0.3, "src": "bag", "county": "Hoorn"}
+{"q": "Jacob Matijsen Osterlinghstraat 14, 1135 EC Edam, Netherlands", "cat": "address-google", "at": [5.05306, 52.50953], "km": 0.3, "src": "bag", "county": "Edam"}
+{"q": "Schuitenhuisstraat 52, Amsterdam", "cat": "address", "at": [4.78647, 52.35726], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "kennemerstraatweg 510 heiloo", "cat": "address-typed", "at": [4.70575, 52.59396], "km": 0.3, "src": "bag", "county": "Heiloo"}
+{"q": "Ookmeerweg 216", "cat": "address-street-only", "at": [4.79858, 52.36488], "km": 0.3, "src": "bag", "county": "Amsterdam", "top": 5}
+{"q": "4861 BT 46a", "cat": "postcode-number", "at": [4.87002, 51.50008], "km": 0.3, "src": "bag", "county": "Chaam"}
+{"q": "Argusvlinderstraat 1, 2288 HN Rijswijk, Netherlands", "cat": "address-google", "at": [4.33625, 52.02312], "km": 0.3, "src": "bag", "county": "Rijswijk"}
+{"q": "Mandenmakerstraat 17, Uden", "cat": "address", "at": [5.66643, 51.65692], "km": 0.3, "src": "bag", "county": "Uden"}
+{"q": "penseel 3 capelle aan den ijssel", "cat": "address-typed", "at": [4.59431, 51.95205], "km": 0.3, "src": "bag", "county": "Capelle aan den IJssel"}
+{"q": "Bredeweer 5", "cat": "address-street-only", "at": [4.96765, 51.73007], "km": 0.3, "src": "bag", "county": "Dussen", "top": 5}
+{"q": "2551 VM 46", "cat": "postcode-number", "at": [4.24741, 52.05854], "km": 0.3, "src": "bag", "county": "'s-Gravenhage"}
+{"q": "Merelstraat 14, 6573 AX Beek, Netherlands", "cat": "address-google", "at": [5.93083, 51.83048], "km": 0.3, "src": "bag", "county": "Beek"}
+{"q": "Overland 4a, Bladel", "cat": "address", "at": [5.24185, 51.35708], "km": 0.3, "src": "bag", "county": "Bladel"}
+{"q": "surinamesingel 46 heerenveen", "cat": "address-typed", "at": [5.92688, 52.95136], "km": 0.3, "src": "bag", "county": "Heerenveen"}
+{"q": "P.C. Hooftstraat 26", "cat": "address-street-only", "at": [5.03923, 52.14573], "km": 0.3, "src": "bag", "county": "Maarssen", "top": 5}
+{"q": "9408 ED 11", "cat": "postcode-number", "at": [6.50561, 53.00107], "km": 0.3, "src": "bag", "county": "Assen"}
+{"q": "Weerdweg 22, 5941 AT Velden, Netherlands", "cat": "address-google", "at": [6.16535, 51.40095], "km": 0.3, "src": "bag", "county": "Velden"}
+{"q": "Apollolaan 306, Oegstgeest", "cat": "address", "at": [4.46391, 52.18175], "km": 0.3, "src": "bag", "county": "Oegstgeest"}
+{"q": "buttervin 52 andijk", "cat": "address-typed", "at": [5.21668, 52.74566], "km": 0.3, "src": "bag", "county": "Andijk"}
+{"q": "Meckama 8", "cat": "address-street-only", "at": [6.15221, 53.28345], "km": 0.3, "src": "bag", "county": "Kollum", "top": 5}
+{"q": "3227 AH 22", "cat": "postcode-number", "at": [4.19505, 51.82751], "km": 0.3, "src": "bag", "county": "Oudenhoorn"}
+{"q": "Peperbos 3, 4841 GL Prinsenbeek, Netherlands", "cat": "address-google", "at": [4.72093, 51.60074], "km": 0.3, "src": "bag", "county": "Prinsenbeek"}
+{"q": "Heliconstraat 21, Eindhoven", "cat": "address", "at": [5.48811, 51.46295], "km": 0.3, "src": "bag", "county": "Eindhoven"}
+{"q": "troelstraweg 263 vlissingen", "cat": "address-typed", "at": [3.55666, 51.46295], "km": 0.3, "src": "bag", "county": "Vlissingen"}
+{"q": "Zuilenburg 202", "cat": "address-street-only", "at": [4.68057, 51.77512], "km": 0.3, "src": "bag", "county": "Dordrecht", "top": 5}
+{"q": "5552 PN 38", "cat": "postcode-number", "at": [5.44451, 51.35938], "km": 0.3, "src": "bag", "county": "Valkenswaard"}
+{"q": "Kerklaan 75, 2903 BC Capelle aan den IJssel, Netherlands", "cat": "address-google", "at": [4.59367, 51.92771], "km": 0.3, "src": "bag", "county": "Capelle aan den IJssel"}
+{"q": "van Langenstraat 6, Heino", "cat": "address", "at": [6.23165, 52.43657], "km": 0.3, "src": "bag", "county": "Heino"}
+{"q": "gerretsenpad 2 rotterdam", "cat": "address-typed", "at": [4.55268, 51.94676], "km": 0.3, "src": "bag", "county": "Rotterdam"}
+{"q": "Elzendaal 35", "cat": "address-street-only", "at": [4.51859, 51.89018], "km": 0.3, "src": "bag", "county": "Rotterdam", "top": 5}
+{"q": "8021 DW 16", "cat": "postcode-number", "at": [6.09182, 52.51687], "km": 0.3, "src": "bag", "county": "Zwolle"}
+{"q": "Van Nesstraat 56, 6826 JR Arnhem, Netherlands", "cat": "address-google", "at": [5.9523, 51.97817], "km": 0.3, "src": "bag", "county": "Arnhem"}
+{"q": "Kruitberg 4923, Amsterdam", "cat": "address", "at": [4.97619, 52.31786], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "azalealaan 169 helmond", "cat": "address-typed", "at": [5.6783, 51.47645], "km": 0.3, "src": "bag", "county": "Helmond"}
+{"q": "Anholtseweg 50", "cat": "address-street-only", "at": [6.46726, 51.8578], "km": 0.3, "src": "bag", "county": "Dinxperlo", "top": 5}
+{"q": "6216 SV 13b", "cat": "postcode-number", "at": [5.66257, 50.8481], "km": 0.3, "src": "bag", "county": "Maastricht"}
+{"q": "Rondveld 2, 5629 CV Eindhoven, Netherlands", "cat": "address-google", "at": [5.45705, 51.49323], "km": 0.3, "src": "bag", "county": "Eindhoven"}
+{"q": "de Voorde 116, Coevorden", "cat": "address", "at": [6.74124, 52.65721], "km": 0.3, "src": "bag", "county": "Coevorden"}
+{"q": "westeinde 70 berkenwoude", "cat": "address-typed", "at": [4.69284, 51.93801], "km": 0.3, "src": "bag", "county": "Berkenwoude"}
+{"q": "Koevorde 14", "cat": "address-street-only", "at": [5.91653, 52.9448], "km": 0.3, "src": "bag", "county": "Heerenveen", "top": 5}
+{"q": "3752 KT 6", "cat": "postcode-number", "at": [5.36483, 52.24208], "km": 0.3, "src": "bag", "county": "Bunschoten-Spakenburg"}
+{"q": "Verzetsplein 7, 3761 XB Soest, Netherlands", "cat": "address-google", "at": [5.29, 52.18803], "km": 0.3, "src": "bag", "county": "Soest"}
+{"q": "Bosplantsoen 40, Zevenhuizen", "cat": "address", "at": [6.34685, 53.12693], "km": 0.3, "src": "bag", "county": "Zevenhuizen"}
+{"q": "langshof 13 almere", "cat": "address-typed", "at": [5.2111, 52.33839], "km": 0.3, "src": "bag", "county": "Almere"}
+{"q": "Steenen Kamer 8", "cat": "address-street-only", "at": [4.97034, 52.35031], "km": 0.3, "src": "bag", "county": "Diemen", "top": 5}
+{"q": "4251 KM 54", "cat": "postcode-number", "at": [4.88448, 51.80716], "km": 0.3, "src": "bag", "county": "Werkendam"}
+{"q": "Rivierlaan 4, 3207 BL Spijkenisse, Netherlands", "cat": "address-google", "at": [4.35053, 51.84244], "km": 0.3, "src": "bag", "county": "Spijkenisse"}
+{"q": "Amer 38, Heerhugowaard", "cat": "address", "at": [4.82131, 52.65491], "km": 0.3, "src": "bag", "county": "Heerhugowaard"}
+{"q": "landweerswal 2 braamt", "cat": "address-typed", "at": [6.26259, 51.9303], "km": 0.3, "src": "bag", "county": "Braamt"}
+{"q": "Karel Doormanlaan 157", "cat": "address-street-only", "at": [4.3288, 52.0427], "km": 0.3, "src": "bag", "county": "Rijswijk", "top": 5}
+{"q": "5481 BE 2", "cat": "postcode-number", "at": [5.43607, 51.61698], "km": 0.3, "src": "bag", "county": "Schijndel"}
+{"q": "Opijnenhof 139, 1106 XZ Amsterdam, Netherlands", "cat": "address-google", "at": [4.9687, 52.29503], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "Van Duylstraat 48b, Rotterdam", "cat": "address", "at": [4.44354, 51.91206], "km": 0.3, "src": "bag", "county": "Rotterdam"}
+{"q": "van eedenstraat 28 goor", "cat": "address-typed", "at": [6.56895, 52.24196], "km": 0.3, "src": "bag", "county": "Goor"}
+{"q": "Pastoor Hendrikspark 25", "cat": "address-street-only", "at": [5.231, 52.25465], "km": 0.3, "src": "bag", "county": "Laren", "top": 5}
+{"q": "6714 HL 93", "cat": "postcode-number", "at": [5.64569, 52.04519], "km": 0.3, "src": "bag", "county": "Ede"}
+{"q": "Opera 64, 5629 NX Eindhoven, Netherlands", "cat": "address-google", "at": [5.47774, 51.49264], "km": 0.3, "src": "bag", "county": "Eindhoven"}
+{"q": "Van Aerssenstraat 132, 's-Gravenhage", "cat": "address", "at": [4.27431, 52.09576], "km": 0.3, "src": "bag", "county": "'s-Gravenhage"}
+{"q": "gerrit van der veenstraat 15 best", "cat": "address-typed", "at": [5.39283, 51.49948], "km": 0.3, "src": "bag", "county": "Best"}
+{"q": "Multatulistraat 66", "cat": "address-street-only", "at": [5.00187, 51.83848], "km": 0.3, "src": "bag", "county": "Gorinchem", "top": 5}
+{"q": "8333 DM 12", "cat": "postcode-number", "at": [6.15586, 52.7803], "km": 0.3, "src": "bag", "county": "Steenwijk"}
+{"q": "Haagsestraat 9, 3251 CP Stellendam, Netherlands", "cat": "address-google", "at": [4.02596, 51.80495], "km": 0.3, "src": "bag", "county": "Stellendam"}
+{"q": "Beeselseweg 4, Swalmen", "cat": "address", "at": [6.03376, 51.23754], "km": 0.3, "src": "bag", "county": "Swalmen"}
+{"q": "veldweg 22 nooitgedacht", "cat": "address-typed", "at": [6.67345, 52.96361], "km": 0.3, "src": "bag", "county": "Nooitgedacht"}
+{"q": "Nieuwe Ebbingestraat 149", "cat": "address-street-only", "at": [6.56062, 53.22747], "km": 0.3, "src": "bag", "county": "Groningen", "top": 5}
+{"q": "6097 CK 17", "cat": "postcode-number", "at": [5.8952, 51.18192], "km": 0.3, "src": "bag", "county": "Heel"}
+{"q": "Broodkist 10, 4464 JP Goes, Netherlands", "cat": "address-google", "at": [3.91466, 51.51568], "km": 0.3, "src": "bag", "county": "Goes"}
+{"q": "Oldenhave 43, Emmen", "cat": "address", "at": [6.92237, 52.7831], "km": 0.3, "src": "bag", "county": "Emmen"}
+{"q": "hazepad 8 velp", "cat": "address-typed", "at": [5.97061, 51.98573], "km": 0.3, "src": "bag", "county": "Velp"}
+{"q": "Gageldijk 100a", "cat": "address-street-only", "at": [5.10888, 52.12686], "km": 0.3, "src": "bag", "county": "Utrecht", "top": 5}
+{"q": "1352 AE 58", "cat": "postcode-number", "at": [5.21966, 52.34285], "km": 0.3, "src": "bag", "county": "Almere"}
+{"q": "P.C. Hooftlaan 239, 7552 HD Hengelo, Netherlands", "cat": "address-google", "at": [6.82563, 52.26163], "km": 0.3, "src": "bag", "county": "Hengelo"}
+{"q": "van Heemstraweg 75b, Winssen", "cat": "address", "at": [5.69645, 51.87718], "km": 0.3, "src": "bag", "county": "Winssen"}
+{"q": "sonderholm 68 hoofddorp", "cat": "address-typed", "at": [4.66536, 52.30873], "km": 0.3, "src": "bag", "county": "Hoofddorp"}
+{"q": "Liduinapark 106", "cat": "address-street-only", "at": [4.05285, 51.28586], "km": 0.3, "src": "bag", "county": "Hulst", "top": 5}
+{"q": "3371 ET 135", "cat": "postcode-number", "at": [4.85617, 51.83042], "km": 0.3, "src": "bag", "county": "Hardinxveld-Giessendam"}
+{"q": "Oostelijke Kielweg 4, 7881 ET Emmer-Compascuum, Netherlands", "cat": "address-google", "at": [7.0537, 52.81187], "km": 0.3, "src": "bag", "county": "Emmer-Compascuum"}
+{"q": "Van Baaklaan 64, 's-Gravenhage", "cat": "address", "at": [4.39805, 52.06561], "km": 0.3, "src": "bag", "county": "'s-Gravenhage"}
+{"q": "plutolaan 114 bilthoven", "cat": "address-typed", "at": [5.18543, 52.11938], "km": 0.3, "src": "bag", "county": "Bilthoven"}
+{"q": "Joossesweg 39", "cat": "address-street-only", "at": [3.45399, 51.51778], "km": 0.3, "src": "bag", "county": "Westkapelle", "top": 5}
+{"q": "1625 MC 55", "cat": "postcode-number", "at": [5.04223, 52.65603], "km": 0.3, "src": "bag", "county": "Hoorn"}
+{"q": "Baronielaan 60, 4818 RB Breda, Netherlands", "cat": "address-google", "at": [4.77653, 51.57643], "km": 0.3, "src": "bag", "county": "Breda"}
+{"q": "Reigerskamp 417, Maarssen", "cat": "address", "at": [5.01557, 52.1345], "km": 0.3, "src": "bag", "county": "Maarssen"}
+{"q": "faurestraat 28 bergen op zoom", "cat": "address-typed", "at": [4.28489, 51.4995], "km": 0.3, "src": "bag", "county": "Bergen op Zoom"}
+{"q": "Heemraadsingel 28", "cat": "address-street-only", "at": [4.90519, 51.68919], "km": 0.3, "src": "bag", "county": "Raamsdonk", "top": 5}
+{"q": "3511 DT 415", "cat": "postcode-number", "at": [5.11264, 52.09024], "km": 0.3, "src": "bag", "county": "Utrecht"}
+{"q": "Oranje Nassau 23, 6301 LX Valkenburg, Netherlands", "cat": "address-google", "at": [5.82712, 50.86895], "km": 0.3, "src": "bag", "county": "Valkenburg"}
+{"q": "Koningslinde 1, Wanroij", "cat": "address", "at": [5.82482, 51.65817], "km": 0.3, "src": "bag", "county": "Wanroij"}
+{"q": "grachtwal 11 haren gn", "cat": "address-typed", "at": [6.61928, 53.16887], "km": 0.3, "src": "bag", "county": "Haren Gn"}
+{"q": "Braamkamp 235", "cat": "address-street-only", "at": [6.20607, 52.12298], "km": 0.3, "src": "bag", "county": "Zutphen", "top": 5}
+{"q": "2061 KS 62", "cat": "postcode-number", "at": [4.61916, 52.41568], "km": 0.3, "src": "bag", "county": "Bloemendaal"}
+{"q": "De Goudplevier 21, 8862 LK Harlingen, Netherlands", "cat": "address-google", "at": [5.43651, 53.15933], "km": 0.3, "src": "bag", "county": "Harlingen"}
+{"q": "Betsy Perkstraat 14, Velserbroek", "cat": "address", "at": [4.66596, 52.43441], "km": 0.3, "src": "bag", "county": "Velserbroek"}
+{"q": "reguliersdwarsstraat 27 amsterdam", "cat": "address-typed", "at": [4.89018, 52.36656], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "van Ostadestraat 1", "cat": "address-street-only", "at": [4.40217, 51.81856], "km": 0.3, "src": "bag", "county": "Oud-Beijerland", "top": 5}
+{"q": "9781 DB 75", "cat": "postcode-number", "at": [6.58992, 53.30059], "km": 0.3, "src": "bag", "county": "Bedum"}
+{"q": "De Eglantier 141, 7329 DD Apeldoorn, Netherlands", "cat": "address-google", "at": [6.00434, 52.19544], "km": 0.3, "src": "bag", "county": "Apeldoorn"}
+{"q": "Grauwe Gans 39, Emmen", "cat": "address", "at": [6.87913, 52.74559], "km": 0.3, "src": "bag", "county": "Emmen"}
+{"q": "cronjéstraat 33 's-gravenhage", "cat": "address-typed", "at": [4.28548, 52.06991], "km": 0.3, "src": "bag", "county": "'s-Gravenhage"}
+{"q": "Marktstraat 29", "cat": "address-street-only", "at": [6.19558, 52.698], "km": 0.3, "src": "bag", "county": "Meppel", "top": 5}
+{"q": "4471 DA 20", "cat": "postcode-number", "at": [3.82403, 51.53027], "km": 0.3, "src": "bag", "county": "Wolphaartsdijk"}
+{"q": "Maria Koijenhof 29, 4822 WE Breda, Netherlands", "cat": "address-google", "at": [4.72474, 51.60867], "km": 0.3, "src": "bag", "county": "Breda"}
+{"q": "Schiehavenkade 238, Rotterdam", "cat": "address", "at": [4.45896, 51.903], "km": 0.3, "src": "bag", "county": "Rotterdam"}
+{"q": "heliotrooplaan 196a 's-gravenhage", "cat": "address-typed", "at": [4.22838, 52.06416], "km": 0.3, "src": "bag", "county": "'s-Gravenhage"}
+{"q": "Albert Camuslaan 103b", "cat": "address-street-only", "at": [4.94258, 52.32266], "km": 0.3, "src": "bag", "county": "Amsterdam", "top": 5}
+{"q": "1562 BP 24", "cat": "postcode-number", "at": [4.75542, 52.50785], "km": 0.3, "src": "bag", "county": "Krommenie"}
+{"q": "Putsmastins 6, 8925 GR Leeuwarden, Netherlands", "cat": "address-google", "at": [5.84429, 53.20744], "km": 0.3, "src": "bag", "county": "Leeuwarden"}
+{"q": "Nijenheim 8321, Zeist", "cat": "address", "at": [5.21758, 52.08474], "km": 0.3, "src": "bag", "county": "Zeist"}
+{"q": "gouwestraat 26 utrecht", "cat": "address-typed", "at": [5.11217, 52.07533], "km": 0.3, "src": "bag", "county": "Utrecht"}
+{"q": "Rijnsingel 123", "cat": "address-street-only", "at": [4.58285, 51.88962], "km": 0.3, "src": "bag", "county": "Ridderkerk", "top": 5}
+{"q": "7328 VT 16", "cat": "postcode-number", "at": [5.99699, 52.20344], "km": 0.3, "src": "bag", "county": "Apeldoorn"}
+{"q": "Van Foreestallee 8, 7773 DD Hardenberg, Netherlands", "cat": "address-google", "at": [6.60194, 52.58184], "km": 0.3, "src": "bag", "county": "Hardenberg"}
+{"q": "Stationstraat 56, Beek", "cat": "address", "at": [5.78919, 50.94315], "km": 0.3, "src": "bag", "county": "Beek"}
+{"q": "dorpstraat 191 brunssum", "cat": "address-typed", "at": [5.97437, 50.95308], "km": 0.3, "src": "bag", "county": "Brunssum"}
+{"q": "Pluvierstraat 225", "cat": "address-street-only", "at": [4.25876, 52.09099], "km": 0.3, "src": "bag", "county": "'s-Gravenhage", "top": 5}
+{"q": "1054 CP 39c", "cat": "postcode-number", "at": [4.87331, 52.36417], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "Leharstraat 19, 5011 KA Tilburg, Netherlands", "cat": "address-google", "at": [5.08465, 51.58783], "km": 0.3, "src": "bag", "county": "Tilburg"}
+{"q": "Juffrouw Schefferstraat 12, Bruchterveld", "cat": "address", "at": [6.66143, 52.53279], "km": 0.3, "src": "bag", "county": "Bruchterveld"}
+{"q": "kraenlânswei 18 de veenhoop", "cat": "address-typed", "at": [5.94662, 53.09416], "km": 0.3, "src": "bag", "county": "De Veenhoop"}
+{"q": "van Heemskerckstraat 2", "cat": "address-street-only", "at": [4.92959, 51.63366], "km": 0.3, "src": "bag", "county": "Dongen", "top": 5}
+{"q": "3081 SW 30", "cat": "postcode-number", "at": [4.48845, 51.8943], "km": 0.3, "src": "bag", "county": "Rotterdam"}
+{"q": "Vreugdestand 4, 5757 ZB Liessel, Netherlands", "cat": "address-google", "at": [5.81828, 51.41685], "km": 0.3, "src": "bag", "county": "Liessel"}
+{"q": "Hanenberglanden 482, Enschede", "cat": "address", "at": [6.90849, 52.19137], "km": 0.3, "src": "bag", "county": "Enschede"}
+{"q": "lichtenberg 10 almelo", "cat": "address-typed", "at": [6.68698, 52.3736], "km": 0.3, "src": "bag", "county": "Almelo"}
+{"q": "Curiestraat 403", "cat": "address-street-only", "at": [6.46033, 52.72054], "km": 0.3, "src": "bag", "county": "Hoogeveen", "top": 5}
+{"q": "6537 BW 2385", "cat": "postcode-number", "at": [5.79988, 51.80436], "km": 0.3, "src": "bag", "county": "Nijmegen"}
+{"q": "Stam 10, 1275 CJ Huizen, Netherlands", "cat": "address-google", "at": [5.26028, 52.28818], "km": 0.3, "src": "bag", "county": "Huizen"}
+{"q": "Dr. Colijnstraat 54, Veenendaal", "cat": "address", "at": [5.53943, 52.01666], "km": 0.3, "src": "bag", "county": "Veenendaal"}
+{"q": "bongerd 24 helden", "cat": "address-typed", "at": [5.99854, 51.32548], "km": 0.3, "src": "bag", "county": "Helden"}
+{"q": "Ensahlaan 35", "cat": "address-street-only", "at": [5.20672, 52.13123], "km": 0.3, "src": "bag", "county": "Bilthoven", "top": 5}
+{"q": "3772 PJ 16", "cat": "postcode-number", "at": [5.59631, 52.12958], "km": 0.3, "src": "bag", "county": "Barneveld"}
+{"q": "Wielseweg 3k, 3896 LA Zeewolde, Netherlands", "cat": "address-google", "at": [5.43553, 52.27377], "km": 0.3, "src": "bag", "county": "Zeewolde"}
+{"q": "Assinklanden 267, Enschede", "cat": "address", "at": [6.90141, 52.19087], "km": 0.3, "src": "bag", "county": "Enschede"}
+{"q": "ternatestraat 111 delft", "cat": "address-typed", "at": [4.35522, 52.02347], "km": 0.3, "src": "bag", "county": "Delft"}
+{"q": "Mgr. Diepenstraat 39a", "cat": "address-street-only", "at": [5.31252, 51.69871], "km": 0.3, "src": "bag", "county": "'s-Hertogenbosch", "top": 5}
+{"q": "6601 CT 115", "cat": "postcode-number", "at": [5.72662, 51.81562], "km": 0.3, "src": "bag", "county": "Wijchen"}
+{"q": "Deken van Erpstraat B 202, 5492 DG Sint-Oedenrode, Netherlands", "cat": "address-google", "at": [5.45907, 51.56409], "km": 0.3, "src": "bag", "county": "Sint-Oedenrode"}
+{"q": "Sportlaan 3c, Schelluinen", "cat": "address", "at": [4.91918, 51.84292], "km": 0.3, "src": "bag", "county": "Schelluinen"}
+{"q": "bastionstraat 20 arnhem", "cat": "address-typed", "at": [5.90908, 51.98395], "km": 0.3, "src": "bag", "county": "Arnhem"}
+{"q": "Houserstraat 3", "cat": "address-street-only", "at": [5.97261, 50.95337], "km": 0.3, "src": "bag", "county": "Brunssum", "top": 5}
+{"q": "2991 RB 8", "cat": "postcode-number", "at": [4.54889, 51.85515], "km": 0.3, "src": "bag", "county": "Barendrecht"}
+{"q": "Roompot Beach Resort 74, 4493 NM Kamperland, Netherlands", "cat": "address-google", "at": [3.71961, 51.59096], "km": 0.3, "src": "bag", "county": "Kamperland"}
+{"q": "Meenthof 7, Kortenhoef", "cat": "address", "at": [5.11334, 52.23959], "km": 0.3, "src": "bag", "county": "Kortenhoef"}
+{"q": "orionstraat 5 eindhoven", "cat": "address-typed", "at": [5.49616, 51.47012], "km": 0.3, "src": "bag", "county": "Eindhoven"}
+{"q": "Oude Akerstraat 5", "cat": "address-street-only", "at": [5.75884, 50.84714], "km": 0.3, "src": "bag", "county": "Bemelen", "top": 5}
+{"q": "6658 ES 33", "cat": "postcode-number", "at": [5.52449, 51.88237], "km": 0.3, "src": "bag", "county": "Beneden-Leeuwen"}
+{"q": "Chopinlaan 3, 1411 HM Naarden, Netherlands", "cat": "address-google", "at": [5.17608, 52.28725], "km": 0.3, "src": "bag", "county": "Naarden"}
+{"q": "Pruylenborg 183, Hendrik-Ido-Ambacht", "cat": "address", "at": [4.63611, 51.83751], "km": 0.3, "src": "bag", "county": "Hendrik-Ido-Ambacht"}
+{"q": "homberg 2522 wijchen", "cat": "address-typed", "at": [5.71275, 51.81123], "km": 0.3, "src": "bag", "county": "Wijchen"}
+{"q": "Tsjaikovskistraat 8", "cat": "address-street-only", "at": [5.40916, 52.14625], "km": 0.3, "src": "bag", "county": "Amersfoort", "top": 5}
+{"q": "2694 AJ 70", "cat": "postcode-number", "at": [4.16624, 52.00638], "km": 0.3, "src": "bag", "county": "'s-Gravenzande"}
+{"q": "Haringbuisdijk 271, 1086 VA Amsterdam, Netherlands", "cat": "address-google", "at": [4.98125, 52.36466], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "Stationsplein 62g, 's-Gravenhage", "cat": "address", "at": [4.32407, 52.07116], "km": 0.3, "src": "bag", "county": "'s-Gravenhage"}
+{"q": "kanaal noord 130 apeldoorn", "cat": "address-typed", "at": [5.97168, 52.21798], "km": 0.3, "src": "bag", "county": "Apeldoorn"}
+{"q": "Sytwinde 64", "cat": "address-street-only", "at": [4.39901, 52.04603], "km": 0.3, "src": "bag", "county": "Nootdorp", "top": 5}
+{"q": "6443 AD 213a", "cat": "postcode-number", "at": [5.97871, 50.9437], "km": 0.3, "src": "bag", "county": "Brunssum"}
+{"q": "Tantalusstraat 13, 1363 SE Almere, Netherlands", "cat": "address-google", "at": [5.15334, 52.35914], "km": 0.3, "src": "bag", "county": "Almere"}
+{"q": "Tobe 15, Oud Gastel", "cat": "address", "at": [4.45473, 51.58518], "km": 0.3, "src": "bag", "county": "Oud Gastel"}
+{"q": "nijverheidsweg 1d den helder", "cat": "address-typed", "at": [4.77015, 52.94639], "km": 0.3, "src": "bag", "county": "Den Helder"}
+{"q": "Valkenierstraat 53c", "cat": "address-street-only", "at": [5.46265, 51.35499], "km": 0.3, "src": "bag", "county": "Valkenswaard", "top": 5}
+{"q": "7608 JE 42", "cat": "postcode-number", "at": [6.67064, 52.37585], "km": 0.3, "src": "bag", "county": "Almelo"}
+{"q": "Bovenkampweg 2, 5406 TW Uden, Netherlands", "cat": "address-google", "at": [5.57477, 51.67832], "km": 0.3, "src": "bag", "county": "Uden"}
+{"q": "Goudsbloemstraat 20, Heinkenszand", "cat": "address", "at": [3.82302, 51.47528], "km": 0.3, "src": "bag", "county": "Heinkenszand"}
+{"q": "amsteldijk 103d amsterdam", "cat": "address-typed", "at": [4.90924, 52.35043], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "Bremerland 8", "cat": "address-street-only", "at": [6.39723, 53.13718], "km": 0.3, "src": "bag", "county": "Roden", "top": 5}
+{"q": "3014 TC 87", "cat": "postcode-number", "at": [4.4668, 51.91911], "km": 0.3, "src": "bag", "county": "Rotterdam"}
+{"q": "Hegedyk 40, 9026 BB Jellum, Netherlands", "cat": "address-google", "at": [5.74236, 53.16605], "km": 0.3, "src": "bag", "county": "Jellum"}
+{"q": "De Aa 255, Breukelen", "cat": "address", "at": [4.99638, 52.17666], "km": 0.3, "src": "bag", "county": "Breukelen"}
+{"q": "laan van chartroise 100 utrecht", "cat": "address-typed", "at": [5.10229, 52.10655], "km": 0.3, "src": "bag", "county": "Utrecht"}
+{"q": "Haparandaweg 912c", "cat": "address-street-only", "at": [4.87794, 52.39509], "km": 0.3, "src": "bag", "county": "Amsterdam", "top": 5}
+{"q": "1065 BE 1", "cat": "postcode-number", "at": [4.82074, 52.35912], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "Burgemeester Kessensingel B 23, 6227 VG Maastricht, Netherlands", "cat": "address-google", "at": [5.73359, 50.83954], "km": 0.3, "src": "bag", "county": "Maastricht"}
+{"q": "Prof. Grijnslaan 9, Wageningen", "cat": "address", "at": [5.64313, 51.96694], "km": 0.3, "src": "bag", "county": "Wageningen"}
+{"q": "kwartelstraat 8a rotterdam", "cat": "address-typed", "at": [4.46786, 51.88714], "km": 0.3, "src": "bag", "county": "Rotterdam"}
+{"q": "Vaartveld 8a", "cat": "address-street-only", "at": [4.4665, 51.55621], "km": 0.3, "src": "bag", "county": "Roosendaal", "top": 5}
+{"q": "3037 PJ 66b", "cat": "postcode-number", "at": [4.47058, 51.93737], "km": 0.3, "src": "bag", "county": "Rotterdam"}
+{"q": "Lipkensstraat 8, 2628 SM Delft, Netherlands", "cat": "address-google", "at": [4.37203, 52.00968], "km": 0.3, "src": "bag", "county": "Delft"}
+{"q": "Thijs Feenstraweg 42, Leeuwarden", "cat": "address", "at": [5.79647, 53.20749], "km": 0.3, "src": "bag", "county": "Leeuwarden"}
+{"q": "wilhelminaplein 17 weert", "cat": "address-typed", "at": [5.70263, 51.25105], "km": 0.3, "src": "bag", "county": "Weert"}
+{"q": "Carel Willinksingel 294", "cat": "address-street-only", "at": [4.58105, 51.96839], "km": 0.3, "src": "bag", "county": "Rotterdam", "top": 5}
+{"q": "3032 SB 21e", "cat": "postcode-number", "at": [4.47822, 51.92873], "km": 0.3, "src": "bag", "county": "Rotterdam"}
+{"q": "Boekenroodeweg 9, 2111 HJ Aerdenhout, Netherlands", "cat": "address-google", "at": [4.59782, 52.35503], "km": 0.3, "src": "bag", "county": "Aerdenhout"}
+{"q": "Ladonkseweg 14a, Boxtel", "cat": "address", "at": [5.31446, 51.58239], "km": 0.3, "src": "bag", "county": "Boxtel"}
+{"q": "hogewoerd 103c leiden", "cat": "address-typed", "at": [4.49739, 52.15561], "km": 0.3, "src": "bag", "county": "Leiden"}
+{"q": "Toverfluitstraat 30", "cat": "address-street-only", "at": [4.3659, 51.87147], "km": 0.3, "src": "bag", "county": "Hoogvliet Rotterdam", "top": 5}
+{"q": "8391 ZZ 7", "cat": "postcode-number", "at": [6.13585, 52.88394], "km": 0.3, "src": "bag", "county": "Noordwolde"}
+{"q": "Diamantdijk 67, 4706 GX Roosendaal, Netherlands", "cat": "address-google", "at": [4.48838, 51.53401], "km": 0.3, "src": "bag", "county": "Roosendaal"}
+{"q": "Vrolikstraat 309d, Amsterdam", "cat": "address", "at": [4.91776, 52.35621], "km": 0.3, "src": "bag", "county": "Amsterdam"}
+{"q": "ubbo emmiuslaan 535 leeuwarden", "cat": "address-typed", "at": [5.79211, 53.21179], "km": 0.3, "src": "bag", "county": "Leeuwarden"}
+{"q": "de Ruyterstraat 29", "cat": "address-street-only", "at": [6.76212, 52.2934], "km": 0.3, "src": "bag", "county": "Borne", "top": 5}
+{"q": "8325 EV 7", "cat": "postcode-number", "at": [5.95907, 52.6776], "km": 0.3, "src": "bag", "county": "Vollenhove"}
+{"q": "Hudsonbaai 75, 2904 BG Capelle aan den IJssel, Netherlands", "cat": "address-google", "at": [4.61295, 51.93209], "km": 0.3, "src": "bag", "county": "Capelle aan den IJssel"}
+{"q": "Katendrechtsehof 44, Rotterdam", "cat": "address", "at": [4.47902, 51.89947], "km": 0.3, "src": "bag", "county": "Rotterdam"}
+{"q": "bruynisstraat 6 tiel", "cat": "address-typed", "at": [5.44431, 51.89232], "km": 0.3, "src": "bag", "county": "Tiel"}
+{"q": "Prinsengracht 22", "cat": "address-street-only", "at": [4.80893, 52.69686], "km": 0.3, "src": "bag", "county": "Zuid-Scharwoude", "top": 5}
+{"q": "1628 ZL 38", "cat": "postcode-number", "at": [5.10949, 52.65587], "km": 0.3, "src": "bag", "county": "Hoorn"}

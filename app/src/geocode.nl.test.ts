@@ -49,6 +49,15 @@ describe("Dutch postcodes", () => {
     }
   });
 
+  test("a postcode and a house number, the Dutch shorthand: the postcode, not things numbered like the house", async () => {
+    const files2 = { ...files, "geocode/find/keys/1.json": { "108": 1 }, "geocode/find/108.json": [["108", "poi", 4.53, 52.37, 100, "Zandvoort", "", 0]] };
+    for (const q of ["1012 LG 108", "1012LG 1", "1012 lg 92a", "1012 LG 12-2"]) {
+      const r = await geocoder(files2, opts).search(q);
+      expect(r[0], q).toMatchObject({ label: "1012 LG", kind: "postcode", at: [4.8945, 52.3755] });
+      expect(r.length, q).toBe(1);
+    }
+  });
+
   test("four digits are the postcode area", async () => {
     expect((await nl().search("1012"))[0]).toMatchObject({ label: "1012", detail: "Postcode area", kind: "postcode", at: [4.893, 52.373] });
   });
@@ -108,6 +117,11 @@ describe("streets that start with an ordinal (Amsterdam's 1e, 2e, 3e …)", () =
   test("'2e Weteringdwarsstraat 10' is number 10 on that street, not number 2", async () => {
     expect((await nl().search("2e Weteringdwarsstraat 10, Amsterdam"))[0]).toMatchObject({ label: "2e Weteringdwarsstraat 10", kind: "address", at: [4.8935, 52.3612] });
     expect((await nl().search("1e Weteringdwarsstraat 10"))[0]).toMatchObject({ label: "1e Weteringdwarsstraat 10", at: [4.8925, 52.3618] });
+  });
+
+  test("a house letter 'e' is not an ordinal: 'Kalverstraat 92e'", async () => {
+    const files2 = { ...files, "geocode/addr/kal.json": [["Kalverstraat", "Amsterdam, 1012", [["92", 4.8915, 52.3702], ["92e", 4.8917, 52.3704]], [], 0]] };
+    expect((await geocoder(files2, opts).search("kalverstraat 92e amsterdam"))[0]).toMatchObject({ label: "Kalverstraat 92e", at: [4.8917, 52.3704] });
   });
 
   test("the street alone", async () => {

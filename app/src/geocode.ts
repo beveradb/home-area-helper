@@ -827,11 +827,11 @@ export class Geocoder {
    * a place close to it (people write the post town or village, which often isn't the town the
    * map files the street under). Streets elsewhere still come back, after those.
    */
-  private async addresses(query: string, around?: LngLat, zip?: string | null): Promise<{ result: PlaceResult; inTown: boolean; townNamed: boolean; town: number }[]> {
+  private async addresses(query: string, around?: LngLat, zip?: string | null, noNumber = false): Promise<{ result: PlaceResult; inTown: boolean; townNamed: boolean; town: number }[]> {
     const meta = this.opts.find;
     if (!meta) return [];
-    // ("2e Weteringdwarsstraat" alone: its "2e" is part of its name, not a number)
-    const parsed = this.dutch && DUTCH_ORDINAL.test(query.trim()) ? null : splitAddress(query);
+    // (`noNumber`: a number at the start is part of the street's name, "2e Weteringdwarsstraat")
+    const parsed = noNumber ? null : splitAddress(query);
     const typed = parsed?.street ?? streetWords(query);
     // the last word as typed, while it may be unfinished: "1620 Gr" may be "Green", not "Grove"
     const rawLast = parsed ? parsed.rawLast : (normalise(query).split(" ").at(-1) ?? "");
@@ -1200,6 +1200,9 @@ export class Geocoder {
         // what's left is the address and its town; the postcode says roughly where
         nameQuery = q.replace(NL_PC, " ").replace(/\s+/g, " ").replace(/\s*,\s*(?:,\s*)*/g, ", ").replace(/^[,\s]+|[,\s]+$/g, "");
         if (at && !around) around = at;
+        // the postcode and the house number alone ("1012 LG 108"): the postcode is a few doors, and
+        // the number alone would find things numbered like it anywhere
+        if (/^\d+\s?[a-z]?(?:\s?[-/]\s?[a-z\d]{1,4})?$/i.test(nameQuery)) return postcodeAfter ? [postcodeAfter] : [];
       }
     } else {
       const pc = findPostcode(q);
@@ -1231,11 +1234,14 @@ export class Geocoder {
       }
     }
     if (nameQuery.trim().length < 2) return postcodeAfter ? [postcodeAfter] : results;
+    // a Dutch street that starts with an ordinal and has no number after it ("2e Weteringdwarsstraat"):
+    // its "2e" is part of its name. (Checked before moving a number: "Hoofdweg 67e" is house 67e)
+    const ordinalStreet = this.dutch && DUTCH_ORDINAL.test(nameQuery.trim()) && numberFirst(nameQuery) === nameQuery;
     if (this.dutch) nameQuery = numberFirst(nameQuery);
     // a ZIP code in an address says roughly where, when nothing else does
     const typedZip = this.zip ? zipInAddress(raw) : null;
     if (typedZip && !around) around = (await this.zipCode(typedZip)) ?? undefined;
-    const [addresses, scored] = await Promise.all([this.addresses(nameQuery, around, typedZip), this.scoredText(nameQuery, around)]);
+    const [addresses, scored] = await Promise.all([this.addresses(nameQuery, around, typedZip, ordinalStreet), this.scoredText(nameQuery, around)]);
     // exact addresses in the town asked for first; then streets, those in that town first
     // ("Thompson Close, Maltby" is that street before an access point in Ilford named after one)
     // (a street there without the number comes first only when no address there has it; and a
