@@ -74,7 +74,7 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 | [BAG via PDOK](#bag-basisregistratie-adressen-en-gebouwen-via-pdok) | nl | addresses in the search index, postcodes; answer key (two held-out municipalities, woonplaatsen) | in use (built 2026-12-05) | CC0 1.0 (PDOK's Atom feed); yes |
 | [OpenStreetMap via openstreetmap.fr](#openstreetmap-via-geofabrik) | nl | as Geofabrik's, for the Netherlands | in use (2026-12-05) | ODbL 1.0 |
 | [CBS Wijk- en Buurtkaart 2024](#leefbaarometer-30-meting-2024) | nl | buurt shapes | not used: the Leefbaarometer's own copy of the land buurten is CC0 | geometry with credit to CBS and Kadaster |
-| [Funda, Pararius links](#listings-outside-gb-and-the-us) | nl | the area as a link | tested 2026-12-05: blocked (bot checks); polygon parameter unknown | links only |
+| [Dutch portals and listings APIs](#the-netherlands-portals-and-listings-apis-2026-12-05) | nl | homes for sale and to rent | researched 2026-12-05: no API open to us; Funda and Pararius take a place and a radius in a link | portals' terms forbid systematic reuse |
 | [Natural Earth admin-0 countries](#natural-earth-admin-0-countries) | us-tx, us-ny, us-ca; the app | drawing a state's clip area (`scripts/make_area.py`); the land on the region question's overview map | in use (build only; bundled shapes) | public domain; yes |
 | [Redfin](#redfin) | us-sc, us-nc, us-tx, us-ny, us-ca | homes for sale and to rent (listings service) | in use | against Redfin's terms; Andrew accepted low-volume use |
 | [Realtor.com](#realtorcom) | us-sc, us-nc, us-tx, us-ny, us-ca | listings, second source | in use | against its terms; same decision |
@@ -1516,6 +1516,28 @@ Faced with the Netherlands (2026-12-05). What it took, for the next one (Germany
 - **Admin levels:** check which level names the country itself (`home`): the Netherlands' level 2
   is the Kingdom, level 3 the European country; both are called "Nederland".
 - **The time zone** (`ZONE_REGIONS`, `app/src/data/region.ts`) puts the country first in the list.
+
+### The Netherlands: portals and listings APIs (2026-12-05)
+
+Andrew asked for an official API first (the RentCast pattern). Researched without a browser
+(funda.nl bot-checks every automated fetch; pararius.nl read with Firecrawl):
+- **No read API is open to an outside site.** Funda's is for registered brokers and its media
+  partners (third-party docs; Funda's own pages unreachable); HousingAnywhere's: "Currently, we
+  are not onboarding new partners to the public API" (developers.housinganywhere.com); Realworks
+  tokens cover one agency's listings; brainbay (NVM's data) requires "creating added value for
+  NVM's real estate agents" (brainbay.nl); Huispedia has valuations, not listings; Kadaster and
+  CBS have transactions and indices, not homes on the market. RapidAPI and Apify offer only scrapers.
+- **The portals' terms forbid systematic reuse:** Pararius ("het niemand is toegestaan een
+  substantieel gedeelte van het Woningaanbod op te vragen en te hergebruiken"; no screen
+  scraping), Huislijn, Kamernet (8.2: no spiders, scrapers). Funda enforced its database right
+  against Jaap.nl in 2007.
+- **Links (the GB pattern) can carry a place and a radius, not a polygon:** Pararius
+  `/huurwoningen/<slug>/straal-<N>` (N in 1, 5, 10, 25, 50; confirmed); Funda
+  `/zoeken/koop?selected_area=["<slug>,<N>km"]` (and `/zoeken/huur`; from a scraper's docs,
+  unverified on funda.nl). Funda's map view puts a box (`top_left_lat` …) in its URL and lets
+  people draw an area; whether a drawn area or the box can be linked to is unverified: check by
+  hand in a normal browser.
+- To watch: Homek, a broker-run rival to Funda planned for March 2027 (DutchNews, 2026-11).
 
 ### Listings outside GB and the US
 
