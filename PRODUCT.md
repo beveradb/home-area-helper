@@ -83,9 +83,8 @@ through the area's portal link.
   and on Amsterdam time the Netherlands.
 - The US states have no property-portal links (no US portal takes a drawn area in a link);
   their homes come from the site's own listings service and are shown on its map.
-- The Netherlands has no homes yet: neither a portal link (whether Funda or Pararius takes a
-  drawn area in a link is unknown: both stopped automated browsers, 2026-12-05) nor the listings
-  service. Its areas, criteria and travel times work as everywhere else.
+- The Netherlands has both (since 2026-12-06): Funda links that carry the drawn area, and Funda
+  homes on the site's map through the listings service (`docs/DATA-SOURCES.md`, "Funda").
 
 ## Capabilities and Constraints
 

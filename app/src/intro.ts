@@ -13,7 +13,7 @@ export const PITCH = {
   who: "Looking for a place to rent or buy?",
   idea: "Find the right area first.",
   how: "Tell us where you need to get to and what you want nearby, and leave out the rough parts of town. The map shows every area that fits, then the homes for rent or sale in each one.",
-  terms: "Free. No sign-up. Your search stays in your browser.",
+  terms: "Free. No sign-up. No tracking.",
 };
 
 /** The journey in three steps, in order: the order is the information. */
