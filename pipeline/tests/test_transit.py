@@ -177,3 +177,18 @@ def test_validate_checks_the_timetables(tmp_path, monkeypatch):
     r = Report(echo=False)
     check_transit(tmp_path, {"modes": modes}, r)
     assert [x[0] for x in r.lines] == ["WARN"]
+
+
+def test_feed_credits_stay_short():
+    from hah.manifest import _feed_credits
+
+    feeds = [{"name": f"Agency {i}", "url": f"https://a{i}", "licence": "not stated", "connections": 100 - i} for i in range(20)]
+    feeds.append({"name": "Flix", "url": "https://flix", "licence": "ODbL 1.0", "connections": 3})
+    feeds.append({"name": "Broken", "url": "https://b", "licence": "x", "connections": 0, "error": "no stops.txt"})
+    credits = _feed_credits(feeds)
+    assert [c["text"] for c in credits[:2]] == ["Timetables: Agency 0", "Timetables: Agency 1"]
+    assert "Timetables: Flix" in [c["text"] for c in credits]
+    assert credits[-1]["text"] == "Timetables: 12 more transit agencies' published GTFS, via the Mobility Database"
+    assert len(credits) == 10
+    two = _feed_credits(feeds[:2] + feeds[:1])  # BODS's regions share one name: one credit
+    assert len(two) == 2

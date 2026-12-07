@@ -6,7 +6,12 @@ timetables (engine/bench/transit-accuracy.ts; docs/ACCURACY.md).
 Arrive-by searches at the region's arrive-by time on the build's service date (transit-meta.json),
 for each origin in ORIGINS[region] x mode x minutes. Responses are kept privately in the data cache
 (``transit/refs/<region>-traveltime.geojson``), never published. Needs TRAVELTIME_APP_ID and
-TRAVELTIME_API_KEY (the repo's .envrc). One search per request, spaced, backing off on 429 (big transit areas count as several hits).
+TRAVELTIME_API_KEY (the repo's .envrc).
+
+**The key allows 100 hits a month** (and 120 a minute). Ask Andrew before running this, and say
+how many searches it will make: ``--max-hits`` must be given and the run refuses to plan more.
+It stops at the first 429 (it may be the monthly cap: never retry) and saves what it has after
+every search, so nothing already paid for is lost.
 """
 
 from __future__ import annotations
@@ -82,26 +87,31 @@ def main() -> None:
     p.add_argument("--arrive", default="09:00")
     p.add_argument("--modes", default=",".join(MODES))
     p.add_argument("--minutes", default=",".join(map(str, MINUTES)))
+    p.add_argument("--max-hits", type=int, required=True, help="the most searches this run may make (the key allows 100 a month)")
+    p.add_argument("--origins", type=int, default=0, help="only the first N origins (0: all)")
     a = p.parse_args()
     headers = {"X-Application-Id": os.environ["TRAVELTIME_APP_ID"], "X-Api-Key": os.environ["TRAVELTIME_API_KEY"],
                "Content-Type": "application/json", "Accept": "application/geo+json", "User-Agent": USER_AGENT}
     arrival = f"{a.date}T{a.arrive}:00{a.tz}"
     searches = []
-    for label, lon, lat in ORIGINS[a.region]:
+    for label, lon, lat in ORIGINS[a.region][: a.origins or None]:
         for mode in a.modes.split(","):
             for minutes in map(int, a.minutes.split(",")):
                 searches.append({"id": f"{mode}|{minutes}|{label}", "coords": {"lat": lat, "lng": lon},
                                  "transportation": {"type": MODES[mode]}, "arrival_time": arrival, "travel_time": minutes * 60})
+    if len(searches) > a.max_hits:
+        raise SystemExit(f"{len(searches)} searches planned, over --max-hits {a.max_hits}: use fewer origins, modes or minutes")
     out = cache_dir() / "transit" / "refs" / f"{a.region}-traveltime.geojson"
     out.parent.mkdir(parents=True, exist_ok=True)
-    features = []
+    features = json.loads(out.read_text())["features"] if out.exists() else []
+    done = {(f["properties"]["mode"], f["properties"]["minutes"], f["properties"]["label"]) for f in features}
+    searches = [x for x in searches if tuple(x["id"].split("|", 2)[i] if i != 1 else int(x["id"].split("|")[1]) for i in range(3)) not in done]
+    print(f"{len(searches)} searches to make ({len(done)} already captured)", flush=True)
     for i in range(0, len(searches), 1):
         batch = searches[i:i + 1]
-        for attempt in range(6):
-            r = requests.post("https://api.traveltimeapp.com/v4/time-map", headers=headers, json={"arrival_searches": batch}, timeout=120)
-            if r.status_code != 429:
-                break
-            time.sleep(65)  # the limit is per minute; big transit areas count as several hits
+        r = requests.post("https://api.traveltimeapp.com/v4/time-map", headers=headers, json={"arrival_searches": batch}, timeout=180)
+        if r.status_code == 429:
+            raise SystemExit(f"429 from TravelTime after {i} searches: stopping (it may be the monthly cap). Saved {len(features)}.")
         r.raise_for_status()
         for f in r.json()["features"]:
             mode, minutes, label = f["properties"]["search_id"].split("|", 2)
@@ -109,9 +119,9 @@ def main() -> None:
             f["properties"] = {"mode": mode, "minutes": int(minutes), "label": label,
                                "origin": [s["coords"]["lng"], s["coords"]["lat"]], "arrival_time": arrival}
             features.append(f)
+        out.write_text(json.dumps({"type": "FeatureCollection", "features": features}))
         print(f"{i + len(batch)}/{len(searches)}", flush=True)
         time.sleep(2)
-    out.write_text(json.dumps({"type": "FeatureCollection", "features": features}))
     print(f"wrote {len(features)} areas to {out}")
 
 

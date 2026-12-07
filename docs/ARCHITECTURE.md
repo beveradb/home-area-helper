@@ -277,7 +277,7 @@ See [DATA.md](DATA.md) for the full contract: manifest, tile formats, geocoder s
 - **Independence by preference, not at any price** (Andrew, 2026-12-06): where open data gives as
   good an answer we publish it ourselves (timetables, for public transport); where it can't, a
   live service is fine. TravelTime's API is allowed for anything on the site (Andrew has an
-  agreement with them, within the free tier's 120 hits a minute), behind a proxy that keeps the key.
+  agreement with them, within the free tier: 100 hits a month), behind a proxy that keeps the key.
 
 ## Performance (measured 2026-11-28, M-series Mac, Chrome, data from localhost)
 

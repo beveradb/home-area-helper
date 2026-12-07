@@ -22,8 +22,9 @@ Static site + browser routing engine + offline data pipeline. Start with the new
   Turnstile (`challenges.cloudflare.com`), lazily (`app/src/homes/`). Every host is listed in the
   CSP (`app/public/_headers`, guarded by `app/src/csp.test.ts`): add one there deliberately. Keys
   stay server-side (proxy on hf2, like the listings service). **TravelTime's API is allowed for
-  anything on the site** (Andrew has an agreement with them, within the free tier's 120 hits a
-  minute; it powered the original site): use it where our own data is missing or worse.
+  anything on the site** (Andrew has an agreement with them, within the free tier; it powered the
+  original site): use it where our own data is missing or worse. **The key allows 100 hits a
+  month**: ask Andrew before any call (tests, captures), and never retry a 429.
 - **No region ships without a way to find homes** (Andrew, 2026-12-06). Finding a property to
   rent or buy is the last step of every journey: a new region is not done until it has one. Work
   down the ladder in `docs/DATA-SOURCES.md`, "Homes for a new region": an API, else scraping on

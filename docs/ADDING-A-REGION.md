@@ -92,8 +92,10 @@ and bus, coach, train and "any public transport" wherever there are timetables. 
 2. **A free API** that can be called as people search (Transitous, a national journey planner).
 3. **Timetables (GTFS) we compile ourselves**: the default. `hah/transit.py` does the work; a
    region lists its feeds.
-4. **TravelTime's API** (Andrew has an agreement with them; within 120 hits a minute, through a
-   proxy that keeps the key): where step 3's data is missing, thin, or measurably worse.
+4. **TravelTime's API** (Andrew has an agreement with them; within the free tier, **100 hits a
+   month** and 120 a minute, through a proxy that keeps the key and caches): where step 3's data is
+   missing, thin, or measurably worse. The monthly cap makes it a fallback for a small region or
+   with a heavy cache, not for a busy one.
 
 ### Step 3 in practice
 
@@ -126,8 +128,11 @@ and bus, coach, train and "any public transport" wherever there are timetables. 
    `transit-meta.json` (`error`). Check the service date (a Tuesday a week or more ahead, not in a
    holiday or Christmas week, inside as many feeds' dates as possible) and that the categories
    look like the country (a national railway with a few hundred rail connections is wrong).
-5. **Measure** against TravelTime: `uv run python scripts/capture_traveltime_transit.py <id>
-   --date <service date> --tz <UTC offset>` (add origins for the region to `ORIGINS`: city
+5. **Measure** against TravelTime. **Ask Andrew first: the key allows 100 hits a month**, a
+   search is at least one, and a 429 may mean the month is spent (never retry). Ten or so searches
+   (a few origins, "any public transport", 30 and 60 minutes) are enough:
+   `uv run python scripts/capture_traveltime_transit.py <id> --date <service date> --tz=<UTC offset>
+   --modes transit --origins 5 --max-hits 10` (add origins for the region to `ORIGINS`: city
    centres, a suburb, small towns), then `npx tsx bench/transit-accuracy.ts --data <build> --refs
    <cache>/transit/refs/<id>-traveltime.geojson` in `engine/`. Record the table in `ACCURACY.md`.
    The gate is a median overlap (IoU) of 0.65 per mode. Known difference: TravelTime caps all

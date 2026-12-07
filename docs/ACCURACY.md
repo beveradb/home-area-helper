@@ -49,6 +49,52 @@ _Generated 2026-11-28 by `npm run bench:accuracy` against data version 2026-11-2
 | **drive** | all | 35 | **0.54** | 0.96 | |
 <!-- accuracy:end -->
 
+## Public transport (Netherlands, 2026-12-06)
+
+Our timetable areas (`engine/src/transit.ts`, OVapi's GTFS for Tuesday 2026-12-15) against
+TravelTime's (`/v4/time-map`, arrival 09:00 on the same day): 20 places (city centres, a science
+park, Schiphol, small towns), bus / train / any public transport, 30 and 60 minutes; 120 areas
+(`pipeline/scripts/capture_traveltime_transit.py`, kept in `<cache>/transit/refs/`). Bench:
+`cd engine && npx tsx bench/transit-accuracy.ts --data <nl build> --refs <cache>/transit/refs/nl-traveltime.geojson`.
+Gate: median IoU 0.65 per mode.
+
+| Mode | Minutes | n | Median IoU | Lowest IoU | Median area ratio (ours / TravelTime) | Median time |
+|---|---|---|---|---|---|---|
+| bus | 30 | 20 | 0.77 | 0.52 | 1.10 | 32 ms |
+| bus | 60 | 20 | 0.76 | 0.60 | 1.06 | 107 ms |
+| **bus** | all | 40 | **0.76** | | 1.06 | |
+| train | 30 | 20 | 0.40 | 0.27 | 2.28 | 27 ms |
+| train | 60 | 20 | 0.70 | 0.06 | 1.10 | 260 ms |
+| **train** | all | 40 | **0.61** | | 1.38 | |
+| transit | 30 | 20 | 0.77 | 0.49 | 1.05 | 52 ms |
+| transit | 60 | 20 | 0.77 | 0.65 | 1.06 | 283 ms |
+| **transit** | all | 40 | **0.77** | | 1.06 | |
+
+- **Bus and any public transport pass** (0.76, 0.77; areas within 6% of TravelTime's).
+- **Train**: cities with frequent stops match (Amsterdam 0.74–0.77, Rotterdam 0.75–0.82, Den Haag
+  0.79–0.80, Utrecht 0.69–0.73). Towns whose centre is a long walk from the station don't: TravelTime
+  caps *all* walking in a journey at 15 minutes, so from Maastricht Vrijthof or Groningen Grote
+  Markt (about 15 minutes from their stations) its "train" area is a 3 km² walk at both 30 and 60
+  minutes. We allow 15 minutes' walk at each end, which is how people use trains; the difference is
+  the model, not an error. Shipped.
+- First run (walking alone counted up to the full limit): bus 0.74, train 0.35, transit 0.76, our
+  areas 1.1–2.6× TravelTime's. Counting walking alone up to 15 minutes, as TravelTime does
+  (`walkOnlyCapS`), gave the table above, and is the default.
+- No GB or US references: the TravelTime key allows 100 hits a month, and this capture used them
+  (a GB capture after it failed). GB and the US are checked by journeys below until next month's.
+
+Journeys (any public transport, arriving by 09:00 on 2026-12-15; door to door, with the walks and
+the wait at the end; the timetabled ride in brackets, from the operators' own timetables as I know them):
+
+| To | From | Ours | Ride alone |
+|---|---|---|---|
+| Manchester Piccadilly | Stockport / Wilmslow / Leeds station | 11 / 30 / 77 min | ~10 / ~20 / ~55 |
+| Edinburgh Waverley | Glasgow Queen Street / Leith | 62 / 30 min | ~50 / ~20 |
+| Bristol Temple Meads | Bath Spa / Clifton | 16 / 35 min | ~12–15 / ~20–25 |
+| Grand Central, New York | Downtown Brooklyn / Flushing / White Plains | 28 / 35 / 61 min | ~20 / ~35 / ~38 |
+| UT Austin | Downtown Austin / Mueller | 20 / 29 min | ~10–15 / ~20 |
+| Market St, San Francisco | Oakland 12th St / Palo Alto | 22 / 79 min | ~15 / ~45–60 + Muni |
+
 ## United States (unmeasured)
 
 South Carolina (`us-sc`) and North Carolina (`us-nc`) are built with the `us` road profile (`pipeline/hah/roads/profiles.py`):

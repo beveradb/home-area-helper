@@ -111,7 +111,7 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 | [planarnetwork/gb-transit (National Rail GTFS)](#transit-feeds) | gb | National Rail, Overground, Elizabeth line | in use (2026-12-06) | built from RDG's DTD data, terms for reuse not stated; Andrew accepted (address rule); NWR Schedule (OGL) to replace it once his Rail Data Marketplace account is approved |
 | [Mobility Database feeds](#transit-feeds) | us-sc, us-nc, us-tx, us-ny, us-ca | every US agency's GTFS, Amtrak | in use (2026-12-06) | per feed, mostly not stated; Andrew accepted (address rule) |
 | [Flix GTFS (FlixBus, Greyhound)](#transit-feeds) | us-* | intercity coaches | in use (2026-12-06) | ODbL 1.0 as catalogued |
-| [TravelTime API](#traveltime-api) | any | public transport reference (accuracy); fallback where our timetables are thin | in use as reference; **allowed for anything on the site** | Andrew's agreement with TravelTime, within 120 hits a minute |
+| [TravelTime API](#traveltime-api) | any | public transport reference (accuracy); fallback where our timetables are thin | in use as reference; **allowed for anything on the site** | Andrew's agreement with TravelTime, within the free tier: **100 hits a month**, 120 a minute |
 | [Public transport travel times (datasets and APIs)](#public-transport-travel-times-datasets-and-apis) | gb, nl, us | ready-made travel times; live journey planners | researched 2026-12-06; none needed yet | see entry |
 | [Broadband (Ofcom, Ookla)](#broadband-for-city-finder) | gb | City Finder (phase 06) | researched, not tried | Ookla CC BY-NC-SA |
 | [OpenFreeMap](#openfreemap) | any | alternative basemap | researched, not tried | unverified |
@@ -1195,9 +1195,10 @@ Charlotte's over the border): compare with TravelTime before relying on them.
   (`TRAVELTIME_APP_ID`, `TRAVELTIME_API_KEY`), working on 2026-12-06.
 - **Terms:** **Andrew has an agreement with TravelTime to use the API on homearea.info within the
   free tier's limits** (it was the 2019 site's only travel-time source). The generic Basic-plan
-  terms ("not to be made available to Customer's End Users", §12.5) don't apply to us. Limit: 120
-  hits a minute, shared by everyone: a big public transport isochrone counts as several (ten in one
-  request were refused; one at a time with pauses worked).
+  terms ("not to be made available to Customer's End Users", §12.5) don't apply to us. **Limits:
+  100 hits a month** (and 120 a minute). On 2026-12-06 a reference capture (120 Dutch areas, then
+  about 40 GB ones, retrying on 429s that were the monthly cap) went past it and TravelTime emailed
+  Andrew. Ask him before any call, say how many hits, and never retry a 429.
 - **Used for:** the public transport reference (`pipeline/scripts/capture_traveltime_transit.py`,
   kept privately in `<cache>/transit/refs/`; results in `ACCURACY.md`), and the fallback for any
   region or mode where our own timetables are thin or worse (through a proxy on hf2 that keeps the
@@ -1493,7 +1494,7 @@ From `TESTING.md` and `app/corpus/search/README.md`:
 - Seed the sampling; commit the cases (they're facts, not the dataset); set floors per kind in
   `thresholds.json`; run nightly against live data (`.github/workflows/live-checks.yml`).
 - For travel times there's no open key: capture a TravelTime reference per region
-  (`scripts/capture_traveltime_transit.py`; Andrew's agreement covers it; mind 120 hits a minute);
+  (`scripts/capture_traveltime_transit.py`; Andrew's agreement covers it; **100 hits a month**: ask him first);
   for walkability, Walk Score data where someone already
   has it (Austin); for an index, a published one to correlate against.
 

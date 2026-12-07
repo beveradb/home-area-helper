@@ -24,13 +24,26 @@ MODES = {
 }
 
 
-def _distinct_feeds(feeds: list[dict]) -> list[dict]:
-    """One credit per publisher (a region's many BODS regions share one)."""
+MAX_FEED_CREDITS = 8
+
+
+def _feed_credits(feeds: list[dict]) -> list[dict]:
+    """Credit lines for a region's timetables: one per publisher, the largest first. A US state's
+    hundred-odd agencies would swamp the panel, so past ``MAX_FEED_CREDITS`` the rest are one line
+    (every feed is still listed in transit-meta.json); feeds under a licence that asks for credit
+    (ODbL: Flix) are always named."""
     seen: dict[str, dict] = {}
-    for f in feeds:
-        if f.get("connections", 1) > 0:
+    for f in sorted(feeds, key=lambda f: -f.get("connections", 0)):
+        if f.get("connections", 0) > 0:
             seen.setdefault(f["name"], f)
-    return list(seen.values())
+    named = list(seen.values())
+    if len(named) <= MAX_FEED_CREDITS:
+        return [{"text": f"Timetables: {f['name']}", "url": f["url"]} for f in named]
+    top = named[:MAX_FEED_CREDITS] + [f for f in named[MAX_FEED_CREDITS:] if "ODbL" in f.get("licence", "")]
+    rest = len(named) - len(top)
+    return [*({"text": f"Timetables: {f['name']}", "url": f["url"]} for f in top),
+            {"text": f"Timetables: {rest} more transit agencies' published GTFS, via the Mobility Database",
+             "url": "https://mobilitydatabase.org"}]
 
 
 def check(manifest: dict) -> None:
@@ -77,7 +90,7 @@ def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, t
         for m in ("bus", "coach", "train", "transit"):
             if m not in transit["modes"]:
                 modes[m] = {"label": modes[m]["label"], "enabled": False, "note": "No timetables for this here"}
-        attribution = [*attribution, *({"text": f"Timetables: {f['name']}", "url": f["url"]} for f in _distinct_feeds(transit["feeds"]))]
+        attribution = [*attribution, *_feed_credits(transit["feeds"])]
     manifest = {
         "id": region["id"],
         "name": region["name"],
