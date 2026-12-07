@@ -1,7 +1,9 @@
 # Home Area Helper
 
-**https://homearea.info**: find where to live by commute, walkability and neighbourhood,
-then search those areas for homes on Zoopla, Rightmove or OnTheMarket.
+**https://homearea.info**: for anyone looking for a place to rent or buy. Find the right area
+first, by commute, walkability and neighbourhood (leaving out the rough parts of town), then see
+the homes for rent or sale in each area: on the site's own map, or on Zoopla, Rightmove,
+OnTheMarket or Funda.
 
 ![The Areas screen on a desktop: named areas listed beside a map where they are the only strong colour](docs/images/areas-desktop.jpg)
 

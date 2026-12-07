@@ -2,9 +2,47 @@ import type { RegionManifest } from "@homearea/engine";
 import { useMemo } from "react";
 import { buildCriteria } from "../criteria";
 import { useApp } from "../state/store";
+import { COMING_SOON, PITCH } from "../intro";
 import { clock, criteriaNames, t } from "../words";
+import { FEEDBACK_EMAIL } from "./HomesFallback";
 import { Flag } from "./Flag";
 import { Sheet } from "./Sheet";
+
+/** What the site is and what's coming: the part of "How this works" that needs no region. */
+function About() {
+  return (
+    <p>
+      Home Area Helper is for anyone looking for a place to rent or buy. {PITCH.how} {PITCH.terms}
+    </p>
+  );
+}
+
+function Coming() {
+  return (
+    <>
+      <h3>Coming soon</h3>
+      <ul className="coming-list">
+        {COMING_SOON.map((c) => (
+          <li key={c}>{c[0].toUpperCase() + c.slice(1)}</li>
+        ))}
+      </ul>
+      <p className="sources">
+        <a href={`mailto:${FEEDBACK_EMAIL}`}>Ask for somewhere or something sooner: {FEEDBACK_EMAIL}</a>
+      </p>
+    </>
+  );
+}
+
+/** Before a region is chosen there is no data to describe: what the site is, and what's coming. */
+export function AboutSheet({ onClose }: { onClose(): void }) {
+  return (
+    <Sheet title="How this works" onClose={onClose}>
+      <About />
+      <p>Choose where you’re looking to see how the answer is worked out there, and the data it comes from.</p>
+      <Coming />
+    </Sheet>
+  );
+}
 
 /** How the answer is worked out, and what data this region's answer is made from. */
 export function InfoSheet({ manifest, onClose }: { manifest: RegionManifest; onClose(): void }) {
@@ -29,6 +67,7 @@ export function InfoSheet({ manifest, onClose }: { manifest: RegionManifest; onC
           </button>
         </p>
       )}
+      <About />
       <p>
         For each place you need to get to, we work out where you could set off from and still arrive by {clock(manifest.arriveBy, manifest.locale)} on a
         weekday, for each way of travelling you choose, using OpenStreetMap roads and paths. You can also look around a town
@@ -52,6 +91,7 @@ export function InfoSheet({ manifest, onClose }: { manifest: RegionManifest; onC
           is sent, there are no accounts, and the server keeps its record of lookups for 14 days.
         </p>
       )}
+      <Coming />
       <h3>Data sources</h3>
       <ul className="sources">
         {manifest.attribution.map((a) => (

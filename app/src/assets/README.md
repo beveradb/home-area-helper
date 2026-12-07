@@ -36,3 +36,8 @@ To retake one without the live site: serve the build (`docs/ADDING-A-REGION.md`,
 the app against it on its own port (`VITE_DATA_URL=http://localhost:<port> npx vite --port 5180`),
 open `/us/nc` at 390 px wide and 2x, press "See an example first", set `.map-wrap` and `.map`
 to 158 px high, zoom, hide `.maplibregl-ctrl`, `.map-why` and `.target-pin`, and capture `.map`.
+
+`../../public/share.jpg` (1200 x 630) is the picture a link to the site shows when it is pasted
+into a chat or a social post (`og:image` in `index.html`): `docs/images/areas-desktop.jpg` scaled
+to 1200 wide and cropped from the centre (`magick … -resize 1200x -gravity center -crop 1200x630+0+0`),
+made 2026-12-06. Retake it when that picture is retaken.
