@@ -41,6 +41,9 @@ def _parser() -> argparse.ArgumentParser:
     probe.add_argument("--channel", choices=["buy", "rent", "both"], default="both")
     probe.add_argument("--bbox", help="west,south,east,north; default: one cell in the region")
     probe.add_argument("--pages", type=int, default=1, help="result pages to fetch at most (funda; each is a request)")
+    probe.add_argument(
+        "--transport", action="append", metavar="NAME", help="direct, proxyempire or firecrawl (funda; repeat for an order). Default: the settings' order"
+    )
     probe.add_argument("--save", metavar="DIR", help="write each raw response body here")
     probe.add_argument("--pause", type=float, default=5.0, help="seconds between requests")
     probe.add_argument("--min-price", type=float)
@@ -101,6 +104,17 @@ async def probe(args: argparse.Namespace, sleep: Callable[[float], Awaitable[Non
             return 2
         if getattr(adapter, "paged", False):
             adapter.sleep = sleep  # its pace between pages
+        if args.transport:
+            if getattr(adapter, "chain", None) is None:
+                print(f"adapter {args.adapter} has no transports")
+                return 2
+            from . import transport
+
+            missing = [t for t in args.transport if t not in transport.available(settings)]
+            if missing:
+                print(f"not configured: {', '.join(missing)}")
+                return 2
+            await adapter.use_transports(args.transport)
         try:
             for i, channel in enumerate(channels):
                 if i:
@@ -146,6 +160,8 @@ async def _paged(adapter, args, channel, ring, bbox, filters, region, extra) -> 
     print(f"{channel}: {adapter.build_url(channel, ring, filters)}")
     try:
         items, total, pages = await adapter.pages(channel, ring, filters)
+        if getattr(adapter, "last_via", None):
+            print(f"{channel}: fetched via {adapter.last_via}")
         homes = await adapter.place(channel, items, ring, region)
     except Blocked as exc:
         print(f"{channel}: BLOCKED ({exc}). Stopping; do not retry.")
