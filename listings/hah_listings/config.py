@@ -13,6 +13,8 @@ SECRET_ENV = {
     "session_key": "SESSION_KEY",
     "rentcast_key": "RENTCAST_KEY",
     "ntfy_token": "NTFY_TOKEN",
+    "proxyempire_proxy": "PROXYEMPIRE_PROXY",
+    "firecrawl_key": "FIRECRAWL_API_KEY",
 }
 
 
@@ -51,6 +53,16 @@ class Settings:
     # of 15 homes, paced like separate calls (pace_s), so at most 3 page requests a lookup
     budget_funda: int = 300
     funda_max_pages: int = 3
+    # How a scraped source's pages are fetched, in order (transport.py): direct, proxyempire, firecrawl.
+    # A transport without its secret is left out. A refusal rests that transport (breaker steps) and the next is tried.
+    transports_funda: tuple[str, ...] = ("direct", "proxyempire", "firecrawl")
+    # Paid transports' daily budgets: ProxyEmpire in kB received (a Funda page is ~190 kB; ~$2.85-3.50/GB),
+    # Firecrawl in credits (1 a page). Both alert at 80%.
+    budget_proxyempire: int = 150_000
+    budget_firecrawl: int = 200
+    # Firecrawl takes ~12 s a page: one results page a lookup keeps inside deadline_s
+    firecrawl_max_pages: int = 1
+    firecrawl_timeout_s: float = 30
     breaker_steps_s: tuple[int, ...] = (3600, 6 * 3600, 24 * 3600)
     source_cap: int = 350
     upstream_timeout_s: float = 10
@@ -76,6 +88,8 @@ class Settings:
     session_key: str | None = field(default=None, repr=False)
     rentcast_key: str | None = field(default=None, repr=False)
     ntfy_token: str | None = field(default=None, repr=False)
+    proxyempire_proxy: str | None = field(default=None, repr=False)  # host:port:user:password
+    firecrawl_key: str | None = field(default=None, repr=False)
 
     def budget(self, source: str) -> tuple[int | None, str]:
         """The request budget for a source and its window ("day" or "month")."""

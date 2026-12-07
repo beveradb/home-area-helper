@@ -130,14 +130,15 @@ class Limits:
         limit, name, window = self._budget(source)
         return limit is None or self.store.get(name, window) < limit
 
-    def spend(self, source: str) -> bool:
-        """Count one upstream call. True when this call takes the budget past 80%."""
+    def spend(self, source: str, n: int = 1) -> bool:
+        """Count one upstream call (or n units of a budget kept in other units, e.g. kB).
+        True when this takes the budget past 80%."""
         limit, name, window = self._budget(source)
-        used = self.store.incr(name, window)
+        used = self.store.incr(name, window, n)
         if limit is None:
             return False
         mark = 0.8 * limit
-        return used - 1 < mark <= used
+        return used - n < mark <= used
 
     # Circuit breakers
 

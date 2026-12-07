@@ -6,8 +6,10 @@ with **longitude first** in each pair. The answer is the website's page; the res
 holds 15 homes; `page=N` (from 1) asks for the next.
 
 Plain HTTP gets Funda's bot check, so pages are fetched with curl_cffi impersonating Safari
-(Andrew approved getting round the check, 2026-12-06). A challenge page, or HTTP 403 or 429, is
-`Blocked`: never retried here, the service's breaker pauses the source.
+(Andrew approved getting round the check, 2026-12-06), through the transports in
+`transports_funda` (transport.py): directly, then through a Dutch residential IP (ProxyEmpire),
+then Firecrawl. A challenge page, or HTTP 403 or 429, rests that transport and the next is tried;
+when all refuse it is `Blocked` and the service's breaker pauses the source.
 
 Search results carry no coordinates. Each home is placed at its postcode's middle (a Dutch
 postcode is a few doors) from our own published data, `geocode/pc/<4 digits>.json` on
@@ -35,6 +37,7 @@ import httpx
 from shapely.geometry import Point, Polygon
 from shapely.prepared import prep
 
+from .. import transport
 from ..catalogue import upstream
 from ..config import RegionConfig, Settings
 from ..models import Filters, Listing, Units
@@ -46,6 +49,7 @@ PATHS = {"rent": "huur", "buy": "koop"}
 PHOTO = "https://cloud.funda.nl/{id}?options=width=464"
 PAGE_SIZE = 15
 IMPERSONATE = "safari"
+COUNTRY = "nl"  # where a proxy's IP should be: Dutch sites trust Dutch addresses more
 HEADERS = {"Accept-Language": "nl-NL,nl;q=0.9,en;q=0.8"}
 # what Funda's bot check page says (title "Je bent bijna op de pagina die je zoekt", and its form)
 CHALLENGE = ("__akam_recaptcha_validate", "Je bent bijna op de pagina")
@@ -469,30 +473,34 @@ class FundaAdapter:
         self.s = s
         self.max_pages = s.funda_max_pages
         self.postcodes = Postcodes(client, s.data_url, clock)
-        self._get = get or self._curl_get
-        self._session: Any = None
+        self.chain: transport.Chain | None = None
+        if get is None:
+            self.chain = transport.build("funda", client, s, refused, IMPERSONATE, HEADERS)
+        self._get = get or self._chain_get
+        self.last_via: str | None = None
         self.sleep, self.rng, self.clock = sleep, rng, clock
         # for the probe (cli.py): called with (page number, body) for each page fetched; raw parameters added to each URL
         self.on_page: Callable[[int, str], None] | None = None
         self.extra = ""
 
-    async def _curl_get(self, url: str) -> tuple[int, str]:
-        from curl_cffi.requests import AsyncSession
-        from curl_cffi.requests.exceptions import RequestException
+    async def _chain_get(self, url: str) -> tuple[int, str]:
+        assert self.chain is not None
+        page = await self.chain.get(url, COUNTRY)
+        self.last_via = page.via
+        return page.status, page.text
 
-        if self._session is None:
-            # one session, so the cookies the site sets are sent back like a browser's
-            self._session = AsyncSession(impersonate=IMPERSONATE, headers=HEADERS)
-        try:
-            r = await self._session.get(url, timeout=self.s.upstream_timeout_s)
-        except RequestException as exc:
-            raise SourceError(f"funda request failed: {type(exc).__name__}") from exc
-        return r.status_code, r.text
+    async def use_transports(self, names: list[str]) -> None:
+        """Fetch through these transports, in this order (the probe's --transport)."""
+        await self.aclose()
+        chain = transport.build("funda", self.postcodes.client, self.s, refused, IMPERSONATE, HEADERS, names)
+        if self.chain is not None and self.chain.limits is not None:
+            chain.attach(self.chain.limits, self.chain.notify)
+        self.chain = chain
+        self._get = self._chain_get
 
     async def aclose(self) -> None:
-        if self._session is not None:
-            await self._session.close()
-            self._session = None
+        if self.chain is not None:
+            await self.chain.aclose()
 
     def build_url(self, channel: str, ring: Ring, filters: Filters, page: int = 1) -> str:
         params: dict[str, str] = {"availability": "available,negotiations"}
@@ -526,14 +534,16 @@ class FundaAdapter:
     async def pages(self, channel: str, ring: Ring, filters: Filters) -> tuple[list[dict[str, Any]], int, int]:
         """The search's results, page after page: (homes, how many the search found, pages fetched)."""
         found: dict[Any, dict[str, Any]] = {}
-        total, page = 0, 0
-        while page < max(1, self.max_pages):
+        total, page, cap = 0, 0, max(1, self.max_pages)
+        while page < cap:
             if page:
                 await self.sleep(max(0.0, self.s.pace_s + self.rng(-self.s.pace_jitter_s, self.s.pace_jitter_s)))
             page += 1
             body = await self.fetch(self.build_url(channel, ring, filters, page))
             if self.on_page:
                 self.on_page(page, body)
+            if self.chain is not None and self.last_via:
+                cap = self.chain.page_cap(self.last_via, cap)  # Firecrawl is slow: fewer pages
             items, total = results(body)
             before = len(found)
             for item in items:
@@ -561,6 +571,11 @@ class FundaAdapter:
     async def search(self, channel: str, ring: Ring, bbox: BBox, filters: Filters, region: RegionConfig) -> tuple[list[Listing], bool]:
         items, total, _ = await self.pages(channel, ring, filters)
         return await self.place(channel, items, ring, region), total > len(items)
+
+
+def refused(status: int, body: str) -> bool:
+    """Funda turning us away: HTTP 403 or 429, or its bot check page."""
+    return status in (403, 429) or any(mark in body for mark in CHALLENGE)
 
 
 def create(client: httpx.AsyncClient, s: Settings) -> FundaAdapter:

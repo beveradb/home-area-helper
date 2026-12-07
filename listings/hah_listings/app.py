@@ -201,6 +201,10 @@ def create_app(
     else:
         deps.settings = s
         clock = clock or deps.clock
+    for adapter in deps.adapters.values():
+        chain = getattr(adapter, "chain", None)
+        if chain is not None:  # a scraping adapter's transports share the service's breakers, budgets and alerts
+            chain.attach(deps.limits, deps.notify)
     state = {"purged_at": 0.0}
     session_rate = RateLimiter(s.session_rate_per_10min, 600, clock)
     listings_rate = RateLimiter(s.listings_rate_per_min, 60, clock)
@@ -241,8 +245,11 @@ def create_app(
 
     @app.get("/healthz")
     async def healthz() -> dict:
-        sources = {}
-        for name in deps.adapters:
+        sources, transports = {}, {}
+        for name, adapter in deps.adapters.items():
+            chain = getattr(adapter, "chain", None)
+            if chain is not None:
+                transports[name] = chain.usable()
             if deps.limits.breaker_open(name):
                 sources[name] = "open"
             elif not deps.limits.budget_ok(name):
@@ -255,6 +262,7 @@ def create_app(
             "commit": COMMIT,
             "catalogue": CATALOGUE_HASH,
             "sources": sources,
+            "transports": transports,
         }
 
     @app.post("/v1/check")

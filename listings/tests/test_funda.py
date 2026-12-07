@@ -9,7 +9,7 @@ import respx
 
 from conftest import fixture_text
 from fakes import FakeClock, make_deps
-from hah_listings import cli
+from hah_listings import cli, transport
 from hah_listings.adapters import funda
 from hah_listings.adapters.base import Blocked, SourceError
 from hah_listings.adapters.funda import FundaAdapter, area, decode_polyline, encode_polyline, results, search_state
@@ -377,63 +377,82 @@ async def test_probe_funda(tmp_path, capsys, monkeypatch):
     bodies = [page([item(n) for n in range(15)], 20, criteria={"page": 1, "price": {"min": 1000, "max": None}}), fixture_text("funda_rent.html")]
     asked = []
 
-    async def fake_get(self, url):
-        asked.append(url)
-        return 200, bodies.pop(0)
+    async def fake_get(self, url, country):
+        asked.append((url, country))
+        return transport.Page(200, bodies.pop(0), self.name, 1)
 
     async def no_sleep(seconds):
         pass
 
-    monkeypatch.setattr(FundaAdapter, "_curl_get", fake_get)
+    monkeypatch.setattr(transport.Direct, "get", fake_get)
     with respx.mock:
         data_host(SHARDS)
         argv = ["probe", "funda", "--channel", "rent", "--pages", "2", "--min-price", "1000", "--save", str(tmp_path), "--extra", "sort=date_down"]
         code = await cli.probe(cli._parser().parse_args(argv), no_sleep)
-    assert code == 0 and len(asked) == 2
-    assert "price=1000-" in asked[0] and "sort=date_down" in asked[0] and "page=2" in asked[1]
+    assert code == 0 and len(asked) == 2 and {c for _, c in asked} == {"nl"}
+    assert "price=1000-" in asked[0][0] and "sort=date_down" in asked[0][0] and "page=2" in asked[1][0]
     assert (tmp_path / "funda_rent_p1.html").exists() and (tmp_path / "funda_rent_p2.html").exists()
     out = capsys.readouterr().out
-    assert "rent: 2 page(s), 22 results of 7" in out and "'offering_type': 'rent'" in out
+    assert "rent: 2 page(s), 22 results of 7" in out and "'offering_type': 'rent'" in out and "fetched via direct" in out
 
 
 async def test_probe_funda_stops_at_a_block(capsys, monkeypatch):
-    async def blocked(self, url):
-        return 403, "no"
+    async def blocked(self, url, country):
+        return transport.Page(403, "no", self.name, 2)
 
     async def no_sleep(seconds):
         pass
 
-    monkeypatch.setattr(FundaAdapter, "_curl_get", blocked)
+    monkeypatch.setattr(transport.Direct, "get", blocked)
     assert await cli.probe(cli._parser().parse_args(["probe", "funda"]), no_sleep) == 3
     assert "BLOCKED" in capsys.readouterr().out
 
 
-async def test_curl_session_is_safari_kept_and_closed(monkeypatch):
-    import curl_cffi.requests as cr
-    from curl_cffi.requests.exceptions import RequestException
+async def test_probe_refuses_a_transport_without_its_secret(capsys):
+    args = cli._parser().parse_args(["probe", "funda", "--transport", "firecrawl"])
+    assert await cli.probe(args) == 2
+    assert "not configured: firecrawl" in capsys.readouterr().out
 
-    made = []
 
-    class FakeSession:
-        def __init__(self, **kw):
-            self.kw, self.closed, self.fail = kw, False, False
-            made.append(self)
+async def test_probe_uses_the_transports_asked_for(capsys, monkeypatch):
+    monkeypatch.setenv("FIRECRAWL_API_KEY", "fc-test")
+    used = []
 
-        async def get(self, url, timeout):
-            if self.fail:
-                raise RequestException("timed out")
-            return type("R", (), {"status_code": 200, "text": f"<html>{url}</html>"})()
+    async def fake_firecrawl(self, url, country):
+        used.append(self.name)
+        return transport.Page(200, page([item(1)], 1), self.name, 1)
 
-        async def close(self):
-            self.closed = True
+    async def no_sleep(seconds):
+        pass
 
-    monkeypatch.setattr(cr, "AsyncSession", FakeSession)
-    a = funda.create(httpx.AsyncClient(), S)
-    assert await a._curl_get("https://www.funda.nl/a") == (200, "<html>https://www.funda.nl/a</html>")
-    await a._curl_get("https://www.funda.nl/b")
-    assert len(made) == 1 and made[0].kw == {"impersonate": "safari", "headers": {"Accept-Language": "nl-NL,nl;q=0.9,en;q=0.8"}}
-    made[0].fail = True
-    with pytest.raises(SourceError):
-        await a._curl_get("https://www.funda.nl/c")
-    await a.aclose()
-    assert made[0].closed and a._session is None
+    monkeypatch.setattr(transport.Firecrawl, "get", fake_firecrawl)
+    with respx.mock:
+        data_host(SHARDS)
+        args = cli._parser().parse_args(["probe", "funda", "--channel", "rent", "--transport", "firecrawl"])
+        assert await cli.probe(args, no_sleep) == 0
+    assert used == ["firecrawl"] and "fetched via firecrawl" in capsys.readouterr().out
+
+
+def test_funda_fetches_through_its_transports_in_order(monkeypatch):
+    monkeypatch.setenv("PROXYEMPIRE_PROXY", "v2.proxyempire.io:5000:r_abc-country-us-sid-x:pw")
+    monkeypatch.setenv("FIRECRAWL_API_KEY", "fc-test")
+    from hah_listings.config import load_settings
+
+    a = funda.create(httpx.AsyncClient(), load_settings())
+    assert [t.name for t in a.chain.transports] == ["direct", "proxyempire", "firecrawl"]
+    assert [t.name for t in funda.create(httpx.AsyncClient(), S).chain.transports] == ["direct"]
+    assert funda.refused(403, "") and funda.refused(200, "x __akam_recaptcha_validate x") and not funda.refused(200, "<html>")
+
+
+async def test_through_firecrawl_a_lookup_fetches_one_page():
+    """Firecrawl takes ~12 s a page: after a page from it, the search stops (firecrawl_max_pages)."""
+    from test_transport import Fake
+
+    fire = Fake("firecrawl", (200, page([item(n) for n in range(15)], 40)), max_pages=1)
+    direct = Fake("direct", (403, "no"))
+    a = adapter(None, httpx.AsyncClient())
+    a.chain = transport.Chain("funda", [direct, fire], funda.refused)
+    a._get = a._chain_get
+    items, total, pages = await a.pages("rent", RING, Filters())
+    assert (len(items), total, pages, a.last_via) == (15, 40, 1, "firecrawl")
+    assert fire.asked[0][1] == "nl"
