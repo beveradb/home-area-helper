@@ -833,7 +833,8 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
   its database right against Jaap.nl in 2007. Low volume, a 12-hour cache, photos loaded from
   Funda's host, never copied; credited "Listings via Funda".
 - **Status:** in use for `nl` since listings 0.5.0 and data `nl/2026-12-06`; through transports
-  since listings 0.6.0 (2026-12-06).
+  since listings 0.6.0 (2026-12-06). After the 0.6.0 deploy (~00:30 UTC 2026-12-07) direct from
+  hf2 answered 200 again: the block on hf2's IP lasted under a day.
 
 ### ProxyEmpire and Firecrawl: transports for scraped sources
 
@@ -856,6 +857,9 @@ transport a daily budget with an ntfy alert at 80%, and an alert when a fallback
   (`host:port:user:password`, as the dashboard gives it; the Mac's `.envrc` has it as
   `PROXYEMPIRE_PROXY_ONE`). Budget `budget_proxyempire` 150,000 kB a day (~$0.45 at most).
   **Funda through it (2026-12-06, from the Mac):** HTTP 200, a 187 kB page, 5 homes parsed and placed.
+  From hf2 after the deploy: one refusal on the first IP drawn, then a new session exited in NL
+  and got HTTP 200 (187 kB). Residential IPs vary: one bad IP rests the transport for an hour
+  (a retry with a fresh IP before resting is a follow-up).
 - **Firecrawl** (firecrawl.dev), a hosted browser: `POST https://api.firecrawl.dev/v2/scrape` with
   `formats: ["rawHtml"]` (Funda's data is in a script tag, so markdown won't do), `proxy:
   "enhanced"`, `waitFor: 2000`, `maxAge: 0`. 1 credit a page, escalation included. Its own status
