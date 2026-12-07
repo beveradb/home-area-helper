@@ -19,9 +19,17 @@ import { haversineM, type LngLat, LocalProjection } from "./geo";
 import { type BBoxM, emptyBBox, Grid, gridForBBox, unionBBox } from "./grid";
 import { LRU } from "./lru";
 import { closeMask, fillHoles } from "./morph";
-import { ROAD_MODES, type Mode, type RegionManifest } from "./manifest";
+import { ROAD_MODES, type Mode, type RegionManifest, type TransitMode } from "./manifest";
 import type { RoadMode } from "./roads";
-import { computeReach, DEFAULT_TUNING, type ModeTuning, rasterizeReach, type Reach } from "./surface";
+import { computeReach, DEFAULT_TUNING, type ModeTuning, rasterizeReach, type Reach, WALK_MS } from "./surface";
+import {
+  computeTransitReach,
+  DEFAULT_TRANSIT_TUNING,
+  rasterizeTransit,
+  TransitData,
+  type TransitReach,
+  type TransitTuning,
+} from "./transit";
 import {
   activeFilters,
   type Filters,
@@ -129,6 +137,9 @@ export class QueryEngine {
   private zoneRasters = new LRU<string, Promise<ZoneRaster>>(4);
   private walkRasters = new LRU<string, Promise<Uint8Array>>(4);
   private tuning: Record<RoadMode, ModeTuning>;
+  private transitData: TransitData | null;
+  private transitTuning: TransitTuning;
+  private transitReaches = new LRU<string, Promise<TransitReach>>(4);
 
   constructor(
     private readonly ds: DataSource,
@@ -150,6 +161,44 @@ export class QueryEngine {
         costs: { classFactor: o.classFactor ?? d.costs.classFactor, urbanFactor: o.urbanFactor ?? d.costs.urbanFactor },
       };
     }
+    this.transitData = manifest.transit ? new TransitData(ds, manifest.transit) : null;
+    this.transitTuning = { ...DEFAULT_TRANSIT_TUNING, ...(manifest.transit?.tuning ?? {}) };
+  }
+
+  /** Can this region answer a search by this mode? */
+  usable(m: Mode): boolean {
+    if ((ROAD_MODES as string[]).includes(m)) return this.manifest.modes[m]?.enabled !== false;
+    return !!this.manifest.modes[m]?.enabled && !!this.manifest.transit?.modes[m as TransitMode]?.length && !!this.transitData;
+  }
+
+  private transitReach(mode: TransitMode, at: LngLat, limitS: number): Promise<{ transit: TransitReach; walk: Reach }> {
+    const key = `${mode}|${at[0].toFixed(6)}|${at[1].toFixed(6)}`;
+    const existing = this.transitReaches.get(key);
+    // an earlier search that failed is simply done again
+    const p = existing?.then((r) => (r.limitS >= limitS ? r : null), () => null) ?? Promise.resolve(null);
+    const data = this.transitData!;
+    const tuning = this.transitTuning;
+    const walk = this.reach("walk", at, limitS);
+    const next = p.then(async (r) => {
+      if (r) return r;
+      const w = await walk;
+      // the walk from stops near the target, from the walk graph's own search
+      const cap = Math.min(tuning.accessCapS, limitS);
+      const half = cap * WALK_MS + 100;
+      const proj = new LocalProjection(at);
+      const eg = gridForBBox(proj, { minX: -half, minY: -half, maxX: half, maxY: half }, { minCellM: 20, maxCells: 250_000 });
+      const secs = rasterizeReach(w, eg, Math.min(w.limitS, cap));
+      const before = data.bytesLoaded;
+      const tr = await computeTransitReach(data, mode, at, limitS, (lon, lat) => {
+        const c = eg.cellAt(...proj.toXY([lon, lat]));
+        return c >= 0 ? secs[c] : Infinity;
+      }, tuning);
+      this.bytesLoaded += data.bytesLoaded - before;
+      return tr;
+    });
+    this.transitReaches.set(key, next);
+    next.catch(() => this.transitReaches.delete(key));
+    return Promise.all([next, walk]).then(([transit, walk]) => ({ transit, walk }));
   }
 
   /** The last result's grid and cell labels, kept for `areaWalkability`. */
@@ -235,7 +284,8 @@ export class QueryEngine {
     const key = `${mode}|${at[0].toFixed(6)}|${at[1].toFixed(6)}`;
     const existing = this.reaches.get(key);
     // one search at a longer limit answers every shorter limit
-    const p = existing?.then((r) => (r.limitS >= limitS ? r : null)) ?? Promise.resolve(null);
+    // an earlier search that failed is simply done again
+    const p = existing?.then((r) => (r.limitS >= limitS ? r : null), () => null) ?? Promise.resolve(null);
     const next = p.then(
       (r) =>
         r ??
@@ -365,16 +415,42 @@ export class QueryEngine {
     const warnings: string[] = [];
     const proj = new LocalProjection(t.at);
     const modes = (Object.entries(t.modes) as [Mode, number][]).filter(([, min]) => min > 0);
-    const roadModes = modes.filter(([m]) => (ROAD_MODES as string[]).includes(m)) as [RoadMode, number][];
     for (const [m] of modes)
-      if (!(ROAD_MODES as string[]).includes(m) || !this.manifest.modes[m]?.enabled)
-        warnings.push(`${this.manifest.modes[m]?.label ?? m} isn't available yet, so it was left out.`);
-    const usable = roadModes.filter(([m]) => this.manifest.modes[m]?.enabled !== false);
+      if (!this.usable(m)) warnings.push(`${this.manifest.modes[m]?.label ?? m} isn't available yet, so it was left out.`);
+    const usable = modes.filter(([m]) => this.usable(m));
 
-    const reaches = await Promise.all(usable.map(([m, min]) => this.reach(m, t.at, min * 60).then((r) => [m, min, r] as const)));
+    // each mode: how far it reaches, and how to write its times onto the target's grid
+    type Item = { mode: Mode; min: number; bbox: BBoxM; raster: (g: Grid, limitS: number) => Float32Array; closeRadiusM: number; fillHolesM2: number };
+    const items: Item[] = await Promise.all(
+      usable.map(async ([m, min]): Promise<Item> => {
+        if ((ROAD_MODES as string[]).includes(m)) {
+          const r = await this.reach(m as RoadMode, t.at, min * 60);
+          const tn = this.tuning[m as RoadMode];
+          return { mode: m, min, bbox: r.bbox, raster: (g, l) => rasterizeReach(r, g, l), closeRadiusM: tn.closeRadiusM, fillHolesM2: tn.fillHolesM2 };
+        }
+        const { transit, walk } = await this.transitReach(m as TransitMode, t.at, min * 60);
+        if (transit.truncated)
+          warnings.push(`${this.manifest.modes[m]?.label ?? m}: the furthest journeys may be missing, so the area may be a little small at its edges.`);
+        const tn = this.transitTuning;
+        return {
+          mode: m,
+          min,
+          bbox: unionBBox(walk.bbox, transit.bbox),
+          // walking all the way counts too
+          raster: (g, l) => {
+            const a = rasterizeTransit(transit, g, l);
+            const b = rasterizeReach(walk, g, Math.min(l, walk.limitS, tn.walkOnlyCapS));
+            for (let c = 0; c < a.length; c++) if (b[c] < a[c]) a[c] = b[c];
+            return a;
+          },
+          closeRadiusM: tn.closeRadiusM,
+          fillHolesM2: tn.fillHolesM2,
+        };
+      }),
+    );
     let bbox: BBoxM = emptyBBox();
-    for (const [, , r] of reaches) bbox = unionBBox(bbox, r.bbox);
-    const fallback = reaches.length === 0;
+    for (const it of items) bbox = unionBBox(bbox, it.bbox);
+    const fallback = items.length === 0;
     if (fallback) {
       const r = Math.max(100, t.fallbackRadiusM);
       bbox = { minX: -r, minY: -r, maxX: r, maxY: r };
@@ -388,13 +464,14 @@ export class QueryEngine {
     const modePolys: Partial<Record<Mode, MultiPolygon>> = {};
     const travel = new Uint8Array(grid.size);
     const times: { mode: Mode; secs: Float32Array; limitS: number }[] = [];
-    for (const [m, min, r] of reaches) {
-      const secs = rasterizeReach(r, grid, min * 60);
-      times.push({ mode: m, secs, limitS: min * 60 });
+    for (const it of items) {
+      const limitS = it.min * 60;
+      const secs = it.raster(grid, limitS);
+      times.push({ mode: it.mode, secs, limitS });
       let mm: Uint8Array = new Uint8Array(grid.size);
-      for (let c = 0; c < mm.length; c++) if (secs[c] <= min * 60) mm[c] = 1;
-      mm = fillHoles(closeMask(mm, grid, this.tuning[m].closeRadiusM), grid, this.tuning[m].fillHolesM2);
-      modePolys[m] = contourMask(mm, grid);
+      for (let c = 0; c < mm.length; c++) if (secs[c] <= limitS) mm[c] = 1;
+      mm = fillHoles(closeMask(mm, grid, it.closeRadiusM), grid, it.fillHolesM2);
+      modePolys[it.mode] = contourMask(mm, grid);
       for (let c = 0; c < mm.length; c++) travel[c] |= mm[c];
     }
     if (fallback) circleMask(grid, Math.max(100, t.fallbackRadiusM), travel);

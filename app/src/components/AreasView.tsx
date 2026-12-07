@@ -28,7 +28,7 @@ function AreaCard({ area, manifest }: { area: AreaInfo; manifest: RegionManifest
     if (isSel && selected?.from === "map") ref.current?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
   }, [isSel, selected]);
   // two fixed lines: the journey, then the neighbourhood facts (no line can end on a separator)
-  const facts = [journeyText(area, targets), [walk != null ? `walkability ${walk}` : "", areaSize(area.areaKm2, manifest.units === "imperial")].filter(Boolean).join(" · ")].filter(Boolean);
+  const facts = [journeyText(area, targets, manifest.locale), [walk != null ? `walkability ${walk}` : "", areaSize(area.areaKm2, manifest.units === "imperial")].filter(Boolean).join(" · ")].filter(Boolean);
   return (
     <li ref={ref} className={`area ${isSel ? "sel" : ""}`}>
       <button className="area-main" aria-pressed={isSel} onClick={() => selectArea(isSel ? null : area.index, "list")}>

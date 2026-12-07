@@ -89,8 +89,9 @@ through the area's portal link.
 ## Capabilities and Constraints
 
 - Commute: one or more targets (workplace, station, school), minutes per mode (walk, cycle,
-  drive), combined as "near all" or "near any". Travel time means arriving at the target by
-  09:00 on a weekday. Public transport is planned, not built.
+  drive, and where the region has timetables bus, coach, train and any public transport),
+  combined as "near all" or "near any". Travel time means arriving at the target by 09:00 on a
+  weekday; public transport times follow one ordinary Tuesday's timetable and include the wait.
 - Driving times are less accurate than walking and cycling (see `docs/ACCURACY.md`).
 - Finding a place: one box takes what people copy from a map app (an address, a business or
   building, a postcode or ZIP code, a town, coordinates, a map link, a Plus Code) or "where I
@@ -115,12 +116,17 @@ through the area's portal link.
   by price and bedrooms, for the part of an area that is in the map view. Each home opens
   its listing on the source's site. There are no saved homes, alerts or accounts yet: alerts for
   new homes that fit and a profile are planned, and the first screen lists them as coming soon.
-- No runtime third parties, with two exceptions used only after someone presses "Show
-  homes": the listings service (and listing photos from the sources' image hosts) and
-  Cloudflare Turnstile. Otherwise the app may fetch only from its own origin and
-  `data.homearea.info` (CSP in `app/public/_headers`). Fonts, tiles and icons are self-hosted.
+- Independence is preferred, but a good experience comes first (Andrew, 2026-12-06): build on
+  open data we publish where it answers as well; use a live service where it can't (TravelTime's
+  API is allowed: Andrew has an agreement with them). **Every call to a third-party API goes
+  through the backend** (hf2), which caps it below the provider's limits (TravelTime: about 10 a
+  day of its 100 a month), records every raw response and reuses it for the same request
+  (Andrew, 2026-12-07). Today the app fetches from its own origin and `data.homearea.info`, plus,
+  after "Show homes", the listings service (and listing photos from the sources' image hosts)
+  and Cloudflare Turnstile. Every host is in the CSP (`app/public/_headers`). Fonts, tiles and
+  icons are self-hosted.
 - Share links v3, and the v2 and 2019 imports, must keep working.
-- Undecided: listings for Great Britain; the public-transport UI.
+- Undecided: listings for Great Britain.
 
 ## Brand Commitments
 

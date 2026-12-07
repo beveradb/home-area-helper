@@ -15,6 +15,9 @@ SECRET_ENV = {
     "ntfy_token": "NTFY_TOKEN",
     "proxyempire_proxy": "PROXYEMPIRE_PROXY",
     "firecrawl_key": "FIRECRAWL_API_KEY",
+    "traveltime_app_id": "TRAVELTIME_APP_ID",
+    "traveltime_key": "TRAVELTIME_API_KEY",
+    "admin_token": "ADMIN_TOKEN",
 }
 
 
@@ -69,6 +72,12 @@ class Settings:
     # Possible bait listings (bait.py): our own address data, and how long a lookup may spend checking addresses
     data_url: str = "https://data.homearea.info"
     bait_check_s: float = 6
+    # Metered third-party APIs (guarded.py), in the provider's units. TravelTime: a hit per search;
+    # its free tier allows 100 a month (and 120 a minute). Our caps leave room to spare (Andrew, 2026-12-07).
+    guard_traveltime_day: int = 10
+    guard_traveltime_month: int = 90
+    guard_pace_s: float = 2.0
+    guard_timeout_s: float = 120
     # Housekeeping
     log_retention_days: int = 14
     cors_origins: tuple[str, ...] = (
@@ -90,6 +99,10 @@ class Settings:
     ntfy_token: str | None = field(default=None, repr=False)
     proxyempire_proxy: str | None = field(default=None, repr=False)  # host:port:user:password
     firecrawl_key: str | None = field(default=None, repr=False)
+    traveltime_app_id: str | None = field(default=None, repr=False)
+    traveltime_key: str | None = field(default=None, repr=False)
+    # Bearer token for the operator's endpoints (/v1/traveltime/*): scripts, not visitors
+    admin_token: str | None = field(default=None, repr=False)
 
     def budget(self, source: str) -> tuple[int | None, str]:
         """The request budget for a source and its window ("day" or "month")."""

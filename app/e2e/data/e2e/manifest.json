@@ -34,23 +34,19 @@
   },
   "bus": {
    "label": "Bus",
-   "enabled": false,
-   "note": "Coming soon"
+   "enabled": true
   },
   "coach": {
    "label": "Coach",
-   "enabled": false,
-   "note": "Coming soon"
+   "enabled": false
   },
   "train": {
    "label": "Train, Tube & tram",
-   "enabled": false,
-   "note": "Coming soon"
+   "enabled": false
   },
   "transit": {
    "label": "Any public transport",
-   "enabled": false,
-   "note": "Coming soon"
+   "enabled": true
   }
  },
  "roads": {
@@ -602,5 +598,49 @@
   {
    "text": "\u00a9 OpenStreetMap contributors"
   }
- ]
+ ],
+ "transit": {
+  "stops": "transit/stops.bin",
+  "date": "2026-12-15",
+  "windowStartS": 25200,
+  "windowS": 7200,
+  "trips": 114,
+  "modes": {
+   "bus": [
+    1
+   ],
+   "transit": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "layers": [
+   {
+    "id": "local",
+    "z": 10,
+    "maxSpeedMs": 18.0,
+    "cats": [
+     1,
+     4,
+     5,
+     7
+    ]
+   },
+   {
+    "id": "fast",
+    "z": 7,
+    "maxSpeedMs": 75.0,
+    "cats": [
+     3,
+     2,
+     6
+    ]
+   }
+  ]
+ }
 }

@@ -85,7 +85,9 @@ cd app && npx playwright test e2e/prod.spec.ts --config playwright.prod.config.t
 ## Known limits
 
 - Travel times are modelled (free-flow speeds × tuned peak factors), not live traffic.
-- Public transport isn't available yet (stage 2).
+- Public transport timetables are for one Tuesday, chosen at build time (`transit-meta.json`,
+  `HAH_TRANSIT_DATE` to fix it). They age: rebuild `--only transit manifest` and publish at least
+  every month or two, before the feeds' calendars run out (GB rail's covers about 3 months ahead).
 - Portal links (measured 2026-11-28 in Chrome, central Peterborough, rentals):
 
   | Portal | 4 km square | same, city centre cut out (keyhole) | 438-vertex ring, ~2.7 KB URL |

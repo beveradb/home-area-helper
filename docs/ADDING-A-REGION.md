@@ -80,10 +80,72 @@ its manifest. New portals need a builder and a measured URL budget. No US portal
 area in a link (`DATA-SOURCES.md`, "US portal links"), so US states list no portals and name the
 listings service in their manifest instead (`LISTINGS` in the region module).
 
-## 6. Transit
+## 6. Public transport (every region, since 2026-12-06)
 
-Stage 2 adds GTFS-based public transport (BODS for GB). A region will declare its GTFS feeds
-in the adapter; see the design doc's §7.4.
+A region isn't done until it offers every way of travelling its data allows: walk, cycle, drive,
+and bus, coach, train and "any public transport" wherever there are timetables. The order to try
+(Andrew's, 2026-12-06; most independent first, but never at the cost of a good experience):
+
+1. **A published travel-time dataset** between any two points. Almost none exist (the one found,
+   Glasgow's GB matrix, is 2023 and zone-to-zone; `DATA-SOURCES.md`, "Public transport travel
+   times"). Check, but expect to move on.
+2. **A free API** that can be called as people search (Transitous, a national journey planner).
+3. **Timetables (GTFS) we compile ourselves**: the default. `hah/transit.py` does the work; a
+   region lists its feeds.
+4. **TravelTime's API** (Andrew has an agreement with them; within the free tier, **100 hits a
+   month** and 120 a minute, through a proxy that keeps the key and caches): where step 3's data is
+   missing, thin, or measurably worse. The monthly cap makes it a fallback for a small region or
+   with a heavy cache, not for a busy one.
+
+### Step 3 in practice
+
+1. **Find the feeds** (`DATA-SOURCES.md`, "Transit feeds", has every one used so far):
+   - a national feed if there is one (OVapi for the Netherlands; BODS for Great Britain's buses);
+   - national rail, which is often separate (GB: planarnetwork's GTFS of the Rail Delivery Group
+     timetable);
+   - otherwise every agency's feed: the Mobility Database catalogue
+     (`files.mobilitydatabase.org/feeds_v2.csv`, mirrors at `files.mobilitydatabase.org/mdb-N/latest.zip`)
+     and Transitland. `us_feeds` in `us_state.py` takes every active feed whose box touches the
+     region's, so commuter lines from next door come too;
+   - intercity coaches (FlixBus's own feeds: `gtfs.gis.flix.tech/gtfs_generic_<cc>.zip`; mark them
+     `Feed(..., coach=True)`, they file routes as buses; their times are in UTC, which the step handles).
+   Licences: the address rule applies (any publicly reachable feed; record its terms; credit it;
+   no logins or getting round blocks). Record each in `DATA-SOURCES.md`.
+2. **Add the step** to the region module:
+   ```python
+   def build_transit(out_dir):
+       from ..transit import Feed, build_transit as _build
+       return _build(out_dir, [Feed("ovapi", GTFS_NL)], country="NL", region_tz="Europe/Amsterdam",
+                     bbox=tuple(REGION["bbox"]))
+   ```
+   `country` and `subdiv` pick the public holidays (python `holidays`) the service date avoids;
+   `region_tz` is the clock the app's arrive-by time is in. US states get it from `UsState`
+   (`timezone`, and `train_label` for what the state's rail is called).
+3. **Name the modes** where the defaults are wrong: `build_manifest(..., mode_labels={"train":
+   "Train, metro & tram"})`. A mode with under 200 connections in the window isn't offered.
+4. **Build**: `uv run hah build <id> --only transit manifest`. It takes seconds to minutes and
+   logs connections per feed and category; a broken feed is skipped and recorded in
+   `transit-meta.json` (`error`). Check the service date (a Tuesday a week or more ahead, not in a
+   holiday or Christmas week, inside as many feeds' dates as possible) and that the categories
+   look like the country (a national railway with a few hundred rail connections is wrong).
+5. **Measure** against TravelTime. **Ask Andrew first: the key allows 100 hits a month**, a
+   search is at least one, and a 429 may mean the month is spent (never retry). Ten or so searches
+   (a few origins, "any public transport", 30 and 60 minutes) are enough:
+   `uv run python scripts/capture_traveltime_transit.py <id> --date <service date> --tz=<UTC offset>
+   --modes transit --origins 5 --max-hits 10` (through the listings service's guard, with `ADMIN_TOKEN` set:
+   it refuses past 10 a day, and a request asked before costs nothing) (add origins for the region to `ORIGINS`: city
+   centres, a suburb, small towns), then `npx tsx bench/transit-accuracy.ts --data <build> --refs
+   <cache>/transit/refs/<id>-traveltime.geojson` in `engine/`. Record the table in `ACCURACY.md`.
+   The gate is a median overlap (IoU) of 0.65 per mode. Known difference: TravelTime caps all
+   walking in a journey at 15 minutes; we allow 15 at each end, so towns whose centre is a long
+   walk from the station score low on "train" without being wrong.
+6. **Decide per mode**: ship it if it passes, or if it fails for a reason you can name and the
+   reason favours ours. If our data is thin (South Carolina's six small bus systems), compare with
+   TravelTime and use it there (step 4) if it is clearly better.
+7. **Test**: the e2e region carries Peterborough's buses (`make_e2e_region.py --transit-only --gb
+   <a GB build with transit>`).
+
+Timetables age: rebuild `transit` and publish every month or two (`OPERATIONS.md`).
 
 ## Where to find the data
 

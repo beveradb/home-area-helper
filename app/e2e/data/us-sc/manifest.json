@@ -34,23 +34,19 @@
   },
   "bus": {
    "label": "Bus",
-   "enabled": false,
-   "note": "Coming soon"
+   "enabled": true
   },
   "coach": {
-   "label": "Coach",
-   "enabled": false,
-   "note": "Coming soon"
+   "label": "Intercity bus",
+   "enabled": false
   },
   "train": {
-   "label": "Train, Tube & tram",
-   "enabled": false,
-   "note": "Coming soon"
+   "label": "Train & light rail",
+   "enabled": false
   },
   "transit": {
-   "label": "Any public transport",
-   "enabled": false,
-   "note": "Coming soon"
+   "label": "Any public transit",
+   "enabled": true
   }
  },
  "roads": {
@@ -129,7 +125,7 @@
     "id": "overall",
     "label": "Economic hardship",
     "nations": {
-     "eng": "homearea.info index from ACS 2020–2024"
+     "eng": "homearea.info index from ACS 2020\u20132024"
     },
     "featured": true,
     "words": {
@@ -188,7 +184,7 @@
   "minzoom": 8,
   "maxzoom": 12,
   "step": 10,
-  "note": "An open walkability score (0–100) from OpenStreetMap: walking distance to everyday places (shops, food, cafés, parks, schools, banks, libraries, entertainment), less a little where streets are poorly connected. Calibrated so it reads like Walk Score®: 70+ very walkable, 90+ a walker's paradise."
+  "note": "An open walkability score (0\u2013100) from OpenStreetMap: walking distance to everyday places (shops, food, caf\u00e9s, parks, schools, banks, libraries, entertainment), less a little where streets are poorly connected. Calibrated so it reads like Walk Score\u00ae: 70+ very walkable, 90+ a walker's paradise."
  },
  "geocode": {
   "postcodes": "geocode/pc/{outward}.json",
@@ -209,12 +205,56 @@
  "portals": [],
  "attribution": [
   {
-   "text": "© OpenStreetMap contributors"
+   "text": "\u00a9 OpenStreetMap contributors"
   },
   {
    "text": "U.S. Census Bureau (test region: the data is Peterborough's)"
   }
  ],
+ "transit": {
+  "stops": "transit/stops.bin",
+  "date": "2026-12-15",
+  "windowStartS": 25200,
+  "windowS": 7200,
+  "trips": 114,
+  "modes": {
+   "bus": [
+    1
+   ],
+   "transit": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ]
+  },
+  "layers": [
+   {
+    "id": "local",
+    "z": 10,
+    "maxSpeedMs": 18.0,
+    "cats": [
+     1,
+     4,
+     5,
+     7
+    ]
+   },
+   {
+    "id": "fast",
+    "z": 7,
+    "maxSpeedMs": 75.0,
+    "cats": [
+     3,
+     2,
+     6
+    ]
+   }
+  ]
+ },
  "listings": {
   "url": "http://localhost:8797",
   "channels": [

@@ -62,6 +62,15 @@ BAG = Source(
     licence="CC0 1.0",
     attribution="Basisregistratie Adressen en Gebouwen (BAG), Kadaster, via PDOK",
 )
+# Public transport: OVapi's national GTFS (every Dutch operator: NS and international trains, buses,
+# trams, metros, ferries). CC0 apart from shapes (ODbL) and the fare tables (CC BY-NC-ND), which the
+# transit step doesn't read. OVapi asks for an identifying User-Agent (sources.USER_AGENT).
+GTFS_NL = Source(
+    key="transit/nl/gtfs-nl.zip",
+    url="https://gtfs.ovapi.nl/nl/gtfs-nl.zip",
+    licence="CC0 1.0 (stops, routes, trips, times)",
+    attribution="OVapi / Stichting OpenGeo, from the operators' NDOV data (CC0)",
+)
 # Two municipalities are held out of the index for the search corpus (app/corpus/search/README.md):
 # Deventer (a city of 100,000) and Westerwolde (rural, in Groningen: dozens of villages).
 ADDRESS_POINTS = AddressPoints(source=BAG, schema="bag",
@@ -198,9 +207,16 @@ def build_basemap(out_dir: Path) -> dict:
     return _build(out_dir, REGION["bbox"], "nl", maxzoom=13)
 
 
+def build_transit(out_dir: Path) -> dict:
+    from ..transit import Feed, build_transit as _build
+
+    return _build(out_dir, [Feed("ovapi", GTFS_NL)], country="NL", region_tz="Europe/Amsterdam", bbox=tuple(REGION["bbox"]))
+
+
 def build_manifest(out_dir: Path) -> dict:
     from ..manifest import build_manifest as _build
 
     # no tuning file: engine defaults. Dutch driving speeds are unmeasured (docs/ACCURACY.md).
     return _build(out_dir, REGION, tuning={}, portals=PORTALS, attribution=ATTRIBUTION, locale=LOCALE,
-                  postcode="nl", language="nl", listings=LISTINGS)
+                  postcode="nl", language="nl", listings=LISTINGS,
+                  mode_labels={"train": "Train, metro & tram"})

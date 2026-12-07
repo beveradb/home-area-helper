@@ -201,7 +201,7 @@ wheels = [
 
 [[package]]
 name = "hah-listings"
-version = "0.6.0"
+version = "0.7.0"
 source = { editable = "." }
 dependencies = [
     { name = "curl-cffi" },

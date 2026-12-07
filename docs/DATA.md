@@ -29,7 +29,9 @@ attribution and file locations all come from here. Key fields:
 
 | Field | Meaning |
 |---|---|
-| `modes.<mode>.enabled` | Whether the UI offers the mode (transit modes are `false` until built) |
+| `modes.<mode>.enabled` | Whether the UI offers the mode. A public transport mode (`bus`, `coach`, `train`, `transit`) is on only where the region's timetables have it (`transit.modes`); without `transit` they are off and the app says they're coming |
+| `modes.<mode>.label` | The mode's name. For public transport modes in a region with timetables the app uses it as is ("Train, metro & tram", "Train, subway & light rail"); otherwise the locale's words |
+| `transit` | Optional (from 2026-12-06). Public transport timetables, below: `stops`, `date` (the Tuesday the timetables are for), `windowStartS` and `windowS` (connection times count from `windowStartS` seconds after midnight; the window ends at `arriveBy`), `trips`, `layers[]` (`id`, tile `z`, `maxSpeedMs`, `cats`), `modes` (each offered mode's categories) and optional `tuning` |
 | `roads.<mode>.z` | Tile zoom of that mode's road graph |
 | `tuning.<mode>` | `classFactor[16]` (× free-flow time by road class), `urbanFactor` (extra × on roads ≤ 30 mph), `offNetworkCapS`, `closeRadiusM` |
 | `zones.indicators[]` | Canonical indicator ids with label and per-nation source domain |
@@ -153,6 +155,39 @@ Access and speed rules (`pipeline/hah/roads/profiles.py`):
 
 One-way rules: drive respects `oneway`, roundabouts and implied motorway one-ways; cycle too,
 unless `oneway:bicycle=no` or contraflow cycleways; walk only `oneway:foot`.
+
+## `transit/` (HAHS and HAHT v1, from 2026-12-06)
+
+Public transport for one ordinary weekday morning, written by `pipeline/hah/transit.py` and read by
+`engine/src/transit.ts`. Every *connection* (a vehicle running between two consecutive timed
+stops) that arrives by `arriveBy` and leaves at most `windowS` (2 hours) before it.
+
+- `transit/stops.bin`: `"HAHS" | u8 version=1 | u8[3] | u32 n | i32 lonE6[n] | i32 latE6[n]`. Every
+  stop a connection uses, numbered across the region's feeds.
+- `transit/<layer>/<z>/<x>/<y>.bin`: the connections whose departure stop is in that tile.
+  `"HAHT" | u8 version=1 | u8 layer (0 local, 1 fast) | u8 z | u8 0 | u32 x | u32 y | u32 m |
+  u32 depStop[m] | u32 arrStop[m] | u32 trip[m] | u16 dep[m] | u16 arr[m] | u8 cat[m]`
+  (times in seconds after the window's start), sorted latest arrival first, then a trip's earlier
+  stop first. The category byte's top bits: `0x40` no boarding at the departure stop, `0x80` no
+  alighting at the arrival stop (GTFS `pickup_type` / `drop_off_type` 1).
+- Categories (`cat`): 1 bus, 2 coach, 3 rail, 4 metro, 5 tram, 6 ferry, 7 other (cable car,
+  funicular). Modes: `bus` = bus; `coach` = coach; `train` = rail, metro, tram, other;
+  `transit` = all. A mode is offered where the window has 200 or more of its connections.
+- Layers: `local` (bus, metro, tram, other) at z10, `fast` (rail, coach, ferry) at z7. The engine
+  loads a layer's tiles as far from everything reached as its `maxSpeedMs` (18 and 75 m/s, as
+  the crow flies) could carry someone in the time left.
+
+Sizes (2026-12-15 timetables, raw; served gzipped at about 40%):
+
+| Region | Connections | Stops | Size | Largest tile |
+|---|---|---|---|---|
+| `gb` | 1,725,604 | 262,142 | 31 MB | 3.7 MB (central London) |
+| `nl` | 272,728 | 42,423 | 5.0 MB | |
+| `us-ny` | 684,203 | 94,812 | 13 MB | |
+| `us-ca` | 313,829 | 60,119 | 6.2 MB | |
+| `us-tx` | 201,487 | 36,978 | 3.8 MB | |
+| `us-nc` | 78,085 | 19,217 | 1.7 MB | |
+| `us-sc` | 26,177 | 7,481 | 0.6 MB | |
 
 ## `geocode/`
 

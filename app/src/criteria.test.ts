@@ -5,7 +5,7 @@ import { inPolygon, nameAreas, relativeName, type NearPlace } from "./areaNames"
 import { activeCriteria, buildCriteria, chipText, getLevel, indicatorsNote, levelLabel, levelsFor, relaxed, scaleWords, withLevel } from "./criteria";
 import { zonesCredit } from "./map/style";
 import { noFilters, newTarget } from "./state/types";
-import { areaChip, areaSize, clock, comingSoon, homesIn, journeyText, modeLabel, neighbourhoodChip, t, targetChip } from "./words";
+import { areaChip, areaSize, clock, comingSoon, homesIn, journeyText, modeLabel, neighbourhoodChip, t, targetChip, timetableNote } from "./words";
 
 const manifest = {
   zones: {
@@ -257,5 +257,27 @@ describe("area names", () => {
     expect(relativeName([0.001, 52.001], o, true)).toBe("Around the pin");
     expect(relativeName([0, 52.0145], o, true)).toBe("1 mile north of the pin");
     expect(relativeName([-0.3, 52], o, false)).toMatch(/^\d+ km west of the pin$/);
+  });
+});
+
+describe("public transport words", () => {
+  const base = { locale: "en-GB", arriveBy: "09:00", modes: { bus: { label: "Bus", enabled: true }, train: { label: "Train, metro & tram", enabled: true }, coach: { label: "Coach", enabled: false } } };
+  const withTransit = { ...base, transit: { date: "2026-12-15" } } as unknown as RegionManifest;
+  test("a region with timetables names its own vehicles and has nothing 'coming'", () => {
+    expect(modeLabel("train", withTransit)).toBe("Train, metro & tram");
+    expect(comingSoon(withTransit)).toBeNull();
+    expect(modeLabel("train", base as unknown as RegionManifest)).toBe("Train, Tube & tram"); // no timetables: the locale's words
+  });
+  test("the timetable's day is said once a public transport mode is chosen", () => {
+    expect(timetableNote(withTransit, { walk: 20 })).toBeNull();
+    expect(timetableNote(withTransit, { bus: 30 })).toBe("Public transport times follow the timetable for Tuesday 15 December, and include waiting for the connection and walking.");
+    const us = { ...withTransit, locale: "en-US" } as unknown as RegionManifest;
+    expect(timetableNote(us, { transit: 45 })).toMatch(/^Transit times follow the schedule for Tuesday, December 15,/);
+    expect(timetableNote(base as unknown as RegionManifest, { bus: 30 })).toBeNull();
+  });
+  test("journeys by public transport, in each region's words", () => {
+    const a = { minutes: [{ mode: "transit", minutes: 21, target: 0 }] } as unknown as AreaInfo;
+    expect(journeyText(a, [{ label: "Work" }])).toBe("from 21 min by public transport");
+    expect(journeyText(a, [{ label: "Work" }], "en-US")).toBe("from 21 min by transit");
   });
 });

@@ -1,4 +1,4 @@
-export const ENGINE_VERSION = "2.3.0";
+export const ENGINE_VERSION = "2.4.0";
 
 export type { AreaInfo, AreaMinutes } from "./areas";
 export { type DataSource, getJSON, HttpDataSource, MapDataSource } from "./data";
@@ -31,5 +31,6 @@ export {
 } from "./query";
 export type { RoadMode } from "./roads";
 export { NoNetworkNearby } from "./surface";
+export { CAT, computeTransitReach, rasterizeTransit, TransitData, type TransitMeta, type TransitReach, transitSecondsAt } from "./transit";
 export type { ZoneTileSource } from "./zones";
 export { simplifyRing } from "./simplify";

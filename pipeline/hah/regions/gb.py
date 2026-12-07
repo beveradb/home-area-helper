@@ -158,6 +158,33 @@ def build_basemap(out_dir: Path) -> dict:
     return _build(out_dir, REGION["bbox"], "gb", maxzoom=12)
 
 
+# Public transport (docs/DATA-SOURCES.md, "Transit feeds"): every bus, coach, tram, Tube, DLR and
+# ferry from the Bus Open Data Service (OGL; Scotland and Wales through Traveline), and National Rail
+# (with the Overground and the Elizabeth line) from planarnetwork's GTFS of the Rail Delivery Group's
+# timetable, the "national rail only" variant that leaves out the Tube and buses BODS already has.
+# Andrew registered for the Rail Data Marketplace on 2026-12-06: Network Rail's own OGL timetable can
+# replace it once approved.
+BODS = Source(
+    key="transit/gb/bods-all.zip",
+    url="https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/all/",
+    licence="OGL v3",
+    attribution="Bus Open Data Service, Department for Transport (OGL)",
+)
+RAIL = Source(
+    key="transit/gb/rail-gtfs.zip",
+    url="https://github.com/planarnetwork/gb-transit/releases/latest/download/gtfs-national-rail-only.zip",
+    licence="Rail Delivery Group timetable data (DTD), converted by planarnetwork/gb-transit; terms not stated for reuse",
+    attribution="National Rail timetable: Rail Delivery Group, via planarnetwork/gb-transit",
+)
+
+
+def build_transit(out_dir: Path) -> dict:
+    from ..transit import Feed, build_transit as _build
+
+    return _build(out_dir, [Feed("bods", BODS), Feed("rail", RAIL)], country="GB", subdiv="ENG",
+                  region_tz="Europe/London", bbox=tuple(REGION["bbox"]))
+
+
 def build_manifest(out_dir: Path) -> dict:
     import json as _json
 

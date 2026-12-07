@@ -28,6 +28,7 @@ from .bait import AddressBook
 from .config import REGIONS, RegionConfig, Settings, load_settings
 from .catalogue import CATALOGUE_HASH
 from .geo import BadPolygon, cells_for, validate_polygon
+from .guarded import TRAVELTIME_ENDPOINTS, GuardRefused, Guarded, UpstreamError, traveltime, traveltime_hits
 from .limits import Limits, QuotaExceeded, RateLimiter
 from .models import SearchRequest, SearchResponse
 from .notify import notify
@@ -178,6 +179,7 @@ def create_app(
     deps: Deps | None = None,
     client: httpx.AsyncClient | None = None,
     clock: Callable[[], float] | None = None,
+    guard: Guarded | None = None,
 ) -> FastAPI:
     s = check_startup(settings or (deps.settings if deps else load_settings()))
     own_client = client is None
@@ -205,6 +207,8 @@ def create_app(
         chain = getattr(adapter, "chain", None)
         if chain is not None:  # a scraping adapter's transports share the service's breakers, budgets and alerts
             chain.attach(deps.limits, deps.notify)
+    # every call to TravelTime goes through this guard: our caps, the ledger, the record of answers
+    tt_guard = guard or traveltime(deps.store, s, http, clock or deps.clock, deps.notify)
     state = {"purged_at": 0.0}
     session_rate = RateLimiter(s.session_rate_per_10min, 600, clock)
     listings_rate = RateLimiter(s.listings_rate_per_min, 60, clock)
@@ -369,6 +373,52 @@ def create_app(
         finally:
             lookups.release()
         return Response(payload, media_type="application/json")
+
+    def operator(request: Request) -> bool:
+        """The operator's scripts carry ADMIN_TOKEN as a bearer token. Without one set, no one is."""
+        given = request.headers.get("authorization", "")
+        return bool(s.admin_token) and secrets.compare_digest(given.encode(), f"Bearer {s.admin_token}".encode())
+
+    @app.get("/v1/traveltime/usage")
+    async def traveltime_usage(request: Request) -> JSONResponse:
+        if not operator(request):
+            return error(403, "forbidden")
+        if tt_guard is None:
+            return error(503, "not_configured")
+        calls = [{"at": t, "endpoint": e, "charged": c, "status": st, "outcome": o} for t, e, c, st, o in deps.store.api_calls("traveltime")]
+        return JSONResponse({**tt_guard.usage(), "recent": calls})
+
+    @app.post("/v1/traveltime/{endpoint:path}")
+    async def traveltime_call(endpoint: str, request: Request) -> Response:
+        """A TravelTime request, answered from the record when it was asked before, else sent if
+        today's and this month's caps allow (guarded.py). Operator only, for now."""
+        if not operator(request):
+            return error(403, "forbidden")
+        if tt_guard is None:
+            return error(503, "not_configured")
+        if endpoint not in TRAVELTIME_ENDPOINTS:
+            return error(404, "unknown_endpoint")
+        try:
+            body = json.loads(await read_body(request, s.max_body_bytes))
+        except _TooLarge:
+            return error(413, "too_large")
+        except ValueError:
+            return error(400, "bad_request")
+        if not isinstance(body, dict):
+            return error(400, "bad_request")
+        accept = "application/geo+json" if "geo+json" in request.headers.get("accept", "") else "application/json"
+        try:
+            ans = await tt_guard.call(endpoint, body, accept=accept, charge=traveltime_hits(body))
+        except GuardRefused as exc:
+            status = 400 if exc.reason == "bad_request" else 429
+            return JSONResponse({"error": f"guard_{exc.reason}", "detail": exc.detail}, status_code=status)
+        except UpstreamError as exc:
+            return JSONResponse({"error": "upstream", "status": exc.status, "detail": exc.body[:300].decode("utf-8", "replace")},
+                                status_code=502)
+        except httpx.HTTPError:
+            return error(502, "upstream")
+        return Response(ans.body, media_type=ans.content_type,
+                        headers={"X-Guard-Cached": "1" if ans.cached else "0", "X-Guard-Charged": str(ans.charged)})
 
     return app
 

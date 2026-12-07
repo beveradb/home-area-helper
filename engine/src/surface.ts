@@ -183,12 +183,12 @@ export function rasterizeReach(reach: Reach, grid: Grid, limitS: number = reach.
 
 /**
  * Let travellers walk up to `capS` seconds from the network, never exceeding `limitS` in
- * total. Two-pass 8-neighbour chamfer transform carrying the off-network time used.
+ * total, at `speedMs` as the crow flies. Two-pass 8-neighbour chamfer transform carrying the off-network time used.
  */
-export function spreadOnFoot(t: Float32Array, grid: Grid, capS: number, limitS: number): void {
+export function spreadOnFoot(t: Float32Array, grid: Grid, capS: number, limitS: number, speedMs: number = WALK_MS): void {
   const { w, h } = grid;
   const off = new Float32Array(t.length);
-  const orth = grid.cellM / WALK_MS;
+  const orth = grid.cellM / speedMs;
   const diag = orth * Math.SQRT2;
   const relax = (c: number, nb: number, stepS: number) => {
     const cand = t[nb] + stepS;

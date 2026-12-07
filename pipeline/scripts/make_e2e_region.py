@@ -68,6 +68,9 @@ def add_us_region(out: Path) -> None:
     m["zones"] = {**{k: m["zones"][k] for k in ("file", "layer", "minzoom", "maxzoom")},
                   **{k: meta[k] for k in ("indicators", "nations", "decileNote", "coverageNote")}}
     m["geocode"]["postcode"] = "us-zip"
+    if m.get("transit"):  # the US words for its modes, as us_state.py gives a state
+        for mode, label in {"coach": "Intercity bus", "train": "Train & light rail", "transit": "Any public transit"}.items():
+            m["modes"][mode]["label"] = label
     m["attribution"] = [{"text": "© OpenStreetMap contributors"},
                         {"text": "U.S. Census Bureau (test region: the data is Peterborough's)"}]
     points = {}
@@ -94,6 +97,21 @@ def add_walkability(region: Path, gb: Path) -> dict:
     return {k: meta[k] for k in ("file", "layer", "minzoom", "maxzoom", "step", "note")}
 
 
+def add_transit(region: Path, gb: Path, manifest: dict) -> None:
+    """Peterborough's buses and trains, clipped from a GB build's timetables (the connections
+    between two stops inside the box), and the modes and transit block they switch on."""
+    from hah.transit import clip_timetable, read_transit, write_transit
+
+    meta = write_transit(clip_timetable(read_transit(gb), BBOX), region)
+    modes = {m: dict(v) for m, v in MODES.items()}
+    for m in ("bus", "coach", "train", "transit"):
+        modes[m] = {"label": modes[m]["label"], "enabled": m in meta["modes"]}
+    manifest["modes"] = modes
+    manifest["transit"] = {"stops": "transit/stops.bin", **{k: meta[k] for k in ("date", "windowStartS", "windowS", "trips", "modes")},
+                           "layers": [{k: layer[k] for k in ("id", "z", "maxSpeedMs", "cats")} for layer in meta["layers"]]}
+    (region / "transit-meta.json").unlink()  # build bookkeeping, not served
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--gb", default=str(ROOT / "pipeline/out/gb"), help="a full GB build to clip zones/postcodes from")
@@ -101,6 +119,7 @@ def main() -> None:
     ap.add_argument("--out", default=str(OUT), help="the data root to write (default: app/e2e/data)")
     ap.add_argument("--us-only", action="store_true", help="only (re)make the second, US-flavoured region from the existing first one")
     ap.add_argument("--near-only", action="store_true", help="only (re)build the places-by-cell files into the existing region")
+    ap.add_argument("--transit-only", action="store_true", help="only (re)clip the timetables into the existing region (then the US one)")
     args = ap.parse_args()
     gb = Path(args.gb)
     out = Path(args.out)
@@ -114,6 +133,13 @@ def main() -> None:
         m["walkability"] = add_walkability(region, gb)
         (region / "manifest.json").write_text(json.dumps(m, indent=1))
         print("added walkability to", region)
+        return
+    if args.transit_only:
+        m = json.loads((region / "manifest.json").read_text())
+        add_transit(region, gb, m)
+        (region / "manifest.json").write_text(json.dumps(m, indent=1))
+        add_us_region(out)
+        print("added timetables to", region, "and the US region")
         return
     if args.near_only:
         m = json.loads((region / "manifest.json").read_text())
@@ -190,6 +216,8 @@ def main() -> None:
         "portals": ["zoopla", "rightmove", "onthemarket"],
         "attribution": [{"text": "© OpenStreetMap contributors"}],
     }
+    if (gb / "transit-meta.json").exists():
+        add_transit(region, gb, manifest)
     (region / "manifest.json").write_text(json.dumps(manifest, indent=1))
     add_us_region(out)  # also writes regions.json
     size = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())

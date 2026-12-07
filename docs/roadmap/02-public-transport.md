@@ -1,8 +1,23 @@
 # Phase: public transport (stage 2 of the original plan)
 
-**Status:** not started. The UI shows Bus, Coach, "Train, Tube & tram" and "Any public transport"
-as "coming soon"; the manifest has `modes.<mode>.enabled = false`, so switching a mode on is a
-data change, not a code change.
+**Status (2026-12-06): built** for every region (GB, the Netherlands, SC, NC, TX, NY, CA). What was
+built differs from the plan below: a reverse **Connection Scan** (`engine/src/transit.ts`) rather
+than RAPTOR or minotor, one arrival time (09:00, waiting counted) rather than a range, tiles in two
+layers (`local`, `fast`) by departure stop, and walking at each end as the crow flies (1.3×). How it
+works: ARCHITECTURE.md "Public transport"; files: DATA.md "transit/"; accuracy: ACCURACY.md; the
+playbook for a new region: ADDING-A-REGION.md §6; sources: DATA-SOURCES.md "Transit feeds".
+
+Next:
+- GB rail from Network Rail's own OGL timetable (Rail Data Marketplace account approved 2026-12-07;
+  credentials `RAILDATA_UK_*` in `.envrc`, with a 2FA secret): a login from the pipeline, then CIF to GTFS.
+- GB and US references from TravelTime, through the listings service's guard (10 a day).
+- From CodeRabbit's review (2026-12-07), not done: prohibited transfers (`transfers.txt`
+  `transfer_type` 3); a feed in a time zone behind the region's whose previous service day runs
+  into the morning (e.g. 28:30 Pacific); feeds the Mobility Database files under another country
+  that cross into a US state.
+- Walking at either end on the walk graph rather than as the crow flies; a range of arrival times.
+
+The original plan follows.
 
 Design: `docs/superpowers/specs/2026-11-28-static-rebuild-design.md` §7.4, plan Task 14.
 

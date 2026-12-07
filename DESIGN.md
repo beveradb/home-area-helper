@@ -392,6 +392,6 @@ Short and functional: 0.12 s ease-out on fills and the press shrink, 0.25 s on p
 - **Don't** cover the map with a scrim while someone is editing what it shows.
 - **Don't** hard-code a criterion's label, levels or wording inside a component, or a British or American spelling of a phrase the other region also shows.
 - **Don't** use jargon ("decile", "isochrone", "LSOA") in the interface without an explanation next to it.
-- **Don't** load anything from a third party: no web-font service, icon CDN, hosted map tiles, geocoding API or analytics. The page may fetch only from its own origin and `data.homearea.info`, and the Content-Security-Policy in `app/public/_headers` enforces it. Homes on the map are the one exception (the listings service, the sources' photo hosts and Cloudflare's human check), and none of it loads before "Show homes" is pressed.
+- **Don't** load design assets from a third party: no web-font service, icon CDN or hosted map tiles, and no analytics. Data services are a product decision, not a design one (PRODUCT.md: independence is preferred, a good experience comes first); every host is listed in the Content-Security-Policy in `app/public/_headers`. Homes on the map (the listings service, the sources' photo hosts and Cloudflare's human check) load only after "Show homes" is pressed.
 - **Don't** draw a home as a solid indigo or solid ink pin, write on a pin or a card anything the listing didn't give, or open a home in a popup that covers other pins.
 - **Don't** use neutral grey or black for shadows, or a red border for errors.

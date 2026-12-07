@@ -233,6 +233,31 @@ The Content-Security-Policy allows the service in `connect-src`, Turnstile in `s
 and `frame-src`, and the photo hosts of the sources the US states use in `img-src`
 (`ssl.cdn-redfin.com`, `*.rdcpix.com`). `app/src/csp.test.ts` fails if the policy changes.
 
+### Public transport (`transit.ts`, from 2026-12-06)
+
+The bus, coach, train and "any public transport" modes use the region's timetables for one
+ordinary Tuesday (`manifest.transit`; DATA.md "transit/"). For a target:
+
+1. **Walk from the target's stops** (the walk graph's own arrive-by search, up to 15 minutes):
+   each stop near the target can be left as late as the arrive-by time less that walk.
+2. **Reverse Connection Scan**: connections, latest arrival first. One is usable if its trip
+   already is (stay on board) or if it arrives at its stop in time and people may get off there;
+   then, where people may get on, its departure stop can be left that late (less a minute to
+   board), and stops within 400 m of it a walk earlier (1.3 × the crow-fly distance at walking
+   speed), for changing. Only the mode's categories ride, and nothing
+   may leave earlier than the arrive-by time less the limit: waiting at the end counts.
+3. **Tiles as needed**: the `local` layer's z10 tiles and the `fast` layer's z7 tiles load as far
+   from everything reached as the layer could carry someone in the time left; the scan re-runs
+   while that reaches new tiles (at most 4 passes). The Netherlands: about 2 MB for every search;
+   London: about 14 MB raw for every mode up to 90 minutes.
+4. **Rasterise**: each stop where someone boards, its time spread on foot up to 15 minutes (so the
+   walk to the first vehicle keeps to its cap); then the walk-only
+   times (up to 15 minutes, as TravelTime counts them) where they are shorter. Closing and
+   hole-filling as for walking.
+
+Measured in Node (M-series Mac): 25–220 ms a search in London, 5–80 ms in the Netherlands.
+Accuracy against TravelTime: [ACCURACY.md](ACCURACY.md), "Public transport".
+
 ## Data formats
 
 See [DATA.md](DATA.md) for the full contract: manifest, tile formats, geocoder shards.
@@ -251,6 +276,10 @@ See [DATA.md](DATA.md) for the full contract: manifest, tile formats, geocoder s
   employment, education, health, crime, access, housing, environment, safety`; the UI shows
   only what the region publishes and says which nations lack an indicator.
 - **Self-hosted basemap** (Protomaps extract on R2) instead of a tile service: no third party.
+- **Independence by preference, not at any price** (Andrew, 2026-12-06): where open data gives as
+  good an answer we publish it ourselves (timetables, for public transport); where it can't, a
+  live service is fine. TravelTime's API is allowed for anything on the site (Andrew has an
+  agreement with them, within the free tier: 100 hits a month), behind a proxy that keeps the key.
 
 ## Performance (measured 2026-11-28, M-series Mac, Chrome, data from localhost)
 

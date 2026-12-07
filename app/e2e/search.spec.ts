@@ -109,12 +109,13 @@ test("share link reproduces the search in a new tab", async ({ page, context }) 
   await expect(p2.getByRole("button", { name: "10 min cycle to PE1 1QL" })).toBeVisible();
 });
 
-test("2019 share links still open, converted, with unavailable modes explained", async ({ page }) => {
+test("2019 share links still open, converted, bus included now there are timetables", async ({ page }) => {
   await page.goto(LEGACY_DEMO);
   await expect(page.getByText(/made with the 2019 version/)).toBeVisible({ timeout: 30_000 });
   await expect(answer(page)).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByRole("button", { name: /20 min walk or 20 min cycle or 20 min drive to Peterborough railway station, PE1 1QL/ })).toBeVisible();
-  await expect(page.getByText(/Bus isn't available yet/)).toBeVisible();
+  // the link asked for 20 min by bus too: the test region has Peterborough's buses, so it's kept
+  await expect(page.getByRole("button", { name: /20 min walk or 20 min cycle or 20 min bus or 20 min drive to Peterborough railway station, PE1 1QL|20 min walk or 20 min cycle or 20 min drive or 20 min bus to Peterborough railway station, PE1 1QL/ })).toBeVisible();
+  await expect(page.getByText(/Bus isn't available yet/)).toHaveCount(0);
   await page.getByRole("button", { name: /Deprivation: best 40%/ }).click();
   await expect(level(page, "Overall deprivation", "Best 40%")).toBeChecked();
 });
@@ -253,4 +254,20 @@ test("an edit sheet leaves the map usable: add a place from a chip and click the
   // Escape closes it and focus goes back to the chip that opened it
   await page.keyboard.press("Escape");
   await expect(sheet).toHaveCount(0);
+});
+
+test("public transport: a bus search uses the region's timetable, and says which day it is", async ({ page }) => {
+  // the test region carries Peterborough's buses for one Tuesday morning (make_e2e_region.py --transit-only)
+  await onePlace(page, "PE1 1QL", /PE1 1QL/, "Bus", "20");
+  await expect(page.locator("fieldset.modes .hint")).toContainText(/Public transport times follow the timetable for Tuesday \d+ \w+/);
+  await expect(page.getByRole("checkbox", { name: "Train, Tube & tram" })).toHaveCount(0); // no trains inside the test region
+  await showAreas(page);
+  await expect(answer(page)).toContainText(/areas? match/);
+  await expect(cards(page).first()).toContainText(/from \d+ min by bus/);
+  // a longer bus journey reaches further
+  const before = await listedSize(page);
+  await page.getByRole("button", { name: /20 min bus to/ }).click();
+  await page.getByRole("combobox", { name: "Bus: longest journey" }).selectOption("40");
+  await page.getByRole("button", { name: "Done" }).click();
+  await expect.poll(() => listedSize(page), { timeout: 15_000 }).toBeGreaterThan(before);
 });

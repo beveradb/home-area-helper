@@ -20,7 +20,7 @@ export const PITCH = {
 export const HOW_IT_WORKS: { title: string; detail: string }[] = [
   {
     title: "Say what matters to you",
-    detail: "How long a trip to work, a school or a station, on foot, by bike or by car. How walkable it should be. Which parts of town to leave out. Skip anything you don’t mind about.",
+    detail: "How long a trip to work, a school or a station, on foot, by bike, by car, or by bus and train. How walkable it should be. Which parts of town to leave out. Skip anything you don’t mind about.",
   },
   {
     title: "See every area that fits",
@@ -38,7 +38,6 @@ export const HOW_IT_WORKS: { title: string; detail: string }[] = [
  * today. Delete a line here when it ships, and say it in HOW_IT_WORKS instead.
  */
 export const COMING_SOON: string[] = [
-  "bus, train and tram journeys",
   "email alerts when a home that fits is listed",
   "a profile that keeps your searches",
   "more countries and US states, with Germany, France, Italy, Spain, Sweden and Norway next",
