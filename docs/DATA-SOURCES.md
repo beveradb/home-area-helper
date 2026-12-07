@@ -1239,6 +1239,10 @@ Charlotte's over the border): compare with TravelTime before relying on them.
   100 hits a month** (and 120 a minute). On 2026-12-06 a reference capture (120 Dutch areas, then
   about 40 GB ones, retrying on 429s that were the monthly cap) went past it and TravelTime emailed
   Andrew. Ask him before any call, say how many hits, and never retry a 429.
+- **Every call goes through the listings service's guard** (Andrew, 2026-12-07; `listings/README.md`,
+  "Metered APIs"): our caps of 10 searches a day and 90 a month, every raw answer recorded and reused
+  for the same request, a ledger, no retries. The capture script calls the guard, not TravelTime.
+  The 120 Dutch areas are in the guard's record: those exact requests are free.
 - **Used for:** the public transport reference (`pipeline/scripts/capture_traveltime_transit.py`,
   kept privately in `<cache>/transit/refs/`; results in `ACCURACY.md`), and the fallback for any
   region or mode where our own timetables are thin or worse (through a proxy on hf2 that keeps the

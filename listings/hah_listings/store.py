@@ -33,6 +33,16 @@ CREATE TABLE IF NOT EXISTS seen (
   PRIMARY KEY (region, id)
 );
 CREATE INDEX IF NOT EXISTS seen_words ON seen (region, words);
+-- metered third-party APIs (guarded.py): every successful raw response, and every call. Kept for good.
+CREATE TABLE IF NOT EXISTS api_cache (
+  api TEXT NOT NULL, key TEXT NOT NULL, endpoint TEXT NOT NULL, request TEXT NOT NULL, response BLOB NOT NULL,
+  content_type TEXT NOT NULL, created REAL NOT NULL, origin TEXT NOT NULL,
+  PRIMARY KEY (api, key)
+);
+CREATE TABLE IF NOT EXISTS api_calls (
+  id INTEGER PRIMARY KEY, api TEXT NOT NULL, endpoint TEXT NOT NULL, key TEXT NOT NULL, request TEXT NOT NULL,
+  charged INTEGER NOT NULL, started REAL NOT NULL, status INTEGER, outcome TEXT
+);
 CREATE TABLE IF NOT EXISTS addresses (
   region TEXT NOT NULL, street TEXT NOT NULL, found INTEGER, checked_at REAL NOT NULL,
   PRIMARY KEY (region, street)
@@ -214,12 +224,39 @@ class Store:
                 self._db.execute("ROLLBACK")
                 raise
 
+    # Metered APIs (guarded.py): the record of raw responses and the ledger of calls, never purged
+
+    def get_api_cache(self, api: str, key: str) -> tuple[bytes, str] | None:
+        rows = self._run("SELECT response, content_type FROM api_cache WHERE api=? AND key=?", (api, key))
+        return (bytes(rows[0][0]), rows[0][1]) if rows else None
+
+    def put_api_cache(self, api: str, key: str, endpoint: str, request: str, response: bytes, content_type: str,
+                      created: float, origin: str) -> None:
+        self._run("INSERT OR REPLACE INTO api_cache (api, key, endpoint, request, response, content_type, created, origin) "
+                  "VALUES (?,?,?,?,?,?,?,?)", (api, key, endpoint, request, response, content_type, created, origin))
+
+    def api_cache_count(self, api: str) -> int:
+        return self._run("SELECT count(*) FROM api_cache WHERE api=?", (api,))[0][0]
+
+    def api_call_start(self, api: str, endpoint: str, key: str, request: str, charged: int, started: float) -> int:
+        rows = self._run("INSERT INTO api_calls (api, endpoint, key, request, charged, started) VALUES (?,?,?,?,?,?) RETURNING id",
+                         (api, endpoint, key, request, charged, started))
+        return rows[0][0]
+
+    def api_call_end(self, call_id: int, status: int | None, outcome: str) -> None:
+        self._run("UPDATE api_calls SET status=?, outcome=? WHERE id=?", (status, outcome, call_id))
+
+    def api_calls(self, api: str, limit: int = 50) -> list[tuple]:
+        return self._run("SELECT started, endpoint, charged, status, outcome FROM api_calls WHERE api=? ORDER BY id DESC LIMIT ?",
+                         (api, limit))
+
     # Housekeeping
 
     def purge(self, now: float) -> None:
         """Drop cache entries past stale-if-error, and counters, tokens and logs past retention."""
         self._run("DELETE FROM cells WHERE fetched_at < ?", (now - self.cache_keep_s,))
-        self._run("DELETE FROM counters WHERE updated_at < ?", (now - self.keep_s,))
+        # (a metered API's counters are its monthly allowance: never purged, or a quiet fortnight would reset the month)
+        self._run("DELETE FROM counters WHERE updated_at < ? AND name NOT LIKE 'guard:%'", (now - self.keep_s,))
         self._run("DELETE FROM tokens WHERE seen_at < ?", (now - self.keep_s,))
         self._run("DELETE FROM log WHERE ts < ?", (now - self.keep_s,))
         # rentals and addresses last seen a month ago: listings come and go, and our address data is rebuilt

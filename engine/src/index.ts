@@ -1,4 +1,4 @@
-export const ENGINE_VERSION = "2.3.0";
+export const ENGINE_VERSION = "2.4.0";
 
 export type { AreaInfo, AreaMinutes } from "./areas";
 export { type DataSource, getJSON, HttpDataSource, MapDataSource } from "./data";

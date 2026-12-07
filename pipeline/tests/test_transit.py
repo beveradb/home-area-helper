@@ -56,10 +56,9 @@ def test_read_feed_window_calendar_untimed_and_frequencies(tmp_path):
     got = sorted(zip(f["trip"], f["dep_stop"], f["arr_stop"], f["dep"].tolist(), f["arr"].tolist(), strict=True))
     assert got == [
         ("B1", "S1", "S2", 8 * 3600 + 600, 8 * 3600 + 1200),  # the untimed S4 is skipped
-        ("F1#0", "S2", "S4", 8 * 3600 + 1800, 8 * 3600 + 2100),
-        ("F1#1", "S2", "S4", 8 * 3600 + 2400, 8 * 3600 + 2700),
-        ("F1#2", "S2", "S4", 8 * 3600 + 3000, 8 * 3600 + 3300),
-    ]
+        ("F1#30600#0", "S2", "S4", 8 * 3600 + 1800, 8 * 3600 + 2100),
+        ("F1#30600#1", "S2", "S4", 8 * 3600 + 2400, 8 * 3600 + 2700),
+    ]  # end_time (08:50) is exclusive, as GTFS says
 
 
 def test_feed_in_another_timezone_is_shifted(tmp_path):
@@ -91,7 +90,7 @@ def test_write_transit_round_trip(tmp_path, monkeypatch):
     feed = transit.Feed("t", Source(key="x", url="https://x", licence="CC0", attribution="Test"))
     monkeypatch.setattr(transit, "MIN_MODE_CONNECTIONS", 1)
     meta = transit.build_transit(tmp_path / "out", [feed], country="NL", region_tz="Europe/Amsterdam", date=TUESDAY)
-    assert meta["connections"] == 4
+    assert meta["connections"] == 3
     assert meta["windowStartS"] == 7 * 3600
     assert set(meta["modes"]) == {"bus", "transit"}
     root = tmp_path / "out" / "transit"
@@ -110,7 +109,7 @@ def test_write_transit_round_trip(tmp_path, monkeypatch):
         assert (np.diff(arr.astype(int)) <= 0).all()  # latest arrival first
         assert (dep <= arr).all()
         total += m
-    assert total == 4
+    assert total == 3
     assert not (root / "fast").exists()  # no rail inside the window
 
 
@@ -144,7 +143,7 @@ def test_read_back_and_clip(tmp_path, monkeypatch):
     feed = transit.Feed("t", Source(key="x", url="https://x", licence="CC0", attribution="Test"))
     transit.build_transit(tmp_path / "out", [feed], country="NL", region_tz="Europe/Amsterdam", date=TUESDAY)
     tt = transit.read_transit(tmp_path / "out")
-    assert len(tt.cat) == 4 and tt.arrive_by_s == 9 * 3600
+    assert len(tt.cat) == 3 and tt.arrive_by_s == 9 * 3600
     assert sorted(tt.dep.tolist())[0] == 8 * 3600 + 600
     small = transit.clip_timetable(tt, (4.99, 51.99, 5.015, 52.015))  # S1 and S2 only
     assert len(small.cat) == 1 and len(small.stop_lon) == 2 and small.n_trips == 1
@@ -192,3 +191,36 @@ def test_feed_credits_stay_short():
     assert len(credits) == 10
     two = _feed_credits(feeds[:2] + feeds[:1])  # BODS's regions share one name: one credit
     assert len(two) == 2
+
+
+def test_frequency_bands_are_separate_vehicles(tmp_path):
+    freq = "trip_id,start_time,end_time,headway_secs\nF1,07:00:00,08:00:00,1800\nF1,08:00:00,08:40:00,1200\n"
+    f = transit.read_feed(make_feed(tmp_path / "f.zip", extra={"frequencies.txt": freq}), TUESDAY, 7 * 3600, 9 * 3600,
+                          region_tz="Europe/Amsterdam")
+    trips = sorted(t for t in f["trip"] if t.startswith("F1"))
+    assert trips == ["F1#25200#0", "F1#25200#1", "F1#28800#0", "F1#28800#1"]  # 07:00, 07:30, 08:00, 08:20
+    assert len(set(trips)) == 4
+
+
+def test_stops_without_coordinates_are_dropped(tmp_path):
+    stops = "stop_id,stop_name,stop_lat,stop_lon\nS1,One,52.00,5.00\nS2,Two,,5.01\nS3,Three,0,0\nS4,Four,52.02,5.02\n"
+    f = transit.read_feed(make_feed(tmp_path / "f.zip", extra={"stops.txt": stops}), TUESDAY, 7 * 3600, 9 * 3600,
+                          region_tz="Europe/Amsterdam")
+    assert sorted(f["stop_id"]) == ["S1", "S4"]
+
+
+def test_a_trips_simultaneous_hops_are_written_earlier_stop_first(tmp_path, monkeypatch):
+    # B1 runs S1 -> S2 -> S4 with no time between (both hops 08:10 -> 08:10)
+    times = ("trip_id,arrival_time,departure_time,stop_id,stop_sequence\n"
+             "B1,08:10:00,08:10:00,S1,1\nB1,08:10:00,08:10:00,S2,2\nB1,08:10:00,08:10:00,S4,3\n")
+    feed_zip = make_feed(tmp_path / "f.zip", extra={"stop_times.txt": times, "frequencies.txt": ""})
+    monkeypatch.setattr(transit, "fetch", lambda src: feed_zip)
+    feed = transit.Feed("t", Source(key="x", url="https://x", licence="CC0", attribution="Test"))
+    transit.build_transit(tmp_path / "out", [feed], country="NL", region_tz="Europe/Amsterdam", date=TUESDAY)
+    (tile,) = list((tmp_path / "out" / "transit" / "local").rglob("*.bin"))
+    b = tile.read_bytes()
+    m = 2
+    dep_stops = np.frombuffer(b, "<u4", m, 20).tolist()
+    tt = transit.read_transit(tmp_path / "out")
+    lons = [round(tt.stop_lon[i], 2) for i in dep_stops]
+    assert lons == [5.0, 5.01]  # S1's hop, then S2's: the engine scans S2's first

@@ -130,6 +130,8 @@ class Timetable:
     dep: np.ndarray = field(default_factory=lambda: np.zeros(0, np.int32))  # seconds after midnight
     arr: np.ndarray = field(default_factory=lambda: np.zeros(0, np.int32))
     cat: np.ndarray = field(default_factory=lambda: np.zeros(0, np.uint8))
+    # the departure stop's place in its trip: orders a trip's simultaneous hops (zero-length ones)
+    seq: np.ndarray | None = None
     n_trips: int = 0
     feeds: list[dict] = field(default_factory=list)
 
@@ -217,7 +219,8 @@ def read_feed(zip_path: Path, date: dt.date, lo_s: int, hi_s: int, *, region_tz:
         # the feed's time zone, against the region's: times shift by the difference on the day
         tz = feed_tz
         if tz is None and "agency.txt" in have:
-            row = con.execute(f"SELECT any_value(agency_timezone) FROM {table('agency.txt')}").fetchone()
+            # the zone most agencies give (an aggregate feed may list several)
+            row = con.execute(f"SELECT mode(trim(agency_timezone)) FROM {table('agency.txt')}").fetchone()
             tz = (row[0] or "").strip() if row else None
         shift = 0
         if tz and tz != region_tz:
@@ -246,24 +249,28 @@ def read_feed(zip_path: Path, date: dt.date, lo_s: int, hi_s: int, *, region_tz:
             FROM {table('stop_times.txt')} WHERE trim(trip_id) IN (SELECT trip_id FROM tr)
                 AND coalesce(secs(arrival_time), secs(departure_time)) IS NOT NULL""")
         con.execute("""CREATE TEMP TABLE conn AS SELECT * FROM (
-                SELECT trip_id, trip_id base, stop_id dep_stop, d dep, lead(stop_id) OVER w arr_stop, lead(a) OVER w arr
+                SELECT trip_id, trip_id base, stop_id dep_stop, d dep, lead(stop_id) OVER w arr_stop, lead(a) OVER w arr, seq
                 FROM st WINDOW w AS (PARTITION BY trip_id ORDER BY seq)) WHERE arr_stop IS NOT NULL AND arr >= dep""")
         # frequency-based trips: the stop times are a pattern, repeated every headway
         if "frequencies.txt" in have:
             con.execute(f"""CREATE TEMP TABLE fq AS SELECT trim(trip_id) trip_id, secs(start_time) s0, secs(end_time) s1,
-                    TRY_CAST(trim(headway_secs) AS INT) h FROM {table('frequencies.txt')} WHERE TRY_CAST(trim(headway_secs) AS INT) > 0""")
+                    TRY_CAST(trim(headway_secs) AS INT) h FROM {table('frequencies.txt')}
+                WHERE TRY_CAST(trim(headway_secs) AS INT) > 0 AND trip_id IS NOT NULL AND secs(start_time) IS NOT NULL AND secs(end_time) IS NOT NULL""")
             con.execute("""CREATE TEMP TABLE conn2 AS
-                SELECT c.trip_id || '#' || k.k trip_id, c.base, c.dep_stop, c.dep - f.first + f.s0 + k.k * f.h dep, c.arr_stop, c.arr - f.first + f.s0 + k.k * f.h arr
+                SELECT c.trip_id || '#' || f.s0 || '#' || k.k trip_id, c.base, c.dep_stop, c.dep - f.first + f.s0 + k.k * f.h dep,
+                       c.arr_stop, c.arr - f.first + f.s0 + k.k * f.h arr, c.seq
                 FROM conn c JOIN (SELECT fq.*, (SELECT min(d) FROM st WHERE st.trip_id = fq.trip_id) first FROM fq) f ON c.trip_id = f.trip_id,
-                     LATERAL (SELECT unnest(range(0, (f.s1 - f.s0) // f.h + 1)) k) k
+                     LATERAL (SELECT unnest(range(0, (f.s1 - f.s0 - 1) // f.h + 1)) k) k
                 UNION ALL SELECT * FROM conn WHERE trip_id NOT IN (SELECT trip_id FROM fq)""")
             con.execute("DROP TABLE conn")
             con.execute("ALTER TABLE conn2 RENAME TO conn")
-        rows = con.execute(f"""SELECT c.trip_id, c.dep_stop, c.arr_stop, c.dep + {shift}, c.arr + {shift}, tr.route_type
+        rows = con.execute(f"""SELECT c.trip_id, c.dep_stop, c.arr_stop, c.dep + {shift}, c.arr + {shift}, tr.route_type, coalesce(c.seq, 0) seq
             FROM conn c JOIN tr ON c.base = tr.trip_id
             WHERE c.dep + {shift} >= {lo_s} AND c.arr + {shift} <= {hi_s}""").fetchnumpy()
         stops = con.execute(f"""SELECT trim(stop_id) stop_id, TRY_CAST(trim(stop_lon) AS DOUBLE) lon, TRY_CAST(trim(stop_lat) AS DOUBLE) lat
-            FROM {table('stops.txt')} WHERE TRY_CAST(trim(stop_lon) AS DOUBLE) IS NOT NULL""").fetchnumpy()
+            FROM {table('stops.txt')} WHERE TRY_CAST(trim(stop_lon) AS DOUBLE) BETWEEN -180 AND 180
+                AND TRY_CAST(trim(stop_lat) AS DOUBLE) BETWEEN -90 AND 90
+                AND NOT (TRY_CAST(trim(stop_lon) AS DOUBLE) = 0 AND TRY_CAST(trim(stop_lat) AS DOUBLE) = 0)""").fetchnumpy()
     cats = np.array([route_category(int(t)) if t is not None and not (isinstance(t, float) and math.isnan(t)) else None
                      for t in _values(rows["route_type"])], dtype=object)
     keep = np.array([c is not None for c in cats], dtype=bool)
@@ -274,6 +281,7 @@ def read_feed(zip_path: Path, date: dt.date, lo_s: int, hi_s: int, *, region_tz:
         "dep": np.asarray(_values(rows[list(rows)[3]]), dtype=np.int64)[keep],
         "arr": np.asarray(_values(rows[list(rows)[4]]), dtype=np.int64)[keep],
         "cat": cats[keep].astype(np.uint8),
+        "seq": np.asarray(_values(rows["seq"]), dtype=np.int64)[keep],
         "stop_id": np.asarray(_values(stops["stop_id"]), dtype=object),
         "stop_lon": np.asarray(_values(stops["lon"]), dtype=np.float64),
         "stop_lat": np.asarray(_values(stops["lat"]), dtype=np.float64),
@@ -299,7 +307,7 @@ def build_timetable(feeds: list[Feed], date: dt.date, *, arrive_by: str = "09:00
     lons: list[float] = []
     lats: list[float] = []
     trip_index: dict[tuple[str, str], int] = {}
-    cols: dict[str, list[np.ndarray]] = {k: [] for k in ("dep_stop", "arr_stop", "trip", "dep", "arr", "cat")}
+    cols: dict[str, list[np.ndarray]] = {k: [] for k in ("dep_stop", "arr_stop", "trip", "dep", "arr", "cat", "seq")}
     for feed in feeds:
         try:
             path = fetch(feed.source)
@@ -338,7 +346,7 @@ def build_timetable(feeds: list[Feed], date: dt.date, *, arrive_by: str = "09:00
         cols["dep_stop"].append(np.array([sidx(s) for s in f["dep_stop"][ok]], dtype=np.uint32))
         cols["arr_stop"].append(np.array([sidx(s) for s in f["arr_stop"][ok]], dtype=np.uint32))
         cols["trip"].append(np.array([tidx(t) for t in f["trip"][ok]], dtype=np.uint32))
-        for k in ("dep", "arr", "cat"):
+        for k in ("dep", "arr", "cat", "seq"):
             cols[k].append(f[k][ok])
         n_conn = int(ok.sum())
         counts = {CATEGORY_NAMES[c]: int((f["cat"][ok] == c).sum()) for c in CATEGORY_NAMES if (f["cat"][ok] == c).any()}
@@ -353,6 +361,7 @@ def build_timetable(feeds: list[Feed], date: dt.date, *, arrive_by: str = "09:00
     tt.dep = np.concatenate(cols["dep"]).astype(np.int32) if cols["dep"] else np.zeros(0, np.int32)
     tt.arr = np.concatenate(cols["arr"]).astype(np.int32) if cols["arr"] else np.zeros(0, np.int32)
     tt.cat = np.concatenate(cols["cat"]).astype(np.uint8) if cols["cat"] else np.zeros(0, np.uint8)
+    tt.seq = np.concatenate(cols["seq"]).astype(np.int64) if cols["seq"] else np.zeros(0, np.int64)
     tt.n_trips = len(trip_index)
     return tt
 
@@ -383,7 +392,10 @@ def write_transit(tt: Timetable, out_dir: Path) -> dict:
         z = layer["z"]
         tx, ty = lonlat_to_tile(tt.stop_lon[tt.dep_stop[idx]], tt.stop_lat[tt.dep_stop[idx]], z)
         key = (tx.astype(np.int64) << 32) | ty.astype(np.int64)
-        order = np.lexsort((-dep[idx], -arr[idx], key))  # by tile, then arrival and departure descending
+        # by tile, then arrival and departure descending, then a trip's earlier stop first: the engine
+        # scans a tile's ties last to first, so of two simultaneous hops of one trip the later is seen first
+        seq = tt.seq[idx] if tt.seq is not None and len(tt.seq) == len(tt.cat) else np.arange(len(idx))
+        order = np.lexsort((seq, -dep[idx], -arr[idx], key))
         idx, key = idx[order], key[order]
         bounds = np.flatnonzero(np.diff(key)) + 1
         tiles = 0

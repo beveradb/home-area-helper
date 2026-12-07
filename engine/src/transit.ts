@@ -159,11 +159,17 @@ export class TransitData {
   ) {}
 
   stops(): Promise<Stops> {
-    this.stopsP ??= this.ds.getBytes(this.meta.stops).then((b) => {
-      if (!b) throw new Error("This region's public transport stops are missing.");
-      this.bytesLoaded += b.byteLength;
-      return parseStops(b);
-    });
+    if (!this.stopsP) {
+      const p = this.ds.getBytes(this.meta.stops).then((b) => {
+        if (!b) throw new Error("This region's public transport stops are missing.");
+        this.bytesLoaded += b.byteLength;
+        return parseStops(b);
+      });
+      p.catch(() => {
+        if (this.stopsP === p) this.stopsP = null; // let the next search try again
+      });
+      this.stopsP = p;
+    }
     return this.stopsP;
   }
 
@@ -185,8 +191,10 @@ export class TransitData {
   /** Stops within `radiusM` of stop `s` (not `s` itself), with distances. */
   near(stops: Stops, s: number, radiusM: number, out: { stop: number; m: number }[]): void {
     if (!this.buckets) {
-      const lat0 = stops.n ? stops.lat[0] : 0;
-      this.bucketDeg = { lat: radiusM / 111_195, lon: radiusM / (111_195 * Math.cos((lat0 * Math.PI) / 180)) };
+      // buckets at least radiusM wide everywhere: sized at the region's furthest latitude from the equator
+      let maxLat = 0;
+      for (let i = 0; i < stops.n; i++) maxLat = Math.max(maxLat, Math.abs(stops.lat[i]));
+      this.bucketDeg = { lat: radiusM / 111_195, lon: radiusM / (111_195 * Math.cos((Math.min(maxLat, 89) * Math.PI) / 180)) };
       this.buckets = new Map();
       for (let i = 0; i < stops.n; i++) {
         const k = bucketKey(stops.lon[i], stops.lat[i], this.bucketDeg);
@@ -228,6 +236,8 @@ export interface TransitReach {
   /** connections scanned in the last pass, and passes run */
   scanned: number;
   passes: number;
+  /** the pass limit stopped the search with tiles still to load: the area may be too small at its edges */
+  truncated: boolean;
 }
 
 const NEVER = -1e9;
@@ -348,7 +358,7 @@ export async function computeTransitReach(
     extendBBox(bbox, x - pad, y - pad);
     extendBBox(bbox, x + pad, y + pad);
   }
-  return { mode, target, limitS, need, stops, tuning, bbox, scanned, passes };
+  return { mode, target, limitS, need, stops, tuning, bbox, scanned, passes, truncated: todo.length > 0 };
 }
 
 interface Gathered {

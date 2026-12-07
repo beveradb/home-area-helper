@@ -5,8 +5,12 @@ timetables (engine/bench/transit-accuracy.ts; docs/ACCURACY.md).
 
 Arrive-by searches at the region's arrive-by time on the build's service date (transit-meta.json),
 for each origin in ORIGINS[region] x mode x minutes. Responses are kept privately in the data cache
-(``transit/refs/<region>-traveltime.geojson``), never published. Needs TRAVELTIME_APP_ID and
-TRAVELTIME_API_KEY (the repo's .envrc).
+(``transit/refs/<region>-traveltime.geojson``), never published.
+
+Every request goes through the listings service's guard (``listings/hah_listings/guarded.py``;
+Andrew, 2026-12-07: no direct calls): a request asked before is answered from its record for
+nothing, and the service enforces our caps (10 a day, 90 a month). Needs ADMIN_TOKEN (the
+service's operator token) in the environment; ``--via`` names the service.
 
 **The key allows 100 hits a month** (and 120 a minute). Ask Andrew before running this, and say
 how many searches it will make: ``--max-hits`` must be given and the run refuses to plan more.
@@ -87,10 +91,11 @@ def main() -> None:
     p.add_argument("--arrive", default="09:00")
     p.add_argument("--modes", default=",".join(MODES))
     p.add_argument("--minutes", default=",".join(map(str, MINUTES)))
+    p.add_argument("--via", default="https://listings.homearea.info", help="the listings service (its guard makes the calls)")
     p.add_argument("--max-hits", type=int, required=True, help="the most searches this run may make (the key allows 100 a month)")
     p.add_argument("--origins", type=int, default=0, help="only the first N origins (0: all)")
     a = p.parse_args()
-    headers = {"X-Application-Id": os.environ["TRAVELTIME_APP_ID"], "X-Api-Key": os.environ["TRAVELTIME_API_KEY"],
+    headers = {"Authorization": f"Bearer {os.environ['ADMIN_TOKEN']}",
                "Content-Type": "application/json", "Accept": "application/geo+json", "User-Agent": USER_AGENT}
     arrival = f"{a.date}T{a.arrive}:00{a.tz}"
     searches = []
@@ -109,8 +114,8 @@ def main() -> None:
     print(f"{len(searches)} searches to make ({len(done)} already captured)", flush=True)
     for i in range(0, len(searches), 1):
         batch = searches[i:i + 1]
-        r = requests.post("https://api.traveltimeapp.com/v4/time-map", headers=headers, json={"arrival_searches": batch}, timeout=180)
-        if r.status_code == 429:
+        r = requests.post(f"{a.via.rstrip('/')}/v1/traveltime/time-map", headers=headers, json={"arrival_searches": batch}, timeout=180)
+        if r.status_code == 429:  # our guard's cap, or TravelTime's: stop either way
             raise SystemExit(f"429 from TravelTime after {i} searches: stopping (it may be the monthly cap). Saved {len(features)}.")
         r.raise_for_status()
         for f in r.json()["features"]:

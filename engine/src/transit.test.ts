@@ -173,3 +173,39 @@ describe("reverse connection scan", () => {
     expect(DEFAULT_TRANSIT_TUNING.accessCapS).toBeGreaterThanOrEqual(600);
   });
 });
+
+
+describe("robustness", () => {
+  test("walks between stops are found at any latitude in a tall region", async () => {
+    // the first stop far south, a pair 390 m apart (east-west) far north
+    const south: LngLat = [5, 40];
+    const north: LngLat = [5, 52];
+    const p = new LocalProjection(north);
+    const stops = [south, north, p.toLngLat(390, 0)];
+    const files = new Map([["transit/stops.bin", stopsBytes(stops)]]);
+    const d = new TransitData(new MapDataSource(files), { stops: "transit/stops.bin", date: "2027-02-09", windowStartS: W0, windowS: 7200, trips: 1, layers: [], modes: {} });
+    const s = await d.stops();
+    const out: { stop: number; m: number }[] = [];
+    d.near(s, 1, 400, out);
+    expect(out.map((x) => x.stop)).toEqual([2]);
+  });
+
+  test("a failed stops download is tried again by the next search", async () => {
+    let calls = 0;
+    const ds = {
+      async getBytes(path: string) {
+        calls++;
+        if (calls === 1) throw new Error("network");
+        return path === "transit/stops.bin" ? stopsBytes(STOPS) : null;
+      },
+    };
+    const d = new TransitData(ds, { stops: "transit/stops.bin", date: "2027-02-09", windowStartS: W0, windowS: 7200, trips: 1, layers: [LOCAL], modes: { bus: [CAT.bus] } });
+    await expect(d.stops()).rejects.toThrow("network");
+    await expect(d.stops()).resolves.toMatchObject({ n: STOPS.length });
+  });
+
+  test("a search that reaches every tile it needs isn't truncated", async () => {
+    const r = await computeTransitReach(region([[1, 0, hm(8, 20), hm(8, 40), 0, CAT.bus]]), "bus", TARGET, 3600, egress);
+    expect(r.truncated).toBe(false);
+  });
+});

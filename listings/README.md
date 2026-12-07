@@ -46,9 +46,41 @@ Secrets come from the environment only and are never logged:
 | `RENTCAST_KEY` | The RentCast API key. Without it the RentCast source is not built and `/healthz` does not list it |
 | `PROXYEMPIRE_PROXY` | ProxyEmpire's residential proxy as `host:port:user:password`. Without it the `proxyempire` transport is left out |
 | `FIRECRAWL_API_KEY` | Firecrawl's API key. Without it the `firecrawl` transport is left out |
+| `TRAVELTIME_APP_ID`, `TRAVELTIME_API_KEY` | TravelTime's API, through the guard (below). Without them `/v1/traveltime/*` answers 503 |
+| `ADMIN_TOKEN` | The operator's bearer token for `/v1/traveltime/*`. Without it no one may call them |
 
 `HAH_LISTINGS_DEV=1` with no `TURNSTILE_SECRET` accepts any non-empty Turnstile token. Use it
 only for local development and tests.
+
+## Metered APIs: the guard (`guarded.py`, from 2026-12-07)
+
+Every call to a metered third-party API goes through the service, never from a browser or a script
+(Andrew, 2026-12-07, after one scripted capture used TravelTime's whole month). For each API the guard:
+
+- **records every successful raw response for good** (`api_cache`, keyed by the endpoint, the
+  `Accept` format and the request body in canonical JSON) and answers the same request from it, free;
+- **caps calls below the provider's**, in its units, per UTC day and calendar month, refusing
+  before anything is sent: TravelTime `guard_traveltime_day` 10 and `guard_traveltime_month` 90
+  searches (its free tier: 100 a month, 120 a minute);
+- **charges before sending** (a call that dies half way still counts) and writes every call to a
+  ledger (`api_calls`): when, what, the charge, the status;
+- sends **one call at a time**, `guard_pace_s` apart, and **never retries**. A 429 closes the API
+  until the 1st of next month and alerts (ntfy); so does nothing else;
+- alerts at 80% of the month. Guard counters are never purged (a quiet fortnight would otherwise
+  reset the month).
+
+Operator endpoints (bearer `ADMIN_TOKEN`; visitors can't use them yet):
+
+- `POST /v1/traveltime/<time-map|time-map/fast|time-filter|time-filter/fast>`: the body as TravelTime
+  takes it; `Accept: application/geo+json` for GeoJSON. Answers with TravelTime's body and
+  `X-Guard-Cached: 1|0`, `X-Guard-Charged: n`; refusals are 429 `{"error": "guard_day" | "guard_month" |
+  "guard_closed"}`, TravelTime's own errors 502.
+- `GET /v1/traveltime/usage` → today's and this month's use against the caps, `closedUntil`, how many
+  answers are recorded, and the last 50 calls.
+
+Areas captured before the guard existed are loaded into its record with
+`docker exec homearea-listings /app/.venv/bin/python -m hah_listings.cli import-traveltime <file>`
+(the 120 Dutch areas of 2026-12-06: `<cache>/transit/refs/nl-traveltime.geojson`).
 
 ## API
 

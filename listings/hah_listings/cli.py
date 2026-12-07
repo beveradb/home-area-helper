@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import time
 import importlib
 import json
 import sys
@@ -52,7 +53,39 @@ def _parser() -> argparse.ArgumentParser:
     probe.add_argument("--max-beds", type=int)
     probe.add_argument("--more", action="append", default=[], metavar="ID=JSON", help="a filters.json filter, e.g. garage=true")
     probe.add_argument("--extra", action="append", default=[], metavar="NAME=VALUE", help="a raw parameter added to the URL (redfin)")
+    imp = sub.add_parser("import-traveltime", help="record TravelTime areas captured before the guard existed, so the same requests cost nothing")
+    imp.add_argument("geojson", help="a capture_traveltime_transit.py file (<cache>/transit/refs/<region>-traveltime.geojson)")
+    imp.add_argument("--db", help="the service's database (default: the settings' db)")
     return parser
+
+
+TRANSPORT = {"transit": "public_transport", "bus": "bus", "train": "train"}
+
+
+def import_traveltime(path: str, db: str | None) -> int:
+    """Each captured area as the answer to the request the capture script sends (one search, GeoJSON),
+    so asking it again through /v1/traveltime is answered from the record."""
+    import json as _json
+
+    from .config import load_settings
+    from .guarded import canonical, request_key
+    from .store import Store
+
+    store = Store(db or load_settings().db)
+    n = 0
+    for f in _json.loads(open(path).read())["features"]:
+        p = f["properties"]
+        sid = f"{p['mode']}|{p['minutes']}|{p['label']}"
+        body = {"arrival_searches": [{"id": sid, "coords": {"lat": p["origin"][1], "lng": p["origin"][0]},
+                                      "transportation": {"type": TRANSPORT[p["mode"]]}, "arrival_time": p["arrival_time"],
+                                      "travel_time": int(p["minutes"]) * 60}]}
+        answer = {"type": "FeatureCollection", "features": [{"type": "Feature", "geometry": f["geometry"], "properties": {"search_id": sid}}]}
+        accept = "application/geo+json"
+        store.put_api_cache("traveltime", request_key("traveltime", "time-map", body, accept), "time-map", canonical(body),
+                            _json.dumps(answer).encode(), accept, time.time(), f"import:{path.rsplit('/', 1)[-1]}")
+        n += 1
+    print(f"recorded {n} TravelTime areas ({store.api_cache_count('traveltime')} in the record)")
+    return 0
 
 
 def _more(pairs: list[str]) -> dict | None:
@@ -203,6 +236,8 @@ async def _one(adapter, args, channel, ring, bbox, filters, region, extra) -> in
 
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
+    if args.command == "import-traveltime":
+        return import_traveltime(args.geojson, args.db)
     return asyncio.run(probe(args))
 
 

@@ -132,7 +132,8 @@ and bus, coach, train and "any public transport" wherever there are timetables. 
    search is at least one, and a 429 may mean the month is spent (never retry). Ten or so searches
    (a few origins, "any public transport", 30 and 60 minutes) are enough:
    `uv run python scripts/capture_traveltime_transit.py <id> --date <service date> --tz=<UTC offset>
-   --modes transit --origins 5 --max-hits 10` (add origins for the region to `ORIGINS`: city
+   --modes transit --origins 5 --max-hits 10` (through the listings service's guard, with `ADMIN_TOKEN` set:
+   it refuses past 10 a day, and a request asked before costs nothing) (add origins for the region to `ORIGINS`: city
    centres, a suburb, small towns), then `npx tsx bench/transit-accuracy.ts --data <build> --refs
    <cache>/transit/refs/<id>-traveltime.geojson` in `engine/`. Record the table in `ACCURACY.md`.
    The gate is a median overlap (IoU) of 0.65 per mode. Known difference: TravelTime caps all

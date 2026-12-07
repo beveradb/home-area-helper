@@ -174,7 +174,8 @@ export class QueryEngine {
   private transitReach(mode: TransitMode, at: LngLat, limitS: number): Promise<{ transit: TransitReach; walk: Reach }> {
     const key = `${mode}|${at[0].toFixed(6)}|${at[1].toFixed(6)}`;
     const existing = this.transitReaches.get(key);
-    const p = existing?.then((r) => (r.limitS >= limitS ? r : null)) ?? Promise.resolve(null);
+    // an earlier search that failed is simply done again
+    const p = existing?.then((r) => (r.limitS >= limitS ? r : null), () => null) ?? Promise.resolve(null);
     const data = this.transitData!;
     const tuning = this.transitTuning;
     const walk = this.reach("walk", at, limitS);
@@ -283,7 +284,8 @@ export class QueryEngine {
     const key = `${mode}|${at[0].toFixed(6)}|${at[1].toFixed(6)}`;
     const existing = this.reaches.get(key);
     // one search at a longer limit answers every shorter limit
-    const p = existing?.then((r) => (r.limitS >= limitS ? r : null)) ?? Promise.resolve(null);
+    // an earlier search that failed is simply done again
+    const p = existing?.then((r) => (r.limitS >= limitS ? r : null), () => null) ?? Promise.resolve(null);
     const next = p.then(
       (r) =>
         r ??
@@ -427,6 +429,8 @@ export class QueryEngine {
           return { mode: m, min, bbox: r.bbox, raster: (g, l) => rasterizeReach(r, g, l), closeRadiusM: tn.closeRadiusM, fillHolesM2: tn.fillHolesM2 };
         }
         const { transit, walk } = await this.transitReach(m as TransitMode, t.at, min * 60);
+        if (transit.truncated)
+          warnings.push(`${this.manifest.modes[m]?.label ?? m}: the furthest journeys may be missing, so the area may be a little small at its edges.`);
         const tn = this.transitTuning;
         return {
           mode: m,
