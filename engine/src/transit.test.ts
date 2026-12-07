@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 import { MapDataSource } from "./data";
 import { LocalProjection, type LngLat, lonLatToTile } from "./geo";
 import { gridForBBox } from "./grid";
-import { CAT, computeTransitReach, DEFAULT_TRANSIT_TUNING, gather, parseConnTile, parseStops, rasterizeTransit, TransitData, type TransitMeta } from "./transit";
+import { CAT, computeTransitReach, DEFAULT_TRANSIT_TUNING, gather, NO_ALIGHT, NO_BOARD, parseConnTile, parseStops, rasterizeTransit, TransitData, type TransitMeta, transitSecondsAt } from "./transit";
 
 const TARGET: LngLat = [5.11, 52.09];
 const proj = new LocalProjection(TARGET);
@@ -55,7 +55,7 @@ function region(conns: Conn[]): TransitData {
   files.set("transit/stops.bin", stopsBytes(STOPS));
   for (const layer of [LOCAL, FAST]) {
     const byTile = new Map<string, Conn[]>();
-    for (const c of conns.filter((c) => layer.cats.includes(c[5]))) {
+    for (const c of conns.filter((c) => layer.cats.includes(c[5] & 0x3f))) {
       const [lon, lat] = STOPS[c[0]];
       const { x, y } = lonLatToTile(lon, lat, layer.z);
       const k = `${x}/${y}`;
@@ -107,11 +107,14 @@ describe("reverse connection scan", () => {
     // bus trip 0: stop 1 at 08:20 -> stop 0 at 08:40; then a 4 minute walk
     const d = region([[1, 0, hm(8, 20), hm(8, 40), 0, CAT.bus]]);
     const r = await computeTransitReach(d, "bus", TARGET, 3600, egress);
-    expect(min(r.need[0])).toBe(4);
     expect(min(r.need[1])).toBe(41); // 08:19 to 09:00
-    // stop 2 is 300 m from stop 1: walked at 1.34 m/s, 1.3 times as far
-    expect(r.need[2]).toBeCloseTo(41 * 60 + Math.floor((300 * 1.3) / 1.34) + 1, -1);
+    // areas are drawn from where someone boards: not the stop by the target (that's walking), nor
+    // stop 2, 300 m from stop 1 (the walk from a home to stop 1 keeps to the access cap)
+    expect(r.need[0]).toBe(Infinity);
+    expect(r.need[2]).toBe(Infinity);
     expect(r.need[3]).toBe(Infinity);
+    // a home beside stop 2 walks the 300 m (x 1.3, at 1.34 m/s) to stop 1
+    expect(transitSecondsAt(r, STOPS[2]) / 60).toBeCloseTo(41 + (300 * 1.3) / 1.34 / 60, 0);
   });
 
   test("a bus that arrives too late for the walk can't be used", async () => {
@@ -207,5 +210,33 @@ describe("robustness", () => {
   test("a search that reaches every tile it needs isn't truncated", async () => {
     const r = await computeTransitReach(region([[1, 0, hm(8, 20), hm(8, 40), 0, CAT.bus]]), "bus", TARGET, 3600, egress);
     expect(r.truncated).toBe(false);
+  });
+});
+
+
+describe("boarding and alighting", () => {
+  test("no one boards where the timetable says no pickup, but the vehicle runs through", async () => {
+    // trip 7: stop 3 08:00 -> stop 1 08:15 (no pickup at stop 1) -> stop 0 08:30
+    const d = region([
+      [3, 1, hm(8, 0), hm(8, 15), 7, CAT.bus],
+      [1, 0, hm(8, 15), hm(8, 30), 7, CAT.bus | NO_BOARD],
+    ]);
+    const r = await computeTransitReach(d, "bus", TARGET, 7200, egress);
+    expect(r.need[1]).toBe(Infinity);
+    expect(min(r.need[3])).toBe(61); // boarded at stop 3, through stop 1
+  });
+
+  test("no one gets off where the timetable says no drop off", async () => {
+    // trip 8 sets down only at stop 1, not at stop 0 by the target
+    const d = region([[1, 0, hm(8, 20), hm(8, 40), 8, CAT.bus | NO_ALIGHT]]);
+    const r = await computeTransitReach(d, "bus", TARGET, 3600, egress);
+    expect(r.need[1]).toBe(Infinity);
+  });
+
+  test("gather keeps the flags and reads the category under them", () => {
+    const t = parseConnTile(tileBytes(0, 10, 0, 0, [[0, 1, 10, 50, 0, CAT.bus | NO_BOARD]]));
+    const g = gather([t], new Set([CAT.bus]), 0);
+    expect(g.n).toBe(1);
+    expect(g.flags[0]).toBe(NO_BOARD);
   });
 });

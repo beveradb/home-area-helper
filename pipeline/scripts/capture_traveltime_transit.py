@@ -109,8 +109,14 @@ def main() -> None:
     out = cache_dir() / "transit" / "refs" / f"{a.region}-traveltime.geojson"
     out.parent.mkdir(parents=True, exist_ok=True)
     features = json.loads(out.read_text())["features"] if out.exists() else []
-    done = {(f["properties"]["mode"], f["properties"]["minutes"], f["properties"]["label"]) for f in features}
-    searches = [x for x in searches if tuple(x["id"].split("|", 2)[i] if i != 1 else int(x["id"].split("|")[1]) for i in range(3)) not in done]
+    # a search is the same only with the same mode, minutes, place, point and arrival time
+    def ident(mode, minutes, label, origin, arrival):
+        return (mode, int(minutes), label, round(origin[0], 6), round(origin[1], 6), arrival)
+
+    done = {ident(p["mode"], p["minutes"], p["label"], p["origin"], p["arrival_time"]) for p in (f["properties"] for f in features)}
+    searches = [x for x in searches
+                if ident(*x["id"].split("|", 2)[:1], int(x["id"].split("|")[1]), x["id"].split("|", 2)[2],
+                         [x["coords"]["lng"], x["coords"]["lat"]], x["arrival_time"]) not in done]
     print(f"{len(searches)} searches to make ({len(done)} already captured)", flush=True)
     for i in range(0, len(searches), 1):
         batch = searches[i:i + 1]

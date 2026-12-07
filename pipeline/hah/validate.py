@@ -454,6 +454,9 @@ def check_transit(region_dir: Path, m: dict, report: Report, *, today=None) -> N
     problems = []
     try:
         raw = (region_dir / t["stops"]).read_bytes()
+        if len(raw) < 12:
+            report.add("FAIL", "transit", f"{t['stops']} is truncated ({len(raw)} bytes)")
+            return
         magic, ver, n = struct.unpack_from("<4sB3xI", raw)
         if magic != b"HAHS" or ver != 1 or len(raw) != 12 + 8 * n:
             problems.append("stops.bin is malformed")
@@ -461,9 +464,22 @@ def check_transit(region_dir: Path, m: dict, report: Report, *, today=None) -> N
         report.add("FAIL", "transit", f"{t['stops']} missing")
         return
     total = 0
+    # the build's own count of each layer's tiles, where it's at hand: a layer with none on disk is a lost upload
+    built = {}
+    meta_path = region_dir / "transit-meta.json"
+    if meta_path.exists():
+        import json as _json
+
+        built = {x["id"]: x.get("tiles", 0) for x in _json.loads(meta_path.read_text())["layers"]}
     for layer in t["layers"]:
-        for p in (region_dir / "transit" / layer["id"]).rglob("*.bin"):
+        files = list((region_dir / "transit" / layer["id"]).rglob("*.bin"))
+        if layer["id"] in built and built[layer["id"]] != len(files):
+            problems.append(f"layer {layer['id']}: {len(files)} tiles on disk, the build wrote {built[layer['id']]}")
+        for p in files:
             b = p.read_bytes()
+            if len(b) < 20:
+                problems.append(f"{p.relative_to(region_dir)} is truncated")
+                continue
             magic, ver, _, z, _, _, _, k = struct.unpack_from("<4sBBBBIII", b)
             if magic != b"HAHT" or ver != 1 or z != layer["z"] or len(b) != 20 + 17 * k:
                 problems.append(f"{p.relative_to(region_dir)} is malformed")
@@ -476,6 +492,8 @@ def check_transit(region_dir: Path, m: dict, report: Report, *, today=None) -> N
     on = {mode for mode in ("bus", "coach", "train", "transit") if m["modes"][mode]["enabled"]}
     if on != set(t["modes"]):
         problems.append(f"modes offered {sorted(on)} aren't the timetables' {sorted(t['modes'])}")
+    if total == 0:
+        problems.append("no connections at all")
     if problems:
         report.add("FAIL", "transit", "; ".join(problems[:5]))
         return

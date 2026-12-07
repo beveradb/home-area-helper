@@ -147,3 +147,35 @@ def test_the_endpoints_are_for_the_operator_only():
     deps2 = make_deps(None, dev=True, session_key="k")
     c2 = TestClient(create_app(deps=deps2, guard=g), headers={"CF-Connecting-IP": "203.0.113.7"})
     assert c2.post("/v1/traveltime/time-map", json=search(), headers={"Authorization": "Bearer "}).status_code == 403
+
+
+def test_a_cancelled_call_is_recorded_and_stays_charged():
+    async def hang(endpoint, body, accept):
+        await asyncio.sleep(10)
+
+    g, store, _ = make_guard(hang)
+
+    async def go():
+        task = asyncio.create_task(g.call("time-map", search(), accept="application/json", charge=1))
+        await asyncio.sleep(0.01)
+        task.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await task
+
+    run(go())
+    (row,) = store.api_calls("traveltime")
+    assert row[2] == 1 and row[3] is None and row[4].startswith("cancelled")
+    assert g.usage()["day"]["used"] == 1
+
+
+def test_a_failing_alert_changes_nothing():
+    up = Upstream(status=429)
+    g, store, _ = make_guard(up)
+
+    async def broken(title, message):
+        raise RuntimeError("ntfy down")
+
+    g.notify = broken
+    with pytest.raises(UpstreamError):  # still the upstream's error, not the alert's
+        run(g.call("time-map", search(), accept="application/json", charge=1))
+    assert g.usage()["closedUntil"] is not None

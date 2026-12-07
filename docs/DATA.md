@@ -167,7 +167,9 @@ stops) that arrives by `arriveBy` and leaves at most `windowS` (2 hours) before 
 - `transit/<layer>/<z>/<x>/<y>.bin`: the connections whose departure stop is in that tile.
   `"HAHT" | u8 version=1 | u8 layer (0 local, 1 fast) | u8 z | u8 0 | u32 x | u32 y | u32 m |
   u32 depStop[m] | u32 arrStop[m] | u32 trip[m] | u16 dep[m] | u16 arr[m] | u8 cat[m]`
-  (times in seconds after the window's start), sorted latest arrival first.
+  (times in seconds after the window's start), sorted latest arrival first, then a trip's earlier
+  stop first. The category byte's top bits: `0x40` no boarding at the departure stop, `0x80` no
+  alighting at the arrival stop (GTFS `pickup_type` / `drop_off_type` 1).
 - Categories (`cat`): 1 bus, 2 coach, 3 rail, 4 metro, 5 tram, 6 ferry, 7 other (cable car,
   funicular). Modes: `bus` = bus; `coach` = coach; `train` = rail, metro, tram, other;
   `transit` = all. A mode is offered where the window has 200 or more of its connections.

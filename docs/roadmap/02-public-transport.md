@@ -7,9 +7,15 @@ layers (`local`, `fast`) by departure stop, and walking at each end as the crow 
 works: ARCHITECTURE.md "Public transport"; files: DATA.md "transit/"; accuracy: ACCURACY.md; the
 playbook for a new region: ADDING-A-REGION.md §6; sources: DATA-SOURCES.md "Transit feeds".
 
-Next: GB and US references from TravelTime when the monthly budget allows (100 hits); switch GB
-rail to Network Rail's OGL timetable once the Rail Data Marketplace account is approved; walking
-at either end on the walk graph rather than as the crow flies; a range of arrival times.
+Next:
+- GB rail from Network Rail's own OGL timetable (Rail Data Marketplace account approved 2026-12-07;
+  credentials `RAILDATA_UK_*` in `.envrc`, with a 2FA secret): a login from the pipeline, then CIF to GTFS.
+- GB and US references from TravelTime, through the listings service's guard (10 a day).
+- From CodeRabbit's review (2026-12-07), not done: prohibited transfers (`transfers.txt`
+  `transfer_type` 3); a feed in a time zone behind the region's whose previous service day runs
+  into the morning (e.g. 28:30 Pacific); feeds the Mobility Database files under another country
+  that cross into a US state.
+- Walking at either end on the walk graph rather than as the crow flies; a range of arrival times.
 
 The original plan follows.
 

@@ -24,10 +24,13 @@ from datetime import datetime, timezone
 from typing import Awaitable, Callable
 
 import httpx
+import logging
 
 from .config import Settings
 from .limits import day_key, month_key
 from .store import Store
+
+log = logging.getLogger("hah_listings")
 
 TRAVELTIME_URL = "https://api.traveltimeapp.com/v4/"
 # The endpoints we may ask for. The routes and geocoding endpoints aren't needed.
@@ -114,6 +117,15 @@ class Guarded:
         return {"api": self.api, "day": {"used": used_day, "cap": day_cap}, "month": {"used": used_month, "cap": month_cap},
                 "closedUntil": open_until if open_until > now else None, "cached": self.store.api_cache_count(self.api)}
 
+    async def _alert(self, title: str, message: str) -> None:
+        """An alert that fails doesn't change the answer, the charge or the breaker."""
+        if not self.notify:
+            return
+        try:
+            await self.notify(title, message)
+        except Exception:  # noqa: BLE001
+            log.warning("%s: alert failed: %s", self.api, title)
+
     async def call(self, endpoint: str, body: dict, *, accept: str, charge: int) -> Answer:
         key = request_key(self.api, endpoint, body, accept)
         hit = self.store.get_api_cache(self.api, key)
@@ -125,6 +137,10 @@ class Guarded:
             hit = self.store.get_api_cache(self.api, key)
             if hit is not None:
                 return Answer(200, hit[0], hit[1], cached=True, charged=0)
+            # pace first, then read the clock: the call is charged to the day and month it is sent in
+            wait = self._last + self.s.guard_pace_s - self.clock()
+            if wait > 0:
+                await self.sleep(wait)
             now = self.clock()
             _, open_until = self.store.get_breaker(f"guard:{self.api}")
             if open_until > now:
@@ -136,9 +152,6 @@ class Guarded:
                 raise GuardRefused("month", f"{used_month} of {month_cap} used this month")
             if used_day + charge > day_cap:
                 raise GuardRefused("day", f"{used_day} of {day_cap} used today")
-            wait = self._last + self.s.guard_pace_s - now
-            if wait > 0:
-                await self.sleep(wait)
             # charged before sending: a call that dies half way still counts
             self.store.incr(f"guard:{self.api}", day_key(now), charge)
             self.store.incr(f"guard:{self.api}", month_key(now), charge)
@@ -146,15 +159,14 @@ class Guarded:
             self._last = self.clock()
             try:
                 r = await self._send(endpoint, body, accept)
-            except Exception as e:  # noqa: BLE001 - recorded, then raised
-                self.store.api_call_end(call_id, None, f"error: {type(e).__name__}")
+            except BaseException as e:  # cancelled too: the request may have reached the provider; recorded, charged, not retried
+                self.store.api_call_end(call_id, None, f"{'cancelled' if isinstance(e, asyncio.CancelledError) else 'error'}: {type(e).__name__}")
                 raise
             self.store.api_call_end(call_id, r.status_code, r.text[:300] if r.status_code != 200 else "ok")
             if r.status_code == 429:
                 until = next_month_start(self.clock())
                 self.store.set_breaker(f"guard:{self.api}", 1, until)
-                if self.notify:
-                    await self.notify(f"{self.api}: quota refused (429)",
+                await self._alert(f"{self.api}: quota refused (429)",
                                       f"Closed until {datetime.fromtimestamp(until, timezone.utc):%Y-%m-%d}; nothing will be retried.")
                 raise UpstreamError(429, r.content)
             if r.status_code != 200:
@@ -162,8 +174,8 @@ class Guarded:
             ctype = r.headers.get("content-type", "application/json")
             self.store.put_api_cache(self.api, key, endpoint, canonical(body), r.content, ctype, self.clock(), "live")
             used = used_month + charge
-            if self.notify and used >= 0.8 * month_cap and used - charge < 0.8 * month_cap:
-                await self.notify(f"{self.api}: 80% of this month's cap", f"{used} of {month_cap} used.")
+            if used >= 0.8 * month_cap and used - charge < 0.8 * month_cap:
+                await self._alert(f"{self.api}: 80% of this month's cap", f"{used} of {month_cap} used.")
             return Answer(200, r.content, ctype, cached=False, charged=charge)
 
 

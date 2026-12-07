@@ -26,6 +26,10 @@ import { spreadOnFoot, WALK_MS } from "./surface";
 
 /** Connection categories, as pipeline/hah/transit.py numbers them. */
 export const CAT = { bus: 1, coach: 2, rail: 3, metro: 4, tram: 5, ferry: 6, other: 7 } as const;
+/** In a tile's category byte: no boarding at the departure stop / no alighting at the arrival stop (GTFS pickup_type / drop_off_type 1). */
+export const NO_BOARD = 0x40;
+export const NO_ALIGHT = 0x80;
+const CAT_MASK = 0x3f;
 
 export interface TransitLayerMeta {
   id: string;
@@ -151,6 +155,7 @@ export class TransitData {
   /** stops bucketed on a ~transfer-sized grid, for walks between stops */
   private buckets: Map<number, number[]> | null = null;
   private bucketDeg = { lon: 0, lat: 0 };
+  private bucketRadiusM = 0;
   bytesLoaded = 0;
 
   constructor(
@@ -190,7 +195,8 @@ export class TransitData {
 
   /** Stops within `radiusM` of stop `s` (not `s` itself), with distances. */
   near(stops: Stops, s: number, radiusM: number, out: { stop: number; m: number }[]): void {
-    if (!this.buckets) {
+    if (!this.buckets || this.bucketRadiusM !== radiusM) {
+      this.bucketRadiusM = radiusM;
       // buckets at least radiusM wide everywhere: sized at the region's furthest latitude from the equator
       let maxLat = 0;
       for (let i = 0; i < stops.n; i++) maxLat = Math.max(maxLat, Math.abs(stops.lat[i]));
@@ -317,23 +323,32 @@ export async function computeTransitReach(
   const nearBuf: { stop: number; m: number }[] = [];
   const walkFactor = tuning.detour / WALK_MS;
   const tripOK = new Uint8Array(meta.trips);
+  // the latest time someone can board a vehicle at each stop (what areas are drawn from: a walk to a
+  // stop near where you board, then on to it, is the first walk and keeps to its cap)
+  const board = new Int32Array(stops.n);
   while (todo.length && passes < MAX_PASSES) {
     const got = await Promise.all(todo.map((t) => data.tile(t.layer, t.x, t.y)));
     for (const t of got) if (t) tiles.push(t);
     passes++;
     const c = gather(tiles, cats, earliest);
     tau.set(tauStart);
+    board.fill(NEVER);
     tripOK.fill(0);
     for (let j = c.n - 1; j >= 0; j--) {
       const i = c.order[j];
       const trip = c.trip[i];
+      const flags = c.flags[i];
       if (!tripOK[trip]) {
-        if (c.arr[i] > tau[c.arrStop[i]]) continue;
+        // getting off here: allowed, and in time to go on from where it arrives
+        if (flags & NO_ALIGHT || c.arr[i] > tau[c.arrStop[i]]) continue;
         tripOK[trip] = 1;
       }
+      if (flags & NO_BOARD) continue; // ride through, but no one gets on here
       const u = c.depStop[i];
       const cand = c.dep[i] - tuning.boardS;
-      if (cand <= tau[u] || cand < earliest) continue;
+      if (cand < earliest) continue;
+      if (cand > board[u]) board[u] = cand;
+      if (cand <= tau[u]) continue;
       tau[u] = cand;
       data.near(stops, u, tuning.transferM, nearBuf);
       for (const { stop: w, m } of nearBuf) {
@@ -349,8 +364,8 @@ export async function computeTransitReach(
   const bbox = emptyBBox();
   extendBBox(bbox, 0, 0);
   for (let s = 0; s < stops.n; s++) {
-    if (tau[s] === NEVER) continue;
-    const n = A - tau[s];
+    if (board[s] === NEVER) continue; // walking alone is the walk mode's area, added by the query
+    const n = A - board[s];
     if (n > limitS) continue;
     need[s] = n;
     const pad = Math.min(accessCap, limitS - n) * (WALK_MS / tuning.detour);
@@ -368,6 +383,8 @@ interface Gathered {
   trip: Uint32Array;
   dep: Uint16Array;
   arr: Uint16Array;
+  /** NO_BOARD | NO_ALIGHT */
+  flags: Uint8Array;
   /** indices, by arrival then departure ascending: scan it backwards */
   order: Uint32Array;
 }
@@ -375,7 +392,7 @@ interface Gathered {
 /** The connections a mode may ride, from every loaded tile, in scan order. */
 export function gather(tiles: ConnTile[], cats: Set<number>, earliest: number): Gathered {
   let total = 0;
-  for (const t of tiles) for (let i = 0; i < t.m; i++) if (cats.has(t.cat[i]) && t.dep[i] >= earliest) total++;
+  for (const t of tiles) for (let i = 0; i < t.m; i++) if (cats.has(t.cat[i] & CAT_MASK) && t.dep[i] >= earliest) total++;
   const g: Gathered = {
     n: total,
     depStop: new Uint32Array(total),
@@ -383,17 +400,19 @@ export function gather(tiles: ConnTile[], cats: Set<number>, earliest: number): 
     trip: new Uint32Array(total),
     dep: new Uint16Array(total),
     arr: new Uint16Array(total),
+    flags: new Uint8Array(total),
     order: new Uint32Array(total),
   };
   let k = 0;
   for (const t of tiles)
     for (let i = 0; i < t.m; i++) {
-      if (!cats.has(t.cat[i]) || t.dep[i] < earliest) continue;
+      if (!cats.has(t.cat[i] & CAT_MASK) || t.dep[i] < earliest) continue;
       g.depStop[k] = t.depStop[i];
       g.arrStop[k] = t.arrStop[i];
       g.trip[k] = t.trip[i];
       g.dep[k] = t.dep[i];
       g.arr[k] = t.arr[i];
+      g.flags[k] = t.cat[i] & (NO_BOARD | NO_ALIGHT);
       k++;
     }
   if (total < 2 ** 21) {

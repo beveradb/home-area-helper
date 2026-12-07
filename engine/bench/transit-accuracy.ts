@@ -4,7 +4,9 @@
  *
  *   npx tsx bench/transit-accuracy.ts --data ../pipeline/out/nl --refs <nl-traveltime.geojson> [--mode bus] [--tuning '{"accessCapS":900}']
  *
- * `--data` needs roads/walk and transit/ (and transit-meta.json or a manifest with `transit`).
+ * `--data` needs manifest.json (its `roads`), roads/walk and transit/; the manifest's `transit`, or
+ * transit-meta.json when the manifest predates it. References for another day or arrival time
+ * than the timetables' are left out (and counted).
  */
 
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
@@ -127,9 +129,18 @@ async function main() {
   const tuning: TransitTuning = { ...DEFAULT_TRANSIT_TUNING, ...(meta.tuning ?? {}), ...(a.tuning ? JSON.parse(a.tuning) : {}) };
   const data = new TransitData(new FsDataSource(a.data), meta);
   const fc = JSON.parse(readFileSync(a.refs, "utf8"));
+  let skipped = 0;
   const refs: Ref[] = fc.features
     .map((f: { properties: { mode: TransitMode; minutes: number; label: string; origin: LngLat }; geometry: MultiPolygon }) => ({ ...f.properties, geom: f.geometry }))
-    .filter((r: Ref) => (!a.mode || r.mode === a.mode) && meta.modes[r.mode]);
+    .filter((r: Ref & { arrival_time?: string }) => {
+      const want = `${meta.date}T${String(Math.floor((meta.windowStartS + meta.windowS) / 3600)).padStart(2, "0")}:${String(((meta.windowStartS + meta.windowS) % 3600) / 60).padStart(2, "0")}`;
+      if (!r.arrival_time?.startsWith(want)) {
+        skipped++;
+        return false;
+      }
+      return (!a.mode || r.mode === a.mode) && !!meta.modes[r.mode];
+    });
+  if (skipped) process.stderr.write(`${skipped} references are for another day or time than the timetables (${meta.date}): left out\n`);
   const scores: Score[] = [];
   for (const r of refs) {
     const s = await scoreOne(a.data, roads, data, r, tuning);

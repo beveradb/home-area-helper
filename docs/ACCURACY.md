@@ -60,26 +60,26 @@ Gate: median IoU 0.65 per mode.
 
 | Mode | Minutes | n | Median IoU | Lowest IoU | Median area ratio (ours / TravelTime) | Median time |
 |---|---|---|---|---|---|---|
-| bus | 30 | 20 | 0.77 | 0.52 | 1.10 | 32 ms |
-| bus | 60 | 20 | 0.76 | 0.60 | 1.06 | 107 ms |
-| **bus** | all | 40 | **0.76** | | 1.06 | |
-| train | 30 | 20 | 0.40 | 0.27 | 2.28 | 27 ms |
-| train | 60 | 20 | 0.70 | 0.06 | 1.10 | 260 ms |
-| **train** | all | 40 | **0.61** | | 1.38 | |
-| transit | 30 | 20 | 0.77 | 0.49 | 1.05 | 52 ms |
-| transit | 60 | 20 | 0.77 | 0.65 | 1.06 | 283 ms |
-| **transit** | all | 40 | **0.77** | | 1.06 | |
+| bus | 30 | 20 | 0.79 | 0.61 | 1.01 | 26 ms |
+| bus | 60 | 20 | 0.76 | 0.60 | 1.05 | 88 ms |
+| **bus** | all | 40 | **0.77** | | 1.04 | |
+| train | 30 | 20 | 0.76 | 0.41 | 1.08 | 28 ms |
+| train | 60 | 20 | 0.75 | 0.07 | 0.98 | 194 ms |
+| **train** | all | 40 | **0.75** | | 1.05 | |
+| transit | 30 | 20 | 0.78 | 0.50 | 1.03 | 38 ms |
+| transit | 60 | 20 | 0.77 | 0.65 | 1.04 | 216 ms |
+| **transit** | all | 40 | **0.77** | | 1.04 | |
 
-- **Bus and any public transport pass** (0.76, 0.77; areas within 6% of TravelTime's).
-- **Train**: cities with frequent stops match (Amsterdam 0.74–0.77, Rotterdam 0.75–0.82, Den Haag
-  0.79–0.80, Utrecht 0.69–0.73). Towns whose centre is a long walk from the station don't: TravelTime
-  caps *all* walking in a journey at 15 minutes, so from Maastricht Vrijthof or Groningen Grote
-  Markt (about 15 minutes from their stations) its "train" area is a 3 km² walk at both 30 and 60
-  minutes. We allow 15 minutes' walk at each end, which is how people use trains; the difference is
-  the model, not an error. Shipped.
-- First run (walking alone counted up to the full limit): bus 0.74, train 0.35, transit 0.76, our
-  areas 1.1–2.6× TravelTime's. Counting walking alone up to 15 minutes, as TravelTime does
-  (`walkOnlyCapS`), gave the table above, and is the default.
+- **Every mode passes** (0.75–0.77), with areas within 5% of TravelTime's.
+- How it got there (2026-12-06/07): the first run counted walking alone up to the full limit
+  (bus 0.74, train 0.35, transit 0.76; our areas 1.1–2.6× TravelTime's). Counting walking alone
+  up to 15 minutes, as TravelTime does (`walkOnlyCapS`), gave bus 0.76, train 0.61, transit 0.77.
+  Then (CodeRabbit's review) areas are drawn only from stops where someone boards, so the walk to
+  the first vehicle keeps to its 15 minutes, and the timetables' no-pickup / no-drop-off stops are
+  kept: train 0.75.
+- The lowest train scores are town centres a long walk from their station (Maastricht Vrijthof,
+  Groningen Grote Markt at 60 minutes): TravelTime caps all walking in a journey at 15 minutes, we
+  allow 15 at each end. Ours is how people use trains.
 - No GB or US references: the TravelTime key allows 100 hits a month, and this capture used them
   (a GB capture after it failed). GB and the US are checked by journeys below until next month's.
 

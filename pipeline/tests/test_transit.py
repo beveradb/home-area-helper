@@ -224,3 +224,33 @@ def test_a_trips_simultaneous_hops_are_written_earlier_stop_first(tmp_path, monk
     tt = transit.read_transit(tmp_path / "out")
     lons = [round(tt.stop_lon[i], 2) for i in dep_stops]
     assert lons == [5.0, 5.01]  # S1's hop, then S2's: the engine scans S2's first
+
+
+def test_no_pickup_and_no_drop_off_are_kept(tmp_path, monkeypatch):
+    # a coach that only picks up at S1 and only sets down at S2
+    times = ("trip_id,arrival_time,departure_time,stop_id,stop_sequence,pickup_type,drop_off_type\n"
+             "B1,08:10:00,08:10:00,S1,1,0,1\nB1,08:20:00,08:20:00,S2,2,1,0\nB1,08:30:00,08:30:00,S4,3,1,1\n")
+    feed_zip = make_feed(tmp_path / "f.zip", extra={"stop_times.txt": times, "frequencies.txt": ""})
+    f = transit.read_feed(feed_zip, TUESDAY, 7 * 3600, 9 * 3600, region_tz="Europe/Amsterdam")
+    by_dep = dict(zip(f["dep_stop"], f["flags"].tolist(), strict=True))
+    assert by_dep == {"S1": 0, "S2": transit.NO_BOARD | transit.NO_ALIGHT}
+    monkeypatch.setattr(transit, "fetch", lambda src: feed_zip)
+    feed = transit.Feed("t", Source(key="x", url="https://x", licence="CC0", attribution="Test"))
+    transit.build_transit(tmp_path / "out", [feed], country="NL", region_tz="Europe/Amsterdam", date=TUESDAY)
+    tt = transit.read_transit(tmp_path / "out")
+    assert sorted(tt.cat.tolist()) == [transit.BUS, transit.BUS]  # the flags don't change the category
+    assert sorted(tt.flags.tolist()) == [0, transit.NO_BOARD | transit.NO_ALIGHT]
+
+
+def test_a_route_without_a_type_is_dropped(tmp_path):
+    routes = "route_id,agency_id,route_short_name,route_type\nRB,A,1,\nRT,A,IC,2\nRX,A,taxi,1500\n"
+    f = transit.read_feed(make_feed(tmp_path / "f.zip", extra={"routes.txt": routes}), TUESDAY, 7 * 3600, 9 * 3600,
+                          region_tz="Europe/Amsterdam")
+    assert len(f["cat"]) == 0  # not read as a tram (route type 0)
+
+
+def test_an_empty_timetable_reads_back(tmp_path):
+    tt = transit.Timetable(date=TUESDAY, arrive_by_s=9 * 3600)
+    transit.write_transit(tt, tmp_path)
+    back = transit.read_transit(tmp_path)
+    assert len(back.cat) == 0 and len(back.stop_lon) == 0

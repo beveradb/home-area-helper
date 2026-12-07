@@ -241,15 +241,17 @@ ordinary Tuesday (`manifest.transit`; DATA.md "transit/"). For a target:
 1. **Walk from the target's stops** (the walk graph's own arrive-by search, up to 15 minutes):
    each stop near the target can be left as late as the arrive-by time less that walk.
 2. **Reverse Connection Scan**: connections, latest arrival first. One is usable if its trip
-   already is (stay on board) or if it arrives at its stop in time; then its departure stop can
-   be left that late (less a minute to board), and stops within 400 m of it a walk earlier
-   (1.3 × the crow-fly distance at walking speed). Only the mode's categories ride, and nothing
+   already is (stay on board) or if it arrives at its stop in time and people may get off there;
+   then, where people may get on, its departure stop can be left that late (less a minute to
+   board), and stops within 400 m of it a walk earlier (1.3 × the crow-fly distance at walking
+   speed), for changing. Only the mode's categories ride, and nothing
    may leave earlier than the arrive-by time less the limit: waiting at the end counts.
 3. **Tiles as needed**: the `local` layer's z10 tiles and the `fast` layer's z7 tiles load as far
    from everything reached as the layer could carry someone in the time left; the scan re-runs
    while that reaches new tiles (at most 4 passes). The Netherlands: about 2 MB for every search;
    London: about 14 MB raw for every mode up to 90 minutes.
-4. **Rasterise**: each reached stop's time, spread on foot up to 15 minutes; then the walk-only
+4. **Rasterise**: each stop where someone boards, its time spread on foot up to 15 minutes (so the
+   walk to the first vehicle keeps to its cap); then the walk-only
    times (up to 15 minutes, as TravelTime counts them) where they are shorter. Closing and
    hole-filling as for walking.
 
