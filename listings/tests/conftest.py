@@ -19,6 +19,8 @@ def _no_secrets_from_the_shell(monkeypatch):
     """Tests never see real secrets or settings from the developer's environment."""
     import os
 
+    from hah_listings.config import SECRET_ENV
+
     for name in list(os.environ):
-        if name.startswith("HAH_LISTINGS_") or name in ("TURNSTILE_SECRET", "SESSION_KEY", "RENTCAST_KEY", "NTFY_TOKEN"):
+        if name.startswith("HAH_LISTINGS_") or name in SECRET_ENV.values():
             monkeypatch.delenv(name, raising=False)

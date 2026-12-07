@@ -24,7 +24,10 @@ Static site + browser routing engine + offline data pipeline. Start with the new
   stay server-side (proxy on hf2, like the listings service). **TravelTime's API is allowed for
   anything on the site** (Andrew has an agreement with them, within the free tier; it powered the
   original site): use it where our own data is missing or worse. **The key allows 100 hits a
-  month**: ask Andrew before any call (tests, captures), and never retry a 429.
+  month**: ask Andrew before any call (tests, captures), and never retry a 429. **Every call to a
+  third-party API goes through the backend** (Andrew, 2026-12-07): it enforces our own caps below
+  the provider's (TravelTime: about 10 a day), records every raw response, and answers a repeated
+  request from that record.
 - **No region ships without a way to find homes** (Andrew, 2026-12-06). Finding a property to
   rent or buy is the last step of every journey: a new region is not done until it has one. Work
   down the ladder in `docs/DATA-SOURCES.md`, "Homes for a new region": an API, else scraping on

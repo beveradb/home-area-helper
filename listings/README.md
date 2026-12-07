@@ -44,6 +44,8 @@ Secrets come from the environment only and are never logged:
 | `SESSION_KEY` | Signs session tokens. Required unless `HAH_LISTINGS_DEV=1` (then a random key is made at start) |
 | `NTFY_TOKEN` | Alerts to ntfy. Without it alerts are skipped |
 | `RENTCAST_KEY` | The RentCast API key. Without it the RentCast source is not built and `/healthz` does not list it |
+| `PROXYEMPIRE_PROXY` | ProxyEmpire's residential proxy as `host:port:user:password`. Without it the `proxyempire` transport is left out |
+| `FIRECRAWL_API_KEY` | Firecrawl's API key. Without it the `firecrawl` transport is left out |
 
 `HAH_LISTINGS_DEV=1` with no `TURNSTILE_SECRET` accepts any non-empty Turnstile token. Use it
 only for local development and tests.
@@ -267,7 +269,36 @@ python -m hah_listings.cli probe funda --channel buy --pages 2 --bbox=5.10,52.05
 ```
 
 It defaults to `--region nl` and a Woerden cell. Run it from hf2, where Safari impersonation was
-tested, with `HAH_LISTINGS_PACE_S=25` to space pages.
+tested, with `HAH_LISTINGS_PACE_S=25` to space pages. `--transport proxyempire` (or `firecrawl`,
+or several, in order) fetches through those only; it prints which one answered.
+
+## Transports: direct, ProxyEmpire, Firecrawl
+
+`hah_listings/transport.py`. A scraping adapter (Funda so far) fetches through a `Chain` of
+transports, in the order `transports_<source>` gives (`HAH_LISTINGS_TRANSPORTS_FUNDA=direct,proxyempire,firecrawl`);
+a transport without its secret is left out.
+
+- `direct`: curl_cffi impersonating a browser, one session (cookies kept).
+- `proxyempire`: the same through a residential IP in the source's country (`-country-nl-` in the
+  proxy user, set per request), one sticky `sid` until a refusal, then a fresh session and IP.
+- `firecrawl`: `/v2/scrape` with raw HTML and enhanced proxies; ~12 s a page, so a lookup through
+  it fetches `firecrawl_max_pages` (1) page.
+
+A refusal (the adapter's `refused`: HTTP 403/429 or its bot check page) opens that pair's breaker
+(`funda@direct`, the usual 1 h, 6 h, 24 h steps) and the next transport is tried, with an FYI
+alert. When every transport refuses, the chain raises `Blocked` and the source's own breaker
+opens. A transport's failure (timeout, proxy down) is a `SourceError`: the lookup can be repeated.
+Firecrawl answering 401/402/403 (key, credits) rests it with an ACTION alert.
+
+| Setting | Default | Meaning |
+|---|---|---|
+| `transports_funda` | `direct,proxyempire,firecrawl` | Funda's order |
+| `budget_proxyempire` | 150000 | kB received through ProxyEmpire a day, all sources (alert at 80%) |
+| `budget_firecrawl` | 200 | Firecrawl credits (pages) a day, all sources (alert at 80%) |
+| `firecrawl_max_pages` | 1 | Result pages a lookup fetches through Firecrawl |
+| `firecrawl_timeout_s` | 30 | Firecrawl's own timeout for a page |
+
+`/healthz` lists each scraping source's usable transports (`"transports": {"funda": [...]}`).
 
 ## Redfin: what was probed (2026-11-30, from hf1)
 

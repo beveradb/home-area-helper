@@ -1,10 +1,12 @@
 import type { RegionManifest } from "@homearea/engine";
-import { exampleFor } from "../examples";
+import { browserTimeZone, guessRegion } from "../data/region";
+import { EXAMPLES, exampleFor } from "../examples";
 import { isPending, readyToRun, type SearchKind, stepCount, toExtent, useApp, useWords } from "../state/store";
 import { splitAreas } from "./AreasView";
 import { AreaEditor } from "./AreaEditor";
 import { CommuteEditor } from "./CommuteEditor";
 import { Icon } from "./Icon";
+import { ComingSoon, HowItWorks, Pitch } from "./Intro";
 import { NeighbourhoodEditor } from "./NeighbourhoodEditor";
 import { RegionStep } from "./RegionStep";
 
@@ -59,7 +61,13 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
   // while the region question is up, none of the three cards below it shows
   const step = asking ? 0 : wizard.step;
   const ready = readyToRun(search, fallbackOk);
-  const example = manifest ? exampleFor(manifest) : undefined;
+  // a first visit: the first screen (whichever question that is) also says what the site is
+  const intro = useApp((s) => s.intro) && (asking || step === 1);
+  const regions = useApp((s) => s.regions);
+  const showExample = useApp((s) => s.showExample);
+  // before a region is chosen the example is the likeliest region's, and pressing it goes there
+  const guess = asking && intro && regions ? guessRegion(regions, browserTimeZone()) : null;
+  const example = guess ? EXAMPLES[guess] : manifest ? exampleFor(manifest) : undefined;
   const found = areas?.length ? splitAreas(areas).main.length : 0;
   // the button says what pressing it will show, and when the answer is still being worked out
   const showLabel = pending || running ? "Working it out…" : found ? `Show ${found} ${found === 1 ? "area" : "areas"}` : "Show my areas";
@@ -74,6 +82,7 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
 
   return (
     <div className="steps">
+      {intro && <Pitch />}
       <div className="progress-row">
         <div className="progress" role="img" aria-label={`Step ${count.n} of ${count.of}`}>
           {Array.from({ length: count.of }, (_, i) => (
@@ -90,7 +99,9 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
       {step === 1 && (
         <section className="card">
           <h2>Is there somewhere you need to get to regularly?</h2>
-          <p className="lede">A few quick questions and the map shows where you could live. Nothing you enter leaves your browser.</p>
+          <p className="lede">
+            {intro ? "A few quick questions and the map shows where you could live." : "A few quick questions and the map shows where you could live. Nothing you enter leaves your browser."}
+          </p>
           <div className="options">
             {KINDS.map((k) => (
               <button key={k.kind} className="option" onClick={() => chooseKind(k.kind)}>
@@ -105,8 +116,10 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
         </section>
       )}
 
-      {step === 1 && example && (
-        <button className="example" onClick={() => void loadExample()}>
+      {intro && <HowItWorks />}
+
+      {(step === 1 || guess) && example && (
+        <button className="example" onClick={() => void (guess ? showExample(guess) : loadExample())}>
           <img src={example.image} alt="" width={640} height={360} />
           <span>
             <b>See an example first</b>
@@ -114,6 +127,8 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
           </span>
         </button>
       )}
+
+      {intro && <ComingSoon />}
 
       {step > 1 && !manifest && <p className="lede">Loading map data…</p>}
 

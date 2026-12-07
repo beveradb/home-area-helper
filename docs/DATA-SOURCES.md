@@ -79,7 +79,9 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 | [Redfin](#redfin) | us-sc, us-nc, us-tx, us-ny, us-ca | homes for sale and to rent (listings service) | in use | against Redfin's terms; Andrew accepted low-volume use |
 | [Realtor.com](#realtorcom) | us-sc, us-nc, us-tx, us-ny, us-ca | listings, second source | in use | against its terms; same decision |
 | [RentCast API](#rentcast) | us-sc, us-nc, us-tx, us-ny, us-ca | listings, last fallback | in use (50 requests a month) | official API, our key; display allowed per its terms (see entry) |
-| [Funda](#funda) | nl | homes for sale and to rent (listings service) | tested; adapter built 2026-12-06, not yet in use | portals' terms forbid systematic reuse; Andrew approved getting round its bot check (2026-12-06) |
+| [Funda](#funda) | nl | homes for sale and to rent (listings service) | in use (listings 0.5.0); hf2's own IP refused since 2026-12-06, so fetched through ProxyEmpire or Firecrawl (listings 0.6.0) | portals' terms forbid systematic reuse; Andrew approved getting round its bot check (2026-12-06) |
+| [ProxyEmpire](#proxyempire-and-firecrawl-transports-for-scraped-sources) | any | not data: residential proxies the listings service fetches through | in use for Funda (2026-12-06) | paid by the GB; Andrew's account, approved 2026-12-06 |
+| [Firecrawl](#proxyempire-and-firecrawl-transports-for-scraped-sources) | any | not data: a hosted browser the listings service fetches through | in use for Funda, last resort (2026-12-06) | paid in credits; Andrew's account, approved 2026-12-06 |
 | [Zoopla, Rightmove, OnTheMarket links](#zoopla-rightmove-onthemarket-links) | gb | hand-off: the area as a link | in use (links only, no data) | nothing fetched |
 | [HM Land Registry Price Paid](#hm-land-registry-price-paid) | gb (England, Wales) | answer key: real addresses | answer key | OGL v3 plus address-data terms (see entry) |
 | [OS Open Names](#os-open-names) | gb | answer key: roads, towns, villages, stations | answer key | OGL v3 |
@@ -811,7 +813,10 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 - **Bot check:** plain HTTP gets "Je bent bijna op de pagina die je zoekt"
   (`__akam_recaptcha_validate`). curl_cffi impersonating Safari, `Accept-Language: nl-NL`, from
   hf2 gets the page; impersonating Chrome got HTTP 403. **Andrew approved getting round the check
-  (2026-12-06).** A challenge page, 403 or 429 pauses the source (the breaker); no retries.
+  (2026-12-06).** After three 200s, hf2's own IP got 403 from ~23:55 UTC on 2026-12-06 (still at
+  ~00:10 the next probe). So pages go through transports (below): direct, then ProxyEmpire (a
+  Dutch residential IP), then Firecrawl. A refused transport rests (1 h, 6 h, 24 h) and the next
+  is tried; when all refuse, the source pauses (the breaker).
 - **Gives:** price (rent a month; sale asking price), bedrooms, rooms, floor area and plot in m²,
   house or apartment, energy label, new build or not, status (`under_option` …), listing date,
   address with postcode, the listing office, photos on `cloud.funda.nl`. **No coordinates**: the
@@ -833,8 +838,43 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
   2026-12-05 research below found Dutch portals' terms forbid systematic reuse, and Funda enforced
   its database right against Jaap.nl in 2007. Low volume, a 12-hour cache, photos loaded from
   Funda's host, never copied; credited "Listings via Funda".
-- **Status:** tested; adapter built 2026-12-06 (listings 0.5.0), **not yet in use**: the app has
-  to offer Funda's filters for `nl` and the `nl` manifest needs its `listings` block.
+- **Status:** in use for `nl` since listings 0.5.0 and data `nl/2026-12-06`; through transports
+  since listings 0.6.0 (2026-12-06). After the 0.6.0 deploy (~00:30 UTC 2026-12-07) direct from
+  hf2 answered 200 again: the block on hf2's IP lasted under a day.
+
+### ProxyEmpire and Firecrawl: transports for scraped sources
+
+Not data sources: two ways for the listings service to fetch a portal's page when the portal
+refuses hf2 itself (`listings/hah_listings/transport.py`). **Andrew approved both (2026-12-06)**,
+"since both will most likely end up being required for scraping some sites for some regions
+anyway", and pays for both accounts. Each source has an order, `transports_<source>` (Funda:
+`direct,proxyempire,firecrawl`); each source-and-transport pair has its own breaker; each paid
+transport a daily budget with an ntfy alert at 80%, and an alert when a fallback starts.
+
+- **ProxyEmpire** (proxyempire.io), rotating residential proxies. Gateway `v2.proxyempire.io:5000`;
+  targeting goes in the username: `<account>-country-nl-sid-<8 chars>` (also `-region-`, `-city-`,
+  `-zip-`, `-isp-`, `-asn-`, then `-ttl-30m` after the `sid`; order matters, a wrong order gives
+  407). **A country per region** (Andrew, 2026-12-06: Dutch sites trust Dutch IPs more): the
+  transport sets the country on every request (`nl` for Funda) whatever the stored string says.
+  A `sid` keeps one IP until a refusal, then a new one is drawn. Pricing (2026-12-06, with the
+  EMPIRE50 code): pay as you go $3.50/GB, Starter 7 GB for $20 a month, unused GB roll over.
+  Terms (SWIFT SAAS LTD, Bulgaria): no clause on scraping sites; you answer for "website terms"
+  and the law; financial and government sites blocked. Secret: `PROXYEMPIRE_PROXY`
+  (`host:port:user:password`, as the dashboard gives it; the Mac's `.envrc` has it as
+  `PROXYEMPIRE_PROXY_ONE`). Budget `budget_proxyempire` 150,000 kB a day (~$0.45 at most).
+  **Funda through it (2026-12-06, from the Mac):** HTTP 200, a 187 kB page, 5 homes parsed and placed.
+  From hf2 after the deploy: one refusal on the first IP drawn, then a new session exited in NL
+  and got HTTP 200 (187 kB). Residential IPs vary: one bad IP rests the transport for an hour
+  (a retry with a fresh IP before resting is a follow-up).
+- **Firecrawl** (firecrawl.dev), a hosted browser: `POST https://api.firecrawl.dev/v2/scrape` with
+  `formats: ["rawHtml"]` (Funda's data is in a script tag, so markdown won't do), `proxy:
+  "enhanced"`, `waitFor: 2000`, `maxAge: 0`. 1 credit a page, escalation included. Its own status
+  of the page is `data.metadata.statusCode`; `SCRAPE_ALL_ENGINES_FAILED` is a refusal; its own 401/402/403
+  (key, credits) rest it with an ACTION alert. **Funda through it (2026-12-06):** with `proxy:
+  "auto"` and `location: {country: "NL"}`, `SCRAPE_ALL_ENGINES_FAILED`; with `"enhanced"` and
+  `waitFor`, HTTP 200 in 11.7 s, 217 kB, 5 homes. So **one results page a lookup**
+  (`firecrawl_max_pages`). Andrew's plan had 98,972 of 100,000 credits (2026-12-06). Secret:
+  `FIRECRAWL_API_KEY`. Budget `budget_firecrawl` 200 credits a day.
 
 ### Zoopla, Rightmove, OnTheMarket links
 
@@ -1670,8 +1710,10 @@ and say in the region's PR which rungs it has.
    listings service that fetches the portal's search for the drawn area when someone presses
    "Show homes" (the Redfin and Realtor.com pattern: low volume, spaced, cached, budgeted, stop
    at the first refusal). Portals' terms forbidding it don't stop us (Andrew's US decision,
-   2026-11-30, applies everywhere); getting round an active block (proxies, faked browsers)
-   needs his explicit yes first. Try every portal before giving up on this rung.
+   2026-11-30, applies everywhere); getting round an active block needs his explicit yes first.
+   He gave it for the Netherlands (2026-12-06), and the service has the means for any source:
+   transports (`transport.py`; [ProxyEmpire and Firecrawl](#proxyempire-and-firecrawl-transports-for-scraped-sources)),
+   with a proxy IP in the region's own country. Try every portal before giving up on this rung.
 3. **And as well: links that carry the drawn area.** A portal that takes the area as an encoded
    polygon in its URL (Zoopla, Rightmove and OnTheMarket do for GB): the area goes with the
    person, nothing is fetched by us. Offer these **in addition to** homes on our map wherever a
@@ -1700,4 +1742,4 @@ What each region has today:
 |---|---|---|---|---|
 | gb | — | — | Zoopla, Rightmove, OnTheMarket (polygon) | — (no listings service to fail) |
 | us-* | RentCast (last fallback) | Redfin, Realtor.com | none: Redfin drops a drawn shape from its URLs (re-tested 2026-12-06); Zillow showed a human check and Realtor.com a 429 to the automated browser | the fallback if the service fails, with Redfin box links (state page + `viewport=`; from each state's next build) |
-| nl | none open to us (2026-12-05) | Funda's web search with a Safari TLS fingerprint (`curl_cffi`), the polygon in `custom_area` (2026-12-06; Andrew approved; Pararius: Cloudflare challenge, Firecrawl and ProxyEmpire approved if needed) | **Funda** (`custom_area`, longitude first; tested 2026-12-06) | the fallback, if the service fails |
+| nl | none open to us (2026-12-05) | Funda's web search with a Safari TLS fingerprint (`curl_cffi`), the polygon in `custom_area` (2026-12-06; Andrew approved), direct, else through ProxyEmpire (Dutch IPs), else Firecrawl; Pararius: Cloudflare challenge, not yet tried through them | **Funda** (`custom_area`, longitude first; tested 2026-12-06) | the fallback, if the service fails |

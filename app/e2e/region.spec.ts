@@ -47,6 +47,31 @@ test.describe("first visit", () => {
     await expect(question(page)).toHaveCount(0);
   });
 
+  test("says what the site is and who it's for, until an answer has been seen", async ({ page }) => {
+    const pitch = page.getByRole("heading", { name: "Looking for a place to rent or buy? Find the right area first." });
+    await page.goto("/");
+    await expect(pitch).toBeVisible();
+    await expect(page.getByRole("region", { name: "How it works" }).getByRole("listitem")).toHaveCount(3);
+    await expect(page.getByRole("region", { name: "Coming soon" })).toContainText("Email alerts when a home that fits is listed");
+    // the info button answers before a region is chosen, too
+    await page.getByRole("button", { name: "How this works" }).click();
+    await expect(page.getByRole("dialog")).toContainText("Home Area Helper is for anyone looking for a place to rent or buy");
+    await page.getByRole("dialog").getByRole("button", { name: "Done" }).click();
+    // the question is on the same screen: choosing a region needs no extra press, and the pitch stays for the next question
+    await page.locator(".option").nth(0).click();
+    await expect(firstOfThree(page)).toBeVisible();
+    await expect(pitch).toBeVisible();
+    // a question later it is gone
+    await firstOfThree(page).click();
+    await expect(pitch).toHaveCount(0);
+    // and once an answer has been seen, it doesn't come back
+    await page.goto(`/${OLD_GB_LINK}`);
+    await expect(answer(page)).toBeVisible();
+    await page.goto("/gb");
+    await expect(firstOfThree(page)).toBeVisible();
+    await expect(pitch).toHaveCount(0);
+  });
+
   test("on a desktop the map pane shows where there are maps: countries, then a country's states", async ({ page }) => {
     await page.goto("/");
     await expect(question(page)).toBeVisible();

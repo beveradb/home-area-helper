@@ -256,6 +256,11 @@ def test_real_wiring_and_module_level_app(tmp_path, monkeypatch):
     assert list(deps.adapters) == ["redfin", "realtor", "funda"] and deps.settings.db.endswith("listings.sqlite")
     with TestClient(app) as client:  # runs startup and shutdown
         assert health(client.get("/healthz")) == {"ok": True, "sources": {"redfin": "ok", "realtor": "ok", "funda": "ok"}}
+        # Funda's transports share the service's breakers: one resting isn't listed as usable
+        assert client.get("/healthz").json()["transports"] == {"funda": ["direct"]}
+        assert deps.adapters["funda"].chain.limits is deps.limits
+        deps.limits.record_block("funda@direct")
+        assert client.get("/healthz").json()["transports"] == {"funda": []}
         token = client.post("/v1/session", json={"turnstileToken": "dev"}).json()["token"]
         r = client.post("/v1/listings", json={**BODY, "region": "gb"}, headers={"Authorization": f"Bearer {token}"})
         assert r.status_code == 404
