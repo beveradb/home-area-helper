@@ -31,5 +31,6 @@ export {
 } from "./query";
 export type { RoadMode } from "./roads";
 export { NoNetworkNearby } from "./surface";
+export { CAT, computeTransitReach, rasterizeTransit, TransitData, type TransitMeta, type TransitReach, transitSecondsAt } from "./transit";
 export type { ZoneTileSource } from "./zones";
 export { simplifyRing } from "./simplify";

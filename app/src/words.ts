@@ -5,7 +5,8 @@ import { activeCriteria, chipText, type Criterion } from "./criteria";
 import type { AreaDraft, NeighbourhoodFilters, TargetDraft } from "./state/types";
 
 export const MINUTE_CHOICES = [5, 10, 15, 20, 25, 30, 40, 45, 50, 60, 75, 90, 105, 120];
-export const DEFAULT_MINUTES: Partial<Record<Mode, number>> = { walk: 20, cycle: 30, drive: 30 };
+export const DEFAULT_MINUTES: Partial<Record<Mode, number>> = { walk: 20, cycle: 30, drive: 30, bus: 30, coach: 60, train: 45, transit: 45 };
+const TRANSIT_MODES: Mode[] = ["bus", "coach", "train", "transit"];
 
 export type Locale = "en-GB" | "en-US";
 
@@ -98,6 +99,8 @@ export const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1)
 
 /** The name of a way of travelling in the region's words (not the manifest's own label). */
 export function modeLabel(m: Mode, manifest: RegionManifest): string {
+  // a region with timetables names its own vehicles ("Train, metro & tram" has no Tube)
+  if (manifest.transit && TRANSIT_MODES.includes(m) && manifest.modes[m]?.label) return manifest.modes[m].label;
   return t(manifest.locale).modeLabel[m] ?? manifest.modes[m]?.label ?? m;
 }
 
@@ -112,7 +115,9 @@ export function clock(hhmm: string, locale?: string | null): string {
 // the same in every locale so far
 const BY: Record<string, string> = { walk: "on foot", cycle: "by bike", drive: "by car", bus: "by bus", coach: "by coach", train: "by train", transit: "by public transport" };
 
-export const byMode = (m: Mode): string => BY[m] ?? m;
+const BY_US: Record<string, string> = { coach: "by intercity bus", transit: "by transit" };
+
+export const byMode = (m: Mode, locale?: string | null): string => (locale === "en-US" ? BY_US[m] : undefined) ?? BY[m] ?? m;
 
 export function areaSize(km2: number, imperial: boolean): string {
   const x = imperial ? km2 / 2.58999 : km2;
@@ -149,10 +154,10 @@ export function neighbourhoodChip(f: NeighbourhoodFilters, criteria: Criterion[]
 }
 
 /** "from 14 min by bike", naming the place when there are several. */
-export function journeyText(area: AreaInfo, targets: { label: string }[]): string {
+export function journeyText(area: AreaInfo, targets: { label: string }[], locale?: string | null): string {
   if (!area.minutes.length) return "";
   const many = targets.length > 1;
-  return area.minutes.map((m) => `${many ? "" : "from "}${m.minutes} min ${byMode(m.mode)}${many ? ` to ${targets[m.target]?.label ?? "your place"}` : ""}`).join(", ");
+  return area.minutes.map((m) => `${many ? "" : "from "}${m.minutes} min ${byMode(m.mode, locale)}${many ? ` to ${targets[m.target]?.label ?? "your place"}` : ""}`).join(", ");
 }
 
 /** "Homes in Headingley", "Homes near Yaxley", "Homes 2 miles north of Leeds". */
@@ -161,8 +166,24 @@ export function homesIn(name: string): string {
 }
 
 export function comingSoon(manifest: RegionManifest): string | null {
+  if (manifest.transit) return null; // the region has timetables: what it lacks, it lacks
   const off = (Object.entries(manifest.modes) as [Mode, { label: string; enabled: boolean }][]).filter(([, m]) => !m.enabled);
   return off.length ? t(manifest.locale).comingSoon : null;
+}
+
+/**
+ * The day the public transport times are for, said once a public transport mode is chosen:
+ * "Public transport times follow the timetable for Tuesday 15 December, …" (null without timetables)
+ */
+export function timetableNote(manifest: RegionManifest, modes: Partial<Record<Mode, number>>): string | null {
+  const tr = manifest.transit;
+  if (!tr || !TRANSIT_MODES.some((m) => (modes[m] ?? 0) > 0)) return null;
+  const d = new Date(`${tr.date}T12:00:00Z`);
+  const us = t(manifest.locale).locale === "en-US";
+  const day = d.toLocaleDateString(us ? "en-US" : "en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" });
+  return us
+    ? `Transit times follow the schedule for ${day}, and include waiting for the connection and walking.`
+    : `Public transport times follow the timetable for ${day}, and include waiting for the connection and walking.`;
 }
 
 /** "walkability and deprivation", "walkability and hardship": what the region's criteria are about. */

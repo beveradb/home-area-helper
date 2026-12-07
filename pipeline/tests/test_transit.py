@@ -1,0 +1,179 @@
+import datetime as dt
+import struct
+import zipfile
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from hah import transit
+from hah.sources import Source
+
+TUESDAY = dt.date(2027, 2, 9)
+
+
+def make_feed(path: Path, *, tz: str = "Europe/Amsterdam", extra: dict[str, str] | None = None) -> Path:
+    files = {
+        "agency.txt": f"agency_id,agency_name,agency_url,agency_timezone\nA,Test,https://x,{tz}\n",
+        "stops.txt": "stop_id,stop_name,stop_lat,stop_lon\nS1,One,52.00,5.00\nS2,Two,52.01,5.01\nS3,Three,52.30,4.90\nS4,Four,52.02,5.02\n",
+        "routes.txt": "route_id,agency_id,route_short_name,route_type\nRB,A,1,3\nRT,A,IC,2\nRX,A,taxi,1500\n",
+        "trips.txt": "route_id,service_id,trip_id\nRB,WK,B1\nRT,WK,T1\nRB,SUN,B2\nRX,WK,X1\nRB,WK,F1\n",
+        "calendar.txt": "service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\n"
+                        "WK,1,1,1,1,1,0,0,20270101,20271231\nSUN,0,0,0,0,0,0,1,20270101,20271231\n",
+        "calendar_dates.txt": "service_id,date,exception_type\n",
+        "stop_times.txt": (
+            "trip_id,arrival_time,departure_time,stop_id,stop_sequence\n"
+            # a bus with an untimed middle stop, then one arriving after 09:00 (dropped)
+            "B1,08:10:00,08:10:00,S1,1\nB1,,,S4,2\nB1,08:20:00,08:21:00,S2,3\nB1,09:05:00,09:05:00,S3,4\n"
+            "T1,06:30:00,06:30:00,S3,1\nT1,07:10:00,07:12:00,S2,2\n"  # starts before the window
+            "B2,08:00:00,08:00:00,S1,1\nB2,08:10:00,08:10:00,S2,2\n"  # Sundays only
+            "X1,08:00:00,08:00:00,S1,1\nX1,08:10:00,08:10:00,S2,2\n"  # a taxi: not planned on
+            "F1,00:00:00,00:00:00,S2,1\nF1,00:05:00,00:05:00,S4,2\n"  # a frequency pattern
+        ),
+        "frequencies.txt": "trip_id,start_time,end_time,headway_secs\nF1,08:30:00,08:50:00,600\n",
+    }
+    files.update(extra or {})
+    with zipfile.ZipFile(path, "w") as z:
+        for name, body in files.items():
+            z.writestr(name, body)
+    return path
+
+
+def test_route_categories():
+    assert transit.route_category(3) == transit.BUS
+    assert transit.route_category(2) == transit.RAIL
+    assert transit.route_category(109) == transit.RAIL
+    assert transit.route_category(200) == transit.COACH
+    assert transit.route_category(401) == transit.METRO
+    assert transit.route_category(900) == transit.TRAM
+    assert transit.route_category(1000) == transit.FERRY
+    assert transit.route_category(715) is None
+    assert transit.route_category(1500) is None
+
+
+def test_read_feed_window_calendar_untimed_and_frequencies(tmp_path):
+    f = transit.read_feed(make_feed(tmp_path / "f.zip"), TUESDAY, 7 * 3600, 9 * 3600, region_tz="Europe/Amsterdam")
+    got = sorted(zip(f["trip"], f["dep_stop"], f["arr_stop"], f["dep"].tolist(), f["arr"].tolist(), strict=True))
+    assert got == [
+        ("B1", "S1", "S2", 8 * 3600 + 600, 8 * 3600 + 1200),  # the untimed S4 is skipped
+        ("F1#0", "S2", "S4", 8 * 3600 + 1800, 8 * 3600 + 2100),
+        ("F1#1", "S2", "S4", 8 * 3600 + 2400, 8 * 3600 + 2700),
+        ("F1#2", "S2", "S4", 8 * 3600 + 3000, 8 * 3600 + 3300),
+    ]
+
+
+def test_feed_in_another_timezone_is_shifted(tmp_path):
+    # times written in UTC (FlixBus does this): Amsterdam is UTC+1 in February
+    f = transit.read_feed(make_feed(tmp_path / "f.zip", tz="UTC"), TUESDAY, 7 * 3600, 9 * 3600, region_tz="Europe/Amsterdam")
+    assert f["shift_s"] == 3600
+    assert (f["dep"] >= 7 * 3600).all()
+    assert (f["arr"] <= 9 * 3600).all()
+
+
+def test_service_date_skips_holiday_weeks():
+    # 2027-04-27 is King's Day (a Tuesday): that week is skipped
+    d = transit.service_date(dt.date(2027, 4, 13), "NL")
+    assert d.weekday() == 1 and d >= dt.date(2027, 4, 20)
+    assert d != dt.date(2027, 4, 27)
+    # Christmas weeks are skipped too
+    d = transit.service_date(dt.date(2027, 12, 10), "NL")
+    assert not (d.month == 12 and d.day >= 20) and not (d.month == 1 and d.day <= 6)
+
+
+def test_service_date_prefers_dates_every_feed_covers():
+    d = transit.service_date(dt.date(2027, 2, 1), "NL", ranges=[(dt.date(2027, 3, 1), dt.date(2027, 3, 31))])
+    assert dt.date(2027, 3, 1) <= d <= dt.date(2027, 3, 31)
+
+
+def test_write_transit_round_trip(tmp_path, monkeypatch):
+    feed_zip = make_feed(tmp_path / "f.zip")
+    monkeypatch.setattr(transit, "fetch", lambda src: feed_zip)
+    feed = transit.Feed("t", Source(key="x", url="https://x", licence="CC0", attribution="Test"))
+    monkeypatch.setattr(transit, "MIN_MODE_CONNECTIONS", 1)
+    meta = transit.build_transit(tmp_path / "out", [feed], country="NL", region_tz="Europe/Amsterdam", date=TUESDAY)
+    assert meta["connections"] == 4
+    assert meta["windowStartS"] == 7 * 3600
+    assert set(meta["modes"]) == {"bus", "transit"}
+    root = tmp_path / "out" / "transit"
+    raw = (root / "stops.bin").read_bytes()
+    magic, ver, n = struct.unpack_from("<4sB3xI", raw)
+    assert magic == b"HAHS" and ver == 1 and n == meta["stops"]
+    tiles = list((root / "local").rglob("*.bin"))
+    total = 0
+    for p in tiles:
+        b = p.read_bytes()
+        magic, ver, layer, z, _, x, y, m = struct.unpack_from("<4sBBBBIII", b)
+        assert magic == b"HAHT" and layer == 0 and z == 10
+        assert len(b) == 20 + m * (4 * 3 + 2 * 2 + 1)
+        arr = np.frombuffer(b, "<u2", m, 20 + 12 * m + 2 * m)
+        dep = np.frombuffer(b, "<u2", m, 20 + 12 * m)
+        assert (np.diff(arr.astype(int)) <= 0).all()  # latest arrival first
+        assert (dep <= arr).all()
+        total += m
+    assert total == 4
+    assert not (root / "fast").exists()  # no rail inside the window
+
+
+@pytest.mark.parametrize("bad", ["stops.txt"])
+def test_missing_core_file_fails(tmp_path, bad):
+    p = make_feed(tmp_path / "f.zip")
+    q = tmp_path / "g.zip"
+    with zipfile.ZipFile(p) as zin, zipfile.ZipFile(q, "w") as zout:
+        for item in zin.infolist():
+            if item.filename != bad:
+                zout.writestr(item, zin.read(item.filename))
+    with pytest.raises(RuntimeError, match=bad):
+        transit.read_feed(q, TUESDAY, 0, 86400, region_tz="Europe/Amsterdam")
+
+
+def test_coach_feed_and_untidy_times(tmp_path, monkeypatch):
+    # Flix's trip ids carry a '#'
+    times = ("trip_id,arrival_time,departure_time,stop_id,stop_sequence\n"
+             "B#1,08:10:00,08:10:00,S1,1\nB#1,*,*,S4,2\nB#1,08:20:00,08:21:00,S2,3\n")
+    trips = "route_id,service_id,trip_id\nRB,WK,B#1\n"
+    feed_zip = make_feed(tmp_path / "f.zip", extra={"stop_times.txt": times, "trips.txt": trips, "frequencies.txt": ""})
+    monkeypatch.setattr(transit, "fetch", lambda src: feed_zip)
+    feed = transit.Feed("flix", Source(key="x", url="https://x", licence="ODbL", attribution="Flix"), coach=True)
+    tt = transit.build_timetable([feed], TUESDAY, region_tz="Europe/Amsterdam")
+    assert len(tt.cat) == 1 and tt.cat[0] == transit.COACH  # a '*' time is untimed, not an error
+
+
+def test_read_back_and_clip(tmp_path, monkeypatch):
+    feed_zip = make_feed(tmp_path / "f.zip")
+    monkeypatch.setattr(transit, "fetch", lambda src: feed_zip)
+    feed = transit.Feed("t", Source(key="x", url="https://x", licence="CC0", attribution="Test"))
+    transit.build_transit(tmp_path / "out", [feed], country="NL", region_tz="Europe/Amsterdam", date=TUESDAY)
+    tt = transit.read_transit(tmp_path / "out")
+    assert len(tt.cat) == 4 and tt.arrive_by_s == 9 * 3600
+    assert sorted(tt.dep.tolist())[0] == 8 * 3600 + 600
+    small = transit.clip_timetable(tt, (4.99, 51.99, 5.015, 52.015))  # S1 and S2 only
+    assert len(small.cat) == 1 and len(small.stop_lon) == 2 and small.n_trips == 1
+
+
+def test_validate_checks_the_timetables(tmp_path, monkeypatch):
+    from hah.manifest import MODES
+    from hah.validate import Report, check_transit
+
+    feed_zip = make_feed(tmp_path / "f.zip")
+    monkeypatch.setattr(transit, "fetch", lambda src: feed_zip)
+    monkeypatch.setattr(transit, "MIN_MODE_CONNECTIONS", 1)
+    feed = transit.Feed("t", Source(key="x", url="https://x", licence="CC0", attribution="Test"))
+    meta = transit.build_transit(tmp_path, [feed], country="NL", region_tz="Europe/Amsterdam", date=TUESDAY)
+    modes = {k: dict(v) for k, v in MODES.items()}
+    for k in ("bus", "transit"):
+        modes[k]["enabled"] = True
+    m = {"modes": modes, "transit": {"stops": "transit/stops.bin", "date": meta["date"], "trips": meta["trips"],
+                                     "modes": meta["modes"], "layers": meta["layers"]}}
+    r = Report(echo=False)
+    check_transit(tmp_path, m, r, today=dt.date(2027, 1, 1))
+    assert [x[0] for x in r.lines] == ["PASS"]
+    r = Report(echo=False)
+    check_transit(tmp_path, m, r, today=dt.date(2027, 3, 1))  # the day has passed
+    assert [x[0] for x in r.lines] == ["WARN", "PASS"]
+    modes["train"]["enabled"] = True  # offered, but no trains in the timetables
+    r = Report(echo=False)
+    check_transit(tmp_path, m, r, today=dt.date(2027, 1, 1))
+    assert r.failed
+    r = Report(echo=False)
+    check_transit(tmp_path, {"modes": modes}, r)
+    assert [x[0] for x in r.lines] == ["WARN"]

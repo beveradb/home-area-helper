@@ -1,7 +1,7 @@
 import { ALL_MODES, type Mode, type RegionManifest } from "@homearea/engine";
 import { useApp } from "../state/store";
 import type { TargetDraft } from "../state/types";
-import { clock, comingSoon, DEFAULT_MINUTES, MINUTE_CHOICES, modeLabel, t } from "../words";
+import { clock, comingSoon, DEFAULT_MINUTES, MINUTE_CHOICES, modeLabel, t, timetableNote } from "../words";
 import { Icon } from "./Icon";
 import { PlaceSearch } from "./PlaceSearch";
 
@@ -65,6 +65,7 @@ export function CommuteEditor({ target, index, manifest, canRemove }: { target: 
           {target.at && !anyMode ? "Choose at least one way to travel. " : ""}
           Times are for arriving by {clock(manifest.arriveBy, manifest.locale)} on a weekday.{(target.modes.drive ?? 0) > 0 ? " Driving times are estimates without live traffic." : ""}
           {soon ? ` ${soon}` : ""}
+          {timetableNote(manifest, target.modes) ? ` ${timetableNote(manifest, target.modes)}` : ""}
         </p>
       </fieldset>
       <details className="more">

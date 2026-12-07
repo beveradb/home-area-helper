@@ -24,6 +24,15 @@ MODES = {
 }
 
 
+def _distinct_feeds(feeds: list[dict]) -> list[dict]:
+    """One credit per publisher (a region's many BODS regions share one)."""
+    seen: dict[str, dict] = {}
+    for f in feeds:
+        if f.get("connections", 1) > 0:
+            seen.setdefault(f["name"], f)
+    return list(seen.values())
+
+
 def check(manifest: dict) -> None:
     """The schema, and what it can't say: an ``area`` is a closed ring."""
     jsonschema.validate(manifest, SCHEMA)
@@ -46,7 +55,7 @@ def _read(path: Path) -> dict:
 def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, tuning: dict | None = None,
                    portals: list[str], attribution: list[dict], locale: str = "en-GB", postcode: str = "uk",
                    listings: dict | None = None, state: dict | None = None, language: str | None = None,
-                   home_links: list[dict] | None = None) -> dict:
+                   home_links: list[dict] | None = None, mode_labels: dict[str, str] | None = None) -> dict:
     """``locale`` picks the app's spelling and terms, ``postcode`` how it reads postcode-like
     input (``uk``, ``us-zip`` or ``nl``), ``language`` the language addresses are written in where it
     isn't English (``nl``: the number after the street), ``listings`` the in-site listings service, if the region has one.
@@ -57,6 +66,18 @@ def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, t
     basemap = _read(out_dir / "basemap" / "basemap-meta.json")
     walk_meta = out_dir / "walkability-meta.json"  # optional: regions can ship without it
     walk = json.loads(walk_meta.read_text()) if walk_meta.exists() else None
+    transit_meta = out_dir / "transit-meta.json"  # optional: public transport timetables (transit.py)
+    transit = json.loads(transit_meta.read_text()) if transit_meta.exists() else None
+    modes = {m: dict(v) for m, v in MODES.items()}
+    for m, label in (mode_labels or {}).items():
+        modes[m]["label"] = label
+    if transit:
+        for m, cats in transit["modes"].items():
+            modes[m] = {"label": modes[m]["label"], "enabled": True}
+        for m in ("bus", "coach", "train", "transit"):
+            if m not in transit["modes"]:
+                modes[m] = {"label": modes[m]["label"], "enabled": False, "note": "No timetables for this here"}
+        attribution = [*attribution, *({"text": f"Timetables: {f['name']}", "url": f["url"]} for f in _distinct_feeds(transit["feeds"]))]
     manifest = {
         "id": region["id"],
         "name": region["name"],
@@ -68,9 +89,13 @@ def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, t
         "units": region["units"],
         "locale": locale,
         "arriveBy": "09:00",
-        "modes": MODES,
+        "modes": modes,
         "roads": {m: {"z": v["z"], "maxSpeedMs": v["maxSpeedMs"]} for m, v in roads.items()},
         "tuning": tuning or {},
+        **({"transit": {"stops": "transit/stops.bin", "date": transit["date"], "windowStartS": transit["windowStartS"],
+                        "windowS": transit["windowS"], "trips": transit["trips"],
+                        "layers": [{k: layer[k] for k in ("id", "z", "maxSpeedMs", "cats")} for layer in transit["layers"]],
+                        "modes": transit["modes"]}} if transit else {}),
         "zones": {"file": "zones.pmtiles", **{k: zones[k] for k in ("layer", "minzoom", "maxzoom", "indicators", "nations", "decileNote")},
                   # said beside a criterion in use, where the region's zone data stops at a border
                   **({"coverageNote": zones["coverageNote"]} if zones.get("coverageNote") else {})},

@@ -42,6 +42,57 @@ def home_links(state_name: str) -> list[dict]:
     ]
 ROADS_PROFILE = "us"
 
+# Public transport (docs/DATA-SOURCES.md, "Transit feeds"): every active GTFS feed in the Mobility
+# Database whose area touches the state's box (so commuter lines from the next state come too), read
+# from the database's public mirror; plus FlixBus and Greyhound, whose own feed is fresher.
+MOBILITY_CATALOGUE = Source(
+    key="transit/us/feeds_v2.csv",
+    url="https://files.mobilitydatabase.org/feeds_v2.csv",
+    licence="Mobility Database catalogue (MobilityData)",
+    attribution="Mobility Database",
+)
+FLIX_US = Source(
+    key="transit/us/flix-us.zip",
+    url="https://gtfs.gis.flix.tech/gtfs_generic_us.zip",
+    licence="ODbL 1.0 (as catalogued)",
+    attribution="FlixBus and Greyhound timetables (Flix)",
+)
+
+
+def us_feeds(bbox: list[float], catalogue: Path | None = None) -> list:
+    """GTFS feeds for a US region: active Mobility Database feeds whose box meets ``bbox`` (Amtrak's
+    covers the country), each read from the database's mirror; and Flix's own US feed."""
+    import csv
+
+    from ..transit import Feed
+
+    w, s, e, n = bbox
+    rows = csv.DictReader(open(catalogue or fetch(MOBILITY_CATALOGUE), newline="", encoding="utf-8"))
+    feeds = []
+    for r in rows:
+        if r["data_type"] != "gtfs" or r["location.country_code"] != "US" or r["redirect.id"]:
+            continue
+        if r["status"] not in ("active", "future", ""):
+            continue
+        if any(x in r["provider"] for x in ("Flixbus", "FlixBus", "Greyhound")):
+            continue  # Flix's own feed instead
+        try:
+            bs, bn = float(r["location.bounding_box.minimum_latitude"]), float(r["location.bounding_box.maximum_latitude"])
+            bw, be = float(r["location.bounding_box.minimum_longitude"]), float(r["location.bounding_box.maximum_longitude"])
+        except ValueError:
+            continue  # no box: the database hasn't read the feed
+        if bw > e or be < w or bs > n or bn < s:
+            continue
+        url = r["urls.latest"] or r["urls.direct_download"]
+        if not url:
+            continue
+        name = r["provider"].split(",")[0].strip() + (f" ({r['name']})" if r["name"] else "")
+        feeds.append(Feed(r["id"], Source(key=f"transit/us/{r['id']}.zip", url=url,
+                                          licence=r["urls.license"] or "not stated",
+                                          attribution=name)))
+    feeds.append(Feed("flix-us", FLIX_US, coach=True))
+    return feeds
+
 ZCTA_GAZETTEER = Source(
     key="us/2026_Gaz_zcta_national.zip",
     url="https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2026_Gazetteer/2026_Gaz_zcta_national.zip",
@@ -85,6 +136,10 @@ class UsState:
     address_points: AddressPoints | None = None
     address_points_credit: dict | None = None  # its line in the app's "Data sources" panel
     basemap_max_zoom: int = 13
+    # the state's clock, for timetables written in another one (most of Texas is Central)
+    timezone: str = "America/New_York"
+    # what the state's rail is called ("Train, subway & light rail" in New York)
+    train_label: str = "Train & light rail"
     portals: list[str] = field(default_factory=lambda: list(PORTALS))
     listings: dict = field(default_factory=lambda: dict(LISTINGS))
 
@@ -119,6 +174,12 @@ class UsState:
     def within(self):
         """``within(lon, lat)`` for the area, or None when the region is its bbox."""
         return self.clip.contains if self.clip is not None else None
+
+    def build_transit(self, out_dir: Path) -> dict:
+        from ..transit import build_transit as _build
+
+        return _build(out_dir, us_feeds(self.bbox), country="US", subdiv=self.code.upper(),
+                      region_tz=self.timezone, bbox=tuple(self.bbox))
 
     def steps(self):
         """The build steps, in the order a state module exposes them to ``hah build``."""
@@ -206,4 +267,5 @@ class UsState:
         # no tuning file: engine defaults. US driving speeds are unmeasured (docs/ACCURACY.md).
         return _build(out_dir, self.region, tuning={}, portals=self.portals, attribution=self.attribution,
                       locale=LOCALE, postcode="us-zip", listings=self.listings,
-                      state={"name": self.name, "abbr": self.code.upper()}, home_links=home_links(self.name))
+                      state={"name": self.name, "abbr": self.code.upper()}, home_links=home_links(self.name),
+                      mode_labels={"coach": "Intercity bus", "train": self.train_label, "transit": "Any public transit"})

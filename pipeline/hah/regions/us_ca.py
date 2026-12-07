@@ -11,6 +11,7 @@ from ..sources import Source
 from .us_state import UsState
 
 STATE = UsState(
+    timezone="America/Los_Angeles",
     id="us-ca",
     name="California",
     fips="06",
@@ -61,3 +62,4 @@ STATE = UsState(
 REGION = STATE.region
 ADDRESS_POINTS = STATE.address_points
 build_zones, build_roads, build_walkability, build_geocode, build_basemap, build_manifest = STATE.steps()
+build_transit = STATE.build_transit

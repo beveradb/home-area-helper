@@ -439,6 +439,52 @@ def check_places(region_dir: Path, m: dict, region: str, report: Report, known: 
 # 5. file sizes
 
 
+def check_transit(region_dir: Path, m: dict, report: Report, *, today=None) -> None:
+    """The timetables the manifest names: every tile readable, stops and trips in range, the
+    modes offered the ones the timetables have, and a service day that hasn't passed."""
+    import datetime as dt
+    import struct
+
+    import numpy as np
+
+    t = m.get("transit")
+    if not t:
+        report.add("WARN", "transit", "no public transport timetables (ADDING-A-REGION.md §6: every region should have them)")
+        return
+    problems = []
+    try:
+        raw = (region_dir / t["stops"]).read_bytes()
+        magic, ver, n = struct.unpack_from("<4sB3xI", raw)
+        if magic != b"HAHS" or ver != 1 or len(raw) != 12 + 8 * n:
+            problems.append("stops.bin is malformed")
+    except FileNotFoundError:
+        report.add("FAIL", "transit", f"{t['stops']} missing")
+        return
+    total = 0
+    for layer in t["layers"]:
+        for p in (region_dir / "transit" / layer["id"]).rglob("*.bin"):
+            b = p.read_bytes()
+            magic, ver, _, z, _, _, _, k = struct.unpack_from("<4sBBBBIII", b)
+            if magic != b"HAHT" or ver != 1 or z != layer["z"] or len(b) != 20 + 17 * k:
+                problems.append(f"{p.relative_to(region_dir)} is malformed")
+                continue
+            stops = np.frombuffer(b, "<u4", 2 * k, 20)
+            trips = np.frombuffer(b, "<u4", k, 20 + 8 * k)
+            if k and (stops.max() >= n or trips.max() >= t["trips"]):
+                problems.append(f"{p.relative_to(region_dir)} refers to stops or trips that don't exist")
+            total += k
+    on = {mode for mode in ("bus", "coach", "train", "transit") if m["modes"][mode]["enabled"]}
+    if on != set(t["modes"]):
+        problems.append(f"modes offered {sorted(on)} aren't the timetables' {sorted(t['modes'])}")
+    if problems:
+        report.add("FAIL", "transit", "; ".join(problems[:5]))
+        return
+    day = dt.date.fromisoformat(t["date"])
+    if day < (today or dt.date.today()):
+        report.add("WARN", "transit", f"the timetables are for {day}, which has passed: rebuild `transit`")
+    report.add("PASS", "transit", f"{n:,} stops, {total:,} connections, {t['trips']:,} trips for {day}; modes {sorted(on)}")
+
+
 def check_sizes(region_dir: Path, report: Report, *, limit: int = MAX_OBJECT_BYTES) -> None:
     sizes = []
     for p in region_dir.rglob("*"):
@@ -470,6 +516,7 @@ def run(out_root: Path, region: str, *, against: str | None = PUBLIC_URL, max_dr
     check_shards(region_dir, report, limit=max_shard_bytes)
     if m is not None:
         check_places(region_dir, m, region, report, known)
+        check_transit(region_dir, m, report)
     check_sizes(region_dir, report)
     if echo:
         f = report.failed

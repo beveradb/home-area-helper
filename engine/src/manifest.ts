@@ -2,6 +2,7 @@
 
 import type { RoadMode } from "./roads";
 import type { RoadsMeta } from "./surface";
+import type { TransitMeta } from "./transit";
 
 export type TransitMode = "bus" | "coach" | "train" | "transit";
 export type Mode = RoadMode | TransitMode;
@@ -66,6 +67,8 @@ export interface RegionManifest {
   arriveBy: string;
   modes: Record<Mode, ModeMeta>;
   roads: RoadsMeta;
+  /** Public transport timetables (pipeline/hah/transit.py). Without it, no transit mode is offered. */
+  transit?: TransitMeta;
   /** Per-mode tuning overrides (class factors etc.); engine defaults otherwise. */
   tuning?: Partial<Record<RoadMode, { classFactor?: number[]; urbanFactor?: number; offNetworkCapS?: number; closeRadiusM?: number; fillHolesM2?: number; overheadS?: number }>>;
   zones: {

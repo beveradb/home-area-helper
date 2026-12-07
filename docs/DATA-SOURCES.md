@@ -106,7 +106,13 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 | [GB crime (police.uk)](#gb-crime-policeuk) | gb | crime point data | not researched (IoD's crime domain is used) | see entry |
 | [US schools sources](#us-schools) | us-sc | education criterion | researched; none usable | varies |
 | [Other US indices](#other-us-indices) | us | index candidates | researched, not tried | varies |
-| [Transit feeds (BODS, rail, GTFS)](#transit-feeds) | gb, us-sc | public transport (phase 02) | researched, not tried | see entry |
+| [OVapi national GTFS](#transit-feeds) | nl | public transport: every operator | in use (2026-12-06) | CC0 (shapes ODbL, fares CC BY-NC-ND: not read) |
+| [BODS GTFS](#transit-feeds) | gb | buses, coaches, trams, Tube, DLR, ferries | in use (2026-12-06) | OGL v3 |
+| [planarnetwork/gb-transit (National Rail GTFS)](#transit-feeds) | gb | National Rail, Overground, Elizabeth line | in use (2026-12-06) | built from RDG's DTD data, terms for reuse not stated; Andrew accepted (address rule); NWR Schedule (OGL) to replace it once his Rail Data Marketplace account is approved |
+| [Mobility Database feeds](#transit-feeds) | us-sc, us-nc, us-tx, us-ny, us-ca | every US agency's GTFS, Amtrak | in use (2026-12-06) | per feed, mostly not stated; Andrew accepted (address rule) |
+| [Flix GTFS (FlixBus, Greyhound)](#transit-feeds) | us-* | intercity coaches | in use (2026-12-06) | ODbL 1.0 as catalogued |
+| [TravelTime API](#traveltime-api) | any | public transport reference (accuracy); fallback where our timetables are thin | in use as reference; **allowed for anything on the site** | Andrew's agreement with TravelTime, within 120 hits a minute |
+| [Public transport travel times (datasets and APIs)](#public-transport-travel-times-datasets-and-apis) | gb, nl, us | ready-made travel times; live journey planners | researched 2026-12-06; none needed yet | see entry |
 | [Broadband (Ofcom, Ookla)](#broadband-for-city-finder) | gb | City Finder (phase 06) | researched, not tried | Ookla CC BY-NC-SA |
 | [OpenFreeMap](#openfreemap) | any | alternative basemap | researched, not tried | unverified |
 | [Mapbox, IoD 2019, SIMD16, Eurostat cities](#retired-2019-app-sources) | gb, EU | the 2019 app | retired | — |
@@ -916,9 +922,8 @@ Census TIGER are in the index, so neither may grade search.
   (outside git).
 - **Used for:** the travel-time accuracy benchmark (`engine/bench/accuracy.ts`; results and caveats
   in `ACCURACY.md`). TravelTime is a reference, not ground truth.
-- **Terms:** a keyed commercial API; the responses are kept privately and never published. The key
-  in the legacy `.env` still worked on 2026-11-28; about 100 calls for a public-transport
-  reference set would fit its free testing tier (`roadmap/02-public-transport.md`).
+- **Terms:** a keyed API, used under Andrew's agreement with TravelTime ([TravelTime API](#traveltime-api));
+  these cached responses are kept privately and never published.
 - **Gap:** no US references, so US driving accuracy is unmeasured.
 
 ### Walk Score
@@ -1162,16 +1167,60 @@ state has nothing, as possible" (agency figures, city point feeds, records reque
 
 ### Transit feeds
 
-Phase 02, not started (`roadmap/02-public-transport.md`).
+In use since 2026-12-06 (`pipeline/hah/transit.py`; how: `ADDING-A-REGION.md` §6). Every feed is
+read for one Tuesday morning (connections arriving by 09:00, leaving after 07:00); feeds are
+cached under `transit/<region>/` in the data cache. Andrew's decision (2026-12-06): the address
+rule applies to timetables (any publicly reachable feed, terms recorded, credited; no logins or
+getting round blocks).
 
-| What | Source | Notes |
-|---|---|---|
-| GB bus, coach, tram, ferry | BODS GTFS, `https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/{all\|scotland\|wales\|london\|…}/` | about 2.2 GB zipped, rebuilt daily; drop `shapes.txt`. "Free open data, and does not require a licence" (site footer: OGL v3); the GTFS file downloads without signing in (checked 2026-12-03). **The site describes its coverage as local bus services across England**: check what the `scotland` and `wales` files actually hold before relying on them |
-| GB National Rail | Rail Data Marketplace (free account required for every product; **Andrew agreed to register when sent exact steps**), converted with UK2GTFS | Checked 2026-12-03 in a signed-out browser: **NWR Schedule** (Network Rail's SCHEDULE feed) is OGL v3, "may be made freely available or otherwise distributed": the safe choice. RDG's "Timetable – Full Refresh" (the old NRE timetable) is for "research & analysis purposes only": **not publishable**. RDG's Darwin Timetable Files are for "internal business purposes only": avoid. Fallback: Interline's UK National Rail GTFS on Transitland (licence unverified) |
-| London Underground, DLR, Overground, Elizabeth line; Glasgow Subway; Tyne & Wear Metro | TfL open data and operators' feeds | check which BODS already includes |
-| SC | CARTA (`data.trilliumtransit.com/gtfs/carta-sc-us/carta-sc-us.zip`), COMET (`comet.mapstrat.com/current/google_transit.zip`), Greenlink (URL unconfirmed) | no licence stated; 1–2 MB each |
+| Region | Feed | Licence and terms | Numbers (2026-12-15 timetables) |
+|---|---|---|---|
+| nl | **OVapi** `https://gtfs.ovapi.nl/nl/gtfs-nl.zip` (295 MB, daily; every Dutch operator: NS and international trains, buses, trams, metros, ferries) | `licenses.txt`: CC0 1.0 except shapes (ODbL) and the two fare tables (CC BY-NC-ND), which we don't read. README: "You are free to use this data, but there is no service level agreement… nor are you allowed to say you represent or impersonate any of the transit agencies." Send an identifying User-Agent | 272,728 connections: bus 240,553, rail 6,504, metro 4,583, tram 20,765, ferry 323. Calendar to 2027-12-11 |
+| gb | **BODS** `https://data.bus-data.dft.gov.uk/timetable/download/gtfs-file/all/` (2.2 GB, rebuilt daily; downloads without signing in) | OGL v3 | 1,694,255 connections. **Covers all of GB, not just England** (checked 2026-12-06): Scotland (127 operators, CalMac's ferries, Glasgow Subway, Edinburgh Trams) and Wales come through Traveline; London Underground, DLR, Tramlink, Thames Clippers and the cable car are in it. Not in it: the Overground and the Elizabeth line (National Rail) |
+| gb | **planarnetwork/gb-transit** `gtfs-national-rail-only.zip` (26 MB, nightly from GitHub releases) | built from the Rail Delivery Group's DTD timetable ("Rail Settlement Plan data licence"); the site says only "Timetable data is supplied under licence". Andrew accepted it (2026-12-06). The "national rail only" variant leaves out the Tube and buses BODS has | 31,349 connections (rail, with the Overground and Elizabeth line). Calendar 2026-12-06 to 2027-03-06 |
+| gb (later) | Rail Data Marketplace **NWR Schedule** (Network Rail CIF) via UK2GTFS | OGL v3 ("may be made freely available or otherwise distributed"). Needs a free account: Andrew registered 2026-12-06 (approval up to 3 working days) | to replace planar's feed. RDG's "Timetable – Full Refresh" (research only) and Darwin Timetable Files (internal use) are not publishable |
+| us-* | **Mobility Database** catalogue `https://files.mobilitydatabase.org/feeds_v2.csv`; each feed from its mirror `files.mobilitydatabase.org/mdb-N/latest.zip` (no key, even for feeds whose own URL needs one) | per feed; most agencies state none. BART: "non-exclusive, limited and revocable rights to use, reproduce, and redistribute BART Data". 511 SF Bay feeds: the 511 terms. Amtrak (`mdb-11`): no licence; released after a FOIA request | `us_feeds` takes every active feed whose box touches the state's: SC 21 feeds, 26k connections; NC 59, 78k; TX 43, 201k; NY 169, 684k (subway 54k, rail 5k incl. Metro-North, LIRR, NJ Transit); CA 159, 314k. A feed with no stops or a broken file is skipped and logged (3 of ~450) |
+| us-* | **Flix** `https://gtfs.gis.flix.tech/gtfs_generic_us.zip` (FlixBus and Greyhound, 45 MB, daily) | ODbL 1.0 as Transitland and others catalogue it; Flix states none. Its agency time zone is UTC (the step converts); routes are filed as buses (marked coaches) | only 5–55 connections a state in the morning window, so "Intercity bus" isn't offered on its own; they count in "any public transit" |
+| gb (alternative) | FlixBus GB `gtfs.gis.flix.tech/gtfs_generic_gb.zip` | ODbL as catalogued | not used: BODS has coaches (2,935 connections) |
 
-Transitland and the Mobility Database are the places to look for any other region's GTFS.
+Where else to look: Transitland and the Mobility Database for any country's feeds; Cal-ITP's
+California aggregate is "for analysis purposes only" (not used); 511NY and 511 SF Bay need keys
+(the Mobility Database mirror doesn't). South Carolina's feeds are thin (six small systems plus
+Charlotte's over the border): compare with TravelTime before relying on them.
+
+### TravelTime API
+
+- **What:** TravelTime's travel-time API (`api.traveltimeapp.com/v4`): isochrones, matrices, every
+  mode including public transport in GB, the Netherlands and the US. Key in the repo's `.envrc`
+  (`TRAVELTIME_APP_ID`, `TRAVELTIME_API_KEY`), working on 2026-12-06.
+- **Terms:** **Andrew has an agreement with TravelTime to use the API on homearea.info within the
+  free tier's limits** (it was the 2019 site's only travel-time source). The generic Basic-plan
+  terms ("not to be made available to Customer's End Users", §12.5) don't apply to us. Limit: 120
+  hits a minute, shared by everyone: a big public transport isochrone counts as several (ten in one
+  request were refused; one at a time with pauses worked).
+- **Used for:** the public transport reference (`pipeline/scripts/capture_traveltime_transit.py`,
+  kept privately in `<cache>/transit/refs/`; results in `ACCURACY.md`), and the fallback for any
+  region or mode where our own timetables are thin or worse (through a proxy on hf2 that keeps the
+  key and caches; not built yet).
+- Known difference from ours: TravelTime caps all walking in a public transport journey at 15
+  minutes (walking alone included); we allow 15 minutes at each end.
+
+### Public transport travel times (datasets and APIs)
+
+Researched 2026-12-06 (Andrew's order: a dataset, then a free API, then our own timetables, then a
+commercial API). None is needed while our own timetables pass the accuracy gate.
+
+| Option | Covers | What it is | Verdict |
+|---|---|---|---|
+| UBDC "TTM 2023" (University of Glasgow, Zenodo 14778674) | GB | public transport times between every LSOA/data zone (~42,000) within 150 min; 25th/50th/75th percentiles, departing 07:00–10:00 on 7 March 2023; r5r over BODS and rail, ≤ 3 rides; 1.16 GB; OGL 3.0 (find.data.gov.scot listing) | the only open any-to-any dataset found; zones too coarse in the country, timetables from 2023, departure not arrival. Not used |
+| DfT Journey Time Statistics | England | LSOA to the nearest key services; last data 2019; discontinued ("not a sufficient business case", 2025) | not any-to-any |
+| UMN Access Across America, EPA Smart Location Database, PBL bereikbaarheid | US, NL | jobs or services reachable (indicators), not times between places; UMN is CC BY-NC | possible neighbourhood criteria, not travel times |
+| Transitous (MOTIS 2) `api.transitous.org` | GB, NL, NC, TX, NY, CA; **SC only Amtrak** | free volunteer-run journey planner with `one-to-all` and `arriveBy`; "Go ahead if … Your project is open-source / not commercial / light on our resources"; > 720 requests a day: coordinate with them; no scraping ("download our entire source dataset"); credit `transitous.org/sources/` | a good live fallback; needs the repo to carry an open-source licence (it has none) and a word with them |
+| TfL Unified API | London | journey planner, free key, 500 calls a minute, OGL-based licence ("Powered by TfL Open Data") | A to B only |
+| Google Routes `computeRouteMatrix` (TRANSIT) | all | 10,000 elements a month free, then $5 per 1,000; the key in `.envrc` (`GMAPS_API_KEY`) has expired | terms forbid storing results or using them with a non-Google map (§20.2, §3.2.3(a)): no |
+| Mapbox Matrix API | all | `driving`, `walking`, `cycling`, `driving-traffic` only (`MAPBOX_ACCESS_TOKEN` works) | no public transport |
+| HERE Public Transit | all | A to B, 5,000 a month free; no public transport isolines | weak fit |
+| Navitia | France mostly | navitia.io now redirects to Hove; tokens through transport authorities | no |
 
 ### Broadband for City Finder
 
@@ -1275,7 +1324,8 @@ blocks or agreements signed for access.
 | Crime, schools | GB: domains of the deprivation index; US: nothing usable | the index's own domains; city open-data portals | hard |
 | Listings | GB: portal links; US: Redfin, Realtor.com, RentCast | does a portal take a polygon in a URL? Then an API with a free tier | hard |
 | Answer keys | Land Registry, OS Open Names, Code-Point (GB); NG911 points, ZCTA (US) | an address source that is not in the index; a national gazetteer | national |
-| Travel-time reference | TravelTime cache (GB only) | none open; a small TravelTime capture | hard |
+| Public transport | OVapi (nl), BODS + rail GTFS (gb), Mobility Database feeds + Flix (us) | a national GTFS; national rail; every agency's feed (Mobility Database, Transitland); TravelTime where they're thin | usually national |
+| Travel-time reference | TravelTime cache (GB, roads); TravelTime captures per region (public transport) | TravelTime (Andrew's agreement) | national |
 
 ### Tier 1: global, works anywhere (start here)
 
@@ -1442,8 +1492,9 @@ From `TESTING.md` and `app/corpus/search/README.md`:
   didn't use (Wikipedia lists, listing sites, employers, map-app links). Keep every failure.
 - Seed the sampling; commit the cases (they're facts, not the dataset); set floors per kind in
   `thresholds.json`; run nightly against live data (`.github/workflows/live-checks.yml`).
-- For travel times there's no open key: budget a small TravelTime capture per region (about 100
-  calls fitted its free testing tier in 2026; ask Andrew first, it's a keyed account); for walkability, Walk Score data where someone already
+- For travel times there's no open key: capture a TravelTime reference per region
+  (`scripts/capture_traveltime_transit.py`; Andrew's agreement covers it; mind 120 hits a minute);
+  for walkability, Walk Score data where someone already
   has it (Austin); for an index, a published one to correlate against.
 
 ### What's region-specific in the code today

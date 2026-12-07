@@ -12,6 +12,7 @@ from ..sources import Source
 from .us_state import UsState
 
 STATE = UsState(
+    train_label="Train, subway & light rail",
     id="us-ny",
     name="New York",
     fips="36",
@@ -71,3 +72,4 @@ STATE = UsState(
 REGION = STATE.region
 ADDRESS_POINTS = STATE.address_points
 build_zones, build_roads, build_walkability, build_geocode, build_basemap, build_manifest = STATE.steps()
+build_transit = STATE.build_transit

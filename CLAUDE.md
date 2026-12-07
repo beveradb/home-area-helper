@@ -14,13 +14,16 @@ Static site + browser routing engine + offline data pipeline. Start with the new
   `pipeline/hah/roads/tiles.py` and read in `engine/src/roads.ts`; the manifest schema is
   `pipeline/hah/manifest.schema.json` and `engine/src/manifest.ts`. Change both sides together,
   then regenerate fixtures (`pipeline/scripts/make_engine_fixture.py`, `make_e2e_region.py`).
-- **No runtime third parties, with two named exceptions.** The app may only fetch from its own
-  origin and `data.homearea.info` (enforced by the CSP in `app/public/_headers`, guarded by
-  `app/src/csp.test.ts`). The exceptions exist for homes on the map and are used only after
-  someone presses "Show homes": the listings service (`listings.homearea.info`, plus listing
-  photos from the sources' own image hosts) and Cloudflare Turnstile
-  (`challenges.cloudflare.com`). Neither may be touched on page load: the code is a lazy chunk
-  (`app/src/homes/`). Don't add tile servers, geocoding APIs, analytics scripts or CDNs.
+- **Prefer independence, but a good experience comes first** (Andrew, 2026-12-06). Build on open
+  data we publish ourselves where it gives as good a result; where it can't, a live service is
+  fine (rank the options, don't rule them out). Today the app fetches from its own origin and
+  `data.homearea.info`, plus, after someone presses "Show homes", the listings service
+  (`listings.homearea.info`, listing photos from the sources' image hosts) and Cloudflare
+  Turnstile (`challenges.cloudflare.com`), lazily (`app/src/homes/`). Every host is listed in the
+  CSP (`app/public/_headers`, guarded by `app/src/csp.test.ts`): add one there deliberately. Keys
+  stay server-side (proxy on hf2, like the listings service). **TravelTime's API is allowed for
+  anything on the site** (Andrew has an agreement with them, within the free tier's 120 hits a
+  minute; it powered the original site): use it where our own data is missing or worse.
 - **No region ships without a way to find homes** (Andrew, 2026-12-06). Finding a property to
   rent or buy is the last step of every journey: a new region is not done until it has one. Work
   down the ladder in `docs/DATA-SOURCES.md`, "Homes for a new region": an API, else scraping on

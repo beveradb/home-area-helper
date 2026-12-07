@@ -41,6 +41,21 @@
       }
     },
     "tuning": {"type": "object"},
+    "transit": {
+      "type": "object",
+      "required": ["stops", "date", "windowStartS", "windowS", "trips", "layers", "modes"],
+      "properties": {
+        "stops": {"type": "string"},
+        "date": {"type": "string", "pattern": "^\\d{4}-\\d\\d-\\d\\d$"},
+        "windowStartS": {"type": "integer", "minimum": 0},
+        "windowS": {"type": "integer", "minimum": 60, "maximum": 65535},
+        "trips": {"type": "integer", "minimum": 0},
+        "layers": {"type": "array", "items": {"type": "object", "required": ["id", "z", "maxSpeedMs", "cats"],
+          "properties": {"id": {"type": "string"}, "z": {"type": "integer"}, "maxSpeedMs": {"type": "number"}, "cats": {"type": "array", "items": {"type": "integer"}}}}},
+        "modes": {"type": "object", "additionalProperties": {"type": "array", "items": {"type": "integer"}}},
+        "tuning": {"type": "object"}
+      }
+    },
     "walkability": {
       "type": "object",
       "required": ["file", "layer", "minzoom", "maxzoom", "step", "note"],

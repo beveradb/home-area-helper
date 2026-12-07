@@ -25,17 +25,17 @@ export interface Explanation {
 const lower = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 
 /** "12 min by bike to Work", or what it misses by. */
-function travelRow(f: PointFacts["targets"][number], label: string): ExplainRow {
+function travelRow(f: PointFacts["targets"][number], label: string, locale?: string | null): ExplainRow {
   const modes = f.modes;
   if (!modes.length) return { met: f.ok, text: f.ok ? `Close enough to ${label}` : `Too far from ${label}` };
   if (f.beyondRadius) return { met: false, text: `Further from ${label} than the distance you set` };
   const within = modes.filter((m) => m.minutes !== null && m.minutes <= m.limitMin).sort((a, b) => a.minutes! - b.minutes!);
   if (f.ok && within.length) {
     const m = within[0];
-    return { met: true, text: `${m.minutes} min ${byMode(m.mode)} to ${label} (up to ${m.limitMin} is fine)` };
+    return { met: true, text: `${m.minutes} min ${byMode(m.mode, locale)} to ${label} (up to ${m.limitMin} is fine)` };
   }
   if (f.ok) return { met: true, text: `Within reach of ${label}: it’s surrounded by places that are` };
-  const one = (m: (typeof modes)[number]) => (m.minutes !== null ? `${m.minutes} min ${byMode(m.mode)}` : `more than ${m.limitMin} min ${byMode(m.mode as Mode)}`);
+  const one = (m: (typeof modes)[number]) => (m.minutes !== null ? `${m.minutes} min ${byMode(m.mode, locale)}` : `more than ${m.limitMin} min ${byMode(m.mode as Mode, locale)}`);
   const up = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
   if (modes.length === 1) {
     const m = modes[0];
@@ -51,7 +51,7 @@ export function explainPoint(facts: PointFacts, manifest: RegionManifest, search
   const placed = search.targets.filter((t) => t.at);
 
   // 1. Getting there
-  const travel = facts.targets.map((f, i) => travelRow(f, placed[i]?.label || f.label || "your place"));
+  const travel = facts.targets.map((f, i) => travelRow(f, placed[i]?.label || f.label || "your place", manifest.locale));
   if (facts.combine === "any" && travel.length > 1) {
     // one is enough: met when any is, and said that way
     const anyOk = facts.targets.some((t) => t.ok);
