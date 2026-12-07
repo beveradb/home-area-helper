@@ -7,7 +7,7 @@ import { HomesSheet } from "./components/HomesSheet";
 import { CheckSheet } from "./components/CheckSheet";
 import { Flag } from "./components/Flag";
 import { Icon } from "./components/Icon";
-import { InfoSheet } from "./components/InfoSheet";
+import { AboutSheet, InfoSheet } from "./components/InfoSheet";
 import { NeighbourhoodEditor } from "./components/NeighbourhoodEditor";
 import { SavedView } from "./components/SavedView";
 import { SearchSummary } from "./components/SearchSummary";
@@ -31,8 +31,10 @@ function Sheets() {
   const targets = useApp((s) => s.search.targets);
   const openSheet = useApp((s) => s.openSheet);
   const w = useWords();
-  if (!sheet || !manifest) return null;
   const close = () => openSheet(null);
+  // before a region is chosen the info button still answers: what the site is
+  if (sheet?.kind === "info" && !manifest) return <AboutSheet onClose={close} />;
+  if (!sheet || !manifest) return null;
   if (sheet.kind === "homes")
     return manifest.listings ? (
       <Suspense fallback={null}>

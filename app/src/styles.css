@@ -299,6 +299,28 @@ details.more > .level { margin-bottom: 0.9rem; }
 .steps > .btn-row .btn { background: #fff; box-shadow: 0 0 0 1px var(--rule); }
 
 /* the example on the first screen: a picture of the product at work */
+/* a first visit (components/Intro.tsx): what the site is, on the ground above the first question,
+   and the journey and what's coming below it. Not cards: the question is the one thing to press. */
+.pitch { display: flex; flex-direction: column; gap: 0.5rem; padding: 0.5rem 0.35rem 0.6rem; }
+.pitch h2 { font-size: var(--t5); line-height: 1.15; font-weight: 800; letter-spacing: -0.01em; text-wrap: balance; }
+.pitch h2 span { display: block; }
+.pitch p { color: var(--ink-2); max-width: 60ch; text-wrap: pretty; }
+.pitch .pitch-terms { color: var(--ink); font-size: var(--t1); font-weight: 700; }
+.how, .coming { display: flex; flex-direction: column; gap: 0.75rem; padding: 0.75rem 0.35rem 0.25rem; }
+.how h2, .coming h2 { font-size: var(--t3); font-weight: 800; }
+.how ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.9rem; counter-reset: how; }
+.how li { position: relative; padding-left: 2.6rem; counter-increment: how; }
+.how li::before {
+  content: counter(how); position: absolute; left: 0; top: 0; width: 1.85rem; height: 1.85rem; display: grid; place-items: center;
+  border-radius: 50%; background: var(--ink); color: #fff; font-size: var(--t1); font-weight: 800; font-variant-numeric: tabular-nums;
+}
+.how li b { display: block; font-weight: 800; line-height: 1.85rem; }
+.how li span { display: block; font-size: var(--t1); color: var(--ink-2); max-width: 60ch; text-wrap: pretty; }
+.coming { gap: 0.5rem; padding-bottom: 0.75rem; }
+.coming li { font-size: var(--t1); color: var(--ink-2); }
+.coming p { font-size: var(--t1); color: var(--ink-2); max-width: 65ch; text-wrap: pretty; }
+.coming a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.coming-list { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: 0.25rem; }
 .example { display: flex; flex-direction: column; padding: 0; border: 0; text-align: left; background: #fff; border-radius: var(--r-card); overflow: hidden; box-shadow: 0 0 0 1px var(--rule), 0 2px 6px -3px rgba(42, 34, 51, 0.18); }
 .example img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 7; object-fit: cover; }
 .example span { display: block; padding: 0.8rem 1.15rem 1rem; }

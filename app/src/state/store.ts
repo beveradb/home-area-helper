@@ -6,6 +6,7 @@ import { geocoderFor, type Geocoder } from "../geocode";
 import { DATA_URL, DEFAULT_REGION } from "../config";
 import { decideRegion, loadIndex, startLevel, loadManifest, pathFor, type RegionEntry, regionFromPath, rememberedRegion, rememberRegion, rememberRegionIfUnset } from "../data/region";
 import { engineWorker } from "../worker/client";
+import { introSeen, markIntroSeen } from "../intro";
 import { parseLegacyHash } from "./legacy";
 import { deleteSaved, loadSaved, type SavedSearch, saveSearch } from "./saved";
 import { type AnySearch, type AreaDraft, DEFAULT_PREFS, MILE_M, newTarget, noFilters, normaliseSearch, type SearchState, type TargetDraft } from "./types";
@@ -88,6 +89,8 @@ export interface AppState {
   view: View;
   /** the three first-visit questions; inactive once answered or when a search was loaded */
   wizard: Wizard;
+  /** a first visit: the first screen also says what the site is, until an answer has been seen */
+  intro: boolean;
   sheet: Sheet | null;
   /** selected area (index into the result) and where it was chosen, so the other side follows */
   selectedArea: { index: number; from: "map" | "list" } | null;
@@ -137,6 +140,8 @@ export interface AppState {
   wizardGo(step: 1 | 2 | 3): void;
   finishWizard(): void;
   loadExample(): Promise<void>;
+  /** "See an example first" before a region is chosen: enters that region, then shows its example */
+  showExample(regionId: string): Promise<void>;
   openSheet(s: Sheet | null): void;
   selectArea(index: number | null, from?: "map" | "list"): void;
   /** the spot being checked, shown with a pin and the "Why not here?" sheet */
@@ -316,6 +321,7 @@ export const useApp = create<AppState>((set, get) => {
     resultFor: null,
     view: "search",
     wizard: { active: true, step: 1, kind: null },
+    intro: !introSeen(),
     sheet: null,
     selectedArea: null,
     areaNames: {},
@@ -502,11 +508,18 @@ export const useApp = create<AppState>((set, get) => {
       set({ search: { ...s, targets, area }, wizard: { ...get().wizard, active: true, step: 2, kind }, activeTarget: kind === "none" ? null : targets[0].id });
     },
     wizardGo: (step) => set({ wizard: { ...get().wizard, step } }),
-    finishWizard: () => set({ wizard: { ...get().wizard, active: false }, view: "areas" }),
+    finishWizard: () => {
+      markIntroSeen();
+      set({ wizard: { ...get().wizard, active: false }, view: "areas", intro: false });
+    },
     async loadExample() {
       const m = get().manifest;
       const ex = m ? exampleFor(m) : undefined;
       if (ex) await get().load(ex.search, { run: true });
+    },
+    async showExample(regionId) {
+      await get().chooseRegion(regionId);
+      if (get().regionId === regionId && get().manifest) await get().loadExample();
     },
 
     async run() {
@@ -596,7 +609,9 @@ export const useApp = create<AppState>((set, get) => {
         wizard: { active: false, step: 1, kind: kindOf(loaded) },
         view: "areas",
         sheet: null,
+        intro: false,
       });
+      markIntroSeen();
       if (unresolved.length)
         set({ notice: { text: `Couldn't find ${unresolved.map((u) => `“${u}”`).join(", ")}. Search for it again or tap the map to place it.` } });
       if (opts.run) await get().run();

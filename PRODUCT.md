@@ -61,6 +61,10 @@ through the area's portal link.
   Zoopla and OnTheMarket honour holes in the area; Rightmove ignores them.
 - Searches are shared as links (format v3; v2 and 2019 links still import) and saved in the
   browser.
+- A first visit says what the site is before asking anything more than the first question: who
+  it is for (anyone looking for a place to rent or buy), the idea (find the right area first,
+  leaving out the rough parts of town), how it works in three steps, and what is coming soon.
+  It shows until the visitor has seen an answer, then never again (`app/src/intro.ts`).
 - A search computes in the browser in seconds, and re-runs automatically when inputs change.
 - Coverage: Great Britain, with deprivation from England (IoD2025), Wales (WIMD 2025) and
   Scotland (SIMD 2020v2); the Netherlands, with the government's Leefbaarometer 2024
@@ -110,7 +114,8 @@ through the area's portal link.
   "Overall deprivation: 3 out of 10 here … You asked for better half, 6 or more").
 - Homes on the map, where a region's manifest names a listings service: for sale or to rent,
   by price and bedrooms, for the part of an area that is in the map view. Each home opens
-  its listing on the source's site. There are no saved homes, alerts or accounts.
+  its listing on the source's site. There are no saved homes, alerts or accounts yet: alerts for
+  new homes that fit and a profile are planned, and the first screen lists them as coming soon.
 - No runtime third parties, with two exceptions used only after someone presses "Show
   homes": the listings service (and listing photos from the sources' image hosts) and
   Cloudflare Turnstile. Otherwise the app may fetch only from its own origin and
