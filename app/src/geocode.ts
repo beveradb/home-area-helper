@@ -183,6 +183,8 @@ interface Language {
   ordinal?: RegExp;
   /** a number written "1896/46" is the building's register number, then the number on the street: the second is the address (Czech) */
   streetNumberAfterSlash?: boolean;
+  /** the language's articles, which start many place names ("El Ejido", "Sa Pobla"): never the word a name is looked up by (LANGUAGE_NAME_STOP in pipeline/hah/geocode.py) */
+  nameStop?: Set<string>;
   /** how people shorten and pad an address in this language, put the way the index has it ("C/ Mayor, 5, 3º B" is "Calle Mayor 5") */
   tidy?: (text: string) => string;
 }
@@ -247,7 +249,7 @@ export const LANGUAGES: Record<string, Language> = {
     streetStart: words("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement clos ruelle chaussee venelle hameau cite dreve montee traverse domaine cour sente villa steenweg"),
     ordinal: DUTCH_ORDINAL,
   },
-  es: { numberAfter: true, tidy: (t) => tidySpanish(t), streetStart: words("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa passeig rua kalea glorieta pasaje urbanizacion callejon calleja cuesta carril poligono travessera travessia cami passatge praza estrada etorbidea bidea errepidea lugar barrio aldea caserio poblado partida paraje sector diseminado diseminados") },
+  es: { numberAfter: true, tidy: (t) => tidySpanish(t), nameStop: words("el los las lo del al els les dels sa ses es na en da do das dos y i"), streetStart: words("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa passeig rua kalea glorieta pasaje urbanizacion callejon calleja cuesta carril poligono travessera travessia cami passatge praza estrada etorbidea bidea errepidea lugar barrio aldea caserio poblado partida paraje sector diseminado diseminados") },
   it: { numberAfter: true, streetStart: words("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita") },
   pt: { numberAfter: true, streetStart: words("rua avenida praca travessa estrada largo alameda calcada beco") },
 };
@@ -829,11 +831,12 @@ export class Geocoder {
     const hinted = all.map((t) => KIND_HINTS[t]).find(Boolean);
     // hint words only count when they aren't the whole query ("station" alone still searches)
     const tokens = all.filter((t) => !(KIND_HINTS[t] && all.length > 1));
-    const keyTok = tokens.find((t) => t.length >= 2 && !STOP.has(t)) ?? tokens.find((t) => t.length >= 2);
+    const articles = this.lang?.nameStop;
+    const keyTok = tokens.find((t) => t.length >= 2 && !STOP.has(t) && !articles?.has(t)) ?? tokens.find((t) => t.length >= 2);
     // "the of": nothing to look for
     if (!keyTok || tokens.every((t) => STOP.has(t))) return [];
     // the shard is named by the word as typed (and the expanded word: "mt" is filed under "mo")
-    const raw = normalise(query).split(" ").find((t) => t.length >= 2 && !STOP.has(t) && !(KIND_HINTS[t] && all.length > 1));
+    const raw = normalise(query).split(" ").find((t) => t.length >= 2 && !STOP.has(t) && !articles?.has(t) && !(KIND_HINTS[t] && all.length > 1));
     const keys = [...new Set([keyTok, ...(raw ? [raw] : [])].map((w) => nameKey(w, this.opts.namesSplit)))];
     const [shard, areas] = await Promise.all([
       Promise.all(keys.map((k) => this.getJSON<NameEntry[]>(`geocode/names/${k}.json`).catch(() => null))).then((s) => [...new Set(s.flatMap((x) => x ?? []))]),

@@ -32,7 +32,7 @@ import jsonschema
 import requests
 
 from .find import GENERIC_STREET, LANGUAGE_GENERIC, STOP_WORDS, street_words
-from .geocode import name_key, normalise, pattern_key, postcode_key
+from .geocode import LANGUAGE_NAME_STOP, name_key, normalise, pattern_key, postcode_key
 from .manifest import check
 from .publish import MAX_OBJECT_BYTES, PUBLIC_URL
 
@@ -454,7 +454,8 @@ def lookup(region_dir: Path, m: dict, place: dict) -> str | None:
     if idx == "names":
         every = normalise(place["name"]).split()
         tokens = [t for t in every if not (t in KIND_HINTS and len(every) > 1)]
-        tok = next((t for t in tokens if len(t) >= 2 and t not in STOP_WORDS), None) or next((t for t in tokens if len(t) >= 2), None)
+        skip = STOP_WORDS | LANGUAGE_NAME_STOP.get(m["geocode"].get("language") or "", frozenset())
+        tok = next((t for t in tokens if len(t) >= 2 and t not in skip), None) or next((t for t in tokens if len(t) >= 2), None)
         key = name_key(tok, set(m["geocode"].get("namesSplit", []))) if tok else None
         p = geo / "names" / f"{key}.json" if key else None
         if not p or not p.exists():

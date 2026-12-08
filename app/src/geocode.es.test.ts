@@ -72,3 +72,16 @@ describe("names shards split by three letters", () => {
     expect(asked).not.toContain("geocode/names/ca.json");
   });
 });
+
+test("a name that starts with an article is looked up by its next word", async () => {
+  const asked: string[] = [];
+  const fetchFn = (async (url: string) => {
+    const path = String(url).replace("https://data.test/r/", "");
+    asked.push(path);
+    const body = path === "geocode/names/ej.json" ? [["El Ejido", "town", -2.8, 36.77, 20000, ""]] : undefined;
+    return { ok: body !== undefined, status: body === undefined ? 404 : 200, json: async () => body } as Response;
+  }) as unknown as typeof fetch;
+  const g = new Geocoder("https://data.test/r", fetchFn, { language: "es" });
+  expect((await g.search("El Ejido"))[0]).toMatchObject({ label: "El Ejido" });
+  expect(asked).not.toContain("geocode/names/el.json");
+});

@@ -59,18 +59,24 @@ def normalise(text: str) -> str:
 #: app/src/geocode.ts; ``STOP_WORDS`` in find.py): filing names under them only makes those
 #: shards huge in French and Spanish ("de", "la", "le": Spain's "de.json" was 11.8 MB)
 NAME_STOP = frozenset({"the", "of", "and", "at", "in", "on", "for", "a", "an", "de", "la", "le", "by"})
+#: the articles of a language, which start a great many of its place names ("El Ejido", "Los
+#: Barrios", "Sa Pobla"): never a name's key in a region in that language (the app's
+#: ``Language.nameStop``). Spain's "el" alone was 5.4 MB after the split (2026-12-08).
+LANGUAGE_NAME_STOP: dict[str, frozenset[str]] = {
+    "es": frozenset({"el", "los", "las", "lo", "del", "al", "els", "les", "dels", "sa", "ses", "es", "na", "en", "da", "do", "das", "dos", "y", "i"}),
+}
 #: a names shard bigger than this (bytes of JSON) is split by the first three letters of its words
 #: ("ca" -> "cas", "cam", …; a two-letter word "ca" under "ca_"); the manifest lists the split keys
 #: (``geocode.namesSplit``) and the app looks those up by three letters
 NAMES_SPLIT_BYTES = 3_000_000
 
 
-def shard_keys(name: str, split: frozenset[str] | set[str] = frozenset()) -> set[str]:
+def shard_keys(name: str, split: frozenset[str] | set[str] = frozenset(), stop: frozenset[str] = NAME_STOP) -> set[str]:
     """The names shards a name is filed under: the first two letters of each of its words (of
-    three for a word whose two letters are in ``split``), leaving out NAME_STOP words unless the
-    name has no other."""
+    three for a word whose two letters are in ``split``), leaving out ``stop`` words (NAME_STOP,
+    and the region's language's articles) unless the name has no other."""
     words = [w for w in normalise(name).split() if len(w) >= 2]
-    words = [w for w in words if w not in NAME_STOP] or words
+    words = [w for w in words if w not in stop] or words
     return {name_key(w, split) for w in words}
 
 
@@ -359,10 +365,10 @@ def add_context(entries: list[list], max_km: float = 25.0, away: list[bool] | No
         e.insert(5, ctx)
 
 
-def _gazetteer_shards(entries: list[list], split: frozenset[str]) -> dict[str, list[list]]:
+def _gazetteer_shards(entries: list[list], split: frozenset[str], stop: frozenset[str] = NAME_STOP) -> dict[str, list[list]]:
     shards: dict[str, list[list]] = defaultdict(list)
     for e in entries:
-        for k in shard_keys(e[0], split) | (shard_keys(e[6], split) if len(e) > 6 else set()):
+        for k in shard_keys(e[0], split, stop) | (shard_keys(e[6], split, stop) if len(e) > 6 else set()):
             shards[k].append(e)
     return shards
 
@@ -397,14 +403,15 @@ def _trimmed(items: list[list], max_bytes: int) -> tuple[str, int]:
     return json.dumps(kept, separators=(",", ":"), ensure_ascii=False), len(items) - len(kept)
 
 
-def write_gazetteer(entries: list[list], out_dir: Path, max_bytes: int = NAMES_SHARD_BYTES) -> dict:
+def write_gazetteer(entries: list[list], out_dir: Path, max_bytes: int = NAMES_SHARD_BYTES, language: str | None = None) -> dict:
     """The place-name shards: a two-letter shard over NAMES_SPLIT_BYTES is split by three letters
     (the app reads ``geocode.namesSplit``), and any shard still over ``max_bytes`` keeps its
     best-ranked entries."""
-    shards = _gazetteer_shards(entries, frozenset())
+    stop = NAME_STOP | LANGUAGE_NAME_STOP.get(language or "", frozenset())
+    shards = _gazetteer_shards(entries, frozenset(), stop)
     split = frozenset(k for k, items in shards.items() if len(_shard_json(items).encode()) > NAMES_SPLIT_BYTES)
     if split:
-        shards = _gazetteer_shards(entries, split)
+        shards = _gazetteer_shards(entries, split, stop)
     names_dir = out_dir / "geocode" / "names"
     if names_dir.is_dir():
         shutil.rmtree(names_dir)  # a rebuild's split may differ: no stale two-letter shard left behind

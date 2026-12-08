@@ -192,3 +192,14 @@ def test_a_shard_still_too_heavy_keeps_its_best_ranked(tmp_path):
     stats = write_gazetteer(entries, tmp_path, max_bytes=400)
     kept = json.loads((tmp_path / "geocode/names/to.json").read_text())
     assert kept and kept[0][4] == 49 and stats["namesTrimmed"]["to"] == 50 - len(kept)
+
+
+def test_language_articles_are_not_keys_and_match_the_app(tmp_path):
+    import re
+    entries = [["El Ejido", "town", -2.8, 36.77, 20_000, ""], ["Sa Pobla", "town", 3.02, 39.77, 20_000, ""]]
+    write_gazetteer(entries, tmp_path, language="es")
+    names = tmp_path / "geocode/names"
+    assert sorted(p.stem for p in names.glob("*.json")) == ["ej", "po"]
+    app = (Path(__file__).parents[2] / "app/src/geocode.ts").read_text()
+    listed = re.search(r'es: \{[^\n]*nameStop: words\("([^"]+)"\)', app).group(1).split()
+    assert set(listed) == geocode.LANGUAGE_NAME_STOP["es"]
