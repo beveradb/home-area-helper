@@ -313,7 +313,8 @@ export function dropCountry(text: string, names: string[] | undefined): string {
   if (!names?.length) return text;
   // the longest first: "Northern Ireland" whole, not its last word
   const alt = [...names].sort((a, b) => b.length - a.length).map((n) => escape(n)).join("|");
-  const out = text.replace(new RegExp(String.raw`[\s,]+(?:${alt})[\s,.]*$`, "i"), "");
+  // (not after "de", "of" and the like with no comma: "Place de Belgique" and "Rue d'Irlande" are streets)
+  const out = text.replace(new RegExp(String.raw`(?<!\b(?:de|du|des|of|van|von|der|den|la|le))[\s,]+(?:${alt})[\s,.]*$`, "i"), "");
   return out.trim().length >= 2 ? out : text;
 }
 
@@ -1282,7 +1283,7 @@ export class Geocoder {
    */
   async search(query: string, around?: LngLat, fixTypos = true): Promise<PlaceResult[]> {
     // ("13, rue Erasme": a comma after the house number, as Luxembourg and France write it, is no break)
-    const raw = dropCountry(query.trim(), this.opts.countryNames).replace(/^(\d{1,4}[a-z]?)\s*,\s*(?=\p{L})/iu, "$1 ");
+    const raw = dropCountry(query.trim(), this.opts.countryNames).replace(/^(\d{1,3}[a-z]?)\s*,\s*(?=\p{L})/iu, "$1 ");
     if (raw.length < 2) return [];
     // `around` is passed down, not kept: two searches at once each rank around their own spot
     const pt = await this.point(raw, around);

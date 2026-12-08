@@ -51,6 +51,8 @@ test("the country's names are dropped from the end", () => {
   expect(dropCountry("Ireland", ["Ireland"])).toBe("Ireland");
   expect(dropCountry("New Ireland Road", ["Ireland"])).toBe("New Ireland Road");
   expect(dropCountry("Leeds", undefined)).toBe("Leeds");
+  expect(dropCountry("Place de Belgique", ["Belgique", "Belgium"])).toBe("Place de Belgique");
+  expect(dropCountry("Place de Belgique, Bruxelles, Belgique", ["Belgique", "Belgium"])).toBe("Place de Belgique, Bruxelles");
   expect(dropCountry("Belfast, Northern Ireland", ["Ireland", "Northern Ireland"])).toBe("Belfast");
 });
 
