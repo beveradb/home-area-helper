@@ -28,6 +28,7 @@ export const REGIONS: Record<string, { path: string; blurb: string; home?: [numb
   cz: { path: "/cz", blurb: "Bohemia, Moravia and Silesia" },
   es: { path: "/es", blurb: "The mainland and the Balearic Islands" },
   fi: { path: "/fi", blurb: "The mainland and Åland" },
+  fr: { path: "/fr", blurb: "Mainland France and Corsica" },
   ie: { path: "/ie", blurb: "All 26 counties" },
   isl: { path: "/is", blurb: "The whole island" },
   lu: { path: "/lu", blurb: "All 100 communes" },

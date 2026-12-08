@@ -404,15 +404,17 @@ COUNTRY = Country(
     default_view={"center": [2.5, 46.6], "zoom": 5.3},
     osm=[OSM_FR],
     # no French profile yet: the Dutch one is the closest (50 urban, 80 rural; France's 110 and 130 are above its 100)
-    profile="nl",
+    profile="fr",
     # 4: région; 6: département (written after a place: "Saint-Denis, Seine-Saint-Denis"); 8: commune.
     # In OSM the country is "France" at level 2 (relation 2202162, with the overseas territories) and
     # "France métropolitaine" at level 3 (relation 1403916). (lead) levels 4, 6, 8 and home "France":
     # as AdminAreas compares `home` with the names at the kept levels only, no place is marked at
     # home until level 2 or 3 is kept too (3 with home "France métropolitaine" lies wholly in the extract).
-    admin_levels=(4, 6, 8),
+    # 3: metropolitan France (``home`` must be an area at a level that is read); 4: région;
+    # 6: département, written after a place; 8: commune
+    admin_levels=(3, 4, 6, 8),
     show_level=6,
-    home="France",
+    home="France métropolitaine",
     zones=zones_fr.build_zones,
     attribution=ATTRIBUTION,
     units="metric",
@@ -430,7 +432,11 @@ COUNTRY = Country(
     home_links=HOME_LINKS,
     # homes on the map: the listings service (listings/hah_listings/adapters/bienici.py)
     listings={"url": "https://listings.homearea.info", "channels": ["rent", "buy"], "source": "bienici"},
-    basemap_max_zoom=11,
+    # cut to France's own land, in two files by zoom: to z11 291 MB, z12 367 MB (dry runs,
+    # 2026-12-08). z13 alone would be 642 MB: over the 500 MB a file may be.
+    basemap_max_zoom=12,
+    basemap_outline=("FRA", (-5.5, 41.0, 10.0, 51.5)),
+    basemap_bands=(12,),
 )
 REGION = COUNTRY.region
 build_zones, build_roads, build_walkability, build_geocode, build_basemap, build_transit, build_manifest = COUNTRY.steps()

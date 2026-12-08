@@ -35,9 +35,9 @@ def test_region_config():
         assert c.within(lon, lat), name
     for name, (lon, lat) in {"London": (-0.13, 51.5), "Madrid": (-3.7, 40.4), "Rome": (12.5, 41.9), "Frankfurt": (8.68, 50.11)}.items():
         assert not c.within(lon, lat), name
-    assert c.profile == "nl" and c.admin_levels == (4, 6, 8) and c.show_level == 6 and c.home == "France"
+    assert c.profile == "fr" and c.admin_levels == (3, 4, 6, 8) and c.show_level == 6 and c.home == "France métropolitaine"
     assert c.language == "fr" and c.country_names == ("France", "FR") and c.timezone == "Europe/Paris" and c.holidays == "FR"
-    assert c.portals == [] and c.listings["source"] == "bienici" and c.home_links == [] and c.basemap_max_zoom == 11
+    assert c.portals == [] and c.listings["source"] == "bienici" and c.home_links == [] and c.basemap_max_zoom == 12
     assert c.osm[0].key == "osm/france-latest.osm.pbf"
     assert c.postcode.manifest() == {"pattern": r"\d{5}", "shard": 2, "position": "before-town", "label": "Postcode"}
     ap = fr.ADDRESS_POINTS
