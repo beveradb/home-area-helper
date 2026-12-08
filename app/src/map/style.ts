@@ -42,11 +42,14 @@ export function zonesCredit(m: RegionManifest): string {
 /**
  * Where the basemap's tiles come from: one PMTiles file, or, for a large country whose basemap is
  * several files (`basemap.more`, each a band of zooms), a tile address per zoom that `bandedTile`
- * turns into a request to the right file.
+ * turns into a request to the right file. A band split by area (entries with `x`) is written
+ * "<minzoom>@<x0>-<x1>:<file>"; an unsplit one stays "<minzoom>:<file>".
  */
 export function basemapTiles(m: RegionManifest, base: string): { url: string } | { tiles: string[]; minzoom: number; maxzoom: number } {
   if (!m.basemap.more?.length) return { url: `pmtiles://${base}/${m.basemap.file}` };
-  const files = [{ file: m.basemap.file, minzoom: 0 }, ...m.basemap.more].map((f) => `${f.minzoom}:${f.file}`).join(",");
+  const files = [{ file: m.basemap.file, minzoom: 0 }, ...m.basemap.more]
+    .map((f) => `${f.minzoom}${"x" in f && f.x ? `@${f.x[0]}-${f.x[1]}` : ""}:${f.file}`)
+    .join(",");
   return { tiles: [`${BANDS}://${base}/?${files}#{z}/{x}/{y}`], minzoom: 0, maxzoom: m.basemap.maxzoom };
 }
 
@@ -55,16 +58,28 @@ export const BANDS = "pmbands";
 
 /**
  * A banded tile address ("pmbands://<region base>/?0:basemap/se.pmtiles,12:basemap/se-z12.pmtiles#12/2200/1210")
- * as the PMTiles address of the same tile in the file whose band holds its zoom: the last file
- * that starts at or below it.
+ * as the PMTiles address of the same tile in the file whose band holds its zoom: the last band
+ * that starts at or below it. In a band split by area ("12@1000-1040:basemap/ca-z12-0.pmtiles,
+ * 12@1040-1090:…") the stripe holding the tile's column at the band's minzoom (x >> (z - minzoom));
+ * a tile beyond every stripe (no land there) goes to the nearest, which has nothing for it.
  */
 export function bandedTile(url: string): string {
   const m = /^pmbands:\/\/(.*)\/\?([^#]*)#(\d+)\/(\d+)\/(\d+)$/.exec(url);
   if (!m) throw new Error(`not a banded basemap tile: ${url}`);
   const z = Number(m[3]);
-  const files = m[2].split(",").map((f) => ({ from: Number(f.slice(0, f.indexOf(":"))), file: f.slice(f.indexOf(":") + 1) }));
-  const band = files.filter((f) => f.from <= z).sort((a, b) => b.from - a.from)[0] ?? files[0];
-  return `pmtiles://${m[1]}/${band.file}/${m[3]}/${m[4]}/${m[5]}`;
+  const x = Number(m[4]);
+  const files = m[2].split(",").map((f) => {
+    const head = /^(\d+)(?:@(\d+)-(\d+))?$/.exec(f.slice(0, f.indexOf(":")));
+    if (!head) throw new Error(`not a banded basemap tile: ${url}`);
+    return { from: Number(head[1]), x0: head[2] ? Number(head[2]) : undefined, x1: head[3] ? Number(head[3]) : undefined, file: f.slice(f.indexOf(":") + 1) };
+  });
+  const from = Math.max(...files.filter((f) => f.from <= z).map((f) => f.from), Math.min(...files.map((f) => f.from)));
+  const band = files.filter((f) => f.from === from).sort((a, b) => (a.x0 ?? 0) - (b.x0 ?? 0));
+  const col = Math.floor(x / 2 ** (z - from)); // x >> (z - from), without 32-bit overflow
+  const pick =
+    band.find((f) => f.x0 === undefined || (f.x0 <= col && col < (f.x1 as number))) ??
+    (col < (band[0].x0 ?? 0) ? band[0] : band[band.length - 1]);
+  return `pmtiles://${m[1]}/${pick.file}/${m[3]}/${m[4]}/${m[5]}`;
 }
 
 export function buildStyle(m: RegionManifest, base: string): StyleSpecification {

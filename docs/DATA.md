@@ -273,6 +273,35 @@ with the live version's and fails on a drop over 10% (docs/OPERATIONS.md, "Valid
 `gb.pmtiles` is a Protomaps planet extract (z0–12, 350 MB; MapLibre over-zooms beyond z12). Every object must stay under Cloudflare's 512 MB edge-cache limit: a z13 extract (746 MB) was served as full-file 200 responses to browser range requests, which broke the map, so `hah publish` refuses objects over 500 MB, plus `fonts/` (Noto glyph PBFs)
 and `sprites/v4/{light,dark}`. Styled in the app with `@protomaps/basemaps`.
 
+A country whose basemap is over that limit is split into files by zoom (`basemap_bands` on its
+`Country`): `<key>.pmtiles` for the low zooms, `<key>-z12.pmtiles` and so on, listed in the
+manifest's `basemap.more` (`{file, minzoom, maxzoom}`); the app reads each tile from the file whose
+band holds its zoom. Some bands are too big even alone: Canada as one region is 1.2 GB at z0–11,
+1.1 GB at z12 and 2.2 GB at z13 (pmtiles dry runs against the 2026-12-07 build). So a band whose
+extract would be over 450 MB (`basemap.SPLIT_BYTES`, under the 500 MB with room for the dry run's
+rounding) is also split **by area**, automatically, with no setting on the region: into vertical
+stripes of whole tile columns at the band's minzoom, halved west to east until each piece measures
+under the limit (`pmtiles extract --dry-run`, which reads only directories), each extracted with
+the outline (or box) cut to its columns. The stripes are `<key>-z<lo>-0.pmtiles`, `-1`, … west to
+east, each a `more` entry with the band's zooms and `"x": [x0, x1]`: tile columns x0 ≤ x < x1 at
+`minzoom`, contiguous across the band. A tile at zoom z is in the stripe holding `x >> (z - minzoom)`,
+so each tile is in exactly one file. The first band can't be striped at z0 (one tile), so it keeps
+as many low zooms whole in `<key>.pmtiles` as fit and stripes the rest (e.g. z0–10 whole, z11 in
+stripes). A split is remembered in the cache (`basemap/<name>.plan.json`), so a rebuild doesn't
+measure again; a band that fits is built exactly as before. The shape (the columns are made up):
+
+```json
+"basemap": {"file": "basemap/ca.pmtiles", "maxzoom": 13, "more": [
+  {"file": "basemap/ca-z11-0.pmtiles", "minzoom": 11, "maxzoom": 11, "x": [337, 465]},
+  {"file": "basemap/ca-z11-1.pmtiles", "minzoom": 11, "maxzoom": 11, "x": [465, 726]},
+  {"file": "basemap/ca-z12-0.pmtiles", "minzoom": 12, "maxzoom": 12, "x": [674, 930]},
+  …
+  {"file": "basemap/ca-z13-7.pmtiles", "minzoom": 13, "maxzoom": 13, "x": [2600, 2900]}]}
+```
+
+`hah validate` checks that each file is there and under the limit, that the bands follow on, and
+that each band's stripes are one contiguous run of columns.
+
 ## Storage budget (R2 free tier: 10 GB)
 
 Measured for the first GB version (as stored, gzip where applicable): basemap 356 MB (incl.
