@@ -686,6 +686,7 @@ def _spaced(at: int):
 COUNTRIES = {
     "nz": lambda: country_cases("nz", "NZ", bbox=[166.3, -47.4, 178.7, -34.3]),
     "be": lambda: country_cases("be", "BE"),
+    "es": lambda: country_cases("es", "ES", bbox=[-9.77, 35.91, 4.77, 44.17]),
     "au": lambda: country_cases("au", "AU", bbox=[112.9, -43.8, 153.7, -9.1]),
     "fi": lambda: country_cases("fi", "FI", bbox=[18.93, 59.42, 32.23, 70.46]),
     "ie": lambda: country_cases("ie", "IE", bbox=[-10.7, 51.3, -5.3, 55.5]),

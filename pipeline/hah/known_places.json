@@ -125,5 +125,12 @@
   {"index": "pc", "code": "6940"},
   {"index": "find", "name": "Atomium"},
   {"index": "addr", "name": "Bondgenotenlaan", "town": "Leuven"}
+ ],
+ "es": [
+  {"index": "names", "name": "Madrid", "kind": "city"},
+  {"index": "names", "name": "Barcelona", "kind": "city"},
+  {"index": "names", "name": "Sevilla", "kind": "city"},
+  {"index": "pc", "code": "28013"},
+  {"index": "pc", "code": "07001"}
  ]
 }

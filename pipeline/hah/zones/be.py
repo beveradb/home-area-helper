@@ -54,7 +54,7 @@ from collections.abc import Iterable, Iterator
 from pathlib import Path
 
 from ..sources import Source, cache_dir, fetch
-from .index import Indicator, deciles, geojson_features, index_meta, number, write_zones, zone_data
+from .index import INCOME_LEVELS, Indicator, deciles, geojson_features, index_meta, number, write_zones, zone_data
 
 NATION = "be"
 CODE_KEY = "cd_sector"  # "44021A00-": the municipality's NIS code and the sector within it
@@ -86,6 +86,7 @@ SELECT = (CODE_KEY, "tx_sector_descr_nl", "tx_sector_descr_fr", "cd_munty_refnis
 INDICATORS = [
     Indicator("income", "Income", "Median net taxable income per declaration", featured=True, chip="Income",
               scale=("Lowest incomes", "Highest incomes"), ends=("Anywhere", "Only the highest-income areas"),
+              levels=tuple(INCOME_LEVELS),
               help="The net taxable income on the middle tax declaration in each neighbourhood, from Statbel, the "
                    "Belgian statistical office. It is per declaration, not per household, and takes no account of how "
                    "many people live on it. Neighbourhoods with too few declarations have no figure."),

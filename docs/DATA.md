@@ -879,3 +879,120 @@ Tenths of the Small Area at a point (10 is the least deprived):
   ("Hillsborough 2"): overall 10, crime 5.
 - Belleek, Fermanagh ("Belleek and Boa"): overall 2, access to services 2: the rural area ranks
   low on access, as expected.
+
+## Norway (`no`)
+
+The mainland and its coastal islands inside a ring of 47 corners: the country plus 25 km (box
+`[3.92, 57.63, 31.97, 71.59]`; `pipeline/hah/regions/no.py`). A ring, not a box, because
+Norway's rectangle holds half of Sweden and much of Finland. Svalbard and Jan Mayen are outside
+it. Kilometres. The neighbourhood measure stops at the border.
+
+- **Zones:** 1,545 of the 1,547 delområder (about 1,100 households each; Oslo's Filipstad and
+  Øyene have no figure), joined from Kartverket's 14,126 grunnkretser (CC BY 4.0). One
+  indicator, `income`, featured, and no overall one: the income after tax of the middle
+  household in 2024, from Statistics Norway's table 06944 (CC BY 4.0), ranked into tenths among
+  Norway's delområder, 10 the highest. The levels are worded for income ("Avoid the lowest 30%"
+  to "Highest 10%"). Not adjusted for household size, so city centres and student areas rank
+  low. Each area carries SSB's name for it.
+- **Roads, places, walkability:** Geofabrik `europe/norway` (1,380 MB), speed profile `no` (50 in
+  town, 80 outside, 110 on motorways; untuned). Admin levels 2, 4 and 7: the county (fylke) is
+  shown after a place name. Search folds ø and æ ("Tromso" finds Tromsø).
+- **Addresses:** Kartverket's Matrikkelen - Adresse (CC BY 4.0; 2,605,811 rows). Post towns
+  alone are title-cased ("OSLO" becomes "Oslo"); streets keep the register's case. Ålesund
+  (1508) and Lom (3434) are held out for the search answer key.
+- **Postcodes:** 3,368 four-digit codes, written before the town ("0150 Oslo"), each at the
+  middle of its addresses in the register.
+- **Timetables:** Entur's national feed (NLOD), service date 2026-12-15. Modes: bus, "Train,
+  metro & tram", any public transport; no coach mode (the feed files the express coaches and
+  FlixBus as buses).
+- **Homes:** FINN.no links that carry the drawn area, for sale and to rent (`portals=["finn"]`).
+  None on our own map yet (`DATA-SOURCES.md`, Norway).
+
+### Outputs (`pipeline/out/no`, build of 2026-12-08)
+
+35,793 files, about 1.4 GB on disk with the basemap.
+
+- Zones: `zones.pmtiles` 9.5 MB (1,545 areas, 1 indicator).
+- Roads 268 MB of tiles (311 MB on disk): walk 119 MB (16,755 tiles, 4.0M nodes), cycle 106 MB
+  (5,177 tiles, 3.7M nodes), drive 43 MB (1,349 tiles, 1.5M nodes).
+- Search index 157 MB on disk: 2,570,828 addresses on 132,916 street rows (2,546,438 register
+  points indexed, 24,153 held out; largest address shard `veg_` 1,446 kB), 115,404 place names,
+  3,368 postcodes, 369 admin areas.
+- Transit 8.7 MB: 314,325 connections (bus 302,449, tram 5,334, metro 3,305, rail 2,024, ferry
+  1,213), 74,366 stops, 16,122 trips.
+- Walkability 7.2 MB (7,875,964 cells of 100 m with a score).
+- Basemap: cut to Norway's own outline, in three files by zoom (the manifest's `basemap.more`):
+  `no.pmtiles` to z11 244 MB, `no-z12.pmtiles` 246 MB, `no-z13.pmtiles` 438 MB; 928 MB in all.
+  The ring's basemap was 567 MB at z12 and the box's 1.4 GB.
+
+### Spot checks (2026-12-08)
+
+The income tenth of a delområde (10 is the highest):
+
+- Voll, Bærum: 1,202,600 kr, the highest in the country: 10. Holmenkollen, Oslo: 10. Skøyen,
+  Oslo (828,900 kr): 10.
+- Grünerløkka and Grønland, Oslo: 1. Midtbyen, Trondheim (459,600 kr): 1.
+- The caveat shows in the data: Oslo's "Sentrum 1-3", Bergen's Sentrum (498,500 kr) and
+  Trondheim's student areas (Øya-Singsaker, Møllenberg, Berg-Tyholt, Nardo) are all 1. The six
+  lowest in the country are town centres (Gjøvik, Sandefjord, Arendal, Skien, Tønsberg) and
+  Gardermoen. These are areas of people living alone, not necessarily of hardship.
+
+## Belgium (`be`)
+
+The whole country in a box (`[2.4, 49.4, 6.5, 51.6]`: the country and about 8 km round it;
+`pipeline/hah/regions/be.py`). Kilometres. The neighbourhood measure stops at the border.
+
+- **Zones:** 18,196 of Statbel's 20,781 statistical sectors of 2026 (CC BY 4.0; a median of 324
+  people each; the other 2,585 have too few tax declarations for a published figure, or nobody
+  living there). The written sectors hold 99.68% of the population. One indicator, `income`,
+  featured, and no overall one: Statbel's median net taxable income per tax declaration, income
+  year 2024 (CC BY 4.0), ranked into tenths among Belgium's sectors, 10 the highest. Per
+  declaration, not per household. A sector carries its name and municipality ("Kuip, Gent"); in
+  Brussels both languages, French first.
+- **Roads, places, walkability:** Geofabrik `europe/belgium` (701 MB), speed profile `be`
+  (motorways 120, open roads 80 unless tagged with a region's limit, built-up 50; untuned).
+  Admin levels 2, 4, 6 and 8: the province is shown after a place name, and a place in
+  Brussels, which has no province, shows none. Language `be`: Dutch and German street endings
+  and French leading street words in one region, the number after the street in all three.
+- **Addresses:** BeST Address (BOSA; "Creative Commons 4.0 Attribution"), made into one file
+  by `pipeline/scripts/make_best_csv.py`: 4,735,804 rows from 7,187,958 (current only, one row
+  per house number, Brussels in French and in Dutch). 134,186 Walloon rows have no position
+  and are left out. Mechelen (12025) and Vielsalm (82032) are held out for the search answer
+  key.
+- **Postcodes:** 1,143 four-digit codes, written before the town ("9000 Gent"), each at the
+  middle of its addresses in the register.
+- **Timetables:** GTFS.be's national feed (its own licence: journey planning allowed), service
+  date 2026-12-15. Modes: bus, "Train, metro & tram", any public transport; no coach mode
+  (FlixBus publishes no Belgian feed).
+- **Homes:** Immoweb links that carry the drawn area, with price and bedroom filters
+  (`portals=["immoweb"]`). None on our own map yet (`DATA-SOURCES.md`, Belgium).
+
+### Outputs (`pipeline/out/be`, build of 2026-12-08)
+
+18,528 files, about 750 MB on disk with the basemap.
+
+- Zones: `zones.pmtiles` 13.8 MB (18,196 areas, 1 indicator).
+- Roads 133 MB of tiles: walk 64 MB (924 tiles, 2.1M nodes), cycle 49 MB (257 tiles, 1.7M
+  nodes), drive 21 MB (74 tiles, 0.7M nodes).
+- Search index 284 MB on disk: 4,155,457 addresses on 171,167 street rows (4,698,439 register
+  points indexed, 37,365 held out; largest address shard `van_` 1,912 kB), 17,556 place names,
+  1,143 postcodes, 622 admin areas.
+- Transit 5.5 MB: 303,553 connections (bus 268,071, tram 24,067, rail 6,192, metro 5,223),
+  52,344 stops, 14,701 trips.
+- Walkability 10.3 MB (2,609,096 cells of 100 m with a score).
+- Basemap: Protomaps extract of the box, z0–13, 301 MB.
+
+### Spot checks (2026-12-08)
+
+The income tenth of a statistical sector (10 is the highest):
+
+- Molenbeek (Brussels): 34 of its 44 scored sectors are 1, the rest 2 or 3 (medians about
+  €20,000 to €26,000); the canal-side sectors are all 1.
+- Seraing (Liège's old steel town): Cockerill, Molinay and Fond de Seraing are all 1 (about
+  €21,500 to €22,500); its one suburb, "Air Pur", is 8.
+- Sint-Martens-Latem (the wealthy village outside Ghent): Hooglatem, Rosdam and Achterbrakel are
+  10 (about €44,000 to €47,000); its centre is 3. Lasne (Walloon Brabant) runs from 1 to 10 by
+  sector. This is the "per declaration" caveat showing: pensioners and single filers read low.
+- Municipalities by average tenth: lowest Sint-Jans-Molenbeek 1.3, Sint-Gillis 1.4,
+  Sint-Joost-ten-Node 1.5, Colfontaine 1.7, Farciennes 1.9; highest Attert 9.3 (Luxembourg
+  commuters), Oud-Heverlee 9.2, Keerbergen 9.1.
