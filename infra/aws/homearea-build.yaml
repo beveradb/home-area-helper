@@ -154,54 +154,87 @@ Resources:
     Type: AWS::IAM::User
     Properties:
       UserName: homearea-operator
-      Policies:
-        - PolicyName: operator
-          PolicyDocument:
-            Version: '2012-10-17'
-            Statement:
-              - Effect: Allow
-                Action:
-                  - ec2:CreateFleet
-                  - ec2:RunInstances
-                  - ec2:CreateTags
-                  - ec2:Describe*
-                  - ec2:DeleteFleets
-                  - ec2:GetLaunchTemplateData
-                  - ec2:DescribeSpotPriceHistory
-                Resource: '*'
-              - Effect: Allow
-                Action: [ec2:TerminateInstances, ec2:StopInstances]
-                Resource: '*'
-                Condition:
-                  StringEquals: { 'aws:ResourceTag/project': homearea }
-              - Effect: Allow
-                Action: [iam:PassRole]
-                Resource: !GetAtt BuilderRole.Arn
-              - Effect: Allow
-                Action: [iam:CreateServiceLinkedRole]
-                Resource: '*'
-                Condition:
-                  StringLike: { 'iam:AWSServiceName': ['spot.amazonaws.com', 'ec2fleet.amazonaws.com'] }
-              - Effect: Allow
-                Action: [s3:ListBucket]
-                Resource: !GetAtt Bucket.Arn
-              - Effect: Allow
-                Action: [s3:GetObject, s3:PutObject, s3:DeleteObject]
-                Resource: !Sub ${Bucket.Arn}/*
-              - Effect: Allow
-                Action: [ssm:PutParameter, ssm:GetParametersByPath, ssm:DeleteParameter, ssm:DescribeParameters]
-                Resource: '*'
-              - Effect: Allow
-                Action: [ssm:GetParameters, ssm:GetParameter]
-                Resource: !Sub arn:aws:ssm:${AWS::Region}::parameter/aws/service/* # the launch template's AMI
-              - Effect: Allow
-                Action: [ssm:StartSession, ssm:TerminateSession]
-                Resource: '*'
-              - Effect: Allow
-                Action: [ce:GetCostAndUsage]
-                Resource: '*'
+      ManagedPolicyArns: [!Ref OperatorPolicy]
       Tags:
         - { Key: project, Value: homearea }
+
+  # a managed policy: an inline one on a user is capped at 2 KB
+  OperatorPolicy:
+    Type: AWS::IAM::ManagedPolicy
+    Properties:
+      ManagedPolicyName: homearea-operator
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          # launch only builders tagged project=homearea; tag only at launch, so the tag
+          # condition on terminate can't be met by tagging someone else's instance
+          - Effect: Allow
+            Action: [ec2:RunInstances]
+            Resource: !Sub arn:aws:ec2:${AWS::Region}:${AWS::AccountId}:instance/*
+            Condition:
+              StringEquals: { 'aws:RequestTag/project': homearea }
+          - Effect: Allow
+            Action: [ec2:RunInstances]
+            Resource:
+              - !Sub arn:aws:ec2:${AWS::Region}:${AWS::AccountId}:volume/*
+              - !Sub arn:aws:ec2:${AWS::Region}:${AWS::AccountId}:network-interface/*
+              - !Sub arn:aws:ec2:${AWS::Region}:${AWS::AccountId}:subnet/*
+              - !Sub arn:aws:ec2:${AWS::Region}:${AWS::AccountId}:security-group/*
+              - !Sub arn:aws:ec2:${AWS::Region}:${AWS::AccountId}:launch-template/*
+              - !Sub arn:aws:ec2:${AWS::Region}:${AWS::AccountId}:spot-instances-request/*
+              - !Sub arn:aws:ec2:${AWS::Region}::image/*
+          - Effect: Allow
+            Action: [ec2:CreateTags]
+            Resource: !Sub arn:aws:ec2:${AWS::Region}:${AWS::AccountId}:*/*
+            Condition:
+              StringEquals: { 'ec2:CreateAction': RunInstances }
+          - Effect: Allow
+            Action: [ec2:Describe*, ec2:GetLaunchTemplateData]
+            Resource: '*'
+          - Effect: Allow
+            Action: [ec2:TerminateInstances, ec2:StopInstances]
+            Resource: '*'
+            Condition:
+              StringEquals: { 'aws:ResourceTag/project': homearea }
+          - Effect: Allow
+            Action: [iam:PassRole]
+            Resource: !GetAtt BuilderRole.Arn
+            Condition:
+              StringEquals: { 'iam:PassedToService': ec2.amazonaws.com }
+          - Effect: Allow
+            Action: [iam:CreateServiceLinkedRole]
+            Resource: '*'
+            Condition:
+              StringLike: { 'iam:AWSServiceName': ['spot.amazonaws.com', 'ec2fleet.amazonaws.com'] }
+          - Effect: Allow
+            Action: [s3:ListBucket]
+            Resource: !GetAtt Bucket.Arn
+          - Effect: Allow
+            Action: [s3:GetObject, s3:PutObject, s3:DeleteObject]
+            Resource: !Sub ${Bucket.Arn}/*
+          - Effect: Allow
+            Action: [ssm:PutParameter, ssm:GetParametersByPath, ssm:DeleteParameter]
+            Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/homearea/*
+          - Effect: Allow
+            Action: [ssm:DescribeParameters]
+            Resource: '*'
+          - Effect: Allow
+            Action: [ssm:GetParameters, ssm:GetParameter]
+            Resource: !Sub arn:aws:ssm:${AWS::Region}::parameter/aws/service/* # the launch template's AMI
+          - Effect: Allow
+            Action: [ssm:StartSession]
+            Resource: !Sub arn:aws:ec2:${AWS::Region}:${AWS::AccountId}:instance/*
+            Condition:
+              StringEquals: { 'ssm:resourceTag/project': homearea }
+          - Effect: Allow
+            Action: [ssm:StartSession]
+            Resource: !Sub arn:aws:ssm:${AWS::Region}::document/AWS-StartInteractiveCommand
+          - Effect: Allow
+            Action: [ssm:TerminateSession, ssm:ResumeSession]
+            Resource: !Sub arn:aws:ssm:*:*:session/${!aws:username}-*
+          - Effect: Allow
+            Action: [ce:GetCostAndUsage]
+            Resource: '*'
 
   Budget:
     Type: AWS::Budgets::Budget

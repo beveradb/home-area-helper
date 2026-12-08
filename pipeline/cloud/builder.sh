@@ -26,9 +26,11 @@ status() { # status <phase> [exit code]
 SHIPPER=$!
 finish() {
   local rc=$?
-  status "${PHASE_DONE:-failed}" "$rc"
-  kill "$SHIPPER" 2>/dev/null
+  kill "$SHIPPER" 2>/dev/null; wait "$SHIPPER" 2>/dev/null
+  echo "== $(date -u +%T) ${PHASE_DONE:-failed} (exit $rc)"
+  sleep 2  # let tee flush, so the last lines are in the final copy
   aws s3 cp "$LOG" "$RUNS/log.txt" --quiet
+  status "${PHASE_DONE:-failed}" "$rc"
   sync; shutdown -h now
 }
 trap finish EXIT
@@ -43,6 +45,8 @@ if [ "${#disks[@]}" -gt 1 ]; then
 elif [ "${#disks[@]}" -eq 1 ]; then
   mkfs.xfs -q -f "${disks[0]}" && mount "${disks[0]}" /data
 fi
+# every builder type has NVMe: without it a big build would fill the 60 GB root disk hours in
+if [ "${#disks[@]}" -gt 0 ] && ! mountpoint -q /data; then echo "the NVMe disk didn't mount"; exit 1; fi
 df -h /data | tail -1
 mkdir -p /data/cache /data/out /data/docker
 # docker's images and layers on the big disk too
@@ -97,8 +101,13 @@ if [ "$SAVE_OUT" = 1 ]; then
   for d in /data/out/*/; do
     [ -d "$d" ] || continue
     r=$(basename "$d")
-    tar -C /data/out -cf - "$r" | zstd -q -T0 | aws s3 cp - "s3://$BUCKET/out/$RUN_ID/$r.tar.zst" --quiet
-    echo "saved out/$r ($(du -sh "$d" | cut -f1))"
+    # a stream's size is unknown to the CLI: give it one (the raw size bounds the compressed one)
+    size=$(du -sb "$d" | cut -f1)
+    if tar -C /data/out -cf - "$r" | zstd -q -T0 | aws s3 cp - "s3://$BUCKET/out/$RUN_ID/$r.tar.zst" --quiet --expected-size "$size"; then
+      echo "saved out/$r ($(du -sh "$d" | cut -f1))"
+    else
+      echo "SAVE FAILED for out/$r"; [ "$RC" = 0 ] && RC=1
+    fi
   done
 fi
 [ "$RC" = 0 ] && PHASE_DONE="done"

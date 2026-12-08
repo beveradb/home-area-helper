@@ -13,9 +13,15 @@ if [ "${1:-}" != "--yes" ]; then
 fi
 
 ids=$(aws ec2 describe-instances --filters Name=tag:project,Values=homearea \
-  Name=instance-state-name,Values=pending,running,stopping,stopped \
+  Name=instance-state-name,Values=pending,running,shutting-down,stopping,stopped \
   --query 'Reservations[].Instances[].InstanceId' --output text)
-[ -n "$ids" ] && aws ec2 terminate-instances --instance-ids $ids >/dev/null && echo "terminated $ids"
+if [ -n "$ids" ]; then
+  # shellcheck disable=SC2086
+  aws ec2 terminate-instances --instance-ids $ids >/dev/null
+  echo "terminating $ids…"
+  # shellcheck disable=SC2086
+  aws ec2 wait instance-terminated --instance-ids $ids  # else they hold the security group and write to the bucket
+fi
 
 if aws s3api head-bucket --bucket "$BUCKET" 2>/dev/null; then
   aws s3 rm "s3://$BUCKET" --recursive --only-show-errors && echo "emptied $BUCKET"
@@ -32,4 +38,5 @@ done
 aws cloudformation delete-stack --stack-name homearea-build
 echo "deleting stack homearea-build…"
 aws cloudformation wait stack-delete-complete --stack-name homearea-build
-echo "done: nothing of homearea's is left in $ACCOUNT. Remove HAH_AWS_* from ~/Projects/beveradb/.envrc."
+echo "done: homearea's resources are gone from $ACCOUNT. Left as they were: the 'project' cost-allocation"
+echo "tag (an account-wide billing setting) and past bills. Remove HAH_AWS_* from ~/Projects/beveradb/.envrc."

@@ -82,16 +82,20 @@ class Cloud:
         self.s3 = self.s.client("s3")
 
     # runs live under runs/<id>/ (status.json, log.txt); builds under out/<id>/<region>.tar.zst
-    def get_text(self, key: str, start: int = 0) -> str | None:
+    def get_bytes(self, key: str, start: int = 0) -> bytes | None:
         try:
             kw = {"Range": f"bytes={start}-"} if start else {}
-            return self.s3.get_object(Bucket=self.bucket, Key=key, **kw)["Body"].read().decode("utf-8", "replace")
+            return self.s3.get_object(Bucket=self.bucket, Key=key, **kw)["Body"].read()
         except self.s3.exceptions.NoSuchKey:
             return None
         except Exception as e:  # 416: nothing new past `start`
             if "InvalidRange" in str(e):
-                return ""
+                return b""
             raise
+
+    def get_text(self, key: str) -> str | None:
+        b = self.get_bytes(key)
+        return None if b is None else b.decode("utf-8", "replace")
 
     def status(self, run: str) -> dict | None:
         t = self.get_text(f"runs/{run}/status.json")
@@ -177,7 +181,8 @@ def user_data(run: str, cloud: Cloud, sha: str, commands: str, max_hours: int, c
     return "\n".join([lines[0], *vars_, *lines[1:]])
 
 
-def start(args: argparse.Namespace, commands: str) -> str:
+def start(args: argparse.Namespace, commands: str) -> tuple[str, int]:
+    """Start a run; follow it unless --detach. Returns the run's id and exit code (0 if detached)."""
     cloud = Cloud()
     sha = _pushed_sha(args.ref)
     run = dt.datetime.now(dt.UTC).strftime("%Y%m%d-%H%M%S-") + secrets.token_hex(2)
@@ -185,29 +190,34 @@ def start(args: argparse.Namespace, commands: str) -> str:
     cloud.launch(run, ud, args.size, spot=not args.on_demand)
     print(f"run {run}: {sha[:10]}: {commands}")
     print(f"  logs:   hah cloud logs {run} -f\n  status: hah cloud status {run}\n  stop:   hah cloud stop {run}")
-    if not args.detach:
-        follow(cloud, run)
-    return run
+    rc = 0 if args.detach else follow(cloud, run)
+    return run, rc
 
 
 def follow(cloud: Cloud, run: str, poll: float = 10.0) -> int:
     """Print the run's log as it grows; return its exit code when it ends."""
+    import codecs
+
     pos = 0
+    text = codecs.getincrementaldecoder("utf-8")(errors="replace")  # a chunk may end mid-character
     missing_since = time.time()
-    while True:
-        chunk = cloud.get_text(f"runs/{run}/log.txt", pos)
+
+    def show() -> None:
+        nonlocal pos
+        chunk = cloud.get_bytes(f"runs/{run}/log.txt", pos)
         if chunk:
-            sys.stdout.write(chunk)
+            pos += len(chunk)
+            sys.stdout.write(text.decode(chunk))
             sys.stdout.flush()
-            pos += len(chunk.encode("utf-8"))
+
+    while True:
+        show()
         st = cloud.status(run)
         if st and st["phase"] in ("done", "failed"):
-            time.sleep(2)
-            rest = cloud.get_text(f"runs/{run}/log.txt", pos)
-            if rest:
-                sys.stdout.write(rest)
+            time.sleep(5)  # the builder's last copy of the log lands just after its status
+            show()
             print(f"\nrun {run} {st['phase']} (exit {st['exit']})")
-            return int(st["exit"] or 0)
+            return int(st["exit"] if st["exit"] is not None else 1)
         if not cloud.instances(run) and time.time() - missing_since > 120:
             print(f"\nrun {run}: the builder is gone without a final status (a spot interruption, or the "
                   f"time limit). Last status: {st}")
@@ -224,14 +234,12 @@ def cmd_build(args: argparse.Namespace) -> None:
         version = f" --version {shlex.quote(args.version)}" if args.version else ""
         # the live checks are started from here when the run ends (the builder has no gh)
         cmds.append(f"uv run hah publish {shlex.quote(region)} --no-live-checks{version}")
-    run = start(args, " && ".join(cmds))
-    if args.publish and not args.detach:
-        cloud = Cloud()
-        st = cloud.status(run)
-        if st and st["phase"] == "done":
-            from .publish import start_live_checks
+    run, rc = start(args, " && ".join(cmds))
+    if args.publish and not args.detach and rc == 0:
+        from .publish import start_live_checks
 
-            start_live_checks(f"cloud publish {region} ({run})")
+        start_live_checks(f"cloud publish {region} ({run})")
+    raise SystemExit(rc)
 
 
 def cmd_run(args: argparse.Namespace) -> None:
@@ -239,7 +247,7 @@ def cmd_run(args: argparse.Namespace) -> None:
         args.commands = args.commands[1:]
     if not args.commands:
         raise SystemExit("nothing to run: hah cloud run -- \"uv run hah build lu --only zones\"")
-    start(args, " ".join(args.commands))
+    raise SystemExit(start(args, " ".join(args.commands))[1])
 
 
 def cmd_logs(args: argparse.Namespace) -> None:
@@ -306,14 +314,12 @@ def cmd_cache(args: argparse.Namespace) -> None:
         return
     for p in args.paths or []:
         local = cache_dir() / p
-        if not local.exists():
+        if args.action == "push" and not local.exists():
             raise SystemExit(f"{local} doesn't exist")
-        if local.is_dir():
-            cmd = ["aws", "s3", "sync", str(local), f"{dest}/{p.rstrip('/')}", "--exclude", ".DS_Store"]
-        else:
-            cmd = ["aws", "s3", "cp", str(local), f"{dest}/{p}"]
-        if args.action == "pull":
-            cmd = ["aws", "s3", "sync" if local.is_dir() else "cp", cmd[-1], str(local)]
+        remote = f"{dest}/{p.rstrip('/')}"
+        verb = "sync" if (local.is_dir() or p.endswith("/")) else "cp"
+        src, dst = (str(local), remote) if args.action == "push" else (remote, str(local))
+        cmd = ["aws", "s3", verb, src, dst, *(["--exclude", ".DS_Store"] if verb == "sync" else [])]
         log.info("%s", " ".join(cmd))
         subprocess.run(cmd, env=_aws_env(), check=True)
 

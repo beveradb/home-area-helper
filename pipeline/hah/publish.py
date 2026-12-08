@@ -169,7 +169,10 @@ def write_index(index: dict, env: dict, etag: str | None) -> None:
         if code in ("PreconditionFailed", "412", "ConditionalRequestConflict"):
             raise IndexChanged("regions.json changed since it was read") from e
         raise
-    purge([f"{PUBLIC_URL}/regions.json"])
+    try:  # the switch is done; a cache purge that fails only delays it by up to five minutes
+        purge([f"{PUBLIC_URL}/regions.json"])
+    except Exception as e:
+        log.warning("regions.json switched, but the cache purge failed (%s): it updates within 5 minutes", e)
 
 
 def update_index(env: dict, change, attempts: int = 8):
