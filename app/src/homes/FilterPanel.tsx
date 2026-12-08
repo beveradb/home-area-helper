@@ -3,6 +3,7 @@ import { type JSX, useId } from "react";
 import { Icon } from "../components/Icon";
 import { useApp, useWords } from "../state/store";
 import { activeCount, choicesFor, effective, entriesFor, entry, type Entry, type FilterValue, type More, SECTIONS, withLegacy } from "./filters";
+import { priceLabel } from "./format";
 import type { Channel } from "./types";
 
 const numOrUndef = (v: string): number | undefined => {
@@ -190,7 +191,7 @@ export function FilterPanel({ prefs, channels = ["rent", "buy"], source }: { pre
           </span>
         </label>
         <label className="span2">
-          {rent ? `Rent, ${w.currency} per month` : `Price, ${w.currency}`}
+          {priceLabel(source, rent, w)}
           <span className="pair">
             <input inputMode="numeric" placeholder="min" value={prefs.minPrice ?? ""} onChange={(e) => setPrefs({ minPrice: numOrUndef(e.target.value) })} aria-label="Minimum price" name="minPrice" autoComplete="off" />
             <input inputMode="numeric" placeholder="max" value={prefs.maxPrice ?? ""} onChange={(e) => setPrefs({ maxPrice: numOrUndef(e.target.value) })} aria-label="Maximum price" name="maxPrice" autoComplete="off" />

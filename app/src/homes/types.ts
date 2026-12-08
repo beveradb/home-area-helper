@@ -10,7 +10,8 @@ export interface Listing {
   source: string;
   price?: number;
   currency?: string;
-  pricePeriod?: "month";
+  /** how a rent is quoted: by the month, or by the week (New Zealand) */
+  pricePeriod?: "month" | "week";
   beds?: number;
   baths?: number;
   type?: "house" | "flat" | "townhouse" | "land" | "other";

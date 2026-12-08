@@ -59,7 +59,7 @@ def test_region_config():
     assert c.admin_levels == (2, 4, 6) and c.show_level == 4 and c.home == "New Zealand / Aotearoa"
     assert c.country_names == ("New Zealand", "NZ", "Aotearoa")
     assert isinstance(c.postcode, PostcodeFormat) and c.postcode.manifest() == {"pattern": r"\d{4}", "shard": 2, "position": "end", "label": "Postcode"}
-    assert c.address_points is None and c.portals == [] and c.home_links == [] and c.listings is None
+    assert c.address_points is None and c.portals == [] and c.home_links == [] and c.listings["source"] == "homesnz"
     assert c.osm[0].url == "https://download.geofabrik.de/australia-oceania/new-zealand-latest.osm.pbf"
     assert c.osm[0].key == "osm/new-zealand-latest.osm.pbf"
     assert c.mode_labels == {"train": "Train"}
@@ -167,7 +167,8 @@ def test_build_manifest(tmp_path):
     assert (m["id"], m["name"], m["units"], m["locale"]) == ("nz", "New Zealand", "metric", "en-GB")
     assert m["geocode"]["postcode"] == "pattern" and m["geocode"]["countryNames"] == ["New Zealand", "NZ", "Aotearoa"]
     assert m["geocode"]["postcodeFormat"] == {"pattern": r"\d{4}", "shard": 2, "position": "end", "label": "Postcode"}
-    assert m["portals"] == [] and "homeLinks" not in m and "listings" not in m
+    assert m["portals"] == [] and "homeLinks" not in m
+    assert m["listings"] == {"url": "https://listings.homearea.info", "channels": ["rent", "buy"], "source": "homesnz"}
     assert m["modes"]["train"]["label"] == "Train"
     assert [i["id"] for i in m["zones"]["indicators"]] == ["overall", "crime", "education", "income", "employment", "health", "housing", "access"]
     texts = " ".join(a["text"] for a in m["attribution"])

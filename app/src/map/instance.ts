@@ -18,3 +18,6 @@ const subscribe = (f: () => void) => {
 
 /** The loaded map, or null before it is ready and after it has gone. */
 export const useMapInstance = (): MLMap | null => useSyncExternalStore(subscribe, () => current, () => null);
+
+/** The loaded map, outside React (scripts/capture-example.mjs frames the example's picture with it). */
+export const getMapInstance = (): MLMap | null => current;

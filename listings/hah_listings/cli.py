@@ -1,4 +1,4 @@
-"""Manual probe: `python -m hah_listings.cli probe redfin|realtor|rentcast|funda [--save DIR]`.
+"""Manual probe: `python -m hah_listings.cli probe redfin|realtor|rentcast|funda|homesnz [--save DIR]`.
 
 Makes one real request per channel, a pause apart, and stops at the first sign of a block.
 Funda pages: `--pages N` lets it fetch up to N pages per channel (one request each, paced).
@@ -26,9 +26,10 @@ from .models import Filters
 
 # A small square of downtown Charleston, one grid cell.
 DEFAULT_BBOX = "-79.95,32.75,-79.90,32.80"
-# Each source's home region and a cell in it (Woerden, for Funda); the US sources use the defaults above.
-DEFAULT_REGION = {"funda": "nl"}
-REGION_BBOX = {"nl": "4.85,52.05,4.90,52.10"}
+# Each source's home region and a cell in it (Woerden, for Funda; central Wellington, for homes.co.nz);
+# the US sources use the defaults above.
+DEFAULT_REGION = {"funda": "nl", "homesnz": "nz"}
+REGION_BBOX = {"nl": "4.85,52.05,4.90,52.10", "nz": "174.75,-41.30,174.80,-41.25"}
 # what a Funda page says it read from the URL: shows whether a parameter took
 CRITERIA = ("offering_type", "page", "price", "bedrooms", "floor_area", "object_type", "availability")
 
@@ -38,7 +39,7 @@ def _parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
     probe = sub.add_parser("probe", help="one real request per channel to a source")
     probe.add_argument("adapter")
-    probe.add_argument("--region", help="default: us-sc (nl for funda)")
+    probe.add_argument("--region", help="default: us-sc (nl for funda, nz for homesnz)")
     probe.add_argument("--channel", choices=["buy", "rent", "both"], default="both")
     probe.add_argument("--bbox", help="west,south,east,north; default: one cell in the region")
     probe.add_argument("--pages", type=int, default=1, help="result pages to fetch at most (funda; each is a request)")

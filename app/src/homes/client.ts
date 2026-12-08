@@ -50,7 +50,7 @@ export function cleanListing(raw: unknown): Listing | null {
     source,
     price: num(raw.price),
     currency: str(raw.currency),
-    pricePeriod: raw.pricePeriod === "month" ? "month" : undefined,
+    pricePeriod: raw.pricePeriod === "month" || raw.pricePeriod === "week" ? raw.pricePeriod : undefined,
     beds: num(raw.beds),
     baths: num(raw.baths),
     type: TYPES.includes(raw.type as never) ? (raw.type as Listing["type"]) : undefined,

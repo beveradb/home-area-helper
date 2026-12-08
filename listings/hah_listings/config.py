@@ -56,6 +56,10 @@ class Settings:
     # of 15 homes, paced like separate calls (pace_s), so at most 3 page requests a lookup
     budget_funda: int = 300
     funda_max_pages: int = 3
+    # homes.co.nz counts lookups (cells) too; one answer holds up to source_cap homes, and a busier cell
+    # is asked for a second page, paced like a separate call (pace_s)
+    budget_homesnz: int = 300
+    homesnz_max_pages: int = 2
     # How a scraped source's pages are fetched, in order (transport.py): direct, proxyempire, firecrawl.
     # A transport without its secret is left out. A refusal rests that transport (breaker steps) and the next is tried.
     transports_funda: tuple[str, ...] = ("direct", "proxyempire", "firecrawl")
@@ -206,5 +210,14 @@ REGIONS: dict[str, RegionConfig] = {
         adapters=["funda"],
         redfin_market=None,
         currency="EUR",
+    ),
+    # New Zealand: both main islands and Stewart Island (the Chathams, east of 180°, are left out).
+    # homes.co.nz gives each home its own coordinates; rents are per week (adapters/homesnz.py).
+    "nz": RegionConfig(
+        id="nz",
+        bbox=(166.3, -47.4, 178.7, -34.3),
+        adapters=["homesnz"],
+        redfin_market=None,
+        currency="NZD",
     ),
 }

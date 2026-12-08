@@ -23,8 +23,8 @@ marked (lead) were made by the lead session on 2026-12-08 for the owner to check
   publisher's URL is gone) and the Mahu City Express coach. Suburban trains are in Auckland's
   and Wellington's feeds, the Te Huia train in Waikato's. InterCity coaches, KiwiRail's
   long-distance trains and the Cook Strait ferries publish no timetable feed.
-- Homes: no link template was verified in a browser, so ``home_links`` is empty; the lead
-  session is building a listings adapter (homes.co.nz) separately.
+- Homes: on our own map from homes.co.nz's gateway through the listings service (``listings``). No
+  link template was verified in a browser, so ``home_links`` is empty.
 """
 
 from __future__ import annotations
@@ -111,7 +111,9 @@ COUNTRY = Country(
     mode_labels={"train": "Train"},
     portals=[],
     home_links=[],
-    listings=None,
+    # homes on the map: the listings service asks homes.co.nz's gateway for the drawn area
+    # (listings/hah_listings/adapters/homesnz.py; docs/DATA-SOURCES.md)
+    listings={"url": "https://listings.homearea.info", "channels": ["rent", "buy"], "source": "homesnz"},
     basemap_max_zoom=13,
 )
 REGION = COUNTRY.region
