@@ -64,5 +64,12 @@
   {"index": "pc", "code": "3511"},
   {"index": "find", "name": "Rijksmuseum"},
   {"index": "addr", "name": "Kalverstraat", "town": "Amsterdam"}
+ ],
+ "us-vt": [
+  {"index": "names", "name": "Burlington", "kind": "city"},
+  {"index": "names", "name": "Montpelier", "kind": "city"},
+  {"index": "names", "name": "University of Vermont", "kind": "university"},
+  {"index": "pc", "code": "05401"},
+  {"index": "addr", "name": "Church Street", "town": "Burlington"}
  ]
 }

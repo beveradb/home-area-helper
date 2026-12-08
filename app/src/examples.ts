@@ -111,3 +111,28 @@ export const EXAMPLES: Record<string, Example> = {
     },
   },
 };
+
+/**
+ * The states added on 2026-12-08, all the same search: a 20 minute bike ride of a university in
+ * one of the state's cities, very walkable. [state, the place as the search names it, as the
+ * caption says it, lon, lat]. A state appears once its picture is in `assets/`.
+ */
+const STATE_EXAMPLES: [string, string, string, number, number][] = [
+  ["vt", "University of Vermont", "the University of Vermont", -73.1965, 44.4779],
+];
+const pictures = import.meta.glob<string>("./assets/example-us-*.jpg", { eager: true, import: "default" });
+for (const [code, label, said, lon, lat] of STATE_EXAMPLES) {
+  const image = pictures[`./assets/example-us-${code}.jpg`];
+  if (!image || EXAMPLES[`us-${code}`]) continue;
+  EXAMPLES[`us-${code}`] = {
+    caption: `Within a 20 minute bike ride of ${said}, very walkable`,
+    image,
+    search: {
+      targets: [newTarget({ id: "example", label, at: [lon, lat], modes: { cycle: 20 } })],
+      combine: "all",
+      filters: { deprivation: {}, walkability: 70 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  };
+}

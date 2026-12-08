@@ -208,3 +208,13 @@ REGIONS: dict[str, RegionConfig] = {
         currency="EUR",
     ),
 }
+
+# The states added on 2026-12-08: Redfin's market (the state's name, with hyphens) and the bounds of
+# the ring the state's data is clipped to (pipeline/hah/regions/us_<st>.py).
+STATES: dict[str, tuple[str, tuple[float, float, float, float]]] = {
+    "us-vt": ("vermont", (-74.07, 42.27, -70.83, 45.36)),
+}
+REGIONS.update({
+    id_: RegionConfig(id=id_, bbox=bbox, adapters=["redfin", "realtor", "rentcast"], redfin_market=market, currency="USD")
+    for id_, (market, bbox) in STATES.items()
+})

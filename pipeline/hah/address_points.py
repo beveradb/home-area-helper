@@ -233,6 +233,8 @@ def parse_rows(rows, schema: str, bbox: list[float], hold_out: dict[str, frozens
             number, street, city, code = _v(r, "NUMBER"), title(_v(r, "STREET")), title(_v(r, "CITY")), _v(r, "POSTCODE")
         if not number or not street or not any(ch.isdigit() for ch in number):
             continue
+        if not number.strip("0"):
+            continue  # "0 Colby Road": a parcel with no house yet (Vermont's file has thousands)
         out.append((street, number, city, code, round(lon, 5), round(lat, 5)))
     return out, held
 

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { REGIONS } from "../config";
 import { inRing } from "../coords";
-import { regionAt, searchElsewhere } from "./elsewhere";
+import { askRounds, namedRegions, regionAt, searchElsewhere } from "./elsewhere";
 
 const regions = [
   { id: "gb", name: "Great Britain", version: "v1", path: "gb/v1", bbox: [-8.7, 49.8, 1.8, 60.9] as [number, number, number, number] },
@@ -100,5 +100,58 @@ describe("other regions", () => {
     await searchElsewhere(regions, "us-sc", "waverley");
     expect(calls.filter((c) => c.endsWith("manifest.json"))).toHaveLength(1); // the manifest is fetched once
     expect(await searchElsewhere(regions, "us-sc", "nowhere at all")).toEqual([]);
+  });
+});
+
+describe("which other regions are asked, with every US state published", () => {
+  const box = (w: number, s: number): [number, number, number, number] => [w, s, w + 4, s + 3];
+  const state = (id: string, name: string, w: number, s: number) => ({ id, name, version: "v1", path: `${id}/v1`, bbox: box(w, s) });
+  // 30 made-up states in a row from west to east, and three real names among them
+  const row = Array.from({ length: 30 }, (_, i) => state(`us-${String.fromCharCode(97 + Math.floor(i / 26))}${String.fromCharCode(97 + (i % 26))}`, `State ${i}`, -120 + i * 1.5, 35));
+  const many = [
+    { id: "gb", name: "Great Britain", version: "v1", path: "gb/v1", bbox: [-8.7, 49.8, 1.8, 60.9] as [number, number, number, number] },
+    { id: "nl", name: "Netherlands", version: "v1", path: "nl/v1", bbox: [3.2, 50.7, 7.3, 53.7] as [number, number, number, number] },
+    ...row,
+    state("us-sc", "South Carolina", -83, 32),
+    state("us-in", "Indiana", -88, 38),
+    state("us-or", "Oregon", -124, 42),
+    state("us-va", "Virginia", -83, 36.5),
+    state("us-wv", "West Virginia", -82, 37.5),
+  ];
+
+  test("a state named in the query is asked first, alone", () => {
+    const ids = (q: string) => namedRegions(many, q).map((r) => r.id);
+    expect(ids("University of South Carolina")).toEqual(["us-sc"]);
+    expect(ids("1600 Main St, Columbia, SC 29201")).toEqual(["us-sc"]);
+    expect(ids("main st, columbia, sc")).toEqual(["us-sc"]);
+    expect(ids("West Virginia University")).toEqual(["us-va", "us-wv"]);
+    // two letters that are also words name nothing unless written as a state
+    expect(ids("a flat in or near the centre")).toEqual([]);
+    expect(ids("Portland, OR")).toEqual(["us-or"]);
+    expect(askRounds(many, "gb", "University of South Carolina")[0].map((r) => r.id)).toEqual(["us-sc"]);
+  });
+
+  test("otherwise other countries first, then this country's regions from the nearest out, in three rounds of eight", () => {
+    const rounds = askRounds(many, "us-sc", "waverley");
+    expect(rounds.map((r) => r.length)).toEqual([8, 8, 8]);
+    expect(rounds[0].slice(0, 2).map((r) => r.id)).toEqual(["gb", "nl"]);
+    // South Carolina's nearest neighbours here are Virginia and West Virginia
+    expect(rounds[0].map((r) => r.id)).toContain("us-va");
+    expect(rounds.flat().some((r) => r.id === "us-sc")).toBe(false);
+    // from Great Britain: the Netherlands and one state lead, never 37 states at once
+    const fromGb = askRounds(many, "gb", "waverley");
+    expect(fromGb[0][0].id).toBe("nl");
+    expect(fromGb.flat()).toHaveLength(24);
+  });
+
+  test("a few regions are all asked in one round, as before", () => {
+    expect(askRounds(regions, "us-sc", "waverley").map((r) => r.map((x) => x.id))).toEqual([["gb"]]);
+  });
+
+  test("it stops asking once the answer is no longer wanted", async () => {
+    const fetched = vi.fn(async () => ({ ok: false, status: 404, json: async () => null }) as Response);
+    vi.stubGlobal("fetch", fetched);
+    expect(await searchElsewhere(many, "gb", "zzzz", 3, () => false)).toEqual([]);
+    expect(fetched).not.toHaveBeenCalled();
   });
 });

@@ -89,6 +89,29 @@ describe("which region to show (the rules, in order)", () => {
   });
 });
 
+describe("many US states", () => {
+  const st = (code: string, name: string) => entry(`us-${code}`, name);
+  const states = [st("al", "Alabama"), st("az", "Arizona"), st("ca", "California"), st("co", "Colorado"), st("il", "Illinois"), st("in", "Indiana"), st("mi", "Michigan"), st("ny", "New York"), st("tx", "Texas")];
+
+  test("a US time zone means the most populous published state that keeps it, not the first by name", () => {
+    const guess = (tz: string, among = states) => guessRegion([gb, ...among], tz);
+    expect(guess("America/New_York")).toBe("us-ny");
+    expect(guess("America/Chicago")).toBe("us-tx");
+    expect(guess("America/Denver")).toBe("us-co");
+    expect(guess("America/Phoenix")).toBe("us-az");
+    expect(guess("America/Los_Angeles")).toBe("us-ca");
+    expect(guess("America/Detroit")).toBe("us-mi");
+    expect(guess("America/Indiana/Indianapolis")).toBe("us-in");
+    // Texas not published: the next most populous Central state
+    expect(guess("America/Chicago", states.filter((r) => r.id !== "us-tx"))).toBe("us-il");
+    // a zone none of whose states is published (Alaska), or not a US one: the first state by name
+    expect(guess("America/Anchorage")).toBe("us-al");
+    expect(guess("America/Toronto")).toBe("us-al");
+    // the list is by name whatever the guess
+    expect(orderRegions([gb, ...states], "us-tx").map((r) => r.id).slice(0, 3)).toEqual(["us-al", "us-az", "us-ca"]);
+  });
+});
+
 describe("loading", () => {
   test("the index, then one region's manifest from its versioned folder", async () => {
     const fetchFn = vi.fn(async (url: string) => ({

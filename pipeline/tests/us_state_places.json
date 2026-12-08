@@ -1,0 +1,179 @@
+{
+ "_comment": "For each state scaffolded by scripts/make_us_state.py: places [lon, lat] its area must hold (its own cities, and towns within about 25 miles over the line) and places it must leave out (cities 40 miles or more from the state, and other countries' cities). Chosen by hand, well clear of the 30-mile margin either way. Read by tests/test_us_more_states.py.",
+ "al": {
+  "in": {"Birmingham": [-86.80, 33.52], "Montgomery": [-86.30, 32.38], "Mobile": [-88.04, 30.69], "Huntsville": [-86.59, 34.73], "Columbus GA": [-84.99, 32.46], "Pensacola FL": [-87.22, 30.42], "Chattanooga TN": [-85.31, 35.05]},
+  "out": {"Atlanta": [-84.39, 33.75], "Jackson MS": [-90.18, 32.30], "Nashville": [-86.78, 36.16]}
+ },
+ "az": {
+  "in": {"Phoenix": [-112.07, 33.45], "Tucson": [-110.97, 32.22], "Flagstaff": [-111.65, 35.20], "Yuma": [-114.62, 32.69], "Needles CA": [-114.61, 34.85], "Gallup NM": [-108.74, 35.53], "St George UT": [-113.58, 37.10]},
+  "out": {"Albuquerque": [-106.65, 35.08], "San Diego": [-117.16, 32.72], "Hermosillo MX": [-110.97, 29.07]}
+ },
+ "ar": {
+  "in": {"Little Rock": [-92.29, 34.75], "Fayetteville": [-94.16, 36.06], "Jonesboro": [-90.70, 35.84], "Texarkana": [-94.04, 33.44], "Memphis TN": [-90.05, 35.15]},
+  "out": {"Dallas": [-96.80, 32.78], "Tulsa": [-95.99, 36.15], "Jackson MS": [-90.18, 32.30], "Springfield MO": [-93.29, 37.21]}
+ },
+ "co": {
+  "in": {"Denver": [-104.99, 39.74], "Colorado Springs": [-104.82, 38.83], "Grand Junction": [-108.55, 39.06], "Durango": [-107.88, 37.28], "Cheyenne WY": [-104.82, 41.14], "Farmington NM": [-108.21, 36.73], "Raton NM": [-104.44, 36.90]},
+  "out": {"Salt Lake City": [-111.89, 40.76], "Albuquerque": [-106.65, 35.08], "Santa Fe": [-105.94, 35.69], "Casper WY": [-106.31, 42.85]}
+ },
+ "ct": {
+  "in": {"Hartford": [-72.68, 41.76], "New Haven": [-72.93, 41.31], "Stamford": [-73.54, 41.05], "New London": [-72.10, 41.36], "Springfield MA": [-72.59, 42.10], "Providence RI": [-71.41, 41.82], "White Plains NY": [-73.76, 41.03]},
+  "out": {"Boston": [-71.06, 42.36], "Albany": [-73.75, 42.65], "Philadelphia": [-75.16, 39.95]}
+ },
+ "de": {
+  "in": {"Wilmington": [-75.55, 39.74], "Dover": [-75.52, 39.16], "Rehoboth Beach": [-75.08, 38.72], "Philadelphia PA": [-75.16, 39.95], "Salisbury MD": [-75.60, 38.36]},
+  "out": {"Baltimore": [-76.61, 39.29], "Washington DC": [-77.04, 38.91], "New York": [-74.00, 40.71]}
+ },
+ "dc": {
+  "in": {"The Capitol": [-77.01, 38.89], "Arlington VA": [-77.09, 38.88], "Bethesda MD": [-77.09, 38.98], "Annapolis MD": [-76.49, 38.98]},
+  "out": {"Richmond": [-77.44, 37.54], "Philadelphia": [-75.16, 39.95], "Hagerstown MD": [-77.72, 39.64]}
+ },
+ "fl": {
+  "in": {"Miami": [-80.19, 25.76], "Jacksonville": [-81.66, 30.33], "Tampa": [-82.46, 27.95], "Orlando": [-81.38, 28.54], "Pensacola": [-87.22, 30.42], "Key West": [-81.78, 24.56], "Tallahassee": [-84.28, 30.44], "Valdosta GA": [-83.28, 30.83], "Dothan AL": [-85.39, 31.22]},
+  "out": {"Savannah": [-81.10, 32.08], "Atlanta": [-84.39, 33.75], "New Orleans": [-90.07, 29.95], "Nassau BS": [-77.34, 25.05], "Havana CU": [-82.37, 23.11]}
+ },
+ "ga": {
+  "in": {"Atlanta": [-84.39, 33.75], "Savannah": [-81.10, 32.08], "Augusta": [-81.97, 33.47], "Columbus": [-84.99, 32.46], "Macon": [-83.63, 32.84], "Valdosta": [-83.28, 30.83], "Chattanooga TN": [-85.31, 35.05], "Aiken SC": [-81.72, 33.56], "Tallahassee FL": [-84.28, 30.44]},
+  "out": {"Birmingham": [-86.80, 33.52], "Charlotte": [-80.84, 35.23], "Orlando": [-81.38, 28.54], "Columbia SC": [-81.03, 34.00], "Knoxville": [-83.92, 35.96]}
+ },
+ "id": {
+  "in": {"Boise": [-116.20, 43.62], "Idaho Falls": [-112.03, 43.49], "Coeur d'Alene": [-116.78, 47.68], "Pocatello": [-112.45, 42.87], "Twin Falls": [-114.46, 42.56], "Spokane WA": [-117.43, 47.66], "Jackson WY": [-110.76, 43.48], "Logan UT": [-111.83, 41.74]},
+  "out": {"Salt Lake City": [-111.89, 40.76], "Seattle": [-122.33, 47.61], "Portland": [-122.68, 45.52], "Billings": [-108.50, 45.78], "Calgary CA": [-114.07, 51.05]}
+ },
+ "il": {
+  "in": {"Chicago": [-87.63, 41.88], "Springfield": [-89.65, 39.80], "Peoria": [-89.59, 40.69], "Rockford": [-89.09, 42.27], "Carbondale": [-89.22, 37.73], "St Louis MO": [-90.20, 38.63], "Gary IN": [-87.35, 41.59], "Davenport IA": [-90.58, 41.52], "Paducah KY": [-88.60, 37.08]},
+  "out": {"Indianapolis": [-86.16, 39.77], "Milwaukee": [-87.91, 43.04], "Des Moines": [-93.62, 41.59], "Memphis": [-90.05, 35.15], "Louisville": [-85.76, 38.25]}
+ },
+ "in": {
+  "in": {"Indianapolis": [-86.16, 39.77], "Fort Wayne": [-85.14, 41.08], "Evansville": [-87.57, 37.97], "South Bend": [-86.25, 41.68], "Bloomington": [-86.53, 39.17], "Louisville KY": [-85.76, 38.25], "Cincinnati OH": [-84.51, 39.10], "Chicago IL": [-87.63, 41.88]},
+  "out": {"Columbus OH": [-83.00, 39.96], "Detroit": [-83.05, 42.33], "St Louis": [-90.20, 38.63], "Lexington KY": [-84.50, 38.04], "Milwaukee": [-87.91, 43.04]}
+ },
+ "ia": {
+  "in": {"Des Moines": [-93.62, 41.59], "Cedar Rapids": [-91.67, 41.98], "Davenport": [-90.58, 41.52], "Sioux City": [-96.40, 42.50], "Iowa City": [-91.53, 41.66], "Omaha NE": [-95.93, 41.26], "Rock Island IL": [-90.58, 41.51], "Sioux Falls SD": [-96.73, 43.55]},
+  "out": {"Minneapolis": [-93.27, 44.98], "Kansas City": [-94.58, 39.10], "Chicago": [-87.63, 41.88], "Madison WI": [-89.40, 43.07], "Lincoln NE": [-96.70, 40.81]}
+ },
+ "ks": {
+  "in": {"Wichita": [-97.34, 37.69], "Topeka": [-95.68, 39.05], "Kansas City KS": [-94.63, 39.11], "Dodge City": [-100.02, 37.75], "Lawrence": [-95.24, 38.97], "Kansas City MO": [-94.58, 39.10], "Joplin MO": [-94.51, 37.08], "St Joseph MO": [-94.85, 39.77]},
+  "out": {"Oklahoma City": [-97.52, 35.47], "Tulsa": [-95.99, 36.15], "Omaha": [-95.93, 41.26], "Denver": [-104.99, 39.74], "Lincoln NE": [-96.70, 40.81], "Amarillo": [-101.83, 35.22]}
+ },
+ "ky": {
+  "in": {"Louisville": [-85.76, 38.25], "Lexington": [-84.50, 38.04], "Bowling Green": [-86.44, 36.99], "Paducah": [-88.60, 37.08], "Pikeville": [-82.52, 37.48], "Cincinnati OH": [-84.51, 39.10], "Evansville IN": [-87.57, 37.97], "Huntington WV": [-82.45, 38.42], "Clarksville TN": [-87.36, 36.53]},
+  "out": {"Indianapolis": [-86.16, 39.77], "Knoxville": [-83.92, 35.96], "Columbus OH": [-83.00, 39.96], "St Louis": [-90.20, 38.63], "Memphis": [-90.05, 35.15]}
+ },
+ "la": {
+  "in": {"New Orleans": [-90.07, 29.95], "Baton Rouge": [-91.19, 30.45], "Shreveport": [-93.75, 32.52], "Lafayette": [-92.02, 30.22], "Lake Charles": [-93.22, 30.23], "Monroe": [-92.12, 32.51], "Beaumont TX": [-94.10, 30.08], "Natchez MS": [-91.40, 31.56]},
+  "out": {"Houston": [-95.37, 29.76], "Jackson MS": [-90.18, 32.30], "Mobile": [-88.04, 30.69], "Little Rock": [-92.29, 34.75], "Dallas": [-96.80, 32.78]}
+ },
+ "me": {
+  "in": {"Portland": [-70.26, 43.66], "Bangor": [-68.77, 44.80], "Augusta": [-69.78, 44.31], "Presque Isle": [-68.01, 46.68], "Lewiston": [-70.21, 44.10], "Portsmouth NH": [-70.76, 43.07], "Conway NH": [-71.13, 43.98]},
+  "out": {"Boston": [-71.06, 42.36], "Burlington VT": [-73.21, 44.48], "Quebec City CA": [-71.21, 46.81], "Fredericton CA": [-66.64, 45.96], "Manchester NH": [-71.45, 42.99]}
+ },
+ "md": {
+  "in": {"Baltimore": [-76.61, 39.29], "Annapolis": [-76.49, 38.98], "Frederick": [-77.41, 39.41], "Salisbury": [-75.60, 38.36], "Cumberland": [-78.76, 39.65], "Ocean City": [-75.08, 38.34], "Washington DC": [-77.04, 38.91], "Wilmington DE": [-75.55, 39.74], "York PA": [-76.73, 39.96]},
+  "out": {"Philadelphia": [-75.16, 39.95], "Richmond": [-77.44, 37.54], "Pittsburgh": [-80.00, 40.44], "Norfolk": [-76.29, 36.85], "Harrisburg": [-76.88, 40.27]}
+ },
+ "ma": {
+  "in": {"Boston": [-71.06, 42.36], "Worcester": [-71.80, 42.26], "Springfield": [-72.59, 42.10], "Pittsfield": [-73.25, 42.45], "Provincetown": [-70.19, 42.05], "Nantucket": [-70.10, 41.28], "Providence RI": [-71.41, 41.82], "Nashua NH": [-71.46, 42.77], "Hartford CT": [-72.68, 41.76], "Albany NY": [-73.75, 42.65], "Brattleboro VT": [-72.56, 42.85]},
+  "out": {"Portland ME": [-70.26, 43.66], "New Haven CT": [-72.93, 41.31], "New York": [-74.00, 40.71], "Burlington VT": [-73.21, 44.48]}
+ },
+ "mi": {
+  "in": {"Detroit": [-83.05, 42.33], "Grand Rapids": [-85.67, 42.96], "Lansing": [-84.55, 42.73], "Marquette": [-87.40, 46.54], "Traverse City": [-85.62, 44.76], "Sault Ste Marie": [-84.35, 46.49], "Ann Arbor": [-83.74, 42.28], "Toledo OH": [-83.56, 41.65], "South Bend IN": [-86.25, 41.68]},
+  "out": {"Chicago": [-87.63, 41.88], "Cleveland": [-81.69, 41.50], "Milwaukee": [-87.91, 43.04], "Toronto CA": [-79.38, 43.65], "Green Bay WI": [-88.02, 44.51], "London CA": [-81.25, 42.98]}
+ },
+ "mn": {
+  "in": {"Minneapolis": [-93.27, 44.98], "Duluth": [-92.10, 46.79], "Rochester": [-92.46, 44.02], "St Cloud": [-94.16, 45.56], "Moorhead": [-96.77, 46.87], "International Falls": [-93.41, 48.60], "Fargo ND": [-96.79, 46.88], "Superior WI": [-92.10, 46.72], "La Crosse WI": [-91.24, 43.80], "Sioux Falls SD": [-96.73, 43.55]},
+  "out": {"Des Moines": [-93.62, 41.59], "Madison": [-89.40, 43.07], "Winnipeg CA": [-97.14, 49.90], "Bismarck": [-100.78, 46.81], "Eau Claire WI": [-91.50, 44.81]}
+ },
+ "ms": {
+  "in": {"Jackson": [-90.18, 32.30], "Gulfport": [-89.09, 30.37], "Hattiesburg": [-89.29, 31.33], "Tupelo": [-88.70, 34.26], "Southaven": [-90.01, 34.99], "Meridian": [-88.70, 32.36], "Memphis TN": [-90.05, 35.15], "Mobile AL": [-88.04, 30.69], "Slidell LA": [-89.78, 30.28]},
+  "out": {"Tuscaloosa AL": [-87.57, 33.21], "Birmingham": [-86.80, 33.52], "Little Rock": [-92.29, 34.75], "Baton Rouge": [-91.19, 30.45], "Montgomery": [-86.30, 32.38]}
+ },
+ "mo": {
+  "in": {"Kansas City": [-94.58, 39.10], "St Louis": [-90.20, 38.63], "Springfield": [-93.29, 37.21], "Columbia": [-92.33, 38.95], "Cape Girardeau": [-89.52, 37.31], "Joplin": [-94.51, 37.08], "Kansas City KS": [-94.63, 39.11], "East St Louis IL": [-90.15, 38.62]},
+  "out": {"Topeka": [-95.68, 39.05], "Memphis": [-90.05, 35.15], "Des Moines": [-93.62, 41.59], "Omaha": [-95.93, 41.26], "Little Rock": [-92.29, 34.75], "Springfield IL": [-89.65, 39.80]}
+ },
+ "mt": {
+  "in": {"Billings": [-108.50, 45.78], "Missoula": [-113.99, 46.87], "Great Falls": [-111.30, 47.50], "Bozeman": [-111.04, 45.68], "Helena": [-112.04, 46.59], "Kalispell": [-114.31, 48.20], "Williston ND": [-103.62, 48.15], "Sheridan WY": [-106.96, 44.80]},
+  "out": {"Spokane": [-117.43, 47.66], "Boise": [-116.20, 43.62], "Rapid City": [-103.23, 44.08], "Calgary CA": [-114.07, 51.05], "Idaho Falls": [-112.03, 43.49], "Bismarck": [-100.78, 46.81]}
+ },
+ "ne": {
+  "in": {"Omaha": [-95.93, 41.26], "Lincoln": [-96.70, 40.81], "Grand Island": [-98.34, 40.93], "Scottsbluff": [-103.67, 41.87], "North Platte": [-100.77, 41.14], "Council Bluffs IA": [-95.86, 41.26], "Sioux City IA": [-96.40, 42.50], "Yankton SD": [-97.40, 42.87]},
+  "out": {"Denver": [-104.99, 39.74], "Des Moines": [-93.62, 41.59], "Kansas City": [-94.58, 39.10], "Sioux Falls": [-96.73, 43.55], "Rapid City": [-103.23, 44.08], "Topeka": [-95.68, 39.05]}
+ },
+ "nv": {
+  "in": {"Las Vegas": [-115.14, 36.17], "Reno": [-119.81, 39.53], "Carson City": [-119.77, 39.16], "Elko": [-115.76, 40.83], "Laughlin": [-114.57, 35.17], "South Lake Tahoe CA": [-119.98, 38.94], "Bullhead City AZ": [-114.57, 35.14], "Wendover UT": [-114.04, 40.74]},
+  "out": {"Salt Lake City": [-111.89, 40.76], "Sacramento": [-121.49, 38.58], "Los Angeles": [-118.24, 34.05], "Phoenix": [-112.07, 33.45], "Boise": [-116.20, 43.62], "Fresno": [-119.79, 36.74]}
+ },
+ "nh": {
+  "in": {"Manchester": [-71.45, 42.99], "Concord": [-71.54, 43.21], "Portsmouth": [-70.76, 43.07], "Nashua": [-71.46, 42.77], "Berlin": [-71.18, 44.47], "Hanover": [-72.29, 43.70], "Lowell MA": [-71.32, 42.63], "Brattleboro VT": [-72.56, 42.85], "Kittery ME": [-70.74, 43.09]},
+  "out": {"Portland ME": [-70.26, 43.66], "Burlington VT": [-73.21, 44.48], "Hartford": [-72.68, 41.76], "Albany": [-73.75, 42.65], "Montreal CA": [-73.57, 45.50], "Providence": [-71.41, 41.82]}
+ },
+ "nj": {
+  "in": {"Newark": [-74.17, 40.74], "Trenton": [-74.76, 40.22], "Atlantic City": [-74.42, 39.36], "Camden": [-75.12, 39.93], "Cape May": [-74.91, 38.94], "New York City": [-74.00, 40.71], "Philadelphia PA": [-75.16, 39.95], "Wilmington DE": [-75.55, 39.74], "Allentown PA": [-75.47, 40.60], "Stamford CT": [-73.54, 41.05]},
+  "out": {"Baltimore": [-76.61, 39.29], "Hartford": [-72.68, 41.76], "Albany": [-73.75, 42.65], "Scranton": [-75.66, 41.41], "Harrisburg": [-76.88, 40.27]}
+ },
+ "nm": {
+  "in": {"Albuquerque": [-106.65, 35.08], "Santa Fe": [-105.94, 35.69], "Las Cruces": [-106.78, 32.32], "Roswell": [-104.52, 33.39], "Farmington": [-108.21, 36.73], "Gallup": [-108.74, 35.53], "El Paso TX": [-106.49, 31.76], "Trinidad CO": [-104.50, 37.17]},
+  "out": {"Amarillo": [-101.83, 35.22], "Lubbock": [-101.86, 33.58], "Tucson": [-110.97, 32.22], "Phoenix": [-112.07, 33.45], "Denver": [-104.99, 39.74], "Chihuahua MX": [-106.09, 28.63], "Midland TX": [-102.08, 32.00]}
+ },
+ "nd": {
+  "in": {"Fargo": [-96.79, 46.88], "Bismarck": [-100.78, 46.81], "Grand Forks": [-97.03, 47.93], "Minot": [-101.30, 48.23], "Williston": [-103.62, 48.15], "Moorhead MN": [-96.77, 46.87], "Sidney MT": [-104.16, 47.72]},
+  "out": {"Sioux Falls": [-96.73, 43.55], "Minneapolis": [-93.27, 44.98], "Winnipeg CA": [-97.14, 49.90], "Billings": [-108.50, 45.78], "Rapid City": [-103.23, 44.08], "Regina CA": [-104.62, 50.45], "Pierre SD": [-100.35, 44.37], "Duluth": [-92.10, 46.79]}
+ },
+ "oh": {
+  "in": {"Columbus": [-83.00, 39.96], "Cleveland": [-81.69, 41.50], "Cincinnati": [-84.51, 39.10], "Toledo": [-83.56, 41.65], "Dayton": [-84.19, 39.76], "Youngstown": [-80.65, 41.10], "Athens": [-82.10, 39.33], "Covington KY": [-84.51, 39.08], "Wheeling WV": [-80.72, 40.06], "Erie PA": [-80.09, 42.13], "Fort Wayne IN": [-85.14, 41.08]},
+  "out": {"Detroit": [-83.05, 42.33], "Indianapolis": [-86.16, 39.77], "Lexington KY": [-84.50, 38.04], "Charleston WV": [-81.63, 38.35], "Buffalo": [-78.88, 42.89], "Louisville": [-85.76, 38.25]}
+ },
+ "ok": {
+  "in": {"Oklahoma City": [-97.52, 35.47], "Tulsa": [-95.99, 36.15], "Lawton": [-98.39, 34.60], "Guymon": [-101.48, 36.68], "Enid": [-97.88, 36.40], "Fort Smith AR": [-94.40, 35.39], "Wichita Falls TX": [-98.49, 33.91], "Denison TX": [-96.54, 33.76], "Joplin MO": [-94.51, 37.08]},
+  "out": {"Dallas": [-96.80, 32.78], "Wichita KS": [-97.34, 37.69], "Amarillo": [-101.83, 35.22], "Little Rock": [-92.29, 34.75], "Springfield MO": [-93.29, 37.21], "Albuquerque": [-106.65, 35.08]}
+ },
+ "or": {
+  "in": {"Portland": [-122.68, 45.52], "Eugene": [-123.09, 44.05], "Salem": [-123.04, 44.94], "Bend": [-121.31, 44.06], "Medford": [-122.87, 42.33], "Pendleton": [-118.79, 45.67], "Vancouver WA": [-122.67, 45.63], "Walla Walla WA": [-118.34, 46.06], "Crescent City CA": [-124.20, 41.76]},
+  "out": {"Boise": [-116.20, 43.62], "Seattle": [-122.33, 47.61], "Redding CA": [-122.39, 40.59], "Reno": [-119.81, 39.53], "Yakima WA": [-120.51, 46.60], "Olympia WA": [-122.90, 47.04]}
+ },
+ "pa": {
+  "in": {"Philadelphia": [-75.16, 39.95], "Pittsburgh": [-80.00, 40.44], "Harrisburg": [-76.88, 40.27], "Erie": [-80.09, 42.13], "Scranton": [-75.66, 41.41], "State College": [-77.86, 40.79], "Trenton NJ": [-74.76, 40.22], "Wilmington DE": [-75.55, 39.74], "Youngstown OH": [-80.65, 41.10], "Binghamton NY": [-75.92, 42.10], "Morgantown WV": [-79.96, 39.63], "Hagerstown MD": [-77.72, 39.64]},
+  "out": {"New York City": [-74.00, 40.71], "Washington DC": [-77.04, 38.91], "Cleveland": [-81.69, 41.50], "Buffalo": [-78.88, 42.89], "Columbus": [-83.00, 39.96], "Atlantic City": [-74.42, 39.36]}
+ },
+ "ri": {
+  "in": {"Providence": [-71.41, 41.82], "Newport": [-71.31, 41.49], "Westerly": [-71.83, 41.38], "Woonsocket": [-71.51, 42.00], "Block Island": [-71.58, 41.17], "Fall River MA": [-71.16, 41.70], "New London CT": [-72.10, 41.36], "Worcester MA": [-71.80, 42.26]},
+  "out": {"Hartford": [-72.68, 41.76], "Springfield MA": [-72.59, 42.10], "New Haven": [-72.93, 41.31], "Portsmouth NH": [-70.76, 43.07], "Hyannis MA": [-70.28, 41.65], "New York": [-74.00, 40.71]}
+ },
+ "sd": {
+  "in": {"Sioux Falls": [-96.73, 43.55], "Rapid City": [-103.23, 44.08], "Pierre": [-100.35, 44.37], "Aberdeen": [-98.49, 45.46], "Brookings": [-96.80, 44.31], "Sioux City IA": [-96.40, 42.50], "Luverne MN": [-96.21, 43.65]},
+  "out": {"Omaha": [-95.93, 41.26], "Fargo": [-96.79, 46.88], "Bismarck": [-100.78, 46.81], "Minneapolis": [-93.27, 44.98], "Casper": [-106.31, 42.85], "Billings": [-108.50, 45.78], "Gillette WY": [-105.50, 44.29], "Scottsbluff NE": [-103.67, 41.87]}
+ },
+ "tn": {
+  "in": {"Nashville": [-86.78, 36.16], "Memphis": [-90.05, 35.15], "Knoxville": [-83.92, 35.96], "Chattanooga": [-85.31, 35.05], "Johnson City": [-82.35, 36.31], "Jackson": [-88.81, 35.61], "Southaven MS": [-90.01, 34.99], "Bristol VA": [-82.19, 36.60], "Huntsville AL": [-86.59, 34.73], "West Memphis AR": [-90.18, 35.15]},
+  "out": {"Atlanta": [-84.39, 33.75], "Birmingham": [-86.80, 33.52], "Louisville": [-85.76, 38.25], "Little Rock": [-92.29, 34.75], "Lexington KY": [-84.50, 38.04], "Charlotte": [-80.84, 35.23], "St Louis": [-90.20, 38.63]}
+ },
+ "ut": {
+  "in": {"Salt Lake City": [-111.89, 40.76], "Provo": [-111.66, 40.23], "Ogden": [-111.97, 41.22], "St George": [-113.58, 37.10], "Moab": [-109.55, 38.57], "Logan": [-111.83, 41.74], "Evanston WY": [-110.96, 41.27], "Mesquite NV": [-114.07, 36.80], "Page AZ": [-111.46, 36.91]},
+  "out": {"Las Vegas": [-115.14, 36.17], "Boise": [-116.20, 43.62], "Denver": [-104.99, 39.74], "Flagstaff": [-111.65, 35.20], "Pocatello": [-112.45, 42.87], "Rock Springs WY": [-109.22, 41.59], "Albuquerque": [-106.65, 35.08]}
+ },
+ "vt": {
+  "in": {"Burlington": [-73.21, 44.48], "Montpelier": [-72.58, 44.26], "Rutland": [-72.97, 43.61], "Brattleboro": [-72.56, 42.85], "St Johnsbury": [-72.02, 44.42], "Bennington": [-73.20, 42.88], "Plattsburgh NY": [-73.45, 44.70], "Lebanon NH": [-72.25, 43.64], "Keene NH": [-72.28, 42.93], "Greenfield MA": [-72.60, 42.59]},
+  "out": {"Montreal CA": [-73.57, 45.50], "Boston": [-71.06, 42.36], "Concord NH": [-71.54, 43.21], "Sherbrooke CA": [-71.89, 45.40], "Portland ME": [-70.26, 43.66], "Syracuse": [-76.15, 43.05], "Springfield MA": [-72.59, 42.10]}
+ },
+ "va": {
+  "in": {"Richmond": [-77.44, 37.54], "Virginia Beach": [-75.98, 36.85], "Roanoke": [-79.94, 37.27], "Arlington": [-77.09, 38.88], "Charlottesville": [-78.48, 38.03], "Bristol": [-82.19, 36.60], "Chincoteague": [-75.38, 37.93], "Winchester": [-78.16, 39.19], "Washington DC": [-77.04, 38.91], "Kingsport TN": [-82.56, 36.55], "Salisbury MD": [-75.60, 38.36], "Elizabeth City NC": [-76.25, 36.30]},
+  "out": {"Raleigh": [-78.64, 35.78], "Charleston WV": [-81.63, 38.35], "Philadelphia": [-75.16, 39.95], "Pittsburgh": [-80.00, 40.44], "Knoxville": [-83.92, 35.96], "Harrisburg": [-76.88, 40.27], "Dover DE": [-75.52, 39.16]}
+ },
+ "wa": {
+  "in": {"Seattle": [-122.33, 47.61], "Spokane": [-117.43, 47.66], "Tacoma": [-122.44, 47.25], "Vancouver": [-122.67, 45.63], "Bellingham": [-122.48, 48.75], "Yakima": [-120.51, 46.60], "Port Angeles": [-123.43, 48.12], "Portland OR": [-122.68, 45.52], "Coeur d'Alene ID": [-116.78, 47.68], "Lewiston ID": [-117.02, 46.42], "Pendleton OR": [-118.79, 45.67]},
+  "out": {"Vancouver CA": [-123.12, 49.28], "Salem OR": [-123.04, 44.94], "Boise": [-116.20, 43.62], "Missoula": [-113.99, 46.87], "Eugene": [-123.09, 44.05], "Kelowna CA": [-119.49, 49.89], "Bend OR": [-121.31, 44.06]}
+ },
+ "wv": {
+  "in": {"Charleston": [-81.63, 38.35], "Huntington": [-82.45, 38.42], "Morgantown": [-79.96, 39.63], "Wheeling": [-80.72, 40.06], "Martinsburg": [-77.96, 39.46], "Beckley": [-81.19, 37.78], "Bluefield": [-81.22, 37.27], "Winchester VA": [-78.16, 39.19], "Cumberland MD": [-78.76, 39.65], "Ashland KY": [-82.64, 38.48], "Marietta OH": [-81.45, 39.42], "Hagerstown MD": [-77.72, 39.64], "Blacksburg VA": [-80.41, 37.23]},
+  "out": {"Columbus OH": [-83.00, 39.96], "Richmond": [-77.44, 37.54], "Lexington KY": [-84.50, 38.04], "Baltimore": [-76.61, 39.29], "Cleveland": [-81.69, 41.50], "Charlotte": [-80.84, 35.23], "Washington DC": [-77.04, 38.91]}
+ },
+ "wi": {
+  "in": {"Milwaukee": [-87.91, 43.04], "Madison": [-89.40, 43.07], "Green Bay": [-88.02, 44.51], "Eau Claire": [-91.50, 44.81], "La Crosse": [-91.24, 43.80], "Superior": [-92.10, 46.72], "Duluth MN": [-92.10, 46.79], "Dubuque IA": [-90.66, 42.50], "Rockford IL": [-89.09, 42.27], "St Paul MN": [-93.09, 44.95]},
+  "out": {"Chicago": [-87.63, 41.88], "Marquette MI": [-87.40, 46.54], "Des Moines": [-93.62, 41.59], "Cedar Rapids": [-91.67, 41.98], "Grand Rapids MI": [-85.67, 42.96], "Thunder Bay CA": [-89.25, 48.38]}
+ },
+ "wy": {
+  "in": {"Cheyenne": [-104.82, 41.14], "Casper": [-106.31, 42.85], "Jackson": [-110.76, 43.48], "Laramie": [-105.59, 41.31], "Gillette": [-105.50, 44.29], "Rock Springs": [-109.22, 41.59], "Cody": [-109.06, 44.53], "Scottsbluff NE": [-103.67, 41.87], "Spearfish SD": [-103.86, 44.49], "Driggs ID": [-111.11, 43.72], "Red Lodge MT": [-109.25, 45.19]},
+  "out": {"Denver": [-104.99, 39.74], "Salt Lake City": [-111.89, 40.76], "Billings": [-108.50, 45.78], "Rapid City": [-103.23, 44.08], "Idaho Falls": [-112.03, 43.49], "Boulder CO": [-105.27, 40.01], "Bozeman": [-111.04, 45.68]}
+ }
+}

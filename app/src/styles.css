@@ -75,6 +75,10 @@ button:disabled { cursor: not-allowed; }
   border: 0; border-radius: var(--r-ctl); background: none; color: var(--action); font: inherit; font-weight: 700; cursor: pointer;
 }
 .back-countries:hover { background: var(--action-soft); }
+/* a long list of states: a box to find one by name, above the rows */
+.find-region { margin-bottom: 0.9rem; }
+.find-region input { width: 100%; }
+.find-none { color: var(--ink-2); font-size: var(--t2); margin: 0 0 0.6rem; }
 .now-tag { flex: none; padding: 0.15rem 0.6rem; border-radius: 999px; background: var(--card); color: var(--ink-2); font-size: var(--t1); font-weight: 700; }
 .keep-region { margin-top: 0.75rem; }
 .suggestions li.s-group { flex-direction: row; align-items: center; gap: 0.5rem; }

@@ -45,6 +45,8 @@ Sampling is seeded, so the same sources give the same corpus. Run from pipeline/
     uv run python scripts/make_search_corpus.py us-ny-reference
     uv run python scripts/make_search_corpus.py us-ca
     uv run python scripts/make_search_corpus.py us-ca-reference
+    uv run python scripts/make_search_corpus.py us-fl             # any other state (make_us_state.py)
+    uv run python scripts/make_search_corpus.py us-fl-reference
     uv run python scripts/make_search_corpus.py nl            # after `hah build nl` (its postcodes)
     uv run python scripts/make_search_corpus.py nl-reference
 
@@ -275,6 +277,8 @@ def us_addresses(rng: random.Random, ap, rows_csv: Path, abbr: str, src: str, n:
             if not city or not re.fullmatch(r"\d{5}", zip_):
                 continue
             number = nena_number(r)
+            if not number.strip("0"):
+                continue  # "0 Colby Rd": a parcel with no house, not an address anyone types
             unit = (r.get("Unit") or "").strip()
             unit = "" if unit == "null" else unit
             # a bare unit number is written "Apt 928" by Google
@@ -312,7 +316,7 @@ def us_zips(rng: random.Random, prefixes: range, n: int = 40) -> list[dict]:
     with zipfile.ZipFile(zips) as z:
         name = next(n for n in z.namelist() if n.endswith(".txt"))
         rows = [r for r in csv.reader(io.TextIOWrapper(z.open(name), encoding="utf-8"), delimiter="|")][1:]
-    mine = [r for r in rows if r[0].strip()[:3] in {f"{p}" for p in prefixes}]
+    mine = [r for r in rows if r[0].strip()[:3] in {f"{p:03d}" for p in prefixes}]
     return [{"q": r[0].strip(), "cat": "zip", "at": [round(float(r[-1].strip()), 5), round(float(r[-2].strip()), 5)], "km": 3.0,
              "src": "census-zcta-gazetteer"} for r in rng.sample(mine, min(n, len(mine)))]
 
@@ -457,6 +461,42 @@ def us_ca_reference() -> list[dict]:
     return us_addresses(random.Random(SEED), ADDRESS_POINTS, cache_dir() / ADDRESS_POINTS.source.key, "CA", "openaddresses-ca", statewide=True)
 
 
+#: The first three digits of each state's ZIP codes (USPS), for the states scaffolded by
+#: scripts/make_us_state.py. The five states above name theirs in their own functions.
+ZIP3 = {
+    "al": [range(350, 370)], "az": [range(850, 866)], "ar": [range(716, 730)], "co": [range(800, 817)],
+    "ct": [range(60, 70)], "de": [range(197, 200)], "dc": [range(200, 201), range(202, 206)],
+    "fl": [range(320, 350)], "ga": [range(300, 320), range(398, 400)], "id": [range(832, 839)],
+    "il": [range(600, 630)], "in": [range(460, 480)], "ia": [range(500, 529)], "ks": [range(660, 680)],
+    "ky": [range(400, 428)], "la": [range(700, 715)], "me": [range(39, 50)], "md": [range(206, 220)],
+    "ma": [range(10, 28)], "mi": [range(480, 500)], "mn": [range(550, 568)], "ms": [range(386, 398)],
+    "mo": [range(630, 659)], "mt": [range(590, 600)], "ne": [range(680, 694)], "nv": [range(889, 899)],
+    "nh": [range(30, 39)], "nj": [range(70, 90)], "nm": [range(870, 885)], "nd": [range(580, 589)],
+    "oh": [range(430, 460)], "ok": [range(730, 750)], "or": [range(970, 980)], "pa": [range(150, 197)],
+    "ri": [range(28, 30)], "sd": [range(570, 578)], "tn": [range(370, 386)], "ut": [range(840, 848)],
+    "vt": [range(50, 60)], "va": [range(201, 202), range(220, 247)], "wa": [range(980, 995)],
+    "wv": [range(247, 269)], "wi": [range(530, 550)], "wy": [range(820, 832)],
+}
+
+
+def us_state(st: str, statewide: bool = False) -> list[dict]:
+    """Any state scaffolded by scripts/make_us_state.py: OpenAddresses' sources for the state
+    (merged by make_openaddresses_csv.py) from the two counties its ``ADDRESS_POINTS.hold_out``
+    keeps out of the index, Census ZIP code centres, and places from the Census place gazetteer.
+    ``statewide``: 600 addresses from the counties whose points ARE in the index (reference/)."""
+    import importlib
+
+    from hah.sources import cache_dir
+
+    ap = importlib.import_module(f"hah.regions.us_{st}").ADDRESS_POINTS
+    rng = random.Random(SEED)
+    out = us_addresses(rng, ap, cache_dir() / ap.source.key, st.upper(), f"openaddresses-{st}", statewide=statewide)
+    if statewide:
+        return out
+    out += us_zips(rng, [p for r in ZIP3[st] for p in r])
+    return out + us_places(rng, st.upper(), {"town": 80, "cdp": 40})
+
+
 # ---- the Netherlands ----------------------------------------------------------------------------
 #: the BAG's held-out municipalities (regions/nl.py): CBS code -> name, as people write the town
 NL_HELD = {"0150": "Deventer", "1950": "Westerwolde"}
@@ -575,9 +615,16 @@ def nl_reference() -> list[dict]:
 
 def main() -> None:
     region = sys.argv[1] if len(sys.argv) > 1 else "gb"
-    cases = {"gb": gb, "us-sc": us_sc, "us-nc": us_nc, "us-nc-reference": us_nc_reference,
+    named = {"gb": gb, "us-sc": us_sc, "us-nc": us_nc, "us-nc-reference": us_nc_reference,
              "us-tx": us_tx, "us-tx-reference": us_tx_reference, "us-ny": us_ny, "us-ny-reference": us_ny_reference,
-             "us-ca": us_ca, "us-ca-reference": us_ca_reference, "nl": nl, "nl-reference": nl_reference}[region]()
+             "us-ca": us_ca, "us-ca-reference": us_ca_reference, "nl": nl, "nl-reference": nl_reference}
+    st = region.removeprefix("us-").removesuffix("-reference")
+    if region in named:
+        cases = named[region]()
+    elif region.startswith("us-") and st in ZIP3:
+        cases = us_state(st, statewide=region.endswith("-reference"))
+    else:
+        raise SystemExit(f"no corpus builder for {region!r}")
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / f"{region}.jsonl"
     if region.endswith("-reference"):
