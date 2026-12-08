@@ -81,6 +81,12 @@ through the area's portal link.
   Americas or the Netherlands, in which case they are asked. The question lists a country's regions together, by
   name; in the Americas the US states come first (the clock can't tell one state from another),
   and on Amsterdam time the Netherlands.
+- More countries since 2026-12-08, each one region with its own address, in English and
+  kilometres, each with public transport from its timetables: **New Zealand** (`/nz`: the
+  University of Auckland's Index of Multiple Deprivation 2023, overall and seven domains with
+  crime among them, ranked among New Zealand's neighbourhoods; homes on the site's map from
+  homes.co.nz). A clock in one of these countries puts it first in "Where are you looking?".
+  How each was chosen and built: `docs/DATA-SOURCES.md`, "Countries added on 2026-12-08".
 - The US states have no property-portal links (no US portal takes a drawn area in a link);
   their homes come from the site's own listings service and are shown on its map.
 - The Netherlands has both (since 2026-12-06): Funda links that carry the drawn area, and Funda
