@@ -1,7 +1,7 @@
 #!/bin/bash
 # Runs once on a homearea builder (EC2, Amazon Linux 2023), as its user data. `hah cloud`
 # (pipeline/hah/cloud.py) puts the run's settings above this line:
-#   RUN_ID BUCKET ECR AWS_REGION SHA MAX_HOURS CACHE_PREFIXES COMMANDS SAVE_OUT
+#   RUN_ID BUCKET ECR AWS_REGION SHA MAX_HOURS CACHE_PREFIXES COMMANDS SAVE_OUT FROM_RUN
 # It mounts the instance's NVMe, checks out the commit, gets the pipeline image (from ECR, or
 # builds and pushes it), syncs the source cache from S3, runs the commands in the image, then
 # saves the cache and pipeline/out back to S3 and powers off (the instance then terminates).
@@ -80,6 +80,17 @@ else
   aws s3 sync "s3://$BUCKET/cache/" /data/cache/ --only-show-errors
 fi
 du -sh /data/cache
+
+# --- an earlier run's build to carry on from (hah cloud run --from <run>: the next steps of a long build)
+if [ -n "${FROM_RUN:-}" ]; then
+  status restore
+  for from in $FROM_RUN; do  # several runs: each one's files laid over the last's
+    for key in $(aws s3 ls "s3://$BUCKET/out/$from/" | awk '{print $4}' | grep '\.tar\.zst$' | grep -v '^repo-files'); do
+      aws s3 cp "s3://$BUCKET/out/$from/$key" - --quiet | zstd -dcq | tar -x -C /data/out || { echo "couldn't restore $key from $from"; exit 1; }
+      echo "restored $key from run $from"
+    done
+  done
+fi
 
 # --- secrets: every /homearea/env/NAME parameter becomes NAME in the container
 aws ssm get-parameters-by-path --path /homearea/env/ --with-decryption --recursive --output json \
