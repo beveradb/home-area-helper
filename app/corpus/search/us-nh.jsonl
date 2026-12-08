@@ -1,0 +1,746 @@
+{"q": "21-29 Yell Rd", "cat": "address-street-only", "at": [-71.583, 44.55578], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "295 Randolph Hill Road", "cat": "address-street-only", "at": [-71.27267, 44.38743], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "31 Harrys Way", "cat": "address-street-only", "at": [-71.41213, 44.86767], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "64 Trask Road", "cat": "address-street-only", "at": [-71.53891, 44.85987], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "87 Maynesboro Street", "cat": "address-street-only", "at": [-71.16166, 44.48533], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "84 Sunset Ln", "cat": "address-street-only", "at": [-71.31475, 45.09881], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "109 Glenwood Dr", "cat": "address-street-only", "at": [-71.31103, 45.07567], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "7 Quarter Ln", "cat": "address-street-only", "at": [-71.3475, 45.05263], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "71 Munn Road", "cat": "address-street-only", "at": [-71.3555, 44.87884], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "255 Cedar Pond Drive", "cat": "address-street-only", "at": [-71.272, 44.59051], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "52 Newell Ln", "cat": "address-street-only", "at": [-71.66515, 44.34481], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "18 Woodside Dr", "cat": "address-street-only", "at": [-71.33705, 45.07261], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "120 Laurel Street", "cat": "address-street-only", "at": [-71.19017, 44.46665], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "38 Mountain View Rd", "cat": "address-street-only", "at": [-71.56956, 44.67484], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "876 Bungy Road", "cat": "address-street-only", "at": [-71.40541, 44.82545], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "15 Northside Road", "cat": "address-street-only", "at": [-71.40867, 44.60116], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "379 Haynes Road", "cat": "address-street-only", "at": [-71.36581, 44.97445], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "471 Forbush Avenue", "cat": "address-street-only", "at": [-71.16207, 44.46836], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "518 Us Rt 3", "cat": "address-street-only", "at": [-71.56509, 44.67031], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "105 Raycrest Drive", "cat": "address-street-only", "at": [-71.24803, 44.37882], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "810 Nh Route 145", "cat": "address-street-only", "at": [-71.40849, 45.04438], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "55 Dare Drive", "cat": "address-street-only", "at": [-71.3736, 44.86574], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "517-519 Goebel Street", "cat": "address-street-only", "at": [-71.17694, 44.46751], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "4 Nevers Lane", "cat": "address-street-only", "at": [-71.45367, 44.40667], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "557 Old East Rd", "cat": "address-street-only", "at": [-71.56725, 44.43413], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "409 Church Street", "cat": "address-street-only", "at": [-71.18324, 44.47913], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "48 Lynch Road", "cat": "address-street-only", "at": [-71.4351, 44.93412], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "1158 Nh Rt 16", "cat": "address-street-only", "at": [-71.22047, 44.66096], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "422 Us Rt 3", "cat": "address-street-only", "at": [-71.56738, 44.66355], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "580 Champlain Street", "cat": "address-street-only", "at": [-71.17497, 44.46849], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "21 Rheims Street", "cat": "address-street-only", "at": [-71.15981, 44.4825], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "17 Main St", "cat": "address-street-only", "at": [-71.61572, 44.37373], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "4 Rodrigue Street", "cat": "address-street-only", "at": [-71.52757, 44.99923], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "24 Lancaster Rd", "cat": "address-street-only", "at": [-71.60987, 44.37491], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "422 Church Street", "cat": "address-street-only", "at": [-71.18285, 44.47953], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "142 Forbes Hill Road", "cat": "address-street-only", "at": [-71.42263, 44.89871], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "39 Jefferson Rd", "cat": "address-street-only", "at": [-71.60777, 44.37307], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "67 Diamond Pond Road", "cat": "address-street-only", "at": [-71.3707, 44.88003], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "19 Leigh Lane", "cat": "address-street-only", "at": [-71.39323, 44.88806], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "57 Boudreau Lane", "cat": "address-street-only", "at": [-71.41114, 44.94363], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "66 Femia Drive", "cat": "address-street-only", "at": [-71.45729, 44.99103], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "36 Fuller Cove Rd", "cat": "address-street-only", "at": [-71.34559, 45.05438], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "829 Piper Hill Road", "cat": "address-street-only", "at": [-71.49481, 44.97167], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "345 Presidential Highway", "cat": "address-street-only", "at": [-71.50708, 44.43507], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "6 Littleton Rd", "cat": "address-street-only", "at": [-71.6121, 44.37244], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "412 River Rd", "cat": "address-street-only", "at": [-71.30454, 45.06068], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "16 Howland Dr", "cat": "address-street-only", "at": [-71.34878, 45.08389], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "95 Mason Drive", "cat": "address-street-only", "at": [-71.26683, 44.54689], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "837 Nh Route 145", "cat": "address-street-only", "at": [-71.40883, 45.05177], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "103 Deadwater Loop Road", "cat": "address-street-only", "at": [-71.37656, 45.02631], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "146 Fish Hatchery Road", "cat": "address-street-only", "at": [-71.45898, 44.90478], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "17 Bridge Street", "cat": "address-street-only", "at": [-71.49777, 44.89481], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "97 Elm Street", "cat": "address-street-only", "at": [-71.17583, 44.47593], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "23 Boudle Road", "cat": "address-street-only", "at": [-71.41641, 44.93875], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "1758 Halls Stream Rd", "cat": "address-street-only", "at": [-71.48725, 45.06009], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "292 Cloutier Drive", "cat": "address-street-only", "at": [-71.466, 44.64242], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "233 Denmark Street", "cat": "address-street-only", "at": [-71.17073, 44.48525], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "723 Presidential Highway", "cat": "address-street-only", "at": [-71.47663, 44.42176], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "851 Washington Street", "cat": "address-street-only", "at": [-71.53271, 44.99312], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "37 John Walker Road", "cat": "address-street-only", "at": [-71.47262, 44.35466], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "656 Sullivan Street", "cat": "address-street-only", "at": [-71.17068, 44.46906], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "162 Denmark Street", "cat": "address-street-only", "at": [-71.17025, 44.48368], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "69 Spruce Street", "cat": "address-street-only", "at": [-71.17718, 44.4765], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "132 Roaring Brook Road", "cat": "address-street-only", "at": [-71.37023, 44.86616], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "32 Smyth Street", "cat": "address-street-only", "at": [-71.17362, 44.47981], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "718 Reed Road", "cat": "address-street-only", "at": [-71.4052, 44.89797], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "57 Hilltop Drive", "cat": "address-street-only", "at": [-71.44912, 44.98884], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "68 Jasper Street", "cat": "address-street-only", "at": [-71.18442, 44.47867], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "114 Spruce Street", "cat": "address-street-only", "at": [-71.17585, 44.4762], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "38 Hebert Rd", "cat": "address-street-only", "at": [-71.56849, 44.67089], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "444 Burgess Street", "cat": "address-street-only", "at": [-71.1754, 44.46541], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "175 Durand Road", "cat": "address-street-only", "at": [-71.28565, 44.37458], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "287 Diamond Pond Road", "cat": "address-street-only", "at": [-71.35797, 44.89025], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "491 Stark Hwy", "cat": "address-street-only", "at": [-71.35945, 44.61745], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "462 Bog Rd", "cat": "address-street-only", "at": [-71.53651, 44.67802], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "38 Newell Ln", "cat": "address-street-only", "at": [-71.6654, 44.34564], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "48 Hyfield Lane", "cat": "address-street-only", "at": [-71.42716, 44.39727], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "60 Warick Way", "cat": "address-street-only", "at": [-71.34402, 45.09361], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "912 Main Street", "cat": "address-street-only", "at": [-71.17034, 44.47743], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "41 McMahon Dr", "cat": "address-street-only", "at": [-71.57526, 44.38868], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "1815 Riverside Drive", "cat": "address-street-only", "at": [-71.16338, 44.49263], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "187 Whipple Road", "cat": "address-street-only", "at": [-71.48785, 44.39437], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "20 Arthur Street", "cat": "address-street-only", "at": [-71.17945, 44.4783], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "538 Burgess Street", "cat": "address-street-only", "at": [-71.17449, 44.46737], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "33 Park Street", "cat": "address-street-only", "at": [-71.49271, 44.89636], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "13 Mossy Glen Way", "cat": "address-street-only", "at": [-71.27986, 44.37562], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "33 Couture Street", "cat": "address-street-only", "at": [-71.48969, 44.90457], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "21 Castle Drive", "cat": "address-street-only", "at": [-71.17264, 44.56236], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "364 East Side River Road", "cat": "address-street-only", "at": [-71.16422, 44.5506], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "412 Bailey Road", "cat": "address-street-only", "at": [-71.50032, 44.40114], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "60 Cedar Street", "cat": "address-street-only", "at": [-71.17746, 44.47684], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "683 Owls Head Highway", "cat": "address-street-only", "at": [-71.47607, 44.36069], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "9 Allen Court", "cat": "address-street-only", "at": [-71.53209, 44.9964], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "105 Camp Otter Rd", "cat": "address-street-only", "at": [-71.24185, 45.10873], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "147 Border View Dr", "cat": "address-street-only", "at": [-71.47794, 45.06024], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "466 Rockingham Street", "cat": "address-street-only", "at": [-71.17346, 44.46528], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "132 Hyfield Lane", "cat": "address-street-only", "at": [-71.42205, 44.39807], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "19 Gilson Rd", "cat": "address-street-only", "at": [-71.28678, 45.10485], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "35 Woodbury Cole Road", "cat": "address-street-only", "at": [-71.33328, 44.61341], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "55 Stoney Hill Road", "cat": "address-street-only", "at": [-71.43233, 44.89377], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "1217 Presidential Highway", "cat": "address-street-only", "at": [-71.43952, 44.40001], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "548 Titus Hill Road", "cat": "address-street-only", "at": [-71.45524, 44.87514], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "36 Plaisted Fork Road", "cat": "address-street-only", "at": [-71.48262, 44.42554], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "75 Rogers Pond Rd", "cat": "address-street-only", "at": [-71.35975, 45.09078], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "21 Achorn Hill Rd", "cat": "address-street-only", "at": [-71.65012, 44.43002], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "178 Sweden Street", "cat": "address-street-only", "at": [-71.16927, 44.48357], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "909 Jefferson Rd", "cat": "address-street-only", "at": [-71.54655, 44.40035], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "596 Us Route 3", "cat": "address-street-only", "at": [-71.56616, 44.80304], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "427 Presidential Highway", "cat": "address-street-only", "at": [-71.50103, 44.43065], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "8 Dewey Hill Road", "cat": "address-street-only", "at": [-71.32995, 44.62006], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "2369 Us Rt 3", "cat": "address-street-only", "at": [-71.59329, 44.76917], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "381 Muzzy Hill Road", "cat": "address-street-only", "at": [-71.28095, 44.59526], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "151 Main Street", "cat": "address-street-only", "at": [-71.18064, 44.47008], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "168 Old Mill Rd", "cat": "address-street-only", "at": [-71.62577, 44.74776], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "1408 Napert Street", "cat": "address-street-only", "at": [-71.16459, 44.47451], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "187 Ladd Road", "cat": "address-street-only", "at": [-71.4951, 44.95287], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "554 Sullivan Street", "cat": "address-street-only", "at": [-71.17155, 44.46717], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "351 Randolph Hill Road", "cat": "address-street-only", "at": [-71.27851, 44.38762], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "154 Parker Rd", "cat": "address-street-only", "at": [-71.63508, 44.36485], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "296 Bear Rock Road", "cat": "address-street-only", "at": [-71.38668, 44.90236], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "460 Milan Hill Road", "cat": "address-street-only", "at": [-71.22468, 44.57948], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "63 High Acres Road", "cat": "address-street-only", "at": [-71.28199, 44.38341], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "1676 Stark Hwy", "cat": "address-street-only", "at": [-71.44269, 44.60742], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "608 Bungy Road", "cat": "address-street-only", "at": [-71.39207, 44.84098], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "21 Main Street", "cat": "address-street-only", "at": [-71.53349, 44.99496], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "534 Back Lake Rd", "cat": "address-street-only", "at": [-71.36371, 45.0824], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "318 Champlain Street", "cat": "address-street-only", "at": [-71.17743, 44.46327], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "349 Hill Road", "cat": "address-street-only", "at": [-71.20511, 44.62795], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "309 North Road", "cat": "address-street-only", "at": [-71.48501, 44.43471], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "114 Philbrook Rd", "cat": "address-street-only", "at": [-71.3127, 45.07052], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "12 Randolph Hill Road", "cat": "address-street-only", "at": [-71.25352, 44.38041], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "188 Carlton Hill Road", "cat": "address-street-only", "at": [-71.43737, 44.87512], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "10 Metallak Rd", "cat": "address-street-only", "at": [-71.28117, 45.10019], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "282 North Road", "cat": "address-street-only", "at": [-71.48939, 44.43475], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "11 Coldbrook Road", "cat": "address-street-only", "at": [-71.29607, 44.37251], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "10 Otis St", "cat": "address-street-only", "at": [-71.61213, 44.37507], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "153 Noyes Road", "cat": "address-street-only", "at": [-71.41422, 44.94158], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "152 Grafton Street", "cat": "address-street-only", "at": [-71.17355, 44.4683], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "55 Route 145", "cat": "address-street-only", "at": [-71.48612, 44.90052], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "576 Hillside Avenue", "cat": "address-street-only", "at": [-71.17645, 44.48049], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "104 Moose Muck Rd", "cat": "address-street-only", "at": [-71.35272, 45.06854], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "134 Monty Road", "cat": "address-street-only", "at": [-71.18622, 44.46386], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "12 Route 145", "cat": "address-street-only", "at": [-71.48727, 44.89796], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "8 Perkins Place", "cat": "address-street-only", "at": [-71.17697, 44.47461], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "1096 Us Route 2", "cat": "address-street-only", "at": [-71.3445, 44.35843], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "85 Lancaster Rd", "cat": "address-street-only", "at": [-71.60841, 44.37901], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "50-52 Mason Street", "cat": "address-street-only", "at": [-71.18073, 44.47114], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "12 Coach Street", "cat": "address-street-only", "at": [-71.18985, 44.45832], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "17 Merrill Street", "cat": "address-street-only", "at": [-71.49329, 44.89654], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "64 Main St", "cat": "address-street-only", "at": [-71.62983, 44.75084], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "669 Fifth Avenue", "cat": "address-street-only", "at": [-71.19128, 44.47095], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "72 Kelsea Notch Road", "cat": "address-street-only", "at": [-71.38626, 44.84359], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "472 Burgess Street", "cat": "address-street-only", "at": [-71.17509, 44.46606], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "943 Presidential Highway", "cat": "address-street-only", "at": [-71.4583, 44.41501], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "200 Marshall Hill Road", "cat": "address-street-only", "at": [-71.43037, 44.84593], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "39 Lee Hill Road", "cat": "address-street-only", "at": [-71.43492, 44.62662], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "71 Elm St", "cat": "address-street-only", "at": [-71.61394, 44.37744], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "133 North Hill Road", "cat": "address-street-only", "at": [-71.42582, 44.96092], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "1923 North Main St", "cat": "address-street-only", "at": [-71.35984, 45.05081], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "57 Success Road", "cat": "address-street-only", "at": [-71.15796, 44.54427], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "272 Marshall Hill Road", "cat": "address-street-only", "at": [-71.43258, 44.83964], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "184 Jericho Road", "cat": "address-street-only", "at": [-71.21792, 44.49401], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "30 Highland St", "cat": "address-street-only", "at": [-71.61417, 44.37552], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "107 Jasper Street", "cat": "address-street-only", "at": [-71.18562, 44.47939], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "242 Noyes Road", "cat": "address-street-only", "at": [-71.40933, 44.93772], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "70 Williams Street", "cat": "address-street-only", "at": [-71.19254, 44.45049], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "900 Dalton Rd", "cat": "address-street-only", "at": [-71.68278, 44.42185], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "19 Lancaster Rd", "cat": "address-street-only", "at": [-71.61105, 44.37462], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "137 Back Lake Rd", "cat": "address-street-only", "at": [-71.38308, 45.06035], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "55 Pleasant Street", "cat": "address-street-only", "at": [-71.49144, 44.89413], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "27 Parsons Street", "cat": "address-street-only", "at": [-71.49475, 44.89313], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "102 Cedar Pond Drive", "cat": "address-street-only", "at": [-71.26599, 44.59095], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "58 Wildcat Dr", "cat": "address-street-only", "at": [-71.3597, 45.06842], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "234 Cloutiers Loop", "cat": "address-street-only", "at": [-71.30689, 45.11534], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "1087 Milan Road", "cat": "address-street-only", "at": [-71.19927, 44.59591], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "100 Elm St", "cat": "address-street-only", "at": [-71.61408, 44.3795], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "279 Bog Rd", "cat": "address-street-only", "at": [-71.53956, 44.66554], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "198 Boudle Road", "cat": "address-street-only", "at": [-71.40516, 44.92971], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "178 Ingerson Road", "cat": "address-street-only", "at": [-71.42636, 44.4018], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "3376 North Main St", "cat": "address-street-only", "at": [-71.27252, 45.10491], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "51 Choquette Dr", "cat": "address-street-only", "at": [-71.4895, 45.05074], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "19 Backiel Drive", "cat": "address-street-only", "at": [-71.31773, 44.9515], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "553 Piper Hill Road", "cat": "address-street-only", "at": [-71.49228, 44.95428], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "431 Goebel Street", "cat": "address-street-only", "at": [-71.17778, 44.46584], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "11 Maple St", "cat": "address-street-only", "at": [-71.60934, 44.37464], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "44 Stewart Young Rd", "cat": "address-street-only", "at": [-71.28794, 45.10489], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "12 Chickwolnepy Road", "cat": "address-street-only", "at": [-71.18402, 44.58931], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "625 Us Route 3", "cat": "address-street-only", "at": [-71.56744, 44.8052], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "109 Hillside Avenue", "cat": "address-street-only", "at": [-71.18393, 44.47389], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "390 Roy Road", "cat": "address-street-only", "at": [-71.30797, 44.95269], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "44 Parker Rd", "cat": "address-street-only", "at": [-71.63347, 44.35726], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "11 Horne Street", "cat": "address-street-only", "at": [-71.16564, 44.48276], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "1705 Us Rt 3", "cat": "address-street-only", "at": [-71.61841, 44.73573], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "41 Horan Road", "cat": "address-street-only", "at": [-71.53431, 44.44144], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "135 Grand Vista Drive", "cat": "address-street-only", "at": [-71.40344, 45.03838], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "12 Middle St", "cat": "address-street-only", "at": [-71.61073, 44.37591], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "843 Third Avenue", "cat": "address-street-only", "at": [-71.18771, 44.47378], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "631 Forest Lake Rd", "cat": "address-street-only", "at": [-71.67484, 44.3444], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "12 Stevens Hill Road", "cat": "address-street-only", "at": [-71.4578, 44.91345], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "31 Wight Street", "cat": "address-street-only", "at": [-71.18636, 44.471], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "1307 Presidential Highway", "cat": "address-street-only", "at": [-71.43069, 44.39737], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "15 Savage Farm Road", "cat": "address-street-only", "at": [-71.44359, 44.93551], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "149 Valley Road", "cat": "address-street-only", "at": [-71.425, 44.37304], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "440 Norway Street", "cat": "address-street-only", "at": [-71.16611, 44.48878], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "116 Raycrest Drive", "cat": "address-street-only", "at": [-71.24699, 44.3787], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "216 Stoddard Road", "cat": "address-street-only", "at": [-71.44347, 44.8156], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "124 Ridge Road", "cat": "address-street-only", "at": [-71.47714, 44.96199], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "174 Nh Route 145", "cat": "address-street-only", "at": [-71.41752, 45.00174], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "73 Hilltop Drive", "cat": "address-street-only", "at": [-71.44935, 44.98796], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "104 Titus Hill Road", "cat": "address-street-only", "at": [-71.48964, 44.88782], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "2017 Halls Stream Rd", "cat": "address-street-only", "at": [-71.48486, 45.0761], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "570 Goebel Street", "cat": "address-street-only", "at": [-71.17597, 44.46829], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "424 Willard Street", "cat": "address-street-only", "at": [-71.18518, 44.4783], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "10 Coy Road", "cat": "address-street-only", "at": [-71.3294, 44.60493], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "157 Hawkins Road", "cat": "address-street-only", "at": [-71.18912, 44.62574], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "103 Hollow Road", "cat": "address-street-only", "at": [-71.45387, 44.9417], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "424 Clarksville Pond Rd", "cat": "address-street-only", "at": [-71.37996, 44.99687], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "131 Old County Road", "cat": "address-street-only", "at": [-71.41436, 44.99143], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "409 Derrah Street", "cat": "address-street-only", "at": [-71.164, 44.47031], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "9 Harvey Brook Road", "cat": "address-street-only", "at": [-71.55085, 44.84716], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "1479 Main St", "cat": "address-street-only", "at": [-71.39967, 45.0547], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "05 Holton Park", "cat": "address-street-only", "at": [-71.57051, 44.4808], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "25 West Road", "cat": "address-street-only", "at": [-71.47667, 45.00195], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "46 Couture Street", "cat": "address-street-only", "at": [-71.48844, 44.90393], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "123 Wentworth Avenue", "cat": "address-street-only", "at": [-71.19199, 44.4528], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "9 Town Garage Road", "cat": "address-street-only", "at": [-71.43215, 44.60091], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "777 Bear Rock Road", "cat": "address-street-only", "at": [-71.37385, 44.9309], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "18 Lancaster Rd", "cat": "address-street-only", "at": [-71.61037, 44.37442], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "60 Mason Street", "cat": "address-street-only", "at": [-71.18095, 44.47131], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "913 Presidential Highway", "cat": "address-street-only", "at": [-71.46284, 44.41288], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "77 Nash Road", "cat": "address-street-only", "at": [-71.37282, 44.87316], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "23 Lakeview Estates Rd", "cat": "address-street-only", "at": [-71.29287, 45.10524], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "5 Wentworth Avenue", "cat": "address-street-only", "at": [-71.19216, 44.44967], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "40 Piper Hill Road", "cat": "address-street-only", "at": [-71.49187, 44.9202], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "77 Gadwah Ln", "cat": "address-street-only", "at": [-71.36161, 45.07254], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "997 Whitefield Rd", "cat": "address-street-only", "at": [-71.61593, 44.39104], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "82 Corliss Lane", "cat": "address-street-only", "at": [-71.48389, 44.90048], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "958 Faraway Rd", "cat": "address-street-only", "at": [-71.67477, 44.35612], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "25 Landry Street", "cat": "address-street-only", "at": [-71.17342, 44.48329], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "28 Alley Ln", "cat": "address-street-only", "at": [-71.60559, 44.39495], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "719 Newell Brook Road", "cat": "address-street-only", "at": [-71.23019, 44.69205], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "291 East Colebrook Road", "cat": "address-street-only", "at": [-71.41689, 44.89306], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "1138 Halls Stream Rd", "cat": "address-street-only", "at": [-71.49267, 45.02683], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "278 Nh Route 145", "cat": "address-street-only", "at": [-71.41449, 45.00747], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "86 Owens Road", "cat": "address-street-only", "at": [-71.45395, 44.97427], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "40 Smyth Street", "cat": "address-street-only", "at": [-71.17401, 44.48047], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "162 Ridge Road", "cat": "address-street-only", "at": [-71.47668, 44.95831], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "270 Muzzy Hill Road", "cat": "address-street-only", "at": [-71.27056, 44.59703], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "1683 Riverside Drive", "cat": "address-street-only", "at": [-71.16543, 44.48895], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "280 Norway Street", "cat": "address-street-only", "at": [-71.168, 44.48558], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "2894 North Main St", "cat": "address-street-only", "at": [-71.2996, 45.08758], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "76 Hagar Road", "cat": "address-street-only", "at": [-71.30506, 44.5792], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "6 Mountain View Lane", "cat": "address-street-only", "at": [-71.50418, 44.89845], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "301 Cloutiers Loop", "cat": "address-street-only", "at": [-71.31091, 45.11045], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "553 Paris Road", "cat": "address-street-only", "at": [-71.32472, 44.64022], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "50 Cloutiers Loop", "cat": "address-street-only", "at": [-71.31179, 45.10706], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "8 Rouleau Road", "cat": "address-street-only", "at": [-71.19055, 44.46814], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "237 Wight Street", "cat": "address-street-only", "at": [-71.1912, 44.47755], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "6 Theberge Rd", "cat": "address-street-only", "at": [-71.5535, 44.65716], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "52 Deschene Rd", "cat": "address-street-only", "at": [-71.34884, 45.08949], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "118 East Colebrook Road", "cat": "address-street-only", "at": [-71.43141, 44.8885], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "165 Us Route 3", "cat": "address-street-only", "at": [-71.5131, 44.95371], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "720 Marble Street", "cat": "address-street-only", "at": [-71.16486, 44.46974], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "137 Roaring Brook Road", "cat": "address-street-only", "at": [-71.36844, 44.8671], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "55 Route 26", "cat": "address-street-only", "at": [-71.48267, 44.89315], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "18 Laurel St", "cat": "address-street-only", "at": [-71.61804, 44.37293], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "18 Merrill Street", "cat": "address-street-only", "at": [-71.4937, 44.89615], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "40 Clover Ln", "cat": "address-street-only", "at": [-71.61859, 44.37081], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "95 Hilltop Dr", "cat": "address-street-only", "at": [-71.48849, 45.05538], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "104 Colby Street", "cat": "address-street-only", "at": [-71.50467, 44.89015], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "103 Pierce Rd", "cat": "address-street-only", "at": [-71.64239, 44.35597], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "26 Park St", "cat": "address-street-only", "at": [-71.6045, 44.37272], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "25 So. Jordan Hill Road", "cat": "address-street-only", "at": [-71.54967, 44.82974], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "600 Ingerson Road", "cat": "address-street-only", "at": [-71.41654, 44.3883], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "2213 Riverside Drive", "cat": "address-street-only", "at": [-71.16055, 44.51852], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "38 Morgan Dr", "cat": "address-street-only", "at": [-71.3535, 45.09527], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "68 Cates Hill Road", "cat": "address-street-only", "at": [-71.17964, 44.4938], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "108 Cotnoir Road", "cat": "address-street-only", "at": [-71.415, 44.88213], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "98 Jefferson Rd", "cat": "address-street-only", "at": [-71.60327, 44.3702], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "15 Backiel Drive", "cat": "address-street-only", "at": [-71.31781, 44.95184], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "57 Elm St", "cat": "address-street-only", "at": [-71.61355, 44.37669], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "87 Huggins Ln", "cat": "address-street-only", "at": [-71.33809, 45.05073], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "100 Jefferson Rd", "cat": "address-street-only", "at": [-71.60197, 44.37034], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "60 State Garage Road", "cat": "address-street-only", "at": [-71.20866, 44.59827], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "638 Rockingham Street", "cat": "address-street-only", "at": [-71.17176, 44.46888], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "68 Short Road", "cat": "address-street-only", "at": [-71.35645, 44.61199], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "68 Lancaster Rd", "cat": "address-street-only", "at": [-71.60635, 44.3771], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "46 Perry Road", "cat": "address-street-only", "at": [-71.41351, 44.8599], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "6 Half Ln", "cat": "address-street-only", "at": [-71.34695, 45.05255], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "89 Cushing Street", "cat": "address-street-only", "at": [-71.18214, 44.47121], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "302 Us Rt 3", "cat": "address-street-only", "at": [-71.56098, 44.65619], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "511 Piper Hill Road", "cat": "address-street-only", "at": [-71.49288, 44.95128], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "30 Union St", "cat": "address-street-only", "at": [-71.6104, 44.3713], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "138 Prospect Street", "cat": "address-street-only", "at": [-71.17794, 44.47504], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "602 Muzzy Hill Road", "cat": "address-street-only", "at": [-71.29922, 44.59681], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "520 Us Route 3", "cat": "address-street-only", "at": [-71.56663, 44.79841], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "909 West Milan Road", "cat": "address-street-only", "at": [-71.2985, 44.57807], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "28 Haynes Road", "cat": "address-street-only", "at": [-71.45383, 45.00693], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "1041 South Main St", "cat": "address-street-only", "at": [-71.43712, 45.04839], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "101 Enman Drive", "cat": "address-street-only", "at": [-71.46875, 44.3595], "km": 0.3, "src": "openaddresses-nh", "county": "Coos", "top": 5}
+{"q": "1307 Rte 120", "cat": "address-street-only", "at": [-72.2747, 43.51262], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "305 Washington Dr", "cat": "address-street-only", "at": [-72.05879, 43.17203], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "1694 George Hill Road", "cat": "address-street-only", "at": [-72.08223, 43.53625], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "41 Wilderness Park Rd", "cat": "address-street-only", "at": [-72.11685, 43.33639], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "42 Garnet St", "cat": "address-street-only", "at": [-72.07997, 43.38834], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "45 Woonsocket Ave", "cat": "address-street-only", "at": [-72.36107, 43.37109], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "33 Old Spring Drive", "cat": "address-street-only", "at": [-72.13512, 43.53238], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "179 Walker Road", "cat": "address-street-only", "at": [-72.15979, 43.52127], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "34 Cram Hill Rd", "cat": "address-street-only", "at": [-72.26072, 43.57196], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "124 East Mountain Road", "cat": "address-street-only", "at": [-72.15488, 43.35408], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "206 Harrington Rd", "cat": "address-street-only", "at": [-72.3043, 43.48314], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "10 Juniper Hill", "cat": "address-street-only", "at": [-72.32673, 43.3648], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "347 Pine Hill Rd", "cat": "address-street-only", "at": [-72.13676, 43.45344], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "329 Chellis Rd", "cat": "address-street-only", "at": [-72.23878, 43.56119], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "266 Springfield Road", "cat": "address-street-only", "at": [-72.13404, 43.39211], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "89 Black Hill Rd", "cat": "address-street-only", "at": [-72.32638, 43.5864], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "224 Garnet Hill Rd", "cat": "address-street-only", "at": [-72.0695, 43.40031], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "15 River View Road", "cat": "address-street-only", "at": [-72.18001, 43.32867], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "34 Fairway Drive", "cat": "address-street-only", "at": [-72.12023, 43.50405], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "462 Willow Brook Rd", "cat": "address-street-only", "at": [-72.28066, 43.57603], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "43 Alexander Avenue", "cat": "address-street-only", "at": [-72.17459, 43.33548], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "87 Thrasher Rd", "cat": "address-street-only", "at": [-72.36952, 43.51779], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "119 Cat Hole Rd", "cat": "address-street-only", "at": [-72.31288, 43.39272], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "92 Red Water Brook Rd", "cat": "address-street-only", "at": [-72.35926, 43.4008], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "118 South Hemlock Rd", "cat": "address-street-only", "at": [-72.37529, 43.23479], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "34 Greensward Drive", "cat": "address-street-only", "at": [-72.1218, 43.49533], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "64 Longwood Drive", "cat": "address-street-only", "at": [-72.12748, 43.4964], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "9 South Koski Rd", "cat": "address-street-only", "at": [-72.20897, 43.27864], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "513 Bradford Road", "cat": "address-street-only", "at": [-72.14709, 43.35714], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "105 Lake Ave", "cat": "address-street-only", "at": [-72.07541, 43.39003], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "9 Fox Run", "cat": "address-street-only", "at": [-72.10333, 43.51907], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "265 Prospect Hill Rd", "cat": "address-street-only", "at": [-72.0877, 43.44121], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "104 Bouldervale Rd", "cat": "address-street-only", "at": [-72.14203, 43.4684], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "338 Plains Rd", "cat": "address-street-only", "at": [-72.38193, 43.38968], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "141 Woodcrest", "cat": "address-street-only", "at": [-72.04336, 43.49162], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "173 Chellis Rd", "cat": "address-street-only", "at": [-72.25202, 43.55756], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "135 Gove Road", "cat": "address-street-only", "at": [-72.25276, 43.38369], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "19 Charles St", "cat": "address-street-only", "at": [-72.34198, 43.36272], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "8 Norman Ave", "cat": "address-street-only", "at": [-72.42826, 43.25596], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "60 Burma Rd", "cat": "address-street-only", "at": [-72.11168, 43.40722], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "216 Washington St", "cat": "address-street-only", "at": [-72.32585, 43.37113], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "22 Nel Mar Hgts", "cat": "address-street-only", "at": [-72.34078, 43.36077], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "64 Belknap Avenue", "cat": "address-street-only", "at": [-72.17893, 43.36555], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "86 Hayward Rd", "cat": "address-street-only", "at": [-72.3551, 43.52511], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "30 West Pass Rd", "cat": "address-street-only", "at": [-72.26743, 43.49635], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "342 Long Pond Road", "cat": "address-street-only", "at": [-72.15266, 43.18234], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "32 Methodist Hill Rd", "cat": "address-street-only", "at": [-72.22246, 43.57929], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "812 Rte 12A", "cat": "address-street-only", "at": [-72.34737, 43.55308], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "65 Pleasant St", "cat": "address-street-only", "at": [-72.3393, 43.37123], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "1445 Valley Rd", "cat": "address-street-only", "at": [-72.09089, 43.14115], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "3 Cedar St", "cat": "address-street-only", "at": [-72.3568, 43.3843], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "3 Auburn Brae", "cat": "address-street-only", "at": [-72.12516, 43.53574], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "54 Hayes Rd", "cat": "address-street-only", "at": [-72.14721, 43.15668], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "31 Sam Putnam Rd", "cat": "address-street-only", "at": [-72.36598, 43.23379], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "36 Walnut St", "cat": "address-street-only", "at": [-72.34139, 43.37156], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "402 South Main Street", "cat": "address-street-only", "at": [-72.16473, 43.34283], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "58 Top Of The World Road", "cat": "address-street-only", "at": [-72.14719, 43.52016], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "15 Whip-Poor-Will Walk", "cat": "address-street-only", "at": [-72.11171, 43.51623], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "4 Prospect Hill Rd", "cat": "address-street-only", "at": [-72.06769, 43.43212], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "83 South Main Street", "cat": "address-street-only", "at": [-72.17092, 43.36], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "42 Mac Avenue", "cat": "address-street-only", "at": [-72.18453, 43.32445], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "9 Bay Point Ln", "cat": "address-street-only", "at": [-72.06591, 43.3633], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "75 Chellis Rd", "cat": "address-street-only", "at": [-72.25564, 43.55131], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "67 Summer St", "cat": "address-street-only", "at": [-72.34105, 43.36913], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "794 John Stark Highway", "cat": "address-street-only", "at": [-72.24, 43.36368], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "87 Michael Ave", "cat": "address-street-only", "at": [-72.39777, 43.26474], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "28 West St", "cat": "address-street-only", "at": [-72.42728, 43.23441], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "49 Tehran Dr", "cat": "address-street-only", "at": [-72.37876, 43.30269], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "590 Chestnut St", "cat": "address-street-only", "at": [-72.30989, 43.3395], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "15 Canterbury Way", "cat": "address-street-only", "at": [-72.37078, 43.36289], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "86 Old Newport Rd", "cat": "address-street-only", "at": [-72.29552, 43.36701], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "51 Brookridge Drive", "cat": "address-street-only", "at": [-72.1041, 43.49965], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "18 Main St", "cat": "address-street-only", "at": [-72.2539, 43.54484], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "199 Winter St", "cat": "address-street-only", "at": [-72.32927, 43.38787], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "1400 No Hemlock Rd", "cat": "address-street-only", "at": [-72.37897, 43.24134], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "593 Pine Hill Rd", "cat": "address-street-only", "at": [-72.12896, 43.44564], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "9 Knob Hill", "cat": "address-street-only", "at": [-72.12489, 43.53194], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "5 Garden St", "cat": "address-street-only", "at": [-72.34173, 43.38252], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "25 Underhill Rd", "cat": "address-street-only", "at": [-72.27942, 43.517], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "89 Rawson Ridge", "cat": "address-street-only", "at": [-72.13962, 43.51589], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "602 Nh Route 10", "cat": "address-street-only", "at": [-72.19165, 43.21088], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "95 South Main Street", "cat": "address-street-only", "at": [-72.17073, 43.35955], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "18 Peck Rd", "cat": "address-street-only", "at": [-72.28105, 43.2697], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "46 Black Duck Spur", "cat": "address-street-only", "at": [-72.11256, 43.51793], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "3 Bellic St", "cat": "address-street-only", "at": [-72.32904, 43.38178], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "113 Pike Hill Road", "cat": "address-street-only", "at": [-72.192, 43.33462], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "37 Winter St", "cat": "address-street-only", "at": [-72.33263, 43.37765], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "429 Maple Street", "cat": "address-street-only", "at": [-72.14006, 43.36606], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "602 Route 103", "cat": "address-street-only", "at": [-72.09251, 43.34408], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "241 Morningside Ln", "cat": "address-street-only", "at": [-72.37094, 43.32375], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "441 Winter St", "cat": "address-street-only", "at": [-72.32359, 43.4035], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "264 Birch Dr (Rear)", "cat": "address-street-only", "at": [-72.41114, 43.2371], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "38 Greensward Drive", "cat": "address-street-only", "at": [-72.12012, 43.49296], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "137 Burkehaven Hill Rd", "cat": "address-street-only", "at": [-72.07341, 43.37969], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "124 Lake Ave", "cat": "address-street-only", "at": [-72.0733, 43.39017], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "118 Winn Hill Rd", "cat": "address-street-only", "at": [-72.09613, 43.37733], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "55 Red Hill Rd", "cat": "address-street-only", "at": [-72.23692, 43.55265], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "91 Chestnut Road", "cat": "address-street-only", "at": [-72.19433, 43.33872], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "3 Foster Pl", "cat": "address-street-only", "at": [-72.34848, 43.3641], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "39 Lake Ave", "cat": "address-street-only", "at": [-72.07807, 43.38576], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "358 Sugar River Dr", "cat": "address-street-only", "at": [-72.28538, 43.36087], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "122 So Main St", "cat": "address-street-only", "at": [-72.09416, 43.17348], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "283 Shad Hill Road", "cat": "address-street-only", "at": [-72.04137, 43.53186], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "658 Valley Rd", "cat": "address-street-only", "at": [-72.10369, 43.1587], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "57 Kinson Ln", "cat": "address-street-only", "at": [-72.4176, 43.23801], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "13-15 Walnut Street", "cat": "address-street-only", "at": [-72.17892, 43.37073], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "129 River St", "cat": "address-street-only", "at": [-72.42992, 43.23483], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "377 Bradford Road", "cat": "address-street-only", "at": [-72.15767, 43.36055], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "811 Unity Springs Rd", "cat": "address-street-only", "at": [-72.19462, 43.31489], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "18 Mann Ct", "cat": "address-street-only", "at": [-72.34659, 43.36573], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "117 Sunapee Street", "cat": "address-street-only", "at": [-72.1666, 43.36543], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "3 Clearwater Drive", "cat": "address-street-only", "at": [-72.10865, 43.50102], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "5 Bracketts Cir", "cat": "address-street-only", "at": [-72.42869, 43.25106], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "34 Blaisdell Road", "cat": "address-street-only", "at": [-72.15991, 43.34138], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "46 Belknap Avenue", "cat": "address-street-only", "at": [-72.17678, 43.36656], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "14 Prospect Hill Rd", "cat": "address-street-only", "at": [-72.06818, 43.43277], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "101 Olds Road", "cat": "address-street-only", "at": [-72.18253, 43.20875], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "288 Perkins Pond Rd", "cat": "address-street-only", "at": [-72.11919, 43.42206], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "24 Timmothy Rd", "cat": "address-street-only", "at": [-72.10857, 43.34912], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "271 River Rd", "cat": "address-street-only", "at": [-72.24035, 43.20957], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "96 Paris Ave", "cat": "address-street-only", "at": [-72.41975, 43.2309], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "236 Route 103", "cat": "address-street-only", "at": [-72.11968, 43.35786], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "51 Sullivan St", "cat": "address-street-only", "at": [-72.34119, 43.37353], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "15 Maple Dr", "cat": "address-street-only", "at": [-72.29814, 43.44933], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "72 Stewart Ave", "cat": "address-street-only", "at": [-72.2933, 43.35643], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "10 Rte 120", "cat": "address-street-only", "at": [-72.27829, 43.51163], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "23 Tengren Ave", "cat": "address-street-only", "at": [-72.36405, 43.35236], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "8 Dexter Hill Rd", "cat": "address-street-only", "at": [-72.32854, 43.3648], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "21 High Pond Road", "cat": "address-street-only", "at": [-72.13004, 43.53457], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "135 Old Marlow Rd", "cat": "address-street-only", "at": [-72.10401, 43.17837], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "17 Wedgewood Drive", "cat": "address-street-only", "at": [-72.117, 43.50848], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "58 Forest Rd", "cat": "address-street-only", "at": [-72.30795, 43.17251], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "45 Bright Slope Way", "cat": "address-street-only", "at": [-72.10815, 43.53337], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "14 Taft Rd", "cat": "address-street-only", "at": [-72.14923, 43.15767], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "162 Paget Rd", "cat": "address-street-only", "at": [-72.31127, 43.49132], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "22 Ridgewood Rd", "cat": "address-street-only", "at": [-72.06354, 43.40951], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "23 Wedgewood Drive", "cat": "address-street-only", "at": [-72.11649, 43.50924], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "84 Nightingale Lane", "cat": "address-street-only", "at": [-72.13142, 43.51696], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "31 Sunny Ln", "cat": "address-street-only", "at": [-72.08732, 43.41014], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "592 John Stark Highway", "cat": "address-street-only", "at": [-72.22435, 43.36117], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "19 Butternut Road", "cat": "address-street-only", "at": [-72.13128, 43.53184], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "2188 Valley Rd", "cat": "address-street-only", "at": [-72.08509, 43.13007], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "1351 Stoney Brook Road", "cat": "address-street-only", "at": [-72.10791, 43.45782], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "119 Old Newport Rd", "cat": "address-street-only", "at": [-72.29273, 43.36602], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "241 Bascom Road", "cat": "address-street-only", "at": [-72.19944, 43.34721], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "112 Lafayette St", "cat": "address-street-only", "at": [-72.35286, 43.37683], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "217 Cutts Road", "cat": "address-street-only", "at": [-72.21816, 43.34773], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "40 West Terrace St", "cat": "address-street-only", "at": [-72.34763, 43.3778], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "2 Syndicate Street", "cat": "address-street-only", "at": [-72.17957, 43.36898], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "92 Lamson Lane", "cat": "address-street-only", "at": [-72.03847, 43.48661], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "9 Swan Street", "cat": "address-street-only", "at": [-72.16719, 43.37487], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "18 Summer St", "cat": "address-street-only", "at": [-72.33785, 43.36833], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "13 Campus Street", "cat": "address-street-only", "at": [-72.17878, 43.36917], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "15 Croydon Turnpike", "cat": "address-street-only", "at": [-72.18775, 43.41578], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "33 Arch Rd", "cat": "address-street-only", "at": [-72.3601, 43.35725], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "31 Shore Road", "cat": "address-street-only", "at": [-72.12191, 43.53742], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "1958 George Hill Road", "cat": "address-street-only", "at": [-72.08369, 43.52994], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "90 Croydon Turnpike", "cat": "address-street-only", "at": [-72.18487, 43.41918], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "129 Lower Main St", "cat": "address-street-only", "at": [-72.09938, 43.38561], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "4 Megan Pl", "cat": "address-street-only", "at": [-72.36161, 43.39972], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "18 Borough Rd", "cat": "address-street-only", "at": [-72.37292, 43.30335], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "69 Ledge Rd", "cat": "address-street-only", "at": [-72.1519, 43.44584], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "18 Winding Wood Road", "cat": "address-street-only", "at": [-72.09974, 43.51377], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "313 Lake Ave", "cat": "address-street-only", "at": [-72.06856, 43.38038], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "50 Glenwood Road", "cat": "address-street-only", "at": [-72.09588, 43.50937], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "43 West Terrace St", "cat": "address-street-only", "at": [-72.34775, 43.37835], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "1662 Halfmoon Pd Rd", "cat": "address-street-only", "at": [-72.07632, 43.20567], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "32 Fifield Drive", "cat": "address-street-only", "at": [-72.16175, 43.23224], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "50 Harrington Rd", "cat": "address-street-only", "at": [-72.31702, 43.47644], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "47 Sweeney Rd", "cat": "address-street-only", "at": [-72.06739, 43.1446], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "31 School St", "cat": "address-street-only", "at": [-72.34103, 43.37154], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "134 New Province Rd", "cat": "address-street-only", "at": [-72.08916, 43.35308], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "17 Edgewood St", "cat": "address-street-only", "at": [-72.32758, 43.36743], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "51 Greensward Drive", "cat": "address-street-only", "at": [-72.11838, 43.49604], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "47 Fairbrother Ave", "cat": "address-street-only", "at": [-72.4309, 43.25761], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "116 Freeman Rd", "cat": "address-street-only", "at": [-72.37501, 43.52857], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "239 Stocker Pond Road", "cat": "address-street-only", "at": [-72.10777, 43.48353], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "321 Ladieu Rd", "cat": "address-street-only", "at": [-72.29242, 43.56821], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "2 Underhill Rd", "cat": "address-street-only", "at": [-72.27541, 43.51732], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "1 Ridge Rd", "cat": "address-street-only", "at": [-72.07123, 43.35957], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "1025 Main St Gm", "cat": "address-street-only", "at": [-72.06887, 43.4317], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "15 Pine Ave", "cat": "address-street-only", "at": [-72.37391, 43.36403], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "251 Quaker City Rd", "cat": "address-street-only", "at": [-72.34306, 43.25155], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "91 Rte 12A", "cat": "address-street-only", "at": [-72.33309, 43.59677], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "187 Claremont Rd", "cat": "address-street-only", "at": [-72.42504, 43.2458], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "21 Wedgewood Drive", "cat": "address-street-only", "at": [-72.11684, 43.5089], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "4 Samoset Rd", "cat": "address-street-only", "at": [-72.07649, 43.34923], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "34 North Shore Road", "cat": "address-street-only", "at": [-72.17291, 43.18309], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "17 Nichols Road", "cat": "address-street-only", "at": [-72.17115, 43.22448], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "390 Oak Street", "cat": "address-street-only", "at": [-72.19845, 43.38418], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "25 Hansen Chase Rd", "cat": "address-street-only", "at": [-72.09019, 43.34736], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "14 Karen Pl", "cat": "address-street-only", "at": [-72.36765, 43.39926], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "494 Highland Haven Rd", "cat": "address-street-only", "at": [-72.08674, 43.14989], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "9 Baynes Rd", "cat": "address-street-only", "at": [-72.26009, 43.54483], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "132 Pleasant St", "cat": "address-street-only", "at": [-72.33989, 43.36824], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "305 Hilliard Rd", "cat": "address-street-only", "at": [-72.26805, 43.20328], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "8 Spruce Street", "cat": "address-street-only", "at": [-72.17339, 43.37166], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "2 Samoset Rd", "cat": "address-street-only", "at": [-72.07633, 43.34897], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "33 Main St", "cat": "address-street-only", "at": [-72.42421, 43.24007], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "744 Hurd Pond Rd", "cat": "address-street-only", "at": [-72.18869, 43.28343], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "57 Old Kelleyville Road", "cat": "address-street-only", "at": [-72.21481, 43.38454], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "4 Blood Road", "cat": "address-street-only", "at": [-72.22165, 43.36234], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "40 Summit Road", "cat": "address-street-only", "at": [-72.16559, 43.3689], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "207 Washington St", "cat": "address-street-only", "at": [-72.32817, 43.37204], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "21 Kenyon St", "cat": "address-street-only", "at": [-72.36994, 43.36339], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "79 Bascom Road", "cat": "address-street-only", "at": [-72.18609, 43.34313], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "44 Front St", "cat": "address-street-only", "at": [-72.34846, 43.37714], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "170 Brown Hill Rd", "cat": "address-street-only", "at": [-72.07035, 43.41309], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "19 Fielding Pl", "cat": "address-street-only", "at": [-72.33704, 43.35005], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "22 Woodland Rd", "cat": "address-street-only", "at": [-72.06181, 43.41139], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "341 Cash St", "cat": "address-street-only", "at": [-72.1468, 43.43145], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "24 Mann Ct", "cat": "address-street-only", "at": [-72.34703, 43.36573], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "358 Bailey Rd", "cat": "address-street-only", "at": [-72.06685, 43.1412], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "368 Unity Road", "cat": "address-street-only", "at": [-72.18417, 43.33098], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "305 Route 10 South", "cat": "address-street-only", "at": [-72.13612, 43.49124], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "528 Old Acworth Stage Rd", "cat": "address-street-only", "at": [-72.39159, 43.24364], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "11 Center Of Town Rd", "cat": "address-street-only", "at": [-72.33942, 43.5374], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "12 Federal St", "cat": "address-street-only", "at": [-72.34592, 43.37922], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "875 Washington St", "cat": "address-street-only", "at": [-72.27294, 43.36539], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "67 2nd Nh Turnpike", "cat": "address-street-only", "at": [-72.30892, 43.32843], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "3 Horned Pout Drive", "cat": "address-street-only", "at": [-72.15075, 43.18976], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "137 Old County Rd", "cat": "address-street-only", "at": [-72.33995, 43.56954], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "18 Edgewood St", "cat": "address-street-only", "at": [-72.32807, 43.3671], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "5 Coffin Hill Road", "cat": "address-street-only", "at": [-72.2293, 43.25018], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "75 Elm St", "cat": "address-street-only", "at": [-72.42127, 43.23401], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "42A Burkehaven Hill Rd", "cat": "address-street-only", "at": [-72.08016, 43.38301], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "1017 Main Street", "cat": "address-street-only", "at": [-72.03316, 43.45071], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "38 Butternut Road", "cat": "address-street-only", "at": [-72.13156, 43.53496], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "26 Butternut Road", "cat": "address-street-only", "at": [-72.13044, 43.53321], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "104 Fernwood Point Rd", "cat": "address-street-only", "at": [-72.0594, 43.40472], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "238 Acworth Rd", "cat": "address-street-only", "at": [-72.40633, 43.23979], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "183 Maple Street", "cat": "address-street-only", "at": [-72.16119, 43.36374], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "126 Garnet Hill Rd", "cat": "address-street-only", "at": [-72.06472, 43.3953], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "112 Belknap Avenue", "cat": "address-street-only", "at": [-72.17913, 43.3646], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "37 Riverside Dr", "cat": "address-street-only", "at": [-72.12451, 43.37709], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "18 Maria St", "cat": "address-street-only", "at": [-72.3555, 43.38467], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "11 Gardner Bay Rd", "cat": "address-street-only", "at": [-72.07411, 43.40318], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "30 Littell Rd", "cat": "address-street-only", "at": [-72.36173, 43.50374], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "6 Forsyth Pl", "cat": "address-street-only", "at": [-72.36999, 43.38777], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "48 Longwood Drive", "cat": "address-street-only", "at": [-72.13051, 43.49647], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "70 Lake Ave", "cat": "address-street-only", "at": [-72.07628, 43.38614], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "8 Bessie Ave", "cat": "address-street-only", "at": [-72.36635, 43.36582], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "38 Keyes Hollow Road", "cat": "address-street-only", "at": [-72.21932, 43.26372], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "332 Four Corners Road", "cat": "address-street-only", "at": [-72.03961, 43.49239], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "524 John Stark Highway", "cat": "address-street-only", "at": [-72.21696, 43.35986], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "8 Forsyth Pl", "cat": "address-street-only", "at": [-72.3708, 43.38856], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "4 Pillsbury St", "cat": "address-street-only", "at": [-72.3472, 43.3793], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "250 Freeman Rd", "cat": "address-street-only", "at": [-72.37224, 43.53767], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "22 King Drive", "cat": "address-street-only", "at": [-72.29246, 43.53407], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "1 North Main Street", "cat": "address-street-only", "at": [-72.17456, 43.3665], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "79 Pillsbury Road", "cat": "address-street-only", "at": [-72.13862, 43.49432], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "171 Route 103", "cat": "address-street-only", "at": [-72.11966, 43.36197], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "25 Winter Street", "cat": "address-street-only", "at": [-72.17242, 43.36798], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "20 Northwest Ln", "cat": "address-street-only", "at": [-72.12247, 43.40882], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "224 Elm St", "cat": "address-street-only", "at": [-72.34307, 43.38516], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "60 Ironwood Dr", "cat": "address-street-only", "at": [-72.34374, 43.43474], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "5 Roseland Road", "cat": "address-street-only", "at": [-72.17968, 43.37375], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "31 Parsonage Rd", "cat": "address-street-only", "at": [-72.32039, 43.48042], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "75 Bean Rd", "cat": "address-street-only", "at": [-72.24711, 43.54209], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "13 Grandview St", "cat": "address-street-only", "at": [-72.34593, 43.38251], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "10 Lower Landing Mhp", "cat": "address-street-only", "at": [-72.42673, 43.23009], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "22 Fieldstone Dr", "cat": "address-street-only", "at": [-72.09541, 43.41901], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "8 Central Street", "cat": "address-street-only", "at": [-72.17204, 43.36389], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "12 Walnut St", "cat": "address-street-only", "at": [-72.3413, 43.37246], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "383 Sunapee Street", "cat": "address-street-only", "at": [-72.15291, 43.379], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "105 View Place", "cat": "address-street-only", "at": [-72.16614, 43.53086], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "63 Skijor Steppe Lower", "cat": "address-street-only", "at": [-72.07386, 43.40715], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "780 Washington Dr", "cat": "address-street-only", "at": [-72.05857, 43.18133], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "14 Greensward Drive", "cat": "address-street-only", "at": [-72.12158, 43.4989], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "75 Hanover St", "cat": "address-street-only", "at": [-72.33881, 43.37893], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "12-14 Maple Street", "cat": "address-street-only", "at": [-72.17065, 43.36239], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "1406 Rte 120", "cat": "address-street-only", "at": [-72.32681, 43.42699], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "80 Southbeach Dr", "cat": "address-street-only", "at": [-72.14957, 43.40857], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "14 Shorewood Estates Rd", "cat": "address-street-only", "at": [-72.25341, 43.27409], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "339 Maple Street", "cat": "address-street-only", "at": [-72.14844, 43.36615], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "29 Bellic St", "cat": "address-street-only", "at": [-72.3286, 43.38336], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "20 Edwin Ave", "cat": "address-street-only", "at": [-72.35152, 43.3578], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "21 Echo Valley Rd", "cat": "address-street-only", "at": [-72.26707, 43.18683], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "544 Bradford Road", "cat": "address-street-only", "at": [-72.14319, 43.35722], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "126 Top Of The World Road", "cat": "address-street-only", "at": [-72.14998, 43.51877], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "108 Youngs Hill Rd", "cat": "address-street-only", "at": [-72.1126, 43.37001], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "499 Morningside Ln", "cat": "address-street-only", "at": [-72.36994, 43.31673], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "58 Webster Road", "cat": "address-street-only", "at": [-72.14072, 43.34497], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "59 Brookridge Drive", "cat": "address-street-only", "at": [-72.10048, 43.4993], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "18 Leblanc Hill Lane", "cat": "address-street-only", "at": [-72.18602, 43.34725], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "104 Ashuelot Acre Rd", "cat": "address-street-only", "at": [-72.15865, 43.15402], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "13 Dane Ave", "cat": "address-street-only", "at": [-72.3213, 43.367], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "169 Meadowbrook Road", "cat": "address-street-only", "at": [-72.16096, 43.50673], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "15 Trout Lane", "cat": "address-street-only", "at": [-72.17396, 43.18251], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "590 Wheeler Rand Rd", "cat": "address-street-only", "at": [-72.38193, 43.30072], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "20 Spring Valley Drive", "cat": "address-street-only", "at": [-72.09644, 43.52982], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "100 Whitcher Road", "cat": "address-street-only", "at": [-72.20029, 43.35287], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "39 Ryder Corner Rd", "cat": "address-street-only", "at": [-72.10916, 43.39894], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "89 Harlakenden Dr", "cat": "address-street-only", "at": [-72.39277, 43.51692], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "271 Martin Rd", "cat": "address-street-only", "at": [-72.06771, 43.21145], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "260 Eastman Access Road", "cat": "address-street-only", "at": [-72.09352, 43.52428], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "62 Schoolhouse Road", "cat": "address-street-only", "at": [-72.14709, 43.3511], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "85 North St", "cat": "address-street-only", "at": [-72.33956, 43.3769], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "34 Main St", "cat": "address-street-only", "at": [-72.42571, 43.23987], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "405 Lovers Lane Rd", "cat": "address-street-only", "at": [-72.41845, 43.25991], "km": 0.3, "src": "openaddresses-nh", "county": "Sullivan", "top": 5}
+{"q": "03871", "cat": "zip", "at": [-70.77736, 42.98095], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03064", "cat": "zip", "at": [-71.47126, 42.78006], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03609", "cat": "zip", "at": [-72.44646, 43.14438], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03840", "cat": "zip", "at": [-70.84564, 43.0397], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03813", "cat": "zip", "at": [-71.06057, 44.12747], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03086", "cat": "zip", "at": [-71.7591, 42.83256], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03750", "cat": "zip", "at": [-72.18521, 43.72102], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03282", "cat": "zip", "at": [-71.92372, 43.85872], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03276", "cat": "zip", "at": [-71.576, 43.43103], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03830", "cat": "zip", "at": [-70.99176, 43.61645], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03882", "cat": "zip", "at": [-71.04191, 43.74673], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03445", "cat": "zip", "at": [-72.21449, 43.02047], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03046", "cat": "zip", "at": [-71.60748, 43.11247], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03262", "cat": "zip", "at": [-71.71445, 43.99989], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03820", "cat": "zip", "at": [-70.88362, 43.18636], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03033", "cat": "zip", "at": [-71.67567, 42.74926], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03766", "cat": "zip", "at": [-72.23478, 43.63249], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03242", "cat": "zip", "at": [-71.8312, 43.16941], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03231", "cat": "zip", "at": [-71.7541, 43.4509], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03218", "cat": "zip", "at": [-71.27266, 43.33757], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03101", "cat": "zip", "at": [-71.46611, 42.98903], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03838", "cat": "zip", "at": [-71.22172, 44.11025], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03221", "cat": "zip", "at": [-71.96024, 43.25813], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03602", "cat": "zip", "at": [-72.34757, 43.14083], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03856", "cat": "zip", "at": [-70.96795, 43.03851], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03844", "cat": "zip", "at": [-70.88624, 42.92481], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03581", "cat": "zip", "at": [-71.08712, 44.36717], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03886", "cat": "zip", "at": [-71.29607, 43.86404], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03841", "cat": "zip", "at": [-71.17343, 42.88337], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03833", "cat": "zip", "at": [-70.97968, 42.97878], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03076", "cat": "zip", "at": [-71.33707, 42.73099], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03779", "cat": "zip", "at": [-72.0011, 43.96184], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03872", "cat": "zip", "at": [-71.0435, 43.57061], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03853", "cat": "zip", "at": [-71.2885, 43.63188], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03862", "cat": "zip", "at": [-70.82944, 42.97993], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03062", "cat": "zip", "at": [-71.50118, 42.72232], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03785", "cat": "zip", "at": [-71.84656, 44.03592], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03561", "cat": "zip", "at": [-71.79553, 44.34283], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03835", "cat": "zip", "at": [-71.0625, 43.36692], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "03084", "cat": "zip", "at": [-71.87542, 42.82672], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "Dover", "cat": "town-bare", "at": [-70.88362, 43.18636], "km": 4.69, "src": "census-place-gazetteer", "top": 5}
+{"q": "Dover, NH", "cat": "town", "at": [-70.88362, 43.18636], "km": 4.69, "src": "census-place-gazetteer"}
+{"q": "Nashua", "cat": "town-bare", "at": [-71.49054, 42.74907], "km": 5.04, "src": "census-place-gazetteer", "top": 5}
+{"q": "Nashua, NH", "cat": "town", "at": [-71.49054, 42.74907], "km": 5.04, "src": "census-place-gazetteer"}
+{"q": "Berlin", "cat": "town-bare", "at": [-71.27712, 44.48433], "km": 7.11, "src": "census-place-gazetteer", "top": 5}
+{"q": "Berlin, NH", "cat": "town", "at": [-71.27712, 44.48433], "km": 7.11, "src": "census-place-gazetteer"}
+{"q": "Rochester", "cat": "town-bare", "at": [-70.97701, 43.29849], "km": 6.09, "src": "census-place-gazetteer", "top": 5}
+{"q": "Rochester, NH", "cat": "town", "at": [-70.97701, 43.29849], "km": 6.09, "src": "census-place-gazetteer"}
+{"q": "Claremont", "cat": "town-bare", "at": [-72.3345, 43.38647], "km": 5.96, "src": "census-place-gazetteer", "top": 5}
+{"q": "Claremont, NH", "cat": "town", "at": [-72.3345, 43.38647], "km": 5.96, "src": "census-place-gazetteer"}
+{"q": "Keene", "cat": "town-bare", "at": [-72.30688, 42.95384], "km": 5.53, "src": "census-place-gazetteer", "top": 5}
+{"q": "Keene, NH", "cat": "town", "at": [-72.30688, 42.95384], "km": 5.53, "src": "census-place-gazetteer"}
+{"q": "Franklin", "cat": "town-bare", "at": [-71.66989, 43.45392], "km": 4.76, "src": "census-place-gazetteer", "top": 5}
+{"q": "Franklin, NH", "cat": "town", "at": [-71.66989, 43.45392], "km": 4.76, "src": "census-place-gazetteer"}
+{"q": "Concord", "cat": "town-bare", "at": [-71.56125, 43.23249], "km": 7.26, "src": "census-place-gazetteer", "top": 5}
+{"q": "Concord, NH", "cat": "town", "at": [-71.56125, 43.23249], "km": 7.26, "src": "census-place-gazetteer"}
+{"q": "Portsmouth", "cat": "town-bare", "at": [-70.78035, 43.06059], "km": 3.59, "src": "census-place-gazetteer", "top": 5}
+{"q": "Portsmouth, NH", "cat": "town", "at": [-70.78035, 43.06059], "km": 3.59, "src": "census-place-gazetteer"}
+{"q": "Lebanon", "cat": "town-bare", "at": [-72.25384, 43.63543], "km": 5.76, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lebanon, NH", "cat": "town", "at": [-72.25384, 43.63543], "km": 5.76, "src": "census-place-gazetteer"}
+{"q": "Laconia", "cat": "town-bare", "at": [-71.48226, 43.57653], "km": 4.04, "src": "census-place-gazetteer", "top": 5}
+{"q": "Laconia, NH", "cat": "town", "at": [-71.48226, 43.57653], "km": 4.04, "src": "census-place-gazetteer"}
+{"q": "Manchester", "cat": "town-bare", "at": [-71.44413, 42.98494], "km": 5.22, "src": "census-place-gazetteer", "top": 5}
+{"q": "Manchester, NH", "cat": "town", "at": [-71.44413, 42.98494], "km": 5.22, "src": "census-place-gazetteer"}
+{"q": "Somersworth", "cat": "town-bare", "at": [-70.88794, 43.25348], "km": 2.84, "src": "census-place-gazetteer", "top": 5}
+{"q": "Somersworth, NH", "cat": "town", "at": [-70.88794, 43.25348], "km": 2.84, "src": "census-place-gazetteer"}
+{"q": "North Walpole", "cat": "cdp-bare", "at": [-72.44656, 43.14693], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "North Walpole, NH", "cat": "cdp", "at": [-72.44656, 43.14693], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Bethlehem", "cat": "cdp-bare", "at": [-71.68902, 44.27874], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bethlehem, NH", "cat": "cdp", "at": [-71.68902, 44.27874], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lancaster", "cat": "cdp-bare", "at": [-71.57422, 44.48862], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lancaster, NH", "cat": "cdp", "at": [-71.57422, 44.48862], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Bradford", "cat": "cdp-bare", "at": [-71.96182, 43.27171], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bradford, NH", "cat": "cdp", "at": [-71.96182, 43.27171], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Pittsfield", "cat": "cdp-bare", "at": [-71.33146, 43.30011], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Pittsfield, NH", "cat": "cdp", "at": [-71.33146, 43.30011], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Littleton", "cat": "cdp-bare", "at": [-71.76867, 44.3308], "km": 2.64, "src": "census-place-gazetteer", "top": 5}
+{"q": "Littleton, NH", "cat": "cdp", "at": [-71.76867, 44.3308], "km": 2.64, "src": "census-place-gazetteer"}
+{"q": "Hooksett", "cat": "cdp-bare", "at": [-71.4571, 43.09355], "km": 2.11, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hooksett, NH", "cat": "cdp", "at": [-71.4571, 43.09355], "km": 2.11, "src": "census-place-gazetteer"}
+{"q": "East Merrimack", "cat": "cdp-bare", "at": [-71.48106, 42.872], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "East Merrimack, NH", "cat": "cdp", "at": [-71.48106, 42.872], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Goffstown", "cat": "cdp-bare", "at": [-71.59822, 43.02273], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Goffstown, NH", "cat": "cdp", "at": [-71.59822, 43.02273], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Peterborough", "cat": "cdp-bare", "at": [-71.96111, 42.87724], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Peterborough, NH", "cat": "cdp", "at": [-71.96111, 42.87724], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Milton", "cat": "cdp-bare", "at": [-70.99237, 43.40296], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Milton, NH", "cat": "cdp", "at": [-70.99237, 43.40296], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hinsdale", "cat": "cdp-bare", "at": [-72.48789, 42.79215], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hinsdale, NH", "cat": "cdp", "at": [-72.48789, 42.79215], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Marlborough", "cat": "cdp-bare", "at": [-72.21167, 42.90497], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Marlborough, NH", "cat": "cdp", "at": [-72.21167, 42.90497], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Plainfield", "cat": "cdp-bare", "at": [-72.35364, 43.5345], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Plainfield, NH", "cat": "cdp", "at": [-72.35364, 43.5345], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Suncook", "cat": "cdp-bare", "at": [-71.45091, 43.13557], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Suncook, NH", "cat": "cdp", "at": [-71.45091, 43.13557], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Belmont", "cat": "cdp-bare", "at": [-71.47885, 43.43997], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Belmont, NH", "cat": "cdp", "at": [-71.47885, 43.43997], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hampton Beach", "cat": "cdp-bare", "at": [-70.81175, 42.91396], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hampton Beach, NH", "cat": "cdp", "at": [-70.81175, 42.91396], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "North Haverhill", "cat": "cdp-bare", "at": [-72.02233, 44.09449], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "North Haverhill, NH", "cat": "cdp", "at": [-72.02233, 44.09449], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Conway", "cat": "cdp-bare", "at": [-71.12036, 43.98665], "km": 2.41, "src": "census-place-gazetteer", "top": 5}
+{"q": "Conway, NH", "cat": "cdp", "at": [-71.12036, 43.98665], "km": 2.41, "src": "census-place-gazetteer"}
+{"q": "Woodsville", "cat": "cdp-bare", "at": [-72.02683, 44.14158], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Woodsville, NH", "cat": "cdp", "at": [-72.02683, 44.14158], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Londonderry", "cat": "cdp-bare", "at": [-71.36243, 42.8534], "km": 3.17, "src": "census-place-gazetteer", "top": 5}
+{"q": "Londonderry, NH", "cat": "cdp", "at": [-71.36243, 42.8534], "km": 3.17, "src": "census-place-gazetteer"}
+{"q": "Ashland", "cat": "cdp-bare", "at": [-71.63477, 43.69591], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Ashland, NH", "cat": "cdp", "at": [-71.63477, 43.69591], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Suissevale", "cat": "cdp-bare", "at": [-71.36352, 43.72254], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Suissevale, NH", "cat": "cdp", "at": [-71.36352, 43.72254], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hancock", "cat": "cdp-bare", "at": [-71.98005, 42.97456], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hancock, NH", "cat": "cdp", "at": [-71.98005, 42.97456], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Amherst", "cat": "cdp-bare", "at": [-71.62382, 42.86358], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Amherst, NH", "cat": "cdp", "at": [-71.62382, 42.86358], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Walpole", "cat": "cdp-bare", "at": [-72.4248, 43.07834], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Walpole, NH", "cat": "cdp", "at": [-72.4248, 43.07834], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Epping", "cat": "cdp-bare", "at": [-71.09841, 43.0349], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Epping, NH", "cat": "cdp", "at": [-71.09841, 43.0349], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Seabrook Beach", "cat": "cdp-bare", "at": [-70.82451, 42.88094], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Seabrook Beach, NH", "cat": "cdp", "at": [-70.82451, 42.88094], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Pinardville", "cat": "cdp-bare", "at": [-71.51348, 43.00127], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Pinardville, NH", "cat": "cdp", "at": [-71.51348, 43.00127], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lincoln", "cat": "cdp-bare", "at": [-71.67105, 44.06047], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lincoln, NH", "cat": "cdp", "at": [-71.67105, 44.06047], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Loudon", "cat": "cdp-bare", "at": [-71.46508, 43.28183], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Loudon, NH", "cat": "cdp", "at": [-71.46508, 43.28183], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Contoocook", "cat": "cdp-bare", "at": [-71.71313, 43.23067], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Contoocook, NH", "cat": "cdp", "at": [-71.71313, 43.23067], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "New London", "cat": "cdp-bare", "at": [-71.98614, 43.41574], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "New London, NH", "cat": "cdp", "at": [-71.98614, 43.41574], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "South Hooksett", "cat": "cdp-bare", "at": [-71.42684, 43.02777], "km": 2.35, "src": "census-place-gazetteer", "top": 5}
+{"q": "South Hooksett, NH", "cat": "cdp", "at": [-71.42684, 43.02777], "km": 2.35, "src": "census-place-gazetteer"}
+{"q": "North Conway", "cat": "cdp-bare", "at": [-71.11723, 44.03572], "km": 2.37, "src": "census-place-gazetteer", "top": 5}
+{"q": "North Conway, NH", "cat": "cdp", "at": [-71.11723, 44.03572], "km": 2.37, "src": "census-place-gazetteer"}
+{"q": "Mountain Lakes", "cat": "cdp-bare", "at": [-71.95776, 44.12471], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Mountain Lakes, NH", "cat": "cdp", "at": [-71.95776, 44.12471], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lisbon", "cat": "cdp-bare", "at": [-71.90963, 44.21175], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lisbon, NH", "cat": "cdp", "at": [-71.90963, 44.21175], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Jaffrey", "cat": "cdp-bare", "at": [-72.02344, 42.81135], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Jaffrey, NH", "cat": "cdp", "at": [-72.02344, 42.81135], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hudson", "cat": "cdp-bare", "at": [-71.43201, 42.76381], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hudson, NH", "cat": "cdp", "at": [-71.43201, 42.76381], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Tilton Northfield", "cat": "cdp-bare", "at": [-71.59264, 43.44453], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Tilton Northfield, NH", "cat": "cdp", "at": [-71.59264, 43.44453], "km": 2.0, "src": "census-place-gazetteer"}

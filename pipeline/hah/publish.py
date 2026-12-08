@@ -13,6 +13,7 @@ internally and needs byte-range requests).
 from __future__ import annotations
 
 import argparse
+import contextlib
 import datetime as dt
 import gzip
 import hashlib
@@ -22,6 +23,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 
 import requests
@@ -216,6 +218,47 @@ def publish(out_root: Path, region: str, version: str | None, *, prune: bool = T
     # flip the pointer. The list is read again first: an upload takes minutes, and another
     # session may have published a region meanwhile (two sessions added regions on 2026-12-08);
     # writing back the copy read before the upload would drop theirs.
+    with flip_lock():
+        keep = _flip(region, version, prefix, manifest, env)
+    if prune:
+        prune_versions(region, env, keep=keep)
+    if live_checks:
+        start_live_checks(f"published {prefix}")
+    else:
+        log.info("live checks not started (--no-live-checks): the deploy of the app that needs this data starts them")
+
+
+@contextlib.contextmanager
+def flip_lock():
+    """With HAH_PUBLISH_FLIP_LOCK=1, hold the sessions' shared lock (a folder, ``.publish.lock`` in
+    the data cache) only while regions.json is read and written back, so uploads by two sessions
+    can run side by side and only the switch waits its turn. Without it nothing is locked here:
+    a session that takes the lock itself around the whole publish (the first convention,
+    2026-12-08) must not set it, or it would wait for itself."""
+    if os.environ.get("HAH_PUBLISH_FLIP_LOCK") != "1":
+        yield
+        return
+    from .sources import cache_dir
+
+    lock = cache_dir() / ".publish.lock"
+    waited = 0
+    while True:
+        try:
+            lock.mkdir()
+            break
+        except FileExistsError:
+            if waited == 0:
+                log.info("waiting for %s (another session is publishing)", lock)
+            time.sleep(10)
+            waited += 10
+    try:
+        yield
+    finally:
+        lock.rmdir()
+
+
+def _flip(region: str, version: str, prefix: str, manifest: dict, env: dict) -> set[str]:
+    """Point regions.json at the new version; returns the versions to keep (this one and the last)."""
     index = read_index(env)
     entry = {"id": region, "name": manifest["name"], "version": version, "path": prefix, "bbox": manifest["bbox"],
              "publishedAt": dt.datetime.now(dt.UTC).isoformat(timespec="seconds")}
@@ -237,12 +280,7 @@ def publish(out_root: Path, region: str, version: str | None, *, prune: bool = T
         entry["previous"] = previous[0]["previous"]  # --force republish of the live version keeps rollback
     write_index(index, env)
     log.info("live: %s -> %s", region, prefix)
-    if prune:
-        prune_versions(region, env, keep={prefix, *(r["path"] for r in previous)})
-    if live_checks:
-        start_live_checks(f"published {prefix}")
-    else:
-        log.info("live checks not started (--no-live-checks): the deploy of the app that needs this data starts them")
+    return {prefix, *(r["path"] for r in previous)}
 
 
 def start_live_checks(reason: str) -> None:
