@@ -94,7 +94,15 @@ through the area's portal link.
   Statistics Norway, the only open small-area figure; every address from the national register;
   FINN.no links that carry the drawn area) and **Belgium** (`/be`: the middle tax declaration's
   income per statistical sector, from Statbel; addresses in Dutch, French and German from the
-  national register; Immoweb links that carry the drawn area). A clock in one of these countries puts it first in "Where are you looking?".
+  national register; Immoweb links that carry the drawn area). **Australia** (`/au`: the site's
+  own economic-hardship index from the 2021 census per SA1, with SEIFA's education and
+  occupation index, income and employment; every G-NAF address; homes on the site's map from
+  view.com.au, rents by the week); **Sweden** (`/se`: Statistics Sweden's socio-economic
+  ingredients per DeSO; rentals on the site's map from HomeQ; nothing yet for buying);
+  **Finland** (`/fi`: the site's own index from Statistics Finland's postcode-area figures;
+  homes on the site's map from Oikotie); **Iceland** (`/is`: the site's own index for the 205
+  census small areas; a rental link by map box; nothing yet for buying); **Luxembourg**
+  (`/lu`: salaries and unemployment per commune; athome.lu links that carry the drawn area). A clock in one of these countries puts it first in "Where are you looking?".
   How each was chosen and built: `docs/DATA-SOURCES.md`, "Countries added on 2026-12-08".
 - The US states have no property-portal links (no US portal takes a drawn area in a link);
   their homes come from the site's own listings service and are shown on its map.

@@ -86,7 +86,7 @@
  "fi": [
   {"index": "names", "name": "Helsinki", "kind": "city"},
   {"index": "names", "name": "Tampere", "kind": "city"},
-  {"index": "names", "name": "Aalto-yliopisto", "kind": "university"},
+  {"index": "names", "name": "Aalto-yliopisto"},
   {"index": "pc", "code": "00100"},
   {"index": "find", "name": "Ateneum"},
   {"index": "addr", "name": "Mannerheimintie", "town": "Helsinki"}

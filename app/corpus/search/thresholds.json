@@ -139,5 +139,20 @@
     "address-typed": 0.88,
     "village-bare": 0.95,
     "postcode": 0.98
+  },
+  "au": {
+    "all": 0.87,
+    "address-full": 0.8,
+    "address": 0.78,
+    "address-typed": 0.78,
+    "town-bare": 0.94,
+    "village-bare": 0.94,
+    "postcode": 0.98
+  },
+  "fi": {
+    "all": 0.94,
+    "town-bare": 0.95,
+    "village-bare": 0.91,
+    "postcode": 0.98
   }
 }

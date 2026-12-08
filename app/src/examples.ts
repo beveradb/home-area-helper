@@ -13,6 +13,8 @@ import nyu from "./assets/example-us-ny.jpg";
 import berkeley from "./assets/example-us-ca.jpg";
 import utrecht from "./assets/example-nl.jpg";
 import auckland from "./assets/example-nz.jpg";
+import helsinki from "./assets/example-fi.jpg";
+import sydney from "./assets/example-au.jpg";
 import luxembourg from "./assets/example-lu.jpg";
 import stockholm from "./assets/example-se.jpg";
 import reykjavik from "./assets/example-isl.jpg";
@@ -180,6 +182,28 @@ export const EXAMPLES: Record<string, Example> = {
       targets: [newTarget({ id: "example", label: "Gare de Luxembourg", at: [6.1342, 49.5999], modes: { cycle: 20 } })],
       combine: "all",
       filters: { deprivation: {}, walkability: 0 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
+  au: {
+    caption: "Within a 20 minute cycle of the University of Sydney, in the lower half for hardship",
+    image: sydney,
+    search: {
+      targets: [newTarget({ id: "example", label: "The University of Sydney", at: [151.188, -33.8889], modes: { cycle: 20 } })],
+      combine: "all",
+      filters: { deprivation: { overall: 6 }, walkability: 0 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
+  fi: {
+    caption: "Within a 20 minute cycle of Helsinki Central Station, in the lower half for hardship",
+    image: helsinki,
+    search: {
+      targets: [newTarget({ id: "example", label: "Helsingin päärautatieasema", at: [24.9414, 60.1719], modes: { cycle: 20 } })],
+      combine: "all",
+      filters: { deprivation: { overall: 6 }, walkability: 0 },
       area: null,
       prefs: { ...DEFAULT_PREFS },
     },

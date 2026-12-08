@@ -148,6 +148,36 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 | [BeST Address (BOSA)](#belgium-be) | be | address points, postcode points, the held-out answer key | in use (2026-12-08) | "Creative Commons 4.0 Attribution"; yes |
 | [GTFS.be national feed](#belgium-be) | be | public transport: SNCB/NMBS, De Lijn, TEC, STIB in one feed | in use (2026-12-08) | its own licence: any use, journey planning included; not for a database competing with the publisher's |
 | [Immoweb](#belgium-be) | be | homes: links that carry the drawn area | link in use (2026-12-08); listings on our map not built | terms not read |
+| [ABS Census 2021 DataPack, SA1](#australia-au) | au | our "Economic hardship" index, income and employment, per SA1 | in use (2026-12-08) | CC BY 4.0; yes |
+| [SEIFA 2021, ABS](#australia-au) | au | the Index of Education and Occupation as the education indicator; IRSAD's score to validate our index (Spearman 0.90) | in use in part (2026-12-08): IRSD, IRSAD and IER rejected (disability, one-parent families, separated or divorced, lone-person households and poor English inside single scores) | CC BY 4.0; yes |
+| [ASGS Edition 3 SA1 boundaries, ABS](#australia-au) | au | zone shapes | in use (2026-12-08) | CC BY 4.0; yes |
+| [G-NAF, Geoscape Australia](#australia-au) | au | address points, postcode points, the held-out answer key | in use (2026-12-08) | Open G-NAF End User Licence Agreement (CC BY 4.0 terms plus a restriction on compiling mailing lists); yes |
+| [Australia's state GTFS feeds](#australia-au) | au | public transport: a feed per state or operator, each read on its own clock | in use (2026-12-08); Hobart's file has expired and Canberra's buses need a key | "Creative Commons Attribution" (New South Wales), CC BY 4.0 (Victoria, Queensland, Canberra light rail); the rest not stated or not read |
+| [view.com.au](#australia-au) | au | homes for sale and to rent (listings service), and box links | in use (listings 0.9.0) | terms not read; the rung 2 decision |
+| [realestate.com.au, Domain](#australia-au) | au | homes | refused plain requests (429; 403); Domain's API needs an approved account | not read |
+| [SCB DeSO tables `TAB6685`, `TAB6534`, `TAB6680`](#sweden-se) | se | neighbourhood measure: SCB's socio-economic index worked out per DeSO, with income, education and employment | in use (2026-12-08) | CC0; credited |
+| [SCB socio-economic index per RegSO, `TAB6586`](#sweden-se) | se | the official index; used as the check (0.997) | check only: areas twice the size | CC0 |
+| [SCB DeSO 2025 boundaries](#sweden-se) | se | zone shapes; RegSO names | in use (2026-12-08) | CC0; credited |
+| [Lantmäteriet Belägenhetsadress](#sweden-se) | se | address points | not used: needs a Geotorget account and a legal review (files answer 401) | `CC-BY-4.0` in its STAC catalogue, under terms for personal data |
+| [GeoNames postal codes, `SE`](#sweden-se) | se | postcode points (18,887 codes at 1,613 points) | in use (2026-12-08) | CC BY 4.0; yes, credited |
+| [Samtrafiken GTFS Sverige 2](#sweden-se) | se | public transport: every operator in one feed | in use (2026-12-08) | CC0 1.0 |
+| [GTFS Sweden 3, GTFS Regional](#sweden-se) | se | public transport with platforms | not used: need a key (403 without one) | not read |
+| [HomeQ](#sweden-se) | se | homes to rent (listings service), and a box link | in use (listings 0.9.0) | terms not read; the rung 2 decision |
+| [Hemnet, Booli; Qasa](#sweden-se) | se | homes for sale; second-hand rentals | refused plain requests (403; 429); going round needs the owner's yes | not read |
+| [Statistics Iceland Census 2021 by smásvæði](#iceland-isl) | isl | our "Economic hardship" index, income, education and employment, per small area | in use (2026-12-08) | CC BY 4.0; yes |
+| [Statistics Iceland smásvæði 2021](#iceland-isl) | isl | zone shapes | in use (2026-12-08) | "No conditions apply to access and use"; credited |
+| [Staðfangaskrá (HMS)](#iceland-isl) | isl | address points in both case forms, postcode points, the held-out answer key | in use (2026-12-08) | Iceland's government open licence (modelled on the UK OGL v3); yes |
+| [Byggðastofnun postcode table](#iceland-isl) | isl | the town of each postcode | in use (2026-12-08) | free to copy, reuse and publish; credited |
+| [GeoNames postal codes, `IS`](#iceland-isl) | isl | postcode points | rejected: 82 distinct points for 195 rows | CC BY 4.0 |
+| [Strætó GTFS](#iceland-isl) | isl | public transport: the capital's, the country's, Akureyri's and Reykjanesbær's buses | in use (2026-12-08) | Strætó's open data licence (modelled on the UK OGL); yes |
+| [Igloo (myigloo.is)](#iceland-isl) | isl | homes to rent: a box link | link in use (2026-12-08); listings on our map not built | terms not read |
+| [fasteignir.visir.is; mbl.is](#iceland-isl) | isl | homes for sale | not used: postcode lists only, no coordinates; mbl.is refused (403) | not read |
+| [STATEC commune tables `DF_C1600`, `DF_X026`](#luxembourg-lu) | lu | our "Economic hardship" index, salaries and employment, per commune | in use (2026-12-08) | CC0 as catalogued on data.public.lu; credited |
+| [STATEC indice socio-économique 2017](#luxembourg-lu) | lu | index candidate | rejected: single-parent households among its ingredients; values only in a PDF | reproduction allowed with the source cited |
+| [ACT Limites administratives](#luxembourg-lu) | lu | zone shapes (communes) | in use (2026-12-08) | CC0; credited |
+| [ACT BD-Adresses](#luxembourg-lu) | lu | address points, postcode points, the held-out answer key | in use (2026-12-08) | CC0; credited |
+| [Luxembourg national GTFS](#luxembourg-lu) | lu | public transport: trains, tram and every bus network in one feed | in use (2026-12-08) | CC BY as catalogued on data.public.lu |
+| [athome.lu](#luxembourg-lu) | lu | homes: links that carry the drawn area | link in use (2026-12-08); listings on our map not built | terms not read |
 
 ---
 
@@ -1925,6 +1955,822 @@ tried on 2026-12-08:
   `geoShape` polyline, but two direct tests returned no results: its URL shape is unverified.
   Immovlan and Realo have box or bounds fields in their pages; the parameters are unverified.
 
+### Australia (`au`)
+
+The six states, the Northern Territory and the ACT as one region, in a box
+(`[112.9, -43.8, 153.7, -9.1]`; `pipeline/hah/regions/au.py`). The research suggested one region
+per state; the owner's rule is whole countries, so it is one. The north edge is at 9.1°S, not
+10°S, because thirteen inhabited SA1s in the Torres Strait lie north of 10°S (Boigu, Saibai, the
+Murray Islands). Lord Howe, Norfolk, Christmas and the Cocos Islands are outside.
+
+**Census 2021 General Community Profile DataPack, SA1: adopted, as our own "Economic hardship"
+index (`overall`), with `income` and `employment` beside it.** Australian Bureau of Statistics:
+`https://www.abs.gov.au/census/find-census-data/datapacks/download/2021_GCP_SA1_for_AUS_short-header.zip`
+(382 MB; 119 CSVs, 2.35 GB unzipped). Licence: CC BY 4.0, from the licence readme inside the zip.
+Tables G01, G02, G33, G34 and G43 are read. Six measures, none a protected characteristic:
+median weekly household income (its logarithm), households on under $650 a week, unemployment,
+people aged 15 and over who left school before Year 12, people aged 15 and over without a
+bachelor's degree or higher, and households without a motor vehicle. Each is clipped to its 1st
+to 99th percentile, standardised, turned so that higher is better off and averaged with equal
+weights; the score is ranked across Australia into tenths, 10 the least hardship
+(`pipeline/hah/zones/au.py`). An SA1 is scored if it has at least 20 people, at least five of the
+six measures, and a score from the ABS on some SEIFA index (the ABS's own exclusions): 59,295
+SA1s. That is 126 fewer than SEIFA's 59,421: 13 in the other territories, 51 with under 20
+people, 62 with fewer than five measures. `income` is the median weekly household income and
+`employment` the unemployment rate, each ranked into tenths (59,295 and 59,237 SA1s).
+**Validation:** Spearman 0.90 against SEIFA's IRSAD score over the 59,234 SA1s that have both
+(the US index got 0.85 against SVI theme 1). Each measure alone against IRSAD: income 0.84, no
+degree 0.83, left school early 0.78, low income 0.63, unemployment 0.46, no vehicle 0.23. **Left
+out on purpose:** everything on disability, family or household type, marital status, age,
+Indigenous status, birthplace, ancestry, language and religion, and renting from a housing
+authority (a stand-in for income source). **Tried and dropped:** the DataPack's "average people
+per bedroom", its only crowding figure at SA1: it rises with children in a household, so it
+measures family size, and it ran the wrong way against every other measure (with it the
+correlation was 0.87). **What the index can't avoid:** household income and leaving school early
+both follow age, and "under $650 a week" is not adjusted for household size (there is no
+equivalised income at SA1), so it picks up single pensioners. Few cars pulls the inner cities'
+figure down. Rent or mortgage stress and internet access are not in the 2021 SA1 DataPack, and
+no national small-area crime or health figures exist (crime is per state police force). The
+index is ours: it is never called SEIFA, IRSAD or IRSD.
+
+**SEIFA 2021 at SA1: the broad indexes rejected; the Index of Education and Occupation adopted
+as `education`.** Australian Bureau of Statistics, Socio-Economic Indexes for Areas 2021
+(released 27 April 2023): one workbook, `Statistical Area Level 1, Indexes, SEIFA 2021.xlsx`
+(24 MB; the URL is in `zones/au.py`). Licence: CC BY 4.0, as the ABS's copyright page states for
+its website. 59,421 SA1s have at least one score (a median of 409 people each). **Why the broad
+indexes are not used:** each is a single principal-component score, so an ingredient can't be
+taken out of it, and the ABS's methodology page lists protected characteristics among them.
+IRSD has disability under 70, one-parent families, separated or divorced and poor English;
+IRSAD the first three of those; IER lone-person households and one-parent families. The Index
+of Education and Occupation (IEO) has none: schooling, qualifications, the skill level of
+occupations and unemployment. Its national deciles are kept as published (59,284 SA1s); decile
+1 is the most disadvantaged, which is the way round this project uses (checked in the
+workbook). IRSAD's score is read only to validate our index, and the workbook's list of scored
+SA1s gives the ABS's exclusions. SEIFA 2026 is not out.
+
+**Boundaries: ASGS Edition 3 (2021) SA1s, adopted.** Australian Bureau of Statistics,
+`SA1_2021_AUST_SHP_GDA2020.zip` (100.6 MB; the URL is in `zones/au.py`). CC BY 4.0. 61,845
+features, 61,791 with a shape, in GDA2020 (EPSG:7844), which is used as WGS84 (within about
+1.8 m); simplified to about 2 m (120 MB as GeoJSON lines in the cache). Every scored SA1 found
+its boundary. SA1s have no names, so a zone is called by its SA2 (a suburb or district). The
+other territories (codes starting 9: Jervis Bay, Christmas, Cocos and Norfolk Islands) are left
+out. Lord Howe Island's one SA1 is outside the box; its zone is still written.
+
+**Addresses: G-NAF, adopted.** The Geocoded National Address File, Geoscape Australia, on
+data.gov.au (`https://data.gov.au/data/dataset/geocoded-national-address-file-g-naf`),
+quarterly. The file's name changes every quarter, so the current one is found through
+data.gov.au's CKAN API: the November 2026 release, `g-naf_nov26_allstates_gda2020_psv_121.zip`
+(1.73 GB; 7.85 GB unzipped), pipe-separated tables per state. **Licence as read:** the "Open
+G-NAF End User Licence Agreement": CC BY 4.0 terms plus one restriction (not to be used to
+compile addresses for sending mail without checking them against another source). Credited as
+it asks: "G-NAF © Geoscape Australia licensed by the Commonwealth of Australia under the Open
+Geo-coded National Address File (G-NAF) End User Licence Agreement." The `openaddresses` schema
+reads one file, so `pipeline/scripts/make_gnaf_csv.py` makes it (`au/gnaf-addresses.csv`,
+634 MB, in 4 min 16 s, peak memory 1.7 GB), reading the tables straight from the zip:
+principal addresses, not retired, with a street number and a confidence of 0 or more, one row
+per number per street (of "1/12", "2/12" and "12 King Street", the building's own row if there
+is one, else the first flat's). Addresses with only a lot number are dropped; ranges are
+written "12-14"; the street type is spelled out ("George Street"). 10,550,777 rows from 15.1
+million principal addresses (293,102 are ranges):
+
+| State | Rows written |
+|---|---|
+| New South Wales | 3,006,187 |
+| Victoria | 2,886,967 |
+| Queensland | 2,086,290 |
+| Western Australia | 1,214,177 |
+| South Australia | 854,126 |
+| Tasmania | 283,697 |
+| Australian Capital Territory | 144,896 |
+| Northern Territory | 71,880 |
+| Other territories | 2,557 |
+
+**Held out of the index for the search answer key:** postcodes 7250 (Launceston, Tasmania's
+second city: 23,098 points) and 2671 (West Wyalong and the villages round it, rural New South
+Wales: 2,695): 25,793 points held out, 10,522,388 indexed. The CSV is made by a script and its
+source address is a web page, so the region's geocode step stops with a message when the CSV is
+missing (a plain fetch would save the page under the CSV's name). Not fetched: "G-NAF Core"
+(one flat table, on Geoscape's own site).
+
+**Postcodes: from G-NAF.** Four digits after the suburb and state ("Newtown NSW 2042"); the
+Northern Territory's start with 0 ("0800"), so they are kept as text. Each is put at the middle
+(median) of its G-NAF addresses, the held-out postcodes' included: 2,639 (`au/gnaf-postcodes.csv`,
+80 kB; the ABS's postal areas number 2,644). **Fallback, not needed:** GeoNames' `AU.zip` (CC BY
+4.0; 3,170 distinct postcodes, one point per locality), read only if the G-NAF CSV is missing.
+
+**Timetables: each state's own feed, adopted; no national feed exists.** All without a key.
+Licences as their publishers' pages or catalogue entries say:
+
+| State | Feed | Licence as read | Connections, 07:00 to 09:00 |
+|---|---|---|---|
+| New South Wales | Transport for NSW "Timetables Complete GTFS", every operator in the state (`opendata.transport.nsw.gov.au`, the CKAN download; 277 MB) | "Creative Commons Attribution" | 362,037 (bus 351,398, rail 6,132, tram 2,254, metro 1,685, ferry 462, coach 106) |
+| Victoria | Transport Victoria "GTFS Schedule" (`opendata.transport.vic.gov.au`; 276 MB): a zip of eight zips, one per kind of service, unpacked into `transit/au/vic-N.zip` | CC BY 4.0 | metropolitan buses 134,991, trams 28,473, metropolitan trains 7,233, regional buses 4,100, regional trains 569, regional coaches 372, SkyBus 128 |
+| Queensland | Translink: South East Queensland (`https://gtfsrt.api.translink.com.au/GTFS/SEQ_GTFS.zip`) and 18 regional feeds on the same host (`<CODE>_GTFS.zip`) | CC BY 4.0 (read on data.qld.gov.au) | South East Queensland 82,701 (bus 78,379, rail 2,996, tram 956, ferry 370); the 18 regional feeds 10,157 together (Townsville 2,772, Cairns 2,345, Toowoomba 1,510, Rockhampton–Yeppoon 1,212) |
+| Western Australia | Transperth (`transperth.wa.gov.au`; 28.5 MB) | Transperth's spatial data terms: page not read | 118,118 (bus 115,413, rail 2,690, ferry 15) |
+| South Australia | Adelaide Metro (`gtfs.adelaidemetro.com.au`; 17.9 MB) | not stated | 57,240 (bus 55,037, rail 1,241, tram 960, ferry 2) |
+| Tasmania | Metro Tasmania: Hobart, Launceston, Burnie (`metrotas.com.au`, one file each) | not stated | Launceston 2,855; Burnie 1,075; **Hobart none** |
+| Northern Territory | Darwin's buses (`dipl.nt.gov.au`; 1.4 MB) | terms page not read | 2,877 |
+| ACT | Canberra light rail, from the Mobility Database (`mdb-935`) | CC BY 4.0 | 560 |
+| small | SkyBus Melbourne and Hobart, Byron Bay Express, Bruny Island ferry, from the Mobility Database | not stated | 127; 14; 1; 7 |
+
+Built for Tuesday 2026-12-15 (37 of the 39 feeds with dates cover it): 813,635 connections (bus
+756,547, tram 33,203, rail 13,628, metro 8,918, ferry 861, coach 478), 135,198 stops, 33,013
+trips. **Each feed is read on its own clock.** The region has no single time zone (five
+different offsets on the mainland in summer), so `timezone=None` and "arrive by 09:00" is local
+time in every state. Modes: bus, coach, "Train, metro & tram" and any public transport; ferries
+count only under the last. Melbourne's suburban trains are GTFS route type 400, which is filed
+as metro. New South Wales' feed includes 8,572 school bus routes (type 712), counted as buses.
+**Missing: Hobart's buses.** Metro Tasmania's Hobart file ended on 2026-10-03 (the Mobility
+Database marks it inactive), and the state's GTFS page (`transport.tas.gov.au`) answered 403 to
+a scripted request, so we stopped; the feed stays listed for when it is renewed. **Missing:
+Canberra's buses.** Transport Canberra's feed
+(`https://transport.api.act.gov.au/gtfs/data/gtfs/v2/gtfs.zip`) answers 401: it needs an API
+key. Nothing on the day: Victoria's interstate feed (The Overland to Adelaide, not daily) and
+Translink's Warwick feed. **Rejected:** Translink's `SEQ_SCH_GTFS.zip` (school services only).
+The Mobility Database's catalogue has 119 Australian rows, 32 of them active schedule feeds; the
+providers read from their publishers above are skipped in it.
+
+**Coaches: no long-distance feed.** No feed was found for Greyhound or Firefly, and
+`http://gtfs.gis.flix.tech/gtfs_generic_au.zip` answers 403: FlixBus has none for Australia.
+The coach mode holds the coaches inside the state feeds (New South Wales 106, Victoria 372).
+
+**OpenStreetMap: Geofabrik's Australia extract.** `australia-oceania/australia` (981 MB).
+Geofabrik has no state extracts for Australia. Admin levels as read from the extract and set in
+the code: 2 is "Australia" (the home area), 4 the states and territories, 6 the local government
+areas. The state is shown after a place name, in full ("Richmond, Victoria": there is a
+Richmond in five states). The manifest's country names include the states and territories and
+their abbreviations (NSW, VIC, QLD, WA, SA, TAS, ACT, NT), so "12 King Street, Newtown NSW 2042"
+reads as street, suburb, state, postcode. Road profile `au` (km/h: motorways 110, open roads
+100, built-up 50; implied limits `au:urban` 50, `au:rural` 100, `au:motorway` 110, `au:school`
+40). Western Australia's and the Northern Territory's rural default is 110, which one profile
+can't hold. English, the number before the street, kilometres. **A fix found here and applied
+to every region:** a city mapped in OpenStreetMap both as a point and as its whole outline kept
+the outline's middle, which for Sydney is Greater Sydney's, 40 km west, and carried the larger
+population, so "Sydney" went there. The point now wins (`_PlaceHandler` in
+`pipeline/hah/geocode.py`). The box holds Papua New Guinea's south coast, Port Moresby included;
+the basemap is cut to Australia's outline and the extract is Australia's alone, so none of it is
+in the map, the roads or the search.
+
+**Homes: on our own map from view.com.au, for renting and buying, and its box links as well.**
+The ladder, as tried on 2026-12-08:
+- **1 API:** none open to us. Domain's API (`developer.domain.com.au`) has a residential
+  listings search with coordinates, but sign-up asks for a corporate email address and its
+  packages are added once agreed with an account manager: it needs an approved account. No
+  public listings API from realestate.com.au was found (not researched further).
+- **2 Scraped: view.com.au, shipped for renting and buying** (listings 0.9.0, deployed;
+  `listings/hah_listings/adapters/viewau.py`). view.com.au (formerly realestateview) is a
+  national portal, smaller than the two big ones (a search of all New South Wales found 14,603
+  rentals). Its map search page,
+  `https://view.com.au/for-rent/?topLeft=<north>,<west>&bottomRight=<south>,<east>` (and
+  `/for-sale/`), answers plain requests (no key, no cookie); the homes are in the page's
+  `__NEXT_DATA__`: each with its own coordinates, address, price words, bedrooms, bathrooms, car
+  spaces, type, plot size and a photo on `view.com.au/viewstatic/images/`. A box, not a polygon,
+  so homes outside the drawn area are dropped by the service. **One request a lookup, and the
+  first 200 homes of a cell**: the page holds no more (`page=2` returns the same 200 and `size`
+  is ignored), so a busier cell is marked as cut short (the Sydney inner-west cell probed: 515
+  to rent, 358 for sale). 300 lookups a day. **Rents are per week**, as Australia quotes them,
+  and stay per week. `priceFrom`, `priceTo`, bedrooms as a folder in the path (`/2-bedrooms/`)
+  and `exactBeds=1` took. Probed that day: 6 requests, 3 to 5 s apart, all 200. Terms not read;
+  the rung 2 decision. Getting round a refusal is not approved: a 403 or 429 pauses the source.
+  **The others refused a plain request, and we stopped at each:** realestate.com.au 429 (a
+  Kasada bot check), Domain 403 (Akamai), Allhomes 403, Homely 403 and rent.com.au 403
+  (Cloudflare), Flatmates 429, property.com.au 429. realestate.com.au and Domain are where most
+  Australian homes are listed; adapters for them need the owner's yes (not yet asked).
+- **3 Area links:** none found (`portals=[]`). No portal link carries a drawn area: view.com.au
+  takes a box only, and the two big portals could not be read.
+- **4 Rough links: view.com.au box links, for renting and buying** (`home_links`):
+  `https://view.com.au/for-rent/?topLeft={north},{west}&bottomRight={south},{east}` (and
+  `/for-sale/`): the north-west corner, then the south-east, latitude first. Verified with one
+  request each over central Brisbane: 463 homes to rent and 692 for sale, every listing and map
+  pin returned inside the box. Leads for Domain (`startloc`, `endloc`) and realestate.com.au
+  (`boundingBox`) are from memory and unverified: not set.
+
+### Finland (`fi`)
+
+The mainland and Åland as one region: the country plus 25 km, as a ring of 46 corners (box
+`[18.93, 59.42, 32.23, 70.46]`; `pipeline/hah/regions/fi.py`), because Finland's rectangle holds
+a lot of Sweden, Russia and Estonia. Natural Earth keeps Åland as a country of its own, so the
+ring is made from the two joined.
+
+**Paavo postal code area statistics 2026: adopted, as the ingredients of our own index
+(`overall`), with `income`, `education` and `employment` beside it.** Statistics Finland
+(Tilastokeskus): the layer `postialue:pno_tilasto_2026` of its WFS
+(`https://geo.stat.fi/geoserver/postialue/wfs`, asked for as GeoJSON with `srsName=EPSG:4326`;
+25.0 MB, no key, one request). Licence as read on Statistics Finland's terms of use page: "Statistics
+Finland's open data materials and public content of the web service are covered by the Creative
+Commons Attribution 4.0 International licence" (CC BY 4.0); credit "Source: Statistics Finland".
+Each of the 3,018 postcode areas of January 2026 has its polygon and 104 figures, for 31
+December 2024 (workplaces apart); `-1` marks a suppressed figure (fewer than 30 inhabitants).
+The next edition is due in January 2027. **Finland publishes no index of deprivation for small
+areas** (none was found), so homearea.info makes its own, the way the US one is made
+(`zones/fi.py`, `index.combine`): five measures, each standardised across the areas, turned so
+that higher is better and averaged with equal weights; an area needs four of the five. The
+measures: the median disposable income of inhabitants aged 18 or over (`hr_mtu`); households in
+the lowest income class, the lowest two tenths nationally by income per consumption unit, as a
+share of households (`tr_pi_tul / tr_kuty`); the unemployed as a share of the labour force
+(`pt_tyott / (pt_tyoll + pt_tyott)`); adults with basic education only
+(`ko_perus / ko_ika18y`); and adults without a degree
+(`1 - (ko_al_kork + ko_yl_kork) / ko_ika18y`). The household figure was taken over the personal
+one (`hr_pi_tul`), which counts students and partners without earnings as poor. A rate is
+worked out only over 30 people or households or more, Paavo's own threshold for publishing.
+The score is ranked into tenths, 10 the least hardship. The label is "Economic hardship" and
+the help text says it is not an official index. Median income, basic education only and
+unemployment are also indicators on their own. **2,817 areas are written** (99.9% of the
+population: 5,551,305 of 5,557,765); the 201 left out are 17 with nobody living in them, 74
+with every figure suppressed, and the rest with fewer than four measures (the largest has 65
+inhabitants). **Protected characteristics:** nothing about age, sex, household type, language
+or origin is read: not the age and sex structure, pensioners, children or the households' life
+stage, and not the student count (not protected, but it would mark student districts as poor).
+Paavo has no figure for language, nationality, origin, religion or disability. A test watches
+which columns the reader touches. Kept, borderline: education falls with age across a
+population, so the two education measures lean a little against areas with many old people.
+**Why postcode areas, and how coarse they are:** they are the only open small-area statistics
+(see the grid below). Half of the areas have fewer than 435 inhabitants, but most people live
+in big ones: 58% in areas of more than 5,000 people, 26% in areas of more than 10,000 (the
+largest has 31,156), and Helsinki's 84 areas have a median of about 7,600. In the cities one
+figure covers a whole district; the note under the scale says so. **Ranked by area, not by
+people:** most areas are small rural ones, so the cities sit high (41 of Helsinki's 83 scored
+areas are in the top tenth and 3 in the bottom two), and "the top 10%" covers far more than a
+tenth of the people. Student districts rank low on income (Hervanta in Tampere is 1), and
+nothing corrects for it. There is no published index to validate ours against.
+
+**Grid database (Ruututietokanta; 250 m, 1 km and 5 km cells): rejected.** Statistics Finland
+(`https://stat.fi/fi/palvelut/tilastodatapalvelut/paikkatietoaineistot/ruututietokanta`). The
+same kinds of figure per cell, and the real answer for the cities, but paid ("Maksullinen"),
+downloaded with a username and password, and its basic licences forbid passing data on. **The
+open population grid: not used.** `https://geo.stat.fi/geoserver/vaestoruutu/wfs`: population,
+sex and three age bands per 1 km cell, nothing about hardship. Not checked: the Helsinki
+region's own small-area statistics, Eurostat's 1 km census grid.
+
+**Boundaries: the same Paavo layer, adopted.** The polygons come with the figures (cut at the
+coastline; the server reprojects them from EPSG:3067), so there is no second file. CC BY 4.0.
+An area shows its Finnish name (`nimi`: "Taka-Töölö"); the Swedish one (`namn`) is not
+carried. They are statistical postcode areas, drawn from buildings' postcodes: a building near
+an edge can have a different postcode from the area it is drawn in (Statistics Finland's user
+manual).
+
+**Addresses: OpenStreetMap alone; Syke's Ryhti register not used yet.** The open register is
+the Built Environment Information System's building addresses (Ryhti), run by the Finnish
+Environment Institute (Syke): `https://paikkatiedot.ymparisto.fi/geoserver/ryhti_building/wfs`,
+layer `ryhti_building:open_address`, 3,877,163 points with Finnish and Swedish street names,
+postcode and post town. Licence as catalogued on avoindata.suomi.fi: "The open data content of
+the dataset is part of SYKE's open data (CC BY 4.0)". It has no bulk file: it is a paged service
+in projected coordinates (about 39 pages of 100,000 rows, about 1 GB of CSV, about 40 minutes),
+one point per building, so a converter has to come first: a later job. Until then the build
+indexes OpenStreetMap's addresses (1,098,852 on 227,815 streets). **Nothing is held out**, so
+addresses are not scored (`ACCURACY.md`). The Digital and Population Data Services Agency's
+(DVV) older file ended on 14.3.2025; a frozen copy (3,931,654 rows, extracted 3.2.2025) is on
+`nic.funet.fi`, a possible answer key. Not used: OpenAddresses' `fi/countrywide-fi` and `-sv`
+(the same Syke data; downloads need its account); the National Land Survey's services (401
+without a key).
+
+**Postcodes: a point inside each Paavo polygon, adopted.** Five digits, written before the post
+town ("00100 Helsinki"). 3,018 points, one per postcode area (00100 at 24.9293, 60.1722), from
+the same file as the zones (CC BY 4.0). Paavo has only the codes of areas with buildings people
+live in, so PO-box and company codes ("00102 Eduskunta") are not found. **GeoNames `FI.zip`:
+not used.** `https://download.geonames.org/export/zip/FI.zip` (CC BY 4.0): 3,576 rows, 592 of
+them codes Paavo lacks, but Åland is in a separate file (`AX.zip`, 37 rows) and 34 of Paavo's
+codes are missing from it. Posti's weekly files (`https://www.posti.fi/webpcode/`) list every
+code with its names in both languages and no coordinates; their terms could not be read.
+
+**Timetables: Fintraffic's national GTFS dump, adopted, alone.**
+`https://mobility.mobility-database.fintraffic.fi/static/finland_gtfs.zip` (516 MB, rebuilt
+daily, no key), compiled from the national access point. Licence as stated on its index page:
+"CCBY4.0" (CC BY 4.0). 246 agencies from 184 source feeds: VR's trains, HSL, Föli (Turku),
+Nysse (Tampere), the Waltti cities, OnniBus, FlixBus, ferries. Its stop times are 2.6 GB
+unpacked. Built for Tuesday 2026-12-15: 262,154 connections arriving 07:00 to 09:00 (bus
+249,383, tram 8,439, metro 1,940, rail 1,715, ferry 677), 52,501 stops, 10,706 trips. **Checked
+for double counting**, since the dump merges 184 feeds: of 59,351 trips running that day, 85
+are exact repeats of another (same stops, same times), almost all inside one small operator's
+own data; HSL, Föli, Nysse and VR each appear once. The rail figure was checked against
+Digitraffic's own passenger feed for the same day and window: 213 trains there, 208 here. The
+feed files OnniBus, Matkahuolto's operators and FlixBus as ordinary buses (route type 3), so
+they ride as buses and there is no coach mode. **Not used:** the operators' own feeds and the
+Mobility Database's 20 Finnish schedule feeds (the big operators' own, which the dump already
+holds: reading both would count them twice; the two lists were not matched feed by feed);
+Digitraffic's rail feed (`https://rata.digitraffic.fi/api/v1/trains/gtfs-passenger.zip`: the
+same trains; it answers 406 without `Accept-Encoding: gzip`; licence not read); Matkahuolto's
+national file (403); Digitransit's routing data (401 without a key).
+`https://gtfs.gis.flix.tech/gtfs_generic_fi.zip` answers 403: FlixBus has no feed of its own
+for Finland.
+
+**OpenStreetMap: Geofabrik's Finland extract.** `europe/finland` (780 MB; Åland is inside it).
+Admin levels as set in the code: 2 is "Suomi / Finland" (the home area, checked on relation
+54224; level 3 would not do, since it splits the mainland from Åland), 4 the regions
+(maakunnat), 8 the municipalities, which is what is shown after a place name ("Kallio,
+Helsinki"). Road profile `fi` (km/h: built-up 50, outside 80, with trunk 90, secondary 70 and
+tertiary 60; motorways 100, the winter figure, since they are signed 120 in summer and 100 in
+winter and the timetables are December's; implied limits `fi:urban` 50, `fi:rural` 80,
+`fi:trunk` 100, `fi:motorway` 100). The 50 and 80 are from the OSM wiki's table of default
+limits; the motorway figures are from general knowledge, not read from a source. Language `fi`
+(`LANGUAGES` in `app/src/geocode.ts`): the number follows the street ("Mannerheimintie 30"),
+and streets are recognised by their ending, Finnish (`-katu`, `-tie`, `-kuja`, `-polku`,
+`-raitti`, `-kaari`, `-rinne` and the rest of the list) and Swedish (`-gatan`, `-vägen`,
+`-gränden`, `-stigen` and others). Counted on a 100,000-row sample of the Ryhti register
+(41,813 distinct Finnish street names, 10,088 Swedish): `-tie` 62%, `-katu` 9%, `-kuja` 8%,
+`-polku` 4%; `-vägen` 52%, `-gränden` or `-gränd` 10%, `-gatan` 9%. Endings that towns share
+(`-mäki`, `-saari`, `-niemi`, `-järvi`, `-lahti`, `-kylä`) are left out. **Swedish names are a
+known gap:** only `name`, `name:en` and a few other name tags are indexed, so the Swedish name
+of a Finnish place ("Helsingfors", "Åbo") does not find the city, and a street in a bilingual
+municipality is found under the name OpenStreetMap gives it. **The basemap is cut to Finland's
+own outline, with Åland, and split into two files by zoom** (the manifest's `basemap.more`): to
+z12 310 MB, z13 alone 253 MB.
+
+**Homes: to rent and for sale on our own map from Oikotie; no link of any kind.** The ladder,
+as tried on 2026-12-08:
+- **1 API:** none open to us. Oikotie documents one (`https://docs.asunnot.oikotie.fi/`), with
+  keys for real estate companies only ("The api is not available for private users"), and it
+  returns a broker's own listings, not a search of the market. No public API was found for
+  Etuovi or Vuokraovi.
+- **2 Scraped: Oikotie, shipped for renting and buying** (listings 0.9.0, deployed;
+  `listings/hah_listings/adapters/oikotie.py`; the manifest's `listings.source` is `oikotie`).
+  Oikotie Asunnot (`asunnot.oikotie.fi`) is the largest Finnish portal by its own count (51,997
+  homes for sale and 27,943 to rent that day). Its search page carries three tokens in meta
+  tags, which go as headers on `GET /api/search` (`cardType` 100 for sale, 101 to rent): JSON,
+  no key, no cookie, each home with its own coordinates, address, price, rooms, floor area and
+  photos on `cdn.asunnot.oikotie.fi`. **It takes no box or polygon**, only its own place ids,
+  so a lookup searches by postcode: up to 8 postcodes whose point is within 1 km of the cell's
+  box, nearest first, and the homes are placed by Oikotie's own coordinates and kept if they
+  are inside the drawn area. The postcode points are the region's own published ones
+  (`geocode/pc/` on data.homearea.info), so **it works only once `fi` is published**. Each
+  postcode's id costs one small request the first time. Pages of 200, two a lookup (400 homes),
+  200 lookups a day. A large postcode area whose point is further off than 1 km is missed; when
+  the cap of 8 leaves out a postcode whose point is inside the area, the answer is marked as
+  cut short. Probed that day: a search of Helsinki by municipality, 7,779 for sale; postcode
+  00250 to rent, 119 found and 119 returned, all with coordinates; two postcodes in one
+  request, 274 as 200 and then 74; `price[max]` and `roomCount[]` obeyed (31 homes). All
+  answered 200. Listings count rooms ("2h" is two rooms and a kitchen), so a home's bedrooms
+  are its rooms less one. Its `robots.txt` disallows `/api*`; terms not read; the rung 2
+  decision. The page sets a bot-check vendor's cookie (DataDome); nothing was challenged.
+  Getting round a refusal is not approved: a 403 or 429 pauses the source. **Etuovi and
+  Vuokraovi (Alma Media): not used.** Both answered a plain request for a municipality's page
+  (Vuokraovi: 4,577 rentals in Helsinki, 30 a page, each with coordinates; Etuovi: 7,109 for
+  sale); Etuovi's map search looks to take a box, unverified. Not probed: Tori,
+  Kiinteistömaailma, the landlords' own sites (Lumo, SATO), Jokakoti.
+- **3 Area links:** none verified (`portals=[]`). No Finnish portal was found to take a drawn
+  area in a link; their map views were not opened in a browser.
+- **4 Rough links:** none (`home_links=[]`). No link that takes a box or a point was verified
+  either: Oikotie's links take its own place ids, Etuovi's and Vuokraovi's a municipality's
+  name (`https://www.vuokraovi.com/vuokra-asunnot/helsinki`), and `roughLink` has no
+  placeholder for either. So if the listings service fails, the apology has no links.
+
+### Sweden (`se`)
+
+The country plus 25 km, as a ring of 48 corners (box `[10.58, 55.0, 24.88, 69.42]`;
+`pipeline/hah/regions/se.py`), because Sweden's rectangle holds much of Norway and Finland.
+Gotland and Öland are inside; so is the Danish shore of the Øresund (Copenhagen), with roads and
+places from the Swedish extract's margin only and no neighbourhood figure.
+
+**SCB's socio-economic index, worked out per DeSO: adopted.** Statistiska centralbyrån
+(Statistics Sweden) publishes a "Socioekonomiskt index" (table `TAB6586`, the measure behind the
+Segregationsbarometern) for 3,363 RegSO areas: the mean of three percentages (low economic
+standard; pre-secondary education only; social assistance for ten months or more, or unemployed
+for over six), higher being worse. We make the same index for the 6,160 DeSO 2025 areas (232 to
+3,041 people, a median of 1,657) from SCB's DeSO tables for 2024 (`zones/se.py`): `TAB6685` (low
+economic standard, all ages: SCB's own figure), `TAB6534` (pre-secondary education only, among
+everyone aged 25 to 65) and, as a stand-in for the third, the unemployed as a share of people
+aged 20 to 65 (`TAB6680`), because SCB publishes nothing per DeSO on the length of social
+assistance or unemployment. The formula is SCB's, (V1 + V2 + V3) / 3, then ranked into tenths, 10
+the lowest score (the best conditions). API:
+`https://statistikdatabasen.scb.se/api/v2/tables/<table>/data?…&codelist[Region]=vs_DeSO2025&outputFormat=csv`
+(no key; ISO-8859-1; 150,000 cells a request, 30 calls per 10 seconds). Licence, from
+`https://www.scb.se/vara-tjanster/oppna-data/`: CC0 ("Vi använder licensen CC0 för dessa data");
+SCB suggests "Källa: SCB". 6,160 zones written of 6,160: every area has all three ingredients.
+Scores run from 0.8 to 43.8, a median of 7.4. Four indicators: `overall` ("Socio-economic
+conditions"), `income` (V1), `education` (V2), all featured, and `employment` (the stand-in,
+worded as plain unemployment). Overall, education and employment have 616 areas in every tenth;
+**income is lumpy** (332 to 779 a tenth), because V1 is published in whole percentages (71
+distinct values) and equal values share a tenth. No ingredient is a protected characteristic.
+Only "all ages" and "both sexes, 20 to 65" are requested, and the reader ignores any other row.
+The reference year is 2024 for all three: `TAB6534` and `TAB6680` also have 2025, `TAB6685`
+does not, and from 2025 SCB adds random noise to counts. A DeSO has no name, so each shows its
+RegSO's ("Rinkeby", "Djursholm södra"); several DeSO share one. No crime, health or housing
+figure was found at this level in SCB's catalogue.
+
+**The official index per RegSO (`TAB6586`): used as the check only.** Exact, but the areas are
+twice the size (3,363, about 3,100 people each), with no finer domains. The DeSO figures, added
+up to RegSO weighted by population, against the published index for 2024
+(`zones_se.compare_with_official()` repeats it on the cached files):
+
+| | Pearson | Spearman | Mean difference (points) | RegSO compared |
+|---|---|---|---|---|
+| The index made here against the published one | 0.997 | 0.997 | 0.56 | 3,362 |
+| V1, low economic standard | 0.9997 | | 0.20 | 3,363 |
+| V2, pre-secondary education only | 0.997 | | 0.32 | 3,363 |
+| V3, the stand-in (unemployed / population 20 to 65) | 0.92 | 0.87 | 1.73 | 3,362 |
+
+One RegSO (`2523R011`) has no published figure. The stand-in is the weak part on its own, but it
+is a third of the index and moves with the other two. The published index runs from 1.2 to 38.2,
+a median of 7.45. It is the fallback if the DeSO version is not wanted.
+
+**Other stand-ins for the third ingredient: measured the same way, rejected.** The share of
+adults with any social assistance in the year (`TAB6683`, component 170; 0.92 Pearson and 0.83
+Spearman against the official V3) is suppressed in 690 of the 6,160 DeSO and comes in whole
+percentages (24 distinct values). Unemployed over the labour force (0.92 and 0.88) is slightly
+worse on the whole index than over the population. The share with labour-market support
+(`TAB6683`, component 110; 0.87 and 0.82) is worse. Not employed over the population (0.75 and
+0.79) counts students and the retired. Unemployed plus social assistance (0.95 and 0.90) needs
+the suppressed table.
+
+**Not read (protected characteristics).** SCB's DeSO tables by Swedish or foreign background,
+region of birth, citizenship, age, civil status and household type (`TAB6571`, `TAB6572`,
+`TAB6569`, `TAB6574`, `TAB6570`, `TAB6568`), `TAB5723`, `TAB5741`, and Ohälsotalet (`TAB5751`,
+sickness and disability benefit days).
+
+**Boundaries: SCB's DeSO 2025, adopted.** SCB's open geodata
+(`https://www.scb.se/vara-tjanster/oppna-data/oppna-geodata/demografiska-statistikomraden-deso/`),
+CC0. WFS `https://geodata.scb.se/geoserver/stat/wfs` (its capabilities give fees and access
+constraints as "NONE"), layer `stat:DeSO_2025` as a GeoPackage (41.8 MB, EPSG:3006, reprojected
+by `ogr2ogr`; about 2.5 minutes: the server is slow). 6,160 polygons, joined on `desokod` (the
+table's code less its `_DeSO2025` suffix). Names from `stat:RegSO_2025` as a CSV of `regsokod`
+and `regsonamn` (166 kB, no shapes); Malmö's 91 RegSO are published as "RegSO-Lindängen" and the
+prefix is dropped. **The polygons run over lakes and out to sea**, and nothing in the zones
+build clips them to land.
+
+**Addresses: OpenStreetMap alone; Lantmäteriet's register not used.** Lantmäteriet's
+"Belägenhetsadress Nedladdning, vektor" is free ("Avgift: Nej") and marked `CC-BY-4.0` in its
+public STAC catalogue (`https://api.lantmateriet.se/stac-vektor/v1/collections`: 290 files, one
+per municipality, 324.7 MB), but it needs a Geotorget account and a legal review of the applicant
+("Juridisk prövning: Ja"), and its files answer 401 without one. So it is not read. OpenStreetMap
+has 1,010,072 objects with a house number in Sweden (taginfo, data to 2026-11-30), about 27% of
+some 3.7 million addresses (that total is from a search, not counted); the build indexes 998,484
+of them. **Nothing is held out**: there is no register outside the index to hold out, so
+addresses are not scored (`ACCURACY.md`). Not read: OpenAddresses' 18 municipal sources
+(Stockholm, Göteborg, Malmö, Uppsala and others; downloads need its account). Overture has no
+addresses for Sweden (it is not in its attribution list).
+
+**Postcodes: GeoNames `SE.zip`, adopted.** `https://download.geonames.org/export/zip/SE.zip`
+(96.6 kB), CC BY 4.0. Five digits, written "123 45" before the town. 18,887 codes, all in the
+build, but only 1,613 distinct points: a code sits at its town's point (1,141 Stockholm codes
+share one), so **a postcode finds the town, not the street**. No open national file was found:
+PostNord's is not open and Lantmäteriet's addresses need the account above. Better points would
+come from OpenStreetMap's `addr:postcode` (564,205 objects), not done.
+
+**Timetables: GTFS Sverige 2, adopted.** Samtrafiken i Sverige AB, through Trafiklab
+(`https://www.trafiklab.se/api/gtfs-datasets/gtfs-sverige-2/`). Licence as read there: CC0 1.0.
+`https://api.resrobot.se/gtfs/sweden.zip` (72.0 MB) answers without a key, although Trafiklab's
+page documents `?key=`; the Mobility Database keeps the same file
+(`https://files.mobilitydatabase.org/mdb-2661/latest.zip`, `GTFS_MIRROR` in `regions/se.py`; not
+wired in as an automatic fallback). 75 agencies: SJ, SL, Västtrafik, Skånetrafiken, every county
+operator, Mälartåg, Öresundståg, FlixBus, ferries. Stop areas, not platforms; no shapes. Built
+for Tuesday 2026-12-15: 412,380 connections arriving 07:00 to 09:00 (bus 387,762, tram 12,537,
+metro 5,833, rail 5,581, ferry 667), 43,540 stops, 24,485 trips. The rail figure was checked
+against the feed: 6,369 rail departures in the window (SL's commuter trains 2,606, Skånetrafiken
+836, Västtrafik 751, Öresundståg 452, Mälartåg 352, SJ 300, and the rest), which fits. The
+transit step leaves out 2,015 trips of route type 1501 (taxi: on-demand services). The feed
+files express coaches and FlixBus as buses (types 700 and 702), so they ride as buses and there
+is no coach mode. `https://gtfs.gis.flix.tech/gtfs_generic_se.zip` answers 403: FlixBus has no
+feed of its own for Sweden.
+
+**GTFS Sweden 3 and GTFS Regional: not used.** `opendata.samtrafiken.se` answers 403 without a
+key ("This API cannot be called with an empty API key"; keys are free with a Trafiklab account).
+The Mobility Database has keyless copies (`mdb-2939`, GTFS Sweden 3, 970.6 MB: platforms and
+more detail, not inspected). Its other Swedish feeds are each one operator's part of the
+national feed and would count it twice, so its catalogue is not read.
+
+**OpenStreetMap: Geofabrik's Sweden extract.** `europe/sweden` (1,077 MB). Admin levels as set in
+the code: 2 is "Sverige" (the home area), 4 the län (county, 21), which is shown after a place
+name, 7 the kommun (290); 6 is sameby (Sámi villages), not for search. Road profile `se` (km/h:
+motorways 110, built-up 50, and by class outside towns: trunk 90, primary 80, secondary 70,
+tertiary 60; Sweden's base speed outside built-up areas is 70; implied limits `se:urban` 50,
+`se:rural` 70, `se:trunk` 90, `se:motorway` 110). Language `sv` (`LANGUAGES` in
+`app/src/geocode.ts`): the number follows the street ("Storgatan 1"), and streets are recognised
+by their ending (`-gatan`, `-vägen`, `-stigen`, `-gränd`, `-torget`, `-allén`, `-backen` and the
+rest of the list); the list is from general knowledge, not counted in the data. Place endings
+(`-torp`, `-by`, `-berg`, `-vik`, `-holm`) are left out. **The basemap is cut to Sweden's own
+outline and split into three files by zoom** (to z11, z12 alone, z13 alone: the manifest's
+`basemap.more`): 310 MB, 269 MB and 412 MB.
+
+**Homes: rentals on our own map from HomeQ; nothing for buying.** The ladder, as tried on
+2026-12-08:
+- **1 API:** none open to us. Booli's API answers (403, "Request must contain callerId, unique,
+  time and hash"): it needs a registered caller id, and whether new ones are issued is unknown.
+  HomeQ's documented API (`https://api.homeq.se/api-docs/`) gives keys to landlords only.
+- **2 Scraped: HomeQ, shipped for renting** (listings 0.9.0, deployed;
+  `listings/hah_listings/adapters/homeq.py`; the manifest's `listings.channels` is `rent`
+  alone). HomeQ is where landlords list first-hand rental flats. The search behind its website,
+  `POST https://api.homeq.se/api/v3/search` with the drawn area's box as `geo_bounds`, answers
+  plain requests with JSON (no key, no cookie): each flat with its own coordinates, address,
+  rent, rooms, floor area and photos on `media.homeq.se`. A box, not a polygon, so homes outside
+  the drawn area are dropped by the service. Pages of 200, two a lookup (400 homes), 300 lookups
+  a day. Probed that day: a Stockholm box 132 hits; a box over Göteborg 289, as 200 and then 89;
+  `min_rent`, `max_rent`, `min_room` and `max_room` obeyed (27 homes, exactly our own reading of
+  the unfiltered pages). All answered 200. Listings count rooms, so a flat's bedrooms are its
+  rooms less one. Terms not read; the rung 2 decision. Getting round a refusal is not approved:
+  a 403 or 429 pauses the source. **For sale: not built.** Hemnet (the dominant portal) and
+  Booli answered the first plain request with a Cloudflare challenge (403), and we stopped;
+  getting round that needs the owner's yes (not yet asked). Qasa (Blocket Bostad, second-hand
+  rentals) answered 429 ("Vercel Security Checkpoint"). Noted, not built: Bostadsförmedlingen i
+  Stockholm (`https://bostad.stockholm.se/AllaAnnonser/`, 491 listings with coordinates as JSON;
+  Stockholm county's rental queue only).
+- **3 Area links:** none found (`portals=[]`). No Swedish portal was seen to take a drawn shape;
+  Hemnet and Booli could not be read.
+- **4 Rough links: a HomeQ box link, for renting** (`home_links`):
+  `https://www.homeq.se/search?min_lat={south}&max_lat={north}&min_lng={west}&max_lng={east}`.
+  Read in the page's own code, which takes the four from the query or the hash and needs no
+  `zoom`; not opened in a browser. **Buying has nothing**: no link to Hemnet or Booli is
+  verified (third-party notes give `location_ids[]` and `areaIds`, their own place ids).
+- **Others:** Bovision (a smaller portal, for sale and to rent) has server-rendered pages by
+  place with coordinates; `geoLat`, `geoLon` and `maxDistanceMeters` in the URL were ignored
+  (one test). Bostadsportal (rentals) is by city only, with no coordinates seen. Not probed:
+  Boneo, the big brokers' own sites, Boplats Göteborg, Boplats Syd.
+
+### Iceland (`isl`)
+
+The island with Vestmannaeyjar and Grímsey in a box (`[-24.7, 63.2, -13.3, 66.7]`;
+`pipeline/hah/regions/isl.py`). The id is `isl` because `is` is a Python keyword; the site's
+address is `/is`.
+
+**Statistics Iceland's 2021 census by smásvæði: adopted, as the ingredients of our own index.**
+Iceland publishes no index of deprivation (searched in English and Icelandic). Hagstofa Íslands'
+register-based census of 1 January 2021 is published for 205 smásvæði ("minor statistical output
+areas": 821 to 3,166 people, a median of 1,700). Three PC-Axis files, one GET each, no key:
+`https://px.hagstofa.is/pxen/Resources/PX/Databases/Ibuar/manntal/2021/<folder>/<TABLE>.px`
+(`6_tekjurheimila/CEN1604` income, 56 kB; `4_vinnumarkadur/CEN1402` activity, 113 kB;
+`3_menntun/CEN1304` attainment, 134 kB; ISO-8859-15). The PX-Web API answered 429 to every call
+for about ten minutes during research; the file route never refused, so the pipeline uses it.
+Licence, from `https://statice.is/publications/open-data-access`: content "may be reused,
+copied, and shared in any format or medium for any purpose as long as Statistics Iceland is
+credited as the author in accordance with the Creative Commons Attribution 4.0 International (CC
+BY 4.0) license", and "If statistics from Statistics Iceland are altered in any way, the
+institution should not be credited as the source for the changes made to the data": so the
+inputs are credited and the index is called ours. The index (`zones/isl.py`): income (the mean
+equivalised household income, and the share of households in the national lowest fifth),
+employment (registered unemployment, unemployed over employed plus unemployed, ages 16 to 74)
+and education (basic education only, and a degree, among people of 25 and over), each
+standardised, the three averaged with equal weights and ranked into tenths, 10 the least
+hardship. 205 of 205 areas written; each tenth has 20 or 21. Four indicators: `overall`
+("Economic hardship"), `income`, `education`, all featured, and `employment`. Across the areas
+(lowest, median, highest): mean equivalised monthly income 490,631, 686,043 and 1,205,000 ISK;
+households in the lowest fifth 8.2%, 18.7%, 42.4%; unemployment 1.0%, 6.2%, 43.3%; basic
+education only 7.8%, 28.7%, 51.4%; a degree 13.2%, 34.3%, 65.5%. Each domain's score against the
+overall: income 0.87, employment 0.73, education 0.71. The splits by sex and age are read as
+denominators only, and a test changes every split cell to show the ranks don't move. **Limits:**
+the census date is in the first pandemic winter, so unemployment is high where tourism is
+(Suðurnes, central Reykjavík, Vík and the south coast), and those places are likely ranked lower
+than they would be today: the employment help text says so and `employment` is not featured.
+And 205 areas is few: outside the capital region a whole town or district is one area, which the
+coverage note says. Area names are Statistics Iceland's Icelandic labels with their serial
+("Reykjavík: Vesturbær norður - 0101").
+
+**Other census tables: not read, or not used.** Protected characteristics or proxies for them:
+age and sex (CEN1104), immigrants and background (CEN1204, CEN1410), family and household type
+(CEN1501, CEN1502, CEN1510, CEN1515), households with no adult in work (CEN1612, which counts
+people on disability pension). Tenure (CEN1608) is left out: three in four households own, and
+renting marks the centre, students and the newly arrived more than hardship. Cars (CEN1616): in
+central Reykjavík no car is a choice. Overcrowding (CEN1707) follows household size. CEN1603,
+income by tenth for the 42 talningarsvæði, is too coarse (about 8,500 people each). **Crime:**
+Statistics Iceland's WFS has crime layers per region only (9 features): not usable. No health
+figure was found below the eight regions.
+
+**Boundaries: Statistics Iceland's smásvæði 2021, adopted.** One WFS GET from the national
+geoserver (5.5 MB of GeoJSON, WGS84 on request, so no GDAL is needed):
+`https://gis.is/geoserver/Hagstofan/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=Hagstofan:smasvaedi_2021&outputFormat=application/json&srsName=EPSG:4326`.
+Catalogue record `26cf063e-51b3-459e-afd2-934b55250d48` on `gatt.lmi.is`: "No conditions apply
+to access and use"; credited as Statistics Iceland's under its CC BY 4.0 statement. 205
+MultiPolygons, joined on `smsv`: all 205 table codes found their boundary (`IS`, the total, and
+`s9999`, people who could not be placed, are left out). The polygons are cut at the coast: they
+add up to 102,623 km².
+
+**Addresses: Staðfangaskrá (HMS), the national register, adopted.** Húsnæðis- og
+mannvirkjastofnun (the Housing and Construction Authority) serves the whole register from its
+geoserver as one CSV (38 MB, updated daily, no key):
+`https://gis.fasteignaskra.is/geoserver/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=public:Stadfangaskra&outputFormat=csv`.
+Licence, from the catalogue record
+(`https://gatt.lmi.is/geonetwork/srv/api/records/%7BA879D973-CA98-49D7-AA50-7BC35047E461%7D`):
+the Icelandic government's open licence for public information, modelled on the UK Open
+Government Licence v3 (free, perpetual, commercial use; state the source), credited "Byggir á
+upplýsingum frá HMS". The old `skra.is` and `fasteignaskra.is` CSV links are dead. 140,094 rows,
+one per address point (an entrance, a plot, a farm, a summer house), not per flat; coordinates
+already in degrees (`E_HNIT_WGS84`, `N_HNIT_WGS84`). **Icelandic declines street names, and an
+address is written in the dative**: the street is "Laugavegur" (`HEITI_NF`: signs, maps,
+OpenStreetMap) but the address is "Laugavegi 26" (`HEITI_TGF`: envelopes and most listings), and
+people type either. So `pipeline/scripts/make_isl_addresses_csv.py` writes a row for each form
+(`isl/stadfangaskra.csv`, 12 MB): 113,003 numbered addresses become 194,395 rows (112,972
+nominative, 81,423 dative: the two forms differ on 72% of numbered addresses). 24,278 rows with
+no house number (farms, summer houses and plots, which have a name instead) are left out, and
+are found only where OpenStreetMap has them as places. Read with the `csv` schema. **Held out of
+the index for the search answer key**, by municipality number (`SVFNR`): Akranes (3000, a town
+across the bay from Reykjavík; 2,285 addresses, 3,472 rows) and Dalabyggð (3811, rural:
+Búðardalur and the farms round it; 312 addresses, 509 rows): 3,981 rows held out, 190,414
+indexed. OpenStreetMap carries an import of this register (104,516 objects with a house number
+against the register's 115,816 numbered points), so it could not be the answer key itself.
+Streets that are only in OpenStreetMap have the nominative alone.
+
+**Postcodes: from the address register; the towns from Byggðastofnun.** Three digits before the
+town ("101 Reykjavík"), each put at the middle of its addresses: 175 in the build (101 at
+-21.9355, 64.1457; 600, Akureyri, at -18.1012, 65.6766). The register has no town names, so
+each postcode's town comes from Byggðastofnun's table (the Regional Development Institute, which
+looks after postcodes): WFS layer `byggdastofnun:postnumer` on `gis.natt.is` as a CSV of
+`postnumer`, `stadur` and `flokkun_postnumera` (10 kB, 201 rows, 176 codes). Licence, from its
+catalogue record (`22e98d21-a86b-4b62-ad58-a6d17703b612`): "Öllum er heimilt að afrita, endurnýta
+og birta gögnin að vild", credited "Byggt á gögnum frá Byggðastofnun". Its notes are cut off
+("Akureyri, dreifbýli" becomes "Akureyri"). It calls 815 and 816 "Ölfus" where people say
+Þorlákshöfn, and 230, 260 and 262 "Reykjanesbær" where many say Keflavík or Njarðvík. Its
+polygons (5.8 MB) are not used: they could turn a drawn area into a postcode list for the
+for-sale portal below. **GeoNames' `IS.zip`: rejected for the points** (CC BY 4.0; 195 rows but
+82 distinct points: 26 codes share one Reykjavík point). It is still the search corpus's source
+of place names.
+
+**Timetables: Strætó's feed, adopted.** `https://opendata.straeto.is/data/gtfs/gtfs.zip` (21 MB,
+no key; the Mobility Database's only Icelandic feed, `tld-4056`, so its catalogue is not read).
+Licence as read on `https://www.straeto.is/en/open-data`: modelled on the UK Open Government
+Licence, "a perpetual licence for the permanent use of the information anywhere, free of
+charge"; copying, publishing, adapting and commercial use allowed; credit the source. Three
+agencies: Strætó (the capital's buses and the country routes it runs: 51 to Selfoss, Vík and
+Höfn, 55 to Keflavík airport, 57 between Akureyri and Reykjavík and others), Akureyri's town
+buses and Reykjanesbær's. Built for Tuesday 2026-12-15: 12,087 connections arriving 07:00 to
+09:00, all bus, 1,213 stops, 525 trips. Checked against the feed: 2,659 trips run that day, 554
+of them starting between 05:00 and 08:59, which fits. Modes: bus and any public transport.
+**In no feed found:** Ísafjörður's and Vestmannaeyjar's town buses, the ferries (Herjólfur,
+Baldur, Hrísey, Grímsey), airport coaches, domestic flights. Iceland has no railway, and FlixBus
+doesn't run there (not probed).
+
+**OpenStreetMap: Geofabrik's Iceland extract.** `europe/iceland` (65 MB). Admin levels as counted
+in the extract and set in the code: 2 is "Ísland" (the home area), 5 the eight regions
+(landshlutar), 6 the 61 municipalities (sveitarfélög), which is what is shown after a place name.
+A municipality's name is often not the town's ("Sveitarfélagið Árborg" for Selfoss,
+"Akureyrarbær"); register addresses carry the postal town instead. Road profile `is` (km/h: 90
+on paved open roads, by class trunk 90, primary 85, secondary 75, tertiary 65; built-up 50;
+implied limits `is:urban` 50 and `is:rural` 90). The law (Umferðarlög 77/2019) gives 50 in
+built-up areas, 90 on paved roads outside them and 80 on gravel; there are no motorways, in law
+or in the extract. Driving takes no account of a road's surface (the 80 on gravel), and the
+highland F-roads, closed in winter, are not treated apart. Language `is` (`LANGUAGES` in
+`app/src/geocode.ts`): the number follows the street ("Laugavegur 12", "Bragagata 34B"), and
+streets are recognised by their ending in the
+nominative and the dative (`-gata` and `-götu`, `-vegur` and `-vegi`, `-braut`, `-stígur` and
+`-stíg`, `-stræti`, `-tröð`, `-sund`, `-torg`). Those eight are the safe ones, counted in the
+register's nominative column (rows): -gata 10,393, -braut 9,793, -vegur 9,278, -stígur 2,129,
+-stræti 1,398, -tröð 847, -sund 746, -torg 106. Endings that towns and farms share (`-holt`,
+`-tún`, `-hlíð`, `-ás`, `-staðir`, `-nes`, `-vík`) are left out. Search folds ð to d, þ to th and
+æ to ae, and drops accents, so "Hafnarfjordur" finds Hafnarfjörður. Basemap to z13.
+
+**Homes: a rough link to Igloo for renting; buying has only the apology.** The ladder, as tried
+on 2026-12-08:
+- **1 API:** none found. HMS publishes registers of sales and leases, not homes on the market.
+- **2 Scraped:** not built (`listings=None`): a later job, renting only. Igloo's own search JSON,
+  `https://rent-api.myigloo.is/api/listings/` with `sw_lat`, `sw_lng`, `ne_lat`, `ne_lng`,
+  answered plain requests (no key or cookie): a count, and items with price, size, rooms,
+  address, coordinates and photos; with `include_locations=true` every match's point. A box
+  over central Reykjavík returned 210, the 12 on the page all inside it; 938 listings
+  nationwide that day. No polygon parameter was seen. Igloo sells an API product; the endpoint
+  is the website's own. Terms not read.
+- **3 Area links:** none (`portals=[]`): no Icelandic portal was found to take a polygon.
+- **4 Rough links: Igloo, for renting** (`home_links`, a box):
+  `https://myigloo.is/listings?sw_lat={south}&sw_lng={west}&ne_lat={north}&ne_lng={east}`. The
+  server-rendered page honours the box: one round Akureyri returned 13 homes, all inside it.
+  **Buying ships with the apology**: no site takes a box or a point.
+- **Others:** fasteignir.visir.is (the biggest for-sale portal reached) searches by postcode
+  list only: `/ajaxsearch/getresults?stype=sale&zip=101` returned 563 results as an HTML
+  fragment, 25 cards a page, with no coordinates. A link by postcode list is in its script
+  (`/search/results/?stype=sale#/?zip=101,105,107`), not opened in a browser and not set: it
+  would need the drawn area turned into postcodes. Terms not read. mbl.is/fasteignir answered
+  the first request with a Cloudflare challenge (403), and we stopped. leiga.is registers
+  leases and has no listings. Not probed: bland.is, Facebook groups, agencies' own sites.
+
+### Luxembourg (`lu`)
+
+The whole country in a box (`[5.59, 49.36, 6.67, 50.27]`: the country and about 10 km round it;
+`pipeline/hah/regions/lu.py`). Arlon, Bastogne, Bitburg, Trier's main station and the centre of
+Thionville are inside; Metz, Saarbrücken and Liège are not. **The margin has no roads**:
+Geofabrik's Luxembourg extract ends just past the border, so roads, places and walkability stop
+there, while the basemap and the timetable's cross-border stops reach into it. The Lorraine,
+Rheinland-Pfalz, Saarland and Belgium extracts would fill it (not done).
+
+**STATEC's commune tables (lustat): adopted, as the ingredients of our own index.** Luxembourg
+publishes nothing socio-economic below the commune, and no current index (see below). Two tables
+from STATEC's lustat, each one small CSV by plain GET, no key (the dataflow version must be 1.1):
+`https://lustat.statec.lu/rest/data/LU1,DF_C1600,1.1/M030..A?startPeriod=2020&format=csvfilewithlabels`
+(the median monthly salary by municipality, 84 kB) and `…/LU1,DF_X026,1.1/C6..A?…` (the
+unemployment rate by municipality, from IGSS and ADEM, 529 kB). Licence: CC0 as catalogued on
+data.public.lu (`cc-zero`); lustat's own licence page was not read. The latest year with figures
+for at least 90 communes is read: 2025 for both, 100 communes each (salary €3,473 to €7,048,
+Luxembourg City €6,000; unemployment 2.5% to 10.8%). The index (`zones/lu.py`): the two
+standardised, turned so that higher is better, averaged with equal weights and ranked into
+tenths among the 100 communes, 10 the least hardship; ten communes in each tenth. Three
+indicators, all featured: `overall` ("Economic hardship"), `income` (labelled "Salaries",
+because it is a salary: it leaves out pensions, benefits and the self-employed) and
+`employment`. It is never called STATEC's. The join is by name, since STATEC's codes are its own
+and not LAU2: all 100 match, with one alias ("Redange-sur-Attert" for the boundary file's
+"Redange/Attert"), and the build fails if fewer than 98 find both figures. **Limits:** a commune
+is the finest area there is, so Luxembourg City (about 130,000 people) is one area, and so is
+each southern town: the decile note and every help text say so. STATEC's own caution on the
+unemployment table: IGSS and ADEM place people by postcode, some postcodes cross commune
+borders, and it "recommends very careful use". The salary table's notes don't say whether a
+commune's figure is for people living or working there; the ranking (Niederanven,
+Weiler-la-Tour, Schuttrange at the top) reads as residents. Not confirmed from STATEC. No
+commune table exists for education, for people on REVIS or for occupations (all 907 lustat
+dataflows looked through).
+
+**STATEC's "indice socio-économique par commune" (2017): rejected.** Made with the Ministère de
+l'Intérieur for sharing out the communes' funding (press release N° 22-2017, read). One of its
+five ingredients is the share of single-parent households (family status), and its values are
+published only as a table in a PDF bulletin (Bulletin du STATEC n° 2/2017, not fetched). No
+newer edition was found.
+
+**Census 2021 by commune, and finer grids: rejected.** The census tables on lustat are by age,
+sex, citizenship, country of birth, marital status and household type: not read. STATEC's 1 km
+census grid is on the geoportal as map layers of population and nationality only, with no
+income and no file to download. Eurostat's 2021 census grid (566 MB, not downloaded) has no
+income either, by its documentation. The Ville de Luxembourg's "Observatoire social" reports are
+PDFs for one commune (the one tried answered 503). **Noted, not used:** the Observatoire de
+l'Habitat's advertised rents for the capital's 24 quartiers (CC0 on data.public.lu): a housing
+cost, not hardship, and using it to split the capital would be a product decision.
+
+**Boundaries: ACT's "Limites administratives du Grand-Duché de Luxembourg", adopted.**
+Administration du cadastre et de la topographie, on data.public.lu, CC0, updated monthly.
+`https://data.public.lu/fr/datasets/r/39af91a6-9ce4-4c18-8271-313b3ad7c7f5` (the portal's
+permalink to `limadmin.geojson`, 1.2 MB). Not a FeatureCollection: one JSON object with a
+collection per level; its `communes` collection has 100 MultiPolygons, already WGS84, with
+`COMMUNE`, `CANTON` and `LAU2`. 100 of 100 written. The zone's code is the `LAU2`, which is also
+the address register's.
+
+**Addresses: ACT's "Adresses géoréférencées (BD-Adresses)", the national register, adopted.**
+`https://data.public.lu/fr/datasets/r/5cadc5b8-6a7d-4283-87bc-f9e58dd771f7` (the permalink to
+`addresses.csv`, 28 MB, weekly). CC0. Semicolons, UTF-8 with a byte-order mark, WGS84 and LUREF
+coordinates; read as published with the `csv` schema. 179,831 rows, 542 localities, 4,201
+postcodes; 15 rows have no number. The town is the `localite`, not the commune: it is what an
+address is written with. House numbers keep the register's capital letter ("2A"). The
+publisher's caveats: a point sits on the parcel or its largest building, not the door; several
+addresses can share one; not every address has a position yet. Streets are in one language
+each, as the commune registers them. **Held out of the index for the search answer key**, by
+LAU2 code: Ettelbruck (0605, a northern town; 2,421 addresses) and Wincrange (0502, rural: 27
+villages with Luxembourgish street names; 1,953): 4,374 points held out, 175,442 indexed.
+OpenStreetMap has 171,920 objects with a house number in the extract, about 96% of the
+register's count, so the held-out communes' addresses are largely in the index from there.
+
+**Postcodes: from the address register.** Four digits, written before the town with the
+country's letter ("L-1468 Luxembourg"); the register has the digits alone. Each is put at the
+middle of its addresses: 4,200 codes with a point (one of the 4,201 has only a numberless
+address). Very fine: 3,019 of the codes cover a single street. **Each is filed twice, as "1468"
+and as "L1468"** (8,400 entries in the build), and the pattern is `(?:L[-\s]?)?\d{4}`, so
+"L-1468", "L1468" and "1468" are all found: with the digits alone the app did not read the code
+out of "L-1468", where it follows a hyphen. Not needed: GeoNames' `LU.zip` (CC BY 4.0; 4,330
+codes written "L-4968", 134 of them not in the register).
+
+**Timetables: the national feed, adopted.** "Horaires et arrêts des transport publics (GTFS)",
+Administration des transports publics, on data.public.lu; no key. Licence: CC BY as catalogued
+there (`cc-by`). The file's name changes every week, so there is no fixed URL: the dataset's API
+(`https://data.public.lu/api/1/datasets/horaires-et-arrets-des-transport-publics-gtfs/`) is read
+and the newest zip among its resources taken (`gtfs-20261202-20270702.zip`, 20.5 MB). CFL's
+trains, Luxtram, the RGTR's national buses, the capital's AVL buses, TICE in the south and the
+cross-border lines (Trier, Saarburg, Bastogne) in one feed. Built for Tuesday 2026-12-15: 52,304
+connections arriving 07:00 to 09:00 (bus 50,126, tram 1,295, rail 883), 2,745 stops, 3,042
+trips. The rail count looked low and was checked against the feed: 992 rail trips that day,
+1,504 of their stop times arriving between 06:00 and 09:00, so 883 is right for five CFL lines.
+The feed's agencies say `Europe/Berlin`; the region says `Europe/Luxembourg`: the same clock.
+Modes: bus, "Train & tram", any public transport. The Mobility Database's two entries (`mdb-1108`,
+`mdb-3132`) are stale copies of this feed, both inactive, so its catalogue is not read.
+
+**FlixBus: no Luxembourg feed.** `gtfs_generic_lu.zip` answers 403. The Europe-wide file has five
+stops in the box and could be added as a coach feed; it is not, so there is no coach mode.
+
+**OpenStreetMap: Geofabrik's Luxembourg extract.** `europe/luxembourg` (48 MB). Admin levels as
+counted in the extract and set in the code: 2 is "Lëtzebuerg" (the home area: the country's
+`name` in OpenStreetMap is Luxembourgish), 6 the 12 cantons, 8 the 100 communes, which is what
+is shown after a place name ("Kirchberg, Luxembourg", "Belval, Sanem"). **`country_names` leaves
+out "Luxembourg" itself** ("Grand Duchy of Luxembourg", "Grand-Duché de Luxembourg", "LU"): the
+capital has the country's name, and "…, Luxembourg" at the end of an address is the city. Road
+profile `lu` (km/h: motorways 130, open roads 90, built-up 50; implied limits `lu:urban` 50,
+`lu:rural` 90, `lu:motorway` 130). Motorways are 110 in the wet (`maxspeed:conditional`), which
+is not read. Language `fr` (`LANGUAGES` in `app/src/geocode.ts`): the number comes first, and a
+comma after it ("13, rue Erasme") is read as part of the address. Counted over the register's
+8,744 pairs of street and locality: 60.9% start with a French kind of street the `fr` entry
+knows (75.9% of addresses). The rest are Luxembourgish, which no language entry covers: a
+preposition and a field name (`am` 363, `op` 342, `an` 241, `um` 238) or one word (about 1,500
+streets, 20,500 addresses, ending `-strooss`, `-wee`, `-gaass`, `-bierg`, `-pad`). French first
+words the entry lacks: `montée` (51), `val` (13), `domaine` (11), `grand-rue` (27). Basemap to
+z14.
+
+**Homes: athome.lu links that carry the drawn area; none on our own map yet.** The ladder, as
+tried on 2026-12-08:
+- **1 API:** none found (not searched in depth).
+- **2 Scraped:** not built (`listings=None`): a later job. athome.lu's search pages answered
+  plain requests (a desktop browser User-Agent, 11 requests that day, all but one mistyped URL
+  200) with the results as JSON in the page (`window.__INITIAL_STATE__`: `search.total`,
+  `search.list`, 20 a page; each home with its coordinates, address, price, type, bedrooms,
+  floor area and photos). Its `robots.txt` sets `Crawl-delay: 1` and disallows `/search/`, not
+  `/srp/`; terms not read. Not tried from hf2.
+- **3 Area links: athome.lu, shipped** (`portals=["athome"]`; `athomeUrl` in
+  `engine/src/portals.ts`).
+  `https://www.athome.lu/en/srp/?tr=rent&geopolygon=<JSON>` (and `tr=buy`), the JSON
+  `{"polygon":[[lat,lon],…]}` percent-encoded: latitude first, the ring closed by repeating the
+  first point. A rectangle round the centre of Esch-sur-Alzette returned 453 rentals, the 20 on
+  the page all inside it, and 684 homes for sale. **A 100-point ring over Luxembourg City, a
+  link of 2,784 characters, came back whole** (3,134 rentals, the 20 on the page all inside the
+  ring, which has five lobes so that the test means something). **Rings of 200 points (5,499
+  characters, with filters) and 300 points (8,128) returned an empty page**, HTTP 200 and no
+  error, so a link that is too long would show no homes. The app keeps a ring to about 85
+  points (`POLYLINE_BUDGET.athome`), four decimals. Not tested: where between 100 and 200
+  points the limit is, an open ring, holes, the page in a real browser. The price and bedroom
+  parameters in the site's script (`price_min`, `price_max`, `bedrooms_min`) are unverified by
+  a fetch (the one request with them also had the long ring), so the link carries none.
+- **4 Rough links:** none set (`home_links=[]`), since the area link works. In the site's
+  script, not fetched: `…/srp/?tr=rent&distance=<lat>,<lon>,<km>`.
+- **Others:** immotop.lu answered the first request with a captcha page (403), and we stopped.
+  wortimmo.lu searches by its own location ids and a radius; vivi.lu's search is a POST form.
+  No linkable area was found on either.
+
 ---
 
 ## Playbook: sources for a new geography
@@ -2335,3 +3181,7 @@ What each region has today:
 | nir | none found | not built: PropertyPal (the one portal with real stock) and PropertyNews refused plain requests (403); needs Andrew's yes (not yet asked) | none usable: Rightmove and OnTheMarket take the Great Britain polygon links but list almost nothing here (Greater Belfast: 5 and 2 for sale); Zoopla refused a plain request | **what the region ships with**, with no links; PropertyPal's place-name search would need a `{place}` value in `roughLink` |
 | no | none found: FINN's APIs are for agents and advertisers | not built: FINN.no's search answers plain requests with listings and coordinates (a later job) | **FINN.no** (`polylocation`, longitude first; a 300-point ring, 5,159 characters, came back whole; 2026-12-08) | no listings service to fail; FINN's radius and box links are verified, not set |
 | be | none found | not built: Immoweb's search JSON answers plain requests with the polygon (a later job); Zimmo: Cloudflare challenge | **Immoweb** (`geoSearchAreas`, encoded polyline, latitude first; a 401-point ring, 2,311 characters, came back whole; `minPrice`, `maxPrice`, `minBedroomCount` verified; 2026-12-08) | no listings service to fail; no rough links set |
+| au | none open to us: Domain's API needs an approved account (2026-12-08) | **view.com.au's own map search** by the drawn area's box, for renting and buying (listings 0.9.0; one request a lookup, the first 200 homes of a cell; rents per week). realestate.com.au and Domain refused plain requests (429; 403); needs Andrew's yes (not yet asked) | none found: no Australian portal link carries a drawn area (the two big portals could not be read) | the fallback if the service fails, with view.com.au box links for renting and buying (central Brisbane: 463 and 692 homes, all inside the box; 2026-12-08) |
+| se | none open to us: Booli's API needs a registered caller id; HomeQ's documented API gives keys to landlords only | **renting: HomeQ's own search** by the drawn area's box (listings 0.9.0; `listings.channels` is rent only). Buying: not built: Hemnet and Booli refused plain requests (403, Cloudflare); needs Andrew's yes (not yet asked) | none found: no Swedish portal was seen to take a drawn shape (Hemnet and Booli could not be read) | the fallback if the service fails, with a HomeQ box link for renting (read in the page's code, not opened in a browser). **Buying has nothing verified** |
+| isl | none found: HMS publishes sales and leases, not homes on the market | not built: Igloo's own search JSON takes a box and answers plain requests (a later job, renting only). Buying: fasteignir.visir.is answers by postcode list only, with no coordinates; mbl.is: Cloudflare challenge | none: no Icelandic portal takes a polygon | **what buying ships with** (no link takes a box or a point). Renting has a rough link: **Igloo** by box (`myigloo.is/listings?sw_lat=…`; a box round Akureyri returned 13 homes, all inside; 2026-12-08) |
+| lu | none found | not built: athome.lu's `/srp/` pages carry the results as JSON and answer plain requests (a later job); immotop.lu: captcha (403) | **athome.lu** (`geopolygon`, JSON `{"polygon": [[lat, lon], …]}`, latitude first; a 100-point ring, 2,784 characters, came back whole; 200 and 300 points returned an empty page, so the app keeps to about 85; 2026-12-08) | no listings service to fail; no rough links set |

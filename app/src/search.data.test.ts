@@ -255,6 +255,19 @@ const CASES: Record<string, Case[]> = {
     { q: "Stockholms centralstation", expect: (r) => /centralstation/.test(r.label), near: [18.058, 59.33], km: 1 },
   ],
   // countries added 2026-12-08: cities, a university, a postcode, a street, a suburb
+  au: [
+    // the city's point, not the middle of Greater Sydney's outline 40 km west (2026-12-08)
+    { q: "Sydney", expect: { label: "Sydney", kind: "city" }, near: [151.208, -33.87], km: 5 },
+    { q: "Melbourne VIC", expect: { label: "Melbourne" }, near: [144.963, -37.814], km: 5 },
+    { q: "Perth, Australia", expect: { label: "Perth" }, near: [115.86, -31.956], km: 5 },
+    { q: "Brisbane", expect: { label: "Brisbane" }, near: [153.023, -27.469], km: 5 },
+    { q: "2000", expect: { label: "2000", kind: "postcode" }, near: [151.206, -33.868], km: 2 },
+    // suburb, state, postcode: the state and the code are dropped, the suburb is the town
+    { q: "12 King Street, Newtown NSW 2042", expect: { label: "12 King Street", kind: "address" }, near: [151.1874, -33.8925], km: 0.3 },
+    { q: "University of Sydney", expect: (r) => /University of Sydney/.test(r.label), near: [151.188, -33.889], km: 1.5 },
+    { q: "Sydney Opera House", expect: { label: "Sydney Opera House" }, near: [151.215, -33.857], km: 0.5 },
+    { q: "Flinders Street Station", expect: (r) => /Flinders Street/.test(r.label), near: [144.9665, -37.8184], km: 0.5 },
+  ],
   be: [
     { q: "Gent", expect: { label: "Gent", kind: "city" }, near: [3.725, 51.054], km: 4 },
     // the English name of a Flemish city
@@ -281,6 +294,15 @@ const CASES: Record<string, Case[]> = {
     { q: "Storgata 5, 0184 Oslo", expect: { label: "Storgata 5", kind: "address" }, near: [10.7485, 59.9132], km: 0.3 },
     { q: "Universitetet i Oslo", expect: (r) => /Universitetet i Oslo/.test(r.label), near: [10.719, 59.942], km: 2 },
     { q: "Frognerparken", expect: { label: "Frognerparken" }, near: [10.702, 59.927], km: 1 },
+  ],
+  fi: [
+    { q: "Helsinki", expect: { label: "Helsinki", kind: "city" }, near: [24.94, 60.167], km: 5 },
+    { q: "Tampere", expect: { label: "Tampere" }, near: [23.76, 61.498], km: 5 },
+    { q: "Turku", expect: { label: "Turku" }, near: [22.267, 60.452], km: 5 },
+    { q: "00100", expect: { label: "00100", kind: "postcode" }, near: [24.93, 60.172], km: 2 },
+    { q: "Mannerheimintie 5, 00100 Helsinki", expect: { label: "Mannerheimintie 5", kind: "address" }, near: [24.9397, 60.1695], km: 0.3 },
+    { q: "Aalto University", expect: (r) => /Aalto/.test(r.label), near: [24.826, 60.185], km: 1.5 },
+    { q: "Ateneum", expect: { label: "Ateneum" }, near: [24.944, 60.17], km: 0.5 },
   ],
   ie: [
     { q: "Dublin", expect: { label: "Dublin", kind: "city" }, near: [-6.26, 53.35], km: 5 },
