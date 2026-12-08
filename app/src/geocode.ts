@@ -982,7 +982,12 @@ export class Geocoder {
     if (!keyWords.length) return [];
     // the rarest words may be the town ("main st columbia", "3 sweet hill drive bury st edmunds"):
     // the street is in one of the next shards
-    const [rows, areas] = await Promise.all([this.rows<StreetRow>(meta.addrKeys, meta.addr, keyWords, 3), this.admin()]);
+    // a street word in thousands of towns ("Rue de l'Église") is also filed under "<word>-<town
+    // word>" (pipeline/hah/find.py, TOWN_SPLIT): looked up from the other words typed, those
+    // files are the lightest
+    const townTyped = [...rest, ...core].filter((t) => t.length >= 3 && !STOP.has(t) && !/^\d+$/.test(t));
+    const byTown = core.flatMap((w) => townTyped.filter((t) => t !== w).map((t) => `${w}-${t}`));
+    const [rows, areas] = await Promise.all([this.rows<StreetRow>(meta.addrKeys, meta.addr, [...keyWords, ...byTown], 3), this.admin()]);
     const towns = (words: string[]) => this.placesNamed(words);
     const scored = await Promise.all(
       rows.map(async (r) => {

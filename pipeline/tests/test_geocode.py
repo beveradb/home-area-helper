@@ -12,6 +12,9 @@ def test_normalise_and_keys():
     assert normalise("St. Albans") == "st albans"
     assert normalise("Bryn-y-Maen (Conwy)") == "bryn y maen conwy"
     assert shard_keys("Edinburgh Waverley") == {"ed", "wa"}
+    # stop words are never looked up when another word is typed (app STOP): not filed under them
+    assert shard_keys("Saint-Martin-de-la-Place") == {"sa", "ma", "pl"} and shard_keys("Le Mans") == {"ma"}
+    assert shard_keys("The") == {"th"}
     assert postcode_key("CB2 1TN") == ("CB2", "CB21TN")
     assert postcode_key("B1  1AA") == ("B1", "B11AA")
 

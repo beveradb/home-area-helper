@@ -3,9 +3,10 @@
 Sources and why: ``docs/DATA-SOURCES.md``; the data: ``docs/DATA.md`` "France". Decisions marked
 (lead) were made by the lead session on 2026-12-08 for the owner to check.
 
-- Neighbourhoods (lead): homearea.info's own economic-hardship index per IRIS, from INSEE's
-  Filosofi 2021 200 m grid and census 2022 (``zones/fr.py``; Licence Ouverte 2.0). France has no
-  official index with domains. Boundaries: IGN and INSEE's Contours… IRIS 2024.
+- Neighbourhoods: the published French European Deprivation Index (F-EDI 2021) per IRIS, with a
+  caution for its protected ingredients (Andrew's rule, 2026-12-08), and INSEE's income,
+  education and employment beside it (``zones/fr.py``; Licence Ouverte 2.0). Boundaries: IGN
+  and INSEE's Contours… IRIS 2024.
 - Area (lead): the country plus 25 km, as a ring (``scripts/make_country_area.py FRA
   --home=-5.5,41,10,51.5``). Corsica is beyond the script's island margin, so the ring is the hull
   round the mainland and the island: it takes in the sea between them, and the edges of Spain,
@@ -23,8 +24,8 @@ Sources and why: ``docs/DATA-SOURCES.md``; the data: ``docs/DATA.md`` "France". 
   catalogue (transport.data.gouv.fr) and takes every current GTFS file: SNCF's national one
   (TGV, Intercités, TER), Île-de-France Mobilités, the regional aggregates, every other
   network's, and FlixBus and BlaBlaCar Bus as coaches.
-- Homes (lead): no portal link or listings yet. Bien'ici's search answers a polygon (a listings
-  adapter is a later job); see ``HOME_LINKS`` for what could and could not be checked.
+- Homes: Bien'ici on the site's map (listings service, ``adapters/bienici.py``) and Bien'ici links
+  that carry the drawn area (``bieniciUrl`` in ``engine/src/portals.ts``).
 """
 
 from __future__ import annotations
@@ -380,16 +381,18 @@ def fr_feeds() -> list[Feed]:
 
 # ---- homes ------------------------------------------------------------------------------------
 
-# None yet. Bien'ici's site writes a search area into its address as `limite=<encoded polyline>`
-# (from its bundle), but the page is a single-page app: a plain fetch gets the same empty shell
-# for any address, so the link can't be verified without a browser (docs/DATA-SOURCES.md).
+# No box or radius links: Bien'ici's own link carries the drawn area (``portals``), checked in a
+# headless browser on 2026-12-08 (a plain fetch gets only the single-page app's empty shell).
 HOME_LINKS: list[dict] = []
 
 ATTRIBUTION = [
     OSM_ATTRIBUTION,
     PROTOMAPS_ATTRIBUTION,
-    {"text": "Economic hardship: homearea.info's own index from Insee's Filosofi 2021 200 m grid and 2022 census "
-             "(Licence Ouverte 2.0). homearea.info ranks the neighbourhoods into tenths; Insee doesn't endorse this site.",
+    {"text": "Deprivation: French European Deprivation Index (F-EDI) 2021, MapInMed and Anticipe (Inserm U1086), "
+             "published by Santé publique France (Licence Ouverte 2.0); homearea.info ranks it into tenths",
+     "url": "https://odisse.santepubliquefrance.fr/explore/dataset/french-european-deprivation-index-f-edi-2021-par-iris/"},
+    {"text": "Income, education and employment: Insee, Filosofi 2021 200 m grid and 2022 census (Licence Ouverte 2.0). "
+             "homearea.info ranks the neighbourhoods into tenths; Insee doesn't endorse this site.",
      "url": "https://www.insee.fr"},
     {"text": "Neighbourhood boundaries: IGN and Insee, Contours… IRIS 2024 (Licence Ouverte 2.0)",
      "url": "https://geoservices.ign.fr/contoursiris"},
@@ -431,7 +434,8 @@ COUNTRY = Country(
     holidays="FR",
     timezone="Europe/Paris",
     mode_labels={"train": "Train, metro & tram"},
-    portals=[],
+    # Bien'ici links carry the drawn area (engine/src/portals.ts bieniciUrl, checked 2026-12-08)
+    portals=["bienici"],
     home_links=HOME_LINKS,
     # homes on the map: the listings service (listings/hah_listings/adapters/bienici.py)
     listings={"url": "https://listings.homearea.info", "channels": ["rent", "buy"], "source": "bienici"},

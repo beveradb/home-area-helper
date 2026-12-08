@@ -12,7 +12,7 @@ import { ringArea } from "./contour";
 import { simplifyRing } from "./simplify";
 import { effective, sourceParams, withLegacy } from "./homeFilters";
 
-export type PortalId = "zoopla" | "rightmove" | "onthemarket" | "funda" | "finn" | "immoweb" | "fotocasa" | "athome" | "boligsiden";
+export type PortalId = "zoopla" | "rightmove" | "onthemarket" | "funda" | "finn" | "immoweb" | "fotocasa" | "athome" | "boligsiden" | "bienici";
 
 export interface PropertyPrefs {
   channel: "buy" | "rent";
@@ -36,12 +36,12 @@ export interface PropertyPrefs {
 // (FINN's area is written out point by point, about 17 characters each; its budget is in the same
 // measure as the others, the escaped polyline, at about 6 characters a point. A 300-point ring,
 // 5,159 characters, came back whole on 2026-12-08: the budget is about 250 points)
-export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500, funda: 1450, finn: 1500, immoweb: 2200, fotocasa: 1500, athome: 520, boligsiden: 1500 };
+export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500, funda: 1450, finn: 1500, immoweb: 2200, fotocasa: 1500, athome: 520, boligsiden: 1500, bienici: 1450 };
 /** Portals that list only one channel (Boligsiden: homes for sale). Others take both. */
 export const ONLY_CHANNEL: Partial<Record<PortalId, PropertyPrefs["channel"]>> = { boligsiden: "buy" };
 export const MAX_PARTS = 8;
 /** Portals that respect keyhole holes; others search the whole outer ring. */
-export const HONOURS_HOLES: Record<PortalId, boolean> = { zoopla: true, rightmove: false, onthemarket: true, funda: false, finn: false, immoweb: false, fotocasa: false, athome: false, boligsiden: false };
+export const HONOURS_HOLES: Record<PortalId, boolean> = { zoopla: true, rightmove: false, onthemarket: true, funda: false, finn: false, immoweb: false, fotocasa: false, athome: false, boligsiden: false, bienici: false };
 
 export interface PortalLink {
   portal: PortalId;
@@ -170,6 +170,25 @@ export function athomeUrl(_enc: string, p: PropertyPrefs, ring: Position[]): str
   return `https://www.athome.lu/en/srp/?tr=${p.channel === "buy" ? "buy" : "rent"}&geopolygon=${encodeURIComponent(JSON.stringify({ polygon }))}`;
 }
 
+/**
+ * Bien'ici (France): `limite` is a Google encoded polyline, latitude first, the ring closed, under
+ * `/recherche/{location|achat}/zone-recherchee`; `camera` (zoom_lon_lat) is needed, or the site
+ * searches its default view instead. Checked 2026-12-08 in headless Chrome: the page sent the
+ * polyline unchanged as its search's `limit` for rings of 40, 200 and 300 points (a 1,409
+ * character polyline), and a pentagon round central Lyon gave 514 rentals and 1,592 homes for
+ * sale. Price and bedroom filters: not checked, so not passed. Holes: not relied on.
+ */
+export function bieniciUrl(enc: string, p: PropertyPrefs, ring: Position[]): string {
+  const lons = ring.map((q) => q[0]);
+  const lats = ring.map((q) => q[1]);
+  const [w, e, s, n] = [Math.min(...lons), Math.max(...lons), Math.min(...lats), Math.max(...lats)];
+  // a zoom that shows the whole area (a 256-pixel tile, a window about 1,000 pixels wide)
+  const span = Math.max(e - w, (n - s) * 1.5, 1e-4);
+  const zoom = Math.max(5, Math.min(16, Math.floor(Math.log2((360 * 4) / span))));
+  const camera = `${zoom}_${((w + e) / 2).toFixed(5)}_${((s + n) / 2).toFixed(5)}`;
+  return `https://www.bienici.com/recherche/${p.channel === "buy" ? "achat" : "location"}/zone-recherchee?limite=${encodeURIComponent(enc)}&camera=${camera}`;
+}
+
 const FOTOCASA_DIGITS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-";
 
 /**
@@ -280,6 +299,7 @@ const BUILDERS: Record<PortalId, (enc: string, p: PropertyPrefs, ring: Position[
   fotocasa: fotocasaUrl,
   athome: athomeUrl,
   boligsiden: boligsidenUrl,
+  bienici: bieniciUrl,
 };
 
 /** Links for one polygon of a result (one area), one per portal that can take it. */

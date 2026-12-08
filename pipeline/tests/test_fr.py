@@ -37,12 +37,12 @@ def test_region_config():
         assert not c.within(lon, lat), name
     assert c.profile == "fr" and c.admin_levels == (3, 4, 6, 8) and c.show_level == 6 and c.home == "France métropolitaine"
     assert c.language == "fr" and c.country_names == ("France", "FR") and c.timezone == "Europe/Paris" and c.holidays == "FR"
-    assert c.portals == [] and c.listings["source"] == "bienici" and c.home_links == [] and c.basemap_max_zoom == 12
+    assert c.portals == ["bienici"] and c.listings["source"] == "bienici" and c.home_links == [] and c.basemap_max_zoom == 12
     assert c.osm[0].key == "osm/france-latest.osm.pbf"
     assert c.postcode.manifest() == {"pattern": r"\d{5}", "shard": 2, "position": "before-town", "label": "Postcode"}
     ap = fr.ADDRESS_POINTS
     assert ap.schema == "csv" and ap.delimiter == ";" and ap.hold_out == {"code_insee": frozenset({"68066", "48061"})}
-    for s in (fr.BAN, zones.GRID, zones.ACTIVITY, zones.DIPLOMAS, zones.CONTOURS):
+    for s in (fr.BAN, zones.FEDI, zones.GRID, zones.ACTIVITY, zones.DIPLOMAS, zones.CONTOURS):
         assert s.licence.startswith("Licence Ouverte")
 
 
@@ -205,33 +205,46 @@ def _values():
     return values
 
 
-def test_index_direction_missing_values_and_protected_columns():
+def _fedi():
+    """F-EDI's scores for the same IRIS: higher is more deprived ("I00" the most); an overseas row is left out."""
+    rows = [{"iris": f"I{i:02d}", "edi": str(5.0 - 0.5 * i)} for i in range(20)]
+    rows += [{"iris": "971010000", "edi": "9.9"}, {"iris": "I21", "edi": ""}]
+    return zones.read_fedi(rows)
+
+
+def test_fedi_as_published_beside_insee_figures():
+    fedi = _fedi()
+    assert len(fedi) == 20 and "971010000" not in fedi and "I21" not in fedi and fedi["I00"] == 5.0
     values = _values()
-    assert set(values) == set(zones.MEASURES)
     assert "I20" not in values["living_standard"] and "I20" not in values["unemployment"]  # fewer than MIN_BASE
     assert "I19" not in values["no_diploma"] and values["unemployment"]["I00"] == 0.2
-    ranked = zones.ranked(values)
-    assert ranked["overall"]["I00"] == 1 and ranked["overall"]["I19"] == 10  # three measures are enough
-    assert "I20" not in ranked["overall"]
+    ranked = zones.ranked(values, fedi)
+    # F-EDI turned: its most deprived score is the first tenth
+    assert ranked["overall"]["I00"] == 1 and ranked["overall"]["I19"] == 10 and "I20" not in ranked["overall"]
     assert ranked["income"]["I19"] == 10 and ranked["employment"]["I00"] == 1 and ranked["education"]["I18"] == 10
     assert "I19" not in ranked["education"]
-    # nothing protected is an ingredient or an indicator, and the columns read are the totals only
+    # the old own index is kept only as a check, and still runs the right way round
+    own = zones.own_index(values)
+    assert own["I19"] > own["I00"] and "I20" not in own
     assert {i.id for i in zones.INDICATORS} == {"overall", "income", "employment", "education"}
     assert [i.id for i in zones.INDICATORS if i.featured] == ["overall", "income", "education"]
+    # the published index carries the caution naming its protected ingredients; INSEE's figures read totals only
+    overall = zones.INDICATORS[0]
+    assert overall.caution and "single parents" in overall.caution and "foreign nationality" in overall.caution
+    assert all(i.caution is None for i in zones.INDICATORS[1:])
     assert zones.GRID_COLUMNS == ("ind", "men", "men_pauv", "ind_snv")
-    words = json.dumps(zones.meta(1)).lower()
-    for protected in ("immigr", "nationalit", "single-parent", "religion", "ethnic"):
-        assert protected not in words
 
 
 def test_build_zones(cache, tmp_path, monkeypatch):
     (cache / "fr").mkdir(parents=True)
     values = _values()
-    features = [_square(f"I{i:02d}", i, 45, commune="Ville", name=f"Quartier {i}") for i in range(21)]
+    features = [_square(f"I{i:02d}", i, 45, commune="Ville", name=f"Quartier {i}") for i in range(22)]
     features[5] = _square("I05", 5, 45, commune="Bourg", name="Bourg", kind="Z")
     monkeypatch.setattr(zones, "iris_features", lambda: iter(features))
     monkeypatch.setattr(zones, "read_measures", lambda known=None: {m: {c: v for c, v in vals.items() if c in known}
                                                                     for m, vals in values.items()})
+    # I19's code changed after F-EDI's geography: it keeps INSEE's figures
+    monkeypatch.setattr(zones, "fedi_scores", lambda: {c: v for c, v in _fedi().items() if c != "I19"})
     written = []
 
     def fake_pmtiles(feats, out):
@@ -243,15 +256,19 @@ def test_build_zones(cache, tmp_path, monkeypatch):
 
     monkeypatch.setattr(build, "write_pmtiles", fake_pmtiles)
     meta = zones.build_zones(tmp_path)
-    assert len(written) == 20 and meta["nations"] == {"fr": {"name": "France", "zones": 20}}  # I20 has no index
+    # I20 and I21 have no figure at all
+    assert len(written) == 20 and meta["nations"] == {"fr": {"name": "France", "zones": 20}}
     props = {f["properties"]["c"]: f["properties"] for f in written}
-    assert props["I00"]["overall"] == 1 and props["I19"]["overall"] == 10 and "education" not in props["I19"]
+    assert props["I00"]["overall"] == 1 and props["I18"]["overall"] == 10
+    assert "overall" not in props["I19"] and props["I19"]["income"] == 10 and "I20" not in props and "I21" not in props
     assert props["I03"]["n"] == "Ville (Quartier 3)" and props["I05"]["n"] == "Bourg"
     saved = json.loads((tmp_path / "zones-meta.json").read_text())
-    assert saved["indicators"][0]["label"] == "Economic hardship" and saved["indicators"][0]["words"]["chip"] == "Hardship"
-    assert saved["indicators"][0]["words"]["levels"][1]["label"] == "Avoid the highest 30%"
+    first = saved["indicators"][0]
+    assert first["label"] == "Deprivation" and first["words"]["chip"] == "Deprivation"
+    assert first["words"]["levels"][1]["label"] == "Avoid the highest 30%" and "single parents" in first["words"]["caution"]
     assert saved["decileNote"].startswith("Ranked among the neighbourhoods of mainland France and Corsica")
-    assert len(saved["sources"]) == 4 and all(s["licence"].startswith("Licence Ouverte") for s in saved["sources"])
+    assert len(saved["sources"]) == 5 and all(s["licence"].startswith("Licence Ouverte") for s in saved["sources"])
+    assert "F-EDI" in saved["sources"][0]["name"]
 
 
 def test_census_rows_come_out_of_insee_zips(tmp_path):
@@ -278,7 +295,7 @@ def test_build_manifest(tmp_path):
     g = m["geocode"]
     assert g["postcode"] == "pattern" and g["language"] == "fr" and g["countryNames"] == ["France", "FR"]
     assert g["postcodeFormat"] == {"pattern": r"\d{5}", "shard": 2, "position": "before-town", "label": "Postcode"}
-    assert m["portals"] == [] and "homeLinks" not in m and m["listings"]["source"] == "bienici"
+    assert m["portals"] == ["bienici"] and "homeLinks" not in m and m["listings"]["source"] == "bienici"
     assert [i["id"] for i in m["zones"]["indicators"]] == ["overall", "income", "education", "employment"]
     texts = " ".join(a["text"] for a in m["attribution"])
-    assert "Insee" in texts and "Base Adresse Nationale" in texts and "IGN" in texts and "doesn't endorse" in texts
+    assert "Insee" in texts and "Base Adresse Nationale" in texts and "IGN" in texts and "F-EDI" in texts

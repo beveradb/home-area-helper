@@ -539,12 +539,25 @@ def _merge_near(groups: list[dict]) -> list[dict]:
 #: keeps only the streets filed under no lighter word: the app fetches the lightest few of the
 #: words typed, so "Bear Creek Road" is found under "bear". (``hah validate`` allows 3 MB.)
 WORD_CAP = 2_000_000
+#: A street word still heavier than this after ``WORD_CAP`` (France's "l'Église", "Jean", "Grande":
+#: a street of that name in thousands of communes, filed under no other word) is split by town:
+#: each of its rows is also filed under "<word>-<town word>" ("leglise-colmar"), which the app
+#: looks up from the town typed after the street, and the word's own shard keeps its biggest
+#: streets up to this size. (``hah validate`` allows 5 MB a shard.)
+TOWN_SPLIT = 4_000_000
+
+
+def town_words(row: list) -> list[str]:
+    """The words of a street row's town (its context before the comma: "Paris 2e Arrondissement,
+    75002" -> arrondissement, paris), for ``TOWN_SPLIT``."""
+    return key_words(str(row[1]).split(",")[0]) if len(row) > 1 and row[1] else []
 
 
 def write_sharded(rows: list[list], words_of, out_dir: Path, sort_key=None, limit: int = SHARD_BYTES, trim: bool = True,
-                  cap: int | None = None) -> dict:
+                  cap: int | None = None, split_over: int | None = None, towns_of=None) -> dict:
     """File each row under every one of its words' keys (see the module docstring). Given ``cap``,
-    a word heavier than that keeps only the rows with no lighter word."""
+    a word heavier than that keeps only the rows with no lighter word. Given ``split_over`` and
+    ``towns_of``, a word still heavier than ``split_over`` is split by town (``TOWN_SPLIT``)."""
     if out_dir.exists():
         for old in out_dir.rglob("*.json"):
             old.unlink()
@@ -564,6 +577,26 @@ def write_sharded(rows: list[list], words_of, out_dir: Path, sort_key=None, limi
                 keep = {i for i in ids if not any(weight[x] <= cap for x in row_words[i] if x != w and x not in STOP_WORDS)}
                 dropped += len(ids) - len(keep)
                 by_word[w] = keep
+    split_words: list[str] = []
+    if split_over and towns_of:
+        for w in [w for w in by_word if "-" not in w]:
+            ids = by_word[w]
+            if sum(blobs[i] for i in ids) <= split_over:
+                continue
+            split_words.append(w)
+            for i in ids:
+                for t in towns_of(rows[i]):
+                    if t != w:
+                        by_word[f"{w}-{t}"].add(i)
+            # the word alone keeps its biggest streets (the most addresses first), up to the size
+            order = sorted(ids, key=(lambda i: sort_key(rows[i])) if sort_key else None)
+            kept, size = set(), 0
+            for i in order:
+                if size + blobs[i] > split_over:
+                    break
+                kept.add(i)
+                size += blobs[i]
+            by_word[w] = kept
     by_prefix: dict[str, list[str]] = defaultdict(list)
     for w in by_word:
         by_prefix[w[:3]].append(w)
@@ -615,7 +648,7 @@ def write_sharded(rows: list[list], words_of, out_dir: Path, sort_key=None, limi
     for ch, ks in by_char.items():
         (out_dir / "keys" / f"{ch}.json").write_text(json.dumps(dict(sorted(ks.items())), separators=(",", ":")))
     return {"rows": len(rows), "shards": shards, "keys": len(keys), "largest": largest[0], "largestBytes": largest[1],
-            "lighterWord": dropped}
+            "lighterWord": dropped, "splitByTown": sorted(split_words)}
 
 
 def junction_rows(junctions: dict[int, list]) -> list[list]:
@@ -719,11 +752,12 @@ def build_find(pbf: Path, out_dir: Path, work: Path, prefiltered: bool = False, 
                          geo / "find", sort_key=lambda r: -r[4])
     generic = LANGUAGE_GENERIC.get(language or "", frozenset())
     addr = write_sharded(streets, lambda r: street_key_words(r[0], generic), geo / "addr",
-                         sort_key=lambda r: -(len(r[2]) + (len(r[3]) if len(r) > 3 else 0)), trim=False, cap=WORD_CAP)
+                         sort_key=lambda r: -(len(r[2]) + (len(r[3]) if len(r) > 3 else 0)), trim=False, cap=WORD_CAP,
+                         split_over=TOWN_SPLIT, towns_of=town_words)
     return places, {**stats, "junctions": sum(1 for j in c.junctions.values() if j[4]), "findRows": find["rows"], "findShards": find["shards"], "addrStreets": addr["rows"],
                     "addrShards": addr["shards"], "addresses": len(c.addresses), "addressPoints": len(points), "streetWays": len(c.ways),
                     "addressRanges": len(ranges), "addrLargestShard": f"{addr['largest']} ({addr['largestBytes'] // 1000} kB)",
-                    "addrLeftToLighterWord": addr["lighterWord"],
+                    "addrLeftToLighterWord": addr["lighterWord"], "addrSplitByTown": addr["splitByTown"],
                     "findLargestShard": f"{find['largest']} ({find['largestBytes'] // 1000} kB)"}
 
 

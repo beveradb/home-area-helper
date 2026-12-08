@@ -298,3 +298,30 @@ def test_a_town_over_the_state_line_is_not_given_first():
     # with no state line (Great Britain), the nearest
     plain, c3 = _towns_grid(places)
     assert _nearest_town(plain, c3, -73.9648, 40.7838) == "Guttenberg"
+
+
+def test_a_word_still_too_heavy_is_split_by_town(tmp_path):
+    from hah.find import town_words
+
+    # "Rue de l'Église" in 40 communes, filed under nothing but "leglise"; one big one in Colmar
+    rows = [["Rue de l'Église", f"Village {chr(97 + i % 26)}{i}, 01000", [["1", 0, 0]] * 10] for i in range(40)]
+    rows.append(["Rue de l'Église", "Colmar, 68000", [["1", 0, 0]] * 60])
+    rows.append(["Rue de la Paix", "Paris 2e Arrondissement, 75002", [["1", 0, 0]] * 5])
+    assert town_words(rows[-1]) == ["arrondissement", "paris"]
+    stats = write_sharded(rows, lambda r: street_key_words(r[0], frozenset({"rue"})), tmp_path / "addr",
+                          sort_key=lambda r: -len(r[2]), limit=1_500, trim=False, split_over=6_000, towns_of=town_words)
+    assert stats["splitByTown"] == ["leglise"]
+    keys = {}
+    for f in (tmp_path / "addr/keys").glob("*.json"):
+        keys.update(json.loads(f.read_text()))
+    rows_of = lambda k: json.loads((tmp_path / f"addr/{k}.json").read_text())
+    # the town's compound word finds Colmar's street on its own
+    colmar = [k for k in keys if k.startswith("leglise-c") and keys[k] > 0]
+    assert colmar and any(r[1] == "Colmar, 68000" for k in colmar for r in rows_of(k))
+    # the word alone keeps its biggest streets first, within the size
+    alone = [k for k in keys if k in ("leg", "leglise", "leglise_") and keys[k] > 0]
+    kept = [r for k in alone for r in rows_of(k)]
+    assert kept and kept[0][1] == "Colmar, 68000" and len(kept) < 41
+    assert sum(len(json.dumps(r, separators=(",", ":"), ensure_ascii=False)) + 1 for r in kept) <= 6_000
+    # a light word is untouched
+    assert any(r[0] == "Rue de la Paix" for k in keys if k.startswith("pai") and keys[k] > 0 for r in rows_of(k))
