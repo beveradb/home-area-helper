@@ -1,4 +1,4 @@
-import { type MouseEvent, type PointerEvent, type ReactElement, useEffect, useMemo, useRef, useState } from "react";
+import { type MouseEvent, type PointerEvent, type ReactElement, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { COUNTRIES } from "../config";
 import { countryOf, type RegionEntry } from "../data/region";
 import { useApp } from "../state/store";
@@ -164,14 +164,15 @@ export function frameFor(data: OverviewData, shapes: [number, number, number, nu
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 /** The view eased from where it was to where it is going (a level changed), or set at once. */
-function useEased(target: [number, number, number, number] | null, level: string | null) {
+function useEased(target: [number, number, number, number] | null, level: string | null, seen?: () => View | null) {
   const [view, setView] = useState(target);
   const from = useRef(target);
   const last = useRef(level);
   useEffect(() => {
     if (!target) return;
-    const start = from.current;
     const moved = last.current !== level;
+    // a new level eases from what was on screen, zoomed or not
+    const start = (moved && seen?.()) || from.current;
     last.current = level;
     const still = typeof window.matchMedia !== "function" || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!moved || !start || still || typeof requestAnimationFrame !== "function") {
@@ -285,15 +286,19 @@ export function OverviewMap({ regions }: { regions: RegionEntry[] }) {
       : [...shown.map((x) => frameBounds(x.d, data.units)), ...split.map((c) => data.countries[c][1])];
     return frameFor(data, frames, aspect);
   }, [data, shown, split, insets, level, aspect]);
-  const eased = useEased(target, level);
-  // a new level or a new pane starts from its own view
-  const targetKey = target?.join(" ");
-  useEffect(() => setZoom(null), [level, targetKey]);
-  const view = zoom ?? eased;
-
   // wheel, drag and pinch, read through refs so the listeners see the view as it is now
-  const live = useRef({ view, home: target });
+  const live = useRef<{ view: View | null; home: View | null }>({ view: null, home: target });
+  const eased = useEased(target, level, () => live.current.view);
+  // a new level or a new pane starts from its own view (before paint: no frame of the old zoom)
+  const targetKey = target?.join(" ");
+  useLayoutEffect(() => setZoom(null), [level, targetKey]);
+  const view = zoom ?? eased;
   live.current = { view, home: target };
+  // events can come faster than renders (a pinch moves two fingers a frame): each reads the last
+  const setZ = (next: View | null) => {
+    live.current = { ...live.current, view: next ?? eased };
+    setZoom(next);
+  };
   const pointers = useRef(new Map<number, [number, number]>());
   const dragged = useRef(false);
   const start = useRef<[number, number] | null>(null);
@@ -303,7 +308,9 @@ export function OverviewMap({ regions }: { regions: RegionEntry[] }) {
     const r = rect();
     if (!v || !home || !r) return;
     const p = x === undefined || y === undefined ? ([v[0] + v[2] / 2, v[1] + v[3] / 2] as [number, number]) : toMap(v, r, x, y);
-    setZoom(zoomView(v, home, f, p));
+    const next = zoomView(v, home, f, p);
+    setZ(next);
+    return next?.join(" ") !== v.join(" ");
   };
   useEffect(() => {
     const el = svg.current;
@@ -320,6 +327,8 @@ export function OverviewMap({ regions }: { regions: RegionEntry[] }) {
     // the svg is drawn once there is data and a view
   }, [!!(data && view)]);
   const onPointerDown = (e: PointerEvent<SVGSVGElement>) => {
+    // the main button only: a right or ctrl-click opens a menu, and its pointerup may never come
+    if (e.pointerType === "mouse" && e.button !== 0) return;
     pointers.current.set(e.pointerId, [e.clientX, e.clientY]);
     if (pointers.current.size === 1) {
       dragged.current = false;
@@ -330,6 +339,11 @@ export function OverviewMap({ regions }: { regions: RegionEntry[] }) {
     const ps = pointers.current;
     const was = ps.get(e.pointerId);
     if (!was) return;
+    // a mouse let go somewhere we didn't hear about
+    if (e.pointerType === "mouse" && !(e.buttons & 1)) {
+      ps.delete(e.pointerId);
+      return;
+    }
     const before = [...ps.values()];
     ps.set(e.pointerId, [e.clientX, e.clientY]);
     const { view: v, home } = live.current;
@@ -339,19 +353,23 @@ export function OverviewMap({ regions }: { regions: RegionEntry[] }) {
       // a pinch: the distance between two fingers, about the point between them
       const after = [...ps.values()];
       const dist = (a: [number, number][]) => Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) || 1;
-      dragged.current = true;
-      zoomAt(dist(before) / dist(after), (after[0][0] + after[1][0]) / 2, (after[0][1] + after[1][1]) / 2);
+      if (zoomAt(dist(before) / dist(after), (after[0][0] + after[1][0]) / 2, (after[0][1] + after[1][1]) / 2)) dragged.current = true;
       return;
     }
+    // nothing to pan at the level's own view: a shaky press is still a press
+    if (!zoom) return;
     const [sx, sy] = start.current ?? was;
     if (!dragged.current && Math.hypot(e.clientX - sx, e.clientY - sy) < 6) return;
     if (!dragged.current) {
       dragged.current = true;
-      svg.current?.setPointerCapture?.(e.pointerId);
+      try {
+        svg.current?.setPointerCapture?.(e.pointerId);
+      } catch {
+        /* the pointer is already gone */
+      }
     }
-    if (!zoom) return;
     const k = Math.max(v[2] / (r.width || 1), v[3] / (r.height || 1));
-    setZoom(within([v[0] - (e.clientX - was[0]) * k, v[1] - (e.clientY - was[1]) * k, v[2], v[3]], home));
+    setZ(within([v[0] - (e.clientX - was[0]) * k, v[1] - (e.clientY - was[1]) * k, v[2], v[3]], home));
   };
   const onPointerEnd = (e: PointerEvent<SVGSVGElement>) => {
     pointers.current.delete(e.pointerId);
@@ -402,6 +420,8 @@ export function OverviewMap({ regions }: { regions: RegionEntry[] }) {
           onPointerMove={onPointerMove}
           onPointerUp={onPointerEnd}
           onPointerCancel={onPointerEnd}
+          onLostPointerCapture={onPointerEnd}
+          onPointerLeave={(e) => !svg.current?.hasPointerCapture?.(e.pointerId) && onPointerEnd(e)}
           onClickCapture={onClickCapture}
         >
           <rect x={view[0]} y={view[1]} width={view[2]} height={view[3]} className="overview-sea" onClick={() => setNote(null)} />

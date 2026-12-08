@@ -142,6 +142,19 @@ test.describe("first visit", () => {
     await expect(overview).not.toHaveAttribute("data-zoomed", "1");
   });
 
+  test("a shaky press on the overview map still chooses, when there is nothing to pan", async ({ page }) => {
+    await page.goto("/");
+    const gb = page.locator('.overview [data-region="gb"]');
+    const b = (await gb.boundingBox())!;
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(b.x + b.width / 2 + 4, b.y + b.height / 2 + 7, { steps: 3 });
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2 + 2, { steps: 2 });
+    await page.mouse.up();
+    await expect(firstOfThree(page)).toBeVisible();
+    await expect(page).toHaveURL(/\/gb$/);
+  });
+
   test("clear and start again: everything kept here goes, and the site opens as on a first visit", async ({ page }) => {
     await page.goto("/");
     await page.locator(".option").nth(0).click();
