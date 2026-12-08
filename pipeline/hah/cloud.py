@@ -155,6 +155,9 @@ class Cloud:
             if spot:
                 kw["InstanceMarketOptions"] = {"MarketType": "spot", "SpotOptions": {
                     "SpotInstanceType": "one-time", "InstanceInterruptionBehavior": "terminate"}}
+                # only here: AWS refuses a spot request's tags on an on-demand launch
+                kw["TagSpecifications"].append({"ResourceType": "spot-instances-request",
+                                                "Tags": [{"Key": "project", "Value": "homearea"}]})
             try:
                 inst = self.ec2.run_instances(**kw)["Instances"][0]
                 log.info("started %s %s (%s) for run %s", "spot" if spot else "on-demand", t, inst["InstanceId"], run)

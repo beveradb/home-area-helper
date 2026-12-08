@@ -37,6 +37,9 @@ class FakeEC2:
 
     def run_instances(self, **kw):
         self.tried.append((kw["InstanceType"], "InstanceMarketOptions" in kw))
+        kinds = [t["ResourceType"] for t in kw["TagSpecifications"]]
+        # AWS refuses a spot request's tags when there is no spot request
+        assert ("spot-instances-request" in kinds) == ("InstanceMarketOptions" in kw)
         if kw["InstanceType"] in self.refuse:
             e = Exception("no capacity")
             e.response = {"Error": {"Code": "InsufficientInstanceCapacity"}}
