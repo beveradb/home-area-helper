@@ -14,6 +14,15 @@ export interface StateCase {
 }
 
 export const STATE_CASES: Record<string, StateCase[]> = {
+  "us-ak": [
+    { q: "Anchorage", expect: { label: "Anchorage" }, near: [-149.9, 61.22], km: 12 },
+    { q: "Fairbanks", expect: { label: "Fairbanks" }, near: [-147.72, 64.84], km: 12 },
+    { q: "Juneau", expect: { label: "Juneau" }, near: [-134.42, 58.3], km: 12 },
+    { q: "University of Alaska Anchorage", expect: { label: "University of Alaska Anchorage" }, any: true, near: [-149.826, 61.19], km: 3 },
+    { q: "99501", expect: { label: "99501", kind: "postcode" } },
+    { q: "AK 99501", expect: { label: "99501", kind: "postcode" } },
+    { q: "Wasilla, AK", expect: { label: "Wasilla" }, near: [-149.44, 61.58], km: 8 },
+  ],
   "us-al": [
     { q: "Birmingham", expect: { label: "Birmingham" }, near: [-86.8, 33.52], km: 8 },
     { q: "Montgomery", expect: { label: "Montgomery" }, near: [-86.3, 32.38], km: 8 },
@@ -93,6 +102,15 @@ export const STATE_CASES: Record<string, StateCase[]> = {
     { q: "30303", expect: { label: "30303", kind: "postcode" } },
     { q: "GA 30303", expect: { label: "30303", kind: "postcode" } },
     { q: "Chattanooga, TN", expect: { label: "Chattanooga" }, near: [-85.31, 35.05], km: 8 },
+  ],
+  "us-hi": [
+    { q: "Honolulu", expect: { label: "Honolulu" }, near: [-157.86, 21.31], km: 10 },
+    { q: "Hilo", expect: { label: "Hilo" }, near: [-155.09, 19.72], km: 10 },
+    { q: "Kahului", expect: { label: "Kahului" }, near: [-156.47, 20.89], km: 10 },
+    { q: "University of Hawaii at Manoa", expect: { label: "University of Hawai\u02bbi at M\u0101noa" }, any: true, near: [-157.818, 21.298], km: 3 },
+    { q: "96813", expect: { label: "96813", kind: "postcode" } },
+    { q: "HI 96813", expect: { label: "96813", kind: "postcode" } },
+    { q: "Kailua, HI", expect: { label: "Kailua" }, near: [-157.74, 21.4], km: 8 },
   ],
   "us-ia": [
     { q: "Des Moines", expect: { label: "Des Moines" }, near: [-93.62, 41.59], km: 8 },

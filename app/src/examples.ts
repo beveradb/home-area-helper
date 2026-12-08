@@ -250,6 +250,7 @@ export const EXAMPLES: Record<string, Example> = {
  * caption says it, lon, lat]. A state appears once its picture is in `assets/`.
  */
 const STATE_EXAMPLES: [string, string, string, number, number][] = [
+  ["ak", "University of Alaska Anchorage", "the University of Alaska Anchorage", -149.826, 61.19],
   ["al", "University of Alabama at Birmingham", "the University of Alabama at Birmingham", -86.8036, 33.5021],
   ["ar", "University of Arkansas", "the University of Arkansas", -94.1748, 36.0687],
   ["az", "Arizona State University", "Arizona State University", -111.934, 33.4242],
@@ -259,6 +260,7 @@ const STATE_EXAMPLES: [string, string, string, number, number][] = [
   ["de", "University of Delaware", "the University of Delaware", -75.7527, 39.678],
   ["fl", "University of Florida", "the University of Florida", -82.3549, 29.6436],
   ["ga", "Georgia Tech", "Georgia Tech", -84.4031, 33.7708],
+  ["hi", "University of Hawai\u02bbi at M\u0101noa", "the University of Hawai\u02bbi at M\u0101noa", -157.818, 21.298],
   ["ia", "University of Iowa", "the University of Iowa", -91.541, 41.6309],
   ["id", "Boise State University", "Boise State University", -116.2029, 43.6036],
   ["il", "The University of Chicago", "the University of Chicago", -87.5959, 41.7905],

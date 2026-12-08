@@ -469,6 +469,7 @@ def us_ca_reference() -> list[dict]:
 #: The first three digits of each state's ZIP codes (USPS), for the states scaffolded by
 #: scripts/make_us_state.py. The five states above name theirs in their own functions.
 ZIP3 = {
+    "ak": [range(995, 1000)], "hi": [range(967, 969)],
     "al": [range(350, 370)], "az": [range(850, 866)], "ar": [range(716, 730)], "co": [range(800, 817)],
     "ct": [range(60, 70)], "de": [range(197, 200)], "dc": [range(200, 201), range(202, 206)],
     "fl": [range(320, 350)], "ga": [range(300, 320), range(398, 400)], "id": [range(832, 839)],

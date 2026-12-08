@@ -1,5 +1,13 @@
 {
  "_comment": "For each state scaffolded by scripts/make_us_state.py: places [lon, lat] its area must hold (its own cities, and towns within about 25 miles over the line) and places it must leave out (cities 40 miles or more from the state, and other countries' cities). Chosen by hand, well clear of the 30-mile margin either way. Read by tests/test_us_more_states.py.",
+ "ak": {
+  "in": {"Anchorage": [-149.90, 61.22], "Fairbanks": [-147.72, 64.84], "Juneau": [-134.42, 58.30], "Ketchikan": [-131.65, 55.34], "Utqiagvik": [-156.79, 71.29], "Nome": [-165.41, 64.50], "Unalaska": [-166.54, 53.87], "Hyder, on the line": [-130.02, 55.91]},
+  "out": {"Whitehorse CA": [-135.05, 60.72], "Dawson CA": [-139.43, 64.06], "Prince Rupert CA": [-130.32, 54.31], "Vancouver CA": [-123.12, 49.28], "Seattle": [-122.33, 47.61]}
+ },
+ "hi": {
+  "in": {"Honolulu": [-157.86, 21.31], "Hilo": [-155.09, 19.72], "Kailua-Kona": [-155.99, 19.64], "Kahului": [-156.47, 20.89], "Lihue": [-159.37, 21.98], "Lanai City": [-156.92, 20.83]},
+  "out": {"Midway": [-177.37, 28.21], "San Francisco": [-122.42, 37.77], "Kiritimati KI": [-157.4, 1.87]}
+ },
  "al": {
   "in": {"Birmingham": [-86.80, 33.52], "Montgomery": [-86.30, 32.38], "Mobile": [-88.04, 30.69], "Huntsville": [-86.59, 34.73], "Columbus GA": [-84.99, 32.46], "Pensacola FL": [-87.22, 30.42], "Chattanooga TN": [-85.31, 35.05]},
   "out": {"Atlanta": [-84.39, 33.75], "Jackson MS": [-90.18, 32.30], "Nashville": [-86.78, 36.16]}

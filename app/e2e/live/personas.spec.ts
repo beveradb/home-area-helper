@@ -103,7 +103,9 @@ test.describe("A researcher moving to Durham for a job at Duke University Hospit
     await expect(options.filter({ hasText: "North Carolina" })).toHaveCount(1);
     const names = (await options.allTextContents()).map((t) => t.trim());
     expect(names).toEqual([...names].sort());
-    expect(names.indexOf("South Carolina")).toBe(names.indexOf("North Carolina") + 1);
+    // (every state is listed since 2026-12-08: North Dakota to Rhode Island come between the two)
+    expect(names.indexOf("North Carolina")).toBeGreaterThan(-1);
+    expect(names.indexOf("South Carolina")).toBeGreaterThan(names.indexOf("North Carolina"));
     await options.filter({ hasText: "North Carolina" }).click();
     await expect(page).toHaveURL(/\/us\/nc/);
     await page.getByRole("button", { name: /Yes, one place/ }).click();
