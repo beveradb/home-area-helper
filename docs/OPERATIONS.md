@@ -83,8 +83,11 @@ region. The folder lock (`HAH_PUBLISH_FLIP_LOCK`) still works on the Mac.
 
 **The source cache is kept.** Every run syncs what it downloaded back to `cache/`. The Mac's own
 cache (`~/Projects/beveradb/hah-data-cache`: every source used before 2026-12-08, 80 GB) was copied
-up on 2026-12-08 with `hah cloud cache push --all --max-bandwidth 4MB/s`. Rerun that if a Mac
-build ever adds something; it sends only what S3 lacks, never `.secrets/`. Some OSM extracts had
+up on 2026-12-08 with `hah cloud cache push --all --until-done --max-bandwidth 4MB/s` (run it
+under `nohup`). It waits out disconnections and passes again until one is clean; its log is
+`~/.cache/hah-cloud/cache-push.log`. Rerun it if a Mac build ever adds something: it sends only
+what S3 lacks, never `.secrets/`. To pause it, `pkill -f "cache push --all"` and
+`pkill -f "aws s3 sync"`; to resume, start it again. Some OSM extracts had
 already been deleted from the Mac after publishing (Norway, Sweden, Finland, Belgium, Czechia,
 New Zealand and others). They are fetched fresh on their next build. A rebuild of every region
 re-downloads nothing else. `cache/` replaces a file when a run re-downloads it (a refresh); there
