@@ -110,6 +110,67 @@ test.describe("first visit", () => {
     await expect(overview).toHaveCount(0);
   });
 
+  test("the overview map zooms, by the buttons and the wheel, and a drag isn't a choice", async ({ page }) => {
+    await page.goto("/");
+    const overview = page.locator(".overview");
+    await expect(overview.locator(".overview-region")).toHaveCount(2);
+    const map = overview.locator(".overview-map");
+    const start = await map.getAttribute("viewBox");
+    const zoomOut = page.getByRole("button", { name: "Zoom out", includeHidden: true });
+    await expect(zoomOut).toBeDisabled();
+    await page.getByRole("button", { name: "Zoom in", includeHidden: true }).click();
+    await expect(overview).toHaveAttribute("data-zoomed", "1");
+    const width = (v: string | null) => Number(v?.split(" ")[2]);
+    expect(width(await map.getAttribute("viewBox"))).toBeCloseTo(width(start) / 2, 0);
+    // dragging pans, and lets go without choosing what was under it
+    const b = (await map.boundingBox())!;
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(b.x + b.width / 2 - 80, b.y + b.height / 2 - 40, { steps: 6 });
+    await page.mouse.up();
+    await expect(question(page)).toBeVisible();
+    await zoomOut.click();
+    await expect(overview).not.toHaveAttribute("data-zoomed", "1");
+    expect(await map.getAttribute("viewBox")).toBe(start);
+    // the wheel zooms the map, not the page
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+    await page.mouse.wheel(0, -400);
+    await expect(overview).toHaveAttribute("data-zoomed", "1");
+    // a new level starts from its own view
+    await page.getByRole("button", { name: /United States/ }).click();
+    await expect(overview).toHaveAttribute("data-level", "us");
+    await expect(overview).not.toHaveAttribute("data-zoomed", "1");
+  });
+
+  test("a shaky press on the overview map still chooses, when there is nothing to pan", async ({ page }) => {
+    await page.goto("/");
+    const gb = page.locator('.overview [data-region="gb"]');
+    const b = (await gb.boundingBox())!;
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(b.x + b.width / 2 + 4, b.y + b.height / 2 + 7, { steps: 3 });
+    await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2 + 2, { steps: 2 });
+    await page.mouse.up();
+    await expect(firstOfThree(page)).toBeVisible();
+    await expect(page).toHaveURL(/\/gb$/);
+  });
+
+  test("clear and start again: everything kept here goes, and the site opens as on a first visit", async ({ page }) => {
+    await page.goto("/");
+    await page.locator(".option").nth(0).click();
+    await firstOfThree(page).click();
+    await page.evaluate(() => localStorage.setItem("homearea.introSeen", "1"));
+    await page.goto("/gb");
+    await expect(page.locator(".pitch")).toHaveCount(0);
+    await page.getByRole("button", { name: "How this works" }).click();
+    await page.getByRole("button", { name: "Clear and start again" }).click();
+    await page.getByRole("button", { name: "Clear everything" }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(question(page)).toBeVisible();
+    await expect(page.locator(".pitch")).toBeVisible();
+    expect(await page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith("homearea.")))).toEqual([]);
+  });
+
   test("an address names its region: no question at /gb or /us/sc", async ({ page }) => {
     await page.goto("/gb");
     await expect(firstOfThree(page)).toBeVisible();

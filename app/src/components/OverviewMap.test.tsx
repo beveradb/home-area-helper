@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import data from "../data/overview-map.json";
 import { useApp } from "../state/store";
 import { startLevel } from "../data/region";
-import { frameFor, lit, OverviewMap, type OverviewData, pathBounds, project, shapeFor } from "./OverviewMap";
+import { frameBounds, frameFor, insetFor, lit, mainPath, MAX_ZOOM, OverviewMap, type OverviewData, pathBounds, project, shapeFor, toMap, type View, within, zoomView } from "./OverviewMap";
 
 const map = data as unknown as OverviewData;
 const box = (w: number, s: number, e: number, n: number) => [w, s, e, n] as [number, number, number, number];
@@ -78,6 +78,63 @@ describe("frameFor", () => {
     expect(y).toBeGreaterThanOrEqual(by0);
     expect(x + w).toBeLessThanOrEqual(bx1);
     expect(y + h).toBeLessThanOrEqual(by1);
+  });
+});
+
+describe("Alaska across the antimeridian", () => {
+  it("frames Alaska by its own land, not by the Aleutians drawn beside Russia", () => {
+    const ak = map.states.AK[1];
+    // the whole path spans the map (its westernmost islands are at the far east)
+    expect(pathBounds(ak)[2]).toBeGreaterThan(1000);
+    const [x0, , x1] = frameBounds(ak, map.units);
+    expect(x1).toBeLessThan(project(-129, 60)[0]);
+    expect(x0).toBeGreaterThanOrEqual(map.bounds[0]);
+    expect(mainPath(ak, map.units).length).toBeLessThan(ak.length);
+    // a shape of one ring, or all on one side, is left as it is
+    expect(mainPath(map.states.TX[1], map.units)).toBe(map.states.TX[1]);
+  });
+
+  it("draws Alaska and Hawaii in the sea west of the contiguous states, Alaska above, and nothing else", () => {
+    const us = map.countries.us[1];
+    const ak = insetFor(us, "AK", map.states.AK[1], map.units)!;
+    const hi = insetFor(us, "HI", map.states.HI[1], map.units)!;
+    for (const { box } of [ak, hi]) {
+      expect(box[0] + box[2]).toBeLessThan(us[0]);
+      expect(box[1]).toBeGreaterThanOrEqual(us[1]);
+      expect(box[2]).toBeLessThan((us[2] - us[0]) / 2);
+    }
+    expect(ak.box[1] + ak.box[3]).toBeLessThan(hi.box[1]);
+    expect(hi.box[1] + hi.box[3]).toBeLessThanOrEqual(us[3]);
+    expect(ak.transform).toMatch(/^translate\(.+\) scale\(.+\) translate\(.+\)$/);
+    expect(insetFor(us, "TX", map.states.TX[1], map.units)).toBeNull();
+  });
+});
+
+describe("zooming the overview", () => {
+  const home: View = [0, 0, 1000, 500];
+  it("keeps the point under the pointer still, and stops at the level's view and at MAX_ZOOM", () => {
+    const z = zoomView(home, home, 0.5, [800, 100])!;
+    expect(z[2]).toBe(500);
+    expect(z[3]).toBe(250);
+    // the point keeps its place in the view: 80% across, 20% down
+    expect((800 - z[0]) / z[2]).toBeCloseTo(0.8);
+    expect((100 - z[1]) / z[3]).toBeCloseTo(0.2);
+    expect(zoomView(z, home, 4, [500, 250])).toBeNull(); // back out to the level's own view
+    let v: View | null = home;
+    for (let i = 0; i < 20; i++) v = zoomView(v!, home, 0.5, [500, 250]);
+    expect(v![2]).toBeCloseTo(home[2] / MAX_ZOOM);
+  });
+
+  it("never shows past the level's view when panned", () => {
+    expect(within([-50, 400, 200, 100], home)).toEqual([0, 400, 200, 100]);
+    expect(within([900, -10, 200, 100], home)).toEqual([800, 0, 200, 100]);
+  });
+
+  it("reads a screen point onto the map, with the map centred in a pane of another shape", () => {
+    const rect = { left: 100, top: 50, width: 400, height: 400 };
+    // a 2:1 view in a square pane: 2.5 units a pixel, the map centred with 100 px above and below
+    expect(toMap(home, rect, 100, 150)).toEqual([0, 0]);
+    expect(toMap(home, rect, 500, 350)).toEqual([1000, 500]);
   });
 });
 
