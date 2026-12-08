@@ -125,12 +125,18 @@ def nena_number(r: dict) -> str:
 NOT_A_TOWN = {"UNINCORPORATED", "INCORPORATED", "UNKNOWN", "NONE", "COUNTY"}
 
 
+#: a municipality's kind before its name, as some registers fill the town
+OF_PREFIX = re.compile(r"^(city|town|village|borough|township)\s+of\s+(?=\S)", re.I)
+
+
 def nena_city(r: dict, fields: tuple[str, ...] = ("Post_Comm", "Inc_Muni", "Uninc_Comm")) -> str:
     """The postal town people write after the street, else the municipality or community."""
     for f in fields:
         v = _v(r, f)
         if v and v.upper() not in NOT_A_TOWN:
-            return title(v)
+            # "CITY OF MADISON", "Village of Shorewood" (Wisconsin's and Pittsburgh's registers):
+            # the town is what follows, as people write it
+            return title(OF_PREFIX.sub("", v))
     return ""
 
 

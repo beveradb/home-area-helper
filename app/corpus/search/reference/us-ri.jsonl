@@ -1,0 +1,600 @@
+{"q": "10 Beacon St, Westerly, RI 02891, USA", "cat": "address-google", "at": [-71.82682, 41.36702], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "78 Carriage Dr, Lincoln", "cat": "address", "at": [-71.42126, 41.89299], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "711 westminster st providence ri 02903", "cat": "address-typed", "at": [-71.42001, 41.81852], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "868 Douglas Ave", "cat": "address-street-only", "at": [-71.43621, 41.85199], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "5 North Castle Wy, Charlestown, RI 02813, USA", "cat": "address-google", "at": [-71.61653, 41.39435], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "67 Shaw Rd, Little Compton", "cat": "address", "at": [-71.15521, 41.48872], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "14 vincenzo dr west warwick ri 02893", "cat": "address-typed", "at": [-71.51868, 41.72951], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "1719 Matunuck School House Rd", "cat": "address-street-only", "at": [-71.60713, 41.37943], "km": 0.3, "src": "openaddresses-ri", "county": "Washington", "top": 5}
+{"q": "255 Fruit Hill Ave, North Providence, RI 02911, USA", "cat": "address-google", "at": [-71.46854, 41.84071], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "667 Grove St, Woonsocket", "cat": "address", "at": [-71.51235, 41.99413], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "19 honey locust dr charlestown ri 02813", "cat": "address-typed", "at": [-71.64615, 41.40792], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "88 Thurber St", "cat": "address-street-only", "at": [-71.44635, 41.72913], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "41 Jean St, Middletown, RI 02842, USA", "cat": "address-google", "at": [-71.29934, 41.54369], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "34 Log Bridge Rd, Coventry", "cat": "address", "at": [-71.69847, 41.69044], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "71 weeden ave east providence ri 02916", "cat": "address-typed", "at": [-71.35208, 41.84891], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "11 Independence Dr", "cat": "address-street-only", "at": [-71.40233, 41.74842], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "17 Rector St, East Greenwich, RI 02818, USA", "cat": "address-google", "at": [-71.45417, 41.66327], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "37 W Warwick Ave, West Warwick", "cat": "address", "at": [-71.52954, 41.69539], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "28 gilfillan rd north smithfield ri 02896", "cat": "address-typed", "at": [-71.53894, 41.98863], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "595 Logee St", "cat": "address-street-only", "at": [-71.50484, 41.9943], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "30 Inez Dr, North Kingstown, RI 02852, USA", "cat": "address-google", "at": [-71.49046, 41.56016], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "12 Diesel Dr, Lincoln", "cat": "address", "at": [-71.44679, 41.8843], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "16 chu kaing dr cumberland ri 02864", "cat": "address-typed", "at": [-71.40704, 41.94856], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "268 Sea View Dr", "cat": "address-street-only", "at": [-71.40281, 41.69148], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "48 Burnside Ave, Newport, RI 02840, USA", "cat": "address-google", "at": [-71.31299, 41.494], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "2 Locust Dr, South Kingstown", "cat": "address", "at": [-71.52352, 41.47203], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "37 circlewood dr coventry ri 02816", "cat": "address-typed", "at": [-71.59782, 41.6757], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "323 Laurel Ave", "cat": "address-street-only", "at": [-71.38197, 41.83846], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "65 Grovedale St, Warwick, RI 02888, USA", "cat": "address-google", "at": [-71.4022, 41.75182], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "33 Gilmore St, Providence", "cat": "address", "at": [-71.42678, 41.81248], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "2 anderson ave middletown ri 02842", "cat": "address-typed", "at": [-71.30825, 41.52591], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "3 Turano Ave", "cat": "address-street-only", "at": [-71.82756, 41.38727], "km": 0.3, "src": "openaddresses-ri", "county": "Washington", "top": 5}
+{"q": "417 Sowams Rd, Barrington, RI 02806, USA", "cat": "address-google", "at": [-71.29268, 41.76123], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "289 Carpenter Rd, Scituate", "cat": "address", "at": [-71.64335, 41.7387], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "23 hammond st providence ri 02909", "cat": "address-typed", "at": [-71.429, 41.8157], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "9 Arland Dr", "cat": "address-street-only", "at": [-71.34376, 41.89202], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "1 Jaclyn Dr, Coventry, RI 02816, USA", "cat": "address-google", "at": [-71.56559, 41.67023], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "151 Lake Shore Dr, Warwick", "cat": "address", "at": [-71.41163, 41.72895], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "38 lawrence terr portsmouth ri 02871", "cat": "address-typed", "at": [-71.25161, 41.59381], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "15 St George Ct", "cat": "address-street-only", "at": [-71.3943, 41.73911], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "6 Tower Hill Rd, Cumberland, RI 02864, USA", "cat": "address-google", "at": [-71.41834, 41.99685], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "2 Pelloni Wy, Hopkinton", "cat": "address", "at": [-71.77314, 41.43434], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "318 main st south kingstown ri 02879", "cat": "address-typed", "at": [-71.49864, 41.43875], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "20 Del Rio Ct", "cat": "address-street-only", "at": [-71.41959, 41.66021], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "1 Dean St, Cranston, RI 02920, USA", "cat": "address-google", "at": [-71.4748, 41.76732], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "244 Pelletier Ln, Tiverton", "cat": "address", "at": [-71.15714, 41.6486], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "187 mill cove rd warwick ri 02889", "cat": "address-typed", "at": [-71.3734, 41.71007], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "1048 Main St", "cat": "address-street-only", "at": [-71.71282, 41.50973], "km": 0.3, "src": "openaddresses-ri", "county": "Washington", "top": 5}
+{"q": "7 Willern St, North Providence, RI 02911, USA", "cat": "address-google", "at": [-71.49183, 41.8667], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "58 Verdi Rd, Westerly", "cat": "address", "at": [-71.73348, 41.34077], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "9 oakwood dr scituate ri 02825", "cat": "address-typed", "at": [-71.63062, 41.74997], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "356 Waterman Hill Rd", "cat": "address-street-only", "at": [-71.71289, 41.71963], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "3501 Village Green Cir, Coventry, RI 02816, USA", "cat": "address-google", "at": [-71.5576, 41.66224], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "167 Eighth St, Providence", "cat": "address", "at": [-71.39442, 41.8527], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "4 canyon dr westerly ri 02891", "cat": "address-typed", "at": [-71.78622, 41.34597], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "24 Happy Valley Rd", "cat": "address-street-only", "at": [-71.82153, 41.33689], "km": 0.3, "src": "openaddresses-ri", "county": "Washington", "top": 5}
+{"q": "198 Harrison St, Pawtucket, RI 02860, USA", "cat": "address-google", "at": [-71.39639, 41.87373], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "104 Quail Hollow Rd, Cranston", "cat": "address", "at": [-71.49053, 41.78505], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "98 nelson st providence ri 02908", "cat": "address-typed", "at": [-71.44421, 41.83975], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "1280 Newport Ave", "cat": "address-street-only", "at": [-71.35428, 41.88892], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "11 Ridley Ln, Hopkinton, RI 02832, USA", "cat": "address-google", "at": [-71.7285, 41.50588], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "118 Narragansett Ave, Narragansett", "cat": "address", "at": [-71.46567, 41.43315], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "27 hammond st providence ri 02909", "cat": "address-typed", "at": [-71.42885, 41.81547], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "27 Stockton Dr", "cat": "address-street-only", "at": [-71.30437, 41.51114], "km": 0.3, "src": "openaddresses-ri", "county": "Newport", "top": 5}
+{"q": "845 Aquidneck Ave, Middletown, RI 02842, USA", "cat": "address-google", "at": [-71.28198, 41.51086], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "3 Greenhouse Ct, Warren", "cat": "address", "at": [-71.26798, 41.72129], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "9 bassett st north providence ri 02904", "cat": "address-typed", "at": [-71.42795, 41.87013], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "5 Bowdish Wy", "cat": "address-street-only", "at": [-71.77884, 41.92054], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "35 Chestnut Hill Rd, Glocester, RI 02814, USA", "cat": "address-google", "at": [-71.67067, 41.90695], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "2556 Cranston St, Cranston", "cat": "address", "at": [-71.47736, 41.75527], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "36 wall st bristol ri 02809", "cat": "address-typed", "at": [-71.26416, 41.67404], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "73 Keene St", "cat": "address-street-only", "at": [-71.4026, 41.83194], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "11 Esther Dr, North Providence, RI 02911, USA", "cat": "address-google", "at": [-71.48485, 41.86671], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "120 Pine Grove Ave, Warwick", "cat": "address", "at": [-71.41339, 41.70101], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "67 cottage st cranston ri 02910", "cat": "address-typed", "at": [-71.43808, 41.78694], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "1145 South Rd", "cat": "address-street-only", "at": [-71.51919, 41.60698], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "275 Harris Rd, Smithfield, RI 02917, USA", "cat": "address-google", "at": [-71.50136, 41.91901], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "30 Vincenzo Dr, West Warwick", "cat": "address", "at": [-71.51801, 41.72983], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "3 ponaganset rd foster ri 02825", "cat": "address-typed", "at": [-71.68465, 41.80651], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "134 Cottage St", "cat": "address-street-only", "at": [-71.39181, 41.89432], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "72 Priscilla Ave, East Providence, RI 02916, USA", "cat": "address-google", "at": [-71.35564, 41.83146], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "36 School St, South Kingstown", "cat": "address", "at": [-71.49118, 41.44471], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "197 cowesett rd warwick ri 02886", "cat": "address-typed", "at": [-71.46129, 41.68594], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "45 Wilclar St", "cat": "address-street-only", "at": [-71.46263, 41.69384], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "3 Andersen Ct, Westerly, RI 02891, USA", "cat": "address-google", "at": [-71.79357, 41.35242], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "87 Blackstone Blvd, Providence", "cat": "address", "at": [-71.38395, 41.83575], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "16 roy carpenters private beach rd south kingstown ri 02879", "cat": "address-typed", "at": [-71.55776, 41.37584], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "82 Pembroke Ave", "cat": "address-street-only", "at": [-71.43052, 41.83886], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "25 Miles Ave, Pawtucket, RI 02861, USA", "cat": "address-google", "at": [-71.35771, 41.86341], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "13 Mowry Rd, Smithfield", "cat": "address", "at": [-71.54565, 41.87336], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "116 dutchess ave north providence ri 02904", "cat": "address-typed", "at": [-71.4494, 41.86505], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "167 Bch Mdw Harold Carpenter Dr", "cat": "address-street-only", "at": [-71.54548, 41.37591], "km": 0.3, "src": "openaddresses-ri", "county": "Washington", "top": 5}
+{"q": "70 Atlantic Blvd, North Providence, RI 02911, USA", "cat": "address-google", "at": [-71.47879, 41.85138], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "79 Constitution St, Bristol", "cat": "address", "at": [-71.27294, 41.66777], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "19 everett rd cranston ri 02920", "cat": "address-typed", "at": [-71.4596, 41.76762], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "60 Nicholas Brown Yard St", "cat": "address-street-only", "at": [-71.40581, 41.83634], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "1554 Cranston St, Cranston, RI 02920, USA", "cat": "address-google", "at": [-71.46273, 41.78862], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "27 Angelico St, Johnston", "cat": "address", "at": [-71.49026, 41.79237], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "37 tarkiln rd smithfield ri 02917", "cat": "address-typed", "at": [-71.57604, 41.90054], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "274 Abbott Run Valley Rd", "cat": "address-street-only", "at": [-71.39822, 41.97166], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "83 Harrison Ave, Newport, RI 02840, USA", "cat": "address-google", "at": [-71.3249, 41.47164], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "57 Lock Ln, Portsmouth", "cat": "address", "at": [-71.23347, 41.52144], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "523 town farm rd coventry ri 02816", "cat": "address-typed", "at": [-71.62513, 41.71314], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "15 Summit St", "cat": "address-street-only", "at": [-71.38609, 41.88752], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "1003 Danielson Pike, Scituate, RI 02857, USA", "cat": "address-google", "at": [-71.66621, 41.8256], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "6 Adams St, Smithfield", "cat": "address", "at": [-71.49888, 41.86962], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "179 yawgoo valley rd exeter ri 02822", "cat": "address-typed", "at": [-71.52833, 41.51917], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "18 Aldrich Terr", "cat": "address-street-only", "at": [-71.39437, 41.84325], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "569 Seaside Dr, Jamestown, RI 02835, USA", "cat": "address-google", "at": [-71.38602, 41.54646], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "673 Warwick Neck Ave, Warwick", "cat": "address", "at": [-71.37882, 41.68586], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "92 stafford rd tiverton ri 02878", "cat": "address-typed", "at": [-71.15277, 41.66039], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "31 Cindy James Cir", "cat": "address-street-only", "at": [-71.38122, 41.70039], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "56 Hickory Dr, North Kingstown, RI 02852, USA", "cat": "address-google", "at": [-71.47662, 41.54127], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "1618 Main St, West Warwick", "cat": "address", "at": [-71.52217, 41.68814], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "76 lockwood st west warwick ri 02893", "cat": "address-typed", "at": [-71.50779, 41.69129], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "116 Sabbatia Trl", "cat": "address-street-only", "at": [-71.58637, 41.43184], "km": 0.3, "src": "openaddresses-ri", "county": "Washington", "top": 5}
+{"q": "25 Wisdom Ave, Providence, RI 02908, USA", "cat": "address-google", "at": [-71.44293, 41.82828], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "95 W Main Rd, Portsmouth", "cat": "address", "at": [-71.259, 41.6132], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "47 whipple rd glocester ri 02814", "cat": "address-typed", "at": [-71.64868, 41.92782], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "81 Coburn St", "cat": "address-street-only", "at": [-71.39765, 41.69259], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "118 Osceola Ave, Warwick, RI 02888, USA", "cat": "address-google", "at": [-71.39447, 41.74749], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "43 Ward Ave, Middletown", "cat": "address", "at": [-71.28027, 41.5164], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "9 darius ln coventry ri 02816", "cat": "address-typed", "at": [-71.57874, 41.68722], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "1024 Main Rd", "cat": "address-street-only", "at": [-71.20197, 41.64766], "km": 0.3, "src": "openaddresses-ri", "county": "Newport", "top": 5}
+{"q": "33 Warner Brook Dr, Warwick, RI 02889, USA", "cat": "address-google", "at": [-71.38669, 41.70689], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "105 Stoneham Dr, Woonsocket", "cat": "address", "at": [-71.46044, 42.01205], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "135 northbridge ave warwick ri 02886", "cat": "address-typed", "at": [-71.46911, 41.70952], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "30 Mercy St", "cat": "address-street-only", "at": [-71.45969, 41.81154], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "14 Riata Dr, Lincoln, RI 02865, USA", "cat": "address-google", "at": [-71.45269, 41.87899], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "30 Greenlawn St, Warren", "cat": "address", "at": [-71.27262, 41.72196], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "248 shady valley rd coventry ri 02816", "cat": "address-typed", "at": [-71.61114, 41.69545], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "339 Old Mill Ln", "cat": "address-street-only", "at": [-71.23519, 41.52014], "km": 0.3, "src": "openaddresses-ri", "county": "Newport", "top": 5}
+{"q": "209 Spring St, Newport, RI 02840, USA", "cat": "address-google", "at": [-71.31311, 41.48546], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "42 Fatima Dr, Bristol", "cat": "address", "at": [-71.26386, 41.71001], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "5 garnet ln hopkinton ri 02832", "cat": "address-typed", "at": [-71.71857, 41.49949], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "42 Ridgevale Ct", "cat": "address-street-only", "at": [-71.49153, 41.74828], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "26 Mapledale St, Coventry, RI 02816, USA", "cat": "address-google", "at": [-71.5503, 41.69307], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "70 Bethany Ln, Burrillville", "cat": "address", "at": [-71.70583, 41.93442], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "473 sylvan ct north kingstown ri 02874", "cat": "address-typed", "at": [-71.51192, 41.52137], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "32 Dalton St", "cat": "address-street-only", "at": [-71.625, 41.37361], "km": 0.3, "src": "openaddresses-ri", "county": "Washington", "top": 5}
+{"q": "345 Parkside Dr, Warwick, RI 02888, USA", "cat": "address-google", "at": [-71.38665, 41.74796], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "114 Ferry Rd, Bristol", "cat": "address", "at": [-71.26498, 41.65632], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "22 bliven ave bristol ri 02809", "cat": "address-typed", "at": [-71.27699, 41.69385], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "800 Carr's Pond Rd", "cat": "address-street-only", "at": [-71.54475, 41.63581], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "137 Belmont Rd, Cranston, RI 02910, USA", "cat": "address-google", "at": [-71.43171, 41.76945], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "940 Smithfield Ave, Lincoln", "cat": "address", "at": [-71.41434, 41.88532], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "1738 kingstown rd south kingstown ri 02879", "cat": "address-typed", "at": [-71.50995, 41.46153], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "184 Cottontail Dr", "cat": "address-street-only", "at": [-71.23627, 41.5277], "km": 0.3, "src": "openaddresses-ri", "county": "Newport", "top": 5}
+{"q": "36 Woodville Rd, Richmond, RI 02894, USA", "cat": "address-google", "at": [-71.70719, 41.46051], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "280 Walden Wy, South Kingstown", "cat": "address", "at": [-71.59575, 41.39097], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "13 industrial dr smithfield ri 02917", "cat": "address-typed", "at": [-71.55045, 41.91598], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "54 Cobble Hill Rd", "cat": "address-street-only", "at": [-71.42209, 41.88178], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "14 Rolling Green Rd, Newport, RI 02840, USA", "cat": "address-google", "at": [-71.3201, 41.50841], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "41 Notre Dame St, Central Falls", "cat": "address", "at": [-71.39366, 41.89617], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "85 hillside rd cranston ri 02920", "cat": "address-typed", "at": [-71.45887, 41.76191], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "109 Clinton Ave", "cat": "address-street-only", "at": [-71.43712, 41.69297], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "34 Platt St, Bristol, RI 02809, USA", "cat": "address-google", "at": [-71.24862, 41.69414], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "28 Milton Ave, Cranston", "cat": "address", "at": [-71.39957, 41.77244], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "78 clym st providence ri 02908", "cat": "address-typed", "at": [-71.42492, 41.844], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "75 White Rock Rd", "cat": "address-street-only", "at": [-71.83852, 41.39854], "km": 0.3, "src": "openaddresses-ri", "county": "Washington", "top": 5}
+{"q": "112 Church St, Westerly, RI 02808, USA", "cat": "address-google", "at": [-71.73887, 41.3954], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "8 Prescott Pl, Newport", "cat": "address", "at": [-71.31107, 41.49804], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "5 congress st central falls ri 02863", "cat": "address-typed", "at": [-71.39291, 41.88276], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "47 Manchester St", "cat": "address-street-only", "at": [-71.52439, 41.68782], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "1 Poplar Ave, North Kingstown, RI 02852, USA", "cat": "address-google", "at": [-71.43928, 41.57105], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "28 Crescent St, Providence", "cat": "address", "at": [-71.42955, 41.79162], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "70 roseneath ave newport ri 02840", "cat": "address-typed", "at": [-71.31838, 41.47419], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "5 Handy St", "cat": "address-street-only", "at": [-71.44795, 41.82346], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "1 Silver Pines Blvd, North Smithfield, RI 02896, USA", "cat": "address-google", "at": [-71.5902, 41.99632], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "330 Diamond Hill Rd, Warwick", "cat": "address", "at": [-71.47102, 41.68979], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "20 hunters crossing dr coventry ri 02816", "cat": "address-typed", "at": [-71.56278, 41.71067], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "268 Lucille St", "cat": "address-street-only", "at": [-71.48467, 41.98566], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "1246 Putnam Pike, Glocester, RI 02814, USA", "cat": "address-google", "at": [-71.67592, 41.91587], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "1014 Hope St, Bristol", "cat": "address", "at": [-71.27669, 41.68565], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "255 kenyon ave east greenwich ri 02818", "cat": "address-typed", "at": [-71.46377, 41.65839], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "370 Plains Rd", "cat": "address-street-only", "at": [-71.53872, 41.49132], "km": 0.3, "src": "openaddresses-ri", "county": "Washington", "top": 5}
+{"q": "3 Pearson Dr, Warwick, RI 02888, USA", "cat": "address-google", "at": [-71.39223, 41.75739], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "71 Woonasquatucket Ave, North Providence", "cat": "address", "at": [-71.4714, 41.83828], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "565 west shore rd warwick ri 02889", "cat": "address-typed", "at": [-71.38845, 41.72702], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "44 Staples Ave", "cat": "address-street-only", "at": [-71.45026, 41.69018], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "20 Sakonnet Point Rd, Little Compton, RI 02837, USA", "cat": "address-google", "at": [-71.17799, 41.4742], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "94 Whitford St, South Kingstown", "cat": "address", "at": [-71.50596, 41.44249], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "25 greenwood ave coventry ri 02816", "cat": "address-typed", "at": [-71.5354, 41.709], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "1629 Elmwood Ave", "cat": "address-street-only", "at": [-71.42555, 41.76355], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "46 Madison St, Warwick, RI 02888, USA", "cat": "address-google", "at": [-71.39563, 41.75661], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "17 Elm St, Newport", "cat": "address", "at": [-71.31774, 41.49299], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "8 raymond st westerly ri 02891", "cat": "address-typed", "at": [-71.81573, 41.36897], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "103 Williams St", "cat": "address-street-only", "at": [-71.40065, 41.82216], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "120 Log Rd, Smithfield, RI 02917, USA", "cat": "address-google", "at": [-71.54882, 41.90549], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "137 Ocean Ave, Warwick", "cat": "address", "at": [-71.36772, 41.70227], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "84 cushman ave east providence ri 02914", "cat": "address-typed", "at": [-71.35778, 41.80003], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "95 Narragansett St", "cat": "address-street-only", "at": [-71.39323, 41.78417], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "170 George St, Providence, RI 02906, USA", "cat": "address-google", "at": [-71.39764, 41.82604], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "50 Arch St, Pawtucket", "cat": "address", "at": [-71.37356, 41.8726], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "45 colvintown rd coventry ri 02816", "cat": "address-typed", "at": [-71.57584, 41.70611], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "26 North St", "cat": "address-street-only", "at": [-71.46884, 41.73124], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "114 Cynthia Dr, North Kingstown, RI 02852, USA", "cat": "address-google", "at": [-71.43842, 41.61246], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "205 Wilson Ave, East Providence", "cat": "address", "at": [-71.35669, 41.8432], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "4 state st westerly ri 02891", "cat": "address-typed", "at": [-71.82033, 41.36445], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "14 Coombs St", "cat": "address-street-only", "at": [-71.34771, 41.83649], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "59 Echo Ln, Cranston, RI 02921, USA", "cat": "address-google", "at": [-71.51053, 41.77765], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "105 Carlton St, Cranston", "cat": "address", "at": [-71.43797, 41.78785], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "122 wayland trl narragansett ri 02882", "cat": "address-typed", "at": [-71.44648, 41.47783], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "397 Welles St", "cat": "address-street-only", "at": [-71.50471, 41.99668], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "664 Dyer Ave, Cranston, RI 02920, USA", "cat": "address-google", "at": [-71.45708, 41.7941], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "9 Hillview Dr, Glocester", "cat": "address", "at": [-71.59889, 41.87138], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "450 veterans memorial pkwy east providence ri 02914", "cat": "address-typed", "at": [-71.38427, 41.80682], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "24 Clayton St", "cat": "address-street-only", "at": [-71.29967, 41.50886], "km": 0.3, "src": "openaddresses-ri", "county": "Newport", "top": 5}
+{"q": "4 Melbourne Dr, Narragansett, RI 02882, USA", "cat": "address-google", "at": [-71.4797, 41.4031], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "36 Huxley Gate, Providence", "cat": "address", "at": [-71.43564, 41.84357], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "3 almy ct newport ri 02840", "cat": "address-typed", "at": [-71.30955, 41.46337], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "72 Carrington Ave", "cat": "address-street-only", "at": [-71.40175, 41.83671], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "51 Louise F Luther Dr, Cumberland, RI 02864, USA", "cat": "address-google", "at": [-71.38507, 41.95576], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "16 Coffey Ave, Narragansett", "cat": "address", "at": [-71.48357, 41.38978], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "1 brook view ct westerly ri 02891", "cat": "address-typed", "at": [-71.82373, 41.40138], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "13 Fox Run Rd", "cat": "address-street-only", "at": [-71.24908, 41.59806], "km": 0.3, "src": "openaddresses-ri", "county": "Newport", "top": 5}
+{"q": "12 Mowrey Rd, Westerly, RI 02891, USA", "cat": "address-google", "at": [-71.75313, 41.34827], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "89 Bayview Pk, Middletown", "cat": "address", "at": [-71.30848, 41.51857], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "23 64 burnside ave narragansett ri 02882", "cat": "address-typed", "at": [-71.47669, 41.39142], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "429 Wapping Rd", "cat": "address-street-only", "at": [-71.2481, 41.53989], "km": 0.3, "src": "openaddresses-ri", "county": "Newport", "top": 5}
+{"q": "120 Keeley Ave, Warwick, RI 02886, USA", "cat": "address-google", "at": [-71.42539, 41.69756], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "2830 S County Trl, East Greenwich", "cat": "address", "at": [-71.49083, 41.61947], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "205 underwood ave warwick ri 02888", "cat": "address-typed", "at": [-71.41856, 41.75903], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "131 Adelaide Ave", "cat": "address-street-only", "at": [-71.42042, 41.79755], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "125 Rogers Ave, Barrington, RI 02806, USA", "cat": "address-google", "at": [-71.34207, 41.75552], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "44 Brook St, Central Falls", "cat": "address", "at": [-71.40191, 41.88366], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "122 s rose st east providence ri 02914", "cat": "address-typed", "at": [-71.36061, 41.81079], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "145 Mineral Spring Ave", "cat": "address-street-only", "at": [-71.39572, 41.87504], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "10 Kings Row, Cumberland, RI 02864, USA", "cat": "address-google", "at": [-71.38574, 41.96015], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "101 Mill St, Cumberland", "cat": "address", "at": [-71.38653, 41.90045], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "24 village ct west warwick ri 02893", "cat": "address-typed", "at": [-71.50494, 41.68439], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "24 River Dell Dr", "cat": "address-street-only", "at": [-71.43542, 41.50073], "km": 0.3, "src": "openaddresses-ri", "county": "Washington", "top": 5}
+{"q": "220 Indiana Ave, Providence, RI 02905, USA", "cat": "address-google", "at": [-71.39875, 41.78992], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "40 Hamlet Ave, Woonsocket", "cat": "address", "at": [-71.50799, 42.00246], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "549 grandview ave woonsocket ri 02895", "cat": "address-typed", "at": [-71.46036, 42.01277], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "491 Spring Green Rd", "cat": "address-street-only", "at": [-71.39322, 41.7384], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "22 Tenth St, Providence, RI 02906, USA", "cat": "address-google", "at": [-71.39915, 41.85533], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "40 Hall St, Providence", "cat": "address", "at": [-71.41711, 41.85239], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "20 water st warren ri 02885", "cat": "address-typed", "at": [-71.28526, 41.73515], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "65 Peleg Rd", "cat": "address-street-only", "at": [-71.24735, 41.58348], "km": 0.3, "src": "openaddresses-ri", "county": "Newport", "top": 5}
+{"q": "136 Cleveland St, West Warwick, RI 02893, USA", "cat": "address-google", "at": [-71.52075, 41.72856], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "125 Rhode Island Ave, Pawtucket", "cat": "address", "at": [-71.3734, 41.86968], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "40 queen st north kingstown ri 02852", "cat": "address-typed", "at": [-71.47979, 41.5729], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "88 Sacred Heart Ave", "cat": "address-street-only", "at": [-71.38581, 41.88811], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "105 Manuel Ave, Johnston, RI 02919, USA", "cat": "address-google", "at": [-71.47786, 41.82896], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "311 Matteson Rd, Scituate", "cat": "address", "at": [-71.63726, 41.73101], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "569 manton ave providence ri 02909", "cat": "address-typed", "at": [-71.45986, 41.82651], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "150 Florida Ave", "cat": "address-street-only", "at": [-71.46272, 41.78577], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "243 Widow Sweet Rd, Exeter, RI 02822, USA", "cat": "address-google", "at": [-71.59348, 41.58759], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "100 Windsor Pk Dr, Coventry", "cat": "address", "at": [-71.53624, 41.6897], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "62 verdi st north providence ri 02904", "cat": "address-typed", "at": [-71.43732, 41.86706], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "954 Mineral Spring Ave", "cat": "address-street-only", "at": [-71.41956, 41.86976], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "550 Maple Ave, Barrington, RI 02806, USA", "cat": "address-google", "at": [-71.32636, 41.73865], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "160 Linden Dr, South Kingstown", "cat": "address", "at": [-71.52044, 41.47342], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "20 bowdoin st providence ri 02909", "cat": "address-typed", "at": [-71.44358, 41.82053], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "44 Peters Ln", "cat": "address-street-only", "at": [-71.53227, 41.71266], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "545 Dyer Ave, Cranston, RI 02920, USA", "cat": "address-google", "at": [-71.45802, 41.79842], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "161 South Comstock Pkwy, Cranston", "cat": "address", "at": [-71.51028, 41.76997], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "702 tuckertown rd south kingstown ri 02879", "cat": "address-typed", "at": [-71.53958, 41.43093], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "31 South Locust Ave", "cat": "address-street-only", "at": [-71.47531, 41.85779], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "167 Scott Rd, Cumberland, RI 02864, USA", "cat": "address-google", "at": [-71.42686, 41.95168], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "33 Barber Ave, Warwick", "cat": "address", "at": [-71.43585, 41.70285], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "87 montauk ave westerly ri 02891", "cat": "address-typed", "at": [-71.81454, 41.33073], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "32 Melrose St", "cat": "address-street-only", "at": [-71.52234, 41.72917], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "15 Lafayette St, Pawtucket, RI 02860, USA", "cat": "address-google", "at": [-71.38868, 41.85821], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "37 Reservoir Rd, Middletown", "cat": "address", "at": [-71.28238, 41.49571], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "11 jefferson st warren ri 02885", "cat": "address-typed", "at": [-71.28302, 41.72896], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "109 Vincent Ave", "cat": "address-street-only", "at": [-71.36948, 41.80075], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "76 Nottingham Dr, West Warwick, RI 02893, USA", "cat": "address-google", "at": [-71.52329, 41.66875], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "62 Biscuit City Rd, Charlestown", "cat": "address", "at": [-71.6134, 41.44739], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "20 danielson pike scituate ri 02857", "cat": "address-typed", "at": [-71.57706, 41.83441], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "134 Acorn Ln", "cat": "address-street-only", "at": [-71.528, 41.66803], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "784 Williamsburg Cir, Warwick, RI 02886, USA", "cat": "address-google", "at": [-71.4557, 41.7191], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "41 Roland St, Cumberland", "cat": "address", "at": [-71.40368, 41.92985], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "401 w main rd little compton ri 02837", "cat": "address-typed", "at": [-71.18752, 41.50753], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "11 David St", "cat": "address-street-only", "at": [-71.44264, 41.86451], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "7 Leach St, Cumberland, RI 02864, USA", "cat": "address-google", "at": [-71.46779, 41.97533], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "61 Garvey Ledges Ln, Burrillville", "cat": "address", "at": [-71.69237, 41.94602], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "3 acorn st providence ri 02903", "cat": "address-typed", "at": [-71.42858, 41.82811], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "27 North Howard Ave", "cat": "address-street-only", "at": [-71.47346, 41.86049], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "5 John St, Pawtucket, RI 02860, USA", "cat": "address-google", "at": [-71.37229, 41.89167], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "12 Mulberry Cir, Johnston", "cat": "address", "at": [-71.49927, 41.84242], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "335 long entry rd glocester ri 02814", "cat": "address-typed", "at": [-71.6001, 41.93187], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "65 Rome St", "cat": "address-street-only", "at": [-71.45606, 41.5635], "km": 0.3, "src": "openaddresses-ri", "county": "Washington", "top": 5}
+{"q": "205 Laurens St, Cranston, RI 02910, USA", "cat": "address-google", "at": [-71.43566, 41.77443], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "25 Dunbar Ave, East Providence", "cat": "address", "at": [-71.36043, 41.83096], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "3 elm rd burrillville ri 02826", "cat": "address-typed", "at": [-71.62884, 41.97385], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "42 Bancroft St", "cat": "address-street-only", "at": [-71.44702, 41.81239], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "200 Columbia Ave, Pawtucket, RI 02860, USA", "cat": "address-google", "at": [-71.41209, 41.87693], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "47 Hornbeam Dr, Cranston", "cat": "address", "at": [-71.48661, 41.74776], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "116 jambray ave warwick ri 02886", "cat": "address-typed", "at": [-71.49213, 41.71428], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "184 Breakheart Hill Rd", "cat": "address-street-only", "at": [-71.68056, 41.6072], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "8 Sunflower Cir, North Providence, RI 02911, USA", "cat": "address-google", "at": [-71.47513, 41.84041], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "149 Simmonsville Ave, Johnston", "cat": "address", "at": [-71.50516, 41.79708], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "25 harriet st providence ri 02905", "cat": "address-typed", "at": [-71.41329, 41.80354], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "49 Bainbridge Ave", "cat": "address-street-only", "at": [-71.43579, 41.8168], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "149 Cattail Ln, North Kingstown, RI 02852, USA", "cat": "address-google", "at": [-71.43954, 41.5941], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "211 Judson St, Tiverton", "cat": "address", "at": [-71.18864, 41.66818], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "80 sandy brook rd glocester ri 02857", "cat": "address-typed", "at": [-71.62352, 41.87289], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "31 Gardner Ave", "cat": "address-street-only", "at": [-71.5246, 41.70746], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "146 Spooner Ave, Warwick, RI 02886, USA", "cat": "address-google", "at": [-71.45251, 41.71627], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "31 Seawynds Dr, North Kingstown", "cat": "address", "at": [-71.45728, 41.59537], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "439 pequot ave warwick ri 02889", "cat": "address-typed", "at": [-71.39678, 41.68778], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "117 Lawrence Dr", "cat": "address-street-only", "at": [-71.251, 41.59329], "km": 0.3, "src": "openaddresses-ri", "county": "Newport", "top": 5}
+{"q": "821 Mooresfield Rd, South Kingstown, RI 02874, USA", "cat": "address-google", "at": [-71.48629, 41.49138], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "276 Chestnut Hill Rd, Glocester", "cat": "address", "at": [-71.68651, 41.89987], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "1062 snake hill rd glocester ri 02857", "cat": "address-typed", "at": [-71.66379, 41.874], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "7 Vine St", "cat": "address-street-only", "at": [-71.51777, 42.01384], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "11 Jaclyn Dr, Coventry, RI 02816, USA", "cat": "address-google", "at": [-71.56501, 41.671], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "109 Grove Ave, Warwick", "cat": "address", "at": [-71.36861, 41.70167], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "17 sweetwater dr coventry ri 02816", "cat": "address-typed", "at": [-71.5762, 41.71036], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "1259 Old Baptist Rd", "cat": "address-street-only", "at": [-71.49822, 41.58489], "km": 0.3, "src": "openaddresses-ri", "county": "Washington", "top": 5}
+{"q": "211 River Farms Dr, West Warwick, RI 02893, USA", "cat": "address-google", "at": [-71.50128, 41.71882], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "295 Sharpe St, West Greenwich", "cat": "address", "at": [-71.6886, 41.64513], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "580 main st pawtucket ri 02860", "cat": "address-typed", "at": [-71.3921, 41.87494], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "57 Robinson Ave", "cat": "address-street-only", "at": [-71.36076, 41.88555], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "78 Perkins Ave, Cranston, RI 02910, USA", "cat": "address-google", "at": [-71.41772, 41.76446], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "5 Beacon Terr, Middletown", "cat": "address", "at": [-71.30493, 41.51193], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "13 coral shell terr narragansett ri 02874", "cat": "address-typed", "at": [-71.44625, 41.50134], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "50 Johnson St", "cat": "address-street-only", "at": [-71.37645, 41.87483], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "247 Plainfield Pike, Scituate, RI 02857, USA", "cat": "address-google", "at": [-71.58193, 41.78491], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "12 Elaine Dr, Tiverton", "cat": "address", "at": [-71.18381, 41.65812], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "393 mt pleasant ave providence ri 02908", "cat": "address-typed", "at": [-71.45086, 41.83728], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "79 Boyden St", "cat": "address-street-only", "at": [-71.51502, 42.00602], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "27 Glenwood Ave, Narragansett, RI 02882, USA", "cat": "address-google", "at": [-71.48072, 41.37653], "km": 0.3, "src": "openaddresses-ri", "county": ""}
+{"q": "691 Succotash Rd, South Kingstown", "cat": "address", "at": [-71.5268, 41.38431], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "150 main st pawtucket ri 02860", "cat": "address-typed", "at": [-71.38378, 41.87644], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "50 Angell Rd", "cat": "address-street-only", "at": [-71.42398, 41.93941], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "135 Sabin St, Pawtucket, RI 02860, USA", "cat": "address-google", "at": [-71.37202, 41.88812], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "2056 Division Rd, East Greenwich", "cat": "address", "at": [-71.52319, 41.65819], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "95 lorraine st pawtucket ri 02860", "cat": "address-typed", "at": [-71.4046, 41.87666], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "128 Swan Rd", "cat": "address-street-only", "at": [-71.55796, 41.89752], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "43 Parker Ave, Warren, RI 02885, USA", "cat": "address-google", "at": [-71.2636, 41.72191], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "486 Log Rd, Smithfield", "cat": "address", "at": [-71.57607, 41.93026], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "49 mill pond rd burrillville ri 02830", "cat": "address-typed", "at": [-71.67419, 41.96979], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "174 Glen Hills Dr", "cat": "address-street-only", "at": [-71.47, 41.75373], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "2 Corral Ct, Cranston, RI 02921, USA", "cat": "address-google", "at": [-71.5143, 41.74715], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "28 Deborah Rd, Warwick", "cat": "address", "at": [-71.41467, 41.75016], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "61 adelard ave tiverton ri 02878", "cat": "address-typed", "at": [-71.14744, 41.61283], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "21 Cadoret Dr", "cat": "address-street-only", "at": [-71.45018, 41.96802], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "54 Raymonds Point Rd, Coventry, RI 02816, USA", "cat": "address-google", "at": [-71.60995, 41.69776], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "28 Washington Sq, Newport", "cat": "address", "at": [-71.3141, 41.49032], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "680 east rd scituate ri 02857", "cat": "address-typed", "at": [-71.58034, 41.79175], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "15 Berlin St", "cat": "address-street-only", "at": [-71.44135, 41.83117], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "296 Lonsdale Ave, Pawtucket, RI 02860, USA", "cat": "address-google", "at": [-71.39952, 41.87604], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "2 Oxford Rd, Barrington", "cat": "address", "at": [-71.30038, 41.73957], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "25 douglas hook rd glocester ri 02814", "cat": "address-typed", "at": [-71.66659, 41.91297], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "2 Fawn Cir", "cat": "address-street-only", "at": [-71.71931, 41.38957], "km": 0.3, "src": "openaddresses-ri", "county": "Washington", "top": 5}
+{"q": "4019 Post Rd, Warwick, RI 02886, USA", "cat": "address-google", "at": [-71.45073, 41.68136], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "353 Garden City Dr, Cranston", "cat": "address", "at": [-71.44618, 41.76036], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "108 grant ave cranston ri 02920", "cat": "address-typed", "at": [-71.44565, 41.80535], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "110 Mt Pleasant Ave", "cat": "address-street-only", "at": [-71.44926, 41.82869], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "520 Klondike Rd, Charlestown, RI 02813, USA", "cat": "address-google", "at": [-71.7243, 41.38373], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "1558 Douglas Tpke, Burrillville", "cat": "address", "at": [-71.63702, 41.99611], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "179 colonial ave tiverton ri 02878", "cat": "address-typed", "at": [-71.20228, 41.65766], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "2000 South Rd", "cat": "address-street-only", "at": [-71.53423, 41.60585], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "20 San Juan Dr, Bristol, RI 02809, USA", "cat": "address-google", "at": [-71.26365, 41.70935], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "12 Briggs St, Cranston", "cat": "address", "at": [-71.46966, 41.78386], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "38 azalea rd narragansett ri 02882", "cat": "address-typed", "at": [-71.44068, 41.47666], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "31 Wetmore St", "cat": "address-street-only", "at": [-71.40412, 41.88878], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "21 Steere Rd, Smithfield, RI 02828, USA", "cat": "address-google", "at": [-71.57321, 41.86188], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "75 Paine St, Warwick", "cat": "address", "at": [-71.38529, 41.69077], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "3897 old post rd charlestown ri 02813", "cat": "address-typed", "at": [-71.62085, 41.38901], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "8 Grand Ave", "cat": "address-street-only", "at": [-71.38074, 41.69461], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "280 Woodruff Ave, South Kingstown, RI 02879, USA", "cat": "address-google", "at": [-71.49428, 41.43466], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "131 Rutland St, Cranston", "cat": "address", "at": [-71.4619, 41.77399], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "25 ashley st cranston ri 02920", "cat": "address-typed", "at": [-71.45783, 41.77525], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "98 Scenic Wy", "cat": "address-street-only", "at": [-71.54706, 41.54092], "km": 0.3, "src": "openaddresses-ri", "county": "Washington", "top": 5}
+{"q": "7 Sweet Corn Dr, Cranston, RI 02921, USA", "cat": "address-google", "at": [-71.51427, 41.78269], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "70 Fairview Ave, Coventry", "cat": "address", "at": [-71.53461, 41.71451], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "1464 diamond hill rd cumberland ri 02864", "cat": "address-typed", "at": [-71.40432, 41.93409], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "895 Main St", "cat": "address-street-only", "at": [-71.39923, 41.86724], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "97 Scenic Dr, West Warwick, RI 02893, USA", "cat": "address-google", "at": [-71.52805, 41.67343], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "65 Beach Rd, Bristol", "cat": "address", "at": [-71.2857, 41.7015], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "19 deerfield dr warwick ri 02886", "cat": "address-typed", "at": [-71.42488, 41.70871], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "46 Alvin St", "cat": "address-street-only", "at": [-71.42794, 41.79392], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "13 North Dr, Portsmouth, RI 02871, USA", "cat": "address-google", "at": [-71.25481, 41.61955], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "8 Arlington St, Westerly", "cat": "address", "at": [-71.82039, 41.36674], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "21 benedict st providence ri 02907", "cat": "address-typed", "at": [-71.43306, 41.80417], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "18 Glen Oaks Dr", "cat": "address-street-only", "at": [-71.39662, 41.97427], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "819 N Main Rd, Jamestown, RI 02835, USA", "cat": "address-google", "at": [-71.37561, 41.53882], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "58 Washington St, Warren", "cat": "address", "at": [-71.28494, 41.72859], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "28 morgan ave warwick ri 02889", "cat": "address-typed", "at": [-71.38806, 41.69313], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "1353 Main St", "cat": "address-street-only", "at": [-71.52316, 41.70091], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "275 Shady Valley Rd, Coventry, RI 02816, USA", "cat": "address-google", "at": [-71.6081, 41.69483], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "4050 South County Trl, Charlestown", "cat": "address", "at": [-71.62961, 41.44297], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "65 beach rd cumberland ri 02864", "cat": "address-typed", "at": [-71.4198, 41.96023], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "69 Salisbury Ave", "cat": "address-street-only", "at": [-71.43893, 41.54754], "km": 0.3, "src": "openaddresses-ri", "county": "Washington", "top": 5}
+{"q": "44 Middle Rd, South Kingstown, RI 02879, USA", "cat": "address-google", "at": [-71.59903, 41.37304], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "90 Sefton Dr, Cranston", "cat": "address", "at": [-71.39313, 41.77105], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "65 oak st westerly ri 02891", "cat": "address-typed", "at": [-71.81764, 41.38329], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "32 Coastwind Dr", "cat": "address-street-only", "at": [-71.81068, 41.37795], "km": 0.3, "src": "openaddresses-ri", "county": "Washington", "top": 5}
+{"q": "143 E Killingly Rd, Foster, RI 02825, USA", "cat": "address-google", "at": [-71.78961, 41.84499], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "489 Hartford Ave, Providence", "cat": "address", "at": [-71.4598, 41.81894], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "130 sanctuary rd charlestown ri 02813", "cat": "address-typed", "at": [-71.68381, 41.3757], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "298 Central St", "cat": "address-street-only", "at": [-71.39044, 41.8847], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "41 Willis Dr, Cumberland, RI 02864, USA", "cat": "address-google", "at": [-71.46691, 41.97814], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "245 Hundred Acre Pond Rd, South Kingstown", "cat": "address", "at": [-71.54247, 41.50246], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "44 elizabeth rd narragansett ri 02882", "cat": "address-typed", "at": [-71.48001, 41.38862], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "23 Stillwater Rd", "cat": "address-street-only", "at": [-71.50716, 41.88893], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "3 Countryside Ln, Scituate, RI 02857, USA", "cat": "address-google", "at": [-71.58891, 41.85164], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "23 Streamview Dr, Cumberland", "cat": "address", "at": [-71.41677, 41.92312], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "323 sowams rd barrington ri 02806", "cat": "address-typed", "at": [-71.29386, 41.75449], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "147 Regent Ave", "cat": "address-street-only", "at": [-71.43932, 41.82998], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "139 Mineral Spring Ave, Pawtucket, RI 02860, USA", "cat": "address-google", "at": [-71.39553, 41.875], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "76 Greenbrier Cir, Richmond", "cat": "address", "at": [-71.61876, 41.49718], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "56 emmett ln south kingstown ri 02879", "cat": "address-typed", "at": [-71.49842, 41.45416], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "151 Oak Park Dr", "cat": "address-street-only", "at": [-71.46281, 41.8641], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "39 Lincoln St, Smithfield, RI 02917, USA", "cat": "address-google", "at": [-71.49891, 41.87967], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "785 Old Smithfield Rd, North Smithfield", "cat": "address", "at": [-71.50069, 41.96999], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "595 black plain rd north smithfield ri 02896", "cat": "address-typed", "at": [-71.56846, 41.97135], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "19 Teal Dr", "cat": "address-street-only", "at": [-71.60972, 41.37947], "km": 0.3, "src": "openaddresses-ri", "county": "Washington", "top": 5}
+{"q": "76 Lafayette Dr, East Greenwich, RI 02818, USA", "cat": "address-google", "at": [-71.46792, 41.64705], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "2 Realm Ct, Lincoln", "cat": "address", "at": [-71.44235, 41.91985], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "40 byron randall rd scituate ri 02857", "cat": "address-typed", "at": [-71.58283, 41.80356], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "150 Elmwood Ave", "cat": "address-street-only", "at": [-71.42432, 41.80896], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "100 Algonquin Rd, Narragansett, RI 02882, USA", "cat": "address-google", "at": [-71.43213, 41.47784], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "72 Central St, Narragansett", "cat": "address", "at": [-71.4609, 41.42882], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "57 rose st cranston ri 02920", "cat": "address-typed", "at": [-71.46232, 41.78797], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "178 California Ave", "cat": "address-street-only", "at": [-71.39682, 41.78908], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "15 Bramble Ln, West Warwick, RI 02893, USA", "cat": "address-google", "at": [-71.52795, 41.67088], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "130 Bacon St, Pawtucket", "cat": "address", "at": [-71.36676, 41.87087], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "90 racquet rd jamestown ri 02835", "cat": "address-typed", "at": [-71.36134, 41.48485], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "133 Broad St", "cat": "address-street-only", "at": [-71.39141, 41.90261], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "12 Narrows Rd, Bristol, RI 02809, USA", "cat": "address-google", "at": [-71.26184, 41.69469], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "10 Maloney Ln, Middletown", "cat": "address", "at": [-71.27614, 41.49581], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "169 john st warwick ri 02889", "cat": "address-typed", "at": [-71.40467, 41.6947], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "36 Newman Ave", "cat": "address-street-only", "at": [-71.4789, 41.83741], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "1130 Iron Mine Hill Rd, North Smithfield, RI 02896, USA", "cat": "address-google", "at": [-71.5269, 41.95905], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "68 Sea Lea Ave, Charlestown", "cat": "address", "at": [-71.62375, 41.3678], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "54 king phillip st portsmouth ri 02871", "cat": "address-typed", "at": [-71.21964, 41.64088], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "84 Rowe Dr", "cat": "address-street-only", "at": [-71.501, 41.76967], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "161 Armstrong Ave, Warwick, RI 02889, USA", "cat": "address-google", "at": [-71.38289, 41.70224], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "44 Lesieur Ln, Burrillville", "cat": "address", "at": [-71.72767, 41.97176], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "58 scenery ln johnston ri 02919", "cat": "address-typed", "at": [-71.50275, 41.86405], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "188 Jewett St", "cat": "address-street-only", "at": [-71.42373, 41.83269], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "633 E Wallum Lake Rd, Burrillville, RI 02859, USA", "cat": "address-google", "at": [-71.72798, 41.97361], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "31 Diane Dr, Coventry", "cat": "address", "at": [-71.58206, 41.70471], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "333 morris ave providence ri 02906", "cat": "address-typed", "at": [-71.39657, 41.84205], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "110 Pond St", "cat": "address-street-only", "at": [-71.3752, 41.87189], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "1010 County Rd, Barrington, RI 02806, USA", "cat": "address-google", "at": [-71.34115, 41.75868], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "837 Bulgarmarsh Rd, Tiverton", "cat": "address", "at": [-71.17077, 41.62548], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "24 mayflower dr middletown ri 02842", "cat": "address-typed", "at": [-71.30255, 41.5538], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "2470 West Shore Rd", "cat": "address-street-only", "at": [-71.41226, 41.70401], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "431 Doric Ave, Cranston, RI 02910, USA", "cat": "address-google", "at": [-71.42867, 41.77227], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "100 Partridge Run, East Greenwich", "cat": "address", "at": [-71.54084, 41.63642], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "56 cindy ann dr east greenwich ri 02818", "cat": "address-typed", "at": [-71.48526, 41.65988], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "68 Amherst Ave", "cat": "address-street-only", "at": [-71.41278, 41.86918], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "68 Swan Dr, Middletown, RI 02842, USA", "cat": "address-google", "at": [-71.28786, 41.54192], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "96 S Killingly Rd, Foster", "cat": "address", "at": [-71.74534, 41.77456], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "2 williams st providence ri 02903", "cat": "address-typed", "at": [-71.40425, 41.82177], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "124 George Waterman Rd", "cat": "address-street-only", "at": [-71.48611, 41.84408], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "88 Church St, Bristol, RI 02809, USA", "cat": "address-google", "at": [-71.27273, 41.66922], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "247 Richmond Townhouse Rd, Richmond", "cat": "address", "at": [-71.66365, 41.46663], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "28 longbrook dr cumberland ri 02864", "cat": "address-typed", "at": [-71.41424, 41.97364], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "64 Hawes St", "cat": "address-street-only", "at": [-71.38898, 41.884], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "38 Mt Pleasant Ave, Providence, RI 02908, USA", "cat": "address-google", "at": [-71.44896, 41.8262], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "78 Clinton St, Newport", "cat": "address", "at": [-71.31634, 41.4734], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "293 w main rd portsmouth ri 02871", "cat": "address-typed", "at": [-71.25978, 41.60785], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "140 Hughes Ave", "cat": "address-street-only", "at": [-71.3602, 41.88463], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "137 Northup St, Warwick, RI 02889, USA", "cat": "address-google", "at": [-71.40348, 41.69525], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "29 Parkside Dr, West Greenwich", "cat": "address", "at": [-71.68261, 41.60969], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "25 america's cup ave newport ri 02840", "cat": "address-typed", "at": [-71.31832, 41.4903], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "489 Shumankanuc Hill Rd", "cat": "address-street-only", "at": [-71.69773, 41.42468], "km": 0.3, "src": "openaddresses-ri", "county": "Washington", "top": 5}
+{"q": "50 Stockwell Rd, Burrillville, RI 02826, USA", "cat": "address-google", "at": [-71.62831, 41.97292], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "24 Kirkbrae Dr, Lincoln", "cat": "address", "at": [-71.45459, 41.94358], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "165 sabin st pawtucket ri 02860", "cat": "address-typed", "at": [-71.37225, 41.88875], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "459 Reservoir Ave", "cat": "address-street-only", "at": [-71.43505, 41.78595], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "78 Warner St, Newport, RI 02840, USA", "cat": "address-google", "at": [-71.31039, 41.49758], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "56 Unity St, Woonsocket", "cat": "address", "at": [-71.50746, 41.99721], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "50 capron rd smithfield ri 02917", "cat": "address-typed", "at": [-71.52633, 41.9028], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "60 Beacon Hill Rd", "cat": "address-street-only", "at": [-71.33596, 41.46264], "km": 0.3, "src": "openaddresses-ri", "county": "Newport", "top": 5}
+{"q": "45 Granite Dr, East Greenwich, RI 02818, USA", "cat": "address-google", "at": [-71.50505, 41.65087], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "15 Scotty Dr, Portsmouth", "cat": "address", "at": [-71.27456, 41.57681], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "11 observatory rd warwick ri 02888", "cat": "address-typed", "at": [-71.42492, 41.74124], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "621 Pound Hill Rd", "cat": "address-street-only", "at": [-71.55708, 41.98928], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "37 Ryefield Rd, Scituate, RI 02831, USA", "cat": "address-google", "at": [-71.56528, 41.73581], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "21 Colvin St, West Warwick", "cat": "address", "at": [-71.52897, 41.71823], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "50 old flat river rd coventry ri 02816", "cat": "address-typed", "at": [-71.6345, 41.7033], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "758 Eddy St", "cat": "address-street-only", "at": [-71.40699, 41.80752], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "15 Marshall St, Providence, RI 02909, USA", "cat": "address-google", "at": [-71.43228, 41.81862], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "36 Education Ln, Portsmouth", "cat": "address", "at": [-71.24877, 41.61503], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "21 ashby st johnston ri 02919", "cat": "address-typed", "at": [-71.47166, 41.81302], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "36 Marigold Dr", "cat": "address-street-only", "at": [-71.40847, 41.71169], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "10 Jack's Trl, Hopkinton, RI 02832, USA", "cat": "address-google", "at": [-71.71562, 41.51854], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "425 Pavilion Ave, Warwick", "cat": "address", "at": [-71.42759, 41.73644], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "24 parkis ave providence ri 02907", "cat": "address-typed", "at": [-71.42257, 41.80894], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "26 Scenic Wy", "cat": "address-street-only", "at": [-71.54585, 41.5411], "km": 0.3, "src": "openaddresses-ri", "county": "Washington", "top": 5}
+{"q": "33 Edgewood Ave, Westerly, RI 02891, USA", "cat": "address-google", "at": [-71.825, 41.35833], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "29 Memorial Blvd, Newport", "cat": "address", "at": [-71.3054, 41.483], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "145 harrison ave newport ri 02840", "cat": "address-typed", "at": [-71.33306, 41.46969], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "9 Sefton Ave", "cat": "address-street-only", "at": [-71.4024, 41.70858], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "42 Robin Hollow Ln, Westerly, RI 02891, USA", "cat": "address-google", "at": [-71.74758, 41.35389], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "11 Cabot St, Lincoln", "cat": "address", "at": [-71.41101, 41.90096], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "130 david's wy south kingstown ri 02879", "cat": "address-typed", "at": [-71.53193, 41.40215], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "111 Shady Harbor Dr", "cat": "address-street-only", "at": [-71.72369, 41.34882], "km": 0.3, "src": "openaddresses-ri", "county": "Washington", "top": 5}
+{"q": "1200 Charles St, North Providence, RI 02904, USA", "cat": "address-google", "at": [-71.42926, 41.87202], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "10 Gage St, West Warwick", "cat": "address", "at": [-71.49466, 41.71713], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "53 ocean ridge dr charlestown ri 02813", "cat": "address-typed", "at": [-71.70892, 41.3604], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "20 Sando St", "cat": "address-street-only", "at": [-71.41867, 41.86575], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "20 Tingley St, Warwick, RI 02886, USA", "cat": "address-google", "at": [-71.47586, 41.73052], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "72 Wales St, Cranston", "cat": "address", "at": [-71.45413, 41.80101], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "53 miller's brook dr cumberland ri 02864", "cat": "address-typed", "at": [-71.38961, 41.93237], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "11 Lees Farm Common Dr", "cat": "address-street-only", "at": [-71.45882, 41.87211], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "29 Edgewater Rd, Narragansett, RI 02874, USA", "cat": "address-google", "at": [-71.43992, 41.49489], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "60 Jonathan Wy, Cranston", "cat": "address", "at": [-71.46506, 41.76751], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "11 minerva ave cumberland ri 02864", "cat": "address-typed", "at": [-71.38999, 41.91336], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "3 Tower Rd", "cat": "address-street-only", "at": [-71.51161, 41.71151], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "21 Cherry St, Newport, RI 02840, USA", "cat": "address-google", "at": [-71.32028, 41.49608], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "57 Taft Ave, Providence", "cat": "address", "at": [-71.39619, 41.84262], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "195 huntinghouse rd glocester ri 02857", "cat": "address-typed", "at": [-71.65108, 41.86459], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "275 Market St", "cat": "address-street-only", "at": [-71.27382, 41.73472], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol", "top": 5}
+{"q": "123 Circuit Dr, Narragansett, RI 02882, USA", "cat": "address-google", "at": [-71.44597, 41.48425], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "8 Wheeler Ave, Bristol", "cat": "address", "at": [-71.26351, 41.66949], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "75 fairview ave cumberland ri 02864", "cat": "address-typed", "at": [-71.40158, 41.91735], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "15 Church St", "cat": "address-street-only", "at": [-71.45065, 41.66172], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "4 Kern Acre Dr, Johnston, RI 02919, USA", "cat": "address-google", "at": [-71.49805, 41.8306], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "159 Curry Rd, Cranston", "cat": "address", "at": [-71.48201, 41.79117], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "1453 manville rd woonsocket ri 02895", "cat": "address-typed", "at": [-71.49224, 41.98464], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "34 Gough Ave", "cat": "address-street-only", "at": [-71.52534, 41.7084], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "41 Morris Ave, Pawtucket, RI 02860, USA", "cat": "address-google", "at": [-71.41146, 41.87569], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "5 Deerfield Dr, Richmond", "cat": "address", "at": [-71.67803, 41.50267], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "50 richmond st central falls ri 02863", "cat": "address-typed", "at": [-71.3968, 41.89153], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "38 Sweet Meadow Dr", "cat": "address-street-only", "at": [-71.47221, 41.73246], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "28 Longbow Dr, West Warwick, RI 02893, USA", "cat": "address-google", "at": [-71.53245, 41.66422], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "5 Union St, Westerly", "cat": "address", "at": [-71.83034, 41.37591], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "30 west st east providence ri 02914", "cat": "address-typed", "at": [-71.36378, 41.81287], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "218 Minerva Ave", "cat": "address-street-only", "at": [-71.38979, 41.91786], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "77 Spring St, Hopkinton, RI 02832, USA", "cat": "address-google", "at": [-71.72467, 41.51436], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "35 Saratoga Rd, North Kingstown", "cat": "address", "at": [-71.46277, 41.60997], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "145 hopkins hill rd coventry ri 02816", "cat": "address-typed", "at": [-71.56622, 41.67596], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "116 Hemond Ave", "cat": "address-street-only", "at": [-71.51359, 41.98611], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "31 West View Dr, Coventry, RI 02816, USA", "cat": "address-google", "at": [-71.59341, 41.68113], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "80 Summit Dr, Cranston", "cat": "address", "at": [-71.46528, 41.76257], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "2 lucille dr smithfield ri 02828", "cat": "address-typed", "at": [-71.55515, 41.87573], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "9 Cumberland St", "cat": "address-street-only", "at": [-71.39704, 41.91435], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "23 Robin Hollow Ln, Westerly, RI 02891, USA", "cat": "address-google", "at": [-71.7508, 41.35191], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "5 Winsor St, Smithfield", "cat": "address", "at": [-71.54715, 41.86767], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "16 school st warren ri 02885", "cat": "address-typed", "at": [-71.28419, 41.72807], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "70 Centre Of New England Blvd", "cat": "address-street-only", "at": [-71.5696, 41.66439], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "19 Ashbrook Rd, Narragansett, RI 02882, USA", "cat": "address-google", "at": [-71.48354, 41.38637], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "151 Whittier Rd, Pawtucket", "cat": "address", "at": [-71.3481, 41.87776], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "65 noyes neck rd westerly ri 02891", "cat": "address-typed", "at": [-71.75571, 41.33263], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "1804 New London Tpke", "cat": "address-street-only", "at": [-71.52639, 41.68009], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "376 Sayles Ave, Burrillville, RI 02859, USA", "cat": "address-google", "at": [-71.70689, 41.96524], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "12 White Birch Ln, West Warwick", "cat": "address", "at": [-71.50615, 41.67831], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "67 wysteria ct north kingstown ri 02852", "cat": "address-typed", "at": [-71.45821, 41.59693], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "212 Lucas Rd", "cat": "address-street-only", "at": [-71.45811, 41.63951], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "35 Railroad Ave, Westerly, RI 02891, USA", "cat": "address-google", "at": [-71.82821, 41.38127], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "233 Woodbury St, Pawtucket", "cat": "address", "at": [-71.34849, 41.89717], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "30 robinwood dr scituate ri 02831", "cat": "address-typed", "at": [-71.57509, 41.73986], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "24 Carol Dr", "cat": "address-street-only", "at": [-71.73824, 41.51679], "km": 0.3, "src": "openaddresses-ri", "county": "Washington", "top": 5}
+{"q": "96 Boulevard Ave, Lincoln, RI 02865, USA", "cat": "address-google", "at": [-71.4103, 41.90241], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "50 Woodsia Rd, Narragansett", "cat": "address", "at": [-71.44635, 41.49757], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "3 colonial wy west warwick ri 02893", "cat": "address-typed", "at": [-71.53047, 41.68796], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "8 West Dr", "cat": "address-street-only", "at": [-71.35047, 41.85768], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "86 Vera St, Warwick, RI 02886, USA", "cat": "address-google", "at": [-71.43241, 41.70484], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "63 Cove St, Pawtucket", "cat": "address", "at": [-71.3434, 41.89496], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "27 bayview pk middletown ri 02842", "cat": "address-typed", "at": [-71.30659, 41.51822], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "80 Silver Lake Ave", "cat": "address-street-only", "at": [-71.49704, 41.43409], "km": 0.3, "src": "openaddresses-ri", "county": "Washington", "top": 5}
+{"q": "375 East Rd, Tiverton, RI 02878, USA", "cat": "address-google", "at": [-71.17332, 41.5704], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "381 Armistice Blvd, Pawtucket", "cat": "address", "at": [-71.36057, 41.87947], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "100 trenton st pawtucket ri 02860", "cat": "address-typed", "at": [-71.39614, 41.86063], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "19 Henry Clay Ct", "cat": "address-street-only", "at": [-71.64943, 41.62389], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "65 Scenic Dr, North Kingstown, RI 02852, USA", "cat": "address-google", "at": [-71.45103, 41.61811], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "8 Sandy Ln, Burrillville", "cat": "address", "at": [-71.68938, 41.97126], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "14 shafter st providence ri 02909", "cat": "address-typed", "at": [-71.4517, 41.80727], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "7 Victory Hwy", "cat": "address-street-only", "at": [-71.70174, 41.73765], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "65 Chapmans Ave, Warwick, RI 02886, USA", "cat": "address-google", "at": [-71.45149, 41.71189], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "339 Market St, Warren", "cat": "address", "at": [-71.27085, 41.74394], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "20 thornton wy north kingstown ri 02852", "cat": "address-typed", "at": [-71.48814, 41.57966], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "20 Sunset Cove Rd", "cat": "address-street-only", "at": [-71.76596, 41.91744], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "7 Stagecoach Dr, Johnston, RI 02919, USA", "cat": "address-google", "at": [-71.49966, 41.85123], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "577 Central Ave, Pawtucket", "cat": "address", "at": [-71.36074, 41.88621], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "1125 point judith rd narragansett ri 02882", "cat": "address-typed", "at": [-71.49013, 41.37439], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "6 Jennys Ln", "cat": "address-street-only", "at": [-71.30246, 41.73493], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol", "top": 5}
+{"q": "48 Ledge St, Providence, RI 02904, USA", "cat": "address-google", "at": [-71.41894, 41.8537], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "96 Glen Dr, Warwick", "cat": "address", "at": [-71.40398, 41.70579], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "18 schooner dr south kingstown ri 02879", "cat": "address-typed", "at": [-71.52264, 41.40209], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "30 Egan Rd", "cat": "address-street-only", "at": [-71.44772, 41.78193], "km": 0.3, "src": "openaddresses-ri", "county": "Providence", "top": 5}
+{"q": "95 Conanicus Rd, Narragansett, RI 02882, USA", "cat": "address-google", "at": [-71.44292, 41.47938], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "5 Dawn Ln, Coventry", "cat": "address", "at": [-71.55544, 41.69913], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "37 tiogue ave west warwick ri 02893", "cat": "address-typed", "at": [-71.52855, 41.68062], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "543 Plain Meetinghouse Rd", "cat": "address-street-only", "at": [-71.73012, 41.63474], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "169 Osprey Rd, South Kingstown, RI 02879, USA", "cat": "address-google", "at": [-71.55054, 41.38645], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "41 Washington St, Newport", "cat": "address", "at": [-71.3206, 41.49216], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "360 academy ave providence ri 02908", "cat": "address-typed", "at": [-71.4447, 41.83472], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "893 Hill Farm Rd", "cat": "address-street-only", "at": [-71.6207, 41.68589], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}
+{"q": "65 Hunts River Dr, North Kingstown, RI 02852, USA", "cat": "address-google", "at": [-71.48095, 41.61878], "km": 0.3, "src": "openaddresses-ri", "county": "Washington"}
+{"q": "47 Ansonia Ave, Bristol", "cat": "address", "at": [-71.26093, 41.67495], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "21 stony brook dr little compton ri 02837", "cat": "address-typed", "at": [-71.14245, 41.55717], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "5 Yarmouth Cir", "cat": "address-street-only", "at": [-71.47675, 41.44725], "km": 0.3, "src": "openaddresses-ri", "county": "Washington", "top": 5}
+{"q": "28 Marcello Dr, Jamestown, RI 02835, USA", "cat": "address-google", "at": [-71.36437, 41.52227], "km": 0.3, "src": "openaddresses-ri", "county": "Newport"}
+{"q": "1360 New London Ave, Cranston", "cat": "address", "at": [-71.48413, 41.73329], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "20 barrington ave barrington ri 02806", "cat": "address-typed", "at": [-71.32583, 41.73944], "km": 0.3, "src": "openaddresses-ri", "county": "Bristol"}
+{"q": "52 Lenox Ct", "cat": "address-street-only", "at": [-71.45716, 41.57589], "km": 0.3, "src": "openaddresses-ri", "county": "Washington", "top": 5}
+{"q": "15 Fashion Dr, Warwick, RI 02886, USA", "cat": "address-google", "at": [-71.45638, 41.71709], "km": 0.3, "src": "openaddresses-ri", "county": "Kent"}
+{"q": "44 Orchard Valley Dr, Cranston", "cat": "address", "at": [-71.51783, 41.76721], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "322 benefit st providence ri 02903", "cat": "address-typed", "at": [-71.40461, 41.82337], "km": 0.3, "src": "openaddresses-ri", "county": "Providence"}
+{"q": "122 Pender Ave", "cat": "address-street-only", "at": [-71.36996, 41.70662], "km": 0.3, "src": "openaddresses-ri", "county": "Kent", "top": 5}

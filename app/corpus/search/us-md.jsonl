@@ -1,0 +1,880 @@
+{"q": "43 Boone St, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.76406, 39.63868], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "920 Camden Ave, Cumberland", "cat": "address", "at": [-78.79082, 39.64854], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12301 addie ln ne cumberland md 21502", "cat": "address-typed", "at": [-78.73524, 39.69258], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "13707 Black Valley Rd Ne", "cat": "address-street-only", "at": [-78.55969, 39.71575], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "243 N Mechanic St, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.7661, 39.65547], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12825 Bedford Rd Ne, Cumberland", "cat": "address", "at": [-78.71864, 39.70085], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12208 mcmullen hwy sw cumberland md 21502", "cat": "address-typed", "at": [-78.80496, 39.62867], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "11542 High Germany Rd Se", "cat": "address-street-only", "at": [-78.36831, 39.64425], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "128 Oak St, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.76542, 39.63741], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "1405 E Oldtown Rd, Cumberland", "cat": "address", "at": [-78.74487, 39.63505], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12101 wall st sw frostburg md 21532", "cat": "address-typed", "at": [-78.93914, 39.62859], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "108 Forest Dr", "cat": "address-street-only", "at": [-78.80639, 39.64565], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "13507 Brant Rd Sw, Cresaptown, MD 21502, USA", "cat": "address-google", "at": [-78.83656, 39.59434], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "173 Sunrise Cir, Cumberland", "cat": "address", "at": [-78.75226, 39.65435], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "45 wempe dr cumberland md 21502", "cat": "address-typed", "at": [-78.75532, 39.6372], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "611 Lincoln St", "cat": "address-street-only", "at": [-78.75775, 39.65994], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "325 Sunset Dr, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.80041, 39.65169], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "521 Valley St, Cumberland", "cat": "address", "at": [-78.76601, 39.66149], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "15903 miller ave rawlings md 21557", "cat": "address-typed", "at": [-78.87697, 39.53963], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "11504 Proenty Rd Nw", "cat": "address-street-only", "at": [-78.8039, 39.68928], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "1 Carols Rd, Frostburg, MD 21532, USA", "cat": "address-google", "at": [-78.92424, 39.65036], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12729 Vale Summit Rd Sw, Frostburg", "cat": "address", "at": [-78.90692, 39.62014], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "1209 lexington ave cumberland md 21502", "cat": "address-typed", "at": [-78.77093, 39.62837], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "15707 Hogans Aly Nw", "cat": "address-street-only", "at": [-78.87966, 39.69602], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "30 Church St, Also 32, Lonaconing, MD 21539, USA", "cat": "address-google", "at": [-78.98255, 39.56787], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "55 Boone St, Cumberland", "cat": "address", "at": [-78.76455, 39.63881], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "1 edge o woods ln lavale md 21502", "cat": "address-typed", "at": [-78.8247, 39.64847], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "22402 Cosgroves Ln Sw", "cat": "address-street-only", "at": [-79.03441, 39.48559], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "21512 Creek Side Dr Sw, Westernport, MD 21562, USA", "cat": "address-google", "at": [-79.04497, 39.4969], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "628 Fayette St, Cumberland", "cat": "address", "at": [-78.77675, 39.65311], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "4 powells ln frostburg md 21532", "cat": "address-typed", "at": [-78.92652, 39.64593], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "255 Talcott Ave", "cat": "address-street-only", "at": [-78.92749, 39.66766], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "13014 Second Ave Sw, Cresaptown, MD 21502, USA", "cat": "address-google", "at": [-78.82816, 39.59326], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12908 Upper New Row Rd Nw, Mount Savage", "cat": "address", "at": [-78.88071, 39.69899], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "139 philos ave westernport md 21562", "cat": "address-typed", "at": [-79.04242, 39.48645], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "912 Maryland Ave", "cat": "address-street-only", "at": [-78.75974, 39.64158], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "21202 Burke Hill Rd Sw, McCoole, MD 21557, USA", "cat": "address-google", "at": [-78.96962, 39.45246], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "17226 Luznar Ln Sw, Frostburg", "cat": "address", "at": [-78.9036, 39.65152], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "894 eastgate ct cumberland md 21502", "cat": "address-typed", "at": [-78.79285, 39.65237], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "10 Schiller Ter", "cat": "address-street-only", "at": [-78.75387, 39.65793], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "225 Pennsylvania Ave, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.75936, 39.63474], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "24509 River Rd, Westernport", "cat": "address", "at": [-79.02895, 39.46612], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "14006 cedarwood dr sw cumberland md 21502", "cat": "address-typed", "at": [-78.84509, 39.58496], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "211 Holland St", "cat": "address-street-only", "at": [-78.77342, 39.66051], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "719 Lavale Ter, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.81766, 39.65177], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12731 Valley View Ave Sw, Cresaptown", "cat": "address", "at": [-78.82444, 39.59233], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "25200 gorman rd se oldtown md 21555", "cat": "address-typed", "at": [-78.50355, 39.53101], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "16931 Wagner Rd Se", "cat": "address-street-only", "at": [-78.59175, 39.56806], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "10108 Parkersburg Rd Nw, Frostburg, MD 21532, USA", "cat": "address-google", "at": [-78.89672, 39.65607], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "203 E Mary St, Cumberland", "cat": "address", "at": [-78.76441, 39.62444], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "613 lincoln st cumberland md 21502", "cat": "address-typed", "at": [-78.75771, 39.66002], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "526 Maryland Ave", "cat": "address-street-only", "at": [-79.04146, 39.48033], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "23 N Waverly Ter, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.75624, 39.65398], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "10108 Ore Banks Dr Sw, Lavale", "cat": "address", "at": [-78.83397, 39.65671], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "14705 weitzell blvd sw cresaptown md 21502", "cat": "address-typed", "at": [-78.84711, 39.59466], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "20605 Lower Georges Creek Rd Sw", "cat": "address-street-only", "at": [-79.02791, 39.50975], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "12800 Mason Rd Ne, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.72616, 39.67369], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "14019 Fifteen Mile Creek Rd Ne, Flintstone", "cat": "address", "at": [-78.44617, 39.71983], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "70 linden st frostburg md 21532", "cat": "address-typed", "at": [-78.93591, 39.65669], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "14101 Winchester Rd Sw", "cat": "address-street-only", "at": [-78.83633, 39.60193], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "18633 White Oak Dr Sw, Rawlings, MD 21557, USA", "cat": "address-google", "at": [-78.88725, 39.53834], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "1023 National Hwy, Cumberland", "cat": "address", "at": [-78.82462, 39.64289], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "102 mount pleasant st frostburg md 21532", "cat": "address-typed", "at": [-78.9176, 39.6545], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12601 Bowling St Sw", "cat": "address-street-only", "at": [-78.8044, 39.62345], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "7 Arch St, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.76111, 39.63871], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "171 Center St, Frostburg", "cat": "address", "at": [-78.92838, 39.65211], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "1513 bedford st cumberland md 21502", "cat": "address-typed", "at": [-78.74889, 39.67179], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "142 Spring St", "cat": "address-street-only", "at": [-78.92732, 39.64758], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "517 Cobey Dr, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.79377, 39.65381], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "341 Bedford St, Cumberland", "cat": "address", "at": [-78.75982, 39.65775], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "20612 water station run rd sw lonaconing md 21539", "cat": "address-typed", "at": [-78.96174, 39.56285], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "321 City View Ter", "cat": "address-street-only", "at": [-78.75334, 39.65021], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "10110 Mason Dixon View, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.77562, 39.72179], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "18318 McMullen Hwy Sw, Rawlings", "cat": "address", "at": [-78.87378, 39.54383], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "322 s centre st cumberland md 21502", "cat": "address-typed", "at": [-78.75954, 39.64898], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "219 S Central Ave", "cat": "address-street-only", "at": [-78.75597, 39.65033], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "254 Main St, Westernport, MD 21562, USA", "cat": "address-google", "at": [-79.04171, 39.49021], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "16347 Laurelhurst Blvd Sw, Rawlings", "cat": "address", "at": [-78.88286, 39.57538], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "513 fort ave cumberland md 21502", "cat": "address-typed", "at": [-78.74664, 39.65251], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "13701 Crossover Rd Ne", "cat": "address-street-only", "at": [-78.42958, 39.71585], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "321 Pennsylvania Ave, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.7595, 39.63387], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "15600 Lower Bank St Nw, Mount Savage", "cat": "address", "at": [-78.87619, 39.69405], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12010 bedford rd ne cumberland md 21502", "cat": "address-typed", "at": [-78.72962, 39.68778], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "13 Plymouth Dr", "cat": "address-street-only", "at": [-78.75077, 39.67048], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "408 Timber Ridge Rd, Frostburg, MD 21532, USA", "cat": "address-google", "at": [-78.93022, 39.67347], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "16109 Douglas Hill Ave Sw, Lonaconing", "cat": "address", "at": [-78.98563, 39.57154], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "15600 barnes dr ne cumberland md 21502", "cat": "address-typed", "at": [-78.67634, 39.69097], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "613 Elm St", "cat": "address-street-only", "at": [-78.75614, 39.64766], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "17713 Pekin St Sw, Lonaconing, MD 21539, USA", "cat": "address-google", "at": [-78.99811, 39.55031], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "314 Reservoir Ave, Cumberland", "cat": "address", "at": [-78.74918, 39.64621], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "142 hanover st cumberland md 21502", "cat": "address-typed", "at": [-78.76355, 39.65482], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "18625 Woodlawn Dr Sw", "cat": "address-street-only", "at": [-78.88772, 39.53955], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "12410 Fort Cumberland Dr Se, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.73074, 39.59996], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "10936 Green Row Rd Nw, Frostburg", "cat": "address", "at": [-78.91509, 39.6711], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "16241 harwood dr sw frostburg md 21532", "cat": "address-typed", "at": [-78.88534, 39.63231], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "405 Race St", "cat": "address-street-only", "at": [-78.76108, 39.63375], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "12702 Darrows Ave Sw, Cresaptown, MD 21502, USA", "cat": "address-google", "at": [-78.82181, 39.59447], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "320 Bow St, Cumberland", "cat": "address", "at": [-78.76728, 39.65613], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "702 brookfield ave cumberland md 21502", "cat": "address-typed", "at": [-78.75144, 39.64065], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "1429 Dogwood Ct", "cat": "address-street-only", "at": [-78.74495, 39.63122], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "602 Shriver Ave, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.77022, 39.66102], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "15931 Foundry Row Nw, Mount Savage", "cat": "address", "at": [-78.88231, 39.69327], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "14606 winchester rd sw cumberland md 21502", "cat": "address-typed", "at": [-78.83438, 39.5953], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "321 Allegany St", "cat": "address-street-only", "at": [-78.91349, 39.6536], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "12116 Wood Rose Ave Ne, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.74743, 39.68961], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "515 Welch Ave, Cumberland", "cat": "address", "at": [-78.75066, 39.66891], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "140 e main st frostburg md 21532", "cat": "address-typed", "at": [-78.92383, 39.65559], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "11906 John Stewart Rd Ne", "cat": "address-street-only", "at": [-78.51533, 39.68998], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "102 Spruce St, Westernport, MD 21562, USA", "cat": "address-google", "at": [-79.05167, 39.48434], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "244 Main St, Westernport", "cat": "address", "at": [-79.0416, 39.48979], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "31209 gold plains dr se little orleans md 21766", "cat": "address-typed", "at": [-78.39644, 39.61968], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "1111 Braddock Rd", "cat": "address-street-only", "at": [-78.82438, 39.63833], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "1120 Frederick St, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.75061, 39.66788], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "1068 Braddock Rd, Cumberland", "cat": "address", "at": [-78.80738, 39.64145], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12301 bedford rd ne cumberland md 21502", "cat": "address-typed", "at": [-78.72665, 39.69338], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "524 Shriver Ave", "cat": "address-street-only", "at": [-78.76988, 39.66096], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "13112 McKenzie Tower Rd Sw, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.82107, 39.56644], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "351 E Main St, Frostburg", "cat": "address", "at": [-78.91153, 39.6509], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "20607 klondike rd sw frostburg md 21532", "cat": "address-typed", "at": [-78.96324, 39.60962], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "914 Lexington Ave", "cat": "address-street-only", "at": [-78.76845, 39.63041], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "10220 New Hope Rd Nw, Frostburg, MD 21532, USA", "cat": "address-google", "at": [-78.92016, 39.66096], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "929 Growden Ter, Cumberland", "cat": "address", "at": [-78.79631, 39.65163], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "46 jackson st lonaconing md 21539", "cat": "address-typed", "at": [-78.97933, 39.56388], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "11023 Old Mount Savage Rd Nw", "cat": "address-street-only", "at": [-78.7933, 39.67079], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "14201 Shanks Ln Se, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.741, 39.60284], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "13210 Brice Hollow Rd Se, Cumberland", "cat": "address", "at": [-78.67225, 39.61776], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12310 mcmullen hwy sw cumberland md 21502", "cat": "address-typed", "at": [-78.80544, 39.62655], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "9 Roger Way", "cat": "address-street-only", "at": [-78.83682, 39.63189], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "10501 Hillcrest Dr, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.73811, 39.66728], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "24114 New Eva Ln Sw, Barton", "cat": "address", "at": [-79.02382, 39.52125], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "443 walnut st westernport md 21562", "cat": "address-typed", "at": [-79.04753, 39.4893], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "71 E Mechanic St", "cat": "address-street-only", "at": [-78.92804, 39.65625], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "11707 Price Rd, Little Orleans, MD 21766, USA", "cat": "address-google", "at": [-78.35424, 39.68968], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "111 Riordon Rd, Westernport", "cat": "address", "at": [-79.04092, 39.49011], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "707 sylvan ave cumberland md 21502", "cat": "address-typed", "at": [-78.7714, 39.66371], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "10315 Winners Ln Nw", "cat": "address-street-only", "at": [-78.94429, 39.66108], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "3 Walker Rd, Lavale, MD 21502, USA", "cat": "address-google", "at": [-78.83315, 39.63153], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "222 Washington St, Cumberland", "cat": "address", "at": [-78.76988, 39.65114], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "16401 duck hill dr nw frostburg md 21532", "cat": "address-typed", "at": [-78.8903, 39.66072], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "14007 Cresap Mill Rd Se", "cat": "address-street-only", "at": [-78.65768, 39.60525], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "1144 Braddock Rd, Lavale, MD 21502, USA", "cat": "address-google", "at": [-78.82726, 39.63689], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "410 Decatur St, Cumberland", "cat": "address", "at": [-78.76019, 39.65593], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "441 georges creek blvd lavale md 21502", "cat": "address-typed", "at": [-78.80451, 39.65791], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "19100 S Railroad St Sw", "cat": "address-street-only", "at": [-79.01753, 39.53052], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "19722 Omara Ave Sw, Midland, MD 21532, USA", "cat": "address-google", "at": [-78.94761, 39.58946], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "108 Center St, Frostburg", "cat": "address", "at": [-78.92619, 39.65404], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "622 greene st cumberland md 21502", "cat": "address-typed", "at": [-78.77748, 39.65113], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "319 Emily St", "cat": "address-street-only", "at": [-78.75455, 39.64979], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "15901 Lower Georges Creek Rd Sw, Lonaconing, MD 21539, USA", "cat": "address-google", "at": [-78.97413, 39.57504], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "506 Eastern Ave, Cumberland", "cat": "address", "at": [-78.74975, 39.6539], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12601 pine st ne cumberland md 21502", "cat": "address-typed", "at": [-78.72947, 39.68709], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "15703 Winslow St Sw", "cat": "address-street-only", "at": [-78.85042, 39.58053], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "803 Fayette St, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.78484, 39.65059], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "18101 Buskirk Hollow Rd Sw, Frostburg", "cat": "address", "at": [-78.92224, 39.57469], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "19817 big ln sw midland md 21532", "cat": "address-typed", "at": [-78.94943, 39.58945], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "11400 Kyle Dr Nw", "cat": "address-street-only", "at": [-78.80152, 39.6839], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "11016 Toddmoore Dr Nw, Lavale, MD 21502, USA", "cat": "address-google", "at": [-78.81264, 39.67371], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "22514 Cedarbrook Ln Se, Oldtown", "cat": "address", "at": [-78.57597, 39.55742], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "13015 laura lee ln cumberland md 21502", "cat": "address-typed", "at": [-78.72298, 39.69952], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "13301 Winchester Rd Sw", "cat": "address-street-only", "at": [-78.84162, 39.61517], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "481 Baltimore Ave, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.75248, 39.65727], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "123 Independence St, Cumberland", "cat": "address", "at": [-78.76204, 39.65725], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12 decatur st cumberland md 21502", "cat": "address-typed", "at": [-78.75786, 39.65428], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "526 W Industrial Blvd", "cat": "address-street-only", "at": [-78.75706, 39.63156], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "538 Greene St, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.77551, 39.65058], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "14617 McMullen Hwy Sw, Cumberland", "cat": "address", "at": [-78.83086, 39.59495], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "209 hay st cumberland md 21502", "cat": "address-typed", "at": [-78.7682, 39.65874], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "136 Waverly St", "cat": "address-street-only", "at": [-79.04321, 39.48958], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "12822 McKay Ave Sw, Cresaptown, MD 21502, USA", "cat": "address-google", "at": [-78.82454, 39.59313], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "11306 Ore St Ne, Cumberland", "cat": "address", "at": [-78.75302, 39.68179], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "824 windsor rd cumberland md 21502", "cat": "address-typed", "at": [-78.78912, 39.64647], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "609 N 4th St", "cat": "address-street-only", "at": [-78.81654, 39.65576], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "15507 Cresap Mill Rd Se, Oldtown, MD 21555, USA", "cat": "address-google", "at": [-78.65517, 39.58471], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "14114 Grabenstein Rd Ne, Cumberland", "cat": "address", "at": [-78.70183, 39.67812], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "17314 new memory ln sw lonaconing md 21539", "cat": "address-typed", "at": [-78.97383, 39.55505], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "15006 Potomac St", "cat": "address-street-only", "at": [-78.82934, 39.5895], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "20707 Old Williams Rd Se, Flintstone, MD 21530, USA", "cat": "address-google", "at": [-78.58848, 39.6594], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "13004 Mallard St Sw, Cumberland", "cat": "address", "at": [-78.80523, 39.61761], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12611 valley view ave cumberland md 21502", "cat": "address-typed", "at": [-78.82205, 39.59389], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "16600 Blackberry Dr Nw", "cat": "address-street-only", "at": [-78.89263, 39.67823], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "707 Virginia Ave, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.76567, 39.63201], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "202 Memorial Ave, Cumberland", "cat": "address", "at": [-78.75445, 39.63505], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12925 brice hollow rd se cumberland md 21502", "cat": "address-typed", "at": [-78.67549, 39.61975], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "16921 Lower Georges Creek Rd Sw", "cat": "address-street-only", "at": [-78.9885, 39.55952], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "13418 Upper Georges Creek Rd Sw, Frostburg, MD 21532, USA", "cat": "address-google", "at": [-78.94088, 39.60931], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "132 Washington St, Frostburg", "cat": "address", "at": [-78.91826, 39.65225], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "11616 dobbin dr nw frostburg md 21532", "cat": "address-typed", "at": [-78.93964, 39.68013], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "7 Holly Ave", "cat": "address-street-only", "at": [-78.81801, 39.64731], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "530 National Hwy, Lavale, MD 21502, USA", "cat": "address-google", "at": [-78.80966, 39.65622], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12000 Iris Ave, Cumberland", "cat": "address", "at": [-78.8092, 39.6126], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "122 potomac st cumberland md 21502", "cat": "address-typed", "at": [-78.76592, 39.62453], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "91 Lavale Blvd", "cat": "address-street-only", "at": [-78.82801, 39.64644], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "9 Willison Pl, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.75966, 39.64274], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "14807 Connecticut Ave, Cumberland", "cat": "address", "at": [-78.84068, 39.59127], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "123 baltimore st cumberland md 21502", "cat": "address-typed", "at": [-78.76057, 39.65155], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "13606 Wayne Dr Ne", "cat": "address-street-only", "at": [-78.70758, 39.7094], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "15514 Mount Savage Rd Nw, Mount Savage, MD 21545, USA", "cat": "address-google", "at": [-78.87544, 39.69628], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "20306 Morgan St Sw, Frostburg", "cat": "address", "at": [-78.9479, 39.63279], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12108 ash fleetwood dr nw lavale md 21502", "cat": "address-typed", "at": [-78.81474, 39.66591], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "21002 Flintstone Creek Rd Ne", "cat": "address-street-only", "at": [-78.58164, 39.71656], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "65 E Main St, Lonaconing, MD 21539, USA", "cat": "address-google", "at": [-78.97596, 39.57091], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "19209 Shaft Rd Sw, Frostburg", "cat": "address", "at": [-78.94038, 39.62724], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "20507 green mile farm rd sw rawlings md 21557", "cat": "address-typed", "at": [-78.95665, 39.45388], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "11709 W Wilson Rd Ne", "cat": "address-street-only", "at": [-78.61835, 39.68557], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "161 Washington St, Frostburg, MD 21532, USA", "cat": "address-google", "at": [-78.9163, 39.65097], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "11714 Long Ave, Cumberland", "cat": "address", "at": [-78.80661, 39.62267], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "14306 warrior mountain cutoff rd se oldtown md 21555", "cat": "address-typed", "at": [-78.59225, 39.60303], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "903 Maryland Ave", "cat": "address-street-only", "at": [-78.75971, 39.64216], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "1247 Braddock Rd, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.83952, 39.63437], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "90 Jackson St, Lonaconing", "cat": "address", "at": [-78.9783, 39.56106], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12522 richfield ave cumberland md 21502", "cat": "address-typed", "at": [-78.80463, 39.6972], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "10552 Mount Savage Rd Nw", "cat": "address-street-only", "at": [-78.78476, 39.69141], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "1101 E 1st St, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.74797, 39.63442], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "10280 Mertens Ave Se, Oldtown", "cat": "address", "at": [-78.5188, 39.6611], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "10014 carrington ct ne cumberland md 21502", "cat": "address-typed", "at": [-78.73947, 39.66057], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "121 Hill St", "cat": "address-street-only", "at": [-78.92823, 39.64868], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "13802 Briarwood Dr Sw, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.84196, 39.6182], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "516 Dilley St, Cumberland", "cat": "address", "at": [-78.77071, 39.66262], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "11515 mv smith rd ne flintstone md 21530", "cat": "address-typed", "at": [-78.44048, 39.68559], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "15115 Trail Ridge Rd Sw", "cat": "address-street-only", "at": [-78.86453, 39.58691], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "19809 McMullen Hwy Sw, Rawlings, MD 21557, USA", "cat": "address-google", "at": [-78.90739, 39.52257], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "19911 Woodland Rd Sw, Frostburg", "cat": "address", "at": [-78.951, 39.60851], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "515 bedford st cumberland md 21502", "cat": "address-typed", "at": [-78.75884, 39.65951], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "634 Fayette St", "cat": "address-street-only", "at": [-78.77726, 39.65315], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "311 Holland St, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.77338, 39.66136], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "15618 Rayner Hill Dr Sw, Lonaconing", "cat": "address", "at": [-78.95399, 39.5787], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12415 crossroad ct ne cumberland md 21502", "cat": "address-typed", "at": [-78.73235, 39.67565], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "829 Windsor Rd", "cat": "address-street-only", "at": [-78.78963, 39.64695], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "10314 Piney Mountain Rd Sw, Frostburg, MD 21532, USA", "cat": "address-google", "at": [-78.88746, 39.65267], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12305 Gramlich Rd Sw, Cumberland", "cat": "address", "at": [-78.81664, 39.65726], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12310 henry dr sw cumberland md 21502", "cat": "address-typed", "at": [-78.81736, 39.6579], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "300 Blackiston Ave", "cat": "address-street-only", "at": [-78.75261, 39.63237], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "16914 Dutch Hollow Rd Nw, Mount Savage, MD 21545, USA", "cat": "address-google", "at": [-78.90001, 39.69861], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "14612 Labers Ln Sw, Lavale", "cat": "address", "at": [-78.85801, 39.64026], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "130 e main st frostburg md 21532", "cat": "address-typed", "at": [-78.92438, 39.65578], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "1301 Frederick St", "cat": "address-street-only", "at": [-78.74893, 39.66899], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "13405 Crossover Rd Ne, Flintstone, MD 21530, USA", "cat": "address-google", "at": [-78.43691, 39.71192], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "1407 E Oldtown Rd, Cumberland", "cat": "address", "at": [-78.74498, 39.63495], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "710 greenway ave cumberland md 21502", "cat": "address-typed", "at": [-78.74883, 39.63997], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "18717 Woodlawn Dr Sw", "cat": "address-street-only", "at": [-78.8897, 39.5375], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "23101 Royale Ln Sw, Barton, MD 21521, USA", "cat": "address-google", "at": [-79.00554, 39.54411], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "121 Karns Ave, Cumberland", "cat": "address", "at": [-78.78149, 39.65516], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "440 n centre st cumberland md 21502", "cat": "address-typed", "at": [-78.76883, 39.6571], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "18110 Nancy Rd Se", "cat": "address-street-only", "at": [-78.64931, 39.54893], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "1142 Braddock Rd, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.82765, 39.63655], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12 Walker Rd, Cumberland", "cat": "address", "at": [-78.83264, 39.63111], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "16814 maniford rd se oldtown md 21555", "cat": "address-typed", "at": [-78.53535, 39.56956], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "514 Fairview Ave", "cat": "address-street-only", "at": [-78.76794, 39.66123], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "14718 Oakwood St, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.82572, 39.59319], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "15901 McKenzie Farm Rd Se, Oldtown", "cat": "address", "at": [-78.66787, 39.58214], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "377 fort ave cumberland md 21502", "cat": "address-typed", "at": [-78.74623, 39.64994], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "65 Lavale Ct", "cat": "address-street-only", "at": [-78.8246, 39.64595], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "15700 Ruby Rd Se, Oldtown, MD 21555, USA", "cat": "address-google", "at": [-78.62225, 39.58302], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "350 Davidson St, Cumberland", "cat": "address", "at": [-78.75821, 39.65739], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "13220 williams rd se cumberland md 21502", "cat": "address-typed", "at": [-78.71816, 39.63589], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12942 Orleans Rd Ne", "cat": "address-street-only", "at": [-78.37793, 39.70578], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "15809 Packard Dr, Cresaptown, MD 21502, USA", "cat": "address-google", "at": [-78.84875, 39.57847], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "185 S Water St, Frostburg", "cat": "address", "at": [-78.93865, 39.65747], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12601 henry dr sw cumberland md 21502", "cat": "address-typed", "at": [-78.82217, 39.65867], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "50 W Harrison St", "cat": "address-street-only", "at": [-78.76077, 39.65021], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "440 National Hwy, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.80562, 39.65897], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "18410 Troutmans Ln, Frostburg", "cat": "address", "at": [-78.92464, 39.64436], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "13526 poppy st sw cumberland md 21502", "cat": "address-typed", "at": [-78.80682, 39.60968], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12118 Old Legislative Rd Sw", "cat": "address-street-only", "at": [-78.94746, 39.62707], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "509 Beall St, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.77442, 39.64861], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "13800 New Georges Creek Rd Sw, Frostburg", "cat": "address", "at": [-78.91857, 39.60416], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "14101 winchester rd sw cresaptown md 21502", "cat": "address-typed", "at": [-78.83644, 39.60306], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "515 Williams St", "cat": "address-street-only", "at": [-78.74836, 39.64549], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "100 Main St, Westernport, MD 21562, USA", "cat": "address-google", "at": [-79.0442, 39.48634], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "771 Fayette St, Cumberland", "cat": "address", "at": [-78.7843, 39.65162], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "713 gephart dr cumberland md 21502", "cat": "address-typed", "at": [-78.78204, 39.64964], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12001 Messick Rd Se", "cat": "address-street-only", "at": [-78.73512, 39.63184], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "1309 Frederick St, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.7487, 39.66929], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "400 Warwick Ave, Cumberland", "cat": "address", "at": [-78.75184, 39.6443], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "16014 rawlings heights dr rawlings md 21557", "cat": "address-typed", "at": [-78.88097, 39.53896], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "15 Maple St", "cat": "address-street-only", "at": [-78.80319, 39.65993], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "300 Arch St, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.76206, 39.63508], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "13300 Bedford Rd Ne, Cumberland", "cat": "address", "at": [-78.71174, 39.70551], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "215 armstrong ave frostburg md 21532", "cat": "address-typed", "at": [-78.93243, 39.66471], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "24702 Mill Run Rd Sw", "cat": "address-street-only", "at": [-79.03332, 39.51932], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "14300 Winchester Rd Sw, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.83532, 39.59964], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12409 Macs Hill Rd Nw, Mount Savage", "cat": "address", "at": [-78.88383, 39.6913], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "11911 messick rd se cumberland md 21502", "cat": "address-typed", "at": [-78.73527, 39.63299], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "11700 House Dr Ne", "cat": "address-street-only", "at": [-78.68095, 39.68489], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "111 Washington St, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.76801, 39.65174], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "10927 Butternut Hollow Rd Sw, Frostburg", "cat": "address", "at": [-78.90259, 39.64343], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "10415 country club rd ne cumberland md 21502", "cat": "address-typed", "at": [-78.72406, 39.66586], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "826 Mount Royal Ave", "cat": "address-street-only", "at": [-78.78628, 39.64921], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "417 Crest View Dr, Frostburg, MD 21532, USA", "cat": "address-google", "at": [-78.92731, 39.6742], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "11800 Knob Rd Ne, Cumberland", "cat": "address", "at": [-78.7345, 39.68585], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "14600 viewcrest rd sw cresaptown md 21502", "cat": "address-typed", "at": [-78.85534, 39.58772], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "316 Bow St", "cat": "address-street-only", "at": [-78.76712, 39.65613], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "13708 Oleander Dr Sw, Cumberland, MD 21502, USA", "cat": "address-google", "at": [-78.83903, 39.60728], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "19104 Railroad St, Barton", "cat": "address", "at": [-79.01758, 39.53027], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12819 old school rd nw mount savage md 21545", "cat": "address-typed", "at": [-78.88007, 39.6978], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12606 McDonald Rd Se", "cat": "address-street-only", "at": [-78.7278, 39.61199], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "12702 New Row Rd Nw, Mount Savage, MD 21545, USA", "cat": "address-google", "at": [-78.87883, 39.69619], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12014 Marigold Ave Sw, Cumberland", "cat": "address", "at": [-78.81113, 39.61223], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "12203 cresap mill rd se oldtown md 21555", "cat": "address-typed", "at": [-78.64645, 39.63111], "km": 0.3, "src": "openaddresses-md", "county": "Allegany"}
+{"q": "215 E Reynolds St", "cat": "address-street-only", "at": [-78.74804, 39.6555], "km": 0.3, "src": "openaddresses-md", "county": "Allegany", "top": 5}
+{"q": "64 Garden St, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.32717, 39.4229], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "202 Sciote St, Oakland", "cat": "address", "at": [-79.36948, 39.39395], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "594 sines cemetery dr oakland md 21550", "cat": "address-typed", "at": [-79.41294, 39.48745], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "582 Limousin Ridge Rd", "cat": "address-street-only", "at": [-79.31796, 39.55051], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "331 Hotel Rd, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.32904, 39.42105], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1327 Springs Rd, Grantsville", "cat": "address", "at": [-79.16028, 39.7171], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "192 avilton rd lonaconing md 21539", "cat": "address-typed", "at": [-79.06844, 39.6799], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "5011 Kitzmiller Rd", "cat": "address-street-only", "at": [-79.23097, 39.42695], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "3683 White Church Steyer Rd, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.32778, 39.34327], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "35 Beaver Pond Dr, Grantsville", "cat": "address", "at": [-79.07408, 39.71886], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "2386 sand flat rd oakland md 21550", "cat": "address-typed", "at": [-79.33192, 39.46024], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "5515 National Pike", "cat": "address-street-only", "at": [-79.22341, 39.69982], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "1535 Shoreline Dr, Swanton, MD 21561, USA", "cat": "address-google", "at": [-79.29174, 39.48757], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "4367 Chestnut Ridge Rd, Grantsville", "cat": "address", "at": [-79.09466, 39.71209], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "904 philadelphia ave oakland md 21550", "cat": "address-typed", "at": [-79.37926, 39.39846], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1163 Pergin Farm Rd", "cat": "address-street-only", "at": [-79.31197, 39.46429], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "215 Teaberry Ridge Rd, Lonaconing, MD 21539, USA", "cat": "address-google", "at": [-79.07233, 39.6563], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "4239 Kitzmiller Rd, Kitzmiller", "cat": "address", "at": [-79.22115, 39.41883], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "107 main st grantsville md 21536", "cat": "address-typed", "at": [-79.15082, 39.69591], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "975 Joni Miller Rd", "cat": "address-street-only", "at": [-79.40694, 39.35772], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "1167 Marsh Hill Rd, McHenry, MD 21541, USA", "cat": "address-google", "at": [-79.35912, 39.54487], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "2030 Vindex Rd, Kitzmiller", "cat": "address", "at": [-79.18728, 39.41574], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1151 pysell rd mchenry md 21541", "cat": "address-typed", "at": [-79.35412, 39.57668], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "212 E Orchid St", "cat": "address-street-only", "at": [-79.40138, 39.41791], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "2257 Old Crellin Rd, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.42806, 39.3959], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "2481 Savage River Rd, Swanton", "cat": "address", "at": [-79.10005, 39.49617], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "3983 bethlehem rd oakland md 21550", "cat": "address-typed", "at": [-79.29598, 39.36455], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "680 State Park Rd", "cat": "address-street-only", "at": [-79.29952, 39.50946], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "80 Crescent Shores Rd, Swanton, MD 21561, USA", "cat": "address-google", "at": [-79.29732, 39.46147], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "96 Old Beall School Rd, Frostburg", "cat": "address", "at": [-78.97163, 39.66701], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "2391 steyer mine rd oakland md 21550", "cat": "address-typed", "at": [-79.30267, 39.35789], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "825 Winter Pl", "cat": "address-street-only", "at": [-79.37926, 39.4173], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "281 Circle Four Ln, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.35644, 39.46367], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "112 Pine Ridge Rd, Accident", "cat": "address", "at": [-79.33196, 39.60733], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1234 boiling spring rd oakland md 21550", "cat": "address-typed", "at": [-79.30677, 39.40835], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "3239 Swanton Rd", "cat": "address-street-only", "at": [-79.23596, 39.46032], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "1720 Green Glade Rd, Swanton, MD 21561, USA", "cat": "address-google", "at": [-79.25247, 39.47663], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "2654 Lower New Germany Rd, Frostburg", "cat": "address", "at": [-79.08027, 39.66623], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1333 deep creek dr mchenry md 21541", "cat": "address-typed", "at": [-79.35291, 39.54819], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "170 Whitetail Ct", "cat": "address-street-only", "at": [-79.31532, 39.50175], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "230 Hammond St, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.40623, 39.41448], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "864 N Glade Rd, Swanton", "cat": "address", "at": [-79.26647, 39.51036], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "525 e oak st oakland md 21550", "cat": "address-typed", "at": [-79.40406, 39.40562], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "41 Lakefront Links Dr", "cat": "address-street-only", "at": [-79.27894, 39.50565], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "868 Bumble Bee Rd, Accident, MD 21520, USA", "cat": "address-google", "at": [-79.3354, 39.56765], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "3067 Swanton Rd, Swanton", "cat": "address", "at": [-79.24106, 39.46176], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "2155 chestnut ridge rd grantsville md 21536", "cat": "address-typed", "at": [-79.10925, 39.68314], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "429 Memorial Dr", "cat": "address-street-only", "at": [-79.40244, 39.41171], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "2282 Hare Hollow Rd, Grantsville, MD 21536, USA", "cat": "address-google", "at": [-79.14969, 39.66821], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "663 Beckmans Peninsula Rd, Swanton", "cat": "address", "at": [-79.29321, 39.4993], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "409 san francisco st oakland md 21550", "cat": "address-typed", "at": [-79.34141, 39.52153], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1095 Penn Point Rd", "cat": "address-street-only", "at": [-79.31326, 39.46916], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "1074 Deer Run Rd, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.43411, 39.51505], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "351 Jasper Riley Rd, Oakland", "cat": "address", "at": [-79.40095, 39.3788], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "609 e alder st oakland md 21550", "cat": "address-typed", "at": [-79.40289, 39.40625], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "730 Sand Spring Rd", "cat": "address-street-only", "at": [-79.4611, 39.66149], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "1505 Mill Run Rd, Friendsville, MD 21531, USA", "cat": "address-google", "at": [-79.35964, 39.71016], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "172 Bill Roth Rd, Oakland", "cat": "address", "at": [-79.48153, 39.2608], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "130 sky view dr mchenry md 21541", "cat": "address-typed", "at": [-79.37327, 39.57523], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "3874 Bethlehem Rd", "cat": "address-street-only", "at": [-79.29767, 39.36608], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "2250 Deep Creek Dr, McHenry, MD 21541, USA", "cat": "address-google", "at": [-79.35603, 39.56015], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "2234 Sunnyside Rd, Oakland", "cat": "address", "at": [-79.46219, 39.32925], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "746 n park rd grantsville md 21536", "cat": "address-typed", "at": [-79.14751, 39.6906], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "503 Maybury Ln", "cat": "address-street-only", "at": [-79.2556, 39.48251], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "1954 Smouse Rd, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.37295, 39.38488], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "109 Scott St, Oakland", "cat": "address", "at": [-79.40831, 39.41287], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "37 old chestnut dr oakland md 21550", "cat": "address-typed", "at": [-79.31507, 39.5044], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1394 Legeer Rd", "cat": "address-street-only", "at": [-79.23913, 39.61637], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "762 Black Oak Dr, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.43104, 39.52852], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "655 Ben Dewitt Rd, Oakland", "cat": "address", "at": [-79.47688, 39.32246], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "99 red run rd oakland md 21550", "cat": "address-typed", "at": [-79.37447, 39.50188], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "554 Skippers Point Rd", "cat": "address-street-only", "at": [-79.37839, 39.51253], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "1138 Thousand Acres Rd, Swanton, MD 21561, USA", "cat": "address-google", "at": [-79.27886, 39.48087], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "22 S Yoder St, Grantsville", "cat": "address", "at": [-79.15748, 39.69563], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "168 lower penn point dr oakland md 21550", "cat": "address-typed", "at": [-79.30696, 39.46583], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "387 Meyersdale Rd", "cat": "address-street-only", "at": [-79.07026, 39.68813], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "35 Silver Ridge Ct, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.32392, 39.4996], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "417 Mellott Rd, Oakland", "cat": "address", "at": [-79.42573, 39.48217], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "50 king reis ln oakland md 21550", "cat": "address-typed", "at": [-79.31445, 39.43562], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "112 Main Street Ext", "cat": "address-street-only", "at": [-79.32254, 39.6257], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "3345 Everly Rd, Accident, MD 21520, USA", "cat": "address-google", "at": [-79.33292, 39.68596], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "410 Hidden Valley Ln, Swanton", "cat": "address", "at": [-79.26941, 39.49306], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "211 e orchid st oakland md 21550", "cat": "address-typed", "at": [-79.40188, 39.41733], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "106 Oak Way Rd", "cat": "address-street-only", "at": [-79.27677, 39.5005], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "2626 Garrett Rd, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.32675, 39.40274], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "23 Lakeview Ct, McHenry", "cat": "address", "at": [-79.36106, 39.54955], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "935 crows point rd swanton md 21561", "cat": "address-typed", "at": [-79.27233, 39.47586], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "485 Brant Rd", "cat": "address-street-only", "at": [-79.29191, 39.5167], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "102 Parkview Dr, Grantsville, MD 21536, USA", "cat": "address-google", "at": [-79.15633, 39.70043], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "946 2nd Ave, Friendsville", "cat": "address", "at": [-79.402, 39.66501], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "207 oak way rd swanton md 21561", "cat": "address-typed", "at": [-79.27489, 39.50149], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "41 Owens Ave", "cat": "address-street-only", "at": [-79.07089, 39.47669], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "95 Cedar Ln, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.4296, 39.53829], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "931 Sam Crow Rd, Lonaconing", "cat": "address", "at": [-79.04929, 39.66542], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "6101 sang run rd mchenry md 21541", "cat": "address-typed", "at": [-79.38988, 39.5684], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "22 Trailside Way", "cat": "address-street-only", "at": [-79.32188, 39.49963], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "163 Sand Spring Rd, Friendsville, MD 21531, USA", "cat": "address-google", "at": [-79.46281, 39.65341], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "99 Red Run Rd, Oakland", "cat": "address", "at": [-79.37435, 39.50196], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "978 sam crow rd lonaconing md 21539", "cat": "address-typed", "at": [-79.04824, 39.6656], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "103 Thornberry Rd", "cat": "address-street-only", "at": [-79.30418, 39.47505], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "6988 Bittinger Rd, Swanton, MD 21561, USA", "cat": "address-google", "at": [-79.23048, 39.54597], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1954 Spring Glade Rd, Oakland", "cat": "address", "at": [-79.34137, 39.44849], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "200 southridge dr mchenry md 21541", "cat": "address-typed", "at": [-79.35935, 39.5314], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "549 S 3rd St", "cat": "address-street-only", "at": [-79.41073, 39.40333], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "154 White Oak Dr, Swanton, MD 21561, USA", "cat": "address-google", "at": [-79.29279, 39.49712], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "49 Woodberry Ln, McHenry", "cat": "address", "at": [-79.3743, 39.53397], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "67 monte vista rd oakland md 21550", "cat": "address-typed", "at": [-79.40907, 39.38331], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "211 White Oak Dr", "cat": "address-street-only", "at": [-79.29141, 39.49744], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "125 Jakes Dr, McHenry, MD 21541, USA", "cat": "address-google", "at": [-79.37881, 39.56258], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "688 S Blakeslee Rd, Oakland", "cat": "address", "at": [-79.30331, 39.47031], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "510 jasper riley rd oakland md 21550", "cat": "address-typed", "at": [-79.4027, 39.37605], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "60 North St", "cat": "address-street-only", "at": [-79.07414, 39.47894], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "260 Maple St, Friendsville, MD 21531, USA", "cat": "address-google", "at": [-79.40501, 39.66392], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "950 Old River Rd, Friendsville", "cat": "address", "at": [-79.40165, 39.66593], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1732 lake shore dr oakland md 21550", "cat": "address-typed", "at": [-79.35579, 39.50816], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1451 Deer Run Rd", "cat": "address-street-only", "at": [-79.43139, 39.51116], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "931 State St, Kitzmiller, MD 21538, USA", "cat": "address-google", "at": [-79.1825, 39.3888], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "421 Sam Snead Cir, Oakland", "cat": "address", "at": [-79.41449, 39.42279], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "185 blue ribbon rd oakland md 21550", "cat": "address-typed", "at": [-79.44782, 39.31259], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "151 Bittner Rd", "cat": "address-street-only", "at": [-78.97112, 39.71314], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "28 Hooppole Ct, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.30757, 39.48844], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1611 Fingerboard Rd, Oakland", "cat": "address", "at": [-79.45781, 39.42267], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "423 arch st oakland md 21550", "cat": "address-typed", "at": [-79.40078, 39.40266], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "14 Fireside Rd", "cat": "address-street-only", "at": [-79.39689, 39.48103], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "39 Winding Way, McHenry, MD 21541, USA", "cat": "address-google", "at": [-79.36446, 39.5496], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "190 Deerfield Cir, Oakland", "cat": "address", "at": [-79.3149, 39.4312], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "867 sky valley dr swanton md 21561", "cat": "address-typed", "at": [-79.26552, 39.49962], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "3972 Chestnut Grove Rd", "cat": "address-street-only", "at": [-79.14623, 39.4851], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "410 S Shore Rd, Swanton, MD 21561, USA", "cat": "address-google", "at": [-79.27258, 39.50122], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "229 Blackberry Ln, Grantsville", "cat": "address", "at": [-79.19701, 39.64211], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "165 ollie north rd oakland md 21550", "cat": "address-typed", "at": [-79.34422, 39.42052], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "382 Moonrise Dr", "cat": "address-street-only", "at": [-79.27504, 39.50521], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "879 Beckmans Peninsula Rd, Swanton, MD 21561, USA", "cat": "address-google", "at": [-79.29593, 39.49678], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "244 Moonrise Dr, Swanton", "cat": "address", "at": [-79.27478, 39.50737], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "160 sandy beach ln oakland md 21550", "cat": "address-typed", "at": [-79.36776, 39.51008], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "52 Ballfield Ln", "cat": "address-street-only", "at": [-79.20317, 39.38019], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "702 E Oak St, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.40206, 39.40553], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "486 Hazelhurst Ln, Swanton", "cat": "address", "at": [-79.27639, 39.46333], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "527 white oak dr swanton md 21561", "cat": "address-typed", "at": [-79.28735, 39.49893], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "40 Resh Hill Rd", "cat": "address-street-only", "at": [-79.19615, 39.65108], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "2032 Hutton Rd, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.46829, 39.39599], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "28816 Garrett Hwy, Accident", "cat": "address", "at": [-79.33536, 39.60344], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "16441 maryland hwy swanton md 21561", "cat": "address-typed", "at": [-79.15249, 39.4897], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "104 King Reis Ln", "cat": "address-street-only", "at": [-79.31415, 39.43737], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "3366 Walnut Bottom Rd, Swanton, MD 21561, USA", "cat": "address-google", "at": [-79.13937, 39.44446], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "3918 Kempton Rd, Oakland", "cat": "address", "at": [-79.44481, 39.23853], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "695 bracken dr swanton md 21561", "cat": "address-typed", "at": [-79.25068, 39.49997], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1005 Broadford Rd", "cat": "address-street-only", "at": [-79.37927, 39.40692], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "475 Maybury Ln, Swanton, MD 21561, USA", "cat": "address-google", "at": [-79.25526, 39.48239], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "102 E St, Oakland", "cat": "address", "at": [-79.38406, 39.39432], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "31 cranberry swamp rd frostburg md 21532", "cat": "address-typed", "at": [-78.94836, 39.69933], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1600 Legeer Rd", "cat": "address-street-only", "at": [-79.2401, 39.61853], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "1336 Beall School Rd, Frostburg, MD 21532, USA", "cat": "address-google", "at": [-78.97108, 39.68144], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "3982 Sand Flat Rd, Oakland", "cat": "address", "at": [-79.34345, 39.48064], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "124 glen cove rd swanton md 21561", "cat": "address-typed", "at": [-79.30264, 39.50298], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1005 Sutter Ln", "cat": "address-street-only", "at": [-79.3795, 39.41041], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "3538 Hutton Rd, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.44554, 39.39068], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "127 Landmark Dr, McHenry", "cat": "address", "at": [-79.34459, 39.5299], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "133 maffett ln oakland md 21550", "cat": "address-typed", "at": [-79.46282, 39.43649], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "276 Falls Way", "cat": "address-street-only", "at": [-79.4571, 39.51875], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "243 Herrington Heights Dr, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.44648, 39.45211], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "72 Winston Rd, Oakland", "cat": "address", "at": [-79.36593, 39.29185], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "501 penn cove rd oakland md 21550", "cat": "address-typed", "at": [-79.31451, 39.46664], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "214 N 11th St", "cat": "address-street-only", "at": [-79.38929, 39.40932], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "275 Limpopo Ln, McHenry, MD 21541, USA", "cat": "address-google", "at": [-79.31183, 39.55501], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "8519 George Washington Hwy, Oakland", "cat": "address", "at": [-79.35083, 39.29011], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "708 williams rd grantsville md 21536", "cat": "address-typed", "at": [-79.31196, 39.69937], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "420 Coolidge Ave", "cat": "address-street-only", "at": [-79.39704, 39.41528], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "217 Shenandoah Ave, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.37363, 39.39161], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "3634 Old Morgantown Rd W, Friendsville", "cat": "address", "at": [-79.39812, 39.67784], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "2529 marsh hill rd mchenry md 21541", "cat": "address-typed", "at": [-79.35302, 39.52786], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "279 Cheeks Ln", "cat": "address-street-only", "at": [-79.40573, 39.49492], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "500 Seneca Ave, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.37348, 39.38862], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "53 Snowshoe Ct, McHenry", "cat": "address", "at": [-79.3668, 39.54425], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "195 frank custer dr oakland md 21550", "cat": "address-typed", "at": [-79.34298, 39.42194], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "532 Foster Rd", "cat": "address-street-only", "at": [-79.36724, 39.47166], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "288 Plessinger Ln, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.37401, 39.35838], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "114 Accident Friendsville Rd, Accident", "cat": "address", "at": [-79.32157, 39.6314], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "300 pleasant hill cir oakland md 21550", "cat": "address-typed", "at": [-79.40265, 39.39344], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "768 Ida Ln", "cat": "address-street-only", "at": [-79.01509, 39.62201], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "2732 Peapatch Ln, Grantsville, MD 21536, USA", "cat": "address-google", "at": [-79.14029, 39.57227], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "786 Amish Rd, Grantsville", "cat": "address", "at": [-79.23771, 39.64315], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1102 alexander ln oakland md 21550", "cat": "address-typed", "at": [-79.37843, 39.40612], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1009 Hemlock Cir", "cat": "address-street-only", "at": [-79.38271, 39.41071], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "1726 Frostburg Rd, Frostburg, MD 21532, USA", "cat": "address-google", "at": [-79.00031, 39.65134], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "189 Whistle Pig Way, Oakland", "cat": "address", "at": [-79.40198, 39.48003], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1732 spring lick rd swanton md 21561", "cat": "address-typed", "at": [-79.2189, 39.48735], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "20676 Garrett Hwy", "cat": "address-street-only", "at": [-79.32504, 39.51635], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "86 Blue Goose Rd, Friendsville, MD 21531, USA", "cat": "address-google", "at": [-79.47219, 39.67549], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "2529 Steyer Mine Rd, Oakland", "cat": "address", "at": [-79.30156, 39.35929], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "15829 maryland hwy swanton md 21561", "cat": "address-typed", "at": [-79.15873, 39.4823], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "58 Highline Dr", "cat": "address-street-only", "at": [-79.36433, 39.54315], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "36 Lee Ln, Friendsville, MD 21531, USA", "cat": "address-google", "at": [-79.38997, 39.66371], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "211 Doc Thompson Rd, Swanton", "cat": "address", "at": [-79.25818, 39.47856], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "72 glen cove rd swanton md 21561", "cat": "address-typed", "at": [-79.30424, 39.50339], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1501 Park St", "cat": "address-street-only", "at": [-79.18675, 39.38872], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "9552 Bittinger Rd, Swanton, MD 21561, USA", "cat": "address-google", "at": [-79.23131, 39.57711], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "146 Locker Ln, Grantsville", "cat": "address", "at": [-79.15893, 39.70181], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "19105 garrett hwy oakland md 21550", "cat": "address-typed", "at": [-79.33489, 39.4982], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "211 Southside Ln", "cat": "address-street-only", "at": [-79.11908, 39.49082], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "801 Race St, Kitzmiller, MD 21538, USA", "cat": "address-google", "at": [-79.18551, 39.38797], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "573 Platter Rd, Grantsville", "cat": "address", "at": [-79.22055, 39.67736], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "244 tree top way oakland md 21550", "cat": "address-typed", "at": [-79.34243, 39.51875], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "100 Deer Crest Ln", "cat": "address-street-only", "at": [-79.25471, 39.51031], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "250 N Bradley Ln, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.41109, 39.41727], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "179 Santa Fe Trl, Oakland", "cat": "address", "at": [-79.34459, 39.52477], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "2858 broadford rd oakland md 21550", "cat": "address-typed", "at": [-79.35907, 39.42749], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "22 Patton Ln", "cat": "address-street-only", "at": [-79.14714, 39.69406], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "16070 Bittinger Rd, Grantsville, MD 21536, USA", "cat": "address-google", "at": [-79.18436, 39.65443], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "59 Boyd Paugh Ln, Oakland", "cat": "address", "at": [-79.32174, 39.48625], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1 closetmaid dr grantsville md 21536", "cat": "address-typed", "at": [-79.1513, 39.68659], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "4880 Chestnut Ridge Rd", "cat": "address-street-only", "at": [-79.08757, 39.71863], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "1153 Finzel Rd, Frostburg, MD 21532, USA", "cat": "address-google", "at": [-78.95746, 39.69472], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "509 Southern Pines Dr, Oakland", "cat": "address", "at": [-79.38538, 39.41037], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "26 cemetary hill rd swanton md 21561", "cat": "address-typed", "at": [-79.25173, 39.45572], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "603 Amish Rd", "cat": "address-street-only", "at": [-79.24244, 39.64079], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "161 Cabin Lodge Rd, McHenry, MD 21541, USA", "cat": "address-google", "at": [-79.34501, 39.55519], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "121 E Oak St, Oakland", "cat": "address", "at": [-79.40916, 39.40737], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1528 swanton rd swanton md 21561", "cat": "address-typed", "at": [-79.26508, 39.4495], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "472 S Blakeslee Rd", "cat": "address-street-only", "at": [-79.30698, 39.47067], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "2021 Garrett Rd, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.33471, 39.39869], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "303 Alabama St, Oakland", "cat": "address", "at": [-79.37601, 39.38806], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "3793 hutton rd oakland md 21550", "cat": "address-typed", "at": [-79.44113, 39.39251], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "215 Brenneman Rd", "cat": "address-street-only", "at": [-79.22052, 39.6006], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "120 W Pennington St, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.41136, 39.41313], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "55 Acorn Ln, Swanton", "cat": "address", "at": [-79.28159, 39.49596], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1383 rock lodge rd mchenry md 21541", "cat": "address-typed", "at": [-79.32345, 39.52468], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "226 Francis Sanders Dr W", "cat": "address-street-only", "at": [-79.35728, 39.41107], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "41 Leland Ln, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.31923, 39.48365], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "142 Gobbler Run Rd, Oakland", "cat": "address", "at": [-79.43818, 39.53443], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "952 walnut bottom rd swanton md 21561", "cat": "address-typed", "at": [-79.17923, 39.45382], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "611 Pensinger Blvd", "cat": "address-street-only", "at": [-79.38467, 39.4021], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "105 Tuscawalla St, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.37087, 39.39182], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "501 Southern Pines Dr, Oakland", "cat": "address", "at": [-79.38378, 39.40973], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "180 rocky mountain dr grantsville md 21536", "cat": "address-typed", "at": [-79.12081, 39.65441], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "2445 Mount Zion Rd", "cat": "address-street-only", "at": [-79.17131, 39.43921], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "374 Gorman Rd, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.34793, 39.29787], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "19509 Garrett Hwy, Oakland", "cat": "address", "at": [-79.32863, 39.50141], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1543 mountainview dr oakland md 21550", "cat": "address-typed", "at": [-79.33211, 39.51585], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "6580 Avilton Lonaconing Rd", "cat": "address-street-only", "at": [-79.04118, 39.64767], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "604 Hope Ave, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.41154, 39.52895], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "3598 Lake Shore Dr, Oakland", "cat": "address", "at": [-79.34374, 39.52588], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "17955 garrett hwy oakland md 21550", "cat": "address-typed", "at": [-79.35096, 39.48593], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "120 Hampshire Ave", "cat": "address-street-only", "at": [-79.07453, 39.47688], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "1683 Mill Run Rd, Friendsville, MD 21531, USA", "cat": "address-google", "at": [-79.35764, 39.70898], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "405 S Main St, Accident", "cat": "address", "at": [-79.32318, 39.62209], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "82 piney point dr swanton md 21561", "cat": "address-typed", "at": [-79.26843, 39.49974], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "2282 Hare Hollow Rd", "cat": "address-street-only", "at": [-79.15013, 39.66776], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "1240 W Finzel Rd, Frostburg, MD 21532, USA", "cat": "address-google", "at": [-78.95294, 39.71477], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "81 Misty Ln, Frostburg", "cat": "address", "at": [-78.94781, 39.7123], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "148 sand spring rd friendsville md 21531", "cat": "address-typed", "at": [-79.46243, 39.65445], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "216 E St", "cat": "address-street-only", "at": [-79.38437, 39.39652], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "2143 Hoyes Run Rd, McHenry, MD 21541, USA", "cat": "address-google", "at": [-79.38479, 39.55158], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "940 E High St, Oakland", "cat": "address", "at": [-79.39567, 39.40671], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "3462 maryland hwy oakland md 21550", "cat": "address-typed", "at": [-79.34339, 39.41456], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "575 Nest Lick Acres Rd", "cat": "address-street-only", "at": [-79.36654, 39.45862], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "1001 Sutter Ln, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.37943, 39.40947], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "294 Bench Rd, Swanton", "cat": "address", "at": [-79.25549, 39.49548], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "308 main street ext accident md 21520", "cat": "address-typed", "at": [-79.32436, 39.6247], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "58 Carmel Ln", "cat": "address-street-only", "at": [-79.29122, 39.51331], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "3908 Broadford Rd, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.3465, 39.42559], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "120 Old Crellin Rd, Oakland", "cat": "address", "at": [-79.45009, 39.37083], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1819 stockslager rd oakland md 21550", "cat": "address-typed", "at": [-79.37974, 39.51996], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "43 Paradise Ln", "cat": "address-street-only", "at": [-79.31135, 39.49962], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "842 Holy Cross Dr, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.30084, 39.47945], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "56 Extreme Way, McHenry", "cat": "address", "at": [-79.38456, 39.54503], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "648 airport rd accident md 21520", "cat": "address-typed", "at": [-79.33674, 39.58105], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "43 Marseys Way", "cat": "address-street-only", "at": [-79.39595, 39.56542], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "62 Masters Vw, McHenry, MD 21541, USA", "cat": "address-google", "at": [-79.37407, 39.5367], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1374 Chestnut Ridge Rd, Grantsville", "cat": "address", "at": [-79.11621, 39.67109], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "142 paradise hts oakland md 21550", "cat": "address-typed", "at": [-79.30841, 39.49439], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "96 Longview Ln", "cat": "address-street-only", "at": [-79.33778, 39.47132], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "34900 Garrett Hwy, Accident, MD 21520, USA", "cat": "address-google", "at": [-79.28583, 39.67905], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "21 D St, Oakland", "cat": "address", "at": [-79.38441, 39.39353], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "8543 garrett hwy oakland md 21550", "cat": "address-typed", "at": [-79.41685, 39.37219], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1990 Silver Knob Rd", "cat": "address-street-only", "at": [-79.45767, 39.3433], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "2001 Deep Creek Dr, McHenry, MD 21541, USA", "cat": "address-google", "at": [-79.35326, 39.55696], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "17142 Maryland Hwy, Swanton", "cat": "address", "at": [-79.13985, 39.49371], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "49 sang run rd friendsville md 21531", "cat": "address-typed", "at": [-79.47488, 39.55665], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "210 Callicoat Rd", "cat": "address-street-only", "at": [-79.39953, 39.30174], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "87 Lemley Dr, Oakland, MD 21550, USA", "cat": "address-google", "at": [-79.48003, 39.46639], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "75 Visitors Center Dr, McHenry", "cat": "address", "at": [-79.35867, 39.56072], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "2621 old frostburg rd frostburg md 21532", "cat": "address-typed", "at": [-79.00729, 39.67774], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "722 Turkey Neck Rd", "cat": "address-street-only", "at": [-79.29414, 39.44367], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "14396 Friendsville Rd, Friendsville, MD 21531, USA", "cat": "address-google", "at": [-79.44351, 39.7144], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "192 Otto Ln, Grantsville", "cat": "address", "at": [-79.15306, 39.62254], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1332 mill run rd friendsville md 21531", "cat": "address-typed", "at": [-79.36421, 39.70903], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "1 Laurel Brook Dr", "cat": "address-street-only", "at": [-79.33409, 39.49758], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "2316 Pine Swamp Rd, Barton, MD 21521, USA", "cat": "address-google", "at": [-79.10747, 39.54949], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "224 N Camp Rd, McHenry", "cat": "address", "at": [-79.38123, 39.54462], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "943 hazelhurst rd swanton md 21561", "cat": "address-typed", "at": [-79.26641, 39.47156], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "701 Pensinger Blvd", "cat": "address-street-only", "at": [-79.38431, 39.40263], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "819 Hunt Valley Rd, Swanton, MD 21561, USA", "cat": "address-google", "at": [-79.24278, 39.52563], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "3058 Oakland Sang Run Rd, Oakland", "cat": "address", "at": [-79.40079, 39.47006], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "683 harvey peninsula rd swanton md 21561", "cat": "address-typed", "at": [-79.27053, 39.50507], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "130 Pine Dr", "cat": "address-street-only", "at": [-79.3314, 39.34813], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "778 Easy St, Swanton, MD 21561, USA", "cat": "address-google", "at": [-79.2333, 39.55398], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "4107 Maryland Hwy, Oakland", "cat": "address", "at": [-79.33986, 39.42278], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "2170 swallow falls rd oakland md 21550", "cat": "address-typed", "at": [-79.41106, 39.50078], "km": 0.3, "src": "openaddresses-md", "county": "Garrett"}
+{"q": "80 Wildwood Estates Dr", "cat": "address-street-only", "at": [-79.34286, 39.56377], "km": 0.3, "src": "openaddresses-md", "county": "Garrett", "top": 5}
+{"q": "21140", "cat": "zip", "at": [-76.58673, 38.95084], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20693", "cat": "zip", "at": [-77.08735, 38.45906], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20814", "cat": "zip", "at": [-77.10275, 39.00481], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20624", "cat": "zip", "at": [-76.73353, 38.33803], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21286", "cat": "zip", "at": [-76.57323, 39.41184], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21655", "cat": "zip", "at": [-75.91275, 38.74457], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21793", "cat": "zip", "at": [-77.34422, 39.48915], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21671", "cat": "zip", "at": [-76.33523, 38.69209], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21862", "cat": "zip", "at": [-75.21166, 38.39265], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21223", "cat": "zip", "at": [-76.65388, 39.28295], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21102", "cat": "zip", "at": [-76.84764, 39.69217], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21754", "cat": "zip", "at": [-77.31622, 39.33212], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21661", "cat": "zip", "at": [-76.2189, 39.08612], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21561", "cat": "zip", "at": [-79.1944, 39.49159], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21795", "cat": "zip", "at": [-77.82324, 39.58088], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21780", "cat": "zip", "at": [-77.47167, 39.67199], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20628", "cat": "zip", "at": [-76.33985, 38.1529], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21914", "cat": "zip", "at": [-75.98462, 39.57512], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21622", "cat": "zip", "at": [-76.15948, 38.41488], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21678", "cat": "zip", "at": [-76.11312, 39.3183], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21543", "cat": "zip", "at": [-78.96659, 39.63921], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21675", "cat": "zip", "at": [-76.09205, 38.29737], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20892", "cat": "zip", "at": [-77.10371, 39.00064], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21010", "cat": "zip", "at": [-76.29263, 39.39093], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20903", "cat": "zip", "at": [-76.98077, 39.02143], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21144", "cat": "zip", "at": [-76.67762, 39.12057], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21005", "cat": "zip", "at": [-76.11073, 39.47266], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20758", "cat": "zip", "at": [-76.58962, 38.73401], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21163", "cat": "zip", "at": [-76.84825, 39.33753], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21056", "cat": "zip", "at": [-76.43625, 39.07895], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21804", "cat": "zip", "at": [-75.53241, 38.31473], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21702", "cat": "zip", "at": [-77.4441, 39.47964], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20886", "cat": "zip", "at": [-77.20514, 39.18851], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21904", "cat": "zip", "at": [-76.06798, 39.61546], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21111", "cat": "zip", "at": [-76.58963, 39.57551], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20620", "cat": "zip", "at": [-76.53574, 38.23504], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21903", "cat": "zip", "at": [-76.04316, 39.57509], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20670", "cat": "zip", "at": [-76.40766, 38.28485], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20661", "cat": "zip", "at": [-76.84899, 38.2637], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "21113", "cat": "zip", "at": [-76.7123, 39.06278], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "Keedysville", "cat": "town-bare", "at": [-77.69773, 39.48632], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Keedysville, MD", "cat": "town", "at": [-77.69773, 39.48632], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Brookeville", "cat": "town-bare", "at": [-77.05973, 39.18251], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Brookeville, MD", "cat": "town", "at": [-77.05973, 39.18251], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Sykesville", "cat": "town-bare", "at": [-76.97172, 39.37207], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Sykesville, MD", "cat": "town", "at": [-76.97172, 39.37207], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Cambridge", "cat": "town-bare", "at": [-76.07712, 38.55406], "km": 2.96, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cambridge, MD", "cat": "town", "at": [-76.07712, 38.55406], "km": 2.96, "src": "census-place-gazetteer"}
+{"q": "College Park", "cat": "town-bare", "at": [-76.93559, 38.99628], "km": 2.15, "src": "census-place-gazetteer", "top": 5}
+{"q": "College Park, MD", "cat": "town", "at": [-76.93559, 38.99628], "km": 2.15, "src": "census-place-gazetteer"}
+{"q": "Sharptown", "cat": "town-bare", "at": [-75.71896, 38.53819], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Sharptown, MD", "cat": "town", "at": [-75.71896, 38.53819], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Walkersville", "cat": "town-bare", "at": [-77.36335, 39.47432], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Walkersville, MD", "cat": "town", "at": [-77.36335, 39.47432], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Secretary", "cat": "town-bare", "at": [-75.94696, 38.60819], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Secretary, MD", "cat": "town", "at": [-75.94696, 38.60819], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Pittsville", "cat": "town-bare", "at": [-75.40718, 38.394], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Pittsville, MD", "cat": "town", "at": [-75.40718, 38.394], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Barnesville", "cat": "town-bare", "at": [-77.37617, 39.2238], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Barnesville, MD", "cat": "town", "at": [-77.37617, 39.2238], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Rising Sun", "cat": "town-bare", "at": [-76.06018, 39.7014], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Rising Sun, MD", "cat": "town", "at": [-76.06018, 39.7014], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Preston", "cat": "town-bare", "at": [-75.90753, 38.71021], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Preston, MD", "cat": "town", "at": [-75.90753, 38.71021], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hampstead", "cat": "town-bare", "at": [-76.8548, 39.6146], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hampstead, MD", "cat": "town", "at": [-76.8548, 39.6146], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Aberdeen", "cat": "town-bare", "at": [-76.17452, 39.5164], "km": 2.4, "src": "census-place-gazetteer", "top": 5}
+{"q": "Aberdeen, MD", "cat": "town", "at": [-76.17452, 39.5164], "km": 2.4, "src": "census-place-gazetteer"}
+{"q": "Takoma Park", "cat": "town-bare", "at": [-77.00233, 38.98031], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Takoma Park, MD", "cat": "town", "at": [-77.00233, 38.98031], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Galena", "cat": "town-bare", "at": [-75.87887, 39.34246], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Galena, MD", "cat": "town", "at": [-75.87887, 39.34246], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hebron", "cat": "town-bare", "at": [-75.68716, 38.42425], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hebron, MD", "cat": "town", "at": [-75.68716, 38.42425], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "New Market", "cat": "town-bare", "at": [-77.27343, 39.39142], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "New Market, MD", "cat": "town", "at": [-77.27343, 39.39142], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "North East", "cat": "town-bare", "at": [-75.94165, 39.60804], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "North East, MD", "cat": "town", "at": [-75.94165, 39.60804], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Edmonston", "cat": "town-bare", "at": [-76.9322, 38.94996], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Edmonston, MD", "cat": "town", "at": [-76.9322, 38.94996], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Deer Park", "cat": "town-bare", "at": [-79.32599, 39.42396], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Deer Park, MD", "cat": "town", "at": [-79.32599, 39.42396], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Westminster", "cat": "town-bare", "at": [-77.00669, 39.57915], "km": 2.36, "src": "census-place-gazetteer", "top": 5}
+{"q": "Westminster, MD", "cat": "town", "at": [-77.00669, 39.57915], "km": 2.36, "src": "census-place-gazetteer"}
+{"q": "Chevy Chase Section Three", "cat": "town-bare", "at": [-77.07419, 38.97926], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Chevy Chase Section Three, MD", "cat": "town", "at": [-77.07419, 38.97926], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Landover Hills", "cat": "town-bare", "at": [-76.89411, 38.94278], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Landover Hills, MD", "cat": "town", "at": [-76.89411, 38.94278], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Betterton", "cat": "town-bare", "at": [-76.0725, 39.36707], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Betterton, MD", "cat": "town", "at": [-76.0725, 39.36707], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Henderson", "cat": "town-bare", "at": [-75.76608, 39.07494], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Henderson, MD", "cat": "town", "at": [-75.76608, 39.07494], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Millington", "cat": "town-bare", "at": [-75.84259, 39.26144], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Millington, MD", "cat": "town", "at": [-75.84259, 39.26144], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Queen Anne", "cat": "town-bare", "at": [-75.95357, 38.91907], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Queen Anne, MD", "cat": "town", "at": [-75.95357, 38.91907], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hurlock", "cat": "town-bare", "at": [-75.86719, 38.62571], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hurlock, MD", "cat": "town", "at": [-75.86719, 38.62571], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Boonsboro", "cat": "town-bare", "at": [-77.65861, 39.5079], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Boonsboro, MD", "cat": "town", "at": [-77.65861, 39.5079], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Martin's Additions", "cat": "town-bare", "at": [-77.06928, 38.97937], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Martin's Additions, MD", "cat": "town", "at": [-77.06928, 38.97937], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Kensington", "cat": "town-bare", "at": [-77.07375, 39.02683], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Kensington, MD", "cat": "town", "at": [-77.07375, 39.02683], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Westernport", "cat": "town-bare", "at": [-79.04209, 39.48747], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Westernport, MD", "cat": "town", "at": [-79.04209, 39.48747], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Gaithersburg", "cat": "town-bare", "at": [-77.19513, 39.1486], "km": 2.92, "src": "census-place-gazetteer", "top": 5}
+{"q": "Gaithersburg, MD", "cat": "town", "at": [-77.19513, 39.1486], "km": 2.92, "src": "census-place-gazetteer"}
+{"q": "Glen Echo", "cat": "town-bare", "at": [-77.14209, 38.96882], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Glen Echo, MD", "cat": "town", "at": [-77.14209, 38.96882], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Washington Grove", "cat": "town-bare", "at": [-77.17453, 39.1407], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Washington Grove, MD", "cat": "town", "at": [-77.17453, 39.1407], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "St. Michaels", "cat": "town-bare", "at": [-76.22262, 38.78845], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "St. Michaels, MD", "cat": "town", "at": [-76.22262, 38.78845], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Charlestown", "cat": "town-bare", "at": [-75.98671, 39.58212], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Charlestown, MD", "cat": "town", "at": [-75.98671, 39.58212], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Chevy Chase Section Five", "cat": "town-bare", "at": [-77.07398, 38.98391], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Chevy Chase Section Five, MD", "cat": "town", "at": [-77.07398, 38.98391], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Oakland", "cat": "town-bare", "at": [-79.40235, 39.41714], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Oakland, MD", "cat": "town", "at": [-79.40235, 39.41714], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lonaconing", "cat": "town-bare", "at": [-78.97879, 39.56558], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lonaconing, MD", "cat": "town", "at": [-78.97879, 39.56558], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Oxford", "cat": "town-bare", "at": [-76.16818, 38.68741], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Oxford, MD", "cat": "town", "at": [-76.16818, 38.68741], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Easton", "cat": "town-bare", "at": [-76.07048, 38.77626], "km": 3.08, "src": "census-place-gazetteer", "top": 5}
+{"q": "Easton, MD", "cat": "town", "at": [-76.07048, 38.77626], "km": 3.08, "src": "census-place-gazetteer"}
+{"q": "Clear Spring", "cat": "town-bare", "at": [-77.93037, 39.65605], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Clear Spring, MD", "cat": "town", "at": [-77.93037, 39.65605], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Baltimore", "cat": "town-bare", "at": [-76.61048, 39.30003], "km": 8.17, "src": "census-place-gazetteer", "top": 5}
+{"q": "Baltimore, MD", "cat": "town", "at": [-76.61048, 39.30003], "km": 8.17, "src": "census-place-gazetteer"}
+{"q": "Mountain Lake Park", "cat": "town-bare", "at": [-79.38105, 39.40003], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Mountain Lake Park, MD", "cat": "town", "at": [-79.38105, 39.40003], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Luke", "cat": "town-bare", "at": [-79.0589, 39.47878], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Luke, MD", "cat": "town", "at": [-79.0589, 39.47878], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Upper Marlboro", "cat": "town-bare", "at": [-76.75367, 38.8165], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Upper Marlboro, MD", "cat": "town", "at": [-76.75367, 38.8165], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Seat Pleasant", "cat": "town-bare", "at": [-76.89945, 38.89469], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Seat Pleasant, MD", "cat": "town", "at": [-76.89945, 38.89469], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Havre de Grace", "cat": "town-bare", "at": [-76.11358, 39.54657], "km": 2.21, "src": "census-place-gazetteer", "top": 5}
+{"q": "Havre de Grace, MD", "cat": "town", "at": [-76.11358, 39.54657], "km": 2.21, "src": "census-place-gazetteer"}
+{"q": "Chevy Chase", "cat": "town-bare", "at": [-77.0832, 38.98189], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Chevy Chase, MD", "cat": "town", "at": [-77.0832, 38.98189], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Mount Rainier", "cat": "town-bare", "at": [-76.96458, 38.94236], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Mount Rainier, MD", "cat": "town", "at": [-76.96458, 38.94236], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Laytonsville", "cat": "town-bare", "at": [-77.13494, 39.20873], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Laytonsville, MD", "cat": "town", "at": [-77.13494, 39.20873], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Myersville", "cat": "town-bare", "at": [-77.56895, 39.50326], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Myersville, MD", "cat": "town", "at": [-77.56895, 39.50326], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "North Brentwood", "cat": "town-bare", "at": [-76.95074, 38.94481], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "North Brentwood, MD", "cat": "town", "at": [-76.95074, 38.94481], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Bladensburg", "cat": "town-bare", "at": [-76.92591, 38.94237], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bladensburg, MD", "cat": "town", "at": [-76.92591, 38.94237], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Annapolis", "cat": "town-bare", "at": [-76.50533, 38.97215], "km": 2.44, "src": "census-place-gazetteer", "top": 5}
+{"q": "Annapolis, MD", "cat": "town", "at": [-76.50533, 38.97215], "km": 2.44, "src": "census-place-gazetteer"}
+{"q": "Friendsville", "cat": "town-bare", "at": [-79.40441, 39.66245], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Friendsville, MD", "cat": "town", "at": [-79.40441, 39.66245], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Snow Hill", "cat": "town-bare", "at": [-75.3904, 38.17252], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Snow Hill, MD", "cat": "town", "at": [-75.3904, 38.17252], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Greenbelt", "cat": "town-bare", "at": [-76.8854, 38.99467], "km": 2.27, "src": "census-place-gazetteer", "top": 5}
+{"q": "Greenbelt, MD", "cat": "town", "at": [-76.8854, 38.99467], "km": 2.27, "src": "census-place-gazetteer"}
+{"q": "La Plata", "cat": "town-bare", "at": [-76.96979, 38.54347], "km": 2.57, "src": "census-place-gazetteer", "top": 5}
+{"q": "La Plata, MD", "cat": "town", "at": [-76.96979, 38.54347], "km": 2.57, "src": "census-place-gazetteer"}
+{"q": "Goldsboro", "cat": "town-bare", "at": [-75.78096, 39.03], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Goldsboro, MD", "cat": "town", "at": [-75.78096, 39.03], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Salisbury", "cat": "town-bare", "at": [-75.58656, 38.3752], "km": 3.37, "src": "census-place-gazetteer", "top": 5}
+{"q": "Salisbury, MD", "cat": "town", "at": [-75.58656, 38.3752], "km": 3.37, "src": "census-place-gazetteer"}
+{"q": "Brentwood", "cat": "town-bare", "at": [-76.95705, 38.94388], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Brentwood, MD", "cat": "town", "at": [-76.95705, 38.94388], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Union Bridge", "cat": "town-bare", "at": [-77.17275, 39.57103], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Union Bridge, MD", "cat": "town", "at": [-77.17275, 39.57103], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Chevy Chase View", "cat": "town-bare", "at": [-77.08117, 39.01923], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Chevy Chase View, MD", "cat": "town", "at": [-77.08117, 39.01923], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Ridgely", "cat": "town-bare", "at": [-75.8827, 38.95293], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Ridgely, MD", "cat": "town", "at": [-75.8827, 38.95293], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Cecilton", "cat": "town-bare", "at": [-75.86741, 39.40482], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cecilton, MD", "cat": "town", "at": [-75.86741, 39.40482], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Rockville", "cat": "town-bare", "at": [-77.15559, 39.08367], "km": 3.34, "src": "census-place-gazetteer", "top": 5}
+{"q": "Rockville, MD", "cat": "town", "at": [-77.15559, 39.08367], "km": 3.34, "src": "census-place-gazetteer"}
+{"q": "Berwyn Heights", "cat": "town-bare", "at": [-76.91345, 38.99285], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Berwyn Heights, MD", "cat": "town", "at": [-76.91345, 38.99285], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Funkstown", "cat": "town-bare", "at": [-77.70511, 39.60676], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Funkstown, MD", "cat": "town", "at": [-77.70511, 39.60676], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Midland", "cat": "town-bare", "at": [-78.9487, 39.58962], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Midland, MD", "cat": "town", "at": [-78.9487, 39.58962], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Fairmount Heights", "cat": "town-bare", "at": [-76.91534, 38.90159], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Fairmount Heights, MD", "cat": "town", "at": [-76.91534, 38.90159], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Vienna", "cat": "town-bare", "at": [-75.83181, 38.48113], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Vienna, MD", "cat": "town", "at": [-75.83181, 38.48113], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Frederick", "cat": "town-bare", "at": [-77.41195, 39.43689], "km": 4.5, "src": "census-place-gazetteer", "top": 5}
+{"q": "Frederick, MD", "cat": "town", "at": [-77.41195, 39.43689], "km": 4.5, "src": "census-place-gazetteer"}
+{"q": "Chevy Chase Village", "cat": "town-bare", "at": [-77.07928, 38.96976], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Chevy Chase Village, MD", "cat": "town", "at": [-77.07928, 38.96976], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Taneytown", "cat": "town-bare", "at": [-77.16897, 39.65752], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Taneytown, MD", "cat": "town", "at": [-77.16897, 39.65752], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Cumberland", "cat": "town-bare", "at": [-78.75795, 39.65174], "km": 2.89, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cumberland, MD", "cat": "town", "at": [-78.75795, 39.65174], "km": 2.89, "src": "census-place-gazetteer"}
+{"q": "New Carrollton", "cat": "town-bare", "at": [-76.87751, 38.9656], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "New Carrollton, MD", "cat": "town", "at": [-76.87751, 38.9656], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "North Beach", "cat": "town-bare", "at": [-76.5345, 38.70774], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "North Beach, MD", "cat": "town", "at": [-76.5345, 38.70774], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Eden", "cat": "cdp-bare", "at": [-75.65478, 38.27822], "km": 2.15, "src": "census-place-gazetteer", "top": 5}
+{"q": "Eden, MD", "cat": "cdp", "at": [-75.65478, 38.27822], "km": 2.15, "src": "census-place-gazetteer"}
+{"q": "Bryantown", "cat": "cdp-bare", "at": [-76.84218, 38.54884], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bryantown, MD", "cat": "cdp", "at": [-76.84218, 38.54884], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Travilah", "cat": "cdp-bare", "at": [-77.25063, 39.05926], "km": 3.62, "src": "census-place-gazetteer", "top": 5}
+{"q": "Travilah, MD", "cat": "cdp", "at": [-77.25063, 39.05926], "km": 3.62, "src": "census-place-gazetteer"}
+{"q": "Franklin", "cat": "cdp-bare", "at": [-79.05156, 39.49893], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Franklin, MD", "cat": "cdp", "at": [-79.05156, 39.49893], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Deal Island", "cat": "cdp-bare", "at": [-75.93995, 38.15279], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Deal Island, MD", "cat": "cdp", "at": [-75.93995, 38.15279], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Brownsville", "cat": "cdp-bare", "at": [-77.66156, 39.37817], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Brownsville, MD", "cat": "cdp", "at": [-77.66156, 39.37817], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "McCoole", "cat": "cdp-bare", "at": [-78.97309, 39.45336], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "McCoole, MD", "cat": "cdp", "at": [-78.97309, 39.45336], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Ilchester", "cat": "cdp-bare", "at": [-76.76206, 39.21611], "km": 2.98, "src": "census-place-gazetteer", "top": 5}
+{"q": "Ilchester, MD", "cat": "cdp", "at": [-76.76206, 39.21611], "km": 2.98, "src": "census-place-gazetteer"}
+{"q": "Severna Park", "cat": "cdp-bare", "at": [-76.56488, 39.08663], "km": 3.69, "src": "census-place-gazetteer", "top": 5}
+{"q": "Severna Park, MD", "cat": "cdp", "at": [-76.56488, 39.08663], "km": 3.69, "src": "census-place-gazetteer"}
+{"q": "Tilghman Island", "cat": "cdp-bare", "at": [-76.33628, 38.70319], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Tilghman Island, MD", "cat": "cdp", "at": [-76.33628, 38.70319], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Crumpton", "cat": "cdp-bare", "at": [-75.92205, 39.23317], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Crumpton, MD", "cat": "cdp", "at": [-75.92205, 39.23317], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Kent Narrows", "cat": "cdp-bare", "at": [-76.24341, 38.97648], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Kent Narrows, MD", "cat": "cdp", "at": [-76.24341, 38.97648], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Silver Hill", "cat": "cdp-bare", "at": [-76.93859, 38.83984], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Silver Hill, MD", "cat": "cdp", "at": [-76.93859, 38.83984], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Glenmont", "cat": "cdp-bare", "at": [-77.04663, 39.07041], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Glenmont, MD", "cat": "cdp", "at": [-77.04663, 39.07041], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Downsville", "cat": "cdp-bare", "at": [-77.80163, 39.55482], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Downsville, MD", "cat": "cdp", "at": [-77.80163, 39.55482], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Ocean Pines", "cat": "cdp-bare", "at": [-75.14801, 38.38478], "km": 2.31, "src": "census-place-gazetteer", "top": 5}
+{"q": "Ocean Pines, MD", "cat": "cdp", "at": [-75.14801, 38.38478], "km": 2.31, "src": "census-place-gazetteer"}
+{"q": "South Laurel", "cat": "cdp-bare", "at": [-76.84619, 39.06147], "km": 2.58, "src": "census-place-gazetteer", "top": 5}
+{"q": "South Laurel, MD", "cat": "cdp", "at": [-76.84619, 39.06147], "km": 2.58, "src": "census-place-gazetteer"}
+{"q": "Georgetown", "cat": "cdp-bare", "at": [-76.19177, 39.22158], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Georgetown, MD", "cat": "cdp", "at": [-76.19177, 39.22158], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Highland", "cat": "cdp-bare", "at": [-76.95673, 39.18722], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Highland, MD", "cat": "cdp", "at": [-76.95673, 39.18722], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Barrelville", "cat": "cdp-bare", "at": [-78.84245, 39.70265], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Barrelville, MD", "cat": "cdp", "at": [-78.84245, 39.70265], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Riviera Beach", "cat": "cdp-bare", "at": [-76.52742, 39.16454], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Riviera Beach, MD", "cat": "cdp", "at": [-76.52742, 39.16454], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Parsonsburg", "cat": "cdp-bare", "at": [-75.47958, 38.39167], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Parsonsburg, MD", "cat": "cdp", "at": [-75.47958, 38.39167], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Reisterstown", "cat": "cdp-bare", "at": [-76.81602, 39.45411], "km": 2.05, "src": "census-place-gazetteer", "top": 5}
+{"q": "Reisterstown, MD", "cat": "cdp", "at": [-76.81602, 39.45411], "km": 2.05, "src": "census-place-gazetteer"}
+{"q": "Flower Hill", "cat": "cdp-bare", "at": [-77.18444, 39.16844], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Flower Hill, MD", "cat": "cdp", "at": [-77.18444, 39.16844], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "North Bethesda", "cat": "cdp-bare", "at": [-77.12034, 39.03675], "km": 2.71, "src": "census-place-gazetteer", "top": 5}
+{"q": "North Bethesda, MD", "cat": "cdp", "at": [-77.12034, 39.03675], "km": 2.71, "src": "census-place-gazetteer"}
+{"q": "Buckeystown", "cat": "cdp-bare", "at": [-77.42813, 39.32414], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Buckeystown, MD", "cat": "cdp", "at": [-77.42813, 39.32414], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hillcrest Heights", "cat": "cdp-bare", "at": [-76.97058, 38.83646], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hillcrest Heights, MD", "cat": "cdp", "at": [-76.97058, 38.83646], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Urbana", "cat": "cdp-bare", "at": [-77.34152, 39.32577], "km": 2.53, "src": "census-place-gazetteer", "top": 5}
+{"q": "Urbana, MD", "cat": "cdp", "at": [-77.34152, 39.32577], "km": 2.53, "src": "census-place-gazetteer"}
+{"q": "Williston", "cat": "cdp-bare", "at": [-75.85145, 38.83032], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Williston, MD", "cat": "cdp", "at": [-75.85145, 38.83032], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Bishopville", "cat": "cdp-bare", "at": [-75.20951, 38.43864], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bishopville, MD", "cat": "cdp", "at": [-75.20951, 38.43864], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Ellerslie", "cat": "cdp-bare", "at": [-78.77618, 39.71371], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Ellerslie, MD", "cat": "cdp", "at": [-78.77618, 39.71371], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Chevy Chase", "cat": "cdp-bare", "at": [-77.07491, 38.99254], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Chevy Chase, MD", "cat": "cdp", "at": [-77.07491, 38.99254], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lutherville", "cat": "cdp-bare", "at": [-76.61767, 39.42397], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lutherville, MD", "cat": "cdp", "at": [-76.61767, 39.42397], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Arden on the Severn", "cat": "cdp-bare", "at": [-76.59649, 39.06771], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Arden on the Severn, MD", "cat": "cdp", "at": [-76.59649, 39.06771], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Whitehaven", "cat": "cdp-bare", "at": [-75.79474, 38.26976], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Whitehaven, MD", "cat": "cdp", "at": [-75.79474, 38.26976], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "La Vale", "cat": "cdp-bare", "at": [-78.82676, 39.67164], "km": 2.74, "src": "census-place-gazetteer", "top": 5}
+{"q": "La Vale, MD", "cat": "cdp", "at": [-78.82676, 39.67164], "km": 2.74, "src": "census-place-gazetteer"}
+{"q": "Bethesda", "cat": "cdp-bare", "at": [-77.11861, 38.98729], "km": 3.31, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bethesda, MD", "cat": "cdp", "at": [-77.11861, 38.98729], "km": 3.31, "src": "census-place-gazetteer"}
+{"q": "Bakersville", "cat": "cdp-bare", "at": [-77.75705, 39.51483], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bakersville, MD", "cat": "cdp", "at": [-77.75705, 39.51483], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Yarrowsburg", "cat": "cdp-bare", "at": [-77.68435, 39.37617], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Yarrowsburg, MD", "cat": "cdp", "at": [-77.68435, 39.37617], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Cordova", "cat": "cdp-bare", "at": [-75.99889, 38.86801], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cordova, MD", "cat": "cdp", "at": [-75.99889, 38.86801], "km": 2.0, "src": "census-place-gazetteer"}

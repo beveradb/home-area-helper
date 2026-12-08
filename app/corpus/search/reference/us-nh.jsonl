@@ -1,0 +1,600 @@
+{"q": "8 Hardwood Rd", "cat": "address-street-only", "at": [-71.30573, 42.80365], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "35 Nottingham Road", "cat": "address-street-only", "at": [-71.15834, 43.04555], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "126 Broad St", "cat": "address-street-only", "at": [-71.56821, 42.74549], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "7 Starboard Lane", "cat": "address-street-only", "at": [-71.35487, 43.64285], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "47 Dublin Ave", "cat": "address-street-only", "at": [-71.50748, 42.76895], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "4 Mitchell St", "cat": "address-street-only", "at": [-71.46274, 42.96524], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "195 Sandogardy Pond Road", "cat": "address-street-only", "at": [-71.61774, 43.38697], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "00035 Lake Pine Cir", "cat": "address-street-only", "at": [-71.05687, 43.98838], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "7 Pluto Ln", "cat": "address-street-only", "at": [-71.51861, 42.71935], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "36 Glines Park Road", "cat": "address-street-only", "at": [-71.61492, 43.38561], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "107 Elm St", "cat": "address-street-only", "at": [-71.58828, 43.02192], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "24 Seavey St", "cat": "address-street-only", "at": [-70.84263, 42.95168], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "0005 Copley Court", "cat": "address-street-only", "at": [-71.31368, 42.99252], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "216 Ossipee Mountain Rd", "cat": "address-street-only", "at": [-71.36286, 43.76202], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "4 Chokeberry Ln", "cat": "address-street-only", "at": [-71.49277, 42.71318], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "362 Island Pond Rd", "cat": "address-street-only", "at": [-71.22297, 42.86218], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "2192 Us Rt 3", "cat": "address-street-only", "at": [-71.66257, 43.85624], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "63 Franklin St", "cat": "address-street-only", "at": [-70.96034, 43.30555], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "70 West Point Road", "cat": "address-street-only", "at": [-71.35433, 43.65814], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "40 Manter Mill Rd", "cat": "address-street-only", "at": [-71.37428, 42.943], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "14 Craftsman Ln", "cat": "address-street-only", "at": [-71.52711, 42.70754], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "18B Almont St", "cat": "address-street-only", "at": [-71.47615, 42.74683], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "187 Main St", "cat": "address-street-only", "at": [-71.46538, 42.76044], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "75 Main St", "cat": "address-street-only", "at": [-71.59256, 42.73062], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "307 Brook Village Rd", "cat": "address-street-only", "at": [-71.45355, 42.70474], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "8 Hillside Dr", "cat": "address-street-only", "at": [-71.5486, 42.73033], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "185 Sterling Dr", "cat": "address-street-only", "at": [-71.43817, 43.59825], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "23 Gill St", "cat": "address-street-only", "at": [-70.9575, 42.9758], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "11 Heron Way", "cat": "address-street-only", "at": [-71.04033, 43.25299], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "48 Eastfield Loop", "cat": "address-street-only", "at": [-71.18847, 42.94365], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "41 South St", "cat": "address-street-only", "at": [-71.77128, 44.30365], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "11 Foxglove Ln", "cat": "address-street-only", "at": [-72.30065, 42.87877], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "96 S Fremont St", "cat": "address-street-only", "at": [-71.43403, 42.97142], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "449 Central Street", "cat": "address-street-only", "at": [-71.64398, 43.44482], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "21 Cannon Dr", "cat": "address-street-only", "at": [-71.48351, 42.72618], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "4 Granville Drive", "cat": "address-street-only", "at": [-71.16727, 43.87733], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "25 Hampshire Ave", "cat": "address-street-only", "at": [-70.95466, 43.32418], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "18 Hutchins St", "cat": "address-street-only", "at": [-71.57326, 43.24451], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "15 Pinewood Loop", "cat": "address-street-only", "at": [-71.15613, 42.91489], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "77 Avon Dr", "cat": "address-street-only", "at": [-71.45809, 42.7724], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "13D Brook Village Rd", "cat": "address-street-only", "at": [-71.45534, 42.70536], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "2 Goldstone Cr", "cat": "address-street-only", "at": [-71.54805, 42.88464], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "107 Center Street", "cat": "address-street-only", "at": [-71.20431, 43.59091], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "9 Tucker Shore Road", "cat": "address-street-only", "at": [-71.50484, 43.49208], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "14 Beacon Hill Rd", "cat": "address-street-only", "at": [-71.31501, 42.84758], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "22 O'Neil Drive", "cat": "address-street-only", "at": [-71.7725, 43.43198], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "49 D Constitution Dr", "cat": "address-street-only", "at": [-71.35035, 42.85482], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "216 Marlboro St.", "cat": "address-street-only", "at": [-72.27063, 42.92656], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "3 Howard St", "cat": "address-street-only", "at": [-71.45188, 43.13766], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "116 Dutile Road", "cat": "address-street-only", "at": [-71.47419, 43.48574], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "84 Cormack Drive", "cat": "address-street-only", "at": [-71.1379, 43.91618], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "19 River St", "cat": "address-street-only", "at": [-70.98086, 43.30443], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "420 Terrie Dr", "cat": "address-street-only", "at": [-71.47312, 43.15996], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "6 Beaujolais Dr", "cat": "address-street-only", "at": [-71.49637, 42.73089], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "5 Whitford Rd", "cat": "address-street-only", "at": [-71.50738, 42.71967], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "61 Bartemus Trl", "cat": "address-street-only", "at": [-71.52327, 42.74346], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "40 Island Dr", "cat": "address-street-only", "at": [-71.4904, 42.84875], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "235 Route 25C", "cat": "address-street-only", "at": [-72.07024, 43.97186], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "95 So Main St", "cat": "address-street-only", "at": [-70.97313, 43.30018], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "149 Cobb Meadow Rd", "cat": "address-street-only", "at": [-72.0318, 42.90943], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "2 Pinehurst Island", "cat": "address-street-only", "at": [-71.38832, 43.72799], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "428 Mast Rd", "cat": "address-street-only", "at": [-71.49529, 42.98676], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "91 Fieldstone Dr", "cat": "address-street-only", "at": [-71.38534, 42.88708], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "443 Bremer St", "cat": "address-street-only", "at": [-71.49021, 42.99681], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "1 Sheep Isl-Seasonal", "cat": "address-street-only", "at": [-71.20159, 42.8596], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "17 Swan St", "cat": "address-street-only", "at": [-71.48721, 42.74524], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "17 Sylvan Way", "cat": "address-street-only", "at": [-72.26656, 42.90654], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "54 Rand Dr", "cat": "address-street-only", "at": [-71.17328, 42.98086], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "21 Old Town Farm Rd", "cat": "address-street-only", "at": [-70.99323, 43.01158], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "115 Holt Rd", "cat": "address-street-only", "at": [-71.89237, 42.9069], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "753 Old Homestead Hwy", "cat": "address-street-only", "at": [-72.28096, 42.86377], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "16 Arlington St", "cat": "address-street-only", "at": [-71.453, 42.99642], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "49 No Mason Rd", "cat": "address-street-only", "at": [-71.68902, 42.76408], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "199 Mast Rd", "cat": "address-street-only", "at": [-70.8898, 43.16799], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "46 Farmwood Dr", "cat": "address-street-only", "at": [-71.52192, 42.72456], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "52 Bay Hill Road", "cat": "address-street-only", "at": [-71.22937, 43.47172], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "219 Stage Road", "cat": "address-street-only", "at": [-71.11203, 43.13865], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "209 Beauty Hill Road", "cat": "address-street-only", "at": [-71.27403, 43.35981], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "230 Blodget St", "cat": "address-street-only", "at": [-71.45516, 43.00183], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "5-7 Norton St", "cat": "address-street-only", "at": [-71.46408, 42.7666], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "46 East Derry Rd", "cat": "address-street-only", "at": [-71.29563, 42.89466], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "172 Easton Road", "cat": "address-street-only", "at": [-71.80449, 44.20553], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "6 Nottingham Dr", "cat": "address-street-only", "at": [-71.48032, 42.73147], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "67 David Lewis Rd", "cat": "address-street-only", "at": [-71.44164, 43.55191], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "43 Brickyard Cove Road", "cat": "address-street-only", "at": [-71.21955, 43.54704], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "25 Orchard St", "cat": "address-street-only", "at": [-71.51333, 42.99473], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "32 Lamprey Drive", "cat": "address-street-only", "at": [-71.15062, 43.0777], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "20 South Rd", "cat": "address-street-only", "at": [-71.36147, 42.8253], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "20 Pinewood Dr", "cat": "address-street-only", "at": [-71.4716, 42.88471], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "862 West Main Street", "cat": "address-street-only", "at": [-71.95858, 43.10096], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "95 Nh Rt 113", "cat": "address-street-only", "at": [-71.58741, 43.73712], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "512 Dw Highway", "cat": "address-street-only", "at": [-71.49016, 42.87336], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "509 Loon Pond Rd", "cat": "address-street-only", "at": [-71.41132, 43.39028], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "8 Carmine Rd", "cat": "address-street-only", "at": [-71.50871, 42.76021], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "11 Dogwood Ln", "cat": "address-street-only", "at": [-71.53879, 42.97294], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "2 Wedgewood Circle", "cat": "address-street-only", "at": [-71.46161, 43.07669], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "24 Hillside Av", "cat": "address-street-only", "at": [-71.48574, 42.97638], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "39 Woodfield St", "cat": "address-street-only", "at": [-71.48566, 42.72263], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "14 Apple Blossom Dr", "cat": "address-street-only", "at": [-71.36856, 42.84891], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "100 Glen Ledge Rd", "cat": "address-street-only", "at": [-71.19818, 44.12916], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "95 So Main Street", "cat": "address-street-only", "at": [-71.32236, 43.29532], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "34 Old Dublin Road", "cat": "address-street-only", "at": [-71.99073, 42.97025], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "539 Isaac Frye Highway", "cat": "address-street-only", "at": [-71.77242, 42.82825], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "25 Clover Ln", "cat": "address-street-only", "at": [-71.35102, 42.92017], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "233 Broad St", "cat": "address-street-only", "at": [-71.50153, 42.76493], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "36 Gault Rd", "cat": "address-street-only", "at": [-71.49792, 42.94349], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "137 Woodhill Hooksett Road", "cat": "address-street-only", "at": [-71.50518, 43.10228], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "313 Delaware Av", "cat": "address-street-only", "at": [-71.42121, 42.99311], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "64 Buttonwood Drive", "cat": "address-street-only", "at": [-71.43244, 43.72868], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "20 Beauview Ave", "cat": "address-street-only", "at": [-71.47689, 42.77701], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "14 Koper Lane", "cat": "address-street-only", "at": [-71.26015, 42.75214], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "481 Whittington St", "cat": "address-street-only", "at": [-71.42763, 43.00253], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "18 Winter St", "cat": "address-street-only", "at": [-70.87213, 43.20022], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "9 Drake Ln", "cat": "address-street-only", "at": [-71.24412, 42.87036], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "357 Cemetery Rd", "cat": "address-street-only", "at": [-71.7596, 42.89458], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "243 Winnacunnet Rd", "cat": "address-street-only", "at": [-70.82788, 42.93182], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "725 S Mammoth Rd", "cat": "address-street-only", "at": [-71.41837, 42.95136], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "539 Wansor Road", "cat": "address-street-only", "at": [-70.99403, 43.59021], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "5 Dolores Ave", "cat": "address-street-only", "at": [-71.32546, 42.91246], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "32 Leewood St", "cat": "address-street-only", "at": [-71.43549, 42.97253], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "778 Kearsarge Mtn Road", "cat": "address-street-only", "at": [-71.84, 43.33043], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "20 Rockwood Terrace", "cat": "address-street-only", "at": [-71.3463, 42.9665], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "76 Leavitt Road", "cat": "address-street-only", "at": [-71.34002, 43.30904], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "6 Beach Side,", "cat": "address-street-only", "at": [-71.79316, 43.65966], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "1403 Main St", "cat": "address-street-only", "at": [-72.03593, 42.9061], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "112 Kendall Pond Rd", "cat": "address-street-only", "at": [-71.34109, 42.8259], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "16 Meredith Dr", "cat": "address-street-only", "at": [-71.16056, 42.88296], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "118 Wheeler Rd", "cat": "address-street-only", "at": [-71.57121, 42.75834], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "14 Forest Ring Dr", "cat": "address-street-only", "at": [-71.12645, 44.07708], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "6 Kendrick St", "cat": "address-street-only", "at": [-71.46287, 42.76715], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "51/2 Buchanan St", "cat": "address-street-only", "at": [-71.45859, 42.74781], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "00130 Heath Rd", "cat": "address-street-only", "at": [-71.07433, 43.99922], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "6 Delaney Way", "cat": "address-street-only", "at": [-71.20914, 42.80669], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "25 Rabbot Lane", "cat": "address-street-only", "at": [-71.26608, 43.34292], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "59 Amalia Way", "cat": "address-street-only", "at": [-71.9776, 42.77603], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "12 King Phillip Dr", "cat": "address-street-only", "at": [-71.37115, 42.87481], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "45 E Broadway", "cat": "address-street-only", "at": [-71.23222, 42.8316], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "4 Driftwood Rd", "cat": "address-street-only", "at": [-71.32568, 42.90733], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "90 Wild Rose Lane", "cat": "address-street-only", "at": [-70.71666, 43.06104], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "102 Badger Farm Road", "cat": "address-street-only", "at": [-71.73575, 42.80724], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "29 Ridge Rd", "cat": "address-street-only", "at": [-72.2518, 42.91006], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "39 Stagecoach Road Rear", "cat": "address-street-only", "at": [-70.97931, 42.89953], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "17 Berkshire Rd", "cat": "address-street-only", "at": [-71.48825, 42.77064], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "185 Hammond Hill Rd", "cat": "address-street-only", "at": [-71.66525, 43.65503], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "39 Fellows Rd", "cat": "address-street-only", "at": [-71.07706, 42.96993], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "60-66 Robinson Road Open Space", "cat": "address-street-only", "at": [-71.5215, 43.14326], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "29 Goddard Road", "cat": "address-street-only", "at": [-71.84865, 43.70802], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "156 Main St", "cat": "address-street-only", "at": [-71.05683, 42.93523], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "10 Dore Street", "cat": "address-street-only", "at": [-71.15482, 43.75466], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "377 Critchett Rd", "cat": "address-street-only", "at": [-71.24227, 43.07218], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "5 Mosswood Cir", "cat": "address-street-only", "at": [-71.5714, 42.84335], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "875 S Mammoth Rd", "cat": "address-street-only", "at": [-71.41685, 42.94665], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "5 Paine Rd", "cat": "address-street-only", "at": [-72.2184, 43.7145], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "28 Looking Glass Lane", "cat": "address-street-only", "at": [-71.65816, 43.04395], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "12 Old Orchard Wy", "cat": "address-street-only", "at": [-71.41692, 42.95561], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "2 Burton Rd", "cat": "address-street-only", "at": [-72.27596, 43.70579], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "36 Cole Rd", "cat": "address-street-only", "at": [-71.28744, 42.9337], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "109 Sheridan St", "cat": "address-street-only", "at": [-71.4645, 43.55458], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "77 Straford Dr", "cat": "address-street-only", "at": [-71.96512, 44.12196], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "20 Montgomery St", "cat": "address-street-only", "at": [-71.53895, 43.20884], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "4 Summer Ct", "cat": "address-street-only", "at": [-72.27811, 43.69836], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "37 High Range Rd", "cat": "address-street-only", "at": [-71.39837, 42.84089], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "26 Wheelock St.", "cat": "address-street-only", "at": [-72.30241, 42.93812], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "56 Union St", "cat": "address-street-only", "at": [-71.65224, 42.83132], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "5 Sparhawk Dr", "cat": "address-street-only", "at": [-71.35094, 42.8222], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "316 Water St", "cat": "address-street-only", "at": [-70.95227, 42.98499], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "31 Butler Ave", "cat": "address-street-only", "at": [-72.49715, 42.7883], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "8 Bear Hill Road", "cat": "address-street-only", "at": [-71.37315, 43.26406], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "17 Royal Oak Dr", "cat": "address-street-only", "at": [-71.47473, 42.78183], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "75 Alpen Hill Road", "cat": "address-street-only", "at": [-71.71465, 44.17759], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "1106 Cilley Rd", "cat": "address-street-only", "at": [-71.4306, 42.97418], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "36 Emerson Dr", "cat": "address-street-only", "at": [-72.50784, 42.82406], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "519 Belleau Boulevard", "cat": "address-street-only", "at": [-70.99211, 43.65082], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "20 Granite Circle", "cat": "address-street-only", "at": [-71.18702, 42.89749], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "0062 Saddle Hill Drive", "cat": "address-street-only", "at": [-71.33291, 42.98908], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "198 Winter St", "cat": "address-street-only", "at": [-71.45558, 43.52918], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "3 Laurel Ln", "cat": "address-street-only", "at": [-70.90502, 43.24001], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "54 Gilsum Woods Drive", "cat": "address-street-only", "at": [-72.24273, 43.06189], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "178 Main St", "cat": "address-street-only", "at": [-71.19082, 42.88398], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "32 Circuit Dr", "cat": "address-street-only", "at": [-71.04046, 42.91481], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "27 Salem St", "cat": "address-street-only", "at": [-71.46062, 42.76741], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "661 Greenfield Rd", "cat": "address-street-only", "at": [-71.9078, 42.93688], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "4 Mulberry St", "cat": "address-street-only", "at": [-71.31765, 42.83045], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "32 Pearl St", "cat": "address-street-only", "at": [-71.47226, 43.5214], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "316 Sleeper Island", "cat": "address-street-only", "at": [-71.28984, 43.55574], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "140 North Road", "cat": "address-street-only", "at": [-70.98799, 42.93952], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "16 Fourth Lane", "cat": "address-street-only", "at": [-71.75425, 43.45958], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "6 Duffy Street", "cat": "address-street-only", "at": [-72.45368, 43.14607], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "1 Basin Brook Rd", "cat": "address-street-only", "at": [-71.81394, 43.84799], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "00027 Igls Ln", "cat": "address-street-only", "at": [-71.11029, 43.93268], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "6 Brickyard Dr", "cat": "address-street-only", "at": [-70.97401, 43.27287], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "13 Pumping Station Rd", "cat": "address-street-only", "at": [-71.24287, 42.79764], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "17 East Hill Rd", "cat": "address-street-only", "at": [-71.93746, 42.87432], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "18 Mo-Sett Av", "cat": "address-street-only", "at": [-71.52178, 43.02758], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "212 Jenness Pond Rd", "cat": "address-street-only", "at": [-71.23966, 43.2481], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "60 Greeley St", "cat": "address-street-only", "at": [-71.41522, 42.77933], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "11 Joy Avenue", "cat": "address-street-only", "at": [-71.50934, 43.49981], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "21 Four Winds Rd", "cat": "address-street-only", "at": [-71.5483, 42.82481], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "146 Chestnut St", "cat": "address-street-only", "at": [-71.46471, 42.75095], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "15 Province St", "cat": "address-street-only", "at": [-71.46575, 43.52144], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "31 Cornerstone Dr", "cat": "address-street-only", "at": [-70.93785, 43.22651], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "307 Pembroke St", "cat": "address-street-only", "at": [-71.45964, 43.14954], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "6 Lincoln Ave", "cat": "address-street-only", "at": [-71.45904, 42.74726], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "65 Depot Road", "cat": "address-street-only", "at": [-70.89623, 43.05329], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "67 55 Old Nashua Rd", "cat": "address-street-only", "at": [-71.38485, 42.83372], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "21 Townshed Drive", "cat": "address-street-only", "at": [-71.77801, 43.70862], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "19 Carmine Rd", "cat": "address-street-only", "at": [-71.51043, 42.75982], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "47 Prospect St", "cat": "address-street-only", "at": [-70.86752, 43.26308], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "3 Stafford Rd", "cat": "address-street-only", "at": [-71.48415, 42.73433], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "21 Danielle Ln", "cat": "address-street-only", "at": [-70.87855, 43.16667], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "169 Spur Rd", "cat": "address-street-only", "at": [-70.84382, 43.1404], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "477 Third Range Rd", "cat": "address-street-only", "at": [-71.46634, 43.1728], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "67 Main Street", "cat": "address-street-only", "at": [-71.7373, 42.8429], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "17 Goonan Road", "cat": "address-street-only", "at": [-71.47106, 43.03895], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "93 Memorial Street", "cat": "address-street-only", "at": [-71.64791, 43.44622], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "489 Dublin Rd", "cat": "address-street-only", "at": [-72.06488, 42.85559], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "16 Haven Lane", "cat": "address-street-only", "at": [-71.32315, 43.55804], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "5 Hobbs Road", "cat": "address-street-only", "at": [-70.96603, 42.94658], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "75 Andreski Drive", "cat": "address-street-only", "at": [-71.09572, 42.98304], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "62 River Road", "cat": "address-street-only", "at": [-70.93433, 43.00764], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "37 Gove Road", "cat": "address-street-only", "at": [-71.80129, 43.08445], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "150 Woodland Rd", "cat": "address-street-only", "at": [-70.80458, 42.94686], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "68 Moreau St", "cat": "address-street-only", "at": [-71.51455, 42.9932], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "35 Cricket Ln", "cat": "address-street-only", "at": [-71.18698, 42.95439], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "1481 Bennington Rd", "cat": "address-street-only", "at": [-71.86585, 43.01113], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "682 Stage Rd", "cat": "address-street-only", "at": [-71.61782, 43.56442], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "42 Potato Barn Lane", "cat": "address-street-only", "at": [-72.43156, 43.09437], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "20 Cutter Hill Rd", "cat": "address-street-only", "at": [-72.04511, 42.82802], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "37 Corn Hill Road", "cat": "address-street-only", "at": [-71.64338, 43.32133], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "451 Portland Avenue", "cat": "address-street-only", "at": [-70.85514, 43.20706], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "20 Boynton Hill Road", "cat": "address-street-only", "at": [-71.87193, 42.77392], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "37 Long Island Road", "cat": "address-street-only", "at": [-71.3465, 43.66613], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "726 Wilton Rd", "cat": "address-street-only", "at": [-71.89046, 42.85236], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "12 Indian Acres Dr", "cat": "address-street-only", "at": [-72.49836, 42.78576], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "7 Evergreen Drive", "cat": "address-street-only", "at": [-71.61696, 43.15413], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "5 St Laurent St", "cat": "address-street-only", "at": [-71.48925, 42.77741], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "6 Fourteenth St", "cat": "address-street-only", "at": [-70.79673, 42.93718], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "14 Governor Sawyer Ln", "cat": "address-street-only", "at": [-70.86704, 43.18077], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "155 N State St U-1", "cat": "address-street-only", "at": [-71.54467, 43.21619], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "11 Hermit Ln", "cat": "address-street-only", "at": [-71.35464, 43.55579], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "24 Webster St", "cat": "address-street-only", "at": [-71.44295, 42.7657], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "2 Happy Hollow Ln", "cat": "address-street-only", "at": [-71.08212, 42.87069], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "7 Cole Rd", "cat": "address-street-only", "at": [-71.24407, 43.11708], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "55 Trask Side Road", "cat": "address-street-only", "at": [-71.24621, 43.50665], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "311 Emerson Ave", "cat": "address-street-only", "at": [-71.15772, 42.88611], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "42 Range Road", "cat": "address-street-only", "at": [-71.3319, 43.69523], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "108 Maple Ave", "cat": "address-street-only", "at": [-71.14539, 42.84585], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "85 Fourth St", "cat": "address-street-only", "at": [-70.88432, 43.20039], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "12 Karolina Ln", "cat": "address-street-only", "at": [-71.47878, 42.93553], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "161 Clark Road", "cat": "address-street-only", "at": [-71.21105, 43.57269], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "5 Wellington Court", "cat": "address-street-only", "at": [-71.10487, 43.68679], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "2 Hemlock St", "cat": "address-street-only", "at": [-70.80475, 42.93146], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "4 Pinnacle Street", "cat": "address-street-only", "at": [-71.46803, 43.09719], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "4 Birch Street", "cat": "address-street-only", "at": [-72.44995, 43.14701], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "83 Crossover Road", "cat": "address-street-only", "at": [-71.15906, 44.00006], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "43 Bartlett Rd", "cat": "address-street-only", "at": [-72.02718, 43.33176], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "150 North St", "cat": "address-street-only", "at": [-71.4563, 43.00574], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "123 Stowell Road", "cat": "address-street-only", "at": [-71.84798, 42.78005], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "460 Joe English Road", "cat": "address-street-only", "at": [-71.67, 42.9323], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "3 Broadcrest Ln", "cat": "address-street-only", "at": [-71.51499, 42.75762], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "5 Blue Hill Ave", "cat": "address-street-only", "at": [-71.49034, 42.77063], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "543 Chester Turnpike", "cat": "address-street-only", "at": [-71.36857, 43.06015], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "8 Cherry Lane", "cat": "address-street-only", "at": [-70.95048, 43.16674], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "6 Smith Corner Rd", "cat": "address-street-only", "at": [-71.08397, 42.84148], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "63 Schaeffer Cir", "cat": "address-street-only", "at": [-71.40208, 42.70315], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "321 Briar Hill Rd", "cat": "address-street-only", "at": [-71.67195, 43.20045], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "69 Electric St", "cat": "address-street-only", "at": [-71.49349, 42.99543], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "1309 Hopkinton Rd", "cat": "address-street-only", "at": [-71.65057, 43.18871], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "418 Easton Valley Rd", "cat": "address-street-only", "at": [-71.77438, 44.16083], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "34 Terry St", "cat": "address-street-only", "at": [-71.48351, 42.77942], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "7 White Rd", "cat": "address-street-only", "at": [-72.0063, 42.81792], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "6 Radcliffe Drive", "cat": "address-street-only", "at": [-71.28406, 42.74091], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "64 Talent Road", "cat": "address-street-only", "at": [-71.45384, 42.82156], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "504 Old Rochester Rd", "cat": "address-street-only", "at": [-70.92417, 43.25756], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "46 Hermit Road", "cat": "address-street-only", "at": [-71.21516, 43.549], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "62 Sutters Cir", "cat": "address-street-only", "at": [-71.63872, 43.82093], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "8 Percy Drive", "cat": "address-street-only", "at": [-71.19205, 43.60813], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "34 Beach Plain Road", "cat": "address-street-only", "at": [-71.11467, 42.94754], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "109 River St", "cat": "address-street-only", "at": [-72.02796, 42.80902], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "1130 Turkey St", "cat": "address-street-only", "at": [-71.21177, 43.85178], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "380 Arah St", "cat": "address-street-only", "at": [-71.4536, 43.02223], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "37 Grimes Cottage Road", "cat": "address-street-only", "at": [-71.95516, 43.15676], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "1003 Long Street", "cat": "address-street-only", "at": [-71.71681, 43.32978], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "5 Fisher Drive", "cat": "address-street-only", "at": [-71.06035, 43.04955], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "12 Pine Rd", "cat": "address-street-only", "at": [-70.8233, 42.96476], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "415 Stage Rd", "cat": "address-street-only", "at": [-71.32434, 43.39143], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "139-141 Rumford St", "cat": "address-street-only", "at": [-71.54877, 43.21306], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "4-52 Summit Rd.", "cat": "address-street-only", "at": [-72.321, 42.94747], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "6 Gonet Dr", "cat": "address-street-only", "at": [-70.92052, 43.0859], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "56 Rocky Pond Rd", "cat": "address-street-only", "at": [-71.63769, 42.74752], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "1962 Elm St", "cat": "address-street-only", "at": [-71.46603, 43.00778], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "141 Laurel St", "cat": "address-street-only", "at": [-71.45591, 42.9885], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "31 St Lazare St", "cat": "address-street-only", "at": [-71.4517, 42.7485], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "501 Brackett Road (#8)", "cat": "address-street-only", "at": [-71.00648, 43.5468], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "65 Curtis Commons Cir", "cat": "address-street-only", "at": [-71.6536, 42.82209], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "20 Partridgeberry Ln", "cat": "address-street-only", "at": [-72.29809, 42.87864], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "2-3 Mountainview Rd", "cat": "address-street-only", "at": [-71.17279, 44.12669], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "44 Spring St", "cat": "address-street-only", "at": [-71.46377, 43.52942], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "27 Liberty Avenue", "cat": "address-street-only", "at": [-71.64513, 43.45401], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "355 Young Rd", "cat": "address-street-only", "at": [-71.05065, 43.19583], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "61 Rangers Dr", "cat": "address-street-only", "at": [-71.40122, 42.77889], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "9030 Island Pond Rd", "cat": "address-street-only", "at": [-71.41697, 42.97277], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "106 Esker Rd", "cat": "address-street-only", "at": [-70.80739, 42.93273], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "27 Wentworth Ln", "cat": "address-street-only", "at": [-71.34046, 42.91666], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "80 Hemlock Dr", "cat": "address-street-only", "at": [-71.41001, 43.45228], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "69 Worcester Island Rd", "cat": "address-street-only", "at": [-71.20243, 43.56196], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "59 Winchester Way", "cat": "address-street-only", "at": [-71.33477, 42.94624], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "318 Chase Road", "cat": "address-street-only", "at": [-71.37317, 43.8855], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "730 North St", "cat": "address-street-only", "at": [-72.01324, 42.86144], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "217 Parker Mountain Rd", "cat": "address-street-only", "at": [-71.08163, 43.24126], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "40 Valleyview Dr", "cat": "address-street-only", "at": [-71.52347, 42.87324], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "02469 White Mt Hwy", "cat": "address-street-only", "at": [-71.12366, 44.04719], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "8 Betty Lane", "cat": "address-street-only", "at": [-71.52501, 43.16225], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "14 Hay Hill Road", "cat": "address-street-only", "at": [-71.61395, 44.05927], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "127 Lois St", "cat": "address-street-only", "at": [-71.43238, 42.96572], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "114 Raymond Road", "cat": "address-street-only", "at": [-71.12155, 43.08998], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "277 Little Tooky Rd", "cat": "address-street-only", "at": [-71.70325, 43.22874], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "138 Dundee Rd", "cat": "address-street-only", "at": [-71.14484, 44.11061], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "508 N State St", "cat": "address-street-only", "at": [-71.57068, 43.24478], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "98 Perkins Road", "cat": "address-street-only", "at": [-70.7682, 42.9878], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "1003 Dick Brown Rd", "cat": "address-street-only", "at": [-71.71824, 43.66565], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "184 Pine Street", "cat": "address-street-only", "at": [-71.10109, 42.91678], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "57-59 Cross Rd", "cat": "address-street-only", "at": [-70.98502, 43.35388], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "5 Michelle Dr", "cat": "address-street-only", "at": [-71.50169, 42.72887], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "58 Kearsarge Rd", "cat": "address-street-only", "at": [-71.96151, 43.41917], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "10 Wentworth St", "cat": "address-street-only", "at": [-71.4531, 42.74512], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "318 Smyth Rd", "cat": "address-street-only", "at": [-71.44594, 43.00651], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "14 Jewel Ct", "cat": "address-street-only", "at": [-71.40554, 42.86536], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "24 Tanager Wy", "cat": "address-street-only", "at": [-71.42961, 42.85612], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "453 Doetown Rd", "cat": "address-street-only", "at": [-71.7905, 43.86356], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "25 Fairmont St", "cat": "address-street-only", "at": [-71.46878, 43.54942], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "2136 Brushwood Rd", "cat": "address-street-only", "at": [-72.01497, 44.03325], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "58 School St", "cat": "address-street-only", "at": [-71.47191, 42.98318], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "1 Old Manchester Road", "cat": "address-street-only", "at": [-71.18443, 43.0368], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "22 Eaton Ave", "cat": "address-street-only", "at": [-71.92244, 43.00319], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "83 Putnam St", "cat": "address-street-only", "at": [-71.47678, 42.9905], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "2 Kathleen Dr", "cat": "address-street-only", "at": [-70.95611, 42.96707], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "21 Bristol Way", "cat": "address-street-only", "at": [-71.44844, 42.87592], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "171 Beechwood Lane", "cat": "address-street-only", "at": [-71.74652, 44.18227], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "606 Broad St", "cat": "address-street-only", "at": [-71.52587, 42.74715], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "30 School St", "cat": "address-street-only", "at": [-71.47022, 43.5517], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "61 Great Brook Rd", "cat": "address-street-only", "at": [-72.23216, 43.60488], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "18 Bow St", "cat": "address-street-only", "at": [-71.53931, 43.18653], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "3 Hillcrest Dr", "cat": "address-street-only", "at": [-70.89543, 42.92468], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "11 Rollins Farm Drive", "cat": "address-street-only", "at": [-70.88944, 42.98674], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "209 Jennison Rd", "cat": "address-street-only", "at": [-71.67684, 42.86227], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "2954 Eaton Rd", "cat": "address-street-only", "at": [-71.08773, 43.8769], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "1934 Chocorua Mountain Hi", "cat": "address-street-only", "at": [-71.22141, 43.92215], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "25 Hillside Dr", "cat": "address-street-only", "at": [-71.54654, 42.7279], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "112 Wellington Dr", "cat": "address-street-only", "at": [-72.4051, 42.90997], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "34 Clark Av", "cat": "address-street-only", "at": [-71.45463, 43.55474], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "84 Naticook Rd", "cat": "address-street-only", "at": [-71.5254, 42.82664], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "122 Metcalf Road", "cat": "address-street-only", "at": [-71.51719, 43.78647], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "12 Wright Rd", "cat": "address-street-only", "at": [-71.55579, 42.74074], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "16 Comac Road", "cat": "address-street-only", "at": [-71.05748, 43.0695], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "21 Eidelweiss Drive", "cat": "address-street-only", "at": [-71.14166, 43.93412], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "46 Hawthorne Rd", "cat": "address-street-only", "at": [-71.33062, 42.81749], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "183 Lees Mill Road", "cat": "address-street-only", "at": [-71.39083, 43.73671], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "10 Sargents Ave", "cat": "address-street-only", "at": [-71.47573, 42.76979], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "22 David Dr", "cat": "address-street-only", "at": [-71.65839, 42.82303], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "38 Vine St", "cat": "address-street-only", "at": [-71.46904, 42.75782], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "35 Sanderson Dr", "cat": "address-street-only", "at": [-70.77271, 43.06411], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "141 Exeter Rd", "cat": "address-street-only", "at": [-70.94405, 43.02755], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "26 Shepherd Lane", "cat": "address-street-only", "at": [-71.12273, 43.04357], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "56 Silver Brook Rd", "cat": "address-street-only", "at": [-71.24586, 42.74821], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "187 Holt Av", "cat": "address-street-only", "at": [-71.41938, 42.97992], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "117 Tirrell Hill Rd", "cat": "address-street-only", "at": [-71.53422, 43.0289], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "122 Packers Falls Road", "cat": "address-street-only", "at": [-70.94848, 43.09392], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "905 Elm St", "cat": "address-street-only", "at": [-71.72024, 42.84081], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "33 Canterbury Shore Dr", "cat": "address-street-only", "at": [-71.48217, 43.39993], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "20 Nathan Hale Ln", "cat": "address-street-only", "at": [-71.5238, 42.85149], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "12 Town Farm Rd", "cat": "address-street-only", "at": [-71.62503, 43.75636], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "30 Tj Gamester Ave", "cat": "address-street-only", "at": [-70.77174, 43.03472], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "18 Bourn Ave", "cat": "address-street-only", "at": [-70.83945, 42.94829], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "35 Melendy Rd", "cat": "address-street-only", "at": [-71.42575, 42.76012], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "10 Mountain Rd Ext", "cat": "address-street-only", "at": [-71.18765, 43.13218], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "238 Back Ashuelot Rd.", "cat": "address-street-only", "at": [-72.41392, 42.76942], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "6 Kessler Way", "cat": "address-street-only", "at": [-71.0844, 43.21506], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "0267 Rattlesnake Hill Rd", "cat": "address-street-only", "at": [-71.35032, 42.95934], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "6 Olde English Ln", "cat": "address-street-only", "at": [-71.41902, 43.54279], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "697 Tenney Mountain Hy", "cat": "address-street-only", "at": [-71.74441, 43.77017], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "32 Stevens Dr", "cat": "address-street-only", "at": [-71.52557, 43.21446], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "46 Patten Hill Road", "cat": "address-street-only", "at": [-71.34075, 43.65091], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "372 Poocham Road", "cat": "address-street-only", "at": [-72.47694, 42.94023], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "51 River Street", "cat": "address-street-only", "at": [-71.75742, 44.23184], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "7 Almeda Lane", "cat": "address-street-only", "at": [-71.50324, 43.08458], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "9 Valley St", "cat": "address-street-only", "at": [-71.33432, 42.87348], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "34 Church St", "cat": "address-street-only", "at": [-72.4199, 42.90466], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "25 Tarbell Rd", "cat": "address-street-only", "at": [-71.94985, 42.90213], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "0039 Hunting Road", "cat": "address-street-only", "at": [-71.33402, 42.98116], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "235 Locust Ln", "cat": "address-street-only", "at": [-71.82919, 43.16824], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "7 Dayton Dr", "cat": "address-street-only", "at": [-72.28563, 43.69316], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "38 Stark St", "cat": "address-street-only", "at": [-71.47028, 42.77355], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "16 Hunters Run", "cat": "address-street-only", "at": [-70.78008, 43.00713], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "36 Witham Road", "cat": "address-street-only", "at": [-71.1193, 43.02495], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "11 Brackenwood Dr", "cat": "address-street-only", "at": [-71.46449, 42.73134], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "23 Winni Park Rd", "cat": "address-street-only", "at": [-71.52679, 43.5442], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "16 Nutmeadow Ln", "cat": "address-street-only", "at": [-71.22973, 42.90808], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "15 Main Street", "cat": "address-street-only", "at": [-72.26308, 43.04772], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "7 Woodbury St", "cat": "address-street-only", "at": [-71.19005, 42.77944], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "9 Lemon St", "cat": "address-street-only", "at": [-71.46422, 42.76537], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "127 Mont Vernon Rd", "cat": "address-street-only", "at": [-71.65774, 42.84179], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "25 Cottage St.", "cat": "address-street-only", "at": [-72.27509, 42.94097], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "9 Lincoln St", "cat": "address-street-only", "at": [-70.97154, 43.29911], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "119 Foggs Ridge Rd", "cat": "address-street-only", "at": [-71.04016, 43.66199], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "3 Abbey Ln", "cat": "address-street-only", "at": [-71.4927, 43.66329], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "0052 Lilak Drive", "cat": "address-street-only", "at": [-71.3023, 42.98151], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "181 Grove St", "cat": "address-street-only", "at": [-71.76291, 44.30253], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "29 Logging Hill Road", "cat": "address-street-only", "at": [-71.53479, 43.16226], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "350 Edgewater Dr", "cat": "address-street-only", "at": [-71.43143, 43.61646], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "56 Pleasant St", "cat": "address-street-only", "at": [-71.23234, 42.77523], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "6 Crane Crossing Rd", "cat": "address-street-only", "at": [-71.06731, 42.86619], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "104 Patricia Ln", "cat": "address-street-only", "at": [-71.44412, 43.01524], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "185 Elm St", "cat": "address-street-only", "at": [-71.66536, 42.83888], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "4 Acton St", "cat": "address-street-only", "at": [-71.46896, 42.74703], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "249 Old Homestead Hwy", "cat": "address-street-only", "at": [-72.27014, 42.77313], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "180 Pierce Rd", "cat": "address-street-only", "at": [-72.04179, 42.89287], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "29 Morrison Rd", "cat": "address-street-only", "at": [-71.29164, 42.83673], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "50 Cota Rd", "cat": "address-street-only", "at": [-71.51252, 42.86244], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "37 Stonehenge Rd", "cat": "address-street-only", "at": [-71.37572, 42.89917], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "29 Maidstone Dr", "cat": "address-street-only", "at": [-71.53086, 42.87485], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "72 Winnicutt Road", "cat": "address-street-only", "at": [-70.89556, 43.01887], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "63 Elm St", "cat": "address-street-only", "at": [-71.6566, 42.83592], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "6 Leavitt Rd", "cat": "address-street-only", "at": [-70.82037, 42.93763], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "37 Old Barn Rd", "cat": "address-street-only", "at": [-71.45207, 43.64226], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "18 Sheldon Rd", "cat": "address-street-only", "at": [-71.22899, 42.89964], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "45 Carol Ave", "cat": "address-street-only", "at": [-71.18493, 42.74278], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "5 Oakridge Rd", "cat": "address-street-only", "at": [-71.18458, 42.91275], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "4 Tall Pine Cir", "cat": "address-street-only", "at": [-71.4859, 42.70647], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "13R Pelican Cir", "cat": "address-street-only", "at": [-71.31973, 42.86784], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "149 Rock Strain Dr", "cat": "address-street-only", "at": [-71.7824, 44.31553], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "98 Spring Rd", "cat": "address-street-only", "at": [-71.57293, 42.85142], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "11 Oak St", "cat": "address-street-only", "at": [-71.46562, 42.75512], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "15 Manor Drive", "cat": "address-street-only", "at": [-70.72613, 43.03001], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "117 Rockingham Rd", "cat": "address-street-only", "at": [-71.2564, 42.83285], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "1352 Hooksett Road", "cat": "address-street-only", "at": [-71.44406, 43.06021], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "80 Hedding Road", "cat": "address-street-only", "at": [-71.03992, 43.0531], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "96 Churchill Road", "cat": "address-street-only", "at": [-71.1646, 43.58387], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "34 Sebbins Pond Dr", "cat": "address-street-only", "at": [-71.47477, 42.93225], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "20 Sandy Beach Rd", "cat": "address-street-only", "at": [-71.20376, 42.8251], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "80 Nashua Rd", "cat": "address-street-only", "at": [-71.35435, 42.86024], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "3 Garnet St", "cat": "address-street-only", "at": [-72.23189, 43.62928], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "14 Atlantic Ave", "cat": "address-street-only", "at": [-70.81146, 42.90233], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "33 Pine St", "cat": "address-street-only", "at": [-71.46564, 43.52366], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "130 Stewart Dr", "cat": "address-street-only", "at": [-71.80783, 43.86756], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "17 Shady Ln", "cat": "address-street-only", "at": [-70.87147, 43.16343], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "162 Fairgrounds Rd", "cat": "address-street-only", "at": [-71.69951, 43.77433], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "68 Grenier Road", "cat": "address-street-only", "at": [-71.03982, 43.64223], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "71 Intervale Avenue", "cat": "address-street-only", "at": [-71.13539, 43.80896], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "7 Steeple Street", "cat": "address-street-only", "at": [-70.98939, 43.40955], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "113 Pondview Road", "cat": "address-street-only", "at": [-71.71448, 43.07231], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "5 Cataldo Rd", "cat": "address-street-only", "at": [-71.50258, 43.64449], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "18 Maple Ave", "cat": "address-street-only", "at": [-71.43994, 42.76086], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "129 Maple St", "cat": "address-street-only", "at": [-70.88209, 43.25767], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "7 Ash Brook Rd.", "cat": "address-street-only", "at": [-72.30518, 42.92518], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "34 Main Street", "cat": "address-street-only", "at": [-71.46167, 43.0915], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "18 Weymouth Rd", "cat": "address-street-only", "at": [-71.92226, 44.27919], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "31 Bulova Dr", "cat": "address-street-only", "at": [-71.43905, 42.72942], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "77 Easterly Road", "cat": "address-street-only", "at": [-71.61238, 44.06508], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "137 Bridge Road", "cat": "address-street-only", "at": [-71.83783, 43.42908], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "41 Friar Tuck Way", "cat": "address-street-only", "at": [-71.15664, 43.54579], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "31 Winwood Drive", "cat": "address-street-only", "at": [-71.22228, 43.37029], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "116 Dutton Road", "cat": "address-street-only", "at": [-71.28323, 42.71619], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "112 Main Street", "cat": "address-street-only", "at": [-71.15161, 42.99881], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "3 Clearview Drive", "cat": "address-street-only", "at": [-71.50668, 43.14138], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "20 Market St", "cat": "address-street-only", "at": [-70.86437, 43.26517], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "59 Paul Hill Rd", "cat": "address-street-only", "at": [-71.06661, 43.8967], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "31 Winslow Farm Rd", "cat": "address-street-only", "at": [-71.41291, 42.70088], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "1269 Main St", "cat": "address-street-only", "at": [-71.97219, 43.60068], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "1L Lawrence Rd", "cat": "address-street-only", "at": [-71.28702, 42.86382], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "44 Elk Dr", "cat": "address-street-only", "at": [-71.55693, 42.91833], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "125 Maple St", "cat": "address-street-only", "at": [-70.88155, 43.25815], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "84 Mack Hill Rd", "cat": "address-street-only", "at": [-71.63407, 42.88745], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "942 Murray Hill Road", "cat": "address-street-only", "at": [-71.79559, 43.54426], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "8 Lund Street", "cat": "address-street-only", "at": [-71.44128, 42.87115], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "3 Yeaton Lane", "cat": "address-street-only", "at": [-71.35862, 43.21108], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "98 Pleasant Drive", "cat": "address-street-only", "at": [-71.0911, 43.81907], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "18 Taylor St", "cat": "address-street-only", "at": [-71.45765, 42.74596], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "383 E High St", "cat": "address-street-only", "at": [-71.44662, 42.99441], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "166 Buttrick Rd", "cat": "address-street-only", "at": [-71.17039, 42.89445], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "523 Switch Road", "cat": "address-street-only", "at": [-72.05275, 43.68102], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "264 Mason St", "cat": "address-street-only", "at": [-71.48513, 42.99839], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "39 North St", "cat": "address-street-only", "at": [-71.64212, 42.84159], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "41 Marden Dr", "cat": "address-street-only", "at": [-71.59843, 43.86817], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "00427 River Rd", "cat": "address-street-only", "at": [-71.1478, 44.05729], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "2 Ox Bow Ln", "cat": "address-street-only", "at": [-70.89412, 43.22455], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "244 Seames Dr", "cat": "address-street-only", "at": [-71.44319, 42.96687], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "62 Wire Rd", "cat": "address-street-only", "at": [-71.50298, 42.8829], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "739 North St", "cat": "address-street-only", "at": [-72.01442, 42.86237], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "2 Eastview Drive", "cat": "address-street-only", "at": [-71.50293, 43.15702], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "9 Nathaniel Way", "cat": "address-street-only", "at": [-70.89666, 42.97187], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "104 Lake St", "cat": "address-street-only", "at": [-71.24118, 42.8058], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "12 Mason Avenue", "cat": "address-street-only", "at": [-71.49669, 43.07704], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "42 Marilyn Drive", "cat": "address-street-only", "at": [-71.49377, 43.50797], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "66 Gilcreast Rd", "cat": "address-street-only", "at": [-71.34914, 42.86582], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "3 Summer St", "cat": "address-street-only", "at": [-71.94909, 42.87828], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "18 Thomsen Rd", "cat": "address-street-only", "at": [-70.82241, 42.9404], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "9 Beechwoods At Interv", "cat": "address-street-only", "at": [-71.15247, 44.10724], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "60 West Broadway", "cat": "address-street-only", "at": [-71.32936, 42.87842], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "276 Moultonboro Neck Rd", "cat": "address-street-only", "at": [-71.41558, 43.71086], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "57 Pennichuck St", "cat": "address-street-only", "at": [-71.465, 42.79309], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "46 Airport Rd", "cat": "address-street-only", "at": [-71.51286, 43.20779], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "00136 Merrill Dr", "cat": "address-street-only", "at": [-71.14819, 44.03998], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "47 Beverly Dr", "cat": "address-street-only", "at": [-71.21076, 42.90718], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "4 Wells Ave", "cat": "address-street-only", "at": [-71.1969, 42.7984], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "38 Glen Rd", "cat": "address-street-only", "at": [-72.14045, 43.61515], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "7 Wheaton Dr", "cat": "address-street-only", "at": [-71.50409, 42.77426], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "55 Orchard Av", "cat": "address-street-only", "at": [-71.42649, 42.98174], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "281 Plummer Hill Rd", "cat": "address-street-only", "at": [-71.75228, 43.1598], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "326 Valley Rd", "cat": "address-street-only", "at": [-72.39895, 43.10891], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "161 Milton Rd", "cat": "address-street-only", "at": [-70.9743, 43.35219], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "410 Portland St", "cat": "address-street-only", "at": [-70.96707, 43.30874], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "10 Centre Rd", "cat": "address-street-only", "at": [-70.85182, 43.24723], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "19 Spring Av", "cat": "address-street-only", "at": [-71.13463, 44.08348], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "802 Chases Grove", "cat": "address-street-only", "at": [-71.21777, 42.86296], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "32 Farley St", "cat": "address-street-only", "at": [-71.47126, 42.77509], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "18 Wentworth Dr", "cat": "address-street-only", "at": [-71.55742, 42.90814], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "31 Reservoir Rd", "cat": "address-street-only", "at": [-72.26201, 43.71934], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "1725 Route 16", "cat": "address-street-only", "at": [-71.1742, 43.78784], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "119 North Rd", "cat": "address-street-only", "at": [-71.79397, 43.61459], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "52 A&B Moonshadow Drive", "cat": "address-street-only", "at": [-71.34744, 42.69904], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "21 Beechwood Ave", "cat": "address-street-only", "at": [-71.51462, 43.53403], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "46 Bonnies Way", "cat": "address-street-only", "at": [-71.16826, 42.88419], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "53 Dam Road", "cat": "address-street-only", "at": [-71.94721, 43.11252], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "105 Bartlett St", "cat": "address-street-only", "at": [-70.76673, 43.07523], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "3 Colleny Dr", "cat": "address-street-only", "at": [-71.54482, 42.90337], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "72 Dutton Road", "cat": "address-street-only", "at": [-71.29514, 42.71977], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "00620 Grandview Rd", "cat": "address-street-only", "at": [-71.14969, 44.00359], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "2 Burlington Rd", "cat": "address-street-only", "at": [-71.51785, 42.7319], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "11 Nottingham Dr", "cat": "address-street-only", "at": [-71.48113, 42.7323], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "15 Gary Ln", "cat": "address-street-only", "at": [-70.95596, 42.968], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "16 Millbrook Dr", "cat": "address-street-only", "at": [-71.49921, 42.74044], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "34 New Searles Rd", "cat": "address-street-only", "at": [-71.48, 42.71962], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "24 Pine St", "cat": "address-street-only", "at": [-70.87419, 42.89003], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "3 Fairview Dr", "cat": "address-street-only", "at": [-70.7842, 43.08188], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "36 Hobbs Rd", "cat": "address-street-only", "at": [-70.82474, 42.94039], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "26 Esterbrook Dr", "cat": "address-street-only", "at": [-72.11324, 43.61375], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "491 Sand Rd", "cat": "address-street-only", "at": [-72.00203, 44.06806], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "66 Hackett Hill Road", "cat": "address-street-only", "at": [-71.47914, 43.07966], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "28 Shore Dr", "cat": "address-street-only", "at": [-71.21691, 43.2138], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "3 Oakland Ave", "cat": "address-street-only", "at": [-71.37471, 43.564], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "12 Mort Ave.", "cat": "address-street-only", "at": [-72.28365, 42.94625], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "98 Ashworth Ave", "cat": "address-street-only", "at": [-70.81365, 42.90762], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "33 North Shore Rd", "cat": "address-street-only", "at": [-71.16975, 43.49236], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "40 Russell St", "cat": "address-street-only", "at": [-71.69011, 43.75338], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "104 Oakmont Rd", "cat": "address-street-only", "at": [-71.99553, 43.40772], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "5 Riesling Pl", "cat": "address-street-only", "at": [-71.49523, 42.73024], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "40 Colby Road", "cat": "address-street-only", "at": [-71.68242, 43.04827], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "34 Maple Ridge Rd", "cat": "address-street-only", "at": [-70.90579, 42.89814], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "55 Mill Rd", "cat": "address-street-only", "at": [-70.81934, 42.96168], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "40 Emerson Drive", "cat": "address-street-only", "at": [-71.2484, 43.38682], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "43 Parklane Rd", "cat": "address-street-only", "at": [-71.15734, 42.88239], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "30 Country Pond Road", "cat": "address-street-only", "at": [-71.06714, 42.87662], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "471 Boston Post Rd", "cat": "address-street-only", "at": [-71.56926, 42.81449], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "566 Province Lake Road", "cat": "address-street-only", "at": [-71.00714, 43.77372], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "218 Scenic Dr", "cat": "address-street-only", "at": [-71.35993, 43.57451], "km": 0.3, "src": "openaddresses-nh", "county": "Belknap", "top": 5}
+{"q": "47 Kimball Drive", "cat": "address-street-only", "at": [-71.45767, 43.04289], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "298 Granite St", "cat": "address-street-only", "at": [-71.47258, 42.9838], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "9 Melody Park Rd", "cat": "address-street-only", "at": [-71.25155, 43.68937], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "00306 Transvale Rd", "cat": "address-street-only", "at": [-71.11879, 44.00577], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "121 Meadow St", "cat": "address-street-only", "at": [-71.68286, 44.27659], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "50 Boston Harbor Rd", "cat": "address-street-only", "at": [-70.8373, 43.12588], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "72 Stratham Heights Rd", "cat": "address-street-only", "at": [-70.90882, 42.98667], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "257 High Range Rd", "cat": "address-street-only", "at": [-71.40781, 42.88471], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "100 Toltec Point Road", "cat": "address-street-only", "at": [-71.40172, 43.71989], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "16 Gary Dr", "cat": "address-street-only", "at": [-71.35788, 42.87786], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "1147 Franklin Pierce Hwy", "cat": "address-street-only", "at": [-71.04282, 43.22163], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "55 Page Rd", "cat": "address-street-only", "at": [-72.02468, 43.39589], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "30 Black Oak Dr", "cat": "address-street-only", "at": [-71.59294, 42.71551], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "5 Zoe Lane", "cat": "address-street-only", "at": [-71.05157, 42.8532], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "00600 White Mt Hwy", "cat": "address-street-only", "at": [-71.11166, 43.99483], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "121 Twist Hill Road", "cat": "address-street-only", "at": [-71.53661, 43.08301], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "92 Lyndeborough Road", "cat": "address-street-only", "at": [-71.70946, 42.95956], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "39 Gordon Dr", "cat": "address-street-only", "at": [-71.36324, 42.88708], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "2 Minuteman Av", "cat": "address-street-only", "at": [-71.52161, 42.8656], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "61 Chamberlain St", "cat": "address-street-only", "at": [-70.9593, 43.30601], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "250 Elgin Av", "cat": "address-street-only", "at": [-71.47531, 43.03057], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "12 Monadnock Ln", "cat": "address-street-only", "at": [-71.48828, 42.90841], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "53 Route 103A", "cat": "address-street-only", "at": [-72.03396, 43.32453], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "24 Wright Rd", "cat": "address-street-only", "at": [-71.26648, 42.9046], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "145 Scrabble Rd", "cat": "address-street-only", "at": [-71.07762, 42.99695], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "437 Patten Hill Rd", "cat": "address-street-only", "at": [-71.26643, 43.03429], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "55 McKean St", "cat": "address-street-only", "at": [-71.449, 42.75535], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "1 Treaty Court", "cat": "address-street-only", "at": [-71.16982, 42.96055], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "1283 Smyth Road", "cat": "address-street-only", "at": [-71.41391, 43.0243], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "59 Oak Circle", "cat": "address-street-only", "at": [-72.36559, 42.83454], "km": 0.3, "src": "openaddresses-nh", "county": "Cheshire", "top": 5}
+{"q": "28 Flat Rock Bridge Rd", "cat": "address-street-only", "at": [-70.96984, 43.34033], "km": 0.3, "src": "openaddresses-nh", "county": "Strafford", "top": 5}
+{"q": "73 Lebanon St", "cat": "address-street-only", "at": [-72.27932, 43.69438], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "50 Chestnut St", "cat": "address-street-only", "at": [-71.46814, 42.75798], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "43 Noon's Quarry Rd", "cat": "address-street-only", "at": [-71.67424, 42.80408], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "4 Spencer Ave", "cat": "address-street-only", "at": [-71.2112, 42.7516], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "66 Prospect St", "cat": "address-street-only", "at": [-71.737, 43.58815], "km": 0.3, "src": "openaddresses-nh", "county": "Grafton", "top": 5}
+{"q": "14-16 Holly St", "cat": "address-street-only", "at": [-71.5334, 43.18938], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "820 West Hollis St", "cat": "address-street-only", "at": [-71.52308, 42.73416], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "30 Dogwood Terrace", "cat": "address-street-only", "at": [-71.46883, 43.25977], "km": 0.3, "src": "openaddresses-nh", "county": "Merrimack", "top": 5}
+{"q": "4 Barker Rd", "cat": "address-street-only", "at": [-71.35322, 42.79381], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "175 Boynton St", "cat": "address-street-only", "at": [-71.48497, 42.97185], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}
+{"q": "18 South St", "cat": "address-street-only", "at": [-70.94457, 42.97908], "km": 0.3, "src": "openaddresses-nh", "county": "Rockingham", "top": 5}
+{"q": "17 Bridge Street", "cat": "address-street-only", "at": [-71.02386, 43.49293], "km": 0.3, "src": "openaddresses-nh", "county": "Carroll", "top": 5}
+{"q": "56 King St", "cat": "address-street-only", "at": [-71.44919, 42.75373], "km": 0.3, "src": "openaddresses-nh", "county": "Hillsborough", "top": 5}

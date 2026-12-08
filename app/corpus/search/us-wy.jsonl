@@ -1,0 +1,880 @@
+{"q": "139 Soda Springs Dr, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.68758, 43.5299], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "6 Roaring River Dr, Dubois", "cat": "address", "at": [-109.95837, 43.68228], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "116 mercantile dubois wy 82513", "cat": "address-typed", "at": [-109.63262, 43.53578], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "19 Porcupine Cir", "cat": "address-street-only", "at": [-109.78583, 43.57228], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "3915 Hwy 26, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.90391, 43.63343], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "302 Westview Dr, Dubois", "cat": "address", "at": [-109.66846, 43.55636], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "120 e ramshorn st dubois wy 82513", "cat": "address-typed", "at": [-109.63161, 43.53386], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "18 River Park Dr", "cat": "address-street-only", "at": [-109.53676, 43.50279], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "24 Paintbrush Dr, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.95091, 43.67424], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "45 Porcupine Dr, Dubois", "cat": "address", "at": [-109.78996, 43.57336], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "114 hough dubois wy 82513", "cat": "address-typed", "at": [-109.62812, 43.53562], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "208A E St", "cat": "address-street-only", "at": [-109.64426, 43.54002], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "142 Soda Springs Dr, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.68779, 43.52858], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "5067 Hwy 26, Dubois", "cat": "address", "at": [-109.71422, 43.5686], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "120 deer haven dr dubois wy 82513", "cat": "address-typed", "at": [-109.6621, 43.55031], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1313 Rhoades St", "cat": "address-street-only", "at": [-109.65747, 43.54056], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "1 Absaroka Ct, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.61548, 43.52766], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "701 W Ramshorn St, Dubois", "cat": "address", "at": [-109.64208, 43.53619], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "4 absaroka ct dubois wy 82513", "cat": "address-typed", "at": [-109.61477, 43.52736], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "6268 Hwy 26", "cat": "address-street-only", "at": [-109.51541, 43.4896], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "133 Soda Springs Dr, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.68647, 43.52949], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "26 Trudys Rd, Dubois", "cat": "address", "at": [-109.81825, 43.5693], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "7049 hwy 26 dubois wy 82513", "cat": "address-typed", "at": [-109.42233, 43.41227], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "5726 Hwy 26", "cat": "address-street-only", "at": [-109.60377, 43.51842], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "250 Union Pass Rd, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.79883, 43.58267], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "3 Red Hills Rd, Dubois", "cat": "address", "at": [-109.5312, 43.49806], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "407 n 1 st dubois wy 82513", "cat": "address-typed", "at": [-109.63048, 43.53883], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "209 Mercantile", "cat": "address-street-only", "at": [-109.63179, 43.53695], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "4 Mason Ct, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.58929, 43.5226], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "6 Spring Mountain Ct, Dubois", "cat": "address", "at": [-109.59966, 43.52668], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "39 spruce creek ct dubois wy 82513", "cat": "address-typed", "at": [-109.71314, 43.52741], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "15 Paintbrush Dr", "cat": "address-street-only", "at": [-109.95212, 43.67297], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "405 Clendenning, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.6272, 43.53596], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1203 W Ramshorn St, Dubois", "cat": "address", "at": [-109.65018, 43.53867], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "32 quaker ct dubois wy 82513", "cat": "address-typed", "at": [-109.79859, 43.57854], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "266 Ramshorn Ranch Rd", "cat": "address-street-only", "at": [-109.76302, 43.67767], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "5718 Hwy 26, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.60524, 43.51975], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "71 Boondoggle Dr, Dubois", "cat": "address", "at": [-109.79993, 43.59808], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "504 n 1 st dubois wy 82513", "cat": "address-typed", "at": [-109.6311, 43.53951], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "634 S 1 St", "cat": "address-street-only", "at": [-109.62149, 43.52832], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "10 Heather Ln, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.71707, 43.56833], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "28 Quaker Ct, Dubois", "cat": "address", "at": [-109.79736, 43.5787], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "3940 hwy 26 dubois wy 82513", "cat": "address-typed", "at": [-109.90162, 43.63441], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "10 Spruce Creek Ct", "cat": "address-street-only", "at": [-109.70582, 43.52642], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "202 E St, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.64466, 43.53956], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "13 Carriage Ln, Dubois", "cat": "address", "at": [-109.94932, 43.67019], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "20 red creek ln dubois wy 82513", "cat": "address-typed", "at": [-109.42406, 43.40995], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "90 Porcupine Dr", "cat": "address-street-only", "at": [-109.78785, 43.57058], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "7038 Hwy 26, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.42366, 43.41383], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "306 Westview Dr, Dubois", "cat": "address", "at": [-109.6675, 43.55662], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "60 fir rd dubois wy 82513", "cat": "address-typed", "at": [-109.82313, 43.57999], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "142 Porcupine Dr", "cat": "address-street-only", "at": [-109.78597, 43.57623], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "406 Roosevelt, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.62715, 43.53941], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "18 Chimney Ln, Dubois", "cat": "address", "at": [-109.70272, 43.56088], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "209 hays dubois wy 82513", "cat": "address-typed", "at": [-109.62967, 43.53802], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "116 Welty St", "cat": "address-street-only", "at": [-109.63147, 43.53295], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "602 3 St, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.6343, 43.52752], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "107 N 1 St, Dubois", "cat": "address", "at": [-109.63059, 43.53509], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "706 w ramshorn st dubois wy 82513", "cat": "address-typed", "at": [-109.64157, 43.53702], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "62 Bald Mountain Rd", "cat": "address-street-only", "at": [-109.70224, 43.55528], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "18 Crowheart Ln, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.42163, 43.40987], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "13 Heather Ln, Dubois", "cat": "address", "at": [-109.719, 43.56758], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "407 lincoln dubois wy 82513", "cat": "address-typed", "at": [-109.6268, 43.53996], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1424 Warm Springs Dr", "cat": "address-street-only", "at": [-109.66448, 43.54767], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "32 Fir Rd, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.81445, 43.58004], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "5912 Hwy 26, Dubois", "cat": "address", "at": [-109.57394, 43.51618], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "9 wells dr dubois wy 82513", "cat": "address-typed", "at": [-109.69728, 43.55856], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "318 W Ramshorn St", "cat": "address-street-only", "at": [-109.63671, 43.53405], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "2 Crowheart Ln, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.41989, 43.41229], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "8 Riverview Ct, Dubois", "cat": "address", "at": [-109.59634, 43.51809], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "160 porcupine dr dubois wy 82513", "cat": "address-typed", "at": [-109.7785, 43.57454], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "38 Roaring River Dr", "cat": "address-street-only", "at": [-109.96455, 43.68794], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "115 Westview Dr, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.66777, 43.55267], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "134 W Dinwoody Lake Rd, Dubois", "cat": "address", "at": [-109.36585, 43.39987], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "34 wagon box ln dubois wy 82513", "cat": "address-typed", "at": [-109.71931, 43.56263], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "9 Pinion Ct", "cat": "address-street-only", "at": [-109.78898, 43.56815], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "26 Red Creek Ln, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.42388, 43.40927], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "32 Moose Dr, Dubois", "cat": "address", "at": [-109.63093, 43.58428], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "3062 ea ranch rd dubois wy 82513", "cat": "address-typed", "at": [-109.60122, 43.6243], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "31 Wagon Box Ln", "cat": "address-street-only", "at": [-109.72653, 43.56787], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "154 Fir Rd, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.81956, 43.56987], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "112A S 1 St, Dubois", "cat": "address", "at": [-109.63102, 43.5317], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "6238 hwy 26 dubois wy 82513", "cat": "address-typed", "at": [-109.52116, 43.49106], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "28 Spruce Ct", "cat": "address-street-only", "at": [-109.81075, 43.57562], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "33 Soda Springs Dr, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.68048, 43.53961], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "6 Spruce Ct, Dubois", "cat": "address", "at": [-109.81272, 43.57395], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "116 e ramshorn st dubois wy 82513", "cat": "address-typed", "at": [-109.63192, 43.53386], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "86 W Dinwoody Lake Rd", "cat": "address-street-only", "at": [-109.3663, 43.40962], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "58 Soda Springs Dr, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.68076, 43.53397], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1210 Mickel Dr, Dubois", "cat": "address", "at": [-109.65151, 43.53844], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "121 fir rd dubois wy 82513", "cat": "address-typed", "at": [-109.8225, 43.57201], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "405 Mercantile", "cat": "address-street-only", "at": [-109.63187, 43.5386], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "225 Welty St, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.63576, 43.5324], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "36 Stoney Point Rd, Dubois", "cat": "address", "at": [-109.74122, 43.57495], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "15 e pinnacle dr dubois wy 82513", "cat": "address-typed", "at": [-109.97634, 43.71826], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "11 Ponderosa Ct", "cat": "address-street-only", "at": [-109.60731, 43.52845], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "38 Water Gulch Tr, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.68256, 43.53943], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "412 Union Pass Rd, Dubois", "cat": "address", "at": [-109.81019, 43.5767], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "4127 hwy 26 dubois wy 82513", "cat": "address-typed", "at": [-109.86319, 43.62635], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "7 Mustang Dr", "cat": "address-street-only", "at": [-109.69543, 43.56097], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "4165 Hwy 26, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.85736, 43.62241], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "46 Wild Hog Dr, Dubois", "cat": "address", "at": [-109.91219, 43.64738], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "581 east fork rd dubois wy 82513", "cat": "address-typed", "at": [-109.46792, 43.54], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "40 Crooked Creek Rd", "cat": "address-street-only", "at": [-109.82732, 43.57811], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "504 Hough, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.62803, 43.53946], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "89 Union Pass Rd, Dubois", "cat": "address", "at": [-109.78919, 43.59343], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "17 open view dr dubois wy 82513", "cat": "address-typed", "at": [-109.8266, 43.5701], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "114 Barber", "cat": "address-street-only", "at": [-109.62662, 43.53559], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "611 W Ramshorn St, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.64135, 43.53592], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "309 Carson, Dubois", "cat": "address", "at": [-109.62887, 43.53787], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "183 bald mountain rd dubois wy 82513", "cat": "address-typed", "at": [-109.71574, 43.55436], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "112 Carson", "cat": "address-street-only", "at": [-109.62959, 43.53546], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "99 Birch, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.6325, 43.53034], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "12 Rocking Chair Rd, Dubois", "cat": "address", "at": [-109.72685, 43.57133], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "307 lincoln dubois wy 82513", "cat": "address-typed", "at": [-109.62804, 43.54], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "400 Hays", "cat": "address-street-only", "at": [-109.62743, 43.53837], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "45 Wind River Dr, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.80311, 43.60328], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "37 Roaring River Dr, Dubois", "cat": "address", "at": [-109.96233, 43.68592], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "112 westview dr dubois wy 82513", "cat": "address-typed", "at": [-109.6684, 43.55139], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "39 Geyser Creek Connection", "cat": "address-street-only", "at": [-109.70773, 43.52275], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "42 Wild Hog Dr, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.91175, 43.64769], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "509 Mercantile, Dubois", "cat": "address", "at": [-109.63189, 43.5399], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "3000 ea ranch rd dubois wy 82513", "cat": "address-typed", "at": [-109.6022, 43.62467], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "408 Carson", "cat": "address-street-only", "at": [-109.62955, 43.53877], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "17 Cedar Rd, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.81839, 43.57364], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "31 Gilliland Av, Dubois", "cat": "address", "at": [-109.61396, 43.52689], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "299 union pass rd dubois wy 82513", "cat": "address-typed", "at": [-109.79926, 43.58167], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "48 Open View Dr", "cat": "address-street-only", "at": [-109.83308, 43.57131], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "4135 Hwy 26, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.86842, 43.62373], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "20 Hough, Dubois", "cat": "address", "at": [-109.62812, 43.53391], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "304 harrison dr dubois wy 82513", "cat": "address-typed", "at": [-109.63922, 43.5305], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "47 Leseberg Av", "cat": "address-street-only", "at": [-109.60164, 43.52327], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "308 Carson, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.62954, 43.53785], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "31 Spruce Ct, Dubois", "cat": "address", "at": [-109.80907, 43.574], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "65 fir rd dubois wy 82513", "cat": "address-typed", "at": [-109.82101, 43.57815], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "130 Kelsey", "cat": "address-street-only", "at": [-109.64941, 43.53677], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "507 Mercantile, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.63195, 43.53974], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "200 Pony Creek Rd, Dubois", "cat": "address", "at": [-109.66076, 43.57037], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "50 wild hog dr dubois wy 82513", "cat": "address-typed", "at": [-109.91278, 43.64703], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "175 Porcupine Dr", "cat": "address-street-only", "at": [-109.77683, 43.57325], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "119 Deer Haven Dr, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.66144, 43.54999], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "43 Quaker Ln, Dubois", "cat": "address", "at": [-109.79273, 43.5726], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "510 meckem dubois wy 82513", "cat": "address-typed", "at": [-109.6384, 43.53613], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "24 Quaker Ln", "cat": "address-street-only", "at": [-109.79486, 43.57599], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "401 Miller Ln, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.63763, 43.53294], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "110 Fir Rd, Dubois", "cat": "address", "at": [-109.82066, 43.57314], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "303 valley view dr dubois wy 82513", "cat": "address-typed", "at": [-109.62506, 43.5313], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "32 Sylvan Wy", "cat": "address-street-only", "at": [-109.56665, 43.51751], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "1 Fish Hatchery Ct, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.58449, 43.50073], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "118 N 1 St, Dubois", "cat": "address", "at": [-109.63105, 43.53591], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "108 marciana dubois wy 82513", "cat": "address-typed", "at": [-109.63174, 43.53478], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "203 Barber", "cat": "address-street-only", "at": [-109.62596, 43.5365], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "30 Crowheart Ln, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.42106, 43.40756], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "77 W Dinwoody Lake Rd, Dubois", "cat": "address", "at": [-109.369, 43.41007], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "19 lookout ct dubois wy 82513", "cat": "address-typed", "at": [-109.79865, 43.57038], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "402 N 1 St", "cat": "address-street-only", "at": [-109.63103, 43.53836], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "100 Airport Rd, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.68806, 43.54897], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "22 Goldeneye Dr, Dubois", "cat": "address", "at": [-109.59207, 43.5206], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "15 heather ln dubois wy 82513", "cat": "address-typed", "at": [-109.72018, 43.56782], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "167 Fir Rd", "cat": "address-street-only", "at": [-109.82023, 43.57187], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "112 Timber Jack Joe & Tuffy, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.63382, 43.52998], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "25 Moose Dr, Dubois", "cat": "address", "at": [-109.63202, 43.58238], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "307 horse creek rd dubois wy 82513", "cat": "address-typed", "at": [-109.63387, 43.53779], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "508 Hough", "cat": "address-street-only", "at": [-109.62799, 43.53977], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "18 Moose Dr, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.63058, 43.58157], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "116 Barber, Dubois", "cat": "address", "at": [-109.62679, 43.53576], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "512 n 1 st dubois wy 82513", "cat": "address-typed", "at": [-109.63101, 43.54001], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "79 Spring Creek Tr", "cat": "address-street-only", "at": [-109.70254, 43.52305], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "2 Porcupine Cir, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.7869, 43.57099], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "49 Open View Dr, Dubois", "cat": "address", "at": [-109.83283, 43.57034], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "42 wind river dr dubois wy 82513", "cat": "address-typed", "at": [-109.80255, 43.60368], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "54 Spring Creek Tr", "cat": "address-street-only", "at": [-109.69814, 43.52521], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "1422 Fairview Dr, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.66368, 43.54836], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "11 Goldeneye Dr, Dubois", "cat": "address", "at": [-109.59202, 43.51914], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "608 carson dubois wy 82513", "cat": "address-typed", "at": [-109.62976, 43.54083], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "44 Roaring River Dr", "cat": "address-street-only", "at": [-109.96547, 43.68075], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "2111 E Ramshorn St, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.6297, 43.53353], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "2 Wind River Dr, Dubois", "cat": "address", "at": [-109.7974, 43.6036], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "19 spring creek tr dubois wy 82513", "cat": "address-typed", "at": [-109.6882, 43.5238], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "15 Bonnie Ln", "cat": "address-street-only", "at": [-109.60532, 43.52075], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "1515 W Ramshorn St, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.66766, 43.54741], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "24 Moose Dr, Dubois", "cat": "address", "at": [-109.63078, 43.58196], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "101 3 st dubois wy 82513", "cat": "address-typed", "at": [-109.6341, 43.5324], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "46 Wind River Dr", "cat": "address-street-only", "at": [-109.80218, 43.60314], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "65 Mustang Dr, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.68962, 43.56143], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "4 Lander Av, Dubois", "cat": "address", "at": [-109.63739, 43.53334], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "519 w ramshorn st dubois wy 82513", "cat": "address-typed", "at": [-109.64068, 43.5352], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "4623 Hwy 26", "cat": "address-street-only", "at": [-109.78568, 43.59922], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "59 Snowshoe Ct, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.77702, 43.57563], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "19 Fremont St, Dubois", "cat": "address", "at": [-109.64737, 43.5365], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "42 spruce creek ct dubois wy 82513", "cat": "address-typed", "at": [-109.71161, 43.52815], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "606 Mercantile", "cat": "address-street-only", "at": [-109.63242, 43.54064], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "10 Bighorn Ln, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.64496, 43.53729], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1504 Warm Springs Dr, Dubois", "cat": "address", "at": [-109.66651, 43.54799], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "44 crooked creek rd dubois wy 82513", "cat": "address-typed", "at": [-109.82724, 43.57857], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "44 Porcupine Dr", "cat": "address-street-only", "at": [-109.79193, 43.57308], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "405 Hough, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.62743, 43.53861], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1421 Stock Tr, Dubois", "cat": "address", "at": [-109.66368, 43.54147], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "5036 hwy 26 dubois wy 82513", "cat": "address-typed", "at": [-109.71744, 43.57253], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "35 Crooked Creek Rd", "cat": "address-street-only", "at": [-109.82816, 43.57696], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "506 Carson, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.6295, 43.53963], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "103 S 1 St, Dubois", "cat": "address", "at": [-109.63063, 43.53252], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "621 horse creek rd dubois wy 82513", "cat": "address-typed", "at": [-109.63265, 43.54419], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1 Aspen Dr", "cat": "address-street-only", "at": [-109.81462, 43.57597], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "117 Hough, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.62747, 43.53586], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "6246 Hwy 26, Dubois", "cat": "address", "at": [-109.51956, 43.49049], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "195 soda springs dr dubois wy 82513", "cat": "address-typed", "at": [-109.69837, 43.52772], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "113 Mercantile", "cat": "address-street-only", "at": [-109.63196, 43.53564], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "1404 Warm Springs Dr, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.66119, 43.54613], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "308 N 1 St, Dubois", "cat": "address", "at": [-109.63104, 43.53778], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "5645 hwy 26 dubois wy 82513", "cat": "address-typed", "at": [-109.61707, 43.52654], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "809 Meckem", "cat": "address-street-only", "at": [-109.64346, 43.5381], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "52 Lookout Ct, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.79827, 43.57161], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "5070 Hwy 26, Dubois", "cat": "address", "at": [-109.70652, 43.57093], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "117 welty st dubois wy 82513", "cat": "address-typed", "at": [-109.63163, 43.5325], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "73 Porcupine Dr", "cat": "address-street-only", "at": [-109.78968, 43.57124], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "113 E Lincoln, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.63177, 43.54007], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "37 High Country Dr, Dubois", "cat": "address", "at": [-109.76474, 43.68868], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "39 breccia dr dubois wy 82513", "cat": "address-typed", "at": [-109.98009, 43.72238], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1 Leseberg Av", "cat": "address-street-only", "at": [-109.60975, 43.52332], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "28 Open View Dr, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.82845, 43.57119], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "302 W Ramshorn St, Dubois", "cat": "address", "at": [-109.63595, 43.5339], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "28 n 1 st dubois wy 82513", "cat": "address-typed", "at": [-109.63112, 43.53444], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "18 Aspen Ln", "cat": "address-street-only", "at": [-109.81693, 43.57716], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "16 Crystal Av, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.52871, 43.49899], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1500 Fairview Dr, Dubois", "cat": "address", "at": [-109.66543, 43.5491], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "10 aspen ln dubois wy 82513", "cat": "address-typed", "at": [-109.81609, 43.57828], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "405 Miller Ln", "cat": "address-street-only", "at": [-109.6389, 43.53304], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "401 E Ramshorn St, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.62823, 43.53345], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "219 W Ramshorn St, Dubois", "cat": "address", "at": [-109.63523, 43.53346], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "881 east fork rd dubois wy 82513", "cat": "address-typed", "at": [-109.45851, 43.58297], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "26 N 1 St", "cat": "address-street-only", "at": [-109.63098, 43.53394], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "14 Badlands Ln, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.58491, 43.5177], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "95 Stoney Point Rd, Dubois", "cat": "address", "at": [-109.7335, 43.56784], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "204a w ramshorn st dubois wy 82513", "cat": "address-typed", "at": [-109.63468, 43.53452], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "204 E St", "cat": "address-street-only", "at": [-109.64533, 43.53947], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "1305 Rhoades St, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.65593, 43.53913], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "177 Soda Springs Dr, Dubois", "cat": "address", "at": [-109.69355, 43.52827], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "3566 hwy 26 dubois wy 82513", "cat": "address-typed", "at": [-109.94607, 43.66983], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "29A Absaroka Ddr", "cat": "address-street-only", "at": [-109.61755, 43.52262], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "93 Bald Mountain Rd, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.70781, 43.5544], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "9 Jackson Dr, Dubois", "cat": "address", "at": [-109.69295, 43.56501], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "25 mason dr dubois wy 82513", "cat": "address-typed", "at": [-109.59234, 43.52172], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "202 Hillside", "cat": "address-street-only", "at": [-109.63833, 43.5371], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "8 Meeks Rd, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.90684, 43.64668], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "493 Union Pass Rd, Dubois", "cat": "address", "at": [-109.81664, 43.56694], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "55 crooked creek rd dubois wy 82513", "cat": "address-typed", "at": [-109.82798, 43.58027], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "305 S 1 St", "cat": "address-street-only", "at": [-109.62881, 43.53073], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "20 Spruce Creek Ct, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.70964, 43.52652], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "104 E Ramshorn St, Dubois", "cat": "address", "at": [-109.63245, 43.5339], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "6228 hwy 26 dubois wy 82513", "cat": "address-typed", "at": [-109.52275, 43.49208], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "309 S 1 St", "cat": "address-street-only", "at": [-109.62767, 43.52987], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "401 Horse Creek Rd, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.63437, 43.53878], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "110 Barber, Dubois", "cat": "address", "at": [-109.62681, 43.53529], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "28 table top dr dubois wy 82513", "cat": "address-typed", "at": [-109.66703, 43.53851], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "700A N 1 St", "cat": "address-street-only", "at": [-109.63123, 43.54133], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "4 Crowheart Ln, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.4202, 43.41178], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "35 Bonnie Ln, Dubois", "cat": "address", "at": [-109.60695, 43.5224], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "404 lincoln dubois wy 82513", "cat": "address-typed", "at": [-109.62733, 43.5404], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "18 Crystal Av", "cat": "address-street-only", "at": [-109.52774, 43.49836], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "914 W Ramshorn St, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.64612, 43.53936], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "206 D St, Dubois", "cat": "address", "at": [-109.64025, 43.5398], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "38 river park dr dubois wy 82513", "cat": "address-typed", "at": [-109.53316, 43.50029], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "32B River Park Dr", "cat": "address-street-only", "at": [-109.53262, 43.50166], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "1574 Warm Springs Creek Rd, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.81975, 43.56686], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "411 Meckem, Dubois", "cat": "address", "at": [-109.6379, 43.53498], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "25 gilliland av dubois wy 82513", "cat": "address-typed", "at": [-109.61277, 43.52624], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "506 W Ramshorn St", "cat": "address-street-only", "at": [-109.63881, 43.53532], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "47 Mustang Dr, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.69036, 43.56307], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "12 Medill Ct, Dubois", "cat": "address", "at": [-109.59523, 43.52023], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "23 spring creek tr dubois wy 82513", "cat": "address-typed", "at": [-109.69068, 43.52483], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "6672 Hwy 26", "cat": "address-street-only", "at": [-109.46346, 43.44561], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "314 Helmer, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.63612, 43.53533], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1503 Warm Springs Creek Rd, Dubois", "cat": "address", "at": [-109.83302, 43.56644], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1 cedar rd dubois wy 82513", "cat": "address-typed", "at": [-109.81583, 43.57235], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "6 Riverview Dr", "cat": "address-street-only", "at": [-109.60295, 43.52277], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "70 Fir Rd, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.82374, 43.57981], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "20 Wind River Dr, Dubois", "cat": "address", "at": [-109.80051, 43.60489], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "115 hart tr dubois wy 82513", "cat": "address-typed", "at": [-109.69815, 43.52882], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "8 Ponderosa Ct", "cat": "address-street-only", "at": [-109.60542, 43.52747], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "33 High Country Dr, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.76564, 43.68834], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "603 3 St, Dubois", "cat": "address", "at": [-109.63303, 43.52778], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "300 valley view dr dubois wy 82513", "cat": "address-typed", "at": [-109.62785, 43.53259], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "205 Watson", "cat": "address-street-only", "at": [-109.63013, 43.53699], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "502 Mercantile, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.63243, 43.53935], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "13 Paintbrush Dr, Dubois", "cat": "address", "at": [-109.95116, 43.67235], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "26 stucki weg dr dubois wy 82513", "cat": "address-typed", "at": [-109.8478, 43.6254], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "610A Meckem Aly", "cat": "address-street-only", "at": [-109.6394, 43.53736], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "1431 Stock Tr, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.66823, 43.54366], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1 Hough, Dubois", "cat": "address", "at": [-109.62701, 43.53407], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "265 union pass rd dubois wy 82513", "cat": "address-typed", "at": [-109.80083, 43.5848], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "26 Crowheart Ln", "cat": "address-street-only", "at": [-109.42131, 43.40847], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "3 Elk Dr, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.90642, 43.65178], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "10 Walkabout Creek Ln, Dubois", "cat": "address", "at": [-109.58744, 43.51757], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "213 e ramshorn st dubois wy 82513", "cat": "address-typed", "at": [-109.62941, 43.53343], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "205 Hays", "cat": "address-street-only", "at": [-109.63019, 43.53788], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "16 Rocking Chair Rd, Dubois, WY 82513, USA", "cat": "address-google", "at": [-109.72661, 43.57028], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "24 Crooked Creek Rd, Dubois", "cat": "address", "at": [-109.82611, 43.57709], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "6 river park dr dubois wy 82513", "cat": "address-typed", "at": [-109.54025, 43.5022], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1 Moose Dr", "cat": "address-street-only", "at": [-109.63441, 43.58038], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "725 Main, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.74021, 42.83436], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "57 Dutch Ed Ln, Lander", "cat": "address", "at": [-108.71518, 42.85648], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "11 lone bear ln ethete wy 82520", "cat": "address-typed", "at": [-108.76842, 43.03182], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "21 Glory Ln", "cat": "address-street-only", "at": [-108.61671, 42.87659], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "366 Main, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.73241, 42.83372], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "140 Indian Lookout Dr, Lander", "cat": "address", "at": [-108.75777, 42.83802], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "340 washakie lander wy 82520", "cat": "address-typed", "at": [-108.73127, 42.83559], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "904 Washakie", "cat": "address-street-only", "at": [-108.74276, 42.83812], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "55 Red Butte Dr, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.75455, 42.84785], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "70 Aspen Dr, Atlantic City", "cat": "address", "at": [-108.73048, 42.50071], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "123 middle fork ln lander wy 82520", "cat": "address-typed", "at": [-108.72109, 42.84418], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "600 Amoretti", "cat": "address-street-only", "at": [-108.73608, 42.83786], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "550 Washakie, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.73522, 42.83675], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "117 Dillon Dr, Lander", "cat": "address", "at": [-108.72033, 42.8335], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "3 to:namp ln lander wy 82520", "cat": "address-typed", "at": [-108.79418, 42.89662], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "360 Christina Dr", "cat": "address-street-only", "at": [-108.71637, 42.83084], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "506 Buena Vista Dr, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.72751, 42.82685], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "85 Iiams Rd, Lander", "cat": "address", "at": [-108.69438, 42.79211], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "9837 hwy 287 hwy lander wy 82520", "cat": "address-typed", "at": [-108.80581, 42.948], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "350 Washington", "cat": "address-street-only", "at": [-108.72963, 42.84102], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "30 Speyer Dr, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.64949, 42.76311], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "23 Madison Rd, Lander", "cat": "address", "at": [-108.79608, 42.79537], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "836 lincoln lander wy 82520", "cat": "address-typed", "at": [-108.74162, 42.83674], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "15 Carbine Ln", "cat": "address-street-only", "at": [-108.7346, 42.88517], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "903 Fremont, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.74631, 42.82419], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "7 Tumbleweed Dr, Lander", "cat": "address", "at": [-108.64842, 42.72137], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "20 blueridge ct lander wy 82520", "cat": "address-typed", "at": [-108.70218, 42.81705], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1600 Sinks Canyon Rd", "cat": "address-street-only", "at": [-108.74834, 42.81691], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "372 Bellvue, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.7243, 42.82672], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "285 Smith St, Lander", "cat": "address", "at": [-108.7494, 42.83377], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "324 del lander wy 82520", "cat": "address-typed", "at": [-108.72239, 42.82597], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "49 Dance Hall Rd", "cat": "address-street-only", "at": [-108.70974, 42.80469], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "620 Fort Stambaugh Lp, Atlantic City, WY 82520, USA", "cat": "address-google", "at": [-108.68645, 42.49543], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "964 S 5, Lander", "cat": "address", "at": [-108.73844, 42.82504], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "23 north fork rd lander wy 82520", "cat": "address-typed", "at": [-108.7882, 42.87474], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "62 Pass Creek Rd", "cat": "address-street-only", "at": [-108.76124, 42.61011], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "41 Gannett Peak Dr, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.78675, 42.84219], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "573 Washakie, Lander", "cat": "address", "at": [-108.73592, 42.83615], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "915 dabich lander wy 82520", "cat": "address-typed", "at": [-108.74512, 42.83239], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "720 Bellvue", "cat": "address-street-only", "at": [-108.72852, 42.82498], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "1650 Rodeo Dr, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.73326, 42.81698], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "38 Sunshine Dr, Lander", "cat": "address", "at": [-108.64012, 42.86373], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "813 vance dr lander wy 82520", "cat": "address-typed", "at": [-108.74644, 42.82589], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "244 Peaks Rd", "cat": "address-street-only", "at": [-108.70531, 42.69702], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "44 Iron Mountain Dr, Atlantic City, WY 82520, USA", "cat": "address-google", "at": [-108.72161, 42.56124], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "2900 Hwy 287, Lander", "cat": "address", "at": [-108.76446, 42.85731], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "16 plunkett field rd lander wy 82520", "cat": "address-typed", "at": [-108.77182, 42.93134], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "798 Vance Dr", "cat": "address-street-only", "at": [-108.74655, 42.82773], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "29 Deer Valley Dr, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.75732, 42.79972], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "795 Lincoln, Lander", "cat": "address", "at": [-108.74078, 42.83603], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "324 washakie lander wy 82520", "cat": "address-typed", "at": [-108.73083, 42.83554], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1035 Cascade", "cat": "address-street-only", "at": [-108.74779, 42.82863], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "655 Washakie, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.73768, 42.8364], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "534 Amoretti, Lander", "cat": "address", "at": [-108.73473, 42.83741], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "794 vance dr lander wy 82520", "cat": "address-typed", "at": [-108.74658, 42.82819], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "130 Popo Agie", "cat": "address-street-only", "at": [-108.72892, 42.8295], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "30 O'Brien Rd, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.73271, 42.87564], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "694 Cascade, Lander", "cat": "address", "at": [-108.74135, 42.82882], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "127 custer lander wy 82520", "cat": "address-typed", "at": [-108.73084, 42.82096], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "148 S Pass City Rd", "cat": "address-street-only", "at": [-108.79585, 42.47845], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "631 Blue Sky Hwy, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.77754, 43.01454], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "356 N 2, Lander", "cat": "address", "at": [-108.72756, 42.83525], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "900 lincoln lander wy 82520", "cat": "address-typed", "at": [-108.74306, 42.83702], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "2 Sage Grouse Dr", "cat": "address-street-only", "at": [-108.68887, 42.8526], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "1244 Shoshone Lake Rd, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.87286, 42.84139], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "770 White Hawk Dr, Lander", "cat": "address", "at": [-108.72137, 42.99866], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "325 n 4 lander wy 82520", "cat": "address-typed", "at": [-108.7326, 42.83586], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "8 Calvert Ln", "cat": "address-street-only", "at": [-108.6483, 42.72984], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "720 W Main, Atlantic City, WY 82520, USA", "cat": "address-google", "at": [-108.74358, 42.49843], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "807 Vance Dr, Lander", "cat": "address", "at": [-108.74645, 42.82668], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "526 amoretti lander wy 82520", "cat": "address-typed", "at": [-108.73449, 42.8374], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "201 Amoretti", "cat": "address-street-only", "at": [-108.72831, 42.83565], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "470 Buena Vista Dr, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.72648, 42.82737], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "930 Amoretti, Lander", "cat": "address", "at": [-108.74294, 42.83918], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "541 parks av lander wy 82520", "cat": "address-typed", "at": [-108.7396, 42.82582], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "208 Tulip St", "cat": "address-street-only", "at": [-108.71136, 42.81301], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "250 Placer Rd, Atlantic City, WY 82520, USA", "cat": "address-google", "at": [-108.73604, 42.49489], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "517 Lincoln, Lander", "cat": "address", "at": [-108.73579, 42.83496], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "324 bellvue lander wy 82520", "cat": "address-typed", "at": [-108.72279, 42.82673], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "80 York Valley Rd", "cat": "address-street-only", "at": [-108.6702, 42.77052], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "83 Spring Valley Dr, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.784, 42.87719], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "24 Deer Valley Dr, Lander", "cat": "address", "at": [-108.75662, 42.80112], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "3850 hwy 28 atlantic city wy 82520", "cat": "address-typed", "at": [-108.88896, 42.48269], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "740 Cascade", "cat": "address-street-only", "at": [-108.74267, 42.82912], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "1965 Baldwin Creek Rd, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.76169, 42.83853], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "3 Hungry Wolf Ln, Lander", "cat": "address", "at": [-108.76596, 42.9969], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "445 bellvue lander wy 82520", "cat": "address-typed", "at": [-108.72572, 42.82705], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1025 Diane Ct", "cat": "address-street-only", "at": [-108.74519, 42.82491], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "302 Rosewood Av, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.78782, 42.85996], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1070 Black Blvd, Lander", "cat": "address", "at": [-108.74835, 42.83371], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "115 garfield lander wy 82520", "cat": "address-typed", "at": [-108.72794, 42.83111], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "77 Country Garden Ln", "cat": "address-street-only", "at": [-108.62247, 42.87484], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "535 Spruce Ct, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.73693, 42.83133], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "12 Mary Ann Dr, Lander", "cat": "address", "at": [-108.73749, 42.80754], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "230 grand view dr lander wy 82520", "cat": "address-typed", "at": [-108.72281, 42.83148], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "10 Golden Willow Rd", "cat": "address-street-only", "at": [-108.75946, 42.85361], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "1295 McDougall Dr, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.74871, 42.82654], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "56 Tweed Ln, Lander", "cat": "address", "at": [-108.74581, 42.844], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "14 meandering wy lander wy 82520", "cat": "address-typed", "at": [-108.77868, 42.8484], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "520 Washington", "cat": "address-street-only", "at": [-108.73296, 42.8415], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "276 Hillside Dr, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.7616, 42.81729], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1521 Hillcrest Dr, Lander", "cat": "address", "at": [-108.73676, 42.81944], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1321 v-1 rd lander wy 82520", "cat": "address-typed", "at": [-108.677, 42.81614], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "220 Escarpment Rd", "cat": "address-street-only", "at": [-108.66502, 42.86461], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "38 Rifle Range Rd, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.6768, 42.86365], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "2833 Sinks Canyon Rd, Lander", "cat": "address", "at": [-108.77925, 42.78019], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "250 washakie lander wy 82520", "cat": "address-typed", "at": [-108.72913, 42.83541], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "145 Trosper Ln", "cat": "address-street-only", "at": [-108.73611, 42.98011], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "225 Vista Cir, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.71789, 42.83402], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "31 North Fork Rd, Lander", "cat": "address", "at": [-108.79033, 42.87491], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "940 cliff lander wy 82520", "cat": "address-typed", "at": [-108.74589, 42.83033], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "380 W Main", "cat": "address-street-only", "at": [-108.73525, 42.49733], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "723 Cascade, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.74236, 42.82859], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1330 McDougall Dr, Lander", "cat": "address", "at": [-108.74824, 42.82572], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "14 farm station ethete wy 82520", "cat": "address-typed", "at": [-108.76987, 43.02811], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "4015 Hwy 287", "cat": "address-street-only", "at": [-108.78534, 42.86741], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "1052 Pronghorn Dr, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.71754, 42.83748], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "440 Brodie, Lander", "cat": "address", "at": [-108.73577, 42.8301], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "817 three forks rd atlantic city wy 82520", "cat": "address-typed", "at": [-108.6551, 42.39212], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "452 Ethete Rd", "cat": "address-street-only", "at": [-108.78822, 43.02715], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "1400 City Park Dr, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.74074, 42.81944], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "4038 Hwy 28, Atlantic City", "cat": "address", "at": [-108.88329, 42.48099], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "810 s 7 lander wy 82520", "cat": "address-typed", "at": [-108.74205, 42.82714], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "916 S 7", "cat": "address-street-only", "at": [-108.74343, 42.82621], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "424 Tweed Ln, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.74451, 42.84934], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "2001 Baldwin Creek Rd, Lander", "cat": "address", "at": [-108.76941, 42.83839], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "343 canyon lander wy 82520", "cat": "address-typed", "at": [-108.7338, 42.82898], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "670 N 4", "cat": "address-street-only", "at": [-108.73075, 42.83926], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "2807 Sinks Canyon Rd, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.78887, 42.7831], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "70 Grand Cedars Rd, Lander", "cat": "address", "at": [-108.6962, 42.72129], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "387 popo agie lander wy 82520", "cat": "address-typed", "at": [-108.73417, 42.83015], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "433 Amoretti", "cat": "address-street-only", "at": [-108.73283, 42.83656], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "965 North Ln, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.74366, 42.84234], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "560 S 2, Lander", "cat": "address", "at": [-108.73075, 42.8279], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "21 bartholomew wy lander wy 82520", "cat": "address-typed", "at": [-108.77407, 42.86472], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "265 Estate Dr", "cat": "address-street-only", "at": [-108.76621, 42.81373], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "1 Doane Ln, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.77789, 42.86558], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1016 Garfield, Lander", "cat": "address", "at": [-108.74569, 42.83518], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "785 washakie lander wy 82520", "cat": "address-typed", "at": [-108.74019, 42.83715], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1255 Main", "cat": "address-street-only", "at": [-108.74659, 42.83869], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "765 Ethete Rd, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.73053, 43.01795], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "3 Sunshine Dr, Lander", "cat": "address", "at": [-108.63717, 42.86804], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "330 escarpment rd lander wy 82520", "cat": "address-typed", "at": [-108.66496, 42.86316], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "155 Red Butte Rd", "cat": "address-street-only", "at": [-108.75428, 42.84928], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "569 Main, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.7366, 42.83396], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "8805 Hwy 789, Lander", "cat": "address", "at": [-108.61947, 42.87081], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1040 cliff lander wy 82520", "cat": "address-typed", "at": [-108.74843, 42.82972], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "155 Sweeney Basin Rd", "cat": "address-street-only", "at": [-108.11777, 42.51774], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "4 Red Canyon Rd, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.65222, 42.71326], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "609 W Brodie, Lander", "cat": "address", "at": [-108.73965, 42.82906], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "590 tweed ln lander wy 82520", "cat": "address-typed", "at": [-108.73964, 42.8522], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "390 Canyon", "cat": "address-street-only", "at": [-108.73453, 42.82961], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "242 Main, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.73004, 42.83305], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "2773 Sinks Canyon Rd, Lander", "cat": "address", "at": [-108.77881, 42.78485], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "23 b lander wy 82520", "cat": "address-typed", "at": [-108.72351, 42.84339], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "980 Cascade", "cat": "address-street-only", "at": [-108.74707, 42.82949], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "546 N 4, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.73112, 42.83804], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "402 N 1, Lander", "cat": "address", "at": [-108.72552, 42.83554], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "499 ethete rd lander wy 82520", "cat": "address-typed", "at": [-108.78033, 43.022], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "344 Jefferson", "cat": "address-street-only", "at": [-108.72885, 42.84172], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "19 Ruby Ranch Rd, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.64967, 42.87201], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "120 Mill Creek Rd, Lander", "cat": "address", "at": [-108.75452, 42.96193], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "2276 mortimore ln lander wy 82520", "cat": "address-typed", "at": [-108.74868, 42.81146], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "9 Big Sky Rd", "cat": "address-street-only", "at": [-108.69449, 42.71787], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "871 S 5, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.73862, 42.82604], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "11 Glory Ln, Lander", "cat": "address", "at": [-108.6136, 42.87786], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "787 s 4 lander wy 82520", "cat": "address-typed", "at": [-108.73628, 42.82671], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "55 Dutch Ed Ln", "cat": "address-street-only", "at": [-108.71517, 42.85699], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "20 Lone Bear Ln, Ethete, WY 82520, USA", "cat": "address-google", "at": [-108.77214, 43.03375], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "20 Deer Valley Dr, Lander", "cat": "address", "at": [-108.75736, 42.80121], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "390 amoretti lander wy 82520", "cat": "address-typed", "at": [-108.73175, 42.83679], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "115 Granite Ct", "cat": "address-street-only", "at": [-108.74703, 42.82108], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "1167 Garfield, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.74765, 42.83475], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "675 Canyon, Lander", "cat": "address", "at": [-108.74025, 42.83035], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "546 north fork rd lander wy 82520", "cat": "address-typed", "at": [-108.86779, 42.87196], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "587 S 2", "cat": "address-street-only", "at": [-108.73139, 42.82785], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "675 Ethete Rd, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.74012, 43.02452], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "150 Baldwin Creek Rd, Lander", "cat": "address", "at": [-108.74716, 42.84014], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "100 wind river view rd lander wy 82520", "cat": "address-typed", "at": [-108.71356, 42.82419], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "512 N 1", "cat": "address-street-only", "at": [-108.72491, 42.83714], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "650 Bellvue, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.72806, 42.82546], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "28 Mullins Dr, Lander", "cat": "address", "at": [-108.77087, 42.84457], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "745 s 5 lander wy 82520", "cat": "address-typed", "at": [-108.73805, 42.82748], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "125 Wendy St", "cat": "address-street-only", "at": [-108.74793, 42.81915], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "990 Lakeside Rd, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.63338, 42.74402], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "717 Robbies View, Lander", "cat": "address", "at": [-108.71483, 42.82321], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "13 cedar butte ln lander wy 82520", "cat": "address-typed", "at": [-108.79779, 42.93868], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "590 Cascade", "cat": "address-street-only", "at": [-108.73928, 42.82837], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "134 Sweeney Basin Rd, Jeffrey City, WY 82520, USA", "cat": "address-google", "at": [-108.1092, 42.52107], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "153 Vessel Rd, Lander", "cat": "address", "at": [-108.74867, 42.89281], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "444 parks av lander wy 82520", "cat": "address-typed", "at": [-108.73725, 42.82577], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "6 Elizabeth Cir", "cat": "address-street-only", "at": [-108.72408, 42.86], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "522 Willow Creek Rd, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.72064, 42.72576], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "374 Ethete Rd, Ft Washakie", "cat": "address", "at": [-108.80481, 43.02257], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "41 ridge rd lander wy 82520", "cat": "address-typed", "at": [-108.77155, 42.84758], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "50 Us Steel Rd", "cat": "address-street-only", "at": [-108.73131, 42.49928], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "1175 Gabel St, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.74772, 42.83405], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "190 Market, Lander", "cat": "address", "at": [-108.72642, 42.839], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "870 canyon lander wy 82520", "cat": "address-typed", "at": [-108.74393, 42.83162], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "607 Market", "cat": "address-street-only", "at": [-108.73656, 42.84035], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "434 Ethete Rd, Ethete, WY 82520, USA", "cat": "address-google", "at": [-108.79222, 43.02701], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "844 Hancock Dr, Lander", "cat": "address", "at": [-108.75524, 42.81367], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1045 gabel st lander wy 82520", "cat": "address-typed", "at": [-108.74659, 42.83407], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "607 Market", "cat": "address-street-only", "at": [-108.73618, 42.84008], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "680 Bellvue, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.72834, 42.82525], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "56 Vessel Rd, Lander", "cat": "address", "at": [-108.72993, 42.88888], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "8 ray lake rd lander wy 82520", "cat": "address-typed", "at": [-108.79754, 42.94192], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "340 Mount Arter Lp", "cat": "address-street-only", "at": [-108.71623, 42.83359], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "564 Wood, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.73313, 42.83887], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "125 N 2, Lander", "cat": "address", "at": [-108.72917, 42.83321], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1055 dabich lander wy 82520", "cat": "address-typed", "at": [-108.74854, 42.83229], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "895 Canyon", "cat": "address-street-only", "at": [-108.74451, 42.83125], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "67 Dutch Ed Ln, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.71353, 42.85578], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "592 Main, Lander", "cat": "address", "at": [-108.73698, 42.83476], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "450 wood lander wy 82520", "cat": "address-typed", "at": [-108.73222, 42.83924], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "8 Cedar Butte Ln", "cat": "address-street-only", "at": [-108.79599, 42.94006], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "417 S 3, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.73296, 42.82987], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "173 Main, Lander", "cat": "address", "at": [-108.72853, 42.8324], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "285 main lander wy 82520", "cat": "address-typed", "at": [-108.73105, 42.83277], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "164 S 10", "cat": "address-street-only", "at": [-108.74456, 42.83525], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "2384 Squaw Creek Rd, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.81458, 42.81578], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "790 N 5, Lander", "cat": "address", "at": [-108.7323, 42.84091], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "802 welch blvd lander wy 82520", "cat": "address-typed", "at": [-108.74748, 42.82687], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "10 Beebe Rd", "cat": "address-street-only", "at": [-108.68963, 42.85193], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "1240 McDougall Dr, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.74928, 42.82738], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "450 Adams St, Lander", "cat": "address", "at": [-108.73014, 42.84245], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "536 plunkett rd lander wy 82520", "cat": "address-typed", "at": [-108.71481, 42.97114], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "120 Granite Ct", "cat": "address-street-only", "at": [-108.74651, 42.82131], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "4 Louis Lk Homes, Atlantic City, WY 82520, USA", "cat": "address-google", "at": [-108.85106, 42.5858], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "108 Hanger, Lander", "cat": "address", "at": [-108.72708, 42.81762], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "640 washakie lander wy 82520", "cat": "address-typed", "at": [-108.73742, 42.83721], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "69 Sunshine Dr", "cat": "address-street-only", "at": [-108.63899, 42.86728], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "511 N 4, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.73178, 42.83792], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "8180 Hwy 789, Lander", "cat": "address", "at": [-108.72016, 42.83509], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "41 boulder flats spur lander wy 82520", "cat": "address-typed", "at": [-108.80499, 42.90415], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "300 Mount Arter Lp", "cat": "address-street-only", "at": [-108.71621, 42.83409], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "560 Tweed Ln, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.74447, 42.85262], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "746 N 6, Lander", "cat": "address", "at": [-108.73435, 42.84114], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "245 waterfowl wy lander wy 82520", "cat": "address-typed", "at": [-108.75897, 42.83632], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "225 Christina Dr", "cat": "address-street-only", "at": [-108.71906, 42.83199], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "796 N 4, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.73014, 42.84047], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1330 Hillcrest Dr, Lander", "cat": "address", "at": [-108.73429, 42.82099], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "925 mcdougall dr lander wy 82520", "cat": "address-typed", "at": [-108.7454, 42.83073], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "21 Rivers Edge", "cat": "address-street-only", "at": [-108.7108, 42.84575], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "129 Snyder Rd, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.74144, 42.79565], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "614 Lander Mountain Rd, Lander", "cat": "address", "at": [-108.82907, 42.75234], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "470 popo agie lander wy 82520", "cat": "address-typed", "at": [-108.73563, 42.83118], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "825 Four Seasons Dr", "cat": "address-street-only", "at": [-108.72391, 42.83943], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "4 Boulder Lp, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.79565, 42.81605], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "610 Cliff, Lander", "cat": "address", "at": [-108.73936, 42.82961], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "748 white hawk dr lander wy 82520", "cat": "address-typed", "at": [-108.72205, 42.99914], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1000 N 5", "cat": "address-street-only", "at": [-108.73137, 42.84357], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "25 Loop Dr, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.76878, 42.81981], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "502 Plunkett Rd, Lander", "cat": "address", "at": [-108.71362, 42.96608], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "110 chittim rd lander wy 82520", "cat": "address-typed", "at": [-108.69406, 42.85134], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "340 Grand View Dr", "cat": "address-street-only", "at": [-108.71765, 42.83098], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "5 Red Cliff Rd, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.67628, 42.70682], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "550 Hancock Dr, Lander", "cat": "address", "at": [-108.75772, 42.8167], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "436 ethete rd ethete wy 82520", "cat": "address-typed", "at": [-108.79197, 43.0267], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "955 Diane Ct", "cat": "address-street-only", "at": [-108.74513, 42.82534], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "174 Garfield, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.72889, 42.83194], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "110B Canyon, Lander", "cat": "address", "at": [-108.72912, 42.82859], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "864 n 4 lander wy 82520", "cat": "address-typed", "at": [-108.72992, 42.8413], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "69 Mullins Dr", "cat": "address-street-only", "at": [-108.76515, 42.84278], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "255 Aster St, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.71199, 42.81123], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1560 Mortimore Ln, Lander", "cat": "address", "at": [-108.73488, 42.81036], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "195 n 7 lander wy 82520", "cat": "address-typed", "at": [-108.73919, 42.83567], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "7345 Hwy 789", "cat": "address-street-only", "at": [-108.65, 42.73869], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "786 N 2, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.7262, 42.83961], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "346 Market, Lander", "cat": "address", "at": [-108.72975, 42.83967], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "45 c lander wy 82520", "cat": "address-typed", "at": [-108.72494, 42.84438], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "284 Lincoln", "cat": "address-street-only", "at": [-108.7302, 42.83439], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "32 Red Cliff Rd, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.67951, 42.70499], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "11 Silent Bend Rd, Lander", "cat": "address", "at": [-108.78908, 42.89709], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "24 calvert ln lander wy 82520", "cat": "address-typed", "at": [-108.65219, 42.72964], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "755 Washakie", "cat": "address-street-only", "at": [-108.73952, 42.83685], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "148 Trosper Ln, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.73577, 42.98473], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "663 Atlantic City Rd, Atlantic City", "cat": "address", "at": [-108.79571, 42.47386], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1156 s 2 lander wy 82520", "cat": "address-typed", "at": [-108.73202, 42.8216], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "44 Shadow Brook Ln", "cat": "address-street-only", "at": [-108.65216, 42.80919], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "960 Black Blvd, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.74564, 42.83367], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "859 Amoretti, Lander", "cat": "address", "at": [-108.74132, 42.83839], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "7942 hwy 789 lander wy 82520", "cat": "address-typed", "at": [-108.70252, 42.81108], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "995 Riverview Dr", "cat": "address-street-only", "at": [-108.73729, 42.84449], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "41 Lyons Valley Rd, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.68471, 42.80342], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "7324 Hwy 789, Lander", "cat": "address", "at": [-108.64619, 42.73634], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1745 hillcrest dr lander wy 82520", "cat": "address-typed", "at": [-108.73815, 42.81669], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "768 Twin Creek Rd", "cat": "address-street-only", "at": [-108.48999, 42.60396], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "49 Spring Valley Dr, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.78379, 42.88133], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "640 Bonnie Brae, Lander", "cat": "address", "at": [-108.72531, 42.82612], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "715 robbies view lander wy 82520", "cat": "address-typed", "at": [-108.71492, 42.82318], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "575 Amoretti", "cat": "address-street-only", "at": [-108.73547, 42.8372], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "405 Carpenter, Atlantic City, WY 82520, USA", "cat": "address-google", "at": [-108.728, 42.49367], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1440 Main, Lander", "cat": "address", "at": [-108.745, 42.84137], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "612 cascade lander wy 82520", "cat": "address-typed", "at": [-108.73993, 42.82852], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "1315 Goodrich Dr", "cat": "address-street-only", "at": [-108.74412, 42.8216], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "280 Market, Lander, WY 82520, USA", "cat": "address-google", "at": [-108.72812, 42.83937], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "970 Cascade, Lander", "cat": "address", "at": [-108.74674, 42.82954], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "263 n 8 lander wy 82520", "cat": "address-typed", "at": [-108.74094, 42.83699], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont"}
+{"q": "800 Garner Dr", "cat": "address-street-only", "at": [-108.74546, 42.82764], "km": 0.3, "src": "openaddresses-wy", "county": "Fremont", "top": 5}
+{"q": "82638", "cat": "zip", "at": [-107.25428, 43.05874], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82938", "cat": "zip", "at": [-109.89738, 41.0943], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82901", "cat": "zip", "at": [-108.97818, 41.37927], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82832", "cat": "zip", "at": [-106.74869, 44.58236], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82001", "cat": "zip", "at": [-104.92488, 41.10008], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82939", "cat": "zip", "at": [-110.34557, 41.21892], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82440", "cat": "zip", "at": [-108.86773, 44.71751], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82218", "cat": "zip", "at": [-104.14004, 41.93624], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "83012", "cat": "zip", "at": [-110.80701, 43.71539], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82229", "cat": "zip", "at": [-104.9859, 42.87764], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "83127", "cat": "zip", "at": [-110.99775, 42.91897], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82642", "cat": "zip", "at": [-107.66085, 43.27865], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82649", "cat": "zip", "at": [-108.01294, 43.27893], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82604", "cat": "zip", "at": [-106.70729, 42.91492], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82523", "cat": "zip", "at": [-108.85448, 43.41091], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82213", "cat": "zip", "at": [-105.00444, 42.49468], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82943", "cat": "zip", "at": [-109.18398, 41.70196], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82442", "cat": "zip", "at": [-107.33342, 43.91406], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82718", "cat": "zip", "at": [-105.60885, 43.92249], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "83114", "cat": "zip", "at": [-110.95978, 42.10038], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82334", "cat": "zip", "at": [-106.97732, 41.95366], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82212", "cat": "zip", "at": [-104.53565, 42.26102], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82431", "cat": "zip", "at": [-108.15789, 44.87176], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82301", "cat": "zip", "at": [-107.479, 41.98317], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82054", "cat": "zip", "at": [-104.36052, 41.06427], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82609", "cat": "zip", "at": [-106.18406, 42.78281], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82520", "cat": "zip", "at": [-108.63847, 42.66143], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82401", "cat": "zip", "at": [-108.16995, 44.01121], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82217", "cat": "zip", "at": [-104.13952, 41.75981], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82061", "cat": "zip", "at": [-105.14241, 41.49238], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82007", "cat": "zip", "at": [-104.68163, 41.08464], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82720", "cat": "zip", "at": [-104.67055, 44.796], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "83118", "cat": "zip", "at": [-110.90346, 43.06727], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82081", "cat": "zip", "at": [-104.48082, 41.53364], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "83122", "cat": "zip", "at": [-110.95839, 42.82173], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82332", "cat": "zip", "at": [-107.25785, 41.1073], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "83011", "cat": "zip", "at": [-110.5325, 43.59033], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82712", "cat": "zip", "at": [-104.12378, 44.52584], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82060", "cat": "zip", "at": [-104.49751, 41.28812], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "82834", "cat": "zip", "at": [-106.73107, 44.26057], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "La Barge", "cat": "town-bare", "at": [-110.1972, 42.26078], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "La Barge, WY", "cat": "town", "at": [-110.1972, 42.26078], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Newcastle", "cat": "town-bare", "at": [-104.19649, 43.85027], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Newcastle, WY", "cat": "town", "at": [-104.19649, 43.85027], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Worland", "cat": "town-bare", "at": [-107.96165, 44.0204], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Worland, WY", "cat": "town", "at": [-107.96165, 44.0204], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Van Tassell", "cat": "town-bare", "at": [-104.09133, 42.66428], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Van Tassell, WY", "cat": "town", "at": [-104.09133, 42.66428], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Glendo", "cat": "town-bare", "at": [-105.02499, 42.50486], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Glendo, WY", "cat": "town", "at": [-105.02499, 42.50486], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Marbleton", "cat": "town-bare", "at": [-110.10046, 42.55741], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Marbleton, WY", "cat": "town", "at": [-110.10046, 42.55741], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Kaycee", "cat": "town-bare", "at": [-106.63728, 43.71004], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Kaycee, WY", "cat": "town", "at": [-106.63728, 43.71004], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lost Springs", "cat": "town-bare", "at": [-104.92549, 42.76517], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lost Springs, WY", "cat": "town", "at": [-104.92549, 42.76517], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hartville", "cat": "town-bare", "at": [-104.7245, 42.32763], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hartville, WY", "cat": "town", "at": [-104.7245, 42.32763], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Cheyenne", "cat": "town-bare", "at": [-104.79915, 41.12828], "km": 5.73, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cheyenne, WY", "cat": "town", "at": [-104.79915, 41.12828], "km": 5.73, "src": "census-place-gazetteer"}
+{"q": "Granger", "cat": "town-bare", "at": [-109.96523, 41.59793], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Granger, WY", "cat": "town", "at": [-109.96523, 41.59793], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Riverside", "cat": "town-bare", "at": [-106.78134, 41.21541], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Riverside, WY", "cat": "town", "at": [-106.78134, 41.21541], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Baggs", "cat": "town-bare", "at": [-107.65728, 41.03466], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Baggs, WY", "cat": "town", "at": [-107.65728, 41.03466], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Guernsey", "cat": "town-bare", "at": [-104.74289, 42.26479], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Guernsey, WY", "cat": "town", "at": [-104.74289, 42.26479], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Greybull", "cat": "town-bare", "at": [-108.05574, 44.48653], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Greybull, WY", "cat": "town", "at": [-108.05574, 44.48653], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Rock River", "cat": "town-bare", "at": [-105.97515, 41.73174], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Rock River, WY", "cat": "town", "at": [-105.97515, 41.73174], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Cowley", "cat": "town-bare", "at": [-108.46927, 44.88345], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cowley, WY", "cat": "town", "at": [-108.46927, 44.88345], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Thayne", "cat": "town-bare", "at": [-110.99526, 42.91989], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Thayne, WY", "cat": "town", "at": [-110.99526, 42.91989], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Deaver", "cat": "town-bare", "at": [-108.59602, 44.88902], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Deaver, WY", "cat": "town", "at": [-108.59602, 44.88902], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lingle", "cat": "town-bare", "at": [-104.34604, 42.13867], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lingle, WY", "cat": "town", "at": [-104.34604, 42.13867], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Diamondville", "cat": "town-bare", "at": [-110.53651, 41.77782], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Diamondville, WY", "cat": "town", "at": [-110.53651, 41.77782], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Sinclair", "cat": "town-bare", "at": [-107.11994, 41.77608], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Sinclair, WY", "cat": "town", "at": [-107.11994, 41.77608], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Rock Springs", "cat": "town-bare", "at": [-109.22092, 41.5947], "km": 4.04, "src": "census-place-gazetteer", "top": 5}
+{"q": "Rock Springs, WY", "cat": "town", "at": [-109.22092, 41.5947], "km": 4.04, "src": "census-place-gazetteer"}
+{"q": "Moorcroft", "cat": "town-bare", "at": [-104.94756, 44.26448], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Moorcroft, WY", "cat": "town", "at": [-104.94756, 44.26448], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Evanston", "cat": "town-bare", "at": [-110.96374, 41.26009], "km": 2.91, "src": "census-place-gazetteer", "top": 5}
+{"q": "Evanston, WY", "cat": "town", "at": [-110.96374, 41.26009], "km": 2.91, "src": "census-place-gazetteer"}
+{"q": "Bar Nunn", "cat": "town-bare", "at": [-106.34743, 42.92199], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bar Nunn, WY", "cat": "town", "at": [-106.34743, 42.92199], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Midwest", "cat": "town-bare", "at": [-106.27729, 43.41077], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Midwest, WY", "cat": "town", "at": [-106.27729, 43.41077], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Sheridan", "cat": "town-bare", "at": [-106.96417, 44.79622], "km": 3.27, "src": "census-place-gazetteer", "top": 5}
+{"q": "Sheridan, WY", "cat": "town", "at": [-106.96417, 44.79622], "km": 3.27, "src": "census-place-gazetteer"}
+{"q": "Wright", "cat": "town-bare", "at": [-105.49483, 43.74915], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Wright, WY", "cat": "town", "at": [-105.49483, 43.74915], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Kirby", "cat": "town-bare", "at": [-108.18097, 43.80328], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Kirby, WY", "cat": "town", "at": [-108.18097, 43.80328], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Superior", "cat": "town-bare", "at": [-108.96424, 41.75951], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Superior, WY", "cat": "town", "at": [-108.96424, 41.75951], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Dubois", "cat": "town-bare", "at": [-109.64763, 43.54596], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Dubois, WY", "cat": "town", "at": [-109.64763, 43.54596], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lyman", "cat": "town-bare", "at": [-110.29745, 41.32754], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lyman, WY", "cat": "town", "at": [-110.29745, 41.32754], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Riverton", "cat": "town-bare", "at": [-108.3813, 43.02626], "km": 2.92, "src": "census-place-gazetteer", "top": 5}
+{"q": "Riverton, WY", "cat": "town", "at": [-108.3813, 43.02626], "km": 2.92, "src": "census-place-gazetteer"}
+{"q": "Laramie", "cat": "town-bare", "at": [-105.60688, 41.31154], "km": 3.86, "src": "census-place-gazetteer", "top": 5}
+{"q": "Laramie, WY", "cat": "town", "at": [-105.60688, 41.31154], "km": 3.86, "src": "census-place-gazetteer"}
+{"q": "Buffalo", "cat": "town-bare", "at": [-106.71534, 44.33855], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Buffalo, WY", "cat": "town", "at": [-106.71534, 44.33855], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Burlington", "cat": "town-bare", "at": [-108.43202, 44.44707], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Burlington, WY", "cat": "town", "at": [-108.43202, 44.44707], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Bear River", "cat": "town-bare", "at": [-111.0282, 41.38551], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bear River, WY", "cat": "town", "at": [-111.0282, 41.38551], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lusk", "cat": "town-bare", "at": [-104.4584, 42.76126], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lusk, WY", "cat": "town", "at": [-104.4584, 42.76126], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Ten Sleep", "cat": "town-bare", "at": [-107.44819, 44.03508], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Ten Sleep, WY", "cat": "town", "at": [-107.44819, 44.03508], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "East Thermopolis", "cat": "town-bare", "at": [-108.19788, 43.64409], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "East Thermopolis, WY", "cat": "town", "at": [-108.19788, 43.64409], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Douglas", "cat": "town-bare", "at": [-105.3978, 42.75477], "km": 2.33, "src": "census-place-gazetteer", "top": 5}
+{"q": "Douglas, WY", "cat": "town", "at": [-105.3978, 42.75477], "km": 2.33, "src": "census-place-gazetteer"}
+{"q": "Encampment", "cat": "town-bare", "at": [-106.79482, 41.20876], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Encampment, WY", "cat": "town", "at": [-106.79482, 41.20876], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Ranchester", "cat": "town-bare", "at": [-107.16732, 44.9076], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Ranchester, WY", "cat": "town", "at": [-107.16732, 44.9076], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Basin", "cat": "town-bare", "at": [-108.04709, 44.38056], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Basin, WY", "cat": "town", "at": [-108.04709, 44.38056], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Dixon", "cat": "town-bare", "at": [-107.53614, 41.0349], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Dixon, WY", "cat": "town", "at": [-107.53614, 41.0349], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Yoder", "cat": "town-bare", "at": [-104.29539, 41.91698], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Yoder, WY", "cat": "town", "at": [-104.29539, 41.91698], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Opal", "cat": "town-bare", "at": [-110.32439, 41.76792], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Opal, WY", "cat": "town", "at": [-110.32439, 41.76792], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Pavillion", "cat": "town-bare", "at": [-108.68902, 43.24401], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Pavillion, WY", "cat": "town", "at": [-108.68902, 43.24401], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Dayton", "cat": "town-bare", "at": [-107.26243, 44.87335], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Dayton, WY", "cat": "town", "at": [-107.26243, 44.87335], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Glenrock", "cat": "town-bare", "at": [-105.84504, 42.85946], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Glenrock, WY", "cat": "town", "at": [-105.84504, 42.85946], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Frannie", "cat": "town-bare", "at": [-108.62054, 44.97103], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Frannie, WY", "cat": "town", "at": [-108.62054, 44.97103], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Edgerton", "cat": "town-bare", "at": [-106.24736, 43.41339], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Edgerton, WY", "cat": "town", "at": [-106.24736, 43.41339], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Manville", "cat": "town-bare", "at": [-104.61745, 42.77945], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Manville, WY", "cat": "town", "at": [-104.61745, 42.77945], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Sundance", "cat": "town-bare", "at": [-104.36621, 44.40482], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Sundance, WY", "cat": "town", "at": [-104.36621, 44.40482], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Pine Bluffs", "cat": "town-bare", "at": [-104.07478, 41.18021], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Pine Bluffs, WY", "cat": "town", "at": [-104.07478, 41.18021], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Pine Haven", "cat": "town-bare", "at": [-104.81045, 44.35339], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Pine Haven, WY", "cat": "town", "at": [-104.81045, 44.35339], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Elk Mountain", "cat": "town-bare", "at": [-106.4135, 41.6883], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Elk Mountain, WY", "cat": "town", "at": [-106.4135, 41.6883], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Powell", "cat": "town-bare", "at": [-108.75758, 44.76178], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Powell, WY", "cat": "town", "at": [-108.75758, 44.76178], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Shoshoni", "cat": "town-bare", "at": [-108.10988, 43.23953], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Shoshoni, WY", "cat": "town", "at": [-108.10988, 43.23953], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Thermopolis", "cat": "town-bare", "at": [-108.21454, 43.64762], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Thermopolis, WY", "cat": "town", "at": [-108.21454, 43.64762], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Mills", "cat": "town-bare", "at": [-106.39083, 42.84988], "km": 2.05, "src": "census-place-gazetteer", "top": 5}
+{"q": "Mills, WY", "cat": "town", "at": [-106.39083, 42.84988], "km": 2.05, "src": "census-place-gazetteer"}
+{"q": "Medicine Bow", "cat": "town-bare", "at": [-106.20192, 41.89954], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Medicine Bow, WY", "cat": "town", "at": [-106.20192, 41.89954], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Big Piney", "cat": "town-bare", "at": [-110.11934, 42.54017], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Big Piney, WY", "cat": "town", "at": [-110.11934, 42.54017], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Rolling Hills", "cat": "town-bare", "at": [-105.84454, 42.90381], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Rolling Hills, WY", "cat": "town", "at": [-105.84454, 42.90381], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Alpine", "cat": "town-bare", "at": [-111.02088, 43.17286], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Alpine, WY", "cat": "town", "at": [-111.02088, 43.17286], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Cody", "cat": "town-bare", "at": [-109.05747, 44.52124], "km": 2.91, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cody, WY", "cat": "town", "at": [-109.05747, 44.52124], "km": 2.91, "src": "census-place-gazetteer"}
+{"q": "Gillette", "cat": "town-bare", "at": [-105.49894, 44.27258], "km": 4.39, "src": "census-place-gazetteer", "top": 5}
+{"q": "Gillette, WY", "cat": "town", "at": [-105.49894, 44.27258], "km": 4.39, "src": "census-place-gazetteer"}
+{"q": "Hulett", "cat": "town-bare", "at": [-104.59818, 44.68324], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hulett, WY", "cat": "town", "at": [-104.59818, 44.68324], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Clearmont", "cat": "town-bare", "at": [-106.3813, 44.63985], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Clearmont, WY", "cat": "town", "at": [-106.3813, 44.63985], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Torrington", "cat": "town-bare", "at": [-104.17298, 42.06307], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Torrington, WY", "cat": "town", "at": [-104.17298, 42.06307], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Casper", "cat": "town-bare", "at": [-106.32128, 42.84212], "km": 4.7, "src": "census-place-gazetteer", "top": 5}
+{"q": "Casper, WY", "cat": "town", "at": [-106.32128, 42.84212], "km": 4.7, "src": "census-place-gazetteer"}
+{"q": "Evansville", "cat": "town-bare", "at": [-106.26775, 42.87599], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Evansville, WY", "cat": "town", "at": [-106.26775, 42.87599], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Byron", "cat": "town-bare", "at": [-108.50846, 44.79674], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Byron, WY", "cat": "town", "at": [-108.50846, 44.79674], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Upton", "cat": "town-bare", "at": [-104.63654, 44.10402], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Upton, WY", "cat": "town", "at": [-104.63654, 44.10402], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Wheatland", "cat": "town-bare", "at": [-104.95947, 42.05171], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Wheatland, WY", "cat": "town", "at": [-104.95947, 42.05171], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Wamsutter", "cat": "town-bare", "at": [-107.97914, 41.66798], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Wamsutter, WY", "cat": "town", "at": [-107.97914, 41.66798], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Kemmerer", "cat": "town-bare", "at": [-110.55282, 41.77848], "km": 2.56, "src": "census-place-gazetteer", "top": 5}
+{"q": "Kemmerer, WY", "cat": "town", "at": [-110.55282, 41.77848], "km": 2.56, "src": "census-place-gazetteer"}
+{"q": "Lovell", "cat": "town-bare", "at": [-108.39189, 44.8358], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lovell, WY", "cat": "town", "at": [-108.39189, 44.8358], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Burns", "cat": "town-bare", "at": [-104.35904, 41.19087], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Burns, WY", "cat": "town", "at": [-104.35904, 41.19087], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Carpenter", "cat": "cdp-bare", "at": [-104.36437, 41.04561], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Carpenter, WY", "cat": "cdp", "at": [-104.36437, 41.04561], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Arapahoe", "cat": "cdp-bare", "at": [-108.45273, 42.99257], "km": 4.77, "src": "census-place-gazetteer", "top": 5}
+{"q": "Arapahoe, WY", "cat": "cdp", "at": [-108.45273, 42.99257], "km": 4.77, "src": "census-place-gazetteer"}
+{"q": "Alta", "cat": "cdp-bare", "at": [-111.03126, 43.77362], "km": 2.62, "src": "census-place-gazetteer", "top": 5}
+{"q": "Alta, WY", "cat": "cdp", "at": [-111.03126, 43.77362], "km": 2.62, "src": "census-place-gazetteer"}
+{"q": "Fontenelle", "cat": "cdp-bare", "at": [-110.06219, 42.00326], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Fontenelle, WY", "cat": "cdp", "at": [-110.06219, 42.00326], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Owl Creek", "cat": "cdp-bare", "at": [-108.56782, 43.78187], "km": 2.32, "src": "census-place-gazetteer", "top": 5}
+{"q": "Owl Creek, WY", "cat": "cdp", "at": [-108.56782, 43.78187], "km": 2.32, "src": "census-place-gazetteer"}
+{"q": "Fort Bridger", "cat": "cdp-bare", "at": [-110.38939, 41.31833], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Fort Bridger, WY", "cat": "cdp", "at": [-110.38939, 41.31833], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lance Creek", "cat": "cdp-bare", "at": [-104.66384, 43.04474], "km": 5.88, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lance Creek, WY", "cat": "cdp", "at": [-104.66384, 43.04474], "km": 5.88, "src": "census-place-gazetteer"}
+{"q": "Beulah", "cat": "cdp-bare", "at": [-104.08279, 44.54596], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Beulah, WY", "cat": "cdp", "at": [-104.08279, 44.54596], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Daniel", "cat": "cdp-bare", "at": [-110.07647, 42.86574], "km": 2.05, "src": "census-place-gazetteer", "top": 5}
+{"q": "Daniel, WY", "cat": "cdp", "at": [-110.07647, 42.86574], "km": 2.05, "src": "census-place-gazetteer"}
+{"q": "Westview Circle", "cat": "cdp-bare", "at": [-105.06758, 42.06164], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Westview Circle, WY", "cat": "cdp", "at": [-105.06758, 42.06164], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Osmond", "cat": "cdp-bare", "at": [-110.94076, 42.67771], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Osmond, WY", "cat": "cdp", "at": [-110.94076, 42.67771], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Sleepy Hollow", "cat": "cdp-bare", "at": [-105.4309, 44.23269], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Sleepy Hollow, WY", "cat": "cdp", "at": [-105.4309, 44.23269], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Story", "cat": "cdp-bare", "at": [-106.91417, 44.57308], "km": 2.42, "src": "census-place-gazetteer", "top": 5}
+{"q": "Story, WY", "cat": "cdp", "at": [-106.91417, 44.57308], "km": 2.42, "src": "census-place-gazetteer"}
+{"q": "Nordic", "cat": "cdp-bare", "at": [-110.99132, 43.07932], "km": 2.04, "src": "census-place-gazetteer", "top": 5}
+{"q": "Nordic, WY", "cat": "cdp", "at": [-110.99132, 43.07932], "km": 2.04, "src": "census-place-gazetteer"}
+{"q": "Jeffrey City", "cat": "cdp-bare", "at": [-107.82913, 42.48304], "km": 4.83, "src": "census-place-gazetteer", "top": 5}
+{"q": "Jeffrey City, WY", "cat": "cdp", "at": [-107.82913, 42.48304], "km": 4.83, "src": "census-place-gazetteer"}
+{"q": "Rafter J Ranch", "cat": "cdp-bare", "at": [-110.79146, 43.43051], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Rafter J Ranch, WY", "cat": "cdp", "at": [-110.79146, 43.43051], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Antelope Hills", "cat": "cdp-bare", "at": [-106.31258, 43.08114], "km": 3.31, "src": "census-place-gazetteer", "top": 5}
+{"q": "Antelope Hills, WY", "cat": "cdp", "at": [-106.31258, 43.08114], "km": 3.31, "src": "census-place-gazetteer"}
+{"q": "Ranchettes", "cat": "cdp-bare", "at": [-104.77293, 41.21895], "km": 6.33, "src": "census-place-gazetteer", "top": 5}
+{"q": "Ranchettes, WY", "cat": "cdp", "at": [-104.77293, 41.21895], "km": 6.33, "src": "census-place-gazetteer"}
+{"q": "Powder River", "cat": "cdp-bare", "at": [-106.99057, 43.05212], "km": 2.21, "src": "census-place-gazetteer", "top": 5}
+{"q": "Powder River, WY", "cat": "cdp", "at": [-106.99057, 43.05212], "km": 2.21, "src": "census-place-gazetteer"}
+{"q": "Vista West", "cat": "cdp-bare", "at": [-106.43671, 42.86236], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Vista West, WY", "cat": "cdp", "at": [-106.43671, 42.86236], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Garland", "cat": "cdp-bare", "at": [-108.65416, 44.77772], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Garland, WY", "cat": "cdp", "at": [-108.65416, 44.77772], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Fox Park", "cat": "cdp-bare", "at": [-106.15339, 41.08013], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Fox Park, WY", "cat": "cdp", "at": [-106.15339, 41.08013], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Veteran", "cat": "cdp-bare", "at": [-104.38625, 41.96267], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Veteran, WY", "cat": "cdp", "at": [-104.38625, 41.96267], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Freedom", "cat": "cdp-bare", "at": [-111.02961, 42.98534], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Freedom, WY", "cat": "cdp", "at": [-111.02961, 42.98534], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Centennial", "cat": "cdp-bare", "at": [-106.13761, 41.30684], "km": 3.67, "src": "census-place-gazetteer", "top": 5}
+{"q": "Centennial, WY", "cat": "cdp", "at": [-106.13761, 41.30684], "km": 3.67, "src": "census-place-gazetteer"}
+{"q": "Lucerne", "cat": "cdp-bare", "at": [-108.18471, 43.71802], "km": 4.07, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lucerne, WY", "cat": "cdp", "at": [-108.18471, 43.71802], "km": 4.07, "src": "census-place-gazetteer"}
+{"q": "Homa Hills", "cat": "cdp-bare", "at": [-106.38499, 42.99002], "km": 2.74, "src": "census-place-gazetteer", "top": 5}
+{"q": "Homa Hills, WY", "cat": "cdp", "at": [-106.38499, 42.99002], "km": 2.74, "src": "census-place-gazetteer"}
+{"q": "Washam", "cat": "cdp-bare", "at": [-109.69913, 41.0056], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Washam, WY", "cat": "cdp", "at": [-109.69913, 41.0056], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Johnstown", "cat": "cdp-bare", "at": [-108.68995, 43.11383], "km": 5.1, "src": "census-place-gazetteer", "top": 5}
+{"q": "Johnstown, WY", "cat": "cdp", "at": [-108.68995, 43.11383], "km": 5.1, "src": "census-place-gazetteer"}
+{"q": "Alpine Northwest", "cat": "cdp-bare", "at": [-111.03558, 43.18382], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Alpine Northwest, WY", "cat": "cdp", "at": [-111.03558, 43.18382], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Auburn", "cat": "cdp-bare", "at": [-111.02151, 42.79694], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Auburn, WY", "cat": "cdp", "at": [-111.02151, 42.79694], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Atlantic City", "cat": "cdp-bare", "at": [-108.7329, 42.5012], "km": 2.53, "src": "census-place-gazetteer", "top": 5}
+{"q": "Atlantic City, WY", "cat": "cdp", "at": [-108.7329, 42.5012], "km": 2.53, "src": "census-place-gazetteer"}
+{"q": "Powder Horn", "cat": "cdp-bare", "at": [-106.97272, 44.6912], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Powder Horn, WY", "cat": "cdp", "at": [-106.97272, 44.6912], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Slater", "cat": "cdp-bare", "at": [-104.78871, 41.87763], "km": 7.81, "src": "census-place-gazetteer", "top": 5}
+{"q": "Slater, WY", "cat": "cdp", "at": [-104.78871, 41.87763], "km": 7.81, "src": "census-place-gazetteer"}
+{"q": "Arlington", "cat": "cdp-bare", "at": [-106.19974, 41.60526], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Arlington, WY", "cat": "cdp", "at": [-106.19974, 41.60526], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Arvada", "cat": "cdp-bare", "at": [-106.14198, 44.66218], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Arvada, WY", "cat": "cdp", "at": [-106.14198, 44.66218], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Boulder Flats", "cat": "cdp-bare", "at": [-108.7993, 42.91557], "km": 3.87, "src": "census-place-gazetteer", "top": 5}
+{"q": "Boulder Flats, WY", "cat": "cdp", "at": [-108.7993, 42.91557], "km": 3.87, "src": "census-place-gazetteer"}
+{"q": "Little America", "cat": "cdp-bare", "at": [-109.88488, 41.54936], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Little America, WY", "cat": "cdp", "at": [-109.88488, 41.54936], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Alpine Northeast", "cat": "cdp-bare", "at": [-111.00715, 43.19379], "km": 2.04, "src": "census-place-gazetteer", "top": 5}
+{"q": "Alpine Northeast, WY", "cat": "cdp", "at": [-111.00715, 43.19379], "km": 2.04, "src": "census-place-gazetteer"}
+{"q": "Meadow Acres", "cat": "cdp-bare", "at": [-106.09462, 42.85935], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Meadow Acres, WY", "cat": "cdp", "at": [-106.09462, 42.85935], "km": 2.0, "src": "census-place-gazetteer"}

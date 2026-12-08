@@ -115,8 +115,8 @@
 {"q": "5444 riverlook dr ne comstock park mi 49321", "cat": "address-typed", "at": [-85.63784, 43.06196], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
 {"q": "5408 Greenridge Dr", "cat": "address-street-only", "at": [-84.29053, 43.64721], "km": 0.3, "src": "openaddresses-mi", "county": "Midland", "top": 5}
 {"q": "39050 Eastridge Dr, Clinton Township, MI 48038, USA", "cat": "address-google", "at": [-82.94694, 42.58431], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
-{"q": "609 Madison Ave, City Of Grand Haven", "cat": "address", "at": [-86.22216, 43.06542], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
-{"q": "483 graafschap rd city of holland mi 49423", "cat": "address-typed", "at": [-86.13691, 42.77907], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "609 Madison Ave, Grand Haven", "cat": "address", "at": [-86.22216, 43.06542], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "483 graafschap rd holland mi 49423", "cat": "address-typed", "at": [-86.13691, 42.77907], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
 {"q": "5959 Cannonsburg Rd Ne", "cat": "address-street-only", "at": [-85.5214, 43.05877], "km": 0.3, "src": "openaddresses-mi", "county": "Kent", "top": 5}
 {"q": "2968 Ashbury Dr, Troy, MI 48083, USA", "cat": "address-google", "at": [-83.09016, 42.57615], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
 {"q": "38326 Kelmar St, Clinton Township", "cat": "address", "at": [-82.9167, 42.58058], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
@@ -247,7 +247,7 @@
 {"q": "8270 maxwell ave warren mi 48089", "cat": "address-typed", "at": [-83.02223, 42.46151], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
 {"q": "1104 Abigail Ct", "cat": "address-street-only", "at": [-83.46483, 42.53757], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland", "top": 5}
 {"q": "23157 Cass Ave, Farmington, MI 48335, USA", "cat": "address-google", "at": [-83.38066, 42.45998], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
-{"q": "21 Pine St, City Of Zeeland", "cat": "address", "at": [-86.02286, 42.81171], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "21 Pine St, Zeeland", "cat": "address", "at": [-86.02286, 42.81171], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
 {"q": "7416 buhr detroit mi 48212", "cat": "address-typed", "at": [-83.0275, 42.42409], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
 {"q": "361 W Wright Pl", "cat": "address-street-only", "at": [-87.36129, 46.4962], "km": 0.3, "src": "openaddresses-mi", "county": "Marquette", "top": 5}
 {"q": "6321 Pheasant Run, West Bloomfield, MI 48322, USA", "cat": "address-google", "at": [-83.42761, 42.54659], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}

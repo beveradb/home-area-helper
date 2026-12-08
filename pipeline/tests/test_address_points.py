@@ -249,3 +249,10 @@ def test_a_number_of_only_zeros_is_not_an_address():
             for n in ("0", "00", "10", "105")]
     points, held = ap.parse_rows(rows, "nena", [-73, 43, -72, 45])
     assert [p[1] for p in points] == ["10", "105"] and held == 0
+
+
+def test_a_town_written_with_its_kind_first_is_the_town():
+    assert ap.nena_city({"Post_Comm": "CITY OF MADISON"}) == "Madison"
+    assert ap.nena_city({"Post_Comm": "Village of Shorewood Hills"}) == "Shorewood Hills"
+    assert ap.nena_city({"Post_Comm": "TOWN OF"}) == "Town Of"  # nothing follows: left alone
+    assert ap.nena_city({"Post_Comm": "Townsend"}) == "Townsend"

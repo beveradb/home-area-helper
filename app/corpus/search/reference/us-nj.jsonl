@@ -1,0 +1,600 @@
+{"q": "225 Seymour Road, Hackettstown, NJ 07840, USA", "cat": "address-google", "at": [-74.83937, 40.83978], "km": 0.3, "src": "openaddresses-nj", "county": "Warren"}
+{"q": "11 Brotherton Road, Shamong", "cat": "address", "at": [-74.75337, 39.8388], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington"}
+{"q": "612 elizabeth avenue elizabethport nj 07206", "cat": "address-typed", "at": [-74.20047, 40.65633], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "27 South Clinton Avenue", "cat": "address-street-only", "at": [-75.00674, 39.95388], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington", "top": 5}
+{"q": "189 Parker Road, Long Valley, NJ 07853, USA", "cat": "address-google", "at": [-74.75034, 40.76214], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "554 Tempe Wick Road, Morristown", "cat": "address", "at": [-74.53594, 40.75667], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "102 poplar street jersey city nj 07307", "cat": "address-typed", "at": [-74.04865, 40.7554], "km": 0.3, "src": "openaddresses-nj", "county": "Hudson"}
+{"q": "906 Norwich Avenue", "cat": "address-street-only", "at": [-74.956, 40.02574], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington", "top": 5}
+{"q": "296 Woodside Avenue, Newark, NJ 07104, USA", "cat": "address-google", "at": [-74.16429, 40.77639], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "228 Douglas Road, Far Hills", "cat": "address", "at": [-74.60524, 40.67432], "km": 0.3, "src": "openaddresses-nj", "county": "Somerset"}
+{"q": "33 shade court maple shade nj 08052", "cat": "address-typed", "at": [-74.98138, 39.93043], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington"}
+{"q": "484 Fabyan Place", "cat": "address-street-only", "at": [-74.22839, 40.70878], "km": 0.3, "src": "openaddresses-nj", "county": "Essex", "top": 5}
+{"q": "238 Harrison Avenue, Highland Park, NJ 08904, USA", "cat": "address-google", "at": [-74.43338, 40.50321], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "14 West Rossisi Court, Farmingdale", "cat": "address", "at": [-74.18595, 40.22042], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "11 kindred lane belle mead nj 08502", "cat": "address-typed", "at": [-74.64202, 40.45441], "km": 0.3, "src": "openaddresses-nj", "county": "Somerset"}
+{"q": "6 Madison Court", "cat": "address-street-only", "at": [-74.91701, 39.89803], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington", "top": 5}
+{"q": "290 Matawan Avenue, Cliffwood, NJ 07721, USA", "cat": "address-google", "at": [-74.22657, 40.43796], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "216 Edpas Road, New Brunswick", "cat": "address", "at": [-74.47459, 40.48192], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "411 east 33rd street paterson nj 07504", "cat": "address-typed", "at": [-74.14334, 40.91004], "km": 0.3, "src": "openaddresses-nj", "county": "Passaic"}
+{"q": "807 Hueston Street", "cat": "address-street-only", "at": [-74.23276, 40.67392], "km": 0.3, "src": "openaddresses-nj", "county": "Union", "top": 5}
+{"q": "3711 Boxwood Court, Whippany, NJ 07981, USA", "cat": "address-google", "at": [-74.42491, 40.8189], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "1402 14th Street, Hammonton", "cat": "address", "at": [-74.85119, 39.61692], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic"}
+{"q": "222 lincoln avenue paulsboro nj 08066", "cat": "address-typed", "at": [-75.24428, 39.84685], "km": 0.3, "src": "openaddresses-nj", "county": "Gloucester"}
+{"q": "252 Highland Avenue", "cat": "address-street-only", "at": [-74.15321, 40.7616], "km": 0.3, "src": "openaddresses-nj", "county": "Hudson", "top": 5}
+{"q": "60 Maepaul Drive, Emerson, NJ 07630, USA", "cat": "address-google", "at": [-74.02692, 40.97101], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "117 East Atlantic Avenue, Haddon Heights", "cat": "address", "at": [-75.05917, 39.88386], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "1214 south richmond avenue point pleasant boro nj 08742", "cat": "address-typed", "at": [-74.04852, 40.07921], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "54 White Birch Court", "cat": "address-street-only", "at": [-74.78471, 39.97735], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington", "top": 5}
+{"q": "26 Leonard Terrace, Roseland, NJ 07068, USA", "cat": "address-google", "at": [-74.3023, 40.82053], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "1785 Manor Drive, Irvington", "cat": "address", "at": [-74.24937, 40.71246], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "210 albany avenue barrington nj 08007", "cat": "address-typed", "at": [-75.05474, 39.87385], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "53 Lock Street", "cat": "address-street-only", "at": [-74.95605, 40.76492], "km": 0.3, "src": "openaddresses-nj", "county": "Warren", "top": 5}
+{"q": "80 Glenn Oaks Court, Old Bridge, NJ 08857, USA", "cat": "address-google", "at": [-74.29793, 40.38173], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "2521 Allenwood Lakewood Road, Howell", "cat": "address", "at": [-74.13255, 40.12941], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "25 old forge drive warren nj 07059", "cat": "address-typed", "at": [-74.53943, 40.6231], "km": 0.3, "src": "openaddresses-nj", "county": "Somerset"}
+{"q": "135 Hickory Lane", "cat": "address-street-only", "at": [-74.83784, 39.89683], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington", "top": 5}
+{"q": "5 Tigers Court, Trenton, NJ 08619, USA", "cat": "address-google", "at": [-74.66848, 40.24976], "km": 0.3, "src": "openaddresses-nj", "county": "Mercer"}
+{"q": "3536 Westmoreland Drive, Mays Landing", "cat": "address", "at": [-74.65115, 39.45795], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic"}
+{"q": "408 burlington road bridgeton nj 08302", "cat": "address-typed", "at": [-75.20136, 39.39667], "km": 0.3, "src": "openaddresses-nj", "county": "Cumberland"}
+{"q": "131 Chelsea Way", "cat": "address-street-only", "at": [-74.58236, 40.57458], "km": 0.3, "src": "openaddresses-nj", "county": "Somerset", "top": 5}
+{"q": "9 Southern Drive, Eatontown, NJ 07724, USA", "cat": "address-google", "at": [-74.08635, 40.30781], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "953 Main Street, Shiloh", "cat": "address", "at": [-75.29957, 39.46001], "km": 0.3, "src": "openaddresses-nj", "county": "Cumberland"}
+{"q": "5 newport circle holmdel nj 07733", "cat": "address-typed", "at": [-74.18887, 40.36187], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "50 Eggert Crossing Road", "cat": "address-street-only", "at": [-74.73998, 40.27172], "km": 0.3, "src": "openaddresses-nj", "county": "Mercer", "top": 5}
+{"q": "1923 Chapel Avenue West, Cherry Hill, NJ 08002, USA", "cat": "address-google", "at": [-75.0268, 39.93187], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "806 Telluride Drive, Piscataway", "cat": "address", "at": [-74.44303, 40.57317], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "1832 hamburg avenue egg harbor city nj 08215", "cat": "address-typed", "at": [-74.62746, 39.55706], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic"}
+{"q": "29 Chestnut Street", "cat": "address-street-only", "at": [-74.23845, 40.58287], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex", "top": 5}
+{"q": "15 Brown Avenue, Prospect Park, NJ 07508, USA", "cat": "address-google", "at": [-74.17082, 40.93218], "km": 0.3, "src": "openaddresses-nj", "county": "Passaic"}
+{"q": "50 Windsor Pond Road, Princeton Junction", "cat": "address", "at": [-74.65717, 40.28579], "km": 0.3, "src": "openaddresses-nj", "county": "Mercer"}
+{"q": "538 4th avenue galloway nj 08205", "cat": "address-typed", "at": [-74.51749, 39.45835], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic"}
+{"q": "8 Sheffield Court", "cat": "address-street-only", "at": [-74.49841, 40.52173], "km": 0.3, "src": "openaddresses-nj", "county": "Somerset", "top": 5}
+{"q": "319 Spencer Place, Paramus, NJ 07652, USA", "cat": "address-google", "at": [-74.05331, 40.96133], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "95 Mercer Street, Wallington", "cat": "address", "at": [-74.11481, 40.85679], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "354 kentwood boulevard brick nj 08724", "cat": "address-typed", "at": [-74.11458, 40.07781], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "21 Queen Anne Drive", "cat": "address-street-only", "at": [-74.00658, 40.24119], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth", "top": 5}
+{"q": "26 Prospect Street, Jersey City, NJ 07307, USA", "cat": "address-google", "at": [-74.04877, 40.73778], "km": 0.3, "src": "openaddresses-nj", "county": "Hudson"}
+{"q": "207 Lawnside Avenue, Haddon Township", "cat": "address", "at": [-75.06017, 39.91877], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "434 waverly avenue neptune nj 07753", "cat": "address-typed", "at": [-74.08758, 40.21955], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "315 Maple Street", "cat": "address-street-only", "at": [-75.04827, 39.39225], "km": 0.3, "src": "openaddresses-nj", "county": "Cumberland", "top": 5}
+{"q": "2 Mc Manus Court, West Orange, NJ 07052, USA", "cat": "address-google", "at": [-74.25387, 40.81105], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "82 Emerald Place, Clark", "cat": "address", "at": [-74.30835, 40.62471], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "572 fairview road medford nj 08055", "cat": "address-typed", "at": [-74.83302, 39.85446], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington"}
+{"q": "1 Shaw Court", "cat": "address-street-only", "at": [-74.25217, 40.12181], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean", "top": 5}
+{"q": "201 Lincoln Street, Englewood, NJ 07631, USA", "cat": "address-google", "at": [-73.9588, 40.89299], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "539 Trenton Avenue, Elizabeth", "cat": "address", "at": [-74.20576, 40.64638], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "1739 47th street pennsauken nj 08110", "cat": "address-typed", "at": [-75.07043, 39.96025], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "46 Parker Street", "cat": "address-street-only", "at": [-74.56196, 40.89107], "km": 0.3, "src": "openaddresses-nj", "county": "Morris", "top": 5}
+{"q": "68 Raccoon Lane, Barnegat, NJ 08005, USA", "cat": "address-google", "at": [-74.30365, 39.76544], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "800 Orchard Street, Lanoka Harbor", "cat": "address", "at": [-74.19272, 39.86711], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "6 holly hill drive new egypt nj 08533", "cat": "address-typed", "at": [-74.47334, 40.09773], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "227 Lewis Street", "cat": "address-street-only", "at": [-74.00954, 40.26117], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth", "top": 5}
+{"q": "19 Jade Meadow Drive, Springfield, NJ 07081, USA", "cat": "address-google", "at": [-74.3209, 40.6897], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "2418 Apple Ridge Circle, Manasquan", "cat": "address", "at": [-74.0724, 40.12374], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "379 4th street jersey city nj 07302", "cat": "address-typed", "at": [-74.05154, 40.72438], "km": 0.3, "src": "openaddresses-nj", "county": "Hudson"}
+{"q": "8 9th Avenue", "cat": "address-street-only", "at": [-74.78038, 40.11829], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington", "top": 5}
+{"q": "37 Schiverea Avenue, Freehold, NJ 07728, USA", "cat": "address-google", "at": [-74.27023, 40.27115], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "336 Alden Street, Brick", "cat": "address", "at": [-74.10822, 40.04325], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "283 18th avenue brick nj 08724", "cat": "address-typed", "at": [-74.09701, 40.09578], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "1034E Long Beach Boulevard", "cat": "address-street-only", "at": [-74.15734, 39.67493], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean", "top": 5}
+{"q": "750 Andover Road, Union, NJ 07083, USA", "cat": "address-google", "at": [-74.30239, 40.70108], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "11 Benjamin Court, Woodcliff Lake", "cat": "address", "at": [-74.06834, 41.02782], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "7 scott lane manalapan nj 07726", "cat": "address-typed", "at": [-74.29742, 40.30131], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "41A Irving Street", "cat": "address-street-only", "at": [-74.21839, 40.57649], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex", "top": 5}
+{"q": "59 Rues Lane, East Brunswick, NJ 08816, USA", "cat": "address-google", "at": [-74.37814, 40.42054], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "337 Second Street, Hackensack", "cat": "address", "at": [-74.04988, 40.89263], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "29 maplewood road closter nj 07624", "cat": "address-typed", "at": [-73.94653, 40.95965], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "1457 Burleigh Avenue", "cat": "address-street-only", "at": [-74.89707, 39.04509], "km": 0.3, "src": "openaddresses-nj", "county": "Cape May", "top": 5}
+{"q": "126 East Susquehanna Drive, Little Egg Harbor Twp, NJ 08087, USA", "cat": "address-google", "at": [-74.3803, 39.56209], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "12 River Road, Montville", "cat": "address", "at": [-74.37657, 40.91403], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "119 ambler road somers point nj 08244", "cat": "address-typed", "at": [-74.61141, 39.3217], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic"}
+{"q": "25 Black Pine Lane", "cat": "address-street-only", "at": [-74.79105, 39.95644], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington", "top": 5}
+{"q": "1088 Arbutus Way, South Amboy, NJ 08879, USA", "cat": "address-google", "at": [-74.24818, 40.44631], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "9 Hillside Road, Manalapan", "cat": "address", "at": [-74.36547, 40.23988], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "26 mountain view court hamburg nj 07419", "cat": "address-typed", "at": [-74.59612, 41.15258], "km": 0.3, "src": "openaddresses-nj", "county": "Sussex"}
+{"q": "433 Elm Street", "cat": "address-street-only", "at": [-74.80784, 39.64034], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic", "top": 5}
+{"q": "1 Mercer Street, South River, NJ 08882, USA", "cat": "address-google", "at": [-74.37523, 40.44197], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "33 West Maple Avenue, Lindenwold", "cat": "address", "at": [-74.9948, 39.81809], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "216 east 3rd avenue wildwood nj 08260", "cat": "address-typed", "at": [-74.793, 39.00491], "km": 0.3, "src": "openaddresses-nj", "county": "Cape May"}
+{"q": "150 Mountain Avenue", "cat": "address-street-only", "at": [-74.48286, 40.56386], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex", "top": 5}
+{"q": "219 Elizabeth Avenue, Apartment 1, Elizabethport, NJ 07206, USA", "cat": "address-google", "at": [-74.19297, 40.64904], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "1411 Windsor Drive, West Deptford", "cat": "address", "at": [-75.20069, 39.81116], "km": 0.3, "src": "openaddresses-nj", "county": "Gloucester"}
+{"q": "41 rice run east brunswick nj 08816", "cat": "address-typed", "at": [-74.40541, 40.4241], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "70 Keller Way", "cat": "address-street-only", "at": [-74.7122, 39.46582], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic", "top": 5}
+{"q": "5206 Hana Road, Edison, NJ 08817, USA", "cat": "address-google", "at": [-74.40976, 40.53239], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "258 Rivervale Road, River Vale", "cat": "address", "at": [-74.00708, 40.99859], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "358 church street belford nj 07718", "cat": "address-typed", "at": [-74.09615, 40.41927], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "240 Smithtown Road", "cat": "address-street-only", "at": [-74.76981, 40.86904], "km": 0.3, "src": "openaddresses-nj", "county": "Morris", "top": 5}
+{"q": "134 High Oaks Drive, Warren, NJ 07059, USA", "cat": "address-google", "at": [-74.45968, 40.64467], "km": 0.3, "src": "openaddresses-nj", "county": "Somerset"}
+{"q": "20 South Oak Avenue, Pitman", "cat": "address", "at": [-75.13271, 39.73234], "km": 0.3, "src": "openaddresses-nj", "county": "Gloucester"}
+{"q": "3 graham court brick nj 08724", "cat": "address-typed", "at": [-74.13197, 40.09163], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "520 Us Highway 9", "cat": "address-street-only", "at": [-74.30475, 40.3225], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth", "top": 5}
+{"q": "12 Pullman Loop, Dayton, NJ 08810, USA", "cat": "address-google", "at": [-74.51328, 40.3724], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "210 Glen Drive, Cedar Knolls", "cat": "address", "at": [-74.44787, 40.82436], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "303 prospect avenue dunellen nj 08812", "cat": "address-typed", "at": [-74.46298, 40.58561], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "10 Jabez Street", "cat": "address-street-only", "at": [-74.15481, 40.71948], "km": 0.3, "src": "openaddresses-nj", "county": "Essex", "top": 5}
+{"q": "9 5th Street, Hazlet Township, NJ 07734, USA", "cat": "address-google", "at": [-74.14063, 40.44465], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "7360 Pleasant Avenue, Pennsauken", "cat": "address", "at": [-75.04758, 39.97246], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "217 powerville road boonton nj 07005", "cat": "address-typed", "at": [-74.42839, 40.91809], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "656 Seagull Drive", "cat": "address-street-only", "at": [-74.05125, 40.96479], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen", "top": 5}
+{"q": "259 Sextant Road, Manahawkin, NJ 08050, USA", "cat": "address-google", "at": [-74.29148, 39.74536], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "30 Westminster Drive, Voorhees", "cat": "address", "at": [-74.97523, 39.85347], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "3 lori lane lincoln park nj 07035", "cat": "address-typed", "at": [-74.27662, 40.9117], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "144 Eastwick Court", "cat": "address-street-only", "at": [-74.217, 40.39229], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth", "top": 5}
+{"q": "16 Laurel Drive, Tabernacle, NJ 08088, USA", "cat": "address-google", "at": [-74.75051, 39.84314], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington"}
+{"q": "11B Reading Road, Edison", "cat": "address", "at": [-74.39376, 40.54755], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "98 west end avenue summit nj 07901", "cat": "address-typed", "at": [-74.37876, 40.71886], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "190 Millton Avenue", "cat": "address-street-only", "at": [-74.28125, 40.69547], "km": 0.3, "src": "openaddresses-nj", "county": "Union", "top": 5}
+{"q": "202 Liberty Bell Road, Toms River, NJ 08755, USA", "cat": "address-google", "at": [-74.23016, 40.02642], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "1116 South 2nd Street, Millville", "cat": "address", "at": [-75.02798, 39.37874], "km": 0.3, "src": "openaddresses-nj", "county": "Cumberland"}
+{"q": "463 west lake avenue rahway nj 07065", "cat": "address-typed", "at": [-74.29057, 40.60405], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "1 William Harrison Drive", "cat": "address-street-only", "at": [-74.44624, 40.30837], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex", "top": 5}
+{"q": "1866 Flanagan Avenue, Williamstown, NJ 08094, USA", "cat": "address-google", "at": [-75.07995, 39.70185], "km": 0.3, "src": "openaddresses-nj", "county": "Gloucester"}
+{"q": "706 Stonegate Lane, Stanhope", "cat": "address", "at": [-74.71253, 40.91695], "km": 0.3, "src": "openaddresses-nj", "county": "Sussex"}
+{"q": "180 madison avenue haworth nj 07641", "cat": "address-typed", "at": [-73.98296, 40.96022], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "3 Dugans Lane", "cat": "address-street-only", "at": [-74.2276, 40.33766], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth", "top": 5}
+{"q": "105 Woodhollow Drive, Marlton, NJ 08053, USA", "cat": "address-google", "at": [-74.94443, 39.91376], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington"}
+{"q": "34 Braisington Avenue, Bellmawr", "cat": "address", "at": [-75.07554, 39.86757], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "24 canfield avenue mine hill nj 07803", "cat": "address-typed", "at": [-74.60209, 40.87819], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "820 Fairmount Avenue", "cat": "address-street-only", "at": [-74.42818, 40.70267], "km": 0.3, "src": "openaddresses-nj", "county": "Morris", "top": 5}
+{"q": "705 Abel Lane, Egg Harbor Township, NJ 08234, USA", "cat": "address-google", "at": [-74.63703, 39.34347], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic"}
+{"q": "123 Northfield Road, Parsippany", "cat": "address", "at": [-74.43176, 40.86298], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "115 madison street dover nj 07801", "cat": "address-typed", "at": [-74.56124, 40.87673], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "4 Poplar Terrace", "cat": "address-street-only", "at": [-75.03671, 39.84287], "km": 0.3, "src": "openaddresses-nj", "county": "Camden", "top": 5}
+{"q": "5 Anvil Court, Marlboro, NJ 07746, USA", "cat": "address-google", "at": [-74.27892, 40.31831], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "17 Fletcher Boulevard, Sicklerville", "cat": "address", "at": [-74.92436, 39.70946], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "41 huff terrace montvale nj 07645", "cat": "address-typed", "at": [-74.07584, 41.06047], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "271 Fort Lee Road", "cat": "address-street-only", "at": [-73.98803, 40.86199], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen", "top": 5}
+{"q": "1650 Myrtle Avenue, Plainfield, NJ 07063, USA", "cat": "address-google", "at": [-74.45565, 40.60109], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "32 Squaw Brook Road, North Haledon", "cat": "address", "at": [-74.18884, 40.95805], "km": 0.3, "src": "openaddresses-nj", "county": "Passaic"}
+{"q": "658 devon street kearny nj 07032", "cat": "address-typed", "at": [-74.13974, 40.77181], "km": 0.3, "src": "openaddresses-nj", "county": "Hudson"}
+{"q": "804 21st Street West", "cat": "address-street-only", "at": [-74.73019, 39.10803], "km": 0.3, "src": "openaddresses-nj", "county": "Cape May", "top": 5}
+{"q": "840 State Highway 50, Woodbine, NJ 08270, USA", "cat": "address-google", "at": [-74.7322, 39.25665], "km": 0.3, "src": "openaddresses-nj", "county": "Cape May"}
+{"q": "129 Garden Avenue, Belleville", "cat": "address", "at": [-74.16443, 40.79464], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "2049 barnsboro road blackwood nj 08012", "cat": "address-typed", "at": [-75.07761, 39.79524], "km": 0.3, "src": "openaddresses-nj", "county": "Gloucester"}
+{"q": "1017 Augusta Street", "cat": "address-street-only", "at": [-74.20142, 40.67305], "km": 0.3, "src": "openaddresses-nj", "county": "Union", "top": 5}
+{"q": "1711/2 Polk Street, Newark, NJ 07105, USA", "cat": "address-google", "at": [-74.15722, 40.72723], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "1459 Paul Boulevard, Manahawkin", "cat": "address", "at": [-74.2233, 39.66005], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "13 carlton drive cape may nj 08204", "cat": "address-typed", "at": [-74.94724, 38.98625], "km": 0.3, "src": "openaddresses-nj", "county": "Cape May"}
+{"q": "2710 Washington Avenue", "cat": "address-street-only", "at": [-74.61013, 39.56558], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic", "top": 5}
+{"q": "14 Country Juniper Lane, Egg Harbor Township, NJ 08234, USA", "cat": "address-google", "at": [-74.57367, 39.41579], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic"}
+{"q": "31 Lake Singleton Court, Little Egg Harbor Twp", "cat": "address", "at": [-74.3812, 39.56921], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "601 daisy court north brunswick nj 08902", "cat": "address-typed", "at": [-74.49958, 40.42483], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "442 62nd Street", "cat": "address-street-only", "at": [-74.0139, 40.7911], "km": 0.3, "src": "openaddresses-nj", "county": "Hudson", "top": 5}
+{"q": "30 Willow Street, Bayonne, NJ 07002, USA", "cat": "address-google", "at": [-74.11068, 40.67084], "km": 0.3, "src": "openaddresses-nj", "county": "Hudson"}
+{"q": "15 Christopher Street, Ramsey", "cat": "address", "at": [-74.13415, 41.05899], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "5 bonaire drive toms river nj 08757", "cat": "address-typed", "at": [-74.25878, 39.97693], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "88 Keller Way", "cat": "address-street-only", "at": [-74.71367, 39.46468], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic", "top": 5}
+{"q": "48 Fielek Terrace, Parlin, NJ 08859, USA", "cat": "address-google", "at": [-74.29111, 40.45677], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "117 Ryans Run, Sicklerville", "cat": "address", "at": [-74.91404, 39.7136], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "242 washington road princeton nj 08540", "cat": "address-typed", "at": [-74.63654, 40.32992], "km": 0.3, "src": "openaddresses-nj", "county": "Mercer"}
+{"q": "39-41 Newton Street", "cat": "address-street-only", "at": [-74.59274, 41.12248], "km": 0.3, "src": "openaddresses-nj", "county": "Sussex", "top": 5}
+{"q": "242 Long Branch Avenue, Bayville, NJ 08721, USA", "cat": "address-google", "at": [-74.14964, 39.92625], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "92 South Parkway, Clifton", "cat": "address", "at": [-74.12714, 40.83662], "km": 0.3, "src": "openaddresses-nj", "county": "Passaic"}
+{"q": "12 rodman lane westfield nj 07090", "cat": "address-typed", "at": [-74.34634, 40.66961], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "3740 Buffalo Avenue", "cat": "address-street-only", "at": [-74.58885, 39.57557], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic", "top": 5}
+{"q": "252 South 11th Street, Newark, NJ 07107, USA", "cat": "address-google", "at": [-74.19892, 40.74556], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "115 Wintergreen Drive, Manalapan", "cat": "address", "at": [-74.3487, 40.26165], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "334 king road north brunswick nj 08902", "cat": "address-typed", "at": [-74.45978, 40.45099], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "166 Peer Place", "cat": "address-street-only", "at": [-74.50856, 40.86413], "km": 0.3, "src": "openaddresses-nj", "county": "Morris", "top": 5}
+{"q": "798 Bay Avenue, Toms River, NJ 08753, USA", "cat": "address-google", "at": [-74.16848, 39.97369], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "31 Oliver Street, Lakewood", "cat": "address", "at": [-74.25064, 40.09826], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "2662 berkley street camden nj 08105", "cat": "address-typed", "at": [-75.08455, 39.9418], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "673 Lafayette Avenue", "cat": "address-street-only", "at": [-74.1557, 40.9613], "km": 0.3, "src": "openaddresses-nj", "county": "Passaic", "top": 5}
+{"q": "106 Glenn Avenue, Egg Harbor Township, NJ 08234, USA", "cat": "address-google", "at": [-74.62853, 39.42178], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic"}
+{"q": "106 Treacy Avenue, Newark", "cat": "address", "at": [-74.20368, 40.72287], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "102 7th avenue belmar nj 07719", "cat": "address-typed", "at": [-74.01353, 40.18028], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "108 Fox Chase Lane", "cat": "address-street-only", "at": [-74.9921, 39.90839], "km": 0.3, "src": "openaddresses-nj", "county": "Camden", "top": 5}
+{"q": "6B Barberry Drive, Lakewood, NJ 08701, USA", "cat": "address-google", "at": [-74.24345, 40.09838], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "915 Borden Avenue, Point Pleasant Boro", "cat": "address", "at": [-74.0567, 40.08668], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "1080 truxton drive perth amboy nj 08861", "cat": "address-typed", "at": [-74.28101, 40.53866], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "445 Thomson Avenue", "cat": "address-street-only", "at": [-75.24978, 39.82693], "km": 0.3, "src": "openaddresses-nj", "county": "Gloucester", "top": 5}
+{"q": "109 Emerson Street, Carteret, NJ 07008, USA", "cat": "address-google", "at": [-74.2232, 40.57732], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "72 Clark Place, Bloomfield", "cat": "address", "at": [-74.19193, 40.81499], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "72 4th street lodi nj 07644", "cat": "address-typed", "at": [-74.07774, 40.87771], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "32 Schindler Terrace", "cat": "address-street-only", "at": [-74.29498, 40.77582], "km": 0.3, "src": "openaddresses-nj", "county": "Essex", "top": 5}
+{"q": "618 Fredericksburg Avenue, Margate City, NJ 08402, USA", "cat": "address-google", "at": [-74.50208, 39.34271], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic"}
+{"q": "6 Avery Court, Madison", "cat": "address", "at": [-74.4185, 40.77059], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "443 east main street manasquan nj 08736", "cat": "address-typed", "at": [-74.03931, 40.11555], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "193 Forest Hill Road", "cat": "address-street-only", "at": [-74.25967, 40.77207], "km": 0.3, "src": "openaddresses-nj", "county": "Essex", "top": 5}
+{"q": "125 Morris Turnpike, Newton, NJ 07860, USA", "cat": "address-google", "at": [-74.75537, 41.12347], "km": 0.3, "src": "openaddresses-nj", "county": "Sussex"}
+{"q": "107 Livingston Street, Elizabethport", "cat": "address", "at": [-74.18715, 40.64884], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "508 cleveland avenue riverside nj 08075", "cat": "address-typed", "at": [-74.96034, 40.03084], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington"}
+{"q": "39 Coventry Circle East", "cat": "address-street-only", "at": [-74.88644, 39.85463], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington", "top": 5}
+{"q": "726 8th Avenue, Galloway, NJ 08205, USA", "cat": "address-google", "at": [-74.51875, 39.44302], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic"}
+{"q": "555 Patten Avenue, Long Branch", "cat": "address", "at": [-73.98937, 40.32351], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "459 la grande avenue fanwood nj 07023", "cat": "address-typed", "at": [-74.37483, 40.64353], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "161 East Alpine Street", "cat": "address-street-only", "at": [-74.18148, 40.71636], "km": 0.3, "src": "openaddresses-nj", "county": "Essex", "top": 5}
+{"q": "4043 State Highway 33, Neptune, NJ 07753, USA", "cat": "address-google", "at": [-74.10523, 40.21786], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "29 Mann Avenue, East Hanover", "cat": "address", "at": [-74.39221, 40.79422], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "590 barnegat road barnegat nj 08005", "cat": "address-typed", "at": [-74.37305, 39.79706], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "387 18th Avenue", "cat": "address-street-only", "at": [-74.20004, 40.73087], "km": 0.3, "src": "openaddresses-nj", "county": "Essex", "top": 5}
+{"q": "143 Melrose Avenue, Bergenfield, NJ 07621, USA", "cat": "address-google", "at": [-74.00462, 40.91921], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "301 Hanson Avenue, Piscataway", "cat": "address", "at": [-74.48129, 40.52849], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "401 monmouth avenue ocean gate nj 08740", "cat": "address-typed", "at": [-74.13104, 39.92719], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "2205 North Road", "cat": "address-street-only", "at": [-74.06605, 40.0785], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean", "top": 5}
+{"q": "65 West Greenbrook Road, Caldwell, NJ 07006, USA", "cat": "address-google", "at": [-74.26581, 40.87376], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "107 West 25th Avenue, Wildwood", "cat": "address", "at": [-74.80962, 38.99528], "km": 0.3, "src": "openaddresses-nj", "county": "Cape May"}
+{"q": "427 audubon avenue audubon nj 08106", "cat": "address-typed", "at": [-75.07893, 39.88959], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "144 South 3rd Avenue", "cat": "address-street-only", "at": [-74.589, 40.54129], "km": 0.3, "src": "openaddresses-nj", "county": "Somerset", "top": 5}
+{"q": "875 South 16th Street, Newark, NJ 07108, USA", "cat": "address-google", "at": [-74.21261, 40.72516], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "9 Coles Street, Jersey City", "cat": "address", "at": [-74.04811, 40.72168], "km": 0.3, "src": "openaddresses-nj", "county": "Hudson"}
+{"q": "67 pennsylvania avenue montvale nj 07645", "cat": "address-typed", "at": [-74.01938, 41.04698], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "506 Edgewood Avenue", "cat": "address-street-only", "at": [-75.04965, 39.92015], "km": 0.3, "src": "openaddresses-nj", "county": "Camden", "top": 5}
+{"q": "23 Trinity Place, Hillsdale, NJ 07642, USA", "cat": "address-google", "at": [-74.03594, 41.00089], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "165 Augusta Street, Irvington", "cat": "address", "at": [-74.23064, 40.72065], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "2481 hill road scotch plains nj 07076", "cat": "address-typed", "at": [-74.36996, 40.65322], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "3006 Kearsarge Road", "cat": "address-street-only", "at": [-75.10612, 39.90539], "km": 0.3, "src": "openaddresses-nj", "county": "Camden", "top": 5}
+{"q": "160 Casterline Road, Denville, NJ 07834, USA", "cat": "address-google", "at": [-74.5204, 40.85298], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "49 Webster Avenue, Seaside Heights", "cat": "address", "at": [-74.07301, 39.94021], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "108 preston street ridgefield park nj 07660", "cat": "address-typed", "at": [-74.02191, 40.86005], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "13 Fleetwood Drive", "cat": "address-street-only", "at": [-74.65304, 40.23453], "km": 0.3, "src": "openaddresses-nj", "county": "Mercer", "top": 5}
+{"q": "1120 Munyon Drive, Glassboro, NJ 08028, USA", "cat": "address-google", "at": [-75.15314, 39.69642], "km": 0.3, "src": "openaddresses-nj", "county": "Gloucester"}
+{"q": "22 Amara Lane, Westampton", "cat": "address", "at": [-74.85179, 40.0296], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington"}
+{"q": "13-10 plymouth drive fair lawn nj 07410", "cat": "address-typed", "at": [-74.12323, 40.92603], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "24 Brands Road", "cat": "address-street-only", "at": [-75.0636, 40.92469], "km": 0.3, "src": "openaddresses-nj", "county": "Warren", "top": 5}
+{"q": "4318 5th Avenue, Avalon, NJ 08202, USA", "cat": "address-google", "at": [-74.73677, 39.09033], "km": 0.3, "src": "openaddresses-nj", "county": "Cape May"}
+{"q": "13 Guthrie Road, Vernon", "cat": "address", "at": [-74.48717, 41.19549], "km": 0.3, "src": "openaddresses-nj", "county": "Sussex"}
+{"q": "427 north tennessee avenue atlantic city nj 08401", "cat": "address-typed", "at": [-74.43205, 39.36834], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic"}
+{"q": "6 Holmehill Lane", "cat": "address-street-only", "at": [-74.28341, 40.81617], "km": 0.3, "src": "openaddresses-nj", "county": "Essex", "top": 5}
+{"q": "766 Wooded Trail, Franklin Lakes, NJ 07417, USA", "cat": "address-google", "at": [-74.22601, 41.01047], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "35 West Main Street, Morristown", "cat": "address", "at": [-74.57888, 40.794], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "728 sherwood drive williamstown nj 08094", "cat": "address-typed", "at": [-74.99549, 39.67274], "km": 0.3, "src": "openaddresses-nj", "county": "Gloucester"}
+{"q": "320 Marine Court", "cat": "address-street-only", "at": [-74.00049, 40.87329], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen", "top": 5}
+{"q": "633 Concord Street, New Milford, NJ 07646, USA", "cat": "address-google", "at": [-74.00491, 40.94763], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "1908 Commonwealth Avenue, Strathmere", "cat": "address", "at": [-74.66514, 39.18818], "km": 0.3, "src": "openaddresses-nj", "county": "Cape May"}
+{"q": "47 patrick drive manahawkin nj 08050", "cat": "address-typed", "at": [-74.2245, 39.65873], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "105 John Place", "cat": "address-street-only", "at": [-74.01079, 40.91534], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen", "top": 5}
+{"q": "77 Hudson Street, Apartment 2511, Jersey City, NJ 07302, USA", "cat": "address-google", "at": [-74.03468, 40.71458], "km": 0.3, "src": "openaddresses-nj", "county": "Hudson"}
+{"q": "2222 Kilkare Parkway, Point Pleasant Boro", "cat": "address", "at": [-74.06843, 40.07642], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "55 quail hollow drive sewell nj 08080", "cat": "address-typed", "at": [-75.07486, 39.72585], "km": 0.3, "src": "openaddresses-nj", "county": "Gloucester"}
+{"q": "642 Clements Bridge Road", "cat": "address-street-only", "at": [-75.05471, 39.86486], "km": 0.3, "src": "openaddresses-nj", "county": "Camden", "top": 5}
+{"q": "810 Us Highway 9 South, Marmora, NJ 08223, USA", "cat": "address-google", "at": [-74.67248, 39.24904], "km": 0.3, "src": "openaddresses-nj", "county": "Cape May"}
+{"q": "359 Prospect Street, South Orange", "cat": "address", "at": [-74.26051, 40.73798], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "600 palisade avenue union city nj 07087", "cat": "address-typed", "at": [-74.03722, 40.75472], "km": 0.3, "src": "openaddresses-nj", "county": "Hudson"}
+{"q": "69 Smith Street", "cat": "address-street-only", "at": [-74.26566, 40.5078], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex", "top": 5}
+{"q": "120 Sheffield Court, Galloway, NJ 08205, USA", "cat": "address-google", "at": [-74.47007, 39.48278], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic"}
+{"q": "25 Gainsborough Court, Manalapan", "cat": "address", "at": [-74.30477, 40.2827], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "76 buckingham road montclair nj 07043", "cat": "address-typed", "at": [-74.19271, 40.84403], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "74 Farm Road", "cat": "address-street-only", "at": [-74.64172, 40.51461], "km": 0.3, "src": "openaddresses-nj", "county": "Somerset", "top": 5}
+{"q": "545 Chews Landing Road, Sicklerville, NJ 08081, USA", "cat": "address-google", "at": [-74.987, 39.72215], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "4 Silverthorn Lane, Belle Mead", "cat": "address", "at": [-74.63258, 40.43485], "km": 0.3, "src": "openaddresses-nj", "county": "Somerset"}
+{"q": "41 1st street hackensack nj 07601", "cat": "address-typed", "at": [-74.05375, 40.88244], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "802 Crescent Court", "cat": "address-street-only", "at": [-74.48666, 40.46888], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex", "top": 5}
+{"q": "37 North Terrace Avenue, Maple Shade, NJ 08052, USA", "cat": "address-google", "at": [-75.00568, 39.95638], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington"}
+{"q": "136 Ramblewood Parkway, Mount Laurel", "cat": "address", "at": [-74.94449, 39.9284], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington"}
+{"q": "732 west front street florence nj 08518", "cat": "address-typed", "at": [-74.81639, 40.12422], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington"}
+{"q": "12 East 4th Street", "cat": "address-street-only", "at": [-74.39962, 40.70358], "km": 0.3, "src": "openaddresses-nj", "county": "Union", "top": 5}
+{"q": "26 State Highway 34, Matawan, NJ 07747, USA", "cat": "address-google", "at": [-74.21487, 40.38701], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "108 Howard Avenue, South Bound Brook", "cat": "address", "at": [-74.53996, 40.55547], "km": 0.3, "src": "openaddresses-nj", "county": "Somerset"}
+{"q": "1706 hamilton street belleville nj 07109", "cat": "address-typed", "at": [-74.17173, 40.79915], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "802 Reading Avenue", "cat": "address-street-only", "at": [-74.83513, 39.07112], "km": 0.3, "src": "openaddresses-nj", "county": "Cape May", "top": 5}
+{"q": "100 Cheyenne Street, Tinton Falls, NJ 07712, USA", "cat": "address-google", "at": [-74.09504, 40.25187], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "309 North Richmond Avenue, Atlantic City", "cat": "address", "at": [-74.46282, 39.35248], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic"}
+{"q": "105 pine boulevard medford nj 08055", "cat": "address-typed", "at": [-74.85496, 39.86102], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington"}
+{"q": "13 South Baker Drive", "cat": "address-street-only", "at": [-74.28014, 40.10359], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean", "top": 5}
+{"q": "11 North Stevens Place, Hazlet, NJ 07730, USA", "cat": "address-google", "at": [-74.19898, 40.41971], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "60 Fern Place, Berkeley Heights", "cat": "address", "at": [-74.41885, 40.67838], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "26 sandhill court jamesburg nj 08831", "cat": "address-typed", "at": [-74.44785, 40.34978], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "224 Stagecoach Road", "cat": "address-street-only", "at": [-74.39894, 40.19981], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth", "top": 5}
+{"q": "254 West Adams Street, Paulsboro, NJ 08066, USA", "cat": "address-google", "at": [-75.24621, 39.83109], "km": 0.3, "src": "openaddresses-nj", "county": "Gloucester"}
+{"q": "430 Thomas Avenue, Little Egg Harbor Twp", "cat": "address", "at": [-74.32661, 39.64437], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "3203 dolphin avenue northfield nj 08225", "cat": "address-typed", "at": [-74.53551, 39.37392], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic"}
+{"q": "1405 6th Avenue", "cat": "address-street-only", "at": [-74.02718, 40.20479], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth", "top": 5}
+{"q": "186 Baltimore Avenue, Cranford, NJ 07016, USA", "cat": "address-google", "at": [-74.28208, 40.65093], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "73 Madison Avenue, Mount Holly", "cat": "address", "at": [-74.79373, 39.98939], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington"}
+{"q": "9 lucas lane millstone township nj 08510", "cat": "address-typed", "at": [-74.38653, 40.19518], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "238 Haworth Place", "cat": "address-street-only", "at": [-74.51516, 40.52235], "km": 0.3, "src": "openaddresses-nj", "county": "Somerset", "top": 5}
+{"q": "249 Sanford Street, East Orange, NJ 07018, USA", "cat": "address-google", "at": [-74.22955, 40.7535], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "4 Lancaster Place, Sicklerville", "cat": "address", "at": [-75.03653, 39.76178], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "451 south 13th street newark nj 07103", "cat": "address-typed", "at": [-74.20448, 40.73868], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "629 Viscaya Court", "cat": "address-street-only", "at": [-74.53177, 40.51948], "km": 0.3, "src": "openaddresses-nj", "county": "Somerset", "top": 5}
+{"q": "188 Herrontown Road, Princeton, NJ 08540, USA", "cat": "address-google", "at": [-74.62989, 40.37669], "km": 0.3, "src": "openaddresses-nj", "county": "Mercer"}
+{"q": "28 Overhill Road, East Brunswick", "cat": "address", "at": [-74.384, 40.41785], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "22 portland avenue clifton nj 07011", "cat": "address-typed", "at": [-74.13147, 40.87327], "km": 0.3, "src": "openaddresses-nj", "county": "Passaic"}
+{"q": "98 Centre Street", "cat": "address-street-only", "at": [-74.15025, 40.81097], "km": 0.3, "src": "openaddresses-nj", "county": "Essex", "top": 5}
+{"q": "68 Jonquil Lane, Toms River, NJ 08753, USA", "cat": "address-google", "at": [-74.13739, 40.01048], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "112 Saddle Ridge Road, Voorhees", "cat": "address", "at": [-75.00077, 39.85564], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "7806 marshall avenue margate city nj 08402", "cat": "address-typed", "at": [-74.50519, 39.33862], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic"}
+{"q": "196 Greenwood Loop Road", "cat": "address-street-only", "at": [-74.11551, 40.10677], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean", "top": 5}
+{"q": "101 Ashwood Drive, Brick, NJ 08723, USA", "cat": "address-google", "at": [-74.15228, 40.06921], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "445 South 9th Street, Newark", "cat": "address", "at": [-74.20155, 40.73595], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "28 west 48th street bayonne nj 07002", "cat": "address-typed", "at": [-74.10461, 40.68198], "km": 0.3, "src": "openaddresses-nj", "county": "Hudson"}
+{"q": "463 Ringwood Avenue", "cat": "address-street-only", "at": [-74.28754, 41.05626], "km": 0.3, "src": "openaddresses-nj", "county": "Passaic", "top": 5}
+{"q": "19 Demond Place, Somerville, NJ 08876, USA", "cat": "address-google", "at": [-74.60295, 40.5752], "km": 0.3, "src": "openaddresses-nj", "county": "Somerset"}
+{"q": "40 Gulick Street, Port Murray", "cat": "address", "at": [-74.93189, 40.76239], "km": 0.3, "src": "openaddresses-nj", "county": "Warren"}
+{"q": "1648 dolly drive vineland nj 08361", "cat": "address-typed", "at": [-74.97841, 39.46009], "km": 0.3, "src": "openaddresses-nj", "county": "Cumberland"}
+{"q": "1881 Pilgrim Way", "cat": "address-street-only", "at": [-74.26126, 40.70221], "km": 0.3, "src": "openaddresses-nj", "county": "Union", "top": 5}
+{"q": "1155 Fairmount Avenue, Elizabeth, NJ 07201, USA", "cat": "address-google", "at": [-74.20855, 40.67619], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "4308 Cottage Avenue, North Bergen", "cat": "address", "at": [-74.03086, 40.78167], "km": 0.3, "src": "openaddresses-nj", "county": "Hudson"}
+{"q": "107 east curtis street linden nj 07036", "cat": "address-typed", "at": [-74.25903, 40.63606], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "19 Hayward Street", "cat": "address-street-only", "at": [-74.53912, 40.57477], "km": 0.3, "src": "openaddresses-nj", "county": "Somerset", "top": 5}
+{"q": "2612 Spruce Street, Union, NJ 07083, USA", "cat": "address-google", "at": [-74.2945, 40.70145], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "71 Longhouse Drive, Hewitt", "cat": "address", "at": [-74.37242, 41.19145], "km": 0.3, "src": "openaddresses-nj", "county": "Passaic"}
+{"q": "93 minnehaha boulevard oakland nj 07436", "cat": "address-typed", "at": [-74.2295, 41.0392], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "403 Chairville Road", "cat": "address-street-only", "at": [-74.78982, 39.91299], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington", "top": 5}
+{"q": "262 Bank Street, Bridgeton, NJ 08302, USA", "cat": "address-google", "at": [-75.22732, 39.43619], "km": 0.3, "src": "openaddresses-nj", "county": "Cumberland"}
+{"q": "181 Colonial Avenue, Union", "cat": "address", "at": [-74.2701, 40.68487], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "2377 birch place manasquan nj 08736", "cat": "address-typed", "at": [-74.08921, 40.12534], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "56 Delwood Road", "cat": "address-street-only", "at": [-75.01144, 39.94187], "km": 0.3, "src": "openaddresses-nj", "county": "Camden", "top": 5}
+{"q": "429 Lenox Place, South Orange, NJ 07079, USA", "cat": "address-google", "at": [-74.27429, 40.74361], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "15 West Shore Drive, Pennington", "cat": "address", "at": [-74.76179, 40.34456], "km": 0.3, "src": "openaddresses-nj", "county": "Mercer"}
+{"q": "30 lavina court summit nj 07901", "cat": "address-typed", "at": [-74.38509, 40.71035], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "649 Littleton Road", "cat": "address-street-only", "at": [-74.43647, 40.8639], "km": 0.3, "src": "openaddresses-nj", "county": "Morris", "top": 5}
+{"q": "3 Agress Road, Millstone Township, NJ 08535, USA", "cat": "address-google", "at": [-74.44196, 40.22792], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "493 Rolling Hills Road, Bridgewater", "cat": "address", "at": [-74.65082, 40.59883], "km": 0.3, "src": "openaddresses-nj", "county": "Somerset"}
+{"q": "976 goose creek road toms river nj 08753", "cat": "address-typed", "at": [-74.15124, 39.97503], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "622 Academy Drive", "cat": "address-street-only", "at": [-74.08279, 40.08122], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean", "top": 5}
+{"q": "7 Hye Court, Milltown, NJ 08850, USA", "cat": "address-google", "at": [-74.42588, 40.45198], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "2 Rene Drive, Marlboro", "cat": "address", "at": [-74.27817, 40.32824], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "1588 almonesson road woodbury nj 08096", "cat": "address-typed", "at": [-75.09977, 39.82313], "km": 0.3, "src": "openaddresses-nj", "county": "Gloucester"}
+{"q": "310 Coolidge Avenue", "cat": "address-street-only", "at": [-74.49847, 39.43397], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic", "top": 5}
+{"q": "1430 Terrill Road, Scotch Plains, NJ 07076, USA", "cat": "address-google", "at": [-74.37312, 40.62279], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "214 Mountain View Road, Asbury", "cat": "address", "at": [-75.02679, 40.71374], "km": 0.3, "src": "openaddresses-nj", "county": "Warren"}
+{"q": "100 hobart manor long branch nj 07740", "cat": "address-typed", "at": [-73.98233, 40.31307], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "101 Park Court West", "cat": "address-street-only", "at": [-74.84896, 39.85836], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington", "top": 5}
+{"q": "414 East Tampa Avenue, Villas, NJ 08251, USA", "cat": "address-google", "at": [-74.92876, 39.03041], "km": 0.3, "src": "openaddresses-nj", "county": "Cape May"}
+{"q": "241 Park Place, Audubon", "cat": "address", "at": [-75.05581, 39.89185], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "32 2nd street fanwood nj 07023", "cat": "address-typed", "at": [-74.38522, 40.63941], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "91 Beaver Avenue", "cat": "address-street-only", "at": [-74.32401, 39.9487], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean", "top": 5}
+{"q": "6 Thames Avenue, Piscataway, NJ 08854, USA", "cat": "address-google", "at": [-74.43003, 40.54146], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "4582 9, Howell", "cat": "address", "at": [-74.22744, 40.14068], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "320 ninth street carlstadt nj 07072", "cat": "address-typed", "at": [-74.08928, 40.83481], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "235 White Street", "cat": "address-street-only", "at": [-73.97167, 40.9024], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen", "top": 5}
+{"q": "3380 Siena Way, Vineland, NJ 08361, USA", "cat": "address-google", "at": [-74.96492, 39.45804], "km": 0.3, "src": "openaddresses-nj", "county": "Cumberland"}
+{"q": "32 Hawthorne Avenue, Morris Plains", "cat": "address", "at": [-74.4915, 40.82556], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "10 tailor lane sicklerville nj 08081", "cat": "address-typed", "at": [-74.97943, 39.75395], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "15 Candlelight Circle", "cat": "address-street-only", "at": [-74.74863, 40.07185], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington", "top": 5}
+{"q": "37 Korwel Circle, West Orange, NJ 07052, USA", "cat": "address-google", "at": [-74.29221, 40.76893], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "89 Arlington Avenue, Clifton", "cat": "address", "at": [-74.13526, 40.8807], "km": 0.3, "src": "openaddresses-nj", "county": "Passaic"}
+{"q": "360 bruck avenue perth amboy nj 08861", "cat": "address-typed", "at": [-74.26995, 40.52795], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "23 Running Hills Drive", "cat": "address-street-only", "at": [-74.78028, 41.0464], "km": 0.3, "src": "openaddresses-nj", "county": "Sussex", "top": 5}
+{"q": "720 Radcliffe Road, Lanoka Harbor, NJ 08734, USA", "cat": "address-google", "at": [-74.20468, 39.87421], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "47 Balsam Avenue, East Hanover", "cat": "address", "at": [-74.36012, 40.8351], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "672 haleyville road port norris nj 08349", "cat": "address-typed", "at": [-75.08532, 39.27338], "km": 0.3, "src": "openaddresses-nj", "county": "Cumberland"}
+{"q": "16 Pleasant Place", "cat": "address-street-only", "at": [-73.99887, 40.26234], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth", "top": 5}
+{"q": "36 Ramapo Drive, Basking Ridge, NJ 07920, USA", "cat": "address-google", "at": [-74.61347, 40.64686], "km": 0.3, "src": "openaddresses-nj", "county": "Somerset"}
+{"q": "4 Vincent Drive, Clifton", "cat": "address", "at": [-74.18629, 40.86152], "km": 0.3, "src": "openaddresses-nj", "county": "Passaic"}
+{"q": "210 mason avenue trenton nj 08610", "cat": "address-typed", "at": [-74.7205, 40.21839], "km": 0.3, "src": "openaddresses-nj", "county": "Mercer"}
+{"q": "157 Ciseley Drive", "cat": "address-street-only", "at": [-74.97901, 39.73965], "km": 0.3, "src": "openaddresses-nj", "county": "Camden", "top": 5}
+{"q": "5359 Riverside Station Boulevard, Secaucus, NJ 07094, USA", "cat": "address-google", "at": [-74.08117, 40.76513], "km": 0.3, "src": "openaddresses-nj", "county": "Hudson"}
+{"q": "16 Pine Street, Beachwood", "cat": "address", "at": [-74.19894, 39.91725], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "201 province line road allentown nj 08501", "cat": "address-typed", "at": [-74.55761, 40.09043], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "77 Edison Terrace", "cat": "address-street-only", "at": [-74.55705, 41.05535], "km": 0.3, "src": "openaddresses-nj", "county": "Sussex", "top": 5}
+{"q": "89 Birchview Drive, Piscataway, NJ 08854, USA", "cat": "address-google", "at": [-74.51127, 40.54318], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "25 Tuscany Terrace, Lakewood", "cat": "address", "at": [-74.17656, 40.10129], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "91 somerset street somerville nj 08876", "cat": "address-typed", "at": [-74.62363, 40.56965], "km": 0.3, "src": "openaddresses-nj", "county": "Somerset"}
+{"q": "53 East 33rd Street", "cat": "address-street-only", "at": [-74.10908, 40.67128], "km": 0.3, "src": "openaddresses-nj", "county": "Hudson", "top": 5}
+{"q": "35 Dickinson Court, Red Bank, NJ 07701, USA", "cat": "address-google", "at": [-74.09935, 40.34942], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "39 Hobart Avenue, Short Hills", "cat": "address", "at": [-74.31459, 40.72808], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "12 regina street union nj 07083", "cat": "address-typed", "at": [-74.28811, 40.70376], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "915 North Oaks Boulevard", "cat": "address-street-only", "at": [-74.47943, 40.46068], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex", "top": 5}
+{"q": "206 Brandon Court, Montvale, NJ 07645, USA", "cat": "address-google", "at": [-74.05374, 41.06413], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "102 Empire Street, Newark", "cat": "address", "at": [-74.1936, 40.70837], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "81 east pleasant avenue maywood nj 07607", "cat": "address-typed", "at": [-74.05875, 40.90227], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "5 Wilshire Road", "cat": "address-street-only", "at": [-74.48534, 40.61998], "km": 0.3, "src": "openaddresses-nj", "county": "Somerset", "top": 5}
+{"q": "6606B Normandy Drive, Mount Laurel, NJ 08054, USA", "cat": "address-google", "at": [-74.88254, 39.97523], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington"}
+{"q": "517 Barnegat Avenue, Toms River", "cat": "address", "at": [-74.13522, 39.9492], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "286 chancellor avenue newark nj 07112", "cat": "address-typed", "at": [-74.22021, 40.70862], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "2245 Vauxhall Road", "cat": "address-street-only", "at": [-74.27423, 40.70454], "km": 0.3, "src": "openaddresses-nj", "county": "Union", "top": 5}
+{"q": "1231 West Park Avenue, Ocean, NJ 07712, USA", "cat": "address-google", "at": [-74.07046, 40.25966], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "125 Apache Trail, Medford", "cat": "address", "at": [-74.80429, 39.86122], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington"}
+{"q": "170 terrace avenue lodi nj 07644", "cat": "address-typed", "at": [-74.08766, 40.86748], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "51 West Chestnut Avenue", "cat": "address-street-only", "at": [-75.03961, 39.47865], "km": 0.3, "src": "openaddresses-nj", "county": "Cumberland", "top": 5}
+{"q": "135 Washington Avenue, Chatham, NJ 07928, USA", "cat": "address-google", "at": [-74.39065, 40.73397], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "378 Broughton Avenue, Bloomfield", "cat": "address", "at": [-74.18023, 40.82156], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "26 gordon avenue lawrence township nj 08648", "cat": "address-typed", "at": [-74.73079, 40.29961], "km": 0.3, "src": "openaddresses-nj", "county": "Mercer"}
+{"q": "195 Rosenhayn Avenue", "cat": "address-street-only", "at": [-75.2007, 39.44993], "km": 0.3, "src": "openaddresses-nj", "county": "Cumberland", "top": 5}
+{"q": "154 Pomona Avenue, Newark, NJ 07112, USA", "cat": "address-google", "at": [-74.21349, 40.70791], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "46 Kearney Avenue, Seaside Heights", "cat": "address", "at": [-74.07159, 39.94616], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "73 7th avenue hawthorne nj 07506", "cat": "address-typed", "at": [-74.15011, 40.96039], "km": 0.3, "src": "openaddresses-nj", "county": "Passaic"}
+{"q": "25 Fawn Court", "cat": "address-street-only", "at": [-74.77927, 39.9753], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington", "top": 5}
+{"q": "42 Brookside Court, Newton, NJ 07860, USA", "cat": "address-google", "at": [-74.75347, 41.06075], "km": 0.3, "src": "openaddresses-nj", "county": "Sussex"}
+{"q": "4 Lois Avenue, East Brunswick", "cat": "address", "at": [-74.40286, 40.43412], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "384 hobart avenue haledon nj 07508", "cat": "address-typed", "at": [-74.18709, 40.93577], "km": 0.3, "src": "openaddresses-nj", "county": "Passaic"}
+{"q": "478 Cottonwood Court", "cat": "address-street-only", "at": [-74.2645, 40.20221], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth", "top": 5}
+{"q": "1326 Saint Mark Drive, Glendora, NJ 08029, USA", "cat": "address-google", "at": [-75.06542, 39.84529], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "125 West Welling Avenue, Pennington", "cat": "address", "at": [-74.79426, 40.31962], "km": 0.3, "src": "openaddresses-nj", "county": "Mercer"}
+{"q": "225 west ridgewood avenue pleasantville nj 08232", "cat": "address-typed", "at": [-74.54169, 39.38123], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic"}
+{"q": "204 Spruce Drive", "cat": "address-street-only", "at": [-74.15844, 40.03584], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean", "top": 5}
+{"q": "196 Lafayette Street, West Orange, NJ 07052, USA", "cat": "address-google", "at": [-74.24144, 40.77099], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "342 North 4th Street, Surf City", "cat": "address", "at": [-74.17548, 39.65991], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "2113 jockey hollow trail somerset nj 08873", "cat": "address-typed", "at": [-74.56925, 40.529], "km": 0.3, "src": "openaddresses-nj", "county": "Somerset"}
+{"q": "134 Stony Hill Road", "cat": "address-street-only", "at": [-74.06475, 40.29308], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth", "top": 5}
+{"q": "119 Park Avenue, Paterson, NJ 07501, USA", "cat": "address-google", "at": [-74.16132, 40.91537], "km": 0.3, "src": "openaddresses-nj", "county": "Passaic"}
+{"q": "1046 Riverton Street, North Brunswick", "cat": "address", "at": [-74.47002, 40.46637], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "13-46 hedman place fair lawn nj 07410", "cat": "address-typed", "at": [-74.10905, 40.94121], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "473 State Highway 38", "cat": "address-street-only", "at": [-74.99412, 39.94233], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington", "top": 5}
+{"q": "300 Locust Avenue, Howell, NJ 07731, USA", "cat": "address-google", "at": [-74.19993, 40.1327], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "18 Nassau Road, Somers Point", "cat": "address", "at": [-74.60469, 39.3222], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic"}
+{"q": "86 martha avenue wrightstown nj 08562", "cat": "address-typed", "at": [-74.61623, 40.03606], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington"}
+{"q": "32 Flintlock Drive", "cat": "address-street-only", "at": [-74.75101, 40.75585], "km": 0.3, "src": "openaddresses-nj", "county": "Morris", "top": 5}
+{"q": "30 Churchill Downs Drive, Tinton Falls, NJ 07724, USA", "cat": "address-google", "at": [-74.07027, 40.31115], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "12 Parkside Avenue, Madison", "cat": "address", "at": [-74.40053, 40.76047], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "612 fordville road bridgeton nj 08302", "cat": "address-typed", "at": [-75.17594, 39.422], "km": 0.3, "src": "openaddresses-nj", "county": "Cumberland"}
+{"q": "52 East Railway Avenue", "cat": "address-street-only", "at": [-74.15789, 40.90001], "km": 0.3, "src": "openaddresses-nj", "county": "Passaic", "top": 5}
+{"q": "28 Willow Avenue, Garwood, NJ 07027, USA", "cat": "address-google", "at": [-74.31485, 40.65244], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "813 Mount Prospect Avenue, Newark", "cat": "address", "at": [-74.16309, 40.7801], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "1955 us highway 9 cape may court house nj 08210", "cat": "address-typed", "at": [-74.77377, 39.1506], "km": 0.3, "src": "openaddresses-nj", "county": "Cape May"}
+{"q": "100 Sycamore Road", "cat": "address-street-only", "at": [-74.10123, 40.69872], "km": 0.3, "src": "openaddresses-nj", "county": "Hudson", "top": 5}
+{"q": "6 Ridge Road, Lyndhurst, NJ 07071, USA", "cat": "address-google", "at": [-74.1132, 40.81566], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "64 Woodward Street, Saddle Brook", "cat": "address", "at": [-74.08495, 40.89361], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "334 columbia road hammonton nj 08037", "cat": "address-typed", "at": [-74.75671, 39.66005], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic"}
+{"q": "18 Stonehenge Drive", "cat": "address-street-only", "at": [-74.7889, 39.9712], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington", "top": 5}
+{"q": "615 East Cherry Street, Vineland, NJ 08360, USA", "cat": "address-google", "at": [-75.02319, 39.47978], "km": 0.3, "src": "openaddresses-nj", "county": "Cumberland"}
+{"q": "5638 Chestnut Avenue, Vineland", "cat": "address", "at": [-74.88957, 39.47285], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic"}
+{"q": "2003 jamestown common hillsborough nj 08844", "cat": "address-typed", "at": [-74.6565, 40.51042], "km": 0.3, "src": "openaddresses-nj", "county": "Somerset"}
+{"q": "910 Chelton Avenue", "cat": "address-street-only", "at": [-75.11022, 39.91794], "km": 0.3, "src": "openaddresses-nj", "county": "Camden", "top": 5}
+{"q": "68 Manito Avenue, Oakland, NJ 07436, USA", "cat": "address-google", "at": [-74.21872, 41.03711], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "83 Foyer Street, Edison", "cat": "address", "at": [-74.40868, 40.49966], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "7 berkshire lane southampton nj 08088", "cat": "address-typed", "at": [-74.7145, 39.91442], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington"}
+{"q": "517 Trenton Avenue", "cat": "address-street-only", "at": [-74.20573, 40.64638], "km": 0.3, "src": "openaddresses-nj", "county": "Union", "top": 5}
+{"q": "2 Quarry Place, Tinton Falls, NJ 07753, USA", "cat": "address-google", "at": [-74.09608, 40.2334], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "28 Higgins Road, Old Bridge", "cat": "address", "at": [-74.2857, 40.38945], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "567 andress terrace union nj 07083", "cat": "address-typed", "at": [-74.26028, 40.68553], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "197 Cleveland Court", "cat": "address-street-only", "at": [-74.09888, 40.10023], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean", "top": 5}
+{"q": "64 Lilac Lane, Paramus, NJ 07652, USA", "cat": "address-google", "at": [-74.05386, 40.91956], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "137 Oak Street, Ridgewood", "cat": "address", "at": [-74.11663, 40.98311], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "8 brittany road montville nj 07045", "cat": "address-typed", "at": [-74.35825, 40.89029], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "1563 Alamitos Drive", "cat": "address-street-only", "at": [-74.1563, 40.09163], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean", "top": 5}
+{"q": "14 Clove Road, Little Falls, NJ 07424, USA", "cat": "address-google", "at": [-74.20122, 40.86308], "km": 0.3, "src": "openaddresses-nj", "county": "Passaic"}
+{"q": "24 Cedar Lane, Trenton", "cat": "address", "at": [-74.73428, 40.20117], "km": 0.3, "src": "openaddresses-nj", "county": "Mercer"}
+{"q": "149 hawthorne drive mount holly nj 08060", "cat": "address-typed", "at": [-74.77814, 40.00502], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington"}
+{"q": "18 Adams Avenue", "cat": "address-street-only", "at": [-74.29286, 40.66149], "km": 0.3, "src": "openaddresses-nj", "county": "Union", "top": 5}
+{"q": "28 Breckenridge Terrace, Butler, NJ 07405, USA", "cat": "address-google", "at": [-74.36528, 41.00505], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "100 Atlantic Avenue, Wildwood", "cat": "address", "at": [-74.79118, 39.00561], "km": 0.3, "src": "openaddresses-nj", "county": "Cape May"}
+{"q": "104 guilden street new brunswick nj 08901", "cat": "address-typed", "at": [-74.45669, 40.49992], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "40 Essex Drive", "cat": "address-street-only", "at": [-74.04102, 40.32331], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth", "top": 5}
+{"q": "1 Harrison Avenue, Little Silver, NJ 07739, USA", "cat": "address-google", "at": [-74.04382, 40.34467], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "124 Wally Drive, Richland", "cat": "address", "at": [-74.86455, 39.49745], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic"}
+{"q": "50 forest road glen rock nj 07452", "cat": "address-typed", "at": [-74.11619, 40.96803], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "111 Pinnacle Place", "cat": "address-street-only", "at": [-75.10999, 39.75458], "km": 0.3, "src": "openaddresses-nj", "county": "Gloucester", "top": 5}
+{"q": "39A Mount Prospect Avenue, Newark, NJ 07104, USA", "cat": "address-google", "at": [-74.17774, 40.75268], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "20 Auryansen Court, Closter", "cat": "address", "at": [-73.94673, 40.97179], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "27 jason court colonia nj 07067", "cat": "address-typed", "at": [-74.32161, 40.59306], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "19 Belaire Court", "cat": "address-street-only", "at": [-74.29215, 40.82548], "km": 0.3, "src": "openaddresses-nj", "county": "Essex", "top": 5}
+{"q": "25 Bridle Lane, Sewell, NJ 08080, USA", "cat": "address-google", "at": [-75.09257, 39.77182], "km": 0.3, "src": "openaddresses-nj", "county": "Gloucester"}
+{"q": "109 Petersburg Road, Hackettstown", "cat": "address", "at": [-74.85659, 40.87816], "km": 0.3, "src": "openaddresses-nj", "county": "Warren"}
+{"q": "1441 lawrence road lawrence township nj 08648", "cat": "address-typed", "at": [-74.74042, 40.26888], "km": 0.3, "src": "openaddresses-nj", "county": "Mercer"}
+{"q": "314 Anthony Avenue", "cat": "address-street-only", "at": [-74.14193, 39.94824], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean", "top": 5}
+{"q": "1004 State Road, Princeton, NJ 08540, USA", "cat": "address-google", "at": [-74.65355, 40.39422], "km": 0.3, "src": "openaddresses-nj", "county": "Somerset"}
+{"q": "592B Tilton Way, Monroe Township", "cat": "address", "at": [-74.47374, 40.33209], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "432 summer avenue newark nj 07104", "cat": "address-typed", "at": [-74.16809, 40.76647], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "29 Bella Vista Avenue", "cat": "address-street-only", "at": [-74.08345, 40.89443], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen", "top": 5}
+{"q": "247 Snyder Street, Orange, NJ 07050, USA", "cat": "address-google", "at": [-74.2252, 40.77479], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "607 McCarter Highway, Newark", "cat": "address", "at": [-74.17142, 40.72801], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "5 main street new egypt nj 08533", "cat": "address-typed", "at": [-74.52964, 40.06778], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "19 Progress Street", "cat": "address-street-only", "at": [-74.35843, 40.60097], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex", "top": 5}
+{"q": "323 Woodlake Manor Drive, Lakewood, NJ 08701, USA", "cat": "address-google", "at": [-74.17327, 40.09111], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "77 Wyandotte Avenue, Dumont", "cat": "address", "at": [-74.00604, 40.94505], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "65 savannah road jackson nj 08527", "cat": "address-typed", "at": [-74.37434, 40.07744], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "138 Arden Court", "cat": "address-street-only", "at": [-74.16841, 40.04216], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean", "top": 5}
+{"q": "33 Henley Avenue, Cranford, NJ 07016, USA", "cat": "address-google", "at": [-74.30707, 40.66627], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "148 May Street, Hawthorne", "cat": "address", "at": [-74.15841, 40.94586], "km": 0.3, "src": "openaddresses-nj", "county": "Passaic"}
+{"q": "191 back neck road bridgeton nj 08302", "cat": "address-typed", "at": [-75.24232, 39.37289], "km": 0.3, "src": "openaddresses-nj", "county": "Cumberland"}
+{"q": "354 Grande Boulevard", "cat": "address-street-only", "at": [-75.15842, 39.68833], "km": 0.3, "src": "openaddresses-nj", "county": "Gloucester", "top": 5}
+{"q": "2402 Columbia Avenue, Ewing, NJ 08638, USA", "cat": "address-google", "at": [-74.76129, 40.24927], "km": 0.3, "src": "openaddresses-nj", "county": "Mercer"}
+{"q": "9 Crown Road, Ewing", "cat": "address", "at": [-74.77901, 40.28246], "km": 0.3, "src": "openaddresses-nj", "county": "Mercer"}
+{"q": "1026 chelton parkway cherry hill nj 08034", "cat": "address-typed", "at": [-74.99779, 39.9131], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "1308 Castle Drive", "cat": "address-street-only", "at": [-74.27891, 40.7092], "km": 0.3, "src": "openaddresses-nj", "county": "Union", "top": 5}
+{"q": "55 Glen Alpin Road, Morristown, NJ 07960, USA", "cat": "address-google", "at": [-74.50817, 40.74657], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "139 Marshmallow Road, Lavallette", "cat": "address", "at": [-74.06392, 39.99725], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "621 campbell avenue long branch nj 07740", "cat": "address-typed", "at": [-74.00301, 40.29473], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "114 Bergen Avenue", "cat": "address-street-only", "at": [-74.11049, 41.0146], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen", "top": 5}
+{"q": "354 South Academy Street, Glassboro, NJ 08028, USA", "cat": "address-google", "at": [-75.10655, 39.67856], "km": 0.3, "src": "openaddresses-nj", "county": "Gloucester"}
+{"q": "203 South Lincoln Avenue, Middlesex", "cat": "address", "at": [-74.48876, 40.57878], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "806 south delsea drive clayton nj 08312", "cat": "address-typed", "at": [-75.08883, 39.64583], "km": 0.3, "src": "openaddresses-nj", "county": "Gloucester"}
+{"q": "194 Chambersbridge Road", "cat": "address-street-only", "at": [-74.14594, 40.06629], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean", "top": 5}
+{"q": "3 Penlaw Road, Lawrence Township, NJ 08648, USA", "cat": "address-google", "at": [-74.73833, 40.29334], "km": 0.3, "src": "openaddresses-nj", "county": "Mercer"}
+{"q": "21 Highland Avenue, Stanhope", "cat": "address", "at": [-74.69733, 40.91322], "km": 0.3, "src": "openaddresses-nj", "county": "Sussex"}
+{"q": "29 lincoln boulevard lincoln park nj 07035", "cat": "address-typed", "at": [-74.2743, 40.89863], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "129 Dutch Road", "cat": "address-street-only", "at": [-74.44228, 40.43433], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex", "top": 5}
+{"q": "1223 McKinley Court, Princeton, NJ 08540, USA", "cat": "address-google", "at": [-74.6368, 40.39171], "km": 0.3, "src": "openaddresses-nj", "county": "Somerset"}
+{"q": "20 Merlin Drive, Washington", "cat": "address", "at": [-74.97059, 40.73431], "km": 0.3, "src": "openaddresses-nj", "county": "Warren"}
+{"q": "9 abington road mount laurel nj 08054", "cat": "address-typed", "at": [-74.90183, 39.92028], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington"}
+{"q": "11 Vail Valley Drive", "cat": "address-street-only", "at": [-74.3511, 40.30445], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth", "top": 5}
+{"q": "193 North 18th Street, East Orange, NJ 07017, USA", "cat": "address-google", "at": [-74.19629, 40.7647], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "120 Raymond Road, Monmouth Junction", "cat": "address", "at": [-74.58096, 40.38011], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "528 franklin terrace wyckoff nj 07481", "cat": "address-typed", "at": [-74.15325, 40.97604], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "404 Crafton Avenue", "cat": "address-street-only", "at": [-75.11926, 39.73242], "km": 0.3, "src": "openaddresses-nj", "county": "Gloucester", "top": 5}
+{"q": "325 Rhode Island Avenue, Cherry Hill, NJ 08002, USA", "cat": "address-google", "at": [-75.01221, 39.924], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "104 Fenchurch Way, Neptune", "cat": "address", "at": [-74.0441, 40.20824], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "20 lawrencia drive lawrence township nj 08648", "cat": "address-typed", "at": [-74.74692, 40.29573], "km": 0.3, "src": "openaddresses-nj", "county": "Mercer"}
+{"q": "92 Joann Court", "cat": "address-street-only", "at": [-74.53608, 40.37857], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex", "top": 5}
+{"q": "16-02 Everett Terrace, Fair Lawn, NJ 07410, USA", "cat": "address-google", "at": [-74.13035, 40.93978], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "22 Park Hill Terrace, Princeton Junction", "cat": "address", "at": [-74.60721, 40.29336], "km": 0.3, "src": "openaddresses-nj", "county": "Mercer"}
+{"q": "447 west lookout avenue hackensack nj 07601", "cat": "address-typed", "at": [-74.05393, 40.90114], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "27 Bogert Place", "cat": "address-street-only", "at": [-74.18716, 40.85312], "km": 0.3, "src": "openaddresses-nj", "county": "Passaic", "top": 5}
+{"q": "147 Saratoga Lane, Swedesboro, NJ 08085, USA", "cat": "address-google", "at": [-75.32968, 39.74531], "km": 0.3, "src": "openaddresses-nj", "county": "Gloucester"}
+{"q": "343 Passaic Avenue, Lodi", "cat": "address", "at": [-74.09475, 40.87129], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "128 franklin avenue egg harbor township nj 08234", "cat": "address-typed", "at": [-74.58504, 39.41589], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic"}
+{"q": "68 Huff Terrace", "cat": "address-street-only", "at": [-74.07586, 41.06422], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen", "top": 5}
+{"q": "110 Grand Street, Paterson, NJ 07501, USA", "cat": "address-google", "at": [-74.18367, 40.9096], "km": 0.3, "src": "openaddresses-nj", "county": "Passaic"}
+{"q": "162 West Commerce Street, Bridgeton", "cat": "address", "at": [-75.24229, 39.4305], "km": 0.3, "src": "openaddresses-nj", "county": "Cumberland"}
+{"q": "127 bergen street hackettstown nj 07840", "cat": "address-typed", "at": [-74.83049, 40.85668], "km": 0.3, "src": "openaddresses-nj", "county": "Warren"}
+{"q": "28 East Elm Street", "cat": "address-street-only", "at": [-74.25643, 40.63328], "km": 0.3, "src": "openaddresses-nj", "county": "Union", "top": 5}
+{"q": "44 Fieldcrest Drive, Scotch Plains, NJ 07076, USA", "cat": "address-google", "at": [-74.36454, 40.64021], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "2244 Norfolk Avenue, Egg Harbor City", "cat": "address", "at": [-74.61839, 39.56014], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic"}
+{"q": "605 elm avenue chesilhurst nj 08089", "cat": "address-typed", "at": [-74.89024, 39.72955], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "34 Lockwood Avenue", "cat": "address-street-only", "at": [-74.27117, 40.26703], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth", "top": 5}
+{"q": "226 Medford Court, Unit C, Manalapan, NJ 07726, USA", "cat": "address-google", "at": [-74.30834, 40.32926], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "161 22nd Avenue, Paterson", "cat": "address", "at": [-74.15039, 40.90391], "km": 0.3, "src": "openaddresses-nj", "county": "Passaic"}
+{"q": "118 portsmouth drive toms river nj 08757", "cat": "address-typed", "at": [-74.25374, 39.94929], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "16 Grove Street", "cat": "address-street-only", "at": [-74.7344, 40.87506], "km": 0.3, "src": "openaddresses-nj", "county": "Morris", "top": 5}
+{"q": "9 Hawkins Corner Road, Manalapan, NJ 07726, USA", "cat": "address-google", "at": [-74.31885, 40.33865], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "5 Four Mile Avenue, Barnegat", "cat": "address", "at": [-74.26621, 39.74725], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "315 south delsea drive clayton nj 08312", "cat": "address-typed", "at": [-75.08731, 39.65168], "km": 0.3, "src": "openaddresses-nj", "county": "Gloucester"}
+{"q": "40 Lisa Marie Terrace", "cat": "address-street-only", "at": [-75.07832, 39.40461], "km": 0.3, "src": "openaddresses-nj", "county": "Cumberland", "top": 5}
+{"q": "1371 North Orchard Road, Vineland, NJ 08360, USA", "cat": "address-google", "at": [-75.04986, 39.50725], "km": 0.3, "src": "openaddresses-nj", "county": "Cumberland"}
+{"q": "25 Madison Street, Swedesboro", "cat": "address", "at": [-75.36053, 39.75227], "km": 0.3, "src": "openaddresses-nj", "county": "Gloucester"}
+{"q": "2792 east grant avenue williamstown nj 08094", "cat": "address-typed", "at": [-75.00295, 39.63506], "km": 0.3, "src": "openaddresses-nj", "county": "Gloucester"}
+{"q": "316 Mountain Road", "cat": "address-street-only", "at": [-74.03134, 40.76092], "km": 0.3, "src": "openaddresses-nj", "county": "Hudson", "top": 5}
+{"q": "42 Mallard Court, Howell, NJ 07731, USA", "cat": "address-google", "at": [-74.26538, 40.17529], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "143 Brookfield Drive, Jackson", "cat": "address", "at": [-74.29871, 40.13604], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "176 chateau drive lakewood nj 08701", "cat": "address-typed", "at": [-74.2199, 40.0625], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "39 Weaver Drive", "cat": "address-street-only", "at": [-74.87916, 39.89705], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington", "top": 5}
+{"q": "69 Mount Prospect Avenue, Verona, NJ 07044, USA", "cat": "address-google", "at": [-74.23567, 40.82254], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "1009 Avenue C, Bayonne", "cat": "address", "at": [-74.10603, 40.68277], "km": 0.3, "src": "openaddresses-nj", "county": "Hudson"}
+{"q": "351 henry street orange nj 07050", "cat": "address-typed", "at": [-74.235, 40.76897], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "12 Old Orchard Road", "cat": "address-street-only", "at": [-74.54572, 40.80747], "km": 0.3, "src": "openaddresses-nj", "county": "Morris", "top": 5}
+{"q": "168 Delaware Avenue, Jersey City, NJ 07306, USA", "cat": "address-google", "at": [-74.07767, 40.72661], "km": 0.3, "src": "openaddresses-nj", "county": "Hudson"}
+{"q": "4800 Boardwalk, Ventnor City", "cat": "address", "at": [-74.46483, 39.34334], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic"}
+{"q": "303 wagon wheel circle columbus nj 08022", "cat": "address-typed", "at": [-74.74622, 40.06644], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington"}
+{"q": "323 Pine Forrest Lane", "cat": "address-street-only", "at": [-74.17269, 39.84592], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean", "top": 5}
+{"q": "2425 Brentwood Road, Union, NJ 07083, USA", "cat": "address-google", "at": [-74.29242, 40.69715], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "135 McCosh Circle, Princeton", "cat": "address", "at": [-74.6371, 40.3462], "km": 0.3, "src": "openaddresses-nj", "county": "Mercer"}
+{"q": "7 arvin road old bridge nj 08857", "cat": "address-typed", "at": [-74.354, 40.39796], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "329 Magnolia Avenue", "cat": "address-street-only", "at": [-74.18806, 40.65506], "km": 0.3, "src": "openaddresses-nj", "county": "Union", "top": 5}
+{"q": "24-09 Dorchester Road, Fair Lawn, NJ 07410, USA", "cat": "address-google", "at": [-74.1101, 40.92132], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "377 Hayes Avenue, Bayville", "cat": "address", "at": [-74.18112, 39.89688], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "5 beverly street mount tabor nj 07950", "cat": "address-typed", "at": [-74.51457, 40.84505], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "801 Martin Luther King Boulevard", "cat": "address-street-only", "at": [-74.18448, 40.72478], "km": 0.3, "src": "openaddresses-nj", "county": "Essex", "top": 5}
+{"q": "1 Terry Lane, Princeton Junction, NJ 08550, USA", "cat": "address-google", "at": [-74.61059, 40.30012], "km": 0.3, "src": "openaddresses-nj", "county": "Mercer"}
+{"q": "553 Meadow Road, Princeton", "cat": "address", "at": [-74.65068, 40.30064], "km": 0.3, "src": "openaddresses-nj", "county": "Mercer"}
+{"q": "300 railroad avenue hammonton nj 08037", "cat": "address-typed", "at": [-74.80927, 39.63767], "km": 0.3, "src": "openaddresses-nj", "county": "Atlantic"}
+{"q": "490 Stuyvesant Avenue", "cat": "address-street-only", "at": [-74.77678, 40.23243], "km": 0.3, "src": "openaddresses-nj", "county": "Mercer", "top": 5}
+{"q": "6 Falcon Drive, Manalapan, NJ 07726, USA", "cat": "address-google", "at": [-74.32271, 40.25073], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "17 Mulford Court, Roseland", "cat": "address", "at": [-74.31462, 40.81895], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "283 state highway 34 matawan nj 07747", "cat": "address-typed", "at": [-74.27707, 40.42626], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "42 Sovereign Drive", "cat": "address-street-only", "at": [-74.71256, 40.87483], "km": 0.3, "src": "openaddresses-nj", "county": "Morris", "top": 5}
+{"q": "1614 Essex Street, Rahway, NJ 07065, USA", "cat": "address-google", "at": [-74.27156, 40.60719], "km": 0.3, "src": "openaddresses-nj", "county": "Union"}
+{"q": "871 Allwood Road, Clifton", "cat": "address", "at": [-74.17112, 40.85066], "km": 0.3, "src": "openaddresses-nj", "county": "Passaic"}
+{"q": "500 sayre drive princeton nj 08540", "cat": "address-typed", "at": [-74.62283, 40.34996], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "98 North Ashby Avenue", "cat": "address-street-only", "at": [-74.32044, 40.80165], "km": 0.3, "src": "openaddresses-nj", "county": "Essex", "top": 5}
+{"q": "274 Betsy Ross Drive, Freehold, NJ 07728, USA", "cat": "address-google", "at": [-74.28625, 40.28531], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "110 Riverview Avenue, Neptune", "cat": "address", "at": [-74.0321, 40.19711], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth"}
+{"q": "135 park avenue cinnaminson nj 08077", "cat": "address-typed", "at": [-75.01442, 39.97085], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington"}
+{"q": "30 Ocean Pathway", "cat": "address-street-only", "at": [-74.00485, 40.21328], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth", "top": 5}
+{"q": "257 West 18th Street, Ship Bottom, NJ 08008, USA", "cat": "address-google", "at": [-74.18359, 39.6455], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "226 West 15th Avenue, Wildwood", "cat": "address", "at": [-74.80561, 39.00197], "km": 0.3, "src": "openaddresses-nj", "county": "Cape May"}
+{"q": "85 watchtower road denville nj 07834", "cat": "address-typed", "at": [-74.47482, 40.91504], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "46 Spruce Drive", "cat": "address-street-only", "at": [-74.02818, 40.36158], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth", "top": 5}
+{"q": "91 Scoles Avenue, Clifton, NJ 07012, USA", "cat": "address-google", "at": [-74.15109, 40.85006], "km": 0.3, "src": "openaddresses-nj", "county": "Passaic"}
+{"q": "666 Springdale Avenue, East Orange", "cat": "address", "at": [-74.21631, 40.77797], "km": 0.3, "src": "openaddresses-nj", "county": "Essex"}
+{"q": "86b morning glory road warren nj 07059", "cat": "address-typed", "at": [-74.51056, 40.59375], "km": 0.3, "src": "openaddresses-nj", "county": "Somerset"}
+{"q": "1001 Edgewood Lane", "cat": "address-street-only", "at": [-74.96911, 39.99878], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington", "top": 5}
+{"q": "3112 Kaitlyn Court, Princeton Junction, NJ 08550, USA", "cat": "address-google", "at": [-74.64156, 40.29849], "km": 0.3, "src": "openaddresses-nj", "county": "Mercer"}
+{"q": "14 Prospect Place, Morristown", "cat": "address", "at": [-74.46961, 40.78143], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "262 14th street beach haven nj 08008", "cat": "address-typed", "at": [-74.16771, 39.66498], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "1690 Union Avenue", "cat": "address-street-only", "at": [-74.16231, 40.42827], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth", "top": 5}
+{"q": "16 Abraham Lincoln Court, Monroe Township, NJ 08831, USA", "cat": "address-google", "at": [-74.44959, 40.31284], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "580 Sarah Place, Vineland", "cat": "address", "at": [-75.0376, 39.50142], "km": 0.3, "src": "openaddresses-nj", "county": "Cumberland"}
+{"q": "114 4th avenue cape may nj 08204", "cat": "address-typed", "at": [-74.93099, 38.93824], "km": 0.3, "src": "openaddresses-nj", "county": "Cape May"}
+{"q": "925 Hamilton Street", "cat": "address-street-only", "at": [-74.78973, 40.1136], "km": 0.3, "src": "openaddresses-nj", "county": "Burlington", "top": 5}
+{"q": "603 South West Avenue, Vineland, NJ 08360, USA", "cat": "address-google", "at": [-75.03555, 39.48036], "km": 0.3, "src": "openaddresses-nj", "county": "Cumberland"}
+{"q": "111 Mt Vernon Avenue, Haddonfield", "cat": "address", "at": [-75.04145, 39.90046], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "62 wall street passaic nj 07055", "cat": "address-typed", "at": [-74.11214, 40.86275], "km": 0.3, "src": "openaddresses-nj", "county": "Passaic"}
+{"q": "491 Us Highway 9", "cat": "address-street-only", "at": [-74.88913, 39.00063], "km": 0.3, "src": "openaddresses-nj", "county": "Cape May", "top": 5}
+{"q": "1101 Maltby Avenue, South Plainfield, NJ 07080, USA", "cat": "address-google", "at": [-74.42611, 40.59661], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "1267 South Merrimac Road, Camden", "cat": "address", "at": [-75.10378, 39.90365], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "484 kinderkamack road river edge nj 07661", "cat": "address-typed", "at": [-74.03419, 40.92405], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen"}
+{"q": "39 Sunset Road", "cat": "address-street-only", "at": [-74.4735, 41.0194], "km": 0.3, "src": "openaddresses-nj", "county": "Morris", "top": 5}
+{"q": "4 Montgomery Avenue, Montville, NJ 07045, USA", "cat": "address-google", "at": [-74.35245, 40.89189], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "44 Logan Avenue, Gibbstown", "cat": "address", "at": [-75.29339, 39.82585], "km": 0.3, "src": "openaddresses-nj", "county": "Gloucester"}
+{"q": "6 cove point road toms river nj 08753", "cat": "address-typed", "at": [-74.11088, 39.96759], "km": 0.3, "src": "openaddresses-nj", "county": "Ocean"}
+{"q": "17 Levitt Avenue", "cat": "address-street-only", "at": [-74.00739, 40.92361], "km": 0.3, "src": "openaddresses-nj", "county": "Bergen", "top": 5}
+{"q": "4042 Hermitage Drive, Voorhees, NJ 08043, USA", "cat": "address-google", "at": [-74.94246, 39.86307], "km": 0.3, "src": "openaddresses-nj", "county": "Camden"}
+{"q": "8 Colles Avenue, Morristown", "cat": "address", "at": [-74.48463, 40.79306], "km": 0.3, "src": "openaddresses-nj", "county": "Morris"}
+{"q": "27 cressida drive old bridge nj 08857", "cat": "address-typed", "at": [-74.28842, 40.38795], "km": 0.3, "src": "openaddresses-nj", "county": "Middlesex"}
+{"q": "44 Secretariat Street", "cat": "address-street-only", "at": [-74.25755, 40.18424], "km": 0.3, "src": "openaddresses-nj", "county": "Monmouth", "top": 5}

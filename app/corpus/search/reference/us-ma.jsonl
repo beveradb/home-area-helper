@@ -1,0 +1,600 @@
+{"q": "23 Juniper Drive, Norwood, MA 02062, USA", "cat": "address-google", "at": [-71.17638, 42.17835], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "173 Ocean Street, Marshfield", "cat": "address", "at": [-70.64166, 42.0888], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "6 spruce pond road franklin ma 02038", "cat": "address-typed", "at": [-71.39593, 42.06654], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "66 Pine Island Road", "cat": "address-street-only", "at": [-71.55225, 42.18573], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "205 Crown Point Drive, Hyde Park, MA 02136, USA", "cat": "address-google", "at": [-71.14783, 42.2568], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "10 Cart Path, Framingham", "cat": "address", "at": [-71.4106, 42.32755], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "40 kotlik street stoughton ma 02072", "cat": "address-typed", "at": [-71.11886, 42.12038], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "8 Whitman Street", "cat": "address-street-only", "at": [-71.51484, 42.42294], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "13 Feltonville Road, Hudson, MA 01749, USA", "cat": "address-google", "at": [-71.56844, 42.387], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "30 Burtt Street, Lowell", "cat": "address", "at": [-71.33422, 42.63312], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "604 crossroads drive dartmouth ma 02747", "cat": "address-typed", "at": [-71.00599, 41.65384], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "468 Westfield Road", "cat": "address-street-only", "at": [-72.64829, 42.18738], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden", "top": 5}
+{"q": "25 Sarett Lane, Apt 3, Wellfleet, MA 02667, USA", "cat": "address-google", "at": [-69.98824, 41.89243], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "136-148 Bay State Rd, Boston", "cat": "address", "at": [-71.09981, 42.35006], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "4 cobbler road westford ma 01886", "cat": "address-typed", "at": [-71.40223, 42.58687], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "89 Campbell Street", "cat": "address-street-only", "at": [-71.9562, 42.41206], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester", "top": 5}
+{"q": "1 Pine Road, Southwick, MA 01077, USA", "cat": "address-google", "at": [-72.76006, 42.03248], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "51 Clayton Circle, Orleans", "cat": "address", "at": [-69.99734, 41.7796], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "6 story street westford ma 01886", "cat": "address-typed", "at": [-71.48757, 42.58108], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "58 Wheeler Street", "cat": "address-street-only", "at": [-70.68035, 42.63448], "km": 0.3, "src": "openaddresses-ma", "county": "Essex", "top": 5}
+{"q": "114 Clearview Terrace, Millbury, MA 01527, USA", "cat": "address-google", "at": [-71.7727, 42.21091], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "35 South Street, Plymouth", "cat": "address", "at": [-70.66032, 41.95048], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "48 elm street williamstown ma 01267", "cat": "address-typed", "at": [-73.18981, 42.71482], "km": 0.3, "src": "openaddresses-ma", "county": "Berkshire"}
+{"q": "107 Mayflower Circle", "cat": "address-street-only", "at": [-70.85606, 42.12376], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth", "top": 5}
+{"q": "461/2 Byers Street, Springfield, MA 01105, USA", "cat": "address-google", "at": [-72.58306, 42.10612], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "15 Quarry Ln, Easton", "cat": "address", "at": [-71.1338, 42.05745], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "34 young road falmouth ma 02540", "cat": "address-typed", "at": [-70.59701, 41.55374], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "30 Blanche St", "cat": "address-street-only", "at": [-71.05009, 42.29839], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk", "top": 5}
+{"q": "9 Kayla Drive, Saugus, MA 01906, USA", "cat": "address-google", "at": [-71.02291, 42.4676], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "46 Lincoln St, Boston", "cat": "address", "at": [-71.14501, 42.35868], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "9 short street lawrence ma 01841", "cat": "address-typed", "at": [-71.16028, 42.71174], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "40 Shannonmarie Way", "cat": "address-street-only", "at": [-71.15296, 42.02998], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol", "top": 5}
+{"q": "24 Pine Street, Merrimac, MA 01860, USA", "cat": "address-google", "at": [-71.0098, 42.83582], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "44 Sheridan St, Boston", "cat": "address", "at": [-71.1077, 42.32117], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "10 washington path holliston ma 01746", "cat": "address-typed", "at": [-71.44431, 42.18439], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "309 Summit Ave", "cat": "address-street-only", "at": [-71.13954, 42.34508], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk", "top": 5}
+{"q": "9 Main Street, Upton, MA 01568, USA", "cat": "address-google", "at": [-71.6039, 42.17281], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "62 Old Chester Road, Huntington", "cat": "address", "at": [-72.8985, 42.23814], "km": 0.3, "src": "openaddresses-ma", "county": "Hampshire"}
+{"q": "90 ann street chicopee ma 01020", "cat": "address-typed", "at": [-72.56613, 42.212], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "22 Meshacket Road", "cat": "address-street-only", "at": [-70.53117, 41.37948], "km": 0.3, "src": "openaddresses-ma", "county": "Dukes", "top": 5}
+{"q": "9 Westbrook Circle, Worcester, MA 01602, USA", "cat": "address-google", "at": [-71.82936, 42.27889], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "48 Atherton Street, Somerville", "cat": "address", "at": [-71.10816, 42.3846], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "53 clinton place newton ma 02459", "cat": "address-typed", "at": [-71.19487, 42.33934], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "51 Ohio Avenue", "cat": "address-street-only", "at": [-71.18135, 42.69574], "km": 0.3, "src": "openaddresses-ma", "county": "Essex", "top": 5}
+{"q": "14 East Pine Street, Apt 1, Lowell, MA 01851, USA", "cat": "address-google", "at": [-71.32049, 42.63748], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "1 Olive St, Boston", "cat": "address", "at": [-71.16024, 42.34948], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "100 edgewood road westwood ma 02090", "cat": "address-typed", "at": [-71.23769, 42.20274], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "48 Water Street", "cat": "address-street-only", "at": [-71.3093, 42.27131], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "89 Welland Road, Indian Orchard, MA 01151, USA", "cat": "address-google", "at": [-72.51227, 42.15698], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "26 Highland Road, Boxford", "cat": "address", "at": [-71.03268, 42.69961], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "823 prospect street dighton ma 02764", "cat": "address-typed", "at": [-71.13613, 41.86274], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "1067 Boston Road", "cat": "address-street-only", "at": [-72.50692, 42.1361], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden", "top": 5}
+{"q": "32 Chouteau Avenue, Framingham, MA 01701, USA", "cat": "address-google", "at": [-71.38427, 42.31932], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "248B Whittenton Street, Taunton", "cat": "address", "at": [-71.09903, 41.92257], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "21 riverside sq boston ma 02136", "cat": "address-typed", "at": [-71.11381, 42.25983], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "17 White Street", "cat": "address-street-only", "at": [-71.03832, 42.3804], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk", "top": 5}
+{"q": "12 Allen Avenue, Lynn, MA 01902, USA", "cat": "address-google", "at": [-70.94617, 42.47498], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "103 Phillips Street, Quincy", "cat": "address", "at": [-71.01266, 42.2693], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "80 fort street fairhaven ma 02719", "cat": "address-typed", "at": [-70.90273, 41.63206], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "14 Palermo Street", "cat": "address-street-only", "at": [-71.09291, 42.37173], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "20 Woodworth Street, Plymouth, MA 02360, USA", "cat": "address-google", "at": [-70.66969, 41.95397], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "46 Sawyer Way, Leominster", "cat": "address", "at": [-71.73528, 42.55108], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "97 lexington avenue somerville ma 02144", "cat": "address-typed", "at": [-71.1157, 42.3949], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "8 Goa Way", "cat": "address-street-only", "at": [-70.56474, 41.4472], "km": 0.3, "src": "openaddresses-ma", "county": "Dukes", "top": 5}
+{"q": "40 Pine Road, Brookline, MA 02467, USA", "cat": "address-google", "at": [-71.16062, 42.32037], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "356 Boston Post Road, Sudbury", "cat": "address", "at": [-71.41564, 42.36232], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "290 edgewater drive needham ma 02492", "cat": "address-typed", "at": [-71.22139, 42.26653], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "2 Mark Drive", "cat": "address-street-only", "at": [-72.61872, 42.0421], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden", "top": 5}
+{"q": "112 Starlight Drive, Marstons Mills, MA 02648, USA", "cat": "address-google", "at": [-70.40253, 41.65925], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "195 South Street, Waltham", "cat": "address", "at": [-71.25069, 42.36924], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "250 creek street wrentham ma 02093", "cat": "address-typed", "at": [-71.34228, 42.06577], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "15 Rebekahs Way", "cat": "address-street-only", "at": [-70.66571, 41.42299], "km": 0.3, "src": "openaddresses-ma", "county": "Dukes", "top": 5}
+{"q": "38 Douglas Street, Winthrop, MA 02152, USA", "cat": "address-google", "at": [-70.98642, 42.38307], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "1330 High Street, Westwood", "cat": "address", "at": [-71.23763, 42.20733], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "422 massachusetts avenue boston ma 02118", "cat": "address-typed", "at": [-71.08207, 42.34114], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "8 Olney Street", "cat": "address-street-only", "at": [-71.21101, 42.53906], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "166 Van Buren Street, Taunton, MA 02780, USA", "cat": "address-google", "at": [-71.09182, 41.92828], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "106-112 Beach St, Boston", "cat": "address", "at": [-71.0579, 42.35099], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "130 dudley road newton ma 02459", "cat": "address-typed", "at": [-71.18423, 42.31634], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "73 Burbee Road", "cat": "address-street-only", "at": [-72.20095, 42.57357], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester", "top": 5}
+{"q": "87 Martin Road, Douglas, MA 01516, USA", "cat": "address-google", "at": [-71.70491, 42.05873], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "15 Bloomfield Street, Lexington", "cat": "address", "at": [-71.22036, 42.44315], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "24 bucklin street north attleborough ma 02760", "cat": "address-typed", "at": [-71.3372, 41.97412], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "2101 Route 28-Head Of The Bay Road", "cat": "address-street-only", "at": [-69.99786, 41.71787], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable", "top": 5}
+{"q": "2106 Windsor Woods Lane, Canton, MA 02021, USA", "cat": "address-google", "at": [-71.10686, 42.1462], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "372 Western Avenue, Lynn", "cat": "address", "at": [-70.95284, 42.47229], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "20 gould avenue malden ma 02148", "cat": "address-typed", "at": [-71.06625, 42.42265], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "667 East Street", "cat": "address-street-only", "at": [-71.16455, 42.23853], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk", "top": 5}
+{"q": "40 Hampshire Road, Peabody, MA 01960, USA", "cat": "address-google", "at": [-71.01504, 42.55912], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "132 Washington Street, Topsfield", "cat": "address", "at": [-70.96751, 42.64061], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "101 south avenue attleboro ma 02703", "cat": "address-typed", "at": [-71.30994, 41.9354], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "182 North Main Street", "cat": "address-street-only", "at": [-71.15524, 41.70449], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol", "top": 5}
+{"q": "18 Muster Court, Lexington, MA 02420, USA", "cat": "address-google", "at": [-71.22021, 42.4596], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "1759 Northampton Street, Holyoke", "cat": "address", "at": [-72.63126, 42.20379], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "2 auburn street danvers ma 01923", "cat": "address-typed", "at": [-70.92995, 42.58545], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "25 Munroe Street", "cat": "address-street-only", "at": [-72.63259, 42.3113], "km": 0.3, "src": "openaddresses-ma", "county": "Hampshire", "top": 5}
+{"q": "23 Brooks Street, Springfield, MA 01109, USA", "cat": "address-google", "at": [-72.54513, 42.11043], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "134 Woodland Road, Scituate", "cat": "address", "at": [-70.74898, 42.20824], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "5 westwood street burlington ma 01803", "cat": "address-typed", "at": [-71.2013, 42.53428], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "32 Faneuil Street", "cat": "address-street-only", "at": [-71.15143, 42.35517], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk", "top": 5}
+{"q": "62 Meadow Wood Drive, Holden, MA 01520, USA", "cat": "address-google", "at": [-71.84648, 42.34864], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "16 Northern Avenue, Northampton", "cat": "address", "at": [-72.62857, 42.32927], "km": 0.3, "src": "openaddresses-ma", "county": "Hampshire"}
+{"q": "7 westmeadow lane billerica ma 01862", "cat": "address-typed", "at": [-71.32455, 42.56162], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "382 Village Street", "cat": "address-street-only", "at": [-71.43784, 42.13858], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk", "top": 5}
+{"q": "12 North High Street, Foxborough, MA 02035, USA", "cat": "address-google", "at": [-71.25193, 42.04998], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "505 Norfolk Street, Holliston", "cat": "address", "at": [-71.4157, 42.18666], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "115 birch grove drive pittsfield ma 01201", "cat": "address-typed", "at": [-73.22072, 42.44123], "km": 0.3, "src": "openaddresses-ma", "county": "Berkshire"}
+{"q": "47 Fort Avenue", "cat": "address-street-only", "at": [-71.09503, 42.32612], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk", "top": 5}
+{"q": "1825 North Main Street, Sheffield, MA 01257, USA", "cat": "address-google", "at": [-73.36501, 42.15533], "km": 0.3, "src": "openaddresses-ma", "county": "Berkshire"}
+{"q": "41 Arrowhead Farm Road, Boxford", "cat": "address", "at": [-70.98458, 42.65051], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "144 liberty street fall river ma 02724", "cat": "address-typed", "at": [-71.17523, 41.69325], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "92 North Main Street", "cat": "address-street-only", "at": [-71.70961, 42.23861], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester", "top": 5}
+{"q": "1 Nursery Street, Beverly, MA 01915, USA", "cat": "address-google", "at": [-70.89681, 42.57283], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "24R Winship Street, Brighton", "cat": "address", "at": [-71.15099, 42.34764], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "111 north dennis road yarmouth ma 02664", "cat": "address-typed", "at": [-70.1906, 41.69658], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "20 Bearse Road", "cat": "address-street-only", "at": [-70.28759, 41.66352], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable", "top": 5}
+{"q": "916 Commonwealth Avenue, Brookline, MA 02215, USA", "cat": "address-google", "at": [-71.11684, 42.35083], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "35 Bishop Road, Eastham", "cat": "address", "at": [-69.98028, 41.85745], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "64 sullivan drive northbridge ma 01588", "cat": "address-typed", "at": [-71.68345, 42.11899], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "3 Fuller Street", "cat": "address-street-only", "at": [-71.12834, 42.34397], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk", "top": 5}
+{"q": "12 Nelson Street, Upton, MA 01568, USA", "cat": "address-google", "at": [-71.60455, 42.17275], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "15 Glen Street, Douglas", "cat": "address", "at": [-71.72806, 42.06041], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "53 paul bunker drive taunton ma 02780", "cat": "address-typed", "at": [-71.08607, 41.89281], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "227 Charles Street", "cat": "address-street-only", "at": [-71.80461, 42.57911], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester", "top": 5}
+{"q": "27 Woodruff Road, Walpole, MA 02081, USA", "cat": "address-google", "at": [-71.23526, 42.17077], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "35 Atherton Street, Milton", "cat": "address", "at": [-71.11633, 42.23786], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "1092 state road west tisbury ma 02568", "cat": "address-typed", "at": [-70.67541, 41.37846], "km": 0.3, "src": "openaddresses-ma", "county": "Dukes"}
+{"q": "55 Lawnwood Street", "cat": "address-street-only", "at": [-72.61277, 42.05166], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden", "top": 5}
+{"q": "161 May Street, Apt RIGHT, Lawrence, MA 01841, USA", "cat": "address-google", "at": [-71.17995, 42.71187], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "10 Redcoat Lane, Plainville", "cat": "address", "at": [-71.29993, 42.01764], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "243 central street springfield ma 01105", "cat": "address-typed", "at": [-72.57416, 42.09916], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "110 Marginal Street", "cat": "address-street-only", "at": [-71.03404, 42.38689], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk", "top": 5}
+{"q": "692 Old Westfield Road, Granville, MA 01034, USA", "cat": "address-google", "at": [-72.8475, 42.1097], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "171 North Main Street, Middleton", "cat": "address", "at": [-71.03115, 42.60573], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "643 newton street south hadley ma 01075", "cat": "address-typed", "at": [-72.57942, 42.24223], "km": 0.3, "src": "openaddresses-ma", "county": "Hampshire"}
+{"q": "30 Liberty Street", "cat": "address-street-only", "at": [-70.49058, 41.7589], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable", "top": 5}
+{"q": "709 Belmont Avenue, Apt 3, Springfield, MA 01108, USA", "cat": "address-google", "at": [-72.55218, 42.08536], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "48-54 Saint Margaret St, Boston", "cat": "address", "at": [-71.05796, 42.32148], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "48 ward st boston ma 02127", "cat": "address-typed", "at": [-71.05412, 42.32892], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "9 Chester Street", "cat": "address-street-only", "at": [-71.07504, 42.45283], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "386 Huron Avenue, Cambridge, MA 02138, USA", "cat": "address-google", "at": [-71.13938, 42.38088], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "28 Putnam Road, Somerville", "cat": "address", "at": [-71.08639, 42.39687], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "54 new plainville road new bedford ma 02745", "cat": "address-typed", "at": [-70.94774, 41.68466], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "120 Hillwood Avenue", "cat": "address-street-only", "at": [-71.13695, 42.12872], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk", "top": 5}
+{"q": "59 Dunlap Street, Salem, MA 01970, USA", "cat": "address-google", "at": [-70.90754, 42.52676], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "10 Evan's Way, Rockport", "cat": "address", "at": [-70.62828, 42.65652], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "40 west canton circle springfield ma 01104", "cat": "address-typed", "at": [-72.57106, 42.14352], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "227 Hampton Street", "cat": "address-street-only", "at": [-71.82334, 42.21687], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester", "top": 5}
+{"q": "112 Elm Street, Apt 2, Amesbury, MA 01913, USA", "cat": "address-google", "at": [-70.92538, 42.85877], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "27 Cumberland St, Boston", "cat": "address", "at": [-71.08166, 42.34321], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "56 heelan avenue stoughton ma 02072", "cat": "address-typed", "at": [-71.09505, 42.13741], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "7 Laurie Drive", "cat": "address-street-only", "at": [-71.19156, 42.58106], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "2325 Main Street, Barnstable, MA 02668, USA", "cat": "address-google", "at": [-70.33032, 41.69825], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "272 East Ashland Street, Brockton", "cat": "address", "at": [-71.0075, 42.09687], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "81 pine street holyoke ma 01040", "cat": "address-typed", "at": [-72.61098, 42.21085], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "557 School Street", "cat": "address-street-only", "at": [-71.1637, 42.37843], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "14 Taralli Terrace, Framingham, MA 01702, USA", "cat": "address-google", "at": [-71.4027, 42.27932], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "24 Conomo Avenue, Lynn", "cat": "address", "at": [-70.95677, 42.48656], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "3 barbara lane medford ma 02155", "cat": "address-typed", "at": [-71.12898, 42.43103], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "21 Pinecrest Village", "cat": "address-street-only", "at": [-71.56926, 42.19715], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "27 Lex Court, Middleborough, MA 02346, USA", "cat": "address-google", "at": [-70.8414, 41.83461], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "1 Davis Neck Road, Falmouth", "cat": "address", "at": [-70.56547, 41.55195], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "25 hemenway st boston ma 02115", "cat": "address-typed", "at": [-71.08955, 42.34604], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "8 Philbrick Street", "cat": "address-street-only", "at": [-71.03209, 42.75818], "km": 0.3, "src": "openaddresses-ma", "county": "Essex", "top": 5}
+{"q": "2 Audette Street, Peabody, MA 01960, USA", "cat": "address-google", "at": [-70.94174, 42.52978], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "98 Algonquin Avenue, Mashpee", "cat": "address", "at": [-70.51497, 41.61779], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "152 merrimack meadows lane tewksbury ma 01876", "cat": "address-typed", "at": [-71.272, 42.65329], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "66 Capes Trail", "cat": "address-street-only", "at": [-70.40422, 41.70838], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable", "top": 5}
+{"q": "99 High Road, Newbury, MA 01951, USA", "cat": "address-google", "at": [-70.85164, 42.78805], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "31 Alleyne St, Boston", "cat": "address", "at": [-71.14771, 42.27207], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "1165 commonwealth ave boston ma 02134", "cat": "address-typed", "at": [-71.12822, 42.35083], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "45 Webster Road", "cat": "address-street-only", "at": [-71.21925, 42.41671], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "495A Mill Street, Worcester, MA 01602, USA", "cat": "address-google", "at": [-71.85513, 42.26945], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "145 Summer Street, Malden", "cat": "address", "at": [-71.07453, 42.43181], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "40 washington avenue oak bluffs ma 02568", "cat": "address-typed", "at": [-70.57774, 41.44297], "km": 0.3, "src": "openaddresses-ma", "county": "Dukes"}
+{"q": "158 High Street", "cat": "address-street-only", "at": [-71.13817, 42.66993], "km": 0.3, "src": "openaddresses-ma", "county": "Essex", "top": 5}
+{"q": "600 Union Street, West Springfield, MA 01089, USA", "cat": "address-google", "at": [-72.61159, 42.09984], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "11 Tanager Road, Tewksbury", "cat": "address", "at": [-71.18278, 42.60377], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "30 windermere drive agawam ma 01030", "cat": "address-typed", "at": [-72.6518, 42.06984], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "62B Maple Street", "cat": "address-street-only", "at": [-71.24467, 42.34349], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "7 Cherry Street, Southborough, MA 01772, USA", "cat": "address-google", "at": [-71.50555, 42.29614], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "313 Arboretum Way, Canton", "cat": "address", "at": [-71.10399, 42.16511], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "803 ledgewood way clinton ma 01510", "cat": "address-typed", "at": [-71.67001, 42.39565], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "132 Aquidneck Street", "cat": "address-street-only", "at": [-70.90764, 41.60321], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol", "top": 5}
+{"q": "21 Prescott Street, Apt 3, Charlestown, MA 02129, USA", "cat": "address-google", "at": [-71.06372, 42.37304], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "3H Gill Street, Woburn", "cat": "address", "at": [-71.14582, 42.51052], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "418 williams street dighton ma 02764", "cat": "address-typed", "at": [-71.16234, 41.8625], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "59 Forest Hills St", "cat": "address-street-only", "at": [-71.10258, 42.31035], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk", "top": 5}
+{"q": "286 Westminster Road, Weymouth, MA 02189, USA", "cat": "address-google", "at": [-70.92876, 42.2051], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "46 Juniper Hill Road, Waltham", "cat": "address", "at": [-71.22393, 42.39538], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "31 englewood road gloucester ma 01930", "cat": "address-typed", "at": [-70.71191, 42.58076], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "8 Argyle Street", "cat": "address-street-only", "at": [-71.05217, 42.40676], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "208 Varnum Avenue, Dracut, MA 01826, USA", "cat": "address-google", "at": [-71.25637, 42.66771], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "36 Rosewood Drive, Gardner", "cat": "address", "at": [-71.97524, 42.55716], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "1625 tremont street roxbury ma 02120", "cat": "address-typed", "at": [-71.10354, 42.33392], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "1 Ainsley Street", "cat": "address-street-only", "at": [-71.05668, 42.29241], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk", "top": 5}
+{"q": "38 Aguadilla Street, Boston, MA 02118, USA", "cat": "address-google", "at": [-71.0755, 42.34106], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "165 Cranbrook Drive, Holden", "cat": "address", "at": [-71.84288, 42.32137], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "23 boyce street auburn ma 01501", "cat": "address-typed", "at": [-71.83498, 42.22843], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "92 Reedy Meadow Road", "cat": "address-street-only", "at": [-71.55674, 42.64064], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "3 Forestdale Drive, Halifax, MA 02338, USA", "cat": "address-google", "at": [-70.82717, 41.99367], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "246 Stebbins Road, Otis", "cat": "address", "at": [-73.12344, 42.22138], "km": 0.3, "src": "openaddresses-ma", "county": "Berkshire"}
+{"q": "94 lovers lane groton ma 01450", "cat": "address-typed", "at": [-71.55681, 42.60153], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "1133 Long Pond Road", "cat": "address-street-only", "at": [-70.55719, 41.81127], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth", "top": 5}
+{"q": "16 Newport Street, Apt 1, Dorchester, MA 02125, USA", "cat": "address-google", "at": [-71.05375, 42.31844], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "32 Dudley St, Boston", "cat": "address", "at": [-71.08872, 42.32957], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "7 birch lane townsend ma 01469", "cat": "address-typed", "at": [-71.68457, 42.64657], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "62 King Street", "cat": "address-street-only", "at": [-72.63133, 42.32058], "km": 0.3, "src": "openaddresses-ma", "county": "Hampshire", "top": 5}
+{"q": "159 Wentworth Avenue, Brockton, MA 02301, USA", "cat": "address-google", "at": [-71.03448, 42.06246], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "3208 Peters Farm Way, Westborough", "cat": "address", "at": [-71.60709, 42.30229], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "39 cross neck road marion ma 02738", "cat": "address-typed", "at": [-70.73291, 41.72154], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "19 Gates Lane", "cat": "address-street-only", "at": [-71.61925, 42.33216], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester", "top": 5}
+{"q": "376 Redemption Rock Trail, Sterling, MA 01564, USA", "cat": "address-google", "at": [-71.82035, 42.45616], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "9 Ferriter Street, Quincy", "cat": "address", "at": [-71.04107, 42.2474], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "180 mile hill road boylston ma 01505", "cat": "address-typed", "at": [-71.68959, 42.377], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "602 Manor Terrace", "cat": "address-street-only", "at": [-71.19203, 42.45124], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "18 Alhambra Road, Apt 1, West Roxbury, MA 02132, USA", "cat": "address-google", "at": [-71.15425, 42.28852], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "49 Firth Road, Roslindale", "cat": "address", "at": [-71.12361, 42.28715], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "107 woodland avenue south lynn ma 01904", "cat": "address-typed", "at": [-70.9769, 42.49793], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "161 Washington Street", "cat": "address-street-only", "at": [-71.07909, 42.30381], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk", "top": 5}
+{"q": "3 Fox Hollow, Plymouth, MA 02360, USA", "cat": "address-google", "at": [-70.58423, 41.88769], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "74 Beth Lane, Hyannis", "cat": "address", "at": [-70.30765, 41.66742], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "125 stephen drive brockton ma 02302", "cat": "address-typed", "at": [-71.00566, 42.12239], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "38 Old Village Road", "cat": "address-street-only", "at": [-72.05123, 42.13835], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester", "top": 5}
+{"q": "124 Grover Street, Apt 1, Springfield, MA 01104, USA", "cat": "address-google", "at": [-72.58491, 42.12414], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "32 Royal Road, Belmont", "cat": "address", "at": [-71.17803, 42.39492], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "87b millbury street worcester ma 01610", "cat": "address-typed", "at": [-71.7989, 42.25274], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "68 Waverley Street", "cat": "address-street-only", "at": [-71.18564, 42.38796], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "103 Putnam Hill Road, Sutton, MA 01590, USA", "cat": "address-google", "at": [-71.77019, 42.13174], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "332 Maple Street, Lynn", "cat": "address", "at": [-70.9519, 42.47535], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "43 colonial road webster ma 01570", "cat": "address-typed", "at": [-71.83171, 42.02735], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "3 Franklin Street", "cat": "address-street-only", "at": [-71.90557, 42.29834], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester", "top": 5}
+{"q": "35 King Road, Charlton, MA 01507, USA", "cat": "address-google", "at": [-71.97696, 42.082], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "34 Valley Beach Avenue, Hull", "cat": "address", "at": [-70.8459, 42.26722], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "64 bellingham street mendon ma 01756", "cat": "address-typed", "at": [-71.50874, 42.08977], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "8 Richfield Street", "cat": "address-street-only", "at": [-71.07214, 42.30912], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk", "top": 5}
+{"q": "249 Main Street, Apt 5, Bridgewater, MA 02324, USA", "cat": "address-google", "at": [-70.98077, 41.99586], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "14 Battles Street, Brockton", "cat": "address", "at": [-71.02036, 42.09694], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "8 laurel lane andover ma 01810", "cat": "address-typed", "at": [-71.21305, 42.69073], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "8 Webster Avenue", "cat": "address-street-only", "at": [-70.81957, 42.56481], "km": 0.3, "src": "openaddresses-ma", "county": "Essex", "top": 5}
+{"q": "6 Carpenter Lane, Marshfield, MA 02050, USA", "cat": "address-google", "at": [-70.69686, 42.1069], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "33 Pleasant Valley Drive, Worcester", "cat": "address", "at": [-71.77722, 42.29755], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "43 broad street medway ma 02053", "cat": "address-typed", "at": [-71.3986, 42.14507], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "48 Clarence St", "cat": "address-street-only", "at": [-71.07259, 42.32499], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk", "top": 5}
+{"q": "263 Clarendon Street, Apt 3R, Boston, MA 02116, USA", "cat": "address-google", "at": [-71.07622, 42.35316], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "560 East Main Street, North Adams", "cat": "address", "at": [-73.09449, 42.69799], "km": 0.3, "src": "openaddresses-ma", "county": "Berkshire"}
+{"q": "111 hickory lane weymouth ma 02190", "cat": "address-typed", "at": [-70.92369, 42.17589], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "45 Sea View Ave", "cat": "address-street-only", "at": [-71.00596, 42.39108], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk", "top": 5}
+{"q": "190 Main Street, Rowley, MA 01969, USA", "cat": "address-google", "at": [-70.87776, 42.71708], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "349 Sudbury Road, Stow", "cat": "address", "at": [-71.49621, 42.40597], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "202 dunmoreland street springfield ma 01109", "cat": "address-typed", "at": [-72.55633, 42.10654], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "3 Garrity Road", "cat": "address-street-only", "at": [-71.22813, 42.50225], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "23 Governor Andrew Road, Hingham, MA 02043, USA", "cat": "address-google", "at": [-70.89867, 42.25521], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "71 Athol Street, Brighton", "cat": "address", "at": [-71.13515, 42.35938], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "3055 brown's neck road extension wellfleet ma 02667", "cat": "address-typed", "at": [-70.04156, 41.94352], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "164 Laurelwood Drive", "cat": "address-street-only", "at": [-71.53727, 42.11705], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester", "top": 5}
+{"q": "111 Millbury Street, Worcester, MA 01610, USA", "cat": "address-google", "at": [-71.79917, 42.25235], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "26 Meadowbrook Road, Springfield", "cat": "address", "at": [-72.48261, 42.09321], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "224 east street uxbridge ma 01569", "cat": "address-typed", "at": [-71.59696, 42.05515], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "30 Blackington Drive", "cat": "address-street-only", "at": [-71.2539, 41.91703], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol", "top": 5}
+{"q": "58 Howard Ave, Boston, MA 02125, USA", "cat": "address-google", "at": [-71.07333, 42.31877], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "15 Jordyn Lane, Andover", "cat": "address", "at": [-71.21761, 42.63939], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "155 melrose street brockton ma 02302", "cat": "address-typed", "at": [-71.01233, 42.10061], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "122 Buttonwood St", "cat": "address-street-only", "at": [-71.05606, 42.32276], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk", "top": 5}
+{"q": "306 Kibbe Road, East Longmeadow, MA 01028, USA", "cat": "address-google", "at": [-72.49752, 42.06999], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "4 Caton Road, Foxborough", "cat": "address", "at": [-71.28826, 42.04598], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "190 chilson road west springfield ma 01089", "cat": "address-typed", "at": [-72.6775, 42.11134], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "74 Sheldon Street", "cat": "address-street-only", "at": [-71.03942, 42.25377], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk", "top": 5}
+{"q": "2185 Dorchester Ave, Boston, MA 02124, USA", "cat": "address-google", "at": [-71.06731, 42.27599], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "4 Sequoia Drive, Lunenburg", "cat": "address", "at": [-71.76642, 42.62434], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "4 saint paul street westfield ma 01085", "cat": "address-typed", "at": [-72.7417, 42.12635], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "16 Reynolds Avenue", "cat": "address-street-only", "at": [-70.71045, 41.7439], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth", "top": 5}
+{"q": "1903 Commonwealth Ave, Auburndale, MA 02466, USA", "cat": "address-google", "at": [-71.24044, 42.34508], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "57 Lois Lane, North Attleborough", "cat": "address", "at": [-71.26991, 41.98832], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "8a mullen ln easton ma 02356", "cat": "address-typed", "at": [-71.10265, 42.07301], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "381 Swanee Drive", "cat": "address-street-only", "at": [-71.13816, 41.8605], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol", "top": 5}
+{"q": "261 Tremont Street, Boston, MA 02116, USA", "cat": "address-google", "at": [-71.06535, 42.35044], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "10 Travis Drive, Newton", "cat": "address", "at": [-71.17544, 42.3404], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "129 greenwich road ware ma 01082", "cat": "address-typed", "at": [-72.24442, 42.28563], "km": 0.3, "src": "openaddresses-ma", "county": "Hampshire"}
+{"q": "9 Geraldine Road", "cat": "address-street-only", "at": [-71.41297, 42.31643], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "465 Water Street, Apt 5, Clinton, MA 01510, USA", "cat": "address-google", "at": [-71.66911, 42.41957], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "3 Mohan Street, Everett", "cat": "address", "at": [-71.04753, 42.42021], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "9 school street easthampton ma 01027", "cat": "address-typed", "at": [-72.67242, 42.26859], "km": 0.3, "src": "openaddresses-ma", "county": "Hampshire"}
+{"q": "395 Grinnell Street", "cat": "address-street-only", "at": [-71.1522, 41.68545], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol", "top": 5}
+{"q": "65 Independence Avenue, Quincy, MA 02169, USA", "cat": "address-google", "at": [-71.00492, 42.23677], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "40 Margin Street, Peabody", "cat": "address", "at": [-70.91672, 42.53509], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "60 central turnpike sutton ma 01590", "cat": "address-typed", "at": [-71.7033, 42.15316], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "7 Wenonah Drive", "cat": "address-street-only", "at": [-72.49557, 42.1641], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden", "top": 5}
+{"q": "3008 Windsor Ridge Drive, Westborough, MA 01581, USA", "cat": "address-google", "at": [-71.58719, 42.29086], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "38 Harold E Sweet Drive, Attleboro", "cat": "address", "at": [-71.24317, 41.93274], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "25 elm street dorchester ma 02122", "cat": "address-typed", "at": [-71.05306, 42.30057], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "21 Eaglehead Road", "cat": "address-street-only", "at": [-70.75452, 42.57366], "km": 0.3, "src": "openaddresses-ma", "county": "Essex", "top": 5}
+{"q": "35 Melbourne St, Apt 2, Boston, MA 02124, USA", "cat": "address-google", "at": [-71.06571, 42.28991], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "91 Cohasset Road, Wareham", "cat": "address", "at": [-70.63489, 41.75556], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "201 falcon st boston ma 02128", "cat": "address-typed", "at": [-71.03063, 42.38184], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "10 Grove Street", "cat": "address-street-only", "at": [-71.5362, 42.34644], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "1 Lafayette Road, Billerica, MA 01821, USA", "cat": "address-google", "at": [-71.25943, 42.55897], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "49 Rockland Road, Auburn", "cat": "address", "at": [-71.84045, 42.21541], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "7 bridge street lakeville ma 02347", "cat": "address-typed", "at": [-70.92326, 41.87455], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "979 Mount Pleasant Street", "cat": "address-street-only", "at": [-70.94658, 41.67677], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol", "top": 5}
+{"q": "29 Lincoln Road, Longmeadow, MA 01106, USA", "cat": "address-google", "at": [-72.5779, 42.03268], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "26 Brantwood Road, Arlington", "cat": "address", "at": [-71.16111, 42.40838], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "190 chapel street leicester ma 01524", "cat": "address-typed", "at": [-71.88975, 42.25304], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "64 Lake Attitash Road", "cat": "address-street-only", "at": [-70.97419, 42.85171], "km": 0.3, "src": "openaddresses-ma", "county": "Essex", "top": 5}
+{"q": "16 Mount Vernon Street, Somerville, MA 02145, USA", "cat": "address-google", "at": [-71.07914, 42.38554], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "162 Charles Street, New Bedford", "cat": "address", "at": [-70.90892, 41.60358], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "138-148 saint james ave boston ma 02116", "cat": "address-typed", "at": [-71.07617, 42.34906], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "65 Central St", "cat": "address-street-only", "at": [-71.08565, 42.04423], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol", "top": 5}
+{"q": "960 State Road, Westport, MA 02790, USA", "cat": "address-google", "at": [-71.06248, 41.64872], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "89 Lovett Rd, Newton Centre", "cat": "address", "at": [-71.18394, 42.30355], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "20 small street quincy ma 02171", "cat": "address-typed", "at": [-71.03113, 42.27131], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "702 Foundry St", "cat": "address-street-only", "at": [-71.14468, 42.01136], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol", "top": 5}
+{"q": "33 Benedict Road, Worcester, MA 01604, USA", "cat": "address-google", "at": [-71.77282, 42.26535], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "117 Pleasant Street, East Longmeadow", "cat": "address", "at": [-72.50396, 42.06632], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "98 paulson drive west springfield ma 01089", "cat": "address-typed", "at": [-72.65435, 42.12064], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "9 Rexhame Street", "cat": "address-street-only", "at": [-71.14334, 42.28564], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk", "top": 5}
+{"q": "210 East Princeton Road, Princeton, MA 01541, USA", "cat": "address-google", "at": [-71.84881, 42.47071], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "66 Franklin Street, Halifax", "cat": "address", "at": [-70.85149, 41.97098], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "4 ralyn road cotuit ma 02635", "cat": "address-typed", "at": [-70.44596, 41.63024], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "304 South Street", "cat": "address-street-only", "at": [-71.30145, 42.15769], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk", "top": 5}
+{"q": "177 Kibbe Road, Otis, MA 01253, USA", "cat": "address-google", "at": [-73.05194, 42.15751], "km": 0.3, "src": "openaddresses-ma", "county": "Berkshire"}
+{"q": "26A Parker Street, Everett", "cat": "address", "at": [-71.04995, 42.41481], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "6 rail tree terrace westford ma 01886", "cat": "address-typed", "at": [-71.43348, 42.54032], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "59 Maxwell Street", "cat": "address-street-only", "at": [-71.07903, 42.28213], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk", "top": 5}
+{"q": "137 Willard Street, Ayer, MA 01432, USA", "cat": "address-google", "at": [-71.56334, 42.54834], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "7 Vanness Road, Weymouth", "cat": "address", "at": [-70.96244, 42.2419], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "176 bedford road lincoln ma 01773", "cat": "address-typed", "at": [-71.29227, 42.44778], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "28 Holbrook Road", "cat": "address-street-only", "at": [-71.13241, 42.6942], "km": 0.3, "src": "openaddresses-ma", "county": "Essex", "top": 5}
+{"q": "52 Wilson Street, Clinton, MA 01510, USA", "cat": "address-google", "at": [-71.67532, 42.40931], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "29 Outlook Road, Swampscott", "cat": "address", "at": [-70.91604, 42.4723], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "1205 park street attleboro ma 02703", "cat": "address-typed", "at": [-71.25894, 41.9218], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "55 Lynwood Drive", "cat": "address-street-only", "at": [-72.56539, 42.18584], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden", "top": 5}
+{"q": "1 Lee Street, Peabody, MA 01960, USA", "cat": "address-google", "at": [-70.94078, 42.51541], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "467 College Highway, Southwick", "cat": "address", "at": [-72.77122, 42.05431], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "72 bay street springfield ma 01109", "cat": "address-typed", "at": [-72.57216, 42.11137], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "119 Adams Street", "cat": "address-street-only", "at": [-70.90177, 41.64664], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol", "top": 5}
+{"q": "218 Harwich Street, Apt 2, New Bedford, MA 02745, USA", "cat": "address-google", "at": [-70.92515, 41.6801], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "185 Lake Street, Brighton", "cat": "address", "at": [-71.16188, 42.34638], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "266 pleasant street paxton ma 01612", "cat": "address-typed", "at": [-71.90056, 42.29199], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "244 Franklin Street", "cat": "address-street-only", "at": [-71.11092, 42.55242], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "73 Waltham Street, Apt 2, Lexington, MA 02421, USA", "cat": "address-google", "at": [-71.22847, 42.44643], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "18 Aguadilla St, Boston", "cat": "address", "at": [-71.07435, 42.3415], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "50 main street blackstone ma 01504", "cat": "address-typed", "at": [-71.53182, 42.01885], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "4 White Avenue", "cat": "address-street-only", "at": [-71.70807, 42.07435], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester", "top": 5}
+{"q": "70 Revere Street, Canton, MA 02021, USA", "cat": "address-google", "at": [-71.14825, 42.15509], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "77 Josh Gray Road, Rockland", "cat": "address", "at": [-70.90027, 42.11413], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "21 mott street worcester ma 01604", "cat": "address-typed", "at": [-71.78948, 42.25444], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "402 Willard Street", "cat": "address-street-only", "at": [-71.02872, 42.24321], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk", "top": 5}
+{"q": "71 Henshaw Street, Worcester, MA 01603, USA", "cat": "address-google", "at": [-71.84768, 42.2391], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "33 Island Heights Avenue, Somerset", "cat": "address", "at": [-71.14806, 41.75298], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "35 yukon avenue worcester ma 01605", "cat": "address-typed", "at": [-71.76878, 42.30283], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "16R Fuller Street", "cat": "address-street-only", "at": [-71.06572, 42.28352], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk", "top": 5}
+{"q": "2 Burke Drive, Apt H, Swampscott, MA 01907, USA", "cat": "address-google", "at": [-70.90548, 42.47422], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "143 West Spring Street, Tisbury", "cat": "address", "at": [-70.61719, 41.45166], "km": 0.3, "src": "openaddresses-ma", "county": "Dukes"}
+{"q": "198 fayerweather street cambridge ma 02138", "cat": "address-typed", "at": [-71.1341, 42.38519], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "75 Park Lane", "cat": "address-street-only", "at": [-73.36695, 42.10359], "km": 0.3, "src": "openaddresses-ma", "county": "Berkshire", "top": 5}
+{"q": "74 Paul Lizotte Drive, North Attleborough, MA 02760, USA", "cat": "address-google", "at": [-71.36302, 41.93473], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "9 Cricket Lane, Newbury", "cat": "address", "at": [-70.92968, 42.75962], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "493 belleville avenue new bedford ma 02746", "cat": "address-typed", "at": [-70.92318, 41.66488], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "224 Spring Street", "cat": "address-street-only", "at": [-71.02937, 42.08515], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth", "top": 5}
+{"q": "24 Thiel's Way, Raynham, MA 02767, USA", "cat": "address-google", "at": [-71.07288, 41.9462], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "11 Lookout Terrace, Methuen", "cat": "address", "at": [-71.21482, 42.71068], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "198 teaticket path falmouth ma 02536", "cat": "address-typed", "at": [-70.58008, 41.56645], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "392 Rollstone Street", "cat": "address-street-only", "at": [-71.80642, 42.57564], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester", "top": 5}
+{"q": "9 Scallop Terrace, Chatham, MA 02633, USA", "cat": "address-google", "at": [-69.95478, 41.66653], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "32 Kathleen Court, Dracut", "cat": "address", "at": [-71.34577, 42.68334], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "383 norfolk st boston ma 02124", "cat": "address-typed", "at": [-71.0856, 42.28275], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "35 Wampanoag Drive", "cat": "address-street-only", "at": [-71.36007, 42.08869], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk", "top": 5}
+{"q": "171 Middle Street, Braintree, MA 02184, USA", "cat": "address-google", "at": [-70.99488, 42.21858], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "18 Park Street, Milton", "cat": "address", "at": [-71.0973, 42.24237], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "31 locust street oxford ma 01540", "cat": "address-typed", "at": [-71.87123, 42.10653], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "17 Granny Smith Lane", "cat": "address-street-only", "at": [-71.16369, 42.50225], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "97 Sycamore Street, Holbrook, MA 02343, USA", "cat": "address-google", "at": [-70.99051, 42.15481], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "78 Cherry Street, Bridgewater", "cat": "address", "at": [-70.93306, 41.98085], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "48 high street hanson ma 02341", "cat": "address-typed", "at": [-70.87501, 42.0432], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "79 Meridian St", "cat": "address-street-only", "at": [-71.03882, 42.37208], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk", "top": 5}
+{"q": "278 Plumtree Road, Springfield, MA 01118, USA", "cat": "address-google", "at": [-72.53746, 42.09647], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "3 Central Street, Provincetown", "cat": "address", "at": [-70.19056, 42.0476], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "580 commercial st boston ma 02113", "cat": "address-typed", "at": [-71.0568, 42.36791], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "44 Obery Street", "cat": "address-street-only", "at": [-70.64893, 41.94223], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth", "top": 5}
+{"q": "7 Pleasant View Road, Rockland, MA 02370, USA", "cat": "address-google", "at": [-70.91212, 42.14464], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "30 Woodland Drive, West Dennis", "cat": "address", "at": [-70.16087, 41.66193], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "14 delta avenue dartmouth ma 02747", "cat": "address-typed", "at": [-71.01122, 41.63382], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "88 North Road", "cat": "address-street-only", "at": [-71.28452, 42.49862], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "36 McIntyre Road, Oxford, MA 01537, USA", "cat": "address-google", "at": [-71.90379, 42.14784], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "650 Foundry St, Easton", "cat": "address", "at": [-71.14366, 42.0185], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "96 moore st boston ma 02128", "cat": "address-typed", "at": [-71.01787, 42.38156], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "410 Main Street", "cat": "address-street-only", "at": [-71.125, 41.77097], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol", "top": 5}
+{"q": "214 Bucknam Street, Everett, MA 02149, USA", "cat": "address-google", "at": [-71.06245, 42.41528], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "243 Cushing Street, Hingham", "cat": "address", "at": [-70.90002, 42.19731], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "4 wah wah taysee road harwich ma 02646", "cat": "address-typed", "at": [-70.08688, 41.66365], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "20 Slayton Road", "cat": "address-street-only", "at": [-71.04438, 42.45613], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "854 Grayson Drive, Springfield, MA 01119, USA", "cat": "address-google", "at": [-72.51866, 42.12472], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "75 Providence Road, Northbridge", "cat": "address", "at": [-71.644, 42.09929], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "115 pratt road scituate ma 02066", "cat": "address-typed", "at": [-70.77432, 42.207], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "15 Otis Place", "cat": "address-street-only", "at": [-71.21004, 42.34811], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "71 Quashnet Way, Falmouth, MA 02536, USA", "cat": "address-google", "at": [-70.51107, 41.58297], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "51 Bowler Street, Lynn", "cat": "address", "at": [-70.95058, 42.47965], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "38 farquhar road sturbridge ma 01566", "cat": "address-typed", "at": [-72.07736, 42.09583], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "10 Sunset Road", "cat": "address-street-only", "at": [-71.46834, 42.43956], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "55 Bourne Street, Falmouth, MA 02536, USA", "cat": "address-google", "at": [-70.58712, 41.55765], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "87 Glendale Road, Amherst", "cat": "address", "at": [-72.5252, 42.33838], "km": 0.3, "src": "openaddresses-ma", "county": "Hampshire"}
+{"q": "47 settlers path lancaster ma 01523", "cat": "address-typed", "at": [-71.67053, 42.43824], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "64 Commercial Street", "cat": "address-street-only", "at": [-72.33197, 42.18901], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden", "top": 5}
+{"q": "38 Lawn Street, Apt 1, Brockton, MA 02302, USA", "cat": "address-google", "at": [-71.00345, 42.08326], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "29 Wiseman Drive, Peabody", "cat": "address", "at": [-70.93236, 42.54337], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "104 church street cheshire ma 01225", "cat": "address-typed", "at": [-73.16211, 42.5619], "km": 0.3, "src": "openaddresses-ma", "county": "Berkshire"}
+{"q": "14 Albion Street", "cat": "address-street-only", "at": [-71.10338, 42.38984], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "250 County Street, Attleboro, MA 02703, USA", "cat": "address-google", "at": [-71.29767, 41.9352], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "64 John Vertente Boulevard, New Bedford", "cat": "address", "at": [-70.96249, 41.71964], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "44 foundry street medfield ma 02052", "cat": "address-typed", "at": [-71.27725, 42.18787], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "8 Sidney Street", "cat": "address-street-only", "at": [-71.18217, 42.37207], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "263 Clarendon St, Boston, MA 02116, USA", "cat": "address-google", "at": [-71.07622, 42.35317], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "80 Potter Road, Waltham", "cat": "address", "at": [-71.22063, 42.37493], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "810 great plain avenue needham ma 02492", "cat": "address-typed", "at": [-71.23098, 42.28008], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "37 Ellisville Drive", "cat": "address-street-only", "at": [-70.53488, 41.88618], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth", "top": 5}
+{"q": "19 Nevada Avenue, Somerville, MA 02143, USA", "cat": "address-google", "at": [-71.10578, 42.38039], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "18 Boardman Avenue, Manchester", "cat": "address", "at": [-70.79281, 42.56421], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "161 ash street brockton ma 02301", "cat": "address-typed", "at": [-71.03562, 42.08289], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "19 Ashland St", "cat": "address-street-only", "at": [-71.05291, 42.29977], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk", "top": 5}
+{"q": "93 Windsor Road, Weymouth, MA 02190, USA", "cat": "address-google", "at": [-70.9593, 42.18991], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "129 Ridgewood Drive, Norwood", "cat": "address", "at": [-71.17913, 42.18279], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "99 bennett st boston ma 02135", "cat": "address-typed", "at": [-71.15844, 42.35208], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "17B Mansion Woods Drive", "cat": "address-street-only", "at": [-72.63402, 42.07139], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden", "top": 5}
+{"q": "11 Perry Street, Fairhaven, MA 02719, USA", "cat": "address-google", "at": [-70.85204, 41.65248], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "35 Seventh Street North, Edgartown", "cat": "address", "at": [-70.55701, 41.40538], "km": 0.3, "src": "openaddresses-ma", "county": "Dukes"}
+{"q": "78 rosewood drive stoughton ma 02072", "cat": "address-typed", "at": [-71.13388, 42.1413], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "19 Seaman's Lane", "cat": "address-street-only", "at": [-70.13185, 41.72677], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable", "top": 5}
+{"q": "57 Russell Street, Methuen, MA 01844, USA", "cat": "address-google", "at": [-71.13906, 42.74137], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "52 Tilden Commons Drive, Quincy", "cat": "address", "at": [-71.02731, 42.29742], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "22 eames avenue brockton ma 02302", "cat": "address-typed", "at": [-70.97628, 42.08219], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "67 Cold Spring Road", "cat": "address-street-only", "at": [-72.73664, 42.25944], "km": 0.3, "src": "openaddresses-ma", "county": "Hampshire", "top": 5}
+{"q": "23 Townsend Avenue, Braintree, MA 02184, USA", "cat": "address-google", "at": [-70.99273, 42.21624], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "9 Nelson Avenue, Springfield", "cat": "address", "at": [-72.56593, 42.10475], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "177 rowe street new bedford ma 02740", "cat": "address-typed", "at": [-70.9568, 41.65185], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "33 Lewis Drive", "cat": "address-street-only", "at": [-71.06369, 42.18057], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk", "top": 5}
+{"q": "12 Cuba Street, Watertown, MA 02472, USA", "cat": "address-google", "at": [-71.19037, 42.36889], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "138 Bond Road, Charlton", "cat": "address", "at": [-71.94607, 42.11463], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "257 willow avenue somerville ma 02144", "cat": "address-typed", "at": [-71.11311, 42.39919], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "924 Pinedale Avenue", "cat": "address-street-only", "at": [-72.23811, 42.61261], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester", "top": 5}
+{"q": "11 Pemberton Street, Lowell, MA 01850, USA", "cat": "address-google", "at": [-71.29915, 42.66412], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "20 Grove Street, Salem", "cat": "address", "at": [-70.90975, 42.52599], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "52 willow road nahant ma 01908", "cat": "address-typed", "at": [-70.92585, 42.42312], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "548 Andover Street", "cat": "address-street-only", "at": [-71.17015, 42.69129], "km": 0.3, "src": "openaddresses-ma", "county": "Essex", "top": 5}
+{"q": "1 Ripley Road, Westminster, MA 01473, USA", "cat": "address-google", "at": [-71.91958, 42.54528], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "121 Manor Avenue, Wellesley", "cat": "address", "at": [-71.32791, 42.31341], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "30 driftwood lane yarmouth ma 02664", "cat": "address-typed", "at": [-70.19165, 41.7032], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "11 Edmunds Cove", "cat": "address-street-only", "at": [-70.92494, 42.56436], "km": 0.3, "src": "openaddresses-ma", "county": "Essex", "top": 5}
+{"q": "1 Callahan Drive, Framingham, MA 01701, USA", "cat": "address-google", "at": [-71.45653, 42.32142], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "34 Prospect Street, Kingston", "cat": "address", "at": [-70.71092, 41.98193], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "43 seconsett point road mashpee ma 02649", "cat": "address-typed", "at": [-70.51399, 41.56361], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "129 Cortland Circle", "cat": "address-street-only", "at": [-71.73396, 42.51377], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester", "top": 5}
+{"q": "64 Beaver Brook Road, Littleton, MA 01460, USA", "cat": "address-google", "at": [-71.48256, 42.56689], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "63 Cherry Lane, Amherst", "cat": "address", "at": [-72.51381, 42.40341], "km": 0.3, "src": "openaddresses-ma", "county": "Hampshire"}
+{"q": "44 seapuit road osterville ma 02655", "cat": "address-typed", "at": [-70.39194, 41.63505], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "680 Indian Head Street", "cat": "address-street-only", "at": [-70.85854, 42.06046], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth", "top": 5}
+{"q": "48 Berkshire Drive, Westfield, MA 01085, USA", "cat": "address-google", "at": [-72.76755, 42.12655], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "93 Grochmal Avenue, Indian Orchard", "cat": "address", "at": [-72.53332, 42.15456], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "19 high street medford ma 02155", "cat": "address-typed", "at": [-71.11011, 42.41854], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "47 Water Street", "cat": "address-street-only", "at": [-70.60104, 41.45533], "km": 0.3, "src": "openaddresses-ma", "county": "Dukes", "top": 5}
+{"q": "20 Raymond Street, Tewksbury, MA 01876, USA", "cat": "address-google", "at": [-71.24128, 42.59019], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "155 Broadway, Somerville", "cat": "address", "at": [-71.08501, 42.38855], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "135 belmont street taunton ma 02780", "cat": "address-typed", "at": [-71.08362, 41.907], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "17 Mill Road", "cat": "address-street-only", "at": [-71.17836, 42.52963], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "62 Prospect Street, Cambridge, MA 02139, USA", "cat": "address-google", "at": [-71.10261, 42.36659], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "1 Teresa Road, Hopkinton", "cat": "address", "at": [-71.5133, 42.20654], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "134 causeway street medfield ma 02052", "cat": "address-typed", "at": [-71.31973, 42.17013], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "370 Winthrop Street", "cat": "address-street-only", "at": [-71.25888, 41.84503], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol", "top": 5}
+{"q": "40 Montclair Avenue, West Roxbury, MA 02132, USA", "cat": "address-google", "at": [-71.14206, 42.29085], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "74 Willard Avenue, Springfield", "cat": "address", "at": [-72.5564, 42.11631], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "49 stellman road roslindale ma 02131", "cat": "address-typed", "at": [-71.12178, 42.28877], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "382 Woods Hole Road", "cat": "address-street-only", "at": [-70.65425, 41.53266], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable", "top": 5}
+{"q": "54B East Central Street, Natick, MA 01760, USA", "cat": "address-google", "at": [-71.34207, 42.28519], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "5 Well Sweep Lane, Truro", "cat": "address", "at": [-70.07481, 41.98385], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "196 warren street roxbury ma 02119", "cat": "address-typed", "at": [-71.08252, 42.32431], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "31 Wampanoag Road", "cat": "address-street-only", "at": [-70.21677, 41.64856], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable", "top": 5}
+{"q": "141 Cross Street, Stoughton, MA 02072, USA", "cat": "address-google", "at": [-71.12079, 42.13652], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "12 Charlemont Court, Chelmsford", "cat": "address", "at": [-71.3875, 42.61765], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "11 pentecostal way attleboro ma 02703", "cat": "address-typed", "at": [-71.30506, 41.91156], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "5 Rahnden Terrace", "cat": "address-street-only", "at": [-71.13294, 42.59846], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "5 Shaker House Road, Sandwich, MA 02563, USA", "cat": "address-google", "at": [-70.50235, 41.74521], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "6 North Munroe Terrace, Dorchester", "cat": "address", "at": [-71.05121, 42.29282], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "18202 chestnut west randolph ma 02368", "cat": "address-typed", "at": [-71.06993, 42.1784], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "240 North Brookfield Road", "cat": "address-street-only", "at": [-72.06671, 42.22969], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester", "top": 5}
+{"q": "234 Willimantic Drive, Marstons Mills, MA 02648, USA", "cat": "address-google", "at": [-70.3983, 41.67628], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "30 Hanks Street, Lowell", "cat": "address", "at": [-71.29561, 42.63789], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "23 crowe farm lane norton ma 02766", "cat": "address-typed", "at": [-71.2367, 41.95396], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "3 Rosewood Drive", "cat": "address-street-only", "at": [-70.75113, 41.96508], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth", "top": 5}
+{"q": "165 Arvee Circle, Mashpee, MA 02649, USA", "cat": "address-google", "at": [-70.51703, 41.63805], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "66 Cranberry Road, Carver", "cat": "address", "at": [-70.72332, 41.84224], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "67 thayer road belmont ma 02478", "cat": "address-typed", "at": [-71.19401, 42.38619], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "74 Blueberry Lane", "cat": "address-street-only", "at": [-70.82147, 42.62646], "km": 0.3, "src": "openaddresses-ma", "county": "Essex", "top": 5}
+{"q": "51 Monadnock Drive, Westford, MA 01886, USA", "cat": "address-google", "at": [-71.44159, 42.56221], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "7 Tennyson Road, Wellesley", "cat": "address", "at": [-71.26244, 42.31969], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "423 concord avenue cambridge ma 02138", "cat": "address-typed", "at": [-71.13859, 42.38607], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "191A South Shore Drive", "cat": "address-street-only", "at": [-70.21012, 41.64241], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable", "top": 5}
+{"q": "20 Business Ter, Boston, MA 02136, USA", "cat": "address-google", "at": [-71.12685, 42.25286], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "22 Newton Road, Sudbury", "cat": "address", "at": [-71.44012, 42.37336], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "55 jacobs road marlborough ma 01752", "cat": "address-typed", "at": [-71.59835, 42.35506], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "118 Lowell Street", "cat": "address-street-only", "at": [-71.23462, 42.36637], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "3 Hawthorne Street, Rockland, MA 02370, USA", "cat": "address-google", "at": [-70.92606, 42.13901], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "120 Melville Avenue, Dorchester", "cat": "address", "at": [-71.06203, 42.29615], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "58 dogwood lane agawam ma 01001", "cat": "address-typed", "at": [-72.63582, 42.03722], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "559 Fellsway East", "cat": "address-street-only", "at": [-71.0821, 42.43708], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "5 Cotton Candy Lane, Dartmouth, MA 02747, USA", "cat": "address-google", "at": [-71.04213, 41.63526], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "120 Main Street, Hatfield", "cat": "address", "at": [-72.59359, 42.37974], "km": 0.3, "src": "openaddresses-ma", "county": "Hampshire"}
+{"q": "9 oak lane adams ma 01220", "cat": "address-typed", "at": [-73.12339, 42.6313], "km": 0.3, "src": "openaddresses-ma", "county": "Berkshire"}
+{"q": "25 Olde Field Rd", "cat": "address-street-only", "at": [-71.19207, 42.31795], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "5 Whirty Circle, Hopkinton, MA 01748, USA", "cat": "address-google", "at": [-71.52717, 42.19647], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "29 Davis Street, Mansfield", "cat": "address", "at": [-71.21603, 42.02019], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "1077 orleans road chatham ma 02650", "cat": "address-typed", "at": [-69.98629, 41.70822], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "86 Florence Road", "cat": "address-street-only", "at": [-71.2628, 42.37175], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "315 Dwight Road, Springfield, MA 01108, USA", "cat": "address-google", "at": [-72.53821, 42.07273], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "36 Kodaya Rd, Waban", "cat": "address", "at": [-71.22547, 42.32136], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "2019 main street brewster ma 02631", "cat": "address-typed", "at": [-70.08045, 41.76259], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "282 Howard Street", "cat": "address-street-only", "at": [-72.47338, 42.16285], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden", "top": 5}
+{"q": "46 Irving Street, Spencer, MA 01562, USA", "cat": "address-google", "at": [-71.98148, 42.2477], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "261 Main Street, Kingston", "cat": "address", "at": [-70.73806, 41.99472], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "49 freeman street quincy ma 02170", "cat": "address-typed", "at": [-71.02015, 42.27437], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "445 Columbia Road", "cat": "address-street-only", "at": [-71.06801, 42.31286], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk", "top": 5}
+{"q": "10 Lands End Lane, Sandwich, MA 02563, USA", "cat": "address-google", "at": [-70.48376, 41.75271], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "204 Mitchell's Way, Hyannis", "cat": "address", "at": [-70.30061, 41.6514], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "194 central street hudson ma 01749", "cat": "address-typed", "at": [-71.58625, 42.39681], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "49 Sherborn Street", "cat": "address-street-only", "at": [-71.14692, 42.41849], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "12 Parker St, Boston, MA 02129, USA", "cat": "address-google", "at": [-71.07864, 42.38352], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "29 Andrea Drive, Braintree", "cat": "address", "at": [-70.98524, 42.20715], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "13 prospect avenue roslindale ma 02131", "cat": "address-typed", "at": [-71.12166, 42.28443], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "117 Olander Drive", "cat": "address-street-only", "at": [-72.64609, 42.31617], "km": 0.3, "src": "openaddresses-ma", "county": "Hampshire", "top": 5}
+{"q": "17 Walking Stick, Plymouth, MA 02360, USA", "cat": "address-google", "at": [-70.59024, 41.90752], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "29 Taylor Street, Haverhill", "cat": "address", "at": [-71.09904, 42.79078], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "9 carver road orleans ma 02653", "cat": "address-typed", "at": [-69.94176, 41.79726], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "98 Glennon Avenue", "cat": "address-street-only", "at": [-73.16469, 42.47576], "km": 0.3, "src": "openaddresses-ma", "county": "Berkshire", "top": 5}
+{"q": "102 Everett St, Boston, MA 02128, USA", "cat": "address-google", "at": [-71.03395, 42.36733], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "48 Faith's Way, Falmouth", "cat": "address", "at": [-70.54755, 41.58211], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "444 chase road lunenburg ma 01462", "cat": "address-typed", "at": [-71.7454, 42.61232], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "56 Forsberg Street", "cat": "address-street-only", "at": [-71.80046, 42.22601], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester", "top": 5}
+{"q": "286 Talbot Ave, Boston, MA 02124, USA", "cat": "address-google", "at": [-71.0746, 42.29111], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "20 Paulding Road, Ludlow", "cat": "address", "at": [-72.46504, 42.18494], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "72 franklin street peabody ma 01960", "cat": "address-typed", "at": [-70.93362, 42.52743], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "168 Old Point Road", "cat": "address-street-only", "at": [-70.82024, 42.81117], "km": 0.3, "src": "openaddresses-ma", "county": "Essex", "top": 5}
+{"q": "111 Trowbridge Circle, Stoughton, MA 02072, USA", "cat": "address-google", "at": [-71.08943, 42.14549], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "43 Allston Street, Charlestown", "cat": "address", "at": [-71.06305, 42.38084], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "371 route 6a sandwich ma 02537", "cat": "address-typed", "at": [-70.45193, 41.74234], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "12 Nussey Terrace", "cat": "address-street-only", "at": [-71.29102, 42.58964], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "290 Pearl Street, Apt 1, Cambridge, MA 02139, USA", "cat": "address-google", "at": [-71.11012, 42.35757], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "162 Proctor Road, Chelmsford", "cat": "address", "at": [-71.35926, 42.56497], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "2007 harbor lights circle wellfleet ma 02667", "cat": "address-typed", "at": [-70.03573, 41.93141], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "177 Pemberton Street", "cat": "address-street-only", "at": [-71.13159, 42.39071], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "20 Mary's Way, Stoughton, MA 02072, USA", "cat": "address-google", "at": [-71.1264, 42.12883], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "76 Cedar Street, Hanover", "cat": "address", "at": [-70.86141, 42.12835], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "120 pheasant lane bridgewater ma 02324", "cat": "address-typed", "at": [-70.94828, 41.99714], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "155 Nourse Road", "cat": "address-street-only", "at": [-71.61608, 42.45085], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester", "top": 5}
+{"q": "176 Booth Hill Road, Scituate, MA 02066, USA", "cat": "address-google", "at": [-70.79184, 42.20696], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "97 Otis Street, Lancaster", "cat": "address", "at": [-71.67476, 42.47172], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "38 north shore avenue danvers ma 01923", "cat": "address-typed", "at": [-70.91321, 42.54353], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "41 McQuades Lane", "cat": "address-street-only", "at": [-71.65853, 42.16125], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester", "top": 5}
+{"q": "16 Orchard Street, Wellesley, MA 02481, USA", "cat": "address-google", "at": [-71.26437, 42.32253], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "394 Howard Street, Lawrence", "cat": "address", "at": [-71.14843, 42.71303], "km": 0.3, "src": "openaddresses-ma", "county": "Essex"}
+{"q": "21 baker place west roxbury ma 02132", "cat": "address-typed", "at": [-71.16958, 42.28121], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "139 Hartford Avenue West", "cat": "address-street-only", "at": [-71.65315, 42.08933], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester", "top": 5}
+{"q": "53 Dean Street, Attleboro, MA 02703, USA", "cat": "address-google", "at": [-71.28451, 41.94663], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "3 Fielding Road, Reading", "cat": "address", "at": [-71.12739, 42.53495], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "143 franklin avenue chelsea ma 02150", "cat": "address-typed", "at": [-71.03374, 42.40206], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "16 Harvest Lane", "cat": "address-street-only", "at": [-70.97236, 42.17757], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk", "top": 5}
+{"q": "2 East Hooker Street, Springfield, MA 01107, USA", "cat": "address-google", "at": [-72.60667, 42.11696], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "35 Fairview Drive, Chatham", "cat": "address", "at": [-70.03273, 41.67549], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "105 fulton street fall river ma 02720", "cat": "address-typed", "at": [-71.14999, 41.72329], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "19 Melvin Road", "cat": "address-street-only", "at": [-71.16194, 42.43019], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "15 Lorette Street, West Roxbury, MA 02132, USA", "cat": "address-google", "at": [-71.15996, 42.27946], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "244 Flaggler Drive, Marshfield", "cat": "address", "at": [-70.72905, 42.10388], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "72 clifton street attleboro ma 02703", "cat": "address-typed", "at": [-71.30518, 41.9496], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol"}
+{"q": "73 Drumlin Rd", "cat": "address-street-only", "at": [-71.18194, 42.30565], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "10A Pleasant Street, Sandwich, MA 02563, USA", "cat": "address-google", "at": [-70.49375, 41.75796], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "165 Main Street, Brockton", "cat": "address", "at": [-71.02057, 42.08205], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "18 esquire road billerica ma 01862", "cat": "address-typed", "at": [-71.30649, 42.56336], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "24R Antrim Street", "cat": "address-street-only", "at": [-71.10303, 42.37079], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex", "top": 5}
+{"q": "92 Whippoorwill Circle, Mashpee, MA 02649, USA", "cat": "address-google", "at": [-70.50803, 41.56107], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "30 Chase Road, Waltham", "cat": "address", "at": [-71.20412, 42.39472], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "61 falling leaf lane osterville ma 02655", "cat": "address-typed", "at": [-70.3822, 41.64521], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "54 Ocean Drive", "cat": "address-street-only", "at": [-70.14765, 41.65336], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable", "top": 5}
+{"q": "4 Michael Road, East Bridgewater, MA 02333, USA", "cat": "address-google", "at": [-70.92052, 42.01103], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth"}
+{"q": "66 Pawsey Street, Quincy", "cat": "address", "at": [-70.96246, 42.26123], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "5 david drive blackstone ma 01504", "cat": "address-typed", "at": [-71.50052, 42.0295], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester"}
+{"q": "788 First Parish Road", "cat": "address-street-only", "at": [-70.79657, 42.19224], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth", "top": 5}
+{"q": "90 Montclair Avenue, Waltham, MA 02451, USA", "cat": "address-google", "at": [-71.243, 42.40054], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "2 Brainard Road, Wilbraham", "cat": "address", "at": [-72.45843, 42.14995], "km": 0.3, "src": "openaddresses-ma", "county": "Hampden"}
+{"q": "6 solar way falmouth ma 02536", "cat": "address-typed", "at": [-70.57711, 41.61557], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "2680 Cranberry Highway", "cat": "address-street-only", "at": [-70.70454, 41.77024], "km": 0.3, "src": "openaddresses-ma", "county": "Plymouth", "top": 5}
+{"q": "50 Turtle Brook Road, Canton, MA 02021, USA", "cat": "address-google", "at": [-71.10326, 42.16934], "km": 0.3, "src": "openaddresses-ma", "county": "Norfolk"}
+{"q": "169 Center Street, Yarmouth", "cat": "address", "at": [-70.23117, 41.71521], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable"}
+{"q": "285 old enfield road belchertown ma 01007", "cat": "address-typed", "at": [-72.38564, 42.30058], "km": 0.3, "src": "openaddresses-ma", "county": "Hampshire"}
+{"q": "36 Meadow Road", "cat": "address-street-only", "at": [-71.11531, 41.63012], "km": 0.3, "src": "openaddresses-ma", "county": "Bristol", "top": 5}
+{"q": "21 Ridgefield Road, Winchester, MA 01890, USA", "cat": "address-google", "at": [-71.13594, 42.44022], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "9 Farrington Ave, Boston", "cat": "address", "at": [-71.13156, 42.35416], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "42 east alford road west stockbridge ma 01236", "cat": "address-typed", "at": [-73.38895, 42.29955], "km": 0.3, "src": "openaddresses-ma", "county": "Berkshire"}
+{"q": "82 Parker Street", "cat": "address-street-only", "at": [-71.81832, 42.56072], "km": 0.3, "src": "openaddresses-ma", "county": "Worcester", "top": 5}
+{"q": "41 Harley Drive, Dracut, MA 01826, USA", "cat": "address-google", "at": [-71.2599, 42.72404], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "108-112 South St, Boston", "cat": "address", "at": [-71.05715, 42.35098], "km": 0.3, "src": "openaddresses-ma", "county": "Suffolk"}
+{"q": "194 hartwell avenue littleton ma 01460", "cat": "address-typed", "at": [-71.50641, 42.56099], "km": 0.3, "src": "openaddresses-ma", "county": "Middlesex"}
+{"q": "389 Pleasant Bay Road", "cat": "address-street-only", "at": [-70.0, 41.72211], "km": 0.3, "src": "openaddresses-ma", "county": "Barnstable", "top": 5}

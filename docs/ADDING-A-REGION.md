@@ -177,7 +177,12 @@ uv run hah build us-xx && uv run python scripts/make_search_corpus.py us-xx
 ```
 
 Then measure, add its rows and picture, deploy the listings table, publish and merge, as below.
-Every US extract in the cache must be the same day's: fetch all the states' together. The steps
+Every US extract in the cache must be the same day's: fetch all the states' together. A build that
+fails after merging its extracts leaves `us/us-xx-buffered.osm.pbf` in the cache and the next
+attempt reuses it: delete it if anything about the merge has changed since. Known places for
+`hah validate` must not be made only of generic street words ("State Street", "Pike Street", "O
+Street": the check looks the street up by its other words), and a university goes by the name
+OpenStreetMap gives it ("Georgia Tech", "The University of Chicago"). The steps
 that follow are what the command automates and what still needs a person: read them once.
 
 Everything US states share is in `pipeline/hah/regions/us_state.py` (`UsState`: the build

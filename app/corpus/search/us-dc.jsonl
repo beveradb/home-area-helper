@@ -1,0 +1,642 @@
+{"q": "1366 Kearny Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98646, 38.93098], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1049 Michigan Avenue Ne, Washington", "cat": "address", "at": [-76.99179, 38.93695], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4802 south dakota avenue ne washington dc 20017", "cat": "address-typed", "at": [-76.99055, 38.94756], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "645 Gallatin Street Ne", "cat": "address-street-only", "at": [-76.99661, 38.95175], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1273 Hosta Place Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98699, 38.94783], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1322 Jackson Street Ne, Washington", "cat": "address", "at": [-76.98769, 38.92993], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "3501 15th street ne washington dc 20017", "cat": "address-typed", "at": [-76.98421, 38.93308], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5061 10th Street Ne", "cat": "address-street-only", "at": [-76.99253, 38.95178], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "4612 Sargent Road Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98901, 38.94582], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4318 13th Street Ne, Washington", "cat": "address", "at": [-76.98856, 38.94272], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5048 sargent road ne washington dc 20017", "cat": "address-typed", "at": [-76.98977, 38.95208], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "649 Emerson Street Ne", "cat": "address-street-only", "at": [-76.99721, 38.9499], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1314 Michigan Avenue Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98782, 38.94117], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1205 Wynton Place Ne, Washington", "cat": "address", "at": [-76.98991, 38.94412], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1340 lawrence street ne washington dc 20017", "cat": "address-typed", "at": [-76.98703, 38.93196], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1412 Kearny Street Ne", "cat": "address-street-only", "at": [-76.9852, 38.93107], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "634 Edgewood Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99699, 38.92493], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "417 Evarts Street Ne, Washington", "cat": "address", "at": [-76.99978, 38.9243], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "709 faraday place ne washington dc 20017", "cat": "address-typed", "at": [-76.99628, 38.95049], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1005 Shepherd Street Ne", "cat": "address-street-only", "at": [-76.992, 38.93948], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "4712 7th Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99728, 38.94697], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "645 Franklin Street Ne, Washington", "cat": "address", "at": [-76.99671, 38.92539], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1265 newton street ne washington dc 20017", "cat": "address-typed", "at": [-76.98901, 38.93344], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1300 Monroe Street Ne", "cat": "address-street-only", "at": [-76.98848, 38.93288], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "5043 Sargent Road Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98931, 38.95177], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1644 Michigan Avenue Ne, Washington", "cat": "address", "at": [-76.98124, 38.94282], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "3010 gentain court ne washington dc 20017", "cat": "address-typed", "at": [-77.00846, 38.9271], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4007 13th Street Ne", "cat": "address-street-only", "at": [-76.98806, 38.93871], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "4724 South Dakota Avenue Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98966, 38.94697], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1219 Michigan Avenue Ne, Washington", "cat": "address", "at": [-76.98933, 38.93919], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4342 varnum place ne washington dc 20017", "cat": "address-typed", "at": [-76.99606, 38.94119], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1013 Decatur Street Ne", "cat": "address-street-only", "at": [-76.9918, 38.94803], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1217 Quincy Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98983, 38.93706], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "3050 7th Street Ne, Washington", "cat": "address", "at": [-76.99641, 38.92816], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4413 14th street ne washington dc 20017", "cat": "address-typed", "at": [-76.98539, 38.94308], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "706 Crittenden Street Ne", "cat": "address-street-only", "at": [-76.99653, 38.9475], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "4628 12th Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99048, 38.94582], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1037 Crittenden Street Ne, Washington", "cat": "address", "at": [-76.99131, 38.9471], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5011 12th street ne washington dc 20017", "cat": "address-typed", "at": [-76.99026, 38.95075], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1530 Gallatin Place Ne", "cat": "address-street-only", "at": [-76.98378, 38.94973], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "4535 South Dakota Avenue Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98653, 38.94534], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4118 10th Street Ne, Washington", "cat": "address", "at": [-76.99286, 38.94037], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4810 7th street ne washington dc 20017", "cat": "address-typed", "at": [-76.99727, 38.94787], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1504 Gallatin Place Ne", "cat": "address-street-only", "at": [-76.98491, 38.95054], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "5050 10th Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.9931, 38.95155], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5027 13th Place Ne, Washington", "cat": "address", "at": [-76.98755, 38.9512], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "3011 hawthorne drive ne washington dc 20017", "cat": "address-typed", "at": [-77.00764, 38.92721], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4318 12th Place Ne", "cat": "address-street-only", "at": [-76.98952, 38.94272], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "800 Decatur Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99468, 38.94848], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "2709 6th Street Ne, Washington", "cat": "address", "at": [-76.99821, 38.92485], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5048 11th street ne washington dc 20017", "cat": "address-typed", "at": [-76.99199, 38.95153], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1215 Irving Street Ne", "cat": "address-street-only", "at": [-76.99011, 38.92844], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "3025 Chancellor's Way Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99756, 38.928], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1321 Ritchie Place Ne, Washington", "cat": "address", "at": [-76.98741, 38.93883], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "2830 6th street ne washington dc 20017", "cat": "address-typed", "at": [-76.99871, 38.92646], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1214 Allison Street Ne", "cat": "address-street-only", "at": [-76.98955, 38.94547], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "718 Decatur Place Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.9963, 38.949], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "837 Crittenden Street Ne, Washington", "cat": "address", "at": [-76.99348, 38.94711], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "3032 gentain court ne washington dc 20017", "cat": "address-typed", "at": [-77.00852, 38.92749], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "3621 10th Street Ne", "cat": "address-street-only", "at": [-76.99253, 38.93401], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1234 Irving Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98964, 38.92885], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4914 8th Street Ne, Washington", "cat": "address", "at": [-76.99521, 38.94875], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "644 faraday place ne washington dc 20017", "cat": "address-typed", "at": [-76.99666, 38.95082], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1324 Newton Street Ne", "cat": "address-street-only", "at": [-76.98816, 38.93389], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "4304 13th Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98856, 38.94213], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "904 Kearny Street Ne, Washington", "cat": "address", "at": [-76.99317, 38.93066], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "2929 12th street ne washington dc 20017", "cat": "address-typed", "at": [-76.99033, 38.92741], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1323 Webster Street Ne", "cat": "address-street-only", "at": [-76.987, 38.94406], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1009 Hamlin Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99176, 38.92734], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1242 Faraday Place Ne, Washington", "cat": "address", "at": [-76.98831, 38.95112], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5154 south dakota avenue ne washington dc 20017", "cat": "address-typed", "at": [-76.99601, 38.95172], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1740 Allison Street Ne", "cat": "address-street-only", "at": [-76.97981, 38.94551], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1214 Kearny Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.9901, 38.9308], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1641 Crittenden Street Ne, Washington", "cat": "address", "at": [-76.98157, 38.94685], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5066 8th street ne washington dc 20017", "cat": "address-typed", "at": [-76.99418, 38.95183], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5027 11th Street Ne", "cat": "address-street-only", "at": [-76.99141, 38.9513], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "630 Edgewood Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99716, 38.92485], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "2932 12th Street Ne, Washington", "cat": "address", "at": [-76.99082, 38.92736], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1253 delafield place ne washington dc 20017", "cat": "address-typed", "at": [-76.98777, 38.94927], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "468 Altezza Drive Ne", "cat": "address-street-only", "at": [-76.99965, 38.9289], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "5054 13th Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98702, 38.95153], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4829 7th Street Ne, Washington", "cat": "address", "at": [-76.9968, 38.94805], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5048 8th street ne washington dc 20017", "cat": "address-typed", "at": [-76.99418, 38.95144], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "617 Hamlin Street Ne", "cat": "address-street-only", "at": [-76.99751, 38.9271], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "4549 South Dakota Avenue Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98701, 38.94566], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "641 Franklin Street Ne, Washington", "cat": "address", "at": [-76.99683, 38.9254], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1321 franklin street ne washington dc 20017", "cat": "address-typed", "at": [-76.98721, 38.92543], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4931 Sargent Road Ne", "cat": "address-street-only", "at": [-76.98928, 38.9497], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1231 Wynton Place Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98879, 38.94411], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4721 12th Street Ne, Washington", "cat": "address", "at": [-76.99001, 38.94694], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "138 michigan avenue ne washington dc 20017", "cat": "address-typed", "at": [-77.00528, 38.92843], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4351 Varnum Place Ne", "cat": "address-street-only", "at": [-76.99603, 38.94152], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "4545 South Dakota Avenue Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98691, 38.94558], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4709 7th Street Ne, Washington", "cat": "address", "at": [-76.99682, 38.94663], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5101 sargent road ne washington dc 20017", "cat": "address-typed", "at": [-76.98777, 38.95355], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "104 Michigan Avenue Ne", "cat": "address-street-only", "at": [-77.00621, 38.92811], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1633 Crittenden Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98184, 38.94684], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4417 7th Street Ne, Washington", "cat": "address", "at": [-76.99626, 38.94342], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1501 monroe street ne washington dc 20017", "cat": "address-typed", "at": [-76.98421, 38.93267], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "804 Decatur Street Ne", "cat": "address-street-only", "at": [-76.99447, 38.94847], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "2901 13th Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98799, 38.92686], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "3047 Chancellor's Way Ne, Washington", "cat": "address", "at": [-76.9975, 38.92838], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4224 13th place ne washington dc 20017", "cat": "address-typed", "at": [-76.98746, 38.94165], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4433 14th Street Ne", "cat": "address-street-only", "at": [-76.98539, 38.94363], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "4717 10th Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.9924, 38.94684], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "3024 7th Street Ne, Washington", "cat": "address", "at": [-76.99686, 38.92816], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1225 gallatin street ne washington dc 20017", "cat": "address-typed", "at": [-76.98893, 38.95225], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "828 Taylor Street Ne", "cat": "address-street-only", "at": [-76.99354, 38.94095], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "5008 Sargent Road Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98982, 38.9507], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "602 Girard Street Ne, Washington", "cat": "address", "at": [-76.99819, 38.92667], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "3924 7th street ne washington dc 20017", "cat": "address-typed", "at": [-76.99531, 38.93874], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "934 Kearny Street Ne", "cat": "address-street-only", "at": [-76.99269, 38.93068], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "514 Regent Place Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99909, 38.92899], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "3723 Oakview Terrace Ne, Washington", "cat": "address", "at": [-76.98977, 38.93561], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "3038 gentain court ne washington dc 20017", "cat": "address-typed", "at": [-77.0085, 38.92756], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "686 Kenneth Street Ne", "cat": "address-street-only", "at": [-76.99684, 38.93075], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1253 Marigold Walk Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98784, 38.94856], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "641 Emerson Street Ne, Washington", "cat": "address", "at": [-76.99753, 38.9499], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "2800 13th street ne washington dc 20017", "cat": "address-typed", "at": [-76.98837, 38.92578], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1209 Emerson Street Ne", "cat": "address-street-only", "at": [-76.98884, 38.95007], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1212 Buchanan Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98963, 38.94646], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1006 Urell Place Ne, Washington", "cat": "address", "at": [-76.99183, 38.94249], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1431 irving street ne washington dc 20017", "cat": "address-typed", "at": [-76.98498, 38.92868], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1227 Flanagan Place Ne", "cat": "address-street-only", "at": [-76.98872, 38.94798], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "733 Decatur Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99591, 38.94804], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "829 Crittenden Street Ne, Washington", "cat": "address", "at": [-76.99373, 38.94711], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1220 quincy street ne washington dc 20017", "cat": "address-typed", "at": [-76.98997, 38.93743], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "2867 Chancellor's Way Ne", "cat": "address-street-only", "at": [-76.9988, 38.92704], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "737 Crittenden Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99521, 38.94715], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4729 12th Street Ne, Washington", "cat": "address", "at": [-76.99, 38.94715], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "108 michigan avenue ne washington dc 20017", "cat": "address-typed", "at": [-77.00647, 38.92861], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4326 Varnum Place Ne", "cat": "address-street-only", "at": [-76.99693, 38.94137], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1300 Taylor Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98807, 38.94099], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4041 7th Street Ne, Washington", "cat": "address", "at": [-76.99548, 38.94055], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "618 ava circle ne washington dc 20017", "cat": "address-typed", "at": [-76.99768, 38.94965], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5007 13th Street Ne", "cat": "address-street-only", "at": [-76.98658, 38.95055], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "3039 Chancellor's Way Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99744, 38.92819], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "3617 10th Street Ne, Washington", "cat": "address", "at": [-76.99254, 38.93392], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "2718 6th street ne washington dc 20017", "cat": "address-typed", "at": [-76.99868, 38.92519], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "3125 12th Street Ne", "cat": "address-street-only", "at": [-76.99053, 38.9294], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "3006 10th Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99268, 38.92796], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "910 Hamlin Street Ne, Washington", "cat": "address", "at": [-76.99302, 38.92768], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "625 franklin street ne washington dc 20017", "cat": "address-typed", "at": [-76.99734, 38.9254], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4403 7th Street Ne", "cat": "address-street-only", "at": [-76.99603, 38.94285], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "3424 9th Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99384, 38.93214], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4508 6th Place Ne, Washington", "cat": "address", "at": [-76.99821, 38.9445], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "406 ava way ne washington dc 20017", "cat": "address-typed", "at": [-77.00059, 38.94978], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4726 10th Street Ne", "cat": "address-street-only", "at": [-76.99289, 38.94709], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "4220 14th Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98589, 38.94131], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "716 Kearny Street Ne, Washington", "cat": "address", "at": [-76.99546, 38.93065], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5042 sargent road ne washington dc 20017", "cat": "address-typed", "at": [-76.98981, 38.95186], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1035 Crittenden Street Ne", "cat": "address-street-only", "at": [-76.99137, 38.9471], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "4910 8th Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99523, 38.94865], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4837 Queens Chapel Terrace Ne, Washington", "cat": "address", "at": [-76.98156, 38.94803], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "631 emerson street ne washington dc 20017", "cat": "address-typed", "at": [-76.99794, 38.94988], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "3315 12th Street Ne", "cat": "address-street-only", "at": [-76.99067, 38.93112], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1238 Camas Walk Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98826, 38.94781], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4303 Varnum Place Ne, Washington", "cat": "address", "at": [-76.99678, 38.9423], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1414 kearny street ne washington dc 20017", "cat": "address-typed", "at": [-76.98509, 38.93109], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4921 South Dakota Avenue Ne", "cat": "address-street-only", "at": [-76.99141, 38.94879], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1001 Upshur Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99241, 38.94164], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "3106 Chancellor's Way Ne, Washington", "cat": "address", "at": [-76.99807, 38.92901], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "3115 hawthorne drive ne washington dc 20017", "cat": "address-typed", "at": [-77.00693, 38.92845], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4321 12th Place Ne", "cat": "address-street-only", "at": [-76.98904, 38.94254], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "3329 8th Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99461, 38.93142], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1349 Michigan Avenue Ne, Washington", "cat": "address", "at": [-76.98632, 38.94177], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "727 emerson street ne washington dc 20017", "cat": "address-typed", "at": [-76.9955, 38.94989], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1201 Wynton Place Ne", "cat": "address-street-only", "at": [-76.99004, 38.94412], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "5060 6th Place Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99822, 38.95144], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "3218 10th Street Ne, Washington", "cat": "address", "at": [-76.9927, 38.93019], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5033 south dakota avenue ne washington dc 20017", "cat": "address-typed", "at": [-76.99385, 38.95065], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4437 14th Street Ne", "cat": "address-street-only", "at": [-76.98539, 38.94374], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1332 Kearny Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98729, 38.93091], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "845 Crittenden Street Ne, Washington", "cat": "address", "at": [-76.99323, 38.94709], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "2903 chancellor's way ne washington dc 20017", "cat": "address-typed", "at": [-76.99826, 38.92711], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1233 Gallatin Street Ne", "cat": "address-street-only", "at": [-76.98864, 38.95222], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1346 Franklin Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98672, 38.92586], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5059 Sargent Road Ne, Washington", "cat": "address", "at": [-76.98909, 38.95223], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4409 13th street ne washington dc 20017", "cat": "address-typed", "at": [-76.98806, 38.94321], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4716 8th Street Ne", "cat": "address-street-only", "at": [-76.99521, 38.94684], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "4103 13th Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98804, 38.93986], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "515 Regent Place Ne, Washington", "cat": "address", "at": [-76.99894, 38.92871], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5056 6th place ne washington dc 20017", "cat": "address-typed", "at": [-76.99821, 38.95137], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "608 Totten Place Ne", "cat": "address-street-only", "at": [-76.99868, 38.94812], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1412 Otis Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98581, 38.93498], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5031 13th Street Ne, Washington", "cat": "address", "at": [-76.98659, 38.95104], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5174 south dakota avenue ne washington dc 20017", "cat": "address-typed", "at": [-76.99755, 38.95289], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1033 Michigan Avenue Ne", "cat": "address-street-only", "at": [-76.99199, 38.93654], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "2832 Chancellor's Way Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99986, 38.92651], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1241 Jackson Street Ne, Washington", "cat": "address", "at": [-76.98896, 38.92948], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1003 sigsbee place ne washington dc 20017", "cat": "address-typed", "at": [-76.992, 38.94006], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4814 South Dakota Avenue Ne", "cat": "address-street-only", "at": [-76.99079, 38.94772], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "4804 7th Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99729, 38.94757], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1339 Kearny Street Ne, Washington", "cat": "address", "at": [-76.98709, 38.93054], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1331 webster street ne washington dc 20017", "cat": "address-typed", "at": [-76.98663, 38.94406], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5135 South Dakota Avenue Ne", "cat": "address-street-only", "at": [-76.99531, 38.95177], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "4864 Queens Chapel Terrace Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98263, 38.94832], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4302 13th Place Ne, Washington", "cat": "address", "at": [-76.98749, 38.94201], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1621 crittenden street ne washington dc 20017", "cat": "address-typed", "at": [-76.98226, 38.94685], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1261 Delafield Place Ne", "cat": "address-street-only", "at": [-76.98746, 38.94926], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "728 Decatur Place Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99598, 38.949], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1203 Randolph Street Ne, Washington", "cat": "address", "at": [-76.9898, 38.93812], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1428 irving street ne washington dc 20017", "cat": "address-typed", "at": [-76.98436, 38.92913], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "31 Hawthorne Court Ne", "cat": "address-street-only", "at": [-77.00809, 38.92846], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "611 Buchanan Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.9981, 38.94607], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5025 13th Street Ne, Washington", "cat": "address", "at": [-76.98659, 38.95091], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "2808 5th street ne washington dc 20017", "cat": "address-typed", "at": [-76.99974, 38.92599], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "600 Girard Street Ne", "cat": "address-street-only", "at": [-76.99827, 38.92668], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "4961 8th Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99471, 38.94967], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "906 Irving Street Ne, Washington", "cat": "address", "at": [-76.99326, 38.92864], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1439 newton street ne washington dc 20017", "cat": "address-typed", "at": [-76.98507, 38.93362], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1053 Crittenden Street Ne", "cat": "address-street-only", "at": [-76.9908, 38.94709], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "3314 9th Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99374, 38.93095], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "2905 Chancellor's Way Ne, Washington", "cat": "address", "at": [-76.99821, 38.92713], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "522 regent place ne washington dc 20017", "cat": "address-typed", "at": [-76.9992, 38.92916], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4406 13th Place Ne", "cat": "address-street-only", "at": [-76.98751, 38.94326], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "4943 6th Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99859, 38.94917], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "551 Regent Place Ne, Washington", "cat": "address", "at": [-76.9985, 38.92889], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4900 6th street ne washington dc 20017", "cat": "address-typed", "at": [-76.99955, 38.94732], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4019 13th Street Ne", "cat": "address-street-only", "at": [-76.98803, 38.9392], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1241 Marigold Walk Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98826, 38.94851], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "659 Girard Street Ne, Washington", "cat": "address", "at": [-76.99635, 38.92633], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "401 edgewood street ne washington dc 20017", "cat": "address-typed", "at": [-77.00011, 38.92294], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "454 Altezza Drive Ne", "cat": "address-street-only", "at": [-77.00004, 38.92891], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "4711 12th Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99001, 38.94668], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4122 14th Street Ne, Washington", "cat": "address", "at": [-76.98601, 38.94039], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "606 ava circle ne washington dc 20017", "cat": "address-typed", "at": [-76.99829, 38.94965], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1674 Varnum Place Ne", "cat": "address-street-only", "at": [-76.9806, 38.94358], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "4622 Sargent Road Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98914, 38.94611], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1346 Shepherd Street Ne, Washington", "cat": "address", "at": [-76.98614, 38.93986], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1326 perry street ne washington dc 20017", "cat": "address-typed", "at": [-76.98743, 38.9364], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4707 Sargent Road Ne", "cat": "address-street-only", "at": [-76.98889, 38.94716], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1036 Buchanan Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99131, 38.94649], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5031 11th Street Ne, Washington", "cat": "address", "at": [-76.99138, 38.95144], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "404 brookland grove drive ne washington dc 20017", "cat": "address-typed", "at": [-77.00026, 38.92874], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "652 Franklin Street Ne", "cat": "address-street-only", "at": [-76.99642, 38.92578], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1210 Allison Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98967, 38.94545], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4903 7th Place Ne, Washington", "cat": "address", "at": [-76.9956, 38.94846], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4306 12th place ne washington dc 20017", "cat": "address-typed", "at": [-76.98951, 38.94219], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "3043 Hawthorne Drive Ne", "cat": "address-street-only", "at": [-77.00697, 38.92741], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "714 Delafield Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99662, 38.94961], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4114 12th Street Ne, Washington", "cat": "address", "at": [-76.99051, 38.94046], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5062 13th street ne washington dc 20017", "cat": "address-typed", "at": [-76.98702, 38.9517], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "702 Decatur Place Ne", "cat": "address-street-only", "at": [-76.99679, 38.949], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1511 Michigan Avenue Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98408, 38.94225], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1609 Michigan Avenue Ne, Washington", "cat": "address", "at": [-76.98233, 38.94204], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1334 ritchie place ne washington dc 20017", "cat": "address-typed", "at": [-76.987, 38.93917], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "3402 15th Street Ne", "cat": "address-street-only", "at": [-76.9846, 38.93208], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "608 Regent Place Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99803, 38.92957], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1011 Girard Street Ne, Washington", "cat": "address", "at": [-76.99187, 38.92632], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "3916 7th street ne washington dc 20017", "cat": "address-typed", "at": [-76.99522, 38.93851], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1249 Gallatin Street Ne", "cat": "address-street-only", "at": [-76.98798, 38.95211], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "2824 Chancellor's Way Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99964, 38.92651], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "513 Montana Avenue Ne, Washington", "cat": "address", "at": [-76.99939, 38.92519], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "430 taylor street ne washington dc 20017", "cat": "address-typed", "at": [-77.00133, 38.94129], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5060 10th Street Ne", "cat": "address-street-only", "at": [-76.99313, 38.95177], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1024 Irving Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99146, 38.92875], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5038 12th Street Ne, Washington", "cat": "address", "at": [-76.99088, 38.95171], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4200 12th street ne washington dc 20017", "cat": "address-typed", "at": [-76.99051, 38.9409], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4214 13th Street Ne", "cat": "address-street-only", "at": [-76.98856, 38.94147], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "427 Brookland Grove Drive Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99992, 38.92827], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "3916 12th Street Ne, Washington", "cat": "address", "at": [-76.99072, 38.93776], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4217 12th place ne washington dc 20017", "cat": "address-typed", "at": [-76.98902, 38.94136], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1605 Buchanan Street Ne", "cat": "address-street-only", "at": [-76.98297, 38.94601], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "843 Crittenden Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99329, 38.9471], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5012 11th Street Ne, Washington", "cat": "address", "at": [-76.99201, 38.95072], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4970 12th street ne washington dc 20017", "cat": "address-typed", "at": [-76.99084, 38.94999], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "624 Evarts Street Ne", "cat": "address-street-only", "at": [-76.99745, 38.92471], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "4714 12th Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99048, 38.94689], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4101 South Dakota Avenue Ne, Washington", "cat": "address", "at": [-76.98035, 38.94002], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "627 franklin street ne washington dc 20017", "cat": "address-typed", "at": [-76.99727, 38.9254], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1234 Otis Street Ne", "cat": "address-street-only", "at": [-76.98941, 38.9349], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "5141 South Dakota Avenue Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99544, 38.95195], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "708 Delafield Street Ne, Washington", "cat": "address", "at": [-76.99681, 38.94962], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4701 john mccormack road ne washington dc 20017", "cat": "address-typed", "at": [-76.99978, 38.94608], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "739 Decatur Street Ne", "cat": "address-street-only", "at": [-76.99576, 38.94805], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "4604 Sargent Road Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98892, 38.94553], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "914 Kearny Street Ne, Washington", "cat": "address", "at": [-76.99299, 38.93066], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4224 14th street ne washington dc 20017", "cat": "address-typed", "at": [-76.98588, 38.9414], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "3800 12th Street Ne", "cat": "address-street-only", "at": [-76.99115, 38.93638], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "710 Delafield Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99674, 38.94962], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1659 Varnum Place Ne, Washington", "cat": "address", "at": [-76.98126, 38.94325], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "720 buchanan street ne washington dc 20017", "cat": "address-typed", "at": [-76.99597, 38.94646], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4118 14th Street Ne", "cat": "address-street-only", "at": [-76.98605, 38.94026], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "5013 13th Place Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98749, 38.95079], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "2816 6th Street Ne, Washington", "cat": "address", "at": [-76.9987, 38.92613], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "682 kenneth street ne washington dc 20017", "cat": "address-typed", "at": [-76.9969, 38.93083], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "3028 7th Street Ne", "cat": "address-street-only", "at": [-76.99687, 38.92826], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "4844 Lily Walk Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98597, 38.94851], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1273 Salvia Walk Ne, Washington", "cat": "address", "at": [-76.98696, 38.94807], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5073 10th street ne washington dc 20017", "cat": "address-typed", "at": [-76.99255, 38.95205], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1229 Faraday Place Ne", "cat": "address-street-only", "at": [-76.9889, 38.95081], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1250 Irving Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.98911, 38.9289], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1016 Urell Place Ne, Washington", "cat": "address", "at": [-76.99085, 38.94249], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1012 urell place ne washington dc 20017", "cat": "address-typed", "at": [-76.99125, 38.94249], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1304 Franklin Street Ne", "cat": "address-street-only", "at": [-76.98758, 38.92582], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "425 Evarts Street Ne, Washington, DC 20017, USA", "cat": "address-google", "at": [-76.99953, 38.9243], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "684 Kenneth Street Ne, Washington", "cat": "address", "at": [-76.99687, 38.93079], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4700 12th street ne washington dc 20017", "cat": "address-typed", "at": [-76.99047, 38.94643], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4358 Varnum Place Ne", "cat": "address-street-only", "at": [-76.99561, 38.94175], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "445 N Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01934, 38.87517], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "507 G Street Sw, Washington", "cat": "address", "at": [-77.01917, 38.88149], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1319 half street sw washington dc 20024", "cat": "address-typed", "at": [-77.01102, 38.87424], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1244 Half Street Sw", "cat": "address-street-only", "at": [-77.01044, 38.87512], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "771 Wharf Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.02456, 38.87886], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "804 3rd Street Sw, Washington", "cat": "address", "at": [-77.01493, 38.88017], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "806 capitol square place sw washington dc 20024", "cat": "address-typed", "at": [-77.0231, 38.88169], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "472 M Street Sw", "cat": "address-street-only", "at": [-77.01948, 38.87591], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "225 2nd Avenue Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01824, 38.86861], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "325 I Street Sw, Washington", "cat": "address", "at": [-77.01588, 38.87955], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "629 i street sw washington dc 20024", "cat": "address-typed", "at": [-77.02089, 38.87948], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "329 I Street Sw", "cat": "address-street-only", "at": [-77.01601, 38.87955], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1348 Canal Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01284, 38.87373], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "500 H Street Sw, Washington", "cat": "address", "at": [-77.01935, 38.88015], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1248 half street sw washington dc 20024", "cat": "address-typed", "at": [-77.01044, 38.87501], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "216 G Street Sw", "cat": "address-street-only", "at": [-77.01395, 38.8811], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "760 Maine Avenue Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.02392, 38.87923], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1226 Half Street Sw, Washington", "cat": "address", "at": [-77.01043, 38.87562], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1352 4th street sw washington dc 20024", "cat": "address-typed", "at": [-77.01725, 38.87394], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "54 G Street Sw", "cat": "address-street-only", "at": [-77.01188, 38.88094], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "126 G Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01308, 38.8809], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1221 4th Street Sw, Washington", "cat": "address", "at": [-77.01798, 38.87597], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1225 4th street sw washington dc 20024", "cat": "address-typed", "at": [-77.01798, 38.87589], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "716 Capitol Square Place Sw", "cat": "address-street-only", "at": [-77.02276, 38.88169], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "710 6th Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01969, 38.88088], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "721 Capitol Square Place Sw, Washington", "cat": "address", "at": [-77.02274, 38.88208], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1504 2nd street sw washington dc 20024", "cat": "address-typed", "at": [-77.0134, 38.87166], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "220 I Street Sw", "cat": "address-street-only", "at": [-77.01412, 38.87913], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "617 G Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.02079, 38.88148], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1251 4th Street Sw, Washington", "cat": "address", "at": [-77.01802, 38.87511], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1 market square sw washington dc 20024", "cat": "address-typed", "at": [-77.0268, 38.88116], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1314 4th Street Sw", "cat": "address-street-only", "at": [-77.0173, 38.87426], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "765A Delaware Avenue Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01438, 38.8804], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "241 K Street Sw, Washington", "cat": "address", "at": [-77.01465, 38.87858], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "227 l street sw washington dc 20024", "cat": "address-typed", "at": [-77.01464, 38.8779], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "224 G Street Sw", "cat": "address-street-only", "at": [-77.01415, 38.88109], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "280 M Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01602, 38.87592], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1118 3rd Street Sw, Washington", "cat": "address", "at": [-77.01494, 38.87698], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1224 howison place sw washington dc 20024", "cat": "address-typed", "at": [-77.01122, 38.87579], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "250 M Street Sw", "cat": "address-street-only", "at": [-77.01589, 38.87616], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "505 G Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.0191, 38.88148], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "466 M Street Sw, Washington", "cat": "address", "at": [-77.01958, 38.87604], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "899 maine avenue sw washington dc 20024", "cat": "address-typed", "at": [-77.02425, 38.88044], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "351 O Street Sw", "cat": "address-street-only", "at": [-77.01605, 38.87347], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "327 I Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01595, 38.87955], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "217 2nd Avenue Sw, Washington", "cat": "address", "at": [-77.01824, 38.86909], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "327 n street sw washington dc 20024", "cat": "address-typed", "at": [-77.01635, 38.87522], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1004 3rd Street Sw", "cat": "address-street-only", "at": [-77.01495, 38.87805], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1521 1st Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.0124, 38.87147], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1275 Delaware Avenue Sw, Washington", "cat": "address", "at": [-77.01479, 38.87524], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "723 delaware avenue sw washington dc 20024", "cat": "address-typed", "at": [-77.01355, 38.88038], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1353 1st Street Sw", "cat": "address-street-only", "at": [-77.01238, 38.87358], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "222 K Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01447, 38.87826], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "609 7th Street Sw, Washington", "cat": "address", "at": [-77.02216, 38.88176], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1262 howison place sw washington dc 20024", "cat": "address-typed", "at": [-77.01122, 38.87485], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "204 G Street Sw", "cat": "address-street-only", "at": [-77.01384, 38.88088], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1266 1st Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01195, 38.87494], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "664 Maine Avenue Sw, Washington", "cat": "address", "at": [-77.02214, 38.87782], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "721 3rd street sw washington dc 20024", "cat": "address-typed", "at": [-77.01575, 38.88078], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1431 3rd Street Sw", "cat": "address-street-only", "at": [-77.01544, 38.87258], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "550 12th Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.02749, 38.8833], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "910 Wharf Street Sw, Washington", "cat": "address", "at": [-77.0258, 38.87968], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "817 g street sw washington dc 20024", "cat": "address-typed", "at": [-77.02353, 38.88148], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "711 Capitol Square Place Sw", "cat": "address-street-only", "at": [-77.02241, 38.88208], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "258 M Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01609, 38.87612], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1346 1st Street Sw, Washington", "cat": "address", "at": [-77.01188, 38.87398], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1338 half street sw washington dc 20024", "cat": "address-typed", "at": [-77.00995, 38.87351], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "624 3rd Street Sw", "cat": "address-street-only", "at": [-77.01494, 38.88153], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "56A G Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01188, 38.88089], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "704 Capitol Square Place Sw, Washington", "cat": "address", "at": [-77.02237, 38.88169], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "337 o street sw washington dc 20024", "cat": "address-typed", "at": [-77.01597, 38.87317], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "83 O Street Sw", "cat": "address-street-only", "at": [-77.01179, 38.87313], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1263 Half Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01086, 38.87486], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "636 Maine Avenue Sw, Washington", "cat": "address", "at": [-77.0214, 38.87713], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1112 3rd street sw washington dc 20024", "cat": "address-typed", "at": [-77.01493, 38.87712], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "641 G Street Sw", "cat": "address-street-only", "at": [-77.02164, 38.88145], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "607 G Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.02042, 38.88148], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "761 Delaware Avenue Sw, Washington", "cat": "address", "at": [-77.01415, 38.88044], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1335 half street sw washington dc 20024", "cat": "address-typed", "at": [-77.01124, 38.87401], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "618 G Street Sw", "cat": "address-street-only", "at": [-77.02065, 38.8811], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "600 Maryland Avenue Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.0207, 38.88605], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1236 Carrollsburg Place Sw, Washington", "cat": "address", "at": [-77.00972, 38.8754], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "130 g street sw washington dc 20024", "cat": "address-typed", "at": [-77.01308, 38.88096], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "283A G Street Sw", "cat": "address-street-only", "at": [-77.01434, 38.88148], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1318 1st Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01184, 38.87424], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1344 1st Street Sw, Washington", "cat": "address", "at": [-77.01183, 38.87398], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "333 o street sw washington dc 20024", "cat": "address-typed", "at": [-77.01597, 38.87308], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1251 Half Street Sw", "cat": "address-street-only", "at": [-77.01086, 38.87511], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "843 3rd Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01574, 38.8798], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1081 Ohio Drive Sw, Washington", "cat": "address", "at": [-77.02622, 38.86477], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "226 d street sw washington dc 20024", "cat": "address-typed", "at": [-77.01458, 38.88501], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "278 M Street Sw", "cat": "address-street-only", "at": [-77.01602, 38.87596], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1349 Half Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01091, 38.87393], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1236 4th Street Sw, Washington", "cat": "address", "at": [-77.01722, 38.87563], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "949 wharf street sw washington dc 20024", "cat": "address-typed", "at": [-77.02607, 38.88012], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "101 O Street Sw", "cat": "address-street-only", "at": [-77.01238, 38.87312], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "232 K Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01491, 38.87826], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1316 4th Street Sw, Washington", "cat": "address", "at": [-77.01677, 38.87414], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "613 4th street sw washington dc 20024", "cat": "address-typed", "at": [-77.01782, 38.88188], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "100 G Street Sw", "cat": "address-street-only", "at": [-77.01265, 38.88113], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "824 Capitol Square Place Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.02349, 38.88187], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "100 Potomac Avenue Sw, Washington", "cat": "address", "at": [-77.01238, 38.86908], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "429 n street sw washington dc 20024", "cat": "address-typed", "at": [-77.01896, 38.87506], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "132 G Street Sw", "cat": "address-street-only", "at": [-77.01305, 38.88112], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "660 9th Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.02374, 38.88167], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "909 Delaware Avenue Sw, Washington", "cat": "address", "at": [-77.01346, 38.87884], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "465 m street sw washington dc 20024", "cat": "address-typed", "at": [-77.01937, 38.87674], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1348 4th Street Sw", "cat": "address-street-only", "at": [-77.01714, 38.87394], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1201 Maine Avenue Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.02904, 38.88303], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "420 3rd Street Sw, Washington", "cat": "address", "at": [-77.01484, 38.88455], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "939 6th street sw washington dc 20024", "cat": "address-typed", "at": [-77.0213, 38.87805], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "707 Delaware Avenue Sw", "cat": "address-street-only", "at": [-77.01275, 38.88055], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "717 Capitol Square Place Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.02259, 38.88208], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "347 O Street Sw, Washington", "cat": "address", "at": [-77.01594, 38.87347], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "11 district square sw washington dc 20024", "cat": "address-typed", "at": [-77.02492, 38.88], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "239 G Street Sw", "cat": "address-street-only", "at": [-77.01418, 38.88189], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "708 3rd Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01493, 38.88081], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1259 4th Street Sw, Washington", "cat": "address", "at": [-77.01792, 38.87493], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "20 parker row sw washington dc 20024", "cat": "address-typed", "at": [-77.02156, 38.87701], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1015 Delaware Avenue Sw", "cat": "address-street-only", "at": [-77.01383, 38.8778], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "490 M Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.0194, 38.87567], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "611 H Street Sw, Washington", "cat": "address", "at": [-77.02043, 38.8805], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "234 i street sw washington dc 20024", "cat": "address-typed", "at": [-77.01469, 38.87912], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "5 M Street Sw", "cat": "address-street-only", "at": [-77.01017, 38.87684], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1463 3rd Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01576, 38.87237], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "655 Water Street Sw, Washington", "cat": "address", "at": [-77.02219, 38.8775], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1 s street sw washington dc 20024", "cat": "address-typed", "at": [-77.00984, 38.86855], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "4 Harborside Alley Sw", "cat": "address-street-only", "at": [-77.01941, 38.87987], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "379 N Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01641, 38.8749], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1242 Howison Place Sw, Washington", "cat": "address", "at": [-77.01123, 38.87529], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "366 n street sw washington dc 20024", "cat": "address-typed", "at": [-77.01628, 38.87441], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1233 Howison Place Sw", "cat": "address-street-only", "at": [-77.01159, 38.87553], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "113 O Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01274, 38.87313], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1429 3rd Street Sw, Washington", "cat": "address", "at": [-77.0154, 38.87258], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "555 e street sw washington dc 20024", "cat": "address-typed", "at": [-77.01942, 38.88342], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1257 Carrollsburg Place Sw", "cat": "address-street-only", "at": [-77.01008, 38.87479], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1220 Carrollsburg Place Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.00972, 38.87585], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "767B Delaware Avenue Sw, Washington", "cat": "address", "at": [-77.01444, 38.88041], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1374 1st street sw washington dc 20024", "cat": "address-typed", "at": [-77.01154, 38.87336], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "213 K Street Sw", "cat": "address-street-only", "at": [-77.01401, 38.87857], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "712A 3rd Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01463, 38.8807], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "45 Q Street Sw, Washington", "cat": "address", "at": [-77.01039, 38.87113], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "85 district square sw washington dc 20024", "cat": "address-typed", "at": [-77.02526, 38.87962], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "206 L Street Sw", "cat": "address-street-only", "at": [-77.01416, 38.87737], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "298 N Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01597, 38.87423], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "715 Capitol Square Place Sw, Washington", "cat": "address", "at": [-77.02253, 38.88208], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "751 3rd street sw washington dc 20024", "cat": "address-typed", "at": [-77.01601, 38.88049], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "7 P Street Sw", "cat": "address-street-only", "at": [-77.00951, 38.87221], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "447 N Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01934, 38.87514], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "160 G Street Sw, Washington", "cat": "address", "at": [-77.0136, 38.88081], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1235 delaware avenue sw washington dc 20024", "cat": "address-typed", "at": [-77.01456, 38.87565], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "612 7th Street Sw", "cat": "address-street-only", "at": [-77.02165, 38.88151], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1120 Ohio Drive Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.03503, 38.87814], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1503 1st Street Sw, Washington", "cat": "address", "at": [-77.0124, 38.87186], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "725 wharf street sw washington dc 20024", "cat": "address-typed", "at": [-77.02403, 38.87852], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "136 G Street Sw", "cat": "address-street-only", "at": [-77.01316, 38.88111], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "201 P Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01451, 38.87223], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1229 Half Street Sw, Washington", "cat": "address", "at": [-77.01087, 38.87573], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "221 k street sw washington dc 20024", "cat": "address-typed", "at": [-77.01408, 38.87886], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "400 2nd Street Sw", "cat": "address-street-only", "at": [-77.01344, 38.88497], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1265 4th Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01799, 38.8748], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "227 O Street Sw, Washington", "cat": "address", "at": [-77.01476, 38.87324], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1218 canal street sw washington dc 20024", "cat": "address-typed", "at": [-77.01166, 38.87599], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "395 O Street Sw", "cat": "address-street-only", "at": [-77.01699, 38.87317], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "236 G Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01416, 38.88079], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1371 1st Street Sw, Washington", "cat": "address", "at": [-77.01238, 38.87316], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "330 m street sw washington dc 20024", "cat": "address-typed", "at": [-77.01703, 38.87615], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "270 M Street Sw", "cat": "address-street-only", "at": [-77.01597, 38.87596], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "719 G Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.02287, 38.88148], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "217 K Street Sw, Washington", "cat": "address", "at": [-77.01406, 38.87876], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "441 2nd street sw washington dc 20024", "cat": "address-typed", "at": [-77.01393, 38.88457], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "500 I Street Sw", "cat": "address-street-only", "at": [-77.01937, 38.87887], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "249 2nd Avenue Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01824, 38.86707], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "744 6th Street Sw, Washington", "cat": "address", "at": [-77.01914, 38.88014], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "345 n street sw washington dc 20024", "cat": "address-typed", "at": [-77.0164, 38.87516], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "633 G Street Sw", "cat": "address-street-only", "at": [-77.02131, 38.88148], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "364 N Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01628, 38.87437], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "604 H Street Sw, Washington", "cat": "address", "at": [-77.02022, 38.88012], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "755 delaware avenue sw washington dc 20024", "cat": "address-typed", "at": [-77.01416, 38.88056], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "709 Wharf Street Sw", "cat": "address-street-only", "at": [-77.02385, 38.87837], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1248 Howison Place Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01122, 38.87515], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1219 Carrollsburg Place Sw, Washington", "cat": "address", "at": [-77.01009, 38.87584], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "504 h street sw washington dc 20024", "cat": "address-typed", "at": [-77.01947, 38.88014], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "71 O Street Sw", "cat": "address-street-only", "at": [-77.01146, 38.87313], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "14 N Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01, 38.87447], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1524 2nd Street Sw, Washington", "cat": "address", "at": [-77.01345, 38.87129], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1208 half street sw washington dc 20024", "cat": "address-typed", "at": [-77.01043, 38.87613], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "45 P Street Sw", "cat": "address-street-only", "at": [-77.01166, 38.87221], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1200 Canal Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01165, 38.87622], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "720 Capitol Square Place Sw, Washington", "cat": "address", "at": [-77.02287, 38.88169], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "222 l street sw washington dc 20024", "cat": "address-typed", "at": [-77.01475, 38.87738], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "823 Capitol Square Place Sw", "cat": "address-street-only", "at": [-77.02364, 38.88208], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "384 N Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01699, 38.87426], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1237 Half Street Sw, Washington", "cat": "address", "at": [-77.01086, 38.87542], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "602 3rd street sw washington dc 20024", "cat": "address-typed", "at": [-77.01501, 38.88199], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1312 4th Street Sw", "cat": "address-street-only", "at": [-77.0173, 38.87431], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1336 Half Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01001, 38.87351], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "46A G Street Sw, Washington", "cat": "address", "at": [-77.01188, 38.88118], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1287 delaware avenue sw washington dc 20024", "cat": "address-typed", "at": [-77.01478, 38.87498], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1210 Canal Street Sw", "cat": "address-street-only", "at": [-77.01189, 38.87599], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "383 O Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01674, 38.87376], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "20 Pearl Street Sw, Washington", "cat": "address", "at": [-77.02407, 38.87899], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "12 harborside alley sw washington dc 20024", "cat": "address-typed", "at": [-77.0194, 38.87957], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "202 I Street Sw", "cat": "address-street-only", "at": [-77.01341, 38.87913], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1481 3rd Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01576, 38.8727], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "88 N Street Sw, Washington", "cat": "address", "at": [-77.01185, 38.87448], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1401 3rd street sw washington dc 20024", "cat": "address-typed", "at": [-77.01539, 38.87283], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1321 1st Street Sw", "cat": "address-street-only", "at": [-77.01255, 38.87424], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1360 Canal Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01297, 38.87347], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1100 3rd Street Sw, Washington", "cat": "address", "at": [-77.01495, 38.87739], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "75 q street sw washington dc 20024", "cat": "address-typed", "at": [-77.01149, 38.87093], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "400 O Street Sw", "cat": "address-street-only", "at": [-77.018, 38.87325], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "650 Maine Avenue Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.02191, 38.87771], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "150 Washington Avenue Sw, Washington", "cat": "address", "at": [-77.01306, 38.88627], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "212 g street sw washington dc 20024", "cat": "address-typed", "at": [-77.01385, 38.8811], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1219 4th Street Sw", "cat": "address-street-only", "at": [-77.01827, 38.8761], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "437 N Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01926, 38.87534], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1277 Delaware Avenue Sw, Washington", "cat": "address", "at": [-77.01479, 38.87519], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1420 4th street sw washington dc 20024", "cat": "address-typed", "at": [-77.01713, 38.87234], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1410 Canal Street Sw", "cat": "address-street-only", "at": [-77.01329, 38.87255], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "911 6th Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.02137, 38.87866], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "264 G Street Sw, Washington", "cat": "address", "at": [-77.01471, 38.8811], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1264 1st street sw washington dc 20024", "cat": "address-typed", "at": [-77.01195, 38.87497], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "729A Delaware Avenue Sw", "cat": "address-street-only", "at": [-77.01368, 38.88038], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1285 Delaware Avenue Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01479, 38.87503], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1355 Half Street Sw, Washington", "cat": "address", "at": [-77.01083, 38.87369], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "365 o street sw washington dc 20024", "cat": "address-typed", "at": [-77.01645, 38.87347], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "801 3rd Street Sw", "cat": "address-street-only", "at": [-77.01579, 38.88026], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "615 4th Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01783, 38.88184], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1317 1st Street Sw, Washington", "cat": "address", "at": [-77.01245, 38.87424], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "706 6th street sw washington dc 20024", "cat": "address-typed", "at": [-77.01969, 38.88096], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1207 4th Street Sw", "cat": "address-street-only", "at": [-77.01796, 38.87614], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "103 P Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01243, 38.87223], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "365 N Street Sw, Washington", "cat": "address", "at": [-77.01695, 38.87513], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "630 e street sw washington dc 20024", "cat": "address-typed", "at": [-77.02091, 38.88299], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1479 3rd Street Sw", "cat": "address-street-only", "at": [-77.01576, 38.87265], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "205 M Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01461, 38.87699], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "400 N Street Sw, Washington", "cat": "address", "at": [-77.0178, 38.87447], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1210 howison place sw washington dc 20024", "cat": "address-typed", "at": [-77.01123, 38.87611], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "285A G Street Sw", "cat": "address-street-only", "at": [-77.01441, 38.88148], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1353 Half Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01082, 38.87393], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1250 1st Street Sw, Washington", "cat": "address", "at": [-77.01197, 38.8753], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1116 3rd street sw washington dc 20024", "cat": "address-typed", "at": [-77.01494, 38.87702], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "819 G Street Sw", "cat": "address-street-only", "at": [-77.02374, 38.88147], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "500 D Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01959, 38.88465], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "608 7th Street Sw, Washington", "cat": "address", "at": [-77.02165, 38.88162], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1364 canal street sw washington dc 20024", "cat": "address-typed", "at": [-77.013, 38.87339], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1098 Delaware Avenue Sw", "cat": "address-street-only", "at": [-77.01218, 38.87835], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "955 L'Enfant Plaza Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.02504, 38.88448], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1525 Half Street Sw, Washington", "cat": "address", "at": [-77.01107, 38.87124], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1238 howison place sw washington dc 20024", "cat": "address-typed", "at": [-77.01122, 38.87539], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "857 3rd Street Sw", "cat": "address-street-only", "at": [-77.01546, 38.87962], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "700 3rd Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01493, 38.88096], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1220 Howison Place Sw, Washington", "cat": "address", "at": [-77.01123, 38.87588], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "645 wharf street sw washington dc 20024", "cat": "address-typed", "at": [-77.02227, 38.87709], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "610 6th Place Sw", "cat": "address-street-only", "at": [-77.0207, 38.88164], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "652 Maine Avenue Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.02179, 38.87754], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "221 O Street Sw, Washington", "cat": "address", "at": [-77.01442, 38.87334], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "604 water street sw washington dc 20024", "cat": "address-typed", "at": [-77.02126, 38.87623], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "753 3rd Street Sw", "cat": "address-street-only", "at": [-77.01577, 38.88052], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1335 1st Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01252, 38.87399], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "53 G Street Sw, Washington", "cat": "address", "at": [-77.0115, 38.88156], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1232 half street sw washington dc 20024", "cat": "address-typed", "at": [-77.01044, 38.87546], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1322 Half Street Sw", "cat": "address-street-only", "at": [-77.01047, 38.87381], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "807 Delaware Avenue Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01304, 38.8802], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "625 G Street Sw, Washington", "cat": "address", "at": [-77.02106, 38.88148], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "724 6th street sw washington dc 20024", "cat": "address-typed", "at": [-77.01915, 38.88082], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "75 G Street Sw", "cat": "address-street-only", "at": [-77.01189, 38.88156], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "121 P Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01296, 38.87222], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1385 Half Street Sw, Washington", "cat": "address", "at": [-77.01123, 38.87335], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "217 g street sw washington dc 20024", "cat": "address-typed", "at": [-77.01397, 38.88172], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "702 6th Street Sw", "cat": "address-street-only", "at": [-77.0197, 38.88106], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "305 N Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01607, 38.87484], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1326 1st Street Sw, Washington", "cat": "address", "at": [-77.01154, 38.87421], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "629 4th street sw washington dc 20024", "cat": "address-typed", "at": [-77.01781, 38.88151], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "229 2nd Avenue Sw", "cat": "address-street-only", "at": [-77.01826, 38.86833], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1237 Howison Place Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01159, 38.87544], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "731A Delaware Avenue Sw, Washington", "cat": "address", "at": [-77.01383, 38.88039], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1001 4th street sw washington dc 20024", "cat": "address-typed", "at": [-77.01785, 38.8784], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1204 Howison Place Sw", "cat": "address-street-only", "at": [-77.01122, 38.87625], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "332 N Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01627, 38.8737], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "431 G Street Sw, Washington", "cat": "address", "at": [-77.01875, 38.88148], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1330 1st street sw washington dc 20024", "cat": "address-typed", "at": [-77.01154, 38.87413], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "610 4th Place Sw", "cat": "address-street-only", "at": [-77.01837, 38.88197], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "370 N Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01648, 38.87439], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "225 G Street Sw, Washington", "cat": "address", "at": [-77.01393, 38.88198], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1505 1st street sw washington dc 20024", "cat": "address-typed", "at": [-77.0124, 38.87182], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1206 Carrollsburg Place Sw", "cat": "address-street-only", "at": [-77.00972, 38.87623], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "710 Capitol Square Place Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.02255, 38.88169], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1263 4th Street Sw, Washington", "cat": "address", "at": [-77.01799, 38.87484], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "715 3rd street sw washington dc 20024", "cat": "address-typed", "at": [-77.01544, 38.88078], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "361 O Street Sw", "cat": "address-street-only", "at": [-77.01633, 38.87346], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "1367 1st Street Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.01238, 38.87325], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "108 O Street Sw, Washington", "cat": "address", "at": [-77.01259, 38.87279], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "610 g street sw washington dc 20024", "cat": "address-typed", "at": [-77.0204, 38.88109], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "1430 Half Street Sw", "cat": "address-street-only", "at": [-77.01044, 38.87218], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "605 6th Place Sw, Washington, DC 20024, USA", "cat": "address-google", "at": [-77.02125, 38.8818], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "907 Delaware Avenue Sw, Washington", "cat": "address", "at": [-77.01346, 38.87889], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "749 3rd street sw washington dc 20024", "cat": "address-typed", "at": [-77.01606, 38.88049], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia"}
+{"q": "618 H Street Sw", "cat": "address-street-only", "at": [-77.02066, 38.87998], "km": 0.3, "src": "openaddresses-dc", "county": "District Of Columbia", "top": 5}
+{"q": "20422", "cat": "zip", "at": [-77.01032, 38.92713], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20530", "cat": "zip", "at": [-77.02502, 38.89312], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20542", "cat": "zip", "at": [-77.02801, 38.94136], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20064", "cat": "zip", "at": [-76.99921, 38.93637], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20373", "cat": "zip", "at": [-77.01374, 38.85381], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20012", "cat": "zip", "at": [-77.0308, 38.97902], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20004", "cat": "zip", "at": [-77.02658, 38.89509], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20220", "cat": "zip", "at": [-77.03436, 38.89712], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20007", "cat": "zip", "at": [-77.09064, 38.91772], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20015", "cat": "zip", "at": [-77.05832, 38.96689], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20019", "cat": "zip", "at": [-76.94177, 38.89225], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20415", "cat": "zip", "at": [-77.04417, 38.89493], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20020", "cat": "zip", "at": [-76.97896, 38.86038], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20245", "cat": "zip", "at": [-77.04504, 38.89358], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20240", "cat": "zip", "at": [-77.0426, 38.89446], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20535", "cat": "zip", "at": [-77.02493, 38.89514], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20520", "cat": "zip", "at": [-77.04848, 38.8947], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20059", "cat": "zip", "at": [-77.02004, 38.92246], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20260", "cat": "zip", "at": [-77.02503, 38.88354], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20009", "cat": "zip", "at": [-77.03738, 38.91914], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20560", "cat": "zip", "at": [-77.02724, 38.89013], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20431", "cat": "zip", "at": [-77.04419, 38.89895], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20551", "cat": "zip", "at": [-77.0458, 38.8928], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20515", "cat": "zip", "at": [-77.00901, 38.88682], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20204", "cat": "zip", "at": [-77.01443, 38.88556], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20052", "cat": "zip", "at": [-77.04779, 38.89879], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20006", "cat": "zip", "at": [-77.04121, 38.89848], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20317", "cat": "zip", "at": [-77.01439, 38.93484], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20011", "cat": "zip", "at": [-77.02299, 38.95251], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20016", "cat": "zip", "at": [-77.09004, 38.93691], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20037", "cat": "zip", "at": [-77.05381, 38.89246], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20427", "cat": "zip", "at": [-77.04756, 38.90206], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20018", "cat": "zip", "at": [-76.97445, 38.92658], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20540", "cat": "zip", "at": [-77.00471, 38.88793], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20003", "cat": "zip", "at": [-76.99094, 38.88184], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20001", "cat": "zip", "at": [-77.01774, 38.91035], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20036", "cat": "zip", "at": [-77.04168, 38.90703], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20388", "cat": "zip", "at": [-76.9939, 38.87243], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20390", "cat": "zip", "at": [-76.9937, 38.87902], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "20565", "cat": "zip", "at": [-77.01949, 38.89013], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "Washington", "cat": "town-bare", "at": [-77.01652, 38.90424], "km": 7.1, "src": "census-place-gazetteer", "top": 5}
+{"q": "Washington, DC", "cat": "town", "at": [-77.01652, 38.90424], "km": 7.1, "src": "census-place-gazetteer"}

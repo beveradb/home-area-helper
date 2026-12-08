@@ -428,8 +428,12 @@ function tailsFor(state?: StateNames): Tails {
 }
 /** A part that names a flat or unit ("Flat 2", "Apt 3B", "Suite 100", "#4"): not a place to match. */
 const UNIT_PART = /^(?:flat|apt|apartment|unit|suite|ste|room|floor|#)\s*\S*$/i;
-/** A house number at the start of an address: "1620", "12a", "10-12", "4/2". */
-const HOUSE_NUMBER = /^(\d+[a-z]?(?:\s*[-/]\s*\d+[a-z]?)?)\s+(.+)$/i;
+/**
+ * A house number at the start of an address: "1620", "12a", "10-12", "4/2"; and Wisconsin's grid
+ * numbers, a compass letter and three or more digits, sometimes two of them: "W2420", "S2169",
+ * "N56W12345" (three digits, so a London postcode district, "N1", "SW19", is never one).
+ */
+const HOUSE_NUMBER = /^((?:(?:[nsew]\d+)?[nsew]\d{3,}|\d+)[a-z]?(?:\s*[-/]\s*\d+[a-z]?)?)\s+(.+)$/i;
 
 /** Ordinals spelled out, as numbers: "Sixteenth Ave" is OSM's "16th Avenue". */
 const ORDINALS = table(

@@ -1,0 +1,880 @@
+{"q": "221 1st Ave Sw, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-97.0653, 47.40166], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "614 Madison Ave, Portland", "cat": "address", "at": [-97.36483, 47.49977], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "623 e caledonia ave hillsboro nd 58045", "cat": "address-typed", "at": [-97.05112, 47.40392], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "520 158th Ave Ne", "cat": "address-street-only", "at": [-97.17599, 47.48644], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "325 1st St Nw, Mayville, ND 58257, USA", "cat": "address-google", "at": [-97.33148, 47.50007], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "214 4th Ave Se, Mayville", "cat": "address", "at": [-97.32027, 47.49883], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "1095 172nd ave ne buxton nd 58218", "cat": "address-typed", "at": [-96.87782, 47.56942], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "507 3rd St Se", "cat": "address-street-only", "at": [-97.05623, 47.39702], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "16671 14th St Ne, Buxton, ND 58218, USA", "cat": "address-google", "at": [-96.99127, 47.61444], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "16712 17th St Ne, Reynolds", "cat": "address", "at": [-96.98118, 47.65608], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "513 5th ave se hillsboro nd 58045", "cat": "address-typed", "at": [-97.05126, 47.39866], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "501 2nd Ave", "cat": "address-street-only", "at": [-97.10613, 47.67024], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "807 8th St Ne, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-97.04854, 47.41246], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "510 E Caledonia Ave, Hillsboro", "cat": "address", "at": [-97.05323, 47.40423], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "210 eielson st hatton nd 58240", "cat": "address-typed", "at": [-97.45411, 47.63934], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "1089 160th Ave Se", "cat": "address-street-only", "at": [-97.13428, 47.25469], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "525 3rd St Se, Mayville, ND 58257, USA", "cat": "address-google", "at": [-97.31868, 47.49773], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "824 Neill St, Buxton", "cat": "address", "at": [-97.10105, 47.60671], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "17224 9th st se grandin nd 58038", "cat": "address-typed", "at": [-96.87483, 47.27919], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "512 1st Ave", "cat": "address-street-only", "at": [-97.10503, 47.66872], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "327 4th Ave Se, Mayville, ND 58257, USA", "cat": "address-google", "at": [-97.32144, 47.4974], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "803 Bennett Ave, Portland", "cat": "address", "at": [-97.37134, 47.49713], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "33 158th ave se hillsboro nd 58045", "cat": "address-typed", "at": [-97.17852, 47.40704], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "126 4th Ave Nw", "cat": "address-street-only", "at": [-97.3219, 47.50291], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "615 6th St Sw, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-97.07132, 47.39709], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "311 Broadway Ave, Portland", "cat": "address", "at": [-97.37407, 47.50301], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "814 moorhead ave portland nd 58274", "cat": "address-typed", "at": [-97.37626, 47.4967], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "903 Wheat Ave", "cat": "address-street-only", "at": [-97.45497, 47.63653], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "539 160th Ave Se, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-97.1346, 47.33253], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "616 Parke Ave, Portland", "cat": "address", "at": [-97.37046, 47.49865], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "304 2nd st se hillsboro nd 58045", "cat": "address-typed", "at": [-97.05738, 47.40031], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "916 5th St", "cat": "address-street-only", "at": [-97.37535, 47.50172], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "120 B St, Cummings, ND 58223, USA", "cat": "address-google", "at": [-97.07885, 47.51449], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "20 2nd Ave Nw, Hillsboro", "cat": "address", "at": [-97.06297, 47.40547], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "1021 dakota ave hatton nd 58240", "cat": "address-typed", "at": [-97.45404, 47.6353], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "803 Morrison Ave", "cat": "address-street-only", "at": [-97.36899, 47.49709], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "719 State Ave, Portland, ND 58274, USA", "cat": "address-google", "at": [-97.36496, 47.49887], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "802 Post Rd, Hillsboro", "cat": "address", "at": [-97.04902, 47.40335], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "413 2nd ave ne hillsboro nd 58045", "cat": "address-typed", "at": [-97.05474, 47.40571], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "496 153rd Ave Ne", "cat": "address-street-only", "at": [-97.27691, 47.48297], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "35 Center Ave S, Mayville, ND 58257, USA", "cat": "address-google", "at": [-97.32612, 47.49966], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "714 148th Ave Ne, Portland", "cat": "address", "at": [-97.38816, 47.51538], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "235 kiwanis dr hillsboro nd 58045", "cat": "address-typed", "at": [-97.06637, 47.40608], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "6 4th Ave Nw", "cat": "address-street-only", "at": [-97.06241, 47.4076], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "303 3rd St Se, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-97.05648, 47.40042], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "417 5th Ave Se, Mayville", "cat": "address", "at": [-97.31982, 47.49669], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "222 5th ave se mayville nd 58257", "cat": "address-typed", "at": [-97.31878, 47.49851], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "23 5th Ave Se", "cat": "address-street-only", "at": [-97.31946, 47.50119], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "16633 12th St Se, Grandin, ND 58038, USA", "cat": "address-google", "at": [-97.00027, 47.23905], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "531 164th Ave Se, Hillsboro", "cat": "address", "at": [-97.05839, 47.33323], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "418 2nd ave sw hillsboro nd 58045", "cat": "address-typed", "at": [-97.06812, 47.40086], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "808 Bennett Ave", "cat": "address-street-only", "at": [-97.37208, 47.49702], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "1249 166th Ave Ne, Buxton, ND 58218, USA", "cat": "address-google", "at": [-97.00709, 47.59256], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "213 9th Ave Se, Mayville", "cat": "address", "at": [-97.3133, 47.49914], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "103 3rd ave nw hillsboro nd 58045", "cat": "address-typed", "at": [-97.06369, 47.4061], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "421 2nd St Nw", "cat": "address-street-only", "at": [-97.33433, 47.50071], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "175 2nd St S, Clifford, ND 58016, USA", "cat": "address-google", "at": [-97.40587, 47.34729], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "16874 16th St Ne, Buxton", "cat": "address", "at": [-96.94676, 47.64251], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "15313 9th st ne mayville nd 58257", "cat": "address-typed", "at": [-97.28079, 47.54183], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "533 6th Ave Se", "cat": "address-street-only", "at": [-97.31906, 47.49497], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "181 169th Ave Ne, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-96.94629, 47.43763], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "419 4th St, Hatton", "cat": "address", "at": [-97.46018, 47.64077], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "15834 10th st ne buxton nd 58218", "cat": "address-typed", "at": [-97.16975, 47.55524], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "430 Main St E", "cat": "address-street-only", "at": [-97.32039, 47.5019], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "702 4th Ave, Apartment 6, Reynolds, ND 58275, USA", "cat": "address-google", "at": [-97.10306, 47.67181], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "16820 6th St Ne, Cummings", "cat": "address", "at": [-96.95903, 47.49723], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "16947 5th st ne cummings nd 58223", "cat": "address-typed", "at": [-96.9322, 47.48378], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "16586 Center St", "cat": "address-street-only", "at": [-97.00922, 47.40825], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "350 162nd Ave Se, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-97.09046, 47.36107], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "722 Morrison Ave, Portland", "cat": "address", "at": [-97.36978, 47.49692], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "431 1st st ne mayville nd 58257", "cat": "address-typed", "at": [-97.32058, 47.50239], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "501 Greely St", "cat": "address-street-only", "at": [-97.10255, 47.60313], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "114 7th Ave Se, Mayville, ND 58257, USA", "cat": "address-google", "at": [-97.31563, 47.49988], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "407 7th St Ne, Hillsboro", "cat": "address", "at": [-97.0517, 47.40938], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "15435 16th st ne buxton nd 58218", "cat": "address-typed", "at": [-97.25384, 47.64355], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "16160 Half St Se", "cat": "address-street-only", "at": [-97.09951, 47.40287], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "421 Washington Ave, Hatton, ND 58240, USA", "cat": "address-google", "at": [-97.45858, 47.64087], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "61 166th Ave Ne, Hillsboro", "cat": "address", "at": [-97.00602, 47.4203], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "316 7th st hatton nd 58240", "cat": "address-typed", "at": [-97.45643, 47.63939], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "16704 1st St Se", "cat": "address-street-only", "at": [-96.98478, 47.39579], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "216 3rd St Ne, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-97.05695, 47.40647], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "21 7th Ave Se, Mayville", "cat": "address", "at": [-97.31636, 47.50144], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "115 ives st buxton nd 58218", "cat": "address-typed", "at": [-97.09881, 47.5993], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "402 Ash St", "cat": "address-street-only", "at": [-97.40527, 47.2719], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "24 Front St, Cummings, ND 58223, USA", "cat": "address-google", "at": [-97.07935, 47.51326], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "231 6th Ave Se, Mayville", "cat": "address", "at": [-97.31793, 47.49825], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "225 1st st nw mayville nd 58257", "cat": "address-typed", "at": [-97.33016, 47.50027], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "738 1st St Ne", "cat": "address-street-only", "at": [-97.06126, 47.41255], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "825 7th St, Portland, ND 58274, USA", "cat": "address-google", "at": [-97.37374, 47.49925], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "111 Airport Rd, Hillsboro", "cat": "address", "at": [-97.06172, 47.35671], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "704 6th ave ne hillsboro nd 58045", "cat": "address-typed", "at": [-97.05038, 47.41028], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "15749 13th St Ne", "cat": "address-street-only", "at": [-97.18854, 47.60457], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "721 10th St, Hatton, ND 58240, USA", "cat": "address-google", "at": [-97.45967, 47.63558], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "702 Parke Ave, Portland", "cat": "address", "at": [-97.37119, 47.49865], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "525 5th st hatton nd 58240", "cat": "address-typed", "at": [-97.46033, 47.63936], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "602 2nd Ave Ne", "cat": "address-street-only", "at": [-97.05243, 47.40642], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "105 146th Ave Ne, Portland, ND 58274, USA", "cat": "address-google", "at": [-97.4328, 47.42682], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "1152 172nd Ave Ne, Buxton", "cat": "address", "at": [-96.86038, 47.57742], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "15086 5th st ne mayville nd 58257", "cat": "address-typed", "at": [-97.33052, 47.48344], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "312 Ives St", "cat": "address-street-only", "at": [-97.09861, 47.60128], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "212 1st St Ne, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-97.05989, 47.40604], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "15658 200 Ne, Mayville", "cat": "address", "at": [-97.20711, 47.4924], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "305 1st ave nw hillsboro nd 58045", "cat": "address-typed", "at": [-97.06645, 47.4035], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "601 1st Ave Ne", "cat": "address-street-only", "at": [-97.05214, 47.40489], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "544 7th Ave Se, Mayville, ND 58257, USA", "cat": "address-google", "at": [-97.31706, 47.49387], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "315 N Main St, Hillsboro", "cat": "address", "at": [-97.06244, 47.40687], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "523 jersey ave hatton nd 58240", "cat": "address-typed", "at": [-97.45644, 47.64068], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "314 7th St", "cat": "address-street-only", "at": [-97.4564, 47.63941], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "401 1st Ave, Reynolds, ND 58275, USA", "cat": "address-google", "at": [-97.10768, 47.66918], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "15142 10th St Se, Galesburg", "cat": "address", "at": [-97.31504, 47.26692], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "700 6th st nw hillsboro nd 58045", "cat": "address-typed", "at": [-97.06932, 47.41091], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "122 1st Ave Ne", "cat": "address-street-only", "at": [-97.0588, 47.40479], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "16864 10th St Ne, Buxton, ND 58218, USA", "cat": "address-google", "at": [-96.95009, 47.55524], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "406 1st St, Hatton", "cat": "address", "at": [-97.46207, 47.64345], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "16289 10th st se grandin nd 58038", "cat": "address-typed", "at": [-97.07243, 47.26811], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "511 3rd Ave Ne", "cat": "address-street-only", "at": [-97.05345, 47.40692], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "44 4th Ave Se, Mayville, ND 58257, USA", "cat": "address-google", "at": [-97.32039, 47.50024], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "404 1st Ave Nw, Hillsboro", "cat": "address", "at": [-97.06837, 47.40486], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "520 jersey ave hatton nd 58240", "cat": "address-typed", "at": [-97.45701, 47.64042], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "529 6th Ave Se", "cat": "address-street-only", "at": [-97.31917, 47.49525], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "212 2nd St Sw, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-97.0636, 47.40062], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "17084 7th St Se, Hillsboro", "cat": "address", "at": [-96.90454, 47.30705], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "24 3rd ave se mayville nd 58257", "cat": "address-typed", "at": [-97.32239, 47.50064], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "21 Main St W", "cat": "address-street-only", "at": [-97.3265, 47.50002], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "12 3rd St Se, Suite 3, Mayville, ND 58257, USA", "cat": "address-google", "at": [-97.32421, 47.49832], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "22 4th Ave Nw, Hillsboro", "cat": "address", "at": [-97.0633, 47.40754], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "221 3rd st hatton nd 58240", "cat": "address-typed", "at": [-97.45954, 47.64273], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "253 171st Ave Ne", "cat": "address-street-only", "at": [-96.89961, 47.44772], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "420 7th St, Hatton, ND 58240, USA", "cat": "address-google", "at": [-97.45778, 47.6388], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "156 164th Ave Se, Hillsboro", "cat": "address", "at": [-97.04887, 47.38849], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "108 4th st se hillsboro nd 58045", "cat": "address-typed", "at": [-97.05416, 47.4024], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "512 5th Ave Se", "cat": "address-street-only", "at": [-97.05127, 47.3991], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "16211 4th St Ne, Cummings, ND 58223, USA", "cat": "address-google", "at": [-97.09069, 47.46931], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "329 3rd Ave Ne, Mayville", "cat": "address", "at": [-97.32519, 47.50466], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "422 5th ave se mayville nd 58257", "cat": "address-typed", "at": [-97.31921, 47.49657], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "126 7th Ave Se", "cat": "address-street-only", "at": [-97.31564, 47.49945], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "1755 149th Ave Ne, Hatton, ND 58240, USA", "cat": "address-google", "at": [-97.36829, 47.66586], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "809 165th Ave Se, Hillsboro", "cat": "address", "at": [-97.03101, 47.29583], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "440 olson dr mayville nd 58257", "cat": "address-typed", "at": [-97.33625, 47.50162], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "16089 10th St Ne", "cat": "address-street-only", "at": [-97.11646, 47.55654], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "16053 1st St Se, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-97.12322, 47.39683], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "408 Durham Ave, Hatton", "cat": "address", "at": [-97.45704, 47.64206], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "120 7th ave se mayville nd 58257", "cat": "address-typed", "at": [-97.31558, 47.49965], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "219 1st Ave Nw", "cat": "address-street-only", "at": [-97.32902, 47.5021], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "1024 151st Ave Ne, Mayville, ND 58257, USA", "cat": "address-google", "at": [-97.32523, 47.55988], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "452 151st Ave Se, Blanchard", "cat": "address", "at": [-97.32465, 47.34541], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "218 2nd st ne hillsboro nd 58045", "cat": "address-typed", "at": [-97.05839, 47.40632], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "544 4th St Se", "cat": "address-street-only", "at": [-97.31766, 47.4973], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "932 146th Ave Ne, Portland, ND 58274, USA", "cat": "address-google", "at": [-97.43115, 47.54627], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "120 3rd Ave, Blanchard", "cat": "address", "at": [-97.22204, 47.34461], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "126 2nd ave nw mayville nd 58257", "cat": "address-typed", "at": [-97.32931, 47.50139], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "610 2nd St Nw", "cat": "address-street-only", "at": [-97.06497, 47.40879], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "613 3rd Ave Ne, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-97.05224, 47.40695], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "10 6th St Se, Hillsboro", "cat": "address", "at": [-97.05202, 47.40385], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "604 mcdonald dr hillsboro nd 58045", "cat": "address-typed", "at": [-97.0508, 47.39827], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "42 5th Ave Se", "cat": "address-street-only", "at": [-97.31873, 47.50061], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "887 148th Ave Ne, Portland, ND 58274, USA", "cat": "address-google", "at": [-97.39203, 47.54006], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "425 5th St Se, Mayville", "cat": "address", "at": [-97.3199, 47.49344], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "612 neill st buxton nd 58218", "cat": "address-typed", "at": [-97.10057, 47.60415], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "305 Elizabeth Ave", "cat": "address-street-only", "at": [-97.09939, 47.60086], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "28 Center Ave N, Mayville, ND 58257, USA", "cat": "address-google", "at": [-97.32619, 47.50066], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "16217 1st St Ne, Hillsboro", "cat": "address", "at": [-97.08827, 47.426], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "674 150th ave ne mayville nd 58257", "cat": "address-typed", "at": [-97.35027, 47.50946], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "510 Durham Ave", "cat": "address-street-only", "at": [-97.45612, 47.64131], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "517 150th Ave Se, Clifford, ND 58016, USA", "cat": "address-google", "at": [-97.34453, 47.3358], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "812 4th St, Portland", "cat": "address", "at": [-97.3739, 47.50273], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "314 2nd ave ne hillsboro nd 58045", "cat": "address-typed", "at": [-97.05633, 47.40609], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "303 2nd Ave Ne", "cat": "address-street-only", "at": [-97.05677, 47.40559], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "424 5th St Se, Mayville, ND 58257, USA", "cat": "address-google", "at": [-97.32015, 47.4962], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "14922 8th St Se, Galesburg", "cat": "address", "at": [-97.36089, 47.29536], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "238 147th ave ne portland nd 58274", "cat": "address-typed", "at": [-97.40633, 47.44597], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "805 Morrison Ave", "cat": "address-street-only", "at": [-97.36906, 47.49669], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "400 2nd Ave Sw, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-97.06788, 47.40046], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "603 Oak Ave, Hatton", "cat": "address", "at": [-97.4619, 47.63727], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "878 167th ave ne cummings nd 58223", "cat": "address-typed", "at": [-96.98334, 47.53778], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "503 Ives St", "cat": "address-street-only", "at": [-97.09959, 47.60306], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "145 Center Ave N, Mayville, ND 58257, USA", "cat": "address-google", "at": [-97.32729, 47.50177], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "120 5th Ave Se, Mayville", "cat": "address", "at": [-97.31882, 47.4996], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "406 7th st ne hillsboro nd 58045", "cat": "address-typed", "at": [-97.05095, 47.40924], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "14805 9th St Ne", "cat": "address-street-only", "at": [-97.38843, 47.54219], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "16947 16th St Ne, Buxton, ND 58218, USA", "cat": "address-google", "at": [-96.9315, 47.64683], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "402 Ash St, Galesburg", "cat": "address", "at": [-97.40509, 47.2719], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "502 4th st hatton nd 58240", "cat": "address-typed", "at": [-97.45907, 47.6414], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "15912 5th St Se", "cat": "address-street-only", "at": [-97.15204, 47.33643], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "621 7th St Ne, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-97.0512, 47.41002], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "17 Neill St, Buxton", "cat": "address", "at": [-97.10032, 47.59839], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "530 main st e mayville nd 58257", "cat": "address-typed", "at": [-97.31796, 47.50207], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "416 2nd Ave", "cat": "address-street-only", "at": [-97.10694, 47.66984], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "201 Railway St, Reynolds, ND 58275, USA", "cat": "address-google", "at": [-97.10915, 47.67086], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "441 18 Se, Blanchard", "cat": "address", "at": [-97.21851, 47.34614], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "224 russell st reynolds nd 58275", "cat": "address-typed", "at": [-97.10298, 47.67078], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "106 2nd St Sw", "cat": "address-street-only", "at": [-97.06378, 47.40181], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "16913 Center St, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-96.9402, 47.41153], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "15756 1st St Se, Hillsboro", "cat": "address", "at": [-97.18605, 47.39564], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "201 6th st nw hillsboro nd 58045", "cat": "address-typed", "at": [-97.07181, 47.40572], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "15449 4th St Ne", "cat": "address-street-only", "at": [-97.25086, 47.48218], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "847 161st Ave Se, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-97.11571, 47.28979], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "399 144th Ave Se, Clifford", "cat": "address", "at": [-97.47367, 47.35324], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "604 washington ave hatton nd 58240", "cat": "address-typed", "at": [-97.45777, 47.63951], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "16943 15th St Ne", "cat": "address-street-only", "at": [-96.93181, 47.62919], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "37 Westwood Dr, Mayville, ND 58257, USA", "cat": "address-google", "at": [-97.34306, 47.50229], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "915 Bennett Ave, Portland", "cat": "address", "at": [-97.37155, 47.49584], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "409 oak rd portland nd 58274", "cat": "address-typed", "at": [-97.35944, 47.50224], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "812 Ives St", "cat": "address-street-only", "at": [-97.09953, 47.60654], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "204 Montana Ave W, Lot 3N, Galesburg, ND 58035, USA", "cat": "address-google", "at": [-97.41211, 47.26912], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "14618 4th St Ne, Portland", "cat": "address", "at": [-97.42771, 47.46411], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "425 5th st se mayville nd 58257", "cat": "address-typed", "at": [-97.32073, 47.49298], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "153 162nd Ave Se", "cat": "address-street-only", "at": [-97.09216, 47.38872], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "206 6th St, Hatton, ND 58240, USA", "cat": "address-google", "at": [-97.45588, 47.64102], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "16629 10th St Se, Grandin", "cat": "address", "at": [-97.00131, 47.26816], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "16205 5th st se hillsboro nd 58045", "cat": "address-typed", "at": [-97.09017, 47.33898], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "128 8th Ave Se", "cat": "address-street-only", "at": [-97.31402, 47.49957], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "105 Airport Rd, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-97.06149, 47.35584], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "500 5th Ave Se, Hillsboro", "cat": "address", "at": [-97.05252, 47.39903], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "425 5th st se mayville nd 58257", "cat": "address-typed", "at": [-97.31994, 47.49551], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "14 4th Ave Se", "cat": "address-street-only", "at": [-97.32099, 47.50121], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "24 1st St Nw, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-97.06275, 47.40408], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "16489 6th St Se, Hillsboro", "cat": "address", "at": [-97.0313, 47.32212], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "1116 truman ave hatton nd 58240", "cat": "address-typed", "at": [-97.45836, 47.63423], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "573 7th Ave Se", "cat": "address-street-only", "at": [-97.31759, 47.49216], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "17052 15th St Ne, Buxton, ND 58218, USA", "cat": "address-google", "at": [-96.90848, 47.62797], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "637 146th Ave Se, Galesburg", "cat": "address", "at": [-97.43171, 47.32004], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "17123 9th st se grandin nd 58038", "cat": "address-typed", "at": [-96.89633, 47.28259], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "226 8th Ave Se", "cat": "address-street-only", "at": [-97.31362, 47.49853], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "311 Ash Rd, Portland, ND 58274, USA", "cat": "address-google", "at": [-97.35705, 47.50352], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "309 2nd St Nw, Hillsboro", "cat": "address", "at": [-97.06528, 47.40639], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "402 7th st ne hillsboro nd 58045", "cat": "address-typed", "at": [-97.05107, 47.40858], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "402 Durham Ave", "cat": "address-street-only", "at": [-97.45733, 47.6423], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "310 1st St Nw, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-97.06316, 47.40673], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "404 2nd St, Hatton", "cat": "address", "at": [-97.46194, 47.64282], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "404 2nd ave ne hillsboro nd 58045", "cat": "address-typed", "at": [-97.05535, 47.40618], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "40 Westwood Dr", "cat": "address-street-only", "at": [-97.34297, 47.50411], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "223 2nd St Nw, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-97.0653, 47.40605], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "15517 1st St Se, Mayville", "cat": "address", "at": [-97.23765, 47.3966], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "203 6th st sw hillsboro nd 58045", "cat": "address-typed", "at": [-97.07226, 47.39984], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "624 Loyal Ave", "cat": "address-street-only", "at": [-97.04992, 47.39736], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "501 5th Ave Se, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-97.05245, 47.39856], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "11 1st St Se, Mayville", "cat": "address", "at": [-97.32514, 47.49914], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "306 jahr ave portland nd 58274", "cat": "address-typed", "at": [-97.36816, 47.50318], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "314 2nd St Nw", "cat": "address-street-only", "at": [-97.06469, 47.40665], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "515 3rd Ave Ne, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-97.05325, 47.4069], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "14 5th Ave Ne, Mayville", "cat": "address", "at": [-97.3189, 47.50208], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "214 1st st sw hillsboro nd 58045", "cat": "address-typed", "at": [-97.06212, 47.4007], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "110 Garfield Ave E", "cat": "address-street-only", "at": [-97.40765, 47.34824], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "15 W Caledonia Ave, Apartment 2, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-97.06214, 47.4031], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "16139 16th St Ne, Reynolds", "cat": "address", "at": [-97.10443, 47.64348], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "2149 eagle ave hatton nd 58240", "cat": "address-typed", "at": [-97.29288, 47.67152], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "15 3rd Ave W", "cat": "address-street-only", "at": [-97.41096, 47.34688], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "321 Ives St, Buxton, ND 58218, USA", "cat": "address-google", "at": [-97.09939, 47.6016], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "537 172nd Ave Ne, Caledonia", "cat": "address", "at": [-96.8782, 47.48826], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "119 3rd ave blanchard nd 58009", "cat": "address-typed", "at": [-97.22194, 47.34509], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "206 2nd St", "cat": "address-street-only", "at": [-97.0781, 47.51505], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "26 7th Ave Se, Mayville, ND 58257, USA", "cat": "address-google", "at": [-97.31568, 47.50128], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "101 Main St, Caledonia", "cat": "address", "at": [-96.88643, 47.4575], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "303 7th st hatton nd 58240", "cat": "address-typed", "at": [-97.45558, 47.63927], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "425 5th St Se", "cat": "address-street-only", "at": [-97.31989, 47.49496], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "133 3rd Ave Ne, Mayville, ND 58257, USA", "cat": "address-google", "at": [-97.32403, 47.50268], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "17034 15th St Ne, Buxton", "cat": "address", "at": [-96.91276, 47.62707], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "691 eagle ave reynolds nd 58275", "cat": "address-typed", "at": [-96.97931, 47.67091], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "230 Main St W", "cat": "address-street-only", "at": [-97.33019, 47.49966], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "15005 11th St Ne, Mayville, ND 58257, USA", "cat": "address-google", "at": [-97.34567, 47.5708], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "217 S Main St, Hillsboro", "cat": "address", "at": [-97.0612, 47.40037], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "16383 17th st ne reynolds nd 58275", "cat": "address-typed", "at": [-97.0517, 47.65784], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "7 2nd St", "cat": "address-street-only", "at": [-97.07835, 47.51271], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "535 4th St Se, Mayville, ND 58257, USA", "cat": "address-google", "at": [-97.31831, 47.49685], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "14447 200 Ne, Portland", "cat": "address", "at": [-97.46449, 47.53002], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "424 1st st hatton nd 58240", "cat": "address-typed", "at": [-97.46342, 47.64337], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "325 7th St Ne", "cat": "address-street-only", "at": [-97.05199, 47.40817], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "86 157th Ave Ne, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-97.19694, 47.4234], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "11 3rd St Sw, Mayville", "cat": "address", "at": [-97.32521, 47.49782], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "15109 5th st ne mayville nd 58257", "cat": "address-typed", "at": [-97.32459, 47.48401], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "224 1st St Ne", "cat": "address-street-only", "at": [-97.06004, 47.40662], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "15832 10th St Se, Hunter, ND 58048, USA", "cat": "address-google", "at": [-97.16958, 47.26723], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "319 4th Ave Se, Hillsboro", "cat": "address", "at": [-97.05494, 47.39941], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "502 2nd ave sw hillsboro nd 58045", "cat": "address-typed", "at": [-97.06819, 47.39987], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "323 Eielson St", "cat": "address-street-only", "at": [-97.45533, 47.63819], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "16560 10th St Se, Grandin, ND 58038, USA", "cat": "address-google", "at": [-97.02098, 47.26821], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "221 3rd St Ne, Hillsboro", "cat": "address", "at": [-97.05762, 47.40661], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "321 greely st buxton nd 58218", "cat": "address-typed", "at": [-97.10234, 47.60134], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "16 Main St E", "cat": "address-street-only", "at": [-97.32599, 47.50037], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "100 Market St S, Clifford, ND 58016, USA", "cat": "address-google", "at": [-97.40889, 47.34743], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "473 151st Ave Se, Blanchard", "cat": "address", "at": [-97.32714, 47.34205], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "807 post rd hillsboro nd 58045", "cat": "address-typed", "at": [-97.04858, 47.40373], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "948 173rd Ave Se", "cat": "address-street-only", "at": [-96.84648, 47.27444], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "539 4th St Se, Mayville, ND 58257, USA", "cat": "address-google", "at": [-97.31791, 47.49685], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "21 1st Ave Ne, Mayville", "cat": "address", "at": [-97.32537, 47.50084], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "213 2nd st se mayville nd 58257", "cat": "address-typed", "at": [-97.32101, 47.49913], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "16 1st St Nw", "cat": "address-street-only", "at": [-97.06261, 47.40393], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "16112 13th St Ne, Buxton, ND 58218, USA", "cat": "address-google", "at": [-97.11031, 47.59884], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "102 8th St Se, Hillsboro", "cat": "address", "at": [-97.04851, 47.40267], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "618 arnold ave portland nd 58274", "cat": "address-typed", "at": [-97.37146, 47.49966], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "203 6th St Sw", "cat": "address-street-only", "at": [-97.07158, 47.4], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "309 S Main St, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-97.061, 47.39978], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "404 1st Ave Nw, Hillsboro", "cat": "address", "at": [-97.06755, 47.40485], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "815 broadway ave portland nd 58274", "cat": "address-typed", "at": [-97.37403, 47.49665], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "17234 10th St Ne", "cat": "address-street-only", "at": [-96.87138, 47.55468], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "802 W Caledonia Ave, Hillsboro, ND 58045, USA", "cat": "address-google", "at": [-97.07849, 47.40422], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "15769 10th St Ne, Buxton", "cat": "address", "at": [-97.18401, 47.55603], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "562 4th st se mayville nd 58257", "cat": "address-typed", "at": [-97.31622, 47.49732], "km": 0.3, "src": "openaddresses-nd", "county": "Traill"}
+{"q": "622 Neill St", "cat": "address-street-only", "at": [-97.1007, 47.60457], "km": 0.3, "src": "openaddresses-nd", "county": "Traill", "top": 5}
+{"q": "1710 28th St, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.64898, 48.17043], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "2703 27th St, Williston", "cat": "address", "at": [-103.65987, 48.17075], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1207 4th ave e williston nd 58801", "cat": "address-typed", "at": [-103.61776, 48.15567], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "3410 1st Ave", "cat": "address-street-only", "at": [-103.62309, 48.1764], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "104 Graber St, McGregor, ND 58755, USA", "cat": "address-google", "at": [-102.92828, 48.59537], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "2607 17th Ave, Williston", "cat": "address", "at": [-103.64874, 48.16902], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1401 main st williston nd 58801", "cat": "address-typed", "at": [-103.62333, 48.15796], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "5876 133rd Ave Nw", "cat": "address-street-only", "at": [-103.56002, 48.26643], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "14982 Hoss St, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.92401, 48.14433], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "14246 56th St Nw, Williston", "cat": "address", "at": [-103.76554, 48.2257], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "11860 84th st nw wildrose nd 58795", "cat": "address-typed", "at": [-103.24711, 48.63198], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1020 42nd St", "cat": "address-street-only", "at": [-103.6063, 48.1825], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "12524 66th St, Epping, ND 58843, USA", "cat": "address-google", "at": [-103.3932, 48.37179], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1505 7th Ave W, Williston", "cat": "address", "at": [-103.63336, 48.15913], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1535 creekside dr williston nd 58801", "cat": "address-typed", "at": [-103.65796, 48.15808], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "214 19th St", "cat": "address-street-only", "at": [-103.62742, 48.16255], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "7464 155th Ave, Grenora, ND 58845, USA", "cat": "address-google", "at": [-104.03598, 48.49789], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "12540 48th St Nw, Epping", "cat": "address", "at": [-103.39722, 48.11046], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "2105 24th st williston nd 58801", "cat": "address-typed", "at": [-103.65523, 48.16604], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "7100 3rd Ave", "cat": "address-street-only", "at": [-103.61683, 48.21435], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "14631 43rd St Nw, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.84844, 48.03943], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "5803 Victoria Ave, Williston", "cat": "address", "at": [-103.6518, 48.2569], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "315 20th st e williston nd 58801", "cat": "address-typed", "at": [-103.61734, 48.16351], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "5557 139th Ave", "cat": "address-street-only", "at": [-103.69369, 48.22064], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "10848 63rd St, Tioga, ND 58852, USA", "cat": "address-google", "at": [-103.03216, 48.32316], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "2106 17th Ct W, Williston", "cat": "address", "at": [-103.65036, 48.16418], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "2721 23rd st w williston nd 58801", "cat": "address-typed", "at": [-103.66093, 48.16577], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "2325 17th Cir W", "cat": "address-street-only", "at": [-103.64977, 48.16639], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "4742 119th Rd Nw, Lot 427, Epping, ND 58843, USA", "cat": "address-google", "at": [-103.25259, 48.1021], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "716 7th Ave, Williston", "cat": "address", "at": [-103.63297, 48.15087], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "5963 highway 85 williston nd 58801", "cat": "address-typed", "at": [-103.62784, 48.27975], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "511 12th Ave W", "cat": "address-street-only", "at": [-103.64101, 48.14879], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "1526 50th St, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.64568, 48.19083], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "406 17th Ave W, Williston", "cat": "address", "at": [-103.64573, 48.14741], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "806 8th ave trenton nd 58853", "cat": "address-typed", "at": [-103.84824, 48.06763], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "3719 3rd Ave", "cat": "address-street-only", "at": [-103.61865, 48.17934], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "922 3rd Ave, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.62695, 48.15312], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "11532 50, Wildrose", "cat": "address", "at": [-103.17444, 48.57465], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1409 6th ave williston nd 58801", "cat": "address-typed", "at": [-103.63204, 48.15829], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "5112 16th Ave W", "cat": "address-street-only", "at": [-103.64004, 48.1917], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "3305 Harvest Hills Ave, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.67633, 48.17583], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1803 15th Ave, Williston", "cat": "address", "at": [-103.64633, 48.16322], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "4415 147th ave williston nd 58801", "cat": "address-typed", "at": [-103.8635, 48.05589], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "706 25th St", "cat": "address-street-only", "at": [-103.61164, 48.16766], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "401 13th St, Tioga, ND 58852, USA", "cat": "address-google", "at": [-102.9312, 48.40578], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "513 2nd Ave, Williston", "cat": "address", "at": [-103.62606, 48.14882], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1812 36th ave williston nd 58801", "cat": "address-typed", "at": [-103.67435, 48.15747], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "7010 1st Ave", "cat": "address-street-only", "at": [-103.62446, 48.21358], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "6423 115th Ave Nw, Ray, ND 58849, USA", "cat": "address-google", "at": [-103.17469, 48.34569], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "6525 40, Tioga", "cat": "address", "at": [-102.93986, 48.36011], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "704 40th st e williston nd 58801", "cat": "address-typed", "at": [-103.6117, 48.18102], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "137 2nd St W", "cat": "address-street-only", "at": [-103.62532, 48.14499], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "6921 1st Ave, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.62545, 48.21191], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1813 20th Ave, Williston", "cat": "address", "at": [-103.65415, 48.16197], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "2718 29th st w williston nd 58801", "cat": "address-typed", "at": [-103.66064, 48.17216], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "4450 124th Rd Nw", "cat": "address-street-only", "at": [-103.37835, 48.06226], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "613 15th Ave, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.64557, 48.14955], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "12167 58th St, Ray", "cat": "address", "at": [-103.31679, 48.257], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "717 3rd ave e williston nd 58801", "cat": "address-typed", "at": [-103.6184, 48.1516], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "103 3rd St", "cat": "address-street-only", "at": [-103.83657, 48.07183], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "1316 18th St W, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.64328, 48.16353], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "4976 140th Ave Nw, Williston", "cat": "address", "at": [-103.71167, 48.13642], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1809 14th ave williston nd 58801", "cat": "address-typed", "at": [-103.64466, 48.16358], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "2611 17th Ave", "cat": "address-street-only", "at": [-103.64874, 48.16915], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "6916 University Ave N, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.61397, 48.21131], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "14176 Basin Loop, Williston", "cat": "address", "at": [-103.74024, 48.11753], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "6868 highway 40 tioga nd 58852", "cat": "address-typed", "at": [-102.92791, 48.40986], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "3330 Rocky Wagon St", "cat": "address-street-only", "at": [-103.6725, 48.17473], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "61 66th St, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.62149, 48.20682], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "2201 32nd St, Williston", "cat": "address", "at": [-103.65426, 48.17318], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "5094 132nd ln nw williston nd 58801", "cat": "address-typed", "at": [-103.55644, 48.14765], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "12602 58th St", "cat": "address-street-only", "at": [-103.41042, 48.25504], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "14175 Basin Loop, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.74111, 48.11816], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "5844 85, Williston", "cat": "address", "at": [-103.62466, 48.26207], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "5490 matthew ave williston nd 58801", "cat": "address-typed", "at": [-103.59088, 48.21107], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "113 N Dakota St", "cat": "address-street-only", "at": [-102.94263, 48.39761], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "4806 Knoll Ave, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.73498, 48.11236], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "309 36th St, Williston", "cat": "address", "at": [-103.61778, 48.17797], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "11 21st st williston nd 58801", "cat": "address-typed", "at": [-103.6235, 48.16479], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "409 9th St E", "cat": "address-street-only", "at": [-103.61633, 48.15323], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "4965 140th Ave, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.71396, 48.13436], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "2005 1st Ave, Williston", "cat": "address", "at": [-103.62149, 48.16348], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "6031 114th ave ray nd 58849", "cat": "address-typed", "at": [-103.15931, 48.28897], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "8159 118th Ave", "cat": "address-street-only", "at": [-103.23594, 48.59848], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "5766 133rd Ave Nw, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.55952, 48.25103], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "14948 39th Dr Nw, Williston", "cat": "address", "at": [-103.91407, 47.98], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1507 19th ave w williston nd 58801", "cat": "address-typed", "at": [-103.65309, 48.15812], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1401 1st Ave E", "cat": "address-street-only", "at": [-103.62189, 48.15798], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "15215 Highway 2, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.97424, 48.14088], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "5963 85, Williston", "cat": "address", "at": [-103.62683, 48.27773], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1615 4th ave e williston nd 58801", "cat": "address-typed", "at": [-103.61758, 48.16039], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "615 2nd Ave W", "cat": "address-street-only", "at": [-103.62609, 48.14988], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "2601 11th Ave, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.63902, 48.1689], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1016 Box Elder St, Williston", "cat": "address", "at": [-103.63724, 48.16377], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "10290 60th st tioga nd 58852", "cat": "address-typed", "at": [-102.9134, 48.28378], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "6538 40", "cat": "address-street-only", "at": [-102.93329, 48.36174], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "10738 76th St, Tioga, ND 58852, USA", "cat": "address-google", "at": [-103.00325, 48.51671], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "13144 68th St, Williston", "cat": "address", "at": [-103.52556, 48.40095], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "605 3rd ave williston nd 58801", "cat": "address-typed", "at": [-103.62755, 48.1496], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "13689 Hawthorn Loop", "cat": "address-street-only", "at": [-103.64587, 48.28078], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "301 10th Ave W, Ray, ND 58849, USA", "cat": "address-google", "at": [-103.16995, 48.35166], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "517 2nd Ave, Williston", "cat": "address", "at": [-103.62606, 48.14896], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "5112 16th ave w williston nd 58801", "cat": "address-typed", "at": [-103.64167, 48.19169], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "14031 2", "cat": "address-street-only", "at": [-103.71877, 48.14102], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "4728 119th Rd, Lot 113, Epping, ND 58843, USA", "cat": "address-google", "at": [-103.25557, 48.09961], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "2818 28th St, Williston", "cat": "address", "at": [-103.6624, 48.1713], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "809 4th ave w williston nd 58801", "cat": "address-typed", "at": [-103.62907, 48.1517], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "13826 60th St Nw", "cat": "address-street-only", "at": [-103.67404, 48.28421], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "1802 30th St W, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.64997, 48.17207], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "4742 119th Rd, Epping", "cat": "address", "at": [-103.25547, 48.10273], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "3105 2nd st williston nd 58801", "cat": "address-typed", "at": [-103.66774, 48.14154], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "14270 Painted Woods Dr", "cat": "address-street-only", "at": [-103.77032, 48.14218], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "304 11th Ave, Ray, ND 58849, USA", "cat": "address-google", "at": [-103.17038, 48.35282], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1806 29th St W, Williston", "cat": "address", "at": [-103.65035, 48.17125], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "10855 highway 2 tioga nd 58852", "cat": "address-typed", "at": [-103.03375, 48.34425], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "8167 151st Ave Nw", "cat": "address-street-only", "at": [-103.95251, 48.60023], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "3602 33rd Ave, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.66964, 48.17849], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "205 8th Ave, Williston", "cat": "address", "at": [-103.63511, 48.14545], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "316 2nd ave williston nd 58801", "cat": "address-typed", "at": [-103.62533, 48.14687], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "4116 3rd Ave E", "cat": "address-street-only", "at": [-103.61782, 48.18291], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "704 11th St, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.63331, 48.15443], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "5117 151st Ave Nw, Williston", "cat": "address", "at": [-103.95267, 48.1572], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1519 5th ave williston nd 58801", "cat": "address-typed", "at": [-103.63074, 48.15952], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "6167 104th Ave Nw", "cat": "address-street-only", "at": [-102.94031, 48.30777], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "808 53rd St, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.61178, 48.19075], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "2802 23rd St, Williston", "cat": "address", "at": [-103.66141, 48.16628], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "3964 150th ave williston nd 58801", "cat": "address-typed", "at": [-103.92493, 47.9886], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "219 4th St", "cat": "address-street-only", "at": [-103.6179, 48.14805], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "5630 Carolville Loop, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.57599, 48.23771], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "2309 14th Ave W, Williston", "cat": "address", "at": [-103.64441, 48.16605], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "107 8th ave williston nd 58801", "cat": "address-typed", "at": [-103.63539, 48.14466], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "4734 119th Rd Nw", "cat": "address-street-only", "at": [-103.2585, 48.10109], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "2611 18th Ave, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.65054, 48.16914], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "415 8th St E, Williston", "cat": "address", "at": [-103.61572, 48.15231], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "14595 50k st williston nd 58801", "cat": "address-typed", "at": [-103.84036, 48.14656], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "451 14th St", "cat": "address-street-only", "at": [-102.93081, 48.40663], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "1902 34th St W, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.65188, 48.17528], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "425 7th Ave, Williston", "cat": "address", "at": [-103.63361, 48.14786], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "5166 109th ave nw ray nd 58849", "cat": "address-typed", "at": [-103.04218, 48.1635], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "603 12th St", "cat": "address-street-only", "at": [-103.63232, 48.15494], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "13664 Mulberry Loop, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.63994, 48.27904], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "112 4th St, Williston", "cat": "address", "at": [-103.61927, 48.14755], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "2405 23rd st w williston nd 58801", "cat": "address-typed", "at": [-103.65709, 48.16553], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "3205 24th Ave", "cat": "address-street-only", "at": [-103.657, 48.17469], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "1726 30th St W, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.64955, 48.17207], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "13834 Cottonwood St, Williston", "cat": "address", "at": [-103.67563, 48.2294], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "4619 155th ave williston nd 58801", "cat": "address-typed", "at": [-104.03728, 48.08507], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "424 5th Ave", "cat": "address-street-only", "at": [-103.62997, 48.14798], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "405 21st St W, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.62973, 48.16411], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "3020 11th Ave E, Williston", "cat": "address", "at": [-103.60625, 48.17303], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "3820 2nd ave williston nd 58801", "cat": "address-typed", "at": [-103.62519, 48.18032], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "14069 49th St", "cat": "address-street-only", "at": [-103.72718, 48.13762], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "4848 Highway 85, Lot 218, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.7194, 48.11736], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "5112 16th Ave W, Williston", "cat": "address", "at": [-103.64226, 48.19069], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "613 e highland dr williston nd 58801", "cat": "address-typed", "at": [-103.61256, 48.15628], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1831 5th Ave W", "cat": "address-street-only", "at": [-103.6303, 48.16267], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "1322 E Hillcourt, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.61602, 48.15805], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "4851 85, Williston", "cat": "address", "at": [-103.72467, 48.11861], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "2116 3rd ave e williston nd 58801", "cat": "address-typed", "at": [-103.618, 48.16465], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "2203 38th St W", "cat": "address-street-only", "at": [-103.6547, 48.17783], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "12751 48th St Nw, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.44344, 48.11159], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "411 1st St, Trenton", "cat": "address", "at": [-103.84028, 48.06956], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "5084 sunrise dr williston nd 58801", "cat": "address-typed", "at": [-103.55239, 48.15215], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1102 Eisenhower St", "cat": "address-street-only", "at": [-103.16899, 48.35299], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "815 Signal Rd, Tioga, ND 58852, USA", "cat": "address-google", "at": [-102.92592, 48.40105], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "306 8th Ave, Ray", "cat": "address", "at": [-103.17107, 48.35042], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "4514 dakota pkwy w williston nd 58801", "cat": "address-typed", "at": [-103.68776, 48.14149], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "12365 Truax St", "cat": "address-street-only", "at": [-103.35897, 48.26872], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "514 4th St W, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.63109, 48.14716], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "4744 125th Ave Nw, Epping", "cat": "address", "at": [-103.38256, 48.10506], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "617 n welo st tioga nd 58852", "cat": "address-typed", "at": [-102.93443, 48.40128], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "120 Broadway", "cat": "address-street-only", "at": [-103.61912, 48.14629], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "712 17th St, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.63397, 48.16076], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1407 2nd St, Williston", "cat": "address", "at": [-103.64394, 48.14508], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "7122 2nd ave w williston nd 58801", "cat": "address-typed", "at": [-103.62435, 48.21439], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "2119 23rd St", "cat": "address-street-only", "at": [-103.65616, 48.16516], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "4428 147th Ave, Lot 304, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.86059, 48.05791], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "425 S Dakota St, Tioga", "cat": "address", "at": [-102.94533, 48.39059], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "6804 university ave williston nd 58801", "cat": "address-typed", "at": [-103.61401, 48.20978], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "6810 4th Ave", "cat": "address-street-only", "at": [-103.61595, 48.21062], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "1301 4th Ave, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.61801, 48.15698], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1409 2nd Ave E, Williston", "cat": "address", "at": [-103.62063, 48.15873], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1305 24th st w williston nd 58801", "cat": "address-typed", "at": [-103.64255, 48.16644], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "518 4th Ave W", "cat": "address-street-only", "at": [-103.62848, 48.14899], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "415 1st Ave E, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.62096, 48.1482], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "10311 58th St Nw, Tioga", "cat": "address", "at": [-102.9161, 48.25715], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "3502 20th ave williston nd 58801", "cat": "address-typed", "at": [-103.6519, 48.17604], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1125 2nd Ave", "cat": "address-street-only", "at": [-103.6204, 48.15533], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "5627 Carolville Loop, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.57933, 48.23782], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "5418 Sunset Blvd, Williston", "cat": "address", "at": [-103.70132, 48.14629], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "7947 140th ave nw zahl nd 58856", "cat": "address-typed", "at": [-103.71218, 48.56777], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "18 E Broadway", "cat": "address-street-only", "at": [-103.62086, 48.14642], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "1406 1st Ave, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.62404, 48.15813], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1519 19th Ave W, Williston", "cat": "address", "at": [-103.65309, 48.15859], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "4470 124th rd nw epping nd 58843", "cat": "address-typed", "at": [-103.37714, 48.06182], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "13252 81st St", "cat": "address-street-only", "at": [-103.54854, 48.58911], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "616 19th St W, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.63297, 48.16253], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "3402 21st Ave, Williston", "cat": "address", "at": [-103.653, 48.17511], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "90 75th st williston nd 58801", "cat": "address-typed", "at": [-103.6192, 48.21875], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "5132 131st Ave Nw", "cat": "address-street-only", "at": [-103.51409, 48.16082], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "10398 65th St, Tioga, ND 58852, USA", "cat": "address-google", "at": [-102.93577, 48.35619], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "10120 52nd St Nw, Tioga", "cat": "address", "at": [-102.88171, 48.15569], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "3501 17th ave w williston nd 58801", "cat": "address-typed", "at": [-103.64819, 48.17591], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "301 22nd St", "cat": "address-street-only", "at": [-103.61846, 48.16532], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "910 15th Ave W, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.64512, 48.15242], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "914 15th Ave, Williston", "cat": "address", "at": [-103.64511, 48.15256], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "14706 lambert st williston nd 58801", "cat": "address-typed", "at": [-103.86367, 48.13426], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "2202 32nd St W", "cat": "address-street-only", "at": [-103.65439, 48.17407], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "2217 N Main Ct, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.62272, 48.16573], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "10912 1804, Ray", "cat": "address", "at": [-103.04622, 48.19629], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "8234 142nd ave zahl nd 58856", "cat": "address-typed", "at": [-103.74833, 48.60962], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "501 4th St", "cat": "address-street-only", "at": [-102.93261, 48.38986], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "3819 6th Ave, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.61321, 48.18045], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "7235 117th Ave Nw, Ray", "cat": "address", "at": [-103.21231, 48.46483], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1806 15th ave williston nd 58801", "cat": "address-typed", "at": [-103.64564, 48.1632], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "8161 104th Ave Nw", "cat": "address-street-only", "at": [-102.93031, 48.59828], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "5018 141st Ave, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.73204, 48.1426], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "3423 36th St W, Williston", "cat": "address", "at": [-103.67413, 48.17799], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "4742 119th rd nw epping nd 58843", "cat": "address-typed", "at": [-103.25775, 48.10245], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1817 25th St", "cat": "address-street-only", "at": [-103.65169, 48.16742], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "12 2nd St, Tioga, ND 58852, USA", "cat": "address-google", "at": [-102.93917, 48.39755], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "5517 Kingston Ave, Williston", "cat": "address", "at": [-103.56458, 48.21463], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "3321 long branch ave williston nd 58801", "cat": "address-typed", "at": [-103.67959, 48.17698], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "3508 32nd St", "cat": "address-street-only", "at": [-103.67514, 48.17543], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "720 2nd St W, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.63433, 48.1454], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "2600 University Ave, Williston", "cat": "address", "at": [-103.61122, 48.17012], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "3815 22nd ave williston nd 58801", "cat": "address-typed", "at": [-103.65456, 48.17904], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "6064 103rd Ave Nw", "cat": "address-street-only", "at": [-102.91375, 48.29304], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "1615 1st Ave, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.6246, 48.16034], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "2719 25th St, Williston", "cat": "address", "at": [-103.66067, 48.16726], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "803 40th st williston nd 58801", "cat": "address-typed", "at": [-103.61058, 48.18152], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "10621 69th St", "cat": "address-street-only", "at": [-102.97715, 48.41672], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "5471 Laurice Ave, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.58566, 48.20822], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "308 3rd Ave E, Ray", "cat": "address", "at": [-103.16069, 48.34565], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "222 32nd ave williston nd 58801", "cat": "address-typed", "at": [-103.66388, 48.14664], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "3514 32nd St W", "cat": "address-street-only", "at": [-103.67537, 48.17542], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "312 13th St Ne, Tioga, ND 58852, USA", "cat": "address-google", "at": [-102.93202, 48.40618], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "13234 53rd Ln, Williston", "cat": "address", "at": [-103.54812, 48.18552], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "6760 4th ave williston nd 58801", "cat": "address-typed", "at": [-103.61572, 48.20914], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "5512 134th Ave Nw", "cat": "address-street-only", "at": [-103.58224, 48.21379], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "5853 138th Ave, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.66984, 48.26321], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "909 2nd Ave E, Williston", "cat": "address", "at": [-103.6202, 48.15313], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "3207 9th ave e williston nd 58801", "cat": "address-typed", "at": [-103.61048, 48.17425], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "14569 50H St", "cat": "address-street-only", "at": [-103.83728, 48.14525], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "103 Lake St, Ray, ND 58849, USA", "cat": "address-google", "at": [-103.17365, 48.34349], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "13936 Town & Country North Ct, Williston", "cat": "address", "at": [-103.69891, 48.14902], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "210 1st st s trenton nd 58853", "cat": "address-typed", "at": [-103.83622, 48.0688], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "16 2nd Ave", "cat": "address-street-only", "at": [-103.16529, 48.34461], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "3010 30th Ave W, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.66539, 48.17305], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "3510 21st Ave, Williston", "cat": "address", "at": [-103.65299, 48.17594], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "723 14th ave w williston nd 58801", "cat": "address-typed", "at": [-103.6444, 48.15115], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "15095 48th St", "cat": "address-street-only", "at": [-103.94689, 48.11263], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "309 3rd Ave W, Grenora, ND 58845, USA", "cat": "address-google", "at": [-103.9408, 48.62007], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "705 25th St, Williston", "cat": "address", "at": [-103.61163, 48.16803], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1528 10th ave williston nd 58801", "cat": "address-typed", "at": [-103.63746, 48.1594], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1605 14th Ave E", "cat": "address-street-only", "at": [-103.60512, 48.16028], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "5507 113th Dr, Ray, ND 58849, USA", "cat": "address-google", "at": [-103.13711, 48.20665], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "10971 60th St, Tioga", "cat": "address", "at": [-103.05904, 48.28845], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "22 n torning st tioga nd 58852", "cat": "address-typed", "at": [-102.94213, 48.39668], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "422 32nd St E", "cat": "address-street-only", "at": [-103.61529, 48.17233], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "6409 100th Rd Nw, Tioga, ND 58852, USA", "cat": "address-google", "at": [-102.85059, 48.34396], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "5875 Blue Ridge Ave, Epping", "cat": "address", "at": [-103.35826, 48.2668], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "5042 bennett industrial dr williston nd 58801", "cat": "address-typed", "at": [-103.72225, 48.1456], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "406 10th Ave W", "cat": "address-street-only", "at": [-103.17208, 48.35211], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "1539 19th Ave, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.65308, 48.15938], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "11169 2, Tioga", "cat": "address", "at": [-103.10255, 48.34322], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "113 1st ave w williston nd 58801", "cat": "address-typed", "at": [-103.62344, 48.14479], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "14 1st Ave", "cat": "address-street-only", "at": [-103.18551, 48.63173], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "14649 1804, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.85218, 48.06412], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "2001 Bison Dr, Williston", "cat": "address", "at": [-103.65436, 48.16125], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "13907 whitetail cir williston nd 58801", "cat": "address-typed", "at": [-103.69527, 48.13457], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "2710 7th Ave", "cat": "address-street-only", "at": [-103.63412, 48.16956], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "5398 105th Ave, Tioga, ND 58852, USA", "cat": "address-google", "at": [-102.95496, 48.19643], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "113 6th St, Tioga", "cat": "address", "at": [-102.94377, 48.38834], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "14578 50j st williston nd 58801", "cat": "address-typed", "at": [-103.83858, 48.14549], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1306 10th Ave W", "cat": "address-street-only", "at": [-103.63742, 48.15716], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "2000 50th St, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.65405, 48.19087], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "509 4th Ave W, Williston", "cat": "address", "at": [-103.62905, 48.14872], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "710 3rd ave williston nd 58801", "cat": "address-typed", "at": [-103.61773, 48.15137], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1557 Creekside Dr", "cat": "address-street-only", "at": [-103.65592, 48.15939], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "2711 28th St W, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.6603, 48.17076], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "1906 29th St W, Williston", "cat": "address", "at": [-103.65204, 48.17124], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "710 12th st williston nd 58801", "cat": "address-typed", "at": [-103.63352, 48.1553], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "218 7th St Sw", "cat": "address-street-only", "at": [-102.94542, 48.38797], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "11230 54th St Nw, Ray, ND 58849, USA", "cat": "address-google", "at": [-103.11593, 48.19694], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "2611 17th Ave W, Williston", "cat": "address", "at": [-103.64874, 48.16915], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "112 lawrence ave epping nd 58843", "cat": "address-typed", "at": [-103.35541, 48.28178], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "505 26th Ave Ne", "cat": "address-street-only", "at": [-103.58587, 48.1511], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "1814 2nd Ave E, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.61995, 48.16226], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "14592 50C St, Williston", "cat": "address", "at": [-103.8404, 48.14244], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "401 9th ave w williston nd 58801", "cat": "address-typed", "at": [-103.63666, 48.1472], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "602 53rd St", "cat": "address-street-only", "at": [-103.61336, 48.1916], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "3305 33rd St W, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.67105, 48.17583], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "909 4th Ave, Williston", "cat": "address", "at": [-103.629, 48.15271], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "713 4th ave williston nd 58801", "cat": "address-typed", "at": [-103.6169, 48.15157], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "701 27th St W", "cat": "address-street-only", "at": [-103.63459, 48.16894], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "1625 19th Ave W, Williston, ND 58801, USA", "cat": "address-google", "at": [-103.65299, 48.16042], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "709 8th Ave, Williston", "cat": "address", "at": [-103.63526, 48.15075], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "6469 highway 85 williston nd 58801", "cat": "address-typed", "at": [-103.62787, 48.35268], "km": 0.3, "src": "openaddresses-nd", "county": "Williams"}
+{"q": "515 Sunrise Ln", "cat": "address-street-only", "at": [-102.95437, 48.40094], "km": 0.3, "src": "openaddresses-nd", "county": "Williams", "top": 5}
+{"q": "58492", "cat": "zip", "at": [-98.42496, 47.16198], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58735", "cat": "zip", "at": [-101.47565, 47.8843], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58074", "cat": "zip", "at": [-96.87601, 46.21806], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58004", "cat": "zip", "at": [-97.27072, 47.02647], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58580", "cat": "zip", "at": [-101.9433, 47.26755], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58241", "cat": "zip", "at": [-97.69943, 48.70946], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58220", "cat": "zip", "at": [-97.74203, 48.79761], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58012", "cat": "zip", "at": [-97.16833, 46.94169], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58501", "cat": "zip", "at": [-100.6982, 46.81492], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58563", "cat": "zip", "at": [-101.43926, 46.89898], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58646", "cat": "zip", "at": [-102.28764, 46.39291], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58759", "cat": "zip", "at": [-101.2497, 47.84468], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58015", "cat": "zip", "at": [-96.81543, 46.59221], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58520", "cat": "zip", "at": [-101.56826, 46.67407], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58849", "cat": "zip", "at": [-103.16323, 48.3079], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58272", "cat": "zip", "at": [-97.98492, 48.00762], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58727", "cat": "zip", "at": [-102.8045, 48.85757], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58645", "cat": "zip", "at": [-103.54965, 46.95101], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58730", "cat": "zip", "at": [-103.30817, 48.86017], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58018", "cat": "zip", "at": [-96.88874, 46.43456], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58773", "cat": "zip", "at": [-102.65784, 48.58258], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58282", "cat": "zip", "at": [-97.94185, 48.89814], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58788", "cat": "zip", "at": [-100.47751, 48.32523], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58456", "cat": "zip", "at": [-98.95322, 46.25193], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58214", "cat": "zip", "at": [-97.4975, 47.92689], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58254", "cat": "zip", "at": [-98.15, 47.77401], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58027", "cat": "zip", "at": [-97.62901, 46.63292], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58040", "cat": "zip", "at": [-97.685, 46.18949], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58038", "cat": "zip", "at": [-96.99478, 47.24507], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58043", "cat": "zip", "at": [-97.53792, 45.97021], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58625", "cat": "zip", "at": [-102.18614, 47.27966], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58472", "cat": "zip", "at": [-98.65025, 46.63857], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58639", "cat": "zip", "at": [-102.65051, 46.06674], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58542", "cat": "zip", "at": [-99.99394, 46.04464], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58035", "cat": "zip", "at": [-97.43062, 47.25346], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58402", "cat": "zip", "at": [-98.68791, 46.88195], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58063", "cat": "zip", "at": [-97.79758, 46.95903], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58436", "cat": "zip", "at": [-98.57991, 46.0761], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58250", "cat": "zip", "at": [-98.02229, 48.27434], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "58341", "cat": "zip", "at": [-99.87665, 47.76763], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "Esmond", "cat": "town-bare", "at": [-99.76476, 48.0331], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Esmond, ND", "cat": "town", "at": [-99.76476, 48.0331], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Leeds", "cat": "town-bare", "at": [-99.43429, 48.28721], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Leeds, ND", "cat": "town", "at": [-99.43429, 48.28721], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Glenfield", "cat": "town-bare", "at": [-98.5662, 47.45507], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Glenfield, ND", "cat": "town", "at": [-98.5662, 47.45507], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Neche", "cat": "town-bare", "at": [-97.5517, 48.98304], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Neche, ND", "cat": "town", "at": [-97.5517, 48.98304], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Sherwood", "cat": "town-bare", "at": [-101.6328, 48.96187], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Sherwood, ND", "cat": "town", "at": [-101.6328, 48.96187], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Galesburg", "cat": "town-bare", "at": [-97.40876, 47.2701], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Galesburg, ND", "cat": "town", "at": [-97.40876, 47.2701], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Sawyer", "cat": "town-bare", "at": [-101.05331, 48.08946], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Sawyer, ND", "cat": "town", "at": [-101.05331, 48.08946], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Amenia", "cat": "town-bare", "at": [-97.2241, 47.00648], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Amenia, ND", "cat": "town", "at": [-97.2241, 47.00648], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "St. John", "cat": "town-bare", "at": [-99.7131, 48.94377], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "St. John, ND", "cat": "town", "at": [-99.7131, 48.94377], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Grano", "cat": "town-bare", "at": [-101.58917, 48.61532], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Grano, ND", "cat": "town", "at": [-101.58917, 48.61532], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Alsen", "cat": "town-bare", "at": [-98.70427, 48.63046], "km": 4.92, "src": "census-place-gazetteer", "top": 5}
+{"q": "Alsen, ND", "cat": "town", "at": [-98.70427, 48.63046], "km": 4.92, "src": "census-place-gazetteer"}
+{"q": "Abercrombie", "cat": "town-bare", "at": [-96.72965, 46.44703], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Abercrombie, ND", "cat": "town", "at": [-96.72965, 46.44703], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Napoleon", "cat": "town-bare", "at": [-99.76833, 46.50393], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Napoleon, ND", "cat": "town", "at": [-99.76833, 46.50393], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Kramer", "cat": "town-bare", "at": [-100.70765, 48.69103], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Kramer, ND", "cat": "town", "at": [-100.70765, 48.69103], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "West Fargo", "cat": "town-bare", "at": [-96.90481, 46.85638], "km": 3.65, "src": "census-place-gazetteer", "top": 5}
+{"q": "West Fargo, ND", "cat": "town", "at": [-96.90481, 46.85638], "km": 3.65, "src": "census-place-gazetteer"}
+{"q": "Hope", "cat": "town-bare", "at": [-97.7192, 47.32438], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hope, ND", "cat": "town", "at": [-97.7192, 47.32438], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Underwood", "cat": "town-bare", "at": [-101.14122, 47.45638], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Underwood, ND", "cat": "town", "at": [-101.14122, 47.45638], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Zap", "cat": "town-bare", "at": [-101.92372, 47.28509], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Zap, ND", "cat": "town", "at": [-101.92372, 47.28509], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Rolette", "cat": "town-bare", "at": [-99.84167, 48.6609], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Rolette, ND", "cat": "town", "at": [-99.84167, 48.6609], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Milnor", "cat": "town-bare", "at": [-97.45542, 46.26075], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Milnor, ND", "cat": "town", "at": [-97.45542, 46.26075], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Fullerton", "cat": "town-bare", "at": [-98.42731, 46.16323], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Fullerton, ND", "cat": "town", "at": [-98.42731, 46.16323], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Tioga", "cat": "town-bare", "at": [-102.94349, 48.39462], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Tioga, ND", "cat": "town", "at": [-102.94349, 48.39462], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Stanley", "cat": "town-bare", "at": [-102.39732, 48.31378], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Stanley, ND", "cat": "town", "at": [-102.39732, 48.31378], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Briarwood", "cat": "town-bare", "at": [-96.79477, 46.787], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Briarwood, ND", "cat": "town", "at": [-96.79477, 46.787], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Granville", "cat": "town-bare", "at": [-100.84466, 48.26659], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Granville, ND", "cat": "town", "at": [-100.84466, 48.26659], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Upham", "cat": "town-bare", "at": [-100.72843, 48.58155], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Upham, ND", "cat": "town", "at": [-100.72843, 48.58155], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Leal", "cat": "town-bare", "at": [-98.31553, 47.10492], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Leal, ND", "cat": "town", "at": [-98.31553, 47.10492], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Grafton", "cat": "town-bare", "at": [-97.40616, 48.41391], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Grafton, ND", "cat": "town", "at": [-97.40616, 48.41391], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Flasher", "cat": "town-bare", "at": [-101.23286, 46.4521], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Flasher, ND", "cat": "town", "at": [-101.23286, 46.4521], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Max", "cat": "town-bare", "at": [-101.29111, 47.82042], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Max, ND", "cat": "town", "at": [-101.29111, 47.82042], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Gardner", "cat": "town-bare", "at": [-96.96862, 47.14451], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Gardner, ND", "cat": "town", "at": [-96.96862, 47.14451], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hurdsfield", "cat": "town-bare", "at": [-99.93039, 47.44718], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hurdsfield, ND", "cat": "town", "at": [-99.93039, 47.44718], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Conway", "cat": "town-bare", "at": [-97.67509, 48.23428], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Conway, ND", "cat": "town", "at": [-97.67509, 48.23428], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Berlin", "cat": "town-bare", "at": [-98.48844, 46.37837], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Berlin, ND", "cat": "town", "at": [-98.48844, 46.37837], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Marion", "cat": "town-bare", "at": [-98.33864, 46.61116], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Marion, ND", "cat": "town", "at": [-98.33864, 46.61116], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Alamo", "cat": "town-bare", "at": [-103.46744, 48.58198], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Alamo, ND", "cat": "town", "at": [-103.46744, 48.58198], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "New Leipzig", "cat": "town-bare", "at": [-101.9516, 46.37577], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "New Leipzig, ND", "cat": "town", "at": [-101.9516, 46.37577], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Carpio", "cat": "town-bare", "at": [-101.71632, 48.44344], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Carpio, ND", "cat": "town", "at": [-101.71632, 48.44344], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Coleharbor", "cat": "town-bare", "at": [-101.22137, 47.54253], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Coleharbor, ND", "cat": "town", "at": [-101.22137, 47.54253], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Ray", "cat": "town-bare", "at": [-103.17327, 48.33542], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Ray, ND", "cat": "town", "at": [-103.17327, 48.33542], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Sheldon", "cat": "town-bare", "at": [-97.49437, 46.58849], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Sheldon, ND", "cat": "town", "at": [-97.49437, 46.58849], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Luverne", "cat": "town-bare", "at": [-97.93482, 47.25142], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Luverne, ND", "cat": "town", "at": [-97.93482, 47.25142], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Davenport", "cat": "town-bare", "at": [-97.06553, 46.71487], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Davenport, ND", "cat": "town", "at": [-97.06553, 46.71487], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Balfour", "cat": "town-bare", "at": [-100.53426, 47.95091], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Balfour, ND", "cat": "town", "at": [-100.53426, 47.95091], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Landa", "cat": "town-bare", "at": [-100.91199, 48.89585], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Landa, ND", "cat": "town", "at": [-100.91199, 48.89585], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Mandan", "cat": "town-bare", "at": [-100.88706, 46.82948], "km": 3.34, "src": "census-place-gazetteer", "top": 5}
+{"q": "Mandan, ND", "cat": "town", "at": [-100.88706, 46.82948], "km": 3.34, "src": "census-place-gazetteer"}
+{"q": "Pick City", "cat": "town-bare", "at": [-101.4573, 47.511], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Pick City, ND", "cat": "town", "at": [-101.4573, 47.511], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Horace", "cat": "town-bare", "at": [-96.91133, 46.75695], "km": 3.23, "src": "census-place-gazetteer", "top": 5}
+{"q": "Horace, ND", "cat": "town", "at": [-96.91133, 46.75695], "km": 3.23, "src": "census-place-gazetteer"}
+{"q": "Glenburn", "cat": "town-bare", "at": [-101.22089, 48.5135], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Glenburn, ND", "cat": "town", "at": [-101.22089, 48.5135], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Arthur", "cat": "town-bare", "at": [-97.21836, 47.10427], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Arthur, ND", "cat": "town", "at": [-97.21836, 47.10427], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Mooreton", "cat": "town-bare", "at": [-96.87578, 46.26893], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Mooreton, ND", "cat": "town", "at": [-96.87578, 46.26893], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Linton", "cat": "town-bare", "at": [-100.23289, 46.26868], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Linton, ND", "cat": "town", "at": [-100.23289, 46.26868], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Westhope", "cat": "town-bare", "at": [-101.01771, 48.91118], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Westhope, ND", "cat": "town", "at": [-101.01771, 48.91118], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Bottineau", "cat": "town-bare", "at": [-100.44252, 48.8248], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bottineau, ND", "cat": "town", "at": [-100.44252, 48.8248], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Cooperstown", "cat": "town-bare", "at": [-98.12562, 47.44489], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cooperstown, ND", "cat": "town", "at": [-98.12562, 47.44489], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Tolna", "cat": "town-bare", "at": [-98.43816, 47.8257], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Tolna, ND", "cat": "town", "at": [-98.43816, 47.8257], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Grandin", "cat": "town-bare", "at": [-97.00322, 47.23672], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Grandin, ND", "cat": "town", "at": [-97.00322, 47.23672], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Mountain", "cat": "town-bare", "at": [-97.86481, 48.68431], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Mountain, ND", "cat": "town", "at": [-97.86481, 48.68431], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Finley", "cat": "town-bare", "at": [-97.83727, 47.51252], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Finley, ND", "cat": "town", "at": [-97.83727, 47.51252], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Devils Lake", "cat": "town-bare", "at": [-98.87476, 48.11258], "km": 2.4, "src": "census-place-gazetteer", "top": 5}
+{"q": "Devils Lake, ND", "cat": "town", "at": [-98.87476, 48.11258], "km": 2.4, "src": "census-place-gazetteer"}
+{"q": "Dunn Center", "cat": "town-bare", "at": [-102.62278, 47.35313], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Dunn Center, ND", "cat": "town", "at": [-102.62278, 47.35313], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Watford City", "cat": "town-bare", "at": [-103.26673, 47.80149], "km": 2.71, "src": "census-place-gazetteer", "top": 5}
+{"q": "Watford City, ND", "cat": "town", "at": [-103.26673, 47.80149], "km": 2.71, "src": "census-place-gazetteer"}
+{"q": "Almont", "cat": "town-bare", "at": [-101.50265, 46.72834], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Almont, ND", "cat": "town", "at": [-101.50265, 46.72834], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hamilton", "cat": "town-bare", "at": [-97.45173, 48.80798], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hamilton, ND", "cat": "town", "at": [-97.45173, 48.80798], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Gascoyne", "cat": "town-bare", "at": [-103.07879, 46.11895], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Gascoyne, ND", "cat": "town", "at": [-103.07879, 46.11895], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Kenmare", "cat": "town-bare", "at": [-102.07203, 48.67281], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Kenmare, ND", "cat": "town", "at": [-102.07203, 48.67281], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Flaxton", "cat": "town-bare", "at": [-102.39115, 48.89629], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Flaxton, ND", "cat": "town", "at": [-102.39115, 48.89629], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Voltaire", "cat": "town-bare", "at": [-100.84401, 48.01867], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Voltaire, ND", "cat": "town", "at": [-100.84401, 48.01867], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Portland", "cat": "town-bare", "at": [-97.36931, 47.49951], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Portland, ND", "cat": "town", "at": [-97.36931, 47.49951], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Tolley", "cat": "town-bare", "at": [-101.82708, 48.7303], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Tolley, ND", "cat": "town", "at": [-101.82708, 48.7303], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lankin", "cat": "town-bare", "at": [-97.92026, 48.31467], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lankin, ND", "cat": "town", "at": [-97.92026, 48.31467], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Bowman", "cat": "town-bare", "at": [-103.40295, 46.18432], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bowman, ND", "cat": "town", "at": [-103.40295, 46.18432], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lawton", "cat": "town-bare", "at": [-98.36787, 48.30334], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lawton, ND", "cat": "town", "at": [-98.36787, 48.30334], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Kensal", "cat": "town-bare", "at": [-98.73211, 47.30003], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Kensal, ND", "cat": "town", "at": [-98.73211, 47.30003], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "New Salem", "cat": "town-bare", "at": [-101.41794, 46.84305], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "New Salem, ND", "cat": "town", "at": [-101.41794, 46.84305], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hamberg", "cat": "town-bare", "at": [-99.51596, 47.76335], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hamberg, ND", "cat": "town", "at": [-99.51596, 47.76335], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Balta", "cat": "town-bare", "at": [-100.03665, 48.16617], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Balta, ND", "cat": "town", "at": [-100.03665, 48.16617], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Cavalier", "cat": "town-bare", "at": [-97.62265, 48.79402], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cavalier, ND", "cat": "town", "at": [-97.62265, 48.79402], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Scranton", "cat": "town-bare", "at": [-103.14298, 46.14948], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Scranton, ND", "cat": "town", "at": [-103.14298, 46.14948], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Buxton", "cat": "town-bare", "at": [-97.09752, 47.60207], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Buxton, ND", "cat": "town", "at": [-97.09752, 47.60207], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Churchs Ferry", "cat": "cdp-bare", "at": [-99.19437, 48.2686], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Churchs Ferry, ND", "cat": "cdp", "at": [-99.19437, 48.2686], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Dahlen", "cat": "cdp-bare", "at": [-97.93238, 48.15879], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Dahlen, ND", "cat": "cdp", "at": [-97.93238, 48.15879], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Menoken", "cat": "cdp-bare", "at": [-100.53048, 46.81442], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Menoken, ND", "cat": "cdp", "at": [-100.53048, 46.81442], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "McGregor", "cat": "cdp-bare", "at": [-102.92801, 48.59556], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "McGregor, ND", "cat": "cdp", "at": [-102.92801, 48.59556], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Harmon", "cat": "cdp-bare", "at": [-100.95697, 46.95436], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Harmon, ND", "cat": "cdp", "at": [-100.95697, 46.95436], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Grand Forks AFB", "cat": "cdp-bare", "at": [-97.39128, 47.95568], "km": 2.49, "src": "census-place-gazetteer", "top": 5}
+{"q": "Grand Forks AFB, ND", "cat": "cdp", "at": [-97.39128, 47.95568], "km": 2.49, "src": "census-place-gazetteer"}
+{"q": "Larson", "cat": "cdp-bare", "at": [-102.86256, 48.89157], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Larson, ND", "cat": "cdp", "at": [-102.86256, 48.89157], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Ruthville", "cat": "cdp-bare", "at": [-101.30023, 48.37081], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Ruthville, ND", "cat": "cdp", "at": [-101.30023, 48.37081], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Foxholm", "cat": "cdp-bare", "at": [-101.57212, 48.36541], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Foxholm, ND", "cat": "cdp", "at": [-101.57212, 48.36541], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Porcupine", "cat": "cdp-bare", "at": [-101.1001, 46.22184], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Porcupine, ND", "cat": "cdp", "at": [-101.1001, 46.22184], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Apple Valley", "cat": "cdp-bare", "at": [-100.59948, 46.82097], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Apple Valley, ND", "cat": "cdp", "at": [-100.59948, 46.82097], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Mandaree", "cat": "cdp-bare", "at": [-102.69758, 47.74511], "km": 3.03, "src": "census-place-gazetteer", "top": 5}
+{"q": "Mandaree, ND", "cat": "cdp", "at": [-102.69758, 47.74511], "km": 3.03, "src": "census-place-gazetteer"}
+{"q": "Manning", "cat": "cdp-bare", "at": [-102.77038, 47.23103], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Manning, ND", "cat": "cdp", "at": [-102.77038, 47.23103], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "McLeod", "cat": "cdp-bare", "at": [-97.29877, 46.38866], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "McLeod, ND", "cat": "cdp", "at": [-97.29877, 46.38866], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Sutton", "cat": "cdp-bare", "at": [-98.44103, 47.4038], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Sutton, ND", "cat": "cdp", "at": [-98.44103, 47.4038], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Orrin", "cat": "cdp-bare", "at": [-100.16711, 48.09094], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Orrin, ND", "cat": "cdp", "at": [-100.16711, 48.09094], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Raleigh", "cat": "cdp-bare", "at": [-101.30538, 46.35714], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Raleigh, ND", "cat": "cdp", "at": [-101.30538, 46.35714], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Trenton", "cat": "cdp-bare", "at": [-103.84315, 48.06992], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Trenton, ND", "cat": "cdp", "at": [-103.84315, 48.06992], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Denhoff", "cat": "cdp-bare", "at": [-100.26228, 47.48334], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Denhoff, ND", "cat": "cdp", "at": [-100.26228, 47.48334], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Bantry", "cat": "cdp-bare", "at": [-100.6147, 48.49425], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bantry, ND", "cat": "cdp", "at": [-100.6147, 48.49425], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Heimdal", "cat": "cdp-bare", "at": [-99.6527, 47.79264], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Heimdal, ND", "cat": "cdp", "at": [-99.6527, 47.79264], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Barton", "cat": "cdp-bare", "at": [-100.17382, 48.50879], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Barton, ND", "cat": "cdp", "at": [-100.17382, 48.50879], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Four Bears Village", "cat": "cdp-bare", "at": [-102.59373, 47.98711], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Four Bears Village, ND", "cat": "cdp", "at": [-102.59373, 47.98711], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Selz", "cat": "cdp-bare", "at": [-99.89341, 47.8594], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Selz, ND", "cat": "cdp", "at": [-99.89341, 47.8594], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Shell Valley", "cat": "cdp-bare", "at": [-99.8271, 48.80862], "km": 3.52, "src": "census-place-gazetteer", "top": 5}
+{"q": "Shell Valley, ND", "cat": "cdp", "at": [-99.8271, 48.80862], "km": 3.52, "src": "census-place-gazetteer"}
+{"q": "Ypsilanti", "cat": "cdp-bare", "at": [-98.56104, 46.78335], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Ypsilanti, ND", "cat": "cdp", "at": [-98.56104, 46.78335], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "De Lamere", "cat": "cdp-bare", "at": [-97.33332, 46.26682], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "De Lamere, ND", "cat": "cdp", "at": [-97.33332, 46.26682], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Englevale", "cat": "cdp-bare", "at": [-97.90383, 46.39118], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Englevale, ND", "cat": "cdp", "at": [-97.90383, 46.39118], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Wheatland", "cat": "cdp-bare", "at": [-97.34548, 46.9049], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Wheatland, ND", "cat": "cdp", "at": [-97.34548, 46.9049], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Jessie", "cat": "cdp-bare", "at": [-98.22915, 47.54019], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Jessie, ND", "cat": "cdp", "at": [-98.22915, 47.54019], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Green Acres", "cat": "cdp-bare", "at": [-99.69009, 48.83813], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Green Acres, ND", "cat": "cdp", "at": [-99.69009, 48.83813], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Caledonia", "cat": "cdp-bare", "at": [-96.88914, 47.45768], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Caledonia, ND", "cat": "cdp", "at": [-96.88914, 47.45768], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Brooktree Park", "cat": "cdp-bare", "at": [-96.89569, 47.00388], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Brooktree Park, ND", "cat": "cdp", "at": [-96.89569, 47.00388], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Heil", "cat": "cdp-bare", "at": [-101.70115, 46.38919], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Heil, ND", "cat": "cdp", "at": [-101.70115, 46.38919], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Auburn", "cat": "cdp-bare", "at": [-97.43684, 48.50656], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Auburn, ND", "cat": "cdp", "at": [-97.43684, 48.50656], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Belcourt", "cat": "cdp-bare", "at": [-99.74416, 48.84249], "km": 2.19, "src": "census-place-gazetteer", "top": 5}
+{"q": "Belcourt, ND", "cat": "cdp", "at": [-99.74416, 48.84249], "km": 2.19, "src": "census-place-gazetteer"}
+{"q": "Blacktail", "cat": "cdp-bare", "at": [-103.73969, 48.43211], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Blacktail, ND", "cat": "cdp", "at": [-103.73969, 48.43211], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "East Fairview", "cat": "cdp-bare", "at": [-104.03589, 47.85342], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "East Fairview, ND", "cat": "cdp", "at": [-104.03589, 47.85342], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Minot AFB", "cat": "cdp-bare", "at": [-101.3365, 48.419], "km": 2.45, "src": "census-place-gazetteer", "top": 5}
+{"q": "Minot AFB, ND", "cat": "cdp", "at": [-101.3365, 48.419], "km": 2.45, "src": "census-place-gazetteer"}
+{"q": "Nash", "cat": "cdp-bare", "at": [-97.52445, 48.47782], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Nash, ND", "cat": "cdp", "at": [-97.52445, 48.47782], "km": 2.0, "src": "census-place-gazetteer"}

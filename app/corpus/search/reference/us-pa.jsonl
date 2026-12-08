@@ -7,7 +7,7 @@
 {"q": "143 cemetery ln ross township pa 15237", "cat": "address-typed", "at": [-80.02159, 40.50528], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "22 Hilton St", "cat": "address-street-only", "at": [-75.22109, 40.67062], "km": 0.3, "src": "openaddresses-pa", "county": "Northampton", "top": 5}
 {"q": "812 Bethlehem Pike, Flourtown, PA 19031, USA", "cat": "address-google", "at": [-75.21363, 40.11229], "km": 0.3, "src": "openaddresses-pa", "county": "Montgomery"}
-{"q": "815 Flemington St, City Of Pittsburgh", "cat": "address", "at": [-79.93534, 40.42622], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "815 Flemington St, Pittsburgh", "cat": "address", "at": [-79.93534, 40.42622], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "1214 town creek rd clearville pa 15535", "cat": "address-typed", "at": [-78.51501, 39.75144], "km": 0.3, "src": "openaddresses-pa", "county": "Bedford"}
 {"q": "906 N 26 St", "cat": "address-street-only", "at": [-75.87509, 40.34035], "km": 0.3, "src": "openaddresses-pa", "county": "Berks", "top": 5}
 {"q": "540 Hickory Lane, Chartiers Township, PA 15342, USA", "cat": "address-google", "at": [-80.22155, 40.24235], "km": 0.3, "src": "openaddresses-pa", "county": "Washington"}
@@ -48,7 +48,7 @@
 {"q": "227 Hill St", "cat": "address-street-only", "at": [-75.65407, 41.44161], "km": 0.3, "src": "openaddresses-pa", "county": "Lackawanna", "top": 5}
 {"q": "666 Park Ave, Johnstown Cambria County, PA 15902, USA", "cat": "address-google", "at": [-78.91193, 40.295], "km": 0.3, "src": "openaddresses-pa", "county": "Cambria"}
 {"q": "1019 Viaduct Street, Susquehanna", "cat": "address", "at": [-75.57756, 41.9656], "km": 0.3, "src": "openaddresses-pa", "county": "Susquehanna"}
-{"q": "2114 5th ave city of pittsburgh pa 15219", "cat": "address-typed", "at": [-79.97533, 40.43799], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "2114 5th ave pittsburgh pa 15219", "cat": "address-typed", "at": [-79.97533, 40.43799], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "309 North Pitt Street", "cat": "address-street-only", "at": [-77.19055, 40.20586], "km": 0.3, "src": "openaddresses-pa", "county": "Cumberland", "top": 5}
 {"q": "860 Rt 502, Springbrook Township, PA 18444, USA", "cat": "address-google", "at": [-75.63171, 41.30347], "km": 0.3, "src": "openaddresses-pa", "county": "Lackawanna"}
 {"q": "511 Royal Ct, North Fayette Township", "cat": "address", "at": [-80.24709, 40.40803], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
@@ -148,7 +148,7 @@
 {"q": "205 Front St", "cat": "address-street-only", "at": [-75.56503, 41.47221], "km": 0.3, "src": "openaddresses-pa", "county": "Lackawanna", "top": 5}
 {"q": "1013 Dallas Rd, Laureldale, PA 19605, USA", "cat": "address-google", "at": [-75.95348, 40.39779], "km": 0.3, "src": "openaddresses-pa", "county": "Berks"}
 {"q": "529 Rosedale Rd, Kennett", "cat": "address", "at": [-75.70068, 39.84409], "km": 0.3, "src": "openaddresses-pa", "county": "Chester"}
-{"q": "5516 wilkins ave city of pittsburgh pa 15217", "cat": "address-typed", "at": [-79.92984, 40.4448], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "5516 wilkins ave pittsburgh pa 15217", "cat": "address-typed", "at": [-79.92984, 40.4448], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "16 Oakwood La", "cat": "address-street-only", "at": [-75.46844, 40.09802], "km": 0.3, "src": "openaddresses-pa", "county": "Chester", "top": 5}
 {"q": "636 Glenwood La, East Goshen, PA 19380, USA", "cat": "address-google", "at": [-75.56149, 40.00978], "km": 0.3, "src": "openaddresses-pa", "county": "Chester"}
 {"q": "9 Kormar Road, Plymouth Meeting", "cat": "address", "at": [-75.29834, 40.13264], "km": 0.3, "src": "openaddresses-pa", "county": "Montgomery"}
@@ -160,22 +160,22 @@
 {"q": "3420 Ivy Lane", "cat": "address-street-only", "at": [-75.39771, 39.99985], "km": 0.3, "src": "openaddresses-pa", "county": "Delaware", "top": 5}
 {"q": "2327 Saint Peters Rd, North Coventry, PA 19465, USA", "cat": "address-google", "at": [-75.73315, 40.20852], "km": 0.3, "src": "openaddresses-pa", "county": "Chester"}
 {"q": "11195 Fort Robinson Rd, Loysville", "cat": "address", "at": [-77.52937, 40.39782], "km": 0.3, "src": "openaddresses-pa", "county": "Perry"}
-{"q": "2528 mount royal rd city of pittsburgh pa 15217", "cat": "address-typed", "at": [-79.91317, 40.42861], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "2528 mount royal rd pittsburgh pa 15217", "cat": "address-typed", "at": [-79.91317, 40.42861], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "24 Mallard Mill Run", "cat": "address-street-only", "at": [-75.35948, 39.87779], "km": 0.3, "src": "openaddresses-pa", "county": "Delaware", "top": 5}
 {"q": "663 Seem Dr, Kutztown, PA 19530, USA", "cat": "address-google", "at": [-75.77469, 40.53061], "km": 0.3, "src": "openaddresses-pa", "county": "Berks"}
 {"q": "518 Gables Court, Middletown Township", "cat": "address", "at": [-74.90192, 40.16052], "km": 0.3, "src": "openaddresses-pa", "county": "Bucks"}
-{"q": "1335 commercial st city of pittsburgh pa 15218", "cat": "address-typed", "at": [-79.89923, 40.4209], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "1335 commercial st pittsburgh pa 15218", "cat": "address-typed", "at": [-79.89923, 40.4209], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "41 Garden Ter", "cat": "address-street-only", "at": [-79.84445, 40.43011], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny", "top": 5}
 {"q": "4415 3rd St, Versailles Borough, PA 15132, USA", "cat": "address-google", "at": [-79.83636, 40.31974], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "8 Second Street, Hatfield", "cat": "address", "at": [-75.30378, 40.26947], "km": 0.3, "src": "openaddresses-pa", "county": "Montgomery"}
-{"q": "1317 ridge st city of mckeesport pa 15132", "cat": "address-typed", "at": [-79.85367, 40.3457], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "1317 ridge st mckeesport pa 15132", "cat": "address-typed", "at": [-79.85367, 40.3457], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "616 E Wayne Ave", "cat": "address-street-only", "at": [-75.43922, 40.58402], "km": 0.3, "src": "openaddresses-pa", "county": "Lehigh", "top": 5}
 {"q": "135 Lamont Avenue, Glenolden, PA 19036, USA", "cat": "address-google", "at": [-75.28436, 39.89919], "km": 0.3, "src": "openaddresses-pa", "county": "Delaware"}
 {"q": "1505 Knox Court, Warwick Township", "cat": "address", "at": [-75.0887, 40.23236], "km": 0.3, "src": "openaddresses-pa", "county": "Bucks"}
 {"q": "111 brentford ln cranberry twp pa 16066", "cat": "address-typed", "at": [-80.12439, 40.68175], "km": 0.3, "src": "openaddresses-pa", "county": "Butler"}
 {"q": "322 Walker Road", "cat": "address-street-only", "at": [-75.22261, 40.16338], "km": 0.3, "src": "openaddresses-pa", "county": "Montgomery", "top": 5}
 {"q": "50 Russell Tavern Rd, Gettysburg, PA 17325, USA", "cat": "address-google", "at": [-77.2647, 39.86444], "km": 0.3, "src": "openaddresses-pa", "county": "Adams"}
-{"q": "1807 Craig St, City Of McKeesport", "cat": "address", "at": [-79.83902, 40.3406], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "1807 Craig St, McKeesport", "cat": "address", "at": [-79.83902, 40.3406], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "916 russellton rd harmar township pa 15024", "cat": "address-typed", "at": [-79.81908, 40.55603], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "305 Pelton Hill Rd", "cat": "address-street-only", "at": [-76.49762, 41.56844], "km": 0.3, "src": "openaddresses-pa", "county": "Bradford", "top": 5}
 {"q": "8300 S Outer Line Dr, Tredyffrin, PA 19406, USA", "cat": "address-google", "at": [-75.44036, 40.08787], "km": 0.3, "src": "openaddresses-pa", "county": "Chester"}
@@ -206,7 +206,7 @@
 {"q": "214 N 37th St, Allentown", "cat": "address", "at": [-75.53614, 40.58843], "km": 0.3, "src": "openaddresses-pa", "county": "Lehigh"}
 {"q": "191 logan rd pine township pa 15044", "cat": "address-typed", "at": [-80.01816, 40.65105], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "200 White Hampton Ln", "cat": "address-street-only", "at": [-79.99794, 40.36536], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny", "top": 5}
-{"q": "1027 N Sheridan Ave, City Of Pittsburgh, PA 15206, USA", "cat": "address-google", "at": [-79.91717, 40.47311], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "1027 N Sheridan Ave, Pittsburgh, PA 15206, USA", "cat": "address-google", "at": [-79.91717, 40.47311], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "4118 Seneca Avenue, Camp Hill", "cat": "address", "at": [-76.9481, 40.22012], "km": 0.3, "src": "openaddresses-pa", "county": "Cumberland"}
 {"q": "125 central way shippensburg pa 17257", "cat": "address-typed", "at": [-77.56131, 40.04899], "km": 0.3, "src": "openaddresses-pa", "county": "Franklin"}
 {"q": "110 Hunters Creek Lane", "cat": "address-street-only", "at": [-80.05314, 42.07535], "km": 0.3, "src": "openaddresses-pa", "county": "Erie", "top": 5}
@@ -216,7 +216,7 @@
 {"q": "106 N Valley Rd", "cat": "address-street-only", "at": [-75.48527, 40.04543], "km": 0.3, "src": "openaddresses-pa", "county": "Chester", "top": 5}
 {"q": "3615 Chambersburg Rd, Biglerville, PA 17307, USA", "cat": "address-google", "at": [-77.34594, 39.88839], "km": 0.3, "src": "openaddresses-pa", "county": "Adams"}
 {"q": "209 Woodland Avenue, Morrisville Borough", "cat": "address", "at": [-74.77743, 40.20561], "km": 0.3, "src": "openaddresses-pa", "county": "Bucks"}
-{"q": "1354 herman st city of pittsburgh pa 15212", "cat": "address-typed", "at": [-79.98701, 40.46056], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "1354 herman st pittsburgh pa 15212", "cat": "address-typed", "at": [-79.98701, 40.46056], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "4 Ridge Run Road", "cat": "address-street-only", "at": [-75.30933, 40.39095], "km": 0.3, "src": "openaddresses-pa", "county": "Bucks", "top": 5}
 {"q": "1426 Brittany Pointe Estates, Lansdale, PA 19446, USA", "cat": "address-google", "at": [-75.30475, 40.23709], "km": 0.3, "src": "openaddresses-pa", "county": "Montgomery"}
 {"q": "1467 Powell Circle, Garnet Valley", "cat": "address", "at": [-75.49111, 39.83469], "km": 0.3, "src": "openaddresses-pa", "county": "Delaware"}
@@ -228,7 +228,7 @@
 {"q": "1400 Elmwood Avenue", "cat": "address-street-only", "at": [-75.27463, 39.90202], "km": 0.3, "src": "openaddresses-pa", "county": "Delaware", "top": 5}
 {"q": "304 Liseter Road, Newtown Square, PA 19073, USA", "cat": "address-google", "at": [-75.41505, 39.99629], "km": 0.3, "src": "openaddresses-pa", "county": "Delaware"}
 {"q": "333 Wilson Street, Pottstown", "cat": "address", "at": [-75.63607, 40.25753], "km": 0.3, "src": "openaddresses-pa", "county": "Montgomery"}
-{"q": "1810 meadow st city of mckeesport pa 15132", "cat": "address-typed", "at": [-79.84029, 40.34033], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "1810 meadow st mckeesport pa 15132", "cat": "address-typed", "at": [-79.84029, 40.34033], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "304 Country Club Rd", "cat": "address-street-only", "at": [-75.29288, 40.7003], "km": 0.3, "src": "openaddresses-pa", "county": "Northampton", "top": 5}
 {"q": "33 Getz Hill Rd, White Haven, PA 18661, USA", "cat": "address-google", "at": [-75.74912, 41.06891], "km": 0.3, "src": "openaddresses-pa", "county": "Carbon"}
 {"q": "301 Buck Lane, Haverford", "cat": "address", "at": [-75.3179, 40.00975], "km": 0.3, "src": "openaddresses-pa", "county": "Delaware"}
@@ -250,7 +250,7 @@
 {"q": "1148 West 30th Street, Erie City", "cat": "address", "at": [-80.09635, 42.0997], "km": 0.3, "src": "openaddresses-pa", "county": "Erie"}
 {"q": "1550 geary farm way robinson township pa 15019", "cat": "address-typed", "at": [-80.29715, 40.4053], "km": 0.3, "src": "openaddresses-pa", "county": "Washington"}
 {"q": "281 North St", "cat": "address-street-only", "at": [-80.15081, 41.64129], "km": 0.3, "src": "openaddresses-pa", "county": "Crawford", "top": 5}
-{"q": "114 Reese St, City Of Pittsburgh, PA 15211, USA", "cat": "address-google", "at": [-80.02612, 40.44087], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "114 Reese St, Pittsburgh, PA 15211, USA", "cat": "address-google", "at": [-80.02612, 40.44087], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "415 Lincoln Ave, Bellevue Borough", "cat": "address", "at": [-80.05324, 40.49411], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "425 mills ave braddock borough pa 15104", "cat": "address-typed", "at": [-79.8687, 40.40604], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "920 Clifton Drive", "cat": "address-street-only", "at": [-80.16254, 42.09681], "km": 0.3, "src": "openaddresses-pa", "county": "Erie", "top": 5}
@@ -283,7 +283,7 @@
 {"q": "11500 turnpike road wayne twp pa 16407", "cat": "address-typed", "at": [-79.74561, 41.92646], "km": 0.3, "src": "openaddresses-pa", "county": "Erie"}
 {"q": "205 Grant St", "cat": "address-street-only", "at": [-79.99844, 40.43749], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny", "top": 5}
 {"q": "404 Penn Vista Dr, Penn Hills Municipality, PA 15235, USA", "cat": "address-google", "at": [-79.84226, 40.45603], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
-{"q": "1120 Paulson Ave, City Of Pittsburgh", "cat": "address", "at": [-79.90479, 40.46735], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "1120 Paulson Ave, Pittsburgh", "cat": "address", "at": [-79.90479, 40.46735], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "2315 linwood dr hampton township pa 15101", "cat": "address-typed", "at": [-79.97671, 40.55649], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "4115 Canterbury Drive", "cat": "address-street-only", "at": [-80.13342, 42.07401], "km": 0.3, "src": "openaddresses-pa", "county": "Erie", "top": 5}
 {"q": "517 Martha Dr, Meadville, PA 16335, USA", "cat": "address-google", "at": [-80.14566, 41.66464], "km": 0.3, "src": "openaddresses-pa", "county": "Crawford"}
@@ -308,7 +308,7 @@
 {"q": "711 Wheeler Ave", "cat": "address-street-only", "at": [-75.64369, 41.4059], "km": 0.3, "src": "openaddresses-pa", "county": "Lackawanna", "top": 5}
 {"q": "84 Mineral Springs Rd, Valley, PA 19320, USA", "cat": "address-google", "at": [-75.85221, 39.99714], "km": 0.3, "src": "openaddresses-pa", "county": "Chester"}
 {"q": "103 Cloverdale Dr, Evans City", "cat": "address", "at": [-80.04344, 40.73544], "km": 0.3, "src": "openaddresses-pa", "county": "Butler"}
-{"q": "2121/2 44th st city of pittsburgh pa 15201", "cat": "address-typed", "at": [-79.95951, 40.47118], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "2121/2 44th st pittsburgh pa 15201", "cat": "address-typed", "at": [-79.95951, 40.47118], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "7269 Beacon Hill Dr", "cat": "address-street-only", "at": [-79.86399, 40.44248], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny", "top": 5}
 {"q": "1529 Downer Hill Road, Montrose, PA 18801, USA", "cat": "address-google", "at": [-75.97806, 41.82404], "km": 0.3, "src": "openaddresses-pa", "county": "Susquehanna"}
 {"q": "75 Priscilla St, Allentown", "cat": "address", "at": [-75.45564, 40.59629], "km": 0.3, "src": "openaddresses-pa", "county": "Lehigh"}
@@ -331,7 +331,7 @@
 {"q": "104 magee run lane tidioute pa 16351", "cat": "address-typed", "at": [-79.34878, 41.7083], "km": 0.3, "src": "openaddresses-pa", "county": "Warren"}
 {"q": "460 Les Hughes Rd", "cat": "address-street-only", "at": [-77.26857, 40.73899], "km": 0.3, "src": "openaddresses-pa", "county": "Snyder", "top": 5}
 {"q": "854 Weber Drive, Lower Makefield Township, PA 19067, USA", "cat": "address-google", "at": [-74.82723, 40.21642], "km": 0.3, "src": "openaddresses-pa", "county": "Bucks"}
-{"q": "2445 Brownsville Rd, City Of Pittsburgh", "cat": "address", "at": [-79.98112, 40.38705], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "2445 Brownsville Rd, Pittsburgh", "cat": "address", "at": [-79.98112, 40.38705], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "1109 virginia ave johnstown cambria county pa 15906", "cat": "address-typed", "at": [-78.93682, 40.34132], "km": 0.3, "src": "openaddresses-pa", "county": "Cambria"}
 {"q": "3146 W Huntington Ln", "cat": "address-street-only", "at": [-75.22045, 40.72096], "km": 0.3, "src": "openaddresses-pa", "county": "Northampton", "top": 5}
 {"q": "403 Deerfield Road, Camp Hill, PA 17011, USA", "cat": "address-google", "at": [-76.88799, 40.22528], "km": 0.3, "src": "openaddresses-pa", "county": "Cumberland"}
@@ -348,7 +348,7 @@
 {"q": "212 Stonewall Way Unit 322", "cat": "address-street-only", "at": [-77.20319, 39.84038], "km": 0.3, "src": "openaddresses-pa", "county": "Adams", "top": 5}
 {"q": "811 South Humer Street, Enola, PA 17025, USA", "cat": "address-google", "at": [-76.93479, 40.27933], "km": 0.3, "src": "openaddresses-pa", "county": "Cumberland"}
 {"q": "1156 Sheep Hill Rd, North Coventry", "cat": "address", "at": [-75.67114, 40.22499], "km": 0.3, "src": "openaddresses-pa", "county": "Chester"}
-{"q": "7322 butler st city of pittsburgh pa 15206", "cat": "address-typed", "at": [-79.92055, 40.48766], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "7322 butler st pittsburgh pa 15206", "cat": "address-typed", "at": [-79.92055, 40.48766], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "411 Riverview Road", "cat": "address-street-only", "at": [-75.34064, 39.90943], "km": 0.3, "src": "openaddresses-pa", "county": "Delaware", "top": 5}
 {"q": "4 Court Dr, Downingtown, PA 19335, USA", "cat": "address-google", "at": [-75.72553, 39.99994], "km": 0.3, "src": "openaddresses-pa", "county": "Chester"}
 {"q": "5606 Sandra Dr, Bethel Park Municipality", "cat": "address", "at": [-80.00666, 40.34111], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
@@ -366,8 +366,8 @@
 {"q": "912 Parkview Rd, Moscow Borough", "cat": "address", "at": [-75.53742, 41.34349], "km": 0.3, "src": "openaddresses-pa", "county": "Lackawanna"}
 {"q": "227 greenwood dr pine township pa 15090", "cat": "address-typed", "at": [-80.04634, 40.65312], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "1011 Oak Street", "cat": "address-street-only", "at": [-80.09763, 40.02684], "km": 0.3, "src": "openaddresses-pa", "county": "Washington", "top": 5}
-{"q": "307 East End Ave, City Of Pittsburgh, PA 15221, USA", "cat": "address-google", "at": [-79.89462, 40.44455], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
-{"q": "4342 Centre Ave, City Of Pittsburgh", "cat": "address", "at": [-79.95621, 40.44976], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "307 East End Ave, Pittsburgh, PA 15221, USA", "cat": "address-google", "at": [-79.89462, 40.44455], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "4342 Centre Ave, Pittsburgh", "cat": "address", "at": [-79.95621, 40.44976], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "115 macek dr baldwin borough pa 15227", "cat": "address-typed", "at": [-79.96265, 40.35557], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "313 Plymouth St", "cat": "address-street-only", "at": [-80.02151, 40.43355], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny", "top": 5}
 {"q": "936 E Spruce St, Titusville, PA 16354, USA", "cat": "address-google", "at": [-79.65467, 41.63006], "km": 0.3, "src": "openaddresses-pa", "county": "Crawford"}
@@ -382,7 +382,7 @@
 {"q": "302 George St, Pen Argyl", "cat": "address", "at": [-75.25712, 40.86631], "km": 0.3, "src": "openaddresses-pa", "county": "Northampton"}
 {"q": "51 e wyoming st allentown pa 18103", "cat": "address-typed", "at": [-75.45128, 40.5931], "km": 0.3, "src": "openaddresses-pa", "county": "Lehigh"}
 {"q": "307 South Sporting Hill Road", "cat": "address-street-only", "at": [-76.97053, 40.23151], "km": 0.3, "src": "openaddresses-pa", "county": "Cumberland", "top": 5}
-{"q": "914 Chartiers Ave, City Of Pittsburgh, PA 15220, USA", "cat": "address-google", "at": [-80.03994, 40.44367], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "914 Chartiers Ave, Pittsburgh, PA 15220, USA", "cat": "address-google", "at": [-80.03994, 40.44367], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "1840 Farmstead Ln, Macungie", "cat": "address", "at": [-75.5481, 40.55021], "km": 0.3, "src": "openaddresses-pa", "county": "Lehigh"}
 {"q": "12 w 2 st boyertown pa 19512", "cat": "address-typed", "at": [-75.64235, 40.33217], "km": 0.3, "src": "openaddresses-pa", "county": "Berks"}
 {"q": "729 Monroe St", "cat": "address-street-only", "at": [-75.34287, 40.62591], "km": 0.3, "src": "openaddresses-pa", "county": "Northampton", "top": 5}
@@ -490,12 +490,12 @@
 {"q": "1006 Cedar St, Stroudsburg", "cat": "address", "at": [-75.20601, 41.01158], "km": 0.3, "src": "openaddresses-pa", "county": "Monroe"}
 {"q": "248 west mowry street chester pa 19013", "cat": "address-typed", "at": [-75.37355, 39.8616], "km": 0.3, "src": "openaddresses-pa", "county": "Delaware"}
 {"q": "241 West Main Street", "cat": "address-street-only", "at": [-79.92495, 40.20239], "km": 0.3, "src": "openaddresses-pa", "county": "Washington", "top": 5}
-{"q": "731 Eureka St, City Of Pittsburgh, PA 15210, USA", "cat": "address-google", "at": [-79.9945, 40.42387], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "731 Eureka St, Pittsburgh, PA 15210, USA", "cat": "address-google", "at": [-79.9945, 40.42387], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "17 S Brandywine Av, Modena", "cat": "address", "at": [-75.79962, 39.96089], "km": 0.3, "src": "openaddresses-pa", "county": "Chester"}
 {"q": "1840 supplee road lansdale pa 19446", "cat": "address-typed", "at": [-75.31758, 40.21773], "km": 0.3, "src": "openaddresses-pa", "county": "Montgomery"}
 {"q": "18825 Marshall Rd", "cat": "address-street-only", "at": [-80.15723, 41.51207], "km": 0.3, "src": "openaddresses-pa", "county": "Crawford", "top": 5}
 {"q": "1213 State Route 29, Springville, PA 18844, USA", "cat": "address-google", "at": [-75.93269, 41.66134], "km": 0.3, "src": "openaddresses-pa", "county": "Susquehanna"}
-{"q": "743 Richford St, City Of Duquesne", "cat": "address", "at": [-79.85801, 40.38095], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "743 Richford St, Duquesne", "cat": "address", "at": [-79.85801, 40.38095], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "434 west leamy avenue springfield pa 19064", "cat": "address-typed", "at": [-75.34305, 39.93218], "km": 0.3, "src": "openaddresses-pa", "county": "Delaware"}
 {"q": "1259 Benjamin Dr", "cat": "address-street-only", "at": [-75.71172, 39.8333], "km": 0.3, "src": "openaddresses-pa", "county": "Chester", "top": 5}
 {"q": "402 Chain Street, Norristown, PA 19401, USA", "cat": "address-google", "at": [-75.35051, 40.11839], "km": 0.3, "src": "openaddresses-pa", "county": "Montgomery"}
@@ -510,7 +510,7 @@
 {"q": "1628 North Hills Avenue, Willow Grove", "cat": "address", "at": [-75.13992, 40.14432], "km": 0.3, "src": "openaddresses-pa", "county": "Montgomery"}
 {"q": "13 rew bradford road rew pa 16744", "cat": "address-typed", "at": [-78.54111, 41.90369], "km": 0.3, "src": "openaddresses-pa", "county": "McKean"}
 {"q": "1724 Stag Run", "cat": "address-street-only", "at": [-75.53748, 41.1463], "km": 0.3, "src": "openaddresses-pa", "county": "Monroe", "top": 5}
-{"q": "848 Peralta St, City Of Pittsburgh, PA 15212, USA", "cat": "address-google", "at": [-79.99539, 40.45583], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "848 Peralta St, Pittsburgh, PA 15212, USA", "cat": "address-google", "at": [-79.99539, 40.45583], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "503 Marshall Drive, Millcreek Twp", "cat": "address", "at": [-80.16318, 42.10197], "km": 0.3, "src": "openaddresses-pa", "county": "Erie"}
 {"q": "441 east jefferson street media pa 19063", "cat": "address-typed", "at": [-75.38159, 39.91441], "km": 0.3, "src": "openaddresses-pa", "county": "Delaware"}
 {"q": "3514 Penn Ave", "cat": "address-street-only", "at": [-79.96439, 40.46392], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny", "top": 5}
@@ -523,14 +523,14 @@
 {"q": "1428 byrd dr easttown pa 19312", "cat": "address-typed", "at": [-75.45291, 40.02579], "km": 0.3, "src": "openaddresses-pa", "county": "Chester"}
 {"q": "1401 West 6th Street", "cat": "address-street-only", "at": [-75.37839, 39.84193], "km": 0.3, "src": "openaddresses-pa", "county": "Delaware", "top": 5}
 {"q": "549 North Sixth Street, Shamokin, PA 17872, USA", "cat": "address-google", "at": [-76.56017, 40.79024], "km": 0.3, "src": "openaddresses-pa", "county": "Northumberland"}
-{"q": "1520 Dagmar Ave, City Of Pittsburgh", "cat": "address", "at": [-80.02316, 40.41211], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "1520 Dagmar Ave, Pittsburgh", "cat": "address", "at": [-80.02316, 40.41211], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "124 lavender hill la new garden pa 19350", "cat": "address-typed", "at": [-75.77757, 39.79486], "km": 0.3, "src": "openaddresses-pa", "county": "Chester"}
 {"q": "141 E Eugene Ave", "cat": "address-street-only", "at": [-79.90064, 40.38617], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny", "top": 5}
 {"q": "15 Eileen Lane, Royersford, PA 19468, USA", "cat": "address-google", "at": [-75.51209, 40.23531], "km": 0.3, "src": "openaddresses-pa", "county": "Montgomery"}
 {"q": "121 Westchester Dr, Ohara Township", "cat": "address", "at": [-79.90546, 40.50222], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "320 w pine st selinsgrove pa 17870", "cat": "address-typed", "at": [-76.86733, 40.80001], "km": 0.3, "src": "openaddresses-pa", "county": "Snyder"}
 {"q": "40 Knight Rd", "cat": "address-street-only", "at": [-77.2319, 39.77824], "km": 0.3, "src": "openaddresses-pa", "county": "Adams", "top": 5}
-{"q": "2235 Bernard St, City Of Pittsburgh, PA 15234, USA", "cat": "address-google", "at": [-80.00474, 40.38595], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "2235 Bernard St, Pittsburgh, PA 15234, USA", "cat": "address-google", "at": [-80.00474, 40.38595], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "1182 Audubon Dr, South Abington Township", "cat": "address", "at": [-75.66898, 41.51992], "km": 0.3, "src": "openaddresses-pa", "county": "Lackawanna"}
 {"q": "3003 salisbury ct mccandless township pa 15090", "cat": "address-typed", "at": [-80.02929, 40.58983], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "2807 Marley La", "cat": "address-street-only", "at": [-75.53492, 40.14012], "km": 0.3, "src": "openaddresses-pa", "county": "Chester", "top": 5}
@@ -543,11 +543,11 @@
 {"q": "105 w 48 st reading pa 19606", "cat": "address-typed", "at": [-75.85884, 40.30368], "km": 0.3, "src": "openaddresses-pa", "county": "Berks"}
 {"q": "629 East Creamery Road", "cat": "address-street-only", "at": [-75.24353, 40.35378], "km": 0.3, "src": "openaddresses-pa", "county": "Bucks", "top": 5}
 {"q": "512 N 8th St, Allentown, PA 18102, USA", "cat": "address-google", "at": [-75.47735, 40.60895], "km": 0.3, "src": "openaddresses-pa", "county": "Lehigh"}
-{"q": "4705 5th Ave, City Of Pittsburgh", "cat": "address", "at": [-79.94669, 40.44742], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "4705 5th Ave, Pittsburgh", "cat": "address", "at": [-79.94669, 40.44742], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "5209 inlet drive north bensalem township pa 19020", "cat": "address-typed", "at": [-74.90881, 40.11353], "km": 0.3, "src": "openaddresses-pa", "county": "Bucks"}
 {"q": "216 Mathews Ave", "cat": "address-street-only", "at": [-79.99171, 40.41322], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny", "top": 5}
 {"q": "230 Hyeholde Dr, Moon Township, PA 15108, USA", "cat": "address-google", "at": [-80.20443, 40.50676], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
-{"q": "1304 Malden St, City Of Pittsburgh", "cat": "address", "at": [-80.03311, 40.4747], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "1304 Malden St, Pittsburgh", "cat": "address", "at": [-80.03311, 40.4747], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "1219 carlisle rd aspers pa 17304", "cat": "address-typed", "at": [-77.24454, 39.96646], "km": 0.3, "src": "openaddresses-pa", "county": "Adams"}
 {"q": "4479 N Sunset Dr", "cat": "address-street-only", "at": [-75.44539, 40.52556], "km": 0.3, "src": "openaddresses-pa", "county": "Lehigh", "top": 5}
 {"q": "330 Virginia Avenue, Havertown, PA 19083, USA", "cat": "address-google", "at": [-75.31334, 39.97854], "km": 0.3, "src": "openaddresses-pa", "county": "Delaware"}
@@ -556,7 +556,7 @@
 {"q": "107 Cherry Street", "cat": "address-street-only", "at": [-75.26678, 39.91553], "km": 0.3, "src": "openaddresses-pa", "county": "Delaware", "top": 5}
 {"q": "1402 Dayspring Dr, Allentown, PA 18106, USA", "cat": "address-google", "at": [-75.55263, 40.55668], "km": 0.3, "src": "openaddresses-pa", "county": "Lehigh"}
 {"q": "105 Westwing Alley, Springfield", "cat": "address", "at": [-75.3676, 39.9406], "km": 0.3, "src": "openaddresses-pa", "county": "Delaware"}
-{"q": "427 e carson st city of pittsburgh pa 15203", "cat": "address-typed", "at": [-79.99546, 40.42902], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "427 e carson st pittsburgh pa 15203", "cat": "address-typed", "at": [-79.99546, 40.42902], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "287 New Rd", "cat": "address-street-only", "at": [-78.64692, 40.46153], "km": 0.3, "src": "openaddresses-pa", "county": "Cambria", "top": 5}
 {"q": "885 E Ridge Rd, Middleburg, PA 17842, USA", "cat": "address-google", "at": [-76.98813, 40.82811], "km": 0.3, "src": "openaddresses-pa", "county": "Snyder"}
 {"q": "441 Gruber Road, Harleysville", "cat": "address", "at": [-75.37711, 40.28281], "km": 0.3, "src": "openaddresses-pa", "county": "Montgomery"}
@@ -584,7 +584,7 @@
 {"q": "427 Laurel Ridge Pa", "cat": "address-street-only", "at": [-75.90811, 39.88368], "km": 0.3, "src": "openaddresses-pa", "county": "Chester", "top": 5}
 {"q": "1639 Licking Creek Road, Port Royal, PA 17082, USA", "cat": "address-google", "at": [-77.56759, 40.52787], "km": 0.3, "src": "openaddresses-pa", "county": "Juniata"}
 {"q": "427 Hogestown Road, Mechanicsburg", "cat": "address", "at": [-77.03198, 40.22899], "km": 0.3, "src": "openaddresses-pa", "county": "Cumberland"}
-{"q": "2856 beechwood blvd city of pittsburgh pa 15217", "cat": "address-typed", "at": [-79.92021, 40.4232], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "2856 beechwood blvd pittsburgh pa 15217", "cat": "address-typed", "at": [-79.92021, 40.4232], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "4621 Cold Spring Creamery Road", "cat": "address-street-only", "at": [-75.10157, 40.34632], "km": 0.3, "src": "openaddresses-pa", "county": "Bucks", "top": 5}
 {"q": "22 Allander Dr, Duncannon, PA 17020, USA", "cat": "address-google", "at": [-77.03018, 40.35159], "km": 0.3, "src": "openaddresses-pa", "county": "Perry"}
 {"q": "42 Hunters Hollow, Glen Mills", "cat": "address", "at": [-75.52491, 39.86374], "km": 0.3, "src": "openaddresses-pa", "county": "Delaware"}
@@ -595,6 +595,6 @@
 {"q": "515 woodland dr sterling township pa 18463", "cat": "address-typed", "at": [-75.39221, 41.34233], "km": 0.3, "src": "openaddresses-pa", "county": "Wayne"}
 {"q": "1163 Old Farm Road", "cat": "address-street-only", "at": [-80.12802, 40.30213], "km": 0.3, "src": "openaddresses-pa", "county": "Washington", "top": 5}
 {"q": "176 Blackburn Dr, East Nottingham, PA 19362, USA", "cat": "address-google", "at": [-76.02766, 39.75716], "km": 0.3, "src": "openaddresses-pa", "county": "Chester"}
-{"q": "2129 Duquesne Ave, City Of McKeesport", "cat": "address", "at": [-79.84221, 40.3368], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
+{"q": "2129 Duquesne Ave, McKeesport", "cat": "address", "at": [-79.84221, 40.3368], "km": 0.3, "src": "openaddresses-pa", "county": "Allegheny"}
 {"q": "99 w thomas ave hellertown pa 18055", "cat": "address-typed", "at": [-75.34344, 40.58501], "km": 0.3, "src": "openaddresses-pa", "county": "Northampton"}
 {"q": "135 Lakeside Dr", "cat": "address-street-only", "at": [-80.06875, 40.76006], "km": 0.3, "src": "openaddresses-pa", "county": "Butler", "top": 5}

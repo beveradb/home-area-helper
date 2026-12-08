@@ -792,9 +792,50 @@ are judged on the first five). Floors in `thresholds.json` are two points under 
 <!-- states-scores:start (regenerated as states are published) -->
 | State | Queries | All | Google's shape | With town | Typed | Street only (first five) | ZIP | Town | Town, bare | Community | Community, bare |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| Alabama | 880 | **84%** | 80% | 80% | 75% | 79% | 100% | 94% | 96% | 92% | 100% |
+| Arizona | 880 | **82%** | 79% | 78% | 78% | 81% | 100% | 80% | 88% | 88% | 98% |
+| Arkansas | 880 | **85%** | 85% | 75% | 81% | 83% | 100% | 90% | 99% | 85% | 100% |
+| Colorado | 880 | **66%** | 56% | 56% | 53% | 51% | 100% | 92% | 99% | 80% | 92% |
 | Connecticut | 758 | **92%** | 96% | 95% | 91% | 90% | 100% | 84% | 100% | 75% | 85% |
 | Delaware | 796 | **89%** | 86% | 86% | 82% | 93% | 100% | 93% | 96% | 81% | 90% |
+| District of Columbia | 642 | **93%** | 95% | 94% | 82% | 97% | 100% | 100% | 100% | – | – |
+| Florida | 880 | **88%** | 89% | 84% | 91% | 89% | 100% | 85% | 94% | 75% | 85% |
+| Georgia | 880 | **80%** | 76% | 70% | 77% | 70% | 100% | 94% | 99% | 88% | 95% |
+| Idaho | 872 | **77%** | 72% | 67% | 61% | 69% | 100% | 96% | 100% | 94% | 100% |
+| Illinois | 880 | **89%** | 94% | 87% | 90% | 76% | 100% | 90% | 98% | 90% | 100% |
+| Indiana | 880 | **77%** | 73% | 65% | 74% | 60% | 100% | 96% | 99% | 82% | 98% |
+| Iowa | 880 | **82%** | 82% | 80% | 80% | 60% | 100% | 96% | 100% | 92% | 98% |
+| Kansas | 880 | **84%** | 81% | 79% | 85% | 69% | 100% | 90% | 100% | 88% | 95% |
+| Kentucky | 880 | **86%** | 85% | 81% | 89% | 70% | 100% | 99% | 100% | 88% | 100% |
+| Louisiana | 880 | **82%** | 81% | 70% | 78% | 77% | 100% | 99% | 100% | 65% | 88% |
+| Maine | 766 | **92%** | 96% | 91% | 89% | 92% | 100% | 74% | 83% | 90% | 95% |
+| Maryland | 880 | **90%** | 87% | 81% | 84% | 92% | 100% | 98% | 100% | 90% | 100% |
+| Massachusetts | 836 | **94%** | 98% | 97% | 91% | 86% | 100% | 95% | 100% | 90% | 98% |
+| Michigan | 880 | **71%** | 77% | 66% | 42% | 50% | 100% | 98% | 100% | 85% | 95% |
+| Minnesota | 880 | **76%** | 74% | 70% | 69% | 65% | 100% | 92% | 98% | 75% | 85% |
+| Mississippi | 880 | **81%** | 73% | 73% | 73% | 73% | 100% | 96% | 100% | 90% | 100% |
+| Missouri | 880 | **86%** | 91% | 85% | 84% | 75% | 100% | 92% | 98% | 80% | 82% |
+| Montana | 880 | **74%** | – | – | – | 63% | 100% | 98% | 100% | 85% | 95% |
+| Nebraska | 880 | **89%** | 85% | 80% | 86% | 93% | 100% | 94% | 100% | 85% | 98% |
+| Nevada | 756 | **67%** | 61% | 59% | 58% | 68% | 100% | 61% | 89% | 75% | 92% |
+| New Hampshire | 746 | **71%** | – | – | – | 65% | 100% | 85% | 85% | 90% | 92% |
+| New Jersey | 860 | **82%** | 83% | 78% | 78% | 67% | 100% | 93% | 96% | 90% | 100% |
+| New Mexico | 880 | **54%** | 37% | 35% | 35% | 42% | 100% | 85% | 96% | 72% | 88% |
+| North Dakota | 880 | **74%** | 70% | 65% | 75% | 43% | 100% | 96% | 99% | 98% | 98% |
+| Ohio | 880 | **61%** | 51% | 47% | 44% | 39% | 100% | 96% | 100% | 80% | 98% |
+| Oklahoma | 880 | **83%** | 81% | 73% | 75% | 82% | 100% | 95% | 99% | 78% | 90% |
+| Oregon | 880 | **79%** | 74% | 73% | 68% | 67% | 100% | 99% | 100% | 82% | 90% |
+| Pennsylvania | 830 | **72%** | 69% | 69% | 67% | 48% | 100% | 96% | 98% | 78% | 95% |
+| Rhode Island | 710 | **84%** | 85% | 72% | 85% | 89% | 100% | 100% | 100% | 85% | 89% |
+| South Dakota | 880 | **89%** | 85% | 87% | 85% | 81% | 100% | 99% | 100% | 98% | 98% |
+| Tennessee | 880 | **84%** | 81% | 78% | 79% | 77% | 100% | 94% | 99% | 85% | 92% |
+| Utah | 880 | **78%** | 81% | 80% | 81% | 42% | 100% | 91% | 98% | 70% | 95% |
 | Vermont | 800 | **96%** | 95% | 93% | 95% | 99% | 100% | 98% | 100% | 92% | 92% |
+| Virginia | 682 | **88%** | 87% | 83% | 83% | 81% | 100% | 91% | 95% | 92% | 95% |
+| Washington | 880 | **84%** | 82% | 79% | 75% | 79% | 100% | 96% | 99% | 80% | 92% |
+| West Virginia | 880 | **69%** | 58% | 54% | 59% | 53% | 100% | 95% | 99% | 98% | 100% |
+| Wisconsin | 880 | **67%** | 52% | 65% | 57% | 39% | 100% | 94% | 98% | 90% | 95% |
+| Wyoming | 880 | **90%** | 87% | 88% | 84% | 91% | 100% | 96% | 99% | 88% | 95% |
 <!-- states-scores:end -->
 
 What the numbers say. States whose addresses are well mapped in OpenStreetMap (Vermont, whose
@@ -808,9 +849,21 @@ are in the index the reference sets score far higher; they are not answer keys.
 Found while measuring, and fixed for every state: a town over the state line typed with its state
 ("Valdosta, GA" from Florida, "Cheyenne, WY" from Colorado) found nothing, because Georgia's and
 Wyoming's extracts don't hold their own boundary whole (`DATA-SOURCES.md`, "Geofabrik state
-extracts"). Known and not fixed: a university whose name is on several sites can list a satellite
+extracts"). Alabama's first build reused a merged extract left by an earlier failed attempt from before that
+fix: `hah validate` now checks that every state a region is built from is among its admin areas
+(`check_neighbours`). Known and not fixed: "Kansas City, KS" from Missouri finds
+Kansas City University first (the state's name is inside the town's); a university whose name is on several sites can list a satellite
 first ("University of Vermont" finds its Newport site before the campus), so those named cases are
 judged on the first five.
+
+Wisconsin's rural addresses use grid numbers ("W2420 Fox Coulee Road", "N56W12345 Silver Spring
+Drive") and the address search read none of them as a house number: 242 of its 600 address cases
+came back empty. `HOUSE_NUMBER` in `geocode.ts` now takes a compass letter and three or more
+digits (so never a London postcode district); Wisconsin went from 61% to 67% first right, with
+the street found where the number isn't mapped. The live corpora of Great Britain, the
+Netherlands, Texas, New York and South Carolina scored the same with the change (87, 96, 72, 92,
+90). New Mexico is the lowest (54%): its held-out counties, Mora and Rio Arriba, are county roads
+with no house numbers in OpenStreetMap or the Census ranges.
 
 Not measured: driving (no US reference isochrones), and public transport against TravelTime
 (December's 100 hits were spent on 2026-12-06; `traveltime` is refused by the guard until January).

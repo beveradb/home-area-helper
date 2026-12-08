@@ -1,0 +1,600 @@
+{"q": "149 N 1st Ave, Clearwater, KS 67026, USA", "cat": "address-google", "at": [-97.50114, 37.5063], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "26400 W 106th Ter, Olathe", "cat": "address", "at": [-94.89185, 38.93581], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "10952 bradshaw st overland park ks 66210", "cat": "address-typed", "at": [-94.73595, 38.93013], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "708 Southwest Blvd", "cat": "address-street-only", "at": [-96.13854, 38.13171], "km": 0.3, "src": "openaddresses-ks", "county": "Greenwood", "top": 5}
+{"q": "1719 S Dodge Ave, Wichita, KS 67213, USA", "cat": "address-google", "at": [-97.35518, 37.6636], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "1221 N Kokomo Ave, Derby", "cat": "address", "at": [-97.2682, 37.55768], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "1653 hawk rd yates center ks 66783", "cat": "address-typed", "at": [-95.82056, 37.96036], "km": 0.3, "src": "openaddresses-ks", "county": "Woodson"}
+{"q": "7401 Sw 26th Ct", "cat": "address-street-only", "at": [-95.79388, 39.01881], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee", "top": 5}
+{"q": "1838 W Pawnee Ave, Wichita, KS 67213, USA", "cat": "address-google", "at": [-97.36207, 37.65165], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "1501 10th Ln, Chanute", "cat": "address", "at": [-95.47284, 37.67083], "km": 0.3, "src": "openaddresses-ks", "county": "Neosho"}
+{"q": "10711 lakeside dr manhattan ks 66503", "cat": "address-typed", "at": [-96.70158, 39.36493], "km": 0.3, "src": "openaddresses-ks", "county": "Riley"}
+{"q": "203 E 16th St", "cat": "address-street-only", "at": [-99.09699, 38.19079], "km": 0.3, "src": "openaddresses-ks", "county": "Pawnee", "top": 5}
+{"q": "622 N 8th St, Garden City, KS 67846, USA", "cat": "address-google", "at": [-100.87483, 37.97131], "km": 0.3, "src": "openaddresses-ks", "county": "Finney"}
+{"q": "17213 Nieman Rd, Overland Park", "cat": "address", "at": [-94.71317, 38.81415], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "14115 college blvd olathe ks 66215", "cat": "address-typed", "at": [-94.7495, 38.9267], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "633 E Ash St", "cat": "address-street-only", "at": [-97.6013, 38.84304], "km": 0.3, "src": "openaddresses-ks", "county": "Saline", "top": 5}
+{"q": "415 N Vermont Ave, Columbus, KS 66725, USA", "cat": "address-google", "at": [-94.84795, 37.17458], "km": 0.3, "src": "openaddresses-ks", "county": "Cherokee"}
+{"q": "1509 E Denker St, Wichita", "cat": "address", "at": [-97.31993, 37.64391], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "222 n osage st nortonville ks 66060", "cat": "address-typed", "at": [-95.32873, 39.41931], "km": 0.3, "src": "openaddresses-ks", "county": "Jefferson"}
+{"q": "113 W North Front St", "cat": "address-street-only", "at": [-101.75227, 38.89461], "km": 0.3, "src": "openaddresses-ks", "county": "Wallace", "top": 5}
+{"q": "704 S Sycamore, Ottawa, KS 66067, USA", "cat": "address-google", "at": [-95.26067, 38.60826], "km": 0.3, "src": "openaddresses-ks", "county": "Franklin"}
+{"q": "5959 Dearborn St, Mission", "cat": "address", "at": [-94.65447, 39.02054], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "16004 20 rd cimarron ks 67835", "cat": "address-typed", "at": [-100.30444, 37.78067], "km": 0.3, "src": "openaddresses-ks", "county": "Gray"}
+{"q": "4608 E Vesta Dr", "cat": "address-street-only", "at": [-97.2826, 37.71476], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "2143 Susank Rd, Hoisington, KS 67544, USA", "cat": "address-google", "at": [-98.77554, 38.67348], "km": 0.3, "src": "openaddresses-ks", "county": "Barton"}
+{"q": "1964 S Longford Ct, Wichita", "cat": "address", "at": [-97.23297, 37.65883], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "423 w 2nd st larned ks 67550", "cat": "address-typed", "at": [-99.10347, 38.17509], "km": 0.3, "src": "openaddresses-ks", "county": "Pawnee"}
+{"q": "8305 Outlook Ln", "cat": "address-street-only", "at": [-94.65275, 38.97806], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson", "top": 5}
+{"q": "4305 E Lincoln St, Wichita, KS 67218, USA", "cat": "address-google", "at": [-97.28607, 37.67168], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "470 S Main St, Hoisington", "cat": "address", "at": [-98.77614, 38.50886], "km": 0.3, "src": "openaddresses-ks", "county": "Barton"}
+{"q": "6217 w 158th ter overland park ks 66223", "cat": "address-typed", "at": [-94.66174, 38.84139], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "1330 S 183rd St W", "cat": "address-street-only", "at": [-97.55223, 37.66895], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "531 Elm St, Mound City, KS 66056, USA", "cat": "address-google", "at": [-94.81468, 38.14472], "km": 0.3, "src": "openaddresses-ks", "county": "Linn"}
+{"q": "14106 W 107th St, Lenexa", "cat": "address", "at": [-94.74983, 38.93488], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "2444 s ellis ave wichita ks 67216", "cat": "address-typed", "at": [-97.32005, 37.64853], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "2215 N Jeanette Ave", "cat": "address-street-only", "at": [-97.34852, 37.72308], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "603 W Warner St, Syracuse, KS 67878, USA", "cat": "address-google", "at": [-101.75748, 37.98635], "km": 0.3, "src": "openaddresses-ks", "county": "Hamilton"}
+{"q": "12526 E Central Ave, Wichita", "cat": "address", "at": [-97.19211, 37.69532], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "1621 syracuse ave goodland ks 67735", "cat": "address-typed", "at": [-101.72025, 39.34198], "km": 0.3, "src": "openaddresses-ks", "county": "Sherman"}
+{"q": "865 N Evergreen St", "cat": "address-street-only", "at": [-94.91062, 38.82525], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson", "top": 5}
+{"q": "1126 Lincoln Ave, Baxter Springs, KS 66713, USA", "cat": "address-google", "at": [-94.73758, 37.0242], "km": 0.3, "src": "openaddresses-ks", "county": "Cherokee"}
+{"q": "731 Road 60, Olpe", "cat": "address", "at": [-96.24116, 38.24517], "km": 0.3, "src": "openaddresses-ks", "county": "Lyon"}
+{"q": "10108 w 54th st merriam ks 66203", "cat": "address-typed", "at": [-94.70372, 39.03155], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "607 Custer St", "cat": "address-street-only", "at": [-100.22977, 37.65177], "km": 0.3, "src": "openaddresses-ks", "county": "Gray", "top": 5}
+{"q": "3232 N 8th St, Arkansas City, KS 67005, USA", "cat": "address-google", "at": [-97.04912, 37.09747], "km": 0.3, "src": "openaddresses-ks", "county": "Cowley"}
+{"q": "1290 96th Rd, Seneca", "cat": "address", "at": [-96.01634, 39.73963], "km": 0.3, "src": "openaddresses-ks", "county": "Nemaha"}
+{"q": "5929 e 45th st n bel aire ks 67220", "cat": "address-typed", "at": [-97.2672, 37.76591], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "502 E 2nd St", "cat": "address-street-only", "at": [-98.22584, 38.72741], "km": 0.3, "src": "openaddresses-ks", "county": "Ellsworth", "top": 5}
+{"q": "5413 E Polo Dr, Wichita, KS 67208, USA", "cat": "address-google", "at": [-97.27298, 37.70565], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "1838 Road E, Emporia", "cat": "address", "at": [-96.27681, 38.42652], "km": 0.3, "src": "openaddresses-ks", "county": "Lyon"}
+{"q": "16870 w 93rd pl lenexa ks 66219", "cat": "address-typed", "at": [-94.78161, 38.95881], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "1761 E Lakeland Dr", "cat": "address-street-only", "at": [-96.82828, 37.83601], "km": 0.3, "src": "openaddresses-ks", "county": "Butler", "top": 5}
+{"q": "3926 N Sweet Bay St, Wichita, KS 67226, USA", "cat": "address-google", "at": [-97.25059, 37.75458], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "320 Highland Rd, Lansing", "cat": "address", "at": [-94.90846, 39.25984], "km": 0.3, "src": "openaddresses-ks", "county": "Leavenworth"}
+{"q": "122 w rogers st bentley ks 67016", "cat": "address-typed", "at": [-97.51742, 37.88914], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "401 S Westview Dr", "cat": "address-street-only", "at": [-97.26458, 37.5404], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "126 Hwy 99, Admire, KS 66830, USA", "cat": "address-google", "at": [-96.0968, 38.63833], "km": 0.3, "src": "openaddresses-ks", "county": "Lyon"}
+{"q": "1321 E 21st Ter, Lawrence", "cat": "address", "at": [-95.21968, 38.9455], "km": 0.3, "src": "openaddresses-ks", "county": "Douglas"}
+{"q": "1488 old us 50 hwy williamsburg ks 66095", "cat": "address-typed", "at": [-95.37981, 38.51457], "km": 0.3, "src": "openaddresses-ks", "county": "Franklin"}
+{"q": "1752 S Fern Ave", "cat": "address-street-only", "at": [-97.35828, 37.66277], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "15774 Horton St, Overland Park, KS 66223, USA", "cat": "address-google", "at": [-94.6602, 38.84268], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "2102 Pioneer Rd, Garden City", "cat": "address", "at": [-100.84643, 37.9958], "km": 0.3, "src": "openaddresses-ks", "county": "Finney"}
+{"q": "23706 w 53rd pl shawnee ks 66226", "cat": "address-typed", "at": [-94.86106, 39.03167], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "1568 Fauna Rd", "cat": "address-street-only", "at": [-95.86641, 38.25325], "km": 0.3, "src": "openaddresses-ks", "county": "Coffey", "top": 5}
+{"q": "503 E Burns St, Walnut, KS 66780, USA", "cat": "address-google", "at": [-95.07068, 37.60064], "km": 0.3, "src": "openaddresses-ks", "county": "Crawford"}
+{"q": "122 E 2 St, Frankfort", "cat": "address", "at": [-96.4176, 39.7024], "km": 0.3, "src": "openaddresses-ks", "county": "Marshall"}
+{"q": "1528 e prairie hill st park city ks 67219", "cat": "address-typed", "at": [-97.31896, 37.78973], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "13925 S Summit St", "cat": "address-street-only", "at": [-94.74291, 38.87589], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson", "top": 5}
+{"q": "2160 Hwy 56, Lyons, KS 67554, USA", "cat": "address-google", "at": [-98.09908, 38.37649], "km": 0.3, "src": "openaddresses-ks", "county": "Rice"}
+{"q": "1835 N Woodrow Ct, Wichita", "cat": "address", "at": [-97.36051, 37.71648], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "17001 hayes st overland park ks 66085", "cat": "address-typed", "at": [-94.69281, 38.81942], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "5506 Sw Chapella St", "cat": "address-street-only", "at": [-95.74874, 39.00763], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee", "top": 5}
+{"q": "8348 Lowell Ave, Overland Park, KS 66212, USA", "cat": "address-google", "at": [-94.67759, 38.97651], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "709 W 10th Ave, Hutchinson", "cat": "address", "at": [-97.94449, 38.06366], "km": 0.3, "src": "openaddresses-ks", "county": "Reno"}
+{"q": "934 n poplar ottawa ks 66067", "cat": "address-typed", "at": [-95.26326, 38.63008], "km": 0.3, "src": "openaddresses-ks", "county": "Franklin"}
+{"q": "412 E 7th St", "cat": "address-street-only", "at": [-97.10162, 38.17225], "km": 0.3, "src": "openaddresses-ks", "county": "Marion", "top": 5}
+{"q": "13210 E Mount Vernon Rd, Wichita, KS 67230, USA", "cat": "address-google", "at": [-97.18402, 37.65732], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "11928 W Bella Vista Cir, Wichita", "cat": "address", "at": [-97.48074, 37.71744], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "500 w main st valley center ks 67147", "cat": "address-typed", "at": [-97.37752, 37.83258], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "242 N Water St", "cat": "address-street-only", "at": [-95.13062, 38.36932], "km": 0.3, "src": "openaddresses-ks", "county": "Anderson", "top": 5}
+{"q": "1421 N Topeka Ave, Wichita, KS 67214, USA", "cat": "address-google", "at": [-97.33457, 37.70878], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "1201 Se Locust St, Topeka", "cat": "address", "at": [-95.65757, 39.04064], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "16448 w 159th ter olathe ks 66062", "cat": "address-typed", "at": [-94.77657, 38.83955], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "8701 N Wheat State Rd", "cat": "address-street-only", "at": [-97.6859, 38.14856], "km": 0.3, "src": "openaddresses-ks", "county": "Harvey", "top": 5}
+{"q": "2884 Maple St, Fall River, KS 67047, USA", "cat": "address-google", "at": [-95.92679, 37.6188], "km": 0.3, "src": "openaddresses-ks", "county": "Wilson"}
+{"q": "8411 W 150th St, Overland Park", "cat": "address", "at": [-94.68453, 38.85721], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "909 n maize rd 730 wichita ks 67212", "cat": "address-typed", "at": [-97.46538, 37.69689], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "1625 W K31 Hwy", "cat": "address-street-only", "at": [-95.71763, 38.63676], "km": 0.3, "src": "openaddresses-ks", "county": "Osage", "top": 5}
+{"q": "8809 W 124th Ter, Overland Park, KS 66213, USA", "cat": "address-google", "at": [-94.68905, 38.90192], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "116 W 6th Ave, Hutchinson", "cat": "address", "at": [-97.93453, 38.05986], "km": 0.3, "src": "openaddresses-ks", "county": "Reno"}
+{"q": "101 candle light dr mound city ks 66056", "cat": "address-typed", "at": [-94.8752, 38.20228], "km": 0.3, "src": "openaddresses-ks", "county": "Linn"}
+{"q": "2209 Prairie Glen Pl", "cat": "address-street-only", "at": [-96.56145, 39.20628], "km": 0.3, "src": "openaddresses-ks", "county": "Riley", "top": 5}
+{"q": "1913 N Waco Ave, Wichita, KS 67203, USA", "cat": "address-google", "at": [-97.34237, 37.71755], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "4515 Quail Run Rd, Winfield", "cat": "address", "at": [-96.99908, 37.20459], "km": 0.3, "src": "openaddresses-ks", "county": "Cowley"}
+{"q": "931 highway 56 hillsboro ks 67063", "cat": "address-typed", "at": [-97.21857, 38.36165], "km": 0.3, "src": "openaddresses-ks", "county": "Marion"}
+{"q": "3313 Se Bryant St", "cat": "address-street-only", "at": [-95.67166, 39.00742], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee", "top": 5}
+{"q": "4334 Sw 17th Ter, Topeka, KS 66604, USA", "cat": "address-google", "at": [-95.72997, 39.03588], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "406 N Oak St, Johnson", "cat": "address", "at": [-101.74417, 37.57422], "km": 0.3, "src": "openaddresses-ks", "county": "Stanton"}
+{"q": "11209 w 77th st shawnee ks 66214", "cat": "address-typed", "at": [-94.71599, 38.9886], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "3960 Us Highway 283", "cat": "address-street-only", "at": [-99.84388, 39.56251], "km": 0.3, "src": "openaddresses-ks", "county": "Graham", "top": 5}
+{"q": "1022 E Cottage Creek Cir, Gardner, KS 66030, USA", "cat": "address-google", "at": [-94.9022, 38.80278], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "106 Nw Us 24 Hwy, Topeka", "cat": "address", "at": [-95.66087, 39.09176], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "8840 332nd rd arkansas city ks 67005", "cat": "address-typed", "at": [-97.0032, 36.99929], "km": 0.3, "src": "openaddresses-ks", "county": "Cowley"}
+{"q": "109 W 2nd St", "cat": "address-street-only", "at": [-94.87913, 38.57646], "km": 0.3, "src": "openaddresses-ks", "county": "Miami", "top": 5}
+{"q": "1607 S 8th St, Atchison, KS 66002, USA", "cat": "address-google", "at": [-95.12323, 39.54321], "km": 0.3, "src": "openaddresses-ks", "county": "Atchison"}
+{"q": "2009A Road 31, Fredonia", "cat": "address", "at": [-95.98292, 37.57493], "km": 0.3, "src": "openaddresses-ks", "county": "Elk"}
+{"q": "7272 e 37th st n wichita ks 67226", "cat": "address-typed", "at": [-97.25338, 37.75377], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "7409 23 Rd", "cat": "address-street-only", "at": [-100.26412, 37.90691], "km": 0.3, "src": "openaddresses-ks", "county": "Gray", "top": 5}
+{"q": "5 S Mulberry St, Apt B, Louisburg, KS 66053, USA", "cat": "address-google", "at": [-94.68199, 38.6205], "km": 0.3, "src": "openaddresses-ks", "county": "Miami"}
+{"q": "17483 W 158th St, Olathe", "cat": "address", "at": [-94.78851, 38.84246], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "2272 e 349th st melvern ks 66510", "cat": "address-typed", "at": [-95.62999, 38.43614], "km": 0.3, "src": "openaddresses-ks", "county": "Osage"}
+{"q": "206 E Jefferson St", "cat": "address-street-only", "at": [-94.70286, 37.40003], "km": 0.3, "src": "openaddresses-ks", "county": "Crawford", "top": 5}
+{"q": "160 Quivira Rd, Cedar Vale, KS 67024, USA", "cat": "address-google", "at": [-96.51629, 37.23379], "km": 0.3, "src": "openaddresses-ks", "county": "Chautauqua"}
+{"q": "7818 W Quail Ln, Wichita", "cat": "address", "at": [-97.43354, 37.69578], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "4021 e mount vernon rd wichita ks 67218", "cat": "address-typed", "at": [-97.28892, 37.65708], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "1926 Ks Hwy 177", "cat": "address-street-only", "at": [-96.50032, 38.60482], "km": 0.3, "src": "openaddresses-ks", "county": "Morris", "top": 5}
+{"q": "2021 W 27th Ter, Lawrence, KS 66046, USA", "cat": "address-google", "at": [-95.2592, 38.93277], "km": 0.3, "src": "openaddresses-ks", "county": "Douglas"}
+{"q": "1955 Kerr Drive, Manhattan", "cat": "address", "at": [-96.58872, 39.19855], "km": 0.3, "src": "openaddresses-ks", "county": "Riley"}
+{"q": "623 n sycamore st ottawa ks 66067", "cat": "address-typed", "at": [-95.25976, 38.62536], "km": 0.3, "src": "openaddresses-ks", "county": "Franklin"}
+{"q": "12362 Craig St", "cat": "address-street-only", "at": [-94.67742, 38.90414], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson", "top": 5}
+{"q": "17 Morningside Rd, South Hutchinson, KS 67505, USA", "cat": "address-google", "at": [-97.96057, 38.03097], "km": 0.3, "src": "openaddresses-ks", "county": "Reno"}
+{"q": "3302 W 17th St N, Wichita", "cat": "address", "at": [-97.381, 37.71608], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "800 merrily dr salina ks 67401", "cat": "address-typed", "at": [-97.62, 38.78433], "km": 0.3, "src": "openaddresses-ks", "county": "Saline"}
+{"q": "5669 E Bristol St", "cat": "address-street-only", "at": [-97.27142, 37.77973], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "174 Terrace Trail West St, Lake Quivira, KS 66217, USA", "cat": "address-google", "at": [-94.77957, 39.04074], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "10008 Century Ln, Lenexa", "cat": "address", "at": [-94.73158, 38.94727], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "9950 w 87th ter overland park ks 66212", "cat": "address-typed", "at": [-94.70133, 38.97035], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "759 Highland Ave", "cat": "address-street-only", "at": [-97.6107, 38.82504], "km": 0.3, "src": "openaddresses-ks", "county": "Saline", "top": 5}
+{"q": "2521 W 30th St S, Wichita, KS 67217, USA", "cat": "address-google", "at": [-97.37176, 37.63867], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "8825 Lenexa Dr, Overland Park", "cat": "address", "at": [-94.72147, 38.96733], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "839 n crestline ave wichita ks 67212", "cat": "address-typed", "at": [-97.46013, 37.69732], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "17454 2000 Rd", "cat": "address-street-only", "at": [-95.66088, 37.66332], "km": 0.3, "src": "openaddresses-ks", "county": "Wilson", "top": 5}
+{"q": "111 E Oak St, Morrowville, KS 66958, USA", "cat": "address-google", "at": [-97.17187, 39.84457], "km": 0.3, "src": "openaddresses-ks", "county": "Washington"}
+{"q": "945 E 3rd St, Russell", "cat": "address", "at": [-98.84577, 38.8886], "km": 0.3, "src": "openaddresses-ks", "county": "Russell"}
+{"q": "9115 somerset dr overland park ks 66207", "cat": "address-typed", "at": [-94.64994, 38.96348], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "4916 Parkway Dr", "cat": "address-street-only", "at": [-94.92525, 39.26951], "km": 0.3, "src": "openaddresses-ks", "county": "Leavenworth", "top": 5}
+{"q": "2225 W Rose Ln, Ulysses, KS 67880, USA", "cat": "address-google", "at": [-101.38571, 37.57819], "km": 0.3, "src": "openaddresses-ks", "county": "Grant"}
+{"q": "13830 Us 59 Hwy, Erie", "cat": "address", "at": [-95.25208, 37.56999], "km": 0.3, "src": "openaddresses-ks", "county": "Neosho"}
+{"q": "1315 e crowley st wichita ks 67216", "cat": "address-typed", "at": [-97.32151, 37.63701], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "2041 N Burns Ave", "cat": "address-street-only", "at": [-97.35091, 37.72004], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "2656 Moundview Dr, Lawrence, KS 66049, USA", "cat": "address-google", "at": [-95.2693, 38.96946], "km": 0.3, "src": "openaddresses-ks", "county": "Douglas"}
+{"q": "321 Se Pinecrest Dr, Topeka", "cat": "address", "at": [-95.67506, 39.00354], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "5501 9th st great bend ks 67530", "cat": "address-typed", "at": [-98.80808, 38.35923], "km": 0.3, "src": "openaddresses-ks", "county": "Barton"}
+{"q": "7503 Flint St", "cat": "address-street-only", "at": [-94.71869, 38.99241], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson", "top": 5}
+{"q": "825 Scott Ave, Salina, KS 67401, USA", "cat": "address-google", "at": [-97.59807, 38.78784], "km": 0.3, "src": "openaddresses-ks", "county": "Saline"}
+{"q": "21635 W Wilson St, Spring Hill", "cat": "address", "at": [-94.83617, 38.74396], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "519 main st larned ks 67550", "cat": "address-typed", "at": [-99.10008, 38.17924], "km": 0.3, "src": "openaddresses-ks", "county": "Pawnee"}
+{"q": "1107 E Kaskaskia St", "cat": "address-street-only", "at": [-94.86228, 38.57209], "km": 0.3, "src": "openaddresses-ks", "county": "Miami", "top": 5}
+{"q": "5419 Cr 2100, Elk City, KS 67344, USA", "cat": "address-google", "at": [-95.87443, 37.3019], "km": 0.3, "src": "openaddresses-ks", "county": "Montgomery"}
+{"q": "1004 Colorado St, Manhattan", "cat": "address", "at": [-96.57214, 39.1765], "km": 0.3, "src": "openaddresses-ks", "county": "Riley"}
+{"q": "12709 w 110th ter overland park ks 66210", "cat": "address-typed", "at": [-94.7353, 38.92782], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "1600 Haskell Ave", "cat": "address-street-only", "at": [-95.22135, 38.95318], "km": 0.3, "src": "openaddresses-ks", "county": "Douglas", "top": 5}
+{"q": "1511 1400 St, Iola, KS 66749, USA", "cat": "address-google", "at": [-95.40865, 37.95233], "km": 0.3, "src": "openaddresses-ks", "county": "Allen"}
+{"q": "224 N Pennsylvania Ave, Wichita", "cat": "address", "at": [-97.31811, 37.68875], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "16519 glenwood st stilwell ks 66085", "cat": "address-typed", "at": [-94.66522, 38.82885], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "1370 N Walnut St", "cat": "address-street-only", "at": [-97.6692, 38.38511], "km": 0.3, "src": "openaddresses-ks", "county": "McPherson", "top": 5}
+{"q": "2343 10000 Rd, Oswego, KS 67356, USA", "cat": "address-google", "at": [-95.11427, 37.13495], "km": 0.3, "src": "openaddresses-ks", "county": "Labette"}
+{"q": "3978 W Longleaf St, Wichita", "cat": "address", "at": [-97.38941, 37.73876], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "834 w 4th st cherryvale ks 67335", "cat": "address-typed", "at": [-95.56421, 37.26809], "km": 0.3, "src": "openaddresses-ks", "county": "Montgomery"}
+{"q": "9427 Wenonga Rd", "cat": "address-street-only", "at": [-94.62503, 38.95717], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson", "top": 5}
+{"q": "1626 Road 310, Admire, KS 66830, USA", "cat": "address-google", "at": [-96.07433, 38.60809], "km": 0.3, "src": "openaddresses-ks", "county": "Lyon"}
+{"q": "14120 Barton St, Overland Park", "cat": "address", "at": [-94.71548, 38.86994], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "2064 iris rd lebo ks 66856", "cat": "address-typed", "at": [-95.80334, 38.32646], "km": 0.3, "src": "openaddresses-ks", "county": "Coffey"}
+{"q": "321 Ne Monhollon Dr", "cat": "address-street-only", "at": [-95.64739, 39.14211], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee", "top": 5}
+{"q": "1141 Sw Cambridge Ave, Topeka, KS 66604, USA", "cat": "address-google", "at": [-95.72267, 39.0479], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "14624 Wedd St, Overland Park", "cat": "address", "at": [-94.70325, 38.86105], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "108 timbercreek cir lansing ks 66043", "cat": "address-typed", "at": [-94.89367, 39.2604], "km": 0.3, "src": "openaddresses-ks", "county": "Leavenworth"}
+{"q": "2928 S Rutan St", "cat": "address-street-only", "at": [-97.296, 37.63822], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "10105 E Stafford St, Wichita, KS 67207, USA", "cat": "address-google", "at": [-97.22009, 37.6504], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "638 Road 29A, Longton", "cat": "address", "at": [-96.00615, 37.37699], "km": 0.3, "src": "openaddresses-ks", "county": "Elk"}
+{"q": "1682 st joseph st catharine ks 67627", "cat": "address-typed", "at": [-99.21645, 38.92846], "km": 0.3, "src": "openaddresses-ks", "county": "Ellis"}
+{"q": "16438 Finney Rd", "cat": "address-street-only", "at": [-95.87008, 37.60956], "km": 0.3, "src": "openaddresses-ks", "county": "Wilson", "top": 5}
+{"q": "121 Westhaven, Meade, KS 67864, USA", "cat": "address-google", "at": [-100.34653, 37.2874], "km": 0.3, "src": "openaddresses-ks", "county": "Meade"}
+{"q": "1557 S Gold St, Wichita", "cat": "address", "at": [-97.34471, 37.66457], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "430 s prospect ave clearwater ks 67026", "cat": "address-typed", "at": [-97.5017, 37.49864], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "1101 Lowry St", "cat": "address-street-only", "at": [-97.00373, 37.23809], "km": 0.3, "src": "openaddresses-ks", "county": "Cowley", "top": 5}
+{"q": "17280 158th St, Basehor, KS 66007, USA", "cat": "address-google", "at": [-94.9455, 39.08969], "km": 0.3, "src": "openaddresses-ks", "county": "Leavenworth"}
+{"q": "310 S Broad St, Toronto", "cat": "address", "at": [-95.94977, 37.79569], "km": 0.3, "src": "openaddresses-ks", "county": "Woodson"}
+{"q": "3001 briaroak road manhattan ks 66503", "cat": "address-typed", "at": [-96.61371, 39.18366], "km": 0.3, "src": "openaddresses-ks", "county": "Riley"}
+{"q": "203 Burnham Loop", "cat": "address-street-only", "at": [-94.91871, 39.33712], "km": 0.3, "src": "openaddresses-ks", "county": "Leavenworth", "top": 5}
+{"q": "219 S Magnolia Ave, Columbus, KS 66725, USA", "cat": "address-google", "at": [-94.83628, 37.16875], "km": 0.3, "src": "openaddresses-ks", "county": "Cherokee"}
+{"q": "4801 N Willow Lake Rd, Burrton", "cat": "address", "at": [-97.61326, 38.09904], "km": 0.3, "src": "openaddresses-ks", "county": "Harvey"}
+{"q": "1630 n woodridge dr wichita ks 67206", "cat": "address-typed", "at": [-97.1924, 37.71168], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "515 N 9th St", "cat": "address-street-only", "at": [-98.48293, 37.02196], "km": 0.3, "src": "openaddresses-ks", "county": "Barber", "top": 5}
+{"q": "307 N 20th St, Leavenworth, KS 66048, USA", "cat": "address-google", "at": [-94.95096, 39.31979], "km": 0.3, "src": "openaddresses-ks", "county": "Leavenworth"}
+{"q": "1738 S Vine Ave, Wichita", "cat": "address", "at": [-97.36091, 37.66304], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "2832 lakeridge rd emporia ks 66801", "cat": "address-typed", "at": [-96.21834, 38.43146], "km": 0.3, "src": "openaddresses-ks", "county": "Lyon"}
+{"q": "1503 Syracuse Ave", "cat": "address-street-only", "at": [-101.72032, 39.34406], "km": 0.3, "src": "openaddresses-ks", "county": "Sherman", "top": 5}
+{"q": "1220 Indiana Rd, Princeton, KS 66078, USA", "cat": "address-google", "at": [-95.36499, 38.47204], "km": 0.3, "src": "openaddresses-ks", "county": "Franklin"}
+{"q": "4270 2nd St, Goff", "cat": "address", "at": [-95.90005, 39.60928], "km": 0.3, "src": "openaddresses-ks", "county": "Nemaha"}
+{"q": "244 184th rd baileyville ks 66404", "cat": "address-typed", "at": [-96.21221, 39.89912], "km": 0.3, "src": "openaddresses-ks", "county": "Nemaha"}
+{"q": "1127 E Ellsworth Ave", "cat": "address-street-only", "at": [-97.59285, 38.81729], "km": 0.3, "src": "openaddresses-ks", "county": "Saline", "top": 5}
+{"q": "2029 N Woodlawn Blvd, Apt 702, Wichita, KS 67208, USA", "cat": "address-google", "at": [-97.26478, 37.72064], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "121 N 8th St, Neodesha", "cat": "address", "at": [-95.68385, 37.41835], "km": 0.3, "src": "openaddresses-ks", "county": "Wilson"}
+{"q": "205 w 5th st sedgwick ks 67135", "cat": "address-typed", "at": [-97.42612, 37.91705], "km": 0.3, "src": "openaddresses-ks", "county": "Harvey"}
+{"q": "8510 England St", "cat": "address-street-only", "at": [-94.69392, 38.97451], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson", "top": 5}
+{"q": "4862 Table Mound Rd, Independence, KS 67301, USA", "cat": "address-google", "at": [-95.76635, 37.2616], "km": 0.3, "src": "openaddresses-ks", "county": "Montgomery"}
+{"q": "8087 Robinson St, Overland Park", "cat": "address", "at": [-94.67566, 38.98234], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "304 chapel st baldwin city ks 66006", "cat": "address-typed", "at": [-95.18185, 38.78035], "km": 0.3, "src": "openaddresses-ks", "county": "Douglas"}
+{"q": "304 Spruce St", "cat": "address-street-only", "at": [-94.80978, 38.14403], "km": 0.3, "src": "openaddresses-ks", "county": "Linn", "top": 5}
+{"q": "10206 W Alamo Ct, Wichita, KS 67212, USA", "cat": "address-google", "at": [-97.46052, 37.71028], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "302 S Franklin, Chautauqua", "cat": "address", "at": [-96.17744, 37.02198], "km": 0.3, "src": "openaddresses-ks", "county": "Chautauqua"}
+{"q": "516 w randle manor st wichita ks 67203", "cat": "address-typed", "at": [-97.34359, 37.70019], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "25500 Old Kansas City Rd", "cat": "address-street-only", "at": [-94.85551, 38.66472], "km": 0.3, "src": "openaddresses-ks", "county": "Miami", "top": 5}
+{"q": "841 Vilymaca St, Elkhart, KS 67950, USA", "cat": "address-google", "at": [-101.89312, 36.9968], "km": 0.3, "src": "openaddresses-ks", "county": "Morton"}
+{"q": "636 E 10th Ave, Belle Plaine", "cat": "address", "at": [-97.27236, 37.39948], "km": 0.3, "src": "openaddresses-ks", "county": "Sumner"}
+{"q": "842 ne poplar st topeka ks 66616", "cat": "address-typed", "at": [-95.6429, 39.06783], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "3601 Nw 14th St", "cat": "address-street-only", "at": [-95.71443, 39.07641], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee", "top": 5}
+{"q": "309 E Marion St, Wichita, KS 67216, USA", "cat": "address-google", "at": [-97.33479, 37.64612], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "1012 N Hersey Ave, Beloit", "cat": "address", "at": [-98.10868, 39.4688], "km": 0.3, "src": "openaddresses-ks", "county": "Mitchell"}
+{"q": "924 wildcat rdg manhattan ks 66502", "cat": "address-typed", "at": [-96.60229, 39.18837], "km": 0.3, "src": "openaddresses-ks", "county": "Riley"}
+{"q": "634 E 19th St", "cat": "address-street-only", "at": [-101.704, 39.33881], "km": 0.3, "src": "openaddresses-ks", "county": "Sherman", "top": 5}
+{"q": "312 Washington St, Courtland, KS 66939, USA", "cat": "address-google", "at": [-97.89801, 39.78392], "km": 0.3, "src": "openaddresses-ks", "county": "Republic"}
+{"q": "302 S McDonald St, Johnson", "cat": "address", "at": [-101.75765, 37.56793], "km": 0.3, "src": "openaddresses-ks", "county": "Stanton"}
+{"q": "3949 labette rd perry ks 66073", "cat": "address-typed", "at": [-95.38236, 39.11687], "km": 0.3, "src": "openaddresses-ks", "county": "Jefferson"}
+{"q": "717 Ottawa St", "cat": "address-street-only", "at": [-94.92037, 39.32261], "km": 0.3, "src": "openaddresses-ks", "county": "Leavenworth", "top": 5}
+{"q": "1026 Lake Rd, Santa Fe Trail - Unit 4, Council Grove, KS 66846, USA", "cat": "address-google", "at": [-96.52317, 38.68294], "km": 0.3, "src": "openaddresses-ks", "county": "Morris"}
+{"q": "407 S Broadway St, Louisburg", "cat": "address", "at": [-94.68106, 38.61719], "km": 0.3, "src": "openaddresses-ks", "county": "Miami"}
+{"q": "1520 w burton ave wichita ks 67213", "cat": "address-typed", "at": [-97.35785, 37.6824], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "4922 E Kensington St", "cat": "address-street-only", "at": [-97.27864, 37.71511], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "105 Eisenhower Dr, Unit Unit H14, Lawrence, KS 66049, USA", "cat": "address-google", "at": [-95.31454, 38.982], "km": 0.3, "src": "openaddresses-ks", "county": "Douglas"}
+{"q": "6488 Rock Creek Dr, Ozawkie", "cat": "address", "at": [-95.47668, 39.1646], "km": 0.3, "src": "openaddresses-ks", "county": "Jefferson"}
+{"q": "639 washington st emporia ks 66801", "cat": "address-typed", "at": [-96.19075, 38.40645], "km": 0.3, "src": "openaddresses-ks", "county": "Lyon"}
+{"q": "5224 N Plumthicket St", "cat": "address-street-only", "at": [-97.2282, 37.77793], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "601 N Cochran St, Hutchinson, KS 67501, USA", "cat": "address-google", "at": [-97.90787, 38.05985], "km": 0.3, "src": "openaddresses-ks", "county": "Reno"}
+{"q": "423 Charles St, Hutchinson", "cat": "address", "at": [-97.89853, 38.04443], "km": 0.3, "src": "openaddresses-ks", "county": "Reno"}
+{"q": "4339 n gunnison st bel aire ks 67220", "cat": "address-typed", "at": [-97.26414, 37.76229], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "509 Bismark Ave", "cat": "address-street-only", "at": [-98.98377, 38.26757], "km": 0.3, "src": "openaddresses-ks", "county": "Barton", "top": 5}
+{"q": "1222 S Gateway St, Wichita, KS 67230, USA", "cat": "address-google", "at": [-97.18246, 37.67092], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "3972 E Roseberry Ct, Wichita", "cat": "address", "at": [-97.29085, 37.64848], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "607 w funston st wichita ks 67213", "cat": "address-typed", "at": [-97.34486, 37.66045], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "15547 Elm St", "cat": "address-street-only", "at": [-94.94128, 39.13257], "km": 0.3, "src": "openaddresses-ks", "county": "Leavenworth", "top": 5}
+{"q": "909 N Jan-Mar Dr, Olathe, KS 66061, USA", "cat": "address-google", "at": [-94.79501, 38.89451], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "14475 S Summit St, Olathe", "cat": "address", "at": [-94.74338, 38.86633], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "10200 howe dr leawood ks 66206", "cat": "address-typed", "at": [-94.62807, 38.94373], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "7020 W 133rd St", "cat": "address-street-only", "at": [-94.6665, 38.88688], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson", "top": 5}
+{"q": "9401 W 82nd Ter, Overland Park, KS 66204, USA", "cat": "address-google", "at": [-94.69447, 38.97938], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "3711 W 24th Ter, Lawrence", "cat": "address", "at": [-95.28719, 38.93948], "km": 0.3, "src": "openaddresses-ks", "county": "Douglas"}
+{"q": "3712 pullman landing manhattan ks 66503", "cat": "address-typed", "at": [-96.62852, 39.19739], "km": 0.3, "src": "openaddresses-ks", "county": "Riley"}
+{"q": "1801 S Waco Ave", "cat": "address-street-only", "at": [-97.34228, 37.66049], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "11818 W Jewell Ct, Wichita, KS 67209, USA", "cat": "address-google", "at": [-97.47897, 37.65711], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "20 E Flanigan Dr, Augusta", "cat": "address", "at": [-96.96766, 37.70917], "km": 0.3, "src": "openaddresses-ks", "county": "Butler"}
+{"q": "2654 w dartmouth st olathe ks 66061", "cat": "address-typed", "at": [-94.86056, 38.88333], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "1501 Metropolitan Ave", "cat": "address-street-only", "at": [-94.94095, 39.32721], "km": 0.3, "src": "openaddresses-ks", "county": "Leavenworth", "top": 5}
+{"q": "7858 Darnell St, Lenexa, KS 66216, USA", "cat": "address-google", "at": [-94.75951, 38.98582], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "6809 Switzer Ln, Shawnee", "cat": "address", "at": [-94.70549, 39.00526], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "21624 w summer st spring hill ks 66083", "cat": "address-typed", "at": [-94.83598, 38.74028], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "10071/2 Walnut St", "cat": "address-street-only", "at": [-96.31328, 39.2092], "km": 0.3, "src": "openaddresses-ks", "county": "Pottawatomie", "top": 5}
+{"q": "2711 Dry Creek, Great Bend, KS 67530, USA", "cat": "address-google", "at": [-98.80577, 38.38014], "km": 0.3, "src": "openaddresses-ks", "county": "Barton"}
+{"q": "2014 S Ash St, Newton", "cat": "address", "at": [-97.35057, 38.01884], "km": 0.3, "src": "openaddresses-ks", "county": "Harvey"}
+{"q": "5303 stahl ave goff ks 66428", "cat": "address-typed", "at": [-95.93239, 39.66564], "km": 0.3, "src": "openaddresses-ks", "county": "Nemaha"}
+{"q": "9417 Hall Dr", "cat": "address-street-only", "at": [-94.76614, 38.95745], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson", "top": 5}
+{"q": "512 E Quincy Ave, Arkansas City, KS 67005, USA", "cat": "address-google", "at": [-97.03325, 37.05451], "km": 0.3, "src": "openaddresses-ks", "county": "Cowley"}
+{"q": "1189 200th Rd, Bern", "cat": "address", "at": [-96.0353, 39.92925], "km": 0.3, "src": "openaddresses-ks", "county": "Nemaha"}
+{"q": "3003 anderson ave manhattan ks 66503", "cat": "address-typed", "at": [-96.61257, 39.18814], "km": 0.3, "src": "openaddresses-ks", "county": "Riley"}
+{"q": "1 S Spring Cove Rd", "cat": "address-street-only", "at": [-94.81682, 38.28356], "km": 0.3, "src": "openaddresses-ks", "county": "Linn", "top": 5}
+{"q": "761 N Beech Ave, Wichita, KS 67206, USA", "cat": "address-google", "at": [-97.22113, 37.69935], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "3372 Magnolia Cir, Lawrence", "cat": "address", "at": [-95.25371, 38.92284], "km": 0.3, "src": "openaddresses-ks", "county": "Douglas"}
+{"q": "1125 sw jane ave topeka ks 66604", "cat": "address-typed", "at": [-95.72382, 39.0485], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "3317 Anderson Ave", "cat": "address-street-only", "at": [-96.62067, 39.18889], "km": 0.3, "src": "openaddresses-ks", "county": "Riley", "top": 5}
+{"q": "333 Sw Woodbury Ln, Topeka, KS 66606, USA", "cat": "address-google", "at": [-95.73306, 39.06169], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "1545 S Wooddale St, Wichita", "cat": "address", "at": [-97.17399, 37.66541], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "426 n whiteside st hutchinson ks 67501", "cat": "address-typed", "at": [-97.94886, 38.05806], "km": 0.3, "src": "openaddresses-ks", "county": "Reno"}
+{"q": "36458 W 102nd Ter", "cat": "address-street-only", "at": [-95.00919, 38.94399], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson", "top": 5}
+{"q": "1655 S Topeka Ave, Wichita, KS 67211, USA", "cat": "address-google", "at": [-97.33446, 37.66293], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "720 N Water St, Olathe", "cat": "address", "at": [-94.81691, 38.89202], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "915 kearney street manhattan ks 66502", "cat": "address-typed", "at": [-96.57056, 39.18874], "km": 0.3, "src": "openaddresses-ks", "county": "Riley"}
+{"q": "2320 E Macarthur Rd", "cat": "address-street-only", "at": [-97.31043, 37.62496], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "2424 N Brandon St, Wichita, KS 67226, USA", "cat": "address-google", "at": [-97.21623, 37.72839], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "676 S 119th St W, Wichita", "cat": "address", "at": [-97.47453, 37.6723], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "720 sw 5th st topeka ks 66603", "cat": "address-typed", "at": [-95.68236, 39.05589], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "21517 Nw 60th St", "cat": "address-street-only", "at": [-97.66442, 38.11535], "km": 0.3, "src": "openaddresses-ks", "county": "Harvey", "top": 5}
+{"q": "104 State St, Cedar Vale, KS 67024, USA", "cat": "address-google", "at": [-96.50397, 37.10717], "km": 0.3, "src": "openaddresses-ks", "county": "Chautauqua"}
+{"q": "801 N Hickok St, Ulysses", "cat": "address", "at": [-101.36591, 37.5876], "km": 0.3, "src": "openaddresses-ks", "county": "Grant"}
+{"q": "13010 w verona cir wichita ks 67235", "cat": "address-typed", "at": [-97.49281, 37.67123], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "1205 Church St", "cat": "address-street-only", "at": [-100.90978, 38.47455], "km": 0.3, "src": "openaddresses-ks", "county": "Scott", "top": 5}
+{"q": "11567 E Agate Ln, Apt 21, Wichita, KS 67226, USA", "cat": "address-google", "at": [-97.20395, 37.73699], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "7815 Grant Ln, Overland Park", "cat": "address", "at": [-94.69526, 38.98675], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "424 w 9th st n wichita ks 67203", "cat": "address-typed", "at": [-97.34292, 37.70152], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "11015 W Jennie Cir", "cat": "address-street-only", "at": [-97.47001, 37.6929], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "2207 E Sommerhauser Cir, Derby, KS 67037, USA", "cat": "address-google", "at": [-97.23695, 37.55127], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "2815 N Beacon Hill St, Wichita", "cat": "address", "at": [-97.27529, 37.7347], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "230 w 8th st hays ks 67601", "cat": "address-typed", "at": [-99.33447, 38.87167], "km": 0.3, "src": "openaddresses-ks", "county": "Ellis"}
+{"q": "108 S 11th St", "cat": "address-street-only", "at": [-98.71276, 39.43805], "km": 0.3, "src": "openaddresses-ks", "county": "Osborne", "top": 5}
+{"q": "2702 N Estelle Ave, Wichita, KS 67219, USA", "cat": "address-google", "at": [-97.30422, 37.73245], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "18830 W 179th Ter, Olathe", "cat": "address", "at": [-94.80304, 38.80318], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "13105 granada rd leawood ks 66209", "cat": "address-typed", "at": [-94.6386, 38.89046], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "723 E 7th St", "cat": "address-street-only", "at": [-97.6487, 39.57071], "km": 0.3, "src": "openaddresses-ks", "county": "Cloud", "top": 5}
+{"q": "5633 Sw 36th St, Topeka, KS 66614, USA", "cat": "address-google", "at": [-95.75481, 39.00125], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "24227 W 109th Ter, Olathe", "cat": "address", "at": [-94.86559, 38.93037], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "7860 w 155th pl overland park ks 66223", "cat": "address-typed", "at": [-94.67934, 38.84616], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "8905 Eby Dr", "cat": "address-street-only", "at": [-94.69011, 38.9668], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson", "top": 5}
+{"q": "24290 W 113th Ter, Olathe, KS 66061, USA", "cat": "address-google", "at": [-94.86685, 38.92359], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "4300 W 90th Ter, Prairie Village", "cat": "address", "at": [-94.63595, 38.96536], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "101 e burgess ave bazine ks 67516", "cat": "address-typed", "at": [-99.68971, 38.44203], "km": 0.3, "src": "openaddresses-ks", "county": "Ness"}
+{"q": "318 W 9th Ave", "cat": "address-street-only", "at": [-97.93863, 38.063], "km": 0.3, "src": "openaddresses-ks", "county": "Reno", "top": 5}
+{"q": "15496 Donahoo Rd, Basehor, KS 66007, USA", "cat": "address-google", "at": [-94.93771, 39.15801], "km": 0.3, "src": "openaddresses-ks", "county": "Leavenworth"}
+{"q": "3216 E 293rd St, Melvern", "cat": "address", "at": [-95.6123, 38.53437], "km": 0.3, "src": "openaddresses-ks", "county": "Osage"}
+{"q": "316 n main st buhler ks 67522", "cat": "address-typed", "at": [-97.77024, 38.13761], "km": 0.3, "src": "openaddresses-ks", "county": "Reno"}
+{"q": "19671 W 121st Pl", "cat": "address-street-only", "at": [-94.81406, 38.90777], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson", "top": 5}
+{"q": "618 W 4th St, Scranton, KS 66537, USA", "cat": "address-google", "at": [-95.74641, 38.77267], "km": 0.3, "src": "openaddresses-ks", "county": "Osage"}
+{"q": "625 Arnold Dr, Lyons", "cat": "address", "at": [-98.21908, 38.342], "km": 0.3, "src": "openaddresses-ks", "county": "Rice"}
+{"q": "17760 greeley st gardner ks 66030", "cat": "address-typed", "at": [-94.87282, 38.80584], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "1222 N Georgie Ave", "cat": "address-street-only", "at": [-97.26867, 37.55768], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "303 S 3rd St, Smolan, KS 67456, USA", "cat": "address-google", "at": [-97.68421, 38.73674], "km": 0.3, "src": "openaddresses-ks", "county": "Saline"}
+{"q": "1901 Sw Arnold Ave, Topeka", "cat": "address", "at": [-95.72016, 39.03302], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "1401 e 24th st lawrence ks 66046", "cat": "address-typed", "at": [-95.21767, 38.94051], "km": 0.3, "src": "openaddresses-ks", "county": "Douglas"}
+{"q": "7729 W Harmony St", "cat": "address-street-only", "at": [-97.43276, 37.68177], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "1004 Burr Oak Ln, Salina, KS 67401, USA", "cat": "address-google", "at": [-97.59488, 38.79219], "km": 0.3, "src": "openaddresses-ks", "county": "Saline"}
+{"q": "167 Snodgrass Ave, Garden City", "cat": "address", "at": [-100.87216, 38.00027], "km": 0.3, "src": "openaddresses-ks", "county": "Finney"}
+{"q": "120 w main st arma ks 66712", "cat": "address-typed", "at": [-94.70717, 37.54556], "km": 0.3, "src": "openaddresses-ks", "county": "Crawford"}
+{"q": "318 N Driftwood Ct", "cat": "address-street-only", "at": [-97.12314, 37.56161], "km": 0.3, "src": "openaddresses-ks", "county": "Butler", "top": 5}
+{"q": "3850 Sw Chelmsford Rd, Topeka, KS 66610, USA", "cat": "address-google", "at": [-95.77532, 38.99602], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "2507 Pinnacle Dr, Salina", "cat": "address", "at": [-97.58685, 38.79565], "km": 0.3, "src": "openaddresses-ks", "county": "Saline"}
+{"q": "181 kimball st florence ks 66851", "cat": "address-typed", "at": [-96.93395, 38.23741], "km": 0.3, "src": "openaddresses-ks", "county": "Marion"}
+{"q": "2508 W Southgate St", "cat": "address-street-only", "at": [-97.37137, 37.64009], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "2526 N Paradise Ct, Wichita, KS 67205, USA", "cat": "address-google", "at": [-97.39625, 37.72934], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "1001 N Baltimore Ave, Derby", "cat": "address", "at": [-97.2704, 37.55352], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "1820 e beaumont st park city ks 67219", "cat": "address-typed", "at": [-97.31553, 37.79291], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "2604 Sw Valley Brook Ln", "cat": "address-street-only", "at": [-95.7356, 39.02048], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee", "top": 5}
+{"q": "805 S 200 St, Pittsburg, KS 66762, USA", "cat": "address-google", "at": [-94.74173, 37.41001], "km": 0.3, "src": "openaddresses-ks", "county": "Crawford"}
+{"q": "5454 N Meridian Ave, Wichita", "cat": "address", "at": [-97.37149, 37.78229], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "129 w 4th st assaria ks 67416", "cat": "address-typed", "at": [-97.60525, 38.67874], "km": 0.3, "src": "openaddresses-ks", "county": "Saline"}
+{"q": "316 McLain Ave", "cat": "address-street-only", "at": [-97.36515, 38.04618], "km": 0.3, "src": "openaddresses-ks", "county": "Harvey", "top": 5}
+{"q": "213 W Avenue C, Buhler, KS 67522, USA", "cat": "address-google", "at": [-97.77251, 38.1317], "km": 0.3, "src": "openaddresses-ks", "county": "Reno"}
+{"q": "507 Castle, Seneca", "cat": "address", "at": [-96.06338, 39.8355], "km": 0.3, "src": "openaddresses-ks", "county": "Nemaha"}
+{"q": "215 e elm st riley ks 66531", "cat": "address-typed", "at": [-96.82282, 39.29757], "km": 0.3, "src": "openaddresses-ks", "county": "Riley"}
+{"q": "7104 Bond St", "cat": "address-street-only", "at": [-94.72001, 38.99992], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson", "top": 5}
+{"q": "6506 W 79th St, Overland Park, KS 66204, USA", "cat": "address-google", "at": [-94.66123, 38.98612], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "311 N Parkwood Ln, Wichita", "cat": "address", "at": [-97.27398, 37.69063], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "903 n maple frankfort ks 66427", "cat": "address-typed", "at": [-96.4146, 39.7102], "km": 0.3, "src": "openaddresses-ks", "county": "Marshall"}
+{"q": "2121 Elm Ln", "cat": "address-street-only", "at": [-96.59178, 39.17319], "km": 0.3, "src": "openaddresses-ks", "county": "Riley", "top": 5}
+{"q": "406 Heather St, Burlington, KS 66839, USA", "cat": "address-google", "at": [-95.76291, 38.19775], "km": 0.3, "src": "openaddresses-ks", "county": "Coffey"}
+{"q": "3701 W 9th Ave, Hutchinson", "cat": "address", "at": [-97.9915, 38.06227], "km": 0.3, "src": "openaddresses-ks", "county": "Reno"}
+{"q": "209 s 1st st iola ks 66749", "cat": "address-typed", "at": [-95.39499, 37.9205], "km": 0.3, "src": "openaddresses-ks", "county": "Allen"}
+{"q": "800 N Joyce St", "cat": "address-street-only", "at": [-101.37212, 37.58756], "km": 0.3, "src": "openaddresses-ks", "county": "Grant", "top": 5}
+{"q": "15385 S Us169 Hwy, Apt 104, Olathe, KS 66062, USA", "cat": "address-google", "at": [-94.81541, 38.84949], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "7400 E 32nd St N, Wichita", "cat": "address", "at": [-97.25155, 37.74307], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "10319 meadow ln leawood ks 66206", "cat": "address-typed", "at": [-94.61574, 38.94007], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "813 Elk", "cat": "address-street-only", "at": [-96.06775, 39.83852], "km": 0.3, "src": "openaddresses-ks", "county": "Nemaha", "top": 5}
+{"q": "1233 N Firefly Dr, Wichita, KS 67235, USA", "cat": "address-google", "at": [-97.4893, 37.70484], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "308 W Walnut, Sedan", "cat": "address", "at": [-96.19018, 37.13033], "km": 0.3, "src": "openaddresses-ks", "county": "Chautauqua"}
+{"q": "3610 n jabara rd wichita ks 67226", "cat": "address-typed", "at": [-97.22432, 37.74833], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "15685 S Mahaffie St", "cat": "address-street-only", "at": [-94.80299, 38.84434], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson", "top": 5}
+{"q": "2401 N Union Rd, Scott City, KS 67871, USA", "cat": "address-google", "at": [-100.74416, 38.51796], "km": 0.3, "src": "openaddresses-ks", "county": "Scott"}
+{"q": "1219 Ne 40 Ave, Hoisington", "cat": "address", "at": [-98.70289, 38.54074], "km": 0.3, "src": "openaddresses-ks", "county": "Barton"}
+{"q": "110 w shawnee st paola ks 66071", "cat": "address-typed", "at": [-94.88056, 38.57042], "km": 0.3, "src": "openaddresses-ks", "county": "Miami"}
+{"q": "725 Bobtail Ct", "cat": "address-street-only", "at": [-97.35906, 38.02286], "km": 0.3, "src": "openaddresses-ks", "county": "Harvey", "top": 5}
+{"q": "2521 Indian Trl, Hays, KS 67601, USA", "cat": "address-google", "at": [-99.30974, 38.88442], "km": 0.3, "src": "openaddresses-ks", "county": "Ellis"}
+{"q": "727 Riverview Cir, Emporia", "cat": "address", "at": [-96.1677, 38.38858], "km": 0.3, "src": "openaddresses-ks", "county": "Lyon"}
+{"q": "117 n 12th st fredonia ks 66736", "cat": "address-typed", "at": [-95.81923, 37.53045], "km": 0.3, "src": "openaddresses-ks", "county": "Wilson"}
+{"q": "212 Mulberry St", "cat": "address-street-only", "at": [-96.54633, 38.36733], "km": 0.3, "src": "openaddresses-ks", "county": "Chase", "top": 5}
+{"q": "2331 S Erie Ave, Wichita, KS 67211, USA", "cat": "address-google", "at": [-97.30298, 37.65164], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "2050 N Glen Wood St, Wichita", "cat": "address", "at": [-97.18305, 37.7208], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "8026 w 47th st s clearwater ks 67026", "cat": "address-typed", "at": [-97.43597, 37.60841], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "405 Colorado Rd", "cat": "address-street-only", "at": [-95.45068, 38.41213], "km": 0.3, "src": "openaddresses-ks", "county": "Franklin", "top": 5}
+{"q": "449 Road 8, Cedar Vale, KS 67024, USA", "cat": "address-google", "at": [-96.40877, 37.04769], "km": 0.3, "src": "openaddresses-ks", "county": "Chautauqua"}
+{"q": "32099 310 Ter, Ellis", "cat": "address", "at": [-99.77822, 38.79534], "km": 0.3, "src": "openaddresses-ks", "county": "Trego"}
+{"q": "110 nelson ave scandia ks 66966", "cat": "address-typed", "at": [-97.77542, 39.69541], "km": 0.3, "src": "openaddresses-ks", "county": "Republic"}
+{"q": "17582 W 106th Ter", "cat": "address-street-only", "at": [-94.78917, 38.93591], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson", "top": 5}
+{"q": "508 N 6th St, Arkansas City, KS 67005, USA", "cat": "address-google", "at": [-97.04621, 37.0675], "km": 0.3, "src": "openaddresses-ks", "county": "Cowley"}
+{"q": "7707 W 158th Ter, Overland Park", "cat": "address", "at": [-94.67456, 38.84066], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "14800 metcalf ave overland park ks 66223", "cat": "address-typed", "at": [-94.66861, 38.86028], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "1410 N Valleyview Ct", "cat": "address-street-only", "at": [-97.4589, 37.7088], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "5540 S Dodge Ct, Wichita, KS 67217, USA", "cat": "address-google", "at": [-97.35435, 37.59432], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "4032 Sw 43rd St, Topeka", "cat": "address", "at": [-95.72967, 38.9896], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "110 n birch st cimarron ks 67835", "cat": "address-typed", "at": [-100.35057, 37.80791], "km": 0.3, "src": "openaddresses-ks", "county": "Gray"}
+{"q": "1046 W 57th St N", "cat": "address-street-only", "at": [-97.3532, 37.78912], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "3731 Idaho Rd, Pomona, KS 66076, USA", "cat": "address-google", "at": [-95.37662, 38.65459], "km": 0.3, "src": "openaddresses-ks", "county": "Franklin"}
+{"q": "9237 W 143rd Ter, Overland Park", "cat": "address", "at": [-94.69142, 38.86822], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "832 park ave leavenworth ks 66048", "cat": "address-typed", "at": [-94.9244, 39.27283], "km": 0.3, "src": "openaddresses-ks", "county": "Leavenworth"}
+{"q": "108 E 2nd St N", "cat": "address-street-only", "at": [-97.33786, 37.68989], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "348 Broadway St, Cottonwood Falls, KS 66845, USA", "cat": "address-google", "at": [-96.54135, 38.37088], "km": 0.3, "src": "openaddresses-ks", "county": "Chase"}
+{"q": "1307 Rd 230, Sublette", "cat": "address", "at": [-100.86938, 37.41534], "km": 0.3, "src": "openaddresses-ks", "county": "Haskell"}
+{"q": "4020 n juniper rd scott city ks 67871", "cat": "address-typed", "at": [-100.9444, 38.54053], "km": 0.3, "src": "openaddresses-ks", "county": "Scott"}
+{"q": "1008 Conley Circle", "cat": "address-street-only", "at": [-96.61529, 39.16335], "km": 0.3, "src": "openaddresses-ks", "county": "Riley", "top": 5}
+{"q": "401 Sw Lindenwood Ave, Topeka, KS 66606, USA", "cat": "address-google", "at": [-95.70056, 39.06021], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "2318 N Callahan St, Wichita", "cat": "address", "at": [-97.44486, 37.72659], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "10235 monrovia st lenexa ks 66215", "cat": "address-typed", "at": [-94.72609, 38.9428], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "7305 Ash St", "cat": "address-street-only", "at": [-94.64666, 38.99668], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson", "top": 5}
+{"q": "12217 E Troon Ct, Wichita, KS 67206, USA", "cat": "address-google", "at": [-97.19583, 37.69549], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "701 E Maple St, Garden City", "cat": "address", "at": [-100.86705, 37.96106], "km": 0.3, "src": "openaddresses-ks", "county": "Finney"}
+{"q": "1531 s clearwater rd caldwell ks 67022", "cat": "address-typed", "at": [-97.51078, 37.06337], "km": 0.3, "src": "openaddresses-ks", "county": "Sumner"}
+{"q": "122 N Sherman St", "cat": "address-street-only", "at": [-97.62735, 37.78885], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "729 Ne Kincaid Rd, Topeka, KS 66616, USA", "cat": "address-google", "at": [-95.60369, 39.06568], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "1049 Sw College Ave, Topeka", "cat": "address", "at": [-95.70059, 39.04965], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "402 maple st eskridge ks 66423", "cat": "address-typed", "at": [-96.10639, 38.85577], "km": 0.3, "src": "openaddresses-ks", "county": "Wabaunsee"}
+{"q": "303 N Railroad Ave", "cat": "address-street-only", "at": [-97.84078, 39.36321], "km": 0.3, "src": "openaddresses-ks", "county": "Cloud", "top": 5}
+{"q": "1600 Roof Dr, Apt 207, Manhattan, KS 66506, USA", "cat": "address-google", "at": [-96.587, 39.19732], "km": 0.3, "src": "openaddresses-ks", "county": "Riley"}
+{"q": "1218 S Meadowhaven Ln, Derby", "cat": "address", "at": [-97.25923, 37.53073], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "10906 w hollywood ct wichita ks 67215", "cat": "address-typed", "at": [-97.46766, 37.62727], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "133 N Cedar", "cat": "address-street-only", "at": [-95.26536, 38.61844], "km": 0.3, "src": "openaddresses-ks", "county": "Franklin", "top": 5}
+{"q": "12816 W 121st St, Overland Park, KS 66213, USA", "cat": "address-google", "at": [-94.73718, 38.9102], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "7200 W 13th St N 1, Wichita", "cat": "address", "at": [-97.42669, 37.70929], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "12669 s shawnee heights rd overbrook ks 66524", "cat": "address-typed", "at": [-95.55685, 38.8381], "km": 0.3, "src": "openaddresses-ks", "county": "Osage"}
+{"q": "136 Devonna Ln", "cat": "address-street-only", "at": [-94.73927, 37.39894], "km": 0.3, "src": "openaddresses-ks", "county": "Crawford", "top": 5}
+{"q": "915 W Maple St, Columbus, KS 66725, USA", "cat": "address-google", "at": [-94.85464, 37.17122], "km": 0.3, "src": "openaddresses-ks", "county": "Cherokee"}
+{"q": "1430 Park Ave, Baxter Springs", "cat": "address", "at": [-94.73649, 37.021], "km": 0.3, "src": "openaddresses-ks", "county": "Cherokee"}
+{"q": "315 e lincoln st wichita ks 67211", "cat": "address-typed", "at": [-97.33478, 37.67153], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "213 5th Ave", "cat": "address-street-only", "at": [-96.53657, 38.39597], "km": 0.3, "src": "openaddresses-ks", "county": "Chase", "top": 5}
+{"q": "105 Degeer Ave, Winona, KS 67764, USA", "cat": "address-google", "at": [-101.24817, 39.05838], "km": 0.3, "src": "openaddresses-ks", "county": "Logan"}
+{"q": "2321 E 4th Ave, Hutchinson", "cat": "address", "at": [-97.88759, 38.05759], "km": 0.3, "src": "openaddresses-ks", "county": "Reno"}
+{"q": "607 e avenue a hutchinson ks 67501", "cat": "address-typed", "at": [-97.91882, 38.05069], "km": 0.3, "src": "openaddresses-ks", "county": "Reno"}
+{"q": "3813 Sw Kings Forest Rd", "cat": "address-street-only", "at": [-95.7945, 38.99706], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee", "top": 5}
+{"q": "20253 Easton Rd, Easton, KS 66020, USA", "cat": "address-google", "at": [-95.04756, 39.36967], "km": 0.3, "src": "openaddresses-ks", "county": "Leavenworth"}
+{"q": "31760 W 83rd St, De Soto", "cat": "address", "at": [-94.95375, 38.97853], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "1429 sw 10th st parsons ks 67357", "cat": "address-typed", "at": [-95.25149, 37.32587], "km": 0.3, "src": "openaddresses-ks", "county": "Labette"}
+{"q": "1135 Ne Forest Ave", "cat": "address-street-only", "at": [-95.63861, 39.07298], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee", "top": 5}
+{"q": "1013 Mid Campus Drive North, Manhattan, KS 66506, USA", "cat": "address-google", "at": [-96.58048, 39.18962], "km": 0.3, "src": "openaddresses-ks", "county": "Riley"}
+{"q": "1035 N Saint Francis Ave, Wichita", "cat": "address", "at": [-97.33192, 37.70138], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "9308 zarda dr lenexa ks 66227", "cat": "address-typed", "at": [-94.87868, 38.95912], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "720 N Crestline Ave", "cat": "address-street-only", "at": [-97.45952, 37.69453], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "140 W Hillside Ter, Salina, KS 67401, USA", "cat": "address-google", "at": [-97.57464, 38.83467], "km": 0.3, "src": "openaddresses-ks", "county": "Saline"}
+{"q": "1420 Rolling Hills Ln, McPherson", "cat": "address", "at": [-97.66304, 38.45976], "km": 0.3, "src": "openaddresses-ks", "county": "McPherson"}
+{"q": "1821 casement road manhattan ks 66502", "cat": "address-typed", "at": [-96.559, 39.19926], "km": 0.3, "src": "openaddresses-ks", "county": "Riley"}
+{"q": "100 N Sturgis St", "cat": "address-street-only", "at": [-98.09668, 39.45881], "km": 0.3, "src": "openaddresses-ks", "county": "Mitchell", "top": 5}
+{"q": "12355 W 107th Ter, Overland Park, KS 66210, USA", "cat": "address-google", "at": [-94.73098, 38.93341], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "513 S Kansas St, Russell", "cat": "address", "at": [-98.8583, 38.87725], "km": 0.3, "src": "openaddresses-ks", "county": "Russell"}
+{"q": "111 oak st perry ks 66073", "cat": "address-typed", "at": [-95.3925, 39.07399], "km": 0.3, "src": "openaddresses-ks", "county": "Jefferson"}
+{"q": "3012 Sw Sowers Ct", "cat": "address-street-only", "at": [-95.71459, 39.04261], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee", "top": 5}
+{"q": "609 S Pinecrest Ave, Wichita, KS 67218, USA", "cat": "address-google", "at": [-97.27624, 37.677], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "546 S Edgemoor Dr, Wichita", "cat": "address", "at": [-97.27095, 37.67788], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "2517 n bleckley st wichita ks 67220", "cat": "address-typed", "at": [-97.27791, 37.7296], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "1621 Bitner Pl", "cat": "address-street-only", "at": [-94.68338, 37.39145], "km": 0.3, "src": "openaddresses-ks", "county": "Crawford", "top": 5}
+{"q": "4923 Shadowridge Drive, Manhattan, KS 66503, USA", "cat": "address-google", "at": [-96.6363, 39.16559], "km": 0.3, "src": "openaddresses-ks", "county": "Riley"}
+{"q": "210 Main St, Winfield", "cat": "address", "at": [-96.99743, 37.24911], "km": 0.3, "src": "openaddresses-ks", "county": "Cowley"}
+{"q": "219 n elm st iola ks 66749", "cat": "address-typed", "at": [-95.39653, 37.92404], "km": 0.3, "src": "openaddresses-ks", "county": "Allen"}
+{"q": "1061 Se 150 Ave", "cat": "address-street-only", "at": [-97.84524, 37.63152], "km": 0.3, "src": "openaddresses-ks", "county": "Kingman", "top": 5}
+{"q": "19598 Coal Creek Rd, Valley Falls, KS 66088, USA", "cat": "address-google", "at": [-95.45995, 39.40282], "km": 0.3, "src": "openaddresses-ks", "county": "Jefferson"}
+{"q": "1309 N Jefferson Ave, Wellington", "cat": "address", "at": [-97.39944, 37.27919], "km": 0.3, "src": "openaddresses-ks", "county": "Sumner"}
+{"q": "427 n main ave goodland ks 67735", "cat": "address-typed", "at": [-101.71139, 39.36514], "km": 0.3, "src": "openaddresses-ks", "county": "Sherman"}
+{"q": "1643 S Erie St", "cat": "address-street-only", "at": [-97.303, 37.66332], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "910 Se 8th Ave, Topeka, KS 66607, USA", "cat": "address-google", "at": [-95.66266, 39.0459], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "24914 W 92nd St, Lenexa", "cat": "address", "at": [-94.87492, 38.96156], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "156 s 170 st girard ks 66743", "cat": "address-typed", "at": [-94.79637, 37.5057], "km": 0.3, "src": "openaddresses-ks", "county": "Crawford"}
+{"q": "7 E Cottonwood Point Ln", "cat": "address-street-only", "at": [-96.9748, 37.69942], "km": 0.3, "src": "openaddresses-ks", "county": "Butler", "top": 5}
+{"q": "505 Elm St, Leavenworth, KS 66048, USA", "cat": "address-google", "at": [-94.91255, 39.30587], "km": 0.3, "src": "openaddresses-ks", "county": "Leavenworth"}
+{"q": "603 Griswold St, Rossville", "cat": "address", "at": [-95.94481, 39.13607], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "403 e 3rd st beloit ks 67420", "cat": "address-typed", "at": [-98.10611, 39.46135], "km": 0.3, "src": "openaddresses-ks", "county": "Mitchell"}
+{"q": "311 N Kansas Ave", "cat": "address-street-only", "at": [-98.03252, 37.15504], "km": 0.3, "src": "openaddresses-ks", "county": "Harper", "top": 5}
+{"q": "2313 E Sunset St, Goddard, KS 67052, USA", "cat": "address-google", "at": [-97.54865, 37.6693], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "305 Sharon Dr, Lawrence", "cat": "address", "at": [-95.29269, 38.97814], "km": 0.3, "src": "openaddresses-ks", "county": "Douglas"}
+{"q": "16721 donahoo rd basehor ks 66007", "cat": "address-typed", "at": [-94.96665, 39.15749], "km": 0.3, "src": "openaddresses-ks", "county": "Leavenworth"}
+{"q": "17745 157th Ter", "cat": "address-street-only", "at": [-94.94424, 39.09737], "km": 0.3, "src": "openaddresses-ks", "county": "Leavenworth", "top": 5}
+{"q": "3128 Lundin Dr, Apt 3, Manhattan, KS 66503, USA", "cat": "address-google", "at": [-96.61456, 39.19985], "km": 0.3, "src": "openaddresses-ks", "county": "Riley"}
+{"q": "1818 N Clayton Ave, Wichita", "cat": "address", "at": [-97.37689, 37.71636], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "127 n santa fe ave salina ks 67401", "cat": "address-typed", "at": [-97.60947, 38.84163], "km": 0.3, "src": "openaddresses-ks", "county": "Saline"}
+{"q": "5232 W 21st St N", "cat": "address-street-only", "at": [-97.40426, 37.7237], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "3117 S Palisade Ave, Wichita, KS 67217, USA", "cat": "address-google", "at": [-97.34217, 37.63765], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "5340 Albervan St, Shawnee", "cat": "address", "at": [-94.75153, 39.03093], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "1230 n dry creek dr derby ks 67037", "cat": "address-typed", "at": [-97.25825, 37.55818], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "162 Nw Evelyn St", "cat": "address-street-only", "at": [-95.66427, 39.07825], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee", "top": 5}
+{"q": "311 E Potts St, Glasco, KS 67445, USA", "cat": "address-google", "at": [-97.8361, 39.36281], "km": 0.3, "src": "openaddresses-ks", "county": "Cloud"}
+{"q": "812 Golf Course Rd, Cimarron", "cat": "address", "at": [-100.35563, 37.81576], "km": 0.3, "src": "openaddresses-ks", "county": "Gray"}
+{"q": "628 s lexington rd wichita ks 67218", "cat": "address-typed", "at": [-97.26793, 37.67659], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "3637 Se 6th St", "cat": "address-street-only", "at": [-95.61755, 39.03741], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee", "top": 5}
+{"q": "309 Northfield Rd, Manhattan, KS 66502, USA", "cat": "address-google", "at": [-96.56146, 39.21361], "km": 0.3, "src": "openaddresses-ks", "county": "Riley"}
+{"q": "4304 W 26th Ter, Lawrence", "cat": "address", "at": [-95.29608, 38.93614], "km": 0.3, "src": "openaddresses-ks", "county": "Douglas"}
+{"q": "7990 swede creek road randolph ks 66554", "cat": "address-typed", "at": [-96.72753, 39.53823], "km": 0.3, "src": "openaddresses-ks", "county": "Riley"}
+{"q": "401 W Sarah Ln", "cat": "address-street-only", "at": [-97.35622, 37.56729], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "22614 W 87th Ter, Lenexa, KS 66227, USA", "cat": "address-google", "at": [-94.84778, 38.96941], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "5221/2 Indiana St, Lawrence", "cat": "address", "at": [-95.24268, 38.97418], "km": 0.3, "src": "openaddresses-ks", "county": "Douglas"}
+{"q": "104 w santa fe trail st overbrook ks 66524", "cat": "address-typed", "at": [-95.55749, 38.77873], "km": 0.3, "src": "openaddresses-ks", "county": "Osage"}
+{"q": "809 N White Tail St", "cat": "address-street-only", "at": [-97.19651, 37.69815], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "7251 W 97th St, Overland Park, KS 66212, USA", "cat": "address-google", "at": [-94.66921, 38.95262], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "628 N Neosho St, Cherryvale", "cat": "address", "at": [-95.55276, 37.27495], "km": 0.3, "src": "openaddresses-ks", "county": "Montgomery"}
+{"q": "3632 22nd st great bend ks 67530", "cat": "address-typed", "at": [-98.7889, 38.37346], "km": 0.3, "src": "openaddresses-ks", "county": "Barton"}
+{"q": "416 Garfield St", "cat": "address-street-only", "at": [-95.36335, 38.06933], "km": 0.3, "src": "openaddresses-ks", "county": "Anderson", "top": 5}
+{"q": "221 N State St, Apt B, El Dorado, KS 67042, USA", "cat": "address-google", "at": [-96.87916, 37.81865], "km": 0.3, "src": "openaddresses-ks", "county": "Butler"}
+{"q": "250 Republic Ave, Narka", "cat": "address", "at": [-97.43024, 39.95834], "km": 0.3, "src": "openaddresses-ks", "county": "Republic"}
+{"q": "8811 w 118th ter overland park ks 66210", "cat": "address-typed", "at": [-94.68805, 38.91326], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "511 E Mary St", "cat": "address-street-only", "at": [-95.72666, 37.87958], "km": 0.3, "src": "openaddresses-ks", "county": "Woodson", "top": 5}
+{"q": "106 S Windsor St, Russell, KS 67665, USA", "cat": "address-google", "at": [-98.86361, 38.88353], "km": 0.3, "src": "openaddresses-ks", "county": "Russell"}
+{"q": "791 19th Rd, Burlington", "cat": "address", "at": [-95.82257, 38.30248], "km": 0.3, "src": "openaddresses-ks", "county": "Coffey"}
+{"q": "515 n woodlawn blvd wichita ks 67208", "cat": "address-typed", "at": [-97.26302, 37.6947], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "14828 W Peppermill Dr", "cat": "address-street-only", "at": [-94.75784, 38.86117], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson", "top": 5}
+{"q": "920 Wilbeck Dr, South Hutchinson, KS 67505, USA", "cat": "address-google", "at": [-97.92565, 38.01407], "km": 0.3, "src": "openaddresses-ks", "county": "Reno"}
+{"q": "6145 Sw 53rd St, Topeka", "cat": "address", "at": [-95.76674, 38.97067], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "522 n ohio st salina ks 67401", "cat": "address-typed", "at": [-97.5932, 38.85021], "km": 0.3, "src": "openaddresses-ks", "county": "Saline"}
+{"q": "1819 Lewis St", "cat": "address-street-only", "at": [-97.59679, 38.81178], "km": 0.3, "src": "openaddresses-ks", "county": "Saline", "top": 5}
+{"q": "415 Walters Drive, Apt 1004, Manhattan, KS 66502, USA", "cat": "address-google", "at": [-96.56314, 39.21502], "km": 0.3, "src": "openaddresses-ks", "county": "Riley"}
+{"q": "2626 P St, Belleville", "cat": "address", "at": [-97.62752, 39.81486], "km": 0.3, "src": "openaddresses-ks", "county": "Republic"}
+{"q": "413 w 5th ave ashland ks 67831", "cat": "address-typed", "at": [-99.77019, 37.19144], "km": 0.3, "src": "openaddresses-ks", "county": "Clark"}
+{"q": "320 W Ave C", "cat": "address-street-only", "at": [-97.6122, 37.03613], "km": 0.3, "src": "openaddresses-ks", "county": "Sumner", "top": 5}
+{"q": "1188 Dawson Dr, Marysville, KS 66508, USA", "cat": "address-google", "at": [-96.60775, 39.83079], "km": 0.3, "src": "openaddresses-ks", "county": "Marshall"}
+{"q": "217 W Homestead Ct, Colwich", "cat": "address", "at": [-97.53632, 37.7743], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "344 point dr great bend ks 67530", "cat": "address-typed", "at": [-98.74182, 38.4123], "km": 0.3, "src": "openaddresses-ks", "county": "Barton"}
+{"q": "2411 N Locust St", "cat": "address-street-only", "at": [-94.70333, 37.43042], "km": 0.3, "src": "openaddresses-ks", "county": "Crawford", "top": 5}
+{"q": "403 Smith St, Apt 8, Beattie, KS 66406, USA", "cat": "address-google", "at": [-96.4241, 39.86167], "km": 0.3, "src": "openaddresses-ks", "county": "Marshall"}
+{"q": "548 W Cedar St, Olathe", "cat": "address", "at": [-94.8272, 38.87933], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "308 w 1st ave garnett ks 66032", "cat": "address-typed", "at": [-95.24651, 38.28395], "km": 0.3, "src": "openaddresses-ks", "county": "Anderson"}
+{"q": "310 Main St", "cat": "address-street-only", "at": [-99.10155, 39.45358], "km": 0.3, "src": "openaddresses-ks", "county": "Rooks", "top": 5}
+{"q": "313 W Oklahoma Ter, Ulysses, KS 67880, USA", "cat": "address-google", "at": [-101.36135, 37.57609], "km": 0.3, "src": "openaddresses-ks", "county": "Grant"}
+{"q": "2708 Fenwick Rd, Lawrence", "cat": "address", "at": [-95.20743, 38.93515], "km": 0.3, "src": "openaddresses-ks", "county": "Douglas"}
+{"q": "2414 chippawa ct lawrence ks 66046", "cat": "address-typed", "at": [-95.20245, 38.93427], "km": 0.3, "src": "openaddresses-ks", "county": "Douglas"}
+{"q": "5508 W 129th St", "cat": "address-street-only", "at": [-94.65049, 38.89448], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson", "top": 5}
+{"q": "14318 W 116th Ter, Apt 2708, Olathe, KS 66062, USA", "cat": "address-google", "at": [-94.753, 38.91778], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "1201 N A St, Wellington", "cat": "address", "at": [-97.39387, 37.27646], "km": 0.3, "src": "openaddresses-ks", "county": "Sumner"}
+{"q": "216 s 5th st madison ks 66860", "cat": "address-typed", "at": [-96.13837, 38.13611], "km": 0.3, "src": "openaddresses-ks", "county": "Greenwood"}
+{"q": "12223 W 87th St Pkwy", "cat": "address-street-only", "at": [-94.7269, 38.97027], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson", "top": 5}
+{"q": "406 N Higgins Ave, Macksville, KS 67557, USA", "cat": "address-google", "at": [-98.97079, 37.96039], "km": 0.3, "src": "openaddresses-ks", "county": "Stafford"}
+{"q": "334 E Sherman Ave, Hutchinson", "cat": "address", "at": [-97.92474, 38.05244], "km": 0.3, "src": "openaddresses-ks", "county": "Reno"}
+{"q": "1128 se pinecrest dr topeka ks 66605", "cat": "address-typed", "at": [-95.66351, 39.00499], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "106B S Chestnut St", "cat": "address-street-only", "at": [-97.37535, 38.91734], "km": 0.3, "src": "openaddresses-ks", "county": "Dickinson", "top": 5}
+{"q": "9115 W 100th Ter, Overland Park, KS 66212, USA", "cat": "address-google", "at": [-94.69214, 38.94675], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "350 W Mary St, Lansing", "cat": "address", "at": [-94.90445, 39.24634], "km": 0.3, "src": "openaddresses-ks", "county": "Leavenworth"}
+{"q": "3310 e grand ave wichita ks 67218", "cat": "address-typed", "at": [-97.29721, 37.66677], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "1842 Quail Creek", "cat": "address-street-only", "at": [-97.05763, 38.33958], "km": 0.3, "src": "openaddresses-ks", "county": "Marion", "top": 5}
+{"q": "917 Deer Run Dr, Lawrence, KS 66049, USA", "cat": "address-google", "at": [-95.31467, 38.96761], "km": 0.3, "src": "openaddresses-ks", "county": "Douglas"}
+{"q": "870 S Hemlock St, Gardner", "cat": "address", "at": [-94.91059, 38.79719], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "2211 commanche dr garden city ks 67846", "cat": "address-typed", "at": [-100.84221, 37.98658], "km": 0.3, "src": "openaddresses-ks", "county": "Finney"}
+{"q": "503A Village Dr", "cat": "address-street-only", "at": [-94.67647, 37.41249], "km": 0.3, "src": "openaddresses-ks", "county": "Crawford", "top": 5}
+{"q": "132 E Long St, Dighton, KS 67839, USA", "cat": "address-google", "at": [-100.46603, 38.48176], "km": 0.3, "src": "openaddresses-ks", "county": "Lane"}
+{"q": "8B Ne 20 Rd, Great Bend", "cat": "address", "at": [-98.77375, 38.39176], "km": 0.3, "src": "openaddresses-ks", "county": "Barton"}
+{"q": "317 e concord holyrood ks 67450", "cat": "address-typed", "at": [-98.40668, 38.5861], "km": 0.3, "src": "openaddresses-ks", "county": "Ellsworth"}
+{"q": "4630 W 77th St N", "cat": "address-street-only", "at": [-97.39854, 37.82523], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "16551 W 151st St, Olathe, KS 66062, USA", "cat": "address-google", "at": [-94.77664, 38.85455], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "4862 W 157th St, Overland Park", "cat": "address", "at": [-94.64405, 38.84643], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "1420 e 19th ave winfield ks 67156", "cat": "address-typed", "at": [-96.97912, 37.23035], "km": 0.3, "src": "openaddresses-ks", "county": "Cowley"}
+{"q": "525 N High St", "cat": "address-street-only", "at": [-97.3357, 38.0485], "km": 0.3, "src": "openaddresses-ks", "county": "Harvey", "top": 5}
+{"q": "210 S Farmland Rd, Apt 10, Garden City, KS 67846, USA", "cat": "address-google", "at": [-100.81051, 37.95748], "km": 0.3, "src": "openaddresses-ks", "county": "Finney"}
+{"q": "129 N Superior St, Hutchinson", "cat": "address", "at": [-97.88906, 38.05541], "km": 0.3, "src": "openaddresses-ks", "county": "Reno"}
+{"q": "21062 259th st tonganoxie ks 66086", "cat": "address-typed", "at": [-95.18006, 39.15377], "km": 0.3, "src": "openaddresses-ks", "county": "Leavenworth"}
+{"q": "1216 E 9th St", "cat": "address-street-only", "at": [-94.68393, 37.41569], "km": 0.3, "src": "openaddresses-ks", "county": "Crawford", "top": 5}
+{"q": "3336 Se Powell St, Topeka, KS 66605, USA", "cat": "address-google", "at": [-95.64733, 39.00578], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "2501 Se Adams St, Topeka", "cat": "address", "at": [-95.67047, 39.02227], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "9919 riley st overland park ks 66212", "cat": "address-typed", "at": [-94.67117, 38.94858], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "618 W 15th St", "cat": "address-street-only", "at": [-95.27686, 38.59358], "km": 0.3, "src": "openaddresses-ks", "county": "Franklin", "top": 5}
+{"q": "1004 S Martinson Ave, Wichita, KS 67213, USA", "cat": "address-google", "at": [-97.35578, 37.67261], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "7332 W Northwind St, Wichita", "cat": "address", "at": [-97.42761, 37.74464], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "1837 n volutsia ave wichita ks 67214", "cat": "address-typed", "at": [-97.30395, 37.71664], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "411 Raymond Bulot Dr", "cat": "address-street-only", "at": [-94.68459, 37.45735], "km": 0.3, "src": "openaddresses-ks", "county": "Crawford", "top": 5}
+{"q": "901 S H St, Wellington, KS 67152, USA", "cat": "address-google", "at": [-97.40257, 37.25724], "km": 0.3, "src": "openaddresses-ks", "county": "Sumner"}
+{"q": "265 S Diane Dr, Olathe", "cat": "address", "at": [-94.85478, 38.87982], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "2281a e water well rd salina ks 67401", "cat": "address-typed", "at": [-97.57194, 38.76898], "km": 0.3, "src": "openaddresses-ks", "county": "Saline"}
+{"q": "11171 S Old 81 Hwy", "cat": "address-street-only", "at": [-97.6119, 38.63348], "km": 0.3, "src": "openaddresses-ks", "county": "Saline", "top": 5}
+{"q": "9805 W 89th St, Overland Park, KS 66212, USA", "cat": "address-google", "at": [-94.69931, 38.96677], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "3620 Mosher Rd, Parsons", "cat": "address", "at": [-95.29443, 37.33201], "km": 0.3, "src": "openaddresses-ks", "county": "Labette"}
+{"q": "50 hopi lane scott city ks 67871", "cat": "address-typed", "at": [-100.96926, 38.48116], "km": 0.3, "src": "openaddresses-ks", "county": "Scott"}
+{"q": "4 E 1st Cir", "cat": "address-street-only", "at": [-97.36454, 37.83346], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "13311 E Rose St, Wichita, KS 67230, USA", "cat": "address-google", "at": [-97.18218, 37.67489], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "3916 Se Tecumseh Rd, Tecumseh", "cat": "address", "at": [-95.58461, 38.99724], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "912 w main st weir ks 66781", "cat": "address-typed", "at": [-94.78531, 37.30964], "km": 0.3, "src": "openaddresses-ks", "county": "Cherokee"}
+{"q": "304 W 8th St", "cat": "address-street-only", "at": [-100.12068, 39.03092], "km": 0.3, "src": "openaddresses-ks", "county": "Trego", "top": 5}
+{"q": "102 S Lindblad Dr, Assaria, KS 67416, USA", "cat": "address-google", "at": [-97.5978, 38.67963], "km": 0.3, "src": "openaddresses-ks", "county": "Saline"}
+{"q": "211 S Haslet St, Wellington", "cat": "address", "at": [-97.37328, 37.26433], "km": 0.3, "src": "openaddresses-ks", "county": "Sumner"}
+{"q": "27513 ne 2350 rd greeley ks 66033", "cat": "address-typed", "at": [-95.18452, 38.36867], "km": 0.3, "src": "openaddresses-ks", "county": "Anderson"}
+{"q": "1838 11 Rd", "cat": "address-street-only", "at": [-96.61865, 39.75051], "km": 0.3, "src": "openaddresses-ks", "county": "Marshall", "top": 5}
+{"q": "140 N 9th St, Leavenworth, KS 66048, USA", "cat": "address-google", "at": [-94.92585, 39.31823], "km": 0.3, "src": "openaddresses-ks", "county": "Leavenworth"}
+{"q": "2625 S West St, Wichita", "cat": "address", "at": [-97.39073, 37.64459], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "507 s quincy st st francis ks 67756", "cat": "address-typed", "at": [-101.803, 39.76979], "km": 0.3, "src": "openaddresses-ks", "county": "Cheyenne"}
+{"q": "21187 N Sail A Way Dr", "cat": "address-street-only", "at": [-95.5807, 38.68285], "km": 0.3, "src": "openaddresses-ks", "county": "Osage", "top": 5}
+{"q": "1001 N Grimes St, McPherson, KS 67460, USA", "cat": "address-google", "at": [-97.66256, 38.37942], "km": 0.3, "src": "openaddresses-ks", "county": "McPherson"}
+{"q": "1015 W Anita Dr, Haysville", "cat": "address", "at": [-97.36149, 37.57189], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "5300 s meridian ave wichita ks 67217", "cat": "address-typed", "at": [-97.36498, 37.59836], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "315 Vine St", "cat": "address-street-only", "at": [-94.91007, 39.30751], "km": 0.3, "src": "openaddresses-ks", "county": "Leavenworth", "top": 5}
+{"q": "7748 Harper Rd, Fredonia, KS 66736, USA", "cat": "address-google", "at": [-95.83405, 37.48278], "km": 0.3, "src": "openaddresses-ks", "county": "Wilson"}
+{"q": "1012 240th Ave, Hays", "cat": "address", "at": [-99.33666, 38.82944], "km": 0.3, "src": "openaddresses-ks", "county": "Ellis"}
+{"q": "8846 sw burch rd wakarusa ks 66546", "cat": "address-typed", "at": [-95.75188, 38.90604], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "8013 E Zimmerly St", "cat": "address-street-only", "at": [-97.24342, 37.66806], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "925 E River Rd, Apt 1408, El Dorado, KS 67042, USA", "cat": "address-google", "at": [-96.83421, 37.81652], "km": 0.3, "src": "openaddresses-ks", "county": "Butler"}
+{"q": "15102 206th St, Linwood", "cat": "address", "at": [-95.05599, 39.04896], "km": 0.3, "src": "openaddresses-ks", "county": "Leavenworth"}
+{"q": "615 ne grattan st topeka ks 66616", "cat": "address-typed", "at": [-95.64947, 39.0631], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "1312 W 9th St", "cat": "address-street-only", "at": [-97.36915, 38.05369], "km": 0.3, "src": "openaddresses-ks", "county": "Harvey", "top": 5}
+{"q": "6536 Se Ratner Rd, Berryton, KS 66409, USA", "cat": "address-google", "at": [-95.56994, 38.94885], "km": 0.3, "src": "openaddresses-ks", "county": "Shawnee"}
+{"q": "2411 Louisiana St, Lawrence", "cat": "address", "at": [-95.24355, 38.93903], "km": 0.3, "src": "openaddresses-ks", "county": "Douglas"}
+{"q": "15513 w 94th ter lenexa ks 66219", "cat": "address-typed", "at": [-94.76642, 38.95681], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "517 S Poplar St", "cat": "address-street-only", "at": [-97.34799, 38.03758], "km": 0.3, "src": "openaddresses-ks", "county": "Harvey", "top": 5}
+{"q": "3403 Airport Cir, Pittsburg, KS 66762, USA", "cat": "address-google", "at": [-94.73441, 37.44255], "km": 0.3, "src": "openaddresses-ks", "county": "Crawford"}
+{"q": "9578 110th St, Ozawkie", "cat": "address", "at": [-95.42622, 39.24463], "km": 0.3, "src": "openaddresses-ks", "county": "Jefferson"}
+{"q": "306 s colorado ave burrton ks 67020", "cat": "address-typed", "at": [-97.67517, 38.02065], "km": 0.3, "src": "openaddresses-ks", "county": "Harvey"}
+{"q": "11556 Sw Alabama Rd", "cat": "address-street-only", "at": [-95.51855, 38.06091], "km": 0.3, "src": "openaddresses-ks", "county": "Anderson", "top": 5}
+{"q": "11388 Strang Line Rd, Lenexa, KS 66215, USA", "cat": "address-google", "at": [-94.76043, 38.92221], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "718 Pecan St, Chetopa", "cat": "address", "at": [-95.09365, 37.03985], "km": 0.3, "src": "openaddresses-ks", "county": "Labette"}
+{"q": "21623 w 98th st lenexa ks 66220", "cat": "address-typed", "at": [-94.83696, 38.95036], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "511 N Illinois Ave", "cat": "address-street-only", "at": [-97.16804, 37.27908], "km": 0.3, "src": "openaddresses-ks", "county": "Sumner", "top": 5}
+{"q": "715 Yuma St, Manhattan, KS 66502, USA", "cat": "address-google", "at": [-96.56763, 39.17505], "km": 0.3, "src": "openaddresses-ks", "county": "Riley"}
+{"q": "2508 Kensington Pl, Leavenworth", "cat": "address", "at": [-94.94809, 39.29157], "km": 0.3, "src": "openaddresses-ks", "county": "Leavenworth"}
+{"q": "1220 coolidge st great bend ks 67530", "cat": "address-typed", "at": [-98.79671, 38.3643], "km": 0.3, "src": "openaddresses-ks", "county": "Barton"}
+{"q": "9735 Edgerton Rd", "cat": "address-street-only", "at": [-95.01744, 38.95258], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson", "top": 5}
+{"q": "13022 E 69th St N, Wichita, KS 67228, USA", "cat": "address-google", "at": [-97.18709, 37.81213], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "308 N 5th St, Arkansas City", "cat": "address", "at": [-97.04496, 37.0651], "km": 0.3, "src": "openaddresses-ks", "county": "Cowley"}
+{"q": "10600 w 52nd cir shawnee ks 66203", "cat": "address-typed", "at": [-94.70861, 39.03449], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "4301 W 24th Pl", "cat": "address-street-only", "at": [-95.29633, 38.93998], "km": 0.3, "src": "openaddresses-ks", "county": "Douglas", "top": 5}
+{"q": "5736 S Broadway Ave, Lot 1, Wichita, KS 67216, USA", "cat": "address-google", "at": [-97.33339, 37.59123], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "813 S Main St, Leon", "cat": "address", "at": [-96.78253, 37.68209], "km": 0.3, "src": "openaddresses-ks", "county": "Butler"}
+{"q": "910 osage st manhattan ks 66502", "cat": "address-typed", "at": [-96.57057, 39.1828], "km": 0.3, "src": "openaddresses-ks", "county": "Riley"}
+{"q": "2021 N Broadmoor St 502", "cat": "address-street-only", "at": [-97.25034, 37.71971], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick", "top": 5}
+{"q": "1111 W Lincoln St, Lyons, KS 67554, USA", "cat": "address-google", "at": [-98.21658, 38.34385], "km": 0.3, "src": "openaddresses-ks", "county": "Rice"}
+{"q": "1417 N Lynnhurst Ave, Wichita", "cat": "address", "at": [-97.39149, 37.71131], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "4782 k-33 hwy wellsville ks 66092", "cat": "address-typed", "at": [-95.07738, 38.72997], "km": 0.3, "src": "openaddresses-ks", "county": "Franklin"}
+{"q": "27010 New Lawrence Dr", "cat": "address-street-only", "at": [-94.94569, 39.26343], "km": 0.3, "src": "openaddresses-ks", "county": "Leavenworth", "top": 5}
+{"q": "21241 W 115th St, Olathe, KS 66061, USA", "cat": "address-google", "at": [-94.83145, 38.92018], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "7503 W 83rd St, Overland Park", "cat": "address", "at": [-94.67267, 38.97835], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson"}
+{"q": "19494 s stubbs rd quenemo ks 66528", "cat": "address-typed", "at": [-95.51898, 38.71349], "km": 0.3, "src": "openaddresses-ks", "county": "Osage"}
+{"q": "8721 W 81st Ter", "cat": "address-street-only", "at": [-94.68747, 38.98101], "km": 0.3, "src": "openaddresses-ks", "county": "Johnson", "top": 5}
+{"q": "614 E Jayhawk Dr, Cheney, KS 67025, USA", "cat": "address-google", "at": [-97.77326, 37.63474], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "3000 Tuttle Creek Boulevard, Manhattan", "cat": "address", "at": [-96.57974, 39.2217], "km": 0.3, "src": "openaddresses-ks", "county": "Riley"}
+{"q": "3659 w 13th st n wichita ks 67203", "cat": "address-typed", "at": [-97.3866, 37.70711], "km": 0.3, "src": "openaddresses-ks", "county": "Sedgwick"}
+{"q": "120 S 2nd St", "cat": "address-street-only", "at": [-100.46924, 38.48163], "km": 0.3, "src": "openaddresses-ks", "county": "Lane", "top": 5}
