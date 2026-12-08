@@ -1,0 +1,71 @@
+"""`hah cloud`: what a builder is given, and how a launch picks an instance (no AWS calls)."""
+
+import subprocess
+import types
+
+import pytest
+
+from hah import cloud
+
+
+def _cloud():
+    c = cloud.Cloud.__new__(cloud.Cloud)
+    c.bucket, c.ecr = "homearea-build-1", "1.dkr.ecr.us-east-1.amazonaws.com/homearea-pipeline"
+    return c
+
+
+def test_user_data_puts_the_runs_settings_after_the_shebang_quoted(tmp_path):
+    ud = cloud.user_data("r1", _cloud(), "abc123", "uv run hah build lu && echo 'it's done'", 6, ["lu", "osm"], True)
+    lines = ud.split("\n")
+    assert lines[0] == "#!/bin/bash"
+    assert "RUN_ID=r1" in lines[1:12] and "SAVE_OUT=1" in lines[1:12] and "MAX_HOURS=6" in lines[1:12]
+    # the shell reads back exactly what was asked, quotes and all
+    head = "\n".join(lines[:12])
+    got = subprocess.run(["bash", "-c", head + '\nprintf "%s|%s" "$COMMANDS" "$CACHE_PREFIXES"'], capture_output=True, text=True).stdout
+    assert got == "uv run hah build lu && echo 'it's done'|lu osm"
+    assert len(ud.encode()) < 16_000  # EC2's user-data limit
+
+
+class FakeEC2:
+    def __init__(self, refuse):
+        self.refuse = set(refuse)
+        self.tried = []
+
+    def describe_spot_price_history(self, **kw):
+        return {"SpotPriceHistory": [{"InstanceType": t, "SpotPrice": str(p)} for t, p in
+                                     (("m8gd.4xlarge", 0.30), ("m7gd.4xlarge", 0.20), ("r8gd.2xlarge", 0.25), ("r8gd.2xlarge", 0.22))]}
+
+    def run_instances(self, **kw):
+        self.tried.append((kw["InstanceType"], "InstanceMarketOptions" in kw))
+        if kw["InstanceType"] in self.refuse:
+            e = Exception("no capacity")
+            e.response = {"Error": {"Code": "InsufficientInstanceCapacity"}}
+            raise e
+        return {"Instances": [{"InstanceId": "i-1", "InstanceType": kw["InstanceType"]}]}
+
+
+def test_launch_tries_the_cheapest_spot_type_first_and_moves_on_when_there_is_no_capacity():
+    c = _cloud()
+    c.ec2 = FakeEC2(refuse={"m7gd.4xlarge"})
+    inst = c.launch("r1", "#!/bin/bash", "large", spot=True)
+    # priced types only, cheapest first (r8gd at its lowest zone price); unpriced ones skipped
+    assert c.ec2.tried == [("m7gd.4xlarge", True), ("r8gd.2xlarge", True)]
+    assert inst["InstanceType"] == "r8gd.2xlarge"
+
+
+def test_launch_on_demand_uses_the_listed_order_and_gives_up_cleanly():
+    c = _cloud()
+    c.ec2 = FakeEC2(refuse=set(cloud.SIZES["small"]))
+    with pytest.raises(SystemExit, match="no builder could start"):
+        c.launch("r1", "#!/bin/bash", "small", spot=False)
+    assert [t for t, spot in c.ec2.tried] == cloud.SIZES["small"] and not any(s for _, s in c.ec2.tried)
+
+
+def test_unpushed_commits_are_refused(monkeypatch):
+    def fake_git(*a):
+        return {"rev-parse": "deadbeef", "branch": ""}[a[0]]
+
+    monkeypatch.setattr(cloud, "_git", fake_git)
+    monkeypatch.setattr(cloud.subprocess, "run", lambda *a, **k: types.SimpleNamespace(returncode=0))
+    with pytest.raises(SystemExit, match="isn't on GitHub yet"):
+        cloud._pushed_sha("HEAD")

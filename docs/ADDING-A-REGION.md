@@ -352,3 +352,16 @@ What a country needs, in the order that works:
 7. **Docs, publish, merge**, as for any region. Take the publish lock when another session is
    publishing too: `mkdir ~/Projects/beveradb/hah-data-cache/.publish.lock`, publish, `rmdir`
    (`hah publish` reads `regions.json`, changes it and writes it back).
+
+## Building a big region (since 2026-12-08)
+
+The Mac has room for a state or a small country. Anything with a multi-GB extract or tens of
+millions of addresses (France, Canada, Germany) builds on a one-off AWS builder:
+`hah cloud build <region> [--publish]` (`docs/OPERATIONS.md`, "Building in the cloud"). The
+builder checks out a **pushed** commit, so push the region's branch first. It fetches every
+`Source` itself, from a fresh IP with fast bandwidth. Sources that only exist on the Mac have to be
+sent up first with `hah cloud cache push <cache path>`: outputs of converter scripts (`make_nar_csv.py`,
+`make_gnaf_csv.py`, …) and `ManualDownloadRequired` files. Alternatively, run the converter on the
+builder: `hah cloud run -- "uv run python scripts/make_nar_csv.py … && uv run hah build ca"`.
+Afterwards, `hah cloud fetch <run>` brings the build back for `make_search_corpus.py` and the
+corpus test (`uv run hah serve --out out`).

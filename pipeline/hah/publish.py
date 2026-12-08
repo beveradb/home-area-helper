@@ -99,7 +99,10 @@ def stage(region_dir: Path, staging: Path) -> tuple[int, int]:
         else:
             dest = staging / "raw" / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
-            os.link(real, dest) if real.stat().st_dev == staging.stat().st_dev else shutil.copy2(real, dest)
+            try:  # a hard link where it can; across two mounts of one disk (a container's) it can't
+                os.link(real, dest)
+            except OSError:
+                shutil.copy2(real, dest)
             n_raw += 1
     return n_gz, n_raw
 
@@ -116,33 +119,79 @@ class IndexReadError(RuntimeError):
     pass
 
 
-def read_index(env: dict) -> dict:
-    """The live regions.json, read from R2 itself (never through the CDN cache).
-    Only a missing object counts as 'first publish'; any other failure aborts."""
-    r = subprocess.run(["rclone", "cat", f"hahr2:{BUCKET}/regions.json"], capture_output=True, text=True, env=env)
-    if r.returncode != 0:
-        exists = subprocess.run(["rclone", "lsf", f"hahr2:{BUCKET}/", "--include", "regions.json"],
-                                capture_output=True, text=True, env=env)
-        if exists.returncode == 0 and "regions.json" not in exists.stdout:
-            return {"regions": []}
-        raise IndexReadError(f"could not read regions.json from R2: {r.stderr.strip()[:300]}")
+class IndexChanged(RuntimeError):
+    """regions.json changed between our read and our write (another publisher got there first)."""
+
+
+def _s3(env: dict):
+    """An S3 client for R2 (the rclone credentials). regions.json goes through it, not rclone,
+    because only the S3 API has conditional writes."""
+    import boto3
+
+    return boto3.client("s3", endpoint_url=env["RCLONE_CONFIG_HAHR2_ENDPOINT"], region_name="auto",
+                        aws_access_key_id=env["RCLONE_CONFIG_HAHR2_ACCESS_KEY_ID"],
+                        aws_secret_access_key=env["RCLONE_CONFIG_HAHR2_SECRET_ACCESS_KEY"])
+
+
+def read_index_etag(env: dict) -> tuple[dict, str | None]:
+    """The live regions.json, read from R2 itself (never through the CDN cache), and its ETag
+    (None: there is none yet). Only a missing object counts as 'first publish'; any other
+    failure aborts."""
+    s3 = _s3(env)
     try:
-        index = json.loads(r.stdout)
+        obj = s3.get_object(Bucket=BUCKET, Key="regions.json")
+        body, etag = obj["Body"].read().decode("utf-8"), obj["ETag"]
+    except Exception as e:
+        code = getattr(e, "response", {}).get("Error", {}).get("Code", "")
+        if code in ("NoSuchKey", "404"):
+            return {"regions": []}, None
+        raise IndexReadError(f"could not read regions.json from R2: {str(e)[:300]}") from e
+    try:
+        index = json.loads(body)
     except json.JSONDecodeError as e:
         raise IndexReadError(f"regions.json in R2 is not valid JSON: {e}") from e
     if not isinstance(index.get("regions"), list):
         raise IndexReadError("regions.json in R2 has no 'regions' list")
-    return index
+    return index, etag
 
 
-def write_index(index: dict, env: dict) -> None:
-    with tempfile.TemporaryDirectory() as tmp:
-        p = Path(tmp) / "regions.json"
-        p.write_text(json.dumps(index, indent=1))
-        subprocess.run(["rclone", "copyto", str(p), f"hahr2:{BUCKET}/regions.json", "--s3-no-check-bucket",
-                        "--header-upload", f"Cache-Control: {SHORT}", "--header-upload", "Content-Type: application/json"],
-                       check=True, env=env)
-    purge([f"{PUBLIC_URL}/regions.json"])
+def read_index(env: dict) -> dict:
+    return read_index_etag(env)[0]
+
+
+def write_index(index: dict, env: dict, etag: str | None) -> None:
+    """Write regions.json only if it is still the version read (ETag ``etag``; None: only if there
+    is none yet). Publishers on different machines (the Mac, a cloud builder) can't share a lock,
+    so this is what stops one switch from undoing another's. Raises IndexChanged otherwise."""
+    cond = {"IfMatch": etag} if etag else {"IfNoneMatch": "*"}
+    try:
+        _s3(env).put_object(Bucket=BUCKET, Key="regions.json", Body=json.dumps(index, indent=1).encode(),
+                            ContentType="application/json", CacheControl=SHORT, **cond)
+    except Exception as e:
+        code = getattr(e, "response", {}).get("Error", {}).get("Code", "")
+        if code in ("PreconditionFailed", "412", "ConditionalRequestConflict"):
+            raise IndexChanged("regions.json changed since it was read") from e
+        raise
+    try:  # the switch is done; a cache purge that fails only delays it by up to five minutes
+        purge([f"{PUBLIC_URL}/regions.json"])
+    except Exception as e:
+        log.warning("regions.json switched, but the cache purge failed (%s): it updates within 5 minutes", e)
+
+
+def update_index(env: dict, change, attempts: int = 8):
+    """Read regions.json, apply ``change(index)`` (which edits it and returns a result), write it
+    back if nobody else has meanwhile, else start again from a fresh read."""
+    for attempt in range(attempts):
+        index, etag = read_index_etag(env)
+        result = change(index)
+        try:
+            write_index(index, env, etag)
+            return result
+        except IndexChanged:
+            log.info("regions.json changed under us (another publish); reading it again (%d)", attempt + 1)
+            time.sleep(1 + attempt)
+    raise SystemExit("regions.json kept changing during the switch; nothing was switched. Run the publish again "
+                     "with --force (the upload is done).")
 
 
 def prefix_exists(prefix: str, env: dict) -> bool:
@@ -217,7 +266,8 @@ def publish(out_root: Path, region: str, version: str | None, *, prune: bool = T
 
     # flip the pointer. The list is read again first: an upload takes minutes, and another
     # session may have published a region meanwhile (two sessions added regions on 2026-12-08);
-    # writing back the copy read before the upload would drop theirs.
+    # writing back the copy read before the upload would drop theirs. The write is conditional on
+    # the copy read (update_index), so a publisher on another machine can't be overwritten either.
     with flip_lock():
         keep = _flip(region, version, prefix, manifest, env)
     if prune:
@@ -259,28 +309,30 @@ def flip_lock():
 
 def _flip(region: str, version: str, prefix: str, manifest: dict, env: dict) -> set[str]:
     """Point regions.json at the new version; returns the versions to keep (this one and the last)."""
-    index = read_index(env)
-    entry = {"id": region, "name": manifest["name"], "version": version, "path": prefix, "bbox": manifest["bbox"],
-             "publishedAt": dt.datetime.now(dt.UTC).isoformat(timespec="seconds")}
-    if manifest.get("area"):
-        # where in the bbox the region has data: the app asks "which region is this point in?"
-        # of this list, without loading each region's manifest
-        entry["area"] = manifest["area"]
-    previous = [r for r in index.get("regions", []) if r["id"] == region]
-    # a republished region keeps its place in the list (the app's fallback is the first region);
-    # a new one goes at the end
-    regions = index.get("regions", [])
-    if previous:
-        index["regions"] = [entry if r["id"] == region else r for r in regions]
-    else:
-        index["regions"] = regions + [entry]
-    if previous and previous[0]["path"] != prefix:
-        entry["previous"] = previous[0]["path"]
-    elif previous and previous[0].get("previous"):
-        entry["previous"] = previous[0]["previous"]  # --force republish of the live version keeps rollback
-    write_index(index, env)
+    def change(index: dict) -> set[str]:
+        entry = {"id": region, "name": manifest["name"], "version": version, "path": prefix, "bbox": manifest["bbox"],
+                 "publishedAt": dt.datetime.now(dt.UTC).isoformat(timespec="seconds")}
+        if manifest.get("area"):
+            # where in the bbox the region has data: the app asks "which region is this point in?"
+            # of this list, without loading each region's manifest
+            entry["area"] = manifest["area"]
+        previous = [r for r in index.get("regions", []) if r["id"] == region]
+        # a republished region keeps its place in the list (the app's fallback is the first region);
+        # a new one goes at the end
+        regions = index.get("regions", [])
+        if previous:
+            index["regions"] = [entry if r["id"] == region else r for r in regions]
+        else:
+            index["regions"] = regions + [entry]
+        if previous and previous[0]["path"] != prefix:
+            entry["previous"] = previous[0]["path"]
+        elif previous and previous[0].get("previous"):
+            entry["previous"] = previous[0]["previous"]  # --force republish of the live version keeps rollback
+        return {prefix, *(r["path"] for r in previous)}
+
+    keep = update_index(env, change)
     log.info("live: %s -> %s", region, prefix)
-    return {prefix, *(r["path"] for r in previous)}
+    return keep
 
 
 def start_live_checks(reason: str) -> None:
@@ -311,18 +363,20 @@ def prune_versions(region: str, env: dict, keep: set[str]) -> None:
 def rollback(region: str) -> None:
     """Point regions.json back at the previous version recorded in it."""
     env = rclone_env()
-    index = read_index(env)
-    entries = [r for r in index["regions"] if r["id"] == region]
-    if not entries:
-        raise SystemExit(f"region {region} is not published")
-    r = entries[0]
-    if not r.get("previous"):
-        raise SystemExit("no previous version recorded")
-    if not prefix_exists(r["previous"], env):
-        raise SystemExit(f"previous version {r['previous']} no longer exists in R2")
-    r["path"], r["previous"] = r["previous"], r["path"]
-    r["version"] = r["path"].split("/")[-1]
-    write_index(index, env)
+
+    def change(index: dict) -> None:
+        entries = [r for r in index["regions"] if r["id"] == region]
+        if not entries:
+            raise SystemExit(f"region {region} is not published")
+        r = entries[0]
+        if not r.get("previous"):
+            raise SystemExit("no previous version recorded")
+        if not prefix_exists(r["previous"], env):
+            raise SystemExit(f"previous version {r['previous']} no longer exists in R2")
+        r["path"], r["previous"] = r["previous"], r["path"]
+        r["version"] = r["path"].split("/")[-1]
+
+    update_index(env, change)
 
 
 def add_parser(sub: argparse._SubParsersAction) -> None:

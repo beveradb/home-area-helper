@@ -7,11 +7,84 @@
 | Site | Cloudflare Pages project `homearea` → `homearea.info` | free |
 | Data | R2 bucket `homearea-data` → `data.homearea.info` (custom domain) | free tier (≤ 10 GB, egress free) |
 | Edge cache | zone `homearea.info` cache rule "Edge-cache all region data on data.homearea.info" | free |
-| Builds | Andrew's Mac (pipeline), GitHub Actions (app) | free |
+| Builds | Andrew's Mac (small regions, development); one-off AWS builders (`hah cloud`, big regions); GitHub Actions (app) | Mac and Actions free; AWS from the Nomad Karaoke account's credits (below) |
 
 All in the personal Cloudflare account: `hah publish` reads `CLOUDFLARE_API_TOKEN` and
 `CLOUDFLARE_ACCOUNT_ID` from `~/Projects/beveradb/.envrc` (the repo's own `.envrc` doesn't load it:
 `direnv exec ~/Projects/beveradb uv run hah publish <region>`), else `HAH_CF_TOKEN`/`HAH_CF_ACCOUNT`. Nothing runs on hf1/hf2.
+
+## Building in the cloud (`hah cloud`, since 2026-12-08)
+
+The Mac ran out of disk for France and Canada (handoff `docs/handoff/2026-12-08-cloud-build-pipeline-handoff.md`).
+Big regions build on a one-off AWS instance that exists only while it builds.
+
+**Andrew's decision (2026-12-08):** nothing out of pocket. Use the AWS Activate credits in the
+Nomad Karaoke account (790139457751: $5,000, valid until 2028-10-31), burning **no more than $100
+a month** of them. Everything homearea has there must be easy to delete in one go once the
+pipeline stops running regularly. Ongoing hosting stays on Cloudflare and as close to free as
+possible. Cloudflare spend during the build-out months is fine.
+
+**Options compared** (prices checked 2026-12-08; about 35 build-hours a month):
+
+| Option | Cost a month | Biggest build | Why not / why |
+|---|---|---|---|
+| **AWS spot on the Activate credits** (chosen) | about $10–20 of credits, $0 cash | anything (64 GB RAM, 474–950 GB NVMe) | free to Andrew; everything sits in one stack, so teardown is one script |
+| Hetzner Cloud on demand (CPX62/CCX43) | about €12–18 cash | anything | cheapest cash option; but it is cash |
+| GitHub `ubuntu-latest` (public repo) | $0 | up to about the Netherlands (16 GB RAM, about 14 GB of free disk, 30–45 GB after deleting toolchains) | too small for France or Canada; no cache between runs beyond 10 GB |
+| Hetzner AX42 dedicated | €99 + €49 setup | anything | always on |
+| hf1/hf2 home servers | $0 | no | Celeron, 7–15 GB RAM; hf2 runs the listings service |
+| Mac + external disk | a disk | Mac's RAM (36 GB) | keeps Geofabrik's per-IP throttle and ties up the Mac |
+
+**What it is.** Stack `homearea-build` (`infra/aws/homearea-build.yaml`, us-east-1: eu-west-1's
+vCPU quota is 5) holds all of it, tagged `project=homearea`:
+- the S3 bucket `homearea-build-790139457751`: `cache/` (the source cache), `out/<run>/` (builds,
+  kept 30 days) and `runs/<run>/` (log and status, 90 days);
+- the ECR repository `homearea-pipeline`: the image from `pipeline/Dockerfile`. A builder builds it
+  when the hash of the Dockerfile and lockfile is new, then pushes it;
+- a launch template for Amazon Linux 2023 on Graviton, with a role that can only reach that bucket,
+  that repository and `/homearea/` parameters, and a security group with no inbound rules;
+- the IAM user `homearea-operator`, used by `hah cloud` (`HAH_AWS_ACCESS_KEY_ID` /
+  `HAH_AWS_SECRET_ACCESS_KEY` in `~/Projects/beveradb/.envrc`);
+- a budget, `homearea-builds`: $100 a month, credits not counted, emails at 50%, 90% and a forecast of 100%.
+
+A run (`pipeline/cloud/builder.sh`, the instance's user data):
+1. The instance (spot by default, the cheapest of several Graviton "d" types) mounts its NVMe.
+2. It checks out the **pushed** commit and pulls or builds the image.
+3. It syncs `cache/` down and runs the commands in the image, with `/homearea/env/*` from SSM as
+   the environment.
+4. It syncs new sources back up, saves `pipeline/out/<region>` as `out/<run>/<region>.tar.zst`, and
+   powers off. The instance then terminates.
+
+A run never outlives `--max-hours` (default 6).
+
+```bash
+cd pipeline   # every command: direnv exec ~/Projects/beveradb uv run hah cloud …
+hah cloud build lu                      # follows the log to the end; the build stays in S3
+hah cloud build ca --publish            # validate + publish to R2 (conditional regions.json write), then live checks
+hah cloud fetch <run>                   # the build into pipeline/out, for the corpus or `hah serve`
+hah cloud run -- "uv run hah build fr --only zones && uv run python scripts/x.py"
+hah cloud status | logs <run> -f | stop <run>
+hah cloud cache push ca/nar             # sources made on the Mac (converter scripts, manual downloads)
+hah cloud secrets push DATAFORDELER_API_KEY   # anything a build reads from the environment
+hah cloud cost                          # this month, by service (tagged costs lag a day)
+aws ssm start-session --target <instance-id>  # a shell on a running builder (Session Manager plugin)
+```
+
+Options:
+- `--size small`: 32 GB RAM, for states and small countries.
+- `--on-demand`: when a spot interruption would hurt, e.g. a multi-hour build. It costs about 2–3 times as much.
+- `--cache <folders>`: sync less than the whole cache.
+
+**Publishing from two places.** `hah publish` switches `regions.json` with a conditional write
+(`If-Match` on the ETag it read; `update_index` in `publish.py`). If anyone wrote in between, it
+reads the list again and retries, so a cloud publish and a Mac publish can't drop each other's
+region. The folder lock (`HAH_PUBLISH_FLIP_LOCK`) still works on the Mac.
+
+**Removing it all** (when the pipeline no longer runs regularly). With the Nomad Karaoke admin key
+(`NOMAD_AWS_*` in `~/Projects/nomadkaraoke/.envrc`), run `infra/aws/teardown.sh`. It terminates
+builders, empties the bucket, deletes `/homearea/` parameters and the operator's keys, then deletes
+the stack. The site and its data stay on Cloudflare and are unaffected. `infra/aws/deploy.sh`
+recreates the stack, after which the cache refills on the first builds.
 
 ## Deploying the app
 
@@ -19,6 +92,13 @@ Merging to `main` runs CI; when it passes, `.github/workflows/deploy.yml` runs `
 `wrangler pages deploy app/dist --project-name homearea`. The repo secret
 `CLOUDFLARE_API_TOKEN` is an account token limited to **Pages Read/Write** ("homearea.info
 GitHub Actions Pages deploy"); `CLOUDFLARE_ACCOUNT_ID` is the personal account.
+
+CI runs only the jobs a change touches (`ci.yml`'s `changes` job: a docs-only PR runs no tests;
+the end-to-end suite runs only for app, engine or dependency changes, in Playwright's own container
+image). `deploy.yml` compares the commit with the one Cloudflare is serving and deploys only when
+something the site is built from changed (`app/`, `engine/`, the package files, listings'
+`filters.json`); only a real deploy starts the live checks. **Actions → deploy → Run workflow**
+always deploys.
 
 Manual deploy: `npm run build -w app && wrangler pages deploy app/dist --project-name homearea --branch main`.
 

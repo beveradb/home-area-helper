@@ -44,9 +44,9 @@ def extract_basemap(bbox: list[float], maxzoom: int, key: str, *, build: str | N
         return dest
     build = build or latest_build()
     tmp = dest.with_suffix(".tmp.pmtiles")
+    dest.parent.mkdir(parents=True, exist_ok=True)  # a fresh cache (a cloud builder's first run) has no basemap/
     if outline is not None:
         shape_file = dest.with_suffix(".outline.geojson")
-        shape_file.parent.mkdir(parents=True, exist_ok=True)
         shape_file.write_text(json.dumps(outline))
         where = f"--region={shape_file}"
     else:
