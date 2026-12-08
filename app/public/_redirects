@@ -1,7 +1,13 @@
 # Each region has an address; all of them are the one app (the list is REGIONS in app/src/config.ts).
 /gb / 200
 /nl / 200
+/au / 200
+/fi / 200
+/ie / 200
+/nir / 200
+/no / 200
 /nz / 200
+/se / 200
 /us/sc / 200
 /us/nc / 200
 /us/tx / 200

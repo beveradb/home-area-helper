@@ -25,11 +25,11 @@ Decisions marked (lead) were made by the lead session on 2026-12-08 for the owne
   Britain. The ONS Postcode Directory has more (50,148) and better points, but its BT rows carry
   Land & Property Services' licence for internal business use only: not used, for the owner to
   decide.
-- Timetables (lead): Translink publishes TransXChange, not GTFS, and nothing in the build reads
-  that yet. Until a converter exists the only feed is the Republic's national one (the National
-  Transport Authority's ``GTFS_All``; the same cached file as the Ireland region), clipped to the
-  box: cross-border coaches and trains and the border counties' own buses, not Translink's
-  network.
+- Timetables (lead): none yet. Translink publishes TransXChange, not GTFS, and nothing in the build
+  reads that. The Republic's national feed (the National Transport Authority's ``GTFS_All``, the
+  same cached file as the Ireland region) reaches the box almost only with the border counties'
+  own buses, which would switch "Bus" on with nothing behind it in Belfast: it is kept in
+  ``FEEDS`` for a converter to join, and not used.
 - Homes (lead): none yet, so the region shows the site's apology. Rightmove and OnTheMarket
   take the drawn-area link but list almost nothing here (5 and 2 homes for sale in Greater
   Belfast); Zoopla, PropertyPal and PropertyNews refused plain requests.
@@ -52,7 +52,7 @@ OSM_IRELAND = geofabrik("europe/ireland-and-northern-ireland")
 POSTCODES = geonames_postcodes("GB", full=True)
 
 # The Republic's national feed: the same cache file the Ireland region reads (``regions/ie.py``).
-NTA = Source(key="transit/ie/gtfs-all.zip", url="https://www.transportforireland.ie/transitData/Data/GTFS_All.zip",
+NTA = Source(key="transit/ie/nta-all.zip", url="https://www.transportforireland.ie/transitData/Data/GTFS_All.zip",
              licence="CC BY 4.0", attribution="National Transport Authority (Transport for Ireland)")
 FEEDS = [Feed("nta", NTA)]
 

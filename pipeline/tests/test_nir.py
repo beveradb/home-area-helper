@@ -196,7 +196,7 @@ def test_the_feed_is_the_republics_national_one_shared_with_ireland():
     # the Republic's feed is kept for when a converter adds Translink's; no timetables until then
     assert [f.id for f in nir.FEEDS] == ["nta"] and nir.COUNTRY.feeds is None
     src = nir.FEEDS[0].source
-    assert src.key == "transit/ie/gtfs-all.zip" and src.licence == "CC BY 4.0"
+    assert src.key == "transit/ie/nta-all.zip" and src.licence == "CC BY 4.0"
     assert src.url == "https://www.transportforireland.ie/transitData/Data/GTFS_All.zip"
     assert src.attribution == "National Transport Authority (Transport for Ireland)"
 

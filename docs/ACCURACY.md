@@ -105,6 +105,28 @@ say nothing about it, and the GB tuning (peak-hour factors on low-limit streets)
 applied. Walking and cycling use the same speeds as GB. Find or generate US references and
 record a baseline here before tuning anything.
 
+## Ireland and Northern Ireland (unmeasured)
+
+Both built 2026-12-08. **Driving is unmeasured in both, and public transport in Ireland.** There
+are no reference isochrones: the TravelTime key's month is spent (100 hits a month), so nothing
+was captured, and the Great Britain and Netherlands figures above say nothing about either
+region.
+
+- Ireland (`ie`) uses the `ie` road profile (`pipeline/hah/roads/profiles.py`): km/h defaults
+  from the general limits (motorways 120, national roads 100, built-up 50) and the implied limits
+  `ie:urban` (50), `ie:rural` (80), `ie:regional` (80), `ie:national` (100), `ie:motorway` (120)
+  and `ie:local` (60, the rural local limit since February 2025). No tuning file.
+- Northern Ireland (`nir`) uses the `gb` profile (mph; 30, 60, 70) without Great Britain's
+  tuning file (its manifest's `tuning` is empty), so the GB driving scores do not carry over.
+- Ireland's timetable areas (the NTA's feed for Tuesday 2026-12-15: 96,878 connections) have no
+  reference to compare with. The only check so far is a count of the feed against the build (the
+  1,320 rail connections in the window are all the feed has). Northern Ireland has no timetables
+  at all, so there is nothing to measure.
+- Walking and cycling use the same speeds as GB.
+
+Capture TravelTime references through the backend when the month turns (ask Andrew first) and
+record a baseline here before tuning anything.
+
 ## Place search
 
 Scored against real queries with answers from outside the index (`app/corpus/search/`,
@@ -412,6 +434,34 @@ unchanged by the Dutch search (GB 87%, SC 90%, NC 84%, TX 72%, NY 92%, CA 90% on
 The 26 named searches (`search.data.test.ts`) pass; "Schiphol" alone puts the A4's junction of
 that name first, the airport's station and terminal after it (OSM names the airport "Luchthaven
 Schiphol").
+
+### 2026-12-08: Ireland's and Northern Ireland's first builds
+
+Ireland (`ie`) on a key of 260 cases (`app/corpus/search/ie.jsonl`): 200 places from GeoNames
+(47 towns, 153 villages; the Republic only, GeoNames' `IE` file has none in the north) and 60 of
+the built Eircode routing keys. Northern Ireland (`nir`) on 160 cases
+(`app/corpus/search/nir.jsonl`): 100 GeoNames places (38 towns, 62 villages) and 60 of the built
+BT postcodes. Scored against the local builds of 2026-12-08.
+
+| Local builds of 2026-12-08 | Ireland, first result right | Northern Ireland, first result right |
+|---|---|---|
+| Towns, bare (47; 38) | 100% | 100% |
+| Villages, bare (153; 62) | 98% | 100% |
+| Postcodes: Eircode routing keys; BT postcodes (60; 60) | 100% | 100% |
+| **All (260; 160)** | **99%** | **100%** |
+
+Floors (`app/corpus/search/thresholds.json`): Ireland 96% overall (towns 96%, villages 95%,
+postcodes 98%); Northern Ireland 97% (96%, 96%, 98%).
+
+**Addresses are not scored in either region: no independent address key exists.** Neither has an
+open address register (Eircode's database and GeoDirectory are sold; Land & Property Services'
+Pointer is licensed), so every address in the index comes from OpenStreetMap alone and there is
+nothing outside it to hold out, as the BAG or the US states' address points were. OpenStreetMap
+has a house number for about 17% of the island's dwellings (494,423 objects; the dwelling count
+is an estimate), so most street-and-number searches in Ireland can at best find the street, and
+townland addresses only the townland. The postcode cases are the builds' own postcodes (drawn
+from GeoNames), so they test the search, not the points: a whole Eircode finds only its routing
+key's point, and where GeoNames' BT points come from is not stated.
 
 ## Tuning history
 

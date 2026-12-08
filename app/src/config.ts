@@ -23,7 +23,13 @@ export const REGIONS: Record<string, { path: string; blurb: string; home?: [numb
   gb: { path: "/gb", blurb: "England, Scotland and Wales" },
   nl: { path: "/nl", blurb: "All twelve provinces" },
   // countries added 2026-12-08 (pipeline/hah/regions/country.py), alphabetical by id
+  au: { path: "/au", blurb: "All states and territories" },
+  fi: { path: "/fi", blurb: "The mainland and Åland" },
+  ie: { path: "/ie", blurb: "All 26 counties" },
+  nir: { path: "/nir", blurb: "All six counties, and just over the border" },
+  no: { path: "/no", blurb: "The mainland and coastal islands" },
   nz: { path: "/nz", blurb: "North, South and Stewart Islands" },
+  se: { path: "/se", blurb: "All 21 counties" },
   "us-sc": {
     path: "/us/sc",
     blurb: "United States",

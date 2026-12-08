@@ -44,6 +44,12 @@ OUTLINE_REGIONS = ["gb", "us-sc", "us-nc", "us-tx", "us-ny", "us-ca", "nl"]
 # Northern Ireland is the United Kingdom's part on the island of Ireland. Each gets an outline too.
 COUNTRY_REGIONS: dict[str, tuple[str, tuple[float, float, float, float]]] = {
     "nl": ("NLD", (0.0, 50.0, 8.0, 54.0)),
+    "au": ("AUS", (112.0, -44.5, 154.5, -9.0)),
+    "fi": ("FIN+ALD", (19.0, 59.5, 32.0, 70.2)),
+    "ie": ("IRL", (-11.0, 51.2, -5.3, 55.6)),
+    "nir": ("GBR", (-8.3, 53.9, -5.3, 55.4)),
+    "no": ("NOR", (4.0, 57.5, 31.5, 71.5)),
+    "se": ("SWE", (10.0, 55.0, 25.0, 69.5)),
     "nz": ("NZL", (165.0, -48.0, 179.5, -33.5)),
 }
 TOL_OUTLINE = 0.003  # degrees a region's own outline may stray (about 300 m)
