@@ -32,7 +32,7 @@ area the map shows. The site draws the areas that meet everything you chose, nam
 gives you a property-portal link for each one, so you can set up alerts for new listings there.
 
 It covers Great Britain: England (IoD2025), Wales (WIMD 2025) and Scotland (SIMD 2020v2); the
-Netherlands; New Zealand, Ireland, Northern Ireland and the other countries added since
+Netherlands; New Zealand, Ireland, Northern Ireland, Norway, Belgium and the other countries added since
 (`docs/DATA-SOURCES.md`); and
 five US states, South Carolina, North Carolina, Texas, New York and California, each with the site's own economic-hardship
 index from Census survey data and homes for sale or to rent on the site's own map.

@@ -12,7 +12,7 @@ import { ringArea } from "./contour";
 import { simplifyRing } from "./simplify";
 import { effective, sourceParams, withLegacy } from "./homeFilters";
 
-export type PortalId = "zoopla" | "rightmove" | "onthemarket" | "funda" | "finn" | "immoweb";
+export type PortalId = "zoopla" | "rightmove" | "onthemarket" | "funda" | "finn" | "immoweb" | "fotocasa";
 
 export interface PropertyPrefs {
   channel: "buy" | "rent";
@@ -36,10 +36,10 @@ export interface PropertyPrefs {
 // (FINN's area is written out point by point, about 17 characters each; its budget is in the same
 // measure as the others, the escaped polyline, at about 6 characters a point. A 300-point ring,
 // 5,159 characters, came back whole on 2026-12-08: the budget is about 250 points)
-export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500, funda: 1450, finn: 1500, immoweb: 2200 };
+export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500, funda: 1450, finn: 1500, immoweb: 2200, fotocasa: 1500 };
 export const MAX_PARTS = 8;
 /** Portals that respect keyhole holes; others search the whole outer ring. */
-export const HONOURS_HOLES: Record<PortalId, boolean> = { zoopla: true, rightmove: false, onthemarket: true, funda: false, finn: false, immoweb: false };
+export const HONOURS_HOLES: Record<PortalId, boolean> = { zoopla: true, rightmove: false, onthemarket: true, funda: false, finn: false, immoweb: false, fotocasa: false };
 
 export interface PortalLink {
   portal: PortalId;
@@ -147,6 +147,47 @@ export function immowebUrl(enc: string, p: PropertyPrefs): string {
   );
 }
 
+const FOTOCASA_DIGITS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-";
+
+/**
+ * Fotocasa's code for a ring: Bing Maps' point compression, longitude first. Each point's
+ * difference from the one before (in 1/100,000 degrees) is zig-zagged so it isn't negative, the
+ * pair joined into one number, and that written in base 32, lowest digit first, 32 added to every
+ * digit but the last. (The joined number passes 2^32: plain arithmetic, not bit shifts.)
+ */
+export function fotocasaCode(ring: Position[]): string {
+  let out = "";
+  let px = 0;
+  let py = 0;
+  for (const [lon, lat] of ring) {
+    const x = Math.round(lon * 1e5);
+    const y = Math.round(lat * 1e5);
+    const zig = (n: number) => (n < 0 ? -2 * n - 1 : 2 * n);
+    const a = zig(x - px);
+    const b = zig(y - py);
+    px = x;
+    py = y;
+    let d = ((a + b) * (a + b + 1)) / 2 + a;
+    while (d > 0) {
+      let q = d % 32;
+      d = (d - q) / 32;
+      if (d > 0) q += 32;
+      out += FOTOCASA_DIGITS[q];
+    }
+  }
+  return out;
+}
+
+/**
+ * Fotocasa (Spain): `searchArea` is the ring in its own code (`fotocasaCode`), on the
+ * whole-country path, so no place name is needed (fetched 2026-12-08: a 301-point ring over
+ * Valencia, a 990 character link, returned homes for sale all inside it; a 101-point one rentals).
+ * Holes: untested, so not relied on.
+ */
+export function fotocasaUrl(_enc: string, p: PropertyPrefs, ring: Position[]): string {
+  return `https://www.fotocasa.es/es/${p.channel === "buy" ? "comprar" : "alquiler"}/viviendas/espana/todas-las-zonas/l?searchArea=${fotocasaCode(ring)}`;
+}
+
 export function zooplaUrl(enc: string, p: PropertyPrefs): string {
   const ch = p.channel === "buy" ? "for-sale" : "to-rent";
   const type = p.propertyType === "any" ? "property" : p.propertyType;
@@ -213,6 +254,7 @@ const BUILDERS: Record<PortalId, (enc: string, p: PropertyPrefs, ring: Position[
   funda: fundaUrl,
   finn: finnUrl,
   immoweb: immowebUrl,
+  fotocasa: fotocasaUrl,
 };
 
 /** Links for one polygon of a result (one area), one per portal that can take it. */

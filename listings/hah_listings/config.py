@@ -60,6 +60,23 @@ class Settings:
     # is asked for a second page, paced like a separate call (pace_s)
     budget_homesnz: int = 300
     homesnz_max_pages: int = 2
+    # view.com.au counts lookups (cells): one page request each, holding the search's first 200 homes
+    budget_viewau: int = 300
+    # Oikotie counts lookups (cells). It takes no box: a lookup searches the postcodes near the cell
+    # (those whose point is within oikotie_reach_km of it, nearest first, at most oikotie_max_postcodes),
+    # up to oikotie_max_pages pages of 200 homes, paced pace_s apart. A postcode's id is one small request
+    # the first time it is met, and the page's tokens one more when the ones held are older than
+    # oikotie_token_ttl_s; those are oikotie_pause_s apart
+    budget_oikotie: int = 200
+    oikotie_max_postcodes: int = 8
+    oikotie_reach_km: float = 1.0
+    oikotie_max_pages: int = 2
+    oikotie_token_ttl_s: int = 600
+    oikotie_pause_s: float = 0.5
+    # HomeQ (rentals only) counts lookups (cells): one answer holds up to 200 homes, and a busier cell is
+    # asked for a second page, paced like a separate call (pace_s)
+    budget_homeq: int = 300
+    homeq_max_pages: int = 2
     # How a scraped source's pages are fetched, in order (transport.py): direct, proxyempire, firecrawl.
     # A transport without its secret is left out. A refusal rests that transport (breaker steps) and the next is tried.
     transports_funda: tuple[str, ...] = ("direct", "proxyempire", "firecrawl")
@@ -219,6 +236,33 @@ REGIONS: dict[str, RegionConfig] = {
         adapters=["homesnz"],
         redfin_market=None,
         currency="NZD",
+    ),
+    # Australia: the mainland, Tasmania and the near islands. view.com.au gives each home its own
+    # coordinates; rents are per week (adapters/viewau.py).
+    "au": RegionConfig(
+        id="au",
+        bbox=(112.9, -43.8, 153.7, -9.1),
+        adapters=["viewau"],
+        redfin_market=None,
+        currency="AUD",
+    ),
+    # Finland, with Åland. Oikotie takes no box or polygon: the postcodes near a cell are searched
+    # (from our own published postcode points) and homes kept by their own coordinates (adapters/oikotie.py).
+    "fi": RegionConfig(
+        id="fi",
+        bbox=(18.93, 59.42, 32.23, 70.46),
+        adapters=["oikotie"],
+        redfin_market=None,
+        currency="EUR",
+    ),
+    # Sweden. HomeQ has rentals only (first-hand flats from landlords), each with its own coordinates:
+    # a buy lookup finds nothing, and the region's manifest offers rent alone (adapters/homeq.py).
+    "se": RegionConfig(
+        id="se",
+        bbox=(10.5, 55.0, 24.3, 69.2),
+        adapters=["homeq"],
+        redfin_market=None,
+        currency="SEK",
     ),
 }
 

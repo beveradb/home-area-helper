@@ -46,9 +46,9 @@ def test_region_config():
         assert not (w < lon < e and s < lat < n), name
     c = au.COUNTRY
     assert (c.profile, c.admin_levels, c.show_level, c.home) == ("au", (4, 6), 4, "Australia")
-    assert c.timezone is None and c.holidays == "AU" and c.basemap_max_zoom == 12 and c.locale == "en-GB"
+    assert c.timezone is None and c.holidays == "AU" and c.basemap_max_zoom == 13 and c.locale == "en-GB"
     assert c.osm[0].key == "osm/australia-latest.osm.pbf" and c.osm[0].url.endswith("/australia-oceania/australia-latest.osm.pbf")
-    assert c.country_names == ("Australia", "AU", "AUS") and c.portals == [] and c.listings is None
+    assert c.country_names == ("Australia", "AU", "AUS") and c.portals == [] and c.listings["source"] == "viewau"
 
 
 def test_postcode_format_reads_four_digits_and_a_leading_zero():
@@ -100,7 +100,7 @@ def test_build_manifest(tmp_path):
     assert (m["id"], m["name"], m["units"], m["locale"]) == ("au", "Australia", "metric", "en-GB")
     assert m["geocode"]["postcode"] == "pattern" and m["geocode"]["countryNames"] == ["Australia", "AU", "AUS"]
     assert m["geocode"]["postcodeFormat"] == {"pattern": r"\d{4}", "shard": 2, "position": "end", "label": "Postcode"}
-    assert m["portals"] == [] and m["homeLinks"] == au.HOME_LINKS and "listings" not in m
+    assert m["portals"] == [] and m["homeLinks"] == au.HOME_LINKS and m["listings"]["channels"] == ["rent", "buy"]
     inds = {i["id"]: i for i in m["zones"]["indicators"]}
     assert list(inds) == ["overall", "education", "income", "employment"]
     assert inds["overall"]["label"] == "Economic hardship" and inds["overall"]["words"]["chip"] == "Hardship"

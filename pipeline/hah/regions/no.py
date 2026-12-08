@@ -133,7 +133,11 @@ COUNTRY = Country(
     portals=["finn"],
     home_links=[],
     listings=None,
-    basemap_max_zoom=12,
+    # cut to Norway's own land (the box's basemap is 1.4 GB at z12), in three files by zoom: to
+    # z11, z12 and z13 are about 250, 240 and 460 MB (dry runs, 2026-12-08; one file may be 500 MB)
+    basemap_max_zoom=13,
+    basemap_outline=("NOR", (4.0, 57.5, 31.5, 71.5)),
+    basemap_bands=(12, 13),
 )
 REGION = COUNTRY.region
 build_zones, build_roads, build_walkability, build_geocode, build_basemap, build_transit, build_manifest = COUNTRY.steps()

@@ -90,7 +90,11 @@ through the area's portal link.
   employment; Eircode areas); **Northern Ireland** (`/nir`, in miles: the official NIMDM 2017,
   overall and seven domains with crime, over 4,537 Small Areas; BT postcodes; no timetables
   yet). Ireland and Northern Ireland have no source of homes yet: their Homes button says so
-  and asks for one. A clock in one of these countries puts it first in "Where are you looking?".
+  and asks for one. **Norway** (`/no`: household income after tax per delområde, from
+  Statistics Norway, the only open small-area figure; every address from the national register;
+  FINN.no links that carry the drawn area) and **Belgium** (`/be`: the middle tax declaration's
+  income per statistical sector, from Statbel; addresses in Dutch, French and German from the
+  national register; Immoweb links that carry the drawn area). A clock in one of these countries puts it first in "Where are you looking?".
   How each was chosen and built: `docs/DATA-SOURCES.md`, "Countries added on 2026-12-08".
 - The US states have no property-portal links (no US portal takes a drawn area in a link);
   their homes come from the site's own listings service and are shown on its map.

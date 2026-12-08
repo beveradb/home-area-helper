@@ -84,7 +84,8 @@ def _mb(n: int) -> str:
 
 def templates(m: dict) -> list[tuple[str, str]]:
     """(what, path template) for every file the manifest points the app at."""
-    out = [("zones", m["zones"]["file"]), ("basemap", m["basemap"]["file"]), ("glyphs", m["basemap"]["glyphs"]),
+    out = [("zones", m["zones"]["file"]), ("basemap", m["basemap"]["file"]),
+           *((f"basemap z{b['minzoom']}", b["file"]) for b in m["basemap"].get("more", [])), ("glyphs", m["basemap"]["glyphs"]),
            ("sprite", m["basemap"]["sprite"] + "{sprite}")]
     if m.get("walkability"):
         out.append(("walkability", m["walkability"]["file"]))

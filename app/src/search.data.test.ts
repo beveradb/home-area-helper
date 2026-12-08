@@ -246,6 +246,33 @@ const CASES: Record<string, Case[]> = {
     { q: "Second Avenue, Hove", expect: { label: "Second Avenue" }, near: [-0.1668, 50.8259], km: 0.5 },
   ],
   // countries added 2026-12-08: cities, a university, a postcode, a street, a suburb
+  be: [
+    { q: "Gent", expect: { label: "Gent", kind: "city" }, near: [3.725, 51.054], km: 4 },
+    // the English name of a Flemish city
+    { q: "Ghent", expect: { label: "Gent" }, near: [3.725, 51.054], km: 4 },
+    { q: "Liège", expect: { label: "Liège" }, near: [5.57, 50.645], km: 4 },
+    { q: "Antwerpen", expect: { label: "Antwerpen" }, near: [4.4, 51.22], km: 5 },
+    { q: "9000", expect: { label: "9000", kind: "postcode" }, near: [3.72, 51.05], km: 4 },
+    // Dutch: one word, the number after; the postcode before the town
+    { q: "Bondgenotenlaan 20, 3000 Leuven", expect: { label: "Bondgenotenlaan 20", kind: "address" }, near: [4.7047, 50.8794], km: 0.3 },
+    // Brussels in French and in Dutch: the same door
+    { q: "Rue de la Loi 16, Bruxelles", expect: { label: "Rue de la Loi 16", kind: "address" }, near: [4.3665, 50.8462], km: 0.3 },
+    { q: "Wetstraat 16, Brussel", expect: { label: "Wetstraat 16", kind: "address" }, near: [4.3665, 50.8462], km: 0.3 },
+    { q: "Atomium", expect: { label: "Atomium" }, near: [4.3415, 50.895], km: 1 },
+  ],
+  no: [
+    { q: "Oslo", expect: { label: "Oslo", kind: "city" }, near: [10.74, 59.913], km: 5 },
+    { q: "Trondheim, Norge", expect: { label: "Trondheim" }, near: [10.395, 63.43], km: 5 },
+    // typed without the Norwegian keyboard
+    { q: "Tromso", expect: { label: "Tromsø" }, near: [18.956, 69.652], km: 4 },
+    { q: "Tromsø", expect: { label: "Tromsø" }, near: [18.956, 69.652], km: 4 },
+    { q: "9008", expect: { label: "9008", kind: "postcode" }, near: [18.957, 69.651], km: 2 },
+    // the number after the street, the postcode before the town
+    { q: "Karl Johans gate 1, Oslo", expect: { label: "Karl Johans gate 1", kind: "address" }, near: [10.7494, 59.9114], km: 0.3 },
+    { q: "Storgata 5, 0184 Oslo", expect: { label: "Storgata 5", kind: "address" }, near: [10.7485, 59.9132], km: 0.3 },
+    { q: "Universitetet i Oslo", expect: (r) => /Universitetet i Oslo/.test(r.label), near: [10.719, 59.942], km: 2 },
+    { q: "Frognerparken", expect: { label: "Frognerparken" }, near: [10.702, 59.927], km: 1 },
+  ],
   ie: [
     { q: "Dublin", expect: { label: "Dublin", kind: "city" }, near: [-6.26, 53.35], km: 5 },
     { q: "Cork", expect: { label: "Cork" }, near: [-8.47, 51.9], km: 5 },

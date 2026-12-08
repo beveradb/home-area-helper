@@ -45,6 +45,8 @@ OUTLINE_REGIONS = ["gb", "us-sc", "us-nc", "us-tx", "us-ny", "us-ca", "nl"]
 COUNTRY_REGIONS: dict[str, tuple[str, tuple[float, float, float, float]]] = {
     "nl": ("NLD", (0.0, 50.0, 8.0, 54.0)),
     "au": ("AUS", (112.0, -44.5, 154.5, -9.0)),
+    "be": ("BEL", (2.0, 49.0, 7.0, 52.0)),
+    "es": ("ESP", (-9.5, 35.9, 4.5, 43.9)),
     "fi": ("FIN+ALD", (19.0, 59.5, 32.0, 70.2)),
     "ie": ("IRL", (-11.0, 51.2, -5.3, 55.6)),
     "nir": ("GBR", (-8.3, 53.9, -5.3, 55.4)),

@@ -680,11 +680,49 @@ def built_postcodes(region: str, rng: random.Random, n: int = 60, show=lambda k:
 
 def country_cases(region: str, iso: str, *, bbox: list[float] | None = None, admin1: set[str] | None = None,
                   show=lambda k: k, places: int = 200) -> list[dict]:
-    """A country's answer key where it has no address register to hold out: GeoNames' places and
-    the built postcodes. (Addresses there come from OpenStreetMap alone, and nothing open and
-    independent grades them: see the region's entry in docs/ACCURACY.md.)"""
+    """A country's answer key: addresses from the municipalities its register holds out of the
+    index (where it has a register), GeoNames' places, and the built postcodes. (Where there is no
+    register, addresses come from OpenStreetMap alone and nothing open and independent grades
+    them: see the region's entry in docs/ACCURACY.md.)"""
     rng = random.Random(SEED)
-    return geonames_places(iso, rng, places, bbox, admin1) + built_postcodes(region, rng, show=show)
+    return held_out_addresses(region, rng) + geonames_places(iso, rng, places, bbox, admin1) + built_postcodes(region, rng, show=show)
+
+
+def held_out_addresses(region: str, rng: random.Random, n: int = 300) -> list[dict]:
+    """Addresses from the municipalities a country's register holds out of the index
+    (``Country.address_points.hold_out``), written three ways people write them in that country:
+    in full with the postcode and town, with the town alone, and typed in lower case without
+    commas. The number goes where the country puts it (``Country.language``), the postcode where
+    its format says."""
+    import importlib
+    from dataclasses import replace
+
+    from hah import address_points as ap_mod
+
+    country = importlib.import_module(f"hah.regions.{region}").COUNTRY
+    ap = country.address_points
+    if ap is None or not ap.hold_out:
+        return []
+    held = lambda r: ap_mod._held(r, ap.hold_out)  # noqa: E731
+    if ap.schema == "csv":
+        points, _ = ap_mod.parse_csv_rows((r for r in ap_mod.csv_rows(ap) if held(r)), replace(ap, hold_out={}), country.bbox)
+    else:
+        with open(ap_mod.cache_dir() / ap.source.key, encoding="utf-8", newline="") as f:
+            rows = ({k.upper(): v for k, v in r.items()} for r in csv.DictReader(f))
+            points, _ = ap_mod.parse_rows((r for r in rows if held(r)), "openaddresses", country.bbox)
+    after = country.language in {"nl", "de", "nb", "sv", "da", "fi", "es", "it", "pt", "be"}
+    before_town = getattr(country.postcode, "position", "end") == "before-town"
+    out = []
+    for street, number, city, code, lon, lat in rng.sample(points, min(n, len(points))):
+        if not city:
+            continue
+        line = f"{street} {number}" if after else f"{number} {street}"
+        place = (f"{code} {city}" if before_town else f"{city} {code}") if code else city
+        shape = rng.randrange(3)
+        q, cat = [(f"{line}, {place}, {country.name}", "address-full"), (f"{line}, {city}", "address"),
+                  (f"{line} {city}".lower(), "address-typed")][shape]
+        out.append({"q": q, "cat": cat, "at": [lon, lat], "km": 0.3, "src": "register-held-out", "county": city})
+    return out
 
 
 def _spaced(at: int):
@@ -694,6 +732,8 @@ def _spaced(at: int):
 #: region id -> its cases. A country with a register adds held-out addresses in its own function.
 COUNTRIES = {
     "nz": lambda: country_cases("nz", "NZ", bbox=[166.3, -47.4, 178.7, -34.3]),
+    "be": lambda: country_cases("be", "BE"),
+    "es": lambda: country_cases("es", "ES", bbox=[-9.77, 35.91, 4.77, 44.17]),
     "au": lambda: country_cases("au", "AU", bbox=[112.9, -43.8, 153.7, -9.1]),
     "fi": lambda: country_cases("fi", "FI", bbox=[18.93, 59.42, 32.23, 70.46]),
     "ie": lambda: country_cases("ie", "IE", bbox=[-10.7, 51.3, -5.3, 55.5]),

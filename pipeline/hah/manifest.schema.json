@@ -141,7 +141,18 @@
         }
       }
     },
-    "basemap": {"type": "object", "required": ["file", "glyphs", "sprite", "maxzoom"]},
+    "basemap": {
+      "type": "object",
+      "required": ["file", "glyphs", "sprite", "maxzoom"],
+      "properties": {
+        "more": {
+          "description": "Further files of the basemap, each holding a band of zooms above `file`'s own (a large country's basemap is over the 500 MB one file may be).",
+          "type": "array",
+          "items": {"type": "object", "required": ["file", "minzoom", "maxzoom"],
+                    "properties": {"file": {"type": "string"}, "minzoom": {"type": "integer"}, "maxzoom": {"type": "integer"}}}
+        }
+      }
+    },
     "portals": {"type": "array", "items": {"type": "string"}},
     "homeLinks": {
       "type": "array",

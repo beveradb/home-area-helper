@@ -11,7 +11,7 @@ import { scaleWords } from "../criteria";
 import { isPending, useApp } from "../state/store";
 import { setMapInstance } from "./instance";
 import { areaLabel, zonePopup } from "./nodes";
-import { ACTION, buildStyle, decileColourExpr, INK, RULED_OUT, WALK_SHADE } from "./style";
+import { ACTION, BANDS, bandedTile, buildStyle, decileColourExpr, INK, RULED_OUT, WALK_SHADE } from "./style";
 
 let protocolAdded = false;
 /** Camera moves and fades are instant for people who ask for less motion. */
@@ -83,7 +83,10 @@ export function MapView() {
     if (!manifest || !base || !el.current || mapRef.current) return;
     if (!protocolAdded) {
       maplibregl.setWorkerUrl(maplibreWorkerUrl);
-      maplibregl.addProtocol("pmtiles", new Protocol().tile);
+      const pmtiles = new Protocol();
+      maplibregl.addProtocol("pmtiles", pmtiles.tile);
+      // a basemap in several files, one per band of zooms (style.ts): each tile from its own file
+      maplibregl.addProtocol(BANDS, (params, abort) => pmtiles.tile({ ...params, url: bandedTile(params.url) }, abort));
       protocolAdded = true;
     }
     const map = new maplibregl.Map({
