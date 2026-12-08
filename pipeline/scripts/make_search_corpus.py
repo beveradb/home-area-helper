@@ -668,7 +668,7 @@ def geonames_places(country: str, rng: random.Random, n: int = 200, bbox: list[f
 def built_postcodes(region: str, rng: random.Random, n: int = 60, show=lambda k: k) -> list[dict]:
     """Postcodes from the built index's own shards: a weak key (it is the index), kept because it
     catches a parser that breaks them. ``show`` writes a filed key as people do ("M5V3L9" -> "M5V 3L9")."""
-    shards = sorted((Path(__file__).resolve().parents[1] / f"out/{region}/geocode/pc").glob("*.json"))
+    shards = sorted((Path(__file__).resolve().parents[1] / f"out/{region.replace('_', '-')}/geocode/pc").glob("*.json"))
     out = []
     for p in rng.sample(shards, min(n, len(shards))):
         d = json.loads(p.read_text())
@@ -733,6 +733,7 @@ def _spaced(at: int):
 COUNTRIES = {
     "nz": lambda: country_cases("nz", "NZ", bbox=[166.3, -47.4, 178.7, -34.3]),
     "be": lambda: country_cases("be", "BE"),
+    "ca-on": lambda: country_cases("ca_on", "CA", admin1={"08"}, show=_spaced(3)),
     "cz": lambda: country_cases("cz", "CZ", show=_spaced(3)),
     "fr": lambda: country_cases("fr", "FR", bbox=[-5.5, 41.11, 9.88, 51.34]),
     "isl": lambda: country_cases("isl", "IS"),

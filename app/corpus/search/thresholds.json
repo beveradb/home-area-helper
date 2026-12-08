@@ -235,5 +235,14 @@
     "town-bare": 0.96,
     "village-bare": 0.92,
     "postcode": 0.98
+  },
+  "ca-on": {
+    "all": 0.86,
+    "address-full": 0.87,
+    "address": 0.85,
+    "address-typed": 0.81,
+    "town-bare": 0.9,
+    "village-bare": 0.84,
+    "postcode": 0.98
   }
 }

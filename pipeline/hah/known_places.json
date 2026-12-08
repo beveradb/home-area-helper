@@ -477,5 +477,12 @@
   {"index": "pc", "code": "33000"},
   {"index": "find", "name": "Tour Eiffel"},
   {"index": "addr", "name": "Rue de la Paix", "town": "Paris"}
+ ],
+ "ca-on": [
+  {"index": "names", "name": "Toronto", "kind": "city"},
+  {"index": "names", "name": "Ottawa", "kind": "city"},
+  {"index": "names", "name": "Thunder Bay", "kind": "city"},
+  {"index": "pc", "code": "M5V 3L9"},
+  {"index": "pc", "code": "M5V"}
  ]
 }

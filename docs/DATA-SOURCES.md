@@ -193,6 +193,7 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 | [PID; IDS JMK; IDZK; Olomouc and Plzeň](#czechia-cz) | cz | public transport: the integrated systems left out of the bus register's file | in use (2026-12-08) | PID "CC BY", no version; IDS JMK CC BY (data.brno.cz); IDZK, Olomouc, Plzeň: not stated |
 | [Sreality.cz](#czechia-cz) | cz | homes to rent and to buy (listings service), and box links | in use (listings 0.10.0) | terms not read; the rung 2 decision |
 | [Bezrealitky.cz; Reality.iDNES.cz](#czechia-cz) | cz | homes | not used: no box or drawn area found in their searches | not read |
+| [Countries researched on 2026-12-08](#researched-on-2026-12-08-not-yet-shipped) | fr, es, ca, dk, de, hk, it, pt, ch, at, ee, pl, sg, mx, br, cl | every need, per country | researched (France and Spain built, not shipped) | see section |
 
 ---
 
@@ -3072,6 +3073,286 @@ carries a drawn area.** The ladder, as tried on 2026-12-08:
   GraphQL API takes a boundary is unverified. Reality.iDNES.cz answered one request (200, 29
   listings in the HTML); it has a radius parameter, and no box or map parameter was found.
   Neither is used.
+
+## Researched on 2026-12-08, not yet shipped
+
+The same session researched more countries than it shipped. Two were built and then held back;
+the rest have a research report and nothing else. The full notes are in
+`docs/research/2026-12-08-countries/` (`<cc>.md`; build reports `<cc>-impl.md`): read a country's
+report before starting on it. Every URL was fetched that night unless a report says unverified,
+and "unverified" is repeated here wherever it matters.
+
+### Built but not shipped
+
+#### France (`fr`)
+
+- **Built:** the region module (`pipeline/hah/regions/fr.py`, `zones/fr.py`). Zones: our own
+  index per IRIS from INSEE's Filosofi 2021 grid and the 2022 census, four measures at equal
+  weights: **46,791 IRIS scored of 48,569**; Spearman 0.975 against Filosofi's own IRIS medians
+  (14,046 IRIS) and 0.90 against FDep20 for communes of 2,000 people or more (0.72 over all).
+  Timetables: 259 feeds, **1,689,682 connections** for 2026-12-15. Postcodes: 6,049 from the
+  Base Adresse Nationale (BAN). Homes: the Bien'ici adapter (listings 0.10.0, deployed).
+- **Not shipped because** the OpenStreetMap extract (5.1 to 5.9 GB) and its build needed about
+  19 GB of disk that the night didn't have (two sessions shared one disk), and Geofabrik had
+  slowed to 50 kB/s (openstreetmap.fr's copy came at 12 MB/s).
+- **To finish:** `uv run hah build fr --only roads walkability geocode basemap manifest` (zones
+  and transit are in `pipeline/out/fr` only if that folder still exists: else a full build), then
+  `ADDING-A-REGION.md`, "Adding a country the short way", from step 5. The basemap is set to z12
+  in two files. The address index will hold 26 million BAN addresses, memory unmeasured
+  (Australia's 10.5 million took 3.5 GB to read). `fr-impl.md` lists what else is open (`home`
+  never matches at the configured admin levels; the Dutch drive profile stands in).
+
+#### Spain (`es`)
+
+- **Built, all of it:** 33,390 census sections with our own index (Spearman 0.83 against
+  IP2011); 13.4 million CartoCiudad addresses; 98 feeds, 689,628 connections; Fotocasa links
+  that carry the drawn area, with its own polygon code in `engine/src/portals.ts`.
+- **Not published because `hah validate` failed and search was poor.** The place-name shards
+  `geocode/names/de.json`, `la.json` and `ca.json` are 11.8, 11.2 and 6.8 MB against a 4.5 MB
+  limit: Spanish place names are full of "de" and "la", and the gazetteer files every word by
+  its first two letters. The corpus scored 78% first result right (addresses from the two
+  held-out municipalities 56 to 67%, places 97 to 99%, postcodes 100%) and took 111 s for 548
+  queries.
+- **What it needs:** `shard_keys` in `pipeline/hah/geocode.py`, and the app's choice of lookup
+  word in `app/src/geocode.ts`, to skip a language's particles; a look at why held-out Spanish
+  addresses miss (street type words and the "Calle de X" / "Calle X" forms are the likely
+  cause); then a rebuild of `geocode`.
+- **Gaps:** Madrid's metro has no current keyless feed; Andalusia's interurban buses are
+  unreadable (see `es-impl.md`).
+
+### Researched only
+
+#### Canada beyond Ontario (`ca`)
+
+No overall grade in the report. **By province**, as with US states: Quebec next, then British
+Columbia and Alberta, Manitoba, Saskatchewan, a "Maritimes" region, Newfoundland and Labrador;
+the territories last or never. **Measure:** our own index per dissemination area from the 2021
+Census Profile (keyless API, all 57,936 areas in one request). The published index (CIMD 2021)
+has a protected ingredient in every dimension: a check only. Weakness: 2020 incomes and May
+2021 jobs (pandemic), a 25% sample. **Addresses and postcodes:** the National Address Register
+(1.67 GB, split by province; about 16.9 million addresses, estimated): a new reader.
+**Timetables:** no national feed; 134 active keyless feeds in the Mobility Database (Quebec 31).
+**Homes:** Redfin.ca answers the US adapter (sales; only `market=ontario` tried); Kijiji for
+rentals (radius); REALTOR.ca, Rentals.ca, Zumper, Zolo, Point2Homes and REW refused; no area
+link. **Quebec needs** French street words (type before the name), Centris (answered, not
+examined) and Ottawa-Gatineau's other half. **Blocker: the complete boundary file is behind
+Statistics Canada's browser check (one manual download).**
+
+#### Denmark (`dk`)
+
+**Medium.** **Measure:** no published index; our own from Statistics Denmark's parish tables
+(keyless API, CC BY 4.0): unemployment (KMSTA005) and education (KMST007A). Weakness: two
+ingredients, no income below municipality, and parishes are coarse in cities (several of 20,000
+to 40,000 people; about 2,104 live parishes). **Addresses and postcodes:** OpenStreetMap, which
+a bot syncs daily from the official register (2,616,196 house numbers, in effect all of them);
+four-digit postcodes from the same addresses. **Timetables:** Rejseplanen's national feed,
+keyless, 53.4 MB, 26 agencies (licence CC BY 4.0 from a search snippet: unverified).
+**Homes:** Boligsiden's keyless API takes a polygon (for sale; 218 hits in a box over Odense);
+Findboliger's pages for rentals (coordinates in the page, by town); BoligPortal, Boliga and
+Boligzonen refused. EDC links carry a drawn area (`polygon=lat,lon,…`, read in its own JS; the
+result not confirmed in a browser). **Blocker: parish boundaries (and the address register)
+moved behind a free Datafordeler account and API key when DAWA closed on 2026-10-01. Everything
+else is ready: it needs the owner to create the account.**
+
+#### Germany (`de`)
+
+**Medium-hard.** **Measure: there is no small-area one.** GISD 2023 (Robert Koch-Institut, CC BY
+4.0) is built per municipality and is flat inside cities (all 191 Berlin postcodes share one
+score); the Zensus 2022 grid has rent per m² (98.1% of people at 1 km) but no income,
+unemployment or education. The report suggests GISD plus rent ranked within the Kreis, on the
+1 km grid, or GISD alone with flat cities: **the owner's choice**, since the first is a price
+proxy. **Addresses:** 15 of 16 Länder publish house coordinates (15 files; none for Bavaria;
+licences read from OpenAddresses, not the publishers); OpenStreetMap has 20.9 million house
+numbers and would do for a first build. **Postcodes:** OpenStreetMap's own postcode areas
+(8,327). **Timetables:** gtfs.de's free national feed (370 MB, CC BY 4.0, about 30 days ahead,
+no shapes); DELFI's own needs registration. **Homes:** ImmoScout24 and Immowelt refused (robot
+check, DataDome); Kleinanzeigen and WG-Gesucht answer but search by their own place ids.
+**ImmoScout24's drawn-area link (`/Suche/shape/…?shape=`, base64 of an encoded polyline,
+decoded from a public sample) needs one check in a real browser** before it ships.
+
+#### Hong Kong (`hk`)
+
+**Medium.** **Measure:** the Health Bureau's General Household Economic Status Index 2021:
+2,252 small subunit groups (median 1,293 people), no protected ingredient. Weakness: no licence
+stated, and 72 merged areas must be dissolved from their parts (the 1,738 larger groups need
+only 3). **Addresses:** the government's Address Lookup Service bulk file (182,274 buildings, in
+English and Chinese); OpenStreetMap has about 36%. **No postcodes exist:** search has to index
+estate and building names instead, and needs a "no postcodes" setting. **Timetables:** the
+community feed (Just Use Wheels, ODbL) has the MTR and fully timed stops but lacks trams and
+half the green minibuses; the official feed has no MTR and times only each trip's first and last
+stop. Both are filed under `CN` in the Mobility Database. **Homes:** Centaline's keyless search
+takes a box (not a polygon: clip it), rent and sale, and a hash link carries the box (its map
+view unverified); Midland answered 401 without its page-embedded guest token (**the owner's
+decision**); Squarefoot, Spacious and House730 refused. No hard blocker.
+
+#### Italy (`it`)
+
+**Medium to hard.** **Measure: no national small-area index and no small-area income.** Our own
+from ISTAT's 2021 census sections would have two domains only (education, employment), and the
+**503,909 populated sections are tiny** (median 52 people in Liguria): they must be merged to
+500 to 1,500 people first. Checks: IDISE 2023 (161 communes, comparable only within a commune)
+and tax income by commune. **The owner decides whether two domains are enough**, or whether
+income by commune is shown beside it. **Addresses:** ANNCSU is open (CC BY 4.0; 27,427,853 rows,
+75.6% with coordinates, no postcode in it). **Postcodes:** GeoNames (4,736 codes at place
+points). **Timetables:** no national feed (the access point is behind a login); 106 active feeds
+in the Mobility Database, and a third party's proxy (BusOne) with Trenitalia's national file,
+free for personal and non-profit use. Gaps: Sicily and most of the south. **Homes:**
+Immobiliare.it, Idealista and Casa.it refused; Subito answered with coordinates (its robots file
+forbids automatic access). Immobiliare's drawn-area link (`vrt=lat,lng;…`) comes from a
+scraper's documentation: not confirmed, needs a check by hand.
+
+#### Portugal (`pt`)
+
+**Medium.** **Measure:** our own index per parish (3,092 freguesias) from INE's keyless
+indicator API (CC BY 4.0): unemployment, education, overcrowding, and income where published
+(787 parishes; the municipality's otherwise). Weakness: Lisbon's 24 and Porto's 7 parishes hold
+20,000 to 70,000 people each, and the 2021 census sections (about 725 people) carry housing
+figures only. **Addresses:** no open register; OpenStreetMap has about 17% of buildings.
+**Postcodes** stand in: seven digits is one street, and Eurostat GISCO's file has 198,393 with
+their own points (CC BY-SA 4.0). **Timetables:** no national feed; rail (CP), Lisbon, Porto,
+Braga and the Algarve; missing Rede Expressos and the north's and centre's regional buses.
+**Homes:** Casa Sapo answered with coordinates and takes a drawn polygon by POST (fetchable, not
+linkable); Imovirtual answered (no coordinates in its list); Idealista.pt and Supercasa refused.
+No area link verified (Idealista's `shape` is unverified). Madeira and the Azores are left out.
+No decision is waiting: the cost is the coarse measure and thin addresses.
+
+#### Switzerland (`ch`)
+
+**Medium.** **Measure: commune level only.** The federal tax administration's key figures per
+commune (2,131; median equivalised net income, tax year 2022; no licence stated). Half the
+population lives in the 177 communes of more than 10,000, and Zürich is one commune of about
+440,000. The small-area index (Swiss-SEP) needs a signed contract. Cities could be filled one by
+one (Zürich's 34 quarters are open, CC0). **Addresses and postcodes:** swisstopo's official
+directory (3,310,801 addresses, in Swiss coordinates only: project them). **Timetables:** one
+keyless national feed (290 MB); its address carries the timetable year and changes each
+December. **Homes:** Flatfox's keyless API gives pins in a box (1,000 at most; no polygon),
+mostly rentals (18 for sale in a box over Zürich; its terms unread); Homegate, ImmoScout24,
+Newhome and Comparis refused. No area link; Flatfox's own page takes a box (effect unverified).
+**The owner decides whether a commune-level measure is good enough to ship.**
+
+#### Austria (`at`)
+
+**Medium to hard.** **Measure: commune level only**, with Vienna as 23 districts: our own index
+from Statistik Austria's commune table (CC BY 4.0; unemployment, education, employment rate; no
+income). 109 units of more than 10,000 people hold 49%. Everything finer is sold (income on the
+250 m grid: €9,267.30 a package, for internal or scientific use). **Addresses and postcodes:**
+the national address register (2,523,036 addresses, each row in one of three coordinate zones,
+named per row). **Timetables: no keyless national feed** (registration and a licence agreement);
+keyless are Vienna's network and ÖBB's trains only, so nothing for Graz, Linz, Salzburg,
+Innsbruck or regional buses. **Homes:** willhaben answered with coordinates on every listing
+(search by its own area ids); ImmoScout24.at, derStandard and immowelt.at answered too. No area
+link found, and rough links need a table of willhaben's ids. **Owner's decisions: the
+commune-level measure, and whether to register for the national timetables** (or use
+TravelTime where ours is missing).
+
+#### Estonia (`ee`)
+
+**Medium.** **Measure:** no index and no socio-economic table below municipality or Tallinn's 8
+districts. The one finer figure is the employed count on Eurostat's 2021 census grid (1 km;
+16,530 populated cells, median 9 people, so it needs merging); the report suggests that alone,
+or blended with a municipality index (Statistics Estonia, CC BY-SA 4.0). Nothing to validate
+against. **Addresses and postcodes:** the national address system's extract 17 (1,375,834
+addresses with postcodes; its x and y are the other way round from its own description).
+**Timetables:** one keyless national feed (`estonia_unified_gtfs.zip`, 63 agencies; no licence
+named). **Homes:** kv.ee, city24.ee (and its API) and kinnisvara24.ee all refused. City24 runs a
+public, keyless MCP endpoint that searches by place name: 50 results, no coordinates, no box,
+no paging, terms not found. No link template verified. **Blocker: homes. The owner decides
+whether to rely on City24's endpoint or let the listings service's transports try the portals.**
+
+#### Poland (`pl`)
+
+**Medium to hard** (researched less deeply). **Measure:** no index; our own from the statistics
+office's Local Data Bank per gmina and city district (4,198 units; the variables were not
+chosen), refined in cities by the Eurostat grid's employment rate. Weakness: Kraków, Łódź,
+Wrocław, Poznań and Gdańsk are one gmina each. **Addresses and postcodes:** the national address
+points (8,651,893, with postcodes; a 565 MB zip that Python's `zipfile` cannot read): three
+times the Netherlands, so check shard sizes and the storage budget. **Timetables:** no national
+feed; a community rail feed (`mkuran.pl`) and about 25 city feeds; Wrocław refused, none found
+for Łódź, almost no rural buses. **Homes:** Otodom's pages answer but its list has no
+coordinates and a map box in the URL did not filter on the server; OLX answered; no area link
+found. **Blocker: homes. As researched, Poland would ship on the apology plus a place link,
+unless Otodom's map call is worked out in a browser.**
+
+#### Singapore (`sg`)
+
+No overall grade in the report. **Measure:** no index; income and education are published only
+for planning areas (55). Our own "housing affluence" score per subzone (332; 223 with 500
+residents or more; median 9,260 people) from dwelling type: in a trial it agreed with
+planning-area income at Spearman 0.74. Not a deprivation index, and coarse. **Addresses:** no
+open register (OneMap needs a token); OpenStreetMap is good here (166,435 house numbers).
+**Postcodes:** six digits, one per building: GeoNames (121,135 codes, from about 2020) topped up
+from housing-board and OpenStreetMap data. **Blockers: no timetables and no homes source.**
+There is no official GTFS; the one keyless feed is from 2021; fresh bus routes exist without
+headways; nothing current for rail: it needs a hand-built frequency feed, or the owner's free
+transport-authority key. PropertyGuru, 99.co, SRX, EdgeProp and Carousell refused, as did the
+housing board's flat portal; PropNex answers but has no box search. Every link template is
+unverified. Next: a browser session on 99.co and PropertyGuru, and the owner's call on
+transports.
+
+#### Mexico (`mx`)
+
+**Medium.** **Measure (the easy part):** CONAPO's urban marginalisation index 2020: 50,790
+urban areas (AGEBs; median 1,512 people; 98.9 million of 126 million people), eleven
+ingredients, none protected, and every code joins INEGI's 2020 boundaries. A higher score means
+less marginalised. Weakness: urban only (the rural index is on another scale), and the licence
+wording is unverified. **Addresses:** no open register; OpenStreetMap is sparse (no figure
+obtained). **Postcodes:** GeoNames (32,448 codes). **Timetables:** no national feed; a civic
+hub's 25 feeds cover Mexico City, Guadalajara, Mérida, Querétaro, Toluca and Oaxaca; none found
+for Monterrey, Puebla, León, Tijuana, Juárez or Torreón. **Blocker: homes.** Mercado Libre's API
+now needs a token (403). Refused: Inmuebles24, Vivanuncios, Lamudi, Propiedades.com, Mercado
+Libre's site (captcha), Century 21, Trovit and EasyBroker. Only Casas y Terrenos answered
+(coordinates in the page; strongest in Jalisco, elsewhere unchecked). No area or box link
+verified. Next: the owner reads the map URLs in a browser, and decides on Firecrawl.
+
+#### Brazil (`br`)
+
+**Medium, and big:** split into the five official regions, Sudeste first. **Measure:** no current
+published index (the IVS is from the 2010 census, for about 20 metro regions); our own from the
+2022 census by sector: the household head's income, illiteracy, sanitation. Weakness: 468,099
+sectors with a median of 414 people, so noisy ranks and very large zone tiles (about 190,000
+sectors in Sudeste alone). **Addresses and postcodes:** the census address list (CNEFE 2022) is
+open, with coordinates and a postcode on every row (about 4.8 GB zipped; only the Federal
+District was read: 1,318,887 rows). **Timetables:** São Paulo, Rio de Janeiro (from a mirror),
+Belo Horizonte, Curitiba (a volunteer's) and Fortaleza's metro; none for Brasília, Salvador,
+Campinas, Goiânia, Manaus or Belém. **Homes:** QuintoAndar's keyless search takes a box (one
+request: 1,903 hits, every point inside), strongest for rentals in the big cities; Chaves na
+Mão answered. Refused: ZAP, VivaReal, OLX, Imovelweb, Loft and Mercado Livre (captcha). No area
+link. **The owner decides whether to try ZAP and VivaReal through Firecrawl for breadth.**
+
+#### Chile (`cl`)
+
+**Medium** (researched last and least). **Measure:** our own index per census zone from the
+2024 census (5,161 urban zones, median 2,936 people): schooling, occupation and housing. No
+income (the census doesn't ask). The licence is CC BY-SA 4.0: what we derive is share-alike
+(flagged for the owner). A published index (ISMT, on 2017 zones, CC BY-NC) is a check only.
+**Addresses:** no register; OpenStreetMap (no figure obtained). **Postcodes:** seven digits and
+rarely used; GeoNames has one per commune. **Timetables:** Santiago only (the DTPM feed, whose
+file name changes with each service plan); nothing for Valparaíso or Concepción. **Blocker:
+homes.** Mercado Libre's API answered 403; Portal Inmobiliario (the largest) is behind its
+captcha wall; Yapo refused; TocToc's map page answers but is an app whose data call was not
+found; Económicos answered without coordinates. No keyless source and no link confirmed. Next:
+read Portal Inmobiliario's and TocToc's map URLs in a browser, and find TocToc's data call.
+
+### At a glance
+
+| Country | Difficulty | Measure | Homes | Blocker |
+|---|---|---|---|---|
+| France | built | own index, 46,791 IRIS | Bien'ici adapter, deployed | disk for the roads build |
+| Spain | built | own index, 33,390 sections | Fotocasa area links | `hah validate` (shard sizes), search at 78% |
+| Canada beyond Ontario | not graded | own index per dissemination area | Redfin.ca (sale), Kijiji (rent, radius) | boundary file needs a manual download |
+| Denmark | medium | own, per parish, two ingredients | Boligsiden API (polygon), EDC area link | Datafordeler account and API key |
+| Germany | medium-hard | none small-area (GISD, grid rent) | ImmoScout24 area link, unverified | owner's choice of measure; one browser check |
+| Hong Kong | medium | GHESI 2021, 2,252 areas | Centaline box search and link | none (Midland's token is the owner's call) |
+| Italy | medium to hard | own, two domains, sections merged | Subito; Immobiliare link unverified | no income; 500,000 sections to merge |
+| Portugal | medium | own, per parish | Casa Sapo, Imovirtual | none (coarse in Lisbon and Porto) |
+| Switzerland | medium | commune tax income | Flatfox API (box, mostly rent) | commune-level measure |
+| Austria | medium to hard | own, per commune | willhaben pages | commune-level measure; no keyless national GTFS |
+| Estonia | medium | grid employment rate | City24 MCP by place name only | homes; one-ingredient measure |
+| Poland | medium to hard | own, per gmina (variables unchosen) | Otodom pages, no coordinates | homes |
+| Singapore | not graded | dwelling type per subzone | none found | no timetables, no homes source |
+| Mexico | medium | CONAPO index, 50,790 AGEBs | Casas y Terrenos only | homes (every big portal refused) |
+| Brazil | medium, big | own, 2022 census sectors | QuintoAndar box search | size; breadth of homes |
+| Chile | medium | own, 2024 census zones | none confirmed | homes (Portal Inmobiliario, Yapo refused) |
 
 ---
 

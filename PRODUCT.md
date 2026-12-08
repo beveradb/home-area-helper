@@ -106,7 +106,11 @@ through the area's portal link.
   census small areas; a rental link by map box; nothing yet for buying); **Luxembourg**
   (`/lu`: salaries and unemployment per commune; athome.lu links that carry the drawn area);
   **Czechia** (`/cz`: the site's own index per municipality and city borough; every RÚIAN
-  address; homes on the site's map from Sreality). A clock in one of these countries puts it first in "Where are you looking?".
+  address; homes on the site's map from Sreality). **Ontario** (`/ca/on`), the first Canadian
+  province (Canada goes province by province, as the USA goes by state): the site's own
+  economic-hardship index per dissemination area from the 2021 census, every address from the
+  National Address Register, postal codes, homes for sale on the site's map from Redfin.ca and
+  a Kijiji link for rentals. A clock in one of these countries puts it first in "Where are you looking?".
   How each was chosen and built: `docs/DATA-SOURCES.md`, "Countries added on 2026-12-08".
 - The US states have no property-portal links (no US portal takes a drawn area in a link);
   their homes come from the site's own listings service and are shown on its map.

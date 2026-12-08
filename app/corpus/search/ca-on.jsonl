@@ -1,0 +1,530 @@
+{"q": "55 Murray Street, Peterborough K9H 2S4, Ontario", "cat": "address-full", "at": [-78.31629, 44.30867], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "678 Ludgate Street, Peterborough", "cat": "address", "at": [-78.30381, 44.31645], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "837 Wentworth Street, Peterborough", "cat": "address", "at": [-78.34734, 44.28334], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "497 bellevue street peterborough", "cat": "address-typed", "at": [-78.33871, 44.3144], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "586 Clancy Crescent, Peterborough K9K 2S2, Ontario", "cat": "address-full", "at": [-78.36401, 44.26305], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "41 Alexander Avenue, Peterborough", "cat": "address", "at": [-78.34582, 44.29669], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "249 rowberry boulevard peterborough", "cat": "address-typed", "at": [-78.34041, 44.33334], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "42 Ephgrave Boulevard, Peterborough K9J 4E9, Ontario", "cat": "address-full", "at": [-78.32379, 44.2849], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "902 rochelle court peterborough", "cat": "address-typed", "at": [-78.30346, 44.28818], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1334 wildlark drive peterborough", "cat": "address-typed", "at": [-78.36547, 44.29781], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1152 Royal Drive, Peterborough", "cat": "address", "at": [-78.32107, 44.33637], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "255 Wilson Street, Peterborough K9J 1S9, Ontario", "cat": "address-full", "at": [-78.31618, 44.28428], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "12 Anne Street, Peterborough", "cat": "address", "at": [-78.33657, 44.29949], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "456851 Concession 3A Road, Chatsworth", "cat": "address", "at": [-80.83223, 44.45766], "km": 0.3, "src": "register-held-out", "county": "Chatsworth"}
+{"q": "204 McClennan Street, Peterborough K9H 5H7, Ontario", "cat": "address-full", "at": [-78.32424, 44.32376], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1255 Hilliard Street, Peterborough", "cat": "address", "at": [-78.33177, 44.33659], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "851 crawford drive peterborough", "cat": "address-typed", "at": [-78.33321, 44.2714], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "684 otonabee drive peterborough", "cat": "address-typed", "at": [-78.29878, 44.28804], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1646 Hetherington Drive, Peterborough", "cat": "address", "at": [-78.30051, 44.36072], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1618 Rocklands Road, Peterborough K9J 6S1, Ontario", "cat": "address-full", "at": [-78.34841, 44.30815], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "635 Water Street, Peterborough K9H 3M9, Ontario", "cat": "address-full", "at": [-78.31955, 44.31319], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1439 Wildlark Drive, Peterborough", "cat": "address", "at": [-78.36184, 44.29903], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1125 high street peterborough", "cat": "address-typed", "at": [-78.33748, 44.294], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "650 Harold Drive, Peterborough", "cat": "address", "at": [-78.32607, 44.27439], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "803447 grey 40 road chatsworth", "cat": "address-typed", "at": [-80.84981, 44.44737], "km": 0.3, "src": "register-held-out", "county": "Chatsworth"}
+{"q": "116396 Grey 3 Road, Desboro", "cat": "address", "at": [-81.02947, 44.41889], "km": 0.3, "src": "register-held-out", "county": "Desboro"}
+{"q": "107 Hazlitt Street, Peterborough K9H 1L3, Ontario", "cat": "address-full", "at": [-78.31261, 44.31321], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "819 wentworth street peterborough", "cat": "address-typed", "at": [-78.34797, 44.28307], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "144 Herbert Street, Peterborough K9H 6J2, Ontario", "cat": "address-full", "at": [-78.3246, 44.33022], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "13 Daleview Avenue, Peterborough", "cat": "address", "at": [-78.36261, 44.28065], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1658 Redwood Drive, Peterborough K9K 1M1, Ontario", "cat": "address-full", "at": [-78.37053, 44.28151], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "119 York Drive, Peterborough", "cat": "address", "at": [-78.35484, 44.31485], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "631 trailview drive peterborough", "cat": "address-typed", "at": [-78.29818, 44.2834], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "775 Brown Street, Peterborough", "cat": "address", "at": [-78.33812, 44.28928], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "740187 Sideroad 10, Holland Centre N0H 1R0, Ontario", "cat": "address-full", "at": [-80.82624, 44.42434], "km": 0.3, "src": "register-held-out", "county": "Holland Centre"}
+{"q": "358 brock street peterborough", "cat": "address-typed", "at": [-78.32926, 44.30694], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "913 Ashdale Crescent West, Peterborough K9H 7H6, Ontario", "cat": "address-full", "at": [-78.31086, 44.33488], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "947 broadway boulevard peterborough", "cat": "address-typed", "at": [-78.33752, 44.33619], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "203 McGill Street, Peterborough", "cat": "address", "at": [-78.31544, 44.28696], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "97 Park Street South, Peterborough", "cat": "address", "at": [-78.32386, 44.29095], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "931 Golfview Road, Peterborough K9J 7W2, Ontario", "cat": "address-full", "at": [-78.35295, 44.28737], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "2641 Ridgetop Crescent, Peterborough", "cat": "address", "at": [-78.2977, 44.29525], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1065 Danita Boulevard, Peterborough K9J 7K7, Ontario", "cat": "address-full", "at": [-78.35209, 44.29577], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "741145 grey 40 road chatsworth", "cat": "address-typed", "at": [-81.07427, 44.38864], "km": 0.3, "src": "register-held-out", "county": "Chatsworth"}
+{"q": "411 Downie Street, Peterborough K9H 4J5, Ontario", "cat": "address-full", "at": [-78.32918, 44.30577], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "833 broadway boulevard peterborough", "cat": "address-typed", "at": [-78.33926, 44.33541], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1841 stratton avenue peterborough", "cat": "address-typed", "at": [-78.36436, 44.26779], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "2270 Lynhaven Road, Peterborough K9K 1V7, Ontario", "cat": "address-full", "at": [-78.37133, 44.28707], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "744 mckellar street peterborough", "cat": "address-typed", "at": [-78.32839, 44.27947], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "170 centre street williamsford", "cat": "address-typed", "at": [-80.87499, 44.37425], "km": 0.3, "src": "register-held-out", "county": "Williamsford"}
+{"q": "200 Antrim Street, Peterborough K9H 3G4, Ontario", "cat": "address-full", "at": [-78.32241, 44.31467], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "681 Stormont Street, Peterborough", "cat": "address", "at": [-78.33569, 44.31342], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "3078 Frances Stewart Road, Peterborough K9H 7S1, Ontario", "cat": "address-full", "at": [-78.30574, 44.33669], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "54 Arthur Avenue, Peterborough K9J 5X6, Ontario", "cat": "address-full", "at": [-78.34231, 44.28524], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1986 Moncrief Road, Peterborough", "cat": "address", "at": [-78.36901, 44.28017], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "2006 Meadowview Road, Peterborough", "cat": "address", "at": [-78.29648, 44.2972], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "640 Sherbrooke Street, Peterborough K9J 2P6, Ontario", "cat": "address-full", "at": [-78.33637, 44.29798], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "117 james street peterborough", "cat": "address-typed", "at": [-78.30752, 44.3021], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1212 melody crescent peterborough", "cat": "address-typed", "at": [-78.36491, 44.29962], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "814 Downie Street, Peterborough K9H 4L3, Ontario", "cat": "address-full", "at": [-78.33204, 44.31608], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "541 Hopkins Avenue, Peterborough K9H 2R9, Ontario", "cat": "address-full", "at": [-78.33597, 44.30614], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "70 mcdonnel street peterborough", "cat": "address-typed", "at": [-78.31674, 44.30987], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "680246 Sideroad 30, Holland Centre", "cat": "address", "at": [-80.79151, 44.39628], "km": 0.3, "src": "register-held-out", "county": "Holland Centre"}
+{"q": "1321 Keewatin Boulevard, Peterborough K9H 6X4, Ontario", "cat": "address-full", "at": [-78.32352, 44.34109], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "511 garbutt terrace peterborough", "cat": "address-typed", "at": [-78.33023, 44.3319], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "731 Hemlock Street, Peterborough K9H 7P3, Ontario", "cat": "address-full", "at": [-78.34012, 44.31798], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "528 Hunter Street West, Peterborough", "cat": "address", "at": [-78.33412, 44.30463], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "776182 Highway 10, Berkeley", "cat": "address", "at": [-80.71686, 44.36009], "km": 0.3, "src": "register-held-out", "county": "Berkeley"}
+{"q": "687 Fortye Drive, Peterborough K9K 2G4, Ontario", "cat": "address-full", "at": [-78.36307, 44.26961], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "572 Paterson Street, Peterborough K9J 4R2, Ontario", "cat": "address-full", "at": [-78.33339, 44.29732], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "106 Cedar Court, Chatsworth N0H 1G0, Ontario", "cat": "address-full", "at": [-80.90507, 44.45777], "km": 0.3, "src": "register-held-out", "county": "Chatsworth"}
+{"q": "223 rink street peterborough", "cat": "address-typed", "at": [-78.3221, 44.29577], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "756 Frank Street, Peterborough", "cat": "address", "at": [-78.33818, 44.29142], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "347 george street south peterborough", "cat": "address-typed", "at": [-78.31911, 44.29333], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "261 King Street, Peterborough K9J 2S3, Ontario", "cat": "address-full", "at": [-78.32441, 44.30194], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "768 Water Street, Peterborough K9H 3N6, Ontario", "cat": "address-full", "at": [-78.31872, 44.31768], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "781 water street peterborough", "cat": "address-typed", "at": [-78.31844, 44.31812], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1287 haggis drive peterborough", "cat": "address-typed", "at": [-78.37358, 44.29386], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "550 montcalm drive peterborough", "cat": "address-typed", "at": [-78.3158, 44.34307], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "22 beechwood drive peterborough", "cat": "address-typed", "at": [-78.36209, 44.28391], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "560167 Sideroad 70, Markdale", "cat": "address", "at": [-80.71538, 44.34718], "km": 0.3, "src": "register-held-out", "county": "Markdale"}
+{"q": "689 carriage lane peterborough", "cat": "address-typed", "at": [-78.31822, 44.34397], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "495 Wilfred Drive, Peterborough K9K 2H1, Ontario", "cat": "address-full", "at": [-78.3627, 44.26683], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "511 Park Street North, Peterborough", "cat": "address", "at": [-78.33245, 44.30891], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "219 George Street North, Peterborough K9J 3G7, Ontario", "cat": "address-full", "at": [-78.31974, 44.30015], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "580335 Sideroad 60, Berkeley N0H 1C0, Ontario", "cat": "address-full", "at": [-80.71793, 44.37371], "km": 0.3, "src": "register-held-out", "county": "Berkeley"}
+{"q": "1252 Royal Drive, Peterborough K9H 6R5, Ontario", "cat": "address-full", "at": [-78.31867, 44.33972], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "2274 Lynhaven Road, Peterborough", "cat": "address", "at": [-78.37161, 44.28703], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "49 George Street, Chatsworth", "cat": "address", "at": [-80.89374, 44.45159], "km": 0.3, "src": "register-held-out", "county": "Chatsworth"}
+{"q": "895 Sherbrooke Street, Peterborough K9J 2R3, Ontario", "cat": "address-full", "at": [-78.34745, 44.29499], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1021 sydenham road peterborough", "cat": "address-typed", "at": [-78.30584, 44.28831], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "105 Arthur Avenue, Peterborough K9J 5X7, Ontario", "cat": "address-full", "at": [-78.34327, 44.28706], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "771 cameron street peterborough", "cat": "address-typed", "at": [-78.3318, 44.27542], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1560 Redwood Drive, Peterborough", "cat": "address", "at": [-78.3672, 44.28307], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1310 olympus avenue peterborough", "cat": "address-typed", "at": [-78.31902, 44.3394], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1261 Scollard Drive, Peterborough K9H 7K8, Ontario", "cat": "address-full", "at": [-78.3003, 44.33702], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "22594 grey 16 road chatsworth", "cat": "address-typed", "at": [-80.93457, 44.47152], "km": 0.3, "src": "register-held-out", "county": "Chatsworth"}
+{"q": "1113 Scollard Drive, Peterborough", "cat": "address", "at": [-78.3002, 44.34123], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "668 orpington road peterborough", "cat": "address-typed", "at": [-78.32844, 44.27712], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "270 Braidwood Avenue, Peterborough K9J 1V3, Ontario", "cat": "address-full", "at": [-78.31654, 44.28579], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1504 Wildlark Drive, Peterborough K9K 1W9, Ontario", "cat": "address-full", "at": [-78.36061, 44.29704], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "2631 marsdale drive peterborough", "cat": "address-typed", "at": [-78.29688, 44.29608], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1134 Hilltop Street, Peterborough K9J 5S7, Ontario", "cat": "address-full", "at": [-78.3382, 44.29369], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "596 howden street peterborough", "cat": "address-typed", "at": [-78.32318, 44.27967], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "105 haden avenue peterborough", "cat": "address-typed", "at": [-78.33487, 44.32678], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1621 Cherryhill Road, Peterborough", "cat": "address", "at": [-78.3682, 44.27989], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1625 Treetop Road, Peterborough K9K 1G2, Ontario", "cat": "address-full", "at": [-78.36866, 44.28093], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "2223 Denure Drive, Peterborough", "cat": "address", "at": [-78.37318, 44.28623], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "2361 Marsdale Drive, Peterborough", "cat": "address", "at": [-78.29063, 44.30198], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "545 Raymond Street, Peterborough K9H 5M7, Ontario", "cat": "address-full", "at": [-78.34288, 44.31744], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "904 Bamford Terrace, Peterborough K9K 0H4, Ontario", "cat": "address-full", "at": [-78.35659, 44.31686], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "611 goodwin terrace peterborough", "cat": "address-typed", "at": [-78.37452, 44.30664], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "780045 sideroad 3 holland centre", "cat": "address-typed", "at": [-80.85233, 44.4306], "km": 0.3, "src": "register-held-out", "county": "Holland Centre"}
+{"q": "767 Milford Drive, Peterborough", "cat": "address", "at": [-78.3025, 44.28173], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "549 kingdon avenue peterborough", "cat": "address-typed", "at": [-78.36067, 44.27079], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1595 Scollard Crescent, Peterborough K9H 0A8, Ontario", "cat": "address-full", "at": [-78.30013, 44.33932], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "480 Thompson Avenue, Peterborough", "cat": "address", "at": [-78.33943, 44.30611], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "877 Birch Avenue, Peterborough", "cat": "address", "at": [-78.32563, 44.32403], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "542 mckellar street peterborough", "cat": "address-typed", "at": [-78.32417, 44.2799], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "6 Amy's Court, Peterborough", "cat": "address", "at": [-78.3676, 44.3008], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "294 Welsh Street, Peterborough K9H 1K7, Ontario", "cat": "address-full", "at": [-78.30491, 44.31462], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "455560 concession 3b holland centre", "cat": "address-typed", "at": [-80.80121, 44.34341], "km": 0.3, "src": "register-held-out", "county": "Holland Centre"}
+{"q": "1073 armour road peterborough", "cat": "address-typed", "at": [-78.30851, 44.33373], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "744 Herman Street, Peterborough K9J 3B5, Ontario", "cat": "address-full", "at": [-78.31873, 44.28424], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1087 armour road peterborough", "cat": "address-typed", "at": [-78.30881, 44.3351], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "987 weller street peterborough", "cat": "address-typed", "at": [-78.35495, 44.2999], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "663 Trailview Drive, Peterborough K9J 8P1, Ontario", "cat": "address-full", "at": [-78.29603, 44.28399], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "730 Trailview Drive, Peterborough K9J 8P2, Ontario", "cat": "address-full", "at": [-78.29674, 44.283], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "785 George Street North, Peterborough", "cat": "address", "at": [-78.31901, 44.31823], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1426 Ireland Drive, Peterborough", "cat": "address", "at": [-78.36961, 44.2986], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "860 kawartha drive peterborough", "cat": "address-typed", "at": [-78.35021, 44.30416], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "524 Clayton Avenue, Peterborough K9K 0H5, Ontario", "cat": "address-full", "at": [-78.35486, 44.31568], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "13 Cricket Place, Peterborough", "cat": "address", "at": [-78.31154, 44.30697], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "26 Park Street North, Peterborough", "cat": "address", "at": [-78.32538, 44.29342], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "4 Ferndale Avenue, Peterborough", "cat": "address", "at": [-78.36322, 44.28213], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "672 Lemay Grove, Peterborough", "cat": "address", "at": [-78.35283, 44.31587], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "702580 sideroad 5 chatsworth", "cat": "address-typed", "at": [-80.91049, 44.39028], "km": 0.3, "src": "register-held-out", "county": "Chatsworth"}
+{"q": "437 parkhill road west peterborough", "cat": "address-typed", "at": [-78.33393, 44.3122], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "353 chandler crescent peterborough", "cat": "address-typed", "at": [-78.37208, 44.30856], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "5 Cricket Place, Peterborough K9H 1H2, Ontario", "cat": "address-full", "at": [-78.31181, 44.3069], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1464 Ireland Drive, Peterborough K9K 0A4, Ontario", "cat": "address-full", "at": [-78.37094, 44.29749], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "21 Kawartha Heights Boulevard, Peterborough", "cat": "address", "at": [-78.36515, 44.27908], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1011 Western Avenue, Peterborough", "cat": "address", "at": [-78.34038, 44.289], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "611 Romaine Street, Peterborough", "cat": "address", "at": [-78.33247, 44.28884], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "580025 Sideroad 60, Markdale", "cat": "address", "at": [-80.74753, 44.34832], "km": 0.3, "src": "register-held-out", "county": "Markdale"}
+{"q": "1131 Hilltop Street, Peterborough", "cat": "address", "at": [-78.33821, 44.29362], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "526 Raymond Street, Peterborough", "cat": "address", "at": [-78.34216, 44.3179], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "551 Edison Avenue, Peterborough", "cat": "address", "at": [-78.3288, 44.2843], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "2122 Easthill Drive, Peterborough", "cat": "address", "at": [-78.29326, 44.30123], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1209 bathurst street peterborough", "cat": "address-typed", "at": [-78.32732, 44.33696], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1660 woodgrove crescent peterborough", "cat": "address-typed", "at": [-78.37059, 44.28226], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "557 Carriage Lane, Peterborough K9L 0A6, Ontario", "cat": "address-full", "at": [-78.31696, 44.34429], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "974 Noble Place, Peterborough", "cat": "address", "at": [-78.33246, 44.28984], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "383 Dominion Crescent, Peterborough K9H 5G9, Ontario", "cat": "address-full", "at": [-78.33461, 44.31764], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "2502 marsdale drive peterborough", "cat": "address-typed", "at": [-78.29406, 44.29944], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1060 Barnardo Avenue, Peterborough K9H 5X2, Ontario", "cat": "address-full", "at": [-78.32786, 44.32889], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "56 Sophia Street, Peterborough", "cat": "address", "at": [-78.31108, 44.30332], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "2276 woodglade boulevard peterborough", "cat": "address-typed", "at": [-78.36552, 44.2894], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "76 Robinson Street, Peterborough K9H 1E8, Ontario", "cat": "address-full", "at": [-78.30943, 44.3046], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "259 McDonnel Street, Peterborough K9H 2W4, Ontario", "cat": "address-full", "at": [-78.32488, 44.30937], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "787 hemlock street peterborough", "cat": "address-typed", "at": [-78.34021, 44.31786], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "662 Trailview Drive, Peterborough K9J 8P1, Ontario", "cat": "address-full", "at": [-78.2957, 44.28404], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "246 Romaine Street, Peterborough K9J 2C5, Ontario", "cat": "address-full", "at": [-78.32206, 44.29131], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "680193 chatsworth 24 road holland centre", "cat": "address-typed", "at": [-80.79853, 44.3906], "km": 0.3, "src": "register-held-out", "county": "Holland Centre"}
+{"q": "835 nicholls street peterborough", "cat": "address-typed", "at": [-78.32291, 44.323], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "777017 Highway 10, Holland Centre", "cat": "address", "at": [-80.79511, 44.39378], "km": 0.3, "src": "register-held-out", "county": "Holland Centre"}
+{"q": "316730 Highway 6, Chatsworth N0H 1G0, Ontario", "cat": "address-full", "at": [-80.89546, 44.43263], "km": 0.3, "src": "register-held-out", "county": "Chatsworth"}
+{"q": "46 Alfred Street, Peterborough K9J 5C4, Ontario", "cat": "address-full", "at": [-78.33117, 44.29294], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "47 Benson Avenue, Peterborough K9H 5X5, Ontario", "cat": "address-full", "at": [-78.32275, 44.31655], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "15 Wallis Drive, Peterborough", "cat": "address", "at": [-78.35084, 44.29512], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "669 Heritage Trail, Peterborough", "cat": "address", "at": [-78.31577, 44.34698], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1367 Ireland Drive, Peterborough", "cat": "address", "at": [-78.36834, 44.30044], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "14 applewood court peterborough", "cat": "address-typed", "at": [-78.36865, 44.2787], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "607 Corrigan Crescent, Peterborough", "cat": "address", "at": [-78.2974, 44.28794], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "143 Lakeview Road, Chatsworth N0H 1G0, Ontario", "cat": "address-full", "at": [-80.84115, 44.40357], "km": 0.3, "src": "register-held-out", "county": "Chatsworth"}
+{"q": "63 Crescent Street, Peterborough K9J 2G2, Ontario", "cat": "address-full", "at": [-78.31265, 44.293], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "633 gilmour street peterborough", "cat": "address-typed", "at": [-78.33829, 44.30148], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "193 Farrier Crescent, Peterborough", "cat": "address", "at": [-78.31691, 44.34573], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "91 kawartha heights boulevard peterborough", "cat": "address-typed", "at": [-78.36335, 44.28316], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "592 hillside street peterborough", "cat": "address-typed", "at": [-78.34677, 44.318], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "850 Chamberlain Street, Peterborough K9J 4M7, Ontario", "cat": "address-full", "at": [-78.3406, 44.28957], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "465 Bianco Crescent, Peterborough K9K 0A2, Ontario", "cat": "address-full", "at": [-78.3723, 44.29632], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1692 Applewood Crescent, Peterborough", "cat": "address", "at": [-78.36761, 44.27751], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "233 Cowling Heights, Peterborough K9K 0B2, Ontario", "cat": "address-full", "at": [-78.36807, 44.29865], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "600 wedlock lane peterborough", "cat": "address-typed", "at": [-78.34134, 44.33611], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "139 gordon street south williamsford", "cat": "address-typed", "at": [-80.8693, 44.37664], "km": 0.3, "src": "register-held-out", "county": "Williamsford"}
+{"q": "1481 Hetherington Drive, Peterborough", "cat": "address", "at": [-78.30181, 44.3567], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "472 raymond street peterborough", "cat": "address-typed", "at": [-78.3413, 44.31838], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "519 hopkins avenue peterborough", "cat": "address-typed", "at": [-78.33456, 44.3065], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1545 Champlain Drive, Peterborough K9L 1N5, Ontario", "cat": "address-full", "at": [-78.30218, 44.35229], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "612 Wedlock Lane, Peterborough K9H 0J8, Ontario", "cat": "address-full", "at": [-78.34055, 44.33638], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "972 silverdale road peterborough", "cat": "address-typed", "at": [-78.35152, 44.28838], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "2083 meadowview road peterborough", "cat": "address-typed", "at": [-78.29562, 44.29958], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "274 Noftall Gardens, Peterborough", "cat": "address", "at": [-78.33951, 44.33359], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "178 herbert street peterborough", "cat": "address-typed", "at": [-78.32518, 44.32851], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "75 flitton avenue peterborough", "cat": "address-typed", "at": [-78.3379, 44.33383], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1761 Keppler Crescent, Peterborough", "cat": "address", "at": [-78.3721, 44.29161], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "551 king george street peterborough", "cat": "address-typed", "at": [-78.32534, 44.2812], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1938 mapleridge drive peterborough", "cat": "address-typed", "at": [-78.37864, 44.27832], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "775743 highway 10 markdale", "cat": "address-typed", "at": [-80.69823, 44.34908], "km": 0.3, "src": "register-held-out", "county": "Markdale"}
+{"q": "321 st anne's crescent peterborough", "cat": "address-typed", "at": [-78.33023, 44.32008], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1575 Glenforest Boulevard, Peterborough K9K 2J6, Ontario", "cat": "address-full", "at": [-78.36495, 44.2961], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "720 Pinewood Drive, Peterborough", "cat": "address", "at": [-78.36595, 44.27235], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "639 Armour Road, Peterborough K9H 1Z3, Ontario", "cat": "address-full", "at": [-78.30848, 44.31397], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "126 Rothwell Gardens, Peterborough K9H 0G7, Ontario", "cat": "address-full", "at": [-78.33726, 44.33544], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "445 George Street North, Peterborough", "cat": "address", "at": [-78.32025, 44.30737], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "7 Daleview Court, Peterborough K9J 8E6, Ontario", "cat": "address-full", "at": [-78.36377, 44.27963], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "777901 highway 10 chatsworth", "cat": "address-typed", "at": [-80.87802, 44.44508], "km": 0.3, "src": "register-held-out", "county": "Chatsworth"}
+{"q": "1446 Clearview Drive, Peterborough K9K 2A1, Ontario", "cat": "address-full", "at": [-78.37569, 44.27622], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "383 Park Street North, Peterborough", "cat": "address", "at": [-78.33026, 44.30476], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "706 Spillsbury Drive, Peterborough K9K 2K2, Ontario", "cat": "address-full", "at": [-78.36288, 44.27239], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "396827 Concession 2 Road, Chatsworth N0H 1G0, Ontario", "cat": "address-full", "at": [-80.86197, 44.45437], "km": 0.3, "src": "register-held-out", "county": "Chatsworth"}
+{"q": "3173 Frances Stewart Road, Peterborough K9H 0B1, Ontario", "cat": "address-full", "at": [-78.30203, 44.33925], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "508 Raymond Street, Peterborough", "cat": "address", "at": [-78.34138, 44.31833], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "46 Jackson Avenue, Peterborough K9J 5B9, Ontario", "cat": "address-full", "at": [-78.32681, 44.29444], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "736261 West Back Line, Berkeley N0H 1C0, Ontario", "cat": "address-full", "at": [-80.75291, 44.35778], "km": 0.3, "src": "register-held-out", "county": "Berkeley"}
+{"q": "655 cloverleaf street peterborough", "cat": "address-typed", "at": [-78.30169, 44.28659], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "307 Juliet Road, Peterborough K9H 1P9, Ontario", "cat": "address-full", "at": [-78.30613, 44.31822], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "145 morrow street peterborough", "cat": "address-typed", "at": [-78.31366, 44.28869], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "480 Rose Avenue, Peterborough K9J 4E4, Ontario", "cat": "address-full", "at": [-78.32335, 44.28335], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "509 Glengarry Avenue, Peterborough", "cat": "address", "at": [-78.33696, 44.31269], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "520 wolfe street peterborough", "cat": "address-typed", "at": [-78.33117, 44.29721], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1066 Rippingale Trail, Peterborough", "cat": "address", "at": [-78.34096, 44.33578], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "337 Hywood Road, Peterborough K9K 2L3, Ontario", "cat": "address-full", "at": [-78.37055, 44.29324], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1625 applewood crescent peterborough", "cat": "address-typed", "at": [-78.36738, 44.27889], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "2048 Moncrief Road, Peterborough K9K 1N8, Ontario", "cat": "address-full", "at": [-78.36806, 44.28234], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "445 albertus avenue peterborough", "cat": "address-typed", "at": [-78.33978, 44.30468], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "241 Middlefield Road, Peterborough", "cat": "address", "at": [-78.29939, 44.28068], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1913 mapleridge drive peterborough", "cat": "address-typed", "at": [-78.37885, 44.27935], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "2170 Lynhaven Road, Peterborough K9K 1W7, Ontario", "cat": "address-full", "at": [-78.36741, 44.28802], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "116 Logan Street, Holland Centre N0H 1R0, Ontario", "cat": "address-full", "at": [-80.79182, 44.39733], "km": 0.3, "src": "register-held-out", "county": "Holland Centre"}
+{"q": "148 Goodfellow Road, Peterborough K9J 5X2, Ontario", "cat": "address-full", "at": [-78.3426, 44.28809], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "237 woodbine avenue peterborough", "cat": "address-typed", "at": [-78.30831, 44.31595], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1 McGregor Court, Peterborough", "cat": "address", "at": [-78.29072, 44.30234], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1638 Ravenwood Drive, Peterborough", "cat": "address", "at": [-78.36539, 44.3008], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "176 Dumble Avenue, Peterborough", "cat": "address", "at": [-78.32282, 44.32129], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "6 applewood court peterborough", "cat": "address-typed", "at": [-78.36855, 44.27873], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "665 Rubidge Street, Peterborough", "cat": "address", "at": [-78.32746, 44.31367], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "527 riverside drive peterborough", "cat": "address-typed", "at": [-78.32224, 44.27661], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1572 champlain drive peterborough", "cat": "address-typed", "at": [-78.30102, 44.35329], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "885 Hilliard Street, Peterborough K9H 5R8, Ontario", "cat": "address-full", "at": [-78.32105, 44.32604], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1620 hetherington drive peterborough", "cat": "address-typed", "at": [-78.2999, 44.35935], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "226 Gore Crescent, Chatsworth", "cat": "address", "at": [-80.83425, 44.44625], "km": 0.3, "src": "register-held-out", "county": "Chatsworth"}
+{"q": "797 Curtis Road, Peterborough", "cat": "address", "at": [-78.30943, 44.3183], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "697 Park Street South, Peterborough", "cat": "address", "at": [-78.32017, 44.28264], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "160 Countryside Drive, Chatsworth N0H 1G0, Ontario", "cat": "address-full", "at": [-80.83882, 44.40772], "km": 0.3, "src": "register-held-out", "county": "Chatsworth"}
+{"q": "449 raymond street peterborough", "cat": "address-typed", "at": [-78.34102, 44.31846], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "421 Sheridan Street, Peterborough", "cat": "address", "at": [-78.31714, 44.30647], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "802079 Grey 40 Road, Chatsworth", "cat": "address", "at": [-80.98764, 44.43198], "km": 0.3, "src": "register-held-out", "county": "Chatsworth"}
+{"q": "2185 Easthill Drive, Peterborough K9L 1X3, Ontario", "cat": "address-full", "at": [-78.29441, 44.303], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "186 lock street peterborough", "cat": "address-typed", "at": [-78.31553, 44.28982], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "11 bayleaf court peterborough", "cat": "address-typed", "at": [-78.36737, 44.28562], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "227 woodbine avenue peterborough", "cat": "address-typed", "at": [-78.30869, 44.31599], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "4 Ephgrave Boulevard, Peterborough", "cat": "address", "at": [-78.32207, 44.28464], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "2493 Marsdale Drive, Peterborough", "cat": "address", "at": [-78.29405, 44.2998], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "20 conger street peterborough", "cat": "address-typed", "at": [-78.3218, 44.31935], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "267 Ridgewood Road, Peterborough", "cat": "address", "at": [-78.36558, 44.29018], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "8 applewood court peterborough", "cat": "address-typed", "at": [-78.36857, 44.27872], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "2506 Marsdale Drive, Peterborough", "cat": "address", "at": [-78.29433, 44.29941], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "347 Caddy Street, Peterborough K9H 1M2, Ontario", "cat": "address-full", "at": [-78.30341, 44.31587], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "852 wentworth street peterborough", "cat": "address-typed", "at": [-78.34701, 44.28344], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "111 rothwell gardens peterborough", "cat": "address-typed", "at": [-78.33614, 44.33597], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1001 nornabell avenue peterborough", "cat": "address-typed", "at": [-78.37809, 44.29548], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "115 Hazlitt Street, Peterborough", "cat": "address", "at": [-78.31219, 44.31331], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "826 Terrace Road, Peterborough", "cat": "address", "at": [-78.30067, 44.28792], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "99 Lansdowne Street East, Peterborough", "cat": "address", "at": [-78.30349, 44.28917], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "821 Steinberg Court, Peterborough K9K 0H7, Ontario", "cat": "address-full", "at": [-78.35492, 44.31412], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1459 glencairn avenue peterborough", "cat": "address-typed", "at": [-78.34764, 44.30373], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "393 Simons Avenue, Peterborough", "cat": "address", "at": [-78.33944, 44.32175], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1269B Clonsilla Avenue, Peterborough K9J 5Z1, Ontario", "cat": "address-full", "at": [-78.34059, 44.29834], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "2031 Meadowview Road, Peterborough K9L 1S5, Ontario", "cat": "address-full", "at": [-78.29624, 44.29783], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1299 eagle crescent peterborough", "cat": "address-typed", "at": [-78.35846, 44.29378], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "331 Maniece Avenue, Peterborough", "cat": "address", "at": [-78.29829, 44.3041], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "25 chamberlain place peterborough", "cat": "address-typed", "at": [-78.34192, 44.28976], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "116 shelley street holland centre", "cat": "address-typed", "at": [-80.79541, 44.39542], "km": 0.3, "src": "register-held-out", "county": "Holland Centre"}
+{"q": "497 Wolsely Street, Peterborough", "cat": "address", "at": [-78.33734, 44.31345], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "459 Rose Avenue, Peterborough K9J 4E5, Ontario", "cat": "address-full", "at": [-78.32243, 44.28357], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "24322 holland-sydenham townline chatsworth", "cat": "address-typed", "at": [-80.76283, 44.48996], "km": 0.3, "src": "register-held-out", "county": "Chatsworth"}
+{"q": "1637 college park drive peterborough", "cat": "address-typed", "at": [-78.37031, 44.27377], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "115454 grey 3 road chesley", "cat": "address-typed", "at": [-81.01167, 44.33723], "km": 0.3, "src": "register-held-out", "county": "Chesley"}
+{"q": "651 Gilmour Street, Peterborough", "cat": "address", "at": [-78.33915, 44.30123], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "552 Hillside Street, Peterborough", "cat": "address", "at": [-78.34471, 44.319], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "160 Garafraxa Street, Chatsworth", "cat": "address", "at": [-80.89799, 44.45522], "km": 0.3, "src": "register-held-out", "county": "Chatsworth"}
+{"q": "1345 Cedargrove Drive, Peterborough K9K 1H7, Ontario", "cat": "address-full", "at": [-78.35847, 44.29618], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "417 rogers street peterborough", "cat": "address-typed", "at": [-78.30752, 44.30738], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "559 Brioux Avenue, Peterborough", "cat": "address", "at": [-78.32761, 44.28536], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "422 melling avenue peterborough", "cat": "address-typed", "at": [-78.33924, 44.3368], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "305 Florence Drive, Peterborough", "cat": "address", "at": [-78.37277, 44.3047], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "560 McCrea Drive, Peterborough", "cat": "address", "at": [-78.34601, 44.32027], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "162 Rideau Crescent, Peterborough", "cat": "address", "at": [-78.30435, 44.28398], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "891 Cochrane Crescent, Peterborough", "cat": "address", "at": [-78.34192, 44.31961], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "403 London Street, Peterborough", "cat": "address", "at": [-78.3317, 44.31047], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "65 Greenhill Drive, Peterborough K9J 6E2, Ontario", "cat": "address-full", "at": [-78.35078, 44.29204], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1382 balsam avenue peterborough", "cat": "address-typed", "at": [-78.35345, 44.298], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1407 Lillico Crescent, Peterborough K9K 2L1, Ontario", "cat": "address-full", "at": [-78.36718, 44.29538], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "21 Merino Road, Peterborough", "cat": "address", "at": [-78.35672, 44.30425], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "146 Milroy Drive, Peterborough", "cat": "address", "at": [-78.33214, 44.33032], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "326 Parkhill Road East, Peterborough K9H 1R3, Ontario", "cat": "address-full", "at": [-78.305, 44.31965], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "208 Rubidge Street, Peterborough K9J 3N8, Ontario", "cat": "address-full", "at": [-78.32648, 44.29983], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "121 Boundary Road, Chatsworth", "cat": "address", "at": [-80.90345, 44.46193], "km": 0.3, "src": "register-held-out", "county": "Chatsworth"}
+{"q": "Camlachie", "cat": "town-bare", "at": [-82.1616, 43.03596], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Lowertown", "cat": "town-bare", "at": [-75.69319, 45.43193], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Erin", "cat": "town-bare", "at": [-80.06436, 43.7729], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Prescott", "cat": "village-bare", "at": [-75.51604, 44.71681], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Brockville", "cat": "town-bare", "at": [-75.68705, 44.59132], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Tweed", "cat": "village-bare", "at": [-77.31616, 44.47512], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Harrow", "cat": "village-bare", "at": [-82.91654, 42.03339], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bowmanville", "cat": "town-bare", "at": [-78.68286, 43.91682], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Tecumseh", "cat": "town-bare", "at": [-82.884, 42.316], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Barrie", "cat": "town-bare", "at": [-79.66634, 44.40011], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Tillsonburg", "cat": "town-bare", "at": [-80.72617, 42.85986], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Kanata", "cat": "town-bare", "at": [-75.91606, 45.3001], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Watford", "cat": "village-bare", "at": [-81.88309, 42.95008], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Elliot Lake", "cat": "town-bare", "at": [-82.63315, 46.38336], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Amherstburg", "cat": "town-bare", "at": [-83.09985, 42.10009], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Etobicoke", "cat": "town-bare", "at": [-79.56985, 43.64415], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Red Lake", "cat": "village-bare", "at": [-93.82736, 51.01678], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Baden", "cat": "village-bare", "at": [-80.6497, 43.4001], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hearst", "cat": "village-bare", "at": [-83.66654, 49.68351], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ridgetown", "cat": "village-bare", "at": [-81.88733, 42.43536], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Orléans", "cat": "town-bare", "at": [-75.50433, 45.45732], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Gravenhurst", "cat": "town-bare", "at": [-79.36633, 44.91681], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Shuniah Township", "cat": "village-bare", "at": [-89.1147, 48.5242], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Thornhill", "cat": "town-bare", "at": [-79.4242, 43.815], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Espanola", "cat": "village-bare", "at": [-81.76649, 46.25837], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bridlewood", "cat": "town-bare", "at": [-75.8569, 45.28522], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Prince Edward", "cat": "town-bare", "at": [-77.24946, 44.00012], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Leamington", "cat": "town-bare", "at": [-82.59981, 42.05009], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Morrisburg", "cat": "village-bare", "at": [-75.18261, 44.9001], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Essex", "cat": "town-bare", "at": [-82.82483, 42.17509], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Thamesford", "cat": "village-bare", "at": [-80.99876, 43.0571], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Geraldton", "cat": "village-bare", "at": [-86.94842, 49.72667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Mississauga", "cat": "town-bare", "at": [-79.6583, 43.5789], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Meaford", "cat": "village-bare", "at": [-80.61081, 44.60725], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Campbellford", "cat": "village-bare", "at": [-77.79949, 44.30842], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ballantrae", "cat": "village-bare", "at": [-79.2996, 44.03342], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Callander", "cat": "village-bare", "at": [-79.36632, 46.2168], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Carleton Place", "cat": "town-bare", "at": [-76.14938, 45.13341], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Welland", "cat": "town-bare", "at": [-79.24958, 42.98342], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Mattawa", "cat": "village-bare", "at": [-78.69957, 46.31681], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Renfrew", "cat": "town-bare", "at": [-76.68272, 45.46681], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Walkerton", "cat": "village-bare", "at": [-81.15309, 44.13023], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Nepean", "cat": "town-bare", "at": [-75.7225, 45.33619], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Elmira", "cat": "town-bare", "at": [-80.5497, 43.60009], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Port Colborne", "cat": "town-bare", "at": [-79.23288, 42.90012], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Collingwood", "cat": "town-bare", "at": [-80.21638, 44.4834], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Midland", "cat": "town-bare", "at": [-79.88296, 44.7501], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Russell", "cat": "town-bare", "at": [-75.36602, 45.2501], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Deseronto", "cat": "village-bare", "at": [-77.04944, 44.20012], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Quinte West", "cat": "town-bare", "at": [-77.57035, 44.10742], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Mount Brydges", "cat": "village-bare", "at": [-81.48306, 42.90009], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bancroft", "cat": "village-bare", "at": [-77.85702, 45.05752], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Amherstview", "cat": "town-bare", "at": [-76.64538, 44.22327], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Beaverton", "cat": "village-bare", "at": [-79.1496, 44.43342], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "South Huron", "cat": "town-bare", "at": [-81.51647, 43.31679], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Thorold", "cat": "town-bare", "at": [-79.19958, 43.11682], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Caledon East", "cat": "village-bare", "at": [-79.86691, 43.86913], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Clinton", "cat": "village-bare", "at": [-81.53307, 43.61679], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Neebing", "cat": "village-bare", "at": [-89.41683, 48.1668], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Haileybury", "cat": "village-bare", "at": [-79.63732, 47.44904], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Blind River", "cat": "village-bare", "at": [-82.95817, 46.18336], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Belle River", "cat": "town-bare", "at": [-82.71192, 42.29264], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Strathroy", "cat": "town-bare", "at": [-81.62232, 42.9551], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Hamilton", "cat": "town-bare", "at": [-79.84963, 43.25011], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "New Hamburg", "cat": "town-bare", "at": [-80.6997, 43.38339], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Goderich", "cat": "town-bare", "at": [-81.71339, 43.74171], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Greater Sudbury", "cat": "town-bare", "at": [-80.99001, 46.49], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "London", "cat": "town-bare", "at": [-81.23304, 42.98339], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Delaware", "cat": "village-bare", "at": [-81.41646, 42.91679], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ottawa", "cat": "town-bare", "at": [-75.69812, 45.41117], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Caledon", "cat": "town-bare", "at": [-79.99322, 43.86544], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Penetanguishene", "cat": "town-bare", "at": [-79.91637, 44.7834], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Waterloo", "cat": "town-bare", "at": [-80.51639, 43.4668], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Halton Hills", "cat": "town-bare", "at": [-79.93146, 43.6403], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Sioux Lookout", "cat": "village-bare", "at": [-91.98358, 50.06676], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Innisfil", "cat": "town-bare", "at": [-79.64964, 44.30011], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Alliston", "cat": "town-bare", "at": [-79.86635, 44.15011], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Whitby", "cat": "town-bare", "at": [-78.93287, 43.88342], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Bolton", "cat": "town-bare", "at": [-79.73791, 43.87952], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Bradford", "cat": "town-bare", "at": [-79.56632, 44.11681], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Kingscourt", "cat": "town-bare", "at": [-76.50389, 44.24694], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Lucan", "cat": "village-bare", "at": [-81.39976, 43.18339], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kirkland Lake", "cat": "town-bare", "at": [-80.03767, 48.14461], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Oshawa", "cat": "town-bare", "at": [-78.84957, 43.90012], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "St. Jacobs", "cat": "village-bare", "at": [-80.55725, 43.53162], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Elmvale Acres", "cat": "village-bare", "at": [-75.63212, 45.39651], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Williamsville", "cat": "village-bare", "at": [-76.49897, 44.23839], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "New Edinburgh", "cat": "village-bare", "at": [-75.68778, 45.44139], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Wingham", "cat": "village-bare", "at": [-81.31145, 43.88793], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ingersoll", "cat": "town-bare", "at": [-80.88302, 43.03339], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ilderton", "cat": "village-bare", "at": [-81.38051, 43.07924], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Aylmer", "cat": "town-bare", "at": [-80.98302, 42.76679], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Wyoming", "cat": "village-bare", "at": [-82.11651, 42.95008], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sturgeon Falls", "cat": "town-bare", "at": [-79.91636, 46.36679], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Attawapiskat", "cat": "village-bare", "at": [-82.41669, 52.92774], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Waterford", "cat": "village-bare", "at": [-80.28296, 42.9334], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gananoque", "cat": "town-bare", "at": [-76.16607, 44.33342], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Markstay-Warren", "cat": "village-bare", "at": [-80.483, 46.46678], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tavistock", "cat": "village-bare", "at": [-80.83302, 43.31679], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Millbrook", "cat": "village-bare", "at": [-78.44954, 44.15012], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Brussels", "cat": "village-bare", "at": [-81.24998, 43.74316], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hornepayne", "cat": "village-bare", "at": [-84.77617, 49.21451], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Smooth Rock Falls", "cat": "village-bare", "at": [-81.63307, 49.28349], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Wendover", "cat": "village-bare", "at": [-75.12757, 45.57275], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Teeswater", "cat": "village-bare", "at": [-81.28645, 43.99589], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Haliburton Village", "cat": "village-bare", "at": [-78.50854, 45.04921], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Munster", "cat": "village-bare", "at": [-75.9396, 45.16476], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Jarvis", "cat": "village-bare", "at": [-80.1122, 42.88559], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Heidelberg", "cat": "village-bare", "at": [-80.6164, 43.5168], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Plattsville", "cat": "village-bare", "at": [-80.61618, 43.30794], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Stoney Point/Pointe-aux-Roches", "cat": "village-bare", "at": [-82.54861, 42.30472], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Vermilion Bay", "cat": "village-bare", "at": [-93.38782, 49.86045], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Red Lake", "cat": "village-bare", "at": [-93.73373, 51.06676], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Paisley", "cat": "village-bare", "at": [-81.27265, 44.30641], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Markdale", "cat": "village-bare", "at": [-80.64971, 44.3168], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bath", "cat": "village-bare", "at": [-76.78273, 44.18342], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Zephyr", "cat": "village-bare", "at": [-79.2663, 44.20011], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Spanish", "cat": "village-bare", "at": [-82.34984, 46.20007], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Norwood", "cat": "village-bare", "at": [-77.98281, 44.38342], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "White River", "cat": "village-bare", "at": [-85.27768, 48.5916], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hensall", "cat": "village-bare", "at": [-81.49976, 43.43339], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kingston Mills", "cat": "village-bare", "at": [-76.44488, 44.29342], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Lion's Head", "cat": "village-bare", "at": [-81.25866, 44.9869], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Golden", "cat": "village-bare", "at": [-93.73568, 51.05917], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cache Bay", "cat": "village-bare", "at": [-79.98297, 46.36679], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Maxville", "cat": "village-bare", "at": [-74.85533, 45.28808], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Red Rock", "cat": "village-bare", "at": [-88.25955, 48.94506], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Evanturel", "cat": "village-bare", "at": [-79.82495, 47.76833], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Moosonee", "cat": "village-bare", "at": [-80.6345, 51.27931], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Goodwood", "cat": "village-bare", "at": [-79.19959, 44.03342], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "West Lorne", "cat": "village-bare", "at": [-81.59976, 42.60009], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Dubreuilville", "cat": "village-bare", "at": [-84.52555, 48.37165], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Mildmay", "cat": "village-bare", "at": [-81.11889, 44.043], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Emo", "cat": "village-bare", "at": [-93.83363, 48.63323], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Thessalon", "cat": "village-bare", "at": [-83.5666, 46.25006], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Oil Springs", "cat": "village-bare", "at": [-82.11651, 42.78338], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bourget", "cat": "village-bare", "at": [-75.16028, 45.43475], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cookstown", "cat": "village-bare", "at": [-79.69964, 44.18341], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cobden", "cat": "village-bare", "at": [-76.88273, 45.63341], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Port Rowan", "cat": "village-bare", "at": [-80.46638, 42.6168], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Eganville", "cat": "village-bare", "at": [-77.09945, 45.53341], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Caesarea", "cat": "village-bare", "at": [-78.83286, 44.15012], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Neustadt", "cat": "village-bare", "at": [-80.99973, 44.08339], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bothwell", "cat": "village-bare", "at": [-81.86648, 42.63339], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Powassan", "cat": "village-bare", "at": [-79.34961, 46.0334], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ear Falls", "cat": "village-bare", "at": [-93.23526, 50.63955], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "South River", "cat": "village-bare", "at": [-79.38293, 45.8334], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Anten Mills", "cat": "village-bare", "at": [-79.81722, 44.4815], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Lucknow", "cat": "village-bare", "at": [-81.51284, 43.96054], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Belmont", "cat": "village-bare", "at": [-81.08303, 42.88339], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Longlac", "cat": "village-bare", "at": [-86.5348, 49.78169], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Greenbank", "cat": "village-bare", "at": [-79.01628, 44.15012], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Fort Albany", "cat": "village-bare", "at": [-81.678, 52.21], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "St. Clements", "cat": "village-bare", "at": [-80.6497, 43.5168], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Linwood", "cat": "village-bare", "at": [-80.72815, 43.58171], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Chalk River", "cat": "village-bare", "at": [-77.44948, 46.01682], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Omemee", "cat": "village-bare", "at": [-78.55989, 44.29897], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gore Bay", "cat": "village-bare", "at": [-82.46166, 45.91271], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Burk's Falls", "cat": "village-bare", "at": [-79.39965, 45.6168], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Mannheim", "cat": "village-bare", "at": [-80.54538, 43.39812], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Clifford", "cat": "village-bare", "at": [-80.97917, 43.96917], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Schreiber", "cat": "village-bare", "at": [-87.26458, 48.81252], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Stoney Point", "cat": "village-bare", "at": [-79.53292, 44.26681], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Blackstock", "cat": "village-bare", "at": [-78.81626, 44.10012], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Athens", "cat": "village-bare", "at": [-75.94936, 44.63341], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Maryhill", "cat": "village-bare", "at": [-80.38851, 43.53362], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ignace", "cat": "village-bare", "at": [-91.65902, 49.41633], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sundridge", "cat": "village-bare", "at": [-79.39964, 45.7668], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sharbot Lake", "cat": "village-bare", "at": [-76.68722, 44.77389], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "New Dundee", "cat": "village-bare", "at": [-80.53657, 43.35101], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "n9g 1t9", "cat": "postcode", "at": [-83.00552, 42.24557], "km": 0.5, "src": "built-postcodes"}
+{"q": "l9j 0b6", "cat": "postcode", "at": [-79.61204, 44.33994], "km": 0.5, "src": "built-postcodes"}
+{"q": "M6N 2Y9", "cat": "postcode", "at": [-79.45856, 43.66819], "km": 0.5, "src": "built-postcodes"}
+{"q": "l5j 2r1", "cat": "postcode", "at": [-79.60506, 43.50937], "km": 0.5, "src": "built-postcodes"}
+{"q": "L0G 0A3", "cat": "postcode", "at": [-79.6075, 44.0398], "km": 0.5, "src": "built-postcodes"}
+{"q": "K1X 0A7", "cat": "postcode", "at": [-75.68383, 45.27114], "km": 0.5, "src": "built-postcodes"}
+{"q": "K1P 1A5", "cat": "postcode", "at": [-75.69706, 45.42128], "km": 0.5, "src": "built-postcodes"}
+{"q": "m6p 1m7", "cat": "postcode", "at": [-79.47855, 43.6595], "km": 0.5, "src": "built-postcodes"}
+{"q": "P3E 3N6", "cat": "postcode", "at": [-80.99271, 46.48831], "km": 0.5, "src": "built-postcodes"}
+{"q": "l5v 1j4", "cat": "postcode", "at": [-79.71353, 43.61388], "km": 0.5, "src": "built-postcodes"}
+{"q": "N8S 1M6", "cat": "postcode", "at": [-82.96795, 42.32861], "km": 0.5, "src": "built-postcodes"}
+{"q": "M1N 2B7", "cat": "postcode", "at": [-79.26968, 43.69148], "km": 0.5, "src": "built-postcodes"}
+{"q": "l4e 0y3", "cat": "postcode", "at": [-79.4552, 43.9418], "km": 0.5, "src": "built-postcodes"}
+{"q": "m3b 1c8", "cat": "postcode", "at": [-79.3481, 43.73988], "km": 0.5, "src": "built-postcodes"}
+{"q": "L7C 2G5", "cat": "postcode", "at": [-79.8999, 43.80666], "km": 0.5, "src": "built-postcodes"}
+{"q": "m9r 2e7", "cat": "postcode", "at": [-79.55946, 43.68911], "km": 0.5, "src": "built-postcodes"}
+{"q": "l1b 0n2", "cat": "postcode", "at": [-78.60436, 43.93347], "km": 0.5, "src": "built-postcodes"}
+{"q": "M4X 1L3", "cat": "postcode", "at": [-79.37636, 43.6702], "km": 0.5, "src": "built-postcodes"}
+{"q": "n7w 0a8", "cat": "postcode", "at": [-82.33875, 42.96234], "km": 0.5, "src": "built-postcodes"}
+{"q": "k2a 1s2", "cat": "postcode", "at": [-75.7863, 45.3655], "km": 0.5, "src": "built-postcodes"}
+{"q": "l4x 1v4", "cat": "postcode", "at": [-79.59481, 43.62279], "km": 0.5, "src": "built-postcodes"}
+{"q": "k8h 0a9", "cat": "postcode", "at": [-77.27206, 45.88546], "km": 0.5, "src": "built-postcodes"}
+{"q": "K2M 1A2", "cat": "postcode", "at": [-75.86588, 45.2869], "km": 0.5, "src": "built-postcodes"}
+{"q": "l8e 2w4", "cat": "postcode", "at": [-79.7594, 43.2397], "km": 0.5, "src": "built-postcodes"}
+{"q": "N0A 1H0", "cat": "postcode", "at": [-80.05008, 42.95395], "km": 0.5, "src": "built-postcodes"}
+{"q": "m9n 2g7", "cat": "postcode", "at": [-79.51241, 43.70423], "km": 0.5, "src": "built-postcodes"}
+{"q": "K0B 1A0", "cat": "postcode", "at": [-74.87495, 45.55208], "km": 0.5, "src": "built-postcodes"}
+{"q": "K6T 1A3", "cat": "postcode", "at": [-75.7559, 44.62294], "km": 0.5, "src": "built-postcodes"}
+{"q": "p1c 0b5", "cat": "postcode", "at": [-79.44289, 46.34439], "km": 0.5, "src": "built-postcodes"}
+{"q": "m1k 1g2", "cat": "postcode", "at": [-79.2607, 43.71618], "km": 0.5, "src": "built-postcodes"}
+{"q": "M4N 0A2", "cat": "postcode", "at": [-79.39246, 43.72739], "km": 0.5, "src": "built-postcodes"}
+{"q": "n1t 1g4", "cat": "postcode", "at": [-80.29017, 43.38432], "km": 0.5, "src": "built-postcodes"}
+{"q": "P7J 0J9", "cat": "postcode", "at": [-89.36726, 48.31292], "km": 0.5, "src": "built-postcodes"}
+{"q": "M4E 2C4", "cat": "postcode", "at": [-79.30252, 43.68324], "km": 0.5, "src": "built-postcodes"}
+{"q": "n4w 0a8", "cat": "postcode", "at": [-80.95205, 43.72525], "km": 0.5, "src": "built-postcodes"}
+{"q": "m1b 1j1", "cat": "postcode", "at": [-79.22911, 43.79399], "km": 0.5, "src": "built-postcodes"}
+{"q": "p2b 1n6", "cat": "postcode", "at": [-79.92838, 46.3709], "km": 0.5, "src": "built-postcodes"}
+{"q": "n5l 0a7", "cat": "postcode", "at": [-81.21019, 42.67828], "km": 0.5, "src": "built-postcodes"}
+{"q": "M6J 0C8", "cat": "postcode", "at": [-79.4125, 43.6501], "km": 0.5, "src": "built-postcodes"}
+{"q": "L0H 0A1", "cat": "postcode", "at": [-79.2526, 43.9105], "km": 0.5, "src": "built-postcodes"}
+{"q": "L3Y 4T5", "cat": "postcode", "at": [-79.47083, 44.04303], "km": 0.5, "src": "built-postcodes"}
+{"q": "L6C 0Z3", "cat": "postcode", "at": [-79.37188, 43.90841], "km": 0.5, "src": "built-postcodes"}
+{"q": "p3g 1a9", "cat": "postcode", "at": [-80.93445, 46.43532], "km": 0.5, "src": "built-postcodes"}
+{"q": "n3h 1k7", "cat": "postcode", "at": [-80.36095, 43.39917], "km": 0.5, "src": "built-postcodes"}
+{"q": "n0j 0a5", "cat": "postcode", "at": [-80.7779, 42.7487], "km": 0.5, "src": "built-postcodes"}
+{"q": "n3c 1a9", "cat": "postcode", "at": [-80.31262, 43.4394], "km": 0.5, "src": "built-postcodes"}
+{"q": "L6X 0N6", "cat": "postcode", "at": [-79.81051, 43.67282], "km": 0.5, "src": "built-postcodes"}
+{"q": "M5W 3M8", "cat": "postcode", "at": [-79.3761, 43.6467], "km": 0.5, "src": "built-postcodes"}
+{"q": "L8G 1Z7", "cat": "postcode", "at": [-79.75772, 43.22476], "km": 0.5, "src": "built-postcodes"}
+{"q": "l1p 0n6", "cat": "postcode", "at": [-78.98891, 43.90632], "km": 0.5, "src": "built-postcodes"}
+{"q": "N4K 1M8", "cat": "postcode", "at": [-80.93656, 44.56537], "km": 0.5, "src": "built-postcodes"}
+{"q": "L6R 1G7", "cat": "postcode", "at": [-79.73513, 43.7595], "km": 0.5, "src": "built-postcodes"}
+{"q": "l9t 0p5", "cat": "postcode", "at": [-79.87524, 43.49253], "km": 0.5, "src": "built-postcodes"}
+{"q": "m1h 1v3", "cat": "postcode", "at": [-79.23453, 43.76406], "km": 0.5, "src": "built-postcodes"}
+{"q": "p0y 1a0", "cat": "postcode", "at": [-95.1168, 49.7857], "km": 0.5, "src": "built-postcodes"}
+{"q": "P0M 0B7", "cat": "postcode", "at": [-85.2833, 48.5833], "km": 0.5, "src": "built-postcodes"}
+{"q": "p0k 0a9", "cat": "postcode", "at": [-80.3297, 48.4292], "km": 0.5, "src": "built-postcodes"}
+{"q": "k9v 2x3", "cat": "postcode", "at": [-78.74116, 44.3526], "km": 0.5, "src": "built-postcodes"}
+{"q": "n6p 0g6", "cat": "postcode", "at": [-81.32324, 42.92152], "km": 0.5, "src": "built-postcodes"}
+{"q": "m8z 2l4", "cat": "postcode", "at": [-79.51549, 43.63217], "km": 0.5, "src": "built-postcodes"}

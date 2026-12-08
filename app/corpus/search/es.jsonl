@@ -1,0 +1,548 @@
+{"q": "Sector los Lirios 24, 26006 Logroño, Spain", "cat": "address-full", "at": [-2.42113, 42.4592], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "plaza mercado 6 logroño", "cat": "address-typed", "at": [-2.44631, 42.46679], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "avenida juan xxiii 2 logroño", "cat": "address-typed", "at": [-2.44196, 42.46468], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "aldea granda 11 la granda", "cat": "address-typed", "at": [-5.12652, 43.40613], "km": 0.3, "src": "register-held-out", "county": "La Granda"}
+{"q": "lugar isongu 31 insongu", "cat": "address-typed", "at": [-5.07521, 43.33626], "km": 0.3, "src": "register-held-out", "county": "Insongu"}
+{"q": "Calle Barrigüelo 6, Logroño", "cat": "address", "at": [-2.41253, 42.46991], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle piqueras 78 logroño", "cat": "address-typed", "at": [-2.42742, 42.45429], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Coronilla 4, 26007 Logroño, Spain", "cat": "address-full", "at": [-2.45169, 42.44629], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Piqueras 54, Logroño", "cat": "address", "at": [-2.42932, 42.45522], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Lugar Onao 19, 33589 Onao, Spain", "cat": "address-full", "at": [-5.08809, 43.35874], "km": 0.3, "src": "register-held-out", "county": "Onao"}
+{"q": "Avenida Paz 72, 26004 Logroño, Spain", "cat": "address-full", "at": [-2.43417, 42.46411], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Ronda de los Cuarteles 6, 26005 Logroño, Spain", "cat": "address-full", "at": [-2.45572, 42.46838], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle General Vara de Rey 63, Logroño", "cat": "address", "at": [-2.44641, 42.45893], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Lugar Tornin 27, Tornín", "cat": "address", "at": [-5.12923, 43.31627], "km": 0.3, "src": "register-held-out", "county": "Tornín"}
+{"q": "Avenida Lope de Vega 21, 26006 Logroño, Spain", "cat": "address-full", "at": [-2.43908, 42.45469], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "paseo carlos fernandez casado 16 logroño", "cat": "address-typed", "at": [-2.46902, 42.46014], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Lugar Llueves 39, 33559 Llueves, Spain", "cat": "address-full", "at": [-5.13155, 43.36189], "km": 0.3, "src": "register-held-out", "county": "Llueves"}
+{"q": "caserío mestas de con 94 mestas", "cat": "address-typed", "at": [-5.01568, 43.34149], "km": 0.3, "src": "register-held-out", "county": "Mestas"}
+{"q": "Lugar Corao Castiello 18, Corao Castiellu", "cat": "address", "at": [-5.05855, 43.34864], "km": 0.3, "src": "register-held-out", "county": "Corao Castiellu"}
+{"q": "calle eliseo pinedo 1 logroño", "cat": "address-typed", "at": [-2.43483, 42.45972], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Lugar Llenin 18, 33556 Llenín, Spain", "cat": "address-full", "at": [-5.02896, 43.36021], "km": 0.3, "src": "register-held-out", "county": "Llenín"}
+{"q": "calle milicias 14 logroño", "cat": "address-typed", "at": [-2.43808, 42.46259], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Lope de Vega 35, Logroño", "cat": "address", "at": [-2.43762, 42.4546], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "avenida juan xxiii 15 logroño", "cat": "address-typed", "at": [-2.4423, 42.46322], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle San Cosme 13, 26006 Varea, Spain", "cat": "address-full", "at": [-2.40601, 42.464], "km": 0.3, "src": "register-held-out", "county": "Varea"}
+{"q": "Calle Gran Via del Rey Don Juan Carlos I 40, 26005 Logroño, Spain", "cat": "address-full", "at": [-2.45143, 42.46462], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle marques de murrieta 30 logroño", "cat": "address-typed", "at": [-2.45552, 42.46524], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Francisco Martinez Zaporta 8, 26001 Logroño, Spain", "cat": "address-full", "at": [-2.44745, 42.4667], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle labradores 28 logroño", "cat": "address-typed", "at": [-2.45535, 42.46214], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle salto 4 el cortijo", "cat": "address-typed", "at": [-2.52068, 42.49163], "km": 0.3, "src": "register-held-out", "county": "El Cortijo"}
+{"q": "Calle Breton de los Herreros 18, Logroño", "cat": "address", "at": [-2.44809, 42.46531], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Calvo Sotelo 14, 26003 Logroño, Spain", "cat": "address-full", "at": [-2.44284, 42.46398], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Doce Ligero de Artilleria 45, Logroño", "cat": "address", "at": [-2.4374, 42.46899], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Moncalvillo 15, Logroño", "cat": "address", "at": [-2.45497, 42.45107], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Sojuela 5, 26008 Logroño, Spain", "cat": "address-full", "at": [-2.46233, 42.45367], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Lugar Nieda 34, 33559 Ñeda, Spain", "cat": "address-full", "at": [-5.11255, 43.34092], "km": 0.3, "src": "register-held-out", "county": "Ñeda"}
+{"q": "calle juan jose elhuyar 5 logroño", "cat": "address-typed", "at": [-2.44685, 42.47399], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle pino 1 logroño", "cat": "address-typed", "at": [-2.43799, 42.46967], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Gran Via del Rey Don Juan Carlos I 20, Logroño", "cat": "address", "at": [-2.44868, 42.46391], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle cordonera 2 logroño", "cat": "address-typed", "at": [-2.41251, 42.45488], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Paseo Francisco Saez Porres 13, 26009 Logroño, Spain", "cat": "address-full", "at": [-2.44886, 42.47552], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Lugar Següencu 10, Següencu", "cat": "address", "at": [-5.10841, 43.32121], "km": 0.3, "src": "register-held-out", "county": "Següencu"}
+{"q": "Calle Torremuña 13, Logroño", "cat": "address", "at": [-2.45692, 42.46197], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle ronda de los cuarteles 40 logroño", "cat": "address-typed", "at": [-2.45884, 42.46863], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Ciriaco Garrido 5, Logroño", "cat": "address", "at": [-2.44181, 42.4636], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Beti Jai 6, 26003 Logroño, Spain", "cat": "address-full", "at": [-2.44248, 42.46435], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle coronilla 2 logroño", "cat": "address-typed", "at": [-2.45106, 42.44668], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle padre marin 30 logroño", "cat": "address-typed", "at": [-2.42953, 42.46723], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Gonzalo de Berceo 36, 26005 Logroño, Spain", "cat": "address-full", "at": [-2.45921, 42.46661], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle ronda de los cuarteles 23 logroño", "cat": "address-typed", "at": [-2.46269, 42.4687], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "sector portalada iii 8 logroño", "cat": "address-typed", "at": [-2.4012, 42.45449], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Pamplona 2, 26007 Logroño, Spain", "cat": "address-full", "at": [-2.47787, 42.46165], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Marques de San Nicolas 66, 26001 Logroño, Spain", "cat": "address-full", "at": [-2.44606, 42.46747], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Barbazan 9, El Cortijo", "cat": "address", "at": [-2.51942, 42.49048], "km": 0.3, "src": "register-held-out", "county": "El Cortijo"}
+{"q": "Caserío Mestas de Con 115, Cangas de Onís", "cat": "address", "at": [-5.01678, 43.34139], "km": 0.3, "src": "register-held-out", "county": "Cangas de Onís"}
+{"q": "lugar llueves 12 llueves", "cat": "address-typed", "at": [-5.13135, 43.36153], "km": 0.3, "src": "register-held-out", "county": "Llueves"}
+{"q": "Calle San Jose de Calasanz 25, 26004 Logroño, Spain", "cat": "address-full", "at": [-2.42871, 42.46538], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Portillejo 13, Logroño", "cat": "address", "at": [-2.46754, 42.46288], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Pamplona 44, Logroño", "cat": "address", "at": [-2.48109, 42.46046], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Manuel de Falla 28, Logroño", "cat": "address", "at": [-2.48036, 42.45699], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Padre Claret 3, Logroño", "cat": "address", "at": [-2.43361, 42.46356], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "parque santa juliana 5 logroño", "cat": "address-typed", "at": [-2.42896, 42.46897], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle general urrutia 15 logroño", "cat": "address-typed", "at": [-2.45588, 42.4688], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle padre marin 18 logroño", "cat": "address-typed", "at": [-2.43037, 42.46532], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Joaquin Turina 19, 26007 Logroño, Spain", "cat": "address-full", "at": [-2.48249, 42.45695], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Barriocepo 36, 26001 Logroño, Spain", "cat": "address-full", "at": [-2.44908, 42.46721], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Lugar Triongu 12, Cangas de Onís", "cat": "address", "at": [-5.13705, 43.39738], "km": 0.3, "src": "register-held-out", "county": "Cangas de Onís"}
+{"q": "Calle Cigüeña 37, Logroño", "cat": "address", "at": [-2.43143, 42.465], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Alcanadre 2, Logroño", "cat": "address", "at": [-2.41999, 42.46116], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Lugar Coviella 65, Coviella", "cat": "address", "at": [-5.17324, 43.38831], "km": 0.3, "src": "register-held-out", "county": "Coviella"}
+{"q": "Calle San Juan 3, Logroño", "cat": "address", "at": [-2.44528, 42.46588], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Montesoria 12, Logroño", "cat": "address", "at": [-2.45633, 42.44215], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Republica Argentina 53, Logroño", "cat": "address", "at": [-2.45076, 42.4571], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Esteban Manuel Villegas 31, Logroño", "cat": "address", "at": [-2.43732, 42.46782], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "sector ramblasque 131 logroño", "cat": "address-typed", "at": [-2.45752, 42.44298], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle garcia morato 5 logroño", "cat": "address-typed", "at": [-2.44733, 42.46209], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Torremuña 14, 26005 Logroño, Spain", "cat": "address-full", "at": [-2.45761, 42.46257], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle San Millan 14, Logroño", "cat": "address", "at": [-2.43259, 42.46572], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Mayor 109, 26001 Logroño, Spain", "cat": "address-full", "at": [-2.44867, 42.46684], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "plaza del mercado, 18 cangues d'onís/cangas de onís", "cat": "address-typed", "at": [-5.12608, 43.3506], "km": 0.3, "src": "register-held-out", "county": "Cangues d'Onís/Cangas de Onís"}
+{"q": "Lugar Triongu 78, 33547 Triongu, Spain", "cat": "address-full", "at": [-5.14603, 43.39696], "km": 0.3, "src": "register-held-out", "county": "Triongu"}
+{"q": "Aldea Granda 25, La Granda", "cat": "address", "at": [-5.11807, 43.40548], "km": 0.3, "src": "register-held-out", "county": "La Granda"}
+{"q": "calle malaga 27 logroño", "cat": "address-typed", "at": [-2.48052, 42.46151], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Valdegastea 37, 26007 Logroño, Spain", "cat": "address-full", "at": [-2.48085, 42.46222], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Lugar Tornin 54, 33559 Tornín, Spain", "cat": "address-full", "at": [-5.13064, 43.3105], "km": 0.3, "src": "register-held-out", "county": "Tornín"}
+{"q": "plaza joaquin elizalde 2 logroño", "cat": "address-typed", "at": [-2.43388, 42.46127], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Grecia 4, 26007 Logroño, Spain", "cat": "address-full", "at": [-2.47725, 42.46596], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Caserío Mestas de Con 88, 33556 Mestas, Spain", "cat": "address-full", "at": [-5.01564, 43.34196], "km": 0.3, "src": "register-held-out", "county": "Mestas"}
+{"q": "calle doctores castroviejo 16 logroño", "cat": "address-typed", "at": [-2.44279, 42.46281], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle marques de larios 15 logroño", "cat": "address-typed", "at": [-2.44212, 42.45677], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Ateneo Riojano 8, Logroño", "cat": "address", "at": [-2.43732, 42.46693], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Ebro 4, 26009 Logroño, Spain", "cat": "address-full", "at": [-2.44469, 42.47129], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Duques de Najera 125, 26005 Logroño, Spain", "cat": "address-full", "at": [-2.46193, 42.46198], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Carretera Navarra 37, 26009 Logroño, Spain", "cat": "address-full", "at": [-2.44491, 42.47395], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Coruña 16, Logroño", "cat": "address", "at": [-2.48274, 42.46047], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Marques de San Nicolas 20, Logroño", "cat": "address", "at": [-2.44373, 42.46811], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Lugar las Rozas, 71, Les Roces", "cat": "address", "at": [-5.15072, 43.37415], "km": 0.3, "src": "register-held-out", "county": "Les Roces"}
+{"q": "lugar isongu 25 insongu", "cat": "address-typed", "at": [-5.07418, 43.33786], "km": 0.3, "src": "register-held-out", "county": "Insongu"}
+{"q": "Calle San Adrian 4, Logroño", "cat": "address", "at": [-2.45947, 42.45394], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle El Chozo 12, 26006 Logroño, Spain", "cat": "address-full", "at": [-2.41233, 42.45669], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Barriocepo 29, 26001 Logroño, Spain", "cat": "address-full", "at": [-2.44852, 42.46738], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "camino pasada del calvario 5 el cortijo", "cat": "address-typed", "at": [-2.51747, 42.48955], "km": 0.3, "src": "register-held-out", "county": "El Cortijo"}
+{"q": "Avenida Doce Ligero de Artilleria 2, Logroño", "cat": "address", "at": [-2.43822, 42.46642], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "logroño 5 el cortijo", "cat": "address-typed", "at": [-2.52227, 42.49299], "km": 0.3, "src": "register-held-out", "county": "El Cortijo"}
+{"q": "calle labradores 8 logroño", "cat": "address-typed", "at": [-2.4544, 42.46371], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Duquesa de la Victoria 40, 26003 Logroño, Spain", "cat": "address-full", "at": [-2.43949, 42.46471], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Caserío Mestas de Con 188, 33556 Mestas, Spain", "cat": "address-full", "at": [-5.01377, 43.34227], "km": 0.3, "src": "register-held-out", "county": "Mestas"}
+{"q": "Calle Luis de Ulloa 21, Logroño", "cat": "address", "at": [-2.42787, 42.46527], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Plaza Inmaculada Concepcion 5, 26004 Logroño, Spain", "cat": "address-full", "at": [-2.4279, 42.46683], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "avenida club deportivo 60 logroño", "cat": "address-typed", "at": [-2.45916, 42.45778], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle teniente coronel santos ascarza 24 logroño", "cat": "address-typed", "at": [-2.43503, 42.46609], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Serradero 17, Logroño", "cat": "address", "at": [-2.46306, 42.45046], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle obispo blanco najera 5 logroño", "cat": "address-typed", "at": [-2.42963, 42.46024], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "aldea santianes de ola 23 cangas de onís", "cat": "address-typed", "at": [-5.04458, 43.39106], "km": 0.3, "src": "register-held-out", "county": "Cangas de Onís"}
+{"q": "Avenida Miguel Delibes 38, 26007 Logroño, Spain", "cat": "address-full", "at": [-2.43859, 42.45715], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Escuelas Pias 21, 26004 Logroño, Spain", "cat": "address-full", "at": [-2.43481, 42.46635], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle villa natura 7 logroño", "cat": "address-typed", "at": [-2.4481, 42.4499], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "lugar perlleces 18 perlleces", "cat": "address-typed", "at": [-5.07949, 43.35454], "km": 0.3, "src": "register-held-out", "county": "Perlleces"}
+{"q": "Calle Entrena 54, Logroño", "cat": "address", "at": [-2.47432, 42.45799], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "avenida club deportivo 94 logroño", "cat": "address-typed", "at": [-2.46448, 42.45871], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "aldea granda 19 la granda", "cat": "address-typed", "at": [-5.12056, 43.40579], "km": 0.3, "src": "register-held-out", "county": "La Granda"}
+{"q": "Calle Sequoias 1, Logroño", "cat": "address", "at": [-2.45036, 42.44852], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle velez de guevara 49 logroño", "cat": "address-typed", "at": [-2.4574, 42.46033], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "avenida madrid 1351 logroño", "cat": "address-typed", "at": [-2.44999, 42.44542], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "lugar nieda 22 ñeda", "cat": "address-typed", "at": [-5.11233, 43.34114], "km": 0.3, "src": "register-held-out", "county": "Ñeda"}
+{"q": "lugar llueves 34 llueves", "cat": "address-typed", "at": [-5.13201, 43.36093], "km": 0.3, "src": "register-held-out", "county": "Llueves"}
+{"q": "Calle Duques de Najera 137, 26005 Logroño, Spain", "cat": "address-full", "at": [-2.46262, 42.46309], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Nestares 6, Logroño", "cat": "address", "at": [-2.45592, 42.45085], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Duquesa de la Victoria 55, 26004 Logroño, Spain", "cat": "address-full", "at": [-2.43622, 42.46409], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Pontevedra 26, 26007 Logroño, Spain", "cat": "address-full", "at": [-2.48289, 42.46178], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Sector Fardachon 15, Logroño", "cat": "address", "at": [-2.46262, 42.45043], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Sojuela 17, 26008 Logroño, Spain", "cat": "address-full", "at": [-2.46291, 42.45183], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle portillejo 17 logroño", "cat": "address-typed", "at": [-2.46766, 42.46412], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Duquesa de la Victoria 31, 26003 Logroño, Spain", "cat": "address-full", "at": [-2.43951, 42.46489], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Paseo Prior 9, Logroño", "cat": "address", "at": [-2.43549, 42.47142], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Travesía San Juan 8, 26001 Logroño, Spain", "cat": "address-full", "at": [-2.44533, 42.4661], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Fuenmayor 1, 26007 Logroño, Spain", "cat": "address-full", "at": [-2.46368, 42.46755], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Castilla 40, 33550 Cangues d'Onís/Cangas de Onís, Spain", "cat": "address-full", "at": [-5.13143, 43.3461], "km": 0.3, "src": "register-held-out", "county": "Cangues d'Onís/Cangas de Onís"}
+{"q": "Calle Rio Cidacos 1, Logroño", "cat": "address", "at": [-2.42524, 42.45233], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Cañas 46, 26009 Logroño, Spain", "cat": "address-full", "at": [-2.41382, 42.47816], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Plaza Maestro Lope 1, 26004 Logroño, Spain", "cat": "address-full", "at": [-2.43131, 42.46718], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "avenida aragon 12 varea", "cat": "address-typed", "at": [-2.40366, 42.46025], "km": 0.3, "src": "register-held-out", "county": "Varea"}
+{"q": "Avenida Manuel de Falla 22, 26007 Logroño, Spain", "cat": "address-full", "at": [-2.47971, 42.45714], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "lugar soto de cangas 19 sotu cangues", "cat": "address-typed", "at": [-5.08304, 43.34797], "km": 0.3, "src": "register-held-out", "county": "Sotu Cangues"}
+{"q": "Calle Tirso de Molina 18, 26006 Logroño, Spain", "cat": "address-full", "at": [-2.42924, 42.45641], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Salamanca 54, Logroño", "cat": "address", "at": [-2.47909, 42.46033], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle cañas 78 logroño", "cat": "address-typed", "at": [-2.42005, 42.483], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Lugar Teleña 45, Teleña", "cat": "address", "at": [-5.04649, 43.33352], "km": 0.3, "src": "register-held-out", "county": "Teleña"}
+{"q": "Calle Gran Via Juan Carlos I 16, 26002 Logroño, Spain", "cat": "address-full", "at": [-2.44819, 42.46379], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "avenida aragon 16 varea", "cat": "address-typed", "at": [-2.39941, 42.45881], "km": 0.3, "src": "register-held-out", "county": "Varea"}
+{"q": "Paseo Prior 75, 26004 Logroño, Spain", "cat": "address-full", "at": [-2.43154, 42.4709], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle coruña 17 logroño", "cat": "address-typed", "at": [-2.48293, 42.46046], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Luis Collado 14, Logroño", "cat": "address", "at": [-2.41036, 42.45862], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "avenida club deportivo 84 logroño", "cat": "address-typed", "at": [-2.46239, 42.45837], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Lugar Llenin 25, 33556 Llenín, Spain", "cat": "address-full", "at": [-5.02794, 43.36008], "km": 0.3, "src": "register-held-out", "county": "Llenín"}
+{"q": "Calle Coruña 2, 26007 Logroño, Spain", "cat": "address-full", "at": [-2.48266, 42.46013], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Portales 40, 26001 Logroño, Spain", "cat": "address-full", "at": [-2.44807, 42.46646], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle beratua 30 logroño", "cat": "address-typed", "at": [-2.45754, 42.46813], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Fausto Elhuyar 1, Logroño", "cat": "address", "at": [-2.45759, 42.46424], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle General Vara de Rey 6, Logroño", "cat": "address", "at": [-2.44484, 42.46356], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Hospital Militar 2, Logroño", "cat": "address", "at": [-2.45917, 42.46315], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle pajares 2 el cortijo", "cat": "address-typed", "at": [-2.5194, 42.49198], "km": 0.3, "src": "register-held-out", "county": "El Cortijo"}
+{"q": "Calle Portalada 38, Logroño", "cat": "address", "at": [-2.40843, 42.45841], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle quintiliano 1 logroño", "cat": "address-typed", "at": [-2.43441, 42.46772], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "lugar narciandi 38 ñarciandi", "cat": "address-typed", "at": [-5.09994, 43.34689], "km": 0.3, "src": "register-held-out", "county": "Ñarciandi"}
+{"q": "Sector las Cañas 163, 26009 Logroño, Spain", "cat": "address-full", "at": [-2.42144, 42.47953], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle jose gonzalez soto 4 cangues d'onís/cangas de onís", "cat": "address-typed", "at": [-5.12777, 43.35075], "km": 0.3, "src": "register-held-out", "county": "Cangues d'Onís/Cangas de Onís"}
+{"q": "Calle Antonio Sagastuy 5, Logroño", "cat": "address", "at": [-2.45232, 42.46667], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Marques de Vallejo 10, Logroño", "cat": "address", "at": [-2.44563, 42.46597], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Lugar Villanueva 31, Villanueva", "cat": "address", "at": [-5.14978, 43.36493], "km": 0.3, "src": "register-held-out", "county": "Villanueva"}
+{"q": "Sector las Cañas 92, 26009 Logroño, Spain", "cat": "address-full", "at": [-2.42531, 42.48612], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "paseo las norias 5 logroño", "cat": "address-typed", "at": [-2.45412, 42.47423], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Salamanca 22, Logroño", "cat": "address", "at": [-2.47696, 42.46095], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Club Deportivo 66, Logroño", "cat": "address", "at": [-2.45979, 42.45811], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Isaac Albeniz 2, 26007 Logroño, Spain", "cat": "address-full", "at": [-2.48148, 42.45843], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "lugar perlleces 10 perlleces", "cat": "address-typed", "at": [-5.07965, 43.35489], "km": 0.3, "src": "register-held-out", "county": "Perlleces"}
+{"q": "lugar helgueres 26 helgueres", "cat": "address-typed", "at": [-5.12026, 43.35601], "km": 0.3, "src": "register-held-out", "county": "Helgueres"}
+{"q": "calle estambrera 4 logroño", "cat": "address-typed", "at": [-2.4406, 42.45536], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Madrid 5, Logroño", "cat": "address", "at": [-2.44776, 42.45503], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Lugar Intriago 60, Intriago", "cat": "address", "at": [-5.03865, 43.33808], "km": 0.3, "src": "register-held-out", "county": "Intriago"}
+{"q": "travesía laurel 5 logroño", "cat": "address-typed", "at": [-2.44919, 42.46557], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Pilar Salarrullana 6, Logroño", "cat": "address", "at": [-2.44741, 42.4622], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle general vara del rey 35 logroño", "cat": "address-typed", "at": [-2.4454, 42.46143], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Paz 49, Logroño", "cat": "address", "at": [-2.43496, 42.46459], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Burgos 163, 26007 Logroño, Spain", "cat": "address-full", "at": [-2.482, 42.45842], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "lugar isongu 14 insongu", "cat": "address-typed", "at": [-5.07596, 43.33892], "km": 0.3, "src": "register-held-out", "county": "Insongu"}
+{"q": "avenida covadonga 51 cangues d'onís/cangas de onís", "cat": "address-typed", "at": [-5.12405, 43.35096], "km": 0.3, "src": "register-held-out", "county": "Cangues d'Onís/Cangas de Onís"}
+{"q": "calle yerros 9 logroño", "cat": "address-typed", "at": [-2.44277, 42.46654], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Aldea Celoriu 1, Cangas de Onís", "cat": "address", "at": [-5.08534, 43.35161], "km": 0.3, "src": "register-held-out", "county": "Cangas de Onís"}
+{"q": "Sector Ramblasque 155, Logroño", "cat": "address", "at": [-2.45403, 42.44896], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Purita Ugalde 4, Logroño", "cat": "address", "at": [-2.46316, 42.46799], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Lugar Intriago 17, 33556 Intriago, Spain", "cat": "address-full", "at": [-5.04062, 43.34292], "km": 0.3, "src": "register-held-out", "county": "Intriago"}
+{"q": "calle madre de dios 13 logroño", "cat": "address-typed", "at": [-2.43675, 42.46948], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Perez Galdos 30, Logroño", "cat": "address", "at": [-2.44932, 42.46168], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Lope de Vega 13, 26007 Logroño, Spain", "cat": "address-full", "at": [-2.44193, 42.45411], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Luxemburgo 9, 26007 Logroño, Spain", "cat": "address-full", "at": [-2.47169, 42.46475], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "avenida covadonga 74 cangues d'onís/cangas de onís", "cat": "address-typed", "at": [-5.12184, 43.35068], "km": 0.3, "src": "register-held-out", "county": "Cangues d'Onís/Cangas de Onís"}
+{"q": "Calle Obispo Fidel Garcia 6, Logroño", "cat": "address", "at": [-2.4291, 42.46069], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle ebro 18 logroño", "cat": "address-typed", "at": [-2.44606, 42.47156], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle mayor 102 logroño", "cat": "address-typed", "at": [-2.44768, 42.46711], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Plaza Barrio de Ballesteros 12, Logroño", "cat": "address", "at": [-2.42791, 42.46571], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Cantabria 12, 26004 Logroño, Spain", "cat": "address-full", "at": [-2.43378, 42.46725], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle lardero 1 logroño", "cat": "address-typed", "at": [-2.45072, 42.46353], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "lugar nieda 3 cangues d'onís/cangas de onís", "cat": "address-typed", "at": [-5.11027, 43.34877], "km": 0.3, "src": "register-held-out", "county": "Cangues d'Onís/Cangas de Onís"}
+{"q": "calle pintor rosales 8 logroño", "cat": "address-typed", "at": [-2.45496, 42.45733], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Lugar Intriago 27, Intriago", "cat": "address", "at": [-5.04223, 43.34219], "km": 0.3, "src": "register-held-out", "county": "Intriago"}
+{"q": "Avenida Club Deportivo 50, Logroño", "cat": "address", "at": [-2.45763, 42.45753], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Aragon 11, Varea", "cat": "address", "at": [-2.40491, 42.46048], "km": 0.3, "src": "register-held-out", "county": "Varea"}
+{"q": "Calle Capitan Gaona 9, 26001 Logroño, Spain", "cat": "address-full", "at": [-2.4409, 42.46761], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle guillen de brocar 22 logroño", "cat": "address-typed", "at": [-2.46014, 42.46253], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Pontevedra 52, Logroño", "cat": "address", "at": [-2.4837, 42.462], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "avenida paz 67 logroño", "cat": "address-typed", "at": [-2.43251, 42.46399], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Lope de Vega 37, Logroño", "cat": "address", "at": [-2.4368, 42.4542], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Caballero de la Rosa 48, Logroño", "cat": "address", "at": [-2.42827, 42.46693], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Bailen 6, Logroño", "cat": "address", "at": [-2.45535, 42.46713], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Parque Picos de Urbion 4, Logroño", "cat": "address", "at": [-2.4614, 42.45403], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Lugar Següencu 19, Següencu", "cat": "address", "at": [-5.10849, 43.32048], "km": 0.3, "src": "register-held-out", "county": "Següencu"}
+{"q": "Avenida Solidaridad 29, 26003 Logroño, Spain", "cat": "address-full", "at": [-2.44131, 42.46202], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "travesía norte 22 logroño", "cat": "address-typed", "at": [-2.44887, 42.46874], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Sierra 31, 26007 Logroño, Spain", "cat": "address-full", "at": [-2.45263, 42.45055], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle San Damian Varea 12, Varea", "cat": "address", "at": [-2.40547, 42.46266], "km": 0.3, "src": "register-held-out", "county": "Varea"}
+{"q": "Calle Gran Via del Rey Don Juan Carlos I 7, Logroño", "cat": "address", "at": [-2.44626, 42.46285], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Plaza Barrio de Ballesteros 8, 26004 Logroño, Spain", "cat": "address-full", "at": [-2.42838, 42.46581], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Cañas 79, 26009 Logroño, Spain", "cat": "address-full", "at": [-2.41728, 42.47867], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle San Anton 2, Logroño", "cat": "address", "at": [-2.44754, 42.46266], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Estambrera 14, Logroño", "cat": "address", "at": [-2.43893, 42.45548], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle rodrigo de arriaga mendo 16 logroño", "cat": "address-typed", "at": [-2.43251, 42.4603], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Logroño 3, 26005 El Cortijo, Spain", "cat": "address-full", "at": [-2.52071, 42.49303], "km": 0.3, "src": "register-held-out", "county": "El Cortijo"}
+{"q": "Calle Carnicerias 11, 26001 Logroño, Spain", "cat": "address-full", "at": [-2.44704, 42.46681], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Plaza Pantaleona Melon 7, El Cortijo", "cat": "address", "at": [-2.51975, 42.49128], "km": 0.3, "src": "register-held-out", "county": "El Cortijo"}
+{"q": "Calle Marques de San Nicolas 94, 26001 Logroño, Spain", "cat": "address-full", "at": [-2.44729, 42.4672], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle carmen medrano 3 logroño", "cat": "address-typed", "at": [-2.46264, 42.46403], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Gonzalo de Berceo 42, Logroño", "cat": "address", "at": [-2.45973, 42.46674], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Lugar las Rozas, 17, 33559 Les Roces, Spain", "cat": "address-full", "at": [-5.15076, 43.37493], "km": 0.3, "src": "register-held-out", "county": "Les Roces"}
+{"q": "Calle Fernan Caballero 3, 26007 Logroño, Spain", "cat": "address-full", "at": [-2.44235, 42.45485], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Olmo 32, 26005 El Cortijo, Spain", "cat": "address-full", "at": [-2.52138, 42.49249], "km": 0.3, "src": "register-held-out", "county": "El Cortijo"}
+{"q": "Calle Vado 1, 26005 El Cortijo, Spain", "cat": "address-full", "at": [-2.52076, 42.49377], "km": 0.3, "src": "register-held-out", "county": "El Cortijo"}
+{"q": "calle portillejo 41 logroño", "cat": "address-typed", "at": [-2.46673, 42.46688], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Breton de los Herreros 7, 26001 Logroño, Spain", "cat": "address-full", "at": [-2.44828, 42.46508], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle calvo sotelo 55 logroño", "cat": "address-typed", "at": [-2.43747, 42.46385], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Lugar Gamoneu 23, 33556 Gamonéu, Spain", "cat": "address-full", "at": [-5.00648, 43.31006], "km": 0.3, "src": "register-held-out", "county": "Gamonéu"}
+{"q": "Calle Cigüeña 34, 26004 Logroño, Spain", "cat": "address-full", "at": [-2.43092, 42.46473], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Lugar Coviella 38, 33547 Coviella, Spain", "cat": "address-full", "at": [-5.17366, 43.38988], "km": 0.3, "src": "register-held-out", "county": "Coviella"}
+{"q": "Avenida Solidaridad 22, Logroño", "cat": "address", "at": [-2.44254, 42.46207], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Covadonga 33, Cangues d'Onís/Cangas de Onís", "cat": "address", "at": [-5.12651, 43.35104], "km": 0.3, "src": "register-held-out", "county": "Cangues d'Onís/Cangas de Onís"}
+{"q": "calle villamediana 35 logroño", "cat": "address-typed", "at": [-2.4383, 42.46024], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle duquesa de la victoria 84 logroño", "cat": "address-typed", "at": [-2.43297, 42.46312], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Lugar Llano de Con 6, Llanu", "cat": "address", "at": [-5.01451, 43.33275], "km": 0.3, "src": "register-held-out", "county": "Llanu"}
+{"q": "Avenida Solidaridad 57, Logroño", "cat": "address", "at": [-2.43521, 42.46069], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Salvador 2, 26007 Logroño, Spain", "cat": "address-full", "at": [-2.47691, 42.46056], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle General Vara de Rey 24, 26002 Logroño, Spain", "cat": "address-full", "at": [-2.44552, 42.46182], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Hermanos Moroy 10, Logroño", "cat": "address", "at": [-2.44631, 42.46591], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Madrid 108, 26007 Logroño, Spain", "cat": "address-full", "at": [-2.45047, 42.44819], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "lugar soto de cangas 70 sotu cangues", "cat": "address-typed", "at": [-5.08361, 43.34279], "km": 0.3, "src": "register-held-out", "county": "Sotu Cangues"}
+{"q": "avenida perez galdos 68 logroño", "cat": "address-typed", "at": [-2.45514, 42.46301], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Portalada 8, Logroño", "cat": "address", "at": [-2.41309, 42.45752], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Doctor Mugica 25, 26002 Logroño, Spain", "cat": "address-full", "at": [-2.45111, 42.46017], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Rey Pastor 50, 26005 Logroño, Spain", "cat": "address-full", "at": [-2.45768, 42.46189], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle san pelayo 21 cangues d'onís/cangas de onís", "cat": "address-typed", "at": [-5.12922, 43.34958], "km": 0.3, "src": "register-held-out", "county": "Cangues d'Onís/Cangas de Onís"}
+{"q": "calle eibar 7 logroño", "cat": "address-typed", "at": [-2.46467, 42.46473], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "avenida sierra 123 logroño", "cat": "address-typed", "at": [-2.4546, 42.44371], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Piqueras 11, 26006 Logroño, Spain", "cat": "address-full", "at": [-2.43209, 42.45693], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle chile 6 logroño", "cat": "address-typed", "at": [-2.45338, 42.46375], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle saturnino ulargui 11 logroño", "cat": "address-typed", "at": [-2.4522, 42.46521], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Perez Galdos 32, Logroño", "cat": "address", "at": [-2.4495, 42.46172], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Sierra 79, Logroño", "cat": "address", "at": [-2.45375, 42.44602], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "sector las cañas 71 logroño", "cat": "address-typed", "at": [-2.42954, 42.48755], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle trinidad 5 logroño", "cat": "address-typed", "at": [-2.45428, 42.46645], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Cañas 103, Logroño", "cat": "address", "at": [-2.42088, 42.48353], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Campa 23, 26005 Logroño, Spain", "cat": "address-full", "at": [-2.45683, 42.46815], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Caserío Mestas de Con 156, 33556 Mestas, Spain", "cat": "address-full", "at": [-5.01324, 43.34066], "km": 0.3, "src": "register-held-out", "county": "Mestas"}
+{"q": "Calle Manresa 1, Logroño", "cat": "address", "at": [-2.47992, 42.46008], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Lugar Llueves 36, Llueves", "cat": "address", "at": [-5.13208, 43.36071], "km": 0.3, "src": "register-held-out", "county": "Llueves"}
+{"q": "Calle Picon 2, Logroño", "cat": "address", "at": [-2.41714, 42.45288], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle San Anton 17, Logroño", "cat": "address", "at": [-2.4461, 42.46163], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle alameda 11 logroño", "cat": "address-typed", "at": [-2.42462, 42.45441], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Doce Ligero de Artilleria 26, 26004 Logroño, Spain", "cat": "address-full", "at": [-2.43716, 42.46886], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "avenida madrid 197 logroño", "cat": "address-typed", "at": [-2.4514, 42.44106], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "lugar soto de cangas 62 sotu cangues", "cat": "address-typed", "at": [-5.08395, 43.34373], "km": 0.3, "src": "register-held-out", "county": "Sotu Cangues"}
+{"q": "Calle Escuelas Pias 18, 26004 Logroño, Spain", "cat": "address-full", "at": [-2.43354, 42.4662], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "lugar cardes 42 cardes", "cat": "address-typed", "at": [-5.09332, 43.35364], "km": 0.3, "src": "register-held-out", "county": "Cardes"}
+{"q": "Lugar Tornin 39, 33559 Tornín, Spain", "cat": "address-full", "at": [-5.12889, 43.31598], "km": 0.3, "src": "register-held-out", "county": "Tornín"}
+{"q": "paseo prior 43 logroño", "cat": "address-typed", "at": [-2.43303, 42.47101], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Ronda de los Cuarteles 34, Logroño", "cat": "address", "at": [-2.45823, 42.46859], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Lugar Triongu 5, Triongu", "cat": "address", "at": [-5.14543, 43.39733], "km": 0.3, "src": "register-held-out", "county": "Triongu"}
+{"q": "Calle Eibar 18, 26007 Logroño, Spain", "cat": "address-full", "at": [-2.46699, 42.46522], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "calle gran via juan carlos i 29 logroño", "cat": "address-typed", "at": [-2.44978, 42.46409], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "avenida aragon 3 varea", "cat": "address-typed", "at": [-2.41, 42.45961], "km": 0.3, "src": "register-held-out", "county": "Varea"}
+{"q": "Calle El Chozo 2, 26006 Logroño, Spain", "cat": "address-full", "at": [-2.41371, 42.45659], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Avenida Moncalvillo 17, 26008 Logroño, Spain", "cat": "address-full", "at": [-2.45501, 42.45092], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Barrio el Llerau, 19, Cangues d'Onís/Cangas de Onís", "cat": "address", "at": [-5.1219, 43.35131], "km": 0.3, "src": "register-held-out", "county": "Cangues d'Onís/Cangas de Onís"}
+{"q": "Calle Teniente Coronel Santos Ascarza 7, Logroño", "cat": "address", "at": [-2.43514, 42.46512], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "lugar villaverde 14 cangas de onís", "cat": "address-typed", "at": [-5.03089, 43.34729], "km": 0.3, "src": "register-held-out", "county": "Cangas de Onís"}
+{"q": "Calle Sagasta 2, Logroño", "cat": "address", "at": [-2.44659, 42.46585], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "Calle Pontevedra 49, 26007 Logroño, Spain", "cat": "address-full", "at": [-2.48247, 42.46143], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "lugar beceña 35 beceña", "cat": "address-typed", "at": [-5.01241, 43.35496], "km": 0.3, "src": "register-held-out", "county": "Beceña"}
+{"q": "caserío mestas de con 35 mestas", "cat": "address-typed", "at": [-5.00961, 43.3432], "km": 0.3, "src": "register-held-out", "county": "Mestas"}
+{"q": "Calle Jose Ramon Zaragoza 10, Cangues d'Onís/Cangas de Onís", "cat": "address", "at": [-5.12959, 43.34915], "km": 0.3, "src": "register-held-out", "county": "Cangues d'Onís/Cangas de Onís"}
+{"q": "Calle San Prudencio 31, 26004 Logroño, Spain", "cat": "address-full", "at": [-2.42742, 42.46647], "km": 0.3, "src": "register-held-out", "county": "Logroño"}
+{"q": "lugar soto de cangas 76 sotu cangues", "cat": "address-typed", "at": [-5.08416, 43.34073], "km": 0.3, "src": "register-held-out", "county": "Sotu Cangues"}
+{"q": "Denia", "cat": "town-bare", "at": [0.10574, 38.84078], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Alicante", "cat": "town-bare", "at": [-0.48149, 38.34517], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Leioa", "cat": "town-bare", "at": [-2.98884, 43.32686], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Getafe", "cat": "town-bare", "at": [-3.73295, 40.30571], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Córdoba", "cat": "town-bare", "at": [-4.77275, 37.89155], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Sama", "cat": "town-bare", "at": [-5.68416, 43.29568], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Valencia", "cat": "town-bare", "at": [-0.37966, 39.47391], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Pontevedra", "cat": "town-bare", "at": [-8.64435, 42.431], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Martorell", "cat": "town-bare", "at": [1.93062, 41.47402], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Barakaldo", "cat": "town-bare", "at": [-2.98813, 43.29639], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Avilés", "cat": "town-bare", "at": [-5.92483, 43.55473], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Castellar del Vallès", "cat": "town-bare", "at": [2.08333, 41.61667], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Vilanova i la Geltrú", "cat": "town-bare", "at": [1.72511, 41.22392], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Don Benito", "cat": "town-bare", "at": [-5.86162, 38.95627], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Logroño", "cat": "town-bare", "at": [-2.45115, 42.46615], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Ibiza", "cat": "town-bare", "at": [1.43296, 38.90883], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Santutxu", "cat": "town-bare", "at": [-2.9161, 43.25347], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Colmenar Viejo", "cat": "town-bare", "at": [-3.76762, 40.65909], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Fuenlabrada", "cat": "town-bare", "at": [-3.79415, 40.28419], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Carballo", "cat": "town-bare", "at": [-8.69104, 43.213], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ciudad Real", "cat": "town-bare", "at": [-3.92907, 38.98626], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Alcalá de Henares", "cat": "town-bare", "at": [-3.35996, 40.48205], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Albacete", "cat": "town-bare", "at": [-1.85643, 38.99424], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "El Campello", "cat": "town-bare", "at": [-0.39774, 38.42885], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Morón de la Frontera", "cat": "town-bare", "at": [-5.45403, 37.12084], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Molins de Rei", "cat": "town-bare", "at": [2.01667, 41.41667], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Caravaca", "cat": "town-bare", "at": [-1.86343, 38.10558], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Gandia", "cat": "town-bare", "at": [-0.18333, 38.96667], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Figueres", "cat": "town-bare", "at": [2.96163, 42.26645], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Móstoles", "cat": "town-bare", "at": [-3.86496, 40.32234], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Sant Andreu de la Barca", "cat": "town-bare", "at": [1.97187, 41.44659], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Narón", "cat": "town-bare", "at": [-8.19082, 43.50175], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Villaviciosa de Odón", "cat": "town-bare", "at": [-3.9043, 40.3581], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "La Línea de la Concepción", "cat": "town-bare", "at": [-5.34777, 36.16809], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Grao de Murviedro", "cat": "town-bare", "at": [-0.23889, 39.64167], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Catarroja", "cat": "town-bare", "at": [-0.4, 39.4], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Oviedo", "cat": "town-bare", "at": [-5.84476, 43.36029], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Esplugues de Llobregat", "cat": "town-bare", "at": [2.08809, 41.37732], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Basauri", "cat": "town-bare", "at": [-2.8858, 43.2397], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Viladecans", "cat": "town-bare", "at": [2.01427, 41.31405], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Mairena del Aljarafe", "cat": "town-bare", "at": [-6.06391, 37.34461], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Castelló de la Plana", "cat": "town-bare", "at": [-0.04935, 39.98567], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Almería", "cat": "town-bare", "at": [-2.45974, 36.83814], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Rota", "cat": "town-bare", "at": [-6.35997, 36.62364], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Úbeda", "cat": "town-bare", "at": [-3.3705, 38.01328], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Níjar", "cat": "town-bare", "at": [-2.20595, 36.96655], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Almuñécar", "cat": "town-bare", "at": [-3.69173, 36.73246], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Almonte", "cat": "town-bare", "at": [-6.51667, 37.2647], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Fuengirola", "cat": "town-bare", "at": [-4.62473, 36.53998], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Madrid", "cat": "town-bare", "at": [-3.70256, 40.4165], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Adra", "cat": "town-bare", "at": [-3.02076, 36.74831], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Vic", "cat": "town-bare", "at": [2.25486, 41.93012], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Badalona", "cat": "town-bare", "at": [2.24741, 41.45004], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Molina de Segura", "cat": "town-bare", "at": [-1.20763, 38.05456], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "La Rinconada", "cat": "town-bare", "at": [-5.98091, 37.48613], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Dos Hermanas", "cat": "town-bare", "at": [-5.92088, 37.28287], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Las Rozas de Madrid", "cat": "town-bare", "at": [-3.87371, 40.49292], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Mijas", "cat": "town-bare", "at": [-4.63728, 36.59575], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "El Puerto de Santa María", "cat": "town-bare", "at": [-6.23298, 36.59389], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "San Sebastián de los Reyes", "cat": "town-bare", "at": [-3.62733, 40.55555], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Reus", "cat": "town-bare", "at": [1.10687, 41.15612], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Hellín", "cat": "town-bare", "at": [-1.70096, 38.5106], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Talavera de la Reina", "cat": "town-bare", "at": [-4.83076, 39.96348], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Granollers", "cat": "town-bare", "at": [2.28773, 41.60797], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Castro-Urdiales", "cat": "town-bare", "at": [-3.22043, 43.38285], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Pamplona", "cat": "town-bare", "at": [-1.64323, 42.81687], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Alcobendas", "cat": "town-bare", "at": [-3.64197, 40.54746], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Boadilla del Monte", "cat": "town-bare", "at": [-3.87835, 40.405], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Sant Cugat del Vallès", "cat": "town-bare", "at": [2.08611, 41.47063], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Teruel", "cat": "town-bare", "at": [-1.10646, 40.3456], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Jumilla", "cat": "town-bare", "at": [-1.325, 38.47917], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Alcantarilla", "cat": "town-bare", "at": [-1.21714, 37.96939], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Segovia", "cat": "town-bare", "at": [-4.11839, 40.94808], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Azuqueca de Henares", "cat": "town-bare", "at": [-3.26753, 40.56566], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Elda", "cat": "town-bare", "at": [-0.79157, 38.47783], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Cieza", "cat": "town-bare", "at": [-1.41987, 38.23998], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Cáceres", "cat": "town-bare", "at": [-6.37224, 39.47649], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Sant Joan Despí", "cat": "town-bare", "at": [2.0574, 41.36718], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Erandio", "cat": "town-bare", "at": [-2.97352, 43.30438], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "El Ejido", "cat": "town-bare", "at": [-2.81456, 36.77629], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Quart de Poblet", "cat": "town-bare", "at": [-0.43937, 39.48139], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Lepe", "cat": "town-bare", "at": [-7.20433, 37.25482], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Sueca", "cat": "town-bare", "at": [-0.31114, 39.2026], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Utrera", "cat": "town-bare", "at": [-5.78093, 37.18516], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Irun", "cat": "town-bare", "at": [-1.78938, 43.33904], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Lorca", "cat": "town-bare", "at": [-1.7017, 37.67119], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Marbella", "cat": "town-bare", "at": [-4.88583, 36.51543], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Barcelona", "cat": "town-bare", "at": [2.15899, 41.38879], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Alhaurín de la Torre", "cat": "town-bare", "at": [-4.56139, 36.66401], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "San Andrés del Rabanedo", "cat": "town-bare", "at": [-5.61671, 42.61174], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Totana", "cat": "town-bare", "at": [-1.50229, 37.7688], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Llefià", "cat": "town-bare", "at": [2.2195, 41.43806], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Almassora", "cat": "town-bare", "at": [-0.06313, 39.94729], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Mieres", "cat": "town-bare", "at": [-5.76667, 43.25], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Mislata", "cat": "town-bare", "at": [-0.41825, 39.47523], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Majadahonda", "cat": "town-bare", "at": [-3.87182, 40.47353], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Redondela", "cat": "town-bare", "at": [-8.6096, 42.28337], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Leganés", "cat": "town-bare", "at": [-3.7635, 40.32718], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Benicarló", "cat": "town-bare", "at": [0.42709, 40.4165], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "A Coruña", "cat": "town-bare", "at": [-8.396, 43.37135], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Alcubilla de las Peñas", "cat": "village-bare", "at": [-2.52684, 41.25129], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Modúbar de la Emparedada", "cat": "village-bare", "at": [-3.65965, 42.26118], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Miramar", "cat": "village-bare", "at": [-0.14007, 38.95036], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Villamejil", "cat": "village-bare", "at": [-6.02514, 42.56205], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cartelle", "cat": "village-bare", "at": [-8.07062, 42.25109], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Benigànim", "cat": "town-bare", "at": [-0.43333, 38.95], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Fraga", "cat": "town-bare", "at": [0.34894, 41.52294], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Zorita de la Frontera", "cat": "village-bare", "at": [-5.19659, 41.01453], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Seseña", "cat": "town-bare", "at": [-3.69793, 40.10473], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Alpuente", "cat": "village-bare", "at": [-1.01667, 39.86667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Armenteros", "cat": "village-bare", "at": [-5.44806, 40.5932], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Perales de Tajuña", "cat": "village-bare", "at": [-3.35021, 40.2313], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Peñaflor de Hornija", "cat": "village-bare", "at": [-4.98333, 41.71159], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Alcalá de Moncayo", "cat": "village-bare", "at": [-1.69544, 41.7861], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Laperdiguera", "cat": "village-bare", "at": [-0.04657, 41.99053], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Calmarza", "cat": "village-bare", "at": [-1.91196, 41.1581], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Montesa", "cat": "village-bare", "at": [-0.652, 38.9503], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Zamudio", "cat": "village-bare", "at": [-2.87, 43.286], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Alcolea de Cinca", "cat": "village-bare", "at": [0.11716, 41.71944], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sant Pere de Riudebitlles", "cat": "village-bare", "at": [1.7, 41.45], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Estollo", "cat": "village-bare", "at": [-2.85092, 42.32953], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Carandía", "cat": "village-bare", "at": [-3.97566, 43.33518], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Solarana", "cat": "village-bare", "at": [-3.65876, 41.97168], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Agramunt", "cat": "town-bare", "at": [1.09683, 41.78686], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Cabo de Palos", "cat": "village-bare", "at": [-0.6924, 37.63298], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Paredes de Sigüenza", "cat": "village-bare", "at": [-2.73376, 41.24283], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Villalar de los Comuneros", "cat": "village-bare", "at": [-5.1381, 41.54966], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Corbera de Llobregat", "cat": "town-bare", "at": [1.9197, 41.41702], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Consell", "cat": "village-bare", "at": [2.81267, 39.66861], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bliecos", "cat": "village-bare", "at": [-2.27135, 41.5279], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tiana", "cat": "town-bare", "at": [2.26702, 41.48201], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Buenavista", "cat": "village-bare", "at": [-5.61139, 40.76763], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Capdepera", "cat": "town-bare", "at": [3.43532, 39.70237], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "San Juan de Moró", "cat": "village-bare", "at": [-0.13691, 40.0599], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Albeta", "cat": "village-bare", "at": [-1.49936, 41.82636], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sanchidrián", "cat": "village-bare", "at": [-4.58132, 40.89347], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Huerta del Marquesado", "cat": "village-bare", "at": [-1.68333, 40.15], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Manzanal del Barco", "cat": "village-bare", "at": [-5.94671, 41.63501], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Itsasondo", "cat": "village-bare", "at": [-2.16464, 43.06909], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Benicull de Xúquer", "cat": "village-bare", "at": [-0.38333, 39.18333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Pedrosa del Páramo", "cat": "village-bare", "at": [-3.9719, 42.44208], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Alcalá la Real", "cat": "town-bare", "at": [-3.92301, 37.4614], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Alaior", "cat": "town-bare", "at": [4.14039, 39.93034], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "San Cebrián de Castro", "cat": "village-bare", "at": [-5.75605, 41.70632], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San Juan de la Arena", "cat": "village-bare", "at": [-6.07432, 43.559], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sobrado", "cat": "village-bare", "at": [-6.85, 42.51667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Morales de Toro", "cat": "village-bare", "at": [-5.30642, 41.53737], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Robres", "cat": "village-bare", "at": [-0.46094, 41.86746], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Torreiglesias", "cat": "village-bare", "at": [-4.0328, 41.10236], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Almedíjar", "cat": "village-bare", "at": [-0.4, 39.86667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Biota", "cat": "village-bare", "at": [-1.18735, 42.26214], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sedano", "cat": "village-bare", "at": [-3.75, 42.71667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Jimena", "cat": "village-bare", "at": [-3.4771, 37.84157], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Canales de la Sierra", "cat": "village-bare", "at": [-3.02458, 42.14233], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "San Juan del Molinillo", "cat": "village-bare", "at": [-4.81711, 40.45909], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hondón de las Nieves", "cat": "village-bare", "at": [-0.8533, 38.30844], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bea", "cat": "village-bare", "at": [-1.14725, 41.03633], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Vita", "cat": "village-bare", "at": [-5.00583, 40.81178], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Terrer", "cat": "village-bare", "at": [-1.71329, 41.32811], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Benilloba", "cat": "village-bare", "at": [-0.38998, 38.70012], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gerena", "cat": "town-bare", "at": [-6.15479, 37.52957], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Rodeiro", "cat": "village-bare", "at": [-7.95519, 42.65193], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gascones", "cat": "village-bare", "at": [-3.64217, 41.01843], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Santa Cruz del Retamar", "cat": "village-bare", "at": [-4.24158, 40.11917], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Perales del Alfambra", "cat": "village-bare", "at": [-1.00181, 40.63383], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Torremocha del Campo", "cat": "village-bare", "at": [-2.61881, 40.97819], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Villaminaya", "cat": "village-bare", "at": [-3.87055, 39.71197], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tortellà", "cat": "village-bare", "at": [2.63333, 42.23333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Génave", "cat": "village-bare", "at": [-2.7331, 38.43062], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "La Coronada", "cat": "village-bare", "at": [-5.66978, 38.92045], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Fondón", "cat": "village-bare", "at": [-2.85957, 36.9802], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Fuentealbilla", "cat": "village-bare", "at": [-1.55, 39.26667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Barrio de la Concepción", "cat": "village-bare", "at": [-1.0, 37.6], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Muruzábal", "cat": "village-bare", "at": [-1.76931, 42.69051], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Son Anglada", "cat": "village-bare", "at": [2.61667, 39.6], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Fresnedilla", "cat": "village-bare", "at": [-4.62201, 40.23233], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Lezama", "cat": "village-bare", "at": [-2.97257, 43.02799], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Calcena", "cat": "village-bare", "at": [-1.71764, 41.65515], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Lucena del Cid", "cat": "village-bare", "at": [-0.28333, 40.13333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Escalonilla", "cat": "village-bare", "at": [-4.35095, 39.9257], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ocentejo", "cat": "village-bare", "at": [-2.39764, 40.77234], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Burbáguena", "cat": "village-bare", "at": [-1.33825, 41.01783], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bañares", "cat": "village-bare", "at": [-2.9101, 42.46838], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Urnieta", "cat": "town-bare", "at": [-1.99084, 43.24727], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Abrera", "cat": "town-bare", "at": [1.901, 41.51682], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Escarabajosa de Cabezas", "cat": "village-bare", "at": [-4.19411, 41.1047], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Albaida", "cat": "town-bare", "at": [-0.51721, 38.83798], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Perales", "cat": "village-bare", "at": [-4.58105, 42.19398], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Regumiel de la Sierra", "cat": "village-bare", "at": [-2.98843, 41.95623], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Villanueva del Arzobispo", "cat": "town-bare", "at": [-3.00742, 38.16842], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Férez", "cat": "village-bare", "at": [-2.0, 38.35], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Salce", "cat": "village-bare", "at": [-6.21875, 41.26996], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Pedrera", "cat": "town-bare", "at": [-4.8942, 37.22604], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Alaró", "cat": "village-bare", "at": [2.79181, 39.70441], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Reinosa", "cat": "town-bare", "at": [-4.13801, 42.99959], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Valdecasa", "cat": "village-bare", "at": [-5.01183, 40.65931], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Lumpiaque", "cat": "village-bare", "at": [-1.30156, 41.62953], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Beleña", "cat": "village-bare", "at": [-5.62713, 40.75067], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Adzaneta", "cat": "village-bare", "at": [-0.17028, 40.21616], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ibros", "cat": "village-bare", "at": [-3.50313, 38.02106], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "39408", "cat": "postcode", "at": [-4.08223, 43.27695], "km": 0.5, "src": "built-postcodes"}
+{"q": "32368", "cat": "postcode", "at": [-7.0315, 42.28992], "km": 0.5, "src": "built-postcodes"}
+{"q": "04210", "cat": "postcode", "at": [-2.20058, 37.04059], "km": 0.5, "src": "built-postcodes"}
+{"q": "24126", "cat": "postcode", "at": [-5.91648, 42.78743], "km": 0.5, "src": "built-postcodes"}
+{"q": "17001", "cat": "postcode", "at": [2.82066, 41.9842], "km": 0.5, "src": "built-postcodes"}
+{"q": "19151", "cat": "postcode", "at": [-3.05439, 40.65232], "km": 0.5, "src": "built-postcodes"}
+{"q": "14447", "cat": "postcode", "at": [-4.32842, 38.32571], "km": 0.5, "src": "built-postcodes"}
+{"q": "12225", "cat": "postcode", "at": [-0.42177, 40.02054], "km": 0.5, "src": "built-postcodes"}
+{"q": "28004", "cat": "postcode", "at": [-3.70112, 40.42398], "km": 0.5, "src": "built-postcodes"}
+{"q": "23192", "cat": "postcode", "at": [-3.64068, 37.63624], "km": 0.5, "src": "built-postcodes"}
+{"q": "01192", "cat": "postcode", "at": [-2.56644, 42.85959], "km": 0.5, "src": "built-postcodes"}
+{"q": "13345", "cat": "postcode", "at": [-3.07147, 38.65976], "km": 0.5, "src": "built-postcodes"}
+{"q": "30154", "cat": "postcode", "at": [-1.12325, 37.77786], "km": 0.5, "src": "built-postcodes"}
+{"q": "26190", "cat": "postcode", "at": [-2.4889, 42.33559], "km": 0.5, "src": "built-postcodes"}
+{"q": "34340", "cat": "postcode", "at": [-4.96733, 42.25066], "km": 0.5, "src": "built-postcodes"}
+{"q": "42142", "cat": "postcode", "at": [-3.25782, 41.80212], "km": 0.5, "src": "built-postcodes"}
+{"q": "20015", "cat": "postcode", "at": [-1.95243, 43.31691], "km": 0.5, "src": "built-postcodes"}
+{"q": "37214", "cat": "postcode", "at": [-6.51916, 41.15328], "km": 0.5, "src": "built-postcodes"}
+{"q": "06440", "cat": "postcode", "at": [-5.64073, 38.67466], "km": 0.5, "src": "built-postcodes"}
+{"q": "05279", "cat": "postcode", "at": [-4.46113, 40.38192], "km": 0.5, "src": "built-postcodes"}
+{"q": "18015", "cat": "postcode", "at": [-3.6266, 37.1914], "km": 0.5, "src": "built-postcodes"}
+{"q": "07141", "cat": "postcode", "at": [2.70987, 39.61427], "km": 0.5, "src": "built-postcodes"}
+{"q": "25287", "cat": "postcode", "at": [1.58848, 41.83049], "km": 0.5, "src": "built-postcodes"}
+{"q": "36435", "cat": "postcode", "at": [-8.33362, 42.09751], "km": 0.5, "src": "built-postcodes"}
+{"q": "45212", "cat": "postcode", "at": [-3.96741, 40.09038], "km": 0.5, "src": "built-postcodes"}
+{"q": "10460", "cat": "postcode", "at": [-5.60529, 40.12087], "km": 0.5, "src": "built-postcodes"}
+{"q": "15184", "cat": "postcode", "at": [-8.37741, 43.19083], "km": 0.5, "src": "built-postcodes"}
+{"q": "31360", "cat": "postcode", "at": [-1.80211, 42.31467], "km": 0.5, "src": "built-postcodes"}
+{"q": "43490", "cat": "postcode", "at": [1.17677, 41.33431], "km": 0.5, "src": "built-postcodes"}
+{"q": "47219", "cat": "postcode", "at": [-4.84284, 41.1231], "km": 0.5, "src": "built-postcodes"}
+{"q": "08221", "cat": "postcode", "at": [2.01277, 41.56382], "km": 0.5, "src": "built-postcodes"}
+{"q": "50174", "cat": "postcode", "at": [-0.65049, 41.57451], "km": 0.5, "src": "built-postcodes"}
+{"q": "33448", "cat": "postcode", "at": [-5.82529, 43.62607], "km": 0.5, "src": "built-postcodes"}
+{"q": "09215", "cat": "postcode", "at": [-2.74112, 42.73495], "km": 0.5, "src": "built-postcodes"}
+{"q": "03183", "cat": "postcode", "at": [-0.66513, 37.98987], "km": 0.5, "src": "built-postcodes"}
+{"q": "41430", "cat": "postcode", "at": [-5.24716, 37.52814], "km": 0.5, "src": "built-postcodes"}
+{"q": "48220", "cat": "postcode", "at": [-2.61064, 43.15262], "km": 0.5, "src": "built-postcodes"}
+{"q": "11310", "cat": "postcode", "at": [-5.31827, 36.28041], "km": 0.5, "src": "built-postcodes"}
+{"q": "22111", "cat": "postcode", "at": [-0.35606, 42.09444], "km": 0.5, "src": "built-postcodes"}
+{"q": "02049", "cat": "postcode", "at": [-1.91951, 38.95632], "km": 0.5, "src": "built-postcodes"}
+{"q": "40171", "cat": "postcode", "at": [-3.88228, 41.07463], "km": 0.5, "src": "built-postcodes"}
+{"q": "21350", "cat": "postcode", "at": [-6.7875, 37.87217], "km": 0.5, "src": "built-postcodes"}
+{"q": "16123", "cat": "postcode", "at": [-2.10633, 39.98821], "km": 0.5, "src": "built-postcodes"}
+{"q": "44413", "cat": "postcode", "at": [-0.60598, 40.3914], "km": 0.5, "src": "built-postcodes"}
+{"q": "49271", "cat": "postcode", "at": [-5.94286, 41.37069], "km": 0.5, "src": "built-postcodes"}
+{"q": "27377", "cat": "postcode", "at": [-7.53449, 43.23648], "km": 0.5, "src": "built-postcodes"}
+{"q": "46016", "cat": "postcode", "at": [-0.3778, 39.51156], "km": 0.5, "src": "built-postcodes"}
+{"q": "29200", "cat": "postcode", "at": [-4.55969, 37.02007], "km": 0.5, "src": "built-postcodes"}

@@ -305,6 +305,18 @@ const CASES: Record<string, Case[]> = {
     { q: "Aalto University", expect: (r) => /Aalto/.test(r.label), near: [24.826, 60.185], km: 1.5 },
     { q: "Ateneum", expect: { label: "Ateneum" }, near: [24.944, 60.17], km: 0.5 },
   ],
+  "ca-on": [
+    { q: "Toronto", expect: { label: "Toronto", kind: "city" }, near: [-79.384, 43.653], km: 5 },
+    { q: "Ottawa", expect: { label: "Ottawa" }, near: [-75.69, 45.421], km: 5 },
+    { q: "Thunder Bay", expect: { label: "Thunder Bay" }, near: [-89.26, 48.406], km: 6 },
+    // a full postal code, and its first three characters alone
+    { q: "M5V 3L9", expect: { label: "M5V 3L9", kind: "postcode" }, near: [-79.385, 43.6426], km: 0.5 },
+    { q: "M5V", expect: { label: "M5V", kind: "postcode" }, near: [-79.396, 43.647], km: 2 },
+    // as Canada writes it: city, province, postal code
+    { q: "301 Front St W, Toronto, ON M5V 2T6", expect: { label: "301 Front Street West", kind: "address" }, near: [-79.3871, 43.6425], km: 0.3 },
+    { q: "University of Waterloo", expect: { label: "University of Waterloo" }, near: [-80.554, 43.479], km: 2 },
+    { q: "CN Tower", expect: { label: "CN Tower" }, near: [-79.3871, 43.6426], km: 0.5 },
+  ],
   cz: [
     { q: "Praha", expect: { label: "Praha", kind: "city" }, near: [14.42, 50.087], km: 5 },
     { q: "Prague", expect: { label: "Praha" }, near: [14.42, 50.087], km: 5 },
