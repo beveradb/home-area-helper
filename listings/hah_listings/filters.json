@@ -219,7 +219,9 @@
     "buy"
    ],
    "sources": [
-    "funda"
+    "funda",
+    "viewau",
+    "oikotie"
    ],
    "tag": "types",
    "complete": true,
@@ -258,7 +260,8 @@
    "sources": [
     "redfin",
     "rightmove",
-    "homesnz"
+    "homesnz",
+    "viewau"
    ],
    "field": "baths",
    "complete": true,
@@ -444,7 +447,9 @@
    ],
    "sources": [
     "funda",
-    "homesnz"
+    "homesnz",
+    "oikotie",
+    "homeq"
    ],
    "field": "m2",
    "complete": true,
@@ -504,7 +509,9 @@
    ],
    "sources": [
     "funda",
-    "homesnz"
+    "homesnz",
+    "oikotie",
+    "homeq"
    ],
    "field": "m2",
    "complete": true,
@@ -617,7 +624,8 @@
     "buy"
    ],
    "sources": [
-    "redfin"
+    "redfin",
+    "oikotie"
    ],
    "field": "yearBuilt",
    "complete": true,
@@ -668,7 +676,8 @@
     "buy"
    ],
    "sources": [
-    "redfin"
+    "redfin",
+    "oikotie"
    ],
    "field": "yearBuilt",
    "complete": true,
@@ -1189,7 +1198,8 @@
    ],
    "sources": [
     "redfin",
-    "rightmove"
+    "rightmove",
+    "homeq"
    ],
    "tag": "student",
    "complete": true,
@@ -1207,7 +1217,8 @@
     }
    },
    "default": {
-    "redfin": "hide"
+    "redfin": "hide",
+    "homeq": "hide"
    }
   },
   {
@@ -1244,7 +1255,8 @@
     "buy"
    ],
    "sources": [
-    "redfin"
+    "redfin",
+    "homeq"
    ],
    "tag": "senior",
    "complete": {
@@ -1262,7 +1274,8 @@
     }
    },
    "default": {
-    "redfin": "hide"
+    "redfin": "hide",
+    "homeq": "hide"
    }
   },
   {
@@ -1332,7 +1345,8 @@
    "sources": [
     "redfin",
     "rightmove",
-    "funda"
+    "funda",
+    "oikotie"
    ],
    "tag": "newHome",
    "complete": true,
@@ -1589,7 +1603,9 @@
    "sources": [
     "redfin",
     "funda",
-    "homesnz"
+    "homesnz",
+    "viewau",
+    "oikotie"
    ],
    "field": "daysOnMarket",
    "complete": true,

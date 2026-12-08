@@ -54,7 +54,7 @@ class Listing(_Sparse):
     source: str
     price: float | None = None
     currency: str | None = None
-    pricePeriod: Literal["month", "week"] | None = None  # "week": New Zealand rents (homes.co.nz)
+    pricePeriod: Literal["month", "week"] | None = None  # "week": New Zealand and Australian rents (homes.co.nz, view.com.au)
     beds: float | None = None
     baths: float | None = None
     type: PropertyType | None = None

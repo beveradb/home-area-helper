@@ -169,7 +169,7 @@ debug level only.
 ## Sources
 
 A region lists its sources in order (`REGIONS` in `config.py`; every US state is `redfin`, `realtor`,
-`rentcast`; `nl` is `funda` alone, `nz` is `homesnz` alone). Each missing cell is asked of the first source that is not paused and has budget
+`rentcast`; `nl` is `funda` alone, `nz` is `homesnz` alone, `au` is `viewau`, `fi` is `oikotie`, `se` is `homeq`). Each missing cell is asked of the first source that is not paused and has budget
 left; if that one is blocked or fails, the next is tried. `app.py` builds only the sources whose
 module exists and which are enabled.
 
@@ -180,6 +180,9 @@ module exists and which are enabled.
 | `rentcast` | RentCast's official API with our key, as a circle around the cell | price, beds, baths, type, address, sqft, lot, year built, days on market, status; MLS name and number, office name. **No photo, no remarks, no listing link** (`url` is a web search for the address) | 500 homes a request; **50 requests a calendar month** (`budget_rentcast_month`, the free tier; UTC months) | **Not built without `RENTCAST_KEY`.** HTTP 429 pauses it like a block. 401 or 403 means our key was refused: logged as an error, treated as a failure, not as a block |
 | `funda` (`nl` only) | funda.nl's website search with the cell drawn as `custom_area`, fetched with curl_cffi as Safari; up to 3 pages of 15 (`funda_max_pages`), paced `pace_s` apart | price, beds, type (house or apartment), address in Dutch order, floor area (`m2`, and `sqft` from it), plot, days listed, status, photo, energy label and rooms in `extra`. **Placed at the postcode's middle** (our `geocode/pc`), not the door | 45 homes a lookup; 300 lookups a day (`budget_funda`) | Its bot check page, HTTP 403 or 429: as Redfin. Our data host failing is a failure (retryable) |
 | `homesnz` (`nz` only) | homes.co.nz's own JSON gateway (`POST /map/cards`), plain HTTP, the cell as an encoded polyline; one request of up to 350 homes, a second page for a busier cell (`homesnz_max_pages`), paced `pace_s` apart | price read from its words (**rents per week**, `pricePeriod: "week"`), beds, baths, floor area (`m2`, and `sqft` from it), address, its own coordinates, days listed, how it is sold (`status`: auction, tender, negotiation), photo, car spaces; house or flat only where the title says | 700 homes a lookup; 300 lookups a day (`budget_homesnz`) | HTTP 403 or 429, or an answer that isn't JSON: as Redfin. **No transports, no getting round a refusal** |
+| `viewau` (`au` only) | view.com.au's own search page for the cell's box (`/for-rent/?topLeft=…&bottomRight=…`), plain HTTP; the homes are in the page's `__NEXT_DATA__`. **One request a lookup** | price read from the listing's words (**rents per week**, `pricePeriod: "week"`), beds, baths, type, address, its own coordinates, plot, days listed, auction day or under contract (`status`), photo, car spaces | **the search's first 200 homes** (the page holds no more and has no way to the rest); 300 lookups a day (`budget_viewau`) | HTTP 403 or 429, or a page without the data: as Redfin. **No transports, no getting round a refusal** |
+| `oikotie` (`fi` only) | Oikotie's website search API with the three tokens its search page carries; **no box or polygon**: the postcodes near the cell (our `geocode/pc`, at most 8, nearest first), then up to 2 pages of 200 (`oikotie_max_pages`), paced `pace_s` apart | price (rents per month), beds (rooms less one), floor area (`m2`, and `sqft` from it), year built, type, address in Finnish order, its own coordinates, days listed, monthly charge when buying (`hoa`), photo; rooms, layout, floor and district in `extra` | 400 homes a lookup; 200 lookups a day (`budget_oikotie`) | HTTP 403 or 429, a page without its tokens, or an answer that isn't JSON: as Redfin. Our data host failing, or HTTP 401, is a failure (retryable). **No transports, no getting round a refusal** |
+| `homeq` (`se` only; **rentals only**) | HomeQ's website search (`POST api.homeq.se/api/v3/search`), plain HTTP, the cell's box as `geo_bounds`; one request of up to 200 homes, a second page for a busier cell (`homeq_max_pages`). **A `buy` lookup asks nothing and finds nothing** | rent per month, beds (rooms less one), floor area, address, its own coordinates, the date it is free from, photo; student and senior flats tagged, youth housing and short leases said in `status` | 400 homes a lookup; 300 lookups a day (`budget_homeq`) | HTTP 403 or 429, or an answer that isn't JSON: as Redfin. **No transports, no getting round a refusal** |
 
 Realtor.com and RentCast take a centre and a radius, not a polygon. The radius is the distance
 from the cell's centre to its corners (2.3 miles for a 0.05° cell in South Carolina), so the
@@ -360,6 +363,168 @@ python -m hah_listings.cli probe homesnz --channel rent --max-price 700 --min-be
 ```
 
 One request per channel, the first page of one Wellington cell (`--bbox` for another).
+
+## view.com.au (Australia)
+
+`au`'s only source, from listings 0.9.0 (2026-12-08): view.com.au's own map search page (the site
+was realestateview). `adapters/viewau.py`; the source's entry in `docs/DATA-SOURCES.md` has the
+terms. realestate.com.au and Domain, where most Australian homes are listed, refuse scripted
+requests and are not used.
+
+- `GET https://view.com.au/for-rent/?topLeft=<north>,<west>&bottomRight=<south>,<east>` (and
+  `/for-sale/`): a box, not a polygon, so the ring's box is asked for and homes outside the ring
+  are dropped. No key, no cookie; a desktop Chrome `User-Agent`, as the US sources send.
+- The answer is the website's page (0.75 to 0.85 MB). `<script id="__NEXT_DATA__">` →
+  `props.pageProps.data`: `filterTotal` (how many the search found), `pins` (**the search's first
+  200**, each a whole listing) and `listings` (the 25 of the page shown: the same homes, plus
+  `availableAt`, `images` and the agents, which the adapter never reads). `props.pageProps.urlData`
+  repeats what the site read from the URL, which is how each parameter below was confirmed.
+- **No pages.** `page=2` moves the 25 `listings` on; the 200 pins are the same 200. `size=100` is
+  read back in `urlData` and changes nothing. So one request a lookup, and a cell with more than
+  200 homes is `truncated` (the Sydney cell probed: 515 to rent, 358 for sale).
+- A pin has `id`, `saleMethod` (`Lease`; `Sale` or `Auction`), `status` (`On Market`, `Under
+  Contract`), `location {lat, lon}`, `unitNumber`, `streetNumber`, `streetName`, `suburbName`,
+  `state`, `postcode`, `isStreetHidden`, `priceText`, `priceFrom`, `isPriceHidden`, `bedrooms`,
+  `bathrooms`, `carparks`, `primaryPropertyType` (House, Apartment & Unit, Studio, Townhouse, Villa,
+  Land, Rural), `landSizeInSqm`, `heroImageUrl`, `imageUrlSlug`, `listingDetailLink`, `createdAt`,
+  `auctionAt` (local time), `gnafId` (the address's id in the national address file), `agency`.
+- **Prices are words first.** `priceText` is what the site shows: "$700 per week", "$650 pw",
+  "$690", "Deposit Taken"; for sales "For Sale | $1,450,000", "Price guide $760,000 - $790,000"
+  (the lower end is taken), "Auction", "Contact Agent". `priceFrom` is the figure the site
+  searches by; it is missing when `isPriceHidden` (118 of 200 rentals, most of which still say
+  their rent in words) and sometimes below the words' figure (900,000 beside "$925,000"). The
+  adapter reads the words, then `priceFrom`. **Rents stay per week** (`pricePeriod: "week"`).
+- **Filters the site takes** (each confirmed in `urlData` and in the homes returned):
+  `priceFrom`, `priceTo` (weekly for rentals; a hidden price is still filtered by), bedrooms as a
+  folder in the path, `/for-rent/2-bedrooms/` (that many or more), and `exactBeds=1` for exactly
+  that many. `bedrooms=2` as a query parameter is ignored. The adapter sends these four; the
+  service checks them again on what comes back.
+- Filters (`filters.json`, `sources` has `viewau`): `objectType` (house or apartment; a townhouse
+  or villa counts as a house, land and rural as neither), `minBaths`, and `maxDays` when buying,
+  all checked by us on every home, so none costs a request. There is no floor area.
+- `status` comes from fields, never from free text: "Auction on 12 Dec", "Under contract",
+  "Deposit taken". A listing that hides its street is given its suburb as its address.
+- Photos: `https://view.com.au/viewstatic/images/listing/<imageUrlSlug>/500-w/<file>`, as the
+  page's own `<img>` tags are written (in the app's Content-Security-Policy by that folder). No
+  image was requested.
+- What was probed (2026-12-08, from the Mac, 6 requests 3 to 5 s apart, all HTTP 200), one cell
+  of Sydney's inner west (151.15 to 151.20, -33.90 to -33.85): rent (515 found, 200 pins), sale
+  (358, 200), rent `page=2` (the same 200 pins), rent `priceTo=700&bedrooms=2&exactBeds=1` (127:
+  the price took, the bedrooms did not), sale `/3-bedrooms/` with `priceFrom`, `priceTo` and
+  `size=100` (80, all 3 or more bedrooms, 1 to 3 million), rent `/2-bedrooms/` with `priceTo=700`
+  and `exactBeds=1` (14, all two bedrooms: the same 14 as the two-bedroom homes of the 127).
+- Fixtures: `viewau_*.html` are three of those pages, cut to a bare page around the
+  `__NEXT_DATA__` fields the adapter reads, the agency's name kept and every agent, phone number
+  and email removed (also from price words such as "Contact agent - <name> <number>").
+
+```bash
+python -m hah_listings.cli probe viewau --channel rent --max-price 700 --min-beds 2 --save /tmp/viewau
+```
+
+## Oikotie (Finland)
+
+`fi`'s only source, from listings 0.9.0 (2026-12-08): the search behind asunnot.oikotie.fi, the
+largest Finnish listings site. `adapters/oikotie.py`; terms in `docs/DATA-SOURCES.md`.
+
+- The search page (`/vuokra-asunnot`, `/myytavat-asunnot`; 180 kB) carries
+  `<meta name="api-token">`, `<meta name="loaded">` and `<meta name="cuid">`. They go as the
+  headers `OTA-token`, `OTA-loaded`, `OTA-cuid` on every API call. No cookie is sent (the page
+  sets several, one of them a bot-check vendor's; the API answered without them). How long the
+  tokens last was not found: the adapter keeps them 10 minutes (`oikotie_token_ttl_s`), and an
+  HTTP 401 drops them and fails that lookup, so the next reads the page afresh.
+- `GET /api/3.0/location?query=00100` → a list of `{"card": {"name", "cardId", "cardType",
+  "coordinates"}, "parent": {…}}`: the postcode itself (`cardType` 5) and, for a shorter query, up
+  to six that start with it. 00100 is 14694, 00250 is 14705: the ids follow no rule, so each
+  postcode costs one request the first time (kept in memory while the process lives).
+- `GET /api/search?cardType=101&limit=200&offset=0&sortBy=published_sort_desc&locations=[[14694,5,"00100"],[14705,5,"00250"]]`
+  (`cardType` 100 for sale, 101 to rent) → `{"found": n, "start": offset, "cards": [...]}`. Several
+  postcodes go in one request. `limit=200` took (2 MB, 4 s); `offset=200` gave the other 74 of
+  274, none twice. A card has `cardId`, `cardType`, `cardSubType` (the building: 1 a block of
+  flats, 2 a row house, 4 a detached house; others left unsaid), `url`, `data` (`price` as words,
+  "1 800 € / kk" or "348 000 €"; `rooms`, `roomConfiguration` "2h+k"; `sizeMin`, `sizeMax`,
+  `buildYear`, `sizeLot`, `floor`, `buildingFloorCount`, `maintenanceFee`, `securityDeposit`,
+  `newDevelopment`, `description`), `location` (`address`, `district`, `city`, `zipCode`,
+  **`latitude`, `longitude`**), `meta.published`, `medias[]` (ten sizes of each photo), `company`.
+- **No box or polygon.** A lookup searches the postcodes near its cell: those whose point (our
+  own `geocode/pc/<two digits>.json`, a point inside each of Finland's 3,018 postcode areas) is
+  within 1 km of the cell's box (`oikotie_reach_km`), nearest the middle first, **at most 8**
+  (`oikotie_max_postcodes`). Homes are then kept by their own coordinates. A large postcode area
+  whose point is further off is missed; when the cap leaves out a postcode whose point is inside
+  the ring, the answer is `truncated`. All hundred shards are read once and kept a day. Until
+  `fi` is published (or when the data host is down) every lookup fails softly: nothing is cached
+  as empty and Oikotie is asked nothing.
+- A cold lookup is the page, up to 8 postcode ids (0.5 s apart, `oikotie_pause_s`) and one or
+  two searches (`pace_s` apart); a warm one is one or two searches.
+- **Rooms, not bedrooms.** "2h" is two rooms and a kitchen. `beds` is `rooms` less one (a
+  one-room flat is a studio; 112 of 200 Helsinki rentals), and `minBeds`/`maxBeds` go upstream as
+  `roomCount[]` (one more each; 7 means 7 or more). `rooms` and the layout are kept in `extra`.
+- **Filters Oikotie takes** (confirmed: `price[max]=1200&roomCount[]=2` returned 31 homes, all
+  two rooms at up to 1,200 €, and our own reading of the unfiltered answer picks 29 of them, the
+  other two lying beyond its first 200): `price[min]`, `price[max]`, `roomCount[]`. The page's
+  form also has `size`, `constructionYear`, `buildingType`, `newDevelopment` (not probed).
+- Filters (`filters.json`, `sources` has `oikotie`): `objectType`, `minM2`, `maxM2`, and when
+  buying `minYear`, `maxYear`, `newHome`, `maxDays`, all checked by us on every home.
+- Some cards are placed far from their postcode (6 of the 474 recorded for Helsinki carry
+  coordinates in eastern Finland, five of them the same point): the ring check drops them. A parking space or a yard sold for a few hundred
+  euros gets no price (under 10,000 € is not a home's).
+- Photos are on `cdn.asunnot.oikotie.fi` (in the app's Content-Security-Policy); the 708 x 444
+  JPEG is used. No image was requested.
+- `robots.txt` disallows `/api*`. Recorded; the on-demand decision stands (see DATA-SOURCES).
+- What was probed (2026-12-08, from the Mac, 7 requests 3 to 4 s apart, all HTTP 200): the rent
+  page; `location?query=00100` and `?query=0010`; rent and sale for 00100 + 00250 with
+  `limit=200` (298 and 274 found); sale `offset=200` (74); rent with `price[max]=1200` and
+  `roomCount[]=2` (31).
+- Fixtures: `oikotie_*.json` are those answers cut to the fields the adapter reads, one photo
+  each, the office's name kept and nothing of the agents. `oikotie_page.html` is made up: the
+  three meta tags with invented values.
+
+```bash
+python -m hah_listings.cli probe oikotie --channel rent --max-price 1200 --save /tmp/oikotie
+```
+
+It needs `fi` on the data host: the page, the cell's postcode ids, then one search per channel.
+
+## HomeQ (Sweden, rentals only)
+
+`se`'s only source, from listings 0.9.0 (2026-12-08): the search behind homeq.se, where landlords
+list first-hand rental flats. `adapters/homeq.py`; terms in `docs/DATA-SOURCES.md`. **Nothing is
+for sale on HomeQ**: the region's manifest offers `rent` alone, and a `buy` lookup that reaches
+the service anyway asks HomeQ nothing and returns no homes (it is still counted as a lookup).
+Hemnet and Booli, where homes for sale are, refuse scripted requests and are not used.
+
+- `POST https://api.homeq.se/api/v3/search` with JSON `{"sorting": "publish_date.desc",
+  "geo_bounds": {"min_lat", "min_lng", "max_lat", "max_lng"}, "zoom": 11, "page": 1, "amount": 200}`.
+  No key, no cookie. A box, not a polygon (the site's own `shapes` were not probed).
+- The answer is `{"results": [...], "total_hits": n, "total_listings": m}`, newest first. A
+  result has `id`, `type` (`individual`, or `project`: a new building, with `active_ads` and no
+  rent), `uri` (`/lagenhet/<id>-2rum-göteborg-…`, percent-encoded into the link), `title` (the
+  street address), `city`, `municipality`, `county`, `location {lat, lon}`, `rent` (kronor a
+  month), `rooms` (1.5 and 2.5 occur), `area` (m²), `date_access`, `audience` (`everyone`,
+  `student`, `senior`, `youth`), `is_short_lease`, `images[]` on `media.homeq.se`.
+- **Pages.** `amount` is the page size and `page` (from 1) the next: 200 then 89 of 289 came
+  with none twice. A lookup asks for a second page when `total_hits` says there are more, and no
+  third (`homeq_max_pages` 2); beyond 400 homes a cell is `truncated`. HomeQ is small: 289 homes
+  in all of Göteborg, 12 in central Stockholm.
+- **Rooms, not bedrooms**, as in Finland: `beds` is the whole rooms less one (1 and 1.5 rooms
+  are studios), and `minBeds`/`maxBeds` go upstream as `min_room`/`max_room`, one more each.
+- **Filters HomeQ takes** (confirmed: `min_rent` 8000, `max_rent` 10000, `min_room` 2,
+  `max_room` 2 returned 27 homes, exactly the 27 our own reading of the two unfiltered pages
+  picks). The adapter sends those four.
+- Filters (`filters.json`, `sources` has `homeq`): `minM2`, `maxM2`, and `student` and `senior`,
+  both hidden unless asked for (as for the American sources), all checked by us. Youth housing
+  has no filter: it is shown and says so in `status`, as a short lease does.
+- A project with no flats on offer (`active_ads` 0) is left out; one with some is shown without
+  a rent, its name and count in `extra`.
+- Photos are on `media.homeq.se` (in the app's Content-Security-Policy). No image was requested.
+- What was probed (2026-12-08, from the Mac, 4 requests 3 to 4 s apart, all HTTP 200): central
+  Stockholm (12, one a project); Göteborg (11.85 to 12.10, 57.60 to 57.80) page 1 (200 of 289)
+  and page 2 (89); Göteborg with the four filters (27).
+- Fixtures: `homeq_*.json` are those four answers cut to the fields the adapter reads, one photo
+  each. The search sends no agents, phone numbers or emails.
+
+```bash
+python -m hah_listings.cli probe homeq --channel rent --max-price 12000 --save /tmp/homeq
+```
 
 ## Transports: direct, ProxyEmpire, Firecrawl
 

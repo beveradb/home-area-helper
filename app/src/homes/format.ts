@@ -4,7 +4,7 @@ import { cap, type Phrases } from "../words";
 import { ENTRIES } from "./filters";
 import type { Listing } from "./types";
 
-const SOURCES: Record<string, string> = { redfin: "Redfin", realtor: "Realtor.com", rentcast: "RentCast", homesnz: "homes.co.nz" };
+const SOURCES: Record<string, string> = { redfin: "Redfin", realtor: "Realtor.com", rentcast: "RentCast", homesnz: "homes.co.nz", viewau: "view.com.au", homeq: "HomeQ" };
 
 /** The name people know a source by. */
 export const sourceName = (source: string): string => SOURCES[source] ?? cap(source);
@@ -36,7 +36,13 @@ export function priceText(l: Listing, w: Phrases): string | null {
 }
 
 // where a source's money isn't the locale's: its currency sign, and a rent it quotes by the week
-const MONEY: Record<string, { sign: string; rentPer?: "week" }> = { funda: { sign: "€" }, homesnz: { sign: "$", rentPer: "week" } };
+const MONEY: Record<string, { sign: string; rentPer?: "week" }> = {
+  funda: { sign: "€" },
+  homesnz: { sign: "$", rentPer: "week" },
+  viewau: { sign: "$", rentPer: "week" },
+  oikotie: { sign: "€" },
+  homeq: { sign: "kr" },
+};
 
 /** What the price fields of the filter form are called: "Rent, $ per week", "Price, €". */
 export function priceLabel(source: string | null, rent: boolean, w: Phrases): string {
