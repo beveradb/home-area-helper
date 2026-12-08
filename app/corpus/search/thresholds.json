@@ -188,5 +188,29 @@
     "town": 0.9,
     "cdp-bare": 0.9,
     "cdp": 0.78
+  },
+  "us-il": {
+    "all": 0.87,
+    "address-google": 0.92,
+    "address": 0.85,
+    "address-typed": 0.88,
+    "address-street-only": 0.74,
+    "zip": 0.98,
+    "town-bare": 0.95,
+    "town": 0.88,
+    "cdp-bare": 0.98,
+    "cdp": 0.88
+  },
+  "us-mn": {
+    "all": 0.74,
+    "address-google": 0.72,
+    "address": 0.68,
+    "address-typed": 0.67,
+    "address-street-only": 0.62,
+    "zip": 0.98,
+    "town-bare": 0.95,
+    "town": 0.9,
+    "cdp-bare": 0.83,
+    "cdp": 0.73
   }
 }

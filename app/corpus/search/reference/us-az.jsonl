@@ -1,0 +1,600 @@
+{"q": "1773 West Blue Ridge Way, Ocotillo, AZ 85248, USA", "cat": "address-google", "at": [-111.87239, 33.23463], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "3935 E Greenway Rd, Phoenix", "cat": "address", "at": [-111.99661, 33.62588], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "3626 pelican drive lake havasu city az 86406", "cat": "address-typed", "at": [-114.28137, 34.49377], "km": 0.3, "src": "openaddresses-az", "county": "Mohave"}
+{"q": "9501 East Broadway Road", "cat": "address-street-only", "at": [-111.62773, 33.4059], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "51 W Era Mae Blvd, Queen Creek, AZ 85140, USA", "cat": "address-google", "at": [-111.56385, 33.25496], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "2710 E Belmont Ave, Mesa", "cat": "address", "at": [-111.77321, 33.40881], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "4121 west hazel drive laveen annex az 85339", "cat": "address-typed", "at": [-112.14832, 33.36389], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "6119 S Oxley", "cat": "address-street-only", "at": [-111.58718, 33.30406], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "1510 South 19th Drive, Capitol, AZ 85009, USA", "cat": "address-google", "at": [-112.10103, 33.43336], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "6014 North 61st Avenue, Glendale", "cat": "address", "at": [-112.19094, 33.52472], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "4614 east windsong drive pecos az 85048", "cat": "address-typed", "at": [-111.98477, 33.29487], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2114 South Del Rey Drive", "cat": "address-street-only", "at": [-114.62381, 35.09778], "km": 0.3, "src": "openaddresses-az", "county": "Mohave", "top": 5}
+{"q": "9164 West Washington Street, Tolleson, AZ 85353, USA", "cat": "address-google", "at": [-112.25698, 33.44757], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "6973 West Solano Drive North, Glendale", "cat": "address", "at": [-112.21022, 33.52111], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "3999 s dobson rd chandler az 85248", "cat": "address-typed", "at": [-111.87725, 33.24508], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "8126 N 80th Ln", "cat": "address-street-only", "at": [-112.23305, 33.55407], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "28644 North 45th Way, Cave Creek Carrier Annex, AZ 85331, USA", "cat": "address-google", "at": [-111.98231, 33.74597], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "7657 W Missouri Ave, Glendale", "cat": "address", "at": [-112.22407, 33.51635], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1631 north rio bonito green valley az 85614", "cat": "address-typed", "at": [-111.00485, 31.89396], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "841 East Las Brisas Boulevard", "cat": "address-street-only", "at": [-114.77923, 32.50422], "km": 0.3, "src": "openaddresses-az", "county": "Yuma", "top": 5}
+{"q": "334 Roadrunner Ln, Patagonia, AZ 85624, USA", "cat": "address-google", "at": [-110.75649, 31.54322], "km": 0.3, "src": "openaddresses-az", "county": "Santa Cruz"}
+{"q": "4126 E Bell Rd, Phoenix", "cat": "address", "at": [-111.99198, 33.64099], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "4216 east market street tucson az 85706", "cat": "address-typed", "at": [-110.90268, 32.14321], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "6928 West Holly Street", "cat": "address-street-only", "at": [-112.20887, 33.47109], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "522 E 8th St, Tucson, AZ 85705, USA", "cat": "address-google", "at": [-110.96342, 32.22486], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "25212 West Wayland Drive, Buckeye", "cat": "address", "at": [-112.59377, 33.39514], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2605 w osage cir mesa az 85202", "cat": "address-typed", "at": [-111.88981, 33.36241], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1550 Tumbleweed Drive", "cat": "address-street-only", "at": [-112.43771, 34.75735], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai", "top": 5}
+{"q": "2929 N 70th St, Apt 1068, Scottsdale, AZ 85251, USA", "cat": "address-google", "at": [-111.92928, 33.48208], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "7551 W Highland Ave, Phoenix", "cat": "address", "at": [-112.22286, 33.50527], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "9009 e 25th st tucson az 85710", "cat": "address-typed", "at": [-110.80015, 32.20255], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "2343 W Main St", "cat": "address-street-only", "at": [-111.88151, 33.41338], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "6518 E Main St, Apt 102, Mesa, AZ 85205, USA", "cat": "address-google", "at": [-111.69035, 33.41605], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "7222 S Oahu Av, Tucson", "cat": "address", "at": [-110.98543, 32.12084], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "512 north chaparral road apache junction az 85119", "cat": "address-typed", "at": [-111.52391, 33.42011], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "5444 West Flying Circle Street", "cat": "address-street-only", "at": [-111.08089, 32.19151], "km": 0.3, "src": "openaddresses-az", "county": "Pima", "top": 5}
+{"q": "2016 West Tuckey Lane, Northwest Annex, AZ 85015, USA", "cat": "address-google", "at": [-112.10228, 33.53476], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1273 West Hopbush Way, Tucson", "cat": "address", "at": [-110.99277, 32.30594], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "614 south nature way sierra vista az 85635", "cat": "address-typed", "at": [-110.22069, 31.54949], "km": 0.3, "src": "openaddresses-az", "county": "Cochise"}
+{"q": "43706 North 12th Street", "cat": "address-street-only", "at": [-112.05747, 33.88211], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "4207 North 32nd Avenue, Northwest Annex, AZ 85017, USA", "cat": "address-google", "at": [-112.12753, 33.49704], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1023 S Fern Cir, Mesa", "cat": "address", "at": [-111.85176, 33.39625], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "19316 west arlington road buckeye az 85326", "cat": "address-typed", "at": [-112.46598, 33.32715], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "3607 North 411th Avenue", "cat": "address-street-only", "at": [-112.9361, 33.48668], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "516 E 4th Pl, Mesa, AZ 85203, USA", "cat": "address-google", "at": [-111.81999, 33.42344], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "11001 N 45th Way, Phoenix", "cat": "address", "at": [-111.98348, 33.58644], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "394 west pinal street globe az 85501", "cat": "address-typed", "at": [-110.79325, 33.39973], "km": 0.3, "src": "openaddresses-az", "county": "Gila"}
+{"q": "2464 North Palo Santo Drive", "cat": "address-street-only", "at": [-111.01802, 32.25204], "km": 0.3, "src": "openaddresses-az", "county": "Pima", "top": 5}
+{"q": "2831 East Southern Avenue, Apt 229, Mesa Mountain View, AZ 85204, USA", "cat": "address-google", "at": [-111.76865, 33.39301], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2757 W Junquillo Cir, Mesa", "cat": "address", "at": [-111.89149, 33.38088], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "800 west willis road ocotillo az 85286", "cat": "address-typed", "at": [-111.85358, 33.28615], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2523 North Pony Lane", "cat": "address-street-only", "at": [-111.72816, 32.92845], "km": 0.3, "src": "openaddresses-az", "county": "Pinal", "top": 5}
+{"q": "10537 South Avenue 9 East, Apt 3, Yuma, AZ 85365, USA", "cat": "address-google", "at": [-114.47809, 32.67726], "km": 0.3, "src": "openaddresses-az", "county": "Yuma"}
+{"q": "1415 W Windsong Dr, Phoenix", "cat": "address", "at": [-112.09033, 33.29259], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1899 west camino cerro yuma az 85364", "cat": "address-typed", "at": [-114.64306, 32.68659], "km": 0.3, "src": "openaddresses-az", "county": "Yuma"}
+{"q": "5902 E Voltaire Ave", "cat": "address-street-only", "at": [-111.95372, 33.60979], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "2329 North Recker Road, Apt 32, Mesa Falcon Field, AZ 85215, USA", "cat": "address-google", "at": [-111.6978, 33.45774], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "8025 East Colby Street, Mesa Desert", "cat": "address", "at": [-111.65731, 33.42518], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "21542 n 92nd ln peoria az 85382", "cat": "address-typed", "at": [-112.25968, 33.67986], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "34899 North Bandolier Drive", "cat": "address-street-only", "at": [-111.59086, 33.19633], "km": 0.3, "src": "openaddresses-az", "county": "Pinal", "top": 5}
+{"q": "10330 N 90th St, Scottsdale, AZ 85258, USA", "cat": "address-google", "at": [-111.88922, 33.57997], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "9847 E Resistance Ave, Mesa", "cat": "address", "at": [-111.62085, 33.33983], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "9148 w elm st phoenix az 85037", "cat": "address-typed", "at": [-112.25727, 33.50661], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2406 N 127th Ln", "cat": "address-street-only", "at": [-112.33646, 33.47387], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "7348 W Valencia Dr, Laveen, AZ 85339, USA", "cat": "address-google", "at": [-112.21756, 33.37606], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "7615 S Brackenbury Dr, Tucson", "cat": "address", "at": [-111.0365, 32.11363], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "4357 e darrel rd phoenix az 85042", "cat": "address-typed", "at": [-111.98642, 33.38518], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "3089 Appaloosa Drive", "cat": "address-street-only", "at": [-114.29533, 34.48084], "km": 0.3, "src": "openaddresses-az", "county": "Mohave", "top": 5}
+{"q": "3391 South 4th Avenue, Apt 19A, Yuma, AZ 85365, USA", "cat": "address-google", "at": [-114.62282, 32.66601], "km": 0.3, "src": "openaddresses-az", "county": "Yuma"}
+{"q": "5858 West Chandler Boulevard, Andersen Springs", "cat": "address", "at": [-111.94396, 33.3066], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1063 east shannon court gilbert az 85295", "cat": "address-typed", "at": [-111.7674, 33.31981], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "18316 E Sunnybrook Ln", "cat": "address-street-only", "at": [-111.68734, 33.22461], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "748 Hemlock Avenue, Prescott, AZ 86303, USA", "cat": "address-google", "at": [-112.49163, 34.52763], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai"}
+{"q": "18178 South Tawny Lane, Kirkland", "cat": "address", "at": [-112.7554, 34.28414], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai"}
+{"q": "365 n pinon rd star valley az 85541", "cat": "address-typed", "at": [-111.21792, 34.26862], "km": 0.3, "src": "openaddresses-az", "county": "Gila"}
+{"q": "9200 W McDowell Rd", "cat": "address-street-only", "at": [-112.25768, 33.4661], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "510 North Sirrine, Mesa, AZ 85201, USA", "cat": "address-google", "at": [-111.8289, 33.4238], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1246 W Calle Macillo, Sahuarita", "cat": "address", "at": [-110.99186, 31.96096], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "14430 north 19th avenue sierra adobe az 85023", "cat": "address-typed", "at": [-112.10226, 33.61779], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "20087 North Trovas Drive", "cat": "address-street-only", "at": [-112.41099, 33.66523], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "7822 S Tosai Wiikit, Tucson, AZ 85757, USA", "cat": "address-google", "at": [-111.08517, 32.10962], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "3319 Duvall Avenue, Kingman", "cat": "address", "at": [-114.00026, 35.18592], "km": 0.3, "src": "openaddresses-az", "county": "Mohave"}
+{"q": "6956 e nuthatch tr tucson az 85750", "cat": "address-typed", "at": [-110.84422, 32.31632], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "311 South Amarillo Valley Road", "cat": "address-street-only", "at": [-112.08271, 32.8772], "km": 0.3, "src": "openaddresses-az", "county": "Pinal", "top": 5}
+{"q": "220 W Bell Rd, Apt 1039, Phoenix, AZ 85023, USA", "cat": "address-google", "at": [-112.07743, 33.64142], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "44182 West Rhinestone Road, Maricopa Carrier Annex", "cat": "address", "at": [-112.04228, 33.07782], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "380 east jessop avenue hildale az 84784", "cat": "address-typed", "at": [-112.96508, 37.00803], "km": 0.3, "src": "openaddresses-az", "county": ""}
+{"q": "3153 N 39th Ave", "cat": "address-street-only", "at": [-112.14354, 33.49333], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "5245 W Pueblo Dr, Eloy, AZ 85131, USA", "cat": "address-google", "at": [-111.6409, 32.80928], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "8982 W Fossil Creek Rd, Strawberry", "cat": "address", "at": [-111.51269, 34.40574], "km": 0.3, "src": "openaddresses-az", "county": "Gila"}
+{"q": "7365 east rochelle circle mesa desert az 85207", "cat": "address-typed", "at": [-111.67056, 33.48016], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "3324 North 59th Avenue", "cat": "address-street-only", "at": [-112.1868, 33.48678], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "9204 N 108th St, Scottsdale, AZ 85259, USA", "cat": "address-google", "at": [-111.84429, 33.5695], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "3418 West Oakland Street, Andersen Springs", "cat": "address", "at": [-111.90296, 33.31042], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2843 south pantano edge drive tucson az 85730", "cat": "address-typed", "at": [-110.80876, 32.18892], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "3721 W Tamarisk Ave", "cat": "address-street-only", "at": [-112.13792, 33.40415], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "7353 E University Dr, Apt 1143, Mesa, AZ 85207, USA", "cat": "address-google", "at": [-111.67115, 33.42155], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "863 East Inca Street, Mesa Mountain View", "cat": "address", "at": [-111.81176, 33.44441], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "33143 west sunland avenue tonopah az 85354", "cat": "address-typed", "at": [-112.76584, 33.39529], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "11627 N 65th St", "cat": "address-street-only", "at": [-111.94021, 33.59229], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "2094 East Manhatton Drive, Tempe, AZ 85282, USA", "cat": "address-google", "at": [-111.89654, 33.38876], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "135 Cross Creek Cir, Sedona", "cat": "address", "at": [-111.83503, 34.81168], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai"}
+{"q": "2281 lindbergh road heber az 85928", "cat": "address-typed", "at": [-110.53392, 34.39509], "km": 0.3, "src": "openaddresses-az", "county": "Navajo"}
+{"q": "1229 North Alma School Road", "cat": "address-street-only", "at": [-111.85433, 33.43774], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "13206 West Whisper Rock Trail, Peoria, AZ 85383, USA", "cat": "address-google", "at": [-112.34363, 33.77232], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1409 E Verlea Dr, Tempe", "cat": "address", "at": [-111.91536, 33.40322], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "11348 east camino street mesa desert az 85207", "cat": "address-typed", "at": [-111.58557, 33.42452], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2152 South 90th Glen", "cat": "address-street-only", "at": [-112.25488, 33.42708], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "15183 W Montecito Ave, Goodyear, AZ 85395, USA", "cat": "address-google", "at": [-112.38427, 33.4976], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "36859 S Fork Ln, Saddlebrooke", "cat": "address", "at": [-110.85293, 32.5415], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "7912 east renata avenue mesa four peaks az 85212", "cat": "address-typed", "at": [-111.66342, 33.34387], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "589 West Fremont Drive", "cat": "address-street-only", "at": [-111.95023, 33.38134], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "1424 N Ave, San Luis, AZ 85349, USA", "cat": "address-google", "at": [-114.7952, 32.50349], "km": 0.3, "src": "openaddresses-az", "county": "Yuma"}
+{"q": "12596 S Painted Pony Tr, Vail", "cat": "address", "at": [-110.70009, 32.02491], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "6241 west illinois street tucson az 85735", "cat": "address-typed", "at": [-111.09847, 32.16736], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "5370 Rocky Vista Drive", "cat": "address-street-only", "at": [-112.39147, 34.62665], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai", "top": 5}
+{"q": "945 North 40th Street, Apt 57, Arcadia, AZ 85008, USA", "cat": "address-google", "at": [-111.99368, 33.45674], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "29040 N Brenner Pass Rd, Queen Creek", "cat": "address", "at": [-111.61654, 33.14236], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "280 south evergreen road tempe az 85288", "cat": "address-typed", "at": [-111.88337, 33.42739], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "10057 W Mission Dr", "cat": "address-street-only", "at": [-111.67517, 32.74145], "km": 0.3, "src": "openaddresses-az", "county": "Pinal", "top": 5}
+{"q": "27315 N 65th Ln, Phoenix, AZ 85083, USA", "cat": "address-google", "at": [-112.20013, 33.73399], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "7641 East Paradise Drive, Scottsdale Airpark", "cat": "address", "at": [-111.91478, 33.59507], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "16802 n 31st st phoenix az 85032", "cat": "address-typed", "at": [-112.01622, 33.63889], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1700 North Harbor Shores Boulevard", "cat": "address-street-only", "at": [-112.28903, 33.46694], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "3449 S Concord St, Gilbert, AZ 85297, USA", "cat": "address-google", "at": [-111.76787, 33.28757], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "58 S San Marcos Pl, Chandler", "cat": "address", "at": [-111.84225, 33.30277], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1545 south power road mesa desert az 85206", "cat": "address-typed", "at": [-111.68375, 33.38844], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2718 W Redwood Ln", "cat": "address-street-only", "at": [-112.11878, 33.29283], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "12403 West Westgate Drive, Sun City West, AZ 85375, USA", "cat": "address-google", "at": [-112.32787, 33.64034], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "5402 E McKellips Rd, Mesa", "cat": "address", "at": [-111.71777, 33.45268], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "8609 e dulciana ave mesa az 85208", "cat": "address-typed", "at": [-111.64548, 33.40091], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "6501 East Kings Avenue", "cat": "address-street-only", "at": [-111.94045, 33.63652], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "2614 South Wintersburg Road, Apt 98, Tonopah, AZ 85354, USA", "cat": "address-google", "at": [-112.87039, 33.42158], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "187 West Latigo Circle, Queen Creek", "cat": "address", "at": [-111.56933, 33.166], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "3629 east wier avenue south mountain az 85040", "cat": "address-typed", "at": [-112.0031, 33.40315], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1725 W Wescott Dr", "cat": "address-street-only", "at": [-112.09691, 33.65811], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "6402 West Whitton Avenue, Maryvale, AZ 85033, USA", "cat": "address-google", "at": [-112.19713, 33.48961], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1441 Eagle Ridge Road, Prescott", "cat": "address", "at": [-112.46274, 34.56703], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai"}
+{"q": "15006 n 40th ln phoenix az 85053", "cat": "address-typed", "at": [-112.14523, 33.62183], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "13819 W Pecos Ln", "cat": "address-street-only", "at": [-112.35878, 33.68458], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "7948 South Glasgow Street, Tucson, AZ 85747, USA", "cat": "address-google", "at": [-110.78633, 32.10715], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "17440 North Tatum Boulevard, Cactus", "cat": "address", "at": [-111.97841, 33.64488], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "12310 north 58th drive glendale az 85304", "cat": "address-typed", "at": [-112.18538, 33.5973], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2867 E Washington Ct", "cat": "address-street-only", "at": [-111.72886, 33.35115], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "2444 East 5th Street, Tucson, AZ 85719, USA", "cat": "address-google", "at": [-110.93551, 32.2289], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "25191 North 104th Way, Scottsdale Kachina", "cat": "address", "at": [-111.85574, 33.71431], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "46128 w kristina way maricopa az 85139", "cat": "address-typed", "at": [-112.06346, 33.05284], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "97 County Road 2130", "cat": "address-street-only", "at": [-109.23914, 33.94559], "km": 0.3, "src": "openaddresses-az", "county": "Apache", "top": 5}
+{"q": "21379 East Misty Lane, Queen Creek, AZ 85142, USA", "cat": "address-google", "at": [-111.62191, 33.22737], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "931 North Kenwood Lane, Andersen Springs", "cat": "address", "at": [-111.90292, 33.31903], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "5023 e mulberry dr phoenix az 85018", "cat": "address-typed", "at": [-111.97274, 33.48629], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "13523 W Monte Vista Cir", "cat": "address-street-only", "at": [-112.35056, 33.4695], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "1003 Pendleton Dr, Rio Rico, AZ 85648, USA", "cat": "address-google", "at": [-110.95408, 31.45126], "km": 0.3, "src": "openaddresses-az", "county": "Santa Cruz"}
+{"q": "1625 N Laurel Ave, Phoenix", "cat": "address", "at": [-112.09229, 33.46682], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "6135 east oasis boulevard florence az 85132", "cat": "address-typed", "at": [-111.50047, 33.09793], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "5808 W Gelding Dr", "cat": "address-street-only", "at": [-112.18358, 33.61666], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "9813 East Red Giant Drive, Mesa Four Peaks, AZ 85212, USA", "cat": "address-google", "at": [-111.62219, 33.34227], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2238 North Hapal Street, Sacaton", "cat": "address", "at": [-111.80063, 33.16237], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "14565 west avalon drive goodyear az 85395", "cat": "address-typed", "at": [-112.37293, 33.48185], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "37698 South Hill Side Drive", "cat": "address-street-only", "at": [-110.89308, 32.53384], "km": 0.3, "src": "openaddresses-az", "county": "Pinal", "top": 5}
+{"q": "1919 West Enfield Way, Ocotillo, AZ 85286, USA", "cat": "address-google", "at": [-111.87435, 33.28045], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "6126 N 15th St, Phoenix", "cat": "address", "at": [-112.05021, 33.52684], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "703 east eagle circle payson az 85541", "cat": "address-typed", "at": [-111.31454, 34.2225], "km": 0.3, "src": "openaddresses-az", "county": "Gila"}
+{"q": "11322 South Avenue 12 East", "cat": "address-street-only", "at": [-114.42979, 32.66429], "km": 0.3, "src": "openaddresses-az", "county": "Yuma", "top": 5}
+{"q": "14822 W Calavar Rd, Surprise, AZ 85379, USA", "cat": "address-google", "at": [-112.37925, 33.61102], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "5642 South Vincent, Mesa Four Peaks", "cat": "address", "at": [-111.6269, 33.31267], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "3912 w st yuma az 85365", "cat": "address-typed", "at": [-114.56524, 32.64996], "km": 0.3, "src": "openaddresses-az", "county": "Yuma"}
+{"q": "19834 North 68th Drive", "cat": "address-street-only", "at": [-112.20728, 33.66488], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "2642 North 157th Drive, Goodyear, AZ 85395, USA", "cat": "address-google", "at": [-112.39931, 33.4758], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "8740 N Johnny Miller Dr, Tucson", "cat": "address", "at": [-111.01718, 32.3648], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "35049 west lucca drive maricopa carrier annex az 85138", "cat": "address-typed", "at": [-111.94434, 33.02692], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "6202 South 6th Avenue", "cat": "address-street-only", "at": [-110.96835, 32.1392], "km": 0.3, "src": "openaddresses-az", "county": "Pima", "top": 5}
+{"q": "4300 North Miller Road, Unit 141, Scottsdale, AZ 85251, USA", "cat": "address-google", "at": [-111.91856, 33.49789], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "650 South Avenue C, Yuma", "cat": "address", "at": [-114.66911, 32.7156], "km": 0.3, "src": "openaddresses-az", "county": "Yuma"}
+{"q": "7080 north sunset canyon drive tucson az 85718", "cat": "address-typed", "at": [-110.93141, 32.33532], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "2610 E Calle Palta", "cat": "address-street-only", "at": [-110.93309, 32.14392], "km": 0.3, "src": "openaddresses-az", "county": "Pima", "top": 5}
+{"q": "235 N 22nd Pl, Apt 542, Mesa, AZ 85213, USA", "cat": "address-google", "at": [-111.78194, 33.42019], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "5344 Cramer Circle, Winslow", "cat": "address", "at": [-110.58047, 34.6354], "km": 0.3, "src": "openaddresses-az", "county": "Navajo"}
+{"q": "6605 n 93rd ave glendale az 85305", "cat": "address-typed", "at": [-112.25698, 33.53273], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "3725 North Cocopa Drive", "cat": "address-street-only", "at": [-111.59197, 32.78836], "km": 0.3, "src": "openaddresses-az", "county": "Pinal", "top": 5}
+{"q": "36 West Foothill Drive, Washington, AZ 85021, USA", "cat": "address-google", "at": [-112.07488, 33.5784], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "5228 N Duncan Dr, Strawberry", "cat": "address", "at": [-111.50128, 34.4091], "km": 0.3, "src": "openaddresses-az", "county": "Gila"}
+{"q": "3303 e gary way gilbert az 85234", "cat": "address-typed", "at": [-111.72092, 33.37382], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "6717 W Corrine Dr", "cat": "address-street-only", "at": [-112.20353, 33.60033], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "19522 E Chaparral Dr, Mayer, AZ 86333, USA", "cat": "address-google", "at": [-112.1198, 34.31739], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai"}
+{"q": "2053 East Appaloosa Road, Gilbert", "cat": "address", "at": [-111.74578, 33.33762], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "33 county road 7242 chambers az 86502", "cat": "address-typed", "at": [-109.32498, 35.2093], "km": 0.3, "src": "openaddresses-az", "county": "Apache"}
+{"q": "26417 S Lakemont Dr", "cat": "address-street-only", "at": [-111.86771, 33.20707], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "1215 W River Rd, Tucson, AZ 85704, USA", "cat": "address-google", "at": [-110.99147, 32.29707], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "649 W Sonora St, Superior", "cat": "address", "at": [-111.10388, 33.29053], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "8333 w wescott dr peoria az 85382", "cat": "address-typed", "at": [-112.23843, 33.65787], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2537 E Chipman Rd", "cat": "address-street-only", "at": [-112.02547, 33.4021], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "189 West Ironwood Drive, Chandler, AZ 85225, USA", "cat": "address-google", "at": [-111.84508, 33.32505], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "4246 N 82nd St, Scottsdale", "cat": "address", "at": [-111.90478, 33.49764], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "7900 e garland rd tucson az 85750", "cat": "address-typed", "at": [-110.82342, 32.26461], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "324 W Via Del Heroe", "cat": "address-street-only", "at": [-110.99561, 31.87689], "km": 0.3, "src": "openaddresses-az", "county": "Pima", "top": 5}
+{"q": "3236 North 26th Place, Northeast, AZ 85016, USA", "cat": "address-google", "at": [-112.02508, 33.48706], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "9766 East Paseo San Bernardo, Tucson", "cat": "address", "at": [-110.78406, 32.09765], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "5960 east west miramar drive tucson az 85715", "cat": "address-typed", "at": [-110.86531, 32.26083], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "7323 West Bright Garden Way", "cat": "address-street-only", "at": [-111.12156, 32.10989], "km": 0.3, "src": "openaddresses-az", "county": "Pima", "top": 5}
+{"q": "16510 E Palisades Blvd, Apt 47, Fountain Hills, AZ 85268, USA", "cat": "address-google", "at": [-111.72354, 33.61031], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "959 S Las Lomas Ci, Green Valley", "cat": "address", "at": [-111.00539, 31.85684], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "20391 e estrella rd queen creek az 85142", "cat": "address-typed", "at": [-111.64333, 33.24954], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "22448 North 104th Avenue", "cat": "address-street-only", "at": [-112.28336, 33.6878], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "425 Sky Line Drive, Sedona, AZ 86336, USA", "cat": "address-google", "at": [-111.78333, 34.83192], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai"}
+{"q": "15535 East Grassland Drive, Fountain Hills", "cat": "address", "at": [-111.74398, 33.63643], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "18245 north pima road scottsdale kachina az 85255", "cat": "address-typed", "at": [-111.88584, 33.6507], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2408 West Graff Drive", "cat": "address-street-only", "at": [-111.36148, 34.25341], "km": 0.3, "src": "openaddresses-az", "county": "Gila", "top": 5}
+{"q": "264 N Cowan Ranch Rd, Payson, AZ 85541, USA", "cat": "address-google", "at": [-111.26847, 34.3938], "km": 0.3, "src": "openaddresses-az", "county": "Gila"}
+{"q": "5701 South Veneto, Mesa Four Peaks", "cat": "address", "at": [-111.59558, 33.31183], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "5901 west behrend drive glendale az 85308", "cat": "address-typed", "at": [-112.18847, 33.6642], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1908 S 156th Ave", "cat": "address-street-only", "at": [-112.39516, 33.42911], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "4021 West Rose Lane, Maryvale, AZ 85019, USA", "cat": "address-google", "at": [-112.14567, 33.52736], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2895 Pleasant Valley Dr, Prescott", "cat": "address", "at": [-112.47234, 34.59353], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai"}
+{"q": "300 north first avenue show low az 85901", "cat": "address-typed", "at": [-109.96407, 33.83547], "km": 0.3, "src": "openaddresses-az", "county": "Navajo"}
+{"q": "4207 West Vista Avenue", "cat": "address-street-only", "at": [-112.14883, 33.54627], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "2455 East Broadway Road, Apt 81, Mesa Mountain View, AZ 85204, USA", "cat": "address-google", "at": [-111.77687, 33.40731], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "16 County Road N1062, Eagar", "cat": "address", "at": [-109.45005, 34.01636], "km": 0.3, "src": "openaddresses-az", "county": "Apache"}
+{"q": "16631 north 56th street scottsdale airpark az 85254", "cat": "address-typed", "at": [-111.95924, 33.63828], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "183 E St", "cat": "address-street-only", "at": [-114.6177, 32.68367], "km": 0.3, "src": "openaddresses-az", "county": "Yuma", "top": 5}
+{"q": "2656 S Azalea Dr, Tempe, AZ 85282, USA", "cat": "address-google", "at": [-111.91097, 33.39997], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "816 E Moon Vista St, Apache Junction", "cat": "address", "at": [-111.5372, 33.46068], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "13440 n scottsdale rd scottsdale az 85254", "cat": "address-typed", "at": [-111.92702, 33.6091], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2447 Leisure World", "cat": "address-street-only", "at": [-111.7068, 33.40044], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "4001 S Jerome Av, Tucson, AZ 85735, USA", "cat": "address-google", "at": [-111.16479, 32.17455], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "5015 East Placita Salud, Tucson", "cat": "address", "at": [-110.88555, 32.31015], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "2065 east trigger way gilbert az 85297", "cat": "address-typed", "at": [-111.74512, 33.27891], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "6623 S 17th Ave", "cat": "address-street-only", "at": [-112.09456, 33.386], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "1310 West Campbell Avenue, Northwest Annex, AZ 85015, USA", "cat": "address-google", "at": [-112.08979, 33.50232], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "8500 East Southern Avenue, Mesa Four Peaks", "cat": "address", "at": [-111.64555, 33.39713], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "619 s pioneer mesa az 85204", "cat": "address-typed", "at": [-111.81935, 33.40364], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "7009 N 76th Dr", "cat": "address-street-only", "at": [-112.22313, 33.53854], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "5109 East Smoky Quartz Road, Queen Creek, AZ 85143, USA", "cat": "address-google", "at": [-111.51209, 33.14202], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "8520 West Palm Lane, Maryvale", "cat": "address", "at": [-112.24123, 33.4717], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "16367 w buchanan st goodyear az 85338", "cat": "address-typed", "at": [-112.41097, 33.44125], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "15136 West Honeysuckle Lane", "cat": "address-street-only", "at": [-112.38613, 33.64373], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "5932 S Bonney Av, Tucson, AZ 85706, USA", "cat": "address-google", "at": [-110.92502, 32.1443], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "4510 W Frier Dr, Glendale", "cat": "address", "at": [-112.15638, 33.54955], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "135 west 2nd street mesa az 85201", "cat": "address-typed", "at": [-111.83576, 33.41921], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "400 W Baseline Rd", "cat": "address-street-only", "at": [-111.94527, 33.37922], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "5200 North Yavapai Drive, Eloy, AZ 85131, USA", "cat": "address-google", "at": [-111.60744, 32.8097], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "16823 S Yellow Ct, Phoenix", "cat": "address", "at": [-112.07757, 33.29313], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "21824 north 23rd avenue sierra adobe az 85027", "cat": "address-typed", "at": [-112.109, 33.6848], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "12198 South Shoshoni Drive", "cat": "address-street-only", "at": [-111.98614, 33.33943], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "6844 North 13th Street, Osborn, AZ 85014, USA", "cat": "address-google", "at": [-112.05375, 33.538], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1146 South Firefly Avenue, Mesa Four Peaks", "cat": "address", "at": [-111.66293, 33.39432], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "6041 s nelco pl tucson az 85706", "cat": "address-typed", "at": [-110.95067, 32.14242], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "5187 East Lonesome Dove Trail", "cat": "address-street-only", "at": [-111.50989, 33.20065], "km": 0.3, "src": "openaddresses-az", "county": "Pinal", "top": 5}
+{"q": "10430 W Fossil Creek Rd, Strawberry, AZ 85544, USA", "cat": "address-google", "at": [-111.54205, 34.40358], "km": 0.3, "src": "openaddresses-az", "county": "Gila"}
+{"q": "11180 W Royal Palm Rd, Peoria", "cat": "address", "at": [-112.30001, 33.554], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "19402 n 7th pl phoenix az 85024", "cat": "address-typed", "at": [-112.06522, 33.66237], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "243 N 56th Pl", "cat": "address-street-only", "at": [-111.70874, 33.4204], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "16220 N 7th St, Apt 2433, Phoenix, AZ 85022, USA", "cat": "address-google", "at": [-112.0691, 33.63507], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1343 N Sun View Pkwy, Gilbert", "cat": "address", "at": [-111.78528, 33.37474], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1207 west 15th avenue apache junction az 85120", "cat": "address-typed", "at": [-111.55898, 33.40164], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "756 East Loyola Drive", "cat": "address-street-only", "at": [-111.92664, 33.3972], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "16811 West Pioneer Street, Goodyear, AZ 85338, USA", "cat": "address-google", "at": [-112.42054, 33.41708], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "15039 N 54th Pl, Scottsdale", "cat": "address", "at": [-111.96402, 33.62393], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "6730 n scottsdale rd paradise valley az 85253", "cat": "address-typed", "at": [-111.9264, 33.53441], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2230 W Bloomfield Rd", "cat": "address-street-only", "at": [-112.10692, 33.59887], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "2222 N 8th St, Phoenix, AZ 85006, USA", "cat": "address-google", "at": [-112.06427, 33.47199], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2446 E Fairmount Ave, Phoenix", "cat": "address", "at": [-112.02806, 33.49331], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "93 n sky run ln #26 star valley az 85541", "cat": "address-typed", "at": [-111.25198, 34.26013], "km": 0.3, "src": "openaddresses-az", "county": "Gila"}
+{"q": "17506 W Maryland Ave", "cat": "address-street-only", "at": [-112.43604, 33.53023], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "6233 W Behrend Dr, Apt 2017, Glendale, AZ 85308, USA", "cat": "address-google", "at": [-112.19258, 33.66589], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1208 W Rancho Dr, Phoenix", "cat": "address", "at": [-112.08841, 33.52213], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "14643 north winston lane fountain hills az 85268", "cat": "address-typed", "at": [-111.722, 33.6203], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1245 S Jesse Hayes Rd", "cat": "address-street-only", "at": [-110.77381, 33.38465], "km": 0.3, "src": "openaddresses-az", "county": "Gila", "top": 5}
+{"q": "32850 South Moyza Ranch Road, Amado, AZ 85645, USA", "cat": "address-google", "at": [-111.23586, 31.65462], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "6852 E St, Yuma", "cat": "address", "at": [-114.51403, 32.6898], "km": 0.3, "src": "openaddresses-az", "county": "Yuma"}
+{"q": "8845 e cholla st scottsdale az 85260", "cat": "address-typed", "at": [-111.89034, 33.5875], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "14405 N Three Sisters Dr", "cat": "address-street-only", "at": [-112.56231, 34.75127], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai", "top": 5}
+{"q": "21300 S State Route 89, Yarnell, AZ 85362, USA", "cat": "address-google", "at": [-112.739, 34.24018], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai"}
+{"q": "14010 N 52nd Dr, Glendale", "cat": "address", "at": [-112.17262, 33.61329], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "7917 east mcdowell road mesa desert az 85207", "cat": "address-typed", "at": [-111.66018, 33.46595], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "16429 N 33rd Way", "cat": "address-street-only", "at": [-112.0093, 33.63642], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "3414 E St, San Luis, AZ 85349, USA", "cat": "address-google", "at": [-114.72353, 32.48092], "km": 0.3, "src": "openaddresses-az", "county": "Yuma"}
+{"q": "9104 South 229th Drive, Buckeye", "cat": "address", "at": [-112.54455, 33.36344], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "7727 e flossmoor ave mesa az 85208", "cat": "address-typed", "at": [-111.66455, 33.39369], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "27441 North Black Canyon Access Road", "cat": "address-street-only", "at": [-112.11813, 33.73439], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "14982 West Dahlia Drive, Surprise, AZ 85379, USA", "cat": "address-google", "at": [-112.3826, 33.60205], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2917 S Dobson Rd, Mesa", "cat": "address", "at": [-111.87613, 33.3617], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "8758 w mclellan rd glendale az 85305", "cat": "address-typed", "at": [-112.24948, 33.53229], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "3200 West Northern Cross Trail", "cat": "address-street-only", "at": [-111.03558, 32.38748], "km": 0.3, "src": "openaddresses-az", "county": "Pima", "top": 5}
+{"q": "20383 N 89th Way, Scottsdale, AZ 85255, USA", "cat": "address-google", "at": [-111.88636, 33.67042], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "145 W Calle Concordia, Tucson", "cat": "address", "at": [-110.97249, 32.37323], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "2674 e carla vista dr gilbert az 85295", "cat": "address-typed", "at": [-111.73264, 33.31117], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "4111 S Silverado Ct", "cat": "address-street-only", "at": [-111.77539, 33.27617], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "125 East Guadalupe Road, Apt 11302, Gilbert, AZ 85234, USA", "cat": "address-google", "at": [-111.78694, 33.36349], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "648 West Ray Road, Chandler", "cat": "address", "at": [-111.85128, 33.32091], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "10201 n tarheel pl tucson az 85737", "cat": "address-typed", "at": [-110.98554, 32.39174], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "5052 W Cortez St", "cat": "address-street-only", "at": [-112.16776, 33.59036], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "6112 North 67th Avenue, Apt 276, Glendale, AZ 85301, USA", "cat": "address-google", "at": [-112.2038, 33.52586], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1594 North Ocotillo Road, Queen Creek", "cat": "address", "at": [-111.54877, 33.25058], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "1935 south santan village parkway gilbert az 85295", "cat": "address-typed", "at": [-111.74283, 33.31486], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1936 South Follett Way", "cat": "address-street-only", "at": [-111.7052, 33.31544], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "1608 East Main Street, Apt 119, Mesa Mountain View, AZ 85203, USA", "cat": "address-google", "at": [-111.79476, 33.41653], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "616 West Douglas Avenue, Gilbert", "cat": "address", "at": [-111.80315, 33.36666], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1592 west tufts trail benson az 85602", "cat": "address-typed", "at": [-110.33474, 31.92174], "km": 0.3, "src": "openaddresses-az", "county": "Cochise"}
+{"q": "1986 West River Road", "cat": "address-street-only", "at": [-111.00996, 32.30586], "km": 0.3, "src": "openaddresses-az", "county": "Pima", "top": 5}
+{"q": "4757 E 5th St, Tucson, AZ 85711, USA", "cat": "address-google", "at": [-110.89153, 32.22915], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "1770 Tangle Peak Trl, Prescott", "cat": "address", "at": [-112.50151, 34.53431], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai"}
+{"q": "6826 west georgia avenue glendale az 85303", "cat": "address-typed", "at": [-112.20699, 33.51457], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "6313 West Commonwealth Place", "cat": "address-street-only", "at": [-111.95138, 33.30281], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "8014 West Rowel Road, Peoria, AZ 85383, USA", "cat": "address-google", "at": [-112.23163, 33.72461], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "4555 E McDowell Rd, Mesa", "cat": "address", "at": [-111.73078, 33.46495], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "512 e saint kateri ln phoenix az 85042", "cat": "address-typed", "at": [-112.06662, 33.38571], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "16414 S 46th Pl", "cat": "address-street-only", "at": [-111.98443, 33.29727], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "2735 West Royal Palm Road, Washington, AZ 85051, USA", "cat": "address-google", "at": [-112.11875, 33.55572], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1736 West Cochran Street, Tucson", "cat": "address", "at": [-111.00304, 32.15545], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "6750 north cherry blossom road marana az 85653", "cat": "address-typed", "at": [-111.29912, 32.32714], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "8337 W Wescott Dr", "cat": "address-street-only", "at": [-112.23855, 33.65783], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "32273 N Saddlehorn Dr, San Tan Valley, AZ 85140, USA", "cat": "address-google", "at": [-111.53902, 33.22671], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "6536 East 90 And 9 Road, Crown King", "cat": "address", "at": [-112.35063, 34.20511], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai"}
+{"q": "1214 east brookwood court pecos az 85048", "cat": "address-typed", "at": [-112.05588, 33.30381], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "6610 North 14th Street", "cat": "address-street-only", "at": [-112.05205, 33.53307], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "15627 W Crystal Av, Tucson, AZ 85736, USA", "cat": "address-google", "at": [-111.29488, 31.95928], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "2820 W Cottonwood Ln, Phoenix", "cat": "address", "at": [-112.12194, 33.29395], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1101 paar drive prescott az 86305", "cat": "address-typed", "at": [-112.48661, 34.54857], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai"}
+{"q": "9609 West Whitehorn Way", "cat": "address-street-only", "at": [-112.26669, 33.71809], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "10664 E Hawk Ave, Mesa, AZ 85212, USA", "cat": "address-google", "at": [-111.60305, 33.32259], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "17109 N Eureka Trl, Surprise", "cat": "address", "at": [-112.39214, 33.64068], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2746 west silver fox way pecos az 85045", "cat": "address-typed", "at": [-112.12028, 33.29596], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2520 S 13th St", "cat": "address-street-only", "at": [-112.05256, 33.42408], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "6921 N 91st Ave, Glendale, AZ 85305, USA", "cat": "address-google", "at": [-112.25445, 33.53617], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "5663 W Chaparal Ln, Pine", "cat": "address", "at": [-111.44632, 34.39355], "km": 0.3, "src": "openaddresses-az", "county": "Gila"}
+{"q": "11201 n el mirage rd el mirage az 85335", "cat": "address-typed", "at": [-112.32119, 33.58186], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "11674 North 168th Drive", "cat": "address-street-only", "at": [-112.42146, 33.59048], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "25417 West Maldonado Court, Buckeye, AZ 85326, USA", "cat": "address-google", "at": [-112.59795, 33.38195], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "319 E Sharon Ave, Phoenix", "cat": "address", "at": [-112.06808, 33.61045], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "7638 east saguaro overlook drive tucson az 85710", "cat": "address-typed", "at": [-110.82949, 32.20781], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "802 West Jefferson Street", "cat": "address-street-only", "at": [-112.0839, 33.44742], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "25854 W Valley View Dr, Buckeye, AZ 85326, USA", "cat": "address-google", "at": [-112.60723, 33.36595], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "5500 W Idaho St, Tucson", "cat": "address", "at": [-111.08281, 32.15636], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "8195 s camino serpe tucson az 85747", "cat": "address-typed", "at": [-110.6895, 32.10263], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "913 E 31st St", "cat": "address-street-only", "at": [-110.95714, 32.1978], "km": 0.3, "src": "openaddresses-az", "county": "Pima", "top": 5}
+{"q": "740 East 3rd Avenue, Apt 112, Mesa Mountain View, AZ 85204, USA", "cat": "address-google", "at": [-111.81479, 33.4103], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "4726 E Monte Way, Phoenix", "cat": "address", "at": [-111.97607, 33.36159], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "4132 w avenida del sol glendale az 85310", "cat": "address-typed", "at": [-112.14975, 33.70151], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "6711 North 32nd Drive", "cat": "address-street-only", "at": [-112.12883, 33.53539], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "37139 North 102nd Street, Scottsdale Kachina, AZ 85262, USA", "cat": "address-google", "at": [-111.86173, 33.82184], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "10723 West Irma Lane, Peoria", "cat": "address", "at": [-112.29069, 33.67177], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "9428 east kedron drive hereford az 85615", "cat": "address-typed", "at": [-110.15136, 31.38629], "km": 0.3, "src": "openaddresses-az", "county": "Cochise"}
+{"q": "11129 West Missouri Avenue", "cat": "address-street-only", "at": [-112.30016, 33.58261], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "122 East Ocotillo Road, Osborn, AZ 85012, USA", "cat": "address-google", "at": [-112.0707, 33.5344], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "9401 South 10th Drive, South Mountain", "cat": "address", "at": [-112.08762, 33.36115], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "22244 west desert bloom street buckeye az 85326", "cat": "address-typed", "at": [-112.52909, 33.43662], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "3944 W Prosperity Mine Pl", "cat": "address-street-only", "at": [-111.0488, 32.27811], "km": 0.3, "src": "openaddresses-az", "county": "Pima", "top": 5}
+{"q": "34528 South Spirit Lane, Red Rock, AZ 85145, USA", "cat": "address-google", "at": [-111.34334, 32.56563], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "16209 W Cambridge Ave, Goodyear", "cat": "address", "at": [-112.40612, 33.47366], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2930 n 46th st phoenix az 85018", "cat": "address-typed", "at": [-111.98334, 33.48129], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "4714 North 82nd Street", "cat": "address-street-only", "at": [-111.90483, 33.50561], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "618 North Main Street, San Luis, AZ 85349, USA", "cat": "address-google", "at": [-114.78272, 32.48915], "km": 0.3, "src": "openaddresses-az", "county": "Yuma"}
+{"q": "5570 E Quiet Retreat, Florence", "cat": "address", "at": [-111.5063, 33.09148], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "5516 s sycamore rim tr tucson az 85747", "cat": "address-typed", "at": [-110.77989, 32.15186], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "3040 Bentley Court", "cat": "address-street-only", "at": [-114.31774, 34.52592], "km": 0.3, "src": "openaddresses-az", "county": "Mohave", "top": 5}
+{"q": "2200 West San Angelo Street, Apt 1155, Gilbert, AZ 85233, USA", "cat": "address-google", "at": [-111.83843, 33.36973], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1117 Plaza Azul, Sierra Vista", "cat": "address", "at": [-110.25166, 31.54424], "km": 0.3, "src": "openaddresses-az", "county": "Cochise"}
+{"q": "2962 e norwood st mesa az 85213", "cat": "address-typed", "at": [-111.76612, 33.46324], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "916 East Villa Rita Drive", "cat": "address-street-only", "at": [-112.06045, 33.65114], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "1588 West Via Del Jarrito, Green Valley, AZ 85622, USA", "cat": "address-google", "at": [-111.01809, 31.82767], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "20874 E Deer Valley Ln, Mayer", "cat": "address", "at": [-112.09717, 34.3045], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai"}
+{"q": "22630 w cedar st seligman az 86337", "cat": "address-typed", "at": [-112.88022, 35.33047], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai"}
+{"q": "7765 North Via Camello Del Sur", "cat": "address-street-only", "at": [-111.90478, 33.54994], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "3502 N Dudleyville Rd, Dudleyville, AZ 85192, USA", "cat": "address-google", "at": [-110.71953, 32.90604], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "11227 East Lomita Circle, Mesa Four Peaks", "cat": "address", "at": [-111.59068, 33.37386], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "3461 east sunlamp drive bullhead city az 86429", "cat": "address-typed", "at": [-114.52114, 35.18551], "km": 0.3, "src": "openaddresses-az", "county": "Mohave"}
+{"q": "3796 Northstar Drive", "cat": "address-street-only", "at": [-114.27474, 34.49207], "km": 0.3, "src": "openaddresses-az", "county": "Mohave", "top": 5}
+{"q": "18936 W Clinton St, Surprise, AZ 85388, USA", "cat": "address-google", "at": [-112.46733, 33.58247], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "7795 West Rock Springs Drive, Peoria", "cat": "address", "at": [-112.22705, 33.72539], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "15206 north 37th avenue shaw butte az 85053", "cat": "address-typed", "at": [-112.13789, 33.62376], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "6443 E Fairfield St", "cat": "address-street-only", "at": [-111.69169, 33.43451], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "8816 South Avenue Del Prado, Apt 7, Yuma, AZ 85365, USA", "cat": "address-google", "at": [-114.52664, 32.69943], "km": 0.3, "src": "openaddresses-az", "county": "Yuma"}
+{"q": "12328 N Reflection Ridge Dr, Tucson", "cat": "address", "at": [-110.99016, 32.4295], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "7539 east broadway boulevard tucson az 85710", "cat": "address-typed", "at": [-110.83104, 32.22175], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "19612 N 36th Pl", "cat": "address-street-only", "at": [-112.00483, 33.66468], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "10101 North Arabian Trail, Unit 1035, Scottsdale Hopi, AZ 85258, USA", "cat": "address-google", "at": [-111.89141, 33.57698], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "21603 North 135th Way, Sun City West", "cat": "address", "at": [-112.35511, 33.68137], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "25626 n hackberry dr phoenix az 85083", "cat": "address-typed", "at": [-112.14828, 33.7186], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1110 N Henness Rd", "cat": "address-street-only", "at": [-111.69839, 32.88493], "km": 0.3, "src": "openaddresses-az", "county": "Pinal", "top": 5}
+{"q": "4017 N 49th Pl, Phoenix, AZ 85018, USA", "cat": "address-google", "at": [-111.97404, 33.49343], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "13775 N Heritage Canyon Dr, Marana", "cat": "address", "at": [-111.07131, 32.45662], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "4610 n union dr eloy az 85131", "cat": "address-typed", "at": [-111.62044, 32.8013], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "14011 W Aleppo Dr", "cat": "address-street-only", "at": [-112.36335, 33.65484], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "309 East La Canada Boulevard, Goodyear, AZ 85338, USA", "cat": "address-google", "at": [-112.35418, 33.44599], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "3750 S Belmar Av, Tucson", "cat": "address", "at": [-110.97294, 32.17855], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "1791 w dr yuma az 85364", "cat": "address-typed", "at": [-114.64039, 32.67587], "km": 0.3, "src": "openaddresses-az", "county": "Yuma"}
+{"q": "278 East Kaibab Drive", "cat": "address-street-only", "at": [-111.83755, 33.24286], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "24734 W Alta Vista Rd, Buckeye, AZ 85326, USA", "cat": "address-google", "at": [-112.58323, 33.3884], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "11830 N 58th Ave, Glendale", "cat": "address", "at": [-112.18515, 33.59386], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "880 east waterview place ocotillo az 85249", "cat": "address-typed", "at": [-111.82664, 33.21512], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "6282 W Hardscrabble Mesa Rd", "cat": "address-street-only", "at": [-111.45885, 34.38449], "km": 0.3, "src": "openaddresses-az", "county": "Gila", "top": 5}
+{"q": "245 East Tall Trees Avenue, Payson, AZ 85541, USA", "cat": "address-google", "at": [-111.27268, 34.39686], "km": 0.3, "src": "openaddresses-az", "county": "Gila"}
+{"q": "8833 E Fairway Blvd, Sun Lakes", "cat": "address", "at": [-111.89212, 33.20873], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "4928 east roberta drive cave creek carrier annex az 85331", "cat": "address-typed", "at": [-111.97494, 33.74349], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "16660 N 169th Ave", "cat": "address-street-only", "at": [-112.42187, 33.63601], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "7171 East Paradise Lane, Apt 481, Scottsdale Airpark, AZ 85254, USA", "cat": "address-google", "at": [-111.92747, 33.63193], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "19843 N Greenview Dr, Sun City West", "cat": "address", "at": [-112.35961, 33.6641], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "3247 east cypress street arcadia az 85008", "cat": "address-typed", "at": [-112.01085, 33.47214], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2727 South Buffalo Avenue", "cat": "address-street-only", "at": [-114.49604, 32.67927], "km": 0.3, "src": "openaddresses-az", "county": "Yuma", "top": 5}
+{"q": "18227 West Vogel Avenue, Goodyear, AZ 85338, USA", "cat": "address-google", "at": [-112.45143, 33.41405], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "4605 E Runaway Bay Dr, Chandler", "cat": "address", "at": [-111.76286, 33.21268], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "9439 w ironwood dr peoria az 85345", "cat": "address-typed", "at": [-112.26344, 33.57322], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "6043 W Laurie Ln", "cat": "address-street-only", "at": [-112.19015, 33.55826], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "3200 North 39th Street, Apt 33, Arcadia, AZ 85018, USA", "cat": "address-google", "at": [-111.99839, 33.48602], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "3002 East Brookwood Court, Pecos", "cat": "address", "at": [-112.01898, 33.30268], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1418 west saint clair street tucson az 85745", "cat": "address-typed", "at": [-110.9964, 32.23287], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "3134 E McKellips Rd", "cat": "address-street-only", "at": [-111.76278, 33.45418], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "1600 North Saba Street, Apt 140, Chandler, AZ 85225, USA", "cat": "address-google", "at": [-111.82804, 33.33235], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "6609 W Del Mar Ln, Glendale", "cat": "address", "at": [-112.19991, 33.6229], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "75 south trekell road casa grande az 85122", "cat": "address-typed", "at": [-111.74184, 32.86902], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "2290 S Quail Hollow Dr", "cat": "address-street-only", "at": [-110.8117, 32.19544], "km": 0.3, "src": "openaddresses-az", "county": "Pima", "top": 5}
+{"q": "3829 West State Avenue, Washington, AZ 85051, USA", "cat": "address-google", "at": [-112.1419, 33.54263], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "5800 N Moccasin Tr, Tucson", "cat": "address", "at": [-110.83941, 32.31253], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "8965 s copper sunset trl mayer az 86333", "cat": "address-typed", "at": [-112.3718, 34.42283], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai"}
+{"q": "8814 North 8th Street", "cat": "address-street-only", "at": [-112.06379, 33.5646], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "1804 West Tepee Street, Apt 88, Apache Junction, AZ 85120, USA", "cat": "address-google", "at": [-111.56573, 33.43042], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "547 West Edgewood Avenue, Mesa Dobson", "cat": "address", "at": [-111.84377, 33.39965], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1675 e morten ave phoenix az 85020", "cat": "address-typed", "at": [-112.04597, 33.54583], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "7542 North 84th Lane", "cat": "address-street-only", "at": [-112.24182, 33.54604], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "6735 West Pedro Lane, Laveen Annex, AZ 85339, USA", "cat": "address-google", "at": [-112.20435, 33.36591], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "18650 North Thompson Peak Parkway, Scottsdale Kachina", "cat": "address", "at": [-111.86839, 33.65488], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "9903 w prairie hills cir sun city az 85351", "cat": "address-typed", "at": [-112.27544, 33.6148], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "12159 W Los Ranchos Dr", "cat": "address-street-only", "at": [-111.69837, 32.75023], "km": 0.3, "src": "openaddresses-az", "county": "Pinal", "top": 5}
+{"q": "25007 West Dove Trail, Buckeye, AZ 85326, USA", "cat": "address-google", "at": [-112.58808, 33.39594], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "15880 West Yarwood Avenue, Tucson", "cat": "address", "at": [-111.30092, 31.96244], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "18414 n 17th dr phoenix az 85023", "cat": "address-typed", "at": [-112.09672, 33.65369], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1024 West Main Street", "cat": "address-street-only", "at": [-111.85361, 33.4159], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "35650 West Mallorca Avenue, Maricopa Carrier Annex, AZ 85138, USA", "cat": "address-google", "at": [-111.9505, 33.0549], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "3250 West Greenway Road, Shaw Butte", "cat": "address", "at": [-112.13036, 33.6264], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "151 south state route 69 dewey az 86327", "cat": "address-typed", "at": [-112.24369, 34.53987], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai"}
+{"q": "12250 N 83rd St", "cat": "address-street-only", "at": [-111.9033, 33.59799], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "30294 N 125th Ln, Peoria, AZ 85383, USA", "cat": "address-google", "at": [-112.3312, 33.75831], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "138 County Road 5051, Concho", "cat": "address", "at": [-109.63319, 34.44684], "km": 0.3, "src": "openaddresses-az", "county": "Apache"}
+{"q": "4530 north 23rd avenue northwest annex az 85015", "cat": "address-typed", "at": [-112.10971, 33.50364], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1007 N Parkside Dr", "cat": "address-street-only", "at": [-111.95066, 33.43912], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "3556 Kearsage Drive, Apt A101, Lake Havasu City, AZ 86406, USA", "cat": "address-google", "at": [-114.26618, 34.45576], "km": 0.3, "src": "openaddresses-az", "county": "Mohave"}
+{"q": "5808 W Orangewood Ave, Glendale", "cat": "address", "at": [-112.18412, 33.54604], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2041 south el camino drive tempe az 85282", "cat": "address-typed", "at": [-111.93363, 33.40581], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "10302 W Colter St", "cat": "address-street-only", "at": [-112.28148, 33.51327], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "205 W Liana Dr, Chino Valley, AZ 86323, USA", "cat": "address-google", "at": [-112.43763, 34.74298], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai"}
+{"q": "2834 South Emerson, Mesa Dobson", "cat": "address", "at": [-111.85609, 33.36304], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "3118 west lone cactus drive sierra adobe az 85027", "cat": "address-typed", "at": [-112.12687, 33.68091], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2415 W Via Di Silvio", "cat": "address-street-only", "at": [-111.01918, 32.34557], "km": 0.3, "src": "openaddresses-az", "county": "Pima", "top": 5}
+{"q": "10212 W Flavia Hvn, Tolleson, AZ 85353, USA", "cat": "address-google", "at": [-112.27926, 33.4235], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "9346 W Juniper Rd, Strawberry", "cat": "address", "at": [-111.51989, 34.40456], "km": 0.3, "src": "openaddresses-az", "county": "Gila"}
+{"q": "1929 w kinfield trl phoenix az 85085", "cat": "address-typed", "at": [-112.10106, 33.7176], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "799 East Glen Drive", "cat": "address-street-only", "at": [-114.62057, 35.11242], "km": 0.3, "src": "openaddresses-az", "county": "Mohave", "top": 5}
+{"q": "1216 East Palacio Drive, Osborn, AZ 85014, USA", "cat": "address-google", "at": [-112.05563, 33.51915], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "42657 W Oakland Dr, Maricopa", "cat": "address", "at": [-112.02593, 33.08387], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "6550 north catalina avenue tucson az 85718", "cat": "address-typed", "at": [-110.89855, 32.32584], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "4564 E Camp Lowell Dr", "cat": "address-street-only", "at": [-110.89494, 32.26413], "km": 0.3, "src": "openaddresses-az", "county": "Pima", "top": 5}
+{"q": "440 South Yarrow Lane, Show Low, AZ 85901, USA", "cat": "address-google", "at": [-110.09049, 34.24448], "km": 0.3, "src": "openaddresses-az", "county": "Navajo"}
+{"q": "9964 East Keats Avenue, Mesa Four Peaks", "cat": "address", "at": [-111.61964, 33.37677], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "12210 s mandan st phoenix az 85044", "cat": "address-typed", "at": [-111.9968, 33.33588], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "4422 North 75th Street", "cat": "address-street-only", "at": [-111.92056, 33.50102], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "17642 W Solano Dr, Litchfield Park, AZ 85340, USA", "cat": "address-google", "at": [-112.4397, 33.52041], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "8829 E Civano Dr, Gold Canyon", "cat": "address", "at": [-111.44955, 33.35687], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "8337 east indian school road scottsdale az 85251", "cat": "address-typed", "at": [-111.90164, 33.49459], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "670 Val Verde Cir W", "cat": "address-street-only", "at": [-112.34706, 33.49526], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "3008 West Dynamite Boulevard, Daisy Mountain, AZ 85083, USA", "cat": "address-google", "at": [-112.12459, 33.74124], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1945 N Broad St, Globe", "cat": "address", "at": [-110.80754, 33.42244], "km": 0.3, "src": "openaddresses-az", "county": "Gila"}
+{"q": "3439 e michelle way gilbert az 85234", "cat": "address-typed", "at": [-111.71729, 33.37631], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "5017 East Cedar Creek Drive", "cat": "address-street-only", "at": [-111.97178, 34.73006], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai", "top": 5}
+{"q": "17525 West Spur Drive, Surprise, AZ 85387, USA", "cat": "address-google", "at": [-112.43879, 33.72501], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "8700 E University Dr, Mesa", "cat": "address", "at": [-111.64555, 33.42681], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "15451 west gelding drive surprise az 85379", "cat": "address-typed", "at": [-112.39303, 33.61512], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "10220 North 45th Avenue", "cat": "address-street-only", "at": [-112.15662, 33.57924], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "2418 West Gary Way, South Mountain, AZ 85041, USA", "cat": "address-google", "at": [-112.11263, 33.37418], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "8208 E Mackenzie Dr, Scottsdale", "cat": "address", "at": [-111.90411, 33.4973], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "16438 s 34th way phoenix az 85048", "cat": "address-typed", "at": [-112.00997, 33.29657], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "120 West O'Neil Drive", "cat": "address-street-only", "at": [-111.75426, 32.89838], "km": 0.3, "src": "openaddresses-az", "county": "Pinal", "top": 5}
+{"q": "15850 N Thompson Peak Pkwy, Apt 2043, Scottsdale, AZ 85260, USA", "cat": "address-google", "at": [-111.86396, 33.63133], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "20385 E Squaw Valley Rd, Black Canyon City", "cat": "address", "at": [-112.12766, 34.07723], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai"}
+{"q": "4197 south sunset boulevard tucson az 85735", "cat": "address-typed", "at": [-111.08367, 32.17354], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "3844 E Gideon Way", "cat": "address-street-only", "at": [-111.70771, 33.33256], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "4150 East Cactus Road, Apt 105, Cactus, AZ 85032, USA", "cat": "address-google", "at": [-111.99256, 33.59859], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2620 E Avenida De Pueblo, Tucson", "cat": "address", "at": [-110.93303, 32.32056], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "20793 east sierra drive mayer az 86333", "cat": "address-typed", "at": [-112.09874, 34.31524], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai"}
+{"q": "336 W Culver St", "cat": "address-street-only", "at": [-112.07977, 33.46302], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "21619 N 45th Pl, Phoenix, AZ 85050, USA", "cat": "address-google", "at": [-111.98013, 33.68248], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1104 E Kentucky St, Tucson", "cat": "address", "at": [-110.95473, 32.16445], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "1512 west carson road south mountain az 85041", "cat": "address-typed", "at": [-112.09118, 33.38301], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "7043 West Colter Street", "cat": "address-street-only", "at": [-112.21107, 33.5126], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "38808 South Moonwood Drive, Oro Valley, AZ 85739, USA", "cat": "address-google", "at": [-110.89904, 32.52417], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "1709 N Daley, Mesa", "cat": "address", "at": [-111.79744, 33.44647], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "11133 west mountain view road sun city az 85351", "cat": "address-typed", "at": [-112.30077, 33.57237], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "4319 North 78th Street", "cat": "address-street-only", "at": [-111.91183, 33.49931], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "5602 East Charter Oak Road, Scottsdale Airpark, AZ 85254, USA", "cat": "address-google", "at": [-111.96005, 33.59988], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "8842-4974 W Turkey Run Dr, Strawberry", "cat": "address", "at": [-111.50171, 34.40492], "km": 0.3, "src": "openaddresses-az", "county": "Gila"}
+{"q": "6720 w sack dr glendale az 85308", "cat": "address-typed", "at": [-112.20402, 33.65659], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "451 South Hawes Road", "cat": "address-street-only", "at": [-111.64871, 33.40747], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "1448 North Santan Day School Road, Sacaton, AZ 85147, USA", "cat": "address-google", "at": [-111.76437, 33.13379], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "295 S St, Yuma", "cat": "address", "at": [-114.61761, 32.72281], "km": 0.3, "src": "openaddresses-az", "county": "Yuma"}
+{"q": "5456 east bellevue street tucson az 85712", "cat": "address-typed", "at": [-110.87606, 32.23774], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "1137 W Auburn Dr", "cat": "address-street-only", "at": [-111.9579, 33.37293], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "25250 N 44th Dr, Phoenix, AZ 85083, USA", "cat": "address-google", "at": [-112.15599, 33.71614], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "5963 West Mercury Way, Andersen Springs", "cat": "address", "at": [-111.9445, 33.30224], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "4715 n black canyon hwy phoenix az 85015", "cat": "address-typed", "at": [-112.11096, 33.50697], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "9140 East Sunset Post Road", "cat": "address-street-only", "at": [-110.79715, 32.26026], "km": 0.3, "src": "openaddresses-az", "county": "Pima", "top": 5}
+{"q": "205 S Higley Rd, Apt 234, Mesa, AZ 85206, USA", "cat": "address-google", "at": [-111.71478, 33.40952], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "18618 W Lawrence Ln, Waddell", "cat": "address", "at": [-112.45963, 33.56331], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "4949 west el caminito drive glendale az 85302", "cat": "address-typed", "at": [-112.16663, 33.55724], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "3006 W Stella Ln", "cat": "address-street-only", "at": [-112.12382, 33.53071], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "514 S Main St, Camp Verde, AZ 86322, USA", "cat": "address-google", "at": [-111.85386, 34.56178], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai"}
+{"q": "3380 East Michigan Street, Tucson", "cat": "address", "at": [-110.92038, 32.17004], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "9660 n heartland st tucson az 85742", "cat": "address-typed", "at": [-111.02688, 32.38206], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "8514 West Mohave Street", "cat": "address-street-only", "at": [-112.24349, 33.43178], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "6411 S 64th Ave, Laveen, AZ 85339, USA", "cat": "address-google", "at": [-112.1957, 33.38768], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "36907 South Ridgeview Boulevard, Oro Valley", "cat": "address", "at": [-110.86691, 32.54201], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "957 cheney ranch loop show low az 85901", "cat": "address-typed", "at": [-110.12766, 34.28247], "km": 0.3, "src": "openaddresses-az", "county": "Navajo"}
+{"q": "921 W Las Lomitas Rd", "cat": "address-street-only", "at": [-110.98529, 32.31347], "km": 0.3, "src": "openaddresses-az", "county": "Pima", "top": 5}
+{"q": "26824 N 46th Pl, Cave Creek, AZ 85331, USA", "cat": "address-google", "at": [-111.97916, 33.72914], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "22811 North 49th Street, Boulder Hills", "cat": "address", "at": [-111.96672, 33.69443], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1916 s montezuma av tucson az 85711", "cat": "address-typed", "at": [-110.90847, 32.19881], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "22087 E Desert Living Cir", "cat": "address-street-only", "at": [-111.25732, 32.52656], "km": 0.3, "src": "openaddresses-az", "county": "Pinal", "top": 5}
+{"q": "800 W Apache Trl, Spc 122, Apache Junction, AZ 85120, USA", "cat": "address-google", "at": [-111.55363, 33.41734], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "2702 East Glenn Street, Tucson", "cat": "address", "at": [-110.93195, 32.25747], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "2525 south airport boulevard ocotillo az 85286", "cat": "address-typed", "at": [-111.81984, 33.26679], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "174 N Ave", "cat": "address-street-only", "at": [-114.72396, 32.48178], "km": 0.3, "src": "openaddresses-az", "county": "Yuma", "top": 5}
+{"q": "7360 E Ln, Yuma, AZ 85365, USA", "cat": "address-google", "at": [-114.50557, 32.65792], "km": 0.3, "src": "openaddresses-az", "county": "Yuma"}
+{"q": "8252 E Arbor Point Pl, Tucson", "cat": "address", "at": [-110.81648, 32.25027], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "16172 w starlight dr surprise az 85374", "cat": "address-typed", "at": [-112.40858, 33.66892], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "22520 West Wellside Road", "cat": "address-street-only", "at": [-112.85084, 34.14415], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai", "top": 5}
+{"q": "124 Chippewa Lane, Lake Havasu City, AZ 86404, USA", "cat": "address-google", "at": [-114.28583, 34.50249], "km": 0.3, "src": "openaddresses-az", "county": "Mohave"}
+{"q": "750 E Northern Ave, Phoenix", "cat": "address", "at": [-112.06349, 33.55319], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "302 west tennessee street tucson az 85714", "cat": "address-typed", "at": [-110.9739, 32.16628], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "6575 W Ridge Rd", "cat": "address-street-only", "at": [-111.4644, 34.37906], "km": 0.3, "src": "openaddresses-az", "county": "Gila", "top": 5}
+{"q": "944 W Main St, Apt 2029, Mesa, AZ 85201, USA", "cat": "address-google", "at": [-111.85028, 33.41657], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "4063 East Fairfield Street, Mesa Falcon Field", "cat": "address", "at": [-111.743, 33.43409], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2000 north arizona avenue chandler az 85225", "cat": "address-typed", "at": [-111.8423, 33.33557], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "15685 West Meadowbrook Avenue", "cat": "address-street-only", "at": [-112.39723, 33.50144], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "934 W Clarence St, Coolidge, AZ 85128, USA", "cat": "address-google", "at": [-111.53343, 32.93922], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "347 East Maple Street, Globe", "cat": "address", "at": [-110.78305, 33.39396], "km": 0.3, "src": "openaddresses-az", "county": "Gila"}
+{"q": "17300 north 88th avenue peoria az 85382", "cat": "address-typed", "at": [-112.24731, 33.6415], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "5381 W Kesler Ln", "cat": "address-street-only", "at": [-111.93471, 33.29241], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "1714 E Ross Ave, Phoenix, AZ 85024, USA", "cat": "address-google", "at": [-112.04991, 33.67722], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "7844 West Artemisa Avenue, Peoria", "cat": "address", "at": [-112.22762, 33.71023], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "15252 n 62nd ave glendale az 85306", "cat": "address-typed", "at": [-112.19353, 33.62275], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "6312 E Forest Pleasant Pl", "cat": "address-street-only", "at": [-111.94522, 33.77432], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "14803 W Acapulco Ln, Surprise, AZ 85379, USA", "cat": "address-google", "at": [-112.37775, 33.62184], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "12573 North Rihl Drive, Marana", "cat": "address", "at": [-111.19554, 32.43447], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "3439 n meadow dr pine az 85544", "cat": "address-typed", "at": [-111.46416, 34.37987], "km": 0.3, "src": "openaddresses-az", "county": "Gila"}
+{"q": "14419 W Port Royale Ln", "cat": "address-street-only", "at": [-112.37057, 33.62085], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "8234 N Stonehill Dr, Tucson, AZ 85743, USA", "cat": "address-google", "at": [-111.12642, 32.35618], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "10263 West Devonshire Avenue, Maryvale", "cat": "address", "at": [-112.28019, 33.49571], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1101 west mulligan drive tucson az 85755", "cat": "address-typed", "at": [-110.98893, 32.45635], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "7205 N 51st Ave", "cat": "address-street-only", "at": [-112.16784, 33.54256], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "9520 W Sandstone Dr, Sun City, AZ 85351, USA", "cat": "address-google", "at": [-112.26457, 33.62438], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "9792 East Calle Del Centinela, Tucson", "cat": "address", "at": [-110.78347, 32.22194], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "2929 east main street mesa mountain view az 85213", "cat": "address-typed", "at": [-111.76908, 33.4114], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "921 Main Street", "cat": "address-street-only", "at": [-112.05849, 34.7709], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai", "top": 5}
+{"q": "3950 W Las Palmaritas Dr, Phoenix, AZ 85051, USA", "cat": "address-google", "at": [-112.14505, 33.55801], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "654 East Roadrunner Drive, Bullhead City", "cat": "address", "at": [-114.62405, 35.1163], "km": 0.3, "src": "openaddresses-az", "county": "Mohave"}
+{"q": "8432 east edgemont avenue scottsdale az 85257", "cat": "address-typed", "at": [-111.89889, 33.47974], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "4202 W Van Buren St", "cat": "address-street-only", "at": [-112.14965, 33.45454], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "3817 West Earll Drive, Maryvale, AZ 85019, USA", "cat": "address-google", "at": [-112.14115, 33.48387], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "7716 East Harvard Street, Scottsdale", "cat": "address", "at": [-111.91356, 33.47364], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "286 west palomino drive chandler az 85225", "cat": "address-typed", "at": [-111.84455, 33.34259], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "4011 N 84th Ln", "cat": "address-street-only", "at": [-112.24121, 33.49344], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "27460 North Cardinal Lane, Peoria, AZ 85383, USA", "cat": "address-google", "at": [-112.33244, 33.73257], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "9306 E Sun Lakes Blvd S, Sun Lakes", "cat": "address", "at": [-111.8819, 33.20473], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "7815 west amelia avenue maryvale az 85033", "cat": "address-typed", "at": [-112.22774, 33.49261], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "5012 East Shady Glen Avenue", "cat": "address-street-only", "at": [-111.97273, 33.64676], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "24051 W Quail Ave, Surprise, AZ 85387, USA", "cat": "address-google", "at": [-112.57696, 33.67722], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "9797 East 32nd Street, Yuma", "cat": "address", "at": [-114.46514, 32.66429], "km": 0.3, "src": "openaddresses-az", "county": "Yuma"}
+{"q": "2802 east james avenue queen creek az 85143", "cat": "address-typed", "at": [-111.53581, 33.17271], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "4076 South Chiricahua Court", "cat": "address-street-only", "at": [-110.27611, 31.49492], "km": 0.3, "src": "openaddresses-az", "county": "Cochise", "top": 5}
+{"q": "3006 N Los Altos Dr, Chandler, AZ 85224, USA", "cat": "address-google", "at": [-111.88075, 33.35092], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "425 East Spirit Trail, South Mountain", "cat": "address", "at": [-112.06802, 33.35823], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1236 south camino seco tucson az 85710", "cat": "address-typed", "at": [-110.81004, 32.20558], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "2820 W Augusta Ave", "cat": "address-street-only", "at": [-112.11966, 33.55163], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "7402 West Mountain View Road, Peoria, AZ 85345, USA", "cat": "address-google", "at": [-112.21879, 33.57442], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "4410 N 99th Ave, Phoenix", "cat": "address", "at": [-112.27453, 33.49857], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1364 west laurel avenue gilbert az 85233", "cat": "address-typed", "at": [-111.81891, 33.36175], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "10193 E Pleasant View Wy", "cat": "address-street-only", "at": [-110.77493, 32.20511], "km": 0.3, "src": "openaddresses-az", "county": "Pima", "top": 5}
+{"q": "911 Leisure World, Mesa, AZ 85206, USA", "cat": "address-google", "at": [-111.69189, 33.40549], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "12528 N Wind Runner Pw, Marana", "cat": "address", "at": [-111.03831, 32.43333], "km": 0.3, "src": "openaddresses-az", "county": "Pima"}
+{"q": "832 e geronimo ct chandler az 85225", "cat": "address-typed", "at": [-111.82822, 33.29348], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1148 South 81st Way", "cat": "address-street-only", "at": [-111.65556, 33.39385], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "18060 W Purdue Ave, Waddell, AZ 85355, USA", "cat": "address-google", "at": [-112.44798, 33.57315], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "14585 West El Sol, Goodyear", "cat": "address", "at": [-112.37225, 33.4129], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "15 drum beat cir sedona az 86336", "cat": "address-typed", "at": [-111.79205, 34.87436], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai"}
+{"q": "10815 East Singletree Trail", "cat": "address-street-only", "at": [-112.27693, 34.56015], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai", "top": 5}
+{"q": "3632 E Edna Dr, Gilbert, AZ 85296, USA", "cat": "address-google", "at": [-111.71217, 33.334], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "2315 W Eagle Feather Rd, Phoenix", "cat": "address", "at": [-112.10953, 33.78698], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "3800 west ray road andersen springs az 85226", "cat": "address-typed", "at": [-111.90767, 33.32077], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "25936 W Paradise Palms", "cat": "address-street-only", "at": [-111.8461, 32.87136], "km": 0.3, "src": "openaddresses-az", "county": "Pinal", "top": 5}
+{"q": "7775 West Wicklow Lane, Kirkland, AZ 86332, USA", "cat": "address-google", "at": [-112.59864, 34.42237], "km": 0.3, "src": "openaddresses-az", "county": "Yavapai"}
+{"q": "3257 West Oak Street, Nogales", "cat": "address", "at": [-110.94244, 31.33808], "km": 0.3, "src": "openaddresses-az", "county": "Santa Cruz"}
+{"q": "4737 n 47th dr phoenix az 85031", "cat": "address-typed", "at": [-112.16086, 33.50699], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "10941 W Locust Ln", "cat": "address-street-only", "at": [-112.29619, 33.42491], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "2720 East Palo Verde Street, Yuma, AZ 85365, USA", "cat": "address-google", "at": [-114.58551, 32.67713], "km": 0.3, "src": "openaddresses-az", "county": "Yuma"}
+{"q": "8274 Skyline Drive, Show Low", "cat": "address", "at": [-110.00069, 34.34757], "km": 0.3, "src": "openaddresses-az", "county": "Navajo"}
+{"q": "9401 n 111th ave sun city az 85351", "cat": "address-typed", "at": [-112.29833, 33.56947], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "17447 North Avenue Of The Arts", "cat": "address-street-only", "at": [-112.30343, 33.64183], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}
+{"q": "19763 N Locke Ct, Maricopa, AZ 85138, USA", "cat": "address-google", "at": [-112.04419, 33.05935], "km": 0.3, "src": "openaddresses-az", "county": "Pinal"}
+{"q": "10552 West Deanna Drive, Peoria", "cat": "address", "at": [-112.28701, 33.67619], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "30014 w wildcat dr wittmann az 85361", "cat": "address-typed", "at": [-112.7101, 33.76497], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa"}
+{"q": "1602 E Bell Rd", "cat": "address-street-only", "at": [-112.04775, 33.64075], "km": 0.3, "src": "openaddresses-az", "county": "Maricopa", "top": 5}

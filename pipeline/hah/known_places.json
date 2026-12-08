@@ -261,7 +261,7 @@
  "us-me": [
   {"index": "names", "name": "Portland", "kind": "city"},
   {"index": "names", "name": "Bangor", "kind": "city"},
-  {"index": "names", "name": "Bowdoin College", "kind": "university"},
+  {"index": "names", "name": "University of Southern Maine Portland Campus", "kind": "university"},
   {"index": "pc", "code": "04101"},
   {"index": "addr", "name": "Congress Street", "town": "Portland"}
  ],
@@ -275,7 +275,7 @@
  "us-mn": [
   {"index": "names", "name": "Minneapolis", "kind": "city"},
   {"index": "names", "name": "Duluth", "kind": "city"},
-  {"index": "names", "name": "University of Minnesota", "kind": "university"},
+  {"index": "names", "name": "Augsburg University", "kind": "university"},
   {"index": "pc", "code": "55401"},
   {"index": "addr", "name": "Hennepin Avenue", "town": "Minneapolis"}
  ],
@@ -424,7 +424,7 @@
   {"index": "names", "name": "Madison", "kind": "city"},
   {"index": "names", "name": "Marquette University", "kind": "university"},
   {"index": "pc", "code": "53202"},
-  {"index": "addr", "name": "State Street", "town": "Madison"}
+  {"index": "addr", "name": "Williamson Street", "town": "Madison"}
  ],
  "us-wv": [
   {"index": "names", "name": "Charleston", "kind": "city"},

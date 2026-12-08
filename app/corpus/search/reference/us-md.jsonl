@@ -1,0 +1,600 @@
+{"q": "10552 Hunter Ct, New Market, MD 21774, USA", "cat": "address-google", "at": [-77.29835, 39.42445], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "22351 Winding Woods Way, Clarksburg", "cat": "address", "at": [-77.25031, 39.22314], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "2234 lamley st baltimore md 21231", "cat": "address-typed", "at": [-76.5853, 39.29359], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "3738 Tudor Arms Ave", "cat": "address-street-only", "at": [-76.62607, 39.33407], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "505 Holden Rd, Towson, MD 21286, USA", "cat": "address-google", "at": [-76.58975, 39.39683], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "5809 Cherrywood Terrace, Greenbelt", "cat": "address", "at": [-76.90832, 39.00198], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "8937 washington st savage md 20763", "cat": "address-typed", "at": [-76.82364, 39.13619], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "9188 Rockcliff Drive", "cat": "address-street-only", "at": [-75.94337, 38.80109], "km": 0.3, "src": "openaddresses-md", "county": "Talbot", "top": 5}
+{"q": "23128 Basswood Hill Dr, Clarksburg, MD 20871, USA", "cat": "address-google", "at": [-77.25479, 39.23528], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "10234 Springhill Newtown Rd, La Plata", "cat": "address", "at": [-76.95647, 38.50514], "km": 0.3, "src": "openaddresses-md", "county": "Charles"}
+{"q": "25160 peregrine way hollywood md 20636", "cat": "address-typed", "at": [-76.55937, 38.35999], "km": 0.3, "src": "openaddresses-md", "county": "St. Mary's"}
+{"q": "22010 Victorian Dr", "cat": "address-street-only", "at": [-76.54461, 38.27178], "km": 0.3, "src": "openaddresses-md", "county": "St. Mary's", "top": 5}
+{"q": "6604 Weston Avenue, Capitol Heights, MD 20743, USA", "cat": "address-google", "at": [-76.89299, 38.89211], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "9523 48th Place, College Park", "cat": "address", "at": [-76.92546, 39.01007], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "1001 middle river rd middle river md 21220", "cat": "address-typed", "at": [-76.45141, 39.35096], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "1950 Edgewood Road", "cat": "address-street-only", "at": [-76.28381, 39.46394], "km": 0.3, "src": "openaddresses-md", "county": "Harford", "top": 5}
+{"q": "1250 Doubleday Dr, Arnold, MD 21012, USA", "cat": "address-google", "at": [-76.49098, 39.04359], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "23971 Saint Michaels Rd, Saint Michaels", "cat": "address", "at": [-76.24948, 38.81011], "km": 0.3, "src": "openaddresses-md", "county": "Talbot"}
+{"q": "322 s spring ct baltimore md 21231", "cat": "address-typed", "at": [-76.59822, 39.287], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "16122 Rush Run Rd", "cat": "address-street-only", "at": [-77.81677, 39.67595], "km": 0.3, "src": "openaddresses-md", "county": "Washington", "top": 5}
+{"q": "14213 Woodcrest Dr, Rockville, MD 20853, USA", "cat": "address-google", "at": [-77.09845, 39.08937], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "4221 Long Green Rd, Glen Arm", "cat": "address", "at": [-76.53105, 39.47315], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "7909 winterset ave pikesville md 21208", "cat": "address-typed", "at": [-76.71271, 39.3834], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "1208 Fallsmead Way", "cat": "address-street-only", "at": [-77.17007, 39.07357], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery", "top": 5}
+{"q": "1702 Thomas Rd, Fort Washington, MD 20744, USA", "cat": "address-google", "at": [-76.97818, 38.73853], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "4105 Roanoke Road, Hyattsville", "cat": "address", "at": [-76.94761, 38.96537], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "17587 timberleigh way woodbine md 21797", "cat": "address-typed", "at": [-77.12615, 39.30177], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "855 Ocean Parkway", "cat": "address-street-only", "at": [-75.15412, 38.38243], "km": 0.3, "src": "openaddresses-md", "county": "Worcester", "top": 5}
+{"q": "15200 Plane Tree Court, Bowie, MD 20721, USA", "cat": "address-google", "at": [-76.7423, 38.91425], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "425 Gatewood Ct, Glen Burnie", "cat": "address", "at": [-76.62088, 39.1251], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "7704 georgian drive upper marlboro md 20772", "cat": "address-typed", "at": [-76.83227, 38.78545], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "930 Starr Rd", "cat": "address-street-only", "at": [-76.02738, 38.987], "km": 0.3, "src": "openaddresses-md", "county": "Queen Anne's", "top": 5}
+{"q": "2916 Barclay Rd, Marydel, MD 21649, USA", "cat": "address-google", "at": [-75.80711, 39.13579], "km": 0.3, "src": "openaddresses-md", "county": "Queen Anne's"}
+{"q": "417 W Saratoga St, Baltimore", "cat": "address", "at": [-76.62195, 39.29265], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "5002 69th pl hyattsville md 20784", "cat": "address-typed", "at": [-76.89889, 38.94985], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "1606 Fernwood Drive", "cat": "address-street-only", "at": [-76.83944, 38.86581], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "2841 Gateshead Court, Abingdon, MD 21009, USA", "cat": "address-google", "at": [-76.30049, 39.48218], "km": 0.3, "src": "openaddresses-md", "county": "Harford"}
+{"q": "10551 Catalina Pl, White Plains", "cat": "address", "at": [-76.94906, 38.60232], "km": 0.3, "src": "openaddresses-md", "county": "Charles"}
+{"q": "3 concord pl havre de grace md 21078", "cat": "address-typed", "at": [-76.08391, 39.54349], "km": 0.3, "src": "openaddresses-md", "county": "Harford"}
+{"q": "10008 Clue Dr", "cat": "address-street-only", "at": [-77.12675, 39.02109], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery", "top": 5}
+{"q": "3158 Whiteford Rd, Pylesville, MD 21132, USA", "cat": "address-google", "at": [-76.41619, 39.70132], "km": 0.3, "src": "openaddresses-md", "county": "Harford"}
+{"q": "4035 Wheatland Ct, Hampstead", "cat": "address", "at": [-76.85276, 39.62396], "km": 0.3, "src": "openaddresses-md", "county": "Carroll"}
+{"q": "2054 astilbe way odenton md 21113", "cat": "address-typed", "at": [-76.71061, 39.10026], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "3606 Swann Rd", "cat": "address-street-only", "at": [-76.92048, 38.83927], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "7501 Kenlea Ave, Nottingham, MD 21236, USA", "cat": "address-google", "at": [-76.51041, 39.35691], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "14811 New Windsor Rd, New Windsor", "cat": "address", "at": [-77.14808, 39.49357], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "396 aurora dr millersville md 21108", "cat": "address-typed", "at": [-76.6471, 39.08881], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "2212 Traceys Rd", "cat": "address-street-only", "at": [-76.72691, 39.5701], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "7701 German Hill Rd, Dundalk, MD 21222, USA", "cat": "address-google", "at": [-76.50099, 39.27918], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "106 Locust Dr, Thurmont", "cat": "address", "at": [-77.39674, 39.61973], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "16 transverse ave middle river md 21220", "cat": "address-typed", "at": [-76.46147, 39.34125], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "6413 Camrose Ter", "cat": "address-street-only", "at": [-77.12963, 39.01914], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery", "top": 5}
+{"q": "3470 Highgrove Dr, White Plains, MD 20695, USA", "cat": "address-google", "at": [-77.01899, 38.61416], "km": 0.3, "src": "openaddresses-md", "county": "Charles"}
+{"q": "4517 Thornhurst Dr, Olney", "cat": "address", "at": [-77.0873, 39.15983], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "407 boston ave takoma park md 20912", "cat": "address-typed", "at": [-77.01606, 38.98408], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "13018 Greenmount Avenue", "cat": "address-street-only", "at": [-76.94256, 39.05742], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "3671 Conifer Dr, Reisterstown, MD 21136, USA", "cat": "address-google", "at": [-76.86966, 39.52085], "km": 0.3, "src": "openaddresses-md", "county": "Carroll"}
+{"q": "21 Delta Pl, Indian Head", "cat": "address", "at": [-77.13354, 38.60543], "km": 0.3, "src": "openaddresses-md", "county": "Charles"}
+{"q": "5132 marlin ct waldorf md 20603", "cat": "address-typed", "at": [-76.94489, 38.61348], "km": 0.3, "src": "openaddresses-md", "county": "Charles"}
+{"q": "1802 Arnoldtown Road", "cat": "address-street-only", "at": [-77.608, 39.41391], "km": 0.3, "src": "openaddresses-md", "county": "Frederick", "top": 5}
+{"q": "14727 Rice Rd, Hancock, MD 21750, USA", "cat": "address-google", "at": [-78.27203, 39.71421], "km": 0.3, "src": "openaddresses-md", "county": "Washington"}
+{"q": "675 Warblers Perch Way, Glen Burnie", "cat": "address", "at": [-76.55666, 39.17382], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "615 possum trot way aberdeen md 21001", "cat": "address-typed", "at": [-76.222, 39.49381], "km": 0.3, "src": "openaddresses-md", "county": "Harford"}
+{"q": "113 S Hilltop Rd", "cat": "address-street-only", "at": [-76.75807, 39.26288], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "6105 Colonial Ter, Temple Hills, MD 20748, USA", "cat": "address-google", "at": [-76.92173, 38.80597], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "160 Mayo Rd, Edgewater", "cat": "address", "at": [-76.55703, 38.933], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "9503 saybrook ave silver spring md 20901", "cat": "address-typed", "at": [-77.00914, 39.01063], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "21367 Great Mills Rd", "cat": "address-street-only", "at": [-76.48074, 38.25469], "km": 0.3, "src": "openaddresses-md", "county": "St. Mary's", "top": 5}
+{"q": "6004 Rhode Island Avenue, Riverdale, MD 20737, USA", "cat": "address-google", "at": [-76.93614, 38.96159], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "7 Glazebrook Ct, Gaithersburg", "cat": "address", "at": [-77.24377, 39.13523], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "16636 toms creek church rd emmitsburg md 21727", "cat": "address-typed", "at": [-77.28535, 39.69075], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "41 Roosevelt Avenue", "cat": "address-street-only", "at": [-76.15884, 39.50957], "km": 0.3, "src": "openaddresses-md", "county": "Harford", "top": 5}
+{"q": "520 Crownwood Court, Edgewood, MD 21040, USA", "cat": "address-google", "at": [-76.31076, 39.42], "km": 0.3, "src": "openaddresses-md", "county": "Harford"}
+{"q": "27115 Acorn Dr, Hebron", "cat": "address", "at": [-75.67388, 38.37539], "km": 0.3, "src": "openaddresses-md", "county": "Wicomico"}
+{"q": "102 paul mellon ct waldorf md 20602", "cat": "address-typed", "at": [-76.90495, 38.61509], "km": 0.3, "src": "openaddresses-md", "county": "Charles"}
+{"q": "4102 Woodhaven Ave", "cat": "address-street-only", "at": [-76.68513, 39.3204], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "3707 Gwynn Oak Ave, Gwynn Oak, MD 21207, USA", "cat": "address-google", "at": [-76.69424, 39.33335], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "14215 Cold Harbour Dr, Accokeek", "cat": "address", "at": [-76.97243, 38.69325], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "129 s tartan dr elkton md 21921", "cat": "address-typed", "at": [-75.79314, 39.60722], "km": 0.3, "src": "openaddresses-md", "county": "Cecil"}
+{"q": "806 205th St", "cat": "address-street-only", "at": [-76.54519, 39.14211], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel", "top": 5}
+{"q": "305 3rd St, Baltimore, MD 21206, USA", "cat": "address-google", "at": [-76.52165, 39.35593], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "25810 Baptist Church Rd, Mechanicsville", "cat": "address", "at": [-76.76231, 38.38041], "km": 0.3, "src": "openaddresses-md", "county": "St. Mary's"}
+{"q": "867 lemmon st baltimore md 21201", "cat": "address-typed", "at": [-76.63006, 39.28633], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "4131 Cliffvale Rd", "cat": "address-street-only", "at": [-76.46138, 39.41694], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "16921 Hereford Rd, Monkton, MD 21111, USA", "cat": "address-google", "at": [-76.65531, 39.58893], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "16009 Partell Ct, Bowie", "cat": "address", "at": [-76.72645, 38.9134], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "213 w south st frederick md 21701", "cat": "address-typed", "at": [-77.41549, 39.41128], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "1534 Wadsworth Way", "cat": "address-street-only", "at": [-76.58375, 39.36403], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "1715 Riverside Dr, Salisbury, MD 21801, USA", "cat": "address-google", "at": [-75.62914, 38.33977], "km": 0.3, "src": "openaddresses-md", "county": "Wicomico"}
+{"q": "6221 Verne St, Bethesda", "cat": "address", "at": [-77.1274, 38.97444], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "1136 concordia dr towson md 21286", "cat": "address-typed", "at": [-76.57125, 39.40663], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "5012 Manheim Ave", "cat": "address-street-only", "at": [-76.90427, 39.04329], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "1212 N Calhoun St, Baltimore, MD 21217, USA", "cat": "address-google", "at": [-76.64055, 39.30288], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "5125 Berwyn Road, College Park", "cat": "address", "at": [-76.92384, 38.9922], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "8626 rock oak rd parkville md 21234", "cat": "address-typed", "at": [-76.56017, 39.39599], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "1715 Crestview Dr", "cat": "address-street-only", "at": [-77.18017, 39.06657], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery", "top": 5}
+{"q": "9415 Fendall Ln, Newburg, MD 20664, USA", "cat": "address-google", "at": [-76.98124, 38.37182], "km": 0.3, "src": "openaddresses-md", "county": "Charles"}
+{"q": "8616 Wild Olive Dr, Potomac", "cat": "address", "at": [-77.17711, 39.05463], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "6416 lincoln ct glen burnie md 21061", "cat": "address-typed", "at": [-76.62405, 39.20025], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "11811 Windsor Manor Road", "cat": "address-street-only", "at": [-76.78228, 38.72655], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "8604 Northfields Cir, Lutherville Timonium, MD 21093, USA", "cat": "address-google", "at": [-76.64967, 39.42863], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "13231 Country Ridge Dr, Germantown", "cat": "address", "at": [-77.27142, 39.18502], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "909 n stonestreet ave rockville md 20850", "cat": "address-typed", "at": [-77.15095, 39.09641], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "6203 Flutie Ln", "cat": "address-street-only", "at": [-76.94341, 39.19765], "km": 0.3, "src": "openaddresses-md", "county": "Howard", "top": 5}
+{"q": "10321 Royal Ascot Ct, Ellicott City, MD 21042, USA", "cat": "address-google", "at": [-76.86964, 39.25905], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "119 Old Landing Road, Ocean City", "cat": "address", "at": [-75.06078, 38.41403], "km": 0.3, "src": "openaddresses-md", "county": "Worcester"}
+{"q": "9429 morning walk dr hagerstown md 21740", "cat": "address-typed", "at": [-77.72926, 39.57223], "km": 0.3, "src": "openaddresses-md", "county": "Washington"}
+{"q": "11892 Barley Ct", "cat": "address-street-only", "at": [-77.2537, 39.33846], "km": 0.3, "src": "openaddresses-md", "county": "Frederick", "top": 5}
+{"q": "11101 Teaberry Way Ct, Clinton, MD 20735, USA", "cat": "address-google", "at": [-76.90326, 38.73783], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "7226 Gunpowder Rd, Middle River", "cat": "address", "at": [-76.34952, 39.37298], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "7820 shallowbrook ct severn md 21144", "cat": "address-typed", "at": [-76.68694, 39.13135], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "1320 Church Hill Dr", "cat": "address-street-only", "at": [-76.73662, 39.37371], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "410 Salisbury Rd, Edgewater, MD 21037, USA", "cat": "address-google", "at": [-76.55279, 38.93396], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "3309 Sequoia Ave, Baltimore", "cat": "address", "at": [-76.67016, 39.32892], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "2126 dulaney valley rd lutherville timonium md 21093", "cat": "address-typed", "at": [-76.59478, 39.44797], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "316 Hunters Run Drive", "cat": "address-street-only", "at": [-76.31909, 39.49866], "km": 0.3, "src": "openaddresses-md", "county": "Harford", "top": 5}
+{"q": "11110 Hessong Bridge Rd, Thurmont, MD 21788, USA", "cat": "address-google", "at": [-77.41609, 39.53867], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "143 Cardamon Dr, Edgewater", "cat": "address", "at": [-76.54854, 38.96911], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "45 deep channel drive berlin md 21811", "cat": "address-typed", "at": [-75.11518, 38.32394], "km": 0.3, "src": "openaddresses-md", "county": "Worcester"}
+{"q": "16770 Diggins Rd", "cat": "address-street-only", "at": [-75.83612, 39.0649], "km": 0.3, "src": "openaddresses-md", "county": "Caroline", "top": 5}
+{"q": "9605 Halter Ct, Potomac, MD 20854, USA", "cat": "address-google", "at": [-77.19531, 39.02067], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "5111 Plymouth Rd, Baltimore", "cat": "address", "at": [-76.57147, 39.35273], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "10806 vista rd columbia md 21044", "cat": "address-typed", "at": [-76.88591, 39.18009], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "2512 Little Vista Ter", "cat": "address-street-only", "at": [-77.05276, 39.1615], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery", "top": 5}
+{"q": "6415 Hanover Crossing Way, Hanover, MD 21076, USA", "cat": "address-google", "at": [-76.71769, 39.19606], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "5423 Old Frederick Rd, Baltimore", "cat": "address", "at": [-76.72014, 39.28884], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "20237 lea pond pl montgomery village md 20886", "cat": "address-typed", "at": [-77.19088, 39.1885], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "274 Ocean Pkwy", "cat": "address-street-only", "at": [-75.15501, 38.39727], "km": 0.3, "src": "openaddresses-md", "county": "Worcester", "top": 5}
+{"q": "515 Philadelphia Ave, Takoma Park, MD 20912, USA", "cat": "address-google", "at": [-77.01802, 38.98475], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "14241 Secluded Ln, Gaithersburg", "cat": "address", "at": [-77.22091, 39.08953], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "7184 rock hall road rock hall md 21661", "cat": "address-typed", "at": [-76.19713, 39.17579], "km": 0.3, "src": "openaddresses-md", "county": "Kent"}
+{"q": "19700 Gore Mill Rd", "cat": "address-street-only", "at": [-76.72201, 39.66634], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "3400 Ferndale St, Kensington, MD 20895, USA", "cat": "address-google", "at": [-77.06895, 39.02635], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "2966 Southwestern Ave, Manchester", "cat": "address", "at": [-76.89064, 39.64906], "km": 0.3, "src": "openaddresses-md", "county": "Carroll"}
+{"q": "12009 livingston st silver spring md 20902", "cat": "address-typed", "at": [-77.06281, 39.05238], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "4207 Groveland Ave", "cat": "address-street-only", "at": [-76.69066, 39.34051], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "201 South Heron Drive, Unit 1B, Ocean City, MD 21842, USA", "cat": "address-google", "at": [-75.06148, 38.42453], "km": 0.3, "src": "openaddresses-md", "county": "Worcester"}
+{"q": "2205 Philadelphia Avenue, Ocean City", "cat": "address", "at": [-75.07961, 38.35326], "km": 0.3, "src": "openaddresses-md", "county": "Worcester"}
+{"q": "2417 e eager st baltimore md 21205", "cat": "address-typed", "at": [-76.58341, 39.30168], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "5323 Patterson Rd", "cat": "address-street-only", "at": [-76.49108, 39.49962], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "217 Wall St, Salisbury, MD 21804, USA", "cat": "address-google", "at": [-75.56516, 38.40576], "km": 0.3, "src": "openaddresses-md", "county": "Wicomico"}
+{"q": "8229 Old Hagerstown Road, Middletown", "cat": "address", "at": [-77.56007, 39.46049], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "1521 appleton st baltimore md 21217", "cat": "address-typed", "at": [-76.64858, 39.30587], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "106 Poplar Lane", "cat": "address-street-only", "at": [-75.054, 38.44104], "km": 0.3, "src": "openaddresses-md", "county": "Worcester", "top": 5}
+{"q": "1321 Riverside Pkwy, Belcamp, MD 21017, USA", "cat": "address-google", "at": [-76.2476, 39.47983], "km": 0.3, "src": "openaddresses-md", "county": "Harford"}
+{"q": "3407 Ryon Ct, Waldorf", "cat": "address", "at": [-76.89305, 38.61921], "km": 0.3, "src": "openaddresses-md", "county": "Charles"}
+{"q": "2601 butler rd reisterstown md 21136", "cat": "address-typed", "at": [-76.7373, 39.52606], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "13100 Williamfield Dr", "cat": "address-street-only", "at": [-76.96619, 39.27685], "km": 0.3, "src": "openaddresses-md", "county": "Howard", "top": 5}
+{"q": "3500 Princess Caroline Court, District Heights, MD 20747, USA", "cat": "address-google", "at": [-76.91165, 38.8419], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "1235 Valley Leaf Ct, Edgewood", "cat": "address", "at": [-76.32607, 39.42926], "km": 0.3, "src": "openaddresses-md", "county": "Harford"}
+{"q": "5012 redhorse ct waldorf md 20603", "cat": "address-typed", "at": [-76.94693, 38.60797], "km": 0.3, "src": "openaddresses-md", "county": "Charles"}
+{"q": "1214 Durham Drive", "cat": "address-street-only", "at": [-76.74102, 38.90741], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "24745 Porters Grove Rd, Worton, MD 21678, USA", "cat": "address-google", "at": [-76.11124, 39.26509], "km": 0.3, "src": "openaddresses-md", "county": "Kent"}
+{"q": "4230 Shelton Dr, Pomfret", "cat": "address", "at": [-76.98606, 38.59363], "km": 0.3, "src": "openaddresses-md", "county": "Charles"}
+{"q": "12 52nd street ocean city md 21842", "cat": "address-typed", "at": [-75.06834, 38.37707], "km": 0.3, "src": "openaddresses-md", "county": "Worcester"}
+{"q": "29345 Fourth Street", "cat": "address-street-only", "at": [-76.05849, 38.75126], "km": 0.3, "src": "openaddresses-md", "county": "Talbot", "top": 5}
+{"q": "14050 Monticello Dr, Cooksville, MD 21723, USA", "cat": "address-google", "at": [-76.99662, 39.32435], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "213 Saint Helena Ave, Dundalk", "cat": "address", "at": [-76.52786, 39.25982], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "8420 cattail way brandywine md 20613", "cat": "address-typed", "at": [-76.86191, 38.69976], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "4044 Trebor Court", "cat": "address-street-only", "at": [-76.50026, 39.62462], "km": 0.3, "src": "openaddresses-md", "county": "Harford", "top": 5}
+{"q": "517 Kent Oaks Way, Gaithersburg, MD 20878, USA", "cat": "address-google", "at": [-77.24635, 39.11931], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "14304 Autumn Gold Rd, Boyds", "cat": "address", "at": [-77.30149, 39.16621], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "577 laurens st baltimore md 21217", "cat": "address-typed", "at": [-76.63507, 39.3045], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "6571 Ronald Road", "cat": "address-street-only", "at": [-76.89329, 38.87204], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "1900 Cecil Ave, Baltimore, MD 21218, USA", "cat": "address-google", "at": [-76.60547, 39.31209], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "9511 Thornhill Rd, Silver Spring", "cat": "address", "at": [-77.01807, 39.01149], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "2014 guy way dundalk md 21222", "cat": "address-typed", "at": [-76.49177, 39.26018], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "23520 Kingston Creek Rd", "cat": "address-street-only", "at": [-76.49825, 38.31294], "km": 0.3, "src": "openaddresses-md", "county": "St. Mary's", "top": 5}
+{"q": "2102 Ravenswood Street, Hyattsville, MD 20782, USA", "cat": "address-google", "at": [-76.97576, 38.96867], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "104 Tobias Run, Middletown", "cat": "address", "at": [-77.5261, 39.43567], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "983 w benning rd galesville md 20765", "cat": "address-typed", "at": [-76.54544, 38.84591], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "32 Old Dominion Ct", "cat": "address-street-only", "at": [-76.73166, 39.25264], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "10162 Placid Lake Ct, Columbia, MD 21044, USA", "cat": "address-google", "at": [-76.86245, 39.22038], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "7502 Citadel Drive, College Park", "cat": "address", "at": [-76.91308, 38.98296], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "12719 cricket song way brandywine md 20613", "cat": "address-typed", "at": [-76.88507, 38.71746], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "469 Glen Mar Rd", "cat": "address-street-only", "at": [-76.63228, 39.13495], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel", "top": 5}
+{"q": "9502 Harbor Lights Dr, Berlin, MD 21811, USA", "cat": "address-google", "at": [-75.11687, 38.31665], "km": 0.3, "src": "openaddresses-md", "county": "Worcester"}
+{"q": "15216 Ganley Rd, Boyds", "cat": "address", "at": [-77.31652, 39.19141], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "11401 keymar rd woodsboro md 21798", "cat": "address-typed", "at": [-77.23457, 39.54759], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "3021 Liberty Pkwy", "cat": "address-street-only", "at": [-76.51512, 39.25472], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "3038 Essex Rd, Gwynn Oak, MD 21207, USA", "cat": "address-google", "at": [-76.73155, 39.33191], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "8469 Allsworth Ct, Fort Meade", "cat": "address", "at": [-76.76018, 39.1208], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "2918 freeway halethorpe md 21227", "cat": "address-typed", "at": [-76.65026, 39.2408], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "20704 Tenby Dr", "cat": "address-street-only", "at": [-76.45385, 38.23435], "km": 0.3, "src": "openaddresses-md", "county": "St. Mary's", "top": 5}
+{"q": "9104 Alcona Street, Lanham, MD 20706, USA", "cat": "address-google", "at": [-76.85745, 38.95719], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "9808 Glen View Dr, Clinton", "cat": "address", "at": [-76.92516, 38.75441], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "742 nottingham drive aberdeen md 21001", "cat": "address-typed", "at": [-76.17894, 39.49952], "km": 0.3, "src": "openaddresses-md", "county": "Harford"}
+{"q": "11909 Orvis Way", "cat": "address-street-only", "at": [-76.85172, 39.05328], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "6201 Lakemont Ct, Catonsville, MD 21228, USA", "cat": "address-google", "at": [-76.7389, 39.29762], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "3100 Glendale Ave, Baltimore", "cat": "address", "at": [-76.54407, 39.37005], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "3714 buffalo rd new windsor md 21776", "cat": "address-typed", "at": [-77.11724, 39.47244], "km": 0.3, "src": "openaddresses-md", "county": "Carroll"}
+{"q": "120 N Kossuth St", "cat": "address-street-only", "at": [-76.67309, 39.28885], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "7610 Knollwood Rd, Towson, MD 21286, USA", "cat": "address-google", "at": [-76.59474, 39.39239], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "15633 Catoctin Mountain Hwy, Thurmont", "cat": "address", "at": [-77.36956, 39.66258], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "6203 deep earth ln columbia md 21045", "cat": "address-typed", "at": [-76.80938, 39.20244], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "9671 Bergamont Ct", "cat": "address-street-only", "at": [-76.95798, 38.62822], "km": 0.3, "src": "openaddresses-md", "county": "Charles", "top": 5}
+{"q": "124 Philadelphia Road, Joppa, MD 21085, USA", "cat": "address-google", "at": [-76.37436, 39.42717], "km": 0.3, "src": "openaddresses-md", "county": "Harford"}
+{"q": "11509 Taber St, Silver Spring", "cat": "address", "at": [-77.04461, 39.04413], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "6229 white oak dr frederick md 21701", "cat": "address-typed", "at": [-77.32228, 39.40585], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "507 Academy Street", "cat": "address-street-only", "at": [-75.86841, 38.63873], "km": 0.3, "src": "openaddresses-md", "county": "Dorchester", "top": 5}
+{"q": "213 Broad St, Berlin, MD 21811, USA", "cat": "address-google", "at": [-75.22391, 38.32696], "km": 0.3, "src": "openaddresses-md", "county": "Worcester"}
+{"q": "100 Beech View Ct, Towson", "cat": "address", "at": [-76.56756, 39.41482], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "1711 evergreen dr dundalk md 21222", "cat": "address-typed", "at": [-76.48211, 39.2629], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "103 Woodland Rd", "cat": "address-street-only", "at": [-77.19015, 39.14019], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery", "top": 5}
+{"q": "1938 Mountain Ave, Parkville, MD 21234, USA", "cat": "address-google", "at": [-76.54829, 39.40187], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "11638 Leesborough Cir, Silver Spring", "cat": "address", "at": [-77.04919, 39.04505], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "623 tunbridge rd govans md 21212", "cat": "address-typed", "at": [-76.60614, 39.35618], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "1219 Devonshire Dr", "cat": "address-street-only", "at": [-76.98523, 38.79588], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "14366 Dorsey Mill Rd, Glenwood, MD 21738, USA", "cat": "address-google", "at": [-77.0121, 39.26259], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "2206 Jefferson St, Baltimore", "cat": "address", "at": [-76.58624, 39.29671], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "17409 buehler rd olney md 20832", "cat": "address-typed", "at": [-77.0606, 39.14421], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "721 Audrey Ln", "cat": "address-street-only", "at": [-76.99488, 38.81972], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "1407 Putty Hill Ave, Towson, MD 21286, USA", "cat": "address-google", "at": [-76.57746, 39.39256], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "4302 Rustling Leaves Terrace, Bowie", "cat": "address", "at": [-76.70227, 38.94937], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "1707 pebble beach dr bowie md 20721", "cat": "address-typed", "at": [-76.81735, 38.9141], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "3115 Shannon Dr", "cat": "address-street-only", "at": [-76.56587, 39.32442], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "3105 Lynch Rd, Sparrows Point, MD 21219, USA", "cat": "address-google", "at": [-76.44701, 39.24233], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "46055 Sheaffer Ln, Piney Point", "cat": "address", "at": [-76.48318, 38.12297], "km": 0.3, "src": "openaddresses-md", "county": "St. Mary's"}
+{"q": "610 goldsborough ave cambridge md 21613", "cat": "address-typed", "at": [-76.0855, 38.55597], "km": 0.3, "src": "openaddresses-md", "county": "Dorchester"}
+{"q": "1605 Cynthia Court", "cat": "address-street-only", "at": [-76.46108, 39.59946], "km": 0.3, "src": "openaddresses-md", "county": "Harford", "top": 5}
+{"q": "22 Boulder Ct, Cockeysville, MD 21030, USA", "cat": "address-google", "at": [-76.63356, 39.47407], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "4720 Corner Stone Mews, Monrovia", "cat": "address", "at": [-77.28143, 39.36332], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "12814 atherton dr silver spring md 20906", "cat": "address-typed", "at": [-77.07531, 39.06727], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "4 Heathrow Manor Ct", "cat": "address-street-only", "at": [-76.48164, 39.38833], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "14224 Amberleigh Ter, Silver Spring, MD 20905, USA", "cat": "address-google", "at": [-77.00564, 39.08885], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "1705 Dungarvan Court, Bel Air", "cat": "address", "at": [-76.3852, 39.53934], "km": 0.3, "src": "openaddresses-md", "county": "Harford"}
+{"q": "1501 e fort ave baltimore md 21230", "cat": "address-typed", "at": [-76.59386, 39.26885], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "6001 Goodfellow Dr", "cat": "address-street-only", "at": [-76.90451, 38.83263], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "613 Carroll Avenue, Laurel, MD 20707, USA", "cat": "address-google", "at": [-76.85531, 39.10406], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "2519 Markham Lane, Hyattsville", "cat": "address", "at": [-76.87726, 38.92338], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "318 n fulton ave baltimore md 21223", "cat": "address-typed", "at": [-76.64557, 39.29262], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "27612 Wilhelm Rd", "cat": "address-street-only", "at": [-75.74577, 38.87518], "km": 0.3, "src": "openaddresses-md", "county": "Caroline", "top": 5}
+{"q": "7619 Marcy Dr, Glen Burnie, MD 21060, USA", "cat": "address-google", "at": [-76.58988, 39.15376], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "4308 Joplin Dr, Rockville", "cat": "address", "at": [-77.08285, 39.07692], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "6414 harford rd baltimore md 21214", "cat": "address-typed", "at": [-76.55419, 39.36141], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "11507 Bennington Drive", "cat": "address-street-only", "at": [-76.80657, 38.88529], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "457 Mainview Ct, Glen Burnie, MD 21061, USA", "cat": "address-google", "at": [-76.6231, 39.12371], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "5276 Turkey Point Rd, North East", "cat": "address", "at": [-75.99933, 39.46209], "km": 0.3, "src": "openaddresses-md", "county": "Cecil"}
+{"q": "129 n port st baltimore md 21224", "cat": "address-typed", "at": [-76.58259, 39.29389], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "220 Gracecroft Court", "cat": "address-street-only", "at": [-76.11314, 39.55509], "km": 0.3, "src": "openaddresses-md", "county": "Harford", "top": 5}
+{"q": "900 Salisbury Way, Stevensville, MD 21666, USA", "cat": "address-google", "at": [-76.34328, 38.96386], "km": 0.3, "src": "openaddresses-md", "county": "Queen Anne's"}
+{"q": "164 Wiltshire Rd, Essex", "cat": "address", "at": [-76.48484, 39.30922], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "284 cedarmere cir owings mills md 21117", "cat": "address-typed", "at": [-76.80815, 39.42983], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "914 Race St", "cat": "address-street-only", "at": [-76.07865, 38.56124], "km": 0.3, "src": "openaddresses-md", "county": "Dorchester", "top": 5}
+{"q": "408 Olympic Ct, Fort Washington, MD 20744, USA", "cat": "address-google", "at": [-76.99709, 38.73524], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "9 W Hill St, Baltimore", "cat": "address", "at": [-76.61523, 39.28084], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "6701 mount vernon ave baltimore md 21215", "cat": "address-typed", "at": [-76.71439, 39.35178], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "110 Westgate Way", "cat": "address-street-only", "at": [-76.83263, 39.47526], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "14908 Falconwood Dr, Burtonsville, MD 20866, USA", "cat": "address-google", "at": [-76.92314, 39.1007], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "11753 Gainsborough Rd, Potomac", "cat": "address", "at": [-77.15692, 39.04871], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "5711 s marwood blvd upper marlboro md 20772", "cat": "address-typed", "at": [-76.83571, 38.81119], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "6522 Nightingale Ct", "cat": "address-street-only", "at": [-77.3043, 39.41361], "km": 0.3, "src": "openaddresses-md", "county": "Frederick", "top": 5}
+{"q": "9244 Throgmorton Rd, Parkville, MD 21234, USA", "cat": "address-google", "at": [-76.52375, 39.40389], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "10521 Lenhart Road, Frederick", "cat": "address", "at": [-77.38797, 39.52326], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "8619 trumps hill rd upper marlboro md 20772", "cat": "address-typed", "at": [-76.79587, 38.77276], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "1337 Greyswood Rd", "cat": "address-street-only", "at": [-76.70237, 39.06905], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel", "top": 5}
+{"q": "20632 Laurel Ct, Leonardtown, MD 20650, USA", "cat": "address-google", "at": [-76.55937, 38.23255], "km": 0.3, "src": "openaddresses-md", "county": "St. Mary's"}
+{"q": "906 Forest Dr S, Oxon Hill", "cat": "address", "at": [-76.99353, 38.78964], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "6519 horseshoe road clinton md 20735", "cat": "address-typed", "at": [-76.89298, 38.76315], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "409 Venable Ave", "cat": "address-street-only", "at": [-76.61034, 39.32914], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "206 Sillery Bay Rd, Pasadena, MD 21122, USA", "cat": "address-google", "at": [-76.45752, 39.09786], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "7716 Blueberry Hill Ln, Ellicott City", "cat": "address", "at": [-76.78286, 39.19704], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "43 triple crown dr taneytown md 21787", "cat": "address-typed", "at": [-77.15822, 39.63867], "km": 0.3, "src": "openaddresses-md", "county": "Carroll"}
+{"q": "109 Whittington Ln", "cat": "address-street-only", "at": [-76.19956, 38.95651], "km": 0.3, "src": "openaddresses-md", "county": "Queen Anne's", "top": 5}
+{"q": "133 Warburton Rd, North East, MD 21901, USA", "cat": "address-google", "at": [-75.95006, 39.65527], "km": 0.3, "src": "openaddresses-md", "county": "Cecil"}
+{"q": "1505 Ingram Ter, Silver Spring", "cat": "address", "at": [-77.03361, 39.06748], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "2010 corbett rd monkton md 21111", "cat": "address-typed", "at": [-76.60989, 39.56573], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "5307 West Boniwood Turn", "cat": "address-street-only", "at": [-76.91186, 38.72666], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "5722 Glen Avenue, Lanham, MD 20706, USA", "cat": "address-google", "at": [-76.81757, 38.97144], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "1510 Dellsway Rd, Towson", "cat": "address", "at": [-76.57323, 39.39436], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "6708 danford drive clinton md 20735", "cat": "address-typed", "at": [-76.89276, 38.73527], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "5101 Yorkville Rd", "cat": "address-street-only", "at": [-76.92023, 38.81655], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "2908 Whitney Ave, Baltimore, MD 21215, USA", "cat": "address-google", "at": [-76.6778, 39.35804], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "7060 Wood Glen Dr, Hughesville", "cat": "address", "at": [-76.76224, 38.51508], "km": 0.3, "src": "openaddresses-md", "county": "Charles"}
+{"q": "6227 6th st chesapeake beach md 20732", "cat": "address-typed", "at": [-76.53419, 38.66441], "km": 0.3, "src": "openaddresses-md", "county": "Calvert"}
+{"q": "104 Creek View Court", "cat": "address-street-only", "at": [-76.38903, 39.62621], "km": 0.3, "src": "openaddresses-md", "county": "Harford", "top": 5}
+{"q": "29717 Lakeview Court, Easton, MD 21601, USA", "cat": "address-google", "at": [-76.04494, 38.77256], "km": 0.3, "src": "openaddresses-md", "county": "Talbot"}
+{"q": "27586 Fairmount Rd, Westover", "cat": "address", "at": [-75.79771, 38.10743], "km": 0.3, "src": "openaddresses-md", "county": "Somerset"}
+{"q": "5910 sneed dr deale md 20751", "cat": "address-typed", "at": [-76.54586, 38.78573], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "9757 Brassie Way", "cat": "address-street-only", "at": [-77.20239, 39.17609], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery", "top": 5}
+{"q": "14318 Rich Branch Dr, Gaithersburg, MD 20878, USA", "cat": "address-google", "at": [-77.23943, 39.09323], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "713 Alvin Ave, Salisbury", "cat": "address", "at": [-75.58528, 38.36576], "km": 0.3, "src": "openaddresses-md", "county": "Wicomico"}
+{"q": "11886 homestead pl waldorf md 20601", "cat": "address-typed", "at": [-76.89883, 38.64389], "km": 0.3, "src": "openaddresses-md", "county": "Charles"}
+{"q": "5263 Kerger Rd", "cat": "address-street-only", "at": [-76.77794, 39.22586], "km": 0.3, "src": "openaddresses-md", "county": "Howard", "top": 5}
+{"q": "2116 Maryland Ave, Baltimore, MD 21218, USA", "cat": "address-google", "at": [-76.61846, 39.31372], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "513 Education Way, Reisterstown", "cat": "address", "at": [-76.83238, 39.45745], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "3322 holly point lane church creek md 21622", "cat": "address-typed", "at": [-76.26994, 38.38041], "km": 0.3, "src": "openaddresses-md", "county": "Dorchester"}
+{"q": "4706 Mary Beth Blvd", "cat": "address-street-only", "at": [-76.92598, 38.74321], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "14432 Stottlemyer Rd, Smithsburg, MD 21783, USA", "cat": "address-google", "at": [-77.50183, 39.62958], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "1203 Pepperwood Springs Way, Bel Air", "cat": "address", "at": [-76.33592, 39.56996], "km": 0.3, "src": "openaddresses-md", "county": "Harford"}
+{"q": "600 n augusta ave baltimore md 21229", "cat": "address-typed", "at": [-76.68524, 39.29416], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "14411 Marine Dr", "cat": "address-street-only", "at": [-77.00909, 39.09215], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery", "top": 5}
+{"q": "3742 Elmley Ave, Baltimore, MD 21213, USA", "cat": "address-google", "at": [-76.56578, 39.31786], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "520 S Duncan St, Baltimore", "cat": "address", "at": [-76.58651, 39.28527], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "500 carlsbad ct halethorpe md 21227", "cat": "address-typed", "at": [-76.65359, 39.23669], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "2 Mulberry Lane", "cat": "address-street-only", "at": [-75.15648, 38.36677], "km": 0.3, "src": "openaddresses-md", "county": "Worcester", "top": 5}
+{"q": "122 E Barney St, Baltimore, MD 21230, USA", "cat": "address-google", "at": [-76.61091, 39.2697], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "501 Bunker Hill Ct, Sykesville", "cat": "address", "at": [-76.97625, 39.37497], "km": 0.3, "src": "openaddresses-md", "county": "Carroll"}
+{"q": "10213 scaggsville rd laurel md 20723", "cat": "address-typed", "at": [-76.86789, 39.13071], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "12902 Wexford Park", "cat": "address-street-only", "at": [-76.96299, 39.20268], "km": 0.3, "src": "openaddresses-md", "county": "Howard", "top": 5}
+{"q": "4600 Oxford St, Garrett Park, MD 20896, USA", "cat": "address-google", "at": [-77.09281, 39.03267], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "14170 Robey Dr, Hughesville", "cat": "address", "at": [-76.81717, 38.5473], "km": 0.3, "src": "openaddresses-md", "county": "Charles"}
+{"q": "221 purlington rd lutherville timonium md 21093", "cat": "address-typed", "at": [-76.60794, 39.43317], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "9801 Old Willow Way", "cat": "address-street-only", "at": [-76.85295, 39.25214], "km": 0.3, "src": "openaddresses-md", "county": "Howard", "top": 5}
+{"q": "11804 Crestwood Turn, Brandywine, MD 20613, USA", "cat": "address-google", "at": [-76.88014, 38.72724], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "9534 Kings Grant Rd, Laurel", "cat": "address", "at": [-76.84066, 39.12798], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "2020 mayberry rd westminster md 21158", "cat": "address-typed", "at": [-77.10689, 39.63065], "km": 0.3, "src": "openaddresses-md", "county": "Carroll"}
+{"q": "7113 Gladebrook Road", "cat": "address-street-only", "at": [-76.88361, 38.71894], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "120 E Sixth St, Frederick, MD 21701, USA", "cat": "address-google", "at": [-77.40738, 39.42126], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "40901 New Market Turner Rd, Mechanicsville", "cat": "address", "at": [-76.68285, 38.43982], "km": 0.3, "src": "openaddresses-md", "county": "St. Mary's"}
+{"q": "12747 hog lot road ridgely md 21660", "cat": "address-typed", "at": [-75.86441, 38.95877], "km": 0.3, "src": "openaddresses-md", "county": "Caroline"}
+{"q": "620 Hillcrest Dr", "cat": "address-street-only", "at": [-75.55003, 38.05831], "km": 0.3, "src": "openaddresses-md", "county": "Worcester", "top": 5}
+{"q": "8101 Grayden Ln, Brandywine, MD 20613, USA", "cat": "address-google", "at": [-76.86711, 38.70303], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "4223 Fowler Ave, Nottingham", "cat": "address", "at": [-76.51572, 39.36541], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "439 burns crossing rd gambrills md 21054", "cat": "address-typed", "at": [-76.67487, 39.0811], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "3433 Branch Avenue", "cat": "address-street-only", "at": [-76.95158, 38.84508], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "1643 Meadowood Court, Edgewood, MD 21040, USA", "cat": "address-google", "at": [-76.31263, 39.42256], "km": 0.3, "src": "openaddresses-md", "county": "Harford"}
+{"q": "2106 Springholly Drive, District Heights", "cat": "address", "at": [-76.90446, 38.8635], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "317 first st annapolis md 21403", "cat": "address-typed", "at": [-76.47857, 38.97554], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "113 W Ostend St", "cat": "address-street-only", "at": [-76.61626, 39.27454], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "6059 Cokesbury Rd, Rhodesdale, MD 21659, USA", "cat": "address-google", "at": [-75.71894, 38.62784], "km": 0.3, "src": "openaddresses-md", "county": "Dorchester"}
+{"q": "2553 Little Vista Ter, Olney", "cat": "address", "at": [-77.05333, 39.16221], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "11008 cross laurel dr germantown md 20876", "cat": "address-typed", "at": [-77.22604, 39.18941], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "806 220th St", "cat": "address-street-only", "at": [-76.54103, 39.13179], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel", "top": 5}
+{"q": "11259B Skilift Ct, Columbia, MD 21044, USA", "cat": "address-google", "at": [-76.88943, 39.21122], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "410 Granville Ct, Havre De Grace", "cat": "address", "at": [-76.13483, 39.54416], "km": 0.3, "src": "openaddresses-md", "county": "Harford"}
+{"q": "501 joppa farm rd joppa md 21085", "cat": "address-typed", "at": [-76.34843, 39.40835], "km": 0.3, "src": "openaddresses-md", "county": "Harford"}
+{"q": "17 Brompton Ct", "cat": "address-street-only", "at": [-75.83687, 39.58979], "km": 0.3, "src": "openaddresses-md", "county": "Cecil", "top": 5}
+{"q": "11503 Vermillion Ridge Dr, Clinton, MD 20735, USA", "cat": "address-google", "at": [-76.96383, 38.73196], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "5100 Crosswood Ave, Baltimore", "cat": "address", "at": [-76.55815, 39.34335], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "8435aa progress dr frederick md 21701", "cat": "address-typed", "at": [-77.37157, 39.43747], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "3189 Ebbtide Drive", "cat": "address-street-only", "at": [-76.27494, 39.43859], "km": 0.3, "src": "openaddresses-md", "county": "Harford", "top": 5}
+{"q": "9701 Tealbriar Dr, Upper Marlboro, MD 20772, USA", "cat": "address-google", "at": [-76.84235, 38.83533], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "605 Whitelock St, Druid", "cat": "address", "at": [-76.62946, 39.31494], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "2023 ray leonard rd hyattsville md 20785", "cat": "address-typed", "at": [-76.86812, 38.91804], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "27950 Substation Road", "cat": "address-street-only", "at": [-75.7343, 38.84555], "km": 0.3, "src": "openaddresses-md", "county": "Caroline", "top": 5}
+{"q": "13611 Oaklands Manor Drive, Laurel, MD 20708, USA", "cat": "address-google", "at": [-76.86182, 39.07702], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "820 Annapolis Rd, Gambrills", "cat": "address", "at": [-76.6639, 39.06418], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "8361 canning ter greenbelt md 20770", "cat": "address-typed", "at": [-76.86175, 38.99096], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "300 Goodwood Gardens", "cat": "address-street-only", "at": [-76.63802, 39.34787], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "45 Alberge Ln, Middle River, MD 21220, USA", "cat": "address-google", "at": [-76.38271, 39.34741], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "3330 Carlisle Dr, Knoxville", "cat": "address", "at": [-77.57789, 39.32865], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "2883 baltimore blvd finksburg md 21048", "cat": "address-typed", "at": [-76.89593, 39.49733], "km": 0.3, "src": "openaddresses-md", "county": "Carroll"}
+{"q": "7911 Mac Arthur Blvd", "cat": "address-street-only", "at": [-77.16195, 38.97499], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery", "top": 5}
+{"q": "616 Stillwater Pl, Bowie, MD 20721, USA", "cat": "address-google", "at": [-76.81236, 38.89895], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "9001 Gue Rd, Damascus", "cat": "address", "at": [-77.18469, 39.30442], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "6314 joe klutsch drive fort washington md 20744", "cat": "address-typed", "at": [-76.95662, 38.80233], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "7911 Race Track Road", "cat": "address-street-only", "at": [-76.74046, 38.99918], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "10556 Jason Ln, Columbia, MD 21044, USA", "cat": "address-google", "at": [-76.87762, 39.22221], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "5813 64th Ave, Riverdale", "cat": "address", "at": [-76.90772, 38.95929], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "2705 farmview drive fallston md 21047", "cat": "address-typed", "at": [-76.46747, 39.54444], "km": 0.3, "src": "openaddresses-md", "county": "Harford"}
+{"q": "4 Oceania Ct", "cat": "address-street-only", "at": [-77.19983, 39.13629], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery", "top": 5}
+{"q": "4109 Shirley Rose Ct, Upper Marlboro, MD 20772, USA", "cat": "address-google", "at": [-76.8538, 38.83307], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "1309 Northview Rd, Baltimore", "cat": "address", "at": [-76.59625, 39.34229], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "820 s meadowview drive chestertown md 21620", "cat": "address-typed", "at": [-76.07503, 39.23121], "km": 0.3, "src": "openaddresses-md", "county": "Kent"}
+{"q": "4613 Briarclift Rd", "cat": "address-street-only", "at": [-76.69749, 39.29913], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "2003 Christian St, Baltimore, MD 21223, USA", "cat": "address-google", "at": [-76.64849, 39.28203], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "6364 Burnt Mountain Path, Columbia", "cat": "address", "at": [-76.80071, 39.19533], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "12050 school street ridgely md 21660", "cat": "address-typed", "at": [-75.88388, 38.93774], "km": 0.3, "src": "openaddresses-md", "county": "Caroline"}
+{"q": "1802 Larkin Place", "cat": "address-street-only", "at": [-76.29505, 39.54131], "km": 0.3, "src": "openaddresses-md", "county": "Harford", "top": 5}
+{"q": "297 W 31st St, Baltimore, MD 21211, USA", "cat": "address-google", "at": [-76.62334, 39.32393], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "8406 Oak Meade Way, Jessup", "cat": "address", "at": [-76.79581, 39.16622], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "8823 church ln randallstown md 21133", "cat": "address-typed", "at": [-76.78854, 39.36773], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "715 Northside Dr", "cat": "address-street-only", "at": [-77.43438, 39.41124], "km": 0.3, "src": "openaddresses-md", "county": "Frederick", "top": 5}
+{"q": "2183 Timothy Dr, Westminster, MD 21157, USA", "cat": "address-google", "at": [-77.07556, 39.47585], "km": 0.3, "src": "openaddresses-md", "county": "Carroll"}
+{"q": "11611 Amherst Ave, Silver Spring", "cat": "address", "at": [-77.04813, 39.04648], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "412 bailey ln salisbury md 21801", "cat": "address-typed", "at": [-75.59617, 38.40073], "km": 0.3, "src": "openaddresses-md", "county": "Wicomico"}
+{"q": "6516 Evensong Mews", "cat": "address-street-only", "at": [-76.90751, 39.19608], "km": 0.3, "src": "openaddresses-md", "county": "Howard", "top": 5}
+{"q": "707 Sewell St, New Market, MD 21774, USA", "cat": "address-google", "at": [-77.26475, 39.38596], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "1220 Caraway Court, Upper Marlboro", "cat": "address", "at": [-76.84529, 38.90599], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "2102 e baltimore st baltimore md 21231", "cat": "address-typed", "at": [-76.58714, 39.29198], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "4901 Heath St", "cat": "address-street-only", "at": [-76.92413, 38.87251], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "2310 E Eager St, Baltimore, MD 21205, USA", "cat": "address-google", "at": [-76.58449, 39.30197], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "5989 2nd St, Deale", "cat": "address", "at": [-76.53669, 38.7835], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "6036 melbourne ave deale md 20751", "cat": "address-typed", "at": [-76.5511, 38.77316], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "6346 Meadowland Dr", "cat": "address-street-only", "at": [-76.61538, 38.75796], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel", "top": 5}
+{"q": "171/2 S Castle St, Baltimore, MD 21231, USA", "cat": "address-google", "at": [-76.58806, 39.29113], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "8816 Gilly Way, Randallstown", "cat": "address", "at": [-76.78733, 39.38235], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "124 e sixth st frederick md 21701", "cat": "address-typed", "at": [-77.40723, 39.42126], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "26195 Chickadee Ln", "cat": "address-street-only", "at": [-76.05809, 39.29812], "km": 0.3, "src": "openaddresses-md", "county": "Kent", "top": 5}
+{"q": "18001 Bentley Rd, Sandy Spring, MD 20860, USA", "cat": "address-google", "at": [-77.02057, 39.15065], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "3471 Manassas Ct, Davidsonville", "cat": "address", "at": [-76.61593, 38.93014], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "2210 historic drive forest hill md 21050", "cat": "address-typed", "at": [-76.36217, 39.57517], "km": 0.3, "src": "openaddresses-md", "county": "Harford"}
+{"q": "11 Walgrove Rd", "cat": "address-street-only", "at": [-76.82112, 39.45483], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "3614 Mahnaz Court, Upper Marlboro, MD 20774, USA", "cat": "address-google", "at": [-76.85289, 38.94071], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "8809 Orchard Rd, Pikesville", "cat": "address", "at": [-76.74308, 39.38802], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "1114 clark ave waldorf md 20602", "cat": "address-typed", "at": [-76.91921, 38.60126], "km": 0.3, "src": "openaddresses-md", "county": "Charles"}
+{"q": "19112 Willow Grove Rd", "cat": "address-street-only", "at": [-77.07723, 39.17014], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery", "top": 5}
+{"q": "1104 Jansen Ave, Capitol Heights, MD 20743, USA", "cat": "address-google", "at": [-76.9231, 38.87435], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "2445 Bear Den Rd, Frederick", "cat": "address", "at": [-77.38675, 39.45136], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "7585 rickenbacker dr gaithersburg md 20879", "cat": "address-typed", "at": [-77.154, 39.17409], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "9200 Avondale Rd", "cat": "address-street-only", "at": [-76.52288, 39.38663], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "5201 Ready Ave, Baltimore, MD 21212, USA", "cat": "address-google", "at": [-76.60774, 39.35305], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "602 Ponderosa Dr, Bel Air", "cat": "address", "at": [-76.35454, 39.51584], "km": 0.3, "src": "openaddresses-md", "county": "Harford"}
+{"q": "4265 cloudberry ct burtonsville md 20866", "cat": "address-typed", "at": [-76.92477, 39.10239], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "5910 Lee Place", "cat": "address-street-only", "at": [-76.91498, 38.90452], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "4010 York Drive, Havre De Grace, MD 21078, USA", "cat": "address-google", "at": [-76.16613, 39.57595], "km": 0.3, "src": "openaddresses-md", "county": "Harford"}
+{"q": "21631 Mount Lena Rd, Boonsboro", "cat": "address", "at": [-77.61447, 39.54988], "km": 0.3, "src": "openaddresses-md", "county": "Washington"}
+{"q": "2904 ulman ave baltimore md 21215", "cat": "address-typed", "at": [-76.66166, 39.32846], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "6 Donalds Lane", "cat": "address-street-only", "at": [-77.16175, 39.37872], "km": 0.3, "src": "openaddresses-md", "county": "Frederick", "top": 5}
+{"q": "2015 Frontier Ct, Fort Washington, MD 20744, USA", "cat": "address-google", "at": [-76.97141, 38.74342], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "10907 Hollaway Dr, Upper Marlboro", "cat": "address", "at": [-76.82297, 38.7601], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "9114 mill branch rd mardela springs md 21837", "cat": "address-typed", "at": [-75.75074, 38.4431], "km": 0.3, "src": "openaddresses-md", "county": "Wicomico"}
+{"q": "13004 Atlantic Ave", "cat": "address-street-only", "at": [-77.11611, 39.07157], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery", "top": 5}
+{"q": "3925 Kenyon Ave, Baltimore, MD 21213, USA", "cat": "address-google", "at": [-76.56203, 39.31674], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "2505 W Woodwell Rd, Dundalk", "cat": "address", "at": [-76.49864, 39.27925], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "4909 grid street bowie md 20720", "cat": "address-typed", "at": [-76.80174, 38.9577], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "2680 Bianci Ave", "cat": "address-street-only", "at": [-76.73405, 39.10387], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel", "top": 5}
+{"q": "11604 Pleasant Meadow Dr, Gaithersburg, MD 20878, USA", "cat": "address-google", "at": [-77.23776, 39.08932], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "3515 Upper Mill Ct, Ellicott City", "cat": "address", "at": [-76.81271, 39.27468], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "10701 admirals lassie lane berlin md 21811", "cat": "address-typed", "at": [-75.1336, 38.3426], "km": 0.3, "src": "openaddresses-md", "county": "Worcester"}
+{"q": "12 Odeon Ct", "cat": "address-street-only", "at": [-76.52547, 39.40403], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "5977 Elk Forest Ct, Elkridge, MD 21075, USA", "cat": "address-google", "at": [-76.71358, 39.20906], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "7535 Ritchie Hwy, Glen Burnie", "cat": "address", "at": [-76.61938, 39.16004], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "3701 europe lane bowie md 20716", "cat": "address-typed", "at": [-76.72134, 38.94064], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "407 Signal Court", "cat": "address-street-only", "at": [-76.35506, 39.54395], "km": 0.3, "src": "openaddresses-md", "county": "Harford", "top": 5}
+{"q": "355 Fellowship Cir, Gaithersburg, MD 20877, USA", "cat": "address-google", "at": [-77.19476, 39.15183], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "1010 Tallwood Rd, Annapolis", "cat": "address", "at": [-76.48074, 38.95215], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "7009 fresno st capitol heights md 20743", "cat": "address-typed", "at": [-76.90286, 38.89758], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "1444 Decatur St", "cat": "address-street-only", "at": [-76.59489, 39.27006], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "11 W Eager St, Baltimore, MD 21201, USA", "cat": "address-google", "at": [-76.61682, 39.30085], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "7427 Sahaj St, Elkridge", "cat": "address", "at": [-76.72471, 39.21127], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "325 dorchester ave cambridge md 21613", "cat": "address-typed", "at": [-76.06773, 38.56531], "km": 0.3, "src": "openaddresses-md", "county": "Dorchester"}
+{"q": "12832 Highland Rd", "cat": "address-street-only", "at": [-76.95808, 39.18029], "km": 0.3, "src": "openaddresses-md", "county": "Howard", "top": 5}
+{"q": "5454 Deale Churchton Rd, Churchton, MD 20733, USA", "cat": "address-google", "at": [-76.53826, 38.80544], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "1706 N Harbor Dr, Saint Leonard", "cat": "address", "at": [-76.47369, 38.46325], "km": 0.3, "src": "openaddresses-md", "county": "Calvert"}
+{"q": "1 edge hill rd sherwood forest md 21405", "cat": "address-typed", "at": [-76.54354, 39.02978], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "12109 Sugar Mill Cir", "cat": "address-street-only", "at": [-76.37967, 39.35105], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "5557 N Annapolis Dr, Mount Airy, MD 21771, USA", "cat": "address-google", "at": [-77.17447, 39.38598], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "507 Telegraph Rd, Rising Sun", "cat": "address", "at": [-76.04125, 39.70183], "km": 0.3, "src": "openaddresses-md", "county": "Cecil"}
+{"q": "1403 love point rd stevensville md 21666", "cat": "address-typed", "at": [-76.31218, 39.00739], "km": 0.3, "src": "openaddresses-md", "county": "Queen Anne's"}
+{"q": "250 Hager St", "cat": "address-street-only", "at": [-77.71694, 39.63493], "km": 0.3, "src": "openaddresses-md", "county": "Washington", "top": 5}
+{"q": "5001 The Alameda, Northwood, MD 21239, USA", "cat": "address-google", "at": [-76.599, 39.34744], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "411 N Stonestreet Ave, Rockville", "cat": "address", "at": [-77.14818, 39.08964], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "1706 chilton st baltimore md 21218", "cat": "address-typed", "at": [-76.59171, 39.3277], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "8 Merino Ct", "cat": "address-street-only", "at": [-76.79645, 39.45566], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "1871 Lynnfield Dr, Annapolis, MD 21401, USA", "cat": "address-google", "at": [-76.55428, 39.00294], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "24149 Preakness Dr, Damascus", "cat": "address", "at": [-77.22156, 39.25482], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "15 chalmers ave glen burnie md 21061", "cat": "address-typed", "at": [-76.64039, 39.1873], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "6855 Girard Pl", "cat": "address-street-only", "at": [-77.07465, 38.6204], "km": 0.3, "src": "openaddresses-md", "county": "Charles", "top": 5}
+{"q": "144 N Kenwood Ave, Baltimore, MD 21224, USA", "cat": "address-google", "at": [-76.57794, 39.29422], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "3858 Bonnie Ct, Chesapeake Beach", "cat": "address", "at": [-76.54137, 38.67643], "km": 0.3, "src": "openaddresses-md", "county": "Calvert"}
+{"q": "9037 chesley knoll ct gaithersburg md 20879", "cat": "address-typed", "at": [-77.1855, 39.18082], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "14123 London Ln", "cat": "address-street-only", "at": [-77.08055, 39.09007], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery", "top": 5}
+{"q": "3850 Foxburrow Pl, Pomfret, MD 20675, USA", "cat": "address-google", "at": [-77.03531, 38.59275], "km": 0.3, "src": "openaddresses-md", "county": "Charles"}
+{"q": "3789 Queen Anne Bridge Rd, Davidsonville", "cat": "address", "at": [-76.65252, 38.9034], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "9228 fowler ln lanham md 20706", "cat": "address-typed", "at": [-76.85025, 38.95657], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "5800 Sixes Rd", "cat": "address-street-only", "at": [-76.64374, 38.5054], "km": 0.3, "src": "openaddresses-md", "county": "Calvert", "top": 5}
+{"q": "2647 Winter Morning Way, Olney, MD 20832, USA", "cat": "address-google", "at": [-77.05505, 39.14109], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "6682 Eames Way, Bethesda", "cat": "address", "at": [-77.13784, 39.02652], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "815 oak hill ave hagerstown md 21742", "cat": "address-typed", "at": [-77.71228, 39.65273], "km": 0.3, "src": "openaddresses-md", "county": "Washington"}
+{"q": "314 Crosby Rd", "cat": "address-street-only", "at": [-76.76284, 39.30083], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "2570 Gulfstream Boulevard, Cambridge, MD 21613, USA", "cat": "address-google", "at": [-76.07835, 38.54301], "km": 0.3, "src": "openaddresses-md", "county": "Dorchester"}
+{"q": "1307 Autumn Brook Ave, Silver Spring", "cat": "address", "at": [-77.03016, 39.07491], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "1282 fenwick garth arnold md 21012", "cat": "address-typed", "at": [-76.53005, 39.03502], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "519 Brunswick St", "cat": "address-street-only", "at": [-77.63377, 39.31519], "km": 0.3, "src": "openaddresses-md", "county": "Frederick", "top": 5}
+{"q": "231 N Kent St, Chestertown, MD 21620, USA", "cat": "address-google", "at": [-76.06751, 39.21277], "km": 0.3, "src": "openaddresses-md", "county": "Kent"}
+{"q": "1007 N Rosedale St, Baltimore", "cat": "address", "at": [-76.66783, 39.29966], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "11706 teri lynn dr fulton md 20759", "cat": "address-typed", "at": [-76.9184, 39.16715], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "819 High Street", "cat": "address-street-only", "at": [-76.07649, 39.21568], "km": 0.3, "src": "openaddresses-md", "county": "Kent", "top": 5}
+{"q": "12413 Littleton St, Silver Spring, MD 20906, USA", "cat": "address-google", "at": [-77.08332, 39.05957], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "32 Beman Woods Ct, Potomac", "cat": "address", "at": [-77.19558, 38.99042], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "2008 girard ave baltimore md 21211", "cat": "address-typed", "at": [-76.64777, 39.3333], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "2043 Blue Anchor Ct", "cat": "address-street-only", "at": [-76.89125, 38.60228], "km": 0.3, "src": "openaddresses-md", "county": "Charles", "top": 5}
+{"q": "235 Fountain Ln, Saint Leonard, MD 20685, USA", "cat": "address-google", "at": [-76.50302, 38.46509], "km": 0.3, "src": "openaddresses-md", "county": "Calvert"}
+{"q": "6604 Landon Ln, Bethesda", "cat": "address", "at": [-77.13162, 38.98377], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "204 vaughn avenue greensboro md 21639", "cat": "address-typed", "at": [-75.8054, 38.97952], "km": 0.3, "src": "openaddresses-md", "county": "Caroline"}
+{"q": "801 Woodbourne Ave", "cat": "address-street-only", "at": [-76.60431, 39.35441], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "738 Darlow Dr, Annapolis, MD 21409, USA", "cat": "address-google", "at": [-76.45877, 39.03777], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "600 E 37th St, Baltimore", "cat": "address", "at": [-76.60746, 39.33382], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "12511 eagle view way germantown md 20876", "cat": "address-typed", "at": [-77.25725, 39.20696], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "5006 Keystone Ave", "cat": "address-street-only", "at": [-77.10335, 38.99205], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery", "top": 5}
+{"q": "5115 Maiden Forest Rd, Rhodesdale, MD 21659, USA", "cat": "address-google", "at": [-75.87859, 38.53243], "km": 0.3, "src": "openaddresses-md", "county": "Dorchester"}
+{"q": "8162 Glen Gary Rd, Towson", "cat": "address", "at": [-76.5731, 39.38723], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "14038 blairs valley rd clear spring md 21722", "cat": "address-typed", "at": [-77.94209, 39.70149], "km": 0.3, "src": "openaddresses-md", "county": "Washington"}
+{"q": "7847 Abbott Dr", "cat": "address-street-only", "at": [-77.74857, 39.53016], "km": 0.3, "src": "openaddresses-md", "county": "Washington", "top": 5}
+{"q": "3226 W Garrison Ave, Arlington, MD 21215, USA", "cat": "address-google", "at": [-76.67468, 39.34707], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "1703 Yale Pl, Rockville", "cat": "address", "at": [-77.16186, 39.10331], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "6415 wilson ln bethesda md 20817", "cat": "address-typed", "at": [-77.13106, 38.98755], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "44 Madison Ave", "cat": "address-street-only", "at": [-77.73091, 39.64505], "km": 0.3, "src": "openaddresses-md", "county": "Washington", "top": 5}
+{"q": "13603 Vincent Way, Bowie, MD 20715, USA", "cat": "address-google", "at": [-76.76892, 38.98797], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "1542 Grant Road, Stockton", "cat": "address", "at": [-75.4158, 38.05494], "km": 0.3, "src": "openaddresses-md", "county": "Worcester"}
+{"q": "5611 ager rd hyattsville md 20782", "cat": "address-typed", "at": [-76.96676, 38.95761], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "7720 Old Alexandria Ferry Road", "cat": "address-street-only", "at": [-76.87162, 38.77905], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "4 Grason Ct, Rockville, MD 20850, USA", "cat": "address-google", "at": [-77.16194, 39.09445], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "7215 Kent Town Dr, Hyattsville", "cat": "address", "at": [-76.88156, 38.92205], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "26949 johnson creek road crisfield md 21817", "cat": "address-typed", "at": [-75.8221, 37.9732], "km": 0.3, "src": "openaddresses-md", "county": "Somerset"}
+{"q": "1825 N Smallwood St", "cat": "address-street-only", "at": [-76.65251, 39.30936], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "623 Sprintsail Way, Oxon Hill, MD 20745, USA", "cat": "address-google", "at": [-77.01022, 38.7791], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "3529 Gough St, Baltimore", "cat": "address", "at": [-76.56746, 39.28848], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "5050 crosby road rock hall md 21661", "cat": "address-typed", "at": [-76.19555, 39.11719], "km": 0.3, "src": "openaddresses-md", "county": "Kent"}
+{"q": "1012 E 20th St", "cat": "address-street-only", "at": [-76.6048, 39.31288], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "2042 Gough St, Baltimore, MD 21231, USA", "cat": "address-google", "at": [-76.58738, 39.28805], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "21124 Texas Avenue, Chestertown", "cat": "address", "at": [-76.23976, 39.22261], "km": 0.3, "src": "openaddresses-md", "county": "Kent"}
+{"q": "8246 glenmar rd ellicott city md 21043", "cat": "address-typed", "at": [-76.7935, 39.22588], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "225 Barstow Rd", "cat": "address-street-only", "at": [-76.62235, 38.52826], "km": 0.3, "src": "openaddresses-md", "county": "Calvert", "top": 5}
+{"q": "6 W East St, Delmar, MD 21875, USA", "cat": "address-google", "at": [-75.57905, 38.45489], "km": 0.3, "src": "openaddresses-md", "county": "Wicomico"}
+{"q": "7800 Goldfield Ct, Clinton", "cat": "address", "at": [-76.87098, 38.76321], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "5 pickford ct towson md 21286", "cat": "address-typed", "at": [-76.55753, 39.42122], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "2001 Cassidy Ct", "cat": "address-street-only", "at": [-77.53405, 39.28226], "km": 0.3, "src": "openaddresses-md", "county": "Frederick", "top": 5}
+{"q": "424 S Chapel St, Baltimore, MD 21231, USA", "cat": "address-google", "at": [-76.58955, 39.28611], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "216 W Deer Park Rd, Gaithersburg", "cat": "address", "at": [-77.20375, 39.13283], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "4126 dutch mill rd randallstown md 21133", "cat": "address-typed", "at": [-76.77075, 39.37943], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "2635 Evergreen Rd", "cat": "address-street-only", "at": [-76.70066, 39.03373], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel", "top": 5}
+{"q": "38 Liberty Street, Aberdeen, MD 21001, USA", "cat": "address-google", "at": [-76.15798, 39.50215], "km": 0.3, "src": "openaddresses-md", "county": "Harford"}
+{"q": "8857 Mapleville Rd, Mount Airy", "cat": "address", "at": [-77.20322, 39.47838], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "6409 northam road temple hills md 20748", "cat": "address-typed", "at": [-76.92111, 38.79815], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "601 S East Ave", "cat": "address-street-only", "at": [-76.57122, 39.28512], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "1410 Meadowsweet Dr, Sandy Spring, MD 20860, USA", "cat": "address-google", "at": [-77.03182, 39.15145], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "3714 Lyndale Ave, Baltimore", "cat": "address", "at": [-76.56658, 39.31701], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "3458 dolfield ave arlington md 21215", "cat": "address-typed", "at": [-76.6722, 39.33287], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "18100 Breann Court", "cat": "address-street-only", "at": [-77.03331, 38.63623], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "8843 Baltimore St, Savage, MD 20763, USA", "cat": "address-google", "at": [-76.81944, 39.13753], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "28408 Clarksburg Rd, Damascus", "cat": "address", "at": [-77.23127, 39.32289], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "11069 knife box road denton md 21629", "cat": "address-typed", "at": [-75.73996, 38.91051], "km": 0.3, "src": "openaddresses-md", "county": "Caroline"}
+{"q": "16513 Raven Rock Rd", "cat": "address-street-only", "at": [-77.49308, 39.68719], "km": 0.3, "src": "openaddresses-md", "county": "Frederick", "top": 5}
+{"q": "406 Colleen Garden Ln, Severna Park, MD 21146, USA", "cat": "address-google", "at": [-76.57118, 39.08078], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "8405 Montpelier Drive, Laurel", "cat": "address", "at": [-76.86033, 39.0632], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "101 short st gaithersburg md 20878", "cat": "address-typed", "at": [-77.23084, 39.11198], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "6441 Lochridge Rd", "cat": "address-street-only", "at": [-76.89329, 39.1936], "km": 0.3, "src": "openaddresses-md", "county": "Howard", "top": 5}
+{"q": "12914 Vicar Woods Ln, Bowie, MD 20720, USA", "cat": "address-google", "at": [-76.78033, 38.97216], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "11508 Dellwyn Dr, Hagerstown", "cat": "address", "at": [-77.75341, 39.62908], "km": 0.3, "src": "openaddresses-md", "county": "Washington"}
+{"q": "6309 marietta ave baltimore md 21214", "cat": "address-typed", "at": [-76.56159, 39.36223], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "108 S Addison St", "cat": "address-street-only", "at": [-76.64605, 39.28579], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "7844 Oakdale Ave, Rosedale, MD 21237, USA", "cat": "address-google", "at": [-76.51283, 39.30888], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "4243 Butler Rd, Reisterstown", "cat": "address", "at": [-76.79931, 39.48322], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "921 opus ave capitol heights md 20743", "cat": "address-typed", "at": [-76.91816, 38.87622], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "2414 Smith Ave", "cat": "address-street-only", "at": [-76.65308, 39.25245], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "5708 Newton Street, Hyattsville, MD 20784, USA", "cat": "address-google", "at": [-76.91953, 38.93524], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "1739 Batts Neck Rd, Stevensville", "cat": "address", "at": [-76.35305, 38.93792], "km": 0.3, "src": "openaddresses-md", "county": "Queen Anne's"}
+{"q": "1307 arvon trail frederick md 21702", "cat": "address-typed", "at": [-77.45891, 39.44285], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "2221 Forest Glade Ln", "cat": "address-street-only", "at": [-76.95064, 38.85921], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "2236 Community Dr, Waldorf, MD 20601, USA", "cat": "address-google", "at": [-76.94749, 38.65326], "km": 0.3, "src": "openaddresses-md", "county": "Charles"}
+{"q": "813 Saint Paul St, Baltimore", "cat": "address", "at": [-76.61382, 39.29922], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "326 rambling ridge ct pasadena md 21122", "cat": "address-typed", "at": [-76.55873, 39.13372], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "14820 Saint Paul Rd", "cat": "address-street-only", "at": [-77.87655, 39.71999], "km": 0.3, "src": "openaddresses-md", "county": "Washington", "top": 5}
+{"q": "6526 Baltimore Ave, Baltimore, MD 21222, USA", "cat": "address-google", "at": [-76.53058, 39.25848], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "22 W Fourth St, Frederick", "cat": "address", "at": [-77.41154, 39.41889], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "8117 hackamore dr potomac md 20854", "cat": "address-typed", "at": [-77.21682, 38.99173], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "303 Poplar Ave", "cat": "address-street-only", "at": [-76.50968, 38.87836], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel", "top": 5}
+{"q": "9827 Liberty Rd, Frederick, MD 21701, USA", "cat": "address-google", "at": [-77.31853, 39.45325], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "21510 Kelso Dr, Hagerstown", "cat": "address", "at": [-77.61996, 39.69851], "km": 0.3, "src": "openaddresses-md", "county": "Washington"}
+{"q": "5828 augustine ave elkridge md 21075", "cat": "address-typed", "at": [-76.71821, 39.21135], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "121 S Schroeder St", "cat": "address-street-only", "at": [-76.63339, 39.28609], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "3382 Basford Rd, Frederick, MD 21703, USA", "cat": "address-google", "at": [-77.51766, 39.32874], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "2308 Reckord Road, Joppa", "cat": "address", "at": [-76.38487, 39.48326], "km": 0.3, "src": "openaddresses-md", "county": "Harford"}
+{"q": "10401 lowmoor court lanham md 20706", "cat": "address-typed", "at": [-76.82568, 38.98026], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "2600 Monkton Rd", "cat": "address-street-only", "at": [-76.58793, 39.56829], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "2404 Dargan Rd, Sharpsburg, MD 21782, USA", "cat": "address-google", "at": [-77.73235, 39.38019], "km": 0.3, "src": "openaddresses-md", "county": "Washington"}
+{"q": "9714 Sheet Court, Cheltenham", "cat": "address", "at": [-76.8379, 38.74576], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "5812 ottawa st oxon hill md 20745", "cat": "address-typed", "at": [-76.99466, 38.8091], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "12 Primrose Ct", "cat": "address-street-only", "at": [-76.51498, 39.38793], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "3831 Font Hill Dr, Ellicott City, MD 21042, USA", "cat": "address-google", "at": [-76.85707, 39.26368], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "1622 Harkins Rd, Pylesville", "cat": "address", "at": [-76.45439, 39.69749], "km": 0.3, "src": "openaddresses-md", "county": "Harford"}
+{"q": "7827 e baltimore st highlandtown md 21224", "cat": "address-typed", "at": [-76.51732, 39.29795], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "9703 New Orchard Dr", "cat": "address-street-only", "at": [-76.83878, 38.87606], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "1406 Albert Dr, Bowie, MD 20721, USA", "cat": "address-google", "at": [-76.80411, 38.90867], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "20915 Big Woods Rd, Dickerson", "cat": "address", "at": [-77.40518, 39.19909], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "3001 west avenue district heights md 20747", "cat": "address-typed", "at": [-76.91157, 38.8483], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "820 Abel Ave", "cat": "address-street-only", "at": [-76.92467, 38.8802], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "460 Grasmere Ln, Aberdeen, MD 21001, USA", "cat": "address-google", "at": [-76.16544, 39.53033], "km": 0.3, "src": "openaddresses-md", "county": "Harford"}
+{"q": "1524 Riverside Ave, Baltimore", "cat": "address", "at": [-76.60841, 39.27212], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "1859 brookside dr edgewood md 21040", "cat": "address-typed", "at": [-76.31377, 39.43264], "km": 0.3, "src": "openaddresses-md", "county": "Harford"}
+{"q": "809 Pinnacle Dr", "cat": "address-street-only", "at": [-76.68192, 39.21212], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel", "top": 5}
+{"q": "7336 Hargrove Ct, Glen Burnie, MD 21060, USA", "cat": "address-google", "at": [-76.56247, 39.18822], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "1042 Placid Ct, Arnold", "cat": "address", "at": [-76.47505, 39.05288], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "1903 tuckerman st hyattsville md 20782", "cat": "address-typed", "at": [-76.97932, 38.96896], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "4107 Celtic Way", "cat": "address-street-only", "at": [-77.33802, 39.34517], "km": 0.3, "src": "openaddresses-md", "county": "Frederick", "top": 5}
+{"q": "4603 Margie Court, Lanham, MD 20706, USA", "cat": "address-google", "at": [-76.84411, 38.95326], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "23451 Sugar Pine Ln, California", "cat": "address", "at": [-76.53544, 38.30785], "km": 0.3, "src": "openaddresses-md", "county": "St. Mary's"}
+{"q": "2254 towler st rockville md 20852", "cat": "address-typed", "at": [-77.1539, 39.06499], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "1735 Appleton St", "cat": "address-street-only", "at": [-76.64877, 39.30862], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "1453 Woodall St, Baltimore, MD 21230, USA", "cat": "address-google", "at": [-76.59831, 39.27138], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "14514 Owings Ave, Brandywine", "cat": "address", "at": [-76.87641, 38.69838], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "2220 pelham ave baltimore md 21213", "cat": "address-typed", "at": [-76.57824, 39.3298], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "941 Bentgrass Drive", "cat": "address-street-only", "at": [-76.20082, 39.50209], "km": 0.3, "src": "openaddresses-md", "county": "Harford", "top": 5}
+{"q": "6716 Freeport Street, Riverdale, MD 20737, USA", "cat": "address-google", "at": [-76.89711, 38.95275], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "5122 Aver Ct, Columbia", "cat": "address", "at": [-76.8693, 39.23074], "km": 0.3, "src": "openaddresses-md", "county": "Howard"}
+{"q": "2213 kentucky ave clifton md 21213", "cat": "address-typed", "at": [-76.57987, 39.32925], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "8805 Ashberry Ct", "cat": "address-street-only", "at": [-76.86046, 39.12239], "km": 0.3, "src": "openaddresses-md", "county": "Howard", "top": 5}
+{"q": "5407 Jacks Ct, Catonsville, MD 21228, USA", "cat": "address-google", "at": [-76.71794, 39.26086], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "15440 Bassford Rd, Waldorf", "cat": "address", "at": [-76.77252, 38.56436], "km": 0.3, "src": "openaddresses-md", "county": "Charles"}
+{"q": "1739 village square ct severn md 21144", "cat": "address-typed", "at": [-76.71155, 39.1292], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "16 Arrowood Ct", "cat": "address-street-only", "at": [-76.48865, 39.34332], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "8805 Reading Rd, Silver Spring, MD 20901, USA", "cat": "address-google", "at": [-77.00514, 39.00028], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "5811 Belle Grove Rd, Brooklyn", "cat": "address", "at": [-76.63724, 39.21907], "km": 0.3, "src": "openaddresses-md", "county": "Anne Arundel"}
+{"q": "6 portage court berlin md 21811", "cat": "address-typed", "at": [-75.15791, 38.39127], "km": 0.3, "src": "openaddresses-md", "county": "Worcester"}
+{"q": "5933 Searl Ter", "cat": "address-street-only", "at": [-77.12057, 38.96625], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery", "top": 5}
+{"q": "9313 Pine View Ln, Clinton, MD 20735, USA", "cat": "address-google", "at": [-76.8873, 38.76069], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "1005 Rockwell Ave, Gaithersburg", "cat": "address", "at": [-77.19798, 39.11098], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "16108 cadillac drive brandywine md 20613", "cat": "address-typed", "at": [-76.87708, 38.66924], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "14102 Rectory Lane", "cat": "address-street-only", "at": [-76.76122, 38.8169], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's", "top": 5}
+{"q": "7106 Chickweed Court, Clinton, MD 20735, USA", "cat": "address-google", "at": [-76.88489, 38.74804], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "11000 Lombardy Rd, Silver Spring", "cat": "address", "at": [-77.01275, 39.03468], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "6424 windermere cir rockville md 20852", "cat": "address-typed", "at": [-77.13789, 39.0352], "km": 0.3, "src": "openaddresses-md", "county": "Montgomery"}
+{"q": "112 German Hill Rd", "cat": "address-street-only", "at": [-76.49523, 39.28099], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}
+{"q": "1007 E Lake Ave, Baltimore, MD 21212, USA", "cat": "address-google", "at": [-76.60184, 39.36685], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore"}
+{"q": "11015 Hill Rd, Woodsboro", "cat": "address", "at": [-77.285, 39.53641], "km": 0.3, "src": "openaddresses-md", "county": "Frederick"}
+{"q": "2410 nw robert crain hwy bowie md 20716", "cat": "address-typed", "at": [-76.71955, 38.92376], "km": 0.3, "src": "openaddresses-md", "county": "Prince George's"}
+{"q": "21710 York Rd", "cat": "address-street-only", "at": [-76.65659, 39.71946], "km": 0.3, "src": "openaddresses-md", "county": "Baltimore", "top": 5}

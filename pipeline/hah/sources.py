@@ -46,7 +46,10 @@ def fetch(src: Source, *, refresh: bool = False, timeout: int = 600, _attempt: i
         return dest
     dest.parent.mkdir(parents=True, exist_ok=True)
     try:
-        with requests.get(src.url, stream=True, timeout=timeout, headers={"User-Agent": USER_AGENT}) as r:
+        # asked again after a page came in place of a zip: with a query the cache in front of the
+        # server hasn't seen (census.gov kept serving its rejection page for one county's file)
+        url = src.url if not _attempt else f"{src.url}{'&' if '?' in src.url else '?'}again={_attempt}"
+        with requests.get(url, stream=True, timeout=timeout, headers={"User-Agent": USER_AGENT}) as r:
             if r.status_code != 200 or not int(r.headers.get("content-length", "1") or "1"):
                 raise requests.HTTPError(f"HTTP {r.status_code}")
             r.raw.decode_content = True  # undo transport gzip, keep the file as published
@@ -61,7 +64,7 @@ def fetch(src: Source, *, refresh: bool = False, timeout: int = 600, _attempt: i
         if src.key.endswith(".zip") and tmp_path.read_bytes()[:2] != b"PK":
             tmp_path.unlink()
             if _attempt < 4:
-                time.sleep(20 * (_attempt + 1))
+                time.sleep(5 + 20 * _attempt)
                 return fetch(src, refresh=refresh, timeout=timeout, _attempt=_attempt + 1)
             raise requests.HTTPError("the server sent a page, not the zip file, five times")
         tmp_path.replace(dest)  # atomic: a half-written file never looks cached
