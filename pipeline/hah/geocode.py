@@ -64,13 +64,19 @@ def shard_keys(name: str) -> set[str]:
 ALT_NAME_TAGS = ("short_name", "alt_name", "official_name", "name:en", "name:cy", "name:gd", "old_name", "loc_name", "iata")
 
 
+#: umlauts as German writes them without the keyboard ("Köln" is also "Koeln", "München" "Muenchen")
+_UMLAUTS = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue"})
+
+
 def alt_names(tags) -> str:
     """The other names people use ("USC" for the University of South Carolina), joined by
-    "; ", leaving out any that are just the name itself."""
+    "; ", leaving out any that are just the name itself; a name with an umlaut also comes with
+    it written out ("Koeln": folding alone makes "Köln" "Koln")."""
     name = normalise(tags.get("name", ""))
     seen, out = {name}, []
-    for k in ALT_NAME_TAGS:
-        for v in (tags.get(k) or "").split(";"):
+    spelled = (tags.get("name") or "").translate(_UMLAUTS)
+    for k in (*ALT_NAME_TAGS, "_umlauts"):
+        for v in (spelled if k == "_umlauts" else tags.get(k) or "").split(";"):
             v = v.strip()
             if v and normalise(v) not in seen:
                 seen.add(normalise(v))

@@ -208,3 +208,11 @@ def test_converter_joins_the_addition_and_skips_what_it_cant_place(tmp_path):
     assert list(m.rows(f, "SL")) == [["16a", "Schulstraße", "St. Ingbert", "66386", 7.167227, 49.262549, "SL"],
                                      ["4", "Akazienweg", "Kassel", "", 9.490462, 51.316201, "SL"]]
     assert set(m.STATEWIDE.values()) == {"BE", "BB", "BW", "HB", "HE", "HH", "MV", "NI", "NW", "RP", "SH", "SL", "SN", "ST", "TH"}
+
+
+def test_a_name_with_umlauts_is_also_found_written_out():
+    from hah.geocode import alt_names
+
+    assert alt_names({"name": "Köln", "name:en": "Cologne"}) == "Cologne; Koeln"
+    assert alt_names({"name": "Düsseldorf"}) == "Duesseldorf"
+    assert alt_names({"name": "Berlin"}) == ""
