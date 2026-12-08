@@ -95,7 +95,7 @@ COUNTRY = Country(
     postcode=PostcodeFormat(pattern=r"(?:[AC-FHKNPRTV-Y]\d{2}|D6W)(?:\s?[0-9AC-FHKNPRTV-Y]{4})?", shard=3, areas=(3,),
                             position="end", label="Eircode", area_label="Eircode area"),
     postcodes=postcodes,
-    country_names=("Ireland", "Éire", "Eire", "Republic of Ireland", "IE", "IRL"),
+    country_names=("Ireland", "Éire", "Eire", "Republic of Ireland", "IE", "IRL", "Northern Ireland"),
     feeds=feeds,
     holidays="IE",
     timezone="Europe/Dublin",

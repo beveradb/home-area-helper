@@ -92,10 +92,18 @@ def number(text) -> float | None:
     t = str(text).strip().replace("−", "-")
     if not t or t.lower() in {"na", "n/a", "nan", "null", "..", "...", "-", "--", "x", "c", "s", "nd", "f", "np", "nc", "ns", "*", "z"}:
         return None
+    if "," in t and "." in t:
+        # both: the last one is the decimal mark ("1.234,5" is 1234.5; "1,234.5" too)
+        t = t.replace(".", "").replace(",", ".") if t.rfind(",") > t.rfind(".") else t.replace(",", "")
+    elif "," in t:
+        # a comma alone: thousands when three digits follow each one ("1,234"), else the decimal mark ("1,5")
+        parts = t.split(",")
+        t = "".join(parts) if all(len(p) == 3 for p in parts[1:]) else t.replace(",", ".") if len(parts) == 2 else ""
     try:
-        return float(t.replace(",", "")) if not ("," in t and "." not in t and t.count(",") == 1 and len(t.split(",")[1]) != 3) else float(t.replace(",", "."))
+        v = float(t)
     except ValueError:
         return None
+    return v if v == v and abs(v) != float("inf") else None
 
 
 def zscores(values: dict[str, float]) -> dict[str, float]:
@@ -139,10 +147,17 @@ def geojson_features(path: Path, *, layer: str | None = None, select: Iterable[s
     """A boundary file's features in WGS84, through ``ogr2ogr`` (any format GDAL reads: a
     shapefile in a zip as ``/vsizip/…``, a GeoPackage, GeoJSON), made once into GeoJSON lines
     beside it (or at ``cache``)."""
-    out = cache or path.with_name(path.name + (f".{layer}" if layer else "") + ".geojsonseq")
+    if cache is None:
+        # named after what was asked for: another selection of the same file gets its own copy
+        import hashlib
+
+        asked = hashlib.sha1("|".join([",".join(select), s_srs or "", where or ""]).encode()).hexdigest()[:8]
+        cache = path.with_name(path.name + (f".{layer}" if layer else "") + f".{asked}.geojsonseq")
+    out = cache
     if not (out.exists() and out.stat().st_size > 0):
         src = f"/vsizip/{path}" if path.suffix.lower() == ".zip" and not str(path).startswith("/vsizip/") else str(path)
         tmp = out.with_name(out.name + ".partial")
+        tmp.unlink(missing_ok=True)  # a run that was stopped leaves one, and ogr2ogr won't write over it
         cmd = ["ogr2ogr", "-f", "GeoJSONSeq", str(tmp), src, *([layer] if layer else []), "-t_srs", "EPSG:4326",
                "-lco", "COORDINATE_PRECISION=6", "-nlt", "PROMOTE_TO_MULTI"]
         if select:

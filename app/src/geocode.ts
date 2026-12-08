@@ -275,15 +275,18 @@ export const patternKey = (code: string) => code.toUpperCase().replace(/[^A-Z0-9
 /**
  * A postcode in what was typed, for a country whose format the data describes: the whole text
  * ("2000", "D02 X285"), or a code where the country puts it in an address: last ("12 Smith St,
- * Sydney NSW 2000") or before the town at the end ("12 rue de Rivoli, 75001 Paris"). Never the
- * number an address starts with. `rest` is the text without it.
+ * Sydney NSW 2000") or before the town at the end ("12 rue de Rivoli, 75001 Paris", "75001
+ * Paris"). Never the number an address starts with where the number comes first. `rest` is the
+ * text without it.
  */
 export function postcodeInText(text: string, format: PostcodeFormat): { code: string; whole: boolean; rest: string } | null {
   const q = text.trim();
   const whole = new RegExp(`^(?:${format.pattern})$`, "i").exec(q);
   if (whole) return { code: whole[0], whole: true, rest: "" };
   const tail = format.position === "end" ? String.raw`[\s,]*$` : String.raw`(?=[\s,]+[^\d,]+$)`;
-  const m = new RegExp(String.raw`(?<=[\s,])(?:${format.pattern})${tail}`, "i").exec(q);
+  // (before its town a code may start the text, "0150 Oslo": the caller checks it is a real code)
+  const lead = format.position === "end" ? String.raw`(?<=[\s,])` : String.raw`(?<=^|[\s,])`;
+  const m = new RegExp(String.raw`${lead}(?:${format.pattern})${tail}`, "i").exec(q);
   if (!m) return null;
   const rest = (q.slice(0, m.index) + " " + q.slice(m.index + m[0].length)).replace(/\s+/g, " ").replace(/\s*,\s*(?:,\s*)*/g, ", ").replace(/^[,\s]+|[,\s]+$/g, "");
   return { code: m[0].replace(/[\s,]+$/, ""), whole: false, rest };
@@ -292,7 +295,8 @@ export function postcodeInText(text: string, format: PostcodeFormat): { code: st
 /** The country's own names dropped from the end of what was typed ("…, Dublin 2, Ireland"). */
 export function dropCountry(text: string, names: string[] | undefined): string {
   if (!names?.length) return text;
-  const alt = names.map((n) => escape(n)).join("|");
+  // the longest first: "Northern Ireland" whole, not its last word
+  const alt = [...names].sort((a, b) => b.length - a.length).map((n) => escape(n)).join("|");
   const out = text.replace(new RegExp(String.raw`[\s,]+(?:${alt})[\s,.]*$`, "i"), "");
   return out.trim().length >= 2 ? out : text;
 }
@@ -1309,7 +1313,8 @@ export class Geocoder {
     } else if (this.format) {
       // the whole text a code or one of its areas; or a code where an address has it, which is
       // dropped from the address and says roughly where. A number that isn't a code is left alone
-      const found = postcodeInText(q, this.format);
+      // (read from what was typed: cleaning a query drops five digits at its end as a US ZIP code)
+      const found = postcodeInText(raw, this.format);
       const hit = found ? await this.patternPostcode(found.code) : null;
       if (found && hit) {
         const at = hit.at;
@@ -1317,7 +1322,7 @@ export class Geocoder {
         const here: PlaceResult = { label: hit.area ?? found.code.toUpperCase().replace(/\s+/g, " "), detail: hit.area ? (this.format.areaLabel ?? this.format.label) : this.format.label, kind: "postcode", at };
         if (found.whole || found.rest.length < 2 || /^\d+\s?[a-z]?$/i.test(found.rest)) return [here];
         postcodeAfter = here;
-        nameQuery = found.rest;
+        nameQuery = cleanQuery(found.rest, this.state);
         if (!around) around = at;
       }
     } else if (this.ukCodes) {

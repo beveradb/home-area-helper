@@ -179,7 +179,7 @@ class Country:
     holidays_subdiv: str | None = None
     #: the country's clock, for timetables written in another one; None where the country has
     #: several (Australia, Canada): each feed is then read on its own clock
-    timezone: str | None = "UTC"
+    timezone: str | None = None
     mode_labels: dict[str, str] = field(default_factory=dict)
     portals: list[str] = field(default_factory=list)
     home_links: list[dict] = field(default_factory=list)

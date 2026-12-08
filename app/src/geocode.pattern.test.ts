@@ -37,8 +37,11 @@ describe("postcodeInText", () => {
   test("before the town", () => {
     expect(postcodeInText("12 rue de Rivoli, 75001 Paris", FR)).toEqual({ code: "75001", whole: false, rest: "12 rue de Rivoli, Paris" });
     expect(postcodeInText("12 rue de Rivoli 75001 Paris", FR)).toMatchObject({ code: "75001", rest: "12 rue de Rivoli Paris" });
-    expect(postcodeInText("75001 Paris", FR)).toBeNull(); // nothing before it: read as text ("75001 Paris" finds Paris)
-    expect(postcodeInText("12345 rue de Rivoli", FR)).toBeNull();
+    expect(postcodeInText("75001 Paris", FR)).toEqual({ code: "75001", whole: false, rest: "Paris" });
+    expect(postcodeInText("Calle Mayor 3, Madrid 28013", { ...FR, position: "end" })).toMatchObject({ code: "28013", rest: "Calle Mayor 3, Madrid" });
+    // a candidate only: the search then looks the code up, and leaves the text alone when there is no such code
+    expect(postcodeInText("12345 rue de Rivoli", FR)).toMatchObject({ code: "12345", rest: "rue de Rivoli" });
+    expect(postcodeInText("12 rue de Rivoli", FR)).toBeNull();
   });
 });
 
@@ -48,6 +51,7 @@ test("the country's names are dropped from the end", () => {
   expect(dropCountry("Ireland", ["Ireland"])).toBe("Ireland");
   expect(dropCountry("New Ireland Road", ["Ireland"])).toBe("New Ireland Road");
   expect(dropCountry("Leeds", undefined)).toBe("Leeds");
+  expect(dropCountry("Belfast, Northern Ireland", ["Ireland", "Northern Ireland"])).toBe("Belfast");
 });
 
 const files: Record<string, unknown> = {

@@ -31,7 +31,7 @@ from pathlib import Path
 import jsonschema
 import requests
 
-from .find import GENERIC_STREET, STOP_WORDS, street_words
+from .find import GENERIC_STREET, LANGUAGE_GENERIC, STOP_WORDS, street_words
 from .geocode import normalise, pattern_key, postcode_key
 from .manifest import check
 from .publish import MAX_OBJECT_BYTES, PUBLIC_URL
@@ -408,7 +408,8 @@ def lookup(region_dir: Path, m: dict, place: dict) -> str | None:
     if idx == "addr":
         typed = street_words(f"{place['name']} {place.get('town', '')}")
         usable = [w for w in typed if (len(w) >= 3 or w.isdigit()) and w not in STOP_WORDS]
-        words = [w for w in usable if w not in GENERIC_STREET] or usable
+        generic = LANGUAGE_GENERIC.get(m["geocode"].get("language") or "", frozenset())
+        words = [w for w in usable if w not in GENERIC_STREET and w not in generic] or usable
         town = normalise(place.get("town", ""))
         for r in rows(geo / "addr", words, 3):
             if street_words(r[0]) != want or (town and not normalise(r[1]).startswith(town)):

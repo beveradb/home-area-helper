@@ -91,7 +91,7 @@ def test_region_config():
     c = ie.COUNTRY
     assert (c.profile, c.locale, c.units, c.timezone, c.holidays, c.basemap_max_zoom) == ("ie", "en-GB", "metric", "Europe/Dublin", "IE", 13)
     assert c.admin_levels == (2, 4, 6) and c.show_level == 6 and c.home == "Éire / Ireland"
-    assert c.country_names == ("Ireland", "Éire", "Eire", "Republic of Ireland", "IE", "IRL")
+    assert c.country_names == ("Ireland", "Éire", "Eire", "Republic of Ireland", "IE", "IRL", "Northern Ireland")
     assert c.address_points is None and c.language is None
     assert c.portals == [] and c.home_links == [] and c.listings is None  # no homes source was verified
     assert c.osm[0].url == "https://download.geofabrik.de/europe/ireland-and-northern-ireland-latest.osm.pbf"
@@ -261,7 +261,7 @@ def test_build_manifest(tmp_path):
     assert (m["id"], m["name"], m["units"], m["locale"]) == ("ie", "Ireland", "metric", "en-GB")
     assert m["geocode"]["postcode"] == "pattern" and m["geocode"]["postcodeFormat"]["label"] == "Eircode"
     assert m["geocode"]["postcodeFormat"]["areas"] == [3] and "language" not in m["geocode"]
-    assert m["geocode"]["countryNames"] == ["Ireland", "Éire", "Eire", "Republic of Ireland", "IE", "IRL"]
+    assert m["geocode"]["countryNames"] == ["Ireland", "Éire", "Eire", "Republic of Ireland", "IE", "IRL", "Northern Ireland"]
     assert m["portals"] == [] and "homeLinks" not in m and "listings" not in m
     assert m["modes"]["train"]["label"] == "Train, DART & Luas"
     assert [i["id"] for i in m["zones"]["indicators"]] == ["overall", "education", "employment"]
