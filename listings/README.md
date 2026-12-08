@@ -585,6 +585,14 @@ docker run --rm -v /tmp/<dir>/hah_listings:/app/hah_listings:ro homearea-listing
 | 2 | Rent, the same cell | 158 homes, all inside the cell |
 | 3 | Sale, one cell of Fort Mill, **South Carolina** (-80.95, 34.98 to -80.90, 35.03) | 63 homes, all inside the cell, links under `/SC/Fort-Mill/` |
 
+**Every other state (2026-12-08, from hf2).** The 44 remaining states of the lower 48 and DC are a
+table (`STATES` in `config.py`): the market is the state's name with hyphens. One sale request each
+for three of them, 15 seconds apart, in a throwaway container as above, all HTTP 200 with homes
+inside the cell: Vermont (`vermont`, Burlington, 98 homes), the District of Columbia
+(`district-of-columbia`, 346 homes, links under `/DC/Washington/`) and West Virginia
+(`west-virginia`, Charleston, 69 homes). The others were not probed: the pattern has now held for
+eight states, and `market` only switches the polygon on.
+
 So the market slug is the state's name in lower case with hyphens, and **`market` only switches
 the polygon on: it does not confine the answer to that state.** A region's margin over the state
 line gets homes from the same request. Realtor.com and RentCast take no state and were not
