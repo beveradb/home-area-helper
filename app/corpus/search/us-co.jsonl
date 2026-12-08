@@ -1,0 +1,880 @@
+{"q": "715 Teller St, Hartsel, CO 80449, USA", "cat": "address-google", "at": [-105.60325, 39.09587], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "245 Patch Ct, Como", "cat": "address", "at": [-105.72452, 39.1904], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "15 mocassin tr como co 80432", "cat": "address-typed", "at": [-105.7609, 39.1953], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "430 Swallow Rock Tr", "cat": "address-street-only", "at": [-105.74617, 39.21109], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "13734 County Rd 102, Guffey, CO 80820, USA", "cat": "address-google", "at": [-105.33882, 38.76929], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "523 Pulver Rd, Lake George", "cat": "address", "at": [-105.4955, 39.02335], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "2698 county rd 4 alma co 80420", "cat": "address-typed", "at": [-106.06292, 39.3477], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "68 Warrior Wy", "cat": "address-street-only", "at": [-105.766, 39.21956], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "5438 Cherokee Trl, Hartsel, CO 80449, USA", "cat": "address-google", "at": [-105.73385, 38.89693], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "300 Crusader Rd, Fairplay", "cat": "address", "at": [-106.14144, 39.19307], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "304 pinto tr como co 80432", "cat": "address-typed", "at": [-105.77602, 39.21877], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "63 Whale Dr", "cat": "address-street-only", "at": [-105.49142, 38.93886], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "267 Hidden Valley Dr, Florissant, CO 80816, USA", "cat": "address-google", "at": [-105.41041, 38.85344], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "41 Fourth St, Como", "cat": "address", "at": [-105.89679, 39.31858], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1636 roland dr bailey co 80421", "cat": "address-typed", "at": [-105.41506, 39.44062], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "75 Calf Ln", "cat": "address-street-only", "at": [-106.04771, 39.20916], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "7627 Remington Rd, Como, CO 80432, USA", "cat": "address-google", "at": [-105.78845, 39.20275], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "949 S Pine Dr, Bailey", "cat": "address", "at": [-105.48581, 39.45005], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "216 bruin st hartsel co 80449", "cat": "address-typed", "at": [-105.71999, 39.05539], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "362 Raven Dr", "cat": "address-street-only", "at": [-105.41551, 39.41421], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "760 Brook Dr, Lake George, CO 80827, USA", "cat": "address-google", "at": [-105.48221, 38.94378], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "2551 Gap Rd, Como", "cat": "address", "at": [-105.91761, 39.23559], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "334 stone creek dr fairplay co 80440", "cat": "address-typed", "at": [-105.99803, 39.21702], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "14573 S Wandcrest Dr", "cat": "address-street-only", "at": [-105.39882, 39.44835], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "2942 Co Rd 333, Lake George, CO 80827, USA", "cat": "address-google", "at": [-105.533, 38.99838], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "220 Nash Ln, Guffey", "cat": "address", "at": [-105.46492, 38.70146], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "950 edgewood rd alma co 80420", "cat": "address-typed", "at": [-106.07054, 39.30023], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "95 Tee Ln", "cat": "address-street-only", "at": [-105.61347, 39.03674], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "13912 Wandcrest Park Rd, Pine, CO 80470, USA", "cat": "address-google", "at": [-105.40022, 39.46047], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "200 Road P37, Bailey", "cat": "address", "at": [-105.40309, 39.35364], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1751 garfield rd lake george co 80827", "cat": "address-typed", "at": [-105.60897, 39.08763], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "247 E Longbow Dr", "cat": "address-street-only", "at": [-105.73085, 39.23235], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "155 Pineway Rd, Lake George, CO 80827, USA", "cat": "address-google", "at": [-105.37731, 38.80996], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1818 Woodside Dr, Pine", "cat": "address", "at": [-105.40801, 39.48891], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1994 quartzville rd alma co 80420", "cat": "address-typed", "at": [-106.06601, 39.33305], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1141 County Rd 698", "cat": "address-street-only", "at": [-106.09204, 39.26907], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "564 Oxen Ct, Hartsel, CO 80449, USA", "cat": "address-google", "at": [-105.88255, 38.81715], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "44 Lobo Ave, Hartsel", "cat": "address", "at": [-105.69671, 39.18346], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "176 clubcar rd hartsel co 80449", "cat": "address-typed", "at": [-105.968, 39.00217], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "72 Pejn Path", "cat": "address-street-only", "at": [-105.4777, 38.95215], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "186 Territory Dr, Pine, CO 80470, USA", "cat": "address-google", "at": [-105.40094, 39.47442], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "4248 Clear Creek Rd, Hartsel", "cat": "address", "at": [-105.71246, 39.06743], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "111 craig ln hartsel co 80449", "cat": "address-typed", "at": [-105.56608, 39.06233], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "45 Hopi Ct", "cat": "address-street-only", "at": [-105.74533, 39.25765], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "734 Chief Tr, Como, CO 80432, USA", "cat": "address-google", "at": [-105.74683, 39.25335], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "452 Meadow Dr, Pine", "cat": "address", "at": [-105.41956, 39.4926], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "240 pinecrest cir bailey co 80421", "cat": "address-typed", "at": [-105.47568, 39.44054], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "136 Hawk Way", "cat": "address-street-only", "at": [-105.7848, 39.25512], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "390 Chipita Tr, Hartsel, CO 80449, USA", "cat": "address-google", "at": [-105.6935, 39.10784], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1999 Wells Fargo Cir, Jefferson", "cat": "address", "at": [-105.72281, 39.27574], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1274 deer trail dr fairplay co 80440", "cat": "address-typed", "at": [-106.06606, 39.23285], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "245 Outlaw Ct", "cat": "address-street-only", "at": [-105.71701, 39.27613], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "39 Skyline Ct, Bailey, CO 80421, USA", "cat": "address-google", "at": [-105.60285, 39.44651], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "24 Wilkins Rd, Bailey", "cat": "address", "at": [-105.51064, 39.50921], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "10 round up ln florissant co 80816", "cat": "address-typed", "at": [-105.39912, 38.91457], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "900 Pack Saddle Rd", "cat": "address-street-only", "at": [-105.88478, 38.88227], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "340 Aspen Wy, Fairplay, CO 80440, USA", "cat": "address-google", "at": [-106.00715, 39.23043], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "21980 Hwy 285, Fairplay", "cat": "address", "at": [-105.99027, 39.21531], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "993 bellows rd hartsel co 80449", "cat": "address-typed", "at": [-105.93696, 38.88927], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "93 Turquoise Wy", "cat": "address-street-only", "at": [-105.51139, 38.97289], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "239 Puma Pl, Fairplay, CO 80440, USA", "cat": "address-google", "at": [-106.09108, 39.24121], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "305 Burland Dr, Bailey", "cat": "address", "at": [-105.45993, 39.42525], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "453 depot dr hartsel co 80449", "cat": "address-typed", "at": [-105.97299, 39.00179], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "467 Star Gazing Cir", "cat": "address-street-only", "at": [-105.99973, 39.21354], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "484 Elkhorn View Dr, Como, CO 80432, USA", "cat": "address-google", "at": [-105.86093, 39.22693], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "553 Smith And Wesson Rd, Como", "cat": "address", "at": [-105.74536, 39.19854], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "943 ranger station rd lake george co 80827", "cat": "address-typed", "at": [-105.47847, 38.8761], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "373 Dry Lake Rd", "cat": "address-street-only", "at": [-105.98336, 39.25481], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "536 Cave Creek Rd, Fairplay, CO 80440, USA", "cat": "address-google", "at": [-106.08826, 39.10643], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "10877 Witcher Mountain Rd, Guffey", "cat": "address", "at": [-105.4115, 38.76936], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1421 larimer rd hartsel co 80449", "cat": "address-typed", "at": [-105.76552, 39.06489], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "2008 Campfire Rd", "cat": "address-street-only", "at": [-105.94179, 38.89444], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "27 Roundhouse Rd, Hartsel, CO 80449, USA", "cat": "address-google", "at": [-105.97413, 38.99424], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "283 Circle R Rd, Jefferson", "cat": "address", "at": [-105.76208, 39.31222], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "391 bonell dr fairplay co 80440", "cat": "address-typed", "at": [-105.91788, 39.13693], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "66 Territory Dr", "cat": "address-street-only", "at": [-105.40414, 39.47413], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "350 Antero Dr, Hartsel, CO 80449, USA", "cat": "address-google", "at": [-105.89729, 39.04484], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "681 Jicarilla Trl, Guffey", "cat": "address", "at": [-105.78587, 38.76378], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "2443 county rd 8 alma co 80420", "cat": "address-typed", "at": [-106.10017, 39.29347], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "85 Forest Dr", "cat": "address-street-only", "at": [-105.4216, 38.85574], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "1059 Reinecker Ct, Como, CO 80432, USA", "cat": "address-google", "at": [-105.9072, 39.27121], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "2249 E Longbow Dr, Como", "cat": "address", "at": [-105.71804, 39.24901], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "5499 summit rd hartsel co 80449", "cat": "address-typed", "at": [-105.63279, 39.07267], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "714 Clark Rd", "cat": "address-street-only", "at": [-105.53213, 39.50697], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "842 Sombrero Rd, Hartsel, CO 80449, USA", "cat": "address-google", "at": [-105.90265, 38.87945], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "308 Ptarmigan Tr, Bailey", "cat": "address", "at": [-105.41873, 39.40636], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "439 bell rd bailey co 80421", "cat": "address-typed", "at": [-105.60577, 39.44353], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "33238 Highway 285", "cat": "address-street-only", "at": [-105.86588, 39.33029], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "2113 County Rd 43, Bailey, CO 80421, USA", "cat": "address-google", "at": [-105.4889, 39.45978], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "126 W Shawnee Rd, Shawnee", "cat": "address", "at": [-105.55743, 39.42298], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "682 clark st fairplay co 80440", "cat": "address-typed", "at": [-105.99666, 39.22619], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1320 W Longbow Dr", "cat": "address-street-only", "at": [-105.75443, 39.2394], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "74 Random Rd, Bailey, CO 80421, USA", "cat": "address-google", "at": [-105.4452, 39.43066], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1249 Jumano Tr, Hartsel", "cat": "address", "at": [-105.80207, 38.85111], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1038 black mountain rd fairplay co 80440", "cat": "address-typed", "at": [-106.03052, 39.11246], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "864 Road P-69", "cat": "address-street-only", "at": [-105.52358, 39.49559], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "1806 Georgia Dr, Jefferson, CO 80456, USA", "cat": "address-google", "at": [-105.83927, 39.37642], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "426 Porcupine Rd, Fairplay", "cat": "address", "at": [-106.09209, 39.24467], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "294 mine dump rd alma co 80420", "cat": "address-typed", "at": [-106.06625, 39.31277], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "12957 Highway 24", "cat": "address-street-only", "at": [-105.79396, 39.0224], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "5809 Clear Creek Rd, Hartsel, CO 80449, USA", "cat": "address-google", "at": [-105.68209, 39.06881], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "25 Alpine Dr, Florissant", "cat": "address", "at": [-105.39468, 38.85644], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1656 w ranger hill rd hartsel co 80449", "cat": "address-typed", "at": [-105.75543, 39.0634], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "940 Mountain View Dr", "cat": "address-street-only", "at": [-106.0968, 39.23945], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "2322 High Creek Rd, Fairplay, CO 80440, USA", "cat": "address-google", "at": [-106.04796, 39.15063], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "811 Camp Creek Rd, Bailey", "cat": "address", "at": [-105.56477, 39.50265], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "3069 badger creek rd hartsel co 80449", "cat": "address-typed", "at": [-105.87625, 38.73145], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "5739 Ranch Rd", "cat": "address-street-only", "at": [-105.91017, 38.86772], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "1276 Rhyolite Dr, Como, CO 80432, USA", "cat": "address-google", "at": [-105.7304, 39.17833], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "2364 Nova Rd, Pine", "cat": "address", "at": [-105.41395, 39.47546], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1172 pinto tr como co 80432", "cat": "address-typed", "at": [-105.75583, 39.22064], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "836 Sleepy Hollow Dr", "cat": "address-street-only", "at": [-105.42818, 39.42415], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "6215 Co Rd 90, Lake George, CO 80827, USA", "cat": "address-google", "at": [-105.41515, 38.98854], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "224 Vireo Way, Hartsel", "cat": "address", "at": [-105.73419, 38.92822], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "891 coil dr fairplay co 80440", "cat": "address-typed", "at": [-106.03446, 39.21388], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "157 Wind Cave Ct", "cat": "address-street-only", "at": [-105.70153, 39.12125], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "835 Sulphur Mountain Rd, Lake George, CO 80827, USA", "cat": "address-google", "at": [-105.63568, 39.03352], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "472 Phyllis Dr, Hartsel", "cat": "address", "at": [-105.66287, 39.10998], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "301 warpath rd como co 80432", "cat": "address-typed", "at": [-105.78911, 39.24577], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "443 Eagle Tr", "cat": "address-street-only", "at": [-105.42251, 39.40498], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "5362 Watonga Rd, Hartsel, CO 80449, USA", "cat": "address-google", "at": [-105.74484, 38.83304], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1399 Valley Of The Sun Dr, Fairplay", "cat": "address", "at": [-106.09042, 39.25197], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "552 tiara rd lake george co 80827", "cat": "address-typed", "at": [-105.51784, 38.96797], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "308 Chipmunk Cir", "cat": "address-street-only", "at": [-105.5587, 38.7552], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "4603 Co Rd 1, Alma, CO 80420, USA", "cat": "address-google", "at": [-106.0603, 39.24697], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1294 Shelton Dr, Bailey", "cat": "address", "at": [-105.51109, 39.50528], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "100 hornbill wy como co 80432", "cat": "address-typed", "at": [-105.76822, 39.20733], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1578 Gap Rd", "cat": "address-street-only", "at": [-105.92195, 39.24843], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "2337 S High Creek Rd, Fairplay, CO 80440, USA", "cat": "address-google", "at": [-106.04997, 39.15101], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "211 Rock N H Ln, Guffey", "cat": "address", "at": [-105.34623, 38.77904], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "6248 rio blanco rd hartsel co 80449", "cat": "address-typed", "at": [-105.65506, 39.05174], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "54230 Hwy 285", "cat": "address-street-only", "at": [-105.58541, 39.43358], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "20922 Co Rd 77, Lake George, CO 80827, USA", "cat": "address-google", "at": [-105.54572, 39.19245], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "864 Conestoga, Bailey", "cat": "address", "at": [-105.46784, 39.45467], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "4680 co rd 71 guffey co 80820", "cat": "address-typed", "at": [-105.38964, 38.80826], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "15 Bobcat Ln", "cat": "address-street-only", "at": [-106.095, 39.23857], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "857 S Muley Gulch Dr, Hartsel, CO 80449, USA", "cat": "address-google", "at": [-105.69956, 39.06432], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "103 Barbara Ann Ln, Guffey", "cat": "address", "at": [-105.49111, 38.76785], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1811 venture rd fairplay co 80440", "cat": "address-typed", "at": [-106.07798, 39.23297], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "37 Jewel Cave Path", "cat": "address-street-only", "at": [-105.71266, 39.13356], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "1854 Redhill Rd, Fairplay, CO 80440, USA", "cat": "address-google", "at": [-105.92649, 39.15805], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "250 Chipper Rd, Guffey", "cat": "address", "at": [-105.36931, 38.81418], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "570 nova rd pine co 80470", "cat": "address-typed", "at": [-105.41447, 39.48114], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "3561 Singletree Rd", "cat": "address-street-only", "at": [-105.95238, 38.89477], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "811 Valley Of The Sun Dr, Fairplay, CO 80440, USA", "cat": "address-google", "at": [-106.09929, 39.25402], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "302 Puma Ln, Como", "cat": "address", "at": [-105.74189, 39.25618], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "21980 highway 285 fairplay co 80440", "cat": "address-typed", "at": [-105.99064, 39.21603], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "895 Arrowhead Dr", "cat": "address-street-only", "at": [-105.76257, 39.23491], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "744 Eagle Ln, Guffey, CO 80820, USA", "cat": "address-google", "at": [-105.61426, 38.75809], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "353 Adobe Rd, Hartsel", "cat": "address", "at": [-105.90216, 38.88667], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "113 sioux trl hartsel co 80449", "cat": "address-typed", "at": [-105.6991, 39.09977], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "32 Peak Dr", "cat": "address-street-only", "at": [-105.39167, 38.8153], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "6654 Acoolatha Rd, Hartsel, CO 80449, USA", "cat": "address-google", "at": [-105.82146, 38.93565], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "3080 High Creek Rd, Fairplay", "cat": "address", "at": [-106.03795, 39.14659], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "2467 ranch rd hartsel co 80449", "cat": "address-typed", "at": [-105.92577, 38.9052], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "520 Hawken Rd", "cat": "address-street-only", "at": [-105.72336, 39.1859], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "1150 Impala Tr, Bailey, CO 80421, USA", "cat": "address-google", "at": [-105.40465, 39.43005], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "32 Ridge Rd, Bailey", "cat": "address", "at": [-105.48473, 39.452], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "4419 anadarko rd hartsel co 80449", "cat": "address-typed", "at": [-105.80993, 38.86084], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1695 Windmill Dr", "cat": "address-street-only", "at": [-105.95823, 38.89358], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "174 Canthook Ln, Fairplay, CO 80440, USA", "cat": "address-google", "at": [-105.99584, 39.24168], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "6120 Boulder Rd, Hartsel", "cat": "address", "at": [-105.62129, 39.08194], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "3100 antero dr hartsel co 80449", "cat": "address-typed", "at": [-105.88841, 39.01606], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "337 Old Corral Rd", "cat": "address-street-only", "at": [-105.45811, 39.44593], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "3150 High Chaparral Rd, Lake George, CO 80827, USA", "cat": "address-google", "at": [-105.56625, 39.03304], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "158 Brook Dr, Lake George", "cat": "address", "at": [-105.49036, 38.93714], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "405 concord dr jefferson co 80456", "cat": "address-typed", "at": [-105.71994, 39.26597], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "2416 Bar D Rd", "cat": "address-street-only", "at": [-105.88281, 39.26248], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "803 Longbow Dr, Como, CO 80432, USA", "cat": "address-google", "at": [-105.72555, 39.23743], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "493 Apache Rd, Florissant", "cat": "address", "at": [-105.34192, 38.73711], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "35651 upper aspen ln pine co 80470", "cat": "address-typed", "at": [-105.40072, 39.50424], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "7165 Co Rd 23", "cat": "address-street-only", "at": [-105.6299, 39.09242], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "95 Alpine Dr, Florissant, CO 80816, USA", "cat": "address-google", "at": [-105.39711, 38.85637], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "617 Murphy Rd, Como", "cat": "address", "at": [-105.76821, 39.18269], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1632 shelton dr bailey co 80421", "cat": "address-typed", "at": [-105.50635, 39.50665], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "477 Souix Tr", "cat": "address-street-only", "at": [-105.70689, 39.10076], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "143 Pyrite Pl, Alma, CO 80420, USA", "cat": "address-google", "at": [-106.07831, 39.33792], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1238 Chicha Rd, Hartsel", "cat": "address", "at": [-105.76538, 38.83598], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1064 guipago trl hartsel co 80449", "cat": "address-typed", "at": [-105.77443, 38.96703], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1398 Platte River Dr", "cat": "address-street-only", "at": [-106.02793, 39.2574], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "441 Homestead Rd, Bailey, CO 80421, USA", "cat": "address-google", "at": [-105.45022, 39.42698], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "160 Elk, Bailey", "cat": "address", "at": [-105.5071, 39.5096], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "60 county rd 68 bailey co 80421", "cat": "address-typed", "at": [-105.47117, 39.40601], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "2547 Vigilante Ave", "cat": "address-street-only", "at": [-105.46105, 39.4856], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "985 Vigilante Ave, Bailey, CO 80421, USA", "cat": "address-google", "at": [-105.48538, 39.48853], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "662 Co Rd 1, Alma", "cat": "address", "at": [-106.04973, 39.24901], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1658 navajo tr hartsel co 80449", "cat": "address-typed", "at": [-105.73523, 39.12646], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "341 Kiowa St", "cat": "address-street-only", "at": [-105.74299, 39.2185], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "1010 Co Rd 72, Bailey, CO 80421, USA", "cat": "address-google", "at": [-105.45261, 39.42747], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "157 S Pine Dr, Bailey", "cat": "address", "at": [-105.47477, 39.44833], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "210 lo meadow ln bailey co 80421", "cat": "address-typed", "at": [-105.40469, 39.42214], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "46 Marks Ln", "cat": "address-street-only", "at": [-105.50915, 39.48942], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "2803 Mesa Rd, Hartsel, CO 80449, USA", "cat": "address-google", "at": [-105.68178, 39.07679], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "128 Mark Dr, Hartsel", "cat": "address", "at": [-105.71953, 39.18158], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "122 grayling dr lake george co 80827", "cat": "address-typed", "at": [-105.49073, 38.94112], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "49648 Hwy 285", "cat": "address-street-only", "at": [-105.66055, 39.45809], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "570 County Rd 62, Bailey, CO 80421, USA", "cat": "address-google", "at": [-105.67135, 39.46494], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "844 Migmac Trl, Hartsel", "cat": "address", "at": [-105.76289, 38.84433], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "887 county rd 100 florissant co 80816", "cat": "address-typed", "at": [-105.43067, 38.86558], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "14042 Olive Ave", "cat": "address-street-only", "at": [-105.39973, 39.45864], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "2272 Windmill Dr, Hartsel, CO 80449, USA", "cat": "address-google", "at": [-105.94988, 38.88851], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "373 Abandoned Rail Rd, Fairplay", "cat": "address", "at": [-106.01892, 39.23527], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "4437 moffat rd hartsel co 80449", "cat": "address-typed", "at": [-105.68903, 39.04962], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "8649 County Rd 90", "cat": "address-street-only", "at": [-105.37239, 38.99016], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "1398 County Rd 54, Jefferson, CO 80456, USA", "cat": "address-google", "at": [-105.86244, 39.40764], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "129 Silver Springs Rd, Bailey", "cat": "address", "at": [-105.40941, 39.45752], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1881 river dr alma co 80420", "cat": "address-typed", "at": [-106.06189, 39.31947], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1240 County Rd 92", "cat": "address-street-only", "at": [-105.55675, 38.96623], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "50 Vail Dr, Florrisant, CO 80816, USA", "cat": "address-google", "at": [-105.40613, 38.85593], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "434 Ramrod Path, Como", "cat": "address", "at": [-105.72085, 39.17376], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "5643 abihka rd hartsel co 80449", "cat": "address-typed", "at": [-105.83046, 38.95015], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "5806 Jackson Rd", "cat": "address-street-only", "at": [-105.68209, 39.05974], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "594 Overland Cir, Como, CO 80432, USA", "cat": "address-google", "at": [-105.73235, 39.25579], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "625 Bobcat Ln, Fairplay", "cat": "address", "at": [-106.08885, 39.23901], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1416 bonell dr fairplay co 80440", "cat": "address-typed", "at": [-105.92744, 39.14933], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1873 Gap Rd", "cat": "address-street-only", "at": [-105.91778, 39.24489], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "224 Slater Creek Rd, Florissant, CO 80816, USA", "cat": "address-google", "at": [-105.35037, 38.84544], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "98 Wisp Ln, Bailey", "cat": "address", "at": [-105.41115, 39.44314], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "323 ward st bailey co 80421", "cat": "address-typed", "at": [-105.51375, 39.51387], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "28857 Highway 9", "cat": "address-street-only", "at": [-105.77841, 39.00229], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "646 Co Rd 403, Florissant, CO 80816, USA", "cat": "address-google", "at": [-105.37516, 38.86298], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "3367 Badger Creek Rd, Hartsel", "cat": "address", "at": [-105.88173, 38.73116], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1197 bullet rd fairplay co 80440", "cat": "address-typed", "at": [-105.98974, 39.22841], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1156 W Ranger Hill Rd", "cat": "address-street-only", "at": [-105.7554, 39.05581], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "57 Ute Wy, Como, CO 80432, USA", "cat": "address-google", "at": [-105.74557, 39.22557], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1093 Arrowhead Dr, Como", "cat": "address", "at": [-105.76277, 39.23765], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "3570 county rd 43 bailey co 80421", "cat": "address-typed", "at": [-105.47935, 39.4781], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "283 S Vermillion Rd", "cat": "address-street-only", "at": [-105.35063, 39.02371], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "60 S Circle Dr, Bailey, CO 80421, USA", "cat": "address-google", "at": [-105.44652, 39.42784], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "5186 Routt Rd, Hartsel", "cat": "address", "at": [-105.67484, 39.05549], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "933 arland rd como co 80432", "cat": "address-typed", "at": [-105.76356, 39.26999], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "31 Buzzsaw Ln", "cat": "address-street-only", "at": [-105.98652, 39.25648], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "513 War Ln, Como, CO 80432, USA", "cat": "address-google", "at": [-105.76172, 39.25663], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "30 Tiara Rd, Lake George", "cat": "address", "at": [-105.51077, 38.96814], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "361 palomino rd hartsel co 80456", "cat": "address-typed", "at": [-105.7441, 39.26987], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1564 Valley Of The Sun Dr", "cat": "address-street-only", "at": [-106.09148, 39.25342], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "668 Overland Cir, Jefferson, CO 80456, USA", "cat": "address-google", "at": [-105.73275, 39.25815], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "109 Buttermilk Ln, Bailey", "cat": "address", "at": [-105.41023, 39.45946], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "210 chisholm way alma co 80420", "cat": "address-typed", "at": [-106.05978, 39.28034], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "425 Crazy Horse Trl", "cat": "address-street-only", "at": [-105.74598, 38.98008], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "35651 Upper Aspen Ln, Pine, CO 80470, USA", "cat": "address-google", "at": [-105.4005, 39.5042], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "375 Basin View Rd, Como", "cat": "address", "at": [-105.86764, 39.22221], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1802 shelton dr bailey co 80421", "cat": "address-typed", "at": [-105.50561, 39.50912], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "893 Stagestop Rd", "cat": "address-street-only", "at": [-105.72426, 39.28917], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "1328 Palomino Rd, Como, CO 80432, USA", "cat": "address-google", "at": [-105.74792, 39.26866], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "2785 Bare Trl, Hartsel", "cat": "address", "at": [-105.9304, 39.06278], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "3159 county rd 6 alma co 80420", "cat": "address-typed", "at": [-106.06209, 39.33637], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "700 Silverheels Rd", "cat": "address-street-only", "at": [-105.98856, 39.24325], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "43 Blueberry Trl, Bailey, CO 80421, USA", "cat": "address-google", "at": [-105.40588, 39.42418], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "117 Badger Cir, Guffey", "cat": "address", "at": [-105.58841, 38.74023], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "151 tee ln hartsel co 80449", "cat": "address-typed", "at": [-105.60928, 39.03596], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "200 Bar D Rd", "cat": "address-street-only", "at": [-105.89841, 39.29401], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "55 Road P-78, Bailey, CO 80421, USA", "cat": "address-google", "at": [-105.51898, 39.5008], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "368 Swallow Rock Tr, Como", "cat": "address", "at": [-105.74541, 39.21121], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "160 grousemont ln bailey co 80421", "cat": "address-typed", "at": [-105.516, 39.41238], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "344 Mower Ct", "cat": "address-street-only", "at": [-105.906, 38.87001], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "1411 Shelton Dr, Bailey, CO 80421, USA", "cat": "address-google", "at": [-105.5093, 39.50612], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "8933 Clear Creek Rd, Hartsel", "cat": "address", "at": [-105.62468, 39.06821], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "998 ponderosa rd alma co 80420", "cat": "address-typed", "at": [-106.02932, 39.25548], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "608 Rio Blanco Rd", "cat": "address-street-only", "at": [-105.76186, 39.05187], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "1839 Valley Of The Sun Dr, Fairplay, CO 80440, USA", "cat": "address-google", "at": [-106.0873, 39.25365], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "2721 Michigan Hill Rd, Jefferson", "cat": "address", "at": [-105.82485, 39.36592], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1331 n quarter horse rd como co 80432", "cat": "address-typed", "at": [-105.74315, 39.27518], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "83 Sulky Ct", "cat": "address-street-only", "at": [-105.90516, 38.83282], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "228 Gold Trl, Fairplay, CO 80440, USA", "cat": "address-google", "at": [-106.08653, 39.2314], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "2000 Co Rd 5, Fairplay", "cat": "address", "at": [-106.02166, 39.13822], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "504 valley tr florissant co 80816", "cat": "address-typed", "at": [-105.39932, 38.90879], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1202 Haida Rd", "cat": "address-street-only", "at": [-105.758, 39.2291], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "850 Hayhook Wy, Hartsel, CO 80449, USA", "cat": "address-google", "at": [-105.93963, 38.9066], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "4957 Arrowhead Dr, Como", "cat": "address", "at": [-105.78321, 39.24774], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "429 turk pony wy como co 80432", "cat": "address-typed", "at": [-105.7529, 39.26582], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "387 Jasper Way", "cat": "address-street-only", "at": [-105.68585, 39.12506], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "450 Castello Ave, Fairplay, CO 80440, USA", "cat": "address-google", "at": [-106.00047, 39.22705], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1714 Wagon Wheel Rd, Hartsel", "cat": "address", "at": [-105.94275, 38.91357], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "88 road 114 bailey co 80421", "cat": "address-typed", "at": [-105.40033, 39.35182], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "355 Margaret Pl", "cat": "address-street-only", "at": [-105.71274, 39.09688], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "14 Ute Way, Fairplay, CO 80440, USA", "cat": "address-google", "at": [-106.09098, 39.25094], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "279 Saguaro Rd, Hartsel", "cat": "address", "at": [-105.7007, 39.12566], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "271 s sacramento dr fairplay co 80440", "cat": "address-typed", "at": [-106.10474, 39.23584], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "531 Wagon Wheel Rd", "cat": "address-street-only", "at": [-105.43013, 38.7921], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "40 Whistle Way, Hartsel, CO 80449, USA", "cat": "address-google", "at": [-105.97032, 39.00278], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "55375 Hwy 285, Shawnee", "cat": "address", "at": [-105.57007, 39.43261], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "534 montoya ln lake george co 80827", "cat": "address-typed", "at": [-105.59437, 39.0325], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "402 Pine Dr", "cat": "address-street-only", "at": [-105.3734, 38.84225], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "81 Melba Ln, Fairplay, CO 80440, USA", "cat": "address-google", "at": [-106.07509, 39.2273], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1757 Snyder Creek Rd, Jefferson", "cat": "address", "at": [-105.7611, 39.37073], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1159 mt evans blvd pine co 80470", "cat": "address-typed", "at": [-105.4071, 39.47871], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "112 Ploma Rd", "cat": "address-street-only", "at": [-105.80034, 38.99909], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "265 Blue Spruce Dr, Pine, CO 80470, USA", "cat": "address-google", "at": [-105.4358, 39.51484], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "2400 Co Rd 43, Bailey", "cat": "address", "at": [-105.47379, 39.46399], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "39442 hwy 24 lake george co 80827", "cat": "address-typed", "at": [-105.34688, 38.96553], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1115 Rudisill St", "cat": "address-street-only", "at": [-105.94369, 39.12082], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "10869 Witcher Mountain Rd, Guffey, CO 80820, USA", "cat": "address-google", "at": [-105.40139, 38.76069], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1215 Stampede Way, Hartsel", "cat": "address", "at": [-105.90077, 38.84681], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "332 circle 73 fairplay co 80440", "cat": "address-typed", "at": [-106.04309, 39.2076], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "1176 Brahma Cir", "cat": "address-street-only", "at": [-105.88992, 38.8323], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "4300 N Meadow Cabins Ln, Pine, CO 80470, USA", "cat": "address-google", "at": [-105.43546, 39.46841], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "351 Summit Rd, Hartsel", "cat": "address", "at": [-105.72897, 39.07253], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "855 n margaret pl hartsel co 80449", "cat": "address-typed", "at": [-105.70168, 39.0922], "km": 0.3, "src": "openaddresses-co", "county": "Park"}
+{"q": "530 Overland Cir", "cat": "address-street-only", "at": [-105.7352, 39.25448], "km": 0.3, "src": "openaddresses-co", "county": "Park", "top": 5}
+{"q": "56491 County Road T, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.49725, 40.39167], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "5924 Co Rd G, Joes", "cat": "address", "at": [-102.68792, 39.65459], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "147 grove wray co 80758", "cat": "address-typed", "at": [-102.21394, 40.08195], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "245 W 2nd Street", "cat": "address-street-only", "at": [-102.22441, 40.08025], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "208 Main, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.72424, 40.12395], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "506 Apache, Yuma", "cat": "address", "at": [-102.72966, 40.13538], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "835 franklin street wray co 80758", "cat": "address-typed", "at": [-102.23009, 40.07366], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "33551 Highway 34", "cat": "address-street-only", "at": [-102.18506, 40.08776], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "35497 Campbell, Laird, CO 80758, USA", "cat": "address-google", "at": [-102.10337, 40.08162], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "29222 Co Rd 54, Wray", "cat": "address", "at": [-102.25935, 40.35134], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "114 albany yuma co 80759", "cat": "address-typed", "at": [-102.72277, 40.12669], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "15914 County Road 52", "cat": "address-street-only", "at": [-102.51869, 40.3148], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "21923 Co Rd 40, Wray, CO 80758, USA", "cat": "address-google", "at": [-102.40725, 40.16085], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "6210 County Road Aa, Idalia", "cat": "address", "at": [-102.34212, 39.66554], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "39556 co rd 1 burlington co 80807", "cat": "address-typed", "at": [-102.05193, 39.58747], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "32993 County Road U", "cat": "address-street-only", "at": [-102.48257, 40.04304], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "46420 Co Rd Rr, Wray, CO 80758, USA", "cat": "address-google", "at": [-102.07445, 40.24156], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "19511 County Road Bb, Vernon", "cat": "address", "at": [-102.33955, 39.85758], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "11855 co rd 8 kirk co 80824", "cat": "address-typed", "at": [-102.57804, 39.68771], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "128 N Main Street", "cat": "address-street-only", "at": [-102.72411, 40.12705], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "34251 County Road E, Yuma, CO 80758, USA", "cat": "address-google", "at": [-102.74248, 40.06606], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "36725 Co Rd Ff, Wray", "cat": "address", "at": [-102.27324, 40.0998], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "31482 co rd jj wray co 80758", "cat": "address-typed", "at": [-102.20768, 40.02477], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "602 N Main Street", "cat": "address-street-only", "at": [-102.72407, 40.13123], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "32223 County Road 33.6, Wray, CO 80758, USA", "cat": "address-google", "at": [-102.20474, 40.05908], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "215 Railway, Wray", "cat": "address", "at": [-102.22396, 40.08182], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "559 emerson street wray co 80758", "cat": "address-typed", "at": [-102.2291, 40.07578], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "36830 Highway 385", "cat": "address-street-only", "at": [-102.22275, 40.10142], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "500 W Sixth Avenue, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.72975, 40.12062], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "101 N Birch Street, Yuma", "cat": "address", "at": [-102.72578, 40.12648], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "231 6th wray co 80758", "cat": "address-typed", "at": [-102.22426, 40.07613], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "429 Co Rd Y", "cat": "address-street-only", "at": [-102.36696, 39.57821], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "17150 County Road Pp, Wray, CO 80758, USA", "cat": "address-google", "at": [-102.10706, 39.8195], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "36851 Co Rd V, Eckley", "cat": "address", "at": [-102.45501, 40.10462], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "109 gum yuma co 80759", "cat": "address-typed", "at": [-102.733, 40.12518], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "130 4th", "cat": "address-street-only", "at": [-102.22127, 40.07775], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "215 Main, Wray, CO 80758, USA", "cat": "address-google", "at": [-102.22252, 40.07979], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "1009 W First Avenue, Yuma", "cat": "address", "at": [-102.73694, 40.12503], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "200 us route 34 yuma co 80759", "cat": "address-typed", "at": [-102.72659, 40.11816], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "34587 County Road Rr", "cat": "address-street-only", "at": [-102.08043, 40.06849], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "35594 County Road Dd.75, Wray, CO 80758, USA", "cat": "address-google", "at": [-102.28911, 40.08569], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "25004 County Road 19, Vernon", "cat": "address", "at": [-102.32873, 39.83983], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "113 buffalo yuma co 80759", "cat": "address-typed", "at": [-102.7207, 40.12653], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "6489 Highway 36", "cat": "address-street-only", "at": [-102.67893, 39.65621], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "412 Gum, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.73379, 40.12172], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "306 S Ash Street, Yuma", "cat": "address", "at": [-102.72556, 40.123], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "38029 co rd k yuma co 80759", "cat": "address-typed", "at": [-102.64471, 40.1191], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "7328 County Road P", "cat": "address-street-only", "at": [-102.55157, 39.67872], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "422 S Albany Street, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.72271, 40.12148], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "50517 Co Rd Rr, Wray", "cat": "address", "at": [-102.07648, 40.301], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "53510 co rd nn wray co 80758", "cat": "address-typed", "at": [-102.14072, 40.34653], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "109 Main Street", "cat": "address-street-only", "at": [-102.48916, 40.11267], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "32100 County Road 30, Wray, CO 80758, USA", "cat": "address-google", "at": [-102.20229, 39.99922], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "5537 Co Rd 40, Yuma", "cat": "address", "at": [-102.70882, 40.14782], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "2944 co rd c joes co 80822", "cat": "address-typed", "at": [-102.76384, 39.61036], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "33507 Colo Hwy 59", "cat": "address-street-only", "at": [-102.72186, 40.0538], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "47534 Co Rd S, Eckley, CO 80727, USA", "cat": "address-google", "at": [-102.50627, 40.26016], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "25458 Co Rd W, Vernon", "cat": "address", "at": [-102.42945, 39.93996], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "609 ash yuma co 80759", "cat": "address-typed", "at": [-102.72487, 40.12004], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "39101 County Road 19", "cat": "address-street-only", "at": [-102.06927, 39.8497], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "49669 Co Rd E, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.7373, 40.28737], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "13723 Co Rd 52, Yuma", "cat": "address", "at": [-102.55242, 40.32303], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "309 railroad yuma co 80759", "cat": "address-typed", "at": [-102.72888, 40.12661], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "35952 Highway 385", "cat": "address-street-only", "at": [-102.22728, 40.08924], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "5400 County Road Ll.5, Hale, CO 80735, USA", "cat": "address-google", "at": [-102.14242, 39.65219], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "26258 Denver, Vernon", "cat": "address", "at": [-102.30745, 39.94084], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "602 s. main street yuma co 80759", "cat": "address-typed", "at": [-102.72424, 40.1202], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "911 S Albany Street", "cat": "address-street-only", "at": [-102.72222, 40.117], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "228 E 5th Street, Wray, CO 80758, USA", "cat": "address-google", "at": [-102.21989, 40.07677], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "703 Main, Yuma", "cat": "address", "at": [-102.72346, 40.11925], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "9031 co rd cc.9 idalia co 80735", "cat": "address-typed", "at": [-102.29333, 39.70282], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "1611 C", "cat": "address-street-only", "at": [-102.23449, 40.09922], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "3608 County Road N, Kirk, CO 80824, USA", "cat": "address-google", "at": [-102.56873, 39.62181], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "908 Albany, Yuma", "cat": "address", "at": [-102.72293, 40.1172], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "216 n albany street yuma co 80759", "cat": "address-typed", "at": [-102.72266, 40.12769], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "27027 County Road 45", "cat": "address-street-only", "at": [-102.29806, 40.20509], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "28725 Us Highway 34, Wray, CO 80758, USA", "cat": "address-google", "at": [-102.27114, 40.07695], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "12997 County Road 26, Eckley", "cat": "address", "at": [-102.56324, 39.95449], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "59010 co rd nn holyoke co 80758", "cat": "address-typed", "at": [-102.12847, 40.42594], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "702 Main", "cat": "address-street-only", "at": [-102.72432, 40.11922], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "29640 Co Rd 38, Wray, CO 80758, USA", "cat": "address-google", "at": [-102.25407, 40.11831], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "340 Elm, Wray", "cat": "address", "at": [-102.21558, 40.07786], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "11866 county road 45 yuma co 80759", "cat": "address-typed", "at": [-102.58603, 40.21945], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "39570 Co Rd 51", "cat": "address-street-only", "at": [-102.06509, 40.30713], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "421 S Cedar Street, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.72766, 40.12156], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "25101 Co Rd 35, Wray", "cat": "address", "at": [-102.34105, 40.07682], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "405 hickory yuma co 80759", "cat": "address-typed", "at": [-102.73435, 40.12221], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "13391 Co Rd 8", "cat": "address-street-only", "at": [-102.54888, 39.68633], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "907 Columbus, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.71987, 40.11701], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "516 Franklin Street, Wray", "cat": "address", "at": [-102.2299, 40.07633], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "9221 us routes 36 385 idalia co 80735", "cat": "address-typed", "at": [-102.25476, 39.70585], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "34743 Co Rd 22", "cat": "address-street-only", "at": [-102.15562, 39.89555], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "1597 Co Rd V, Kirk, CO 80824, USA", "cat": "address-google", "at": [-102.44007, 39.5931], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "27999 Co Rd 2, Burlington", "cat": "address", "at": [-102.26966, 39.60599], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "807 elm yuma co 80759", "cat": "address-typed", "at": [-102.72991, 40.13351], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "609 Main", "cat": "address-street-only", "at": [-102.72326, 40.13138], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "401 S Ash Street, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.72498, 40.12218], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "503 Adams, Wray", "cat": "address", "at": [-102.22374, 40.07682], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "27489 co rd cc vernon co 80755", "cat": "address-typed", "at": [-102.32152, 39.97016], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "806 Dexter", "cat": "address-street-only", "at": [-102.22671, 40.07418], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "816 Buffalo, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.72157, 40.118], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "54395 Co Rd D, Yuma", "cat": "address", "at": [-102.7615, 40.35677], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "26845 co rd 9.1 idalia co 80735", "cat": "address-typed", "at": [-102.29414, 39.70371], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "100 Hoag", "cat": "address-street-only", "at": [-102.72457, 40.12953], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "10591 Co Rd 35, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.61451, 40.07618], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "306 Curtis, Eckley", "cat": "address", "at": [-102.48588, 40.10912], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "203 albany yuma co 80759", "cat": "address-typed", "at": [-102.72202, 40.12417], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "55512 County Road Hh", "cat": "address-street-only", "at": [-102.21818, 40.37507], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "575 Franklin Street, Wray, CO 80758, USA", "cat": "address-google", "at": [-102.2304, 40.07551], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "14094 Us Route 36, Kirk", "cat": "address", "at": [-102.53545, 39.6573], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "3265 county road 38 yuma co 80759", "cat": "address-typed", "at": [-102.7517, 40.11903], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "8504 County Road 7", "cat": "address-street-only", "at": [-102.64411, 39.66524], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "26101 Washington, Vernon, CO 80755, USA", "cat": "address-google", "at": [-102.31531, 39.94738], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "520 7th, Wray", "cat": "address", "at": [-102.22838, 40.07481], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "4954 county road b cope co 80812", "cat": "address-typed", "at": [-102.77827, 39.63677], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "120 2nd", "cat": "address-street-only", "at": [-102.72268, 40.12475], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "6545 County Road 39.5, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.68554, 40.14399], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "31455 Co Rd 0, Burlington", "cat": "address", "at": [-102.20359, 39.57305], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "38973 co rd pp wray co 80758", "cat": "address-typed", "at": [-102.1263, 40.13312], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "10524 Co Rd 53", "cat": "address-street-only", "at": [-102.6126, 40.33464], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "215 N Buffalo Street, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.72079, 40.12753], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "145 Main Street, Wray", "cat": "address", "at": [-102.22237, 40.08016], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "37500 co rd cc wray co 80758", "cat": "address-typed", "at": [-102.32127, 40.11147], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "16511 Co Rd 52", "cat": "address-street-only", "at": [-102.49937, 40.32263], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "423 N Main Street, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.72343, 40.12991], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "1008 Hale, Wray", "cat": "address", "at": [-102.2321, 40.07194], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "421 us route 385 wray co 80758", "cat": "address-typed", "at": [-102.22785, 40.07739], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "46776 County Road M", "cat": "address-street-only", "at": [-102.60294, 40.24662], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "29254 Co Rd 35, Wray, CO 80758, USA", "cat": "address-google", "at": [-102.26104, 40.06731], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "605 Columbus, Yuma", "cat": "address", "at": [-102.71942, 40.13126], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "113 n buffalo street yuma co 80759", "cat": "address-typed", "at": [-102.72071, 40.12648], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "35191 County Road Ff", "cat": "address-street-only", "at": [-102.2677, 40.07826], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "950 Franklin Street, Wray, CO 80758, USA", "cat": "address-google", "at": [-102.22944, 40.07253], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "1017 W 7th Street, Wray", "cat": "address", "at": [-102.23455, 40.0759], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "30722 co rd 22 wray co 80758", "cat": "address-typed", "at": [-102.22753, 39.89474], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "4049 Co Rd 48", "cat": "address-street-only", "at": [-102.73636, 40.26407], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "9158 Co Rd 2, Kirk, CO 80824, USA", "cat": "address-google", "at": [-102.62748, 39.59646], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "6536 Co Rd 8, Joes", "cat": "address", "at": [-102.67811, 39.6839], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "15943 county road jj idalia co 80735", "cat": "address-typed", "at": [-102.20615, 39.8027], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "212 S. Main Street", "cat": "address-street-only", "at": [-102.72415, 40.1238], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "408 Birch, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.72718, 40.13003], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "24770 County Road Bb, Vernon", "cat": "address", "at": [-102.33093, 39.92984], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "801 w beatty avenue (co rd 39) yuma co 80759", "cat": "address-typed", "at": [-102.73379, 40.13246], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "55400 County Road V.5", "cat": "address-street-only", "at": [-102.43785, 40.37384], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "760 Franklin Street, Wray, CO 80758, USA", "cat": "address-google", "at": [-102.22939, 40.07455], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "703 1st, Wray", "cat": "address", "at": [-102.21411, 40.08138], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "810 8th yuma co 80759", "cat": "address-typed", "at": [-102.73452, 40.1187], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "30488 Co Rd 14", "cat": "address-street-only", "at": [-102.22924, 39.77478], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "32358 Co Rd 10, Idalia, CO 80735, USA", "cat": "address-google", "at": [-102.19261, 39.71385], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "5729 Highway 34, Yuma", "cat": "address", "at": [-102.70484, 40.11929], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "230 railroad yuma co 80759", "cat": "address-typed", "at": [-102.72801, 40.12711], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "1000 Albany", "cat": "address-street-only", "at": [-102.72398, 40.11423], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "810 Main, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.72436, 40.11817], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "49400 Co Rd Rr, Wray", "cat": "address", "at": [-102.07396, 40.2847], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "704 s hickory street yuma co 80759", "cat": "address-typed", "at": [-102.735, 40.11905], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "7737 County Road Ll.5", "cat": "address-street-only", "at": [-102.15513, 39.6817], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "34109 County Road E, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.73906, 40.06252], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "25817 Colorado, Vernon", "cat": "address", "at": [-102.31634, 39.94573], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "1228 co rd h joes co 80822", "cat": "address-typed", "at": [-102.66155, 39.5861], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "810 Cedar", "cat": "address-street-only", "at": [-102.72797, 40.13354], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "3686 Co Rd 46, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.74261, 40.23381], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "302 N Albany Street, Yuma", "cat": "address", "at": [-102.72265, 40.12821], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "28126 co rd a yuma co 80759", "cat": "address-typed", "at": [-102.80278, 39.9788], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "9567 County Road Cc", "cat": "address-street-only", "at": [-102.31319, 39.70951], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "36121 County Road G, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.70142, 40.09153], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "32510 Co Rd 22, Wray", "cat": "address", "at": [-102.19501, 39.89059], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "1014 w 7th street wray co 80758", "cat": "address-typed", "at": [-102.23361, 40.0752], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "527 Ash Street", "cat": "address-street-only", "at": [-102.22115, 40.07644], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "4255 County Road R, Kirk, CO 80824, USA", "cat": "address-google", "at": [-102.52156, 39.63058], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "3471 Co Rd 8, Joes", "cat": "address", "at": [-102.73709, 39.6853], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "47500 co rd b yuma co 80759", "cat": "address-typed", "at": [-102.79238, 40.25573], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "206 Main", "cat": "address-street-only", "at": [-102.22163, 40.07976], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "9193 Highway 36, Joes, CO 80822, USA", "cat": "address-google", "at": [-102.62883, 39.66145], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "513 Birch, Wray", "cat": "address", "at": [-102.21978, 40.07642], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "6538 highway 36 joes co 80822", "cat": "address-typed", "at": [-102.6785, 39.6555], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "30174 Co Rd 6", "cat": "address-street-only", "at": [-102.2298, 39.65869], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "33895 Co Rd Bb, Wray, CO 80758, USA", "cat": "address-google", "at": [-102.342, 40.05957], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "1516 Cedar, Yuma", "cat": "address", "at": [-102.72809, 40.11144], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "106 elm street wray co 80758", "cat": "address-typed", "at": [-102.21531, 40.08089], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "409 Beatty", "cat": "address-street-only", "at": [-102.72004, 40.1327], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "308.5 E Ninth Avenue, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.71999, 40.11767], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "511 Elm, Yuma", "cat": "address", "at": [-102.73029, 40.12094], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "435 w hoag avenue yuma co 80759", "cat": "address-typed", "at": [-102.73045, 40.12906], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "406 Hickory", "cat": "address-street-only", "at": [-102.73514, 40.12209], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "401 Main, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.72342, 40.1221], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "216 Birch, Yuma", "cat": "address", "at": [-102.72641, 40.12739], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "311 adams street wray co 80758", "cat": "address-typed", "at": [-102.22373, 40.07861], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "17378 County Road 55.5", "cat": "address-street-only", "at": [-102.48763, 40.36986], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "40630 Colorado Highway 59, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.71549, 40.15639], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "1055 Grant Street, Wray", "cat": "address", "at": [-102.23127, 40.07099], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "36125 county road 58 laird co 80758", "cat": "address-typed", "at": [-102.12064, 40.41396], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "505 Beatty", "cat": "address-street-only", "at": [-102.71749, 40.13246], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "713 Ash, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.72489, 40.11884], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "724 W 9th Street, Wray", "cat": "address", "at": [-102.23053, 40.07325], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "37286 colo hwy 59 yuma co 80759", "cat": "address-typed", "at": [-102.71853, 40.10784], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "29218 Co Rd 54", "cat": "address-street-only", "at": [-102.26056, 40.35089], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "212 5th, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.72163, 40.12157], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "841 4th, Wray", "cat": "address", "at": [-102.23279, 40.07844], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "19375 colo hwy 59 yuma co 80759", "cat": "address-typed", "at": [-102.70743, 39.85061], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "200 Birch", "cat": "address-street-only", "at": [-102.72641, 40.12692], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "126 Porter Avenue, Eckley, CO 80727, USA", "cat": "address-google", "at": [-102.48834, 40.11147], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "201 W Ninth Avenue, Yuma", "cat": "address", "at": [-102.72617, 40.11773], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "319 blake street wray co 80758", "cat": "address-typed", "at": [-102.22508, 40.07846], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "1107 Grant", "cat": "address-street-only", "at": [-102.23064, 40.07046], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "8473 Co Rd 7, Joes, CO 80822, USA", "cat": "address-google", "at": [-102.64548, 39.67086], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "34625 Co Rd 24, Wray", "cat": "address", "at": [-102.15404, 39.92023], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "345 elm wray co 80758", "cat": "address-typed", "at": [-102.21592, 40.07762], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "503 Hale", "cat": "address-street-only", "at": [-102.233, 40.07677], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "425 Pershing, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.72911, 40.12697], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "129 3rd, Wray", "cat": "address", "at": [-102.22112, 40.07915], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "4998 county road aa idalia co 80735", "cat": "address-typed", "at": [-102.34058, 39.63809], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "210 7th", "cat": "address-street-only", "at": [-102.22357, 40.0749], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "511 Cedar, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.72757, 40.12085], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "25471 County Road 30, Vernon", "cat": "address", "at": [-102.32692, 40.00497], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "120 5th yuma co 80759", "cat": "address-typed", "at": [-102.72485, 40.12154], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "420 8th", "cat": "address-street-only", "at": [-102.71937, 40.11895], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "318 N Main Street, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.72407, 40.12888], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "26087 Co Rd W, Vernon", "cat": "address", "at": [-102.43083, 39.94843], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "14572 co rd c joes co 80822", "cat": "address-typed", "at": [-102.76277, 39.78035], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "1107 Grant", "cat": "address-street-only", "at": [-102.23187, 40.06902], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "39510 Co Rd Q, Yuma, CO 80727, USA", "cat": "address-google", "at": [-102.54266, 40.14236], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "440 Cedar, Wray", "cat": "address", "at": [-102.21796, 40.07707], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "53240 co rd rr wray co 80758", "cat": "address-typed", "at": [-102.07018, 40.34059], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "200 Elm", "cat": "address-street-only", "at": [-102.21526, 40.07995], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "910 Main, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.72436, 40.11705], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "508 Franklin Street, Wray", "cat": "address", "at": [-102.22993, 40.07646], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "32504 county road u eckley co 80727", "cat": "address-typed", "at": [-102.46832, 40.03942], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "805 8th", "cat": "address-street-only", "at": [-102.73379, 40.119], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "200 Detroit, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.71911, 40.12731], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "5558 County Road L, Joes", "cat": "address", "at": [-102.61061, 39.64941], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "36860 county road ff wray co 80758", "cat": "address-typed", "at": [-102.26921, 40.10168], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "414 S Albany Street", "cat": "address-street-only", "at": [-102.72274, 40.12175], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "3022 Co Rd M, Kirk, CO 80824, USA", "cat": "address-google", "at": [-102.59187, 39.61312], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "321 Albany, Yuma", "cat": "address", "at": [-102.72218, 40.1225], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "620 main wray co 80758", "cat": "address-typed", "at": [-102.22166, 40.07551], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "410 S Columbus Street", "cat": "address-street-only", "at": [-102.72002, 40.12174], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "621 N Birch Street, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.7257, 40.13206], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "36089 County Road Aa, Wray", "cat": "address", "at": [-102.36121, 40.09117], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "24732 county road 54 wray co 80758", "cat": "address-typed", "at": [-102.34404, 40.34938], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "17833 Co Rd 26", "cat": "address-street-only", "at": [-102.47116, 39.94798], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "702 Buffalo, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.72153, 40.11923], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "224 Main, Yuma", "cat": "address", "at": [-102.72419, 40.12808], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "8995 co rd x kirk co 80735", "cat": "address-typed", "at": [-102.40656, 39.70079], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "3037 Co Rd 39", "cat": "address-street-only", "at": [-102.7551, 40.13302], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "36995 County Road Cc, Wray, CO 80758, USA", "cat": "address-google", "at": [-102.32737, 40.10376], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "102 N Gum Street, Yuma", "cat": "address", "at": [-102.73328, 40.12741], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "5326 co rd 52 yuma co 80759", "cat": "address-typed", "at": [-102.71145, 40.321], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "27999 County Road 2", "cat": "address-street-only", "at": [-102.27373, 39.60445], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "601 Fir, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.73166, 40.12028], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "515 S Hickory Street, Yuma", "cat": "address", "at": [-102.73442, 40.12112], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "48500 co rd p eckley co 80727", "cat": "address-typed", "at": [-102.56558, 40.27129], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "24195 County Road 2.5", "cat": "address-street-only", "at": [-102.32804, 39.61089], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "30245 County Road 8, Idalia, CO 80735, USA", "cat": "address-google", "at": [-102.22947, 39.6894], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "405 S Columbus Street, Yuma", "cat": "address", "at": [-102.7195, 40.12201], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "20495 co rd 2 kirk co 80824", "cat": "address-typed", "at": [-102.40998, 39.60059], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "6644 Co Rd 33", "cat": "address-street-only", "at": [-102.68715, 40.04539], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "31045 County Road Ee, Wray, CO 80758, USA", "cat": "address-google", "at": [-102.2851, 40.01877], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "530 4th, Wray", "cat": "address", "at": [-102.2284, 40.07778], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "33588 co rd j yuma co 80759", "cat": "address-typed", "at": [-102.66215, 40.05504], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "1925 County Road U", "cat": "address-street-only", "at": [-102.46386, 39.59256], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "23875 County Road Z, Vernon, CO 80755, USA", "cat": "address-google", "at": [-102.37752, 39.91717], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "9065 County Road Cc.9, Idalia", "cat": "address", "at": [-102.29338, 39.70328], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "205 n birch street yuma co 80759", "cat": "address-typed", "at": [-102.72579, 40.12695], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "218 W Third Avenue", "cat": "address-street-only", "at": [-102.72627, 40.12351], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "1958 Arlyn, Wray, CO 80758, USA", "cat": "address-google", "at": [-102.21415, 40.05832], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "37801 Brandon, Laird", "cat": "address", "at": [-102.10109, 40.08397], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "942 10th wray co 80758", "cat": "address-typed", "at": [-102.23322, 40.07193], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "3520 Co Rd C", "cat": "address-street-only", "at": [-102.76351, 39.61938], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "542 Clay, Wray, CO 80758, USA", "cat": "address-google", "at": [-102.22589, 40.07619], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "13112 Co Rd 53, Yuma", "cat": "address", "at": [-102.56392, 40.33643], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "114 n albany street yuma co 80759", "cat": "address-typed", "at": [-102.72269, 40.12663], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "934 Dexter", "cat": "address-street-only", "at": [-102.2266, 40.07274], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "1000 Lincoln Street, Wray, CO 80758, USA", "cat": "address-google", "at": [-102.23699, 40.07152], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "3465 Co Rd 16, Yuma", "cat": "address", "at": [-102.73554, 39.80248], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "708 s ash street yuma co 80759", "cat": "address-typed", "at": [-102.72564, 40.11897], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "312 Elm Court", "cat": "address-street-only", "at": [-102.21493, 40.07847], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "349 Wilson Street, Eckley, CO 80727, USA", "cat": "address-google", "at": [-102.49331, 40.11006], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "900 Elm, Yuma", "cat": "address", "at": [-102.7307, 40.13407], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "37810 county road dd.5 wray co 80758", "cat": "address-typed", "at": [-102.29575, 40.11559], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "600 S Columbus Street", "cat": "address-street-only", "at": [-102.72006, 40.12016], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "3797 Co Rd 59, Haxtun, CO 80759, USA", "cat": "address-google", "at": [-102.74507, 40.42446], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "26593 Co Rd X, Vernon", "cat": "address", "at": [-102.41251, 39.95591], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "1312 birch yuma co 80759", "cat": "address-typed", "at": [-102.72707, 40.11276], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "612 Us Route 34-(W 3rd Street)", "cat": "address-street-only", "at": [-102.21546, 40.07877], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "5553 Co Rd G, Joes, CO 80822, USA", "cat": "address-google", "at": [-102.68945, 39.64955], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "998 Co Rd Jj, Burlington", "cat": "address", "at": [-102.19183, 39.58709], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "26188b co rd 26-vernon street vernon co 80755", "cat": "address-typed", "at": [-102.31402, 39.94769], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "28995 Co Rd 10", "cat": "address-street-only", "at": [-102.255, 39.71727], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "29499 Co Rd H, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.67863, 39.99469], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "54381 Co Rd Bb, Holyoke", "cat": "address", "at": [-102.35066, 40.36116], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "24983 county road 19 vernon co 80755", "cat": "address-typed", "at": [-102.33925, 39.85032], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "46326 Co Rd L", "cat": "address-street-only", "at": [-102.62295, 40.23963], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "509 Emerson Street, Wray, CO 80758, USA", "cat": "address-google", "at": [-102.22911, 40.07662], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "305 Juniper, Yuma", "cat": "address", "at": [-102.73671, 40.12296], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "400 homestead yuma co 80759", "cat": "address-typed", "at": [-102.71549, 40.1351], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "24878 County Road 6", "cat": "address-street-only", "at": [-102.32904, 39.6559], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "406 N Albany Street, Yuma, CO 80759, USA", "cat": "address-google", "at": [-102.72262, 40.12934], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "30285 County Road 35, Wray", "cat": "address", "at": [-102.24168, 40.07661], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "1011 us route 385 wray co 80758", "cat": "address-typed", "at": [-102.22717, 40.07229], "km": 0.3, "src": "openaddresses-co", "county": "Yuma"}
+{"q": "312 Buffalo", "cat": "address-street-only", "at": [-102.72137, 40.12852], "km": 0.3, "src": "openaddresses-co", "county": "Yuma", "top": 5}
+{"q": "80535", "cat": "zip", "at": [-105.19106, 40.73622], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80923", "cat": "zip", "at": [-104.71434, 38.92674], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80624", "cat": "zip", "at": [-104.42306, 40.43545], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "81648", "cat": "zip", "at": [-108.79199, 39.90449], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80911", "cat": "zip", "at": [-104.71973, 38.75283], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "81025", "cat": "zip", "at": [-104.3553, 38.45505], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80116", "cat": "zip", "at": [-104.70971, 39.32002], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80818", "cat": "zip", "at": [-103.46484, 39.42169], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "81638", "cat": "zip", "at": [-107.64273, 40.3002], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80264", "cat": "zip", "at": [-104.98548, 39.74248], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "81036", "cat": "zip", "at": [-102.79283, 38.41512], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80206", "cat": "zip", "at": [-104.95251, 39.73037], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80654", "cat": "zip", "at": [-104.08188, 40.13559], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80735", "cat": "zip", "at": [-102.24408, 39.70987], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80461", "cat": "zip", "at": [-106.28787, 39.24224], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "81248", "cat": "zip", "at": [-106.50005, 38.41921], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80031", "cat": "zip", "at": [-105.0388, 39.87395], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "81151", "cat": "zip", "at": [-105.71165, 37.23907], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80136", "cat": "zip", "at": [-104.27993, 39.79198], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80109", "cat": "zip", "at": [-104.91462, 39.37178], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80513", "cat": "zip", "at": [-105.11855, 40.29945], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80925", "cat": "zip", "at": [-104.64388, 38.77005], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80829", "cat": "zip", "at": [-104.93297, 38.8291], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80813", "cat": "zip", "at": [-105.12013, 38.75443], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "81413", "cat": "zip", "at": [-107.89907, 38.97574], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "81643", "cat": "zip", "at": [-108.14929, 39.12409], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80650", "cat": "zip", "at": [-104.78122, 40.64873], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80645", "cat": "zip", "at": [-104.64919, 40.28331], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80816", "cat": "zip", "at": [-105.31586, 38.85774], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80831", "cat": "zip", "at": [-104.49994, 38.98112], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80433", "cat": "zip", "at": [-105.30344, 39.49811], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80016", "cat": "zip", "at": [-104.72271, 39.59293], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "81303", "cat": "zip", "at": [-107.85483, 37.12438], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "81227", "cat": "zip", "at": [-106.2901, 38.54933], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80487", "cat": "zip", "at": [-106.88595, 40.58143], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80467", "cat": "zip", "at": [-106.82725, 40.20877], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80301", "cat": "zip", "at": [-105.20089, 40.04569], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80910", "cat": "zip", "at": [-104.77458, 38.81207], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80454", "cat": "zip", "at": [-105.24746, 39.62988], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "80822", "cat": "zip", "at": [-102.67866, 39.67778], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "Fort Collins", "cat": "town-bare", "at": [-105.06483, 40.54822], "km": 6.87, "src": "census-place-gazetteer", "top": 5}
+{"q": "Fort Collins, CO", "cat": "town", "at": [-105.06483, 40.54822], "km": 6.87, "src": "census-place-gazetteer"}
+{"q": "Gilcrest", "cat": "town-bare", "at": [-104.78202, 40.28416], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Gilcrest, CO", "cat": "town", "at": [-104.78202, 40.28416], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Delta", "cat": "town-bare", "at": [-108.08799, 38.75737], "km": 3.31, "src": "census-place-gazetteer", "top": 5}
+{"q": "Delta, CO", "cat": "town", "at": [-108.08799, 38.75737], "km": 3.31, "src": "census-place-gazetteer"}
+{"q": "Las Animas", "cat": "town-bare", "at": [-103.22323, 38.06967], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Las Animas, CO", "cat": "town", "at": [-103.22323, 38.06967], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Red Cliff", "cat": "town-bare", "at": [-106.36994, 39.50929], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Red Cliff, CO", "cat": "town", "at": [-106.36994, 39.50929], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Yuma", "cat": "town-bare", "at": [-102.71564, 40.12251], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Yuma, CO", "cat": "town", "at": [-102.71564, 40.12251], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Broomfield", "cat": "town-bare", "at": [-105.0509, 39.95388], "km": 5.21, "src": "census-place-gazetteer", "top": 5}
+{"q": "Broomfield, CO", "cat": "town", "at": [-105.0509, 39.95388], "km": 5.21, "src": "census-place-gazetteer"}
+{"q": "Silt", "cat": "town-bare", "at": [-107.65274, 39.54798], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Silt, CO", "cat": "town", "at": [-107.65274, 39.54798], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Columbine Valley", "cat": "town-bare", "at": [-105.03088, 39.59957], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Columbine Valley, CO", "cat": "town", "at": [-105.03088, 39.59957], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Glendale", "cat": "town-bare", "at": [-104.93616, 39.70305], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Glendale, CO", "cat": "town", "at": [-104.93616, 39.70305], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Julesburg", "cat": "town-bare", "at": [-102.26271, 40.98486], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Julesburg, CO", "cat": "town", "at": [-102.26271, 40.98486], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Kim", "cat": "town-bare", "at": [-103.35341, 37.24706], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Kim, CO", "cat": "town", "at": [-103.35341, 37.24706], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Vail", "cat": "town-bare", "at": [-106.36246, 39.63778], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Vail, CO", "cat": "town", "at": [-106.36246, 39.63778], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Sugar City", "cat": "town-bare", "at": [-103.66331, 38.23277], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Sugar City, CO", "cat": "town", "at": [-103.66331, 38.23277], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Severance", "cat": "town-bare", "at": [-104.86347, 40.50594], "km": 3.26, "src": "census-place-gazetteer", "top": 5}
+{"q": "Severance, CO", "cat": "town", "at": [-104.86347, 40.50594], "km": 3.26, "src": "census-place-gazetteer"}
+{"q": "Wheat Ridge", "cat": "town-bare", "at": [-105.1048, 39.77267], "km": 2.78, "src": "census-place-gazetteer", "top": 5}
+{"q": "Wheat Ridge, CO", "cat": "town", "at": [-105.1048, 39.77267], "km": 2.78, "src": "census-place-gazetteer"}
+{"q": "Poncha Springs", "cat": "town-bare", "at": [-106.0721, 38.52123], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Poncha Springs, CO", "cat": "town", "at": [-106.0721, 38.52123], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Oak Creek", "cat": "town-bare", "at": [-106.95764, 40.27402], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Oak Creek, CO", "cat": "town", "at": [-106.95764, 40.27402], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Keystone", "cat": "town-bare", "at": [-105.93199, 39.60709], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Keystone, CO", "cat": "town", "at": [-105.93199, 39.60709], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Telluride", "cat": "town-bare", "at": [-107.81815, 37.94023], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Telluride, CO", "cat": "town", "at": [-107.81815, 37.94023], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Limon", "cat": "town-bare", "at": [-103.68591, 39.26507], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Limon, CO", "cat": "town", "at": [-103.68591, 39.26507], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Campo", "cat": "town-bare", "at": [-102.5788, 37.10471], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Campo, CO", "cat": "town", "at": [-102.5788, 37.10471], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Granby", "cat": "town-bare", "at": [-105.91939, 40.0648], "km": 3.23, "src": "census-place-gazetteer", "top": 5}
+{"q": "Granby, CO", "cat": "town", "at": [-105.91939, 40.0648], "km": 3.23, "src": "census-place-gazetteer"}
+{"q": "Louisville", "cat": "town-bare", "at": [-105.14327, 39.96958], "km": 2.56, "src": "census-place-gazetteer", "top": 5}
+{"q": "Louisville, CO", "cat": "town", "at": [-105.14327, 39.96958], "km": 2.56, "src": "census-place-gazetteer"}
+{"q": "Stratton", "cat": "town-bare", "at": [-102.60347, 39.30288], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Stratton, CO", "cat": "town", "at": [-102.60347, 39.30288], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Minturn", "cat": "town-bare", "at": [-106.38157, 39.53557], "km": 2.48, "src": "census-place-gazetteer", "top": 5}
+{"q": "Minturn, CO", "cat": "town", "at": [-106.38157, 39.53557], "km": 2.48, "src": "census-place-gazetteer"}
+{"q": "Dolores", "cat": "town-bare", "at": [-108.4995, 37.47458], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Dolores, CO", "cat": "town", "at": [-108.4995, 37.47458], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Trinidad", "cat": "town-bare", "at": [-104.49033, 37.17316], "km": 2.78, "src": "census-place-gazetteer", "top": 5}
+{"q": "Trinidad, CO", "cat": "town", "at": [-104.49033, 37.17316], "km": 2.78, "src": "census-place-gazetteer"}
+{"q": "Dinosaur", "cat": "town-bare", "at": [-109.00679, 40.23986], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Dinosaur, CO", "cat": "town", "at": [-109.00679, 40.23986], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Green Mountain Falls", "cat": "town-bare", "at": [-105.01966, 38.93495], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Green Mountain Falls, CO", "cat": "town", "at": [-105.01966, 38.93495], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Leadville", "cat": "town-bare", "at": [-106.29346, 39.24728], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Leadville, CO", "cat": "town", "at": [-106.29346, 39.24728], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Foxfield", "cat": "town-bare", "at": [-104.78574, 39.58814], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Foxfield, CO", "cat": "town", "at": [-104.78574, 39.58814], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Cokedale", "cat": "town-bare", "at": [-104.62159, 37.14422], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cokedale, CO", "cat": "town", "at": [-104.62159, 37.14422], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Winter Park", "cat": "town-bare", "at": [-105.78286, 39.87875], "km": 3.75, "src": "census-place-gazetteer", "top": 5}
+{"q": "Winter Park, CO", "cat": "town", "at": [-105.78286, 39.87875], "km": 3.75, "src": "census-place-gazetteer"}
+{"q": "Evans", "cat": "town-bare", "at": [-104.74836, 40.35016], "km": 2.96, "src": "census-place-gazetteer", "top": 5}
+{"q": "Evans, CO", "cat": "town", "at": [-104.74836, 40.35016], "km": 2.96, "src": "census-place-gazetteer"}
+{"q": "Greeley", "cat": "town-bare", "at": [-104.77104, 40.41403], "km": 6.46, "src": "census-place-gazetteer", "top": 5}
+{"q": "Greeley, CO", "cat": "town", "at": [-104.77104, 40.41403], "km": 6.46, "src": "census-place-gazetteer"}
+{"q": "Rocky Ford", "cat": "town-bare", "at": [-103.7221, 38.04988], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Rocky Ford, CO", "cat": "town", "at": [-103.7221, 38.04988], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Victor", "cat": "town-bare", "at": [-105.14189, 38.70874], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Victor, CO", "cat": "town", "at": [-105.14189, 38.70874], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Olathe", "cat": "town-bare", "at": [-107.98328, 38.60853], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Olathe, CO", "cat": "town", "at": [-107.98328, 38.60853], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Idaho Springs", "cat": "town-bare", "at": [-105.50376, 39.74935], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Idaho Springs, CO", "cat": "town", "at": [-105.50376, 39.74935], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Breckenridge", "cat": "town-bare", "at": [-106.04325, 39.49948], "km": 2.23, "src": "census-place-gazetteer", "top": 5}
+{"q": "Breckenridge, CO", "cat": "town", "at": [-106.04325, 39.49948], "km": 2.23, "src": "census-place-gazetteer"}
+{"q": "Palisade", "cat": "town-bare", "at": [-108.35733, 39.10793], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Palisade, CO", "cat": "town", "at": [-108.35733, 39.10793], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Boulder", "cat": "town-bare", "at": [-105.25125, 40.02443], "km": 4.71, "src": "census-place-gazetteer", "top": 5}
+{"q": "Boulder, CO", "cat": "town", "at": [-105.25125, 40.02443], "km": 4.71, "src": "census-place-gazetteer"}
+{"q": "Nederland", "cat": "town-bare", "at": [-105.50586, 39.96381], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Nederland, CO", "cat": "town", "at": [-105.50586, 39.96381], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Alamosa", "cat": "town-bare", "at": [-105.87696, 37.47453], "km": 2.56, "src": "census-place-gazetteer", "top": 5}
+{"q": "Alamosa, CO", "cat": "town", "at": [-105.87696, 37.47453], "km": 2.56, "src": "census-place-gazetteer"}
+{"q": "Mancos", "cat": "town-bare", "at": [-108.29384, 37.34664], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Mancos, CO", "cat": "town", "at": [-108.29384, 37.34664], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Parker", "cat": "town-bare", "at": [-104.77583, 39.50595], "km": 4.3, "src": "census-place-gazetteer", "top": 5}
+{"q": "Parker, CO", "cat": "town", "at": [-104.77583, 39.50595], "km": 4.3, "src": "census-place-gazetteer"}
+{"q": "Dove Creek", "cat": "town-bare", "at": [-108.90717, 37.76684], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Dove Creek, CO", "cat": "town", "at": [-108.90717, 37.76684], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Ignacio", "cat": "town-bare", "at": [-107.63756, 37.118], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Ignacio, CO", "cat": "town", "at": [-107.63756, 37.118], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Seibert", "cat": "town-bare", "at": [-102.86952, 39.29797], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Seibert, CO", "cat": "town", "at": [-102.86952, 39.29797], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Monte Vista", "cat": "town-bare", "at": [-106.14991, 37.57854], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Monte Vista, CO", "cat": "town", "at": [-106.14991, 37.57854], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Fort Lupton", "cat": "town-bare", "at": [-104.80337, 40.08355], "km": 3.34, "src": "census-place-gazetteer", "top": 5}
+{"q": "Fort Lupton, CO", "cat": "town", "at": [-104.80337, 40.08355], "km": 3.34, "src": "census-place-gazetteer"}
+{"q": "Nunn", "cat": "town-bare", "at": [-104.78885, 40.71371], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Nunn, CO", "cat": "town", "at": [-104.78885, 40.71371], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "La Veta", "cat": "town-bare", "at": [-105.00849, 37.50856], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "La Veta, CO", "cat": "town", "at": [-105.00849, 37.50856], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Akron", "cat": "town-bare", "at": [-103.22027, 40.16347], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Akron, CO", "cat": "town", "at": [-103.22027, 40.16347], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Yampa", "cat": "town-bare", "at": [-106.90853, 40.15301], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Yampa, CO", "cat": "town", "at": [-106.90853, 40.15301], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Greenwood Village", "cat": "town-bare", "at": [-104.91169, 39.61593], "km": 2.6, "src": "census-place-gazetteer", "top": 5}
+{"q": "Greenwood Village, CO", "cat": "town", "at": [-104.91169, 39.61593], "km": 2.6, "src": "census-place-gazetteer"}
+{"q": "Westminster", "cat": "town-bare", "at": [-105.06151, 39.88012], "km": 5.11, "src": "census-place-gazetteer", "top": 5}
+{"q": "Westminster, CO", "cat": "town", "at": [-105.06151, 39.88012], "km": 5.11, "src": "census-place-gazetteer"}
+{"q": "Manassa", "cat": "town-bare", "at": [-105.93727, 37.17384], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Manassa, CO", "cat": "town", "at": [-105.93727, 37.17384], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Dillon", "cat": "town-bare", "at": [-106.04373, 39.62588], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Dillon, CO", "cat": "town", "at": [-106.04373, 39.62588], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Vilas", "cat": "town-bare", "at": [-102.44742, 37.37366], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Vilas, CO", "cat": "town", "at": [-102.44742, 37.37366], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Snowmass Village", "cat": "town-bare", "at": [-106.94397, 39.21688], "km": 4.79, "src": "census-place-gazetteer", "top": 5}
+{"q": "Snowmass Village, CO", "cat": "town", "at": [-106.94397, 39.21688], "km": 4.79, "src": "census-place-gazetteer"}
+{"q": "Rico", "cat": "town-bare", "at": [-108.03168, 37.68909], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Rico, CO", "cat": "town", "at": [-108.03168, 37.68909], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Paonia", "cat": "town-bare", "at": [-107.59208, 38.8698], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Paonia, CO", "cat": "town", "at": [-107.59208, 38.8698], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Naturita", "cat": "town-bare", "at": [-108.56663, 38.21834], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Naturita, CO", "cat": "town", "at": [-108.56663, 38.21834], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Castle Pines", "cat": "town-bare", "at": [-104.87058, 39.46249], "km": 2.81, "src": "census-place-gazetteer", "top": 5}
+{"q": "Castle Pines, CO", "cat": "town", "at": [-104.87058, 39.46249], "km": 2.81, "src": "census-place-gazetteer"}
+{"q": "Estes Park", "cat": "town-bare", "at": [-105.53386, 40.36705], "km": 2.35, "src": "census-place-gazetteer", "top": 5}
+{"q": "Estes Park, CO", "cat": "town", "at": [-105.53386, 40.36705], "km": 2.35, "src": "census-place-gazetteer"}
+{"q": "Center", "cat": "town-bare", "at": [-106.11036, 37.7523], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Center, CO", "cat": "town", "at": [-106.11036, 37.7523], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lochbuie", "cat": "town-bare", "at": [-104.72651, 40.00914], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lochbuie, CO", "cat": "town", "at": [-104.72651, 40.00914], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Silver Cliff", "cat": "town-bare", "at": [-105.39917, 38.1292], "km": 3.57, "src": "census-place-gazetteer", "top": 5}
+{"q": "Silver Cliff, CO", "cat": "town", "at": [-105.39917, 38.1292], "km": 3.57, "src": "census-place-gazetteer"}
+{"q": "Pitkin", "cat": "town-bare", "at": [-106.51492, 38.60872], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Pitkin, CO", "cat": "town", "at": [-106.51492, 38.60872], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Aurora", "cat": "town-bare", "at": [-104.72051, 39.70954], "km": 11.63, "src": "census-place-gazetteer", "top": 5}
+{"q": "Aurora, CO", "cat": "town", "at": [-104.72051, 39.70954], "km": 11.63, "src": "census-place-gazetteer"}
+{"q": "Lyons", "cat": "town-bare", "at": [-105.26866, 40.22305], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lyons, CO", "cat": "town", "at": [-105.26866, 40.22305], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Eagle", "cat": "town-bare", "at": [-106.82134, 39.64322], "km": 2.19, "src": "census-place-gazetteer", "top": 5}
+{"q": "Eagle, CO", "cat": "town", "at": [-106.82134, 39.64322], "km": 2.19, "src": "census-place-gazetteer"}
+{"q": "Cedaredge", "cat": "town-bare", "at": [-107.92548, 38.8941], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cedaredge, CO", "cat": "town", "at": [-107.92548, 38.8941], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Arriba", "cat": "town-bare", "at": [-103.27403, 39.28433], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Arriba, CO", "cat": "town", "at": [-103.27403, 39.28433], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Wray", "cat": "town-bare", "at": [-102.2286, 40.07992], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Wray, CO", "cat": "town", "at": [-102.2286, 40.07992], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Orchard City", "cat": "town-bare", "at": [-107.96727, 38.81813], "km": 3.08, "src": "census-place-gazetteer", "top": 5}
+{"q": "Orchard City, CO", "cat": "town", "at": [-107.96727, 38.81813], "km": 3.08, "src": "census-place-gazetteer"}
+{"q": "Arvada", "cat": "town-bare", "at": [-105.15031, 39.83373], "km": 5.67, "src": "census-place-gazetteer", "top": 5}
+{"q": "Arvada, CO", "cat": "town", "at": [-105.15031, 39.83373], "km": 5.67, "src": "census-place-gazetteer"}
+{"q": "Parachute", "cat": "town-bare", "at": [-108.05491, 39.44664], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Parachute, CO", "cat": "town", "at": [-108.05491, 39.44664], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Briggsdale", "cat": "cdp-bare", "at": [-104.32427, 40.636], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Briggsdale, CO", "cat": "cdp", "at": [-104.32427, 40.636], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Loghill Village", "cat": "cdp-bare", "at": [-107.77534, 38.19941], "km": 2.26, "src": "census-place-gazetteer", "top": 5}
+{"q": "Loghill Village, CO", "cat": "cdp", "at": [-107.77534, 38.19941], "km": 2.26, "src": "census-place-gazetteer"}
+{"q": "Gunbarrel", "cat": "cdp-bare", "at": [-105.1717, 40.06318], "km": 2.27, "src": "census-place-gazetteer", "top": 5}
+{"q": "Gunbarrel, CO", "cat": "cdp", "at": [-105.1717, 40.06318], "km": 2.27, "src": "census-place-gazetteer"}
+{"q": "Southern Ute", "cat": "cdp-bare", "at": [-107.59331, 37.07489], "km": 3.63, "src": "census-place-gazetteer", "top": 5}
+{"q": "Southern Ute, CO", "cat": "cdp", "at": [-107.59331, 37.07489], "km": 3.63, "src": "census-place-gazetteer"}
+{"q": "Tall Timber", "cat": "cdp-bare", "at": [-105.34982, 40.01515], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Tall Timber, CO", "cat": "cdp", "at": [-105.34982, 40.01515], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Redvale", "cat": "cdp-bare", "at": [-108.41251, 38.17606], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Redvale, CO", "cat": "cdp", "at": [-108.41251, 38.17606], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Maybell", "cat": "cdp-bare", "at": [-108.08849, 40.51883], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Maybell, CO", "cat": "cdp", "at": [-108.08849, 40.51883], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hasty", "cat": "cdp-bare", "at": [-102.96968, 38.10231], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hasty, CO", "cat": "cdp", "at": [-102.96968, 38.10231], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Dakota Ridge", "cat": "cdp-bare", "at": [-105.13506, 39.61922], "km": 2.78, "src": "census-place-gazetteer", "top": 5}
+{"q": "Dakota Ridge, CO", "cat": "cdp", "at": [-105.13506, 39.61922], "km": 2.78, "src": "census-place-gazetteer"}
+{"q": "Copper Mountain", "cat": "cdp-bare", "at": [-106.20111, 39.47689], "km": 5.14, "src": "census-place-gazetteer", "top": 5}
+{"q": "Copper Mountain, CO", "cat": "cdp", "at": [-106.20111, 39.47689], "km": 5.14, "src": "census-place-gazetteer"}
+{"q": "Towaoc", "cat": "cdp-bare", "at": [-108.72646, 37.2126], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Towaoc, CO", "cat": "cdp", "at": [-108.72646, 37.2126], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Capulin", "cat": "cdp-bare", "at": [-106.10495, 37.28189], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Capulin, CO", "cat": "cdp", "at": [-106.10495, 37.28189], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Howard", "cat": "cdp-bare", "at": [-105.84239, 38.40976], "km": 3.72, "src": "census-place-gazetteer", "top": 5}
+{"q": "Howard, CO", "cat": "cdp", "at": [-105.84239, 38.40976], "km": 3.72, "src": "census-place-gazetteer"}
+{"q": "Perry Park", "cat": "cdp-bare", "at": [-104.96784, 39.26046], "km": 2.66, "src": "census-place-gazetteer", "top": 5}
+{"q": "Perry Park, CO", "cat": "cdp", "at": [-104.96784, 39.26046], "km": 2.66, "src": "census-place-gazetteer"}
+{"q": "Franktown", "cat": "cdp-bare", "at": [-104.74239, 39.39001], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Franktown, CO", "cat": "cdp", "at": [-104.74239, 39.39001], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Garfield", "cat": "cdp-bare", "at": [-106.28928, 38.54927], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Garfield, CO", "cat": "cdp", "at": [-106.28928, 38.54927], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Matheson", "cat": "cdp-bare", "at": [-103.97702, 39.16832], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Matheson, CO", "cat": "cdp", "at": [-103.97702, 39.16832], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Pine Brook Hill", "cat": "cdp-bare", "at": [-105.30753, 40.03841], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Pine Brook Hill, CO", "cat": "cdp", "at": [-105.30753, 40.03841], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Redstone", "cat": "cdp-bare", "at": [-107.23829, 39.18028], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Redstone, CO", "cat": "cdp", "at": [-107.23829, 39.18028], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lynn", "cat": "cdp-bare", "at": [-104.64306, 37.42191], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lynn, CO", "cat": "cdp", "at": [-104.64306, 37.42191], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Stonegate", "cat": "cdp-bare", "at": [-104.79984, 39.53378], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Stonegate, CO", "cat": "cdp", "at": [-104.79984, 39.53378], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Weston", "cat": "cdp-bare", "at": [-104.86828, 37.14592], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Weston, CO", "cat": "cdp", "at": [-104.86828, 37.14592], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Laporte", "cat": "cdp-bare", "at": [-105.1436, 40.6377], "km": 2.25, "src": "census-place-gazetteer", "top": 5}
+{"q": "Laporte, CO", "cat": "cdp", "at": [-105.1436, 40.6377], "km": 2.25, "src": "census-place-gazetteer"}
+{"q": "Peyton", "cat": "cdp-bare", "at": [-104.4904, 39.03298], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Peyton, CO", "cat": "cdp", "at": [-104.4904, 39.03298], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Placerville", "cat": "cdp-bare", "at": [-108.03983, 38.00531], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Placerville, CO", "cat": "cdp", "at": [-108.03983, 38.00531], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Sterling Ranch", "cat": "cdp-bare", "at": [-105.04751, 39.49323], "km": 2.13, "src": "census-place-gazetteer", "top": 5}
+{"q": "Sterling Ranch, CO", "cat": "cdp", "at": [-105.04751, 39.49323], "km": 2.13, "src": "census-place-gazetteer"}
+{"q": "Blue Valley", "cat": "cdp-bare", "at": [-105.49211, 39.69969], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Blue Valley, CO", "cat": "cdp", "at": [-105.49211, 39.69969], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Orchard Mesa", "cat": "cdp-bare", "at": [-108.52284, 39.03739], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Orchard Mesa, CO", "cat": "cdp", "at": [-108.52284, 39.03739], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Maysville", "cat": "cdp-bare", "at": [-106.21943, 38.526], "km": 3.2, "src": "census-place-gazetteer", "top": 5}
+{"q": "Maysville, CO", "cat": "cdp", "at": [-106.21943, 38.526], "km": 3.2, "src": "census-place-gazetteer"}
+{"q": "Grand View Estates", "cat": "cdp-bare", "at": [-104.82263, 39.54296], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Grand View Estates, CO", "cat": "cdp", "at": [-104.82263, 39.54296], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Divide", "cat": "cdp-bare", "at": [-105.16195, 38.94501], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Divide, CO", "cat": "cdp", "at": [-105.16195, 38.94501], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Aristocrat Ranchettes", "cat": "cdp-bare", "at": [-104.76058, 40.1085], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Aristocrat Ranchettes, CO", "cat": "cdp", "at": [-104.76058, 40.1085], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "La Junta Gardens", "cat": "cdp-bare", "at": [-103.55485, 38.00135], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "La Junta Gardens, CO", "cat": "cdp", "at": [-103.55485, 38.00135], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "El Jebel", "cat": "cdp-bare", "at": [-107.09422, 39.40699], "km": 2.09, "src": "census-place-gazetteer", "top": 5}
+{"q": "El Jebel, CO", "cat": "cdp", "at": [-107.09422, 39.40699], "km": 2.09, "src": "census-place-gazetteer"}
+{"q": "Amherst", "cat": "cdp-bare", "at": [-102.1726, 40.68316], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Amherst, CO", "cat": "cdp", "at": [-102.1726, 40.68316], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Holly Hills", "cat": "cdp-bare", "at": [-104.92162, 39.66773], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Holly Hills, CO", "cat": "cdp", "at": [-104.92162, 39.66773], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Glendale", "cat": "cdp-bare", "at": [-105.37155, 40.08691], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Glendale, CO", "cat": "cdp", "at": [-105.37155, 40.08691], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Altona", "cat": "cdp-bare", "at": [-105.29617, 40.12193], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Altona, CO", "cat": "cdp", "at": [-105.29617, 40.12193], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lazear", "cat": "cdp-bare", "at": [-107.7804, 38.77879], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lazear, CO", "cat": "cdp", "at": [-107.7804, 38.77879], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Loma", "cat": "cdp-bare", "at": [-108.80503, 39.20751], "km": 3.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Loma, CO", "cat": "cdp", "at": [-108.80503, 39.20751], "km": 3.0, "src": "census-place-gazetteer"}

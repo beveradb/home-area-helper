@@ -1,0 +1,600 @@
+{"q": "7100 E Mississippi Ave, Denver, CO 80224, USA", "cat": "address-google", "at": [-104.90406, 39.69338], "km": 0.3, "src": "openaddresses-co", "county": "Denver"}
+{"q": "330 Rd, Central City", "cat": "address", "at": [-105.54317, 39.77738], "km": 0.3, "src": "openaddresses-co", "county": "Gilpin"}
+{"q": "2991 s ivory ct aurora co 80013", "cat": "address-typed", "at": [-104.80741, 39.66215], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "7299 Rainbow Creek Rd", "cat": "address-street-only", "at": [-105.02086, 39.4231], "km": 0.3, "src": "openaddresses-co", "county": "Douglas", "top": 5}
+{"q": "14602 Detroit Way, Thornton, CO 80602, USA", "cat": "address-google", "at": [-104.95523, 39.96126], "km": 0.3, "src": "openaddresses-co", "county": "Adams"}
+{"q": "4465 Moore Ct, Wheat Ridge", "cat": "address", "at": [-105.11642, 39.77938], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "512 w 69th st 512-a loveland co 80538", "cat": "address-typed", "at": [-105.08373, 40.46247], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "1859 N Granby Ct", "cat": "address-street-only", "at": [-104.81162, 39.74613], "km": 0.3, "src": "openaddresses-co", "county": "Adams", "top": 5}
+{"q": "7030 Hwy 2, Rm 16, Commerce City, CO 80022, USA", "cat": "address-google", "at": [-104.91866, 39.82401], "km": 0.3, "src": "openaddresses-co", "county": "Adams"}
+{"q": "15814 Hwy 491, Dolores", "cat": "address", "at": [-108.64262, 37.43854], "km": 0.3, "src": "openaddresses-co", "county": "Montezuma"}
+{"q": "1607 w 12th st loveland co 80537", "cat": "address-typed", "at": [-105.10004, 40.40566], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "1497 Monroe Pl", "cat": "address-street-only", "at": [-105.14023, 39.98459], "km": 0.3, "src": "openaddresses-co", "county": "Boulder", "top": 5}
+{"q": "2893 S Uravan St, Aurora, CO 80013, USA", "cat": "address-google", "at": [-104.78082, 39.66292], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "2014 Stover St, Fort Collins", "cat": "address", "at": [-105.06646, 40.5602], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "6229 e county road 48 fort collins co 80524", "cat": "address-typed", "at": [-104.95827, 40.5917], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "7000 W Alameda Ave", "cat": "address-street-only", "at": [-105.07336, 39.71018], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson", "top": 5}
+{"q": "19490 Pleasant Park Rd, Conifer, CO 80433, USA", "cat": "address-google", "at": [-105.22345, 39.49533], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "4115 S Garfield Ave, Loveland", "cat": "address", "at": [-105.07872, 40.34979], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "1224 teakwood dr fort collins co 80525", "cat": "address-typed", "at": [-105.05291, 40.55728], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "4131 S Deframe St", "cat": "address-street-only", "at": [-105.15458, 39.63745], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson", "top": 5}
+{"q": "3874 Adine Ct, Loveland, CO 80537, USA", "cat": "address-google", "at": [-105.13049, 40.39326], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "128 Gamble Ln, Pueblo", "cat": "address", "at": [-104.57385, 38.29318], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo"}
+{"q": "10921 e powers dr englewood co 80111", "cat": "address-typed", "at": [-104.86259, 39.61466], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "4046 S Fundy Way", "cat": "address-street-only", "at": [-104.7597, 39.64209], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe", "top": 5}
+{"q": "608 Cliffgate Ln, Castle Rock, CO 80108, USA", "cat": "address-google", "at": [-104.89623, 39.44597], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "0546 Western Sky Dr, Unincorporated Summit County", "cat": "address", "at": [-106.03336, 39.49837], "km": 0.3, "src": "openaddresses-co", "county": "Summit"}
+{"q": "133 owens drive silt co 81652", "cat": "address-typed", "at": [-107.65846, 39.49106], "km": 0.3, "src": "openaddresses-co", "county": "Garfield"}
+{"q": "7535 W Walker Dr", "cat": "address-street-only", "at": [-105.0806, 39.60024], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson", "top": 5}
+{"q": "739 Ridge Creek Ct, Longmont, CO 80501, USA", "cat": "address-google", "at": [-105.07519, 40.17334], "km": 0.3, "src": "openaddresses-co", "county": "Boulder"}
+{"q": "1419 Greene Ave, Pueblo", "cat": "address", "at": [-104.62896, 38.2507], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo"}
+{"q": "3490 jay st wheat ridge co 80033", "cat": "address-typed", "at": [-105.06471, 39.76535], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "112 Greenwood Ave", "cat": "address-street-only", "at": [-105.24649, 38.43967], "km": 0.3, "src": "openaddresses-co", "county": "Fremont", "top": 5}
+{"q": "621 Pawnee St, Strasburg, CO 80136, USA", "cat": "address-google", "at": [-104.33448, 39.72446], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "9922 Pinedale Drive, Colorado Springs", "cat": "address", "at": [-104.76251, 38.97532], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "3711 s kirk way aurora co 80013", "cat": "address-typed", "at": [-104.74975, 39.64857], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "1510 New Liberty Rd", "cat": "address-street-only", "at": [-104.92445, 40.45951], "km": 0.3, "src": "openaddresses-co", "county": "Weld", "top": 5}
+{"q": "3835 Harlan St, Wheat Ridge, CO 80033, USA", "cat": "address-google", "at": [-105.06336, 39.76993], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "1931 24th Avct, Greeley", "cat": "address", "at": [-104.71826, 40.40825], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "0685 tanglewood ln unincorporated summit county co 80498", "cat": "address-typed", "at": [-106.06952, 39.63721], "km": 0.3, "src": "openaddresses-co", "county": "Summit"}
+{"q": "311 North Logan Avenue", "cat": "address-street-only", "at": [-104.79865, 38.83798], "km": 0.3, "src": "openaddresses-co", "county": "El Paso", "top": 5}
+{"q": "13218 Crump Road, Black Forest, CO 80908, USA", "cat": "address-google", "at": [-104.72483, 39.02177], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "3540 Hill Circle, Colorado Springs", "cat": "address", "at": [-104.87069, 38.88286], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "1036 palacio view colorado springs co 80910", "cat": "address-typed", "at": [-104.76402, 38.81824], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "4940 Bluestem Drive", "cat": "address-street-only", "at": [-104.73623, 38.89865], "km": 0.3, "src": "openaddresses-co", "county": "El Paso", "top": 5}
+{"q": "976 Mouflon Dr, Severance, CO 80550, USA", "cat": "address-google", "at": [-104.8765, 40.52058], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "5151 29th St, Greeley", "cat": "address", "at": [-104.76318, 40.39102], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "230 south weber street colorado springs co 80903", "cat": "address-typed", "at": [-104.82039, 38.82984], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "411 Willow Av", "cat": "address-street-only", "at": [-104.70315, 40.5302], "km": 0.3, "src": "openaddresses-co", "county": "Weld", "top": 5}
+{"q": "29133 Valley View Rd, Evergreen, CO 80439, USA", "cat": "address-google", "at": [-105.33164, 39.62412], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "2626 S Pearl St, Denver", "cat": "address", "at": [-104.98005, 39.66886], "km": 0.3, "src": "openaddresses-co", "county": "Denver"}
+{"q": "117 chinook pl longmont co 80501", "cat": "address-typed", "at": [-105.08924, 40.1743], "km": 0.3, "src": "openaddresses-co", "county": "Boulder"}
+{"q": "109 Edgewater Cir Cir", "cat": "address-street-only", "at": [-105.92577, 40.08197], "km": 0.3, "src": "openaddresses-co", "county": "Grand", "top": 5}
+{"q": "1848 E Geddes Cir, Centennial, CO 80122, USA", "cat": "address-google", "at": [-104.96677, 39.58569], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "7990 Saint St, Frederick", "cat": "address", "at": [-104.92192, 40.10097], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "6009 13th strd greeley co 80634", "cat": "address-typed", "at": [-104.77851, 40.41742], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "5001 Pioneer Rd", "cat": "address-street-only", "at": [-104.62421, 38.32302], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo", "top": 5}
+{"q": "801 Main St, Windsor, CO 80550, USA", "cat": "address-google", "at": [-104.90971, 40.47968], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "2208 Doniphan Drive, Colorado Springs", "cat": "address", "at": [-104.78702, 38.81863], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "697 n denver ave loveland co 80537", "cat": "address-typed", "at": [-105.04745, 40.3974], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "917 N Fulton St", "cat": "address-street-only", "at": [-104.87093, 39.73054], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe", "top": 5}
+{"q": "3148 S Ogden St, Englewood, CO 80113, USA", "cat": "address-google", "at": [-104.97557, 39.6596], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "10824 W 68th Ave, Arvada", "cat": "address", "at": [-105.11961, 39.81939], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "1618 baylor drive colorado springs co 80909", "cat": "address-typed", "at": [-104.76151, 38.85643], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "310 Highland Dr, Sterling, Co 80751-8610", "cat": "address-street-only", "at": [-103.25153, 40.61686], "km": 0.3, "src": "openaddresses-co", "county": "Logan", "top": 5}
+{"q": "721 Troy Ct, Aurora, CO 80011, USA", "cat": "address-google", "at": [-104.83654, 39.72711], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "433 E 5th St, Durango", "cat": "address", "at": [-107.87739, 37.26827], "km": 0.3, "src": "openaddresses-co", "county": "La Plata"}
+{"q": "4142 aldridge rd wellington co 80549", "cat": "address-typed", "at": [-104.99641, 40.82062], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "241 East Main Street", "cat": "address-street-only", "at": [-107.53014, 39.57123], "km": 0.3, "src": "openaddresses-co", "county": "Garfield", "top": 5}
+{"q": "1960 Clayhouse Drive, Colorado Springs, CO 80921, USA", "cat": "address-google", "at": [-104.78741, 39.0063], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "3650 S Federal Blvd, Englewood", "cat": "address", "at": [-105.02171, 39.65087], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "8956 gold bluff drive colorado springs co 80920", "cat": "address-typed", "at": [-104.76054, 38.96162], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "1737 Granger Cir", "cat": "address-street-only", "at": [-104.88053, 39.37654], "km": 0.3, "src": "openaddresses-co", "county": "Douglas", "top": 5}
+{"q": "3061 E Rd, Grand Junction, CO 81504, USA", "cat": "address-google", "at": [-108.48586, 39.07706], "km": 0.3, "src": "openaddresses-co", "county": "Mesa"}
+{"q": "8221 Upham Ct, Arvada", "cat": "address", "at": [-105.07903, 39.84772], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "40 el diente way new castle co 81647", "cat": "address-typed", "at": [-107.53342, 39.57702], "km": 0.3, "src": "openaddresses-co", "county": "Garfield"}
+{"q": "2319 Bitterroot Ln", "cat": "address-street-only", "at": [-105.2733, 39.67235], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson", "top": 5}
+{"q": "12562 Madison Way, Thornton, CO 80241, USA", "cat": "address-google", "at": [-104.94371, 39.92309], "km": 0.3, "src": "openaddresses-co", "county": "Adams"}
+{"q": "22207 E Grand Dr, Aurora", "cat": "address", "at": [-104.72913, 39.62555], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "4202 west muledeer drive usaf academy co 80840", "cat": "address-typed", "at": [-104.8741, 38.98905], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "310 Fox Acres Dr W", "cat": "address-street-only", "at": [-105.5777, 40.80357], "km": 0.3, "src": "openaddresses-co", "county": "Larimer", "top": 5}
+{"q": "11962 S Allerton Cir, Parker, CO 80138, USA", "cat": "address-google", "at": [-104.72307, 39.49905], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "7885 S Deer Park St <Null>, Aurora", "cat": "address", "at": [-104.65245, 39.57211], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "1254 o rd loma co 81524", "cat": "address-typed", "at": [-108.82096, 39.22265], "km": 0.3, "src": "openaddresses-co", "county": "Mesa"}
+{"q": "2780 Trailblazer Way", "cat": "address-street-only", "at": [-104.89954, 39.39315], "km": 0.3, "src": "openaddresses-co", "county": "Douglas", "top": 5}
+{"q": "2720 Purgatory Drive, Colorado Springs, CO 80918, USA", "cat": "address-google", "at": [-104.77733, 38.92429], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "13225 Sunny Slope Road, Peyton", "cat": "address", "at": [-104.58291, 38.91743], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "120 5th street leadville co 80461", "cat": "address-typed", "at": [-106.29069, 39.24852], "km": 0.3, "src": "openaddresses-co", "county": "Lake"}
+{"q": "2702 Ridgecrest Court", "cat": "address-street-only", "at": [-104.77608, 38.8972], "km": 0.3, "src": "openaddresses-co", "county": "El Paso", "top": 5}
+{"q": "928 Topaz Ln, Montrose, CO 81401, USA", "cat": "address-google", "at": [-107.87775, 38.49189], "km": 0.3, "src": "openaddresses-co", "county": "Montrose"}
+{"q": "3302 Valmont St, Evans", "cat": "address", "at": [-104.70089, 40.38225], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "225 n st louis ave loveland co 80537", "cat": "address-typed", "at": [-105.06397, 40.39432], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "7340 State Highway 128", "cat": "address-street-only", "at": [-105.07811, 39.91384], "km": 0.3, "src": "openaddresses-co", "county": "Broomfield", "top": 5}
+{"q": "5196 Red Cloud Rd, Colorado City, CO 81019, USA", "cat": "address-google", "at": [-104.8729, 37.94347], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo"}
+{"q": "3709 Cr 250, Durango", "cat": "address", "at": [-107.84488, 37.34567], "km": 0.3, "src": "openaddresses-co", "county": "La Plata"}
+{"q": "7312 s valleyhead ct aurora co 80016", "cat": "address-typed", "at": [-104.66669, 39.58378], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "1730 Eden Ave", "cat": "address-street-only", "at": [-104.64942, 38.23691], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo", "top": 5}
+{"q": "9929 Park Meadows Blvd, Lone Tree, CO 80124, USA", "cat": "address-google", "at": [-104.87327, 39.53576], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "5599 W Maplewood Pl, Littleton", "cat": "address", "at": [-105.05769, 39.60596], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "1834 w crestline ave littleton co 80120", "cat": "address-typed", "at": [-105.00933, 39.61842], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "383 Dawson Ct", "cat": "address-street-only", "at": [-104.84105, 39.37296], "km": 0.3, "src": "openaddresses-co", "county": "Douglas", "top": 5}
+{"q": "3875 S Acoma St, Englewood, CO 80110, USA", "cat": "address-google", "at": [-104.98922, 39.64625], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "541 Arrowhead Dr, Florence", "cat": "address", "at": [-105.11424, 38.36754], "km": 0.3, "src": "openaddresses-co", "county": "Fremont"}
+{"q": "34096 columbine cir evergreen co 80439", "cat": "address-typed", "at": [-105.38192, 39.63403], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "4382 S Independence St", "cat": "address-street-only", "at": [-105.10484, 39.63727], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson", "top": 5}
+{"q": "1271 Catalpa Pl, Erie, CO 80516, USA", "cat": "address-google", "at": [-105.03176, 40.01335], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "9663 Hwy 82, Carbondale", "cat": "address", "at": [-107.25319, 39.4361], "km": 0.3, "src": "openaddresses-co", "county": "Garfield"}
+{"q": "6073 newcombe ct arvada co 80004", "cat": "address-typed", "at": [-105.11832, 39.80756], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "13690 Ash Cir", "cat": "address-street-only", "at": [-104.93668, 39.94627], "km": 0.3, "src": "openaddresses-co", "county": "Adams", "top": 5}
+{"q": "5275 Crabapple Ct, Loveland, CO 80538, USA", "cat": "address-google", "at": [-105.0953, 40.44726], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "3367 W Monmouth Ave, Englewood", "cat": "address", "at": [-105.03298, 39.62631], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "1914 corvid way fort collins co 80521", "cat": "address-typed", "at": [-105.11251, 40.58066], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "5133 Forsythe Pl", "cat": "address-street-only", "at": [-105.23094, 40.00877], "km": 0.3, "src": "openaddresses-co", "county": "Boulder", "top": 5}
+{"q": "3505 Gray St, Wheat Ridge, CO 80212, USA", "cat": "address-google", "at": [-105.06179, 39.76593], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "1175 Pleasant View Lane, Monument", "cat": "address", "at": [-104.80608, 39.05454], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "4965 sunfield st loveland co 80537", "cat": "address-typed", "at": [-105.00285, 40.40424], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "14674 Bonsmara Dr", "cat": "address-street-only", "at": [-105.00843, 40.21388], "km": 0.3, "src": "openaddresses-co", "county": "Weld", "top": 5}
+{"q": "13855 W Atlantic Ave, Lakewood, CO 80228, USA", "cat": "address-google", "at": [-105.15787, 39.68142], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "6262 S Parker Rd, Centennial", "cat": "address", "at": [-104.80631, 39.60333], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "1460 powell st fruita co 81521", "cat": "address-typed", "at": [-108.71139, 39.16808], "km": 0.3, "src": "openaddresses-co", "county": "Mesa"}
+{"q": "1467 S Andes Way", "cat": "address-street-only", "at": [-104.77106, 39.68866], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe", "top": 5}
+{"q": "436 E Fredonia Dr, Pueblo West, CO 81007, USA", "cat": "address-google", "at": [-104.71923, 38.38287], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo"}
+{"q": "3507 Claremont Av, Evans", "cat": "address", "at": [-104.70015, 40.37922], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "620 s dahlia cir denver co 80246", "cat": "address-typed", "at": [-104.93049, 39.70504], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "488 S Fetzer St", "cat": "address-street-only", "at": [-104.22652, 39.70455], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe", "top": 5}
+{"q": "5174 Red Oak Way, Parker, CO 80134, USA", "cat": "address-google", "at": [-104.75081, 39.43736], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "7252 W Portland Ave, Littleton", "cat": "address", "at": [-105.07797, 39.59028], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "10442 w 82nd ave arvada co 80005", "cat": "address-typed", "at": [-105.1139, 39.84807], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "1107 Rico St", "cat": "address-street-only", "at": [-104.49867, 37.17672], "km": 0.3, "src": "openaddresses-co", "county": "Las Animas", "top": 5}
+{"q": "512 Windsor Lane, Apt 9, Fountain, CO 80817, USA", "cat": "address-google", "at": [-104.70915, 38.67743], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "1578 Monterey Road, Colorado Springs", "cat": "address", "at": [-104.78411, 38.80804], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "3125 39th ave evans co 80634", "cat": "address-typed", "at": [-104.74357, 40.38553], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "10792 Eagle Crest Ct", "cat": "address-street-only", "at": [-104.73024, 39.52085], "km": 0.3, "src": "openaddresses-co", "county": "Douglas", "top": 5}
+{"q": "327 4th St, Clifton, CO 81520, USA", "cat": "address-google", "at": [-108.4474, 39.0911], "km": 0.3, "src": "openaddresses-co", "county": "Mesa"}
+{"q": "1197 Meadowbrook Ln, Unincorporated Summit County", "cat": "address", "at": [-106.15615, 39.73956], "km": 0.3, "src": "openaddresses-co", "county": "Summit"}
+{"q": "6 fordham cir pueblo co 81005", "cat": "address-typed", "at": [-104.66031, 38.24413], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo"}
+{"q": "690 Bird Cir", "cat": "address-street-only", "at": [-105.53343, 40.36725], "km": 0.3, "src": "openaddresses-co", "county": "Larimer", "top": 5}
+{"q": "1936 Liggett Rd, Apt 13, Castle Rock, CO 80109, USA", "cat": "address-google", "at": [-104.86073, 39.3898], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "2450 Andretti St, Castle Rock", "cat": "address", "at": [-104.89041, 39.32655], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "3262 6000 rd olathe co 81425", "cat": "address-typed", "at": [-107.96561, 38.64605], "km": 0.3, "src": "openaddresses-co", "county": "Montrose"}
+{"q": "5270 Inspiration Dr", "cat": "address-street-only", "at": [-104.97943, 40.67454], "km": 0.3, "src": "openaddresses-co", "county": "Larimer", "top": 5}
+{"q": "6371 Poplar St, Commerce City, CO 80022, USA", "cat": "address-google", "at": [-104.90508, 39.81228], "km": 0.3, "src": "openaddresses-co", "county": "Adams"}
+{"q": "651 Hwy 50, Grand Junction", "cat": "address", "at": [-108.56342, 39.04602], "km": 0.3, "src": "openaddresses-co", "county": "Mesa"}
+{"q": "5513 s ward way littleton co 80127", "cat": "address-typed", "at": [-105.13921, 39.61631], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "4321 Bramble Lane", "cat": "address-street-only", "at": [-104.65845, 38.76762], "km": 0.3, "src": "openaddresses-co", "county": "El Paso", "top": 5}
+{"q": "7677 Rannoch Moor Way, Black Forest, CO 80908, USA", "cat": "address-google", "at": [-104.6848, 38.9727], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "532 E Eaton Ave, Cripple Creek", "cat": "address", "at": [-105.17136, 38.74862], "km": 0.3, "src": "openaddresses-co", "county": "Teller"}
+{"q": "1520 shane circle colorado springs co 80907", "cat": "address-typed", "at": [-104.85116, 38.88918], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "720 Comet Cir", "cat": "address-street-only", "at": [-104.99581, 39.8515], "km": 0.3, "src": "openaddresses-co", "county": "Adams", "top": 5}
+{"q": "15725 McCauley Dr, Parker, CO 80134, USA", "cat": "address-google", "at": [-104.80704, 39.51816], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "3021 E Long Cir S, Centennial", "cat": "address", "at": [-104.95367, 39.5749], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "2151 18th avenue ct greeley co 80631", "cat": "address-typed", "at": [-104.71061, 40.40356], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "410 Ute Ave", "cat": "address-street-only", "at": [-104.0806, 39.14069], "km": 0.3, "src": "openaddresses-co", "county": "Elbert", "top": 5}
+{"q": "1151 W Buena Ventura Ct, Pueblo West, CO 81007, USA", "cat": "address-google", "at": [-104.79596, 38.31399], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo"}
+{"q": "1114 Colorado Ave, Grand Junction", "cat": "address", "at": [-108.55384, 39.06666], "km": 0.3, "src": "openaddresses-co", "county": "Mesa"}
+{"q": "700 ken pratt blvd longmont co 80501", "cat": "address-typed", "at": [-105.10411, 40.15284], "km": 0.3, "src": "openaddresses-co", "county": "Boulder"}
+{"q": "8340 Chipita Park Road", "cat": "address-street-only", "at": [-104.97553, 38.9094], "km": 0.3, "src": "openaddresses-co", "county": "El Paso", "top": 5}
+{"q": "819 Martin St, Longmont, CO 80501, USA", "cat": "address-google", "at": [-105.09346, 40.17308], "km": 0.3, "src": "openaddresses-co", "county": "Boulder"}
+{"q": "1576 Balsam Court, Rifle", "cat": "address", "at": [-107.77391, 39.54374], "km": 0.3, "src": "openaddresses-co", "county": "Garfield"}
+{"q": "2826 canby way fort collins co 80525", "cat": "address-typed", "at": [-105.02582, 40.54853], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "7610 W 72nd Pl", "cat": "address-street-only", "at": [-105.08274, 39.8278], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson", "top": 5}
+{"q": "5 East Brookside Street, Colorado Springs, CO 80905, USA", "cat": "address-google", "at": [-104.82614, 38.81222], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "3804 Amy Pl, Loveland", "cat": "address", "at": [-105.02134, 40.42337], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "3945 s sherman st englewood co 80113", "cat": "address-typed", "at": [-104.98562, 39.64499], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "2233 W 19th St", "cat": "address-street-only", "at": [-104.64543, 38.28453], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo", "top": 5}
+{"q": "7441 S Catawba Way, Aurora, CO 80016, USA", "cat": "address-google", "at": [-104.71006, 39.58413], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "5565 Renneberger Road, Peyton", "cat": "address", "at": [-104.56238, 38.9117], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "34344 e us hwy 160 durango co 81303", "cat": "address-typed", "at": [-107.72753, 37.22613], "km": 0.3, "src": "openaddresses-co", "county": "La Plata"}
+{"q": "1060 Milano Point", "cat": "address-street-only", "at": [-104.80883, 39.01859], "km": 0.3, "src": "openaddresses-co", "county": "El Paso", "top": 5}
+{"q": "324 S Bowman Ave, Holyoke, CO 80734, USA", "cat": "address-google", "at": [-102.30678, 40.58305], "km": 0.3, "src": "openaddresses-co", "county": "Phillips"}
+{"q": "9292 Buttonhill Ct, Highlands Ranch", "cat": "address", "at": [-104.92252, 39.5474], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "905 tony pl longmont co 80501", "cat": "address-typed", "at": [-105.10617, 40.19411], "km": 0.3, "src": "openaddresses-co", "county": "Boulder"}
+{"q": "16917 McKay Dr", "cat": "address-street-only", "at": [-104.99009, 40.24671], "km": 0.3, "src": "openaddresses-co", "county": "Weld", "top": 5}
+{"q": "2510 S Andes Cir, Aurora, CO 80013, USA", "cat": "address-google", "at": [-104.7701, 39.67338], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "21241 County Rd 37, Elbert", "cat": "address", "at": [-104.49773, 39.17572], "km": 0.3, "src": "openaddresses-co", "county": "Elbert"}
+{"q": "2615 grand ave grand junction co 81501", "cat": "address-typed", "at": [-108.53453, 39.06991], "km": 0.3, "src": "openaddresses-co", "county": "Mesa"}
+{"q": "103 14th St Se", "cat": "address-street-only", "at": [-105.07741, 40.37853], "km": 0.3, "src": "openaddresses-co", "county": "Larimer", "top": 5}
+{"q": "1320 S Harlan St, Lakewood, CO 80232, USA", "cat": "address-google", "at": [-105.06243, 39.69228], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "1817 2nd Av, Greeley", "cat": "address", "at": [-104.68247, 40.40852], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "348 eddy dr grand junction co 81501", "cat": "address-typed", "at": [-108.5428, 39.05505], "km": 0.3, "src": "openaddresses-co", "county": "Mesa"}
+{"q": "1607 14th Ave", "cat": "address-street-only", "at": [-104.70214, 40.41345], "km": 0.3, "src": "openaddresses-co", "county": "Weld", "top": 5}
+{"q": "44915 County Rd 64.8, Model, CO 81059, USA", "cat": "address-google", "at": [-104.34247, 37.50981], "km": 0.3, "src": "openaddresses-co", "county": "Las Animas"}
+{"q": "1800 Orchard Ave, Grand Junction", "cat": "address", "at": [-108.54334, 39.08524], "km": 0.3, "src": "openaddresses-co", "county": "Mesa"}
+{"q": "2348 links pl erie co 80516", "cat": "address-typed", "at": [-105.03471, 40.00976], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "1821 E 15th St", "cat": "address-street-only", "at": [-104.57775, 38.28188], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo", "top": 5}
+{"q": "105 Ponderosa Cir, Golden, CO 80401, USA", "cat": "address-google", "at": [-105.20231, 39.72194], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "886 S Robb Way, Lakewood", "cat": "address", "at": [-105.12529, 39.70076], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "11855 oak hill way commerce city co 80640", "cat": "address-typed", "at": [-104.85016, 39.89946], "km": 0.3, "src": "openaddresses-co", "county": "Adams"}
+{"q": "3831 Josephine Heights", "cat": "address-street-only", "at": [-104.80759, 38.77568], "km": 0.3, "src": "openaddresses-co", "county": "El Paso", "top": 5}
+{"q": "5654 Kipling Pkwy, Apt G9, Arvada, CO 80002, USA", "cat": "address-google", "at": [-105.11006, 39.79935], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "TBD Road G.1, Cortez", "cat": "address", "at": [-108.60813, 37.31534], "km": 0.3, "src": "openaddresses-co", "county": "Montezuma"}
+{"q": "4665 cr 34 mead co 80651", "cat": "address-typed", "at": [-104.96763, 40.23393], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "1506 Big Pines Dr", "cat": "address-street-only", "at": [-107.82273, 38.47112], "km": 0.3, "src": "openaddresses-co", "county": "Montrose", "top": 5}
+{"q": "34 Apollo Ln, Pueblo, CO 81001, USA", "cat": "address-google", "at": [-104.59687, 38.30307], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo"}
+{"q": "3401 Coneflower Av, Frederick", "cat": "address", "at": [-104.99373, 40.10674], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "29660 w highway 14 bellvue co 80512", "cat": "address-typed", "at": [-105.55008, 40.7008], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "1348 Animas St", "cat": "address-street-only", "at": [-107.86744, 38.50023], "km": 0.3, "src": "openaddresses-co", "county": "Montrose", "top": 5}
+{"q": "5889 Greenwood Plaza Blvd, Apt 100, Greenwood Village, CO 80111, USA", "cat": "address-google", "at": [-104.90015, 39.61024], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "1252 Penrose Pl, Highlands Ranch", "cat": "address", "at": [-104.97674, 39.55182], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "282 zabrisky ln w howard co 81233", "cat": "address-typed", "at": [-105.81173, 38.42279], "km": 0.3, "src": "openaddresses-co", "county": "Fremont"}
+{"q": "223 Spruce Street", "cat": "address-street-only", "at": [-106.82843, 40.48866], "km": 0.3, "src": "openaddresses-co", "county": "Routt", "top": 5}
+{"q": "77 East Mariposa Circle, Cripple Creek, CO 80813, USA", "cat": "address-google", "at": [-105.20046, 38.80067], "km": 0.3, "src": "openaddresses-co", "county": "Teller"}
+{"q": "3056 Albers Dr, Grand Junction", "cat": "address", "at": [-108.48598, 39.09291], "km": 0.3, "src": "openaddresses-co", "county": "Mesa"}
+{"q": "4555 cutting horse place colorado springs co 80922", "cat": "address-typed", "at": [-104.705, 38.89792], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "4461 Range Creek Drive", "cat": "address-street-only", "at": [-104.69207, 38.89671], "km": 0.3, "src": "openaddresses-co", "county": "El Paso", "top": 5}
+{"q": "14355 E Temple Pl, Apt C, Aurora, CO 80015, USA", "cat": "address-google", "at": [-104.82077, 39.63329], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "10918 Brooklawn Rd, Highlands Ranch", "cat": "address", "at": [-104.9243, 39.51741], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "17217 c r 17 sterling co 80751", "cat": "address-typed", "at": [-103.43379, 40.68577], "km": 0.3, "src": "openaddresses-co", "county": "Logan"}
+{"q": "10857 W 55th Ln", "cat": "address-street-only", "at": [-105.11976, 39.7973], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson", "top": 5}
+{"q": "17508 Lamar Ct, Parker, CO 80134, USA", "cat": "address-google", "at": [-104.78916, 39.52671], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "5620 W 80th Pl, Arvada", "cat": "address", "at": [-105.05905, 39.84239], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "6243 dover st arvada co 80004", "cat": "address-typed", "at": [-105.09343, 39.81151], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "256 Maplehurst Pt", "cat": "address-street-only", "at": [-104.98628, 39.52438], "km": 0.3, "src": "openaddresses-co", "county": "Douglas", "top": 5}
+{"q": "1066 Us Highway 287, Broomfield, CO 80020, USA", "cat": "address-google", "at": [-105.08977, 39.93125], "km": 0.3, "src": "openaddresses-co", "county": "Broomfield"}
+{"q": "11449 Canterberry Ln, Parker", "cat": "address", "at": [-104.72099, 39.50965], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "1109 tur st severance co 80550", "cat": "address-typed", "at": [-104.87581, 40.52194], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "8131 S Ider Ct", "cat": "address-street-only", "at": [-104.69606, 39.569], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe", "top": 5}
+{"q": "31646 Canyon Cir, Evergreen, CO 80439, USA", "cat": "address-google", "at": [-105.35997, 39.67287], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "7965 Flower St, Arvada", "cat": "address", "at": [-105.09993, 39.84059], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "8096 raspberry dr frederick co 80504", "cat": "address-typed", "at": [-104.97496, 40.11749], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "4451 Valverde Ct", "cat": "address-street-only", "at": [-104.8359, 37.94752], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo", "top": 5}
+{"q": "15176 Lyons Ridge Dr, Morrison, CO 80465, USA", "cat": "address-google", "at": [-105.16894, 39.62335], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "7940 Estes Ct, Arvada", "cat": "address", "at": [-105.09675, 39.84074], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "31571/2 e eider ct grand junction co 81504", "cat": "address-typed", "at": [-108.46764, 39.06509], "km": 0.3, "src": "openaddresses-co", "county": "Mesa"}
+{"q": "5530 City Vista Drive", "cat": "address-street-only", "at": [-104.73159, 38.91137], "km": 0.3, "src": "openaddresses-co", "county": "El Paso", "top": 5}
+{"q": "705 Hunter Dr, Apt 313, Pueblo, CO 81001, USA", "cat": "address-google", "at": [-104.59884, 38.28937], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo"}
+{"q": "7133 Clove Hitch Heights, Colorado Springs", "cat": "address", "at": [-104.75254, 38.93581], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "5996 cedarwood rd pueblo co 81069", "cat": "address-typed", "at": [-104.74425, 37.93637], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo"}
+{"q": "2675 Locust Rd", "cat": "address-street-only", "at": [-107.84511, 38.49319], "km": 0.3, "src": "openaddresses-co", "county": "Montrose", "top": 5}
+{"q": "2121 S County Road 21, Berthoud, CO 80513, USA", "cat": "address-google", "at": [-105.13389, 40.26981], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "4537 S Netherland St, Aurora", "cat": "address", "at": [-104.74, 39.63555], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "1701 warren ave longmont co 80501", "cat": "address-typed", "at": [-105.12039, 40.17475], "km": 0.3, "src": "openaddresses-co", "county": "Boulder"}
+{"q": "12201 E Arapahoe Rd", "cat": "address-street-only", "at": [-104.84585, 39.59558], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe", "top": 5}
+{"q": "10001 E Evans Ave, Apt 87A, Denver, CO 80247, USA", "cat": "address-google", "at": [-104.87248, 39.679], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "11444 Regency Ct, Parker", "cat": "address", "at": [-104.74665, 39.50815], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "9240 e union ave greenwood village co 80111", "cat": "address-typed", "at": [-104.88109, 39.63058], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "180 Castle Ridge Dr", "cat": "address-street-only", "at": [-107.51596, 39.57104], "km": 0.3, "src": "openaddresses-co", "county": "Garfield", "top": 5}
+{"q": "7359 S Kit Carson St, Centennial, CO 80122, USA", "cat": "address-google", "at": [-104.97528, 39.58312], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "3719 Burlington Av, Evans", "cat": "address", "at": [-104.70219, 40.37662], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "3280 south academy boulevard colorado springs co 80916", "cat": "address-typed", "at": [-104.75826, 38.78585], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "2923 East Pikes Peak Avenue", "cat": "address-street-only", "at": [-104.77258, 38.83247], "km": 0.3, "src": "openaddresses-co", "county": "El Paso", "top": 5}
+{"q": "13358 Soldier Wolf Dr, Parker, CO 80134, USA", "cat": "address-google", "at": [-104.7887, 39.47627], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "9031 Apache Plume Dr, Parker", "cat": "address", "at": [-104.7907, 39.55201], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "2833 39th av greeley co 80634", "cat": "address-typed", "at": [-104.74469, 40.39004], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "16253 E Alameda Pl", "cat": "address-street-only", "at": [-104.79874, 39.71304], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe", "top": 5}
+{"q": "46878 C R 385, Crook, CO 80726, USA", "cat": "address-google", "at": [-102.67498, 40.87002], "km": 0.3, "src": "openaddresses-co", "county": "Logan"}
+{"q": "5391 S Federal Cir, Littleton", "cat": "address", "at": [-105.02992, 39.61893], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "10881 w 79th ave arvada co 80005", "cat": "address-typed", "at": [-105.12057, 39.84091], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "6802 Boysenberry Way", "cat": "address-street-only", "at": [-104.78216, 38.93063], "km": 0.3, "src": "openaddresses-co", "county": "El Paso", "top": 5}
+{"q": "5650 Palmer Park Boulevard, Colorado Springs, CO 80915, USA", "cat": "address-google", "at": [-104.72157, 38.85917], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "1523 S Mobile St, Aurora", "cat": "address", "at": [-104.79745, 39.68854], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "7419 nova view colorado springs co 80915", "cat": "address-typed", "at": [-104.68945, 38.84536], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "1918 Candleglow St", "cat": "address-street-only", "at": [-104.89921, 39.38513], "km": 0.3, "src": "openaddresses-co", "county": "Douglas", "top": 5}
+{"q": "12072 E Arizona Dr, Aurora, CO 80012, USA", "cat": "address-google", "at": [-104.84798, 39.69413], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "1001 Coyote Crossing, Sand Creek Township", "cat": "address", "at": [-105.79276, 40.96818], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "6725 aaron dr fort collins co 80524", "cat": "address-typed", "at": [-105.07208, 40.68353], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "936 Kimbark St", "cat": "address-street-only", "at": [-105.10094, 40.17528], "km": 0.3, "src": "openaddresses-co", "county": "Boulder", "top": 5}
+{"q": "4660 Belford Cir, Broomfield, CO 80023, USA", "cat": "address-google", "at": [-105.0429, 39.98936], "km": 0.3, "src": "openaddresses-co", "county": "Broomfield"}
+{"q": "7141 Colorado Blvd, Commerce City", "cat": "address", "at": [-104.94067, 39.82596], "km": 0.3, "src": "openaddresses-co", "county": "Adams"}
+{"q": "5580 villanova court colorado springs co 80918", "cat": "address-typed", "at": [-104.7989, 38.9131], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "8368 Briar Trace Dr", "cat": "address-street-only", "at": [-104.89841, 39.48456], "km": 0.3, "src": "openaddresses-co", "county": "Douglas", "top": 5}
+{"q": "2000 Boulder Creek Bike Path, Boulder, CO 80302, USA", "cat": "address-google", "at": [-105.26808, 40.01182], "km": 0.3, "src": "openaddresses-co", "county": "Boulder"}
+{"q": "17132 E Adriatic Dr, Aurora", "cat": "address", "at": [-104.78864, 39.67704], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "6360 w 74th pl arvada co 80003", "cat": "address-typed", "at": [-105.06746, 39.83105], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "961 N Tamarron Dr #618", "cat": "address-street-only", "at": [-107.8155, 37.51083], "km": 0.3, "src": "openaddresses-co", "county": "La Plata", "top": 5}
+{"q": "2455 Hamilton Rd, Grand Junction, CO 81505, USA", "cat": "address-google", "at": [-108.59732, 39.10515], "km": 0.3, "src": "openaddresses-co", "county": "Mesa"}
+{"q": "3149 50th Av, Greeley", "cat": "address", "at": [-104.76243, 40.38677], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "239 hillside ln cripple creek mtn estates co 80813", "cat": "address-typed", "at": [-105.18058, 38.79728], "km": 0.3, "src": "openaddresses-co", "county": "Teller"}
+{"q": "106098 County Rd 90", "cat": "address-street-only", "at": [-103.20817, 37.64347], "km": 0.3, "src": "openaddresses-co", "county": "Las Animas", "top": 5}
+{"q": "2221 Kessel Run, Grand Junction, CO 81507, USA", "cat": "address-google", "at": [-108.64274, 39.07094], "km": 0.3, "src": "openaddresses-co", "county": "Mesa"}
+{"q": "722 N Sable Blvd, Aurora", "cat": "address", "at": [-104.81698, 39.72728], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "693 sundance cir erie co 80516", "cat": "address-typed", "at": [-105.08748, 40.03485], "km": 0.3, "src": "openaddresses-co", "county": "Boulder"}
+{"q": "7542 Copper Crest View", "cat": "address-street-only", "at": [-104.69884, 38.94251], "km": 0.3, "src": "openaddresses-co", "county": "El Paso", "top": 5}
+{"q": "850 12th St, Boulder, CO 80302, USA", "cat": "address-google", "at": [-105.27707, 40.00287], "km": 0.3, "src": "openaddresses-co", "county": "Boulder"}
+{"q": "231 Bareback Ln, Durango", "cat": "address", "at": [-107.74638, 37.19059], "km": 0.3, "src": "openaddresses-co", "county": "La Plata"}
+{"q": "748 johanne place colorado springs co 80906", "cat": "address-typed", "at": [-104.81438, 38.77385], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "5640 Verve Ave", "cat": "address-street-only", "at": [-104.9629, 40.08228], "km": 0.3, "src": "openaddresses-co", "county": "Weld", "top": 5}
+{"q": "800 Kilmer St, Golden, CO 80401, USA", "cat": "address-google", "at": [-105.17099, 39.72966], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "5752 S Catawba Way, Aurora", "cat": "address", "at": [-104.70884, 39.61268], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "10009 thrive lane colorado springs co 80924", "cat": "address-typed", "at": [-104.72208, 38.97282], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "4881 Sebring Drive", "cat": "address-street-only", "at": [-104.72284, 38.76316], "km": 0.3, "src": "openaddresses-co", "county": "El Paso", "top": 5}
+{"q": "3725 Springs Ranch Drive, Colorado Springs, CO 80922, USA", "cat": "address-google", "at": [-104.69533, 38.886], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "10875 Bayfield Way, Parker", "cat": "address", "at": [-104.75787, 39.51908], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "806 cole st golden co 80401", "cat": "address-typed", "at": [-105.15144, 39.72933], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "1645 Remington St", "cat": "address-street-only", "at": [-105.07586, 40.56543], "km": 0.3, "src": "openaddresses-co", "county": "Larimer", "top": 5}
+{"q": "711 Denver St, Sterling, CO 80751, USA", "cat": "address-google", "at": [-103.22281, 40.61986], "km": 0.3, "src": "openaddresses-co", "county": "Logan"}
+{"q": "10573 Coach Passage Way, Colorado Springs", "cat": "address", "at": [-104.71528, 38.98079], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "3119 s nepal way aurora co 80013", "cat": "address-typed", "at": [-104.74348, 39.66125], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "26331 E Bayaud Ave", "cat": "address-street-only", "at": [-104.68015, 39.71415], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe", "top": 5}
+{"q": "5951 W County Road 8E, Berthoud, CO 80513, USA", "cat": "address-google", "at": [-105.1858, 40.31321], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "24771 E Applewood Dr, Aurora", "cat": "address", "at": [-104.70156, 39.60729], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "2362 s joyce st lakewood co 80228", "cat": "address-typed", "at": [-105.16675, 39.67205], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "37 Sedgwick Dr", "cat": "address-street-only", "at": [-104.94864, 39.65068], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe", "top": 5}
+{"q": "9 Pine Tree Wy, Durango, CO 81301, USA", "cat": "address-google", "at": [-107.88087, 37.29528], "km": 0.3, "src": "openaddresses-co", "county": "La Plata"}
+{"q": "28201/2 Village Park Dr, Grand Junction", "cat": "address", "at": [-108.52997, 39.09525], "km": 0.3, "src": "openaddresses-co", "county": "Mesa"}
+{"q": "227 5th av la salle co 80645", "cat": "address-typed", "at": [-104.70117, 40.35549], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "1201 Willow St", "cat": "address-street-only", "at": [-104.51709, 37.17967], "km": 0.3, "src": "openaddresses-co", "county": "Las Animas", "top": 5}
+{"q": "13169 W Warren Ave, Lakewood, CO 80228, USA", "cat": "address-google", "at": [-105.14651, 39.67692], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "7587 Solitude Lane, Colorado Springs", "cat": "address", "at": [-104.86091, 38.9415], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "10373 w 80th dr arvada co 80005", "cat": "address-typed", "at": [-105.11461, 39.84254], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "227 Omnia St", "cat": "address-street-only", "at": [-103.78307, 40.24986], "km": 0.3, "src": "openaddresses-co", "county": "Morgan", "top": 5}
+{"q": "1105 Lake St, Fort Morgan, CO 80701, USA", "cat": "address-google", "at": [-103.79754, 40.26057], "km": 0.3, "src": "openaddresses-co", "county": "Morgan"}
+{"q": "5360 Turquoise Drive, Colorado Springs", "cat": "address", "at": [-104.74365, 38.90928], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "2301 dogwood cir erie co 80516", "cat": "address-typed", "at": [-105.01428, 40.00855], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "275 29th St", "cat": "address-street-only", "at": [-105.25808, 39.99563], "km": 0.3, "src": "openaddresses-co", "county": "Boulder", "top": 5}
+{"q": "7130 E Appleton Cir, Centennial, CO 80112, USA", "cat": "address-google", "at": [-104.90618, 39.59467], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "1529 Spruce St, Boulder", "cat": "address", "at": [-105.27555, 40.02012], "km": 0.3, "src": "openaddresses-co", "county": "Boulder"}
+{"q": "300 shasta kiowa co 80117", "cat": "address-typed", "at": [-104.46551, 39.34022], "km": 0.3, "src": "openaddresses-co", "county": "Elbert"}
+{"q": "1826 S Ventura St", "cat": "address-street-only", "at": [-104.77799, 39.68506], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe", "top": 5}
+{"q": "13290 Little Trees St, Parker, CO 80134, USA", "cat": "address-google", "at": [-104.81127, 39.47443], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "2124 Bonfoy Avenue, Colorado Springs", "cat": "address", "at": [-104.79315, 38.86289], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "136 s raintree ln louisville co 80027", "cat": "address-typed", "at": [-105.1388, 39.97029], "km": 0.3, "src": "openaddresses-co", "county": "Boulder"}
+{"q": "1254 E 100th Ln", "cat": "address-street-only", "at": [-104.97225, 39.87894], "km": 0.3, "src": "openaddresses-co", "county": "Adams", "top": 5}
+{"q": "4111 W Lake Cir N, Littleton, CO 80123, USA", "cat": "address-google", "at": [-105.04075, 39.60673], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "13121 State Hwy 9, Unincorporated Summit County", "cat": "address", "at": [-106.04632, 39.52503], "km": 0.3, "src": "openaddresses-co", "county": "Summit"}
+{"q": "143 tschaikovsky dr black hawk co 80422", "cat": "address-typed", "at": [-105.46973, 39.86577], "km": 0.3, "src": "openaddresses-co", "county": "Gilpin"}
+{"q": "93 Cornell Cir", "cat": "address-street-only", "at": [-104.65525, 38.2499], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo", "top": 5}
+{"q": "3437 County Road 51, Divide, CO 80814, USA", "cat": "address-google", "at": [-105.20321, 38.97626], "km": 0.3, "src": "openaddresses-co", "county": "Teller"}
+{"q": "4570 Meadowlark, Elbert", "cat": "address", "at": [-104.57897, 39.20122], "km": 0.3, "src": "openaddresses-co", "county": "Elbert"}
+{"q": "18335 sloan lane monument co 80132", "cat": "address-typed", "at": [-104.84026, 39.09769], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "2708 Illinois Dr 104", "cat": "address-street-only", "at": [-105.03647, 40.55101], "km": 0.3, "src": "openaddresses-co", "county": "Larimer", "top": 5}
+{"q": "526 Terhune Avenue, Yampa, CO 80483, USA", "cat": "address-google", "at": [-106.91324, 40.15689], "km": 0.3, "src": "openaddresses-co", "county": "Routt"}
+{"q": "2127 Magwitch Dr, Castle Rock", "cat": "address", "at": [-104.83929, 39.33878], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "22022 hill gail way parker co 80138", "cat": "address-typed", "at": [-104.73191, 39.51162], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "80 Elfin Glen Dr", "cat": "address-street-only", "at": [-105.19764, 38.92835], "km": 0.3, "src": "openaddresses-co", "county": "Teller", "top": 5}
+{"q": "2700 55th St, Boulder, CO 80301, USA", "cat": "address-google", "at": [-105.22539, 40.02684], "km": 0.3, "src": "openaddresses-co", "county": "Boulder"}
+{"q": "12999 Deer Creek Canyon Rd, Uninc Jefferson", "cat": "address", "at": [-105.16755, 39.55612], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "2882 jean ln grand junction co 81506", "cat": "address-typed", "at": [-108.51819, 39.09732], "km": 0.3, "src": "openaddresses-co", "county": "Mesa"}
+{"q": "3625 County Rd 114", "cat": "address-street-only", "at": [-104.59687, 39.2761], "km": 0.3, "src": "openaddresses-co", "county": "Elbert", "top": 5}
+{"q": "23892 Hidden Hollow Ave, Buffalo Creek, CO 80425, USA", "cat": "address-google", "at": [-105.26987, 39.39012], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "22477 E Bellewood Dr, Aurora", "cat": "address", "at": [-104.72508, 39.62481], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "7980 shoshone pl larkspur co 80118", "cat": "address-typed", "at": [-104.97164, 39.24693], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "15021 Lantana Dr", "cat": "address-street-only", "at": [-105.05405, 39.97139], "km": 0.3, "src": "openaddresses-co", "county": "Broomfield", "top": 5}
+{"q": "3617 S Olathe Way, Aurora, CO 80013, USA", "cat": "address-google", "at": [-104.79463, 39.65103], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "15992 Old Stagecoach Rd, Pine", "cat": "address", "at": [-105.31678, 39.42335], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "1520 12th street rifle co 81650", "cat": "address-typed", "at": [-107.76547, 39.54052], "km": 0.3, "src": "openaddresses-co", "county": "Garfield"}
+{"q": "8134 Cooper River Drive", "cat": "address-street-only", "at": [-104.75878, 38.94838], "km": 0.3, "src": "openaddresses-co", "county": "El Paso", "top": 5}
+{"q": "11858 E Kepner Dr, Aurora, CO 80012, USA", "cat": "address-google", "at": [-104.85002, 39.69917], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "2343 Tanglewood Dr, Fort Collins", "cat": "address", "at": [-105.0496, 40.55506], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "50000 olson rd boone co 81025", "cat": "address-typed", "at": [-104.33193, 38.21104], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo"}
+{"q": "6030 Meadowbank Lane", "cat": "address-street-only", "at": [-104.64753, 38.74396], "km": 0.3, "src": "openaddresses-co", "county": "El Paso", "top": 5}
+{"q": "3572 Van Teylingen Drive, Apt C, Colorado Springs, CO 80917, USA", "cat": "address-google", "at": [-104.76254, 38.88379], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "TBD Highway 550, Montrose", "cat": "address", "at": [-107.78589, 38.32329], "km": 0.3, "src": "openaddresses-co", "county": "Ouray"}
+{"q": "3686 chase ct boulder co 80305", "cat": "address-typed", "at": [-105.24784, 39.99218], "km": 0.3, "src": "openaddresses-co", "county": "Boulder"}
+{"q": "1448 W Maplewood Ave", "cat": "address-street-only", "at": [-105.00515, 39.60578], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe", "top": 5}
+{"q": "4641/2 Seminole Ct, Grand Junction, CO 81504, USA", "cat": "address-google", "at": [-108.48624, 39.07227], "km": 0.3, "src": "openaddresses-co", "county": "Mesa"}
+{"q": "405 Fantango Ln, Durango", "cat": "address", "at": [-107.72671, 37.2563], "km": 0.3, "src": "openaddresses-co", "county": "La Plata"}
+{"q": "85 county road 35 craig co 81625", "cat": "address-typed", "at": [-107.54325, 40.49083], "km": 0.3, "src": "openaddresses-co", "county": "Moffat"}
+{"q": "712 27th Av", "cat": "address-street-only", "at": [-104.72405, 40.42585], "km": 0.3, "src": "openaddresses-co", "county": "Weld", "top": 5}
+{"q": "3830 S Helena St, Aurora, CO 80013, USA", "cat": "address-google", "at": [-104.8073, 39.64646], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "660 Camillus Ave, Trinidad", "cat": "address", "at": [-104.49988, 37.18642], "km": 0.3, "src": "openaddresses-co", "county": "Las Animas"}
+{"q": "16232 old forest point colorado springs co 80132", "cat": "address-typed", "at": [-104.84805, 39.07034], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "269 Cajetan St", "cat": "address-street-only", "at": [-105.07248, 40.59825], "km": 0.3, "src": "openaddresses-co", "county": "Larimer", "top": 5}
+{"q": "42 Ward Ct, Lakewood, CO 80228, USA", "cat": "address-google", "at": [-105.14165, 39.71499], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "17782 E Maplewood Cir, Aurora", "cat": "address", "at": [-104.78092, 39.6054], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "711 s taft st lakewood co 80228", "cat": "address-typed", "at": [-105.13075, 39.70334], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "20448 Nolina Ct", "cat": "address-street-only", "at": [-104.95493, 40.29845], "km": 0.3, "src": "openaddresses-co", "county": "Weld", "top": 5}
+{"q": "13005 Lowell Blvd, Broomfield, CO 80020, USA", "cat": "address-google", "at": [-105.03512, 39.93253], "km": 0.3, "src": "openaddresses-co", "county": "Broomfield"}
+{"q": "616 Charolais Rd, Johnstown", "cat": "address", "at": [-104.92878, 40.3272], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "34431 forest park elizabeth co 80107", "cat": "address-typed", "at": [-104.57919, 39.3685], "km": 0.3, "src": "openaddresses-co", "county": "Elbert"}
+{"q": "102 Zante St", "cat": "address-street-only", "at": [-104.71652, 40.00328], "km": 0.3, "src": "openaddresses-co", "county": "Weld", "top": 5}
+{"q": "392 Ridge View Dr, Grand Junction, CO 81507, USA", "cat": "address-google", "at": [-108.61383, 39.06167], "km": 0.3, "src": "openaddresses-co", "county": "Mesa"}
+{"q": "9316 Garrison Dr, Westminster", "cat": "address", "at": [-105.09624, 39.86702], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "120 gardner place colorado springs co 80906", "cat": "address-typed", "at": [-104.82889, 38.79723], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "2465 Moorgate Dr", "cat": "address-street-only", "at": [-105.04217, 40.41069], "km": 0.3, "src": "openaddresses-co", "county": "Larimer", "top": 5}
+{"q": "5901 S Vine St, Greenwood Village, CO 80121, USA", "cat": "address-google", "at": [-104.96346, 39.60945], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "40910 First Ave, Agate", "cat": "address", "at": [-103.94208, 39.46068], "km": 0.3, "src": "openaddresses-co", "county": "Elbert"}
+{"q": "9404 e arbor dr englewood co 80111", "cat": "address-typed", "at": [-104.87966, 39.60272], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "1647 N 16th St", "cat": "address-street-only", "at": [-108.54683, 39.0826], "km": 0.3, "src": "openaddresses-co", "county": "Mesa", "top": 5}
+{"q": "1611 Warren Ave, Apt 6, Longmont, CO 80501, USA", "cat": "address-google", "at": [-105.12011, 40.17463], "km": 0.3, "src": "openaddresses-co", "county": "Boulder"}
+{"q": "16060 Williams Pl, Broomfield", "cat": "address", "at": [-105.02863, 39.98764], "km": 0.3, "src": "openaddresses-co", "county": "Broomfield"}
+{"q": "2523 walnut ave grand junction co 81501", "cat": "address-typed", "at": [-108.5363, 39.08636], "km": 0.3, "src": "openaddresses-co", "county": "Mesa"}
+{"q": "5521 Meyers Dr", "cat": "address-street-only", "at": [-105.08454, 40.44978], "km": 0.3, "src": "openaddresses-co", "county": "Larimer", "top": 5}
+{"q": "2420 Airport Rd, Rifle, CO 81650, USA", "cat": "address-google", "at": [-107.75232, 39.52445], "km": 0.3, "src": "openaddresses-co", "county": "Garfield"}
+{"q": "12733 Culebra Peak Drive, Peyton", "cat": "address", "at": [-104.59009, 38.98643], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "13138 w berry dr littleton co 80127", "cat": "address-typed", "at": [-105.1467, 39.6162], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "1166 W Lilley Ave", "cat": "address-street-only", "at": [-105.00147, 39.61219], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe", "top": 5}
+{"q": "41877 Sage Hill Rd, Weld, CO 80524, USA", "cat": "address-google", "at": [-104.92378, 40.60849], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "16005 E 120th Ave, Commerce City", "cat": "address", "at": [-104.79931, 39.91481], "km": 0.3, "src": "openaddresses-co", "county": "Adams"}
+{"q": "4541 saulsbury st wheat ridge co 80033", "cat": "address-typed", "at": [-105.07593, 39.77927], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "2478 Flower Field Pl", "cat": "address-street-only", "at": [-104.83619, 39.33708], "km": 0.3, "src": "openaddresses-co", "county": "Douglas", "top": 5}
+{"q": "8036 Margaret, Leadville, CO 80461, USA", "cat": "address-google", "at": [-106.23445, 39.24233], "km": 0.3, "src": "openaddresses-co", "county": "Lake"}
+{"q": "4671 18th St, Boulder", "cat": "address", "at": [-105.27529, 40.0597], "km": 0.3, "src": "openaddresses-co", "county": "Boulder"}
+{"q": "755 w 24th st rifle co 81650", "cat": "address-typed", "at": [-107.7873, 39.55147], "km": 0.3, "src": "openaddresses-co", "county": "Garfield"}
+{"q": "1212 Mine Rd", "cat": "address-street-only", "at": [-105.64038, 39.83492], "km": 0.3, "src": "openaddresses-co", "county": "Clear Creek", "top": 5}
+{"q": "2626 1st St, Apt 233, Greeley, CO 80631, USA", "cat": "address-google", "at": [-104.72098, 40.43219], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "458 N Brisbane Av, Greeley", "cat": "address", "at": [-104.79389, 40.43863], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "350 printers parkway colorado springs co 80910", "cat": "address-typed", "at": [-104.78702, 38.82692], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "1665 Orchard Ave", "cat": "address-street-only", "at": [-105.2763, 40.04641], "km": 0.3, "src": "openaddresses-co", "county": "Boulder", "top": 5}
+{"q": "5568 Carmon Dr, Windsor, CO 80550, USA", "cat": "address-google", "at": [-104.94309, 40.53298], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "2232 Farragut Avenue, Colorado Springs", "cat": "address", "at": [-104.79669, 38.86434], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "970 aurora ave boulder co 80302", "cat": "address-typed", "at": [-105.28081, 40.00307], "km": 0.3, "src": "openaddresses-co", "county": "Boulder"}
+{"q": "9024A Birch Run Dr", "cat": "address-street-only", "at": [-104.80458, 39.5526], "km": 0.3, "src": "openaddresses-co", "county": "Douglas", "top": 5}
+{"q": "2870 Frazier Lane, Colorado Springs, CO 80922, USA", "cat": "address-google", "at": [-104.70095, 38.87368], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "20610 Cr 37, Weld", "cat": "address", "at": [-104.71518, 40.29977], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "3419 eldertree loop castle rock co 80104", "cat": "address-typed", "at": [-104.83725, 39.34268], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "0038 Blue Moon Trl", "cat": "address-street-only", "at": [-106.07308, 39.6605], "km": 0.3, "src": "openaddresses-co", "county": "Summit", "top": 5}
+{"q": "17018 Road Dd, Pleasant View, CO 81331, USA", "cat": "address-google", "at": [-108.73584, 37.59807], "km": 0.3, "src": "openaddresses-co", "county": "Montezuma"}
+{"q": "6934 E 126th Dr, Thornton", "cat": "address", "at": [-104.90609, 39.92546], "km": 0.3, "src": "openaddresses-co", "county": "Adams"}
+{"q": "4084 crystal bridge dr carbondale co 81623", "cat": "address-typed", "at": [-107.21612, 39.3838], "km": 0.3, "src": "openaddresses-co", "county": "Garfield"}
+{"q": "1104 Cr 307", "cat": "address-street-only", "at": [-107.78596, 37.18276], "km": 0.3, "src": "openaddresses-co", "county": "La Plata", "top": 5}
+{"q": "3804 S Halifax St, Aurora, CO 80013, USA", "cat": "address-google", "at": [-104.7545, 39.64753], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "3852 S Truckee Way, Aurora", "cat": "address", "at": [-104.78066, 39.64465], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "18263 e 105th pl commerce city co 80022", "cat": "address-typed", "at": [-104.77565, 39.88879], "km": 0.3, "src": "openaddresses-co", "county": "Adams"}
+{"q": "3256 S Granby Way", "cat": "address-street-only", "at": [-104.81174, 39.65817], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe", "top": 5}
+{"q": "2343 Hwy 66, Apt 52, Mead, CO 80542, USA", "cat": "address-google", "at": [-105.01018, 40.20595], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "0055 Troll Rd, Unincorporated Summit County", "cat": "address", "at": [-106.05089, 39.38641], "km": 0.3, "src": "openaddresses-co", "county": "Summit"}
+{"q": "33550 e state hwy 96 pueblo co 81001", "cat": "address-typed", "at": [-104.47996, 38.26994], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo"}
+{"q": "3661 W Hamilton Ave", "cat": "address-street-only", "at": [-105.03482, 39.65498], "km": 0.3, "src": "openaddresses-co", "county": "Denver", "top": 5}
+{"q": "21963 E Ridge Trail Cir, Aurora, CO 80016, USA", "cat": "address-google", "at": [-104.73361, 39.60537], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "1791 S Gold Bug Way, Aurora", "cat": "address", "at": [-104.70019, 39.68299], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "9224 lytle grove colorado springs co 80927", "cat": "address-typed", "at": [-104.65707, 38.91391], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "517 Silver Rock Trl", "cat": "address-street-only", "at": [-104.82095, 39.37262], "km": 0.3, "src": "openaddresses-co", "county": "Douglas", "top": 5}
+{"q": "3805 Westmeadow Drive, Colorado Springs, CO 80906, USA", "cat": "address-google", "at": [-104.81046, 38.77721], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "7767 S Detroit St, Centennial", "cat": "address", "at": [-104.95628, 39.57566], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "1612 s pagosa ct aurora co 80017", "cat": "address-typed", "at": [-104.78865, 39.6885], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "39680 Congress", "cat": "address-street-only", "at": [-104.64279, 39.44433], "km": 0.3, "src": "openaddresses-co", "county": "Elbert", "top": 5}
+{"q": "12521 E Evans Cir, Apt A, Aurora, CO 80014, USA", "cat": "address-google", "at": [-104.84177, 39.6766], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "1412 S Lansing St, Aurora", "cat": "address", "at": [-104.85859, 39.69235], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "9466 w 58th cir arvada co 80004", "cat": "address-typed", "at": [-105.10336, 39.80331], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "1441 Whistling Dr", "cat": "address-street-only", "at": [-104.91333, 40.5042], "km": 0.3, "src": "openaddresses-co", "county": "Weld", "top": 5}
+{"q": "3044 S Claude Ct, Denver, CO 80210, USA", "cat": "address-google", "at": [-104.961, 39.66211], "km": 0.3, "src": "openaddresses-co", "county": "Denver"}
+{"q": "283 Trl, Rollinsville", "cat": "address", "at": [-105.50239, 39.92082], "km": 0.3, "src": "openaddresses-co", "county": "Gilpin"}
+{"q": "21 sandy lake rd englewood co 80113", "cat": "address-typed", "at": [-104.95384, 39.64658], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "515 E 88th Ave", "cat": "address-street-only", "at": [-104.98138, 39.85728], "km": 0.3, "src": "openaddresses-co", "county": "Adams", "top": 5}
+{"q": "1836 N Kalispell St, Aurora, CO 80011, USA", "cat": "address-google", "at": [-104.80269, 39.74578], "km": 0.3, "src": "openaddresses-co", "county": "Adams"}
+{"q": "1249 N Calhan Ave, Castle Rock", "cat": "address", "at": [-104.80364, 39.37999], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "4272 s laredo way aurora co 80013", "cat": "address-typed", "at": [-104.80175, 39.63915], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "7413 N Highway 1", "cat": "address-street-only", "at": [-105.02042, 40.69209], "km": 0.3, "src": "openaddresses-co", "county": "Larimer", "top": 5}
+{"q": "1343 Firethorn Drive, Rifle, CO 81650, USA", "cat": "address-google", "at": [-107.77043, 39.54138], "km": 0.3, "src": "openaddresses-co", "county": "Garfield"}
+{"q": "8193 Palladio Ct, Littleton", "cat": "address", "at": [-105.09955, 39.48108], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "1445 nelson rd longmont co 80501", "cat": "address-typed", "at": [-105.11893, 40.15182], "km": 0.3, "src": "openaddresses-co", "county": "Boulder"}
+{"q": "2129 Marge Ct", "cat": "address-street-only", "at": [-104.62384, 39.466], "km": 0.3, "src": "openaddresses-co", "county": "Elbert", "top": 5}
+{"q": "10319 W 58th Ave, Arvada, CO 80004, USA", "cat": "address-google", "at": [-105.11375, 39.8021], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "866 Garden Dr, Highlands Ranch", "cat": "address", "at": [-104.97884, 39.54357], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "65468 solar rd montrose co 81403", "cat": "address-typed", "at": [-107.86231, 38.39862], "km": 0.3, "src": "openaddresses-co", "county": "Montrose"}
+{"q": "2424 Shortridge Pl", "cat": "address-street-only", "at": [-105.08422, 40.03724], "km": 0.3, "src": "openaddresses-co", "county": "Boulder", "top": 5}
+{"q": "7240 W 56th Ave, Apt 100, Arvada, CO 80002, USA", "cat": "address-google", "at": [-105.07737, 39.79817], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "2975 Howell Rd, Golden", "cat": "address", "at": [-105.16451, 39.75904], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "620 main st boone co 81025", "cat": "address-typed", "at": [-104.25517, 38.24772], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo"}
+{"q": "612 Marigold Ln", "cat": "address-street-only", "at": [-105.08686, 40.52619], "km": 0.3, "src": "openaddresses-co", "county": "Larimer", "top": 5}
+{"q": "1300 Robinson Ave, Trinidad, CO 81082, USA", "cat": "address-google", "at": [-104.52902, 37.1657], "km": 0.3, "src": "openaddresses-co", "county": "Las Animas"}
+{"q": "667 Ponderosa Ct, Louisville", "cat": "address", "at": [-105.15228, 39.97492], "km": 0.3, "src": "openaddresses-co", "county": "Boulder"}
+{"q": "5111 e county road 62 wellington co 80549", "cat": "address-typed", "at": [-105.00878, 40.69462], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "1400 David Dr 17", "cat": "address-street-only", "at": [-105.56501, 40.39481], "km": 0.3, "src": "openaddresses-co", "county": "Larimer", "top": 5}
+{"q": "9587 W Arizona Ave, Lakewood, CO 80232, USA", "cat": "address-google", "at": [-105.10528, 39.69555], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "2567 W College Ave, Denver", "cat": "address", "at": [-105.01779, 39.66881], "km": 0.3, "src": "openaddresses-co", "county": "Denver"}
+{"q": "1024 e swallow rd c323 fort collins co 80525", "cat": "address-typed", "at": [-105.05899, 40.54653], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "12010 Sheridan Blvd", "cat": "address-street-only", "at": [-105.05272, 39.91465], "km": 0.3, "src": "openaddresses-co", "county": "Broomfield", "top": 5}
+{"q": "2212 Friendship Circle, Colorado Springs, CO 80904, USA", "cat": "address-google", "at": [-104.85474, 38.85652], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "8673 Selly Rd, Parker", "cat": "address", "at": [-104.72745, 39.44842], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "1077 canyon blvd boulder co 80302", "cat": "address-typed", "at": [-105.28095, 40.0158], "km": 0.3, "src": "openaddresses-co", "county": "Boulder"}
+{"q": "2113 W 14th St", "cat": "address-street-only", "at": [-104.64358, 38.28009], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo", "top": 5}
+{"q": "1123 Winona Dr, Loveland, CO 80537, USA", "cat": "address-google", "at": [-105.09365, 40.4036], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "9477 Halfpipe Pl, Parker", "cat": "address", "at": [-104.70878, 39.47079], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "615 mathews st fort collins co 80524", "cat": "address-typed", "at": [-105.07454, 40.57949], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "3219 S Grant St", "cat": "address-street-only", "at": [-104.98434, 39.65814], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe", "top": 5}
+{"q": "2746 Morningbird Ln, Castle Rock, CO 80109, USA", "cat": "address-google", "at": [-104.8772, 39.39222], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "16463 Willow Wood Ct, Morrison", "cat": "address", "at": [-105.185, 39.61443], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "4945 mark dabling boulevard colorado springs co 80918", "cat": "address-typed", "at": [-104.8233, 38.9019], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "121 Matterhorn Dr", "cat": "address-street-only", "at": [-105.27439, 38.86671], "km": 0.3, "src": "openaddresses-co", "county": "Teller", "top": 5}
+{"q": "2302 Owens Ave 104, Fort Collins, CO 80528, USA", "cat": "address-google", "at": [-105.03485, 40.50253], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "6229 S Coventry Ln E, Littleton", "cat": "address", "at": [-105.04978, 39.6041], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "12780 tamarac st thornton co 80602", "cat": "address-typed", "at": [-104.89576, 39.92818], "km": 0.3, "src": "openaddresses-co", "county": "Adams"}
+{"q": "1355 Soaring Eagle Drive", "cat": "address-street-only", "at": [-104.70195, 38.85121], "km": 0.3, "src": "openaddresses-co", "county": "El Paso", "top": 5}
+{"q": "25607 Conifer Rd, Conifer, CO 80433, USA", "cat": "address-google", "at": [-105.29027, 39.54363], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "4465 Reed St, Wheat Ridge", "cat": "address", "at": [-105.07476, 39.77786], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "14201 broadview cir littleton co 80127", "cat": "address-typed", "at": [-105.18045, 39.45666], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "563 Blazing Saddle Trl S", "cat": "address-street-only", "at": [-105.50854, 38.33234], "km": 0.3, "src": "openaddresses-co", "county": "Fremont", "top": 5}
+{"q": "517 April Ln, Apt A, Grand Junction, CO 81504, USA", "cat": "address-google", "at": [-108.50895, 39.08001], "km": 0.3, "src": "openaddresses-co", "county": "Mesa"}
+{"q": "411 Park Ave, Merino, Co 80741, Merino", "cat": "address", "at": [-103.35529, 40.48654], "km": 0.3, "src": "openaddresses-co", "county": "Logan"}
+{"q": "5043 s uravan ct aurora co 80015", "cat": "address-typed", "at": [-104.78016, 39.62503], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "15903 E Rice Pl", "cat": "address-street-only", "at": [-104.80149, 39.63614], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe", "top": 5}
+{"q": "360 Creekwood Trl, Black Hawk, CO 80422, USA", "cat": "address-google", "at": [-105.46124, 39.90602], "km": 0.3, "src": "openaddresses-co", "county": "Gilpin"}
+{"q": "1453 N Dailey Dr, Pueblo West", "cat": "address", "at": [-104.69474, 38.39274], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo"}
+{"q": "353 remuda rd berthoud co 80513", "cat": "address-typed", "at": [-105.06832, 40.30327], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "2501/2 S Charlotte St", "cat": "address-street-only", "at": [-107.76089, 38.14992], "km": 0.3, "src": "openaddresses-co", "county": "Ouray", "top": 5}
+{"q": "1568 W 165th Way, Broomfield, CO 80023, USA", "cat": "address-google", "at": [-105.00918, 39.99233], "km": 0.3, "src": "openaddresses-co", "county": "Broomfield"}
+{"q": "9 Glenridge Dr, Uninc Arapahoe", "cat": "address", "at": [-105.04979, 39.59716], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "22540 e ontario dr aurora co 80016", "cat": "address-typed", "at": [-104.72579, 39.59355], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "115 Edgeview Dr", "cat": "address-street-only", "at": [-105.10236, 39.91811], "km": 0.3, "src": "openaddresses-co", "county": "Broomfield", "top": 5}
+{"q": "220 16th Street, Silt, CO 81652, USA", "cat": "address-google", "at": [-107.64637, 39.54795], "km": 0.3, "src": "openaddresses-co", "county": "Garfield"}
+{"q": "7027 W 79th Dr, Arvada", "cat": "address", "at": [-105.07474, 39.84149], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "308 w oak st lafayette co 80026", "cat": "address-typed", "at": [-105.09414, 40.0009], "km": 0.3, "src": "openaddresses-co", "county": "Boulder"}
+{"q": "8908 Royal Melbourne Circle", "cat": "address-street-only", "at": [-104.60104, 38.9614], "km": 0.3, "src": "openaddresses-co", "county": "El Paso", "top": 5}
+{"q": "869 Leeward St, Lochbuie, CO 80603, USA", "cat": "address-google", "at": [-104.74017, 40.00435], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "18780 White Fawn Drive, Monument", "cat": "address", "at": [-104.84874, 39.10438], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "1802 12th st greeley co 80631", "cat": "address-typed", "at": [-104.70802, 40.41962], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "2610 Darren St", "cat": "address-street-only", "at": [-105.02883, 40.57771], "km": 0.3, "src": "openaddresses-co", "county": "Larimer", "top": 5}
+{"q": "753 Quartz Mountain Rd, Larkspur, CO 80118, USA", "cat": "address-google", "at": [-104.89973, 39.24516], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "27085 E Costilla Dr, Aurora", "cat": "address", "at": [-104.67246, 39.59141], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "406 pony express trl ault co 80610", "cat": "address-typed", "at": [-104.7438, 40.58551], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "42498 Cr 37", "cat": "address-street-only", "at": [-104.70715, 40.61802], "km": 0.3, "src": "openaddresses-co", "county": "Weld", "top": 5}
+{"q": "1520 S Haymaker Dr, Milliken, CO 80543, USA", "cat": "address-google", "at": [-104.85684, 40.31639], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "380 Moose Trl Trl, Winter Park", "cat": "address", "at": [-105.79519, 39.91895], "km": 0.3, "src": "openaddresses-co", "county": "Grand"}
+{"q": "3517 wildflower cir frederick co 80516", "cat": "address-typed", "at": [-104.98886, 40.10881], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "819 W Topeka Ave", "cat": "address-street-only", "at": [-104.51961, 37.17885], "km": 0.3, "src": "openaddresses-co", "county": "Las Animas", "top": 5}
+{"q": "6138 Harmonica Arch Drive, Colorado Springs, CO 80924, USA", "cat": "address-google", "at": [-104.7037, 38.96258], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "2615 Freeman Ct, Erie", "cat": "address", "at": [-105.08589, 40.01934], "km": 0.3, "src": "openaddresses-co", "county": "Boulder"}
+{"q": "12 obsidian dr crystal peak estates co 80816", "cat": "address-typed", "at": [-105.27284, 38.93353], "km": 0.3, "src": "openaddresses-co", "county": "Teller"}
+{"q": "320 Shadow Ridge Grove", "cat": "address-street-only", "at": [-104.81975, 38.89908], "km": 0.3, "src": "openaddresses-co", "county": "El Paso", "top": 5}
+{"q": "297 Way, Black Hawk, CO 80422, USA", "cat": "address-google", "at": [-105.51511, 39.90597], "km": 0.3, "src": "openaddresses-co", "county": "Gilpin"}
+{"q": "812 N Guyrene St, Dove Creek", "cat": "address", "at": [-108.90899, 37.76958], "km": 0.3, "src": "openaddresses-co", "county": "Dolores"}
+{"q": "1600 n sable blvd aurora co 80011", "cat": "address-typed", "at": [-104.81826, 39.74332], "km": 0.3, "src": "openaddresses-co", "county": "Adams"}
+{"q": "1724 Paseo Del Tesoro", "cat": "address-street-only", "at": [-104.62957, 38.31435], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo", "top": 5}
+{"q": "3135 Newland St, Wheat Ridge, CO 80214, USA", "cat": "address-google", "at": [-105.06948, 39.76155], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "17603 Water Flume Way, Monument", "cat": "address", "at": [-104.85087, 39.08742], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "4550 cr 320 rifle co 81650", "cat": "address-typed", "at": [-107.87027, 39.48475], "km": 0.3, "src": "openaddresses-co", "county": "Garfield"}
+{"q": "5110 Golden Valley Trl", "cat": "address-street-only", "at": [-104.91756, 39.40615], "km": 0.3, "src": "openaddresses-co", "county": "Douglas", "top": 5}
+{"q": "2880 Diagonal Hwy, Boulder, CO 80301, USA", "cat": "address-google", "at": [-105.25601, 40.03675], "km": 0.3, "src": "openaddresses-co", "county": "Boulder"}
+{"q": "354 N Nome St, Aurora", "cat": "address", "at": [-104.8545, 39.72101], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "1110 e long pl centennial co 80122", "cat": "address-typed", "at": [-104.97659, 39.57445], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "5527 Clarence Dr", "cat": "address-street-only", "at": [-104.94154, 40.53254], "km": 0.3, "src": "openaddresses-co", "county": "Weld", "top": 5}
+{"q": "2304 Cadet Drive, Usaf Academy, CO 80840, USA", "cat": "address-google", "at": [-104.89198, 39.00961], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "8322 Coors Ct, Arvada", "cat": "address", "at": [-105.1543, 39.84717], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "1981 n quintero st aurora co 80011", "cat": "address-typed", "at": [-104.78764, 39.74615], "km": 0.3, "src": "openaddresses-co", "county": "Adams"}
+{"q": "530 Katmai Ct", "cat": "address-street-only", "at": [-105.07994, 40.29389], "km": 0.3, "src": "openaddresses-co", "county": "Larimer", "top": 5}
+{"q": "16168 E Bethany Pl, Aurora, CO 80013, USA", "cat": "address-google", "at": [-104.80007, 39.66351], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "217 Allosaurus Ln, Dinosaur", "cat": "address", "at": [-109.00271, 40.24246], "km": 0.3, "src": "openaddresses-co", "county": "Moffat"}
+{"q": "10100 w 41st ave wheat ridge co 80033", "cat": "address-typed", "at": [-105.11115, 39.7732], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "2716 Northcrest Drive", "cat": "address-street-only", "at": [-104.77445, 38.89747], "km": 0.3, "src": "openaddresses-co", "county": "El Paso", "top": 5}
+{"q": "25325 E Vassar Pl Pl, Aurora, CO 80018, USA", "cat": "address-google", "at": [-104.69254, 39.66951], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "37151 South Rd, Pueblo", "cat": "address", "at": [-104.44852, 38.22732], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo"}
+{"q": "609 w burgundy st highlands ranch co 80129", "cat": "address-typed", "at": [-104.99554, 39.54417], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "1325 Dream Island Plaza", "cat": "address-street-only", "at": [-106.84742, 40.4928], "km": 0.3, "src": "openaddresses-co", "county": "Routt", "top": 5}
+{"q": "178 Black Bear Ln, Bayfield, CO 81122, USA", "cat": "address-google", "at": [-107.54893, 37.4675], "km": 0.3, "src": "openaddresses-co", "county": "La Plata"}
+{"q": "1015 B St, Greeley", "cat": "address", "at": [-104.69526, 40.43635], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "0105 fairview cir unincorporated summit county co 80424", "cat": "address-typed", "at": [-106.04322, 39.52487], "km": 0.3, "src": "openaddresses-co", "county": "Summit"}
+{"q": "1920 Sherrelwood Cir", "cat": "address-street-only", "at": [-105.00995, 39.84216], "km": 0.3, "src": "openaddresses-co", "county": "Adams", "top": 5}
+{"q": "38547 Cr 63, Weld, CO 80622, USA", "cat": "address-google", "at": [-104.47104, 40.56047], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "28464 Hwy 257, Greeley", "cat": "address", "at": [-104.86805, 40.41368], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "300 boardwalk dr 1 fort collins co 80525", "cat": "address-typed", "at": [-105.07354, 40.53229], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "1293 Lost Angel Rd", "cat": "address-street-only", "at": [-105.40354, 40.01415], "km": 0.3, "src": "openaddresses-co", "county": "Boulder", "top": 5}
+{"q": "1821 Diana Dr, Loveland, CO 80537, USA", "cat": "address-google", "at": [-105.09501, 40.37461], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "405 6th St, Frederick", "cat": "address", "at": [-104.93641, 40.09799], "km": 0.3, "src": "openaddresses-co", "county": "Weld"}
+{"q": "10527 routt ln westminster co 80021", "cat": "address-typed", "at": [-105.12832, 39.8872], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "8954 Road 6.8 Loop", "cat": "address-street-only", "at": [-108.92042, 37.76611], "km": 0.3, "src": "openaddresses-co", "county": "Dolores", "top": 5}
+{"q": "5565 Montgomery Terrace, Colorado Springs, CO 80917, USA", "cat": "address-google", "at": [-104.72363, 38.88928], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "2525 Arapahoe Ave, Boulder", "cat": "address", "at": [-105.26254, 40.01491], "km": 0.3, "src": "openaddresses-co", "county": "Boulder"}
+{"q": "14683 e atlantic dr aurora co 80014", "cat": "address-typed", "at": [-104.8169, 39.68084], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "314 N Tamarron Dr", "cat": "address-street-only", "at": [-107.81431, 37.50403], "km": 0.3, "src": "openaddresses-co", "county": "La Plata", "top": 5}
+{"q": "5872 S Malaya Ct, Centennial, CO 80015, USA", "cat": "address-google", "at": [-104.74275, 39.61056], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "1415 S Galena Way, Denver", "cat": "address", "at": [-104.87035, 39.69143], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "440 delmonico court colorado springs co 80919", "cat": "address-typed", "at": [-104.8377, 38.93776], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "801 S Cherry St", "cat": "address-street-only", "at": [-104.93575, 39.70168], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe", "top": 5}
+{"q": "396 Mohawk Hts, Trout Haven, CO 80816, USA", "cat": "address-google", "at": [-105.20064, 38.91809], "km": 0.3, "src": "openaddresses-co", "county": "Teller"}
+{"q": "1471 S Winston Dr, Golden", "cat": "address", "at": [-105.25644, 39.68932], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "250 indian trl estes park co 80517", "cat": "address-typed", "at": [-105.52477, 40.3494], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "4300 Hoyt Ct", "cat": "address-street-only", "at": [-105.10416, 39.7767], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson", "top": 5}
+{"q": "2403 Cr 203 #48, Apt 48, Durango, CO 81301, USA", "cat": "address-google", "at": [-107.85649, 37.33518], "km": 0.3, "src": "openaddresses-co", "county": "La Plata"}
+{"q": "1304 Brewery Rd, Pueblo", "cat": "address", "at": [-104.58719, 38.2625], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo"}
+{"q": "9430 lake breeze dr littleton co 80125", "cat": "address-typed", "at": [-105.06249, 39.52635], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "5338 Spalding Pl", "cat": "address-street-only", "at": [-104.95563, 40.08921], "km": 0.3, "src": "openaddresses-co", "county": "Weld", "top": 5}
+{"q": "4039 Kannah Creek Rd, Whitewater, CO 81527, USA", "cat": "address-google", "at": [-108.32145, 38.92379], "km": 0.3, "src": "openaddresses-co", "county": "Mesa"}
+{"q": "6413 Fig St, Arvada", "cat": "address", "at": [-105.15926, 39.81293], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "2035 flintwood drive colorado springs co 80910", "cat": "address-typed", "at": [-104.76355, 38.80232], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "13905 Deertrack Ln", "cat": "address-street-only", "at": [-104.82554, 39.55283], "km": 0.3, "src": "openaddresses-co", "county": "Douglas", "top": 5}
+{"q": "7888 Cheyenne Way, Larkspur, CO 80118, USA", "cat": "address-google", "at": [-104.99114, 39.24798], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "1214 Niagara Dr 28, Fort Collins", "cat": "address", "at": [-105.05532, 40.5604], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "8050 arista pl broomfield co 80021", "cat": "address-typed", "at": [-105.08727, 39.9053], "km": 0.3, "src": "openaddresses-co", "county": "Broomfield"}
+{"q": "4115 Dunbarton Lane", "cat": "address-street-only", "at": [-104.75135, 38.86824], "km": 0.3, "src": "openaddresses-co", "county": "El Paso", "top": 5}
+{"q": "9752 State Hwy 165, Rye, CO 81069, USA", "cat": "address-google", "at": [-105.03883, 37.97322], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo"}
+{"q": "4300 S Lincoln St, Englewood", "cat": "address", "at": [-104.98626, 39.63821], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "3945 douglas mountain rd golden co 80403", "cat": "address-typed", "at": [-105.39745, 39.76924], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "19021 E Whitaker Pl", "cat": "address-street-only", "at": [-104.7661, 39.62606], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe", "top": 5}
+{"q": "5337 S Cody St, Littleton, CO 80123, USA", "cat": "address-google", "at": [-105.09374, 39.62036], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "109 Lemonade Dr, Berthoud", "cat": "address", "at": [-105.06645, 40.30089], "km": 0.3, "src": "openaddresses-co", "county": "Larimer"}
+{"q": "1954 goldenvue dr golden co 80401", "cat": "address-typed", "at": [-105.23028, 39.74457], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "745 University Ave", "cat": "address-street-only", "at": [-105.28446, 40.0109], "km": 0.3, "src": "openaddresses-co", "county": "Boulder", "top": 5}
+{"q": "3255 Cardenas Dr, Apt B, Clifton, CO 81520, USA", "cat": "address-google", "at": [-108.44943, 39.09422], "km": 0.3, "src": "openaddresses-co", "county": "Mesa"}
+{"q": "9327 W 13th Pl, Lakewood", "cat": "address", "at": [-105.10158, 39.73732], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "1625 iroquois rd pueblo co 81001", "cat": "address-typed", "at": [-104.59636, 38.29473], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo"}
+{"q": "2885 Junction Pl", "cat": "address-street-only", "at": [-105.25113, 40.02813], "km": 0.3, "src": "openaddresses-co", "county": "Boulder", "top": 5}
+{"q": "4007 Oneal Ave, Apt 17, Pueblo, CO 81005, USA", "cat": "address-google", "at": [-104.6629, 38.22738], "km": 0.3, "src": "openaddresses-co", "county": "Pueblo"}
+{"q": "3787 Deer Valley Dr, Castle Rock", "cat": "address", "at": [-104.8338, 39.33792], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "3023 sequel way grand junction co 81504", "cat": "address-typed", "at": [-108.49229, 39.10284], "km": 0.3, "src": "openaddresses-co", "county": "Mesa"}
+{"q": "12 Lowell St", "cat": "address-street-only", "at": [-108.087, 40.51462], "km": 0.3, "src": "openaddresses-co", "county": "Moffat", "top": 5}
+{"q": "3431 S Chambers Rd, Aurora, CO 80014, USA", "cat": "address-google", "at": [-104.81044, 39.65423], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "50 Ascent Trl, Englewood", "cat": "address", "at": [-104.86471, 39.56099], "km": 0.3, "src": "openaddresses-co", "county": "Douglas"}
+{"q": "3650 e 103rd cir thornton co 80229", "cat": "address-typed", "at": [-104.94453, 39.88211], "km": 0.3, "src": "openaddresses-co", "county": "Adams"}
+{"q": "6735 Metropolitan Street", "cat": "address-street-only", "at": [-104.70422, 38.73379], "km": 0.3, "src": "openaddresses-co", "county": "El Paso", "top": 5}
+{"q": "26641/2 Paradise Dr, Grand Junction, CO 81506, USA", "cat": "address-google", "at": [-108.55955, 39.12515], "km": 0.3, "src": "openaddresses-co", "county": "Mesa"}
+{"q": "5655 W 9th Ave, Lakewood", "cat": "address", "at": [-105.05864, 39.73157], "km": 0.3, "src": "openaddresses-co", "county": "Jefferson"}
+{"q": "14300 waterside ln broomfield co 80023", "cat": "address-typed", "at": [-105.01769, 39.95677], "km": 0.3, "src": "openaddresses-co", "county": "Broomfield"}
+{"q": "10325 Spring Green Dr", "cat": "address-street-only", "at": [-104.86761, 39.57414], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe", "top": 5}
+{"q": "5460 Fiesta Lane, Colorado Springs, CO 80918, USA", "cat": "address-google", "at": [-104.77796, 38.91113], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "570 S East St, Bayfield", "cat": "address", "at": [-107.59842, 37.22491], "km": 0.3, "src": "openaddresses-co", "county": "La Plata"}
+{"q": "5387 cr 154 glenwood springs co 81601", "cat": "address-typed", "at": [-107.27139, 39.46933], "km": 0.3, "src": "openaddresses-co", "county": "Garfield"}
+{"q": "424 Iron St", "cat": "address-street-only", "at": [-104.74593, 40.00497], "km": 0.3, "src": "openaddresses-co", "county": "Weld", "top": 5}
+{"q": "19780 Indian Summer Lane, Monument, CO 80132, USA", "cat": "address-google", "at": [-104.8366, 39.1192], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "1283 Graham Cir, Erie", "cat": "address", "at": [-105.06011, 40.03001], "km": 0.3, "src": "openaddresses-co", "county": "Boulder"}
+{"q": "10780 e warren ave aurora co 80014", "cat": "address-typed", "at": [-104.86423, 39.67709], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "14676 Cedar Dr", "cat": "address-street-only", "at": [-105.15587, 39.1495], "km": 0.3, "src": "openaddresses-co", "county": "Douglas", "top": 5}
+{"q": "2820 S Pennsylvania St, Englewood, CO 80113, USA", "cat": "address-google", "at": [-104.98149, 39.66536], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "375 Chateau Vista, Florissant", "cat": "address", "at": [-105.31082, 38.81829], "km": 0.3, "src": "openaddresses-co", "county": "Teller"}
+{"q": "20055 lost arrowhead drive monument co 80132", "cat": "address-typed", "at": [-104.84785, 39.12293], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "3016 Big Bird Ave", "cat": "address-street-only", "at": [-108.49329, 39.07251], "km": 0.3, "src": "openaddresses-co", "county": "Mesa", "top": 5}
+{"q": "143 S 4th St, Montrose, CO 81401, USA", "cat": "address-google", "at": [-107.87583, 38.47498], "km": 0.3, "src": "openaddresses-co", "county": "Montrose"}
+{"q": "10601 E Iliff Ave, Aurora", "cat": "address", "at": [-104.86312, 39.67513], "km": 0.3, "src": "openaddresses-co", "county": "Arapahoe"}
+{"q": "7464 bigtooth maple drive colorado springs co 80925", "cat": "address-typed", "at": [-104.66066, 38.72311], "km": 0.3, "src": "openaddresses-co", "county": "El Paso"}
+{"q": "29521/2 Mesa Ave", "cat": "address-street-only", "at": [-108.50538, 39.08335], "km": 0.3, "src": "openaddresses-co", "county": "Mesa", "top": 5}

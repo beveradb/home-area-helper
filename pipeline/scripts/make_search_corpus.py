@@ -236,7 +236,8 @@ def route_street(r: dict, variant: int) -> str | None:
     return " ".join(x for x in (before, middle, after) if x)
 
 
-def us_addresses(rng: random.Random, ap, rows_csv: Path, abbr: str, src: str, n: int = 600, statewide: bool = False) -> list[dict]:
+def us_addresses(rng: random.Random, ap, rows_csv: Path, abbr: str, src: str, n: int = 600, statewide: bool = False,
+                 bare_ok: bool = False) -> list[dict]:
     """Real addresses from a state's NENA address points, in the shapes people type and paste
     them, drawn only from the counties the region holds out of its index (the same number from
     each), so the corpus never grades the index against itself.
@@ -275,7 +276,10 @@ def us_addresses(rng: random.Random, ap, rows_csv: Path, abbr: str, src: str, n:
                 break
             city = nena_city(r, ap.city_fields)
             zip_ = (r.get("Post_Code") or "").strip()
-            if not city or not re.fullmatch(r"\d{5}", zip_):
+            # a register with no towns or ZIP codes (New Hampshire's, Montana's): a number and a
+            # street are all there is to type, so every case from it is the street-only shape
+            bare = not city or not re.fullmatch(r"\d{5}", zip_)
+            if bare and not bare_ok:
                 continue
             number = nena_number(r)
             if not number.strip("0"):
@@ -285,7 +289,7 @@ def us_addresses(rng: random.Random, ap, rows_csv: Path, abbr: str, src: str, n:
             # a bare unit number is written "Apt 928" by Google
             unit = f"Apt {unit}" if re.fullmatch(r"[0-9A-Za-z-]+", unit) else title(unit)
             at = [round(float(r["X"]), 5), round(float(r["Y"]), 5)]
-            v = picked % 4
+            v = 3 if bare else picked % 4
             short, long = route_street(r, v) or nena_street(r, USPS), route_street(r, v) or nena_street(r)
             if v == 0:  # Google's shape
                 q, cat = f"{number} {short}{', ' + unit if unit else ''}, {city}, {abbr} {zip_}, USA", "address-google"
@@ -492,6 +496,8 @@ def us_state(st: str, statewide: bool = False) -> list[dict]:
     ap = importlib.import_module(f"hah.regions.us_{st}").ADDRESS_POINTS
     rng = random.Random(SEED)
     out = us_addresses(rng, ap, cache_dir() / ap.source.key, st.upper(), f"openaddresses-{st}", statewide=statewide)
+    if not out:  # no point has a town and a ZIP code: numbers and streets alone
+        out = us_addresses(rng, ap, cache_dir() / ap.source.key, st.upper(), f"openaddresses-{st}", statewide=statewide, bare_ok=True)
     if statewide:
         return out
     out += us_zips(rng, [p for r in ZIP3[st] for p in r])

@@ -198,8 +198,15 @@ def module(st: str) -> str:
     except TooFewCounties:
         # a state with a handful of counties (Delaware has three): two ZIP codes instead
         column, what = "Post_Code", "ZIP codes"
-        every, usable, _ = county_counts(st, column)
-        city, rural = hold_out(every, usable, floor=6_000)
+        zips, zips_usable, _ = county_counts(st, column)
+        try:
+            city, rural = hold_out(zips, zips_usable, floor=6_000)
+            every = zips
+        except TooFewCounties:
+            # no towns or ZIP codes in the state's file at all (New Hampshire, Montana): counties,
+            # whatever their points say; the corpus then asks for a number and a street alone
+            column, what = "County", "counties"
+            city, rural = hold_out(every, every)
     rows = [coords[i:i + 6] for i in range(0, len(coords), 6)]
     ring = "\n".join("        " + " ".join(f"[{x}, {y}]," for x, y in row) for row in rows)
     kw = []

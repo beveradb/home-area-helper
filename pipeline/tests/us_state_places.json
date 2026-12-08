@@ -66,7 +66,7 @@
  },
  "me": {
   "in": {"Portland": [-70.26, 43.66], "Bangor": [-68.77, 44.80], "Augusta": [-69.78, 44.31], "Presque Isle": [-68.01, 46.68], "Lewiston": [-70.21, 44.10], "Portsmouth NH": [-70.76, 43.07], "Conway NH": [-71.13, 43.98]},
-  "out": {"Boston": [-71.06, 42.36], "Burlington VT": [-73.21, 44.48], "Quebec City CA": [-71.21, 46.81], "Fredericton CA": [-66.64, 45.96], "Manchester NH": [-71.45, 42.99]}
+  "out": {"Boston": [-71.06, 42.36], "Burlington VT": [-73.21, 44.48], "Quebec City CA": [-71.21, 46.81], "Fredericton CA": [-66.64, 45.96], "Nashua NH": [-71.46, 42.77]}
  },
  "md": {
   "in": {"Baltimore": [-76.61, 39.29], "Annapolis": [-76.49, 38.98], "Frederick": [-77.41, 39.41], "Salisbury": [-75.60, 38.36], "Cumberland": [-78.76, 39.65], "Ocean City": [-75.08, 38.34], "Washington DC": [-77.04, 38.91], "Wilmington DE": [-75.55, 39.74], "York PA": [-76.73, 39.96]},

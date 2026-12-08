@@ -43,7 +43,7 @@ def test_region_config(code):
     # the view the map opens on is inside the region, at a zoom that shows a state
     w, south, e, n = s.bbox
     lon, lat = s.default_view["center"]
-    assert w < lon < e and south < lat < n and 4.5 <= s.default_view["zoom"] <= 10.5
+    assert w < lon < e and south < lat < n and 4.5 <= s.default_view["zoom"] <= 11.5  # the District of Columbia is 10 miles across
     assert s.basemap_max_zoom in (12, 13)
     assert m.ADDRESS_POINTS is s.address_points and callable(m.build_transit)
 

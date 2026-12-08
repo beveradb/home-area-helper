@@ -1,0 +1,600 @@
+{"q": "110 Snow Branch Rd, Clayton, DE 19938, USA", "cat": "address-google", "at": [-75.63104, 39.27003], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "1180 S Little Creek Rd, Dover", "cat": "address", "at": [-75.4924, 39.1546], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "2811 s bay shore dr milton de 19968", "cat": "address-typed", "at": [-75.1951, 38.8113], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "20553 Asheville Dr", "cat": "address-street-only", "at": [-75.31324, 38.59159], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "240 Avonbridge Dr, Townsend, DE 19734, USA", "cat": "address-google", "at": [-75.63329, 39.41344], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "110 Somerset Rd, Wilmington", "cat": "address", "at": [-75.54948, 39.77058], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "600 moores ln new castle de 19720", "cat": "address-typed", "at": [-75.56904, 39.68433], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "7681 Wilkins Rd", "cat": "address-street-only", "at": [-75.40254, 38.88003], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "1713 Reindeer Pl, Bear, DE 19701, USA", "cat": "address-google", "at": [-75.71773, 39.60716], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "616 Melrose Ave, Wilmington", "cat": "address", "at": [-75.49889, 39.76385], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "54 pinewood acres ave dover de 19904", "cat": "address-typed", "at": [-75.57839, 39.21303], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "33038 Nassau Loop", "cat": "address-street-only", "at": [-75.17607, 38.75563], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "25071 Leland Av, Harbeson, DE 19951, USA", "cat": "address-google", "at": [-75.19033, 38.66473], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "4 Bar Dr, Newark", "cat": "address", "at": [-75.75118, 39.5876], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "2018 wildwood dr wilmington de 19805", "cat": "address-typed", "at": [-75.61841, 39.75057], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "627 Brenford Station Rd", "cat": "address-street-only", "at": [-75.60895, 39.25616], "km": 0.3, "src": "openaddresses-de", "county": "Kent", "top": 5}
+{"q": "211 Saturn Dr, Newark, DE 19711, USA", "cat": "address-google", "at": [-75.7209, 39.75579], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "7 Wisteria Dr, Newark", "cat": "address", "at": [-75.76405, 39.60072], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "628 nesting ln middletown de 19709", "cat": "address-typed", "at": [-75.69398, 39.46031], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "245 Union Church Rd", "cat": "address-street-only", "at": [-75.65987, 39.38747], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "9 Lille Ct, Newark, DE 19702, USA", "cat": "address-google", "at": [-75.78073, 39.60339], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "3716 Philadelphia Pike, Claymont", "cat": "address", "at": [-75.4532, 39.8048], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "1308 n king st wilmington de 19801", "cat": "address-typed", "at": [-75.54471, 39.74805], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "30 Signal Hill Dr", "cat": "address-street-only", "at": [-75.69503, 39.75984], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "133 Nw Front St, Milford, DE 19963, USA", "cat": "address-google", "at": [-75.431, 38.91435], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "504 River Run Dr, Bridgeville", "cat": "address", "at": [-75.59786, 38.73367], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "1724 lancaster ave wilmington de 19805", "cat": "address-typed", "at": [-75.57192, 39.74556], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "204 Lakeside Dr", "cat": "address-street-only", "at": [-75.15938, 38.7378], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "1315 Log Cabin Rd, Milford, DE 19963, USA", "cat": "address-google", "at": [-75.40625, 38.98399], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "29189 Bayberry Dr, Milton", "cat": "address", "at": [-75.24544, 38.69351], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "2309 alister dr wilmington de 19808", "cat": "address-typed", "at": [-75.62633, 39.74551], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "720 River Rd", "cat": "address-street-only", "at": [-75.51664, 39.15284], "km": 0.3, "src": "openaddresses-de", "county": "Kent", "top": 5}
+{"q": "6350 Pebblebrook Dr, Milford, DE 19963, USA", "cat": "address-google", "at": [-75.44289, 38.90276], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "29113 Hickory Ct, Selbyville", "cat": "address", "at": [-75.24438, 38.46573], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "2400 jacqueline dr wilmington de 19810", "cat": "address-typed", "at": [-75.46586, 39.82038], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "4 Bess Haven Dr", "cat": "address-street-only", "at": [-75.52971, 39.79147], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "95 Chatham Ct, Dover, DE 19901, USA", "cat": "address-google", "at": [-75.52464, 39.17519], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "117 E 36th St, Wilmington", "cat": "address", "at": [-75.52483, 39.75763], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "91 green briar rd hartly de 19953", "cat": "address-typed", "at": [-75.67452, 39.1473], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "4109 Birch Cir", "cat": "address-street-only", "at": [-75.69987, 39.72695], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "1789 Hartly Rd, Hartly, DE 19953, USA", "cat": "address-google", "at": [-75.67488, 39.16795], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "317 Robinson Ln, Wilmington", "cat": "address", "at": [-75.57604, 39.72698], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "18429 alyssa way georgetown de 19947", "cat": "address-typed", "at": [-75.32527, 38.72264], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "9768 Charles St", "cat": "address-street-only", "at": [-75.58188, 38.65635], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "127 Bunche Blvd, Wilmington, DE 19801, USA", "cat": "address-google", "at": [-75.55569, 39.71167], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "2 Handel Pl, Newark", "cat": "address", "at": [-75.67237, 39.64614], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "4120 sand piper dr rehoboth beach de 19971", "cat": "address-typed", "at": [-75.09887, 38.70615], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "21225 College Dr", "cat": "address-street-only", "at": [-75.41156, 38.69699], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "42 Delaware Av, Rehoboth Beach, DE 19971, USA", "cat": "address-google", "at": [-75.07994, 38.71447], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "20 Monferrato Ct, Bear", "cat": "address", "at": [-75.7011, 39.60173], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "214 waverly rd wilmington de 19803", "cat": "address-typed", "at": [-75.53922, 39.7895], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "1805 Foulk Rd", "cat": "address-street-only", "at": [-75.51478, 39.8092], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "11937 Crossing Av, Milford, DE 19963, USA", "cat": "address-google", "at": [-75.43551, 38.896], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "17046 N Brandt St, Lewes", "cat": "address", "at": [-75.16959, 38.75453], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "116 trupenny turn middletown de 19709", "cat": "address-typed", "at": [-75.68906, 39.44966], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "209 Fieldstream Dr", "cat": "address-street-only", "at": [-75.66149, 39.663], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "517 Bellflower Way, Townsend, DE 19734, USA", "cat": "address-google", "at": [-75.68847, 39.39033], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "18 Gristmill Ln, Newark", "cat": "address", "at": [-75.70269, 39.69224], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "1 w shallcross pl middletown de 19709", "cat": "address-typed", "at": [-75.71852, 39.45392], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "8812 Island Dr", "cat": "address-street-only", "at": [-75.59895, 38.64434], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "4509 S Jane Way, Wilmington, DE 19804, USA", "cat": "address-google", "at": [-75.64747, 39.71529], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "37350 Waterside Cir, Ocean View", "cat": "address", "at": [-75.10027, 38.54993], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "141 malcolm forest rd new castle de 19720", "cat": "address-typed", "at": [-75.61831, 39.63759], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "610 Seventh Ave", "cat": "address-street-only", "at": [-75.66798, 39.71085], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "25 Hunters Point Dr, Millsboro, DE 19966, USA", "cat": "address-google", "at": [-75.28721, 38.59432], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "122 Holly Dr E, Lincoln", "cat": "address", "at": [-75.3963, 38.85938], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "328 clubhouse ln wilmington de 19810", "cat": "address-typed", "at": [-75.52939, 39.83594], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "22214 Reeve Rd", "cat": "address-street-only", "at": [-75.1819, 38.60272], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "413 S Broom St, Wilmington, DE 19805, USA", "cat": "address-google", "at": [-75.56942, 39.7415], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "28253 Dupont Blvd, Millsboro", "cat": "address", "at": [-75.31453, 38.59714], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "2205 alister dr wilmington de 19808", "cat": "address-typed", "at": [-75.62513, 39.74437], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "21 Sumter Ct", "cat": "address-street-only", "at": [-75.62063, 39.27782], "km": 0.3, "src": "openaddresses-de", "county": "Kent", "top": 5}
+{"q": "881 Blackbird Landing Rd, Townsend, DE 19734, USA", "cat": "address-google", "at": [-75.63539, 39.38498], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "1225 Lancaster Ave, Wilmington", "cat": "address", "at": [-75.56517, 39.74319], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "10 colony blvd wilmington de 19802", "cat": "address-typed", "at": [-75.51381, 39.75639], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "2179 Skeeter Neck Rd", "cat": "address-street-only", "at": [-75.4473, 39.04031], "km": 0.3, "src": "openaddresses-de", "county": "Kent", "top": 5}
+{"q": "140 S Patrice Dr, Newark, DE 19702, USA", "cat": "address-google", "at": [-75.69588, 39.62319], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "9730 Walnut Dr, Seaford", "cat": "address", "at": [-75.58216, 38.65269], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "28941 eastmeadow rd millsboro de 19966", "cat": "address-typed", "at": [-75.31504, 38.57675], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "808 N Van Buren St", "cat": "address-street-only", "at": [-75.55948, 39.74787], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "33615 Stonington Dr, Lewes, DE 19958, USA", "cat": "address-google", "at": [-75.19687, 38.72785], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "151 Halcyon Dr, New Castle", "cat": "address", "at": [-75.559, 39.7027], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "19 skyline dr new castle de 19720", "cat": "address-typed", "at": [-75.63569, 39.66656], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "111 Woodland Rd", "cat": "address-street-only", "at": [-75.68741, 39.65298], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "104 Springfield Cir, Middletown, DE 19709, USA", "cat": "address-google", "at": [-75.67322, 39.44819], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "20 W Frazier St, Smyrna", "cat": "address", "at": [-75.60518, 39.29851], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "47 wicklow rd bear de 19701", "cat": "address-typed", "at": [-75.74819, 39.56005], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "211 Prospect Dr", "cat": "address-street-only", "at": [-75.54215, 39.79682], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "1608 S Rayne St, Apt B, Middletown, DE 19709, USA", "cat": "address-google", "at": [-75.70174, 39.45529], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "1 Ashland Way, Newark", "cat": "address", "at": [-75.74483, 39.70616], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "2800 newport gap pike wilmington de 19808", "cat": "address-typed", "at": [-75.64581, 39.74564], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "201 E Thirty Ninth St", "cat": "address-street-only", "at": [-75.5217, 39.75834], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "21790 Pine Haven Rd, Lincoln, DE 19960, USA", "cat": "address-google", "at": [-75.36917, 38.87099], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "28272 Russell St, Millsboro", "cat": "address", "at": [-75.17055, 38.60001], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "38187 cross gate rd millville de 19967", "cat": "address-typed", "at": [-75.12172, 38.54461], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "2529 Raven Rd", "cat": "address-street-only", "at": [-75.52659, 39.81858], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "7 Leighty Cir, Wilmington, DE 19804, USA", "cat": "address-google", "at": [-75.58584, 39.72257], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "36027 Airport Rd, Rehoboth Beach", "cat": "address", "at": [-75.12226, 38.72189], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "546 sepia ct newark de 19702", "cat": "address-typed", "at": [-75.71106, 39.63517], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "406 Clane Dr", "cat": "address-street-only", "at": [-75.69179, 39.71663], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "25 Big Mill Branch Rd, Seaford, DE 19973, USA", "cat": "address-google", "at": [-75.54427, 38.621], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "8895 Riverside Dr, Seaford", "cat": "address", "at": [-75.59865, 38.64295], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "516 high vw middletown de 19709", "cat": "address-typed", "at": [-75.72272, 39.50561], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "1 Ravenworth Ct", "cat": "address-street-only", "at": [-75.70654, 39.61512], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "30047 Plantation Dr, Millsboro, DE 19966, USA", "cat": "address-google", "at": [-75.29782, 38.57743], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "22827 Dogwood Dr, Lewes", "cat": "address", "at": [-75.16969, 38.67417], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "10 clymer cir dover de 19901", "cat": "address-typed", "at": [-75.50263, 39.16954], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "2211 N Okeeffe Ln", "cat": "address-street-only", "at": [-75.67138, 39.51146], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "116 Kent Dr, Clayton, DE 19938, USA", "cat": "address-google", "at": [-75.68254, 39.29311], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "1900 N Broom St, Wilmington", "cat": "address", "at": [-75.54905, 39.7602], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "18 ellis aly selbyville de 19975", "cat": "address-typed", "at": [-75.22269, 38.45865], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "908 Valley Rd", "cat": "address-street-only", "at": [-75.70498, 39.78571], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "107 Joshua Ct, Middletown, DE 19709, USA", "cat": "address-google", "at": [-75.75268, 39.50638], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "140 Moorfield Turn, Hockessin", "cat": "address", "at": [-75.67873, 39.78298], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "129 e second st new castle de 19720", "cat": "address-typed", "at": [-75.56087, 39.66128], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "1976 Superfine Ln", "cat": "address-street-only", "at": [-75.54207, 39.75042], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "312 Broad Run Rd, Bridgeville, DE 19933, USA", "cat": "address-google", "at": [-75.59856, 38.73394], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "3681 Westville Rd, Camden Wyoming", "cat": "address", "at": [-75.68937, 39.10271], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "4 michele ln ellendale de 19941", "cat": "address-typed", "at": [-75.38672, 38.80914], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "2922 Squirrel Dr", "cat": "address-street-only", "at": [-75.71931, 39.60616], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "10479 Country Grove Cir, Delmar, DE 19940, USA", "cat": "address-google", "at": [-75.57242, 38.49916], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "36905 Oyster Cracker Rd, Millsboro", "cat": "address", "at": [-75.10663, 38.62238], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "25850 osprey ct millsboro de 19966", "cat": "address-typed", "at": [-75.18828, 38.63359], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "1248 Capitol Trl", "cat": "address-street-only", "at": [-75.71026, 39.69672], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "31 Herbert Dr, New Castle, DE 19720, USA", "cat": "address-google", "at": [-75.58302, 39.67429], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "1908 Newport Gap Pike, Wilmington", "cat": "address", "at": [-75.62991, 39.73506], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "510 lake seymour dr middletown de 19709", "cat": "address-typed", "at": [-75.73762, 39.44884], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "33268 Mercer Av", "cat": "address-street-only", "at": [-75.17026, 38.59871], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "816 Naudain Ave, Claymont, DE 19703, USA", "cat": "address-google", "at": [-75.47905, 39.79702], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "111 Grant St, Harrington", "cat": "address", "at": [-75.58117, 38.92575], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "37299 badger blvd delmar de 19940", "cat": "address-typed", "at": [-75.46807, 38.4763], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "23212 Camp Arrowhead Rd", "cat": "address-street-only", "at": [-75.14349, 38.66353], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "24709 Jewell St, Seaford, DE 19973, USA", "cat": "address-google", "at": [-75.54502, 38.64875], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "420 S College Ave, Newark", "cat": "address", "at": [-75.75355, 39.67056], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "277 delaplane ave newark de 19711", "cat": "address-typed", "at": [-75.71837, 39.70249], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "221 E Park Pl", "cat": "address-street-only", "at": [-75.74633, 39.67395], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "29177 Gaffney Cir, Millsboro, DE 19966, USA", "cat": "address-google", "at": [-75.30768, 38.57989], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "862 Presidents Row, Bear", "cat": "address", "at": [-75.65731, 39.64106], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "5 thelm rd new castle de 19720", "cat": "address-typed", "at": [-75.59446, 39.68844], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "1808 Pond Rd", "cat": "address-street-only", "at": [-75.48905, 39.80902], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "159 Irongable Dr, Middletown, DE 19709, USA", "cat": "address-google", "at": [-75.65318, 39.49621], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "37388 Harmony Dr, Selbyville", "cat": "address", "at": [-75.09833, 38.477], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "22438 mahogany rd milton de 19968", "cat": "address-typed", "at": [-75.23883, 38.68519], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "22893 Holly Way E", "cat": "address-street-only", "at": [-75.1711, 38.67287], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "93 Memorial Dr, New Castle, DE 19720, USA", "cat": "address-google", "at": [-75.55994, 39.70663], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "207 Shadybrook Dr, Dover", "cat": "address", "at": [-75.50024, 39.16855], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "38368 maple ln selbyville de 19975", "cat": "address-typed", "at": [-75.08962, 38.4598], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "34658 Bi State Blvd", "cat": "address-street-only", "at": [-75.56799, 38.50428], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "22890 Argos Corner Rd, Apt 102, Milford, DE 19963, USA", "cat": "address-google", "at": [-75.34962, 38.87291], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "16570 Retreat Cir, Milford", "cat": "address", "at": [-75.46244, 38.89821], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "211 sterling ave new castle de 19720", "cat": "address-typed", "at": [-75.6173, 39.64614], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "124 Chestnut Crossing Dr", "cat": "address-street-only", "at": [-75.72029, 39.66662], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "23016 Bourbon Cir, Lewes, DE 19958, USA", "cat": "address-google", "at": [-75.16119, 38.71642], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "33485 Lakeshore Dr, Bethany Beach", "cat": "address", "at": [-75.06876, 38.52801], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "1025 hen house ln middletown de 19709", "cat": "address-typed", "at": [-75.7547, 39.51454], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "230 Watspass Rd", "cat": "address-street-only", "at": [-75.50633, 38.90487], "km": 0.3, "src": "openaddresses-de", "county": "Kent", "top": 5}
+{"q": "21839 Robinson Ln, Lincoln, DE 19960, USA", "cat": "address-google", "at": [-75.37002, 38.86274], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "20994 Wilson Rd, Georgetown", "cat": "address", "at": [-75.37419, 38.7259], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "1123 cedartree ct claymont de 19703", "cat": "address-typed", "at": [-75.46006, 39.81406], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "35341 Bay Winds Ln", "cat": "address-street-only", "at": [-75.13425, 38.63383], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "31 Halloran Ct, Hockessin, DE 19707, USA", "cat": "address-google", "at": [-75.71768, 39.78372], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "410 Mitchell St, Millsboro", "cat": "address", "at": [-75.28548, 38.57788], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "36040 herring cir frankford de 19945", "cat": "address-typed", "at": [-75.23124, 38.52827], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "22705 Neptune Rd", "cat": "address-street-only", "at": [-75.35496, 38.74521], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "1215 W 5th St, Wilmington, DE 19805, USA", "cat": "address-google", "at": [-75.5628, 39.74635], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "35624 Knoll Way, Millsboro", "cat": "address", "at": [-75.12694, 38.62736], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "1017 shannon falls dr newark de 19702", "cat": "address-typed", "at": [-75.77473, 39.61131], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "26899 Tideland Dr", "cat": "address-street-only", "at": [-75.22338, 38.65082], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "3203 Stone Pl, Newark, DE 19702, USA", "cat": "address-google", "at": [-75.66394, 39.64095], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "27906 Sandy Dr, Millsboro", "cat": "address", "at": [-75.1921, 38.60647], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "228 w 23rd st wilmington de 19802", "cat": "address-typed", "at": [-75.54085, 39.75571], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "216 Baldy Ln", "cat": "address-street-only", "at": [-75.68808, 39.53051], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "16939 Beulah Blvd, Milton, DE 19968, USA", "cat": "address-google", "at": [-75.23706, 38.7557], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "2220 Elder Dr, Wilmington", "cat": "address", "at": [-75.62976, 39.74537], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "25661 signature ln millsboro de 19966", "cat": "address-typed", "at": [-75.29005, 38.62876], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "119 Whitherspoon Ln", "cat": "address-street-only", "at": [-75.73, 39.67381], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "1330 Coulee Way, Unit 131, Wilmington, DE 19803, USA", "cat": "address-google", "at": [-75.55212, 39.80915], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "418 Mulligan Ave, Wilmington", "cat": "address", "at": [-75.54553, 39.81436], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "465 n hyde pl bear de 19701", "cat": "address-typed", "at": [-75.66101, 39.65597], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "519 Chariot Ct", "cat": "address-street-only", "at": [-75.64605, 39.75353], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "23330 Carriage Spring Rn, Milton, DE 19968, USA", "cat": "address-google", "at": [-75.34712, 38.73359], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "28 Chambers St, Newark", "cat": "address", "at": [-75.74522, 39.67695], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "5 surfside st bethany beach de 19930", "cat": "address-typed", "at": [-75.05403, 38.51123], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "30313 Creekview Cir", "cat": "address-street-only", "at": [-75.21626, 38.46445], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "616 Oak Dr, Dover, DE 19904, USA", "cat": "address-google", "at": [-75.53403, 39.1405], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "7 President Dr, Dover", "cat": "address", "at": [-75.49976, 39.14381], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "208 trevi dr clayton de 19938", "cat": "address-typed", "at": [-75.63968, 39.27245], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "9029 Appels Rd", "cat": "address-street-only", "at": [-75.48062, 38.85831], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "2115 Westminster Dr, Wilmington, DE 19810, USA", "cat": "address-google", "at": [-75.49931, 39.81278], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "18912 John J Williams Hwy, Rehoboth Beach", "cat": "address", "at": [-75.13912, 38.72754], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "259 rons way smyrna de 19977", "cat": "address-typed", "at": [-75.6039, 39.30639], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "16 Reed St", "cat": "address-street-only", "at": [-75.23252, 38.51839], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "202 Lewis Dr, Laurel, DE 19956, USA", "cat": "address-google", "at": [-75.56172, 38.56304], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "147 Riverside Dr, Magnolia", "cat": "address", "at": [-75.49538, 39.10978], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "312 s cleveland ave wilmington de 19805", "cat": "address-typed", "at": [-75.58796, 39.74589], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "22497 Huff Rd", "cat": "address-street-only", "at": [-75.35884, 38.73226], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "5804 Wagner Dr, Middletown, DE 19709, USA", "cat": "address-google", "at": [-75.67455, 39.50127], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "31611 Oak Ct, Lewes", "cat": "address", "at": [-75.19907, 38.74526], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "37194 lord baltimore ln ocean view de 19970", "cat": "address-typed", "at": [-75.10299, 38.53561], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "155 Riverview Dr", "cat": "address-street-only", "at": [-75.19608, 38.56585], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "417 Park Ave, New Castle, DE 19720, USA", "cat": "address-google", "at": [-75.60692, 39.64513], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "201 Sutton Way, Newark", "cat": "address", "at": [-75.76641, 39.67867], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "24236 canoe dr millsboro de 19966", "cat": "address-typed", "at": [-75.1653, 38.61348], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "4 Yeatmans Way", "cat": "address-street-only", "at": [-75.66853, 39.81799], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "211 W Division St, Dover, DE 19904, USA", "cat": "address-google", "at": [-75.52883, 39.16117], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "15 Buena Vista St, Wilmington", "cat": "address", "at": [-75.54066, 39.75111], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "315 manubay ct bear de 19701", "cat": "address-typed", "at": [-75.73061, 39.59173], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "8602 Society Dr", "cat": "address-street-only", "at": [-75.45776, 39.82011], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "120 Chesapeake Dr, Rehoboth Beach, DE 19971, USA", "cat": "address-google", "at": [-75.11928, 38.72529], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "22 Haven Dr, Georgetown", "cat": "address", "at": [-75.32106, 38.6565], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "336 wheatsheaf dr new castle de 19720", "cat": "address-typed", "at": [-75.64916, 39.56963], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "2560 Riddle Ave", "cat": "address-street-only", "at": [-75.56024, 39.76773], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "664 Blackiston Rd, Clayton, DE 19938, USA", "cat": "address-google", "at": [-75.67341, 39.23321], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "737 Bullen Dr, Middletown", "cat": "address", "at": [-75.65476, 39.50798], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "23 e bullrush dr milford de 19963", "cat": "address-typed", "at": [-75.39752, 38.89832], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "1178 Clemson St", "cat": "address-street-only", "at": [-75.45959, 39.80709], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "125 New Orleans St, Dewey Beach, DE 19971, USA", "cat": "address-google", "at": [-75.07698, 38.69515], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "113 E Main St, Newark", "cat": "address", "at": [-75.74859, 39.68282], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "903 n barrett ln newark de 19702", "cat": "address-typed", "at": [-75.68187, 39.64912], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "32905 Ocean Blf", "cat": "address-street-only", "at": [-75.17715, 38.74282], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "121 Presidential Dr, Apt D, Wilmington, DE 19807, USA", "cat": "address-google", "at": [-75.59728, 39.77146], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "2212 Buckingham Rd, Wilmington", "cat": "address", "at": [-75.49547, 39.80712], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "231 marble ct camden wyoming de 19934", "cat": "address-typed", "at": [-75.52783, 39.1019], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "36484 Seaside Outlet Dr", "cat": "address-street-only", "at": [-75.1137, 38.71883], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "614 N Shipley St, Seaford, DE 19973, USA", "cat": "address-google", "at": [-75.62365, 38.64537], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "165 E Clarendon Dr, Smyrna", "cat": "address", "at": [-75.61055, 39.28214], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "402 w king st seaford de 19973", "cat": "address-typed", "at": [-75.61985, 38.64009], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "46 S New St", "cat": "address-street-only", "at": [-75.52919, 39.15954], "km": 0.3, "src": "openaddresses-de", "county": "Kent", "top": 5}
+{"q": "34976 Keelson St, Millsboro, DE 19966, USA", "cat": "address-google", "at": [-75.13993, 38.62161], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "3101 W Brookmeyer Dr, Milford", "cat": "address", "at": [-75.40217, 38.88679], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "42 emerson dr dover de 19901", "cat": "address-typed", "at": [-75.51342, 39.12112], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "1898 Zebley Rd", "cat": "address-street-only", "at": [-75.49153, 39.82899], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "31573 Whiteclay Dr, Millville, DE 19967, USA", "cat": "address-google", "at": [-75.12745, 38.53644], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "7735 Flavorcrest Way, Middletown", "cat": "address", "at": [-75.74509, 39.41244], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "38165 collins ct ocean view de 19970", "cat": "address-typed", "at": [-75.08813, 38.55639], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "17322 Lemuel Ln", "cat": "address-street-only", "at": [-75.11685, 38.48938], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "4401 Vermont Dr, Dover, DE 19901, USA", "cat": "address-google", "at": [-75.50359, 39.10565], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "48 Pomeroy Newark Rail Trl, Newark", "cat": "address", "at": [-75.74816, 39.68719], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "344 w south st smyrna de 19977", "cat": "address-typed", "at": [-75.60981, 39.29581], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "4619 Ethel Cir", "cat": "address-street-only", "at": [-75.65526, 39.71583], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "3148 Whiteleysburg Rd, Harrington, DE 19952, USA", "cat": "address-google", "at": [-75.68657, 38.93753], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "37698 E Shady Dr, Selbyville", "cat": "address", "at": [-75.09283, 38.47415], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "22749 pine dr n lewes de 19958", "cat": "address-typed", "at": [-75.15801, 38.67509], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "30820 River Rd", "cat": "address-street-only", "at": [-75.65516, 38.56207], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "818 Towne Ct, Wilmington, DE 19801, USA", "cat": "address-google", "at": [-75.54468, 39.74194], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "729 Dorcaster Dr, Wilmington", "cat": "address", "at": [-75.65902, 39.73653], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "325 appleton way middletown de 19709", "cat": "address-typed", "at": [-75.65864, 39.49802], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "46 Rivers End Dr", "cat": "address-street-only", "at": [-75.5701, 38.64498], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "16 Darley Rd, 1/2, Claymont, DE 19703, USA", "cat": "address-google", "at": [-75.45481, 39.80721], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "1017 Captain Hook Trl, Selbyville", "cat": "address", "at": [-75.08015, 38.46524], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "112 prince georges dr dagsboro de 19939", "cat": "address-typed", "at": [-75.2329, 38.54525], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "34956 Preserve Ln", "cat": "address-street-only", "at": [-75.14729, 38.57319], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "210 Baynard Blvd, Wilmington, DE 19803, USA", "cat": "address-google", "at": [-75.50659, 39.78493], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "32431 Killdeer Dr, Selbyville", "cat": "address", "at": [-75.10977, 38.47472], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "101 varsity ln bear de 19701", "cat": "address-typed", "at": [-75.65241, 39.65636], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "30957 Manchester Ln", "cat": "address-street-only", "at": [-75.54633, 38.56681], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "24 Grand Teton Dr, Bear, DE 19701, USA", "cat": "address-google", "at": [-75.70668, 39.61941], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "26084 Saint Hayes Blvd, Millsboro", "cat": "address", "at": [-75.29915, 38.59177], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "1136 e lock rd middletown de 19709", "cat": "address-typed", "at": [-75.68807, 39.53825], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "210 S Broom St", "cat": "address-street-only", "at": [-75.56785, 39.74262], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "501 Red Bird Ln, Harrington, DE 19952, USA", "cat": "address-google", "at": [-75.69667, 38.9249], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "311 Norman Ln, Newark", "cat": "address", "at": [-75.64251, 39.68221], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "113 wyandotte ln townsend de 19734", "cat": "address-typed", "at": [-75.6682, 39.41615], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "26182 Milby Cir", "cat": "address-street-only", "at": [-75.18561, 38.66566], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "324 E Roosevelt Ave, New Castle, DE 19720, USA", "cat": "address-google", "at": [-75.58109, 39.67975], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "23010 Deep Creek Dr, Lincoln", "cat": "address", "at": [-75.35842, 38.83662], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "501 market st bridgeville de 19933", "cat": "address-typed", "at": [-75.60647, 38.74189], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "502 Radcliffe Dr", "cat": "address-street-only", "at": [-75.77131, 39.68213], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "90 Bunker Hill Rd, New Castle, DE 19720, USA", "cat": "address-google", "at": [-75.59089, 39.66952], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "20019 W Piney Grove Rd, Georgetown", "cat": "address", "at": [-75.40259, 38.64014], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "406 s laws st bridgeville de 19933", "cat": "address-typed", "at": [-75.60103, 38.73831], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "37262 Georgia Dr", "cat": "address-street-only", "at": [-75.11008, 38.5157], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "604 Union St, Milton, DE 19968, USA", "cat": "address-google", "at": [-75.31544, 38.78683], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "301 Quince Way, Milford", "cat": "address", "at": [-75.4322, 38.89017], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "85 s planters ln dover de 19901", "cat": "address-typed", "at": [-75.50449, 39.12063], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "402 Massachusetts Av", "cat": "address-street-only", "at": [-75.13465, 38.77927], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "55 Buckthorn Dr, Camden Wyoming, DE 19934, USA", "cat": "address-google", "at": [-75.56695, 39.11414], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "127 Augustine Cut Off, Wilmington", "cat": "address", "at": [-75.5496, 39.76727], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "168 applecross ln magnolia de 19962", "cat": "address-typed", "at": [-75.54127, 39.05892], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "115 Cedar St", "cat": "address-street-only", "at": [-75.56822, 39.73546], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "7 Carvel Ave, Apt 2, New Castle, DE 19720, USA", "cat": "address-google", "at": [-75.58206, 39.6927], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "14 Church Creek Dr, Magnolia", "cat": "address", "at": [-75.48009, 39.07867], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "30358 indigo way georgetown de 19947", "cat": "address-typed", "at": [-75.32242, 38.72304], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "19113 Coastal Hwy", "cat": "address-street-only", "at": [-75.12791, 38.72783], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "2717 Frazer Rd, Newark, DE 19702, USA", "cat": "address-google", "at": [-75.77021, 39.58897], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "636 Homestead Rd, Wilmington", "cat": "address", "at": [-75.57474, 39.7278], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "201 country club dr newark de 19711", "cat": "address-typed", "at": [-75.76997, 39.69234], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "4529 Linden Hill Rd", "cat": "address-street-only", "at": [-75.6908, 39.73885], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "2304 W 11th St, Wilmington, DE 19805, USA", "cat": "address-google", "at": [-75.57395, 39.75696], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "301 Kennebec St, Wilmington", "cat": "address", "at": [-75.5429, 39.74744], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "181 welsh tract rd newark de 19702", "cat": "address-typed", "at": [-75.76065, 39.64395], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "2 Wright Cir", "cat": "address-street-only", "at": [-75.6713, 39.64597], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "231 E Green Valley Cir, Newark, DE 19711, USA", "cat": "address-google", "at": [-75.68876, 39.70301], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "9 Dolphin Dr, Newark", "cat": "address", "at": [-75.74609, 39.59136], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "24686 merlot dr lewes de 19958", "cat": "address-typed", "at": [-75.19353, 38.7447], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "18004 Cross Ledge Rd", "cat": "address-street-only", "at": [-75.13881, 38.63257], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "216 Single Ave, New Castle, DE 19720, USA", "cat": "address-google", "at": [-75.55061, 39.68432], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "228 S Front St, Georgetown", "cat": "address", "at": [-75.38318, 38.68528], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "2321 upper king rd dover de 19904", "cat": "address-typed", "at": [-75.56209, 39.0807], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "1807 St Elizabeth St", "cat": "address-street-only", "at": [-75.5765, 39.73779], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "22310 Flatbush Dr, Lewes, DE 19958, USA", "cat": "address-google", "at": [-75.16378, 38.71769], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "118 Ginger Ln, Milford", "cat": "address", "at": [-75.44279, 38.93556], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "1101 corner ketch rd newark de 19711", "cat": "address-typed", "at": [-75.74784, 39.75101], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "24788 Shortly Rd", "cat": "address-street-only", "at": [-75.3893, 38.63885], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "12224 Prairie Rose Ln, Bridgeville, DE 19933, USA", "cat": "address-google", "at": [-75.53917, 38.69912], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "255 Webbs Ln, Dover", "cat": "address", "at": [-75.53635, 39.1334], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "31381 topsail dr lewes de 19958", "cat": "address-typed", "at": [-75.16787, 38.68479], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "52 Main St", "cat": "address-street-only", "at": [-75.74345, 39.10971], "km": 0.3, "src": "openaddresses-de", "county": "Kent", "top": 5}
+{"q": "311 Detjen Dr, Hockessin, DE 19707, USA", "cat": "address-google", "at": [-75.70057, 39.77295], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "22 Crestfield Rd, Wilmington", "cat": "address", "at": [-75.49489, 39.83067], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "152 rock ledge ct milford de 19963", "cat": "address-typed", "at": [-75.40355, 38.88844], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "37301 Alabama Dr", "cat": "address-street-only", "at": [-75.10103, 38.51914], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "1008 Kirkwood Hwy, Wilmington, DE 19805, USA", "cat": "address-google", "at": [-75.59785, 39.73906], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "1304 Friar Rd, Newark", "cat": "address", "at": [-75.68273, 39.6784], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "612 w pompeii dr bear de 19701", "cat": "address-typed", "at": [-75.70391, 39.60299], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "2110 Garfield Ave", "cat": "address-street-only", "at": [-75.48101, 39.79148], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "24141 Geneva Ln, Georgetown, DE 19947, USA", "cat": "address-google", "at": [-75.28431, 38.65738], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "2605 N Harrison St, Wilmington", "cat": "address", "at": [-75.54079, 39.76216], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "442 glenturret way townsend de 19734", "cat": "address-typed", "at": [-75.6319, 39.40687], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "700 Ingramtown Rd", "cat": "address-street-only", "at": [-75.37766, 38.69272], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "18 Winnwood Rd, Newark, DE 19711, USA", "cat": "address-google", "at": [-75.71767, 39.68974], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "312 Delaware Ave, Claymont", "cat": "address", "at": [-75.47153, 39.79817], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "608 nesting ln middletown de 19709", "cat": "address-typed", "at": [-75.69295, 39.45769], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "23177 Albertson Ct", "cat": "address-street-only", "at": [-75.16644, 38.66974], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "75 E Cook Ave, Smyrna, DE 19977, USA", "cat": "address-google", "at": [-75.59741, 39.28922], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "23548 Holly Cir, Lewes", "cat": "address", "at": [-75.14771, 38.66512], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "8 sand pebble dr seaford de 19973", "cat": "address-typed", "at": [-75.63543, 38.61272], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "25 West Sterling Green Ave", "cat": "address-street-only", "at": [-75.45884, 38.91612], "km": 0.3, "src": "openaddresses-de", "county": "Kent", "top": 5}
+{"q": "370 Fork Branch Rd, Dover, DE 19904, USA", "cat": "address-google", "at": [-75.56696, 39.20477], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "12 Nascar Ln, Magnolia", "cat": "address", "at": [-75.50249, 39.0562], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "1732 old coochs bridge rd newark de 19702", "cat": "address-typed", "at": [-75.73571, 39.63616], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "666 Lewes Landing Rd", "cat": "address-street-only", "at": [-75.68761, 39.53533], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "15 Henlopen Ct, Lewes, DE 19958, USA", "cat": "address-google", "at": [-75.15198, 38.76081], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "128 Hickory Tree Cir, Newark", "cat": "address", "at": [-75.72218, 39.63005], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "38373 old mill way ocean view de 19970", "cat": "address-typed", "at": [-75.08372, 38.5596], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "34927 Logan And Brooke Ln", "cat": "address-street-only", "at": [-75.51946, 38.50951], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "137 Lloyd Guessford Rd, Townsend, DE 19734, USA", "cat": "address-google", "at": [-75.71649, 39.36097], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "6 Woods Ln, Ocean View", "cat": "address", "at": [-75.10115, 38.53876], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "210 s connell st wilmington de 19805", "cat": "address-typed", "at": [-75.5672, 39.74223], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "110 Sterling Ave", "cat": "address-street-only", "at": [-75.44253, 39.81471], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "36053 Aster Dr, Ocean View, DE 19970, USA", "cat": "address-google", "at": [-75.11975, 38.55739], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "23682 Herring Reach Ct, Lewes", "cat": "address", "at": [-75.15631, 38.66403], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "2603 duncan rd wilmington de 19808", "cat": "address-typed", "at": [-75.64493, 39.7412], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "72 Freedom Trl", "cat": "address-street-only", "at": [-75.63353, 39.65993], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "375 Bellevue Rd, Newark, DE 19713, USA", "cat": "address-google", "at": [-75.73822, 39.64928], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "27 Henlopen Gdns, Lewes", "cat": "address", "at": [-75.149, 38.75913], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "9 fox ln newark de 19711", "cat": "address-typed", "at": [-75.78738, 39.71037], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "25225 Mastermark Ln", "cat": "address-street-only", "at": [-75.24732, 38.64199], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "2 Winnwood Rd, Newark, DE 19711, USA", "cat": "address-google", "at": [-75.71918, 39.6889], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "327 Crickle Creek Ln, Dover", "cat": "address", "at": [-75.5509, 39.13866], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "43 alania st smyrna de 19977", "cat": "address-typed", "at": [-75.61223, 39.2702], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "5 Firechase Cir", "cat": "address-street-only", "at": [-75.71342, 39.73507], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "149 Quails Nest Dr, Dover, DE 19904, USA", "cat": "address-google", "at": [-75.58815, 39.14124], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "4613 Ethel Cir, Wilmington", "cat": "address", "at": [-75.6548, 39.71621], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "56 hunting ridge rd newark de 19702", "cat": "address-typed", "at": [-75.686, 39.63989], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "2507 Redstart Ct", "cat": "address-street-only", "at": [-75.62258, 39.74956], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "101 Drummond Dr, Wilmington, DE 19808, USA", "cat": "address-google", "at": [-75.66621, 39.75312], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "2616 Drayton Dr, Wilmington", "cat": "address", "at": [-75.6774, 39.72127], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "5 debraak lndg lewes de 19958", "cat": "address-typed", "at": [-75.10744, 38.78348], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "79 Cullin Hills Ln", "cat": "address-street-only", "at": [-75.47628, 39.06158], "km": 0.3, "src": "openaddresses-de", "county": "Kent", "top": 5}
+{"q": "114 N Reed St, Clayton, DE 19938, USA", "cat": "address-google", "at": [-75.63066, 39.29417], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "253 S Main St, Newark", "cat": "address", "at": [-75.76236, 39.67658], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "811 w 24th st wilmington de 19802", "cat": "address-typed", "at": [-75.5435, 39.76169], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "1111 Stonewood Ct", "cat": "address-street-only", "at": [-75.47295, 39.8184], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "1732 Kitts Hummock Rd, Dover, DE 19901, USA", "cat": "address-google", "at": [-75.4249, 39.0995], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "1127 La Grange Pky, Newark", "cat": "address", "at": [-75.75532, 39.60973], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "10 newgate ln newark de 19713", "cat": "address-typed", "at": [-75.71368, 39.66118], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "3 Travertine Ct", "cat": "address-street-only", "at": [-75.64849, 39.42967], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "31 N Dupont Hwy, Saint Georges, DE 19733, USA", "cat": "address-google", "at": [-75.65283, 39.56063], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "132 Penrose Branch Rd, Clayton", "cat": "address", "at": [-75.6319, 39.27421], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "444 nob hill rd dover de 19901", "cat": "address-typed", "at": [-75.50477, 39.16533], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "540 Upper Pike Creek Rd", "cat": "address-street-only", "at": [-75.71542, 39.74172], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "59 Stone Ridge Dr, Dover, DE 19901, USA", "cat": "address-google", "at": [-75.52152, 39.11505], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "2914 Ogletown Rd, Newark", "cat": "address", "at": [-75.70542, 39.68124], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "267 s main st clayton de 19938", "cat": "address-typed", "at": [-75.66606, 39.22338], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "924 Boxwood Dr", "cat": "address-street-only", "at": [-75.61491, 39.28737], "km": 0.3, "src": "openaddresses-de", "county": "Kent", "top": 5}
+{"q": "16 Winding Ln, Wilmington, DE 19809, USA", "cat": "address-google", "at": [-75.51407, 39.76614], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "33 Matthews Rd, Newark", "cat": "address", "at": [-75.72008, 39.67173], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "207 redden ln middletown de 19709", "cat": "address-typed", "at": [-75.71755, 39.46252], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "212 Cider Run", "cat": "address-street-only", "at": [-75.52636, 39.05934], "km": 0.3, "src": "openaddresses-de", "county": "Kent", "top": 5}
+{"q": "733 North Lee Av, Ellendale, DE 19941, USA", "cat": "address-google", "at": [-75.42817, 38.82064], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "19978 Dodd Av, Rehoboth Beach", "cat": "address", "at": [-75.11235, 38.71523], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "32900 holly pines dr lewes de 19958", "cat": "address-typed", "at": [-75.17534, 38.72378], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "506 Lambeth Pl", "cat": "address-street-only", "at": [-75.72064, 39.76595], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "39585 Alicia Ct, Bethany Beach, DE 19930, USA", "cat": "address-google", "at": [-75.06016, 38.58352], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "12 N Merriment Dr, Newark", "cat": "address", "at": [-75.66601, 39.6413], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "21674 e st rehoboth beach de 19971", "cat": "address-typed", "at": [-75.12624, 38.69052], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "119 Hedge Apple Ln", "cat": "address-street-only", "at": [-75.61861, 39.77275], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "9 New Side Ct, Newark, DE 19711, USA", "cat": "address-google", "at": [-75.70698, 39.72121], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "522 Palmer Blvd, Newark", "cat": "address", "at": [-75.64225, 39.6804], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "35560 jami av laurel de 19956", "cat": "address-typed", "at": [-75.56114, 38.50143], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "31231 Americana Pkwy", "cat": "address-street-only", "at": [-75.11379, 38.46943], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "717 Banning Dr, Middletown, DE 19709, USA", "cat": "address-google", "at": [-75.63341, 39.47779], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "59 Brookside Blvd, Newark", "cat": "address", "at": [-75.72547, 39.66684], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "4522 kirkwood hwy wilmington de 19808", "cat": "address-typed", "at": [-75.65614, 39.72427], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "35802 S Gloucester Cir", "cat": "address-street-only", "at": [-75.12999, 38.62262], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "986 Lake View Dr, Bethany Beach, DE 19930, USA", "cat": "address-google", "at": [-75.08046, 38.54321], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "11173 Simpson Av, Milford", "cat": "address", "at": [-75.43713, 38.89796], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "6 dumphries ct townsend de 19734", "cat": "address-typed", "at": [-75.63131, 39.41038], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "214 Wharton Dr", "cat": "address-street-only", "at": [-75.74906, 39.69561], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "221 Jeffrey Dr, Middletown, DE 19709, USA", "cat": "address-google", "at": [-75.76722, 39.52544], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "710 S Clayton St, Wilmington", "cat": "address", "at": [-75.57282, 39.73992], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "19500 manchester dr rehoboth beach de 19971", "cat": "address-typed", "at": [-75.09623, 38.72503], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "2424 E Parris Dr", "cat": "address-street-only", "at": [-75.64985, 39.73476], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "900 Aqua Ln, Apt 203, Seaford, DE 19973, USA", "cat": "address-google", "at": [-75.63349, 38.648], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "79 Wheeler Cir, Smyrna", "cat": "address", "at": [-75.62685, 39.2967], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "36818 elmer av ocean view de 19970", "cat": "address-typed", "at": [-75.10988, 38.56112], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "14 Colonial Ln", "cat": "address-street-only", "at": [-75.13511, 38.73521], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "108 Wembley Rd, Wilmington, DE 19808, USA", "cat": "address-google", "at": [-75.66142, 39.76689], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "411 Harrison Dr, Hockessin", "cat": "address", "at": [-75.70331, 39.77481], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "247 brian dr smyrna de 19977", "cat": "address-typed", "at": [-75.58457, 39.27236], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "1 Ridley Ct", "cat": "address-street-only", "at": [-75.63261, 39.65638], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "17053 Windward Blvd, Apt 308, Milford, DE 19963, USA", "cat": "address-google", "at": [-75.40644, 38.91016], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "20011 Dodd Av, Rehoboth Beach", "cat": "address", "at": [-75.11185, 38.71625], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "10528 w snake rd delmar de 19940", "cat": "address-typed", "at": [-75.56858, 38.48846], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "115 Ginger Ln", "cat": "address-street-only", "at": [-75.44213, 38.93536], "km": 0.3, "src": "openaddresses-de", "county": "Kent", "top": 5}
+{"q": "39785 Loftland Ln, Apt 33, Bethany Beach, DE 19930, USA", "cat": "address-google", "at": [-75.05737, 38.53151], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "31 Vansant Rd, Newark", "cat": "address", "at": [-75.7089, 39.72454], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "212 n van buren st wilmington de 19805", "cat": "address-typed", "at": [-75.56244, 39.74346], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "42 Davidson St", "cat": "address-street-only", "at": [-75.40239, 39.05822], "km": 0.3, "src": "openaddresses-de", "county": "Kent", "top": 5}
+{"q": "14 E Edinburgh Dr, New Castle, DE 19720, USA", "cat": "address-google", "at": [-75.63207, 39.66822], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "35697 Elk Camp Rd, Rehoboth Beach", "cat": "address", "at": [-75.12977, 38.73481], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "38430 sandberry st delmar de 19940", "cat": "address-typed", "at": [-75.54167, 38.4567], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "14 Palo Ln", "cat": "address-street-only", "at": [-75.76753, 39.6321], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "13 Reese Ave, Harrington, DE 19952, USA", "cat": "address-google", "at": [-75.5807, 38.91869], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "41 Darien Ct, New Castle", "cat": "address", "at": [-75.63166, 39.65675], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "119 periwinkle dr dover de 19904", "cat": "address-typed", "at": [-75.55794, 39.16165], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "18982 Wheatley Dr", "cat": "address-street-only", "at": [-75.5562, 38.7272], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "74 Gardenia Blvd, Greenwood, DE 19950, USA", "cat": "address-google", "at": [-75.48829, 38.89401], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "5762 Dupont Pky, Smyrna", "cat": "address", "at": [-75.61197, 39.31284], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "15 sycamore st ocean view de 19970", "cat": "address-typed", "at": [-75.11395, 38.52942], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "1029 Ashland St", "cat": "address-street-only", "at": [-75.70932, 39.45704], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "26762 Chatham Ln, Millsboro, DE 19966, USA", "cat": "address-google", "at": [-75.13416, 38.62053], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "133 Jenny Ln, Harrington", "cat": "address", "at": [-75.54878, 38.94252], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "292 milford-harrington hwy milford de 19963", "cat": "address-typed", "at": [-75.44818, 38.91934], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "1586 Red Lion Rd", "cat": "address-street-only", "at": [-75.67772, 39.59232], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "248 Presidential Dr, Apt A, Wilmington, DE 19807, USA", "cat": "address-google", "at": [-75.59689, 39.77441], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "33 Deer St, Dover", "cat": "address", "at": [-75.48567, 39.19718], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "1008 sapiens dr middletown de 19709", "cat": "address-typed", "at": [-75.6513, 39.49857], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "25 Fairway Rd", "cat": "address-street-only", "at": [-75.71364, 39.6937], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "23 Glade Cir E, Rehoboth Beach, DE 19971, USA", "cat": "address-google", "at": [-75.0978, 38.73735], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "441 Marina Ln, New Castle", "cat": "address", "at": [-75.5928, 39.64511], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "1249 caitlin way new castle de 19720", "cat": "address-typed", "at": [-75.66134, 39.56062], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "53 Cape Henlopen Dr", "cat": "address-street-only", "at": [-75.11517, 38.78139], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "42 Fairway Rd, Apt 3A, Newark, DE 19711, USA", "cat": "address-google", "at": [-75.71576, 39.69284], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "215 Decalb Ave, Wilmington", "cat": "address", "at": [-75.64362, 39.71883], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "1025 trenton pl wilmington de 19801", "cat": "address-typed", "at": [-75.55531, 39.74957], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "1417 Von Drais St", "cat": "address-street-only", "at": [-75.68435, 39.53527], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "21259 Technology Dr, Georgetown, DE 19947, USA", "cat": "address-google", "at": [-75.41272, 38.69399], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "219 Milton Ellendale Hwy, Milton", "cat": "address", "at": [-75.32006, 38.78719], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "354 tranquility way middletown de 19709", "cat": "address-typed", "at": [-75.70232, 39.50716], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "4100 Old Capitol Trl", "cat": "address-street-only", "at": [-75.64665, 39.727], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "1411 Rising Sun Rd, Camden Wyoming, DE 19901, USA", "cat": "address-google", "at": [-75.51492, 39.09998], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "204 Woodgreen Ct, Claymont", "cat": "address", "at": [-75.47107, 39.80451], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "403 old south chapel st newark de 19713", "cat": "address-typed", "at": [-75.74362, 39.67245], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "5 Liverpool Ln", "cat": "address-street-only", "at": [-75.205, 38.7432], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "221 Southerland Dr, New Castle, DE 19720, USA", "cat": "address-google", "at": [-75.61947, 39.6433], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "4247 Reusch Cir, New Castle", "cat": "address", "at": [-75.65062, 39.65679], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "3203 christiana mdws bear de 19701", "cat": "address-typed", "at": [-75.65145, 39.65017], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "243 Magnolia Dr", "cat": "address-street-only", "at": [-75.28509, 38.58377], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "327 Olga Rd, Wilmington, DE 19805, USA", "cat": "address-google", "at": [-75.60136, 39.74163], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "3405 Cindy Dr, Newark", "cat": "address", "at": [-75.67401, 39.62233], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "7 verdi cir newark de 19702", "cat": "address-typed", "at": [-75.67271, 39.64986], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "22931 Sussex Hwy", "cat": "address-street-only", "at": [-75.59358, 38.65853], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "125 E Locust St, Seaford, DE 19973, USA", "cat": "address-google", "at": [-75.61606, 38.64503], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "67 Jade Springs Ave, Milford", "cat": "address", "at": [-75.46352, 38.91659], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "1416 riverview ave wilmington de 19806", "cat": "address-typed", "at": [-75.57171, 39.76072], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "100 Blue Hen Rd", "cat": "address-street-only", "at": [-75.55448, 39.68603], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "142 Simmental Meadows Ln, Marydel, DE 19964, USA", "cat": "address-google", "at": [-75.72081, 39.07449], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "22512 Arbor Cir, Milton", "cat": "address", "at": [-75.24041, 38.68356], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "113 wynsome blvd camden wyoming de 19934", "cat": "address-typed", "at": [-75.56118, 39.10871], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "711 Lexington Dr", "cat": "address-street-only", "at": [-75.70681, 39.60694], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "1718 Godwin Dr, Newark, DE 19702, USA", "cat": "address-google", "at": [-75.74625, 39.63229], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "104 Tanglewood Ln, Newark", "cat": "address", "at": [-75.76878, 39.68525], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "61 rockford rd wilmington de 19806", "cat": "address-typed", "at": [-75.56651, 39.76794], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "901 Cherry Blossom Ln", "cat": "address-street-only", "at": [-75.62709, 38.6527], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "28 Apple Blossom Dr, Camden Wyoming, DE 19934, USA", "cat": "address-google", "at": [-75.51994, 39.09884], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "29 Deborah Ave, New Castle", "cat": "address", "at": [-75.56671, 39.68863], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "22 newlin dr clayton de 19938", "cat": "address-typed", "at": [-75.72319, 39.26929], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "103 Mill St", "cat": "address-street-only", "at": [-75.59167, 38.8062], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "213 Madison Dr, Newark, DE 19711, USA", "cat": "address-google", "at": [-75.77, 39.67625], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "16159 Zoar Av, Milford", "cat": "address", "at": [-75.44398, 38.88962], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "14 brittany ln bear de 19701", "cat": "address-typed", "at": [-75.74765, 39.55615], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "166 New Village Ln", "cat": "address-street-only", "at": [-75.61731, 39.24547], "km": 0.3, "src": "openaddresses-de", "county": "Kent", "top": 5}
+{"q": "38 Chancellor Dr, Newark, DE 19713, USA", "cat": "address-google", "at": [-75.69015, 39.67368], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "615 E 22nd St, Wilmington", "cat": "address", "at": [-75.5352, 39.74993], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "4617 white deer rd delmar de 19940", "cat": "address-typed", "at": [-75.66942, 38.48429], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "325 Goldsmith Ln", "cat": "address-street-only", "at": [-75.68091, 39.6497], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "1300 Grinnell Rd, Wilmington, DE 19803, USA", "cat": "address-google", "at": [-75.4981, 39.79592], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "28174 Shortly Rd, Georgetown", "cat": "address", "at": [-75.39457, 38.59952], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "33282 harbor reach dr lewes de 19958", "cat": "address-typed", "at": [-75.17056, 38.74221], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "83 Nita Dr", "cat": "address-street-only", "at": [-75.60407, 39.24864], "km": 0.3, "src": "openaddresses-de", "county": "Kent", "top": 5}
+{"q": "2417 E Heather Rd, Wilmington, DE 19803, USA", "cat": "address-google", "at": [-75.51931, 39.80202], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "10006 Benson Rd, Lincoln", "cat": "address", "at": [-75.37706, 38.85113], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "4 valleywood cir newark de 19711", "cat": "address-typed", "at": [-75.71444, 39.73904], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "428 Arcadia Way", "cat": "address-street-only", "at": [-75.64535, 39.75474], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "34897 Sea Waye Ln, Millsboro, DE 19966, USA", "cat": "address-google", "at": [-75.14007, 38.62638], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "135 Rock Ledge Ct, Milford", "cat": "address", "at": [-75.40202, 38.88993], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "344 rhone ct newark de 19702", "cat": "address-typed", "at": [-75.70785, 39.62952], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "822 Mary Ellen Cir", "cat": "address-street-only", "at": [-75.65799, 39.60438], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "26196 Vintage Cir, Milton, DE 19968, USA", "cat": "address-google", "at": [-75.34609, 38.72907], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "7 W High St, Blades", "cat": "address", "at": [-75.61083, 38.63594], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "1 regal blvd bear de 19701", "cat": "address-typed", "at": [-75.6633, 39.62051], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "44 Oakmont Dr", "cat": "address-street-only", "at": [-75.55174, 39.71156], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "16 Shale St, Townsend, DE 19734, USA", "cat": "address-google", "at": [-75.64872, 39.42518], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "1028 Sapiens Dr, Middletown", "cat": "address", "at": [-75.65157, 39.49865], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "321 forest dr wilmington de 19804", "cat": "address-typed", "at": [-75.5982, 39.71613], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "2219 Beaumont Rd", "cat": "address-street-only", "at": [-75.54171, 39.7937], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "321 Wheatsheaf Dr, New Castle, DE 19720, USA", "cat": "address-google", "at": [-75.65092, 39.56976], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "31731 Shoal Creek Ln, Harbeson", "cat": "address", "at": [-75.20442, 38.66746], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "301 northwood rd wilmington de 19803", "cat": "address-typed", "at": [-75.50477, 39.79293], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "261 Susannah Dr", "cat": "address-street-only", "at": [-75.52187, 39.07102], "km": 0.3, "src": "openaddresses-de", "county": "Kent", "top": 5}
+{"q": "32346 Turnstone Ct, Millsboro, DE 19966, USA", "cat": "address-google", "at": [-75.18672, 38.6333], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "36 Packard Dr, Dover", "cat": "address", "at": [-75.57027, 39.19269], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "503 valley stream dr newark de 19702", "cat": "address-typed", "at": [-75.686, 39.64615], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "40 Winterhaven Dr", "cat": "address-street-only", "at": [-75.74755, 39.62693], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "3751 Judith Rd, Dover, DE 19904, USA", "cat": "address-google", "at": [-75.66915, 39.18646], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "1007 Rockwell Rd, Wilmington", "cat": "address", "at": [-75.4688, 39.81934], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "13 lynbrook rd wilmington de 19804", "cat": "address-typed", "at": [-75.6114, 39.72278], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "7305 Rembrandt Cir", "cat": "address-street-only", "at": [-75.6678, 39.64332], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "236 Auckland Dr, Newark, DE 19702, USA", "cat": "address-google", "at": [-75.68281, 39.62661], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "111 Nw Front St, Milford", "cat": "address", "at": [-75.43002, 38.91447], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "24106 cedar ln georgetown de 19947", "cat": "address-typed", "at": [-75.33764, 38.65613], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "510 S Franklin St", "cat": "address-street-only", "at": [-75.56768, 39.73999], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "1235 S Bowers Rd, Milford, DE 19963, USA", "cat": "address-google", "at": [-75.39283, 39.01679], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "728 Magnolia Dr, Seaford", "cat": "address", "at": [-75.62387, 38.6485], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "12 kyle cir millsboro de 19966", "cat": "address-typed", "at": [-75.28645, 38.58161], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "1210 Rodman Rd", "cat": "address-street-only", "at": [-75.58319, 39.73905], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "21 Raze Ln, Camden Wyoming, DE 19934, USA", "cat": "address-google", "at": [-75.55906, 39.10285], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "23 Lloyd Pl, Wilmington", "cat": "address", "at": [-75.50471, 39.82699], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "2 kings grant rd hockessin de 19707", "cat": "address-typed", "at": [-75.689, 39.78373], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "400 S Dupont Hwy", "cat": "address-street-only", "at": [-75.62191, 39.6476], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "200 Holly Dr W, Lincoln, DE 19960, USA", "cat": "address-google", "at": [-75.39286, 38.85564], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "22186 Brinsfield Av, Seaford", "cat": "address", "at": [-75.59497, 38.68296], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "358 lion hope rd clayton de 19938", "cat": "address-typed", "at": [-75.74278, 39.20584], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "1035 Raven Cir", "cat": "address-street-only", "at": [-75.62501, 39.12007], "km": 0.3, "src": "openaddresses-de", "county": "Kent", "top": 5}
+{"q": "812 Clayton St, New Castle, DE 19720, USA", "cat": "address-google", "at": [-75.57143, 39.66192], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "33590 Herring View Dr, Lewes", "cat": "address", "at": [-75.15944, 38.66443], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "33817 waterside dr frankford de 19945", "cat": "address-typed", "at": [-75.07255, 38.52661], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "243 Weldin Ridge Rd", "cat": "address-street-only", "at": [-75.53529, 39.77518], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "8028 Morgan Branch Dr, Seaford, DE 19973, USA", "cat": "address-google", "at": [-75.60892, 38.6252], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "3203 Falcon Ln, Wilmington", "cat": "address", "at": [-75.6819, 39.75189], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "3 gypsum dr newark de 19713", "cat": "address-typed", "at": [-75.7833, 39.64519], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "515 Southampton Ln", "cat": "address-street-only", "at": [-75.68245, 39.74545], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "37039 Blue Bill Dr, Selbyville, DE 19975, USA", "cat": "address-google", "at": [-75.09355, 38.4802], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "26323 Zoar Rd, Georgetown", "cat": "address", "at": [-75.28708, 38.6472], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "22480 daisey rd millsboro de 19966", "cat": "address-typed", "at": [-75.35577, 38.48164], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "142 Monet Cir", "cat": "address-street-only", "at": [-75.70981, 39.74503], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "1019 N Rodney St, Wilmington, DE 19806, USA", "cat": "address-google", "at": [-75.56311, 39.75279], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "373 Coldwater Dr, Clayton", "cat": "address", "at": [-75.6289, 39.27451], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "182 brecks ln wilmington de 19807", "cat": "address-typed", "at": [-75.5821, 39.76815], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "1007 Church Rd", "cat": "address-street-only", "at": [-75.68268, 39.62205], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "15 Crossgate Dr, Seaford, DE 19973, USA", "cat": "address-google", "at": [-75.62734, 38.65161], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "20398 Spangler Dr, Lincoln", "cat": "address", "at": [-75.3938, 38.87108], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "112 pigeon run dr bear de 19701", "cat": "address-typed", "at": [-75.65749, 39.62321], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "218 Jasmine Ln", "cat": "address-street-only", "at": [-75.76404, 39.60124], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "21142 Sand Dollar Trl, Lewes, DE 19958, USA", "cat": "address-google", "at": [-75.22412, 38.69828], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "1200 Myers St, Townsend", "cat": "address", "at": [-75.70151, 39.40255], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "36624 calm water dr millville de 19967", "cat": "address-typed", "at": [-75.13166, 38.52811], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "34140 Huckleberry Ln", "cat": "address-street-only", "at": [-75.15497, 38.61919], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "2946 Seashore Hwy, Greenwood, DE 19950, USA", "cat": "address-google", "at": [-75.69012, 38.79132], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "18 Maple St, Georgetown", "cat": "address", "at": [-75.39397, 38.71715], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "19240 crabapple ln lincoln de 19960", "cat": "address-typed", "at": [-75.41704, 38.86267], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "111 Franklin Av", "cat": "address-street-only", "at": [-75.13816, 38.77329], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "18 Greenfair Way, Bridgeville, DE 19933, USA", "cat": "address-google", "at": [-75.60116, 38.72024], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "716 Cobble Creek Curve, Newark", "cat": "address", "at": [-75.74151, 39.63206], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "25 madrigal dr newark de 19702", "cat": "address-typed", "at": [-75.74688, 39.59647], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "14 Fairway East Dr", "cat": "address-street-only", "at": [-75.34596, 38.66203], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "309 S Washington St, Milford, DE 19963, USA", "cat": "address-google", "at": [-75.42734, 38.91012], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "1101 Centre Rd, Wilmington", "cat": "address", "at": [-75.61108, 39.74662], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "33 paul rd new castle de 19720", "cat": "address-typed", "at": [-75.59446, 39.69218], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "29469 John Deere Dr", "cat": "address-street-only", "at": [-75.35415, 38.5839], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "43 Spring House Ct, Wilmington, DE 19810, USA", "cat": "address-google", "at": [-75.46686, 39.82341], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "10 Argyle Rd, Newark", "cat": "address", "at": [-75.73953, 39.65948], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "537 bloomfield dr harrington de 19952", "cat": "address-typed", "at": [-75.51241, 38.94418], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "402 E Market St", "cat": "address-street-only", "at": [-75.13577, 38.77998], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "609 N Bi State Blvd, Delmar, DE 19940, USA", "cat": "address-google", "at": [-75.57449, 38.46257], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "38163 Robinsons Dr, Rehoboth Beach", "cat": "address", "at": [-75.08513, 38.7048], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "1201 terra hill dr wilmington de 19809", "cat": "address-typed", "at": [-75.49847, 39.7571], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "4515 Walton Rd", "cat": "address-street-only", "at": [-75.51918, 39.76703], "km": 0.3, "src": "openaddresses-de", "county": "New Castle", "top": 5}
+{"q": "844 Crossan Rd, Newark, DE 19711, USA", "cat": "address-google", "at": [-75.72692, 39.75757], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "40 Teal Cir, Newark", "cat": "address", "at": [-75.68623, 39.62391], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "8600 virginia pine rd lincoln de 19960", "cat": "address-typed", "at": [-75.43061, 38.87032], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "34273 Graham Cir", "cat": "address-street-only", "at": [-75.32758, 38.59698], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "2001 Fairfield Dr, Wilmington, DE 19810, USA", "cat": "address-google", "at": [-75.49509, 39.80195], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "8 Patricia Cir, Bear", "cat": "address", "at": [-75.64709, 39.65154], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "33443 calcutta cv dagsboro de 19939", "cat": "address-typed", "at": [-75.16815, 38.57554], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "37712 Mimosa St", "cat": "address-street-only", "at": [-75.09245, 38.53316], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "203 Gardner Rd, Townsend, DE 19734, USA", "cat": "address-google", "at": [-75.59721, 39.36833], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "310 W Summit Ave, Wilmington", "cat": "address", "at": [-75.59375, 39.7278], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "3262 champions dr wilmington de 19808", "cat": "address-typed", "at": [-75.69878, 39.73015], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "36861 Herring Way", "cat": "address-street-only", "at": [-75.11209, 38.4778], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "5 Aintree Dr, Lewes, DE 19958, USA", "cat": "address-google", "at": [-75.19917, 38.69616], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "1 Howell St, Dover", "cat": "address", "at": [-75.53163, 39.12087], "km": 0.3, "src": "openaddresses-de", "county": "Kent"}
+{"q": "41 seaford meadows dr seaford de 19973", "cat": "address-typed", "at": [-75.60004, 38.65544], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "34706 Mainsail Ct", "cat": "address-street-only", "at": [-75.14346, 38.74096], "km": 0.3, "src": "openaddresses-de", "county": "Sussex", "top": 5}
+{"q": "106 Hilldale Ct, Claymont, DE 19703, USA", "cat": "address-google", "at": [-75.47327, 39.80845], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "394 Briar Ln, Newark", "cat": "address", "at": [-75.76706, 39.67987], "km": 0.3, "src": "openaddresses-de", "county": "New Castle"}
+{"q": "18821 harbeson rd harbeson de 19951", "cat": "address-typed", "at": [-75.28378, 38.71954], "km": 0.3, "src": "openaddresses-de", "county": "Sussex"}
+{"q": "701 Paris Kirby Rd", "cat": "address-street-only", "at": [-75.41436, 38.97331], "km": 0.3, "src": "openaddresses-de", "county": "Kent", "top": 5}
