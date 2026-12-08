@@ -1412,3 +1412,83 @@ Tenths, 10 the least hardship (overall / education / employment), from the zones
 - The held-out municipalities: Písek 8 / 9 / 4. Kunžak was not looked up.
 - Prague and Brno: 82 of their 86 boroughs are in the top tenth and the other 4 in the ninth
   (Praha 14 and Brno-sever are 10). This is the measure's weak point inside the two cities.
+
+## Ontario (`ca-on`)
+
+The first Canadian province, at `/ca/on`: Canada goes province by province, as the USA goes
+state by state (`pipeline/hah/regions/ca_province.py` holds what provinces share, `ca_on.py`
+Ontario's own). The box (`[-95.55, 41.4, -73.95, 57.15]`) is the province and about 30 km more;
+only the province's own extract is built, so roads, places and addresses stop at the border and
+the basemap is cut to the province's outline. Kilometres, British spelling. The region has no
+single time zone (`timezone=None`: north-west Ontario is on Central time). In the app a clock on
+Canadian time offers a Canadian province first and Ontario's row carries Canada's flag; the
+overview map has no shape for provinces yet.
+
+- **Zones:** 19,732 of Ontario's 20,468 dissemination areas of the 2021 Census (about 400 to 700
+  people each; the rest have under 100 people or no published income figures, and 12 scored
+  areas have no polygon). Four indicators: `overall` "Economic hardship", homearea.info's own
+  index of six measures from the Census Profile (Statistics Canada Open Licence: household
+  income, low incomes, unemployment, schooling, core housing need and homes needing major
+  repairs), `income` (median after-tax household income in 2020) and `education` (certificates,
+  diplomas and degrees of people aged 25 to 64), all three featured, and `employment` (the
+  unemployment rate). Ranked among Ontario's areas, 10 the least hardship. The Canadian Index of
+  Multiple Deprivation is not used (protected characteristics inside each of its dimensions);
+  our index correlates 0.75 (Spearman) with its situational vulnerability score and 0.32 with
+  economic dependency. The shapes are the 2021 dissemination area polygons carried in that
+  index's geodatabase (Open Government Licence – Canada). An area has no name, so each is
+  called by its number and census division.
+- **Roads, places, walkability:** Geofabrik `north-america/canada/ontario` (1.02 GB), speed
+  profile `ca` (motorways 100, open roads 80, built-up 50; untuned). Admin levels 4, 6 and 8: a
+  place shows its municipality or county ("The Annex, near Toronto"), not the province
+  (`show_level=6`). The manifest's country names include "ON", "Ont." and "Ontario", so "200
+  University Avenue West, Waterloo, ON N2L 3G1" reads as street, city, province, postal code.
+- **Addresses:** the National Address Register (Statistics Canada, June 2026; Statistics Canada
+  Open Licence), made into one file by `pipeline/scripts/make_nar_csv.py on`: 4,164,847 points
+  from 6,246,543 register rows (one row per civic number per street per municipality). The City
+  of Peterborough and the Township of Chatsworth are held out for the search answer key.
+- **Postal codes:** 299,797 ("M5V 3L9", after the town and province), each at the middle of its
+  addresses in the register (281,259), or at GeoNames' point where the register has no address
+  for it (18,538; CC BY 4.0). The first half ("M5V") is searchable on its own: 533 areas.
+- **Timetables:** each agency's own feed from the Mobility Database, with FlixBus's North
+  American feed (43 feeds; licences in `DATA-SOURCES.md`), service date 2026-12-15, each read on
+  its own clock, so "arrive by 09:00" is local time everywhere. Modes: bus, "Train, subway &
+  streetcar", any public transport; the coach mode is off. Burlington's buses (the feed starts
+  in January 2027) and Guelph's (the feed is inactive) are missing; Peterborough, Brantford,
+  Woodstock and Cobourg have no catalogued feed.
+- **Homes:** for sale on our own map from Redfin.ca through the listings service
+  (`listings.source` is `redfin`, `listings.channels` is `buy`; the region's own site is
+  `redfin_origin` in the listings service's config; prices in CAD). For rent a Kijiji link by
+  point and radius (`home_links`). No link carries the drawn area (`DATA-SOURCES.md`, Ontario).
+
+### Outputs (`pipeline/out/ca-on`, build of 2026-12-08)
+
+32,972 files, about 1.1 GB on disk with the basemap.
+
+- Zones: `zones.pmtiles` 17.8 MB (19,732 areas, 4 indicators).
+- Roads 182 MB of tiles (211 MB on disk): walk 97 MB (11,066 tiles, 3,119,457 nodes), cycle
+  63 MB (3,330 tiles, 2,150,993 nodes), drive 23 MB (907 tiles, 766,483 nodes).
+- Search index 282 MB on disk: 2,484,304 addresses on 205,300 street rows (4,135,155 register
+  points indexed, 29,692 held out; largest address shard `concession_` 1,635 kB), 9,005 place
+  names, 299,797 postal codes in 533 areas, 522 admin areas.
+- Transit 7.0 MB: 393,688 connections (bus 369,433, tram 17,247, metro 6,414, rail 546, coach
+  48), 46,714 stops, 15,579 trips; largest tile 1.62 MB.
+- Walkability 8.0 MB (6,380,390 cells of 100 m with a score).
+- Basemap: cut to Ontario's own outline, in two files by zoom (the manifest's `basemap.more`):
+  `ca-on.pmtiles` to z12 304 MB, `ca-on-z13.pmtiles` 268 MB; 573 MB in all. One file to z13
+  would be over the 500 MB a file may be; the box alone was 1.3 GB.
+
+### Spot checks (2026-12-08)
+
+Tenths of single dissemination areas, as overall / income / education / employment (10 is the
+least hardship), with the median after-tax household income, from the zones build:
+
+- Rosedale (Toronto) 10 / 10 / 10 / 10, $121,000. Bridle Path (Toronto) 10 / 10 / 10 / 10,
+  $147,000. Morrison (Oakville) 10 / 10 / 10 / 7, $174,000.
+- Jane and Finch (Toronto) 1 / 3 / 1 / 1, $63,600. Barton Street East (Hamilton) 1 / 2 / 2 / 2,
+  $61,200. Vanier (Ottawa) 1 / 2 / 4 / 3, $54,800. Regent Park (Toronto) 3 / 3 / 6 / 3, $66,000.
+- The middle: Kanata Lakes (Ottawa) 7 / 7 / 9 / 7, $94,000.
+- The caveat shows in the data: student streets by the University of Waterloo are 1 / 1 / 10 /
+  2, $30,200. Student areas rank as high hardship, as in every other region.
+- By census division, the mean overall tenth: Halton 7.8, Ottawa 6.7, Durham 6.6 and York 6.5
+  at the top; Manitoulin 2.5, Timiskaming 3.3 and Sudbury district 3.6 at the bottom; Toronto 4.7.
+- The held-out municipalities, Peterborough and Chatsworth, were not looked up.

@@ -15,9 +15,10 @@ Ontario's own:
   address points) and the Township of Chatsworth in Grey County (2,837).
 - **Places:** Ontario is OpenStreetMap's level 4 (``name=Ontario``, the home area), counties,
   regions and single-tier cities level 6 (Toronto, Ottawa, Guelph), municipalities level 8
-  (Mississauga; and Toronto's former ones, Scarborough, North York, Etobicoke). The province is
-  shown after a place, as people write it ("Guelph, ON"): a Toronto neighbourhood reads "The
-  Annex, Ontario", and matches "Toronto" and "ON" when typed. (US states show the county instead.)
+  (Mississauga; and Toronto's former ones, Scarborough, North York, Etobicoke). The level-6 area
+  is shown after a place (``show_level=6`` in ``ca_province.py``): a Toronto neighbourhood reads
+  "The Annex, Toronto", as US states show the county; "ON" and "Ontario" typed after a place are
+  dropped as the region's own names.
 - **Burlington Transit** has no buses in this build: its catalogued feed starts on 2027-01-10.
 """
 
