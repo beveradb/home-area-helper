@@ -84,9 +84,11 @@ du -sh /data/cache
 # --- an earlier run's build to carry on from (hah cloud run --from <run>: the next steps of a long build)
 if [ -n "${FROM_RUN:-}" ]; then
   status restore
-  for key in $(aws s3 ls "s3://$BUCKET/out/$FROM_RUN/" | awk '{print $4}' | grep '\.tar\.zst$' | grep -v '^repo-files'); do
-    aws s3 cp "s3://$BUCKET/out/$FROM_RUN/$key" - --quiet | zstd -dcq | tar -x -C /data/out || { echo "couldn't restore $key from $FROM_RUN"; exit 1; }
-    echo "restored $key from run $FROM_RUN"
+  for from in $FROM_RUN; do  # several runs: each one's files laid over the last's
+    for key in $(aws s3 ls "s3://$BUCKET/out/$from/" | awk '{print $4}' | grep '\.tar\.zst$' | grep -v '^repo-files'); do
+      aws s3 cp "s3://$BUCKET/out/$from/$key" - --quiet | zstd -dcq | tar -x -C /data/out || { echo "couldn't restore $key from $from"; exit 1; }
+      echo "restored $key from run $from"
+    done
   done
 fi
 

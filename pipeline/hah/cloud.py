@@ -205,7 +205,7 @@ def start(args: argparse.Namespace, commands: str) -> tuple[str, int]:
     cloud = Cloud()
     sha = _pushed_sha(args.ref)
     run = dt.datetime.now(dt.UTC).strftime("%Y%m%d-%H%M%S-") + secrets.token_hex(2)
-    ud = user_data(run, cloud, sha, commands, args.max_hours, args.cache or [], not args.no_save, args.from_run or "")
+    ud = user_data(run, cloud, sha, commands, args.max_hours, args.cache or [], not args.no_save, " ".join(args.from_run or []))
     cloud.launch(run, ud, args.size, spot=not args.on_demand)
     print(f"run {run}: {sha[:10]}: {commands}")
     print(f"  logs:   hah cloud logs {run} -f\n  status: hah cloud status {run}\n  stop:   hah cloud stop {run}")
@@ -418,8 +418,8 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
         p.add_argument("--cache", nargs="+", metavar="PREFIX",
                        help="sync only these cache folders down (default: the whole cache)")
         p.add_argument("--no-save", action="store_true", help="don't keep pipeline/out in S3")
-        p.add_argument("--from", dest="from_run", metavar="RUN",
-                       help="start from that run's saved build (pipeline/out): add the next steps of a long build")
+        p.add_argument("--from", dest="from_run", metavar="RUN", nargs="+",
+                       help="start from these runs' saved builds (pipeline/out), in order: add the next steps of a long build")
         p.add_argument("--detach", action="store_true", help="start it and return")
         p.add_argument("--no-retry", action="store_true",
                        help="if AWS takes a spot builder back, don't start again on demand")
