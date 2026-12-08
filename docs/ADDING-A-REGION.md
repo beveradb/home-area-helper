@@ -305,11 +305,16 @@ What a country needs, in the order that works:
 1. **Research first, and write it down** (`DATA-SOURCES.md`): the neighbourhood measure and its
    boundaries, an address register, postcodes, timetables, and homes (the ladder). Verify every
    URL by fetching it. The measure is still the hard part and still Andrew's call where it is
-   borderline; the rule that decided most of 2026-12-08's: **a published index whose single
-   score has a protected characteristic among its ingredients is not used** (NZDep's sole-parent
-   families, SEIFA's disability and one-parent families, Pobal HP's lone parents and age
-   dependency); an index with clean domains is (New Zealand's IMD23, Northern Ireland's NIMDM),
-   and otherwise we make our own from clean census measures, validated against the published one.
+   borderline. **Andrew's rule (2026-12-08): if a public deprivation index can be used, use it,
+   as its publisher presents it.** What goes into it is the publisher's call, not ours. Where its
+   single score counts a protected characteristic (disability, family or marital status, age,
+   ethnicity, language, birthplace, religion, sex), give the indicator a short `caution`
+   (`Indicator.caution`: name those ingredients, then "Use it to understand an area, not to rule
+   people out."), which the app shows under the filter while it is in use. Australia (SEIFA
+   IRSD), Ireland (Pobal HP) and Canada (CIMD) moved to their published indices on that day;
+   Great Britain's and Northern Ireland's carry cautions for disability. Only where no index is
+   published do we make our own from clean census measures, validated against whatever is
+   nearest. Plain Census figures (income, education, unemployment) can stand beside the index.
 2. **`pipeline/hah/zones/<cc>.py`**: read the measure, turn it into tenths (10 = best-off),
    write the tiles and meta. `zones/index.py` has the parts: `Indicator`, `deciles`, `number`,
    `combine` (an own index: standardise, equal weights), `zone_data`, `geojson_features` (any

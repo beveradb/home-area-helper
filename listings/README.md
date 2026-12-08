@@ -169,7 +169,10 @@ debug level only.
 ## Sources
 
 A region lists its sources in order (`REGIONS` in `config.py`; every US state is `redfin`, `realtor`,
-`rentcast`; `nl` is `funda` alone, `nz` is `homesnz` alone, `au` is `viewau`, `fi` is `oikotie`, `se` is `homeq`, `fr` is `bienici`, `cz` is `sreality`). Each missing cell is asked of the first source that is not paused and has budget
+`rentcast`; `nl` is `funda` alone, `nz` is `homesnz` alone, `au` is `viewau`, `fi` is `oikotie`, `se` is `homeq`, `fr` is `bienici`, `cz` is `sreality`,
+`ie` is `daft` then `propertypal`, `nir` is `propertypal`, `dk` is `boligsiden` to buy and `boligportal` to rent).
+A region may name a source for one channel only (`channels`): a lookup asks only the sources for
+its channel. Each missing cell is asked of the first source that is not paused and has budget
 left; if that one is blocked or fails, the next is tried. `app.py` builds only the sources whose
 module exists and which are enabled.
 
@@ -184,6 +187,10 @@ module exists and which are enabled.
 | `oikotie` (`fi` only) | Oikotie's website search API with the three tokens its search page carries; **no box or polygon**: the postcodes near the cell (our `geocode/pc`, at most 8, nearest first), then up to 2 pages of 200 (`oikotie_max_pages`), paced `pace_s` apart | price (rents per month), beds (rooms less one), floor area (`m2`, and `sqft` from it), year built, type, address in Finnish order, its own coordinates, days listed, monthly charge when buying (`hoa`), photo; rooms, layout, floor and district in `extra` | 400 homes a lookup; 200 lookups a day (`budget_oikotie`) | HTTP 403 or 429, a page without its tokens, or an answer that isn't JSON: as Redfin. Our data host failing, or HTTP 401, is a failure (retryable). **No transports, no getting round a refusal** |
 | `homeq` (`se` only; **rentals only**) | HomeQ's website search (`POST api.homeq.se/api/v3/search`), plain HTTP, the cell's box as `geo_bounds`; one request of up to 200 homes, a second page for a busier cell (`homeq_max_pages`). **A `buy` lookup asks nothing and finds nothing** | rent per month, beds (rooms less one), floor area, address, its own coordinates, the date it is free from, photo; student and senior flats tagged, youth housing and short leases said in `status` | 400 homes a lookup; 300 lookups a day (`budget_homeq`) | HTTP 403 or 429, or an answer that isn't JSON: as Redfin. **No transports, no getting round a refusal** |
 | `bienici` (`fr` only) | Bien'ici's website search (`GET www.bienici.com/realEstateAds.json?filters=…`), plain HTTP, the cell as an encoded polyline (a polygon; its shape is honoured); one request of up to 300 homes (`bienici_page_size`), a second page for a busier cell (`bienici_max_pages`), paced `pace_s` apart | price (rents per month, charges included), beds, baths, type, floor area (`m2`, and `sqft` from it), plot, year built, days listed, the date it is free from, photo; quarter, postcode and town as the address (no street); a new development as a "from" range. **Most ads blur their position: a home is kept only when its point is exact or within 250 m** (`bienici_max_blur_m`; about 93% of ads), and says so in `extra.placedWithinM` | 600 ads a lookup; 300 lookups a day (`budget_bienici`) | HTTP 403 or 429, or an answer that isn't JSON: as Redfin. **No transports, no getting round a refusal** |
+| `daft` (`ie`) | Daft's app gateway (`POST gateway.daft.ie/old/v1/listings`, the Android app's headers), the circle round the cell, nearest first; up to 2 pages of 50 (`daft_max_pages`), paced `pace_daft_s` apart; through the transports (`transports_daft`) | price in euro (rents per month or week; a Private Rental Sector block as a range of rents and bedrooms in `units`), beds, baths, type, floor area, days listed, photo; BER and how it is sold in `extra`. A new development is tagged `newHome` | 100 homes a lookup; **150 lookups a day** (`budget_daft`) | HTTP 403 or 429, or a page where JSON was expected, on every transport: as Redfin |
+| `propertypal` (`nir`; `ie` after Daft) | PropertyPal's map API (`GET web.p.propertypal.app/v4/search-map/properties`, signed: `X-API-Signature`), the cell's box at zoom 18; **one request a lookup**; through the transports (`transports_propertypal`) | price in its own currency (rents per month or week), beds read from its short text, baths, type, address, its marker's point, days listed, photo; a development as a range of prices. **Homes stacked at a town's middle (a marker with homes from different postcode districts) are left out**; clusters left at zoom 18 make it `truncated` | what one answer holds; **150 lookups a day** (`budget_propertypal`) | as Daft; HTTP 401 (our signing key out of date) is a failure |
+| `boligsiden` (`dk`; **for sale only**) | Boligsiden's website search API (`GET api.boligsiden.dk/search/cases`), the cell as a polygon; up to 2 pages of 100 (`boligsiden_max_pages`), paced `pace_boligsiden_s` apart; through the transports | price in kroner, beds (rooms less one), baths, type, floor area, plot, year built, days listed, address with floor and door, photo; kind, rooms, energy label and monthly owner's costs in `extra` | 200 homes a lookup; **150 lookups a day** (`budget_boligsiden`) | as Daft |
+| `boligportal` (`dk`; **to rent only**) | BoligPortal's map API (`POST www.boligportal.dk/api/search/map`, the cell's box): every home's id and point, then their details (`POST /api/listings`) in up to 2 batches of 100 (`boligportal_batch`, `boligportal_max_batches`), paced `pace_boligportal_s` apart; through the transports | rent a month in kroner, beds (whole rooms less one), type, floor area, the date it is free, days listed, street when shown, photo; rooms (`roomShare`), student-only (`student`), parking and new builds tagged; extra costs, deposit, longest lease in `extra` | 200 homes a lookup (the newest); **100 lookups a day** (`budget_boligportal`) | as Daft |
 | `sreality` (`cz` only) | Sreality's website search API (`GET www.sreality.cz/api/v1/estates/search`), plain HTTP, the cell's box as `lat_min`…`lon_max`; one request of up to 300 homes (`sreality_page_size`), a second page for a busier cell (`sreality_max_pages`), paced `pace_s` apart | price in koruna (rents per month), beds (a flat's rooms less one, from its layout: "2+kk"), type, floor area and plot read from the advert's name, address in Czech order, its own coordinates, photo; layout, quarter and district in `extra`. A home placed only at the middle of a quarter or ward is left out (about 1 in 70) | 600 homes a lookup; 300 lookups a day (`budget_sreality`) | HTTP 403 or 429, or an answer that isn't JSON: as Redfin. **No transports, no getting round a refusal** |
 
 Realtor.com and RentCast take a centre and a radius, not a polygon. The radius is the distance
@@ -644,9 +651,12 @@ python -m hah_listings.cli probe sreality --channel rent --max-price 25000 --sav
 
 ## Transports: direct, ProxyEmpire, Firecrawl
 
-`hah_listings/transport.py`. A scraping adapter (Funda so far) fetches through a `Chain` of
-transports, in the order `transports_<source>` gives (`HAH_LISTINGS_TRANSPORTS_FUNDA=direct,proxyempire,firecrawl`);
-a transport without its secret is left out.
+`hah_listings/transport.py`. A scraping adapter (Funda, Daft, PropertyPal, Boligsiden, BoligPortal)
+fetches through a `Chain` of transports, in the order `transports_<source>` gives
+(`HAH_LISTINGS_TRANSPORTS_FUNDA=direct,proxyempire,firecrawl`); a transport without its secret is
+left out. A request may carry a JSON body (a POST: Daft, BoligPortal) and headers of its own
+(PropertyPal's signature); Firecrawl can't send a body, so the POST sources use direct and
+ProxyEmpire only. The four sources added in 0.12.0 share `adapters/chained.py`.
 
 - `direct`: curl_cffi impersonating a browser, one session (cookies kept).
 - `proxyempire`: the same through a residential IP in the source's country (`-country-nl-` in the
@@ -663,12 +673,45 @@ Firecrawl answering 401/402/403 (key, credits) rests it with an ACTION alert.
 | Setting | Default | Meaning |
 |---|---|---|
 | `transports_funda` | `direct,proxyempire,firecrawl` | Funda's order |
+| `transports_daft`, `transports_propertypal`, `transports_boligsiden`, `transports_boligportal` | `direct,proxyempire` | their order (an Irish, UK or Danish IP) |
 | `budget_proxyempire` | 150000 | kB received through ProxyEmpire a day, all sources (alert at 80%) |
 | `budget_firecrawl` | 200 | Firecrawl credits (pages) a day, all sources (alert at 80%) |
 | `firecrawl_max_pages` | 1 | Result pages a lookup fetches through Firecrawl |
 | `firecrawl_timeout_s` | 30 | Firecrawl's own timeout for a page |
 
 `/healthz` lists each scraping source's usable transports (`"transports": {"funda": [...]}`).
+
+## Daft, PropertyPal, Boligsiden, BoligPortal (Ireland, Northern Ireland, Denmark)
+
+From listings 0.12.0 (2026-12-08). Each was behind a bot check for its website's pages, and each
+answered its own front end's or app's JSON API to plain requests from the Mac (curl_cffi as
+Chrome); through ProxyEmpire (Irish, UK, Danish IPs) too. Andrew's rule (2026-12-08): getting
+round a block is a yes as long as it can't harm the source and our own limits are strict and low,
+so that even someone spamming us hands on only a trickle. So each has:
+
+- a hard day budget of lookups (`budget_<source>`: Daft, PropertyPal, Boligsiden 150; BoligPortal
+  100), across all visitors, on top of each visitor's quotas (`session_quota`, `ip_daily_quota`);
+- at most 2 requests a lookup (BoligPortal 3: its map, then up to 2 batches of details), so at
+  most 300 requests a day to any one of them (PropertyPal 150);
+- its own pace (`pace_<source>_s`, 4 s, jittered) between lookups and between a lookup's
+  requests: about 15 requests a minute at the very most;
+- the cache (12 h fresh, 7 days stale), and the usual breaker on a refusal (1 h, 6 h, 24 h).
+
+A spent budget or an open breaker is the usual 503 "can't fetch homes right now"; the app then
+shows its links. What was probed, the fields, the terms and the links that carry an area are in
+docs/DATA-SOURCES.md (Ireland, Northern Ireland, Denmark).
+
+```bash
+python -m hah_listings.cli probe daft --channel rent --save /tmp/daft           # central Dublin
+python -m hah_listings.cli probe propertypal --channel buy                       # central Belfast
+python -m hah_listings.cli probe boligsiden --channel buy                        # inner Copenhagen
+python -m hah_listings.cli probe boligportal --channel rent --transport proxyempire
+```
+
+The probe runs each source's whole lookup for one cell (every request it makes, each answer saved
+as `<source>_<sale|rent>_<n>.json`). Fixtures: `daft_*_dublin.json`, `propertypal_*_belfast.json`,
+`boligsiden_sale_copenhagen.json`, `boligportal_{map,details}_copenhagen.json`, the answers of
+2026-12-08 cut to the fields read and with no sellers, agents or phone numbers.
 
 ## Redfin: what was probed (2026-11-30, from hf1)
 

@@ -89,6 +89,42 @@ class Settings:
     budget_sreality: int = 300
     sreality_page_size: int = 300
     sreality_max_pages: int = 2
+    # The sources added on 2026-12-08 (listings 0.12.0): Daft (Ireland), PropertyPal (Northern Ireland, and
+    # Ireland after Daft), Boligsiden (Denmark, for sale) and BoligPortal (Denmark, to rent). Andrew's rule
+    # for getting round a block: yes, if it can't harm the service and our own limits stay low and strict,
+    # so that even a visitor spamming us hands on no more than a trickle (2026-12-08). So each has a hard
+    # day budget of lookups (cells), at most two upstream requests a lookup (BoligPortal three: its map,
+    # then the homes' details in up to two batches) and its own pace, 4 s (jittered) between lookups and
+    # between a lookup's requests: about 15 requests a minute at the very most, a few hundred a day.
+    # Answers are cached like every source's (cache_fresh_s, cache_stale_s). A spent budget or an open
+    # breaker is the service's usual "can't fetch homes right now" (the app then shows its links).
+    # Daft: the gateway behind its apps, a point and radius around the cell (POST), up to daft_page_size
+    # homes a page; a busier cell is asked for a second page
+    budget_daft: int = 150
+    daft_page_size: int = 50
+    daft_max_pages: int = 2
+    pace_daft_s: float = 4.0
+    transports_daft: tuple[str, ...] = ("direct", "proxyempire")
+    # PropertyPal: the signed API behind its website's map, the cell's box, one request a lookup
+    budget_propertypal: int = 150
+    pace_propertypal_s: float = 4.0
+    # the web client's signing key, when PropertyPal changes the one in adapters/propertypal.py (public: it
+    # is in the site's JavaScript)
+    propertypal_key: str = ""
+    transports_propertypal: tuple[str, ...] = ("direct", "proxyempire")
+    # Boligsiden: its website's search API, the cell as a polygon, up to boligsiden_page_size homes a page
+    budget_boligsiden: int = 150
+    boligsiden_page_size: int = 100
+    boligsiden_max_pages: int = 2
+    pace_boligsiden_s: float = 4.0
+    transports_boligsiden: tuple[str, ...] = ("direct", "proxyempire")
+    # BoligPortal: its website's map search (every home in the box, one request), then the homes'
+    # details in batches of boligportal_batch (POST), at most boligportal_max_batches
+    budget_boligportal: int = 100
+    boligportal_batch: int = 100
+    boligportal_max_batches: int = 2
+    pace_boligportal_s: float = 4.0
+    transports_boligportal: tuple[str, ...] = ("direct", "proxyempire")
     # How a scraped source's pages are fetched, in order (transport.py): direct, proxyempire, firecrawl.
     # A transport without its secret is left out. A refusal rests that transport (breaker steps) and the next is tried.
     transports_funda: tuple[str, ...] = ("direct", "proxyempire", "firecrawl")
@@ -136,6 +172,11 @@ class Settings:
     traveltime_key: str | None = field(default=None, repr=False)
     # Bearer token for the operator's endpoints (/v1/traveltime/*): scripts, not visitors
     admin_token: str | None = field(default=None, repr=False)
+
+    def pace(self, source: str) -> float:
+        """Seconds between calls to a source: its own `pace_<source>_s` where it has one, else pace_s."""
+        own = getattr(self, f"pace_{source}_s", None)
+        return own if isinstance(own, (int, float)) and not isinstance(own, bool) else self.pace_s
 
     def budget(self, source: str) -> tuple[int | None, str]:
         """The request budget for a source and its window ("day" or "month")."""
@@ -185,6 +226,12 @@ class RegionConfig:
     currency: str
     # Redfin's site for the region's country (Canada: redfin.ca; the same search, for sale only)
     redfin_origin: str = "https://www.redfin.com"
+    # Sources that serve one channel only, by name: ("buy",) or ("rent",). A source not named serves both.
+    channels: dict[str, tuple[str, ...]] = field(default_factory=dict)
+
+    def adapters_for(self, channel: str | None) -> list[str]:
+        """The region's sources, in order, that serve this channel (all of them when it is None)."""
+        return [n for n in self.adapters if channel is None or channel in self.channels.get(n, ("buy", "rent"))]
 
 
 REGIONS: dict[str, RegionConfig] = {
@@ -304,6 +351,38 @@ REGIONS: dict[str, RegionConfig] = {
         redfin_market="ontario",
         currency="CAD",
         redfin_origin="https://www.redfin.ca",
+    ),
+    # Ireland: the whole island, as the region's data is (pipeline/hah/regions/ie.py). Daft first (a point
+    # and radius around the cell; homes kept by their own coordinates), PropertyPal when Daft is paused
+    # or spent (adapters/daft.py, adapters/propertypal.py). Prices in euro.
+    "ie": RegionConfig(
+        id="ie",
+        bbox=(-10.7, 51.3, -5.3, 55.5),
+        adapters=["daft", "propertypal"],
+        redfin_market=None,
+        currency="EUR",
+    ),
+    # Northern Ireland and the country just over the border (pipeline/hah/regions/nir.py). PropertyPal,
+    # the one portal with real stock there: its map's box, its homes' own points. Prices in pounds
+    # (a home over the border says euro, and keeps it).
+    "nir": RegionConfig(
+        id="nir",
+        bbox=(-8.3, 53.9, -5.3, 55.4),
+        adapters=["propertypal"],
+        redfin_market=None,
+        currency="GBP",
+    ),
+    # Denmark with Bornholm and Christiansø (the bounds of the ring its data is clipped to: pipeline/hah/regions/dk.py).
+    # Boligsiden for sale (the cell as a polygon), BoligPortal to rent (the cell's box); prices in kroner.
+    # Each source serves one channel (`channels`), so a lookup asks only the one for its channel
+    # (adapters/boligsiden.py, adapters/boligportal.py).
+    "dk": RegionConfig(
+        id="dk",
+        bbox=(7.66, 54.3, 15.59, 58.02),
+        adapters=["boligsiden", "boligportal"],
+        redfin_market=None,
+        currency="DKK",
+        channels={"boligsiden": ("buy",), "boligportal": ("rent",)},
     ),
 }
 

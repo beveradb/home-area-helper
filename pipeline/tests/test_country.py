@@ -78,8 +78,20 @@ def test_zone_data_and_meta():
     meta = index_meta(nations={"ie": ("Ireland", 2)}, indicators=inds, decile_note="Ranked.", coverage_note="Only here.", sources=[])
     assert [i["id"] for i in meta["indicators"]] == ["overall", "crime"] and meta["indicators"][0]["featured"]
     assert meta["nations"] == {"ie": {"name": "Ireland", "zones": 2}}
+    assert all("caution" not in i["words"] for i in meta["indicators"])  # only when an index has one
+    careful = Indicator("overall", "Deprivation", "Index 2022", "What it is.", caution="Counts lone parents. Use it with care.")
+    meta = index_meta(nations={"ie": ("Ireland", 2)}, indicators=[careful], decile_note="", coverage_note="", sources=[])
+    assert meta["indicators"][0]["words"]["caution"] == "Counts lone parents. Use it with care."
     with pytest.raises(ValueError):
         Indicator("wealth", "Wealth", "x", "y")
+
+
+def test_spearman_shares_ranks_between_ties():
+    from hah.zones.index import spearman
+
+    assert spearman({"a": 1, "b": 2, "c": 3}, {"a": 30, "b": 20, "c": 10, "d": 0}) == (pytest.approx(-1.0), 3)
+    rho, n = spearman({"a": 1, "b": 1, "c": 2, "d": 3}, {"a": 1, "b": 2, "c": 3, "d": 4})
+    assert n == 4 and 0.9 < rho < 1
 
 
 def _country(**kw):
@@ -173,3 +185,18 @@ def test_basemap_in_bands(tmp_path, monkeypatch):
     # one file, as before: no `more`
     meta = basemap.build_basemap(out, [10, 55, 25, 69], "se", maxzoom=12)
     assert "more" not in meta and [p.name for p in (out / "basemap").glob("*.pmtiles")] == ["se.pmtiles"]
+
+
+def test_manifest_schema_takes_a_short_caution_on_an_indicator():
+    import jsonschema
+
+    from hah import manifest as manifest_mod
+
+    item = manifest_mod.SCHEMA["properties"]["zones"]["properties"]["indicators"]["items"]
+    ind = {"id": "overall", "label": "Deprivation", "nations": {"ie": "Index"},
+           "words": {"chip": "Deprivation", "levels": [{"value": 0, "label": "Any", "short": "Any"}], "ends": ["a", "b"],
+                     "caution": "Counts lone parents. Use it to understand an area, not to rule people out."}}
+    jsonschema.validate(ind, item)
+    for bad in ("", "x" * 201, 3):
+        with pytest.raises(jsonschema.ValidationError):
+            jsonschema.validate({**ind, "words": {**ind["words"], "caution": bad}}, item)

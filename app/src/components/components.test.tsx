@@ -202,6 +202,33 @@ describe("NeighbourhoodEditor", () => {
     expect(screen.getByText(/Not published for Scotland/)).toBeInTheDocument();
   });
 
+  test("a caution shows under its criterion only while that criterion is in use", async () => {
+    const GB_LEVELS = [
+      { value: 0, label: "Any", short: "Any" },
+      { value: 4, label: "Avoid the worst 30%", short: "Top 70%" },
+      { value: 6, label: "Better half", short: "Top half" },
+      { value: 8, label: "Best 30%", short: "Top 30%" },
+      { value: 10, label: "Best 10%", short: "Top 10%" },
+    ];
+    const u = userEvent.setup();
+    const CAUTION = "This score counts disability among its measures. Use it to understand an area, not to rule people out.";
+    const withCaution = {
+      ...manifest,
+      zones: { ...manifest.zones, indicators: manifest.zones.indicators.map((i) => (i.id === "overall" ? { ...i, words: { chip: "Deprivation", levels: GB_LEVELS, ends: ["Anywhere", "Only the best areas"], caution: CAUTION } } : i)) },
+    } as RegionManifest;
+    render(<NeighbourhoodEditor manifest={withCaution} />);
+    expect(screen.queryByText(CAUTION)).not.toBeInTheDocument();
+    const overall = screen.getByRole("group", { name: "Overall deprivation" });
+    await u.click(within(overall).getByRole("radio", { name: "Better half" }));
+    const note = within(overall).getByText(CAUTION);
+    expect(note).toHaveClass("hint");
+    expect(note).not.toHaveClass("warn"); // a reminder, not an alarm
+    // another criterion in use doesn't bring it with it
+    await u.click(within(overall).getByRole("radio", { name: "Any" }));
+    await u.click(within(screen.getByRole("group", { name: "Crime" })).getByRole("radio", { name: "Better half" }));
+    expect(screen.queryByText(CAUTION)).not.toBeInTheDocument();
+  });
+
   test("no walkability for a region without the data", () => {
     render(<NeighbourhoodEditor manifest={{ ...manifest, walkability: undefined }} />);
     expect(screen.queryByRole("group", { name: "Walkability" })).not.toBeInTheDocument();
@@ -502,6 +529,14 @@ describe("a region with its own words (South Carolina)", () => {
     expect(screen.getByText(/Economic hardship: Ten Census survey measures/)).toBeInTheDocument();
     expect(screen.getByText(/U\.S\. Census Bureau/)).toBeInTheDocument();
     expect(document.body).not.toHaveTextContent(/deprivation|neighbourhood|England/i);
+  });
+
+  test("How this works repeats a measure's caution after its description", () => {
+    const caution = "This score counts disability among its measures. Use it to understand an area, not to rule people out.";
+    const ind = usManifest.zones.indicators[0];
+    const m = { ...usManifest, zones: { ...usManifest.zones, indicators: [{ ...ind, words: { ...ind.words!, caution } }] } } as RegionManifest;
+    render(<InfoSheet manifest={m} onClose={() => undefined} />);
+    expect(screen.getByText(/Economic hardship: Ten Census survey measures/)).toHaveTextContent(/not to rule people out\.$/);
   });
 
   test("the place search says ZIP code, and names the region, when nothing is found", async () => {

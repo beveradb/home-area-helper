@@ -166,3 +166,15 @@ describe("athome.lu (Luxembourg)", () => {
     expect(buy.url.length).toBeLessThan(2800);
   });
 });
+
+describe("Boligsiden (Denmark)", () => {
+  const square: Position[] = [[12.55, 55.68], [12.57, 55.68], [12.57, 55.69], [12.55, 55.69], [12.55, 55.68]];
+  test("the area written out, longitude first, closed; homes for sale only", () => {
+    const [buy] = areaLinks([square], { channel: "buy", propertyType: "any" }, ["boligsiden"]);
+    expect(buy.url.startsWith("https://www.boligsiden.dk/tilsalg?polygon=")).toBe(true);
+    const pts = decodeURIComponent(buy.url.split("polygon=")[1]).split("|").map((p) => p.split(",").map(Number));
+    expect(pts[0]).toEqual(pts[pts.length - 1]);
+    expect(pts).toContainEqual([12.55, 55.68]);
+    expect(areaLinks([square], { channel: "rent", propertyType: "any" }, ["boligsiden"])).toEqual([]);
+  });
+});

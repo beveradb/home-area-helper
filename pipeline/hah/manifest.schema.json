@@ -96,7 +96,8 @@
                     }
                   },
                   "ends": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2},
-                  "scale": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2}
+                  "scale": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 2},
+                  "caution": {"type": "string", "minLength": 1, "maxLength": 200}
                 }
               }
             }

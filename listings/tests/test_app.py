@@ -236,10 +236,13 @@ async def test_build_adapters_builds_what_exists_and_is_enabled_in_the_regions_o
     async with httpx.AsyncClient() as client:
         assert REGIONS["us-sc"].adapters == ["redfin", "realtor", "rentcast"]
         # RentCast declines without its key: it is not built, so /healthz does not list it.
-        assert list(build_adapters(client, Settings())) == ["redfin", "realtor", "funda", "homesnz", "viewau", "oikotie", "homeq", "bienici", "sreality"]
+        assert list(build_adapters(client, Settings())) == ["redfin", "realtor", "funda", "homesnz", "viewau", "oikotie", "homeq", "bienici", "sreality",
+                                                                 "daft", "propertypal", "boligsiden", "boligportal"]
         with_key = build_adapters(client, replace(Settings(), rentcast_key="rc-key"))
-        assert list(with_key) == ["redfin", "realtor", "rentcast", "funda", "homesnz", "viewau", "oikotie", "homeq", "bienici", "sreality"]
-        assert [a.name for a in with_key.values()] == ["redfin", "realtor", "rentcast", "funda", "homesnz", "viewau", "oikotie", "homeq", "bienici", "sreality"]
+        assert list(with_key) == ["redfin", "realtor", "rentcast", "funda", "homesnz", "viewau", "oikotie", "homeq", "bienici", "sreality",
+                                                                 "daft", "propertypal", "boligsiden", "boligportal"]
+        assert [a.name for a in with_key.values()] == ["redfin", "realtor", "rentcast", "funda", "homesnz", "viewau", "oikotie", "homeq", "bienici", "sreality",
+                                                                 "daft", "propertypal", "boligsiden", "boligportal"]
         # A module that does not exist is skipped; a name listed twice is built once.
         regions = {"x": RegionConfig("x", (0, 0, 1, 1), ["nosuch", "rentcast", "redfin", "redfin"], None, "USD")}
         assert list(build_adapters(client, Settings(), regions)) == ["redfin"]
@@ -253,14 +256,17 @@ def test_real_wiring_and_module_level_app(tmp_path, monkeypatch):
     app = app_module.app
     assert app_module.app is app
     deps = app.state.deps
-    assert list(deps.adapters) == ["redfin", "realtor", "funda", "homesnz", "viewau", "oikotie", "homeq", "bienici", "sreality"] and deps.settings.db.endswith("listings.sqlite")
+    assert list(deps.adapters) == ["redfin", "realtor", "funda", "homesnz", "viewau", "oikotie", "homeq", "bienici", "sreality", "daft", "propertypal",
+                                  "boligsiden", "boligportal"] and deps.settings.db.endswith("listings.sqlite")
     with TestClient(app) as client:  # runs startup and shutdown
-        assert health(client.get("/healthz")) == {"ok": True, "sources": {"redfin": "ok", "realtor": "ok", "funda": "ok", "homesnz": "ok", "viewau": "ok", "oikotie": "ok", "homeq": "ok", "bienici": "ok", "sreality": "ok"}}
+        assert health(client.get("/healthz")) == {"ok": True, "sources": {"redfin": "ok", "realtor": "ok", "funda": "ok", "homesnz": "ok", "viewau": "ok", "oikotie": "ok", "homeq": "ok", "bienici": "ok", "sreality": "ok", "daft": "ok",
+                                                                  "propertypal": "ok", "boligsiden": "ok", "boligportal": "ok"}}
         # Funda's transports share the service's breakers: one resting isn't listed as usable
-        assert client.get("/healthz").json()["transports"] == {"funda": ["direct"]}
+        assert client.get("/healthz").json()["transports"] == {
+            "funda": ["direct"], "daft": ["direct"], "propertypal": ["direct"], "boligsiden": ["direct"], "boligportal": ["direct"]}
         assert deps.adapters["funda"].chain.limits is deps.limits
         deps.limits.record_block("funda@direct")
-        assert client.get("/healthz").json()["transports"] == {"funda": []}
+        assert client.get("/healthz").json()["transports"]["funda"] == []
         token = client.post("/v1/session", json={"turnstileToken": "dev"}).json()["token"]
         r = client.post("/v1/listings", json={**BODY, "region": "gb"}, headers={"Authorization": f"Bearer {token}"})
         assert r.status_code == 404
@@ -291,7 +297,8 @@ def test_alerts_go_to_ntfy_from_the_real_wiring(tmp_path, monkeypatch):
     realtor = respx.post("https://www.realtor.com/frontdoor/graphql").respond(403, text="denied")
     rentcast = respx.get("https://api.rentcast.io/v1/listings/sale").respond(429, text="slow down")
     client = TestClient(create_app(), headers=IP)
-    assert health(client.get("/healthz")) == {"ok": True, "sources": {"redfin": "ok", "realtor": "ok", "rentcast": "ok", "funda": "ok", "homesnz": "ok", "viewau": "ok", "oikotie": "ok", "homeq": "ok", "bienici": "ok", "sreality": "ok"}}
+    assert health(client.get("/healthz")) == {"ok": True, "sources": {"redfin": "ok", "realtor": "ok", "rentcast": "ok", "funda": "ok", "homesnz": "ok", "viewau": "ok", "oikotie": "ok", "homeq": "ok", "bienici": "ok", "sreality": "ok", "daft": "ok",
+                                                                  "propertypal": "ok", "boligsiden": "ok", "boligportal": "ok"}}
     r = client.post("/v1/listings", json=BODY, headers=auth(client))
     # Each source in the region's order, once, and no further.
     assert r.status_code == 503 and (redfin.call_count, realtor.call_count, rentcast.call_count) == (1, 1, 1)
@@ -302,7 +309,8 @@ def test_alerts_go_to_ntfy_from_the_real_wiring(tmp_path, monkeypatch):
     assert all("rc-wiring-key" not in c.request.content.decode() for c in ntfy.calls)
     # every US source is paused; Funda (the Netherlands) is still there, so the service is still of use
     assert health(client.get("/healthz")) == {
-        "ok": True, "sources": {"redfin": "open", "realtor": "open", "rentcast": "open", "funda": "ok", "homesnz": "ok", "viewau": "ok", "oikotie": "ok", "homeq": "ok", "bienici": "ok", "sreality": "ok"},
+        "ok": True, "sources": {"redfin": "open", "realtor": "open", "rentcast": "open", "funda": "ok", "homesnz": "ok", "viewau": "ok", "oikotie": "ok", "homeq": "ok", "bienici": "ok", "sreality": "ok",
+                   "daft": "ok", "propertypal": "ok", "boligsiden": "ok", "boligportal": "ok"},
     }
 
 
@@ -322,7 +330,8 @@ def test_real_wiring_falls_through_to_the_next_source(tmp_path, monkeypatch):
     assert body["attribution"] == {"text": "Listings via Realtor.com", "url": "https://www.realtor.com"}
     assert len(body["listings"]) == 5 and all(h["id"].startswith("realtor:") for h in body["listings"])
     assert "photo" in body["fields"] and "remarks" in body["fields"]
-    assert health(client.get("/healthz")) == {"ok": True, "sources": {"redfin": "open", "realtor": "ok", "funda": "ok", "homesnz": "ok", "viewau": "ok", "oikotie": "ok", "homeq": "ok", "bienici": "ok", "sreality": "ok"}}
+    assert health(client.get("/healthz")) == {"ok": True, "sources": {"redfin": "open", "realtor": "ok", "funda": "ok", "homesnz": "ok", "viewau": "ok", "oikotie": "ok", "homeq": "ok", "bienici": "ok", "sreality": "ok", "daft": "ok",
+                                                                  "propertypal": "ok", "boligsiden": "ok", "boligportal": "ok"}}
 
 
 # Rate limits and load

@@ -107,9 +107,14 @@ class Limits:
         return max(0.0, self._next_at.get(source, 0.0) - self.clock())
 
     def mark_called(self, source: str) -> None:
-        """A call is going now: the next one waits pace_s (jittered)."""
-        gap = max(0.0, self.s.pace_s + self.rng(-self.s.pace_jitter_s, self.s.pace_jitter_s))
+        """A call is going now: the next one waits the source's pace (pace_s, or its own pace_<source>_s; jittered)."""
+        gap = max(0.0, self.s.pace(source) + self.rng(-self.s.pace_jitter_s, self.s.pace_jitter_s))
         self._next_at[source] = max(self.clock(), self._next_at.get(source, 0.0)) + gap
+
+    def mark_done(self, source: str) -> None:
+        """A lookup's requests are over: the next call waits a full pace from now (at least)."""
+        gap = max(0.0, self.s.pace(source) + self.rng(-self.s.pace_jitter_s, self.s.pace_jitter_s))
+        self._next_at[source] = max(self._next_at.get(source, 0.0), self.clock() + gap)
 
     async def pace(self, source: str) -> None:
         """Wait so that calls to one source are at least pace_s (jittered) apart."""

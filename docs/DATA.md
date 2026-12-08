@@ -870,15 +870,15 @@ commute across the border (`pipeline/hah/regions/ie.py`). Roads, places, walkabi
 cover Northern Ireland too; the neighbourhood measure covers the Republic only, and the app says
 so (`coverageNote`). Kilometres; "Northern Ireland" is among the region's country names.
 
-- **Zones:** 18,899 of the 18,919 Census 2022 Small Areas (about 270 people each; the other 20
-  are halls of residence and institutions with too few people for a rate), on Tailte Éireann's
-  generalised 20 m boundaries (CC BY 4.0). Three indicators, all featured: homearea.info's own
-  "Economic hardship" index from the CSO's Small Area Population Statistics (CC BY 4.0; five
-  rates, equal weights: unemployment, early school leaving, no degree, semi-skilled and
-  unskilled work, council renting), `education` and `employment`. Ranked into tenths among
-  Ireland's Small Areas, 10 the least hardship. Its Spearman correlation with the Pobal HP
-  index 2022, which is not published here, is 0.916 (`DATA-SOURCES.md`, Ireland). Each area
-  carries its Electoral Division's name.
+- **Zones** (since 2026-12-08, Andrew's call: the published index): all 18,919 Census 2022 Small
+  Areas (about 270 people each), on Tailte Éireann's generalised 20 m boundaries (CC BY 4.0).
+  Three indicators, all featured: `overall` "Deprivation", the Pobal HP Deprivation Index 2022
+  (its relative score ranked into tenths among the Small Areas, 10 the most affluent), with a
+  caution (it counts lone parents and age dependency); `education` and `employment` from the
+  CSO's Small Area Population Statistics (CC BY 4.0; 18,887 and 18,906 areas: the rest are halls
+  of residence and institutions with too few people for a rate). Pobal's Small Area layer states
+  no licence (`DATA-SOURCES.md`, Ireland). The first build (2026-12-08) had an own index in
+  `overall` instead (0.916 with Pobal's score). Each area carries its Electoral Division's name.
 - **Roads, places, walkability, addresses:** Geofabrik `europe/ireland-and-northern-ireland`
   (420 MB), speed profile `ie` (untuned). Admin levels 2, 4 and 6: the county is shown after a
   place name ("County Meath"); a place in the north shows none. No address register: OSM only.
@@ -893,7 +893,8 @@ so (`coverageNote`). Kilometres; "Northern Ireland" is among the region's countr
 
 13,780 files, about 460 MB with the basemap.
 
-- Zones: `zones.pmtiles` 12.7 MB (18,899 areas, 3 indicators).
+- Zones: `zones.pmtiles` 12.7 MB (18,899 areas, 3 indicators; with Pobal's index, a zones-only
+  build of 2026-12-08: 18,919 areas).
 - Roads 174 MB: walk 81 MB (2,790 tiles, 2.8M nodes), cycle 67 MB (750 tiles, 2.4M nodes), drive
   26 MB (206 tiles, 0.9M nodes).
 - Search index 93 MB: 474,407 addresses on 74,801 street rows (largest address shard
@@ -905,13 +906,15 @@ so (`coverageNote`). Kilometres; "Northern Ireland" is among the region's countr
 
 ### Spot checks (2026-12-08)
 
-The overall tenths of the Small Areas in an Electoral Division (10 is the least hardship):
+The overall tenths of the Small Areas in an Electoral Division, on Pobal's index (10 is the most
+affluent; the first build's own index in brackets):
 
-- Foxrock-Carrickmines (Dublin): 18 of 20 areas are 10. Blackrock-Carysfort: 16 of 20 are 10.
-- Ballymun B (Dublin): 13 of 15 are 1, the other two 2. Priorswood B (Darndale): all 7 are 1.
-- Knocknaheeny (Cork): 11 of 13 are 1.
-- Tallaght-Jobstown: 21 areas at 1 but the rest spread up to 9 (the division also holds newer
-  estates): the Electoral Division's name on a zone is not the zone.
+- Foxrock-Carrickmines (Dublin): 6 of 20 areas are 10 and 10 are 9 (own index: 18 of 20 at 10).
+  Blackrock-Carysfort: 10 of 20 are 10, 6 are 9 (16 of 20 at 10).
+- Ballymun B (Dublin): 12 of 15 are 1 (13). Priorswood B (Darndale): all 7 are 1 (all 7).
+- Knocknaheeny (Cork): 11 of 13 are 1 (11).
+- Tallaght-Jobstown: 21 of 56 areas at 1 and the rest spread up to 9 (the division also holds
+  newer estates): the Electoral Division's name on a zone is not the zone.
 
 ## Northern Ireland (`nir`)
 
@@ -1086,16 +1089,17 @@ The six states, the Northern Territory and the ACT as one region, in a box
 Torres Strait islands. Lord Howe, Norfolk, Christmas and the Cocos Islands are outside it.
 Kilometres. The region has no single time zone (`timezone=None`).
 
-- **Zones:** 59,295 of the 61,845 Statistical Areas Level 1 of the 2021 Census (ABS, CC BY 4.0;
-  about 400 people each; the rest have too few people, too few of the measures or no score
-  from the ABS, or are in the other territories). Four indicators: `overall` "Economic
-  hardship", homearea.info's own index of six measures from the Census 2021 DataPack (ABS, CC
-  BY 4.0: household income, low incomes, unemployment, schooling, degrees and access to a car),
-  `education` (SEIFA 2021's Index of Education and Occupation, its deciles as published) and
-  `income` (median weekly household income), all three featured, and `employment` (the
-  unemployment rate). Ranked among Australia's SA1s, 10 the least hardship. The index correlates
-  0.90 (Spearman) with SEIFA's IRSAD score, which is not used itself. An SA1 has no name, so
-  each area carries its SA2's.
+- **Zones** (since 2026-12-08, Andrew's call: the published index): 59,408 of the 61,845
+  Statistical Areas Level 1 of the 2021 Census (ABS, CC BY 4.0; about 400 people each): every
+  SA1 the ABS scored on a SEIFA index, less the other territories. Four indicators: `overall`
+  "Socio-economic disadvantage", SEIFA 2021's Index of Relative Socio-economic Disadvantage
+  (IRSD; 59,268 SA1s), its national deciles as published, with a caution (it counts disability,
+  one-parent families, separation and divorce, and poor English); `education` (SEIFA 2021's
+  Index of Education and Occupation, its deciles as published) and `income` (median weekly
+  household income from the Census DataPack), all three featured, and `employment` (the
+  unemployment rate). 10 is the least disadvantaged tenth. IRSAD and IER are not used
+  (`DATA-SOURCES.md`, Australia). The first build (2026-12-08) had an own index in `overall`
+  instead (0.89 with the IRSD). An SA1 has no name, so each area carries its SA2's.
 - **Roads, places, walkability:** Geofabrik `australia-oceania/australia` (981 MB), speed
   profile `au` (motorways 110, open roads 100, built-up 50; untuned). Admin levels 2, 4 and 6:
   the state or territory is shown after a place name, in full. The manifest's country names
@@ -1120,7 +1124,8 @@ Kilometres. The region has no single time zone (`timezone=None`).
 
 106,853 files, about 1.8 GB on disk with the basemap.
 
-- Zones: `zones.pmtiles` 46.2 MB (59,295 areas, 4 indicators).
+- Zones: `zones.pmtiles` 46.2 MB (59,295 areas, 4 indicators; with SEIFA's IRSD, a zones-only
+  build of 2026-12-08: 46.5 MB, 59,408 areas).
 - Roads 511 MB of tiles (694 MB on disk): walk 259 MB (55,317 tiles, 8.5M nodes), cycle 192 MB
   (18,623 tiles, 6.8M nodes), drive 60 MB (4,482 tiles, 2.1M nodes).
 - Search index 526 MB on disk: 4,323,432 addresses from OpenStreetMap and 10,522,388 G-NAF
@@ -1135,16 +1140,17 @@ Kilometres. The region has no single time zone (`timezone=None`).
 
 ### Spot checks (2026-12-08)
 
-The mean tenth of an SA2's SA1s, as overall / education / income / employment (10 is the least
-hardship):
+The mean tenth of an SA2's SA1s, as overall (SEIFA's IRSD) / education / income / employment
+(10 is the least disadvantaged; the first build's own index in brackets):
 
-- Mosman South (Sydney): 9.6 / 10.0 / 9.1 / 7.1. Toorak (Melbourne): 9.5 / 10.0 / 8.9 / 6.6.
-  Cottesloe (Perth): 9.8 / 10.0 / 9.7 / 6.8.
-- Elizabeth (Adelaide): 1.0 / 1.0 / 1.2 / 1.1. Logan Central (Brisbane): 1.2 / 1.0 / 1.6 / 1.3.
-  Broadmeadows (Melbourne): 1.8 / 2.3 / 2.1 / 1.4. Bridgewater-Gagebrook (Hobart): 1.5 overall.
-- The middle: Penrith 3.2 / 4.0 / 3.6 / 4.3; Launceston 5.2 / 7.7 / 4.5 / 4.4.
-- The caveat shows in the data: Newtown (Sydney) is 6.9 / 9.9 / 8.0 / 6.5. Few cars pulls the
-  inner city's overall figure below its education and income.
+- Mosman South (Sydney): 9.4 (9.6) / 10.0 / 9.1 / 7.1. Toorak (Melbourne): 9.4 (9.5) / 10.0 /
+  8.9 / 6.6. Cottesloe (Perth): 9.7 (9.8) / 10.0 / 9.7 / 6.8.
+- Elizabeth (Adelaide): 1.0 (1.0) / 1.0 / 1.2 / 1.1. Logan Central (Brisbane): 1.0 (1.2) / 1.0 /
+  1.6 / 1.3. Broadmeadows (Melbourne): 1.1 (1.8) / 2.3 / 2.1 / 1.4. Bridgewater-Gagebrook
+  (Hobart): 1.7 (1.5) / 1.3 / 1.7 / 2.0.
+- The middle: Penrith 3.1 (3.2) / 4.0 / 3.6 / 4.3; Launceston 5.6 (5.2) / 7.7 / 4.5 / 4.4.
+- Newtown (Sydney) is 7.7 (6.9) / 9.9 / 8.0 / 6.5: the IRSD doesn't count cars, which pulled
+  the own index's inner-city figure down.
 
 ## Finland (`fi`)
 
@@ -1473,19 +1479,19 @@ single time zone (`timezone=None`: north-west Ontario is on Central time). In th
 Canadian time offers a Canadian province first and Ontario's row carries Canada's flag; the
 overview map has no shape for provinces yet.
 
-- **Zones:** 19,732 of Ontario's 20,468 dissemination areas of the 2021 Census (about 400 to 700
-  people each; the rest have under 100 people or no published income figures, and 12 scored
-  areas have no polygon). Four indicators: `overall` "Economic hardship", homearea.info's own
-  index of six measures from the Census Profile (Statistics Canada Open Licence: household
-  income, low incomes, unemployment, schooling, core housing need and homes needing major
-  repairs), `income` (median after-tax household income in 2020) and `education` (certificates,
-  diplomas and degrees of people aged 25 to 64), all three featured, and `employment` (the
-  unemployment rate). Ranked among Ontario's areas, 10 the least hardship. The Canadian Index of
-  Multiple Deprivation is not used (protected characteristics inside each of its dimensions);
-  our index correlates 0.75 (Spearman) with its situational vulnerability score and 0.32 with
-  economic dependency. The shapes are the 2021 dissemination area polygons carried in that
-  index's geodatabase (Open Government Licence – Canada). An area has no name, so each is
-  called by its number and census division.
+- **Zones** (since 2026-12-08, Andrew's call: the published index): 20,159 of Ontario's 20,468
+  dissemination areas of the 2021 Census (about 400 to 700 people each): those with a polygon
+  in the CIMD's file (18 more have Census figures and none). Seven indicators. Statistics
+  Canada's Canadian Index of Multiple Deprivation 2021 (Open Government Licence – Canada), from
+  its Ontario layer, each score ranked into tenths among Ontario's areas (10 the least
+  deprived), each with a caution naming its protected ingredients: `vulnerability` (situational
+  vulnerability, featured), `dependency`, `instability` (residential) and `ethnocultural`
+  (ethno-cultural composition). From the Census Profile (Statistics Canada Open Licence):
+  `income` (median after-tax household income in 2020) and `education` (certificates, diplomas
+  and degrees of people aged 25 to 64), featured, and `employment` (the unemployment rate). The
+  first build (2026-12-08) had an own index in `overall` instead. The shapes are the 2021
+  dissemination area polygons carried in the CIMD's geodatabase. An area has no name, so each
+  is called by its number and census division.
 - **Roads, places, walkability:** Geofabrik `north-america/canada/ontario` (1.02 GB), speed
   profile `ca` (motorways 100, open roads 80, built-up 50; untuned). Admin levels 4, 6 and 8: a
   place shows its municipality or county ("The Annex, near Toronto"), not the province
@@ -1513,7 +1519,8 @@ overview map has no shape for provinces yet.
 
 32,972 files, about 1.1 GB on disk with the basemap.
 
-- Zones: `zones.pmtiles` 17.8 MB (19,732 areas, 4 indicators).
+- Zones: `zones.pmtiles` 17.8 MB (19,732 areas, 4 indicators; with the CIMD, a zones-only build
+  of 2026-12-08: 20,159 areas, 7 indicators).
 - Roads 182 MB of tiles (211 MB on disk): walk 97 MB (11,066 tiles, 3,119,457 nodes), cycle
   63 MB (3,330 tiles, 2,150,993 nodes), drive 23 MB (907 tiles, 766,483 nodes).
 - Search index 282 MB on disk: 2,484,304 addresses on 205,300 street rows (4,135,155 register
@@ -1540,4 +1547,64 @@ least hardship), with the median after-tax household income, from the zones buil
   2, $30,200. Student areas rank as high hardship, as in every other region.
 - By census division, the mean overall tenth: Halton 7.8, Ottawa 6.7, Durham 6.6 and York 6.5
   at the top; Manitoulin 2.5, Timiskaming 3.3 and Sudbury district 3.6 at the bottom; Toronto 4.7.
+- With the CIMD (zones-only build of 2026-12-08), the mean situational vulnerability tenth by
+  census division: Halton 7.9, York 7.6, Prince Edward 7.3 and Peel 6.3 at the top; Kenora 1.7,
+  Sudbury district 1.9, Cochrane 2.0 and Rainy River 2.1 at the bottom; Toronto 6.0. Toronto's
+  other dimensions: economic dependency 5.6, residential instability 4.5, ethno-cultural
+  composition 3.1 (Manitoulin's 9.4: the dimension measures immigration and language, not
+  hardship). The per-area figures above are the first build's own index.
 - The held-out municipalities, Peterborough and Chatsworth, were not looked up.
+
+## Denmark (`dk`)
+
+The whole country with Bornholm and Christiansø, clipped to a ring of the country plus 25 km
+(`[7.66, 54.3, 15.59, 58.02]`; `pipeline/hah/regions/dk.py`). The ring keeps the Øresund's
+Swedish shore and the German border strip, without a neighbourhood figure. Greenland and the
+Faroe Islands are not part of it. Kilometres. Pipeline built 2026-12-08 (zones only so far; the
+heavy steps are the lead's).
+
+- **Zones:** all 2,094 of DAGI's parishes (sogne), from Datafordeleren (needs
+  `DATAFORDELER_API_KEY`). Three indicators from Statistics Denmark's StatBank (CC BY 4.0, own
+  calculations): `overall` "Work and education" (homearea.info's own index: unemployment and
+  education, equal weights; no income, which Denmark doesn't publish below its 98
+  municipalities), `education` (both featured) and `employment`. Ranked among Denmark's
+  parishes, 10 the best conditions; each tenth has 209 or 210. Parishes run from 22 to 39,481
+  adults (median 913): small in the countryside, coarse in the cities. Small parishes' rates are
+  pulled towards the national rate. 14 parishes StatBank still counts are added into the 6
+  merged parishes DAGI has now. Each parish is named "<navn> Sogn".
+- **Roads, places, walkability:** Geofabrik `europe/denmark` (499 MB), speed profile `dk` (50 in
+  town, 80 outside, 130 on motorways; untuned). Admin levels 2, 4 and 7: the municipality
+  (kommune) is shown after a place name. Language `da`: the number after the street, streets
+  written as one word ("Nørrebrogade").
+- **Addresses:** DAR, the national register (CC BY 4.0), joined from Datafordeleren's Husnummer
+  and Adressepunkt by `pipeline/scripts/make_dar_csv.py`: 2,619,212 house numbers with their
+  points (131 MB). Postcodes 6760 (Ribe) and 7800 (Skive) are held out for the search answer key
+  (21,102 rows; 2,598,110 indexed). OpenStreetMap carries the same addresses.
+- **Postcodes:** 1,089 four-digit codes, written before the post town ("8000 Aarhus C"), each at
+  the middle of its addresses in DAR.
+- **Timetables:** Rejseplanen's national feed (CC BY 4.0): DSB, the metro, the light rails,
+  Movia, Midttrafik, FynBus, NT, Sydtrafik, BAT, ferries. FlixBus has no Danish feed.
+- **Homes:** on the map through the listings service: Boligsiden to buy, BoligPortal to rent. No
+  link template yet.
+
+### Outputs (`pipeline/out/dk`, zones build of 2026-12-08)
+
+- Zones: `zones.pmtiles` 6.9 MB (2,094 parishes, 3 indicators).
+- The rest waits for the full build.
+
+### Spot checks (2026-12-08)
+
+Tenths, 10 the best conditions (overall / education / employment), with unemployment, primary
+school only and higher education among adults:
+
+- Gellerup (Aarhus) 1 / 3 / 1 (6.7%, 34%, 30%); Vollsmose (Odense) 1 / 1 / 1 (5.6%, 42%, 23%);
+  Tingbjerg (Copenhagen) 1 / 6 / 1 (5.1%, 31%, 35%).
+- Rungsted 10 / 10 / 10 (1.0%, 15%, 60%); Søllerød 10 / 10 / 9; Hellerup (Gentofte) 10 / 10 / 5.
+- Copenhagen's Vor Frue (the old town, 7779) 4 / 10 / 1: highly educated, 4.2% unemployed. City
+  parishes are educated with more unemployment, rural ones the reverse: the two domains hardly
+  correlate across parishes (0.03), which is why each is its own filter.
+- Skagen 1 / 3 / 1 (3.5% unemployed on 1 January: fishing and summer work). Rønne (Bornholm)
+  5 / 4 / 6; Ribe Domsogn 9 / 7 / 10; Christiansø (71 adults) 4 / 9 / 2.
+- Added up to municipalities (weighted by adults), the overall score correlates 0.76 (Spearman
+  0.84) with average disposable income and −0.56 (−0.62) with the share at risk of poverty, both
+  2024 (`zones.dk.compare_with_income`).

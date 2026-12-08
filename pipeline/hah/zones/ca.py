@@ -1,61 +1,45 @@
-"""Canada's neighbourhood measure, for any province: homearea.info's own economic-hardship index
-for the 2021 Census's dissemination areas (DAs: 400 to 700 people each), with three single
-measures beside it. A province's region (``regions/ca_province.py``) asks for its own province by
-Statistics Canada's code (``pruid``: "35" Ontario, "24" Quebec, "59" British Columbia...).
+"""Canada's neighbourhood measure, for any province: Statistics Canada's Canadian Index of
+Multiple Deprivation 2021 (CIMD) for the 2021 Census's dissemination areas (DAs: 400 to 700
+people each), with three Census figures beside it. A province's region
+(``regions/ca_province.py``) asks for its own province by Statistics Canada's code (``pruid``:
+"35" Ontario, "24" Quebec, "59" British Columbia...).
 
-Why our own (decided by the lead session, 2026-12-08; for the owner to check): the published
-index is Statistics Canada's Canadian Index of Multiple Deprivation 2021 (CIMD). It has no overall
-score, and each of its four dimensions is one principal-component score with protected
-characteristics inside it that can't be taken out: residential instability (married or
-common-law, living alone), economic dependency (aged 65 and over, the dependency ratio),
-ethno-cultural composition (foreign-born, visible minority, language, recent immigrants) and
-situational vulnerability (Indigenous identity, single-parent families). Like ``acs.py`` for the
-US and ``au.py`` for Australia, this is **our index: never call it the CIMD.**
+**The CIMD** (Andrew, 2026-12-08: use the published index; what goes into it is the publisher's
+call). It replaces homearea.info's own economic-hardship index, used overnight on 2026-12-08
+because each CIMD dimension has protected characteristics among its ingredients. The CIMD has
+**no overall score**: four dimensions, each one principal-component score per DA, published as
+scores and quintiles (higher score, higher quintile: more deprived). Each is an indicator here:
 
-**Overall ("Economic hardship")**, from the 2021 Census Profile at DA level (Statistics Canada
-Open Licence), read through the keyless Census Profile web service. Six measures (``MEASURES``),
-none a protected characteristic:
+- ``vulnerability``: situational vulnerability (featured);
+- ``dependency``: economic dependency;
+- ``instability``: residential instability;
+- ``ethnocultural``: ethno-cultural composition.
 
-- median after-tax income of households in 2020 (its logarithm);
-- people in low income by the after-tax low-income measure (LIM-AT), per cent;
-- unemployment, of the labour force;
-- people aged 25 to 64 with no certificate, diploma or degree, of that age group (25 to 64 and
-  not 15 and over: older people left school earlier, so the wider group follows age);
-- households in core housing need, of the owner and tenant households assessed;
-- dwellings needing major repairs, of occupied dwellings.
+They are read from the CIMD's **regional** layer for the province (``REGIONAL_LAYERS``: Ontario,
+Quebec and British Columbia have their own; the Atlantic provinces and the Prairies share one),
+which Statistics Canada computed for comparing areas within that region, and each score is
+ranked **among the province's own DAs** into tenths, 10 the least deprived (``index.deciles``,
+as other published scores are). Each dimension carries a short caution (``Indicator.caution``)
+naming its protected ingredients, shown beside the filter while it is in use.
 
-A rate whose denominator is under ``MIN_DENOMINATOR`` is missing, not zero. Each measure is clipped
-to its 1st-99th percentile, standardised **within the province**, turned so that higher is better
-off and averaged with equal weights (``index.combine``) for DAs with at least ``MIN_POP`` people,
-``MIN_MEASURES`` of the six, and one of the two income measures among them (Statistics Canada
-publishes no income figures for the smallest DAs: a hardship score without any would be
-schooling and housing alone). The score is ranked **among the province's own DAs** into tenths,
-as each US state is ranked within itself: **10 = least hardship**.
+The other indicators, clean single measures from the 2021 Census Profile at DA level (Statistics
+Canada Open Licence; the keyless Census Profile web service), each ranked within the province,
+for DAs with at least ``MIN_POP`` people:
 
-Left out on purpose: everything the Profile has on age, family and household type, marital
-status, Indigenous identity, visible minority, immigration, birthplace, language, religion and
-disability. Also left out: government transfers (mostly pensions and child benefits: age and
-family by proxy), crowding (persons per room follows family size, as in Australia) and tenure.
-What the measures can't avoid: 2020 incomes were lifted at the bottom by pandemic benefits and
-the labour figures are May 2021's; counts in the Profile are randomly rounded to 5, and the last
-four measures come from the long form, a 25% sample, so one small DA's rank is rough.
-
-**Validation** (``correlation_with_cimd``; validation only, the CIMD is not shipped): Spearman
-correlation of our score with the CIMD's national scores over Ontario's DAs that have both,
-our score turned round (the CIMD's rise with deprivation): **0.75 against situational
-vulnerability** and **0.32 against economic dependency** (19,732 DAs; measured 2026-12-08. Each
-measure alone against situational vulnerability: no certificate 0.73, income 0.64, major repairs
-0.55, low income 0.54, core housing need 0.37, unemployment 0.31). The rest of situational
-vulnerability is what this index leaves out (Indigenous identity, single-parent families) and
-dwelling values; economic dependency is mostly age (people aged 65 and over, the dependency
-ratio). The US index got 0.85 against CDC SVI theme 1, Australia's 0.90 against IRSAD.
-
-The other indicators, each ranked within the province:
-
-- ``income``: median after-tax household income.
+- ``income``: median after-tax household income in 2020 (featured);
 - ``education``: people aged 25 to 64 with no certificate, diploma or degree, and those with a
-  postsecondary one, combined with equal weights.
+  postsecondary one, combined with equal weights (featured);
 - ``employment``: the unemployment rate, 10 the lowest.
+
+A rate whose denominator is under ``MIN_DENOMINATOR`` is missing, not zero. Counts in the Profile
+are randomly rounded to 5, and the education and labour figures come from the long form (a 25%
+sample), so one small DA's rank is rough.
+
+**Validation** (Ontario's regional layer, 20,159 DAs; measured 2026-12-08): Spearman of each
+dimension's score with median after-tax household income: situational vulnerability -0.62,
+residential instability -0.73, economic dependency -0.35, ethno-cultural composition 0.16. With
+the old own index (turned round; 19,732 DAs): 0.70, 0.65, 0.28, 0.10. Each dimension's score and
+its published quintile: 0.98.
 
 No national small-area crime or health figures exist (crime is per police service).
 
@@ -64,11 +48,9 @@ geodatabase on the federal geospatial platform (Open Government Licence - Canada
 Canada's own boundary file (``lda_000b21a_e.zip`` on www12.statcan.gc.ca) answers scripts with a
 browser challenge (403, tried 2026-12-08 with this pipeline's User-Agent), and its ArcGIS layer
 timed out on every query. The geodatabase has the DAs the CIMD scored: every province's DAs but
-those with fewer than 40 people or suppressed figures (and no territory), so a few DAs we score
-have no polygon (``build_zones`` logs how many; Ontario: 20,159 polygons for 20,468 DAs, and 12
-of the 19,744 DAs we score, 9,526 people, have none). DAs
-have no names: a zone is called by its number and its census division ("Dissemination area
-35204831, Waterloo").
+those with fewer than 40 people or suppressed figures (and no territory), so a few DAs with
+Census figures have no polygon (``build_zones`` logs how many). DAs have no names: a zone is
+called by its number and its census division ("Dissemination area 35204831, Waterloo").
 """
 
 from __future__ import annotations
@@ -76,7 +58,6 @@ from __future__ import annotations
 import csv
 import json
 import logging
-import math
 import re
 import subprocess
 from collections.abc import Callable, Iterable, Iterator
@@ -85,7 +66,7 @@ from pathlib import Path
 import requests
 
 from ..sources import USER_AGENT, Source, cache_dir, fetch
-from .index import HARDSHIP_LEVELS, INCOME_LEVELS, Indicator, combine, deciles, index_meta, number, write_zones, zone_data
+from .index import HARDSHIP_LEVELS, INCOME_LEVELS, Indicator, combine, deciles, index_meta, number, spearman, write_zones, zone_data
 
 log = logging.getLogger(__name__)
 
@@ -134,23 +115,38 @@ CIMD = Source(
     attribution="Statistics Canada, The Canadian Index of Multiple Deprivation, 2021 (catalogue no. 45-20-0001): "
                 "its dissemination area boundaries (2021 Census cartographic boundary file)",
 )
-CIMD_LAYER = "multiple_deprivation_can_DA"
+CIMD_LAYER = "multiple_deprivation_can_DA"  # the national layer: its polygons are the boundaries
+#: the CIMD's regional layer for each province (Statistics Canada computed the index again for each region)
+REGIONAL_LAYERS = {"10": "atl", "11": "atl", "12": "atl", "13": "atl", "24": "qc", "35": "on", "46": "prairies",
+                   "47": "prairies", "48": "prairies", "59": "bc"}
+#: our indicator -> the CIMD's field stem (``<stem>_S`` the score, ``<stem>_Q`` the quintile)
+DIMENSIONS = {"vulnerability": "Situational_vulnerability", "dependency": "Economic_dependency",
+              "instability": "Residential_instability", "ethnocultural": "Ethno_cultural_composition"}
+CIMD_URL = "https://www150.statcan.gc.ca/n1/en/catalogue/45200001"
 
-MIN_POP, MIN_DENOMINATOR, MIN_MEASURES = 100, 30, 4
-#: the overall index's measures: name -> whether higher means better off
-MEASURES: dict[str, bool] = {"income": True, "low_income": False, "unemployment": False, "no_certificate": False,
-                             "core_need": False, "major_repairs": False}
-INCOME_MEASURES = ("income", "low_income")
+MIN_POP, MIN_DENOMINATOR = 100, 30
+
+CAUTIONS = {
+    "vulnerability": "This score counts Indigenous identity and single-parent families among its measures. Use it to "
+                     "understand an area, not to rule people out.",
+    "dependency": "This score counts age (people aged 65 and over, and children and older people for each adult of "
+                  "working age) among its measures. Use it to understand an area, not to rule people out.",
+    "instability": "This score counts people living alone and people not married or living common-law among its "
+                   "measures. Use it to understand an area, not to rule people out.",
+    "ethnocultural": "This score is made mostly from immigration, birthplace, visible minorities and language. Use it "
+                     "to understand an area, not to rule people out.",
+}
 
 
 def indicators(province: str) -> list[Indicator]:
+    by = f"Statistics Canada's Canadian Index of Multiple Deprivation 2021, compared within {province}"
+    deprived = ("Most deprived", "Least deprived")
     return [
-        Indicator("overall", "Economic hardship", "homearea.info index from the 2021 Census",
-                  "Six Census measures of an area's economic circumstances (household income, low incomes, unemployment, "
-                  "schooling, housing need and homes needing major repairs), weighted equally. It is homearea.info's own "
-                  f"index from Statistics Canada figures for 2021, not an official one. Areas are compared with the rest of {province}.",
-                  featured=True, chip="Hardship", scale=("Most hardship", "Least hardship"),
-                  ends=("Anywhere", "Only the lowest-hardship areas"), levels=tuple(HARDSHIP_LEVELS)),
+        Indicator("vulnerability", "Situational vulnerability", "CIMD 2021: Situational vulnerability",
+                  "Measures such as homes needing major repairs, adults without a high school diploma, single-parent "
+                  f"families, Indigenous identity and home values, together as one score. From {by}.",
+                  featured=True, chip="Vulnerability", scale=deprived, ends=("Anywhere", "Only the least deprived areas"),
+                  levels=tuple(HARDSHIP_LEVELS), caution=CAUTIONS["vulnerability"]),
         Indicator("income", "Household income", "Median after-tax household income in 2020, 2021 Census",
                   "The income after tax of the household in the middle of each area in 2020, as Statistics Canada "
                   "published it from the 2021 Census.",
@@ -161,6 +157,21 @@ def indicators(province: str) -> list[Indicator]:
                   "college, a trade or university (Statistics Canada, 2021 Census).",
                   featured=True, chip="Education", scale=("Fewest qualifications", "Most qualifications"),
                   ends=("Anywhere", "Only the areas with most qualifications")),
+        Indicator("dependency", "Economic dependency", "CIMD 2021: Economic dependency",
+                  "Measures such as how much income comes from government transfers, how many people are in work, and "
+                  f"how many are aged 65 and over, together as one score. From {by}.",
+                  chip="Dependency", scale=deprived, ends=("Anywhere", "Only the least deprived areas"),
+                  levels=tuple(HARDSHIP_LEVELS), caution=CAUTIONS["dependency"]),
+        Indicator("instability", "Residential instability", "CIMD 2021: Residential instability",
+                  "Measures such as how many homes are apartments or rented, how many people moved in the last five "
+                  f"years, live alone or aren't married or living common-law, together as one score. From {by}.",
+                  chip="Instability", scale=deprived, ends=("Anywhere", "Only the least deprived areas"),
+                  levels=tuple(HARDSHIP_LEVELS), caution=CAUTIONS["instability"]),
+        Indicator("ethnocultural", "Ethno-cultural composition", "CIMD 2021: Ethno-cultural composition",
+                  "Measures such as how many people are recent immigrants, were born outside Canada, belong to a visible "
+                  f"minority or speak neither English nor French, together as one score. From {by}.",
+                  chip="Ethno-cultural", scale=("Highest score", "Lowest score"), ends=("Anywhere", "Only the lowest-scoring areas"),
+                  levels=tuple(HARDSHIP_LEVELS), caution=CAUTIONS["ethnocultural"]),
         Indicator("employment", "Employment", "Unemployment rate, 2021 Census",
                   "The share of people working or looking for work who had no job in May 2021 (Statistics Canada, 2021 "
                   "Census). Areas with less unemployment rank higher.",
@@ -170,7 +181,8 @@ def indicators(province: str) -> list[Indicator]:
 
 def decile_note(province: str) -> str:
     return (f"Ranked among {province}'s neighbourhoods (the 2021 Census's dissemination areas, about 400 to 700 people "
-            "each): 1 is the tenth with the most economic hardship, 10 the least.")
+            "each): 10 is the tenth with the least deprivation, or the highest incomes, most qualifications or least "
+            "unemployment; 1 is the other end.")
 
 
 def coverage_note(province: str) -> str:
@@ -255,25 +267,11 @@ def zone_names(codes: Iterable[str], divisions: dict[str, str]) -> dict[str, str
     return {c: f"Dissemination area {c}" + (f", {divisions[c[:4]]}" if c[:4] in divisions else "") for c in codes}
 
 
-# ---- the index ---------------------------------------------------------------------------------
+# ---- the Census figures ------------------------------------------------------------------------
 def _rate(num: float | None, den: float | None) -> float | None:
     if num is None or den is None or den < MIN_DENOMINATOR:
         return None
     return min(1.0, max(0.0, num / den))
-
-
-def measures(r: dict[str, float | None]) -> dict[str, float]:
-    """One DA's measures (``MEASURES``), without those it has no figure for."""
-    income, low = r.get("income"), r.get("low_income")
-    out = {
-        "income": math.log(income) if income and income > 0 else None,
-        "low_income": low / 100 if low is not None else None,
-        "unemployment": _rate(r.get("unemployed"), r.get("labour_force")),
-        "no_certificate": _rate(r.get("no_certificate"), r.get("adults")),
-        "core_need": _rate(r.get("core_need"), r.get("households_assessed")),
-        "major_repairs": _rate(r.get("major_repairs"), r.get("dwellings")),
-    }
-    return {k: v for k, v in out.items() if v is not None}
 
 
 def _clipped(values: dict[str, float]) -> dict[str, float]:
@@ -285,47 +283,68 @@ def _clipped(values: dict[str, float]) -> dict[str, float]:
     return {k: min(hi, max(lo, v)) for k, v in values.items()}
 
 
-def eligible(rows: dict[str, dict]) -> dict[str, dict[str, float]]:
-    """The measures of each DA that can be scored: enough people, and an income figure."""
-    out = {}
-    for code, r in rows.items():
-        if (r.get("pop") or 0) < MIN_POP:
-            continue
-        m = measures(r)
-        if any(k in m for k in INCOME_MEASURES):
-            out[code] = m
-    return out
-
-
-def hardship_scores(rows: dict[str, dict]) -> dict[str, float]:
-    """The overall index per DA: the mean of its standardised measures, **higher = better off**.
-    ``rows`` are one province's, so the standardising and the ranking are within it."""
-    per_area = eligible(rows)
-    parts = [(_clipped({c: m[name] for c, m in per_area.items() if name in m}), up) for name, up in MEASURES.items()]
-    return combine(parts, at_least=MIN_MEASURES)
-
-
-def ranked(rows: dict[str, dict]) -> dict[str, dict[str, int]]:
-    """Deciles per indicator per DA (10 = best-off), for the DAs the overall index scores."""
-    overall = deciles(hardship_scores(rows))
-    per_area = {c: rows[c] for c in overall}
+def census_ranked(rows: dict[str, dict]) -> dict[str, dict[str, int]]:
+    """Deciles of the three Census indicators per DA (10 = best-off), for DAs with ``MIN_POP``
+    people. ``rows`` are one province's, so the ranking is within it."""
+    per_area = {c: r for c, r in rows.items() if (r.get("pop") or 0) >= MIN_POP}
     income = {c: r["income"] for c, r in per_area.items() if (r.get("income") or 0) > 0}
     jobless = {c: v for c, r in per_area.items() if (v := _rate(r.get("unemployed"), r.get("labour_force"))) is not None}
     none = {c: v for c, r in per_area.items() if (v := _rate(r.get("no_certificate"), r.get("adults"))) is not None}
     post = {c: v for c, r in per_area.items() if (v := _rate(r.get("postsecondary"), r.get("adults"))) is not None}
     education = combine([(_clipped(none), False), (_clipped(post), True)], at_least=2)
-    return {"overall": overall, "income": deciles(income), "education": deciles(education),
-            "employment": deciles(jobless, higher_is_better=False)}
+    return {"income": deciles(income), "education": deciles(education), "employment": deciles(jobless, higher_is_better=False)}
 
 
-def spearman(a: dict[str, float], b: dict[str, float]) -> tuple[float, int]:
-    """Spearman's rank correlation over the keys both have (ties share their mean rank), and how many."""
-    from .au import spearman as _spearman
-
-    return _spearman(a, b)
+# ---- the CIMD's file: its scores, and the boundaries ------------------------------------------------
+def cimd_path(pruid: str) -> Path:
+    return cache_dir() / f"ca/cimd-2021-{REGIONAL_LAYERS[pruid]}-{pruid}.csv"
 
 
-# ---- the CIMD's file: boundaries, and its scores for validation ------------------------------------
+def cimd_scores(pruid: str) -> dict[str, dict[str, float]]:
+    """The CIMD's scores per DA of a province, from its region's layer: our indicator -> score
+    (higher is more deprived). Made once with ogr2ogr into a small CSV in the cache."""
+    if pruid not in REGIONAL_LAYERS:
+        raise ValueError(f"the CIMD has no regional layer for province {pruid}")
+    out = cimd_path(pruid)
+    if not (out.exists() and out.stat().st_size > 0):
+        out.parent.mkdir(parents=True, exist_ok=True)
+        tmp = out.with_name(out.name + ".partial.csv")
+        tmp.unlink(missing_ok=True)
+        fields = ",".join(["DAUID", *(f"{stem}_S" for stem in DIMENSIONS.values())])
+        subprocess.run(["ogr2ogr", "-f", "CSV", str(tmp), str(fetch(CIMD)), f"multiple_deprivation_{REGIONAL_LAYERS[pruid]}_DA",
+                        "-where", f"PRUID = '{pruid}'", "-select", fields], check=True)
+        tmp.replace(out)
+    return read_cimd(out)
+
+
+def read_cimd(path: Path) -> dict[str, dict[str, float]]:
+    with open(path, encoding="utf-8", newline="") as f:
+        out: dict[str, dict[str, float]] = {ind: {} for ind in DIMENSIONS}
+        for r in csv.DictReader(f):
+            for ind, stem in DIMENSIONS.items():
+                if (v := number(r.get(f"{stem}_S"))) is not None:
+                    out[ind][r["DAUID"].strip()] = v
+        return out
+
+
+def cimd_ranked(scores: dict[str, dict[str, float]]) -> dict[str, dict[str, int]]:
+    """Each dimension's scores ranked among the province's DAs: 10 the least deprived tenth."""
+    return {ind: deciles(vals, higher_is_better=False) for ind, vals in scores.items()}
+
+
+def ranked(rows: dict[str, dict], scores: dict[str, dict[str, float]]) -> dict[str, dict[str, int]]:
+    """Every indicator's deciles per DA, in the order of ``indicators``."""
+    both = cimd_ranked(scores) | census_ranked(rows)
+    return {ind.id: both[ind.id] for ind in indicators("") if ind.id in both}
+
+
+def correlations(pruid: str) -> dict[str, tuple[float, int]]:
+    """Each CIMD dimension's score against median household income (the validation in the docstring)."""
+    rows = read_profile(profile(pruid))
+    income = {c: r["income"] for c, r in rows.items() if (r.get("income") or 0) > 0}
+    return {ind: spearman(vals, income) for ind, vals in cimd_scores(pruid).items()}
+
+
 def da_boundaries(pruid: str) -> Path:
     """The province's DA polygons as GeoJSON lines (made once with ogr2ogr from the CIMD's
     geodatabase: NAD83 Statistics Canada Lambert to WGS84, simplified to about 2 m)."""
@@ -351,29 +370,6 @@ def iter_boundaries(path: Path) -> Iterator[dict]:
                 feature = json.loads(line)
                 if feature.get("geometry"):
                     yield feature
-
-
-def cimd_scores(pruid: str) -> dict[str, dict[str, float | None]]:
-    """The CIMD's national scores per DA of a province (``situational``, ``dependency``): for
-    validation only, never shipped."""
-    out = cache_dir() / f"ca/cimd-2021-{pruid}.csv"
-    if not (out.exists() and out.stat().st_size > 0):
-        tmp = out.with_name(out.name + ".partial.csv")
-        tmp.unlink(missing_ok=True)
-        subprocess.run(["ogr2ogr", "-f", "CSV", str(tmp), str(fetch(CIMD)), CIMD_LAYER, "-where", f"PRUID = '{pruid}'",
-                        "-select", "DAUID,Situational_vulnerability_S,Economic_dependency_S"], check=True)
-        tmp.replace(out)
-    with open(out, encoding="utf-8", newline="") as f:
-        return {r["DAUID"]: {"situational": number(r["Situational_vulnerability_S"]), "dependency": number(r["Economic_dependency_S"])}
-                for r in csv.DictReader(f)}
-
-
-def correlation_with_cimd(pruid: str) -> dict[str, tuple[float, int]]:
-    """Our score (turned round: the CIMD's scores rise with deprivation) against the CIMD's
-    situational vulnerability and economic dependency scores (the validation in the module docstring)."""
-    ours = {c: -v for c, v in hardship_scores(read_profile(profile(pruid))).items()}
-    cimd = cimd_scores(pruid)
-    return {k: spearman(ours, {c: r[k] for c, r in cimd.items() if r[k] is not None}) for k in ("situational", "dependency")}
 
 
 def province_outline(pruid: str, *, margin_deg: float = 0.02, tolerance_deg: float = 0.01) -> dict:
@@ -417,8 +413,9 @@ def province_outline(pruid: str, *, margin_deg: float = 0.02, tolerance_deg: flo
 # ---- the build -----------------------------------------------------------------------------------
 def meta(nation: str, province: str, zones: int) -> dict:
     sources = [
+        {"name": "Statistics Canada, The Canadian Index of Multiple Deprivation, 2021 (catalogue no. 45-20-0001)",
+         "licence": CIMD.licence, "url": CIMD_URL},
         {"name": PROFILE.attribution, "licence": STATCAN_LICENCE, "url": "https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/index.cfm"},
-        {"name": CIMD.attribution, "licence": CIMD.licence, "url": "https://www150.statcan.gc.ca/n1/en/catalogue/45200001"},
     ]
     return index_meta(nations={nation: (province, zones)}, indicators=indicators(province), decile_note=decile_note(province),
                       coverage_note=coverage_note(province), sources=sources)
@@ -432,13 +429,14 @@ def zones_builder(pruid: str, nation: str, *, min_share: float = 0.98) -> Callab
 
     def build_zones(out_dir: Path) -> dict:
         rows = read_profile(profile(pruid))
-        scores = ranked(rows)
+        scores = ranked(rows, cimd_scores(pruid))
         divisions = census_division_names(fetch(CENSUS_DIVISIONS).read_text(encoding="utf-8"))
-        data = zone_data(nation, zone_names(scores["overall"], divisions), scores)
+        codes = set().union(*[set(v) for v in scores.values()])
+        data = zone_data(nation, zone_names(codes, divisions), scores, need="")
         m = write_zones(out_dir, iter_boundaries(da_boundaries(pruid)), data, "DAUID", None,
                         lambda counts: meta(nation, province, counts[nation]), min_share=min_share)
         wrote = m["nations"][nation]["zones"]
-        log.info("zones: %s: %d dissemination areas in the Profile, %d scored, %d written (%d scored without a polygon)",
+        log.info("zones: %s: %d dissemination areas in the Profile, %d with a figure, %d written (%d without a polygon)",
                  province, len(rows), len(data), wrote, len(data) - wrote)
         return m
 

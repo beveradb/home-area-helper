@@ -6,11 +6,13 @@ Sources and why: ``docs/DATA-SOURCES.md``; the data: ``docs/DATA.md`` "Ireland".
 - Box (lead): the whole island, because people commute across the border. Roads, places,
   walkability and the map cover Northern Ireland too; the neighbourhood measure covers the
   Republic only (Northern Ireland is its own region on this site, ``nir``).
-- Neighbourhoods (lead): homearea.info's own economic-hardship index from the CSO's Census 2022
-  Small Area Population Statistics, per Small Area (``zones/ie.py``; CC BY 4.0), with education
-  and employment as their own indicators. The Pobal HP Deprivation Index is not used: at Small
-  Area level it has no licence statement, and age dependency and lone parents are among its
-  ingredients. Our index's rank correlation with it is 0.916.
+- Neighbourhoods: the Pobal HP Deprivation Index 2022 per Small Area (Andrew, 2026-12-08: use
+  the published index), with a short caution beside it (it counts lone parents and age
+  dependency), and education and employment from the CSO's Census 2022 Small Area Population
+  Statistics (CC BY 4.0) beside it (``zones/ie.py``). Pobal serves the Small Area scores in a
+  public layer that states no licence (its Electoral Division files are CC BY 4.0): credited to
+  Pobal and the authors; Andrew to confirm. It replaced the own economic-hardship index the
+  region first shipped with (rank correlation 0.916).
 - Roads, places, walkability, addresses: Geofabrik's "Ireland and Northern Ireland" extract
   (it has no separate file for either). In it the country is ``Éire / Ireland`` at admin level
   2, Northern Ireland is at 4, the provinces at 5 (not kept: nobody writes them in an address,
@@ -29,9 +31,11 @@ Sources and why: ``docs/DATA-SOURCES.md``; the data: ``docs/DATA.md`` "Ireland".
   Local Link, private coaches) and the cross-border services to Belfast and Derry. FlixBus
   publishes no feed for Ireland (``gtfs_generic_ie.zip`` answers 403, 2026-12-08). Translink's
   services inside Northern Ireland are not here (see the ``nir`` region).
-- Homes (lead): nothing verified. Daft.ie, Rent.ie, Property.ie and MyHome.ie all refused plain
-  requests, and there is no approval to go round a block, so there are no portals, no links and
-  no listings: the region shows the site's "no homes to show here yet" apology.
+- Homes: on our map from Daft.ie (its app gateway, a circle round each cell), PropertyPal when
+  Daft is paused or out of budget (``listings/hah_listings/adapters/daft.py``, ``chained.py``;
+  limits in docs/DATA-SOURCES.md). Daft's web pages refuse plain requests; going round a block
+  is Andrew's standing yes with strict limits of our own (2026-12-08). No site takes a drawn area
+  in a link.
 """
 
 from __future__ import annotations
@@ -67,9 +71,11 @@ def postcodes():
 ATTRIBUTION = [
     OSM_ATTRIBUTION,
     PROTOMAPS_ATTRIBUTION,
-    {"text": "Economic hardship, education and employment: homearea.info's own index from the Central Statistics "
-             "Office's Census 2022 Small Area Population Statistics (CC BY 4.0). homearea.info ranks the Small Areas "
-             "itself; the CSO doesn't endorse this site.",
+    {"text": "Deprivation: Pobal HP Deprivation Index 2022 (Small Areas), by Trutz Haase and Jonathan Pratschke for "
+             "Pobal. homearea.info ranks the Small Areas on its scores; Pobal doesn't endorse this site.",
+     "url": zones_ie.POBAL_PAGE},
+    {"text": "Education and employment: homearea.info's ranking of the Central Statistics Office's Census 2022 Small "
+             "Area Population Statistics (CC BY 4.0); the CSO doesn't endorse this site.",
      "url": "https://www.cso.ie/en/census/census2022/census2022smallareapopulationstatistics/"},
     {"text": "Neighbourhood boundaries: Tailte Éireann, CSO Small Areas 2022 (CC BY 4.0)",
      "url": "https://data-osi.opendata.arcgis.com/datasets/9472cff586d74f2ba3c240d4344c5720"},
@@ -102,7 +108,7 @@ COUNTRY = Country(
     mode_labels={"train": "Train, DART & Luas"},
     portals=[],
     home_links=[],
-    listings=None,
+    listings={"url": "https://listings.homearea.info", "channels": ["rent", "buy"], "source": "daft"},
     basemap_max_zoom=13,
 )
 REGION = COUNTRY.region

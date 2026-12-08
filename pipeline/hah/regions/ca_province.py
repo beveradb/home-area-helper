@@ -7,10 +7,12 @@ its address index; everything here is national.
 Decisions made by the lead session for the owner to check (the research, with what was verified:
 ``docs/DATA-SOURCES.md``):
 
-- **Neighbourhoods:** homearea.info's own economic-hardship index per dissemination area from the
-  2021 Census Profile, ranked within the province, not the Canadian Index of Multiple
-  Deprivation: each of its four dimensions carries protected characteristics (``zones/ca.py`` has
-  the method, what was left out and the validation).
+- **Neighbourhoods:** Statistics Canada's Canadian Index of Multiple Deprivation 2021 per
+  dissemination area: its four dimensions from the province's regional layer, ranked within the
+  province, each with a short caution naming its protected ingredients; household income,
+  education and unemployment from the 2021 Census Profile beside them (``zones/ca.py``). Andrew
+  chose the published index on 2026-12-08; it replaced the own economic-hardship index Ontario
+  first shipped with.
 - **Addresses:** the National Address Register (Statistics Canada), made into one CSV per
   province by ``scripts/make_nar_csv.py``; two municipalities are held out for the search answer
   key. **Postal codes:** the middle of each code's addresses in the register, and GeoNames' point
@@ -121,13 +123,15 @@ def attribution(province: str) -> list[dict]:
     return [
         OSM_ATTRIBUTION,
         PROTOMAPS_ATTRIBUTION,
-        {"text": "Economic hardship, income, education and employment: adapted from Statistics Canada, Census Profile, "
-                 f"2021 Census of Population. homearea.info ranks {province}'s dissemination areas on these figures; this "
-                 "does not constitute an endorsement by Statistics Canada of this product.",
+        {"text": "Situational vulnerability, economic dependency, residential instability and ethno-cultural composition, "
+                 "and neighbourhood boundaries: contains information licensed under the Open Government Licence - Canada: "
+                 "Statistics Canada, The Canadian Index of Multiple Deprivation, 2021 (catalogue no. 45-20-0001). "
+                 f"homearea.info ranks {province}'s dissemination areas on its scores.",
+         "url": zones_ca.CIMD_URL},
+        {"text": "Income, education and employment: adapted from Statistics Canada, Census Profile, 2021 Census of "
+                 f"Population. homearea.info ranks {province}'s dissemination areas on these figures; this does not "
+                 "constitute an endorsement by Statistics Canada of this product.",
          "url": "https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/index.cfm"},
-        {"text": "Neighbourhood boundaries: Statistics Canada, 2021 Census dissemination areas, from The Canadian Index of "
-                 "Multiple Deprivation, 2021 (Open Government Licence - Canada)",
-         "url": "https://open.canada.ca/en/open-government-licence-canada"},
         {"text": "Addresses and postal codes: adapted from Statistics Canada, National Address Register, June 2026 "
                  f"({STATCAN_LICENCE}). This does not constitute an endorsement by Statistics Canada of this product.",
          "url": NAR_URL},

@@ -20,6 +20,11 @@ export interface IndicatorWords {
   ends: [string, string];
   /** what scores 1 and 10 mean, for the map key: ["Most hardship", "Least hardship"]. Default: ["Worst", "Best"]. */
   scale?: [string, string];
+  /**
+   * A short reminder shown beside the criterion while it is in use, where the publisher's single
+   * score counts a protected characteristic (disability, family status, age, ethnicity, language...).
+   */
+  caution?: string;
 }
 
 export interface IndicatorMeta {

@@ -53,9 +53,10 @@ class Deps:
     # our own address data, for the bait check; without it no listing is called bait
     addresses: AddressBook | None = None
 
-    def region_adapters(self, region_id: str) -> tuple[RegionConfig, list[Adapter]]:
+    def region_adapters(self, region_id: str, channel: str | None = None) -> tuple[RegionConfig, list[Adapter]]:
+        """The region and its sources that this service has, in order (those serving the channel, when one is given)."""
         region = self.regions.get(region_id)
-        found = [self.adapters[n] for n in region.adapters if n in self.adapters] if region else []
+        found = [self.adapters[n] for n in region.adapters_for(channel) if n in self.adapters] if region else []
         if region is None or not found:
             raise UnknownRegion(region_id)
         return region, found
@@ -187,6 +188,10 @@ async def _ask(adapter: Adapter, cell: Cell, run: _Run, deps: Deps, alerts: list
             log.warning("error from %s: %s", name, exc)
             run.retryable = True
             return None
+        finally:
+            # a lookup can make several requests (pages, details, a second transport): the next
+            # lookup waits a full pace from the last of them, not from the first
+            limits.mark_done(name)
         _, applied = upstream(name, run.req.channel, run.req.filters.more)
         if applied:
             # the source chose these homes for these filters: they pass them, whatever their listings say
@@ -327,7 +332,7 @@ async def _mark_bait(used: dict[Cell, CachedCell], run: _Run, deps: Deps) -> dic
 
 async def lookup(req: SearchRequest, session_id: str, ip: str, deps: Deps) -> SearchResponse:
     s, store, limits = deps.settings, deps.store, deps.limits
-    region, adapters = deps.region_adapters(req.region)
+    region, adapters = deps.region_adapters(req.region, req.channel)
     started = deps.clock()
     first = adapters[0].name
     key = filters_key(req.channel, req.filters, upstream(first, req.channel, req.filters.more)[1])

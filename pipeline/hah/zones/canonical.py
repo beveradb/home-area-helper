@@ -30,6 +30,11 @@ CANONICAL: list[str] = [
     "environment",
     "safety",
     "cohesion",
+    # Canada's CIMD has four dimensions and no overall score (2026-12-08)
+    "vulnerability",
+    "dependency",
+    "instability",
+    "ethnocultural",
 ]
 
 LABELS: dict[str, str] = {
@@ -44,6 +49,10 @@ LABELS: dict[str, str] = {
     "environment": "Living environment",
     "safety": "Community safety",
     "cohesion": "Social cohesion",
+    "vulnerability": "Situational vulnerability",
+    "dependency": "Economic dependency",
+    "instability": "Residential instability",
+    "ethnocultural": "Ethno-cultural composition",
 }
 
 # What each nation calls the domain behind each canonical id (shown in the UI).

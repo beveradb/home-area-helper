@@ -15,7 +15,11 @@ Andrew approved getting round portals' bot checks with these, 2026-12-06 (docs/D
   `-country-` and `-sid-` parts are set here. One sticky session (one IP, its cookies) is kept
   until a refusal, then a new one is drawn. Billed by the GB.
 - firecrawl: Firecrawl's hosted browser (`/v2/scrape`, raw HTML, enhanced proxies). About 12 s a
-  page and 1 credit; `FIRECRAWL_API_KEY`.
+  page and 1 credit; `FIRECRAWL_API_KEY`. It fetches pages: it can't send a request body.
+
+A request with a body (`Chain.get(url, country, body=...)`) is a POST of that JSON: the search APIs
+behind Daft and BoligPortal take their questions that way. `headers` are added to that one request
+(PropertyPal's signature of the URL). Both from listings 0.12.0.
 """
 
 from __future__ import annotations
@@ -58,7 +62,7 @@ class Transport(Protocol):
     name: str
     max_pages: int | None  # result pages a lookup may fetch through this transport (None: the source's own)
 
-    async def get(self, url: str, country: str) -> Page: ...
+    async def get(self, url: str, country: str, body: bytes | None = None, headers: dict[str, str] | None = None) -> Page: ...
 
     async def aclose(self) -> None: ...
 
@@ -86,12 +90,16 @@ class _Curl:
             self._session = AsyncSession(**kw)
         return self._session
 
-    async def get(self, url: str, country: str) -> Page:
+    async def get(self, url: str, country: str, body: bytes | None = None, headers: dict[str, str] | None = None) -> Page:
         from curl_cffi.requests.exceptions import RequestException
 
         session = self._session_for(country)
         try:
-            r = await session.get(url, timeout=self.s.upstream_timeout_s)
+            if body is None:
+                r = await session.get(url, headers=headers, timeout=self.s.upstream_timeout_s)
+            else:
+                sent = {"Content-Type": "application/json", **(headers or {})}
+                r = await session.post(url, data=body, headers=sent, timeout=self.s.upstream_timeout_s)
         except RequestException as exc:
             # a proxy that can't connect is the transport failing, not the source
             raise SourceError(f"{self.name} request failed: {type(exc).__name__}") from exc
@@ -128,11 +136,11 @@ class ProxyEmpire(_Curl):
     def _proxy(self, country: str) -> str | None:
         return self.proxy_url(country, self._new_sid())
 
-    async def get(self, url: str, country: str) -> Page:
+    async def get(self, url: str, country: str, body: bytes | None = None, headers: dict[str, str] | None = None) -> Page:
         if self._country != country:
             await self.aclose()
             self._country = country
-        return await super().get(url, country)
+        return await super().get(url, country, body, headers)
 
 
 class Firecrawl:
@@ -142,8 +150,10 @@ class Firecrawl:
         self.client, self.s = client, s
         self.max_pages = s.firecrawl_max_pages
 
-    async def get(self, url: str, country: str) -> Page:
-        body = {
+    async def get(self, url: str, country: str, body: bytes | None = None, headers: dict[str, str] | None = None) -> Page:
+        if body is not None:
+            raise Unavailable("firecrawl fetches pages: it can't send a request body")
+        ask: dict = {
             "url": url,
             "formats": ["rawHtml"],
             "onlyMainContent": False,
@@ -154,10 +164,12 @@ class Firecrawl:
             "blockAds": True,
             "timeout": int(self.s.firecrawl_timeout_s * 1000),
         }
+        if headers:
+            ask["headers"] = headers
         try:
             r = await self.client.post(
                 FIRECRAWL_URL,
-                json=body,
+                json=ask,
                 headers={"Authorization": f"Bearer {self.s.firecrawl_key}"},
                 timeout=self.s.firecrawl_timeout_s + 10,
             )
@@ -276,15 +288,19 @@ class Chain:
         t = next((x for x in self.transports if x.name == via), None)
         return min(default, t.max_pages) if t is not None and t.max_pages else default
 
-    async def get(self, url: str, country: str) -> Page:
-        """The first answer that isn't a refusal. Raises Blocked when every transport refused."""
+    async def get(self, url: str, country: str, body: bytes | None = None, headers: dict[str, str] | None = None) -> Page:
+        """The first answer that isn't a refusal (a POST of `body` when one is given, with `headers` added).
+
+        Raises Blocked when every transport refused.
+        """
         tried: list[str] = []
         for i, t in enumerate(self.transports):
             if not self._usable(t):
                 continue
             tried.append(t.name)
             try:
-                page = await t.get(url, country)
+                # the plain form when there's nothing more to send, as every transport takes it
+                page = await (t.get(url, country) if body is None and not headers else t.get(url, country, body, headers))
             except Unavailable as exc:
                 log.warning("%s: %s unavailable: %s", self.source, t.name, exc)
                 if self.limits is not None and not self.limits.breaker_open(self._key(t)):

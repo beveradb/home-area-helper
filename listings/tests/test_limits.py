@@ -167,3 +167,29 @@ def test_rate_limiter_forgets_idle_keys():
     for i in range(30):  # a flood of new keys inside one window stays bounded
         rate.hit(f"k{i}")
     assert len(rate) <= 10
+
+
+def test_a_source_with_its_own_pace_waits_that_long():
+    from dataclasses import replace
+
+    from fakes import FakeClock
+    from hah_listings.config import Settings
+    from hah_listings.limits import Limits
+    from hah_listings.store import Store
+
+    clock = FakeClock()
+    s = replace(Settings(), pace_s=2.0, pace_daft_s=4.0)
+    limits = Limits(Store(":memory:", clock=clock), s, clock=clock, rng=lambda a, b: 0.0)
+    limits.mark_called("daft")
+    limits.mark_called("redfin")
+    assert limits.pace_wait("daft") == 4.0 and limits.pace_wait("redfin") == 2.0
+    assert s.pace("daft") == 4.0 and s.pace("funda") == 2.0 and s.pace("nope") == 2.0
+
+
+async def test_pace_counts_from_the_end_of_a_long_lookup():
+    limits, clock = make()
+    await limits.pace("redfin")
+    clock.now += 10  # the lookup made more requests and took 10 s
+    limits.mark_done("redfin")
+    await limits.pace("redfin")  # the next waits a full pace from the last request
+    assert clock.slept == [2.0]

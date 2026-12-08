@@ -156,6 +156,15 @@ describe("criteria wording comes from the manifest", () => {
     expect(hidden[1].featured).toBe(false);
   });
 
+  test("a caution comes from the indicator's words, only on that criterion", () => {
+    const CAUTION = "This score counts disability and one-parent families among its measures. Use it to understand an area, not to rule people out.";
+    const withCaution = { ...us, zones: { ...us.zones, indicators: [{ ...us.zones.indicators[0], words: { ...us.zones.indicators[0].words, caution: CAUTION } }] } } as RegionManifest;
+    const criteria = buildCriteria(withCaution);
+    expect(criteria[1].caution).toBe(CAUTION);
+    expect(criteria[0].caution).toBeUndefined(); // walkability
+    expect(buildCriteria(us)[1].caution).toBeUndefined(); // an index without one says nothing
+  });
+
   test("values off the scale are worded in the indicator's own style, never “best” or “worst”", () => {
     const h = buildCriteria(us)[1];
     expect(levelLabel(h, 7)).toBe("Lowest 40%");
