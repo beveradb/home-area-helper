@@ -134,6 +134,38 @@ each needs).
 - Timetables are for Tuesday 2026-12-15; Czech and several other feeds change in mid-December.
 - TravelTime references for every new region (January, through the guard).
 
+## Afterwards: Andrew's answers (2026-12-08, afternoon)
+PR #82 (Ontario, the research write-up) merged as app 2.29.0 after main's US work (2.28.1): the shared
+JSON files were unioned key by key. Finland, Czechia and Ontario were then checked in production
+(journeys, named searches, corpora; Ontario's journey failed once and passed on a rerun). Andrew's
+answers to "Decisions I made":
+
+- **Neighbourhood measure: use the published index.** "If there's a public deprivation index dataset
+  which can be used, we should use it. It's not our decision to make re. what characteristics are
+  acceptable to include or not, that's the responsibility of the governments or other organizations
+  who produce those scores." Where an index includes something sensitive, at most a subtle caution
+  near the filter with the ethical reason in very few words. So Australia (SEIFA), Ireland (Pobal
+  HP) and Ontario (CIMD) move from our own indices to the published ones.
+- **Getting round a block is a standing yes**, "as long as we're not doing anything which could harm
+  the underlying service, and as long as we ensure we strictly self-impose reasonable, low volume
+  rate limits", so that even if the site is attacked we never pass high-volume traffic on to a
+  source. Daft (Ireland) and PropertyPal (Northern Ireland) are next.
+- **Canada per province was a workaround for the Mac's disk**, not a product choice (the 6.5 GB
+  extract; two sessions on ~40 GB free). Andrew: use a country-wide dataset where there is one, and
+  he is open to moving the build and publish pipeline off the MacBook (GitHub Actions, another
+  cloud). Handoff: `docs/handoff/2026-12-08-cloud-build-pipeline-handoff.md`; Canada as one
+  region, France and Spain wait on it.
+- **Free accounts for API keys: allowed.** Claude may create them with his email (verifying through
+  Gmail), his UK or US phone number, username `beveradb`, app name "Home Area Helper", and store
+  the credentials in `~/Projects/beveradb/.envrc`. Done for **Datafordeler** (Denmark): an e-mail
+  account, IT system "Home Area Helper", API key `homearea-pipeline` (`DATAFORDELER_API_KEY`;
+  Datafordeler says a key takes up to 15 minutes to go live, and the first probe answered 401).
+  Anything that costs money or needs an ID check (MitID) still goes to him.
+
+Next, in a new session (`feat/…-indices-homes-denmark`): the published indices with the caution
+note, homes for Ireland and Northern Ireland, then Denmark. In parallel, another session: the cloud
+build.
+
 ## Related docs
 - `docs/ADDING-A-REGION.md`, `docs/DATA-SOURCES.md` ("Countries added on 2026-12-08"),
   `docs/DATA.md`, `docs/ACCURACY.md`, `docs/roadmap/05-new-regions.md`
