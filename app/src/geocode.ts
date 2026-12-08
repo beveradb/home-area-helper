@@ -165,6 +165,36 @@ const NL_PC4 = /^[1-9]\d{3}$/;
 const DUTCH_STREET_END = /(?:straat|str|weg|laan|plein|gracht|kade|singel|dijk|steeg|dreef|plantsoen|markt|burgwal|baan|allee|boulevard)$/;
 /** A Dutch street that starts with an ordinal ("2e Weteringdwarsstraat", "1ste …"): not a house number. */
 const DUTCH_ORDINAL = /^\d{1,2}(?:e|ste|de)\s+\D/i;
+
+/**
+ * How addresses are written in a language other than English (the manifest's `geocode.language`).
+ * `numberAfter`: the house number follows the street ("Damrak 1", "Storgata 5", "Calle Mayor 3").
+ * `streetEnd`: the end of a street name written as one word, enough to look for a street with no
+ * number given ("Kalverstraat", "Storgata", "Hauptstrasse"); tested on a word with its marks
+ * folded ("vägen" is "vagen", "straße" "strasse"), and never an ending towns share. `streetStart`:
+ * the kinds of street that come first ("rue de Rivoli", "calle Mayor", "via Roma"): enough to
+ * look for a street, and never the word to look one up by (keep in step with LANGUAGE_GENERIC in
+ * pipeline/hah/find.py). `ordinal`: a street that starts with one ("2e Weteringdwarsstraat").
+ */
+interface Language {
+  numberAfter?: boolean;
+  streetEnd?: RegExp;
+  streetStart?: Set<string>;
+  ordinal?: RegExp;
+}
+const words = (s: string) => new Set(s.split(" "));
+export const LANGUAGES: Record<string, Language> = {
+  nl: { numberAfter: true, streetEnd: DUTCH_STREET_END, ordinal: DUTCH_ORDINAL },
+  de: { numberAfter: true, streetEnd: /(?:strasse|str|weg|gasse|allee|platz|ring|damm|ufer|chaussee|steig|pfad|markt|promenade)$/ },
+  nb: { numberAfter: true, streetEnd: /(?:gate|gata|gaten|vei|veien|veg|vegen|plass|plassen|alle|stien|bakken|svingen|kroken|brygga|tunet|faret|ringen|kaia|torget|torg)$/ },
+  sv: { numberAfter: true, streetEnd: /(?:gatan|gata|vagen|vag|stigen|grand|granden|torget|allen|backen|leden|kajen|esplanaden|plan|platsen)$/ },
+  da: { numberAfter: true, streetEnd: /(?:gade|vej|vejen|alle|straede|plads|boulevard|vaenget|stien|torv|kaj|vaenge)$/ },
+  fi: { numberAfter: true, streetEnd: /(?:katu|tie|kuja|polku|vayla|kaari|rinne|tori|aukio|gatan|vagen|gata|vag|granden)$/ },
+  fr: { streetStart: words("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement") },
+  es: { numberAfter: true, streetStart: words("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa passeig rua kalea glorieta pasaje") },
+  it: { numberAfter: true, streetStart: words("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita") },
+  pt: { numberAfter: true, streetStart: words("rua avenida praca travessa estrada largo alameda calcada beco") },
+};
 /**
  * A Dutch street part with its house number after it, and maybe a house letter and an addition:
  * "Damrak 1", "Kalverstraat 92a", "Kalverstraat 92 A", "Keizersgracht 12-2", "Damrak 70 Amsterdam".
@@ -212,7 +242,7 @@ export interface GeocoderOptions {
   /** what people write for the country at the end of an address (the manifest's `geocode.countryNames`) */
   countryNames?: string[];
   /** the language addresses are written in, where it isn't English (the manifest's `geocode.language`) */
-  language?: "nl";
+  language?: string;
   /** the region's spelling, for the kind of place shown beside a name */
   locale?: string;
   /** the named-things and address index (the manifest's `geocode.find`), where the region has one */
@@ -543,8 +573,8 @@ export class Geocoder {
   private readonly zip: boolean;
   /** Dutch postcodes ("1012 LG"), in shards by their four digits */
   private readonly nl: boolean;
-  /** addresses written the Dutch way: the number after the street, streets as one word */
-  private readonly dutch: boolean;
+  /** how addresses are written where the language isn't English (LANGUAGES): the number after the street, streets as one word */
+  private readonly lang: Language | null;
   /** a country whose postcodes its data describes (`postcode: "pattern"`) */
   private readonly format: PostcodeFormat | null;
   /** UK postcodes (districts, sectors, OS grid references) */
@@ -561,7 +591,7 @@ export class Geocoder {
     this.nl = opts.postcode === "nl";
     this.format = opts.postcode === "pattern" ? (opts.postcodeFormat ?? null) : null;
     this.ukCodes = !opts.postcode || opts.postcode === "uk";
-    this.dutch = opts.language === "nl";
+    this.lang = (opts.language && LANGUAGES[opts.language]) || null;
     this.kindLabel = opts.locale === "en-US" ? table({ ...KIND_LABEL, neighbourhood: "Neighborhood" }) : KIND_LABEL;
     // data built before 2026-12-03 doesn't name its state; the only US region then was South Carolina
     this.state = opts.state ?? (this.zip ? { name: "South Carolina", abbr: "SC" } : undefined);
@@ -590,7 +620,7 @@ export class Geocoder {
    * and the home state's letters ("SC 34", "NC 54": state highways are named that way).
    */
   private generic(w: string): boolean {
-    return GENERIC_STREET.has(w) || w === this.stateWord;
+    return GENERIC_STREET.has(w) || w === this.stateWord || !!this.lang?.streetStart?.has(w);
   }
 
   private adminP?: Promise<(AdminInfo | undefined)[]>;
@@ -883,6 +913,12 @@ export class Geocoder {
    * a place close to it (people write the post town or village, which often isn't the town the
    * map files the street under). Streets elsewhere still come back, after those.
    */
+  /** Words that read as a street in the region's language: one ends like a street ("Kalverstraat"), or the first is a kind of street ("rue de Rivoli"). */
+  private streetLike(street: string[]): boolean {
+    const end = this.lang?.streetEnd;
+    return (!!end && street.some((w) => w.length >= 5 && end.test(w))) || (street.length > 1 && !!this.lang?.streetStart?.has(street[0]));
+  }
+
   private async addresses(query: string, around?: LngLat, zip?: string | null, noNumber = false): Promise<{ result: PlaceResult; inTown: boolean; townNamed: boolean; town: number }[]> {
     const meta = this.opts.find;
     if (!meta) return [];
@@ -899,7 +935,7 @@ export class Geocoder {
     const types = street.filter((w, i) => i > 0 && STREET_TYPES.has(w));
     const firstType = street.findIndex((w, i) => i > 0 && STREET_TYPES.has(w) && !(unfinished && i === street.length - 1));
     // a street on its own is only looked for when the words say it's a street ("south" doesn't)
-    if (!parsed && !types.length && !street.some((w, i) => i > 0 && STREETISH.has(w)) && !WELSH_STREET.has(street[0]) && !(this.dutch && street.some((w) => w.length >= 5 && DUTCH_STREET_END.test(w)))) return [];
+    if (!parsed && !types.length && !street.some((w, i) => i > 0 && STREETISH.has(w)) && !WELSH_STREET.has(street[0]) && !this.streetLike(street)) return [];
     // "Bank Foot station", "Gipsy Hill station": a kind of place, not a street, unless one is named
     if (!parsed && street.some((w) => KIND_HINTS[w]) && !types.length) return [];
     const usable = street.filter((w) => (w.length >= 3 || /^\d+$/.test(w)) && !STOP.has(w));
@@ -1015,7 +1051,7 @@ export class Geocoder {
       const townNamed = inTown && named;
       if (parsed && number) {
         const approx = number.approx ? "Address (approximate position)" : "Address";
-        return { result: { label: this.dutch ? `${name} ${number.label}` : `${number.label} ${name}`, detail: [approx, ctx].filter(Boolean).join(", "), kind: "address", at: number.at }, inTown, townNamed, town };
+        return { result: { label: this.lang?.numberAfter ? `${name} ${number.label}` : `${number.label} ${name}`, detail: [approx, ctx].filter(Boolean).join(", "), kind: "address", at: number.at }, inTown, townNamed, town };
       }
       // the street itself, at the address nearest the number asked for (or its middle one)
       let where = at;
@@ -1306,8 +1342,8 @@ export class Geocoder {
     if (nameQuery.trim().length < 2) return postcodeAfter ? [postcodeAfter] : results;
     // a Dutch street that starts with an ordinal and has no number after it ("2e Weteringdwarsstraat"):
     // its "2e" is part of its name. (Checked before moving a number: "Hoofdweg 67e" is house 67e)
-    const ordinalStreet = this.dutch && DUTCH_ORDINAL.test(nameQuery.trim()) && numberFirst(nameQuery) === nameQuery;
-    if (this.dutch) nameQuery = numberFirst(nameQuery);
+    const ordinalStreet = !!this.lang?.ordinal?.test(nameQuery.trim()) && numberFirst(nameQuery) === nameQuery;
+    if (this.lang?.numberAfter) nameQuery = numberFirst(nameQuery);
     // a ZIP code in an address says roughly where, when nothing else does
     const typedZip = this.zip ? zipInAddress(raw) : null;
     if (typedZip && !around) around = (await this.zipCode(typedZip)) ?? undefined;

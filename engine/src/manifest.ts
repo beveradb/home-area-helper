@@ -100,7 +100,7 @@ export interface RegionManifest {
     /** What people write for the country at the end of an address ("Ireland", "Éire"). */
     countryNames?: string[];
     /** The language addresses are written in, where it isn't English: Dutch puts the number after the street. */
-    language?: "nl";
+    language?: string;
     near?: { path: string; cellLon: number; cellLat: number };
     /** Every other named thing and street addresses, from OSM (pipeline/hah/find.py). Optional. */
     find?: { find: string; findKeys: string; addr: string; addrKeys: string };

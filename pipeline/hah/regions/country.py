@@ -167,7 +167,8 @@ class Country:
     #: "uk" (Northern Ireland's BT postcodes), or a format with rows of (code, lon, lat)
     postcode: PostcodeFormat | str | None = None
     postcodes: Callable[[], Iterable[tuple[str, float, float]]] | None = None
-    #: the language addresses are written in, where the app treats it specially (``nl``)
+    #: the language addresses are written in, where it isn't English (LANGUAGES in app/src/geocode.ts:
+    #: nl, de, nb, sv, da, fi, fr, es, it, pt)
     language: str | None = None
     #: what people write for the country at the end of an address ("Ireland", "Éire", "IE")
     country_names: tuple[str, ...] = ()
@@ -265,7 +266,8 @@ class Country:
             points, held = address_points.read_points(self.address_points, self.bbox)
             if within is not None:
                 points = [p for p in points if within(p[4], p[5])]
-        entries, found = build_find(self.osm_pbf(), out_dir, cache_dir() / "find", admin=admin, points=points, within=within)
+        entries, found = build_find(self.osm_pbf(), out_dir, cache_dir() / "find", admin=admin, points=points, within=within,
+                                    language=self.language)
         found["addressPointsHeldOut"] = held
         names = write_gazetteer(entries, out_dir)
         meta = {**pcs, **names, **found, **write_near(entries, out_dir)}

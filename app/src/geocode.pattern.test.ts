@@ -90,3 +90,31 @@ test("a region with no postcode points reads no postcodes", async () => {
   expect((await g.search("Sydney"))[0]).toMatchObject({ label: "Sydney" });
   expect(await g.search("SW1A 1AA")).toEqual([]);
 });
+
+describe("other languages' addresses (geocode.language)", () => {
+  const nordic: Record<string, unknown> = {
+    "geocode/addr/keys/s.json": { sto: 1 },
+    "geocode/addr/sto.json": [["Storgata", "Oslo, 0184", [["5", 10.752, 59.914], ["5b", 10.7521, 59.9141]], [], 0]],
+    "geocode/addr/keys/r.json": { riv: 1 },
+    "geocode/addr/riv.json": [["Rue de Rivoli", "Paris, 75001", [["12", 2.3572, 48.8556]], [], 0]],
+    "geocode/addr/keys/m.json": { may: 1 },
+    "geocode/addr/may.json": [["Calle Mayor", "Madrid, 28013", [["3", -3.7065, 40.4165]], [], 0]],
+  };
+  const base = { locale: "en-GB" as const, find, bbox: [-10, 35, 30, 72] as [number, number, number, number] };
+  test("Norwegian: the number after the street, a street as one word", async () => {
+    const no = geocoder(nordic, { ...base, postcode: "pattern", postcodeFormat: { pattern: "\\d{4}", shard: 2, position: "before-town", label: "Postcode" }, language: "nb" });
+    expect((await no.search("Storgata 5"))[0]).toMatchObject({ kind: "address", label: "Storgata 5", at: [10.752, 59.914] });
+    expect((await no.search("Storgata 5B, Oslo"))[0]).toMatchObject({ kind: "address", label: "Storgata 5b" });
+    expect((await no.search("storgata"))[0]).toMatchObject({ kind: "street", label: "Storgata" });
+  });
+  test("French: the number first, the kind of street first", async () => {
+    const fr = geocoder(nordic, { ...base, postcode: "none", language: "fr" });
+    expect((await fr.search("12 rue de Rivoli, Paris"))[0]).toMatchObject({ kind: "address", label: "12 Rue de Rivoli" });
+    expect((await fr.search("rue de rivoli"))[0]).toMatchObject({ kind: "street", label: "Rue de Rivoli" });
+  });
+  test("Spanish: the kind of street first, the number after", async () => {
+    const es = geocoder(nordic, { ...base, postcode: "none", language: "es" });
+    expect((await es.search("Calle Mayor 3, Madrid"))[0]).toMatchObject({ kind: "address", label: "Calle Mayor 3" });
+    expect((await es.search("calle mayor"))[0]).toMatchObject({ kind: "street", label: "Calle Mayor" });
+  });
+});
