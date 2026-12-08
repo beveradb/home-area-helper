@@ -88,7 +88,7 @@ def test_an_interrupted_spot_run_starts_again_on_demand(monkeypatch):
     results = iter([cloud.INTERRUPTED, 0])
     monkeypatch.setattr(cloud, "follow", lambda c, run: next(results))
     args = types.SimpleNamespace(ref="HEAD", max_hours=6, cache=None, no_save=False, size="small",
-                                 on_demand=False, detach=False, no_retry=False)
+                                 on_demand=False, detach=False, no_retry=False, from_run=None)
     run, rc = cloud.start(args, "uv run hah build lu")
     assert launched == [True, False] and rc == 0  # spot, then on demand
     launched.clear()
