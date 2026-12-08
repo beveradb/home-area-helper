@@ -259,6 +259,12 @@ class PropertyPalAdapter(Chained):
     headers = HEADERS
     attribution = {"text": "Listings via PropertyPal", "url": ORIGIN}
 
+    @staticmethod
+    def refused(status: int, text: str) -> bool:
+        """Also 401: the signing key has changed, so every request would fail until it is updated;
+        a refusal pauses the source (the breaker) instead of spending the day's budget."""
+        return status == 401 or Chained.refused(status, text)
+
     def __init__(self, client: httpx.AsyncClient, s: Settings, fetch: Fetch | None = None, clock: Callable[[], float] = time.time, **kw: Any):
         super().__init__(client, s, fetch, **kw)
         self.clock = clock

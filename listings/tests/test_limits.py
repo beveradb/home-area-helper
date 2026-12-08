@@ -184,3 +184,12 @@ def test_a_source_with_its_own_pace_waits_that_long():
     limits.mark_called("redfin")
     assert limits.pace_wait("daft") == 4.0 and limits.pace_wait("redfin") == 2.0
     assert s.pace("daft") == 4.0 and s.pace("funda") == 2.0 and s.pace("nope") == 2.0
+
+
+async def test_pace_counts_from_the_end_of_a_long_lookup():
+    limits, clock = make()
+    await limits.pace("redfin")
+    clock.now += 10  # the lookup made more requests and took 10 s
+    limits.mark_done("redfin")
+    await limits.pace("redfin")  # the next waits a full pace from the last request
+    assert clock.slept == [2.0]

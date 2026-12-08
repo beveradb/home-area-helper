@@ -218,3 +218,10 @@ async def test_ireland_falls_through_to_propertypal_when_daft_is_paused():
     deps.limits.record_block("daft")
     res = await lookup(SearchRequest(region="ie", channel="buy", polygon=box(-6.30, 53.30, -6.25, 53.35)), "s", "1.1.1.1", deps)
     assert res.source == "propertypal" and res.listings[0].currency == "EUR" and len(answers.asked) == 1
+
+
+def test_a_changed_key_is_a_refusal():
+    from hah_listings.adapters.propertypal import PropertyPalAdapter
+    assert PropertyPalAdapter.refused(401, "{}")
+    assert PropertyPalAdapter.refused(403, "")
+    assert not PropertyPalAdapter.refused(500, "{}")

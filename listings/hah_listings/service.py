@@ -188,6 +188,10 @@ async def _ask(adapter: Adapter, cell: Cell, run: _Run, deps: Deps, alerts: list
             log.warning("error from %s: %s", name, exc)
             run.retryable = True
             return None
+        finally:
+            # a lookup can make several requests (pages, details, a second transport): the next
+            # lookup waits a full pace from the last of them, not from the first
+            limits.mark_done(name)
         _, applied = upstream(name, run.req.channel, run.req.filters.more)
         if applied:
             # the source chose these homes for these filters: they pass them, whatever their listings say
