@@ -20,6 +20,13 @@ Merging to `main` runs CI; when it passes, `.github/workflows/deploy.yml` runs `
 `CLOUDFLARE_API_TOKEN` is an account token limited to **Pages Read/Write** ("homearea.info
 GitHub Actions Pages deploy"); `CLOUDFLARE_ACCOUNT_ID` is the personal account.
 
+CI runs only the jobs a change touches (`ci.yml`'s `changes` job: a docs-only PR runs no tests;
+the end-to-end suite runs only for app, engine or dependency changes, in Playwright's own container
+image). `deploy.yml` compares the commit with the one Cloudflare is serving and deploys only when
+something the site is built from changed (`app/`, `engine/`, the package files, listings'
+`filters.json`); only a real deploy starts the live checks. **Actions → deploy → Run workflow**
+always deploys.
+
 Manual deploy: `npm run build -w app && wrangler pages deploy app/dist --project-name homearea --branch main`.
 
 ## Refreshing data (monthly is plenty)

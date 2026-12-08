@@ -2,15 +2,12 @@ name: live-checks
 
 # Real people's searches and journeys against the LIVE site and data (docs/TESTING.md):
 # - nightly, so a data problem or an outside change shows up within a day;
-# - after every deploy, as the production smoke test;
+# - after every deploy that changed the site, as the production smoke test (deploy.yml starts it);
 # - on demand, and after a data publish (`hah publish` starts it; or `gh workflow run live-checks.yml`).
 # A failure pushes a note to Andrew's phone (ntfy topic homelab-andrew).
 on:
   schedule:
     - cron: '30 6 * * *' # 06:30 UTC: early morning in Britain, overnight in the Carolinas
-  workflow_run:
-    workflows: [deploy]
-    types: [completed]
   workflow_dispatch:
     inputs:
       reason:
@@ -26,7 +23,6 @@ jobs:
   search:
     name: Place search against live data (corpus + named cases)
     runs-on: ubuntu-latest
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -51,10 +47,27 @@ jobs:
           name: search-corpus-results
           path: app/corpus/search/results
 
+  playwright:
+    name: Playwright version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.pw.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: package-lock.json
+          sparse-checkout-cone-mode: false
+      - id: pw
+        run: echo "version=$(jq -r '.packages["node_modules/playwright"].version' package-lock.json)" >> "$GITHUB_OUTPUT"
+
   journeys:
     name: Persona journeys on homearea.info
+    needs: playwright
     runs-on: ubuntu-latest
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    # Playwright's image has Chromium and its system libraries: nothing to install per run.
+    container:
+      image: mcr.microsoft.com/playwright:v${{ needs.playwright.outputs.version }}-noble
+      options: --ipc=host
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -62,8 +75,6 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
-        working-directory: app
       - name: Personas (e2e/live)
         working-directory: app
         run: npx playwright test -c playwright.live.config.ts
@@ -90,7 +101,6 @@ jobs:
   listings:
     name: Listings service takes what the app sends
     runs-on: ubuntu-latest
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -112,7 +122,7 @@ jobs:
         env:
           NTFY_TOKEN: ${{ secrets.NTFY_PUBLISH_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          WHY: ${{ github.event_name == 'workflow_run' && 'after deploy' || github.event_name == 'schedule' && 'nightly' || inputs.reason || 'manual' }}
+          WHY: ${{ github.event_name == 'schedule' && 'nightly' || inputs.reason || 'manual' }}
           SEARCH: ${{ needs.search.result }}
           JOURNEYS: ${{ needs.journeys.result }}
           LISTINGS: ${{ needs.listings.result }}

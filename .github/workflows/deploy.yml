@@ -1,8 +1,10 @@
 name: deploy
 
-# Build the app and deploy it to Cloudflare Pages on every push to main.
-# Data is published separately from a local machine with `uv run hah publish gb`.
-# Runs only after the full CI workflow (unit, pipeline and e2e tests) passes on main.
+# Build the app and deploy it to Cloudflare Pages after CI passes on main, then start the live
+# checks against production. Data is published separately (`uv run hah publish <region>`).
+# A push that changes nothing the site is built from (docs, pipeline, listings) is not deployed,
+# and so starts no live checks. "Changes" means against the commit Cloudflare is serving now, not
+# the previous push, so a deploy cancelled by a newer docs-only push is still made.
 on:
   workflow_run:
     workflows: [ci]
@@ -14,6 +16,10 @@ concurrency:
   group: deploy-cloudflare-pages
   cancel-in-progress: true
 
+permissions:
+  contents: read
+  actions: write # to start the live checks
+
 jobs:
   deploy:
     name: Build and deploy to Cloudflare Pages
@@ -23,18 +29,48 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - name: Does the site change?
+        id: site
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          if [ "$MANUAL" = true ]; then echo "deploy=true" >> "$GITHUB_OUTPUT"; echo "Manual run: deploying."; exit 0; fi
+          live=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/homearea/deployments?env=production&per_page=1" \
+            | jq -r '.result[0].deployment_trigger.metadata.commit_hash // empty') || live=""
+          if [ -z "$live" ] || ! git fetch -q --depth=1 origin "$live"; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"; echo "Can't tell what is live (${live:-unknown}): deploying."; exit 0
+          fi
+          changed=$(git diff --name-only "$live" HEAD -- package.json package-lock.json engine app listings/hah_listings/filters.json .github/workflows/deploy.yml)
+          if [ -n "$changed" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"; echo "Live is $live; changed since:"; echo "$changed" | head -40
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"; echo "Live is $live; nothing the site is built from changed since. Not deploying."
+            echo "Not deployed: nothing the site is built from changed since $live." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/setup-node@v4
+        if: steps.site.outputs.deploy == 'true'
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
+        if: steps.site.outputs.deploy == 'true'
       - name: Unit tests (manual runs skip the CI gate)
         if: github.event_name == 'workflow_dispatch'
         run: npm test
       - run: npm run build -w app
+        if: steps.site.outputs.deploy == 'true'
       - name: Deploy
+        if: steps.site.outputs.deploy == 'true'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy app/dist --project-name homearea --branch main
+      - name: Start the live checks
+        if: steps.site.outputs.deploy == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run live-checks.yml --ref main -f reason="after deploy"
