@@ -346,3 +346,51 @@ def write_near(entries: list[list], out_dir: Path) -> dict:
         items.sort(key=lambda e: -e[4])
         (near_dir / f"{k}.json").write_text(json.dumps(items, separators=(",", ":"), ensure_ascii=False))
     return {"nearPlaces": sum(len(v) for v in cells.values()), "nearCells": len(cells)}
+
+
+def pattern_key(code: str) -> str:
+    """A postcode as the pattern scheme files it: letters and digits only, upper case ("K1A 0B1" -> "K1A0B1")."""
+    return re.sub(r"[^A-Z0-9]", "", code.upper())
+
+
+def build_pattern_postcodes(rows, out_dir: Path, *, shard: int, areas: tuple[int, ...] = (), scheme: str = "pattern") -> dict:
+    """Postcodes for a country whose scheme is described in its manifest (``geocode.postcodeFormat``,
+    see ``regions/country.py``), from ``rows`` of ``(code, lon, lat)``; a code given more than once
+    (GeoNames lists one row per place sharing a code; an address register one per address) is at
+    the middle of its rows. ``geocode/pc/<first `shard` characters>.json`` = ``{"K1A0B1": [lon,
+    lat], ...}``; each prefix length in ``areas`` (Canada's three-character forward sortation area,
+    an Eircode's routing key) is a key too, at the middle of its codes. ``scheme="uk"`` writes the
+    UK layout instead (a shard per outward code), for Northern Ireland's BT postcodes."""
+    sums: dict[str, list[float]] = defaultdict(lambda: [0.0, 0.0, 0])
+    for code, lon, lat in rows:
+        key = pattern_key(code)
+        if len(key) < max(shard, 1):
+            continue
+        s = sums[key]
+        s[0] += lon
+        s[1] += lat
+        s[2] += 1
+    shards: dict[str, dict[str, list[float]]] = defaultdict(dict)
+    for key, (x, y, n) in sorted(sums.items()):
+        name = postcode_key(key)[0] if scheme == "uk" else key[:shard]
+        shards[name][key] = [round(x / n, 5), round(y / n, 5)]
+    n_areas = 0
+    if scheme != "uk":
+        for name, entries in shards.items():
+            grouped: dict[str, list[list[float]]] = defaultdict(list)
+            for key, at in entries.items():
+                for length in areas:
+                    if len(key) > length >= shard:
+                        grouped[key[:length]].append(at)
+            for area, pts in grouped.items():
+                if area not in entries:
+                    entries[area] = [round(sum(p[0] for p in pts) / len(pts), 5), round(sum(p[1] for p in pts) / len(pts), 5)]
+                    n_areas += 1
+    pc_dir = out_dir / "geocode" / "pc"
+    if pc_dir.exists():
+        for old in pc_dir.glob("*.json"):
+            old.unlink()
+    pc_dir.mkdir(parents=True, exist_ok=True)
+    for name, entries in shards.items():
+        (pc_dir / f"{name}.json").write_text(json.dumps(dict(sorted(entries.items())), separators=(",", ":")))
+    return {"postcodes": len(sums), "outwards": len(shards), **({"postcodeAreas": n_areas} if n_areas else {})}

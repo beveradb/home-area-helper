@@ -60,7 +60,12 @@ describe("which region to show (the rules, in order)", () => {
     expect(guessRegion(both, "Asia/Tokyo")).toBe("gb");
     expect(guessRegion(both, undefined)).toBe("gb");
     expect(guessRegion([gb], "America/New_York")).toBe("gb");
-    expect(guessRegion([sc, entry("fr", "France")], "Europe/Paris")).toBe("us-sc"); // no gb: the first published
+    expect(guessRegion([sc, entry("jp", "Japan")], "Asia/Kolkata")).toBe("us-sc"); // no gb: the first published
+    // a clock in a country with a map puts it first, the Americas included (Toronto is Canada's)
+    expect(guessRegion([sc, gb, entry("fr", "France")], "Europe/Paris")).toBe("fr");
+    expect(guessRegion([sc, gb, entry("ca", "Canada")], "America/Toronto")).toBe("ca");
+    expect(guessRegion([sc, gb, entry("au", "Australia")], "Australia/Perth")).toBe("au");
+    expect(guessRegion([sc, gb], "America/Toronto")).toBe("us-sc");
     expect(orderRegions(both, "us-sc").map((r) => r.id)).toEqual(["us-sc", "gb"]);
     expect(orderRegions(both, "gb").map((r) => r.id)).toEqual(["gb", "us-sc"]);
     expect(orderRegions([gb, entry("fr", "France"), sc], "us-sc").map((r) => r.id)).toEqual(["us-sc", "gb", "fr"]);

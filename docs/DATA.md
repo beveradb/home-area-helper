@@ -764,3 +764,19 @@ the search index 509 MB (277,388 street rows; largest address shard `der_.json` 
 - A 20-minute bike ride to the UMC Utrecht (Heidelberglaan 100), liveability better half: one
   area of 27 km² from Wittevrouwen to De Bilt and Bunnik.
 
+## New Zealand (`nz`)
+
+The North, South and Stewart Islands and the islands close to them (box 166.3, -47.4 to 178.7,
+-34.3; the Chatham Islands are outside).
+
+- **Zones:** 2,285 SA2 2023 areas (about 2,000 people each) with the University of Auckland's
+  IMD23: overall, crime, education, income, employment, health, housing, access to services.
+  `zones.pmtiles` 8.8 MB. Lakes and uninhabited islands (25 areas) have no figure.
+- **Roads, places, walkability, addresses:** Geofabrik `australia-oceania/new-zealand` (407 MB),
+  speed profile `nz`. No address register (OSM has about 96% of LINZ's).
+- **Postcodes:** 1,737 four-digit codes from GeoNames, one point each.
+- **Timetables:** twelve regional feeds (Auckland, Wellington, Christchurch, Waikato, Otago, Bay
+  of Plenty, Manawatū-Whanganui, Hawke's Bay, Northland, Nelson, Taranaki, Mahu City Express);
+  129,987 morning connections, 15,710 stops, 2.4 MB. Trains: Auckland and Wellington suburban,
+  Te Huia. No intercity coaches, long-distance trains or Cook Strait ferries.
+- **Homes:** on our own map from homes.co.nz through the listings service (rent and sale; rents by the week). No portal link carries the area yet.

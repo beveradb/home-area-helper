@@ -89,9 +89,18 @@ export interface RegionManifest {
     postcodes: string;
     names: string;
     /** How postcode-like input is read and sharded. Older manifests lack it: "uk". */
-    postcode?: "uk" | "us-zip" | "nl";
+    postcode?: "uk" | "us-zip" | "nl" | "pattern" | "none";
+    /**
+     * With `postcode: "pattern"`: how the country writes its codes. `pattern` is a regular
+     * expression for a whole code or a searchable area of one; a code is looked up, letters and
+     * digits only, in the shard named by its first `shard` characters. `position`: where it goes
+     * in an address ("Sydney NSW 2000", or "75001 Paris").
+     */
+    postcodeFormat?: { pattern: string; shard: number; areas?: number[]; position: "end" | "before-town"; label: string; areaLabel?: string };
+    /** What people write for the country at the end of an address ("Ireland", "Éire"). */
+    countryNames?: string[];
     /** The language addresses are written in, where it isn't English: Dutch puts the number after the street. */
-    language?: "nl";
+    language?: string;
     near?: { path: string; cellLon: number; cellLat: number };
     /** Every other named thing and street addresses, from OSM (pipeline/hah/find.py). Optional. */
     find?: { find: string; findKeys: string; addr: string; addrKeys: string };

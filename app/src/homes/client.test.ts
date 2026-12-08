@@ -271,6 +271,10 @@ describe("filters in answers", () => {
     expect(cleanListing({ ...base, tags: ["house", 3, "x".repeat(50)], hoa: 120, availableFrom: "2026-12-20", stories: "2" })).toMatchObject({ tags: ["house"], hoa: 120, availableFrom: "2026-12-20" });
     expect(cleanListing({ ...base, tags: "house", availableFrom: "soon" })).not.toHaveProperty("tags");
     expect(cleanListing({ ...base, availableFrom: "soon" })).not.toHaveProperty("availableFrom");
+    // a rent by the month or by the week (New Zealand); any other period is dropped
+    expect(cleanListing({ ...base, pricePeriod: "week" })).toMatchObject({ pricePeriod: "week" });
+    expect(cleanListing({ ...base, pricePeriod: "month" })).toMatchObject({ pricePeriod: "month" });
+    expect(cleanListing({ ...base, pricePeriod: "year" })).not.toHaveProperty("pricePeriod");
   });
   test("notes name known filters only", () => {
     expect(cleanNotes({ without: { student: 12, nope: 3, dogs: -1, types: 1.5 }, unchecked: ["dogs", "nope", 4], lookupsLeft: 7.4 })).toEqual({ without: { student: 12 }, unchecked: ["dogs"], lookupsLeft: 7 });

@@ -12,6 +12,7 @@ import austin from "./assets/example-us-tx.jpg";
 import nyu from "./assets/example-us-ny.jpg";
 import berkeley from "./assets/example-us-ca.jpg";
 import utrecht from "./assets/example-nl.jpg";
+import auckland from "./assets/example-nz.jpg";
 import { type AnySearch, DEFAULT_PREFS, newTarget } from "./state/types";
 
 export interface Example {
@@ -93,6 +94,17 @@ export const EXAMPLES: Record<string, Example> = {
     image: utrecht,
     search: {
       targets: [newTarget({ id: "example", label: "Utrecht Centraal", at: [5.1104, 52.0894], modes: { cycle: 20 } })],
+      combine: "all",
+      filters: { deprivation: { overall: 6 }, walkability: 0 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
+  nz: {
+    caption: "Within a 20 minute cycle of the University of Auckland, in the better half for deprivation",
+    image: auckland,
+    search: {
+      targets: [newTarget({ id: "example", label: "University of Auckland", at: [174.77, -36.8523], modes: { cycle: 20 } })],
       combine: "all",
       filters: { deprivation: { overall: 6 }, walkability: 0 },
       area: null,

@@ -4,7 +4,7 @@ import { cap, type Phrases } from "../words";
 import { ENTRIES } from "./filters";
 import type { Listing } from "./types";
 
-const SOURCES: Record<string, string> = { redfin: "Redfin", realtor: "Realtor.com", rentcast: "RentCast" };
+const SOURCES: Record<string, string> = { redfin: "Redfin", realtor: "Realtor.com", rentcast: "RentCast", homesnz: "homes.co.nz" };
 
 /** The name people know a source by. */
 export const sourceName = (source: string): string => SOURCES[source] ?? cap(source);
@@ -19,19 +19,30 @@ const isRange = (l: Listing): boolean => l.price == null && l.units?.minPrice !=
 
 function money(n: number, l: Listing, w: Phrases): string {
   try {
-    return new Intl.NumberFormat(w.locale, { style: "currency", currency: l.currency || w.currencyCode, maximumFractionDigits: 0 }).format(n);
+    // the sign alone ("$720", not "NZ$720"): every home in a region is in that region's money
+    return new Intl.NumberFormat(w.locale, { style: "currency", currency: l.currency || w.currencyCode, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 }).format(n);
   } catch {
     // a currency code the browser doesn't know
     return `${w.currency}${Math.round(n).toLocaleString(w.locale)}`;
   }
 }
 
-/** "$835,000", "$1,450/mo", "From $1,450/mo"; null when the listing gives no price. */
+/** "$835,000", "$1,450/mo", "From $1,450/mo", "$720 pw"; null when the listing gives no price. */
 export function priceText(l: Listing, w: Phrases): string | null {
   const p = priceOf(l);
   if (p == null) return null;
-  const text = `${money(p, l, w)}${l.pricePeriod === "month" ? w.perMonth : ""}`;
+  const text = `${money(p, l, w)}${l.pricePeriod === "month" ? w.perMonth : l.pricePeriod === "week" ? w.perWeek : ""}`;
   return isRange(l) ? `From ${text}` : text;
+}
+
+// where a source's money isn't the locale's: its currency sign, and a rent it quotes by the week
+const MONEY: Record<string, { sign: string; rentPer?: "week" }> = { funda: { sign: "€" }, homesnz: { sign: "$", rentPer: "week" } };
+
+/** What the price fields of the filter form are called: "Rent, $ per week", "Price, €". */
+export function priceLabel(source: string | null, rent: boolean, w: Phrases): string {
+  const m = source ? MONEY[source] : undefined;
+  const sign = m?.sign ?? w.currency;
+  return rent ? `Rent, ${sign} per ${m?.rentPer ?? "month"}` : `Price, ${sign}`;
 }
 
 const trim = (n: number): string => String(Math.round(n * 10) / 10);
@@ -43,7 +54,7 @@ export function pinText(l: Listing, w: Phrases): string | null {
   // the symbol alone, as the locale writes it
   const symbol = money(0, l, w).replace(/[\d\s.,]/g, "") || w.currency;
   let short: string;
-  if (l.pricePeriod === "month" || p < 10_000) short = `${symbol}${Math.round(p).toLocaleString(w.locale)}`;
+  if (l.pricePeriod || p < 10_000) short = `${symbol}${Math.round(p).toLocaleString(w.locale)}`;
   else if (p < 999_500) short = `${symbol}${Math.round(p / 1000)}k`;
   else short = `${symbol}${trim(p / 1_000_000)}M`;
   return isRange(l) ? `from ${short}` : short;

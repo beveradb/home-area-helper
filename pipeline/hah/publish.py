@@ -213,7 +213,10 @@ def publish(out_root: Path, region: str, version: str | None, *, prune: bool = T
         rclone_copy(staging / "raw", f"hahr2:{BUCKET}/{prefix}", env, [f"Cache-Control: {IMMUTABLE}"])
     validate(f"{PUBLIC_URL}/{prefix}", manifest)
 
-    # flip the pointer
+    # flip the pointer. The list is read again first: an upload takes minutes, and another
+    # session may have published a region meanwhile (two sessions added regions on 2026-12-08);
+    # writing back the copy read before the upload would drop theirs.
+    index = read_index(env)
     entry = {"id": region, "name": manifest["name"], "version": version, "path": prefix, "bbox": manifest["bbox"],
              "publishedAt": dt.datetime.now(dt.UTC).isoformat(timespec="seconds")}
     if manifest.get("area"):

@@ -1,0 +1,260 @@
+{"q": "Kerikeri", "cat": "town-bare", "at": [173.94739, -35.22676], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Whangaparaoa", "cat": "village-bare", "at": [174.76667, -36.63333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tauranga", "cat": "town-bare", "at": [176.16667, -37.68611], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Te Puke", "cat": "town-bare", "at": [176.33021, -37.77822], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Taihape", "cat": "village-bare", "at": [175.79799, -39.67819], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cromwell", "cat": "town-bare", "at": [169.20008, -45.03837], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "West Eyreton", "cat": "village-bare", "at": [172.38333, -43.35], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Dargaville", "cat": "town-bare", "at": [173.88333, -35.93333], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Hamilton", "cat": "town-bare", "at": [175.28333, -37.78333], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Paeroa", "cat": "village-bare", "at": [175.66667, -37.36667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ladbrooks", "cat": "village-bare", "at": [172.53333, -43.61667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Clarks Beach", "cat": "village-bare", "at": [174.71463, -37.14173], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Whanganui", "cat": "town-bare", "at": [175.05, -39.93333], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Sumner", "cat": "village-bare", "at": [172.76013, -43.56833], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bethlehem", "cat": "town-bare", "at": [176.10861, -37.69496], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Huntly", "cat": "town-bare", "at": [175.1602, -37.55821], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Richmond", "cat": "town-bare", "at": [173.18333, -41.33333], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ashburton", "cat": "town-bare", "at": [171.73011, -43.89834], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Clarkville", "cat": "village-bare", "at": [172.61667, -43.41667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Raglan", "cat": "village-bare", "at": [174.88333, -37.8], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Atawhai", "cat": "village-bare", "at": [173.31667, -41.23333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Rangiriri", "cat": "village-bare", "at": [175.12971, -37.4305], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Leeston", "cat": "village-bare", "at": [172.3, -43.76667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ngaio", "cat": "town-bare", "at": [174.77394, -41.25039], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Taupiri", "cat": "village-bare", "at": [175.191, -37.612], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Castlepoint", "cat": "village-bare", "at": [176.21667, -40.9], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Aotea", "cat": "village-bare", "at": [175.31021, -39.62824], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Waiatarua", "cat": "village-bare", "at": [174.58333, -36.93333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Oamaru", "cat": "town-bare", "at": [170.97087, -45.09758], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Maraetai", "cat": "village-bare", "at": [175.05, -36.88333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Carterton", "cat": "town-bare", "at": [175.5302, -41.01827], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Mangawhai Heads", "cat": "village-bare", "at": [174.57019, -36.08819], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Clevedon", "cat": "village-bare", "at": [175.05, -37.0], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Waitara", "cat": "town-bare", "at": [174.23836, -39.00158], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Otorohanga", "cat": "village-bare", "at": [175.2, -38.18333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "New Brighton", "cat": "town-bare", "at": [172.73333, -43.51667], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Moturoa", "cat": "village-bare", "at": [174.03563, -39.06428], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Rahotu", "cat": "village-bare", "at": [173.8, -39.33333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Paekakariki", "cat": "village-bare", "at": [174.95449, -40.98544], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Stratford", "cat": "town-bare", "at": [174.28368, -39.33762], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Mangorei", "cat": "village-bare", "at": [174.08333, -39.15], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Silverstream", "cat": "village-bare", "at": [175.0, -41.15], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Prebbleton", "cat": "town-bare", "at": [172.51667, -43.58333], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Rangiora", "cat": "town-bare", "at": [172.58356, -43.30437], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Homai", "cat": "town-bare", "at": [174.88333, -37.01667], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Port Chalmers", "cat": "village-bare", "at": [170.62037, -45.81664], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Mornington", "cat": "village-bare", "at": [170.46667, -45.88333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Newtown", "cat": "town-bare", "at": [174.77935, -41.31115], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Queenstown", "cat": "town-bare", "at": [168.66271, -45.03023], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Omokoroa", "cat": "town-bare", "at": [176.03497, -37.64849], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Parnell", "cat": "town-bare", "at": [174.78333, -36.86667], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Warkworth", "cat": "town-bare", "at": [174.66667, -36.4], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Kawakawa", "cat": "village-bare", "at": [174.06667, -35.38333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Wallaceville", "cat": "village-bare", "at": [175.05, -41.13333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Woodend", "cat": "town-bare", "at": [172.66667, -43.31667], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Pakuranga", "cat": "town-bare", "at": [174.91667, -36.88333], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Featherston", "cat": "village-bare", "at": [175.3202, -41.10827], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Patumahoe", "cat": "village-bare", "at": [174.83333, -37.18333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Waikowhai", "cat": "town-bare", "at": [169.88333, -43.45], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Brighton", "cat": "village-bare", "at": [170.33333, -45.95], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Murupara", "cat": "village-bare", "at": [176.7, -38.46667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ngongotaha", "cat": "town-bare", "at": [176.2, -38.08333], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Fairfield", "cat": "village-bare", "at": [170.4, -45.9], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Auckland", "cat": "town-bare", "at": [174.76349, -36.84853], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Onerahi", "cat": "town-bare", "at": [174.36667, -35.76667], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Macandrew Bay", "cat": "village-bare", "at": [170.6, -45.86667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Clive", "cat": "village-bare", "at": [176.91667, -39.58333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Lincoln", "cat": "town-bare", "at": [172.48333, -43.65], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Cambridge", "cat": "town-bare", "at": [175.4402, -37.87822], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Opaheke", "cat": "village-bare", "at": [174.96667, -37.08333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Thames", "cat": "town-bare", "at": [175.54011, -37.13832], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Putaruru", "cat": "village-bare", "at": [175.78021, -38.04822], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ealing", "cat": "village-bare", "at": [171.41667, -44.05], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Wakefield", "cat": "village-bare", "at": [173.05, -41.4], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Greytown", "cat": "village-bare", "at": [175.4602, -41.07827], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Avondale", "cat": "town-bare", "at": [174.7, -36.88333], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Remuera", "cat": "town-bare", "at": [174.79819, -36.88041], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Victoria", "cat": "village-bare", "at": [176.25093, -38.14235], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Whangarei", "cat": "town-bare", "at": [174.32391, -35.73167], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Westport", "cat": "village-bare", "at": [171.6037, -41.75262], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Otumoetai", "cat": "town-bare", "at": [176.13865, -37.67156], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Whakatane", "cat": "town-bare", "at": [176.98545, -37.95855], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Foxton Beach", "cat": "village-bare", "at": [175.22716, -40.46384], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Mission Bay", "cat": "village-bare", "at": [174.83167, -36.85472], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tiniroto", "cat": "village-bare", "at": [177.56667, -38.76667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Whitford", "cat": "village-bare", "at": [174.96667, -36.93333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Frankton", "cat": "village-bare", "at": [168.73361, -45.02125], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Dannevirke", "cat": "town-bare", "at": [176.10084, -40.20549], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Jack's Point", "cat": "village-bare", "at": [168.74828, -45.07356], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "East Taieri", "cat": "village-bare", "at": [170.33333, -45.9], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Johnsonville", "cat": "town-bare", "at": [174.80295, -41.22132], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Albany", "cat": "town-bare", "at": [174.7, -36.71667], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Otatara", "cat": "village-bare", "at": [168.3, -46.43333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tangiteroria", "cat": "village-bare", "at": [174.05, -35.81667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ngaruawahia", "cat": "town-bare", "at": [175.15554, -37.66738], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Papakura", "cat": "town-bare", "at": [174.94212, -37.0646], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Pukekohe East", "cat": "town-bare", "at": [174.95, -37.2], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Katikati", "cat": "town-bare", "at": [175.91667, -37.55], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Wadestown", "cat": "village-bare", "at": [174.76667, -41.26667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Loburn", "cat": "village-bare", "at": [172.53333, -43.25], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Wingatui", "cat": "village-bare", "at": [170.38333, -45.88333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Maungatapere", "cat": "village-bare", "at": [174.2, -35.75], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Reporoa", "cat": "village-bare", "at": [176.34117, -38.43594], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Pauanui", "cat": "village-bare", "at": [175.86667, -37.01667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Waimauku", "cat": "village-bare", "at": [174.5, -36.75], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Southbridge", "cat": "village-bare", "at": [172.25, -43.81667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Port Waikato", "cat": "village-bare", "at": [174.72755, -37.39014], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Havelock", "cat": "village-bare", "at": [173.76667, -41.28333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Athenree", "cat": "village-bare", "at": [175.91667, -37.46667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Leithfield", "cat": "village-bare", "at": [172.73333, -43.2], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bunnythorpe", "cat": "village-bare", "at": [175.63333, -40.28333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Riwaka", "cat": "village-bare", "at": [173.0, -41.08333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Paengaroa", "cat": "village-bare", "at": [176.41667, -37.81667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Patea", "cat": "village-bare", "at": [174.48333, -39.75833], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Burnham", "cat": "village-bare", "at": [172.31667, -43.61667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Dobson", "cat": "village-bare", "at": [171.35, -42.45], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ahipara", "cat": "village-bare", "at": [173.15563, -35.16604], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Raetihi", "cat": "village-bare", "at": [175.27725, -39.42877], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Weston", "cat": "village-bare", "at": [170.91667, -45.08333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Jerusalem", "cat": "village-bare", "at": [175.06667, -39.55], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ahaura", "cat": "village-bare", "at": [171.53928, -42.34925], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Wyndham", "cat": "village-bare", "at": [168.85, -46.33333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kerepehi", "cat": "village-bare", "at": [175.53333, -37.3], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ngunguru", "cat": "village-bare", "at": [174.5, -35.61667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Arthur’s Pass", "cat": "village-bare", "at": [171.56667, -42.95], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Maungaturoto", "cat": "village-bare", "at": [174.36667, -36.1], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Raupunga", "cat": "village-bare", "at": [177.21667, -39.03333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Mangawhai", "cat": "village-bare", "at": [174.56667, -36.11667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ohinemutu", "cat": "village-bare", "at": [176.28333, -38.15], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Waikuku Beach", "cat": "village-bare", "at": [172.71667, -43.28333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tolaga Bay", "cat": "village-bare", "at": [178.3, -38.36667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Wairakei", "cat": "village-bare", "at": [176.1, -38.63333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tuahiwi", "cat": "village-bare", "at": [172.65, -43.33333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hanmer Springs", "cat": "village-bare", "at": [172.81667, -42.51667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Whangarei Heads", "cat": "village-bare", "at": [174.5, -35.81667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kaukapakapa", "cat": "village-bare", "at": [174.5, -36.61667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Piha", "cat": "village-bare", "at": [174.46667, -36.95], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hope", "cat": "village-bare", "at": [173.15, -41.36667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sefton", "cat": "village-bare", "at": [172.66667, -43.25], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ngatea", "cat": "village-bare", "at": [175.5, -37.28333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Maketu", "cat": "village-bare", "at": [176.45, -37.76667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tuatapere", "cat": "village-bare", "at": [167.68333, -46.13333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Otautau", "cat": "village-bare", "at": [168.0, -46.15], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Te Karaka", "cat": "village-bare", "at": [177.86667, -38.46667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Waiouru", "cat": "village-bare", "at": [175.66834, -39.47753], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kaitaia", "cat": "village-bare", "at": [173.26366, -35.11485], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Springston", "cat": "village-bare", "at": [172.41667, -43.65], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Waverley", "cat": "village-bare", "at": [174.63333, -39.76667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Outram", "cat": "village-bare", "at": [170.23333, -45.86667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ranfurly", "cat": "village-bare", "at": [170.1, -45.13333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Okato", "cat": "village-bare", "at": [173.88333, -39.2], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kennedys Bush", "cat": "village-bare", "at": [172.5816, -43.60324], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kaikoura", "cat": "village-bare", "at": [173.68333, -42.41667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kawhia", "cat": "village-bare", "at": [174.81667, -38.06667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Edendale", "cat": "village-bare", "at": [168.78333, -46.31667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Huia", "cat": "village-bare", "at": [174.56665, -36.99834], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cardrona", "cat": "village-bare", "at": [169.0, -44.88333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Palmerston", "cat": "village-bare", "at": [170.7201, -45.47837], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Swannanoa", "cat": "village-bare", "at": [172.46667, -43.38333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ratapiko", "cat": "village-bare", "at": [174.31667, -39.2], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Wallacetown", "cat": "village-bare", "at": [168.28333, -46.33333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gladstone", "cat": "village-bare", "at": [175.65, -41.08333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Rongotea", "cat": "village-bare", "at": [175.42514, -40.29262], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kirwee", "cat": "village-bare", "at": [172.21667, -43.5], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Pirongia", "cat": "village-bare", "at": [175.2, -38.0], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Te Puru", "cat": "village-bare", "at": [175.52041, -37.04658], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Puniho", "cat": "village-bare", "at": [173.83333, -39.2], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Runanga", "cat": "village-bare", "at": [171.25013, -42.39828], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Arthurs Point", "cat": "village-bare", "at": [168.66667, -44.98333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Matata", "cat": "village-bare", "at": [176.75, -37.88333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gloriavale Christian Church", "cat": "village-bare", "at": [171.70301, -42.60552], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Parakai", "cat": "village-bare", "at": [174.43333, -36.65], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tirau", "cat": "village-bare", "at": [175.75, -37.98333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hicks Bay", "cat": "village-bare", "at": [178.3, -37.6], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Piopio", "cat": "village-bare", "at": [175.01667, -38.46667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Oneroa", "cat": "village-bare", "at": [175.01019, -36.77819], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Fairlie", "cat": "village-bare", "at": [170.83333, -44.1], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tokomaru", "cat": "village-bare", "at": [175.50934, -40.473], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Opua", "cat": "village-bare", "at": [174.11667, -35.31667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cable Bay", "cat": "village-bare", "at": [173.49283, -34.99438], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Portobello", "cat": "village-bare", "at": [170.65, -45.85], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ohariu", "cat": "village-bare", "at": [174.76667, -41.2], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kaiwaka", "cat": "village-bare", "at": [174.45, -36.16667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Haruru", "cat": "village-bare", "at": [174.05434, -35.28066], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Russell", "cat": "village-bare", "at": [174.12257, -35.26153], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Mamaku", "cat": "village-bare", "at": [176.08333, -38.1], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Whakatu", "cat": "village-bare", "at": [176.88333, -39.6], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Himatangi", "cat": "village-bare", "at": [175.3153, -40.39146], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Reefton", "cat": "village-bare", "at": [171.86667, -42.11667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Judgeford", "cat": "village-bare", "at": [174.93333, -41.11667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Waikouaiti", "cat": "village-bare", "at": [170.6501, -45.58837], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ruatoria", "cat": "village-bare", "at": [178.33333, -37.88333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Muriwai Beach", "cat": "village-bare", "at": [174.43298, -36.83659], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Moawhango", "cat": "village-bare", "at": [175.86227, -39.58016], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Halcombe", "cat": "village-bare", "at": [175.4944, -40.14332], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hakataramea", "cat": "village-bare", "at": [170.48333, -44.73333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sanson", "cat": "village-bare", "at": [175.42445, -40.22011], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Rawene", "cat": "village-bare", "at": [173.50317, -35.40217], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bombay", "cat": "village-bare", "at": [174.98333, -37.16667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Waimana", "cat": "village-bare", "at": [177.08333, -38.15], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "0243", "cat": "postcode", "at": [174.0667, -35.3833], "km": 0.5, "src": "built-postcodes"}
+{"q": "7771", "cat": "postcode", "at": [171.4333, -43.65], "km": 0.5, "src": "built-postcodes"}
+{"q": "0547", "cat": "postcode", "at": [174.35, -36.1], "km": 0.5, "src": "built-postcodes"}
+{"q": "6012", "cat": "postcode", "at": [174.7414, -41.2837], "km": 0.5, "src": "built-postcodes"}
+{"q": "7210", "cat": "postcode", "at": [174.0833, -41.6667], "km": 0.5, "src": "built-postcodes"}
+{"q": "7540", "cat": "postcode", "at": [172.0167, -43.3833], "km": 0.5, "src": "built-postcodes"}
+{"q": "5840", "cat": "postcode", "at": [175.6575, -40.9597], "km": 0.5, "src": "built-postcodes"}
+{"q": "4210", "cat": "postcode", "at": [176.6002, -39.9382], "km": 0.5, "src": "built-postcodes"}
+{"q": "4640", "cat": "postcode", "at": [174.2833, -39.5917], "km": 0.5, "src": "built-postcodes"}
+{"q": "7610", "cat": "postcode", "at": [172.6667, -43.3167], "km": 0.5, "src": "built-postcodes"}
+{"q": "8840", "cat": "postcode", "at": [172.7601, -43.5683], "km": 0.5, "src": "built-postcodes"}
+{"q": "8140", "cat": "postcode", "at": [172.6333, -43.5333], "km": 0.5, "src": "built-postcodes"}
+{"q": "0630", "cat": "postcode", "at": [174.7367, -36.7193], "km": 0.5, "src": "built-postcodes"}
+{"q": "5140", "cat": "postcode", "at": [175.0702, -41.1183], "km": 0.5, "src": "built-postcodes"}
+{"q": "2571", "cat": "postcode", "at": [174.9833, -36.9167], "km": 0.5, "src": "built-postcodes"}
+{"q": "3546", "cat": "postcode", "at": [175.8667, -37.0167], "km": 0.5, "src": "built-postcodes"}
+{"q": "2240", "cat": "postcode", "at": [174.8833, -37.0167], "km": 0.5, "src": "built-postcodes"}
+{"q": "3875", "cat": "postcode", "at": [175.3, -38.05], "km": 0.5, "src": "built-postcodes"}
+{"q": "2441", "cat": "postcode", "at": [175.069, -37.319], "km": 0.5, "src": "built-postcodes"}
+{"q": "3118", "cat": "postcode", "at": [176.2846, -37.6973], "km": 0.5, "src": "built-postcodes"}
+{"q": "4050", "cat": "postcode", "at": [178.3667, -37.6333], "km": 0.5, "src": "built-postcodes"}
+{"q": "9510", "cat": "postcode", "at": [169.5499, -45.9419], "km": 0.5, "src": "built-postcodes"}
+{"q": "5028", "cat": "postcode", "at": [174.8412, -41.1897], "km": 0.5, "src": "built-postcodes"}
+{"q": "1543", "cat": "postcode", "at": [174.7943, -36.8906], "km": 0.5, "src": "built-postcodes"}
+{"q": "7942", "cat": "postcode", "at": [171.2546, -44.4029], "km": 0.5, "src": "built-postcodes"}
+{"q": "9741", "cat": "postcode", "at": [168.3333, -46.15], "km": 0.5, "src": "built-postcodes"}
+{"q": "3445", "cat": "postcode", "at": [175.771, -38.3741], "km": 0.5, "src": "built-postcodes"}
+{"q": "0841", "cat": "postcode", "at": [174.55, -36.7667], "km": 0.5, "src": "built-postcodes"}
+{"q": "9012", "cat": "postcode", "at": [170.4901, -45.8984], "km": 0.5, "src": "built-postcodes"}
+{"q": "9443", "cat": "postcode", "at": [170.7201, -45.4784], "km": 0.5, "src": "built-postcodes"}
+{"q": "1440", "cat": "postcode", "at": [174.7502, -36.8982], "km": 0.5, "src": "built-postcodes"}
+{"q": "1841", "cat": "postcode", "at": [175.0833, -36.7833], "km": 0.5, "src": "built-postcodes"}
+{"q": "3225", "cat": "postcode", "at": [174.8833, -37.8], "km": 0.5, "src": "built-postcodes"}
+{"q": "4702", "cat": "postcode", "at": [175.5402, -40.2183], "km": 0.5, "src": "built-postcodes"}
+{"q": "0745", "cat": "postcode", "at": [174.7211, -36.7826], "km": 0.5, "src": "built-postcodes"}
+{"q": "9242", "cat": "postcode", "at": [169.5333, -46.1], "km": 0.5, "src": "built-postcodes"}
+{"q": "7343", "cat": "postcode", "at": [173.05, -42.65], "km": 0.5, "src": "built-postcodes"}
+{"q": "9818", "cat": "postcode", "at": [168.129, -46.8989], "km": 0.5, "src": "built-postcodes"}
+{"q": "4976", "cat": "postcode", "at": [176.1463, -40.1908], "km": 0.5, "src": "built-postcodes"}
+{"q": "7007", "cat": "postcode", "at": [173.1, -41.25], "km": 0.5, "src": "built-postcodes"}
+{"q": "0148", "cat": "postcode", "at": [174.3104, -35.7317], "km": 0.5, "src": "built-postcodes"}
+{"q": "4818", "cat": "postcode", "at": [175.3846, -40.1749], "km": 0.5, "src": "built-postcodes"}
+{"q": "2120", "cat": "postcode", "at": [174.9036, -37.202], "km": 0.5, "src": "built-postcodes"}
+{"q": "5372", "cat": "postcode", "at": [175.1667, -41.0833], "km": 0.5, "src": "built-postcodes"}
+{"q": "8942", "cat": "postcode", "at": [172.7254, -43.6289], "km": 0.5, "src": "built-postcodes"}
+{"q": "3971", "cat": "postcode", "at": [174.8667, -38.3833], "km": 0.5, "src": "built-postcodes"}
+{"q": "3332", "cat": "postcode", "at": [176.1, -38.6333], "km": 0.5, "src": "built-postcodes"}
+{"q": "1340", "cat": "postcode", "at": [174.7302, -36.8982], "km": 0.5, "src": "built-postcodes"}
+{"q": "0310", "cat": "postcode", "at": [173.8833, -35.9333], "km": 0.5, "src": "built-postcodes"}
+{"q": "6972", "cat": "postcode", "at": [174.7102, -41.2883], "km": 0.5, "src": "built-postcodes"}
+{"q": "4520", "cat": "postcode", "at": [174.4667, -39.7583], "km": 0.5, "src": "built-postcodes"}
+{"q": "8641", "cat": "postcode", "at": [172.7333, -43.5167], "km": 0.5, "src": "built-postcodes"}
+{"q": "6441", "cat": "postcode", "at": [174.7739, -41.2504], "km": 0.5, "src": "built-postcodes"}
+{"q": "5710", "cat": "postcode", "at": [175.3202, -41.1083], "km": 0.5, "src": "built-postcodes"}
+{"q": "1742", "cat": "postcode", "at": [174.8202, -36.8682], "km": 0.5, "src": "built-postcodes"}
+{"q": "8013", "cat": "postcode", "at": [172.6333, -43.5333], "km": 0.5, "src": "built-postcodes"}
+{"q": "0930", "cat": "postcode", "at": [174.7667, -36.6333], "km": 0.5, "src": "built-postcodes"}
+{"q": "7844", "cat": "postcode", "at": [171.5086, -42.3489], "km": 0.5, "src": "built-postcodes"}
+{"q": "3600", "cat": "postcode", "at": [175.6667, -37.3667], "km": 0.5, "src": "built-postcodes"}
+{"q": "4154", "cat": "postcode", "at": [176.7802, -39.6182], "km": 0.5, "src": "built-postcodes"}

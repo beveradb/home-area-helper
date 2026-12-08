@@ -58,6 +58,17 @@ GENERIC_STREET = {
     "southeast", "southwest", "old", "new", "the", "upper", "lower", "great", "little", "us",
     "state", "route", "county", "of", "heol", "ffordd", "stryd", "lon", "rhodfa",
 }
+# Kinds of street that come first in a language ("rue de Rivoli", "calle Mayor", "via Roma"): never
+# the word a street is filed under when it has another, in a region whose manifest names that
+# language (``geocode.language``). Keep in step with LANGUAGES in app/src/geocode.ts.
+LANGUAGE_GENERIC: dict[str, frozenset[str]] = {
+    "fr": frozenset("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier "
+                    "esplanade promenade faubourg residence lotissement".split()),
+    "es": frozenset("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa "
+                    "passeig rua kalea glorieta pasaje".split()),
+    "it": frozenset("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita".split()),
+    "pt": frozenset("rua avenida praca travessa estrada largo alameda calcada beco".split()),
+}
 STOP_WORDS = {"the", "of", "and", "at", "in", "on", "for", "a", "an", "de", "la", "le", "by"}
 
 # What a named thing is, from its tags, in the order checked. The value of the first key present
@@ -139,10 +150,11 @@ def key_words(name: str) -> list[str]:
     return sorted({w for w in street_words(name) if len(w) >= 3 and w not in STOP_WORDS})
 
 
-def street_key_words(street: str) -> list[str]:
-    """The words a street is filed under: the distinctive ones, or all of them if it has none."""
+def street_key_words(street: str, generic: frozenset[str] = frozenset()) -> list[str]:
+    """The words a street is filed under: the distinctive ones, or all of them if it has none.
+    ``generic``: the region's language's own kinds of street (LANGUAGE_GENERIC)."""
     words = [w for w in street_words(street) if len(w) >= 3 or w.isdigit()]
-    core = [w for w in words if w not in GENERIC_STREET]
+    core = [w for w in words if w not in GENERIC_STREET and w not in generic]
     return sorted(set(core or words))
 
 
@@ -663,7 +675,7 @@ def keep_within(c: Collected, within) -> Collected:
 
 
 def build_find(pbf: Path, out_dir: Path, work: Path, prefiltered: bool = False, ranges=(),
-               admin: AdminAreas | None = None, points=(), within=None) -> tuple[list[list], dict]:
+               admin: AdminAreas | None = None, points=(), within=None, language: str | None = None) -> tuple[list[list], dict]:
     """Collect from the extract and write ``find``, ``addr`` and (given ``admin``) ``admin.json``.
     Returns the places, with their context and admin areas, for the caller to write as the
     gazetteer, and stats.
@@ -705,7 +717,8 @@ def build_find(pbf: Path, out_dir: Path, work: Path, prefiltered: bool = False, 
     # filed under its name's words and its street's distinctive ones (not the town's)
     find = write_sharded(pois, lambda r: key_words(r[0]) + (key_words(r[6]) if len(r) > 6 else []) + (street_key_words(r[5].split(",")[0]) if r[5] else []),
                          geo / "find", sort_key=lambda r: -r[4])
-    addr = write_sharded(streets, lambda r: street_key_words(r[0]), geo / "addr",
+    generic = LANGUAGE_GENERIC.get(language or "", frozenset())
+    addr = write_sharded(streets, lambda r: street_key_words(r[0], generic), geo / "addr",
                          sort_key=lambda r: -(len(r[2]) + (len(r[3]) if len(r) > 3 else 0)), trim=False, cap=WORD_CAP)
     return places, {**stats, "junctions": sum(1 for j in c.junctions.values() if j[4]), "findRows": find["rows"], "findShards": find["shards"], "addrStreets": addr["rows"],
                     "addrShards": addr["shards"], "addresses": len(c.addresses), "addressPoints": len(points), "streetWays": len(c.ways),

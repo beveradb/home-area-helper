@@ -62,12 +62,54 @@ _DRIVE_DEFAULT_KMH_NL = {
     "unclassified": 60, "road": 50, "residential": 30, "living_street": 15, "service": 15,
     "motorway_link": 70, "trunk_link": 60, "primary_link": 50, "secondary_link": 45, "tertiary_link": 40,
 }
-DRIVE_DEFAULTS_KMH = {"gb": _DRIVE_DEFAULT_KMH, "us": _DRIVE_DEFAULT_KMH_US, "nl": _DRIVE_DEFAULT_KMH_NL}
+
+
+def _metric(motorway: int, rural: int, urban: int = 50, residential: int = 40) -> dict[str, int]:
+    """Untuned defaults for a country from its three general limits (motorway, open road, built-up)
+    in km/h: what a road of each kind is usually posted at, a step below the general limit as roads
+    get smaller."""
+    return {
+        "motorway": motorway, "trunk": min(motorway, rural + 10) if motorway > rural else rural, "primary": rural - 10,
+        "secondary": rural - 20, "tertiary": max(urban, rural - 30), "unclassified": max(urban, rural - 40), "road": urban,
+        "residential": residential, "living_street": 15, "service": 15,
+        "motorway_link": 70, "trunk_link": 60, "primary_link": 50, "secondary_link": 45, "tertiary_link": 40,
+    }
+
+
+# Countries added 2026-12-08, all untuned (docs/ACCURACY.md): general limits from each country's
+# road rules. Ireland: motorways 120, national roads 100, regional and local 80 (rural local roads
+# 60 since 2025), built-up 50. Australia: 110 on rural freeways (100 urban), 100 open road, 50
+# built-up. New Zealand: 100 open road and motorways, 50 urban. Canada: 100 on freeways (110 in
+# places), 80 rural, 50 urban.
+DRIVE_DEFAULTS_KMH = {
+    "gb": _DRIVE_DEFAULT_KMH, "us": _DRIVE_DEFAULT_KMH_US, "nl": _DRIVE_DEFAULT_KMH_NL,
+    "ie": _metric(120, 100, 50, 40) | {"primary": 90, "secondary": 75, "tertiary": 60, "unclassified": 50},
+    "au": _metric(110, 100, 50, 45), "nz": _metric(100, 100, 50, 45) | {"trunk": 100, "primary": 85},
+    "ca": _metric(100, 80, 50, 40) | {"trunk": 90, "primary": 75, "secondary": 65, "tertiary": 55, "unclassified": 50},
+    # Sweden: 70 outside built-up areas unless signed (often 80 or 90), 50 inside, motorways 110.
+    # Finland: 80 outside, 50 inside, motorways 120 in summer and 100 in winter (the timetables are
+    # December's: 100).
+    "se": _metric(110, 80, 50, 40) | {"trunk": 90, "primary": 80, "secondary": 70, "tertiary": 60, "unclassified": 50},
+    "fi": _metric(100, 80, 50, 40) | {"trunk": 90, "primary": 80, "secondary": 70, "tertiary": 60, "unclassified": 50},
+    # Norway: 80 outside built-up areas, 50 inside, motorways 110 (90 to 110 as signed)
+    "no": _metric(110, 80, 50, 40) | {"trunk": 85, "primary": 75, "secondary": 65, "tertiary": 55, "unclassified": 50},
+    # a European country with 130 motorways and 50 in town (France, Belgium 120, Spain 120 …): each
+    # gets its own line when it is added, with its own limits
+}
 # Implied limits a profile understands (``maxspeed=NL:urban``; OSM wiki "Default speed limits").
 # NL motorways are 100 km/h from 06:00 to 19:00: the daytime figure, as for the default.
 IMPLIED_KMH = {
     "nl": {"nl:urban": 50, "nl:rural": 80, "nl:trunk": 100, "nl:motorway": 100, "nl:zone30": 30,
            "nl:zone60": 60, "nl:living_street": 15},
+    "ie": {"ie:urban": 50, "ie:rural": 80, "ie:national": 100, "ie:motorway": 120, "ie:local": 60, "ie:regional": 80},
+    "au": {"au:urban": 50, "au:rural": 100, "au:motorway": 110, "au:school": 40},
+    "nz": {"nz:urban": 50, "nz:rural": 100, "nz:motorway": 100},
+    "no": {"no:urban": 50, "no:rural": 80, "no:motorway": 110, "no:living_street": 15},
+    "se": {"se:urban": 50, "se:rural": 70, "se:trunk": 90, "se:motorway": 110},
+    "fi": {"fi:urban": 50, "fi:rural": 80, "fi:trunk": 100, "fi:motorway": 100},
+    "ca": {"ca:urban": 50, "ca:rural": 80, "ca:motorway": 100,
+           **{f"ca-{p}:urban": 50 for p in ("on", "qc", "bc", "ab", "mb", "sk", "ns", "nb", "nl", "pe")},
+           **{f"ca-{p}:rural": 80 for p in ("on", "qc", "bc", "ab", "mb", "sk", "ns", "nb", "nl", "pe")}},
 }
 PROFILES = tuple(DRIVE_DEFAULTS_KMH)
 _DRIVABLE = set(_DRIVE_DEFAULT_KMH)

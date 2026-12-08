@@ -84,7 +84,7 @@ Areas captured before the guard existed are loaded into its record with
 
 ## API
 
-- `GET /healthz` → `{ok, version, commit, catalogue, sources: {redfin: "ok" | "open" | "budget", realtor: …, rentcast: …, funda: …}}`:
+- `GET /healthz` → `{ok, version, commit, catalogue, sources: {redfin: "ok" | "open" | "budget", realtor: …, rentcast: …, funda: …, homesnz: …}}`:
   one entry per source that was built (`open`: paused after a block; `budget`: its request budget is
   spent). `version` is the package's, `commit` the one `deploy.sh` deployed from (`unknown` otherwise),
   `catalogue` the first 12 hex of `filters.json`'s SHA-256. No auth, no upstream calls.
@@ -169,7 +169,7 @@ debug level only.
 ## Sources
 
 A region lists its sources in order (`REGIONS` in `config.py`; every US state is `redfin`, `realtor`,
-`rentcast`; `nl` is `funda` alone). Each missing cell is asked of the first source that is not paused and has budget
+`rentcast`; `nl` is `funda` alone, `nz` is `homesnz` alone). Each missing cell is asked of the first source that is not paused and has budget
 left; if that one is blocked or fails, the next is tried. `app.py` builds only the sources whose
 module exists and which are enabled.
 
@@ -179,6 +179,7 @@ module exists and which are enabled.
 | `realtor` | Realtor.com's GraphQL search endpoint, called directly with `httpx` (not through HomeHarvest; see below), as a circle around the cell | the same fields, **with a photo and remarks for nearly every home, sale and rent**; rental buildings as price and beds ranges; listing link on realtor.com | **200 homes a request** (the source refuses more); 200 requests a day (`budget_realtor`) | The same as Redfin. No retries |
 | `rentcast` | RentCast's official API with our key, as a circle around the cell | price, beds, baths, type, address, sqft, lot, year built, days on market, status; MLS name and number, office name. **No photo, no remarks, no listing link** (`url` is a web search for the address) | 500 homes a request; **50 requests a calendar month** (`budget_rentcast_month`, the free tier; UTC months) | **Not built without `RENTCAST_KEY`.** HTTP 429 pauses it like a block. 401 or 403 means our key was refused: logged as an error, treated as a failure, not as a block |
 | `funda` (`nl` only) | funda.nl's website search with the cell drawn as `custom_area`, fetched with curl_cffi as Safari; up to 3 pages of 15 (`funda_max_pages`), paced `pace_s` apart | price, beds, type (house or apartment), address in Dutch order, floor area (`m2`, and `sqft` from it), plot, days listed, status, photo, energy label and rooms in `extra`. **Placed at the postcode's middle** (our `geocode/pc`), not the door | 45 homes a lookup; 300 lookups a day (`budget_funda`) | Its bot check page, HTTP 403 or 429: as Redfin. Our data host failing is a failure (retryable) |
+| `homesnz` (`nz` only) | homes.co.nz's own JSON gateway (`POST /map/cards`), plain HTTP, the cell as an encoded polyline; one request of up to 350 homes, a second page for a busier cell (`homesnz_max_pages`), paced `pace_s` apart | price read from its words (**rents per week**, `pricePeriod: "week"`), beds, baths, floor area (`m2`, and `sqft` from it), address, its own coordinates, days listed, how it is sold (`status`: auction, tender, negotiation), photo, car spaces; house or flat only where the title says | 700 homes a lookup; 300 lookups a day (`budget_homesnz`) | HTTP 403 or 429, or an answer that isn't JSON: as Redfin. **No transports, no getting round a refusal** |
 
 Realtor.com and RentCast take a centre and a radius, not a polygon. The radius is the distance
 from the cell's centre to its corners (2.3 miles for a 0.05° cell in South Carolina), so the
@@ -303,6 +304,62 @@ python -m hah_listings.cli probe funda --channel buy --pages 2 --bbox=5.10,52.05
 It defaults to `--region nl` and a Woerden cell. Run it from hf2, where Safari impersonation was
 tested, with `HAH_LISTINGS_PACE_S=25` to space pages. `--transport proxyempire` (or `firecrawl`,
 or several, in order) fetches through those only; it prints which one answered.
+
+## homes.co.nz (New Zealand)
+
+`nz`'s only source, from listings 0.8.0 (2026-12-08): the JSON gateway behind homes.co.nz's own map
+(the site is Trade Me's). `adapters/homesnz.py`; the source's entry in `docs/DATA-SOURCES.md` has the terms.
+
+- `POST https://gateway.homes.co.nz/map/cards` with JSON `{"polylines": ["<the ring>"], "limit": 350,
+  "page": 1, "for_sale": …, "for_rent": …, "display_rentals": …, "just_sold": false, "off_market": false}`.
+  The ring is a Google encoded polyline, precision 5, **latitude first** (Funda's is longitude
+  first). Rent sets `for_rent` and `display_rentals`, buy sets `for_sale`. No key, no cookie, a
+  plain `User-Agent`.
+- The answer is `{"map_items": null, "cards": [...], "clusters": null, "hits": n, "error": ""}`,
+  newest first; `cards` is `null` when there are none. A card has `id` (the listing's), `state`
+  (0 for sale, 3 to rent: any other is dropped), `point {lat, long}` (the home's own position),
+  `url` (its page is `https://homes.co.nz/address` + that path), `display_price`, `date`,
+  `tm_ids` (Trade Me's listing numbers), `branches` (the agency) and `property_details`:
+  `display_address`, `num_bedrooms`, `num_bathrooms`, `num_car_spaces`, `garage_parking`,
+  `floor_area` and `land_area` (m², from the council's record of the property, so now and then a
+  whole building's), `ownership_type`, `unit_identifier`, `decade_built`, `headline`,
+  `cover_image_url` (+ `_source`: `listing` for a photo, `map` for a drawn one, which is left out).
+- **Prices are words.** `price` is always `null` and `display_price_short` always "TBC".
+  `display_price` is "$720 per week" for every rental seen (207), and for sales "Asking price
+  $590,000", "Enquiries over $999,000", "Price by negotiation", "Auction on 9 Dec, 12:30 pm",
+  "Deadline sale by 8 Dec", "For sale by tender, 14 Dec" or empty. The adapter reads the dollar
+  amount; a sale without one has no price and says how it is sold in `status`. **Rents stay per
+  week** (`pricePeriod: "week"`, the first source that isn't monthly): the app says "pw" and
+  labels the price filter "per week", and the price filters go upstream in the same units.
+- **Pages.** `limit` is the page size and `page` (from 1) the next: 50 then 32 of 82 came with no
+  home twice. `limit: 350` (`source_cap`) took: 172 of 172 in one answer of 1.2 MB (the largest
+  seen, so a full page of 350 is untested). A lookup asks for a second page when `hits` says there
+  are more, and no third (`homesnz_max_pages` 2); beyond 700 homes a cell is `truncated`.
+- **Filters the gateway takes** (names from the site's script, each confirmed by a request):
+  `rent_min`, `rent_max`, `rent_bedrooms`, `rent_bedrooms_max`, `rent_bathrooms` for rentals;
+  `sale_min`, `sale_max`, `num_bedrooms`, `num_bedrooms_max` (`num_bathrooms`, unprobed) for
+  sales. The adapter sends price and bedrooms; the service checks them again on what comes back.
+  A sale with no stated price passes the gateway's price filter (it seems to use a figure it
+  doesn't send) and ours (an unknown price is never hidden).
+- Filters (`filters.json`, `sources` has `homesnz`): `minBaths`, `minM2`, `maxM2`, and `maxDays`
+  when buying, all checked by us on every home, so none costs a request. No type filter: the
+  gateway names no property type. `type` is `flat` for a unit title with a unit number, `house`
+  for freehold with neither a unit number nor a "2/11" address, otherwise unknown.
+- Photos are on `s3-ap-southeast-2.amazonaws.com/homes-listing-images/` (in the app's
+  Content-Security-Policy by that path); any other host is dropped. No image was requested.
+- What was probed (2026-12-08, from the Mac, 8 requests about 2 s apart, all HTTP 200): Ponsonby
+  rent (35), sale page 1 (50 of 82) and page 2 (32); central Wellington sale (116) and rent (172)
+  with `limit: 350`; Ponsonby rent with `rent_max` 700 and bedrooms 2 to 2 (4, the same four our
+  own reading picks); Ponsonby sale 1 to 2 million with 3+ bedrooms (13, four of them unpriced);
+  Ponsonby rent with `rent_bathrooms` 2 (9, as counted). Every home was inside its box.
+- Fixtures: `homesnz_*.json` are six of those answers, cut to the fields the adapter reads, one
+  photo each, the agency's name kept and every agent, phone number and email removed.
+
+```bash
+python -m hah_listings.cli probe homesnz --channel rent --max-price 700 --min-beds 2 --save /tmp/homesnz
+```
+
+One request per channel, the first page of one Wellington cell (`--bbox` for another).
 
 ## Transports: direct, ProxyEmpire, Firecrawl
 

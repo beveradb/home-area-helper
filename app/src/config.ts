@@ -25,6 +25,8 @@ export const DEFAULT_REGION = "gb";
 export const REGIONS: Record<string, { path: string; blurb: string; home?: [number, number][] }> = {
   gb: { path: "/gb", blurb: "England, Scotland and Wales" },
   nl: { path: "/nl", blurb: "All twelve provinces" },
+  // countries added 2026-12-08 (pipeline/hah/regions/country.py), alphabetical by id
+  nz: { path: "/nz", blurb: "North, South and Stewart Islands" },
   // every US state the outlines file holds (the lower 48 and DC), published or not: "/us/sc"
   ...Object.fromEntries(
     Object.entries(usHomes as unknown as Record<string, [number, number][]>).map(([code, home]) => [`us-${code}`, { path: `/us/${code}`, blurb: "United States", home }]),

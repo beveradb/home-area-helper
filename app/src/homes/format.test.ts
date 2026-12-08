@@ -111,6 +111,28 @@ describe("possible bait listings", () => {
   });
 });
 
+test("a homes.co.nz home (New Zealand): dollars a week, square metres, the site named as it writes itself", async () => {
+  const { sizeText, priceLabel } = await import("./format");
+  const home: Listing = { id: "homesnz:bf2537e3", source: "homesnz", lat: -36.8558, lon: 174.7426, url: "https://homes.co.nz/address/auckland/ponsonby/2d-38-douglas-street/OYkWw", price: 720, pricePeriod: "week", currency: "NZD", beds: 2, baths: 1, m2: 74, sqft: 797, address: "2D/38-40 Douglas Street, Ponsonby" };
+  expect(priceText(home, gb)).toBe("$720 pw"); // "$", not "NZ$": everything in the region is in its dollars
+  expect(priceText(home, us)).toBe("$720/wk");
+  expect(pinText(home, gb)).toBe("$720");
+  expect(pinText({ ...home, price: 12500 }, gb)).toBe("$12,500"); // a rent is never shortened to "k"
+  const sale: Listing = { ...home, price: 1_495_000, pricePeriod: undefined };
+  expect(priceText(sale, gb)).toBe("$1,495,000");
+  expect(pinText(sale, gb)).toBe("$1.5M");
+  expect(sizeText(home, gb)).toBe("74 m²");
+  expect(homeName(home, gb)).toBe("$720 pw, 2 beds, 2D/38-40 Douglas Street, Ponsonby");
+  expect(viewLabel(home)).toBe("View on homes.co.nz");
+  // over the price fields of the filter form
+  expect(priceLabel("homesnz", true, gb)).toBe("Rent, $ per week");
+  expect(priceLabel("homesnz", false, gb)).toBe("Price, $");
+  expect(priceLabel("funda", true, gb)).toBe("Rent, € per month");
+  expect(priceLabel("redfin", true, us)).toBe("Rent, $ per month");
+  expect(priceLabel("rightmove", false, gb)).toBe("Price, £");
+  expect(priceLabel(null, true, gb)).toBe("Rent, £ per month");
+});
+
 test("a Funda home (the Netherlands): euros a month, square metres, Funda named", async () => {
   const { sizeText } = await import("./format");
   const home: Listing = { id: "funda:8107391", source: "funda", lat: 52.08, lon: 4.88, url: "https://www.funda.nl/detail/huur/woerden/huis-willem-van-naaldwijkstraat-5/44552754/", price: 2500, pricePeriod: "month", currency: "EUR", beds: 3, m2: 106, sqft: 1141, address: "Willem van Naaldwijkstraat 5, 3442 BT Woerden" } as Listing;

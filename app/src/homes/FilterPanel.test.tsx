@@ -52,6 +52,24 @@ describe("the filter panel", () => {
     expect(prefs()).toMatchObject({ propertyType: "flats", includeShared: false, includeRetirement: false, more: { propertyTypes: "flat" } });
   });
 
+  test("the price fields say the source's money, and a week where rent is quoted by the week", async () => {
+    const { unmount } = render(<Panel />);
+    expect(screen.getByText("Rent, £ per month")).toBeInTheDocument(); // the test locale is British
+    unmount();
+    // New Zealand (homes.co.nz): dollars a week; bathrooms and floor area among the filters, no type pills
+    const nz = render(<Panel source="homesnz" />);
+    expect(screen.getByText("Rent, $ per week")).toBeInTheDocument();
+    expect(screen.queryByRole("checkbox", { name: "House" })).toBeNull();
+    await userEvent.click(screen.getByText(/^More filters/));
+    await userEvent.click(screen.getByText("Size"));
+    expect(screen.getByLabelText("Bathrooms, at least")).toBeInTheDocument();
+    expect(screen.getByLabelText("Floor area, at least")).toBeInTheDocument();
+    nz.unmount();
+    useApp.setState({ search: { ...useApp.getState().search, prefs: { ...DEFAULT_PREFS, channel: "buy" } } });
+    render(<Panel source="homesnz" />);
+    expect(screen.getByText("Price, $")).toBeInTheDocument();
+  });
+
   test("every control is a real control with a name", () => {
     render(<Panel />);
     for (const e of entriesFor("redfin", "rent")) if (e.kind === "category") expect(screen.getAllByRole("group", { name: e.label, hidden: true })).toHaveLength(1);

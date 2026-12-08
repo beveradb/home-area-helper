@@ -1,4 +1,5 @@
 import { type ReactNode, useId } from "react";
+import { COUNTRY_FLAGS } from "./flags/countries";
 import { US_STATE_FLAGS } from "./flags/usStates";
 
 /**
@@ -193,7 +194,11 @@ function netherlands() {
 }
 
 const FLAGS: Record<string, (id: string) => ReactNode> = {
+  // countries that are one region: ./flags/countries.tsx
+  ...COUNTRY_FLAGS,
   gb: unionFlag,
+  // Northern Ireland has no flag of its own in official use: the Union Flag, as on its public buildings
+  nir: unionFlag,
   nl: netherlands,
   us: unitedStates,
   "us-sc": southCarolina,

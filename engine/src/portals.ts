@@ -12,7 +12,7 @@ import { ringArea } from "./contour";
 import { simplifyRing } from "./simplify";
 import { effective, sourceParams, withLegacy } from "./homeFilters";
 
-export type PortalId = "zoopla" | "rightmove" | "onthemarket" | "funda";
+export type PortalId = "zoopla" | "rightmove" | "onthemarket" | "funda" | "finn" | "immoweb";
 
 export interface PropertyPrefs {
   channel: "buy" | "rent";
@@ -33,10 +33,13 @@ export interface PropertyPrefs {
  * three accepted ~2,700-character polylines (438 vertices) and returned listings; Zoopla and
  * OnTheMarket honour keyhole holes, Rightmove ignores them (see docs/OPERATIONS.md).
  */
-export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500, funda: 1450 };
+// (FINN's area is written out point by point, about 17 characters each; its budget is in the same
+// measure as the others, the escaped polyline, at about 6 characters a point. A 300-point ring,
+// 5,159 characters, came back whole on 2026-12-08: the budget is about 250 points)
+export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500, funda: 1450, finn: 1500, immoweb: 1450 };
 export const MAX_PARTS = 8;
 /** Portals that respect keyhole holes; others search the whole outer ring. */
-export const HONOURS_HOLES: Record<PortalId, boolean> = { zoopla: true, rightmove: false, onthemarket: true, funda: false };
+export const HONOURS_HOLES: Record<PortalId, boolean> = { zoopla: true, rightmove: false, onthemarket: true, funda: false, finn: false, immoweb: false };
 
 export interface PortalLink {
   portal: PortalId;
@@ -119,6 +122,30 @@ export function fundaUrl(_enc: string, p: PropertyPrefs, ring: Position[]): stri
   );
 }
 
+/**
+ * FINN.no (Norway): `polylocation` is the ring written out, longitude first: "lon lat,lon lat,…",
+ * closed by repeating the first point (fetched 2026-12-08: a square over Grünerløkka came back as
+ * "Egendefinert utsnitt" with 75 homes for sale and 107 to rent, every one inside it). Four
+ * decimals (about 10 m) keep the link short. Holes: untested, so not relied on.
+ */
+export function finnUrl(_enc: string, p: PropertyPrefs, ring: Position[]): string {
+  const pts = ring.map(([lon, lat]) => `${lon.toFixed(4)}+${lat.toFixed(4)}`).join("%2C");
+  return `https://www.finn.no/realestate/${p.channel === "buy" ? "homes" : "lettings"}/search.html?polylocation=${pts}`;
+}
+
+/**
+ * Immoweb (Belgium): `geoSearchAreas` is a Google encoded polyline, latitude first, the ring
+ * closed (fetched 2026-12-08: a box round central Leuven returned 154 rentals, every one inside
+ * it; the same ring longitude first returned none). Its longest area is untested: the budget is
+ * Funda's until it is. Holes: untested, so not relied on.
+ */
+export function immowebUrl(enc: string, p: PropertyPrefs): string {
+  return (
+    `https://www.immoweb.be/en/search/house-and-apartment/${p.channel === "buy" ? "for-sale" : "for-rent"}?` +
+    qs({ countries: "BE", geoSearchAreas: enc, page: 1, orderBy: "relevance" })
+  );
+}
+
 export function zooplaUrl(enc: string, p: PropertyPrefs): string {
   const ch = p.channel === "buy" ? "for-sale" : "to-rent";
   const type = p.propertyType === "any" ? "property" : p.propertyType;
@@ -183,6 +210,8 @@ const BUILDERS: Record<PortalId, (enc: string, p: PropertyPrefs, ring: Position[
   rightmove: rightmoveUrl,
   onthemarket: onthemarketUrl,
   funda: fundaUrl,
+  finn: finnUrl,
+  immoweb: immowebUrl,
 };
 
 /** Links for one polygon of a result (one area), one per portal that can take it. */

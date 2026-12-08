@@ -290,3 +290,55 @@ non-English country needs in search: `DATA-SOURCES.md`, "A first non-English or 
    a new region": an API, else on-demand scraping in the listings service, and as well portal
    links that carry the drawn area; only if all fail, the apology with radius links. A region is
    not done without one of these (Andrew, 2026-12-06).
+
+## Adding a country the short way (since 2026-12-08: New Zealand and after)
+
+The Netherlands was written out by hand. Every country since is one `Country`
+(`pipeline/hah/regions/country.py`, the countries' `UsState`) plus its own neighbourhood reader.
+What a country needs, in the order that works:
+
+1. **Research first, and write it down** (`DATA-SOURCES.md`): the neighbourhood measure and its
+   boundaries, an address register, postcodes, timetables, and homes (the ladder). Verify every
+   URL by fetching it. The measure is still the hard part and still Andrew's call where it is
+   borderline; the rule that decided most of 2026-12-08's: **a published index whose single
+   score has a protected characteristic among its ingredients is not used** (NZDep's sole-parent
+   families, SEIFA's disability and one-parent families, Pobal HP's lone parents and age
+   dependency); an index with clean domains is (New Zealand's IMD23, Northern Ireland's NIMDM),
+   and otherwise we make our own from clean census measures, validated against the published one.
+2. **`pipeline/hah/zones/<cc>.py`**: read the measure, turn it into tenths (10 = best-off),
+   write the tiles and meta. `zones/index.py` has the parts: `Indicator`, `deciles`, `number`,
+   `combine` (an own index: standardise, equal weights), `zone_data`, `geojson_features` (any
+   boundary file through `ogr2ogr`), `index_meta`, `write_zones`.
+3. **`pipeline/hah/regions/<cc>.py`**: the sources and one `Country(...)`:
+   - `osm=[geofabrik("europe/norway")]`, `profile` (`roads/profiles.py`: add the country's three
+     general limits with `_metric`, and its `xx:urban` tags), `admin_levels`, `show_level`, `home`;
+   - `area=` a ring where the country's rectangle holds a lot of its neighbours
+     (`scripts/make_country_area.py NOR --home w,s,e,n`);
+   - `postcode=PostcodeFormat(pattern, shard, areas, position, label)` and `postcodes=` rows of
+     `(code, lon, lat)`: the app reads the format from the manifest (`geocode.postcodeFormat`),
+     so a new country's postcodes need no app code. Rows from the address register
+     (`register_postcodes`), else GeoNames (`geonames_postcodes`, `read_geonames_postcodes`);
+   - `address_points=AddressPoints(schema="csv", columns={…})` for a register that is one
+     delimited file (plain, gzip or in a zip), two municipalities held out; a register of several
+     joined tables gets a converter script to the `openaddresses` columns
+     (`scripts/make_gnaf_csv.py`);
+   - `language` where addresses aren't written the English way (`LANGUAGES` in
+     `app/src/geocode.ts`: the number after the street, streets written as one word, kinds of
+     street that come first; `LANGUAGE_GENERIC` in `find.py` must match), and `country_names`;
+   - `feeds`: a national feed if there is one, else `mobility_feeds(bbox, ("XX",), prefix=…)`,
+     plus `flix("xx")`; `timezone` (None for a country with several: each feed is then read on
+     its own clock);
+   - homes: `portals=[…]` (a link builder in `engine/src/portals.ts` for a site that takes the
+     drawn area), `listings={…}` (an adapter in the listings service), `home_links=[…]` (tested
+     box or radius templates).
+4. **Tests** (`tests/test_<cc>.py`, every source stubbed), then `uv run hah build <cc>`.
+5. **The app**: `REGIONS` in `config.ts`, `_redirects`, the flag (`components/flags/countries.tsx`),
+   `COUNTRY_REGIONS` in `make_overview_map.py` (run it: the shape on the overview map and the
+   region's outline), `ZONE_REGIONS` in `data/region.ts` (its clock), an example and its picture
+   (`node scripts/capture-example.mjs`), the portal's name in `HomesSheet.tsx`.
+6. **Search**: `known_places.json`; a line in `COUNTRIES` in `make_search_corpus.py`
+   (`country_cases`: GeoNames' places and the built postcodes; a country with a register adds
+   held-out addresses); floors in `thresholds.json`; named searches; a journey.
+7. **Docs, publish, merge**, as for any region. Take the publish lock when another session is
+   publishing too: `mkdir ~/Projects/beveradb/hah-data-cache/.publish.lock`, publish, `rmdir`
+   (`hah publish` reads `regions.json`, changes it and writes it back).

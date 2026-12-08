@@ -65,6 +65,58 @@
   {"index": "find", "name": "Rijksmuseum"},
   {"index": "addr", "name": "Kalverstraat", "town": "Amsterdam"}
  ],
+ "nz": [
+  {"index": "names", "name": "Auckland", "kind": "city"},
+  {"index": "names", "name": "Christchurch", "kind": "city"},
+  {"index": "names", "name": "Wellington", "kind": "city"},
+  {"index": "pc", "code": "6011"},
+  {"index": "find", "name": "Sky Tower"},
+  {"index": "addr", "name": "Lambton Quay", "town": "Wellington"}
+ ],
+ "no": [
+  {"index": "names", "name": "Oslo", "kind": "city"},
+  {"index": "names", "name": "Bergen", "kind": "city"},
+  {"index": "names", "name": "Tromsø", "kind": "city"},
+  {"index": "names", "name": "Universitetet i Oslo", "kind": "university"},
+  {"index": "pc", "code": "9008"},
+  {"index": "pc", "code": "0150"},
+  {"index": "find", "name": "Vigelandsparken"},
+  {"index": "addr", "name": "Karl Johans gate", "town": "Oslo"}
+ ],
+ "fi": [
+  {"index": "names", "name": "Helsinki", "kind": "city"},
+  {"index": "names", "name": "Tampere", "kind": "city"},
+  {"index": "names", "name": "Aalto-yliopisto", "kind": "university"},
+  {"index": "pc", "code": "00100"},
+  {"index": "find", "name": "Ateneum"},
+  {"index": "addr", "name": "Mannerheimintie", "town": "Helsinki"}
+ ],
+ "ie": [
+  {"index": "names", "name": "Dublin", "kind": "city"},
+  {"index": "names", "name": "Cork", "kind": "city"},
+  {"index": "names", "name": "Galway", "kind": "city"},
+  {"index": "names", "name": "Trinity College Dublin", "kind": "university"},
+  {"index": "pc", "code": "D02"},
+  {"index": "pc", "code": "F12"},
+  {"index": "find", "name": "Guinness Storehouse"},
+  {"index": "addr", "name": "Grafton Street", "town": "Dublin"}
+ ],
+ "nir": [
+  {"index": "names", "name": "Belfast", "kind": "city"},
+  {"index": "names", "name": "Lisburn", "kind": "city"},
+  {"index": "names", "name": "Queen's University Belfast", "kind": "university"},
+  {"index": "pc", "code": "BT7 1NN"},
+  {"index": "find", "name": "Titanic Belfast"},
+  {"index": "addr", "name": "Ormeau Road", "town": "Belfast"}
+ ],
+ "au": [
+  {"index": "names", "name": "Sydney", "kind": "city"},
+  {"index": "names", "name": "Melbourne", "kind": "city"},
+  {"index": "pc", "code": "2042"},
+  {"index": "pc", "code": "0800"},
+  {"index": "find", "name": "Sydney Opera House"},
+  {"index": "addr", "name": "King Street", "town": "Newtown"}
+ ],
  "us-vt": [
   {"index": "names", "name": "Burlington", "kind": "city"},
   {"index": "names", "name": "Montpelier", "kind": "city"},

@@ -245,6 +245,20 @@ const CASES: Record<string, Case[]> = {
     // 2026-12-04: a street spelled out ("Second", which typing turns into "2nd") was never looked up
     { q: "Second Avenue, Hove", expect: { label: "Second Avenue" }, near: [-0.1668, 50.8259], km: 0.5 },
   ],
+  // countries added 2026-12-08: cities, a university, a postcode, a street, a suburb
+  nz: [
+    { q: "Auckland", expect: { label: "Auckland", kind: "city" }, near: [174.76, -36.85], km: 6 },
+    { q: "Christchurch", expect: { label: "Christchurch" }, near: [172.63, -43.53], km: 5 },
+    { q: "Wellington, New Zealand", expect: { label: "Wellington" }, near: [174.777, -41.289], km: 5 },
+    { q: "University of Otago", expect: (r) => /Otago/.test(r.label), near: [170.514, -45.865], km: 2 },
+    { q: "6011", expect: (r) => /6011/.test(r.label), near: [174.794, -41.297], km: 3 },
+    // macrons are folded: people type "Wanaka" and "Whangarei"
+    { q: "Wanaka", expect: (r) => /W[aā]naka/.test(r.label), near: [169.13, -44.7], km: 5 },
+    { q: "Whangarei", expect: (r) => /Whang[aā]rei/.test(r.label), near: [174.32, -35.73], km: 5 },
+    { q: "Ponsonby", expect: { label: "Ponsonby" }, near: [174.742, -36.85], km: 2 },
+    { q: "12 Queen Street, Auckland 1010, New Zealand", expect: { label: "12 Queen Street", kind: "address" }, near: [174.767, -36.844], km: 0.5 },
+    { q: "Lambton Quay, Wellington", expect: (r) => /Lambton Quay/.test(r.label), near: [174.776, -41.283], km: 1.5 },
+  ],
   nl: [
     // the cities, in Dutch and in English
     { q: "Amsterdam", expect: { label: "Amsterdam", kind: "city" }, near: [4.9, 52.37], km: 4 },

@@ -108,8 +108,21 @@
       "type": "object",
       "required": ["postcodes", "names"],
       "properties": {
-        "postcode": {"enum": ["uk", "us-zip", "nl"]},
-        "language": {"enum": ["nl"]},
+        "postcode": {"enum": ["uk", "us-zip", "nl", "pattern", "none"]},
+        "postcodeFormat": {
+          "type": "object",
+          "required": ["pattern", "shard", "position", "label"],
+          "properties": {
+            "pattern": {"type": "string"},
+            "shard": {"type": "integer", "minimum": 1},
+            "areas": {"type": "array", "items": {"type": "integer", "minimum": 1}},
+            "position": {"enum": ["end", "before-town"]},
+            "label": {"type": "string"},
+            "areaLabel": {"type": "string"}
+          }
+        },
+        "countryNames": {"type": "array", "items": {"type": "string"}},
+        "language": {"enum": ["nl", "de", "nb", "sv", "da", "fi", "fr", "es", "it", "pt"]},
         "find": {
           "type": "object",
           "required": ["find", "findKeys", "addr", "addrKeys"],
