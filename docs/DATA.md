@@ -733,6 +733,7 @@ Florida 31 minutes in company. What each published state holds:
 | State | Extracts merged | Address points in the index (held out) | Held out | Block groups | Timetable connections (07:00–09:00) | Size | First result right (all / addresses) |
 |---|---|---|---|---|---|---|---|
 | Connecticut (`us-ct`) | 5 | 1,312,733 (93,849) | Northeastern Connecticut, Northwest Hills | 2,693 | 483,394 | 614.12 MB | 92% / 93% |
+| Delaware (`us-de`) | 4 | 540,870 (9,712) | 19943, 19944 (ZIP codes) | 694 | 143,311 | 261.96 MB | 89% / 87% |
 | Vermont (`us-vt`) | 5 | 310,414 (33,659) | Essex, Franklin | 540 | 62,935 | 242.05 MB | 96% / 95% |
 <!-- states-table:end -->
 

@@ -533,6 +533,7 @@ are judged on the first five). Floors in `thresholds.json` are two points under 
 | State | Queries | All | Google's shape | With town | Typed | Street only (first five) | ZIP | Town | Town, bare | Community | Community, bare |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Connecticut | 758 | **92%** | 96% | 95% | 91% | 90% | 100% | 84% | 100% | 75% | 85% |
+| Delaware | 796 | **89%** | 86% | 86% | 82% | 93% | 100% | 93% | 96% | 81% | 90% |
 | Vermont | 800 | **96%** | 95% | 93% | 95% | 99% | 100% | 98% | 100% | 92% | 92% |
 <!-- states-scores:end -->
 
