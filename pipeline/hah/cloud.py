@@ -248,10 +248,17 @@ def start(args: argparse.Namespace, commands: str, _interrupted: int = 0) -> tup
     return run, rc
 
 
+def _offline_errors() -> tuple[type[Exception], ...]:
+    from botocore.exceptions import ConnectionClosedError, ConnectTimeoutError, EndpointConnectionError, ReadTimeoutError
+
+    return (EndpointConnectionError, ConnectionClosedError, ConnectTimeoutError, ReadTimeoutError)
+
+
 def follow(cloud: Cloud, run: str, poll: float = 10.0) -> int:
     """Print the run's log as it grows; return its exit code when it ends."""
     import codecs
 
+    OFFLINE = _offline_errors()
     pos = 0
     text = codecs.getincrementaldecoder("utf-8")(errors="replace")  # a chunk may end mid-character
     missing_since = time.time()
@@ -265,18 +272,25 @@ def follow(cloud: Cloud, run: str, poll: float = 10.0) -> int:
             sys.stdout.flush()
 
     while True:
-        show()
-        st = cloud.status(run)
+        try:
+            show()
+            st = cloud.status(run)
+            alive = bool(cloud.instances(run))
+        except OFFLINE as e:  # this machine lost its connection (a laptop on the move): the run goes on
+            log.warning("lost the connection (%s); the run goes on: trying again in a minute", type(e).__name__)
+            time.sleep(60)
+            missing_since = time.time()
+            continue
         if st and st["phase"] in ("done", "failed"):
             time.sleep(5)  # the builder's last copy of the log lands just after its status
             show()
             print(f"\nrun {run} {st['phase']} (exit {st['exit']})")
             return int(st["exit"] if st["exit"] is not None else 1)
-        if not cloud.instances(run) and time.time() - missing_since > 60:
+        if not alive and time.time() - missing_since > 60:
             reason = cloud.end_reason(run)
             print(f"\nrun {run}: the builder is gone without a final status ({reason or 'unknown'}). Last status: {st}")
             return INTERRUPTED if reason == "interrupted" else 1
-        if cloud.instances(run):
+        if alive:
             missing_since = time.time()
         time.sleep(poll)
 
@@ -411,8 +425,28 @@ def cmd_cache(args: argparse.Namespace) -> None:
         cmd = ["aws", "s3", "sync", str(cache_dir()), dest, "--exclude", ".DS_Store", "--exclude", "*/.DS_Store",
                "--exclude", ".publish.lock/*", "--exclude", ".secrets/*", "--exclude", "*tmp*", "--exclude", "osm-dev/*", "--no-progress"]
         log.info("%s", " ".join(cmd))
-        subprocess.run(cmd, env=_aws_env(args.max_bandwidth), check=True)
-        return
+        if not args.until_done:
+            subprocess.run(cmd, env=_aws_env(args.max_bandwidth), check=True)
+            return
+        # a laptop on the move: wait for the network, sync (only what S3 lacks), and again until a
+        # pass ends with nothing failed. Each pass's output: ~/.cache/hah-cloud/cache-push.log
+        logf = Path.home() / ".cache" / "hah-cloud" / "cache-push.log"
+        logf.parent.mkdir(parents=True, exist_ok=True)
+        n = 0
+        while True:
+            while subprocess.run(["curl", "-s", "-o", "/dev/null", "--max-time", "10", "https://s3.us-east-1.amazonaws.com"]).returncode:
+                time.sleep(30)
+            n += 1
+            with open(logf, "a") as out:
+                out.write(f"\n== pass {n} {dt.datetime.now().isoformat(timespec='seconds')}\n")
+                out.flush()
+                r = subprocess.run(cmd, env=_aws_env(args.max_bandwidth), stdout=out, stderr=subprocess.STDOUT)
+            failed = logf.read_text(errors="replace").split(f"== pass {n} ")[-1].count("upload failed")
+            log.info("pass %d: exit %d, %d failed", n, r.returncode, failed)
+            if r.returncode == 0 and failed == 0:
+                log.info("the cache is all in S3")
+                return
+            time.sleep(60)
     for p in args.paths or []:
         local = cache_dir() / p
         if args.action == "push" and not local.exists():
@@ -526,6 +560,8 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
     ca.add_argument("action", choices=["ls", "push", "pull"])
     ca.add_argument("paths", nargs="*", help="paths relative to the cache folder")
     ca.add_argument("--all", action="store_true", help="push: this machine's whole cache (what S3 lacks)")
+    ca.add_argument("--until-done", action="store_true",
+                    help="with --all: wait out disconnections and sync again until a pass is clean (log: ~/.cache/hah-cloud/)")
     ca.add_argument("--max-bandwidth", help='cap the transfer, e.g. "4MB/s" (a home upload is about 7 MB/s)')
     ca.set_defaults(func=cmd_cache)
 
