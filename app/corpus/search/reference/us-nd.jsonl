@@ -1,0 +1,600 @@
+{"q": "10252 51 St S, Fargo, ND 58104, USA", "cat": "address-google", "at": [-96.87118, 46.74332], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "226 Circle Dr N, Fargo", "cat": "address", "at": [-96.7827, 46.92358], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "111 river dr tolley nd 58787", "cat": "address-typed", "at": [-101.7965, 48.79438], "km": 0.3, "src": "openaddresses-nd", "county": "Renville"}
+{"q": "210 8th Ave", "cat": "address-street-only", "at": [-98.18617, 46.65652], "km": 0.3, "src": "openaddresses-nd", "county": "Barnes", "top": 5}
+{"q": "1037 Beacon Ln, Beulah, ND 58523, USA", "cat": "address-google", "at": [-101.77142, 47.27279], "km": 0.3, "src": "openaddresses-nd", "county": "Mercer"}
+{"q": "3674 153T Ave Nw, Cartwright", "cat": "address", "at": [-103.89761, 47.94777], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie"}
+{"q": "639 e 6th st neche nd 58265", "cat": "address-typed", "at": [-97.54719, 48.98279], "km": 0.3, "src": "openaddresses-nd", "county": "Pembina"}
+{"q": "901 28 St N", "cat": "address-street-only", "at": [-96.82361, 46.88602], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "1107 Almond Dr, Bismarck, ND 58503, USA", "cat": "address-google", "at": [-100.80942, 46.86124], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "1625 2 St N, Fargo", "cat": "address", "at": [-96.78116, 46.90016], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "5005 woodhaven st s fargo nd 58104", "cat": "address-typed", "at": [-96.85465, 46.80597], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "4647 105th Ave Ne", "cat": "address-street-only", "at": [-98.35927, 48.08619], "km": 0.3, "src": "openaddresses-nd", "county": "Nelson", "top": 5}
+{"q": "3760 Harrison St S, Fargo, ND 58104, USA", "cat": "address-google", "at": [-96.85182, 46.82145], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "931 Cooper Ave, Grafton", "cat": "address", "at": [-97.40581, 48.41488], "km": 0.3, "src": "openaddresses-nd", "county": "Walsh"}
+{"q": "310 10th ave se jamestown nd 58401", "cat": "address-typed", "at": [-98.69501, 46.90561], "km": 0.3, "src": "openaddresses-nd", "county": "Stutsman"}
+{"q": "1701 11th Ave N", "cat": "address-street-only", "at": [-97.05042, 47.92993], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks", "top": 5}
+{"q": "121 Cavalier St S, Pembina, ND 58271, USA", "cat": "address-google", "at": [-97.24383, 48.96702], "km": 0.3, "src": "openaddresses-nd", "county": "Pembina"}
+{"q": "101 8th Ave Se, Minot", "cat": "address", "at": [-101.29124, 48.22929], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "1170 w divide ave bismarck nd 58501", "cat": "address-typed", "at": [-100.81052, 46.82566], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "7 N 3rd St", "cat": "address-street-only", "at": [-97.03121, 47.92525], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks", "top": 5}
+{"q": "520 1st St, Langdon, ND 58249, USA", "cat": "address-google", "at": [-98.36558, 48.7578], "km": 0.3, "src": "openaddresses-nd", "county": "Cavalier"}
+{"q": "121 Central Park Shore, Bottineau", "cat": "address", "at": [-100.36205, 48.98369], "km": 0.3, "src": "openaddresses-nd", "county": "Bottineau"}
+{"q": "5409 47 ave s fargo nd 58104", "cat": "address-typed", "at": [-96.87778, 46.81079], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "612 Forest St", "cat": "address-street-only", "at": [-97.68437, 46.43965], "km": 0.3, "src": "openaddresses-nd", "county": "Ransom", "top": 5}
+{"q": "216 N Maple St, Hebron, ND 58638, USA", "cat": "address-google", "at": [-102.0441, 46.90419], "km": 0.3, "src": "openaddresses-nd", "county": "Morton"}
+{"q": "2611 3rd St Ne, Jamestown", "cat": "address", "at": [-98.67201, 46.91152], "km": 0.3, "src": "openaddresses-nd", "county": "Stutsman"}
+{"q": "9670 50th st ne crary nd 58327", "cat": "address-typed", "at": [-98.53635, 48.13657], "km": 0.3, "src": "openaddresses-nd", "county": "Ramsey"}
+{"q": "7212 14th St S", "cat": "address-street-only", "at": [-96.80043, 46.77974], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "2226 1, Pekin, ND 58361, USA", "cat": "address-google", "at": [-98.30764, 47.73495], "km": 0.3, "src": "openaddresses-nd", "county": "Nelson"}
+{"q": "1729 Evergreen Way, West Fargo", "cat": "address", "at": [-96.88793, 46.85366], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "10591 42nd ave ne saint john nd 58369", "cat": "address-typed", "at": [-99.78902, 48.94848], "km": 0.3, "src": "openaddresses-nd", "county": "Rolette"}
+{"q": "6800 21 St S", "cat": "address-street-only", "at": [-96.81393, 46.78375], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "2929 McNally St, Lincoln, ND 58504, USA", "cat": "address-google", "at": [-100.6853, 46.77166], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "23 8th St S, Wishek", "cat": "address", "at": [-99.55461, 46.25825], "km": 0.3, "src": "openaddresses-nd", "county": "McIntosh"}
+{"q": "2818 dakota park cir s fargo nd 58104", "cat": "address-typed", "at": [-96.82648, 46.82887], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1835 N 22nd St", "cat": "address-street-only", "at": [-100.75836, 46.82655], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh", "top": 5}
+{"q": "6450 40th St, Glen Ullin, ND 58631, USA", "cat": "address-google", "at": [-101.81371, 46.83272], "km": 0.3, "src": "openaddresses-nd", "county": "Morton"}
+{"q": "14062 13T St Nw, Arnegard", "cat": "address", "at": [-103.54085, 47.61179], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie"}
+{"q": "504 23rd st nw minot nd 58703", "cat": "address-typed", "at": [-101.32746, 48.2422], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "1329 Cherry St", "cat": "address-street-only", "at": [-97.03531, 47.90766], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks", "top": 5}
+{"q": "3264 Highway 58, East Fairview, ND 59221, USA", "cat": "address-google", "at": [-104.03144, 47.88681], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie"}
+{"q": "684 1st Ave N, Grand Forks", "cat": "address", "at": [-97.0362, 47.92307], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "1781 35th st s fargo nd 58103", "cat": "address-typed", "at": [-96.83916, 46.85253], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "117 6 Ave W", "cat": "address-street-only", "at": [-96.90085, 46.87018], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "4510 13th Ave S, Fargo, ND 58103, USA", "cat": "address-google", "at": [-96.8642, 46.86087], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1106 Prairiewood Ln, Warwick", "cat": "address", "at": [-98.7204, 47.98614], "km": 0.3, "src": "openaddresses-nd", "county": "Benson"}
+{"q": "1024 n 15th st bismarck nd 58501", "cat": "address-typed", "at": [-100.76967, 46.81619], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "42302 141st Ave Se", "cat": "address-street-only", "at": [-100.11449, 46.64869], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh", "top": 5}
+{"q": "408 26th St Nw, Minot, ND 58703, USA", "cat": "address-google", "at": [-101.33098, 48.2407], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "507 6th St Ne, Devils Lake", "cat": "address", "at": [-98.85823, 48.11402], "km": 0.3, "src": "openaddresses-nd", "county": "Ramsey"}
+{"q": "808 great plains ct grand forks city nd 58201", "cat": "address-typed", "at": [-97.03854, 47.87792], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "2111 Prairiewood Ln", "cat": "address-street-only", "at": [-98.71323, 47.99303], "km": 0.3, "src": "openaddresses-nd", "county": "Benson", "top": 5}
+{"q": "847 Center St, Enderlin, ND 58027, USA", "cat": "address-google", "at": [-97.59563, 46.61869], "km": 0.3, "src": "openaddresses-nd", "county": "Ransom"}
+{"q": "609 8th St W, Larimore", "cat": "address", "at": [-97.63183, 47.91211], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "106 10th ave nw bowman nd 58623", "cat": "address-typed", "at": [-103.40991, 46.18399], "km": 0.3, "src": "openaddresses-nd", "county": "Bowman"}
+{"q": "8111 7B St Nw", "cat": "address-street-only", "at": [-102.27129, 47.51722], "km": 0.3, "src": "openaddresses-nd", "county": "Dunn", "top": 5}
+{"q": "1630 Ash Pl, West Fargo, ND 58078, USA", "cat": "address-google", "at": [-96.87279, 46.8558], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "12732 1, Walhalla", "cat": "address", "at": [-97.92332, 48.87585], "km": 0.3, "src": "openaddresses-nd", "county": "Pembina"}
+{"q": "3305 2nd st se minot nd 58701", "cat": "address-typed", "at": [-101.29019, 48.20048], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "6765 68th St Sw", "cat": "address-street-only", "at": [-101.82942, 46.43061], "km": 0.3, "src": "openaddresses-nd", "county": "Grant", "top": 5}
+{"q": "1122 Valley View Dr, Minot, ND 58703, USA", "cat": "address-google", "at": [-101.32159, 48.24897], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "6759 16th St Se, Grand Forks", "cat": "address", "at": [-96.99921, 47.85357], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "1232 44g ave nw garrison nd 58540", "cat": "address-typed", "at": [-101.49003, 47.59321], "km": 0.3, "src": "openaddresses-nd", "county": "McLean"}
+{"q": "640 64th Ave Nw", "cat": "address-street-only", "at": [-100.80248, 46.87461], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh", "top": 5}
+{"q": "405 3rd St Se, Rugby, ND 58368, USA", "cat": "address-google", "at": [-99.98921, 48.36789], "km": 0.3, "src": "openaddresses-nd", "county": "Pierce"}
+{"q": "405 3rd Ave Ne, Watford City", "cat": "address", "at": [-103.27767, 47.80317], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie"}
+{"q": "3430 93rd st se venturia nd 58413", "cat": "address-typed", "at": [-99.66318, 46.07066], "km": 0.3, "src": "openaddresses-nd", "county": "McIntosh"}
+{"q": "6 9th St S", "cat": "address-street-only", "at": [-99.55364, 46.25884], "km": 0.3, "src": "openaddresses-nd", "county": "McIntosh", "top": 5}
+{"q": "1400 10th Ave Ne, Jamestown, ND 58401, USA", "cat": "address-google", "at": [-98.69484, 46.92251], "km": 0.3, "src": "openaddresses-nd", "county": "Stutsman"}
+{"q": "10800 Lilly Dr, Bismarck", "cat": "address", "at": [-100.78077, 46.92281], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "402 chestnut st grand forks nd 58201", "cat": "address-typed", "at": [-97.03053, 47.91828], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "2660 N 8th Ave", "cat": "address-street-only", "at": [-97.06583, 47.92777], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks", "top": 5}
+{"q": "359 Shasta St, Killdeer, ND 58640, USA", "cat": "address-google", "at": [-102.75768, 47.35525], "km": 0.3, "src": "openaddresses-nd", "county": "Dunn"}
+{"q": "16530 63rd St Se, Walcott", "cat": "address", "at": [-96.96119, 46.49933], "km": 0.3, "src": "openaddresses-nd", "county": "Richland"}
+{"q": "1922 20 ave s fargo nd 58103", "cat": "address-typed", "at": [-96.81317, 46.84855], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "688 19th St W", "cat": "address-street-only", "at": [-102.79589, 46.9031], "km": 0.3, "src": "openaddresses-nd", "county": "Stark", "top": 5}
+{"q": "1633 33rd Ave S, Apartment 309, Fargo, ND 58104, USA", "cat": "address-google", "at": [-96.80605, 46.8306], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "811 7th Ave N, Fargo", "cat": "address", "at": [-96.79161, 46.88344], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1347 8 st n fargo nd 58102", "cat": "address-typed", "at": [-96.79028, 46.89409], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "8755 3", "cat": "address-street-only", "at": [-97.03556, 46.14509], "km": 0.3, "src": "openaddresses-nd", "county": "Richland", "top": 5}
+{"q": "6367 Gateway Dr, Grand Forks, ND 58203, USA", "cat": "address-google", "at": [-97.12315, 47.93167], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "2251 127th Ave Nw, Watford City", "cat": "address", "at": [-103.30555, 47.7383], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie"}
+{"q": "603 1st st montpelier nd 58472", "cat": "address-typed", "at": [-98.58823, 46.69825], "km": 0.3, "src": "openaddresses-nd", "county": "Stutsman"}
+{"q": "209 9th Ave Ne", "cat": "address-street-only", "at": [-100.87856, 46.82978], "km": 0.3, "src": "openaddresses-nd", "county": "Morton", "top": 5}
+{"q": "202 2nd Ave S, Deering, ND 58731, USA", "cat": "address-google", "at": [-101.05217, 48.39554], "km": 0.3, "src": "openaddresses-nd", "county": "McHenry"}
+{"q": "4931 Avery Ln S, Fargo", "cat": "address", "at": [-96.84831, 46.80745], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "2301 la corte loop bismarck nd 58503", "cat": "address-typed", "at": [-100.75724, 46.85311], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "505 Cobblestone Loop Sw", "cat": "address-street-only", "at": [-100.89768, 46.80588], "km": 0.3, "src": "openaddresses-nd", "county": "Morton", "top": 5}
+{"q": "1018 S 23rd Ave, Grand Forks, ND 58201, USA", "cat": "address-google", "at": [-97.04179, 47.89805], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "358 Schnell Dr, Oxbow", "cat": "address", "at": [-96.79962, 46.67907], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "117 3rd ave se stanley nd 58784", "cat": "address-typed", "at": [-102.38792, 48.31651], "km": 0.3, "src": "openaddresses-nd", "county": "Mountrail"}
+{"q": "436 5th Ave Nw", "cat": "address-street-only", "at": [-98.00897, 46.92679], "km": 0.3, "src": "openaddresses-nd", "county": "Barnes", "top": 5}
+{"q": "9780 39th St S, Unit 2, Fargo, ND 58047, USA", "cat": "address-google", "at": [-96.84523, 46.74676], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "3810 Lillian Ct Se, Mandan", "cat": "address", "at": [-100.84188, 46.79614], "km": 0.3, "src": "openaddresses-nd", "county": "Morton"}
+{"q": "13699 5 cavalier nd 58220", "cat": "address-typed", "at": [-97.70804, 48.77543], "km": 0.3, "src": "openaddresses-nd", "county": "Pembina"}
+{"q": "2159 Allison Ln W", "cat": "address-street-only", "at": [-96.91279, 46.84706], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "2600 Overlook Ln Nw, Mandan, ND 58554, USA", "cat": "address-google", "at": [-100.91021, 46.84873], "km": 0.3, "src": "openaddresses-nd", "county": "Morton"}
+{"q": "1806 15th St S, Fargo", "cat": "address", "at": [-96.80429, 46.85153], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1203 westly dr west fargo nd 58078", "cat": "address-typed", "at": [-96.8768, 46.87485], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "2509 33rd St S", "cat": "address-street-only", "at": [-96.83142, 46.84286], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "2361 Harmon Ln N, Mandan, ND 58554, USA", "cat": "address-google", "at": [-100.95906, 46.95851], "km": 0.3, "src": "openaddresses-nd", "county": "Morton"}
+{"q": "207 N 3rd St, Niagara", "cat": "address", "at": [-97.86826, 47.99822], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "1926 108th st ne bottineau nd 58318", "cat": "address-typed", "at": [-100.28587, 48.98141], "km": 0.3, "src": "openaddresses-nd", "county": "Bottineau"}
+{"q": "2302 17th St S", "cat": "address-street-only", "at": [-96.808, 46.84532], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "1501 10th Ave N, Grand Forks, ND 58203, USA", "cat": "address-google", "at": [-97.04811, 47.92895], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "2211 11 Ave S, Fargo", "cat": "address", "at": [-96.81615, 46.86467], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "20 7th ave e lisbon nd 58054", "cat": "address-typed", "at": [-97.67987, 46.43935], "km": 0.3, "src": "openaddresses-nd", "county": "Ransom"}
+{"q": "3609 Polk St S", "cat": "address-street-only", "at": [-96.85411, 46.82465], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "208 N Bismarck St, Hebron, ND 58638, USA", "cat": "address-google", "at": [-102.03933, 46.90423], "km": 0.3, "src": "openaddresses-nd", "county": "Morton"}
+{"q": "697 Barley Ct, Grand Forks", "cat": "address", "at": [-97.03482, 47.87402], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "385 7th ave s fargo nd 58103", "cat": "address-typed", "at": [-96.78521, 46.86791], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "815 1st Ave S", "cat": "address-street-only", "at": [-98.70768, 46.90054], "km": 0.3, "src": "openaddresses-nd", "county": "Stutsman", "top": 5}
+{"q": "3821 Paradise Dr, Bismarck, ND 58504, USA", "cat": "address-google", "at": [-100.79346, 46.76064], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "6086 14 St S, Fargo", "cat": "address", "at": [-96.80404, 46.79538], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "42 1st ave nw mandaree nd 58757", "cat": "address-typed", "at": [-102.67326, 47.73244], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie"}
+{"q": "19900 28", "cat": "address-street-only", "at": [-101.71779, 48.4459], "km": 0.3, "src": "openaddresses-nd", "county": "Ward", "top": 5}
+{"q": "4320 Trappers Ln, Lot 18B, Velva, ND 58790, USA", "cat": "address-google", "at": [-100.92063, 48.03772], "km": 0.3, "src": "openaddresses-nd", "county": "McHenry"}
+{"q": "1412 17 1/2 Ave Sw, Minot", "cat": "address", "at": [-101.31566, 48.21575], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "1123 9 ave s r/w fargo nd 58103", "cat": "address-typed", "at": [-96.79787, 46.86621], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "15776 33rd St Nw", "cat": "address-street-only", "at": [-103.96292, 47.89028], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie", "top": 5}
+{"q": "1213 Golden Wave Dr, Bismarck, ND 58503, USA", "cat": "address-google", "at": [-100.81172, 46.85956], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "514 Maplewood Dr, Thompson", "cat": "address", "at": [-97.10267, 47.77107], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "5504 60 st s fargo nd 58104", "cat": "address-typed", "at": [-96.88705, 46.79868], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1830 49th St S", "cat": "address-street-only", "at": [-96.86829, 46.85188], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "703 49th Ave S, Grand Forks, ND 58201, USA", "cat": "address-google", "at": [-97.03664, 47.87307], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "1646 Capitol Way, Bismarck", "cat": "address", "at": [-100.76684, 46.83047], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "16402 36 st se mapleton city nd 99999", "cat": "address-typed", "at": [-97.04083, 46.8909], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "2413 23 Ave S", "cat": "address-street-only", "at": [-96.8194, 46.84449], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "121 2nd St, Dazey, ND 58429, USA", "cat": "address-google", "at": [-98.20471, 47.193], "km": 0.3, "src": "openaddresses-nd", "county": "Barnes"}
+{"q": "2947 22, Dickinson", "cat": "address", "at": [-102.79289, 46.98877], "km": 0.3, "src": "openaddresses-nd", "county": "Dunn"}
+{"q": "722 7th st sanborn nd 58480", "cat": "address-typed", "at": [-98.22165, 46.93971], "km": 0.3, "src": "openaddresses-nd", "county": "Barnes"}
+{"q": "551 3rd Ave Se", "cat": "address-street-only", "at": [-102.78537, 46.86752], "km": 0.3, "src": "openaddresses-nd", "county": "Stark", "top": 5}
+{"q": "7426 49, New Leipzig, ND 58562, USA", "cat": "address-google", "at": [-101.96187, 46.33831], "km": 0.3, "src": "openaddresses-nd", "county": "Grant"}
+{"q": "381 106th St Ne, Souris", "cat": "address", "at": [-100.62527, 48.9522], "km": 0.3, "src": "openaddresses-nd", "county": "Bottineau"}
+{"q": "8997 32 forman nd 58032", "cat": "address-typed", "at": [-97.63498, 46.11015], "km": 0.3, "src": "openaddresses-nd", "county": "Sargent"}
+{"q": "7955 36th Ave Nw", "cat": "address-street-only", "at": [-101.49578, 48.56731], "km": 0.3, "src": "openaddresses-nd", "county": "Renville", "top": 5}
+{"q": "567 Mairs Ave (Lot), Gardner, ND 58036, USA", "cat": "address-google", "at": [-96.96596, 47.14642], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "2095 49th Ave Sw, Hannover", "cat": "address", "at": [-101.53257, 47.11368], "km": 0.3, "src": "openaddresses-nd", "county": "Oliver"}
+{"q": "912 3 ave e west fargo nd 58078", "cat": "address-typed", "at": [-96.87851, 46.87378], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "4726 British Dr", "cat": "address-street-only", "at": [-100.71677, 46.83609], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh", "top": 5}
+{"q": "13030 30th St Nw, Arnegard, ND 58835, USA", "cat": "address-google", "at": [-103.37406, 47.84733], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie"}
+{"q": "5902 Burnt Creek Loop, Bismarck", "cat": "address", "at": [-100.86753, 46.86938], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "1824 101st ave se wimbledon nd 58492", "cat": "address-typed", "at": [-98.36062, 47.15077], "km": 0.3, "src": "openaddresses-nd", "county": "Barnes"}
+{"q": "1509 9 St N", "cat": "address-street-only", "at": [-96.79178, 46.89805], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "524 7th St N, Wahpeton, ND 58075, USA", "cat": "address-google", "at": [-96.60942, 46.2693], "km": 0.3, "src": "openaddresses-nd", "county": "Richland"}
+{"q": "109 8th Ave E, West Fargo", "cat": "address", "at": [-96.89919, 46.86857], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "2214 shoal loop se mandan nd 58554", "cat": "address-typed", "at": [-100.83214, 46.80444], "km": 0.3, "src": "openaddresses-nd", "county": "Morton"}
+{"q": "470 22nd St E", "cat": "address-street-only", "at": [-96.86303, 46.87121], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "643 Wyndemere Dr, West Fargo, ND 58078, USA", "cat": "address-google", "at": [-96.89251, 46.85638], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1212 N 6th Ave, Grand Forks", "cat": "address", "at": [-97.04412, 47.92556], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "908 6th st ne minot nd 58703", "cat": "address-typed", "at": [-101.28396, 48.24582], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "614 W Sweet Ave", "cat": "address-street-only", "at": [-100.79934, 46.80379], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh", "top": 5}
+{"q": "3701 Calgary Ct, Bismarck, ND 58503, USA", "cat": "address-google", "at": [-100.78183, 46.84535], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "2313 Fresno Dr, Bismarck", "cat": "address", "at": [-100.7814, 46.77872], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "320 main st n berthold nd 58718", "cat": "address-typed", "at": [-101.73642, 48.31615], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "3449 9th Ave Ne", "cat": "address-street-only", "at": [-100.39469, 47.91245], "km": 0.3, "src": "openaddresses-nd", "county": "McHenry", "top": 5}
+{"q": "25 High St Ne, Killdeer, ND 58640, USA", "cat": "address-google", "at": [-102.75397, 47.37241], "km": 0.3, "src": "openaddresses-nd", "county": "Dunn"}
+{"q": "1336 3 Ave S, Fargo", "cat": "address", "at": [-96.80012, 46.87159], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1210 25 st s fargo nd 58103", "cat": "address-typed", "at": [-96.81864, 46.86312], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "512 Hougen St S", "cat": "address-street-only", "at": [-97.57292, 47.73058], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks", "top": 5}
+{"q": "470 180th St Ne, Souris, ND 58783, USA", "cat": "address-google", "at": [-100.60604, 48.97991], "km": 0.3, "src": "openaddresses-nd", "county": "Bottineau"}
+{"q": "730 Sakakawea Estates Rd, Hazen", "cat": "address", "at": [-101.46445, 47.52146], "km": 0.3, "src": "openaddresses-nd", "county": "Mercer"}
+{"q": "1014 3 1/2 ave e west fargo nd 58078", "cat": "address-typed", "at": [-96.8785, 46.87302], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "6938 141st Ave Ne", "cat": "address-street-only", "at": [-97.60018, 48.41882], "km": 0.3, "src": "openaddresses-nd", "county": "Walsh", "top": 5}
+{"q": "305 Browell St, Emerado, ND 58228, USA", "cat": "address-google", "at": [-97.37129, 47.91589], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "1110 40th Ave Nw, Minot", "cat": "address", "at": [-101.31043, 48.28035], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "32 bluegill blfs glen ullin nd 58533", "cat": "address-typed", "at": [-101.83552, 46.60779], "km": 0.3, "src": "openaddresses-nd", "county": "Grant"}
+{"q": "8853 127th Ave Ne", "cat": "address-street-only", "at": [-97.90754, 48.69618], "km": 0.3, "src": "openaddresses-nd", "county": "Pembina", "top": 5}
+{"q": "3675 Valley View Dr S, Fargo, ND 58104, USA", "cat": "address-google", "at": [-96.8771, 46.82297], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "9630 104th Ave Se, Oakes", "cat": "address", "at": [-98.21371, 46.01798], "km": 0.3, "src": "openaddresses-nd", "county": "Dickey"}
+{"q": "3444 42nd ave s fargo nd 58104", "cat": "address-typed", "at": [-96.83582, 46.81545], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "705 28 St N", "cat": "address-street-only", "at": [-96.82364, 46.88365], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "907 18th Ave Se, Minot, ND 58701, USA", "cat": "address-google", "at": [-101.27866, 48.21494], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "4635 35 Ave N, Reiles Acres", "cat": "address", "at": [-96.86441, 46.92415], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "406 holiday park vlg jamestown nd 58401", "cat": "address-typed", "at": [-98.71386, 46.8904], "km": 0.3, "src": "openaddresses-nd", "county": "Stutsman"}
+{"q": "3010 101G Ave Nw", "cat": "address-street-only", "at": [-102.75883, 47.849], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie", "top": 5}
+{"q": "812 Walnut St, Grand Forks, ND 58201, USA", "cat": "address-google", "at": [-97.03212, 47.91356], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "665 Main St, Milnor", "cat": "address", "at": [-97.45913, 46.26108], "km": 0.3, "src": "openaddresses-nd", "county": "Sargent"}
+{"q": "3017 university dr s fargo nd 58103", "cat": "address-typed", "at": [-96.80054, 46.83392], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "242 Main St", "cat": "address-street-only", "at": [-102.4893, 47.97963], "km": 0.3, "src": "openaddresses-nd", "county": "Mountrail", "top": 5}
+{"q": "3914 Crest Cir, Bismarck, ND 58503, USA", "cat": "address-google", "at": [-100.81154, 46.84847], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "8806 Meadowlark Pkwy, Horace", "cat": "address", "at": [-96.92138, 46.76038], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "214 20 ave n fargo nd 58102", "cat": "address-typed", "at": [-96.78162, 46.90537], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "3072 34th St S", "cat": "address-street-only", "at": [-96.83504, 46.83593], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "1204 6th St Sw, Minot, ND 58701, USA", "cat": "address-google", "at": [-101.30182, 48.2241], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "11840 10, Dickinson", "cat": "address", "at": [-102.94611, 46.87538], "km": 0.3, "src": "openaddresses-nd", "county": "Stark"}
+{"q": "1244 north parkview dr bismarck nd 58501", "cat": "address-typed", "at": [-100.80978, 46.8194], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "2130 Sterling Rose Ln S", "cat": "address-street-only", "at": [-96.81371, 46.81469], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "726 47 1/2 St S, Fargo, ND 58103, USA", "cat": "address-google", "at": [-96.86562, 46.86859], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "2067 11th St W, West Fargo", "cat": "address", "at": [-96.91806, 46.84923], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "12949 101st st se forman nd 58032", "cat": "address-typed", "at": [-97.68736, 45.95711], "km": 0.3, "src": "openaddresses-nd", "county": "Sargent"}
+{"q": "1503 S 16th St", "cat": "address-street-only", "at": [-97.04926, 47.90576], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks", "top": 5}
+{"q": "1902 17 St S, Fargo, ND 58103, USA", "cat": "address-google", "at": [-96.80881, 46.84955], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "702 E Lasalle Dr, Bismarck", "cat": "address", "at": [-100.78286, 46.86141], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "1063 oak pl west fargo nd 58078", "cat": "address-typed", "at": [-96.91766, 46.8582], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "5094 21st St Sw", "cat": "address-street-only", "at": [-101.57234, 47.11053], "km": 0.3, "src": "openaddresses-nd", "county": "Oliver", "top": 5}
+{"q": "1101 10 Ave N, Fargo, ND 58102, USA", "cat": "address-google", "at": [-96.79568, 46.88695], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1275 24th St W, Dickinson", "cat": "address", "at": [-102.80318, 46.90797], "km": 0.3, "src": "openaddresses-nd", "county": "Stark"}
+{"q": "3580 harrison st s fargo nd 58104", "cat": "address-typed", "at": [-96.85188, 46.82508], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "3210 Rock Island Pl", "cat": "address-street-only", "at": [-100.74261, 46.79552], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh", "top": 5}
+{"q": "417 S Washington St, Apt 316, Bismarck, ND 58504, USA", "cat": "address-google", "at": [-100.79104, 46.80102], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "401 N 14th St, Bismarck", "cat": "address", "at": [-100.77053, 46.80855], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "3333 30 ave s fargo nd 58103", "cat": "address-typed", "at": [-96.83459, 46.83727], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "107 School St", "cat": "address-street-only", "at": [-101.50853, 46.72971], "km": 0.3, "src": "openaddresses-nd", "county": "Morton", "top": 5}
+{"q": "903 4th Ave N, Fargo, ND 58102, USA", "cat": "address-google", "at": [-96.79313, 46.88082], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1928 4 Ave Nw, West Fargo", "cat": "address", "at": [-96.93511, 46.8826], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1358 prairieview dr bismarck nd 58501", "cat": "address-typed", "at": [-100.70329, 46.82015], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "307 Burleigh Road", "cat": "address-street-only", "at": [-100.78678, 47.15697], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh", "top": 5}
+{"q": "328 9th Ave Se, Minot, ND 58701, USA", "cat": "address-google", "at": [-101.28655, 48.22763], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "2235 30 1/2 Ave S, Fargo", "cat": "address", "at": [-96.8168, 46.83498], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "15985 1804 southeast bismarck nd 58504", "cat": "address-typed", "at": [-100.54165, 46.63994], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "232 12 Ave W", "cat": "address-street-only", "at": [-96.90307, 46.86376], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "4434 N Arlington Dr, Bismarck, ND 58503, USA", "cat": "address-google", "at": [-100.72034, 46.83664], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "1325 Elm Cir N, Fargo", "cat": "address", "at": [-96.77509, 46.89109], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "402 mclean ave wilton nd 58579", "cat": "address-typed", "at": [-100.78806, 47.15912], "km": 0.3, "src": "openaddresses-nd", "county": "McLean"}
+{"q": "422 Veterans Loop", "cat": "address-street-only", "at": [-100.63116, 46.09704], "km": 0.3, "src": "openaddresses-nd", "county": "Sioux", "top": 5}
+{"q": "1749 3 Ave N, Fargo, ND 58102, USA", "cat": "address-google", "at": [-96.80936, 46.87991], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "767 Lake Metigoshe Park, Bottineau", "cat": "address", "at": [-100.34093, 48.9773], "km": 0.3, "src": "openaddresses-nd", "county": "Bottineau"}
+{"q": "1119 lakota lane lincoln nd 58504", "cat": "address-typed", "at": [-100.70064, 46.76498], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "99 Lind Ln", "cat": "address-street-only", "at": [-96.88414, 46.98031], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "301 Circle Hills Dr, Grand Forks, ND 58201, USA", "cat": "address-google", "at": [-97.02954, 47.87709], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "612 Bridgeport Dr, Bismarck", "cat": "address", "at": [-100.784, 46.78064], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "7580 brightfield drive lincoln nd 58504", "cat": "address-typed", "at": [-100.67478, 46.77766], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "104 E C Ave", "cat": "address-street-only", "at": [-100.79017, 46.81195], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh", "top": 5}
+{"q": "1762 23 St S, Fargo, ND 58103, USA", "cat": "address-google", "at": [-96.81533, 46.85243], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "3220 39 St S, Fargo", "cat": "address", "at": [-96.84477, 46.8317], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "128 seward ave grand forks nd 58203", "cat": "address-typed", "at": [-97.04257, 47.93443], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "1043 Parkway Ln", "cat": "address-street-only", "at": [-96.91594, 46.82333], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "860 8C St Nw, Mercer, ND 58559, USA", "cat": "address-google", "at": [-100.72903, 47.53319], "km": 0.3, "src": "openaddresses-nd", "county": "McLean"}
+{"q": "3527 Lincoln St S, Fargo", "cat": "address", "at": [-96.86059, 46.8269], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "2040 52nd st ne bismarck nd 58501", "cat": "address-typed", "at": [-100.71185, 46.82966], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "1817 12 Ave S", "cat": "address-street-only", "at": [-96.8114, 46.86293], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "14446 18th St Nw, Alexander, ND 58831, USA", "cat": "address-google", "at": [-103.61906, 47.66948], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie"}
+{"q": "8047 7th Ave Ne, Willow City", "cat": "address", "at": [-100.42896, 48.58052], "km": 0.3, "src": "openaddresses-nd", "county": "McHenry"}
+{"q": "18 40th ave ne minot nd 58703", "cat": "address-typed", "at": [-101.29113, 48.27865], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "2939 79th St Nw", "cat": "address-street-only", "at": [-101.35103, 48.56105], "km": 0.3, "src": "openaddresses-nd", "county": "Bottineau", "top": 5}
+{"q": "1138 38th Ave S, Grand Forks, ND 58201, USA", "cat": "address-google", "at": [-97.04305, 47.88388], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "3310 119th Ave Se, Valley City", "cat": "address", "at": [-97.95376, 46.93353], "km": 0.3, "src": "openaddresses-nd", "county": "Barnes"}
+{"q": "907 dakota dr crosby nd 58730", "cat": "address-typed", "at": [-103.29352, 48.9044], "km": 0.3, "src": "openaddresses-nd", "county": "Divide"}
+{"q": "828 N 31st St", "cat": "address-street-only", "at": [-100.74575, 46.81319], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh", "top": 5}
+{"q": "4620 12B St Nw, Garrison, ND 58540, USA", "cat": "address-google", "at": [-101.53414, 47.58936], "km": 0.3, "src": "openaddresses-nd", "county": "McLean"}
+{"q": "2809 Main St S, Watford City", "cat": "address", "at": [-103.28466, 47.7704], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie"}
+{"q": "214 6th ave se jamestown nd 58401", "cat": "address-typed", "at": [-98.70117, 46.90734], "km": 0.3, "src": "openaddresses-nd", "county": "Stutsman"}
+{"q": "1329 Broadway N", "cat": "address-street-only", "at": [-96.78729, 46.89385], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "311 2nd St, Riverdale, ND 58565, USA", "cat": "address-google", "at": [-101.3746, 47.49727], "km": 0.3, "src": "openaddresses-nd", "county": "McLean"}
+{"q": "4958 41 Ave N, Reile's Acres", "cat": "address", "at": [-96.86988, 46.93475], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "414 interstate ave n east fairview nd 59221", "cat": "address-typed", "at": [-104.04098, 47.86114], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie"}
+{"q": "511 17th St Ne", "cat": "address-street-only", "at": [-98.70215, 46.92595], "km": 0.3, "src": "openaddresses-nd", "county": "Stutsman", "top": 5}
+{"q": "711 S 22nd St, Grand Forks, ND 58201, USA", "cat": "address-google", "at": [-97.05775, 47.91481], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "3728 E Princeton Ave, Bismarck", "cat": "address", "at": [-100.76732, 46.76184], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "60 6th ave n fargo nd 58102", "cat": "address-typed", "at": [-96.77923, 46.88197], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "3401 28th St S", "cat": "address-street-only", "at": [-96.82565, 46.82922], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "3055 Glendale Ave, Hoople, ND 58243, USA", "cat": "address-google", "at": [-97.63661, 48.53307], "km": 0.3, "src": "openaddresses-nd", "county": "Walsh"}
+{"q": "107 4th Ave E, Zap", "cat": "address", "at": [-101.92384, 47.28498], "km": 0.3, "src": "openaddresses-nd", "county": "Mercer"}
+{"q": "6117 124th ave ne lankin nd 58250", "cat": "address-typed", "at": [-97.95179, 48.29813], "km": 0.3, "src": "openaddresses-nd", "county": "Walsh"}
+{"q": "3358 Maple Leaf Loop S", "cat": "address-street-only", "at": [-96.83165, 46.79093], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "12627 23rd St Nw, Lot 25, Watford City, ND 58854, USA", "cat": "address-google", "at": [-103.28957, 47.74986], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie"}
+{"q": "3013 Stonewall Dr, Bismarck", "cat": "address", "at": [-100.7236, 46.83955], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "1311 cherry pl ne devils lake nd 58301", "cat": "address-typed", "at": [-98.86097, 48.12181], "km": 0.3, "src": "openaddresses-nd", "county": "Ramsey"}
+{"q": "17395 55th St Se", "cat": "address-street-only", "at": [-96.78414, 46.61842], "km": 0.3, "src": "openaddresses-nd", "county": "Richland", "top": 5}
+{"q": "1907 24th St Sw, Minot, ND 58701, USA", "cat": "address-google", "at": [-101.3304, 48.21364], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "806 13th St Ne, Cooperstown", "cat": "address", "at": [-98.11801, 47.44741], "km": 0.3, "src": "openaddresses-nd", "county": "Griggs"}
+{"q": "226 11th st e bottineau nd 58318", "cat": "address-typed", "at": [-100.44193, 48.82023], "km": 0.3, "src": "openaddresses-nd", "county": "Bottineau"}
+{"q": "4831 Boulder Ridge Rd", "cat": "address-street-only", "at": [-100.78834, 46.85944], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh", "top": 5}
+{"q": "9296 256, Mohall, ND 58761, USA", "cat": "address-google", "at": [-101.29893, 48.76248], "km": 0.3, "src": "openaddresses-nd", "county": "Bottineau"}
+{"q": "970 4 Ave W, West Fargo", "cat": "address", "at": [-96.91608, 46.8721], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "3528 par st n fargo nd 58102", "cat": "address-typed", "at": [-96.76993, 46.92411], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1310 9th Ave Se", "cat": "address-street-only", "at": [-98.69629, 46.89523], "km": 0.3, "src": "openaddresses-nd", "county": "Stutsman", "top": 5}
+{"q": "220 30th Ave Sw, Dickinson, ND 58601, USA", "cat": "address-google", "at": [-102.83239, 46.87352], "km": 0.3, "src": "openaddresses-nd", "county": "Stark"}
+{"q": "186 2nd St Se, Beach", "cat": "address", "at": [-104.00366, 46.91303], "km": 0.3, "src": "openaddresses-nd", "county": "Golden Valley"}
+{"q": "1648 drews dr grand forks nd 58201", "cat": "address-typed", "at": [-97.16483, 47.8868], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "314 15th Ave Se", "cat": "address-street-only", "at": [-98.84189, 48.10578], "km": 0.3, "src": "openaddresses-nd", "county": "Ramsey", "top": 5}
+{"q": "1361 11th Ave E, Unit 1, West Fargo, ND 58078, USA", "cat": "address-google", "at": [-96.87745, 46.86514], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "7507 Twilight Road, Bismarck", "cat": "address", "at": [-100.68963, 46.88641], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "701 n bismarck expy bismarck nd 58501", "cat": "address-typed", "at": [-100.72715, 46.81353], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "3130 7 St N", "cat": "address-street-only", "at": [-96.78894, 46.91908], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "1802 N 20th St, Bismarck, ND 58501, USA", "cat": "address-google", "at": [-100.76145, 46.82546], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "6221 56 Ave S, Fargo", "cat": "address", "at": [-96.89016, 46.79785], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "3000 river rd bismarck nd 58503", "cat": "address-typed", "at": [-100.83797, 46.83885], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "2808 39 Ave S", "cat": "address-street-only", "at": [-96.82456, 46.81926], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "2918 Madison Ave N, Fargo, ND 58102, USA", "cat": "address-google", "at": [-96.82692, 46.88932], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "4514 Crown Point Rd Nw, Mandan", "cat": "address", "at": [-100.94881, 46.86581], "km": 0.3, "src": "openaddresses-nd", "county": "Morton"}
+{"q": "1016 thames ct grand forks nd 58203", "cat": "address-typed", "at": [-97.10935, 47.92868], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "201 3rd St E", "cat": "address-street-only", "at": [-97.83448, 47.51376], "km": 0.3, "src": "openaddresses-nd", "county": "Steele", "top": 5}
+{"q": "409 N 4th St, Grand Forks, ND 58203, USA", "cat": "address-google", "at": [-97.03699, 47.92724], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "4267 39 1/2 Ave S, Fargo", "cat": "address", "at": [-96.85415, 46.81911], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "602 5th st ne devils lake nd 58301", "cat": "address-typed", "at": [-98.85706, 48.11253], "km": 0.3, "src": "openaddresses-nd", "county": "Ramsey"}
+{"q": "529 Park St", "cat": "address-street-only", "at": [-97.45249, 48.6175], "km": 0.3, "src": "openaddresses-nd", "county": "Pembina", "top": 5}
+{"q": "15595 68th St Se, Wyndmere, ND 58081, USA", "cat": "address-google", "at": [-97.15579, 46.42862], "km": 0.3, "src": "openaddresses-nd", "county": "Richland"}
+{"q": "1606 16T Ave Nw, Turtle Lake", "cat": "address", "at": [-100.90336, 47.64753], "km": 0.3, "src": "openaddresses-nd", "county": "McLean"}
+{"q": "25711 83 s max nd 58759", "cat": "address-typed", "at": [-101.28189, 47.97227], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "206 12th St N", "cat": "address-street-only", "at": [-98.08273, 46.14145], "km": 0.3, "src": "openaddresses-nd", "county": "Dickey", "top": 5}
+{"q": "701 33rd Ave N, Apartment 202, Fargo, ND 58102, USA", "cat": "address-google", "at": [-96.78853, 46.92098], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "4175 40th Ave Se, Tappen", "cat": "address", "at": [-99.61855, 46.80896], "km": 0.3, "src": "openaddresses-nd", "county": "Kidder"}
+{"q": "605 forest st lisbon nd 58054", "cat": "address-typed", "at": [-97.68379, 46.4401], "km": 0.3, "src": "openaddresses-nd", "county": "Ransom"}
+{"q": "117 High St", "cat": "address-street-only", "at": [-97.49134, 46.5851], "km": 0.3, "src": "openaddresses-nd", "county": "Ransom", "top": 5}
+{"q": "606 E Interstate Ave, Bismarck, ND 58503, USA", "cat": "address-google", "at": [-100.78221, 46.83267], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "13318 29P St Nw, Arnegard", "cat": "address", "at": [-103.4373, 47.84199], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie"}
+{"q": "9101 bar d rd bismarck nd 58504", "cat": "address-typed", "at": [-100.65049, 46.77035], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "1327 10 Ave N", "cat": "address-street-only", "at": [-96.79942, 46.887], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "5359 30th Ave S, Apartment 101, Fargo, ND 58104, USA", "cat": "address-google", "at": [-96.87791, 46.8374], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "608 23rd Ave S, Grand Forks", "cat": "address", "at": [-97.03396, 47.89805], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "1724 dyke ave grand forks nd 58203", "cat": "address-typed", "at": [-97.05212, 47.91942], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "2621 Sungate Dr S", "cat": "address-street-only", "at": [-96.8227, 46.85574], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "705 7th St Nw, Jamestown, ND 58401, USA", "cat": "address-google", "at": [-98.71713, 46.91436], "km": 0.3, "src": "openaddresses-nd", "county": "Stutsman"}
+{"q": "938 2nd Ave W, Dickinson", "cat": "address", "at": [-102.78684, 46.88932], "km": 0.3, "src": "openaddresses-nd", "county": "Stark"}
+{"q": "209 5th st n new salem nd 58563", "cat": "address-typed", "at": [-101.4126, 46.84401], "km": 0.3, "src": "openaddresses-nd", "county": "Morton"}
+{"q": "321 9 Ave N", "cat": "address-street-only", "at": [-97.20731, 46.90364], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "1456 Heatherwood Ct, West Fargo, ND 58078, USA", "cat": "address-google", "at": [-96.88455, 46.85909], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "2 South Woodcrest Dr N, Fargo", "cat": "address", "at": [-96.77639, 46.90846], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "4438 sims dickinson nd 58601", "cat": "address-typed", "at": [-102.78377, 46.92553], "km": 0.3, "src": "openaddresses-nd", "county": "Stark"}
+{"q": "2504 E Thayer Ave", "cat": "address-street-only", "at": [-100.75376, 46.80742], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh", "top": 5}
+{"q": "7194 Belding Dr S, Fargo, ND 58104, USA", "cat": "address-google", "at": [-96.8326, 46.7796], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "23 S 4th St, Grand Forks", "cat": "address", "at": [-97.03017, 47.92391], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "4450 149th avenue northwest bismarck nd 58503", "cat": "address-typed", "at": [-100.8596, 46.97094], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "4561 Woodhaven Dr S", "cat": "address-street-only", "at": [-96.85544, 46.81218], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "3025 35 1/2 Court Ave S, Fargo, ND 58104, USA", "cat": "address-google", "at": [-96.82798, 46.82512], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "620 N 35th St, Bismarck", "cat": "address", "at": [-100.73915, 46.81076], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "1650 17th ave nw turtle lake nd 58575", "cat": "address-typed", "at": [-100.90583, 47.65378], "km": 0.3, "src": "openaddresses-nd", "county": "McLean"}
+{"q": "4816 Mellowsun Dr", "cat": "address-street-only", "at": [-100.80715, 46.85824], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh", "top": 5}
+{"q": "110 3rd St Se, Surrey, ND 58785, USA", "cat": "address-google", "at": [-101.13189, 48.23571], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "2032 N 16th St, Bismarck", "cat": "address", "at": [-100.76868, 46.82834], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "1225 10th st n fargo nd 58102", "cat": "address-typed", "at": [-96.7934, 46.89168], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "6472 Sun Valley Blvd", "cat": "address-street-only", "at": [-96.88768, 46.78808], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "83 Weir Dr, Lincoln, ND 58504, USA", "cat": "address-google", "at": [-100.69246, 46.76275], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "145 Sunnyside Trailer Ct, Jamestown", "cat": "address", "at": [-98.71227, 46.92689], "km": 0.3, "src": "openaddresses-nd", "county": "Stutsman"}
+{"q": "325 2nd st nw sawyer nd 58781", "cat": "address-typed", "at": [-101.05491, 48.09377], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "440 Ida Ave", "cat": "address-street-only", "at": [-101.42609, 48.27836], "km": 0.3, "src": "openaddresses-nd", "county": "Ward", "top": 5}
+{"q": "3401 21st St Se, Minot, ND 58701, USA", "cat": "address-google", "at": [-101.25934, 48.19938], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "501 Blaine St N, Colfax", "cat": "address", "at": [-96.87865, 46.47465], "km": 0.3, "src": "openaddresses-nd", "county": "Richland"}
+{"q": "10169 281 dunseith nd 58329", "cat": "address-typed", "at": [-100.05351, 48.88828], "km": 0.3, "src": "openaddresses-nd", "county": "Rolette"}
+{"q": "3754 86 1/2 Ave Se", "cat": "address-street-only", "at": [-98.63558, 46.86928], "km": 0.3, "src": "openaddresses-nd", "county": "Stutsman", "top": 5}
+{"q": "816 3rd Ave, Fort Totten, ND 58335, USA", "cat": "address-google", "at": [-98.99412, 47.98465], "km": 0.3, "src": "openaddresses-nd", "county": "Benson"}
+{"q": "521 13th St N, New Rockford", "cat": "address", "at": [-99.14616, 47.68618], "km": 0.3, "src": "openaddresses-nd", "county": "Eddy"}
+{"q": "1026 2nd ave nw hazen nd 58545", "cat": "address-typed", "at": [-101.62659, 47.30454], "km": 0.3, "src": "openaddresses-nd", "county": "Mercer"}
+{"q": "122 8th St Se", "cat": "address-street-only", "at": [-101.28142, 48.23483], "km": 0.3, "src": "openaddresses-nd", "county": "Ward", "top": 5}
+{"q": "309 2nd Ave, Sheldon, ND 58068, USA", "cat": "address-google", "at": [-97.49412, 46.58494], "km": 0.3, "src": "openaddresses-nd", "county": "Ransom"}
+{"q": "3207 8th St Ne, Minot", "cat": "address", "at": [-101.28487, 48.26949], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "1145 4th st n fargo nd 58102", "cat": "address-typed", "at": [-96.78438, 46.89018], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "3778 26th St Ne", "cat": "address-street-only", "at": [-99.77537, 47.78876], "km": 0.3, "src": "openaddresses-nd", "county": "Wells", "top": 5}
+{"q": "1119 28th Ave S, Grand Forks, ND 58201, USA", "cat": "address-google", "at": [-97.04308, 47.89276], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "755 Aspen Ave, Bismarck", "cat": "address", "at": [-100.80495, 46.83927], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "309 apollo ave bismarck nd 58503", "cat": "address-typed", "at": [-100.79473, 46.83636], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "3999 Ivy Dr", "cat": "address-street-only", "at": [-97.08533, 47.91156], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks", "top": 5}
+{"q": "1537 1st Ave S, Fargo, ND 58103, USA", "cat": "address-google", "at": [-96.8059, 46.87428], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "4104 44 St N, Fargo", "cat": "address", "at": [-96.8576, 46.93677], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "2213 highway 68 alexander nd 58831", "cat": "address-typed", "at": [-103.64872, 47.73379], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie"}
+{"q": "13021 85th St Ne", "cat": "address-street-only", "at": [-97.8364, 48.64949], "km": 0.3, "src": "openaddresses-nd", "county": "Pembina", "top": 5}
+{"q": "1800 Sunset Dr Nw, Mandan, ND 58554, USA", "cat": "address-google", "at": [-100.90569, 46.84163], "km": 0.3, "src": "openaddresses-nd", "county": "Morton"}
+{"q": "672-B 13 Ave E, West Fargo", "cat": "address", "at": [-96.88768, 46.86316], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "25 boundary lk dunseith nd 58329", "cat": "address-typed", "at": [-100.20624, 48.98678], "km": 0.3, "src": "openaddresses-nd", "county": "Bottineau"}
+{"q": "519 Selle Ave S", "cat": "address-street-only", "at": [-102.33904, 47.34725], "km": 0.3, "src": "openaddresses-nd", "county": "Dunn", "top": 5}
+{"q": "2803 N 4th St, Bismarck, ND 58503, USA", "cat": "address-google", "at": [-100.78322, 46.83698], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "7557 152nd Ave Ne, Grafton", "cat": "address", "at": [-97.3653, 48.50721], "km": 0.3, "src": "openaddresses-nd", "county": "Walsh"}
+{"q": "117 8th st nw watford city nd 58854", "cat": "address-typed", "at": [-103.29427, 47.80174], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie"}
+{"q": "1924 25th St Sw", "cat": "address-street-only", "at": [-101.33091, 48.21227], "km": 0.3, "src": "openaddresses-nd", "county": "Ward", "top": 5}
+{"q": "4695 30 Se, Medina, ND 58467, USA", "cat": "address-google", "at": [-99.34468, 46.73424], "km": 0.3, "src": "openaddresses-nd", "county": "Stutsman"}
+{"q": "611 2nd Ave S, Leonard", "cat": "address", "at": [-97.24708, 46.64804], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "9753 70th ave ne rocklake nd 58365", "cat": "address-typed", "at": [-99.17848, 48.82781], "km": 0.3, "src": "openaddresses-nd", "county": "Towner"}
+{"q": "234 New York St", "cat": "address-street-only", "at": [-100.76716, 46.79148], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh", "top": 5}
+{"q": "3309 10th Ave Ne, Drake, ND 58736, USA", "cat": "address-google", "at": [-100.38111, 47.89061], "km": 0.3, "src": "openaddresses-nd", "county": "McHenry"}
+{"q": "6030 Carefree Dr, Bismarck", "cat": "address", "at": [-100.86991, 46.8716], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "3028 31 st s fargo nd 58103", "cat": "address-typed", "at": [-96.82873, 46.83584], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1330 15 St S", "cat": "address-street-only", "at": [-96.80406, 46.86045], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "3521 Kingsford Dr, Bismarck, ND 58504, USA", "cat": "address-google", "at": [-100.76668, 46.7647], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "3414 Valley Dr, Bismarck", "cat": "address", "at": [-100.82819, 46.84407], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "419 s 12th st bismarck nd 58504", "cat": "address-typed", "at": [-100.77379, 46.8012], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "1422 Industrial Dr", "cat": "address-street-only", "at": [-100.73268, 46.82002], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh", "top": 5}
+{"q": "1431 3rd Ave S, Fargo, ND 58103, USA", "cat": "address-google", "at": [-96.80312, 46.87212], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "2730 Butler St, Lincoln", "cat": "address", "at": [-100.6819, 46.77355], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "3923 33 st s fargo nd 58104", "cat": "address-typed", "at": [-96.83304, 46.81849], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "6728 15 W", "cat": "address-street-only", "at": [-101.39559, 48.26208], "km": 0.3, "src": "openaddresses-nd", "county": "Ward", "top": 5}
+{"q": "10198 Svingen Rd, Bottineau, ND 58318, USA", "cat": "address-google", "at": [-100.40899, 48.89258], "km": 0.3, "src": "openaddresses-nd", "county": "Bottineau"}
+{"q": "3061 281, Dunseith", "cat": "address", "at": [-100.0388, 48.80872], "km": 0.3, "src": "openaddresses-nd", "county": "Rolette"}
+{"q": "721 n 3rd st bismarck nd 58501", "cat": "address-typed", "at": [-100.78719, 46.81257], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "609 2nd St", "cat": "address-street-only", "at": [-98.36645, 48.75875], "km": 0.3, "src": "openaddresses-nd", "county": "Cavalier", "top": 5}
+{"q": "1050 Eino Dr, Horace, ND 58047, USA", "cat": "address-google", "at": [-96.88929, 46.74768], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "4755 281, Rolla", "cat": "address", "at": [-99.66764, 48.84974], "km": 0.3, "src": "openaddresses-nd", "county": "Rolette"}
+{"q": "245 griggs ave grafton nd 58237", "cat": "address-typed", "at": [-97.41288, 48.42162], "km": 0.3, "src": "openaddresses-nd", "county": "Walsh"}
+{"q": "220 6th St Nw", "cat": "address-street-only", "at": [-102.08683, 48.67683], "km": 0.3, "src": "openaddresses-nd", "county": "Ward", "top": 5}
+{"q": "1731 Park Blvd S, Fargo, ND 58103, USA", "cat": "address-google", "at": [-96.81471, 46.85299], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "5315 University Dr S Unit A, Fargo", "cat": "address", "at": [-96.80638, 46.80084], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "3317 hamilton st bismarck nd 58503", "cat": "address-typed", "at": [-100.73912, 46.8425], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "404 Elm Ave", "cat": "address-street-only", "at": [-99.94057, 47.77076], "km": 0.3, "src": "openaddresses-nd", "county": "Wells", "top": 5}
+{"q": "4821 4th Ave N, Grand Forks, ND 58203, USA", "cat": "address-google", "at": [-97.10068, 47.92399], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "2015 N 8th Ave, Grand Forks", "cat": "address", "at": [-97.0564, 47.92721], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "1405 7th st n fargo nd 58102", "cat": "address-typed", "at": [-96.78882, 46.89552], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "648 Oberhausen Dr", "cat": "address-street-only", "at": [-100.803, 46.78267], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh", "top": 5}
+{"q": "3020 7th St E, West Fargo, ND 58078, USA", "cat": "address-google", "at": [-96.88839, 46.83709], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "301 2nd St S, East Fairview", "cat": "address", "at": [-104.03786, 47.8562], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie"}
+{"q": "109 1st st sw hankinson nd 58041", "cat": "address-typed", "at": [-96.90339, 46.0726], "km": 0.3, "src": "openaddresses-nd", "county": "Richland"}
+{"q": "2133 4th St W", "cat": "address-street-only", "at": [-102.81587, 46.88266], "km": 0.3, "src": "openaddresses-nd", "county": "Stark", "top": 5}
+{"q": "3958 Meadow Brook Ct, Grand Forks, ND 58201, USA", "cat": "address-google", "at": [-97.08413, 47.89525], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "3602 18th St S, Fargo", "cat": "address", "at": [-96.8106, 46.82608], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "2009 12 ave s fargo nd 58103", "cat": "address-typed", "at": [-96.81332, 46.86296], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1330 55 St N", "cat": "address-street-only", "at": [-96.87737, 46.89438], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "8170 21st Ave Se, Linton, ND 58552, USA", "cat": "address-google", "at": [-99.94053, 46.23573], "km": 0.3, "src": "openaddresses-nd", "county": "Emmons"}
+{"q": "511 1st Ave N, Leonard", "cat": "address", "at": [-97.24915, 46.65225], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "4497 53rd st s fargo nd 58104", "cat": "address-typed", "at": [-96.87944, 46.81138], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "5529 Charlie Ray Dr", "cat": "address-street-only", "at": [-97.03117, 47.86574], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks", "top": 5}
+{"q": "108 14th St Sw, Lot 15, Watford City, ND 58854, USA", "cat": "address-google", "at": [-103.30235, 47.80008], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie"}
+{"q": "909 University Dr N, Fargo", "cat": "address", "at": [-96.79778, 46.88625], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "709 maine st tower city nd 99999", "cat": "address-typed", "at": [-97.67302, 46.92518], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1507 4 Ave S", "cat": "address-street-only", "at": [-96.80463, 46.87111], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "905 39th St Se, Minot, ND 58701, USA", "cat": "address-google", "at": [-101.23515, 48.22787], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "5950 E Lake Dr, Grand Forks Twshp", "cat": "address", "at": [-97.00956, 47.86298], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "1814 e capitol ave bismarck nd 58501", "cat": "address-typed", "at": [-100.76481, 46.8307], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "3911 Lone Peak Dr", "cat": "address-street-only", "at": [-100.77861, 46.84856], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh", "top": 5}
+{"q": "286 8th St Nw, Beach, ND 58621, USA", "cat": "address-google", "at": [-104.01027, 46.92358], "km": 0.3, "src": "openaddresses-nd", "county": "Golden Valley"}
+{"q": "13757 Pegg Rd, Cavalier", "cat": "address", "at": [-97.6924, 48.7776], "km": 0.3, "src": "openaddresses-nd", "county": "Pembina"}
+{"q": "2407 25 1/2 ave s fargo nd 58103", "cat": "address-typed", "at": [-96.81807, 46.84196], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "625 15th St Se", "cat": "address-street-only", "at": [-101.27087, 48.22959], "km": 0.3, "src": "openaddresses-nd", "county": "Ward", "top": 5}
+{"q": "201 6th Ave Ne, Devils Lake, ND 58301, USA", "cat": "address-google", "at": [-98.85765, 48.10991], "km": 0.3, "src": "openaddresses-nd", "county": "Ramsey"}
+{"q": "6301 Mercedes Dr, Bismarck", "cat": "address", "at": [-100.69464, 46.72607], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "2964 stetson dr bismarck nd 58503", "cat": "address-typed", "at": [-100.81828, 46.84032], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "237 3 St W", "cat": "address-street-only", "at": [-97.22239, 47.19042], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "3039 23rd Ave S, Unit C, Fargo, ND 58103, USA", "cat": "address-google", "at": [-96.82747, 46.84524], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "504 N Main St, Hettinger", "cat": "address", "at": [-102.63655, 46.00546], "km": 0.3, "src": "openaddresses-nd", "county": "Adams"}
+{"q": "4365 15th ave s fargo nd 58103", "cat": "address-typed", "at": [-96.8577, 46.85921], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "4937 Loden Ct S", "cat": "address-street-only", "at": [-96.85593, 46.80566], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "1602 Harmon Ave, Apt 4, Bismarck, ND 58501, USA", "cat": "address-google", "at": [-100.76756, 46.82291], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "4600 52 S, Minot", "cat": "address", "at": [-101.21646, 48.18838], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "3330 butterfield dr bismarck nd 58503", "cat": "address-typed", "at": [-100.71611, 46.84273], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "3440 28th Ave S", "cat": "address-street-only", "at": [-96.8339, 46.8399], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "602 5th St W, Larimore, ND 58251, USA", "cat": "address-google", "at": [-97.63189, 47.90863], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "2109 30 Ave S, Fargo", "cat": "address", "at": [-96.8146, 46.83608], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "505 2nd ave n fargo nd 58102", "cat": "address-typed", "at": [-96.78677, 46.87824], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "106 6th St Nw", "cat": "address-street-only", "at": [-98.70908, 46.91404], "km": 0.3, "src": "openaddresses-nd", "county": "Stutsman", "top": 5}
+{"q": "407 W Divide, Bowman, ND 58623, USA", "cat": "address-google", "at": [-103.40199, 46.18201], "km": 0.3, "src": "openaddresses-nd", "county": "Bowman"}
+{"q": "906 35 Ave W, West Fargo", "cat": "address", "at": [-96.91508, 46.8277], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "235 w thayer ave bismarck nd 58501", "cat": "address-typed", "at": [-100.79413, 46.80749], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "580 River Dr", "cat": "address-street-only", "at": [-102.78023, 46.87116], "km": 0.3, "src": "openaddresses-nd", "county": "Stark", "top": 5}
+{"q": "1230 2nd Ave Ne, Reynolds, ND 58275, USA", "cat": "address-google", "at": [-97.09426, 47.70173], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "4742 200, Hazen", "cat": "address", "at": [-101.49476, 47.29839], "km": 0.3, "src": "openaddresses-nd", "county": "Mercer"}
+{"q": "604 3rd st nw watford city nd 58854", "cat": "address-typed", "at": [-103.28569, 47.80804], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie"}
+{"q": "4820 32nd Ave N", "cat": "address-street-only", "at": [-96.87016, 46.92009], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "2419 33 St S, Fargo, ND 58103, USA", "cat": "address-google", "at": [-96.83139, 46.8435], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1940 S Broadway, Minot", "cat": "address", "at": [-101.29663, 48.21196], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "1011 e d ave bismarck nd 58501", "cat": "address-typed", "at": [-100.77603, 46.81244], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "203 9th St E", "cat": "address-street-only", "at": [-102.78157, 46.88902], "km": 0.3, "src": "openaddresses-nd", "county": "Stark", "top": 5}
+{"q": "6378 58th St Ne, Churchs Ferry, ND 58325, USA", "cat": "address-google", "at": [-99.24819, 48.25155], "km": 0.3, "src": "openaddresses-nd", "county": "Benson"}
+{"q": "518 3rd Ave Ne, Kenmare", "cat": "address", "at": [-102.07757, 48.67636], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "410 interstate blvd harwood nd 58042", "cat": "address-typed", "at": [-96.88883, 46.98285], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "102 S Griffin St", "cat": "address-street-only", "at": [-100.80046, 46.80483], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh", "top": 5}
+{"q": "3419 1st St N, Fargo, ND 58102, USA", "cat": "address-google", "at": [-96.77767, 46.92189], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "6607 Smylie Ln S, Fargo", "cat": "address", "at": [-96.8962, 46.79474], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "402 2nd ave nw ashley nd 58413", "cat": "address-typed", "at": [-99.3749, 46.03773], "km": 0.3, "src": "openaddresses-nd", "county": "McIntosh"}
+{"q": "4252 16th Ave N", "cat": "address-street-only", "at": [-97.08942, 47.93638], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks", "top": 5}
+{"q": "824 Klein Ave, Surrey, ND 58785, USA", "cat": "address-google", "at": [-101.13782, 48.24675], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "716 2nd Ave Ne, Watford City", "cat": "address", "at": [-103.27193, 47.8026], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie"}
+{"q": "613 great plains ct grand forks nd 58201", "cat": "address-typed", "at": [-97.03359, 47.87941], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "8532 161st Ave Ne", "cat": "address-street-only", "at": [-97.16697, 48.64914], "km": 0.3, "src": "openaddresses-nd", "county": "Pembina", "top": 5}
+{"q": "1930 E Capitol Ave, Apt 203, Bismarck, ND 58501, USA", "cat": "address-google", "at": [-100.76131, 46.8305], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "401 Foxtail Dr E, West Fargo", "cat": "address", "at": [-96.89267, 46.83381], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "6760 66th ave s horace nd 58047", "cat": "address-typed", "at": [-96.89641, 46.78666], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "3241 10th St N", "cat": "address-street-only", "at": [-96.79272, 46.92026], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "7619 71st St Se, Edgeley, ND 58433, USA", "cat": "address-google", "at": [-98.8243, 46.38652], "km": 0.3, "src": "openaddresses-nd", "county": "Lamoure"}
+{"q": "7350 S 25th St, Grand Forks Twshp", "cat": "address", "at": [-97.06468, 47.84824], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "50 69th ave sw golden valley nd 58541", "cat": "address-typed", "at": [-102.01103, 47.4063], "km": 0.3, "src": "openaddresses-nd", "county": "Mercer"}
+{"q": "223 Mariner Ave", "cat": "address-street-only", "at": [-100.7909, 46.75878], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh", "top": 5}
+{"q": "3148 40 Ave W, Maplton Twp, ND 99999, USA", "cat": "address-google", "at": [-96.95666, 46.82112], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "301 Prairie Dr S, Hankinson", "cat": "address", "at": [-96.89907, 46.0779], "km": 0.3, "src": "openaddresses-nd", "county": "Richland"}
+{"q": "608 1st ave langdon nd 58249", "cat": "address-typed", "at": [-98.37332, 48.75297], "km": 0.3, "src": "openaddresses-nd", "county": "Cavalier"}
+{"q": "16048 35th St Nw", "cat": "address-street-only", "at": [-104.02346, 47.91942], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie", "top": 5}
+{"q": "7008 Butler Cir, Lincoln, ND 58504, USA", "cat": "address-google", "at": [-100.68045, 46.76851], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "13 Lind Blvd, Harwood", "cat": "address", "at": [-96.88246, 46.97827], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "361 26th st e dickinson nd 58601", "cat": "address-typed", "at": [-102.78074, 46.91005], "km": 0.3, "src": "openaddresses-nd", "county": "Stark"}
+{"q": "1609 Canyon Rd Sw", "cat": "address-street-only", "at": [-100.89539, 46.80949], "km": 0.3, "src": "openaddresses-nd", "county": "Morton", "top": 5}
+{"q": "2313 Bethesda Cir, Grand Forks, ND 58201, USA", "cat": "address-google", "at": [-97.08496, 47.89794], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "1087 20th St Nw, Ruso", "cat": "address", "at": [-100.82044, 47.70395], "km": 0.3, "src": "openaddresses-nd", "county": "McLean"}
+{"q": "4730 timber pkwy s fargo nd 58104", "cat": "address-typed", "at": [-96.8353, 46.80954], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1235 5 St Nw", "cat": "address-street-only", "at": [-96.90653, 46.89234], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "1702 52 Ave S, Fargo, ND 58104, USA", "cat": "address-google", "at": [-96.80835, 46.80305], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "5868 Ellis Dr W, West Fargo", "cat": "address", "at": [-96.92113, 46.79543], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1112 7th ave n fargo nd 58102", "cat": "address-typed", "at": [-96.7962, 46.88301], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "5025 Kaia Cove", "cat": "address-street-only", "at": [-96.86997, 46.94125], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "7013 61st St S, Horace, ND 58047, USA", "cat": "address-google", "at": [-96.88923, 46.78172], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1701 10th Ave Se, Mandan", "cat": "address", "at": [-100.87678, 46.80883], "km": 0.3, "src": "openaddresses-nd", "county": "Morton"}
+{"q": "1609 n 18th st bismarck nd 58501", "cat": "address-typed", "at": [-100.76429, 46.82314], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "945 Ashley Dr W", "cat": "address-street-only", "at": [-96.91661, 46.80242], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "1614 7 St W, West Fargo, ND 58078, USA", "cat": "address-google", "at": [-96.91134, 46.85902], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1410 43rd Ave Ne, Bismarck", "cat": "address", "at": [-100.77066, 46.85296], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "2612 4 ave nw west fargo nd 58078", "cat": "address-typed", "at": [-96.94843, 46.88201], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1418 Industrial Dr", "cat": "address-street-only", "at": [-100.73337, 46.81995], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh", "top": 5}
+{"q": "408 Mason Ave, Bismarck, ND 58501, USA", "cat": "address-google", "at": [-100.7959, 46.81498], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "231 3rd Ave Ne, Golden Valley", "cat": "address", "at": [-102.05988, 47.29151], "km": 0.3, "src": "openaddresses-nd", "county": "Mercer"}
+{"q": "411 langer ave s casselton nd 58012", "cat": "address-typed", "at": [-97.21162, 46.89569], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1119 20 S", "cat": "address-street-only", "at": [-98.87036, 48.09813], "km": 0.3, "src": "openaddresses-nd", "county": "Ramsey", "top": 5}
+{"q": "1027 Highland Pl, Bismarck, ND 58501, USA", "cat": "address-google", "at": [-100.80671, 46.81705], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "1423 Lake Metigoshe Park, Bottineau", "cat": "address", "at": [-100.34765, 48.97803], "km": 0.3, "src": "openaddresses-nd", "county": "Bottineau"}
+{"q": "3613 sweet clover ave nw mandan nd 58554", "cat": "address-typed", "at": [-100.90031, 46.85805], "km": 0.3, "src": "openaddresses-nd", "county": "Morton"}
+{"q": "4524 Memorial Hwy Se", "cat": "address-street-only", "at": [-100.83235, 46.81008], "km": 0.3, "src": "openaddresses-nd", "county": "Morton", "top": 5}
+{"q": "1319 E 4th Ave, Washburn, ND 58577, USA", "cat": "address-google", "at": [-101.01986, 47.28536], "km": 0.3, "src": "openaddresses-nd", "county": "McLean"}
+{"q": "814 6th Ave E, West Fargo", "cat": "address", "at": [-96.88416, 46.87054], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1000 s 26th st bismarck nd 58504", "cat": "address-typed", "at": [-100.75325, 46.79387], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "102 5th St E", "cat": "address-street-only", "at": [-96.89135, 46.87521], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "11120 42nd St Sw, Dickinson, ND 58601, USA", "cat": "address-google", "at": [-102.7929, 46.80171], "km": 0.3, "src": "openaddresses-nd", "county": "Stark"}
+{"q": "119 7th St S, Wishek", "cat": "address", "at": [-99.55604, 46.25742], "km": 0.3, "src": "openaddresses-nd", "county": "McIntosh"}
+{"q": "3421 energy dr dickinson nd 58601", "cat": "address-typed", "at": [-102.72737, 46.87925], "km": 0.3, "src": "openaddresses-nd", "county": "Stark"}
+{"q": "3635 Valcartier St", "cat": "address-street-only", "at": [-100.78618, 46.84452], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh", "top": 5}
+{"q": "412 Hughes Ave, Arvilla, ND 58214, USA", "cat": "address-google", "at": [-97.49902, 47.92066], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "725 S 12th St, Bismarck", "cat": "address", "at": [-100.76881, 46.79601], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "4712 37th ave nw mandan nd 58554", "cat": "address-typed", "at": [-100.9393, 46.8673], "km": 0.3, "src": "openaddresses-nd", "county": "Morton"}
+{"q": "106 10th Ave Nw", "cat": "address-street-only", "at": [-100.90463, 46.82535], "km": 0.3, "src": "openaddresses-nd", "county": "Morton", "top": 5}
+{"q": "1300 6th Ave Se, Minot, ND 58701, USA", "cat": "address-google", "at": [-101.27398, 48.2302], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "709 S 19th St, Grand Forks", "cat": "address", "at": [-97.05364, 47.91494], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "4613 4 rolla nd 58367", "cat": "address-typed", "at": [-99.69839, 48.89256], "km": 0.3, "src": "openaddresses-nd", "county": "Rolette"}
+{"q": "1001 Northern Pacific Ave N", "cat": "address-street-only", "at": [-96.79445, 46.87675], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "1029 N 13th St, Bismarck, ND 58501, USA", "cat": "address-google", "at": [-100.77209, 46.81632], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "118 Olsgard St N, McVille", "cat": "address", "at": [-98.17618, 47.76545], "km": 0.3, "src": "openaddresses-nd", "county": "Nelson"}
+{"q": "106 armour st se devils lake nd 58301", "cat": "address-typed", "at": [-98.8683, 48.09672], "km": 0.3, "src": "openaddresses-nd", "county": "Ramsey"}
+{"q": "104 New Jersey St", "cat": "address-street-only", "at": [-100.77197, 46.79362], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh", "top": 5}
+{"q": "1149 Horseman Loop, Bismarck, ND 58501, USA", "cat": "address-google", "at": [-100.74325, 46.81795], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "1620 29th St Nw, Ruso", "cat": "address", "at": [-100.93274, 47.83296], "km": 0.3, "src": "openaddresses-nd", "county": "McLean"}
+{"q": "608 2nd ave sw jamestown nd 58401", "cat": "address-typed", "at": [-98.71019, 46.90263], "km": 0.3, "src": "openaddresses-nd", "county": "Stutsman"}
+{"q": "809 11th St S", "cat": "address-street-only", "at": [-96.79681, 46.86636], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "5221 Junction Rd, Bismarck, ND 58503, USA", "cat": "address-google", "at": [-100.74081, 46.86344], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "12350 40th St Ne, Petersburg", "cat": "address", "at": [-97.93575, 47.98369], "km": 0.3, "src": "openaddresses-nd", "county": "Nelson"}
+{"q": "4273 estate dr s fargo nd 58104", "cat": "address-typed", "at": [-96.87306, 46.81532], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "6210 99th Ave Nw", "cat": "address-street-only", "at": [-102.76275, 48.31412], "km": 0.3, "src": "openaddresses-nd", "county": "Mountrail", "top": 5}
+{"q": "1885 53rd Ave Sw, Hazen, ND 58545, USA", "cat": "address-google", "at": [-101.62197, 47.1426], "km": 0.3, "src": "openaddresses-nd", "county": "Oliver"}
+{"q": "3700 32nd St S, Fargo", "cat": "address", "at": [-96.83041, 46.82096], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1187 westport beach way unit b west fargo nd 58078", "cat": "address-typed", "at": [-96.92123, 46.81823], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "10441 46D St Nw", "cat": "address-street-only", "at": [-102.87607, 48.09298], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie", "top": 5}
+{"q": "208 Demers Ave, Grand Forks, ND 58203, USA", "cat": "address-google", "at": [-97.0303, 47.92595], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "3720 Cherry St, Grand Forks", "cat": "address", "at": [-97.03822, 47.88345], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "403 a frame dr new town nd 58763", "cat": "address-typed", "at": [-102.58177, 47.97761], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie"}
+{"q": "2909 11th St Nw", "cat": "address-street-only", "at": [-101.3109, 48.26815], "km": 0.3, "src": "openaddresses-nd", "county": "Ward", "top": 5}
+{"q": "910 N 4th St, Grand Forks, ND 58203, USA", "cat": "address-google", "at": [-97.04311, 47.93134], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "1136 22nd St S, Fargo", "cat": "address", "at": [-96.81504, 46.86301], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "13411 108th st nw fortuna nd 58844", "cat": "address-typed", "at": [-103.64323, 48.98177], "km": 0.3, "src": "openaddresses-nd", "county": "Divide"}
+{"q": "1209 9th St N", "cat": "address-street-only", "at": [-96.79186, 46.89086], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "311 1 St W, Hunter, ND 58048, USA", "cat": "address-google", "at": [-97.21926, 47.19084], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "8341 52nd St Ne, Devils Lake", "cat": "address", "at": [-98.8335, 48.16631], "km": 0.3, "src": "openaddresses-nd", "county": "Ramsey"}
+{"q": "630 5th ave w dickinson nd 58601", "cat": "address-typed", "at": [-102.79245, 46.88568], "km": 0.3, "src": "openaddresses-nd", "county": "Stark"}
+{"q": "5002 35 Ave N", "cat": "address-street-only", "at": [-96.87145, 46.92493], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "2816 Lexington Dr, Bismarck, ND 58503, USA", "cat": "address-google", "at": [-100.73005, 46.83741], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "601 Elevator Rd, New England", "cat": "address", "at": [-102.87815, 46.54182], "km": 0.3, "src": "openaddresses-nd", "county": "Hettinger"}
+{"q": "757 50 st s fargo nd 58103", "cat": "address-typed", "at": [-96.87006, 46.86796], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1346 4th Ave N", "cat": "address-street-only", "at": [-99.14827, 47.68445], "km": 0.3, "src": "openaddresses-nd", "county": "Eddy", "top": 5}
+{"q": "649 21 Ave S #1, Fargo, ND 58103, USA", "cat": "address-google", "at": [-96.78965, 46.84819], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "5203 Fountainblue Dr, Bismarck", "cat": "address", "at": [-100.80314, 46.86209], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "13520 59th st ne pisek nd 58273", "cat": "address-typed", "at": [-97.70413, 48.26687], "km": 0.3, "src": "openaddresses-nd", "county": "Walsh"}
+{"q": "123 Woodglen Cir", "cat": "address-street-only", "at": [-98.92573, 48.0712], "km": 0.3, "src": "openaddresses-nd", "county": "Ramsey", "top": 5}
+{"q": "522 3rd Ave Ne, Ashley, ND 58413, USA", "cat": "address-google", "at": [-99.36774, 46.03907], "km": 0.3, "src": "openaddresses-nd", "county": "McIntosh"}
+{"q": "7839 17th Ave N, Upham", "cat": "address", "at": [-100.95182, 48.55195], "km": 0.3, "src": "openaddresses-nd", "county": "McHenry"}
+{"q": "1434 19 st s fargo nd 58103", "cat": "address-typed", "at": [-96.81127, 46.85907], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "3029 18 St S", "cat": "address-street-only", "at": [-96.81091, 46.83457], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "155 Center St, Hazelton, ND 58544, USA", "cat": "address-google", "at": [-100.28037, 46.48397], "km": 0.3, "src": "openaddresses-nd", "county": "Emmons"}
+{"q": "1781 35th St S, Fargo", "cat": "address", "at": [-96.83916, 46.85227], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "810 orgaard dr bismarck nd 58504", "cat": "address-typed", "at": [-100.70931, 46.79644], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "123 Walnut St", "cat": "address-street-only", "at": [-100.89272, 47.52166], "km": 0.3, "src": "openaddresses-nd", "county": "McLean", "top": 5}
+{"q": "2512 2 St N, Fargo, ND 58102, USA", "cat": "address-google", "at": [-96.78087, 46.91046], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "3519 21st St S, Fargo", "cat": "address", "at": [-96.81533, 46.82674], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "3821 152m ave nw cartwright nd 58838", "cat": "address-typed", "at": [-103.85147, 47.9676], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie"}
+{"q": "6867 Joseph St", "cat": "address-street-only", "at": [-96.89837, 46.78311], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "2356 13J Ave Nw, Ruso, ND 58778, USA", "cat": "address-google", "at": [-100.87186, 47.758], "km": 0.3, "src": "openaddresses-nd", "county": "McLean"}
+{"q": "1009 Cottage Dr, Bismarck", "cat": "address", "at": [-100.80614, 46.81788], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "301 7th ave sw mandan nd 58554", "cat": "address-typed", "at": [-100.90065, 46.82161], "km": 0.3, "src": "openaddresses-nd", "county": "Morton"}
+{"q": "720 1 Ave N", "cat": "address-street-only", "at": [-96.79251, 46.87705], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "5014 14th St Nw, Garrison, ND 58540, USA", "cat": "address-google", "at": [-101.6139, 47.61558], "km": 0.3, "src": "openaddresses-nd", "county": "McLean"}
+{"q": "220 Park St E, Lidgerwood", "cat": "address", "at": [-97.14796, 46.07566], "km": 0.3, "src": "openaddresses-nd", "county": "Richland"}
+{"q": "424 1st st milnor nd 58060", "cat": "address-typed", "at": [-97.45833, 46.25678], "km": 0.3, "src": "openaddresses-nd", "county": "Sargent"}
+{"q": "214 Main St", "cat": "address-street-only", "at": [-99.20732, 48.48968], "km": 0.3, "src": "openaddresses-nd", "county": "Towner", "top": 5}
+{"q": "2804 Boston Dr, Bismarck, ND 58504, USA", "cat": "address-google", "at": [-100.78582, 46.77389], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "5437 Tanner Ave S, Fargo", "cat": "address", "at": [-96.87551, 46.82894], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "380 hummel ct grand forks nd 58201", "cat": "address-typed", "at": [-97.03103, 47.86122], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks"}
+{"q": "3309 44th Ave S", "cat": "address-street-only", "at": [-96.8321, 46.81405], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "6256 63rd Ave S, Fargo, ND 58104, USA", "cat": "address-google", "at": [-96.89309, 46.79188], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "613 Valley Ave Se, Valley City", "cat": "address", "at": [-97.9937, 46.92003], "km": 0.3, "src": "openaddresses-nd", "county": "Barnes"}
+{"q": "3845 95th ave nw new town nd 58763", "cat": "address-typed", "at": [-102.62965, 47.96994], "km": 0.3, "src": "openaddresses-nd", "county": "McKenzie"}
+{"q": "2615 7 St W", "cat": "address-street-only", "at": [-96.91244, 46.8401], "km": 0.3, "src": "openaddresses-nd", "county": "Cass", "top": 5}
+{"q": "1057 Elm Ave, Dickinson, ND 58601, USA", "cat": "address-google", "at": [-102.77255, 46.89149], "km": 0.3, "src": "openaddresses-nd", "county": "Stark"}
+{"q": "3238 15th Ave S, Fargo", "cat": "address", "at": [-96.83153, 46.85672], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "410 19 ave nw reed township nd 99999", "cat": "address-typed", "at": [-96.90708, 46.90404], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "684 N 1st Ave", "cat": "address-street-only", "at": [-97.03638, 47.92305], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks", "top": 5}
+{"q": "3037 20 St S, Fargo, ND 58103, USA", "cat": "address-google", "at": [-96.81325, 46.83426], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "3713 Greensboro Dr, Bismarck", "cat": "address", "at": [-100.73692, 46.84394], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "303 11th st n fargo nd 58102", "cat": "address-typed", "at": [-96.79491, 46.88005], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "234 3rd Ave Se", "cat": "address-street-only", "at": [-98.00026, 46.92179], "km": 0.3, "src": "openaddresses-nd", "county": "Barnes", "top": 5}
+{"q": "1520 3 Ave S, Fargo, ND 58103, USA", "cat": "address-google", "at": [-96.80523, 46.87155], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "6768 Deer Creek Loop, Horace", "cat": "address", "at": [-96.89594, 46.79064], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "204 3rd ave se mohall nd 58761", "cat": "address-typed", "at": [-101.50789, 48.76214], "km": 0.3, "src": "openaddresses-nd", "county": "Renville"}
+{"q": "624 Central Ave N", "cat": "address-street-only", "at": [-98.00294, 46.92906], "km": 0.3, "src": "openaddresses-nd", "county": "Barnes", "top": 5}
+{"q": "211 B St, Dickinson, ND 58601, USA", "cat": "address-google", "at": [-102.78471, 46.85855], "km": 0.3, "src": "openaddresses-nd", "county": "Stark"}
+{"q": "6716 33 St S, Fargo", "cat": "address", "at": [-96.83491, 46.78526], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "3540 28th st s fargo nd 58104", "cat": "address-typed", "at": [-96.82323, 46.8257], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "251 Gertrude St", "cat": "address-street-only", "at": [-101.27998, 48.97035], "km": 0.3, "src": "openaddresses-nd", "county": "Bottineau", "top": 5}
+{"q": "316 Maust Way, Horace, ND 58047, USA", "cat": "address-google", "at": [-96.90941, 46.75528], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "1713 N Rilling Ln, Bismarck", "cat": "address", "at": [-100.7652, 46.72879], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "600 n 21st st bismarck nd 58501", "cat": "address-typed", "at": [-100.76035, 46.81065], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "2457 Glen Cir", "cat": "address-street-only", "at": [-97.06179, 47.90888], "km": 0.3, "src": "openaddresses-nd", "county": "Grand Forks", "top": 5}
+{"q": "9270 29th St Sw, Taylor, ND 58656, USA", "cat": "address-google", "at": [-102.4552, 46.99477], "km": 0.3, "src": "openaddresses-nd", "county": "Stark"}
+{"q": "3403 Bay Shore Bnd Se, Mandan", "cat": "address", "at": [-100.83502, 46.7942], "km": 0.3, "src": "openaddresses-nd", "county": "Morton"}
+{"q": "713 munich dr bismarck nd 58504", "cat": "address-typed", "at": [-100.80269, 46.78103], "km": 0.3, "src": "openaddresses-nd", "county": "Burleigh"}
+{"q": "508 2nd Ave Ne", "cat": "address-street-only", "at": [-101.5083, 48.76834], "km": 0.3, "src": "openaddresses-nd", "county": "Renville", "top": 5}
+{"q": "1487 12th St N, Wahpeton, ND 58075, USA", "cat": "address-google", "at": [-96.61752, 46.28145], "km": 0.3, "src": "openaddresses-nd", "county": "Richland"}
+{"q": "709 Main St S, Minot", "cat": "address", "at": [-101.29192, 48.22942], "km": 0.3, "src": "openaddresses-nd", "county": "Ward"}
+{"q": "3110 7 st n fargo nd 58102", "cat": "address-typed", "at": [-96.78895, 46.9181], "km": 0.3, "src": "openaddresses-nd", "county": "Cass"}
+{"q": "7198 8", "cat": "address-street-only", "at": [-96.65931, 46.36986], "km": 0.3, "src": "openaddresses-nd", "county": "Richland", "top": 5}

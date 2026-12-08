@@ -40,8 +40,10 @@ sys.path.insert(0, ".")
 from hah.sources import cache_dir  # noqa: E402
 from scripts.make_area import GEOFABRIK, area  # noqa: E402
 
-#: code -> (name, FIPS, the clock most of the state keeps). The lower 48 and DC.
+#: code -> (name, FIPS, the clock most of the state keeps).
 STATES = {
+    # (Alaska and Hawaii are here for their names and codes; their modules' rings are drawn by hand)
+    "ak": ("Alaska", "02", "America/Anchorage"), "hi": ("Hawaii", "15", "Pacific/Honolulu"),
     "al": ("Alabama", "01", "America/Chicago"), "az": ("Arizona", "04", "America/Phoenix"),
     "ar": ("Arkansas", "05", "America/Chicago"), "ca": ("California", "06", "America/Los_Angeles"),
     "co": ("Colorado", "08", "America/Denver"), "ct": ("Connecticut", "09", "America/New_York"),
@@ -79,8 +81,24 @@ MIN_REACH_KM2 = 50
 MIN_USABLE = 1500
 
 
+#: Rings drawn by hand, where make_area.py's projection (the lower 48's) and its "30 miles less
+#: other countries" don't fit: [ring, the bounds the map opens on]. Alaska: along the Canadian
+#: border from about 30 miles outside it, and no further west than the antimeridian (the Near
+#: Islands beyond it, Attu and Shemya, are left out: a box can't cross 180°). Hawaii: the eight
+#: main islands and 30 miles of sea (the uninhabited north-western islands are left out).
+HAND_RINGS = {
+    "02": ([[-179.9, 50.9], [-170.0, 51.0], [-150.0, 54.0], [-134.0, 54.3], [-130.9, 54.5], [-129.9, 54.9], [-129.6, 55.3], [-129.5, 56.2],
+            [-131.0, 57.0], [-132.2, 57.6], [-134.2, 59.4], [-136.0, 60.0], [-138.5, 60.4], [-140.4, 60.8],
+            [-140.4, 72.0], [-179.9, 72.0]], (-168.5, 54.5, -130.0, 71.4)),
+    "15": ([[-160.8, 18.4], [-154.3, 18.4], [-154.3, 22.7], [-160.8, 22.7]], (-160.25, 18.91, -154.81, 22.23)),
+}
+
+
 def ring_for(fips: str) -> tuple[list[list[float]], dict]:
     """``make_area.py``'s ring, rounded as it rounds it."""
+    if fips in HAND_RINGS:
+        coords, bounds = HAND_RINGS[fips]
+        return coords, {"reaches": {}, "state_bounds": bounds}
     for corners in (40, 48, 56, 64, 36, 32):
         try:
             ring, info, state = area(fips, 30, corners)
@@ -188,7 +206,7 @@ def module(st: str) -> str:
     bbox = [round(v, 2) for v in Polygon(coords).bounds]
     reaches = {k.split(" ", 1)[1]: v for k, v in info["reaches"].items()}
     near = [n for n, km2 in sorted(reaches.items(), key=lambda kv: -kv[1]) if km2 >= MIN_REACH_KM2]
-    extracts = [GEOFABRIK[fips], *near]
+    extracts = [{**GEOFABRIK, "02": "alaska", "15": "hawaii"}[fips], *near]
     reach_note = ", ".join(f"{n} {km2:,}" for n, km2 in sorted(reaches.items(), key=lambda kv: -kv[1]) if km2 >= MIN_REACH_KM2)
     z, mb = basemap_zoom(bbox)
     every, usable, total = county_counts(st)
@@ -217,7 +235,7 @@ def module(st: str) -> str:
     kw = "\n".join(kw) + ("\n" if kw else "")
     possessive = f"{name}'" if name.endswith("s") else f"{name}'s"
     return f'''"""{name}. Its region is clipped to a ring (``area``): the state plus 30 miles, less any other
-country's land, drawn by ``scripts/make_area.py {fips}``. Scaffolded by ``scripts/make_us_state.py {st}``.
+country's land, drawn by {"hand (``HAND_RINGS`` in ``scripts/make_us_state.py``)" if fips in HAND_RINGS else f"``scripts/make_area.py {fips}``"}. Scaffolded by ``scripts/make_us_state.py {st}``.
 Everything shared by US states is in ``us_state.py``; sources and why: ``docs/DATA-SOURCES.md``.
 """
 
@@ -232,7 +250,7 @@ STATE = UsState(
     name="{name}",
     fips="{fips}",
     code="{st}",
-    # The state plus 30 miles (scripts/make_area.py {fips}). Its bounds are the region's bbox.
+    # The state plus 30 miles ({"drawn by hand" if fips in HAND_RINGS else f"scripts/make_area.py {fips}"}). Its bounds are the region's bbox.
     area=[
 {ring}
     ],

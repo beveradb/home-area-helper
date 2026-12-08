@@ -1,0 +1,600 @@
+{"q": "109 15th Street, Fond Du Lac, WI 54935, USA", "cat": "address-google", "at": [-88.4434, 43.7634], "km": 0.3, "src": "openaddresses-wi", "county": "Fond Du Lac"}
+{"q": "2629 Danbar Drive, Howard", "cat": "address", "at": [-88.08655, 44.5694], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "n3680 463rd street dunn wi 54751", "cat": "address-typed", "at": [-91.92718, 44.8142], "km": 0.3, "src": "openaddresses-wi", "county": "Dunn"}
+{"q": "9613 Riverview Lane", "cat": "address-street-only", "at": [-87.90291, 42.83764], "km": 0.3, "src": "openaddresses-wi", "county": "Racine", "top": 5}
+{"q": "8121 W Glen Avenue, Milwaukee, WI 53218, USA", "cat": "address-google", "at": [-88.01291, 43.11677], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "423 Sandalewood Ct., Milton", "cat": "address", "at": [-88.96702, 42.77631], "km": 0.3, "src": "openaddresses-wi", "county": "Rock"}
+{"q": "4005 winterberry lane rosholt wi 54473", "cat": "address-typed", "at": [-89.37398, 44.65425], "km": 0.3, "src": "openaddresses-wi", "county": "Portage"}
+{"q": "12923 W Honey Lane", "cat": "address-street-only", "at": [-88.07476, 43.00875], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha", "top": 5}
+{"q": "2508 91st St, Pleasant Prairie, WI 53143, USA", "cat": "address-google", "at": [-87.83805, 42.54042], "km": 0.3, "src": "openaddresses-wi", "county": "Kenosha"}
+{"q": "301 Sand Drive, West Bend", "cat": "address", "at": [-88.16969, 43.40733], "km": 0.3, "src": "openaddresses-wi", "county": "Washington"}
+{"q": "2111 missouri avenue superior wi 54880", "cat": "address-typed", "at": [-92.12218, 46.71307], "km": 0.3, "src": "openaddresses-wi", "county": "Douglas"}
+{"q": "1512 Tallgrass Circle", "cat": "address-street-only", "at": [-88.27239, 43.0294], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha", "top": 5}
+{"q": "N1973 Wedgewood Drive E, Shelby, WI 54601, USA", "cat": "address-google", "at": [-91.19854, 43.79399], "km": 0.3, "src": "openaddresses-wi", "county": "La Crosse"}
+{"q": "302 E Council Street, Tomah", "cat": "address", "at": [-90.50214, 43.97509], "km": 0.3, "src": "openaddresses-wi", "county": "Monroe"}
+{"q": "36 havel road rice lake wi 54868", "cat": "address-typed", "at": [-91.75339, 45.50222], "km": 0.3, "src": "openaddresses-wi", "county": "Barron"}
+{"q": "22811 Little Wood Lake Road", "cat": "address-street-only", "at": [-92.54886, 45.74368], "km": 0.3, "src": "openaddresses-wi", "county": "Burnett", "top": 5}
+{"q": "W6574 Maple, Bay City, WI 54723, USA", "cat": "address-google", "at": [-92.45855, 44.58933], "km": 0.3, "src": "openaddresses-wi", "county": "Pierce"}
+{"q": "W760 Wilderness Avenue, Rib Lake", "cat": "address", "at": [-90.0853, 45.32498], "km": 0.3, "src": "openaddresses-wi", "county": "Taylor"}
+{"q": "2470 old state highway 87 sterling wi 54006", "cat": "address-typed", "at": [-92.65582, 45.57084], "km": 0.3, "src": "openaddresses-wi", "county": "Polk"}
+{"q": "921 W 17th", "cat": "address-street-only", "at": [-88.56147, 44.00112], "km": 0.3, "src": "openaddresses-wi", "county": "Winnebago", "top": 5}
+{"q": "149 N Westmount Drive, Sun Prairie, WI 53590, USA", "cat": "address-google", "at": [-89.28018, 43.17818], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "W6057 Cty Tk S, Black Creek", "cat": "address", "at": [-88.49405, 44.38784], "km": 0.3, "src": "openaddresses-wi", "county": "Outagamie"}
+{"q": "135 n elm st kimberly wi 54136", "cat": "address-typed", "at": [-88.33303, 44.27346], "km": 0.3, "src": "openaddresses-wi", "county": "Outagamie"}
+{"q": "2455 S 60th St", "cat": "address-street-only", "at": [-87.98782, 42.9999], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "5230 S Nicolet Drive, New Berlin, WI 53151, USA", "cat": "address-google", "at": [-88.06984, 42.94905], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "229 Menomonee Ave, South Milwaukee", "cat": "address", "at": [-87.84735, 42.90478], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "839 perkins avenue waukesha wi 53186", "cat": "address-typed", "at": [-88.21226, 43.01223], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "1507 Lorain Ct", "cat": "address-street-only", "at": [-88.42989, 44.26646], "km": 0.3, "src": "openaddresses-wi", "county": "Outagamie", "top": 5}
+{"q": "1445 Katherine St, Appleton, WI 54915, USA", "cat": "address-google", "at": [-88.42847, 44.23785], "km": 0.3, "src": "openaddresses-wi", "county": "Winnebago"}
+{"q": "341 S High Street, Randolph", "cat": "address", "at": [-89.008, 43.53361], "km": 0.3, "src": "openaddresses-wi", "county": "Columbia"}
+{"q": "885 egan road brookfield wi 53005", "cat": "address-typed", "at": [-88.1442, 43.02246], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "204 North Prospect Avenue", "cat": "address-street-only", "at": [-88.8981, 45.57096], "km": 0.3, "src": "openaddresses-wi", "county": "Forest", "top": 5}
+{"q": "N687 County Road E, Holway, WI 54451, USA", "cat": "address-google", "at": [-90.43519, 45.05543], "km": 0.3, "src": "openaddresses-wi", "county": "Taylor"}
+{"q": "304 Claribel St, Kaukauna", "cat": "address", "at": [-88.24958, 44.29104], "km": 0.3, "src": "openaddresses-wi", "county": "Outagamie"}
+{"q": "106 forest street kendall wi 54638", "cat": "address-typed", "at": [-90.37337, 43.79457], "km": 0.3, "src": "openaddresses-wi", "county": "Monroe"}
+{"q": "4650 W Montrose Av", "cat": "address-street-only", "at": [-87.97148, 42.9999], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "504N County Highway F, Edgewater, WI 54817, USA", "cat": "address-google", "at": [-91.52058, 45.65232], "km": 0.3, "src": "openaddresses-wi", "county": "Sawyer"}
+{"q": "7809 W Kathryn Ave, Milwaukee", "cat": "address", "at": [-88.00903, 43.11118], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "310 jersey la elk mound wi 54739", "cat": "address-typed", "at": [-91.68759, 44.86774], "km": 0.3, "src": "openaddresses-wi", "county": "Dunn"}
+{"q": "1328 Robin Road", "cat": "address-street-only", "at": [-87.62897, 44.12248], "km": 0.3, "src": "openaddresses-wi", "county": "Manitowoc", "top": 5}
+{"q": "W6005 Spooner Lake Road, Spooner, WI 54801, USA", "cat": "address-google", "at": [-91.84071, 45.83881], "km": 0.3, "src": "openaddresses-wi", "county": "Washburn"}
+{"q": "2959 Sth 155, Plum Lake", "cat": "address", "at": [-89.53275, 45.98996], "km": 0.3, "src": "openaddresses-wi", "county": "Vilas"}
+{"q": "122 s commercial street brandon wi 53919", "cat": "address-typed", "at": [-88.78185, 43.73438], "km": 0.3, "src": "openaddresses-wi", "county": "Fond Du Lac"}
+{"q": "E2748 Nelsen Rd", "cat": "address-street-only", "at": [-89.08938, 44.30573], "km": 0.3, "src": "openaddresses-wi", "county": "Waupaca", "top": 5}
+{"q": "W1311 Arbor Lake N, Lyndon, WI 53944, USA", "cat": "address-google", "at": [-89.83854, 43.67553], "km": 0.3, "src": "openaddresses-wi", "county": "Juneau"}
+{"q": "3514 Twentieth Street, Racine", "cat": "address", "at": [-87.8217, 42.70651], "km": 0.3, "src": "openaddresses-wi", "county": "Racine"}
+{"q": "23 w keenan street rhinelander wi 54501", "cat": "address-typed", "at": [-89.4146, 45.63395], "km": 0.3, "src": "openaddresses-wi", "county": "Oneida"}
+{"q": "4455 N 148th Street", "cat": "address-street-only", "at": [-88.09737, 43.0983], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha", "top": 5}
+{"q": "4817 Innovation Drive, Deforest, WI 53532, USA", "cat": "address-google", "at": [-89.35395, 43.22429], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "748 22 3/4 Street, Prairie Lake", "cat": "address", "at": [-91.69892, 45.31194], "km": 0.3, "src": "openaddresses-wi", "county": "Barron"}
+{"q": "9528 sth 57 liberty grove wi 54202", "cat": "address-typed", "at": [-87.13, 45.13326], "km": 0.3, "src": "openaddresses-wi", "county": "Door"}
+{"q": "7849 N Link Place", "cat": "address-street-only", "at": [-87.97606, 43.16026], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "W4736 Briar Drive, Lafayette, WI 53121, USA", "cat": "address-google", "at": [-88.53448, 42.71481], "km": 0.3, "src": "openaddresses-wi", "county": "Walworth"}
+{"q": "500 Lake Street, Scandinavia", "cat": "address", "at": [-89.14089, 44.46258], "km": 0.3, "src": "openaddresses-wi", "county": "Waupaca"}
+{"q": "w210n11170 mountbrooke dr germantown wi 53022", "cat": "address-typed", "at": [-88.16959, 43.22084], "km": 0.3, "src": "openaddresses-wi", "county": "Washington"}
+{"q": "S80W16736 Ruth Lane", "cat": "address-street-only", "at": [-88.12364, 42.89846], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha", "top": 5}
+{"q": "2631 S 71st Street, Milwaukee, WI 53219, USA", "cat": "address-google", "at": [-88.00165, 42.99667], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "W4072 Palmer Road, Rio", "cat": "address", "at": [-89.20509, 43.45729], "km": 0.3, "src": "openaddresses-wi", "county": "Columbia"}
+{"q": "15869 cth nn westford wi 53924", "cat": "address-typed", "at": [-90.26484, 43.4703], "km": 0.3, "src": "openaddresses-wi", "county": "Richland"}
+{"q": "555 S Industrial Dr", "cat": "address-street-only", "at": [-88.36114, 43.09573], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha", "top": 5}
+{"q": "3823 52nd Ave, Kenosha, WI 53144, USA", "cat": "address-google", "at": [-87.87086, 42.60113], "km": 0.3, "src": "openaddresses-wi", "county": "Kenosha"}
+{"q": "1754 Scarlet Dr, Oconomowoc", "cat": "address", "at": [-88.4653, 43.13992], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "314 vandervort street tomah wi 54660", "cat": "address-typed", "at": [-90.50133, 44.02105], "km": 0.3, "src": "openaddresses-wi", "county": "Monroe"}
+{"q": "7701 Lone Pine Road", "cat": "address-street-only", "at": [-89.9188, 43.04044], "km": 0.3, "src": "openaddresses-wi", "county": "Iowa", "top": 5}
+{"q": "44 North Lakewood Gardens Lane, Madison, WI 53704, USA", "cat": "address-google", "at": [-89.36594, 43.09828], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "22600 Elm, Cornucopia", "cat": "address", "at": [-91.10164, 46.85495], "km": 0.3, "src": "openaddresses-wi", "county": "Bayfield"}
+{"q": "1713 starlight lane hudson wi 54016", "cat": "address-typed", "at": [-92.7407, 44.95082], "km": 0.3, "src": "openaddresses-wi", "county": "St. Croix"}
+{"q": "5514 River View Court", "cat": "address-street-only", "at": [-89.51373, 44.56197], "km": 0.3, "src": "openaddresses-wi", "county": "Portage", "top": 5}
+{"q": "W5180 Joe Snow Road, Merrill, WI 54452, USA", "cat": "address-google", "at": [-89.68721, 45.16342], "km": 0.3, "src": "openaddresses-wi", "county": "Lincoln"}
+{"q": "2726 Rux Road, Arbor Vitae", "cat": "address", "at": [-89.71499, 45.97292], "km": 0.3, "src": "openaddresses-wi", "county": "Vilas"}
+{"q": "1211 e murdock oshkosh wi 54901", "cat": "address-typed", "at": [-88.52227, 44.03933], "km": 0.3, "src": "openaddresses-wi", "county": "Winnebago"}
+{"q": "675 Ridge Rd", "cat": "address-street-only", "at": [-88.18958, 43.41494], "km": 0.3, "src": "openaddresses-wi", "county": "Washington", "top": 5}
+{"q": "6725 W Sheridan Ave, Milwaukee, WI 53218, USA", "cat": "address-google", "at": [-87.99491, 43.11813], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "E4396 330th Av, Menomonie", "cat": "address", "at": [-91.94024, 44.7984], "km": 0.3, "src": "openaddresses-wi", "county": "Dunn"}
+{"q": "3703 n 24th place milwaukee wi 53206", "cat": "address-typed", "at": [-87.94396, 43.08481], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "474 State Road", "cat": "address-street-only", "at": [-89.21556, 44.92916], "km": 0.3, "src": "openaddresses-wi", "county": "Shawano", "top": 5}
+{"q": "S77W32772 Country Lane, Mukwonago, WI 53149, USA", "cat": "address-google", "at": [-88.40024, 42.9034], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "1530 Forest Glen, Oregon", "cat": "address", "at": [-89.40663, 42.93759], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "2081 120th avenue osceola wi 54009", "cat": "address-typed", "at": [-92.58701, 45.3802], "km": 0.3, "src": "openaddresses-wi", "county": "Polk"}
+{"q": "6524 16th Ave", "cat": "address-street-only", "at": [-87.82901, 42.57455], "km": 0.3, "src": "openaddresses-wi", "county": "Kenosha", "top": 5}
+{"q": "N3985 Pray Avenue, Grant, WI 54436, USA", "cat": "address-google", "at": [-90.49773, 44.56309], "km": 0.3, "src": "openaddresses-wi", "county": "Clark"}
+{"q": "2038 Apache Court, Grafton", "cat": "address", "at": [-87.93733, 43.31338], "km": 0.3, "src": "openaddresses-wi", "county": "Ozaukee"}
+{"q": "237 weed street antigo wi 54409", "cat": "address-typed", "at": [-89.14738, 45.1349], "km": 0.3, "src": "openaddresses-wi", "county": "Langlade"}
+{"q": "1009 Gross", "cat": "address-street-only", "at": [-88.04326, 44.51215], "km": 0.3, "src": "openaddresses-wi", "county": "Brown", "top": 5}
+{"q": "5101 W Center St, Milwaukee, WI 53210, USA", "cat": "address-google", "at": [-87.97807, 43.06757], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "3233 Custer Road, Stockton", "cat": "address", "at": [-89.42486, 44.50007], "km": 0.3, "src": "openaddresses-wi", "county": "Portage"}
+{"q": "w349s8121 n whitetail drive eagle wi 53119", "cat": "address-typed", "at": [-88.44333, 42.89649], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "122 Forest Lake Drive", "cat": "address-street-only", "at": [-88.97425, 42.78651], "km": 0.3, "src": "openaddresses-wi", "county": "Rock", "top": 5}
+{"q": "7331 W Ruby Ave, Milwaukee, WI 53218, USA", "cat": "address-google", "at": [-88.00411, 43.09894], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "2632 12th Avenue, Monroe", "cat": "address", "at": [-89.64455, 42.58704], "km": 0.3, "src": "openaddresses-wi", "county": "Green"}
+{"q": "330 fulton ave oshkosh wi 54901", "cat": "address-typed", "at": [-88.53277, 44.02595], "km": 0.3, "src": "openaddresses-wi", "county": "Winnebago"}
+{"q": "3001 South Stoughton Road", "cat": "address-street-only", "at": [-89.30793, 43.05453], "km": 0.3, "src": "openaddresses-wi", "county": "Dane", "top": 5}
+{"q": "W10203 Sth 35, Pepin, WI 54759, USA", "cat": "address-google", "at": [-92.16627, 44.44373], "km": 0.3, "src": "openaddresses-wi", "county": "Pepin"}
+{"q": "N796 4th Drive, Douglas", "cat": "address", "at": [-89.5297, 43.66746], "km": 0.3, "src": "openaddresses-wi", "county": "Marquette"}
+{"q": "5315 manor rd pine lake wi 54501", "cat": "address-typed", "at": [-89.41646, 45.66133], "km": 0.3, "src": "openaddresses-wi", "county": "Oneida"}
+{"q": "2227 Sunrise Court", "cat": "address-street-only", "at": [-87.96852, 44.49118], "km": 0.3, "src": "openaddresses-wi", "county": "Brown", "top": 5}
+{"q": "4355 N 64th St, Milwaukee, WI 53216, USA", "cat": "address-google", "at": [-87.99227, 43.09666], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "9075 N 85th Street, Milwaukee", "cat": "address", "at": [-88.01603, 43.18265], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "1011 pierce ave oshkosh wi 54902", "cat": "address-typed", "at": [-88.56281, 44.02632], "km": 0.3, "src": "openaddresses-wi", "county": "Winnebago"}
+{"q": "54755 Silverwolf", "cat": "address-street-only", "at": [-91.54578, 46.37172], "km": 0.3, "src": "openaddresses-wi", "county": "Bayfield", "top": 5}
+{"q": "N1933 Robin Ridge, Ashippun, WI 53078, USA", "cat": "address-google", "at": [-88.42281, 43.26243], "km": 0.3, "src": "openaddresses-wi", "county": "Dodge"}
+{"q": "5320 S Cambridge Ln, Greenfield", "cat": "address", "at": [-87.95857, 42.94741], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "2314 bundy la ne menomonie wi 54751", "cat": "address-typed", "at": [-91.8972, 44.91112], "km": 0.3, "src": "openaddresses-wi", "county": "Dunn"}
+{"q": "507 Crescent Lane", "cat": "address-street-only", "at": [-87.97215, 43.24261], "km": 0.3, "src": "openaddresses-wi", "county": "Ozaukee", "top": 5}
+{"q": "1106 E Fitzsimmons Road, Oak Creek, WI 53154, USA", "cat": "address-google", "at": [-87.89915, 42.86538], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "400 Merrill Street, Sparta", "cat": "address", "at": [-90.81773, 43.94784], "km": 0.3, "src": "openaddresses-wi", "county": "Monroe"}
+{"q": "1620 highland dr elm grove wi 53122", "cat": "address-typed", "at": [-88.09593, 43.05204], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "345 Leonard Street N", "cat": "address-street-only", "at": [-91.08092, 43.90009], "km": 0.3, "src": "openaddresses-wi", "county": "La Crosse", "top": 5}
+{"q": "2810 Dam Road, Er, WI 54521, USA", "cat": "address-google", "at": [-89.12351, 45.90205], "km": 0.3, "src": "openaddresses-wi", "county": "Vilas"}
+{"q": "5317 Radcliff Drive, Greendale", "cat": "address", "at": [-87.98388, 42.92829], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "3447 n 56th st milwaukee wi 53216", "cat": "address-typed", "at": [-87.98366, 43.08184], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "1216 S 45th St", "cat": "address-street-only", "at": [-87.9697, 43.0185], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "2164 S Muskego Avenue, Milwaukee, WI 53215, USA", "cat": "address-google", "at": [-87.94254, 43.0052], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "167 N Wood St, Peshtigo", "cat": "address", "at": [-87.75901, 45.05619], "km": 0.3, "src": "openaddresses-wi", "county": "Marinette"}
+{"q": "1813 90th ave dresser wi 54009", "cat": "address-typed", "at": [-92.53274, 45.33944], "km": 0.3, "src": "openaddresses-wi", "county": "Polk"}
+{"q": "1180 Church St", "cat": "address-street-only", "at": [-88.07714, 43.04543], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha", "top": 5}
+{"q": "W7709 150th Avenue, Trenton, WI 54014, USA", "cat": "address-google", "at": [-92.51551, 44.58809], "km": 0.3, "src": "openaddresses-wi", "county": "Pierce"}
+{"q": "315 Born Pl, Waukesha", "cat": "address", "at": [-88.24092, 42.99909], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "754 amber ln neenah wi 54956", "cat": "address-typed", "at": [-88.44609, 44.16453], "km": 0.3, "src": "openaddresses-wi", "county": "Winnebago"}
+{"q": "8429 S Deerwood Lane S", "cat": "address-street-only", "at": [-88.04463, 42.89124], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "2128 Easy Street, Waukesha, WI 53186, USA", "cat": "address-google", "at": [-88.26151, 43.02778], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "3574 S 80th St, Milwaukee", "cat": "address", "at": [-88.01244, 42.97936], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "2335 s. dewey ln. beloit twp wi 53511", "cat": "address-typed", "at": [-89.02254, 42.53654], "km": 0.3, "src": "openaddresses-wi", "county": "Rock"}
+{"q": "1135 S 96th Street", "cat": "address-street-only", "at": [-88.03218, 43.01942], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "1051 East Maple Street, Er, WI 54521, USA", "cat": "address-google", "at": [-89.23547, 45.91851], "km": 0.3, "src": "openaddresses-wi", "county": "Vilas"}
+{"q": "7401 W Verona Ct, Milwaukee", "cat": "address", "at": [-88.00499, 42.98181], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "n493 state highway 67 oconomowoc wi 53066", "cat": "address-typed", "at": [-88.51572, 43.20991], "km": 0.3, "src": "openaddresses-wi", "county": "Dodge"}
+{"q": "1530 Leo", "cat": "address-street-only", "at": [-88.05847, 44.52893], "km": 0.3, "src": "openaddresses-wi", "county": "Brown", "top": 5}
+{"q": "N1120 Cty Tk T, Hortonville, WI 54944, USA", "cat": "address-google", "at": [-88.6778, 44.28159], "km": 0.3, "src": "openaddresses-wi", "county": "Outagamie"}
+{"q": "3926 Paus Street, Madison", "cat": "address", "at": [-89.31703, 43.09214], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "w352n6460 road j oconomowoc wi 53066", "cat": "address-typed", "at": [-88.44548, 43.13594], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "S68W12638 Woods Road", "cat": "address-street-only", "at": [-88.0729, 42.92104], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha", "top": 5}
+{"q": "1505 Tamarack Ln, Janesville, WI 53545, USA", "cat": "address-google", "at": [-89.002, 42.70268], "km": 0.3, "src": "openaddresses-wi", "county": "Rock"}
+{"q": "2252 Cord Y, Lomira", "cat": "address", "at": [-88.50763, 43.57335], "km": 0.3, "src": "openaddresses-wi", "county": "Dodge"}
+{"q": "1505 elder st waukesha wi 53188", "cat": "address-typed", "at": [-88.25341, 43.02007], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "416 Laverne", "cat": "address-street-only", "at": [-87.93227, 44.50825], "km": 0.3, "src": "openaddresses-wi", "county": "Brown", "top": 5}
+{"q": "4724 S Pennsylvania Ave, Cudahy, WI 53110, USA", "cat": "address-google", "at": [-87.87932, 42.95851], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "1020 Oak Street, Baraboo", "cat": "address", "at": [-89.74213, 43.4755], "km": 0.3, "src": "openaddresses-wi", "county": "Sauk"}
+{"q": "3999 oak avenue polk wi 53095", "cat": "address-typed", "at": [-88.23476, 43.36578], "km": 0.3, "src": "openaddresses-wi", "county": "Washington"}
+{"q": "326 Cool Street", "cat": "address-street-only", "at": [-88.58702, 42.6282], "km": 0.3, "src": "openaddresses-wi", "county": "Walworth", "top": 5}
+{"q": "147 Wildwood Court, Boscobel, WI 53805, USA", "cat": "address-google", "at": [-90.71676, 43.13426], "km": 0.3, "src": "openaddresses-wi", "county": "Grant"}
+{"q": "N10870 Nitke Rd, Tigerton", "cat": "address", "at": [-89.10189, 44.63391], "km": 0.3, "src": "openaddresses-wi", "county": "Waupaca"}
+{"q": "53 s lexington dr janesville wi 53545", "cat": "address-typed", "at": [-88.99329, 42.68971], "km": 0.3, "src": "openaddresses-wi", "county": "Rock"}
+{"q": "8344 N 93rd Street", "cat": "address-street-only", "at": [-88.02809, 43.17012], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "N1646 Ring Rd, Wonewoc, WI 53968, USA", "cat": "address-google", "at": [-90.24662, 43.69676], "km": 0.3, "src": "openaddresses-wi", "county": "Juneau"}
+{"q": "1222 S Quincy, Green Bay", "cat": "address", "at": [-88.01964, 44.49712], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "3872 s 60th st milwaukee wi 53220", "cat": "address-typed", "at": [-87.98761, 42.97434], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "912 E Center Street", "cat": "address-street-only", "at": [-87.89984, 43.06772], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "803 Bruce Court Ne, Menomonie, WI 54751, USA", "cat": "address-google", "at": [-91.92215, 44.91463], "km": 0.3, "src": "openaddresses-wi", "county": "Dunn"}
+{"q": "2152 70th Street, Georgetown", "cat": "address", "at": [-92.31151, 45.5165], "km": 0.3, "src": "openaddresses-wi", "county": "Polk"}
+{"q": "w10386 state highway 33 portage wi 53901", "cat": "address-typed", "at": [-89.51912, 43.51891], "km": 0.3, "src": "openaddresses-wi", "county": "Columbia"}
+{"q": "6842 Sth 42/57", "cat": "address-street-only", "at": [-87.43255, 44.81243], "km": 0.3, "src": "openaddresses-wi", "county": "Door", "top": 5}
+{"q": "1732 N 56th St, Milwaukee, WI 53208, USA", "cat": "address-google", "at": [-87.98275, 43.05382], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "814 21st Street S, La Crosse", "cat": "address", "at": [-91.2257, 43.80215], "km": 0.3, "src": "openaddresses-wi", "county": "La Crosse"}
+{"q": "1611 s wildwood drive new berlin wi 53151", "cat": "address-typed", "at": [-88.09575, 43.01379], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "13002 Old 139 Road", "cat": "address-street-only", "at": [-88.6937, 45.84006], "km": 0.3, "src": "openaddresses-wi", "county": "Forest", "top": 5}
+{"q": "715 Lulu Ave, Crivitz, WI 54114, USA", "cat": "address-google", "at": [-88.00716, 45.23655], "km": 0.3, "src": "openaddresses-wi", "county": "Marinette"}
+{"q": "1712W Sunnydale Lane, Mequon", "cat": "address", "at": [-87.93011, 43.21452], "km": 0.3, "src": "openaddresses-wi", "county": "Ozaukee"}
+{"q": "s89w35211 eagle ter eagle wi 53119", "cat": "address-typed", "at": [-88.44784, 42.88256], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "265 Lorrie Way", "cat": "address-street-only", "at": [-88.04507, 44.4439], "km": 0.3, "src": "openaddresses-wi", "county": "Brown", "top": 5}
+{"q": "2212 S 106th Street, West Allis, WI 53227, USA", "cat": "address-google", "at": [-88.04404, 43.00405], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "5408 N 68th St, Milwaukee", "cat": "address", "at": [-87.99581, 43.11612], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "1179 21st street prairie lake wi 54822", "cat": "address-typed", "at": [-91.72442, 45.37639], "km": 0.3, "src": "openaddresses-wi", "county": "Barron"}
+{"q": "2113 S 107th Street", "cat": "address-street-only", "at": [-88.04587, 43.00585], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "1743 S Muskego Avenue, Milwaukee, WI 53204, USA", "cat": "address-google", "at": [-87.93897, 43.01179], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "9909 W Appleton Avenue, Milwaukee", "cat": "address", "at": [-88.03662, 43.12027], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "8813 whispering pines lane say wi 54560", "cat": "address-typed", "at": [-89.53565, 45.98913], "km": 0.3, "src": "openaddresses-wi", "county": "Vilas"}
+{"q": "3045 N 77th St", "cat": "address-street-only", "at": [-88.00894, 43.07451], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "2214 Van Hise Avenue, Madison, WI 53726, USA", "cat": "address-google", "at": [-89.42464, 43.06976], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "E10096 Trout Rd, Delton", "cat": "address", "at": [-89.81855, 43.61481], "km": 0.3, "src": "openaddresses-wi", "county": "Sauk"}
+{"q": "105 s fieldcrest dr neenah wi 54956", "cat": "address-typed", "at": [-88.50959, 44.19847], "km": 0.3, "src": "openaddresses-wi", "county": "Winnebago"}
+{"q": "506 West Maple Street", "cat": "address-street-only", "at": [-91.89372, 45.82347], "km": 0.3, "src": "openaddresses-wi", "county": "Washburn", "top": 5}
+{"q": "W3651 Hickory Hills Road, Chilton, WI 53014, USA", "cat": "address-google", "at": [-88.22101, 44.05808], "km": 0.3, "src": "openaddresses-wi", "county": "Calumet"}
+{"q": "332 S Main Street, Fond Du Lac", "cat": "address", "at": [-88.44757, 43.76976], "km": 0.3, "src": "openaddresses-wi", "county": "Fond Du Lac"}
+{"q": "114 oakton bellevue wi 54311", "cat": "address-typed", "at": [-87.93308, 44.45419], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "4449 Jackpot Avenue", "cat": "address-street-only", "at": [-90.90086, 43.89819], "km": 0.3, "src": "openaddresses-wi", "county": "Monroe", "top": 5}
+{"q": "1002 S Park Avenue, Fond Du Lac, WI 54935, USA", "cat": "address-google", "at": [-88.43964, 43.7512], "km": 0.3, "src": "openaddresses-wi", "county": "Fond Du Lac"}
+{"q": "1768 Nancy, Green Bay", "cat": "address", "at": [-88.06534, 44.53745], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "n650 county highway m long lake wi 54870", "cat": "address-typed", "at": [-91.7015, 45.65952], "km": 0.3, "src": "openaddresses-wi", "county": "Washburn"}
+{"q": "5422 E Reighmoor Rd", "cat": "address-street-only", "at": [-88.67033, 44.05596], "km": 0.3, "src": "openaddresses-wi", "county": "Winnebago", "top": 5}
+{"q": "2004 Arlington Avenue, Racine, WI 53403, USA", "cat": "address-google", "at": [-87.80328, 42.70367], "km": 0.3, "src": "openaddresses-wi", "county": "Racine"}
+{"q": "2348 Pennsylvania Avenue, Madison", "cat": "address", "at": [-89.35926, 43.1037], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "6275 state hwy 57 jacksonport wi 54235", "cat": "address-typed", "at": [-87.18641, 44.97743], "km": 0.3, "src": "openaddresses-wi", "county": "Door"}
+{"q": "5863 Lochinvars Trail", "cat": "address-street-only", "at": [-89.08491, 43.16998], "km": 0.3, "src": "openaddresses-wi", "county": "Dane", "top": 5}
+{"q": "3509 Bush Street, Apt 4, Stevens Point, WI 54481, USA", "cat": "address-google", "at": [-89.55063, 44.51025], "km": 0.3, "src": "openaddresses-wi", "county": "Portage"}
+{"q": "W237S9735 Par Ave, Big Bend", "cat": "address", "at": [-88.22315, 42.86666], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "n2279 cth q arlington wi 53955", "cat": "address-typed", "at": [-89.42413, 43.35878], "km": 0.3, "src": "openaddresses-wi", "county": "Columbia"}
+{"q": "N4321 Sth 40", "cat": "address-street-only", "at": [-91.2748, 45.44306], "km": 0.3, "src": "openaddresses-wi", "county": "Rusk", "top": 5}
+{"q": "12504 Windy Pines Lane, Minocqua, WI 54548, USA", "cat": "address-google", "at": [-89.91057, 45.85581], "km": 0.3, "src": "openaddresses-wi", "county": "Oneida"}
+{"q": "402 9th St, Baraboo", "cat": "address", "at": [-89.73694, 43.47546], "km": 0.3, "src": "openaddresses-wi", "county": "Sauk"}
+{"q": "e10281 33 delton wi 53913", "cat": "address-typed", "at": [-89.80977, 43.516], "km": 0.3, "src": "openaddresses-wi", "county": "Sauk"}
+{"q": "W237S7735 Westwood Dr", "cat": "address-street-only", "at": [-88.22355, 42.90396], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha", "top": 5}
+{"q": "101 Oak Ridge Court, Deerfield, WI 53531, USA", "cat": "address-google", "at": [-89.08211, 43.05157], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "5714 N 65th St, Milwaukee", "cat": "address", "at": [-87.99204, 43.12166], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "4288 blue river rd montfort wi 53569", "cat": "address-typed", "at": [-90.42394, 43.0056], "km": 0.3, "src": "openaddresses-wi", "county": "Iowa"}
+{"q": "3546 S 61st St", "cat": "address-street-only", "at": [-87.98892, 42.98008], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "718 Lakeside Ct, Two Rivers, WI 54241, USA", "cat": "address-google", "at": [-87.58804, 44.14058], "km": 0.3, "src": "openaddresses-wi", "county": "Manitowoc"}
+{"q": "25015 Dover Line Road, Dover", "cat": "address", "at": [-88.14202, 42.75631], "km": 0.3, "src": "openaddresses-wi", "county": "Racine"}
+{"q": "3066 beth green bay wi 54311", "cat": "address-typed", "at": [-87.92956, 44.49255], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "565 Tower Road", "cat": "address-street-only", "at": [-92.68656, 44.94139], "km": 0.3, "src": "openaddresses-wi", "county": "St. Croix", "top": 5}
+{"q": "9099 Provencher Rd, Niagara, WI 54151, USA", "cat": "address-google", "at": [-88.04432, 45.74454], "km": 0.3, "src": "openaddresses-wi", "county": "Marinette"}
+{"q": "W3847 Hillcrest Lane, Taycheedah", "cat": "address", "at": [-88.34947, 43.83853], "km": 0.3, "src": "openaddresses-wi", "county": "Fond Du Lac"}
+{"q": "609 s high street janesville wi 53548", "cat": "address-typed", "at": [-89.02234, 42.67285], "km": 0.3, "src": "openaddresses-wi", "county": "Rock"}
+{"q": "7720 Marquard Road", "cat": "address-street-only", "at": [-89.37693, 45.83674], "km": 0.3, "src": "openaddresses-wi", "county": "Oneida", "top": 5}
+{"q": "2900 N 58th Street, Milwaukee, WI 53210, USA", "cat": "address-google", "at": [-87.98485, 43.07182], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "812 28th Street S, La Crosse", "cat": "address", "at": [-91.21531, 43.80296], "km": 0.3, "src": "openaddresses-wi", "county": "La Crosse"}
+{"q": "528 oak street south milwaukee wi 53172", "cat": "address-typed", "at": [-87.85289, 42.92254], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "908 North 7th Street", "cat": "address-street-only", "at": [-89.62133, 44.9643], "km": 0.3, "src": "openaddresses-wi", "county": "Marathon", "top": 5}
+{"q": "120 S Orchard Street, Thiensville, WI 53092, USA", "cat": "address-google", "at": [-87.98648, 43.22854], "km": 0.3, "src": "openaddresses-wi", "county": "Ozaukee"}
+{"q": "13414 4 Mile Road, Caledonia", "cat": "address", "at": [-87.95023, 42.78634], "km": 0.3, "src": "openaddresses-wi", "county": "Racine"}
+{"q": "2201 american de pere wi 54115", "cat": "address-typed", "at": [-88.11053, 44.41115], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "6199 Fairway Drive", "cat": "address-street-only", "at": [-91.8511, 45.84805], "km": 0.3, "src": "openaddresses-wi", "county": "Washburn", "top": 5}
+{"q": "1581 Sage Crossing Way, Oshkosh, WI 54904, USA", "cat": "address-google", "at": [-88.6187, 44.00255], "km": 0.3, "src": "openaddresses-wi", "county": "Winnebago"}
+{"q": "11719 Lakeview Dr, Butternut", "cat": "address", "at": [-90.51177, 45.99166], "km": 0.3, "src": "openaddresses-wi", "county": "Ashland"}
+{"q": "296 penny lane belgium wi 53004", "cat": "address-typed", "at": [-87.84595, 43.50294], "km": 0.3, "src": "openaddresses-wi", "county": "Ozaukee"}
+{"q": "648 Galloway Street", "cat": "address-street-only", "at": [-91.4969, 44.81528], "km": 0.3, "src": "openaddresses-wi", "county": "Eau Claire", "top": 5}
+{"q": "706 E State Street, Albany, WI 53502, USA", "cat": "address-google", "at": [-89.42958, 42.70447], "km": 0.3, "src": "openaddresses-wi", "county": "Green"}
+{"q": "4623 N Hall Road, Johnstown", "cat": "address", "at": [-88.84436, 42.73556], "km": 0.3, "src": "openaddresses-wi", "county": "Rock"}
+{"q": "n3931 polar road polar wi 54418", "cat": "address-typed", "at": [-88.98961, 45.16981], "km": 0.3, "src": "openaddresses-wi", "county": "Langlade"}
+{"q": "N6052 Town Hall Road", "cat": "address-street-only", "at": [-89.50673, 45.33544], "km": 0.3, "src": "openaddresses-wi", "county": "Lincoln", "top": 5}
+{"q": "4318 S Quincy Avenue, Milwaukee, WI 53207, USA", "cat": "address-google", "at": [-87.90176, 42.96595], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "915 State Road 80-133 #11, Avoca", "cat": "address", "at": [-90.36788, 43.18212], "km": 0.3, "src": "openaddresses-wi", "county": "Iowa"}
+{"q": "2619 sauk dr janesville wi 53545", "cat": "address-typed", "at": [-88.98843, 42.69464], "km": 0.3, "src": "openaddresses-wi", "county": "Rock"}
+{"q": "5148 W Red Barn Court", "cat": "address-street-only", "at": [-88.48571, 44.30182], "km": 0.3, "src": "openaddresses-wi", "county": "Outagamie", "top": 5}
+{"q": "6210 S Delaware Avenue, Cudahy, WI 53110, USA", "cat": "address-google", "at": [-87.87716, 42.93159], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "113 4th Street, Baraboo", "cat": "address", "at": [-89.74196, 43.47116], "km": 0.3, "src": "openaddresses-wi", "county": "Sauk"}
+{"q": "n1566 bluebird drive linn wi 53147", "cat": "address-typed", "at": [-88.46099, 42.54819], "km": 0.3, "src": "openaddresses-wi", "county": "Walworth"}
+{"q": "W75N825 Tower Avenue", "cat": "address-street-only", "at": [-88.00402, 43.3053], "km": 0.3, "src": "openaddresses-wi", "county": "Ozaukee", "top": 5}
+{"q": "810 Progress Avenue, Waukesha, WI 53186, USA", "cat": "address-google", "at": [-88.24523, 42.99215], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "321 North 5th Avenue, Wausau", "cat": "address", "at": [-89.64123, 44.96672], "km": 0.3, "src": "openaddresses-wi", "county": "Marathon"}
+{"q": "320 rainbow lane little chute wi 54911", "cat": "address-typed", "at": [-88.35273, 44.27776], "km": 0.3, "src": "openaddresses-wi", "county": "Outagamie"}
+{"q": "1013 Jodi Circle", "cat": "address-street-only", "at": [-90.51687, 43.97281], "km": 0.3, "src": "openaddresses-wi", "county": "Monroe", "top": 5}
+{"q": "2865 Endive Drive, Fitchburg, WI 53711, USA", "cat": "address-google", "at": [-89.37436, 43.01067], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "3123 W Garfield Av, Milwaukee", "cat": "address", "at": [-87.95332, 43.05899], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "n10827 red pine road tomahawk wi 54487", "cat": "address-typed", "at": [-89.74391, 45.51156], "km": 0.3, "src": "openaddresses-wi", "county": "Lincoln"}
+{"q": "763 N 35th St", "cat": "address-street-only", "at": [-87.95823, 43.04], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "2860 Green Bass Rd, Crescent, WI 54501, USA", "cat": "address-google", "at": [-89.51026, 45.60161], "km": 0.3, "src": "openaddresses-wi", "county": "Oneida"}
+{"q": "507 Madison Street, Lancaster", "cat": "address", "at": [-90.70986, 42.84386], "km": 0.3, "src": "openaddresses-wi", "county": "Grant"}
+{"q": "9152 w elm court w franklin wi 53132", "cat": "address-typed", "at": [-88.02795, 42.88599], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "W1341 Legacy Lane", "cat": "address-street-only", "at": [-88.25323, 44.46272], "km": 0.3, "src": "openaddresses-wi", "county": "Outagamie", "top": 5}
+{"q": "10315 W Greenfield Ave, Lot 616, West Allis, WI 53214, USA", "cat": "address-google", "at": [-88.0411, 43.01488], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "2246 Hearthstone Drive, Kaukauna", "cat": "address", "at": [-88.23653, 44.25854], "km": 0.3, "src": "openaddresses-wi", "county": "Outagamie"}
+{"q": "5292 n lovers lane rd milwaukee wi 53225", "cat": "address-typed", "at": [-88.05402, 43.11432], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "118 N Rankin St", "cat": "address-street-only", "at": [-88.39274, 44.26247], "km": 0.3, "src": "openaddresses-wi", "county": "Outagamie", "top": 5}
+{"q": "381 Mavis Rd, Apt A, Marion, WI 54950, USA", "cat": "address-google", "at": [-88.89971, 44.67937], "km": 0.3, "src": "openaddresses-wi", "county": "Waupaca"}
+{"q": "6938 Frank Lloyd Wright Avenue, Middleton", "cat": "address", "at": [-89.49965, 43.1119], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "9838 w fond du lac ave milwaukee wi 53224", "cat": "address-typed", "at": [-88.03462, 43.13597], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "W251N2385 Valleyview Cir", "cat": "address-street-only", "at": [-88.25014, 43.06284], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha", "top": 5}
+{"q": "W5204 Little Pine Lane, Germantown, WI 53950, USA", "cat": "address-google", "at": [-90.03319, 43.9051], "km": 0.3, "src": "openaddresses-wi", "county": "Juneau"}
+{"q": "10545 W Bradley Road, Milwaukee", "cat": "address", "at": [-88.04342, 43.1625], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "e6367 esther dr manawa wi 54949", "cat": "address-typed", "at": [-88.90645, 44.46206], "km": 0.3, "src": "openaddresses-wi", "county": "Waupaca"}
+{"q": "2477 Pecan", "cat": "address-street-only", "at": [-87.95926, 44.48019], "km": 0.3, "src": "openaddresses-wi", "county": "Brown", "top": 5}
+{"q": "2119 County Highway E, Blue Mounds, WI 53572, USA", "cat": "address-google", "at": [-89.79231, 42.97192], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "618 W South St, Oconomowoc", "cat": "address", "at": [-88.51093, 43.11267], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "2784 marledge street fitchburg wi 53711", "cat": "address-typed", "at": [-89.44197, 43.00615], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "3522N Beagle Lane", "cat": "address-street-only", "at": [-91.13138, 45.76229], "km": 0.3, "src": "openaddresses-wi", "county": "Sawyer", "top": 5}
+{"q": "N2633 Butternut Road, Hortonia, WI 54944, USA", "cat": "address-google", "at": [-88.69389, 44.33572], "km": 0.3, "src": "openaddresses-wi", "county": "Outagamie"}
+{"q": "440 Campus Dr, Hartland", "cat": "address", "at": [-88.35617, 43.10922], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "3410 n 13th street milwaukee wi 53206", "cat": "address-typed", "at": [-87.92698, 43.08046], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "1405 Lincoln Avenue", "cat": "address-street-only", "at": [-90.51275, 43.9736], "km": 0.3, "src": "openaddresses-wi", "county": "Monroe", "top": 5}
+{"q": "1245 River Heights Road Sw, Menomonie, WI 54751, USA", "cat": "address-google", "at": [-91.94751, 44.85759], "km": 0.3, "src": "openaddresses-wi", "county": "Dunn"}
+{"q": "3876S Cth E, Parkland", "cat": "address", "at": [-91.96884, 46.62319], "km": 0.3, "src": "openaddresses-wi", "county": "Douglas"}
+{"q": "408 5th st waupaca wi 54981", "cat": "address-typed", "at": [-89.08017, 44.35433], "km": 0.3, "src": "openaddresses-wi", "county": "Waupaca"}
+{"q": "E3334 Cth N", "cat": "address-street-only", "at": [-90.15445, 43.32921], "km": 0.3, "src": "openaddresses-wi", "county": "Sauk", "top": 5}
+{"q": "1636 S Perkins St, Appleton, WI 54914, USA", "cat": "address-google", "at": [-88.44054, 44.2473], "km": 0.3, "src": "openaddresses-wi", "county": "Outagamie"}
+{"q": "W1357 Adams Road, Ashippun", "cat": "address", "at": [-88.4636, 43.28148], "km": 0.3, "src": "openaddresses-wi", "county": "Dodge"}
+{"q": "342 ahnaip street menasha wi 54952", "cat": "address-typed", "at": [-88.45163, 44.19427], "km": 0.3, "src": "openaddresses-wi", "county": "Winnebago"}
+{"q": "8025 Isherwood Road", "cat": "address-street-only", "at": [-89.50598, 44.32818], "km": 0.3, "src": "openaddresses-wi", "county": "Portage", "top": 5}
+{"q": "8290 W Pine Lake Road, Hiles, WI 54511, USA", "cat": "address-google", "at": [-88.99537, 45.67711], "km": 0.3, "src": "openaddresses-wi", "county": "Forest"}
+{"q": "8024 132nd Ave, Bristol", "cat": "address", "at": [-87.96796, 42.56113], "km": 0.3, "src": "openaddresses-wi", "county": "Kenosha"}
+{"q": "5206 dyer lake rd wheatland wi 53105", "cat": "address-typed", "at": [-88.29921, 42.58857], "km": 0.3, "src": "openaddresses-wi", "county": "Kenosha"}
+{"q": "426 Scotchwood", "cat": "address-street-only", "at": [-88.06977, 44.42505], "km": 0.3, "src": "openaddresses-wi", "county": "Brown", "top": 5}
+{"q": "1348 S 86th St, West Allis, WI 53214, USA", "cat": "address-google", "at": [-88.01942, 43.01725], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "2356 Mid Valley, Lawrence", "cat": "address", "at": [-88.1437, 44.40758], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "2608 whitby court waukesha wi 53186", "cat": "address-typed", "at": [-88.27008, 43.01565], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "2866 N 92nd Street", "cat": "address-street-only", "at": [-88.02712, 43.07113], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "8130 East Cottage Drive, Sg, WI 54558, USA", "cat": "address-google", "at": [-89.49167, 45.90468], "km": 0.3, "src": "openaddresses-wi", "county": "Vilas"}
+{"q": "1750 Seville Road, Mosinee", "cat": "address", "at": [-89.62596, 44.84775], "km": 0.3, "src": "openaddresses-wi", "county": "Marathon"}
+{"q": "326 ross avenue wausau wi 54403", "cat": "address-typed", "at": [-89.62212, 44.93547], "km": 0.3, "src": "openaddresses-wi", "county": "Marathon"}
+{"q": "1116 Mac Arthur Dr", "cat": "address-street-only", "at": [-89.04328, 42.69544], "km": 0.3, "src": "openaddresses-wi", "county": "Rock", "top": 5}
+{"q": "4715 Bronner Road, Middleton, WI 53562, USA", "cat": "address-google", "at": [-89.57822, 43.11252], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "2409 Cedar, Ashwaubenon", "cat": "address", "at": [-88.08222, 44.49103], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "n2958 cth ee leon wi 54970", "cat": "address-typed", "at": [-89.11002, 44.0852], "km": 0.3, "src": "openaddresses-wi", "county": "Waushara"}
+{"q": "W8206 State Road 64", "cat": "address-street-only", "at": [-89.84388, 45.14977], "km": 0.3, "src": "openaddresses-wi", "county": "Lincoln", "top": 5}
+{"q": "2530 State Highway 155, Sg, WI 54560, USA", "cat": "address-google", "at": [-89.51293, 45.97007], "km": 0.3, "src": "openaddresses-wi", "county": "Vilas"}
+{"q": "W7815 Wilson Island Road, Elk", "cat": "address", "at": [-90.45864, 45.66988], "km": 0.3, "src": "openaddresses-wi", "county": "Price"}
+{"q": "w7021 united states highway 2 kimball wi 54534", "cat": "address-typed", "at": [-90.28356, 46.4933], "km": 0.3, "src": "openaddresses-wi", "county": "Iron"}
+{"q": "5660 Boathouse Way", "cat": "address-street-only", "at": [-89.31561, 46.01939], "km": 0.3, "src": "openaddresses-wi", "county": "Vilas", "top": 5}
+{"q": "2333 E Ohio Av, Milwaukee, WI 53207, USA", "cat": "address-google", "at": [-87.88027, 42.98434], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "23813 Cth Cm, Tomah", "cat": "address", "at": [-90.51743, 43.96824], "km": 0.3, "src": "openaddresses-wi", "county": "Monroe"}
+{"q": "619 hillcrest ave south milwaukee wi 53172", "cat": "address-typed", "at": [-87.85514, 42.89421], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "5230 N Milwaukee River Pkwy", "cat": "address-street-only", "at": [-87.9244, 43.11225], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "2124 N 31st Street, Milwaukee, WI 53208, USA", "cat": "address-google", "at": [-87.95231, 43.05846], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "208100 County Road E, McMillan", "cat": "address", "at": [-90.17086, 44.75823], "km": 0.3, "src": "openaddresses-wi", "county": "Marathon"}
+{"q": "1548 s 30th st milwaukee wi 53215", "cat": "address-typed", "at": [-87.95122, 43.01484], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "547 Crowfoot Avenue", "cat": "address-street-only", "at": [-88.40625, 43.76315], "km": 0.3, "src": "openaddresses-wi", "county": "Fond Du Lac", "top": 5}
+{"q": "1116 S Oneida, Green Bay, WI 54304, USA", "cat": "address-google", "at": [-88.04972, 44.51272], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "S69W13862 Tess Corners Dr, Muskego", "cat": "address", "at": [-88.08789, 42.91879], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "n7387 6th av orange wi 53950", "cat": "address-typed", "at": [-90.21243, 43.91215], "km": 0.3, "src": "openaddresses-wi", "county": "Juneau"}
+{"q": "W6411 Patterson Road", "cat": "address-street-only", "at": [-89.68352, 42.58899], "km": 0.3, "src": "openaddresses-wi", "county": "Green", "top": 5}
+{"q": "7242 W Bluemound Road, Wauwatosa, WI 53213, USA", "cat": "address-google", "at": [-88.00369, 43.03591], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "405 S Ventura Lane, Whitewater", "cat": "address", "at": [-88.76034, 42.82949], "km": 0.3, "src": "openaddresses-wi", "county": "Walworth"}
+{"q": "1413 red tail drive madison wi 53593", "cat": "address-typed", "at": [-89.54891, 43.03689], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "7022 W Sandpiper Court", "cat": "address-street-only", "at": [-87.99826, 43.1737], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "4428 Iberia Avenue, Sparta, WI 54653, USA", "cat": "address-google", "at": [-90.90573, 43.91276], "km": 0.3, "src": "openaddresses-wi", "county": "Monroe"}
+{"q": "4205 N 49th St, Milwaukee", "cat": "address", "at": [-87.9749, 43.09364], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "1649a 60th street apple river wi 54889", "cat": "address-typed", "at": [-92.28886, 45.44754], "km": 0.3, "src": "openaddresses-wi", "county": "Polk"}
+{"q": "125 Claire Ave", "cat": "address-street-only", "at": [-88.48148, 44.18828], "km": 0.3, "src": "openaddresses-wi", "county": "Winnebago", "top": 5}
+{"q": "6622E Clara Barton Road, Oakland, WI 54874, USA", "cat": "address-google", "at": [-91.96152, 46.5161], "km": 0.3, "src": "openaddresses-wi", "county": "Douglas"}
+{"q": "4908 N Landmark Circle, Egg Harbor", "cat": "address", "at": [-87.29866, 45.04234], "km": 0.3, "src": "openaddresses-wi", "county": "Door"}
+{"q": "620 miller street kewaunee wi 54216", "cat": "address-typed", "at": [-87.50854, 44.46007], "km": 0.3, "src": "openaddresses-wi", "county": "Kewaunee"}
+{"q": "3505 5 1/2 Mile Road W", "cat": "address-street-only", "at": [-87.96298, 42.80745], "km": 0.3, "src": "openaddresses-wi", "county": "Racine", "top": 5}
+{"q": "1700 8th Street, Reedsburg, WI 53959, USA", "cat": "address-google", "at": [-89.98617, 43.54147], "km": 0.3, "src": "openaddresses-wi", "county": "Sauk"}
+{"q": "312 W Commerce Street, Mineral Point", "cat": "address", "at": [-90.18087, 42.86682], "km": 0.3, "src": "openaddresses-wi", "county": "Iowa"}
+{"q": "2812 s 49th st milwaukee wi 53219", "cat": "address-typed", "at": [-87.97491, 42.9935], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "9995 W North Ave", "cat": "address-street-only", "at": [-88.03582, 43.05925], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "175 Harrys Gateway, Appleton, WI 54914, USA", "cat": "address-google", "at": [-88.45464, 44.23555], "km": 0.3, "src": "openaddresses-wi", "county": "Winnebago"}
+{"q": "3352 S 8th St, Milwaukee", "cat": "address", "at": [-87.92127, 42.98349], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "11031n san marino drive mequon wi 53092", "cat": "address-typed", "at": [-87.91858, 43.21877], "km": 0.3, "src": "openaddresses-wi", "county": "Ozaukee"}
+{"q": "2929 N Holton St", "cat": "address-street-only", "at": [-87.90563, 43.0718], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "1851 Rowe Lane, Green Bay, WI 54303, USA", "cat": "address-google", "at": [-88.07563, 44.52829], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "715 S Taylor, Green Bay", "cat": "address", "at": [-88.07744, 44.52766], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "e648 hickory ridge road genoa wi 54632", "cat": "address-typed", "at": [-91.22265, 43.58992], "km": 0.3, "src": "openaddresses-wi", "county": "Vernon"}
+{"q": "553 Mary Knoll Ln", "cat": "address-street-only", "at": [-88.74599, 43.20373], "km": 0.3, "src": "openaddresses-wi", "county": "Dodge", "top": 5}
+{"q": "5955 N 78th Street, Milwaukee, WI 53218, USA", "cat": "address-google", "at": [-88.00886, 43.12626], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "N24W22566 Meadowood Ln, Waukesha", "cat": "address", "at": [-88.19716, 43.06426], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "n345 county road gg buchanan wi 54130", "cat": "address-typed", "at": [-88.22065, 44.25151], "km": 0.3, "src": "openaddresses-wi", "county": "Outagamie"}
+{"q": "6836 N 46th Street", "cat": "address-street-only", "at": [-87.96972, 43.14202], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "12409 Door Bluff Road, Liberty Grove, WI 54210, USA", "cat": "address-google", "at": [-87.06695, 45.27491], "km": 0.3, "src": "openaddresses-wi", "county": "Door"}
+{"q": "W6332 Flambeau Dam Road, Mercer", "cat": "address", "at": [-90.24725, 46.0801], "km": 0.3, "src": "openaddresses-wi", "county": "Iron"}
+{"q": "2017 luxury drive suamico wi 54313", "cat": "address-typed", "at": [-88.0982, 44.59576], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "8829 W Olive St", "cat": "address-street-only", "at": [-88.02362, 43.09339], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "2464 N 27th St, Milwaukee, WI 53210, USA", "cat": "address-google", "at": [-87.9471, 43.06389], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "1118 Sherri Drive, Sparta", "cat": "address", "at": [-90.82677, 43.9411], "km": 0.3, "src": "openaddresses-wi", "county": "Monroe"}
+{"q": "525 e potter avenue milwaukee wi 53207", "cat": "address-typed", "at": [-87.90214, 42.99582], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "N2055 Schalk Road", "cat": "address-street-only", "at": [-90.3953, 45.45099], "km": 0.3, "src": "openaddresses-wi", "county": "Price", "top": 5}
+{"q": "1660 N Prospect Ave, Apt 610, Milwaukee, WI 53202, USA", "cat": "address-google", "at": [-87.8907, 43.05154], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "916 Windhill Street, Onalaska", "cat": "address", "at": [-91.22724, 43.90848], "km": 0.3, "src": "openaddresses-wi", "county": "La Crosse"}
+{"q": "1305 lakeshore drive rice lake wi 54868", "cat": "address-typed", "at": [-91.73397, 45.51831], "km": 0.3, "src": "openaddresses-wi", "county": "Barron"}
+{"q": "645 Jefferson Street", "cat": "address-street-only", "at": [-90.47152, 42.7391], "km": 0.3, "src": "openaddresses-wi", "county": "Grant", "top": 5}
+{"q": "106 S Main Street, Greenwood, WI 54437, USA", "cat": "address-google", "at": [-90.59783, 44.76659], "km": 0.3, "src": "openaddresses-wi", "county": "Clark"}
+{"q": "1122 Peterson Avenue, Seymour", "cat": "address", "at": [-91.43838, 44.82686], "km": 0.3, "src": "openaddresses-wi", "county": "Eau Claire"}
+{"q": "3334 patzke lane caledonia wi 53405", "cat": "address-typed", "at": [-87.83081, 42.76063], "km": 0.3, "src": "openaddresses-wi", "county": "Racine"}
+{"q": "1237 Fox River Ct", "cat": "address-street-only", "at": [-88.30962, 42.87252], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha", "top": 5}
+{"q": "N3680 Cth K, Waukechon, WI 54166, USA", "cat": "address-google", "at": [-88.55561, 44.7208], "km": 0.3, "src": "openaddresses-wi", "county": "Shawano"}
+{"q": "730 W. Froebel Dr., Beloit Twp", "cat": "address", "at": [-89.04768, 42.52783], "km": 0.3, "src": "openaddresses-wi", "county": "Rock"}
+{"q": "803 smith street green bay wi 54302", "cat": "address-typed", "at": [-88.00093, 44.52023], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "N15710 Fire Lane Road", "cat": "address-street-only", "at": [-90.52542, 46.5443], "km": 0.3, "src": "openaddresses-wi", "county": "Iron", "top": 5}
+{"q": "15250 Brandenburg Avenue, Maine, WI 54452, USA", "cat": "address-google", "at": [-89.63235, 45.11077], "km": 0.3, "src": "openaddresses-wi", "county": "Marathon"}
+{"q": "1314 Velp, Green Bay", "cat": "address", "at": [-88.03809, 44.54174], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "2841 n 33rd st milwaukee wi 53210", "cat": "address-typed", "at": [-87.95545, 43.07068], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "1011 Arthur", "cat": "address-street-only", "at": [-88.22042, 44.66037], "km": 0.3, "src": "openaddresses-wi", "county": "Brown", "top": 5}
+{"q": "914 5th Street, Chetek, WI 54728, USA", "cat": "address-google", "at": [-91.65484, 45.31758], "km": 0.3, "src": "openaddresses-wi", "county": "Barron"}
+{"q": "53 Sammy Jo Circle, Fond Du Lac", "cat": "address", "at": [-88.42464, 43.74857], "km": 0.3, "src": "openaddresses-wi", "county": "Fond Du Lac"}
+{"q": "913 n spring st beaver dam wi 53916", "cat": "address-typed", "at": [-88.83284, 43.46437], "km": 0.3, "src": "openaddresses-wi", "county": "Dodge"}
+{"q": "1415 Neverland Court", "cat": "address-street-only", "at": [-88.03892, 44.64241], "km": 0.3, "src": "openaddresses-wi", "county": "Brown", "top": 5}
+{"q": "119 Court Street, Bloomington, WI 53804, USA", "cat": "address-google", "at": [-90.9314, 42.8899], "km": 0.3, "src": "openaddresses-wi", "county": "Grant"}
+{"q": "3824 Torun Road, Stevens Point", "cat": "address", "at": [-89.52014, 44.65088], "km": 0.3, "src": "openaddresses-wi", "county": "Portage"}
+{"q": "9505 antioch rd salem lakes wi 53168", "cat": "address-typed", "at": [-88.10289, 42.53597], "km": 0.3, "src": "openaddresses-wi", "county": "Kenosha"}
+{"q": "W148N9974 Woodcrest Ct", "cat": "address-street-only", "at": [-88.09585, 43.19873], "km": 0.3, "src": "openaddresses-wi", "county": "Washington", "top": 5}
+{"q": "822 Madge Street, Edgar, WI 54426, USA", "cat": "address-google", "at": [-89.96601, 44.91513], "km": 0.3, "src": "openaddresses-wi", "county": "Marathon"}
+{"q": "3575 S Kinnickinnic Ave, St. Francis", "cat": "address", "at": [-87.87892, 42.97934], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "7501 w grantosa drive milwaukee wi 53218", "cat": "address-typed", "at": [-88.00474, 43.11055], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "N12053 Cty Tk O", "cat": "address-street-only", "at": [-92.03321, 45.11881], "km": 0.3, "src": "openaddresses-wi", "county": "Dunn", "top": 5}
+{"q": "W5204 County Highway H, Brothertown, WI 53014, USA", "cat": "address-google", "at": [-88.29581, 43.97022], "km": 0.3, "src": "openaddresses-wi", "county": "Calumet"}
+{"q": "W5510 Daley Road, Tomahawk", "cat": "address", "at": [-89.70384, 45.53876], "km": 0.3, "src": "openaddresses-wi", "county": "Lincoln"}
+{"q": "9863 dunn rd fox lake wi 53933", "cat": "address-typed", "at": [-88.89423, 43.51979], "km": 0.3, "src": "openaddresses-wi", "county": "Dodge"}
+{"q": "650 7th Avenue", "cat": "address-street-only", "at": [-92.02075, 45.31144], "km": 0.3, "src": "openaddresses-wi", "county": "Barron", "top": 5}
+{"q": "605 Bader Street, Green Bay, WI 54302, USA", "cat": "address-google", "at": [-87.97158, 44.49063], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "6750 W Fenrick Road, Center", "cat": "address", "at": [-89.13461, 42.71654], "km": 0.3, "src": "openaddresses-wi", "county": "Rock"}
+{"q": "6272 arrowhead trail burke wi 53590", "cat": "address-typed", "at": [-89.26864, 43.19181], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "6893 Eastwood Trail", "cat": "address-street-only", "at": [-88.1321, 43.44085], "km": 0.3, "src": "openaddresses-wi", "county": "Washington", "top": 5}
+{"q": "7424 Mineral Point Road, Madison, WI 53717, USA", "cat": "address-google", "at": [-89.51133, 43.06112], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "1901 Milwaukee Avenue, Burlington", "cat": "address", "at": [-88.25284, 42.70344], "km": 0.3, "src": "openaddresses-wi", "county": "Racine"}
+{"q": "1553 w maplewood ct milwaukee wi 53221", "cat": "address-typed", "at": [-87.93351, 42.94546], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "14229 W Avon North Townline Road", "cat": "address-street-only", "at": [-89.27947, 42.58513], "km": 0.3, "src": "openaddresses-wi", "county": "Rock", "top": 5}
+{"q": "S8324 Oriole Drive, Pleasant Valley, WI 54701, USA", "cat": "address-google", "at": [-91.45614, 44.71249], "km": 0.3, "src": "openaddresses-wi", "county": "Eau Claire"}
+{"q": "1546 Wild Rose, De Pere", "cat": "address", "at": [-88.11164, 44.41892], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "1205 greendale st menasha wi 54952", "cat": "address-typed", "at": [-88.42071, 44.21759], "km": 0.3, "src": "openaddresses-wi", "county": "Winnebago"}
+{"q": "1015 W Fairfield Ct", "cat": "address-street-only", "at": [-87.92246, 43.13252], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "N8179 945th Street, River Falls, WI 54022, USA", "cat": "address-google", "at": [-92.60304, 44.83634], "km": 0.3, "src": "openaddresses-wi", "county": "Pierce"}
+{"q": "118 Pine View Drive, Madison", "cat": "address", "at": [-89.40115, 43.13707], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "1033 woodward ave beloit wi 53511", "cat": "address-typed", "at": [-89.02505, 42.50847], "km": 0.3, "src": "openaddresses-wi", "county": "Rock"}
+{"q": "E2267 Cth A", "cat": "address-street-only", "at": [-87.65505, 44.52658], "km": 0.3, "src": "openaddresses-wi", "county": "Kewaunee", "top": 5}
+{"q": "126 E State Street, Janesville, WI 53546, USA", "cat": "address-google", "at": [-89.00924, 42.66371], "km": 0.3, "src": "openaddresses-wi", "county": "Rock"}
+{"q": "7188 Cth M, Trenton", "cat": "address", "at": [-88.05951, 43.45033], "km": 0.3, "src": "openaddresses-wi", "county": "Washington"}
+{"q": "2314 e rusk av milwaukee wi 53207", "cat": "address-typed", "at": [-87.88213, 42.99227], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "5434 Woodley Lane", "cat": "address-street-only", "at": [-89.35749, 43.0457], "km": 0.3, "src": "openaddresses-wi", "county": "Dane", "top": 5}
+{"q": "61 E Bank Street, Fond Du Lac, WI 54935, USA", "cat": "address-google", "at": [-88.44444, 43.79046], "km": 0.3, "src": "openaddresses-wi", "county": "Fond Du Lac"}
+{"q": "3067 S 9th Pl, Milwaukee", "cat": "address", "at": [-87.92419, 42.98871], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "w2474 taft road ashippun wi 53059", "cat": "address-typed", "at": [-88.51975, 43.27953], "km": 0.3, "src": "openaddresses-wi", "county": "Dodge"}
+{"q": "2149 Kensington Dr", "cat": "address-street-only", "at": [-88.26399, 43.00064], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha", "top": 5}
+{"q": "2039 N Commerce St, Milwaukee, WI 53212, USA", "cat": "address-google", "at": [-87.8999, 43.05796], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "6315 103rd Ave, Kenosha", "cat": "address", "at": [-87.93271, 42.57717], "km": 0.3, "src": "openaddresses-wi", "county": "Kenosha"}
+{"q": "1786 fair greenleaf wi 54126", "cat": "address-typed", "at": [-88.08485, 44.31998], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "14072 Einberger Lane", "cat": "address-street-only", "at": [-88.45578, 45.34454], "km": 0.3, "src": "openaddresses-wi", "county": "Oconto", "top": 5}
+{"q": "4933 N 42nd St, Milwaukee, WI 53209, USA", "cat": "address-google", "at": [-87.96542, 43.1072], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "N82W13516 Fond Du Lac Ave, Menomonee Falls", "cat": "address", "at": [-88.07785, 43.16835], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "2479 whistling swan ct menasha wi 54952", "cat": "address-typed", "at": [-88.38198, 44.21659], "km": 0.3, "src": "openaddresses-wi", "county": "Calumet"}
+{"q": "10650 State Road 70", "cat": "address-street-only", "at": [-92.53087, 45.77248], "km": 0.3, "src": "openaddresses-wi", "county": "Burnett", "top": 5}
+{"q": "W3646 Cth M, Saxeville, WI 54965, USA", "cat": "address-google", "at": [-89.06441, 44.1808], "km": 0.3, "src": "openaddresses-wi", "county": "Waushara"}
+{"q": "6184 S Merrill Avenue, Cudahy", "cat": "address", "at": [-87.87337, 42.93178], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "1827 winding trail road star prairie wi 54017", "cat": "address-typed", "at": [-92.6275, 45.12756], "km": 0.3, "src": "openaddresses-wi", "county": "St. Croix"}
+{"q": "20366 Denton Avenue", "cat": "address-street-only", "at": [-90.58552, 44.05268], "km": 0.3, "src": "openaddresses-wi", "county": "Monroe", "top": 5}
+{"q": "5501 Denton Place, Madison, WI 53711, USA", "cat": "address-google", "at": [-89.47368, 43.03048], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "909 Us Highway 51, Dunkirk", "cat": "address", "at": [-89.19804, 42.91732], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "6125 n 38th st milwaukee wi 53209", "cat": "address-typed", "at": [-87.96005, 43.12951], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "16109W Ron-De-Voo Road", "cat": "address-street-only", "at": [-91.50258, 45.86174], "km": 0.3, "src": "openaddresses-wi", "county": "Sawyer", "top": 5}
+{"q": "5534 Maria Way, Westport, WI 53597, USA", "cat": "address-google", "at": [-89.42802, 43.15915], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "N6479 Roebels Park Road, Mercer", "cat": "address", "at": [-90.02012, 46.21231], "km": 0.3, "src": "openaddresses-wi", "county": "Iron"}
+{"q": "117 n elm street kimberly wi 54136", "cat": "address-typed", "at": [-88.33296, 44.27293], "km": 0.3, "src": "openaddresses-wi", "county": "Outagamie"}
+{"q": "N95W16610 Richmond Dr", "cat": "address-street-only", "at": [-88.11602, 43.19133], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha", "top": 5}
+{"q": "16845 Tuttle Road, Long Lake, WI 54542, USA", "cat": "address-google", "at": [-88.99306, 45.97872], "km": 0.3, "src": "openaddresses-wi", "county": "Forest"}
+{"q": "3763 Juddville Road, Gibraltar", "cat": "address", "at": [-87.21768, 45.08057], "km": 0.3, "src": "openaddresses-wi", "county": "Door"}
+{"q": "1213 main st delafield wi 53018", "cat": "address-typed", "at": [-88.39321, 43.06107], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "2516 Mt Zion Av", "cat": "address-street-only", "at": [-88.99061, 42.70026], "km": 0.3, "src": "openaddresses-wi", "county": "Rock", "top": 5}
+{"q": "105 Hart Street, Melrose, WI 54642, USA", "cat": "address-google", "at": [-90.99661, 44.13832], "km": 0.3, "src": "openaddresses-wi", "county": "Jackson"}
+{"q": "E8381 Cth P, Christiana", "cat": "address", "at": [-90.83601, 43.66594], "km": 0.3, "src": "openaddresses-wi", "county": "Vernon"}
+{"q": "n6610 cth b true wi 54526", "cat": "address-typed", "at": [-90.88197, 45.52916], "km": 0.3, "src": "openaddresses-wi", "county": "Rusk"}
+{"q": "965 Grove Street", "cat": "address-street-only", "at": [-88.4615, 44.17203], "km": 0.3, "src": "openaddresses-wi", "county": "Winnebago", "top": 5}
+{"q": "796 Chicory Road, Burlington, WI 53105, USA", "cat": "address-google", "at": [-88.25668, 42.68195], "km": 0.3, "src": "openaddresses-wi", "county": "Racine"}
+{"q": "6401 W Dodge Pl, Milwaukee", "cat": "address", "at": [-87.9934, 42.97475], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "9267 hidden fawn trail madison wi 53593", "cat": "address-typed", "at": [-89.54485, 43.05143], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "6801 N Reynard Rd", "cat": "address-street-only", "at": [-87.9052, 43.14045], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "2460 Mockingbird Lane, Howard, WI 54303, USA", "cat": "address-google", "at": [-88.08091, 44.5417], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "5722 W Cedar Crest Ct, Appleton", "cat": "address", "at": [-88.49436, 44.25657], "km": 0.3, "src": "openaddresses-wi", "county": "Outagamie"}
+{"q": "2490 w briar lake way oak creek wi 53154", "cat": "address-typed", "at": [-87.94806, 42.87806], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "N8573 5th Av", "cat": "address-street-only", "at": [-90.23772, 43.95443], "km": 0.3, "src": "openaddresses-wi", "county": "Juneau", "top": 5}
+{"q": "7221 Stroika Ct, Crivitz, WI 54114, USA", "cat": "address-google", "at": [-88.09736, 45.22165], "km": 0.3, "src": "openaddresses-wi", "county": "Marinette"}
+{"q": "1241 Dousman Street, Green Bay", "cat": "address", "at": [-88.04406, 44.52738], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "w3707 cth c montello wi 53949", "cat": "address-typed", "at": [-89.34686, 43.79072], "km": 0.3, "src": "openaddresses-wi", "county": "Marquette"}
+{"q": "N5490 Woodlawn Road", "cat": "address-street-only", "at": [-90.55562, 45.57323], "km": 0.3, "src": "openaddresses-wi", "county": "Price", "top": 5}
+{"q": "7025 Fair Oaks Road, Mt Pleasant, WI 53403, USA", "cat": "address-google", "at": [-87.86726, 42.67418], "km": 0.3, "src": "openaddresses-wi", "county": "Racine"}
+{"q": "1550 Hickory Hill Lane, Brookfield", "cat": "address", "at": [-88.1347, 43.05186], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "1004 visgro st menasha wi 54952", "cat": "address-typed", "at": [-88.42532, 44.21911], "km": 0.3, "src": "openaddresses-wi", "county": "Winnebago"}
+{"q": "640 Prairie View Drive", "cat": "address-street-only", "at": [-89.31904, 42.77369], "km": 0.3, "src": "openaddresses-wi", "county": "Rock", "top": 5}
+{"q": "3703 Ravine Drive, Racine, WI 53403, USA", "cat": "address-google", "at": [-87.82386, 42.73685], "km": 0.3, "src": "openaddresses-wi", "county": "Racine"}
+{"q": "12737 W Colfax Pl, Butler", "cat": "address", "at": [-88.07059, 43.1088], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "1943 surrey lane grafton wi 53024", "cat": "address-typed", "at": [-87.94855, 43.30711], "km": 0.3, "src": "openaddresses-wi", "county": "Ozaukee"}
+{"q": "1801 E Robin Way", "cat": "address-street-only", "at": [-88.37797, 44.24523], "km": 0.3, "src": "openaddresses-wi", "county": "Outagamie", "top": 5}
+{"q": "415 S 3rd St, Milwaukee, WI 53204, USA", "cat": "address-google", "at": [-87.91442, 43.0267], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "1168 Stub Avenue, Av", "cat": "address", "at": [-89.68209, 45.90241], "km": 0.3, "src": "openaddresses-wi", "county": "Vilas"}
+{"q": "5819 n ames terrace glendale wi 53209", "cat": "address-typed", "at": [-87.94224, 43.12321], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "10251 Hickory Bay Rd", "cat": "address-street-only", "at": [-88.9134, 43.53383], "km": 0.3, "src": "openaddresses-wi", "county": "Dodge", "top": 5}
+{"q": "168 S Academy St, Janesville, WI 53548, USA", "cat": "address-google", "at": [-89.02848, 42.67779], "km": 0.3, "src": "openaddresses-wi", "county": "Rock"}
+{"q": "N2461 Scoville Road, Summit", "cat": "address", "at": [-90.08139, 43.72904], "km": 0.3, "src": "openaddresses-wi", "county": "Juneau"}
+{"q": "3201 county road g marinette wi 54143", "cat": "address-typed", "at": [-87.75371, 45.17673], "km": 0.3, "src": "openaddresses-wi", "county": "Marinette"}
+{"q": "1301 Eventide Drive", "cat": "address-street-only", "at": [-89.07366, 42.69716], "km": 0.3, "src": "openaddresses-wi", "county": "Rock", "top": 5}
+{"q": "1959 S 21st St, Milwaukee, WI 53204, USA", "cat": "address-google", "at": [-87.93982, 43.00934], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "3522 W College Avenue, Greenfield", "cat": "address", "at": [-87.9601, 42.93075], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "3738 n sherman bl milwaukee wi 53216", "cat": "address-typed", "at": [-87.96662, 43.08522], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "N8136 940th", "cat": "address-street-only", "at": [-92.60456, 44.83534], "km": 0.3, "src": "openaddresses-wi", "county": "Pierce", "top": 5}
+{"q": "3124 W Cameron Ave, Milwaukee, WI 53209, USA", "cat": "address-google", "at": [-87.95241, 43.10753], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "2972 N 45th St, Milwaukee", "cat": "address", "at": [-87.96955, 43.07315], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "1324 w ring st milwaukee wi 53206", "cat": "address-typed", "at": [-87.9282, 43.07815], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "6836 O'Neil Road", "cat": "address-street-only", "at": [-89.52927, 44.37265], "km": 0.3, "src": "openaddresses-wi", "county": "Portage", "top": 5}
+{"q": "3035 S County Road D, Rock, WI 53548, USA", "cat": "address-google", "at": [-89.0687, 42.63503], "km": 0.3, "src": "openaddresses-wi", "county": "Rock"}
+{"q": "930 Fleetfoot Drive, Waukesha", "cat": "address", "at": [-88.20206, 42.99404], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "1950 n 33rd st milwaukee wi 53208", "cat": "address-typed", "at": [-87.95493, 43.05625], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "1916 Sloan Street", "cat": "address-street-only", "at": [-91.56132, 44.81894], "km": 0.3, "src": "openaddresses-wi", "county": "Eau Claire", "top": 5}
+{"q": "1206 Superior Avenue, Tomah, WI 54660, USA", "cat": "address-google", "at": [-90.50425, 43.97548], "km": 0.3, "src": "openaddresses-wi", "county": "Monroe"}
+{"q": "6081 Tuscobia Trail, McFarland", "cat": "address", "at": [-89.27506, 43.00989], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "n84w15841 appleton avenue menomonee falls wi 53051", "cat": "address-typed", "at": [-88.10697, 43.17063], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "1435 Dovetail Drive", "cat": "address-street-only", "at": [-88.38206, 43.33352], "km": 0.3, "src": "openaddresses-wi", "county": "Washington", "top": 5}
+{"q": "11109 Bunny Bay Ln, Athelstane, WI 54104, USA", "cat": "address-google", "at": [-88.24965, 45.36652], "km": 0.3, "src": "openaddresses-wi", "county": "Marinette"}
+{"q": "4908 County Highway Kp, Berry", "cat": "address", "at": [-89.66228, 43.12465], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "817 somerset drive janesville wi 53546", "cat": "address-typed", "at": [-88.98286, 42.6932], "km": 0.3, "src": "openaddresses-wi", "county": "Rock"}
+{"q": "6091 Moccasin Lake Road", "cat": "address-street-only", "at": [-89.3364, 46.14059], "km": 0.3, "src": "openaddresses-wi", "county": "Vilas", "top": 5}
+{"q": "E13570 Levee Road, Fairfield, WI 53913, USA", "cat": "address-google", "at": [-89.64538, 43.55987], "km": 0.3, "src": "openaddresses-wi", "county": "Sauk"}
+{"q": "5127 N 126th Street, Butler", "cat": "address", "at": [-88.06856, 43.11062], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "6112 n. st. andrews dr. fulton twp wi 53545", "cat": "address-typed", "at": [-89.03625, 42.76137], "km": 0.3, "src": "openaddresses-wi", "county": "Rock"}
+{"q": "2702 Lawrence Drive", "cat": "address-street-only", "at": [-88.1393, 44.39578], "km": 0.3, "src": "openaddresses-wi", "county": "Brown", "top": 5}
+{"q": "N8702 Bastian Road, Brillion, WI 54110, USA", "cat": "address-google", "at": [-88.10151, 44.20656], "km": 0.3, "src": "openaddresses-wi", "county": "Calumet"}
+{"q": "2512 W Carroll Ave, Oak Creek", "cat": "address", "at": [-87.94653, 42.92934], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "1477 111th street richmond wi 54017", "cat": "address-typed", "at": [-92.57562, 45.07494], "km": 0.3, "src": "openaddresses-wi", "county": "St. Croix"}
+{"q": "3119 N Wisconsin Street", "cat": "address-street-only", "at": [-87.78563, 42.75815], "km": 0.3, "src": "openaddresses-wi", "county": "Racine", "top": 5}
+{"q": "503 S Cambridge Street, Wautoma, WI 54982, USA", "cat": "address-google", "at": [-89.29667, 44.07081], "km": 0.3, "src": "openaddresses-wi", "county": "Waushara"}
+{"q": "2464 N Bremen St, Milwaukee", "cat": "address", "at": [-87.90005, 43.06347], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "2175 deer trail rusk wi 54801", "cat": "address-typed", "at": [-92.09004, 45.86749], "km": 0.3, "src": "openaddresses-wi", "county": "Burnett"}
+{"q": "501 Pine St", "cat": "address-street-only", "at": [-87.7374, 45.05447], "km": 0.3, "src": "openaddresses-wi", "county": "Marinette", "top": 5}
+{"q": "10104 65th St, Kenosha, WI 53142, USA", "cat": "address-google", "at": [-87.93124, 42.57611], "km": 0.3, "src": "openaddresses-wi", "county": "Kenosha"}
+{"q": "257 Wyatt Street, Wausau", "cat": "address", "at": [-89.63847, 44.94168], "km": 0.3, "src": "openaddresses-wi", "county": "Marathon"}
+{"q": "326 s 6th street barron wi 54812", "cat": "address-typed", "at": [-91.84965, 45.39643], "km": 0.3, "src": "openaddresses-wi", "county": "Barron"}
+{"q": "W377N6331 Brookhill Rd", "cat": "address-street-only", "at": [-88.49403, 43.13455], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha", "top": 5}
+{"q": "434 Henry St, Seymour, WI 54165, USA", "cat": "address-google", "at": [-88.33555, 44.51603], "km": 0.3, "src": "openaddresses-wi", "county": "Outagamie"}
+{"q": "10600 2 Mile Road W, Raymond", "cat": "address", "at": [-88.0488, 42.75838], "km": 0.3, "src": "openaddresses-wi", "county": "Racine"}
+{"q": "n972 quarry rim rd hortonville wi 54944", "cat": "address-typed", "at": [-88.59487, 44.27572], "km": 0.3, "src": "openaddresses-wi", "county": "Outagamie"}
+{"q": "4700 E Cherokee Ln", "cat": "address-street-only", "at": [-89.37351, 45.65883], "km": 0.3, "src": "openaddresses-wi", "county": "Oneida", "top": 5}
+{"q": "7189 E Cortland Circle, Egg Harbor, WI 54209, USA", "cat": "address-google", "at": [-87.31833, 45.01925], "km": 0.3, "src": "openaddresses-wi", "county": "Door"}
+{"q": "9244 Jenny Lake Road, Nokomis", "cat": "address", "at": [-89.68196, 45.62518], "km": 0.3, "src": "openaddresses-wi", "county": "Oneida"}
+{"q": "n49w15998 lone oak lane menomonee falls wi 53051", "cat": "address-typed", "at": [-88.11059, 43.10691], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "7114 W Dove Ct", "cat": "address-street-only", "at": [-87.9993, 43.17369], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "6076 S Cory Avenue, Cudahy, WI 53110, USA", "cat": "address-google", "at": [-87.85898, 42.93397], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "6150 E Big Lake Loop, Three Lakes", "cat": "address", "at": [-89.10981, 45.75703], "km": 0.3, "src": "openaddresses-wi", "county": "Oneida"}
+{"q": "11 pinehurst circle madison wi 53717", "cat": "address-typed", "at": [-89.49974, 43.07829], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "503 W Kennedy Ave", "cat": "address-street-only", "at": [-88.34035, 44.2604], "km": 0.3, "src": "openaddresses-wi", "county": "Outagamie", "top": 5}
+{"q": "1800 Kensington Dr, Apt B207, Waukesha, WI 53188, USA", "cat": "address-google", "at": [-88.25459, 43.00241], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "742 Sterbenz Drive, Hudson", "cat": "address", "at": [-92.67473, 44.96948], "km": 0.3, "src": "openaddresses-wi", "county": "St. Croix"}
+{"q": "w6117 w spencer rd appleton wi 54914", "cat": "address-typed", "at": [-88.49776, 44.25851], "km": 0.3, "src": "openaddresses-wi", "county": "Outagamie"}
+{"q": "709 Emerson Street", "cat": "address-street-only", "at": [-89.39445, 43.05481], "km": 0.3, "src": "openaddresses-wi", "county": "Dane", "top": 5}
+{"q": "5118 N 124th St, Milwaukee, WI 53225, USA", "cat": "address-google", "at": [-88.06492, 43.11047], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "1927 27th Avenue, Kenosha", "cat": "address", "at": [-87.84122, 42.62146], "km": 0.3, "src": "openaddresses-wi", "county": "Kenosha"}
+{"q": "5004 s 41st st greenfield wi 53221", "cat": "address-typed", "at": [-87.96616, 42.95412], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "N5655 Cty Tk E", "cat": "address-street-only", "at": [-88.22839, 44.44293], "km": 0.3, "src": "openaddresses-wi", "county": "Outagamie", "top": 5}
+{"q": "S1749 Ishnala Rd, Delton, WI 53913, USA", "cat": "address-google", "at": [-89.79915, 43.58149], "km": 0.3, "src": "openaddresses-wi", "county": "Sauk"}
+{"q": "1110 Green Valley Drive, Waukesha", "cat": "address", "at": [-88.25349, 42.98678], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "w344s8760 whitetail drive eagle wi 53119", "cat": "address-typed", "at": [-88.43203, 42.88545], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "500 Robert", "cat": "address-street-only", "at": [-87.93458, 44.49177], "km": 0.3, "src": "openaddresses-wi", "county": "Brown", "top": 5}
+{"q": "1870 W Woodbury Lane, Glendale, WI 53209, USA", "cat": "address-google", "at": [-87.93265, 43.1548], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "8000W Preserve Parkway, Mequon", "cat": "address", "at": [-88.00913, 43.21033], "km": 0.3, "src": "openaddresses-wi", "county": "Ozaukee"}
+{"q": "409 saratoga street green bay wi 54303", "cat": "address-typed", "at": [-88.05122, 44.53304], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "10417 County Road V", "cat": "address-street-only", "at": [-89.26319, 44.44641], "km": 0.3, "src": "openaddresses-wi", "county": "Portage", "top": 5}
+{"q": "9 Jay Circle, Madison, WI 53704, USA", "cat": "address-google", "at": [-89.37952, 43.1418], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "3143 S Burrell St, Milwaukee", "cat": "address", "at": [-87.90851, 42.98726], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "w8282 norway rd lindina wi 53929", "cat": "address-typed", "at": [-90.18048, 43.77123], "km": 0.3, "src": "openaddresses-wi", "county": "Juneau"}
+{"q": "14255 Princl Road", "cat": "address-street-only", "at": [-87.64814, 44.26888], "km": 0.3, "src": "openaddresses-wi", "county": "Manitowoc", "top": 5}
+{"q": "3220 Rohowetz Road, Dodgeville, WI 53533, USA", "cat": "address-google", "at": [-90.21842, 43.0243], "km": 0.3, "src": "openaddresses-wi", "county": "Iowa"}
+{"q": "1205 Cth Cx, Portage", "cat": "address", "at": [-89.48841, 43.56187], "km": 0.3, "src": "openaddresses-wi", "county": "Columbia"}
+{"q": "907 milwaukee ave south milwaukee wi 53172", "cat": "address-typed", "at": [-87.85928, 42.91047], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "N7027 Shady Lane Circle", "cat": "address-street-only", "at": [-87.73041, 45.20957], "km": 0.3, "src": "openaddresses-wi", "county": "Marinette", "top": 5}
+{"q": "W146N6587 Cedar Ridge Lane, Menomonee Falls, WI 53051, USA", "cat": "address-google", "at": [-88.09272, 43.13728], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "13068 Velp, Suamico", "cat": "address", "at": [-88.05914, 44.62611], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "6750 rockstream drive madison wi 53719", "cat": "address-typed", "at": [-89.50281, 43.00773], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "12230 W Edgerton Avenue", "cat": "address-street-only", "at": [-88.06561, 42.95215], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "942 Marvelle, Ashwaubenon, WI 54304, USA", "cat": "address-google", "at": [-88.06585, 44.49388], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "2342 Woodrow, Allouez", "cat": "address", "at": [-88.02426, 44.47875], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "n10139 south pine road tomahawk wi 54487", "cat": "address-typed", "at": [-89.63136, 45.48316], "km": 0.3, "src": "openaddresses-wi", "county": "Lincoln"}
+{"q": "9206 Rustic Pine Road", "cat": "address-street-only", "at": [-89.54434, 43.04803], "km": 0.3, "src": "openaddresses-wi", "county": "Dane", "top": 5}
+{"q": "3801 W. Plymouth Church Rd., Rock Twp, WI 53511, USA", "cat": "address-google", "at": [-89.07415, 42.59869], "km": 0.3, "src": "openaddresses-wi", "county": "Rock"}
+{"q": "507 E Beloit Street, Orfordville", "cat": "address", "at": [-89.25036, 42.62548], "km": 0.3, "src": "openaddresses-wi", "county": "Rock"}
+{"q": "2303 willow bend drive merrill wi 54452", "cat": "address-typed", "at": [-89.73816, 45.176], "km": 0.3, "src": "openaddresses-wi", "county": "Lincoln"}
+{"q": "1031 W Sunset Dr", "cat": "address-street-only", "at": [-88.25142, 42.98799], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha", "top": 5}
+{"q": "3847 N 6th Street, Milwaukee, WI 53212, USA", "cat": "address-google", "at": [-87.91882, 43.08678], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "822 Jean St, Neenah", "cat": "address", "at": [-88.47973, 44.1859], "km": 0.3, "src": "openaddresses-wi", "county": "Winnebago"}
+{"q": "4909 hickory court delavan wi 53121", "cat": "address-typed", "at": [-88.54198, 42.63831], "km": 0.3, "src": "openaddresses-wi", "county": "Walworth"}
+{"q": "8054 Nordic Drive", "cat": "address-street-only", "at": [-89.78687, 46.23552], "km": 0.3, "src": "openaddresses-wi", "county": "Vilas", "top": 5}
+{"q": "6275 S 26th Street, Milwaukee, WI 53221, USA", "cat": "address-google", "at": [-87.94795, 42.931], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "7513 N Seneca Rd, Fox Point", "cat": "address", "at": [-87.90859, 43.15346], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "903 moore st baraboo wi 53913", "cat": "address-typed", "at": [-89.75655, 43.45431], "km": 0.3, "src": "openaddresses-wi", "county": "Sauk"}
+{"q": "14 Mount Vernon Court", "cat": "address-street-only", "at": [-89.5023, 43.04235], "km": 0.3, "src": "openaddresses-wi", "county": "Dane", "top": 5}
+{"q": "5802 Isaiah Street, Weston, WI 54476, USA", "cat": "address-google", "at": [-89.5508, 44.92645], "km": 0.3, "src": "openaddresses-wi", "county": "Marathon"}
+{"q": "W132N12300 Mary Buth Ln, Germantown", "cat": "address", "at": [-88.07006, 43.24067], "km": 0.3, "src": "openaddresses-wi", "county": "Washington"}
+{"q": "210 high street spooner wi 54801", "cat": "address-typed", "at": [-91.8923, 45.82509], "km": 0.3, "src": "openaddresses-wi", "county": "Washburn"}
+{"q": "W2633 Dees Road", "cat": "address-street-only", "at": [-89.90374, 43.67593], "km": 0.3, "src": "openaddresses-wi", "county": "Juneau", "top": 5}
+{"q": "653 Skylark Dr, Oconomowoc, WI 53066, USA", "cat": "address-google", "at": [-88.48833, 43.13005], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "62072 Sugar Loaf Trail, Bridgeport", "cat": "address", "at": [-91.1029, 43.01521], "km": 0.3, "src": "openaddresses-wi", "county": "Crawford"}
+{"q": "1312 monterey de pere wi 54115", "cat": "address-typed", "at": [-88.08378, 44.43426], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "4912 42nd Ave", "cat": "address-street-only", "at": [-87.86024, 42.59183], "km": 0.3, "src": "openaddresses-wi", "county": "Kenosha", "top": 5}
+{"q": "5588 Catbird Road, Little Falls, WI 54656, USA", "cat": "address-google", "at": [-90.80546, 44.09088], "km": 0.3, "src": "openaddresses-wi", "county": "Monroe"}
+{"q": "307 Blaine Avenue, Racine", "cat": "address", "at": [-87.81991, 42.72926], "km": 0.3, "src": "openaddresses-wi", "county": "Racine"}
+{"q": "209 w clovernook lane glendale wi 53217", "cat": "address-typed", "at": [-87.91127, 43.13471], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "555 20th Street", "cat": "address-street-only", "at": [-91.74535, 45.28839], "km": 0.3, "src": "openaddresses-wi", "county": "Barron", "top": 5}
+{"q": "201 Buchanan Street, Mosinee, WI 54455, USA", "cat": "address-google", "at": [-89.69803, 44.7942], "km": 0.3, "src": "openaddresses-wi", "county": "Marathon"}
+{"q": "742 Millbrook Drive, Fox Crossing", "cat": "address", "at": [-88.4749, 44.22694], "km": 0.3, "src": "openaddresses-wi", "county": "Winnebago"}
+{"q": "1236 cherry street green bay wi 54301", "cat": "address-typed", "at": [-87.99875, 44.50902], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "1575 W Mitchell St", "cat": "address-street-only", "at": [-87.93275, 43.012], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "320 South Ave, Osceola, WI 54020, USA", "cat": "address-google", "at": [-92.69798, 45.31509], "km": 0.3, "src": "openaddresses-wi", "county": "Polk"}
+{"q": "5900 Cth B, Kossuth", "cat": "address", "at": [-87.66332, 44.17097], "km": 0.3, "src": "openaddresses-wi", "county": "Manitowoc"}
+{"q": "2850 n 9th st milwaukee wi 53206", "cat": "address-typed", "at": [-87.92226, 43.07058], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "N1696 Sandhill Avenue", "cat": "address-street-only", "at": [-90.38782, 44.4791], "km": 0.3, "src": "openaddresses-wi", "county": "Clark", "top": 5}
+{"q": "9612N Summers Point Lane, Hunter, WI 54843, USA", "cat": "address-google", "at": [-91.21457, 45.97898], "km": 0.3, "src": "openaddresses-wi", "county": "Sawyer"}
+{"q": "1405 Viking Avenue, Holmen", "cat": "address", "at": [-91.25383, 43.95268], "km": 0.3, "src": "openaddresses-wi", "county": "La Crosse"}
+{"q": "1095 county road a hudson wi 54016", "cat": "address-typed", "at": [-92.66761, 45.02087], "km": 0.3, "src": "openaddresses-wi", "county": "St. Croix"}
+{"q": "N76W14564 North Point Ct", "cat": "address-street-only", "at": [-88.09118, 43.15705], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha", "top": 5}
+{"q": "1406 Lake Drive, South Milwaukee, WI 53172, USA", "cat": "address-google", "at": [-87.85201, 42.91669], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "1924 Penhurst Way, Waukesha", "cat": "address", "at": [-88.19344, 42.99171], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "e1750 1290th av boyceville wi 54725", "cat": "address-typed", "at": [-92.07194, 45.1502], "km": 0.3, "src": "openaddresses-wi", "county": "Dunn"}
+{"q": "N55W21136 Logan Dr", "cat": "address-street-only", "at": [-88.17421, 43.11773], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha", "top": 5}
+{"q": "49520 Holmes Rd, Ashland, WI 54806, USA", "cat": "address-google", "at": [-90.82236, 46.53808], "km": 0.3, "src": "openaddresses-wi", "county": "Ashland"}
+{"q": "N7768 Amsterdam Prairie Road, Holland", "cat": "address", "at": [-91.30494, 44.00167], "km": 0.3, "src": "openaddresses-wi", "county": "La Crosse"}
+{"q": "200 franklin st la valle wi 53941", "cat": "address-typed", "at": [-90.13247, 43.58714], "km": 0.3, "src": "openaddresses-wi", "county": "Sauk"}
+{"q": "126 8th St", "cat": "address-street-only", "at": [-88.76894, 44.62143], "km": 0.3, "src": "openaddresses-wi", "county": "Waupaca", "top": 5}
+{"q": "1508 Hazen Lane, Ph, WI 54554, USA", "cat": "address-google", "at": [-89.02858, 46.06663], "km": 0.3, "src": "openaddresses-wi", "county": "Vilas"}
+{"q": "301 Woodland Circle, Maple Bluff", "cat": "address", "at": [-89.36593, 43.11117], "km": 0.3, "src": "openaddresses-wi", "county": "Dane"}
+{"q": "9134 fox lane mishicot wi 54241", "cat": "address-typed", "at": [-87.62706, 44.20905], "km": 0.3, "src": "openaddresses-wi", "county": "Manitowoc"}
+{"q": "1964 N Oakland Ave", "cat": "address-street-only", "at": [-87.88981, 43.05694], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "8201 S Bonita Ct, Oak Creek, WI 53154, USA", "cat": "address-google", "at": [-87.90386, 42.89554], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "8330 S Chase Road, Chase", "cat": "address", "at": [-88.18311, 44.68862], "km": 0.3, "src": "openaddresses-wi", "county": "Oconto"}
+{"q": "938 john street columbus wi 53925", "cat": "address-typed", "at": [-89.02531, 43.33451], "km": 0.3, "src": "openaddresses-wi", "county": "Columbia"}
+{"q": "9828 Cedar Falls Rd", "cat": "address-street-only", "at": [-89.72934, 45.80372], "km": 0.3, "src": "openaddresses-wi", "county": "Oneida", "top": 5}
+{"q": "2247 Samantha Street, De Pere, WI 54115, USA", "cat": "address-google", "at": [-88.12065, 44.40909], "km": 0.3, "src": "openaddresses-wi", "county": "Brown"}
+{"q": "12954N Colony Drive, Mequon", "cat": "address", "at": [-87.93757, 43.25447], "km": 0.3, "src": "openaddresses-wi", "county": "Ozaukee"}
+{"q": "5210 n beach road grand rapids wi 54494", "cat": "address-typed", "at": [-89.76091, 44.36557], "km": 0.3, "src": "openaddresses-wi", "county": "Wood"}
+{"q": "3607 Cross Street", "cat": "address-street-only", "at": [-89.43914, 43.05203], "km": 0.3, "src": "openaddresses-wi", "county": "Dane", "top": 5}
+{"q": "115 E Maple Ave, Beaver Dam, WI 53916, USA", "cat": "address-google", "at": [-88.83535, 43.45703], "km": 0.3, "src": "openaddresses-wi", "county": "Dodge"}
+{"q": "3220 Hidden Place, Eau Claire", "cat": "address", "at": [-91.52184, 44.78577], "km": 0.3, "src": "openaddresses-wi", "county": "Eau Claire"}
+{"q": "2025 ferch road pelican wi 54501", "cat": "address-typed", "at": [-89.30855, 45.56515], "km": 0.3, "src": "openaddresses-wi", "county": "Oneida"}
+{"q": "W7687 Oak Street", "cat": "address-street-only", "at": [-88.57488, 44.44171], "km": 0.3, "src": "openaddresses-wi", "county": "Outagamie", "top": 5}
+{"q": "130 Coolidge Avenue, Waukesha, WI 53186, USA", "cat": "address-google", "at": [-88.2284, 42.99282], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha"}
+{"q": "366 Homestead Trail, Grafton", "cat": "address", "at": [-87.95602, 43.33913], "km": 0.3, "src": "openaddresses-wi", "county": "Ozaukee"}
+{"q": "n12869 gorman avenue reseburg wi 54771", "cat": "address-typed", "at": [-90.76103, 44.88545], "km": 0.3, "src": "openaddresses-wi", "county": "Clark"}
+{"q": "6188 W Woodview Court", "cat": "address-street-only", "at": [-87.99035, 42.95595], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}
+{"q": "3864 Rasmusson Rd, Stella, WI 54501, USA", "cat": "address-google", "at": [-89.22037, 45.64826], "km": 0.3, "src": "openaddresses-wi", "county": "Oneida"}
+{"q": "7628 Haase Rd, Larsen", "cat": "address", "at": [-88.78208, 44.17694], "km": 0.3, "src": "openaddresses-wi", "county": "Winnebago"}
+{"q": "50505 outlet bay barnes wi 54873", "cat": "address-typed", "at": [-91.50077, 46.31006], "km": 0.3, "src": "openaddresses-wi", "county": "Bayfield"}
+{"q": "14029 W Sun Valley Dr", "cat": "address-street-only", "at": [-88.08958, 42.96167], "km": 0.3, "src": "openaddresses-wi", "county": "Waukesha", "top": 5}
+{"q": "114 S Washington St, Saint Croix Falls, WI 54024, USA", "cat": "address-google", "at": [-92.64474, 45.40971], "km": 0.3, "src": "openaddresses-wi", "county": "Polk"}
+{"q": "W12034 559th Avenue, Oak Grove", "cat": "address", "at": [-92.73688, 44.74382], "km": 0.3, "src": "openaddresses-wi", "county": "Pierce"}
+{"q": "6319 n 86th court milwaukee wi 53225", "cat": "address-typed", "at": [-88.01818, 43.13288], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee"}
+{"q": "8517 N Regent Rd", "cat": "address-street-only", "at": [-87.90572, 43.17162], "km": 0.3, "src": "openaddresses-wi", "county": "Milwaukee", "top": 5}

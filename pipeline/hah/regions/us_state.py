@@ -141,7 +141,8 @@ def state_boundaries(same_day_as: Path) -> Path | None:
     if not day:
         return None  # not a dated Geofabrik extract (a development file)
     extracts = sorted(p for p in (cache_dir() / "us").glob("*-latest.osm.pbf") if snapshot(p) == day)
-    dest = cache_dir() / "us/us-state-boundaries.osm.pbf"
+    # one file per day of extracts: Alaska's fetched on another day must not replace the lower 48's
+    dest = cache_dir() / f"us/us-state-boundaries-{day[:10]}.osm.pbf"
     if dest.exists() and dest.stat().st_size > 0 and all(dest.stat().st_mtime >= p.stat().st_mtime for p in extracts):
         return dest
     import tempfile

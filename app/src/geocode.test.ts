@@ -524,6 +524,14 @@ describe("query clean-up", () => {
     expect(cleanQuery("10 Downing St, London SW1A 2AA, UK")).toBe("10 Downing St, London SW1A 2AA");
     expect(cleanQuery("South Carolina State University")).toBe("South Carolina State University");
     expect(splitAddress("1620 College St, Columbia")).toMatchObject({ number: "1620", street: ["college", "street"], rest: ["columbia"], parts: [["columbia"]] });
+    // Wisconsin's grid numbers: a compass letter and three or more digits, sometimes two of them
+    expect(splitAddress("W2420 Fox Coulee Road, Nelson, WI")).toMatchObject({ number: "w2420", street: ["fox", "coulee", "road"] });
+    expect(splitAddress("N56W12345 Silver Spring Dr, Menomonee Falls")).toMatchObject({ number: "n56w12345", street: ["silver", "spring", "drive"] });
+    // not a compass word before a street, and not a London postcode district
+    expect(splitAddress("N Main St, Columbia")).toBeNull();
+    expect(splitAddress("N1 9GU")).toBeNull();
+    expect(splitAddress("SW19 5AE")).toBeNull();
+    expect(splitAddress("E17 Village Hall")).toBeNull();
     expect(splitAddress("1 Bishops Road, Whitchurch, Cardiff")?.parts).toEqual([["whitchurch"], ["cardiff"]]);
     expect(splitAddress("Flat 2, 10a High St")).toMatchObject({ number: "10a", street: ["high", "street"], rest: [] }); // the flat is not a place
     expect(splitAddress("Flat 1, Regatta House, 21 Atlantis Avenue, London")?.rest).toEqual(["london"]); // nor is the building

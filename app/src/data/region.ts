@@ -97,6 +97,10 @@ const ZONE_STATES: Record<string, string[]> = {
   "America/Boise": ["id"],
   "America/North_Dakota": ["nd"],
   "America/Menominee": ["wi", "mi"],
+  "America/Anchorage": ["ak"],
+  "America/Juneau": ["ak"],
+  "America/Sitka": ["ak"],
+  "America/Nome": ["ak"],
 };
 
 /**

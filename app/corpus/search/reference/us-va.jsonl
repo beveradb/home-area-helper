@@ -1,0 +1,600 @@
+{"q": "30120 Society Dr, Mappsville, VA 23407, USA", "cat": "address-google", "at": [-75.55288, 37.82411], "km": 0.3, "src": "openaddresses-va", "county": "Accomack"}
+{"q": "13112 Cross Keys Ct, Fairfax", "cat": "address", "at": [-77.40252, 38.89234], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "2525 pamlico loop virginia beach va 23456", "cat": "address-typed", "at": [-76.08366, 36.73919], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "39 Drake Trl", "cat": "address-street-only", "at": [-79.8948, 37.35829], "km": 0.3, "src": "openaddresses-va", "county": "Botetourt", "top": 5}
+{"q": "19597 Oxford Ln, Sutherland, VA 23885, USA", "cat": "address-google", "at": [-77.56658, 37.22857], "km": 0.3, "src": "openaddresses-va", "county": "Dinwiddie"}
+{"q": "171 Pervis Rd, Martinsville", "cat": "address", "at": [-79.75981, 36.70874], "km": 0.3, "src": "openaddresses-va", "county": "Henry"}
+{"q": "8632 sumter ct manassas va 20111", "cat": "address-typed", "at": [-77.44624, 38.76969], "km": 0.3, "src": "openaddresses-va", "county": "Manassas Park"}
+{"q": "3262 Old Nursery Rd", "cat": "address-street-only", "at": [-83.30636, 36.64984], "km": 0.3, "src": "openaddresses-va", "county": "Lee", "top": 5}
+{"q": "5837 Fifer Dr, Alexandria, VA 22303, USA", "cat": "address-google", "at": [-77.06967, 38.79171], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "6373 Farm Ridge Drive, Midland", "cat": "address", "at": [-77.6739, 38.52567], "km": 0.3, "src": "openaddresses-va", "county": "Fauquier"}
+{"q": "1536 sangaree cir virginia beach va 23464", "cat": "address-typed", "at": [-76.15165, 36.78987], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "268B Merrimac Trl", "cat": "address-street-only", "at": [-76.68506, 37.28146], "km": 0.3, "src": "openaddresses-va", "county": "Williamsburg", "top": 5}
+{"q": "25877 Pinebluff Dr, Chantilly, VA 20152, USA", "cat": "address-google", "at": [-77.50064, 38.90131], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "1342 Rock Rd, Montgomery County", "cat": "address", "at": [-80.51185, 37.12745], "km": 0.3, "src": "openaddresses-va", "county": "Montgomery"}
+{"q": "3996 bear creek rd rustburg va 24588", "cat": "address-typed", "at": [-79.02389, 37.2518], "km": 0.3, "src": "openaddresses-va", "county": "Campbell"}
+{"q": "157 Lillys Neck Rd", "cat": "address-street-only", "at": [-76.28497, 37.44467], "km": 0.3, "src": "openaddresses-va", "county": "Mathews", "top": 5}
+{"q": "5000 Owens Way, Prince George, VA 23875, USA", "cat": "address-google", "at": [-77.31738, 37.25537], "km": 0.3, "src": "openaddresses-va", "county": "Prince George"}
+{"q": "400 D St, Staunton", "cat": "address", "at": [-79.09512, 38.16067], "km": 0.3, "src": "openaddresses-va", "county": "Staunton"}
+{"q": "700 flint dr newport news va 23602", "cat": "address-typed", "at": [-76.53195, 37.12923], "km": 0.3, "src": "openaddresses-va", "county": "Newport News"}
+{"q": "12613 Magic Springs Way", "cat": "address-street-only", "at": [-77.57188, 38.75929], "km": 0.3, "src": "openaddresses-va", "county": "Prince William", "top": 5}
+{"q": "402 Bright Lemon Ct, Sandston, VA 23150, USA", "cat": "address-google", "at": [-77.2797, 37.51319], "km": 0.3, "src": "openaddresses-va", "county": "Henrico"}
+{"q": "3241 Winterfield Rd, Midlothian", "cat": "address", "at": [-77.67654, 37.54305], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "9668 eaton woods pl lorton va 22079", "cat": "address-typed", "at": [-77.22038, 38.69469], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "5708-B-165 Northampton Blvd", "cat": "address-street-only", "at": [-76.18184, 36.88597], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach", "top": 5}
+{"q": "600 Keener Way, Yorktown, VA 23693, USA", "cat": "address-google", "at": [-76.46147, 37.10862], "km": 0.3, "src": "openaddresses-va", "county": "York"}
+{"q": "11480 Abbots Cross Ln, Glen Allen", "cat": "address", "at": [-77.52925, 37.68701], "km": 0.3, "src": "openaddresses-va", "county": "Henrico"}
+{"q": "406 glenfield ct harrisonburg va 22802", "cat": "address-typed", "at": [-78.85396, 38.45687], "km": 0.3, "src": "openaddresses-va", "county": "Harrisonburg"}
+{"q": "2737 Winding Way Dr", "cat": "address-street-only", "at": [-80.81838, 37.08477], "km": 0.3, "src": "openaddresses-va", "county": "Pulaski", "top": 5}
+{"q": "6300 Hickory Rd, Petersburg, VA 23803, USA", "cat": "address-google", "at": [-77.47899, 37.25843], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "374 Hickory Grove Cir, Harrisonburg", "cat": "address", "at": [-78.90416, 38.4162], "km": 0.3, "src": "openaddresses-va", "county": "Harrisonburg"}
+{"q": "517 kentucky ave sw norton va 24273", "cat": "address-typed", "at": [-82.62465, 36.93203], "km": 0.3, "src": "openaddresses-va", "county": "Norton"}
+{"q": "6276 Cleveland Street", "cat": "address-street-only", "at": [-75.37736, 37.93303], "km": 0.3, "src": "openaddresses-va", "county": "Accomack", "top": 5}
+{"q": "336 Mill Pond Rd, Saint Stephens Church, VA 23148, USA", "cat": "address-google", "at": [-77.02804, 37.78823], "km": 0.3, "src": "openaddresses-va", "county": "King And Queen"}
+{"q": "508 Willomett Ave, Henrico", "cat": "address", "at": [-77.4386, 37.60441], "km": 0.3, "src": "openaddresses-va", "county": "Henrico"}
+{"q": "2193 acorn rd nathalie va 24577", "cat": "address-typed", "at": [-78.96927, 36.95143], "km": 0.3, "src": "openaddresses-va", "county": "Halifax"}
+{"q": "6537 Grange Ln", "cat": "address-street-only", "at": [-77.13819, 38.77676], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax", "top": 5}
+{"q": "213 Croft Sq, Purcellville, VA 20132, USA", "cat": "address-google", "at": [-77.71995, 39.13911], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "8879 Flatbush Ct, Manassas", "cat": "address", "at": [-77.54736, 38.76413], "km": 0.3, "src": "openaddresses-va", "county": "Prince William"}
+{"q": "208 college ave danville va 24541", "cat": "address-typed", "at": [-79.4118, 36.57374], "km": 0.3, "src": "openaddresses-va", "county": "Danville"}
+{"q": "1101 Valley Ave Sw", "cat": "address-street-only", "at": [-79.96235, 37.2629], "km": 0.3, "src": "openaddresses-va", "county": "Roanoke", "top": 5}
+{"q": "1731 Marshall Mill Rd, Gladys, VA 24554, USA", "cat": "address-google", "at": [-79.0605, 37.19326], "km": 0.3, "src": "openaddresses-va", "county": "Campbell"}
+{"q": "1801 Scuffling Hill Rd, Rocky Mount", "cat": "address", "at": [-79.9157, 36.98189], "km": 0.3, "src": "openaddresses-va", "county": "Franklin"}
+{"q": "4499 edsall dr woodbridge va 22193", "cat": "address-typed", "at": [-77.3552, 38.63063], "km": 0.3, "src": "openaddresses-va", "county": "Prince William"}
+{"q": "13689 Cobble Loop", "cat": "address-street-only", "at": [-77.32203, 38.65741], "km": 0.3, "src": "openaddresses-va", "county": "Prince William", "top": 5}
+{"q": "1621 Summerall Ln, Chesapeake, VA 23323, USA", "cat": "address-google", "at": [-76.30342, 36.71396], "km": 0.3, "src": "openaddresses-va", "county": "Chesapeake"}
+{"q": "1151-204 Pine Song Pl, Virginia Beach", "cat": "address", "at": [-75.99696, 36.8493], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "308 foxhaven farm charlottesville va 22903", "cat": "address-typed", "at": [-78.53897, 38.02859], "km": 0.3, "src": "openaddresses-va", "county": "Albemarle"}
+{"q": "21147 Millwood Sq", "cat": "address-street-only", "at": [-77.36056, 39.03045], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun", "top": 5}
+{"q": "43507 Madison Springs Ter, Ashburn, VA 20148, USA", "cat": "address-google", "at": [-77.49715, 39.00699], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "3 Holly Cir, Palmyra", "cat": "address", "at": [-78.30636, 37.92242], "km": 0.3, "src": "openaddresses-va", "county": "Fluvanna"}
+{"q": "5907 brunswick st springfield va 22150", "cat": "address-typed", "at": [-77.1881, 38.79028], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "2805 Hartman St", "cat": "address-street-only", "at": [-77.39892, 37.5603], "km": 0.3, "src": "openaddresses-va", "county": "Henrico", "top": 5}
+{"q": "2916 Catawba Rd, Troutville, VA 24175, USA", "cat": "address-google", "at": [-79.94877, 37.43462], "km": 0.3, "src": "openaddresses-va", "county": "Botetourt"}
+{"q": "1305 Grant St, Herndon", "cat": "address", "at": [-77.38208, 38.98288], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "3436 terrazzo trl virginia beach va 23452", "cat": "address-typed", "at": [-76.09, 36.82845], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "5575 Trails End Drive", "cat": "address-street-only", "at": [-75.4566, 37.9569], "km": 0.3, "src": "openaddresses-va", "county": "Accomack", "top": 5}
+{"q": "10848 Houser Dr, Apt SPC, Fredericksburg, VA 22408, USA", "cat": "address-google", "at": [-77.50832, 38.25424], "km": 0.3, "src": "openaddresses-va", "county": "Spotsylvania"}
+{"q": "6607 White Oak Ct, Sandston", "cat": "address", "at": [-77.20539, 37.48279], "km": 0.3, "src": "openaddresses-va", "county": "Henrico"}
+{"q": "1016 laconian st se leesburg va 20175", "cat": "address-typed", "at": [-77.57746, 39.09359], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "12477 Pfitzner Ct", "cat": "address-street-only", "at": [-77.34519, 38.68209], "km": 0.3, "src": "openaddresses-va", "county": "Prince William", "top": 5}
+{"q": "117 Lake View Cir, Waynesboro, VA 22980, USA", "cat": "address-google", "at": [-78.90639, 38.09528], "km": 0.3, "src": "openaddresses-va", "county": "Waynesboro"}
+{"q": "11121 Old Suffolk Rd, Windsor", "cat": "address", "at": [-76.73715, 36.80207], "km": 0.3, "src": "openaddresses-va", "county": "Isle Of Wight"}
+{"q": "1752 pine valley dr vienna va 22182", "cat": "address-typed", "at": [-77.247, 38.91994], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "413 Singleton Circle", "cat": "address-street-only", "at": [-77.78445, 38.71957], "km": 0.3, "src": "openaddresses-va", "county": "Fauquier", "top": 5}
+{"q": "33037 Gaskins Ct, Atlantic, VA 23303, USA", "cat": "address-google", "at": [-75.49855, 37.93812], "km": 0.3, "src": "openaddresses-va", "county": "Accomack"}
+{"q": "6919 Crocus Rd, Hayes", "cat": "address", "at": [-76.51828, 37.29807], "km": 0.3, "src": "openaddresses-va", "county": "Gloucester"}
+{"q": "2834 red star ln alexandria va 22303", "cat": "address-typed", "at": [-77.0812, 38.78285], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "4615 Old Mill Rd", "cat": "address-street-only", "at": [-77.11336, 38.71689], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax", "top": 5}
+{"q": "531 Fuller Dr, Haysi, VA 24256, USA", "cat": "address-google", "at": [-82.27637, 37.21399], "km": 0.3, "src": "openaddresses-va", "county": "Dickenson"}
+{"q": "314 Elm St, Vinton", "cat": "address", "at": [-79.89201, 37.2829], "km": 0.3, "src": "openaddresses-va", "county": "Roanoke"}
+{"q": "27 columbia ct portsmouth va 23704", "cat": "address-typed", "at": [-76.30571, 36.83271], "km": 0.3, "src": "openaddresses-va", "county": "Portsmouth"}
+{"q": "902 Bowden Ave", "cat": "address-street-only", "at": [-76.33219, 36.77439], "km": 0.3, "src": "openaddresses-va", "county": "Chesapeake", "top": 5}
+{"q": "4 Loon Ln, Hampton, VA 23669, USA", "cat": "address-google", "at": [-76.37079, 37.02934], "km": 0.3, "src": "openaddresses-va", "county": "Hampton"}
+{"q": "10743 Bridlerein Ct, Spotsylvania", "cat": "address", "at": [-77.70594, 38.32955], "km": 0.3, "src": "openaddresses-va", "county": "Spotsylvania"}
+{"q": "1122 golf course rd halifax va 24558", "cat": "address-typed", "at": [-78.91855, 36.75216], "km": 0.3, "src": "openaddresses-va", "county": "Halifax"}
+{"q": "311 Lynn St", "cat": "address-street-only", "at": [-79.3039, 37.09411], "km": 0.3, "src": "openaddresses-va", "county": "Pittsylvania", "top": 5}
+{"q": "1500 Running Deer Dr, Keswick, VA 22947, USA", "cat": "address-google", "at": [-78.36503, 37.99426], "km": 0.3, "src": "openaddresses-va", "county": "Albemarle"}
+{"q": "2809 Raleigh St, Lynchburg", "cat": "address", "at": [-79.15334, 37.38412], "km": 0.3, "src": "openaddresses-va", "county": "Lynchburg"}
+{"q": "17 westmoreland dr hampton va 23669", "cat": "address-typed", "at": [-76.33781, 37.04737], "km": 0.3, "src": "openaddresses-va", "county": "Hampton"}
+{"q": "1067 Dubose Dr", "cat": "address-street-only", "at": [-76.26163, 36.85243], "km": 0.3, "src": "openaddresses-va", "county": "Norfolk", "top": 5}
+{"q": "209A Ashford Mnr, Apt A, Williamsburg, VA 23188, USA", "cat": "address-google", "at": [-76.7835, 37.30228], "km": 0.3, "src": "openaddresses-va", "county": "James City"}
+{"q": "1222 Patrick Henry Dr Nw, Blacksburg", "cat": "address", "at": [-80.41955, 37.24711], "km": 0.3, "src": "openaddresses-va", "county": "Montgomery"}
+{"q": "5243 shady grove rd glen allen va 23059", "cat": "address-typed", "at": [-77.59875, 37.6797], "km": 0.3, "src": "openaddresses-va", "county": "Henrico"}
+{"q": "1119 73rd St", "cat": "address-street-only", "at": [-76.42649, 37.01824], "km": 0.3, "src": "openaddresses-va", "county": "Newport News", "top": 5}
+{"q": "4107 Trevor Ln, Woodbridge, VA 22192, USA", "cat": "address-google", "at": [-77.33307, 38.69589], "km": 0.3, "src": "openaddresses-va", "county": "Prince William"}
+{"q": "18052 Bridlewood Ln, Ruther Glen", "cat": "address", "at": [-77.54181, 38.0184], "km": 0.3, "src": "openaddresses-va", "county": "Caroline"}
+{"q": "204 greenpark rd sandston va 23150", "cat": "address-typed", "at": [-77.28978, 37.51493], "km": 0.3, "src": "openaddresses-va", "county": "Henrico"}
+{"q": "12497 Marstan Moor Ln", "cat": "address-street-only", "at": [-77.37953, 38.92878], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax", "top": 5}
+{"q": "3407 Anita Cir, Chesapeake, VA 23321, USA", "cat": "address-google", "at": [-76.41232, 36.85119], "km": 0.3, "src": "openaddresses-va", "county": "Chesapeake"}
+{"q": "361 Wood St, Bluefield", "cat": "address", "at": [-81.27295, 37.25655], "km": 0.3, "src": "openaddresses-va", "county": "Tazewell"}
+{"q": "11309 katerina dr n fredericksburg va 22408", "cat": "address-typed", "at": [-77.51267, 38.26602], "km": 0.3, "src": "openaddresses-va", "county": "Spotsylvania"}
+{"q": "1149 Ruddell Rd", "cat": "address-street-only", "at": [-79.87924, 37.28081], "km": 0.3, "src": "openaddresses-va", "county": "Roanoke", "top": 5}
+{"q": "244-401 Clearfield Ave, Virginia Beach, VA 23462, USA", "cat": "address-google", "at": [-76.16486, 36.84594], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "5625 Bridlewood Dr, Roanoke", "cat": "address", "at": [-80.02469, 37.21024], "km": 0.3, "src": "openaddresses-va", "county": "Roanoke"}
+{"q": "408 carys chapel rd yorktown va 23693", "cat": "address-typed", "at": [-76.39972, 37.11077], "km": 0.3, "src": "openaddresses-va", "county": "York"}
+{"q": "955 Cassell Dr", "cat": "address-street-only", "at": [-79.88458, 36.96535], "km": 0.3, "src": "openaddresses-va", "county": "Franklin", "top": 5}
+{"q": "9465 Rhoadesville Oaks Dr, Rhoadesville, VA 22542, USA", "cat": "address-google", "at": [-77.91386, 38.27175], "km": 0.3, "src": "openaddresses-va", "county": "Orange"}
+{"q": "324 Southpark Cir, Colonial Heights", "cat": "address", "at": [-77.39461, 37.25509], "km": 0.3, "src": "openaddresses-va", "county": "Colonial Heights"}
+{"q": "278 columbus ave portsmouth va 23704", "cat": "address-typed", "at": [-76.3263, 36.82294], "km": 0.3, "src": "openaddresses-va", "county": "Portsmouth"}
+{"q": "4933 Dunhaven Dr", "cat": "address-street-only", "at": [-77.49231, 38.21295], "km": 0.3, "src": "openaddresses-va", "county": "Spotsylvania", "top": 5}
+{"q": "12085 Ramsey Rd, Ivor, VA 23866, USA", "cat": "address-google", "at": [-76.83316, 36.9786], "km": 0.3, "src": "openaddresses-va", "county": "Isle Of Wight"}
+{"q": "20260 Brookview Sq, Ashburn", "cat": "address", "at": [-77.44231, 39.05652], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "91 thomas rd lebanon va 24266", "cat": "address-typed", "at": [-82.02628, 36.91204], "km": 0.3, "src": "openaddresses-va", "county": "Russell"}
+{"q": "3110 Douglas St", "cat": "address-street-only", "at": [-77.08386, 38.74036], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax", "top": 5}
+{"q": "4928 Beauregard St, Alexandria, VA 22312, USA", "cat": "address-google", "at": [-77.145, 38.81475], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "233 Hillcrest Pkwy, Chesapeake", "cat": "address", "at": [-76.23449, 36.65592], "km": 0.3, "src": "openaddresses-va", "county": "Chesapeake"}
+{"q": "8014 centreville rd manassas va 20111", "cat": "address-typed", "at": [-77.45062, 38.78158], "km": 0.3, "src": "openaddresses-va", "county": "Prince William"}
+{"q": "2000 Casper Ct", "cat": "address-street-only", "at": [-76.57015, 36.78013], "km": 0.3, "src": "openaddresses-va", "county": "Suffolk", "top": 5}
+{"q": "3652 Miller's Ct, Henrico, VA 23231, USA", "cat": "address-google", "at": [-77.36625, 37.52753], "km": 0.3, "src": "openaddresses-va", "county": "Henrico"}
+{"q": "6039 Curtier Dr, Alexandria", "cat": "address", "at": [-77.15005, 38.7643], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "1645 brannon rd willis va 24380", "cat": "address-typed", "at": [-80.54694, 36.81086], "km": 0.3, "src": "openaddresses-va", "county": "Carroll"}
+{"q": "998 Huntington Trl", "cat": "address-street-only", "at": [-79.62957, 36.57593], "km": 0.3, "src": "openaddresses-va", "county": "Pittsylvania", "top": 5}
+{"q": "5711 Wood Creek Ct, Henrico, VA 23228, USA", "cat": "address-google", "at": [-77.52743, 37.63547], "km": 0.3, "src": "openaddresses-va", "county": "Henrico"}
+{"q": "13009 Cedar View Rd, Drewryville", "cat": "address", "at": [-77.28858, 36.69663], "km": 0.3, "src": "openaddresses-va", "county": "Southampton"}
+{"q": "111 baybreeze ct winchester va 22602", "cat": "address-typed", "at": [-78.13077, 39.17877], "km": 0.3, "src": "openaddresses-va", "county": "Frederick"}
+{"q": "5935 Williamsburg Rd", "cat": "address-street-only", "at": [-77.07778, 38.78825], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax", "top": 5}
+{"q": "315 Lancaster Sq, Sterling, VA 20164, USA", "cat": "address-google", "at": [-77.40187, 38.99743], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "2015 Nordlie Pl, Falls Church", "cat": "address", "at": [-77.2109, 38.90997], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "3156 tulip tree pl dumfries va 22026", "cat": "address-typed", "at": [-77.30674, 38.5721], "km": 0.3, "src": "openaddresses-va", "county": "Prince William"}
+{"q": "5634 Beachview Creek Dr", "cat": "address-street-only", "at": [-77.37873, 38.69772], "km": 0.3, "src": "openaddresses-va", "county": "Prince William", "top": 5}
+{"q": "200 Fairfax Rd, Apt 1, Blacksburg, VA 24060, USA", "cat": "address-google", "at": [-80.39716, 37.20824], "km": 0.3, "src": "openaddresses-va", "county": "Montgomery"}
+{"q": "307 Cork Dr, Blacksburg", "cat": "address", "at": [-80.40994, 37.23903], "km": 0.3, "src": "openaddresses-va", "county": "Montgomery"}
+{"q": "2517 pamlico loop virginia beach va 23456", "cat": "address-typed", "at": [-76.08313, 36.73918], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "3418 Barger Dr", "cat": "address-street-only", "at": [-77.15924, 38.85274], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax", "top": 5}
+{"q": "5068 Macnamara Dr, Apt BLDG, Fredericksburg, VA 22407, USA", "cat": "address-google", "at": [-77.54826, 38.28482], "km": 0.3, "src": "openaddresses-va", "county": "Spotsylvania"}
+{"q": "15853 Frostleaf Ln, Leesburg", "cat": "address", "at": [-77.56353, 39.17609], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "1065 high st ext salem va 24153", "cat": "address-typed", "at": [-80.05716, 37.31066], "km": 0.3, "src": "openaddresses-va", "county": "Salem"}
+{"q": "44369 Foxthom Ter", "cat": "address-street-only", "at": [-77.46587, 39.02869], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun", "top": 5}
+{"q": "25087 Matthews Road, Bloxom, VA 23308, USA", "cat": "address-google", "at": [-75.64113, 37.80714], "km": 0.3, "src": "openaddresses-va", "county": "Accomack"}
+{"q": "164 Foxbrook Ln, Louisa", "cat": "address", "at": [-77.96948, 37.9959], "km": 0.3, "src": "openaddresses-va", "county": "Louisa"}
+{"q": "3230 brandywine ave roanoke va 24018", "cat": "address-typed", "at": [-79.99846, 37.23993], "km": 0.3, "src": "openaddresses-va", "county": "Roanoke"}
+{"q": "982 King Mill Pike", "cat": "address-street-only", "at": [-82.1475, 36.61067], "km": 0.3, "src": "openaddresses-va", "county": "Bristol", "top": 5}
+{"q": "1101 Golden Leaf Rd, Nathalie, VA 24577, USA", "cat": "address-google", "at": [-79.03824, 36.97682], "km": 0.3, "src": "openaddresses-va", "county": "Halifax"}
+{"q": "100 Kimball Ave, Salem", "cat": "address", "at": [-80.05755, 37.2724], "km": 0.3, "src": "openaddresses-va", "county": "Salem"}
+{"q": "8291 mill pond dr north va 23128", "cat": "address-typed", "at": [-76.46642, 37.48006], "km": 0.3, "src": "openaddresses-va", "county": "Gloucester"}
+{"q": "120 Twelfth St Nw", "cat": "address-street-only", "at": [-80.78276, 37.05891], "km": 0.3, "src": "openaddresses-va", "county": "Pulaski", "top": 5}
+{"q": "9193 Daydreamer Ct, Toano, VA 23168, USA", "cat": "address-google", "at": [-76.82431, 37.42484], "km": 0.3, "src": "openaddresses-va", "county": "James City"}
+{"q": "2288 Childeric Rd, Virginia Beach", "cat": "address", "at": [-76.03423, 36.75611], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "15854 spyglass hill loop gainesville va 20155", "cat": "address-typed", "at": [-77.64477, 38.77708], "km": 0.3, "src": "openaddresses-va", "county": "Prince William"}
+{"q": "10523 Daysailer Dr", "cat": "address-street-only", "at": [-77.31082, 38.75299], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax", "top": 5}
+{"q": "26516 Mount Nebo Rd, Onancock, VA 23417, USA", "cat": "address-google", "at": [-75.79492, 37.68202], "km": 0.3, "src": "openaddresses-va", "county": "Accomack"}
+{"q": "1023 Woodlet Meadow Ln, Midlothian", "cat": "address", "at": [-77.61013, 37.47495], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "916 blackwater way newport news va 23606", "cat": "address-typed", "at": [-76.48244, 37.07998], "km": 0.3, "src": "openaddresses-va", "county": "Newport News"}
+{"q": "128 McCauley Pkwy", "cat": "address-street-only", "at": [-77.15202, 37.75534], "km": 0.3, "src": "openaddresses-va", "county": "King William", "top": 5}
+{"q": "111 Brooke Dr, Apt BLDG, Fredericksburg, VA 22408, USA", "cat": "address-google", "at": [-77.42885, 38.25986], "km": 0.3, "src": "openaddresses-va", "county": "Spotsylvania"}
+{"q": "11419 Night Star Way, Reston", "cat": "address", "at": [-77.34247, 38.99102], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "1018 smartts ln ne leesburg va 20176", "cat": "address-typed", "at": [-77.53809, 39.12395], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "321 Harris Ln", "cat": "address-street-only", "at": [-81.53165, 36.84927], "km": 0.3, "src": "openaddresses-va", "county": "Smyth", "top": 5}
+{"q": "19149 Tomlin Hill Drive, Zuni, VA 23898, USA", "cat": "address-google", "at": [-76.80995, 36.8807], "km": 0.3, "src": "openaddresses-va", "county": "Isle Of Wight"}
+{"q": "612 Pinecliffe Dr, Chesapeake", "cat": "address", "at": [-76.24883, 36.70098], "km": 0.3, "src": "openaddresses-va", "county": "Chesapeake"}
+{"q": "3728 hendricks rd midlothian va 23112", "cat": "address-typed", "at": [-77.59117, 37.43827], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "5000 Amberwood Cir", "cat": "address-street-only", "at": [-77.60488, 37.66339], "km": 0.3, "src": "openaddresses-va", "county": "Henrico", "top": 5}
+{"q": "5445 Lavender Ln, Woodbridge, VA 22193, USA", "cat": "address-google", "at": [-77.37077, 38.63137], "km": 0.3, "src": "openaddresses-va", "county": "Prince William"}
+{"q": "15440 Winterville Rd, Bloxom", "cat": "address", "at": [-75.64948, 37.82658], "km": 0.3, "src": "openaddresses-va", "county": "Accomack"}
+{"q": "117 78th st virginia beach va 23451", "cat": "address-typed", "at": [-75.99151, 36.90344], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "7824 Crescent Park Dr", "cat": "address-street-only", "at": [-77.66487, 38.78664], "km": 0.3, "src": "openaddresses-va", "county": "Prince William", "top": 5}
+{"q": "6353 Kellys Pl, Gloucester, VA 23061, USA", "cat": "address-google", "at": [-76.53516, 37.41929], "km": 0.3, "src": "openaddresses-va", "county": "Gloucester"}
+{"q": "16774 Mill Station Way, Dumfries", "cat": "address", "at": [-77.32971, 38.58621], "km": 0.3, "src": "openaddresses-va", "county": "Prince William"}
+{"q": "280 park ave norfolk va 23510", "cat": "address-typed", "at": [-76.2762, 36.84369], "km": 0.3, "src": "openaddresses-va", "county": "Norfolk"}
+{"q": "20830 Medix Run Pl", "cat": "address-street-only", "at": [-77.4674, 39.03932], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun", "top": 5}
+{"q": "965 Star Crest Dr, Harrisonburg, VA 22802, USA", "cat": "address-google", "at": [-78.84901, 38.44745], "km": 0.3, "src": "openaddresses-va", "county": "Harrisonburg"}
+{"q": "3901 Pleasant Ave, Norfolk", "cat": "address", "at": [-76.19533, 36.92888], "km": 0.3, "src": "openaddresses-va", "county": "Norfolk"}
+{"q": "6321 cherrydale dr eastville va 23347", "cat": "address-typed", "at": [-75.92526, 37.36743], "km": 0.3, "src": "openaddresses-va", "county": "Northampton"}
+{"q": "12600 Jefferson Ave", "cat": "address-street-only", "at": [-76.51445, 37.13233], "km": 0.3, "src": "openaddresses-va", "county": "Newport News", "top": 5}
+{"q": "1521 Heritage Hill Cir, Henrico, VA 23238, USA", "cat": "address-google", "at": [-77.59072, 37.60839], "km": 0.3, "src": "openaddresses-va", "county": "Henrico"}
+{"q": "4810 Calloway St, Montgomery County", "cat": "address", "at": [-80.22687, 37.21554], "km": 0.3, "src": "openaddresses-va", "county": "Montgomery"}
+{"q": "14602 tazewell ct woodbridge va 22191", "cat": "address-typed", "at": [-77.28101, 38.63476], "km": 0.3, "src": "openaddresses-va", "county": "Prince William"}
+{"q": "2425-210 George Mason Dr", "cat": "address-street-only", "at": [-76.0596, 36.74986], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach", "top": 5}
+{"q": "1394 Lyle Thomas Rd, Concord, VA 24538, USA", "cat": "address-google", "at": [-78.94605, 37.39687], "km": 0.3, "src": "openaddresses-va", "county": "Appomattox"}
+{"q": "821D 15th 1/2 St, Virginia Beach", "cat": "address", "at": [-75.98588, 36.84201], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "14866 n scenic hwy rocky gap va 24366", "cat": "address-typed", "at": [-81.11983, 37.26663], "km": 0.3, "src": "openaddresses-va", "county": "Bland"}
+{"q": "2494 Kenner Ln", "cat": "address-street-only", "at": [-77.6184, 38.53319], "km": 0.3, "src": "openaddresses-va", "county": "Fauquier", "top": 5}
+{"q": "11 Terry Ct, Collinsville, VA 24078, USA", "cat": "address-google", "at": [-79.90939, 36.729], "km": 0.3, "src": "openaddresses-va", "county": "Henry"}
+{"q": "200 Kentuck Rd, Danville", "cat": "address", "at": [-79.33732, 36.59025], "km": 0.3, "src": "openaddresses-va", "county": "Danville"}
+{"q": "1812 dupree st nw roanoke va 24012", "cat": "address-typed", "at": [-79.9426, 37.28736], "km": 0.3, "src": "openaddresses-va", "county": "Roanoke"}
+{"q": "8105 Wyntrebrooke Ct", "cat": "address-street-only", "at": [-77.54422, 37.45674], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield", "top": 5}
+{"q": "8571 Shannon Rd, Richmond, VA 23236, USA", "cat": "address-google", "at": [-77.55315, 37.48912], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "134 Hamilton Ln, Max Meadows", "cat": "address", "at": [-80.90834, 36.96511], "km": 0.3, "src": "openaddresses-va", "county": "Wythe"}
+{"q": "1254 river rd dugspur va 24325", "cat": "address-typed", "at": [-80.6278, 36.74713], "km": 0.3, "src": "openaddresses-va", "county": "Carroll"}
+{"q": "1707 Birch Trail Cir", "cat": "address-street-only", "at": [-76.22534, 36.78666], "km": 0.3, "src": "openaddresses-va", "county": "Chesapeake", "top": 5}
+{"q": "3039 Marys Way Ln, Roanoke, VA 24014, USA", "cat": "address-google", "at": [-79.88581, 37.2381], "km": 0.3, "src": "openaddresses-va", "county": "Roanoke"}
+{"q": "6250 Woodruff Springs Way, Haymarket", "cat": "address", "at": [-77.64297, 38.82327], "km": 0.3, "src": "openaddresses-va", "county": "Prince William"}
+{"q": "108 wild rose cir winchester va 22602", "cat": "address-typed", "at": [-78.1422, 39.17733], "km": 0.3, "src": "openaddresses-va", "county": "Frederick"}
+{"q": "503 Pagan Road", "cat": "address-street-only", "at": [-76.60822, 36.99295], "km": 0.3, "src": "openaddresses-va", "county": "Isle Of Wight", "top": 5}
+{"q": "22513 Verde Gate Ter, Ashburn, VA 20148, USA", "cat": "address-google", "at": [-77.53455, 38.99024], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "709 Weedon St, Fredericksburg", "cat": "address", "at": [-77.46496, 38.2973], "km": 0.3, "src": "openaddresses-va", "county": "Fredericksburg"}
+{"q": "8404 northwalk dr roanoke va 24019", "cat": "address-typed", "at": [-79.97987, 37.34937], "km": 0.3, "src": "openaddresses-va", "county": "Roanoke"}
+{"q": "641 Piney Rd", "cat": "address-street-only", "at": [-79.45678, 36.91789], "km": 0.3, "src": "openaddresses-va", "county": "Pittsylvania", "top": 5}
+{"q": "11004 Cook Town Rd, Bridgewater, VA 22812, USA", "cat": "address-google", "at": [-79.09608, 38.43328], "km": 0.3, "src": "openaddresses-va", "county": "Rockingham"}
+{"q": "6730 Hickory Ridge Rd, Spotsylvania", "cat": "address", "at": [-77.56302, 38.17531], "km": 0.3, "src": "openaddresses-va", "county": "Spotsylvania"}
+{"q": "1460 anne burras ave hampton va 23665", "cat": "address-typed", "at": [-76.43358, 37.09692], "km": 0.3, "src": "openaddresses-va", "county": "York"}
+{"q": "2513 Pringle Dr", "cat": "address-street-only", "at": [-76.25343, 36.81941], "km": 0.3, "src": "openaddresses-va", "county": "Chesapeake", "top": 5}
+{"q": "505 Orchard Ave, Rocky Mount, VA 24151, USA", "cat": "address-google", "at": [-79.88532, 36.98812], "km": 0.3, "src": "openaddresses-va", "county": "Franklin"}
+{"q": "127 E Evans St, Norfolk", "cat": "address", "at": [-76.26219, 36.93486], "km": 0.3, "src": "openaddresses-va", "county": "Norfolk"}
+{"q": "1442 leckford dr chesapeake va 23320", "cat": "address-typed", "at": [-76.20741, 36.76718], "km": 0.3, "src": "openaddresses-va", "county": "Chesapeake"}
+{"q": "3250 Ocoonita Rd", "cat": "address-street-only", "at": [-83.15164, 36.7342], "km": 0.3, "src": "openaddresses-va", "county": "Lee", "top": 5}
+{"q": "232 Cassino Rd, Fort Gregg-Adams, VA 23801, USA", "cat": "address-google", "at": [-77.32007, 37.22878], "km": 0.3, "src": "openaddresses-va", "county": "Prince George"}
+{"q": "141 Crosskeys Way, Waynesboro", "cat": "address", "at": [-78.89558, 38.08597], "km": 0.3, "src": "openaddresses-va", "county": "Waynesboro"}
+{"q": "155 shadow hill ln bristol va 24201", "cat": "address-typed", "at": [-82.11514, 36.62969], "km": 0.3, "src": "openaddresses-va", "county": "Bristol"}
+{"q": "778 Meherrin Rd", "cat": "address-street-only", "at": [-78.37417, 37.11581], "km": 0.3, "src": "openaddresses-va", "county": "Prince Edward", "top": 5}
+{"q": "1228 Bethel Breeze Ln, Elkton, VA 22827, USA", "cat": "address-google", "at": [-78.64509, 38.42247], "km": 0.3, "src": "openaddresses-va", "county": "Rockingham"}
+{"q": "2357 N Wolfsnare Dr, Virginia Beach", "cat": "address", "at": [-76.05182, 36.8587], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "376 ridge rd collinsville va 24078", "cat": "address-typed", "at": [-79.92572, 36.72419], "km": 0.3, "src": "openaddresses-va", "county": "Henry"}
+{"q": "3939 Bournemouth Bnd", "cat": "address-street-only", "at": [-76.77858, 37.38927], "km": 0.3, "src": "openaddresses-va", "county": "James City", "top": 5}
+{"q": "168 Two Oaks Ln, Laneview, VA 22504, USA", "cat": "address-google", "at": [-76.73068, 37.76744], "km": 0.3, "src": "openaddresses-va", "county": "Essex"}
+{"q": "801 Wise St, Lynchburg", "cat": "address", "at": [-79.15328, 37.40981], "km": 0.3, "src": "openaddresses-va", "county": "Lynchburg"}
+{"q": "1826 bowman towne ct reston va 20190", "cat": "address-typed", "at": [-77.36147, 38.96231], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "9255 Cerulean Pl", "cat": "address-street-only", "at": [-77.67955, 37.62247], "km": 0.3, "src": "openaddresses-va", "county": "Goochland", "top": 5}
+{"q": "904 79th St, Newport News, VA 23605, USA", "cat": "address-google", "at": [-76.43474, 37.01985], "km": 0.3, "src": "openaddresses-va", "county": "Newport News"}
+{"q": "229 Hallock Dr, Abingdon", "cat": "address", "at": [-81.9928, 36.69703], "km": 0.3, "src": "openaddresses-va", "county": "Washington"}
+{"q": "12042 north shore dr reston va 20190", "cat": "address-typed", "at": [-77.33239, 38.9592], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "2008 Old Stage Rd", "cat": "address-street-only", "at": [-77.0656, 38.7288], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax", "top": 5}
+{"q": "5417 Commonwealth Centre Pkwy, Midlothian, VA 23112, USA", "cat": "address-google", "at": [-77.62484, 37.41564], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "1407 Wise Ave Se, Roanoke", "cat": "address", "at": [-79.92357, 37.2764], "km": 0.3, "src": "openaddresses-va", "county": "Roanoke"}
+{"q": "15099 gaines mill cir haymarket va 20169", "cat": "address-typed", "at": [-77.63168, 38.84236], "km": 0.3, "src": "openaddresses-va", "county": "Prince William"}
+{"q": "33003 Vernon Rd", "cat": "address-street-only", "at": [-75.49999, 37.93599], "km": 0.3, "src": "openaddresses-va", "county": "Accomack", "top": 5}
+{"q": "3545 White Oak Dr, Harrisonburg, VA 22801, USA", "cat": "address-google", "at": [-78.92757, 38.44467], "km": 0.3, "src": "openaddresses-va", "county": "Rockingham"}
+{"q": "1509 Seward Dr, Hampton", "cat": "address", "at": [-76.31769, 37.0497], "km": 0.3, "src": "openaddresses-va", "county": "Hampton"}
+{"q": "2244 long ridge rd chesapeake va 23322", "cat": "address-typed", "at": [-76.16675, 36.62908], "km": 0.3, "src": "openaddresses-va", "county": "Chesapeake"}
+{"q": "4646 Slate River Mill Rd", "cat": "address-street-only", "at": [-78.52509, 37.58914], "km": 0.3, "src": "openaddresses-va", "county": "Buckingham", "top": 5}
+{"q": "15841 Highlands Pkwy, Whitetop, VA 24292, USA", "cat": "address-google", "at": [-81.59423, 36.61451], "km": 0.3, "src": "openaddresses-va", "county": "Grayson"}
+{"q": "15309 Cutler Creek Way, Haymarket", "cat": "address", "at": [-77.64375, 38.86226], "km": 0.3, "src": "openaddresses-va", "county": "Prince William"}
+{"q": "262 mattox ave colonial beach va 22443", "cat": "address-typed", "at": [-76.98504, 38.2007], "km": 0.3, "src": "openaddresses-va", "county": "Westmoreland"}
+{"q": "5315 Providence Church Rd", "cat": "address-street-only", "at": [-79.92275, 36.90455], "km": 0.3, "src": "openaddresses-va", "county": "Franklin", "top": 5}
+{"q": "15929 Paint Bank Rd, Paint Bank, VA 24131, USA", "cat": "address-google", "at": [-80.25945, 37.5673], "km": 0.3, "src": "openaddresses-va", "county": "Craig"}
+{"q": "21370 Smith Switch Rd, Ashburn", "cat": "address", "at": [-77.46289, 39.02402], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "355 gate city hwy bristol va 24201", "cat": "address-typed", "at": [-82.21427, 36.59829], "km": 0.3, "src": "openaddresses-va", "county": "Bristol"}
+{"q": "14112 Banner Mountain Rd", "cat": "address-street-only", "at": [-82.3985, 36.96189], "km": 0.3, "src": "openaddresses-va", "county": "Wise", "top": 5}
+{"q": "345 John Adams Dr Nw, Christiansburg, VA 24073, USA", "cat": "address-google", "at": [-80.43506, 37.16864], "km": 0.3, "src": "openaddresses-va", "county": "Montgomery"}
+{"q": "905 Sioux Ct Se, Vienna", "cat": "address", "at": [-77.24958, 38.89759], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "4617 wistar creek dr henrico va 23228", "cat": "address-typed", "at": [-77.51823, 37.6206], "km": 0.3, "src": "openaddresses-va", "county": "Henrico"}
+{"q": "12519 Wescott Way", "cat": "address-street-only", "at": [-77.62164, 37.42358], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield", "top": 5}
+{"q": "11053 Hisers Ln, Broadway, VA 22815, USA", "cat": "address-google", "at": [-78.84986, 38.59936], "km": 0.3, "src": "openaddresses-va", "county": "Rockingham"}
+{"q": "1703 Dalewood Pl, McLean", "cat": "address", "at": [-77.16975, 38.92215], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "1112 chesslawn cir e chesapeake va 23320", "cat": "address-typed", "at": [-76.24719, 36.76229], "km": 0.3, "src": "openaddresses-va", "county": "Chesapeake"}
+{"q": "7219 Churchill Rd", "cat": "address-street-only", "at": [-77.19571, 38.94621], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax", "top": 5}
+{"q": "113 Beaton Dr, Portsmouth, VA 23701, USA", "cat": "address-google", "at": [-76.36995, 36.8244], "km": 0.3, "src": "openaddresses-va", "county": "Portsmouth"}
+{"q": "3509 Galberry Rd, Chesapeake", "cat": "address", "at": [-76.3644, 36.76887], "km": 0.3, "src": "openaddresses-va", "county": "Chesapeake"}
+{"q": "203 hallwood dr evington va 24550", "cat": "address-typed", "at": [-79.22763, 37.22689], "km": 0.3, "src": "openaddresses-va", "county": "Campbell"}
+{"q": "171 Gulf St", "cat": "address-street-only", "at": [-81.35097, 37.21299], "km": 0.3, "src": "openaddresses-va", "county": "Tazewell", "top": 5}
+{"q": "12909 W James Anderson Hwy, Buckingham, VA 23921, USA", "cat": "address-google", "at": [-78.55879, 37.55004], "km": 0.3, "src": "openaddresses-va", "county": "Buckingham"}
+{"q": "210 Laskin Rd, Virginia Beach", "cat": "address", "at": [-75.97911, 36.85952], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "113 kingtown rd shacklefords va 23156", "cat": "address-typed", "at": [-76.66864, 37.49137], "km": 0.3, "src": "openaddresses-va", "county": "King And Queen"}
+{"q": "5 Laguna Rd", "cat": "address-street-only", "at": [-78.31638, 37.91257], "km": 0.3, "src": "openaddresses-va", "county": "Fluvanna", "top": 5}
+{"q": "23210 Manitoba Ct, Ashburn, VA 20148, USA", "cat": "address-google", "at": [-77.53361, 38.97502], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "7705 Random Run Ln, Falls Church", "cat": "address", "at": [-77.21064, 38.87313], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "1556 carolina rd suffolk va 23434", "cat": "address-typed", "at": [-76.6129, 36.67785], "km": 0.3, "src": "openaddresses-va", "county": "Suffolk"}
+{"q": "8681 Bent Arrow Ct", "cat": "address-street-only", "at": [-77.24372, 38.73723], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax", "top": 5}
+{"q": "6002 Pilgrims Rest Road, Apt BLDG, Broad Run, VA 20137, USA", "cat": "address-google", "at": [-77.71283, 38.7917], "km": 0.3, "src": "openaddresses-va", "county": "Fauquier"}
+{"q": "5510 Ridgeton Hill Ct, Fairfax", "cat": "address", "at": [-77.29384, 38.80205], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "2653 helmsman ln woodbridge va 22191", "cat": "address-typed", "at": [-77.29238, 38.59794], "km": 0.3, "src": "openaddresses-va", "county": "Prince William"}
+{"q": "505 Wakefield Dr", "cat": "address-street-only", "at": [-77.76186, 38.34578], "km": 0.3, "src": "openaddresses-va", "county": "Orange", "top": 5}
+{"q": "333-201 Overlook Ct, Virginia Beach, VA 23454, USA", "cat": "address-google", "at": [-76.05758, 36.84331], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "90 Shoosmith Rd, Locust Grove", "cat": "address", "at": [-77.75306, 38.35146], "km": 0.3, "src": "openaddresses-va", "county": "Orange"}
+{"q": "14395 chalfont dr haymarket va 20169", "cat": "address-typed", "at": [-77.61887, 38.82548], "km": 0.3, "src": "openaddresses-va", "county": "Prince William"}
+{"q": "8281 Private Ln", "cat": "address-street-only", "at": [-77.23063, 38.81867], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax", "top": 5}
+{"q": "17720 Branders Bridge Rd, Colonial Heights, VA 23834, USA", "cat": "address-google", "at": [-77.4326, 37.2767], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "8757 Charity Lane, Catlett", "cat": "address", "at": [-77.61524, 38.66688], "km": 0.3, "src": "openaddresses-va", "county": "Fauquier"}
+{"q": "1604 stoney creek dr charlottesville va 22902", "cat": "address-typed", "at": [-78.51278, 37.99238], "km": 0.3, "src": "openaddresses-va", "county": "Albemarle"}
+{"q": "408 Rock Creek Ct", "cat": "address-street-only", "at": [-76.47486, 37.11992], "km": 0.3, "src": "openaddresses-va", "county": "York", "top": 5}
+{"q": "4609 Cross Point Ct, Prince George, VA 23875, USA", "cat": "address-google", "at": [-77.3213, 37.21214], "km": 0.3, "src": "openaddresses-va", "county": "Prince George"}
+{"q": "11009 Whitepine Dr, Hopewell", "cat": "address", "at": [-77.20949, 37.29334], "km": 0.3, "src": "openaddresses-va", "county": "Prince George"}
+{"q": "20700 southwind ter ashburn va 20147", "cat": "address-typed", "at": [-77.50576, 39.04417], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "964 Anna St", "cat": "address-street-only", "at": [-76.22908, 36.85467], "km": 0.3, "src": "openaddresses-va", "county": "Norfolk", "top": 5}
+{"q": "14201 Broad Oaks Ct, Midlothian, VA 23112, USA", "cat": "address-google", "at": [-77.66878, 37.44343], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "9000 Cannon Ridge Dr, Manassas", "cat": "address", "at": [-77.4681, 38.77175], "km": 0.3, "src": "openaddresses-va", "county": "Manassas"}
+{"q": "8935 victoria rd springfield va 22151", "cat": "address-typed", "at": [-77.25107, 38.80485], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "969 Narrow Passage Rd", "cat": "address-street-only", "at": [-78.87758, 37.26123], "km": 0.3, "src": "openaddresses-va", "county": "Appomattox", "top": 5}
+{"q": "12654 Staffordshire St, Midlothian, VA 23113, USA", "cat": "address-google", "at": [-77.6382, 37.50909], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "1822 Pocahontas St, Lynchburg", "cat": "address", "at": [-79.14089, 37.38936], "km": 0.3, "src": "openaddresses-va", "county": "Lynchburg"}
+{"q": "4776 parkman ct annandale va 22003", "cat": "address-typed", "at": [-77.21801, 38.822], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "4912 Chippoke Rd", "cat": "address-street-only", "at": [-77.46487, 37.36692], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield", "top": 5}
+{"q": "4632 Buckhorn Rdg, Fairfax, VA 22030, USA", "cat": "address-google", "at": [-77.36303, 38.8493], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "839 W Washington St, Henrico", "cat": "address", "at": [-77.33188, 37.55827], "km": 0.3, "src": "openaddresses-va", "county": "Henrico"}
+{"q": "193 blue knob rd martinsville va 24112", "cat": "address-typed", "at": [-79.76648, 36.7366], "km": 0.3, "src": "openaddresses-va", "county": "Henry"}
+{"q": "27147 Redwood Rd", "cat": "address-street-only", "at": [-75.7434, 37.67189], "km": 0.3, "src": "openaddresses-va", "county": "Accomack", "top": 5}
+{"q": "9331 Ashwood Ct, Toano, VA 23168, USA", "cat": "address-google", "at": [-76.80902, 37.42006], "km": 0.3, "src": "openaddresses-va", "county": "James City"}
+{"q": "916 McBryde Dr, Blacksburg", "cat": "address", "at": [-80.42978, 37.23966], "km": 0.3, "src": "openaddresses-va", "county": "Montgomery"}
+{"q": "1901 main st sw roanoke va 24015", "cat": "address-typed", "at": [-79.96591, 37.25847], "km": 0.3, "src": "openaddresses-va", "county": "Roanoke"}
+{"q": "22916 North Brown Sq", "cat": "address-street-only", "at": [-77.51588, 38.983], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun", "top": 5}
+{"q": "114 E Royce Dr, Chesapeake, VA 23322, USA", "cat": "address-google", "at": [-76.23675, 36.6991], "km": 0.3, "src": "openaddresses-va", "county": "Chesapeake"}
+{"q": "132 William Richmond, Williamsburg", "cat": "address", "at": [-76.69328, 37.23264], "km": 0.3, "src": "openaddresses-va", "county": "James City"}
+{"q": "20614 coppersmith dr ashburn va 20147", "cat": "address-typed", "at": [-77.4985, 39.04647], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "690 Sheffey Town Rd", "cat": "address-street-only", "at": [-81.04572, 36.86509], "km": 0.3, "src": "openaddresses-va", "county": "Wythe", "top": 5}
+{"q": "13530 Marsh Elder Ct, Chesterfield, VA 23838, USA", "cat": "address-google", "at": [-77.65615, 37.28527], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "1061 Dubose Dr, Norfolk", "cat": "address", "at": [-76.26164, 36.85261], "km": 0.3, "src": "openaddresses-va", "county": "Norfolk"}
+{"q": "933 sugar tree ct chesapeake va 23320", "cat": "address-typed", "at": [-76.22496, 36.77074], "km": 0.3, "src": "openaddresses-va", "county": "Chesapeake"}
+{"q": "605 Confederate Dr", "cat": "address-street-only", "at": [-77.77843, 38.31629], "km": 0.3, "src": "openaddresses-va", "county": "Orange", "top": 5}
+{"q": "1458 Bremerton Ln, Keswick, VA 22947, USA", "cat": "address-google", "at": [-78.37919, 37.99415], "km": 0.3, "src": "openaddresses-va", "county": "Albemarle"}
+{"q": "7281 Sarah Ln, Hiwassee", "cat": "address", "at": [-80.59198, 37.00832], "km": 0.3, "src": "openaddresses-va", "county": "Pulaski"}
+{"q": "4544-1218 columbus st virginia beach va 23462", "cat": "address-typed", "at": [-76.13331, 36.84122], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "231 Fair Lady Rd", "cat": "address-street-only", "at": [-76.05181, 36.83511], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach", "top": 5}
+{"q": "7002 Zimme Rd, Williamsburg, VA 23188, USA", "cat": "address-google", "at": [-76.78823, 37.40913], "km": 0.3, "src": "openaddresses-va", "county": "James City"}
+{"q": "270 N 22nd St, Wytheville", "cat": "address", "at": [-81.09536, 36.94327], "km": 0.3, "src": "openaddresses-va", "county": "Wythe"}
+{"q": "21746 marigold cir sterling va 20164", "cat": "address-typed", "at": [-77.38227, 39.01397], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "43594 Blacksmith Sq", "cat": "address-street-only", "at": [-77.49623, 39.03465], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun", "top": 5}
+{"q": "1116 Powhatan St, Alexandria, VA 22314, USA", "cat": "address-google", "at": [-77.04722, 38.81735], "km": 0.3, "src": "openaddresses-va", "county": "Alexandria"}
+{"q": "970 Dispatch Rd, Quinton", "cat": "address", "at": [-77.21904, 37.54573], "km": 0.3, "src": "openaddresses-va", "county": "New Kent"}
+{"q": "5500 sequoia farms dr centreville va 20120", "cat": "address-typed", "at": [-77.4424, 38.85549], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "7639 Plantation Rd", "cat": "address-street-only", "at": [-76.64923, 37.42719], "km": 0.3, "src": "openaddresses-va", "county": "Gloucester", "top": 5}
+{"q": "4025 Thornton Ct, Annandale, VA 22003, USA", "cat": "address-google", "at": [-77.19435, 38.83604], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "24611 Durindal Ter, Sterling", "cat": "address", "at": [-77.52783, 38.93694], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "1901 leaflin ln culpeper va 22701", "cat": "address-typed", "at": [-78.00118, 38.45623], "km": 0.3, "src": "openaddresses-va", "county": "Culpeper"}
+{"q": "20671 Muddy Harbour Sq", "cat": "address-street-only", "at": [-77.3509, 39.0435], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun", "top": 5}
+{"q": "105 Water Way, Hampton, VA 23666, USA", "cat": "address-google", "at": [-76.40085, 37.05062], "km": 0.3, "src": "openaddresses-va", "county": "Hampton"}
+{"q": "13642 Duxton Dr, Chester", "cat": "address", "at": [-77.42202, 37.33214], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "399 abby ln howardsville va 24562", "cat": "address-typed", "at": [-78.65817, 37.69805], "km": 0.3, "src": "openaddresses-va", "county": "Nelson"}
+{"q": "114 College Ave", "cat": "address-street-only", "at": [-77.47837, 37.76033], "km": 0.3, "src": "openaddresses-va", "county": "Hanover", "top": 5}
+{"q": "5101 Hearthstone Rd Nw, Roanoke, VA 24012, USA", "cat": "address-google", "at": [-79.95609, 37.31913], "km": 0.3, "src": "openaddresses-va", "county": "Roanoke"}
+{"q": "9576 Cobbler Vista Ln, Marshall", "cat": "address", "at": [-77.9148, 38.84146], "km": 0.3, "src": "openaddresses-va", "county": "Fauquier"}
+{"q": "9457 hospital ave nassawadox va 23413", "cat": "address-typed", "at": [-75.86519, 37.4738], "km": 0.3, "src": "openaddresses-va", "county": "Northampton"}
+{"q": "514 Druid Ave", "cat": "address-street-only", "at": [-78.48405, 38.02071], "km": 0.3, "src": "openaddresses-va", "county": "Charlottesville", "top": 5}
+{"q": "2020 Old Route 60 W, Toano, VA 23168, USA", "cat": "address-google", "at": [-76.83987, 37.4084], "km": 0.3, "src": "openaddresses-va", "county": "James City"}
+{"q": "234 Floyd Ave, Richlands", "cat": "address", "at": [-81.80775, 37.09607], "km": 0.3, "src": "openaddresses-va", "county": "Tazewell"}
+{"q": "2401 walhala dr richmond va 23236", "cat": "address-typed", "at": [-77.5637, 37.46305], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "4424 Majestic Ln", "cat": "address-street-only", "at": [-77.40675, 38.87203], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax", "top": 5}
+{"q": "134 Findley Sq, Hampton, VA 23666, USA", "cat": "address-google", "at": [-76.37466, 37.03549], "km": 0.3, "src": "openaddresses-va", "county": "Hampton"}
+{"q": "42848 Bittner Sq, Ashburn", "cat": "address", "at": [-77.51963, 39.00135], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "1801 gravel ridge dr covington va 24426", "cat": "address-typed", "at": [-80.20546, 37.66987], "km": 0.3, "src": "openaddresses-va", "county": "Alleghany"}
+{"q": "6228 Glebe Way", "cat": "address-street-only", "at": [-78.12637, 38.48572], "km": 0.3, "src": "openaddresses-va", "county": "Culpeper", "top": 5}
+{"q": "7402 Willow Crossing Ter, Henrico, VA 23228, USA", "cat": "address-google", "at": [-77.51795, 37.62437], "km": 0.3, "src": "openaddresses-va", "county": "Henrico"}
+{"q": "1004 Darlington Ct, Suffolk", "cat": "address", "at": [-76.65116, 36.71445], "km": 0.3, "src": "openaddresses-va", "county": "Suffolk"}
+{"q": "24751 arapahoe basin pl aldie va 20105", "cat": "address-typed", "at": [-77.59642, 38.93301], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "3105 Honeywood Ln", "cat": "address-street-only", "at": [-79.98192, 37.2326], "km": 0.3, "src": "openaddresses-va", "county": "Roanoke", "top": 5}
+{"q": "24 E Pall Mall St, Winchester, VA 22601, USA", "cat": "address-google", "at": [-78.16719, 39.17739], "km": 0.3, "src": "openaddresses-va", "county": "Winchester"}
+{"q": "184 Mancha Ave, Claremont", "cat": "address", "at": [-76.96309, 37.22774], "km": 0.3, "src": "openaddresses-va", "county": "Surry"}
+{"q": "2258 valley ave winchester va 22601", "cat": "address-typed", "at": [-78.18333, 39.16008], "km": 0.3, "src": "openaddresses-va", "county": "Winchester"}
+{"q": "362 Old Hollow Road", "cat": "address-street-only", "at": [-78.24098, 38.67494], "km": 0.3, "src": "openaddresses-va", "county": "Rappahannock", "top": 5}
+{"q": "45800 Evening Way, Sterling, VA 20164, USA", "cat": "address-google", "at": [-77.4155, 39.00983], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "7215 Norwood Pond Ct, Midlothian", "cat": "address", "at": [-77.66677, 37.40114], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "24220 east point rd onancock va 23417", "cat": "address-typed", "at": [-75.81606, 37.71165], "km": 0.3, "src": "openaddresses-va", "county": "Accomack"}
+{"q": "3800 Old Shell Rd", "cat": "address-street-only", "at": [-76.10206, 36.88032], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach", "top": 5}
+{"q": "12328 Blands Farm Rd, Saluda, VA 23149, USA", "cat": "address-google", "at": [-76.64088, 37.55349], "km": 0.3, "src": "openaddresses-va", "county": "Gloucester"}
+{"q": "1136 Magdolna Dr, Chesapeake", "cat": "address", "at": [-76.2498, 36.68551], "km": 0.3, "src": "openaddresses-va", "county": "Chesapeake"}
+{"q": "2352 waters mill cir richmond va 23235", "cat": "address-typed", "at": [-77.56743, 37.52334], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "8507 Pine St", "cat": "address-street-only", "at": [-82.6, 37.12329], "km": 0.3, "src": "openaddresses-va", "county": "Wise", "top": 5}
+{"q": "235 Oak Tree Ln, Wirtz, VA 24184, USA", "cat": "address-google", "at": [-79.87234, 37.08488], "km": 0.3, "src": "openaddresses-va", "county": "Franklin"}
+{"q": "331 Alleghany Ave, Lynchburg", "cat": "address", "at": [-79.17281, 37.40321], "km": 0.3, "src": "openaddresses-va", "county": "Lynchburg"}
+{"q": "43265 katie leigh ct ashburn va 20147", "cat": "address-typed", "at": [-77.50461, 39.06623], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "12 Classic Cv", "cat": "address-street-only", "at": [-76.34284, 37.06465], "km": 0.3, "src": "openaddresses-va", "county": "Hampton", "top": 5}
+{"q": "6730 Gateline Dr, Richmond, VA 23234, USA", "cat": "address-google", "at": [-77.48467, 37.42631], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "309 Killarney Ct, Lynchburg", "cat": "address", "at": [-79.21029, 37.39213], "km": 0.3, "src": "openaddresses-va", "county": "Lynchburg"}
+{"q": "73 melody st rosedale va 24280", "cat": "address-typed", "at": [-81.91789, 36.96468], "km": 0.3, "src": "openaddresses-va", "county": "Russell"}
+{"q": "8289 Bay Front Ln", "cat": "address-street-only", "at": [-75.40179, 37.90619], "km": 0.3, "src": "openaddresses-va", "county": "Accomack", "top": 5}
+{"q": "971 Summit Ave, Harrisonburg, VA 22802, USA", "cat": "address-google", "at": [-78.88477, 38.4663], "km": 0.3, "src": "openaddresses-va", "county": "Harrisonburg"}
+{"q": "1608 Chase Arbor Cmn, Virginia Beach", "cat": "address", "at": [-76.12531, 36.81549], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "10455 woodlands church rd linville va 22834", "cat": "address-typed", "at": [-78.8542, 38.57117], "km": 0.3, "src": "openaddresses-va", "county": "Rockingham"}
+{"q": "908 Riverbend Rd", "cat": "address-street-only", "at": [-76.0873, 36.80912], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach", "top": 5}
+{"q": "404 W Atlantic St, Emporia, VA 23847, USA", "cat": "address-google", "at": [-77.54312, 36.699], "km": 0.3, "src": "openaddresses-va", "county": "Emporia"}
+{"q": "1712 Fairleigh Ct Ne, Leesburg", "cat": "address", "at": [-77.53256, 39.12249], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "7608 riverwatch dr gloucester va 23061", "cat": "address-typed", "at": [-76.48699, 37.51943], "km": 0.3, "src": "openaddresses-va", "county": "Gloucester"}
+{"q": "76 Villa Cir", "cat": "address-street-only", "at": [-78.31115, 37.90001], "km": 0.3, "src": "openaddresses-va", "county": "Fluvanna", "top": 5}
+{"q": "3208 Allness Ln, Herndon, VA 20171, USA", "cat": "address-google", "at": [-77.41774, 38.91492], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "485-113 S Independence Blvd, Virginia Beach", "cat": "address", "at": [-76.13258, 36.82654], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "3905 lakeview pkwy locust grove va 22508", "cat": "address-typed", "at": [-77.75677, 38.33079], "km": 0.3, "src": "openaddresses-va", "county": "Orange"}
+{"q": "14813 Darbydale Ave", "cat": "address-street-only", "at": [-77.34368, 38.63632], "km": 0.3, "src": "openaddresses-va", "county": "Prince William", "top": 5}
+{"q": "1216 University City Blvd, Apt C35, Blacksburg, VA 24060, USA", "cat": "address-google", "at": [-80.43367, 37.24142], "km": 0.3, "src": "openaddresses-va", "county": "Montgomery"}
+{"q": "380 E Olney Rd, Norfolk", "cat": "address", "at": [-76.28427, 36.85616], "km": 0.3, "src": "openaddresses-va", "county": "Norfolk"}
+{"q": "1764 jenkins neck rd hayes va 23072", "cat": "address-typed", "at": [-76.40301, 37.2654], "km": 0.3, "src": "openaddresses-va", "county": "Gloucester"}
+{"q": "1101 Fort Sumter Ct", "cat": "address-street-only", "at": [-76.07353, 36.8023], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach", "top": 5}
+{"q": "300 Bypass Rd, Williamsburg, VA 23185, USA", "cat": "address-google", "at": [-76.71379, 37.28382], "km": 0.3, "src": "openaddresses-va", "county": "York"}
+{"q": "134 Templeton St, Appalachia", "cat": "address", "at": [-82.77868, 36.90357], "km": 0.3, "src": "openaddresses-va", "county": "Wise"}
+{"q": "13870 langstone dr woodbridge va 22193", "cat": "address-typed", "at": [-77.36004, 38.65271], "km": 0.3, "src": "openaddresses-va", "county": "Prince William"}
+{"q": "37334 Golf Cart Rd", "cat": "address-street-only", "at": [-75.41824, 37.99262], "km": 0.3, "src": "openaddresses-va", "county": "Accomack", "top": 5}
+{"q": "1508 Telegraph Rd, Gretna, VA 24557, USA", "cat": "address-google", "at": [-79.26594, 36.95432], "km": 0.3, "src": "openaddresses-va", "county": "Pittsylvania"}
+{"q": "26 Candlelight Ln, Portsmouth", "cat": "address", "at": [-76.36071, 36.8638], "km": 0.3, "src": "openaddresses-va", "county": "Portsmouth"}
+{"q": "2230 electric rd roanoke va 24018", "cat": "address-typed", "at": [-80.02737, 37.24308], "km": 0.3, "src": "openaddresses-va", "county": "Roanoke"}
+{"q": "350 Shannon Leigh Dr", "cat": "address-street-only", "at": [-76.92563, 37.90886], "km": 0.3, "src": "openaddresses-va", "county": "Essex", "top": 5}
+{"q": "36 Villa Ave, Gordonsville, VA 22942, USA", "cat": "address-google", "at": [-78.20678, 37.99087], "km": 0.3, "src": "openaddresses-va", "county": "Louisa"}
+{"q": "714 Rutherford St, Hampton", "cat": "address", "at": [-76.37229, 37.01887], "km": 0.3, "src": "openaddresses-va", "county": "Hampton"}
+{"q": "207-303 29th st virginia beach va 23451", "cat": "address-typed", "at": [-75.97847, 36.85756], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "9606 St Regis Ct", "cat": "address-street-only", "at": [-77.56917, 37.45732], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield", "top": 5}
+{"q": "16474 Holland Ct, Eastville, VA 23347, USA", "cat": "address-google", "at": [-75.9432, 37.35077], "km": 0.3, "src": "openaddresses-va", "county": "Northampton"}
+{"q": "4818 Old Brook Rd, Richmond", "cat": "address", "at": [-77.44895, 37.59942], "km": 0.3, "src": "openaddresses-va", "county": "Richmond"}
+{"q": "2035 s spotswood trl louisa va 23093", "cat": "address-typed", "at": [-78.09999, 38.07542], "km": 0.3, "src": "openaddresses-va", "county": "Louisa"}
+{"q": "110 Cofer Ct", "cat": "address-street-only", "at": [-76.37973, 37.06531], "km": 0.3, "src": "openaddresses-va", "county": "Hampton", "top": 5}
+{"q": "13201 Gate Post Ct, Midlothian, VA 23112, USA", "cat": "address-google", "at": [-77.64081, 37.42202], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "5070 Brink Rd, Emporia", "cat": "address", "at": [-77.62195, 36.63257], "km": 0.3, "src": "openaddresses-va", "county": "Greensville"}
+{"q": "208 e jefferson st charlottesville va 22902", "cat": "address-typed", "at": [-78.47957, 38.03167], "km": 0.3, "src": "openaddresses-va", "county": "Charlottesville"}
+{"q": "165 Twin Coves Dr", "cat": "address-street-only", "at": [-79.66786, 37.14059], "km": 0.3, "src": "openaddresses-va", "county": "Franklin", "top": 5}
+{"q": "822 Golden Arrow St, Great Falls, VA 22066, USA", "cat": "address-google", "at": [-77.29139, 38.9928], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "1936 Tolbert Ter, Chester", "cat": "address", "at": [-77.40012, 37.3566], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "1001 lynn st sw vienna va 22180", "cat": "address-typed", "at": [-77.25904, 38.88484], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "129 Red Bow Ln", "cat": "address-street-only", "at": [-80.67677, 36.65032], "km": 0.3, "src": "openaddresses-va", "county": "Carroll", "top": 5}
+{"q": "1234 David Ln, Suffolk, VA 23434, USA", "cat": "address-google", "at": [-76.55248, 36.72686], "km": 0.3, "src": "openaddresses-va", "county": "Suffolk"}
+{"q": "6217 Knoll View Pl, Centreville", "cat": "address", "at": [-77.47608, 38.84417], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "4350 chapman mill ct glen allen va 23060", "cat": "address-typed", "at": [-77.59572, 37.65477], "km": 0.3, "src": "openaddresses-va", "county": "Henrico"}
+{"q": "14375 Summer Tree Rd", "cat": "address-street-only", "at": [-77.44238, 38.83003], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax", "top": 5}
+{"q": "610 Mt Cross Rd, Apt E, Danville, VA 24540, USA", "cat": "address-google", "at": [-79.43058, 36.59767], "km": 0.3, "src": "openaddresses-va", "county": "Danville"}
+{"q": "425 Link Rd, Waynesboro", "cat": "address", "at": [-78.88988, 38.08175], "km": 0.3, "src": "openaddresses-va", "county": "Waynesboro"}
+{"q": "3611 w courthouse rd crewe va 23930", "cat": "address-typed", "at": [-78.12105, 37.11202], "km": 0.3, "src": "openaddresses-va", "county": "Nottoway"}
+{"q": "678 Kearsarge Cir", "cat": "address-street-only", "at": [-78.57284, 38.05313], "km": 0.3, "src": "openaddresses-va", "county": "Albemarle", "top": 5}
+{"q": "2420 Kilpatrick Pl, Dumfries, VA 22026, USA", "cat": "address-google", "at": [-77.32645, 38.56167], "km": 0.3, "src": "openaddresses-va", "county": "Prince William"}
+{"q": "8117 Mount Laurel Rd, Clover", "cat": "address", "at": [-78.75307, 36.90247], "km": 0.3, "src": "openaddresses-va", "county": "Halifax"}
+{"q": "2137 s kenmore rd richmond va 23225", "cat": "address-typed", "at": [-77.53736, 37.53162], "km": 0.3, "src": "openaddresses-va", "county": "Richmond"}
+{"q": "6436 Wendys Ln", "cat": "address-street-only", "at": [-77.74619, 38.77326], "km": 0.3, "src": "openaddresses-va", "county": "Fauquier", "top": 5}
+{"q": "5199 Ridgeview Retreat Dr, Chantilly, VA 20151, USA", "cat": "address-google", "at": [-77.45884, 38.87168], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "124 Tate St, Danville", "cat": "address", "at": [-79.38242, 36.61193], "km": 0.3, "src": "openaddresses-va", "county": "Danville"}
+{"q": "1111 cherry st charlottesville va 22902", "cat": "address-typed", "at": [-78.47047, 38.02493], "km": 0.3, "src": "openaddresses-va", "county": "Charlottesville"}
+{"q": "382 Wolfherd Dr", "cat": "address-street-only", "at": [-82.8286, 36.62123], "km": 0.3, "src": "openaddresses-va", "county": "Scott", "top": 5}
+{"q": "4917 Westgrove Rd, Virginia Beach, VA 23455, USA", "cat": "address-google", "at": [-76.14792, 36.86808], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "700D Rolfe Rd, Williamsburg", "cat": "address", "at": [-76.719, 37.26342], "km": 0.3, "src": "openaddresses-va", "county": "Williamsburg"}
+{"q": "2562 tree house dr woodbridge va 22192", "cat": "address-typed", "at": [-77.28847, 38.69807], "km": 0.3, "src": "openaddresses-va", "county": "Prince William"}
+{"q": "1953 Long Green Ln", "cat": "address-street-only", "at": [-76.30955, 37.04193], "km": 0.3, "src": "openaddresses-va", "county": "Hampton", "top": 5}
+{"q": "10742 Big Back Creek Rd, Warm Springs, VA 24484, USA", "cat": "address-google", "at": [-79.7864, 38.21995], "km": 0.3, "src": "openaddresses-va", "county": "Bath"}
+{"q": "2249 Letcher St, Toano", "cat": "address", "at": [-76.79492, 37.42193], "km": 0.3, "src": "openaddresses-va", "county": "James City"}
+{"q": "4101 next level trce midlothian va 23112", "cat": "address-typed", "at": [-77.62081, 37.42472], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "1971 Keswick Mews", "cat": "address-street-only", "at": [-77.27243, 38.6891], "km": 0.3, "src": "openaddresses-va", "county": "Prince William", "top": 5}
+{"q": "489 Seminole Dr, Collinsville, VA 24078, USA", "cat": "address-google", "at": [-79.91835, 36.7378], "km": 0.3, "src": "openaddresses-va", "county": "Henry"}
+{"q": "919 Gardys Ln, Callao", "cat": "address", "at": [-76.60815, 37.99958], "km": 0.3, "src": "openaddresses-va", "county": "Northumberland"}
+{"q": "5000 chappell ridge pl glen allen va 23059", "cat": "address-typed", "at": [-77.57715, 37.68536], "km": 0.3, "src": "openaddresses-va", "county": "Henrico"}
+{"q": "3100-442 Shore Dr", "cat": "address-street-only", "at": [-76.07951, 36.91158], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach", "top": 5}
+{"q": "1621 Randolph Ave, Pulaski, VA 24301, USA", "cat": "address-google", "at": [-80.78581, 37.06287], "km": 0.3, "src": "openaddresses-va", "county": "Pulaski"}
+{"q": "13504 Avonmore Dr, Herndon", "cat": "address", "at": [-77.41501, 38.94818], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "5717 patriot hwy woodford va 22580", "cat": "address-typed", "at": [-77.52555, 38.10364], "km": 0.3, "src": "openaddresses-va", "county": "Spotsylvania"}
+{"q": "4149 Plank Rd", "cat": "address-street-only", "at": [-77.53232, 38.29017], "km": 0.3, "src": "openaddresses-va", "county": "Spotsylvania", "top": 5}
+{"q": "5132 Peyton Chapel Dr, Haymarket, VA 20169, USA", "cat": "address-google", "at": [-77.64079, 38.84713], "km": 0.3, "src": "openaddresses-va", "county": "Prince William"}
+{"q": "216 North Carolina Ave, Petersburg City", "cat": "address", "at": [-77.40278, 37.21189], "km": 0.3, "src": "openaddresses-va", "county": "Petersburg"}
+{"q": "1 w griffin st windsor va 23487", "cat": "address-typed", "at": [-76.7446, 36.80719], "km": 0.3, "src": "openaddresses-va", "county": "Isle Of Wight"}
+{"q": "5704 Marigold Cir", "cat": "address-street-only", "at": [-76.18843, 36.80805], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach", "top": 5}
+{"q": "869 Vine St, Herndon, VA 20170, USA", "cat": "address-google", "at": [-77.39063, 38.9704], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "173 Old Sawmill Rd, Blue Ridge", "cat": "address", "at": [-79.80043, 37.35007], "km": 0.3, "src": "openaddresses-va", "county": "Botetourt"}
+{"q": "54 frazier rd warrenton va 20186", "cat": "address-typed", "at": [-77.80249, 38.71797], "km": 0.3, "src": "openaddresses-va", "county": "Fauquier"}
+{"q": "551 Meadowcrest Dr", "cat": "address-street-only", "at": [-82.14227, 36.61714], "km": 0.3, "src": "openaddresses-va", "county": "Bristol", "top": 5}
+{"q": "14576 Yuma Rd, Gate City, VA 24251, USA", "cat": "address-google", "at": [-82.80936, 36.59605], "km": 0.3, "src": "openaddresses-va", "county": "Scott"}
+{"q": "340 Stringtown Rd, Berryville", "cat": "address", "at": [-77.97355, 39.18702], "km": 0.3, "src": "openaddresses-va", "county": "Clarke"}
+{"q": "24920 hidden gem dr aldie va 20105", "cat": "address-typed", "at": [-77.55036, 38.92895], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "4 Tilson Dr", "cat": "address-street-only", "at": [-76.4565, 37.02953], "km": 0.3, "src": "openaddresses-va", "county": "Newport News", "top": 5}
+{"q": "3809 Belker Ct, Richmond, VA 23234, USA", "cat": "address-google", "at": [-77.51406, 37.45992], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "21 Bedford Rd, Newport News", "cat": "address", "at": [-76.46642, 37.06727], "km": 0.3, "src": "openaddresses-va", "county": "Newport News"}
+{"q": "13415 queen st disputanta va 23842", "cat": "address-typed", "at": [-77.22853, 37.12695], "km": 0.3, "src": "openaddresses-va", "county": "Prince George"}
+{"q": "959 Ingleside Rd", "cat": "address-street-only", "at": [-76.23863, 36.85184], "km": 0.3, "src": "openaddresses-va", "county": "Norfolk", "top": 5}
+{"q": "6604 White Post Rd, Centreville, VA 20121, USA", "cat": "address-google", "at": [-77.46633, 38.82807], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "437 Elmwood Ln, Rustburg", "cat": "address", "at": [-79.19319, 37.23396], "km": 0.3, "src": "openaddresses-va", "county": "Campbell"}
+{"q": "114 laurel mountain rd covington va 24426", "cat": "address-typed", "at": [-79.98741, 37.91387], "km": 0.3, "src": "openaddresses-va", "county": "Alleghany"}
+{"q": "2615 Cardinal Ridge Rd", "cat": "address-street-only", "at": [-78.58931, 38.09588], "km": 0.3, "src": "openaddresses-va", "county": "Albemarle", "top": 5}
+{"q": "23 E High St, Stuarts Draft, VA 24477, USA", "cat": "address-google", "at": [-79.02671, 38.02701], "km": 0.3, "src": "openaddresses-va", "county": "Augusta"}
+{"q": "700 Ballentine Rd, Chesapeake", "cat": "address", "at": [-76.19555, 36.62389], "km": 0.3, "src": "openaddresses-va", "county": "Chesapeake"}
+{"q": "776 thomas nelson hwy arrington va 22922", "cat": "address-typed", "at": [-78.95101, 37.66387], "km": 0.3, "src": "openaddresses-va", "county": "Nelson"}
+{"q": "1045 Clipper Dr", "cat": "address-street-only", "at": [-76.3234, 37.07156], "km": 0.3, "src": "openaddresses-va", "county": "Hampton", "top": 5}
+{"q": "528 Bellwood Rd, Raven, VA 24639, USA", "cat": "address-google", "at": [-81.85941, 37.15662], "km": 0.3, "src": "openaddresses-va", "county": "Tazewell"}
+{"q": "12810 Wycklow Dr, Clifton", "cat": "address", "at": [-77.39034, 38.79221], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "2005 williamsburg rd henrico va 23231", "cat": "address-typed", "at": [-77.38966, 37.5165], "km": 0.3, "src": "openaddresses-va", "county": "Richmond"}
+{"q": "464 Cattail Rd", "cat": "address-street-only", "at": [-78.19004, 39.29427], "km": 0.3, "src": "openaddresses-va", "county": "Frederick", "top": 5}
+{"q": "8299 Penny Ln, Manassas, VA 20112, USA", "cat": "address-google", "at": [-77.45259, 38.65888], "km": 0.3, "src": "openaddresses-va", "county": "Prince William"}
+{"q": "5011 Evelyn Ct, Newport News", "cat": "address", "at": [-76.44057, 37.02865], "km": 0.3, "src": "openaddresses-va", "county": "Hampton"}
+{"q": "398 twin tunnel ln appomattox va 24522", "cat": "address-typed", "at": [-78.77301, 37.31613], "km": 0.3, "src": "openaddresses-va", "county": "Appomattox"}
+{"q": "1700C George Washington Memorial Hwy", "cat": "address-street-only", "at": [-76.45534, 37.10802], "km": 0.3, "src": "openaddresses-va", "county": "York", "top": 5}
+{"q": "6706 Arbor Lake Dr, Chester, VA 23831, USA", "cat": "address-google", "at": [-77.49209, 37.35622], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "301 Givens Ln, Blacksburg", "cat": "address", "at": [-80.41768, 37.25208], "km": 0.3, "src": "openaddresses-va", "county": "Montgomery"}
+{"q": "1415 greenmont ct reston va 20190", "cat": "address-typed", "at": [-77.33091, 38.97242], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "9035 Totier Creek Rd", "cat": "address-street-only", "at": [-78.51229, 37.78816], "km": 0.3, "src": "openaddresses-va", "county": "Albemarle", "top": 5}
+{"q": "658 Quail Run Ln, Weber City, VA 24290, USA", "cat": "address-google", "at": [-82.58068, 36.60034], "km": 0.3, "src": "openaddresses-va", "county": "Scott"}
+{"q": "109 William Claiborne, Williamsburg", "cat": "address", "at": [-76.67574, 37.23315], "km": 0.3, "src": "openaddresses-va", "county": "James City"}
+{"q": "93 moser road warrenton va 20186", "cat": "address-typed", "at": [-77.80262, 38.71908], "km": 0.3, "src": "openaddresses-va", "county": "Fauquier"}
+{"q": "1023 Opequon Ave", "cat": "address-street-only", "at": [-78.15951, 39.17285], "km": 0.3, "src": "openaddresses-va", "county": "Winchester", "top": 5}
+{"q": "15376 Wetherburn Ct, Centreville, VA 20120, USA", "cat": "address-google", "at": [-77.47852, 38.83149], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "1608 Mechanicsville Tpke, Richmond", "cat": "address", "at": [-77.41405, 37.54996], "km": 0.3, "src": "openaddresses-va", "county": "Richmond"}
+{"q": "4232 grantlake rd richmond va 23234", "cat": "address-typed", "at": [-77.47914, 37.46146], "km": 0.3, "src": "openaddresses-va", "county": "Richmond"}
+{"q": "400 Hickory Woods Ct", "cat": "address-street-only", "at": [-76.21845, 36.62778], "km": 0.3, "src": "openaddresses-va", "county": "Chesapeake", "top": 5}
+{"q": "404 Mann St, Blackstone, VA 23824, USA", "cat": "address-google", "at": [-77.99081, 37.08222], "km": 0.3, "src": "openaddresses-va", "county": "Nottoway"}
+{"q": "1418 E Dolly Ann Dr, Covington", "cat": "address", "at": [-79.96161, 37.78875], "km": 0.3, "src": "openaddresses-va", "county": "Alleghany"}
+{"q": "8948 sweetbriar st manassas va 20110", "cat": "address-typed", "at": [-77.49623, 38.76204], "km": 0.3, "src": "openaddresses-va", "county": "Manassas"}
+{"q": "12414 Mountain Rd", "cat": "address-street-only", "at": [-77.68894, 39.27165], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun", "top": 5}
+{"q": "11604 Auburn Grove Ct, Reston, VA 20194, USA", "cat": "address-google", "at": [-77.34772, 38.98651], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "2146 McIver Ferry Rd, Gladys", "cat": "address", "at": [-79.01923, 37.05081], "km": 0.3, "src": "openaddresses-va", "county": "Campbell"}
+{"q": "13479 old dairy ct herndon va 20171", "cat": "address-typed", "at": [-77.4115, 38.91273], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "140 Arctic Dr", "cat": "address-street-only", "at": [-82.48102, 36.69264], "km": 0.3, "src": "openaddresses-va", "county": "Scott", "top": 5}
+{"q": "440 Berry Hill Dr, Clarksville, VA 23927, USA", "cat": "address-google", "at": [-78.38359, 36.55956], "km": 0.3, "src": "openaddresses-va", "county": "Mecklenburg"}
+{"q": "706 California Ave, Crewe", "cat": "address", "at": [-78.11142, 37.17141], "km": 0.3, "src": "openaddresses-va", "county": "Nottoway"}
+{"q": "3327 holland rd suffolk va 23434", "cat": "address-typed", "at": [-76.69128, 36.70351], "km": 0.3, "src": "openaddresses-va", "county": "Suffolk"}
+{"q": "169 Warren Oaks Ln", "cat": "address-street-only", "at": [-78.95266, 38.04624], "km": 0.3, "src": "openaddresses-va", "county": "Augusta", "top": 5}
+{"q": "13506 Heth Dr, Midlothian, VA 23114, USA", "cat": "address-google", "at": [-77.65034, 37.49064], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "205 Bergen Cir, Williamsburg", "cat": "address", "at": [-76.77451, 37.36731], "km": 0.3, "src": "openaddresses-va", "county": "James City"}
+{"q": "2201 shoop ave norfolk va 23509", "cat": "address-typed", "at": [-76.2631, 36.87099], "km": 0.3, "src": "openaddresses-va", "county": "Norfolk"}
+{"q": "42429 Nickens Pl", "cat": "address-street-only", "at": [-77.53509, 38.97369], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun", "top": 5}
+{"q": "3925 Senior Ln, Sandston, VA 23150, USA", "cat": "address-google", "at": [-77.24212, 37.50662], "km": 0.3, "src": "openaddresses-va", "county": "Henrico"}
+{"q": "325 Saint Andrews, Smithfield", "cat": "address", "at": [-76.62188, 36.96505], "km": 0.3, "src": "openaddresses-va", "county": "Isle Of Wight"}
+{"q": "5449 claudia st crozet va 22932", "cat": "address-typed", "at": [-78.68924, 38.06174], "km": 0.3, "src": "openaddresses-va", "county": "Albemarle"}
+{"q": "1693 Old Stanley Rd", "cat": "address-street-only", "at": [-78.55053, 38.59045], "km": 0.3, "src": "openaddresses-va", "county": "Page", "top": 5}
+{"q": "300 Battlefield Blvd N, Chesapeake, VA 23320, USA", "cat": "address-google", "at": [-76.242, 36.72605], "km": 0.3, "src": "openaddresses-va", "county": "Chesapeake"}
+{"q": "203 Locust Grove Ln, Kilmarnock", "cat": "address", "at": [-76.34057, 37.74126], "km": 0.3, "src": "openaddresses-va", "county": "Northumberland"}
+{"q": "3508 chester st virginia beach va 23452", "cat": "address-typed", "at": [-76.09048, 36.83458], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "3036 Grandy Ave", "cat": "address-street-only", "at": [-76.25229, 36.87467], "km": 0.3, "src": "openaddresses-va", "county": "Norfolk", "top": 5}
+{"q": "107 Bicameral Ln, Williamsburg, VA 23185, USA", "cat": "address-google", "at": [-76.70866, 37.28771], "km": 0.3, "src": "openaddresses-va", "county": "York"}
+{"q": "5512 Seawall Ct, Virginia Beach", "cat": "address", "at": [-76.17164, 36.8551], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "15148 carol drive smithfield va 23430", "cat": "address-typed", "at": [-76.65944, 36.93134], "km": 0.3, "src": "openaddresses-va", "county": "Isle Of Wight"}
+{"q": "325 Nancy Dr", "cat": "address-street-only", "at": [-76.33398, 37.06262], "km": 0.3, "src": "openaddresses-va", "county": "Hampton", "top": 5}
+{"q": "1100 Butts Station Rd, Chesapeake, VA 23320, USA", "cat": "address-google", "at": [-76.21096, 36.73997], "km": 0.3, "src": "openaddresses-va", "county": "Chesapeake"}
+{"q": "13730 Lintel Ln, Midlothian", "cat": "address", "at": [-77.65721, 37.53503], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "6444 wilderness rd bland va 24315", "cat": "address-typed", "at": [-80.98085, 37.21006], "km": 0.3, "src": "openaddresses-va", "county": "Bland"}
+{"q": "5055 Edgemere Blvd", "cat": "address-street-only", "at": [-77.46662, 37.45228], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield", "top": 5}
+{"q": "5807 Frament Ave, Norfolk, VA 23502, USA", "cat": "address-google", "at": [-76.20492, 36.8616], "km": 0.3, "src": "openaddresses-va", "county": "Norfolk"}
+{"q": "3410 Greasy Creek Rd, Indian Valley", "cat": "address", "at": [-80.61117, 36.89448], "km": 0.3, "src": "openaddresses-va", "county": "Carroll"}
+{"q": "25075 chafee cir aldie va 20105", "cat": "address-typed", "at": [-77.56024, 38.92702], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "620 Spruce St", "cat": "address-street-only", "at": [-76.58184, 36.71628], "km": 0.3, "src": "openaddresses-va", "county": "Suffolk", "top": 5}
+{"q": "1808 Kennon Rd, Mineral, VA 23117, USA", "cat": "address-google", "at": [-77.91981, 37.99585], "km": 0.3, "src": "openaddresses-va", "county": "Louisa"}
+{"q": "5534 Courtneys Corner Road, Sumerduck", "cat": "address", "at": [-77.74004, 38.48389], "km": 0.3, "src": "openaddresses-va", "county": "Fauquier"}
+{"q": "992 romans ridge rd honaker va 24260", "cat": "address-typed", "at": [-82.02068, 37.00378], "km": 0.3, "src": "openaddresses-va", "county": "Russell"}
+{"q": "339 Prince St", "cat": "address-street-only", "at": [-79.12251, 37.39359], "km": 0.3, "src": "openaddresses-va", "county": "Lynchburg", "top": 5}
+{"q": "3017 Vernon Rd, Henrico, VA 23228, USA", "cat": "address-google", "at": [-77.49417, 37.61795], "km": 0.3, "src": "openaddresses-va", "county": "Henrico"}
+{"q": "11633 Coachmans Carriage Pl, Glen Allen", "cat": "address", "at": [-77.60617, 37.65917], "km": 0.3, "src": "openaddresses-va", "county": "Henrico"}
+{"q": "302 floating brg carrollton va 23314", "cat": "address-typed", "at": [-76.56009, 36.94137], "km": 0.3, "src": "openaddresses-va", "county": "Isle Of Wight"}
+{"q": "999 Yuma Rd", "cat": "address-street-only", "at": [-82.58262, 36.61382], "km": 0.3, "src": "openaddresses-va", "county": "Scott", "top": 5}
+{"q": "4631 Buckley Hall Rd, Cobbs Creek, VA 23035, USA", "cat": "address-google", "at": [-76.37014, 37.50335], "km": 0.3, "src": "openaddresses-va", "county": "Mathews"}
+{"q": "1752 Pleasant Ridge Rd, Virginia Beach", "cat": "address", "at": [-76.0047, 36.69248], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "11606 clear bark ln moseley va 23120", "cat": "address-typed", "at": [-77.72966, 37.44252], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "188 Mimosa St", "cat": "address-street-only", "at": [-79.44621, 36.55971], "km": 0.3, "src": "openaddresses-va", "county": "Danville", "top": 5}
+{"q": "169 Margaret Ln, Winchester, VA 22603, USA", "cat": "address-google", "at": [-78.18165, 39.2046], "km": 0.3, "src": "openaddresses-va", "county": "Frederick"}
+{"q": "237 Peachwood Ln, Virginia Beach", "cat": "address", "at": [-76.07299, 36.84175], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "12097 fort craig dr woodbridge va 22192", "cat": "address-typed", "at": [-77.3099, 38.69292], "km": 0.3, "src": "openaddresses-va", "county": "Prince William"}
+{"q": "5320 Quintfield Dr", "cat": "address-street-only", "at": [-78.4913, 38.18121], "km": 0.3, "src": "openaddresses-va", "county": "Albemarle", "top": 5}
+{"q": "1804 East Blvd, Petersburg City, VA 23805, USA", "cat": "address-google", "at": [-77.39274, 37.2032], "km": 0.3, "src": "openaddresses-va", "county": "Petersburg"}
+{"q": "301 Guthrie Rd, Stuarts Draft", "cat": "address", "at": [-79.07441, 38.04995], "km": 0.3, "src": "openaddresses-va", "county": "Augusta"}
+{"q": "82 westminister dr fishersville va 22939", "cat": "address-typed", "at": [-78.97607, 38.10656], "km": 0.3, "src": "openaddresses-va", "county": "Augusta"}
+{"q": "3904 Lafayette Blvd", "cat": "address-street-only", "at": [-77.49239, 38.26408], "km": 0.3, "src": "openaddresses-va", "county": "Spotsylvania", "top": 5}
+{"q": "2213 Tideway Ct, Virginia Beach, VA 23455, USA", "cat": "address-google", "at": [-76.10631, 36.90799], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "3429 Charles St, Falls Church", "cat": "address", "at": [-77.13617, 38.85258], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "2616 blueberry bank chesapeake va 23325", "cat": "address-typed", "at": [-76.25372, 36.80298], "km": 0.3, "src": "openaddresses-va", "county": "Chesapeake"}
+{"q": "4439 Fair Stone Dr", "cat": "address-street-only", "at": [-77.39997, 38.85629], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax", "top": 5}
+{"q": "2701 Border Rd, Chesapeake, VA 23324, USA", "cat": "address-google", "at": [-76.25375, 36.81703], "km": 0.3, "src": "openaddresses-va", "county": "Chesapeake"}
+{"q": "17044 Anns Brook Ct, Woodbridge", "cat": "address", "at": [-77.29603, 38.58012], "km": 0.3, "src": "openaddresses-va", "county": "Prince William"}
+{"q": "2801-7i old williamsburg rd yorktown va 23690", "cat": "address-typed", "at": [-76.53733, 37.23559], "km": 0.3, "src": "openaddresses-va", "county": "York"}
+{"q": "1636 Pinchot St", "cat": "address-street-only", "at": [-77.55621, 37.47394], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield", "top": 5}
+{"q": "8379 Highland St, Norfolk, VA 23518, USA", "cat": "address-google", "at": [-76.19345, 36.92373], "km": 0.3, "src": "openaddresses-va", "county": "Norfolk"}
+{"q": "3417 Marabou Ln, Virginia Beach", "cat": "address", "at": [-75.99237, 36.85011], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "13341 riva ct ashland va 23005", "cat": "address-typed", "at": [-77.5151, 37.77351], "km": 0.3, "src": "openaddresses-va", "county": "Hanover"}
+{"q": "2572 Meadow Dr", "cat": "address-street-only", "at": [-78.88649, 37.4606], "km": 0.3, "src": "openaddresses-va", "county": "Appomattox", "top": 5}
+{"q": "1070 Mill House Rd, Woolwine, VA 24185, USA", "cat": "address-google", "at": [-80.30496, 36.75586], "km": 0.3, "src": "openaddresses-va", "county": "Patrick"}
+{"q": "6107 Hatches Ct, Burke", "cat": "address", "at": [-77.26515, 38.78452], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "979 banks ln newport news va 23608", "cat": "address-typed", "at": [-76.55653, 37.14225], "km": 0.3, "src": "openaddresses-va", "county": "Newport News"}
+{"q": "5100 Linette Ln", "cat": "address-street-only", "at": [-77.25261, 38.81352], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax", "top": 5}
+{"q": "418 Tinkerview Dr, Cloverdale, VA 24077, USA", "cat": "address-google", "at": [-79.90476, 37.35826], "km": 0.3, "src": "openaddresses-va", "county": "Botetourt"}
+{"q": "508 Hazelnut Dr, Clarksville", "cat": "address", "at": [-78.50034, 36.58925], "km": 0.3, "src": "openaddresses-va", "county": "Mecklenburg"}
+{"q": "209 gimbert dr virginia beach va 23452", "cat": "address-typed", "at": [-76.07164, 36.83558], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "9256 Crowell St", "cat": "address-street-only", "at": [-77.38412, 37.66774], "km": 0.3, "src": "openaddresses-va", "county": "Hanover", "top": 5}
+{"q": "11970 Tygart Lake Dr, Bristow, VA 20136, USA", "cat": "address-google", "at": [-77.55235, 38.75445], "km": 0.3, "src": "openaddresses-va", "county": "Prince William"}
+{"q": "213 Longhorn Ln, Marion", "cat": "address", "at": [-81.44279, 36.83436], "km": 0.3, "src": "openaddresses-va", "county": "Smyth"}
+{"q": "14487 macon grove ln gainesville va 20155", "cat": "address-typed", "at": [-77.62261, 38.81074], "km": 0.3, "src": "openaddresses-va", "county": "Prince William"}
+{"q": "614 George St", "cat": "address-street-only", "at": [-77.46385, 38.30003], "km": 0.3, "src": "openaddresses-va", "county": "Fredericksburg", "top": 5}
+{"q": "2301 Sula Dr, Chester, VA 23831, USA", "cat": "address-google", "at": [-77.40233, 37.32905], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "1573 Autumn Ridge Cir, Reston", "cat": "address", "at": [-77.35737, 38.97849], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "12371 howards mill rd rockville va 23146", "cat": "address-typed", "at": [-77.65434, 37.74646], "km": 0.3, "src": "openaddresses-va", "county": "Hanover"}
+{"q": "129 Brookland Ter", "cat": "address-street-only", "at": [-78.13185, 39.18235], "km": 0.3, "src": "openaddresses-va", "county": "Frederick", "top": 5}
+{"q": "607 McCahan St, Burkeville, VA 23922, USA", "cat": "address-google", "at": [-78.1983, 37.18123], "km": 0.3, "src": "openaddresses-va", "county": "Nottoway"}
+{"q": "1501 Head Of River Rd, Chesapeake", "cat": "address", "at": [-76.14509, 36.62144], "km": 0.3, "src": "openaddresses-va", "county": "Chesapeake"}
+{"q": "4945 admiration dr virginia beach va 23464", "cat": "address-typed", "at": [-76.1529, 36.80944], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "5122 O Holloran Way", "cat": "address-street-only", "at": [-76.7437, 37.29922], "km": 0.3, "src": "openaddresses-va", "county": "James City", "top": 5}
+{"q": "833 Windom Pl, Virginia Beach, VA 23454, USA", "cat": "address-google", "at": [-76.04483, 36.85306], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "239 Rowan St, Salem", "cat": "address", "at": [-80.05096, 37.27858], "km": 0.3, "src": "openaddresses-va", "county": "Salem"}
+{"q": "53 embrey ct concord va 24538", "cat": "address-typed", "at": [-78.99081, 37.34309], "km": 0.3, "src": "openaddresses-va", "county": "Campbell"}
+{"q": "11247 Cedar Lee Court", "cat": "address-street-only", "at": [-77.76656, 38.57207], "km": 0.3, "src": "openaddresses-va", "county": "Fauquier", "top": 5}
+{"q": "700A E Braddock Rd, Alexandria, VA 22314, USA", "cat": "address-google", "at": [-77.05354, 38.81269], "km": 0.3, "src": "openaddresses-va", "county": "Alexandria"}
+{"q": "23108 Dabney Mill Rd, Petersburg", "cat": "address", "at": [-77.50505, 37.12783], "km": 0.3, "src": "openaddresses-va", "county": "Dinwiddie"}
+{"q": "937 ingleside ln salem va 24153", "cat": "address-typed", "at": [-80.01775, 37.27911], "km": 0.3, "src": "openaddresses-va", "county": "Salem"}
+{"q": "6907 Sydenstricker Rd", "cat": "address-street-only", "at": [-77.25238, 38.76658], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax", "top": 5}
+{"q": "37913 Greenwood Farm Ln, Purcellville, VA 20132, USA", "cat": "address-google", "at": [-77.69406, 39.17809], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "2077 Moonlight Rd, Smithfield", "cat": "address", "at": [-76.73293, 37.06241], "km": 0.3, "src": "openaddresses-va", "county": "Surry"}
+{"q": "1449 deep creek blvd chesapeake va 23323", "cat": "address-typed", "at": [-76.33667, 36.79066], "km": 0.3, "src": "openaddresses-va", "county": "Chesapeake"}
+{"q": "8524 Virginia Meadows Dr", "cat": "address-street-only", "at": [-77.55271, 38.77249], "km": 0.3, "src": "openaddresses-va", "county": "Prince William", "top": 5}
+{"q": "214 Peaks Rd, Prospect, VA 23960, USA", "cat": "address-google", "at": [-78.56272, 37.3086], "km": 0.3, "src": "openaddresses-va", "county": "Prince Edward"}
+{"q": "7020 Richmond Rd, Warsaw", "cat": "address", "at": [-76.74169, 37.94889], "km": 0.3, "src": "openaddresses-va", "county": "Richmond"}
+{"q": "413 rollins st falls church va 22046", "cat": "address-typed", "at": [-77.17972, 38.88326], "km": 0.3, "src": "openaddresses-va", "county": "Falls Church"}
+{"q": "4464 Op-B1 Chipotle Electric Rd", "cat": "address-street-only", "at": [-79.97597, 37.23036], "km": 0.3, "src": "openaddresses-va", "county": "Roanoke", "top": 5}
+{"q": "9560 Chester Rd, Richmond, VA 23237, USA", "cat": "address-google", "at": [-77.44976, 37.39117], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "7858 Sunset Dr, Hayes", "cat": "address", "at": [-76.48237, 37.26336], "km": 0.3, "src": "openaddresses-va", "county": "Gloucester"}
+{"q": "4806 stornoway dr richmond va 23234", "cat": "address-typed", "at": [-77.46767, 37.4567], "km": 0.3, "src": "openaddresses-va", "county": "Chesterfield"}
+{"q": "4301 Rochambeau Dr", "cat": "address-street-only", "at": [-76.76931, 37.38779], "km": 0.3, "src": "openaddresses-va", "county": "James City", "top": 5}
+{"q": "239 Signboard Rd, Bumpass, VA 23024, USA", "cat": "address-google", "at": [-77.75902, 37.90736], "km": 0.3, "src": "openaddresses-va", "county": "Louisa"}
+{"q": "7460 Academy Dr, Mechanicsville", "cat": "address", "at": [-77.36802, 37.64642], "km": 0.3, "src": "openaddresses-va", "county": "Hanover"}
+{"q": "9 quarter path ln hampton va 23666", "cat": "address-typed", "at": [-76.43146, 37.09034], "km": 0.3, "src": "openaddresses-va", "county": "Hampton"}
+{"q": "126 Wreck Shoal Dr", "cat": "address-street-only", "at": [-76.47452, 37.07943], "km": 0.3, "src": "openaddresses-va", "county": "Newport News", "top": 5}
+{"q": "1102 Owens Ave, South Boston, VA 24592, USA", "cat": "address-google", "at": [-78.90972, 36.69976], "km": 0.3, "src": "openaddresses-va", "county": "Halifax"}
+{"q": "42861 Littlehales Ter, Ashburn", "cat": "address", "at": [-77.52028, 38.96415], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "7177 wayne road chincoteague island va 23336", "cat": "address-typed", "at": [-75.36779, 37.9229], "km": 0.3, "src": "openaddresses-va", "county": "Accomack"}
+{"q": "108 Village Park Ct", "cat": "address-street-only", "at": [-79.19603, 37.41564], "km": 0.3, "src": "openaddresses-va", "county": "Lynchburg", "top": 5}
+{"q": "5416 Falls Rd, Hot Springs, VA 24445, USA", "cat": "address-google", "at": [-79.97422, 37.8874], "km": 0.3, "src": "openaddresses-va", "county": "Alleghany"}
+{"q": "5204 Ampthill Dr, Alexandria", "cat": "address", "at": [-77.16153, 38.81129], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "18074 moss garden rd dumfries va 22026", "cat": "address-typed", "at": [-77.27011, 38.56369], "km": 0.3, "src": "openaddresses-va", "county": "Prince William"}
+{"q": "217 Red Cedar Ct", "cat": "address-street-only", "at": [-76.25454, 36.76666], "km": 0.3, "src": "openaddresses-va", "county": "Chesapeake", "top": 5}
+{"q": "335 Craig Ave, Vinton, VA 24179, USA", "cat": "address-google", "at": [-79.89795, 37.27115], "km": 0.3, "src": "openaddresses-va", "county": "Roanoke"}
+{"q": "20283 Millstead Dr, Ashburn", "cat": "address", "at": [-77.48383, 39.05476], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "1421 great mountain ln winchester va 22602", "cat": "address-typed", "at": [-78.44732, 39.11751], "km": 0.3, "src": "openaddresses-va", "county": "Frederick"}
+{"q": "113 Blackburns Ford Dr", "cat": "address-street-only", "at": [-78.17246, 39.09068], "km": 0.3, "src": "openaddresses-va", "county": "Frederick", "top": 5}
+{"q": "2734 Shawn Leigh Dr, Vienna, VA 22181, USA", "cat": "address-google", "at": [-77.27618, 38.87989], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "4760 Sun Orchard Dr, Chantilly", "cat": "address", "at": [-77.41883, 38.86591], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "9423 wallingford dr burke va 22015", "cat": "address-typed", "at": [-77.27053, 38.80883], "km": 0.3, "src": "openaddresses-va", "county": "Fairfax"}
+{"q": "3818E Rivanna River Reach", "cat": "address-street-only", "at": [-76.35843, 36.86201], "km": 0.3, "src": "openaddresses-va", "county": "Portsmouth", "top": 5}
+{"q": "1760 Roanoke Blvd, Salem, VA 24153, USA", "cat": "address-google", "at": [-80.02728, 37.27531], "km": 0.3, "src": "openaddresses-va", "county": "Salem"}
+{"q": "343 S Amsterdam Ct, Virginia Beach", "cat": "address", "at": [-76.03027, 36.84492], "km": 0.3, "src": "openaddresses-va", "county": "Virginia Beach"}
+{"q": "133 bartley dr salem va 24153", "cat": "address-typed", "at": [-80.06979, 37.30459], "km": 0.3, "src": "openaddresses-va", "county": "Salem"}
+{"q": "702 Todds Ln", "cat": "address-street-only", "at": [-76.44936, 37.04265], "km": 0.3, "src": "openaddresses-va", "county": "Hampton", "top": 5}
+{"q": "3259 Laurel Branch Rd Nw, Floyd, VA 24091, USA", "cat": "address-google", "at": [-80.40602, 36.88707], "km": 0.3, "src": "openaddresses-va", "county": "Floyd"}
+{"q": "738 Tyler Way, Chesapeake", "cat": "address", "at": [-76.19944, 36.71022], "km": 0.3, "src": "openaddresses-va", "county": "Chesapeake"}
+{"q": "3719 cape henry ave norfolk va 23513", "cat": "address-typed", "at": [-76.24056, 36.86685], "km": 0.3, "src": "openaddresses-va", "county": "Norfolk"}
+{"q": "253 Bookerdale Rd", "cat": "address-street-only", "at": [-78.93126, 38.07506], "km": 0.3, "src": "openaddresses-va", "county": "Waynesboro", "top": 5}
+{"q": "1005 Schroeder Rd, Powhatan, VA 23139, USA", "cat": "address-google", "at": [-77.84151, 37.47174], "km": 0.3, "src": "openaddresses-va", "county": "Powhatan"}
+{"q": "1200 Canterbury Ln, Colonial Heights", "cat": "address", "at": [-77.38498, 37.27097], "km": 0.3, "src": "openaddresses-va", "county": "Colonial Heights"}
+{"q": "18856 silver hill ln leesburg va 20175", "cat": "address-typed", "at": [-77.60657, 39.09563], "km": 0.3, "src": "openaddresses-va", "county": "Loudoun"}
+{"q": "36 Harper St", "cat": "address-street-only", "at": [-78.92022, 38.27795], "km": 0.3, "src": "openaddresses-va", "county": "Augusta", "top": 5}

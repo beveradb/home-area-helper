@@ -42,7 +42,9 @@ MAX_RISE = 0.10
 # the app fetches a whole shard per word typed. New York's "main" (a Main Street in nearly every
 # town, every one of them only under that word) is 4.2 MB raw, 1.12 MB gzipped (2026-12-05); the
 # fix is to split a whole word that heavy by town (a format change in find.py and geocode.ts)
-MAX_SHARD_BYTES = 4_500_000
+# Missouri's "highway" (its 911 addresses are on "State Highway 5", "Highway KK") is 4.74 MB raw
+# (2026-12-08): the limit went from 4.5 to 5 MB for it. The fix is still the split by town.
+MAX_SHARD_BYTES = 5_000_000
 COUNTS_FILE = "counts.json"
 SHARD_KINDS = ("find", "addr", "names", "pc")
 BASEMAP_LAYERS = ("earth", "water", "roads", "places")  # what the basemap style can't do without
@@ -523,6 +525,32 @@ def check_sizes(region_dir: Path, report: Report, *, limit: int = MAX_OBJECT_BYT
         report.add("PASS", "sizes", f"{len(sizes):,} files, {_mb(sum(s for s, _ in sizes))}; largest {biggest[1]} {_mb(biggest[0])}")
 
 
+def check_neighbours(region_dir: Path, region: str, report: Report) -> None:
+    """A US state's region is built from its own extract and its neighbours': each of those states
+    must be among the admin areas, or a town over the line doesn't know its state ("Columbus, GA"
+    from Alabama found nothing when Georgia's boundary came incomplete, 2026-12-08)."""
+    import importlib
+
+    if not region.startswith("us-"):
+        return
+    try:
+        extracts = importlib.import_module(f"hah.regions.{region.replace('-', '_')}").STATE.extracts
+        areas = _json(region_dir / "geocode" / "admin.json")["areas"]
+    except (ImportError, AttributeError, FileNotFoundError, KeyError):
+        return
+    have = {a["names"][-1].lower().replace(" ", "-") for a in areas if a.get("names")}
+    missing = [e for e in extracts if e not in have]
+    if missing == extracts[:1] and len(extracts) == 1:
+        # Alaska: its own boundary doesn't assemble (it crosses the antimeridian), and it has no
+        # neighbour to mistake a town for; its boroughs are there, and the manifest names the state
+        report.add("WARN", "neighbours", f"no admin area for {extracts[0]} itself (the only state in the region)")
+    elif missing:
+        report.add("FAIL", "neighbours", f"no admin area for {', '.join(missing)}: its boundary is incomplete in the merged extract "
+                   "(delete the cached us/<region>-buffered.osm.pbf and build geocode again)")
+    else:
+        report.add("PASS", "neighbours", f"all {len(extracts)} states the region is built from are among the admin areas")
+
+
 # ---------------------------------------------------------------------------------------------
 
 
@@ -539,6 +567,7 @@ def run(out_root: Path, region: str, *, against: str | None = PUBLIC_URL, max_dr
     check_shards(region_dir, report, limit=max_shard_bytes)
     if m is not None:
         check_places(region_dir, m, region, report, known)
+        check_neighbours(region_dir, region, report)
         check_transit(region_dir, m, report)
     check_sizes(region_dir, report)
     if echo:

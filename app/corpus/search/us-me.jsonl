@@ -1,0 +1,766 @@
+{"q": "1584 Camden Rd, Warren, ME 04864, USA", "cat": "address-google", "at": [-69.21449, 44.13961], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "237 Waterman Beach Rd, South Thomaston", "cat": "address", "at": [-69.12243, 44.02838], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "7 highland street ext rockland me 04841", "cat": "address-typed", "at": [-69.11911, 44.10028], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "290 Ridge Rd", "cat": "address-street-only", "at": [-69.25108, 43.95385], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "115 Powder Mill Rd, Warren, ME 04864, USA", "cat": "address-google", "at": [-69.24536, 44.12788], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "230 Limerock St, Rockland", "cat": "address", "at": [-69.12343, 44.10479], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "67 pilot point rd warren me 04864", "cat": "address-typed", "at": [-69.23647, 44.17699], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "130 Mountain St", "cat": "address-street-only", "at": [-69.07652, 44.22264], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "355 Broadway, Apt A, Rockland, ME 04841, USA", "cat": "address-google", "at": [-69.11419, 44.11281], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "150 Bay View St, Camden", "cat": "address", "at": [-69.05601, 44.20049], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "136 washington st camden me 04843", "cat": "address-typed", "at": [-69.0806, 44.21795], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "78 Cedar St", "cat": "address-street-only", "at": [-69.11007, 44.11529], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "30 Park St, Camden, ME 04843, USA", "cat": "address-google", "at": [-69.07313, 44.20561], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "76 Limerock St, Rockland", "cat": "address", "at": [-69.11295, 44.10421], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "2278 collinstown rd appleton me 04862", "cat": "address-typed", "at": [-69.29492, 44.33313], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "34 Old County Rd", "cat": "address-street-only", "at": [-69.09132, 44.13974], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "92 High St, Thomaston, ME 04861, USA", "cat": "address-google", "at": [-69.16619, 44.07749], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "149 Saint George Rd, South Thomaston", "cat": "address", "at": [-69.16443, 44.07184], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "137 booker st thomaston me 04861", "cat": "address-typed", "at": [-69.19116, 44.08737], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "2 Shay Ln", "cat": "address-street-only", "at": [-69.28045, 43.98889], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "21 Payson Ln, Rockland, ME 04841, USA", "cat": "address-google", "at": [-69.11279, 44.0921], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "57 Pacific St, Rockland", "cat": "address", "at": [-69.10621, 44.09738], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "123 moore rd washington me 04574", "cat": "address-typed", "at": [-69.40395, 44.24086], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "36 Pine Point Rd", "cat": "address-street-only", "at": [-69.21406, 44.24999], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "97 New County Rd, Rockland, ME 04841, USA", "cat": "address-google", "at": [-69.12623, 44.09915], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "23 Mid State Ln, Union", "cat": "address", "at": [-69.24343, 44.1837], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "487 river rd cushing me 04563", "cat": "address-typed", "at": [-69.21187, 44.03563], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "1 Alden St", "cat": "address-street-only", "at": [-69.06943, 44.21143], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "136 Rabbit Farm Rd, Warren, ME 04864, USA", "cat": "address-google", "at": [-69.30537, 44.16621], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "20 Camrock Dr, Rockport", "cat": "address", "at": [-69.08928, 44.19333], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "77 w meadow rd rockland me 04841", "cat": "address-typed", "at": [-69.13964, 44.11713], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "55 Sea St", "cat": "address-street-only", "at": [-69.07536, 44.18214], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "120 Wildwood Ln, Cushing, ME 04563, USA", "cat": "address-google", "at": [-69.29811, 43.98495], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "188 Payson Rd, Union", "cat": "address", "at": [-69.22479, 44.21429], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "50 grace st rockland me 04841", "cat": "address-typed", "at": [-69.11454, 44.10261], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "58 Limerock St", "cat": "address-street-only", "at": [-69.06952, 44.19184], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "149 Waldoboro Rd, Friendship, ME 04547, USA", "cat": "address-google", "at": [-69.34142, 43.99083], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "186 Pequot Rd, Vinalhaven", "cat": "address", "at": [-68.80247, 44.0564], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "96 n main st rockland me 04841", "cat": "address-typed", "at": [-69.1113, 44.11442], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "671 Pleasant Point Rd", "cat": "address-street-only", "at": [-69.28771, 43.98675], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "4 Strawberry Ln, Rockport, ME 04856, USA", "cat": "address-google", "at": [-69.09509, 44.1872], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "40 Broad St, Rockland", "cat": "address", "at": [-69.11627, 44.10206], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "24 frederick st rockland me 04841", "cat": "address-typed", "at": [-69.10913, 44.11738], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "117 New County Rd", "cat": "address-street-only", "at": [-69.12758, 44.09863], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "15 Pearl St, Camden, ME 04843, USA", "cat": "address-google", "at": [-69.07528, 44.20692], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "1453 Oyster River Rd, Warren", "cat": "address", "at": [-69.21446, 44.08916], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "5 summer st vinalhaven me 04863", "cat": "address-typed", "at": [-68.83591, 44.04846], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "30 Suffolk St", "cat": "address-street-only", "at": [-69.10777, 44.09673], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "34 Cove Side Ln, Saint George, ME 04860, USA", "cat": "address-google", "at": [-69.26696, 43.94256], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "64 Rawson Ave, Camden", "cat": "address", "at": [-69.07692, 44.21431], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "66 pearl st camden me 04843", "cat": "address-typed", "at": [-69.07687, 44.20504], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "312 Broadway", "cat": "address-street-only", "at": [-69.11603, 44.11083], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "5 Ocean View Ln, Rockport, ME 04856, USA", "cat": "address-google", "at": [-69.12552, 44.19654], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "10 Spring St, Camden", "cat": "address", "at": [-69.07041, 44.21478], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "1535 searsmont rd appleton me 04862", "cat": "address-typed", "at": [-69.21323, 44.3199], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "77 Broadway", "cat": "address-street-only", "at": [-69.11689, 44.09824], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "487 S Union Rd, Union, ME 04862, USA", "cat": "address-google", "at": [-69.2625, 44.19994], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "60 Bluebird Rd, Warren", "cat": "address", "at": [-69.27862, 44.09235], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "28 sea st camden me 04843", "cat": "address-typed", "at": [-69.06065, 44.21079], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "8 Purchase St", "cat": "address-street-only", "at": [-69.11216, 44.09856], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "295 Meadow St, Rockport, ME 04856, USA", "cat": "address-google", "at": [-69.10802, 44.19132], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "35 W Main St, Vinalhaven", "cat": "address", "at": [-68.83649, 44.04586], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "11 old harbor rd vinalhaven me 04863", "cat": "address-typed", "at": [-68.84251, 44.0498], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "9 Quarter Horse Dr", "cat": "address-street-only", "at": [-69.2061, 44.21518], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "21 Ragged Mountain Rd, Camden, ME 04843, USA", "cat": "address-google", "at": [-69.14141, 44.22119], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "32 Liberty Rd, Washington", "cat": "address", "at": [-69.36776, 44.276], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "318 main st thomaston me 04861", "cat": "address-typed", "at": [-69.18954, 44.07774], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "18 Grove St", "cat": "address-street-only", "at": [-69.07239, 44.21432], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "109 Dublin Rd, South Thomaston, ME 04858, USA", "cat": "address-google", "at": [-69.11691, 44.04953], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "20 Main St, Friendship", "cat": "address", "at": [-69.33321, 43.98494], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "184 beaucaire ave camden me 04843", "cat": "address-typed", "at": [-69.10044, 44.24353], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "24 High St", "cat": "address-street-only", "at": [-69.16343, 44.27398], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "477 Crabtree Point Rd, North Haven, ME 04853, USA", "cat": "address-google", "at": [-68.91703, 44.13669], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "3 Thorndike St, Saint George", "cat": "address", "at": [-69.21363, 43.94999], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "80 wiley rd camden me 04843", "cat": "address-typed", "at": [-69.1109, 44.20591], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "1647 N Haven Rd", "cat": "address-street-only", "at": [-68.87511, 44.12237], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "26 Ames Ln, Washington, ME 04574, USA", "cat": "address-google", "at": [-69.37494, 44.27609], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "140 Cushing Rd, Cushing", "cat": "address", "at": [-69.27366, 44.03078], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "111 beech st rockland me 04841", "cat": "address-typed", "at": [-69.11979, 44.10663], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "30 Sea St", "cat": "address-street-only", "at": [-69.0758, 44.1802], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "146 Snows Point Rd, Saint George, ME 04859, USA", "cat": "address-google", "at": [-69.20574, 44.01242], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "11 Fox Holw, Owls Head", "cat": "address", "at": [-69.08305, 44.08497], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "21 ingraham dr owls head me 04854", "cat": "address-typed", "at": [-69.10946, 44.08839], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "7 Mullins Ln", "cat": "address-street-only", "at": [-68.8737, 44.12816], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "57 Lewis Ln, Cushing, ME 04563, USA", "cat": "address-google", "at": [-69.23484, 44.01554], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "38 Acadia Dr, Rockland", "cat": "address", "at": [-69.1054, 44.12277], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "2 scotts rd rockport me 04856", "cat": "address-typed", "at": [-69.15601, 44.18628], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "17 McDonald Ln", "cat": "address-street-only", "at": [-69.22317, 44.20849], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "31 Frederick St, Rockland, ME 04841, USA", "cat": "address-google", "at": [-69.10886, 44.11712], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "8 Center St, Rockland", "cat": "address", "at": [-69.11996, 44.11127], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "69 barrett hill rd union me 04862", "cat": "address-typed", "at": [-69.26233, 44.21474], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "211 South Shore Dr", "cat": "address-street-only", "at": [-69.06808, 44.07168], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "15 Woodcrest Ave, Camden, ME 04843, USA", "cat": "address-google", "at": [-69.07994, 44.21246], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "102 Masonic St, Rockland", "cat": "address", "at": [-69.11835, 44.10322], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "21 dragonfly ln appleton me 04862", "cat": "address-typed", "at": [-69.29286, 44.31862], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "341 Old County Rd", "cat": "address-street-only", "at": [-69.12835, 44.11597], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "98 Cushing Rd, Cushing, ME 04547, USA", "cat": "address-google", "at": [-69.27532, 44.02799], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "6 Beech St, Camden", "cat": "address", "at": [-69.08202, 44.21502], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "8 clayter hill rd vinalhaven me 04863", "cat": "address-typed", "at": [-68.82824, 44.05024], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "235 Main St", "cat": "address-street-only", "at": [-69.10904, 44.10077], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "10 Boatyard Rd, Saint George, ME 04860, USA", "cat": "address-google", "at": [-69.20366, 43.96563], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "3 Lookout Ln, Rockport", "cat": "address", "at": [-69.09444, 44.13589], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "75 jameson point rd rockland me 04841", "cat": "address-typed", "at": [-69.08844, 44.11788], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "16 Gould St", "cat": "address-street-only", "at": [-69.07608, 44.21835], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "163 Sprague Rd, Washington, ME 04574, USA", "cat": "address-google", "at": [-69.36226, 44.25168], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "73 Dewmar Ln, Union", "cat": "address", "at": [-69.27523, 44.23619], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "311 seal harbor rd saint george me 04859", "cat": "address-typed", "at": [-69.17081, 44.01013], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "3 Camden St", "cat": "address-street-only", "at": [-69.07918, 44.18975], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "10 Clamshell Aly, Vinalhaven, ME 04863, USA", "cat": "address-google", "at": [-68.8324, 44.04677], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "55 Town Hill Rd, Appleton", "cat": "address", "at": [-69.25248, 44.28953], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "19 petersons rd vinalhaven me 04863", "cat": "address-typed", "at": [-68.84327, 44.07885], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "77 Pleasant Beach Rd", "cat": "address-street-only", "at": [-69.11558, 44.032], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "1126 Commercial St, Rockport, ME 04856, USA", "cat": "address-google", "at": [-69.09681, 44.12692], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "9 Hashmac Ln, Cushing", "cat": "address", "at": [-69.22326, 44.06156], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "5 alden st camden me 04843", "cat": "address-typed", "at": [-69.06974, 44.21128], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "327 Ridge Rd", "cat": "address-street-only", "at": [-69.29608, 44.16854], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "15 Salt Pond Rd, Friendship, ME 04547, USA", "cat": "address-google", "at": [-69.29566, 44.00801], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "25 Crescent St, Rockland", "cat": "address", "at": [-69.10888, 44.09553], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "40 elm st camden me 04843", "cat": "address-typed", "at": [-69.06586, 44.20864], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "4 Passanen Ln", "cat": "address-street-only", "at": [-69.20322, 44.00859], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "208 Spruce Head Rd, South Thomaston, ME 04858, USA", "cat": "address-google", "at": [-69.13531, 44.0406], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "27 Fulton St, Rockland", "cat": "address", "at": [-69.10844, 44.09756], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "34 nordhavn dr camden me 04843", "cat": "address-typed", "at": [-69.03966, 44.24314], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "67 Willow St", "cat": "address-street-only", "at": [-69.11459, 44.10937], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "430 Commercial St, Rockport, ME 04856, USA", "cat": "address-google", "at": [-69.079, 44.17219], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "15 Oak St, Rockland", "cat": "address", "at": [-69.10996, 44.10286], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "103 birch point rd isle au haut me 04645", "cat": "address-typed", "at": [-68.62437, 44.08906], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "466 Park St", "cat": "address-street-only", "at": [-69.12931, 44.18603], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "238 Springer Ln, Union, ME 04862, USA", "cat": "address-google", "at": [-69.25051, 44.18561], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "466 Main St, Warren", "cat": "address", "at": [-69.23653, 44.12192], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "743 wottons mill rd union me 04862", "cat": "address-typed", "at": [-69.22557, 44.19116], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "345 Limerock St", "cat": "address-street-only", "at": [-69.13228, 44.10941], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "424 Molyneaux Rd, Camden, ME 04843, USA", "cat": "address-google", "at": [-69.12006, 44.22487], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "477 Middle Rd, North Haven", "cat": "address", "at": [-68.83318, 44.16661], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "14 alexander dr rockport me 04856", "cat": "address-typed", "at": [-69.11308, 44.19182], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "179 Valleyview Ln", "cat": "address-street-only", "at": [-69.23228, 44.13185], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "1 Ship St, Rockport, ME 04856, USA", "cat": "address-google", "at": [-69.07576, 44.18376], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "8 Schooner Bay Ave, Owls Head", "cat": "address", "at": [-69.1053, 44.07946], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "65 mill st rockport me 04856", "cat": "address-typed", "at": [-69.14816, 44.16878], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "104 Amesbury Point Rd", "cat": "address-street-only", "at": [-68.89866, 44.13824], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "69 Cushing Rd, Friendship, ME 04547, USA", "cat": "address-google", "at": [-69.32714, 43.98835], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "1654 Collinstown Rd, Appleton", "cat": "address", "at": [-69.29424, 44.31645], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "102 river rd saint george me 04860", "cat": "address-typed", "at": [-69.20149, 43.97202], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "29 Lisle St", "cat": "address-street-only", "at": [-69.11651, 44.10115], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "6 Melrose Cir S, Rockland, ME 04841, USA", "cat": "address-google", "at": [-69.11883, 44.11571], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "118 Main St, Thomaston", "cat": "address", "at": [-69.18091, 44.07906], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "58 bay view st camden me 04843", "cat": "address-typed", "at": [-69.06241, 44.20785], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "123 Hart Rd", "cat": "address-street-only", "at": [-69.23005, 44.14851], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "33 Maple Dr, Hope, ME 04847, USA", "cat": "address-google", "at": [-69.19098, 44.21033], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "5 Union St, Rockland", "cat": "address", "at": [-69.11041, 44.10111], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "148 jackson rd hope me 04847", "cat": "address-typed", "at": [-69.18806, 44.30065], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "79 Main St", "cat": "address-street-only", "at": [-69.17782, 44.08009], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "8 Harden Ave, Camden, ME 04843, USA", "cat": "address-google", "at": [-69.06445, 44.21387], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "514 River Rd, Saint George", "cat": "address", "at": [-69.21199, 43.99827], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "54 riverside dr warren me 04864", "cat": "address-typed", "at": [-69.23976, 44.11909], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "21 Talbot Ave", "cat": "address-street-only", "at": [-69.11134, 44.1076], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "2899 Sennebec Rd, Appleton, ME 04862, USA", "cat": "address-google", "at": [-69.24785, 44.28825], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "9 Beech St, Camden", "cat": "address", "at": [-69.08192, 44.21455], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "4 whitmore ave camden me 04843", "cat": "address-typed", "at": [-69.06591, 44.20732], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "102 Dublin Rd", "cat": "address-street-only", "at": [-69.11692, 44.05032], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "321 Commercial St, Rockport, ME 04856, USA", "cat": "address-google", "at": [-69.08089, 44.17947], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "1025 Pleasant Point Rd, Cushing", "cat": "address", "at": [-69.29981, 43.96399], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "87 thomaston st rockland me 04841", "cat": "address-typed", "at": [-69.11697, 44.0939], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "23 Belmont Ave", "cat": "address-street-only", "at": [-69.06428, 44.20511], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "11 Harbor Rd, Matinicus Isle Plantation, ME 04851, USA", "cat": "address-google", "at": [-68.89123, 43.8624], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "115 Dorman Rd, Washington", "cat": "address", "at": [-69.33061, 44.2921], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "31 baker st saint george me 04860", "cat": "address-typed", "at": [-69.20524, 43.96169], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "60 Eastward", "cat": "address-street-only", "at": [-69.07837, 44.1279], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "40 Old Tote Rd, South Thomaston, ME 04858, USA", "cat": "address-google", "at": [-69.13525, 44.01598], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "606 South Shore Rd, North Haven", "cat": "address", "at": [-68.82913, 44.16332], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "18 limerock st rockport me 04856", "cat": "address-typed", "at": [-69.07027, 44.18904], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "526 Old County Rd", "cat": "address-street-only", "at": [-69.11851, 44.12322], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "15 Knox St, Apt 1, Thomaston, ME 04861, USA", "cat": "address-google", "at": [-69.18259, 44.07788], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "147 Vinal St, Rockport", "cat": "address", "at": [-69.12676, 44.16217], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "96 limerock st rockland me 04841", "cat": "address-typed", "at": [-69.11436, 44.10439], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "15 Heald Hwy", "cat": "address-street-only", "at": [-69.21434, 44.21191], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "910 Burkettville Rd, Appleton, ME 04862, USA", "cat": "address-google", "at": [-69.29674, 44.28098], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "26 Hamilton Dr, Vinalhaven", "cat": "address", "at": [-68.81408, 44.04588], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "116 main st hope me 04847", "cat": "address-typed", "at": [-69.18694, 44.21415], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "1121 River Rd", "cat": "address-street-only", "at": [-69.18731, 44.03279], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "287 Broadway, Rockland, ME 04841, USA", "cat": "address-google", "at": [-69.11615, 44.10941], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "233 Liberty Rd, Washington", "cat": "address", "at": [-69.36293, 44.28901], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "41 maurice ave thomaston me 04861", "cat": "address-typed", "at": [-69.18919, 44.08561], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "20 Commercial St", "cat": "address-street-only", "at": [-69.07855, 44.19908], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "9 Halet Ave, Rockland, ME 04841, USA", "cat": "address-google", "at": [-69.13402, 44.09441], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "600 Vaughns Neck Rd, Warren", "cat": "address", "at": [-69.25357, 44.14652], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "607 atlantic hwy warren me 04864", "cat": "address-typed", "at": [-69.23316, 44.08929], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "10 Lovejoy St", "cat": "address-street-only", "at": [-69.11356, 44.09579], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "86 Delano Cove Rd, Friendship, ME 04547, USA", "cat": "address-google", "at": [-69.35312, 44.01324], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "17 Buttermilk Ln, Thomaston", "cat": "address", "at": [-69.14202, 44.08894], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "70 russell ave rockport me 04856", "cat": "address-typed", "at": [-69.06172, 44.18691], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "395 Middle Rd", "cat": "address-street-only", "at": [-68.84099, 44.16379], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "268 Pleasant Point Rd, Cushing, ME 04563, USA", "cat": "address-google", "at": [-69.25824, 44.00426], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "74 Broad Cove Ln, Owls Head", "cat": "address", "at": [-69.06033, 44.0895], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "60 ulmer st rockland me 04841", "cat": "address-typed", "at": [-69.12426, 44.10375], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "359 Old County Rd", "cat": "address-street-only", "at": [-69.12715, 44.11734], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "321 Highland Rd, Warren, ME 04864, USA", "cat": "address-google", "at": [-69.2145, 44.12549], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "4 Nabby Cove Rd, South Thomaston", "cat": "address", "at": [-69.11802, 44.03153], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "43 englishtown rd w saint george me 04860", "cat": "address-typed", "at": [-69.20751, 43.99815], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "29 Taylors Point Rd", "cat": "address-street-only", "at": [-69.22454, 43.99035], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "199 Gillette Rd, Hope, ME 04847, USA", "cat": "address-google", "at": [-69.16554, 44.23062], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "159 South Shore Dr, Owls Head", "cat": "address", "at": [-69.06412, 44.07379], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "9 harbor rd camden me 04843", "cat": "address-typed", "at": [-69.05876, 44.21457], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "149 Washington St", "cat": "address-street-only", "at": [-69.08119, 44.21932], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "34 Macks Pond Rd, Vinalhaven, ME 04863, USA", "cat": "address-google", "at": [-68.84537, 44.0525], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "2696 N Union Rd, Union", "cat": "address", "at": [-69.31204, 44.27609], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "129 harbor rd friendship me 04547", "cat": "address-typed", "at": [-69.33949, 43.97522], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "25 E Main St", "cat": "address-street-only", "at": [-68.83027, 44.04854], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "123 Town Hill Rd, Appleton, ME 04862, USA", "cat": "address-google", "at": [-69.25531, 44.29043], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "57 Patricia Ln, Saint George", "cat": "address", "at": [-69.1767, 43.99123], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "33 gleason st thomaston me 04861", "cat": "address-typed", "at": [-69.17918, 44.07803], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "21 Head Harbor Rd", "cat": "address-street-only", "at": [-68.61742, 44.02452], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "18 High St, Vinalhaven, ME 04863, USA", "cat": "address-google", "at": [-68.83624, 44.04757], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "344 Fitch Rd, Washington", "cat": "address", "at": [-69.42977, 44.22959], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "76 harbor rd friendship me 04547", "cat": "address-typed", "at": [-69.33677, 43.97878], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "874 River Rd", "cat": "address-street-only", "at": [-69.20028, 44.01863], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "725 Commercial St, Rockport, ME 04856, USA", "cat": "address-google", "at": [-69.08712, 44.15366], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "53 Chestnut St, Camden", "cat": "address", "at": [-69.06422, 44.20789], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "155 molyneaux rd camden me 04843", "cat": "address-typed", "at": [-69.10035, 44.23561], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "1803 Atlantic Hwy", "cat": "address-street-only", "at": [-69.25897, 44.11534], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "20 Cricket Ln, Rockport, ME 04856, USA", "cat": "address-google", "at": [-69.10061, 44.17139], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "76 Seasmoke Rd, Saint George", "cat": "address", "at": [-69.24426, 43.92499], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "36 south rd matinicus isle plantation me 04851", "cat": "address-typed", "at": [-68.89333, 43.8599], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "279 Arboretum Park Dr", "cat": "address-street-only", "at": [-69.21565, 44.08179], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "3061 Camden Rd, Warren, ME 04864, USA", "cat": "address-google", "at": [-69.1726, 44.16416], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "98 Bog Rd, Rockland", "cat": "address", "at": [-69.1435, 44.12783], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "655 liberty rd washington me 04862", "cat": "address-typed", "at": [-69.36016, 44.31769], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "9 Willow St", "cat": "address-street-only", "at": [-69.07262, 44.20751], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "671 Hatchet Mountain Rd, Hope, ME 04847, USA", "cat": "address-google", "at": [-69.21315, 44.25185], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "30 Mill Pond Ln, South Thomaston", "cat": "address", "at": [-69.13243, 44.05523], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "47 jones hill rd appleton me 04862", "cat": "address-typed", "at": [-69.23065, 44.2775], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "1267 Depot St", "cat": "address-street-only", "at": [-69.28627, 44.18004], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "117 Spear Mill Rd, Cushing, ME 04563, USA", "cat": "address-google", "at": [-69.21445, 44.06191], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "4 Lamphier Ln, Camden", "cat": "address", "at": [-69.0832, 44.22068], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "8 high st camden me 04843", "cat": "address-typed", "at": [-69.06418, 44.21282], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "138 Crystal Lake Rd", "cat": "address-street-only", "at": [-69.39105, 44.30079], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "52 Crescent St, Rockland, ME 04841, USA", "cat": "address-google", "at": [-69.10688, 44.09641], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "89 Ballyhac Rd, Owls Head", "cat": "address", "at": [-69.10074, 44.04832], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "1672 sennebec rd appleton me 04862", "cat": "address-typed", "at": [-69.25299, 44.2569], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "49 River Rd", "cat": "address-street-only", "at": [-69.20496, 43.9694], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "46 Sunrise Ln, Appleton, ME 04862, USA", "cat": "address-google", "at": [-69.25585, 44.25022], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "128 Jones Hill Rd, Hope", "cat": "address", "at": [-69.22904, 44.25627], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "48 lake ave rockland me 04841", "cat": "address-typed", "at": [-69.12235, 44.1277], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "16 Maple Dr", "cat": "address-street-only", "at": [-69.19288, 44.21138], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "24 Jones Hill Rd, Hope, ME 04847, USA", "cat": "address-google", "at": [-69.22666, 44.24905], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "65 High St, Camden", "cat": "address", "at": [-69.05589, 44.21872], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "111 oceanward dr friendship me 04547", "cat": "address-typed", "at": [-69.31231, 43.9903], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "79 Round House Rd", "cat": "address-street-only", "at": [-69.39759, 44.24374], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "123 Bog Rd, Rockland, ME 04841, USA", "cat": "address-google", "at": [-69.14244, 44.13139], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "1667 W Appleton Rd, Appleton", "cat": "address", "at": [-69.25961, 44.33528], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "10 south st rockland me 04841", "cat": "address-typed", "at": [-69.10415, 44.09502], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "162 Russell Ave", "cat": "address-street-only", "at": [-69.07033, 44.18751], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "18 Mad Acres Dr, Vinalhaven, ME 04863, USA", "cat": "address-google", "at": [-68.84081, 44.07357], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "407 Pleasant St, Rockland", "cat": "address", "at": [-69.13584, 44.10124], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "20 hillside ave owls head me 04854", "cat": "address-typed", "at": [-69.05823, 44.07527], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "424 Saint George Rd", "cat": "address-street-only", "at": [-69.16778, 44.05508], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "492 Mount Pleasant Rd, Union, ME 04862, USA", "cat": "address-google", "at": [-69.20477, 44.20043], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "100 Patterson Mill Rd, Warren", "cat": "address", "at": [-69.22892, 44.11977], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "55 ripley ln washington me 04574", "cat": "address-typed", "at": [-69.36456, 44.30876], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "579 Alford Lake Rd", "cat": "address-street-only", "at": [-69.20399, 44.25293], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "260 Old County Rd, Rockland, ME 04841, USA", "cat": "address-google", "at": [-69.13246, 44.11306], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "69 Luce Ln, Hope", "cat": "address", "at": [-69.17682, 44.23783], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "13 clamshell aly vinalhaven me 04863", "cat": "address-typed", "at": [-68.83275, 44.04649], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "855 Port Clyde Rd", "cat": "address-street-only", "at": [-69.25758, 43.9278], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "6 Lanes Island Rd, Vinalhaven, ME 04863, USA", "cat": "address-google", "at": [-68.83196, 44.04287], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "63 Smalls Ln, Owls Head", "cat": "address", "at": [-69.0979, 44.06934], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "30 shaw ave rockland me 04841", "cat": "address-typed", "at": [-69.11837, 44.10685], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "28 Mountainside Park", "cat": "address-street-only", "at": [-69.08145, 44.23564], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "258 Beechwood St, Thomaston, ME 04861, USA", "cat": "address-google", "at": [-69.17541, 44.10633], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "694 Oyster River Rd, Warren", "cat": "address", "at": [-69.22474, 44.10918], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "38 ashley ter rockport me 04856", "cat": "address-typed", "at": [-69.09998, 44.13802], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "20 Natalie Ct", "cat": "address-street-only", "at": [-69.18822, 44.0692], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "4 Sportsmans Way, Vinalhaven, ME 04863, USA", "cat": "address-google", "at": [-68.85763, 44.08969], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "18 Mechanic St, Camden", "cat": "address", "at": [-69.06595, 44.21007], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "39 mistic ave rockport me 04856", "cat": "address-typed", "at": [-69.08785, 44.19119], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "14 North Shore Dr", "cat": "address-street-only", "at": [-69.10394, 44.07657], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "3472 Heald Hwy, Union, ME 04862, USA", "cat": "address-google", "at": [-69.33707, 44.22614], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "2406 Appleton Ridge Rd, Appleton", "cat": "address", "at": [-69.23222, 44.31848], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "8 grove st camden me 04843", "cat": "address-typed", "at": [-69.07158, 44.21516], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "18 Trinity St", "cat": "address-street-only", "at": [-69.10422, 44.11389], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "10 Pine St, Thomaston, ME 04861, USA", "cat": "address-google", "at": [-69.17296, 44.08012], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "260 Hidden Acres, Union", "cat": "address", "at": [-69.25311, 44.18976], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "56 tamarack trl camden me 04843", "cat": "address-typed", "at": [-69.07968, 44.23454], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "147 Cottage Ln", "cat": "address-street-only", "at": [-69.26175, 44.26279], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "152 Harts Mill Rd, Hope, ME 04847, USA", "cat": "address-google", "at": [-69.2012, 44.20701], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "299 Glenmere Rd, Saint George", "cat": "address", "at": [-69.26233, 43.93835], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "9 halls ln rockland me 04841", "cat": "address-typed", "at": [-69.11161, 44.09759], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "4 Sweetbrier Rd", "cat": "address-street-only", "at": [-69.08943, 44.22147], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "565 South Shore Rd, North Haven, ME 04853, USA", "cat": "address-google", "at": [-68.82678, 44.16166], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "9 Ingraham Dr, Owls Head", "cat": "address", "at": [-69.10996, 44.08935], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "34 washington st camden me 04843", "cat": "address-typed", "at": [-69.06688, 44.21018], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "12 Emery Wharf Rd", "cat": "address-street-only", "at": [-69.14259, 44.00245], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "321 Hidden Acres, Union, ME 04862, USA", "cat": "address-google", "at": [-69.25313, 44.18815], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "39 Rankin St, Rockland", "cat": "address", "at": [-69.11236, 44.10973], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "117 heidi ln warren me 04864", "cat": "address-typed", "at": [-69.26876, 44.16513], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "38 The Woods Rd", "cat": "address-street-only", "at": [-69.25779, 44.21279], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "450 Linda Ln, Warren, ME 04864, USA", "cat": "address-google", "at": [-69.28183, 44.13542], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "29 Birch Dr, Friendship", "cat": "address", "at": [-69.3388, 44.00285], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "63 raccoon rd cushing me 04563", "cat": "address-typed", "at": [-69.28513, 44.00656], "km": 0.3, "src": "openaddresses-me", "county": "Knox"}
+{"q": "40 Bay View St", "cat": "address-street-only", "at": [-69.06337, 44.20859], "km": 0.3, "src": "openaddresses-me", "county": "Knox", "top": 5}
+{"q": "31 Deer View Ln, Dover Foxcroft, ME 04426, USA", "cat": "address-google", "at": [-69.23649, 45.19392], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "32 Edgewater Rd, Bowerbank", "cat": "address", "at": [-69.24758, 45.26942], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "49 kulas rd parkman me 04923", "cat": "address-typed", "at": [-69.44125, 45.08586], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "2 Oakes Manor Rd", "cat": "address-street-only", "at": [-69.35321, 45.16414], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "11 Center Ln, Beaver Cove, ME 04441, USA", "cat": "address-google", "at": [-69.5456, 45.53816], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "372 Maple Rd, Atkinson Township", "cat": "address", "at": [-68.99076, 45.13739], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "458 pine st dover foxcroft me 04426", "cat": "address-typed", "at": [-69.24461, 45.17968], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "14 S Hemlock Ln", "cat": "address-street-only", "at": [-69.57234, 45.50622], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "279 Loon Club Rd, Monson, ME 04464, USA", "cat": "address-google", "at": [-69.53843, 45.28156], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "369 Manhanock Pond Rd, Sangerville", "cat": "address", "at": [-69.37271, 45.14319], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "1 bobcat knob greenville me 04441", "cat": "address-typed", "at": [-69.52474, 45.46613], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "432 Milo Rd", "cat": "address-street-only", "at": [-69.19674, 45.2014], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "523 Main Rd, Brownville, ME 04414, USA", "cat": "address-google", "at": [-69.03673, 45.31464], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "16 Wallace Rd, Cove Point Township", "cat": "address", "at": [-69.62136, 45.47507], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "1197 bear hill rd dover foxcroft me 04426", "cat": "address-typed", "at": [-69.18833, 45.13585], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "110 S Stagecoach Rd", "cat": "address-street-only", "at": [-69.08254, 45.18517], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "15 Moosehead Lake Rd, Greenville, ME 04441, USA", "cat": "address-google", "at": [-69.59227, 45.458], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "370 Jaquith Pond Rd, Brownville", "cat": "address", "at": [-68.97352, 45.3388], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "102 back rd abbot me 04406", "cat": "address-typed", "at": [-69.40798, 45.17099], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "66 Shaw Rd", "cat": "address-street-only", "at": [-69.21543, 45.09769], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "80 Sebec Village Rd, Sebec, ME 04481, USA", "cat": "address-google", "at": [-69.10037, 45.23405], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "84 Fire Tower Rd, Medford", "cat": "address", "at": [-68.87969, 45.23649], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "319 state highway 150 parkman me 04443", "cat": "address-typed", "at": [-69.41562, 45.15368], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "1304 Dexter Rd", "cat": "address-street-only", "at": [-69.23089, 45.16314], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "146 Main Rd, Abbot, ME 04406, USA", "cat": "address-google", "at": [-69.46384, 45.20795], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "22 Mayhew Mnr, Greenville", "cat": "address", "at": [-69.59525, 45.4571], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "62 andrews rd guilford me 04426", "cat": "address-typed", "at": [-69.30506, 45.18225], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "996 Black Point Rd", "cat": "address-street-only", "at": [-69.57589, 45.56117], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "448 Frenchtown Rd, Frenchtown Township, ME 04441, USA", "cat": "address-google", "at": [-69.40333, 45.65537], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "84 Sargent Hill Dr, Milo", "cat": "address", "at": [-69.01158, 45.24988], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "129 riverside st milo me 04463", "cat": "address-typed", "at": [-68.98302, 45.23973], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "1034 South St", "cat": "address-street-only", "at": [-69.22974, 45.18166], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "153 Main Rd, Abbot, ME 04406, USA", "cat": "address-google", "at": [-69.4575, 45.19917], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "221 Ram Island Rd, Bowerbank", "cat": "address", "at": [-69.20192, 45.26547], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "1 robson is t4 r9 nwp me 04414", "cat": "address-typed", "at": [-68.94999, 45.43233], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "1062 South St", "cat": "address-street-only", "at": [-69.22951, 45.17961], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "71 East Rd, Greenville, ME 04441, USA", "cat": "address-google", "at": [-69.5651, 45.45932], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "87 Court St, Dover Foxcroft", "cat": "address", "at": [-69.22557, 45.18034], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "12 steward rd monson me 04464", "cat": "address-typed", "at": [-69.45108, 45.27385], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "413 Milo Rd", "cat": "address-street-only", "at": [-69.07511, 45.23245], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "40 Thomas Rd, Elliottsville Township, ME 04443, USA", "cat": "address-google", "at": [-69.35836, 45.37421], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "19 East Ln, Ebeemee Township", "cat": "address", "at": [-69.01582, 45.44416], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "334 n dexter rd sangerville me 04479", "cat": "address-typed", "at": [-69.34416, 45.1362], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "49 Fire Tower Rd", "cat": "address-street-only", "at": [-68.88445, 45.23975], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "821 Greenville Rd, Monson, ME 04464, USA", "cat": "address-google", "at": [-69.54165, 45.33492], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "108 Levenseller Rd, Atkinson Township", "cat": "address", "at": [-69.05969, 45.15547], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "2 ledge dr abbot me 04406", "cat": "address-typed", "at": [-69.46575, 45.17187], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "22 Haley Ct", "cat": "address-street-only", "at": [-69.36664, 45.16508], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "470 Milo Rd, Sebec, ME 04481, USA", "cat": "address-google", "at": [-69.0804, 45.23138], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "6 Chipmunk Ln E, Harfords Point Township", "cat": "address", "at": [-69.62458, 45.50272], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "103 main rd abbot me 04406", "cat": "address-typed", "at": [-69.45116, 45.1836], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "10 N Ridge Rd", "cat": "address-street-only", "at": [-69.5471, 45.54417], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "63 Cates Rd, Parkman, ME 04923, USA", "cat": "address-google", "at": [-69.40625, 45.08511], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "6 Summer St, Guilford", "cat": "address", "at": [-69.38939, 45.17061], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "611 parsons landing rd dover foxcroft me 04426", "cat": "address-typed", "at": [-69.18276, 45.2509], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "311 Shore Rd S", "cat": "address-street-only", "at": [-69.24134, 45.2512], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "11 Free St, Dover Foxcroft, ME 04426, USA", "cat": "address-google", "at": [-69.21911, 45.19188], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "154 Main St, Sangerville", "cat": "address", "at": [-69.3589, 45.16743], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "477 milo rd dover foxcroft me 04426", "cat": "address-typed", "at": [-69.19114, 45.20118], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "8 Eveleth Dr", "cat": "address-street-only", "at": [-69.6005, 45.39759], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "20 Blanchard Rd, Shirley, ME 04464, USA", "cat": "address-google", "at": [-69.58862, 45.34648], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "959 State Highway 150, Parkman", "cat": "address", "at": [-69.44818, 45.11699], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "1308 parkman rd wellington me 04942", "cat": "address-typed", "at": [-69.53123, 45.09364], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "925 Greeleys Landing Rd", "cat": "address-street-only", "at": [-69.24, 45.24386], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "9 Maple St, Sangerville, ME 04479, USA", "cat": "address-google", "at": [-69.36007, 45.16519], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "50 Cook Is, Orneville Township", "cat": "address", "at": [-68.92246, 45.18571], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "122 washington st greenville me 04441", "cat": "address-typed", "at": [-69.58311, 45.45294], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "1065 Tirio Access Rd", "cat": "address-street-only", "at": [-68.9793, 45.70183], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "4 Wallace St, Monson, ME 04464, USA", "cat": "address-google", "at": [-69.49254, 45.31803], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "81 E Journeys End, Frenchtown Township", "cat": "address", "at": [-69.42434, 45.66632], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "25 tranquility way t1 r9 wels me 04457", "cat": "address-typed", "at": [-68.8478, 45.71878], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "32 Summer St", "cat": "address-street-only", "at": [-69.22926, 45.18753], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "11 Summer St, Dover Foxcroft, ME 04426, USA", "cat": "address-google", "at": [-69.23038, 45.18609], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "9 State Park Rd, Dover Foxcroft", "cat": "address", "at": [-69.2414, 45.24921], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "33 doyon ln kingsbury plantation me 04942", "cat": "address-typed", "at": [-69.65341, 45.10903], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "4 Farm Rd", "cat": "address-street-only", "at": [-69.57216, 45.47374], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "9 River St, Guilford, ME 04443, USA", "cat": "address-google", "at": [-69.38009, 45.16913], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "123 Shore Rd N, Dover Foxcroft", "cat": "address", "at": [-69.25607, 45.26539], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "157 bowerbank rd sebec me 04481", "cat": "address-typed", "at": [-69.13764, 45.27796], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "100 Sebec Village Rd", "cat": "address-street-only", "at": [-69.10143, 45.23525], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "162 Greenville Rd, Shirley, ME 04485, USA", "cat": "address-google", "at": [-69.5953, 45.37415], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "21 Kingsbury Rd, Wellington", "cat": "address", "at": [-69.62438, 45.08065], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "1091 oliver hill rd dover foxcroft me 04426", "cat": "address-typed", "at": [-69.20683, 45.09666], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "25 Graves Way", "cat": "address-street-only", "at": [-69.6491, 45.36364], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "23 Tenney Hill Rd, Monson, ME 04464, USA", "cat": "address-google", "at": [-69.49924, 45.28488], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "1906 Dexter Rd, Dover Foxcroft", "cat": "address", "at": [-69.221, 45.12485], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "20 front st brownville me 04414", "cat": "address-typed", "at": [-69.05401, 45.3515], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "159 Silvers Mills Rd", "cat": "address-street-only", "at": [-69.33257, 45.1243], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "1886 Golden Rd, T1 R9 Wels, ME 04457, USA", "cat": "address-google", "at": [-68.83942, 45.73045], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "16 Lawrence Ave, Greenville", "cat": "address", "at": [-69.59271, 45.46955], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "59 dwelley ave dover foxcroft me 04426", "cat": "address-typed", "at": [-69.24058, 45.18855], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "343 N Ridge Rd", "cat": "address-street-only", "at": [-69.5605, 45.56234], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "112 Stonebridge Ln, Parkman, ME 04443, USA", "cat": "address-google", "at": [-69.42955, 45.12798], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "26 Harmon Rd, Sebec", "cat": "address", "at": [-69.10262, 45.24203], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "100 front st brownville me 04414", "cat": "address-typed", "at": [-69.05782, 45.35756], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "48 Piper Ln", "cat": "address-street-only", "at": [-69.53187, 45.21003], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "47 Doore Rd, Dover Foxcroft, ME 04426, USA", "cat": "address-google", "at": [-69.14285, 45.16472], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "388 Vaughn Rd, Dover Foxcroft", "cat": "address", "at": [-69.19329, 45.18578], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "15 worcester hwy kingsbury plantation me 04942", "cat": "address-typed", "at": [-69.65808, 45.11571], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "129 Pond Rd", "cat": "address-street-only", "at": [-69.52828, 45.21811], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "15 Vernott Rd, Parkman, ME 04443, USA", "cat": "address-google", "at": [-69.45068, 45.11511], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "2 Elm St, Guilford", "cat": "address", "at": [-69.38609, 45.16723], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "5 alton st milo me 04463", "cat": "address-typed", "at": [-68.9808, 45.24852], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "89 Lily Bay Rd", "cat": "address-street-only", "at": [-69.59071, 45.46518], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "286 N Dexter Rd, Sangerville, ME 04479, USA", "cat": "address-google", "at": [-69.34558, 45.13936], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "472 W Main St, Milo", "cat": "address", "at": [-69.03681, 45.24155], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "6 cedar st guilford me 04443", "cat": "address-typed", "at": [-69.38904, 45.1701], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "14 Ryder Ave", "cat": "address-street-only", "at": [-69.05103, 45.3473], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "67 High St, Brownville, ME 04414, USA", "cat": "address-google", "at": [-69.04308, 45.30633], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "11 Green St, Dover Foxcroft", "cat": "address", "at": [-69.23665, 45.18562], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "859 n guilford rd monson me 04464", "cat": "address-typed", "at": [-69.4413, 45.24648], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "346 Water St", "cat": "address-street-only", "at": [-69.32132, 45.17598], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "154 Water St, Guilford, ME 04443, USA", "cat": "address-google", "at": [-69.35775, 45.17212], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "17 Henderson St, Brownville", "cat": "address", "at": [-69.05564, 45.35152], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "152 wheaton rd dover foxcroft me 04426", "cat": "address-typed", "at": [-69.15865, 45.1043], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "66 Hill Rd", "cat": "address-street-only", "at": [-68.86742, 45.72913], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "1116 Medford Center Rd, Medford, ME 04453, USA", "cat": "address-google", "at": [-68.82667, 45.25274], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "33 Riverbend Dr, Guilford", "cat": "address", "at": [-69.39926, 45.16713], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "48 ross rd brownville me 04414", "cat": "address-typed", "at": [-69.00558, 45.3374], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "17 Shirley Rd", "cat": "address-street-only", "at": [-69.58306, 45.26816], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "424 Pleasant River Rd, Milo, ME 04463, USA", "cat": "address-google", "at": [-69.00239, 45.2828], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "1022 Bangor Rd, Dover Foxcroft", "cat": "address", "at": [-69.15451, 45.15312], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "1117 state highway 150 parkman me 04923", "cat": "address-typed", "at": [-69.44964, 45.1067], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "235 Pleasant River Rd", "cat": "address-street-only", "at": [-68.98314, 45.27484], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "2319 Elliottsville Rd, Willimantic, ME 04443, USA", "cat": "address-google", "at": [-69.40672, 45.30946], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "71 Craft Rd, Greenville", "cat": "address", "at": [-69.6077, 45.46449], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "30 morton ave dover foxcroft me 04426", "cat": "address-typed", "at": [-69.22885, 45.19043], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "9 Village St", "cat": "address-street-only", "at": [-69.59126, 45.46315], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "1073 W Main St, Ste 7, Dover Foxcroft, ME 04426, USA", "cat": "address-google", "at": [-69.25708, 45.18304], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "325 Greeleys Landing Rd, Dover Foxcroft", "cat": "address", "at": [-69.23376, 45.20664], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "15 lake rd s orneville township me 04463", "cat": "address-typed", "at": [-68.90945, 45.16222], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "105 Main St", "cat": "address-street-only", "at": [-69.35724, 45.1648], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "10 Second St, Milo, ME 04463, USA", "cat": "address-google", "at": [-68.96804, 45.23427], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "48 Lake Rd N, Orneville Township", "cat": "address", "at": [-68.9073, 45.16599], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "13 wells st greenville me 04441", "cat": "address-typed", "at": [-69.59192, 45.47067], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "134 Church St", "cat": "address-street-only", "at": [-69.03158, 45.31397], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "217 N Dexter Rd, Sangerville, ME 04479, USA", "cat": "address-google", "at": [-69.34757, 45.14412], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "18 Pine Knoll Dr, Sebec", "cat": "address", "at": [-69.11999, 45.2733], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "420 maple rd atkinson township me 04426", "cat": "address-typed", "at": [-68.97652, 45.12826], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "25 Homer Hill Rd", "cat": "address-street-only", "at": [-69.50614, 45.28971], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "8 Cuttler Way, Sangerville, ME 04479, USA", "cat": "address-google", "at": [-69.3311, 45.09597], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "6 Railroad Ave, Dover Foxcroft", "cat": "address", "at": [-69.22589, 45.18605], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "396 lakeview rd milo me 04463", "cat": "address-typed", "at": [-68.96571, 45.29305], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "65 McDonald Rd", "cat": "address-street-only", "at": [-69.45539, 45.14079], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "29 Alder Ln, Blanchard Township, ME 04406, USA", "cat": "address-google", "at": [-69.54979, 45.21473], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "141 Knights Landing Rd, Brownville", "cat": "address", "at": [-68.95084, 45.35984], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "441 state highway 150 parkman me 04443", "cat": "address-typed", "at": [-69.41906, 45.14531], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "77 Lake Rd S", "cat": "address-street-only", "at": [-68.91449, 45.1615], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "123 Grove St, Dover Foxcroft, ME 04426, USA", "cat": "address-google", "at": [-69.22064, 45.17985], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "325 Pritham Ave, Greenville", "cat": "address", "at": [-69.60768, 45.46002], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "65 huff corner rd wellington me 04942", "cat": "address-typed", "at": [-69.60014, 45.05114], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "42 Henderson St", "cat": "address-street-only", "at": [-69.05799, 45.3508], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "12 Shady Wood Ln, Dover Foxcroft, ME 04426, USA", "cat": "address-google", "at": [-69.23625, 45.2517], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "129 N Dexter Rd, Sangerville", "cat": "address", "at": [-69.35031, 45.15141], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "218 east rd greenville me 04441", "cat": "address-typed", "at": [-69.54361, 45.45774], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "5 Chieftan Hts", "cat": "address-street-only", "at": [-69.59103, 45.4659], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "816 Blanchard Rd, Blanchard Township, ME 04406, USA", "cat": "address-google", "at": [-69.57601, 45.26754], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "777 Moosehead Lake Rd, Greenville", "cat": "address", "at": [-69.59452, 45.4058], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "46 n birch st greenville me 04441", "cat": "address-typed", "at": [-69.6161, 45.46379], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "13 Summer St", "cat": "address-street-only", "at": [-69.23028, 45.18615], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "77 Railroad Ave, Brownville, ME 04414, USA", "cat": "address-google", "at": [-69.05824, 45.35015], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "4 Prides Loop, Abbot", "cat": "address", "at": [-69.46271, 45.20437], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "138 philpot ridge rd orneville township me 04463", "cat": "address-typed", "at": [-69.00136, 45.19058], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "273 Rock Ridge Rd", "cat": "address-street-only", "at": [-68.85297, 45.71253], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "731 N Guilford Rd, Monson, ME 04464, USA", "cat": "address-google", "at": [-69.45297, 45.24841], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "38 Billington Rd, Milo", "cat": "address", "at": [-69.00643, 45.24261], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "26 davis ridge rd harfords point township me 04442", "cat": "address-typed", "at": [-69.61774, 45.49685], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "34 Lake Ave", "cat": "address-street-only", "at": [-68.95191, 45.36108], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "75 Bradley Rd, Dover Foxcroft, ME 04426, USA", "cat": "address-google", "at": [-69.18637, 45.16054], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "359 Bangor Rd, Dover Foxcroft", "cat": "address", "at": [-69.20987, 45.17613], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "2 hovey rd milo me 04463", "cat": "address-typed", "at": [-68.97427, 45.25186], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "246 Greeleys Landing Rd", "cat": "address-street-only", "at": [-69.23558, 45.19961], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "96 Lakeview St, Greenville, ME 04441, USA", "cat": "address-google", "at": [-69.59919, 45.46301], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "39 Herring St, Dover Foxcroft", "cat": "address", "at": [-69.21301, 45.19739], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "95 shirley rd blanchard township me 04406", "cat": "address-typed", "at": [-69.58461, 45.27417], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "72 S Cove Rd", "cat": "address-street-only", "at": [-69.32676, 45.26391], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "1 Gellerson Ln, Dover Foxcroft, ME 04426, USA", "cat": "address-google", "at": [-69.24269, 45.17972], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "23 Ferry Rd, Milo", "cat": "address", "at": [-68.98018, 45.2345], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "1842 cliff lake rd soper mountain township me 04457", "cat": "address-typed", "at": [-69.25193, 46.38847], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "9 Forest Ave", "cat": "address-street-only", "at": [-69.49254, 45.2887], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "430 Pine St, Dover Foxcroft, ME 04426, USA", "cat": "address-google", "at": [-69.24203, 45.18039], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "75 Lancaster Ave, Dover Foxcroft", "cat": "address", "at": [-69.24356, 45.18711], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "5919 golden rd t3 r11 wels me 04457", "cat": "address-typed", "at": [-69.13831, 45.87574], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "354 Lily Bay Rd", "cat": "address-street-only", "at": [-69.58001, 45.49162], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "200 Elm St, Milo, ME 04463, USA", "cat": "address-google", "at": [-68.96894, 45.24036], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "77 Ledge Rd, Beaver Cove", "cat": "address", "at": [-69.55462, 45.55073], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "472 parkman rd wellington me 04942", "cat": "address-typed", "at": [-69.56018, 45.05052], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "6 Shamrock Rd", "cat": "address-street-only", "at": [-69.12734, 45.12818], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "28 Lily Bay Rd, Greenville, ME 04441, USA", "cat": "address-google", "at": [-69.59152, 45.46077], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "412 Lily Bay Rd, Greenville", "cat": "address", "at": [-69.57606, 45.49937], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "439 north rd sebec me 04481", "cat": "address-typed", "at": [-69.14478, 45.23489], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "470 Steadmans Landing Rd", "cat": "address-street-only", "at": [-69.20083, 45.24433], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "35 Doyon Ln, Kingsbury Plantation, ME 04942, USA", "cat": "address-google", "at": [-69.65346, 45.10874], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "202 Grove St, Dover Foxcroft", "cat": "address", "at": [-69.22287, 45.17508], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "4 pleasant st milo me 04463", "cat": "address-typed", "at": [-68.98608, 45.25363], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "2 Weymouth Ln", "cat": "address-street-only", "at": [-68.83213, 45.2385], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "125 Anderson Rd, Sangerville, ME 04479, USA", "cat": "address-google", "at": [-69.31227, 45.12232], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "16 Hovey Rd, Milo", "cat": "address", "at": [-68.97333, 45.25188], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "748 black point rd beaver cove me 04441", "cat": "address-typed", "at": [-69.56617, 45.56099], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "8 Spencer Rd", "cat": "address-street-only", "at": [-69.00832, 45.34341], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "215 Slipper Ln, Lake View Plantation, ME 04463, USA", "cat": "address-google", "at": [-68.92746, 45.40258], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "259 Pritham Ave, Greenville", "cat": "address", "at": [-69.60459, 45.46035], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "1995 bodfish valley rd elliottsville township me 04443", "cat": "address-typed", "at": [-69.35886, 45.37127], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "58 Moosehead Lake Rd", "cat": "address-street-only", "at": [-69.59269, 45.45501], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "40 Halls Ave, Greenville, ME 04441, USA", "cat": "address-google", "at": [-69.58914, 45.47997], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "106 Indian Point Loop, Monson", "cat": "address", "at": [-69.51957, 45.28165], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "179 goff rd sangerville me 04479", "cat": "address-typed", "at": [-69.35028, 45.0778], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "41 Woods And Water Way", "cat": "address-street-only", "at": [-69.65933, 45.51652], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "123 Levenseller Rd, Atkinson Township, ME 04426, USA", "cat": "address-google", "at": [-69.05266, 45.15571], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "35 Pritham Ave, Greenville", "cat": "address", "at": [-69.59347, 45.45905], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "140 billington rd milo me 04463", "cat": "address-typed", "at": [-69.00155, 45.23653], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "2237 Katahdin Iron Works Rd", "cat": "address-street-only", "at": [-69.24497, 45.47204], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "602 Railroad Bed Rd, Lake View Plantation, ME 04463, USA", "cat": "address-google", "at": [-68.90293, 45.38386], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "29 Walters Rd, Lily Bay Township", "cat": "address", "at": [-69.51158, 45.59908], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "21 grange st dover foxcroft me 04426", "cat": "address-typed", "at": [-69.23809, 45.18518], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "267 North Shore Rd", "cat": "address-street-only", "at": [-68.93693, 45.42379], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "4 Ledge Dr, Greenville, ME 04441, USA", "cat": "address-google", "at": [-69.59293, 45.42924], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "21 Wilson Ln, Monson", "cat": "address", "at": [-69.5192, 45.27829], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "29 leeman rd abbot me 04406", "cat": "address-typed", "at": [-69.411, 45.18391], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "549 Rock Ridge Rd", "cat": "address-street-only", "at": [-68.85483, 45.69821], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "222 Cotton Brook Rd, Dover Foxcroft, ME 04426, USA", "cat": "address-google", "at": [-69.22303, 45.25875], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "136 Ladd Rd, Sebec", "cat": "address", "at": [-69.10726, 45.22155], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "107 n stagecoach rd atkinson township me 04426", "cat": "address-typed", "at": [-69.08378, 45.19111], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "35 School Rd", "cat": "address-street-only", "at": [-69.16905, 45.18682], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "62 Autumn Ave, Dover Foxcroft, ME 04426, USA", "cat": "address-google", "at": [-69.23151, 45.19038], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "36 Depot St, Moosehead Junction Township", "cat": "address", "at": [-69.6215, 45.45932], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "496 milo rd sebec me 04481", "cat": "address-typed", "at": [-69.08288, 45.23095], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "35 Breezy Point Dr", "cat": "address-street-only", "at": [-68.85174, 45.72181], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "182 Steward Rd, Monson, ME 04464, USA", "cat": "address-google", "at": [-69.44825, 45.26343], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "63 Front St, Brownville", "cat": "address", "at": [-69.05504, 45.35439], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "39 hemlock rd beaver cove me 04441", "cat": "address-typed", "at": [-69.55102, 45.55031], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "32 Moose Ln", "cat": "address-street-only", "at": [-69.56706, 45.56361], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "18 Billington Rd, Milo, ME 04463, USA", "cat": "address-google", "at": [-69.00698, 45.24346], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "253 Tims Cove Rd, Willimantic", "cat": "address", "at": [-69.341, 45.27482], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "380 pine st dover foxcroft me 04426", "cat": "address-typed", "at": [-69.23729, 45.181], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "56 S Cove Rd", "cat": "address-street-only", "at": [-69.32832, 45.26343], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "103 Turtle Cove Rd, Sebec, ME 04481, USA", "cat": "address-google", "at": [-69.15363, 45.26564], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "1642 Elm St, Orneville Township", "cat": "address", "at": [-68.87242, 45.17757], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "62 walters rd lily bay township me 04441", "cat": "address-typed", "at": [-69.51434, 45.59791], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "150 N Bay Rd", "cat": "address-street-only", "at": [-69.52086, 45.60547], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "42 Mayhew Mnr, Greenville, ME 04441, USA", "cat": "address-google", "at": [-69.59547, 45.45582], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "189 Highland Rd, Dover Foxcroft", "cat": "address", "at": [-69.19699, 45.25773], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "62 main st milo me 04463", "cat": "address-typed", "at": [-68.98671, 45.25281], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "26 Barrows Falls Rd", "cat": "address-street-only", "at": [-69.5555, 45.25096], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "54 High St, Dover Foxcroft, ME 04426, USA", "cat": "address-google", "at": [-69.22521, 45.18186], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "32 Second St, Milo", "cat": "address", "at": [-68.97044, 45.23492], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "11 sanders point rd greenville me 04441", "cat": "address-typed", "at": [-69.543, 45.46727], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "115 Ridge Pkwy", "cat": "address-street-only", "at": [-69.59401, 45.48313], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "403 Pleasant River Rd, Milo, ME 04463, USA", "cat": "address-google", "at": [-68.99577, 45.28168], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "67 Pond Rd, Abbot", "cat": "address", "at": [-69.50087, 45.21228], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "1 oakes manor rd sangerville me 04479", "cat": "address-typed", "at": [-69.35358, 45.16405], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "33 Deste Rd", "cat": "address-street-only", "at": [-68.99898, 45.25105], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "69 Lancaster Ave, Dover Foxcroft, ME 04426, USA", "cat": "address-google", "at": [-69.24312, 45.18731], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "104 E Main St, Dover Foxcroft", "cat": "address", "at": [-69.22784, 45.18367], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "934 w main st dover foxcroft me 04426", "cat": "address-typed", "at": [-69.24187, 45.18599], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "48 W Main St", "cat": "address-street-only", "at": [-68.99471, 45.2491], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "1287 Parkman Rd, Wellington, ME 04942, USA", "cat": "address-google", "at": [-69.53324, 45.09366], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "20 Gerrish Cove Rd, Lake View Plantation", "cat": "address", "at": [-68.93175, 45.33058], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "454 tenney hill rd monson me 04464", "cat": "address-typed", "at": [-69.49371, 45.2568], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "18 Lakeview St", "cat": "address-street-only", "at": [-69.5948, 45.46], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "257 Pritham Ave, Greenville, ME 04441, USA", "cat": "address-google", "at": [-69.60426, 45.46049], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "68 Gales Rd, Abbot", "cat": "address", "at": [-69.44714, 45.1598], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "3 moulton hill rd sebec me 04481", "cat": "address-typed", "at": [-69.11589, 45.26915], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "143 Larrabee Farm Rd", "cat": "address-street-only", "at": [-69.20909, 45.25909], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "750 E Dover Rd, Dover Foxcroft, ME 04426, USA", "cat": "address-google", "at": [-69.14745, 45.16618], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "113 Main Rd, Abbot", "cat": "address", "at": [-69.4523, 45.18676], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "35 spencer rd brownville me 04414", "cat": "address-typed", "at": [-69.00253, 45.34376], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "147 Rock Ridge Rd", "cat": "address-street-only", "at": [-68.8455, 45.71663], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "20 Village St, Greenville, ME 04441, USA", "cat": "address-google", "at": [-69.59223, 45.46286], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "45 Snows Pond Rd, Dover Foxcroft", "cat": "address", "at": [-69.23889, 45.19855], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "3 maple st guilford me 04443", "cat": "address-typed", "at": [-69.3925, 45.16979], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "42 Edgewater Rd", "cat": "address-street-only", "at": [-69.24818, 45.26998], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "1866 Dexter Rd, Dover Foxcroft, ME 04426, USA", "cat": "address-google", "at": [-69.22288, 45.12744], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "146 Park St, Milo", "cat": "address", "at": [-68.99246, 45.26458], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "273 stanchfield ridge rd milo me 04463", "cat": "address-typed", "at": [-68.98286, 45.30333], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "10 Lake Rd N", "cat": "address-street-only", "at": [-68.9081, 45.16374], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "155 McPhetres Rd, Sangerville, ME 04479, USA", "cat": "address-google", "at": [-69.37232, 45.16079], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "74 North Shore Rd, Blanchard Township", "cat": "address", "at": [-69.5514, 45.22057], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "410 church st brownville me 04414", "cat": "address-typed", "at": [-69.03411, 45.34724], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "46 Lily Bay Rd", "cat": "address-street-only", "at": [-69.59058, 45.46189], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "921 Main Rd, Brownville, ME 04414, USA", "cat": "address-google", "at": [-69.0437, 45.32684], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "75 Oak Ridge Rd, Shirley", "cat": "address", "at": [-69.58055, 45.39772], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "35 howard point rd lake view plantation me 04463", "cat": "address-typed", "at": [-68.94677, 45.37074], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "315 Harfords Point Rd", "cat": "address-street-only", "at": [-69.62442, 45.49503], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "48 N Wiggin St, Greenville, ME 04441, USA", "cat": "address-google", "at": [-69.61465, 45.46373], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "83 Ramsdell Ridge Rd, Milo", "cat": "address", "at": [-68.97677, 45.28359], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "11 hancock st dover foxcroft me 04426", "cat": "address-typed", "at": [-69.24167, 45.192], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "20 Burough Rd", "cat": "address-street-only", "at": [-69.23336, 45.16065], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "551 Bear Hill Rd, Dover Foxcroft, ME 04426, USA", "cat": "address-google", "at": [-69.21486, 45.17485], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "13 Blaine Ave, Guilford", "cat": "address", "at": [-69.3807, 45.17202], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "16 east dr sebec me 04481", "cat": "address-typed", "at": [-69.14495, 45.26406], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "104 Ridge Pkwy", "cat": "address-street-only", "at": [-69.59321, 45.48279], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "856 Williamsburg Rd, Williamsburg Township, ME 04414, USA", "cat": "address-google", "at": [-69.08786, 45.36294], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "12 Cross St, Greenville", "cat": "address", "at": [-69.59764, 45.46104], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "159 ebeemee lake rd ebeemee township me 04414", "cat": "address-typed", "at": [-68.98711, 45.461], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "75 Pleasant St", "cat": "address-street-only", "at": [-69.02917, 45.30249], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "133 West Rd, Shirley, ME 04406, USA", "cat": "address-google", "at": [-69.63162, 45.36395], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "266 Lily Bay Rd, Greenville", "cat": "address", "at": [-69.58594, 45.47982], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "218 citron hill rd sebec me 04481", "cat": "address-typed", "at": [-69.17556, 45.26268], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis"}
+{"q": "11 Gellerson Ln", "cat": "address-street-only", "at": [-69.24137, 45.17998], "km": 0.3, "src": "openaddresses-me", "county": "Piscataquis", "top": 5}
+{"q": "04210", "cat": "zip", "at": [-70.24965, 44.08454], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04079", "cat": "zip", "at": [-69.98104, 43.79076], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04685", "cat": "zip", "at": [-68.44397, 44.15381], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04488", "cat": "zip", "at": [-69.12843, 44.88265], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04463", "cat": "zip", "at": [-68.89511, 45.28683], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04572", "cat": "zip", "at": [-69.38335, 44.12208], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04606", "cat": "zip", "at": [-67.71236, 44.54073], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04064", "cat": "zip", "at": [-70.38832, 43.52504], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04457", "cat": "zip", "at": [-68.53445, 45.44553], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04955", "cat": "zip", "at": [-69.99334, 44.64721], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04460", "cat": "zip", "at": [-68.52483, 45.64087], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04939", "cat": "zip", "at": [-69.15877, 45.07726], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04422", "cat": "zip", "at": [-69.03143, 45.07765], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04674", "cat": "zip", "at": [-68.45822, 44.25702], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04642", "cat": "zip", "at": [-68.80995, 44.33058], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04497", "cat": "zip", "at": [-68.05907, 45.72645], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04684", "cat": "zip", "at": [-68.50731, 44.46747], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04022", "cat": "zip", "at": [-70.81374, 43.99621], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04479", "cat": "zip", "at": [-69.28419, 45.1222], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04102", "cat": "zip", "at": [-70.29762, 43.65438], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04554", "cat": "zip", "at": [-69.51227, 43.86232], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04772", "cat": "zip", "at": [-68.31736, 47.23572], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04049", "cat": "zip", "at": [-70.6998, 43.74578], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04927", "cat": "zip", "at": [-69.54077, 44.66547], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04449", "cat": "zip", "at": [-68.88847, 44.99264], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04847", "cat": "zip", "at": [-69.18851, 44.24118], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04426", "cat": "zip", "at": [-69.14553, 45.18626], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04084", "cat": "zip", "at": [-70.56669, 43.76215], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04762", "cat": "zip", "at": [-68.11496, 46.97639], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04961", "cat": "zip", "at": [-70.16066, 45.15199], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04777", "cat": "zip", "at": [-68.47257, 45.84446], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04765", "cat": "zip", "at": [-68.67138, 46.07722], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04092", "cat": "zip", "at": [-70.3526, 43.70792], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04686", "cat": "zip", "at": [-67.69403, 44.99654], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04435", "cat": "zip", "at": [-69.12501, 44.96323], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04020", "cat": "zip", "at": [-70.80886, 43.76719], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04768", "cat": "zip", "at": [-69.05452, 46.79682], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04353", "cat": "zip", "at": [-69.61969, 44.19801], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04427", "cat": "zip", "at": [-69.01075, 44.98047], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "04072", "cat": "zip", "at": [-70.46634, 43.55041], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "Presque Isle", "cat": "town-bare", "at": [-67.99333, 46.68838], "km": 7.9, "src": "census-place-gazetteer", "top": 5}
+{"q": "Presque Isle, ME", "cat": "town", "at": [-67.99333, 46.68838], "km": 7.9, "src": "census-place-gazetteer"}
+{"q": "Brewer", "cat": "town-bare", "at": [-68.73456, 44.78446], "km": 3.54, "src": "census-place-gazetteer", "top": 5}
+{"q": "Brewer, ME", "cat": "town", "at": [-68.73456, 44.78446], "km": 3.54, "src": "census-place-gazetteer"}
+{"q": "Lewiston", "cat": "town-bare", "at": [-70.17209, 44.08951], "km": 5.31, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lewiston, ME", "cat": "town", "at": [-70.17209, 44.08951], "km": 5.31, "src": "census-place-gazetteer"}
+{"q": "Hallowell", "cat": "town-bare", "at": [-69.81804, 44.28724], "km": 2.2, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hallowell, ME", "cat": "town", "at": [-69.81804, 44.28724], "km": 2.2, "src": "census-place-gazetteer"}
+{"q": "South Portland", "cat": "town-bare", "at": [-70.28599, 43.6314], "km": 3.15, "src": "census-place-gazetteer", "top": 5}
+{"q": "South Portland, ME", "cat": "town", "at": [-70.28599, 43.6314], "km": 3.15, "src": "census-place-gazetteer"}
+{"q": "Westbrook", "cat": "town-bare", "at": [-70.3526, 43.70792], "km": 3.76, "src": "census-place-gazetteer", "top": 5}
+{"q": "Westbrook, ME", "cat": "town", "at": [-70.3526, 43.70792], "km": 3.76, "src": "census-place-gazetteer"}
+{"q": "Caribou", "cat": "town-bare", "at": [-67.93606, 46.83655], "km": 8.09, "src": "census-place-gazetteer", "top": 5}
+{"q": "Caribou, ME", "cat": "town", "at": [-67.93606, 46.83655], "km": 8.09, "src": "census-place-gazetteer"}
+{"q": "Bangor", "cat": "town-bare", "at": [-68.78877, 44.82963], "km": 5.31, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bangor, ME", "cat": "town", "at": [-68.78877, 44.82963], "km": 5.31, "src": "census-place-gazetteer"}
+{"q": "Augusta", "cat": "town-bare", "at": [-69.7342, 44.3349], "km": 6.74, "src": "census-place-gazetteer", "top": 5}
+{"q": "Augusta, ME", "cat": "town", "at": [-69.7342, 44.3349], "km": 6.74, "src": "census-place-gazetteer"}
+{"q": "Biddeford", "cat": "town-bare", "at": [-70.39294, 43.43873], "km": 4.98, "src": "census-place-gazetteer", "top": 5}
+{"q": "Biddeford, ME", "cat": "town", "at": [-70.39294, 43.43873], "km": 4.98, "src": "census-place-gazetteer"}
+{"q": "Portland", "cat": "town-bare", "at": [-70.1853, 43.63316], "km": 4.21, "src": "census-place-gazetteer", "top": 5}
+{"q": "Portland, ME", "cat": "town", "at": [-70.1853, 43.63316], "km": 4.21, "src": "census-place-gazetteer"}
+{"q": "Auburn", "cat": "town-bare", "at": [-70.24965, 44.08454], "km": 6.99, "src": "census-place-gazetteer", "top": 5}
+{"q": "Auburn, ME", "cat": "town", "at": [-70.24965, 44.08454], "km": 6.99, "src": "census-place-gazetteer"}
+{"q": "Gardiner", "cat": "town-bare", "at": [-69.79377, 44.19509], "km": 3.6, "src": "census-place-gazetteer", "top": 5}
+{"q": "Gardiner, ME", "cat": "town", "at": [-69.79377, 44.19509], "km": 3.6, "src": "census-place-gazetteer"}
+{"q": "Belfast", "cat": "town-bare", "at": [-69.02642, 44.42587], "km": 5.3, "src": "census-place-gazetteer", "top": 5}
+{"q": "Belfast, ME", "cat": "town", "at": [-69.02642, 44.42587], "km": 5.3, "src": "census-place-gazetteer"}
+{"q": "Rockland", "cat": "town-bare", "at": [-69.13045, 44.12388], "km": 3.25, "src": "census-place-gazetteer", "top": 5}
+{"q": "Rockland, ME", "cat": "town", "at": [-69.13045, 44.12388], "km": 3.25, "src": "census-place-gazetteer"}
+{"q": "Eastport", "cat": "town-bare", "at": [-67.00916, 44.91094], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Eastport, ME", "cat": "town", "at": [-67.00916, 44.91094], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Bath", "cat": "town-bare", "at": [-69.84719, 43.93253], "km": 2.74, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bath, ME", "cat": "town", "at": [-69.84719, 43.93253], "km": 2.74, "src": "census-place-gazetteer"}
+{"q": "Ellsworth", "cat": "town-bare", "at": [-68.48009, 44.58293], "km": 8.09, "src": "census-place-gazetteer", "top": 5}
+{"q": "Ellsworth, ME", "cat": "town", "at": [-68.48009, 44.58293], "km": 8.09, "src": "census-place-gazetteer"}
+{"q": "Old Town", "cat": "town-bare", "at": [-68.73969, 44.95417], "km": 5.66, "src": "census-place-gazetteer", "top": 5}
+{"q": "Old Town, ME", "cat": "town", "at": [-68.73969, 44.95417], "km": 5.66, "src": "census-place-gazetteer"}
+{"q": "Saco", "cat": "town-bare", "at": [-70.41957, 43.52796], "km": 5.64, "src": "census-place-gazetteer", "top": 5}
+{"q": "Saco, ME", "cat": "town", "at": [-70.41957, 43.52796], "km": 5.64, "src": "census-place-gazetteer"}
+{"q": "Sanford", "cat": "town-bare", "at": [-70.75786, 43.42414], "km": 6.28, "src": "census-place-gazetteer", "top": 5}
+{"q": "Sanford, ME", "cat": "town", "at": [-70.75786, 43.42414], "km": 6.28, "src": "census-place-gazetteer"}
+{"q": "Calais", "cat": "town-bare", "at": [-67.21753, 45.14295], "km": 5.32, "src": "census-place-gazetteer", "top": 5}
+{"q": "Calais, ME", "cat": "town", "at": [-67.21753, 45.14295], "km": 5.32, "src": "census-place-gazetteer"}
+{"q": "Waterville", "cat": "town-bare", "at": [-69.6614, 44.54528], "km": 3.34, "src": "census-place-gazetteer", "top": 5}
+{"q": "Waterville, ME", "cat": "town", "at": [-69.6614, 44.54528], "km": 3.34, "src": "census-place-gazetteer"}
+{"q": "Mattawamkeag", "cat": "cdp-bare", "at": [-68.35166, 45.51772], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Mattawamkeag, ME", "cat": "cdp", "at": [-68.35166, 45.51772], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Newcastle", "cat": "cdp-bare", "at": [-69.53326, 44.0486], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Newcastle, ME", "cat": "cdp", "at": [-69.53326, 44.0486], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Milford", "cat": "cdp-bare", "at": [-68.63094, 44.95743], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Milford, ME", "cat": "cdp", "at": [-68.63094, 44.95743], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Topsham", "cat": "cdp-bare", "at": [-69.93165, 43.94739], "km": 3.01, "src": "census-place-gazetteer", "top": 5}
+{"q": "Topsham, ME", "cat": "cdp", "at": [-69.93165, 43.94739], "km": 3.01, "src": "census-place-gazetteer"}
+{"q": "Freeport", "cat": "cdp-bare", "at": [-70.10259, 43.85705], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Freeport, ME", "cat": "cdp", "at": [-70.10259, 43.85705], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Cornish", "cat": "cdp-bare", "at": [-70.79514, 43.80012], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cornish, ME", "cat": "cdp", "at": [-70.79514, 43.80012], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Kittery Point", "cat": "cdp-bare", "at": [-70.69096, 43.09381], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Kittery Point, ME", "cat": "cdp", "at": [-70.69096, 43.09381], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hampden", "cat": "cdp-bare", "at": [-68.83988, 44.7476], "km": 3.01, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hampden, ME", "cat": "cdp", "at": [-68.83988, 44.7476], "km": 3.01, "src": "census-place-gazetteer"}
+{"q": "South Eliot", "cat": "cdp-bare", "at": [-70.79316, 43.13508], "km": 2.43, "src": "census-place-gazetteer", "top": 5}
+{"q": "South Eliot, ME", "cat": "cdp", "at": [-70.79316, 43.13508], "km": 2.43, "src": "census-place-gazetteer"}
+{"q": "Oakland", "cat": "cdp-bare", "at": [-69.70614, 44.55247], "km": 2.11, "src": "census-place-gazetteer", "top": 5}
+{"q": "Oakland, ME", "cat": "cdp", "at": [-69.70614, 44.55247], "km": 2.11, "src": "census-place-gazetteer"}
+{"q": "Farmingdale", "cat": "cdp-bare", "at": [-69.78353, 44.25096], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Farmingdale, ME", "cat": "cdp", "at": [-69.78353, 44.25096], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Van Buren", "cat": "cdp-bare", "at": [-67.94888, 47.16705], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Van Buren, ME", "cat": "cdp", "at": [-67.94888, 47.16705], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Jonesport", "cat": "cdp-bare", "at": [-67.60759, 44.53537], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Jonesport, ME", "cat": "cdp", "at": [-67.60759, 44.53537], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Bar Harbor", "cat": "cdp-bare", "at": [-68.21113, 44.38131], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bar Harbor, ME", "cat": "cdp", "at": [-68.21113, 44.38131], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Waldoboro", "cat": "cdp-bare", "at": [-69.37843, 44.09332], "km": 2.11, "src": "census-place-gazetteer", "top": 5}
+{"q": "Waldoboro, ME", "cat": "cdp", "at": [-69.37843, 44.09332], "km": 2.11, "src": "census-place-gazetteer"}
+{"q": "Bradley", "cat": "cdp-bare", "at": [-68.62153, 44.91183], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bradley, ME", "cat": "cdp", "at": [-68.62153, 44.91183], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Bowdoinham", "cat": "cdp-bare", "at": [-69.90126, 44.02121], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bowdoinham, ME", "cat": "cdp", "at": [-69.90126, 44.02121], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Veazie", "cat": "cdp-bare", "at": [-68.71419, 44.84744], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Veazie, ME", "cat": "cdp", "at": [-68.71419, 44.84744], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Winthrop", "cat": "cdp-bare", "at": [-69.9508, 44.32338], "km": 2.14, "src": "census-place-gazetteer", "top": 5}
+{"q": "Winthrop, ME", "cat": "cdp", "at": [-69.9508, 44.32338], "km": 2.14, "src": "census-place-gazetteer"}
+{"q": "Wilton", "cat": "cdp-bare", "at": [-70.23752, 44.59435], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Wilton, ME", "cat": "cdp", "at": [-70.23752, 44.59435], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Blaine", "cat": "cdp-bare", "at": [-67.86877, 46.499], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Blaine, ME", "cat": "cdp", "at": [-67.86877, 46.499], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "West Kennebunk", "cat": "cdp-bare", "at": [-70.58099, 43.41419], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "West Kennebunk, ME", "cat": "cdp", "at": [-70.58099, 43.41419], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Oakfield", "cat": "cdp-bare", "at": [-68.15165, 46.10198], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Oakfield, ME", "cat": "cdp", "at": [-68.15165, 46.10198], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Madawaska", "cat": "cdp-bare", "at": [-68.33344, 47.34245], "km": 2.09, "src": "census-place-gazetteer", "top": 5}
+{"q": "Madawaska, ME", "cat": "cdp", "at": [-68.33344, 47.34245], "km": 2.09, "src": "census-place-gazetteer"}
+{"q": "Orono", "cat": "cdp-bare", "at": [-68.68814, 44.87826], "km": 2.41, "src": "census-place-gazetteer", "top": 5}
+{"q": "Orono, ME", "cat": "cdp", "at": [-68.68814, 44.87826], "km": 2.41, "src": "census-place-gazetteer"}
+{"q": "Pittsfield", "cat": "cdp-bare", "at": [-69.37273, 44.76327], "km": 2.78, "src": "census-place-gazetteer", "top": 5}
+{"q": "Pittsfield, ME", "cat": "cdp", "at": [-69.37273, 44.76327], "km": 2.78, "src": "census-place-gazetteer"}
+{"q": "Boothbay Harbor", "cat": "cdp-bare", "at": [-69.62334, 43.85562], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Boothbay Harbor, ME", "cat": "cdp", "at": [-69.62334, 43.85562], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Casco", "cat": "cdp-bare", "at": [-70.53276, 44.00169], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Casco, ME", "cat": "cdp", "at": [-70.53276, 44.00169], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "North Berwick", "cat": "cdp-bare", "at": [-70.73095, 43.29621], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "North Berwick, ME", "cat": "cdp", "at": [-70.73095, 43.29621], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Livermore Falls", "cat": "cdp-bare", "at": [-70.1808, 44.47257], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Livermore Falls, ME", "cat": "cdp", "at": [-70.1808, 44.47257], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Mechanic Falls", "cat": "cdp-bare", "at": [-70.39405, 44.11167], "km": 2.1, "src": "census-place-gazetteer", "top": 5}
+{"q": "Mechanic Falls, ME", "cat": "cdp", "at": [-70.39405, 44.11167], "km": 2.1, "src": "census-place-gazetteer"}
+{"q": "Southwest Harbor", "cat": "cdp-bare", "at": [-68.32858, 44.27839], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Southwest Harbor, ME", "cat": "cdp", "at": [-68.32858, 44.27839], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Littlejohn Island", "cat": "cdp-bare", "at": [-70.12656, 43.76066], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Littlejohn Island, ME", "cat": "cdp", "at": [-70.12656, 43.76066], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Kingfield", "cat": "cdp-bare", "at": [-70.16452, 44.9545], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Kingfield, ME", "cat": "cdp", "at": [-70.16452, 44.9545], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Ashland", "cat": "cdp-bare", "at": [-68.39283, 46.61687], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Ashland, ME", "cat": "cdp", "at": [-68.39283, 46.61687], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lincoln", "cat": "cdp-bare", "at": [-68.50173, 45.36268], "km": 2.47, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lincoln, ME", "cat": "cdp", "at": [-68.50173, 45.36268], "km": 2.47, "src": "census-place-gazetteer"}
+{"q": "Lake Arrowhead", "cat": "cdp-bare", "at": [-70.742, 43.66168], "km": 2.07, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lake Arrowhead, ME", "cat": "cdp", "at": [-70.742, 43.66168], "km": 2.07, "src": "census-place-gazetteer"}
+{"q": "Falmouth Foreside", "cat": "cdp-bare", "at": [-70.21802, 43.73235], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Falmouth Foreside, ME", "cat": "cdp", "at": [-70.21802, 43.73235], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Alfred", "cat": "cdp-bare", "at": [-70.72709, 43.47857], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Alfred, ME", "cat": "cdp", "at": [-70.72709, 43.47857], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "South Paris", "cat": "cdp-bare", "at": [-70.51302, 44.21782], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "South Paris, ME", "cat": "cdp", "at": [-70.51302, 44.21782], "km": 2.0, "src": "census-place-gazetteer"}

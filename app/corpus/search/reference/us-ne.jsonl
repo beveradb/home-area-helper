@@ -1,0 +1,600 @@
+{"q": "2228 Orchard St, Lincoln, NE 68503, USA", "cat": "address-google", "at": [-96.68876, 40.82561], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1816 N 176th Ct, Douglas County", "cat": "address", "at": [-96.19091, 41.27519], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "12629 ohern st omaha ne 68137", "cat": "address-typed", "at": [-96.11168, 41.20734], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "14136 N St", "cat": "address-street-only", "at": [-96.13543, 41.20973], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "3113 S 111th St, Omaha, NE 68144, USA", "cat": "address-google", "at": [-96.08604, 41.22991], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4113 S 179th Cir, Omaha", "cat": "address", "at": [-96.19526, 41.21906], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "18457 atlas cir omaha ne 68130", "cat": "address-typed", "at": [-96.20525, 41.21976], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "5237 S Dove Pl", "cat": "address-street-only", "at": [-96.67265, 40.76101], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "106 S 50th St, Omaha, NE 68132, USA", "cat": "address-google", "at": [-95.99063, 41.2592], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4330 Polk St, Omaha", "cat": "address", "at": [-95.98058, 41.19196], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "815 santa monica ave lincoln ne 68504", "cat": "address-typed", "at": [-96.65018, 40.82135], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "15300 Old Cheney Rd", "cat": "address-street-only", "at": [-96.51273, 40.75664], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "14128 Jaynes St, Omaha, NE 68164, USA", "cat": "address-google", "at": [-96.13592, 41.30828], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "254 Gaslight Ln, Lincoln", "cat": "address", "at": [-96.72346, 40.84007], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "4713 burdette st omaha ne 68104", "cat": "address-typed", "at": [-95.98431, 41.27849], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "6326 S 30th St", "cat": "address-street-only", "at": [-95.95798, 41.19489], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "4603 S 143rd St, Ste 4, Omaha, NE 68137, USA", "cat": "address-google", "at": [-96.13678, 41.21397], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "10505 N 234th St, Douglas County", "cat": "address", "at": [-96.2809, 41.35388], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2505 s 140th cir omaha ne 68144", "cat": "address-typed", "at": [-96.13378, 41.23647], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "21213 Sunburst Ave", "cat": "address-street-only", "at": [-96.2488, 41.29868], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "2720 N 131st Cir, Omaha, NE 68164, USA", "cat": "address-google", "at": [-96.11925, 41.28399], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "7761 N 88th St, Douglas County", "cat": "address", "at": [-96.05125, 41.32984], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "9201 poppleton ave omaha ne 68124", "cat": "address-typed", "at": [-96.0562, 41.24669], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4980 S 156th Avenue Cir", "cat": "address-street-only", "at": [-96.15922, 41.20762], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "1507 S 128th Avenue Cir, Omaha, NE 68144, USA", "cat": "address-google", "at": [-96.11204, 41.24545], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "12062 Westover Rd, Omaha", "cat": "address", "at": [-96.10214, 41.25571], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "18663 s st douglas county ne 68135", "cat": "address-typed", "at": [-96.20782, 41.20365], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "18916 Anne St", "cat": "address-street-only", "at": [-96.21186, 41.21143], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "1421 Otoe St, Lincoln, NE 68502, USA", "cat": "address-google", "at": [-96.70102, 40.78328], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "5401 Meredeth St, Lincoln", "cat": "address", "at": [-96.6463, 40.77049], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "307 s 52nd st omaha ne 68132", "cat": "address-typed", "at": [-95.99474, 41.25728], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "11344 Sahler St", "cat": "address-street-only", "at": [-96.0914, 41.2969], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "1900 High St, Lincoln, NE 68502, USA", "cat": "address-google", "at": [-96.69361, 40.78122], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3432 V St, Omaha", "cat": "address", "at": [-95.96496, 41.20079], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1915 s 24th st lincoln ne 68502", "cat": "address-typed", "at": [-96.68751, 40.79325], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "748 Plum St", "cat": "address-street-only", "at": [-96.71037, 40.79288], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "2008 I St, Omaha, NE 68107, USA", "cat": "address-google", "at": [-95.94231, 41.21621], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3700 Touzalin Ave, Lincoln", "cat": "address", "at": [-96.63956, 40.84987], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "495 s lincoln st malcolm ne 68402", "cat": "address-typed", "at": [-96.8655, 40.90526], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "5642 Blondo St", "cat": "address-street-only", "at": [-96.00176, 41.27798], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "19378 W St, Douglas County, NE 68135, USA", "cat": "address-google", "at": [-96.21885, 41.19978], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "17150 Franklin Dr, Douglas County", "cat": "address", "at": [-96.18295, 41.27475], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "831 n 16th st lincoln ne 68588", "cat": "address-typed", "at": [-96.69873, 40.82138], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "6939 N 108th Ct", "cat": "address-street-only", "at": [-96.08166, 41.32215], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "9050 S 74th St, Lincoln, NE 68516, USA", "cat": "address-google", "at": [-96.61618, 40.72008], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "4879 S 132nd Ave, Omaha", "cat": "address", "at": [-96.12168, 41.21195], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2766 laurel ave omaha ne 68111", "cat": "address-typed", "at": [-95.95396, 41.31226], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "8030 Prairie Flower Dr", "cat": "address-street-only", "at": [-96.61245, 40.66067], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "4529 N 61st St, Lincoln, NE 68507, USA", "cat": "address-google", "at": [-96.63736, 40.85874], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "732 Sunset Trl, Omaha", "cat": "address", "at": [-96.00817, 41.26801], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "12522 binney st omaha ne 68164", "cat": "address-typed", "at": [-96.10772, 41.28553], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "6206 S 31st St", "cat": "address-street-only", "at": [-96.67441, 40.74974], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "12417 Arbor St, Omaha, NE 68144, USA", "cat": "address-google", "at": [-96.10816, 41.2364], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2532 S 87th Ave, Omaha", "cat": "address", "at": [-96.05011, 41.23565], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2831 t st omaha ne 68107", "cat": "address-typed", "at": [-95.95554, 41.20248], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2120 S 66th St", "cat": "address-street-only", "at": [-96.63182, 40.79109], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "115 S 50th St, Omaha, NE 68132, USA", "cat": "address-google", "at": [-95.98995, 41.25839], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1709 N 50th St, Omaha", "cat": "address", "at": [-95.98991, 41.27566], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3510 pela verde cir lincoln ne 68516", "cat": "address-typed", "at": [-96.669, 40.73768], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3104 Gunsmoke Dr", "cat": "address-street-only", "at": [-96.5994, 40.84407], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "6008 S 196th St, Douglas County, NE 68135, USA", "cat": "address-google", "at": [-96.22316, 41.19675], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "6201 N 293rd Cir, Valley", "cat": "address", "at": [-96.37407, 41.31413], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "16318 wakeley cir omaha ne 68118", "cat": "address-typed", "at": [-96.17087, 41.26073], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4102 S 40th Ave", "cat": "address-street-only", "at": [-95.97387, 41.21957], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "1320 N 51st St, Lincoln, NE 68504, USA", "cat": "address-google", "at": [-96.64973, 40.82659], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "7900 Serum Ave, Ralston", "cat": "address", "at": [-96.03611, 41.19816], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "16565 cedar cir omaha ne 68130", "cat": "address-typed", "at": [-96.17273, 41.23833], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "825 S 50th Ave", "cat": "address-street-only", "at": [-95.99101, 41.25139], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "4618 S 88th St, Omaha, NE 68127, USA", "cat": "address-google", "at": [-96.04835, 41.21385], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "11356 N 170th St, Douglas County", "cat": "address", "at": [-96.17998, 41.36261], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3135 s 158th st omaha ne 68130", "cat": "address-typed", "at": [-96.15943, 41.2288], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2405 S 154th Cir", "cat": "address-street-only", "at": [-96.15369, 41.23812], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "817 N 26th St, Lincoln, NE 68503, USA", "cat": "address-google", "at": [-96.68364, 40.82112], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3352 Polk St, Omaha", "cat": "address", "at": [-95.96483, 41.19201], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "810 skyline dr omaha ne 68022", "cat": "address-typed", "at": [-96.25669, 41.25135], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2425 N 88th St", "cat": "address-street-only", "at": [-96.04848, 41.28084], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "4407 S 202nd St, Douglas County, NE 68135, USA", "cat": "address-google", "at": [-96.22958, 41.2159], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "330 S 192nd St, Omaha", "cat": "address", "at": [-96.21813, 41.25682], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "6542 s 109th st omaha ne 68137", "cat": "address-typed", "at": [-96.08531, 41.19354], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "8150 S 42nd St", "cat": "address-street-only", "at": [-96.66101, 40.72981], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "1115 Fall Creek Rd, Lincoln, NE 68510, USA", "cat": "address-google", "at": [-96.64844, 40.80226], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "10920 Q St, Omaha", "cat": "address", "at": [-96.08358, 41.20575], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "7241 pioneers blvd lincoln ne 68506", "cat": "address-typed", "at": [-96.62095, 40.76725], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "15215 T St", "cat": "address-street-only", "at": [-96.15286, 41.20387], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "17209 Sumac St, Douglas County, NE 68007, USA", "cat": "address-google", "at": [-96.18548, 41.3445], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "16717 Ogden Cir, Douglas County", "cat": "address", "at": [-96.17662, 41.30695], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "8901 roca rd roca ne 68430", "cat": "address-typed", "at": [-96.5997, 40.65389], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "9117 Frances St", "cat": "address-street-only", "at": [-96.05465, 41.24], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "9707 Rockbrook Rd, Omaha, NE 68124, USA", "cat": "address-google", "at": [-96.06412, 41.23745], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3878 S 184th Ave, Omaha", "cat": "address", "at": [-96.20454, 41.22286], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "17110 l st omaha ne 68135", "cat": "address-typed", "at": [-96.18243, 41.21131], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1500 Hilltop Rd", "cat": "address-street-only", "at": [-96.69845, 40.86125], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "7722 F St, Omaha, NE 68127, USA", "cat": "address-google", "at": [-96.03275, 41.22009], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "7613 N 36th St, Omaha", "cat": "address", "at": [-95.96743, 41.32808], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "5618 s 91st st omaha ne 68127", "cat": "address-typed", "at": [-96.05342, 41.20113], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3250 State St", "cat": "address-street-only", "at": [-95.96551, 41.33575], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "1354 Pelican Bay Pl, Lincoln, NE 68528, USA", "cat": "address-google", "at": [-96.73309, 40.82586], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "5630 S 19th St, Omaha", "cat": "address", "at": [-95.94078, 41.20097], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2513 corby st omaha ne 68111", "cat": "address-typed", "at": [-95.94925, 41.28355], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3707 S 101st St", "cat": "address-street-only", "at": [-96.0722, 41.22424], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "5008 N 127th St, Omaha, NE 68164, USA", "cat": "address-google", "at": [-96.11325, 41.30367], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2318 C St, Lincoln", "cat": "address", "at": [-96.68737, 40.80174], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3822 s 31st street cir lincoln ne 68502", "cat": "address-typed", "at": [-96.67489, 40.77474], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1616 Nw 54th Ct", "cat": "address-street-only", "at": [-96.79405, 40.82912], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "2703 N 47th Ave, Omaha, NE 68104, USA", "cat": "address-google", "at": [-95.98403, 41.28342], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1631 Marlene Dr, Lincoln", "cat": "address", "at": [-96.69784, 40.73672], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1901 s 77th st lincoln ne 68506", "cat": "address-typed", "at": [-96.61536, 40.7931], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3100 Greta Dr", "cat": "address-street-only", "at": [-96.67564, 40.70936], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "7101 South St, #6, Lincoln, NE 68506, USA", "cat": "address-google", "at": [-96.62442, 40.79077], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3512 N 80th St, Omaha", "cat": "address", "at": [-96.03732, 41.29083], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "15005 jaynes st douglas county ne 68116", "cat": "address-typed", "at": [-96.14958, 41.30732], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "6225 Oakridge Dr", "cat": "address-street-only", "at": [-96.63569, 40.7655], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "6037 Meridian Dr, Lincoln, NE 68504, USA", "cat": "address-google", "at": [-96.67436, 40.87558], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "408 S 40th St, Omaha", "cat": "address", "at": [-95.97361, 41.25685], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3070 sheridan blvd lincoln ne 68502", "cat": "address-typed", "at": [-96.67764, 40.78487], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "800 S 24th St", "cat": "address-street-only", "at": [-96.68626, 40.80494], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "4434 S 151st St, Omaha, NE 68137, USA", "cat": "address-google", "at": [-96.15099, 41.21485], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2910 Tucker St, Omaha", "cat": "address", "at": [-95.96013, 41.33844], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2739 n 2nd st lincoln ne 68521", "cat": "address-typed", "at": [-96.719, 40.84067], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3724 N 101st St", "cat": "address-street-only", "at": [-96.07139, 41.29231], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "2784 S 9th St, Omaha, NE 68108, USA", "cat": "address-google", "at": [-95.92868, 41.23182], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "13633 Miami St, Douglas County", "cat": "address", "at": [-96.12709, 41.2832], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "7510 san mateo ln lincoln ne 68516", "cat": "address-typed", "at": [-96.65824, 40.73471], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "6304 Ames Ave", "cat": "address-street-only", "at": [-96.00982, 41.29973], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "16902 Wright Plz, Ste 160, Omaha, NE 68130, USA", "cat": "address-google", "at": [-96.17747, 41.23311], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "7815 N 33rd St, Omaha", "cat": "address", "at": [-95.96267, 41.33042], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4034 frederick st omaha ne 68105", "cat": "address-typed", "at": [-95.97389, 41.23229], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "10506 M St", "cat": "address-street-only", "at": [-96.07491, 41.21196], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "2710 Washington St, Lincoln, NE 68502, USA", "cat": "address-google", "at": [-96.68202, 40.79829], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3910 S St, Omaha", "cat": "address", "at": [-95.97279, 41.20382], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3646 polk st omaha ne 68107", "cat": "address-typed", "at": [-95.96962, 41.19198], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "7411 N 108th Ave", "cat": "address-street-only", "at": [-96.08254, 41.32628], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "610 W R Street Cir, Lincoln, NE 68528, USA", "cat": "address-google", "at": [-96.73305, 40.81683], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1811 N 48th Ave, Omaha", "cat": "address", "at": [-95.98637, 41.27673], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "5122 s 51st st omaha ne 68117", "cat": "address-typed", "at": [-95.9934, 41.20606], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "518 S 197th St", "cat": "address-street-only", "at": [-96.22495, 41.25391], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "11125 Craig St, Douglas County, NE 68142, USA", "cat": "address-google", "at": [-96.08736, 41.3286], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "719 Hickory St, Omaha", "cat": "address", "at": [-95.92644, 41.24261], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3031 w washington st lincoln ne 68522", "cat": "address-typed", "at": [-96.76503, 40.79842], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3041 S 83rd Plz", "cat": "address-street-only", "at": [-96.04172, 41.23109], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "2026 Bancroft St, Omaha, NE 68108, USA", "cat": "address-google", "at": [-95.94351, 41.23435], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1711 Madison St, Omaha", "cat": "address", "at": [-95.93908, 41.1945], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "10511 sprague plz omaha ne 68134", "cat": "address-typed", "at": [-96.07716, 41.29592], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2339 Drexel St", "cat": "address-street-only", "at": [-95.94747, 41.19257], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "2902 Charles St, Omaha, NE 68131, USA", "cat": "address-google", "at": [-95.95507, 41.27302], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1901 S 39th St, Omaha", "cat": "address", "at": [-95.97184, 41.24124], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "24021/2 s 24th st omaha ne 68105", "cat": "address-typed", "at": [-95.94731, 41.23656], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "6904 N 56th St", "cat": "address-street-only", "at": [-96.00011, 41.32133], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "1117 N 27th St, Omaha, NE 68131, USA", "cat": "address-google", "at": [-95.95151, 41.27017], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "335 N Spruce St, Valley", "cat": "address", "at": [-96.34432, 41.31437], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "18871 marcy st douglas county ne 68022", "cat": "address-typed", "at": [-96.21098, 41.25032], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "11230 N 162nd St", "cat": "address-street-only", "at": [-96.16891, 41.36173], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "632 Crestridge Rd, Omaha, NE 68154, USA", "cat": "address-google", "at": [-96.0941, 41.25386], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1510 Leavenworth St, Omaha", "cat": "address", "at": [-95.93638, 41.25251], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "5640 kearney ave lincoln ne 68507", "cat": "address-typed", "at": [-96.64302, 40.8531], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "2635 S 159th Plz", "cat": "address-street-only", "at": [-96.16384, 41.23465], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "4220 N 170th St, Douglas County, NE 68116, USA", "cat": "address-google", "at": [-96.18097, 41.29748], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1420 Sw 24th St, Lincoln", "cat": "address", "at": [-96.75331, 40.7987], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "5924 s 169th st omaha ne 68135", "cat": "address-typed", "at": [-96.17827, 41.19858], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3125 S 171st St", "cat": "address-street-only", "at": [-96.18079, 41.22905], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "3026 X St, Omaha, NE 68107, USA", "cat": "address-google", "at": [-95.95893, 41.19914], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1756 N 207th St, Douglas County", "cat": "address", "at": [-96.23894, 41.27532], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "6735 s 139th avenue cir omaha ne 68137", "cat": "address-typed", "at": [-96.13139, 41.19151], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "16530 Monroe St", "cat": "address-street-only", "at": [-96.17377, 41.19413], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "2427 N 134th St, Omaha, NE 68164, USA", "cat": "address-google", "at": [-96.12207, 41.28108], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2727 P St, Lincoln", "cat": "address", "at": [-96.68158, 40.8144], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "13522 patrick ave douglas county ne 68164", "cat": "address-typed", "at": [-96.12565, 41.27855], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1845 S 9th St", "cat": "address-street-only", "at": [-96.70892, 40.79405], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "9510 Dutch Mill Ln, Lincoln, NE 68516, USA", "cat": "address-google", "at": [-96.62111, 40.71578], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "4629 Lowell Ave, Lincoln", "cat": "address", "at": [-96.65604, 40.77156], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "5618 shailee ct lincoln ne 68516", "cat": "address-typed", "at": [-96.64379, 40.74637], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "2024 N 29th St", "cat": "address-street-only", "at": [-96.67925, 40.83297], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "8615 S 78th St, Lincoln, NE 68516, USA", "cat": "address-google", "at": [-96.61555, 40.72467], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1987 Sewell St, Lincoln", "cat": "address", "at": [-96.69232, 40.78969], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "6503 wirt st omaha ne 68104", "cat": "address-typed", "at": [-96.01211, 41.28657], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4315 N 42nd St", "cat": "address-street-only", "at": [-95.97554, 41.29829], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "12004 Bel Dr, Omaha, NE 68144, USA", "cat": "address-google", "at": [-96.10108, 41.23825], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "7505 N 285th Cir, Valley", "cat": "address", "at": [-96.36432, 41.32895], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3542 s 102nd st omaha ne 68124", "cat": "address-typed", "at": [-96.07404, 41.22606], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1845 S 20th St", "cat": "address-street-only", "at": [-96.69215, 40.79424], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "536 Mulder Dr, Lincoln, NE 68510, USA", "cat": "address-google", "at": [-96.63881, 40.80842], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1514 S 5th St, Omaha", "cat": "address", "at": [-95.92315, 41.24425], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1025 lancaster ln lincoln ne 68505", "cat": "address-typed", "at": [-96.61875, 40.82325], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "2437 Laurel Ave", "cat": "address-street-only", "at": [-95.94885, 41.31208], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "2928 S 158th Cir, Omaha, NE 68130, USA", "cat": "address-google", "at": [-96.15997, 41.23088], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "6215 S 170th St, Omaha", "cat": "address", "at": [-96.18002, 41.19674], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2505 s 24th st lincoln ne 68502", "cat": "address-typed", "at": [-96.68775, 40.7878], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "315 N 31st St", "cat": "address-street-only", "at": [-95.95829, 41.26226], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "6830 Platte Ave, Lincoln, NE 68507, USA", "cat": "address-google", "at": [-96.62686, 40.85834], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1709 B St, Omaha", "cat": "address", "at": [-95.9392, 41.22498], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "6532 n 187th st douglas county ne 68022", "cat": "address-typed", "at": [-96.20784, 41.31934], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "5201 Jade Ct", "cat": "address-street-only", "at": [-96.67512, 40.76209], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "5118 Izard St, Omaha, NE 68132, USA", "cat": "address-google", "at": [-95.99435, 41.26893], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1937 W Apricot Ln, Lincoln", "cat": "address", "at": [-96.75658, 40.79362], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1400 w commodore blvd lincoln ne 68522", "cat": "address-typed", "at": [-96.74167, 40.79286], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "2100 N 29th St", "cat": "address-street-only", "at": [-96.67935, 40.83373], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "16728 Mason Cir, Omaha, NE 68118, USA", "cat": "address-google", "at": [-96.17628, 41.24941], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "5220 N 27th St, Lincoln", "cat": "address", "at": [-96.68025, 40.8636], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "10211 r st omaha ne 68127", "cat": "address-typed", "at": [-96.07211, 41.20379], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "11718 Stongate Cir", "cat": "address-street-only", "at": [-96.0966, 41.28773], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "3200 Sheridan Blvd, Lincoln, NE 68502, USA", "cat": "address-google", "at": [-96.6749, 40.78201], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1630 Morton St, Lincoln", "cat": "address", "at": [-96.69594, 40.8643], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "20178 nina st douglas county ne 68130", "cat": "address-typed", "at": [-96.22951, 41.22204], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "836 S 131st Ave", "cat": "address-street-only", "at": [-96.11906, 41.25066], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "4830 S 137th St, Trlr 37, Omaha, NE 68137, USA", "cat": "address-google", "at": [-96.12912, 41.21037], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "6901 N 45th St, Omaha", "cat": "address", "at": [-95.98038, 41.32144], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3021 t st lincoln ne 68503", "cat": "address-typed", "at": [-96.67825, 40.81888], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "10338 N 166th St", "cat": "address-street-only", "at": [-96.17557, 41.35114], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "401 S 38th St, Lincoln, NE 68510, USA", "cat": "address-google", "at": [-96.66689, 40.80969], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "18804 Orchard Ave, Douglas County", "cat": "address", "at": [-96.20887, 41.20865], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4316 s 220th st douglas county ne 68022", "cat": "address-typed", "at": [-96.2606, 41.21586], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "7217 Webster St", "cat": "address-street-only", "at": [-96.62155, 40.86453], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "18930 Benton Blvd, Omaha, NE 68022, USA", "cat": "address-google", "at": [-96.21301, 41.27826], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2509 Elm St, Omaha", "cat": "address", "at": [-95.94911, 41.23292], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "5020 south st lincoln ne 68506", "cat": "address-typed", "at": [-96.65092, 40.79204], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "5061 S 111th St", "cat": "address-street-only", "at": [-96.085, 41.20718], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "3928 Y St, Omaha, NE 68107, USA", "cat": "address-google", "at": [-95.97355, 41.19832], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2405 Winding Way, Lincoln", "cat": "address", "at": [-96.6336, 40.78901], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "2824 n 120th ave omaha ne 68164", "cat": "address-typed", "at": [-96.10166, 41.28427], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3920 N 109th Plz", "cat": "address-street-only", "at": [-96.0836, 41.29416], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "2002 Oak Street, Omaha, NE 68108, USA", "cat": "address-google", "at": [-95.94253, 41.23198], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "6726 S 52nd Avenue Cir, Omaha", "cat": "address", "at": [-95.99815, 41.19142], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4940 normal blvd lincoln ne 68506", "cat": "address-typed", "at": [-96.65178, 40.78844], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "225 S 46th St", "cat": "address-street-only", "at": [-96.65639, 40.81201], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "3702 Summit St, Omaha, NE 68112, USA", "cat": "address-google", "at": [-95.96869, 41.32307], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "923 S 109th Ct, Omaha", "cat": "address", "at": [-96.08438, 41.25147], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1550 n 32nd st lincoln ne 68503", "cat": "address-typed", "at": [-96.67548, 40.82901], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1812 N 120th St", "cat": "address-street-only", "at": [-96.10131, 41.27645], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "1504 S 183rd Cir, Omaha, NE 68130, USA", "cat": "address-google", "at": [-96.20156, 41.2437], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2604 Franklin St, Omaha", "cat": "address", "at": [-95.95034, 41.27497], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "6308 n 50th st omaha ne 68104", "cat": "address-typed", "at": [-95.99053, 41.31607], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "6714 N 35th St", "cat": "address-street-only", "at": [-95.96422, 41.32045], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "722 S 67th Ave, Omaha, NE 68106, USA", "cat": "address-google", "at": [-96.01748, 41.25276], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "7686 Walnut St, Omaha", "cat": "address", "at": [-96.0326, 41.24269], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "344 lyncrest dr lincoln ne 68510", "cat": "address-typed", "at": [-96.63712, 40.8106], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "2453 N 45th Ave", "cat": "address-street-only", "at": [-95.9815, 41.28234], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "6600 Havelock Ave, Lincoln, NE 68507, USA", "cat": "address-google", "at": [-96.63021, 40.85724], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "2150 S 34th St, Omaha", "cat": "address", "at": [-95.96332, 41.23817], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4231 industrial ave lincoln ne 68504", "cat": "address-typed", "at": [-96.68013, 40.85569], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "16240 Holmes Cir", "cat": "address-street-only", "at": [-96.1673, 41.21128], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "4444 Woolworth Ave, Omaha, NE 68105, USA", "cat": "address-google", "at": [-95.97983, 41.2454], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3543 N 45th Ave, Omaha", "cat": "address", "at": [-95.98147, 41.29195], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "19025 honeysuckle dr douglas county ne 68022", "cat": "address-typed", "at": [-96.21341, 41.2736], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "16017 Cedar Cir", "cat": "address-street-only", "at": [-96.16639, 41.23929], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "29416 Ida St, Douglas County, NE 68064, USA", "cat": "address-google", "at": [-96.37814, 41.32129], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "5514 N 189th St, Douglas County", "cat": "address", "at": [-96.2107, 41.30886], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4537 n 41st st omaha ne 68111", "cat": "address-typed", "at": [-95.97435, 41.30094], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "18942 L St", "cat": "address-street-only", "at": [-96.21262, 41.21217], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "4845 S 122nd Ct, Omaha, NE 68137, USA", "cat": "address-google", "at": [-96.1038, 41.2103], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1416 Ogden St, Omaha", "cat": "address", "at": [-95.93562, 41.30777], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "8226 chestnut ln lincoln ne 68510", "cat": "address-typed", "at": [-96.6079, 40.81137], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "9009 S 32nd St", "cat": "address-street-only", "at": [-96.67548, 40.72162], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "5625 S 126th Cir, Omaha, NE 68137, USA", "cat": "address-google", "at": [-96.1081, 41.2008], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "14204 Iowa St, Douglas County", "cat": "address", "at": [-96.13483, 41.32502], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "14450 n 32nd ave douglas county ne 68112", "cat": "address-typed", "at": [-95.96031, 41.39097], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "6616 Vernon Ave", "cat": "address-street-only", "at": [-96.01392, 41.31636], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "2530 Nw 49th St, Lincoln, NE 68524, USA", "cat": "address-google", "at": [-96.7879, 40.83904], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "5717 N 197th Ave, Douglas County", "cat": "address", "at": [-96.22474, 41.31096], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "9709 n 173rd st douglas county ne 68007", "cat": "address-typed", "at": [-96.18514, 41.34686], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4220 Mason St", "cat": "address-street-only", "at": [-95.97665, 41.24968], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "2879 Read St, Omaha, NE 68112, USA", "cat": "address-google", "at": [-95.9557, 41.32348], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "17003 Evans Plz, Omaha", "cat": "address", "at": [-96.18074, 41.29094], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "5335 n 70th st lincoln ne 68507", "cat": "address-typed", "at": [-96.62747, 40.86546], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "4322 S 25th St", "cat": "address-street-only", "at": [-95.94877, 41.21656], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "2805 N 56th St, Lincoln, NE 68504, USA", "cat": "address-google", "at": [-96.64438, 40.84045], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3008 Cottonwood Ln, Omaha", "cat": "address", "at": [-96.05817, 41.28651], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3528 s 95th st omaha ne 68124", "cat": "address-typed", "at": [-96.0614, 41.22539], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3205 S 90th St", "cat": "address-street-only", "at": [-96.05165, 41.22945], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "2500 N 56th St, Lincoln, NE 68504, USA", "cat": "address-google", "at": [-96.6439, 40.83759], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "11622 Burt St, Omaha", "cat": "address", "at": [-96.09734, 41.26649], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "6510 boulder ridge rd lincoln ne 68526", "cat": "address-typed", "at": [-96.60389, 40.74545], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "16046 Franklin St", "cat": "address-street-only", "at": [-96.16559, 41.27468], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "5924 N 110th Cir, Omaha, NE 68164, USA", "cat": "address-google", "at": [-96.08411, 41.31271], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4132 N 92nd Ave, Omaha", "cat": "address", "at": [-96.05718, 41.29723], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "6220 maverick plz omaha ne 68182", "cat": "address-typed", "at": [-96.00888, 41.25786], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "15024 Hawthorne Cir", "cat": "address-street-only", "at": [-96.15003, 41.26982], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "7330 Glenview Dr, Lincoln, NE 68505, USA", "cat": "address-google", "at": [-96.62011, 40.83271], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "4208 S 29th St, Omaha", "cat": "address", "at": [-95.95461, 41.2182], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "12311 emmawalter rd lincoln ne 68517", "cat": "address-typed", "at": [-96.63293, 40.93426], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "2755 Read St", "cat": "address-street-only", "at": [-95.95386, 41.32346], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "19090 W St, Douglas County, NE 68135, USA", "cat": "address-google", "at": [-96.21251, 41.1996], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "10745 N 157th St, Douglas County", "cat": "address", "at": [-96.15886, 41.35662], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3044 california st omaha ne 68131", "cat": "address-typed", "at": [-95.9587, 41.26495], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "7825 Creek View Dr", "cat": "address-street-only", "at": [-96.61486, 40.75433], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "5206 Bedford Ave, Omaha, NE 68104, USA", "cat": "address-google", "at": [-95.99563, 41.28889], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1920 Shooting Star Dr, Lincoln", "cat": "address", "at": [-96.69177, 40.86621], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "4331 pioneers blvd lincoln ne 68506", "cat": "address-typed", "at": [-96.65977, 40.76949], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "5135 N 93rd Ave", "cat": "address-street-only", "at": [-96.06015, 41.30566], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "3157 Grand Ave, Omaha, NE 68111, USA", "cat": "address-google", "at": [-95.9596, 41.30299], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "11121 William Plz, Omaha", "cat": "address", "at": [-96.0872, 41.24526], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2240 winding way lincoln ne 68506", "cat": "address-typed", "at": [-96.63332, 40.78988], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "19309 Briggs St", "cat": "address-street-only", "at": [-96.21886, 41.24609], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "4040 Ballard Cir, Lincoln, NE 68504, USA", "cat": "address-google", "at": [-96.6618, 40.85583], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1436 W Lander Dr, Lincoln", "cat": "address", "at": [-96.74243, 40.87964], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3902 crown point ave omaha ne 68111", "cat": "address-typed", "at": [-95.97153, 41.31327], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "11250 N 56th St", "cat": "address-street-only", "at": [-96.63927, 40.92226], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "368 N 47th St, Omaha, NE 68132, USA", "cat": "address-google", "at": [-95.9844, 41.26268], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "7611 Yancy Dr, Lincoln", "cat": "address", "at": [-96.61776, 40.84168], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "2601 emmet st omaha ne 68111", "cat": "address-typed", "at": [-95.95026, 41.2898], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "200 S 31st Ave", "cat": "address-street-only", "at": [-95.96037, 41.2583], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "7814 N 169th St, Douglas County, NE 68007, USA", "cat": "address-google", "at": [-96.17877, 41.33073], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "6431 Mesaverde Dr, Lincoln", "cat": "address", "at": [-96.6318, 40.8055], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "705 dorcas st omaha ne 68108", "cat": "address-typed", "at": [-95.92592, 41.23924], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4443 S 84th St", "cat": "address-street-only", "at": [-96.04238, 41.21589], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "18801 S 68th St, Hickman, NE 68372, USA", "cat": "address-google", "at": [-96.62982, 40.62647], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1542 S 25th St, Omaha", "cat": "address", "at": [-95.94849, 41.24383], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3711 s 181st st omaha ne 68130", "cat": "address-typed", "at": [-96.19698, 41.22329], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3312 Camden Ave", "cat": "address-street-only", "at": [-95.96202, 41.30607], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "10420 Krug Ave, Omaha, NE 68124, USA", "cat": "address-google", "at": [-96.07582, 41.23054], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4830 S 66th St, Lincoln", "cat": "address", "at": [-96.63158, 40.76517], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "14610 gilder ave douglas county ne 68007", "cat": "address-typed", "at": [-96.14276, 41.32894], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4107 S 223rd Plz", "cat": "address-street-only", "at": [-96.26439, 41.21778], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "2441 Ramsey Rd, Lincoln, NE 68524, USA", "cat": "address-google", "at": [-96.78667, 40.83756], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1500 S 70th St, Lincoln", "cat": "address", "at": [-96.62469, 40.797], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "6994 n 172nd st douglas county ne 68007", "cat": "address-typed", "at": [-96.18681, 41.32169], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1716 S 18th St", "cat": "address-street-only", "at": [-95.9399, 41.24266], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "1640 W C St, Lincoln, NE 68522, USA", "cat": "address-google", "at": [-96.7458, 40.80105], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1714 Sahler St, Omaha", "cat": "address", "at": [-95.93976, 41.29757], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "13566 w cir omaha ne 68137", "cat": "address-typed", "at": [-96.12409, 41.19992], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2201 Old Glory Rd", "cat": "address-street-only", "at": [-96.68806, 40.85826], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "5903 Maple St, Omaha, NE 68104, USA", "cat": "address-google", "at": [-96.00369, 41.28488], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2829 S 35th St, Omaha", "cat": "address", "at": [-95.96365, 41.23284], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "5601 frances st omaha ne 68106", "cat": "address-typed", "at": [-96.00011, 41.23995], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "14705 Iowa St", "cat": "address-street-only", "at": [-96.14405, 41.32364], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "921 S 156th Ave, Omaha, NE 68118, USA", "cat": "address-google", "at": [-96.15829, 41.25011], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "650 S 70th St, Omaha", "cat": "address", "at": [-96.02128, 41.2541], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "5818 south st lincoln ne 68506", "cat": "address-typed", "at": [-96.64097, 40.79189], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "963 Crestridge Rd", "cat": "address-street-only", "at": [-96.09459, 41.25005], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "1620 M St, Lincoln, NE 68508, USA", "cat": "address-google", "at": [-96.69754, 40.81166], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3315 Emmet St, Omaha", "cat": "address", "at": [-95.96224, 41.28932], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "6431 briar rosa dr lincoln ne 68516", "cat": "address-typed", "at": [-96.67739, 40.74693], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3931 Village Ct", "cat": "address-street-only", "at": [-96.66409, 40.74697], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "1003 S 48th St, Lincoln, NE 68510, USA", "cat": "address-google", "at": [-96.65395, 40.80356], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "4231 F St, Omaha", "cat": "address", "at": [-95.97795, 41.21949], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1734 n 28th st lincoln ne 68503", "cat": "address-typed", "at": [-96.68063, 40.83064], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "921 S 173rd Plz", "cat": "address-street-only", "at": [-96.18523, 41.24967], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "1311 S 163rd Ave, Omaha, NE 68130, USA", "cat": "address-google", "at": [-96.17009, 41.24459], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "8517 Orchard Ave, Omaha", "cat": "address", "at": [-96.04573, 41.21007], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "11118 douglas cir omaha ne 68154", "cat": "address-typed", "at": [-96.08997, 41.25753], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "5212 S 32nd St", "cat": "address-street-only", "at": [-95.96146, 41.20496], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "3035 N 35th St, Lincoln, NE 68504, USA", "cat": "address-google", "at": [-96.67065, 40.84449], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "2448 S 217th St, Douglas County", "cat": "address", "at": [-96.25476, 41.23558], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4225 s 57th st omaha ne 68117", "cat": "address-typed", "at": [-96.00075, 41.21802], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "9311 Whispering Wind Rd", "cat": "address-street-only", "at": [-96.68465, 40.71849], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "3121 S 121st St, Omaha, NE 68144, USA", "cat": "address-google", "at": [-96.10163, 41.22944], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3928 Martha St, Omaha", "cat": "address", "at": [-95.97304, 41.23808], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "6334 evans st omaha ne 68104", "cat": "address-typed", "at": [-96.01114, 41.29157], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1826 S 42nd St", "cat": "address-street-only", "at": [-96.66065, 40.79392], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "1947 Vinton St, Omaha, NE 68108, USA", "cat": "address-google", "at": [-95.94193, 41.23085], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "620 N 47th St, Omaha", "cat": "address", "at": [-95.98467, 41.26545], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "17607 monroe st omaha ne 68135", "cat": "address-typed", "at": [-96.18957, 41.19228], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1411 N 95th St", "cat": "address-street-only", "at": [-96.59136, 40.82673], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "3015 Mickaela Ln, Lincoln, NE 68521, USA", "cat": "address-google", "at": [-96.73148, 40.8437], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "5302 Fowler Ave, Omaha", "cat": "address", "at": [-95.9965, 41.30158], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2058 n 117th ave omaha ne 68164", "cat": "address-typed", "at": [-96.09913, 41.27823], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4722 S 199th Ave", "cat": "address-street-only", "at": [-96.22992, 41.212], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "2217 N 90th St, Omaha, NE 68134, USA", "cat": "address-google", "at": [-96.05217, 41.2792], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3550 Fontenelle Blvd, Omaha", "cat": "address", "at": [-95.98345, 41.29225], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "18601 martin ave douglas county ne 68022", "cat": "address-typed", "at": [-96.2065, 41.31768], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "625 Walnut St", "cat": "address-street-only", "at": [-96.63115, 40.6245], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "5702 N 16th St, Trlr 46, Omaha, NE 68110, USA", "cat": "address-google", "at": [-95.93822, 41.31073], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "16505 Weir St, Omaha", "cat": "address", "at": [-96.17281, 41.20557], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "421 w butler ave lincoln ne 68521", "cat": "address-typed", "at": [-96.72542, 40.84244], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "6426 S 92nd St", "cat": "address-street-only", "at": [-96.05705, 41.19382], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "7415 N 281st Ave, Valley, NE 68064, USA", "cat": "address-google", "at": [-96.35719, 41.3267], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "5883 S 104th Ave, Omaha", "cat": "address", "at": [-96.08013, 41.19911], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4301 n st lincoln ne 68510", "cat": "address-typed", "at": [-96.65979, 40.81234], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "5218 Pioneers Blvd", "cat": "address-street-only", "at": [-96.64873, 40.76996], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "6711 Cleveland Ave, Lincoln, NE 68507, USA", "cat": "address-google", "at": [-96.62869, 40.84097], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "19733 K St, Douglas County", "cat": "address", "at": [-96.22406, 41.21286], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1318 garfield st omaha ne 68107", "cat": "address-typed", "at": [-95.93421, 41.22241], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "513 S 161st Cir", "cat": "address-street-only", "at": [-96.16774, 41.25367], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "23301 N 70th St, Ceresco, NE 68017, USA", "cat": "address-google", "at": [-96.62303, 41.03813], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3139 N 151st St, Omaha", "cat": "address", "at": [-96.14876, 41.28797], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "17032 boyd st douglas county ne 68116", "cat": "address-typed", "at": [-96.1823, 41.29797], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4606 Terrace Dr", "cat": "address-street-only", "at": [-96.0677, 41.30057], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "3128 N 66th St, Lincoln, NE 68507, USA", "cat": "address-google", "at": [-96.63014, 40.84409], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "9484 Linwood Pl, Lincoln", "cat": "address", "at": [-96.59241, 40.82199], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "9736 park dr omaha ne 68127", "cat": "address-typed", "at": [-96.06505, 41.20341], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4905 Cresthaven Dr", "cat": "address-street-only", "at": [-96.65077, 40.76448], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "2855 Nw 53rd St, Lincoln, NE 68524, USA", "cat": "address-google", "at": [-96.79216, 40.84203], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1635 N 21st St, Lincoln", "cat": "address", "at": [-96.69148, 40.82978], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "225 park ave omaha ne 68131", "cat": "address-typed", "at": [-95.95574, 41.25804], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1943 Nw 55th St", "cat": "address-street-only", "at": [-96.7958, 40.83305], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "3731 N 39th St, Omaha, NE 68111, USA", "cat": "address-google", "at": [-95.97071, 41.29321], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4607 Cuming St, Omaha", "cat": "address", "at": [-95.98347, 41.26769], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4302 s 39th st omaha ne 68107", "cat": "address-typed", "at": [-95.97147, 41.21715], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2872 Porter Ridge Rd", "cat": "address-street-only", "at": [-96.67759, 40.73811], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "2129 S 39th St, Omaha, NE 68105, USA", "cat": "address-google", "at": [-95.97202, 41.23848], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2306 S 123rd St, Omaha", "cat": "address", "at": [-96.10541, 41.23761], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2612 n 97th ave omaha ne 68134", "cat": "address-typed", "at": [-96.06675, 41.28228], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2889 Read St", "cat": "address-street-only", "at": [-95.95619, 41.32348], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "9415 Pratt Cir, Omaha, NE 68134, USA", "cat": "address-google", "at": [-96.06009, 41.29208], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2751 Garfield St, Lincoln", "cat": "address", "at": [-96.68117, 40.79597], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1616 ohio st omaha ne 68110", "cat": "address-typed", "at": [-95.9381, 41.28307], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4138 Grant St", "cat": "address-street-only", "at": [-95.97504, 41.27993], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "5609 S 111th St, Omaha, NE 68137, USA", "cat": "address-google", "at": [-96.0851, 41.20177], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "9907 Manderson St, Omaha", "cat": "address", "at": [-96.06899, 41.29239], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "5614 s 48th st omaha ne 68117", "cat": "address-typed", "at": [-95.9869, 41.20123], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "15317 Ohio St", "cat": "address-street-only", "at": [-96.15305, 41.2838], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "706 S 152nd Cir, Omaha, NE 68154, USA", "cat": "address-google", "at": [-96.15096, 41.25287], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4712 Walnut St, Omaha", "cat": "address", "at": [-95.9846, 41.24318], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2110 s 66th st lincoln ne 68506", "cat": "address-typed", "at": [-96.63186, 40.79122], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "2012 S 146th Cir", "cat": "address-street-only", "at": [-96.14258, 41.23995], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "10451 Liam Ct, Douglas County, NE 68122, USA", "cat": "address-google", "at": [-96.07535, 41.32509], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4818 Bancroft Ave, Lincoln", "cat": "address", "at": [-96.65338, 40.77633], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "4020 j st lincoln ne 68510", "cat": "address-typed", "at": [-96.66268, 40.80827], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3635 Mormon Cir", "cat": "address-street-only", "at": [-95.97058, 41.33405], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "515 S 13th St, Omaha, NE 68102, USA", "cat": "address-google", "at": [-95.93305, 41.25483], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4814 S 157th St, Omaha", "cat": "address", "at": [-96.15987, 41.21099], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2863 washington st omaha ne 68107", "cat": "address-typed", "at": [-95.95605, 41.19609], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "6258 S 36th St", "cat": "address-street-only", "at": [-95.96776, 41.19466], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "7308 Ontario St, Omaha, NE 68124, USA", "cat": "address-google", "at": [-96.0265, 41.22679], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3730 S 37th St, Lincoln", "cat": "address", "at": [-96.66716, 40.77553], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "6117 read st omaha ne 68152", "cat": "address-typed", "at": [-96.0069, 41.32205], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4510 Pioneer Greens Dr", "cat": "address-street-only", "at": [-96.6017, 40.76776], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "15553 Hickory St, Omaha, NE 68130, USA", "cat": "address-google", "at": [-96.15682, 41.24147], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "14355 Bradford Ct, Waverly", "cat": "address", "at": [-96.5261, 40.90767], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "5116 s 83rd st ralston ne 68127", "cat": "address-typed", "at": [-96.04211, 41.20651], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3824 N 53rd St", "cat": "address-street-only", "at": [-95.99656, 41.29402], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "1712 Sprague St, Omaha, NE 68110, USA", "cat": "address-google", "at": [-95.93926, 41.29619], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2211 Dorothy Dr, Lincoln", "cat": "address", "at": [-96.61919, 40.8346], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3123 s st omaha ne 68107", "cat": "address-typed", "at": [-95.96059, 41.20322], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2808 N 26th St", "cat": "address-street-only", "at": [-95.95029, 41.2842], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "3900 N 27th St, Lincoln, NE 68521, USA", "cat": "address-google", "at": [-96.68131, 40.85104], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1110 N 96th St, Lincoln", "cat": "address", "at": [-96.58976, 40.82413], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1713 n st omaha ne 68107", "cat": "address-typed", "at": [-95.93886, 41.20952], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "16123 Parker St", "cat": "address-street-only", "at": [-96.16503, 41.27679], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "4814 Capitol Ave, Omaha, NE 68132, USA", "cat": "address-google", "at": [-95.98678, 41.26082], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "18634 Hansen St, Douglas County", "cat": "address", "at": [-96.20811, 41.22532], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3657 s 186th st douglas county ne 68130", "cat": "address-typed", "at": [-96.20615, 41.22502], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1531 N 23rd St", "cat": "address-street-only", "at": [-96.6873, 40.8289], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "11007 Manderson Plz, Omaha, NE 68164, USA", "cat": "address-google", "at": [-96.08433, 41.29242], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "5424 S 49th Ave, Omaha", "cat": "address", "at": [-95.99045, 41.20275], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "5619 elk cir lincoln ne 68516", "cat": "address-typed", "at": [-96.67001, 40.75647], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "4001 S 81st St", "cat": "address-street-only", "at": [-96.60959, 40.77279], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "5120 Charles St, Omaha, NE 68104, USA", "cat": "address-google", "at": [-95.99343, 41.27339], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1805 N 207th St, Douglas County", "cat": "address", "at": [-96.23864, 41.27588], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "5338 marigold ct lincoln ne 68521", "cat": "address-typed", "at": [-96.68797, 40.86503], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "7069 Starlite Dr", "cat": "address-street-only", "at": [-96.02235, 41.32617], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "14941 H St, Omaha, NE 68137, USA", "cat": "address-google", "at": [-96.1462, 41.2167], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "11707 Marcy Plz, Omaha", "cat": "address", "at": [-96.09749, 41.2524], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2108 g st omaha ne 68107", "cat": "address-typed", "at": [-95.94357, 41.21868], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2018 Elm St", "cat": "address-street-only", "at": [-95.94323, 41.23321], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "21532 B St, Douglas County, NE 68022, USA", "cat": "address-google", "at": [-96.25137, 41.22201], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "817 S 25th St, Omaha", "cat": "address", "at": [-95.94816, 41.25185], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "7330 s 19th st lincoln ne 68512", "cat": "address-typed", "at": [-96.69576, 40.73543], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3616 S 181st St", "cat": "address-street-only", "at": [-96.19756, 41.22488], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "314 S 51st St, Omaha, NE 68132, USA", "cat": "address-google", "at": [-95.99299, 41.25684], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "12652 B St, Omaha", "cat": "address", "at": [-96.11122, 41.22322], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1828 kings hwy lincoln ne 68502", "cat": "address-typed", "at": [-96.69485, 40.78049], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3101 S 37th St", "cat": "address-street-only", "at": [-96.66836, 40.78151], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "11642 Hartman Ave, Omaha, NE 68164, USA", "cat": "address-google", "at": [-96.09051, 41.31001], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3621 S 51st St, Omaha", "cat": "address", "at": [-95.99256, 41.22531], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2301 philadelphia dr lincoln ne 68521", "cat": "address-typed", "at": [-96.68738, 40.86385], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "8117 Ralston Ave", "cat": "address-street-only", "at": [-96.03961, 41.194], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "131 N 9th St, Lincoln, NE 68508, USA", "cat": "address-google", "at": [-96.70889, 40.81424], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "11522 Rambleridge Rd, Omaha", "cat": "address", "at": [-96.08997, 41.31576], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "7355 willowbrook ln lincoln ne 68516", "cat": "address-typed", "at": [-96.62046, 40.74193], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3443 Grimsby Ln", "cat": "address-street-only", "at": [-96.69443, 40.77831], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "2722 N 202nd Ave, Douglas County, NE 68022, USA", "cat": "address-google", "at": [-96.23055, 41.2841], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1801 Montclair Dr, Lincoln", "cat": "address", "at": [-96.69555, 40.84873], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "15767 n 2nd st bennington ne 68007", "cat": "address-typed", "at": [-96.16252, 41.36662], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "15010 California Cir", "cat": "address-street-only", "at": [-96.14941, 41.26479], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "7151 N 122nd Ave, Douglas County, NE 68142, USA", "cat": "address-google", "at": [-96.10417, 41.32145], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "14460 Browne St, Omaha", "cat": "address", "at": [-96.141, 41.30462], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "15460 reynolds st douglas county ne 68007", "cat": "address-typed", "at": [-96.15768, 41.33301], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3919 Himebaugh Ave", "cat": "address-street-only", "at": [-95.97175, 41.31099], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "2021 Nw 58th St, Lincoln, NE 68528, USA", "cat": "address-google", "at": [-96.79916, 40.83301], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1024 New Hampshire St, Lincoln", "cat": "address", "at": [-96.70596, 40.8269], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1448 s 11th st omaha ne 68108", "cat": "address-typed", "at": [-95.93093, 41.24382], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "5245 Holdrege St", "cat": "address-street-only", "at": [-96.6476, 40.82782], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "6105 N 116th Cir, Omaha, NE 68164, USA", "cat": "address-google", "at": [-96.09086, 41.3135], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "6405 N 79th Ave, Omaha", "cat": "address", "at": [-96.03636, 41.31641], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4427 s 219th st douglas county ne 68022", "cat": "address-typed", "at": [-96.25799, 41.21528], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "10958 Marcy Plz", "cat": "address-street-only", "at": [-96.08523, 41.25217], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "10867 Iowa Plz, Trlr 123, Douglas County, NE 68142, USA", "cat": "address-google", "at": [-96.08227, 41.32414], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "604 S 16th St, Omaha", "cat": "address", "at": [-95.93743, 41.2542], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2949 n 204th st omaha ne 68022", "cat": "address-typed", "at": [-96.23287, 41.28551], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2612 Y St", "cat": "address-street-only", "at": [-95.95105, 41.19848], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "3301 N 72nd St, Lincoln, NE 68507, USA", "cat": "address-google", "at": [-96.62353, 40.84553], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3415 Portia St, Lincoln", "cat": "address", "at": [-96.69913, 40.84619], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3322 hamilton st omaha ne 68131", "cat": "address-typed", "at": [-95.96269, 41.27245], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2321 N 213th St", "cat": "address-street-only", "at": [-96.24854, 41.27991], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "4405 N 154th St, Omaha, NE 68116, USA", "cat": "address-google", "at": [-96.15451, 41.29883], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "15412 Lakeside Plz, Omaha", "cat": "address", "at": [-96.15496, 41.21187], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4509 grassridge rd lincoln ne 68512", "cat": "address-typed", "at": [-96.69077, 40.76654], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "4533 N 49th St", "cat": "address-street-only", "at": [-95.98676, 41.30085], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "12421 Woolworth Ave, Omaha, NE 68144, USA", "cat": "address-google", "at": [-96.10769, 41.24367], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "700 Garfield St, Lincoln", "cat": "address", "at": [-96.7109, 40.7973], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "16899 daniel st douglas county ne 68007", "cat": "address-typed", "at": [-96.17813, 41.36038], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4217 Orchard St", "cat": "address-street-only", "at": [-96.6605, 40.8251], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "12200 Trails End, Lincoln, NE 68524, USA", "cat": "address-google", "at": [-96.88487, 40.86759], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "4205 S 39th St, Omaha", "cat": "address", "at": [-95.97087, 41.21822], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2026 n 52nd st omaha ne 68104", "cat": "address-typed", "at": [-95.99539, 41.27885], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "7344 Grant St", "cat": "address-street-only", "at": [-96.0268, 41.27984], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "840 S 1st St, Lincoln, NE 68508, USA", "cat": "address-google", "at": [-96.71998, 40.80524], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "4960 Q St, Omaha", "cat": "address", "at": [-95.99043, 41.20553], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "12812 jones st omaha ne 68154", "cat": "address-typed", "at": [-96.11259, 41.25252], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "9110 Stetson Dr", "cat": "address-street-only", "at": [-96.59764, 40.84639], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "15307 Fowler Ave, Omaha, NE 68116, USA", "cat": "address-google", "at": [-96.1546, 41.30139], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "21744 Stanford Cir, Douglas County", "cat": "address", "at": [-96.2564, 41.23533], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "8940 buckshot rd lincoln ne 68507", "cat": "address-typed", "at": [-96.59922, 40.84851], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "6701 S 83rd Ave", "cat": "address-street-only", "at": [-96.04189, 41.19376], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "2307 S 35th Ave, Omaha, NE 68105, USA", "cat": "address-google", "at": [-95.96528, 41.23746], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "501 W Gourley St, Lincoln", "cat": "address", "at": [-96.73035, 40.86219], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1014 eldon dr lincoln ne 68510", "cat": "address-typed", "at": [-96.63743, 40.80389], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1910 Sw 9th St", "cat": "address-street-only", "at": [-96.73477, 40.79458], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "2124 S 110th St, Omaha, NE 68144, USA", "cat": "address-google", "at": [-96.08415, 41.23871], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "818 N 131st Ct, Omaha", "cat": "address", "at": [-96.11923, 41.26737], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "9600 s 32nd st lincoln ne 68516", "cat": "address-typed", "at": [-96.67389, 40.7159], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "13257 Miami St", "cat": "address-street-only", "at": [-96.12107, 41.2842], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "6703 Holdrege St, Lincoln, NE 68505, USA", "cat": "address-google", "at": [-96.62893, 40.82766], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "27434 Pacific St, Douglas County", "cat": "address", "at": [-96.34716, 41.2486], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "57161/2 whitmore st omaha ne 68152", "cat": "address-typed", "at": [-96.00152, 41.32302], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "6517 Florence Blvd", "cat": "address-street-only", "at": [-95.94496, 41.31822], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "12232 Izard St, Omaha, NE 68154, USA", "cat": "address-google", "at": [-96.10371, 41.26898], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "7016 N 85th Plz, Douglas County", "cat": "address", "at": [-96.04357, 41.32303], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2931 d st lincoln ne 68510", "cat": "address-typed", "at": [-96.67835, 40.80213], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3739 Ellison Ave", "cat": "address-street-only", "at": [-95.97034, 41.30923], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "1732 S 15th St, Lincoln, NE 68502, USA", "cat": "address-google", "at": [-96.69947, 40.79553], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3221 Woolworth Ave, Omaha", "cat": "address", "at": [-95.96104, 41.24502], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1011 n 129th cir omaha ne 68154", "cat": "address-typed", "at": [-96.11382, 41.26921], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1727 S 11th St", "cat": "address-street-only", "at": [-95.93052, 41.24197], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "2043 N 59th St, Lincoln, NE 68505, USA", "cat": "address-google", "at": [-96.64088, 40.83329], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "7110 S 42nd St, Lincoln", "cat": "address", "at": [-96.66079, 40.73992], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "19966 washington st douglas county ne 68135", "cat": "address-typed", "at": [-96.22721, 41.19582], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "16419 Yates St", "cat": "address-street-only", "at": [-96.16962, 41.27862], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "7308 N 142nd Ave, Douglas County, NE 68142, USA", "cat": "address-google", "at": [-96.13562, 41.32619], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "11007 Farnam St, Omaha", "cat": "address", "at": [-96.08714, 41.25617], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4940 evans st omaha ne 68104", "cat": "address-typed", "at": [-95.98953, 41.29164], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "5170 S 72nd St", "cat": "address-street-only", "at": [-96.02429, 41.20588], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "2205 N 40th St, Omaha, NE 68111, USA", "cat": "address-google", "at": [-95.97205, 41.27946], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "17102 Sprague St, Douglas County", "cat": "address", "at": [-96.18184, 41.29635], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4114 s 39th ave omaha ne 68107", "cat": "address-typed", "at": [-95.97274, 41.21923], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "8000 Regent Dr", "cat": "address-street-only", "at": [-96.61351, 40.84213], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "4320 Maple St, Omaha, NE 68111, USA", "cat": "address-google", "at": [-95.97908, 41.28492], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2331 S 74th St, Lincoln", "cat": "address", "at": [-96.62008, 40.78762], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "4300 n 61st st lincoln ne 68507", "cat": "address-typed", "at": [-96.63693, 40.8561], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "2319 N 26th St", "cat": "address-street-only", "at": [-95.94981, 41.28073], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "914 S 39th St, Lincoln, NE 68510, USA", "cat": "address-google", "at": [-96.66412, 40.8041], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1410 N 53rd St, Lincoln", "cat": "address", "at": [-96.64701, 40.82738], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "7812 seymour st ralston ne 68127", "cat": "address-typed", "at": [-96.03535, 41.21091], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "576 S 181st St", "cat": "address-street-only", "at": [-96.19994, 41.25331], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "4401 Barker Ave, Omaha, NE 68105, USA", "cat": "address-google", "at": [-95.97945, 41.25005], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1131 S 32nd St, Omaha", "cat": "address", "at": [-95.95963, 41.24737], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "5215 s 87th plz omaha ne 68127", "cat": "address-typed", "at": [-96.04799, 41.20477], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "15812 U St", "cat": "address-street-only", "at": [-96.16143, 41.2007], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "5400 S 73rd St, Lincoln, NE 68516, USA", "cat": "address-google", "at": [-96.62158, 40.7587], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "4621 Union Hill Rd, Lincoln", "cat": "address", "at": [-96.65602, 40.73568], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1122 turner blvd omaha ne 68105", "cat": "address-typed", "at": [-95.96359, 41.24799], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2324 N 50th St", "cat": "address-street-only", "at": [-95.99058, 41.28042], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "2208 N 166th St, Douglas County, NE 68116, USA", "cat": "address-google", "at": [-96.17536, 41.2797], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1127 N 7th St, Lincoln", "cat": "address", "at": [-96.71115, 40.82548], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3102 n 205th st omaha ne 68022", "cat": "address-typed", "at": [-96.23582, 41.28663], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "10611 N 148th St", "cat": "address-street-only", "at": [-96.52128, 40.91598], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "2929 S 14th St, Lincoln, NE 68502, USA", "cat": "address-google", "at": [-96.70193, 40.78298], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "2539 Arlene Ave, Lincoln", "cat": "address", "at": [-96.68563, 40.77112], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "9002 maple st omaha ne 68134", "cat": "address-typed", "at": [-96.05317, 41.28546], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3316 Lincoln Blvd", "cat": "address-street-only", "at": [-95.96235, 41.26895], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "3908 N 52nd St, Omaha, NE 68104, USA", "cat": "address-google", "at": [-95.99536, 41.29442], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "659 N 59th St, Omaha", "cat": "address", "at": [-96.00381, 41.26569], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "260 monroe st bennet ne 68317", "cat": "address-typed", "at": [-96.5058, 40.68323], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "10600 W Fletcher Ave", "cat": "address-street-only", "at": [-96.86494, 40.87316], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "737 N 114th St, Omaha, NE 68154, USA", "cat": "address-google", "at": [-96.08977, 41.26602], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "11209 Jackson St, Omaha", "cat": "address", "at": [-96.08828, 41.25391], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3920 n 40th st omaha ne 68111", "cat": "address-typed", "at": [-95.97247, 41.29469], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "5800 Princess Margaret Dr", "cat": "address-street-only", "at": [-96.65179, 40.75424], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "10416 Krug Ave, Omaha, NE 68124, USA", "cat": "address-google", "at": [-96.07556, 41.23055], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "7601 Jimmie Ave, Lincoln", "cat": "address", "at": [-96.6158, 40.72277], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "3629 s 161st cir omaha ne 68130", "cat": "address-typed", "at": [-96.167, 41.22333], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4236 Laurel Ave", "cat": "address-street-only", "at": [-95.97727, 41.31235], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "3606 State St, Omaha, NE 68112, USA", "cat": "address-google", "at": [-95.97029, 41.33493], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "1606 S 109th St, Omaha", "cat": "address", "at": [-96.08314, 41.24369], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "617 n 163rd st omaha ne 68118", "cat": "address-typed", "at": [-96.17167, 41.26528], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "8528 N 170th St", "cat": "address-street-only", "at": [-96.1818, 41.33701], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "3852 Decatur St, Omaha, NE 68111, USA", "cat": "address-google", "at": [-95.97122, 41.27613], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "15315 Taylor St, Omaha", "cat": "address", "at": [-96.15402, 41.2985], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4215 ellison ave omaha ne 68111", "cat": "address-typed", "at": [-95.97731, 41.30874], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "810 E 9th St", "cat": "address-street-only", "at": [-96.62555, 40.62731], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster", "top": 5}
+{"q": "16049 Spaulding Cir, Omaha, NE 68116, USA", "cat": "address-google", "at": [-96.16476, 41.29349], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3807 S 148th St, Omaha", "cat": "address", "at": [-96.14533, 41.22325], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "7718 n 78th st omaha ne 68122", "cat": "address-typed", "at": [-96.03377, 41.32901], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "709 S 38th St", "cat": "address-street-only", "at": [-95.96877, 41.25323], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "6710 Flint Ridge Rd, Lincoln, NE 68506, USA", "cat": "address-google", "at": [-96.63019, 40.79096], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "15650 Howard St, Omaha", "cat": "address", "at": [-96.15927, 41.25605], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "6738 s 73rd street cir ralston ne 68127", "cat": "address-typed", "at": [-96.02623, 41.19185], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "8303 Wyoming St", "cat": "address-street-only", "at": [-96.04148, 41.3259], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "16217 Capitol Ave, Omaha, NE 68118, USA", "cat": "address-google", "at": [-96.16963, 41.25849], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "11111 Mill Valley Rd, Omaha", "cat": "address", "at": [-96.08692, 41.26771], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2206 w q st lincoln ne 68528", "cat": "address-typed", "at": [-96.75233, 40.81636], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "6244 N 36th St", "cat": "address-street-only", "at": [-95.96637, 41.31538], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "8100 Lowell Ave, Lincoln, NE 68506, USA", "cat": "address-google", "at": [-96.60909, 40.77141], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "1717 N 171st St, Douglas County", "cat": "address", "at": [-96.18084, 41.27416], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "4895 oaks ln omaha ne 68137", "cat": "address-typed", "at": [-96.11141, 41.21024], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "13967 Polk St", "cat": "address-street-only", "at": [-96.1322, 41.19115], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}
+{"q": "9001 N 66th St, Douglas County, NE 68152, USA", "cat": "address-google", "at": [-96.01346, 41.34122], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "3185 Van Dorn St, Lincoln", "cat": "address", "at": [-96.67519, 40.78416], "km": 0.3, "src": "openaddresses-ne", "county": "Lancaster"}
+{"q": "5314 p st omaha ne 68117", "cat": "address-typed", "at": [-95.99772, 41.20708], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas"}
+{"q": "2746 S 41st St", "cat": "address-street-only", "at": [-95.97508, 41.2325], "km": 0.3, "src": "openaddresses-ne", "county": "Douglas", "top": 5}

@@ -145,7 +145,7 @@
   {"index": "names", "name": "Fayetteville", "kind": "city"},
   {"index": "names", "name": "University of Arkansas", "kind": "university"},
   {"index": "pc", "code": "72201"},
-  {"index": "addr", "name": "Dickson Street", "town": "Fayetteville"}
+  {"index": "addr", "name": "Kavanaugh Boulevard", "town": "Little Rock"}
  ],
  "us-az": [
   {"index": "names", "name": "Phoenix", "kind": "city"},
@@ -191,7 +191,7 @@
  "us-ga": [
   {"index": "names", "name": "Atlanta", "kind": "city"},
   {"index": "names", "name": "Savannah", "kind": "city"},
-  {"index": "names", "name": "Georgia Institute of Technology", "kind": "university"},
+  {"index": "names", "name": "Georgia Tech", "kind": "university"},
   {"index": "pc", "code": "30303"},
   {"index": "addr", "name": "Bull Street", "town": "Savannah"}
  ],
@@ -261,7 +261,7 @@
  "us-me": [
   {"index": "names", "name": "Portland", "kind": "city"},
   {"index": "names", "name": "Bangor", "kind": "city"},
-  {"index": "names", "name": "Bowdoin College", "kind": "university"},
+  {"index": "names", "name": "University of Southern Maine Portland Campus", "kind": "university"},
   {"index": "pc", "code": "04101"},
   {"index": "addr", "name": "Congress Street", "town": "Portland"}
  ],
@@ -275,14 +275,14 @@
  "us-mn": [
   {"index": "names", "name": "Minneapolis", "kind": "city"},
   {"index": "names", "name": "Duluth", "kind": "city"},
-  {"index": "names", "name": "University of Minnesota", "kind": "university"},
+  {"index": "names", "name": "Augsburg University", "kind": "university"},
   {"index": "pc", "code": "55401"},
   {"index": "addr", "name": "Hennepin Avenue", "town": "Minneapolis"}
  ],
  "us-mo": [
   {"index": "names", "name": "Kansas City", "kind": "city"},
-  {"index": "names", "name": "St. Louis", "kind": "city"},
-  {"index": "names", "name": "Washington University in St. Louis", "kind": "university"},
+  {"index": "names", "name": "Saint Louis", "kind": "city"},
+  {"index": "names", "name": "Saint Louis University", "kind": "university"},
   {"index": "pc", "code": "63101"},
   {"index": "addr", "name": "Grand Boulevard", "town": "Kansas City"}
  ],
@@ -312,7 +312,7 @@
   {"index": "names", "name": "Lincoln", "kind": "city"},
   {"index": "names", "name": "Creighton University", "kind": "university"},
   {"index": "pc", "code": "68102"},
-  {"index": "addr", "name": "O Street", "town": "Lincoln"}
+  {"index": "addr", "name": "Farnam Street", "town": "Omaha"}
  ],
  "us-nh": [
   {"index": "names", "name": "Manchester", "kind": "city"},
@@ -396,7 +396,7 @@
   {"index": "names", "name": "Provo", "kind": "city"},
   {"index": "names", "name": "University of Utah", "kind": "university"},
   {"index": "pc", "code": "84101"},
-  {"index": "addr", "name": "South State Street", "town": "Salt Lake City"}
+  {"index": "addr", "name": "Douglas Street", "town": "Salt Lake City"}
  ],
  "us-va": [
   {"index": "names", "name": "Richmond", "kind": "city"},
@@ -417,14 +417,14 @@
   {"index": "names", "name": "Spokane", "kind": "city"},
   {"index": "names", "name": "University of Washington", "kind": "university"},
   {"index": "pc", "code": "98101"},
-  {"index": "addr", "name": "Pike Street", "town": "Seattle"}
+  {"index": "addr", "name": "Pine Street", "town": "Seattle"}
  ],
  "us-wi": [
   {"index": "names", "name": "Milwaukee", "kind": "city"},
   {"index": "names", "name": "Madison", "kind": "city"},
   {"index": "names", "name": "Marquette University", "kind": "university"},
   {"index": "pc", "code": "53202"},
-  {"index": "addr", "name": "State Street", "town": "Madison"}
+  {"index": "addr", "name": "Williamson Street", "town": "Madison"}
  ],
  "us-wv": [
   {"index": "names", "name": "Charleston", "kind": "city"},
@@ -477,6 +477,20 @@
   {"index": "pc", "code": "33000"},
   {"index": "find", "name": "Tour Eiffel"},
   {"index": "addr", "name": "Rue de la Paix", "town": "Paris"}
+ ],
+ "us-ak": [
+  {"index": "names", "name": "Anchorage", "kind": "city"},
+  {"index": "names", "name": "Fairbanks", "kind": "city"},
+  {"index": "names", "name": "University of Alaska Anchorage", "kind": "university"},
+  {"index": "pc", "code": "99501"},
+  {"index": "addr", "name": "Spenard Road", "town": "Anchorage"}
+ ],
+ "us-hi": [
+  {"index": "names", "name": "Honolulu", "kind": "city"},
+  {"index": "names", "name": "Hilo", "kind": "city"},
+  {"index": "names", "name": "University of Hawaiʻi at Mānoa", "kind": "university"},
+  {"index": "pc", "code": "96813"},
+  {"index": "addr", "name": "Kapahulu Avenue", "town": "Honolulu"}
  ],
  "ca-on": [
   {"index": "names", "name": "Toronto", "kind": "city"},

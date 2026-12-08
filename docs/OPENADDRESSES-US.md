@@ -51,6 +51,32 @@ OpenAddresses". California's sources are in `DATA-SOURCES.md`.
 | talladega (county) | https://al61portal.kcsgis.com/al61server/rest/services/Talladega_Public_ISV/MapServer/51 | not stated | 2026-10-30 |
 | tuscaloosa (county) | https://www.arcgis.com/home/item.html?id=a8e06e3e035d43718b60be36f898f67b | not stated | 2026-10-30 |
 
+## Alaska (`us-ak`)
+
+19 sources, 545,199 points after repeats; held out of the index: Ketchikan Gateway, Kodiak Island (counties).
+
+| Source | Publisher | Terms as recorded | Processed |
+|---|---|---|---|
+| statewide (state) | https://gis.data.alaska.gov/datasets/SOA-DNR::ng911-alaska-address-points/about | not stated | 2025-05-02 |
+| anchorage (county) | https://moa-muniorg.hub.arcgis.com/pages/data | https://cdn.ancgis.com/documents/legal/GIS_Data_Terms_and_Conditions.pdf | 2026-10-30 |
+| bristol_bay_borough (county) | https://www.arcgis.com/home/item.html?id=ae463511163d40d5b6a91a312cd77f5c | not stated | 2026-10-30 |
+| city_of_dillingham (city) | https://city-of-dillingham-dillingham.hub.arcgis.com/datasets/Dillingham::addressesonline/about?layer=0 | not stated | 2026-10-30 |
+| city_of_juneau (city) | https://juneau.org/community-development/maps | https://epv.juneau.org/ | 2026-10-30 |
+| city_of_nome (city) | https://geohub-nome.hub.arcgis.com/datasets/8ce32abd5c454d6e905c1c74ce0d88a8_0/about | not stated | 2026-10-30 |
+| city_of_unalaska (city) | https://unalaska.maps.arcgis.com/home/item.html?id=471ee2fc6464419aa246051a6f67863e | not stated | 2026-10-30 |
+| city_of_valdez (city) | https://services5.arcgis.com/pDiwEHErgACQrcA3/ArcGIS/rest/services/Address/FeatureServer/0 | not stated | 2026-10-30 |
+| fairbanks_north_star_borough (county) | https://www.fnsb.gov/433/Geographic-Information-Services-GIS | Unknown | 2026-10-30 |
+| haines (county) | https://www.hainesalaska.gov/lands/haines-borough-parcel-viewer | Unknown | 2026-10-30 |
+| kenai_peninsula_borough (county) | https://www.kpb.us/gis-dept/kpb-data-downloads/cadastre | https://geohub.kpb.us/datasets/kpb-physical-addresses/explore?location=60.114122%2C-151.278733%2C7.70 | 2026-10-30 |
+| ketchikan (county) | https://www.borough.ketchikan.ak.us/196/GIS-Maps | https://portico.mygisonline.com/html5/?viewer=ketchikanak | 2026-10-30 |
+| kodiak_island_borough (county) | https://www.arcgis.com/home/item.html?id=f829e1f3642c4222a807ae5b5b8d46e5 | Unknown | 2026-10-30 |
+| matanuska_susitna_borough (county) | https://gis.data.alaska.gov/datasets/MSB::public-safety-addresses/about | not stated | 2026-10-30 |
+| north_slope_borough (county) | https://nsb-open-data-portal-nsbgis.hub.arcgis.com | credit "North Slope Borough GIS" | 2026-10-30 |
+| sitka (county) | https://gis.data.alaska.gov/datasets/SOA-DNR::sitka-parcel-layer/about | not stated | 2026-10-30 |
+| skagway (county) | https://services7.arcgis.com/cUHUWk42bzkg9QL1/ArcGIS/rest/services/Addresses_View/FeatureServer/0 | not stated | 2026-10-30 |
+| wrangell (county) | https://www.wrangell.com/planning/online-parcel-mapping-and-data | https://hub.arcgis.com/datasets/CarlsbadNM::address/explore?location=32.385210%2C-104.211521%2C12.73 | 2026-10-30 |
+| yakutat_borough (county) | https://www.arcgis.com/home/item.html?id=b15201fa8c624ae799ffedcad00d9530 | https://www.arcgis.com/home/item.html?id=b15201fa8c624ae799ffedcad00d9530 | 2026-10-30 |
+
 ## Arizona (`us-az`)
 
 16 sources, 6,521,819 points after repeats; held out of the index: Coconino, Graham (counties).
@@ -428,6 +454,17 @@ OpenAddresses". California's sources are in `DATA-SOURCES.md`.
 | wilcox (county) | https://services.arcgis.com/ISpzx3B5ZsVA6e1Z/arcgis/rest/services/Wilcox_Webmap1/FeatureServer/0 | not stated | 2025-02-28 |
 | wilkinson (county) | https://services1.arcgis.com/YwCV9A7cLN6cgxhP/arcgis/rest/services/AMI_Tax_Parcels/FeatureServer/2 | not stated | 2022-11-11 |
 | worth (county) | https://services2.arcgis.com/PYn6bWCjT6bhw1z3/arcgis/rest/services/Worth_Heirs_Concentration_Census_Block_WFL1 | not stated | 2026-10-30 |
+
+## Hawaii (`us-hi`)
+
+4 sources, 370,507 points after repeats; held out of the index: 96732, 96763 (ZIP codes).
+
+| Source | Publisher | Terms as recorded | Processed |
+|---|---|---|---|
+| hawaii (county) | https://gis.hawaiicounty.gov/ | credit "County of Hawaii Planning Department" | 2026-11-19 |
+| honolulu (city) | https://honolulu-cchnl.opendata.arcgis.com/datasets/cchnl::address-points-1/about | not stated | 2026-10-30 |
+| kauai (county) | https://kauaigis.maps.arcgis.com/home/item.html?id=daee16b54fc746b39a0473574a303174 | not stated | 2026-10-30 |
+| maui (county) | https://mauicounty.maps.arcgis.com/home/item.html?id=262c0490d5e749d6873a183424b814e2 | not stated | 2026-10-30 |
 
 ## Idaho (`us-id`)
 

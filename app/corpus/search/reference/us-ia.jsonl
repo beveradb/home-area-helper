@@ -1,0 +1,600 @@
+{"q": "34 Ann Street, Milford, IA 51351, USA", "cat": "address-google", "at": [-95.12077, 43.34102], "km": 0.3, "src": "openaddresses-ia", "county": "Dickinson"}
+{"q": "971 Wanatee Creek Rd, Cedar Rapids", "cat": "address", "at": [-91.56047, 41.97365], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "508 dennis dr marshalltown ia 50158", "cat": "address-typed", "at": [-92.90431, 42.03204], "km": 0.3, "src": "openaddresses-ia", "county": "Marshall"}
+{"q": "922 6th Street Southwest", "cat": "address-street-only", "at": [-93.21577, 43.14658], "km": 0.3, "src": "openaddresses-ia", "county": "Cerro Gordo", "top": 5}
+{"q": "2135 Rainbow Dr, Waterloo, IA 50701, USA", "cat": "address-google", "at": [-92.40364, 42.51527], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "1160 Hauer Dr, North Liberty", "cat": "address", "at": [-91.61631, 41.73314], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson"}
+{"q": "406 west lake street ventura ia 50482", "cat": "address-typed", "at": [-93.484, 43.12622], "km": 0.3, "src": "openaddresses-ia", "county": "Cerro Gordo"}
+{"q": "1511 West Boston Avenue", "cat": "address-street-only", "at": [-93.58096, 41.3621], "km": 0.3, "src": "openaddresses-ia", "county": "Warren", "top": 5}
+{"q": "435 Northwest 4th Street, Earlham, IA 50072, USA", "cat": "address-google", "at": [-94.12815, 41.49465], "km": 0.3, "src": "openaddresses-ia", "county": "Madison"}
+{"q": "218 Adrian St, Waterloo", "cat": "address", "at": [-92.30854, 42.4862], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "222 32nd st ne cedar rapids ia 52402", "cat": "address-typed", "at": [-91.63736, 42.0101], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "2430 Rolling Creek Ln", "cat": "address-street-only", "at": [-90.68136, 42.45949], "km": 0.3, "src": "openaddresses-ia", "county": "Dubuque", "top": 5}
+{"q": "104 4th Street Southeast, Altoona, IA 50009, USA", "cat": "address-google", "at": [-93.46372, 41.64805], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "3806 Greenview Drive, Urbandale", "cat": "address", "at": [-93.74724, 41.63024], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "1022 north hampshire avenue mason city ia 50401", "cat": "address-typed", "at": [-93.18813, 43.16177], "km": 0.3, "src": "openaddresses-ia", "county": "Cerro Gordo"}
+{"q": "709 W Maple St", "cat": "address-street-only", "at": [-93.51153, 42.16671], "km": 0.3, "src": "openaddresses-ia", "county": "Story", "top": 5}
+{"q": "715 10th Ave Se, Cedar Rapids, IA 52401, USA", "cat": "address-google", "at": [-91.6544, 41.97453], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "512 East 12th Street, Spencer", "cat": "address", "at": [-95.13768, 43.15004], "km": 0.3, "src": "openaddresses-ia", "county": "Clay"}
+{"q": "7344 northwest 18th street crocker twp ia 50023", "cat": "address-typed", "at": [-93.6425, 41.69483], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "1115 West I Street", "cat": "address-street-only", "at": [-93.65057, 43.26317], "km": 0.3, "src": "openaddresses-ia", "county": "Winnebago", "top": 5}
+{"q": "1900 Gardner Dr Nw, Cedar Rapids, IA 52405, USA", "cat": "address-google", "at": [-91.73223, 41.99366], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "2602 W 62nd St, Davenport", "cat": "address", "at": [-90.61432, 41.58508], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "1118 brockman dr se cedar rapids ia 52403", "cat": "address-typed", "at": [-91.61378, 41.9744], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "2256 Jessica Ln", "cat": "address-street-only", "at": [-91.59132, 41.70504], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson", "top": 5}
+{"q": "1615 Knollcrest Dr, Fort Dodge, IA 50501, USA", "cat": "address-google", "at": [-94.15151, 42.52117], "km": 0.3, "src": "openaddresses-ia", "county": "Webster"}
+{"q": "302 N 5th St, Leclaire", "cat": "address", "at": [-90.34918, 41.5998], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "106 hillcrest street adair ia 50002", "cat": "address-typed", "at": [-94.63729, 41.49619], "km": 0.3, "src": "openaddresses-ia", "county": "Adair"}
+{"q": "5261/2 East Grand Avenue", "cat": "address-street-only", "at": [-93.61055, 41.59108], "km": 0.3, "src": "openaddresses-ia", "county": "Polk", "top": 5}
+{"q": "421 Main Street, Holland, IA 50673, USA", "cat": "address-google", "at": [-92.70774, 42.52648], "km": 0.3, "src": "openaddresses-ia", "county": "Grundy"}
+{"q": "15 South 19th Street, Clear Lake", "cat": "address", "at": [-93.36589, 43.13605], "km": 0.3, "src": "openaddresses-ia", "county": "Cerro Gordo"}
+{"q": "2725 rockton dr wolfe lake ia 50158", "cat": "address-typed", "at": [-92.88728, 41.99416], "km": 0.3, "src": "openaddresses-ia", "county": "Marshall"}
+{"q": "2175 Sergeant Rd", "cat": "address-street-only", "at": [-92.43514, 42.42509], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk", "top": 5}
+{"q": "4203 E 59th St, Davenport, IA 52807, USA", "cat": "address-google", "at": [-90.50876, 41.5806], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "1202 Heires Avenue, Carroll", "cat": "address", "at": [-94.88059, 42.07704], "km": 0.3, "src": "openaddresses-ia", "county": "Carroll"}
+{"q": "1135 6th st marion ia 52302", "cat": "address-typed", "at": [-91.6037, 42.03766], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "505 W 6th St", "cat": "address-street-only", "at": [-90.58027, 41.52556], "km": 0.3, "src": "openaddresses-ia", "county": "Scott", "top": 5}
+{"q": "2289 330th Avenue, Kellerton, IA 50133, USA", "cat": "address-google", "at": [-94.03445, 40.71359], "km": 0.3, "src": "openaddresses-ia", "county": "Ringgold"}
+{"q": "15598 Lilac Ave, Drakesville", "cat": "address", "at": [-92.42264, 40.82058], "km": 0.3, "src": "openaddresses-ia", "county": "Davis"}
+{"q": "1045 110th street alta vista ia 50603", "cat": "address-typed", "at": [-92.54711, 43.19853], "km": 0.3, "src": "openaddresses-ia", "county": "Chickasaw"}
+{"q": "1014 Wellington St", "cat": "address-street-only", "at": [-92.3408, 42.48713], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk", "top": 5}
+{"q": "781 W Walcott Rd, Lot 16, Walcott, IA 52773, USA", "cat": "address-google", "at": [-90.78252, 41.59476], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "931 Wolcott Avenue, Des Moines", "cat": "address", "at": [-93.62734, 41.55111], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "13955 l avenue parkersburg ia 50665", "cat": "address-typed", "at": [-92.81043, 42.50129], "km": 0.3, "src": "openaddresses-ia", "county": "Grundy"}
+{"q": "380 Pine Crest Dr", "cat": "address-street-only", "at": [-91.65056, 42.06497], "km": 0.3, "src": "openaddresses-ia", "county": "Linn", "top": 5}
+{"q": "1410 Sandra Circle, Adel, IA 50003, USA", "cat": "address-google", "at": [-94.02643, 41.60605], "km": 0.3, "src": "openaddresses-ia", "county": "Dallas"}
+{"q": "117 E Main St, Lisbon", "cat": "address", "at": [-91.3851, 41.92102], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "4611 mortensen rd ames ia 50014", "cat": "address-typed", "at": [-93.68224, 42.01383], "km": 0.3, "src": "openaddresses-ia", "county": "Story"}
+{"q": "2807 Cedar Street", "cat": "address-street-only", "at": [-91.07709, 41.43675], "km": 0.3, "src": "openaddresses-ia", "county": "Muscatine", "top": 5}
+{"q": "206 South Ash Street, New London, IA 52645, USA", "cat": "address-google", "at": [-91.39432, 40.92309], "km": 0.3, "src": "openaddresses-ia", "county": "Henry"}
+{"q": "2566 Reed Ave, Timber Creek Twp", "cat": "address", "at": [-92.9165, 41.97981], "km": 0.3, "src": "openaddresses-ia", "county": "Marshall"}
+{"q": "3263 idlewood street sioux city ia 51104", "cat": "address-typed", "at": [-96.42077, 42.52704], "km": 0.3, "src": "openaddresses-ia", "county": "Woodbury"}
+{"q": "5480 Longview Court", "cat": "address-street-only", "at": [-93.74792, 41.66042], "km": 0.3, "src": "openaddresses-ia", "county": "Polk", "top": 5}
+{"q": "1910 Links Glen Dr, Dubuque, IA 52003, USA", "cat": "address-google", "at": [-90.69015, 42.48498], "km": 0.3, "src": "openaddresses-ia", "county": "Dubuque"}
+{"q": "1012 Cedar Springs Dr, Marion", "cat": "address", "at": [-91.61959, 42.07831], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "2069 gard avenue schaller ia 51053", "cat": "address-typed", "at": [-95.22922, 42.49629], "km": 0.3, "src": "openaddresses-ia", "county": "Sac"}
+{"q": "304 Andover Ln Se", "cat": "address-street-only", "at": [-91.6076, 41.98805], "km": 0.3, "src": "openaddresses-ia", "county": "Linn", "top": 5}
+{"q": "640 Southeast Meadowlark Lane, Waukee, IA 50263, USA", "cat": "address-google", "at": [-93.87176, 41.608], "km": 0.3, "src": "openaddresses-ia", "county": "Dallas"}
+{"q": "208 Northwest Prairie Creek Drive, Grimes", "cat": "address", "at": [-93.80116, 41.69041], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "821 h ave nw cedar rapids ia 52405", "cat": "address-typed", "at": [-91.68437, 41.98092], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "1415 Thompson Avenue", "cat": "address-street-only", "at": [-93.59974, 41.61307], "km": 0.3, "src": "openaddresses-ia", "county": "Polk", "top": 5}
+{"q": "1624 230th Street, Moorland, IA 50566, USA", "cat": "address-google", "at": [-94.27714, 42.4561], "km": 0.3, "src": "openaddresses-ia", "county": "Webster"}
+{"q": "15227 Lakeview Drive, Spirit Lake", "cat": "address", "at": [-95.17514, 43.42648], "km": 0.3, "src": "openaddresses-ia", "county": "Dickinson"}
+{"q": "2192 dawn dr marion ia 52302", "cat": "address-typed", "at": [-91.62297, 42.06871], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "3328 Santa Maria Dr", "cat": "address-street-only", "at": [-92.34098, 42.46611], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk", "top": 5}
+{"q": "4864 Stone Street, Virginia Twp, IA 50210, USA", "cat": "address-google", "at": [-93.71483, 41.22052], "km": 0.3, "src": "openaddresses-ia", "county": "Warren"}
+{"q": "506 2nd St Nw, State Center", "cat": "address", "at": [-93.17053, 42.0167], "km": 0.3, "src": "openaddresses-ia", "county": "Marshall"}
+{"q": "489 hoover hwy lowden ia 52255", "cat": "address-typed", "at": [-90.92747, 41.87524], "km": 0.3, "src": "openaddresses-ia", "county": "Cedar"}
+{"q": "516 Nw 2 Ave", "cat": "address-street-only", "at": [-96.1691, 42.79926], "km": 0.3, "src": "openaddresses-ia", "county": "Plymouth", "top": 5}
+{"q": "16 Maple Street, Pella, IA 50219, USA", "cat": "address-google", "at": [-92.90564, 41.41727], "km": 0.3, "src": "openaddresses-ia", "county": "Marion"}
+{"q": "3224 68th Street, Urbandale", "cat": "address", "at": [-93.71014, 41.62387], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "3357 j avenue north english ia 52316", "cat": "address-typed", "at": [-92.1279, 41.51661], "km": 0.3, "src": "openaddresses-ia", "county": "Iowa"}
+{"q": "1009 1st Avenue", "cat": "address-street-only", "at": [-92.73597, 43.128], "km": 0.3, "src": "openaddresses-ia", "county": "Floyd", "top": 5}
+{"q": "15462 Percival Drive, Spirit Lake, IA 51360, USA", "cat": "address-google", "at": [-95.17744, 43.42257], "km": 0.3, "src": "openaddresses-ia", "county": "Dickinson"}
+{"q": "403 4th St Se, Dyersville", "cat": "address", "at": [-91.1201, 42.48172], "km": 0.3, "src": "openaddresses-ia", "county": "Dubuque"}
+{"q": "636 5 avenue southwest oelwein ia 50662", "cat": "address-typed", "at": [-91.92039, 42.66918], "km": 0.3, "src": "openaddresses-ia", "county": "Fayette"}
+{"q": "803 Ashwood Dr", "cat": "address-street-only", "at": [-93.59852, 41.90107], "km": 0.3, "src": "openaddresses-ia", "county": "Story", "top": 5}
+{"q": "4029 Pennsylvania Ave, Dubuque, IA 52002, USA", "cat": "address-google", "at": [-90.74177, 42.50116], "km": 0.3, "src": "openaddresses-ia", "county": "Dubuque"}
+{"q": "3713 Bridgeport Dr, Ames", "cat": "address", "at": [-93.65594, 42.05693], "km": 0.3, "src": "openaddresses-ia", "county": "Story"}
+{"q": "304 juneau avenue southeast orange city ia 51041", "cat": "address-typed", "at": [-96.048, 43.0038], "km": 0.3, "src": "openaddresses-ia", "county": "Sioux"}
+{"q": "201 North Daryl Street", "cat": "address-street-only", "at": [-94.96679, 42.18311], "km": 0.3, "src": "openaddresses-ia", "county": "Carroll", "top": 5}
+{"q": "14811 Dellwood Drive, Urbandale, IA 50323, USA", "cat": "address-google", "at": [-93.82295, 41.62448], "km": 0.3, "src": "openaddresses-ia", "county": "Dallas"}
+{"q": "1141 Euclid Avenue, Des Moines", "cat": "address", "at": [-93.63407, 41.6279], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "407 west fountain street brighton ia 52540", "cat": "address-typed", "at": [-91.82618, 41.17742], "km": 0.3, "src": "openaddresses-ia", "county": "Washington"}
+{"q": "290 Golfview Dr", "cat": "address-street-only", "at": [-91.60221, 41.73855], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson", "top": 5}
+{"q": "222 North Ransom Street, Ottumwa, IA 52501, USA", "cat": "address-google", "at": [-92.42206, 41.00565], "km": 0.3, "src": "openaddresses-ia", "county": "Wapello"}
+{"q": "28531 <Null> 225th Street, Reinbeck", "cat": "address", "at": [-92.66029, 42.3764], "km": 0.3, "src": "openaddresses-ia", "county": "Grundy"}
+{"q": "206 east 6th street halbur ia 51444", "cat": "address-typed", "at": [-94.9692, 42.00962], "km": 0.3, "src": "openaddresses-ia", "county": "Carroll"}
+{"q": "66243 110th St", "cat": "address-street-only", "at": [-93.38105, 42.19564], "km": 0.3, "src": "openaddresses-ia", "county": "Story", "top": 5}
+{"q": "2073 Lyon Street, Des Moines, IA 50317, USA", "cat": "address-google", "at": [-93.57939, 41.59701], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "1008 North 4th Avenue, Washington", "cat": "address", "at": [-91.68793, 41.30808], "km": 0.3, "src": "openaddresses-ia", "county": "Washington"}
+{"q": "2806 edgewood dr cedar falls ia 50613", "cat": "address-typed", "at": [-92.42361, 42.51241], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "1822 Joan Avenue", "cat": "address-street-only", "at": [-94.86106, 42.08009], "km": 0.3, "src": "openaddresses-ia", "county": "Carroll", "top": 5}
+{"q": "3980 Northeast 64th Street, Clay Twp, IA 50009, USA", "cat": "address-google", "at": [-93.48436, 41.63303], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "123 Broadway Street, Pella", "cat": "address", "at": [-92.9185, 41.39824], "km": 0.3, "src": "openaddresses-ia", "county": "Marion"}
+{"q": "1303 terrace park dr bettendorf ia 52722", "cat": "address-typed", "at": [-90.51387, 41.56589], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "25140 140th Street", "cat": "address-street-only", "at": [-95.09487, 43.44644], "km": 0.3, "src": "openaddresses-ia", "county": "Dickinson", "top": 5}
+{"q": "4109 14th Ave Se, Cedar Rapids, IA 52403, USA", "cat": "address-google", "at": [-91.60945, 41.97157], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "920 Circle Drive, Wellman", "cat": "address", "at": [-91.83617, 41.47076], "km": 0.3, "src": "openaddresses-ia", "county": "Washington"}
+{"q": "1411 bowers st waterloo ia 50707", "cat": "address-typed", "at": [-92.30233, 42.49966], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "1102 Northview Dr", "cat": "address-street-only", "at": [-91.589, 42.03737], "km": 0.3, "src": "openaddresses-ia", "county": "Linn", "top": 5}
+{"q": "203 East Pine Street, Winfield, IA 52659, USA", "cat": "address-google", "at": [-91.43599, 41.12806], "km": 0.3, "src": "openaddresses-ia", "county": "Henry"}
+{"q": "2465 Beechwood Avenue, Lenox", "cat": "address", "at": [-94.45181, 40.9476], "km": 0.3, "src": "openaddresses-ia", "county": "Union"}
+{"q": "502 locust street anita ia 50020", "cat": "address-typed", "at": [-94.76657, 41.44834], "km": 0.3, "src": "openaddresses-ia", "county": "Cass"}
+{"q": "715 63rd Street", "cat": "address-street-only", "at": [-93.70315, 41.59121], "km": 0.3, "src": "openaddresses-ia", "county": "Polk", "top": 5}
+{"q": "1301 Main Street, Emmetsburg, IA 50536, USA", "cat": "address-google", "at": [-94.66842, 43.11288], "km": 0.3, "src": "openaddresses-ia", "county": "Palo Alto"}
+{"q": "14216 S Hudson Rd, Hudson", "cat": "address", "at": [-92.45691, 42.30857], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "628 juanita ave cedar falls ia 50613", "cat": "address-typed", "at": [-92.48281, 42.54318], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "22076 Carpenter Street", "cat": "address-street-only", "at": [-93.38477, 41.47942], "km": 0.3, "src": "openaddresses-ia", "county": "Warren", "top": 5}
+{"q": "211 West 13th Street, Atlantic, IA 50022, USA", "cat": "address-google", "at": [-95.01726, 41.39756], "km": 0.3, "src": "openaddresses-ia", "county": "Cass"}
+{"q": "700 Oak Street, Sac City", "cat": "address", "at": [-94.99419, 42.41425], "km": 0.3, "src": "openaddresses-ia", "county": "Sac"}
+{"q": "202 2nd avenue east oskaloosa ia 52577", "cat": "address-typed", "at": [-92.6437, 41.29324], "km": 0.3, "src": "openaddresses-ia", "county": "Mahaska"}
+{"q": "904 Main St", "cat": "address-street-only", "at": [-93.64887, 42.11415], "km": 0.3, "src": "openaddresses-ia", "county": "Story", "top": 5}
+{"q": "6600 C Ave Ne, Cedar Rapids, IA 52402, USA", "cat": "address-google", "at": [-91.63784, 42.04382], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "1515 Plain View Rd, Ely", "cat": "address", "at": [-91.58192, 41.87613], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "2212 davie st davenport ia 52804", "cat": "address-typed", "at": [-90.60237, 41.54224], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "6901 Southeast 14th Street", "cat": "address-street-only", "at": [-93.59279, 41.52248], "km": 0.3, "src": "openaddresses-ia", "county": "Polk", "top": 5}
+{"q": "748 570th Street, Cleghorn, IA 51014, USA", "cat": "address-google", "at": [-95.73076, 42.6918], "km": 0.3, "src": "openaddresses-ia", "county": "Cherokee"}
+{"q": "104 3rd Street, Little Sioux", "cat": "address", "at": [-96.02359, 41.80632], "km": 0.3, "src": "openaddresses-ia", "county": "Harrison"}
+{"q": "235 south eisenhower avenue mason city ia 50401", "cat": "address-typed", "at": [-93.25995, 43.14967], "km": 0.3, "src": "openaddresses-ia", "county": "Cerro Gordo"}
+{"q": "995 Terry Ave", "cat": "address-street-only", "at": [-91.66829, 42.04757], "km": 0.3, "src": "openaddresses-ia", "county": "Linn", "top": 5}
+{"q": "919 East 4th Street, Ottumwa, IA 52501, USA", "cat": "address-google", "at": [-92.40207, 41.0153], "km": 0.3, "src": "openaddresses-ia", "county": "Wapello"}
+{"q": "2025 E 61st St, Davenport", "cat": "address", "at": [-90.54772, 41.58315], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "2302 388th avenue victor ia 52347", "cat": "address-typed", "at": [-92.33786, 41.73591], "km": 0.3, "src": "openaddresses-ia", "county": "Poweshiek"}
+{"q": "312 Main Street", "cat": "address-street-only", "at": [-95.28497, 43.06459], "km": 0.3, "src": "openaddresses-ia", "county": "Clay", "top": 5}
+{"q": "2019 Pleasant Dr, Cedar Falls, IA 50613, USA", "cat": "address-google", "at": [-92.42163, 42.51315], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "1609 92nd Place, West Des Moines", "cat": "address", "at": [-93.83359, 41.59369], "km": 0.3, "src": "openaddresses-ia", "county": "Dallas"}
+{"q": "305 tourgee street sac city ia 50583", "cat": "address-typed", "at": [-94.98785, 42.42144], "km": 0.3, "src": "openaddresses-ia", "county": "Sac"}
+{"q": "1327 34th St Se", "cat": "address-street-only", "at": [-91.61807, 41.97206], "km": 0.3, "src": "openaddresses-ia", "county": "Linn", "top": 5}
+{"q": "1914 Walling Ct, Davenport, IA 52803, USA", "cat": "address-google", "at": [-90.56608, 41.53875], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "26754 229th St, Scott County", "cat": "address", "at": [-90.37898, 41.64027], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "886 amara ct peosta ia 52068", "cat": "address-typed", "at": [-90.83155, 42.45165], "km": 0.3, "src": "openaddresses-ia", "county": "Dubuque"}
+{"q": "301 West Prairie Street", "cat": "address-street-only", "at": [-94.36446, 41.06815], "km": 0.3, "src": "openaddresses-ia", "county": "Union", "top": 5}
+{"q": "1226 Ackermant St, Waterloo, IA 50703, USA", "cat": "address-google", "at": [-92.34364, 42.5192], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "223 1st Ave Se, Badger", "cat": "address", "at": [-94.1448, 42.61479], "km": 0.3, "src": "openaddresses-ia", "county": "Webster"}
+{"q": "1017 south shamrock circle mt pleasant ia 52641", "cat": "address-typed", "at": [-91.56092, 40.95552], "km": 0.3, "src": "openaddresses-ia", "county": "Henry"}
+{"q": "602 W 9th St", "cat": "address-street-only", "at": [-90.58158, 41.52907], "km": 0.3, "src": "openaddresses-ia", "county": "Scott", "top": 5}
+{"q": "169 Jacolyn Dr Nw, Cedar Rapids, IA 52405, USA", "cat": "address-google", "at": [-91.73108, 41.97017], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "305 Southwest Kent Street, Greenfield", "cat": "address", "at": [-94.46492, 41.30335], "km": 0.3, "src": "openaddresses-ia", "county": "Adair"}
+{"q": "1937 keokuk st iowa city ia 52240", "cat": "address-typed", "at": [-91.52548, 41.641], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson"}
+{"q": "11521 West 93rd Street South", "cat": "address-street-only", "at": [-93.21516, 41.5313], "km": 0.3, "src": "openaddresses-ia", "county": "Jasper", "top": 5}
+{"q": "114 Wellington St, Waterloo, IA 50701, USA", "cat": "address-google", "at": [-92.35083, 42.49316], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "305 Orange Ave, Ames", "cat": "address", "at": [-93.62642, 42.0075], "km": 0.3, "src": "openaddresses-ia", "county": "Story"}
+{"q": "509 8th street west des moines ia 50265", "cat": "address-typed", "at": [-93.71275, 41.57595], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "1555 Southeast 55th Street", "cat": "address-street-only", "at": [-93.50297, 41.57231], "km": 0.3, "src": "openaddresses-ia", "county": "Polk", "top": 5}
+{"q": "2436 Whispering Ridge Drive, Des Moines, IA 50320, USA", "cat": "address-google", "at": [-93.57646, 41.56286], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "806 Hillside Dr, Tiffin", "cat": "address", "at": [-91.64993, 41.71275], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson"}
+{"q": "2517 knapp st ames ia 50014", "cat": "address-typed", "at": [-93.65107, 42.01931], "km": 0.3, "src": "openaddresses-ia", "county": "Story"}
+{"q": "1517 3rd Avenue West", "cat": "address-street-only", "at": [-95.14922, 43.15334], "km": 0.3, "src": "openaddresses-ia", "county": "Clay", "top": 5}
+{"q": "3414 Crown Ct, Waterloo, IA 50702, USA", "cat": "address-google", "at": [-92.33235, 42.46501], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "2040 Aitchison Rd, Cascade", "cat": "address", "at": [-91.02329, 42.32516], "km": 0.3, "src": "openaddresses-ia", "county": "Dubuque"}
+{"q": "435 river forest rd evansdale ia 50707", "cat": "address-typed", "at": [-92.29324, 42.47237], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "4883 Asbury Court Pl", "cat": "address-street-only", "at": [-90.74807, 42.51233], "km": 0.3, "src": "openaddresses-ia", "county": "Dubuque", "top": 5}
+{"q": "2438 315th Street, Missouri Valley, IA 51555, USA", "cat": "address-google", "at": [-95.83284, 41.55253], "km": 0.3, "src": "openaddresses-ia", "county": "Harrison"}
+{"q": "2522 Houseboat Ct Nw, Cedar Rapids", "cat": "address", "at": [-91.69531, 42.00507], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "410 iowa avenue lorimor ia 50149", "cat": "address-typed", "at": [-94.05138, 41.12784], "km": 0.3, "src": "openaddresses-ia", "county": "Union"}
+{"q": "304 West Adams Street", "cat": "address-street-only", "at": [-94.24064, 40.71584], "km": 0.3, "src": "openaddresses-ia", "county": "Ringgold", "top": 5}
+{"q": "1654 Easton Ave, Waterloo, IA 50702, USA", "cat": "address-google", "at": [-92.33037, 42.47269], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "18 Holiday Ridge Ln, Coralville", "cat": "address", "at": [-91.57003, 41.69173], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson"}
+{"q": "2730 26th ave marion ia 52302", "cat": "address-typed", "at": [-91.58314, 42.04834], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "1033 330th Avenue", "cat": "address-street-only", "at": [-94.93476, 43.49683], "km": 0.3, "src": "openaddresses-ia", "county": "Dickinson", "top": 5}
+{"q": "2573 Park Circle, Mt Pleasant, IA 52641, USA", "cat": "address-google", "at": [-91.566, 40.94338], "km": 0.3, "src": "openaddresses-ia", "county": "Henry"}
+{"q": "3101 Johnson Ave Nw, Cedar Rapids", "cat": "address", "at": [-91.71246, 41.97428], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "38277 hwy 52 bellevue ia 52031", "cat": "address-typed", "at": [-90.54666, 42.36628], "km": 0.3, "src": "openaddresses-ia", "county": "Jackson"}
+{"q": "3625 E Schrock Rd", "cat": "address-street-only", "at": [-92.28761, 42.40153], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk", "top": 5}
+{"q": "307 East Cedar Street, Massena, IA 50853, USA", "cat": "address-google", "at": [-94.76672, 41.25441], "km": 0.3, "src": "openaddresses-ia", "county": "Cass"}
+{"q": "5780 Jenny Ln, Bettendorf", "cat": "address", "at": [-90.45202, 41.56024], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "1053 north 24th street fort dodge ia 50501", "cat": "address-typed", "at": [-94.16486, 42.51722], "km": 0.3, "src": "openaddresses-ia", "county": "Webster"}
+{"q": "107 Michael St Sw", "cat": "address-street-only", "at": [-91.73222, 41.95309], "km": 0.3, "src": "openaddresses-ia", "county": "Linn", "top": 5}
+{"q": "5925 Muirfield Dr Sw, Unit 3, Cedar Rapids, IA 52404, USA", "cat": "address-google", "at": [-91.63439, 41.91969], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "214 South 1st Street, Red Oak", "cat": "address", "at": [-95.23148, 41.00303], "km": 0.3, "src": "openaddresses-ia", "county": "Montgomery"}
+{"q": "2205 w 34th st davenport ia 52806", "cat": "address-typed", "at": [-90.60953, 41.55462], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "2611 Humbolt Avenue", "cat": "address-street-only", "at": [-96.06095, 42.3265], "km": 0.3, "src": "openaddresses-ia", "county": "Woodbury", "top": 5}
+{"q": "813 Iowa Avenue, Dunlap, IA 51529, USA", "cat": "address-google", "at": [-95.59837, 41.85459], "km": 0.3, "src": "openaddresses-ia", "county": "Harrison"}
+{"q": "4305 Autumn Ridge Rd Apt 214, Cedar Falls", "cat": "address", "at": [-92.4975, 42.53356], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "21960 route v64 keosauqua ia 52565", "cat": "address-typed", "at": [-92.08211, 40.72622], "km": 0.3, "src": "openaddresses-ia", "county": "Van Buren"}
+{"q": "504 South Locust Street", "cat": "address-street-only", "at": [-91.43823, 41.12369], "km": 0.3, "src": "openaddresses-ia", "county": "Henry", "top": 5}
+{"q": "6041 Pine Ridge Street, Johnston, IA 50131, USA", "cat": "address-google", "at": [-93.68722, 41.6706], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "220 Oak St, Fenton", "cat": "address", "at": [-94.42835, 43.21442], "km": 0.3, "src": "openaddresses-ia", "county": "Kossuth"}
+{"q": "202 hill ct cedar falls ia 50613", "cat": "address-typed", "at": [-92.46951, 42.5371], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "201 West Des Moines Street", "cat": "address-street-only", "at": [-92.44656, 41.73473], "km": 0.3, "src": "openaddresses-ia", "county": "Poweshiek", "top": 5}
+{"q": "6176 Sheffield Lane, Johnston, IA 50131, USA", "cat": "address-google", "at": [-93.75733, 41.67185], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "461 6th Street, Manilla", "cat": "address", "at": [-95.23096, 41.88946], "km": 0.3, "src": "openaddresses-ia", "county": "Crawford"}
+{"q": "211 cayuga st storm lake ia 50588", "cat": "address-typed", "at": [-95.19803, 42.63835], "km": 0.3, "src": "openaddresses-ia", "county": "Buena Vista"}
+{"q": "1550 West Acre Drive", "cat": "address-street-only", "at": [-91.07265, 41.4295], "km": 0.3, "src": "openaddresses-ia", "county": "Muscatine", "top": 5}
+{"q": "1007 Grand Park Drive, Fairfield, IA 52556, USA", "cat": "address-google", "at": [-91.97614, 40.99331], "km": 0.3, "src": "openaddresses-ia", "county": "Jefferson"}
+{"q": "249 East L Street, Forest City", "cat": "address", "at": [-93.63531, 43.26555], "km": 0.3, "src": "openaddresses-ia", "county": "Winnebago"}
+{"q": "2604 56th street des moines ia 50310", "cat": "address-typed", "at": [-93.69459, 41.61764], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "11024 220th Avenue", "cat": "address-street-only", "at": [-93.38624, 41.36336], "km": 0.3, "src": "openaddresses-ia", "county": "Warren", "top": 5}
+{"q": "1211 Ellis Blvd Nw, Cedar Rapids, IA 52405, USA", "cat": "address-google", "at": [-91.68165, 41.98451], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "806 Southeast 10th Street, Ankeny", "cat": "address", "at": [-93.58764, 41.7208], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "1215 11th street west des moines ia 50265", "cat": "address-typed", "at": [-93.71778, 41.58837], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "3604 Stoneview Cir Sw", "cat": "address-street-only", "at": [-91.75035, 41.94306], "km": 0.3, "src": "openaddresses-ia", "county": "Linn", "top": 5}
+{"q": "150 South Prairie View Drive, Unit 803, West Des Moines, IA 50266, USA", "cat": "address-google", "at": [-93.77916, 41.56979], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "158 Kohawk St Sw, Cedar Rapids", "cat": "address", "at": [-91.65016, 41.92406], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "387 kaufmann ave dubuque ia 52001", "cat": "address-typed", "at": [-90.67669, 42.51387], "km": 0.3, "src": "openaddresses-ia", "county": "Dubuque"}
+{"q": "512 7th Street Northwest", "cat": "address-street-only", "at": [-96.18327, 43.08435], "km": 0.3, "src": "openaddresses-ia", "county": "Sioux", "top": 5}
+{"q": "2401 Highway 6 E, Apt 52-214, Iowa City, IA 52240, USA", "cat": "address-google", "at": [-91.49865, 41.63461], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson"}
+{"q": "413 S Mississippi St, Blue Grass", "cat": "address", "at": [-90.76532, 41.5064], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "215 southeast jordana way waukee ia 50263", "cat": "address-typed", "at": [-93.84476, 41.61194], "km": 0.3, "src": "openaddresses-ia", "county": "Dallas"}
+{"q": "1250 Oleson Park Ave", "cat": "address-street-only", "at": [-94.172, 42.49061], "km": 0.3, "src": "openaddresses-ia", "county": "Webster", "top": 5}
+{"q": "417 Riehl St, Waterloo, IA 50703, USA", "cat": "address-google", "at": [-92.34338, 42.51285], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "273 Indiana Drive, Pleasantville", "cat": "address", "at": [-93.30084, 41.37823], "km": 0.3, "src": "openaddresses-ia", "county": "Marion"}
+{"q": "101 first st lakota ia 50451", "cat": "address-typed", "at": [-94.09104, 43.37651], "km": 0.3, "src": "openaddresses-ia", "county": "Kossuth"}
+{"q": "1223 Silent Prairie Rd", "cat": "address-street-only", "at": [-96.18749, 42.77849], "km": 0.3, "src": "openaddresses-ia", "county": "Plymouth", "top": 5}
+{"q": "203 Ash Street, Peterson, IA 51047, USA", "cat": "address-google", "at": [-95.33948, 42.91794], "km": 0.3, "src": "openaddresses-ia", "county": "Clay"}
+{"q": "1970 240th Street, Independence", "cat": "address", "at": [-91.88948, 42.4432], "km": 0.3, "src": "openaddresses-ia", "county": "Buchanan"}
+{"q": "9 deer haven drive sioux city ia 51104", "cat": "address-typed", "at": [-96.39996, 42.54653], "km": 0.3, "src": "openaddresses-ia", "county": "Woodbury"}
+{"q": "1010 Story St", "cat": "address-street-only", "at": [-93.87982, 42.06625], "km": 0.3, "src": "openaddresses-ia", "county": "Boone", "top": 5}
+{"q": "7020 Twana Drive, Urbandale, IA 50322, USA", "cat": "address-google", "at": [-93.71389, 41.63911], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "515 21st Ave, Gilbertville", "cat": "address", "at": [-92.214, 42.42108], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "235 young street jesup ia 50648", "cat": "address-typed", "at": [-92.06859, 42.47535], "km": 0.3, "src": "openaddresses-ia", "county": "Buchanan"}
+{"q": "815 Wilson Ave", "cat": "address-street-only", "at": [-90.67642, 42.49866], "km": 0.3, "src": "openaddresses-ia", "county": "Dubuque", "top": 5}
+{"q": "2004 Josie Rdg, Waterloo, IA 50701, USA", "cat": "address-google", "at": [-92.39994, 42.45076], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "3814 B Ave Ne, Cedar Rapids", "cat": "address", "at": [-91.63767, 42.01776], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "4628 east merced street des moines ia 50317", "cat": "address-typed", "at": [-93.52074, 41.6386], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "5115 Hwy 30", "cat": "address-street-only", "at": [-91.58894, 41.925], "km": 0.3, "src": "openaddresses-ia", "county": "Linn", "top": 5}
+{"q": "4925 Franklin Avenue, Des Moines, IA 50310, USA", "cat": "address-google", "at": [-93.68691, 41.61215], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "344 E Park View Dr, Walcott", "cat": "address", "at": [-90.77028, 41.59109], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "606 kayla lane prairie city ia 50228", "cat": "address-typed", "at": [-93.2294, 41.5929], "km": 0.3, "src": "openaddresses-ia", "county": "Jasper"}
+{"q": "1138 N Pioneer St", "cat": "address-street-only", "at": [-90.63843, 41.532], "km": 0.3, "src": "openaddresses-ia", "county": "Scott", "top": 5}
+{"q": "1934 335th St, Wilton, IA 52778, USA", "cat": "address-google", "at": [-90.98997, 41.60407], "km": 0.3, "src": "openaddresses-ia", "county": "Cedar"}
+{"q": "703 Parkridge Ave, Huxley", "cat": "address", "at": [-93.59939, 41.89986], "km": 0.3, "src": "openaddresses-ia", "county": "Story"}
+{"q": "9614 university ave apt 105a cedar falls ia 50613", "cat": "address-typed", "at": [-92.47401, 42.5048], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "109 East 1st Street", "cat": "address-street-only", "at": [-94.76802, 41.25168], "km": 0.3, "src": "openaddresses-ia", "county": "Cass", "top": 5}
+{"q": "1006 Pleasant Street, Gowrie, IA 50543, USA", "cat": "address-google", "at": [-94.29064, 42.27948], "km": 0.3, "src": "openaddresses-ia", "county": "Webster"}
+{"q": "1341 31st Street, Des Moines", "cat": "address", "at": [-93.65935, 41.6037], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "4910 oakwood lane west des moines ia 50265", "cat": "address-typed", "at": [-93.76994, 41.54936], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "1628 Tama St", "cat": "address-street-only", "at": [-93.87644, 42.07292], "km": 0.3, "src": "openaddresses-ia", "county": "Boone", "top": 5}
+{"q": "1327 Tomahawk Trail, Ellston, IA 50074, USA", "cat": "address-google", "at": [-94.05393, 40.8504], "km": 0.3, "src": "openaddresses-ia", "county": "Ringgold"}
+{"q": "4208 Van Buren Drive, West Des Moines", "cat": "address", "at": [-93.76264, 41.59082], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "820 15th street west des moines ia 50265", "cat": "address-typed", "at": [-93.72438, 41.58164], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "1300 Baltimore St", "cat": "address-street-only", "at": [-92.3501, 42.4792], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk", "top": 5}
+{"q": "1130 14 Street, Sheldon, IA 51201, USA", "cat": "address-google", "at": [-95.84476, 43.17385], "km": 0.3, "src": "openaddresses-ia", "county": "O'Brien"}
+{"q": "214 Quincy St, Waterloo", "cat": "address", "at": [-92.33208, 42.51209], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "5473 dakota drive west des moines ia 50266", "cat": "address-typed", "at": [-93.78224, 41.57836], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "1992 W 3rd St", "cat": "address-street-only", "at": [-90.69099, 42.49489], "km": 0.3, "src": "openaddresses-ia", "county": "Dubuque", "top": 5}
+{"q": "1011 16th Half St, Bettendorf, IA 52722, USA", "cat": "address-google", "at": [-90.50852, 41.5319], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "904 South Buxton Street, Indianola", "cat": "address", "at": [-93.56202, 41.35252], "km": 0.3, "src": "openaddresses-ia", "county": "Warren"}
+{"q": "120 main st cedar falls ia 50613", "cat": "address-typed", "at": [-92.44524, 42.53716], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "3185 190th Avenue", "cat": "address-street-only", "at": [-95.20977, 43.18594], "km": 0.3, "src": "openaddresses-ia", "county": "Clay", "top": 5}
+{"q": "13784 520th Street, Pocahontas, IA 50574, USA", "cat": "address-google", "at": [-94.83828, 42.73284], "km": 0.3, "src": "openaddresses-ia", "county": "Pocahontas"}
+{"q": "933 South Kingswood Court, West Des Moines", "cat": "address", "at": [-93.84337, 41.55174], "km": 0.3, "src": "openaddresses-ia", "county": "Dallas"}
+{"q": "307 east 17th street place north newton ia 50208", "cat": "address-typed", "at": [-93.03007, 41.70215], "km": 0.3, "src": "openaddresses-ia", "county": "Jasper"}
+{"q": "2801 Seneca Ct Ne", "cat": "address-street-only", "at": [-91.69193, 42.00809], "km": 0.3, "src": "openaddresses-ia", "county": "Linn", "top": 5}
+{"q": "1607 9th Street, Des Moines, IA 50314, USA", "cat": "address-google", "at": [-93.62913, 41.60813], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "1028 Dunham Dr, Dubuque", "cat": "address", "at": [-90.69032, 42.51512], "km": 0.3, "src": "openaddresses-ia", "county": "Dubuque"}
+{"q": "39 north orange street kiron (town) ia 51448", "cat": "address-typed", "at": [-95.3287, 42.19749], "km": 0.3, "src": "openaddresses-ia", "county": "Crawford"}
+{"q": "6617 Scenic Ridge Court", "cat": "address-street-only", "at": [-93.73369, 41.68191], "km": 0.3, "src": "openaddresses-ia", "county": "Polk", "top": 5}
+{"q": "2208 9th St Sw, Waukon, IA 52172, USA", "cat": "address-google", "at": [-91.48789, 43.24317], "km": 0.3, "src": "openaddresses-ia", "county": "Allamakee"}
+{"q": "5594 Meadow Grass Cir Se, Cedar Rapids", "cat": "address", "at": [-91.58085, 41.98109], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "6803 del matro avenue windsor heights ia 50324", "cat": "address-typed", "at": [-93.71142, 41.60742], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "5650 Muirfield Dr Sw", "cat": "address-street-only", "at": [-91.63571, 41.92252], "km": 0.3, "src": "openaddresses-ia", "county": "Linn", "top": 5}
+{"q": "317 E 4th Ave, Arthur, IA 51431, USA", "cat": "address-google", "at": [-95.34306, 42.33395], "km": 0.3, "src": "openaddresses-ia", "county": "Ida"}
+{"q": "5251 Johnson Ave Sw, Cedar Rapids", "cat": "address", "at": [-91.73898, 41.96546], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "203 north daryl street breda ia 51436", "cat": "address-typed", "at": [-94.96678, 42.18354], "km": 0.3, "src": "openaddresses-ia", "county": "Carroll"}
+{"q": "4750 Devlin Drive", "cat": "address-street-only", "at": [-93.68124, 41.50197], "km": 0.3, "src": "openaddresses-ia", "county": "Warren", "top": 5}
+{"q": "504 N 6th St, Eldridge, IA 52748, USA", "cat": "address-google", "at": [-90.59033, 41.65964], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "521 3rd Street, Lake View", "cat": "address", "at": [-95.05074, 42.30582], "km": 0.3, "src": "openaddresses-ia", "county": "Sac"}
+{"q": "16764 holy cross rd epworth ia 52045", "cat": "address-typed", "at": [-90.99136, 42.54155], "km": 0.3, "src": "openaddresses-ia", "county": "Dubuque"}
+{"q": "705 Cedar Bend Dr", "cat": "address-street-only", "at": [-91.48665, 41.80819], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson", "top": 5}
+{"q": "307 Locust St, Waterloo, IA 50701, USA", "cat": "address-google", "at": [-92.35076, 42.49067], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "1215 West 11th Street, Spencer", "cat": "address", "at": [-95.16243, 43.14868], "km": 0.3, "src": "openaddresses-ia", "county": "Clay"}
+{"q": "322 w louise st waterloo ia 50703", "cat": "address-typed", "at": [-92.34252, 42.5241], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "1370 250th St", "cat": "address-street-only", "at": [-91.0988, 41.72806], "km": 0.3, "src": "openaddresses-ia", "county": "Cedar", "top": 5}
+{"q": "104 W 4th St, Unit 148, Boone, IA 50036, USA", "cat": "address-google", "at": [-93.89349, 42.05987], "km": 0.3, "src": "openaddresses-ia", "county": "Boone"}
+{"q": "1249 24th St, Ames", "cat": "address", "at": [-93.62807, 42.04584], "km": 0.3, "src": "openaddresses-ia", "county": "Story"}
+{"q": "241 east o street forest city ia 50436", "cat": "address-typed", "at": [-93.63552, 43.26803], "km": 0.3, "src": "openaddresses-ia", "county": "Winnebago"}
+{"q": "117 Sheridan Ave", "cat": "address-street-only", "at": [-91.38716, 41.91569], "km": 0.3, "src": "openaddresses-ia", "county": "Linn", "top": 5}
+{"q": "7164 Sioux Avenue, Reasnor, IA 50232, USA", "cat": "address-google", "at": [-92.96864, 41.56681], "km": 0.3, "src": "openaddresses-ia", "county": "Jasper"}
+{"q": "1106 Pepper Dr, Iowa City", "cat": "address", "at": [-91.52175, 41.63708], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson"}
+{"q": "200 east railroad street afton ia 50830", "cat": "address-typed", "at": [-94.19586, 41.02946], "km": 0.3, "src": "openaddresses-ia", "county": "Union"}
+{"q": "1511 <Null> Laurel Avenue", "cat": "address-street-only", "at": [-92.78569, 42.35849], "km": 0.3, "src": "openaddresses-ia", "county": "Grundy", "top": 5}
+{"q": "10890 Filmore Road, West Union, IA 52175, USA", "cat": "address-google", "at": [-91.80121, 42.93542], "km": 0.3, "src": "openaddresses-ia", "county": "Fayette"}
+{"q": "804 Ridge Road, Decorah", "cat": "address", "at": [-91.79256, 43.31748], "km": 0.3, "src": "openaddresses-ia", "county": "Winneshiek"}
+{"q": "2248 southwest 1st street des moines ia 50315", "cat": "address-typed", "at": [-93.61753, 41.56607], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "30649 396th Ave", "cat": "address-street-only", "at": [-90.43653, 42.30094], "km": 0.3, "src": "openaddresses-ia", "county": "Jackson", "top": 5}
+{"q": "704 2nd St Sw, Cedar Rapids, IA 52404, USA", "cat": "address-google", "at": [-91.67094, 41.97016], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "3393 240th St, Somers", "cat": "address", "at": [-94.45756, 42.44194], "km": 0.3, "src": "openaddresses-ia", "county": "Calhoun"}
+{"q": "300 6th st ida grove ia 51445", "cat": "address-typed", "at": [-95.46235, 42.34051], "km": 0.3, "src": "openaddresses-ia", "county": "Ida"}
+{"q": "2780 Jewell Avenue", "cat": "address-street-only", "at": [-92.68348, 41.24841], "km": 0.3, "src": "openaddresses-ia", "county": "Mahaska", "top": 5}
+{"q": "2360 Nn Avenue, Denison (Rural), IA 51442, USA", "cat": "address-google", "at": [-95.40987, 42.01563], "km": 0.3, "src": "openaddresses-ia", "county": "Crawford"}
+{"q": "2119 East 40th Court, Des Moines", "cat": "address", "at": [-93.53621, 41.61409], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "1246 hawkeye lane west liberty ia 52776", "cat": "address-typed", "at": [-91.27439, 41.55647], "km": 0.3, "src": "openaddresses-ia", "county": "Muscatine"}
+{"q": "3446 115th Street", "cat": "address-street-only", "at": [-95.52888, 40.88007], "km": 0.3, "src": "openaddresses-ia", "county": "Fremont", "top": 5}
+{"q": "906 Pearl St, Popejoy, IA 50227, USA", "cat": "address-google", "at": [-93.42469, 42.59302], "km": 0.3, "src": "openaddresses-ia", "county": "Franklin"}
+{"q": "175 Main Street, Rossie", "cat": "address", "at": [-95.18865, 43.01317], "km": 0.3, "src": "openaddresses-ia", "county": "Clay"}
+{"q": "6630 mills civic parkway west des moines ia 50266", "cat": "address-typed", "at": [-93.79811, 41.56052], "km": 0.3, "src": "openaddresses-ia", "county": "Dallas"}
+{"q": "3354 160th Street", "cat": "address-street-only", "at": [-95.95141, 42.47416], "km": 0.3, "src": "openaddresses-ia", "county": "Woodbury", "top": 5}
+{"q": "183 16th Ave Sw, Cedar Rapids, IA 52404, USA", "cat": "address-google", "at": [-91.66469, 41.96223], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "1202 4th Ave, Iowa City", "cat": "address", "at": [-91.50611, 41.64726], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson"}
+{"q": "12 apollo pl iowa city ia 52240", "cat": "address-typed", "at": [-91.48116, 41.64265], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson"}
+{"q": "522 Nature Rd", "cat": "address-street-only", "at": [-93.89766, 42.13443], "km": 0.3, "src": "openaddresses-ia", "county": "Boone", "top": 5}
+{"q": "120 East Elm Street, West Union, IA 52175, USA", "cat": "address-google", "at": [-91.80702, 42.96112], "km": 0.3, "src": "openaddresses-ia", "county": "Fayette"}
+{"q": "21525 T Avenue, Reinbeck", "cat": "address", "at": [-92.65157, 42.39102], "km": 0.3, "src": "openaddresses-ia", "county": "Grundy"}
+{"q": "30860 320th street bellevue ia 52031", "cat": "address-typed", "at": [-90.54092, 42.32237], "km": 0.3, "src": "openaddresses-ia", "county": "Jackson"}
+{"q": "210 3rd St", "cat": "address-street-only", "at": [-95.61658, 41.45048], "km": 0.3, "src": "openaddresses-ia", "county": "Pottawattamie", "top": 5}
+{"q": "3320 Tropic Ln Apt 27, Waterloo, IA 50702, USA", "cat": "address-google", "at": [-92.35309, 42.4676], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "24 Maple Drive, Lake Park", "cat": "address", "at": [-95.32451, 43.44938], "km": 0.3, "src": "openaddresses-ia", "county": "Dickinson"}
+{"q": "302a e brooks st ossian ia 52161", "cat": "address-typed", "at": [-91.76126, 43.14299], "km": 0.3, "src": "openaddresses-ia", "county": "Winneshiek"}
+{"q": "205 South Washington Avenue", "cat": "address-street-only", "at": [-94.75096, 43.23635], "km": 0.3, "src": "openaddresses-ia", "county": "Palo Alto", "top": 5}
+{"q": "401 Ash Lane, Breda, IA 51436, USA", "cat": "address-google", "at": [-94.98078, 42.18464], "km": 0.3, "src": "openaddresses-ia", "county": "Carroll"}
+{"q": "1846 Bloomington Ter, Marion", "cat": "address", "at": [-91.52338, 41.99391], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "1829 eastern dr sw cedar rapids ia 52404", "cat": "address-typed", "at": [-91.74734, 41.96041], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "1373 W 5th St", "cat": "address-street-only", "at": [-90.68415, 42.49784], "km": 0.3, "src": "openaddresses-ia", "county": "Dubuque", "top": 5}
+{"q": "812 North Columbus Street, West Liberty, IA 52776, USA", "cat": "address-google", "at": [-91.26035, 41.57623], "km": 0.3, "src": "openaddresses-ia", "county": "Muscatine"}
+{"q": "7219 Eastern Ave, Davenport", "cat": "address", "at": [-90.55084, 41.59325], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "1026 park street grinnell ia 50112", "cat": "address-typed", "at": [-92.72237, 41.74578], "km": 0.3, "src": "openaddresses-ia", "county": "Poweshiek"}
+{"q": "1928 Lansing Harpers Rd Unit 112", "cat": "address-street-only", "at": [-91.21531, 43.34482], "km": 0.3, "src": "openaddresses-ia", "county": "Allamakee", "top": 5}
+{"q": "90 3 Street Northwest, Hartley, IA 51346, USA", "cat": "address-google", "at": [-95.47832, 43.18518], "km": 0.3, "src": "openaddresses-ia", "county": "O'Brien"}
+{"q": "1745 49th St, Marion", "cat": "address", "at": [-91.55778, 42.04102], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "246 morrell ave evansdale ia 50707", "cat": "address-typed", "at": [-92.28973, 42.47418], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "1017 Evans Street", "cat": "address-street-only", "at": [-93.62954, 41.54029], "km": 0.3, "src": "openaddresses-ia", "county": "Polk", "top": 5}
+{"q": "845 Walker Cir, Iowa City, IA 52245, USA", "cat": "address-google", "at": [-91.55759, 41.67695], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson"}
+{"q": "2709 Jasmine Dr, Waterloo", "cat": "address", "at": [-92.30193, 42.43193], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "710 southeast ponds edge lane ankeny ia 50021", "cat": "address-typed", "at": [-93.58896, 41.71399], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "106 West 2nd Street", "cat": "address-street-only", "at": [-94.86951, 42.06192], "km": 0.3, "src": "openaddresses-ia", "county": "Carroll", "top": 5}
+{"q": "2502 Stewart Road, Muscatine, IA 52761, USA", "cat": "address-google", "at": [-91.08551, 41.37741], "km": 0.3, "src": "openaddresses-ia", "county": "Muscatine"}
+{"q": "24443 Wheat Ave, Pulaski", "cat": "address", "at": [-92.20825, 40.69083], "km": 0.3, "src": "openaddresses-ia", "county": "Davis"}
+{"q": "304 main street aurelia ia 51005", "cat": "address-typed", "at": [-95.43648, 42.71402], "km": 0.3, "src": "openaddresses-ia", "county": "Cherokee"}
+{"q": "2120 High Dr Se", "cat": "address-street-only", "at": [-91.63382, 41.95934], "km": 0.3, "src": "openaddresses-ia", "county": "Linn", "top": 5}
+{"q": "2409 340th Street, Decorah, IA 52101, USA", "cat": "address-google", "at": [-91.87442, 43.42826], "km": 0.3, "src": "openaddresses-ia", "county": "Winneshiek"}
+{"q": "1605 21st Street, Des Moines", "cat": "address", "at": [-93.64567, 41.60788], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "809 south 18th street fort dodge ia 50501", "cat": "address-typed", "at": [-94.17332, 42.49705], "km": 0.3, "src": "openaddresses-ia", "county": "Webster"}
+{"q": "415 W Water St", "cat": "address-street-only", "at": [-91.79038, 43.30394], "km": 0.3, "src": "openaddresses-ia", "county": "Winneshiek", "top": 5}
+{"q": "2830 North Court Street, Ottumwa, IA 52501, USA", "cat": "address-google", "at": [-92.40922, 41.06198], "km": 0.3, "src": "openaddresses-ia", "county": "Wapello"}
+{"q": "1442 Highway 965 Nw, Swisher", "cat": "address", "at": [-91.67371, 41.82989], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson"}
+{"q": "1925 south cypress street sioux city ia 51106", "cat": "address-typed", "at": [-96.34125, 42.47071], "km": 0.3, "src": "openaddresses-ia", "county": "Woodbury"}
+{"q": "1248 Eleanor Dr", "cat": "address-street-only", "at": [-92.38284, 42.49497], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk", "top": 5}
+{"q": "4214 Fleur Drive, Suite 8, Des Moines, IA 50321, USA", "cat": "address-google", "at": [-93.64661, 41.54524], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "613 N 6th Street Ct, Princeton", "cat": "address", "at": [-90.34797, 41.67857], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "117 13th st ames ia 50010", "cat": "address-typed", "at": [-93.61159, 42.03475], "km": 0.3, "src": "openaddresses-ia", "county": "Story"}
+{"q": "416 South 8th Street", "cat": "address-street-only", "at": [-94.18653, 42.5006], "km": 0.3, "src": "openaddresses-ia", "county": "Webster", "top": 5}
+{"q": "4617 Aurora Avenue, Des Moines, IA 50310, USA", "cat": "address-google", "at": [-93.68154, 41.63699], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "305 North Pine Street, New London", "cat": "address", "at": [-91.40549, 40.92814], "km": 0.3, "src": "openaddresses-ia", "county": "Henry"}
+{"q": "211 west bellevue-cascade road bernard ia 52032", "cat": "address-typed", "at": [-90.89721, 42.27277], "km": 0.3, "src": "openaddresses-ia", "county": "Jackson"}
+{"q": "906 12th Street South", "cat": "address-street-only", "at": [-92.6304, 41.28765], "km": 0.3, "src": "openaddresses-ia", "county": "Mahaska", "top": 5}
+{"q": "2905 Diamond Mil Cir, Coralville, IA 52241, USA", "cat": "address-google", "at": [-91.58781, 41.71244], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson"}
+{"q": "608 Dudley Street, Decorah", "cat": "address", "at": [-91.79261, 43.29295], "km": 0.3, "src": "openaddresses-ia", "county": "Winneshiek"}
+{"q": "5901 elmore ave davenport ia 52807", "cat": "address-typed", "at": [-90.52309, 41.58234], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "101 10th Street Southeast", "cat": "address-street-only", "at": [-93.46425, 41.64216], "km": 0.3, "src": "openaddresses-ia", "county": "Polk", "top": 5}
+{"q": "115 North Locust Avenue, New Hampton, IA 50659, USA", "cat": "address-google", "at": [-92.31398, 43.06075], "km": 0.3, "src": "openaddresses-ia", "county": "Chickasaw"}
+{"q": "30982 Sieverding Ridge Rd, Bellevue", "cat": "address", "at": [-90.53382, 42.30738], "km": 0.3, "src": "openaddresses-ia", "county": "Jackson"}
+{"q": "1103 south mulberry street sioux city ia 51106", "cat": "address-typed", "at": [-96.35781, 42.48022], "km": 0.3, "src": "openaddresses-ia", "county": "Woodbury"}
+{"q": "403 West Cedar Street", "cat": "address-street-only", "at": [-94.77169, 41.25503], "km": 0.3, "src": "openaddresses-ia", "county": "Cass", "top": 5}
+{"q": "702 New York Avenue, Creston, IA 50801, USA", "cat": "address-google", "at": [-94.38266, 41.04422], "km": 0.3, "src": "openaddresses-ia", "county": "Union"}
+{"q": "2327 C Ave Ne, Cedar Rapids", "cat": "address", "at": [-91.64017, 42.00071], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "700 davis avenue corning ia 50841", "cat": "address-typed", "at": [-94.73421, 40.98914], "km": 0.3, "src": "openaddresses-ia", "county": "Adams"}
+{"q": "2355 Jessup Cir", "cat": "address-street-only", "at": [-91.57349, 41.65405], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson", "top": 5}
+{"q": "1111 Northwest Rockcrest Road, Ankeny, IA 50023, USA", "cat": "address-google", "at": [-93.64421, 41.74104], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "2120 Pearl Lane, Fairfield", "cat": "address", "at": [-91.96016, 41.03156], "km": 0.3, "src": "openaddresses-ia", "county": "Jefferson"}
+{"q": "205 south iowa street charles city ia 50616", "cat": "address-typed", "at": [-92.68506, 43.06573], "km": 0.3, "src": "openaddresses-ia", "county": "Floyd"}
+{"q": "11908 Saint Patricks Rd", "cat": "address-street-only", "at": [-91.79282, 41.86565], "km": 0.3, "src": "openaddresses-ia", "county": "Linn", "top": 5}
+{"q": "2891 W 32nd St, Dubuque, IA 52001, USA", "cat": "address-google", "at": [-90.71658, 42.52624], "km": 0.3, "src": "openaddresses-ia", "county": "Dubuque"}
+{"q": "900 West 3rd Avenue, Indianola", "cat": "address", "at": [-93.57296, 41.35758], "km": 0.3, "src": "openaddresses-ia", "county": "Warren"}
+{"q": "68 north huron street emmetsburg ia 50536", "cat": "address-typed", "at": [-94.66843, 43.1241], "km": 0.3, "src": "openaddresses-ia", "county": "Palo Alto"}
+{"q": "104 E Gillet St", "cat": "address-street-only", "at": [-90.3926, 42.05124], "km": 0.3, "src": "openaddresses-ia", "county": "Jackson", "top": 5}
+{"q": "209 Depot Street, Stockton, IA 52769, USA", "cat": "address-google", "at": [-90.85768, 41.5915], "km": 0.3, "src": "openaddresses-ia", "county": "Muscatine"}
+{"q": "520 South Alice Street, Sioux City", "cat": "address", "at": [-96.36787, 42.48596], "km": 0.3, "src": "openaddresses-ia", "county": "Woodbury"}
+{"q": "406 north k street indianola ia 50125", "cat": "address-typed", "at": [-93.57765, 41.36414], "km": 0.3, "src": "openaddresses-ia", "county": "Warren"}
+{"q": "4547 Main St", "cat": "address-street-only", "at": [-90.57566, 41.56669], "km": 0.3, "src": "openaddresses-ia", "county": "Scott", "top": 5}
+{"q": "5416 Old River Rd, Ely, IA 52227, USA", "cat": "address-google", "at": [-91.58623, 41.95554], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "4148 Charles Ct, Bettendorf", "cat": "address", "at": [-90.47574, 41.57601], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "720 w cherry st ogden ia 50212", "cat": "address-typed", "at": [-94.03718, 42.04382], "km": 0.3, "src": "openaddresses-ia", "county": "Boone"}
+{"q": "4925 Lincoln Way", "cat": "address-street-only", "at": [-93.68528, 42.02482], "km": 0.3, "src": "openaddresses-ia", "county": "Story", "top": 5}
+{"q": "4403 Megan Ct Nw, Cedar Rapids, IA 52405, USA", "cat": "address-google", "at": [-91.72919, 41.98325], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "3313 Hillsdale Drive, Urbandale", "cat": "address", "at": [-93.74578, 41.62566], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "3220 100th street urbandale ia 50322", "cat": "address-typed", "at": [-93.75643, 41.62396], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "402 W 2nd St", "cat": "address-street-only", "at": [-92.44977, 42.5367], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk", "top": 5}
+{"q": "514 Southwest Second Street, Greenfield, IA 50849, USA", "cat": "address-google", "at": [-94.4632, 41.29861], "km": 0.3, "src": "openaddresses-ia", "county": "Adair"}
+{"q": "690 44th Street, Des Moines", "cat": "address", "at": [-93.67861, 41.58956], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "1481 93rd street west des moines ia 50263", "cat": "address-typed", "at": [-93.83411, 41.59081], "km": 0.3, "src": "openaddresses-ia", "county": "Dallas"}
+{"q": "408 2nd St Sw", "cat": "address-street-only", "at": [-91.4787, 43.26517], "km": 0.3, "src": "openaddresses-ia", "county": "Allamakee", "top": 5}
+{"q": "2716 Cedar Bridge Road, Winterset, IA 50273, USA", "cat": "address-google", "at": [-94.00086, 41.35823], "km": 0.3, "src": "openaddresses-ia", "county": "Madison"}
+{"q": "1714 Fifield Road, Pella", "cat": "address", "at": [-92.93584, 41.40761], "km": 0.3, "src": "openaddresses-ia", "county": "Marion"}
+{"q": "20500 cable ave elgin ia 52141", "cat": "address-typed", "at": [-91.52712, 42.9279], "km": 0.3, "src": "openaddresses-ia", "county": "Clayton"}
+{"q": "658 Highway T14", "cat": "address-street-only", "at": [-92.91634, 41.42905], "km": 0.3, "src": "openaddresses-ia", "county": "Marion", "top": 5}
+{"q": "121 South Cherry Street, Lamoni, IA 50140, USA", "cat": "address-google", "at": [-93.93069, 40.62283], "km": 0.3, "src": "openaddresses-ia", "county": "Decatur"}
+{"q": "2781 160th Street, New Sharon", "cat": "address", "at": [-92.53189, 41.42492], "km": 0.3, "src": "openaddresses-ia", "county": "Mahaska"}
+{"q": "1806 west street grinnell ia 50112", "cat": "address-typed", "at": [-92.72725, 41.75532], "km": 0.3, "src": "openaddresses-ia", "county": "Poweshiek"}
+{"q": "2121 W 53rd St", "cat": "address-street-only", "at": [-90.60777, 41.57418], "km": 0.3, "src": "openaddresses-ia", "county": "Scott", "top": 5}
+{"q": "103 Delft Drive, Pella, IA 50214, USA", "cat": "address-google", "at": [-93.01665, 41.41275], "km": 0.3, "src": "openaddresses-ia", "county": "Marion"}
+{"q": "203 South Mill Street, Wadena", "cat": "address", "at": [-91.65719, 42.8396], "km": 0.3, "src": "openaddresses-ia", "county": "Fayette"}
+{"q": "17896 concord ave akron ia 51001", "cat": "address-typed", "at": [-96.52341, 42.79556], "km": 0.3, "src": "openaddresses-ia", "county": "Plymouth"}
+{"q": "1238 Northeast 15th Lane", "cat": "address-street-only", "at": [-93.57787, 41.74381], "km": 0.3, "src": "openaddresses-ia", "county": "Polk", "top": 5}
+{"q": "206 West Church Street, Panora, IA 50216, USA", "cat": "address-google", "at": [-94.36632, 41.69035], "km": 0.3, "src": "openaddresses-ia", "county": "Guthrie"}
+{"q": "19378 Vine Avenue, Plymouth", "cat": "address", "at": [-93.08383, 43.17462], "km": 0.3, "src": "openaddresses-ia", "county": "Cerro Gordo"}
+{"q": "1545 hawthorne ave waterloo ia 50702", "cat": "address-typed", "at": [-92.33325, 42.48138], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "326 16th Ave Ne", "cat": "address-street-only", "at": [-93.20275, 42.75628], "km": 0.3, "src": "openaddresses-ia", "county": "Franklin", "top": 5}
+{"q": "120 Grundy Rd, Cedar Falls, IA 50613, USA", "cat": "address-google", "at": [-92.53468, 42.51216], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "4035 Northeast 44th Drive, Delaware Twp", "cat": "address", "at": [-93.52591, 41.63403], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "3208 38th street sioux city ia 51108", "cat": "address-typed", "at": [-96.36963, 42.53618], "km": 0.3, "src": "openaddresses-ia", "county": "Woodbury"}
+{"q": "2515 29th Avenue North", "cat": "address-street-only", "at": [-94.16174, 42.53415], "km": 0.3, "src": "openaddresses-ia", "county": "Webster", "top": 5}
+{"q": "5585 Northwest 60th Avenue, Johnston, IA 50131, USA", "cat": "address-google", "at": [-93.69466, 41.66959], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "1136 3rd Street Southwest, Mason City", "cat": "address", "at": [-93.21986, 43.14943], "km": 0.3, "src": "openaddresses-ia", "county": "Cerro Gordo"}
+{"q": "1584 northeast 126th avenue lincoln twp ia 50007", "cat": "address-typed", "at": [-93.5961, 41.79291], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "706 South Willow Street", "cat": "address-street-only", "at": [-92.56971, 41.98902], "km": 0.3, "src": "openaddresses-ia", "county": "Tama", "top": 5}
+{"q": "2685 Broadway St, Dubuque, IA 52001, USA", "cat": "address-google", "at": [-90.67992, 42.51899], "km": 0.3, "src": "openaddresses-ia", "county": "Dubuque"}
+{"q": "521 W Call St, Algona", "cat": "address", "at": [-94.24387, 43.06953], "km": 0.3, "src": "openaddresses-ia", "county": "Kossuth"}
+{"q": "17251/2 davie st davenport ia 52804", "cat": "address-typed", "at": [-90.60223, 41.53767], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "604 Locust Rd", "cat": "address-street-only", "at": [-91.79366, 43.31081], "km": 0.3, "src": "openaddresses-ia", "county": "Winneshiek", "top": 5}
+{"q": "5613 Eastern Ave, Davenport, IA 52807, USA", "cat": "address-google", "at": [-90.54694, 41.5785], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "1110 19th Street, Hawarden", "cat": "address", "at": [-96.47955, 43.00723], "km": 0.3, "src": "openaddresses-ia", "county": "Sioux"}
+{"q": "902 28th st se cedar rapids ia 52403", "cat": "address-typed", "at": [-91.62589, 41.97653], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "2081/2 S 4th St", "cat": "address-street-only", "at": [-92.91917, 42.04586], "km": 0.3, "src": "openaddresses-ia", "county": "Marshall", "top": 5}
+{"q": "3455 New Era Road, Muscatine, IA 52761, USA", "cat": "address-google", "at": [-90.89384, 41.46645], "km": 0.3, "src": "openaddresses-ia", "county": "Muscatine"}
+{"q": "936 Walnut St, Waterloo", "cat": "address", "at": [-92.32903, 42.49857], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "111 main street lorimor ia 50149", "cat": "address-typed", "at": [-94.05106, 41.12734], "km": 0.3, "src": "openaddresses-ia", "county": "Union"}
+{"q": "487 N Colton Dr", "cat": "address-street-only", "at": [-91.61693, 41.75032], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson", "top": 5}
+{"q": "397 18th St Se, Cedar Rapids, IA 52403, USA", "cat": "address-google", "at": [-91.64494, 41.98386], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "1524 W 4th St, Waterloo", "cat": "address", "at": [-92.35568, 42.48512], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "125 hillside dr park view ia 52748", "cat": "address-typed", "at": [-90.54216, 41.69175], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "5420 Northwest 78th Court", "cat": "address-street-only", "at": [-93.72646, 41.65931], "km": 0.3, "src": "openaddresses-ia", "county": "Polk", "top": 5}
+{"q": "1421 120th Street, Rock Grove Twp, IA 50471, USA", "cat": "address-google", "at": [-92.94091, 43.18379], "km": 0.3, "src": "openaddresses-ia", "county": "Floyd"}
+{"q": "2212 Gary Ct, Marshalltown", "cat": "address", "at": [-92.91442, 42.01985], "km": 0.3, "src": "openaddresses-ia", "county": "Marshall"}
+{"q": "67 s park ridge rd north liberty ia 52317", "cat": "address-typed", "at": [-91.63502, 41.7433], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson"}
+{"q": "114 East Washington Street", "cat": "address-street-only", "at": [-92.0697, 41.7996], "km": 0.3, "src": "openaddresses-ia", "county": "Iowa", "top": 5}
+{"q": "409 Washington St, Center Point, IA 52213, USA", "cat": "address-google", "at": [-91.78437, 42.19245], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "1818 McKay Drive, Knoxville", "cat": "address", "at": [-93.1179, 41.30991], "km": 0.3, "src": "openaddresses-ia", "county": "Marion"}
+{"q": "610 d avenue west oskaloosa ia 52577", "cat": "address-typed", "at": [-92.65164, 41.29912], "km": 0.3, "src": "openaddresses-ia", "county": "Mahaska"}
+{"q": "867 Raleigh Ln", "cat": "address-street-only", "at": [-91.57959, 42.02097], "km": 0.3, "src": "openaddresses-ia", "county": "Linn", "top": 5}
+{"q": "4112 Northwest Linwood Drive, Ankeny, IA 50023, USA", "cat": "address-google", "at": [-93.63539, 41.76525], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "8655 Bridgewood Boulevard, West Des Moines", "cat": "address", "at": [-93.8264, 41.56622], "km": 0.3, "src": "openaddresses-ia", "county": "Dallas"}
+{"q": "505 north 2nd street bellevue ia 52031", "cat": "address-typed", "at": [-90.42561, 42.26225], "km": 0.3, "src": "openaddresses-ia", "county": "Jackson"}
+{"q": "2451 Grande Ave Se", "cat": "address-street-only", "at": [-91.62984, 41.9865], "km": 0.3, "src": "openaddresses-ia", "county": "Linn", "top": 5}
+{"q": "1306 F Street, Charles City, IA 50616, USA", "cat": "address-google", "at": [-92.66442, 43.07757], "km": 0.3, "src": "openaddresses-ia", "county": "Floyd"}
+{"q": "3025 Capital Way 004, Cedar Falls", "cat": "address", "at": [-92.48181, 42.47944], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "443 n 8th st eldridge ia 52748", "cat": "address-typed", "at": [-90.59198, 41.65935], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "4901 Sergeant Rd", "cat": "address-street-only", "at": [-92.41773, 42.44401], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk", "top": 5}
+{"q": "2694 Roycroft Dr, Marion, IA 52302, USA", "cat": "address-google", "at": [-91.54365, 42.04817], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "1176 University Ave, Dubuque", "cat": "address", "at": [-90.68269, 42.49873], "km": 0.3, "src": "openaddresses-ia", "county": "Dubuque"}
+{"q": "1109 mississippi blvd bettendorf ia 52722", "cat": "address-typed", "at": [-90.51703, 41.53075], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "420 East Valley Drive", "cat": "address-street-only", "at": [-94.86586, 42.05315], "km": 0.3, "src": "openaddresses-ia", "county": "Carroll", "top": 5}
+{"q": "2809 Claiborne Circle, Urbandale, IA 50322, USA", "cat": "address-google", "at": [-93.72716, 41.61998], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "4269 53rd Ave, Bettendorf", "cat": "address", "at": [-90.47353, 41.57486], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "24744 floris rd floris ia 52537", "cat": "address-typed", "at": [-92.35698, 40.86143], "km": 0.3, "src": "openaddresses-ia", "county": "Davis"}
+{"q": "383 19th St Se", "cat": "address-street-only", "at": [-91.6432, 41.98408], "km": 0.3, "src": "openaddresses-ia", "county": "Linn", "top": 5}
+{"q": "3906 Orchard Dr, Bettendorf, IA 52722, USA", "cat": "address-google", "at": [-90.47769, 41.56177], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "101 South 11th Street, West Des Moines", "cat": "address", "at": [-93.71889, 41.56944], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "504 south iowa street charles city ia 50616", "cat": "address-typed", "at": [-92.68646, 43.06233], "km": 0.3, "src": "openaddresses-ia", "county": "Floyd"}
+{"q": "1600 Southeast L A Grant Parkway", "cat": "address-street-only", "at": [-93.8656, 41.5951], "km": 0.3, "src": "openaddresses-ia", "county": "Dallas", "top": 5}
+{"q": "1225 Frontier Road, Ellston, IA 50074, USA", "cat": "address-google", "at": [-94.05141, 40.86078], "km": 0.3, "src": "openaddresses-ia", "county": "Ringgold"}
+{"q": "22810 445th Street, Lake Mills", "cat": "address", "at": [-93.54779, 43.40484], "km": 0.3, "src": "openaddresses-ia", "county": "Winnebago"}
+{"q": "1220 13th avenue south rock valley ia 51247", "cat": "address-typed", "at": [-96.29912, 43.19846], "km": 0.3, "src": "openaddresses-ia", "county": "Sioux"}
+{"q": "2144 Whispering Meadow Dr", "cat": "address-street-only", "at": [-91.50562, 41.63063], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson", "top": 5}
+{"q": "904 Northeast Otter Ridge Circle, Ankeny, IA 50021, USA", "cat": "address-google", "at": [-93.58537, 41.76511], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "2015 120th Street, Earlham", "cat": "address", "at": [-94.04731, 41.46738], "km": 0.3, "src": "openaddresses-ia", "county": "Madison"}
+{"q": "701 cambridge circle sioux city ia 51103", "cat": "address-typed", "at": [-96.45994, 42.50525], "km": 0.3, "src": "openaddresses-ia", "county": "Woodbury"}
+{"q": "817 14th Street", "cat": "address-street-only", "at": [-93.72248, 41.58161], "km": 0.3, "src": "openaddresses-ia", "county": "Polk", "top": 5}
+{"q": "3749 W 9th St Apt 1, Waterloo, IA 50702, USA", "cat": "address-google", "at": [-92.34848, 42.45982], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "902 Northwest Cypress Avenue, Ankeny", "cat": "address", "at": [-93.67033, 41.73917], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "313 south prospect street maquoketa ia 52060", "cat": "address-typed", "at": [-90.67135, 42.06544], "km": 0.3, "src": "openaddresses-ia", "county": "Jackson"}
+{"q": "207 1st Street Northeast", "cat": "address-street-only", "at": [-93.35568, 41.66774], "km": 0.3, "src": "openaddresses-ia", "county": "Polk", "top": 5}
+{"q": "2160 K Avenue, Denison (Rural), IA 51442, USA", "cat": "address-google", "at": [-95.44713, 42.06663], "km": 0.3, "src": "openaddresses-ia", "county": "Crawford"}
+{"q": "616 11th Ave, Slater", "cat": "address", "at": [-93.6875, 41.87183], "km": 0.3, "src": "openaddresses-ia", "county": "Story"}
+{"q": "13111 greenbelt drive urbandale ia 50323", "cat": "address-typed", "at": [-93.79808, 41.64252], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "500 5th Avenue", "cat": "address-street-only", "at": [-96.09461, 42.23141], "km": 0.3, "src": "openaddresses-ia", "county": "Woodbury", "top": 5}
+{"q": "1892 Franklin Ave, Aredale, IA 50605, USA", "cat": "address-google", "at": [-93.02575, 42.81643], "km": 0.3, "src": "openaddresses-ia", "county": "Franklin"}
+{"q": "2119 Forest Lane, Muscatine", "cat": "address", "at": [-90.94389, 41.43558], "km": 0.3, "src": "openaddresses-ia", "county": "Muscatine"}
+{"q": "518 larson dr huxley ia 50124", "cat": "address-typed", "at": [-93.59579, 41.89829], "km": 0.3, "src": "openaddresses-ia", "county": "Story"}
+{"q": "4931 Bluebell Rd", "cat": "address-street-only", "at": [-92.44306, 42.49331], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk", "top": 5}
+{"q": "21969 Heather Avenue, Clear Lake, IA 50428, USA", "cat": "address-google", "at": [-93.35837, 43.21258], "km": 0.3, "src": "openaddresses-ia", "county": "Cerro Gordo"}
+{"q": "6314 Douglas St, Dunkerton", "cat": "address", "at": [-92.16126, 42.58908], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "6612 lafayette rd raymond ia 50667", "cat": "address-typed", "at": [-92.22092, 42.46856], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "914 West Bluff Street", "cat": "address-street-only", "at": [-95.56251, 42.75534], "km": 0.3, "src": "openaddresses-ia", "county": "Cherokee", "top": 5}
+{"q": "411 Tremont St, Cedar Falls, IA 50613, USA", "cat": "address-google", "at": [-92.45122, 42.53453], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "608 Jackson Street, Bedford", "cat": "address", "at": [-94.72228, 40.665], "km": 0.3, "src": "openaddresses-ia", "county": "Taylor"}
+{"q": "817 17th street sioux city ia 51105", "cat": "address-typed", "at": [-96.39992, 42.50837], "km": 0.3, "src": "openaddresses-ia", "county": "Woodbury"}
+{"q": "305 Franklin Street", "cat": "address-street-only", "at": [-91.63181, 42.95543], "km": 0.3, "src": "openaddresses-ia", "county": "Fayette", "top": 5}
+{"q": "204 Northeast Megan Avenue, Elkhart, IA 50073, USA", "cat": "address-google", "at": [-93.51763, 41.79268], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "1212 Highway 71 North, Okoboji", "cat": "address", "at": [-95.12815, 43.38468], "km": 0.3, "src": "openaddresses-ia", "county": "Dickinson"}
+{"q": "992 mount loretta ave dubuque ia 52003", "cat": "address-typed", "at": [-90.67106, 42.48493], "km": 0.3, "src": "openaddresses-ia", "county": "Dubuque"}
+{"q": "3160 Southeast Grimes Boulevard", "cat": "address-street-only", "at": [-93.77659, 41.66239], "km": 0.3, "src": "openaddresses-ia", "county": "Polk", "top": 5}
+{"q": "1203 620th St, Storm Lake, IA 50588, USA", "cat": "address-google", "at": [-95.17087, 42.61933], "km": 0.3, "src": "openaddresses-ia", "county": "Buena Vista"}
+{"q": "4607 Clover Street, Muscatine", "cat": "address", "at": [-91.00594, 41.47438], "km": 0.3, "src": "openaddresses-ia", "county": "Muscatine"}
+{"q": "3034 140th st vincent ia 50594", "cat": "address-typed", "at": [-94.0428, 42.58705], "km": 0.3, "src": "openaddresses-ia", "county": "Webster"}
+{"q": "622 Clegg Road", "cat": "address-street-only", "at": [-93.71081, 41.58807], "km": 0.3, "src": "openaddresses-ia", "county": "Polk", "top": 5}
+{"q": "8881 Hoover Trail, West Lincoln Twp, IA 50125, USA", "cat": "address-google", "at": [-93.63727, 41.38953], "km": 0.3, "src": "openaddresses-ia", "county": "Warren"}
+{"q": "1684 Drexel Ave, Dubuque", "cat": "address", "at": [-90.70746, 42.49979], "km": 0.3, "src": "openaddresses-ia", "county": "Dubuque"}
+{"q": "6209 southeast 14th street des moines ia 50320", "cat": "address-typed", "at": [-93.59631, 41.52796], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "601 24 Avenue", "cat": "address-street-only", "at": [-95.82605, 43.18211], "km": 0.3, "src": "openaddresses-ia", "county": "O'Brien", "top": 5}
+{"q": "1432 Eastview Dr, Coralville, IA 52241, USA", "cat": "address-google", "at": [-91.57597, 41.69137], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson"}
+{"q": "12340 Carr Rd, La Porte City", "cat": "address", "at": [-92.13509, 42.32078], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "4112 1st street des moines ia 50313", "cat": "address-typed", "at": [-93.61901, 41.63551], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "2300 Gordon Dr", "cat": "address-street-only", "at": [-90.71946, 42.51313], "km": 0.3, "src": "openaddresses-ia", "county": "Dubuque", "top": 5}
+{"q": "603 Locust Street, Minburn, IA 50167, USA", "cat": "address-google", "at": [-94.03053, 41.75472], "km": 0.3, "src": "openaddresses-ia", "county": "Dallas"}
+{"q": "310 Southwest Des Moines Street, Ankeny", "cat": "address", "at": [-93.61253, 41.72918], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "614 edwards drive ottumwa ia 52501", "cat": "address-typed", "at": [-92.41927, 41.0579], "km": 0.3, "src": "openaddresses-ia", "county": "Wapello"}
+{"q": "121 South 8th Avenue East", "cat": "address-street-only", "at": [-93.05234, 41.69228], "km": 0.3, "src": "openaddresses-ia", "county": "Jasper", "top": 5}
+{"q": "411 East 18th Street, Spencer, IA 51301, USA", "cat": "address-google", "at": [-95.13926, 43.15599], "km": 0.3, "src": "openaddresses-ia", "county": "Clay"}
+{"q": "3210 Rocky Rd, Waterloo", "cat": "address", "at": [-92.27925, 42.49526], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "904 park drive anita ia 50020", "cat": "address-typed", "at": [-94.7722, 41.43318], "km": 0.3, "src": "openaddresses-ia", "county": "Cass"}
+{"q": "36996 Oman Avenue", "cat": "address-street-only", "at": [-95.48025, 40.9595], "km": 0.3, "src": "openaddresses-ia", "county": "Mills", "top": 5}
+{"q": "1610 East Robinson Street, Apt 66, Knoxville, IA 50138, USA", "cat": "address-google", "at": [-93.08275, 41.31691], "km": 0.3, "src": "openaddresses-ia", "county": "Marion"}
+{"q": "9013 Northwest 37th Street, Crocker Twp", "cat": "address", "at": [-93.66743, 41.7247], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "1021 pearl street atlantic ia 50022", "cat": "address-typed", "at": [-95.03444, 41.41058], "km": 0.3, "src": "openaddresses-ia", "county": "Cass"}
+{"q": "3448 Crestwood Dr", "cat": "address-street-only", "at": [-90.72348, 42.49888], "km": 0.3, "src": "openaddresses-ia", "county": "Dubuque", "top": 5}
+{"q": "2865 Highland Dr, Marion, IA 52302, USA", "cat": "address-google", "at": [-91.57085, 42.04999], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "1588 Indiana Avenue, Hazleton", "cat": "address", "at": [-91.92409, 42.55729], "km": 0.3, "src": "openaddresses-ia", "county": "Buchanan"}
+{"q": "2620 255th street oskaloosa ia 52577", "cat": "address-typed", "at": [-92.56136, 41.28886], "km": 0.3, "src": "openaddresses-ia", "county": "Mahaska"}
+{"q": "328 Main Street", "cat": "address-street-only", "at": [-92.46449, 41.32066], "km": 0.3, "src": "openaddresses-ia", "county": "Mahaska", "top": 5}
+{"q": "1204 Haig Street, Gowrie, IA 50543, USA", "cat": "address-google", "at": [-94.29875, 42.2829], "km": 0.3, "src": "openaddresses-ia", "county": "Webster"}
+{"q": "1511 Grand Avenue, Spencer", "cat": "address", "at": [-95.14567, 43.15329], "km": 0.3, "src": "openaddresses-ia", "county": "Clay"}
+{"q": "3210 22nd street sioux city ia 51105", "cat": "address-typed", "at": [-96.36734, 42.51267], "km": 0.3, "src": "openaddresses-ia", "county": "Woodbury"}
+{"q": "10706 South 52nd Avenue West", "cat": "address-street-only", "at": [-93.24944, 41.64482], "km": 0.3, "src": "openaddresses-ia", "county": "Jasper", "top": 5}
+{"q": "1902 240 St, Algona, IA 50511, USA", "cat": "address-google", "at": [-94.08744, 43.11138], "km": 0.3, "src": "openaddresses-ia", "county": "Kossuth"}
+{"q": "1400 Maxhelen Blvd Apt 1214, Waterloo", "cat": "address", "at": [-92.32966, 42.44944], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "227 2nd ave se cedar rapids ia 52401", "cat": "address-typed", "at": [-91.6667, 41.97818], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "1895 Peck Street", "cat": "address-street-only", "at": [-91.05538, 41.46656], "km": 0.3, "src": "openaddresses-ia", "county": "Muscatine", "top": 5}
+{"q": "8601 Westown Parkway, Unit 2216, West Des Moines, IA 50266, USA", "cat": "address-google", "at": [-93.82249, 41.58776], "km": 0.3, "src": "openaddresses-ia", "county": "Dallas"}
+{"q": "3946 Oxford Street, Des Moines", "cat": "address", "at": [-93.61781, 41.63297], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "5621 410th street whittemore ia 50598", "cat": "address-typed", "at": [-94.47707, 43.05282], "km": 0.3, "src": "openaddresses-ia", "county": "Palo Alto"}
+{"q": "207 South Locust Street", "cat": "address-street-only", "at": [-91.54968, 40.96421], "km": 0.3, "src": "openaddresses-ia", "county": "Henry", "top": 5}
+{"q": "1208 W Locust St, Ste A, Davenport, IA 52804, USA", "cat": "address-google", "at": [-90.59058, 41.53857], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "1435 Garden Ave, Waterloo", "cat": "address", "at": [-92.38314, 42.49246], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "1911 breckenridge st cedar falls ia 50613", "cat": "address-typed", "at": [-92.48835, 42.52095], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "12651 U Avenue", "cat": "address-street-only", "at": [-92.63332, 42.51829], "km": 0.3, "src": "openaddresses-ia", "county": "Grundy", "top": 5}
+{"q": "3670 Whittier Rd, Springville, IA 52336, USA", "cat": "address-google", "at": [-91.46304, 42.12725], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "4121 Knoll Ridge Dr, Cedar Falls", "cat": "address", "at": [-92.43316, 42.50066], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "113 lafayette st waterloo ia 50703", "cat": "address-typed", "at": [-92.33971, 42.50234], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "5515 Northeast Hillcrest Drive", "cat": "address-street-only", "at": [-93.58684, 41.77822], "km": 0.3, "src": "openaddresses-ia", "county": "Polk", "top": 5}
+{"q": "1240 W 62nd St, Davenport, IA 52806, USA", "cat": "address-google", "at": [-90.58907, 41.58523], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "4925 Franklin Avenue, Des Moines", "cat": "address", "at": [-93.68571, 41.61267], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "200 olinda avenue des moines ia 50315", "cat": "address-typed", "at": [-93.61795, 41.56748], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "414 East 3rd Street", "cat": "address-street-only", "at": [-95.78568, 41.64704], "km": 0.3, "src": "openaddresses-ia", "county": "Harrison", "top": 5}
+{"q": "3224 Indian Point Drive, Ellston, IA 55074, USA", "cat": "address-google", "at": [-94.06734, 40.84745], "km": 0.3, "src": "openaddresses-ia", "county": "Ringgold"}
+{"q": "1224 Mobile St, Waterloo", "cat": "address", "at": [-92.32188, 42.50893], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "1107 brockman dr se cedar rapids ia 52403", "cat": "address-typed", "at": [-91.61438, 41.97478], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "4418 Chestnut Dr", "cat": "address-street-only", "at": [-90.47113, 41.56162], "km": 0.3, "src": "openaddresses-ia", "county": "Scott", "top": 5}
+{"q": "3060 Sheridan Rd, Dubuque, IA 52001, USA", "cat": "address-google", "at": [-90.67095, 42.52862], "km": 0.3, "src": "openaddresses-ia", "county": "Dubuque"}
+{"q": "1700 Derby Ave Nw, Swisher", "cat": "address", "at": [-91.76094, 41.80837], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson"}
+{"q": "1724 inwood drive knoxville ia 50138", "cat": "address-typed", "at": [-93.01997, 41.37831], "km": 0.3, "src": "openaddresses-ia", "county": "Marion"}
+{"q": "225 West Manning Avenue", "cat": "address-street-only", "at": [-92.40866, 41.04294], "km": 0.3, "src": "openaddresses-ia", "county": "Wapello", "top": 5}
+{"q": "103 W Main St, Hinton, IA 51024, USA", "cat": "address-google", "at": [-96.29232, 42.62674], "km": 0.3, "src": "openaddresses-ia", "county": "Plymouth"}
+{"q": "3019 East Douglas Avenue, Des Moines", "cat": "address", "at": [-93.55699, 41.62933], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "1343 heights ct bettendorf ia 52722", "cat": "address-typed", "at": [-90.52144, 41.53547], "km": 0.3, "src": "openaddresses-ia", "county": "Scott"}
+{"q": "1880 250th Street", "cat": "address-street-only", "at": [-92.38048, 42.68581], "km": 0.3, "src": "openaddresses-ia", "county": "Bremer", "top": 5}
+{"q": "295 Center Point Drive, Montezuma, IA 50171, USA", "cat": "address-google", "at": [-92.58777, 41.5904], "km": 0.3, "src": "openaddresses-ia", "county": "Poweshiek"}
+{"q": "1044 Mt Vernon Rd Se, Cedar Rapids", "cat": "address", "at": [-91.65234, 41.97823], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "302 northeast trent avenue elkhart ia 50073", "cat": "address-typed", "at": [-93.52112, 41.79357], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "3715 50th Street", "cat": "address-street-only", "at": [-93.68749, 41.62886], "km": 0.3, "src": "openaddresses-ia", "county": "Polk", "top": 5}
+{"q": "903 North I Street, Indianola, IA 50125, USA", "cat": "address-google", "at": [-93.57493, 41.36881], "km": 0.3, "src": "openaddresses-ia", "county": "Warren"}
+{"q": "803 North Illinois Street, Charles City", "cat": "address", "at": [-92.68019, 43.07518], "km": 0.3, "src": "openaddresses-ia", "county": "Floyd"}
+{"q": "10500 providence drive johnston ia 50131", "cat": "address-typed", "at": [-93.76289, 41.67452], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "3140 Norman Drive", "cat": "address-street-only", "at": [-96.38941, 42.52383], "km": 0.3, "src": "openaddresses-ia", "county": "Woodbury", "top": 5}
+{"q": "161 Christie Lane, Pleasant Hill, IA 50327, USA", "cat": "address-google", "at": [-93.52234, 41.58922], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "1675 State Highway 9, Decorah", "cat": "address", "at": [-91.7281, 43.27129], "km": 0.3, "src": "openaddresses-ia", "county": "Winneshiek"}
+{"q": "1504 iwv rd sw oxford ia 52322", "cat": "address-typed", "at": [-91.78481, 41.65887], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson"}
+{"q": "633 West Hamilton Street", "cat": "address-street-only", "at": [-92.32697, 43.05757], "km": 0.3, "src": "openaddresses-ia", "county": "Chickasaw", "top": 5}
+{"q": "1115 Mary Ln, North Liberty, IA 52317, USA", "cat": "address-google", "at": [-91.58015, 41.73797], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson"}
+{"q": "2405 150th St, Liscomb Twp", "cat": "address", "at": [-92.96066, 42.1376], "km": 0.3, "src": "openaddresses-ia", "county": "Marshall"}
+{"q": "216 8th street fontanelle ia 50846", "cat": "address-typed", "at": [-94.55782, 41.28898], "km": 0.3, "src": "openaddresses-ia", "county": "Adair"}
+{"q": "321 Knoll Drive", "cat": "address-street-only", "at": [-93.68527, 41.47797], "km": 0.3, "src": "openaddresses-ia", "county": "Warren", "top": 5}
+{"q": "2095 Business Highway 30, Tama, IA 80602, USA", "cat": "address-google", "at": [-92.55266, 41.9642], "km": 0.3, "src": "openaddresses-ia", "county": "Tama"}
+{"q": "202 E Main St, State Center", "cat": "address", "at": [-93.16178, 42.01658], "km": 0.3, "src": "openaddresses-ia", "county": "Marshall"}
+{"q": "4123 northeast hillcrest court ankeny ia 50021", "cat": "address-typed", "at": [-93.58858, 41.76552], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "500 Belmont Rd", "cat": "address-street-only", "at": [-90.46808, 41.54674], "km": 0.3, "src": "openaddresses-ia", "county": "Scott", "top": 5}
+{"q": "1735 C Ave Ne, Cedar Rapids, IA 52402, USA", "cat": "address-google", "at": [-91.64978, 41.9934], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "4141 9th Street, Des Moines", "cat": "address", "at": [-93.62939, 41.63646], "km": 0.3, "src": "openaddresses-ia", "county": "Polk"}
+{"q": "108 northwest 5th street pocahontas ia 50574", "cat": "address-typed", "at": [-94.67606, 42.73373], "km": 0.3, "src": "openaddresses-ia", "county": "Pocahontas"}
+{"q": "4189 53rd Ave", "cat": "address-street-only", "at": [-90.47598, 41.57387], "km": 0.3, "src": "openaddresses-ia", "county": "Scott", "top": 5}
+{"q": "612 3rd Avenue Southwest, Independence, IA 50644, USA", "cat": "address-google", "at": [-91.89618, 42.46373], "km": 0.3, "src": "openaddresses-ia", "county": "Buchanan"}
+{"q": "2027 Falls Ave, Waterloo", "cat": "address", "at": [-92.3724, 42.49965], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "1930 denver avenue new market ia 51646", "cat": "address-typed", "at": [-94.87118, 40.76597], "km": 0.3, "src": "openaddresses-ia", "county": "Taylor"}
+{"q": "741 16th Street", "cat": "address-street-only", "at": [-93.63869, 41.5911], "km": 0.3, "src": "openaddresses-ia", "county": "Polk", "top": 5}
+{"q": "2020 Rockdale Rd, Dubuque, IA 52003, USA", "cat": "address-google", "at": [-90.67705, 42.46345], "km": 0.3, "src": "openaddresses-ia", "county": "Dubuque"}
+{"q": "3444 E Shaulis Rd, Waterloo", "cat": "address", "at": [-92.28925, 42.44268], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "26969 bellevue-cascade rd bellevue ia 52031", "cat": "address-typed", "at": [-90.58166, 42.23625], "km": 0.3, "src": "openaddresses-ia", "county": "Jackson"}
+{"q": "1732 Lyon Street", "cat": "address-street-only", "at": [-93.58921, 41.59764], "km": 0.3, "src": "openaddresses-ia", "county": "Polk", "top": 5}
+{"q": "2307 Chamberlain St, Ames, IA 50014, USA", "cat": "address-google", "at": [-93.64717, 42.02165], "km": 0.3, "src": "openaddresses-ia", "county": "Story"}
+{"q": "3450 Georgetown Dr, Waterloo", "cat": "address", "at": [-92.39169, 42.46457], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "1980 golden eagle dr dubuque ia 52001", "cat": "address-typed", "at": [-90.66098, 42.54231], "km": 0.3, "src": "openaddresses-ia", "county": "Dubuque"}
+{"q": "507 3rd Street North", "cat": "address-street-only", "at": [-94.21143, 42.72744], "km": 0.3, "src": "openaddresses-ia", "county": "Humboldt", "top": 5}
+{"q": "2022 Cedar Hill Ave Se, Dyersville, IA 52040, USA", "cat": "address-google", "at": [-91.10195, 42.46368], "km": 0.3, "src": "openaddresses-ia", "county": "Dubuque"}
+{"q": "9526 Mark Rd, Cedar Falls", "cat": "address", "at": [-92.5267, 42.60132], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "5608 harrier holw council bluffs ia 51501", "cat": "address-typed", "at": [-95.83817, 41.20294], "km": 0.3, "src": "openaddresses-ia", "county": "Pottawattamie"}
+{"q": "902 Main Street", "cat": "address-street-only", "at": [-95.53473, 43.41179], "km": 0.3, "src": "openaddresses-ia", "county": "Osceola", "top": 5}
+{"q": "420 Linn St, Waterloo, IA 50703, USA", "cat": "address-google", "at": [-92.33083, 42.51106], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "236 Camden Rd, Iowa City", "cat": "address", "at": [-91.47055, 41.65895], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson"}
+{"q": "426 center street sioux city ia 51103", "cat": "address-typed", "at": [-96.4207, 42.5013], "km": 0.3, "src": "openaddresses-ia", "county": "Woodbury"}
+{"q": "71875 220th St", "cat": "address-street-only", "at": [-93.27299, 42.03439], "km": 0.3, "src": "openaddresses-ia", "county": "Story", "top": 5}
+{"q": "2027 Sunland Dr Se, Cedar Rapids, IA 52403, USA", "cat": "address-google", "at": [-91.60855, 41.99327], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "330 Alta Vista Ave, Waterloo", "cat": "address", "at": [-92.30839, 42.4991], "km": 0.3, "src": "openaddresses-ia", "county": "Black Hawk"}
+{"q": "3701 2nd st coralville ia 52241", "cat": "address-typed", "at": [-91.63096, 41.70345], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson"}
+{"q": "1155 Tulip Avenue", "cat": "address-street-only", "at": [-91.57992, 41.48707], "km": 0.3, "src": "openaddresses-ia", "county": "Washington", "top": 5}
+{"q": "900 Pinder Avenue, Grinnell, IA 50112, USA", "cat": "address-google", "at": [-92.72442, 41.71698], "km": 0.3, "src": "openaddresses-ia", "county": "Poweshiek"}
+{"q": "4517 Meadow Lane, Sioux City", "cat": "address", "at": [-96.40867, 42.54938], "km": 0.3, "src": "openaddresses-ia", "county": "Woodbury"}
+{"q": "1400 d st w fort dodge ia 50501", "cat": "address-typed", "at": [-94.21199, 42.48747], "km": 0.3, "src": "openaddresses-ia", "county": "Webster"}
+{"q": "411 Loomis Avenue", "cat": "address-street-only", "at": [-93.6201, 41.56105], "km": 0.3, "src": "openaddresses-ia", "county": "Polk", "top": 5}
+{"q": "23 Debbie Avenue, Muscatine, IA 52761, USA", "cat": "address-google", "at": [-91.07388, 41.39656], "km": 0.3, "src": "openaddresses-ia", "county": "Muscatine"}
+{"q": "200 22nd St Ne, Cedar Rapids", "cat": "address", "at": [-91.63898, 41.99789], "km": 0.3, "src": "openaddresses-ia", "county": "Linn"}
+{"q": "1785 140th ave ossian ia 52161", "cat": "address-typed", "at": [-91.67413, 43.19558], "km": 0.3, "src": "openaddresses-ia", "county": "Winneshiek"}
+{"q": "421 Olk Dr", "cat": "address-street-only", "at": [-93.3604, 42.76374], "km": 0.3, "src": "openaddresses-ia", "county": "Franklin", "top": 5}
+{"q": "1529 280th Street, Redding, IA 50860, USA", "cat": "address-google", "at": [-94.37078, 40.63918], "km": 0.3, "src": "openaddresses-ia", "county": "Ringgold"}
+{"q": "111 Pleasant View Drive, Spillville", "cat": "address", "at": [-91.95281, 43.20741], "km": 0.3, "src": "openaddresses-ia", "county": "Winneshiek"}
+{"q": "24383 ice ave bloomfield ia 52537", "cat": "address-typed", "at": [-92.48507, 40.69128], "km": 0.3, "src": "openaddresses-ia", "county": "Davis"}
+{"q": "1812 Northeast 17th Street", "cat": "address-street-only", "at": [-93.56769, 41.7459], "km": 0.3, "src": "openaddresses-ia", "county": "Polk", "top": 5}
+{"q": "1225 Ogden Ln, North Liberty, IA 52317, USA", "cat": "address-google", "at": [-91.57749, 41.73934], "km": 0.3, "src": "openaddresses-ia", "county": "Johnson"}
+{"q": "3148 S River Way, Stratford", "cat": "address", "at": [-93.97058, 42.21881], "km": 0.3, "src": "openaddresses-ia", "county": "Webster"}
+{"q": "503 3rd street grundy center ia 50638", "cat": "address-typed", "at": [-92.76607, 42.3631], "km": 0.3, "src": "openaddresses-ia", "county": "Grundy"}
+{"q": "4017 Monroe Street", "cat": "address-street-only", "at": [-96.36684, 42.53925], "km": 0.3, "src": "openaddresses-ia", "county": "Woodbury", "top": 5}

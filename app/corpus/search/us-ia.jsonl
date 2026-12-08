@@ -1,0 +1,880 @@
+{"q": "1258 330th Avenue, Woodburn, IA 50275, USA", "cat": "address-google", "at": [-93.58124, 41.12259], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1288 225th Avenue, Osceola", "cat": "address", "at": [-93.779, 41.11878], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2273 church street weldon ia 50264", "cat": "address-typed", "at": [-93.77257, 40.92847], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "411 South Kossuth Street", "cat": "address-street-only", "at": [-93.75987, 41.02993], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "2748 190th Avenue, Weldon, IA 50264, USA", "cat": "address-google", "at": [-93.84347, 40.90456], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "103 Grant Street, Murray", "cat": "address", "at": [-93.94917, 41.03802], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2535 220th avenue osceola ia 50213", "cat": "address-typed", "at": [-93.79259, 40.93672], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "11503 Clarke Decatur Street", "cat": "address-street-only", "at": [-93.98559, 40.89688], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "417 1st Street, Murray, IA 50174, USA", "cat": "address-google", "at": [-93.95026, 41.03817], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "618 West Jefferson Street, Osceola", "cat": "address", "at": [-93.77428, 41.03326], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2830 mormon trail weldon ia 50264", "cat": "address-typed", "at": [-93.66742, 40.93505], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1220 North Main Street", "cat": "address-street-only", "at": [-93.76537, 41.0479], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1207 150th Avenue, Murray, IA 50174, USA", "cat": "address-google", "at": [-93.91079, 41.12599], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "829 Grant Street, Murray", "cat": "address", "at": [-93.94898, 41.04563], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "414 grant street murray ia 50174", "cat": "address-typed", "at": [-93.9496, 41.04128], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "307 Sherman Street", "cat": "address-street-only", "at": [-93.60076, 41.01214], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "2507 Norman Street, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.73047, 41.09631], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "3007 Kendall Street, Osceola", "cat": "address", "at": [-93.63287, 41.05953], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "818 lakeview drive osceola ia 50213", "cat": "address-typed", "at": [-93.7712, 41.02561], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1685 140th Avenue", "cat": "address-street-only", "at": [-93.94383, 41.05792], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "130 Country Club Drive, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.75847, 41.02703], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "123 North Main Street, Osceola", "cat": "address", "at": [-93.7655, 41.03546], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "215 south ridge road osceola ia 50213", "cat": "address-typed", "at": [-93.77894, 41.03288], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "603 Roosevelt Boulevard", "cat": "address-street-only", "at": [-93.76204, 41.04108], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1252 195th Avenue, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.83618, 41.12263], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "324 East Clay Street, Osceola", "cat": "address", "at": [-93.76055, 41.03757], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "200 west jefferson street osceola ia 50213", "cat": "address-typed", "at": [-93.76776, 41.03333], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "3183 Kansas Street", "cat": "address-street-only", "at": [-93.5978, 41.04476], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1912 120th Avenue, Murray, IA 50174, USA", "cat": "address-google", "at": [-93.97526, 41.02435], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1020 Grandview Drive, Osceola", "cat": "address", "at": [-93.76707, 41.02063], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1601 170th avenue osceola ia 50213", "cat": "address-typed", "at": [-93.87441, 41.07093], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "123 Maple Street", "cat": "address-street-only", "at": [-93.95059, 41.0385], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "2774 133rd Avenue, Grand River, IA 50108, USA", "cat": "address-google", "at": [-93.96666, 40.90058], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1556 130th Avenue, Murray", "cat": "address", "at": [-93.95621, 41.07648], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "222 west mclane street osceola ia 50213", "cat": "address-typed", "at": [-93.76882, 41.0303], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "404 South McPherson Street", "cat": "address-street-only", "at": [-93.77864, 41.02981], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "316 Colfax Street, Murray, IA 50174, USA", "cat": "address-google", "at": [-93.9483, 41.04034], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "702 Colfax Street, Murray", "cat": "address", "at": [-93.94813, 41.04399], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "801 roosevelt boulevard osceola ia 50213", "cat": "address-typed", "at": [-93.76107, 41.04294], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "513 East Ayers Street", "cat": "address-street-only", "at": [-93.75766, 41.03899], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "116 South Adams Street, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.76212, 41.03406], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1817 130th Avenue, Murray", "cat": "address", "at": [-93.95675, 41.04025], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1101 220th avenue osceola ia 50213", "cat": "address-typed", "at": [-93.80308, 41.14644], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2085 205th Avenue", "cat": "address-street-only", "at": [-93.81743, 41.00236], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1279 250th Avenue, New Virginia, IA 50210, USA", "cat": "address-google", "at": [-93.73126, 41.12028], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "101 2nd Street, Murray", "cat": "address", "at": [-93.94549, 41.03897], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "925 farragut street murray ia 50174", "cat": "address-typed", "at": [-93.95448, 41.04704], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "603 Wildflower Drive", "cat": "address-street-only", "at": [-93.79093, 41.02868], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "228 Colfax Street, Murray, IA 50174, USA", "cat": "address-google", "at": [-93.94826, 41.03956], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1937 Benson Street, Weldon", "cat": "address", "at": [-93.83658, 40.91218], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "614 south main street osceola ia 50213", "cat": "address-typed", "at": [-93.76598, 41.02779], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1720 240th Avenue", "cat": "address-street-only", "at": [-93.75008, 41.05665], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1153 125th Avenue, Murray, IA 50174, USA", "cat": "address-google", "at": [-93.96581, 41.13702], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1001 Furnas Drive, Osceola", "cat": "address", "at": [-93.7821, 41.02504], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "125 east ayers street osceola ia 50213", "cat": "address-typed", "at": [-93.76398, 41.03894], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2400 110th Avenue", "cat": "address-street-only", "at": [-93.99497, 40.95469], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "401 North West View Drive, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.78604, 41.0378], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1942 Idaho Street, Osceola", "cat": "address", "at": [-93.83636, 41.01481], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "117 south park street osceola ia 50213", "cat": "address-typed", "at": [-93.76347, 41.03408], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1760 195th Avenue", "cat": "address-street-only", "at": [-93.83627, 41.04777], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1002 Grandview Drive, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.7676, 41.02266], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "830 South Jackson Street, Osceola", "cat": "address", "at": [-93.76987, 41.02556], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "3173 pacific street woodburn ia 50275", "cat": "address-typed", "at": [-93.60076, 41.11792], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2411 Kendall Street", "cat": "address-street-only", "at": [-93.74907, 41.04522], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "2127 Leisure Drive, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.80387, 41.07389], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "164 Country Club Drive, Osceola", "cat": "address", "at": [-93.75849, 41.0281], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2381 220th avenue osceola ia 50213", "cat": "address-typed", "at": [-93.78831, 40.96019], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2203 North Main Street", "cat": "address-street-only", "at": [-93.76464, 41.05798], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1058 Harken Hills Drive, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.74436, 41.02833], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1002 Sherman Street, Murray", "cat": "address", "at": [-93.95378, 41.04749], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1025 starline avenue new virginia ia 50210", "cat": "address-typed", "at": [-93.73215, 41.15802], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1841 Kansas Street", "cat": "address-street-only", "at": [-93.85396, 41.04268], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "119 South Cone Street, Murray, IA 50174, USA", "cat": "address-google", "at": [-93.94536, 41.03638], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2764 110th Avenue, Grand River", "cat": "address", "at": [-93.99519, 40.90163], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "3007 garst street woodburn ia 50275", "cat": "address-typed", "at": [-93.63831, 40.99764], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1015 United States Highway 69", "cat": "address-street-only", "at": [-93.63671, 41.15971], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "114 South Park Street, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.76405, 41.03427], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "319 East Ayers Street, Osceola", "cat": "address", "at": [-93.76023, 41.03906], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "120 north osceola street osceola ia 50213", "cat": "address-typed", "at": [-93.75654, 41.03575], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2443 310th Avenue", "cat": "address-street-only", "at": [-93.61268, 40.94956], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "226 Manor Drive, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.75881, 41.02102], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2001 Leisure Drive, Osceola", "cat": "address", "at": [-93.82172, 41.05801], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1752 kansas street osceola ia 50213", "cat": "address-typed", "at": [-93.87384, 41.0419], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "400 East Fayette Street", "cat": "address-street-only", "at": [-93.75927, 41.02567], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1500 United States Highway 69, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.73107, 41.08895], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1586 Kendall Street, Murray", "cat": "address", "at": [-93.90323, 41.04829], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1283 benson street grand river ia 50108", "cat": "address-typed", "at": [-93.95739, 40.90846], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1940 Garden Street", "cat": "address-street-only", "at": [-93.83789, 40.98527], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1480 Southwest Boulevard, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.79841, 41.01682], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "403 North Temple Street, Osceola", "cat": "address", "at": [-93.77052, 41.03926], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1824 truman road osceola ia 50213", "cat": "address-typed", "at": [-93.79336, 41.03007], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "326 East View Place", "cat": "address-street-only", "at": [-93.75264, 41.03702], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "725 South Kossuth Street, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.75972, 41.02701], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1601 Nature Street, Murray", "cat": "address", "at": [-93.89887, 41.08453], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "3139 nature street woodburn ia 50275", "cat": "address-typed", "at": [-93.60665, 41.08874], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2137 300th Avenue", "cat": "address-street-only", "at": [-93.63877, 40.99583], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "216 South Sunset Drive, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.76299, 41.0326], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "406 South McPherson Street, Osceola", "cat": "address", "at": [-93.77863, 41.02959], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2324 140th avenue murray ia 50174", "cat": "address-typed", "at": [-93.92311, 40.96708], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "205 Townline Road", "cat": "address-street-only", "at": [-93.76369, 41.04608], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "103 3rd Street, Murray, IA 50174, USA", "cat": "address-google", "at": [-93.94569, 41.03996], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1007 Freedom Street, Murray", "cat": "address", "at": [-94.01326, 40.96932], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1379 liberty highway osceola ia 50213", "cat": "address-typed", "at": [-93.65389, 41.10726], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "817 Lyon Street", "cat": "address-street-only", "at": [-93.95185, 41.04541], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "701 South Fillmore Street, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.76729, 41.02739], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "514 East Ayers Street, Osceola", "cat": "address", "at": [-93.75745, 41.03859], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2691 kansas street osceola ia 50213", "cat": "address-typed", "at": [-93.69786, 41.03792], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "201 North Dewey Street", "cat": "address-street-only", "at": [-93.75798, 41.03644], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "901 Roosevelt Boulevard, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.76058, 41.04389], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "718 South Fillmore Street, Osceola", "cat": "address", "at": [-93.76793, 41.02684], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "116 east pearl street osceola ia 50213", "cat": "address-typed", "at": [-93.76457, 41.02737], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "429 5th Street", "cat": "address-street-only", "at": [-93.95039, 41.04192], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "3212 United States Highway 34, Woodburn, IA 50275, USA", "cat": "address-google", "at": [-93.59081, 41.02859], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "411 South Adams Street, Osceola", "cat": "address", "at": [-93.76165, 41.03026], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "101 north main street osceola ia 50213", "cat": "address-typed", "at": [-93.76546, 41.03505], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1076 Kendall Street", "cat": "address-street-only", "at": [-93.9999, 41.0523], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "209 North Delaware Street, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.77333, 41.03688], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "118 West Ayers Street, Osceola", "cat": "address", "at": [-93.76677, 41.03849], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2530 mormon trail weldon ia 50264", "cat": "address-typed", "at": [-93.72474, 40.92102], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "921 Lake Shore Drive", "cat": "address-street-only", "at": [-93.77154, 41.02507], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1397 330th Avenue, Woodburn, IA 50275, USA", "cat": "address-google", "at": [-93.58616, 41.10374], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "239 Manor Drive, Osceola", "cat": "address", "at": [-93.75806, 41.02038], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1009 lake shore drive osceola ia 50213", "cat": "address-typed", "at": [-93.76995, 41.02315], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "209 North Street", "cat": "address-street-only", "at": [-93.60157, 41.0148], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1293 255th Avenue, New Virginia, IA 50210, USA", "cat": "address-google", "at": [-93.72174, 41.11923], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "316 South Lincoln Street, Osceola", "cat": "address", "at": [-93.77236, 41.03121], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "214 south main street osceola ia 50213", "cat": "address-typed", "at": [-93.76588, 41.03284], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "301 East Clay Street", "cat": "address-street-only", "at": [-93.7617, 41.038], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1531 Doyle Street, Murray, IA 50174, USA", "cat": "address-google", "at": [-93.90928, 40.9402], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1756 270th Avenue, Osceola", "cat": "address", "at": [-93.69226, 41.05072], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "702 maple street murray ia 50174", "cat": "address-typed", "at": [-93.95112, 41.04408], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "323 East Grant Street", "cat": "address-street-only", "at": [-93.76052, 41.02974], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "309 South Fillmore Street, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.7673, 41.03143], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1301 195th Avenue, Osceola", "cat": "address", "at": [-93.83622, 41.11567], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "317 warren court osceola ia 50213", "cat": "address-typed", "at": [-93.78803, 41.03103], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1000 Park Lane", "cat": "address-street-only", "at": [-93.76451, 41.02401], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1923 140th Avenue, Murray, IA 50174, USA", "cat": "address-google", "at": [-93.93749, 41.02319], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1988 190th Avenue, Osceola", "cat": "address", "at": [-93.84586, 41.01656], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1011 195th avenue truro ia 50257", "cat": "address-typed", "at": [-93.84428, 41.1556], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "114 North Adams Street", "cat": "address-street-only", "at": [-93.76211, 41.03556], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "902 Maple Street, Murray, IA 50174, USA", "cat": "address-google", "at": [-93.95104, 41.04606], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2065 120th Avenue, Murray", "cat": "address", "at": [-93.97542, 41.00415], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "215 south adams street osceola ia 50213", "cat": "address-typed", "at": [-93.76165, 41.0329], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "215 West Clay Street", "cat": "address-street-only", "at": [-93.76835, 41.03794], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1454 Nature Street, Murray, IA 50174, USA", "cat": "address-google", "at": [-93.92658, 41.08458], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2023 225th Avenue, Osceola", "cat": "address", "at": [-93.78253, 41.012], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "133 east webster street osceola ia 50213", "cat": "address-typed", "at": [-93.76403, 41.03651], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "420 South Kossuth Street", "cat": "address-street-only", "at": [-93.76018, 41.03], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "2005 Hoover Street, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.82231, 41.00696], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1533 305th Avenue, Osceola", "cat": "address", "at": [-93.62446, 41.0822], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2467 hingstons avenue weldon ia 50264", "cat": "address-typed", "at": [-93.73446, 40.90001], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2298 330th Avenue", "cat": "address-street-only", "at": [-93.57851, 40.97128], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "2545 Pacific Street, New Virginia, IA 50210, USA", "cat": "address-google", "at": [-93.72227, 41.12398], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "829 Lyon Street, Murray", "cat": "address", "at": [-93.95186, 41.04569], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1361 255th avenue osceola ia 50213", "cat": "address-typed", "at": [-93.72209, 41.10916], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1110 195th Avenue", "cat": "address-street-only", "at": [-93.84597, 41.14148], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "208 Manor Drive, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.759, 41.02199], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "314 East Ayers Street, Osceola", "cat": "address", "at": [-93.76111, 41.03863], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1769 shore street truro ia 50257", "cat": "address-typed", "at": [-93.86852, 41.15035], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2620 330th Avenue", "cat": "address-street-only", "at": [-93.57447, 40.92456], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "317 South Park Street, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.7635, 41.03123], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "124 East Grant Street, Osceola", "cat": "address", "at": [-93.7643, 41.02938], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1486 united states highway 34 murray ia 50174", "cat": "address-typed", "at": [-93.92108, 41.02636], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "810 5th Street", "cat": "address-street-only", "at": [-93.95555, 41.04114], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "2011/2 South Main Street, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.76553, 41.03331], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "431 East Clay Street, Osceola", "cat": "address", "at": [-93.75844, 41.03799], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2040 310th avenue woodburn ia 50275", "cat": "address-typed", "at": [-93.60796, 41.00966], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "701 Roosevelt Boulevard", "cat": "address-street-only", "at": [-93.76165, 41.04191], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "302 East Vine Street, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.76154, 41.02842], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1349 Starline Avenue, Osceola", "cat": "address", "at": [-93.75045, 41.10988], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2316 330th place woodburn ia 50275", "cat": "address-typed", "at": [-93.59282, 40.96913], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "302 West McLane Street", "cat": "address-street-only", "at": [-93.76969, 41.03043], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "830 North Wilson Street, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.76021, 41.04351], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1588 Kendall Street, Murray", "cat": "address", "at": [-93.90312, 41.04828], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "212 3rd street murray ia 50174", "cat": "address-typed", "at": [-93.94714, 41.03962], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "315 North Lincoln Street", "cat": "address-street-only", "at": [-93.77193, 41.03835], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "224 East Pearl Street, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.76218, 41.0274], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2088 310th Avenue, Woodburn", "cat": "address", "at": [-93.61453, 41.0022], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "431 east vine street osceola ia 50213", "cat": "address-typed", "at": [-93.75862, 41.02901], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1438 Kendall Street", "cat": "address-street-only", "at": [-93.92775, 41.04738], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "2565 Clover Street, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.7173, 40.93481], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "112 Ariel Circle, Osceola", "cat": "address", "at": [-93.79666, 41.02481], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1208 west clay street osceola ia 50213", "cat": "address-typed", "at": [-93.78318, 41.03788], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "604 East Logan Street", "cat": "address-street-only", "at": [-93.75608, 41.03956], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1068 225th Avenue, New Virginia, IA 50210, USA", "cat": "address-google", "at": [-93.7791, 41.1526], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2079 Benson Street, Weldon", "cat": "address", "at": [-93.81032, 40.91341], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "513 east mclane street osceola ia 50213", "cat": "address-typed", "at": [-93.75769, 41.03073], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "125 6th Street", "cat": "address-street-only", "at": [-93.94624, 41.0429], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1824 Liberty Highway, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.65319, 41.04055], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1544A Truro Pavement, Osceola", "cat": "address", "at": [-93.79389, 41.0816], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "311 south delaware street osceola ia 50213", "cat": "address-typed", "at": [-93.77324, 41.03163], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2640 Pacific Street", "cat": "address-street-only", "at": [-93.70327, 41.12167], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1230 140th Avenue, Murray, IA 50174, USA", "cat": "address-google", "at": [-93.93701, 41.12373], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2412 260th Avenue, Osceola", "cat": "address", "at": [-93.70699, 40.95487], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1822 truman road osceola ia 50213", "cat": "address-typed", "at": [-93.79314, 41.03008], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "511 South Temple Street", "cat": "address-street-only", "at": [-93.77032, 41.02922], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "103 Dewey Street, Murray, IA 50174, USA", "cat": "address-google", "at": [-93.94594, 41.03426], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "220 Townline Road, Osceola", "cat": "address", "at": [-93.76334, 41.04466], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "217 south fillmore street osceola ia 50213", "cat": "address-typed", "at": [-93.76733, 41.03267], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "211 Grant Street", "cat": "address-street-only", "at": [-93.94914, 41.03901], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1427 330th Avenue, Woodburn, IA 50275, USA", "cat": "address-google", "at": [-93.58618, 41.10005], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "830 Roosevelt Boulevard, Osceola", "cat": "address", "at": [-93.76122, 41.04362], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2091 120th avenue murray ia 50174", "cat": "address-typed", "at": [-93.97544, 40.99937], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "301 East McLane Street", "cat": "address-street-only", "at": [-93.76168, 41.03078], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "830 Grant Street, Murray, IA 50174, USA", "cat": "address-google", "at": [-93.94945, 41.04559], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "816 South Kossuth Street, Osceola", "cat": "address", "at": [-93.76024, 41.02589], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1003 315th avenue new virginia ia 50210", "cat": "address-typed", "at": [-93.60579, 41.16134], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2570 Lilac Street", "cat": "address-street-only", "at": [-93.71739, 41.07184], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "2690 Meadow Street, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.69746, 41.09967], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "730 7th Street, Murray", "cat": "address", "at": [-93.95462, 41.04368], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1282 255th avenue new virginia ia 50210", "cat": "address-typed", "at": [-93.72352, 41.12156], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1961B Benson Street", "cat": "address-street-only", "at": [-93.82667, 40.91783], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "700 Sherman Street, Woodburn, IA 50275, USA", "cat": "address-google", "at": [-93.5967, 41.01184], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2260 Benson Street, Weldon", "cat": "address", "at": [-93.77663, 40.91383], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "419 south fillmore street osceola ia 50213", "cat": "address-typed", "at": [-93.76733, 41.02979], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1086 Dunfee Street", "cat": "address-street-only", "at": [-93.99697, 40.94141], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "2164 Milo Street, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.79661, 41.08497], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1920 110th Avenue, Murray", "cat": "address", "at": [-93.99396, 41.02463], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1412 liberty highway osceola ia 50213", "cat": "address-typed", "at": [-93.65349, 41.10173], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "531 South Lincoln Street", "cat": "address-street-only", "at": [-93.77194, 41.02855], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1759 Kansas Street, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.87237, 41.04207], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "621 South Fillmore Street, Osceola", "cat": "address", "at": [-93.76694, 41.02775], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1599 benson street murray ia 50174", "cat": "address-typed", "at": [-93.90092, 40.91148], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "129 Sherman Street", "cat": "address-street-only", "at": [-93.95334, 41.03869], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1581 130th Avenue, Murray, IA 50174, USA", "cat": "address-google", "at": [-93.95644, 41.07404], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "317 East Grant Street, Osceola", "cat": "address", "at": [-93.76079, 41.02974], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "3311 united states highway 34 woodburn ia 50275", "cat": "address-typed", "at": [-93.58388, 41.0301], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2905 Scott Street", "cat": "address-street-only", "at": [-93.65316, 41.14365], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1620 North Main Street, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.76483, 41.05236], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1075 Clarke Decatur Street, Grand River", "cat": "address", "at": [-93.99992, 40.89706], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "309 north adams street osceola ia 50213", "cat": "address-typed", "at": [-93.7617, 41.03815], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1342 Starline Avenue", "cat": "address-street-only", "at": [-93.75029, 41.11083], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1977 United States Highway 69, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.76357, 41.01882], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2306 Elm Street, Osceola", "cat": "address", "at": [-93.70125, 40.97082], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2208 280th avenue osceola ia 50213", "cat": "address-typed", "at": [-93.66791, 40.98686], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "400 Smith Street", "cat": "address-street-only", "at": [-93.60006, 41.01272], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "3180 Mc Comb Street, Woodburn, IA 50275, USA", "cat": "address-google", "at": [-93.60104, 41.074], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "601 South Park Street, Osceola", "cat": "address", "at": [-93.76353, 41.02843], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2778 clarke union avenue grand river ia 50108", "cat": "address-typed", "at": [-94.00958, 40.90059], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "225 West Shaw Street", "cat": "address-street-only", "at": [-93.76857, 41.04297], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "2439 250th Avenue, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.72985, 40.95136], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "216 South Fillmore Street, Osceola", "cat": "address", "at": [-93.76777, 41.03266], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1569 starline avenue osceola ia 50213", "cat": "address-typed", "at": [-93.75072, 41.07818], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2406 Garden Street", "cat": "address-street-only", "at": [-93.74915, 40.98672], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "219 East Washington Street, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.76255, 41.03511], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2328 Clover Street, Osceola", "cat": "address", "at": [-93.76252, 40.93553], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "110 north adams street osceola ia 50213", "cat": "address-typed", "at": [-93.76209, 41.03539], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "917 Smith Street", "cat": "address-street-only", "at": [-93.59152, 41.01302], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1181 Miami Street, Murray, IA 50174, USA", "cat": "address-google", "at": [-93.97859, 41.07771], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2669 210th Avenue, Weldon", "cat": "address", "at": [-93.80651, 40.9162], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "517 west mclane street osceola ia 50213", "cat": "address-typed", "at": [-93.77298, 41.03072], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "315 7th Street", "cat": "address-street-only", "at": [-93.9484, 41.04402], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "415 South McPherson Street, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.77825, 41.02873], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "309 East Jefferson Street, Osceola", "cat": "address", "at": [-93.76116, 41.03363], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "230 west cass street osceola ia 50213", "cat": "address-typed", "at": [-93.7691, 41.03181], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2593 130th Avenue", "cat": "address-street-only", "at": [-93.97747, 40.92659], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1614 170th Avenue, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.87427, 41.06812], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "3002 Scott Street, New Virginia", "cat": "address", "at": [-93.63458, 41.14352], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2322 130th avenue murray ia 50174", "cat": "address-typed", "at": [-93.95669, 40.96506], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "203 East Jefferson Street", "cat": "address-street-only", "at": [-93.76346, 41.03362], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "702 1st Street, Murray, IA 50174, USA", "cat": "address-google", "at": [-93.95339, 41.03737], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "709 East Clay Street, Osceola", "cat": "address", "at": [-93.75341, 41.03806], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "211 north vale street osceola ia 50213", "cat": "address-typed", "at": [-93.77464, 41.03692], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "222 East Cass Street", "cat": "address-street-only", "at": [-93.7627, 41.03178], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "201 North East Street, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.75424, 41.03638], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1928 Old United States Highway 34, Osceola", "cat": "address", "at": [-93.84138, 41.02559], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "522 north main street osceola ia 50213", "cat": "address-typed", "at": [-93.76603, 41.04057], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "416 North Jackson Street", "cat": "address-street-only", "at": [-93.76974, 41.03907], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "510 South Lincoln Street, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.77243, 41.02917], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2021 Elk Street, Osceola", "cat": "address", "at": [-93.81858, 40.95666], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "318 east clay street osceola ia 50213", "cat": "address-typed", "at": [-93.76085, 41.03761], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1817 Shore Street", "cat": "address-street-only", "at": [-93.86213, 41.13699], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "2148 Idaho Street, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.79847, 41.01547], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "214 South Lake Street, Osceola", "cat": "address", "at": [-93.77789, 41.03302], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "201 east mclane street osceola ia 50213", "cat": "address-typed", "at": [-93.7635, 41.03077], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "624 East Ayers Street", "cat": "address-street-only", "at": [-93.7553, 41.03856], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "308 East Webster Street, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.76138, 41.03612], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "114 West Pearl Street, Osceola", "cat": "address", "at": [-93.76649, 41.0273], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2215 north main street osceola ia 50213", "cat": "address-typed", "at": [-93.76464, 41.05853], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1414 Idaho Street", "cat": "address-street-only", "at": [-93.93518, 41.01225], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1636 State Highway 152, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.77718, 41.06777], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "307 East Vine Street, Osceola", "cat": "address", "at": [-93.76142, 41.02875], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2587 210th avenue osceola ia 50213", "cat": "address-typed", "at": [-93.80795, 40.93006], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1416 300th Avenue", "cat": "address-street-only", "at": [-93.6343, 41.09932], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1066 Shore Street, Murray, IA 50174, USA", "cat": "address-google", "at": [-93.9999, 41.14604], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "1461 205th Avenue, Osceola", "cat": "address", "at": [-93.81721, 41.09088], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "215 north vale street osceola ia 50213", "cat": "address-typed", "at": [-93.77465, 41.03712], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2077 United States Highway 69", "cat": "address-street-only", "at": [-93.77021, 41.00511], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1302 Jeffreys Drive, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.78366, 41.02825], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "311 Mc Clellan Street, Murray", "cat": "address", "at": [-93.94639, 41.04011], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2322 270th avenue osceola ia 50213", "cat": "address-typed", "at": [-93.69159, 40.96816], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2006 United States Highway 69", "cat": "address-street-only", "at": [-93.76259, 41.01586], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "1049 Starline Avenue, New Virginia, IA 50210, USA", "cat": "address-google", "at": [-93.74388, 41.15916], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "531 South Fillmore Street, Osceola", "cat": "address", "at": [-93.76723, 41.02878], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "309 warren court osceola ia 50213", "cat": "address-typed", "at": [-93.78803, 41.03158], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "228 North Park Street", "cat": "address-street-only", "at": [-93.76399, 41.03757], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "2095 160th Avenue, Osceola, IA 50213, USA", "cat": "address-google", "at": [-93.89388, 40.99869], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "427 North West View Drive, Osceola", "cat": "address", "at": [-93.78599, 41.03843], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "221 east cass street osceola ia 50213", "cat": "address-typed", "at": [-93.76221, 41.03225], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke"}
+{"q": "2175 110th Avenue", "cat": "address-street-only", "at": [-93.99463, 40.98663], "km": 0.3, "src": "openaddresses-ia", "county": "Clarke", "top": 5}
+{"q": "914 South 14th Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.11351, 40.79683], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1104 South 4th Street, Burlington", "cat": "address", "at": [-91.1021, 40.79819], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1012 north 8th street burlington ia 52601", "cat": "address-typed", "at": [-91.10568, 40.81846], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "195 Washington Street", "cat": "address-street-only", "at": [-91.25858, 40.82908], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "111 O Connell Beach Road, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.09836, 40.84416], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1816 South 12th Street, Burlington", "cat": "address", "at": [-91.11073, 40.78968], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "722 south garfield avenue burlington ia 52601", "cat": "address-typed", "at": [-91.11924, 40.80201], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "405 West Walnut Street", "cat": "address-street-only", "at": [-91.3186, 40.86785], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "210 North Beaverdale Road, West Burlington, IA 52655, USA", "cat": "address-google", "at": [-91.20659, 40.82964], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "123 South Gear Avenue, West Burlington", "cat": "address", "at": [-91.17023, 40.82487], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "710 north curve street mediapolis ia 52637", "cat": "address-typed", "at": [-91.16741, 41.01325], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "603 South 12th Street", "cat": "address-street-only", "at": [-91.1138, 40.80116], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "618 South Main Street, Danville, IA 52623, USA", "cat": "address-google", "at": [-91.31406, 40.85391], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "21145 Agency Road, Danville", "cat": "address", "at": [-91.33595, 40.81283], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "705 south central avenue burlington ia 52601", "cat": "address-typed", "at": [-91.11173, 40.79955], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1326 North 7th Street", "cat": "address-street-only", "at": [-91.10409, 40.82207], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "15298 North Prairie Grove Road, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.22368, 40.88873], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1107 North 7th Street, Burlington", "cat": "address", "at": [-91.10467, 40.81949], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "938 south leebrick street burlington ia 52601", "cat": "address-typed", "at": [-91.12117, 40.7991], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "800 North 3rd Street", "cat": "address-street-only", "at": [-91.10071, 40.815], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "19031 Dmc Hwy 99, Mediapolis, IA 52650, USA", "cat": "address-google", "at": [-91.04468, 40.95728], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "301 South 2nd Avenue, Danville", "cat": "address", "at": [-91.31274, 40.86345], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "329 north roosevelt avenue burlington ia 52655", "cat": "address-typed", "at": [-91.14299, 40.81308], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "600 Front Street", "cat": "address-street-only", "at": [-91.09914, 40.81222], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "1500 South 13th Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.11186, 40.79282], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1706 South 16th Street, Burlington", "cat": "address", "at": [-91.11488, 40.79071], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1021 erickson lane burlington ia 52601", "cat": "address-typed", "at": [-91.12894, 40.79713], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "616 South Garfield Avenue", "cat": "address-street-only", "at": [-91.11925, 40.80298], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "1330 North 7th Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.10402, 40.82218], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "11912 Dmc Hwy 99, Burlington", "cat": "address", "at": [-91.10744, 40.85311], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "602 west mt pleasant street west burlington ia 52655", "cat": "address-typed", "at": [-91.16276, 40.82699], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1925 South 14th Street", "cat": "address-street-only", "at": [-91.11322, 40.78845], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "1515 South 13th Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.11238, 40.79239], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "717 South 10th Street, Burlington", "cat": "address", "at": [-91.11049, 40.7995], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "812 south 4th street burlington ia 52601", "cat": "address-typed", "at": [-91.10316, 40.80057], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "108 North Main Street", "cat": "address-street-only", "at": [-91.10176, 40.80835], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "13087 Cedar Hills Drive, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.15819, 40.87067], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "605 South Central Avenue, Burlington", "cat": "address", "at": [-91.11246, 40.80135], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "2203 south 13th street burlington ia 52601", "cat": "address-typed", "at": [-91.11216, 40.78517], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1508 Orchard Meadow", "cat": "address-street-only", "at": [-91.13428, 40.82372], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "1015 South 10th Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.10944, 40.797], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "305 South Starr Avenue, Burlington", "cat": "address", "at": [-91.12283, 40.80736], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "701 east pennington street west burlington ia 52655", "cat": "address-typed", "at": [-91.14721, 40.82153], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "522 South 10th Street", "cat": "address-street-only", "at": [-91.11115, 40.80292], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "1306 South Washington Road, West Burlington, IA 52655, USA", "cat": "address-google", "at": [-91.17894, 40.80797], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "618 North Main Street, Burlington", "cat": "address", "at": [-91.10025, 40.81285], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "600 south main street danville ia 52623", "cat": "address-typed", "at": [-91.3144, 40.85617], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "108 South Woodlawn Avenue", "cat": "address-street-only", "at": [-91.1149, 40.80934], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "405 South 10th Street, Apt 3, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.11182, 40.80428], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1308 North 7th Street, Burlington", "cat": "address", "at": [-91.10401, 40.82149], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "108 greenbriar drive burlington ia 52601", "cat": "address-typed", "at": [-91.11876, 40.78765], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "130 South Harrison Street", "cat": "address-street-only", "at": [-91.16259, 41.00688], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "1418 South Starr Avenue, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.12302, 40.79355], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1734 North Roosevelt Avenue, Burlington", "cat": "address", "at": [-91.14049, 40.82784], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1414 south garfield avenue burlington ia 52601", "cat": "address-typed", "at": [-91.12004, 40.79354], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "509 West Agency Road", "cat": "address-street-only", "at": [-91.15972, 40.80954], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "502 North Northfield Street, Mediapolis, IA 52637, USA", "cat": "address-google", "at": [-91.16014, 41.01133], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "2136 South 12th Street, Burlington", "cat": "address", "at": [-91.1106, 40.78603], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1728 south 10th street burlington ia 52601", "cat": "address-typed", "at": [-91.1083, 40.79015], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "321 North Plane Street", "cat": "address-street-only", "at": [-91.12507, 40.81347], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "509 May Avenue, 1/2, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.11506, 40.80318], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "707 South Central Avenue, Burlington", "cat": "address", "at": [-91.11168, 40.79943], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "923 north 5th street burlington ia 52601", "cat": "address-typed", "at": [-91.10313, 40.81704], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "504 Wapello Street North", "cat": "address-street-only", "at": [-91.16915, 41.01253], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "533 South Plane Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.12509, 40.80423], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "414 North Park Street, Mediapolis", "cat": "address", "at": [-91.16151, 41.01084], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "11912 dmc hwy 99 burlington ia 52601", "cat": "address-typed", "at": [-91.10716, 40.85474], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1327 North 8th Street", "cat": "address-street-only", "at": [-91.10562, 40.82202], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "12437 Dmc Hwy 99, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.1017, 40.86146], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "3108 Magnolia Lane, Burlington", "cat": "address", "at": [-91.12282, 40.84078], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1008 north 7th street burlington ia 52601", "cat": "address-typed", "at": [-91.10456, 40.81816], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "416 South Main Street", "cat": "address-street-only", "at": [-91.31431, 40.86062], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "830 North 6th Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.10389, 40.81617], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1016 South 10th Street, Burlington", "cat": "address", "at": [-91.10887, 40.79707], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "550 south gear avenue west burlington ia 52655", "cat": "address-typed", "at": [-91.16789, 40.82036], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "649 East Mt Pleasant Street", "cat": "address-street-only", "at": [-91.14899, 40.82574], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "515 South Marshall Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.11667, 40.80423], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1425 South 6th Street, Burlington", "cat": "address", "at": [-91.10432, 40.79348], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "2231 south central avenue burlington ia 52601", "cat": "address-typed", "at": [-91.11004, 40.78391], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "914 North 8th Street", "cat": "address-street-only", "at": [-91.10616, 40.81735], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "617 North Northfield Street, Mediapolis, IA 52637, USA", "cat": "address-google", "at": [-91.16077, 41.01274], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1037 North 7th Street, Burlington", "cat": "address", "at": [-91.10483, 40.81902], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "649 south 12th street burlington ia 52601", "cat": "address-typed", "at": [-91.11305, 40.79966], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "315 South 6th Street", "cat": "address-street-only", "at": [-91.10747, 40.80521], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "403 South Main Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.1026, 40.80489], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1003 South 9th Street, Burlington", "cat": "address", "at": [-91.10853, 40.79758], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "200 east plank road danville ia 52623", "cat": "address-typed", "at": [-91.3138, 40.86723], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "525 South Gear Avenue", "cat": "address-street-only", "at": [-91.17244, 40.82107], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "316 South 8th Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.10913, 40.80499], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "410 South Garfield Avenue, Burlington", "cat": "address", "at": [-91.11859, 40.80615], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1126 washington street burlington ia 52601", "cat": "address-typed", "at": [-91.11241, 40.81277], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "2017 South 15th Street", "cat": "address-street-only", "at": [-91.11423, 40.78772], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "25545 Dmc Hwy 99, Mediapolis, IA 52637, USA", "cat": "address-google", "at": [-91.0442, 41.05183], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1525 South 8th Street, Burlington", "cat": "address", "at": [-91.10661, 40.7922], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "414 south 1st avenue danville ia 52623", "cat": "address-typed", "at": [-91.31324, 40.86115], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "501 South 9th Street", "cat": "address-street-only", "at": [-91.1107, 40.80359], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "301 North Gertrude Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.12408, 40.8135], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "710 South Garfield Avenue, Burlington", "cat": "address", "at": [-91.11925, 40.80229], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "507 south starr avenue burlington ia 52601", "cat": "address-typed", "at": [-91.12283, 40.80487], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "2200 South 10th Street", "cat": "address-street-only", "at": [-91.10842, 40.7852], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "605 North Garfield Avenue, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.11892, 40.81477], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "210 South 5th Street, Burlington", "cat": "address", "at": [-91.10543, 40.80677], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "126 north marshall street burlington ia 52601", "cat": "address-typed", "at": [-91.11598, 40.81085], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "420 South Marshall Street", "cat": "address-street-only", "at": [-91.11614, 40.80536], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "206 North Birch Street, Apt 4, Danville, IA 52623, USA", "cat": "address-google", "at": [-91.31677, 40.86689], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "916 South 7th Street, Burlington", "cat": "address", "at": [-91.1062, 40.79886], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "216 south marshall street burlington ia 52601", "cat": "address-typed", "at": [-91.11611, 40.80811], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "610 North 4th Street", "cat": "address-street-only", "at": [-91.10264, 40.81319], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "1013 South Garfield Avenue, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.11996, 40.79828], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "2113 South 12th Street, Burlington", "cat": "address", "at": [-91.11107, 40.78649], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "206 north 4th street burlington ia 52601", "cat": "address-typed", "at": [-91.10389, 40.80958], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "701 East Pennington Street", "cat": "address-street-only", "at": [-91.14848, 40.82192], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "540 South Leebrick Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.11994, 40.80378], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "10246 155th Street, Mediapolis", "cat": "address", "at": [-91.12414, 40.90595], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "402 south main street danville ia 52623", "cat": "address-typed", "at": [-91.31436, 40.86236], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "11912 Dmc Hwy 99", "cat": "address-street-only", "at": [-91.10598, 40.85267], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "208 West Agency Road, West Burlington, IA 52655, USA", "cat": "address-google", "at": [-91.15854, 40.81363], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "510 East Morningside Drive, Burlington", "cat": "address", "at": [-91.12901, 40.80458], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "404 west oak street danville ia 52623", "cat": "address-typed", "at": [-91.31862, 40.86741], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "306 East Agency Road", "cat": "address-street-only", "at": [-91.15318, 40.814], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "125 Shields Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.13008, 40.80906], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1625 South 14th Street, Burlington", "cat": "address", "at": [-91.11347, 40.79122], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "102 south starr avenue burlington ia 52601", "cat": "address-typed", "at": [-91.12239, 40.80969], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "521 Wapello Street South", "cat": "address-street-only", "at": [-91.17051, 41.00427], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "209 South Leebrick Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.12059, 40.80819], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "329 South Marshall Street, Burlington", "cat": "address", "at": [-91.11671, 40.80663], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "11912 dmc hwy 99 burlington ia 52601", "cat": "address-typed", "at": [-91.10766, 40.85366], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "4716 West Avenue Road", "cat": "address-street-only", "at": [-91.16025, 40.79822], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "410 South Woodlawn Avenue, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.11506, 40.80596], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "205 South Gear Avenue, West Burlington", "cat": "address", "at": [-91.171, 40.82491], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "932 south leebrick street burlington ia 52601", "cat": "address-typed", "at": [-91.12066, 40.79922], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "100 O Connell Beach Road", "cat": "address-street-only", "at": [-91.10004, 40.84063], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "501 North 5th Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.10464, 40.81234], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1118 South 5th Street, Burlington", "cat": "address", "at": [-91.10317, 40.79778], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1901 south 12th street burlington ia 52601", "cat": "address-typed", "at": [-91.11103, 40.78904], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "332 North Plane Street", "cat": "address-street-only", "at": [-91.12454, 40.8142], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "400 South Plane Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.12458, 40.80638], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "14526 Us Hwy 61, Burlington", "cat": "address", "at": [-91.15751, 40.89146], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "14974 dmc hwy 99 burlington ia 52601", "cat": "address-typed", "at": [-91.0588, 40.8979], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1004 South 8th Street", "cat": "address-street-only", "at": [-91.10704, 40.79795], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "5441 Av C, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.11572, 40.75908], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "421 South Main Street, Burlington", "cat": "address", "at": [-91.10256, 40.80443], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "920 south 6th street burlington ia 52601", "cat": "address-typed", "at": [-91.10504, 40.79899], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "425 East Wheeler Street", "cat": "address-street-only", "at": [-91.15164, 40.8248], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "500 East Morningside Drive, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.12904, 40.80488], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1017 North 8th Street, Burlington", "cat": "address", "at": [-91.10615, 40.8188], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1103 south 4th street burlington ia 52601", "cat": "address-typed", "at": [-91.10266, 40.79808], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "406 West Walnut Street", "cat": "address-street-only", "at": [-91.31888, 40.86834], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "435 Brouwer Drive, Burlington, IA 52655, USA", "cat": "address-google", "at": [-91.15273, 40.80773], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1016 South Starr Avenue, Burlington", "cat": "address", "at": [-91.12291, 40.79815], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "2115 north roosevelt avenue burlington ia 52601", "cat": "address-typed", "at": [-91.14174, 40.83168], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "602 West Mt Pleasant Street", "cat": "address-street-only", "at": [-91.16336, 40.82623], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "21714 Dmc Hwy 99, Mediapolis, IA 52637, USA", "cat": "address-google", "at": [-91.03156, 40.99687], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "24369 Dmc Hwy 99, Mediapolis", "cat": "address", "at": [-91.04612, 41.03447], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1511 south 12th street burlington ia 52601", "cat": "address-typed", "at": [-91.11123, 40.79239], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "103 East Division Street", "cat": "address-street-only", "at": [-91.31371, 40.86513], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "2110 South Main Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.09838, 40.78847], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "518 South Adams Street, Burlington", "cat": "address", "at": [-91.12127, 40.80462], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "257 central avenue burlington ia 52601", "cat": "address-typed", "at": [-91.11301, 40.80584], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "734 South Leebrick Street", "cat": "address-street-only", "at": [-91.12093, 40.80173], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "813 North 8th Street, 1/2, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.10694, 40.8163], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1113 South Central Avenue, Burlington", "cat": "address", "at": [-91.11035, 40.79595], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "204 south starr avenue burlington ia 52601", "cat": "address-typed", "at": [-91.12235, 40.80834], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "11912 Dmc Hwy 99", "cat": "address-street-only", "at": [-91.10728, 40.85234], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "813 South 9th Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.10916, 40.79898], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "418 Longmeadow Drive, West Burlington", "cat": "address", "at": [-91.15227, 40.82024], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "916 north 3rd street burlington ia 52601", "cat": "address-typed", "at": [-91.1001, 40.81623], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "707 South 5th Street", "cat": "address-street-only", "at": [-91.10526, 40.80112], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "1002 South 13th Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.11233, 40.79662], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "308 South Leebrick Street, Burlington", "cat": "address", "at": [-91.1201, 40.80736], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "715 south central avenue burlington ia 52601", "cat": "address-typed", "at": [-91.11163, 40.79932], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1409 North 7th Street", "cat": "address-street-only", "at": [-91.10458, 40.82271], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "212 South Starr Avenue, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.12237, 40.80802], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1708 South 14th Street, Burlington", "cat": "address", "at": [-91.113, 40.79042], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "11912 dmc hwy 99 burlington ia 52601", "cat": "address-typed", "at": [-91.10662, 40.8544], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "3347 Us Hwy 61", "cat": "address-street-only", "at": [-91.19143, 40.72981], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "601 North 6th Street, Apt 4, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.10547, 40.81356], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "308 West Division Street, Danville", "cat": "address", "at": [-91.31782, 40.86545], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1403 south 12th street burlington ia 52601", "cat": "address-typed", "at": [-91.11115, 40.79362], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "301 South Main Street", "cat": "address-street-only", "at": [-91.3149, 40.86352], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "1122 Valley Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.1137, 40.81108], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1504 North 8th Street, Burlington", "cat": "address", "at": [-91.10515, 40.82374], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "317 south central avenue burlington ia 52601", "cat": "address-typed", "at": [-91.11297, 40.80472], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "12116 Dmc Hwy 99", "cat": "address-street-only", "at": [-91.10773, 40.85662], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "1021 North 8th Street, Apt 3, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.10618, 40.81887], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "2017 South 10th Street, Burlington", "cat": "address", "at": [-91.10889, 40.78773], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "7028 south gear avenue burlington ia 52601", "cat": "address-typed", "at": [-91.1706, 40.78242], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "419 North Northfield Street", "cat": "address-street-only", "at": [-91.16066, 41.01101], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "1015 West Agency Road, West Burlington, IA 52655, USA", "cat": "address-google", "at": [-91.16888, 40.81064], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "2633 South Main Street, Burlington", "cat": "address", "at": [-91.09893, 40.78342], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "2134 south 15th street burlington ia 52601", "cat": "address-typed", "at": [-91.11374, 40.78553], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1323 West Mt Pleasant Street", "cat": "address-street-only", "at": [-91.17243, 40.82568], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "1513 South Central Avenue, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.11006, 40.79226], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1102 South 3rd Street, Burlington", "cat": "address", "at": [-91.1009, 40.79852], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "315 south marshall street burlington ia 52601", "cat": "address-typed", "at": [-91.11664, 40.80686], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "201 South Garfield Avenue", "cat": "address-street-only", "at": [-91.11919, 40.80846], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "1304 North 6th Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.10292, 40.82134], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "11134 North Gear Avenue, Burlington", "cat": "address", "at": [-91.17488, 40.84255], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "11332 westwood hills drive burlington ia 52655", "cat": "address-typed", "at": [-91.21433, 40.84888], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "525 South 9th Street", "cat": "address-street-only", "at": [-91.11056, 40.80284], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "535 South 9th Street, Apt 1, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.11063, 40.80246], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "509 West Agency Road, West Burlington", "cat": "address", "at": [-91.16002, 40.80944], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1258 south main street burlington ia 52601", "cat": "address-typed", "at": [-91.09889, 40.79665], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "522 South Marshall Street", "cat": "address-street-only", "at": [-91.11626, 40.80373], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "1409 Orchard Meadow, Unit C, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.13486, 40.82264], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "905 South 13th Street, Burlington", "cat": "address", "at": [-91.11312, 40.79733], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "301 north washington street mediapolis ia 52637", "cat": "address-typed", "at": [-91.16781, 41.00972], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1513 South 13th Street", "cat": "address-street-only", "at": [-91.1124, 40.7925], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "1003 South 6th Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.10542, 40.79837], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1021 South Garfield Avenue, Burlington", "cat": "address", "at": [-91.11999, 40.79812], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "2207 south 13th street burlington ia 52601", "cat": "address-typed", "at": [-91.11221, 40.78475], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "405 South Gunnison Street", "cat": "address-street-only", "at": [-91.11776, 40.80611], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "905 South 9th Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.10895, 40.7984], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1005 South 10th Street, Burlington", "cat": "address", "at": [-91.10953, 40.79733], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1205 north central avenue burlington ia 52601", "cat": "address-typed", "at": [-91.10891, 40.8207], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "524 North Gertrude Street", "cat": "address-street-only", "at": [-91.12357, 40.81605], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "1800 South 12th Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.11072, 40.78998], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1213 North 8th Street, Burlington", "cat": "address", "at": [-91.10571, 40.82068], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "326 south harrison street mediapolis ia 52637", "cat": "address-typed", "at": [-91.16247, 41.0047], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "5472 Av C", "cat": "address-street-only", "at": [-91.11521, 40.75946], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "118 Summer Street, West Burlington, IA 52655, USA", "cat": "address-google", "at": [-91.16009, 40.82537], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "303 West Mt Pleasant Street, West Burlington", "cat": "address", "at": [-91.15961, 40.82575], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1312 north 8th street burlington ia 52601", "cat": "address-typed", "at": [-91.10518, 40.82164], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "901 South 14th Street", "cat": "address-street-only", "at": [-91.11422, 40.79712], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "611 West Van Weiss Boulevard, Apt 47, West Burlington, IA 52655, USA", "cat": "address-google", "at": [-91.16345, 40.81651], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "914 North 8th Street, Burlington", "cat": "address", "at": [-91.10608, 40.81735], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "213 north central avenue burlington ia 52601", "cat": "address-typed", "at": [-91.11204, 40.81123], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "820 South Plane Street", "cat": "address-street-only", "at": [-91.12455, 40.80078], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "10551 North Gear Avenue, Burlington, IA 52655, USA", "cat": "address-google", "at": [-91.17396, 40.83853], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "300 South Leebrick Street, Burlington", "cat": "address", "at": [-91.12017, 40.80752], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1201 south leebrick street burlington ia 52601", "cat": "address-typed", "at": [-91.12183, 40.79616], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "109 South 7th Street", "cat": "address-street-only", "at": [-91.10826, 40.80876], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "1328 North 6th Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.10301, 40.82218], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "236 South 9th Street, Burlington", "cat": "address", "at": [-91.11045, 40.80626], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "211 south gunnison street burlington ia 52601", "cat": "address-typed", "at": [-91.11775, 40.80804], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "601 Layne Drive", "cat": "address-street-only", "at": [-91.17468, 40.82087], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "816 Maple Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.11028, 40.80485], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "903 North 4th Street, Burlington", "cat": "address", "at": [-91.10205, 40.81642], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "800 north 3rd street burlington ia 52601", "cat": "address-typed", "at": [-91.10055, 40.81461], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1000 North Roosevelt Avenue", "cat": "address-street-only", "at": [-91.14043, 40.81883], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "421 South Marshall Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.11665, 40.80532], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "312 South Leebrick Street, Burlington", "cat": "address", "at": [-91.12008, 40.80719], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "601 north 6th street burlington ia 52601", "cat": "address-typed", "at": [-91.1057, 40.81361], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "10854 South Prairie Grove Road", "cat": "address-street-only", "at": [-91.2434, 40.83916], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "800 South Plane Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.12457, 40.80147], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1509 Orchard Meadow, Burlington", "cat": "address", "at": [-91.13482, 40.82368], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "11502 north gear avenue burlington ia 52601", "cat": "address-typed", "at": [-91.1741, 40.84893], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "11912 Dmc Hwy 99", "cat": "address-street-only", "at": [-91.10799, 40.85311], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "626 South Gunnison Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.11705, 40.80261], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1004 South Starr Avenue, Burlington", "cat": "address", "at": [-91.12283, 40.79831], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "620 north 7th street burlington ia 52601", "cat": "address-typed", "at": [-91.10596, 40.81403], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "111 North Andrew Street", "cat": "address-street-only", "at": [-91.16674, 41.00844], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "724 North Northfield Street, Mediapolis, IA 52637, USA", "cat": "address-google", "at": [-91.16019, 41.01378], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1411 North 8th Street, Burlington", "cat": "address", "at": [-91.10578, 40.82283], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "102 marietta street burlington ia 52601", "cat": "address-typed", "at": [-91.11383, 40.80967], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1700 South Central Avenue", "cat": "address-street-only", "at": [-91.10955, 40.79071], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "1135 South Starr Avenue, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.12365, 40.79622], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1816 South Central Avenue, Burlington", "cat": "address", "at": [-91.10948, 40.78957], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "203 south gear avenue west burlington ia 52655", "cat": "address-typed", "at": [-91.17046, 40.825], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "922 North 7th Street", "cat": "address-street-only", "at": [-91.10474, 40.81737], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "1009 South 6th Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.10527, 40.79815], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "535 South 9th Street, Burlington", "cat": "address", "at": [-91.1105, 40.8024], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "407 north 4th street burlington ia 52601", "cat": "address-typed", "at": [-91.10371, 40.81143], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "317 South 6th Street", "cat": "address-street-only", "at": [-91.10736, 40.80517], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "210 North Northfield Street, Mediapolis, IA 52637, USA", "cat": "address-google", "at": [-91.16019, 41.00911], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "116 North 5th Street, Burlington", "cat": "address", "at": [-91.10526, 40.80916], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "715 south main street burlington ia 52601", "cat": "address-typed", "at": [-91.10178, 40.80194], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "628 North Gear Avenue", "cat": "address-street-only", "at": [-91.17009, 40.83286], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "20064 Dmc Hwy 99, Mediapolis, IA 52637, USA", "cat": "address-google", "at": [-91.04169, 40.97242], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "302 West Oak Street, Danville", "cat": "address", "at": [-91.31732, 40.86743], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "301 wheeler street west burlington ia 52655", "cat": "address-typed", "at": [-91.15937, 40.82488], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1325 Angular Street", "cat": "address-street-only", "at": [-91.11787, 40.8015], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "14876 Washington Rd, Apt 90, Burlington, IA 52655, USA", "cat": "address-google", "at": [-91.21488, 40.84129], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "329 South Marshall Street, Burlington", "cat": "address", "at": [-91.11663, 40.80668], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "22608 dmc hwy 99 mediapolis ia 52646", "cat": "address-typed", "at": [-91.04016, 41.00921], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "509 West Agency Road", "cat": "address-street-only", "at": [-91.16198, 40.81011], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "2128 South Main Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.09829, 40.7872], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1021 North 5th Street, Burlington", "cat": "address", "at": [-91.10262, 40.81842], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "2105 south 12th street burlington ia 52601", "cat": "address-typed", "at": [-91.11106, 40.78695], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "312 South 4th Street", "cat": "address-street-only", "at": [-91.10436, 40.80541], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "420 South 7th Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.10791, 40.8041], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1504 South 10th Street, Burlington", "cat": "address", "at": [-91.10852, 40.79261], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "2424 south 3rd street burlington ia 52601", "cat": "address-typed", "at": [-91.09957, 40.78527], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "206 North Birch Street", "cat": "address-street-only", "at": [-91.31673, 40.86692], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "4522 West Avenue Road, Burlington, IA 52655, USA", "cat": "address-google", "at": [-91.1579, 40.80005], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "2120 South 15th Street, Burlington", "cat": "address", "at": [-91.11377, 40.78622], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1204 koestner street burlington ia 52601", "cat": "address-typed", "at": [-91.11135, 40.77476], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "2200 South 13th Street", "cat": "address-street-only", "at": [-91.1117, 40.78524], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "2114 West Mt Pleasant Street, West Burlington, IA 52655, USA", "cat": "address-google", "at": [-91.18134, 40.82669], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "602 West Mt Pleasant Street, West Burlington", "cat": "address", "at": [-91.16366, 40.82673], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "509 west agency road west burlington ia 52655", "cat": "address-typed", "at": [-91.16161, 40.80963], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1604 South Central Avenue", "cat": "address-street-only", "at": [-91.10961, 40.79179], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "2226 South 13th Street, Burlington, IA 52601, USA", "cat": "address-google", "at": [-91.11173, 40.78395], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "700 South 13th Street, Burlington", "cat": "address", "at": [-91.1135, 40.79921], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "608 south 12th street burlington ia 52601", "cat": "address-typed", "at": [-91.11324, 40.80112], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1900 South 16th Street", "cat": "address-street-only", "at": [-91.11472, 40.78907], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "416 South 1st Avenue, Danville, IA 52623, USA", "cat": "address-google", "at": [-91.31324, 40.86096], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "120 South Central Avenue, Burlington", "cat": "address", "at": [-91.11225, 40.80895], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "1608 south leebrick street burlington ia 52601", "cat": "address-typed", "at": [-91.12167, 40.79162], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines"}
+{"q": "701 East Pennington Street", "cat": "address-street-only", "at": [-91.14786, 40.82208], "km": 0.3, "src": "openaddresses-ia", "county": "Des Moines", "top": 5}
+{"q": "51462", "cat": "zip", "at": [-94.55651, 42.01442], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "50681", "cat": "zip", "at": [-92.00928, 42.77755], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "50651", "cat": "zip", "at": [-92.20165, 42.32457], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "52330", "cat": "zip", "at": [-91.50077, 42.35261], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "52619", "cat": "zip", "at": [-91.56517, 40.52014], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "50707", "cat": "zip", "at": [-92.28174, 42.47738], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "51463", "cat": "zip", "at": [-94.91265, 41.90742], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "51342", "cat": "zip", "at": [-94.73688, 43.24788], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "50863", "cat": "zip", "at": [-94.17573, 40.84778], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "51632", "cat": "zip", "at": [-95.04626, 40.74584], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "51572", "cat": "zip", "at": [-95.80776, 41.98441], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "50608", "cat": "zip", "at": [-92.96079, 42.58814], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "50670", "cat": "zip", "at": [-92.61591, 42.67764], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "51345", "cat": "zip", "at": [-95.43671, 43.42236], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "50025", "cat": "zip", "at": [-94.92037, 41.75624], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "50591", "cat": "zip", "at": [-94.05478, 42.67682], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "51101", "cat": "zip", "at": [-96.39418, 42.49369], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "50638", "cat": "zip", "at": [-92.79496, 42.35654], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "50162", "cat": "zip", "at": [-93.06288, 41.92831], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "50631", "cat": "zip", "at": [-92.30952, 42.88515], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "50312", "cat": "zip", "at": [-93.68125, 41.57825], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "51450", "cat": "zip", "at": [-95.02089, 42.31704], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "51354", "cat": "zip", "at": [-95.54327, 43.41235], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "50170", "cat": "zip", "at": [-93.11648, 41.53], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "51235", "cat": "zip", "at": [-96.21534, 43.29489], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "50029", "cat": "zip", "at": [-94.55593, 41.82896], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "51007", "cat": "zip", "at": [-96.18858, 42.40221], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "50006", "cat": "zip", "at": [-93.40199, 42.50847], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "50845", "cat": "zip", "at": [-94.35217, 40.8152], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "52211", "cat": "zip", "at": [-92.44975, 41.75389], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "52581", "cat": "zip", "at": [-93.06395, 40.80122], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "51046", "cat": "zip", "at": [-95.67802, 42.96183], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "52549", "cat": "zip", "at": [-92.94311, 40.61864], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "51022", "cat": "zip", "at": [-95.84726, 42.97818], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "50421", "cat": "zip", "at": [-93.623, 42.84284], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "52202", "cat": "zip", "at": [-91.63784, 42.15921], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "51460", "cat": "zip", "at": [-95.57103, 42.13242], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "52658", "cat": "zip", "at": [-91.22965, 40.6994], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "51029", "cat": "zip", "at": [-95.54138, 42.88548], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "52342", "cat": "zip", "at": [-92.55855, 42.0435], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "Irwin", "cat": "town-bare", "at": [-95.20678, 41.79013], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Irwin, IA", "cat": "town", "at": [-95.20678, 41.79013], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Battle Creek", "cat": "town-bare", "at": [-95.60001, 42.31702], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Battle Creek, IA", "cat": "town", "at": [-95.60001, 42.31702], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Promise City", "cat": "town-bare", "at": [-93.14835, 40.74765], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Promise City, IA", "cat": "town", "at": [-93.14835, 40.74765], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lincoln", "cat": "town-bare", "at": [-92.69233, 42.26272], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lincoln, IA", "cat": "town", "at": [-92.69233, 42.26272], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Webster", "cat": "town-bare", "at": [-92.17172, 41.43846], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Webster, IA", "cat": "town", "at": [-92.17172, 41.43846], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Marne", "cat": "town-bare", "at": [-95.1109, 41.44886], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Marne, IA", "cat": "town", "at": [-95.1109, 41.44886], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hillsboro", "cat": "town-bare", "at": [-91.71132, 40.83716], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hillsboro, IA", "cat": "town", "at": [-91.71132, 40.83716], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Oxford Junction", "cat": "town-bare", "at": [-90.95434, 41.98375], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Oxford Junction, IA", "cat": "town", "at": [-90.95434, 41.98375], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Avoca", "cat": "town-bare", "at": [-95.33726, 41.48282], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Avoca, IA", "cat": "town", "at": [-95.33726, 41.48282], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "New Virginia", "cat": "town-bare", "at": [-93.73107, 41.18176], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "New Virginia, IA", "cat": "town", "at": [-93.73107, 41.18176], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lakeside", "cat": "town-bare", "at": [-95.17743, 42.61737], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lakeside, IA", "cat": "town", "at": [-95.17743, 42.61737], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Craig", "cat": "town-bare", "at": [-96.30957, 42.89553], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Craig, IA", "cat": "town", "at": [-96.30957, 42.89553], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Carlisle", "cat": "town-bare", "at": [-93.48515, 41.518], "km": 2.22, "src": "census-place-gazetteer", "top": 5}
+{"q": "Carlisle, IA", "cat": "town", "at": [-93.48515, 41.518], "km": 2.22, "src": "census-place-gazetteer"}
+{"q": "Millersburg", "cat": "town-bare", "at": [-92.15936, 41.57335], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Millersburg, IA", "cat": "town", "at": [-92.15936, 41.57335], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Sioux Rapids", "cat": "town-bare", "at": [-95.14854, 42.89167], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Sioux Rapids, IA", "cat": "town", "at": [-95.14854, 42.89167], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Rolfe", "cat": "town-bare", "at": [-94.53185, 42.8132], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Rolfe, IA", "cat": "town", "at": [-94.53185, 42.8132], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Derby", "cat": "town-bare", "at": [-93.45652, 40.9303], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Derby, IA", "cat": "town", "at": [-93.45652, 40.9303], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hayesville", "cat": "town-bare", "at": [-92.24779, 41.2648], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hayesville, IA", "cat": "town", "at": [-92.24779, 41.2648], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Arcadia", "cat": "town-bare", "at": [-95.04323, 42.08619], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Arcadia, IA", "cat": "town", "at": [-95.04323, 42.08619], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Stacyville", "cat": "town-bare", "at": [-92.78397, 43.43922], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Stacyville, IA", "cat": "town", "at": [-92.78397, 43.43922], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lorimor", "cat": "town-bare", "at": [-94.05685, 41.12674], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lorimor, IA", "cat": "town", "at": [-94.05685, 41.12674], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Durango", "cat": "town-bare", "at": [-90.77536, 42.56196], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Durango, IA", "cat": "town", "at": [-90.77536, 42.56196], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "La Porte City", "cat": "town-bare", "at": [-92.19088, 42.31376], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "La Porte City, IA", "cat": "town", "at": [-92.19088, 42.31376], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Balltown", "cat": "town-bare", "at": [-90.8698, 42.63723], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Balltown, IA", "cat": "town", "at": [-90.8698, 42.63723], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Truro", "cat": "town-bare", "at": [-93.84671, 41.20979], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Truro, IA", "cat": "town", "at": [-93.84671, 41.20979], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Unionville", "cat": "town-bare", "at": [-92.69583, 40.81814], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Unionville, IA", "cat": "town", "at": [-92.69583, 40.81814], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Breda", "cat": "town-bare", "at": [-94.97501, 42.18397], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Breda, IA", "cat": "town", "at": [-94.97501, 42.18397], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Shellsburg", "cat": "town-bare", "at": [-91.87154, 42.09288], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Shellsburg, IA", "cat": "town", "at": [-91.87154, 42.09288], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Dysart", "cat": "town-bare", "at": [-92.30909, 42.17207], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Dysart, IA", "cat": "town", "at": [-92.30909, 42.17207], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Otho", "cat": "town-bare", "at": [-94.14938, 42.42221], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Otho, IA", "cat": "town", "at": [-94.14938, 42.42221], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "La Motte", "cat": "town-bare", "at": [-90.62329, 42.29564], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "La Motte, IA", "cat": "town", "at": [-90.62329, 42.29564], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Humboldt", "cat": "town-bare", "at": [-94.22502, 42.72293], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Humboldt, IA", "cat": "town", "at": [-94.22502, 42.72293], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Davenport", "cat": "town-bare", "at": [-90.60395, 41.55682], "km": 7.28, "src": "census-place-gazetteer", "top": 5}
+{"q": "Davenport, IA", "cat": "town", "at": [-90.60395, 41.55682], "km": 7.28, "src": "census-place-gazetteer"}
+{"q": "Williams", "cat": "town-bare", "at": [-93.54125, 42.48919], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Williams, IA", "cat": "town", "at": [-93.54125, 42.48919], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Goose Lake", "cat": "town-bare", "at": [-90.38183, 41.96764], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Goose Lake, IA", "cat": "town", "at": [-90.38183, 41.96764], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Curlew", "cat": "town-bare", "at": [-94.7378, 42.9797], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Curlew, IA", "cat": "town", "at": [-94.7378, 42.9797], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Garnavillo", "cat": "town-bare", "at": [-91.23624, 42.86669], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Garnavillo, IA", "cat": "town", "at": [-91.23624, 42.86669], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hartley", "cat": "town-bare", "at": [-95.47675, 43.17906], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hartley, IA", "cat": "town", "at": [-95.47675, 43.17906], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Garden Grove", "cat": "town-bare", "at": [-93.60688, 40.82672], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Garden Grove, IA", "cat": "town", "at": [-93.60688, 40.82672], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Arion", "cat": "town-bare", "at": [-95.46235, 41.94776], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Arion, IA", "cat": "town", "at": [-95.46235, 41.94776], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Waukee", "cat": "town-bare", "at": [-93.88282, 41.59048], "km": 4.25, "src": "census-place-gazetteer", "top": 5}
+{"q": "Waukee, IA", "cat": "town", "at": [-93.88282, 41.59048], "km": 4.25, "src": "census-place-gazetteer"}
+{"q": "Peterson", "cat": "town-bare", "at": [-95.34312, 42.91732], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Peterson, IA", "cat": "town", "at": [-95.34312, 42.91732], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Victor", "cat": "town-bare", "at": [-92.29485, 41.7306], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Victor, IA", "cat": "town", "at": [-92.29485, 41.7306], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Modale", "cat": "town-bare", "at": [-96.01208, 41.61823], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Modale, IA", "cat": "town", "at": [-96.01208, 41.61823], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Williamsburg", "cat": "town-bare", "at": [-92.01325, 41.66888], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Williamsburg, IA", "cat": "town", "at": [-92.01325, 41.66888], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Woolstock", "cat": "town-bare", "at": [-93.84313, 42.56478], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Woolstock, IA", "cat": "town", "at": [-93.84313, 42.56478], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hanlontown", "cat": "town-bare", "at": [-93.37891, 43.28093], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hanlontown, IA", "cat": "town", "at": [-93.37891, 43.28093], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Churdan", "cat": "town-bare", "at": [-94.47786, 42.15407], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Churdan, IA", "cat": "town", "at": [-94.47786, 42.15407], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Portsmouth", "cat": "town-bare", "at": [-95.51949, 41.6503], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Portsmouth, IA", "cat": "town", "at": [-95.51949, 41.6503], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Colesburg", "cat": "town-bare", "at": [-91.20112, 42.63876], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Colesburg, IA", "cat": "town", "at": [-91.20112, 42.63876], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Redding", "cat": "town-bare", "at": [-94.38195, 40.60543], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Redding, IA", "cat": "town", "at": [-94.38195, 40.60543], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "North Buena Vista", "cat": "town-bare", "at": [-90.96126, 42.67271], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "North Buena Vista, IA", "cat": "town", "at": [-90.96126, 42.67271], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Independence", "cat": "town-bare", "at": [-91.90315, 42.46219], "km": 2.23, "src": "census-place-gazetteer", "top": 5}
+{"q": "Independence, IA", "cat": "town", "at": [-91.90315, 42.46219], "km": 2.23, "src": "census-place-gazetteer"}
+{"q": "Duncombe", "cat": "town-bare", "at": [-93.99679, 42.46979], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Duncombe, IA", "cat": "town", "at": [-93.99679, 42.46979], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lamont", "cat": "town-bare", "at": [-91.64039, 42.59855], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lamont, IA", "cat": "town", "at": [-91.64039, 42.59855], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Zwingle", "cat": "town-bare", "at": [-90.68744, 42.29719], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Zwingle, IA", "cat": "town", "at": [-90.68744, 42.29719], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Spillville", "cat": "town-bare", "at": [-91.95221, 43.20284], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Spillville, IA", "cat": "town", "at": [-91.95221, 43.20284], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "New Hartford", "cat": "town-bare", "at": [-92.62139, 42.5682], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "New Hartford, IA", "cat": "town", "at": [-92.62139, 42.5682], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Boone", "cat": "town-bare", "at": [-93.87253, 42.04926], "km": 2.76, "src": "census-place-gazetteer", "top": 5}
+{"q": "Boone, IA", "cat": "town", "at": [-93.87253, 42.04926], "km": 2.76, "src": "census-place-gazetteer"}
+{"q": "Chillicothe", "cat": "town-bare", "at": [-92.52967, 41.08594], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Chillicothe, IA", "cat": "town", "at": [-92.52967, 41.08594], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Cumming", "cat": "town-bare", "at": [-93.76192, 41.48472], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cumming, IA", "cat": "town", "at": [-93.76192, 41.48472], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Elgin", "cat": "town-bare", "at": [-91.63537, 42.95542], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Elgin, IA", "cat": "town", "at": [-91.63537, 42.95542], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Union", "cat": "town-bare", "at": [-93.0625, 42.24353], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Union, IA", "cat": "town", "at": [-93.0625, 42.24353], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Beaman", "cat": "town-bare", "at": [-92.82157, 42.22011], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Beaman, IA", "cat": "town", "at": [-92.82157, 42.22011], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Letts", "cat": "town-bare", "at": [-91.23539, 41.33002], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Letts, IA", "cat": "town", "at": [-91.23539, 41.33002], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Dayton", "cat": "town-bare", "at": [-94.07111, 42.26221], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Dayton, IA", "cat": "town", "at": [-94.07111, 42.26221], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Wesley", "cat": "town-bare", "at": [-93.99289, 43.08911], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Wesley, IA", "cat": "town", "at": [-93.99289, 43.08911], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Prairie City", "cat": "town-bare", "at": [-93.23928, 41.59542], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Prairie City, IA", "cat": "town", "at": [-93.23928, 41.59542], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Odebolt", "cat": "town-bare", "at": [-95.25438, 42.31184], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Odebolt, IA", "cat": "town", "at": [-95.25438, 42.31184], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Webster City", "cat": "town-bare", "at": [-93.8182, 42.46242], "km": 2.75, "src": "census-place-gazetteer", "top": 5}
+{"q": "Webster City, IA", "cat": "town", "at": [-93.8182, 42.46242], "km": 2.75, "src": "census-place-gazetteer"}
+{"q": "Galt", "cat": "town-bare", "at": [-93.60462, 42.69354], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Galt, IA", "cat": "town", "at": [-93.60462, 42.69354], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Reasnor", "cat": "town-bare", "at": [-93.0229, 41.57885], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Reasnor, IA", "cat": "town", "at": [-93.0229, 41.57885], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Floyd", "cat": "town-bare", "at": [-92.73994, 43.12819], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Floyd, IA", "cat": "town", "at": [-92.73994, 43.12819], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Manchester", "cat": "town-bare", "at": [-91.45609, 42.48534], "km": 2.02, "src": "census-place-gazetteer", "top": 5}
+{"q": "Manchester, IA", "cat": "town", "at": [-91.45609, 42.48534], "km": 2.02, "src": "census-place-gazetteer"}
+{"q": "Badger", "cat": "town-bare", "at": [-94.1446, 42.61413], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Badger, IA", "cat": "town", "at": [-94.1446, 42.61413], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Macksburg", "cat": "town-bare", "at": [-94.18507, 41.2147], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Macksburg, IA", "cat": "town", "at": [-94.18507, 41.2147], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Jesup", "cat": "town-bare", "at": [-92.06599, 42.47451], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Jesup, IA", "cat": "town", "at": [-92.06599, 42.47451], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Iowa City", "cat": "town-bare", "at": [-91.53086, 41.65565], "km": 4.61, "src": "census-place-gazetteer", "top": 5}
+{"q": "Iowa City, IA", "cat": "town", "at": [-91.53086, 41.65565], "km": 4.61, "src": "census-place-gazetteer"}
+{"q": "Jolley", "cat": "town-bare", "at": [-94.71908, 42.47938], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Jolley, IA", "cat": "town", "at": [-94.71908, 42.47938], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Wallingford", "cat": "town-bare", "at": [-94.79218, 43.32028], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Wallingford, IA", "cat": "town", "at": [-94.79218, 43.32028], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "St. Benedict", "cat": "cdp-bare", "at": [-94.06095, 43.04401], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "St. Benedict, IA", "cat": "cdp", "at": [-94.06095, 43.04401], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Miller", "cat": "cdp-bare", "at": [-93.60765, 43.18637], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Miller, IA", "cat": "cdp", "at": [-93.60765, 43.18637], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Roseville", "cat": "cdp-bare", "at": [-92.80817, 43.02535], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Roseville, IA", "cat": "cdp", "at": [-92.80817, 43.02535], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Corley", "cat": "cdp-bare", "at": [-95.33056, 41.57772], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Corley, IA", "cat": "cdp", "at": [-95.33056, 41.57772], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Kent", "cat": "cdp-bare", "at": [-94.46113, 40.95363], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Kent, IA", "cat": "cdp", "at": [-94.46113, 40.95363], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Argyle", "cat": "cdp-bare", "at": [-91.5677, 40.53585], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Argyle, IA", "cat": "cdp", "at": [-91.5677, 40.53585], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Sun Valley Lake", "cat": "cdp-bare", "at": [-94.06749, 40.84918], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Sun Valley Lake, IA", "cat": "cdp", "at": [-94.06749, 40.84918], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Mount Union", "cat": "cdp-bare", "at": [-91.3914, 41.0577], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Mount Union, IA", "cat": "cdp", "at": [-91.3914, 41.0577], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hutchins", "cat": "cdp-bare", "at": [-93.88657, 43.08778], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hutchins, IA", "cat": "cdp", "at": [-93.88657, 43.08778], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Center Junction", "cat": "cdp-bare", "at": [-91.09034, 42.11413], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Center Junction, IA", "cat": "cdp", "at": [-91.09034, 42.11413], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Mineola", "cat": "cdp-bare", "at": [-95.69477, 41.14145], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Mineola, IA", "cat": "cdp", "at": [-95.69477, 41.14145], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Big Rock", "cat": "cdp-bare", "at": [-90.82653, 41.76908], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Big Rock, IA", "cat": "cdp", "at": [-90.82653, 41.76908], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Randalia", "cat": "cdp-bare", "at": [-91.88674, 42.86339], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Randalia, IA", "cat": "cdp", "at": [-91.88674, 42.86339], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Percival", "cat": "cdp-bare", "at": [-95.81327, 40.75127], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Percival, IA", "cat": "cdp", "at": [-95.81327, 40.75127], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Mooar", "cat": "cdp-bare", "at": [-91.44461, 40.43194], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Mooar, IA", "cat": "cdp", "at": [-91.44461, 40.43194], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Anderson", "cat": "cdp-bare", "at": [-95.60849, 40.79831], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Anderson, IA", "cat": "cdp", "at": [-95.60849, 40.79831], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Loveland", "cat": "cdp-bare", "at": [-95.89023, 41.49702], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Loveland, IA", "cat": "cdp", "at": [-95.89023, 41.49702], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "West Amana", "cat": "cdp-bare", "at": [-91.96554, 41.80846], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "West Amana, IA", "cat": "cdp", "at": [-91.96554, 41.80846], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Frytown", "cat": "cdp-bare", "at": [-91.73213, 41.57195], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Frytown, IA", "cat": "cdp", "at": [-91.73213, 41.57195], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Twin Lakes", "cat": "cdp-bare", "at": [-94.62976, 42.481], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Twin Lakes, IA", "cat": "cdp", "at": [-94.62976, 42.481], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Otranto", "cat": "cdp-bare", "at": [-92.98629, 43.46086], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Otranto, IA", "cat": "cdp", "at": [-92.98629, 43.46086], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Sandusky", "cat": "cdp-bare", "at": [-91.38936, 40.45392], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Sandusky, IA", "cat": "cdp", "at": [-91.38936, 40.45392], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Downey", "cat": "cdp-bare", "at": [-91.34726, 41.61196], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Downey, IA", "cat": "cdp", "at": [-91.34726, 41.61196], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Plainview", "cat": "cdp-bare", "at": [-90.7801, 41.66718], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Plainview, IA", "cat": "cdp", "at": [-90.7801, 41.66718], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Portland", "cat": "cdp-bare", "at": [-93.13748, 43.12262], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Portland, IA", "cat": "cdp", "at": [-93.13748, 43.12262], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Washburn", "cat": "cdp-bare", "at": [-92.26687, 42.41029], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Washburn, IA", "cat": "cdp", "at": [-92.26687, 42.41029], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Bradford", "cat": "cdp-bare", "at": [-93.25239, 42.63672], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bradford, IA", "cat": "cdp", "at": [-93.25239, 42.63672], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Argo", "cat": "cdp-bare", "at": [-90.43409, 41.62577], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Argo, IA", "cat": "cdp", "at": [-90.43409, 41.62577], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Sperry", "cat": "cdp-bare", "at": [-91.16191, 40.96254], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Sperry, IA", "cat": "cdp", "at": [-91.16191, 40.96254], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "East Amana", "cat": "cdp-bare", "at": [-91.85274, 41.80866], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "East Amana, IA", "cat": "cdp", "at": [-91.85274, 41.80866], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Fairport", "cat": "cdp-bare", "at": [-90.92408, 41.43968], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Fairport, IA", "cat": "cdp", "at": [-90.92408, 41.43968], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Augusta", "cat": "cdp-bare", "at": [-91.27723, 40.76176], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Augusta, IA", "cat": "cdp", "at": [-91.27723, 40.76176], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Conroy", "cat": "cdp-bare", "at": [-91.99853, 41.72661], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Conroy, IA", "cat": "cdp", "at": [-91.99853, 41.72661], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Wever", "cat": "cdp-bare", "at": [-91.2281, 40.70566], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Wever, IA", "cat": "cdp", "at": [-91.2281, 40.70566], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Moscow", "cat": "cdp-bare", "at": [-91.07431, 41.57066], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Moscow, IA", "cat": "cdp", "at": [-91.07431, 41.57066], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Yarmouth", "cat": "cdp-bare", "at": [-91.32207, 41.02451], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Yarmouth, IA", "cat": "cdp", "at": [-91.32207, 41.02451], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Stone City", "cat": "cdp-bare", "at": [-91.3502, 42.10543], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Stone City, IA", "cat": "cdp", "at": [-91.3502, 42.10543], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Garden City", "cat": "cdp-bare", "at": [-93.39538, 42.24552], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Garden City, IA", "cat": "cdp", "at": [-93.39538, 42.24552], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Burr Oak", "cat": "cdp-bare", "at": [-91.86193, 43.45798], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Burr Oak, IA", "cat": "cdp", "at": [-91.86193, 43.45798], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "High Amana", "cat": "cdp-bare", "at": [-91.94187, 41.80113], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "High Amana, IA", "cat": "cdp", "at": [-91.94187, 41.80113], "km": 2.0, "src": "census-place-gazetteer"}

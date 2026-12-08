@@ -262,6 +262,7 @@ export const EXAMPLES: Record<string, Example> = {
  * caption says it, lon, lat]. A state appears once its picture is in `assets/`.
  */
 const STATE_EXAMPLES: [string, string, string, number, number][] = [
+  ["ak", "University of Alaska Anchorage", "the University of Alaska Anchorage", -149.826, 61.19],
   ["al", "University of Alabama at Birmingham", "the University of Alabama at Birmingham", -86.8036, 33.5021],
   ["ar", "University of Arkansas", "the University of Arkansas", -94.1748, 36.0687],
   ["az", "Arizona State University", "Arizona State University", -111.934, 33.4242],
@@ -270,8 +271,9 @@ const STATE_EXAMPLES: [string, string, string, number, number][] = [
   ["dc", "Georgetown University", "Georgetown University", -77.0723, 38.9076],
   ["de", "University of Delaware", "the University of Delaware", -75.7527, 39.678],
   ["fl", "University of Florida", "the University of Florida", -82.3549, 29.6436],
-  ["ga", "Georgia Institute of Technology", "Georgia Institute of Technology", -84.3963, 33.7756],
-  ["ia", "University of Iowa", "the University of Iowa", -91.5361, 41.6611],
+  ["ga", "Georgia Tech", "Georgia Tech", -84.4031, 33.7708],
+  ["hi", "University of Hawai\u02bbi at M\u0101noa", "the University of Hawai\u02bbi at M\u0101noa", -157.818, 21.298],
+  ["ia", "University of Iowa", "the University of Iowa", -91.541, 41.6309],
   ["id", "Boise State University", "Boise State University", -116.2029, 43.6036],
   ["il", "The University of Chicago", "the University of Chicago", -87.5959, 41.7905],
   ["in", "Indiana University Bloomington", "Indiana University Bloomington", -86.5264, 39.1682],
@@ -280,10 +282,10 @@ const STATE_EXAMPLES: [string, string, string, number, number][] = [
   ["la", "Tulane University", "Tulane University", -90.1207, 29.9403],
   ["ma", "Harvard University", "Harvard University", -71.1167, 42.377],
   ["md", "Johns Hopkins University", "Johns Hopkins University", -76.6205, 39.3299],
-  ["me", "Bowdoin College", "Bowdoin College", -69.9632, 43.9077],
+  ["me", "University of Southern Maine Portland Campus", "the University of Southern Maine in Portland", -70.2757, 43.6621],
   ["mi", "University of Michigan", "the University of Michigan", -83.7382, 42.278],
-  ["mn", "University of Minnesota", "the University of Minnesota", -93.2277, 44.974],
-  ["mo", "Washington University in St. Louis", "Washington University in St. Louis", -90.3108, 38.6488],
+  ["mn", "Augsburg University", "Augsburg University", -93.2413, 44.9662],
+  ["mo", "Saint Louis University", "Saint Louis University", -90.2338, 38.6366],
   ["ms", "University of Mississippi", "the University of Mississippi", -89.5384, 34.3647],
   ["mt", "University of Montana", "the University of Montana", -113.9847, 46.8619],
   ["nd", "North Dakota State University", "North Dakota State University", -96.801, 46.8978],

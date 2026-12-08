@@ -1,0 +1,880 @@
+{"q": "689 340th St, Morrill, KS 66515, USA", "cat": "address-google", "at": [-95.67509, 40.00005], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "310 Hatfield Rd, Hiawatha", "cat": "address", "at": [-95.53135, 39.86646], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "110 s 12th st hiawatha ks 66434", "cat": "address-typed", "at": [-95.54625, 39.85187], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "835 K 20 Hwy", "cat": "address-street-only", "at": [-95.65117, 39.66676], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "376 240th St, Fairview, KS 66425, USA", "cat": "address-google", "at": [-95.73868, 39.85868], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "437 2nd St, Hiawatha", "cat": "address", "at": [-95.50402, 39.72428], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "731 130th st horton ks 66439", "cat": "address-typed", "at": [-95.67026, 39.69593], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2667 Kingfisher Rd", "cat": "address-street-only", "at": [-95.54661, 39.89481], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "121 S West St, Powhattan, KS 66527, USA", "cat": "address-google", "at": [-95.63528, 39.76072], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1147 113th Dr, Horton", "cat": "address", "at": [-95.64057, 39.6737], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "211 n main st fairview ks 66425", "cat": "address-typed", "at": [-95.73009, 39.8425], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "508 Utah St", "cat": "address-street-only", "at": [-95.53472, 39.85207], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "1101 E 8th St, Horton, KS 66439, USA", "cat": "address-google", "at": [-95.50975, 39.65874], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1419 Golden Eagle Rd, Horton", "cat": "address", "at": [-95.65048, 39.71373], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "608 n 7th st hiawatha ks 66434", "cat": "address-typed", "at": [-95.53804, 39.85872], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1567 260th St", "cat": "address-street-only", "at": [-95.51463, 39.88471], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "390 290th St, Morrill, KS 66515, USA", "cat": "address-google", "at": [-95.73302, 39.92899], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1061 Falcon Rd, Horton", "cat": "address", "at": [-95.67719, 39.66235], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2101 260th st robinson ks 66532", "cat": "address-typed", "at": [-95.415, 39.88538], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1505 Sunflower Rd", "cat": "address-street-only", "at": [-95.37783, 39.72662], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "710 N 7th St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.53799, 39.85991], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "105 S 12th St, Hiawatha", "cat": "address", "at": [-95.54558, 39.85248], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "102 w 4th st hiawatha ks 66434", "cat": "address-typed", "at": [-95.5655, 39.97868], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "202 Mitchell Ave", "cat": "address-street-only", "at": [-95.40959, 39.8169], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "1114 Kansas Ave, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.5457, 39.8582], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "96 Virginia St, Morrill", "cat": "address", "at": [-95.6997, 39.9296], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "601 oregon st hiawatha ks 66434", "cat": "address-typed", "at": [-95.53647, 39.85238], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2155 Barada Dr", "cat": "address-street-only", "at": [-95.40419, 39.98542], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "115 Iowa St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.52847, 39.84847], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "108 Mohawk Ave, Hiawatha", "cat": "address", "at": [-95.52826, 39.84505], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "845 142nd st horton ks 66439", "cat": "address-typed", "at": [-95.64924, 39.71359], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "911 Miami St", "cat": "address-street-only", "at": [-95.54186, 39.8558], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "1502 Kingfisher Rd, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.54583, 39.72543], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "107 S Green St, Morrill", "cat": "address", "at": [-95.69141, 39.92802], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1373 240th st hiawatha ks 66434", "cat": "address-typed", "at": [-95.5502, 39.85575], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "809 Delaware St", "cat": "address-street-only", "at": [-95.54002, 39.85383], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "801 Oregon St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.53929, 39.85255], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2298 Foxtail Rd, Fairview", "cat": "address", "at": [-95.65781, 39.8411], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "502 delaware st hiawatha ks 66434", "cat": "address-typed", "at": [-95.53423, 39.85422], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1427 K 20 Hwy", "cat": "address-street-only", "at": [-95.53977, 39.6671], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "1211 S 1st St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.52639, 39.83808], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "201 Sioux Ave, Hiawatha", "cat": "address", "at": [-95.52902, 39.84539], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "406 utah st hiawatha ks 66434", "cat": "address-typed", "at": [-95.53285, 39.85207], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "126 170th St", "cat": "address-street-only", "at": [-95.78051, 39.75674], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "202 Navajo Ave, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.52904, 39.862], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "209 S 7th St, Hiawatha", "cat": "address", "at": [-95.53697, 39.851], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "905 elliot st morrill ks 66515", "cat": "address-typed", "at": [-95.69041, 39.92978], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1545 Foxtail Rd", "cat": "address-street-only", "at": [-95.65803, 39.73209], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "2404 Mulberry Rd, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.48926, 39.85665], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "613 S 1st St, Hiawatha", "cat": "address", "at": [-95.52659, 39.84693], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "314 w 1st st fairview ks 66425", "cat": "address-typed", "at": [-95.72779, 39.84151], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "407 Navajo Ave", "cat": "address-street-only", "at": [-95.53312, 39.8616], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "204 Kickapoo St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.52934, 39.85096], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "205 N 8th St, Hiawatha", "cat": "address", "at": [-95.53888, 39.85442], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1081/2 n 8th st hiawatha ks 66434", "cat": "address-typed", "at": [-95.53935, 39.85354], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "110 Shawnee St", "cat": "address-street-only", "at": [-95.52814, 39.85525], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "904 N 1st St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.52772, 39.86134], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "141 Main St, Everest", "cat": "address", "at": [-95.42068, 39.6771], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "520 pawnee ave hiawatha ks 66434", "cat": "address-typed", "at": [-95.53557, 39.86121], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2146 260th St", "cat": "address-street-only", "at": [-95.4068, 39.88732], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "205 N 1st St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.52665, 39.85439], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1004 Shawnee St, Hiawatha", "cat": "address", "at": [-95.54328, 39.85523], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "307 n railroad st hiawatha ks 66434", "cat": "address-typed", "at": [-95.56278, 39.97805], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "503 Elliot St", "cat": "address-street-only", "at": [-95.69479, 39.92981], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "853 160th St, Powhattan, KS 66527, USA", "cat": "address-google", "at": [-95.64912, 39.73956], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "805 Shawnee St, Hiawatha", "cat": "address", "at": [-95.53965, 39.85483], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "216 front st hamlin ks 66434", "cat": "address-typed", "at": [-95.6273, 39.9147], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2101 Linden Rd", "cat": "address-street-only", "at": [-95.53705, 39.81282], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "810 Delaware St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.54019, 39.85422], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2472 Bittersweet Rd, Fairview", "cat": "address", "at": [-95.75147, 39.86654], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1259 170th st hiawatha ks 66434", "cat": "address-typed", "at": [-95.572, 39.75387], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "392 140th St", "cat": "address-street-only", "at": [-95.73286, 39.71144], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "1363 Sunflower Rd, Everest, KS 66424, USA", "cat": "address-google", "at": [-95.37781, 39.70565], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1830 Kestrel Rd, Hiawatha", "cat": "address", "at": [-95.56369, 39.77322], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "210 n 6th st hiawatha ks 66434", "cat": "address-typed", "at": [-95.5359, 39.85475], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1689 310th St", "cat": "address-street-only", "at": [-95.49187, 39.95725], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "1543 190th St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.51787, 39.78319], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "210 S 6th St, Hiawatha", "cat": "address", "at": [-95.53593, 39.851], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2604 coyote rd morrill ks 66515", "cat": "address-typed", "at": [-95.7132, 39.88519], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "605 Ottawa Ave", "cat": "address-street-only", "at": [-95.52553, 39.85805], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "909 Elliot St, Morrill, KS 66515, USA", "cat": "address-google", "at": [-95.69011, 39.92963], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "529 S 8th St, Everest", "cat": "address", "at": [-95.4286, 39.67688], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1312 sklae dr white cloud ks 66094", "cat": "address-typed", "at": [-95.40294, 39.98258], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "401 Iowa St", "cat": "address-street-only", "at": [-95.53231, 39.84846], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "701 N 6th St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.53622, 39.85927], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "698 210th St, Fairview", "cat": "address", "at": [-95.67689, 39.81285], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1034 285th st hiawatha ks 66434", "cat": "address-typed", "at": [-95.61439, 39.9214], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "406 Mohave St", "cat": "address-street-only", "at": [-95.53279, 39.84675], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "507 Pawnee Ave, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.53442, 39.86073], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "508 Golden Gate St, Robinson", "cat": "address", "at": [-95.41245, 39.82032], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2165 robidoux dr white cloud ks 66094", "cat": "address-typed", "at": [-95.4018, 39.98355], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "756 210th St", "cat": "address-street-only", "at": [-95.66639, 39.81564], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "112 Kickapoo St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.52835, 39.85095], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "206 N 3rd St, Hiawatha", "cat": "address", "at": [-95.53068, 39.85461], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "3327 starling rd white cloud ks 66094", "cat": "address-typed", "at": [-95.39199, 39.99092], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "105 Hiawatha Ave", "cat": "address-street-only", "at": [-95.5279, 39.85687], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "604 Miami St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.53618, 39.85623], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "600 Kickapoo St, Hiawatha", "cat": "address", "at": [-95.53593, 39.85093], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "308 hudson st hiawatha ks 66434", "cat": "address-typed", "at": [-95.50683, 39.72326], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2101 Us 75 Hwy", "cat": "address-street-only", "at": [-95.72964, 39.81258], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "1861 Hazelnut Rd, Powhattan, KS 66527, USA", "cat": "address-google", "at": [-95.62107, 39.77782], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1262 250th St, Hiawatha", "cat": "address", "at": [-95.57122, 39.87135], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "611 n 2nd st hiawatha ks 66434", "cat": "address-typed", "at": [-95.52843, 39.85885], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "601 Main St", "cat": "address-street-only", "at": [-95.42601, 39.67708], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "551 270th St, Morrill, KS 66515, USA", "cat": "address-google", "at": [-95.70384, 39.88975], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "606 E Miami St, Hiawatha", "cat": "address", "at": [-95.51452, 39.85692], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "108 n 8th st hiawatha ks 66434", "cat": "address-typed", "at": [-95.53934, 39.85363], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "709 Miami St", "cat": "address-street-only", "at": [-95.53842, 39.85581], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "2368 Goldfinch Rd, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.63871, 39.85148], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "102 Virginia St, Morrill", "cat": "address", "at": [-95.69941, 39.92946], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "200 oregon st hiawatha ks 66434", "cat": "address-typed", "at": [-95.52898, 39.85313], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1654 320th St", "cat": "address-street-only", "at": [-95.49833, 39.97313], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "2260 Us 73 Hwy, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.52652, 39.83554], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "675 117th St, Horton", "cat": "address", "at": [-95.68117, 39.67863], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1317 sklae dr white cloud ks 66094", "cat": "address-typed", "at": [-95.40167, 39.98272], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "204 Utah St", "cat": "address-street-only", "at": [-95.52948, 39.85243], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "506 S 3rd St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.53108, 39.84812], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "509 Kansas Ave, Hiawatha", "cat": "address", "at": [-95.53479, 39.85788], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2921 mallard rd hiawatha ks 66434", "cat": "address-typed", "at": [-95.5088, 39.9316], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "411 Mohave St", "cat": "address-street-only", "at": [-95.53321, 39.84618], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "315 W 1st St, Fairview, KS 66425, USA", "cat": "address-google", "at": [-95.72764, 39.84093], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "104 N 3rd St, Hiawatha", "cat": "address", "at": [-95.53069, 39.85336], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "203 cottonwood ave morrill ks 66515", "cat": "address-typed", "at": [-95.69025, 39.92756], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1110 Delaware St", "cat": "address-street-only", "at": [-95.54536, 39.85422], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "110 S Fanning St, Morrill, KS 66515, USA", "cat": "address-google", "at": [-95.69435, 39.92759], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "910 K 20 Hwy, Horton", "cat": "address", "at": [-95.63732, 39.66857], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1128 bittersweet rd netawaka ks 66516", "cat": "address-typed", "at": [-95.75073, 39.67179], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "104 Pine St", "cat": "address-street-only", "at": [-95.42044, 39.67571], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "209 Utah St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.52945, 39.85138], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1097 Mallard Rd, Horton", "cat": "address", "at": [-95.50869, 39.66702], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "301 e 3rd st horton ks 66439", "cat": "address-typed", "at": [-95.52443, 39.65465], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "113 W 1st St", "cat": "address-street-only", "at": [-95.72433, 39.84085], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "3289 Us 73 Hwy, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.59004, 39.98532], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "106 Delaware St, Hiawatha", "cat": "address", "at": [-95.52796, 39.85419], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "524 oregon st hiawatha ks 66434", "cat": "address-typed", "at": [-95.53508, 39.85311], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1091/2 S 6th St", "cat": "address-street-only", "at": [-95.53521, 39.85249], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "704 Miami St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.53806, 39.85624], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1279 Fern Rd, Horton", "cat": "address", "at": [-95.67051, 39.69405], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "510 iowa st hiawatha ks 66434", "cat": "address-typed", "at": [-95.53496, 39.84888], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "808 Miami St", "cat": "address-street-only", "at": [-95.54009, 39.8562], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "700 N 9th St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.54095, 39.85948], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1449 140th St, Horton", "cat": "address", "at": [-95.53748, 39.70694], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "403 s morrill ave hiawatha ks 66434", "cat": "address-typed", "at": [-95.52455, 39.85013], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "116 Temple St", "cat": "address-street-only", "at": [-95.41024, 39.81182], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "2105 Oregon St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.56071, 39.84902], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "110 N Sycamore St, Fairview", "cat": "address", "at": [-95.72506, 39.84152], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "730 330th st morrill ks 66515", "cat": "address-typed", "at": [-95.66816, 39.98666], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1327 Golden Eagle Rd", "cat": "address-street-only", "at": [-95.65337, 39.70072], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "611 Cherokee Ave, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.53754, 39.85887], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "641 130th St, Powhattan", "cat": "address", "at": [-95.68688, 39.69581], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1976 bittersweet rd fairview ks 66425", "cat": "address-typed", "at": [-95.75172, 39.79472], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "312 W Commercial St", "cat": "address-street-only", "at": [-95.72724, 39.84043], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "609 Miami St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.53652, 39.85581], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1312 S Old 75 Hwy, Sabetha", "cat": "address", "at": [-95.78782, 39.89219], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1394 acorn rd wetmore ks 66550", "cat": "address-typed", "at": [-95.78814, 39.71049], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1749 Willow Rd", "cat": "address-street-only", "at": [-95.34011, 39.76146], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "111 N 1st St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.52678, 39.85381], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "113 S 6th St, Hiawatha", "cat": "address", "at": [-95.53523, 39.8524], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1080 300th st hiawatha ks 66434", "cat": "address-typed", "at": [-95.60547, 39.94331], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "725 Oregon St", "cat": "address-street-only", "at": [-95.53869, 39.85265], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "402 Hanson St, Morrill, KS 66515, USA", "cat": "address-google", "at": [-95.69598, 39.93101], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "718 150th St, Powhattan", "cat": "address", "at": [-95.67311, 39.72505], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "316 s high st fairview ks 66425", "cat": "address-typed", "at": [-95.7234, 39.83841], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "441 S 7th St", "cat": "address-street-only", "at": [-95.42736, 39.67611], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "1457 Kingfisher Rd, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.54644, 39.71911], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2144 215th St, Robinson", "cat": "address", "at": [-95.40696, 39.82018], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2774 prairie rd hiawatha ks 66434", "cat": "address-typed", "at": [-95.43376, 39.91028], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "204 N Market St", "cat": "address-street-only", "at": [-95.56499, 39.97702], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "839 180th St, Powhattan, KS 66527, USA", "cat": "address-google", "at": [-95.6507, 39.76844], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "200 Cheyenne Ave, Hiawatha", "cat": "address", "at": [-95.52901, 39.86035], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "100 n main st morrill ks 66515", "cat": "address-typed", "at": [-95.69291, 39.92853], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "540 S 7th St", "cat": "address-street-only", "at": [-95.537, 39.84574], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "1800 Iowa St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.55563, 39.84916], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2484 140th St, Everest", "cat": "address", "at": [-95.34317, 39.71153], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "600 s 1st st hiawatha ks 66434", "cat": "address-typed", "at": [-95.52754, 39.84763], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "817 Main St", "cat": "address-street-only", "at": [-95.42876, 39.67709], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "604 Virginia St, Morrill, KS 66515, USA", "cat": "address-google", "at": [-95.69338, 39.92941], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "311 S 7th St, Hiawatha", "cat": "address", "at": [-95.53708, 39.84992], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1095 k 20 hwy horton ks 66439", "cat": "address-typed", "at": [-95.60243, 39.66699], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "202 S 12th St", "cat": "address-street-only", "at": [-95.54609, 39.85125], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "1113 Golden Eagle Rd, Horton, KS 66439, USA", "cat": "address-google", "at": [-95.64295, 39.66949], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "211 Miami St, Hiawatha", "cat": "address", "at": [-95.52985, 39.85579], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "211 utah st hiawatha ks 66434", "cat": "address-typed", "at": [-95.52969, 39.85153], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "307 Golden Gate St", "cat": "address-street-only", "at": [-95.41287, 39.81847], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "702 Kansas Ave, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.53828, 39.85829], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "114 N Main St, Fairview", "cat": "address", "at": [-95.72937, 39.84202], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2082 mulberry rd hiawatha ks 66434", "cat": "address-typed", "at": [-95.48946, 39.81011], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "212 Temple St", "cat": "address-street-only", "at": [-95.41022, 39.8104], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "412 Parsons St, Robinson, KS 66532, USA", "cat": "address-google", "at": [-95.4102, 39.8197], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1011 Iowa St, Hiawatha", "cat": "address", "at": [-95.54357, 39.84845], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1398 mulberry rd hiawatha ks 66434", "cat": "address-typed", "at": [-95.48961, 39.70986], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1104 Oregon St", "cat": "address-street-only", "at": [-95.54488, 39.8532], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "2474 Linden Rd, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.53593, 39.86663], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "729 N 6th St, Everest", "cat": "address", "at": [-95.42622, 39.67881], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1221 330th st hiawatha ks 66434", "cat": "address-typed", "at": [-95.57968, 39.98592], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "115 W 1st St", "cat": "address-street-only", "at": [-95.72482, 39.84099], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "2550 Acorn Rd, Sabetha, KS 66534, USA", "cat": "address-google", "at": [-95.78766, 39.87773], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1454 Mallard Rd, Hiawatha", "cat": "address", "at": [-95.50805, 39.71854], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "311 n fanning st morrill ks 66515", "cat": "address-typed", "at": [-95.69367, 39.93018], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "805 Hiawatha Ave", "cat": "address-street-only", "at": [-95.53964, 39.8569], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "123 Parsons St, Robinson, KS 66532, USA", "cat": "address-google", "at": [-95.41065, 39.8164], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "310 S 7th St, Hiawatha", "cat": "address", "at": [-95.53762, 39.84992], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "515 cheyenne ave hiawatha ks 66434", "cat": "address-typed", "at": [-95.53511, 39.85979], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "201 Sioux Ave", "cat": "address-street-only", "at": [-95.52944, 39.8455], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "1126 160th St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.59658, 39.74032], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2016 E Us 73 Hwy, Everest", "cat": "address", "at": [-95.43117, 39.66742], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1365 willow rd denton ks 66017", "cat": "address-typed", "at": [-95.34012, 39.70599], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "312 W 2nd St", "cat": "address-street-only", "at": [-95.72773, 39.84246], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "7111/2 Oregon St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.53812, 39.85269], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2979 Kingfisher Rd, Hiawatha", "cat": "address", "at": [-95.54658, 39.93943], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "101 n 1st st hiawatha ks 66434", "cat": "address-typed", "at": [-95.52676, 39.85325], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2637 Us 73 Hwy", "cat": "address-street-only", "at": [-95.52815, 39.89011], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "1000 Oregon St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.54292, 39.85323], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "826 K 20 Hwy, Horton", "cat": "address", "at": [-95.65351, 39.66818], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1010 kickapoo st hiawatha ks 66434", "cat": "address-typed", "at": [-95.5437, 39.85094], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "606 N 3rd St", "cat": "address-street-only", "at": [-95.53065, 39.85867], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "1511 120th St, Horton, KS 66439, USA", "cat": "address-google", "at": [-95.52517, 39.68136], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "411 Pawnee Ave, Hiawatha", "cat": "address", "at": [-95.53289, 39.86066], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "301 osage ave hiawatha ks 66434", "cat": "address-typed", "at": [-95.53101, 39.84678], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1010 Pottawatomie St", "cat": "address-street-only", "at": [-95.54362, 39.84989], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "1148 Us 36 Hwy, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.59253, 39.84886], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2454 Bittersweet Rd, Sabetha", "cat": "address", "at": [-95.75105, 39.86319], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "302 roxanna st morrill ks 66515", "cat": "address-typed", "at": [-95.69695, 39.92867], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "101 S 6th St", "cat": "address-street-only", "at": [-95.53528, 39.85273], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "711 Utah St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.53841, 39.85155], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "868 190th St, Powhattan", "cat": "address", "at": [-95.64526, 39.78396], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "200 kansas ave hiawatha ks 66434", "cat": "address-typed", "at": [-95.529, 39.85821], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1112 Maple Ct", "cat": "address-street-only", "at": [-95.43172, 39.67804], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "2141 160th St, Everest, KS 66424, USA", "cat": "address-google", "at": [-95.40756, 39.74009], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1407 Goldfinch Rd, Horton", "cat": "address", "at": [-95.63989, 39.71247], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "709 locust st everest ks 66424", "cat": "address-typed", "at": [-95.42741, 39.67898], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2343 322nd St", "cat": "address-street-only", "at": [-95.36868, 39.97485], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "109 N Main St, Morrill, KS 66515, USA", "cat": "address-google", "at": [-95.69268, 39.9291], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "804 Main St, Everest", "cat": "address", "at": [-95.42847, 39.67748], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2639 us 73 hwy hiawatha ks 66434", "cat": "address-typed", "at": [-95.52788, 39.89075], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1902 Prairie Rd", "cat": "address-street-only", "at": [-95.4336, 39.78446], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "628 Main St, Everest, KS 66424, USA", "cat": "address-google", "at": [-95.42656, 39.67749], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "400 Delaware St, Hiawatha", "cat": "address", "at": [-95.53235, 39.85424], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2382 mallard rd hiawatha ks 66434", "cat": "address-typed", "at": [-95.5078, 39.85383], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "110 N 2nd St", "cat": "address-street-only", "at": [-95.52908, 39.85373], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "3102 Hazelnut Rd, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.62036, 39.9576], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2887 Dewberry Rd, Morrill", "cat": "address", "at": [-95.69497, 39.92661], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2157 iowa dr white cloud ks 66094", "cat": "address-typed", "at": [-95.4045, 39.98635], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2161 Robidoux Dr", "cat": "address-street-only", "at": [-95.40335, 39.98349], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "9 E Main St, Sabetha, KS 66534, USA", "cat": "address-google", "at": [-95.78617, 39.9012], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "712 Kickapoo St, Hiawatha", "cat": "address", "at": [-95.5387, 39.85095], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "3311 thrasher rd white cloud ks 66094", "cat": "address-typed", "at": [-95.36961, 39.9888], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "606 N 2nd St", "cat": "address-street-only", "at": [-95.52902, 39.85878], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "662 170th St, Powhattan, KS 66527, USA", "cat": "address-google", "at": [-95.68373, 39.75448], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1310 Antelope Rd, Netawaka", "cat": "address", "at": [-95.76905, 39.69786], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "410 e iowa st hiawatha ks 66434", "cat": "address-typed", "at": [-95.51819, 39.8494], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "415 Utah St", "cat": "address-street-only", "at": [-95.53362, 39.85161], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "1454 260th St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.53631, 39.88535], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "306 Cherokee Ave, Hiawatha", "cat": "address", "at": [-95.53117, 39.85928], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1922 kestrel rd hiawatha ks 66434", "cat": "address-typed", "at": [-95.56132, 39.78754], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2510 Us 73 Hwy", "cat": "address-street-only", "at": [-95.52677, 39.87239], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "119 E Iowa St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.52572, 39.84844], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2839 Foxtail Rd, Hiawatha", "cat": "address", "at": [-95.65891, 39.91961], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2906 timber rd robinson ks 66532", "cat": "address-typed", "at": [-95.35815, 39.93029], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "536 S 7th St", "cat": "address-street-only", "at": [-95.53673, 39.84611], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "609 Kansas Ave, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.53719, 39.8579], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2265 Linden Rd, Hiawatha", "cat": "address", "at": [-95.53734, 39.83605], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1286 us 75 hwy netawaka ks 66516", "cat": "address-typed", "at": [-95.72909, 39.6948], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2050 Coralberry Rd", "cat": "address-street-only", "at": [-95.72331, 39.80294], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "402 Oregon St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.53252, 39.85313], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "924 K 20 Hwy, Horton", "cat": "address", "at": [-95.63467, 39.66763], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1522 prairie rd everest ks 66424", "cat": "address-typed", "at": [-95.43386, 39.72897], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "205 Walnut St", "cat": "address-street-only", "at": [-95.69719, 39.92981], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "1003 Delaware St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.54276, 39.85374], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "700 Hiawatha Ave, Hiawatha", "cat": "address", "at": [-95.53808, 39.85737], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1982 200th st robinson ks 66532", "cat": "address-typed", "at": [-95.43694, 39.7987], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1101 Iowa St", "cat": "address-street-only", "at": [-95.54415, 39.84851], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "217 250th St, Sabetha, KS 66534, USA", "cat": "address-google", "at": [-95.76718, 39.87025], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2233 240th St, Robinson", "cat": "address", "at": [-95.39011, 39.85614], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2314 330th st white cloud ks 66094", "cat": "address-typed", "at": [-95.37466, 39.98777], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "405 Minnetare Ln", "cat": "address-street-only", "at": [-95.53258, 39.84525], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "2160 Coyote Rd, Fairview, KS 66425, USA", "cat": "address-google", "at": [-95.71336, 39.82102], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2054 Raven Rd, Robinson", "cat": "address", "at": [-95.41008, 39.80582], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1398 nighthawk rd hiawatha ks 66434", "cat": "address-typed", "at": [-95.47079, 39.71085], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2627 Us 73 Hwy", "cat": "address-street-only", "at": [-95.52798, 39.88882], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "311 Shawnee St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.53154, 39.85481], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "405 Miami St, Hiawatha", "cat": "address", "at": [-95.53263, 39.85581], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2097 horned owl rd hiawatha ks 66434", "cat": "address-typed", "at": [-95.60214, 39.81204], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "311 N 7th St", "cat": "address-street-only", "at": [-95.53695, 39.85578], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "1113 Falcon Rd, Horton, KS 66439, USA", "cat": "address-google", "at": [-95.67849, 39.66998], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "555 320th St, Morrill", "cat": "address", "at": [-95.70202, 39.97103], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "310 w maple st fairview ks 66425", "cat": "address-typed", "at": [-95.72709, 39.83933], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "304 State St", "cat": "address-street-only", "at": [-95.40916, 39.81837], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "606 Oregon St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.53616, 39.85322], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1214 Mulberry Rd, Horton", "cat": "address", "at": [-95.48923, 39.68423], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "511 pottawatomie st hiawatha ks 66434", "cat": "address-typed", "at": [-95.53496, 39.84951], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "416 S 3rd St", "cat": "address-street-only", "at": [-95.42193, 39.67578], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "1205 220th St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.58204, 39.82651], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1409 Goldfinch Rd, Horton", "cat": "address", "at": [-95.641, 39.71313], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "112 longfellow pl hiawatha ks 66434", "cat": "address-typed", "at": [-95.526, 39.85149], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "202 Cherokee Ave", "cat": "address-street-only", "at": [-95.52911, 39.85933], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "107 Shawnee St, Hiawatha, KS 66434, USA", "cat": "address-google", "at": [-95.52782, 39.85455], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "2278 Mallard Rd, Hiawatha", "cat": "address", "at": [-95.50791, 39.83814], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "1125 w 11th st horton ks 66439", "cat": "address-typed", "at": [-95.54268, 39.6631], "km": 0.3, "src": "openaddresses-ks", "county": "Brown"}
+{"q": "308 S 1st St", "cat": "address-street-only", "at": [-95.52746, 39.85012], "km": 0.3, "src": "openaddresses-ks", "county": "Brown", "top": 5}
+{"q": "2205 Cinder Ct, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.87724, 39.04536], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "45 45-Riley Manor Cir, Junction City", "cat": "address", "at": [-96.84269, 39.02356], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1912 old hwy 40 junction city ks 66441", "cat": "address-typed", "at": [-96.8644, 38.99854], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "6626 Old Milford Rd", "cat": "address-street-only", "at": [-96.88004, 39.09075], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "401 N Washington St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.8292, 39.02639], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1120 Clarks Creek Rd, Junction City", "cat": "address", "at": [-96.73663, 39.01942], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "4838 s k-57 hwy junction city ks 66441", "cat": "address-typed", "at": [-96.65951, 38.92105], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "206 Barry St", "cat": "address-street-only", "at": [-96.91354, 39.1731], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "112 S Hammons Dr, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.82248, 39.02382], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1212 Highland Dr, Junction City", "cat": "address", "at": [-96.84895, 39.01226], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "120 s bunker hill dr junction city ks 66441", "cat": "address-typed", "at": [-96.84655, 39.02244], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1028 Northwest Ave", "cat": "address-street-only", "at": [-96.84821, 39.03327], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "3299 W Lyon Creek Rd, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.9003, 38.90483], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "6625 Red Rd, Junction City", "cat": "address", "at": [-96.82339, 38.9407], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "421 w 4th st junction city ks 66441", "cat": "address-typed", "at": [-96.83633, 39.02585], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1210 Bel Air Dr", "cat": "address-street-only", "at": [-96.85498, 39.03614], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "120 Castle St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.79227, 39.03442], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1016 N Jefferson St, Junction City", "cat": "address", "at": [-96.83172, 39.03308], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "313 w spruce st junction city ks 66441", "cat": "address-typed", "at": [-96.83408, 39.01957], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1638 Olivia Dancing Tr", "cat": "address-street-only", "at": [-96.86139, 39.05027], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "11103 Quarry Rd, Milford, KS 66514, USA", "cat": "address-google", "at": [-96.86727, 39.13716], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "5516 Rifle Range Rd, Milford", "cat": "address", "at": [-96.86359, 39.07922], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "235 w 9th st junction city ks 66441", "cat": "address-typed", "at": [-96.83298, 39.03111], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "717 Kansa Ave", "cat": "address-street-only", "at": [-96.86411, 39.01655], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "2909 N K 57 Hwy, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.84683, 39.05638], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "514 W Elm St, Junction City", "cat": "address", "at": [-96.83794, 39.01803], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "515 w 12th st junction city ks 66441", "cat": "address-typed", "at": [-96.83792, 39.03426], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "409 Maple St", "cat": "address-street-only", "at": [-96.83579, 39.01187], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "405 W 12th St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.83568, 39.03426], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "708 Sagebrush Way, Junction City", "cat": "address", "at": [-96.86727, 39.01691], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "825 whitetail ct junction city ks 66441", "cat": "address-typed", "at": [-96.81691, 39.05195], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "2610 Kickapoo School R", "cat": "address-street-only", "at": [-96.87633, 38.89187], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "130 E Flint Hills Blvd, Lot 22, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.79531, 39.02911], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "115 W 18th St, Junction City", "cat": "address", "at": [-96.8303, 39.04136], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "206 barry st milford ks 66514", "cat": "address-typed", "at": [-96.91341, 39.17309], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1502 W 16th St", "cat": "address-street-only", "at": [-96.85406, 39.0398], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "1002 W 5th St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.84681, 39.02742], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "310 Robin Hood Dr, Junction City", "cat": "address", "at": [-96.871, 39.02058], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1307 w 9th st junction city ks 66441", "cat": "address-typed", "at": [-96.85425, 39.03147], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "3709 K-244 Hwy", "cat": "address-street-only", "at": [-96.8925, 39.05651], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "701 Tallgrass Dr, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.86889, 39.01645], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "218 W Chestnut St, Junction City", "cat": "address", "at": [-96.8323, 39.02222], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "826 n franklin st junction city ks 66441", "cat": "address-typed", "at": [-96.82827, 39.03088], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "826 Peggy St", "cat": "address-street-only", "at": [-96.79678, 39.03787], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "1532 Patriot Dr, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.86714, 39.03895], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "921 N Jefferson St, Junction City", "cat": "address", "at": [-96.83103, 39.03216], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "238 w 15th st junction city ks 66441", "cat": "address-typed", "at": [-96.83316, 39.03795], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "948 Grant Ave", "cat": "address-street-only", "at": [-96.81312, 39.05403], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "2525 Sutter Woods Ct, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.87814, 39.03244], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "613 Seitz Ct, Junction City", "cat": "address", "at": [-96.81637, 39.04848], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "232 green acres dr milford ks 66514", "cat": "address-typed", "at": [-96.90614, 39.17077], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "2625 Kathie Dr", "cat": "address-street-only", "at": [-96.87803, 39.00636], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "19590 Old Hwy 18, Manhattan, KS 66502, USA", "cat": "address-google", "at": [-96.58501, 39.03701], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1207 N Fair St, Junction City", "cat": "address", "at": [-96.85003, 39.03493], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "426 n webster st junction city ks 66441", "cat": "address-typed", "at": [-96.83941, 39.0269], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1125 N Jefferson St", "cat": "address-street-only", "at": [-96.83106, 39.03434], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "604 Country Club Ter, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.85306, 39.02818], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "2115 Ponca Ct, Junction City", "cat": "address", "at": [-96.86972, 39.02308], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "709 s milford lake rd junction city ks 66441", "cat": "address-typed", "at": [-96.94411, 39.01707], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1311 Country Club Ln", "cat": "address-street-only", "at": [-96.85268, 39.02767], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "129 W 5th St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.83085, 39.02697], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1805 Sutter Woods Rd, Junction City", "cat": "address", "at": [-96.87411, 39.03845], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "113 w home st junction city ks 66441", "cat": "address-typed", "at": [-96.83025, 39.04057], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "306 W 12th St", "cat": "address-street-only", "at": [-96.83411, 39.03488], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "1321 Summit St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.84478, 39.00914], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "709 Kansa Ave, Junction City", "cat": "address", "at": [-96.86389, 39.01668], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "948 grant ave junction city ks 66441", "cat": "address-typed", "at": [-96.81678, 39.05626], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "376 Michaels Ct", "cat": "address-street-only", "at": [-96.86177, 39.01959], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "616 N Washington St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.82985, 39.02884], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1455 Pearl Dr, Junction City", "cat": "address", "at": [-96.85586, 39.01248], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1317 fogarty dr junction city ks 66441", "cat": "address-typed", "at": [-96.85384, 39.03538], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "303 N Garfield St", "cat": "address-street-only", "at": [-96.84465, 39.02551], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "211 S Kaw Dr, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.86498, 39.02188], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1001 W Chestnut St, Junction City", "cat": "address", "at": [-96.84527, 39.02112], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "628 w 8th st junction city ks 66441", "cat": "address-typed", "at": [-96.84031, 39.03066], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "2210 Thompson Dr", "cat": "address-street-only", "at": [-96.8534, 39.04519], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "2732 Elm Creek Dr, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.87927, 39.00917], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1901 Victory Ln, Junction City", "cat": "address", "at": [-96.86489, 39.0392], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "105 byrd st junction city ks 66441", "cat": "address-typed", "at": [-96.79588, 39.03177], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1416 Thompson Dr", "cat": "address-street-only", "at": [-96.86114, 39.03819], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "1055 Grant Ave, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.80697, 39.056], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "302 Whiting St, Milford", "cat": "address", "at": [-96.91043, 39.17064], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "421 w 13th st junction city ks 66441", "cat": "address-typed", "at": [-96.83634, 39.03532], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "210 E 12th St", "cat": "address-street-only", "at": [-96.82704, 39.03472], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "1509 Dean Ave, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.85197, 39.03857], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "2220 Prospect Cir, Junction City", "cat": "address", "at": [-96.81913, 39.04766], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "109 tana dr junction city ks 66441", "cat": "address-typed", "at": [-96.79323, 39.03604], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "2209 Lydia Ct", "cat": "address-street-only", "at": [-96.86613, 39.04873], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "925 Dreiling Rd, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.83142, 39.01341], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "937 S Garfield St, Junction City", "cat": "address", "at": [-96.84461, 39.01322], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "119 flint st junction city ks 66441", "cat": "address-typed", "at": [-96.79386, 39.03267], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "2715 Industrial St", "cat": "address-street-only", "at": [-96.86816, 38.99707], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "2220 Prospect Cir, Lot 45, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.81841, 39.04729], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1104 Grant Ave, Junction City", "cat": "address", "at": [-96.80841, 39.05657], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "425 w 1st st junction city ks 66441", "cat": "address-typed", "at": [-96.83646, 39.02276], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "306 Witt Ave", "cat": "address-street-only", "at": [-96.79562, 39.03795], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "1101 Kadence Ln, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.88414, 39.01213], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1513 Tamerisk Dr, Junction City", "cat": "address", "at": [-96.85594, 39.01656], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "701 n eisenhower dr junction city ks 66441", "cat": "address-typed", "at": [-96.84898, 39.02942], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "114 Sunrise Hill Dr", "cat": "address-street-only", "at": [-96.83431, 39.0141], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "8281 S K 57 Hwy, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.7074, 38.97633], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "10828 Budden Rd, Milford", "cat": "address", "at": [-96.88744, 39.13525], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "11510 mcneal rd dwight ks 66849", "cat": "address-typed", "at": [-96.60426, 38.93538], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1443 Pearl Dr", "cat": "address-street-only", "at": [-96.85535, 39.01232], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "302 Witt Ave, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.79536, 39.03785], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "240 W Chestnut St, Junction City", "cat": "address", "at": [-96.83316, 39.02222], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "404 n jackson st junction city ks 66441", "cat": "address-typed", "at": [-96.83752, 39.0264], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "11312 Farnum Run Rd", "cat": "address-street-only", "at": [-96.89098, 39.13972], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "1911 Katie Rose Trail, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.86566, 39.05232], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1501 Rucker Rd, Junction City", "cat": "address", "at": [-96.85994, 39.03424], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "628 w ash st junction city ks 66441", "cat": "address-typed", "at": [-96.84035, 39.01603], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "124 Flint St", "cat": "address-street-only", "at": [-96.79316, 39.03279], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "609 W 2nd St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.83969, 39.02376], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "224 W 9th St, Junction City", "cat": "address", "at": [-96.83252, 39.03164], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "902 w 14th st junction city ks 66441", "cat": "address-typed", "at": [-96.84466, 39.03733], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "144 E Anchor St", "cat": "address-street-only", "at": [-96.79294, 39.03167], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "705 Sagebrush Way, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.86661, 39.01685], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "2007 Northwind Dr, Junction City", "cat": "address", "at": [-96.84674, 39.04518], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "303 s kaw dr junction city ks 66441", "cat": "address-typed", "at": [-96.86473, 39.02115], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "11426 Farnum Run Rd", "cat": "address-street-only", "at": [-96.89097, 39.14091], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "209 E 1st St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.82705, 39.02285], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "428 W 13th St, Junction City", "cat": "address", "at": [-96.83651, 39.03587], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1224 w 20th st junction city ks 66441", "cat": "address-typed", "at": [-96.85064, 39.04617], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "2809 Oakwood Dr", "cat": "address-street-only", "at": [-96.88105, 39.01218], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "1613 S Spring Valley Rd, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.87134, 39.00703], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1330 Grant Ave, Junction City", "cat": "address", "at": [-96.80574, 39.05987], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "402 w 12th st milford ks 66514", "cat": "address-typed", "at": [-96.91478, 39.17549], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "804 Plains Dr", "cat": "address-street-only", "at": [-96.88896, 39.015], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "530 W Elm St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.83868, 39.01802], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "2425 Deerfield Blvd, Junction City", "cat": "address", "at": [-96.81379, 39.05269], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "802 s clay st junction city ks 66441", "cat": "address-typed", "at": [-96.84241, 39.01757], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "329 E Chestnut St", "cat": "address-street-only", "at": [-96.8242, 39.02141], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "320 E 12th St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.82467, 39.03481], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1816 N Jefferson St, Junction City", "cat": "address", "at": [-96.83195, 39.04218], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "10993 j hill rd junction city ks 66441", "cat": "address-typed", "at": [-96.80594, 39.01464], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "834 W 4th St", "cat": "address-street-only", "at": [-96.84411, 39.02647], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "127 E 10th St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.82811, 39.03216], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "745 W 1st St, Junction City", "cat": "address", "at": [-96.84285, 39.02282], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "332 w 7th st junction city ks 66441", "cat": "address-typed", "at": [-96.83473, 39.02961], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1904 Davis Dr", "cat": "address-street-only", "at": [-96.85995, 39.03756], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "2526 Miller Dr, Milford, KS 66514, USA", "cat": "address-google", "at": [-96.8732, 39.1144], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "7623 Old Milford Rd, Milford", "cat": "address", "at": [-96.8866, 39.10216], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "418 maple st junction city ks 66441", "cat": "address-typed", "at": [-96.83624, 39.01232], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "6688 W Lyon Creek Rd", "cat": "address-street-only", "at": [-96.86335, 38.9557], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "302 Whiting St, Lot C49, Milford, KS 66514, USA", "cat": "address-google", "at": [-96.91074, 39.16761], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "432 W Ash St, Junction City", "cat": "address", "at": [-96.83652, 39.01605], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "11 fuller cir junction city ks 66441", "cat": "address-typed", "at": [-96.81481, 39.05006], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "117 W 8th St", "cat": "address-street-only", "at": [-96.83041, 39.03005], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "8846 Skiddy Rd, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.8228, 38.98392], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "119 E 2nd St, Junction City", "cat": "address", "at": [-96.82863, 39.02388], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "404 michaels ct junction city ks 66441", "cat": "address-typed", "at": [-96.8615, 39.0196], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "221 E Ash St", "cat": "address-street-only", "at": [-96.82631, 39.01472], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "701 E 8th St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.81949, 39.02957], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1420 Woodland Cir, Junction City", "cat": "address", "at": [-96.85439, 39.01674], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1545 tamerisk dr junction city ks 66441", "cat": "address-typed", "at": [-96.85711, 39.01619], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "8715 North Fork Dr", "cat": "address-street-only", "at": [-96.87703, 39.11272], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "227 W Elm St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.83221, 39.01758], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1017 W 14th St, Junction City", "cat": "address", "at": [-96.84725, 39.03693], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1212 w 18th st junction city ks 66441", "cat": "address-typed", "at": [-96.8501, 39.04261], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "300 Golf Dr", "cat": "address-street-only", "at": [-96.88546, 39.02189], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "2850 W Lyon Creek Rd, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.90669, 38.89724], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1216 Pershing Dr, Junction City", "cat": "address", "at": [-96.84995, 39.04384], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "2019 quail run junction city ks 66441", "cat": "address-typed", "at": [-96.86403, 39.04603], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1117 Coyote Dr", "cat": "address-street-only", "at": [-96.86429, 39.01193], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "423 S Washington St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.82913, 39.01909], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "2023 Quail Run, Junction City", "cat": "address", "at": [-96.86419, 39.04607], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "119 e 3rd st junction city ks 66441", "cat": "address-typed", "at": [-96.8286, 39.02493], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "415 W 2nd St", "cat": "address-street-only", "at": [-96.83599, 39.02375], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "710 W 9th St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.84159, 39.03163], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1738 N Jefferson St, Junction City", "cat": "address", "at": [-96.83173, 39.04098], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "116 s washington st junction city ks 66441", "cat": "address-typed", "at": [-96.8299, 39.02238], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "2408 Brooke Bend", "cat": "address-street-only", "at": [-96.86349, 39.04985], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "1036 S Washington St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.83455, 39.01039], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "302 Whiting St, Milford", "cat": "address", "at": [-96.91178, 39.17038], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "5254 welcome cemetery dwight ks 66849", "cat": "address-typed", "at": [-96.58516, 38.9319], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "540 Tamerisk Dr", "cat": "address-street-only", "at": [-96.85699, 39.01891], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "1104 McFarland Rd, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.85088, 39.0248], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "906 Rucker Dr, Junction City", "cat": "address", "at": [-96.85473, 39.03242], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "914 mulberry st junction city ks 66441", "cat": "address-typed", "at": [-96.84634, 39.01236], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "6601 Hillside Cir", "cat": "address-street-only", "at": [-96.87022, 39.09171], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "1425 W 9th St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.85652, 39.03276], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1013 Cedar St, Junction City", "cat": "address", "at": [-96.84919, 39.01277], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "2220 prospect cir junction city ks 66441", "cat": "address-typed", "at": [-96.81704, 39.04736], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "6485 Skiddy West Rd", "cat": "address-street-only", "at": [-96.82982, 38.87717], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "137 W 13th St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.83101, 39.03525], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "212 E 4th St, Junction City", "cat": "address", "at": [-96.82702, 39.02645], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "3028 stahl rd junction city ks 66441", "cat": "address-typed", "at": [-96.63259, 38.90087], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "527 W 3rd St", "cat": "address-street-only", "at": [-96.83841, 39.0249], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "302 Whiting St, Lot C46, Milford, KS 66514, USA", "cat": "address-google", "at": [-96.9103, 39.16787], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "134 E 11th St, Junction City", "cat": "address", "at": [-96.82798, 39.03367], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1020 w 12th st junction city ks 66441", "cat": "address-typed", "at": [-96.84813, 39.03481], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1014 Brown St", "cat": "address-street-only", "at": [-96.84767, 39.03099], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "7071/2 W 6th St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.84141, 39.02805], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "948 Grant Ave, Junction City", "cat": "address", "at": [-96.8143, 39.0565], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1227 caroline ave junction city ks 66441", "cat": "address-typed", "at": [-96.85799, 39.01149], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1378 Parkside Dr", "cat": "address-street-only", "at": [-96.84762, 39.03646], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "13633 Humboldt Creek Rd, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.72032, 39.05343], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "317 W 12th St, Junction City", "cat": "address", "at": [-96.83413, 39.03421], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "833 plaza dr junction city ks 66441", "cat": "address-typed", "at": [-96.799, 39.03853], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "103 Flint St", "cat": "address-street-only", "at": [-96.7949, 39.03327], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "3606 Cedar Ln, Milford, KS 66514, USA", "cat": "address-google", "at": [-96.88859, 39.13709], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "2321 N Jackson St, Junction City", "cat": "address", "at": [-96.83871, 39.05084], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "718 w vine st junction city ks 66441", "cat": "address-typed", "at": [-96.84201, 39.01644], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1206 Bluestem Dr", "cat": "address-street-only", "at": [-96.85576, 39.01163], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "1204 Marshall Dr, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.84964, 39.04694], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "518 W Chestnut St, Junction City", "cat": "address", "at": [-96.83824, 39.02223], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1911 victory ln junction city ks 66441", "cat": "address-typed", "at": [-96.86531, 39.0392], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "517 W 13th St", "cat": "address-street-only", "at": [-96.8381, 39.03537], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "7103 Old Milford Rd, Milford, KS 66514, USA", "cat": "address-google", "at": [-96.88227, 39.09587], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1912 Old Hwy 40, Junction City", "cat": "address", "at": [-96.86476, 38.99828], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "631 w elm st junction city ks 66441", "cat": "address-typed", "at": [-96.84054, 39.01762], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "107 N Adams St", "cat": "address-street-only", "at": [-96.83313, 39.02324], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "915 Plains Dr, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.88739, 39.014], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "2025 Northwind Dr, Junction City", "cat": "address", "at": [-96.8464, 39.04581], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1318 bel air dr junction city ks 66441", "cat": "address-typed", "at": [-96.85657, 39.03694], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "8224 E Lyon Creek Rd", "cat": "address-street-only", "at": [-96.84072, 38.97788], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "14200 Lower McDowell Rd, Manhattan, KS 66502, USA", "cat": "address-google", "at": [-96.65228, 39.06338], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "11 Lincoln Cir, Junction City", "cat": "address", "at": [-96.84109, 39.0237], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "2115 s crider rd junction city ks 66441", "cat": "address-typed", "at": [-96.926, 39.00184], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1421 N Perry St", "cat": "address-street-only", "at": [-96.82042, 39.03712], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "2 Lincoln Dr, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.84013, 39.02341], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "7028 Old Hwy 40, Junction City", "cat": "address", "at": [-96.95861, 38.99035], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1113 country club ln junction city ks 66441", "cat": "address-typed", "at": [-96.85039, 39.02741], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "308 W 10th St", "cat": "address-street-only", "at": [-96.83375, 39.03277], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "1808 Buckshot Dr, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.87326, 39.03883], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "9087 Lower McDowell Rd, Alta Vista", "cat": "address", "at": [-96.59018, 38.99173], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "514 holly ln junction city ks 66441", "cat": "address-typed", "at": [-96.85479, 39.01838], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1012 Meadowbrooke Ln", "cat": "address-street-only", "at": [-96.88156, 39.01408], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "1929 Quail Run, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.86305, 39.04471], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "135 W 11th St, Junction City", "cat": "address", "at": [-96.8312, 39.0333], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1906 deer trl junction city ks 66441", "cat": "address-typed", "at": [-96.86553, 39.04416], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1719 N Franklin St", "cat": "address-street-only", "at": [-96.82728, 39.04001], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "623 W Vine St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.8402, 39.01647], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "106 N Bunker Hill Dr, Junction City", "cat": "address", "at": [-96.84658, 39.02362], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1318 n washington st junction city ks 66441", "cat": "address-typed", "at": [-96.8298, 39.036], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "2532 Deer Trl", "cat": "address-street-only", "at": [-96.86396, 39.05278], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "1916 Quail Run, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.86376, 39.04426], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "10008 Ava Rd, Junction City", "cat": "address", "at": [-96.94507, 39.12636], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "7956 humboldt creek rd dwight ks 66849", "cat": "address-typed", "at": [-96.63464, 38.97114], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1417 Thompson Dr", "cat": "address-street-only", "at": [-96.8605, 39.03831], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "106 N Kiowa Ct, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.86723, 39.02282], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "3621 Cedar Rd, Milford", "cat": "address", "at": [-96.89292, 39.13896], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "517 w 2nd st junction city ks 66441", "cat": "address-typed", "at": [-96.83808, 39.02375], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "2026 Thompson Dr", "cat": "address-street-only", "at": [-96.85635, 39.04527], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "1036 Moss Cir, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.8486, 39.03811], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "2020 McFarland Rd, Junction City", "cat": "address", "at": [-96.86763, 39.01946], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "122 w 14th st junction city ks 66441", "cat": "address-typed", "at": [-96.83048, 39.0369], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1704 St Marys Rd", "cat": "address-street-only", "at": [-96.86142, 39.01095], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "2315 Elmdale Ave, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.84497, 39.04893], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "2520 Sawmill Rd, Junction City", "cat": "address", "at": [-96.87791, 39.03213], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "622 n washington st junction city ks 66441", "cat": "address-typed", "at": [-96.82982, 39.02903], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1511 Rockwell Dr", "cat": "address-street-only", "at": [-96.85674, 39.03921], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "1505 Shamrock St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.84353, 39.00694], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1416 Dean Ave, Junction City", "cat": "address", "at": [-96.8526, 39.0377], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1357 parkside dr junction city ks 66441", "cat": "address-typed", "at": [-96.84737, 39.03527], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1019 Rucker Dr", "cat": "address-street-only", "at": [-96.85362, 39.03325], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "2015 Sunflower Ct, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.8669, 39.01768], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "7418 Old Milford Rd, Milford", "cat": "address", "at": [-96.88578, 39.09934], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "407 hawthorne dr junction city ks 66441", "cat": "address-typed", "at": [-96.85304, 39.01967], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "112 E 7th St", "cat": "address-street-only", "at": [-96.82889, 39.02947], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "424 W 13th St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.83634, 39.03593], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "739 W 9th St, Junction City", "cat": "address", "at": [-96.84271, 39.03122], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "120 michaels way junction city ks 66441", "cat": "address-typed", "at": [-96.86276, 39.02254], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "8667 Lower McDowell Rd", "cat": "address-street-only", "at": [-96.58872, 38.9818], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "223 E 17th St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.82655, 39.03943], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "2705 Oakwood Dr, Junction City", "cat": "address", "at": [-96.87825, 39.01228], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1901 ehlers ct junction city ks 66441", "cat": "address-typed", "at": [-96.85412, 39.04363], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "13041 Lower McDowell Rd", "cat": "address-street-only", "at": [-96.64016, 39.04769], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "115 N Jefferson St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.83113, 39.02362], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "191 E Grandview Dr, Junction City", "cat": "address", "at": [-96.79202, 39.03147], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "2220 prospect cir junction city ks 66441", "cat": "address-typed", "at": [-96.81725, 39.04746], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "912 Sandusky Dr", "cat": "address-street-only", "at": [-96.86664, 39.01469], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "1017 W Ash St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.84727, 39.01517], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1313 McFarland Rd, Junction City", "cat": "address", "at": [-96.85351, 39.02176], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1114 n clay st junction city ks 66441", "cat": "address-typed", "at": [-96.84128, 39.03396], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "110 S Kiowa Ct", "cat": "address-street-only", "at": [-96.867, 39.02243], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "130 W 14th St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.83085, 39.03686], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "405 W 6th St, Junction City", "cat": "address", "at": [-96.83571, 39.02804], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "12300 clarks creek rd junction city ks 66441", "cat": "address-typed", "at": [-96.7439, 39.03606], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "2220 Lacy Dr", "cat": "address-street-only", "at": [-96.8697, 39.00209], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "8524 Quarry Rd, Milford, KS 66514, USA", "cat": "address-google", "at": [-96.86995, 39.11122], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "320 W 4th St, Junction City", "cat": "address", "at": [-96.83425, 39.02646], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1206 grant ave junction city ks 66441", "cat": "address-typed", "at": [-96.80735, 39.05778], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1500 Hale Dr", "cat": "address-street-only", "at": [-96.8598, 39.03871], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "320 W 1st St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.83427, 39.02323], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "339 W 18th St, Junction City", "cat": "address", "at": [-96.83484, 39.0412], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1612 hickory ln junction city ks 66441", "cat": "address-typed", "at": [-96.88053, 39.00711], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1410 Dean Ave", "cat": "address-street-only", "at": [-96.85278, 39.03753], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "3414 Old Hwy 40, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.89189, 38.99426], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1531 N Jackson St, Junction City", "cat": "address", "at": [-96.83676, 39.03829], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "640 w vine st junction city ks 66441", "cat": "address-typed", "at": [-96.84079, 39.01699], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1382 Parkside Dr", "cat": "address-street-only", "at": [-96.84763, 39.03667], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "425 W 9th St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.83651, 39.0312], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1527 Holly Ln, Junction City", "cat": "address", "at": [-96.85764, 39.01932], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "6914 canyon rd junction city ks 66441", "cat": "address-typed", "at": [-96.96095, 39.10254], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "118 Parkview Dr", "cat": "address-street-only", "at": [-96.84641, 39.02486], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "120 Castle St, Junction City, KS 66441, USA", "cat": "address-google", "at": [-96.79227, 39.03434], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "915 E 3rd St, Junction City", "cat": "address", "at": [-96.81446, 39.02417], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "1136 w 20th st cir junction city ks 66441", "cat": "address-typed", "at": [-96.84883, 39.04612], "km": 0.3, "src": "openaddresses-ks", "county": "Geary"}
+{"q": "3989 Adams Rd", "cat": "address-street-only", "at": [-96.8714, 38.93717], "km": 0.3, "src": "openaddresses-ks", "county": "Geary", "top": 5}
+{"q": "66060", "cat": "zip", "at": [-95.33199, 39.41867], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67878", "cat": "zip", "at": [-101.81021, 38.0048], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67457", "cat": "zip", "at": [-97.98774, 38.38547], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67657", "cat": "zip", "at": [-99.60956, 39.21262], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "66521", "cat": "zip", "at": [-96.22943, 39.47074], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67513", "cat": "zip", "at": [-99.5383, 38.44511], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67857", "cat": "zip", "at": [-101.5478, 37.99389], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67106", "cat": "zip", "at": [-97.75806, 37.46334], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67212", "cat": "zip", "at": [-97.4389, 37.7024], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "66714", "cat": "zip", "at": [-95.69863, 37.63659], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67337", "cat": "zip", "at": [-95.5982, 37.05367], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "66963", "cat": "zip", "at": [-98.01429, 39.64188], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67550", "cat": "zip", "at": [-99.12422, 38.1792], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67156", "cat": "zip", "at": [-96.9632, 37.24845], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "66106", "cat": "zip", "at": [-94.70261, 39.06945], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "66533", "cat": "zip", "at": [-95.9475, 39.16319], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "66416", "cat": "zip", "at": [-95.86324, 39.52571], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67638", "cat": "zip", "at": [-98.84711, 39.63269], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67154", "cat": "zip", "at": [-97.1222, 37.96351], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67109", "cat": "zip", "at": [-99.48582, 37.56128], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67417", "cat": "zip", "at": [-97.54558, 39.43397], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67442", "cat": "zip", "at": [-97.77576, 38.64606], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "66223", "cat": "zip", "at": [-94.66877, 38.8616], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67073", "cat": "zip", "at": [-97.32043, 38.38907], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67103", "cat": "zip", "at": [-97.55503, 37.26596], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67016", "cat": "zip", "at": [-97.51817, 37.88882], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67579", "cat": "zip", "at": [-98.2356, 38.18858], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67214", "cat": "zip", "at": [-97.31775, 37.70718], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67635", "cat": "zip", "at": [-100.45118, 39.60033], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "66073", "cat": "zip", "at": [-95.381, 39.09207], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67142", "cat": "zip", "at": [-98.11359, 37.45252], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "66512", "cat": "zip", "at": [-95.54149, 39.20824], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67342", "cat": "zip", "at": [-95.35529, 37.06012], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67838", "cat": "zip", "at": [-101.13377, 38.05804], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "66204", "cat": "zip", "at": [-94.67821, 38.99038], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67057", "cat": "zip", "at": [-98.78008, 37.07054], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67877", "cat": "zip", "at": [-100.84393, 37.55492], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67020", "cat": "zip", "at": [-97.67591, 38.00793], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "66423", "cat": "zip", "at": [-96.1222, 38.85396], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "67751", "cat": "zip", "at": [-100.35628, 39.11729], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "Delphos", "cat": "town-bare", "at": [-97.76485, 39.27458], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Delphos, KS", "cat": "town", "at": [-97.76485, 39.27458], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Wetmore", "cat": "town-bare", "at": [-95.81138, 39.63558], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Wetmore, KS", "cat": "town", "at": [-95.81138, 39.63558], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "McCracken", "cat": "town-bare", "at": [-99.56845, 38.58208], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "McCracken, KS", "cat": "town", "at": [-99.56845, 38.58208], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Beloit", "cat": "town-bare", "at": [-98.10834, 39.4647], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Beloit, KS", "cat": "town", "at": [-98.10834, 39.4647], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Junction City", "cat": "town-bare", "at": [-96.85227, 39.02722], "km": 3.09, "src": "census-place-gazetteer", "top": 5}
+{"q": "Junction City, KS", "cat": "town", "at": [-96.85227, 39.02722], "km": 3.09, "src": "census-place-gazetteer"}
+{"q": "Lone Elm", "cat": "town-bare", "at": [-95.24306, 38.07963], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lone Elm, KS", "cat": "town", "at": [-95.24306, 38.07963], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Coffeyville", "cat": "town-bare", "at": [-95.65158, 37.03272], "km": 2.82, "src": "census-place-gazetteer", "top": 5}
+{"q": "Coffeyville, KS", "cat": "town", "at": [-95.65158, 37.03272], "km": 2.82, "src": "census-place-gazetteer"}
+{"q": "Sedan", "cat": "town-bare", "at": [-96.18483, 37.12846], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Sedan, KS", "cat": "town", "at": [-96.18483, 37.12846], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Goodland", "cat": "town-bare", "at": [-101.71382, 39.34851], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Goodland, KS", "cat": "town", "at": [-101.71382, 39.34851], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Olathe", "cat": "town-bare", "at": [-94.82005, 38.88203], "km": 7.3, "src": "census-place-gazetteer", "top": 5}
+{"q": "Olathe, KS", "cat": "town", "at": [-94.82005, 38.88203], "km": 7.3, "src": "census-place-gazetteer"}
+{"q": "Munden", "cat": "town-bare", "at": [-97.53845, 39.91263], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Munden, KS", "cat": "town", "at": [-97.53845, 39.91263], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Osawatomie", "cat": "town-bare", "at": [-94.94589, 38.49993], "km": 2.06, "src": "census-place-gazetteer", "top": 5}
+{"q": "Osawatomie, KS", "cat": "town", "at": [-94.94589, 38.49993], "km": 2.06, "src": "census-place-gazetteer"}
+{"q": "Seneca", "cat": "town-bare", "at": [-96.06961, 39.838], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Seneca, KS", "cat": "town", "at": [-96.06961, 39.838], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Isabel", "cat": "town-bare", "at": [-98.55152, 37.46715], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Isabel, KS", "cat": "town", "at": [-98.55152, 37.46715], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Cambridge", "cat": "town-bare", "at": [-96.66717, 37.31778], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cambridge, KS", "cat": "town", "at": [-96.66717, 37.31778], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Columbus", "cat": "town-bare", "at": [-94.84408, 37.17161], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Columbus, KS", "cat": "town", "at": [-94.84408, 37.17161], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Meriden", "cat": "town-bare", "at": [-95.56813, 39.18951], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Meriden, KS", "cat": "town", "at": [-95.56813, 39.18951], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Elkhart", "cat": "town-bare", "at": [-101.89442, 37.00375], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Elkhart, KS", "cat": "town", "at": [-101.89442, 37.00375], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Benedict", "cat": "town-bare", "at": [-95.74348, 37.62688], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Benedict, KS", "cat": "town", "at": [-95.74348, 37.62688], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Baldwin City", "cat": "town-bare", "at": [-95.18748, 38.77751], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Baldwin City, KS", "cat": "town", "at": [-95.18748, 38.77751], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Kensington", "cat": "town-bare", "at": [-99.03285, 39.7667], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Kensington, KS", "cat": "town", "at": [-99.03285, 39.7667], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Tyro", "cat": "town-bare", "at": [-95.82428, 37.03857], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Tyro, KS", "cat": "town", "at": [-95.82428, 37.03857], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Kismet", "cat": "town-bare", "at": [-100.70166, 37.20448], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Kismet, KS", "cat": "town", "at": [-100.70166, 37.20448], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Parkerville", "cat": "town-bare", "at": [-96.66092, 38.76331], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Parkerville, KS", "cat": "town", "at": [-96.66092, 38.76331], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Concordia", "cat": "town-bare", "at": [-97.64678, 39.56687], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Concordia, KS", "cat": "town", "at": [-97.64678, 39.56687], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Haddam", "cat": "town-bare", "at": [-97.30426, 39.85528], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Haddam, KS", "cat": "town", "at": [-97.30426, 39.85528], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Basehor", "cat": "town-bare", "at": [-94.92905, 39.13533], "km": 2.43, "src": "census-place-gazetteer", "top": 5}
+{"q": "Basehor, KS", "cat": "town", "at": [-94.92905, 39.13533], "km": 2.43, "src": "census-place-gazetteer"}
+{"q": "Tonganoxie", "cat": "town-bare", "at": [-95.07909, 39.10789], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Tonganoxie, KS", "cat": "town", "at": [-95.07909, 39.10789], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Sedgwick", "cat": "town-bare", "at": [-97.42016, 37.91806], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Sedgwick, KS", "cat": "town", "at": [-97.42016, 37.91806], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Oak Hill", "cat": "town-bare", "at": [-97.34295, 39.24654], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Oak Hill, KS", "cat": "town", "at": [-97.34295, 39.24654], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Winona", "cat": "town-bare", "at": [-101.24493, 39.06172], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Winona, KS", "cat": "town", "at": [-101.24493, 39.06172], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Bel Aire", "cat": "town-bare", "at": [-97.24657, 37.77594], "km": 2.41, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bel Aire, KS", "cat": "town", "at": [-97.24657, 37.77594], "km": 2.41, "src": "census-place-gazetteer"}
+{"q": "Whiting", "cat": "town-bare", "at": [-95.6112, 39.58787], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Whiting, KS", "cat": "town", "at": [-95.6112, 39.58787], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "La Cygne", "cat": "town-bare", "at": [-94.76179, 38.34783], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "La Cygne, KS", "cat": "town", "at": [-94.76179, 38.34783], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Linn", "cat": "town-bare", "at": [-97.08679, 39.67929], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Linn, KS", "cat": "town", "at": [-97.08679, 39.67929], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Leawood", "cat": "town-bare", "at": [-94.62524, 38.90726], "km": 3.53, "src": "census-place-gazetteer", "top": 5}
+{"q": "Leawood, KS", "cat": "town", "at": [-94.62524, 38.90726], "km": 3.53, "src": "census-place-gazetteer"}
+{"q": "Partridge", "cat": "town-bare", "at": [-98.09226, 37.96687], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Partridge, KS", "cat": "town", "at": [-98.09226, 37.96687], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Liberty", "cat": "town-bare", "at": [-95.59767, 37.15636], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Liberty, KS", "cat": "town", "at": [-95.59767, 37.15636], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Ford", "cat": "town-bare", "at": [-99.75378, 37.63665], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Ford, KS", "cat": "town", "at": [-99.75378, 37.63665], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Quenemo", "cat": "town-bare", "at": [-95.52661, 38.58022], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Quenemo, KS", "cat": "town", "at": [-95.52661, 38.58022], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Morrill", "cat": "town-bare", "at": [-95.69432, 39.92917], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Morrill, KS", "cat": "town", "at": [-95.69432, 39.92917], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Kiowa", "cat": "town-bare", "at": [-98.48482, 37.0174], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Kiowa, KS", "cat": "town", "at": [-98.48482, 37.0174], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Olpe", "cat": "town-bare", "at": [-96.16507, 38.26474], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Olpe, KS", "cat": "town", "at": [-96.16507, 38.26474], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Atwood", "cat": "town-bare", "at": [-101.04189, 39.8099], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Atwood, KS", "cat": "town", "at": [-101.04189, 39.8099], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Cawker City", "cat": "town-bare", "at": [-98.43311, 39.50951], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cawker City, KS", "cat": "town", "at": [-98.43311, 39.50951], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Byers", "cat": "town-bare", "at": [-98.86705, 37.7879], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Byers, KS", "cat": "town", "at": [-98.86705, 37.7879], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Onaga", "cat": "town-bare", "at": [-96.17024, 39.48928], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Onaga, KS", "cat": "town", "at": [-96.17024, 39.48928], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lewis", "cat": "town-bare", "at": [-99.25467, 37.93703], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lewis, KS", "cat": "town", "at": [-99.25467, 37.93703], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Bonner Springs", "cat": "town-bare", "at": [-94.87174, 39.07537], "km": 3.59, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bonner Springs, KS", "cat": "town", "at": [-94.87174, 39.07537], "km": 3.59, "src": "census-place-gazetteer"}
+{"q": "Bushong", "cat": "town-bare", "at": [-96.25672, 38.6428], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bushong, KS", "cat": "town", "at": [-96.25672, 38.6428], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Dresden", "cat": "town-bare", "at": [-100.41905, 39.62276], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Dresden, KS", "cat": "town", "at": [-100.41905, 39.62276], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Spring Hill", "cat": "town-bare", "at": [-94.82098, 38.75668], "km": 2.86, "src": "census-place-gazetteer", "top": 5}
+{"q": "Spring Hill, KS", "cat": "town", "at": [-94.82098, 38.75668], "km": 2.86, "src": "census-place-gazetteer"}
+{"q": "Westwood", "cat": "town-bare", "at": [-94.61558, 39.03938], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Westwood, KS", "cat": "town", "at": [-94.61558, 39.03938], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Simpson", "cat": "town-bare", "at": [-97.934, 39.38604], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Simpson, KS", "cat": "town", "at": [-97.934, 39.38604], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Plains", "cat": "town-bare", "at": [-100.58976, 37.26424], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Plains, KS", "cat": "town", "at": [-100.58976, 37.26424], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Arlington", "cat": "town-bare", "at": [-98.17806, 37.89629], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Arlington, KS", "cat": "town", "at": [-98.17806, 37.89629], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Rossville", "cat": "town-bare", "at": [-95.94962, 39.1358], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Rossville, KS", "cat": "town", "at": [-95.94962, 39.1358], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Ramona", "cat": "town-bare", "at": [-97.0637, 38.59787], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Ramona, KS", "cat": "town", "at": [-97.0637, 38.59787], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Johnson City", "cat": "town-bare", "at": [-101.74478, 37.57044], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Johnson City, KS", "cat": "town", "at": [-101.74478, 37.57044], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Abilene", "cat": "town-bare", "at": [-97.228, 38.9245], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Abilene, KS", "cat": "town", "at": [-97.228, 38.9245], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Toronto", "cat": "town-bare", "at": [-95.94975, 37.79852], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Toronto, KS", "cat": "town", "at": [-95.94975, 37.79852], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hazelton", "cat": "town-bare", "at": [-98.40154, 37.08945], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hazelton, KS", "cat": "town", "at": [-98.40154, 37.08945], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Oberlin", "cat": "town-bare", "at": [-100.53074, 39.82304], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Oberlin, KS", "cat": "town", "at": [-100.53074, 39.82304], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Wellsville", "cat": "town-bare", "at": [-95.07786, 38.71766], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Wellsville, KS", "cat": "town", "at": [-95.07786, 38.71766], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Overbrook", "cat": "town-bare", "at": [-95.55697, 38.77937], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Overbrook, KS", "cat": "town", "at": [-95.55697, 38.77937], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Winchester", "cat": "town-bare", "at": [-95.26916, 39.32272], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Winchester, KS", "cat": "town", "at": [-95.26916, 39.32272], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Thayer", "cat": "town-bare", "at": [-95.47674, 37.48901], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Thayer, KS", "cat": "town", "at": [-95.47674, 37.48901], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Fulton", "cat": "town-bare", "at": [-94.71973, 38.00984], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Fulton, KS", "cat": "town", "at": [-94.71973, 38.00984], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Ellis", "cat": "town-bare", "at": [-99.55679, 38.93465], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Ellis, KS", "cat": "town", "at": [-99.55679, 38.93465], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Burr Oak", "cat": "town-bare", "at": [-98.30571, 39.87035], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Burr Oak, KS", "cat": "town", "at": [-98.30571, 39.87035], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Corning", "cat": "town-bare", "at": [-96.02879, 39.65709], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Corning, KS", "cat": "town", "at": [-96.02879, 39.65709], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Longford", "cat": "town-bare", "at": [-97.32907, 39.1721], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Longford, KS", "cat": "town", "at": [-97.32907, 39.1721], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Baxter Springs", "cat": "town-bare", "at": [-94.73496, 37.01995], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Baxter Springs, KS", "cat": "town", "at": [-94.73496, 37.01995], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Stockton", "cat": "town-bare", "at": [-99.2764, 39.42512], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Stockton, KS", "cat": "town", "at": [-99.2764, 39.42512], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lakin", "cat": "town-bare", "at": [-101.25844, 37.94002], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lakin, KS", "cat": "town", "at": [-101.25844, 37.94002], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Moundridge", "cat": "town-bare", "at": [-97.5148, 38.20191], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Moundridge, KS", "cat": "town", "at": [-97.5148, 38.20191], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Reading", "cat": "town-bare", "at": [-95.95738, 38.51915], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Reading, KS", "cat": "town", "at": [-95.95738, 38.51915], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lebo", "cat": "town-bare", "at": [-95.86248, 38.41618], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lebo, KS", "cat": "town", "at": [-95.86248, 38.41618], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Belpre", "cat": "town-bare", "at": [-99.09982, 37.95067], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Belpre, KS", "cat": "town", "at": [-99.09982, 37.95067], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Raymond", "cat": "town-bare", "at": [-98.41431, 38.27797], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Raymond, KS", "cat": "town", "at": [-98.41431, 38.27797], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Munjor", "cat": "cdp-bare", "at": [-99.26746, 38.80886], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Munjor, KS", "cat": "cdp", "at": [-99.26746, 38.80886], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Crestline", "cat": "cdp-bare", "at": [-94.70645, 37.17007], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Crestline, KS", "cat": "cdp", "at": [-94.70645, 37.17007], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Urbana", "cat": "cdp-bare", "at": [-95.39986, 37.55796], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Urbana, KS", "cat": "cdp", "at": [-95.39986, 37.55796], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Devon", "cat": "cdp-bare", "at": [-94.81531, 37.92225], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Devon, KS", "cat": "cdp", "at": [-94.81531, 37.92225], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Fort Dodge", "cat": "cdp-bare", "at": [-99.937, 37.7304], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Fort Dodge, KS", "cat": "cdp", "at": [-99.937, 37.7304], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Shallow Water", "cat": "cdp-bare", "at": [-100.91045, 38.37377], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Shallow Water, KS", "cat": "cdp", "at": [-100.91045, 38.37377], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Kickapoo Site 2", "cat": "cdp-bare", "at": [-95.64953, 39.70294], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Kickapoo Site 2, KS", "cat": "cdp", "at": [-95.64953, 39.70294], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Greenwich", "cat": "cdp-bare", "at": [-97.20315, 37.78337], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Greenwich, KS", "cat": "cdp", "at": [-97.20315, 37.78337], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Baileyville", "cat": "cdp-bare", "at": [-96.19272, 39.85012], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Baileyville, KS", "cat": "cdp", "at": [-96.19272, 39.85012], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Wabaunsee", "cat": "cdp-bare", "at": [-96.34231, 39.14364], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Wabaunsee, KS", "cat": "cdp", "at": [-96.34231, 39.14364], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Silverdale", "cat": "cdp-bare", "at": [-96.90175, 37.04239], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Silverdale, KS", "cat": "cdp", "at": [-96.90175, 37.04239], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Weskan", "cat": "cdp-bare", "at": [-101.96814, 38.86525], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Weskan, KS", "cat": "cdp", "at": [-101.96814, 38.86525], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Bremen", "cat": "cdp-bare", "at": [-96.79551, 39.89777], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bremen, KS", "cat": "cdp", "at": [-96.79551, 39.89777], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Norway", "cat": "cdp-bare", "at": [-97.77377, 39.69653], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Norway, KS", "cat": "cdp", "at": [-97.77377, 39.69653], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Farlington", "cat": "cdp-bare", "at": [-94.82266, 37.61541], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Farlington, KS", "cat": "cdp", "at": [-94.82266, 37.61541], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Roxbury", "cat": "cdp-bare", "at": [-97.42772, 38.55055], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Roxbury, KS", "cat": "cdp", "at": [-97.42772, 38.55055], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Welda", "cat": "cdp-bare", "at": [-95.29164, 38.17218], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Welda, KS", "cat": "cdp", "at": [-95.29164, 38.17218], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Bridgeport", "cat": "cdp-bare", "at": [-97.614, 38.62714], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bridgeport, KS", "cat": "cdp", "at": [-97.614, 38.62714], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Asherville", "cat": "cdp-bare", "at": [-97.9732, 39.40747], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Asherville, KS", "cat": "cdp", "at": [-97.9732, 39.40747], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lowell", "cat": "cdp-bare", "at": [-94.70267, 37.0513], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lowell, KS", "cat": "cdp", "at": [-94.70267, 37.0513], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Kickapoo Site 5", "cat": "cdp-bare", "at": [-95.6842, 39.67348], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Kickapoo Site 5, KS", "cat": "cdp", "at": [-95.6842, 39.67348], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Neal", "cat": "cdp-bare", "at": [-96.08085, 37.83375], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Neal, KS", "cat": "cdp", "at": [-96.08085, 37.83375], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Rock", "cat": "cdp-bare", "at": [-97.00706, 37.44179], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Rock, KS", "cat": "cdp", "at": [-97.00706, 37.44179], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Murdock", "cat": "cdp-bare", "at": [-97.93166, 37.6111], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Murdock, KS", "cat": "cdp", "at": [-97.93166, 37.6111], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Ogallah", "cat": "cdp-bare", "at": [-99.73258, 38.9946], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Ogallah, KS", "cat": "cdp", "at": [-99.73258, 38.9946], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Catharine", "cat": "cdp-bare", "at": [-99.21435, 38.9302], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Catharine, KS", "cat": "cdp", "at": [-99.21435, 38.9302], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Radley", "cat": "cdp-bare", "at": [-94.76204, 37.48493], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Radley, KS", "cat": "cdp", "at": [-94.76204, 37.48493], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Franklin", "cat": "cdp-bare", "at": [-94.69637, 37.51998], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Franklin, KS", "cat": "cdp", "at": [-94.69637, 37.51998], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hallowell", "cat": "cdp-bare", "at": [-95.00274, 37.17336], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hallowell, KS", "cat": "cdp", "at": [-95.00274, 37.17336], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Dennis", "cat": "cdp-bare", "at": [-95.4031, 37.34864], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Dennis, KS", "cat": "cdp", "at": [-95.4031, 37.34864], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Piedmont", "cat": "cdp-bare", "at": [-96.37928, 37.61529], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Piedmont, KS", "cat": "cdp", "at": [-96.37928, 37.61529], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Big Bow", "cat": "cdp-bare", "at": [-101.55737, 37.56085], "km": 2.04, "src": "census-place-gazetteer", "top": 5}
+{"q": "Big Bow, KS", "cat": "cdp", "at": [-101.55737, 37.56085], "km": 2.04, "src": "census-place-gazetteer"}
+{"q": "Marienthal", "cat": "cdp-bare", "at": [-101.22003, 38.48908], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Marienthal, KS", "cat": "cdp", "at": [-101.22003, 38.48908], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Wayside", "cat": "cdp-bare", "at": [-95.87023, 37.1264], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Wayside, KS", "cat": "cdp", "at": [-95.87023, 37.1264], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Kipp", "cat": "cdp-bare", "at": [-97.45682, 38.78499], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Kipp, KS", "cat": "cdp", "at": [-97.45682, 38.78499], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Rosalia", "cat": "cdp-bare", "at": [-96.625, 37.81585], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Rosalia, KS", "cat": "cdp", "at": [-96.625, 37.81585], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Levant", "cat": "cdp-bare", "at": [-101.19477, 39.38811], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Levant, KS", "cat": "cdp", "at": [-101.19477, 39.38811], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Furley", "cat": "cdp-bare", "at": [-97.21187, 37.88007], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Furley, KS", "cat": "cdp", "at": [-97.21187, 37.88007], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Mildred", "cat": "cdp-bare", "at": [-95.1723, 38.02421], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Mildred, KS", "cat": "cdp", "at": [-95.1723, 38.02421], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hillsdale", "cat": "cdp-bare", "at": [-94.8569, 38.6614], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hillsdale, KS", "cat": "cdp", "at": [-94.8569, 38.6614], "km": 2.0, "src": "census-place-gazetteer"}

@@ -312,6 +312,8 @@ REGIONS: dict[str, RegionConfig] = {
 # built, of the ring scripts/make_area.py draws). A state here before its data is published does
 # nothing: the app only asks for regions it shows.
 STATES: dict[str, tuple[str, tuple[float, float, float, float]]] = {
+    "us-ak": ("alaska", (-179.9, 50.9, -129.5, 72.0)),
+    "us-hi": ("hawaii", (-160.8, 18.4, -154.3, 22.7)),
     "us-al": ("alabama", (-89.01, 29.77, -84.36, 35.46)),
     "us-ar": ("arkansas", (-95.18, 32.54, -89.07, 36.96)),
     "us-az": ("arizona", (-115.35, 31.3, -108.47, 37.45)),

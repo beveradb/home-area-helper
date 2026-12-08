@@ -16,7 +16,9 @@ def test_a_state_is_a_us_region_with_redfin_first(region_id):
     # Redfin's market is the state's name in lower case with hyphens ("new-hampshire")
     assert r.redfin_market == market and re.fullmatch(r"[a-z]+(-[a-z]+)*", market)
     w, s, e, n = r.bbox
-    assert r.bbox == bbox and -125.5 < w < e < -66 and 23.5 < s < n < 49.9  # the lower 48 and their margins
+    assert r.bbox == bbox and w < e and s < n
+    if region_id not in ("us-ak", "us-hi"):
+        assert -125.5 < w < e < -66 and 23.5 < s < n < 49.9  # the lower 48 and their margins
 
 
 def test_the_first_five_states_and_the_netherlands_are_untouched():

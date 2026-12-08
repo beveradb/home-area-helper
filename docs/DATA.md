@@ -724,7 +724,13 @@ Every state after the first five is built the same way, from a module scaffolded
 - **Public transport:** every active Mobility Database feed whose box touches the state's, and
   Flix's; timetables for Tuesday 2026-12-15.
 - **Homes:** the listings service (Redfin, Realtor.com, RentCast), and Redfin's box links.
-- **Basemap:** z13 for every state (the largest file is Florida's, 352 MB).
+- **Basemap:** z13 for every state (the largest files are Alaska's, 397 MB, and Florida's, 352 MB).
+- **Alaska and Hawaii** have rings drawn by hand (`HAND_RINGS` in `make_us_state.py`). Alaska's
+  follows the Canadian border from about 30 miles outside and stops at the antimeridian: the Near
+  Islands beyond it (Attu, Shemya) are left out, because a region's box can't cross 180°. Its own
+  state boundary doesn't assemble from the extract, so its boroughs show without "Alaska" after
+  them (`hah validate` warns). Hawaii is the eight main islands and 30 miles of sea. Neither is
+  drawn on the overview map's second level (the 48 states): the list of states reaches them.
 
 Built on 2026-12-08 on the Mac while three or four other builds ran: Vermont took 4 minutes alone,
 Florida 31 minutes in company. What each published state holds:
@@ -732,9 +738,52 @@ Florida 31 minutes in company. What each published state holds:
 <!-- states-table:start (pipeline numbers; regenerated as states are published) -->
 | State | Extracts merged | Address points in the index (held out) | Held out | Block groups | Timetable connections (07:00–09:00) | Size | First result right (all / addresses) |
 |---|---|---|---|---|---|---|---|
+| Alabama (`us-al`) | 5 | 2,048,020 (63,420) | Houston, Pike | 3,902 | 13,954 | 596.03 MB | 84% / 79% |
+| Alaska (`us-ak`) | 1 | 530,893 (14,240) | Ketchikan Gateway, Kodiak Island | 500 | 4,299 | 467.80 MB | 77% / 77% |
+| Arizona (`us-az`) | 6 | 6,382,780 (137,709) | Coconino, Graham | 4,693 | 68,462 | 588.59 MB | 82% / 79% |
+| Arkansas (`us-ar`) | 7 | 1,737,587 (31,717) | Baxter, Lee | 2,287 | 9,128 | 421.57 MB | 85% / 81% |
+| Colorado (`us-co`) | 8 | 3,335,862 (61,381) | Park, Yuma | 4,012 | 96,618 | 547.55 MB | 66% / 54% |
 | Connecticut (`us-ct`) | 5 | 1,312,733 (93,849) | Northeastern Connecticut, Northwest Hills | 2,693 | 483,394 | 614.12 MB | 92% / 93% |
 | Delaware (`us-de`) | 4 | 540,870 (9,712) | 19943, 19944 (ZIP codes) | 694 | 143,311 | 261.96 MB | 89% / 87% |
+| District of Columbia (`us-dc`) | 3 | 134,219 (8,406) | 20017, 20024 (ZIP codes) | 546 | 177,350 | 249.47 MB | 93% / 92% |
+| Florida (`us-fl`) | 3 | 23,488,049 (435,304) | Monroe, Osceola | 13,255 | 108,260 | 1433.72 MB | 88% / 88% |
+| Georgia (`us-ga`) | 6 | 4,202,210 (79,974) | Berrien, Coweta | 7,411 | 41,146 | 944.24 MB | 80% / 73% |
+| Hawaii (`us-hi`) | 1 | 362,476 (8,027) | 96732, 96763 (ZIP codes) | 1,022 | 22,950 | 54.20 MB | 87% / 87% |
+| Idaho (`us-id`) | 7 | 1,215,136 (29,526) | Latah, Washington | 1,276 | 17,595 | 388.56 MB | 77% / 68% |
+| Illinois (`us-il`) | 6 | 4,257,980 (71,197) | Kendall, Randolph | 9,871 | 264,100 | 962.60 MB | 89% / 87% |
+| Indiana (`us-in`) | 5 | 3,943,781 (74,258) | Clark, Orange | 5,251 | 248,299 | 860.58 MB | 77% / 68% |
+| Iowa (`us-ia`) | 7 | 1,643,901 (32,665) | Clarke, Des Moines | 2,691 | 25,726 | 443.71 MB | 82% / 76% |
+| Kansas (`us-ks`) | 5 | 1,573,725 (28,960) | Brown, Geary | 2,414 | 18,809 | 409.44 MB | 84% / 78% |
+| Kentucky (`us-ky`) | 8 | 3,287,938 (61,177) | Bourbon, Scott | 3,531 | 58,732 | 681.14 MB | 86% / 81% |
+| Louisiana (`us-la`) | 4 | 1,572,923 (29,343) | Lafourche, St. Charles | 4,225 | 20,892 | 380.29 MB | 82% / 76% |
+| Maine (`us-me`) | 4 | 676,907 (36,426) | Knox, Piscataquis | 1,168 | 8,348 | 287.80 MB | 92% / 92% |
+| Maryland (`us-md`) | 7 | 3,755,147 (77,418) | Allegany, Garrett | 4,013 | 332,222 | 698.15 MB | 90% / 86% |
+| Massachusetts (`us-ma`) | 7 | 2,544,463 (45,195) | Franklin, Nantucket | 5,039 | 251,662 | 583.18 MB | 94% / 93% |
+| Michigan (`us-mi`) | 5 | 5,544,196 (101,888) | Mason, Saginaw | 8,067 | 294,933 | 965.16 MB | 71% / 59% |
+| Minnesota (`us-mn`) | 6 | 3,106,463 (55,750) | Isanti, Marshall | 4,610 | 61,976 | 661.34 MB | 76% / 70% |
+| Mississippi (`us-ms`) | 5 | 1,638,957 (35,371) | Winston, Yalobusha | 2,427 | 25,751 | 399.45 MB | 81% / 73% |
+| Missouri (`us-mo`) | 9 | 3,508,668 (66,652) | Jasper, Nodaway | 5,006 | 53,301 | 744.49 MB | 86% / 84% |
+| Montana (`us-mt`) | 5 | 628,617 (31,021) | Ravalli, Rosebud | 896 | 3,652 | 303.51 MB | 74% / 63% |
+| Nebraska (`us-ne`) | 7 | 410,019 (7,665) | 68114, 68520 (ZIP codes) | 1,641 | 5,938 | 270.69 MB | 89% / 86% |
+| Nevada (`us-nv`) | 6 | 1,249,381 (7,714) | 89508, 89510 (ZIP codes) | 1,934 | 33,412 | 341.12 MB | 67% / 62% |
+| New Hampshire (`us-nh`) | 4 | 487,412 (33,708) | Coos, Sullivan | 993 | 68,335 | 363.76 MB | 71% / 65% |
+| New Jersey (`us-nj`) | 6 | 3,511,766 (77,489) | Hunterdon, Salem | 6,478 | 570,319 | 782.73 MB | 82% / 76% |
+| New Mexico (`us-nm`) | 6 | 1,360,831 (29,988) | Mora, Rio Arriba | 1,587 | 8,842 | 331.40 MB | 54% / 37% |
+| North Dakota (`us-nd`) | 4 | 527,441 (34,051) | Traill, Williams | 625 | 3,393 | 187.82 MB | 74% / 64% |
+| Ohio (`us-oh`) | 6 | 5,312,440 (95,286) | Carroll, Medina | 9,387 | 174,098 | 964.95 MB | 61% / 46% |
+| Oklahoma (`us-ok`) | 7 | 902,449 (24,321) | Osage, Wagoner | 3,280 | 11,671 | 429.22 MB | 83% / 78% |
+| Oregon (`us-or`) | 5 | 3,936,690 (69,063) | Klamath, Wallowa | 2,952 | 56,419 | 516.81 MB | 79% / 70% |
+| Pennsylvania (`us-pa`) | 8 | 5,355,218 (97,559) | Beaver, Wyoming | 9,945 | 351,625 | 1144.41 MB | 72% / 63% |
+| Rhode Island (`us-ri`) | 4 | 412,904 (8,218) | 02807, 02915 (ZIP codes) | 782 | 74,348 | 253.55 MB | 84% / 83% |
+| South Dakota (`us-sd`) | 7 | 234,771 (14,123) | Butte, Davison | 694 | 1,291 | 184.73 MB | 89% / 84% |
+| Tennessee (`us-tn`) | 9 | 4,131,226 (79,904) | Lauderdale, Maury | 4,517 | 32,963 | 686.76 MB | 84% / 79% |
+| Utah (`us-ut`) | 7 | 1,547,939 (31,214) | Box Elder, Juab | 1,995 | 31,036 | 336.54 MB | 78% / 71% |
 | Vermont (`us-vt`) | 5 | 310,414 (33,659) | Essex, Franklin | 540 | 62,935 | 242.05 MB | 96% / 95% |
+| Virginia (`us-va`) | 8 | 3,997,390 (74,175) | Middlesex, Stafford | 5,872 | 261,835 | 1078.85 MB | 88% / 84% |
+| Washington (`us-wa`) | 3 | 4,158,592 (76,052) | Ferry, Skagit | 5,278 | 269,632 | 696.31 MB | 84% / 79% |
+| West Virginia (`us-wv`) | 6 | 1,125,055 (28,420) | Greenbrier, Wirt | 1,636 | 140,916 | 644.90 MB | 69% / 56% |
+| Wisconsin (`us-wi`) | 5 | 4,874,281 (89,970) | Buffalo, Jefferson | 4,665 | 95,915 | 765.97 MB | 67% / 53% |
+| Wyoming (`us-wy`) | 7 | 458,925 (8,776) | 82513, 82520 (ZIP codes) | 456 | 2,107 | 244.84 MB | 90% / 88% |
 <!-- states-table:end -->
 
 Not measured for these states: driving times (no reference isochrones), public transport against

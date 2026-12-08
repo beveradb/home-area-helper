@@ -43,7 +43,7 @@ def test_region_config(code):
     # the view the map opens on is inside the region, at a zoom that shows a state
     w, south, e, n = s.bbox
     lon, lat = s.default_view["center"]
-    assert w < lon < e and south < lat < n and 4.5 <= s.default_view["zoom"] <= 11.5  # the District of Columbia is 10 miles across
+    assert w < lon < e and south < lat < n and 3 <= s.default_view["zoom"] <= 11.5  # Alaska whole; the District of Columbia is 10 miles across
     assert s.basemap_max_zoom in (12, 13)
     assert m.ADDRESS_POINTS is s.address_points and callable(m.build_transit)
 
@@ -126,3 +126,22 @@ def test_zip_prefixes_for_the_corpus_cover_every_scaffolded_state():
         for p in (p for r in ranges for p in r):
             assert p not in seen, f"{p:03d} is listed for {seen.get(p)} and {st}"
             seen[p] = st
+
+
+def test_validate_fails_a_state_whose_neighbour_has_no_admin_area(tmp_path):
+    from hah import validate
+
+    region = tmp_path / "us-al"
+    (region / "geocode").mkdir(parents=True)
+    areas = [{"names": ["Madison County", "Alabama"]}, {"names": ["Escambia County", "Florida"]}, {"names": ["Hamilton County", "Tennessee"]}, {"names": []}]
+    (region / "geocode/admin.json").write_text(json.dumps({"areas": areas}))
+    report = validate.Report(echo=False)
+    validate.check_neighbours(region, "us-al", report)
+    assert report.failed and "mississippi, georgia" in str(report.lines[-1])
+    areas += [{"names": ["Lowndes County", "Mississippi"]}, {"names": ["Muscogee County", "Georgia"]}]
+    (region / "geocode/admin.json").write_text(json.dumps({"areas": areas}))
+    report = validate.Report(echo=False)
+    validate.check_neighbours(region, "us-al", report)
+    assert not report.failed
+    validate.check_neighbours(tmp_path / "gb", "gb", report)  # not a US state: nothing to check
+    assert not report.failed
