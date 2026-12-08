@@ -12,8 +12,75 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Which parts of the repo this change touches. Each test job below runs only when something it
+  # depends on changed, so a docs-only change runs none of them (skipped jobs count as passed).
+  # The cross-folder reads are listed too: the app and engine read listings' filters.json, and a
+  # pipeline test reads app/src/criteria.ts. A change to this workflow runs everything.
+  # On a push to main the app's jobs also run whenever the site differs from what Cloudflare
+  # serves: a docs-only push may have cancelled the run of an app change before it, and deploy.yml
+  # would ship that change after this run passes.
+  changes:
+    name: What changed
+    runs-on: ubuntu-latest
+    outputs:
+      js: ${{ steps.filter.outputs.js == 'true' || steps.site.outputs.changed == 'true' }}
+      e2e: ${{ steps.filter.outputs.node == 'true' || steps.app.outputs.runtime == 'true' || steps.site.outputs.changed == 'true' }}
+      pipeline: ${{ steps.filter.outputs.pipeline }}
+      listings: ${{ steps.filter.outputs.listings }}
+      playwright: ${{ steps.pw.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dorny/paths-filter@v3
+        id: filter
+        with:
+          filters: |
+            ci: &ci
+              - .github/workflows/ci.yml
+              - .github/scripts/**
+            node: &node
+              - *ci
+              - package.json
+              - package-lock.json
+              - engine/**
+              - listings/hah_listings/filters.json
+            js:
+              - *node
+              - app/**
+            pipeline:
+              - *ci
+              - pipeline/**
+              - app/src/criteria.ts
+            listings:
+              - *ci
+              - listings/**
+      # The app files the end-to-end suite exercises: not the live checks, corpus or scripts.
+      # (A negated pattern only excludes when every pattern must match, hence a second step.)
+      - uses: dorny/paths-filter@v3
+        id: app
+        with:
+          predicate-quantifier: every
+          filters: |
+            runtime:
+              - app/**
+              - '!app/corpus/**'
+              - '!app/scripts/**'
+              - '!app/e2e/live/**'
+              - '!app/playwright.live.config.ts'
+              - '!app/**/*.md'
+      - id: site
+        if: github.event_name == 'push'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: echo "changed=$(.github/scripts/site-changed.sh)" >> "$GITHUB_OUTPUT"
+      # The Playwright image's tag must match the installed @playwright/test exactly.
+      - id: pw
+        run: echo "version=$(jq -r '.packages["node_modules/playwright"].version' package-lock.json)" >> "$GITHUB_OUTPUT"
+
   js:
     name: Engine + app (typecheck, tests, build)
+    needs: changes
+    if: needs.changes.outputs.js == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,6 +95,8 @@ jobs:
 
   pipeline:
     name: Pipeline (pytest, fixture data only)
+    needs: changes
+    if: needs.changes.outputs.pipeline == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -35,12 +104,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: pipeline/uv.lock
       - run: sudo apt-get update && sudo apt-get install -y osmium-tool
       - run: uv sync -p 3.13
       - run: uv run pytest -m "not network" --cov=hah --cov-report=term
 
   listings:
     name: Listings service (pytest, recorded fixtures only)
+    needs: changes
+    if: needs.changes.outputs.listings == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -48,12 +122,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: listings/uv.lock
       - run: uv sync -p 3.12
       - run: uv run pytest --cov=hah_listings --cov-report=term --cov-fail-under=80
 
   e2e:
     name: End-to-end (Playwright, committed Peterborough test region)
+    needs: changes
+    if: needs.changes.outputs.e2e == 'true'
     runs-on: ubuntu-latest
+    # Playwright's own image has Chromium and every system library it needs, so nothing is
+    # installed per run (apt took up to 3 minutes on a slow mirror).
+    container:
+      image: mcr.microsoft.com/playwright:v${{ needs.changes.outputs.playwright }}-noble
+      options: --ipc=host
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -61,8 +145,6 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
-        working-directory: app
       - run: npx playwright test --reporter=line
         working-directory: app
       - uses: actions/upload-artifact@v4

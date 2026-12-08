@@ -11,6 +11,8 @@ export default defineConfig({
   testIgnore: [/prod\.spec\.ts/, /live\//],
   timeout: 60_000,
   retries: process.env.CI ? 1 : 0,
+  // GitHub's runners have 4 cores; Playwright's default would use 2
+  workers: process.env.CI ? 4 : undefined,
   use: { baseURL: `http://localhost:${APP_PORT}`, trace: "retain-on-failure" },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1400, height: 900 } }, testIgnore: [/(mobile|prod)\.spec\.ts/, /live\//] },
