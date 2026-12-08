@@ -16,6 +16,7 @@ dependencies = [
   "rasterio>=1.4",
   "duckdb>=2.0.1",
   "holidays>=0.110",
+  "boto3>=1.44.20",
 ]
 
 [project.scripts]
