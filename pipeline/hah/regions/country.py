@@ -176,7 +176,9 @@ class Country:
     feeds: list | Callable[[], list] | None = None
     holidays: str = ""  # ISO country code for the public holidays the service date avoids
     holidays_subdiv: str | None = None
-    timezone: str = "UTC"
+    #: the country's clock, for timetables written in another one; None where the country has
+    #: several (Australia, Canada): each feed is then read on its own clock
+    timezone: str | None = "UTC"
     mode_labels: dict[str, str] = field(default_factory=dict)
     portals: list[str] = field(default_factory=list)
     home_links: list[dict] = field(default_factory=list)

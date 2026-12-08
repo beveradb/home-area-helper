@@ -195,7 +195,7 @@ _SECS = """CREATE OR REPLACE MACRO secs(t) AS CASE WHEN t IS NULL OR trim(t) = '
 _WEEKDAYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 
 
-def read_feed(zip_path: Path, date: dt.date, lo_s: int, hi_s: int, *, region_tz: str, feed_tz: str | None = None) -> dict:
+def read_feed(zip_path: Path, date: dt.date, lo_s: int, hi_s: int, *, region_tz: str | None, feed_tz: str | None = None) -> dict:
     """Connections of one feed on ``date`` that leave at or after ``lo_s`` and arrive by ``hi_s``
     (seconds after the region's local midnight). Returns arrays keyed like ``Timetable``'s plus the
     feed's own stop and trip ids."""
@@ -228,7 +228,9 @@ def read_feed(zip_path: Path, date: dt.date, lo_s: int, hi_s: int, *, region_tz:
             row = con.execute(f"SELECT mode(trim(agency_timezone)) FROM {table('agency.txt')}").fetchone()
             tz = (row[0] or "").strip() if row else None
         shift = 0
-        if tz and tz != region_tz:
+        # (no region time zone: a country with several, Australia. Each feed is read on its own
+        # clock, so "arrive by 09:00" is 09:00 where the journey is)
+        if tz and region_tz and tz != region_tz:
             noon = dt.datetime.combine(date, dt.time(12))
             shift = int((noon.replace(tzinfo=ZoneInfo(region_tz)).utcoffset() - noon.replace(tzinfo=ZoneInfo(tz)).utcoffset()).total_seconds())
 
@@ -313,7 +315,7 @@ def _values(a) -> list:
     return a.tolist()
 
 
-def build_timetable(feeds: list[Feed], date: dt.date, *, arrive_by: str = "09:00", region_tz: str,
+def build_timetable(feeds: list[Feed], date: dt.date, *, arrive_by: str = "09:00", region_tz: str | None,
                     bbox: tuple[float, float, float, float] | None = None) -> Timetable:
     h, m = (int(x) for x in arrive_by.split(":"))
     hi = h * 3600 + m * 60
@@ -454,7 +456,7 @@ def write_transit(tt: Timetable, out_dir: Path) -> dict:
     return meta
 
 
-def build_transit(out_dir: Path, feeds: list[Feed], *, country: str, subdiv: str | None = None, region_tz: str,
+def build_transit(out_dir: Path, feeds: list[Feed], *, country: str, subdiv: str | None = None, region_tz: str | None,
                   bbox: tuple[float, float, float, float] | None = None, date: dt.date | None = None) -> dict:
     """The region's ``build_transit`` step. ``HAH_TRANSIT_DATE`` (YYYY-MM-DD) fixes the day."""
     import os
