@@ -2,12 +2,12 @@
 # "Building in the cloud"). Built on the builder itself, keyed by a hash of this file and uv.lock,
 # and kept in ECR. Works for arm64 (the Graviton builders) and amd64.
 #   docker build -f pipeline/Dockerfile -t homearea-pipeline pipeline
-FROM ghcr.io/osgeo/gdal:ubuntu-small-latest AS tippecanoe
+FROM ghcr.io/osgeo/gdal:ubuntu-small-3.13.3 AS tippecanoe
 RUN apt-get update && apt-get install -y --no-install-recommends build-essential git ca-certificates libsqlite3-dev zlib1g-dev \
  && git clone --depth 1 --branch 2.79.0 https://github.com/felt/tippecanoe /src/tippecanoe \
  && make -C /src/tippecanoe -j"$(nproc)" && make -C /src/tippecanoe install PREFIX=/opt/tippecanoe
 
-FROM ghcr.io/osgeo/gdal:ubuntu-small-latest
+FROM ghcr.io/osgeo/gdal:ubuntu-small-3.13.3
 ARG PMTILES_VERSION=1.31.2
 ENV DEBIAN_FRONTEND=noninteractive \
     UV_CACHE_DIR=/opt/uv-cache \
