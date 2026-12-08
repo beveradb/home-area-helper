@@ -25,6 +25,7 @@ import leuven from "./assets/example-be.jpg";
 import oslo from "./assets/example-no.jpg";
 import dublin from "./assets/example-ie.jpg";
 import belfast from "./assets/example-nir.jpg";
+import madrid from "./assets/example-es.jpg";
 import { type AnySearch, DEFAULT_PREFS, newTarget } from "./state/types";
 
 export interface Example {
@@ -216,6 +217,17 @@ export const EXAMPLES: Record<string, Example> = {
     image: copenhagen,
     search: {
       targets: [newTarget({ id: "example", label: "København H", at: [12.5649, 55.6727], modes: { cycle: 20 } })],
+      combine: "all",
+      filters: { deprivation: { overall: 6 }, walkability: 0 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
+  es: {
+    caption: "Within a 20 minute cycle of the Universidad Complutense de Madrid, in the lower half for hardship",
+    image: madrid,
+    search: {
+      targets: [newTarget({ id: "example", label: "Universidad Complutense de Madrid", at: [-3.7285, 40.449], modes: { cycle: 20 } })],
       combine: "all",
       filters: { deprivation: { overall: 6 }, walkability: 0 },
       area: null,
