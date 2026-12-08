@@ -181,6 +181,8 @@ interface Language {
   streetEnd?: RegExp;
   streetStart?: Set<string>;
   ordinal?: RegExp;
+  /** a number written "1896/46" is the building's register number, then the number on the street: the second is the address (Czech) */
+  streetNumberAfterSlash?: boolean;
 }
 const words = (s: string) => new Set(s.split(" "));
 export const LANGUAGES: Record<string, Language> = {
@@ -190,12 +192,16 @@ export const LANGUAGES: Record<string, Language> = {
   sv: { numberAfter: true, streetEnd: /(?:gatan|gata|vagen|vag|stigen|stig|grand|granden|torget|torg|allen|backen|leden|kajen|esplanaden|promenaden|slingan|plan|platsen|plats)$/ },
   da: { numberAfter: true, streetEnd: /(?:gade|vej|vejen|alle|straede|plads|boulevard|vaenget|stien|torv|kaj|vaenge)$/ },
   fi: { numberAfter: true, streetEnd: /(?:katu|tie|kuja|polku|vayla|kaari|kaarre|kierto|portti|raitti|rinne|tori|aukio|puistikko|gatan|vagen|gata|vag|granden|grand|stigen|backen|brinken|bagen|svangen|stranden|esplanaden|allen)$/ },
-  fr: { streetStart: words("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement clos ruelle chaussee venelle hameau cite dreve") },
+  // Icelandic: one word, the number after; the nominative and the dative an address is written in
+  is: { numberAfter: true, streetEnd: /(?:gata|gotu|vegur|vegi|braut|stigur|stig|straeti|trod|sund|sundi|torg|torgi)$/ },
+  // Czech: the number after the street; most streets are an adjective with no kind of street at all
+  cs: { numberAfter: true, streetStart: words("ulice trida namesti nabrezi"), streetNumberAfterSlash: true },
+  fr: { streetStart: words("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement clos ruelle chaussee venelle hameau cite dreve montee traverse domaine cour sente villa") },
   // Belgium: Dutch, French and German in one country, the number after the street in all three
   be: {
     numberAfter: true,
     streetEnd: /(?:straat|str|weg|laan|plein|gracht|kade|singel|dijk|steeg|dreef|plantsoen|markt|baan|allee|boulevard|lei|vest|steenweg|kouter|plaats|straatje|strasse|gasse|platz)$/,
-    streetStart: words("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement clos ruelle chaussee venelle hameau cite dreve steenweg"),
+    streetStart: words("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement clos ruelle chaussee venelle hameau cite dreve montee traverse domaine cour sente villa steenweg"),
     ordinal: DUTCH_ORDINAL,
   },
   es: { numberAfter: true, streetStart: words("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa passeig rua kalea glorieta pasaje urbanizacion callejon calleja cuesta carril poligono travessera travessia cami passatge praza estrada etorbidea bidea errepidea") },
@@ -307,7 +313,8 @@ export function dropCountry(text: string, names: string[] | undefined): string {
   if (!names?.length) return text;
   // the longest first: "Northern Ireland" whole, not its last word
   const alt = [...names].sort((a, b) => b.length - a.length).map((n) => escape(n)).join("|");
-  const out = text.replace(new RegExp(String.raw`[\s,]+(?:${alt})[\s,.]*$`, "i"), "");
+  // (not after "de", "of" and the like with no comma: "Place de Belgique" and "Rue d'Irlande" are streets)
+  const out = text.replace(new RegExp(String.raw`(?<!\b(?:de|du|des|of|van|von|der|den|la|le))[\s,]+(?:${alt})[\s,.]*$`, "i"), "");
   return out.trim().length >= 2 ? out : text;
 }
 
@@ -1275,7 +1282,8 @@ export class Geocoder {
    * looking at), so the Starbucks nearby comes before one across the state.
    */
   async search(query: string, around?: LngLat, fixTypos = true): Promise<PlaceResult[]> {
-    const raw = dropCountry(query.trim(), this.opts.countryNames);
+    // ("13, rue Erasme": a comma after the house number, as Luxembourg and France write it, is no break)
+    const raw = dropCountry(query.trim(), this.opts.countryNames).replace(/^(\d{1,3}[a-z]?)\s*,\s*(?=\p{L})/iu, "$1 ");
     if (raw.length < 2) return [];
     // `around` is passed down, not kept: two searches at once each rank around their own spot
     const pt = await this.point(raw, around);
@@ -1332,7 +1340,8 @@ export class Geocoder {
         const here: PlaceResult = { label: hit.area ?? found.code.toUpperCase().replace(/\s+/g, " "), detail: hit.area ? (this.format.areaLabel ?? this.format.label) : this.format.label, kind: "postcode", at };
         if (found.whole || found.rest.length < 2 || /^\d+\s?[a-z]?$/i.test(found.rest)) return [here];
         postcodeAfter = here;
-        nameQuery = cleanQuery(found.rest, this.state);
+        // ("…, Newtown NSW 2042": with the code gone, the state before it is at the end)
+        nameQuery = cleanQuery(dropCountry(found.rest, this.opts.countryNames), this.state);
         if (!around) around = at;
       }
     } else if (this.ukCodes) {
@@ -1368,6 +1377,7 @@ export class Geocoder {
     // a Dutch street that starts with an ordinal and has no number after it ("2e Weteringdwarsstraat"):
     // its "2e" is part of its name. (Checked before moving a number: "Hoofdweg 67e" is house 67e)
     const ordinalStreet = !!this.lang?.ordinal?.test(nameQuery.trim()) && numberFirst(nameQuery) === nameQuery;
+    if (this.lang?.streetNumberAfterSlash) nameQuery = nameQuery.replace(/\b\d{1,5}\/(\d{1,4}[a-z]?)\b/gi, "$1");
     if (this.lang?.numberAfter) nameQuery = numberFirst(nameQuery);
     // a ZIP code in an address says roughly where, when nothing else does
     const typedZip = this.zip ? zipInAddress(raw) : null;

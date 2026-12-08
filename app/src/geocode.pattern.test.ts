@@ -51,6 +51,8 @@ test("the country's names are dropped from the end", () => {
   expect(dropCountry("Ireland", ["Ireland"])).toBe("Ireland");
   expect(dropCountry("New Ireland Road", ["Ireland"])).toBe("New Ireland Road");
   expect(dropCountry("Leeds", undefined)).toBe("Leeds");
+  expect(dropCountry("Place de Belgique", ["Belgique", "Belgium"])).toBe("Place de Belgique");
+  expect(dropCountry("Place de Belgique, Bruxelles, Belgique", ["Belgique", "Belgium"])).toBe("Place de Belgique, Bruxelles");
   expect(dropCountry("Belfast, Northern Ireland", ["Ireland", "Northern Ireland"])).toBe("Belfast");
 });
 
@@ -78,6 +80,12 @@ describe("a pattern country's search", () => {
     const r = await au().search("12 Smith Street, Surry Hills NSW 2010, Australia");
     expect(r[0]).toMatchObject({ kind: "address", label: "12 Smith Street" });
     expect(r[1]).toMatchObject({ kind: "postcode", label: "2010" });
+  });
+  test("the state before the code is dropped with it", async () => {
+    const g = geocoder(files, { postcode: "pattern", postcodeFormat: AU, countryNames: ["Australia", "NSW", "New South Wales"], locale: "en-GB", find, admin: "geocode/admin.json", bbox: [112, -44, 154, -10] });
+    const r = await g.search("12 Smith Street, Surry Hills NSW 2010");
+    expect(r[0]).toMatchObject({ kind: "address", label: "12 Smith Street" });
+    expect((await g.search("Sydney NSW"))[0]).toMatchObject({ label: "Sydney", kind: "city" });
   });
   test("a place and its code", async () => {
     const r = await au().search("Sydney 2000");
@@ -130,6 +138,19 @@ describe("other languages' addresses (geocode.language)", () => {
     expect((await be.search("Rue de la Loi 16, Bruxelles"))[0]).toMatchObject({ kind: "address", label: "Rue de la Loi 16" });
     expect((await be.search("rue de la loi"))[0]).toMatchObject({ kind: "street", label: "Rue de la Loi" });
     expect((await be.search("3000 Leuven")).map((r) => r.kind)).toContain("postcode");
+  });
+  test("a comma after the house number is no break (Luxembourg, France)", async () => {
+    const fr = geocoder(nordic, { ...base, postcode: "none", language: "fr" });
+    expect((await fr.search("12, rue de Rivoli, Paris"))[0]).toMatchObject({ kind: "address", label: "12 Rue de Rivoli" });
+  });
+  test("Czech: the number after the street; of \"1896/46\" the second is the number on the street", async () => {
+    const files: Record<string, unknown> = {
+      "geocode/addr/keys/v.json": { vin: 1 },
+      "geocode/addr/vin.json": [["Vinohradská", "Praha, 12000", [["46", 14.4414, 50.0769], ["12", 14.4345, 50.0786]], [], 0]],
+    };
+    const cz = geocoder(files, { ...base, postcode: "none", language: "cs" });
+    expect((await cz.search("Vinohradská 12, Praha"))[0]).toMatchObject({ kind: "address", label: "Vinohradská 12" });
+    expect((await cz.search("Vinohradská 1896/46, Praha"))[0]).toMatchObject({ kind: "address", label: "Vinohradská 46", at: [14.4414, 50.0769] });
   });
   test("Spanish: the kind of street first, the number after", async () => {
     const es = geocoder(nordic, { ...base, postcode: "none", language: "es" });

@@ -32,7 +32,8 @@ area the map shows. The site draws the areas that meet everything you chose, nam
 gives you a property-portal link for each one, so you can set up alerts for new listings there.
 
 It covers Great Britain: England (IoD2025), Wales (WIMD 2025) and Scotland (SIMD 2020v2); the
-Netherlands; New Zealand, Ireland, Northern Ireland, Norway, Belgium and the other countries added since
+Netherlands; New Zealand, Australia, Ireland, Northern Ireland, Norway, Sweden, Finland, Iceland, Belgium,
+Luxembourg and the other countries added since
 (`docs/DATA-SOURCES.md`); and
 US states, the first five (South Carolina, North Carolina, Texas, New York and California) and, since
 2026-12-08, the other states of the lower 48 as each is built (`docs/DATA.md`, "The other US states"), each with the site's own economic-hardship

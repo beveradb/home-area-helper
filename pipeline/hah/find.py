@@ -62,9 +62,10 @@ GENERIC_STREET = {
 # the word a street is filed under when it has another, in a region whose manifest names that
 # language (``geocode.language``). Keep in step with LANGUAGES in app/src/geocode.ts.
 LANGUAGE_GENERIC: dict[str, frozenset[str]] = {
-    "fr": frozenset("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement clos ruelle chaussee venelle hameau cite dreve".split()),
-    "be": frozenset("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement clos ruelle chaussee venelle hameau cite dreve steenweg".split()),
+    "fr": frozenset("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement clos ruelle chaussee venelle hameau cite dreve montee traverse domaine cour sente villa".split()),
+    "be": frozenset("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement clos ruelle chaussee venelle hameau cite dreve montee traverse domaine cour sente villa steenweg".split()),
     "es": frozenset("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa passeig rua kalea glorieta pasaje urbanizacion callejon calleja cuesta carril poligono travessera travessia cami passatge praza estrada etorbidea bidea errepidea".split()),
+    "cs": frozenset("ulice trida namesti nabrezi".split()),
     "it": frozenset("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita".split()),
     "pt": frozenset("rua avenida praca travessa estrada largo alameda calcada beco".split()),
 }
@@ -284,7 +285,7 @@ def collect(pbf: Path, admin: AdminAreas | None = None) -> Collected:
         if kind:
             at = centroid(obj)
             if at:
-                places.add(tags, kind, *at)
+                places.add(tags, kind, *at, area=not obj.is_node())
         elif "name" in tags:
             poi = classify_poi(tags)
             if poi:

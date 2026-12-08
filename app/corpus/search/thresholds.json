@@ -188,5 +188,52 @@
     "town": 0.9,
     "cdp-bare": 0.9,
     "cdp": 0.78
+  },
+  "isl": {
+    "all": 0.77,
+    "address-full": 0.7,
+    "address": 0.73,
+    "address-typed": 0.74,
+    "town-bare": 0.9,
+    "village-bare": 0.95,
+    "postcode": 0.98
+  },
+  "se": {
+    "all": 0.94,
+    "town-bare": 0.96,
+    "village-bare": 0.9,
+    "postcode": 0.98
+  },
+  "lu": {
+    "all": 0.9,
+    "address-full": 0.83,
+    "address": 0.9,
+    "address-typed": 0.88,
+    "village-bare": 0.95,
+    "postcode": 0.98
+  },
+  "au": {
+    "all": 0.87,
+    "address-full": 0.8,
+    "address": 0.78,
+    "address-typed": 0.78,
+    "town-bare": 0.94,
+    "village-bare": 0.94,
+    "postcode": 0.98
+  },
+  "fi": {
+    "all": 0.94,
+    "town-bare": 0.95,
+    "village-bare": 0.91,
+    "postcode": 0.98
+  },
+  "cz": {
+    "all": 0.93,
+    "address-full": 0.91,
+    "address": 0.88,
+    "address-typed": 0.92,
+    "town-bare": 0.96,
+    "village-bare": 0.92,
+    "postcode": 0.98
   }
 }

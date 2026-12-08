@@ -77,6 +77,18 @@ class Settings:
     # asked for a second page, paced like a separate call (pace_s)
     budget_homeq: int = 300
     homeq_max_pages: int = 2
+    # Bien'ici (France) counts lookups (cells): one answer holds up to bienici_page_size homes (300 took),
+    # and a busier cell is asked for a second page, paced like a separate call (pace_s). Most ads blur
+    # their position: one is kept when its point is exact or within bienici_max_blur_m metres of the home
+    budget_bienici: int = 300
+    bienici_page_size: int = 300
+    bienici_max_pages: int = 2
+    bienici_max_blur_m: int = 250
+    # Sreality (Czechia) counts lookups (cells): one answer holds up to sreality_page_size homes (300 took),
+    # and a busier cell is asked for a second page, paced like a separate call (pace_s)
+    budget_sreality: int = 300
+    sreality_page_size: int = 300
+    sreality_max_pages: int = 2
     # How a scraped source's pages are fetched, in order (transport.py): direct, proxyempire, firecrawl.
     # A transport without its secret is left out. A refusal rests that transport (breaker steps) and the next is tried.
     transports_funda: tuple[str, ...] = ("direct", "proxyempire", "firecrawl")
@@ -263,6 +275,24 @@ REGIONS: dict[str, RegionConfig] = {
         adapters=["homeq"],
         redfin_market=None,
         currency="SEK",
+    ),
+    # France: the mainland and Corsica. Bien'ici takes the area as a polygon; most of its ads blur their
+    # position, and one is shown only where its point is within 250 m of the home (adapters/bienici.py).
+    "fr": RegionConfig(
+        id="fr",
+        bbox=(-5.6, 41.2, 9.8, 51.3),
+        adapters=["bienici"],
+        redfin_market=None,
+        currency="EUR",
+    ),
+    # Czechia. Sreality takes a box, not a polygon, and gives each home its own coordinates; a flat's
+    # bedrooms are its rooms less one ("2+kk"), and prices are in koruna (adapters/sreality.py).
+    "cz": RegionConfig(
+        id="cz",
+        bbox=(12.0, 48.5, 18.9, 51.1),
+        adapters=["sreality"],
+        redfin_market=None,
+        currency="CZK",
     ),
 }
 

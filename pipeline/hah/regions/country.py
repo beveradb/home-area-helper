@@ -188,7 +188,8 @@ class Country:
     #: cut the basemap to the country's own land (``area.country_outline``): its Natural Earth
     #: code(s) and the box its home land is in. For a country whose box or ring holds much more
     #: than itself; the map is then blank beyond its coast and border.
-    basemap_outline: tuple[str, tuple[float, float, float, float]] | None = None
+    #: (Or a function returning a GeoJSON feature: a province's outline from its own boundaries.)
+    basemap_outline: tuple[str, tuple[float, float, float, float]] | Callable[[], dict] | None = None
     #: zooms at which a new basemap file starts, where one file would be over 500 MB (``basemap.py``)
     basemap_bands: tuple[int, ...] = ()
 
@@ -284,7 +285,9 @@ class Country:
         from ..basemap import build_basemap as _build
 
         outline = None
-        if self.basemap_outline is not None:
+        if callable(self.basemap_outline):
+            outline = self.basemap_outline()
+        elif self.basemap_outline is not None:
             from ..area import country_outline
 
             outline = country_outline(self.basemap_outline[0], self.basemap_outline[1])

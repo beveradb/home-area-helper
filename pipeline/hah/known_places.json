@@ -86,7 +86,7 @@
  "fi": [
   {"index": "names", "name": "Helsinki", "kind": "city"},
   {"index": "names", "name": "Tampere", "kind": "city"},
-  {"index": "names", "name": "Aalto-yliopisto", "kind": "university"},
+  {"index": "names", "name": "Aalto-yliopisto"},
   {"index": "pc", "code": "00100"},
   {"index": "find", "name": "Ateneum"},
   {"index": "addr", "name": "Mannerheimintie", "town": "Helsinki"}
@@ -439,5 +439,43 @@
   {"index": "names", "name": "University of Wyoming", "kind": "university"},
   {"index": "pc", "code": "82001"},
   {"index": "addr", "name": "Capitol Avenue", "town": "Cheyenne"}
+ ],
+ "isl": [
+  {"index": "names", "name": "Reykjavík", "kind": "city"},
+  {"index": "names", "name": "Akureyri"},
+  {"index": "pc", "code": "101"},
+  {"index": "pc", "code": "640"},
+  {"index": "find", "name": "Hallgrímskirkja"},
+  {"index": "addr", "name": "Laugavegur", "town": "Reykjavík"}
+ ],
+ "se": [
+  {"index": "names", "name": "Stockholm", "kind": "city"},
+  {"index": "names", "name": "Göteborg", "kind": "city"},
+  {"index": "pc", "code": "752 37"},
+  {"index": "find", "name": "Vasamuseet"},
+  {"index": "addr", "name": "Drottninggatan", "town": "Stockholm"}
+ ],
+ "lu": [
+  {"index": "names", "name": "Luxembourg", "kind": "city"},
+  {"index": "names", "name": "Esch-sur-Alzette"},
+  {"index": "pc", "code": "1468"},
+  {"index": "pc", "code": "L-4365"},
+  {"index": "find", "name": "Philharmonie Luxembourg"},
+  {"index": "addr", "name": "Avenue de la Liberté", "town": "Luxembourg"}
+ ],
+ "cz": [
+  {"index": "names", "name": "Praha", "kind": "city"},
+  {"index": "names", "name": "Brno", "kind": "city"},
+  {"index": "pc", "code": "60200"},
+  {"index": "find", "name": "Karlův most"},
+  {"index": "addr", "name": "Vinohradská", "town": "Praha"}
+ ],
+ "fr": [
+  {"index": "names", "name": "Paris", "kind": "city"},
+  {"index": "names", "name": "Lyon", "kind": "city"},
+  {"index": "names", "name": "Pézenas"},
+  {"index": "pc", "code": "33000"},
+  {"index": "find", "name": "Tour Eiffel"},
+  {"index": "addr", "name": "Rue de la Paix", "town": "Paris"}
  ]
 }

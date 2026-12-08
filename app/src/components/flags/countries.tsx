@@ -133,6 +133,15 @@ const portugal = () => (
   </>
 );
 
+/** Czechia: white over red, with a blue triangle at the hoist reaching the middle. */
+const czechia = () => (
+  <>
+    <rect width="300" height="100" fill="#fff" />
+    <rect y="100" width="300" height="100" fill="#D7141A" />
+    <polygon points="0,0 150,100 0,200" fill="#11457E" />
+  </>
+);
+
 export const COUNTRY_FLAGS: Record<string, (id: string) => ReactNode> = {
   ie: () => bands(["#169B62", "#fff", "#FF883E"], true),
   fr: () => bands(["#0055A4", "#fff", "#EF4135"], true),
@@ -147,6 +156,11 @@ export const COUNTRY_FLAGS: Record<string, (id: string) => ReactNode> = {
   se: () => cross("#006AA7", "#FECC02"),
   dk: () => cross("#C8102E", "#fff"),
   fi: () => cross("#fff", "#002F6C"),
+  isl: () => cross("#02529C", "#fff", "#DC1E35"),
+  lu: () => bands(["#EA141D", "#fff", "#51ADDA"], false),
+  ee: () => bands(["#0072CE", "#000", "#fff"], false),
+  pl: () => bands(["#fff", "#DC143C"], false),
+  cz: czechia,
   au: australia,
   nz: newZealand,
   ca: canada,
