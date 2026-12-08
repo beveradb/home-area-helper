@@ -39,9 +39,16 @@ OUT = Path(__file__).resolve().parents[2] / "app/src/data/overview-map.json"
 # loaded only with that region. Regions listed in app/src/config.ts get one; pass others by id.
 OUTLINES = OUT.parent / "outlines"
 OUTLINE_REGIONS = ["gb", "us-sc", "us-nc", "us-tx", "us-ny", "us-ca", "nl"]
+# A country that is one region: its Natural Earth code, and the box its home land is in (the parts
+# of the country whose middle is outside it are left out: overseas territories, far islands).
+# Northern Ireland is the United Kingdom's part on the island of Ireland. Each gets an outline too.
+COUNTRY_REGIONS: dict[str, tuple[str, tuple[float, float, float, float]]] = {
+    "nl": ("NLD", (0.0, 50.0, 8.0, 54.0)),
+}
 TOL_OUTLINE = 0.003  # degrees a region's own outline may stray (about 300 m)
-# what the map can ever show: North America and Europe, with room around them
-FRAME = (-140.0, -35.0, 60.0, 78.0)
+# what the map can ever show: the inhabited world (it showed North America and Europe only until
+# regions were added beyond them, 2026-12-08). The picker's view fits the regions published.
+FRAME = (-170.0, -56.0, 180.0, 78.0)
 UNITS = 10  # map units per degree of longitude
 TOL_LAND = 3.0  # how far a simplified coast may stray, in map units (about 0.3°)
 TOL_FINE = 1.0  # for the states and regions people press (0.1°)
@@ -147,17 +154,18 @@ def great_britain(uk) -> object:
     return unary_union(keep)
 
 
-def european_netherlands(nld) -> object:
-    """The Netherlands in Europe: Natural Earth's country less its Caribbean islands (Bonaire,
-    Sint Eustatius, Saba), which are west of the Atlantic."""
-    parts = nld.geoms if hasattr(nld, "geoms") else [nld]
-    return unary_union([p for p in parts if p.centroid.x > 0])
+def home_land(country, home: tuple[float, float, float, float]) -> object:
+    """The parts of a country whose middle is inside ``home``: the Netherlands without its
+    Caribbean islands, France without its overseas departments."""
+    w, s, e, n = home
+    parts = country.geoms if hasattr(country, "geoms") else [country]
+    return unary_union([p for p in parts if w <= p.centroid.x <= e and s <= p.centroid.y <= n])
 
 
 def main() -> None:
     frame = box(*FRAME)
     land, regions = [], {}
-    wanted = sys.argv[1:] or OUTLINE_REGIONS
+    wanted = sys.argv[1:] or [*OUTLINE_REGIONS, *(r for r in COUNTRY_REGIONS if r not in OUTLINE_REGIONS)]
     shapes = {}  # region id -> its shape in degrees, for its outline file
     for code, name, geom in countries():
         if code == "USA" or not geom.intersects(frame):
@@ -166,9 +174,10 @@ def main() -> None:
         if code == "GBR":
             shapes["gb"] = great_britain(g)
             regions["gb"] = path(projected(shapes["gb"]), TOL_FINE, 0.5)
-        if code == "NLD":
-            shapes["nl"] = european_netherlands(geom)
-            regions["nl"] = path(projected(shapes["nl"]), TOL_FINE, 0.5)
+        for rid, (a3, home) in COUNTRY_REGIONS.items():
+            if code == a3:
+                shapes[rid] = home_land(geom, home)
+                regions[rid] = path(projected(shapes[rid]), TOL_FINE, 0.5)
         d = path(projected(g), TOL_LAND, 30.0)
         if d:
             land.append([name, d])
