@@ -99,7 +99,7 @@ def test_region_config():
     assert c.country_names == ("Spain", "España", "Espana", "ES")
     assert isinstance(c.postcode, PostcodeFormat)
     assert c.postcode.manifest() == {"pattern": r"\d{5}", "shard": 2, "position": "before-town", "label": "Postcode"}
-    assert c.portals == ["fotocasa"] and c.home_links == [] and c.listings is None
+    assert c.portals == ["fotocasa"] and c.home_links == [] and c.listings == {"url": "https://listings.homearea.info", "channels": ["rent", "buy"], "source": "fotocasa"}
     assert c.osm[0].url == "https://download.geofabrik.de/europe/spain-latest.osm.pbf" and c.osm[0].key == "osm/spain-latest.osm.pbf"
     assert c.mode_labels == {"train": "Train, metro & tram"}
 
@@ -526,7 +526,7 @@ def test_build_manifest(tmp_path):
     assert m["geocode"]["postcode"] == "pattern" and m["geocode"]["countryNames"] == ["Spain", "España", "Espana", "ES"]
     assert m["geocode"]["postcodeFormat"] == {"pattern": r"\d{5}", "shard": 2, "position": "before-town", "label": "Postcode"}
     assert m["geocode"]["language"] == "es"
-    assert m["portals"] == ["fotocasa"] and "homeLinks" not in m and "listings" not in m
+    assert m["portals"] == ["fotocasa"] and "homeLinks" not in m and m["listings"]["source"] == "fotocasa"
     assert m["modes"]["train"]["label"] == "Train, metro & tram"
     assert [i["id"] for i in m["zones"]["indicators"]] == ["overall", "income", "education", "employment"]
     texts = " ".join(a["text"] for a in m["attribution"])

@@ -44,8 +44,10 @@ Sources and why: ``docs/DATA-SOURCES.md``; the data: ``docs/DATA.md`` "Spain". D
   be old, and a feed with no service on the day adds nothing. Catalonia comes from the ATM's
   integrated feed there (``CATALONIA_IN_ATM``). FlixBus publishes no
   Spanish feed (403); its Europe-wide one is read, as coaches.
-- Homes (lead): Fotocasa takes the drawn area in a link (``portals=["fotocasa"]``; the link is
-  built in ``engine/src/portals.ts``). No listings service for now.
+- Homes: Fotocasa takes the drawn area in a link (``portals=["fotocasa"]``; the link is built in
+  ``engine/src/portals.ts``), and on the map the listings service reads Fotocasa's own search
+  pages for that area, to rent and to buy (``listings/hah_listings/adapters/fotocasa.py``: 150
+  lookups a day, two pages each, 4 s apart; 2026-12-08).
 """
 
 from __future__ import annotations
@@ -267,7 +269,7 @@ COUNTRY = Country(
     mode_labels={"train": "Train, metro & tram"},
     portals=["fotocasa"],
     home_links=[],
-    listings=None,
+    listings={"url": "https://listings.homearea.info", "channels": ["rent", "buy"], "source": "fotocasa"},
     # cut to Spain's own land, in two files by zoom: to z12 293 MB, z13 313 MB (dry runs, 2026-12-08)
     basemap_max_zoom=13,
     basemap_outline=("ESP", (-9.5, 35.9, 4.5, 43.9)),

@@ -227,7 +227,8 @@
     "daft",
     "propertypal",
     "boligsiden",
-    "boligportal"
+    "boligportal",
+    "fotocasa"
    ],
    "tag": "types",
    "complete": true,
@@ -270,7 +271,8 @@
     "viewau",
     "daft",
     "propertypal",
-    "boligsiden"
+    "boligsiden",
+    "fotocasa"
    ],
    "field": "baths",
    "complete": true,
@@ -463,7 +465,8 @@
     "sreality",
     "daft",
     "boligsiden",
-    "boligportal"
+    "boligportal",
+    "fotocasa"
    ],
    "field": "m2",
    "complete": true,
@@ -535,7 +538,8 @@
     "sreality",
     "daft",
     "boligsiden",
-    "boligportal"
+    "boligportal",
+    "fotocasa"
    ],
    "field": "m2",
    "complete": true,
@@ -1391,7 +1395,8 @@
     "oikotie",
     "bienici",
     "daft",
-    "propertypal"
+    "propertypal",
+    "fotocasa"
    ],
    "tag": "newHome",
    "complete": true,
@@ -1654,7 +1659,8 @@
     "bienici",
     "daft",
     "propertypal",
-    "boligsiden"
+    "boligsiden",
+    "fotocasa"
    ],
    "field": "daysOnMarket",
    "complete": true,
