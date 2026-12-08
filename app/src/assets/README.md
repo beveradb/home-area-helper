@@ -32,6 +32,11 @@
   in, with only the largest area's name shown. Map data © OpenStreetMap contributors; basemap by
   Protomaps.
 
+- `example-us-<st>.jpg` for the states added from 2026-12-08: the same for each (20 minute bike
+  ride to the university named in `STATE_EXAMPLES` in `../examples.ts`, very walkable), taken
+  headless with `scripts/capture-example.mjs` from that day's build of the state, fitted to the
+  largest area. Map data © OpenStreetMap contributors; basemap by Protomaps.
+
 To retake one without the live site: serve the build (`docs/ADDING-A-REGION.md`, step 6), run
 the app against it on its own port (`VITE_DATA_URL=http://localhost:<port> npx vite --port 5180`),
 open `/us/nc` at 390 px wide and 2x, press "See an example first", set `.map-wrap` and `.map`

@@ -242,3 +242,10 @@ def test_bag_rows():
     assert held == 1
     assert pts == [("Kalverstraat", "92a", "Amsterdam", "1012PH", 4.8915, 52.3702),
                    ("Damrak", "1", "Amsterdam", "1012LG", 4.8945, 52.3755)]
+
+
+def test_a_number_of_only_zeros_is_not_an_address():
+    rows = [{"X": "-72.5", "Y": "44.0", "Add_Number": n, "St_Name": "COLBY", "St_PosTyp": "ROAD", "Post_Comm": "LUNENBURG", "Post_Code": "05906"}
+            for n in ("0", "00", "10", "105")]
+    points, held = ap.parse_rows(rows, "nena", [-73, 43, -72, 45])
+    assert [p[1] for p in points] == ["10", "105"] and held == 0

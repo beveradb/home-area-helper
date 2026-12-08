@@ -595,6 +595,45 @@ describe("Where are you looking?", () => {
     expect(chooseRegion).toHaveBeenCalledWith("us-sc");
   });
 
+  test("many states: a box finds one by the start of its name or its two letters, and Enter takes the first", async () => {
+    const u = userEvent.setup();
+    zone("America/Chicago");
+    const names = ["Alabama", "Arizona", "Colorado", "Florida", "Illinois", "New Jersey", "New Mexico", "North Carolina", "Ohio", "West Virginia"];
+    const codes = ["al", "az", "co", "fl", "il", "nj", "nm", "nc", "oh", "wv"];
+    const states = names.map((name, i) => ({ id: `us-${codes[i]}`, name, version: "v", path: `us-${codes[i]}/v`, bbox: [-100, 30, -90, 40] as [number, number, number, number] }));
+    const chooseRegion = vi.fn(async () => undefined);
+    useApp.setState({ manifest: null, regionId: null, regions: [regions[0], ...states], regionAsk: { from: "first", view: "search" }, regionLevel: "us", chooseRegion });
+    render(<RegionStep />);
+    const rows = () => screen.getAllByRole("button").map((r) => r.textContent).slice(1); // after "All countries"
+    expect(rows()).toEqual(names); // by name, whatever the time zone guessed
+    const box = screen.getByRole("textbox", { name: "Find a state" });
+    await u.type(box, "new");
+    expect(rows()).toEqual(["New Jersey", "New Mexico"]);
+    await u.clear(box);
+    await u.type(box, "car");
+    expect(rows()).toEqual(["North Carolina"]); // any word of the name
+    await u.clear(box);
+    await u.type(box, "wv");
+    expect(rows()).toEqual(["West Virginia"]);
+    await u.clear(box);
+    await u.type(box, "zz");
+    expect(rows()).toEqual([]);
+    expect(screen.getByRole("status")).toHaveTextContent("No map of a state called “zz” yet.");
+    // Escape clears what was typed, and only then means "back to the countries"
+    await u.keyboard("{Escape}");
+    expect(box).toHaveValue("");
+    expect(screen.getByRole("heading", { name: "Where in the United States?" })).toBeInTheDocument();
+    await u.type(box, "flo{Enter}");
+    expect(chooseRegion).toHaveBeenCalledWith("us-fl");
+  });
+
+  test("a few states: no box", () => {
+    zone("Europe/London");
+    useApp.setState({ manifest: null, regionId: null, regions: [...regions, tx], regionAsk: { from: "first", view: "search" }, regionLevel: "us" });
+    render(<RegionStep />);
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+  });
+
   test("changing from a state opens at its country's states", () => {
     useApp.setState({ manifest, regionId: "us-sc", regions, regionAsk: null, regionLevel: null, view: "search" });
     useApp.getState().askRegion();

@@ -1,0 +1,600 @@
+{"q": "409 Mill St S, Fertile, MN 56540, USA", "cat": "address-google", "at": [-96.28023, 47.5301], "km": 0.3, "src": "openaddresses-mn", "county": "Polk"}
+{"q": "2737 134th Avenue Northwest, Andover", "cat": "address", "at": [-93.33618, 45.21394], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "1942 hawthorne avenue east saint paul mn 55119", "cat": "address-typed", "at": [-93.01849, 44.97824], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "2221 2221 Twin Bluff Rd Red Wing Mn 55066", "cat": "address-street-only", "at": [-92.54546, 44.54161], "km": 0.3, "src": "openaddresses-mn", "county": "Goodhue", "top": 5}
+{"q": "2096 Sandhill Drive, Shakopee, MN 55379, USA", "cat": "address-google", "at": [-93.47684, 44.76372], "km": 0.3, "src": "openaddresses-mn", "county": "Scott"}
+{"q": "634 4th St Sw, Long Prairie", "cat": "address", "at": [-94.87122, 45.96409], "km": 0.3, "src": "openaddresses-mn", "county": "Todd"}
+{"q": "2216 3rd avenue east hibbing mn 55746", "cat": "address-typed", "at": [-92.93883, 47.42461], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "6638 Highway 1", "cat": "address-street-only", "at": [-91.24576, 47.41045], "km": 0.3, "src": "openaddresses-mn", "county": "Lake", "top": 5}
+{"q": "15464 300th Street, New Prague, MN 56071, USA", "cat": "address-google", "at": [-93.57267, 44.51529], "km": 0.3, "src": "openaddresses-mn", "county": "Le Sueur"}
+{"q": "1317 E 8th St, Duluth", "cat": "address", "at": [-92.09028, 46.80538], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "15897 granada avenue north hugo mn 55038", "cat": "address-typed", "at": [-92.97697, 45.17999], "km": 0.3, "src": "openaddresses-mn", "county": "Washington"}
+{"q": "16421 County 8", "cat": "address-street-only", "at": [-92.32651, 43.72008], "km": 0.3, "src": "openaddresses-mn", "county": "Fillmore", "top": 5}
+{"q": "13952 Martin St Nw, Andover, MN 55304, USA", "cat": "address-google", "at": [-93.31617, 45.22455], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "5623 Oriole Ave, Mountain Iron", "cat": "address", "at": [-92.58421, 47.52702], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "1709 east 8th street duluth mn 55812", "cat": "address-typed", "at": [-92.08565, 46.80895], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "7810 Market", "cat": "address-street-only", "at": [-93.53853, 44.86194], "km": 0.3, "src": "openaddresses-mn", "county": "Carver", "top": 5}
+{"q": "466 109th Ave Nw, Coon Rapids, MN 55448, USA", "cat": "address-google", "at": [-93.27919, 45.16757], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "21786 Dahlia Lane, Farmington", "cat": "address", "at": [-93.15808, 44.63372], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota"}
+{"q": "7050 137th avenue northwest ramsey mn 55303", "cat": "address-typed", "at": [-93.44669, 45.22002], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "408 Warwick Street", "cat": "address-street-only", "at": [-93.16298, 44.92929], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey", "top": 5}
+{"q": "15507 Grove Circle North, Maple Grove, MN 55369, USA", "cat": "address-google", "at": [-93.47723, 45.13432], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "390 390 Ball Field Dr Red Wing Mn 55066, Red Wing", "cat": "address", "at": [-92.51614, 44.53987], "km": 0.3, "src": "openaddresses-mn", "county": "Goodhue"}
+{"q": "601 north hugo avenue duluth mn 55811", "cat": "address-typed", "at": [-92.13706, 46.80406], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "19035 Echo Lane", "cat": "address-street-only", "at": [-93.16845, 44.67341], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota", "top": 5}
+{"q": "8268 39th Street North, Lake Elmo, MN 55042, USA", "cat": "address-google", "at": [-92.9385, 45.00606], "km": 0.3, "src": "openaddresses-mn", "county": "Washington"}
+{"q": "16915 198th Ave Nw, Big Lake", "cat": "address", "at": [-93.69913, 45.3302], "km": 0.3, "src": "openaddresses-mn", "county": "Sherburne"}
+{"q": "4137 lake road 3 moose lake mn 55767", "cat": "address-typed", "at": [-92.69408, 46.47155], "km": 0.3, "src": "openaddresses-mn", "county": "Carlton"}
+{"q": "3947 Vista Road", "cat": "address-street-only", "at": [-93.49129, 46.1787], "km": 0.3, "src": "openaddresses-mn", "county": "Mille Lacs", "top": 5}
+{"q": "17949 Deer Run Drive, Nevis, MN 56467, USA", "cat": "address-google", "at": [-94.87652, 46.92199], "km": 0.3, "src": "openaddresses-mn", "county": "Hubbard"}
+{"q": "2117 Mohawk Avenue, Saint Paul", "cat": "address", "at": [-93.0133, 44.9682], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "5436 irving avenue north brooklyn center mn 55430", "cat": "address-typed", "at": [-93.30003, 45.05439], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "230 Centre Street East", "cat": "address-street-only", "at": [-95.41467, 44.50794], "km": 0.3, "src": "openaddresses-mn", "county": "Redwood", "top": 5}
+{"q": "2909 Mead Court, Burnsville, MN 55337, USA", "cat": "address-google", "at": [-93.234, 44.77382], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota"}
+{"q": "6121 Zenith Avenue South, Edina", "cat": "address", "at": [-93.321, 44.89143], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "2021 commerce dr centerville mn 55038", "cat": "address-typed", "at": [-93.04009, 45.16164], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "4801 Maple Road", "cat": "address-street-only", "at": [-93.33327, 44.91589], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "4854 263rd Street, Wyoming, MN 55092, USA", "cat": "address-google", "at": [-93.00797, 45.32995], "km": 0.3, "src": "openaddresses-mn", "county": "Chisago"}
+{"q": "2087 Saint Clair Avenue, Saint Paul", "cat": "address", "at": [-93.1886, 44.9345], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "1012 elm street south northfield mn 55057", "cat": "address-typed", "at": [-93.14997, 44.44889], "km": 0.3, "src": "openaddresses-mn", "county": "Rice"}
+{"q": "3147 164th Ave Ne", "cat": "address-street-only", "at": [-93.18899, 45.26808], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka", "top": 5}
+{"q": "607 6th Avenue West, Osakis, MN 56360, USA", "cat": "address-google", "at": [-95.16131, 45.86279], "km": 0.3, "src": "openaddresses-mn", "county": "Douglas"}
+{"q": "47196 820th Street, Heron Lake Township", "cat": "address", "at": [-95.13082, 43.67432], "km": 0.3, "src": "openaddresses-mn", "county": "Jackson"}
+{"q": "307 central avenue north brandon mn 56315", "cat": "address-typed", "at": [-95.59758, 45.96687], "km": 0.3, "src": "openaddresses-mn", "county": "Douglas"}
+{"q": "2108 Milwaukee Avenue", "cat": "address-street-only", "at": [-93.24027, 44.9616], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "993 Randolph Avenue, Saint Paul, MN 55102, USA", "cat": "address-google", "at": [-93.14224, 44.92706], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "1252 10th Avenue, Troy Township", "cat": "address", "at": [-96.44813, 44.03149], "km": 0.3, "src": "openaddresses-mn", "county": "Pipestone"}
+{"q": "881 saddlebrook pass chanhassen mn 55317", "cat": "address-typed", "at": [-93.54335, 44.87162], "km": 0.3, "src": "openaddresses-mn", "county": "Carver"}
+{"q": "4127 Oxford Street North", "cat": "address-street-only", "at": [-93.14354, 45.0662], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey", "top": 5}
+{"q": "2725 Rose Dr Se, Rochester, MN 55904, USA", "cat": "address-google", "at": [-92.42253, 44.00192], "km": 0.3, "src": "openaddresses-mn", "county": "Olmsted"}
+{"q": "13327 196th Ave Nw, Elk River", "cat": "address", "at": [-93.6064, 45.32694], "km": 0.3, "src": "openaddresses-mn", "county": "Sherburne"}
+{"q": "1850 maple st ne stewartville mn 55976", "cat": "address-typed", "at": [-92.48396, 43.86812], "km": 0.3, "src": "openaddresses-mn", "county": "Olmsted"}
+{"q": "18036 Green Gables Trail", "cat": "address-street-only", "at": [-93.22327, 44.68743], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota", "top": 5}
+{"q": "28414 Lake Street, Lastrup, MN 56364, USA", "cat": "address-google", "at": [-94.0627, 46.0389], "km": 0.3, "src": "openaddresses-mn", "county": "Morrison"}
+{"q": "28557 Jocelyn Avenue, Chisago City", "cat": "address", "at": [-92.90949, 45.36177], "km": 0.3, "src": "openaddresses-mn", "county": "Chisago"}
+{"q": "22115 22115 350th st goodhue mn 55027 goodhue mn 55027", "cat": "address-typed", "at": [-92.5861, 44.44325], "km": 0.3, "src": "openaddresses-mn", "county": "Goodhue"}
+{"q": "3924 Longfellow Avenue", "cat": "address-street-only", "at": [-93.24641, 44.93152], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "115 Main Street East, Eitzen, MN 55931, USA", "cat": "address-google", "at": [-91.46214, 43.50807], "km": 0.3, "src": "openaddresses-mn", "county": "Houston"}
+{"q": "16348 Palomino Lane, Maple Grove Township", "cat": "address", "at": [-94.05325, 46.3035], "km": 0.3, "src": "openaddresses-mn", "county": "Crow Wing"}
+{"q": "27731 tame fish lake road bay lake township mn 56444", "cat": "address-typed", "at": [-93.81643, 46.40738], "km": 0.3, "src": "openaddresses-mn", "county": "Crow Wing"}
+{"q": "612 3rd Avenue East", "cat": "address-street-only", "at": [-93.51848, 44.79725], "km": 0.3, "src": "openaddresses-mn", "county": "Scott", "top": 5}
+{"q": "967 87th Ave W, Duluth, MN 55808, USA", "cat": "address-google", "at": [-92.20987, 46.6927], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "1631 260th Street, Rosedale Township", "cat": "address", "at": [-95.92565, 47.26727], "km": 0.3, "src": "openaddresses-mn", "county": "Mahnomen"}
+{"q": "6412 orchard avenue north brooklyn center mn 55429", "cat": "address-typed", "at": [-93.34101, 45.07167], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "15365 Schroeder Circle Northeast", "cat": "address-street-only", "at": [-93.43784, 44.72672], "km": 0.3, "src": "openaddresses-mn", "county": "Scott", "top": 5}
+{"q": "13679 Monterey Avenue South, Savage, MN 55378, USA", "cat": "address-google", "at": [-93.33525, 44.75581], "km": 0.3, "src": "openaddresses-mn", "county": "Scott"}
+{"q": "209 209 Main St Wanamingo Mn 55983, Wanamingo", "cat": "address", "at": [-92.79032, 44.30397], "km": 0.3, "src": "openaddresses-mn", "county": "Goodhue"}
+{"q": "3241 fremont avenue south minneapolis mn 55408", "cat": "address-typed", "at": [-93.29543, 44.94341], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "23001 Hazel Lane", "cat": "address-street-only", "at": [-93.57198, 45.17902], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "4673 170th Street Southeast, Prior Lake, MN 55372, USA", "cat": "address-google", "at": [-93.42557, 44.70391], "km": 0.3, "src": "openaddresses-mn", "county": "Scott"}
+{"q": "12937 County Road 16, Crosslake", "cat": "address", "at": [-94.12907, 46.68213], "km": 0.3, "src": "openaddresses-mn", "county": "Crow Wing"}
+{"q": "7182 hinsdale island cook mn 55723", "cat": "address-typed", "at": [-92.44732, 47.90411], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "218 Rabbit Road", "cat": "address-street-only", "at": [-93.96253, 44.29319], "km": 0.3, "src": "openaddresses-mn", "county": "Le Sueur", "top": 5}
+{"q": "27178 143rd Street Northwest, Livonia Township, MN 55398, USA", "cat": "address-google", "at": [-93.63238, 45.46325], "km": 0.3, "src": "openaddresses-mn", "county": "Sherburne"}
+{"q": "28263 Jade Road, Saint Joseph", "cat": "address", "at": [-94.31128, 45.53382], "km": 0.3, "src": "openaddresses-mn", "county": "Stearns"}
+{"q": "130 2nd street clinton mn 56225", "cat": "address-typed", "at": [-96.43501, 45.46083], "km": 0.3, "src": "openaddresses-mn", "county": "Big Stone"}
+{"q": "1873 155th Avenue Northwest", "cat": "address-street-only", "at": [-93.31303, 45.25241], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka", "top": 5}
+{"q": "3608 103rd Trail North, Brooklyn Park, MN 55443, USA", "cat": "address-google", "at": [-93.32704, 45.14258], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "1809 Oak Street, Buffalo", "cat": "address", "at": [-93.83476, 45.19208], "km": 0.3, "src": "openaddresses-mn", "county": "Wright"}
+{"q": "13936 189th ave nw elk river mn 55330", "cat": "address-typed", "at": [-93.62196, 45.31515], "km": 0.3, "src": "openaddresses-mn", "county": "Sherburne"}
+{"q": "604 3rd Street Southwest", "cat": "address-street-only", "at": [-95.14438, 46.43768], "km": 0.3, "src": "openaddresses-mn", "county": "Wadena", "top": 5}
+{"q": "10313 Nicollet Avenue South, Bloomington, MN 55420, USA", "cat": "address-google", "at": [-93.27814, 44.8167], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "11931 Central Avenue Northeast, Blaine", "cat": "address", "at": [-93.23335, 45.18764], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "1157 spring hill circle waconia mn 55387", "cat": "address-typed", "at": [-93.78359, 44.83783], "km": 0.3, "src": "openaddresses-mn", "county": "Carver"}
+{"q": "3020 Bent Trout Lake Road", "cat": "address-street-only", "at": [-92.60982, 46.53131], "km": 0.3, "src": "openaddresses-mn", "county": "Carlton", "top": 5}
+{"q": "10824 Palmer Avenue South, Bloomington, MN 55437, USA", "cat": "address-google", "at": [-93.34284, 44.80626], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "2945 White Pine Way, Stillwater", "cat": "address", "at": [-92.85036, 45.07459], "km": 0.3, "src": "openaddresses-mn", "county": "Washington"}
+{"q": "4223 highway 25 cherry township mn 55768", "cat": "address-typed", "at": [-92.72953, 47.42389], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "1349 Grand Avenue", "cat": "address-street-only", "at": [-93.15726, 44.94031], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey", "top": 5}
+{"q": "4804 Dominick Way, Minnetonka, MN 55343, USA", "cat": "address-google", "at": [-93.43848, 44.91676], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "6390 McKinley St Nw, Ramsey", "cat": "address", "at": [-93.42796, 45.22237], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "2200 south oak street lake city mn 55041", "cat": "address-typed", "at": [-92.24222, 44.42582], "km": 0.3, "src": "openaddresses-mn", "county": "Wabasha"}
+{"q": "1810 Trentwood Drive", "cat": "address-street-only", "at": [-94.24208, 45.6269], "km": 0.3, "src": "openaddresses-mn", "county": "Stearns", "top": 5}
+{"q": "11632 Flintwood Street Northwest, Coon Rapids, MN 55448, USA", "cat": "address-google", "at": [-93.27445, 45.1815], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "7887 Harvest Lane, Chanhassen", "cat": "address", "at": [-93.58275, 44.86147], "km": 0.3, "src": "openaddresses-mn", "county": "Carver"}
+{"q": "585 isle st w isle mn 56342", "cat": "address-typed", "at": [-93.47285, 46.13619], "km": 0.3, "src": "openaddresses-mn", "county": "Mille Lacs"}
+{"q": "4605 Fable Hill Way North", "cat": "address-street-only", "at": [-93.01426, 45.14467], "km": 0.3, "src": "openaddresses-mn", "county": "Washington", "top": 5}
+{"q": "3517 Village Green Drive, Apt E, Moorhead, MN 56560, USA", "cat": "address-google", "at": [-96.72325, 46.84364], "km": 0.3, "src": "openaddresses-mn", "county": "Clay"}
+{"q": "12775 Salem Avenue, Benton Township", "cat": "address", "at": [-93.88714, 44.77271], "km": 0.3, "src": "openaddresses-mn", "county": "Carver"}
+{"q": "4298 emerson road gnesen township mn 55803", "cat": "address-typed", "at": [-92.1395, 46.94842], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "4419 Royal Hills Drive", "cat": "address-street-only", "at": [-93.16609, 45.07484], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey", "top": 5}
+{"q": "1070 Gardena Avenue Northeast, Fridley, MN 55432, USA", "cat": "address-google", "at": [-93.24082, 45.07469], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "1227 Sugarbush Lane, Waconia", "cat": "address", "at": [-93.8077, 44.85293], "km": 0.3, "src": "openaddresses-mn", "county": "Carver"}
+{"q": "3128 16th avenue south minneapolis mn 55407", "cat": "address-typed", "at": [-93.25159, 44.94562], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "7840 East Lake Carlos Drive Northeast", "cat": "address-street-only", "at": [-95.35062, 45.9733], "km": 0.3, "src": "openaddresses-mn", "county": "Douglas", "top": 5}
+{"q": "310 Arnica Drive, Watertown, MN 55388, USA", "cat": "address-google", "at": [-93.82595, 44.95185], "km": 0.3, "src": "openaddresses-mn", "county": "Carver"}
+{"q": "19350 Walden Trail, Deephaven", "cat": "address", "at": [-93.52491, 44.93146], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "29497 co rd 3 merrifield mn 56465", "cat": "address-typed", "at": [-94.13151, 46.58054], "km": 0.3, "src": "openaddresses-mn", "county": "Crow Wing"}
+{"q": "1509 Bluestem Lane", "cat": "address-street-only", "at": [-92.9981, 44.87152], "km": 0.3, "src": "openaddresses-mn", "county": "Washington", "top": 5}
+{"q": "76554 State Highway 4, Hector, MN 55342, USA", "cat": "address-google", "at": [-94.72105, 44.69609], "km": 0.3, "src": "openaddresses-mn", "county": "Renville"}
+{"q": "6809 Saint Patricks Lane, Edina", "cat": "address", "at": [-93.37921, 44.87907], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "5510 west broadway crystal mn 55428", "cat": "address-typed", "at": [-93.36267, 45.05304], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "22599 Birchwood Estates Ln", "cat": "address-street-only", "at": [-96.01678, 46.28667], "km": 0.3, "src": "openaddresses-mn", "county": "Otter Tail", "top": 5}
+{"q": "1463 Hague Avenue, Saint Paul, MN 55104, USA", "cat": "address-google", "at": [-93.1621, 44.94593], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "5217 Tioga St, Duluth", "cat": "address", "at": [-92.01894, 46.83758], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "2455 mossy creek drive northeast owatonna mn 55060", "cat": "address-typed", "at": [-93.18421, 44.08816], "km": 0.3, "src": "openaddresses-mn", "county": "Steele"}
+{"q": "15203 Skyview Drive", "cat": "address-street-only", "at": [-93.47287, 44.92829], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "9524 Stillwater Boulevard North, Lake Elmo, MN 55042, USA", "cat": "address-google", "at": [-92.91327, 44.99661], "km": 0.3, "src": "openaddresses-mn", "county": "Washington"}
+{"q": "376 Summit Avenue, Saint Paul", "cat": "address", "at": [-93.11558, 44.94231], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "2890 vermillion street hastings mn 55033", "cat": "address-typed", "at": [-92.84998, 44.71864], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota"}
+{"q": "9201 County Road 26", "cat": "address-street-only", "at": [-93.75805, 44.96842], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "311 6th Street Northwest, Adams, MN 55909, USA", "cat": "address-google", "at": [-92.72318, 43.5706], "km": 0.3, "src": "openaddresses-mn", "county": "Mower"}
+{"q": "1691 Hidden Trail, Mayer", "cat": "address", "at": [-93.89608, 44.87844], "km": 0.3, "src": "openaddresses-mn", "county": "Carver"}
+{"q": "612 linden street saint paul mn 55130", "cat": "address-typed", "at": [-93.09484, 44.95961], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "1591 Granada Avenue North", "cat": "address-street-only", "at": [-92.97112, 44.97202], "km": 0.3, "src": "openaddresses-mn", "county": "Washington", "top": 5}
+{"q": "5576 137th Street North, Hugo, MN 55038, USA", "cat": "address-google", "at": [-92.99311, 45.14875], "km": 0.3, "src": "openaddresses-mn", "county": "Washington"}
+{"q": "5533 White Pine Drive, Pequot Lakes", "cat": "address", "at": [-94.27157, 46.55401], "km": 0.3, "src": "openaddresses-mn", "county": "Crow Wing"}
+{"q": "10272 birchwood circle victoria mn 55318", "cat": "address-typed", "at": [-93.65331, 44.81769], "km": 0.3, "src": "openaddresses-mn", "county": "Carver"}
+{"q": "4495 Lake Avenue South", "cat": "address-street-only", "at": [-93.01703, 45.07669], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey", "top": 5}
+{"q": "814 North 23rd Avenue West, Duluth, MN 55806, USA", "cat": "address-google", "at": [-92.13581, 46.77083], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "49067 373rd Pl, Palisade", "cat": "address", "at": [-93.64096, 46.72711], "km": 0.3, "src": "openaddresses-mn", "county": "Aitkin"}
+{"q": "6031 1st avenue south minneapolis mn 55419", "cat": "address-typed", "at": [-93.27652, 44.89328], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "675 Lilium Trail", "cat": "address-street-only", "at": [-93.53786, 45.05996], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "19345 Wendigo Road, Grand Rapids, MN 55744, USA", "cat": "address-google", "at": [-93.45412, 47.15751], "km": 0.3, "src": "openaddresses-mn", "county": "Itasca"}
+{"q": "1027 Gemini Road, Eagan", "cat": "address", "at": [-93.14246, 44.84293], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota"}
+{"q": "11019 james curve woodbury mn 55129", "cat": "address-typed", "at": [-92.88263, 44.91671], "km": 0.3, "src": "openaddresses-mn", "county": "Washington"}
+{"q": "4900 Normandy Place", "cat": "address-street-only", "at": [-93.3416, 45.01143], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "14752 Alpaca Ter Nw, Ramsey, MN 55303, USA", "cat": "address-google", "at": [-93.46585, 45.23868], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "10961 Fergus Street Northeast, Blaine", "cat": "address", "at": [-93.22706, 45.16928], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "1602 pebble lake rd fergus falls mn 56537", "cat": "address-typed", "at": [-96.05679, 46.26771], "km": 0.3, "src": "openaddresses-mn", "county": "Otter Tail"}
+{"q": "26086 Floyd Lake Point Road", "cat": "address-street-only", "at": [-95.85387, 46.86644], "km": 0.3, "src": "openaddresses-mn", "county": "Becker", "top": 5}
+{"q": "4016 Abbott Avenue South, Minneapolis, MN 55410, USA", "cat": "address-google", "at": [-93.32305, 44.92984], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "13184 Coral Sea Court Northeast, Blaine", "cat": "address", "at": [-93.19734, 45.21006], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "18234 137th st ne thief river falls mn 56701", "cat": "address-typed", "at": [-96.08398, 48.07532], "km": 0.3, "src": "openaddresses-mn", "county": "Pennington"}
+{"q": "8803 82nd Street Court South", "cat": "address-street-only", "at": [-92.92773, 44.83092], "km": 0.3, "src": "openaddresses-mn", "county": "Washington", "top": 5}
+{"q": "129 Mary Circle, North Mankato, MN 56003, USA", "cat": "address-google", "at": [-94.02785, 44.18111], "km": 0.3, "src": "openaddresses-mn", "county": "Nicollet"}
+{"q": "505 1 Street South, Cold Spring", "cat": "address", "at": [-94.43116, 45.45482], "km": 0.3, "src": "openaddresses-mn", "county": "Stearns"}
+{"q": "5522 edgewater boulevard minneapolis mn 55417", "cat": "address-typed", "at": [-93.25302, 44.90275], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "14705 31st Avenue North", "cat": "address-street-only", "at": [-93.46677, 45.01419], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "4017 Beard Avenue South, Minneapolis, MN 55410, USA", "cat": "address-google", "at": [-93.32356, 44.92984], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "1077 Sibley Memorial Highway, Lilydale", "cat": "address", "at": [-93.14458, 44.89784], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota"}
+{"q": "424 3rd avenue northeast osseo mn 55369", "cat": "address-typed", "at": [-93.39785, 45.12087], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "145 70th St Se", "cat": "address-street-only", "at": [-95.58348, 45.22396], "km": 0.3, "src": "openaddresses-mn", "county": "Swift", "top": 5}
+{"q": "3450 Parkers Drive, Woodbury, MN 55125, USA", "cat": "address-google", "at": [-92.93693, 44.89897], "km": 0.3, "src": "openaddresses-mn", "county": "Washington"}
+{"q": "110 Harry-Rich Dr, Wadena", "cat": "address", "at": [-95.11952, 46.43717], "km": 0.3, "src": "openaddresses-mn", "county": "Wadena"}
+{"q": "6303 nashua st duluth mn 55807", "cat": "address-typed", "at": [-92.17791, 46.74515], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "8798 Indian Boulevard South", "cat": "address-street-only", "at": [-92.92776, 44.84425], "km": 0.3, "src": "openaddresses-mn", "county": "Washington", "top": 5}
+{"q": "68820 Street, Pickerel Lake Township, MN 56007, USA", "cat": "address-google", "at": [-93.49185, 43.61635], "km": 0.3, "src": "openaddresses-mn", "county": "Freeborn"}
+{"q": "12810 4th Street South, Afton", "cat": "address", "at": [-92.84693, 44.94338], "km": 0.3, "src": "openaddresses-mn", "county": "Washington"}
+{"q": "11800 eldorado street northwest coon rapids mn 55433", "cat": "address-typed", "at": [-93.37313, 45.18458], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "104 Cedar Court", "cat": "address-street-only", "at": [-94.01655, 45.23784], "km": 0.3, "src": "openaddresses-mn", "county": "Wright", "top": 5}
+{"q": "1124 Crosstown, Chaska, MN 55318, USA", "cat": "address-google", "at": [-93.59059, 44.7968], "km": 0.3, "src": "openaddresses-mn", "county": "Carver"}
+{"q": "1390 Quasar Court South, Lake Saint Croix Beach", "cat": "address", "at": [-92.77295, 44.92954], "km": 0.3, "src": "openaddresses-mn", "county": "Washington"}
+{"q": "1101 96th avenue northeast blaine mn 55434", "cat": "address-typed", "at": [-93.24307, 45.14545], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "3022 149th Avenue Northeast", "cat": "address-street-only", "at": [-93.19267, 45.23923], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka", "top": 5}
+{"q": "3418 Pleasant Avenue, Minneapolis, MN 55408, USA", "cat": "address-google", "at": [-93.28345, 44.94062], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "7117 63rd Avenue North, Brooklyn Park", "cat": "address", "at": [-93.3716, 45.0687], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "1096 grotto street north saint paul mn 55117", "cat": "address-typed", "at": [-93.1312, 44.97424], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "16314 Duskwood Trail", "cat": "address-street-only", "at": [-93.16638, 44.71269], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota", "top": 5}
+{"q": "1913 130th Ln Ne, Blaine, MN 55449, USA", "cat": "address-google", "at": [-93.22114, 45.20697], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "9077 31st Street North, Lake Elmo", "cat": "address", "at": [-92.92185, 44.9937], "km": 0.3, "src": "openaddresses-mn", "county": "Washington"}
+{"q": "777 emerson avenue mendota heights mn 55118", "cat": "address-typed", "at": [-93.12465, 44.90501], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota"}
+{"q": "13174 Maple Island Drive Southeast", "cat": "address-street-only", "at": [-95.37801, 45.76968], "km": 0.3, "src": "openaddresses-mn", "county": "Douglas", "top": 5}
+{"q": "7925 Lower Hamlet Court, Apple Valley, MN 55124, USA", "cat": "address-google", "at": [-93.22613, 44.76136], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota"}
+{"q": "8191 Co Rd 4 Se, Atwater", "cat": "address", "at": [-94.83914, 45.04575], "km": 0.3, "src": "openaddresses-mn", "county": "Kandiyohi"}
+{"q": "1725 1st avenue east international falls mn 56649", "cat": "address-typed", "at": [-93.39779, 48.58723], "km": 0.3, "src": "openaddresses-mn", "county": "Koochiching"}
+{"q": "9321 Newcastle Road", "cat": "address-street-only", "at": [-92.91641, 44.90964], "km": 0.3, "src": "openaddresses-mn", "county": "Washington", "top": 5}
+{"q": "8893 Pfeiffer Lake Forest Rd, Cook, MN 55723, USA", "cat": "address-google", "at": [-92.48285, 47.74798], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "7461 Merrimac Lane North, Maple Grove", "cat": "address", "at": [-93.5028, 45.09152], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "507 8 st nw rochester mn 55901", "cat": "address-typed", "at": [-92.46998, 44.03154], "km": 0.3, "src": "openaddresses-mn", "county": "Olmsted"}
+{"q": "1620 Center St W", "cat": "address-street-only", "at": [-92.48634, 44.0233], "km": 0.3, "src": "openaddresses-mn", "county": "Olmsted", "top": 5}
+{"q": "1890 County Road C East, Maplewood, MN 55109, USA", "cat": "address-google", "at": [-93.02135, 45.0197], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "13197 Isanti St Ne, Blaine", "cat": "address", "at": [-93.22337, 45.20921], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "4233 quincy street northeast columbia heights mn 55421", "cat": "address-typed", "at": [-93.25093, 45.0456], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "915 S Mill St", "cat": "address-street-only", "at": [-96.07384, 46.27456], "km": 0.3, "src": "openaddresses-mn", "county": "Otter Tail", "top": 5}
+{"q": "4900 135th Street Northwest, Mamre Township, MN 56252, USA", "cat": "address-google", "at": [-95.22714, 45.17148], "km": 0.3, "src": "openaddresses-mn", "county": "Kandiyohi"}
+{"q": "14988 South Winnie Road Northeast, Unorganized Territory 145-28", "cat": "address", "at": [-94.20603, 47.34711], "km": 0.3, "src": "openaddresses-mn", "county": "Cass"}
+{"q": "40 marcin hill burnsville mn 55337", "cat": "address-typed", "at": [-93.27595, 44.75612], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota"}
+{"q": "1731 1731 Reichert Ave Red Wing Mn 55066", "cat": "address-street-only", "at": [-92.53933, 44.54932], "km": 0.3, "src": "openaddresses-mn", "county": "Goodhue", "top": 5}
+{"q": "8631 Tyler Street Northeast, Blaine, MN 55434, USA", "cat": "address-google", "at": [-93.24669, 45.12692], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "11825 191 1/2 Ave Nw, Elk River", "cat": "address", "at": [-93.56758, 45.31818], "km": 0.3, "src": "openaddresses-mn", "county": "Sherburne"}
+{"q": "18989 354th street montgomery mn 56069", "cat": "address-typed", "at": [-93.64332, 44.43868], "km": 0.3, "src": "openaddresses-mn", "county": "Le Sueur"}
+{"q": "25555 County Road 34", "cat": "address-street-only", "at": [-94.64533, 45.35354], "km": 0.3, "src": "openaddresses-mn", "county": "Stearns", "top": 5}
+{"q": "188 1st Avenue North, Mazeppa, MN 55956, USA", "cat": "address-google", "at": [-92.54647, 44.27293], "km": 0.3, "src": "openaddresses-mn", "county": "Wabasha"}
+{"q": "790 Westchester Avenue, Shakopee", "cat": "address", "at": [-93.51686, 44.76939], "km": 0.3, "src": "openaddresses-mn", "county": "Scott"}
+{"q": "7429 cramer road finland mn 55603", "cat": "address-typed", "at": [-91.13912, 47.46717], "km": 0.3, "src": "openaddresses-mn", "county": "Lake"}
+{"q": "6224 Hansen Road", "cat": "address-street-only", "at": [-93.3614, 44.89017], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "50843 East Dixon Lake Road, Squaw Lake, MN 56681, USA", "cat": "address-google", "at": [-94.2897, 47.61275], "km": 0.3, "src": "openaddresses-mn", "county": "Itasca"}
+{"q": "1163 7th Street West, Saint Paul", "cat": "address", "at": [-93.13219, 44.92436], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "111 albert avenue northwest fertile mn 56540", "cat": "address-typed", "at": [-96.2817, 47.53687], "km": 0.3, "src": "openaddresses-mn", "county": "Polk"}
+{"q": "31302 County Road 16", "cat": "address-street-only", "at": [-94.76343, 45.42728], "km": 0.3, "src": "openaddresses-mn", "county": "Stearns", "top": 5}
+{"q": "2465 Manchester Drive, Golden Valley, MN 55422, USA", "cat": "address-google", "at": [-93.35903, 45.0061], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "18589 Tyler Drive Northwest, Elk River", "cat": "address", "at": [-93.54367, 45.30864], "km": 0.3, "src": "openaddresses-mn", "county": "Sherburne"}
+{"q": "1650 mcglynn drive chanhassen mn 55317", "cat": "address-typed", "at": [-93.56433, 44.86211], "km": 0.3, "src": "openaddresses-mn", "county": "Carver"}
+{"q": "2726 Upland Court North", "cat": "address-street-only", "at": [-93.48061, 45.00957], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "160 Church Street, Green Isle, MN 55338, USA", "cat": "address-google", "at": [-94.00087, 44.67863], "km": 0.3, "src": "openaddresses-mn", "county": "Sibley"}
+{"q": "3728 Chicago Avenue, Minneapolis", "cat": "address", "at": [-93.2629, 44.93488], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "32191 155th street northwest blue hill township mn 55371", "cat": "address-typed", "at": [-93.6654, 45.55346], "km": 0.3, "src": "openaddresses-mn", "county": "Sherburne"}
+{"q": "16602 State Highway 15", "cat": "address-street-only", "at": [-94.2821, 45.36456], "km": 0.3, "src": "openaddresses-mn", "county": "Stearns", "top": 5}
+{"q": "3232 91st Avenue Northeast, Blaine, MN 55449, USA", "cat": "address-google", "at": [-93.18695, 45.13485], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "401 4th Street, Garvin", "cat": "address", "at": [-95.75926, 44.21415], "km": 0.3, "src": "openaddresses-mn", "county": "Lyon"}
+{"q": "214 darling pl alexandria mn 56308", "cat": "address-typed", "at": [-95.34633, 45.89158], "km": 0.3, "src": "openaddresses-mn", "county": "Douglas"}
+{"q": "9183 Myrtle Lake North", "cat": "address-street-only", "at": [-92.67843, 48.08983], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis", "top": 5}
+{"q": "309 3rd St Nw, Bemidji, MN 56601, USA", "cat": "address-google", "at": [-94.88332, 47.47064], "km": 0.3, "src": "openaddresses-mn", "county": "Beltrami"}
+{"q": "2120 Walden Blvd Nw, Oak Grove", "cat": "address", "at": [-93.3201, 45.33967], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "10452 chaney avenue leota township mn 56122", "cat": "address-typed", "at": [-95.97232, 43.84269], "km": 0.3, "src": "openaddresses-mn", "county": "Nobles"}
+{"q": "3106 Aquila Avenue North", "cat": "address-street-only", "at": [-93.3894, 45.01272], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "4731 Gladstone St, Duluth, MN 55804, USA", "cat": "address-google", "at": [-92.02771, 46.83066], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "105 Pine Avenue North, Canby", "cat": "address", "at": [-96.28227, 44.71374], "km": 0.3, "src": "openaddresses-mn", "county": "Yellow Medicine"}
+{"q": "7120 barrett road great scott township mn 55710", "cat": "address-typed", "at": [-92.79824, 47.63163], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "4033 Rosewood Lane Southeast", "cat": "address-street-only", "at": [-95.34698, 45.8519], "km": 0.3, "src": "openaddresses-mn", "county": "Douglas", "top": 5}
+{"q": "7077 Harrison Hill, Chanhassen, MN 55317, USA", "cat": "address-google", "at": [-93.58097, 44.87668], "km": 0.3, "src": "openaddresses-mn", "county": "Carver"}
+{"q": "2324 2 Ave Sw, Rochester", "cat": "address", "at": [-92.46449, 43.98745], "km": 0.3, "src": "openaddresses-mn", "county": "Olmsted"}
+{"q": "12316 yancy cir ne blaine mn 55449", "cat": "address-typed", "at": [-93.20218, 45.1942], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "130 South Park Street", "cat": "address-street-only", "at": [-93.29828, 45.87603], "km": 0.3, "src": "openaddresses-mn", "county": "Kanabec", "top": 5}
+{"q": "9044 Co Rd 8, Garrison, MN 56401, USA", "cat": "address-google", "at": [-93.92551, 46.2884], "km": 0.3, "src": "openaddresses-mn", "county": "Crow Wing"}
+{"q": "411 Burnsville Parkway West, Burnsville", "cat": "address", "at": [-93.28461, 44.76939], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota"}
+{"q": "15910 500th street rockwood township mn 56601", "cat": "address-typed", "at": [-95.03335, 47.38318], "km": 0.3, "src": "openaddresses-mn", "county": "Hubbard"}
+{"q": "257 99th Avenue Northeast", "cat": "address-street-only", "at": [-93.26185, 45.15054], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka", "top": 5}
+{"q": "627 Farrington Street, Saint Paul, MN 55103, USA", "cat": "address-google", "at": [-93.11365, 44.96017], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "200 Thomas Avenue South, Minneapolis", "cat": "address", "at": [-93.31381, 44.97516], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "27342 670th avenue dexter township mn 55926", "cat": "address-typed", "at": [-92.70879, 43.7513], "km": 0.3, "src": "openaddresses-mn", "county": "Mower"}
+{"q": "6585 156th Avenue Northwest", "cat": "address-street-only", "at": [-95.1325, 45.26876], "km": 0.3, "src": "openaddresses-mn", "county": "Kandiyohi", "top": 5}
+{"q": "2129 34th Street East, Minneapolis, MN 55407, USA", "cat": "address-google", "at": [-93.24093, 44.94107], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "309 Diamond Creek Road, Mankato", "cat": "address", "at": [-93.95835, 44.15313], "km": 0.3, "src": "openaddresses-mn", "county": "Blue Earth"}
+{"q": "200 danube drive rockford mn 55373", "cat": "address-typed", "at": [-93.74546, 45.08275], "km": 0.3, "src": "openaddresses-mn", "county": "Wright"}
+{"q": "1009 Pershing Boulevard", "cat": "address-street-only", "at": [-95.62309, 43.62487], "km": 0.3, "src": "openaddresses-mn", "county": "Nobles", "top": 5}
+{"q": "5608 Dunlap Avenue, Saint Paul, MN 55126, USA", "cat": "address-google", "at": [-93.15614, 45.1106], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "501 N 9th St, Brainerd", "cat": "address", "at": [-94.19627, 46.3614], "km": 0.3, "src": "openaddresses-mn", "county": "Crow Wing"}
+{"q": "31313 eagle lake road frazee mn 56544", "cat": "address-typed", "at": [-95.74609, 46.72045], "km": 0.3, "src": "openaddresses-mn", "county": "Becker"}
+{"q": "1438 Maras Street", "cat": "address-street-only", "at": [-93.4025, 44.77897], "km": 0.3, "src": "openaddresses-mn", "county": "Scott", "top": 5}
+{"q": "14 Anemone Circle, Saint Paul, MN 55127, USA", "cat": "address-google", "at": [-93.12485, 45.10363], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "6751 Plaza Curv Ne, Fridley", "cat": "address", "at": [-93.26541, 45.08885], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "14563 traprock st nw ramsey mn 55303", "cat": "address-typed", "at": [-93.45762, 45.23562], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "82284 Schoumaker Road", "cat": "address-street-only", "at": [-92.69662, 46.32635], "km": 0.3, "src": "openaddresses-mn", "county": "Pine", "top": 5}
+{"q": "432 Elm South, Waconia, MN 55387, USA", "cat": "address-google", "at": [-93.78641, 44.84512], "km": 0.3, "src": "openaddresses-mn", "county": "Carver"}
+{"q": "17305 72nd Place North, Maple Grove", "cat": "address", "at": [-93.49967, 45.0864], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "16810 coquina street northwest ramsey mn 55303", "cat": "address-typed", "at": [-93.43545, 45.27668], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "2426 Bronson Drive", "cat": "address-street-only", "at": [-93.20426, 45.10547], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey", "top": 5}
+{"q": "11160 Hudson Boulevard North, Suite 300, Lake Elmo, MN 55042, USA", "cat": "address-google", "at": [-92.88021, 44.95123], "km": 0.3, "src": "openaddresses-mn", "county": "Washington"}
+{"q": "324 W Cleveland St, Duluth", "cat": "address", "at": [-92.10769, 46.82093], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "1534 clemson drive eagan mn 55122", "cat": "address-typed", "at": [-93.17588, 44.80035], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota"}
+{"q": "8698 Mary Jane Circle", "cat": "address-street-only", "at": [-93.5443, 44.84599], "km": 0.3, "src": "openaddresses-mn", "county": "Carver", "top": 5}
+{"q": "2331 Quincy Street Northeast, Minneapolis, MN 55418, USA", "cat": "address-google", "at": [-93.25047, 45.01179], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "1610 310th Street, Lake Grove Township", "cat": "address", "at": [-95.931, 47.19496], "km": 0.3, "src": "openaddresses-mn", "county": "Mahnomen"}
+{"q": "733 102nd ave ne blaine mn 55434", "cat": "address-typed", "at": [-93.25247, 45.15525], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "1405 8 Ave Se", "cat": "address-street-only", "at": [-92.45296, 44.00351], "km": 0.3, "src": "openaddresses-mn", "county": "Olmsted", "top": 5}
+{"q": "23541 Birch Circle, Rogers, MN 55374, USA", "cat": "address-google", "at": [-93.57928, 45.198], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "109 8th St S, Virginia", "cat": "address", "at": [-92.53167, 47.51629], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "28873 scenic byway road belle plaine mn 56011", "cat": "address-typed", "at": [-93.84372, 44.63278], "km": 0.3, "src": "openaddresses-mn", "county": "Sibley"}
+{"q": "9737 United States Highway 169", "cat": "address-street-only", "at": [-93.82248, 46.29773], "km": 0.3, "src": "openaddresses-mn", "county": "Crow Wing", "top": 5}
+{"q": "228 Irving Avenue North, Minneapolis, MN 55405, USA", "cat": "address-google", "at": [-93.29909, 44.97888], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "20335 Gateway Drive, Lakeville", "cat": "address", "at": [-93.21379, 44.6556], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota"}
+{"q": "1904 chicago avenue minneapolis mn 55404", "cat": "address-typed", "at": [-93.26296, 44.96374], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "1610 Southbrook Ln", "cat": "address-street-only", "at": [-95.14417, 46.42658], "km": 0.3, "src": "openaddresses-mn", "county": "Wadena", "top": 5}
+{"q": "10106 60 St Sw, Byron, MN 55920, USA", "cat": "address-google", "at": [-92.64063, 43.93503], "km": 0.3, "src": "openaddresses-mn", "county": "Olmsted"}
+{"q": "285B Wildwood Avenue, Birchwood Village", "cat": "address", "at": [-92.97675, 45.06214], "km": 0.3, "src": "openaddresses-mn", "county": "Washington"}
+{"q": "543 maple drive northeast owatonna mn 55060", "cat": "address-typed", "at": [-93.21076, 44.09092], "km": 0.3, "src": "openaddresses-mn", "county": "Steele"}
+{"q": "34728 Peoria Trail", "cat": "address-street-only", "at": [-94.26297, 46.65796], "km": 0.3, "src": "openaddresses-mn", "county": "Crow Wing", "top": 5}
+{"q": "3506 109th Ln Ne, Blaine, MN 55449, USA", "cat": "address-google", "at": [-93.18072, 45.16896], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "6537 Sherman Lake Road, Lino Lakes", "cat": "address", "at": [-93.06308, 45.1433], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "701 east 5 street grand marais mn 55604", "cat": "address-typed", "at": [-90.32338, 47.75718], "km": 0.3, "src": "openaddresses-mn", "county": "Cook"}
+{"q": "10211 Colorado Road", "cat": "address-street-only", "at": [-93.36146, 44.81927], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "170 Crestview Lane, Loretto, MN 55357, USA", "cat": "address-google", "at": [-93.63176, 45.05618], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "416 W Wabasha St, Duluth", "cat": "address", "at": [-92.09345, 46.8447], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "9421 grand ave duluth mn 55808", "cat": "address-typed", "at": [-92.21948, 46.69678], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "6707 105th Trail North", "cat": "address-street-only", "at": [-93.36576, 45.1466], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "8175 Industrial Park Road, Baxter, MN 56425, USA", "cat": "address-google", "at": [-94.23222, 46.34926], "km": 0.3, "src": "openaddresses-mn", "county": "Crow Wing"}
+{"q": "15061 673rd Street, Greenfield Township", "cat": "address", "at": [-91.97027, 44.35853], "km": 0.3, "src": "openaddresses-mn", "county": "Wabasha"}
+{"q": "123 west 7th street duluth mn 55806", "cat": "address-typed", "at": [-92.10817, 46.7902], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "746 Stonegate Road", "cat": "address-street-only", "at": [-93.54069, 44.84506], "km": 0.3, "src": "openaddresses-mn", "county": "Carver", "top": 5}
+{"q": "3916 124th Cir Nw, Coon Rapids, MN 55433, USA", "cat": "address-google", "at": [-93.3665, 45.19507], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "1626 Donald Court, Eagan", "cat": "address", "at": [-93.18271, 44.83541], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota"}
+{"q": "3801 55th street west edina mn 55410", "cat": "address-typed", "at": [-93.32744, 44.90329], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "2012 West Superior Street", "cat": "address-street-only", "at": [-92.12343, 46.76742], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis", "top": 5}
+{"q": "1330 Morningview Drive, Minnetrista, MN 55364, USA", "cat": "address-google", "at": [-93.66264, 44.95486], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "8200 Hummingbird Lane, North Branch", "cat": "address", "at": [-92.94176, 45.50465], "km": 0.3, "src": "openaddresses-mn", "county": "Chisago"}
+{"q": "684 transfer road saint paul mn 55114", "cat": "address-typed", "at": [-93.18556, 44.96166], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "12782 Alamo St Ne", "cat": "address-street-only", "at": [-93.19963, 45.20083], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka", "top": 5}
+{"q": "991 19 St Se, Rochester, MN 55904, USA", "cat": "address-google", "at": [-92.44454, 43.99397], "km": 0.3, "src": "openaddresses-mn", "county": "Olmsted"}
+{"q": "12951 Maple Knoll Way North, Maple Grove", "cat": "address", "at": [-93.44475, 45.10904], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "137 dahlia street mahtomedi mn 55115", "cat": "address-typed", "at": [-92.95629, 45.06109], "km": 0.3, "src": "openaddresses-mn", "county": "Washington"}
+{"q": "1553 Lamotte Dr", "cat": "address-street-only", "at": [-93.06294, 45.15905], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka", "top": 5}
+{"q": "32236 Southwood Road, Grand Rapids, MN 55744, USA", "cat": "address-google", "at": [-93.53853, 47.15996], "km": 0.3, "src": "openaddresses-mn", "county": "Itasca"}
+{"q": "10623 Red River Dr, Baxter", "cat": "address", "at": [-94.30885, 46.30573], "km": 0.3, "src": "openaddresses-mn", "county": "Crow Wing"}
+{"q": "14543 cottontail drive straight river township mn 56470", "cat": "address-typed", "at": [-95.15235, 46.86805], "km": 0.3, "src": "openaddresses-mn", "county": "Hubbard"}
+{"q": "515 3rd Street South", "cat": "address-street-only", "at": [-94.15839, 45.58895], "km": 0.3, "src": "openaddresses-mn", "county": "Benton", "top": 5}
+{"q": "11900 134th Avenue North, Dayton, MN 55327, USA", "cat": "address-google", "at": [-93.43197, 45.19708], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "10544 Queen Avenue South, Bloomington", "cat": "address", "at": [-93.31074, 44.81271], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "7866 hunters bay road southwest lagrand township mn 56308", "cat": "address-typed", "at": [-95.49414, 45.88101], "km": 0.3, "src": "openaddresses-mn", "county": "Douglas"}
+{"q": "15970 Red Sand Lake Road", "cat": "address-street-only", "at": [-94.28613, 46.3832], "km": 0.3, "src": "openaddresses-mn", "county": "Crow Wing", "top": 5}
+{"q": "1301 East 11th Street, Duluth, MN 55805, USA", "cat": "address-google", "at": [-92.09425, 46.80703], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "2176 Burke Avenue East, Saint Paul", "cat": "address", "at": [-93.00857, 45.0053], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "150 elm street clements mn 56224", "cat": "address-typed", "at": [-95.05195, 44.38101], "km": 0.3, "src": "openaddresses-mn", "county": "Redwood"}
+{"q": "4114 158th Ave Ne", "cat": "address-street-only", "at": [-93.16492, 45.25632], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka", "top": 5}
+{"q": "31425 Northfield Boulevard, Waterford Twp, MN 55057, USA", "cat": "address-google", "at": [-93.12266, 44.49467], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota"}
+{"q": "8540 Rich Avenue South, Bloomington", "cat": "address", "at": [-93.34519, 44.84821], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "26324 kismet drive chisago city mn 55013", "cat": "address-typed", "at": [-92.89477, 45.33006], "km": 0.3, "src": "openaddresses-mn", "county": "Chisago"}
+{"q": "1653 York Avenue", "cat": "address-street-only", "at": [-93.03073, 44.96889], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey", "top": 5}
+{"q": "10778 Perry Drive North, Brooklyn Park, MN 55443, USA", "cat": "address-google", "at": [-93.34414, 45.15096], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "15848 50th Avenue North, Plymouth", "cat": "address", "at": [-93.48089, 45.04488], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "111 east 3rd avenue lamberton mn 56152", "cat": "address-typed", "at": [-95.26336, 44.23048], "km": 0.3, "src": "openaddresses-mn", "county": "Redwood"}
+{"q": "10712 10th Avenue North", "cat": "address-street-only", "at": [-93.41688, 44.98992], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "23064 Bygland Ct Sw, Fisher, MN 56723, USA", "cat": "address-google", "at": [-96.93479, 47.8323], "km": 0.3, "src": "openaddresses-mn", "county": "Polk"}
+{"q": "1688 Lois Drive, Saint Paul", "cat": "address", "at": [-93.17284, 45.11263], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "9075 weavers point rd breezy point mn 56472", "cat": "address-typed", "at": [-94.21247, 46.60226], "km": 0.3, "src": "openaddresses-mn", "county": "Crow Wing"}
+{"q": "1317 Grove Avenue", "cat": "address-street-only", "at": [-95.70903, 44.95009], "km": 0.3, "src": "openaddresses-mn", "county": "Chippewa", "top": 5}
+{"q": "8640 Annapolis Lane North, Maple Grove, MN 55369, USA", "cat": "address-google", "at": [-93.45515, 45.11202], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "5070 149th Street North, Hugo", "cat": "address", "at": [-93.00372, 45.16699], "km": 0.3, "src": "openaddresses-mn", "county": "Washington"}
+{"q": "24519 fairwood lane nevis mn 56467", "cat": "address-typed", "at": [-94.86169, 46.95735], "km": 0.3, "src": "openaddresses-mn", "county": "Hubbard"}
+{"q": "35652 Pine Terrace Road", "cat": "address-street-only", "at": [-94.16108, 46.6695], "km": 0.3, "src": "openaddresses-mn", "county": "Crow Wing", "top": 5}
+{"q": "203 Spruce Street West, South St Paul, MN 55075, USA", "cat": "address-google", "at": [-93.03763, 44.86888], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota"}
+{"q": "250 Travelers Trail East, Burnsville", "cat": "address", "at": [-93.27614, 44.77669], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota"}
+{"q": "6902 north lake mina road northwest lagrand township mn 56308", "cat": "address-typed", "at": [-95.48187, 45.89141], "km": 0.3, "src": "openaddresses-mn", "county": "Douglas"}
+{"q": "100 Pinehurst Drive", "cat": "address-street-only", "at": [-93.94297, 44.18883], "km": 0.3, "src": "openaddresses-mn", "county": "Blue Earth", "top": 5}
+{"q": "3081 40th Street West, Webster, MN 55088, USA", "cat": "address-google", "at": [-93.32507, 44.52926], "km": 0.3, "src": "openaddresses-mn", "county": "Rice"}
+{"q": "508 West North Street, Janesville", "cat": "address", "at": [-93.71486, 44.12338], "km": 0.3, "src": "openaddresses-mn", "county": "Waseca"}
+{"q": "1490 westwood drive northeast sauk rapids mn 56379", "cat": "address-typed", "at": [-94.08007, 45.58744], "km": 0.3, "src": "openaddresses-mn", "county": "Benton"}
+{"q": "19268 Clearwater Loop", "cat": "address-street-only", "at": [-93.13856, 44.67096], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota", "top": 5}
+{"q": "4925 1st Avenue South, Minneapolis, MN 55419, USA", "cat": "address-google", "at": [-93.27638, 44.91325], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "8703 Golden Pond Drive, First Assessment Unorganized Territory", "cat": "address", "at": [-94.21906, 46.39408], "km": 0.3, "src": "openaddresses-mn", "county": "Crow Wing"}
+{"q": "604 14 st se rochester mn 55904", "cat": "address-typed", "at": [-92.45465, 44.00347], "km": 0.3, "src": "openaddresses-mn", "county": "Olmsted"}
+{"q": "14156 Cobalt Cir Nw", "cat": "address-street-only", "at": [-93.40351, 45.22788], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka", "top": 5}
+{"q": "36028 State Highway 46, Deer River, MN 56636, USA", "cat": "address-google", "at": [-93.95583, 47.3978], "km": 0.3, "src": "openaddresses-mn", "county": "Itasca"}
+{"q": "1340 Pear Lake Road, Grand Rapids", "cat": "address", "at": [-93.46993, 47.24012], "km": 0.3, "src": "openaddresses-mn", "county": "Itasca"}
+{"q": "15741 twilight road kathio township mn 56359", "cat": "address-typed", "at": [-93.73854, 46.15071], "km": 0.3, "src": "openaddresses-mn", "county": "Mille Lacs"}
+{"q": "2656 3rd Avenue East", "cat": "address-street-only", "at": [-92.98828, 45.00921], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey", "top": 5}
+{"q": "5513 Doncaster Way, Edina, MN 55436, USA", "cat": "address-google", "at": [-93.3663, 44.90354], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "4458 West Arm Road, Spring Park", "cat": "address", "at": [-93.63663, 44.93714], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "26619 220th street seavey township mn 56342", "cat": "address-typed", "at": [-93.40285, 46.33297], "km": 0.3, "src": "openaddresses-mn", "county": "Aitkin"}
+{"q": "4215 Centerville Road", "cat": "address-street-only", "at": [-93.05696, 45.06964], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey", "top": 5}
+{"q": "20134 Esther Pkwy, Big Lake, MN 55309, USA", "cat": "address-google", "at": [-93.78169, 45.34076], "km": 0.3, "src": "openaddresses-mn", "county": "Sherburne"}
+{"q": "2471 Topaz Street, Saint Augusta", "cat": "address", "at": [-94.16321, 45.45909], "km": 0.3, "src": "openaddresses-mn", "county": "Stearns"}
+{"q": "5604 44th avenue south minneapolis mn 55417", "cat": "address-typed", "at": [-93.21054, 44.90155], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "1220 Ash St", "cat": "address-street-only", "at": [-95.38725, 45.87801], "km": 0.3, "src": "openaddresses-mn", "county": "Douglas", "top": 5}
+{"q": "12165 Fern Beach Drive, Detroit Lakes, MN 56501, USA", "cat": "address-google", "at": [-95.91468, 46.74765], "km": 0.3, "src": "openaddresses-mn", "county": "Becker"}
+{"q": "3443 24th Avenue South, Minneapolis", "cat": "address", "at": [-93.23683, 44.94001], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "26e echo lane lakeville mn 55044", "cat": "address-typed", "at": [-93.22468, 44.62862], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota"}
+{"q": "3248 71st Street East", "cat": "address-street-only", "at": [-93.0394, 44.84692], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota", "top": 5}
+{"q": "12341 Alamo Cir Ne, Unit B, Blaine, MN 55449, USA", "cat": "address-google", "at": [-93.19896, 45.19489], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "2559 Morrison Avenue, Saint Paul", "cat": "address", "at": [-93.087, 45.01824], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "445 meadowview court paynesville mn 56362", "cat": "address-typed", "at": [-94.70963, 45.37233], "km": 0.3, "src": "openaddresses-mn", "county": "Stearns"}
+{"q": "602 Thye Court", "cat": "address-street-only", "at": [-93.1695, 44.47721], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota", "top": 5}
+{"q": "555 West 2nd Street, Rush City, MN 55069, USA", "cat": "address-google", "at": [-92.97003, 45.68698], "km": 0.3, "src": "openaddresses-mn", "county": "Chisago"}
+{"q": "22825 Zion Pkwy Nw, Oak Grove", "cat": "address", "at": [-93.3437, 45.37711], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "17477 340th st bagley mn 56621", "cat": "address-typed", "at": [-95.41711, 47.50029], "km": 0.3, "src": "openaddresses-mn", "county": "Clearwater"}
+{"q": "14125 Louisiana Avenue South", "cat": "address-street-only", "at": [-93.36761, 44.74921], "km": 0.3, "src": "openaddresses-mn", "county": "Scott", "top": 5}
+{"q": "1709 Jefferson Road, Northfield, MN 55057, USA", "cat": "address-google", "at": [-93.17788, 44.4413], "km": 0.3, "src": "openaddresses-mn", "county": "Rice"}
+{"q": "5929 2nd Street Northeast, Fridley", "cat": "address", "at": [-93.26674, 45.07631], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "521 wheeler avenue north mankato mn 56003", "cat": "address-typed", "at": [-94.01508, 44.17106], "km": 0.3, "src": "openaddresses-mn", "county": "Nicollet"}
+{"q": "20875 S Sand Lake Rd", "cat": "address-street-only", "at": [-96.05524, 46.63513], "km": 0.3, "src": "openaddresses-mn", "county": "Otter Tail", "top": 5}
+{"q": "10185 Twin Lakes Parkway Northwest, Elk River, MN 55330, USA", "cat": "address-google", "at": [-93.52619, 45.3109], "km": 0.3, "src": "openaddresses-mn", "county": "Sherburne"}
+{"q": "8712 Midway St Ne, Blaine", "cat": "address", "at": [-93.18694, 45.12979], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "1030 irving avenue north minneapolis mn 55411", "cat": "address-typed", "at": [-93.29987, 44.98846], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "41012 State Hwy 18", "cat": "address-street-only", "at": [-93.70775, 46.35518], "km": 0.3, "src": "openaddresses-mn", "county": "Aitkin", "top": 5}
+{"q": "19308 Impala Avenue, Lakeville, MN 55044, USA", "cat": "address-google", "at": [-93.24922, 44.66962], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota"}
+{"q": "411 Hwy 71 S, Eagle Bend", "cat": "address", "at": [-95.03598, 46.16166], "km": 0.3, "src": "openaddresses-mn", "county": "Todd"}
+{"q": "56945 kerrick road kerrick township mn 55756", "cat": "address-typed", "at": [-92.55314, 46.33124], "km": 0.3, "src": "openaddresses-mn", "county": "Pine"}
+{"q": "22 Apfelridge Court", "cat": "address-street-only", "at": [-93.05227, 44.88271], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota", "top": 5}
+{"q": "2655 Navajo, Watertown, MN 55388, USA", "cat": "address-google", "at": [-93.78737, 44.95568], "km": 0.3, "src": "openaddresses-mn", "county": "Carver"}
+{"q": "209 Addition Street, Waterville", "cat": "address", "at": [-93.56857, 44.22987], "km": 0.3, "src": "openaddresses-mn", "county": "Le Sueur"}
+{"q": "13295 inverness road minnetonka mn 55305", "cat": "address-typed", "at": [-93.44806, 44.93817], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "8953 Victoria Drive", "cat": "address-street-only", "at": [-93.46376, 44.84186], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "12550 Pond View Road, Zimmerman, MN 55398, USA", "cat": "address-google", "at": [-93.58862, 45.4358], "km": 0.3, "src": "openaddresses-mn", "county": "Sherburne"}
+{"q": "1759 116th Avenue Northwest, Coon Rapids", "cat": "address", "at": [-93.31124, 45.18142], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "3457 pilgrim lane north plymouth mn 55441", "cat": "address-typed", "at": [-93.4093, 45.01929], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "450 2nd Avenue Southwest", "cat": "address-street-only", "at": [-93.72878, 43.7404], "km": 0.3, "src": "openaddresses-mn", "county": "Faribault", "top": 5}
+{"q": "14650 42nd Street South, Afton, MN 55001, USA", "cat": "address-google", "at": [-92.80886, 44.88798], "km": 0.3, "src": "openaddresses-mn", "county": "Washington"}
+{"q": "38692 Dunn Ave, Onamia", "cat": "address", "at": [-93.62149, 46.10777], "km": 0.3, "src": "openaddresses-mn", "county": "Mille Lacs"}
+{"q": "803 valley ave albert lea mn 56007", "cat": "address-typed", "at": [-93.36285, 43.65614], "km": 0.3, "src": "openaddresses-mn", "county": "Freeborn"}
+{"q": "19168 Island View Drive", "cat": "address-street-only", "at": [-93.31831, 45.83056], "km": 0.3, "src": "openaddresses-mn", "county": "Kanabec", "top": 5}
+{"q": "3202 36th Avenue South, Moorhead, MN 56560, USA", "cat": "address-google", "at": [-96.72946, 46.83669], "km": 0.3, "src": "openaddresses-mn", "county": "Clay"}
+{"q": "14889 Manitou Road Northeast, Prior Lake", "cat": "address", "at": [-93.43024, 44.73405], "km": 0.3, "src": "openaddresses-mn", "county": "Scott"}
+{"q": "43246 650th st swatara mn 55785", "cat": "address-typed", "at": [-93.76547, 46.95807], "km": 0.3, "src": "openaddresses-mn", "county": "Aitkin"}
+{"q": "2210 26th Street South", "cat": "address-street-only", "at": [-96.73585, 46.85348], "km": 0.3, "src": "openaddresses-mn", "county": "Clay", "top": 5}
+{"q": "1515 33 Avenue North, Saint Cloud, MN 56303, USA", "cat": "address-google", "at": [-94.19842, 45.57839], "km": 0.3, "src": "openaddresses-mn", "county": "Stearns"}
+{"q": "16904 300th Pl, Isle", "cat": "address", "at": [-93.47212, 46.25961], "km": 0.3, "src": "openaddresses-mn", "county": "Aitkin"}
+{"q": "4349 12th avenue south minneapolis mn 55407", "cat": "address-typed", "at": [-93.25709, 44.92354], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "2632 Vermilion Drive", "cat": "address-street-only", "at": [-92.65498, 47.91244], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis", "top": 5}
+{"q": "48414 160th Lane, Madelia, MN 56062, USA", "cat": "address-google", "at": [-94.32649, 44.01302], "km": 0.3, "src": "openaddresses-mn", "county": "Blue Earth"}
+{"q": "10559 Robinwood Road, Victoria", "cat": "address", "at": [-93.66195, 44.81616], "km": 0.3, "src": "openaddresses-mn", "county": "Carver"}
+{"q": "6448 zircon lane north maple grove mn 55311", "cat": "address-typed", "at": [-93.51919, 45.07189], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "4918 Westgate Road", "cat": "address-street-only", "at": [-93.46085, 44.91431], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "39902 Oriole Ct, Browerville, MN 56438, USA", "cat": "address-google", "at": [-94.77735, 46.20789], "km": 0.3, "src": "openaddresses-mn", "county": "Todd"}
+{"q": "6968 17th Street Southeast, Haven Township", "cat": "address", "at": [-94.01915, 45.54465], "km": 0.3, "src": "openaddresses-mn", "county": "Sherburne"}
+{"q": "12416 skyline drive burnsville mn 55337", "cat": "address-typed", "at": [-93.2529, 44.77761], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota"}
+{"q": "2091 Paul Road", "cat": "address-street-only", "at": [-91.89743, 46.95088], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis", "top": 5}
+{"q": "1145 88th Ave W, Duluth, MN 55808, USA", "cat": "address-google", "at": [-92.21123, 46.68879], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "4823 Highbury Lane, Minnetonka", "cat": "address", "at": [-93.45918, 44.91592], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "9899 inland lane north maple grove mn 55311", "cat": "address-typed", "at": [-93.49836, 45.13449], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "12381 Sherburne Ave Se", "cat": "address-street-only", "at": [-93.86983, 45.39071], "km": 0.3, "src": "openaddresses-mn", "county": "Sherburne", "top": 5}
+{"q": "20948 470th St, Pelican Rapids, MN 56572, USA", "cat": "address-google", "at": [-96.05721, 46.64191], "km": 0.3, "src": "openaddresses-mn", "county": "Otter Tail"}
+{"q": "1910 1910 Twin Bluff Rd Red Wing Mn 55066, Red Wing", "cat": "address", "at": [-92.54027, 44.54643], "km": 0.3, "src": "openaddresses-mn", "county": "Goodhue"}
+{"q": "105 elm street north chaska mn 55318", "cat": "address-typed", "at": [-93.60472, 44.78369], "km": 0.3, "src": "openaddresses-mn", "county": "Carver"}
+{"q": "13260 85th Avenue Northeast", "cat": "address-street-only", "at": [-93.98664, 45.76123], "km": 0.3, "src": "openaddresses-mn", "county": "Benton", "top": 5}
+{"q": "342 McIndoe Street Southeast, Owatonna, MN 55060, USA", "cat": "address-google", "at": [-93.21926, 44.07562], "km": 0.3, "src": "openaddresses-mn", "county": "Steele"}
+{"q": "814 Englewood Avenue, Saint Paul", "cat": "address", "at": [-93.13465, 44.96377], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "8864 152nd ln nw ramsey mn 55303", "cat": "address-typed", "at": [-93.49294, 45.24713], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "1665 Edmund Avenue", "cat": "address-street-only", "at": [-93.17084, 44.9585], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey", "top": 5}
+{"q": "2053 229th Ave Ne, East Bethel, MN 55005, USA", "cat": "address-google", "at": [-93.21683, 45.38532], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "14691 285th Avenue Northwest, Blue Hill Township", "cat": "address", "at": [-93.64186, 45.48739], "km": 0.3, "src": "openaddresses-mn", "county": "Sherburne"}
+{"q": "49572 372nd place waukenabo township mn 56469", "cat": "address-typed", "at": [-93.63676, 46.73608], "km": 0.3, "src": "openaddresses-mn", "county": "Aitkin"}
+{"q": "31991 18th Avenue", "cat": "address-street-only", "at": [-94.6251, 46.2235], "km": 0.3, "src": "openaddresses-mn", "county": "Morrison", "top": 5}
+{"q": "4535 Aldrich Avenue North, Minneapolis, MN 55412, USA", "cat": "address-google", "at": [-93.29049, 45.03773], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "17412 Unicorn Street Northwest, Ramsey", "cat": "address", "at": [-93.49208, 45.28705], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "4241 nicollet avenue minneapolis mn 55409", "cat": "address-typed", "at": [-93.27754, 44.92567], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "3127 33rd Avenue South", "cat": "address-street-only", "at": [-93.22394, 44.94589], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "9595 Water Lily Trl Nw, Alexandria, MN 56308, USA", "cat": "address-google", "at": [-95.42423, 45.99524], "km": 0.3, "src": "openaddresses-mn", "county": "Douglas"}
+{"q": "655 Acacia Drive, Annandale", "cat": "address", "at": [-94.14394, 45.25378], "km": 0.3, "src": "openaddresses-mn", "county": "Wright"}
+{"q": "898 countryside avenue southwest new prague mn 56071", "cat": "address-typed", "at": [-93.58896, 44.53425], "km": 0.3, "src": "openaddresses-mn", "county": "Le Sueur"}
+{"q": "6266 Otter Lake Rd", "cat": "address-street-only", "at": [-93.044, 45.12986], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka", "top": 5}
+{"q": "21715 Perry Creek Rd Ne, Blackduck, MN 56630, USA", "cat": "address-google", "at": [-94.57081, 47.82573], "km": 0.3, "src": "openaddresses-mn", "county": "Beltrami"}
+{"q": "2324 Maxwell Lane, Chaska", "cat": "address", "at": [-93.6254, 44.81826], "km": 0.3, "src": "openaddresses-mn", "county": "Carver"}
+{"q": "2635 mallard ponds boulevard saint paul mn 55110", "cat": "address-typed", "at": [-92.98639, 45.11905], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "3901 Thurston Ave", "cat": "address-street-only", "at": [-93.4056, 45.2234], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka", "top": 5}
+{"q": "1566 Glenhill Road, Saint Paul, MN 55112, USA", "cat": "address-google", "at": [-93.16678, 45.03647], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "38691 145th Avenue, Montgomery", "cat": "address", "at": [-93.55481, 44.3895], "km": 0.3, "src": "openaddresses-mn", "county": "Le Sueur"}
+{"q": "4954 dogwood lane hermantown mn 55811", "cat": "address-typed", "at": [-92.2024, 46.83405], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "320 2nd Street Northwest", "cat": "address-street-only", "at": [-93.95987, 46.48422], "km": 0.3, "src": "openaddresses-mn", "county": "Crow Wing", "top": 5}
+{"q": "1652 Chamber Street, Saint Paul, MN 55106, USA", "cat": "address-google", "at": [-93.04678, 44.99121], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "2748 Dakota Avenue South, Saint Louis Park", "cat": "address", "at": [-93.36104, 44.95345], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "10030 colfax avenue south bloomington mn 55431", "cat": "address-typed", "at": [-93.29287, 44.82137], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "89 Hawthorne Avenue West", "cat": "address-street-only", "at": [-93.10396, 44.97845], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey", "top": 5}
+{"q": "716 Northeast 2nd Avenue, Grand Rapids, MN 55744, USA", "cat": "address-google", "at": [-93.52488, 47.23962], "km": 0.3, "src": "openaddresses-mn", "county": "Itasca"}
+{"q": "24299 County 31, Long Prairie", "cat": "address", "at": [-94.64877, 45.98173], "km": 0.3, "src": "openaddresses-mn", "county": "Todd"}
+{"q": "312 main ave n thief river falls mn 56701", "cat": "address-typed", "at": [-96.18109, 48.11966], "km": 0.3, "src": "openaddresses-mn", "county": "Pennington"}
+{"q": "4725 Ponderosa Dr", "cat": "address-street-only", "at": [-92.35203, 47.46066], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis", "top": 5}
+{"q": "7683 150 Street, Maine Prairie Township, MN 55353, USA", "cat": "address-google", "at": [-94.269, 45.34149], "km": 0.3, "src": "openaddresses-mn", "county": "Stearns"}
+{"q": "3304 Bunker Rd, Hibbing", "cat": "address", "at": [-92.93747, 47.35567], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "2010 thomas avenue north minneapolis mn 55411", "cat": "address-typed", "at": [-93.31297, 44.99993], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "5912 Tamarac Lane", "cat": "address-street-only", "at": [-93.39116, 44.89699], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "202 East Rutherford Street, Ogilvie, MN 56358, USA", "cat": "address-google", "at": [-93.42306, 45.83154], "km": 0.3, "src": "openaddresses-mn", "county": "Kanabec"}
+{"q": "6288 Golden Leaf Dr Nw, Rochester", "cat": "address", "at": [-92.56428, 44.07125], "km": 0.3, "src": "openaddresses-mn", "county": "Olmsted"}
+{"q": "1766 5th st nw elk river mn 55330", "cat": "address-typed", "at": [-93.5879, 45.30687], "km": 0.3, "src": "openaddresses-mn", "county": "Sherburne"}
+{"q": "40869 Pioneer Rd Ne", "cat": "address-street-only", "at": [-94.67665, 47.96007], "km": 0.3, "src": "openaddresses-mn", "county": "Beltrami", "top": 5}
+{"q": "1793 Acorn Drive, Arthur Township, MN 55051, USA", "cat": "address-google", "at": [-93.27527, 45.84393], "km": 0.3, "src": "openaddresses-mn", "county": "Kanabec"}
+{"q": "9865 8th Street North, Lake Elmo", "cat": "address", "at": [-92.90545, 44.95753], "km": 0.3, "src": "openaddresses-mn", "county": "Washington"}
+{"q": "453 van dyke street saint paul mn 55119", "cat": "address-typed", "at": [-93.02296, 44.95506], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "8616 22nd Avenue South", "cat": "address-street-only", "at": [-93.24253, 44.84734], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "109 Greenstone Lane, Waite Park, MN 56387, USA", "cat": "address-google", "at": [-94.21764, 45.54531], "km": 0.3, "src": "openaddresses-mn", "county": "Stearns"}
+{"q": "514 Pine Street, Farmington", "cat": "address", "at": [-93.14064, 44.64254], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota"}
+{"q": "90774 470th avenue delafield township mn 56101", "cat": "address-typed", "at": [-95.13529, 43.80129], "km": 0.3, "src": "openaddresses-mn", "county": "Jackson"}
+{"q": "230 Vine Street East", "cat": "address-street-only", "at": [-93.22205, 44.08596], "km": 0.3, "src": "openaddresses-mn", "county": "Steele", "top": 5}
+{"q": "13493 Marigold St Nw, Andover, MN 55304, USA", "cat": "address-google", "at": [-93.34949, 45.21577], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "556 Hawthorn Road, Lino Lakes", "cat": "address", "at": [-93.1143, 45.13786], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "26043 158th street northwest orrock township mn 55309", "cat": "address-typed", "at": [-93.66774, 45.44223], "km": 0.3, "src": "openaddresses-mn", "county": "Sherburne"}
+{"q": "17 Cate Street", "cat": "address-street-only", "at": [-93.43771, 44.22787], "km": 0.3, "src": "openaddresses-mn", "county": "Rice", "top": 5}
+{"q": "1136 Harrison Street South, Shakopee, MN 55379, USA", "cat": "address-google", "at": [-93.5497, 44.78534], "km": 0.3, "src": "openaddresses-mn", "county": "Scott"}
+{"q": "3905 12th Avenue South, Minneapolis", "cat": "address", "at": [-93.25707, 44.9321], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "8584 holland avenue apple valley mn 55124", "cat": "address-typed", "at": [-93.24044, 44.7421], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota"}
+{"q": "18919 Albany Street Northwest", "cat": "address-street-only", "at": [-93.59363, 45.3142], "km": 0.3, "src": "openaddresses-mn", "county": "Sherburne", "top": 5}
+{"q": "112 Agency Road, Mankato, MN 56001, USA", "cat": "address-google", "at": [-93.97789, 44.15905], "km": 0.3, "src": "openaddresses-mn", "county": "Blue Earth"}
+{"q": "6373 Eshquaguma Road, Biwabik Township", "cat": "address", "at": [-92.3563, 47.45991], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "1380 wintergreen victoria mn 55386", "cat": "address-typed", "at": [-93.65373, 44.85046], "km": 0.3, "src": "openaddresses-mn", "county": "Carver"}
+{"q": "4842 4 St S", "cat": "address-street-only", "at": [-96.77714, 46.82257], "km": 0.3, "src": "openaddresses-mn", "county": "Clay", "top": 5}
+{"q": "6717 Gaillardia Dr Nw, Apt 112, Rochester, MN 55901, USA", "cat": "address-google", "at": [-92.50868, 44.09859], "km": 0.3, "src": "openaddresses-mn", "county": "Olmsted"}
+{"q": "23913 Elderberry Circle, Nevis", "cat": "address", "at": [-94.87668, 46.93047], "km": 0.3, "src": "openaddresses-mn", "county": "Hubbard"}
+{"q": "2514 23rd avenue north minneapolis mn 55411", "cat": "address-typed", "at": [-93.31293, 45.00266], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "2002 1st Avenue Southeast", "cat": "address-street-only", "at": [-92.94425, 43.66564], "km": 0.3, "src": "openaddresses-mn", "county": "Mower", "top": 5}
+{"q": "7772 Lost Lake Road, Lake Shore, MN 56468, USA", "cat": "address-google", "at": [-94.33913, 46.52319], "km": 0.3, "src": "openaddresses-mn", "county": "Cass"}
+{"q": "7091 Deerwood Lane North, Maple Grove", "cat": "address", "at": [-93.42593, 45.08362], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "31785 swanson road kettle river township mn 55704", "cat": "address-typed", "at": [-92.81619, 46.25927], "km": 0.3, "src": "openaddresses-mn", "county": "Pine"}
+{"q": "3142 Proud Boy Lane Northeast", "cat": "address-street-only", "at": [-94.1174, 47.09641], "km": 0.3, "src": "openaddresses-mn", "county": "Cass", "top": 5}
+{"q": "95 North Montgomery Avenue, Le Center, MN 56057, USA", "cat": "address-google", "at": [-93.72873, 44.39056], "km": 0.3, "src": "openaddresses-mn", "county": "Le Sueur"}
+{"q": "28296 310th St, Solway", "cat": "address", "at": [-95.18298, 47.45576], "km": 0.3, "src": "openaddresses-mn", "county": "Beltrami"}
+{"q": "1685 fox street orono mn 55391", "cat": "address-typed", "at": [-93.56393, 44.96571], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "4557 Adair Avenue North", "cat": "address-street-only", "at": [-93.35668, 45.03799], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "1614 Thomas Avenue North, Minneapolis, MN 55411, USA", "cat": "address-google", "at": [-93.31298, 44.99565], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "42453 439th Ave, Perham", "cat": "address", "at": [-95.5777, 46.57777], "km": 0.3, "src": "openaddresses-mn", "county": "Otter Tail"}
+{"q": "11999 38th street northeast saint michael mn 55376", "cat": "address-typed", "at": [-93.64468, 45.20813], "km": 0.3, "src": "openaddresses-mn", "county": "Wright"}
+{"q": "320 Arizona Street Southeast", "cat": "address-street-only", "at": [-93.4232, 44.47927], "km": 0.3, "src": "openaddresses-mn", "county": "Rice", "top": 5}
+{"q": "31552 181st Avenue, Heidelberg, MN 56071, USA", "cat": "address-google", "at": [-93.62669, 44.49252], "km": 0.3, "src": "openaddresses-mn", "county": "Le Sueur"}
+{"q": "1814 139th Avenue Northwest, Andover", "cat": "address", "at": [-93.31179, 45.22318], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "10143 3rd avenue south bloomington mn 55420", "cat": "address-typed", "at": [-93.27319, 44.81934], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "4055 Madison Street Northeast", "cat": "address-street-only", "at": [-93.25349, 45.04255], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka", "top": 5}
+{"q": "1210 44th Ave Ne, Columbia Heights, MN 55421, USA", "cat": "address-google", "at": [-93.24177, 45.04802], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "113 Lakeview Boulevard, Coleraine", "cat": "address", "at": [-93.42871, 47.28545], "km": 0.3, "src": "openaddresses-mn", "county": "Itasca"}
+{"q": "8737 blackoaks lane north maple grove mn 55311", "cat": "address-typed", "at": [-93.48967, 45.1139], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "1590 126th Ln Nw", "cat": "address-street-only", "at": [-93.30611, 45.19947], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka", "top": 5}
+{"q": "22518 Zion Parkway Northwest, Oak Grove, MN 55005, USA", "cat": "address-google", "at": [-93.33333, 45.37897], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "2509 Old Bridge Lane, Hastings", "cat": "address", "at": [-92.88162, 44.72155], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota"}
+{"q": "3341 90th ave ne blaine mn 55449", "cat": "address-typed", "at": [-93.18483, 45.13338], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "250 110th Ave Nw", "cat": "address-street-only", "at": [-93.27397, 45.16911], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka", "top": 5}
+{"q": "1952 Long Bridge Road, Detroit Lakes, MN 56501, USA", "cat": "address-google", "at": [-95.85062, 46.78265], "km": 0.3, "src": "openaddresses-mn", "county": "Becker"}
+{"q": "249 1st Avenue South, Motley", "cat": "address", "at": [-94.6453, 46.3351], "km": 0.3, "src": "openaddresses-mn", "county": "Morrison"}
+{"q": "1328 grand avenue saint paul mn 55105", "cat": "address-typed", "at": [-93.15625, 44.93972], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "17761 Juniper Path", "cat": "address-street-only", "at": [-93.28453, 44.69164], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota", "top": 5}
+{"q": "66589 State Highway 46, Northome, MN 56661, USA", "cat": "address-google", "at": [-94.26864, 47.84006], "km": 0.3, "src": "openaddresses-mn", "county": "Itasca"}
+{"q": "759 Spancil Hill Ridge, Woodbury", "cat": "address", "at": [-92.87629, 44.93752], "km": 0.3, "src": "openaddresses-mn", "county": "Washington"}
+{"q": "757 northglen drive bloomington mn 55420", "cat": "address-typed", "at": [-93.28977, 44.8201], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "6607 Hwy 194", "cat": "address-street-only", "at": [-92.37611, 46.84498], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis", "top": 5}
+{"q": "23224 Rachael Drive, Rogers, MN 55374, USA", "cat": "address-google", "at": [-93.57472, 45.17666], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "645 Woodland Ave, Duluth", "cat": "address", "at": [-92.07865, 46.81273], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "8967 midway circle northwest turtle lake township mn 56484", "cat": "address-typed", "at": [-94.50948, 47.12233], "km": 0.3, "src": "openaddresses-mn", "county": "Cass"}
+{"q": "5102 Hwy 71 Ne", "cat": "address-street-only", "at": [-95.01557, 45.17412], "km": 0.3, "src": "openaddresses-mn", "county": "Kandiyohi", "top": 5}
+{"q": "502 Cook Street, Redwood Falls, MN 56283, USA", "cat": "address-google", "at": [-95.09805, 44.53649], "km": 0.3, "src": "openaddresses-mn", "county": "Redwood"}
+{"q": "28943 275th Ave, Sebeka", "cat": "address", "at": [-94.79663, 46.64314], "km": 0.3, "src": "openaddresses-mn", "county": "Wadena"}
+{"q": "1834 north saint paul road east maplewood mn 55109", "cat": "address-typed", "at": [-93.02315, 44.99409], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "16142 Foliage Avenue", "cat": "address-street-only", "at": [-93.20001, 44.715], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota", "top": 5}
+{"q": "6531 147th Street West, Savage, MN 55378, USA", "cat": "address-google", "at": [-93.36107, 44.73615], "km": 0.3, "src": "openaddresses-mn", "county": "Scott"}
+{"q": "2337 Doswell Avenue, Saint Paul", "cat": "address", "at": [-93.19908, 44.98157], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "507 lincoln avenue northwest faribault mn 55021", "cat": "address-typed", "at": [-93.28607, 44.29522], "km": 0.3, "src": "openaddresses-mn", "county": "Rice"}
+{"q": "1415 Louisiana Avenue North", "cat": "address-street-only", "at": [-93.37056, 44.99434], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "320 36th Avenue North, Minneapolis, MN 55412, USA", "cat": "address-google", "at": [-93.28449, 45.02061], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "17191 8th Street Northwest, Lake Andrew Township", "cat": "address", "at": [-95.05528, 45.28928], "km": 0.3, "src": "openaddresses-mn", "county": "Kandiyohi"}
+{"q": "1206 moor stone dr ne alexandria mn 56308", "cat": "address-typed", "at": [-95.31611, 45.9044], "km": 0.3, "src": "openaddresses-mn", "county": "Douglas"}
+{"q": "425 Valley Avenue", "cat": "address-street-only", "at": [-96.77306, 46.8436], "km": 0.3, "src": "openaddresses-mn", "county": "Clay", "top": 5}
+{"q": "1892 236th Avenue Northeast, East Bethel, MN 55005, USA", "cat": "address-google", "at": [-93.22218, 45.39761], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "104 E Highland Ave, Underwood", "cat": "address", "at": [-95.87082, 46.28414], "km": 0.3, "src": "openaddresses-mn", "county": "Otter Tail"}
+{"q": "10925 37th street north lake elmo mn 55042", "cat": "address-typed", "at": [-92.88711, 45.00262], "km": 0.3, "src": "openaddresses-mn", "county": "Washington"}
+{"q": "27015 State Hwy 15", "cat": "address-street-only", "at": [-94.37445, 44.55764], "km": 0.3, "src": "openaddresses-mn", "county": "Sibley", "top": 5}
+{"q": "16511 Reeder Ridge, Eden Prairie, MN 55347, USA", "cat": "address-google", "at": [-93.48589, 44.82224], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "10721 Lake Fall Drive, Eden Prairie", "cat": "address", "at": [-93.41302, 44.84019], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "14794 circle drive little falls mn 56345", "cat": "address-typed", "at": [-94.3486, 46.0077], "km": 0.3, "src": "openaddresses-mn", "county": "Morrison"}
+{"q": "11458 West Laketowne Drive Northeast", "cat": "address-street-only", "at": [-93.65561, 45.24753], "km": 0.3, "src": "openaddresses-mn", "county": "Wright", "top": 5}
+{"q": "30784 130th St Ne, Goodridge, MN 56725, USA", "cat": "address-google", "at": [-95.81459, 48.06755], "km": 0.3, "src": "openaddresses-mn", "county": "Pennington"}
+{"q": "29002 Glader Boulevard, Lindstrom", "cat": "address", "at": [-92.8271, 45.36799], "km": 0.3, "src": "openaddresses-mn", "county": "Chisago"}
+{"q": "28275 lost lake drive grand rapids mn 55744", "cat": "address-typed", "at": [-93.57634, 47.28574], "km": 0.3, "src": "openaddresses-mn", "county": "Itasca"}
+{"q": "14657 150th St", "cat": "address-street-only", "at": [-95.06047, 46.44121], "km": 0.3, "src": "openaddresses-mn", "county": "Wadena", "top": 5}
+{"q": "4500 Minnesota Avenue, Duluth, MN 55802, USA", "cat": "address-google", "at": [-92.05451, 46.7345], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "14180 Pineview Dr Se, Becker", "cat": "address", "at": [-93.86646, 45.38966], "km": 0.3, "src": "openaddresses-mn", "county": "Sherburne"}
+{"q": "612 bradbury circle jordan mn 55352", "cat": "address-typed", "at": [-93.64264, 44.68174], "km": 0.3, "src": "openaddresses-mn", "county": "Scott"}
+{"q": "105 Pine St Sw", "cat": "address-street-only", "at": [-94.94965, 45.29866], "km": 0.3, "src": "openaddresses-mn", "county": "Kandiyohi", "top": 5}
+{"q": "1127 Southwest 92nd Avenue, Owatonna, MN 55060, USA", "cat": "address-google", "at": [-93.3865, 44.07522], "km": 0.3, "src": "openaddresses-mn", "county": "Steele"}
+{"q": "7600 79th Street South, Cottage Grove", "cat": "address", "at": [-92.9523, 44.83541], "km": 0.3, "src": "openaddresses-mn", "county": "Washington"}
+{"q": "11982 indian beach rd spicer mn 56288", "cat": "address-typed", "at": [-94.88566, 45.23592], "km": 0.3, "src": "openaddresses-mn", "county": "Kandiyohi"}
+{"q": "11664 Twilight Road", "cat": "address-street-only", "at": [-93.65275, 46.11283], "km": 0.3, "src": "openaddresses-mn", "county": "Mille Lacs", "top": 5}
+{"q": "605 1st Street Northeast, Chisholm, MN 55719, USA", "cat": "address-google", "at": [-92.86528, 47.48885], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "29433 Lake Avenue, Paynesville Township", "cat": "address", "at": [-94.72477, 45.3556], "km": 0.3, "src": "openaddresses-mn", "county": "Stearns"}
+{"q": "15948 eaglewood cir deerwood mn 56444", "cat": "address-typed", "at": [-93.85929, 46.38739], "km": 0.3, "src": "openaddresses-mn", "county": "Crow Wing"}
+{"q": "1314 Northwest 50th Street", "cat": "address-street-only", "at": [-93.22827, 44.14368], "km": 0.3, "src": "openaddresses-mn", "county": "Steele", "top": 5}
+{"q": "750 Mainstreet, Apt 316, Hopkins, MN 55343, USA", "cat": "address-google", "at": [-93.40949, 44.92406], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "509 12th St Nw, Bemidji", "cat": "address", "at": [-94.8861, 47.47945], "km": 0.3, "src": "openaddresses-mn", "county": "Beltrami"}
+{"q": "523 f st ne brainerd mn 56401", "cat": "address-typed", "at": [-94.18202, 46.36511], "km": 0.3, "src": "openaddresses-mn", "county": "Crow Wing"}
+{"q": "1636 Highway 36 East", "cat": "address-street-only", "at": [-93.03174, 45.01227], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey", "top": 5}
+{"q": "414 Becker Ave Sw, Willmar, MN 56201, USA", "cat": "address-google", "at": [-95.04861, 45.12035], "km": 0.3, "src": "openaddresses-mn", "county": "Kandiyohi"}
+{"q": "13497 Auburn Road, Pokegama Township", "cat": "address", "at": [-93.11484, 45.82811], "km": 0.3, "src": "openaddresses-mn", "county": "Pine"}
+{"q": "2615 110th ln nw coon rapids mn 55433", "cat": "address-typed", "at": [-93.33354, 45.17007], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "513 Westwind Avenue", "cat": "address-street-only", "at": [-93.53124, 44.78334], "km": 0.3, "src": "openaddresses-mn", "county": "Scott", "top": 5}
+{"q": "3419 Morgan Avenue North, Minneapolis, MN 55412, USA", "cat": "address-google", "at": [-93.30482, 45.01741], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "9615 107th Avenue North, Maple Grove", "cat": "address", "at": [-93.40343, 45.14888], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "7950 bloomington avenue south bloomington mn 55425", "cat": "address-typed", "at": [-93.25386, 44.85876], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "1812 Roosevelt Rd Se", "cat": "address-street-only", "at": [-94.8424, 47.45342], "km": 0.3, "src": "openaddresses-mn", "county": "Beltrami", "top": 5}
+{"q": "2017 Clark Street North, Saint Paul, MN 55117, USA", "cat": "address-google", "at": [-93.08289, 45.00196], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "43 County Road C West, Saint Paul", "cat": "address", "at": [-93.10199, 45.02113], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "6009 crescent drive edina mn 55436", "cat": "address-typed", "at": [-93.36249, 44.89455], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "5228 Birchmont Dr Ne", "cat": "address-street-only", "at": [-94.87192, 47.51958], "km": 0.3, "src": "openaddresses-mn", "county": "Beltrami", "top": 5}
+{"q": "1047 Fox Hill Ln Sw, Rochester, MN 55902, USA", "cat": "address-google", "at": [-92.49976, 44.00938], "km": 0.3, "src": "openaddresses-mn", "county": "Olmsted"}
+{"q": "6045 Washburn Avenue South, Minneapolis", "cat": "address", "at": [-93.3172, 44.89275], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "33119 cedar creek road munch township mn 55037", "cat": "address-typed", "at": [-92.87946, 45.96929], "km": 0.3, "src": "openaddresses-mn", "county": "Pine"}
+{"q": "927 Nicollet Mall", "cat": "address-street-only", "at": [-93.27422, 44.97413], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "206 North 1st Street, McGrath, MN 56350, USA", "cat": "address-google", "at": [-93.27277, 46.24449], "km": 0.3, "src": "openaddresses-mn", "county": "Aitkin"}
+{"q": "3036 33rd Avenue South, Minneapolis", "cat": "address", "at": [-93.22462, 44.94722], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "610 callahan place mendota heights mn 55118", "cat": "address-typed", "at": [-93.11165, 44.88936], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota"}
+{"q": "1114 Pine Tree Boulevard", "cat": "address-street-only", "at": [-94.3531, 45.9888], "km": 0.3, "src": "openaddresses-mn", "county": "Morrison", "top": 5}
+{"q": "5020 40th Avenue Southwest, Sparta Township, MN 56265, USA", "cat": "address-google", "at": [-95.67431, 44.94765], "km": 0.3, "src": "openaddresses-mn", "county": "Chippewa"}
+{"q": "1099 Arundel Street, Saint Paul", "cat": "address", "at": [-93.11901, 44.97443], "km": 0.3, "src": "openaddresses-mn", "county": "Ramsey"}
+{"q": "2615 monterey avenue south saint louis park mn 55416", "cat": "address-typed", "at": [-93.33742, 44.95536], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "500 Pleasant View Road", "cat": "address-street-only", "at": [-93.53373, 44.88482], "km": 0.3, "src": "openaddresses-mn", "county": "Carver", "top": 5}
+{"q": "12746 Quito St Ne, Blaine, MN 55449, USA", "cat": "address-google", "at": [-93.14879, 45.20044], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "22 East Riverside Road, Thomson Township", "cat": "address", "at": [-92.36133, 46.69955], "km": 0.3, "src": "openaddresses-mn", "county": "Carlton"}
+{"q": "415 north 5th street brainerd mn 56401", "cat": "address-typed", "at": [-94.20237, 46.3605], "km": 0.3, "src": "openaddresses-mn", "county": "Crow Wing"}
+{"q": "9 2nd Street Southeast", "cat": "address-street-only", "at": [-93.25706, 44.9872], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "2668 Highway 65, Knife Lake Township, MN 55051, USA", "cat": "address-google", "at": [-93.27759, 45.97524], "km": 0.3, "src": "openaddresses-mn", "county": "Kanabec"}
+{"q": "1009 4th St N, Princeton", "cat": "address", "at": [-93.58892, 45.57329], "km": 0.3, "src": "openaddresses-mn", "county": "Mille Lacs"}
+{"q": "631 avenue south glenville mn 56036", "cat": "address-typed", "at": [-93.27873, 43.56745], "km": 0.3, "src": "openaddresses-mn", "county": "Freeborn"}
+{"q": "3845 226th Ave Nw", "cat": "address-street-only", "at": [-93.36462, 45.37951], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka", "top": 5}
+{"q": "654 Southeast 13th Street, Building E, Grand Rapids, MN 55744, USA", "cat": "address-google", "at": [-93.51838, 47.21714], "km": 0.3, "src": "openaddresses-mn", "county": "Itasca"}
+{"q": "3301 Morgan Avenue North, Minneapolis", "cat": "address", "at": [-93.30482, 45.01518], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "6626 4th street north oakdale mn 55128", "cat": "address-typed", "at": [-92.97244, 44.95499], "km": 0.3, "src": "openaddresses-mn", "county": "Washington"}
+{"q": "314 3rd Street Northeast", "cat": "address-street-only", "at": [-95.13012, 46.44314], "km": 0.3, "src": "openaddresses-mn", "county": "Wadena", "top": 5}
+{"q": "3931 Alder St Ne, Bemidji, MN 56601, USA", "cat": "address-google", "at": [-94.82124, 47.56946], "km": 0.3, "src": "openaddresses-mn", "county": "Beltrami"}
+{"q": "12736 Blue Spruce Road, Straight River Township", "cat": "address", "at": [-95.04246, 46.8454], "km": 0.3, "src": "openaddresses-mn", "county": "Hubbard"}
+{"q": "804 jefferson st s wadena mn 56482", "cat": "address-typed", "at": [-95.1417, 46.43448], "km": 0.3, "src": "openaddresses-mn", "county": "Wadena"}
+{"q": "7148 47th Street Circle North", "cat": "address-street-only", "at": [-92.96062, 45.01644], "km": 0.3, "src": "openaddresses-mn", "county": "Washington", "top": 5}
+{"q": "41133 Woodpecker Point Rd, Emily, MN 56447, USA", "cat": "address-google", "at": [-94.02263, 46.74692], "km": 0.3, "src": "openaddresses-mn", "county": "Crow Wing"}
+{"q": "14930 70th Street South, Denmark Twp", "cat": "address", "at": [-92.80285, 44.84851], "km": 0.3, "src": "openaddresses-mn", "county": "Washington"}
+{"q": "41259 290th street farm island township mn 56431", "cat": "address-typed", "at": [-93.71235, 46.432], "km": 0.3, "src": "openaddresses-mn", "county": "Aitkin"}
+{"q": "19013 Cloverleaf Way", "cat": "address-street-only", "at": [-93.13854, 44.67333], "km": 0.3, "src": "openaddresses-mn", "county": "Dakota", "top": 5}
+{"q": "5919 Jersey Avenue North, Crystal, MN 55428, USA", "cat": "address-google", "at": [-93.3681, 45.06082], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "2 East State Highway 28, Morris", "cat": "address", "at": [-95.9179, 45.59276], "km": 0.3, "src": "openaddresses-mn", "county": "Stevens"}
+{"q": "2008 whiting rd nw bemidji mn 56601", "cat": "address-typed", "at": [-94.91026, 47.56954], "km": 0.3, "src": "openaddresses-mn", "county": "Beltrami"}
+{"q": "5925 Shepard Lane North", "cat": "address-street-only", "at": [-93.35515, 45.16707], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin", "top": 5}
+{"q": "30 Southridge Place Northeast, Owatonna, MN 55060, USA", "cat": "address-google", "at": [-93.20821, 44.0937], "km": 0.3, "src": "openaddresses-mn", "county": "Steele"}
+{"q": "3901 Maple Shores, Excelsior", "cat": "address", "at": [-93.6201, 44.87337], "km": 0.3, "src": "openaddresses-mn", "county": "Carver"}
+{"q": "35577 state hwy 25 green isle mn 55338", "cat": "address-typed", "at": [-93.98007, 44.67677], "km": 0.3, "src": "openaddresses-mn", "county": "Sibley"}
+{"q": "2015 27 Street Southeast", "cat": "address-street-only", "at": [-94.12144, 45.53133], "km": 0.3, "src": "openaddresses-mn", "county": "Sherburne", "top": 5}
+{"q": "4401 189th Ave Nw, Oak Grove, MN 55303, USA", "cat": "address-google", "at": [-93.37794, 45.31353], "km": 0.3, "src": "openaddresses-mn", "county": "Anoka"}
+{"q": "3630 Girard Avenue North, Minneapolis", "cat": "address", "at": [-93.2965, 45.02129], "km": 0.3, "src": "openaddresses-mn", "county": "Hennepin"}
+{"q": "5761 puncher point rd tower mn 55790", "cat": "address-typed", "at": [-92.29534, 47.82682], "km": 0.3, "src": "openaddresses-mn", "county": "St. Louis"}
+{"q": "1674 Shasta Drive", "cat": "address-street-only", "at": [-93.54744, 44.7527], "km": 0.3, "src": "openaddresses-mn", "county": "Scott", "top": 5}

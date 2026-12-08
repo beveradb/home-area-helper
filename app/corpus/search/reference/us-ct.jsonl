@@ -1,0 +1,600 @@
+{"q": "69 Concord St, Bristol, CT 06010, USA", "cat": "address-google", "at": [-72.93943, 41.68967], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "74 Alexander Rd, New Britain", "cat": "address", "at": [-72.77851, 41.70704], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "14 cossitt rd norwalk ct 06854", "cat": "address-typed", "at": [-73.43798, 41.09931], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "377 Scotland Rd", "cat": "address-street-only", "at": [-72.08676, 41.5753], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut", "top": 5}
+{"q": "21-25 Harmony St, E Hartford, CT 06108, USA", "cat": "address-google", "at": [-72.59228, 41.77741], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "480 Durham Rd, Madison", "cat": "address", "at": [-72.60593, 41.31143], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "536 howellton rd orange ct 06477", "cat": "address-typed", "at": [-72.98829, 41.29046], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "2 Bartholomew Ln", "cat": "address-street-only", "at": [-72.75049, 41.43973], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "88 Nelkin Rd, Colchester, CT 06415, USA", "cat": "address-google", "at": [-72.3371, 41.55064], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "224 Boston Rd, Middletown", "cat": "address", "at": [-72.68054, 41.54917], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "43 village ln canton ct 06019", "cat": "address-typed", "at": [-72.93382, 41.83104], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "84 Governors Hill Rd", "cat": "address-street-only", "at": [-73.12304, 41.4264], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley", "top": 5}
+{"q": "151 David St, W Haven, CT 06516, USA", "cat": "address-google", "at": [-72.96925, 41.30021], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "209 Somerset St, W Hartford", "cat": "address", "at": [-72.73658, 41.72466], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "12 saint george pl westport ct 06880", "cat": "address-typed", "at": [-73.35868, 41.1624], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "11 Piscitello Dr", "cat": "address-street-only", "at": [-72.80653, 41.31383], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "40 Dart Hill Rd, Milford, CT 06461, USA", "cat": "address-google", "at": [-73.07151, 41.25651], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "248 River Rd, Willington", "cat": "address", "at": [-72.30361, 41.86868], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "194 banks rd easton ct 06612", "cat": "address-typed", "at": [-73.29697, 41.24245], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "3 Bobcat Ln", "cat": "address-street-only", "at": [-73.36176, 41.40294], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "45 Old Mill Rd, New Milford, CT 06776, USA", "cat": "address-google", "at": [-73.38175, 41.64289], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "6 Scott Ave, E Windsor", "cat": "address", "at": [-72.61678, 41.92711], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "46 hills ln norwalk ct 06880", "cat": "address-typed", "at": [-73.38255, 41.1327], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "110 Field Point Cir", "cat": "address-street-only", "at": [-73.62614, 41.00714], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "98 Miry Brook Rd, Danbury, CT 06810, USA", "cat": "address-google", "at": [-73.49682, 41.36468], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "418 Short Beach Rd, E Haven", "cat": "address", "at": [-72.86957, 41.2642], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "30 woodlawn ave bridgeport ct 06606", "cat": "address-typed", "at": [-73.19247, 41.21495], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "87 Lambert Dr", "cat": "address-street-only", "at": [-72.07342, 41.56598], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut", "top": 5}
+{"q": "6 Electric Ave, Thomaston, CT 06787, USA", "cat": "address-google", "at": [-73.07086, 41.67422], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "670 Whitney Ave, New Haven", "cat": "address", "at": [-72.91502, 41.32872], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "23 cougar dr manchester ct 06040", "cat": "address-typed", "at": [-72.55751, 41.75804], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "19 Camden St", "cat": "address-street-only", "at": [-73.09946, 41.20402], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "33 Dinwoodie Dr, No Branford, CT 06437, USA", "cat": "address-google", "at": [-72.74337, 41.34338], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "21A Wixted Ave, Danbury", "cat": "address", "at": [-73.43, 41.38506], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "41 swan ave old lyme ct 06371", "cat": "address-typed", "at": [-72.27743, 41.28747], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "62 Phillips Ave", "cat": "address-street-only", "at": [-72.02376, 41.38498], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut", "top": 5}
+{"q": "201 Regan Rd, Unit 27B, Vernon, CT 06066, USA", "cat": "address-google", "at": [-72.48047, 41.85292], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "574 North Trl, Stratford", "cat": "address", "at": [-73.11003, 41.2535], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "146 brookwood dr southington ct 06489", "cat": "address-typed", "at": [-72.85704, 41.62944], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "652 Heritage Vlg", "cat": "address-street-only", "at": [-73.23045, 41.49337], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley", "top": 5}
+{"q": "11 Overbrook Ln, Darien, CT 06820, USA", "cat": "address-google", "at": [-73.47056, 41.08868], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "111 Stanley Dr, Glastonbury", "cat": "address", "at": [-72.5413, 41.71149], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "40 pettengill rd marlborough ct 06447", "cat": "address-typed", "at": [-72.47288, 41.63474], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "69 Maple Ave", "cat": "address-street-only", "at": [-73.45522, 41.40163], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "39 Highfield Rd, Wilton, CT 06897, USA", "cat": "address-google", "at": [-73.44084, 41.16984], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "65 Nashville Rd, Bethel", "cat": "address", "at": [-73.40921, 41.3659], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "46 clifton ave w hartford ct 06107", "cat": "address-typed", "at": [-72.74624, 41.76381], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "366 Plains Rd", "cat": "address-street-only", "at": [-72.18902, 41.70242], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut", "top": 5}
+{"q": "68 Thompson Rd, Berlin, CT 06037, USA", "cat": "address-google", "at": [-72.73991, 41.60436], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "84 Foxcroft Rd, W Hartford", "cat": "address", "at": [-72.72609, 41.77547], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "52 forbell dr norwalk ct 06851", "cat": "address-typed", "at": [-73.44809, 41.13118], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "97 Springdale St", "cat": "address-street-only", "at": [-72.93395, 41.36257], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "225 Maple Rd, Easton, CT 06612, USA", "cat": "address-google", "at": [-73.3017, 41.30768], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "8 Westview Trails, New Fairfield", "cat": "address", "at": [-73.53266, 41.44715], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "35 lindas run stratford ct 06614", "cat": "address-typed", "at": [-73.13057, 41.21666], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "265 Bridgeport Ave", "cat": "address-street-only", "at": [-73.10106, 41.30415], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley", "top": 5}
+{"q": "483 Heritage Vlg, Unit A, Southbury, CT 06488, USA", "cat": "address-google", "at": [-73.2265, 41.49794], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "54 Harding Ave, Newington", "cat": "address", "at": [-72.72846, 41.71036], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "16 manitou rd westport ct 06880", "cat": "address-typed", "at": [-73.36487, 41.11404], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "374 Branchville Rd", "cat": "address-street-only", "at": [-73.46882, 41.27063], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "25 Church Dr, Wolcott, CT 06716, USA", "cat": "address-google", "at": [-72.9962, 41.60564], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "10 Northgate, Simsbury", "cat": "address", "at": [-72.85222, 41.91376], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "35 knorr ave seymour ct 06483", "cat": "address-typed", "at": [-73.08394, 41.39363], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "10 Westview Dr", "cat": "address-street-only", "at": [-73.39996, 41.41514], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "1025 New Haven Ave, Milford, CT 06460, USA", "cat": "address-google", "at": [-73.01198, 41.22727], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "66 Oxford Ct, Groton", "cat": "address", "at": [-71.98034, 41.36843], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "15 harvest ln w hartford ct 06117", "cat": "address-typed", "at": [-72.75298, 41.77979], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "56 Abner Ln", "cat": "address-street-only", "at": [-72.59242, 41.37738], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley", "top": 5}
+{"q": "1 Glen Dr, Ansonia, CT 06401, USA", "cat": "address-google", "at": [-73.04171, 41.32673], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "25 Willis St, New Haven", "cat": "address", "at": [-72.93627, 41.33201], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "219 s new rd hamden ct 06518", "cat": "address-typed", "at": [-72.89539, 41.40326], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "21 Woodland St", "cat": "address-street-only", "at": [-72.65699, 41.71308], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "876 Elm St, New Haven, CT 06511, USA", "cat": "address-google", "at": [-72.95068, 41.3177], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "25 Orchard Rd, Woodbridge", "cat": "address", "at": [-73.01519, 41.37213], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "56 valley crest dr wethersfield ct 06109", "cat": "address-typed", "at": [-72.66118, 41.68508], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "12 Deep Gorge Rd", "cat": "address-street-only", "at": [-73.65963, 41.03154], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "17 High St, Canton, CT 06019, USA", "cat": "address-google", "at": [-72.9181, 41.81148], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "98 Burr St, Waterbury", "cat": "address", "at": [-73.04987, 41.53467], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "247 seaside ave westbrook ct 06498", "cat": "address-typed", "at": [-72.45775, 41.27752], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "75 Bald Hill Rd", "cat": "address-street-only", "at": [-73.48475, 41.22494], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "284 Turnbuckle Ln, Guilford, CT 06437, USA", "cat": "address-google", "at": [-72.71172, 41.36295], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "249 Oakland Rd, So Windsor", "cat": "address", "at": [-72.54403, 41.82174], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "29 country way wallingford ct 06492", "cat": "address-typed", "at": [-72.81225, 41.40986], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "52 Baxter Dr", "cat": "address-street-only", "at": [-73.41361, 41.08528], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "25 Osborn Rd, Sherman, CT 06784, USA", "cat": "address-google", "at": [-73.48068, 41.59785], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "144 Mohegan Dr, W Hartford", "cat": "address", "at": [-72.73635, 41.79611], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "95 tom swamp rd hamden ct 06518", "cat": "address-typed", "at": [-72.92732, 41.44003], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "155 Picketts Ridge Rd", "cat": "address-street-only", "at": [-73.44886, 41.3169], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "46 Wildermere Rd, Berlin, CT 06037, USA", "cat": "address-google", "at": [-72.75825, 41.61079], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "72 Minor Ave, Stratford", "cat": "address", "at": [-73.119, 41.19635], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "25 hidden pl cheshire ct 06410", "cat": "address-typed", "at": [-72.90402, 41.45619], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "171 Redstone Hl", "cat": "address-street-only", "at": [-72.88473, 41.65419], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley", "top": 5}
+{"q": "11 Cedar Ct, Unit J, E Haven, CT 06513, USA", "cat": "address-google", "at": [-72.84957, 41.32703], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "23 Nathan Ct, Waterbury", "cat": "address", "at": [-73.06784, 41.57293], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "30 oriole dr norwalk ct 06851", "cat": "address-typed", "at": [-73.38468, 41.12078], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "29 Deep River Rd", "cat": "address-street-only", "at": [-72.41723, 41.3544], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley", "top": 5}
+{"q": "77 Primrose Dr, Trumbull, CT 06611, USA", "cat": "address-google", "at": [-73.1578, 41.25705], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "268 Hillspoint Rd, Westport", "cat": "address", "at": [-73.3464, 41.1095], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "53 glendale ct naugatuck ct 06770", "cat": "address-typed", "at": [-73.03868, 41.46974], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "103 Pinehurst Pl", "cat": "address-street-only", "at": [-72.72787, 41.59432], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley", "top": 5}
+{"q": "516 Dogwood Rd, Orange, CT 06477, USA", "cat": "address-google", "at": [-72.99646, 41.2899], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "15 Spruce St, Norwalk", "cat": "address", "at": [-73.42647, 41.11465], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "38 skyline dr brookfield ct 06804", "cat": "address-typed", "at": [-73.44016, 41.48132], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "65 Central Ave", "cat": "address-street-only", "at": [-72.91205, 41.36002], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "261 Connecticut Ave, Newington, CT 06111, USA", "cat": "address-google", "at": [-72.71981, 41.70805], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "86 Rainbow Rd, Windsor", "cat": "address", "at": [-72.68111, 41.91206], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "159 e johnson ave cheshire ct 06410", "cat": "address-typed", "at": [-72.88592, 41.55197], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "28 Prospect St", "cat": "address-street-only", "at": [-72.28486, 41.28484], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley", "top": 5}
+{"q": "10 Brookside Trl, New Milford, CT 06776, USA", "cat": "address-google", "at": [-73.43921, 41.49807], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "189 Woodfield Xing, Glastonbury", "cat": "address", "at": [-72.5409, 41.73388], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "158 cooke st plainville ct 06062", "cat": "address-typed", "at": [-72.84625, 41.68291], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "94 Comstock Trl", "cat": "address-street-only", "at": [-72.45176, 41.53308], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley", "top": 5}
+{"q": "287 Hamilton Ave, Stamford, CT 06902, USA", "cat": "address-google", "at": [-73.51169, 41.0633], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "36 Milici Cir, Meriden", "cat": "address", "at": [-72.77996, 41.52528], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "781 north wilton rd new canaan ct 06840", "cat": "address-typed", "at": [-73.48752, 41.20085], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "60 Saddle Rd", "cat": "address-street-only", "at": [-73.39717, 41.12914], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "72 Marbella Ln, Tolland, CT 06084, USA", "cat": "address-google", "at": [-72.3436, 41.84933], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "31 Clark St, Wolcott", "cat": "address", "at": [-72.95995, 41.62899], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "277 blake st new haven ct 06515", "cat": "address-typed", "at": [-72.9529, 41.32706], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "125 Mechanic St", "cat": "address-street-only", "at": [-71.83525, 41.37007], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut", "top": 5}
+{"q": "89 Hintz Dr, Wallingford, CT 06492, USA", "cat": "address-google", "at": [-72.84472, 41.48989], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "84 Beechwood Rd, W Hartford", "cat": "address", "at": [-72.7469, 41.73584], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "30 russell rd southington ct 06479", "cat": "address-typed", "at": [-72.89591, 41.56782], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "18 Grove Ave", "cat": "address-street-only", "at": [-72.78299, 41.26789], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "78-82 Tolland St, E Hartford, CT 06108, USA", "cat": "address-google", "at": [-72.63056, 41.77657], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "418 Boston Ave, Bridgeport", "cat": "address", "at": [-73.183, 41.19959], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "185 glenwood rd clinton ct 06413", "cat": "address-typed", "at": [-72.52328, 41.3098], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "325 S Orchard St", "cat": "address-street-only", "at": [-72.82801, 41.44732], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "23 Cassella Dr, Wallingford, CT 06492, USA", "cat": "address-google", "at": [-72.83468, 41.49761], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "15 Greenes Ridge Rd, Hamden", "cat": "address", "at": [-72.91466, 41.40825], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "51 mohegan park rd norwich ct 06360", "cat": "address-typed", "at": [-72.06379, 41.53817], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "304 Isinglass Rd", "cat": "address-street-only", "at": [-73.15554, 41.271], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley", "top": 5}
+{"q": "1 Beach Ln, No Haven, CT 06473, USA", "cat": "address-google", "at": [-72.84577, 41.35086], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "342 Songbird Ln, Southington", "cat": "address", "at": [-72.86152, 41.60407], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "2 mansfield grove rd e haven ct 06512", "cat": "address-typed", "at": [-72.86186, 41.24761], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "60 W Eggleston St", "cat": "address-street-only", "at": [-72.70507, 41.82161], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "24 Water St, Glastonbury, CT 06073, USA", "cat": "address-google", "at": [-72.60437, 41.66596], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "27 Maple Ave, Windsor", "cat": "address", "at": [-72.64558, 41.85122], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "14 franklin cir newington ct 06111", "cat": "address-typed", "at": [-72.71138, 41.66097], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "15 Donohue Dr", "cat": "address-street-only", "at": [-73.42298, 41.14751], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "128 Federal Rd, Danbury, CT 06811, USA", "cat": "address-google", "at": [-73.41763, 41.42842], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "986 Chapel St, New Haven", "cat": "address", "at": [-72.92841, 41.30704], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "11 hedge brook ln stamford ct 06903", "cat": "address-typed", "at": [-73.59337, 41.13895], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "14 Bridgeport Ave", "cat": "address-street-only", "at": [-72.91468, 41.70756], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley", "top": 5}
+{"q": "78 Frances Ann Dr, Watertown, CT 06779, USA", "cat": "address-google", "at": [-73.09512, 41.57844], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "145 Cottage Rd, Enfield", "cat": "address", "at": [-72.53293, 42.0283], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "19 stratton brook rd simsbury ct 06089", "cat": "address-typed", "at": [-72.81516, 41.84999], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "251 Riverview Ave", "cat": "address-street-only", "at": [-73.10895, 41.32476], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley", "top": 5}
+{"q": "36 Route 87, Columbia, CT 06237, USA", "cat": "address-google", "at": [-72.33666, 41.71912], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "62 Magnolia Ave, Norwalk", "cat": "address", "at": [-73.42497, 41.11415], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "61 clapboard ridge rd danbury ct 06811", "cat": "address-typed", "at": [-73.47416, 41.41795], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "159 Wheeling Rd", "cat": "address-street-only", "at": [-72.3627, 41.76306], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "195 Blood St, Lyme, CT 06371, USA", "cat": "address-google", "at": [-72.30238, 41.36632], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "264 Tolland St, E Hartford", "cat": "address", "at": [-72.62285, 41.77945], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "159 meadow st naugatuck ct 06770", "cat": "address-typed", "at": [-73.05604, 41.49164], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "21 Cedar Hill Rd", "cat": "address-street-only", "at": [-72.82559, 41.87271], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "3022 E Main St, Bridgeport, CT 06610, USA", "cat": "address-google", "at": [-73.17679, 41.21567], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "21 Hickory Dr, Windsor", "cat": "address", "at": [-72.70298, 41.92084], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "110 vinegar hill rd ledyard ct 06335", "cat": "address-typed", "at": [-72.05234, 41.42811], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "93 Waddell Rd", "cat": "address-street-only", "at": [-72.5479, 41.76685], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "20 Cranbrook, W Hartford, CT 06117, USA", "cat": "address-google", "at": [-72.76336, 41.80313], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "16 Sandra Dr, Branford", "cat": "address", "at": [-72.77981, 41.29211], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "35 fitch meadow ln so windsor ct 06074", "cat": "address-typed", "at": [-72.60103, 41.85025], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "295 Walnut Tree Hill Rd", "cat": "address-street-only", "at": [-73.16791, 41.3086], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley", "top": 5}
+{"q": "107 Christine Dr, E Hartford, CT 06108, USA", "cat": "address-google", "at": [-72.58132, 41.77667], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "16 Burdick La, Pawcatuck", "cat": "address", "at": [-71.83961, 41.36844], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "95 cornerstone dr so windsor ct 06074", "cat": "address-typed", "at": [-72.50574, 41.83678], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "1428 Little Meadow Rd", "cat": "address-street-only", "at": [-72.70312, 41.33424], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "7 Fawnwood Rd, Newtown, CT 06482, USA", "cat": "address-google", "at": [-73.24916, 41.41224], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "93 Westminster St, Hamden", "cat": "address", "at": [-72.91236, 41.38427], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "61 old voluntown rd griswold ct 06351", "cat": "address-typed", "at": [-71.92616, 41.54615], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "8 Briarwood Dr", "cat": "address-street-only", "at": [-72.66263, 41.81753], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "6 Causeway, Clinton, CT 06413, USA", "cat": "address-google", "at": [-72.49407, 41.26943], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "101 Wendover Rd, Suffield", "cat": "address", "at": [-72.65404, 42.00629], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "39 birch rd fairfield ct 06824", "cat": "address-typed", "at": [-73.24761, 41.13924], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "39 Hogan Trl", "cat": "address-street-only", "at": [-73.38051, 41.12059], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "49 Liska Rd, Willington, CT 06279, USA", "cat": "address-google", "at": [-72.23663, 41.89169], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "78 Eastview Rd, Plymouth", "cat": "address", "at": [-72.98681, 41.64656], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "178 lopus rd beacon falls ct 06403", "cat": "address-typed", "at": [-73.06582, 41.44012], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "25 Green Acre Ln", "cat": "address-street-only", "at": [-73.35252, 41.13188], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "15 Covlee Dr, Westport, CT 06880, USA", "cat": "address-google", "at": [-73.38259, 41.10125], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "3546 Main St, Bridgeport", "cat": "address", "at": [-73.2082, 41.20971], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "17 joseph st plymouth ct 06786", "cat": "address-typed", "at": [-72.99819, 41.67755], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "25 Bayshore Dr", "cat": "address-street-only", "at": [-72.0988, 41.31475], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut", "top": 5}
+{"q": "415 Temple St, New Haven, CT 06510, USA", "cat": "address-google", "at": [-72.92268, 41.31228], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "762 Grand Ave, New Haven", "cat": "address", "at": [-72.915, 41.30779], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "15 ridgewood dr middlebury ct 06762", "cat": "address-typed", "at": [-73.13626, 41.51527], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "21 Casey Ln", "cat": "address-street-only", "at": [-72.64986, 41.68963], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "72 Surrey Rd, Stamford, CT 06903, USA", "cat": "address-google", "at": [-73.5755, 41.13426], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "250 Shennecossett Rd, Groton", "cat": "address", "at": [-72.06785, 41.3357], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "326 union ave bridgeport ct 06607", "cat": "address-typed", "at": [-73.16379, 41.17659], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "7 Hamast Ave", "cat": "address-street-only", "at": [-72.1165, 41.3431], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut", "top": 5}
+{"q": "37 Oakdale Cir, Wallingford, CT 06492, USA", "cat": "address-google", "at": [-72.84748, 41.45656], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "112 Concord Dr, Madison", "cat": "address", "at": [-72.61227, 41.34494], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "6 fairview dr berlin ct 06037", "cat": "address-typed", "at": [-72.75777, 41.63196], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "262 Cove Rd", "cat": "address-street-only", "at": [-71.93305, 41.36099], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut", "top": 5}
+{"q": "8 Mallard View Dr, W Hartford, CT 06107, USA", "cat": "address-google", "at": [-72.76513, 41.74493], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "185 Daniel Brown Dr, Groton", "cat": "address", "at": [-71.99662, 41.35725], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "6 harrison st danbury ct 06810", "cat": "address-typed", "at": [-73.43757, 41.38594], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "485 Main St", "cat": "address-street-only", "at": [-72.8827, 41.59194], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "95 Priscilla St, Bridgeport, CT 06610, USA", "cat": "address-google", "at": [-73.1736, 41.21274], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "315 Clark St, So Windsor", "cat": "address", "at": [-72.57412, 41.81142], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "32 hillside ter deep river ct 06417", "cat": "address-typed", "at": [-72.44096, 41.37951], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "23 Eastview Dr", "cat": "address-street-only", "at": [-73.46779, 41.45888], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "61 Maywood Ln, Bristol, CT 06010, USA", "cat": "address-google", "at": [-72.96545, 41.66727], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "4 Broadview Ct, Waterford", "cat": "address", "at": [-72.10891, 41.40478], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "180 hunters ridge rd southbury ct 06488", "cat": "address-typed", "at": [-73.2054, 41.48726], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "713 Whittemore Rd", "cat": "address-street-only", "at": [-73.10649, 41.52614], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley", "top": 5}
+{"q": "22 Kenwood Rd, Wethersfield, CT 06109, USA", "cat": "address-google", "at": [-72.66046, 41.71396], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "4820 Madison Ave, Trumbull", "cat": "address", "at": [-73.24788, 41.26649], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "103 inchcliffe dr ledyard ct 06335", "cat": "address-typed", "at": [-72.08246, 41.41684], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "17 Sunrise Ter", "cat": "address-street-only", "at": [-72.68074, 41.70625], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "120 Duck Island Lndg, Westbrook, CT 06498, USA", "cat": "address-google", "at": [-72.46234, 41.27817], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "53 Juniper Ln, W Hartford", "cat": "address", "at": [-72.77152, 41.79263], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "235 rowayton ave norwalk ct 06853", "cat": "address-typed", "at": [-73.44583, 41.07261], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "2 Northeast Rd", "cat": "address-street-only", "at": [-72.79828, 41.74913], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "25 Aladdin Ave, Old Saybrook, CT 06475, USA", "cat": "address-google", "at": [-72.41466, 41.28011], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "106 Luke Hill Rd, Bethany", "cat": "address", "at": [-73.00444, 41.41307], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "230 jerry browne rd mystic ct 06355", "cat": "address-typed", "at": [-71.9407, 41.36732], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "107 Selden Hill Dr", "cat": "address-street-only", "at": [-72.77399, 41.74465], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "116 Grove St, Meriden, CT 06451, USA", "cat": "address-google", "at": [-72.80474, 41.54021], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "30 Peck Hill Rd, Woodbridge", "cat": "address", "at": [-73.03611, 41.35835], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "46 taylor ave madison ct 06443", "cat": "address-typed", "at": [-72.62894, 41.27438], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "37 Kingsbury Ln", "cat": "address-street-only", "at": [-72.62143, 41.71732], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "7 Colver St, New London, CT 06320, USA", "cat": "address-google", "at": [-72.11194, 41.35474], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "10 Garden St, New Haven", "cat": "address", "at": [-72.93801, 41.31228], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "109 forest st new canaan ct 06840", "cat": "address-typed", "at": [-73.49143, 41.152], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "16 Leo Rd", "cat": "address-street-only", "at": [-72.89568, 41.35093], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "39 Giddings Ave, Windsor, CT 06095, USA", "cat": "address-google", "at": [-72.6562, 41.83384], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "411 Maiden Ln, Durham", "cat": "address", "at": [-72.65555, 41.4866], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "211 west mountain rd ridgefield ct 06877", "cat": "address-typed", "at": [-73.53601, 41.2937], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "95 Chestnut Hill Rd", "cat": "address-street-only", "at": [-72.60702, 41.34507], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley", "top": 5}
+{"q": "154 Union Ave, W Haven, CT 06516, USA", "cat": "address-google", "at": [-72.94469, 41.27274], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "34 Sunset Ter, W Hartford", "cat": "address", "at": [-72.75488, 41.75553], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "586 ella t grasso blvd new haven ct 06519", "cat": "address-typed", "at": [-72.94644, 41.29496], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "54 Wilton Ave", "cat": "address-street-only", "at": [-73.41977, 41.12306], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "178 Pond Rd, Franklin, CT 06254, USA", "cat": "address-google", "at": [-72.12287, 41.629], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "163 Henry St, New Haven", "cat": "address", "at": [-72.93659, 41.32114], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "174 n state st ansonia ct 06401", "cat": "address-typed", "at": [-73.07628, 41.35216], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "140 Filley Rd", "cat": "address-street-only", "at": [-72.52085, 41.45426], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley", "top": 5}
+{"q": "755 Cheese Spring Rd, New Canaan, CT 06840, USA", "cat": "address-google", "at": [-73.47531, 41.19669], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "1010 Tolland Tpke, Manchester", "cat": "address", "at": [-72.54689, 41.79554], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "105 beers rd easton ct 06612", "cat": "address-typed", "at": [-73.27696, 41.23398], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "43 Maltby Pl", "cat": "address-street-only", "at": [-72.9022, 41.30981], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "454 Forbes Ave, Apt 1, New Haven, CT 06512, USA", "cat": "address-google", "at": [-72.89295, 41.2901], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "16 Hopyard Rd, Stafford", "cat": "address", "at": [-72.34149, 41.95623], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "251 purdy rd waterbury ct 06706", "cat": "address-typed", "at": [-73.01829, 41.53195], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "61 Fort Shantok Rd", "cat": "address-street-only", "at": [-72.09609, 41.48315], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut", "top": 5}
+{"q": "149 Thames St, Groton, CT 06340, USA", "cat": "address-google", "at": [-72.08433, 41.35864], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "56 Highland Dr, Monroe", "cat": "address", "at": [-73.19505, 41.36232], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "61 liberty st new haven ct 06519", "cat": "address-typed", "at": [-72.93026, 41.29712], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "11 Knoll St", "cat": "address-street-only", "at": [-73.57924, 41.03032], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "3A Joe's Hill Rd, Danbury, CT 06811, USA", "cat": "address-google", "at": [-73.5169, 41.39682], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "66 Harvest Hill Rd, Berlin", "cat": "address", "at": [-72.7922, 41.63416], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "81 peters cir southington ct 06489", "cat": "address-typed", "at": [-72.86328, 41.59301], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "109 N Taylor Ave", "cat": "address-street-only", "at": [-73.43767, 41.11059], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "40 Latimer Dr, E Lyme, CT 06333, USA", "cat": "address-google", "at": [-72.21121, 41.37549], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "61 Bannan Ln, Berlin", "cat": "address", "at": [-72.75694, 41.59004], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "571 quinnipiac ave new haven ct 06513", "cat": "address-typed", "at": [-72.88741, 41.30577], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "284 Stevenson Rd", "cat": "address-street-only", "at": [-72.97897, 41.31544], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "299 Patriot Rd, Southbury, CT 06488, USA", "cat": "address-google", "at": [-73.24395, 41.49687], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "4 Zoey Pl, Tolland", "cat": "address", "at": [-72.3619, 41.89244], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "30 belden hill ln wilton ct 06897", "cat": "address-typed", "at": [-73.43819, 41.19203], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "11 Gates Ln", "cat": "address-street-only", "at": [-72.8331, 41.90942], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "89 Trolley Rd, Guilford, CT 06437, USA", "cat": "address-google", "at": [-72.70261, 41.2573], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "56 Post Rd, Enfield", "cat": "address", "at": [-72.57593, 41.96702], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "274 minortown rd woodbury ct 06798", "cat": "address-typed", "at": [-73.18129, 41.57407], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "2 Field Dr", "cat": "address-street-only", "at": [-72.49829, 41.86772], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "65 Laurel Ave, Bridgeport, CT 06604, USA", "cat": "address-google", "at": [-73.20062, 41.17561], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "215 Blakeslee St, Bristol", "cat": "address", "at": [-72.92773, 41.67298], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "15 great oak ln farmington ct 06085", "cat": "address-typed", "at": [-72.892, 41.73339], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "417 Fountain St", "cat": "address-street-only", "at": [-72.9738, 41.32753], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "179 Sunnyridge Ave, Fairfield, CT 06824, USA", "cat": "address-google", "at": [-73.23859, 41.16666], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "270 East Ave, Norwalk", "cat": "address", "at": [-73.40451, 41.10059], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "64 westerleigh rd new haven ct 06515", "cat": "address-typed", "at": [-72.97821, 41.33133], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "10 E Grand Ave", "cat": "address-street-only", "at": [-72.88659, 41.30897], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "206 Ponus Ave Ext, Norwalk, CT 06850, USA", "cat": "address-google", "at": [-73.45632, 41.13225], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "50 Florence Dr, Shelton", "cat": "address", "at": [-73.16013, 41.29661], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "87 beacon rd windham ct 06280", "cat": "address-typed", "at": [-72.15584, 41.72528], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "32 Town View Dr", "cat": "address-street-only", "at": [-73.41929, 41.56957], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "43 Randall Dr, No Haven, CT 06473, USA", "cat": "address-google", "at": [-72.83197, 41.3864], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "368 Pelican Dr, Groton", "cat": "address", "at": [-72.06471, 41.38084], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "78 90 apple gate southington ct 06489", "cat": "address-typed", "at": [-72.87054, 41.62101], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "161 Elm St", "cat": "address-street-only", "at": [-73.49524, 41.14678], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "137 Hollister Ave, Bridgeport, CT 06607, USA", "cat": "address-google", "at": [-73.16024, 41.17671], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "39 Brookfield Rd, Bolton", "cat": "address", "at": [-72.4686, 41.79323], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "6 scoville lndg e haddam ct 06469", "cat": "address-typed", "at": [-72.46828, 41.48922], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "16 Gilbert Ln", "cat": "address-street-only", "at": [-72.35385, 41.66409], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "7 Eagle Rd, Norwalk, CT 06850, USA", "cat": "address-google", "at": [-73.43277, 41.11398], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "384 Orchard Rd, Berlin", "cat": "address", "at": [-72.80325, 41.58883], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "15 hemlock rd newtown ct 06470", "cat": "address-typed", "at": [-73.26915, 41.37716], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "55 Massaco St", "cat": "address-street-only", "at": [-72.80765, 41.88227], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "557 S Main St, W Hartford, CT 06110, USA", "cat": "address-google", "at": [-72.744, 41.72445], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "60 Lockwood Ave, Greenwich", "cat": "address", "at": [-73.56068, 41.02902], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "67 pershing ave stamford ct 06905", "cat": "address-typed", "at": [-73.52935, 41.08331], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "8 West Dr", "cat": "address-street-only", "at": [-72.50923, 41.58879], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley", "top": 5}
+{"q": "482 E Main St, Norwich, CT 06360, USA", "cat": "address-google", "at": [-72.06505, 41.52323], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "200 Wilderwood Dr, Guilford", "cat": "address", "at": [-72.73412, 41.31773], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "106 west st columbia ct 06237", "cat": "address-typed", "at": [-72.34565, 41.69983], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "42 Whittlesey Ave", "cat": "address-street-only", "at": [-72.95076, 41.3221], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "2178 Madison Ave, Bridgeport, CT 06606, USA", "cat": "address-google", "at": [-73.22149, 41.20573], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "2 Sandalwood Ln, Old Lyme", "cat": "address", "at": [-72.28732, 41.28627], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "15 old kings hwy weston ct 06883", "cat": "address-typed", "at": [-73.33469, 41.20914], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "26 Howard Ave", "cat": "address-street-only", "at": [-72.77648, 41.54535], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "100 Berlin Rd, Cromwell, CT 06416, USA", "cat": "address-google", "at": [-72.70054, 41.60423], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "26 Shirley St, Waterbury", "cat": "address", "at": [-73.06018, 41.55414], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "31 george st shelton ct 06484", "cat": "address-typed", "at": [-73.10608, 41.32085], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "860 Cloverdale Cir", "cat": "address-street-only", "at": [-72.67499, 41.67327], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "25 Shagbark Dr, New Canaan, CT 06840, USA", "cat": "address-google", "at": [-73.47732, 41.12511], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "6 Center St, E Lyme", "cat": "address", "at": [-72.18518, 41.33606], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "14 buckley ave bristol ct 06010", "cat": "address-typed", "at": [-72.89632, 41.6791], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "60 Grand St", "cat": "address-street-only", "at": [-72.187, 41.32573], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut", "top": 5}
+{"q": "51 New Lebbon Rd, Newtown, CT 06482, USA", "cat": "address-google", "at": [-73.24152, 41.37579], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "17 Woodstone Rd, Ridgefield", "cat": "address", "at": [-73.48901, 41.30355], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "56 redwood dr bethel ct 06801", "cat": "address-typed", "at": [-73.37913, 41.41938], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "12 Wood Ct", "cat": "address-street-only", "at": [-73.01028, 41.67922], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley", "top": 5}
+{"q": "10 Gruber Rd, Beacon Falls, CT 06403, USA", "cat": "address-google", "at": [-73.06575, 41.43873], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "19 Victory Ln, New Milford", "cat": "address", "at": [-73.46292, 41.59526], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "29 spezzano dr greenwich ct 06878", "cat": "address-typed", "at": [-73.58371, 41.04365], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "70 Tariff St", "cat": "address-street-only", "at": [-72.60271, 42.0039], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "228 Dwight St, New Haven, CT 06511, USA", "cat": "address-google", "at": [-72.93566, 41.31182], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "115 Coldbrook Rd, Glastonbury", "cat": "address", "at": [-72.56448, 41.6725], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "36 almira dr greenwich ct 06831", "cat": "address-typed", "at": [-73.6525, 41.02125], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "13 Nichols Rd", "cat": "address-street-only", "at": [-73.14625, 41.4691], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley", "top": 5}
+{"q": "3 Skyline Dr, Danbury, CT 06810, USA", "cat": "address-google", "at": [-73.42392, 41.39343], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "1178 Old Northfield Rd, Thomaston", "cat": "address", "at": [-73.1037, 41.68625], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "18 simscroft rd simsbury ct 06070", "cat": "address-typed", "at": [-72.81656, 41.88256], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "262 Marvin Ridge Rd", "cat": "address-street-only", "at": [-73.46779, 41.1288], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "374 Welchs Point Rd, Milford, CT 06460, USA", "cat": "address-google", "at": [-73.02983, 41.21298], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "34 Waterhouse Ln, Groton", "cat": "address", "at": [-71.98212, 41.37654], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "128 barnyard rd rocky hill ct 06067", "cat": "address-typed", "at": [-72.65018, 41.63912], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "39 North Hill Rd", "cat": "address-street-only", "at": [-72.83743, 41.36395], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "199 Cottonwood Rd, Newington, CT 06111, USA", "cat": "address-google", "at": [-72.70409, 41.67711], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "43 Church Dr, Cheshire", "cat": "address", "at": [-72.90289, 41.49848], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "86 pond hill rd wallingford ct 06492", "cat": "address-typed", "at": [-72.82072, 41.43599], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "33 Breezy Hill Rd", "cat": "address-street-only", "at": [-72.94943, 41.85739], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "111 Snow Crystal Ln, Stamford, CT 06905, USA", "cat": "address-google", "at": [-73.5499, 41.10184], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "213 Porter St, Watertown", "cat": "address", "at": [-73.11132, 41.60661], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "50 mountain laurel way suffield ct 06078", "cat": "address-typed", "at": [-72.61254, 41.9894], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "121 Riversville Rd", "cat": "address-street-only", "at": [-73.66142, 41.04637], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "51 Washington St Mystic, Stonington, CT 06355, USA", "cat": "address-google", "at": [-71.96327, 41.35205], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "35 Carter Ln, Southington", "cat": "address", "at": [-72.88461, 41.58881], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "374 main st cromwell ct 06416", "cat": "address-typed", "at": [-72.64558, 41.59991], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "3 Pineview Dr", "cat": "address-street-only", "at": [-73.52953, 41.43402], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "448 Judd Square Condo, Wallingford, CT 06492, USA", "cat": "address-google", "at": [-72.82671, 41.45505], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "31 Maple Ave, New London", "cat": "address", "at": [-72.10034, 41.34088], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "2 johnson rd columbia ct 06237", "cat": "address-typed", "at": [-72.28139, 41.7043], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "42 Inverness Rd", "cat": "address-street-only", "at": [-73.25392, 41.2596], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport", "top": 5}
+{"q": "6 Barone Rd, E Lyme, CT 06357, USA", "cat": "address-google", "at": [-72.21516, 41.3087], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "277 Carriage Xing, Middletown", "cat": "address", "at": [-72.71048, 41.5852], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "129 tomlinson ave plainville ct 06062", "cat": "address-typed", "at": [-72.85723, 41.6646], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "62 Little Harbor Rd", "cat": "address-street-only", "at": [-72.72121, 41.26099], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "326 Columbus Ave, Stratford, CT 06615, USA", "cat": "address-google", "at": [-73.14084, 41.17559], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "115 Scott Rd, Prospect", "cat": "address", "at": [-72.98047, 41.52698], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "44 legion rd new milford ct 06776", "cat": "address-typed", "at": [-73.39884, 41.57264], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "7 Florida Rd", "cat": "address-street-only", "at": [-72.38655, 41.42862], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley", "top": 5}
+{"q": "55 Bidwell Ter, Middletown, CT 06457, USA", "cat": "address-google", "at": [-72.63427, 41.54296], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "109 Forest Rd, Mansfield", "cat": "address", "at": [-72.29899, 41.82133], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "100 washington ave seymour ct 06483", "cat": "address-typed", "at": [-73.07099, 41.3947], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "22 Herman Ave", "cat": "address-street-only", "at": [-73.4866, 41.07382], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "141 Avenue Of Industry, Waterbury, CT 06705, USA", "cat": "address-google", "at": [-72.96599, 41.55194], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "166 John St, Newington", "cat": "address", "at": [-72.74597, 41.67195], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "51 fort point st norwalk ct 06855", "cat": "address-typed", "at": [-73.40926, 41.10343], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "139 Platt St", "cat": "address-street-only", "at": [-73.03002, 41.56835], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley", "top": 5}
+{"q": "1 Park Pl, Darien, CT 06820, USA", "cat": "address-google", "at": [-73.48827, 41.06475], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "43 Hill Ave, Wallingford", "cat": "address", "at": [-72.82529, 41.48809], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "12 woodland path beacon falls ct 06403", "cat": "address-typed", "at": [-73.03588, 41.42637], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "10 Runge Dr", "cat": "address-street-only", "at": [-72.83913, 41.54413], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "192 Spring St, Windsor Locks, CT 06096, USA", "cat": "address-google", "at": [-72.6464, 41.93082], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "22 Blake Rd, Monroe", "cat": "address", "at": [-73.21613, 41.34483], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "79 quarry rd stamford ct 06903", "cat": "address-typed", "at": [-73.53353, 41.12684], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "4 Nolan St", "cat": "address-street-only", "at": [-73.42973, 41.12196], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "48 Princes Pine Rd, Norwalk, CT 06850, USA", "cat": "address-google", "at": [-73.46489, 41.11902], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "20 Old Andover Rd, Hebron", "cat": "address", "at": [-72.3961, 41.69032], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "17 round hill ct lisbon ct 06351", "cat": "address-typed", "at": [-72.00828, 41.57198], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "68 Brookdale St", "cat": "address-street-only", "at": [-72.98957, 41.60486], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley", "top": 5}
+{"q": "100 Pequot Ave, Groton, CT 06355, USA", "cat": "address-google", "at": [-71.97633, 41.35898], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "480 North St(Greenwich), Greenwich", "cat": "address", "at": [-73.62233, 41.07237], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "101 hilton dr so windsor ct 06074", "cat": "address-typed", "at": [-72.59805, 41.81961], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "367 Chipman St", "cat": "address-street-only", "at": [-73.06114, 41.54094], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley", "top": 5}
+{"q": "1747 Turner Rd, Thomaston, CT 06787, USA", "cat": "address-google", "at": [-73.1157, 41.68431], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "18 Hatheway Rd, Ellington", "cat": "address", "at": [-72.48534, 41.91447], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "116 mountain rd seymour ct 06483", "cat": "address-typed", "at": [-73.10447, 41.38972], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "15 Lane Way", "cat": "address-street-only", "at": [-71.8671, 41.36641], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut", "top": 5}
+{"q": "14 Cold Spring Dr, Oxford, CT 06478, USA", "cat": "address-google", "at": [-73.08586, 41.40316], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "84 James Rd, Durham", "cat": "address", "at": [-72.71066, 41.44767], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "56 saddle rd norwalk ct 06851", "cat": "address-typed", "at": [-73.39669, 41.12925], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "54 Hobson St", "cat": "address-street-only", "at": [-72.87423, 41.24737], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "759 Washington Ave, W Haven, CT 06516, USA", "cat": "address-google", "at": [-72.95224, 41.2799], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "213 East Ave, Norwalk", "cat": "address", "at": [-73.40409, 41.1046], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "79 meadowview ln vernon ct 06066", "cat": "address-typed", "at": [-72.49324, 41.84752], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "565 Groton Long Point Rd", "cat": "address-street-only", "at": [-72.00047, 41.33308], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut", "top": 5}
+{"q": "66 Anderson Ave, W Haven, CT 06516, USA", "cat": "address-google", "at": [-72.9386, 41.26158], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "195 Fowler Rd, Lebanon", "cat": "address", "at": [-72.23128, 41.59366], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "24 hill st griswold ct 06351", "cat": "address-typed", "at": [-71.97932, 41.60688], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "42 Williams St", "cat": "address-street-only", "at": [-72.1053, 41.35472], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut", "top": 5}
+{"q": "1001 Peter Rd S, Southbury, CT 06488, USA", "cat": "address-google", "at": [-73.19988, 41.45414], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "337 Newfield St, Middletown", "cat": "address", "at": [-72.67133, 41.5682], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "1374 chamberlain hwy berlin ct 06037", "cat": "address-typed", "at": [-72.79896, 41.59983], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "100 Richards St", "cat": "address-street-only", "at": [-72.95164, 41.28117], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "23 Day Point Rd, E Hampton, CT 06424, USA", "cat": "address-google", "at": [-72.49602, 41.58953], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "2 Shore Rd, Danbury", "cat": "address", "at": [-73.43275, 41.46142], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "51 long view dr simsbury ct 06070", "cat": "address-typed", "at": [-72.84013, 41.85412], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "155 Compo Rd S", "cat": "address-street-only", "at": [-73.35915, 41.1272], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "203 S New Rd, Hamden, CT 06518, USA", "cat": "address-google", "at": [-72.89536, 41.40282], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "1700 Main St, Stratford", "cat": "address", "at": [-73.12995, 41.18394], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "1 christopher ct norwalk ct 06851", "cat": "address-typed", "at": [-73.38455, 41.14148], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "5 Crestdale Dr", "cat": "address-street-only", "at": [-73.4908, 41.3886], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "73 Federal St, W Hartford, CT 06110, USA", "cat": "address-google", "at": [-72.74091, 41.72683], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "90 Piedmont St, Meriden", "cat": "address", "at": [-72.8207, 41.52574], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "81 main st cheshire ct 06410", "cat": "address-typed", "at": [-72.90188, 41.50095], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "701 N Colony Rd", "cat": "address-street-only", "at": [-72.81642, 41.47172], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "271 Lake Ave, Greenwich, CT 06830, USA", "cat": "address-google", "at": [-73.63359, 41.03833], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "17 Clark St, Danbury", "cat": "address", "at": [-73.44245, 41.39163], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "44 harris st glastonbury ct 06033", "cat": "address-typed", "at": [-72.60598, 41.72443], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "106 Beacon St", "cat": "address-street-only", "at": [-72.93505, 41.35216], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "1R Cone Hill Dr, Granby, CT 06090, USA", "cat": "address-google", "at": [-72.86754, 41.95287], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "6 Wig Hill Rd, Chester", "cat": "address", "at": [-72.46464, 41.40725], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "29 rathbun rd bristol ct 06010", "cat": "address-typed", "at": [-72.91129, 41.68921], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "10 Geissler Dr", "cat": "address-street-only", "at": [-73.1068, 41.32203], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley", "top": 5}
+{"q": "45 Arnold Dr, E Hartford, CT 06108, USA", "cat": "address-google", "at": [-72.58756, 41.77436], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "42 Melrose Ave, Trumbull", "cat": "address", "at": [-73.21911, 41.23644], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "27 pine st ellington ct 06029", "cat": "address-typed", "at": [-72.37991, 41.94144], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "34 Sandy Ln", "cat": "address-street-only", "at": [-73.01129, 41.61642], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley", "top": 5}
+{"q": "17 Strathmore Ln, Apt 17, Norwalk, CT 06880, USA", "cat": "address-google", "at": [-73.38162, 41.12482], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "103 Fifth St, Newington", "cat": "address", "at": [-72.75606, 41.68189], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "71 wood chase ln no branford ct 06471", "cat": "address-typed", "at": [-72.80972, 41.33728], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "70 Fallon Dr", "cat": "address-street-only", "at": [-72.84906, 41.39102], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "41 Clarkridge Rd, Wethersfield, CT 06109, USA", "cat": "address-google", "at": [-72.67789, 41.69073], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "62 Emily Rd, Marlborough", "cat": "address", "at": [-72.45804, 41.62058], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "176 laurel hill ave norwich ct 06360", "cat": "address-typed", "at": [-72.07461, 41.51741], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "593 Elm St", "cat": "address-street-only", "at": [-73.22434, 41.3353], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport", "top": 5}
+{"q": "212 Hough Ave, Bridgeport, CT 06608, USA", "cat": "address-google", "at": [-73.17731, 41.1798], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "324 Wellsville Ave, New Milford", "cat": "address", "at": [-73.41518, 41.59577], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "190 willard st new haven ct 06515", "cat": "address-typed", "at": [-72.96768, 41.3255], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "228 North St", "cat": "address-street-only", "at": [-72.21121, 41.71811], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut", "top": 5}
+{"q": "12 Brooks Ln, Chester, CT 06412, USA", "cat": "address-google", "at": [-72.45889, 41.40667], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "102 S Eagleville Rd, Mansfield", "cat": "address", "at": [-72.2485, 41.79711], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "281 oakwood st bridgeport ct 06606", "cat": "address-typed", "at": [-73.20057, 41.20874], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "11 Tinker Ln", "cat": "address-street-only", "at": [-73.64521, 41.09421], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "2 Gloria Rd, Cromwell, CT 06416, USA", "cat": "address-google", "at": [-72.65933, 41.59874], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "96 Cherry Hill Rd, Branford", "cat": "address", "at": [-72.83044, 41.28268], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "53 goodhue st w haven ct 06516", "cat": "address-typed", "at": [-72.95976, 41.27356], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "41 Alling St", "cat": "address-street-only", "at": [-72.95673, 41.28704], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "64 Sunset Ave, Milford, CT 06460, USA", "cat": "address-google", "at": [-73.09833, 41.19338], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "78 Kearney St, Plymouth", "cat": "address", "at": [-72.99463, 41.67456], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "12 apple blossom ln new fairfield ct 06812", "cat": "address-typed", "at": [-73.4985, 41.45156], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "121 Burnham Rd", "cat": "address-street-only", "at": [-72.24326, 41.67286], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut", "top": 5}
+{"q": "139 Ivy Ct, Groton, CT 06340, USA", "cat": "address-google", "at": [-72.02285, 41.33954], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "74 Linden Ave, Hamden", "cat": "address", "at": [-72.89907, 41.39209], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "254 haley rd ledyard ct 06339", "cat": "address-typed", "at": [-71.9987, 41.40551], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "47 Cranbury Rd", "cat": "address-street-only", "at": [-73.38755, 41.14643], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "95 Hockanum Blvd, Unit 6613, Vernon, CT 06066, USA", "cat": "address-google", "at": [-72.50171, 41.83701], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "29 Sugarloaf Ter, Middlefield", "cat": "address", "at": [-72.70171, 41.53063], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "171 sunshine cir bridgeport ct 06606", "cat": "address-typed", "at": [-73.19604, 41.22137], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "312 Shore Dr", "cat": "address-street-only", "at": [-72.31297, 41.76512], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "3 Tavistock, Cromwell, CT 06416, USA", "cat": "address-google", "at": [-72.63607, 41.62864], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "202 Creamery Rd, Durham", "cat": "address", "at": [-72.69512, 41.44917], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "25 pond side dr wethersfield ct 06109", "cat": "address-typed", "at": [-72.67318, 41.67813], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "175 Berlin Ave", "cat": "address-street-only", "at": [-72.86881, 41.59988], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "16 Seagate Rd, Darien, CT 06820, USA", "cat": "address-google", "at": [-73.49581, 41.05724], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "221 Mountain Rd, Ellington", "cat": "address", "at": [-72.4508, 41.89364], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "167 steinmann ave middlebury ct 06762", "cat": "address-typed", "at": [-73.09776, 41.53388], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "270 Daniels Farm Rd", "cat": "address-street-only", "at": [-73.19702, 41.25428], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport", "top": 5}
+{"q": "445 Westport Rd, Easton, CT 06612, USA", "cat": "address-google", "at": [-73.30723, 41.24276], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "87 E Cross Rd, Stamford", "cat": "address", "at": [-73.51166, 41.11278], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "138 turnberry ct watertown ct 06795", "cat": "address-typed", "at": [-73.11096, 41.5896], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "1309 Merritt St", "cat": "address-street-only", "at": [-73.22907, 41.20078], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport", "top": 5}
+{"q": "4 Clinton St, Stafford, CT 06076, USA", "cat": "address-google", "at": [-72.30601, 41.95787], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "17 Linda Ave, Waterford", "cat": "address", "at": [-72.14288, 41.31271], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "109 slater ave griswold ct 06351", "cat": "address-typed", "at": [-71.98183, 41.60119], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "21 Hancock Ct", "cat": "address-street-only", "at": [-73.04022, 41.62131], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley", "top": 5}
+{"q": "15 Varno Ln, Enfield, CT 06082, USA", "cat": "address-google", "at": [-72.56634, 42.01702], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "106 Cheshire Rd, Wallingford", "cat": "address", "at": [-72.85216, 41.46417], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "22 wills rd newtown ct 06470", "cat": "address-typed", "at": [-73.28892, 41.38175], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "491 Federal Rd", "cat": "address-street-only", "at": [-73.4062, 41.46128], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "286 Village St, Bristol, CT 06010, USA", "cat": "address-google", "at": [-72.88795, 41.65101], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "27 Washington Ridge Rd, E Granby", "cat": "address", "at": [-72.75789, 41.9324], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "54 woodchuck ln ridgefield ct 06877", "cat": "address-typed", "at": [-73.48861, 41.25923], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "10 Robert Frost Dr", "cat": "address-street-only", "at": [-73.15702, 41.36846], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley", "top": 5}
+{"q": "3 Fairview St, Ansonia, CT 06401, USA", "cat": "address-google", "at": [-73.06222, 41.33157], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "27 Ken Oaks Dr, Danbury", "cat": "address", "at": [-73.50849, 41.38402], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "90 east rdg ridgefield ct 06877", "cat": "address-typed", "at": [-73.49241, 41.28225], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "59 Old Cider Mill Rd", "cat": "address-street-only", "at": [-72.97347, 41.69705], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley", "top": 5}
+{"q": "71 Missal Ave, Bristol, CT 06010, USA", "cat": "address-google", "at": [-72.9157, 41.69076], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "323 Brimfield Rd, Wethersfield", "cat": "address", "at": [-72.67322, 41.69641], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "155 country ln bristol ct 06010", "cat": "address-typed", "at": [-72.90975, 41.71996], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "80 Park Rd", "cat": "address-street-only", "at": [-72.50041, 41.46913], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley", "top": 5}
+{"q": "14 Morningside Road, Easton, CT 06612, USA", "cat": "address-google", "at": [-73.25899, 41.23855], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "1540 Randolph Rd, Middletown", "cat": "address", "at": [-72.6681, 41.53142], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "364 main st e haven ct 06512", "cat": "address-typed", "at": [-72.87655, 41.27993], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "756 Old Colchester Rd", "cat": "address-street-only", "at": [-72.26289, 41.52934], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut", "top": 5}
+{"q": "128 Beaver Meadow Rd, Haddam, CT 06438, USA", "cat": "address-google", "at": [-72.5237, 41.46022], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "370 Oliver Rd, Lebanon", "cat": "address", "at": [-72.2695, 41.63955], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "18 center road easton ct 06612", "cat": "address-typed", "at": [-73.28038, 41.24904], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "385 Hope Hill Rd", "cat": "address-street-only", "at": [-72.82943, 41.4898], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "548 Heritage Vlg, Unit B, Southbury, CT 06488, USA", "cat": "address-google", "at": [-73.22586, 41.48205], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "27 Beechwood Dr, Colchester", "cat": "address", "at": [-72.33866, 41.58742], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "43 robin rd farmington ct 06032", "cat": "address-typed", "at": [-72.78074, 41.71788], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "81 Summer Ln", "cat": "address-street-only", "at": [-72.69086, 41.6695], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "7 Amaryllis Dr, Windsor, CT 06095, USA", "cat": "address-google", "at": [-72.65413, 41.82248], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "63 Ridge Dale Rd, Monroe", "cat": "address", "at": [-73.2421, 41.33416], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "13 bragdon ave danbury ct 06811", "cat": "address-typed", "at": [-73.50997, 41.42302], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "17 N Cone Rd", "cat": "address-street-only", "at": [-72.54285, 41.5759], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley", "top": 5}
+{"q": "108 Berlin St, Berlin, CT 06023, USA", "cat": "address-google", "at": [-72.72447, 41.61695], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "51 Summerwood Dr, Wallingford", "cat": "address", "at": [-72.85463, 41.4549], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "7 fox run new fairfield ct 06812", "cat": "address-typed", "at": [-73.45472, 41.48518], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "145 Gallivan Ln", "cat": "address-street-only", "at": [-72.11229, 41.48427], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut", "top": 5}
+{"q": "34 Donahue Dr, Norwich, CT 06360, USA", "cat": "address-google", "at": [-72.04622, 41.52943], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "9 Oxford Ct, Simsbury", "cat": "address", "at": [-72.80097, 41.88366], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "44 nursery st norwalk ct 06850", "cat": "address-typed", "at": [-73.45997, 41.13016], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "51 Alfred Dr", "cat": "address-street-only", "at": [-72.34174, 41.87652], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "149 Sherman Ave, Meriden, CT 06450, USA", "cat": "address-google", "at": [-72.78767, 41.54772], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "175 Robindale Dr, Berlin", "cat": "address", "at": [-72.7853, 41.62559], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "100 patten rd no haven ct 06473", "cat": "address-typed", "at": [-72.8334, 41.38113], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "36 West Rd", "cat": "address-street-only", "at": [-72.46354, 41.87344], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "56 Applewood Dr, Shelton, CT 06484, USA", "cat": "address-google", "at": [-73.16691, 41.31345], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "1 Bradbury Rd, New Milford", "cat": "address", "at": [-73.40494, 41.59695], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "161 kennedy dr bridgeport ct 06606", "cat": "address-typed", "at": [-73.22179, 41.21549], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "59 Church St", "cat": "address-street-only", "at": [-73.62677, 41.03431], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "407 Windham Ave, Colchester, CT 06415, USA", "cat": "address-google", "at": [-72.31621, 41.60559], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "32 Jolley Dr, Bloomfield", "cat": "address", "at": [-72.72485, 41.81915], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "62 seaside ave stamford ct 06902", "cat": "address-typed", "at": [-73.51013, 41.05682], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "850 Riverbank Rd", "cat": "address-street-only", "at": [-73.59904, 41.11761], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "878 Burnside Ave, E Hartford, CT 06108, USA", "cat": "address-google", "at": [-72.60109, 41.78125], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "42 Luchon Rd, Willington", "cat": "address", "at": [-72.27592, 41.85518], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "137 southworth st milford ct 06461", "cat": "address-typed", "at": [-73.07818, 41.23105], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "794 Orange St", "cat": "address-street-only", "at": [-72.91192, 41.32222], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "433 Prudden Ln, Orange, CT 06477, USA", "cat": "address-google", "at": [-73.04552, 41.27803], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "50 Long Ridge Rd, Redding", "cat": "address", "at": [-73.43952, 41.33043], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "42 south end plz new milford ct 06776", "cat": "address-typed", "at": [-73.42528, 41.53763], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "40 Hallie Ln", "cat": "address-street-only", "at": [-72.42583, 42.00346], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "61 Laurel Ct, Bridgeport, CT 06605, USA", "cat": "address-google", "at": [-73.20261, 41.17651], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "861 Baldwin St, Waterbury", "cat": "address", "at": [-73.03326, 41.54104], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "118 castle rd bristol ct 06010", "cat": "address-typed", "at": [-72.91373, 41.68257], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "26 Lexington Ave", "cat": "address-street-only", "at": [-72.88902, 41.29874], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "99 Grand Ave, Vernon, CT 06066, USA", "cat": "address-google", "at": [-72.46161, 41.86184], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "54 Elm Dr, Newtown", "cat": "address", "at": [-73.29864, 41.3952], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "330 benedict dr so windsor ct 06074", "cat": "address-typed", "at": [-72.51333, 41.82328], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "514 Fern Hill Rd", "cat": "address-street-only", "at": [-72.93639, 41.70082], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley", "top": 5}
+{"q": "1A Beach Wood Grove Rd, Brookfield, CT 06804, USA", "cat": "address-google", "at": [-73.42646, 41.46315], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "4 Avenue E, Norwalk", "cat": "address", "at": [-73.43384, 41.10099], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "19 buttonwood rd hebron ct 06248", "cat": "address-typed", "at": [-72.35345, 41.66542], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "616 Howe Ave", "cat": "address-street-only", "at": [-73.09825, 41.32023], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley", "top": 5}
+{"q": "980 Enfield St, Enfield, CT 06082, USA", "cat": "address-google", "at": [-72.59483, 41.9948], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "22 Lookout Dr, E Haddam", "cat": "address", "at": [-72.33478, 41.52432], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley"}
+{"q": "164 ida ave derby ct 06418", "cat": "address-typed", "at": [-73.05251, 41.32238], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "510 Thames St", "cat": "address-street-only", "at": [-72.08004, 41.3496], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut", "top": 5}
+{"q": "20 N Meadow Rd, Windsor, CT 06095, USA", "cat": "address-google", "at": [-72.6371, 41.85667], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "81 Campbell Ave, Vernon", "cat": "address", "at": [-72.48523, 41.82579], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "85 long meadow hill rd brookfield ct 06804", "cat": "address-typed", "at": [-73.39367, 41.48821], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "161 Cedar Hill Ave", "cat": "address-street-only", "at": [-72.89939, 41.32037], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "176 Hartland Rd, Granby, CT 06090, USA", "cat": "address-google", "at": [-72.86422, 41.97066], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "284 Riverside Ave, Greenwich", "cat": "address", "at": [-73.57738, 41.02876], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "10 condon dr ansonia ct 06401", "cat": "address-typed", "at": [-73.05098, 41.3349], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "52 Oak Ridge Dr", "cat": "address-street-only", "at": [-72.86233, 41.33381], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}
+{"q": "20 Latimer St, E Hartford, CT 06108, USA", "cat": "address-google", "at": [-72.6279, 41.77479], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "104 Denton Pl, Stratford", "cat": "address", "at": [-73.13722, 41.21267], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport"}
+{"q": "146 cedar swamp rd coventry ct 06238", "cat": "address-typed", "at": [-72.41366, 41.80104], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "29 Egypt Rd", "cat": "address-street-only", "at": [-72.4569, 41.94457], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "28 Douglas Dr, Norwalk, CT 06850, USA", "cat": "address-google", "at": [-73.45516, 41.12746], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "12 Boughton St, Danbury", "cat": "address", "at": [-73.45024, 41.39072], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "65 pond side dr wethersfield ct 06109", "cat": "address-typed", "at": [-72.67381, 41.67665], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "15 Hunters Ridge Rd", "cat": "address-street-only", "at": [-72.59395, 41.4063], "km": 0.3, "src": "openaddresses-ct", "county": "Lower Connecticut River Valley", "top": 5}
+{"q": "6 Graylock Rd, Weston, CT 06883, USA", "cat": "address-google", "at": [-73.37793, 41.19], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "10 Dawn Ln, Ridgefield", "cat": "address", "at": [-73.48248, 41.3082], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "346 north st(greenwich) greenwich ct 06830", "cat": "address-typed", "at": [-73.61623, 41.05477], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "58 Grayrock Rd", "cat": "address-street-only", "at": [-73.17956, 41.27002], "km": 0.3, "src": "openaddresses-ct", "county": "Greater Bridgeport", "top": 5}
+{"q": "95 Armand Rd, Ridgefield, CT 06877, USA", "cat": "address-google", "at": [-73.51482, 41.30123], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "65 View St W, Greenwich", "cat": "address", "at": [-73.64977, 41.00756], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "4 birchwood dr ansonia ct 06401", "cat": "address-typed", "at": [-73.05267, 41.32859], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "661 Lovely St", "cat": "address-street-only", "at": [-72.89152, 41.77079], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "192 Rhodes Rd, Tolland, CT 06084, USA", "cat": "address-google", "at": [-72.33726, 41.86069], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "151 Maplewood Ave, W Hartford", "cat": "address", "at": [-72.7283, 41.75965], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "130 fallon dr hamden ct 06514", "cat": "address-typed", "at": [-72.9453, 41.36153], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "90 Route 165", "cat": "address-street-only", "at": [-72.02905, 41.5356], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut", "top": 5}
+{"q": "41 Crescent Rd, Westport, CT 06880, USA", "cat": "address-google", "at": [-73.34216, 41.14098], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "51 Pheasant Xing, Glastonbury", "cat": "address", "at": [-72.47657, 41.7039], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "28 cambridge dr rocky hill ct 06067", "cat": "address-typed", "at": [-72.65512, 41.66365], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "60 Briar Ct", "cat": "address-street-only", "at": [-72.92369, 41.50753], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley", "top": 5}
+{"q": "151 Minnechaug Dr, Glastonbury, CT 06033, USA", "cat": "address-google", "at": [-72.50674, 41.72658], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "72 Maher Rd, Stamford", "cat": "address", "at": [-73.51603, 41.05462], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "12 philip pl no haven ct 06473", "cat": "address-typed", "at": [-72.87058, 41.38739], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "207 Orcuttville Rd", "cat": "address-street-only", "at": [-72.30023, 41.97966], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "64 Nashville Road Ext, Bethel, CT 06801, USA", "cat": "address-google", "at": [-73.39777, 41.35199], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "161 Buddington Rd, Shelton", "cat": "address", "at": [-73.1207, 41.29057], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "128 apple valley rd stamford ct 06903", "cat": "address-typed", "at": [-73.57076, 41.15715], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut"}
+{"q": "51 Schoolhouse Lndg", "cat": "address-street-only", "at": [-72.72621, 41.93882], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "52 Brookview Pl, Southington, CT 06479, USA", "cat": "address-google", "at": [-72.89867, 41.56309], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "210 Georges Hill Rd, Southbury", "cat": "address", "at": [-73.22764, 41.45188], "km": 0.3, "src": "openaddresses-ct", "county": "Naugatuck Valley"}
+{"q": "4 old quarry rd ledyard ct 06335", "cat": "address-typed", "at": [-72.07171, 41.45076], "km": 0.3, "src": "openaddresses-ct", "county": "Southeastern Connecticut"}
+{"q": "40 Farmstead Dr", "cat": "address-street-only", "at": [-72.72908, 41.70297], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol", "top": 5}
+{"q": "90 Stanley St, E Hartford, CT 06108, USA", "cat": "address-google", "at": [-72.64195, 41.77767], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "17 Sweetheart Mountain Rd, Canton", "cat": "address", "at": [-72.93536, 41.80861], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "13 colonial com southington ct 06489", "cat": "address-typed", "at": [-72.86611, 41.65116], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "96 South St", "cat": "address-street-only", "at": [-73.43831, 41.38783], "km": 0.3, "src": "openaddresses-ct", "county": "Western Connecticut", "top": 5}
+{"q": "11 Mill Plain Rd, Branford, CT 06405, USA", "cat": "address-google", "at": [-72.79544, 41.29257], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut"}
+{"q": "70 Hillsboro Dr, W Hartford", "cat": "address", "at": [-72.76746, 41.76666], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "44 overbrook rd w hartford ct 06107", "cat": "address-typed", "at": [-72.73719, 41.7511], "km": 0.3, "src": "openaddresses-ct", "county": "Capitol"}
+{"q": "5 Washington Hts", "cat": "address-street-only", "at": [-72.80369, 41.54001], "km": 0.3, "src": "openaddresses-ct", "county": "South Central Connecticut", "top": 5}

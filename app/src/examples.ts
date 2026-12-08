@@ -171,3 +171,71 @@ export const EXAMPLES: Record<string, Example> = {
     },
   },
 };
+
+/**
+ * The states added on 2026-12-08, all the same search: a 20 minute bike ride of a university in
+ * one of the state's cities, very walkable. [state, the place as the search names it, as the
+ * caption says it, lon, lat]. A state appears once its picture is in `assets/`.
+ */
+const STATE_EXAMPLES: [string, string, string, number, number][] = [
+  ["al", "University of Alabama at Birmingham", "the University of Alabama at Birmingham", -86.8036, 33.5021],
+  ["ar", "University of Arkansas", "the University of Arkansas", -94.1748, 36.0687],
+  ["az", "Arizona State University", "Arizona State University", -111.934, 33.4242],
+  ["co", "University of Denver", "the University of Denver", -104.9627, 39.6771],
+  ["ct", "Yale University", "Yale University", -72.9223, 41.3163],
+  ["dc", "Georgetown University", "Georgetown University", -77.0723, 38.9076],
+  ["de", "University of Delaware", "the University of Delaware", -75.7527, 39.678],
+  ["fl", "University of Florida", "the University of Florida", -82.3549, 29.6436],
+  ["ga", "Georgia Institute of Technology", "Georgia Institute of Technology", -84.3963, 33.7756],
+  ["ia", "University of Iowa", "the University of Iowa", -91.5361, 41.6611],
+  ["id", "Boise State University", "Boise State University", -116.2029, 43.6036],
+  ["il", "The University of Chicago", "the University of Chicago", -87.5959, 41.7905],
+  ["in", "Indiana University Bloomington", "Indiana University Bloomington", -86.5264, 39.1682],
+  ["ks", "University of Kansas", "the University of Kansas", -95.2526, 38.9543],
+  ["ky", "University of Kentucky", "the University of Kentucky", -84.504, 38.0307],
+  ["la", "Tulane University", "Tulane University", -90.1207, 29.9403],
+  ["ma", "Harvard University", "Harvard University", -71.1167, 42.377],
+  ["md", "Johns Hopkins University", "Johns Hopkins University", -76.6205, 39.3299],
+  ["me", "Bowdoin College", "Bowdoin College", -69.9632, 43.9077],
+  ["mi", "University of Michigan", "the University of Michigan", -83.7382, 42.278],
+  ["mn", "University of Minnesota", "the University of Minnesota", -93.2277, 44.974],
+  ["mo", "Washington University in St. Louis", "Washington University in St. Louis", -90.3108, 38.6488],
+  ["ms", "University of Mississippi", "the University of Mississippi", -89.5384, 34.3647],
+  ["mt", "University of Montana", "the University of Montana", -113.9847, 46.8619],
+  ["nd", "North Dakota State University", "North Dakota State University", -96.801, 46.8978],
+  ["ne", "Creighton University", "Creighton University", -95.9476, 41.2659],
+  ["nh", "Dartmouth College", "Dartmouth College", -72.2887, 43.7044],
+  ["nj", "Princeton University", "Princeton University", -74.6551, 40.3431],
+  ["nm", "University of New Mexico", "the University of New Mexico", -106.6191, 35.0843],
+  ["nv", "University of Nevada, Reno", "the University of Nevada, Reno", -119.8163, 39.5442],
+  ["oh", "The Ohio State University", "Ohio State University", -83.0305, 40.0067],
+  ["ok", "University of Oklahoma", "the University of Oklahoma", -97.4457, 35.2059],
+  ["or", "University of Oregon", "the University of Oregon", -123.0726, 44.0448],
+  ["pa", "University of Pennsylvania", "the University of Pennsylvania", -75.1932, 39.9522],
+  ["ri", "Brown University", "Brown University", -71.4025, 41.8268],
+  ["sd", "Augustana University", "Augustana University", -96.7386, 43.5247],
+  ["tn", "Vanderbilt University", "Vanderbilt University", -86.8027, 36.1447],
+  ["ut", "University of Utah", "the University of Utah", -111.8421, 40.7649],
+  ["va", "University of Virginia", "the University of Virginia", -78.508, 38.0336],
+  ["vt", "University of Vermont", "the University of Vermont", -73.1965, 44.4779],
+  ["wa", "University of Washington", "the University of Washington", -122.3035, 47.6553],
+  ["wi", "Marquette University", "Marquette University", -87.929, 43.0389],
+  ["wv", "West Virginia University", "West Virginia University", -79.9559, 39.635],
+  ["wy", "University of Wyoming", "the University of Wyoming", -105.5666, 41.3149],
+];
+const pictures = import.meta.glob<string>("./assets/example-us-*.jpg", { eager: true, import: "default" });
+for (const [code, label, said, lon, lat] of STATE_EXAMPLES) {
+  const image = pictures[`./assets/example-us-${code}.jpg`];
+  if (!image || EXAMPLES[`us-${code}`]) continue;
+  EXAMPLES[`us-${code}`] = {
+    caption: `Within a 20 minute bike ride of ${said}, very walkable`,
+    image,
+    search: {
+      targets: [newTarget({ id: "example", label, at: [lon, lat], modes: { cycle: 20 } })],
+      combine: "all",
+      filters: { deprivation: {}, walkability: 70 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  };
+}

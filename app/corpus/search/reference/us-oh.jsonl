@@ -1,0 +1,600 @@
+{"q": "3940 Robert Avenue, Cleveland, OH 44109, USA", "cat": "address-google", "at": [-81.71201, 41.46538], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "8996 Cranbrook Dr, Northfield", "cat": "address", "at": [-81.52177, 41.33675], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "2011 lakeman dr bellbrook oh 45305", "cat": "address-typed", "at": [-84.10274, 39.63783], "km": 0.3, "src": "openaddresses-oh", "county": "Greene"}
+{"q": "4360 Sunbury Rd", "cat": "address-street-only", "at": [-82.86804, 40.18078], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware", "top": 5}
+{"q": "25043 Chase Drive, North Olmsted, OH 44070, USA", "cat": "address-google", "at": [-81.89872, 41.43818], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "2830 Wildflower Drive, Rocky River", "cat": "address", "at": [-81.85568, 41.46414], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "1746 monterey ct cincinnati ham oh oh 45223", "cat": "address-typed", "at": [-84.54883, 39.17658], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "2748 Us 42", "cat": "address-street-only", "at": [-83.35111, 39.9811], "km": 0.3, "src": "openaddresses-oh", "county": "Madison", "top": 5}
+{"q": "3579 W 122nd Street, Cleveland, OH 44111, USA", "cat": "address-google", "at": [-81.77259, 41.4555], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "2256 Blackoak Ave, Columbus", "cat": "address", "at": [-82.95765, 40.07335], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin"}
+{"q": "10954 fernhill dr sharonville ham oh oh 45241", "cat": "address-typed", "at": [-84.40622, 39.2668], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "9126 Sharp Road", "cat": "address-street-only", "at": [-81.95469, 41.35765], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "4632 Seven Lakes Pl, Powell, OH 43065, USA", "cat": "address-google", "at": [-83.1206, 40.20102], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware"}
+{"q": "1094 E 66th Street, Cleveland", "cat": "address", "at": [-81.64354, 41.52454], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "1615 frericks way dayton oh 45409", "cat": "address-typed", "at": [-84.17915, 39.73524], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "5406 Fleet Avenue", "cat": "address-street-only", "at": [-81.65181, 41.45562], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "581 Solon Road, Bentleyville, OH 44022, USA", "cat": "address-google", "at": [-81.40635, 41.41493], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "3659 Paxton Av, Cincinnati Ham Oh", "cat": "address", "at": [-84.43384, 39.14355], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "12118 south pine dr sharonville ham oh oh 45241", "cat": "address-typed", "at": [-84.39747, 39.29166], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "113 W Union Ave", "cat": "address-street-only", "at": [-81.7525, 40.27351], "km": 0.3, "src": "openaddresses-oh", "county": "Coshocton", "top": 5}
+{"q": "10005 Pekin Rd, Newbury, OH 44065, USA", "cat": "address-google", "at": [-81.28505, 41.47953], "km": 0.3, "src": "openaddresses-oh", "county": "Geauga"}
+{"q": "15263 St Rt 83, Grafton", "cat": "address", "at": [-82.02167, 41.26355], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "312 declan ave sunbury oh 43074", "cat": "address-typed", "at": [-82.94274, 40.26351], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware"}
+{"q": "788 Reading Rd", "cat": "address-street-only", "at": [-84.32729, 39.34692], "km": 0.3, "src": "openaddresses-oh", "county": "Warren", "top": 5}
+{"q": "527 Sage Run Dr, Lebanon, OH 45036, USA", "cat": "address-google", "at": [-84.18037, 39.42339], "km": 0.3, "src": "openaddresses-oh", "county": "Warren"}
+{"q": "3280 Winthrop Drive, Parma", "cat": "address", "at": [-81.7071, 41.38938], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "5516 hartley ct huber heights oh 45424", "cat": "address-typed", "at": [-84.13352, 39.85427], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "2252 Oakdale Road", "cat": "address-street-only", "at": [-81.56802, 41.49828], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "2310 W 20th St, Apt 101, Lorain, OH 44052, USA", "cat": "address-google", "at": [-82.20168, 41.45208], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "4151 W 161st Street, Cleveland", "cat": "address", "at": [-81.81021, 41.44166], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "6122 donnybrook dr dayton oh 45459", "cat": "address-typed", "at": [-84.16039, 39.65713], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "1237 Wilbur Ave", "cat": "address-street-only", "at": [-81.51412, 41.0491], "km": 0.3, "src": "openaddresses-oh", "county": "Summit", "top": 5}
+{"q": "3997 Forest Ridge Blvd, Riverside, OH 45424, USA", "cat": "address-google", "at": [-84.11233, 39.81085], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "210 Cedar St, Pataskala", "cat": "address", "at": [-82.6815, 39.99751], "km": 0.3, "src": "openaddresses-oh", "county": "Licking"}
+{"q": "6751 verde ridge dr green township ham oh oh 45247", "cat": "address-typed", "at": [-84.66623, 39.20199], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "333 Brocone Dr", "cat": "address-street-only", "at": [-84.20338, 39.88808], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery", "top": 5}
+{"q": "4335 W 57th Street, Cleveland, OH 44144, USA", "cat": "address-google", "at": [-81.72558, 41.43846], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "1907 Rollins Dr, Loveland Ham Oh", "cat": "address", "at": [-84.29398, 39.27542], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "1119 roundelay rd e reynoldsburg oh 43068", "cat": "address-typed", "at": [-82.80834, 39.96005], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin"}
+{"q": "4780 Powderhorn Ln", "cat": "address-street-only", "at": [-82.88805, 40.08595], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin", "top": 5}
+{"q": "3550 Bayberry Pl, Oregon, OH 43616, USA", "cat": "address-google", "at": [-83.46275, 41.64077], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas"}
+{"q": "222 Walbridge Ave, Toledo", "cat": "address", "at": [-83.54527, 41.63249], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas"}
+{"q": "7435 fairpark av cincinnati ham oh oh 45216", "cat": "address-typed", "at": [-84.47747, 39.19891], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "2264 Spring Grove Av", "cat": "address-street-only", "at": [-84.53568, 39.12513], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton", "top": 5}
+{"q": "4225 Brookside Av, Cincinnati Ham Oh, OH 45223, USA", "cat": "address-google", "at": [-84.53925, 39.16439], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "397 E Jenkins Ave, Columbus", "cat": "address", "at": [-82.98517, 39.93289], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin"}
+{"q": "651 hodapp ave dayton oh 45410", "cat": "address-typed", "at": [-84.15138, 39.7505], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "9882 E Kemper Rd", "cat": "address-street-only", "at": [-84.28804, 39.2523], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton", "top": 5}
+{"q": "2628 W Village Dr, Toledo, OH 43614, USA", "cat": "address-google", "at": [-83.66216, 41.59285], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas"}
+{"q": "108 Muirwood Village Dr, Delaware", "cat": "address", "at": [-83.09771, 40.31176], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware"}
+{"q": "120 elliott ave buckeye lake oh 43008", "cat": "address-typed", "at": [-82.48445, 39.93193], "km": 0.3, "src": "openaddresses-oh", "county": "Licking"}
+{"q": "80 Mayflower Dr", "cat": "address-street-only", "at": [-80.66599, 41.001], "km": 0.3, "src": "openaddresses-oh", "county": "Mahoning", "top": 5}
+{"q": "13720 Prince Charles Drive, North Royalton, OH 44133, USA", "cat": "address-google", "at": [-81.71781, 41.31741], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "1030 Greenwood Ave, Toledo", "cat": "address", "at": [-83.51465, 41.64161], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas"}
+{"q": "2695 diamond cut dr beavercreek oh 45431", "cat": "address-typed", "at": [-84.06355, 39.76871], "km": 0.3, "src": "openaddresses-oh", "county": "Greene"}
+{"q": "3824 W 160th Street", "cat": "address-street-only", "at": [-81.81048, 41.45065], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "416 Lebon Dr, Sunbury, OH 43074, USA", "cat": "address-google", "at": [-82.86854, 40.25171], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware"}
+{"q": "348 Stevenson Ave, Akron", "cat": "address", "at": [-81.43166, 41.04966], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "31 five oaks ave dayton oh 45406", "cat": "address-typed", "at": [-84.21165, 39.77168], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "262 Maple Ave", "cat": "address-street-only", "at": [-84.15559, 39.63572], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery", "top": 5}
+{"q": "5876 Springdale Rd, Colerain Township Ham Oh, OH 45247, USA", "cat": "address-google", "at": [-84.63483, 39.2293], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "3407 Kings Hwy, Dayton", "cat": "address", "at": [-84.24312, 39.78372], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "514 e mitchell av saint bernard ham oh oh 45217", "cat": "address-typed", "at": [-84.49294, 39.16072], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "1043 Hemlock Hills Dr", "cat": "address-street-only", "at": [-81.53938, 41.14261], "km": 0.3, "src": "openaddresses-oh", "county": "Summit", "top": 5}
+{"q": "3570 Kroger Av, Cincinnati Ham Oh, OH 45226, USA", "cat": "address-google", "at": [-84.43163, 39.12287], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "828 Longson Ave, Elyria", "cat": "address", "at": [-82.079, 41.3602], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "1703 montgomery ave fairborn oh 45324", "cat": "address-typed", "at": [-84.04003, 39.79554], "km": 0.3, "src": "openaddresses-oh", "county": "Greene"}
+{"q": "7824 Moss Ct", "cat": "address-street-only", "at": [-84.40119, 39.20652], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton", "top": 5}
+{"q": "1239 Plainfield Road, South Euclid, OH 44121, USA", "cat": "address-google", "at": [-81.53363, 41.52626], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "547 Seroco Ave, Newark", "cat": "address", "at": [-82.4192, 40.04709], "km": 0.3, "src": "openaddresses-oh", "county": "Licking"}
+{"q": "278 columbian ave columbus oh 43223", "cat": "address-typed", "at": [-83.04975, 39.95043], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin"}
+{"q": "8330 Zion Rd", "cat": "address-street-only", "at": [-82.35843, 39.82052], "km": 0.3, "src": "openaddresses-oh", "county": "Perry", "top": 5}
+{"q": "2876 Louella Ave, Dayton, OH 45417, USA", "cat": "address-google", "at": [-84.24145, 39.73393], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "594 Montmorency Dr East, Pickerington", "cat": "address", "at": [-82.77031, 39.89643], "km": 0.3, "src": "openaddresses-oh", "county": "Fairfield"}
+{"q": "124 lippazon way delaware oh 43015", "cat": "address-typed", "at": [-83.11001, 40.31613], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware"}
+{"q": "19608 Longview Avenue", "cat": "address-street-only", "at": [-81.54152, 41.42245], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "5281 Montgomery Ave, Franklin, OH 45005, USA", "cat": "address-google", "at": [-84.29489, 39.58881], "km": 0.3, "src": "openaddresses-oh", "county": "Warren"}
+{"q": "5239 Nighthawk Dr, Green Township Ham Oh", "cat": "address", "at": [-84.62538, 39.19013], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "2969 horns mill rd se sugar grove oh 43155", "cat": "address-typed", "at": [-82.54898, 39.65104], "km": 0.3, "src": "openaddresses-oh", "county": "Fairfield"}
+{"q": "3901 Ellendale Road", "cat": "address-street-only", "at": [-81.42405, 41.45177], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "355 Taylor Blair Rd, West Jefferson, OH 43162, USA", "cat": "address-google", "at": [-83.29335, 39.94891], "km": 0.3, "src": "openaddresses-oh", "county": "Madison"}
+{"q": "2715 Reading Rd, Cincinnati Ham Oh", "cat": "address", "at": [-84.4987, 39.1296], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "7808 worley avenue cleveland oh 44105", "cat": "address-typed", "at": [-81.63293, 41.45186], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "60 Crestwood Dr", "cat": "address-street-only", "at": [-84.36832, 40.39441], "km": 0.3, "src": "openaddresses-oh", "county": "Auglaize", "top": 5}
+{"q": "17216 Biltmore Avenue, Cleveland, OH 44128, USA", "cat": "address-google", "at": [-81.55914, 41.45231], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "2854 Westonridge Dr, Cincinnati Ham Oh", "cat": "address", "at": [-84.58052, 39.18343], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "25320 clubside drive north olmsted oh 44070", "cat": "address-typed", "at": [-81.91312, 41.41489], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "304 E Pike St", "cat": "address-street-only", "at": [-84.21208, 39.37316], "km": 0.3, "src": "openaddresses-oh", "county": "Warren", "top": 5}
+{"q": "6761 Carinthia Dr, Dayton, OH 45459, USA", "cat": "address-google", "at": [-84.20625, 39.65086], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "31920 Woodside Cir, Avon Lake", "cat": "address", "at": [-81.98378, 41.48382], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "23060 state route 739 raymond oh 43067", "cat": "address-typed", "at": [-83.47549, 40.32863], "km": 0.3, "src": "openaddresses-oh", "county": "Union"}
+{"q": "4672 Crossing Trl", "cat": "address-street-only", "at": [-82.22244, 41.42854], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain", "top": 5}
+{"q": "1236 Fernshire Dr, Centerville, OH 45459, USA", "cat": "address-google", "at": [-84.13288, 39.65366], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "13648 Brace Ave, Alliance", "cat": "address", "at": [-81.05528, 40.92126], "km": 0.3, "src": "openaddresses-oh", "county": "Mahoning"}
+{"q": "29891 bolingbrook road pepper pike oh 44124", "cat": "address-typed", "at": [-81.46605, 41.47332], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "215 E State Line Rd", "cat": "address-street-only", "at": [-83.54219, 41.72993], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas", "top": 5}
+{"q": "1010 Keystone Drive, Cleveland Heights, OH 44121, USA", "cat": "address-google", "at": [-81.53448, 41.53278], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "2523 Roanoke Ave, Oakwood", "cat": "address", "at": [-84.17349, 39.7083], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "3050 ridgeway rd kettering oh 45429", "cat": "address-typed", "at": [-84.17748, 39.70295], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "3261 Fox Run Dr", "cat": "address-street-only", "at": [-81.62209, 41.24445], "km": 0.3, "src": "openaddresses-oh", "county": "Summit", "top": 5}
+{"q": "2641 Bellsburg Dr, Dayton, OH 45459, USA", "cat": "address-google", "at": [-84.21957, 39.6449], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "864 Infirmary Rd, Elyria", "cat": "address", "at": [-82.12248, 41.35309], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "3651 e 105th street cleveland oh 44105", "cat": "address-typed", "at": [-81.61141, 41.4593], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "6854 Sherbrook Dr", "cat": "address-street-only", "at": [-82.90764, 40.15247], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware", "top": 5}
+{"q": "111 Pontius Av, Cleves Ham Oh, OH 45002, USA", "cat": "address-google", "at": [-84.74238, 39.15984], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "10740 Howard Dr, Chardon", "cat": "address", "at": [-81.25672, 41.574], "km": 0.3, "src": "openaddresses-oh", "county": "Geauga"}
+{"q": "340 marjorie ave riverside oh 45404", "cat": "address-typed", "at": [-84.1358, 39.8001], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "724 W 13th St", "cat": "address-street-only", "at": [-82.17466, 41.45741], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain", "top": 5}
+{"q": "5094 Sweetleaf Dr, Riverside, OH 45424, USA", "cat": "address-google", "at": [-84.12346, 39.81176], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "541 Auburn Grove Dr, Maineville", "cat": "address", "at": [-84.20623, 39.35444], "km": 0.3, "src": "openaddresses-oh", "county": "Warren"}
+{"q": "253 brookwood way north mansfield oh 44906", "cat": "address-typed", "at": [-82.56473, 40.76515], "km": 0.3, "src": "openaddresses-oh", "county": "Richland"}
+{"q": "4536 Warwick South", "cat": "address-street-only", "at": [-80.73649, 41.06303], "km": 0.3, "src": "openaddresses-oh", "county": "Mahoning", "top": 5}
+{"q": "3463 Piedmont Ave, Dayton, OH 45416, USA", "cat": "address-google", "at": [-84.24391, 39.81325], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "28146 Cr 12, Coshocton", "cat": "address", "at": [-81.86619, 40.35876], "km": 0.3, "src": "openaddresses-oh", "county": "Coshocton"}
+{"q": "1532 hanes rd beavercreek oh 45434", "cat": "address-typed", "at": [-84.04571, 39.73363], "km": 0.3, "src": "openaddresses-oh", "county": "Greene"}
+{"q": "226 Hosea St", "cat": "address-street-only", "at": [-84.46363, 39.22443], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton", "top": 5}
+{"q": "1969 Parkhill Dr, Dayton, OH 45406, USA", "cat": "address-google", "at": [-84.23845, 39.78498], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "407 Avon Point Ave, Avon Lake", "cat": "address", "at": [-82.00496, 41.49642], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "17609 schenely avenue cleveland oh 44119", "cat": "address-typed", "at": [-81.55697, 41.58955], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "20730 Morris Avenue", "cat": "address-street-only", "at": [-81.53567, 41.5947], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "7411 Browns Run Rd, Germantown, OH 45327, USA", "cat": "address-google", "at": [-84.45486, 39.63699], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "1898 Charles Ct, Moraine", "cat": "address", "at": [-84.24514, 39.69346], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "4158 e 131st street cleveland oh 44105", "cat": "address-typed", "at": [-81.59192, 41.446], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "2212 Garden Dr", "cat": "address-street-only", "at": [-82.02788, 41.4553], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain", "top": 5}
+{"q": "1253 E Cooke Rd, Columbus, OH 43224, USA", "cat": "address-google", "at": [-82.98324, 40.04667], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin"}
+{"q": "923 East Main St, Coshocton", "cat": "address", "at": [-81.85571, 40.27438], "km": 0.3, "src": "openaddresses-oh", "county": "Coshocton"}
+{"q": "3387 ormond road cleveland heights oh 44118", "cat": "address-typed", "at": [-81.55814, 41.49542], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "4018 Ivanhoe Dr", "cat": "address-street-only", "at": [-82.22002, 41.443], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain", "top": 5}
+{"q": "443 E La Clede Ave, Youngstown, OH 44507, USA", "cat": "address-google", "at": [-80.64695, 41.07504], "km": 0.3, "src": "openaddresses-oh", "county": "Mahoning"}
+{"q": "2823 Abbey Knoll Dr, Lewis Center", "cat": "address", "at": [-82.98178, 40.17938], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware"}
+{"q": "1010 indiana ave toledo oh 43607", "cat": "address-typed", "at": [-83.56776, 41.65046], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas"}
+{"q": "2390 Greenvale Road", "cat": "address-street-only", "at": [-81.54477, 41.54911], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "204 Elbern Av, Harrison Ham Oh, OH 45030, USA", "cat": "address-google", "at": [-84.8061, 39.2575], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "32047 Hamilton Court, Solon", "cat": "address", "at": [-81.44933, 41.36016], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "4650 charlesgate rd sylvania oh 43560", "cat": "address-typed", "at": [-83.69865, 41.70027], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas"}
+{"q": "618 Marview Ter", "cat": "address-street-only", "at": [-84.50244, 39.2345], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton", "top": 5}
+{"q": "1093 Stokes Reserve Ct, Lebanon, OH 45036, USA", "cat": "address-google", "at": [-84.17629, 39.51632], "km": 0.3, "src": "openaddresses-oh", "county": "Warren"}
+{"q": "400 Nordale Ave, Dayton", "cat": "address", "at": [-84.15062, 39.73009], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "8881 emeraldgate dr huber heights oh 45371", "cat": "address-typed", "at": [-84.12203, 39.88372], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "1011 Franklin Ave Se", "cat": "address-street-only", "at": [-82.41326, 40.02329], "km": 0.3, "src": "openaddresses-oh", "county": "Licking", "top": 5}
+{"q": "3186 Dowling Dr, Fairlawn, OH 44333, USA", "cat": "address-google", "at": [-81.62654, 41.12158], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "1418 W 112th Street, Cleveland", "cat": "address", "at": [-81.76519, 41.48206], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "2263 thurmont rd akron oh 44313", "cat": "address-typed", "at": [-81.57685, 41.12381], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "20600 Balfour Road", "cat": "address-street-only", "at": [-81.53451, 41.45428], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "3928 Southern Blvd, Youngstown, OH 44512, USA", "cat": "address-google", "at": [-80.65804, 41.06003], "km": 0.3, "src": "openaddresses-oh", "county": "Mahoning"}
+{"q": "723 Rutter Ave, Lancaster", "cat": "address", "at": [-82.58665, 39.72152], "km": 0.3, "src": "openaddresses-oh", "county": "Fairfield"}
+{"q": "1076 saratoga dr fairborn oh 45324", "cat": "address-typed", "at": [-83.99568, 39.82613], "km": 0.3, "src": "openaddresses-oh", "county": "Greene"}
+{"q": "155 Wimbledon Drive", "cat": "address-street-only", "at": [-82.56062, 40.76326], "km": 0.3, "src": "openaddresses-oh", "county": "Richland", "top": 5}
+{"q": "15865 Allen Center Rd, Marysville, OH 43040, USA", "cat": "address-google", "at": [-83.45832, 40.22484], "km": 0.3, "src": "openaddresses-oh", "county": "Union"}
+{"q": "867 Wyley Ave, Akron", "cat": "address", "at": [-81.49633, 41.04861], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "119 arrowfeather ln lewis center oh 43035", "cat": "address-typed", "at": [-83.01387, 40.14014], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware"}
+{"q": "4210 Eastway Road", "cat": "address-street-only", "at": [-81.52847, 41.5042], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "3702 York Ln, Cincinnati Ham Oh, OH 45215, USA", "cat": "address-google", "at": [-84.4805, 39.21632], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "5685 Dublinshire Dr, Dublin", "cat": "address", "at": [-83.14295, 40.12205], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin"}
+{"q": "93 broadway street shelby oh 44875", "cat": "address-typed", "at": [-82.65632, 40.88782], "km": 0.3, "src": "openaddresses-oh", "county": "Richland"}
+{"q": "6601 Seaman St", "cat": "address-street-only", "at": [-83.39001, 41.65323], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas", "top": 5}
+{"q": "3065 Verdin Av, Cincinnati Ham Oh, OH 45211, USA", "cat": "address-google", "at": [-84.60224, 39.15355], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "4861 W 12th Street, Cleveland", "cat": "address", "at": [-81.68758, 41.42414], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "1288 kentucky ave akron oh 44314", "cat": "address-typed", "at": [-81.57348, 41.03898], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "3758 Elmira Dr", "cat": "address-street-only", "at": [-84.20609, 39.69722], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery", "top": 5}
+{"q": "3632 Brock Dr, Toledo, OH 43623, USA", "cat": "address-google", "at": [-83.63338, 41.72753], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas"}
+{"q": "120 Marion Ave, Mogadore", "cat": "address", "at": [-81.41189, 41.04774], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "4312 ingham ave columbus oh 43214", "cat": "address-typed", "at": [-83.01155, 40.05107], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin"}
+{"q": "4449 Jackman Rd", "cat": "address-street-only", "at": [-83.58537, 41.69929], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas", "top": 5}
+{"q": "1123 Madison Ave, Piqua, OH 45356, USA", "cat": "address-google", "at": [-84.25541, 40.15739], "km": 0.3, "src": "openaddresses-oh", "county": "Miami"}
+{"q": "802 S 15th St, Sebring", "cat": "address", "at": [-81.02754, 40.9151], "km": 0.3, "src": "openaddresses-oh", "county": "Mahoning"}
+{"q": "523 park av loveland ham oh oh 45140", "cat": "address-typed", "at": [-84.26474, 39.2703], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "2881 Old Troon Dr", "cat": "address-street-only", "at": [-84.0272, 39.77211], "km": 0.3, "src": "openaddresses-oh", "county": "Greene", "top": 5}
+{"q": "1627 Superior Ave, Dayton, OH 45402, USA", "cat": "address-google", "at": [-84.2277, 39.76548], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "3526 Bainbridge Mills Dr, Powell", "cat": "address", "at": [-83.08088, 40.14062], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware"}
+{"q": "2620 rhoades rd farmersville oh 45325", "cat": "address-typed", "at": [-84.37966, 39.70588], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "2816 Holyoke Dr", "cat": "address-street-only", "at": [-83.59061, 41.67492], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas", "top": 5}
+{"q": "641 Oakleaf Dr, Dayton, OH 45417, USA", "cat": "address-google", "at": [-84.25191, 39.73877], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "425 Mistletoe Ave, Youngstown", "cat": "address", "at": [-80.66739, 41.06166], "km": 0.3, "src": "openaddresses-oh", "county": "Mahoning"}
+{"q": "10050 patton st twinsburg oh 44087", "cat": "address-typed", "at": [-81.48355, 41.34039], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "4238 Farnham Ave", "cat": "address-street-only", "at": [-84.13579, 39.73757], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery", "top": 5}
+{"q": "6482 Dorset Lane, Solon, OH 44139, USA", "cat": "address-google", "at": [-81.39743, 41.38267], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "572 Allenby Dr, Marysville", "cat": "address", "at": [-83.3397, 40.24406], "km": 0.3, "src": "openaddresses-oh", "county": "Union"}
+{"q": "141 broadway st pataskala oh 43062", "cat": "address-typed", "at": [-82.67921, 39.99355], "km": 0.3, "src": "openaddresses-oh", "county": "Licking"}
+{"q": "3393 Hendrix Ln", "cat": "address-street-only", "at": [-84.11581, 39.87149], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery", "top": 5}
+{"q": "2505 Theiss Rd, Cuyahoga Falls, OH 44223, USA", "cat": "address-google", "at": [-81.53899, 41.15884], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "10525 Open Woods Rd Se, Thornville", "cat": "address", "at": [-82.26984, 39.94276], "km": 0.3, "src": "openaddresses-oh", "county": "Licking"}
+{"q": "5395 marietta rd new lexington oh 43764", "cat": "address-typed", "at": [-82.23326, 39.66798], "km": 0.3, "src": "openaddresses-oh", "county": "Perry"}
+{"q": "451 Walnutview Dr", "cat": "address-street-only", "at": [-82.84575, 40.24938], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware", "top": 5}
+{"q": "9580 Dozer Rd Sw, Stoutsville, OH 43154, USA", "cat": "address-google", "at": [-82.81365, 39.59551], "km": 0.3, "src": "openaddresses-oh", "county": "Fairfield"}
+{"q": "3624 W 114th Street, Cleveland", "cat": "address", "at": [-81.7662, 41.45367], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "2409 crystal ave maumee oh 43537", "cat": "address-typed", "at": [-83.62664, 41.58521], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas"}
+{"q": "5824 Willow Bend Ln", "cat": "address-street-only", "at": [-82.94059, 40.1797], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware", "top": 5}
+{"q": "4266 Marcrest Dr, Green Township Ham Oh, OH 45211, USA", "cat": "address-google", "at": [-84.62324, 39.17387], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "1036 Straight St, Cincinnati Ham Oh", "cat": "address", "at": [-84.53389, 39.13065], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "4520 e lower springboro rd waynesville oh 45068", "cat": "address-typed", "at": [-84.10839, 39.52094], "km": 0.3, "src": "openaddresses-oh", "county": "Warren"}
+{"q": "6950 Harrisburg Pike", "cat": "address-street-only", "at": [-83.13935, 39.82646], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin", "top": 5}
+{"q": "7750 Wesselman Rd, Miami Township Ham Oh, OH 45248, USA", "cat": "address-google", "at": [-84.68397, 39.20806], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "1627 Burney Ln, Cincinnati Ham Oh", "cat": "address", "at": [-84.37508, 39.08279], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "118 timber creek ct e alexandria oh 43001", "cat": "address-typed", "at": [-82.62866, 40.13041], "km": 0.3, "src": "openaddresses-oh", "county": "Licking"}
+{"q": "1485 Pike Twp Rd 421", "cat": "address-street-only", "at": [-82.23561, 39.69873], "km": 0.3, "src": "openaddresses-oh", "county": "Perry", "top": 5}
+{"q": "811 Quail Hollow Cir, Avon Lake, OH 44012, USA", "cat": "address-google", "at": [-81.99365, 41.48224], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "2865 Whispering Shores Dr, Vermilion", "cat": "address", "at": [-82.30333, 41.42843], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "4540 river thames way mason oh 45040", "cat": "address-typed", "at": [-84.32321, 39.37569], "km": 0.3, "src": "openaddresses-oh", "county": "Warren"}
+{"q": "3500 Nordway Road", "cat": "address-street-only", "at": [-81.55354, 41.49727], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "2322 Benning Dr, Powell, OH 43065, USA", "cat": "address-google", "at": [-83.07849, 40.13671], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin"}
+{"q": "4351 W 155th Street, Cleveland", "cat": "address", "at": [-81.8045, 41.43597], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "3413 cypress avenue cleveland oh 44109", "cat": "address-typed", "at": [-81.70682, 41.43098], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "2342 Valentine St", "cat": "address-street-only", "at": [-83.49243, 41.66404], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas", "top": 5}
+{"q": "3011 Highwall Way, Columbus, OH 43221, USA", "cat": "address-google", "at": [-83.1045, 40.01615], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin"}
+{"q": "4200 Sycamore Oak Ave, Canal Winchester", "cat": "address", "at": [-82.83868, 39.89218], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin"}
+{"q": "90 gra gull dr avon lake oh 44012", "cat": "address-typed", "at": [-82.01221, 41.51387], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "247 Bridge St", "cat": "address-street-only", "at": [-83.81268, 39.74485], "km": 0.3, "src": "openaddresses-oh", "county": "Greene", "top": 5}
+{"q": "284 Ashbrook Rd, Clayton, OH 45415, USA", "cat": "address-google", "at": [-84.26084, 39.84002], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "3735 Louise St, Mogadore", "cat": "address", "at": [-81.39992, 41.04645], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "378 arbor road cleveland oh 44108", "cat": "address-typed", "at": [-81.59473, 41.54717], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "101 E Voorhees St", "cat": "address-street-only", "at": [-84.44124, 39.22025], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton", "top": 5}
+{"q": "1381 Melrose Ave, Columbus, OH 43224, USA", "cat": "address-google", "at": [-82.97488, 40.02401], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin"}
+{"q": "7400 Wade Park Avenue, Cleveland", "cat": "address", "at": [-81.63733, 41.51532], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "566 noble ave akron oh 44320", "cat": "address-typed", "at": [-81.55407, 41.08192], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "917 Watkins Glen Cir", "cat": "address-street-only", "at": [-83.33513, 40.23065], "km": 0.3, "src": "openaddresses-oh", "county": "Union", "top": 5}
+{"q": "3760 Beavercrest Dr, Apt 17, Lorain, OH 44053, USA", "cat": "address-google", "at": [-82.23946, 41.43561], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "1242 E 17th Ave, Columbus", "cat": "address", "at": [-82.97426, 40.0004], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin"}
+{"q": "222 country trace dr harrison ham oh oh 45030", "cat": "address-typed", "at": [-84.78915, 39.25711], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "2940 Harris Road", "cat": "address-street-only", "at": [-81.66593, 41.32877], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "7879 Oak Orchard Ave, Blacklick, OH 43004, USA", "cat": "address-google", "at": [-82.79506, 39.99923], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin"}
+{"q": "336 N Franklin St, Richwood", "cat": "address", "at": [-83.2962, 40.43457], "km": 0.3, "src": "openaddresses-oh", "county": "Union"}
+{"q": "4071 e 68th street cleveland oh 44105", "cat": "address-typed", "at": [-81.642, 41.4476], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "1571 Lauderdale Avenue", "cat": "address-street-only", "at": [-81.81365, 41.48049], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "16 Ash St, Tiffin, OH 44883, USA", "cat": "address-google", "at": [-83.18592, 41.12291], "km": 0.3, "src": "openaddresses-oh", "county": "Seneca"}
+{"q": "476 Lawn Avenue, Mansfield", "cat": "address", "at": [-82.534, 40.73165], "km": 0.3, "src": "openaddresses-oh", "county": "Richland"}
+{"q": "18501 sellers rd lima oh 45806", "cat": "address-typed", "at": [-84.09981, 40.64122], "km": 0.3, "src": "openaddresses-oh", "county": "Auglaize"}
+{"q": "5097 Hendrickson Rd", "cat": "address-street-only", "at": [-84.30095, 39.47884], "km": 0.3, "src": "openaddresses-oh", "county": "Warren", "top": 5}
+{"q": "7916 Country Brook Ct, Springboro, OH 45066, USA", "cat": "address-google", "at": [-84.17716, 39.55236], "km": 0.3, "src": "openaddresses-oh", "county": "Warren"}
+{"q": "268 Hiawatha Trl, Springboro", "cat": "address", "at": [-84.25679, 39.56616], "km": 0.3, "src": "openaddresses-oh", "county": "Warren"}
+{"q": "1923 speice ave dayton oh 45403", "cat": "address-typed", "at": [-84.13039, 39.75925], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "45445 U S Rt 20", "cat": "address-street-only", "at": [-82.20688, 41.26688], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain", "top": 5}
+{"q": "8619 Tahoe Dr, N/A, Macedonia, OH 44056, USA", "cat": "address-google", "at": [-81.51982, 41.32444], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "3016 Crestmoor Ln, Green Township Ham Oh", "cat": "address", "at": [-84.62299, 39.13956], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "37110 chester rd avon oh 44011", "cat": "address-typed", "at": [-82.0321, 41.46822], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "12 Choctaw Cir", "cat": "address-street-only", "at": [-84.2835, 39.5565], "km": 0.3, "src": "openaddresses-oh", "county": "Warren", "top": 5}
+{"q": "4413 Softwood Ln, Dayton, OH 45424, USA", "cat": "address-google", "at": [-84.10644, 39.80765], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "867 Ann St, Columbus", "cat": "address", "at": [-82.98049, 39.9463], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin"}
+{"q": "26764 skyline drive olmsted township oh 44138", "cat": "address-typed", "at": [-81.9197, 41.36801], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "3903 Strandhill Road", "cat": "address-street-only", "at": [-81.55277, 41.45312], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "3717 St Rt 350, Lebanon, OH 45036, USA", "cat": "address-google", "at": [-84.13874, 39.40855], "km": 0.3, "src": "openaddresses-oh", "county": "Warren"}
+{"q": "2901 Brecksville Rd, Richfield", "cat": "address", "at": [-81.63791, 41.21415], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "28910 detroit road westlake oh 44145", "cat": "address-typed", "at": [-81.94149, 41.46521], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "204 Penn Rd", "cat": "address-street-only", "at": [-84.21574, 40.04247], "km": 0.3, "src": "openaddresses-oh", "county": "Miami", "top": 5}
+{"q": "3585 Avalon Trl, Mason War Oh, OH 45040, USA", "cat": "address-google", "at": [-84.27955, 39.39127], "km": 0.3, "src": "openaddresses-oh", "county": "Warren"}
+{"q": "876 Trebisky Road, South Euclid", "cat": "address", "at": [-81.51052, 41.53646], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "3551 haney rd dayton oh 45416", "cat": "address-typed", "at": [-84.24571, 39.8057], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "728 Eagle View Ct", "cat": "address-street-only", "at": [-84.2821, 39.34745], "km": 0.3, "src": "openaddresses-oh", "county": "Warren", "top": 5}
+{"q": "574 Roxbury Ave, Youngstown, OH 44502, USA", "cat": "address-google", "at": [-80.64331, 41.06312], "km": 0.3, "src": "openaddresses-oh", "county": "Mahoning"}
+{"q": "5250 Northfield Road, Maple Heights", "cat": "address", "at": [-81.52771, 41.41798], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "10482 jesica ln harrison ham oh oh 45030", "cat": "address-typed", "at": [-84.79056, 39.23868], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "21262 W Byron Road", "cat": "address-street-only", "at": [-81.52997, 41.47558], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "3518 Burger Avenue, Cleveland, OH 44109, USA", "cat": "address-google", "at": [-81.7106, 41.42391], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "14861 Cherokee Trail, Middleburg Heights", "cat": "address", "at": [-81.8035, 41.36154], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "11159 youngstown pittsburgh rd new middletown oh 44442", "cat": "address-typed", "at": [-80.55024, 40.95653], "km": 0.3, "src": "openaddresses-oh", "county": "Mahoning"}
+{"q": "560 Park Hill Dr", "cat": "address-street-only", "at": [-81.61605, 41.11481], "km": 0.3, "src": "openaddresses-oh", "county": "Summit", "top": 5}
+{"q": "4004 Superior Av, Deer Park Ham Oh, OH 45236, USA", "cat": "address-google", "at": [-84.40197, 39.20092], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "3269 Bluemont Park, Hilliard", "cat": "address", "at": [-83.11598, 40.02396], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin"}
+{"q": "3376 hemphill rd norton oh 44203", "cat": "address-typed", "at": [-81.64942, 41.06211], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "392 Farmeadow Dr", "cat": "address-street-only", "at": [-82.95706, 40.13652], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware", "top": 5}
+{"q": "5105 Grants Frederick, South Lebanon, OH 45065, USA", "cat": "address-google", "at": [-84.19951, 39.35919], "km": 0.3, "src": "openaddresses-oh", "county": "Warren"}
+{"q": "11550 Bobko Boulevard, Parma", "cat": "address", "at": [-81.76801, 41.35775], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "1936 sandcliff dr anderson township ham oh oh 45255", "cat": "address-typed", "at": [-84.3329, 39.0872], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "305 W Broadway St", "cat": "address-street-only", "at": [-83.75723, 40.09598], "km": 0.3, "src": "openaddresses-oh", "county": "Champaign", "top": 5}
+{"q": "6055 Grainfield Dr, Sylvania, OH 43560, USA", "cat": "address-google", "at": [-83.73569, 41.72251], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas"}
+{"q": "603 Creedmore Ave, Barberton", "cat": "address", "at": [-81.61156, 41.01964], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "421 garden gate ln lewis center oh 43035", "cat": "address-typed", "at": [-83.02371, 40.19978], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware"}
+{"q": "13631 Auburn Rd", "cat": "address-street-only", "at": [-81.24282, 41.49672], "km": 0.3, "src": "openaddresses-oh", "county": "Geauga", "top": 5}
+{"q": "420 E Church St, Urbana, OH 43078, USA", "cat": "address-google", "at": [-83.7462, 40.10999], "km": 0.3, "src": "openaddresses-oh", "county": "Champaign"}
+{"q": "3217 Glen Oaks Dr, Youngstown", "cat": "address", "at": [-80.70588, 41.0738], "km": 0.3, "src": "openaddresses-oh", "county": "Mahoning"}
+{"q": "4100 meadowsweet dr riverside oh 45424", "cat": "address-typed", "at": [-84.11428, 39.812], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "212 N Walnut St", "cat": "address-street-only", "at": [-84.37878, 40.44006], "km": 0.3, "src": "openaddresses-oh", "county": "Auglaize", "top": 5}
+{"q": "6032 Langton Cir, Westerville, OH 43082, USA", "cat": "address-google", "at": [-82.88824, 40.1564], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware"}
+{"q": "5718 Mallard Dr, Huber Heights", "cat": "address", "at": [-84.10948, 39.83413], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "10080 cooper rd nw johnstown oh 43031", "cat": "address-typed", "at": [-82.61767, 40.19731], "km": 0.3, "src": "openaddresses-oh", "county": "Licking"}
+{"q": "5684 Erika Ct", "cat": "address-street-only", "at": [-83.14512, 39.92125], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin", "top": 5}
+{"q": "6101 Fir Avenue, Cleveland, OH 44102, USA", "cat": "address-google", "at": [-81.72854, 41.47963], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "441 Auburn St, Elyria", "cat": "address", "at": [-82.08101, 41.34928], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "900 broadmoor dr dayton oh 45420", "cat": "address-typed", "at": [-84.15308, 39.72131], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "4808 Amesbury Rd", "cat": "address-street-only", "at": [-83.57744, 41.70498], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas", "top": 5}
+{"q": "254 6th St, Elyria, OH 44035, USA", "cat": "address-google", "at": [-82.10656, 41.36162], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "10766 Killaloe Dr, Dublin", "cat": "address", "at": [-83.16645, 40.15008], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware"}
+{"q": "2447 martin rd bath twp oh 44333", "cat": "address-typed", "at": [-81.5934, 41.17612], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "3946 Colorado Ave", "cat": "address-street-only", "at": [-82.89118, 39.88874], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin", "top": 5}
+{"q": "271 Orange Street, Mansfield, OH 44902, USA", "cat": "address-google", "at": [-82.50549, 40.76564], "km": 0.3, "src": "openaddresses-oh", "county": "Richland"}
+{"q": "225 Hollywood St, Oberlin", "cat": "address", "at": [-82.22607, 41.29816], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "4600 w ridgewood drive parma oh 44134", "cat": "address-typed", "at": [-81.71758, 41.38523], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "7952 Huntersknoll Ct", "cat": "address-street-only", "at": [-84.3486, 39.2471], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton", "top": 5}
+{"q": "505 Miner Road, Highland Heights, OH 44143, USA", "cat": "address-google", "at": [-81.4576, 41.55475], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "86 Park Avenue, Plymouth", "cat": "address", "at": [-82.66979, 40.99774], "km": 0.3, "src": "openaddresses-oh", "county": "Huron"}
+{"q": "5215 bridge avenue cleveland oh 44102", "cat": "address-typed", "at": [-81.72311, 41.4805], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "14317 Montrose Avenue", "cat": "address-street-only", "at": [-81.794, 41.46385], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "438 Todd St, Dayton, OH 45403, USA", "cat": "address-google", "at": [-84.15234, 39.75505], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "8017 Redwood Court, Independence", "cat": "address", "at": [-81.63511, 41.37992], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "1824 wakefield dr akron oh 44320", "cat": "address-typed", "at": [-81.58155, 41.0899], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "3930 Hemphill Wy", "cat": "address-street-only", "at": [-84.40082, 39.2079], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton", "top": 5}
+{"q": "385 Noah Ave, Akron, OH 44320, USA", "cat": "address-google", "at": [-81.55506, 41.087], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "19205 Nottingham Road, Cleveland", "cat": "address", "at": [-81.54471, 41.57219], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "1284 hazelwood ave akron oh 44305", "cat": "address-typed", "at": [-81.4714, 41.08387], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "5895 Colerain Av", "cat": "address-street-only", "at": [-84.58081, 39.20182], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton", "top": 5}
+{"q": "2714 Gibson Drive, Rocky River, OH 44116, USA", "cat": "address-google", "at": [-81.87261, 41.46141], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "7020 Pearl Road, Middleburg Heights", "cat": "address", "at": [-81.79667, 41.37542], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "494 vinewood ave tallmadge oh 44278", "cat": "address-typed", "at": [-81.445, 41.11572], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "5653 Elmer Dr", "cat": "address-street-only", "at": [-83.67738, 41.66898], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas", "top": 5}
+{"q": "432 E Russell Ave, West Lafayette, OH 43845, USA", "cat": "address-google", "at": [-81.74597, 40.27362], "km": 0.3, "src": "openaddresses-oh", "county": "Coshocton"}
+{"q": "4493 State Rte 13, Corning", "cat": "address", "at": [-82.10773, 39.6488], "km": 0.3, "src": "openaddresses-oh", "county": "Perry"}
+{"q": "128 fawn dr harrison ham oh oh 45030", "cat": "address-typed", "at": [-84.78901, 39.24033], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "5405 Rolston Av", "cat": "address-street-only", "at": [-84.45761, 39.17408], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton", "top": 5}
+{"q": "1272 Cambridge Blvd, Columbus, OH 43212, USA", "cat": "address-google", "at": [-83.05785, 39.98217], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin"}
+{"q": "8708 Meadow View Ln, Anderson Township Ham Oh", "cat": "address", "at": [-84.30788, 39.11984], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "1250 woodsview dr akron oh 44313", "cat": "address-typed", "at": [-81.53862, 41.12555], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "52965 Hal Kar Rd", "cat": "address-street-only", "at": [-81.76536, 40.27472], "km": 0.3, "src": "openaddresses-oh", "county": "Coshocton", "top": 5}
+{"q": "3595 Beal Rd, Franklin, OH 45005, USA", "cat": "address-google", "at": [-84.26683, 39.53247], "km": 0.3, "src": "openaddresses-oh", "county": "Warren"}
+{"q": "219 Metz Ave, Akron", "cat": "address", "at": [-81.5435, 41.10283], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "871 prouty ave toledo oh 43609", "cat": "address-typed", "at": [-83.56165, 41.62871], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas"}
+{"q": "582 Forest Park Pl", "cat": "address-street-only", "at": [-83.07901, 40.17006], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware", "top": 5}
+{"q": "1591 E 41st Street, Cleveland, OH 44103, USA", "cat": "address-google", "at": [-81.65882, 41.51217], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "12912 Garland Avenue, Garfield Heights", "cat": "address", "at": [-81.59319, 41.42447], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "1090 lassiter ln reynoldsburg oh 43068", "cat": "address-typed", "at": [-82.75626, 39.96596], "km": 0.3, "src": "openaddresses-oh", "county": "Licking"}
+{"q": "6205 Beechview Cir", "cat": "address-street-only", "at": [-84.41716, 39.18495], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton", "top": 5}
+{"q": "143 Coats Ct, North Lewisburg, OH 43060, USA", "cat": "address-google", "at": [-83.54918, 40.22156], "km": 0.3, "src": "openaddresses-oh", "county": "Champaign"}
+{"q": "2595 Quail Run Dr, Fairborn", "cat": "address", "at": [-84.01409, 39.77094], "km": 0.3, "src": "openaddresses-oh", "county": "Greene"}
+{"q": "112 lear rd avon lake oh 44012", "cat": "address-typed", "at": [-81.98854, 41.51007], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "104 2nd St", "cat": "address-street-only", "at": [-82.10211, 41.36632], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain", "top": 5}
+{"q": "6337 Murray Ridge Rd, Elyria, OH 44035, USA", "cat": "address-google", "at": [-82.14796, 41.41136], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "9998 Blossom Ln, Twinsburg", "cat": "address", "at": [-81.47822, 41.33986], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "2026 ryan av cincinnati ham oh oh 45219", "cat": "address-typed", "at": [-84.50161, 39.11897], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "28 Halsey Dr", "cat": "address-street-only", "at": [-84.13035, 39.76886], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery", "top": 5}
+{"q": "5641 Lake Shore Dr Ne, Thornville, OH 43076, USA", "cat": "address-google", "at": [-82.47158, 39.92089], "km": 0.3, "src": "openaddresses-oh", "county": "Fairfield"}
+{"q": "751 N Pearl St, Covington", "cat": "address", "at": [-84.35392, 40.12725], "km": 0.3, "src": "openaddresses-oh", "county": "Miami"}
+{"q": "5184 beckett rdg stow oh 44224", "cat": "address-typed", "at": [-81.42215, 41.20121], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "2287 E 97th Street", "cat": "address-street-only", "at": [-81.61949, 41.49591], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "5474 Foley Rd, Delhi Township Ham Oh, OH 45238, USA", "cat": "address-google", "at": [-84.62657, 39.10567], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "2889 Buckridge Dr, Miami Township Ham Oh", "cat": "address", "at": [-84.70326, 39.1378], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "2060 bickel av cincinnati ham oh oh 45214", "cat": "address-typed", "at": [-84.56617, 39.13229], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "1914 Hopkins Av", "cat": "address-street-only", "at": [-84.46366, 39.15564], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton", "top": 5}
+{"q": "1220 Patterson Rd, Dayton, OH 45420, USA", "cat": "address-google", "at": [-84.14537, 39.72358], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "4211 Willow Hills Dr, Dayton", "cat": "address", "at": [-84.14443, 39.81778], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "2135 elberen st youngstown oh 44509", "cat": "address-typed", "at": [-80.6924, 41.11638], "km": 0.3, "src": "openaddresses-oh", "county": "Mahoning"}
+{"q": "3285 Basswood Dr", "cat": "address-street-only", "at": [-84.59147, 39.1932], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton", "top": 5}
+{"q": "9617 Oak Run Ct, Holland, OH 43528, USA", "cat": "address-google", "at": [-83.77332, 41.63014], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas"}
+{"q": "3971 Eastway Road, South Euclid", "cat": "address", "at": [-81.53701, 41.50475], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "5420 brooklands dr hudson oh 44236", "cat": "address-typed", "at": [-81.41267, 41.20536], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "3829 Criswell Dr", "cat": "address-street-only", "at": [-83.04709, 40.03666], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin", "top": 5}
+{"q": "695 Carson Dr, Lebanon, OH 45036, USA", "cat": "address-google", "at": [-84.21692, 39.44731], "km": 0.3, "src": "openaddresses-oh", "county": "Warren"}
+{"q": "516 Oak Av, Wyoming Ham Oh", "cat": "address", "at": [-84.46568, 39.22782], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "5200 stoneham rd green oh 44720", "cat": "address-typed", "at": [-81.42141, 40.91097], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "13338 Luthman Rd", "cat": "address-street-only", "at": [-84.29975, 40.39161], "km": 0.3, "src": "openaddresses-oh", "county": "Shelby", "top": 5}
+{"q": "8764 Tanglewood Dr, Springboro, OH 45066, USA", "cat": "address-google", "at": [-84.22641, 39.57139], "km": 0.3, "src": "openaddresses-oh", "county": "Warren"}
+{"q": "702 Stoneharbor Ln, Maineville", "cat": "address", "at": [-84.23218, 39.33561], "km": 0.3, "src": "openaddresses-oh", "county": "Warren"}
+{"q": "195 s 4th st newark oh 43055", "cat": "address-typed", "at": [-82.4014, 40.05082], "km": 0.3, "src": "openaddresses-oh", "county": "Licking"}
+{"q": "360 S 3rd St", "cat": "address-street-only", "at": [-82.99586, 39.95503], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin", "top": 5}
+{"q": "5153 Kuenzler Dr, Sylvania, OH 43560, USA", "cat": "address-google", "at": [-83.69918, 41.70836], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas"}
+{"q": "41 Louise Dr, Franklin", "cat": "address", "at": [-84.25508, 39.54382], "km": 0.3, "src": "openaddresses-oh", "county": "Warren"}
+{"q": "4064 w 204th street fairview park oh 44126", "cat": "address-typed", "at": [-81.846, 41.45291], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "10906 Woodstock Avenue", "cat": "address-street-only", "at": [-81.60802, 41.4922], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "106 Ridgeview Ct, Union, OH 45322, USA", "cat": "address-google", "at": [-84.3045, 39.90248], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "471 N Cleveland-Massillon Rd, Bath Twp", "cat": "address", "at": [-81.63695, 41.14855], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "611 n gettysburg ave dayton oh 45417", "cat": "address-typed", "at": [-84.25349, 39.75568], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "2614 Stanton Av", "cat": "address-street-only", "at": [-84.49213, 39.12825], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton", "top": 5}
+{"q": "48 Willowbend Dr, Canfield, OH 44406, USA", "cat": "address-google", "at": [-80.78476, 41.02957], "km": 0.3, "src": "openaddresses-oh", "county": "Mahoning"}
+{"q": "370 Vanderbilt Road, Mansfield", "cat": "address", "at": [-82.52836, 40.6751], "km": 0.3, "src": "openaddresses-oh", "county": "Richland"}
+{"q": "6334 summit rd sw pataskala oh 43062", "cat": "address-typed", "at": [-82.75196, 39.99958], "km": 0.3, "src": "openaddresses-oh", "county": "Licking"}
+{"q": "1156 W Exchange St", "cat": "address-street-only", "at": [-81.55353, 41.09751], "km": 0.3, "src": "openaddresses-oh", "county": "Summit", "top": 5}
+{"q": "1129 Wing St, Cincinnati Ham Oh, OH 45204, USA", "cat": "address-google", "at": [-84.55812, 39.11426], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "4784 Walford Road, Warrensville Heights", "cat": "address", "at": [-81.51058, 41.43068], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "19190 rockcliff drive rocky river oh 44116", "cat": "address-typed", "at": [-81.8353, 41.47092], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "248 Monitor Av", "cat": "address-street-only", "at": [-84.68739, 39.11502], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton", "top": 5}
+{"q": "34 N Main St, Attica, OH 44807, USA", "cat": "address-google", "at": [-82.88719, 41.06579], "km": 0.3, "src": "openaddresses-oh", "county": "Seneca"}
+{"q": "6857 Wharton Rd, Holland", "cat": "address", "at": [-83.70613, 41.63522], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas"}
+{"q": "98 n orange st xenia oh 45385", "cat": "address-typed", "at": [-83.94032, 39.68555], "km": 0.3, "src": "openaddresses-oh", "county": "Greene"}
+{"q": "9452 Root Rd", "cat": "address-street-only", "at": [-81.98221, 41.35384], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain", "top": 5}
+{"q": "4546 Larch Tree Ct, Dayton, OH 45424, USA", "cat": "address-google", "at": [-84.11947, 39.81802], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "576 Concord Way, Xenia", "cat": "address", "at": [-83.97689, 39.67259], "km": 0.3, "src": "openaddresses-oh", "county": "Greene"}
+{"q": "2605 broadway st toledo oh 43609", "cat": "address-typed", "at": [-83.57702, 41.61873], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas"}
+{"q": "341 S Elm St", "cat": "address-street-only", "at": [-84.81389, 39.2564], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton", "top": 5}
+{"q": "3303 E 130th Street, Cleveland, OH 44120, USA", "cat": "address-google", "at": [-81.59158, 41.46884], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "4359 Us Highway 42 S, Delaware", "cat": "address", "at": [-83.14053, 40.2488], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware"}
+{"q": "341 west river rd n elyria oh 44035", "cat": "address-typed", "at": [-82.11776, 41.36912], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "12011 Bean Rd", "cat": "address-street-only", "at": [-81.20795, 41.51515], "km": 0.3, "src": "openaddresses-oh", "county": "Geauga", "top": 5}
+{"q": "14 S Harrison St, Ashley, OH 43003, USA", "cat": "address-google", "at": [-82.9535, 40.40742], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware"}
+{"q": "19 South Linden Road, Mansfield", "cat": "address", "at": [-82.54679, 40.75835], "km": 0.3, "src": "openaddresses-oh", "county": "Richland"}
+{"q": "3305 henninger road cleveland oh 44109", "cat": "address-typed", "at": [-81.70288, 41.44224], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "243 Bell Street", "cat": "address-street-only", "at": [-81.38316, 41.43254], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "5815 Madison Rd, Cincinnati Ham Oh, OH 45227, USA", "cat": "address-google", "at": [-84.39368, 39.16036], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "220 Greenwood Blvd, Marysville", "cat": "address", "at": [-83.36794, 40.22432], "km": 0.3, "src": "openaddresses-oh", "county": "Union"}
+{"q": "5436 bonita dr delhi township ham oh oh 45238", "cat": "address-typed", "at": [-84.6242, 39.09399], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "14465 Summerfield Road", "cat": "address-street-only", "at": [-81.51909, 41.49357], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "63 Rogge St, Dayton, OH 45409, USA", "cat": "address-google", "at": [-84.17821, 39.7449], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "1446 Lansdowne Blvd, Youngstown", "cat": "address", "at": [-80.61647, 41.12019], "km": 0.3, "src": "openaddresses-oh", "county": "Mahoning"}
+{"q": "1934 e hudson st columbus oh 43211", "cat": "address-typed", "at": [-82.95787, 40.01344], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin"}
+{"q": "5605 Copley Cir", "cat": "address-street-only", "at": [-84.1238, 39.84551], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery", "top": 5}
+{"q": "164 Bath St, Elyria, OH 44035, USA", "cat": "address-google", "at": [-82.11543, 41.37673], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "39 Baldwin Avenue, Mansfield", "cat": "address", "at": [-82.53153, 40.75771], "km": 0.3, "src": "openaddresses-oh", "county": "Richland"}
+{"q": "2236 holmden avenue cleveland oh 44109", "cat": "address-typed", "at": [-81.69848, 41.46693], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "190 South Walker Avenue", "cat": "address-street-only", "at": [-82.47124, 40.75285], "km": 0.3, "src": "openaddresses-oh", "county": "Richland", "top": 5}
+{"q": "3808 Waderidge Trail, Groveport, OH 43125, USA", "cat": "address-google", "at": [-82.89, 39.89565], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin"}
+{"q": "6355 Corbly St, Cincinnati Ham Oh", "cat": "address", "at": [-84.38187, 39.09343], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "177 concord farm rd union oh 45322", "cat": "address-typed", "at": [-84.31707, 39.91346], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "2954 Premae Dr", "cat": "address-street-only", "at": [-81.44399, 40.9837], "km": 0.3, "src": "openaddresses-oh", "county": "Summit", "top": 5}
+{"q": "1572 Cohassett Avenue, Lakewood, OH 44107, USA", "cat": "address-google", "at": [-81.77938, 41.47971], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "2301 State Route 203, Radnor", "cat": "address", "at": [-83.14029, 40.35043], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware"}
+{"q": "755 roselawn ave akron oh 44306", "cat": "address-typed", "at": [-81.49636, 41.07197], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "3138 Cymar Dr", "cat": "address-street-only", "at": [-84.05188, 39.72268], "km": 0.3, "src": "openaddresses-oh", "county": "Greene", "top": 5}
+{"q": "35271 Lorain Rd, North Ridgeville, OH 44039, USA", "cat": "address-google", "at": [-82.0095, 41.35916], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "156 Teddy Ave, Akron", "cat": "address", "at": [-81.44008, 41.06771], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "5785 pomeroy st cincinnati ham oh oh 45228", "cat": "address-typed", "at": [-84.42522, 39.06779], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "1192 E 176th Street", "cat": "address-street-only", "at": [-81.55803, 41.57524], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "2960 Cormany Av, Cincinnati Ham Oh, OH 45225, USA", "cat": "address-google", "at": [-84.53352, 39.13721], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "3606 Community College Avenue, Cleveland", "cat": "address", "at": [-81.66283, 41.49345], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "16365 barriemore avenue middleburg heights oh 44130", "cat": "address-typed", "at": [-81.8142, 41.36294], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "7058 Summit Rd", "cat": "address-street-only", "at": [-80.73141, 41.01646], "km": 0.3, "src": "openaddresses-oh", "county": "Mahoning", "top": 5}
+{"q": "5865 St Rt 110, Napoleon, OH 43545, USA", "cat": "address-google", "at": [-83.97766, 41.40888], "km": 0.3, "src": "openaddresses-oh", "county": "Henry"}
+{"q": "444 Jefferson Rd, Newark", "cat": "address", "at": [-82.42499, 40.07239], "km": 0.3, "src": "openaddresses-oh", "county": "Licking"}
+{"q": "17746 pioneer rd middlefield oh 44062", "cat": "address-typed", "at": [-81.00826, 41.52619], "km": 0.3, "src": "openaddresses-oh", "county": "Geauga"}
+{"q": "6223 Kincora Ct", "cat": "address-street-only", "at": [-84.65699, 39.126], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton", "top": 5}
+{"q": "1040 Umbreit Ct, Miamisburg, OH 45342, USA", "cat": "address-google", "at": [-84.27609, 39.62172], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "11501 Auburn Rd, Chardon", "cat": "address", "at": [-81.2423, 41.5586], "km": 0.3, "src": "openaddresses-oh", "county": "Geauga"}
+{"q": "334 ogara ave lancaster oh 43130", "cat": "address-typed", "at": [-82.62105, 39.71802], "km": 0.3, "src": "openaddresses-oh", "county": "Fairfield"}
+{"q": "10215 Sherman Rd", "cat": "address-street-only", "at": [-81.27628, 41.53494], "km": 0.3, "src": "openaddresses-oh", "county": "Geauga", "top": 5}
+{"q": "9652 Gertrude Ln, Springfield Township Ham Oh, OH 45231, USA", "cat": "address-google", "at": [-84.56562, 39.24513], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "1419 McCurdy Ct, Fairborn", "cat": "address", "at": [-83.98303, 39.82758], "km": 0.3, "src": "openaddresses-oh", "county": "Greene"}
+{"q": "6750 sparling rd west jefferson oh 43162", "cat": "address-typed", "at": [-83.31507, 39.8996], "km": 0.3, "src": "openaddresses-oh", "county": "Madison"}
+{"q": "16379 Waynesfield Rd", "cat": "address-street-only", "at": [-83.97759, 40.59232], "km": 0.3, "src": "openaddresses-oh", "county": "Auglaize", "top": 5}
+{"q": "4666 Waynedale Cir, Huber Heights, OH 45424, USA", "cat": "address-google", "at": [-84.14691, 39.83872], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "67 S Cleveland Ave, Mogadore", "cat": "address", "at": [-81.39276, 41.04933], "km": 0.3, "src": "openaddresses-oh", "county": "Portage"}
+{"q": "1245 mulligan way akron oh 44313", "cat": "address-typed", "at": [-81.55659, 41.14117], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "60 E Bel Meadow Ln", "cat": "address-street-only", "at": [-81.33024, 41.43629], "km": 0.3, "src": "openaddresses-oh", "county": "Geauga", "top": 5}
+{"q": "2437 St Albans Av, Golf Manor Ham Oh, OH 45237, USA", "cat": "address-google", "at": [-84.44421, 39.18717], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "481 Blues Creek Dr, Ostrander", "cat": "address", "at": [-83.1976, 40.27501], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware"}
+{"q": "8770 galaxy way columbus oh 43240", "cat": "address-typed", "at": [-82.96063, 40.15014], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware"}
+{"q": "738 E Carisbrook Dr", "cat": "address-street-only", "at": [-83.61706, 41.58014], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas", "top": 5}
+{"q": "2919 Paxton Road, Shaker Heights, OH 44120, USA", "cat": "address-google", "at": [-81.55989, 41.47666], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "673 E 127th Street, Cleveland", "cat": "address", "at": [-81.59529, 41.53899], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "7131 wilton loop dublin oh 43017", "cat": "address-typed", "at": [-83.18016, 40.15773], "km": 0.3, "src": "openaddresses-oh", "county": "Union"}
+{"q": "3640 Greengate Dr", "cat": "address-street-only", "at": [-83.62481, 41.59578], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas", "top": 5}
+{"q": "4588 Reading Twp Rd 122, Somerset, OH 43783, USA", "cat": "address-google", "at": [-82.27516, 39.76106], "km": 0.3, "src": "openaddresses-oh", "county": "Perry"}
+{"q": "10457 Faulk St, Plain City", "cat": "address", "at": [-83.17716, 40.16607], "km": 0.3, "src": "openaddresses-oh", "county": "Union"}
+{"q": "3072 martin luther king jr drive cleveland oh 44104", "cat": "address-typed", "at": [-81.61017, 41.47489], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "5813 Skyline Drive", "cat": "address-street-only", "at": [-81.67631, 41.40501], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "655 W Westbrook Rd, Brookville, OH 45309, USA", "cat": "address-google", "at": [-84.42883, 39.83096], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "10907 Pasadena Avenue, Cleveland", "cat": "address", "at": [-81.61083, 41.52819], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "774 krause ct akron oh 44307", "cat": "address-typed", "at": [-81.55276, 41.07037], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "649 Bulen Ave", "cat": "address-street-only", "at": [-82.95165, 39.95404], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin", "top": 5}
+{"q": "14101 Main Market Rd, Burton, OH 44021, USA", "cat": "address-google", "at": [-81.136, 41.38633], "km": 0.3, "src": "openaddresses-oh", "county": "Geauga"}
+{"q": "2029 Prairie Clover Dr, Franklin", "cat": "address", "at": [-84.28679, 39.47004], "km": 0.3, "src": "openaddresses-oh", "county": "Warren"}
+{"q": "4400 bridle dr maumee oh 43537", "cat": "address-typed", "at": [-83.71265, 41.56044], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas"}
+{"q": "3436 Hedgeway Dr", "cat": "address-street-only", "at": [-82.90408, 39.91766], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin", "top": 5}
+{"q": "537 Tusculum Av, Apt 1, Cincinnati Ham Oh, OH 45226, USA", "cat": "address-google", "at": [-84.43316, 39.11561], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "8600 Ridge Creek Ct, Springboro", "cat": "address", "at": [-84.17278, 39.56186], "km": 0.3, "src": "openaddresses-oh", "county": "Warren"}
+{"q": "4406 clearwater dr e maumee oh 43537", "cat": "address-typed", "at": [-83.70773, 41.56029], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas"}
+{"q": "3136 Dorian Dr", "cat": "address-street-only", "at": [-83.62332, 41.58801], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas", "top": 5}
+{"q": "3113 Highland Dr, Silver Lake, OH 44224, USA", "cat": "address-google", "at": [-81.46033, 41.16449], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "415 Vernon Road, Mansfield", "cat": "address", "at": [-82.46358, 40.76957], "km": 0.3, "src": "openaddresses-oh", "county": "Richland"}
+{"q": "5495 s gander rd dayton oh 45424", "cat": "address-typed", "at": [-84.11035, 39.81792], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "27835 Rexford Avenue", "cat": "address-street-only", "at": [-81.92678, 41.47871], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "475 N River Rd, Waterville, OH 43566, USA", "cat": "address-google", "at": [-83.7161, 41.51046], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas"}
+{"q": "242 Long Meadow Dr, Franklin", "cat": "address", "at": [-84.28069, 39.53859], "km": 0.3, "src": "openaddresses-oh", "county": "Warren"}
+{"q": "5605 st rt 61 north shelby oh 44875", "cat": "address-typed", "at": [-82.65906, 40.90793], "km": 0.3, "src": "openaddresses-oh", "county": "Richland"}
+{"q": "417 W Bagley Road", "cat": "address-street-only", "at": [-81.86832, 41.37159], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "188 Grand Ave, Marysville, OH 43040, USA", "cat": "address-google", "at": [-83.38088, 40.23974], "km": 0.3, "src": "openaddresses-oh", "county": "Union"}
+{"q": "2140 Rose Ave, Lima", "cat": "address", "at": [-84.14039, 40.65801], "km": 0.3, "src": "openaddresses-oh", "county": "Allen"}
+{"q": "4220 arrowrock ave riverside oh 45424", "cat": "address-typed", "at": [-84.13025, 39.80585], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "6288 Mariana Drive", "cat": "address-street-only", "at": [-81.77856, 41.39273], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "1226 W 7th St, Lorain, OH 44052, USA", "cat": "address-google", "at": [-82.1863, 41.46314], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "6870 Revenge Rd Sw, Lancaster", "cat": "address", "at": [-82.62015, 39.62428], "km": 0.3, "src": "openaddresses-oh", "county": "Fairfield"}
+{"q": "1089 thornhill drive east cleveland oh 44112", "cat": "address-typed", "at": [-81.59419, 41.52898], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "4570 Fremar Rd Ne", "cat": "address-street-only", "at": [-82.58095, 39.79051], "km": 0.3, "src": "openaddresses-oh", "county": "Fairfield", "top": 5}
+{"q": "20107 Harvard Avenue, Warrensville Heights, OH 44122, USA", "cat": "address-google", "at": [-81.53776, 41.4502], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "1989 Edison St, Newark", "cat": "address", "at": [-82.43063, 40.11039], "km": 0.3, "src": "openaddresses-oh", "county": "Licking"}
+{"q": "4312 st lawrence av cincinnati ham oh oh 45205", "cat": "address-typed", "at": [-84.59167, 39.11092], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "9805 Regatta Dr", "cat": "address-street-only", "at": [-84.60969, 39.25111], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton", "top": 5}
+{"q": "722 Arborrun Dr, Delhi Township Ham Oh, OH 45233, USA", "cat": "address-google", "at": [-84.65412, 39.10863], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "4219 Henritze Avenue, Cleveland", "cat": "address", "at": [-81.71449, 41.43893], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "1728 brownstone blvd toledo oh 43614", "cat": "address-typed", "at": [-83.66826, 41.60797], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas"}
+{"q": "3210 W 86th Street", "cat": "address-street-only", "at": [-81.74393, 41.46645], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "324 Lovington Dr, Fairborn, OH 45324, USA", "cat": "address-google", "at": [-84.02586, 39.81703], "km": 0.3, "src": "openaddresses-oh", "county": "Greene"}
+{"q": "5976 Markey Road, Dayton", "cat": "address", "at": [-84.22894, 39.82485], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "20087 lismore court strongsville oh 44149", "cat": "address-typed", "at": [-81.84818, 41.27915], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "130 Riverside Dr", "cat": "address-street-only", "at": [-84.18954, 39.7693], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery", "top": 5}
+{"q": "424 S 10th St, Coshocton, OH 43812, USA", "cat": "address-google", "at": [-81.85454, 40.26759], "km": 0.3, "src": "openaddresses-oh", "county": "Coshocton"}
+{"q": "548 Lakeside Ave, Lorain", "cat": "address", "at": [-82.17015, 41.47279], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "2236 brookbank dr grove city oh 43123", "cat": "address-typed", "at": [-83.07674, 39.91077], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin"}
+{"q": "1102 E 17th Ave", "cat": "address-street-only", "at": [-82.97807, 40.0006], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin", "top": 5}
+{"q": "1256 Quilliams Road, Cleveland Heights, OH 44121, USA", "cat": "address-google", "at": [-81.54583, 41.526], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "2008 Van Wye St Se, Warren", "cat": "address", "at": [-80.79451, 41.21625], "km": 0.3, "src": "openaddresses-oh", "county": "Trumbull"}
+{"q": "11300 snider rd symmes township ham oh oh 45249", "cat": "address-typed", "at": [-84.33515, 39.26942], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "721 Easter Dr", "cat": "address-street-only", "at": [-84.33078, 39.5728], "km": 0.3, "src": "openaddresses-oh", "county": "Warren", "top": 5}
+{"q": "5774 Knob Creek Dr, Columbus, OH 43081, USA", "cat": "address-google", "at": [-82.86326, 40.08905], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin"}
+{"q": "13343 Hollo Oval, Strongsville", "cat": "address", "at": [-81.84679, 41.31638], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "3114 camelot dr oregon oh 43616", "cat": "address-typed", "at": [-83.47419, 41.64001], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas"}
+{"q": "1944 Deanwood Ave", "cat": "address-street-only", "at": [-84.15193, 39.74717], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery", "top": 5}
+{"q": "4990 Voyager Ct, Blue Ash Ham Oh, OH 45242, USA", "cat": "address-google", "at": [-84.39307, 39.24472], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "378 Willard Ave Se, Warren", "cat": "address", "at": [-80.78705, 41.23329], "km": 0.3, "src": "openaddresses-oh", "county": "Trumbull"}
+{"q": "3620 hemphill rd norton oh 44203", "cat": "address-typed", "at": [-81.65806, 41.0621], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "104 E Washington St", "cat": "address-street-only", "at": [-84.12475, 41.39146], "km": 0.3, "src": "openaddresses-oh", "county": "Henry", "top": 5}
+{"q": "15586 Remora Boulevard, Brook Park, OH 44142, USA", "cat": "address-google", "at": [-81.8068, 41.40573], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "2855 Sky Crossing Dr, Beavercreek", "cat": "address", "at": [-84.03675, 39.70672], "km": 0.3, "src": "openaddresses-oh", "county": "Greene"}
+{"q": "4080 welsh hills rd ne newark oh 43055", "cat": "address-typed", "at": [-82.46411, 40.11566], "km": 0.3, "src": "openaddresses-oh", "county": "Licking"}
+{"q": "55 Merz Blvd", "cat": "address-street-only", "at": [-81.61195, 41.1312], "km": 0.3, "src": "openaddresses-oh", "county": "Summit", "top": 5}
+{"q": "4981 Scothills Dr, Clayton, OH 45322, USA", "cat": "address-google", "at": [-84.30945, 39.84591], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "11266 Lockport Ct, Forest Park Ham Oh", "cat": "address", "at": [-84.53132, 39.2831], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "1495 englewood ct maineville oh 45039", "cat": "address-typed", "at": [-84.19172, 39.3189], "km": 0.3, "src": "openaddresses-oh", "county": "Warren"}
+{"q": "3282 W 23rd Place", "cat": "address-street-only", "at": [-81.69943, 41.46493], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "592 Kappler Rd, Heath, OH 43056, USA", "cat": "address-google", "at": [-82.44169, 40.03605], "km": 0.3, "src": "openaddresses-oh", "county": "Licking"}
+{"q": "3697 Hillside Av, Cincinnati Ham Oh", "cat": "address", "at": [-84.59509, 39.07985], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "284 woodlawn dr tipp city oh 45371", "cat": "address-typed", "at": [-84.20474, 39.98593], "km": 0.3, "src": "openaddresses-oh", "county": "Miami"}
+{"q": "3025 Fairfax Road", "cat": "address-street-only", "at": [-81.57129, 41.49291], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "530 Brandon Av, Milford Cle Oh, OH 45150, USA", "cat": "address-google", "at": [-84.28727, 39.18042], "km": 0.3, "src": "openaddresses-oh", "county": "Clermont"}
+{"q": "174 Scott Farms Blvd, Marysville", "cat": "address", "at": [-83.3654, 40.25918], "km": 0.3, "src": "openaddresses-oh", "county": "Union"}
+{"q": "10216 mitchells mill rd chardon oh 44024", "cat": "address-typed", "at": [-81.27557, 41.61272], "km": 0.3, "src": "openaddresses-oh", "county": "Geauga"}
+{"q": "346 Oak Hill Place", "cat": "address-street-only", "at": [-82.51735, 40.76818], "km": 0.3, "src": "openaddresses-oh", "county": "Richland", "top": 5}
+{"q": "1031/2 W North Broadway, Columbus, OH 43214, USA", "cat": "address-google", "at": [-83.01888, 40.03136], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin"}
+{"q": "4326 Ewing Ct, Powell", "cat": "address", "at": [-83.10118, 40.16001], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware"}
+{"q": "6301 lewis road olmsted township oh 44138", "cat": "address-typed", "at": [-81.89333, 41.40011], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "2209 Cramer Ave", "cat": "address-street-only", "at": [-81.44867, 41.05607], "km": 0.3, "src": "openaddresses-oh", "county": "Summit", "top": 5}
+{"q": "364 6th St, Campbell, OH 44405, USA", "cat": "address-google", "at": [-80.59903, 41.08376], "km": 0.3, "src": "openaddresses-oh", "county": "Mahoning"}
+{"q": "416 Ashford Dr, Westerville", "cat": "address", "at": [-82.89029, 40.13615], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware"}
+{"q": "27 lion hill cir cincinnati ham oh oh 45226", "cat": "address-typed", "at": [-84.43715, 39.12211], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "509 Sycamore Creek St", "cat": "address-street-only", "at": [-82.76654, 39.86286], "km": 0.3, "src": "openaddresses-oh", "county": "Fairfield", "top": 5}
+{"q": "9959 Schlottman Rd, Loveland, OH 45140, USA", "cat": "address-google", "at": [-84.2269, 39.28706], "km": 0.3, "src": "openaddresses-oh", "county": "Warren"}
+{"q": "21213 Hansen Road, Maple Heights", "cat": "address", "at": [-81.53061, 41.42365], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "1922 penrose avenue cleveland oh 44112", "cat": "address-typed", "at": [-81.59201, 41.51561], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "6310 Storer Avenue", "cat": "address-street-only", "at": [-81.72915, 41.4625], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "18317 Ash Drive, Strongsville, OH 44149, USA", "cat": "address-google", "at": [-81.84556, 41.28578], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "6037 Charlesgate Rd, Huber Heights", "cat": "address", "at": [-84.12567, 39.8805], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "3029 riviera lane westlake oh 44145", "cat": "address-typed", "at": [-81.96424, 41.44457], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "1821 E 90th Street", "cat": "address-street-only", "at": [-81.62265, 41.50808], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "702 Erie St, Grafton, OH 44044, USA", "cat": "address-google", "at": [-82.06044, 41.27705], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "312 Raven Ridge Rd, Columbus", "cat": "address", "at": [-82.99496, 39.87659], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin"}
+{"q": "128 butternut ln northfield center twp oh 44067", "cat": "address-typed", "at": [-81.53555, 41.32362], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "22878 State Route 161", "cat": "address-street-only", "at": [-83.46598, 40.11981], "km": 0.3, "src": "openaddresses-oh", "county": "Union", "top": 5}
+{"q": "2288 12th St Sw, Akron, OH 44314, USA", "cat": "address-google", "at": [-81.55657, 41.04126], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "18194 Tr 284, Coshocton", "cat": "address", "at": [-81.88638, 40.21923], "km": 0.3, "src": "openaddresses-oh", "county": "Coshocton"}
+{"q": "3154 fulmer rd lorain oh 44053", "cat": "address-typed", "at": [-82.22969, 41.44218], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "1030 Shelton Circle", "cat": "address-street-only", "at": [-81.67805, 41.28279], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "861 Scioto St, Urbana, OH 43078, USA", "cat": "address-google", "at": [-83.73176, 40.10664], "km": 0.3, "src": "openaddresses-oh", "county": "Champaign"}
+{"q": "2099 Warren Road, Lakewood", "cat": "address", "at": [-81.80006, 41.4745], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "5196 canyon rd se hebron oh 43025", "cat": "address-typed", "at": [-82.50854, 40.01549], "km": 0.3, "src": "openaddresses-oh", "county": "Licking"}
+{"q": "3004 Aqua Marine Blvd", "cat": "address-street-only", "at": [-82.06325, 41.49448], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain", "top": 5}
+{"q": "4543 Linnville Rd Se, Newark, OH 43056, USA", "cat": "address-google", "at": [-82.38878, 40.02133], "km": 0.3, "src": "openaddresses-oh", "county": "Licking"}
+{"q": "3019 Deep Water Ln, Maumee", "cat": "address", "at": [-83.73277, 41.58595], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas"}
+{"q": "80 5th st campbell oh 44405", "cat": "address-typed", "at": [-80.60022, 41.07627], "km": 0.3, "src": "openaddresses-oh", "county": "Mahoning"}
+{"q": "11901 Mortimer Avenue", "cat": "address-street-only", "at": [-81.77077, 41.44893], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "2469 Bristol Rd, Columbus, OH 43221, USA", "cat": "address-google", "at": [-83.08129, 40.02785], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin"}
+{"q": "1725 Hilltree Dr, Anderson Township Ham Oh", "cat": "address", "at": [-84.32058, 39.08237], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "7130 claybourne ave youngstown oh 44512", "cat": "address-typed", "at": [-80.66531, 41.02595], "km": 0.3, "src": "openaddresses-oh", "county": "Mahoning"}
+{"q": "1016 Ridge St", "cat": "address-street-only", "at": [-84.20203, 40.56037], "km": 0.3, "src": "openaddresses-oh", "county": "Auglaize", "top": 5}
+{"q": "3758 State Rte 345, New Lexington, OH 43764, USA", "cat": "address-google", "at": [-82.19271, 39.74296], "km": 0.3, "src": "openaddresses-oh", "county": "Perry"}
+{"q": "659 Stoney Ridge Lane, Richmond Heights", "cat": "address", "at": [-81.49996, 41.54307], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "253 warden ave elyria oh 44035", "cat": "address-typed", "at": [-82.12249, 41.38894], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "12871 Eastchester Rd Nw", "cat": "address-street-only", "at": [-82.76143, 39.92216], "km": 0.3, "src": "openaddresses-oh", "county": "Fairfield", "top": 5}
+{"q": "900 Bertha Ave, Akron, OH 44306, USA", "cat": "address-google", "at": [-81.49796, 41.05194], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "6186 Wild Oak Drive, North Olmsted", "cat": "address", "at": [-81.96589, 41.39781], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "6501 taylorsville rd huber heights oh 45424", "cat": "address-typed", "at": [-84.11952, 39.8621], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "235 College St", "cat": "address-street-only", "at": [-81.4375, 41.24993], "km": 0.3, "src": "openaddresses-oh", "county": "Summit", "top": 5}
+{"q": "117 Kennedy Park Dr Sw, Granville, OH 43023, USA", "cat": "address-google", "at": [-82.60903, 40.03107], "km": 0.3, "src": "openaddresses-oh", "county": "Licking"}
+{"q": "10442 Loch Arbour Ln, Colerain Township Ham Oh", "cat": "address", "at": [-84.59801, 39.26573], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "7240 lakeview drive parma oh 44129", "cat": "address-typed", "at": [-81.74255, 41.36913], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "4404 Kingfisher Ct", "cat": "address-street-only", "at": [-84.26233, 39.37191], "km": 0.3, "src": "openaddresses-oh", "county": "Warren", "top": 5}
+{"q": "5814 Swan Creek Dr, Toledo, OH 43614, USA", "cat": "address-google", "at": [-83.67995, 41.6015], "km": 0.3, "src": "openaddresses-oh", "county": "Lucas"}
+{"q": "7 Frank Ct, Elyria", "cat": "address", "at": [-82.0974, 41.36909], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "4241 st martins pl cheviot ham oh oh 45211", "cat": "address-typed", "at": [-84.62172, 39.15358], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "908 Carron Cir", "cat": "address-street-only", "at": [-82.76536, 39.90506], "km": 0.3, "src": "openaddresses-oh", "county": "Fairfield", "top": 5}
+{"q": "11416 Woodstock Avenue, Cleveland, OH 44104, USA", "cat": "address-google", "at": [-81.6043, 41.49034], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "5235 Fairfield Oval, Solon", "cat": "address", "at": [-81.45675, 41.41645], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "3363 alpine pl cheviot ham oh oh 45211", "cat": "address-typed", "at": [-84.60516, 39.16275], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "3619 King Edward Way", "cat": "address-street-only", "at": [-84.0672, 39.76482], "km": 0.3, "src": "openaddresses-oh", "county": "Greene", "top": 5}
+{"q": "12103 Parkhill Avenue, Cleveland, OH 44120, USA", "cat": "address-google", "at": [-81.59861, 41.4746], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "1941 Cabernet Way, Bellbrook", "cat": "address", "at": [-84.08024, 39.63961], "km": 0.3, "src": "openaddresses-oh", "county": "Greene"}
+{"q": "66 hilltop blvd canfield oh 44406", "cat": "address-typed", "at": [-80.75672, 41.03188], "km": 0.3, "src": "openaddresses-oh", "county": "Mahoning"}
+{"q": "525 W Maple St", "cat": "address-street-only", "at": [-83.90777, 41.21098], "km": 0.3, "src": "openaddresses-oh", "county": "Henry", "top": 5}
+{"q": "17173 Cr 7, Coshocton, OH 43812, USA", "cat": "address-google", "at": [-81.78891, 40.19618], "km": 0.3, "src": "openaddresses-oh", "county": "Coshocton"}
+{"q": "2760 E 6th Ave, Columbus", "cat": "address", "at": [-82.93036, 39.98608], "km": 0.3, "src": "openaddresses-oh", "county": "Franklin"}
+{"q": "1091 nome ave akron oh 44320", "cat": "address-typed", "at": [-81.57051, 41.07952], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "210 Garnsey St", "cat": "address-street-only", "at": [-84.24125, 40.13901], "km": 0.3, "src": "openaddresses-oh", "county": "Miami", "top": 5}
+{"q": "6839 West Ridge Rd, Lorain, OH 44053, USA", "cat": "address-google", "at": [-82.16431, 41.39989], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "5416 Roseland Mound, Norwood Ham Oh", "cat": "address", "at": [-84.44222, 39.17095], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "10715 bridlepath ln sharonville ham oh oh 45241", "cat": "address-typed", "at": [-84.3918, 39.25934], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton"}
+{"q": "5000 Barkwill Avenue", "cat": "address-street-only", "at": [-81.65632, 41.46679], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "2204 Oakdale Road, Apt DUPL, Cleveland Heights, OH 44118, USA", "cat": "address-google", "at": [-81.56801, 41.49959], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "1661 Ridgeview Ct, Lancaster", "cat": "address", "at": [-82.5591, 39.73936], "km": 0.3, "src": "openaddresses-oh", "county": "Fairfield"}
+{"q": "2484 bent grass dr beavercreek oh 45431", "cat": "address-typed", "at": [-84.02988, 39.76504], "km": 0.3, "src": "openaddresses-oh", "county": "Greene"}
+{"q": "2933 St Rt 97 Southeast", "cat": "address-street-only", "at": [-82.38519, 40.58979], "km": 0.3, "src": "openaddresses-oh", "county": "Richland", "top": 5}
+{"q": "349 E Florida Ave, Youngstown, OH 44507, USA", "cat": "address-google", "at": [-80.64795, 41.07008], "km": 0.3, "src": "openaddresses-oh", "county": "Mahoning"}
+{"q": "8949 Leatherleaf Dr, Columbia Station", "cat": "address", "at": [-81.88463, 41.34453], "km": 0.3, "src": "openaddresses-oh", "county": "Lorain"}
+{"q": "3547 w 65th street cleveland oh 44102", "cat": "address-typed", "at": [-81.73212, 41.45878], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "1554 Highland Ct", "cat": "address-street-only", "at": [-84.07557, 39.77868], "km": 0.3, "src": "openaddresses-oh", "county": "Greene", "top": 5}
+{"q": "604 Creed St, Struthers, OH 44471, USA", "cat": "address-google", "at": [-80.61365, 41.05064], "km": 0.3, "src": "openaddresses-oh", "county": "Mahoning"}
+{"q": "15601 Delaware Avenue, Lakewood", "cat": "address", "at": [-81.80645, 41.47105], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga"}
+{"q": "19045 munn rd auburn township oh 44023", "cat": "address-typed", "at": [-81.27902, 41.35161], "km": 0.3, "src": "openaddresses-oh", "county": "Geauga"}
+{"q": "9965 Capstan Dr", "cat": "address-street-only", "at": [-84.59835, 39.25476], "km": 0.3, "src": "openaddresses-oh", "county": "Hamilton", "top": 5}
+{"q": "111 E Sycamore St, Miamisburg, OH 45342, USA", "cat": "address-google", "at": [-84.28628, 39.6452], "km": 0.3, "src": "openaddresses-oh", "county": "Montgomery"}
+{"q": "115 Wall St, Tiffin", "cat": "address", "at": [-83.18921, 41.11809], "km": 0.3, "src": "openaddresses-oh", "county": "Seneca"}
+{"q": "1054 nashville dr columbus oh 43240", "cat": "address-typed", "at": [-82.98808, 40.139], "km": 0.3, "src": "openaddresses-oh", "county": "Delaware"}
+{"q": "2948 Fairmount Boulevard", "cat": "address-street-only", "at": [-81.57421, 41.48856], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}
+{"q": "12 Benjamin Way, N/A, Tallmadge, OH 44278, USA", "cat": "address-google", "at": [-81.3939, 41.10466], "km": 0.3, "src": "openaddresses-oh", "county": "Summit"}
+{"q": "1386 Parkman Pl, Beavercreek", "cat": "address", "at": [-84.02288, 39.72836], "km": 0.3, "src": "openaddresses-oh", "county": "Greene"}
+{"q": "248 timberland view dr newark oh 43055", "cat": "address-typed", "at": [-82.49452, 40.04817], "km": 0.3, "src": "openaddresses-oh", "county": "Licking"}
+{"q": "7980 Ironwood Circle", "cat": "address-street-only", "at": [-81.74515, 41.35429], "km": 0.3, "src": "openaddresses-oh", "county": "Cuyahoga", "top": 5}

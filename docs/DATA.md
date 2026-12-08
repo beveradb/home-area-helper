@@ -707,6 +707,39 @@ wholly inside. Bounds: `[-125.1, 32.23, -113.5, 42.54]`. Home outline: `make_hom
 needed); walkability 17 MB; zones 10 MB. Roads 6 min, walkability 7, geocode 13; 9.0 GB at the
 peak. The OpenAddresses merge takes 4 minutes and 9 GB.
 
+## The other US states (`us-xx`, from 2026-12-08)
+
+Every state after the first five is built the same way, from a module scaffolded by
+`scripts/make_us_state.py` (`docs/ADDING-A-REGION.md`, "Adding another US state"):
+
+- **Extent:** the state plus 30 miles, less other countries' land, as a ring from
+  `scripts/make_area.py` (Washington's cut back by hand round Vancouver, British Columbia;
+  Colorado's is its margin's rectangle). Extracts: every state with 50 km² or more inside the
+  margin, all cut the same day (2026-12-07), plus the file of every state's boundary
+  (`DATA-SOURCES.md`, "Geofabrik state extracts").
+- **Neighbourhood measure:** the same "Economic hardship" index from the Census's ACS, ranked
+  within the state.
+- **Address points:** OpenAddresses' sources for the state (`DATA-SOURCES.md`, "OpenAddresses,
+  state by state"; every source in `OPENADDRESSES-US.md`), two counties or ZIP codes held out.
+- **Public transport:** every active Mobility Database feed whose box touches the state's, and
+  Flix's; timetables for Tuesday 2026-12-15.
+- **Homes:** the listings service (Redfin, Realtor.com, RentCast), and Redfin's box links.
+- **Basemap:** z13 for every state (the largest file is Florida's, 352 MB).
+
+Built on 2026-12-08 on the Mac while three or four other builds ran: Vermont took 4 minutes alone,
+Florida 31 minutes in company. What each published state holds:
+
+<!-- states-table:start (pipeline numbers; regenerated as states are published) -->
+| State | Extracts merged | Address points in the index (held out) | Held out | Block groups | Timetable connections (07:00–09:00) | Size | First result right (all / addresses) |
+|---|---|---|---|---|---|---|---|
+| Connecticut (`us-ct`) | 5 | 1,312,733 (93,849) | Northeastern Connecticut, Northwest Hills | 2,693 | 483,394 | 614.12 MB | 92% / 93% |
+| Delaware (`us-de`) | 4 | 540,870 (9,712) | 19943, 19944 (ZIP codes) | 694 | 143,311 | 261.96 MB | 89% / 87% |
+| Vermont (`us-vt`) | 5 | 310,414 (33,659) | Essex, Franklin | 540 | 62,935 | 242.05 MB | 96% / 95% |
+<!-- states-table:end -->
+
+Not measured for these states: driving times (no reference isochrones), public transport against
+TravelTime (the key's month was spent, `ACCURACY.md`).
+
 ## Netherlands (`nl`)
 
 The first country after Great Britain, and the first metric, non-English region

@@ -18,6 +18,7 @@ the data. See `docs/handoff/2026-12-02-testing-handoff.md`.
 | us-nc | Census ZIP Code Tabulation Area gazetteer | public domain |
 | us-tx | StratMap Address Points (TxGIO), Texas's statewide address points, **McLennan and Milam counties only** | CC0 1.0 |
 | us-tx | Census place gazetteer; Census ZCTA gazetteer | public domain |
+| every other US state (`us-fl`, `us-pa`, …, from 2026-12-08) | OpenAddresses' sources for the state (`docs/OPENADDRESSES-US.md`), **only the two counties or ZIP codes the state's module holds out** (`pipeline/hah/regions/us_<st>.py`); Census place gazetteer; Census ZCTA gazetteer | per source; public domain |
 | nl | BAG (Kadaster via PDOK), **Deventer and Westerwolde only**: addresses in five shapes; the BAG's woonplaatsen (places) | CC0 1.0 |
 | nl | Postcodes from the built index (weak: it is the index) | CC0 1.0 |
 
@@ -46,6 +47,14 @@ missing data.
 are now in the index, so it isn't scored nightly; score it by hand to compare builds
 (`HAH_CORPUS_DIR=$PWD/corpus/search/reference …`). Don't hold out a different county without
 re-drawing the corpus (`make_search_corpus.py us-sc` reads the hold-out from the region).
+
+**The other US states (2026-12-08)** follow the same rule by one builder
+(`make_search_corpus.py us-<st>`): 600 addresses from the state's two held-out counties, 40 ZIP
+codes, and 80 incorporated places and 40 census-designated places each bare and with the state.
+A state with few counties holds out two ZIP codes. Where a state's register has no towns or ZIP
+codes (New Hampshire, Montana) every address case is a number and a street alone, judged on the
+first five. A house number of only zeros ("0 Colby Rd", a parcel with no house) is never a case.
+Floors are two points under what each state's first build scored.
 
 ## Run it
 

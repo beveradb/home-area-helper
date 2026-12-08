@@ -11,6 +11,7 @@ import type { RegionManifest, RegionsIndex } from "@homearea/engine";
 import { beforeAll, describe, expect, test, vi } from "vitest";
 import { geocoderFor, type PlaceResult } from "./geocode";
 
+import { STATE_CASES } from "./search.states";
 const DATA = process.env.HAH_DATA_URL;
 
 // Each case fetches several files from the data host. The default 5 s was enough until one slow
@@ -346,6 +347,9 @@ const CASES: Record<string, Case[]> = {
     { q: "3511", expect: { label: "3511", kind: "postcode" }, near: [5.115, 52.092], km: 2 },
   ],
 };
+
+// the states added on 2026-12-08: the same few searches for each (search.states.ts)
+for (const [id, cases] of Object.entries(STATE_CASES)) CASES[id] = [...(CASES[id] ?? []), ...cases];
 
 const km = (a: [number, number], b: [number, number]) =>
   Math.hypot((a[0] - b[0]) * 111.32 * Math.cos((a[1] * Math.PI) / 180), (a[1] - b[1]) * 110.57);

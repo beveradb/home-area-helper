@@ -1,0 +1,880 @@
+{"q": "73 High Street, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.7887, 42.22212], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "5021 Bristol Avenue, Klamath Falls", "cat": "address", "at": [-121.72737, 42.18975], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2319 union avenue klamath falls or 97601", "cat": "address-typed", "at": [-121.76115, 42.21529], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2225 Kimberly Drive", "cat": "address-street-only", "at": [-121.70027, 42.20758], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "4845 Clinton Avenue, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.72892, 42.19078], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "540 Division Street, Klamath Falls", "cat": "address", "at": [-121.76212, 42.22417], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2419 reclamation avenue klamath falls or 97601", "cat": "address-typed", "at": [-121.75955, 42.21971], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2504 Yonna Street", "cat": "address-street-only", "at": [-121.8089, 42.24405], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "22608 Skeen Ranch Road, Sprague River, OR 97639, USA", "cat": "address-google", "at": [-121.51859, 42.45319], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "4314 Memorie Lane, Klamath Falls", "cat": "address", "at": [-121.73595, 42.18825], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2740 front street malin or 97632", "cat": "address-typed", "at": [-121.40096, 42.01184], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "149307 Viola Circle", "cat": "address-street-only", "at": [-121.59885, 43.57742], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "4413 Selma Street, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.7362, 42.17685], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "503 Roosevelt Street, Klamath Falls", "cat": "address", "at": [-121.79039, 42.22845], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "42121 outpost road chiloquin or 97624", "cat": "address-typed", "at": [-121.76777, 42.60717], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "3322 Laverne Avenue", "cat": "address-street-only", "at": [-121.74813, 42.19163], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "804 North 6th Street, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.78913, 42.22824], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2359 Wantland Avenue, Klamath Falls", "cat": "address", "at": [-121.76032, 42.21882], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "358 mazama village drive crater lake or 97604", "cat": "address-typed", "at": [-122.164, 42.86796], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "17115 Cougar Ridge Road", "cat": "address-street-only", "at": [-121.89045, 42.07047], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "1336 Worden Avenue, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.78551, 42.23272], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "61556 Highway 140 B East, Bly", "cat": "address", "at": [-121.04025, 42.39689], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "130 martin street klamath falls or 97601", "cat": "address-typed", "at": [-121.77031, 42.22787], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "16935 Highway 66", "cat": "address-street-only", "at": [-121.94793, 42.12435], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "2021 Eberlein Avenue, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.76637, 42.21791], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "38965 Chiloquin Ridge Road, Chiloquin", "cat": "address", "at": [-121.84319, 42.5788], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "18321 sugar pine court crescent or 97733", "cat": "address-typed", "at": [-121.92318, 43.50267], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "3737 Bisbee Street", "cat": "address-street-only", "at": [-121.74435, 42.19248], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "47174 Gerber Road, Bonanza, OR 97623, USA", "cat": "address-google", "at": [-121.20765, 42.14536], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "3511 Evergreen Drive, Klamath Falls", "cat": "address", "at": [-121.66195, 42.19649], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "4332 meadows drive klamath falls or 97603", "cat": "address-typed", "at": [-121.73051, 42.18683], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "8080 Matney Way", "cat": "address-street-only", "at": [-121.68652, 42.07677], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "1701 Carlson Drive, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.70864, 42.21355], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "33865 Sundance Drive, Chiloquin", "cat": "address", "at": [-121.91773, 42.52997], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "5557 villa drive klamath falls or 97603", "cat": "address-typed", "at": [-121.71804, 42.18803], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1 Mazama Village Drive", "cat": "address-street-only", "at": [-122.16258, 42.8667], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "3511 Quarry Street, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.79698, 42.2527], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1829 Burgdorf Road, Bonanza", "cat": "address", "at": [-121.4599, 42.21145], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "27410 west odell road crescent or 97733", "cat": "address-typed", "at": [-122.05131, 43.58572], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "8605 Eden Court", "cat": "address-street-only", "at": [-121.85861, 42.16125], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "3806 Clinton Avenue, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.74238, 42.19019], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "4421 El Cerrito Way, Klamath Falls", "cat": "address", "at": [-121.70435, 42.18646], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1726 johnson avenue klamath falls or 97601", "cat": "address-typed", "at": [-121.78139, 42.23659], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "36187 Stastny Road", "cat": "address-street-only", "at": [-121.34449, 42.00991], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "5747 Bartlett Avenue, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.7169, 42.18208], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "123977 Surveyor Road, Crescent", "cat": "address", "at": [-121.8269, 43.34847], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1425 mitchell street klamath falls or 97601", "cat": "address-typed", "at": [-121.75977, 42.21625], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "32767 Drews Road", "cat": "address-street-only", "at": [-121.39241, 42.47214], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "5040 Bryant Avenue, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.72676, 42.21057], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "406 Telephone Flat Road, Chiloquin", "cat": "address", "at": [-121.87597, 42.50814], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1951 erie street klamath falls or 97601", "cat": "address-typed", "at": [-121.77064, 42.23184], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "5504 Upland Drive", "cat": "address-street-only", "at": [-121.71993, 42.227], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "205 Lewis Street, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.79225, 42.2172], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2301 Orchard Avenue, Klamath Falls", "cat": "address", "at": [-121.76174, 42.22408], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "3823 el cerrito way klamath falls or 97603", "cat": "address-typed", "at": [-121.70447, 42.19099], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "147123 Gracies Road", "cat": "address-street-only", "at": [-121.59192, 43.55738], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "3624 Orindale Road, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.82123, 42.18927], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "4819 Villa Drive, Klamath Falls", "cat": "address", "at": [-121.72895, 42.18804], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "937 washington street klamath falls or 97601", "cat": "address-typed", "at": [-121.78278, 42.229], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "4667 Haskins Road", "cat": "address-street-only", "at": [-121.45258, 42.26453], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "5205 South Etna Street, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.73414, 42.17877], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "27100 Jelinek Road, Malin", "cat": "address", "at": [-121.45783, 42.02355], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "5101 glenwood drive klamath falls or 97603", "cat": "address-typed", "at": [-121.72809, 42.17938], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "7413 Hager Way", "cat": "address-street-only", "at": [-121.69886, 42.19177], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "780 Rainbow Park Drive, Chiloquin, OR 97624, USA", "cat": "address-google", "at": [-121.8705, 42.60645], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1764 Wilson Cemetery Road, Chiloquin", "cat": "address", "at": [-121.90591, 42.53471], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "7704 highway 66 klamath falls or 97601", "cat": "address-typed", "at": [-121.84561, 42.16792], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "22610 Schaupp Road", "cat": "address-street-only", "at": [-121.52199, 42.12702], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "61534 Walker Street, Bly, OR 97622, USA", "cat": "address-google", "at": [-121.04074, 42.39492], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "5727 Ferndale Place, Klamath Falls", "cat": "address", "at": [-121.71638, 42.18453], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "3220 barry avenue klamath falls or 97603", "cat": "address-typed", "at": [-121.75005, 42.18509], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2127 Cable Street", "cat": "address-street-only", "at": [-121.78919, 42.20334], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "100758 Dalles Street, Chemult, OR 97731, USA", "cat": "address-google", "at": [-121.80252, 43.13849], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "52401 Hessig Street, Fort Klamath", "cat": "address", "at": [-121.99208, 42.70017], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1830 alisa lane klamath falls or 97601", "cat": "address-typed", "at": [-121.75699, 42.24423], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "42276 German Brown Lane", "cat": "address-street-only", "at": [-121.87408, 42.60948], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "36358 Modoc Point Road, Chiloquin, OR 97624, USA", "cat": "address-google", "at": [-121.92966, 42.55399], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "123517 Paunina Street, Crescent", "cat": "address", "at": [-121.83199, 43.3434], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2025 california avenue klamath falls or 97601", "cat": "address-typed", "at": [-121.80027, 42.23843], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "631 Commercial Street", "cat": "address-street-only", "at": [-121.77645, 42.22299], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "5121 Larch Lane, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.82223, 42.21408], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "4611 Cross Road, Klamath Falls", "cat": "address", "at": [-121.732, 42.11215], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "4726 sturdivant avenue klamath falls or 97603", "cat": "address-typed", "at": [-121.73091, 42.1848], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "7951 Kings Way", "cat": "address-street-only", "at": [-121.69306, 42.17926], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "5811 Southgate Drive, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.71681, 42.19177], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "801 Jefferson Street, Klamath Falls", "cat": "address", "at": [-121.78472, 42.22852], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1407 arthur street klamath falls or 97603", "cat": "address-typed", "at": [-121.74857, 42.21634], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "21840 Gray Wolf Lane", "cat": "address-street-only", "at": [-121.52472, 42.51704], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "13798 East Langell Valley Road, Bonanza, OR 97623, USA", "cat": "address-google", "at": [-121.22418, 42.10122], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "15426 Green Wing Loop, Keno", "cat": "address", "at": [-121.9306, 42.12173], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "32848 river bend road chiloquin or 97624", "cat": "address-typed", "at": [-121.91464, 42.52207], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "11835 Ramirez Road", "cat": "address-street-only", "at": [-121.64338, 42.19616], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "4623 Altamont Drive, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.74672, 42.18461], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1532 Wilford Avenue, Klamath Falls", "cat": "address", "at": [-121.78474, 42.23475], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "538 lincoln street klamath falls or 97601", "cat": "address-typed", "at": [-121.78686, 42.22708], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1612 Austin Street", "cat": "address-street-only", "at": [-121.75138, 42.21475], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "15726 Chukkar Drive, Chiloquin, OR 97624, USA", "cat": "address-google", "at": [-121.59946, 42.53484], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "17209 Freight Road Lane, Klamath Falls", "cat": "address", "at": [-121.95079, 42.14418], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "3242 shasta way klamath falls or 97603", "cat": "address-typed", "at": [-121.74899, 42.21362], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "20111 North Poe Valley Road", "cat": "address-street-only", "at": [-121.54587, 42.17489], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "12341 Lupine Lane, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.63653, 42.19602], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "36055 Agency Lake Loop, Chiloquin", "cat": "address", "at": [-121.9246, 42.55117], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "3023 cortez street klamath falls or 97601", "cat": "address-typed", "at": [-121.80791, 42.19431], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2215 Eberlein Avenue", "cat": "address-street-only", "at": [-121.76295, 42.21792], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "303 North Main Street, Merrill, OR 97633, USA", "cat": "address-google", "at": [-121.59983, 42.02604], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "11629 Merganser Road, Klamath Falls", "cat": "address", "at": [-121.88845, 42.28806], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "302 mccourt street klamath falls or 97601", "cat": "address-typed", "at": [-121.8017, 42.2474], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "5329 Shalynn Court", "cat": "address-street-only", "at": [-121.72335, 42.22106], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "39333 Modoc Point Road, Chiloquin, OR 97624, USA", "cat": "address-google", "at": [-121.9271, 42.58145], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "4522 Douglas Avenue, Klamath Falls", "cat": "address", "at": [-121.8142, 42.18979], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "4518 coopers hawk road klamath falls or 97601", "cat": "address-typed", "at": [-121.86885, 42.26911], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2035 Portland Street", "cat": "address-street-only", "at": [-121.77176, 42.23698], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "422 North 6th Street, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.78592, 42.2265], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "6215 Dipper Road, Klamath Falls", "cat": "address", "at": [-121.87281, 42.2802], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "3131 bisbee street klamath falls or 97603", "cat": "address-typed", "at": [-121.74437, 42.19776], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "5481 Kellal Lane", "cat": "address-street-only", "at": [-121.72174, 42.17536], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "2700 Front Street, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.81457, 42.24488], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "40158 Nine Mile Road, Chiloquin", "cat": "address", "at": [-121.71863, 42.58946], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "415 yahooskin street chiloquin or 97624", "cat": "address-typed", "at": [-121.86712, 42.57957], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "7450 Boyd Place", "cat": "address-street-only", "at": [-121.70089, 42.18204], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "1834 Benson Avenue, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.778, 42.24351], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "3207 Raymond Street, Klamath Falls", "cat": "address", "at": [-121.71362, 42.19738], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "325 north 3rd street klamath falls or 97601", "cat": "address-typed", "at": [-121.78697, 42.22418], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "39150 9 Mile Road", "cat": "address-street-only", "at": [-121.72338, 42.58298], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "212 North Jefferson Street, Merrill, OR 97633, USA", "cat": "address-google", "at": [-121.60298, 42.02532], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "140123 Pine Creek Loop, Crescent", "cat": "address", "at": [-121.9264, 43.49073], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "398 hillside avenue klamath falls or 97601", "cat": "address-typed", "at": [-121.76785, 42.23183], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "5080 Laurelwood Drive", "cat": "address-street-only", "at": [-121.72884, 42.17689], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "1917 Watson Street, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.70287, 42.21202], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "146621 Junos Road, Gilchrist", "cat": "address", "at": [-121.59078, 43.5526], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "135140 riverview street crescent or 97733", "cat": "address-typed", "at": [-121.7127, 43.44969], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "4238 Bartlett Avenue", "cat": "address-street-only", "at": [-121.73656, 42.18271], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "17070 Sprague River Road, Chiloquin, OR 97624, USA", "cat": "address-google", "at": [-121.58312, 42.51759], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "42846 Walnut Street, Beatty", "cat": "address", "at": [-121.26875, 42.4406], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "11834 centurion court klamath falls or 97603", "cat": "address-typed", "at": [-121.64353, 42.1978], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2124 Arthur Street", "cat": "address-street-only", "at": [-121.74959, 42.2088], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "5143 Chestnut Lane, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.82351, 42.21513], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "824 Grant Street, Klamath Falls", "cat": "address", "at": [-121.78565, 42.22952], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "109540 highway 97 north chemult or 97731", "cat": "address-typed", "at": [-121.78401, 43.21716], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "4313 La Habra Way", "cat": "address-street-only", "at": [-121.70817, 42.187], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "4856 Clinton Avenue, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.7301, 42.18984], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "33206 Witam Bluff Drive, Chiloquin", "cat": "address", "at": [-121.91175, 42.52568], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "136857 highway 97 north crescent or 97733", "cat": "address-typed", "at": [-121.69382, 43.46386], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1040 Adams Street", "cat": "address-street-only", "at": [-121.7687, 42.21951], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "4602 Sturdivant Avenue, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.73274, 42.1848], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "6110 Harlan Drive, Klamath Falls", "cat": "address", "at": [-121.71515, 42.18805], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "4020 sturdivant avenue klamath falls or 97603", "cat": "address-typed", "at": [-121.73842, 42.18501], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "240 Skyridge Drive", "cat": "address-street-only", "at": [-121.7187, 42.2313], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "1100 McClellan Drive, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.7109, 42.2191], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "26627 Forest Park Lane, Klamath Falls", "cat": "address", "at": [-122.10501, 42.4689], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "31639 price street bonanza or 97623", "cat": "address-typed", "at": [-121.40575, 42.19802], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1114 Main Street", "cat": "address-street-only", "at": [-121.77844, 42.22764], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "5641 South 6th Street, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.71945, 42.2069], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "4535 Bellm Drive, Klamath Falls", "cat": "address", "at": [-121.70529, 42.18406], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1955 lukes road la pine or 97739", "cat": "address-typed", "at": [-121.60243, 43.57626], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "3410 Holbrook Street", "cat": "address-street-only", "at": [-121.922, 42.19051], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "527 Nosler Street, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.80483, 42.24708], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "8990 Highway 97 South, Klamath Falls", "cat": "address", "at": [-121.80984, 42.14516], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "5337 knightwood drive klamath falls or 97603", "cat": "address-typed", "at": [-121.72671, 42.17651], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "15260 South Poe Valley Road", "cat": "address-street-only", "at": [-121.60111, 42.16845], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "18924 Clear Spring Way, Crescent, OR 97733, USA", "cat": "address-google", "at": [-121.93099, 43.51046], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "423 Nosler Street, Klamath Falls", "cat": "address", "at": [-121.8034, 42.24708], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2541 gettle street klamath falls or 97603", "cat": "address-typed", "at": [-121.73228, 42.20366], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2324 Linda Vista Drive", "cat": "address-street-only", "at": [-121.7653, 42.23547], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "2335 California Avenue, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.80553, 42.24189], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "314 South Lalakes Avenue, Chiloquin", "cat": "address", "at": [-121.8704, 42.57634], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "416 crescent cut-off road crescent or 97733", "cat": "address-typed", "at": [-121.70204, 43.46268], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "10448 Wright Avenue", "cat": "address-street-only", "at": [-121.75529, 42.12903], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "2020 Darrow Avenue, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.76642, 42.22092], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "33546 Metatte Lane, Chiloquin", "cat": "address", "at": [-121.91172, 42.52833], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "20740 keno worden road klamath falls or 97603", "cat": "address-typed", "at": [-121.89725, 42.04406], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "811 Quail Point Drive", "cat": "address-street-only", "at": [-121.80925, 42.24285], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "2134 Laurel Street, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.79059, 42.20121], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "4220 Pepperwood Drive, Klamath Falls", "cat": "address", "at": [-121.73158, 42.18608], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2059 lakeshore drive klamath falls or 97601", "cat": "address-typed", "at": [-121.83877, 42.24186], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2851 Clear Sky Drive", "cat": "address-street-only", "at": [-121.68984, 42.20059], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "4518 Bisbee Street, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.74533, 42.18492], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "5341 Bryant Avenue, Klamath Falls", "cat": "address", "at": [-121.72307, 42.21127], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "6507 henley road klamath falls or 97603", "cat": "address-typed", "at": [-121.70932, 42.15267], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2112 Kimberly Drive", "cat": "address-street-only", "at": [-121.70277, 42.20968], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "145 North Willow Street, Merrill, OR 97633, USA", "cat": "address-google", "at": [-121.5919, 42.025], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "3015 Homedale Road, Klamath Falls", "cat": "address", "at": [-121.72234, 42.19899], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "21942 thunderbird lane chiloquin or 97624", "cat": "address-typed", "at": [-121.52397, 42.51128], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "11948 Ramirez Road", "cat": "address-street-only", "at": [-121.64164, 42.19499], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "1609 Martin Street, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.76325, 42.21478], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1089 Paper Birch Way, Klamath Falls", "cat": "address", "at": [-121.83106, 42.22252], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "515 delta street klamath falls or 97601", "cat": "address-typed", "at": [-121.79132, 42.23512], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "151 South Second Avenue", "cat": "address-street-only", "at": [-121.8621, 42.57532], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "2521 Washington Street, Malin, OR 97632, USA", "cat": "address-google", "at": [-121.4064, 42.01705], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1900 Burns Street, Klamath Falls", "cat": "address", "at": [-121.74711, 42.21067], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "8840 arant road klamath falls or 97603", "cat": "address-typed", "at": [-121.67837, 42.19815], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "149289 Mabel Drive", "cat": "address-street-only", "at": [-121.5965, 43.57596], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "3414 Hilyard Avenue, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.74699, 42.19895], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "120 Mississippi Drive, Gilchrist", "cat": "address", "at": [-121.68651, 43.47964], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "219 steel circle loop crater lake or 97604", "cat": "address-typed", "at": [-122.13556, 42.8937], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "5020 Sturdivant Avenue", "cat": "address-street-only", "at": [-121.72706, 42.18492], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "5130 Bryant Avenue, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.72547, 42.21056], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1842 Esplanade Avenue, Klamath Falls", "cat": "address", "at": [-121.77371, 42.23282], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "3829 el cerrito way klamath falls or 97603", "cat": "address-typed", "at": [-121.70447, 42.19075], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "10764 Preddy Avenue", "cat": "address-street-only", "at": [-121.75189, 42.12778], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "120 South Rogers Street, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.79327, 42.21784], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "56406 Hicks Road, Bonanza", "cat": "address", "at": [-121.10299, 42.55222], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "833 west chocktoot street chiloquin or 97624", "cat": "address-typed", "at": [-121.87222, 42.58188], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2737 Altamont Drive", "cat": "address-street-only", "at": [-121.74678, 42.20221], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "920 Applewood Street, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.75568, 42.22076], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "5165 Lyptus Lane, Klamath Falls", "cat": "address", "at": [-121.82427, 42.2156], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "6177 reeder road klamath falls or 97603", "cat": "address-typed", "at": [-121.67784, 42.17044], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "13391 Mann Road", "cat": "address-street-only", "at": [-121.75931, 42.10352], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "138308 Michigan Avenue, Gilchrist, OR 97737, USA", "cat": "address-google", "at": [-121.68707, 43.478], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "30601 Stateline Road, Malin", "cat": "address", "at": [-121.41825, 42.00345], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "132 west 2nd street merrill or 97633", "cat": "address-typed", "at": [-121.60103, 42.02601], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "6214 Bryant Avenue", "cat": "address-street-only", "at": [-121.71267, 42.21104], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "125 North Eldorado Avenue, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.77192, 42.22898], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "3721 Christine Lane, Klamath Falls", "cat": "address", "at": [-121.63977, 42.19256], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "904 kane street klamath falls or 97603", "cat": "address-typed", "at": [-121.72559, 42.221], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "5530 Villa Drive", "cat": "address-street-only", "at": [-121.71876, 42.18756], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "7822 Big Buck Lane, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.93701, 42.15484], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "5035 Shasta Way, Klamath Falls", "cat": "address", "at": [-121.72677, 42.21411], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "152120 long prairie drive la pine or 97739", "cat": "address-typed", "at": [-121.51676, 43.60381], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "4678 Cross Road", "cat": "address-street-only", "at": [-121.72934, 42.10862], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "3525 Quarry Street, Unit B, Dairy, OR 97625, USA", "cat": "address-google", "at": [-121.52467, 42.43692], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1961 Painter Street, Klamath Falls", "cat": "address", "at": [-121.77631, 42.24101], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2326 hope street klamath falls or 97603", "cat": "address-typed", "at": [-121.73052, 42.206], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "211 West 2nd Street", "cat": "address-street-only", "at": [-121.60177, 42.02556], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "2521 White Avenue, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.75821, 42.21708], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "8971 Split Rail Road, La Pine", "cat": "address", "at": [-121.51241, 43.54924], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "5305 south 6th street klamath falls or 97603", "cat": "address-typed", "at": [-121.72389, 42.20689], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1900 Lancaster Avenue", "cat": "address-street-only", "at": [-121.78347, 42.23813], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "5081 Laurelwood Drive, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.72886, 42.17736], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2810 Vale Road, Klamath Falls", "cat": "address", "at": [-121.68369, 42.1992], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "32831 laura lane chiloquin or 97624", "cat": "address-typed", "at": [-121.59459, 42.52252], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "4923 Summers Lane", "cat": "address-street-only", "at": [-121.73696, 42.18162], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "3680 Highway 97 North, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.7985, 42.25402], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "148735 Ahern Drive, La Pine", "cat": "address", "at": [-121.58714, 43.57167], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "21741 campbell road bonanza or 97623", "cat": "address-typed", "at": [-121.02688, 42.45244], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "5711 Lawanda Drive", "cat": "address-street-only", "at": [-121.84456, 42.17124], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "1709 Burns Street, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.74629, 42.21345], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "24335 Modoc Point Road, Chiloquin", "cat": "address", "at": [-121.86881, 42.44511], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "144722 birchwood road la pine or 97739", "cat": "address-typed", "at": [-121.4844, 43.53595], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1416 Dayton Street", "cat": "address-street-only", "at": [-121.74198, 42.21648], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "151736 Hackamore Lane, La Pine, OR 97739, USA", "cat": "address-google", "at": [-121.60419, 43.60138], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "5331 Villa Drive, Klamath Falls", "cat": "address", "at": [-121.72391, 42.18807], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "73345 sun mountain road chiloquin or 97624", "cat": "address-typed", "at": [-121.88448, 42.89021], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1515 Ivory Street", "cat": "address-street-only", "at": [-121.72901, 42.21586], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "7344 Ruth Drive, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.70192, 42.18173], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "946 Bailey Mountain Road, Klamath Falls", "cat": "address", "at": [-121.83622, 42.22983], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2154 wantland avenue klamath falls or 97601", "cat": "address-typed", "at": [-121.76392, 42.2183], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "11443 Buesing Road", "cat": "address-street-only", "at": [-121.6422, 42.04434], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "12817 Highway 66, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.90146, 42.1377], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1514 West Ridge Drive, Klamath Falls", "cat": "address", "at": [-121.82364, 42.2137], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "409 east ash street chiloquin or 97624", "cat": "address-typed", "at": [-121.8618, 42.57275], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "3930 Shasta Way", "cat": "address-street-only", "at": [-121.74075, 42.21356], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "6949 Highway 66, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.83892, 42.17465], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1240 Hilton Drive, Klamath Falls", "cat": "address", "at": [-121.70719, 42.21796], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "5728 pinnacle place klamath falls or 97603", "cat": "address-typed", "at": [-121.71618, 42.18322], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1207 California Avenue", "cat": "address-street-only", "at": [-121.79273, 42.2307], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "1430 Lakeview Avenue, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.79091, 42.23351], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "23030 Yellow Jacket Springs Road, Chiloquin", "cat": "address", "at": [-121.27725, 42.43115], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2218 modoc street klamath falls or 97601", "cat": "address-typed", "at": [-121.79295, 42.24107], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1518 Hope Street", "cat": "address-street-only", "at": [-121.73163, 42.21572], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "176 Dahlia Street, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.78422, 42.24534], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "150154 Midstate Road, La Pine", "cat": "address", "at": [-121.537, 43.58453], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "24520 modoc point road chiloquin or 97624", "cat": "address-typed", "at": [-121.86981, 42.44685], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2885 Kane Street", "cat": "address-street-only", "at": [-121.72494, 42.20008], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "3137 Cannon Avenue, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.75017, 42.20452], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2540 Eberlein Avenue, Klamath Falls", "cat": "address", "at": [-121.75771, 42.21747], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "5252 gatewood drive klamath falls or 97603", "cat": "address-typed", "at": [-121.72508, 42.1773], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "2506 Patterson Street", "cat": "address-street-only", "at": [-121.71375, 42.20443], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "41918 Green Forest Drive, Chiloquin, OR 97624, USA", "cat": "address-google", "at": [-121.76103, 42.60507], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "7561 Balsam Drive, Klamath Falls", "cat": "address", "at": [-121.84158, 42.19346], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1870 iron wheel court la pine or 97739", "cat": "address-typed", "at": [-121.58874, 43.61162], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1 Mazama Village Drive", "cat": "address-street-only", "at": [-122.161, 42.86331], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "13751 Hill Road, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.65712, 42.10103], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "7691 Harpold Road, Bonanza", "cat": "address", "at": [-121.45347, 42.15629], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "50899 hackler road fort klamath or 97626", "cat": "address-typed", "at": [-122.02793, 42.68469], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "19777 Highway 97 South", "cat": "address-street-only", "at": [-121.8657, 42.04585], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "11810 Merganser Road, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-121.89102, 42.28901], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "3118 Washburn Way, Klamath Falls", "cat": "address", "at": [-121.75813, 42.19845], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "7824 east langell valley road bonanza or 97623", "cat": "address-typed", "at": [-121.3177, 42.1553], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1141 Carlson Drive", "cat": "address-street-only", "at": [-121.71151, 42.2186], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "33433 Metatte Lane, Chiloquin, OR 97624, USA", "cat": "address-google", "at": [-121.91031, 42.5276], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "11726 Ramirez Road, Klamath Falls", "cat": "address", "at": [-121.64417, 42.1953], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "4124 round lake road klamath falls or 97601", "cat": "address-typed", "at": [-121.91323, 42.18439], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "6340 Wyatt Lane", "cat": "address-street-only", "at": [-121.88591, 42.16354], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "3619 Cannon Avenue, Klamath Falls, OR 97603, USA", "cat": "address-google", "at": [-121.74455, 42.20493], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1240 Carlson Drive, Klamath Falls", "cat": "address", "at": [-121.71211, 42.218], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "218 west chocktoot street chiloquin or 97624", "cat": "address-typed", "at": [-121.8652, 42.57709], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "7964 Prairie Dog Drive", "cat": "address-street-only", "at": [-121.4147, 42.29569], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "1636 Blue Pool Way, Chiloquin, OR 97624, USA", "cat": "address-google", "at": [-121.90433, 42.53157], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "31830 Highway 70, Bonanza", "cat": "address", "at": [-121.40338, 42.19813], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "47329 glendale street chiloquin or 97624", "cat": "address-typed", "at": [-121.89435, 42.65718], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1260 Homedale Road", "cat": "address-street-only", "at": [-121.7237, 42.21764], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "29233 Rocky Point Road, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-122.08303, 42.48895], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "19517 Axel Avenue, Bly", "cat": "address", "at": [-121.04706, 42.39911], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "10809 washburn way klamath falls or 97603", "cat": "address-typed", "at": [-121.75736, 42.12833], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "12333 Spring Lake Road", "cat": "address-street-only", "at": [-121.73661, 42.11473], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "24720 Runnels Lane, Klamath Falls, OR 97601, USA", "cat": "address-google", "at": [-122.10112, 42.45143], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "1737 Tiffany Street, Klamath Falls", "cat": "address", "at": [-121.77826, 42.24348], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "223 east schonchin street chiloquin or 97624", "cat": "address-typed", "at": [-121.86063, 42.57565], "km": 0.3, "src": "openaddresses-or", "county": "Klamath"}
+{"q": "3102 Crosby Avenue", "cat": "address-street-only", "at": [-121.75123, 42.20508], "km": 0.3, "src": "openaddresses-or", "county": "Klamath", "top": 5}
+{"q": "81708 Reavis Lane, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.31784, 45.41023], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "100 Barton Heights Road, Joseph", "cat": "address", "at": [-117.2339, 45.35238], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "69498 sherrod road wallowa or 97885", "cat": "address-typed", "at": [-117.49648, 45.52854], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "65242 Stockton Road", "cat": "address-street-only", "at": [-117.28515, 45.41539], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "81315 Reavis Lane, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.33325, 45.41134], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "61371 Lake Shore Drive, Joseph", "cat": "address", "at": [-117.21615, 45.31111], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "70531 arkansas hollow road enterprise or 97828", "cat": "address-typed", "at": [-117.22444, 45.55537], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "65360 Hurricane Creek Road", "cat": "address-street-only", "at": [-117.27714, 45.41382], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "313 Northeast Park Street, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.27297, 45.42847], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "83395 Airport Lane, Joseph", "cat": "address", "at": [-117.24934, 45.3541], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "64232 dobbin road joseph or 97846", "cat": "address-typed", "at": [-117.19173, 45.38141], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "81332 Flora Lane", "cat": "address-street-only", "at": [-117.29678, 45.89762], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "502 Southeast Evans Lane, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.27399, 45.42184], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "504 West 1st Street, Wallowa", "cat": "address", "at": [-117.53508, 45.56994], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "64794 dobbin road joseph or 97846", "cat": "address-typed", "at": [-117.19634, 45.38601], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "76030 Lower Diamond Lane", "cat": "address-street-only", "at": [-117.55536, 45.57737], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "66360 Imnaha Highway, Joseph, OR 97846, USA", "cat": "address-google", "at": [-117.12712, 45.33808], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "70012 Warnock Road, Wallowa", "cat": "address", "at": [-117.44909, 45.53862], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "1005 southeast 2nd avenue enterprise or 97828", "cat": "address-typed", "at": [-117.27388, 45.41623], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "200 North College Street", "cat": "address-street-only", "at": [-117.22682, 45.35365], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "117 West Main Street, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.27847, 45.42571], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "613 Northwest Walter Street, Enterprise", "cat": "address", "at": [-117.28679, 45.42649], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "210 court street enterprise or 97828", "cat": "address-typed", "at": [-117.29207, 45.42756], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "64290 Airway Road", "cat": "address-street-only", "at": [-117.25862, 45.36789], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "63802 Imnaha Highway, Joseph, OR 97846, USA", "cat": "address-google", "at": [-117.21987, 45.36037], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "61467 Lake Shore Drive, Joseph", "cat": "address", "at": [-117.21639, 45.31383], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "108 northeast hyland drive enterprise or 97828", "cat": "address-typed", "at": [-117.27586, 45.43335], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "103 Southeast Grant Street", "cat": "address-street-only", "at": [-117.27708, 45.424], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "507 South River Street, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.27709, 45.42136], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "301 South Whipple Street, Wallowa", "cat": "address", "at": [-117.53139, 45.56856], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "65211 hurricane creek road enterprise or 97828", "cat": "address-typed", "at": [-117.27601, 45.40995], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "1001 North Bear Creek Road", "cat": "address-street-only", "at": [-117.53891, 45.57801], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "63819 Dobbin Road, Joseph, OR 97846, USA", "cat": "address-google", "at": [-117.18752, 45.37367], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "75506 C W Brown Road, Wallowa", "cat": "address", "at": [-117.73733, 45.72379], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "302 fish hatchery lane enterprise or 97828", "cat": "address-typed", "at": [-117.28104, 45.41779], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "62025 Lake Shore Drive", "cat": "address-street-only", "at": [-117.22314, 45.3289], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "805 West 5th Street, Wallowa, OR 97885, USA", "cat": "address-google", "at": [-117.5399, 45.57418], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "62491 Little Ranch Road, Joseph", "cat": "address", "at": [-117.24246, 45.36973], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "62365 wallowa lake highway joseph or 97846", "cat": "address-typed", "at": [-117.21543, 45.33622], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "85353 Turner Lane", "cat": "address-street-only", "at": [-117.17983, 45.30661], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "508 East First South Street, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.27008, 45.42172], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "305 Southeast Alamo Street, Enterprise", "cat": "address", "at": [-117.27427, 45.41969], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "65605 dobbin road enterprise or 97828", "cat": "address-typed", "at": [-117.22034, 45.39574], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "301 Northeast 1st Street", "cat": "address-street-only", "at": [-117.27591, 45.42765], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "65155 Hurricane Creek Road, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.27496, 45.40853], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "74529 Lower Imnaha Road, Imnaha", "cat": "address", "at": [-116.83769, 45.64848], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "105 southeast residence street enterprise or 97828", "cat": "address-typed", "at": [-117.27646, 45.42139], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "66322 Redmond Grade Lane", "cat": "address-street-only", "at": [-117.44214, 45.9312], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "72762 Lower Imnaha Road, Imnaha, OR 97842, USA", "cat": "address-google", "at": [-116.84274, 45.60879], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "404 Northwest 2nd Street, Enterprise", "cat": "address", "at": [-117.28057, 45.42878], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "907 hamel drive enterprise or 97828", "cat": "address-typed", "at": [-117.28981, 45.42666], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "58993 Upper Imnaha Road", "cat": "address-street-only", "at": [-116.81163, 45.26265], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "607 Southwest 2nd Street, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.2798, 45.42047], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "62580 Bowerman Road, Enterprise", "cat": "address", "at": [-117.27405, 45.34111], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "301 southeast 6th street enterprise or 97828", "cat": "address-typed", "at": [-117.26981, 45.42379], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "62433 West 10th Street", "cat": "address-street-only", "at": [-117.23489, 45.34408], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "201 West 10th Street, Joseph, OR 97846, USA", "cat": "address-google", "at": [-117.23135, 45.34304], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "502 Northwest Lyle Street, Enterprise", "cat": "address", "at": [-117.28327, 45.42948], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "60505 wallowa lake highway joseph or 97846", "cat": "address-typed", "at": [-117.19835, 45.30054], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "61705 Lake Shore Drive", "cat": "address-street-only", "at": [-117.21747, 45.32006], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "901 South College Street, Joseph, OR 97846, USA", "cat": "address-google", "at": [-117.22723, 45.34372], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "304 Southwest Montclair Avenue, Enterprise", "cat": "address", "at": [-117.28333, 45.42342], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "205 north lake street joseph or 97846", "cat": "address-typed", "at": [-117.22892, 45.35392], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "304 Northwest 3rd Street", "cat": "address-street-only", "at": [-117.28172, 45.42767], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "815 Northwest 1st Street, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.27859, 45.43369], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "64210 Meadowbrook Road, Joseph", "cat": "address", "at": [-117.21893, 45.35855], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "72214 marina lane joseph or 97846", "cat": "address-typed", "at": [-117.21309, 45.28518], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "85971 Paradise Road", "cat": "address-street-only", "at": [-117.22915, 45.96325], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "82460 Fish Hatchery Lane, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.28727, 45.41761], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "508 Lockwood Street, Wallowa", "cat": "address", "at": [-117.53559, 45.56831], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "64080 imnaha highway joseph or 97846", "cat": "address-typed", "at": [-117.20845, 45.35209], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "73651 Camp Creek Road", "cat": "address-street-only", "at": [-116.86202, 45.55201], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "508 West 7th Street, Wallowa, OR 97885, USA", "cat": "address-google", "at": [-117.53571, 45.57625], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "903 Northeast Summit Drive, Enterprise", "cat": "address", "at": [-117.2748, 45.43299], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "5011/2 southwest greenwood street enterprise or 97828", "cat": "address-typed", "at": [-117.28332, 45.42491], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "58230 Mustang Way", "cat": "address-street-only", "at": [-116.82522, 45.24701], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "200 Southeast Alamo Street, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.27562, 45.41914], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "64220 Lostine River Road, Wallowa", "cat": "address", "at": [-117.42922, 45.39659], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "66865 elk mountain road joseph or 97846", "cat": "address-typed", "at": [-117.20781, 45.45117], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "71054 Frontage Road", "cat": "address-street-only", "at": [-117.54726, 45.58281], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "601 South East Street, Joseph, OR 97846, USA", "cat": "address-google", "at": [-117.22595, 45.34654], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "202 East North Street, Enterprise", "cat": "address", "at": [-117.27555, 45.42621], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "1000 south college street joseph or 97846", "cat": "address-typed", "at": [-117.22638, 45.34282], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "1 Valley Heights Drive", "cat": "address-street-only", "at": [-117.26625, 45.41744], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "61486 Liberty Road, Joseph, OR 97846, USA", "cat": "address-google", "at": [-117.15552, 45.30522], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "79696 Courtney Butte Lane, Enterprise", "cat": "address", "at": [-117.37318, 45.88017], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "84142 alpine drive joseph or 97846", "cat": "address-typed", "at": [-117.22646, 45.37557], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "204 North Russell Street", "cat": "address-street-only", "at": [-117.23486, 45.35383], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "63742 Airway Road, Joseph, OR 97846, USA", "cat": "address-google", "at": [-117.2569, 45.35276], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "403 Southwest Montclair Avenue, Enterprise", "cat": "address", "at": [-117.28257, 45.42268], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "437 wallowa street lostine or 97857", "cat": "address-typed", "at": [-117.42846, 45.48745], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "65177 Stockton Road", "cat": "address-street-only", "at": [-117.28387, 45.41289], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "59895 Pollock Road, Joseph, OR 97846, USA", "cat": "address-google", "at": [-117.21581, 45.2696], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "70937 Sherrod Road, Wallowa", "cat": "address", "at": [-117.51881, 45.55505], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "64422 tamarack lane wallowa or 97885", "cat": "address-typed", "at": [-117.4312, 45.4023], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "80974 College Lane", "cat": "address-street-only", "at": [-117.31035, 45.9009], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "86904 Lost Prairie Road, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.36684, 45.97959], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "61681 Lake Shore Drive, Joseph", "cat": "address", "at": [-117.21741, 45.31945], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "505 north main street joseph or 97846", "cat": "address-typed", "at": [-117.23031, 45.35678], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "84562 Power Creek Road", "cat": "address-street-only", "at": [-117.21258, 45.27065], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "81847 Reavis Lane, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.3125, 45.41089], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "60850 Ski Run Road, Joseph", "cat": "address", "at": [-117.22744, 45.30353], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "78483 imnaha highway imnaha or 97842", "cat": "address-typed", "at": [-116.84517, 45.54791], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "302 Northwest 2nd Street", "cat": "address-street-only", "at": [-117.28058, 45.42762], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "64654 Rancho Road, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.18902, 45.39612], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "64436 Alder Slope Road, Enterprise", "cat": "address", "at": [-117.31465, 45.39072], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "603 west 2nd street wallowa or 97885", "cat": "address-typed", "at": [-117.53684, 45.57125], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "67357 Promise Road", "cat": "address-street-only", "at": [-117.54796, 45.61054], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "504 West 7th Street, Wallowa, OR 97885, USA", "cat": "address-google", "at": [-117.53554, 45.5757], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "71507 North Pine Road, Imnaha", "cat": "address", "at": [-116.9985, 45.64388], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "84627 pineridge lane joseph or 97846", "cat": "address-typed", "at": [-117.21296, 45.27128], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "7 Valley Heights Drive", "cat": "address-street-only", "at": [-117.26242, 45.41537], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "60916 Lime Quarry Road, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.33891, 45.38588], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "1006 Engleside Avenue, Joseph", "cat": "address", "at": [-117.23036, 45.34239], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "62327 matterhorn road enterprise or 97828", "cat": "address-typed", "at": [-117.28724, 45.33886], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "514 West North Street", "cat": "address-street-only", "at": [-117.28484, 45.42667], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "74101 Camp Creek Road, Joseph, OR 97846, USA", "cat": "address-google", "at": [-116.8555, 45.55119], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "408 Northwest Lyle Street, Enterprise", "cat": "address", "at": [-117.2833, 45.42904], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "78976 imnaha highway joseph or 97846", "cat": "address-typed", "at": [-116.83521, 45.55943], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "107 Northeast Garfield Street", "cat": "address-street-only", "at": [-117.27656, 45.42937], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "104 North Main Street, Joseph, OR 97846, USA", "cat": "address-google", "at": [-117.22956, 45.35294], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "76099 Lower Imnaha Road, Imnaha", "cat": "address", "at": [-116.80568, 45.67654], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "403 east 7th street joseph or 97846", "cat": "address-typed", "at": [-117.2248, 45.3461], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "305 Southeast 6th Street", "cat": "address-street-only", "at": [-117.26982, 45.42344], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "72216 Marina Lane, Joseph, OR 97846, USA", "cat": "address-google", "at": [-117.21265, 45.28153], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "61413 Lime Quarry Road, Enterprise", "cat": "address", "at": [-117.33672, 45.39456], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "85251 lost prairie road enterprise or 97828", "cat": "address-typed", "at": [-117.35201, 45.93394], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "60327 Lower Divide Road", "cat": "address-street-only", "at": [-117.07171, 45.2681], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "69289 Bear Creek Road, Wallowa, OR 97885, USA", "cat": "address-google", "at": [-117.55526, 45.53773], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "812 Northwest 2nd Street, Enterprise", "cat": "address", "at": [-117.28052, 45.43339], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "207 northwest park street enterprise or 97828", "cat": "address-typed", "at": [-117.27984, 45.42846], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "800 North College Street", "cat": "address-street-only", "at": [-117.22691, 45.35932], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "64896 Dobbin Road, Joseph, OR 97846, USA", "cat": "address-google", "at": [-117.19642, 45.39249], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "500 Southeast Grant Street, Enterprise", "cat": "address", "at": [-117.27218, 45.42343], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "208 south river street enterprise or 97828", "cat": "address-typed", "at": [-117.27801, 45.4239], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "501 West Wallowa Avenue", "cat": "address-street-only", "at": [-117.23567, 45.35467], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "64276 Tamarack Lane, Wallowa, OR 97885, USA", "cat": "address-google", "at": [-117.43372, 45.39894], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "800 North River Street, Enterprise", "cat": "address", "at": [-117.27807, 45.43199], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "301 northeast alder street enterprise or 97828", "cat": "address-typed", "at": [-117.27506, 45.4317], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "200 South Main Street", "cat": "address-street-only", "at": [-117.22947, 45.35026], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "78688 Hershell Lane, Lostine, OR 97857, USA", "cat": "address-google", "at": [-117.42955, 45.47872], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "86177 Lost Prairie Road, Enterprise", "cat": "address", "at": [-117.35976, 45.96357], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "303 northeast 4th street enterprise or 97828", "cat": "address-typed", "at": [-117.27228, 45.42753], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "83216 Century Lane", "cat": "address-street-only", "at": [-117.32341, 45.377], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "117 Barton Heights Road, Joseph, OR 97846, USA", "cat": "address-google", "at": [-117.23445, 45.34951], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "301 East Maple Street, Joseph", "cat": "address", "at": [-117.22631, 45.3574], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "70826 big sheep creek road joseph or 97846", "cat": "address-typed", "at": [-116.84978, 45.50366], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "74194 Eden Lane", "cat": "address-street-only", "at": [-117.50495, 45.9085], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "703 North College Street, Joseph, OR 97846, USA", "cat": "address-google", "at": [-117.22766, 45.35848], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "61099 Ski Run Road, Joseph", "cat": "address", "at": [-117.22346, 45.30753], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "70849 cottonwood road wallowa or 97885", "cat": "address-typed", "at": [-117.54965, 45.57107], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "201 South Whipple Street", "cat": "address-street-only", "at": [-117.53131, 45.56931], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "306 South River Street, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.27781, 45.4231], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "101 West McCully Avenue, Joseph", "cat": "address", "at": [-117.23089, 45.35266], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "601 northeast 1st street enterprise or 97828", "cat": "address-typed", "at": [-117.27578, 45.4302], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "21 Valley Heights Drive", "cat": "address-street-only", "at": [-117.26581, 45.41405], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "404 Wynema Street, Wallowa, OR 97885, USA", "cat": "address-google", "at": [-117.52199, 45.56667], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "304 South Storie Street, Wallowa", "cat": "address", "at": [-117.52712, 45.5679], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "80184 countryside road joseph or 97846", "cat": "address-typed", "at": [-117.2145, 45.37171], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "806 Northeast Vista Drive", "cat": "address-street-only", "at": [-117.27689, 45.43243], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "600 Southwest Greenwood Street, Space 10, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.28701, 45.42437], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "201 East 2nd Street, Wallowa", "cat": "address", "at": [-117.52776, 45.57124], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "203 east 7th street joseph or 97846", "cat": "address-typed", "at": [-117.22734, 45.346], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "600 North Lake Street", "cat": "address-street-only", "at": [-117.2282, 45.35741], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "59761 Wallowa Lake Highway, Joseph, OR 97846, USA", "cat": "address-google", "at": [-117.2104, 45.27358], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "303 North Main Street, Joseph", "cat": "address", "at": [-117.23026, 45.35478], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "603 south main street joseph or 97846", "cat": "address-typed", "at": [-117.23004, 45.34602], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "92026 Divide Lane", "cat": "address-street-only", "at": [-116.96912, 45.3437], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "103 Halee Street, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.29012, 45.42811], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "100 South East Street, Joseph", "cat": "address", "at": [-117.22536, 45.35119], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "65881 dobbin road joseph or 97846", "cat": "address-typed", "at": [-117.22734, 45.39562], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "66392 Riverview Lane", "cat": "address-street-only", "at": [-117.24435, 45.36784], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "103 Northwest Claire Street, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.27841, 45.43456], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "304 South Lake Street, Joseph", "cat": "address", "at": [-117.22801, 45.349], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "59987 mount howard lane joseph or 97846", "cat": "address-typed", "at": [-117.2068, 45.27921], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "603 Southwest Depot Street", "cat": "address-street-only", "at": [-117.28114, 45.42136], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "80979 Reavis Lane, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.34745, 45.41078], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "66083 Crow Creek Road, Enterprise", "cat": "address", "at": [-117.19203, 45.40979], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "103 northeast silver street enterprise or 97828", "cat": "address-typed", "at": [-117.27673, 45.43028], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "305 Northwest Logan Street", "cat": "address-street-only", "at": [-117.28092, 45.42759], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "601 Whiskey Creek Road, Wallowa, OR 97885, USA", "cat": "address-google", "at": [-117.52159, 45.5708], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "63870 Towers Road, Joseph", "cat": "address", "at": [-117.26335, 45.35859], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "400 northwest 2nd street enterprise or 97828", "cat": "address-typed", "at": [-117.28046, 45.42847], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "83617 Rye Ridge Road", "cat": "address-street-only", "at": [-117.22542, 45.93507], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "63366 Pine Tree Road, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.28026, 45.3521], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "703 College Street, Lostine", "cat": "address", "at": [-117.42893, 45.48483], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "77313 imnaha highway joseph or 97846", "cat": "address-typed", "at": [-116.86106, 45.52032], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "400 South Main Street", "cat": "address-street-only", "at": [-117.22938, 45.34827], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "600 South Lake Street, Joseph, OR 97846, USA", "cat": "address-google", "at": [-117.22789, 45.34647], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "74170 Imnaha Highway, Joseph", "cat": "address", "at": [-116.95677, 45.47347], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "76975 promise road wallowa or 97885", "cat": "address-typed", "at": [-117.55093, 45.82938], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "204 Northeast Claire Street", "cat": "address-street-only", "at": [-117.27589, 45.43404], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "801 Southwest Thorpes Lane, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.28838, 45.42198], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "502 North Clairmont Street, Wallowa", "cat": "address", "at": [-117.53389, 45.5746], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "61056 lake shore drive joseph or 97846", "cat": "address-typed", "at": [-117.21629, 45.30257], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "7021/2 Southeast Residence Street", "cat": "address-street-only", "at": [-117.26876, 45.42092], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "83001 Eggleson Lane, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.26767, 45.3965], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "70379 Sherrod Road, Wallowa", "cat": "address", "at": [-117.51721, 45.54075], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "69841 sherrod road wallowa or 97885", "cat": "address-typed", "at": [-117.51196, 45.53066], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "58734 Chief Joseph Way", "cat": "address-street-only", "at": [-116.81085, 45.26277], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "205 Northeast Glendale Avenue, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.27546, 45.43312], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "70216 North Pine Road, Imnaha", "cat": "address", "at": [-117.04672, 45.62788], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "301 east pine street joseph or 97846", "cat": "address-typed", "at": [-117.22683, 45.35555], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "81667 Reavis Lane", "cat": "address-street-only", "at": [-117.31957, 45.41114], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "65487 Williamson Road, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.25463, 45.38616], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "401 East North Street, Enterprise", "cat": "address", "at": [-117.27348, 45.42664], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "60662 liberty road joseph or 97846", "cat": "address-typed", "at": [-117.1566, 45.28627], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "60262 Freezeout Road", "cat": "address-street-only", "at": [-116.79223, 45.40159], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "73999 Rimrock Lane, Imnaha, OR 97842, USA", "cat": "address-google", "at": [-116.84298, 45.6345], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "78444 Stockdale Lane, Enterprise", "cat": "address", "at": [-117.27679, 45.40292], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "64664 west wallowa road joseph or 97846", "cat": "address-typed", "at": [-117.22817, 45.30967], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "63665 Pine Tree Road", "cat": "address-street-only", "at": [-117.28251, 45.35692], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "68940 Lewiston Highway, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.28085, 45.51007], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "66021 Eagle View Lane, Joseph", "cat": "address", "at": [-117.1616, 45.42739], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "308 west 4th street wallowa or 97885", "cat": "address-typed", "at": [-117.53287, 45.5726], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "61695 Liberty Road", "cat": "address-street-only", "at": [-117.15592, 45.31059], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "103 North College Street, Joseph, OR 97846, USA", "cat": "address-google", "at": [-117.22753, 45.35294], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "83883 Wilson Lane, Joseph", "cat": "address", "at": [-117.23684, 45.36734], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "75654 upper diamond lane wallowa or 97885", "cat": "address-typed", "at": [-117.54662, 45.57054], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "65340 Rancho Road", "cat": "address-street-only", "at": [-117.18926, 45.41289], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "59610 River Canyon Road, Imnaha, OR 97842, USA", "cat": "address-google", "at": [-116.82358, 45.24553], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "78701 Imnaha Highway, Imnaha", "cat": "address", "at": [-116.84283, 45.55278], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "84227 sunny glade road enterprise or 97828", "cat": "address-typed", "at": [-117.31239, 45.93647], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "506 Southeast Evans Lane", "cat": "address-street-only", "at": [-117.27401, 45.42149], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "64633 West Fork Lane, Joseph, OR 97846, USA", "cat": "address-google", "at": [-117.21172, 45.27277], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "60586 Forest Dell Road, Joseph", "cat": "address", "at": [-117.20581, 45.28054], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "506 mccully drive joseph or 97846", "cat": "address-typed", "at": [-117.22398, 45.35132], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "905 Northeast Summit Drive", "cat": "address-street-only", "at": [-117.27477, 45.43324], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "61228 Small Graffi Road, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.32579, 45.39046], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "60403 Reserve Road, Joseph", "cat": "address", "at": [-117.21213, 45.27631], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "61867 lime quarry road enterprise or 97828", "cat": "address-typed", "at": [-117.33164, 45.40377], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "84967 Nez Perce Road", "cat": "address-street-only", "at": [-117.20539, 45.27906], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "524 South River Street, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.27789, 45.42146], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "84835 Joseph Highway, Enterprise", "cat": "address", "at": [-117.24701, 45.41681], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "83830 ollokot lane joseph or 97846", "cat": "address-typed", "at": [-117.23678, 45.31506], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "81289 Black Marble Lane", "cat": "address-street-only", "at": [-117.3351, 45.39376], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "61482 Liberty Road, Joseph, OR 97846, USA", "cat": "address-google", "at": [-117.15535, 45.30469], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "82446 Fish Hatchery Lane, Enterprise", "cat": "address", "at": [-117.28797, 45.41741], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "211 west main street enterprise or 97828", "cat": "address-typed", "at": [-117.27946, 45.42568], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "70418 Dunham Road", "cat": "address-street-only", "at": [-117.28095, 45.53517], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "505 Southwest Depot Street, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.28118, 45.42175], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "72625 Farmers Lane, Enterprise", "cat": "address", "at": [-117.28199, 45.4109], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "500 southwest montclair avenue enterprise or 97828", "cat": "address-typed", "at": [-117.28332, 45.42203], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "601 South Holmes Street", "cat": "address-street-only", "at": [-117.52447, 45.56497], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "65361 Klages Road, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.16249, 45.41184], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "402 Glenwood Street, Wallowa", "cat": "address", "at": [-117.5323, 45.57295], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "407 southeast grant street enterprise or 97828", "cat": "address-typed", "at": [-117.27279, 45.42394], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "600 Southwest Greenwood Street", "cat": "address-street-only", "at": [-117.28662, 45.42407], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "205 Northeast Silver Street, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.27532, 45.43033], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "405 South Holmes Street, Wallowa", "cat": "address", "at": [-117.52506, 45.56676], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "68017 upper imnaha road imnaha or 97842", "cat": "address-typed", "at": [-116.80182, 45.48762], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "307 Southeast Leone Avenue", "cat": "address-street-only", "at": [-117.26871, 45.42335], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "401 Northeast 2nd Street, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.27472, 45.4289], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "60311 Wallowa Lake Highway, Joseph", "cat": "address", "at": [-117.20268, 45.28626], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "709 southwest greenwood street enterprise or 97828", "cat": "address-typed", "at": [-117.28818, 45.42477], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "70078 Jim Town Road", "cat": "address-street-only", "at": [-117.43528, 45.54583], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "60593 Chief Joseph Way, Imnaha, OR 97842, USA", "cat": "address-google", "at": [-116.80572, 45.27075], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "306 Southeast 2nd Street, Enterprise", "cat": "address", "at": [-117.27549, 45.423], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "70101 elk mountain road joseph or 97846", "cat": "address-typed", "at": [-117.20655, 45.53082], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "60060 Lake Shore Drive", "cat": "address-street-only", "at": [-117.2161, 45.2987], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "84658 Troy Road, Wallowa, OR 97885, USA", "cat": "address-google", "at": [-117.48138, 45.8734], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "501 North Clairmont Street, Wallowa", "cat": "address", "at": [-117.53301, 45.5743], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "84125 walker lane joseph or 97846", "cat": "address-typed", "at": [-117.22617, 45.36869], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "606 Southeast Eugene Street", "cat": "address-street-only", "at": [-117.2691, 45.42071], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "62530 Edgewater Road, Joseph, OR 97846, USA", "cat": "address-google", "at": [-117.22401, 45.32995], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "204 West 3rd Street, Wallowa", "cat": "address", "at": [-117.53145, 45.57174], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "403 east 4th street joseph or 97846", "cat": "address-typed", "at": [-117.2242, 45.34881], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "700 North Mill Street", "cat": "address-street-only", "at": [-117.23101, 45.35858], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "63081 Hurricane Creek Road, Joseph, OR 97846, USA", "cat": "address-google", "at": [-117.27002, 45.35007], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "505 West 7th Street, Wallowa", "cat": "address", "at": [-117.53569, 45.57606], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "66857 imnaha highway joseph or 97846", "cat": "address-typed", "at": [-117.10823, 45.33704], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "903 Southwest Thorpes Lane", "cat": "address-street-only", "at": [-117.28997, 45.42198], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "61613 Lake Shore Drive, Joseph, OR 97846, USA", "cat": "address-google", "at": [-117.21708, 45.3177], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "84177 Lewiston Highway, Enterprise", "cat": "address", "at": [-117.26158, 45.90558], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "605 north college street joseph or 97846", "cat": "address-typed", "at": [-117.22767, 45.35777], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "71200 Big Sheep Creek Road", "cat": "address-street-only", "at": [-116.85479, 45.5143], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "105 North Storie Street, Wallowa, OR 97885, USA", "cat": "address-google", "at": [-117.52649, 45.5709], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "206 Northeast Park Street, Enterprise", "cat": "address", "at": [-117.27529, 45.42797], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "70654 sherrod road wallowa or 97885", "cat": "address-typed", "at": [-117.52381, 45.54853], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "102 Northwest Arthur Street", "cat": "address-street-only", "at": [-117.28428, 45.42621], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "84185 Alpine Drive, Joseph, OR 97846, USA", "cat": "address-google", "at": [-117.22384, 45.37741], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "59984 Wallowa Lake Highway, Joseph", "cat": "address", "at": [-117.20789, 45.27923], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "66054 lewiston highway enterprise or 97828", "cat": "address-typed", "at": [-117.27973, 45.43401], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "603 North Mill Street", "cat": "address-street-only", "at": [-117.23225, 45.35746], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "72304 Big Sheep Creek Road, Joseph, OR 97846, USA", "cat": "address-google", "at": [-116.85829, 45.51928], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "809 South College Street, Joseph", "cat": "address", "at": [-117.22723, 45.34413], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "6 south main street joseph or 97846", "cat": "address-typed", "at": [-117.22954, 45.35209], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "62109 Lime Quarry Road", "cat": "address-street-only", "at": [-117.33196, 45.41048], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "802 Hamel Drive, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.28848, 45.4269], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "74184 Bramlet Lane, Wallowa", "cat": "address", "at": [-117.57249, 45.61288], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "76062 elk mountain road enterprise or 97828", "cat": "address-typed", "at": [-117.15845, 45.66155], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "60246 River Canyon Road", "cat": "address-street-only", "at": [-116.8105, 45.26008], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "62990 Hurricane Creek Road, Enterprise, OR 97828, USA", "cat": "address-google", "at": [-117.27202, 45.34729], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "304 West Highway 82, Wallowa", "cat": "address", "at": [-117.53619, 45.57247], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "66207 golf course road enterprise or 97828", "cat": "address-typed", "at": [-117.29033, 45.43809], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "209 Northeast 4th Street", "cat": "address-street-only", "at": [-117.27226, 45.42706], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "80046 Countryside Road, Joseph, OR 97846, USA", "cat": "address-google", "at": [-117.21388, 45.36833], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "64596 West Wallowa Road, Joseph", "cat": "address", "at": [-117.22796, 45.30794], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "86236 bicentennial lane joseph or 97846", "cat": "address-typed", "at": [-117.14511, 45.37383], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa"}
+{"q": "82477 Boner Lane", "cat": "address-street-only", "at": [-117.30239, 45.37062], "km": 0.3, "src": "openaddresses-or", "county": "Wallowa", "top": 5}
+{"q": "97110", "cat": "zip", "at": [-123.95118, 45.89185], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97214", "cat": "zip", "at": [-122.64403, 45.51396], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97326", "cat": "zip", "at": [-123.66578, 44.63792], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97627", "cat": "zip", "at": [-122.07224, 42.07015], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97355", "cat": "zip", "at": [-122.82104, 44.53224], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97063", "cat": "zip", "at": [-121.30113, 45.2249], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97336", "cat": "zip", "at": [-122.85083, 44.35676], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97903", "cat": "zip", "at": [-117.59844, 44.27155], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97431", "cat": "zip", "at": [-122.84149, 43.86954], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97436", "cat": "zip", "at": [-123.60423, 43.6412], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97707", "cat": "zip", "at": [-121.49104, 43.8272], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97911", "cat": "zip", "at": [-118.05506, 43.87636], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97065", "cat": "zip", "at": [-120.64462, 45.60764], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97882", "cat": "zip", "at": [-119.35571, 45.90832], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97003", "cat": "zip", "at": [-122.86478, 45.50372], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97496", "cat": "zip", "at": [-123.47278, 43.06649], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97136", "cat": "zip", "at": [-123.92077, 45.63059], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97116", "cat": "zip", "at": [-123.16577, 45.58087], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97011", "cat": "zip", "at": [-122.03674, 45.38742], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97442", "cat": "zip", "at": [-123.42373, 42.77451], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97478", "cat": "zip", "at": [-122.8423, 44.0891], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97539", "cat": "zip", "at": [-122.78622, 42.57643], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97909", "cat": "zip", "at": [-117.37902, 44.21094], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97736", "cat": "zip", "at": [-118.90191, 42.67427], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97877", "cat": "zip", "at": [-118.39595, 44.81095], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97014", "cat": "zip", "at": [-121.78935, 45.6434], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97856", "cat": "zip", "at": [-119.11797, 44.77693], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97447", "cat": "zip", "at": [-122.49955, 43.27786], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97841", "cat": "zip", "at": [-117.94033, 45.46824], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97910", "cat": "zip", "at": [-117.50912, 42.85464], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97212", "cat": "zip", "at": [-122.64325, 45.54426], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97640", "cat": "zip", "at": [-120.5364, 42.9863], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97538", "cat": "zip", "at": [-123.66758, 42.31437], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97641", "cat": "zip", "at": [-120.53173, 43.28819], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97017", "cat": "zip", "at": [-122.36865, 45.17301], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97758", "cat": "zip", "at": [-119.77129, 43.45263], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97220", "cat": "zip", "at": [-122.55956, 45.55079], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97819", "cat": "zip", "at": [-117.76302, 44.486], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97403", "cat": "zip", "at": [-123.05241, 44.03541], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "97885", "cat": "zip", "at": [-117.50977, 45.65051], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "Coburg", "cat": "town-bare", "at": [-123.05698, 44.13848], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Coburg, OR", "cat": "town", "at": [-123.05698, 44.13848], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Sweet Home", "cat": "town-bare", "at": [-122.7015, 44.40401], "km": 2.09, "src": "census-place-gazetteer", "top": 5}
+{"q": "Sweet Home, OR", "cat": "town", "at": [-122.7015, 44.40401], "km": 2.09, "src": "census-place-gazetteer"}
+{"q": "Depoe Bay", "cat": "town-bare", "at": [-124.05969, 44.80911], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Depoe Bay, OR", "cat": "town", "at": [-124.05969, 44.80911], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Vernonia", "cat": "town-bare", "at": [-123.18362, 45.86403], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Vernonia, OR", "cat": "town", "at": [-123.18362, 45.86403], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Astoria", "cat": "town-bare", "at": [-123.81507, 46.18738], "km": 2.24, "src": "census-place-gazetteer", "top": 5}
+{"q": "Astoria, OR", "cat": "town", "at": [-123.81507, 46.18738], "km": 2.24, "src": "census-place-gazetteer"}
+{"q": "Baker City", "cat": "town-bare", "at": [-117.83181, 44.77497], "km": 2.44, "src": "census-place-gazetteer", "top": 5}
+{"q": "Baker City, OR", "cat": "town", "at": [-117.83181, 44.77497], "km": 2.44, "src": "census-place-gazetteer"}
+{"q": "Winston", "cat": "town-bare", "at": [-123.42453, 43.12011], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Winston, OR", "cat": "town", "at": [-123.42453, 43.12011], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Banks", "cat": "town-bare", "at": [-123.10707, 45.61494], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Banks, OR", "cat": "town", "at": [-123.10707, 45.61494], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Wood Village", "cat": "town-bare", "at": [-122.42049, 45.53579], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Wood Village, OR", "cat": "town", "at": [-122.42049, 45.53579], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Monument", "cat": "town-bare", "at": [-119.42088, 44.82079], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Monument, OR", "cat": "town", "at": [-119.42088, 44.82079], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Jordan Valley", "cat": "town-bare", "at": [-117.05744, 42.97933], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Jordan Valley, OR", "cat": "town", "at": [-117.05744, 42.97933], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lexington", "cat": "town-bare", "at": [-119.68795, 45.44616], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lexington, OR", "cat": "town", "at": [-119.68795, 45.44616], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Mount Vernon", "cat": "town-bare", "at": [-119.11317, 44.4169], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Mount Vernon, OR", "cat": "town", "at": [-119.11317, 44.4169], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "McMinnville", "cat": "town-bare", "at": [-123.19182, 45.21105], "km": 2.95, "src": "census-place-gazetteer", "top": 5}
+{"q": "McMinnville, OR", "cat": "town", "at": [-123.19182, 45.21105], "km": 2.95, "src": "census-place-gazetteer"}
+{"q": "Aurora", "cat": "town-bare", "at": [-122.75723, 45.22832], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Aurora, OR", "cat": "town", "at": [-122.75723, 45.22832], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Happy Valley", "cat": "town-bare", "at": [-122.5087, 45.43396], "km": 3.13, "src": "census-place-gazetteer", "top": 5}
+{"q": "Happy Valley, OR", "cat": "town", "at": [-122.5087, 45.43396], "km": 3.13, "src": "census-place-gazetteer"}
+{"q": "Stanfield", "cat": "town-bare", "at": [-119.21606, 45.78219], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Stanfield, OR", "cat": "town", "at": [-119.21606, 45.78219], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Brownsville", "cat": "town-bare", "at": [-122.98329, 44.39219], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Brownsville, OR", "cat": "town", "at": [-122.98329, 44.39219], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Yamhill", "cat": "town-bare", "at": [-123.18447, 45.34083], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Yamhill, OR", "cat": "town", "at": [-123.18447, 45.34083], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Huntington", "cat": "town-bare", "at": [-117.26676, 44.35009], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Huntington, OR", "cat": "town", "at": [-117.26676, 44.35009], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Dayville", "cat": "town-bare", "at": [-119.53222, 44.46676], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Dayville, OR", "cat": "town", "at": [-119.53222, 44.46676], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Redmond", "cat": "town-bare", "at": [-121.18242, 44.26069], "km": 3.93, "src": "census-place-gazetteer", "top": 5}
+{"q": "Redmond, OR", "cat": "town", "at": [-121.18242, 44.26069], "km": 3.93, "src": "census-place-gazetteer"}
+{"q": "Gaston", "cat": "town-bare", "at": [-123.14506, 45.43488], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Gaston, OR", "cat": "town", "at": [-123.14506, 45.43488], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Unity", "cat": "town-bare", "at": [-118.1863, 44.45157], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Unity, OR", "cat": "town", "at": [-118.1863, 44.45157], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hines", "cat": "town-bare", "at": [-119.08195, 43.55736], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hines, OR", "cat": "town", "at": [-119.08195, 43.55736], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Estacada", "cat": "town-bare", "at": [-122.33239, 45.2982], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Estacada, OR", "cat": "town", "at": [-122.33239, 45.2982], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lakeview", "cat": "town-bare", "at": [-120.35254, 42.19144], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lakeview, OR", "cat": "town", "at": [-120.35254, 42.19144], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Nehalem", "cat": "town-bare", "at": [-123.89402, 45.71953], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Nehalem, OR", "cat": "town", "at": [-123.89402, 45.71953], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Echo", "cat": "town-bare", "at": [-119.19353, 45.74667], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Echo, OR", "cat": "town", "at": [-119.19353, 45.74667], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Waterloo", "cat": "town-bare", "at": [-122.82426, 44.49466], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Waterloo, OR", "cat": "town", "at": [-122.82426, 44.49466], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Amity", "cat": "town-bare", "at": [-123.19967, 45.11616], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Amity, OR", "cat": "town", "at": [-123.19967, 45.11616], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Mosier", "cat": "town-bare", "at": [-121.39822, 45.68504], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Mosier, OR", "cat": "town", "at": [-121.39822, 45.68504], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Forest Grove", "cat": "town-bare", "at": [-123.10991, 45.52478], "km": 2.22, "src": "census-place-gazetteer", "top": 5}
+{"q": "Forest Grove, OR", "cat": "town", "at": [-123.10991, 45.52478], "km": 2.22, "src": "census-place-gazetteer"}
+{"q": "Albany", "cat": "town-bare", "at": [-123.09674, 44.62693], "km": 3.84, "src": "census-place-gazetteer", "top": 5}
+{"q": "Albany, OR", "cat": "town", "at": [-123.09674, 44.62693], "km": 3.84, "src": "census-place-gazetteer"}
+{"q": "Rogue River", "cat": "town-bare", "at": [-123.16823, 42.43553], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Rogue River, OR", "cat": "town", "at": [-123.16823, 42.43553], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Adair Village", "cat": "town-bare", "at": [-123.21601, 44.67072], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Adair Village, OR", "cat": "town", "at": [-123.21601, 44.67072], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lakeside", "cat": "town-bare", "at": [-124.17197, 43.58451], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lakeside, OR", "cat": "town", "at": [-124.17197, 43.58451], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Harrisburg", "cat": "town-bare", "at": [-123.16258, 44.27028], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Harrisburg, OR", "cat": "town", "at": [-123.16258, 44.27028], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Prescott", "cat": "town-bare", "at": [-122.88708, 46.0476], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Prescott, OR", "cat": "town", "at": [-122.88708, 46.0476], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Grants Pass", "cat": "town-bare", "at": [-123.33177, 42.43231], "km": 3.08, "src": "census-place-gazetteer", "top": 5}
+{"q": "Grants Pass, OR", "cat": "town", "at": [-123.33177, 42.43231], "km": 3.08, "src": "census-place-gazetteer"}
+{"q": "Philomath", "cat": "town-bare", "at": [-123.35953, 44.54197], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Philomath, OR", "cat": "town", "at": [-123.35953, 44.54197], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Rivergrove", "cat": "town-bare", "at": [-122.73353, 45.38517], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Rivergrove, OR", "cat": "town", "at": [-122.73353, 45.38517], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Monmouth", "cat": "town-bare", "at": [-123.2286, 44.85132], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Monmouth, OR", "cat": "town", "at": [-123.2286, 44.85132], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Keizer", "cat": "town-bare", "at": [-123.02449, 45.00297], "km": 2.43, "src": "census-place-gazetteer", "top": 5}
+{"q": "Keizer, OR", "cat": "town", "at": [-123.02449, 45.00297], "km": 2.43, "src": "census-place-gazetteer"}
+{"q": "Eagle Point", "cat": "town-bare", "at": [-122.80159, 42.46769], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Eagle Point, OR", "cat": "town", "at": [-122.80159, 42.46769], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Ontario", "cat": "town-bare", "at": [-116.97737, 44.02534], "km": 2.22, "src": "census-place-gazetteer", "top": 5}
+{"q": "Ontario, OR", "cat": "town", "at": [-116.97737, 44.02534], "km": 2.22, "src": "census-place-gazetteer"}
+{"q": "North Plains", "cat": "town-bare", "at": [-122.99472, 45.59748], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "North Plains, OR", "cat": "town", "at": [-122.99472, 45.59748], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Rockaway Beach", "cat": "town-bare", "at": [-123.93888, 45.61703], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Rockaway Beach, OR", "cat": "town", "at": [-123.93888, 45.61703], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Boardman", "cat": "town-bare", "at": [-119.69279, 45.83651], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Boardman, OR", "cat": "town", "at": [-119.69279, 45.83651], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Talent", "cat": "town-bare", "at": [-122.78063, 42.24037], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Talent, OR", "cat": "town", "at": [-122.78063, 42.24037], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Shady Cove", "cat": "town-bare", "at": [-122.81938, 42.60532], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Shady Cove, OR", "cat": "town", "at": [-122.81938, 42.60532], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Springfield", "cat": "town-bare", "at": [-122.98065, 44.05365], "km": 3.64, "src": "census-place-gazetteer", "top": 5}
+{"q": "Springfield, OR", "cat": "town", "at": [-122.98065, 44.05365], "km": 3.64, "src": "census-place-gazetteer"}
+{"q": "Turner", "cat": "town-bare", "at": [-122.95134, 44.84846], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Turner, OR", "cat": "town", "at": [-122.95134, 44.84846], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Falls City", "cat": "town-bare", "at": [-123.43755, 44.86478], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Falls City, OR", "cat": "town", "at": [-123.43755, 44.86478], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Drain", "cat": "town-bare", "at": [-123.31431, 43.66231], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Drain, OR", "cat": "town", "at": [-123.31431, 43.66231], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Johnson City", "cat": "town-bare", "at": [-122.57822, 45.40422], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Johnson City, OR", "cat": "town", "at": [-122.57822, 45.40422], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Elgin", "cat": "town-bare", "at": [-117.92127, 45.56466], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Elgin, OR", "cat": "town", "at": [-117.92127, 45.56466], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Greenhorn", "cat": "town-bare", "at": [-118.49674, 44.70872], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Greenhorn, OR", "cat": "town", "at": [-118.49674, 44.70872], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Central Point", "cat": "town-bare", "at": [-122.91043, 42.37648], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Central Point, OR", "cat": "town", "at": [-122.91043, 42.37648], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Bandon", "cat": "town-bare", "at": [-124.41552, 43.11469], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bandon, OR", "cat": "town", "at": [-124.41552, 43.11469], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "John Day", "cat": "town-bare", "at": [-118.9563, 44.41812], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "John Day, OR", "cat": "town", "at": [-118.9563, 44.41812], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Adams", "cat": "town-bare", "at": [-118.56409, 45.76633], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Adams, OR", "cat": "town", "at": [-118.56409, 45.76633], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lebanon", "cat": "town-bare", "at": [-122.90808, 44.53098], "km": 2.43, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lebanon, OR", "cat": "town", "at": [-122.90808, 44.53098], "km": 2.43, "src": "census-place-gazetteer"}
+{"q": "Canby", "cat": "town-bare", "at": [-122.68839, 45.26509], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Canby, OR", "cat": "town", "at": [-122.68839, 45.26509], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Cave Junction", "cat": "town-bare", "at": [-123.6481, 42.16666], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cave Junction, OR", "cat": "town", "at": [-123.6481, 42.16666], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Metolius", "cat": "town-bare", "at": [-121.17599, 44.58748], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Metolius, OR", "cat": "town", "at": [-121.17599, 44.58748], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Myrtle Point", "cat": "town-bare", "at": [-124.13308, 43.06268], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Myrtle Point, OR", "cat": "town", "at": [-124.13308, 43.06268], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Ione", "cat": "town-bare", "at": [-119.82197, 45.50291], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Ione, OR", "cat": "town", "at": [-119.82197, 45.50291], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Yoncalla", "cat": "town-bare", "at": [-123.29237, 43.60025], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Yoncalla, OR", "cat": "town", "at": [-123.29237, 43.60025], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Athena", "cat": "town-bare", "at": [-118.49299, 45.81348], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Athena, OR", "cat": "town", "at": [-118.49299, 45.81348], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Heppner", "cat": "town-bare", "at": [-119.56055, 45.35294], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Heppner, OR", "cat": "town", "at": [-119.56055, 45.35294], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Jacksonville", "cat": "town-bare", "at": [-122.96917, 42.31263], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Jacksonville, OR", "cat": "town", "at": [-122.96917, 42.31263], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Maupin", "cat": "town-bare", "at": [-121.08835, 45.17072], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Maupin, OR", "cat": "town", "at": [-121.08835, 45.17072], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Grass Valley", "cat": "town-bare", "at": [-120.78417, 45.35906], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Grass Valley, OR", "cat": "town", "at": [-120.78417, 45.35906], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Tualatin", "cat": "town-bare", "at": [-122.77472, 45.37686], "km": 2.63, "src": "census-place-gazetteer", "top": 5}
+{"q": "Tualatin, OR", "cat": "town", "at": [-122.77472, 45.37686], "km": 2.63, "src": "census-place-gazetteer"}
+{"q": "Woodburn", "cat": "town-bare", "at": [-122.86111, 45.14715], "km": 2.26, "src": "census-place-gazetteer", "top": 5}
+{"q": "Woodburn, OR", "cat": "town", "at": [-122.86111, 45.14715], "km": 2.26, "src": "census-place-gazetteer"}
+{"q": "La Grande", "cat": "town-bare", "at": [-118.08689, 45.32447], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "La Grande, OR", "cat": "town", "at": [-118.08689, 45.32447], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "St. Paul", "cat": "town-bare", "at": [-122.97717, 45.21225], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "St. Paul, OR", "cat": "town", "at": [-122.97717, 45.21225], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Idanha", "cat": "town-bare", "at": [-122.08319, 44.70152], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Idanha, OR", "cat": "town", "at": [-122.08319, 44.70152], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Powers", "cat": "town-bare", "at": [-124.07625, 42.885], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Powers, OR", "cat": "town", "at": [-124.07625, 42.885], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Umapine", "cat": "cdp-bare", "at": [-118.50094, 45.97593], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Umapine, OR", "cat": "cdp", "at": [-118.50094, 45.97593], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Black Butte Ranch", "cat": "cdp-bare", "at": [-121.66858, 44.36418], "km": 2.6, "src": "census-place-gazetteer", "top": 5}
+{"q": "Black Butte Ranch, OR", "cat": "cdp", "at": [-121.66858, 44.36418], "km": 2.6, "src": "census-place-gazetteer"}
+{"q": "Cherry Grove", "cat": "cdp-bare", "at": [-123.24813, 45.4507], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cherry Grove, OR", "cat": "cdp", "at": [-123.24813, 45.4507], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Svensen", "cat": "cdp-bare", "at": [-123.65542, 46.15642], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Svensen, OR", "cat": "cdp", "at": [-123.65542, 46.15642], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Grand Ronde", "cat": "cdp-bare", "at": [-123.62104, 45.07384], "km": 3.98, "src": "census-place-gazetteer", "top": 5}
+{"q": "Grand Ronde, OR", "cat": "cdp", "at": [-123.62104, 45.07384], "km": 3.98, "src": "census-place-gazetteer"}
+{"q": "Saunders Lake", "cat": "cdp-bare", "at": [-124.21174, 43.51968], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Saunders Lake, OR", "cat": "cdp", "at": [-124.21174, 43.51968], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lacomb", "cat": "cdp-bare", "at": [-122.74167, 44.58436], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lacomb, OR", "cat": "cdp", "at": [-122.74167, 44.58436], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Oatfield", "cat": "cdp-bare", "at": [-122.59409, 45.41254], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Oatfield, OR", "cat": "cdp", "at": [-122.59409, 45.41254], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Elmira", "cat": "cdp-bare", "at": [-123.35706, 44.07146], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Elmira, OR", "cat": "cdp", "at": [-123.35706, 44.07146], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Crawfordsville", "cat": "cdp-bare", "at": [-122.86493, 44.35608], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Crawfordsville, OR", "cat": "cdp", "at": [-122.86493, 44.35608], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Damascus", "cat": "cdp-bare", "at": [-122.44299, 45.42642], "km": 3.78, "src": "census-place-gazetteer", "top": 5}
+{"q": "Damascus, OR", "cat": "cdp", "at": [-122.44299, 45.42642], "km": 3.78, "src": "census-place-gazetteer"}
+{"q": "Tygh Valley", "cat": "cdp-bare", "at": [-121.16928, 45.2418], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Tygh Valley, OR", "cat": "cdp", "at": [-121.16928, 45.2418], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Alsea", "cat": "cdp-bare", "at": [-123.59583, 44.38182], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Alsea, OR", "cat": "cdp", "at": [-123.59583, 44.38182], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hayesville", "cat": "cdp-bare", "at": [-122.97371, 44.97928], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hayesville, OR", "cat": "cdp", "at": [-122.97371, 44.97928], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Gardiner", "cat": "cdp-bare", "at": [-124.10681, 43.73272], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Gardiner, OR", "cat": "cdp", "at": [-124.10681, 43.73272], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Kirkpatrick", "cat": "cdp-bare", "at": [-118.64988, 45.67959], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Kirkpatrick, OR", "cat": "cdp", "at": [-118.64988, 45.67959], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Eola", "cat": "cdp-bare", "at": [-123.12072, 44.93124], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Eola, OR", "cat": "cdp", "at": [-123.12072, 44.93124], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Redwood", "cat": "cdp-bare", "at": [-123.39283, 42.42091], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Redwood, OR", "cat": "cdp", "at": [-123.39283, 42.42091], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "White City", "cat": "cdp-bare", "at": [-122.83223, 42.43167], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "White City, OR", "cat": "cdp", "at": [-122.83223, 42.43167], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Chenoweth", "cat": "cdp-bare", "at": [-121.23428, 45.6164], "km": 2.15, "src": "census-place-gazetteer", "top": 5}
+{"q": "Chenoweth, OR", "cat": "cdp", "at": [-121.23428, 45.6164], "km": 2.15, "src": "census-place-gazetteer"}
+{"q": "Lookingglass", "cat": "cdp-bare", "at": [-123.4999, 43.1848], "km": 3.09, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lookingglass, OR", "cat": "cdp", "at": [-123.4999, 43.1848], "km": 3.09, "src": "census-place-gazetteer"}
+{"q": "Green", "cat": "cdp-bare", "at": [-123.3874, 43.1514], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Green, OR", "cat": "cdp", "at": [-123.3874, 43.1514], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Bly", "cat": "cdp-bare", "at": [-121.04345, 42.39167], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bly, OR", "cat": "cdp", "at": [-121.04345, 42.39167], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "McKay", "cat": "cdp-bare", "at": [-118.68418, 45.49235], "km": 4.4, "src": "census-place-gazetteer", "top": 5}
+{"q": "McKay, OR", "cat": "cdp", "at": [-118.68418, 45.49235], "km": 4.4, "src": "census-place-gazetteer"}
+{"q": "Tumalo", "cat": "cdp-bare", "at": [-121.32798, 44.15606], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Tumalo, OR", "cat": "cdp", "at": [-121.32798, 44.15606], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Oregon Shores", "cat": "cdp-bare", "at": [-121.92071, 42.53803], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Oregon Shores, OR", "cat": "cdp", "at": [-121.92071, 42.53803], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Harper", "cat": "cdp-bare", "at": [-117.62654, 43.85697], "km": 2.4, "src": "census-place-gazetteer", "top": 5}
+{"q": "Harper, OR", "cat": "cdp", "at": [-117.62654, 43.85697], "km": 2.4, "src": "census-place-gazetteer"}
+{"q": "West Slope", "cat": "cdp-bare", "at": [-122.77301, 45.49621], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "West Slope, OR", "cat": "cdp", "at": [-122.77301, 45.49621], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Beaver", "cat": "cdp-bare", "at": [-123.82462, 45.27901], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Beaver, OR", "cat": "cdp", "at": [-123.82462, 45.27901], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Cascadia", "cat": "cdp-bare", "at": [-122.50264, 44.393], "km": 2.03, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cascadia, OR", "cat": "cdp", "at": [-122.50264, 44.393], "km": 2.03, "src": "census-place-gazetteer"}
+{"q": "Summit", "cat": "cdp-bare", "at": [-123.57671, 44.63605], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Summit, OR", "cat": "cdp", "at": [-123.57671, 44.63605], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "San Marine", "cat": "cdp-bare", "at": [-124.094, 44.35473], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "San Marine, OR", "cat": "cdp", "at": [-124.094, 44.35473], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Boring", "cat": "cdp-bare", "at": [-122.3725, 45.43127], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Boring, OR", "cat": "cdp", "at": [-122.3725, 45.43127], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Bunker Hill", "cat": "cdp-bare", "at": [-124.21233, 43.34737], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bunker Hill, OR", "cat": "cdp", "at": [-124.21233, 43.34737], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Crooked River Ranch", "cat": "cdp-bare", "at": [-121.27572, 44.42418], "km": 4.13, "src": "census-place-gazetteer", "top": 5}
+{"q": "Crooked River Ranch, OR", "cat": "cdp", "at": [-121.27572, 44.42418], "km": 4.13, "src": "census-place-gazetteer"}
+{"q": "Dillard", "cat": "cdp-bare", "at": [-123.42619, 43.10824], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Dillard, OR", "cat": "cdp", "at": [-123.42619, 43.10824], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Prineville Lake Acres", "cat": "cdp-bare", "at": [-120.78888, 44.16758], "km": 2.33, "src": "census-place-gazetteer", "top": 5}
+{"q": "Prineville Lake Acres, OR", "cat": "cdp", "at": [-120.78888, 44.16758], "km": 2.33, "src": "census-place-gazetteer"}
+{"q": "Mission", "cat": "cdp-bare", "at": [-118.66553, 45.65857], "km": 2.51, "src": "census-place-gazetteer", "top": 5}
+{"q": "Mission, OR", "cat": "cdp", "at": [-118.66553, 45.65857], "km": 2.51, "src": "census-place-gazetteer"}
+{"q": "Mapleton", "cat": "cdp-bare", "at": [-123.86483, 44.03342], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Mapleton, OR", "cat": "cdp", "at": [-123.86483, 44.03342], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Oceanside", "cat": "cdp-bare", "at": [-123.96126, 45.4549], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Oceanside, OR", "cat": "cdp", "at": [-123.96126, 45.4549], "km": 2.0, "src": "census-place-gazetteer"}

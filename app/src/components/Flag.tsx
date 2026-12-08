@@ -1,5 +1,6 @@
 import { type ReactNode, useId } from "react";
 import { COUNTRY_FLAGS } from "./flags/countries";
+import { US_STATE_FLAGS } from "./flags/usStates";
 
 /**
  * A region's flag, drawn here (no flag CDN: nothing loads from a third party). Always 3:2,
@@ -205,4 +206,5 @@ const FLAGS: Record<string, (id: string) => ReactNode> = {
   "us-tx": texas,
   "us-ny": newYork,
   "us-ca": california,
+  ...US_STATE_FLAGS,
 };

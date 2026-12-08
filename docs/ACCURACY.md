@@ -520,6 +520,41 @@ Not scored: Brussels, where a street is in the index in French, in Dutch and und
 OpenStreetMap's bilingual name (neither held-out municipality is bilingual), and the 134,186
 Walloon register rows without a position.
 
+### 2026-12-08: the other US states' first builds
+
+Each state scaffolded by `scripts/make_us_state.py` is scored on its own corpus before it is
+published (`app/corpus/search/README.md`): 600 addresses from the two counties (or ZIP codes) its
+module holds out of the index, so the address columns say what search does **where there is no
+address register**, from OpenStreetMap and the Census ranges alone; 40 ZIP codes; places from the
+Census gazetteer. Share of queries whose first result is right (street-only cases and bare names
+are judged on the first five). Floors in `thresholds.json` are two points under these.
+
+<!-- states-scores:start (regenerated as states are published) -->
+| State | Queries | All | Google's shape | With town | Typed | Street only (first five) | ZIP | Town | Town, bare | Community | Community, bare |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Connecticut | 758 | **92%** | 96% | 95% | 91% | 90% | 100% | 84% | 100% | 75% | 85% |
+| Delaware | 796 | **89%** | 86% | 86% | 82% | 93% | 100% | 93% | 96% | 81% | 90% |
+| Vermont | 800 | **96%** | 95% | 93% | 95% | 99% | 100% | 98% | 100% | 92% | 92% |
+<!-- states-scores:end -->
+
+What the numbers say. States whose addresses are well mapped in OpenStreetMap (Vermont, whose
+E911 points were imported there; Connecticut) score in the nineties even in their held-out
+counties. States where the held-out counties are rural and OpenStreetMap has few house numbers
+(Colorado's Park and Yuma, Pennsylvania's Wyoming) fall to the sixties and seventies, as Texas did:
+the Census range puts the number within half a mile but not within the 0.3 km an address case
+allows, or the street is one of many of its name in a big state. Inside the counties whose points
+are in the index the reference sets score far higher; they are not answer keys.
+
+Found while measuring, and fixed for every state: a town over the state line typed with its state
+("Valdosta, GA" from Florida, "Cheyenne, WY" from Colorado) found nothing, because Georgia's and
+Wyoming's extracts don't hold their own boundary whole (`DATA-SOURCES.md`, "Geofabrik state
+extracts"). Known and not fixed: a university whose name is on several sites can list a satellite
+first ("University of Vermont" finds its Newport site before the campus), so those named cases are
+judged on the first five.
+
+Not measured: driving (no US reference isochrones), and public transport against TravelTime
+(December's 100 hits were spent on 2026-12-06; `traveltime` is refused by the guard until January).
+
 ## Tuning history
 
 Tuning lives in `pipeline/hah/regions/gb_tuning.json` (copied into the manifest) and was

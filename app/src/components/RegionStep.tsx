@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { COUNTRIES, REGIONS } from "../config";
 import { browserTimeZone, countryOf, guessRegion, orderRegions, type RegionEntry } from "../data/region";
 import { useApp } from "../state/store";
@@ -23,6 +23,19 @@ export function groupRegions(ordered: RegionEntry[]): { country: string | null; 
 
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
+/** A country with more regions than this gets a box to find one by name (the USA's states). */
+export const FIND_FROM = 9;
+
+/** The regions a few typed letters mean: the start of any word of the name, or a state's two letters. */
+export function matchRegions(rows: RegionEntry[], typed: string): RegionEntry[] {
+  const q = typed.trim().toLowerCase().replace(/\s+/g, " ");
+  if (!q) return rows;
+  return rows.filter((r) => {
+    const name = r.name.toLowerCase();
+    return name.startsWith(q) || name.split(" ").some((w) => w.startsWith(q)) || (q.length === 2 && r.id.split("-")[1] === q);
+  });
+}
+
 /**
  * "Where are you looking?", in the same two levels as the map beside it on a desktop: first the
  * countries, the likeliest first (guessed from the browser's time zone, with no network call);
@@ -46,6 +59,11 @@ export function RegionStep() {
   // a country's regions, if it has any here (a level with none shows the countries)
   const inside = groups.find((g) => g.country && g.country === wanted);
   const level = inside ? wanted : null;
+  // a long list (the USA's states) can be narrowed by typing
+  const [typed, setTyped] = useState("");
+  const finding = !!inside && inside.regions.length >= FIND_FROM;
+  const shown = inside ? (finding ? matchRegions(inside.regions, typed) : inside.regions) : [];
+  useEffect(() => setTyped(""), [level]);
   const options = useRef<HTMLDivElement>(null);
   // where the keyboard goes after the level changes from the list: the first row, or back to the country
   const focusNext = useRef<string | null>(null);
@@ -125,9 +143,39 @@ export function RegionStep() {
           All countries
         </button>
       )}
+      {finding && level && (
+        <div className="find-region">
+          <label className="field-label" htmlFor="find-region">
+            Find a {COUNTRIES[level].part}
+          </label>
+          <input
+            id="find-region"
+            type="text"
+            value={typed}
+            autoComplete="off"
+            autoCapitalize="words"
+            spellCheck={false}
+            enterKeyHint="go"
+            onChange={(e) => setTyped(e.target.value)}
+            onKeyDown={(e) => {
+              // Enter takes the first one left; Escape clears what was typed before it means "back"
+              if (e.key === "Enter" && typed.trim() && shown.length) void choose(shown[0].id);
+              else if (e.key === "Escape" && typed) {
+                e.preventDefault();
+                setTyped("");
+              }
+            }}
+          />
+        </div>
+      )}
+      {finding && level && typed.trim() && !shown.length && (
+        <p className="find-none" role="status">
+          No map of a {COUNTRIES[level].part} called “{typed.trim()}” yet.
+        </p>
+      )}
       <div className="options" ref={options}>
         {inside
-          ? inside.regions.map((r) => regionRow(r, false))
+          ? shown.map((r) => regionRow(r, false))
           : groups.map(({ country, regions: rows }) => {
               if (!country) return rows.map((r) => regionRow(r, true));
               const here = changing && !!current && countryOf(current) === country && current.includes("-");
