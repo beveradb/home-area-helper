@@ -79,6 +79,8 @@ class AddressPoints:
     member: str = ""
     #: (csv) the register writes names in capitals ("STORGATA"): title-case streets and towns
     title_case: bool = False
+    #: (csv) only its towns are in capitals ("OSLO", Norway's post towns): title-case those alone
+    title_city: bool = False
 
 
 def title(s: str) -> str:
@@ -287,6 +289,7 @@ def parse_csv_rows(rows, ap: AddressPoints, bbox: list[float]) -> tuple[list[Poi
     out: list[Point] = []
     held = 0
     fix = title if ap.title_case else (lambda v: v)
+    fix_city = title if (ap.title_case or ap.title_city) else (lambda v: v)
     for r in rows:
         if ap.hold_out and _held(r, ap.hold_out):
             held += 1
@@ -303,7 +306,7 @@ def parse_csv_rows(rows, ap: AddressPoints, bbox: list[float]) -> tuple[list[Poi
         number = number.replace(" ", "")
         if not number or not street or not any(ch.isdigit() for ch in number):
             continue
-        out.append((fix(street), number, fix(_v(r, c["city"])) if "city" in c else "", _v(r, c["postcode"]) if "postcode" in c else "",
+        out.append((fix(street), number, fix_city(_v(r, c["city"])) if "city" in c else "", _v(r, c["postcode"]) if "postcode" in c else "",
                     round(lon, 5), round(lat, 5)))
     return out, held
 

@@ -33,9 +33,10 @@ export interface PropertyPrefs {
  * three accepted ~2,700-character polylines (438 vertices) and returned listings; Zoopla and
  * OnTheMarket honour keyhole holes, Rightmove ignores them (see docs/OPERATIONS.md).
  */
-// (FINN's area is written out point by point, about 20 characters each; its budget is in the same
-// measure as the others, the escaped polyline, at about 6 characters a point: 150 points)
-export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500, funda: 1450, finn: 900, immoweb: 1450 };
+// (FINN's area is written out point by point, about 17 characters each; its budget is in the same
+// measure as the others, the escaped polyline, at about 6 characters a point. A 300-point ring,
+// 5,159 characters, came back whole on 2026-12-08: the budget is about 250 points)
+export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500, funda: 1450, finn: 1500, immoweb: 1450 };
 export const MAX_PARTS = 8;
 /** Portals that respect keyhole holes; others search the whole outer ring. */
 export const HONOURS_HOLES: Record<PortalId, boolean> = { zoopla: true, rightmove: false, onthemarket: true, funda: false, finn: false, immoweb: false };

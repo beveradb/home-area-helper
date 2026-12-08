@@ -176,8 +176,9 @@ def main() -> None:
             shapes["gb"] = great_britain(g)
             regions["gb"] = path(projected(shapes["gb"]), TOL_FINE, 0.5)
         for rid, (a3, home) in COUNTRY_REGIONS.items():
-            if code == a3:
-                shapes[rid] = home_land(geom, home)
+            # (a country may be several of Natural Earth's: Finland is "FIN+ALD", with Åland)
+            if code in a3.split("+"):
+                shapes[rid] = unary_union([shapes[rid], home_land(geom, home)]) if rid in shapes else home_land(geom, home)
                 regions[rid] = path(projected(shapes[rid]), TOL_FINE, 0.5)
         d = path(projected(g), TOL_LAND, 30.0)
         if d:

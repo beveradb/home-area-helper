@@ -186,10 +186,10 @@ const words = (s: string) => new Set(s.split(" "));
 export const LANGUAGES: Record<string, Language> = {
   nl: { numberAfter: true, streetEnd: DUTCH_STREET_END, ordinal: DUTCH_ORDINAL },
   de: { numberAfter: true, streetEnd: /(?:strasse|str|weg|gasse|allee|platz|ring|damm|ufer|chaussee|steig|pfad|markt|promenade)$/ },
-  nb: { numberAfter: true, streetEnd: /(?:gate|gata|gaten|vei|veien|veg|vegen|plass|plassen|alle|stien|bakken|svingen|kroken|brygga|tunet|faret|ringen|kaia|torget|torg)$/ },
-  sv: { numberAfter: true, streetEnd: /(?:gatan|gata|vagen|vag|stigen|grand|granden|torget|allen|backen|leden|kajen|esplanaden|plan|platsen)$/ },
+  nb: { numberAfter: true, streetEnd: /(?:gate|gata|gaten|vei|veien|veg|vegen|plass|plassen|alle|stien|bakken|svingen|kroken|brygga|brygge|tunet|faret|ringen|kaia|torget|torg|stubben|gutua|toppen|grenda|lokka|kleiva|gangen|smauet|stredet|veita|terrasse)$/ },
+  sv: { numberAfter: true, streetEnd: /(?:gatan|gata|vagen|vag|stigen|stig|grand|granden|torget|torg|allen|backen|leden|kajen|esplanaden|promenaden|slingan|plan|platsen|plats)$/ },
   da: { numberAfter: true, streetEnd: /(?:gade|vej|vejen|alle|straede|plads|boulevard|vaenget|stien|torv|kaj|vaenge)$/ },
-  fi: { numberAfter: true, streetEnd: /(?:katu|tie|kuja|polku|vayla|kaari|rinne|tori|aukio|gatan|vagen|gata|vag|granden)$/ },
+  fi: { numberAfter: true, streetEnd: /(?:katu|tie|kuja|polku|vayla|kaari|kaarre|kierto|portti|raitti|rinne|tori|aukio|puistikko|gatan|vagen|gata|vag|granden|grand|stigen|backen|brinken|bagen|svangen|stranden|esplanaden|allen)$/ },
   fr: { streetStart: words("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement") },
   es: { numberAfter: true, streetStart: words("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa passeig rua kalea glorieta pasaje") },
   it: { numberAfter: true, streetStart: words("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita") },

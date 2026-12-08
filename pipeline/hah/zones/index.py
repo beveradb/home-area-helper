@@ -26,6 +26,23 @@ LEVELS = [
     {"value": 8, "label": "Best 30%", "short": "Top 30%"},
     {"value": 10, "label": "Best 10%", "short": "Top 10%"},
 ]
+#: for a measure of hardship, as the US states' index words it: it describes the measure, and
+#: calls no place or people "best" or "worst"
+HARDSHIP_LEVELS = [
+    {"value": 0, "label": "Any", "short": "Any"},
+    {"value": 4, "label": "Avoid the highest 30%", "short": "Not top 30%"},
+    {"value": 6, "label": "Lower half", "short": "Lower half"},
+    {"value": 8, "label": "Lowest 30%", "short": "Lowest 30%"},
+    {"value": 10, "label": "Lowest 10%", "short": "Lowest 10%"},
+]
+#: for a plain income figure (Norway, Belgium)
+INCOME_LEVELS = [
+    {"value": 0, "label": "Any", "short": "Any"},
+    {"value": 4, "label": "Avoid the lowest 30%", "short": "Not lowest 30%"},
+    {"value": 6, "label": "Upper half", "short": "Upper half"},
+    {"value": 8, "label": "Highest 30%", "short": "Highest 30%"},
+    {"value": 10, "label": "Highest 10%", "short": "Highest 10%"},
+]
 
 
 @dataclass(frozen=True)
@@ -42,6 +59,8 @@ class Indicator:
     #: the two ends of its scale, worst first
     scale: tuple[str, str] = ("Worst", "Best")
     ends: tuple[str, str] = ("Anywhere", "Only the best areas")
+    #: its own words for the levels (HARDSHIP_LEVELS, INCOME_LEVELS), else LEVELS
+    levels: tuple[dict, ...] | None = None
 
     def __post_init__(self) -> None:
         if self.id not in CANONICAL:
@@ -163,7 +182,7 @@ def index_meta(*, nations: dict[str, tuple[str, int]], indicators: list[Indicato
                 "label": ind.label,
                 "nations": in_nations(ind),
                 "featured": ind.featured,
-                "words": {"chip": ind.chip or ind.label, "help": ind.help, "levels": [dict(level) for level in LEVELS],
+                "words": {"chip": ind.chip or ind.label, "help": ind.help, "levels": [dict(level) for level in (ind.levels or LEVELS)],
                           "ends": list(ind.ends), "scale": list(ind.scale)},
             }
             for ind in indicators if in_nations(ind)

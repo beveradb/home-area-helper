@@ -86,6 +86,11 @@ DRIVE_DEFAULTS_KMH = {
     "ie": _metric(120, 100, 50, 40) | {"primary": 90, "secondary": 75, "tertiary": 60, "unclassified": 50},
     "au": _metric(110, 100, 50, 45), "nz": _metric(100, 100, 50, 45) | {"trunk": 100, "primary": 85},
     "ca": _metric(100, 80, 50, 40) | {"trunk": 90, "primary": 75, "secondary": 65, "tertiary": 55, "unclassified": 50},
+    # Sweden: 70 outside built-up areas unless signed (often 80 or 90), 50 inside, motorways 110.
+    # Finland: 80 outside, 50 inside, motorways 120 in summer and 100 in winter (the timetables are
+    # December's: 100).
+    "se": _metric(110, 80, 50, 40) | {"trunk": 90, "primary": 80, "secondary": 70, "tertiary": 60, "unclassified": 50},
+    "fi": _metric(100, 80, 50, 40) | {"trunk": 90, "primary": 80, "secondary": 70, "tertiary": 60, "unclassified": 50},
     # Norway: 80 outside built-up areas, 50 inside, motorways 110 (90 to 110 as signed)
     "no": _metric(110, 80, 50, 40) | {"trunk": 85, "primary": 75, "secondary": 65, "tertiary": 55, "unclassified": 50},
     # a European country with 130 motorways and 50 in town (France, Belgium 120, Spain 120 …): each
@@ -100,6 +105,8 @@ IMPLIED_KMH = {
     "au": {"au:urban": 50, "au:rural": 100, "au:motorway": 110, "au:school": 40},
     "nz": {"nz:urban": 50, "nz:rural": 100, "nz:motorway": 100},
     "no": {"no:urban": 50, "no:rural": 80, "no:motorway": 110, "no:living_street": 15},
+    "se": {"se:urban": 50, "se:rural": 70, "se:trunk": 90, "se:motorway": 110},
+    "fi": {"fi:urban": 50, "fi:rural": 80, "fi:trunk": 100, "fi:motorway": 100},
     "ca": {"ca:urban": 50, "ca:rural": 80, "ca:motorway": 100,
            **{f"ca-{p}:urban": 50 for p in ("on", "qc", "bc", "ab", "mb", "sk", "ns", "nb", "nl", "pe")},
            **{f"ca-{p}:rural": 80 for p in ("on", "qc", "bc", "ab", "mb", "sk", "ns", "nb", "nl", "pe")}},
