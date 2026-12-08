@@ -86,7 +86,7 @@ def test_region_config():
                "København": (12.57, 55.68)}
     for name, (lon, lat) in outside.items():
         assert not c.within(lon, lat), name
-    assert (c.profile, c.locale, c.timezone, c.holidays, c.basemap_max_zoom, c.language) == ("no", "en-GB", "Europe/Oslo", "NO", 12, "nb")
+    assert (c.profile, c.locale, c.timezone, c.holidays, c.basemap_max_zoom, c.language) == ("no", "en-GB", "Europe/Oslo", "NO", 13, "nb")
     assert c.admin_levels == (2, 4, 7) and c.show_level == 4 and c.home == "Norge"
     assert c.country_names == ("Norway", "Norge", "Noreg", "NO")
     assert isinstance(c.postcode, PostcodeFormat)

@@ -117,7 +117,11 @@ COUNTRY = Country(
     portals=[],
     home_links=[],
     listings=None,
-    basemap_max_zoom=12,
+    # cut to Finland's own land (with Åland), in two files by zoom: to z12 310 MB, z13 252 MB
+    # (dry runs, 2026-12-08; one file may be 500 MB)
+    basemap_max_zoom=13,
+    basemap_outline=("FIN+ALD", (19.0, 59.5, 32.0, 70.2)),
+    basemap_bands=(13,),
 )
 REGION = COUNTRY.region
 build_zones, build_roads, build_walkability, build_geocode, build_basemap, build_transit, build_manifest = COUNTRY.steps()

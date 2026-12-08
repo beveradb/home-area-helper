@@ -185,6 +185,12 @@ class Country:
     home_links: list[dict] = field(default_factory=list)
     listings: dict | None = None
     basemap_max_zoom: int = 13
+    #: cut the basemap to the country's own land (``area.country_outline``): its Natural Earth
+    #: code(s) and the box its home land is in. For a country whose box or ring holds much more
+    #: than itself; the map is then blank beyond its coast and border.
+    basemap_outline: tuple[str, tuple[float, float, float, float]] | None = None
+    #: zooms at which a new basemap file starts, where one file would be over 500 MB (``basemap.py``)
+    basemap_bands: tuple[int, ...] = ()
 
     def __post_init__(self) -> None:
         self.clip = Area(self.area) if self.area else None
@@ -277,7 +283,12 @@ class Country:
     def build_basemap(self, out_dir: Path) -> dict:
         from ..basemap import build_basemap as _build
 
-        return _build(out_dir, self.bbox, self.id, maxzoom=self.basemap_max_zoom)
+        outline = None
+        if self.basemap_outline is not None:
+            from ..area import country_outline
+
+            outline = country_outline(self.basemap_outline[0], self.basemap_outline[1])
+        return _build(out_dir, self.bbox, self.id, maxzoom=self.basemap_max_zoom, outline=outline, bands=self.basemap_bands)
 
     def build_transit(self, out_dir: Path) -> dict | None:
         from ..transit import build_transit as _build

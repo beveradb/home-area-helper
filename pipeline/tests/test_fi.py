@@ -72,7 +72,7 @@ def test_region_config():
                              "Umeå": (20.26, 63.83), "Tromsø": (18.96, 69.65)}.items():
         assert not inside(lon, lat), name
     c = fi.COUNTRY
-    assert (c.profile, c.locale, c.timezone, c.holidays, c.basemap_max_zoom, c.language) == ("fi", "en-GB", "Europe/Helsinki", "FI", 12, "fi")
+    assert (c.profile, c.locale, c.timezone, c.holidays, c.basemap_max_zoom, c.language) == ("fi", "en-GB", "Europe/Helsinki", "FI", 13, "fi")
     assert c.admin_levels == (2, 4, 8) and c.show_level == 8 and c.home == "Suomi / Finland"
     assert c.country_names == ("Finland", "Suomi", "FI")
     assert isinstance(c.postcode, PostcodeFormat)

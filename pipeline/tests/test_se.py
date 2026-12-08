@@ -91,7 +91,7 @@ def test_region_config():
                              "Oulu": (25.47, 65.01), "Aarhus": (10.2, 56.16), "Mariehamn": (19.94, 60.1)}.items():
         assert not ring.contains(lon, lat), name
     c = se.COUNTRY
-    assert (c.profile, c.locale, c.timezone, c.holidays, c.language, c.basemap_max_zoom) == ("se", "en-GB", "Europe/Stockholm", "SE", "sv", 12)
+    assert (c.profile, c.locale, c.timezone, c.holidays, c.language, c.basemap_max_zoom) == ("se", "en-GB", "Europe/Stockholm", "SE", "sv", 13)
     assert c.admin_levels == (2, 4, 7) and c.show_level == 4 and c.home == "Sverige"
     assert c.country_names == ("Sweden", "Sverige", "SE")
     assert isinstance(c.postcode, PostcodeFormat)

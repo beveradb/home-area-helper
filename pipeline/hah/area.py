@@ -50,3 +50,48 @@ class Area:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text)
         return path
+
+
+def country_outline(codes: str, home: tuple[float, float, float, float], *, margin_deg: float = 0.02,
+                    tolerance_deg: float = 0.01) -> dict:
+    """A country's own land as a GeoJSON feature, a little wider than its coast (``margin_deg``):
+    what a basemap is cut to when the region's box or ring holds far more than the country
+    (Norway's ring takes in half of Sweden, and its basemap for the ring is three times the
+    500 MB a file may be). ``codes``: Natural Earth ADM0_A3 codes joined by "+" ("FIN+ALD");
+    ``home``: the box its home land is in (parts whose middle is outside are left out)."""
+    import subprocess
+
+    from shapely import make_valid
+    from shapely.geometry import mapping, shape
+    from shapely.ops import unary_union
+
+    from .sources import Source, cache_dir, fetch
+
+    zipped = fetch(Source(key="world/ne_10m_admin_0_countries.zip",
+                          url="https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip",
+                          licence="Public domain (Natural Earth terms of use)", attribution="Made with Natural Earth"))
+    lines = cache_dir() / "world/ne_10m_admin_0_countries.named.geojsonseq"
+    if not lines.exists() or lines.stat().st_size == 0:
+        tmp = lines.with_name(lines.name + ".partial")
+        tmp.unlink(missing_ok=True)
+        subprocess.run(["ogr2ogr", "-f", "GeoJSONSeq", str(tmp), f"/vsizip/{zipped}/{zipped.stem}.shp",
+                        "-select", "ADM0_A3,NAME", "-lco", "COORDINATE_PRECISION=5"], check=True)
+        tmp.replace(lines)
+    w, s, e, n = home
+    wanted, parts = set(codes.split("+")), []
+    with open(lines, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip().lstrip("\x1e")
+            if not line:
+                continue
+            feature = json.loads(line)
+            if feature["properties"]["ADM0_A3"] not in wanted:
+                continue
+            geom = make_valid(shape(feature["geometry"]))
+            for part in getattr(geom, "geoms", [geom]):
+                if w <= part.centroid.x <= e and s <= part.centroid.y <= n:
+                    parts.append(part)
+    if not parts:
+        raise ValueError(f"no land for {codes} inside {home} in Natural Earth")
+    outline = unary_union(parts).buffer(margin_deg).simplify(tolerance_deg)
+    return {"type": "Feature", "properties": {}, "geometry": mapping(outline)}

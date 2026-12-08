@@ -147,3 +147,29 @@ def test_csv_address_register(tmp_path, monkeypatch):
     points, held = ap_mod.read_points(ap, [4.0, 57.5, 31.5, 71.5])
     assert held == 1
     assert points == [("Storgata", "5b", "Oslo", "0184", 10.752, 59.914), ("Storgata", "7", "Oslo", "0184", 10.753, 59.915)]
+
+
+def test_basemap_in_bands(tmp_path, monkeypatch):
+    """A large country's basemap: one file per band of zooms, the later ones listed in `more`."""
+    from hah import basemap
+
+    cut = []
+
+    def fake_extract(bbox, maxzoom, key, *, outline=None, minzoom=0, **_):
+        cut.append((minzoom, maxzoom, outline is not None))
+        f = tmp_path / f"{key}-{minzoom}-{maxzoom}.pmtiles"
+        f.write_bytes(b"x" * (10 + maxzoom))
+        return f
+
+    monkeypatch.setattr(basemap, "extract_basemap", fake_extract)
+    monkeypatch.setattr(basemap, "install_assets", lambda out: {"fonts": 0, "sprites": 0})
+    out = tmp_path / "out"
+    meta = basemap.build_basemap(out, [10, 55, 25, 69], "se", maxzoom=13, outline={"type": "Feature"}, bands=(12, 13))
+    assert cut == [(0, 11, True), (12, 12, True), (13, 13, True)]
+    assert meta["file"] == "basemap/se.pmtiles" and meta["maxzoom"] == 13
+    assert meta["more"] == [{"file": "basemap/se-z12.pmtiles", "minzoom": 12, "maxzoom": 12},
+                            {"file": "basemap/se-z13.pmtiles", "minzoom": 13, "maxzoom": 13}]
+    assert sorted(p.name for p in (out / "basemap").glob("*.pmtiles")) == ["se-z12.pmtiles", "se-z13.pmtiles", "se.pmtiles"]
+    # one file, as before: no `more`
+    meta = basemap.build_basemap(out, [10, 55, 25, 69], "se", maxzoom=12)
+    assert "more" not in meta and [p.name for p in (out / "basemap").glob("*.pmtiles")] == ["se.pmtiles"]

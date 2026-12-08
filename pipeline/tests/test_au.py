@@ -46,7 +46,7 @@ def test_region_config():
         assert not (w < lon < e and s < lat < n), name
     c = au.COUNTRY
     assert (c.profile, c.admin_levels, c.show_level, c.home) == ("au", (4, 6), 4, "Australia")
-    assert c.timezone is None and c.holidays == "AU" and c.basemap_max_zoom == 12 and c.locale == "en-GB"
+    assert c.timezone is None and c.holidays == "AU" and c.basemap_max_zoom == 13 and c.locale == "en-GB"
     assert c.osm[0].key == "osm/australia-latest.osm.pbf" and c.osm[0].url.endswith("/australia-oceania/australia-latest.osm.pbf")
     assert c.country_names == ("Australia", "AU", "AUS") and c.portals == [] and c.listings is None
 
