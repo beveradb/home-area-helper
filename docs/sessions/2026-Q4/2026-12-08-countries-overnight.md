@@ -77,6 +77,7 @@ agreed a publish lock, ports, and who merges what.
 | Finland | `/fi` | own index, postcode areas | on our map: Oikotie | 97% of 260 |
 | Iceland | `/is` | own index, 205 small areas | Igloo box link (rent) | 81% of 359 |
 | Luxembourg | `/lu` | salaries and unemployment per commune | athome.lu links carry the area | 94% of 420 |
+| Czechia | `/cz` | own index per municipality and city borough | on our map: Sreality; box links | 96% of 559 |
 
 (Corrected at the end of the session: see the last section for what merged after this was drafted.)
 
