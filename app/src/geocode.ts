@@ -190,6 +190,8 @@ export const LANGUAGES: Record<string, Language> = {
   sv: { numberAfter: true, streetEnd: /(?:gatan|gata|vagen|vag|stigen|stig|grand|granden|torget|torg|allen|backen|leden|kajen|esplanaden|promenaden|slingan|plan|platsen|plats)$/ },
   da: { numberAfter: true, streetEnd: /(?:gade|vej|vejen|alle|straede|plads|boulevard|vaenget|stien|torv|kaj|vaenge)$/ },
   fi: { numberAfter: true, streetEnd: /(?:katu|tie|kuja|polku|vayla|kaari|kaarre|kierto|portti|raitti|rinne|tori|aukio|puistikko|gatan|vagen|gata|vag|granden|grand|stigen|backen|brinken|bagen|svangen|stranden|esplanaden|allen)$/ },
+  // Icelandic: one word, the number after; the nominative and the dative an address is written in
+  is: { numberAfter: true, streetEnd: /(?:gata|gotu|vegur|vegi|braut|stigur|stig|straeti|trod|sund|sundi|torg|torgi)$/ },
   fr: { streetStart: words("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement clos ruelle chaussee venelle hameau cite dreve") },
   // Belgium: Dutch, French and German in one country, the number after the street in all three
   be: {
@@ -1332,7 +1334,8 @@ export class Geocoder {
         const here: PlaceResult = { label: hit.area ?? found.code.toUpperCase().replace(/\s+/g, " "), detail: hit.area ? (this.format.areaLabel ?? this.format.label) : this.format.label, kind: "postcode", at };
         if (found.whole || found.rest.length < 2 || /^\d+\s?[a-z]?$/i.test(found.rest)) return [here];
         postcodeAfter = here;
-        nameQuery = cleanQuery(found.rest, this.state);
+        // ("…, Newtown NSW 2042": with the code gone, the state before it is at the end)
+        nameQuery = cleanQuery(dropCountry(found.rest, this.opts.countryNames), this.state);
         if (!around) around = at;
       }
     } else if (this.ukCodes) {

@@ -79,6 +79,12 @@ describe("a pattern country's search", () => {
     expect(r[0]).toMatchObject({ kind: "address", label: "12 Smith Street" });
     expect(r[1]).toMatchObject({ kind: "postcode", label: "2010" });
   });
+  test("the state before the code is dropped with it", async () => {
+    const g = geocoder(files, { postcode: "pattern", postcodeFormat: AU, countryNames: ["Australia", "NSW", "New South Wales"], locale: "en-GB", find, admin: "geocode/admin.json", bbox: [112, -44, 154, -10] });
+    const r = await g.search("12 Smith Street, Surry Hills NSW 2010");
+    expect(r[0]).toMatchObject({ kind: "address", label: "12 Smith Street" });
+    expect((await g.search("Sydney NSW"))[0]).toMatchObject({ label: "Sydney", kind: "city" });
+  });
   test("a place and its code", async () => {
     const r = await au().search("Sydney 2000");
     expect(r.map((x) => x.kind)).toContain("postcode");

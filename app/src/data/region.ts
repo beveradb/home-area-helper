@@ -92,6 +92,9 @@ const ZONE_REGIONS: Record<string, string> = {
   "Europe/Stockholm": "se",
   "Europe/Copenhagen": "dk",
   "Europe/Helsinki": "fi",
+  "Atlantic/Reykjavik": "isl",
+  "Europe/Luxembourg": "lu",
+  "Europe/Prague": "cz",
 };
 /** Countries with several time zones, by the start of the zone's name. */
 const ZONE_PREFIXES: [string, string][] = [["Australia/", "au"]];

@@ -244,6 +244,16 @@ const CASES: Record<string, Case[]> = {
     // 2026-12-04: a street spelled out ("Second", which typing turns into "2nd") was never looked up
     { q: "Second Avenue, Hove", expect: { label: "Second Avenue" }, near: [-0.1668, 50.8259], km: 0.5 },
   ],
+  se: [
+    { q: "Stockholm", expect: { label: "Stockholm", kind: "city" }, near: [18.07, 59.325], km: 5 },
+    { q: "Göteborg", expect: { label: "Göteborg" }, near: [11.967, 57.707], km: 5 },
+    { q: "Gothenburg", expect: { label: "Göteborg" }, near: [11.967, 57.707], km: 5 },
+    { q: "Malmo", expect: { label: "Malmö" }, near: [13.0, 55.605], km: 5 },
+    { q: "111 51", expect: { label: "111 51", kind: "postcode" }, near: [18.065, 59.333], km: 2 },
+    { q: "Sveavägen 44, 111 34 Stockholm", expect: { label: "Sveavägen 44", kind: "address" }, near: [18.0627, 59.3368], km: 0.3 },
+    { q: "KTH", expect: (r) => /Tekniska/.test(r.label), near: [18.07, 59.35], km: 2 },
+    { q: "Stockholms centralstation", expect: (r) => /centralstation/.test(r.label), near: [18.058, 59.33], km: 1 },
+  ],
   // countries added 2026-12-08: cities, a university, a postcode, a street, a suburb
   be: [
     { q: "Gent", expect: { label: "Gent", kind: "city" }, near: [3.725, 51.054], km: 4 },
@@ -284,6 +294,16 @@ const CASES: Record<string, Case[]> = {
     { q: "Grafton Street, Dublin", expect: (r) => /Grafton Street/.test(r.label), near: [-6.26, 53.341], km: 0.6 },
     // the whole island's roads and places are in the region: Northern Ireland's too
     { q: "Belfast, Northern Ireland", expect: { label: "Belfast" }, near: [-5.93, 54.597], km: 5 },
+  ],
+  isl: [
+    { q: "Reykjavík", expect: { label: "Reykjavík", kind: "city" }, near: [-21.94, 64.146], km: 4 },
+    { q: "Reykjavik", expect: { label: "Reykjavík" }, near: [-21.94, 64.146], km: 4 },
+    { q: "Akureyri", expect: { label: "Akureyri" }, near: [-18.09, 65.683], km: 4 },
+    { q: "101", expect: { label: "101", kind: "postcode" }, near: [-21.937, 64.146], km: 2 },
+    // the number after the street; the nominative and the dative are both written
+    { q: "Laugavegur 12, 101 Reykjavík", expect: { label: "Laugavegur 12", kind: "address" }, near: [-21.9312, 64.146], km: 0.3 },
+    { q: "Laugavegi 12", expect: { kind: "address" }, near: [-21.9312, 64.146], km: 0.3 },
+    { q: "Hallgrímskirkja", expect: { label: "Hallgrímskirkja" }, near: [-21.927, 64.142], km: 0.5 },
   ],
   nir: [
     { q: "Belfast", expect: { label: "Belfast", kind: "city" }, near: [-5.93, 54.597], km: 5 },

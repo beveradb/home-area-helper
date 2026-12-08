@@ -195,13 +195,28 @@ def build_zip_codes(gazetteer_zip: Path, out_dir: Path, bbox: list[float], withi
 class _PlaceHandler:
     """Collects named places, stations, universities and hospitals from an OSM extract."""
 
+    #: how far (degrees) a city's or town's outline may put its middle from the point people gave it
+    AREA_TWIN_DEG = {"city": 1.0, "town": 0.3}
+
     def __init__(self) -> None:
         self.entries: list[list] = []
+        self._points: dict[tuple[str, str], list[tuple[float, float]]] = defaultdict(list)
 
-    def add(self, tags, kind: str, lon: float, lat: float) -> None:
+    def add(self, tags, kind: str, lon: float, lat: float, *, area: bool = False) -> None:
         name = tags.get("name")
         if not name:
             return
+        # A city mapped as a point and again as its whole outline: the outline's middle can be
+        # tens of kilometres from the centre (Greater Sydney's is at St Clair, 40 km west, and
+        # carried the larger population, so "Sydney" went there). The point is the place; points
+        # come before outlines in an extract, so an outline with a namesake point nearby is dropped.
+        reach = self.AREA_TWIN_DEG.get(kind)
+        if reach:
+            key = (normalise(name), kind)
+            if area and any(abs(lon - x) < reach and abs(lat - y) < reach * 0.66 for x, y in self._points[key]):
+                return
+            if not area:
+                self._points[key].append((lon, lat))
         rank = PLACE_RANK.get(kind) or POI_RANK.get(kind, 100)
         if kind == "station":
             rank = STATION_RANK.get(tags.get("railway", ""), STATION_RANK.get(tags.get("station", ""), rank))

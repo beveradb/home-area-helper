@@ -663,7 +663,7 @@ def held_out_addresses(region: str, rng: random.Random, n: int = 300) -> list[di
         with open(ap_mod.cache_dir() / ap.source.key, encoding="utf-8", newline="") as f:
             rows = ({k.upper(): v for k, v in r.items()} for r in csv.DictReader(f))
             points, _ = ap_mod.parse_rows((r for r in rows if held(r)), "openaddresses", country.bbox)
-    after = country.language in {"nl", "de", "nb", "sv", "da", "fi", "es", "it", "pt", "be"}
+    after = country.language in {"nl", "de", "nb", "sv", "da", "fi", "es", "it", "pt", "be", "is"}
     before_town = getattr(country.postcode, "position", "end") == "before-town"
     out = []
     for street, number, city, code, lon, lat in rng.sample(points, min(n, len(points))):
@@ -686,6 +686,7 @@ def _spaced(at: int):
 COUNTRIES = {
     "nz": lambda: country_cases("nz", "NZ", bbox=[166.3, -47.4, 178.7, -34.3]),
     "be": lambda: country_cases("be", "BE"),
+    "isl": lambda: country_cases("isl", "IS"),
     "es": lambda: country_cases("es", "ES", bbox=[-9.77, 35.91, 4.77, 44.17]),
     "au": lambda: country_cases("au", "AU", bbox=[112.9, -43.8, 153.7, -9.1]),
     "fi": lambda: country_cases("fi", "FI", bbox=[18.93, 59.42, 32.23, 70.46]),

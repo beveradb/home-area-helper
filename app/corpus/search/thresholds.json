@@ -116,5 +116,20 @@
     "town-bare": 0.96,
     "village-bare": 0.96,
     "postcode": 0.98
+  },
+  "isl": {
+    "all": 0.77,
+    "address-full": 0.7,
+    "address": 0.73,
+    "address-typed": 0.74,
+    "town-bare": 0.9,
+    "village-bare": 0.95,
+    "postcode": 0.98
+  },
+  "se": {
+    "all": 0.94,
+    "town-bare": 0.96,
+    "village-bare": 0.9,
+    "postcode": 0.98
   }
 }

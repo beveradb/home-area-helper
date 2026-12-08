@@ -132,5 +132,20 @@
   {"index": "names", "name": "Sevilla", "kind": "city"},
   {"index": "pc", "code": "28013"},
   {"index": "pc", "code": "07001"}
+ ],
+ "isl": [
+  {"index": "names", "name": "Reykjavík", "kind": "city"},
+  {"index": "names", "name": "Akureyri"},
+  {"index": "pc", "code": "101"},
+  {"index": "pc", "code": "640"},
+  {"index": "find", "name": "Hallgrímskirkja"},
+  {"index": "addr", "name": "Laugavegur", "town": "Reykjavík"}
+ ],
+ "se": [
+  {"index": "names", "name": "Stockholm", "kind": "city"},
+  {"index": "names", "name": "Göteborg", "kind": "city"},
+  {"index": "pc", "code": "752 37"},
+  {"index": "find", "name": "Vasamuseet"},
+  {"index": "addr", "name": "Drottninggatan", "town": "Stockholm"}
  ]
 }

@@ -272,7 +272,10 @@ COUNTRY = Country(
     locale="en-GB",
     postcode=PostcodeFormat(pattern=r"\d{4}", shard=2, position="end"),
     postcodes=postcodes,
-    country_names=("Australia", "AU", "AUS"),
+    # the country, and the states and territories people write after a suburb ("Newtown NSW 2042")
+    country_names=("Australia", "AU", "AUS", "NSW", "VIC", "QLD", "WA", "SA", "TAS", "ACT", "NT", "New South Wales", "Victoria",
+                   "Queensland", "Western Australia", "South Australia", "Tasmania", "Australian Capital Territory",
+                   "Northern Territory"),
     address_points=ADDRESS_POINTS,
     feeds=feeds,
     holidays="AU",

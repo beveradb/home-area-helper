@@ -28,6 +28,7 @@ export const REGIONS: Record<string, { path: string; blurb: string; home?: [numb
   es: { path: "/es", blurb: "The mainland and the Balearic Islands" },
   fi: { path: "/fi", blurb: "The mainland and Åland" },
   ie: { path: "/ie", blurb: "All 26 counties" },
+  isl: { path: "/is", blurb: "The whole island" },
   nir: { path: "/nir", blurb: "All six counties, and just over the border" },
   no: { path: "/no", blurb: "The mainland and coastal islands" },
   nz: { path: "/nz", blurb: "North, South and Stewart Islands" },

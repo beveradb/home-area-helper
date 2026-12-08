@@ -284,7 +284,7 @@ def collect(pbf: Path, admin: AdminAreas | None = None) -> Collected:
         if kind:
             at = centroid(obj)
             if at:
-                places.add(tags, kind, *at)
+                places.add(tags, kind, *at, area=not obj.is_node())
         elif "name" in tags:
             poi = classify_poi(tags)
             if poi:
