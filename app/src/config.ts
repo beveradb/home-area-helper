@@ -30,7 +30,6 @@ export const REGIONS: Record<string, { path: string; blurb: string; home?: [numb
   be: { path: "/be", blurb: "Flanders, Wallonia and Brussels" },
   "ca-on": { path: "/ca/on", blurb: "Canada" },
   cz: { path: "/cz", blurb: "Bohemia, Moravia and Silesia" },
-  dk: { path: "/dk", blurb: "Jutland, the islands and Bornholm" },
   es: { path: "/es", blurb: "The mainland and the Balearic Islands" },
   fi: { path: "/fi", blurb: "The mainland and Åland" },
   fr: { path: "/fr", blurb: "Mainland France and Corsica" },
