@@ -305,6 +305,13 @@ const CASES: Record<string, Case[]> = {
     { q: "Aalto University", expect: (r) => /Aalto/.test(r.label), near: [24.826, 60.185], km: 1.5 },
     { q: "Ateneum", expect: { label: "Ateneum" }, near: [24.944, 60.17], km: 0.5 },
   ],
+  dk: [
+    { q: "København", expect: { label: "København", kind: "city" }, near: [12.568, 55.676], km: 5 },
+    { q: "Aarhus", expect: { label: "Aarhus" }, near: [10.203, 56.157], km: 5 },
+    { q: "Odense", expect: { label: "Odense" }, near: [10.388, 55.396], km: 5 },
+    { q: "8000", expect: { label: "8000", kind: "postcode" }, near: [10.2, 56.155], km: 4 },
+    { q: "DTU", expect: (r) => /Danmarks Tekniske Universitet/.test(r.label), near: [12.515, 55.782], km: 1.5 },
+  ],
   "ca-on": [
     { q: "Toronto", expect: { label: "Toronto", kind: "city" }, near: [-79.384, 43.653], km: 5 },
     { q: "Ottawa", expect: { label: "Ottawa" }, near: [-75.69, 45.421], km: 5 },
