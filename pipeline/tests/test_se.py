@@ -96,7 +96,7 @@ def test_region_config():
     assert c.country_names == ("Sweden", "Sverige", "SE")
     assert isinstance(c.postcode, PostcodeFormat)
     assert c.postcode.manifest() == {"pattern": r"\d{3}\s?\d{2}", "shard": 2, "position": "before-town", "label": "Postcode"}
-    assert c.address_points is None and c.portals == [] and c.listings is None
+    assert c.address_points is None and c.portals == [] and c.listings == {"url": "https://listings.homearea.info", "channels": ["rent"], "source": "homeq"}
     assert c.osm[0].url == "https://download.geofabrik.de/europe/sweden-latest.osm.pbf" and c.osm[0].key == "osm/sweden-latest.osm.pbf"
     assert c.mode_labels == {"train": "Train, metro & tram"}
 
@@ -275,7 +275,7 @@ def test_build_manifest(tmp_path):
     assert m["geocode"]["postcode"] == "pattern" and m["geocode"]["language"] == "sv"
     assert m["geocode"]["countryNames"] == ["Sweden", "Sverige", "SE"]
     assert m["geocode"]["postcodeFormat"] == {"pattern": r"\d{3}\s?\d{2}", "shard": 2, "position": "before-town", "label": "Postcode"}
-    assert m["portals"] == [] and "listings" not in m
+    assert m["portals"] == [] and m["listings"]["channels"] == ["rent"]
     assert m["homeLinks"] == [{"name": "HomeQ: homes to rent", "shape": "box",
                                "url": "https://www.homeq.se/search?min_lat={south}&max_lat={north}&min_lng={west}&max_lng={east}"}]
     assert m["modes"]["train"]["label"] == "Train, metro & tram"

@@ -77,7 +77,7 @@ def test_region_config():
     assert c.country_names == ("Finland", "Suomi", "FI")
     assert isinstance(c.postcode, PostcodeFormat)
     assert c.postcode.manifest() == {"pattern": r"\d{5}", "shard": 2, "position": "before-town", "label": "Postcode"}
-    assert c.address_points is None and c.portals == [] and c.home_links == [] and c.listings is None
+    assert c.address_points is None and c.portals == [] and c.home_links == [] and c.listings["source"] == "oikotie"
     assert c.osm[0].url == "https://download.geofabrik.de/europe/finland-latest.osm.pbf"
     assert c.osm[0].key == "osm/finland-latest.osm.pbf"
     assert c.mode_labels == {"train": "Train, metro & tram"}
@@ -232,7 +232,7 @@ def test_build_manifest(tmp_path):
     assert m["geocode"]["postcode"] == "pattern" and m["geocode"]["countryNames"] == ["Finland", "Suomi", "FI"]
     assert m["geocode"]["postcodeFormat"] == {"pattern": r"\d{5}", "shard": 2, "position": "before-town", "label": "Postcode"}
     assert m["geocode"]["language"] == "fi"
-    assert m["portals"] == [] and "homeLinks" not in m and "listings" not in m
+    assert m["portals"] == [] and "homeLinks" not in m and m["listings"]["source"] == "oikotie"
     assert m["modes"]["train"]["label"] == "Train, metro & tram"
     assert [i["id"] for i in m["zones"]["indicators"]] == ["overall", "income", "education", "employment"]
     texts = " ".join(a["text"] for a in m["attribution"])

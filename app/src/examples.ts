@@ -13,6 +13,8 @@ import nyu from "./assets/example-us-ny.jpg";
 import berkeley from "./assets/example-us-ca.jpg";
 import utrecht from "./assets/example-nl.jpg";
 import auckland from "./assets/example-nz.jpg";
+import leuven from "./assets/example-be.jpg";
+import oslo from "./assets/example-no.jpg";
 import dublin from "./assets/example-ie.jpg";
 import belfast from "./assets/example-nir.jpg";
 import { type AnySearch, DEFAULT_PREFS, newTarget } from "./state/types";
@@ -120,6 +122,28 @@ export const EXAMPLES: Record<string, Example> = {
       targets: [newTarget({ id: "example", label: "Queen's University Belfast", at: [-5.9342, 54.5844], modes: { cycle: 20 } })],
       combine: "all",
       filters: { deprivation: { overall: 6 }, walkability: 0 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
+  be: {
+    caption: "Within a 20 minute cycle of Leuven station, in the upper half for income",
+    image: leuven,
+    search: {
+      targets: [newTarget({ id: "example", label: "Leuven station", at: [4.7157, 50.8814], modes: { cycle: 20 } })],
+      combine: "all",
+      filters: { deprivation: { income: 6 }, walkability: 0 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
+  no: {
+    caption: "Within a 20 minute cycle of Oslo Central Station, in the upper half for income",
+    image: oslo,
+    search: {
+      targets: [newTarget({ id: "example", label: "Oslo S", at: [10.7528, 59.9111], modes: { cycle: 20 } })],
+      combine: "all",
+      filters: { deprivation: { income: 6 }, walkability: 0 },
       area: null,
       prefs: { ...DEFAULT_PREFS },
     },

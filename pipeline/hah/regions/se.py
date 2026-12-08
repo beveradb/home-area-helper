@@ -128,7 +128,9 @@ COUNTRY = Country(
     mode_labels={"train": "Train, metro & tram"},
     portals=[],
     home_links=HOME_LINKS,
-    listings=None,
+    # rentals on the map: the listings service asks HomeQ for the drawn area's box
+    # (listings/hah_listings/adapters/homeq.py). Nothing for sale: Hemnet and Booli refuse plain requests
+    listings={"url": "https://listings.homearea.info", "channels": ["rent"], "source": "homeq"},
     # cut to Sweden's own land, in three files by zoom: to z11 310 MB, z12 270 MB, z13 412 MB
     # (dry runs, 2026-12-08; one file may be 500 MB)
     basemap_max_zoom=13,

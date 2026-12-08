@@ -98,5 +98,23 @@
     "town-bare": 0.96,
     "village-bare": 0.96,
     "postcode": 0.98
+  },
+  "no": {
+    "all": 0.96,
+    "address-full": 0.96,
+    "address": 0.96,
+    "address-typed": 0.96,
+    "town-bare": 0.96,
+    "village-bare": 0.94,
+    "postcode": 0.98
+  },
+  "be": {
+    "all": 0.94,
+    "address-full": 0.9,
+    "address": 0.91,
+    "address-typed": 0.92,
+    "town-bare": 0.96,
+    "village-bare": 0.96,
+    "postcode": 0.98
   }
 }

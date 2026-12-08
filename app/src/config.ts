@@ -24,6 +24,7 @@ export const REGIONS: Record<string, { path: string; blurb: string; home?: [numb
   nl: { path: "/nl", blurb: "All twelve provinces" },
   // countries added 2026-12-08 (pipeline/hah/regions/country.py), alphabetical by id
   au: { path: "/au", blurb: "All states and territories" },
+  be: { path: "/be", blurb: "Flanders, Wallonia and Brussels" },
   fi: { path: "/fi", blurb: "The mainland and Åland" },
   ie: { path: "/ie", blurb: "All 26 counties" },
   nir: { path: "/nir", blurb: "All six counties, and just over the border" },

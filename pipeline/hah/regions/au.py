@@ -280,7 +280,9 @@ COUNTRY = Country(
     mode_labels={"train": "Train, metro & tram"},
     portals=[],
     home_links=HOME_LINKS,
-    listings=None,
+    # homes on the map: the listings service reads view.com.au's map search for the drawn area's box
+    # (listings/hah_listings/adapters/viewau.py)
+    listings={"url": "https://listings.homearea.info", "channels": ["rent", "buy"], "source": "viewau"},
     # cut to Australia's own land, in two files by zoom: to z12 231 MB, z13 269 MB (dry runs,
     # 2026-12-08; one file may be 500 MB). The box alone is 515 MB at z13.
     basemap_max_zoom=13,
