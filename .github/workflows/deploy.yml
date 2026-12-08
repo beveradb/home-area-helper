@@ -37,19 +37,9 @@ jobs:
           MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
         run: |
           if [ "$MANUAL" = true ]; then echo "deploy=true" >> "$GITHUB_OUTPUT"; echo "Manual run: deploying."; exit 0; fi
-          live=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/homearea/deployments?env=production&per_page=1" \
-            | jq -r '.result[0].deployment_trigger.metadata.commit_hash // empty') || live=""
-          if [ -z "$live" ] || ! git fetch -q --depth=1 origin "$live"; then
-            echo "deploy=true" >> "$GITHUB_OUTPUT"; echo "Can't tell what is live (${live:-unknown}): deploying."; exit 0
-          fi
-          changed=$(git diff --name-only "$live" HEAD -- package.json package-lock.json engine app listings/hah_listings/filters.json .github/workflows/deploy.yml)
-          if [ -n "$changed" ]; then
-            echo "deploy=true" >> "$GITHUB_OUTPUT"; echo "Live is $live; changed since:"; echo "$changed" | head -40
-          else
-            echo "deploy=false" >> "$GITHUB_OUTPUT"; echo "Live is $live; nothing the site is built from changed since. Not deploying."
-            echo "Not deployed: nothing the site is built from changed since $live." >> "$GITHUB_STEP_SUMMARY"
-          fi
+          deploy=$(.github/scripts/site-changed.sh)
+          echo "deploy=$deploy" >> "$GITHUB_OUTPUT"
+          [ "$deploy" = true ] || echo "Not deployed: nothing the site is built from changed since the live commit." >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/setup-node@v4
         if: steps.site.outputs.deploy == 'true'
         with:
