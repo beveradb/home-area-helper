@@ -22,6 +22,10 @@ A region names its file in an :class:`AddressPoints` (see ``regions/us_sc.py``).
   beside it). ``hold_out`` names municipalities by their CBS code (``bronhouder_identificatie``).
 - ``openaddresses``: OpenAddresses' processed output (``number``, ``street``, ``city``,
   ``postcode``, with ``LON``/``LAT``), the same columns for every country it collects.
+- ``csv``: a national register published as one delimited text file (plain, gzipped, or a member
+  of a zip), read as it streams: ``columns`` says which of its columns is the street, number,
+  letter, town, postcode, longitude and latitude (Norway's Matrikkelen, France's Base Adresse
+  Nationale). Coordinates must be degrees (WGS84 or ETRS89).
 
 Units ("Apt 3") are dropped: the index holds a point per number per street.
 
@@ -54,7 +58,7 @@ NENA_FIELDS = ("AddNum_Pre", "Add_Number", "AddNum_Suf", "Unit", *NENA_STREET, "
 @dataclass(frozen=True)
 class AddressPoints:
     source: Source
-    schema: str  # "nena", "nena-csv", "bag" or "openaddresses"
+    schema: str  # "nena", "nena-csv", "bag", "openaddresses" or "csv"
     #: inside the zip: the geodatabase and its layer (nena)
     layer: str = ""
     gdb: str = ""
@@ -67,6 +71,14 @@ class AddressPoints:
     aliases: dict[str, str] = field(default_factory=dict)
     #: an OGR SQL filter on the layer, in its own names (nena): New York's "PrimaryPoint = 'Y'"
     where: str = ""
+    #: (csv) our name -> the file's column: street, number, lon, lat (required); letter, city, postcode
+    columns: dict[str, str] = field(default_factory=dict)
+    delimiter: str = ","
+    encoding: str = "utf-8-sig"
+    #: (csv) in a zip: the end of the member's name (".csv"); every member that matches is read
+    member: str = ""
+    #: (csv) the register writes names in capitals ("STORGATA"): title-case streets and towns
+    title_case: bool = False
 
 
 def title(s: str) -> str:
@@ -237,8 +249,69 @@ def parse_rows(rows, schema: str, bbox: list[float], hold_out: dict[str, frozens
     return out, held
 
 
+def csv_rows(ap: AddressPoints):
+    """The rows of a ``csv`` register as dicts, streamed from the file as published."""
+    import gzip
+    import io
+    import zipfile
+
+    path = fetch(ap.source)
+
+    def rows(stream):
+        yield from csv.DictReader(io.TextIOWrapper(stream, encoding=ap.encoding, newline=""), delimiter=ap.delimiter)
+
+    name = path.name.lower()
+    if name.endswith(".zip"):
+        with zipfile.ZipFile(path) as z:
+            members = [n for n in z.namelist() if n.lower().endswith((ap.member or ".csv").lower()) and not n.startswith("__MACOSX/")]
+            if not members:
+                raise RuntimeError(f"{path}: no member ending {ap.member or '.csv'!r}")
+            for m in members:
+                with z.open(m) as f:
+                    yield from rows(f)
+    elif name.endswith(".gz"):
+        with gzip.open(path, "rb") as f:
+            yield from rows(f)
+    else:
+        with open(path, "rb") as f:
+            yield from rows(f)
+
+
+def parse_csv_rows(rows, ap: AddressPoints, bbox: list[float]) -> tuple[list[Point], int]:
+    """The points of a ``csv`` register inside ``bbox`` with a number and a street, and how many were held out."""
+    c = ap.columns
+    for need in ("street", "number", "lon", "lat"):
+        if need not in c:
+            raise ValueError(f"csv address points need a {need!r} column")
+    w, s, e, n = bbox
+    out: list[Point] = []
+    held = 0
+    fix = title if ap.title_case else (lambda v: v)
+    for r in rows:
+        if ap.hold_out and _held(r, ap.hold_out):
+            held += 1
+            continue
+        try:
+            lon, lat = float(r[c["lon"]].replace(",", ".")), float(r[c["lat"]].replace(",", "."))
+        except (KeyError, TypeError, ValueError, AttributeError):
+            continue
+        if not (w <= lon <= e and s <= lat <= n):
+            continue
+        street, number = _v(r, c["street"]), _v(r, c["number"])
+        if "letter" in c:
+            number += _v(r, c["letter"]).lower()
+        number = number.replace(" ", "")
+        if not number or not street or not any(ch.isdigit() for ch in number):
+            continue
+        out.append((fix(street), number, fix(_v(r, c["city"])) if "city" in c else "", _v(r, c["postcode"]) if "postcode" in c else "",
+                    round(lon, 5), round(lat, 5)))
+    return out, held
+
+
 def read_points(ap: AddressPoints, bbox: list[float]) -> tuple[list[Point], int]:
     """A region's address points, less those held out (and how many were)."""
+    if ap.schema == "csv":
+        return parse_csv_rows(csv_rows(ap), ap, bbox)
     if ap.schema == "bag":
         points: list[Point] = []
         held = 0

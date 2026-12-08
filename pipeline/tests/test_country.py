@@ -121,3 +121,29 @@ def test_country_manifest(tmp_path):
     m = _country(postcode="uk", postcodes=lambda: []).build_manifest(tmp_path)
     assert m["geocode"]["postcode"] == "uk" and "postcodeFormat" not in m["geocode"]
     assert _country().build_manifest(tmp_path)["geocode"]["postcode"] == "none"
+
+
+def test_csv_address_register(tmp_path, monkeypatch):
+    """A national register as one delimited file in a zip (Norway's Matrikkelen): read as it streams."""
+    from hah import address_points as ap_mod
+    from hah.sources import Source
+
+    monkeypatch.setenv("HAH_CACHE", str(tmp_path))
+    (tmp_path / "no").mkdir()
+    text = ("﻿adressenavn;nummer;bokstav;Nord;Øst;postnummer;poststed;kommunenummer\n"
+            "Storgata;5;B;59.914;10.752;0184;OSLO;0301\n"
+            "Storgata;7;;59,915;10,753;0184;OSLO;0301\n"       # a decimal comma
+            "Kirkeveien;1;;78.2;15.6;9170;LONGYEARBYEN;2100\n"  # Svalbard: outside the box
+            ";12;;59.9;10.7;0184;OSLO;0301\n"                   # no street
+            "Bryggen;3;;60.397;5.324;5003;BERGEN;4601\n")       # held out
+    with zipfile.ZipFile(tmp_path / "no/adresser.zip", "w") as z:
+        z.writestr("Basisdata_Adresse.csv", text.encode("utf-8"))
+        z.writestr("readme.txt", "x")
+    ap = ap_mod.AddressPoints(
+        source=Source(key="no/adresser.zip", url="https://example.test/a.zip", licence="CC BY 4.0", attribution="Kartverket"),
+        schema="csv", delimiter=";", title_case=True, hold_out={"kommunenummer": frozenset({"4601"})},
+        columns={"street": "adressenavn", "number": "nummer", "letter": "bokstav", "lon": "Øst", "lat": "Nord",
+                 "city": "poststed", "postcode": "postnummer"})
+    points, held = ap_mod.read_points(ap, [4.0, 57.5, 31.5, 71.5])
+    assert held == 1
+    assert points == [("Storgata", "5b", "Oslo", "0184", 10.752, 59.914), ("Storgata", "7", "Oslo", "0184", 10.753, 59.915)]
