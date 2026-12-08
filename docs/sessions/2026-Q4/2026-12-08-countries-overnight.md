@@ -166,6 +166,32 @@ Next, in a new session (`feat/…-indices-homes-denmark`): the published indices
 note, homes for Ireland and Northern Ireland, then Denmark. In parallel, another session: the cloud
 build.
 
+## Afternoon: the answers carried out (PRs #89, #91; app 2.31.0, listings 0.12.0)
+- **Published indices**, with a short caution beside the filter where an index counts protected
+  characteristics (`caution` per indicator: zones meta, manifest, app): Australia SEIFA 2021 IRSD per
+  SA1 (plus IEO, income, unemployment); Ireland Pobal HP 2022 per Small Area (Pobal's layer states
+  no licence: recorded in `DATA-SOURCES.md`, ask pobalmaps@pobal.ie if it matters); every Canadian
+  province StatCan's CIMD (four dimensions). GB and Northern Ireland got cautions too (disability
+  benefits; English proficiency in England's education domain), shown at their next build (NIR's
+  shows now). Audit table in `DATA-SOURCES.md`.
+- **Homes**: Daft for Ireland (PropertyPal as fallback), PropertyPal for Northern Ireland, Boligsiden
+  (buy) and BoligPortal (rent) for Denmark, through the JSON APIs behind their own sites. Strict
+  limits: 100–150 lookups a source a day, at most 300 upstream requests, 4 s between requests
+  (counted from a lookup's last request), 12 h cache, pauses after a refusal (PropertyPal's 401, a
+  changed signing key, counts as one). Terms noted: Boligsiden's API robots.txt disallows all,
+  BoligPortal's terms forbid automated use, PropertyPal's llms.txt asks agents to keep off its map.
+- **Denmark** (`/dk`): own index of work and education per parish (Statistics Denmark; no
+  published small-area index), DAGI parishes and 2.6 M DAR addresses from Datafordeler (the
+  parameter is lower-case `apikey`), Rejseplanen timetables; 97% first right of 560.
+- Republished and checked in production: `ie`, `nir`, `ca-on`, `au` (`2026-12-08b`), `dk`.
+- **Gotchas**: a shallow fetch in any worktree makes the shared `.git` shallow ("refusing to merge
+  unrelated histories"): `git fetch --unshallow origin`. Away from home, deploy listings with
+  `HAH_HF2_HOST=homefanless2`. Network switches broke an extract download, the NTA feed (Ireland
+  built without it once: watch for "transit feed …: no dates") and a basemap extract mid-build (a
+  build that stops after `basemap` has no walkability or transit: run `--only walkability transit
+  manifest`). `hah publish`'s cache purge now answers "Authentication error" (regions.json then
+  takes up to 5 minutes at the edge).
+
 ## Related docs
 - `docs/ADDING-A-REGION.md`, `docs/DATA-SOURCES.md` ("Countries added on 2026-12-08"),
   `docs/DATA.md`, `docs/ACCURACY.md`, `docs/roadmap/05-new-regions.md`
