@@ -1,6 +1,6 @@
 # Countries in a night: twelve regions outside the USA — 2026-12-08
 
-**Project:** home-area-helper (homearea.info)   **Branch/commit:** main (PRs #76, #77, #79, #80, #82)   **Status:** twelve regions live and checked in production (app 2.27.0, listings 0.11.0); France and Spain built but not shipped; fourteen more countries researched
+**Project:** home-area-helper (homearea.info)   **Branch/commit:** main (PRs #76, #77, #79, #80, #82)   **Status:** twelve regions live and checked in production (app 2.29.0, listings 0.11.0); France and Spain built but not shipped; fourteen more countries researched
 
 ## Summary
 Andrew, before going to bed: add as many countries as possible overnight, easiest and
@@ -57,8 +57,9 @@ agreed a publish lock, ports, and who merges what.
   `components/flags/countries.tsx`; the overview map covers the inhabited world; a clock in a
   country with a map puts it first; link builders for FINN.no, Immoweb, Fotocasa, athome.lu;
   `scripts/capture-example.mjs` (headless example pictures); weekly rents and source currencies.
-- **Listings 0.8.0 to 0.10.0**: adapters `homesnz` (homes.co.nz), `viewau` (view.com.au), `oikotie`,
-  `homeq`, `bienici`, `sreality`; regions nz, au, fi, se, fr, cz. Deployed to hf2 three times, each
+- **Listings 0.8.0 to 0.11.0**: adapters `homesnz` (homes.co.nz), `viewau` (view.com.au), `oikotie`,
+  `homeq`, `bienici`, `sreality`, and Redfin.ca through the Redfin adapter (`redfin_origin`); regions
+  nz, au, fi, se, fr, cz, ca-on. Deployed to hf2 three times, each
   from a clean checkout of the branch with `origin/main` merged; contract check passed each time.
 - **Docs**: `ADDING-A-REGION.md` "Adding a country the short way"; `DATA-SOURCES.md` "Countries
   added on 2026-12-08" (every source, per country) and the ladder table; `DATA.md` and `ACCURACY.md`
@@ -78,7 +79,6 @@ agreed a publish lock, ports, and who merges what.
 | Iceland | `/is` | own index, 205 small areas | Igloo box link (rent) | 81% of 359 |
 | Luxembourg | `/lu` | salaries and unemployment per commune | athome.lu links carry the area | 94% of 420 |
 | Czechia | `/cz` | own index per municipality and city borough | on our map: Sreality; box links | 96% of 559 |
-
 | Ontario | `/ca/on` | own index per dissemination area | for sale on our map: Redfin.ca; Kijiji link to rent | 91% of 530 |
 
 Each was checked in production after its deploy: its journey (open the region's address, name a
@@ -103,7 +103,9 @@ each needs).
 - **A region's box can be three times its country** (Norway's holds half of Sweden): a ring
   (`make_country_area.py`) for the data, the country's own outline for the basemap, bands by zoom
   when one file would pass 500 MB.
-- **A squash merge and a long-lived branch**: after each merge, `git merge origin/main` conflicts in
+- **A squash merge and a long-lived branch**: with the other session merging too, union the shared
+  JSON (thresholds, known places) key by key and take the next app version after main's.
+  Otherwise: after each merge, `git merge origin/main` conflicts in
   every file changed since; the branch's side is the superset (`git checkout --ours`), after
   checking main gained nothing else.
 - **Agents in one worktree** work if each creates only its own files and reports snippets for
