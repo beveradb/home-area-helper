@@ -6,9 +6,9 @@ the code against fixtures written to fit it. So there are two kinds of test here
 
 | Layer | What it catches | Where | When |
 |---|---|---|---|
-| Unit (engine, app, pipeline, listings) | logic, against small fixtures | `npm test`, `cd pipeline && uv run pytest`, `cd listings && uv run pytest` | every PR |
+| Unit (engine, app, pipeline, listings) | logic, against small fixtures | `npm test`, `cd pipeline && uv run pytest`, `cd listings && uv run pytest` | every PR that touches that part (docs-only PRs run none) |
 | Fuzz and property tests | parsers and share links that throw, hang or misread | `app/src/*.fuzz.test.ts` (fast-check) | every PR |
-| End-to-end, fixture region | the UI's journeys on a fake Peterborough region | `cd app && npx playwright test` | every PR |
+| End-to-end, fixture region | the UI's journeys on a fake Peterborough region | `cd app && npx playwright test` | every PR that touches the app, engine or packages |
 | `hah validate` | a build missing data, broken paths, oversized shards | `uv run hah validate <region>`; runs after `hah build` and before `hah publish` | every build |
 | Real searches, named | real queries people typed, hand-checked | `app/src/search.data.test.ts` | nightly, after publish |
 | Search corpus, scored | how often search is right, by kind of query | `app/src/search.corpus.test.ts`, `app/corpus/search/` | nightly, after publish |
@@ -16,7 +16,8 @@ the code against fixtures written to fit it. So there are two kinds of test here
 | Listings contract | the live listings service takes every request the live app builds (defaults and every filter, each region and channel); its filter catalogue is main's | `app/scripts/listings-contract.ts` → `POST /v1/check` | nightly, after deploy, after each `listings/deploy.sh` |
 | Adversarial runs | what nobody thought to test | agents with outside sources (below) | after big search changes |
 
-The nightly and post-deploy runs are `.github/workflows/live-checks.yml`. A failure pushes a note to
+The nightly and post-deploy runs are `.github/workflows/live-checks.yml` (a deploy starts it only when
+the site changed: a docs-only merge deploys nothing). A failure pushes a note to
 Andrew's phone (ntfy `homelab-andrew`). `hah publish` starts a run when it finishes; to start one
 by hand: `gh workflow run live-checks.yml`.
 
