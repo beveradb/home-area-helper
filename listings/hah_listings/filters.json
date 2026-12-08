@@ -257,7 +257,8 @@
    ],
    "sources": [
     "redfin",
-    "rightmove"
+    "rightmove",
+    "homesnz"
    ],
    "field": "baths",
    "complete": true,
@@ -442,7 +443,8 @@
     "buy"
    ],
    "sources": [
-    "funda"
+    "funda",
+    "homesnz"
    ],
    "field": "m2",
    "complete": true,
@@ -501,7 +503,8 @@
     "buy"
    ],
    "sources": [
-    "funda"
+    "funda",
+    "homesnz"
    ],
    "field": "m2",
    "complete": true,
@@ -1585,7 +1588,8 @@
    ],
    "sources": [
     "redfin",
-    "funda"
+    "funda",
+    "homesnz"
    ],
    "field": "daysOnMarket",
    "complete": true,

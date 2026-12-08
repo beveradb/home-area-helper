@@ -68,9 +68,12 @@ def _read(path: Path) -> dict:
 def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, tuning: dict | None = None,
                    portals: list[str], attribution: list[dict], locale: str = "en-GB", postcode: str = "uk",
                    listings: dict | None = None, state: dict | None = None, language: str | None = None,
-                   home_links: list[dict] | None = None, mode_labels: dict[str, str] | None = None) -> dict:
+                   home_links: list[dict] | None = None, mode_labels: dict[str, str] | None = None,
+                   postcode_format: dict | None = None, country_names: list[str] | None = None) -> dict:
     """``locale`` picks the app's spelling and terms, ``postcode`` how it reads postcode-like
-    input (``uk``, ``us-zip`` or ``nl``), ``language`` the language addresses are written in where it
+    input (``uk``, ``us-zip``, ``nl``; ``pattern``: as ``postcode_format`` describes, see
+    ``regions/country.py``; ``none``: the region has no postcode points), ``country_names`` what
+    people write for the country at the end of an address, ``language`` the language addresses are written in where it
     isn't English (``nl``: the number after the street), ``listings`` the in-site listings service, if the region has one.
     A ``region`` clipped to a ring (``area``, see ``area.py``) publishes it, so the app accepts a
     place only where there is data; one clipped to its ``bbox`` has no ``area``."""
@@ -115,7 +118,9 @@ def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, t
         **({"walkability": {k: walk[k] for k in ("file", "layer", "minzoom", "maxzoom", "step", "note")}} if walk else {}),
         "geocode": {"postcodes": "geocode/pc/{outward}.json", "names": "geocode/names/{key}.json",
                     "postcode": postcode,
+                    **({"postcodeFormat": postcode_format} if postcode_format else {}),
                     **({"language": language} if language else {}),
+                    **({"countryNames": country_names} if country_names else {}),
                     **({"state": state} if state else {}),
                     **({"near": NEAR_META} if (out_dir / "geocode" / "near").is_dir() else {}),
                     **({"find": FIND_META} if (out_dir / "geocode" / "find" / "keys").is_dir() else {}),

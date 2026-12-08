@@ -40,6 +40,8 @@ export interface Phrases {
   currencyCode: string;
   /** after a monthly rent: "$1,450/mo", "£950 pcm" */
   perMonth: string;
+  /** after a weekly rent (New Zealand): "$720 pw" */
+  perWeek: string;
   /** one home of the kind `flats` names, lower case */
   flat: string;
   /** under homes on the map once "Show homes" has been pressed: what that press covers, and the way out */
@@ -64,6 +66,7 @@ const EN_GB: Phrases = {
   flats: "Flats",
   currencyCode: "GBP",
   perMonth: " pcm",
+  perWeek: " pw",
   flat: "flat",
   homesReminder: "Homes load for each area you open. Hide homes to stop.",
 };
@@ -86,6 +89,7 @@ const EN_US: Phrases = {
   flats: "Apartments",
   currencyCode: "USD",
   perMonth: "/mo",
+  perWeek: "/wk",
   flat: "apartment",
   homesReminder: "Homes load for each area you open. Hide homes to stop.",
 };

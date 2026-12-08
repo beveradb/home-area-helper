@@ -43,6 +43,15 @@ drawn area goes in a link. About 1.1 GB a version raw. Details: `docs/DATA.md` "
 `docs/ACCURACY.md`. Next in Andrew's order: Germany, France, Italy, Spain, Sweden and Norway, by
 how good their open data is.
 
+**Countries in a night (2026-12-08).** Andrew asked for as many countries as could be added
+overnight, easiest and best-documented first, while another session added US states. A country
+became one `Country` (`regions/country.py`) with postcodes, language and country names described
+in its manifest, so most need no app code; research and building ran in parallel, one agent a
+country. New Zealand was first (`nz`, `/nz`): the University of Auckland's IMD23 over 2,285 SA2
+areas (NZDep was set aside: sole-parent families are among its ingredients), twelve timetable
+feeds, homes on our map from homes.co.nz. The rest, and what was set aside and why, are in
+`docs/DATA-SOURCES.md`, "Countries added on 2026-12-08", and that night's session record.
+
 The architecture supports it (region adapters plus a manifest the app reads); the adapter
 contract is in `docs/ADDING-A-REGION.md`.
 

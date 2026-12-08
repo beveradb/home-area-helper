@@ -573,8 +573,97 @@ def nl_reference() -> list[dict]:
     return nl_addresses(random.Random(SEED), statewide=True)
 
 
+# ---- any country that is one region (regions/country.py) ----------------------------------------
+# GeoNames' places (CC BY 4.0): gathered from national gazetteers and its own contributors, not
+# from OpenStreetMap, so its names and points are an outside key for ours. cities500 holds every
+# place of 500 people or more.
+GEONAMES_CITIES = "https://download.geonames.org/export/dump/cities500.zip"
+
+
+def geonames_places(country: str, rng: random.Random, n: int = 200, bbox: list[float] | None = None,
+                    admin1: set[str] | None = None) -> list[dict]:
+    """Towns and villages of ``country`` (ISO code) from GeoNames, bare: half from the largest 300,
+    half from the rest. A place is judged within a radius that grows with its population (a city's
+    centre is wherever each map puts it), and on the first five results (bare names repeat)."""
+    import io
+    import urllib.request
+    import zipfile
+
+    path = CACHE / "corpus/geonames-cities500.zip"
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        req = urllib.request.Request(GEONAMES_CITIES, headers={"User-Agent": "homearea.info data pipeline"})
+        path.write_bytes(urllib.request.urlopen(req, timeout=120).read())
+    rows = []
+    with zipfile.ZipFile(path) as z:
+        for line in io.TextIOWrapper(z.open("cities500.txt"), encoding="utf-8"):
+            f = line.rstrip("\n").split("\t")
+            # geonameid, name, asciiname, alternatenames, lat, lon, class, code, country, cc2, admin1 …, population (14)
+            if f[8] != country or f[6] != "P" or f[7] in ("PPLX", "PPLH", "PPLQ", "PPLW"):
+                continue
+            if admin1 is not None and f[10] not in admin1:
+                continue
+            lon, lat, pop = float(f[5]), float(f[4]), int(f[14] or 0)
+            if bbox and not (bbox[0] <= lon <= bbox[2] and bbox[1] <= lat <= bbox[3]):
+                continue
+            rows.append((f[1], lon, lat, pop))
+    rows.sort(key=lambda r: -r[3])
+    big, small = rows[:300], rows[300:]
+    picked = rng.sample(big, min(n // 2, len(big))) + rng.sample(small, min(n - n // 2, len(small)))
+    out = []
+    for name, lon, lat, pop in picked:
+        km = 12.0 if pop >= 500_000 else 6.0 if pop >= 50_000 else 4.0 if pop >= 5_000 else 3.0
+        out.append({"q": name, "cat": "town-bare" if pop >= 5_000 else "village-bare", "at": [round(lon, 5), round(lat, 5)],
+                    "km": km, "src": "geonames", "top": 5})
+    return out
+
+
+def built_postcodes(region: str, rng: random.Random, n: int = 60, show=lambda k: k) -> list[dict]:
+    """Postcodes from the built index's own shards: a weak key (it is the index), kept because it
+    catches a parser that breaks them. ``show`` writes a filed key as people do ("M5V3L9" -> "M5V 3L9")."""
+    shards = sorted((Path(__file__).resolve().parents[1] / f"out/{region}/geocode/pc").glob("*.json"))
+    out = []
+    for p in rng.sample(shards, min(n, len(shards))):
+        d = json.loads(p.read_text())
+        k = rng.choice(sorted(d, key=lambda k: (-len(k), k))[: max(1, len(d) // 2)])
+        q = show(k) if rng.randrange(2) else show(k).lower()
+        out.append({"q": q, "cat": "postcode", "at": d[k], "km": 0.5, "src": "built-postcodes"})
+    return out
+
+
+def country_cases(region: str, iso: str, *, bbox: list[float] | None = None, admin1: set[str] | None = None,
+                  show=lambda k: k, places: int = 200) -> list[dict]:
+    """A country's answer key where it has no address register to hold out: GeoNames' places and
+    the built postcodes. (Addresses there come from OpenStreetMap alone, and nothing open and
+    independent grades them: see the region's entry in docs/ACCURACY.md.)"""
+    rng = random.Random(SEED)
+    return geonames_places(iso, rng, places, bbox, admin1) + built_postcodes(region, rng, show=show)
+
+
+def _spaced(at: int):
+    return lambda k: k if len(k) <= at else f"{k[:at]} {k[at:]}"
+
+
+#: region id -> its cases. A country with a register adds held-out addresses in its own function.
+COUNTRIES = {
+    "nz": lambda: country_cases("nz", "NZ", bbox=[166.3, -47.4, 178.7, -34.3]),
+}
+
+
 def main() -> None:
     region = sys.argv[1] if len(sys.argv) > 1 else "gb"
+    if region in COUNTRIES:
+        cases = COUNTRIES[region]()
+        OUT.mkdir(parents=True, exist_ok=True)
+        path = OUT / f"{region}.jsonl"
+        with path.open("w") as f:
+            for c in cases:
+                f.write(json.dumps(c, ensure_ascii=False) + "\n")
+        cats: dict[str, int] = {}
+        for c in cases:
+            cats[c["cat"]] = cats.get(c["cat"], 0) + 1
+        print(f"{path}: {len(cases)} cases", json.dumps(cats, indent=1))
+        return
     cases = {"gb": gb, "us-sc": us_sc, "us-nc": us_nc, "us-nc-reference": us_nc_reference,
              "us-tx": us_tx, "us-tx-reference": us_tx_reference, "us-ny": us_ny, "us-ny-reference": us_ny_reference,
              "us-ca": us_ca, "us-ca-reference": us_ca_reference, "nl": nl, "nl-reference": nl_reference}[region]()

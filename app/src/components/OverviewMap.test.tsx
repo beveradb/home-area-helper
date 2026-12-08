@@ -38,7 +38,9 @@ describe("the overview map's data", () => {
   });
 
   it("stays small: it is bundled", () => {
-    expect(JSON.stringify(data).length).toBeLessThan(60_000);
+    // the whole inhabited world since 2026-12-08 (it was North America and Europe: 55 kB); about
+    // 30 kB compressed, in its own chunk, loaded only when the question is shown on a desktop
+    expect(JSON.stringify(data).length).toBeLessThan(120_000);
   });
 });
 

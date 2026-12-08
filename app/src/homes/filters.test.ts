@@ -22,6 +22,10 @@ describe("the catalogue in the app", () => {
     expect(sourceFor({ listings: { url: "x", channels: ["rent", "buy"], source: "funda" }, portals: ["funda"] })).toBe("funda");
     expect(entriesFor("funda", "buy").map((e) => e.id)).toContain("objectType");
     expect(entriesFor("funda", "rent").some((e) => e.id === "dogs")).toBe(false);
+    // New Zealand: homes.co.nz's few (bathrooms, floor area, days listed when buying), none of Redfin's or Funda's types
+    expect(sourceFor({ listings: { url: "x", channels: ["rent", "buy"], source: "homesnz" }, portals: [] })).toBe("homesnz");
+    expect(entriesFor("homesnz", "rent").map((e) => e.id)).toEqual(["minBaths", "minM2", "maxM2"]);
+    expect(entriesFor("homesnz", "buy").map((e) => e.id)).toEqual(["minBaths", "minM2", "maxM2", "maxDays"]);
     expect(sourceFor({})).toBeNull();
   });
 

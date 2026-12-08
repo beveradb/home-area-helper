@@ -1,6 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { rightmoveOnly } from "./homeFilters";
-import { type PropertyPrefs, rightmoveUrl } from "./portals";
+import type { Position } from "geojson";
+import { areaLinks, type PropertyPrefs, rightmoveUrl } from "./portals";
 
 
 describe("Rightmove links carry the home filters", () => {
@@ -101,5 +102,29 @@ describe("rough links: a circle or box around an area, for regions with no site 
   test("a value can't add a parameter", async () => {
     const { roughLink } = await import("./portals");
     expect(roughLink("https://example.test/?q={lat}", [ring])).not.toContain("&");
+  });
+});
+
+describe("FINN.no (Norway)", () => {
+  const square: Position[] = [[10.752, 59.92], [10.765, 59.92], [10.765, 59.928], [10.752, 59.928], [10.752, 59.92]];
+  test("the area written out, longitude first, closed; homes to buy and lettings", () => {
+    const [buy] = areaLinks([square], { channel: "buy", propertyType: "any" }, ["finn"]);
+    expect(buy.url.startsWith("https://www.finn.no/realestate/homes/search.html?polylocation=")).toBe(true);
+    const pts = decodeURIComponent(new URL(buy.url).search.replace("?polylocation=", "")).split(",").map((p) => p.split("+").map(Number));
+    expect(pts[0]).toEqual(pts[pts.length - 1]);
+    expect(pts).toContainEqual([10.752, 59.92]);
+    expect(pts.every(([lon, lat]) => lon > 10 && lon < 11 && lat > 59 && lat < 60)).toBe(true);
+    const [rent] = areaLinks([square], { channel: "rent", propertyType: "any" }, ["finn"]);
+    expect(new URL(rent.url).pathname).toBe("/realestate/lettings/search.html");
+  });
+  test("a long ring is simplified to a link a browser will take", () => {
+    const ring: Position[] = Array.from({ length: 2000 }, (_, i) => {
+      const a = (i / 2000) * 2 * Math.PI;
+      const r = 0.05 + 0.004 * Math.sin(i * 1.7);
+      return [10.75 + Math.cos(a) * r * 2, 59.92 + Math.sin(a) * r] as Position;
+    });
+    ring.push(ring[0]);
+    const [link] = areaLinks([ring], { channel: "buy", propertyType: "any" }, ["finn"]);
+    expect(link.url.length).toBeLessThan(4500);
   });
 });

@@ -415,3 +415,27 @@ test.describe("A researcher moving to Utrecht for a job at the university hospit
     expect(mins).toBeLessThanOrEqual(30);
   });
 });
+
+// Countries added since 2026-12-08 (pipeline/hah/regions/country.py): one journey each, the same
+// shape. Someone opens the country's own address, names a real place there as people write it,
+// cycles 20 minutes, and gets areas. Each needs its region on the data host: it fails until then.
+const NEWCOMERS: { id: string; name: string; path: string; timezone: string; who: string; types: string; picks: RegExp }[] = [
+  { id: "nz", name: "New Zealand", path: "/nz", timezone: "Pacific/Auckland", who: "A nurse moving to Auckland for a job at the city hospital", types: "Auckland City Hospital", picks: /Auckland City Hospital/ },
+];
+for (const c of NEWCOMERS) {
+  test.describe(`${c.who}, who cycles`, () => {
+    test.use({ timezoneId: c.timezone });
+
+    test(`opens ${c.path}, types "${c.types}", cycles 20 minutes, and sees areas`, async ({ page }) => {
+      await page.goto(c.path);
+      await page.getByRole("button", { name: /Yes, one place/ }).click();
+      await choose(page, place(page), c.types, c.picks);
+      await page.getByRole("checkbox", { name: "Cycle" }).check();
+      await page.getByRole("combobox", { name: "Cycle: longest journey" }).selectOption("20");
+      await page.getByRole("button", { name: "Next" }).click();
+      await showAndWait(page, `${c.id}-newcomer`);
+      expect(await cards(page).count()).toBeGreaterThan(0);
+      await expect(cards(page).first()).toContainText(/from \d+ min by bike/);
+    });
+  });
+}

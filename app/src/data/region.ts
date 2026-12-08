@@ -70,13 +70,35 @@ const byName = (a: RegionEntry, b: RegionEntry) => (a.name < b.name ? -1 : a.nam
  * the first state by name; `orderRegions` then lists every state before anything else.
  */
 export function guessRegion(regions: RegionEntry[], timeZone: string | undefined): string {
+  const zoned = timeZone ? regions.find((r) => r.id === zoneRegion(timeZone)) : undefined;
   const us = timeZone?.startsWith("America/") ? regions.filter((r) => countryOf(r.id) === "us").sort(byName)[0] : undefined;
-  const zoned = timeZone ? regions.find((r) => r.id === ZONE_REGIONS[timeZone]) : undefined;
-  return (us ?? zoned ?? regions.find((r) => r.id === DEFAULT_REGION) ?? regions[0]).id;
+  return (zoned ?? us ?? regions.find((r) => r.id === DEFAULT_REGION) ?? regions[0]).id;
 }
 
-/** Time zones that are one region's country: a clock on Amsterdam time puts the Netherlands first. */
-const ZONE_REGIONS: Record<string, string> = { "Europe/Amsterdam": "nl" };
+/**
+ * Time zones that are one region's country: a clock on Amsterdam time puts the Netherlands first.
+ * A zone named here wins over "the Americas mean the USA" (Toronto's clock is Canada's). Northern
+ * Ireland's clock is London's, so it can't be guessed.
+ */
+const ZONE_REGIONS: Record<string, string> = {
+  "Europe/Amsterdam": "nl",
+  "Europe/Dublin": "ie",
+  "Pacific/Auckland": "nz",
+  "Pacific/Chatham": "nz",
+  "Europe/Paris": "fr",
+  "Europe/Brussels": "be",
+  "Europe/Madrid": "es",
+  "Europe/Oslo": "no",
+  "Europe/Stockholm": "se",
+  "Europe/Copenhagen": "dk",
+  "Europe/Helsinki": "fi",
+};
+/** Countries with several time zones, by the start of the zone's name. */
+const ZONE_PREFIXES: [string, string][] = [["Australia/", "au"]];
+const CANADA_ZONES = new Set(["America/Toronto", "America/Vancouver", "America/Edmonton", "America/Winnipeg", "America/Halifax", "America/St_Johns", "America/Regina", "America/Moncton", "America/Montreal"]);
+function zoneRegion(timeZone: string): string | undefined {
+  return ZONE_REGIONS[timeZone] ?? ZONE_PREFIXES.find(([p]) => timeZone.startsWith(p))?.[1] ?? (CANADA_ZONES.has(timeZone) ? "ca" : undefined);
+}
 
 /**
  * Every region: the guessed one's country first (all of its regions, by name), then the other
@@ -112,7 +134,7 @@ export function rememberedRegion(): string | null {
     // using Great Britain. Don't ask them, unless their clock says they're in the Americas now:
     // then they may well be looking somewhere new, and one question is cheaper than the wrong map
     const tz = browserTimeZone();
-    if (tz?.startsWith("America/") || (tz && ZONE_REGIONS[tz])) return null;
+    if (tz?.startsWith("America/") || (tz && zoneRegion(tz))) return null;
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i) ?? "";
       if (k.startsWith("homearea.") || k.startsWith("hah_")) return DEFAULT_REGION;
