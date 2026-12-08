@@ -12,7 +12,7 @@ import { ringArea } from "./contour";
 import { simplifyRing } from "./simplify";
 import { effective, sourceParams, withLegacy } from "./homeFilters";
 
-export type PortalId = "zoopla" | "rightmove" | "onthemarket" | "funda";
+export type PortalId = "zoopla" | "rightmove" | "onthemarket" | "funda" | "finn";
 
 export interface PropertyPrefs {
   channel: "buy" | "rent";
@@ -33,10 +33,12 @@ export interface PropertyPrefs {
  * three accepted ~2,700-character polylines (438 vertices) and returned listings; Zoopla and
  * OnTheMarket honour keyhole holes, Rightmove ignores them (see docs/OPERATIONS.md).
  */
-export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500, funda: 1450 };
+// (FINN's area is written out point by point, about 20 characters each; its budget is in the same
+// measure as the others, the escaped polyline, at about 6 characters a point: 150 points)
+export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500, funda: 1450, finn: 900 };
 export const MAX_PARTS = 8;
 /** Portals that respect keyhole holes; others search the whole outer ring. */
-export const HONOURS_HOLES: Record<PortalId, boolean> = { zoopla: true, rightmove: false, onthemarket: true, funda: false };
+export const HONOURS_HOLES: Record<PortalId, boolean> = { zoopla: true, rightmove: false, onthemarket: true, funda: false, finn: false };
 
 export interface PortalLink {
   portal: PortalId;
@@ -119,6 +121,17 @@ export function fundaUrl(_enc: string, p: PropertyPrefs, ring: Position[]): stri
   );
 }
 
+/**
+ * FINN.no (Norway): `polylocation` is the ring written out, longitude first: "lon lat,lon lat,…",
+ * closed by repeating the first point (fetched 2026-12-08: a square over Grünerløkka came back as
+ * "Egendefinert utsnitt" with 75 homes for sale and 107 to rent, every one inside it). Four
+ * decimals (about 10 m) keep the link short. Holes: untested, so not relied on.
+ */
+export function finnUrl(_enc: string, p: PropertyPrefs, ring: Position[]): string {
+  const pts = ring.map(([lon, lat]) => `${lon.toFixed(4)}+${lat.toFixed(4)}`).join("%2C");
+  return `https://www.finn.no/realestate/${p.channel === "buy" ? "homes" : "lettings"}/search.html?polylocation=${pts}`;
+}
+
 export function zooplaUrl(enc: string, p: PropertyPrefs): string {
   const ch = p.channel === "buy" ? "for-sale" : "to-rent";
   const type = p.propertyType === "any" ? "property" : p.propertyType;
@@ -183,6 +196,7 @@ const BUILDERS: Record<PortalId, (enc: string, p: PropertyPrefs, ring: Position[
   rightmove: rightmoveUrl,
   onthemarket: onthemarketUrl,
   funda: fundaUrl,
+  finn: finnUrl,
 };
 
 /** Links for one polygon of a result (one area), one per portal that can take it. */
