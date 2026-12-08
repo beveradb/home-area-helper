@@ -793,6 +793,7 @@ are judged on the first five). Floors in `thresholds.json` are two points under 
 | State | Queries | All | Google's shape | With town | Typed | Street only (first five) | ZIP | Town | Town, bare | Community | Community, bare |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Alabama | 880 | **84%** | 80% | 80% | 75% | 79% | 100% | 94% | 96% | 92% | 100% |
+| Alaska | 880 | **77%** | 77% | 75% | 73% | 83% | 100% | 76% | 89% | 52% | 65% |
 | Arizona | 880 | **82%** | 79% | 78% | 78% | 81% | 100% | 80% | 88% | 88% | 98% |
 | Arkansas | 880 | **85%** | 85% | 75% | 81% | 83% | 100% | 90% | 99% | 85% | 100% |
 | Colorado | 880 | **66%** | 56% | 56% | 53% | 51% | 100% | 92% | 99% | 80% | 92% |
@@ -801,6 +802,7 @@ are judged on the first five). Floors in `thresholds.json` are two points under 
 | District of Columbia | 642 | **93%** | 95% | 94% | 82% | 97% | 100% | 100% | 100% | – | – |
 | Florida | 880 | **88%** | 89% | 84% | 91% | 89% | 100% | 85% | 94% | 75% | 85% |
 | Georgia | 880 | **80%** | 76% | 70% | 77% | 70% | 100% | 94% | 99% | 88% | 95% |
+| Hawaii | 720 | **87%** | 90% | 80% | 83% | 93% | 100% | – | – | 80% | 88% |
 | Idaho | 872 | **77%** | 72% | 67% | 61% | 69% | 100% | 96% | 100% | 94% | 100% |
 | Illinois | 880 | **89%** | 94% | 87% | 90% | 76% | 100% | 90% | 98% | 90% | 100% |
 | Indiana | 880 | **77%** | 73% | 65% | 74% | 60% | 100% | 96% | 99% | 82% | 98% |

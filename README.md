@@ -36,7 +36,7 @@ Netherlands; New Zealand, Australia, Ireland, Northern Ireland, Norway, Sweden, 
 Luxembourg and the other countries added since
 (`docs/DATA-SOURCES.md`); and
 US states, the first five (South Carolina, North Carolina, Texas, New York and California) and, since
-2026-12-08, the other states of the lower 48 as each is built (`docs/DATA.md`, "The other US states"), each with the site's own economic-hardship
+2026-12-08, every other state and DC (`docs/DATA.md`, "The other US states"), each with the site's own economic-hardship
 index from Census survey data and homes for sale or to rent on the site's own map.
 
 ## How it works

@@ -11,8 +11,7 @@ web
 Public-first: design for a house-hunter who arrives cold (from search or a shared link),
 knows nothing about the tool, and decides within seconds whether it is useful. They are looking
 in a region the site has data for: Great Britain, the Netherlands, or a US state (the first five, South
-Carolina, North Carolina, Texas, New York and California, and since 2026-12-08 the rest of the lower
-48 as each is built). The owner's own
+Carolina, North Carolina, Texas, New York and California, and since 2026-12-08 every other state and DC). The owner's own
 power-user needs (several targets, fine-grained filters) must stay reachable, but not in the
 stranger's way. House-hunting happens on phones, so mobile is the primary device; there is no
 traffic data to say otherwise.
@@ -71,7 +70,7 @@ through the area's portal link.
   Scotland (SIMD 2020v2); the Netherlands, with the government's Leefbaarometer 2024
   (liveability, and its five dimensions) ranked among Dutch neighbourhoods, in English and in
   kilometres; and US states (South Carolina, North Carolina, Texas, New York and California, then from
-  2026-12-08 the other states of the lower 48, built the same way from one command), each with the site's own
+  2026-12-08 every other state and DC, built the same way from one command), each with the site's own
   economic-hardship index from Census survey data, ranked within the state. Each region is a
   separate data build with its own address (`/gb`, `/nl`, `/us/sc`, `/us/nc`, `/us/tx`, `/us/ny`, `/us/ca`, and `/us/<state>` for every other state). Each state's map
   reaches about 30 miles over its line, so the two Carolinas overlap around Charlotte. On a

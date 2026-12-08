@@ -40,7 +40,7 @@ export const HOW_IT_WORKS: { title: string; detail: string }[] = [
 export const COMING_SOON: string[] = [
   "email alerts when a home that fits is listed",
   "a profile that keeps your searches",
-  "more countries and US states, with Germany, France, Italy, Spain, Sweden and Norway next",
+  "more countries, with Germany, France, Italy, Spain, Sweden and Norway next",
   "a city finder, for when you don’t yet know which city",
 ];
 
