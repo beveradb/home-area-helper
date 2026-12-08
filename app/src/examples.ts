@@ -130,18 +130,32 @@ export const EXAMPLES: Record<string, Example> = {
  * caption says it, lon, lat]. A state appears once its picture is in `assets/`.
  */
 const STATE_EXAMPLES: [string, string, string, number, number][] = [
+  ["al", "University of Alabama at Birmingham", "the University of Alabama at Birmingham", -86.8036, 33.5021],
   ["az", "Arizona State University", "Arizona State University", -111.934, 33.4242],
+  ["co", "University of Colorado Boulder", "the University of Colorado Boulder", -105.2659, 40.0076],
+  ["ct", "Yale University", "Yale University", -72.9223, 41.3163],
+  ["de", "University of Delaware", "the University of Delaware", -75.7527, 39.678],
   ["fl", "University of Florida", "the University of Florida", -82.3549, 29.6436],
   ["ga", "Georgia Institute of Technology", "Georgia Institute of Technology", -84.3963, 33.7756],
   ["il", "University of Chicago", "the University of Chicago", -87.5987, 41.7886],
+  ["in", "Indiana University Bloomington", "Indiana University Bloomington", -86.5264, 39.1682],
+  ["ky", "University of Kentucky", "the University of Kentucky", -84.504, 38.0307],
+  ["la", "Tulane University", "Tulane University", -90.1207, 29.9403],
   ["ma", "Harvard University", "Harvard University", -71.1167, 42.377],
+  ["md", "Johns Hopkins University", "Johns Hopkins University", -76.6205, 39.3299],
   ["mi", "University of Michigan", "the University of Michigan", -83.7382, 42.278],
+  ["mn", "University of Minnesota", "the University of Minnesota", -93.2277, 44.974],
+  ["mo", "Washington University in St. Louis", "Washington University in St. Louis", -90.3108, 38.6488],
   ["nj", "Princeton University", "Princeton University", -74.6551, 40.3431],
   ["oh", "The Ohio State University", "Ohio State University", -83.0305, 40.0067],
+  ["ok", "University of Oklahoma", "the University of Oklahoma", -97.4457, 35.2059],
+  ["or", "University of Oregon", "the University of Oregon", -123.0726, 44.0448],
   ["pa", "University of Pennsylvania", "the University of Pennsylvania", -75.1932, 39.9522],
+  ["tn", "Vanderbilt University", "Vanderbilt University", -86.8027, 36.1447],
   ["va", "University of Virginia", "the University of Virginia", -78.508, 38.0336],
   ["vt", "University of Vermont", "the University of Vermont", -73.1965, 44.4779],
   ["wa", "University of Washington", "the University of Washington", -122.3035, 47.6553],
+  ["wi", "Marquette University", "Marquette University", -87.929, 43.0389],
 ];
 const pictures = import.meta.glob<string>("./assets/example-us-*.jpg", { eager: true, import: "default" });
 for (const [code, label, said, lon, lat] of STATE_EXAMPLES) {

@@ -225,18 +225,32 @@ REGIONS: dict[str, RegionConfig] = {
 # The states added on 2026-12-08: Redfin's market (the state's name, with hyphens) and the bounds of
 # the ring the state's data is clipped to (pipeline/hah/regions/us_<st>.py).
 STATES: dict[str, tuple[str, tuple[float, float, float, float]]] = {
+    "us-al": ("alabama", (-89.01, 29.77, -84.36, 35.46)),
     "us-az": ("arizona", (-115.35, 31.3, -108.47, 37.45)),
+    "us-co": ("colorado", (-109.63, 36.56, -101.47, 41.44)),
+    "us-ct": ("connecticut", (-74.32, 40.53, -71.18, 42.5)),
+    "us-de": ("delaware", (-76.37, 38.0, -74.48, 40.28)),
     "us-fl": ("florida", (-88.24, 23.98, -79.46, 31.54)),
     "us-ga": ("georgia", (-86.18, 29.88, -80.3, 35.48)),
     "us-il": ("illinois", (-92.12, 36.49, -86.88, 42.99)),
+    "us-in": ("indiana", (-88.68, 37.31, -84.19, 42.22)),
+    "us-ky": ("kentucky", (-90.17, 36.0, -81.36, 39.64)),
+    "us-la": ("louisiana", (-94.63, 28.42, -88.25, 33.52)),
     "us-ma": ("massachusetts", (-74.13, 40.78, -69.31, 43.35)),
+    "us-md": ("maryland", (-80.07, 37.46, -74.47, 40.18)),
     "us-mi": ("michigan", (-91.16, 41.17, -82.03, 48.44)),
+    "us-mn": ("minnesota", (-97.99, 42.97, -88.75, 49.48)),
+    "us-mo": ("missouri", (-96.4, 35.52, -88.52, 41.1)),
     "us-nj": ("new-jersey", (-76.15, 38.47, -73.29, 41.81)),
     "us-oh": ("ohio", (-85.42, 37.95, -79.9, 42.4)),
+    "us-ok": ("oklahoma", (-103.58, 33.15, -93.86, 37.46)),
+    "us-or": ("oregon", (-125.21, 41.51, -115.81, 46.75)),
     "us-pa": ("pennsylvania", (-81.12, 39.27, -74.08, 42.67)),
+    "us-tn": ("tennessee", (-90.87, 34.53, -81.07, 37.15)),
     "us-va": ("virginia", (-84.25, 36.06, -74.64, 39.94)),
     "us-vt": ("vermont", (-74.07, 42.27, -70.83, 45.36)),
     "us-wa": ("washington", (-125.47, 45.04, -116.23, 49.08)),
+    "us-wi": ("wisconsin", (-93.57, 41.99, -86.12, 47.58)),
 }
 REGIONS.update({
     id_: RegionConfig(id=id_, bbox=bbox, adapters=["redfin", "realtor", "rentcast"], redfin_market=market, currency="USD")

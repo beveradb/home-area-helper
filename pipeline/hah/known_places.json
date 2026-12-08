@@ -200,5 +200,103 @@
   {"index": "names", "name": "Harvard University", "kind": "university"},
   {"index": "pc", "code": "02108"},
   {"index": "addr", "name": "Massachusetts Avenue", "town": "Cambridge"}
+ ],
+ "us-tn": [
+  {"index": "names", "name": "Nashville", "kind": "city"},
+  {"index": "names", "name": "Memphis", "kind": "city"},
+  {"index": "names", "name": "Vanderbilt University", "kind": "university"},
+  {"index": "pc", "code": "37203"},
+  {"index": "addr", "name": "Beale Street", "town": "Memphis"}
+ ],
+ "us-in": [
+  {"index": "names", "name": "Indianapolis", "kind": "city"},
+  {"index": "names", "name": "Fort Wayne", "kind": "city"},
+  {"index": "names", "name": "Indiana University Bloomington", "kind": "university"},
+  {"index": "pc", "code": "46204"},
+  {"index": "addr", "name": "Massachusetts Avenue", "town": "Indianapolis"}
+ ],
+ "us-mo": [
+  {"index": "names", "name": "Kansas City", "kind": "city"},
+  {"index": "names", "name": "St. Louis", "kind": "city"},
+  {"index": "names", "name": "Washington University in St. Louis", "kind": "university"},
+  {"index": "pc", "code": "63101"},
+  {"index": "addr", "name": "Grand Boulevard", "town": "Kansas City"}
+ ],
+ "us-md": [
+  {"index": "names", "name": "Baltimore", "kind": "city"},
+  {"index": "names", "name": "Annapolis", "kind": "city"},
+  {"index": "names", "name": "Johns Hopkins University", "kind": "university"},
+  {"index": "pc", "code": "21201"},
+  {"index": "addr", "name": "North Charles Street", "town": "Baltimore"}
+ ],
+ "us-wi": [
+  {"index": "names", "name": "Milwaukee", "kind": "city"},
+  {"index": "names", "name": "Madison", "kind": "city"},
+  {"index": "names", "name": "Marquette University", "kind": "university"},
+  {"index": "pc", "code": "53202"},
+  {"index": "addr", "name": "State Street", "town": "Madison"}
+ ],
+ "us-co": [
+  {"index": "names", "name": "Denver", "kind": "city"},
+  {"index": "names", "name": "Colorado Springs", "kind": "city"},
+  {"index": "names", "name": "University of Colorado Boulder", "kind": "university"},
+  {"index": "pc", "code": "80202"},
+  {"index": "addr", "name": "Pearl Street", "town": "Boulder"}
+ ],
+ "us-mn": [
+  {"index": "names", "name": "Minneapolis", "kind": "city"},
+  {"index": "names", "name": "Duluth", "kind": "city"},
+  {"index": "names", "name": "University of Minnesota", "kind": "university"},
+  {"index": "pc", "code": "55401"},
+  {"index": "addr", "name": "Hennepin Avenue", "town": "Minneapolis"}
+ ],
+ "us-al": [
+  {"index": "names", "name": "Birmingham", "kind": "city"},
+  {"index": "names", "name": "Montgomery", "kind": "city"},
+  {"index": "names", "name": "University of Alabama at Birmingham", "kind": "university"},
+  {"index": "pc", "code": "35203"},
+  {"index": "addr", "name": "Dexter Avenue", "town": "Montgomery"}
+ ],
+ "us-la": [
+  {"index": "names", "name": "New Orleans", "kind": "city"},
+  {"index": "names", "name": "Baton Rouge", "kind": "city"},
+  {"index": "names", "name": "Tulane University", "kind": "university"},
+  {"index": "pc", "code": "70112"},
+  {"index": "addr", "name": "Magazine Street", "town": "New Orleans"}
+ ],
+ "us-ky": [
+  {"index": "names", "name": "Louisville", "kind": "city"},
+  {"index": "names", "name": "Lexington", "kind": "city"},
+  {"index": "names", "name": "University of Kentucky", "kind": "university"},
+  {"index": "pc", "code": "40202"},
+  {"index": "addr", "name": "Bardstown Road", "town": "Louisville"}
+ ],
+ "us-or": [
+  {"index": "names", "name": "Portland", "kind": "city"},
+  {"index": "names", "name": "Eugene", "kind": "city"},
+  {"index": "names", "name": "University of Oregon", "kind": "university"},
+  {"index": "pc", "code": "97204"},
+  {"index": "addr", "name": "Willamette Street", "town": "Eugene"}
+ ],
+ "us-ok": [
+  {"index": "names", "name": "Oklahoma City", "kind": "city"},
+  {"index": "names", "name": "Tulsa", "kind": "city"},
+  {"index": "names", "name": "University of Oklahoma", "kind": "university"},
+  {"index": "pc", "code": "73102"},
+  {"index": "addr", "name": "South Boston Avenue", "town": "Tulsa"}
+ ],
+ "us-ct": [
+  {"index": "names", "name": "Hartford", "kind": "city"},
+  {"index": "names", "name": "New Haven", "kind": "city"},
+  {"index": "names", "name": "Yale University", "kind": "university"},
+  {"index": "pc", "code": "06103"},
+  {"index": "addr", "name": "Chapel Street", "town": "New Haven"}
+ ],
+ "us-de": [
+  {"index": "names", "name": "Wilmington", "kind": "city"},
+  {"index": "names", "name": "Dover", "kind": "city"},
+  {"index": "names", "name": "University of Delaware", "kind": "university"},
+  {"index": "pc", "code": "19801"},
+  {"index": "addr", "name": "Market Street", "town": "Wilmington"}
  ]
 }
