@@ -45,6 +45,7 @@ SIZES = {
     "small": ["m8gd.2xlarge", "m7gd.2xlarge", "r8gd.xlarge", "r7gd.xlarge", "m6gd.2xlarge"],
 }
 DEFAULT_MAX_HOURS = 6
+INTERRUPTED = 75  # exit code of a run whose spot builder AWS took back
 
 
 # ----------------------------------------------------------------------------------------- AWS
@@ -117,6 +118,15 @@ class Cloud:
         for r in self.ec2.describe_instances(Filters=f)["Reservations"]:
             out += r["Instances"]
         return out
+
+    def end_reason(self, run: str) -> str | None:
+        """Why a run's builder ended, if it has: "interrupted" (AWS took a spot instance back) or
+        AWS's own reason."""
+        for i in self.instances(run, live=False):
+            if i["State"]["Name"] in ("shutting-down", "terminated"):
+                code = (i.get("StateReason") or {}).get("Code", "")
+                return "interrupted" if "SpotInstanceTermination" in code else (code or "terminated")
+        return None
 
     def spot_prices(self, types: list[str]) -> dict[str, float]:
         now = dt.datetime.now(dt.UTC)
@@ -197,6 +207,12 @@ def start(args: argparse.Namespace, commands: str) -> tuple[str, int]:
     print(f"run {run}: {sha[:10]}: {commands}")
     print(f"  logs:   hah cloud logs {run} -f\n  status: hah cloud status {run}\n  stop:   hah cloud stop {run}")
     rc = 0 if args.detach else follow(cloud, run)
+    if rc == INTERRUPTED and not args.on_demand and not args.no_retry:
+        # nothing of the run was saved (the cache goes up at the end): start again where AWS can't
+        # take the builder back
+        print("AWS took the spot builder back: starting the run again on demand (--no-retry to stop this)")
+        args.on_demand = True
+        return start(args, commands)
     return run, rc
 
 
@@ -224,10 +240,10 @@ def follow(cloud: Cloud, run: str, poll: float = 10.0) -> int:
             show()
             print(f"\nrun {run} {st['phase']} (exit {st['exit']})")
             return int(st["exit"] if st["exit"] is not None else 1)
-        if not cloud.instances(run) and time.time() - missing_since > 120:
-            print(f"\nrun {run}: the builder is gone without a final status (a spot interruption, or the "
-                  f"time limit). Last status: {st}")
-            return 1
+        if not cloud.instances(run) and time.time() - missing_since > 60:
+            reason = cloud.end_reason(run)
+            print(f"\nrun {run}: the builder is gone without a final status ({reason or 'unknown'}). Last status: {st}")
+            return INTERRUPTED if reason == "interrupted" else 1
         if cloud.instances(run):
             missing_since = time.time()
         time.sleep(poll)
@@ -277,6 +293,8 @@ def cmd_status(args: argparse.Namespace) -> None:
         st = cloud.status(run) or {}
         inst = cloud.instances(run)
         state = ", ".join(f"{i['InstanceType']} {i['State']['Name']}" for i in inst) or "no instance"
+        if not inst and st.get("phase") not in ("done", "failed"):
+            st["phase"] = cloud.end_reason(run) or "lost"  # gone without a final status
         print(f"{run}  {st.get('phase', '?'):<10} exit={st.get('exit')}  {state}  updated {st.get('updated', '?')}")
     others = [i for i in cloud.instances() if not any(t["Key"] == "hah-run" for t in i.get("Tags", []))]
     for i in others:
@@ -398,6 +416,8 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
                        help="sync only these cache folders down (default: the whole cache)")
         p.add_argument("--no-save", action="store_true", help="don't keep pipeline/out in S3")
         p.add_argument("--detach", action="store_true", help="start it and return")
+        p.add_argument("--no-retry", action="store_true",
+                       help="if AWS takes a spot builder back, don't start again on demand")
 
     b = cs.add_parser("build", help="build a region (and with --publish, publish it)")
     b.add_argument("region")

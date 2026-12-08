@@ -69,3 +69,26 @@ def test_unpushed_commits_are_refused(monkeypatch):
     monkeypatch.setattr(cloud.subprocess, "run", lambda *a, **k: types.SimpleNamespace(returncode=0))
     with pytest.raises(SystemExit, match="isn't on GitHub yet"):
         cloud._pushed_sha("HEAD")
+
+
+def test_an_interrupted_spot_run_starts_again_on_demand(monkeypatch):
+    launched = []
+
+    class C:
+        bucket, ecr = "b", "e"
+
+        def launch(self, run, ud, size, spot):
+            launched.append(spot)
+
+    monkeypatch.setattr(cloud, "Cloud", C)
+    monkeypatch.setattr(cloud, "_pushed_sha", lambda ref: "abc1234567")
+    results = iter([cloud.INTERRUPTED, 0])
+    monkeypatch.setattr(cloud, "follow", lambda c, run: next(results))
+    args = types.SimpleNamespace(ref="HEAD", max_hours=6, cache=None, no_save=False, size="small",
+                                 on_demand=False, detach=False, no_retry=False)
+    run, rc = cloud.start(args, "uv run hah build lu")
+    assert launched == [True, False] and rc == 0  # spot, then on demand
+    launched.clear()
+    results = iter([cloud.INTERRUPTED])
+    args.on_demand, args.no_retry = False, True
+    assert cloud.start(args, "x")[1] == cloud.INTERRUPTED and launched == [True]

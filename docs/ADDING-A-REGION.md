@@ -43,6 +43,12 @@ What else it does:
   environment into SSM). The builder gets every one.
 - **Watching a run:** `hah cloud status`, `hah cloud logs <run> -f`, `hah cloud stop <run>`. A run
   powers off by itself at `--max-hours` (6).
+- **Spot interruptions.** Builders are spot instances, and AWS can take one back at any moment.
+  One was reclaimed 8 minutes in on 2026-12-08. The run's work is lost, because the cache goes up
+  only at the end. A followed run then starts again on demand by itself, unless `--no-retry`.
+  A `--detach`ed run shows `interrupted` in `hah cloud status`: start it again with `--on-demand`.
+  For anything over an hour, start with `--on-demand`: about three times the price, and nothing
+  lost.
 - **A refresh** (new OSM, new timetables): `hah cloud run -- "rm /cache/osm/<extract> && uv run hah
   build <id>"`. The cache in S3 is replaced by the new download at the end of the run.
 
