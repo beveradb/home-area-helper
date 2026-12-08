@@ -1,6 +1,6 @@
-# Countries in a night: thirteen regions outside the USA — 2026-12-08
+# Countries in a night: twelve regions outside the USA — 2026-12-08
 
-**Project:** home-area-helper (homearea.info)   **Branch/commit:** main (PRs #76, #77, #79, #80, and the one after)   **Status:** see "What is live" below; written while the last builds were finishing, then corrected
+**Project:** home-area-helper (homearea.info)   **Branch/commit:** main (PRs #76, #77, #79, #80, #82)   **Status:** twelve regions live and checked in production (app 2.29.0, listings 0.11.0); France and Spain built but not shipped; fourteen more countries researched
 
 ## Summary
 Andrew, before going to bed: add as many countries as possible overnight, easiest and
@@ -57,8 +57,9 @@ agreed a publish lock, ports, and who merges what.
   `components/flags/countries.tsx`; the overview map covers the inhabited world; a clock in a
   country with a map puts it first; link builders for FINN.no, Immoweb, Fotocasa, athome.lu;
   `scripts/capture-example.mjs` (headless example pictures); weekly rents and source currencies.
-- **Listings 0.8.0 to 0.10.0**: adapters `homesnz` (homes.co.nz), `viewau` (view.com.au), `oikotie`,
-  `homeq`, `bienici`, `sreality`; regions nz, au, fi, se, fr, cz. Deployed to hf2 three times, each
+- **Listings 0.8.0 to 0.11.0**: adapters `homesnz` (homes.co.nz), `viewau` (view.com.au), `oikotie`,
+  `homeq`, `bienici`, `sreality`, and Redfin.ca through the Redfin adapter (`redfin_origin`); regions
+  nz, au, fi, se, fr, cz, ca-on. Deployed to hf2 three times, each
   from a clean checkout of the branch with `origin/main` merged; contract check passed each time.
 - **Docs**: `ADDING-A-REGION.md` "Adding a country the short way"; `DATA-SOURCES.md` "Countries
   added on 2026-12-08" (every source, per country) and the ladder table; `DATA.md` and `ACCURACY.md`
@@ -78,8 +79,19 @@ agreed a publish lock, ports, and who merges what.
 | Iceland | `/is` | own index, 205 small areas | Igloo box link (rent) | 81% of 359 |
 | Luxembourg | `/lu` | salaries and unemployment per commune | athome.lu links carry the area | 94% of 420 |
 | Czechia | `/cz` | own index per municipality and city borough | on our map: Sreality; box links | 96% of 559 |
+| Ontario | `/ca/on` | own index per dissemination area | for sale on our map: Redfin.ca; Kijiji link to rent | 91% of 530 |
 
-(Corrected at the end of the session: see the last section for what merged after this was drafted.)
+Each was checked in production after its deploy: its journey (open the region's address, name a
+real place, cycle 20 minutes, see areas) against homearea.info, and its named searches and corpus
+against the live data. Listings were probed from hf2 for every new source (homes.co.nz,
+view.com.au, HomeQ, Bien'ici, Sreality, Redfin.ca: all answered; Oikotie needs Finland's
+published postcodes and was not probed).
+
+**Built, not shipped:** France (zones, timetables, postcodes and the Bien'ici adapter are done; the
+5 GB extract and a 26M-address build needed about 19 GB of disk the night didn't have) and Spain
+(everything built; validation failed on three place-name shards over the size limit and address
+search scored 56 to 67%: `DATA-SOURCES.md`, "Researched on 2026-12-08, not yet shipped", says what
+each needs).
 
 ## Learnings / gotchas
 - **Geofabrik throttles**: after about ten extracts in an hour it fell to 50 kB/s; openstreetmap.fr
@@ -91,7 +103,9 @@ agreed a publish lock, ports, and who merges what.
 - **A region's box can be three times its country** (Norway's holds half of Sweden): a ring
   (`make_country_area.py`) for the data, the country's own outline for the basemap, bands by zoom
   when one file would pass 500 MB.
-- **A squash merge and a long-lived branch**: after each merge, `git merge origin/main` conflicts in
+- **A squash merge and a long-lived branch**: with the other session merging too, union the shared
+  JSON (thresholds, known places) key by key and take the next app version after main's.
+  Otherwise: after each merge, `git merge origin/main` conflicts in
   every file changed since; the branch's side is the superset (`git checkout --ours`), after
   checking main gained nothing else.
 - **Agents in one worktree** work if each creates only its own files and reports snippets for
@@ -104,10 +118,13 @@ agreed a publish lock, ports, and who merges what.
   a free Datafordeler key for Denmark (parish boundaries are the only blocker: the research is
   done); Germany's measure (GISD is flat inside cities; the census grid has rent but no income);
   whether the own indices and the income-only filters are the measures he wants.
-- **Researched, not built** (reports in the session's scratch folder were summarised into
-  `DATA-SOURCES.md` only for the countries built; the rest are listed there under "Researched on
-  2026-12-08"): Germany, Italy, Portugal, Switzerland, Austria, Estonia, Poland, Denmark, Hong Kong,
-  Singapore, Mexico, Brazil, Chile.
+- **Researched, not built** (`DATA-SOURCES.md`, "Researched on 2026-12-08, not yet shipped"; the
+  full reports are in `docs/research/2026-12-08-countries/`): the rest of Canada (Quebec next: the
+  province module is shared, the census file for every province is cached), Denmark, Germany,
+  Hong Kong, Italy, Portugal, Switzerland, Austria, Estonia, Poland, Singapore, Mexico, Brazil, Chile.
+- **France and Spain**: finish as that section says. France first: it is one heavy build away.
+- The overview map has no shapes for Canadian provinces; `COUNTRIES` has no `ca` entry (Ontario is
+  listed as its own row, "Canada" under its name, with Canada's flag).
 - Northern Ireland's timetables: a TransXChange converter for Translink.
 - Madrid's metro and Andalusia's interurban buses are missing from Spain's timetables; Hobart's
   and Canberra's buses from Australia's.

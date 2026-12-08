@@ -66,6 +66,8 @@ describe("which region to show (the rules, in order)", () => {
     expect(guessRegion([sc, gb, entry("ca", "Canada")], "America/Toronto")).toBe("ca");
     expect(guessRegion([sc, gb, entry("au", "Australia")], "Australia/Perth")).toBe("au");
     expect(guessRegion([sc, gb], "America/Toronto")).toBe("us-sc");
+    // a country in parts: a Toronto clock means a Canadian province, not a US state
+    expect(guessRegion([sc, gb, entry("ca-on", "Ontario")], "America/Toronto")).toBe("ca-on");
     expect(orderRegions(both, "us-sc").map((r) => r.id)).toEqual(["us-sc", "gb"]);
     expect(orderRegions(both, "gb").map((r) => r.id)).toEqual(["gb", "us-sc"]);
     expect(orderRegions([gb, entry("fr", "France"), sc], "us-sc").map((r) => r.id)).toEqual(["us-sc", "gb", "fr"]);

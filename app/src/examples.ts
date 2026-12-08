@@ -13,6 +13,7 @@ import nyu from "./assets/example-us-ny.jpg";
 import berkeley from "./assets/example-us-ca.jpg";
 import utrecht from "./assets/example-nl.jpg";
 import auckland from "./assets/example-nz.jpg";
+import toronto from "./assets/example-ca-on.jpg";
 import brno from "./assets/example-cz.jpg";
 import helsinki from "./assets/example-fi.jpg";
 import sydney from "./assets/example-au.jpg";
@@ -214,6 +215,17 @@ export const EXAMPLES: Record<string, Example> = {
     image: brno,
     search: {
       targets: [newTarget({ id: "example", label: "Brno hlavní nádraží", at: [16.6128, 49.1906], modes: { cycle: 20 } })],
+      combine: "all",
+      filters: { deprivation: { overall: 6 }, walkability: 0 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
+  "ca-on": {
+    caption: "Within a 20 minute bike ride of Union Station in Toronto, in the lower half for hardship",
+    image: toronto,
+    search: {
+      targets: [newTarget({ id: "example", label: "Union Station", at: [-79.3806, 43.6453], modes: { cycle: 20 } })],
       combine: "all",
       filters: { deprivation: { overall: 6 }, walkability: 0 },
       area: null,

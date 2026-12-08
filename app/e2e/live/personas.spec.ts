@@ -422,6 +422,10 @@ test.describe("A researcher moving to Utrecht for a job at the university hospit
 // shape. Someone opens the country's own address, names a real place there as people write it,
 // cycles 20 minutes, and gets areas. Each needs its region on the data host: it fails until then.
 const NEWCOMERS: { id: string; name: string; path: string; timezone: string; who: string; types: string; picks: RegExp }[] = [
+  { id: "ca-on", name: "Ontario", path: "/ca/on", timezone: "America/Toronto", who: "A researcher moving to Waterloo for a job at the university", types: "University of Waterloo", picks: /University of Waterloo/ },
+  { id: "au", name: "Australia", path: "/au", timezone: "Australia/Sydney", who: "A lecturer moving to Sydney for a job at the university", types: "University of Sydney", picks: /University of Sydney/ },
+  { id: "fi", name: "Finland", path: "/fi", timezone: "Europe/Helsinki", who: "A designer moving to Helsinki for a job near the Ateneum", types: "Ateneum", picks: /Ateneum/ },
+  { id: "cz", name: "Czechia", path: "/cz", timezone: "Europe/Prague", who: "A developer moving to Brno for a job by the main station", types: "Brno hlavní nádraží", picks: /Brno hlavní nádraží/ },
   { id: "be", name: "Belgium", path: "/be", timezone: "Europe/Brussels", who: "A researcher moving to Leuven for a job at the university hospital", types: "UZ Leuven", picks: /UZ Leuven/ },
   { id: "no", name: "Norway", path: "/no", timezone: "Europe/Oslo", who: "An engineer moving to Oslo for a job at the university", types: "Universitetet i Oslo", picks: /Universitetet i Oslo/ },
   { id: "ie", name: "Ireland", path: "/ie", timezone: "Europe/Dublin", who: "A lecturer moving to Dublin for a job at Trinity College", types: "Trinity College Dublin", picks: /Trinity College Dublin/ },

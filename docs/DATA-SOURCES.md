@@ -193,6 +193,16 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 | [PID; IDS JMK; IDZK; Olomouc and Plzeň](#czechia-cz) | cz | public transport: the integrated systems left out of the bus register's file | in use (2026-12-08) | PID "CC BY", no version; IDS JMK CC BY (data.brno.cz); IDZK, Olomouc, Plzeň: not stated |
 | [Sreality.cz](#czechia-cz) | cz | homes to rent and to buy (listings service), and box links | in use (listings 0.10.0) | terms not read; the rung 2 decision |
 | [Bezrealitky.cz; Reality.iDNES.cz](#czechia-cz) | cz | homes | not used: no box or drawn area found in their searches | not read |
+| [Statistics Canada Census Profile 2021, dissemination areas](#ontario-ca-on) | ca-on | our "Economic hardship" index, income, education and employment, per dissemination area | in use (2026-12-08) | Statistics Canada Open Licence; credited as it asks |
+| [Canadian Index of Multiple Deprivation 2021](#ontario-ca-on) | ca-on | index candidate; zone shapes (the dissemination area polygons in its geodatabase); a check on ours (Spearman 0.75 against situational vulnerability, 0.32 against economic dependency) | rejected as the measure: no overall score, and protected characteristics inside each of its four dimensions; in use for the shapes | Open Government Licence – Canada; credited |
+| [Statistics Canada 2021 boundary file (`lda_000b21a_e.zip`)](#ontario-ca-on) | ca-on | zone shapes | blocked: 403 with a browser check; its ArcGIS layer timed out | not read |
+| [National Address Register (Statistics Canada)](#ontario-ca-on) | ca-on | address points, postal code points, the held-out answer key | in use (2026-12-08) | Statistics Canada Open Licence (and the Open Government Licence – Yukon for Yukon's rows); credited as it asks |
+| [GeoNames postal codes, `CA_full.csv.zip`](#ontario-ca-on) | ca-on | postal code points the register has no address for (18,538 of 299,797) | in use (2026-12-08) | CC BY 4.0; yes, credited |
+| [Mobility Database, Canadian feeds; FlixBus North America](#ontario-ca-on) | ca-on | public transport: a feed per agency (43), each read on its own clock | in use (2026-12-08); Burlington's feed starts in January 2027, Guelph's is inactive | each agency's own terms as catalogued ("not stated" for 24 of the 43), not read one by one; FlixBus ODbL 1.0 as catalogued |
+| [Redfin.ca](#ontario-ca-on) | ca-on | homes for sale (listings service) | in use (listings 0.11.0) | terms not read; the rung 2 decision |
+| [Kijiji](#ontario-ca-on) | ca-on | homes to rent: a link by point and radius | link in use (2026-12-08); listings on our map not built | terms not read |
+| [REALTOR.ca; Zolo, Rentals.ca, Zumper, PadMapper](#ontario-ca-on) | ca-on | homes | refused plain requests (403, or a bot-check page); going round needs the owner's yes | not read |
+| [Countries researched on 2026-12-08](#researched-on-2026-12-08-not-yet-shipped) | fr, es, ca, dk, de, hk, it, pt, ch, at, ee, pl, sg, mx, br, cl | every need, per country | researched (France and Spain built, not shipped) | see section |
 
 ---
 
@@ -3081,6 +3091,500 @@ carries a drawn area.** The ladder, as tried on 2026-12-08:
   listings in the HTML); it has a radius parameter, and no box or map parameter was found.
   Neither is used.
 
+### Ontario (`ca-on`)
+
+The first Canadian province, at `/ca/on`. Canada goes province by province, as the USA goes
+state by state: the country's OpenStreetMap extract is 6.49 GB, people look for a home and
+commute within a province, and every source splits by province code. What provinces share is in
+`pipeline/hah/regions/ca_province.py`; Ontario's own settings are in `ca_on.py`. The box
+(`[-95.55, 41.4, -73.95, 57.15]`) is the province's dissemination areas and about 30 km more, so
+Gatineau and Detroit are on the map, but only Ontario's own extract is built: roads, places and
+addresses stop at the border and the basemap is cut to the province's outline. Ottawa's
+commuters from Gatineau and Windsor's from Detroit are not served yet. Kilometres, British
+spelling (`locale="en-GB"`: neighbourhood, centre). In the app a clock on Canadian time offers a
+Canadian province first, and Ontario's row carries Canada's flag. The overview map has no shape
+for provinces yet (a later job, with Quebec).
+
+**Census Profile, 2021 Census, dissemination areas: adopted, as our own "Economic hardship"
+index (`overall`), with `income`, `education` and `employment` beside it.** Statistics Canada,
+through the Census Profile web service, no key:
+`https://api.statcan.gc.ca/census-recensement/profile/sdmx/rest/data/STC_CP,DF_DA/A5..1.<ids>.1`
+with `Accept: text/csv`. Licence: Statistics Canada Open Licence (read at
+`https://www.statcan.gc.ca/en/reference/licence`), credited as it asks: "Adapted from Statistics
+Canada, … This does not constitute an endorsement by Statistics Canada of this product." One
+request for 12 characteristics over all 57,936 dissemination areas (DAs) in Canada took 2 min
+42 s and is written as one small CSV per province (`ca/profile-da-<pruid>.csv`). Six measures,
+none a protected characteristic: median after-tax household income in 2020 (its logarithm),
+people in low income by the after-tax low-income measure (LIM-AT), unemployment, people aged 25
+to 64 with no certificate, diploma or degree, households in core housing need, and dwellings
+needing major repairs. Each is clipped to its 1st to 99th percentile, standardised within the
+province, turned so that higher is better off and averaged with equal weights; the score is
+ranked among Ontario's own DAs into tenths, 10 the least hardship, as each US state is ranked
+within itself (`pipeline/hah/zones/ca.py`). A rate whose denominator is under 30 counts as
+missing. A DA is scored if it has at least 100 people, at least four of the six measures, and
+one of the two income measures among them: without an income figure "economic hardship" would
+be schooling and housing alone.
+
+| | Ontario |
+|---|---|
+| DAs in the Census Profile | 20,468 |
+| With 100 people or more | 20,134 |
+| Scored | 19,744 (14,131,615 of 14,223,942 people: 99.4%) |
+| Not scored | 334 DAs under 100 people; 390 (86,502 people) with no income figures published |
+| Written to `zones.pmtiles` | 19,732 (12 scored DAs have no polygon: see the boundaries) |
+
+`income` is the median after-tax household income (19,744 DAs), `education` people aged 25 to 64
+with no certificate and those with a postsecondary one, combined with equal weights (19,741),
+and `employment` the unemployment rate (19,737), each ranked within the province. The education
+figures are for ages 25 to 64, not 15 and over: older people left school earlier, so the wider
+group follows age. **Left out on purpose:** everything the Profile has on age, family and
+household type, marital status, Indigenous identity, visible minority, immigration, birthplace,
+language, religion and disability; also government transfers (mostly pensions and child
+benefits: age and family by proxy), crowding (it follows family size, as in Australia) and
+tenure. **What the index can't avoid:** 2020 incomes were lifted at the bottom by pandemic
+benefits and the labour figures are May 2021's; counts in the Profile are randomly rounded to 5,
+and the last four measures come from the long form, a 25% sample, so one small DA's rank is
+rough. Student streets rank as high hardship (by the University of Waterloo: overall 1, income
+1, education 10), as in every other region. No national small-area crime or health figures
+exist (crime is per police service). The index is ours: it is never called the CIMD.
+
+**Canadian Index of Multiple Deprivation 2021 (CIMD): rejected as the measure; used for its
+boundaries and as a check.** Statistics Canada, catalogue 45-20-0001, one file geodatabase
+(176 MB):
+`https://ftp.maps.canada.ca/pub/statcan_statcan/Economic-indicators_Indicateur-economique/multiple_deprivation/2021/multiple_deprivation_2021.gdb.zip`.
+Licence: Open Government Licence – Canada. **Why it is not used:** it has no overall score, and
+each of its four dimensions is a single principal-component score with protected characteristics
+inside it that can't be taken out: residential instability (married or common-law, living
+alone), economic dependency (aged 65 and over, the dependency ratio), ethno-cultural composition
+(foreign-born, visible minority, language, recent immigrants) and situational vulnerability
+(Indigenous identity, single-parent families). **Validation** of our index against its national
+scores (Spearman, the 19,732 Ontario DAs with both, our score turned round because the CIMD's
+rise with deprivation):
+
+| Against the CIMD's | Our index | Each measure alone |
+|---|---|---|
+| Situational vulnerability | 0.75 | no certificate 0.73, income 0.64, major repairs 0.55, low income 0.54, core housing need 0.37, unemployment 0.31 |
+| Economic dependency | 0.32 | income 0.39, low income 0.27, no certificate 0.25, unemployment 0.18, core housing need 0.13, major repairs 0.10 |
+
+That is lower than the US index (0.85 against SVI theme 1) and Australia's (0.90 against
+IRSAD), and neither CIMD dimension is a like-for-like reference. The rest of situational
+vulnerability is what this index leaves out (Indigenous identity, single-parent families) and
+dwelling values; economic dependency is mostly age.
+
+**Boundaries: the 2021 cartographic dissemination areas as carried in the CIMD's geodatabase,
+adopted.** Layer `multiple_deprivation_can_DA`: the land-only DA polygons for the 55,726 DAs the
+CIMD scored (every province's but those with fewer than 40 people or suppressed figures; no
+territory). Ontario has 20,159 polygons for its 20,468 DAs. **12 of the 19,744 DAs we score
+(9,526 people) have no polygon** and are not on the map; 99.94% found one, so `min_share` stays
+at 0.98. DAs have no names: a zone is called by its number and its census division
+("Dissemination area 35204831, Waterloo"). **Blocked: Statistics Canada's own boundary file**,
+`lda_000b21a_e.zip` on `www12.statcan.gc.ca`, answered 403 with a browser check to the
+pipeline's User-Agent (2026-12-08), and every query of its ArcGIS layer
+(`geo.statcan.gc.ca/…/Cartographic_boundary_files/MapServer/12`) timed out (504 after 60 s). We
+did not try to get round either. The basemap's outline is a simplified union of the DA polygons
+(35 polygons, 1,381 points, `ca/outline-35.geojson`); islets under about 200 m that are more
+than 2 km from other land are outside it.
+
+**Addresses: the National Address Register, adopted.** Statistics Canada, catalogue 46-26-0002,
+the June 2026 release: `https://www150.statcan.gc.ca/n1/pub/46-26-0002/2022001/202606.zip`
+(1.67 GB; twice a year, `YYYYMM.zip` in the same folder). **Licence as read:** "made available
+for free under the Statistics Canada Open Licence. The NAR also contains information licensed
+under the Open Government Licence – Yukon". The `csv` schema reads one file, so
+`pipeline/scripts/make_nar_csv.py on` makes it (`ca/nar-on.csv`, 309 MB, in 1 min 54 s), reading
+the province's `Addresses` files straight from the zip: one row per civic number per street per
+municipality (a tower's units are one row), 6,246,543 register rows to **4,164,847 address
+points** in 516 municipalities; 4,157,165 carry a postal code. Building points are in Statistics
+Canada's Lambert projection (EPSG:3347) and are turned into degrees with pyproj; about 11% of
+rows have no building point and take the middle of their block face. Streets are spelled out as
+people write them: "King Street West", "McCowan Road", "Highway 7", "Line 21", "Fire Route 91",
+"14th Street West", "Rue Principale Est". The town is the mailing one ("Scarborough", "North
+York", not "Toronto" for both). Rows with no civic number, no street or no point are left out;
+a fraction ("12 1/2") is left as 12. **Held out of the index for the search answer key:** the
+City of Peterborough (`Peterborough (CY)`, 26,855 points) and the Township of Chatsworth in Grey
+County (`Chatsworth (TP)`, 2,837): 29,692 held out, 4,135,155 indexed. The hold-out is by the
+census subdivision's name and type, not its code (the code is only in the register's `Locations`
+files, a join on 4.5 million ids). The CSV is made by a script and its source address is a web
+page, so the geocode step stops with a message when the CSV is missing. Not in the register: 290
+Bremner Boulevard (the CN Tower; 222 Bremner carries its postal code). The register's zip is
+kept in the cache for the next province.
+
+**Postal codes: from the register, filled from GeoNames.** `A1A 1A1`, written after the town and
+province ("Toronto, ON M5V 3L9"), typed with or without the space; Ontario's start with K, L, M,
+N or P. Canada Post's own file is not open. Each code is put at the middle of its addresses in
+the register, the held-out municipalities' included: 281,259 codes. **GeoNames' `CA_full.csv.zip`
+(CC BY 4.0; 6 MB) fills the codes the register has no address for:** 18,538 in Ontario (6%:
+offices and other large-volume receivers, Parliament's `K1A 0A6` among them), which adds a
+credit line. 299,797 postal codes in all, in 533 three-character areas (the first half, "M5V",
+is searchable on its own). The origin of GeoNames' full file is not documented.
+
+**Timetables: each agency's own feed from the Mobility Database, adopted; no national feed
+exists.** None needs a key. The feeds are read from the catalogue's mirror
+(`https://files.mobilitydatabase.org/<id>/latest.zip`), which still answers where an agency's
+own address has moved (York Region Transit's is a 404). By the build report, 52 active or
+future Canadian feeds meet Ontario's box; 42 are used, with FlixBus's North American feed
+(`https://gtfs.gis.flix.tech/gtfs_generic_us.zip`, ODbL 1.0 as catalogued): **43 feeds**, none
+failed. Built for Tuesday 2026-12-15 (39 of the 40 feeds with dates cover it): 393,688
+connections arriving between 07:00 and 09:00, 46,714 stops, 15,579 trips.
+
+| Kind | Connections | From |
+|---|---|---|
+| Bus | 369,433 | TTC 114,034; OC Transpo 41,266; York Region 27,322; MiWay 23,881; Hamilton 22,319; Brampton 22,258; STO (Gatineau) 15,884; London 15,703; Grand River Transit 13,671; Durham 11,711; 26 more |
+| Tram (streetcar, light rail) | 17,247 | TTC 16,027; OC Transpo's O-Train 876; ION (Waterloo) 344 |
+| Metro (subway) | 6,414 | TTC |
+| Rail | 546 | GO Transit 441; UP Express 61; VIA Rail 44 |
+| Coach | 48 | FlixBus 25; Ontario Northland 22; Orléans Express 1 |
+
+Licences as catalogued: each agency's own open-data terms (a link for 18 of the 43; "not stated"
+for 24), not read one by one. **Each feed is read on its own clock** (`timezone=None`): north-west
+Ontario is on Central time, so "arrive by 09:00" is local time everywhere. Modes: bus, "Train,
+subway & streetcar" and any public transport; the coach mode is off (48 connections, which count
+under any public transport). The rail figure is small because it is the morning window only.
+**Gaps:** Burlington Transit has no connections (its catalogued feed starts on 2027-01-10: a
+build after that date picks it up). Guelph Transit is missing (the catalogue marks its feed
+inactive; its own file dates from January 2026). Peterborough, Brantford, Woodstock and Cobourg
+are not in the catalogue and were not looked for elsewhere. **Left out on purpose:** ten Quebec
+feeds whose boxes meet Ontario's but which never enter it (`QUEBEC_ONLY` in `ca_on.py`: STM, the
+exo networks, Mont-Tremblant, Laurentides, Montcalm, Haut-Saint-Laurent, Rouyn-Noranda);
+Gatineau's (STO, Transcollines) and Orléans Express come into Ottawa and stay. No US feed is
+added (136 meet the box: Detroit, Buffalo, Cleveland, Chicago): only Ontario's roads are built,
+so nobody could walk to their stops.
+
+**OpenStreetMap: Geofabrik's Ontario extract.** `north-america/canada/ontario` (1,018,905,613
+bytes on 2026-12-08). Admin levels as read from the extract and set in the code: 4 is the
+province (`name=Ontario`, the home area; `ISO3166-2=CA-ON`), 6 the counties, regional
+municipalities and single-tier cities (Toronto, Ottawa, Guelph, Peterborough), 8 the
+municipalities, Toronto's former ones among them (Scarborough, North York, Etobicoke, York, East
+York). `show_level=6`: a place shows its municipality or county ("The Annex, near Toronto"), not
+"Ontario", which would tell nothing apart inside one province. The manifest's country names are
+"Canada", "CA", "ON", "Ont." and "Ontario", so "200 University Avenue West, Waterloo, ON N2L
+3G1" reads as street, city, province, postal code. The extract also holds its neighbours'
+boundaries (Québec, Michigan, New York, Ohio); places there are marked away from home. Road
+profile `ca` (km/h: motorways 100, open roads 80, built-up 50; implied limits `ca:urban` 50,
+`ca:rural` 80, `ca:motorway` 100 and the same per province, `ca-on:urban`). English, the number
+before the street, no `language` entry. **Known gap:** Canada Post's street abbreviations `crt`,
+`terr`, `pky`, `conc`, `sdrd`, `hts`, `gt` and `trl` are not in the search's abbreviation list
+(`st`, `rd`, `ave`, `blvd`, `dr`, `cres`, `hwy` are). The basemap is cut to the province's
+outline, in two files by zoom, because zooms 0 to 13 in one file is 573 MB (a file may be 500 MB)
+and the box alone 1.3 GB.
+
+**Homes: for sale on our own map from Redfin.ca; for rent a Kijiji link.** The ladder, as tried
+on 2026-12-08:
+- **1 API:** none open to us. CREA's DDF (the national feed behind REALTOR.ca) needs a member
+  agent's opt-in and a data agreement (from secondary sources: CREA's own page was a 404).
+- **2 Scraped: Redfin.ca, for sale** (listings 0.11.0): the existing Redfin adapter with the
+  region's own site (`redfin_origin="https://www.redfin.ca"` in the `ca-on` region of
+  `listings/hah_listings/config.py`, `redfin_market="ontario"`, prices in CAD). The request and
+  the answer have the same shape as the US ones. The research's probe with the drawn area over
+  central Toronto returned 350 homes (the cap), all inside the area; photos are on the same host
+  as the US ones (`ssl.cdn-redfin.com`, already in the CSP). **No rentals:** Redfin.ca's rentals
+  endpoint answers with no homes, so `listings.channels` is `buy` only. The lookup budget is
+  shared with the US states. **The others refused a plain request, and we stopped at each:**
+  REALTOR.ca (403, "Sorry, you have been blocked"), Zolo and Rentals.ca (403, Cloudflare), Zumper
+  and PadMapper (a bot-check page with no content). Getting round them needs the owner's yes
+  (not asked). Kijiji's search page carries each rental's coordinates and answers plain
+  requests: an adapter for renting is a later job.
+- **3 Area links:** none (`portals=[]`). No portal link carries a drawn area: REALTOR.ca could
+  not be read, and Redfin drops a drawn shape from its URLs (the US finding).
+- **4 Rough links: Kijiji, homes to rent, by point and radius** (`home_links`):
+  `https://www.kijiji.ca/b-apartments-condos/canada/c37l0?ll={lat}%2C{lon}&radius={km}`
+  (category `c37` is long-term rentals, `l0` all of Canada). Checked with one request over
+  central Guelph, 3 km: 212 homes to rent, the 40 on the page all within 2.9 km. REALTOR.ca's
+  box link (from third-party documentation) is unverified and not set.
+
+**The next province.** Already shared: `ca_province.py` (one call of `province()` with the
+code, name, box, view, extract and two held-out municipalities), the index (`zones/ca.py` takes
+any province's Statistics Canada code), the census file for every province and territory (the
+same request cached them all), the CIMD geodatabase, the register's zip, and
+`make_nar_csv.py <code>`, which must be run before a province's first geocode step. To settle
+per province: the Quebec-style list of neighbours' feeds to leave out, Redfin's market name
+(only `ontario` has been tried), and two municipalities to hold out, checked for uniqueness
+(the hold-out is by name and type, and parish and municipality names repeat in Quebec). **Quebec
+adds the French work:** street words come before the name ("1234 rue Sainte-Catherine Ouest"),
+which the `fr` language entry already handles (`language="fr"` in `province()`), and Centris,
+Quebec's own listings site, whose results page answered a plain request (its map search was not
+probed). Quebec's rural default is 90 km/h, where the `ca` profile has 80. Ottawa-Gatineau
+straddles the two provinces: each needs the other's roads to serve its commuters.
+
+## Researched on 2026-12-08, not yet shipped
+
+The same session researched more countries than it shipped. Two were built and then held back;
+the rest have a research report and nothing else. The full notes are in
+`docs/research/2026-12-08-countries/` (`<cc>.md`; build reports `<cc>-impl.md`): read a country's
+report before starting on it. Every URL was fetched that night unless a report says unverified,
+and "unverified" is repeated here wherever it matters.
+
+### Built but not shipped
+
+#### France (`fr`)
+
+- **Built:** the region module (`pipeline/hah/regions/fr.py`, `zones/fr.py`). Zones: our own
+  index per IRIS from INSEE's Filosofi 2021 grid and the 2022 census, four measures at equal
+  weights: **46,791 IRIS scored of 48,569**; Spearman 0.975 against Filosofi's own IRIS medians
+  (14,046 IRIS) and 0.90 against FDep20 for communes of 2,000 people or more (0.72 over all).
+  Timetables: 259 feeds, **1,689,682 connections** for 2026-12-15. Postcodes: 6,049 from the
+  Base Adresse Nationale (BAN). Homes: the Bien'ici adapter (listings 0.10.0, deployed).
+- **Not shipped because** the OpenStreetMap extract (5.1 to 5.9 GB) and its build needed about
+  19 GB of disk that the night didn't have (two sessions shared one disk), and Geofabrik had
+  slowed to 50 kB/s (openstreetmap.fr's copy came at 12 MB/s).
+- **To finish:** `uv run hah build fr --only roads walkability geocode basemap manifest` (zones
+  and transit are in `pipeline/out/fr` only if that folder still exists: else a full build), then
+  `ADDING-A-REGION.md`, "Adding a country the short way", from step 5. The basemap is set to z12
+  in two files. The address index will hold 26 million BAN addresses, memory unmeasured
+  (Australia's 10.5 million took 3.5 GB to read). `fr-impl.md` lists what else is open (`home`
+  never matches at the configured admin levels; the Dutch drive profile stands in).
+
+#### Spain (`es`)
+
+- **Built, all of it:** 33,390 census sections with our own index (Spearman 0.83 against
+  IP2011); 13.4 million CartoCiudad addresses; 98 feeds, 689,628 connections; Fotocasa links
+  that carry the drawn area, with its own polygon code in `engine/src/portals.ts`.
+- **Not published because `hah validate` failed and search was poor.** The place-name shards
+  `geocode/names/de.json`, `la.json` and `ca.json` are 11.8, 11.2 and 6.8 MB against a 4.5 MB
+  limit: Spanish place names are full of "de" and "la", and the gazetteer files every word by
+  its first two letters. The corpus scored 78% first result right (addresses from the two
+  held-out municipalities 56 to 67%, places 97 to 99%, postcodes 100%) and took 111 s for 548
+  queries.
+- **What it needs:** `shard_keys` in `pipeline/hah/geocode.py`, and the app's choice of lookup
+  word in `app/src/geocode.ts`, to skip a language's particles; a look at why held-out Spanish
+  addresses miss (street type words and the "Calle de X" / "Calle X" forms are the likely
+  cause); then a rebuild of `geocode`.
+- **Gaps:** Madrid's metro has no current keyless feed; Andalusia's interurban buses are
+  unreadable (see `es-impl.md`).
+
+### Researched only
+
+#### Canada beyond Ontario (`ca`)
+
+No overall grade in the report. **By province**, as with US states: Quebec next, then British
+Columbia and Alberta, Manitoba, Saskatchewan, a "Maritimes" region, Newfoundland and Labrador;
+the territories last or never. **Measure:** our own index per dissemination area from the 2021
+Census Profile (keyless API, all 57,936 areas in one request). The published index (CIMD 2021)
+has a protected ingredient in every dimension: a check only. Weakness: 2020 incomes and May
+2021 jobs (pandemic), a 25% sample. **Addresses and postcodes:** the National Address Register
+(1.67 GB, split by province; about 16.9 million addresses, estimated): a new reader.
+**Timetables:** no national feed; 134 active keyless feeds in the Mobility Database (Quebec 31).
+**Homes:** Redfin.ca answers the US adapter (sales; only `market=ontario` tried); Kijiji for
+rentals (radius); REALTOR.ca, Rentals.ca, Zumper, Zolo, Point2Homes and REW refused; no area
+link. **Quebec needs** French street words (type before the name), Centris (answered, not
+examined) and Ottawa-Gatineau's other half. **Blocker: the complete boundary file is behind
+Statistics Canada's browser check (one manual download).**
+
+#### Denmark (`dk`)
+
+**Medium.** **Measure:** no published index; our own from Statistics Denmark's parish tables
+(keyless API, CC BY 4.0): unemployment (KMSTA005) and education (KMST007A). Weakness: two
+ingredients, no income below municipality, and parishes are coarse in cities (several of 20,000
+to 40,000 people; about 2,104 live parishes). **Addresses and postcodes:** OpenStreetMap, which
+a bot syncs daily from the official register (2,616,196 house numbers, in effect all of them);
+four-digit postcodes from the same addresses. **Timetables:** Rejseplanen's national feed,
+keyless, 53.4 MB, 26 agencies (licence CC BY 4.0 from a search snippet: unverified).
+**Homes:** Boligsiden's keyless API takes a polygon (for sale; 218 hits in a box over Odense);
+Findboliger's pages for rentals (coordinates in the page, by town); BoligPortal, Boliga and
+Boligzonen refused. EDC links carry a drawn area (`polygon=lat,lon,…`, read in its own JS; the
+result not confirmed in a browser). **Blocker: parish boundaries (and the address register)
+moved behind a free Datafordeler account and API key when DAWA closed on 2026-10-01. Everything
+else is ready: it needs the owner to create the account.**
+
+#### Germany (`de`)
+
+**Medium-hard.** **Measure: there is no small-area one.** GISD 2023 (Robert Koch-Institut, CC BY
+4.0) is built per municipality and is flat inside cities (all 191 Berlin postcodes share one
+score); the Zensus 2022 grid has rent per m² (98.1% of people at 1 km) but no income,
+unemployment or education. The report suggests GISD plus rent ranked within the Kreis, on the
+1 km grid, or GISD alone with flat cities: **the owner's choice**, since the first is a price
+proxy. **Addresses:** 15 of 16 Länder publish house coordinates (15 files; none for Bavaria;
+licences read from OpenAddresses, not the publishers); OpenStreetMap has 20.9 million house
+numbers and would do for a first build. **Postcodes:** OpenStreetMap's own postcode areas
+(8,327). **Timetables:** gtfs.de's free national feed (370 MB, CC BY 4.0, about 30 days ahead,
+no shapes); DELFI's own needs registration. **Homes:** ImmoScout24 and Immowelt refused (robot
+check, DataDome); Kleinanzeigen and WG-Gesucht answer but search by their own place ids.
+**ImmoScout24's drawn-area link (`/Suche/shape/…?shape=`, base64 of an encoded polyline,
+decoded from a public sample) needs one check in a real browser** before it ships.
+
+#### Hong Kong (`hk`)
+
+**Medium.** **Measure:** the Health Bureau's General Household Economic Status Index 2021:
+2,252 small subunit groups (median 1,293 people), no protected ingredient. Weakness: no licence
+stated, and 72 merged areas must be dissolved from their parts (the 1,738 larger groups need
+only 3). **Addresses:** the government's Address Lookup Service bulk file (182,274 buildings, in
+English and Chinese); OpenStreetMap has about 36%. **No postcodes exist:** search has to index
+estate and building names instead, and needs a "no postcodes" setting. **Timetables:** the
+community feed (Just Use Wheels, ODbL) has the MTR and fully timed stops but lacks trams and
+half the green minibuses; the official feed has no MTR and times only each trip's first and last
+stop. Both are filed under `CN` in the Mobility Database. **Homes:** Centaline's keyless search
+takes a box (not a polygon: clip it), rent and sale, and a hash link carries the box (its map
+view unverified); Midland answered 401 without its page-embedded guest token (**the owner's
+decision**); Squarefoot, Spacious and House730 refused. No hard blocker.
+
+#### Italy (`it`)
+
+**Medium to hard.** **Measure: no national small-area index and no small-area income.** Our own
+from ISTAT's 2021 census sections would have two domains only (education, employment), and the
+**503,909 populated sections are tiny** (median 52 people in Liguria): they must be merged to
+500 to 1,500 people first. Checks: IDISE 2023 (161 communes, comparable only within a commune)
+and tax income by commune. **The owner decides whether two domains are enough**, or whether
+income by commune is shown beside it. **Addresses:** ANNCSU is open (CC BY 4.0; 27,427,853 rows,
+75.6% with coordinates, no postcode in it). **Postcodes:** GeoNames (4,736 codes at place
+points). **Timetables:** no national feed (the access point is behind a login); 106 active feeds
+in the Mobility Database, and a third party's proxy (BusOne) with Trenitalia's national file,
+free for personal and non-profit use. Gaps: Sicily and most of the south. **Homes:**
+Immobiliare.it, Idealista and Casa.it refused; Subito answered with coordinates (its robots file
+forbids automatic access). Immobiliare's drawn-area link (`vrt=lat,lng;…`) comes from a
+scraper's documentation: not confirmed, needs a check by hand.
+
+#### Portugal (`pt`)
+
+**Medium.** **Measure:** our own index per parish (3,092 freguesias) from INE's keyless
+indicator API (CC BY 4.0): unemployment, education, overcrowding, and income where published
+(787 parishes; the municipality's otherwise). Weakness: Lisbon's 24 and Porto's 7 parishes hold
+20,000 to 70,000 people each, and the 2021 census sections (about 725 people) carry housing
+figures only. **Addresses:** no open register; OpenStreetMap has about 17% of buildings.
+**Postcodes** stand in: seven digits is one street, and Eurostat GISCO's file has 198,393 with
+their own points (CC BY-SA 4.0). **Timetables:** no national feed; rail (CP), Lisbon, Porto,
+Braga and the Algarve; missing Rede Expressos and the north's and centre's regional buses.
+**Homes:** Casa Sapo answered with coordinates and takes a drawn polygon by POST (fetchable, not
+linkable); Imovirtual answered (no coordinates in its list); Idealista.pt and Supercasa refused.
+No area link verified (Idealista's `shape` is unverified). Madeira and the Azores are left out.
+No decision is waiting: the cost is the coarse measure and thin addresses.
+
+#### Switzerland (`ch`)
+
+**Medium.** **Measure: commune level only.** The federal tax administration's key figures per
+commune (2,131; median equivalised net income, tax year 2022; no licence stated). Half the
+population lives in the 177 communes of more than 10,000, and Zürich is one commune of about
+440,000. The small-area index (Swiss-SEP) needs a signed contract. Cities could be filled one by
+one (Zürich's 34 quarters are open, CC0). **Addresses and postcodes:** swisstopo's official
+directory (3,310,801 addresses, in Swiss coordinates only: project them). **Timetables:** one
+keyless national feed (290 MB); its address carries the timetable year and changes each
+December. **Homes:** Flatfox's keyless API gives pins in a box (1,000 at most; no polygon),
+mostly rentals (18 for sale in a box over Zürich; its terms unread); Homegate, ImmoScout24,
+Newhome and Comparis refused. No area link; Flatfox's own page takes a box (effect unverified).
+**The owner decides whether a commune-level measure is good enough to ship.**
+
+#### Austria (`at`)
+
+**Medium to hard.** **Measure: commune level only**, with Vienna as 23 districts: our own index
+from Statistik Austria's commune table (CC BY 4.0; unemployment, education, employment rate; no
+income). 109 units of more than 10,000 people hold 49%. Everything finer is sold (income on the
+250 m grid: €9,267.30 a package, for internal or scientific use). **Addresses and postcodes:**
+the national address register (2,523,036 addresses, each row in one of three coordinate zones,
+named per row). **Timetables: no keyless national feed** (registration and a licence agreement);
+keyless are Vienna's network and ÖBB's trains only, so nothing for Graz, Linz, Salzburg,
+Innsbruck or regional buses. **Homes:** willhaben answered with coordinates on every listing
+(search by its own area ids); ImmoScout24.at, derStandard and immowelt.at answered too. No area
+link found, and rough links need a table of willhaben's ids. **Owner's decisions: the
+commune-level measure, and whether to register for the national timetables** (or use
+TravelTime where ours is missing).
+
+#### Estonia (`ee`)
+
+**Medium.** **Measure:** no index and no socio-economic table below municipality or Tallinn's 8
+districts. The one finer figure is the employed count on Eurostat's 2021 census grid (1 km;
+16,530 populated cells, median 9 people, so it needs merging); the report suggests that alone,
+or blended with a municipality index (Statistics Estonia, CC BY-SA 4.0). Nothing to validate
+against. **Addresses and postcodes:** the national address system's extract 17 (1,375,834
+addresses with postcodes; its x and y are the other way round from its own description).
+**Timetables:** one keyless national feed (`estonia_unified_gtfs.zip`, 63 agencies; no licence
+named). **Homes:** kv.ee, city24.ee (and its API) and kinnisvara24.ee all refused. City24 runs a
+public, keyless MCP endpoint that searches by place name: 50 results, no coordinates, no box,
+no paging, terms not found. No link template verified. **Blocker: homes. The owner decides
+whether to rely on City24's endpoint or let the listings service's transports try the portals.**
+
+#### Poland (`pl`)
+
+**Medium to hard** (researched less deeply). **Measure:** no index; our own from the statistics
+office's Local Data Bank per gmina and city district (4,198 units; the variables were not
+chosen), refined in cities by the Eurostat grid's employment rate. Weakness: Kraków, Łódź,
+Wrocław, Poznań and Gdańsk are one gmina each. **Addresses and postcodes:** the national address
+points (8,651,893, with postcodes; a 565 MB zip that Python's `zipfile` cannot read): three
+times the Netherlands, so check shard sizes and the storage budget. **Timetables:** no national
+feed; a community rail feed (`mkuran.pl`) and about 25 city feeds; Wrocław refused, none found
+for Łódź, almost no rural buses. **Homes:** Otodom's pages answer but its list has no
+coordinates and a map box in the URL did not filter on the server; OLX answered; no area link
+found. **Blocker: homes. As researched, Poland would ship on the apology plus a place link,
+unless Otodom's map call is worked out in a browser.**
+
+#### Singapore (`sg`)
+
+No overall grade in the report. **Measure:** no index; income and education are published only
+for planning areas (55). Our own "housing affluence" score per subzone (332; 223 with 500
+residents or more; median 9,260 people) from dwelling type: in a trial it agreed with
+planning-area income at Spearman 0.74. Not a deprivation index, and coarse. **Addresses:** no
+open register (OneMap needs a token); OpenStreetMap is good here (166,435 house numbers).
+**Postcodes:** six digits, one per building: GeoNames (121,135 codes, from about 2020) topped up
+from housing-board and OpenStreetMap data. **Blockers: no timetables and no homes source.**
+There is no official GTFS; the one keyless feed is from 2021; fresh bus routes exist without
+headways; nothing current for rail: it needs a hand-built frequency feed, or the owner's free
+transport-authority key. PropertyGuru, 99.co, SRX, EdgeProp and Carousell refused, as did the
+housing board's flat portal; PropNex answers but has no box search. Every link template is
+unverified. Next: a browser session on 99.co and PropertyGuru, and the owner's call on
+transports.
+
+#### Mexico (`mx`)
+
+**Medium.** **Measure (the easy part):** CONAPO's urban marginalisation index 2020: 50,790
+urban areas (AGEBs; median 1,512 people; 98.9 million of 126 million people), eleven
+ingredients, none protected, and every code joins INEGI's 2020 boundaries. A higher score means
+less marginalised. Weakness: urban only (the rural index is on another scale), and the licence
+wording is unverified. **Addresses:** no open register; OpenStreetMap is sparse (no figure
+obtained). **Postcodes:** GeoNames (32,448 codes). **Timetables:** no national feed; a civic
+hub's 25 feeds cover Mexico City, Guadalajara, Mérida, Querétaro, Toluca and Oaxaca; none found
+for Monterrey, Puebla, León, Tijuana, Juárez or Torreón. **Blocker: homes.** Mercado Libre's API
+now needs a token (403). Refused: Inmuebles24, Vivanuncios, Lamudi, Propiedades.com, Mercado
+Libre's site (captcha), Century 21, Trovit and EasyBroker. Only Casas y Terrenos answered
+(coordinates in the page; strongest in Jalisco, elsewhere unchecked). No area or box link
+verified. Next: the owner reads the map URLs in a browser, and decides on Firecrawl.
+
+#### Brazil (`br`)
+
+**Medium, and big:** split into the five official regions, Sudeste first. **Measure:** no current
+published index (the IVS is from the 2010 census, for about 20 metro regions); our own from the
+2022 census by sector: the household head's income, illiteracy, sanitation. Weakness: 468,099
+sectors with a median of 414 people, so noisy ranks and very large zone tiles (about 190,000
+sectors in Sudeste alone). **Addresses and postcodes:** the census address list (CNEFE 2022) is
+open, with coordinates and a postcode on every row (about 4.8 GB zipped; only the Federal
+District was read: 1,318,887 rows). **Timetables:** São Paulo, Rio de Janeiro (from a mirror),
+Belo Horizonte, Curitiba (a volunteer's) and Fortaleza's metro; none for Brasília, Salvador,
+Campinas, Goiânia, Manaus or Belém. **Homes:** QuintoAndar's keyless search takes a box (one
+request: 1,903 hits, every point inside), strongest for rentals in the big cities; Chaves na
+Mão answered. Refused: ZAP, VivaReal, OLX, Imovelweb, Loft and Mercado Livre (captcha). No area
+link. **The owner decides whether to try ZAP and VivaReal through Firecrawl for breadth.**
+
+#### Chile (`cl`)
+
+**Medium** (researched last and least). **Measure:** our own index per census zone from the
+2024 census (5,161 urban zones, median 2,936 people): schooling, occupation and housing. No
+income (the census doesn't ask). The licence is CC BY-SA 4.0: what we derive is share-alike
+(flagged for the owner). A published index (ISMT, on 2017 zones, CC BY-NC) is a check only.
+**Addresses:** no register; OpenStreetMap (no figure obtained). **Postcodes:** seven digits and
+rarely used; GeoNames has one per commune. **Timetables:** Santiago only (the DTPM feed, whose
+file name changes with each service plan); nothing for Valparaíso or Concepción. **Blocker:
+homes.** Mercado Libre's API answered 403; Portal Inmobiliario (the largest) is behind its
+captcha wall; Yapo refused; TocToc's map page answers but is an app whose data call was not
+found; Económicos answered without coordinates. No keyless source and no link confirmed. Next:
+read Portal Inmobiliario's and TocToc's map URLs in a browser, and find TocToc's data call.
+
+### At a glance
+
+| Country | Difficulty | Measure | Homes | Blocker |
+|---|---|---|---|---|
+| France | built | own index, 46,791 IRIS | Bien'ici adapter, deployed | disk for the roads build |
+| Spain | built | own index, 33,390 sections | Fotocasa area links | `hah validate` (shard sizes), search at 78% |
+| Canada beyond Ontario | not graded | own index per dissemination area | Redfin.ca (sale), Kijiji (rent, radius) | boundary file needs a manual download |
+| Denmark | medium | own, per parish, two ingredients | Boligsiden API (polygon), EDC area link | Datafordeler account and API key |
+| Germany | medium-hard | none small-area (GISD, grid rent) | ImmoScout24 area link, unverified | owner's choice of measure; one browser check |
+| Hong Kong | medium | GHESI 2021, 2,252 areas | Centaline box search and link | none (Midland's token is the owner's call) |
+| Italy | medium to hard | own, two domains, sections merged | Subito; Immobiliare link unverified | no income; 500,000 sections to merge |
+| Portugal | medium | own, per parish | Casa Sapo, Imovirtual | none (coarse in Lisbon and Porto) |
+| Switzerland | medium | commune tax income | Flatfox API (box, mostly rent) | commune-level measure |
+| Austria | medium to hard | own, per commune | willhaben pages | commune-level measure; no keyless national GTFS |
+| Estonia | medium | grid employment rate | City24 MCP by place name only | homes; one-ingredient measure |
+| Poland | medium to hard | own, per gmina (variables unchosen) | Otodom pages, no coordinates | homes |
+| Singapore | not graded | dwelling type per subzone | none found | no timetables, no homes source |
+| Mexico | medium | CONAPO index, 50,790 AGEBs | Casas y Terrenos only | homes (every big portal refused) |
+| Brazil | medium, big | own, 2022 census sectors | QuintoAndar box search | size; breadth of homes |
+| Chile | medium | own, 2024 census zones | none confirmed | homes (Portal Inmobiliario, Yapo refused) |
+
 ---
 
 ## Playbook: sources for a new geography
@@ -3497,3 +4001,4 @@ What each region has today:
 | isl | none found: HMS publishes sales and leases, not homes on the market | not built: Igloo's own search JSON takes a box and answers plain requests (a later job, renting only). Buying: fasteignir.visir.is answers by postcode list only, with no coordinates; mbl.is: Cloudflare challenge | none: no Icelandic portal takes a polygon | **what buying ships with** (no link takes a box or a point). Renting has a rough link: **Igloo** by box (`myigloo.is/listings?sw_lat=…`; a box round Akureyri returned 13 homes, all inside; 2026-12-08) |
 | lu | none found | not built: athome.lu's `/srp/` pages carry the results as JSON and answer plain requests (a later job); immotop.lu: captcha (403) | **athome.lu** (`geopolygon`, JSON `{"polygon": [[lat, lon], …]}`, latitude first; a 100-point ring, 2,784 characters, came back whole; 200 and 300 points returned an empty page, so the app keeps to about 85; 2026-12-08) | no listings service to fail; no rough links set |
 | cz | none found | **Sreality's own search API** by the drawn area's box, for renting and buying (listings 0.10.0; up to two requests of 300 homes a lookup; homes outside the area dropped; 98.6% of homes have a usable point). Bezrealitky and Reality.iDNES take no box and are not used | none found: no Czech portal link carries a drawn area (not tested in a browser) | the fallback if the service fails, with Sreality box links for flats and houses, to rent and for sale (central Brno: 278, 1, 605 and 7 homes, every one in the page inside the box; 2026-12-08) |
+| ca-on | none open to us: CREA's DDF needs a member agent's opt-in and a data agreement (2026-12-08) | **for sale: Redfin.ca** through the Redfin adapter with the region's own site (`redfin_origin`; listings 0.11.0; `market=ontario`, CAD). To rent: not built (Kijiji's search page carries coordinates: a later job). REALTOR.ca, Zolo, Rentals.ca, Zumper and PadMapper refused plain requests; needs Andrew's yes (not yet asked) | none found: no Canadian portal link carries a drawn area (REALTOR.ca could not be read; Redfin drops a drawn shape from its URLs) | the fallback if the service fails, with a **Kijiji** link for renting by point and radius (central Guelph, 3 km: 212 homes, the 40 on the page all within 2.9 km; 2026-12-08). **Renting has no homes on our map** |

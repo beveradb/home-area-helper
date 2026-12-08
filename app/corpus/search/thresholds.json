@@ -705,5 +705,14 @@
     "town": 0.74,
     "cdp-bare": 0.63,
     "cdp": 0.5
+  },
+  "ca-on": {
+    "all": 0.86,
+    "address-full": 0.87,
+    "address": 0.85,
+    "address-typed": 0.81,
+    "town-bare": 0.9,
+    "village-bare": 0.84,
+    "postcode": 0.98
   }
 }

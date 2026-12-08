@@ -183,6 +183,8 @@ class RegionConfig:
     adapters: list[str]
     redfin_market: str | None
     currency: str
+    # Redfin's site for the region's country (Canada: redfin.ca; the same search, for sale only)
+    redfin_origin: str = "https://www.redfin.com"
 
 
 REGIONS: dict[str, RegionConfig] = {
@@ -293,6 +295,15 @@ REGIONS: dict[str, RegionConfig] = {
         adapters=["sreality"],
         redfin_market=None,
         currency="CZK",
+    ),
+    # Ontario and about 30 km (pipeline/hah/regions/ca_on.py). For sale only: Redfin.ca has no rentals.
+    "ca-on": RegionConfig(
+        id="ca-on",
+        bbox=(-95.55, 41.4, -73.95, 57.15),
+        adapters=["redfin"],
+        redfin_market="ontario",
+        currency="CAD",
+        redfin_origin="https://www.redfin.ca",
     ),
 }
 

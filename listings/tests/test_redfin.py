@@ -225,6 +225,19 @@ async def test_each_region_sends_its_own_market():
 
 
 @respx.mock
+async def test_ontario_is_asked_of_redfin_ca_and_its_homes_link_there():
+    """A Canadian province: the same search on redfin.ca, its `ontario` market, links to redfin.ca."""
+    on = REGIONS["ca-on"]
+    assert (on.redfin_origin, on.redfin_market, on.currency, on.adapters) == ("https://www.redfin.ca", "ontario", "CAD", ["redfin"])
+    sale = respx.get(SALE_URL.replace("redfin.com", "redfin.ca")).respond(200, text=sale_body())
+    async with httpx.AsyncClient() as client:
+        homes, _ = await RedfinAdapter(client, S).search("buy", RING, BBOX, Filters(), on)
+    assert sale.called and "market=ontario" in sale.calls.last.request.url.query.decode().split("&")
+    assert all(h.url.startswith("https://www.redfin.ca/") and h.currency == "CAD" for h in homes if h.price is not None)
+    assert REGIONS["us-sc"].redfin_origin == "https://www.redfin.com"
+
+
+@respx.mock
 async def test_rent_tags_from_the_record():
     respx.get(RENT_URL).respond(200, json=fixture_json("redfin_rent.json"))
     homes, _ = await search("rent")

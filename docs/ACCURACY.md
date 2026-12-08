@@ -937,3 +937,60 @@ Caveats: one city, in the US, and Walk Score itself is a model. OSM's coverage o
 amenities differs between places, so agreement in GB may differ from Austin's; it hasn't been
 measured (Walk Score's GB coverage isn't something we have data for). Spot-check GB towns you
 know when changing the method.
+
+## Ontario (unmeasured)
+
+Built 2026-12-08. **Driving and public transport are unmeasured.** There are no reference
+isochrones: the TravelTime key's month is spent (100 hits a month), so nothing was captured, and
+the Great Britain and Netherlands figures above say nothing about this region.
+
+- Ontario (`ca-on`) uses the `ca` road profile (`pipeline/hah/roads/profiles.py`): km/h defaults
+  of 100 on motorways, 80 on open roads and 50 in town, and the implied limits `ca:urban` (50),
+  `ca:rural` (80), `ca:motorway` (100) and the same per province (`ca-on:urban`, `ca-on:rural`).
+  How many Ontario roads carry a limit or one of these tags was not counted. No tuning file.
+- The timetable areas (43 feeds, 393,688 connections for Tuesday 2026-12-15, each feed read on
+  its own clock) have no reference to compare with, and no count of the feeds against the build
+  was made. Rail is 546 connections in the window (GO Transit 441, UP Express 61, VIA Rail 44):
+  put down to the morning window, not checked against the feeds' trips. Burlington and Guelph
+  have no bus timetables in this build, and Peterborough, Brantford, Woodstock and Cobourg have
+  no catalogued feed, so public transport areas there are short or empty.
+- The coach mode is off: the 48 coach connections count only under any public transport.
+- Journeys across the border are not served: only Ontario's roads are built, so Gatineau's
+  buses are reachable only from stops on the Ontario side, and no US feed is in the build.
+- Walking and cycling use the same speeds as GB.
+
+Capture TravelTime references through the backend when the month turns (ask Andrew first) and
+record a baseline here before tuning anything.
+
+## Place search: Ontario's first build (2026-12-08)
+
+Ontario (`ca-on`) on a key of 530 cases (`app/corpus/search/ca-on.jsonl`): 300 National Address
+Register addresses from the two municipalities held out of its index (Peterborough, 265, and
+Chatsworth, 35), written three ways, 170 places from GeoNames (57 towns, 113 villages) and 60
+postal codes. Scored against the local build of 2026-12-08.
+
+| Local build of 2026-12-08 | Ontario, first result right |
+|---|---|
+| Address in full, "55 Murray Street, Peterborough K9H 2S4, Ontario" (97) | 92% |
+| A letter's "678 Ludgate Street, Peterborough" (101) | 90% |
+| Typed "497 bellevue street peterborough" (102) | 86% |
+| Towns, bare (57) | 96% |
+| Villages, bare (113) | 89% |
+| Postal codes (60) | 100% |
+| **All (530)** | **91%** |
+
+Floors (`app/corpus/search/thresholds.json`): 86% overall (address in full 87%, a letter's 85%,
+typed 81%, towns 90%, villages 84%, postal codes 98%).
+
+**The address scores are over what the index holds without the register** in Peterborough and
+Chatsworth: elsewhere it has the register's 4,135,155 points; there it has only what
+OpenStreetMap holds. A case is right when the first result is within 0.3 km of the register's
+point. So these figures say how well an address is found where the register is not indexed, not
+where it is, which this key can't measure. How many of the two municipalities' 29,692 register
+points OpenStreetMap has was not counted, and the misses were not broken down by cause.
+
+Not scored: addresses where the register is indexed; Canada Post's abbreviations that the
+search's list lacks (`crt`, `terr`, `pky`, `conc`, `sdrd`, `hts`, `gt`, `trl`); French street
+names in eastern and northern Ontario ("Rue Principale Est": the region has no `language`
+entry); and the first half of a postal code on its own ("M5V"). The postal code cases are the
+build's own postal codes, so they test the search, not the points.

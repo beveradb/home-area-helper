@@ -491,5 +491,12 @@
   {"index": "names", "name": "University of Hawaiʻi at Mānoa", "kind": "university"},
   {"index": "pc", "code": "96813"},
   {"index": "addr", "name": "Kapahulu Avenue", "town": "Honolulu"}
+ ],
+ "ca-on": [
+  {"index": "names", "name": "Toronto", "kind": "city"},
+  {"index": "names", "name": "Ottawa", "kind": "city"},
+  {"index": "names", "name": "Thunder Bay", "kind": "city"},
+  {"index": "pc", "code": "M5V 3L9"},
+  {"index": "pc", "code": "M5V"}
  ]
 }
