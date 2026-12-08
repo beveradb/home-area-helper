@@ -125,6 +125,14 @@ class Settings:
     boligportal_max_batches: int = 2
     pace_boligportal_s: float = 4.0
     transports_boligportal: tuple[str, ...] = ("direct", "proxyempire")
+    # ImmoScout24 (Germany, listings 0.13.0): the API behind its apps, the cell as a polygon (POST), up to
+    # immoscout_page_size homes a page, newest first; a busier cell is asked for a second page. The same
+    # strict limits as the sources above
+    budget_immoscout: int = 150
+    immoscout_page_size: int = 100
+    immoscout_max_pages: int = 2
+    pace_immoscout_s: float = 4.0
+    transports_immoscout: tuple[str, ...] = ("direct", "proxyempire")
     # How a scraped source's pages are fetched, in order (transport.py): direct, proxyempire, firecrawl.
     # A transport without its secret is left out. A refusal rests that transport (breaker steps) and the next is tried.
     transports_funda: tuple[str, ...] = ("direct", "proxyempire", "firecrawl")
@@ -383,6 +391,16 @@ REGIONS: dict[str, RegionConfig] = {
         redfin_market=None,
         currency="DKK",
         channels={"boligsiden": ("buy",), "boligportal": ("rent",)},
+    ),
+    # Germany (the bounds of the ring its data is clipped to: pipeline/hah/regions/de.py). ImmoScout24, to
+    # rent and to buy: the cell as a polygon, each home at its own point (homes that show only their
+    # postcode are left out); rents are cold rents a month, in euro (adapters/immoscout.py).
+    "de": RegionConfig(
+        id="de",
+        bbox=(5.47, 46.99, 15.43, 55.34),
+        adapters=["immoscout"],
+        redfin_market=None,
+        currency="EUR",
     ),
 }
 

@@ -1,0 +1,584 @@
+{
+ "totalResults": 599,
+ "pageSize": 100,
+ "pageNumber": 1,
+ "numberOfPages": 6,
+ "numberOfListings": 599,
+ "resultListItems": [
+  {
+   "type": "EXPOSE_RESULT",
+   "item": {
+    "id": "123909887",
+    "title": "2 Zimmerwohnung in ruhiger Lage sucht neuen Mieter",
+    "pictures": [
+     {
+      "urlScaleAndCrop": "https://pictures.immobilienscout24.de/listings/99326c1d-42b1-4b84-bee8-dfcfe21aa824-2143985604.jpg/ORIG/legacy_thumbnail/%WIDTH%x%HEIGHT%/format/webp/quality/80"
+     }
+    ],
+    "titlePicture": {
+     "preview": "https://pictures.immobilienscout24.de/listings/99326c1d-42b1-4b84-bee8-dfcfe21aa824-2143985604.jpg/ORIG/resize/800x600>/format/webp/quality/20",
+     "full": "https://pictures.immobilienscout24.de/listings/99326c1d-42b1-4b84-bee8-dfcfe21aa824-2143985604.jpg/ORIG/resize/800x600>/format/webp/quality/80"
+    },
+    "address": {
+     "line": "Heinz-Kapelle-Str. 7, 10407 Berlin, Prenzlauer Berg",
+     "lat": 52.53364,
+     "lon": 13.44122
+    },
+    "isProject": false,
+    "isPrivate": false,
+    "listingType": "M",
+    "published": "vor 2 Minuten",
+    "isNewObject": false,
+    "attributes": [
+     {
+      "label": "",
+      "value": "628 €"
+     },
+     {
+      "label": "",
+      "value": "56 m²"
+     },
+     {
+      "label": "",
+      "value": "2 Zi."
+     }
+    ],
+    "realEstateType": "apartmentrent",
+    "energyEfficiencyClass": "E",
+    "tags": []
+   }
+  },
+  {
+   "type": "EXPOSE_RESULT",
+   "item": {
+    "id": "148335378",
+    "title": "Stilvolles Wohnen im GRANDAIRE – großzügige 2-Zi.-Wohnung mit Ankleide, Masterbad und Loggia",
+    "pictures": [
+     {
+      "urlScaleAndCrop": "https://pictures.immobilienscout24.de/listings/b92e7f30-7e89-4596-8559-1dd6f5e35ac2-2143803695.jpg/ORIG/legacy_thumbnail/%WIDTH%x%HEIGHT%/format/webp/quality/80"
+     }
+    ],
+    "titlePicture": {
+     "preview": "https://pictures.immobilienscout24.de/listings/b92e7f30-7e89-4596-8559-1dd6f5e35ac2-2143803695.jpg/ORIG/resize/800x600>/format/webp/quality/20",
+     "full": "https://pictures.immobilienscout24.de/listings/b92e7f30-7e89-4596-8559-1dd6f5e35ac2-2143803695.jpg/ORIG/resize/800x600>/format/webp/quality/80"
+    },
+    "address": {
+     "line": "Voltairestr.  11, 10179 Berlin, Mitte",
+     "lat": 52.51789,
+     "lon": 13.41698
+    },
+    "isProject": false,
+    "isPrivate": false,
+    "listingType": "M",
+    "published": "vor 7 Stunden",
+    "isNewObject": false,
+    "attributes": [
+     {
+      "label": "",
+      "value": "1.676 €"
+     },
+     {
+      "label": "",
+      "value": "80 m²"
+     },
+     {
+      "label": "",
+      "value": "2 Zi."
+     }
+    ],
+    "realEstateType": "apartmentrent",
+    "energyEfficiencyClass": "B",
+    "tags": []
+   }
+  },
+  {
+   "type": "EXPOSE_RESULT",
+   "item": {
+    "id": "173408650",
+    "title": "Zweizimmerwohnung mit Einbauküche und Balkon",
+    "pictures": [
+     {
+      "urlScaleAndCrop": "https://pictures.immobilienscout24.de/listings/1a25c6b8-cf6f-4ed0-9442-186ae7f347c5-2143795018.jpg/ORIG/legacy_thumbnail/%WIDTH%x%HEIGHT%/format/webp/quality/80"
+     }
+    ],
+    "titlePicture": {
+     "preview": "https://pictures.immobilienscout24.de/listings/1a25c6b8-cf6f-4ed0-9442-186ae7f347c5-2143795018.jpg/ORIG/resize/800x600>/format/webp/quality/20",
+     "full": "https://pictures.immobilienscout24.de/listings/1a25c6b8-cf6f-4ed0-9442-186ae7f347c5-2143795018.jpg/ORIG/resize/800x600>/format/webp/quality/80"
+    },
+    "address": {
+     "line": "Margarete-Walter-Straße 9, 10407 Berlin, Prenzlauer Berg",
+     "lat": 52.5371,
+     "lon": 13.43933
+    },
+    "isProject": false,
+    "isPrivate": false,
+    "listingType": "M",
+    "published": "vor 8 Stunden",
+    "isNewObject": false,
+    "attributes": [
+     {
+      "label": "",
+      "value": "1.266 €"
+     },
+     {
+      "label": "",
+      "value": "52 m²"
+     },
+     {
+      "label": "",
+      "value": "2 Zi."
+     }
+    ],
+    "realEstateType": "apartmentrent",
+    "tags": []
+   }
+  },
+  {
+   "type": "EXPOSE_RESULT",
+   "item": {
+    "id": "173408133",
+    "title": "Hochwertig möblierte 2-Zimmer-Wohnung in Prenzlauer Berg!",
+    "pictures": [
+     {
+      "urlScaleAndCrop": "https://pictures.immobilienscout24.de/listings/da05a6db-3bf9-45a6-8196-c27955d818f7-2143785268.jpg/ORIG/legacy_thumbnail/%WIDTH%x%HEIGHT%/format/webp/quality/80"
+     }
+    ],
+    "titlePicture": {
+     "preview": "https://pictures.immobilienscout24.de/listings/da05a6db-3bf9-45a6-8196-c27955d818f7-2143785268.jpg/ORIG/resize/800x600>/format/webp/quality/20",
+     "full": "https://pictures.immobilienscout24.de/listings/da05a6db-3bf9-45a6-8196-c27955d818f7-2143785268.jpg/ORIG/resize/800x600>/format/webp/quality/80"
+    },
+    "address": {
+     "line": "Gleimstrasse 43, 10437 Berlin, Prenzlauer Berg",
+     "lat": 52.54741,
+     "lon": 13.40859
+    },
+    "isProject": false,
+    "isPrivate": false,
+    "listingType": "M",
+    "published": "vor 8 Stunden",
+    "isNewObject": false,
+    "attributes": [
+     {
+      "label": "",
+      "value": "1.499 €"
+     },
+     {
+      "label": "",
+      "value": "56 m²"
+     },
+     {
+      "label": "",
+      "value": "2 Zi."
+     }
+    ],
+    "realEstateType": "apartmentrent",
+    "energyEfficiencyClass": "C",
+    "tags": []
+   }
+  },
+  {
+   "type": "EXPOSE_RESULT",
+   "item": {
+    "id": "173404510",
+    "title": "Urbanes Wohnen an der Spree – stilvoll, hochwertig und mitten im Berliner Leben",
+    "pictures": [
+     {
+      "urlScaleAndCrop": "https://pictures.immobilienscout24.de/listings/8d2d84b8-fc5d-4720-8184-f41202a460e4-2143749174.jpg/ORIG/legacy_thumbnail/%WIDTH%x%HEIGHT%/format/webp/quality/80"
+     }
+    ],
+    "titlePicture": {
+     "preview": "https://pictures.immobilienscout24.de/listings/8d2d84b8-fc5d-4720-8184-f41202a460e4-2143749174.jpg/ORIG/resize/800x600>/format/webp/quality/20",
+     "full": "https://pictures.immobilienscout24.de/listings/8d2d84b8-fc5d-4720-8184-f41202a460e4-2143749174.jpg/ORIG/resize/800x600>/format/webp/quality/80"
+    },
+    "address": {
+     "line": "Mühlenstraße 32, 10243 Berlin, Friedrichshain",
+     "lat": 52.50693,
+     "lon": 13.43845
+    },
+    "isProject": false,
+    "isPrivate": false,
+    "listingType": "M",
+    "published": "vor 9 Stunden",
+    "isNewObject": false,
+    "attributes": [
+     {
+      "label": "",
+      "value": "1.735 €"
+     },
+     {
+      "label": "",
+      "value": "66 m²"
+     },
+     {
+      "label": "",
+      "value": "2 Zi."
+     }
+    ],
+    "realEstateType": "apartmentrent",
+    "energyEfficiencyClass": "B",
+    "tags": []
+   }
+  },
+  {
+   "type": "EXPOSE_RESULT",
+   "item": {
+    "id": "173402660",
+    "title": "VERTRÄUMTE  3-Zi.-Whg in Berlin Kreuzberg - COE48",
+    "pictures": [
+     {
+      "urlScaleAndCrop": "https://pictures.immobilienscout24.de/listings/610f6bbe-289e-48c5-8d13-6ab52a849789-2143699883.jpg/ORIG/legacy_thumbnail/%WIDTH%x%HEIGHT%/format/webp/quality/80"
+     }
+    ],
+    "titlePicture": {
+     "preview": "https://pictures.immobilienscout24.de/listings/610f6bbe-289e-48c5-8d13-6ab52a849789-2143699883.jpg/ORIG/resize/800x600>/format/webp/quality/20",
+     "full": "https://pictures.immobilienscout24.de/listings/610f6bbe-289e-48c5-8d13-6ab52a849789-2143699883.jpg/ORIG/resize/800x600>/format/webp/quality/80"
+    },
+    "address": {
+     "line": "Wilhelmine-Gemberg-Weg 4, 10179 Berlin, Mitte",
+     "lat": 52.50967,
+     "lon": 13.4238
+    },
+    "isProject": false,
+    "isPrivate": false,
+    "listingType": "M",
+    "published": "vor 11 Stunden",
+    "isNewObject": false,
+    "attributes": [
+     {
+      "label": "",
+      "value": "2.593 €"
+     },
+     {
+      "label": "",
+      "value": "95 m²"
+     },
+     {
+      "label": "",
+      "value": "3 Zi."
+     }
+    ],
+    "realEstateType": "apartmentrent",
+    "tags": []
+   }
+  },
+  {
+   "type": "EXPOSE_RESULT",
+   "item": {
+    "id": "173400334",
+    "title": "FURNISHED apartment at popular Helmholtzplatz! MÖBLIERTES Apartment am Helmholtzplatz! ",
+    "pictures": [
+     {
+      "urlScaleAndCrop": "https://pictures.immobilienscout24.de/listings/f6f7d474-705f-4ac6-b8f7-e10a0dce9b05-2143649255.jpeg/ORIG/legacy_thumbnail/%WIDTH%x%HEIGHT%/format/webp/quality/80"
+     }
+    ],
+    "titlePicture": {
+     "preview": "https://pictures.immobilienscout24.de/listings/f6f7d474-705f-4ac6-b8f7-e10a0dce9b05-2143649255.jpeg/ORIG/resize/800x600>/format/webp/quality/20",
+     "full": "https://pictures.immobilienscout24.de/listings/f6f7d474-705f-4ac6-b8f7-e10a0dce9b05-2143649255.jpeg/ORIG/resize/800x600>/format/webp/quality/80"
+    },
+    "address": {
+     "line": "Raumerstraße 38, 10437 Berlin, Prenzlauer Berg",
+     "lat": 52.54386,
+     "lon": 13.41674
+    },
+    "isProject": false,
+    "isPrivate": false,
+    "listingType": "M",
+    "published": "vor 14 Stunden",
+    "isNewObject": false,
+    "attributes": [
+     {
+      "label": "",
+      "value": "1.024 €"
+     },
+     {
+      "label": "",
+      "value": "36 m²"
+     },
+     {
+      "label": "",
+      "value": "1 Zi."
+     }
+    ],
+    "realEstateType": "apartmentrent",
+    "energyEfficiencyClass": "E",
+    "tags": []
+   }
+  },
+  {
+   "type": "EXPOSE_RESULT",
+   "item": {
+    "id": "173395364",
+    "title": "2 Zimmerwohnung ab sofort!",
+    "pictures": [
+     {
+      "urlScaleAndCrop": "https://pictures.immobilienscout24.de/listings/2c58396c-2773-405f-b099-d113347c243e-2143543544.jpg/ORIG/legacy_thumbnail/%WIDTH%x%HEIGHT%/format/webp/quality/80"
+     }
+    ],
+    "titlePicture": {
+     "preview": "https://pictures.immobilienscout24.de/listings/2c58396c-2773-405f-b099-d113347c243e-2143543544.jpg/ORIG/resize/800x600>/format/webp/quality/20",
+     "full": "https://pictures.immobilienscout24.de/listings/2c58396c-2773-405f-b099-d113347c243e-2143543544.jpg/ORIG/resize/800x600>/format/webp/quality/80"
+    },
+    "address": {
+     "line": "Kastanienallee 34, 10435 Berlin, Prenzlauer Berg",
+     "lat": 52.53657,
+     "lon": 13.40717
+    },
+    "isProject": false,
+    "isPrivate": false,
+    "listingType": "M",
+    "published": "vor 21 Stunden",
+    "isNewObject": false,
+    "attributes": [
+     {
+      "label": "",
+      "value": "496 €"
+     },
+     {
+      "label": "",
+      "value": "55 m²"
+     },
+     {
+      "label": "",
+      "value": "2 Zi."
+     }
+    ],
+    "realEstateType": "apartmentrent",
+    "energyEfficiencyClass": "E",
+    "tags": []
+   }
+  },
+  {
+   "type": "EXPOSE_RESULT",
+   "item": {
+    "id": "173392590",
+    "title": "Familien Wohnung mit 3 Zimmer",
+    "pictures": [
+     {
+      "urlScaleAndCrop": "https://pictures.immobilienscout24.de/listings/c55ab4ac-36d9-4272-bf78-542a81dc9963-2143475233.jpg/ORIG/legacy_thumbnail/%WIDTH%x%HEIGHT%/format/webp/quality/80"
+     }
+    ],
+    "titlePicture": {
+     "preview": "https://pictures.immobilienscout24.de/listings/c55ab4ac-36d9-4272-bf78-542a81dc9963-2143475233.jpg/ORIG/resize/800x600>/format/webp/quality/20",
+     "full": "https://pictures.immobilienscout24.de/listings/c55ab4ac-36d9-4272-bf78-542a81dc9963-2143475233.jpg/ORIG/resize/800x600>/format/webp/quality/80"
+    },
+    "address": {
+     "line": "Stallschreiberstraße 21, 10179 Berlin, Mitte",
+     "lat": 52.50724,
+     "lon": 13.4079
+    },
+    "isProject": false,
+    "isPrivate": false,
+    "listingType": "M",
+    "published": "vor einem Tag",
+    "isNewObject": false,
+    "attributes": [
+     {
+      "label": "",
+      "value": "1.600 €"
+     },
+     {
+      "label": "",
+      "value": "69 m²"
+     },
+     {
+      "label": "",
+      "value": "3 Zi."
+     }
+    ],
+    "realEstateType": "apartmentrent",
+    "tags": []
+   }
+  },
+  {
+   "type": "EXPOSE_RESULT",
+   "item": {
+    "id": "173392227",
+    "title": "Familien Wohnung mit reisen Terrasse",
+    "pictures": [
+     {
+      "urlScaleAndCrop": "https://pictures.immobilienscout24.de/listings/0e7c4417-6ee0-4005-90c7-d0ebb8f61518-2143468092.jpg/ORIG/legacy_thumbnail/%WIDTH%x%HEIGHT%/format/webp/quality/80"
+     }
+    ],
+    "titlePicture": {
+     "preview": "https://pictures.immobilienscout24.de/listings/0e7c4417-6ee0-4005-90c7-d0ebb8f61518-2143468092.jpg/ORIG/resize/800x600>/format/webp/quality/20",
+     "full": "https://pictures.immobilienscout24.de/listings/0e7c4417-6ee0-4005-90c7-d0ebb8f61518-2143468092.jpg/ORIG/resize/800x600>/format/webp/quality/80"
+    },
+    "address": {
+     "line": "Alte Jakob Straße 49, 10179 Berlin, Mitte",
+     "lat": 52.50876,
+     "lon": 13.40564
+    },
+    "isProject": false,
+    "isPrivate": false,
+    "listingType": "M",
+    "published": "vor einem Tag",
+    "isNewObject": false,
+    "attributes": [
+     {
+      "label": "",
+      "value": "2.300 €"
+     },
+     {
+      "label": "",
+      "value": "119 m²"
+     },
+     {
+      "label": "",
+      "value": "3 Zi."
+     }
+    ],
+    "realEstateType": "apartmentrent",
+    "tags": []
+   }
+  },
+  {
+   "type": "EXPOSE_RESULT",
+   "item": {
+    "id": "173415413",
+    "title": "BerlinCity-Wohnung mit Balkon und Weitblick",
+    "pictures": [
+     {
+      "urlScaleAndCrop": "https://pictures.immobilienscout24.de/listings/489e1bdb-b19e-4c12-985e-214b8fdb943b-2143938508.jpg/ORIG/legacy_thumbnail/%WIDTH%x%HEIGHT%/format/webp/quality/80"
+     }
+    ],
+    "titlePicture": {
+     "preview": "https://pictures.immobilienscout24.de/listings/489e1bdb-b19e-4c12-985e-214b8fdb943b-2143938508.jpg/ORIG/resize/800x600>/format/webp/quality/20",
+     "full": "https://pictures.immobilienscout24.de/listings/489e1bdb-b19e-4c12-985e-214b8fdb943b-2143938508.jpg/ORIG/resize/800x600>/format/webp/quality/80"
+    },
+    "address": {
+     "line": "10243 Berlin Friedrichshain / Friedrichshain, Friedrichshain",
+     "postcode": "10243"
+    },
+    "isProject": false,
+    "isPrivate": false,
+    "listingType": "M",
+    "published": "vor 3 Stunden",
+    "isNewObject": false,
+    "attributes": [
+     {
+      "label": "",
+      "value": "1.145 €"
+     },
+     {
+      "label": "",
+      "value": "39 m²"
+     },
+     {
+      "label": "",
+      "value": "1 Zi."
+     }
+    ],
+    "realEstateType": "apartmentrent",
+    "energyEfficiencyClass": "B",
+    "tags": []
+   }
+  },
+  {
+   "type": "EXPOSE_RESULT",
+   "item": {
+    "id": "156467930",
+    "title": "Exklusive 3-Zimmer-Wohnung mit EBK in Berlin Mitte zur Zwischenmiete",
+    "pictures": [
+     {
+      "urlScaleAndCrop": "https://pictures.immobilienscout24.de/listings/f9829e0c-0fd0-44a1-807b-090545b0d9dd-1870898771.jpg/ORIG/legacy_thumbnail/%WIDTH%x%HEIGHT%/format/webp/quality/80"
+     }
+    ],
+    "titlePicture": {
+     "preview": "https://pictures.immobilienscout24.de/listings/f9829e0c-0fd0-44a1-807b-090545b0d9dd-1870898771.jpg/ORIG/resize/800x600>/format/webp/quality/20",
+     "full": "https://pictures.immobilienscout24.de/listings/f9829e0c-0fd0-44a1-807b-090545b0d9dd-1870898771.jpg/ORIG/resize/800x600>/format/webp/quality/80"
+    },
+    "address": {
+     "line": "10117 Berlin, Mitte",
+     "postcode": "10117"
+    },
+    "isProject": false,
+    "isPrivate": true,
+    "listingType": "XL",
+    "paywallListing": {
+     "active": true,
+     "text": "Noch exklusiv für Suchen+",
+     "earlyAccessExpiresAt": "2026-12-12T18:57:06.923+01:00"
+    },
+    "published": "vor 3 Stunden",
+    "isNewObject": false,
+    "attributes": [
+     {
+      "label": "",
+      "value": "1.600 €"
+     },
+     {
+      "label": "",
+      "value": "110 m²"
+     },
+     {
+      "label": "",
+      "value": "3 Zi."
+     }
+    ],
+    "realEstateType": "apartmentrent",
+    "tags": [
+     {
+      "tag": "paywall",
+      "value": {
+       "type": "NON_PLUS_USER",
+       "realEstateType": "apartmentrent"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "type": "EXPOSE_RESULT",
+   "item": {
+    "id": "133886113",
+    "title": "Lichtdurchflutete, geräumige 3-ZW mit 2 Balkonen in zentraler Lage zu vermieten",
+    "pictures": [
+     {
+      "urlScaleAndCrop": "https://pictures.immobilienscout24.de/listings/83f5f7f2-dde4-40b7-88bd-d8e5e61c913b-1529747129.jpg/ORIG/legacy_thumbnail/%WIDTH%x%HEIGHT%/format/webp/quality/80"
+     }
+    ],
+    "titlePicture": {
+     "preview": "https://pictures.immobilienscout24.de/listings/83f5f7f2-dde4-40b7-88bd-d8e5e61c913b-1529747129.jpg/ORIG/resize/800x600>/format/webp/quality/20",
+     "full": "https://pictures.immobilienscout24.de/listings/83f5f7f2-dde4-40b7-88bd-d8e5e61c913b-1529747129.jpg/ORIG/resize/800x600>/format/webp/quality/80"
+    },
+    "address": {
+     "line": "10439 Berlin, Prenzlauer Berg",
+     "postcode": "10439"
+    },
+    "isProject": false,
+    "isPrivate": true,
+    "listingType": "XL",
+    "paywallListing": {
+     "active": true,
+     "text": "Noch exklusiv für Suchen+"
+    },
+    "published": "vor 4 Stunden",
+    "isNewObject": false,
+    "attributes": [
+     {
+      "label": "",
+      "value": "1.850 €"
+     },
+     {
+      "label": "",
+      "value": "108 m²"
+     },
+     {
+      "label": "",
+      "value": "3 Zi."
+     }
+    ],
+    "realEstateType": "apartmentrent",
+    "tags": [
+     {
+      "tag": "paywall",
+      "value": {
+       "type": "NON_PLUS_USER",
+       "realEstateType": "apartmentrent"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

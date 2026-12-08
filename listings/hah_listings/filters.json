@@ -227,7 +227,8 @@
     "daft",
     "propertypal",
     "boligsiden",
-    "boligportal"
+    "boligportal",
+    "immoscout"
    ],
    "tag": "types",
    "complete": true,
@@ -463,7 +464,8 @@
     "sreality",
     "daft",
     "boligsiden",
-    "boligportal"
+    "boligportal",
+    "immoscout"
    ],
    "field": "m2",
    "complete": true,
@@ -535,7 +537,8 @@
     "sreality",
     "daft",
     "boligsiden",
-    "boligportal"
+    "boligportal",
+    "immoscout"
    ],
    "field": "m2",
    "complete": true,

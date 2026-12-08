@@ -33,7 +33,7 @@ test("the Content-Security-Policy allows exactly what the app needs", () => {
       "'self'", "data:", "blob:", "https://ssl.cdn-redfin.com", "https://*.rdcpix.com", "https://cloud.funda.nl", "https://s3-ap-southeast-2.amazonaws.com/homes-listing-images/",
       "https://view.com.au/viewstatic/images/", "https://cdn.asunnot.oikotie.fi", "https://media.homeq.se",
       "https://file.bienici.com", "https://d18-a.sdn.cz",
-      "https://media.daft.ie", "https://media.propertypal.com", "https://images.boligsiden.dk", "https://image-lambda.boligportal.dk",
+      "https://media.daft.ie", "https://media.propertypal.com", "https://images.boligsiden.dk", "https://image-lambda.boligportal.dk", "https://pictures.immobilienscout24.de",
     ],
     "font-src": ["'self'"],
     "connect-src": ["'self'", "https://data.homearea.info", "https://listings.homearea.info"],

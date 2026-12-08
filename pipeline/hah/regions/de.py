@@ -16,16 +16,16 @@ Sources and why: ``docs/DATA-SOURCES.md`` ("Germany") and the research,
   Gemeinden (8) are read for search; the country at level 2 for ``home``.
 - Addresses: the official house coordinates of the fifteen Länder that publish them openly
   (``scripts/make_de_csv.py``, from OpenAddresses' processed copies of each Land's file); Bavaria
-  publishes none, so its addresses are OpenStreetMap's alone. Two postcode areas are held out of
-  the index for the search corpus: 06484 Quedlinburg (a small town and its villages, Sachsen-Anhalt)
-  and 24937 Flensburg (the centre of a city, Schleswig-Holstein).
+  publishes none, so its addresses are OpenStreetMap's alone. Two areas are held out of the index
+  for the search corpus: the town of Quedlinburg (Sachsen-Anhalt, whose file has no postcodes: held
+  out by its name) and postcode 24937, the centre of Flensburg (Schleswig-Holstein).
 - Postcodes: five digits before the town ("10115 Berlin"), each at the middle of its addresses
   where the Land's file carries postcodes; GeoNames' points (CC BY 4.0) for the codes it doesn't
   (North Rhine-Westphalia, Hesse and Bavaria publish no postcodes with their coordinates).
 - Timetables: gtfs.de's free national feed (every operator in DELFI's national timetable, CC BY
   4.0; no shapes; valid about a month from each daily rebuild), and FlixBus's European feed as
   coaches.
-- Homes: see ``PORTALS``, ``HOME_LINKS`` and ``LISTINGS`` below.
+- Homes: ImmoScout24, on the map and in links that carry the drawn area (``PORTALS`` below).
 """
 
 from __future__ import annotations
@@ -75,10 +75,11 @@ HAUSKOORDINATEN = Source(
     attribution="Amtliche Hauskoordinaten of 15 Länder (ALKIS), via OpenAddresses",
     manual="Run from pipeline/ on the builder: hah cloud run -- \"uv run python scripts/make_de_csv.py && uv run hah build de\"",
 )
-#: held out of the index for the search corpus, by postcode: Quedlinburg and central Flensburg
-HOLD_OUT = frozenset({"06484", "24937"})
+#: held out of the index for the search corpus: Quedlinburg by name (Sachsen-Anhalt's file has no
+#: postcodes) and central Flensburg by postcode
+HOLD_OUT = {"CITY": frozenset({"QUEDLINBURG"}), "POSTCODE": frozenset({"24937"})}
 ADDRESS_POINTS = AddressPoints(
-    source=HAUSKOORDINATEN, schema="csv", hold_out={"POSTCODE": HOLD_OUT},
+    source=HAUSKOORDINATEN, schema="csv", hold_out=HOLD_OUT,
     columns={"street": "STREET", "number": "NUMBER", "city": "CITY", "postcode": "POSTCODE", "lon": "LON", "lat": "LAT"})
 
 GEONAMES_DE = geonames_postcodes("DE")
@@ -113,10 +114,20 @@ def feeds() -> list[Feed]:
     return [Feed("gtfs-de", GTFS_DE), Feed("flix-eu", FLIX_EU, coach=True)]
 
 
-# Homes: filled in from the listings and portal work (docs/DATA-SOURCES.md, "Germany").
-PORTALS: list[str] = []
-HOME_LINKS: list[dict] = []
-LISTINGS: dict | None = None
+# Homes (docs/DATA-SOURCES.md, "Germany"). ImmoScout24, the market leader, takes the drawn area in
+# a link (a base64 Google polyline: engine/src/portals.ts, checked live 2026-12-08) and, through its
+# app's API, on our map (listings/hah_listings/adapters/immoscout.py: rent and buy). Its radius
+# links are the rough fallback (checked with immobilie-kaufen and 2.3 km).
+PORTALS = ["immoscout"]
+HOME_LINKS = [
+    {"name": "ImmoScout24: homes to rent",
+     "url": "https://www.immobilienscout24.de/Suche/radius/immobilie-mieten?centerofsearchaddress=;;;;;&geocoordinates={lat};{lon};{km}",
+     "shape": "circle"},
+    {"name": "ImmoScout24: homes for sale",
+     "url": "https://www.immobilienscout24.de/Suche/radius/immobilie-kaufen?centerofsearchaddress=;;;;;&geocoordinates={lat};{lon};{km}",
+     "shape": "circle"},
+]
+LISTINGS = {"url": "https://listings.homearea.info", "channels": ["rent", "buy"], "source": "immoscout"}
 
 ATTRIBUTION = [
     OSM_ATTRIBUTION,

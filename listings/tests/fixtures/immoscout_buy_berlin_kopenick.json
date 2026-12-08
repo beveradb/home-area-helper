@@ -1,0 +1,473 @@
+{
+ "totalResults": 583,
+ "pageSize": 100,
+ "pageNumber": 1,
+ "numberOfPages": 6,
+ "numberOfListings": 583,
+ "resultListItems": [
+  {
+   "type": "EXPOSE_RESULT",
+   "item": {
+    "id": "173380234",
+    "title": "1- bis 2-Familienhaus + provisionsfrei +",
+    "pictures": [
+     {
+      "urlScaleAndCrop": "https://pictures.immobilienscout24.de/listings/7592bd12-374f-432c-a09a-509053844468-2143309176.jpg/ORIG/legacy_thumbnail/%WIDTH%x%HEIGHT%/format/webp/quality/80"
+     }
+    ],
+    "titlePicture": {
+     "preview": "https://pictures.immobilienscout24.de/listings/7592bd12-374f-432c-a09a-509053844468-2143309176.jpg/ORIG/resize/800x600>/format/webp/quality/20",
+     "full": "https://pictures.immobilienscout24.de/listings/7592bd12-374f-432c-a09a-509053844468-2143309176.jpg/ORIG/resize/800x600>/format/webp/quality/80"
+    },
+    "address": {
+     "line": "Kietz. xx, 12557 Berlin, Köpenick",
+     "lat": 52.44305,
+     "lon": 13.57707
+    },
+    "isProject": false,
+    "isPrivate": false,
+    "listingType": "M",
+    "published": "vor einem Tag",
+    "isNewObject": false,
+    "attributes": [
+     {
+      "label": "",
+      "value": "517.000 €"
+     },
+     {
+      "label": "",
+      "value": "172 m²"
+     },
+     {
+      "label": "",
+      "value": "7 Zi."
+     }
+    ],
+    "realEstateType": "housebuy",
+    "tags": []
+   }
+  },
+  {
+   "type": "EXPOSE_RESULT",
+   "item": {
+    "id": "173258154",
+    "title": "1- bis 2-Familienhaus + provisionsfrei +",
+    "pictures": [
+     {
+      "urlScaleAndCrop": "https://pictures.immobilienscout24.de/listings/055dc7e3-5d69-4776-976a-012d968e12d3-2140935907.jpg/ORIG/legacy_thumbnail/%WIDTH%x%HEIGHT%/format/webp/quality/80"
+     }
+    ],
+    "titlePicture": {
+     "preview": "https://pictures.immobilienscout24.de/listings/055dc7e3-5d69-4776-976a-012d968e12d3-2140935907.jpg/ORIG/resize/800x600>/format/webp/quality/20",
+     "full": "https://pictures.immobilienscout24.de/listings/055dc7e3-5d69-4776-976a-012d968e12d3-2140935907.jpg/ORIG/resize/800x600>/format/webp/quality/80"
+    },
+    "address": {
+     "line": "Kietz xx, 12557 Berlin, Köpenick",
+     "lat": 52.44305,
+     "lon": 13.57707
+    },
+    "isProject": false,
+    "isPrivate": false,
+    "listingType": "L",
+    "published": "vor 5 Tagen",
+    "isNewObject": false,
+    "attributes": [
+     {
+      "label": "",
+      "value": "517.000 €"
+     },
+     {
+      "label": "",
+      "value": "172 m²"
+     },
+     {
+      "label": "",
+      "value": "7 Zi."
+     }
+    ],
+    "realEstateType": "housebuy",
+    "tags": []
+   }
+  },
+  {
+   "type": "EXPOSE_RESULT",
+   "item": {
+    "id": "173241013",
+    "title": "5 Zimmer plus Spitzboden: Neubau-Doppelhaushälfte mit Garten am Stadtforst",
+    "pictures": [
+     {
+      "urlScaleAndCrop": "https://pictures.immobilienscout24.de/listings/34c6bcb9-34b2-4a30-bec5-d128ae715545-2141881975.png/ORIG/legacy_thumbnail/%WIDTH%x%HEIGHT%/format/webp/quality/80"
+     }
+    ],
+    "titlePicture": {
+     "preview": "https://pictures.immobilienscout24.de/listings/34c6bcb9-34b2-4a30-bec5-d128ae715545-2141881975.png/ORIG/resize/800x600>/format/webp/quality/20",
+     "full": "https://pictures.immobilienscout24.de/listings/34c6bcb9-34b2-4a30-bec5-d128ae715545-2141881975.png/ORIG/resize/800x600>/format/webp/quality/80"
+    },
+    "address": {
+     "line": "Am Stadtforst 71, 12557 Berlin, Köpenick",
+     "lat": 52.42505,
+     "lon": 13.59599
+    },
+    "isProject": false,
+    "isPrivate": false,
+    "listingType": "XL",
+    "published": "vor 6 Tagen",
+    "isNewObject": false,
+    "attributes": [
+     {
+      "label": "",
+      "value": "575.000 €"
+     },
+     {
+      "label": "",
+      "value": "114 m²"
+     },
+     {
+      "label": "",
+      "value": "5 Zi."
+     }
+    ],
+    "realEstateType": "housebuy",
+    "energyEfficiencyClass": "A+",
+    "tags": []
+   }
+  },
+  {
+   "type": "EXPOSE_RESULT",
+   "item": {
+    "id": "173303250",
+    "title": "PRAKTISCHES ERDGESCHOSS - NÄHE VOLKSPARK KÖPENICK - ZUR ZEIT VERMIETET",
+    "pictures": [
+     {
+      "urlScaleAndCrop": "https://pictures.immobilienscout24.de/listings/0e6c3a2f-ce43-41d5-b8c3-0e25eb9bc905-2141852285.png/ORIG/legacy_thumbnail/%WIDTH%x%HEIGHT%/format/webp/quality/80"
+     }
+    ],
+    "titlePicture": {
+     "preview": "https://pictures.immobilienscout24.de/listings/0e6c3a2f-ce43-41d5-b8c3-0e25eb9bc905-2141852285.png/ORIG/resize/800x600>/format/webp/quality/20",
+     "full": "https://pictures.immobilienscout24.de/listings/0e6c3a2f-ce43-41d5-b8c3-0e25eb9bc905-2141852285.png/ORIG/resize/800x600>/format/webp/quality/80"
+    },
+    "address": {
+     "line": "Pohlestr. 7, 12557 Berlin, Köpenick",
+     "lat": 52.44114,
+     "lon": 13.58451
+    },
+    "isProject": false,
+    "isPrivate": false,
+    "listingType": "L",
+    "published": "vor 12 Stunden",
+    "isNewObject": false,
+    "attributes": [
+     {
+      "label": "",
+      "value": "325.000 €"
+     },
+     {
+      "label": "",
+      "value": "87 m²"
+     },
+     {
+      "label": "",
+      "value": "3 Zi."
+     }
+    ],
+    "realEstateType": "apartmentbuy",
+    "energyEfficiencyClass": "E",
+    "tags": []
+   }
+  },
+  {
+   "type": "EXPOSE_RESULT",
+   "item": {
+    "id": "173125595",
+    "title": "GROSSE SONNENTERRASSE MIT BLICK AUF'S WASSER - STILVOLL AUSGESTATTET - AUFZUG & PKW-STELLPLATZ",
+    "pictures": [
+     {
+      "urlScaleAndCrop": "https://pictures.immobilienscout24.de/listings/7de21f0a-85ce-4a14-9a0c-eff485b311ed-2141687085.png/ORIG/legacy_thumbnail/%WIDTH%x%HEIGHT%/format/webp/quality/80"
+     }
+    ],
+    "titlePicture": {
+     "preview": "https://pictures.immobilienscout24.de/listings/7de21f0a-85ce-4a14-9a0c-eff485b311ed-2141687085.png/ORIG/resize/800x600>/format/webp/quality/20",
+     "full": "https://pictures.immobilienscout24.de/listings/7de21f0a-85ce-4a14-9a0c-eff485b311ed-2141687085.png/ORIG/resize/800x600>/format/webp/quality/80"
+    },
+    "address": {
+     "line": "Relingstr. 18, 12527 Berlin, Grünau (Köpenick)",
+     "lat": 52.42568,
+     "lon": 13.576
+    },
+    "isProject": false,
+    "isPrivate": false,
+    "listingType": "L",
+    "published": "vor 13 Stunden",
+    "isNewObject": false,
+    "attributes": [
+     {
+      "label": "",
+      "value": "363.000 €"
+     },
+     {
+      "label": "",
+      "value": "61 m²"
+     },
+     {
+      "label": "",
+      "value": "2 Zi."
+     }
+    ],
+    "realEstateType": "apartmentbuy",
+    "energyEfficiencyClass": "C",
+    "tags": []
+   }
+  },
+  {
+   "type": "EXPOSE_RESULT",
+   "item": {
+    "id": "173377238",
+    "title": "4-Zimmer-Wohnung in zentraler Lage + provisionsfrei +",
+    "pictures": [
+     {
+      "urlScaleAndCrop": "https://pictures.immobilienscout24.de/listings/db51c491-679b-4c90-bcb5-c7bd2607d1b0-2143285435.jpg/ORIG/legacy_thumbnail/%WIDTH%x%HEIGHT%/format/webp/quality/80"
+     }
+    ],
+    "titlePicture": {
+     "preview": "https://pictures.immobilienscout24.de/listings/db51c491-679b-4c90-bcb5-c7bd2607d1b0-2143285435.jpg/ORIG/resize/800x600>/format/webp/quality/20",
+     "full": "https://pictures.immobilienscout24.de/listings/db51c491-679b-4c90-bcb5-c7bd2607d1b0-2143285435.jpg/ORIG/resize/800x600>/format/webp/quality/80"
+    },
+    "address": {
+     "line": "Wassermannstr. xx, 12489 Berlin, Adlershof (Treptow)",
+     "lat": 52.43792,
+     "lon": 13.55409
+    },
+    "isProject": false,
+    "isPrivate": false,
+    "listingType": "M",
+    "published": "vor einem Tag",
+    "isNewObject": false,
+    "attributes": [
+     {
+      "label": "",
+      "value": "242.000 €"
+     },
+     {
+      "label": "",
+      "value": "90 m²"
+     },
+     {
+      "label": "",
+      "value": "4 Zi."
+     }
+    ],
+    "realEstateType": "apartmentbuy",
+    "tags": []
+   }
+  },
+  {
+   "type": "EXPOSE_RESULT",
+   "item": {
+    "id": "173302268",
+    "title": "Incl. Stellpatz! 2 Zimmer mit Balkon und EBK, top-renoviert, bezugsfrei",
+    "pictures": [
+     {
+      "urlScaleAndCrop": "https://pictures.immobilienscout24.de/listings/3c5a8450-b781-4d87-bd64-ba52d295710c-2142322964.jpg/ORIG/legacy_thumbnail/%WIDTH%x%HEIGHT%/format/webp/quality/80"
+     }
+    ],
+    "titlePicture": {
+     "preview": "https://pictures.immobilienscout24.de/listings/3c5a8450-b781-4d87-bd64-ba52d295710c-2142322964.jpg/ORIG/resize/800x600>/format/webp/quality/20",
+     "full": "https://pictures.immobilienscout24.de/listings/3c5a8450-b781-4d87-bd64-ba52d295710c-2142322964.jpg/ORIG/resize/800x600>/format/webp/quality/80"
+    },
+    "address": {
+     "line": "Radickestraße 18, 12489 Berlin - Köpenick, Adlershof (Treptow)",
+     "lat": 52.43738,
+     "lon": 13.55214
+    },
+    "isProject": false,
+    "isPrivate": false,
+    "listingType": "M",
+    "published": "vor 3 Tagen",
+    "isNewObject": false,
+    "attributes": [
+     {
+      "label": "",
+      "value": "227.000 €"
+     },
+     {
+      "label": "",
+      "value": "45,74 m²"
+     },
+     {
+      "label": "",
+      "value": "2 Zi."
+     }
+    ],
+    "realEstateType": "apartmentbuy",
+    "tags": []
+   }
+  },
+  {
+   "type": "EXPOSE_RESULT",
+   "item": {
+    "id": "173265725",
+    "title": "Kapitalanlage in Berlin-Köpenick: Vermietete 2-Zimmer-Wohnung mit Entwicklungspotenzial",
+    "pictures": [
+     {
+      "urlScaleAndCrop": "https://pictures.immobilienscout24.de/listings/5e8c236f-3f9a-41fc-af9e-f391dbf8cef7-2141676551.jpg/ORIG/legacy_thumbnail/%WIDTH%x%HEIGHT%/format/webp/quality/80"
+     }
+    ],
+    "titlePicture": {
+     "preview": "https://pictures.immobilienscout24.de/listings/5e8c236f-3f9a-41fc-af9e-f391dbf8cef7-2141676551.jpg/ORIG/resize/800x600>/format/webp/quality/20",
+     "full": "https://pictures.immobilienscout24.de/listings/5e8c236f-3f9a-41fc-af9e-f391dbf8cef7-2141676551.jpg/ORIG/resize/800x600>/format/webp/quality/80"
+    },
+    "address": {
+     "line": "Müggelheimer Straße 5 b, 12555 Berlin, Köpenick",
+     "lat": 52.44317,
+     "lon": 13.5805
+    },
+    "isProject": false,
+    "isPrivate": false,
+    "listingType": "L",
+    "published": "vor 5 Tagen",
+    "isNewObject": false,
+    "attributes": [
+     {
+      "label": "",
+      "value": "214.000 €"
+     },
+     {
+      "label": "",
+      "value": "67 m²"
+     },
+     {
+      "label": "",
+      "value": "2 Zi."
+     }
+    ],
+    "realEstateType": "apartmentbuy",
+    "energyEfficiencyClass": "C",
+    "tags": []
+   }
+  },
+  {
+   "type": "EXPOSE_RESULT",
+   "item": {
+    "id": "173412886",
+    "title": "Frisch modernisiert: 2-Zimmer-Refugium an Wald & Wasser mit Terrasse & TG-Stellplatz",
+    "pictures": [
+     {
+      "urlScaleAndCrop": "https://pictures.immobilienscout24.de/listings/5f89894d-c11a-42b4-a89d-74f12dc4e29b-2143874265.jpg/ORIG/legacy_thumbnail/%WIDTH%x%HEIGHT%/format/webp/quality/80"
+     }
+    ],
+    "titlePicture": {
+     "preview": "https://pictures.immobilienscout24.de/listings/5f89894d-c11a-42b4-a89d-74f12dc4e29b-2143874265.jpg/ORIG/resize/800x600>/format/webp/quality/20",
+     "full": "https://pictures.immobilienscout24.de/listings/5f89894d-c11a-42b4-a89d-74f12dc4e29b-2143874265.jpg/ORIG/resize/800x600>/format/webp/quality/80"
+    },
+    "address": {
+     "line": "12527 Berlin, Grünau (Köpenick)",
+     "postcode": "12527"
+    },
+    "isProject": false,
+    "isPrivate": false,
+    "listingType": "L",
+    "published": "vor 5 Stunden",
+    "isNewObject": false,
+    "attributes": [
+     {
+      "label": "",
+      "value": "260.000 €"
+     },
+     {
+      "label": "",
+      "value": "55 m²"
+     },
+     {
+      "label": "",
+      "value": "2 Zi."
+     }
+    ],
+    "realEstateType": "apartmentbuy",
+    "energyEfficiencyClass": "E",
+    "tags": []
+   }
+  },
+  {
+   "type": "EXPOSE_RESULT",
+   "item": {
+    "id": "173387304",
+    "title": "Köpenick | Attraktives Paket aus 2 Wohneinheiten",
+    "pictures": [
+     {
+      "urlScaleAndCrop": "https://pictures.immobilienscout24.de/listings/7a754675-ed91-42a4-9528-b4e561e43087-2143367921.jpg/ORIG/legacy_thumbnail/%WIDTH%x%HEIGHT%/format/webp/quality/80"
+     }
+    ],
+    "titlePicture": {
+     "preview": "https://pictures.immobilienscout24.de/listings/7a754675-ed91-42a4-9528-b4e561e43087-2143367921.jpg/ORIG/resize/800x600>/format/webp/quality/20",
+     "full": "https://pictures.immobilienscout24.de/listings/7a754675-ed91-42a4-9528-b4e561e43087-2143367921.jpg/ORIG/resize/800x600>/format/webp/quality/80"
+    },
+    "address": {
+     "line": "12555 Berlin, Köpenick",
+     "postcode": "12555"
+    },
+    "isProject": false,
+    "isPrivate": false,
+    "listingType": "M",
+    "published": "vor einem Tag",
+    "isNewObject": false,
+    "attributes": [
+     {
+      "label": "",
+      "value": "309.000 €"
+     },
+     {
+      "label": "",
+      "value": "64 m²"
+     },
+     {
+      "label": "",
+      "value": "2 Zi."
+     }
+    ],
+    "realEstateType": "apartmentbuy",
+    "energyEfficiencyClass": "B",
+    "tags": [
+     {
+      "tag": "listOnlyOnIs24"
+     }
+    ]
+   }
+  },
+  {
+   "type": "NEW_HOME_BUILDER_RESULT",
+   "item": {
+    "isNewHomeBuilder": true,
+    "attributes": [
+     {
+      "label": "",
+      "value": "Bauen mit Beispielhaus"
+     }
+    ],
+    "groupingObjects": [
+     {
+      "address": {
+       "line": "12557 Berlin, Köpenick",
+       "postcode": "12557"
+      },
+      "id": "173414892",
+      "title": "Fertighaus nach Maß - gestalten Sie Ihr Zuhause so einzigartig wie Sie selbst!",
+      "attributes": [
+       {
+        "label": "",
+        "value": "599.000 €"
+       },
+       {
+        "label": "",
+        "value": "142 m²"
+       },
+       {
+        "label": "",
+        "value": "5 Zi."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

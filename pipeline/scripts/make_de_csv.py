@@ -20,7 +20,8 @@ GeoJSON lines). City and county sources that OpenAddresses also lists (Cologne, 
 inside their Land's statewide file and are not read.
 
 What is kept: points with a number and a street, inside Germany's box. The number is written as
-the Land writes it with its addition joined on ("16" and "a" is "16a"). ``POSTCODE`` is empty
+the Land writes it with its addition joined on ("16" and "a" is "16a"), the town without the title some Länder add ("Flensburg, Stadt" is
+Flensburg). ``POSTCODE`` is empty
 where the Land's file has none (North Rhine-Westphalia and Hesse publish house coordinates
 "ohne postalische Angaben"). A number on a street at one spot is kept once.
 
@@ -98,6 +99,12 @@ def house_number(number: str, unit: str) -> str:
     return f"{number}{unit.lower()}" if unit.isalpha() and len(unit) <= 2 else f"{number} {unit}"
 
 
+def town(city: str) -> str:
+    """The town as people write it: some Länder add the municipality's title after a comma
+    ("Flensburg, Stadt", "Quedlinburg, Welterbestadt")."""
+    return " ".join(city.split(",")[0].split())
+
+
 def rows(path: Path, land: str):
     """``[NUMBER, STREET, CITY, POSTCODE, LON, LAT, LAND]`` for each usable point of one file."""
     with gzip.open(path, "rt", encoding="utf-8") as fh:
@@ -111,7 +118,7 @@ def rows(path: Path, land: str):
             if not (WEST <= x <= EAST and SOUTH <= y <= NORTH):
                 continue
             pc = (p.get("postcode") or "").strip()
-            yield [house_number(number, p.get("unit") or ""), street, " ".join((p.get("city") or "").split()),
+            yield [house_number(number, p.get("unit") or ""), street, town(p.get("city") or ""),
                    pc if _POSTCODE.match(pc) else "", round(x, 6), round(y, 6), land]
 
 

@@ -12,7 +12,7 @@ import { ringArea } from "./contour";
 import { simplifyRing } from "./simplify";
 import { effective, sourceParams, withLegacy } from "./homeFilters";
 
-export type PortalId = "zoopla" | "rightmove" | "onthemarket" | "funda" | "finn" | "immoweb" | "fotocasa" | "athome" | "boligsiden";
+export type PortalId = "zoopla" | "rightmove" | "onthemarket" | "funda" | "finn" | "immoweb" | "fotocasa" | "athome" | "boligsiden" | "immoscout";
 
 export interface PropertyPrefs {
   channel: "buy" | "rent";
@@ -36,12 +36,12 @@ export interface PropertyPrefs {
 // (FINN's area is written out point by point, about 17 characters each; its budget is in the same
 // measure as the others, the escaped polyline, at about 6 characters a point. A 300-point ring,
 // 5,159 characters, came back whole on 2026-12-08: the budget is about 250 points)
-export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500, funda: 1450, finn: 1500, immoweb: 2200, fotocasa: 1500, athome: 520, boligsiden: 1500 };
+export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500, funda: 1450, finn: 1500, immoweb: 2200, fotocasa: 1500, athome: 520, boligsiden: 1500, immoscout: 1500 };
 /** Portals that list only one channel (Boligsiden: homes for sale). Others take both. */
 export const ONLY_CHANNEL: Partial<Record<PortalId, PropertyPrefs["channel"]>> = { boligsiden: "buy" };
 export const MAX_PARTS = 8;
 /** Portals that respect keyhole holes; others search the whole outer ring. */
-export const HONOURS_HOLES: Record<PortalId, boolean> = { zoopla: true, rightmove: false, onthemarket: true, funda: false, finn: false, immoweb: false, fotocasa: false, athome: false, boligsiden: false };
+export const HONOURS_HOLES: Record<PortalId, boolean> = { zoopla: true, rightmove: false, onthemarket: true, funda: false, finn: false, immoweb: false, fotocasa: false, athome: false, boligsiden: false, immoscout: false };
 
 export interface PortalLink {
   portal: PortalId;
@@ -143,6 +143,30 @@ export function finnUrl(_enc: string, p: PropertyPrefs, ring: Position[]): strin
 export function boligsidenUrl(_enc: string, _p: PropertyPrefs, ring: Position[]): string {
   const pts = ring.map(([lon, lat]) => `${lon.toFixed(5)}%2C${lat.toFixed(5)}`).join("%7C");
   return `https://www.boligsiden.dk/tilsalg?polygon=${pts}`;
+}
+
+/**
+ * ImmoScout24 (Germany): `shape` is a Google encoded polyline, latitude first, the ring left open,
+ * then base64 with `+` written `_`, `/` written `-` and `=` written `.` (the site's own drawn-area
+ * links; fredy's notes). Checked 2026-12-08 through Firecrawl: the page said "… im gezeichneten
+ * Suchgebiet" for `wohnung-mieten`, `haus-kaufen` and `immobilie-mieten`, its search
+ * (`lastSearchApiUrl`) held our polyline whole for a 300-point ring (a 1,460 character `shape`, 1,510
+ * escaped as a polyline), and it obeyed `price=-900000.0` and `numberofrooms=4.0-`. Rooms count the
+ * living room, so bedrooms go as rooms less one. Holes: untested, so not relied on.
+ */
+export function immoscoutUrl(_enc: string, p: PropertyPrefs, ring: Position[]): string {
+  const open = ring.length > 1 && ring[0][0] === ring[ring.length - 1][0] && ring[0][1] === ring[ring.length - 1][1] ? ring.slice(0, -1) : ring;
+  const line = polyline.encode(open.map(([lon, lat]) => [lat, lon] as [number, number]), 5);
+  const shape = btoa(line).replace(/\+/g, "_").replace(/\//g, "-").replace(/=/g, ".");
+  const kind = p.propertyType === "flats" ? "wohnung" : p.propertyType === "houses" ? "haus" : "immobilie";
+  const range = (min?: number, max?: number) => (min === undefined && max === undefined ? undefined : `${min === undefined ? "" : min.toFixed(1)}-${max === undefined ? "" : max.toFixed(1)}`);
+  return (
+    `https://www.immobilienscout24.de/Suche/shape/${kind}-${p.channel === "buy" ? "kaufen" : "mieten"}?shape=${shape}` +
+    [["price", range(p.minPrice, p.maxPrice)], ["numberofrooms", range(p.minBeds === undefined ? undefined : p.minBeds + 1, p.maxBeds === undefined ? undefined : p.maxBeds + 1.5)]]
+      .filter(([, v]) => v !== undefined)
+      .map(([k, v]) => `&${k}=${encodeURIComponent(v as string)}`)
+      .join("")
+  );
 }
 
 /**
@@ -280,6 +304,7 @@ const BUILDERS: Record<PortalId, (enc: string, p: PropertyPrefs, ring: Position[
   fotocasa: fotocasaUrl,
   athome: athomeUrl,
   boligsiden: boligsidenUrl,
+  immoscout: immoscoutUrl,
 };
 
 /** Links for one polygon of a result (one area), one per portal that can take it. */

@@ -142,7 +142,7 @@ def test_build_zones_joins_gisd_to_the_municipalities(cache, tmp_path, monkeypat
 def test_address_config():
     ap = de.ADDRESS_POINTS
     assert ap.schema == "csv" and ap.source.key == "de/de-addresses.csv" and "make_de_csv.py" in ap.source.manual
-    assert ap.hold_out == {"POSTCODE": frozenset({"06484", "24937"})}
+    assert ap.hold_out == {"CITY": frozenset({"QUEDLINBURG"}), "POSTCODE": frozenset({"24937"})}
 
 
 def test_postcodes_need_the_converted_file(cache):
@@ -160,7 +160,7 @@ def test_addresses_and_postcodes(cache, monkeypatch):
         "NUMBER,STREET,CITY,POSTCODE,LON,LAT,LAND\n"
         "12a,Hauptstraße,Heidelberg,69117,8.7001,49.4119,BW\n"
         "50,Obertor,Bochum,,7.131745,51.484275,NW\n"            # NRW: no postcodes in its file
-        "3,Markt,Quedlinburg,06484,11.1416,51.7892,ST\n"         # held out
+        "3,Markt,Quedlinburg,,11.1416,51.7892,ST\n"         # held out
         "1,Holm,Flensburg,24937,9.4337,54.7836,SH\n",            # held out
         encoding="utf-8")
     geonames = cache / "geonames.zip"
@@ -173,7 +173,7 @@ def test_addresses_and_postcodes(cache, monkeypatch):
     assert points[0] == ("Hauptstraße", "12a", "Heidelberg", "69117", 8.7001, 49.4119)
     got = list(de.postcodes())
     # the register's codes, held-out ones too, then GeoNames' for codes the register lacks
-    assert [c for c, _, _ in got] == ["69117", "06484", "24937", "44787"]
+    assert [c for c, _, _ in got] == ["69117", "24937", "44787"]
 
 
 def _converter():
@@ -190,6 +190,7 @@ def test_converter_joins_the_addition_and_skips_what_it_cant_place(tmp_path):
     assert m.house_number("1a", "") == "1a"
     assert m.house_number("12", ".2") == "12 .2"
     assert m.house_number("7a", "a") == "7a"
+    assert m.town("Flensburg, Stadt") == "Flensburg" and m.town("Halle (Saale)") == "Halle (Saale)"
     f = tmp_path / "x.geojson.gz"
     feats = [
         {"properties": {"number": "16", "street": "Schulstraße", "unit": "a", "city": "St. Ingbert", "postcode": "66386"},

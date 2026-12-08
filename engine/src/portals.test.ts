@@ -1,7 +1,8 @@
 import { describe, expect, test } from "vitest";
 import { rightmoveOnly } from "./homeFilters";
 import type { Position } from "geojson";
-import { areaLinks, fotocasaCode, type PropertyPrefs, rightmoveUrl } from "./portals";
+import polyline from "@mapbox/polyline";
+import { areaLinks, fotocasaCode, immoscoutUrl, type PropertyPrefs, rightmoveUrl } from "./portals";
 
 
 describe("Rightmove links carry the home filters", () => {
@@ -176,5 +177,51 @@ describe("Boligsiden (Denmark)", () => {
     expect(pts[0]).toEqual(pts[pts.length - 1]);
     expect(pts).toContainEqual([12.55, 55.68]);
     expect(areaLinks([square], { channel: "rent", propertyType: "any" }, ["boligsiden"])).toEqual([]);
+  });
+});
+
+describe("ImmoScout24 (Germany)", () => {
+  // the drawn area of a link the site itself made (docs/research/2026-12-08-countries/de.md), longitude first
+  const mitte: Position[] = [[13.37734, 52.51406], [13.38089, 52.52588], [13.39603, 52.52485], [13.39708, 52.51302], [13.41222, 52.50949], [13.37734, 52.51406]];
+  const unshape = (url: string) => atob(new URL(url).searchParams.get("shape")!.replace(/_/g, "+").replace(/-/g, "/").replace(/\./g, "="));
+
+  test("the site's own sample: base64 of a polyline, latitude first, the ring left open", () => {
+    const url = immoscoutUrl("", { channel: "rent", propertyType: "flats" }, mitte);
+    expect(url).toBe("https://www.immobilienscout24.de/Suche/shape/wohnung-mieten?shape=e3NvX0lrd3NwQXtoQWVVbEVzfUF8aEFxRWBVc31B");
+    expect(polyline.decode(unshape(url), 5)).toEqual(mitte.slice(0, -1).map(([lon, lat]) => [lat, lon]));
+  });
+
+  test("the kind of home in the path, prices and rooms (bedrooms plus the living room) in the query", () => {
+    const buy = immoscoutUrl("", { channel: "buy", propertyType: "houses", maxPrice: 900000, minBeds: 3 }, mitte);
+    expect(buy.startsWith("https://www.immobilienscout24.de/Suche/shape/haus-kaufen?shape=")).toBe(true);
+    expect(new URL(buy).searchParams.get("price")).toBe("-900000.0");
+    expect(new URL(buy).searchParams.get("numberofrooms")).toBe("4.0-");
+    const rent = new URL(immoscoutUrl("", { channel: "rent", propertyType: "any", minPrice: 500, maxPrice: 1200, maxBeds: 2 }, mitte));
+    expect(rent.pathname).toBe("/Suche/shape/immobilie-mieten");
+    expect([rent.searchParams.get("price"), rent.searchParams.get("numberofrooms")]).toEqual(["500.0-1200.0", "-3.5"]);
+  });
+
+  test("the URL-safe alphabet: no +, / or = left in the shape", () => {
+    // a ring whose polyline's base64 holds + and / (and padding)
+    const ring: Position[] = Array.from({ length: 60 }, (_, i) => [13.4 + 0.02 * Math.cos((i / 60) * 2 * Math.PI), 52.5 + 0.012 * Math.sin((i / 60) * 2 * Math.PI)]);
+    const [link] = areaLinks([[...ring, ring[0]]], { channel: "buy", propertyType: "any" }, ["immoscout"]);
+    const raw = link.url.split("shape=")[1].split("&")[0];
+    expect(raw).toMatch(/^[A-Za-z0-9_\-.]+$/);
+    expect(btoa(unshape(link.url))).not.toBe(raw); // the substitutions were needed
+    const pts = polyline.decode(unshape(link.url), 5);
+    expect(pts.length).toBe(60);
+    expect(pts[0]).toEqual([52.5, 13.42]);
+  });
+
+  test("a big area is simplified to fit the budget, both channels", () => {
+    const ring: Position[] = Array.from({ length: 2000 }, (_, i) => {
+      const a = (i / 2000) * 2 * Math.PI;
+      const r = 0.05 * (1 + 0.2 * Math.sin(17 * a));
+      return [13.4 + r * Math.cos(a), 52.5 + 0.61 * r * Math.sin(a)];
+    });
+    for (const channel of ["rent", "buy"] as const) {
+      const [link] = areaLinks([[...ring, ring[0]]], { channel, propertyType: "any" }, ["immoscout"]);
+      expect(link.url.split("shape=")[1].length).toBeLessThanOrEqual(Math.ceil((1500 * 4) / 3) + 4);
+    }
   });
 });

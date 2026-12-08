@@ -17,7 +17,7 @@ describe("the overview map's data", () => {
   it("has every region's shape: Great Britain's own, and each US state's", () => {
     for (const id of ["gb", "us-sc", "us-nc", "us-tx", "us-ca", "us-ny"]) expect(shapeFor(map, id), id).toMatch(/^M-?\d/);
     expect(shapeFor(map, "nl")).toMatch(/^M/); // the Netherlands, a country that is one region
-    expect(shapeFor(map, "de")).toBeUndefined(); // not drawn yet: Germany has no map
+    expect(shapeFor(map, "it")).toBeUndefined(); // not drawn yet: Italy has no map
     expect(map.states.TX[0]).toBe("Texas");
     // the land is every country but the USA (its states are drawn instead), with names to say "no map yet"
     const names = map.land.map(([n]) => n);

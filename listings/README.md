@@ -170,7 +170,7 @@ debug level only.
 
 A region lists its sources in order (`REGIONS` in `config.py`; every US state is `redfin`, `realtor`,
 `rentcast`; `nl` is `funda` alone, `nz` is `homesnz` alone, `au` is `viewau`, `fi` is `oikotie`, `se` is `homeq`, `fr` is `bienici`, `cz` is `sreality`,
-`ie` is `daft` then `propertypal`, `nir` is `propertypal`, `dk` is `boligsiden` to buy and `boligportal` to rent).
+`ie` is `daft` then `propertypal`, `nir` is `propertypal`, `dk` is `boligsiden` to buy and `boligportal` to rent, `de` is `immoscout`).
 A region may name a source for one channel only (`channels`): a lookup asks only the sources for
 its channel. Each missing cell is asked of the first source that is not paused and has budget
 left; if that one is blocked or fails, the next is tried. `app.py` builds only the sources whose
@@ -191,6 +191,7 @@ module exists and which are enabled.
 | `propertypal` (`nir`; `ie` after Daft) | PropertyPal's map API (`GET web.p.propertypal.app/v4/search-map/properties`, signed: `X-API-Signature`), the cell's box at zoom 18; **one request a lookup**; through the transports (`transports_propertypal`) | price in its own currency (rents per month or week), beds read from its short text, baths, type, address, its marker's point, days listed, photo; a development as a range of prices. **Homes stacked at a town's middle (a marker with homes from different postcode districts) are left out**; clusters left at zoom 18 make it `truncated` | what one answer holds; **150 lookups a day** (`budget_propertypal`) | as Daft; HTTP 401 (our signing key out of date) is a failure |
 | `boligsiden` (`dk`; **for sale only**) | Boligsiden's website search API (`GET api.boligsiden.dk/search/cases`), the cell as a polygon; up to 2 pages of 100 (`boligsiden_max_pages`), paced `pace_boligsiden_s` apart; through the transports | price in kroner, beds (rooms less one), baths, type, floor area, plot, year built, days listed, address with floor and door, photo; kind, rooms, energy label and monthly owner's costs in `extra` | 200 homes a lookup; **150 lookups a day** (`budget_boligsiden`) | as Daft |
 | `boligportal` (`dk`; **to rent only**) | BoligPortal's map API (`POST www.boligportal.dk/api/search/map`, the cell's box): every home's id and point, then their details (`POST /api/listings`) in up to 2 batches of 100 (`boligportal_batch`, `boligportal_max_batches`), paced `pace_boligportal_s` apart; through the transports | rent a month in kroner, beds (whole rooms less one), type, floor area, the date it is free, days listed, street when shown, photo; rooms (`roomShare`), student-only (`student`), parking and new builds tagged; extra costs, deposit, longest lease in `extra` | 200 homes a lookup (the newest); **100 lookups a day** (`budget_boligportal`) | as Daft |
+| `immoscout` (`de`) | ImmoScout24's app API (`POST api.mobile.immobilienscout24.de/search/list`, the app's User-Agent, German texts asked for), the cell as a `shape` (an encoded polyline), newest first, flat swaps left out; up to 2 pages of 100 (`immoscout_max_pages`), paced `pace_immoscout_s` apart; through the transports (`transports_immoscout`) | price in euro (rents are cold rents a month), beds (whole rooms less one), type, floor area, address, its own point, days listed (to the day, where the source says it), photo; rooms, energy class, private seller, members-only (Suchen+) in `extra`. **Homes that show only their postcode are left out** (a quarter to two thirds of a page, 2026-12-08) | 200 homes a lookup (the newest); **150 lookups a day** (`budget_immoscout`) | as Daft |
 | `sreality` (`cz` only) | Sreality's website search API (`GET www.sreality.cz/api/v1/estates/search`), plain HTTP, the cell's box as `lat_min`…`lon_max`; one request of up to 300 homes (`sreality_page_size`), a second page for a busier cell (`sreality_max_pages`), paced `pace_s` apart | price in koruna (rents per month), beds (a flat's rooms less one, from its layout: "2+kk"), type, floor area and plot read from the advert's name, address in Czech order, its own coordinates, photo; layout, quarter and district in `extra`. A home placed only at the middle of a quarter or ward is left out (about 1 in 70) | 600 homes a lookup; 300 lookups a day (`budget_sreality`) | HTTP 403 or 429, or an answer that isn't JSON: as Redfin. **No transports, no getting round a refusal** |
 
 Realtor.com and RentCast take a centre and a radius, not a polygon. The radius is the distance
@@ -673,7 +674,7 @@ Firecrawl answering 401/402/403 (key, credits) rests it with an ACTION alert.
 | Setting | Default | Meaning |
 |---|---|---|
 | `transports_funda` | `direct,proxyempire,firecrawl` | Funda's order |
-| `transports_daft`, `transports_propertypal`, `transports_boligsiden`, `transports_boligportal` | `direct,proxyempire` | their order (an Irish, UK or Danish IP) |
+| `transports_daft`, `transports_propertypal`, `transports_boligsiden`, `transports_boligportal`, `transports_immoscout` | `direct,proxyempire` | their order (an Irish, UK, Danish or German IP) |
 | `budget_proxyempire` | 150000 | kB received through ProxyEmpire a day, all sources (alert at 80%) |
 | `budget_firecrawl` | 200 | Firecrawl credits (pages) a day, all sources (alert at 80%) |
 | `firecrawl_max_pages` | 1 | Result pages a lookup fetches through Firecrawl |
@@ -699,19 +700,20 @@ so that even someone spamming us hands on only a trickle. So each has:
 
 A spent budget or an open breaker is the usual 503 "can't fetch homes right now"; the app then
 shows its links. What was probed, the fields, the terms and the links that carry an area are in
-docs/DATA-SOURCES.md (Ireland, Northern Ireland, Denmark).
+docs/DATA-SOURCES.md (Ireland, Northern Ireland, Denmark, Germany).
 
 ```bash
 python -m hah_listings.cli probe daft --channel rent --save /tmp/daft           # central Dublin
 python -m hah_listings.cli probe propertypal --channel buy                       # central Belfast
 python -m hah_listings.cli probe boligsiden --channel buy                        # inner Copenhagen
 python -m hah_listings.cli probe boligportal --channel rent --transport proxyempire
+python -m hah_listings.cli probe immoscout --channel both                        # central Berlin
 ```
 
 The probe runs each source's whole lookup for one cell (every request it makes, each answer saved
 as `<source>_<sale|rent>_<n>.json`). Fixtures: `daft_*_dublin.json`, `propertypal_*_belfast.json`,
-`boligsiden_sale_copenhagen.json`, `boligportal_{map,details}_copenhagen.json`, the answers of
-2026-12-08 cut to the fields read and with no sellers, agents or phone numbers.
+`boligsiden_sale_copenhagen.json`, `boligportal_{map,details}_copenhagen.json`,
+`immoscout_{rent_berlin_mitte,buy_berlin_kopenick}.json`, the answers of 2026-12-08 cut to the fields read and with no sellers, agents or phone numbers.
 
 ## Redfin: what was probed (2026-11-30, from hf1)
 
