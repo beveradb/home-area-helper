@@ -183,11 +183,21 @@ interface Language {
   ordinal?: RegExp;
   /** a number written "1896/46" is the building's register number, then the number on the street: the second is the address (Czech) */
   streetNumberAfterSlash?: boolean;
+  /** short forms written out before the search reads the words ("Hauptstr. 1" is "Hauptstraße 1") */
+  shortForms?: [RegExp, string][];
 }
 const words = (s: string) => new Set(s.split(" "));
 export const LANGUAGES: Record<string, Language> = {
   nl: { numberAfter: true, streetEnd: DUTCH_STREET_END, ordinal: DUTCH_ORDINAL },
-  de: { numberAfter: true, streetEnd: /(?:strasse|str|weg|gasse|allee|platz|ring|damm|ufer|chaussee|steig|pfad|markt|promenade)$/ },
+  de: {
+    numberAfter: true,
+    streetEnd: /(?:strasse|str|weg|gasse|allee|platz|ring|damm|ufer|chaussee|steig|pfad|markt|promenade)$/,
+    // "Hauptstr. 1", "Berliner Str 5": the register writes "Straße" in full
+    shortForms: [
+      [/(\p{L})str\.?(?=[\s,\d]|$)/giu, "$1straße"],
+      [/(?<![\p{L}\p{N}])str\.?(?=[\s,\d]|$)/giu, "Straße"],
+    ],
+  },
   nb: { numberAfter: true, streetEnd: /(?:gate|gata|gaten|vei|veien|veg|vegen|plass|plassen|alle|stien|bakken|svingen|kroken|brygga|brygge|tunet|faret|ringen|kaia|torget|torg|stubben|gutua|toppen|grenda|lokka|kleiva|gangen|smauet|stredet|veita|terrasse)$/ },
   sv: { numberAfter: true, streetEnd: /(?:gatan|gata|vagen|vag|stigen|stig|grand|granden|torget|torg|allen|backen|leden|kajen|esplanaden|promenaden|slingan|plan|platsen|plats)$/ },
   da: { numberAfter: true, streetEnd: /(?:gade|vej|vejen|alle|straede|plads|boulevard|vaenget|stien|torv|kaj|vaenge)$/ },
@@ -1381,6 +1391,7 @@ export class Geocoder {
     // a Dutch street that starts with an ordinal and has no number after it ("2e Weteringdwarsstraat"):
     // its "2e" is part of its name. (Checked before moving a number: "Hoofdweg 67e" is house 67e)
     const ordinalStreet = !!this.lang?.ordinal?.test(nameQuery.trim()) && numberFirst(nameQuery) === nameQuery;
+    for (const [short, full] of this.lang?.shortForms ?? []) nameQuery = nameQuery.replace(short, full);
     if (this.lang?.streetNumberAfterSlash) nameQuery = nameQuery.replace(/\b\d{1,5}\/(\d{1,4}[a-z]?)\b/gi, "$1");
     if (this.lang?.numberAfter) nameQuery = numberFirst(nameQuery);
     // a ZIP code in an address says roughly where, when nothing else does

@@ -108,6 +108,9 @@ DRIVE_DEFAULTS_KMH = {
     "fr": _metric(130, 80, 50, 30) | {"trunk": 110, "primary": 80, "secondary": 75, "tertiary": 65, "unclassified": 50},
     # Norway: 80 outside built-up areas, 50 inside, motorways 110 (90 to 110 as signed)
     "no": _metric(110, 80, 50, 40) | {"trunk": 85, "primary": 75, "secondary": 65, "tertiary": 55, "unclassified": 50},
+    # Germany: no general motorway limit (130 advised; 130 is used here, and for maxspeed=none),
+    # 100 outside built-up areas, 50 inside (30 in the many signed zones, tagged as such)
+    "de": _metric(130, 100, 50, 30) | {"trunk": 100, "primary": 90, "secondary": 80, "tertiary": 70, "unclassified": 60},
     # a European country with 130 motorways and 50 in town (France, Belgium 120, Spain 120 …): each
     # gets its own line when it is added, with its own limits
 }
@@ -125,6 +128,8 @@ IMPLIED_KMH = {
     "fr": {"fr:urban": 50, "fr:rural": 80, "fr:trunk": 110, "fr:motorway": 130, "fr:zone30": 30, "fr:zone20": 20, "fr:walk": 6},
     "dk": {"dk:urban": 50, "dk:rural": 80, "dk:motorway": 130, "dk:motorroad": 80, "dk:zone30": 30, "dk:zone40": 40,
            "dk:zone:30": 30, "dk:zone:40": 40, "dk:living_street": 15},
+    "de": {"de:urban": 50, "de:rural": 100, "de:motorway": 130, "de:trunk": 130, "none": 130, "de:zone30": 30, "de:zone:30": 30,
+           "de:zone20": 20, "de:zone:20": 20, "de:living_street": 7, "de:walk": 7, "walk": 7, "de:bicycle_road": 30},
     "cz": {"cz:urban": 50, "cz:rural": 90, "cz:trunk": 110, "cz:motorway": 130, "cz:living_street": 20},
     "lu": {"lu:urban": 50, "lu:rural": 90, "lu:motorway": 130},
     "se": {"se:urban": 50, "se:rural": 70, "se:trunk": 90, "se:motorway": 110},

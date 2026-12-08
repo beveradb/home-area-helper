@@ -123,6 +123,8 @@ const ZONE_REGIONS: Record<string, string> = {
   "Atlantic/Reykjavik": "isl",
   "Europe/Luxembourg": "lu",
   "Europe/Prague": "cz",
+  "Europe/Berlin": "de",
+  "Europe/Busingen": "de",
 };
 /** Countries with several time zones, by the start of the zone's name. */
 const ZONE_PREFIXES: [string, string][] = [["Australia/", "au"]];

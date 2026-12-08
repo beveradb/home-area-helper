@@ -152,6 +152,21 @@ describe("other languages' addresses (geocode.language)", () => {
     expect((await cz.search("Vinohradská 12, Praha"))[0]).toMatchObject({ kind: "address", label: "Vinohradská 12" });
     expect((await cz.search("Vinohradská 1896/46, Praha"))[0]).toMatchObject({ kind: "address", label: "Vinohradská 46", at: [14.4414, 50.0769] });
   });
+  test("German: the number after the street, \"Str.\" for Straße, ß typed as ss", async () => {
+    const files: Record<string, unknown> = {
+      "geocode/addr/keys/h.json": { hau: 1 },
+      "geocode/addr/hau.json": [["Hauptstraße", "Heidelberg, 69117", [["120", 8.6985, 49.4116], ["12a", 8.7001, 49.4119]], [], 0]],
+      "geocode/addr/keys/b.json": { ber: 1 },
+      "geocode/addr/ber.json": [["Berliner Straße", "Potsdam, 14467", [["5", 13.0702, 52.4031]], [], 0]],
+    };
+    const de = geocoder(files, { ...base, postcode: "pattern", postcodeFormat: FR, language: "de", countryNames: ["Deutschland", "Germany"] });
+    expect((await de.search("Hauptstraße 120, 69117 Heidelberg"))[0]).toMatchObject({ kind: "address", label: "Hauptstraße 120", at: [8.6985, 49.4116] });
+    expect((await de.search("Hauptstr. 120, Heidelberg"))[0]).toMatchObject({ kind: "address", label: "Hauptstraße 120" });
+    expect((await de.search("hauptstrasse 12a heidelberg"))[0]).toMatchObject({ kind: "address", label: "Hauptstraße 12a" });
+    expect((await de.search("Berliner Str. 5, Potsdam, Deutschland"))[0]).toMatchObject({ kind: "address", label: "Berliner Straße 5" });
+    expect((await de.search("Berliner Str 5"))[0]).toMatchObject({ kind: "address", label: "Berliner Straße 5" });
+    expect((await de.search("hauptstraße"))[0]).toMatchObject({ kind: "street", label: "Hauptstraße" });
+  });
   test("Spanish: the kind of street first, the number after", async () => {
     const es = geocoder(nordic, { ...base, postcode: "none", language: "es" });
     expect((await es.search("Calle Mayor 3, Madrid"))[0]).toMatchObject({ kind: "address", label: "Calle Mayor 3" });
