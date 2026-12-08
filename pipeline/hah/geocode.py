@@ -345,17 +345,34 @@ def add_context(entries: list[list], max_km: float = 25.0, away: list[bool] | No
         e.insert(5, ctx)
 
 
-def write_gazetteer(entries: list[list], out_dir: Path) -> dict:
+#: the most a place-name shard may weigh: past it, the lowest-ranked entries (hamlets, lieux-dits)
+#: are left out of that shard only (they stay under their other words). France's OSM has hundreds
+#: of thousands of named localities; ``hah validate`` allows 5 MB.
+NAMES_SHARD_BYTES = 4_500_000
+
+
+def write_gazetteer(entries: list[list], out_dir: Path, max_bytes: int = NAMES_SHARD_BYTES) -> dict:
     shards: dict[str, list[list]] = defaultdict(list)
     for e in entries:
         for k in shard_keys(e[0]) | (shard_keys(e[6]) if len(e) > 6 else set()):
             shards[k].append(e)
     names_dir = out_dir / "geocode" / "names"
     names_dir.mkdir(parents=True, exist_ok=True)
+    trimmed: dict[str, int] = {}
     for k, items in shards.items():
         items.sort(key=lambda e: -e[4])
-        (names_dir / f"{k}.json").write_text(json.dumps(items, separators=(",", ":"), ensure_ascii=False))
-    return {"names": len(entries), "shards": len(shards)}
+        text = json.dumps(items, separators=(",", ":"), ensure_ascii=False)
+        if len(text.encode()) > max_bytes:
+            kept, size = [], 2
+            for e in items:
+                size += len(json.dumps(e, separators=(",", ":"), ensure_ascii=False).encode()) + 1
+                if size > max_bytes:
+                    break
+                kept.append(e)
+            trimmed[k] = len(items) - len(kept)
+            text = json.dumps(kept, separators=(",", ":"), ensure_ascii=False)
+        (names_dir / f"{k}.json").write_text(text)
+    return {"names": len(entries), "shards": len(shards), **({"namesTrimmed": trimmed} if trimmed else {})}
 
 
 def near_cell(lon: float, lat: float) -> str:
