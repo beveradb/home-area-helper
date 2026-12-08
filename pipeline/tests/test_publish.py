@@ -56,6 +56,37 @@ class FakeR2:
         self.objects = dict(objects or {})
         self.fail_cat = fail_cat
         self.copies = []
+        self.before_put = None  # a callable run just before a put lands: another publisher
+
+    # regions.json goes through R2's S3 API (conditional writes), the rest through rclone
+    @staticmethod
+    def _err(code):
+        e = Exception(code)
+        e.response = {"Error": {"Code": code}}
+        return e
+
+    def _etag(self, key):
+        import hashlib
+
+        return '"%s"' % hashlib.md5(self.objects[key].encode()).hexdigest()
+
+    def get_object(self, Bucket, Key):
+        if self.fail_cat:
+            raise self._err("InternalError")
+        if Key not in self.objects:
+            raise self._err("NoSuchKey")
+        return {"Body": types.SimpleNamespace(read=lambda: self.objects[Key].encode()), "ETag": self._etag(Key)}
+
+    def put_object(self, Bucket, Key, Body, IfMatch=None, IfNoneMatch=None, **kw):
+        if self.before_put:
+            hook, self.before_put = self.before_put, None
+            hook()
+        if IfNoneMatch == "*" and Key in self.objects:
+            raise self._err("PreconditionFailed")
+        if IfMatch and (Key not in self.objects or self._etag(Key) != IfMatch):
+            raise self._err("PreconditionFailed")
+        self.objects[Key] = Body.decode()
+        return {"ETag": self._etag(Key)}
 
     def run(self, cmd, capture_output=False, text=False, env=None, check=False):
         op = cmd[1]
@@ -92,6 +123,8 @@ def r2(monkeypatch):
     fake = FakeR2()
     monkeypatch.setattr(pub.subprocess, "run", fake.run)
     monkeypatch.setattr(pub, "rclone_env", lambda: {})
+    monkeypatch.setattr(pub, "_s3", lambda env: fake)
+    monkeypatch.setattr(pub.time, "sleep", lambda s: None)
     monkeypatch.setattr(pub, "purge", lambda urls: None)
     monkeypatch.setattr(pub, "validate", lambda url, m: None)
     monkeypatch.setattr(pub, "validate_build", lambda out, region: None)  # tests/test_validate.py
@@ -150,6 +183,25 @@ def test_publish_copies_the_area_into_the_index_when_the_manifest_has_one(r2, tm
     entry = json.loads(r2.objects["regions.json"])["regions"][0]
     assert entry["area"] == ring and entry["bbox"] == [0, 0, 1, 1] and entry["previous"] == "gb/2026-11-28"
     assert list(entry)[:5] == ["id", "name", "version", "path", "bbox"]
+
+
+def test_a_publish_elsewhere_during_the_switch_is_kept(r2, tmp_path):
+    """A cloud builder and the Mac can't share a lock: the switch is a conditional write, and a
+    lost race reads the list again instead of writing back a copy without the other region."""
+    r2.objects["regions.json"] = json.dumps({"regions": [{"id": "us-sc", "path": "us-sc/v1"}]})
+
+    def other_publisher():
+        r2.objects["regions.json"] = json.dumps({"regions": [{"id": "us-sc", "path": "us-sc/v1"}, {"id": "ca", "path": "ca/v1"}]})
+
+    r2.before_put = other_publisher
+    pub.publish(_built(tmp_path), "gb", None, prune=False)
+    assert [r["id"] for r in json.loads(r2.objects["regions.json"])["regions"]] == ["us-sc", "ca", "gb"]
+
+
+def test_the_first_publish_wont_replace_a_list_made_meanwhile(r2, tmp_path):
+    r2.before_put = lambda: r2.objects.__setitem__("regions.json", json.dumps({"regions": [{"id": "ca", "path": "ca/v1"}]}))
+    pub.publish(_built(tmp_path), "gb", None, prune=False)
+    assert [r["id"] for r in json.loads(r2.objects["regions.json"])["regions"]] == ["ca", "gb"]
 
 
 def test_publish_refuses_to_overwrite_a_published_version(r2, tmp_path):

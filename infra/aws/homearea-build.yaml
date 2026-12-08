@@ -192,6 +192,9 @@ Resources:
                 Action: [ssm:PutParameter, ssm:GetParametersByPath, ssm:DeleteParameter, ssm:DescribeParameters]
                 Resource: '*'
               - Effect: Allow
+                Action: [ssm:GetParameters, ssm:GetParameter]
+                Resource: !Sub arn:aws:ssm:${AWS::Region}::parameter/aws/service/* # the launch template's AMI
+              - Effect: Allow
                 Action: [ssm:StartSession, ssm:TerminateSession]
                 Resource: '*'
               - Effect: Allow

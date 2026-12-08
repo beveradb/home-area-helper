@@ -235,6 +235,8 @@ def cmd_build(args: argparse.Namespace) -> None:
 
 
 def cmd_run(args: argparse.Namespace) -> None:
+    if args.commands[:1] == ["--"]:
+        args.commands = args.commands[1:]
     if not args.commands:
         raise SystemExit("nothing to run: hah cloud run -- \"uv run hah build lu --only zones\"")
     start(args, " ".join(args.commands))
