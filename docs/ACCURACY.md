@@ -229,6 +229,32 @@ regions.
 Capture TravelTime references through the backend when the month turns (ask Andrew first) and
 record a baseline here before tuning anything.
 
+## Czechia (unmeasured)
+
+Built 2026-12-08. **Driving and public transport are unmeasured.** There are no reference
+isochrones: the TravelTime key's month is spent (100 hits a month), so nothing was captured, and
+the Great Britain and Netherlands figures above say nothing about this region.
+
+- Czechia (`cz`) uses the `cz` road profile (`pipeline/hah/roads/profiles.py`): motorways 130,
+  open roads 90, built-up 50; implied limits `cz:urban` (50), `cz:rural` (90), `cz:trunk` (110),
+  `cz:motorway` (130) and `cz:living_street` (20). The law's 110 on a motorway or expressway
+  inside a town is read only where it is tagged. Whether Czech roads carry the `CZ:` tags was
+  not counted. No tuning file.
+- The timetable area (eight feeds, 338,714 connections for Tuesday 2026-12-15) has no reference
+  to compare with. The only checks so far are counts against the feeds: 10,108 rail connections
+  from the national train feed in the window, against its 9,687 train trips running that day
+  (about one connection a trip, where buses have 1.9); and the agency names of the filtered bus
+  file, which has none of the five systems read from their own feeds. Known and left in: 7,161
+  rail connections of PID, IDS JMK and IDZK are in twice, which changes no journey. **The service
+  date is two days into a new timetable year:** the year changes on 13 December, and some
+  operators' new timetables were not yet registered when the feeds were read (bus trips in the
+  filtered file fall from 75,214 on 8 December to 68,179 on 15 December), so rebuild after
+  mid-December before measuring.
+- Walking and cycling use the same speeds as GB.
+
+Capture TravelTime references through the backend when the month turns (ask Andrew first) and
+record a baseline here before tuning anything.
+
 ## Place search
 
 Scored against real queries with answers from outside the index (`app/corpus/search/`,
@@ -719,6 +745,40 @@ points.
 
 Not scored: Icelandic addresses where the register is indexed, and places with a name and no
 number in Iceland (24,278 register rows left out of the address file).
+
+### 2026-12-08: Czechia's first build
+
+Czechia (`cz`) on a key of 559 cases (`app/corpus/search/cz.jsonl`): 300 addresses from the two
+municipalities held out of its index (Písek, 258, and Kunžak, 42), written three ways, 200
+places from GeoNames (103 towns, 97 villages) and 59 of the built postcodes. Scored against the
+local build of 2026-12-08.
+
+| Local build of 2026-12-08 | Czechia, first result right |
+|---|---|
+| Address in full, "V Oudolí 2684, 397 01 Písek, Czechia" (98) | 95% |
+| A letter's "Novodvorská 154, Písek" (101) | 92% |
+| Typed "dobrovského 26 písek" (101) | 96% |
+| Towns, bare (103) | 100% |
+| Villages, bare (97) | 96% |
+| Postcodes (59) | 100% |
+| **All (559)** | **96%** |
+
+Floors (`app/corpus/search/thresholds.json`): 93% overall (address in full 91%, a letter's 88%,
+typed 92%, towns 96%, villages 92%, postcodes 98%).
+
+**The address scores are over what the index holds without the register** in Písek and Kunžak:
+elsewhere it has RÚIAN's address points; there it has only what OpenStreetMap holds. A case is
+right when the first result is within 0.3 km of the register's point. How many of the two
+municipalities' 5,248 register addresses OpenStreetMap has was not counted, so these figures
+say how well an address is found where the register is not indexed, not where it is. The key
+writes its addresses as the register does, so it has a few streets the register abbreviates
+("Alšovo nám. 7, Písek", 9 cases) and one that starts with a date ("17. listopadu 1702, Písek"),
+neither of which the `cs` language entry has a rule for. The postcode cases are the build's own
+postcodes, so they test the search, not the points.
+
+Not scored: the full Czech form of a number ("Vinohradská 1896/46": no case has one),
+addresses where the register is indexed, and the 406,765 cottage addresses with a registration
+number, which are not in the address file.
 
 ## Tuning history
 

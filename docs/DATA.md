@@ -1309,3 +1309,73 @@ and the unemployment rate:
 - Luxembourg City 5 / 9 / 2 (€6,000; 6.6%): high salaries and high unemployment in one figure
   for about 130,000 people. This is the measure's weak point.
 - The held-out communes: Ettelbruck 1 / 1 / 1, Wincrange 4 / 2 / 7.
+
+## Czechia (`cz`)
+
+The whole country as a ring (the country and 25 km round it: 48 corners, 121,782 km², box
+`[11.71, 48.29, 19.23, 51.31]`; `pipeline/hah/regions/cz.py`). Kilometres. Linz is inside the
+ring; Dresden, Vienna, Bratislava and Wrocław are not. The neighbourhood measure, the addresses
+and the postcodes stop at the border; roads, places and walkability end where Geofabrik's
+extract does; the basemap is cut to the country's outline, so the map is blank beyond it.
+
+- **Zones:** 6,356 municipalities and city boroughs (RÚIAN's boundaries, ČÚZK, CC BY 4.0), of
+  6,388: 32 municipalities with fewer than about 50 residents have no figure. Eight cities are
+  split into their 142 boroughs (Prague, Brno, Ostrava, Plzeň, Opava, Pardubice, Ústí nad Labem,
+  Liberec); every other town or city is one area. Three indicators, all featured, from the Czech
+  Statistical Office's Census 2021 open data (CC BY 4.0): `overall` "Economic hardship"
+  (homearea.info's own index: unemployment, basic schooling only, no university degree, and
+  routine and elementary work, equal weights), `education` and `employment`. Ranked among
+  Czechia's areas, 10 the least hardship. **Its weak points:** it agrees only modestly with the
+  government's municipality-level Index sociálního vyloučení (Spearman −0.38 over all
+  municipalities, −0.55 over those of 5,000 adults or more), and it barely separates boroughs
+  inside Prague and Brno (82 of their 86 are in the top tenth). See `DATA-SOURCES.md`, Czechia.
+- **Roads, places, walkability:** Geofabrik `europe/czech-republic` (955 MB), speed profile `cz`
+  (motorways 130, open roads 90, built-up 50; untuned). Admin levels 2, 4, 5 and 8: the district
+  is shown after a place name ("Telč, okres Jihlava"). Language `cs`: the number after the
+  street ("Vinohradská 46"), and of a number written "1896/46" the second, the number on the
+  street, is the address.
+- **Addresses:** RÚIAN's address points (ČÚZK, CC BY 4.0; 3,024,881 rows in the file of
+  2026-11-30), made into one CSV by `pipeline/scripts/make_ruian_csv.py`: 2,617,781 rows. The
+  number is the orientation number where there is one, else the building's; a village with no
+  street names uses its name as the street ("Lhota 12"). 406,765 cottage addresses with a
+  registration number ("č.ev.") are left out. Písek (549240) and Kunžak (546615) are held out
+  for the search answer key.
+- **Postcodes:** 2,677 five-digit codes, written "110 00" before the town, each at the middle of
+  its addresses in the register.
+- **Timetables:** eight feeds, service date 2026-12-15: the Oběhy project's conversions of the
+  national timetable register (every train; the register's buses and trams), PID (Prague and
+  Central Bohemia), IDS JMK (South Moravia), IDZK (the Zlín region), Olomouc, Plzeň, and FlixBus's
+  Europe-wide feed. Modes: bus, coach, "Train, metro & tram", any public transport. The regional
+  trains of PID, IDS JMK and IDZK are in twice (7,161 connections; no journey changes). **Rebuild
+  after mid-December:** the timetable year changes on 13 December and the Oběhy feeds end on 19
+  or 20 December.
+- **Homes:** on our own map from Sreality.cz through the listings service, to rent and to buy
+  (a box search clipped to the drawn area), with Sreality's box links as well (`home_links`).
+  No portal link carries a drawn area (`portals=[]`).
+
+### Outputs (`pipeline/out/cz`, build of 2026-12-08)
+
+16,938 files, about 790 MB on disk with the basemap.
+
+- Zones: `zones.pmtiles` 16 MB (6,356 areas, 3 indicators).
+- Roads 208 MB on disk: walk 105 MB (2,197 tiles, 3,489,628 nodes), cycle 77 MB (587 tiles,
+  2,726,129 nodes), drive 26 MB (162 tiles, 931,990 nodes).
+- Search index 221 MB on disk: 3,093,970 addresses on 108,424 street rows (2,612,533 register
+  points indexed, 5,248 held out; largest address shard `nad_` 1,563 kB), 62,549 place names,
+  2,677 postcodes, 6,400 admin areas.
+- Transit 6.3 MB: 338,714 connections (bus 267,391, tram 47,360, rail 17,269, metro 5,723,
+  coach 915, ferry 32, other 24), 61,205 stops, 26,939 trips.
+- Walkability 12 MB (5,686,995 cells of 100 m with a score).
+- Basemap: Protomaps extract cut to Czechia's outline, z0–13, one file of 301 MB.
+
+### Spot checks (2026-12-08)
+
+Tenths, 10 the least hardship (overall / education / employment), from the zones build:
+
+- Obrnice 1 / 1 / 1, Most 1 / 2 / 1, Trmice 1 / 1 / 1, Chomutov 1 / 2 / 1, Karviná 1 / 2 / 1,
+  Ústí nad Labem-Neštěmice 1 / 1 / 1, Vítkovice (Ostrava) 1 / 1 / 1: the hardship end.
+- Praha 6 10 / 10 / 6, Černošice 10 / 10 / 8, Praha 1 10 / 10 / 4: the other end.
+- In between: Telč 8 / 8 / 6, Český Krumlov 5 / 7 / 2, Poruba (Ostrava) 8 / 9 / 2.
+- The held-out municipalities: Písek 8 / 9 / 4. Kunžak was not looked up.
+- Prague and Brno: 82 of their 86 boroughs are in the top tenth and the other 4 in the ninth
+  (Praha 14 and Brno-sever are 10). This is the measure's weak point inside the two cities.

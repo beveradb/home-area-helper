@@ -185,6 +185,14 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 | [ACT BD-Adresses](#luxembourg-lu) | lu | address points, postcode points, the held-out answer key | in use (2026-12-08) | CC0; credited |
 | [Luxembourg national GTFS](#luxembourg-lu) | lu | public transport: trains, tram and every bus network in one feed | in use (2026-12-08) | CC BY as catalogued on data.public.lu |
 | [athome.lu](#luxembourg-lu) | lu | homes: links that carry the drawn area | link in use (2026-12-08); listings on our map not built | terms not read |
+| [ČSÚ Census 2021 open data](#czechia-cz) | cz | our "Economic hardship" index, education and employment, per municipality and city borough | in use (2026-12-08) | CC BY 4.0; yes |
+| [Index sociálního vyloučení 2025 (MMR)](#czechia-cz) | cz | index candidate; a check on ours (Spearman −0.38 over all municipalities, −0.55 over those of 5,000 adults or more) | not used as the measure: municipality only, 0 or 1 point for 41% of municipalities | not read |
+| [RÚIAN shapefile exports (ČÚZK)](#czechia-cz) | cz | zone shapes: municipalities, and the boroughs of the eight split cities | in use (2026-12-08) | CC BY 4.0; yes |
+| [RÚIAN address points (ČÚZK)](#czechia-cz) | cz | address points, postcode points, the held-out answer key | in use (2026-12-08) | CC BY 4.0; yes |
+| [Oběhy GTFS from the national timetable register (CIS JŘ)](#czechia-cz) | cz | public transport: every train, and the register's buses, trolleybuses and trams | in use (2026-12-08); rebuild after the mid-December timetable change | none stated by obehy.cz; CC0-1.0 as catalogued by Transitous |
+| [PID; IDS JMK; IDZK; Olomouc and Plzeň](#czechia-cz) | cz | public transport: the integrated systems left out of the bus register's file | in use (2026-12-08) | PID "CC BY", no version; IDS JMK CC BY (data.brno.cz); IDZK, Olomouc, Plzeň: not stated |
+| [Sreality.cz](#czechia-cz) | cz | homes to rent and to buy (listings service), and box links | in use (listings 0.10.0) | terms not read; the rung 2 decision |
+| [Bezrealitky.cz; Reality.iDNES.cz](#czechia-cz) | cz | homes | not used: no box or drawn area found in their searches | not read |
 
 ---
 
@@ -2779,6 +2787,239 @@ tried on 2026-12-08:
   wortimmo.lu searches by its own location ids and a radius; vivi.lu's search is a POST form.
   No linkable area was found on either.
 
+### Czechia (`cz`)
+
+The whole country as a ring (`pipeline/hah/regions/cz.py`): the country and 25 km round it, 48
+corners (`scripts/make_country_area.py CZE --home 12,48.4,19,51.2`), box
+`[11.71, 48.29, 19.23, 51.31]`, 121,782 km² where the country is 78,764. A rectangle would have
+been about 180,600 km², two thirds of it Germany, Poland, Austria and Slovakia. Linz is inside
+the ring; Dresden, Vienna, Bratislava, Wrocław, Katowice, Passau and Regensburg are not. Roads,
+places and walkability come from Geofabrik's Czech Republic extract alone, so they end where
+that extract does. The basemap is cut to Czechia's outline: the map is blank beyond the border.
+
+**ČSÚ's Census 2021 open data: adopted, as the ingredients of our own index.** Český statistický
+úřad (the Czech Statistical Office), `https://csu.gov.cz/produkty/vysledky-scitani-2021-otevrena-data`
+(about 110 CSV datasets, each with a metadata JSON). Licence: CC BY 4.0, as read on
+`csu.gov.cz/podminky_pro_vyuzivani_a_dalsi_zverejnovani_statistickych_udaju_csu`. Long CSVs, one
+row per indicator, category and area; `uzemi_cis` says the level: 43 the municipality (obec,
+6,254) and 44 the city borough (městská část or městský obvod, 142, in the eight cities the
+census splits: Prague 57, Brno 29, Ostrava 23, Plzeň 10, Opava 9, Pardubice 8, Ústí nad Labem 4,
+Liberec 2). Below the municipality only population and dwellings are published (basic settlement
+units, `sldb2021_obyv_byt_cob_zsj`), and the census has no income. Three tables are read:
+`sldb2021_vzdelani` (education, 9.4 MB), `sldb2021_aktivita_pohlavi` (economic activity, 52 MB)
+and `sldb2021_klasif_pohlavi` (occupation, 34.5 MB); the last two are split by sex and only the
+both-sexes rows are read. The index (`zones/cz.py`): four rates, each over the people who
+answered ("not stated" is out of every denominator, and a denominator under 20 makes the rate
+missing): the unemployed of the labour force; people of 15 and over with no schooling or basic
+school only; people of 15 and over without a university degree; and people working as plant and
+machine operators, assemblers or in elementary occupations (major groups 8 and 9), of the
+employed whose occupation is known. Each is standardised, the four are averaged with equal
+weights (an area needs three of them), and the areas are ranked into tenths among Czechia's
+areas, 10 the least hardship. Three indicators, all featured: `overall` ("Economic hardship"),
+`education` (the two schooling rates) and `employment` (unemployment alone). It is never called
+the Czech Statistical Office's, nor the index of social exclusion. **6,356 areas written** of
+6,388 (6,246 municipalities and 142 boroughs): 32 municipalities with fewer than about 50
+residents have no figure. **Not read:** every table about age, sex, nationality, citizenship,
+religion, mother tongue, birthplace, marital status, children, households and families (a test
+asserts the list of sources). **Considered and left out:** rented dwellings
+(`sldb2021_byty_uzivani`): the census doesn't tell a council flat from a private let, and as a
+fifth measure it moves every city centre down (Plzeň 3 and Poruba from the 8th tenth to the 3rd,
+Praha 2 from the 10th to the 8th); and people per room, which follows the size of the household.
+**Limits:** a city without boroughs is one area (Olomouc, České Budějovice and Hradec Králové,
+about 100,000 people each), and Prague's biggest parts hold over 100,000 people. Most areas are
+villages of a few hundred people.
+
+**Index sociálního vyloučení 2025: not used as the measure; used once, to check ours.** The
+Agency for Social Inclusion (Agentura pro sociální začleňování, Ministry of Regional
+Development): `ISV_2025.xlsx` (625 kB, 6,258 municipalities) on
+`mmr.gov.cz/cs/microsites/socialni-zaclenovani/index-socialniho-vylouceni/data-a-mapy`, which
+also has a 2016 to 2025 file. 0 to 30 points per municipality, 30 the most excluded, from five
+parts: housing benefit, subsistence benefit, people in debt enforcement, job seekers of over six
+months and early school leaving. None is a protected characteristic. Its licence was not read.
+Why it is not the measure: it stops at the municipality, so it says nothing inside Prague or
+Brno, and it gives 0 or 1 point to 41% of municipalities. **Our index agrees with it only
+modestly:** Spearman rank correlation of our overall score with its points (the split cities as
+wholes; negative because its points rise with exclusion) −0.38 over all 6,222 scored
+municipalities, −0.46 over the 1,217 with 1,000 or more people aged 15 and over, −0.55 over the
+220 with 5,000 or more. Ireland's own index got 0.92 against Pobal's. The two count different
+things: benefit claims and debts in 2025, against the schooling and work of everyone in 2021.
+Unemployment alone gives 0.39 over all and 0.60 over those with 1,000 or more. With renting as a
+fifth measure the figures are −0.45 and −0.60, but two of the official index's five parts are
+benefits that tenants claim, so some of that agreement is mechanical. **Our index also barely
+separates boroughs inside Prague and Brno:** ranked among 6,356 areas that are mostly villages,
+82 of the two cities' 86 boroughs are in the top tenth and the other 4 in the ninth, and 27% of
+people aged 15 and over live in a tenth-decile area. Ranking by population (each tenth holding a
+tenth of the people) would spread the cities; it is not what is built.
+
+**Eurostat's Census 2021 1 km grid: not used.**
+`https://gisco-services.ec.europa.eu/census/2021/Eurostat_Census-GRID_2021_V3.zip`. Czechia has
+44,323 populated cells, 42,474 of them with a count of the employed, which is the one usable
+ingredient (its birthplace and age columns must be left out). It could split Prague's big parts
+and the cities without boroughs. Not built.
+
+**Boundaries: RÚIAN's shapefile exports, adopted.** RÚIAN is the register of territorial
+identification, addresses and real estate, kept by ČÚZK (the Czech Office for Surveying, Mapping
+and Cadastre). Licence: CC BY 4.0, as read on ČÚZK's "Podmínky poskytování prostorových dat"
+page
+(`cuzk.gov.cz/Predpisy/Podminky-poskytovani-prostor-dat-a-sitovych-sluzeb/Podminky-poskytovani-prostorovych-dat-CUZK.aspx`).
+Municipalities: the state file `https://services.cuzk.gov.cz/shp/stat/epsg-5514/1.zip` (253 MB,
+rebuilt daily), layer `OBCE_P` (6,258). **The state file has no borough layer.** Boroughs come
+from each split city's own export, `…/shp/obec/epsg-5514/<municipality code>.zip`, layer
+`MOMC_P`. S-JTSK / Krovak East North (EPSG:5514), names in Windows-1250; turned into WGS84 by
+`ogr2ogr`. Only the layers needed are read, by HTTP range requests: 39 MB of the state zip and
+under 1 MB a city; the first run took about 5 minutes on ČÚZK's slow server. The join is by
+code: the census's `uzemi_kod` is `OBCE_P.KOD` at level 43 and `MOMC_P.KOD` at level 44, for all
+142 boroughs, and every scored area found a boundary. RÚIAN has 6,392 such boundaries, the
+census 6,388: the 4 extra are the military areas (Libavá, Hradiště, Boletice, Březina). A
+borough whose name doesn't say its city is written with it: "Poruba (Ostrava)". Not looked
+into: `ogr2ogr` warns of "several coordinate operations" for S-JTSK to WGS84 (neighbouring
+zones come from one layer, so their borders move together).
+
+**Addresses: RÚIAN's address points, the national register, adopted.**
+`https://vdp.cuzk.gov.cz/vymenny_format/csv/<last day of the month before>_OB_ADR_csv.zip`
+(ČÚZK; CC BY 4.0, as read in the dataset's geoportal metadata record
+`CZ-00025712-CUZK_SERIES-MD_RUIAN-CSV-ADR-OB`). The file of 2026-11-30: 63.4 MB, 6,258 CSV files,
+one per municipality, 3,024,881 rows; semicolons, Windows-1250, positions in S-JTSK (its
+`Souřadnice Y` and `X` are positive westings and southings: EPSG:5514's easting is −Y and its
+northing −X). The server is slow: the 63 MB took 10 minutes. `pipeline/scripts/make_ruian_csv.py`
+makes it into the one WGS84 CSV the pipeline reads (`cz/ruian-addresses.csv`, 163 MB, in 3 min
+42 s), **2,617,781 rows**, read with the `csv` schema (the `openaddresses` one title-cases every
+street: "Na PříKopě"). **The number is the one people write after the street.** A Czech building
+has a číslo popisné (the building's number in its part of the municipality, "1896") and, in
+towns that use them, a číslo orientační (its number on the street, "46", sometimes with a
+letter). The full form is "Vinohradská 1896/46"; people write "Vinohradská 46". The file's
+`NUMBER` is the orientation number where the address has one (536,737 rows), else the building's
+(2,081,044); the building's number is kept beside it in `CP`. 1,148,755 rows have no street and
+use their part of the municipality as the street, as Czech addresses do ("Lhota 12"). **Left
+out:** 406,765 addresses with a registration number ("č.ev.": weekend cottages and garden huts,
+13% of the register), which are numbered apart from the houses, so "12" and "ev. 12" in one
+village would be two buildings with one number; and 335 addresses with no position. **Held out
+of the index for the search answer key**, by municipality code: Písek (549240, a town; 4,506
+addresses on 263 streets) and Kunžak (546615, rural: a village with streets and hamlets without,
+"Mosty 20"; 742 addresses): 5,248 points held out, 2,612,533 indexed.
+
+**Postcodes: from the address register.** The PSČ, five digits written "110 00", before the
+town ("Vinohradská 46, 120 00 Praha 2"). Each is put at the middle of its addresses in the
+register, the held-out municipalities' too: 2,677 codes. The pattern is `\d{3}\s?\d{2}`, so
+"110 00" and "11000" are both read. A cross-check only: GeoNames' `CZ.zip` (213 kB, 15,507 rows)
+has 2,694 distinct codes.
+
+**Timetables: the Oběhy project's conversions of the national register, and five systems' own
+feeds, adopted.** Czechia has no official national GTFS. The Ministry of Transport's national
+timetable register (CIS JŘ) is open (`https://portal.cisjr.cz/pub/`, no login) in its own
+formats (JDF for buses, XML for rail, NeTEx). The Oběhy project converts it to GTFS daily
+(`https://motis.obehy.cz/get-feeds/`): `cz-czptt-gtfs.zip` (every train; 93 MB, 43 agencies,
+among them cross-border ŽSR, ÖBB, DB and PKP Intercity) and `cz-jdf-filtered-gtfs.zip` (the
+register's buses, trolleybuses and trams; 26 MB, 215 agencies; "filtered" means the systems that
+publish their own feed are taken out). **Licence: obehy.cz states none of its own**; CC0-1.0 as
+Transitous catalogues the two feeds (`feeds/cz.json`, read 2026-12-08). The systems left out of
+the bus file are read from their publishers: Prague and Central Bohemia (PID,
+`https://data.pid.cz/PID_GTFS.zip`, 53.5 MB; "CC BY" on `pid.cz/o-systemu/opendata`, no version
+given); South Moravia and Brno (IDS JMK, 9.0 MB, from data.brno.cz, whose licence field says
+CC BY); the Zlín region (IDZK, `https://dataportal-files.bileto.net/id-zk-all.zip`, a year of
+dates; no licence stated); and Olomouc's (DPMO, `mdb-1901`) and Plzeň's (PMDP, `tld-7926`) city
+transport from the Mobility Database's mirror (licence not stated in its catalogue; Plzeň's own
+URL answers 500). FlixBus publishes no Czech file (`gtfs_generic_cz.zip` answers 403), so its
+Europe-wide feed is read, as coaches. Built for Tuesday 2026-12-15: **338,714 connections**
+arriving 07:00 to 09:00 (bus 267,391, tram 47,360, rail 17,269, metro 5,723, coach 915, ferry
+32, other 24), 61,205 stops, 26,939 trips. Modes: bus, coach, "Train, metro & tram", any public
+transport.
+
+| Feed | Connections |
+|---|---|
+| `czptt` (all trains) | 10,190 (rail 10,108, replacement bus 82) |
+| `jdf` (the bus register, filtered) | 127,621 (bus 120,414, tram 6,342, coach 865) |
+| `pid` (Prague and Central Bohemia) | 130,313 (bus 93,082, tram 26,069, metro 5,723, rail 5,383, ferry 32, other 24) |
+| `idsjmk` (South Moravia, Brno) | 43,047 (bus 31,285, tram 10,693, rail 1,069) |
+| `idzk` (Zlín region) | 14,183 (bus 13,474, rail 709) |
+| `mdb-1901` (Olomouc) | 3,559 (bus 2,219, tram 1,340) |
+| `tld-7926` (Plzeň) | 9,751 (bus 6,835, tram 2,916) |
+| `flix-eu` | 50 (coach) |
+
+The rail figure was checked against the feed: CZPTT has 9,687 train trips running on 15
+December (8,767 regional, 817 fast and long-distance), a full national day, and about one
+connection a trip falls in the window, against 1.9 for buses. **Trains are in twice where an
+integrated system carries them:** PID, IDS JMK and IDZK hold 7,161 rail connections that the
+national train feed also has. A feed can't drop one kind of vehicle, so they stay: more
+connections, no different journey (the same as Spain's Catalan trains). Buses are not repeated:
+the filtered bus file has no PID, IDS JMK, IDZK, Olomouc or Plzeň operators (agency names
+searched; one Prague route, the airport's line 120, is in it). **Rebuild the timetable after
+mid-December.** The Czech timetable year changes on 13 December 2026. Bus trips in the filtered
+file fall from 75,214 on 8 December to 68,179 on 15 December, so some operators' new timetables
+were not yet registered, and the Oběhy feeds end on 19 or 20 December. **Not used:** the
+Mobility Database's copies of PID (`mdb-767`, `mdb-860`) and IDS JMK (`mdb-2155`), read from
+their publishers instead; `mdb-2904`, an old copy of the bus register (dead link, 404);
+**`mdb-1078`, Entur's feed of all Norway**, which the catalogue files under CZ with a box that
+reaches Czechia (570 MB, 0 connections; now skipped); Oběhy's unfiltered `cz-jdf-gtfs.zip`
+(357 MB; it would repeat the integrated systems); the community copy of IDZK that Transitous
+lists (`hoermalmeister.github.io/gtfs-rehost/idzk`), which is cut to the coming week and gave 0
+connections for a date a week ahead; Liberec (`dpmlj.cz/gtfs.zip`, 404). **Worth a look, not
+opened:** `www.spojenka.cz/jrdata/jizdnirady-gtfs.zip` (84 MB, answers 200), which the
+gtfs-rehost licence file names as CIS JŘ's own GTFS: an official file in place of the community
+conversions, if that is what it is.
+
+**OpenStreetMap: Geofabrik's Czech Republic extract.** `europe/czech-republic` (955 MB on
+2026-12-07). Admin levels as counted in the extract and set in the code: 2 is "Česko" (the home
+area), 4 the regions (kraje: "Jihomoravský kraj"; Prague is "Praha"), 5 the districts (okresy:
+"okres Jihlava"; in Prague "obvod Praha 2"), 8 the municipalities (obce). Levels 6 and 7 (ORP
+and POÚ, the administrative catchments of bigger towns) are left out: nobody writes them in an
+address. Level 9 is the boroughs, not read. The district is shown after a place name ("Telč,
+okres Jihlava"), as Czechs write it: town names repeat a lot. `country_names`: "Czechia",
+"Czech Republic", "Česko", "Cesko", "Česká republika", "CZ". Road profile `cz` (km/h: motorways
+130, open roads 90, built-up 50; implied limits `cz:urban` 50, `cz:rural` 90, `cz:trunk` 110,
+`cz:motorway` 130, `cz:living_street` 20). The law's 110 on a motorway or expressway inside a
+town is read only where it is tagged. Whether the extract uses the `CZ:` tags was not counted.
+Language `cs` (`LANGUAGES` in `app/src/geocode.ts`, `LANGUAGE_GENERIC` in `find.py`): the number
+comes after the street, and **of a number written "1896/46" the second, the number on the
+street, is the address**. Street words the entry knows: `ulice`, `třída`, `náměstí`, `nábřeží`.
+Counted over the register's 91,096 distinct streets: most carry no such word at all (an
+adjective or a genitive: "Vinohradská", "Boženy Němcové"); "náměstí" starts 471 and ends 838;
+the commonest first words are prepositions (Na 5,314, U 4,938, K 2,177, Pod 2,161, V 1,822, Za
+1,235, Nad 1,060, Ke 913: "Na Příkopě"). **Not in the entry:** the register's own abbreviations
+("nám." starts 338 streets and ends 254, "tř." 60), and streets that start with a date ("5.
+května" 151 streets, "1. máje" 128, "28. října" 100). Basemap to z13, one file.
+
+**Homes: Sreality on our own map, to rent and to buy, and Sreality's box links as well; no link
+carries a drawn area.** The ladder, as tried on 2026-12-08:
+- **1 API:** none found (not searched beyond the portals).
+- **2 Scraped: Sreality.cz, shipped** (Seznam's portal, the country's main one;
+  `listings/hah_listings/adapters/sreality.py`, listings 0.10.0, deployed; `listings.channels`
+  rent and buy; the only source for `cz`). The search API behind its own website:
+  `GET https://www.sreality.cz/api/v1/estates/search?category_main_cb=1,2&category_type_cb=<1 sale|2 rent>&limit=300&offset=0&lat_min=…&lat_max=…&lon_min=…&lon_max=…`,
+  no key and no cookie. (The older `…/api/cs/v2/estates` answers 404.) **A box, not a polygon:**
+  the drawn area's box is asked for and homes outside the area are dropped by the adapter. Each
+  home has its own coordinates, and `locality.inaccuracy_type` says how they were made: the
+  home's own (`address`, `gps`), a point on its street (`street`: kept, and said in
+  `extra.placedBy`), or the middle of a quarter or ward, which is left out. Of 420 homes recorded
+  for Brno: address 206, gps 75, street 133, quarter or ward 6, so **414 of 420 kept, 98.6%**.
+  One cell of central Brno holds 182 rentals and 495 homes for sale. A lookup is one request of
+  up to 300 homes and a second page for a busier cell (600 homes a lookup; 300 lookups a day).
+  Price and layout filters go upstream (`price_from`, `price_to`, `category_sub_cb`; confirmed
+  by a request). Czech flats are named by their rooms ("2+kk", "2+1"): `beds` is the rooms less
+  one. Prices in koruna, rents per month. No date, bathrooms or year built in the answer. Probed
+  from the Mac with 6 requests (4 searches, all 200; 2 checks of a home's page), no refusal. A
+  403, a 429 or an answer that isn't JSON pauses the source: no transports, no getting round a
+  refusal. A home's link is built from the result's own words
+  (`/detail/<prodej|pronajem>/<byt|dum>/<layout>/<town>-<quarter>-<street>/<id>`); the built
+  links matched the site's own for 24 of 24 homes. Photos come from `d18-a.sdn.cz` (in the
+  app's Content-Security-Policy; a photo on any other host is left out). **Sreality's terms
+  were not read**; the rung 2 standing decision.
+- **3 Area links:** none (`portals=[]`). No Czech portal was found to take a drawn area in a
+  link: Sreality's page data has a box and a radius only; Bezrealitky and Reality.iDNES below.
+  Not tested in a browser.
+- **4 Rough links: Sreality's search page by box, shipped** (`home_links`, four templates):
+  `https://www.sreality.cz/hledani/<pronajem|prodej>/<byty|domy>?lat-min={south}&lat-max={north}&lon-min={west}&lon-max={east}`.
+  Each was checked with one request for a box over central Brno (49.18 to 49.21, 16.59 to
+  16.63): 278 flats to rent, 605 flats and 7 houses for sale, 1 house to rent, every listing
+  embedded in the page inside the box. **The parameters take hyphens here** (underscores in the
+  API): with `lat_min=` the page ignores the box and shows the whole country. Whether the page
+  opens as a map or a list was not seen (no browser).
+- **Others:** Bezrealitky.cz (owner-direct listings) answered one request (200); its pages carry
+  listings with coordinates, but areas are OpenStreetMap relation ids, not boxes, and whether its
+  GraphQL API takes a boundary is unverified. Reality.iDNES.cz answered one request (200, 29
+  listings in the HTML); it has a radius parameter, and no box or map parameter was found.
+  Neither is used.
+
 ---
 
 ## Playbook: sources for a new geography
@@ -3194,3 +3435,4 @@ What each region has today:
 | se | none open to us: Booli's API needs a registered caller id; HomeQ's documented API gives keys to landlords only | **renting: HomeQ's own search** by the drawn area's box (listings 0.9.0; `listings.channels` is rent only). Buying: not built: Hemnet and Booli refused plain requests (403, Cloudflare); needs Andrew's yes (not yet asked) | none found: no Swedish portal was seen to take a drawn shape (Hemnet and Booli could not be read) | the fallback if the service fails, with a HomeQ box link for renting (read in the page's code, not opened in a browser). **Buying has nothing verified** |
 | isl | none found: HMS publishes sales and leases, not homes on the market | not built: Igloo's own search JSON takes a box and answers plain requests (a later job, renting only). Buying: fasteignir.visir.is answers by postcode list only, with no coordinates; mbl.is: Cloudflare challenge | none: no Icelandic portal takes a polygon | **what buying ships with** (no link takes a box or a point). Renting has a rough link: **Igloo** by box (`myigloo.is/listings?sw_lat=…`; a box round Akureyri returned 13 homes, all inside; 2026-12-08) |
 | lu | none found | not built: athome.lu's `/srp/` pages carry the results as JSON and answer plain requests (a later job); immotop.lu: captcha (403) | **athome.lu** (`geopolygon`, JSON `{"polygon": [[lat, lon], …]}`, latitude first; a 100-point ring, 2,784 characters, came back whole; 200 and 300 points returned an empty page, so the app keeps to about 85; 2026-12-08) | no listings service to fail; no rough links set |
+| cz | none found | **Sreality's own search API** by the drawn area's box, for renting and buying (listings 0.10.0; up to two requests of 300 homes a lookup; homes outside the area dropped; 98.6% of homes have a usable point). Bezrealitky and Reality.iDNES take no box and are not used | none found: no Czech portal link carries a drawn area (not tested in a browser) | the fallback if the service fails, with Sreality box links for flats and houses, to rent and for sale (central Brno: 278, 1, 605 and 7 homes, every one in the page inside the box; 2026-12-08) |

@@ -56,7 +56,10 @@ AREA = [
 ]
 BBOX = [-5.5, 41.11, 9.88, 51.34]
 
-OSM_FR = geofabrik("europe/france")
+# openstreetmap.fr's copy of the France extract (Geofabrik slowed to 50 kB/s on 2026-12-08, as it
+# did for the Netherlands): the same data, cut on its own day
+OSM_FR = Source(key="osm/france-latest.osm.pbf", url="https://download.openstreetmap.fr/extracts/europe/france-latest.osm.pbf",
+                licence="ODbL 1.0", attribution="© OpenStreetMap contributors")
 
 LICENCE_OUVERTE = "Licence Ouverte / Open Licence 2.0 (Etalab)"
 
