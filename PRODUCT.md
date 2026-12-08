@@ -107,7 +107,11 @@ through the area's portal link.
   **Czechia** (`/cz`: the site's own index per municipality and city borough; every RÚIAN
   address; homes on the site's map from Sreality); **Denmark** (`/dk`: the site's own index of
   work and education per parish from Statistics Denmark; every DAR address; homes for sale on the
-  site's map from Boligsiden, rentals from BoligPortal, Boligsiden links that carry the drawn area). **Ontario** (`/ca/on`), the first Canadian
+  site's map from Boligsiden, rentals from BoligPortal, Boligsiden links that carry the drawn area);
+  **Germany** (`/de`: the Robert Koch Institute's GISD per municipality, as published, one value
+  for a whole city; the official house coordinates of fifteen Länder, OpenStreetMap's in Bavaria;
+  homes to rent and buy on the site's map from ImmoScout24, and ImmoScout24 links that carry the
+  drawn area). **Ontario** (`/ca/on`), the first Canadian
   province (Canada goes province by province, as the USA goes by state): Statistics Canada's
   Canadian Index of Multiple Deprivation 2021 per dissemination area (its four dimensions), with
   income, education and employment from the 2021 census, every address from the
