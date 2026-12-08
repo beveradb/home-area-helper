@@ -152,6 +152,109 @@ captured, and the Great Britain and Netherlands figures above say nothing about 
 Capture TravelTime references through the backend when the month turns (ask Andrew first) and
 record a baseline here before tuning anything.
 
+## Australia (unmeasured)
+
+Built 2026-12-08. **Driving and public transport are unmeasured.** There are no reference
+isochrones: the TravelTime key's month is spent (100 hits a month), so nothing was captured,
+and the Great Britain and Netherlands figures above say nothing about this region.
+
+- Australia (`au`) uses the `au` road profile (`pipeline/hah/roads/profiles.py`): km/h defaults
+  of 110 on motorways, 100 on open roads and 50 in town, and the implied limits `au:urban` (50),
+  `au:rural` (100), `au:motorway` (110) and `au:school` (40). Western Australia's and the
+  Northern Territory's rural default is 110, which one profile can't hold, so untagged rural
+  roads there are a little slow. No tuning file.
+- The timetable areas (39 feeds with dates, 813,635 connections for Tuesday 2026-12-15, each
+  feed read on its own clock) have no reference to compare with, and no count of the feeds
+  against the build was made. Hobart and Canberra have no bus timetables, so their public
+  transport areas are short: Hobart's has SkyBus alone (14 connections), Canberra's the light
+  rail (560).
+- Melbourne's suburban trains are filed as metro (GTFS route type 400), which puts them in the
+  timetables' `local` layer (top speed 18 m/s as the crow flies). Whether an express hop faster
+  than that is missed has not been checked.
+- Walking and cycling use the same speeds as GB.
+
+Capture TravelTime references through the backend when the month turns (ask Andrew first) and
+record a baseline here before tuning anything.
+
+## Finland (unmeasured)
+
+Built 2026-12-08. **Driving and public transport are unmeasured.** There are no reference
+isochrones: the TravelTime key's month is spent (100 hits a month), so nothing was captured,
+and the Great Britain and Netherlands figures above say nothing about this region.
+
+- Finland (`fi`) uses the `fi` road profile (`pipeline/hah/roads/profiles.py`): km/h defaults
+  of 50 in town and 80 outside (trunk 90, secondary 70, tertiary 60), and 100 on motorways,
+  with the implied limits `fi:urban` (50), `fi:rural` (80), `fi:trunk` (100) and `fi:motorway`
+  (100). Motorways are signed 120 in summer and 100 in winter: the profile holds the winter
+  figure, as the timetables are December's, so untagged motorways are slow in summer. No
+  tuning file.
+- The timetable areas (Fintraffic's national feed, 262,154 connections for Tuesday 2026-12-15)
+  have no reference to compare with. The only checks so far are counts: the trains in the
+  window, 208 against 213 in Digitraffic's own passenger feed for the same day, and repeats,
+  85 of the 59,351 trips running that day being exact copies of another. Express coaches ride
+  as buses.
+- Walking and cycling use the same speeds as GB.
+
+Capture TravelTime references through the backend when the month turns (ask Andrew first) and
+record a baseline here before tuning anything.
+
+## Sweden, Iceland and Luxembourg (unmeasured)
+
+All three built 2026-12-08. **Driving and public transport are unmeasured in all three.** There
+are no reference isochrones: the TravelTime key's month is spent (100 hits a month), so nothing
+was captured, and the Great Britain and Netherlands figures above say nothing about these
+regions.
+
+- Sweden (`se`) uses the `se` road profile (`pipeline/hah/roads/profiles.py`): km/h defaults of
+  110 on motorways and 50 in town, and outside towns by class (trunk 90, primary 80, secondary
+  70, tertiary 60), where the law's base speed is 70; implied limits `se:urban` (50), `se:rural`
+  (70), `se:trunk` (90) and `se:motorway` (110). No tuning file.
+- Iceland (`isl`) uses the `is` profile: 90 on open roads (trunk 90, primary 85, secondary 75,
+  tertiary 65), 50 in town, no motorways; implied limits `is:urban` (50) and `is:rural` (90).
+  The law says 80 on gravel, and driving takes no account of a road's surface, so gravel roads
+  are a little fast. No tuning file.
+- Luxembourg (`lu`) uses the `lu` profile: motorways 130, open roads 90, built-up 50; implied
+  limits `lu:urban` (50), `lu:rural` (90) and `lu:motorway` (130). Motorways are 110 in the wet,
+  which is not read. Roads stop just past the border (one extract), so a drive in from Trier,
+  Arlon or Thionville can't be worked out. No tuning file.
+- The timetable areas (GTFS Sverige 2, 412,380 connections; Strætó's feed, 12,087, all bus;
+  Luxembourg's national feed, 52,304; all for Tuesday 2026-12-15) have no reference to compare
+  with. The only checks so far are counts against the feeds: Sweden's 5,581 rail connections in
+  the window against 6,369 rail departures; Iceland's 525 trips against 554 starting between
+  05:00 and 08:59; Luxembourg's 883 rail connections against 1,504 rail stop times arriving
+  between 06:00 and 09:00. Express coaches ride as buses in Sweden; Iceland and Luxembourg have
+  no coach timetables.
+- Walking and cycling use the same speeds as GB.
+
+Capture TravelTime references through the backend when the month turns (ask Andrew first) and
+record a baseline here before tuning anything.
+
+## Czechia (unmeasured)
+
+Built 2026-12-08. **Driving and public transport are unmeasured.** There are no reference
+isochrones: the TravelTime key's month is spent (100 hits a month), so nothing was captured, and
+the Great Britain and Netherlands figures above say nothing about this region.
+
+- Czechia (`cz`) uses the `cz` road profile (`pipeline/hah/roads/profiles.py`): motorways 130,
+  open roads 90, built-up 50; implied limits `cz:urban` (50), `cz:rural` (90), `cz:trunk` (110),
+  `cz:motorway` (130) and `cz:living_street` (20). The law's 110 on a motorway or expressway
+  inside a town is read only where it is tagged. Whether Czech roads carry the `CZ:` tags was
+  not counted. No tuning file.
+- The timetable area (eight feeds, 338,714 connections for Tuesday 2026-12-15) has no reference
+  to compare with. The only checks so far are counts against the feeds: 10,108 rail connections
+  from the national train feed in the window, against its 9,687 train trips running that day
+  (about one connection a trip, where buses have 1.9); and the agency names of the filtered bus
+  file, which has none of the five systems read from their own feeds. Known and left in: 7,161
+  rail connections of PID, IDS JMK and IDZK are in twice, which changes no journey. **The service
+  date is two days into a new timetable year:** the year changes on 13 December, and some
+  operators' new timetables were not yet registered when the feeds were read (bus trips in the
+  filtered file fall from 75,214 on 8 December to 68,179 on 15 December), so rebuild after
+  mid-December before measuring.
+- Walking and cycling use the same speeds as GB.
+
+Capture TravelTime references through the backend when the month turns (ask Andrew first) and
+record a baseline here before tuning anything.
+
 ## Place search
 
 Scored against real queries with answers from outside the index (`app/corpus/search/`,
@@ -519,6 +622,163 @@ builds' own postcodes, so they test the search, not the points.
 Not scored: Brussels, where a street is in the index in French, in Dutch and under
 OpenStreetMap's bilingual name (neither held-out municipality is bilingual), and the 134,186
 Walloon register rows without a position.
+
+### 2026-12-08: Australia's first build, and a fix for every region
+
+Australia (`au`) on a key of 552 cases (`app/corpus/search/au.jsonl`): 300 G-NAF addresses from
+the two postcodes held out of its index (7250, Launceston, and 2671, West Wyalong), written
+three ways, 200 places from GeoNames (90 towns, 110 villages) and 52 postcodes. Scored against
+the local build of 2026-12-08.
+
+| Local build of 2026-12-08 | Australia, first result right |
+|---|---|
+| Address in full, "6 Bayne Place, Prospect Vale 7250, Australia" (100) | 87% |
+| A letter's "51 Newlands Street, Trevallyn" (95) | 83% |
+| Typed "8 currawong place riverside" (105) | 83% |
+| Towns, bare (90) | 98% |
+| Villages, bare (110) | 98% |
+| Postcodes (52) | 100% |
+| **All (552)** | **91%** |
+
+Floors (`app/corpus/search/thresholds.json`): 87% overall (address in full 80%, a letter's 78%,
+typed 78%, towns 94%, villages 94%, postcodes 98%).
+
+**The address scores are over what OpenStreetMap has in the two held-out postcodes.** Elsewhere
+the index has G-NAF's 10,522,388 points; in 7250 and 2671 only OpenStreetMap's addresses are in
+it. So these figures say how well an address is found where only OpenStreetMap has it, not
+where G-NAF is indexed, which this key can't measure. A miss is typically the street found
+without the number ("Wargin Road: no number 305 on our map"). The postcode cases are the
+build's own postcodes (the middle of each one's G-NAF addresses), so they test the search, not
+the points.
+
+**A fix this build found, applied to every region.** A city mapped in OpenStreetMap both as a
+point and as its whole outline kept the outline's middle: Greater Sydney's is 40 km west of the
+centre and carried the larger population, so "Sydney" went there. The point now wins
+(`_PlaceHandler` in `pipeline/hah/geocode.py`).
+
+Not scored: addresses where G-NAF is indexed, unit and flat numbers ("3/12 King Street": the
+index holds one point per number per street), and lot-only addresses, which are left out of the
+address file.
+
+### 2026-12-08: Finland's first build
+
+Finland (`fi`) on a key of 260 cases (`app/corpus/search/fi.jsonl`): 200 places from GeoNames (81
+towns, 119 villages) and 60 of the built postcodes. Scored against the local build of
+2026-12-08.
+
+| Local build of 2026-12-08 | Finland, first result right |
+|---|---|
+| Towns, bare (81) | 99% |
+| Villages, bare (119) | 95% |
+| Postcodes (60) | 100% |
+| **All (260)** | **97%** |
+
+Floors (`app/corpus/search/thresholds.json`): 94% overall (towns 95%, villages 91%, postcodes
+98%).
+
+**Addresses are not scored: nothing is held out.** Every address in the index comes from
+OpenStreetMap, because the national register (Syke's Ryhti building addresses) needs a
+converter first (`DATA-SOURCES.md`, Finland). The postcode cases are the build's own postcodes
+(a point inside each Paavo postcode area), so they test the search, not the points.
+
+The seven misses are one town and six villages: a name that other places share ("Pyhäjärvi"
+gives a municipality of that name 379 km from the key's point, "Myllymäki" a station 259 km
+away, "Längelmäki" a village 137 km away), a first result further off than the key allows
+("Virolahti" 5 km, "Ullava" 15 km), and two with no result at all ("Broby", "Kuhmalahden
+Kirkonkylä").
+
+**Known gap: Swedish names of Finnish places.** "Helsingfors" and "Åbo" do not find Helsinki
+and Turku, because only `name`, `name:en` and a few other name tags are indexed. The scorecard
+does not measure it.
+
+Not scored: addresses, Swedish names of places and streets, and Åland's places (GeoNames files
+them under `AX`, not `FI`, so none is in the key).
+
+### 2026-12-08: Sweden's, Iceland's and Luxembourg's first builds
+
+Sweden (`se`) on a key of 260 cases (`app/corpus/search/se.jsonl`): 200 places from GeoNames (87
+towns, 113 villages) and 60 of the built postcodes. Iceland (`isl`) on 359 cases
+(`app/corpus/search/isl.jsonl`): 300 addresses from the two municipalities held out of its index
+(Akranes and Dalabyggð), written three ways, 50 GeoNames places and its 9 postcode cases.
+Luxembourg (`lu`) on 420 cases (`app/corpus/search/lu.jsonl`): 300 addresses from its two
+held-out communes (Ettelbruck and Wincrange), written three ways, 60 GeoNames places and 60
+postcodes. Scored against the local builds of 2026-12-08.
+
+| Local builds of 2026-12-08 | Sweden, first result right | Iceland, first result right | Luxembourg, first result right |
+|---|---|---|---|
+| Address in full, "Kalmansvöllum 5, 300 Akranes, Iceland" (none; 97; 100) | not scored | 75% | 87% |
+| A letter's "31 Rue de Warken, Ettelbruck" (none; 101; 95) | not scored | 78% | 94% |
+| Typed "espigrund 4 akranes" (none; 102; 105) | not scored | 79% | 92% |
+| Towns, bare (87; 10; 7) | 100% | 100% | 100% |
+| Villages, bare (113; 40; 53) | 93% | 100% | 100% |
+| Postcodes (60; 9; 60) | 100% | 100% | 100% |
+| **All (260; 359; 420)** | **97%** | **81%** | **94%** |
+
+Floors (`app/corpus/search/thresholds.json`): Sweden 94% overall (towns 96%, villages 90%,
+postcodes 98%); Iceland 77% (address in full 70%, a letter's 73%, typed 74%, towns 90%, villages
+95%, postcodes 98%); Luxembourg 90% (address in full 83%, a letter's 90%, typed 88%, villages
+95%, postcodes 98%; no floor for its 7 towns).
+
+**Sweden's addresses are not scored: no independent address key exists.** The national register
+(Lantmäteriet's Belägenhetsadress) needs an account and a legal review, so every address in the
+index comes from OpenStreetMap alone and there is nothing outside it to hold out. OpenStreetMap
+has a house number for about 27% of Sweden's addresses (the total is an estimate), so most
+street-and-number searches can at best find the street. The postcode cases are the build's own
+postcodes, so they test the search, not the points: GeoNames puts a code at its town's point
+(18,887 codes at 1,613 points).
+
+**Iceland's address scores are over what OpenStreetMap has in the two held-out municipalities.**
+Elsewhere the index has the register's addresses in both case forms of the street ("Laugavegur
+26" and "Laugavegi 26"); in Akranes and Dalabyggð only OpenStreetMap's addresses are in it, and
+OpenStreetMap's streets have the nominative alone. The key writes its addresses from the
+register's rows, the dative ones among them ("Kalmansvöllum 5"). So these figures say how well
+an address is found where only OpenStreetMap has it, not where the register is indexed, which
+this key can't measure. 267 of the 300 addresses are in Akranes and 33 in Búðardalur
+(Dalabyggð). The 9 postcode cases are the build's own postcodes.
+
+**Luxembourg's address scores are likewise over OpenStreetMap's addresses** in Ettelbruck and
+Wincrange (OpenStreetMap has about 96% as many house numbers as the register countrywide).
+Wincrange's streets are Luxembourgish ("Duärrefstrooss", "Am Dueref"), which the `fr` language
+entry does not recognise as streets. The postcode cases are the build's own postcodes, 53 as
+the four digits and 7 with the country's letter ("L3512"), so they test the search, not the
+points.
+
+Not scored: Icelandic addresses where the register is indexed, and places with a name and no
+number in Iceland (24,278 register rows left out of the address file).
+
+### 2026-12-08: Czechia's first build
+
+Czechia (`cz`) on a key of 559 cases (`app/corpus/search/cz.jsonl`): 300 addresses from the two
+municipalities held out of its index (Písek, 258, and Kunžak, 42), written three ways, 200
+places from GeoNames (103 towns, 97 villages) and 59 of the built postcodes. Scored against the
+local build of 2026-12-08.
+
+| Local build of 2026-12-08 | Czechia, first result right |
+|---|---|
+| Address in full, "V Oudolí 2684, 397 01 Písek, Czechia" (98) | 95% |
+| A letter's "Novodvorská 154, Písek" (101) | 92% |
+| Typed "dobrovského 26 písek" (101) | 96% |
+| Towns, bare (103) | 100% |
+| Villages, bare (97) | 96% |
+| Postcodes (59) | 100% |
+| **All (559)** | **96%** |
+
+Floors (`app/corpus/search/thresholds.json`): 93% overall (address in full 91%, a letter's 88%,
+typed 92%, towns 96%, villages 92%, postcodes 98%).
+
+**The address scores are over what the index holds without the register** in Písek and Kunžak:
+elsewhere it has RÚIAN's address points; there it has only what OpenStreetMap holds. A case is
+right when the first result is within 0.3 km of the register's point. How many of the two
+municipalities' 5,248 register addresses OpenStreetMap has was not counted, so these figures
+say how well an address is found where the register is not indexed, not where it is. The key
+writes its addresses as the register does, so it has a few streets the register abbreviates
+("Alšovo nám. 7, Písek", 9 cases) and one that starts with a date ("17. listopadu 1702, Písek"),
+neither of which the `cs` language entry has a rule for. The postcode cases are the build's own
+postcodes, so they test the search, not the points.
+
+Not scored: the full Czech form of a number ("Vinohradská 1896/46": no case has one),
+addresses where the register is indexed, and the 406,765 cottage addresses with a registration
+number, which are not in the address file.
 
 ### 2026-12-08: the other US states' first builds
 

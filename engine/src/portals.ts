@@ -12,7 +12,7 @@ import { ringArea } from "./contour";
 import { simplifyRing } from "./simplify";
 import { effective, sourceParams, withLegacy } from "./homeFilters";
 
-export type PortalId = "zoopla" | "rightmove" | "onthemarket" | "funda" | "finn" | "immoweb" | "fotocasa";
+export type PortalId = "zoopla" | "rightmove" | "onthemarket" | "funda" | "finn" | "immoweb" | "fotocasa" | "athome";
 
 export interface PropertyPrefs {
   channel: "buy" | "rent";
@@ -36,10 +36,10 @@ export interface PropertyPrefs {
 // (FINN's area is written out point by point, about 17 characters each; its budget is in the same
 // measure as the others, the escaped polyline, at about 6 characters a point. A 300-point ring,
 // 5,159 characters, came back whole on 2026-12-08: the budget is about 250 points)
-export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500, funda: 1450, finn: 1500, immoweb: 2200, fotocasa: 1500 };
+export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500, funda: 1450, finn: 1500, immoweb: 2200, fotocasa: 1500, athome: 520 };
 export const MAX_PARTS = 8;
 /** Portals that respect keyhole holes; others search the whole outer ring. */
-export const HONOURS_HOLES: Record<PortalId, boolean> = { zoopla: true, rightmove: false, onthemarket: true, funda: false, finn: false, immoweb: false, fotocasa: false };
+export const HONOURS_HOLES: Record<PortalId, boolean> = { zoopla: true, rightmove: false, onthemarket: true, funda: false, finn: false, immoweb: false, fotocasa: false, athome: false };
 
 export interface PortalLink {
   portal: PortalId;
@@ -145,6 +145,17 @@ export function immowebUrl(enc: string, p: PropertyPrefs): string {
     `https://www.immoweb.be/en/search/house-and-apartment/${p.channel === "buy" ? "for-sale" : "for-rent"}?` +
     qs({ countries: "BE", geoSearchAreas: enc, minPrice: p.minPrice, maxPrice: p.maxPrice, minBedroomCount: p.minBeds, page: 1, orderBy: "relevance" })
   );
+}
+
+/**
+ * athome.lu (Luxembourg): `geopolygon` is JSON, `{"polygon": [[lat, lon], …]}`, the ring closed
+ * (fetched 2026-12-08: a 100-point ring, a 2,784 character link, returned rentals all inside it;
+ * rings of 200 and 300 points returned an empty page, not an error, so the budget keeps a ring to
+ * about 85 points). Four decimals (about 10 m). Holes: untested, so not relied on.
+ */
+export function athomeUrl(_enc: string, p: PropertyPrefs, ring: Position[]): string {
+  const polygon = ring.map(([lon, lat]) => [Number(lat.toFixed(4)), Number(lon.toFixed(4))]);
+  return `https://www.athome.lu/en/srp/?tr=${p.channel === "buy" ? "buy" : "rent"}&geopolygon=${encodeURIComponent(JSON.stringify({ polygon }))}`;
 }
 
 const FOTOCASA_DIGITS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-";
@@ -255,6 +266,7 @@ const BUILDERS: Record<PortalId, (enc: string, p: PropertyPrefs, ring: Position[
   finn: finnUrl,
   immoweb: immowebUrl,
   fotocasa: fotocasaUrl,
+  athome: athomeUrl,
 };
 
 /** Links for one polygon of a result (one area), one per portal that can take it. */

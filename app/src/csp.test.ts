@@ -27,10 +27,12 @@ test("the Content-Security-Policy allows exactly what the app needs", () => {
     // Funda's (the Netherlands: cloud.funda.nl/tiara-media/…), homes.co.nz's (New Zealand: one bucket
     // on a host it shares with the rest of Amazon S3, so the bucket's path is named, not the whole host),
     // view.com.au's (Australia: the site's own host, so only its listing-images folder), Oikotie's
-    // (Finland) and HomeQ's (Sweden)
+    // (Finland), HomeQ's (Sweden), Bien'ici's (France) and Sreality's (Czechia: one host of Seznam's
+    // image network, the only one its listing photos came from)
     "img-src": [
       "'self'", "data:", "blob:", "https://ssl.cdn-redfin.com", "https://*.rdcpix.com", "https://cloud.funda.nl", "https://s3-ap-southeast-2.amazonaws.com/homes-listing-images/",
       "https://view.com.au/viewstatic/images/", "https://cdn.asunnot.oikotie.fi", "https://media.homeq.se",
+      "https://file.bienici.com", "https://d18-a.sdn.cz",
     ],
     "font-src": ["'self'"],
     "connect-src": ["'self'", "https://data.homearea.info", "https://listings.homearea.info"],

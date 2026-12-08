@@ -1070,3 +1070,386 @@ The income tenth of a statistical sector (10 is the highest):
 - Municipalities by average tenth: lowest Sint-Jans-Molenbeek 1.3, Sint-Gillis 1.4,
   Sint-Joost-ten-Node 1.5, Colfontaine 1.7, Farciennes 1.9; highest Attert 9.3 (Luxembourg
   commuters), Oud-Heverlee 9.2, Keerbergen 9.1.
+
+## Australia (`au`)
+
+The six states, the Northern Territory and the ACT as one region, in a box
+(`[112.9, -43.8, 153.7, -9.1]`; `pipeline/hah/regions/au.py`): the mainland, Tasmania and the
+Torres Strait islands. Lord Howe, Norfolk, Christmas and the Cocos Islands are outside it.
+Kilometres. The region has no single time zone (`timezone=None`).
+
+- **Zones:** 59,295 of the 61,845 Statistical Areas Level 1 of the 2021 Census (ABS, CC BY 4.0;
+  about 400 people each; the rest have too few people, too few of the measures or no score
+  from the ABS, or are in the other territories). Four indicators: `overall` "Economic
+  hardship", homearea.info's own index of six measures from the Census 2021 DataPack (ABS, CC
+  BY 4.0: household income, low incomes, unemployment, schooling, degrees and access to a car),
+  `education` (SEIFA 2021's Index of Education and Occupation, its deciles as published) and
+  `income` (median weekly household income), all three featured, and `employment` (the
+  unemployment rate). Ranked among Australia's SA1s, 10 the least hardship. The index correlates
+  0.90 (Spearman) with SEIFA's IRSAD score, which is not used itself. An SA1 has no name, so
+  each area carries its SA2's.
+- **Roads, places, walkability:** Geofabrik `australia-oceania/australia` (981 MB), speed
+  profile `au` (motorways 110, open roads 100, built-up 50; untuned). Admin levels 2, 4 and 6:
+  the state or territory is shown after a place name, in full. The manifest's country names
+  include the states and territories and their abbreviations, so "12 King Street, Newtown NSW
+  2042" reads as street, suburb, state, postcode.
+- **Addresses:** G-NAF (Geoscape Australia; Open G-NAF End User Licence Agreement), made into
+  one file by `pipeline/scripts/make_gnaf_csv.py`: 10,550,777 rows from 15.1 million principal
+  addresses (one row per number per street; lot-only addresses left out). Postcodes 7250
+  (Launceston) and 2671 (West Wyalong) are held out for the search answer key.
+- **Postcodes:** 2,639 four-digit codes, written after the suburb and state ("Newtown NSW
+  2042"), each at the middle of its addresses in G-NAF.
+- **Timetables:** each state's own feed (39 feeds with dates; licences in `DATA-SOURCES.md`),
+  service date 2026-12-15, each read on its own clock, so "arrive by 09:00" is local time in
+  every state. Modes: bus, coach, "Train, metro & tram", any public transport. Hobart's buses
+  (the feed expired in October) and Canberra's (the feed needs a key) are missing.
+- **Homes:** to rent and for sale on our own map from view.com.au through the listings service
+  (`listings.source` is `viewau`; rents per week; the first 200 homes of a cell), and
+  view.com.au box links (`home_links`). No link carries the drawn area (`DATA-SOURCES.md`,
+  Australia).
+
+### Outputs (`pipeline/out/au`, build of 2026-12-08)
+
+106,853 files, about 1.8 GB on disk with the basemap.
+
+- Zones: `zones.pmtiles` 46.2 MB (59,295 areas, 4 indicators).
+- Roads 511 MB of tiles (694 MB on disk): walk 259 MB (55,317 tiles, 8.5M nodes), cycle 192 MB
+  (18,623 tiles, 6.8M nodes), drive 60 MB (4,482 tiles, 2.1M nodes).
+- Search index 526 MB on disk: 4,323,432 addresses from OpenStreetMap and 10,522,388 G-NAF
+  points on 627,558 street rows (25,793 G-NAF points held out; largest address shard `creek_`
+  1,715 kB), 32,530 place names, 2,639 postcodes, 593 admin areas.
+- Transit 16 MB: 813,635 connections (bus 756,547, tram 33,203, rail 13,628, metro 8,918, ferry
+  861, coach 478), 135,198 stops, 33,013 trips; largest tile 1.93 MB.
+- Walkability 19 MB (25,470,827 cells of 100 m with a score).
+- Basemap: cut to Australia's own outline, in two files by zoom (the manifest's `basemap.more`):
+  `au.pmtiles` to z12 231 MB, `au-z13.pmtiles` 270 MB; 501 MB in all. The box alone was 515 MB
+  at z13, over the 500 MB a file may be.
+
+### Spot checks (2026-12-08)
+
+The mean tenth of an SA2's SA1s, as overall / education / income / employment (10 is the least
+hardship):
+
+- Mosman South (Sydney): 9.6 / 10.0 / 9.1 / 7.1. Toorak (Melbourne): 9.5 / 10.0 / 8.9 / 6.6.
+  Cottesloe (Perth): 9.8 / 10.0 / 9.7 / 6.8.
+- Elizabeth (Adelaide): 1.0 / 1.0 / 1.2 / 1.1. Logan Central (Brisbane): 1.2 / 1.0 / 1.6 / 1.3.
+  Broadmeadows (Melbourne): 1.8 / 2.3 / 2.1 / 1.4. Bridgewater-Gagebrook (Hobart): 1.5 overall.
+- The middle: Penrith 3.2 / 4.0 / 3.6 / 4.3; Launceston 5.2 / 7.7 / 4.5 / 4.4.
+- The caveat shows in the data: Newtown (Sydney) is 6.9 / 9.9 / 8.0 / 6.5. Few cars pulls the
+  inner city's overall figure below its education and income.
+
+## Finland (`fi`)
+
+The mainland and Åland as one region: the country plus 25 km, inside a ring of 46 corners (box
+`[18.93, 59.42, 32.23, 70.46]`; `pipeline/hah/regions/fi.py`). A ring, not a box, because
+Finland's rectangle holds a lot of Sweden, Russia and Estonia. Mariehamn and Eckerö are inside;
+Stockholm, Tallinn, Umeå, St Petersburg and Tromsø are outside. Kilometres. The neighbourhood
+measure stops at the border.
+
+- **Zones:** 2,817 of the 3,018 postcode areas of Statistics Finland's Paavo postal code area
+  statistics 2026 (CC BY 4.0; figures for 31 December 2024). The written areas hold 99.9% of the
+  population (5,551,305 of 5,557,765); the other 201 have nobody living in them, suppressed
+  figures, or fewer than four of the five measures. Four indicators: `overall` "Economic
+  hardship", homearea.info's own index of five measures (median income, low-income households,
+  unemployment, basic education only, no degree), `income` (median income of adults) and
+  `education` (basic education only), all three featured, and `employment` (the unemployment
+  rate). Ranked among Finland's postcode areas, 10 the least hardship. Nothing about age, sex,
+  household type, language or origin is read. **Coarse in the cities:** half of the areas have
+  fewer than 435 inhabitants, but 58% of people live in an area of more than 5,000, and
+  Helsinki's 84 areas have a median of about 7,600, so one figure covers a whole district. An
+  area carries its Finnish name.
+- **Roads, places, walkability:** Geofabrik `europe/finland` (780 MB), speed profile `fi`
+  (built-up 50, outside 80, motorways 100, the winter figure; untuned). Admin levels 2, 4 and
+  8: the municipality is shown after a place name ("Kallio, Helsinki"). Language `fi`: Finnish
+  and Swedish street endings, the number after the street. Swedish names of Finnish places
+  ("Helsingfors", "Åbo") do not find the city.
+- **Addresses:** OpenStreetMap alone. Syke's Ryhti register (3,877,163 building address points,
+  CC BY 4.0) is a paged service in projected coordinates and needs a converter first: a later
+  job. Nothing is held out for a search answer key.
+- **Postcodes:** 3,018 five-digit codes, written before the post town ("00100 Helsinki"), each
+  at a point inside its Paavo postcode area. PO-box and company codes are not among them.
+- **Timetables:** Fintraffic's national GTFS dump (CC BY 4.0), alone, service date 2026-12-15.
+  Modes: bus, "Train, metro & tram", any public transport; no coach mode (the feed files
+  express coaches as buses).
+- **Homes:** to rent and for sale on our own map from Oikotie through the listings service
+  (`listings.source` is `oikotie`): a lookup searches up to 8 postcodes near the area, using
+  this region's published postcode points, and places homes by Oikotie's own coordinates. No
+  links: none that takes a drawn area, a box or a point was verified (`portals=[]`,
+  `home_links=[]`; `DATA-SOURCES.md`, Finland).
+
+### Outputs (`pipeline/out/fi`, build of 2026-12-08)
+
+36,436 files, about 1.0 GB on disk with the basemap.
+
+- Zones: `zones.pmtiles` 10.2 MB (2,817 areas, 4 indicators).
+- Roads 311 MB of tiles (353 MB on disk): walk 150 MB (19,034 tiles, 5.1M nodes), cycle 133 MB
+  (5,177 tiles, 4.6M nodes), drive 28 MB (1,278 tiles, 1.0M nodes).
+- Search index 101 MB on disk: 1,098,852 addresses from OpenStreetMap on 227,815 street rows
+  (no register points, none held out; largest address shard `man` 249 kB), 31,735 place names,
+  3,018 postcodes, 320 admin areas.
+- Transit 6.7 MB: 262,154 connections (bus 249,383, tram 8,439, metro 1,940, rail 1,715, ferry
+  677), 52,501 stops, 10,706 trips; largest tile 631 kB.
+- Walkability 6.9 MB (12,854,889 cells of 100 m with a score).
+- Basemap: cut to Finland's own outline, with Åland, in two files by zoom (the manifest's
+  `basemap.more`): `fi.pmtiles` to z12 310 MB, `fi-z13.pmtiles` 253 MB; 563 MB in all.
+
+### Spot checks (2026-12-08)
+
+The tenth of a postcode area, as overall / income / education / employment (10 is the least
+hardship):
+
+- Kauniainen (02700): 10 / 10 / 10 / 8. Westend, Espoo (02160): 10 / 10 / 10 / 9. Helsinki's
+  Kaivopuisto and Ullanlinna (00140): 10 / 10 / 10 / 8.
+- Jakomäki (00770): 1 / 4 / 1 / 1. Kontula - Vesala - Kivikko (00940; 26,432 people in one
+  area): 1 / 3 / 1 / 1. Varissuo, Turku (20610): 1 / 2 / 1 / 1.
+- The middle: Kallio, Helsinki (00530) 9 / 8 / 9 / 4; Mariehamn (22100, written "Maarianhamina")
+  8 / 9 / 4 / 8; Utsjoki (99980) 5 / 5 / 3 / 8.
+- The caveats show in the data. Student districts rank low on income: Hervanta, Tampere (33720)
+  is 1 / 1 / 4 / 2, and Linnanmaa, Oulu (90570) 2 / 1 / 6 / 3. Ranking is by area, not by
+  people: 41 of Helsinki's 83 scored areas are in the top tenth and 3 in the bottom two.
+
+## Sweden (`se`)
+
+The country plus 25 km, inside a ring of 48 corners (box `[10.58, 55.0, 24.88, 69.42]`;
+`pipeline/hah/regions/se.py`). A ring, not a box, because Sweden's rectangle holds much of Norway
+and Finland. Gotland and Öland are inside; so is the Danish shore of the Øresund (Copenhagen),
+without a neighbourhood figure. Kilometres. The neighbourhood measure stops at the border.
+
+- **Zones:** all 6,160 DeSO 2025 areas (about 1,700 people each; SCB, CC0). Four indicators from
+  SCB's DeSO tables for 2024 (CC0): `overall` "Socio-economic conditions" (Statistics Sweden's
+  socio-economic index, which it publishes for 3,363 larger areas, worked out here per DeSO by
+  the same formula), `income` (low economic standard), `education` (pre-secondary only), all
+  three featured, and `employment` (the unemployed among people aged 20 to 65, standing in for
+  SCB's third ingredient). Ranked among Sweden's DeSO, 10 the best conditions. Added up to
+  SCB's areas the index correlates 0.997 with the published one. Income tenths are uneven (332
+  to 779 areas): its source is in whole percentages. Each area carries its RegSO's name, so
+  neighbours share one. The polygons run over lakes and out to sea.
+- **Roads, places, walkability:** Geofabrik `europe/sweden` (1,077 MB), speed profile `se`
+  (motorways 110, 50 in town, 90 down to 60 by class outside; untuned). Admin levels 2, 4 and
+  7: the county (län) is shown after a place name. Language `sv`: the number after the street.
+- **Addresses:** OpenStreetMap alone (about 27% of Sweden's addresses). The national register
+  needs an account and a legal review, so it is not read, and nothing is held out.
+- **Postcodes:** 18,887 five-digit codes from GeoNames (CC BY 4.0), written "123 45" before the
+  town, at only 1,613 distinct points: a code finds its town, not its street.
+- **Timetables:** Samtrafiken's GTFS Sverige 2 (CC0 1.0), service date 2026-12-15. Modes: bus,
+  "Train, metro & tram", any public transport; no coach mode (the feed files express coaches
+  and FlixBus as buses).
+- **Homes:** rentals on our own map from HomeQ through the listings service
+  (`listings.channels` is rent only), and a HomeQ box link (`home_links`). Nothing for buying
+  (`DATA-SOURCES.md`, Sweden).
+
+### Outputs (`pipeline/out/se`, build of 2026-12-08)
+
+41,669 files, about 1.5 GB on disk with the basemap.
+
+- Zones: `zones.pmtiles` 15.3 MB (6,160 areas, 4 indicators).
+- Roads 393 MB on disk: walk 201 MB (20,965 tiles, 5.4M nodes), cycle 148 MB (5,802 tiles, 4.9M
+  nodes), drive 44 MB (1,451 tiles, 1.5M nodes).
+- Search index 128 MB on disk: 998,484 addresses on 191,462 street rows (all from OpenStreetMap;
+  largest address shard `vag_` 1,312 kB), 165,981 place names, 18,887 postcodes, 294 admin
+  areas.
+- Transit 10 MB: 412,380 connections (bus 387,762, tram 12,537, metro 5,833, rail 5,581, ferry
+  667), 43,540 stops, 24,485 trips.
+- Walkability 9.6 MB (14,801,217 cells of 100 m with a score).
+- Basemap: cut to Sweden's own outline, in three files by zoom (the manifest's `basemap.more`):
+  `se.pmtiles` to z11 310 MB, `se-z12.pmtiles` 269 MB, `se-z13.pmtiles` 412 MB; 992 MB in all.
+
+### Spot checks (2026-12-08)
+
+The index's score (higher is worse) and the tenth (10 is the best conditions):
+
+- Rinkeby, Stockholm (six DeSO): scores 25.9 to 33.0; overall, income, education and employment
+  all 1. Vivalla, Örebro (four DeSO): 35.2 to 38.4; all 1. Hammarkullen centrala, Göteborg: 29.8
+  and 36.2; all 1.
+- Djursholm södra, Danderyd (three DeSO): 1.7 to 2.7; overall 10. Ålsten, Bromma: 1.6 and 1.9;
+  overall 10.
+- The five highest scores are in Gamlegården (Kristianstad), Rosengård's Herrgården and
+  Törnrosen (Malmö) and Kronogården (Trollhättan); the lowest is Södra Ängby (Stockholm), 0.8.
+
+## Iceland (`isl`)
+
+The island with Vestmannaeyjar and Grímsey in a box (`[-24.7, 63.2, -13.3, 66.7]`;
+`pipeline/hah/regions/isl.py`). The id is `isl`, because `is` is a Python keyword; the site's
+address is `/is`. Kilometres. The neighbourhood measure stops at the shore.
+
+- **Zones:** all 205 of Statistics Iceland's smásvæði (about 1,700 people each), cut at the
+  coast. Four indicators from its 2021 census (CC BY 4.0): `overall` "Economic hardship"
+  (homearea.info's own index: income, unemployment and education, equal weights), `income`,
+  `education` (all three featured) and `employment`. Ranked among Iceland's small areas, 10 the
+  least hardship. The census is of 1 January 2021, mid-pandemic: unemployment is high where
+  tourism is. Outside the capital region a whole town or district is one area. Each area
+  carries Statistics Iceland's name and serial ("Reykjavík: Vesturbær norður - 0101").
+- **Roads, places, walkability:** Geofabrik `europe/iceland` (65 MB), speed profile `is` (90 on
+  open roads, 50 in town, no motorways; untuned). Admin levels 2, 5 and 6: the municipality is
+  shown after a place name. Language `is`: the number after the street, street endings in the
+  nominative and the dative. Search folds ð, þ and æ ("Hafnarfjordur" finds Hafnarfjörður).
+- **Addresses:** HMS's Staðfangaskrá (Iceland's government open licence), made into one file by
+  `pipeline/scripts/make_isl_addresses_csv.py`: 113,003 numbered addresses of the register's
+  140,094 rows, written as 194,395 rows, one for each case form of the street ("Laugavegur 26"
+  and "Laugavegi 26"), with the postal town from Byggðastofnun's table. 24,278 places with a
+  name and no number are left out. Akranes (3000) and Dalabyggð (3811) are held out for the
+  search answer key.
+- **Postcodes:** 175 three-digit codes, written before the town ("101 Reykjavík"), each at the
+  middle of its addresses in the register.
+- **Timetables:** Strætó's feed (its own open licence, modelled on the UK's), service date
+  2026-12-15. Modes: bus and any public transport. No railway exists; ferries, Ísafjörður's
+  and Vestmannaeyjar's town buses and airport coaches are in no feed.
+- **Homes:** a box link to Igloo for renting (`home_links`). Buying has only the apology. None
+  on our own map yet (`DATA-SOURCES.md`, Iceland).
+
+### Outputs (`pipeline/out/isl`, build of 2026-12-08)
+
+10,331 files, about 156 MB on disk with the basemap.
+
+- Zones: `zones.pmtiles` 2.3 MB (205 areas, 4 indicators).
+- Roads 34 MB on disk: walk 21 MB (4,289 tiles, 295,254 nodes), cycle 11 MB (1,444 tiles,
+  266,312 nodes), drive 2.8 MB (366 tiles, 70,285 nodes).
+- Search index 18 MB on disk: 91,020 addresses on 21,939 street rows (190,414 register rows
+  indexed, 3,981 held out; largest address shard `hol` 99 kB), 1,205 place names, 175
+  postcodes, 72 admin areas.
+- Transit 340 kB: 12,087 connections, all bus, 1,213 stops, 525 trips.
+- Walkability 514 kB (946,735 cells of 100 m with a score).
+- Basemap: Protomaps extract of the box, z0–13, 89 MB.
+
+### Spot checks (2026-12-08)
+
+Tenths, 10 the least hardship (overall / income / education / employment):
+
+- Reykjanesbær: Njarðvíkur, Ásbrú og Hafnir (`s3002`, the old base): 1 / 1 / 2 / 1, the lowest
+  in the country (43% unemployed, 42% of households in the lowest fifth).
+- Reykjavík: Efra og neðra Breiðholt (`s0803`): 1 / 1 / 2 / 2.
+- Garðabær (`s1811`): 10 / 10 / 10 / 8. Seltjarnarnes (`s2302`): 10 / 10 / 10 / 8, the highest.
+- The pandemic shows: Reykjavík's Miðborg (`s0303`, the city centre) is 1 / 1 / 5 / 1: educated,
+  but low incomes and 22% unemployed in January 2021 (hotels and restaurants). `s2502`,
+  Skaftafells- og Rangárvallasýslur (Vík and the south coast), is in the bottom tenth overall
+  mostly on 26% unemployment.
+
+## Luxembourg (`lu`)
+
+The whole country in a box (`[5.59, 49.36, 6.67, 50.27]`: the country and about 10 km round it;
+`pipeline/hah/regions/lu.py`). Kilometres. The neighbourhood measure, the addresses and the
+postcodes stop at the border; so do the roads, places and walkability, because Geofabrik's
+extract ends just past it. The basemap and the timetable reach into the margin (Trier, Arlon).
+
+- **Zones:** all 100 communes (ACT's boundaries, CC0). Three indicators, all featured, from
+  STATEC's commune tables for 2025 (CC0 as catalogued on data.public.lu): `overall` "Economic
+  hardship" (homearea.info's own index: the median salary and the unemployment rate, equal
+  weights), `income` (labelled "Salaries") and `employment`. Ranked among the 100 communes, 10
+  the least hardship. Nothing finer is published: Luxembourg City (about 130,000 people) is one
+  area, and so is each southern town.
+- **Roads, places, walkability:** Geofabrik `europe/luxembourg` (48 MB), speed profile `lu`
+  (motorways 130, open roads 90, built-up 50; untuned). Admin levels 2, 6 and 8: the commune
+  is shown after a place name ("Kirchberg, Luxembourg"). Language `fr`: the number first, with
+  or without a comma ("13, rue Erasme"). `country_names` leaves out "Luxembourg" itself, which
+  is also the capital.
+- **Addresses:** ACT's BD-Adresses (CC0; 179,831 rows), read as published, the town being the
+  locality. 61% of its streets start with a French kind of street; the rest are Luxembourgish
+  ("Um Bierg", "Haaptstrooss"). Ettelbruck (0605) and Wincrange (0502) are held out for the
+  search answer key.
+- **Postcodes:** 4,200 four-digit codes, written before the town ("L-1468 Luxembourg"), each at
+  the middle of its addresses in the register and filed as "1468" and as "L1468", so "L-1468"
+  is found.
+- **Timetables:** the national feed (Administration des transports publics; CC BY as catalogued
+  on data.public.lu), service date 2026-12-15. Modes: bus, "Train & tram", any public
+  transport; no coach mode (FlixBus publishes no Luxembourg feed).
+- **Homes:** athome.lu links that carry the drawn area, to rent and to buy
+  (`portals=["athome"]`), kept to about 85 points. None on our own map yet (`DATA-SOURCES.md`,
+  Luxembourg).
+
+### Outputs (`pipeline/out/lu`, build of 2026-12-08)
+
+5,997 files, about 133 MB on disk with the basemap.
+
+- Zones: `zones.pmtiles` 286 kB (100 areas, 3 indicators).
+- Roads 12 MB on disk: walk 6.2 MB (98 tiles, 208,970 nodes), cycle 4.7 MB (34 tiles, 169,184
+  nodes), drive 1.3 MB (11 tiles, 48,268 nodes).
+- Search index 27 MB on disk: 171,903 addresses on 9,966 street rows (175,442 register points
+  indexed, 4,374 held out; largest address shard `des_` 354 kB), 2,519 place names, 8,400
+  postcode entries (4,200 codes, each filed twice), 112 admin areas.
+- Transit 932 kB: 52,304 connections (bus 50,126, tram 1,295, rail 883), 2,745 stops, 3,042
+  trips.
+- Walkability 774 kB (252,219 cells of 100 m with a score).
+- Basemap: Protomaps extract of the box, z0–14, 80 MB.
+
+### Spot checks (2026-12-08)
+
+Tenths, 10 the least hardship (overall / salaries / employment), with the median monthly salary
+and the unemployment rate:
+
+- Esch-sur-Alzette 1 / 1 / 1 (€3,691; 10.8%), Wiltz 1 / 1 / 1 (€3,473; 8.6%), Differdange
+  1 / 1 / 1 (€3,800; 9.1%): the old steel towns and Wiltz at the hardship end.
+- Niederanven 10 / 10 / 5 (€7,048; 4.9%), Weiler-la-Tour 10 / 10 / 10 (€7,034; 2.5%),
+  Schuttrange 10 / 10 / 7: the residential communes round the capital at the other end.
+- Luxembourg City 5 / 9 / 2 (€6,000; 6.6%): high salaries and high unemployment in one figure
+  for about 130,000 people. This is the measure's weak point.
+- The held-out communes: Ettelbruck 1 / 1 / 1, Wincrange 4 / 2 / 7.
+
+## Czechia (`cz`)
+
+The whole country as a ring (the country and 25 km round it: 48 corners, 121,782 km², box
+`[11.71, 48.29, 19.23, 51.31]`; `pipeline/hah/regions/cz.py`). Kilometres. Linz is inside the
+ring; Dresden, Vienna, Bratislava and Wrocław are not. The neighbourhood measure, the addresses
+and the postcodes stop at the border; roads, places and walkability end where Geofabrik's
+extract does; the basemap is cut to the country's outline, so the map is blank beyond it.
+
+- **Zones:** 6,356 municipalities and city boroughs (RÚIAN's boundaries, ČÚZK, CC BY 4.0), of
+  6,388: 32 municipalities with fewer than about 50 residents have no figure. Eight cities are
+  split into their 142 boroughs (Prague, Brno, Ostrava, Plzeň, Opava, Pardubice, Ústí nad Labem,
+  Liberec); every other town or city is one area. Three indicators, all featured, from the Czech
+  Statistical Office's Census 2021 open data (CC BY 4.0): `overall` "Economic hardship"
+  (homearea.info's own index: unemployment, basic schooling only, no university degree, and
+  routine and elementary work, equal weights), `education` and `employment`. Ranked among
+  Czechia's areas, 10 the least hardship. **Its weak points:** it agrees only modestly with the
+  government's municipality-level Index sociálního vyloučení (Spearman −0.38 over all
+  municipalities, −0.55 over those of 5,000 adults or more), and it barely separates boroughs
+  inside Prague and Brno (82 of their 86 are in the top tenth). See `DATA-SOURCES.md`, Czechia.
+- **Roads, places, walkability:** Geofabrik `europe/czech-republic` (955 MB), speed profile `cz`
+  (motorways 130, open roads 90, built-up 50; untuned). Admin levels 2, 4, 5 and 8: the district
+  is shown after a place name ("Telč, okres Jihlava"). Language `cs`: the number after the
+  street ("Vinohradská 46"), and of a number written "1896/46" the second, the number on the
+  street, is the address.
+- **Addresses:** RÚIAN's address points (ČÚZK, CC BY 4.0; 3,024,881 rows in the file of
+  2026-11-30), made into one CSV by `pipeline/scripts/make_ruian_csv.py`: 2,617,781 rows. The
+  number is the orientation number where there is one, else the building's; a village with no
+  street names uses its name as the street ("Lhota 12"). 406,765 cottage addresses with a
+  registration number ("č.ev.") are left out. Písek (549240) and Kunžak (546615) are held out
+  for the search answer key.
+- **Postcodes:** 2,677 five-digit codes, written "110 00" before the town, each at the middle of
+  its addresses in the register.
+- **Timetables:** eight feeds, service date 2026-12-15: the Oběhy project's conversions of the
+  national timetable register (every train; the register's buses and trams), PID (Prague and
+  Central Bohemia), IDS JMK (South Moravia), IDZK (the Zlín region), Olomouc, Plzeň, and FlixBus's
+  Europe-wide feed. Modes: bus, coach, "Train, metro & tram", any public transport. The regional
+  trains of PID, IDS JMK and IDZK are in twice (7,161 connections; no journey changes). **Rebuild
+  after mid-December:** the timetable year changes on 13 December and the Oběhy feeds end on 19
+  or 20 December.
+- **Homes:** on our own map from Sreality.cz through the listings service, to rent and to buy
+  (a box search clipped to the drawn area), with Sreality's box links as well (`home_links`).
+  No portal link carries a drawn area (`portals=[]`).
+
+### Outputs (`pipeline/out/cz`, build of 2026-12-08)
+
+16,938 files, about 790 MB on disk with the basemap.
+
+- Zones: `zones.pmtiles` 16 MB (6,356 areas, 3 indicators).
+- Roads 208 MB on disk: walk 105 MB (2,197 tiles, 3,489,628 nodes), cycle 77 MB (587 tiles,
+  2,726,129 nodes), drive 26 MB (162 tiles, 931,990 nodes).
+- Search index 221 MB on disk: 3,093,970 addresses on 108,424 street rows (2,612,533 register
+  points indexed, 5,248 held out; largest address shard `nad_` 1,563 kB), 62,549 place names,
+  2,677 postcodes, 6,400 admin areas.
+- Transit 6.3 MB: 338,714 connections (bus 267,391, tram 47,360, rail 17,269, metro 5,723,
+  coach 915, ferry 32, other 24), 61,205 stops, 26,939 trips.
+- Walkability 12 MB (5,686,995 cells of 100 m with a score).
+- Basemap: Protomaps extract cut to Czechia's outline, z0–13, one file of 301 MB.
+
+### Spot checks (2026-12-08)
+
+Tenths, 10 the least hardship (overall / education / employment), from the zones build:
+
+- Obrnice 1 / 1 / 1, Most 1 / 2 / 1, Trmice 1 / 1 / 1, Chomutov 1 / 2 / 1, Karviná 1 / 2 / 1,
+  Ústí nad Labem-Neštěmice 1 / 1 / 1, Vítkovice (Ostrava) 1 / 1 / 1: the hardship end.
+- Praha 6 10 / 10 / 6, Černošice 10 / 10 / 8, Praha 1 10 / 10 / 4: the other end.
+- In between: Telč 8 / 8 / 6, Český Krumlov 5 / 7 / 2, Poruba (Ostrava) 8 / 9 / 2.
+- The held-out municipalities: Písek 8 / 9 / 4. Kunžak was not looked up.
+- Prague and Brno: 82 of their 86 boroughs are in the top tenth and the other 4 in the ninth
+  (Praha 14 and Brno-sever are 10). This is the measure's weak point inside the two cities.

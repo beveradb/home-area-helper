@@ -189,113 +189,52 @@
     "cdp-bare": 0.9,
     "cdp": 0.78
   },
-  "us-il": {
-    "all": 0.87,
-    "address-google": 0.92,
-    "address": 0.85,
-    "address-typed": 0.88,
-    "address-street-only": 0.74,
-    "zip": 0.98,
-    "town-bare": 0.95,
-    "town": 0.88,
-    "cdp-bare": 0.98,
-    "cdp": 0.88
-  },
-  "us-mn": {
-    "all": 0.74,
-    "address-google": 0.72,
-    "address": 0.68,
-    "address-typed": 0.67,
-    "address-street-only": 0.62,
-    "zip": 0.98,
-    "town-bare": 0.95,
-    "town": 0.9,
-    "cdp-bare": 0.83,
-    "cdp": 0.73
-  },
-  "us-tn": {
-    "all": 0.81,
-    "address-google": 0.79,
-    "address": 0.76,
-    "address-typed": 0.76,
-    "address-street-only": 0.75,
-    "zip": 0.98,
-    "town-bare": 0.96,
-    "town": 0.91,
-    "cdp-bare": 0.9,
-    "cdp": 0.83
-  },
-  "us-mi": {
-    "all": 0.68,
-    "address-google": 0.74,
-    "address": 0.64,
-    "address-typed": 0.4,
-    "address-street-only": 0.48,
-    "zip": 0.98,
-    "town-bare": 0.98,
-    "town": 0.95,
-    "cdp-bare": 0.93,
-    "cdp": 0.83
-  },
-  "us-or": {
-    "all": 0.76,
-    "address-google": 0.72,
-    "address": 0.71,
-    "address-typed": 0.66,
-    "address-street-only": 0.64,
-    "zip": 0.98,
-    "town-bare": 0.98,
-    "town": 0.96,
-    "cdp-bare": 0.88,
-    "cdp": 0.8
-  },
-  "us-in": {
-    "all": 0.74,
-    "address-google": 0.71,
-    "address": 0.62,
-    "address-typed": 0.72,
-    "address-street-only": 0.58,
-    "zip": 0.98,
-    "town-bare": 0.96,
-    "town": 0.94,
-    "cdp-bare": 0.95,
-    "cdp": 0.8
-  },
-  "us-oh": {
-    "all": 0.59,
-    "address-google": 0.49,
-    "address": 0.45,
-    "address-typed": 0.42,
-    "address-street-only": 0.37,
-    "zip": 0.98,
-    "town-bare": 0.98,
-    "town": 0.94,
-    "cdp-bare": 0.95,
-    "cdp": 0.78
-  },
-  "us-nj": {
-    "all": 0.8,
-    "address-google": 0.8,
-    "address": 0.76,
-    "address-typed": 0.76,
-    "address-street-only": 0.65,
-    "zip": 0.98,
-    "town-bare": 0.93,
-    "town": 0.9,
-    "cdp-bare": 0.98,
-    "cdp": 0.88
-  },
-  "us-ga": {
-    "all": 0.78,
-    "address-google": 0.74,
-    "address": 0.68,
+  "isl": {
+    "all": 0.77,
+    "address-full": 0.7,
+    "address": 0.73,
     "address-typed": 0.74,
-    "address-street-only": 0.68,
-    "zip": 0.98,
+    "town-bare": 0.9,
+    "village-bare": 0.95,
+    "postcode": 0.98
+  },
+  "se": {
+    "all": 0.94,
     "town-bare": 0.96,
-    "town": 0.91,
-    "cdp-bare": 0.93,
-    "cdp": 0.85
+    "village-bare": 0.9,
+    "postcode": 0.98
+  },
+  "lu": {
+    "all": 0.9,
+    "address-full": 0.83,
+    "address": 0.9,
+    "address-typed": 0.88,
+    "village-bare": 0.95,
+    "postcode": 0.98
+  },
+  "au": {
+    "all": 0.87,
+    "address-full": 0.8,
+    "address": 0.78,
+    "address-typed": 0.78,
+    "town-bare": 0.94,
+    "village-bare": 0.94,
+    "postcode": 0.98
+  },
+  "fi": {
+    "all": 0.94,
+    "town-bare": 0.95,
+    "village-bare": 0.91,
+    "postcode": 0.98
+  },
+  "cz": {
+    "all": 0.93,
+    "address-full": 0.91,
+    "address": 0.88,
+    "address-typed": 0.92,
+    "town-bare": 0.96,
+    "village-bare": 0.92,
+    "postcode": 0.98
   },
   "us-al": {
     "all": 0.82,
@@ -309,41 +248,17 @@
     "cdp-bare": 0.98,
     "cdp": 0.9
   },
-  "us-la": {
-    "all": 0.79,
-    "address-google": 0.78,
-    "address": 0.68,
-    "address-typed": 0.76,
-    "address-street-only": 0.74,
-    "zip": 0.98,
-    "town-bare": 0.98,
-    "town": 0.96,
-    "cdp-bare": 0.85,
-    "cdp": 0.63
-  },
-  "us-ky": {
-    "all": 0.84,
+  "us-ar": {
+    "all": 0.83,
     "address-google": 0.83,
-    "address": 0.78,
-    "address-typed": 0.86,
-    "address-street-only": 0.68,
+    "address": 0.72,
+    "address-typed": 0.78,
+    "address-street-only": 0.8,
     "zip": 0.98,
-    "town-bare": 0.98,
-    "town": 0.96,
+    "town-bare": 0.96,
+    "town": 0.88,
     "cdp-bare": 0.98,
-    "cdp": 0.85
-  },
-  "us-va": {
-    "all": 0.85,
-    "address-google": 0.85,
-    "address": 0.81,
-    "address-typed": 0.81,
-    "address-street-only": 0.79,
-    "zip": 0.98,
-    "town-bare": 0.93,
-    "town": 0.89,
-    "cdp-bare": 0.93,
-    "cdp": 0.9
+    "cdp": 0.83
   },
   "us-az": {
     "all": 0.8,
@@ -357,77 +272,27 @@
     "cdp-bare": 0.95,
     "cdp": 0.85
   },
-  "us-ma": {
-    "all": 0.92,
-    "address-google": 0.96,
-    "address": 0.94,
-    "address-typed": 0.89,
-    "address-street-only": 0.84,
+  "us-dc": {
+    "all": 0.9,
+    "address-google": 0.93,
+    "address": 0.92,
+    "address-typed": 0.8,
+    "address-street-only": 0.95,
     "zip": 0.98,
     "town-bare": 0.98,
-    "town": 0.92,
-    "cdp-bare": 0.95,
-    "cdp": 0.88
+    "town": 0.98
   },
-  "us-mo": {
-    "all": 0.84,
-    "address-google": 0.88,
-    "address": 0.83,
-    "address-typed": 0.82,
-    "address-street-only": 0.72,
-    "zip": 0.98,
-    "town-bare": 0.95,
-    "town": 0.9,
-    "cdp-bare": 0.8,
-    "cdp": 0.78
-  },
-  "us-md": {
-    "all": 0.87,
-    "address-google": 0.85,
-    "address": 0.78,
-    "address-typed": 0.82,
-    "address-street-only": 0.9,
-    "zip": 0.98,
-    "town-bare": 0.98,
-    "town": 0.95,
-    "cdp-bare": 0.98,
-    "cdp": 0.88
-  },
-  "us-wi": {
-    "all": 0.64,
-    "address-google": 0.5,
-    "address": 0.63,
-    "address-typed": 0.54,
-    "address-street-only": 0.37,
-    "zip": 0.98,
-    "town-bare": 0.95,
-    "town": 0.91,
-    "cdp-bare": 0.93,
-    "cdp": 0.88
-  },
-  "us-ok": {
-    "all": 0.8,
-    "address-google": 0.78,
-    "address": 0.71,
-    "address-typed": 0.72,
-    "address-street-only": 0.8,
+  "us-ga": {
+    "all": 0.78,
+    "address-google": 0.74,
+    "address": 0.68,
+    "address-typed": 0.74,
+    "address-street-only": 0.68,
     "zip": 0.98,
     "town-bare": 0.96,
-    "town": 0.93,
-    "cdp-bare": 0.88,
-    "cdp": 0.75
-  },
-  "us-ut": {
-    "all": 0.75,
-    "address-google": 0.79,
-    "address": 0.78,
-    "address-typed": 0.79,
-    "address-street-only": 0.4,
-    "zip": 0.98,
-    "town-bare": 0.95,
-    "town": 0.89,
+    "town": 0.91,
     "cdp-bare": 0.93,
-    "cdp": 0.68
+    "cdp": 0.85
   },
   "us-ia": {
     "all": 0.8,
@@ -441,41 +306,41 @@
     "cdp-bare": 0.95,
     "cdp": 0.9
   },
-  "us-nv": {
-    "all": 0.64,
-    "address-google": 0.59,
-    "address": 0.57,
-    "address-typed": 0.55,
-    "address-street-only": 0.66,
-    "zip": 0.98,
-    "town-bare": 0.86,
-    "town": 0.59,
-    "cdp-bare": 0.9,
-    "cdp": 0.73
-  },
-  "us-ar": {
-    "all": 0.83,
-    "address-google": 0.83,
-    "address": 0.72,
-    "address-typed": 0.78,
-    "address-street-only": 0.8,
-    "zip": 0.98,
-    "town-bare": 0.96,
-    "town": 0.88,
-    "cdp-bare": 0.98,
-    "cdp": 0.83
-  },
-  "us-ms": {
-    "all": 0.78,
-    "address-google": 0.71,
-    "address": 0.71,
-    "address-typed": 0.7,
-    "address-street-only": 0.7,
+  "us-id": {
+    "all": 0.75,
+    "address-google": 0.7,
+    "address": 0.65,
+    "address-typed": 0.59,
+    "address-street-only": 0.67,
     "zip": 0.98,
     "town-bare": 0.98,
     "town": 0.94,
     "cdp-bare": 0.98,
+    "cdp": 0.92
+  },
+  "us-il": {
+    "all": 0.87,
+    "address-google": 0.92,
+    "address": 0.85,
+    "address-typed": 0.88,
+    "address-street-only": 0.74,
+    "zip": 0.98,
+    "town-bare": 0.95,
+    "town": 0.88,
+    "cdp-bare": 0.98,
     "cdp": 0.88
+  },
+  "us-in": {
+    "all": 0.74,
+    "address-google": 0.71,
+    "address": 0.62,
+    "address-typed": 0.72,
+    "address-street-only": 0.58,
+    "zip": 0.98,
+    "town-bare": 0.96,
+    "town": 0.94,
+    "cdp-bare": 0.95,
+    "cdp": 0.8
   },
   "us-ks": {
     "all": 0.81,
@@ -489,73 +354,52 @@
     "cdp-bare": 0.93,
     "cdp": 0.85
   },
-  "us-nm": {
-    "all": 0.51,
-    "address-google": 0.35,
-    "address": 0.32,
-    "address-typed": 0.33,
-    "address-street-only": 0.4,
-    "zip": 0.98,
-    "town-bare": 0.94,
-    "town": 0.83,
-    "cdp-bare": 0.85,
-    "cdp": 0.7
-  },
-  "us-ne": {
-    "all": 0.87,
+  "us-ky": {
+    "all": 0.84,
     "address-google": 0.83,
     "address": 0.78,
-    "address-typed": 0.84,
+    "address-typed": 0.86,
+    "address-street-only": 0.68,
+    "zip": 0.98,
+    "town-bare": 0.98,
+    "town": 0.96,
+    "cdp-bare": 0.98,
+    "cdp": 0.85
+  },
+  "us-la": {
+    "all": 0.79,
+    "address-google": 0.78,
+    "address": 0.68,
+    "address-typed": 0.76,
+    "address-street-only": 0.74,
+    "zip": 0.98,
+    "town-bare": 0.98,
+    "town": 0.96,
+    "cdp-bare": 0.85,
+    "cdp": 0.63
+  },
+  "us-ma": {
+    "all": 0.92,
+    "address-google": 0.96,
+    "address": 0.94,
+    "address-typed": 0.89,
+    "address-street-only": 0.84,
+    "zip": 0.98,
+    "town-bare": 0.98,
+    "town": 0.92,
+    "cdp-bare": 0.95,
+    "cdp": 0.88
+  },
+  "us-md": {
+    "all": 0.87,
+    "address-google": 0.85,
+    "address": 0.78,
+    "address-typed": 0.82,
     "address-street-only": 0.9,
     "zip": 0.98,
     "town-bare": 0.98,
-    "town": 0.91,
-    "cdp-bare": 0.95,
-    "cdp": 0.83
-  },
-  "us-wa": {
-    "all": 0.81,
-    "address-google": 0.8,
-    "address": 0.76,
-    "address-typed": 0.72,
-    "address-street-only": 0.77,
-    "zip": 0.98,
-    "town-bare": 0.96,
-    "town": 0.94,
-    "cdp-bare": 0.9,
-    "cdp": 0.78
-  },
-  "us-id": {
-    "all": 0.75,
-    "address-google": 0.7,
-    "address": 0.65,
-    "address-typed": 0.59,
-    "address-street-only": 0.67,
-    "zip": 0.98,
-    "town-bare": 0.98,
-    "town": 0.94,
+    "town": 0.95,
     "cdp-bare": 0.98,
-    "cdp": 0.92
-  },
-  "us-wv": {
-    "all": 0.67,
-    "address-google": 0.55,
-    "address": 0.52,
-    "address-typed": 0.56,
-    "address-street-only": 0.51,
-    "zip": 0.98,
-    "town-bare": 0.96,
-    "town": 0.93,
-    "cdp-bare": 0.98,
-    "cdp": 0.95
-  },
-  "us-nh": {
-    "all": 0.68,
-    "address-street-only": 0.63,
-    "zip": 0.98,
-    "town-bare": 0.82,
-    "town": 0.82,
-    "cdp-bare": 0.9,
     "cdp": 0.88
   },
   "us-me": {
@@ -570,6 +414,54 @@
     "cdp-bare": 0.93,
     "cdp": 0.88
   },
+  "us-mi": {
+    "all": 0.68,
+    "address-google": 0.74,
+    "address": 0.64,
+    "address-typed": 0.4,
+    "address-street-only": 0.48,
+    "zip": 0.98,
+    "town-bare": 0.98,
+    "town": 0.95,
+    "cdp-bare": 0.93,
+    "cdp": 0.83
+  },
+  "us-mn": {
+    "all": 0.74,
+    "address-google": 0.72,
+    "address": 0.68,
+    "address-typed": 0.67,
+    "address-street-only": 0.62,
+    "zip": 0.98,
+    "town-bare": 0.95,
+    "town": 0.9,
+    "cdp-bare": 0.83,
+    "cdp": 0.73
+  },
+  "us-mo": {
+    "all": 0.84,
+    "address-google": 0.88,
+    "address": 0.83,
+    "address-typed": 0.82,
+    "address-street-only": 0.72,
+    "zip": 0.98,
+    "town-bare": 0.95,
+    "town": 0.9,
+    "cdp-bare": 0.8,
+    "cdp": 0.78
+  },
+  "us-ms": {
+    "all": 0.78,
+    "address-google": 0.71,
+    "address": 0.71,
+    "address-typed": 0.7,
+    "address-street-only": 0.7,
+    "zip": 0.98,
+    "town-bare": 0.98,
+    "town": 0.94,
+    "cdp-bare": 0.98,
+    "cdp": 0.88
+  },
   "us-mt": {
     "all": 0.71,
     "address-street-only": 0.61,
@@ -578,6 +470,111 @@
     "town": 0.95,
     "cdp-bare": 0.93,
     "cdp": 0.83
+  },
+  "us-nd": {
+    "all": 0.72,
+    "address-google": 0.68,
+    "address": 0.63,
+    "address-typed": 0.73,
+    "address-street-only": 0.41,
+    "zip": 0.98,
+    "town-bare": 0.96,
+    "town": 0.94,
+    "cdp-bare": 0.95,
+    "cdp": 0.95
+  },
+  "us-ne": {
+    "all": 0.87,
+    "address-google": 0.83,
+    "address": 0.78,
+    "address-typed": 0.84,
+    "address-street-only": 0.9,
+    "zip": 0.98,
+    "town-bare": 0.98,
+    "town": 0.91,
+    "cdp-bare": 0.95,
+    "cdp": 0.83
+  },
+  "us-nh": {
+    "all": 0.68,
+    "address-street-only": 0.63,
+    "zip": 0.98,
+    "town-bare": 0.82,
+    "town": 0.82,
+    "cdp-bare": 0.9,
+    "cdp": 0.88
+  },
+  "us-nj": {
+    "all": 0.8,
+    "address-google": 0.8,
+    "address": 0.76,
+    "address-typed": 0.76,
+    "address-street-only": 0.65,
+    "zip": 0.98,
+    "town-bare": 0.93,
+    "town": 0.9,
+    "cdp-bare": 0.98,
+    "cdp": 0.88
+  },
+  "us-nm": {
+    "all": 0.51,
+    "address-google": 0.35,
+    "address": 0.32,
+    "address-typed": 0.33,
+    "address-street-only": 0.4,
+    "zip": 0.98,
+    "town-bare": 0.94,
+    "town": 0.83,
+    "cdp-bare": 0.85,
+    "cdp": 0.7
+  },
+  "us-nv": {
+    "all": 0.64,
+    "address-google": 0.59,
+    "address": 0.57,
+    "address-typed": 0.55,
+    "address-street-only": 0.66,
+    "zip": 0.98,
+    "town-bare": 0.86,
+    "town": 0.59,
+    "cdp-bare": 0.9,
+    "cdp": 0.73
+  },
+  "us-oh": {
+    "all": 0.59,
+    "address-google": 0.49,
+    "address": 0.45,
+    "address-typed": 0.42,
+    "address-street-only": 0.37,
+    "zip": 0.98,
+    "town-bare": 0.98,
+    "town": 0.94,
+    "cdp-bare": 0.95,
+    "cdp": 0.78
+  },
+  "us-ok": {
+    "all": 0.8,
+    "address-google": 0.78,
+    "address": 0.71,
+    "address-typed": 0.72,
+    "address-street-only": 0.8,
+    "zip": 0.98,
+    "town-bare": 0.96,
+    "town": 0.93,
+    "cdp-bare": 0.88,
+    "cdp": 0.75
+  },
+  "us-or": {
+    "all": 0.76,
+    "address-google": 0.72,
+    "address": 0.71,
+    "address-typed": 0.66,
+    "address-street-only": 0.64,
+    "zip": 0.98,
+    "town-bare": 0.98,
+    "town": 0.96,
+    "cdp-bare": 0.88,
+    "cdp": 0.8
   },
   "us-ri": {
     "all": 0.82,
@@ -603,16 +600,76 @@
     "cdp-bare": 0.95,
     "cdp": 0.95
   },
-  "us-nd": {
-    "all": 0.72,
-    "address-google": 0.68,
-    "address": 0.63,
-    "address-typed": 0.73,
-    "address-street-only": 0.41,
+  "us-tn": {
+    "all": 0.81,
+    "address-google": 0.79,
+    "address": 0.76,
+    "address-typed": 0.76,
+    "address-street-only": 0.75,
+    "zip": 0.98,
+    "town-bare": 0.96,
+    "town": 0.91,
+    "cdp-bare": 0.9,
+    "cdp": 0.83
+  },
+  "us-ut": {
+    "all": 0.75,
+    "address-google": 0.79,
+    "address": 0.78,
+    "address-typed": 0.79,
+    "address-street-only": 0.4,
+    "zip": 0.98,
+    "town-bare": 0.95,
+    "town": 0.89,
+    "cdp-bare": 0.93,
+    "cdp": 0.68
+  },
+  "us-va": {
+    "all": 0.85,
+    "address-google": 0.85,
+    "address": 0.81,
+    "address-typed": 0.81,
+    "address-street-only": 0.79,
+    "zip": 0.98,
+    "town-bare": 0.93,
+    "town": 0.89,
+    "cdp-bare": 0.93,
+    "cdp": 0.9
+  },
+  "us-wa": {
+    "all": 0.81,
+    "address-google": 0.8,
+    "address": 0.76,
+    "address-typed": 0.72,
+    "address-street-only": 0.77,
     "zip": 0.98,
     "town-bare": 0.96,
     "town": 0.94,
-    "cdp-bare": 0.95,
+    "cdp-bare": 0.9,
+    "cdp": 0.78
+  },
+  "us-wi": {
+    "all": 0.64,
+    "address-google": 0.5,
+    "address": 0.63,
+    "address-typed": 0.54,
+    "address-street-only": 0.37,
+    "zip": 0.98,
+    "town-bare": 0.95,
+    "town": 0.91,
+    "cdp-bare": 0.93,
+    "cdp": 0.88
+  },
+  "us-wv": {
+    "all": 0.67,
+    "address-google": 0.55,
+    "address": 0.52,
+    "address-typed": 0.56,
+    "address-street-only": 0.51,
+    "zip": 0.98,
+    "town-bare": 0.96,
+    "town": 0.93,
+    "cdp-bare": 0.98,
     "cdp": 0.95
   },
   "us-wy": {
@@ -626,15 +683,5 @@
     "town": 0.94,
     "cdp-bare": 0.93,
     "cdp": 0.85
-  },
-  "us-dc": {
-    "all": 0.9,
-    "address-google": 0.93,
-    "address": 0.92,
-    "address-typed": 0.8,
-    "address-street-only": 0.95,
-    "zip": 0.98,
-    "town-bare": 0.98,
-    "town": 0.98
   }
 }

@@ -169,7 +169,7 @@ debug level only.
 ## Sources
 
 A region lists its sources in order (`REGIONS` in `config.py`; every US state is `redfin`, `realtor`,
-`rentcast`; `nl` is `funda` alone, `nz` is `homesnz` alone, `au` is `viewau`, `fi` is `oikotie`, `se` is `homeq`). Each missing cell is asked of the first source that is not paused and has budget
+`rentcast`; `nl` is `funda` alone, `nz` is `homesnz` alone, `au` is `viewau`, `fi` is `oikotie`, `se` is `homeq`, `fr` is `bienici`, `cz` is `sreality`). Each missing cell is asked of the first source that is not paused and has budget
 left; if that one is blocked or fails, the next is tried. `app.py` builds only the sources whose
 module exists and which are enabled.
 
@@ -183,6 +183,8 @@ module exists and which are enabled.
 | `viewau` (`au` only) | view.com.au's own search page for the cell's box (`/for-rent/?topLeft=…&bottomRight=…`), plain HTTP; the homes are in the page's `__NEXT_DATA__`. **One request a lookup** | price read from the listing's words (**rents per week**, `pricePeriod: "week"`), beds, baths, type, address, its own coordinates, plot, days listed, auction day or under contract (`status`), photo, car spaces | **the search's first 200 homes** (the page holds no more and has no way to the rest); 300 lookups a day (`budget_viewau`) | HTTP 403 or 429, or a page without the data: as Redfin. **No transports, no getting round a refusal** |
 | `oikotie` (`fi` only) | Oikotie's website search API with the three tokens its search page carries; **no box or polygon**: the postcodes near the cell (our `geocode/pc`, at most 8, nearest first), then up to 2 pages of 200 (`oikotie_max_pages`), paced `pace_s` apart | price (rents per month), beds (rooms less one), floor area (`m2`, and `sqft` from it), year built, type, address in Finnish order, its own coordinates, days listed, monthly charge when buying (`hoa`), photo; rooms, layout, floor and district in `extra` | 400 homes a lookup; 200 lookups a day (`budget_oikotie`) | HTTP 403 or 429, a page without its tokens, or an answer that isn't JSON: as Redfin. Our data host failing, or HTTP 401, is a failure (retryable). **No transports, no getting round a refusal** |
 | `homeq` (`se` only; **rentals only**) | HomeQ's website search (`POST api.homeq.se/api/v3/search`), plain HTTP, the cell's box as `geo_bounds`; one request of up to 200 homes, a second page for a busier cell (`homeq_max_pages`). **A `buy` lookup asks nothing and finds nothing** | rent per month, beds (rooms less one), floor area, address, its own coordinates, the date it is free from, photo; student and senior flats tagged, youth housing and short leases said in `status` | 400 homes a lookup; 300 lookups a day (`budget_homeq`) | HTTP 403 or 429, or an answer that isn't JSON: as Redfin. **No transports, no getting round a refusal** |
+| `bienici` (`fr` only) | Bien'ici's website search (`GET www.bienici.com/realEstateAds.json?filters=…`), plain HTTP, the cell as an encoded polyline (a polygon; its shape is honoured); one request of up to 300 homes (`bienici_page_size`), a second page for a busier cell (`bienici_max_pages`), paced `pace_s` apart | price (rents per month, charges included), beds, baths, type, floor area (`m2`, and `sqft` from it), plot, year built, days listed, the date it is free from, photo; quarter, postcode and town as the address (no street); a new development as a "from" range. **Most ads blur their position: a home is kept only when its point is exact or within 250 m** (`bienici_max_blur_m`; about 93% of ads), and says so in `extra.placedWithinM` | 600 ads a lookup; 300 lookups a day (`budget_bienici`) | HTTP 403 or 429, or an answer that isn't JSON: as Redfin. **No transports, no getting round a refusal** |
+| `sreality` (`cz` only) | Sreality's website search API (`GET www.sreality.cz/api/v1/estates/search`), plain HTTP, the cell's box as `lat_min`…`lon_max`; one request of up to 300 homes (`sreality_page_size`), a second page for a busier cell (`sreality_max_pages`), paced `pace_s` apart | price in koruna (rents per month), beds (a flat's rooms less one, from its layout: "2+kk"), type, floor area and plot read from the advert's name, address in Czech order, its own coordinates, photo; layout, quarter and district in `extra`. A home placed only at the middle of a quarter or ward is left out (about 1 in 70) | 600 homes a lookup; 300 lookups a day (`budget_sreality`) | HTTP 403 or 429, or an answer that isn't JSON: as Redfin. **No transports, no getting round a refusal** |
 
 Realtor.com and RentCast take a centre and a radius, not a polygon. The radius is the distance
 from the cell's centre to its corners (2.3 miles for a 0.05° cell in South Carolina), so the
@@ -524,6 +526,120 @@ Hemnet and Booli, where homes for sale are, refuse scripted requests and are not
 
 ```bash
 python -m hah_listings.cli probe homeq --channel rent --max-price 12000 --save /tmp/homeq
+```
+
+## Bien'ici (France)
+
+`fr`'s only source, from listings 0.10.0 (2026-12-08): the search behind bienici.com, the portal
+French estate agents run together (homes to rent and for sale, national; no private sellers'
+ads). `adapters/bienici.py`; terms in `docs/DATA-SOURCES.md`. SeLoger, Leboncoin, Logic-Immo,
+PAP and Figaro Immobilier refuse scripted requests (DataDome, Cloudflare) and are not used.
+
+- `GET https://www.bienici.com/realEstateAds.json?filters=<JSON>`, the JSON being
+  `{"size": 300, "from": 0, "page": 1, "filterType": "rent"|"buy", "propertyType": ["house", "flat"],
+  "sortBy": "publicationDate", "sortOrder": "desc", "onTheMarket": [true], "limit": "<polyline>"}`.
+  No key, no cookie.
+- **`limit` is the area: a Google encoded polyline (precision 5), latitude first.** A polygon, not
+  a box: the research's L-shaped test returned nothing from the cut-out corner. The adapter sends
+  the cell's ring (five points, closed); every ad of every answer was inside it.
+- The answer is `{"total": n, "from": 0, "perPage": 300, "realEstateAds": [...]}`, newest first.
+  An ad has `id`, `transactionType` (`rent`, `buy`), `adType` (also `prestige`, `lifeAnnuitySale`),
+  `propertyType` (`flat`, `house`, and `programme`, a new development, which comes unasked),
+  `price` (euros; a rent per month with `charges` in it; a `[least, most]` pair for a development),
+  `roomsQuantity`, `bedroomsQuantity` (missing for 1 in 10), `bathroomsQuantity`,
+  `showerRoomsQuantity`, `surfaceArea`, `landSurfaceArea`, `yearOfConstruction`, `floor`,
+  `isFurnished`, `energyClassification`, `publicationDate`, `availableDate`, `city`, `postalCode`,
+  `district.libelle` (the quarter), `photos[]` on `file.bienici.com`, and `blurInfo`. No street.
+- **Positions are blurred** (`blurInfo.type`, with `position {lat, lon}`): `exact` is the home's
+  own point; `disk` a point within `radius` metres of it (50, 100, 125, 250, 500 or 1000);
+  `cityOrArrondissement` the middle of the commune. Of the 500 ads recorded (Lyon): exact 56
+  (11%), a disc of 250 m or less 407 (81%), a wider disc 8, the commune only 29 (6%). **A home is
+  kept when its point is exact or within `bienici_max_blur_m` (250) metres: 463 of 500, 93%**
+  (rentals 179 of 200, sales 284 of 300; houses for sale alone 37 of 52). A kept home's
+  `extra.placedWithinM` says how far off its pin may be. `HAH_LISTINGS_BIENICI_MAX_BLUR_M=0`
+  keeps exact points alone (about 1 ad in 9).
+- **Pages.** `size` is the page size (100 and 300 took) and `from` the offset: 100 then 100 of
+  476 came with none twice. A lookup asks for a second page when `total` says there are more,
+  and no third (`bienici_max_pages` 2): beyond 600 ads a cell is `truncated`, newest kept. One
+  cell of central Lyon holds 476 rentals and 1,649 homes for sale, so city-centre sale lookups
+  are truncated unless a price or bedroom filter narrows them. An answer of 300 is about 3 MB.
+- **Filters Bien'ici takes** (confirmed: `minPrice` 700, `maxPrice` 1200, `minBedrooms` 2,
+  `maxBedrooms` 2 returned 55 rentals, all in range, holding each of the 18 our own reading of
+  the newest 200 picks; `propertyType: ["house"]` returned 52, all houses). The adapter sends
+  those four, and narrows `propertyType` for `Filters.type`.
+- Bedrooms: the ad's own count; where it gives none, its rooms ("pièces") less one.
+- Filters (`filters.json`, `sources` has `bienici`): `objectType`, `minM2`, `maxM2`, `student`
+  (student residences, hidden unless asked for), and when buying `minYear`, `maxYear`, `newHome`,
+  `maxDays`; all checked by us. A life annuity sale (viager), a new development and a senior or
+  student residence say so in `status`.
+- A home's link is `https://www.bienici.com/annonce/<id>`: the site's pages are one script that
+  routes on the id. **Not opened in a browser** (curl gets the same shell for any address).
+- Photos are on `file.bienici.com` (in the app's Content-Security-Policy). No image was requested.
+- What was probed (2026-12-08, from the Mac, 6 requests 3 to 4 s apart, all HTTP 200, about 1 s
+  each; the first was lost to a mistake writing the file): one cell of central Lyon (4.80 to
+  4.85, 45.75 to 45.80): rentals page 1 and page 2 (100 each of 476), sales (300 of 1,649),
+  rentals with the four filters (55), houses for sale (52).
+- Fixtures: `bienici_*.json` are those five answers cut to the fields the adapter reads, one
+  photo each: no descriptions (some carry agents' phone numbers), titles, agencies or accounts.
+
+```bash
+python -m hah_listings.cli probe bienici --channel rent --max-price 1200 --save /tmp/bienici
+```
+
+## Sreality (Czechia)
+
+`cz`'s only source, from listings 0.10.0 (2026-12-08): the search API behind sreality.cz
+(Seznam), the country's main portal, homes to rent and for sale. `adapters/sreality.py`; terms in
+`docs/DATA-SOURCES.md`. Bezrealitky and Reality.iDNES take no box and are not used.
+
+- `GET https://www.sreality.cz/api/v1/estates/search?category_main_cb=1,2&category_type_cb=2&limit=300&offset=0&lat_min=…&lat_max=…&lon_min=…&lon_max=…`.
+  No key, no cookie. `category_main_cb`: 1 flats, 2 houses (both with a comma: the answer's
+  title read "Byty, domy"); `category_type_cb`: 1 sale, 2 rent. A box, not a polygon: the ring's
+  box is asked for and homes outside the ring are dropped by the adapter.
+- The answer is `{"pagination": {"limit", "offset", "total"}, "results": [...]}`. A result has
+  `hash_id`, `advert_name` ("Pronájem bytu 2+1 112 m²"; "Prodej rodinného domu 197 m², pozemek
+  329 m²"), `category_main_cb`, `category_sub_cb` (the layout, `{"name": "2+kk", "value": 4}`, or
+  a house's kind), `category_type_cb`, `price_czk` (0 is "on request"), `price_unit_cb` (2 per
+  month, 1 for the home), `advert_images[]` (`//d18-a.sdn.cz/…`), and `locality` (`gps_lat`,
+  `gps_lon`, `street`, `housenumber`, `streetnumber`, `citypart`, `city`, `district`, their
+  `…_seo_name`s, `inaccuracy_type`). No date, no bathrooms, no year built.
+- **Where the point comes from** (`locality.inaccuracy_type`): `address` and `gps` are the
+  home's own; `street` is a point on its street (kept; `extra.placedBy` says "street");
+  `quarter` and `ward` are the middle of a district, and those homes are left out. Of the 420
+  recorded (Brno): address 206, gps 75, street 133, quarter or ward 6: **414 of 420 kept, 98.6%**.
+- **Pages.** `limit` is the page size (60 and 300 took) and `offset` the next: 60 then
+  60 of 182 came with none twice. A lookup asks for a second page when `total` says there are
+  more, and no third (`sreality_max_pages` 2); beyond 600 homes a cell is `truncated`. One cell
+  of central Brno holds 182 rentals and 495 homes for sale. An answer of 300 is about 1.7 MB.
+- **Layouts, not bedrooms.** "2+kk" is two rooms, one with a kitchenette; "2+1" two rooms and a
+  kitchen. `beds` is the rooms less one (1+kk and 1+1 are studios; "6 a více" is five); an
+  atypical flat, a single room and every house have none. `minBeds`/`maxBeds` go upstream as
+  `category_sub_cb` (one bedroom is `4,5,16`: 2+kk, 2+1, and atypical flats, whose rooms are
+  unknown); it narrows flats only, houses still come.
+- **Filters Sreality takes** (confirmed: `price_from` 15000, `price_to` 25000,
+  `category_sub_cb=4,5` returned 38 rentals, all in range, holding each of the 26 our own reading
+  of the first 120 picks). The adapter sends those, and narrows `category_main_cb` for `Filters.type`.
+- Filters (`filters.json`, `sources` has `sreality`): `objectType`, `minM2`, `maxM2`, and
+  `roomShare` (a "Pokoj", one room of a shared flat), all checked by us. Floor area and plot are
+  read from the advert's name.
+- A home's link is `/detail/<prodej|pronajem>/<byt|dum>/<layout>/<town>-<quarter>-<street>/<hash_id>`,
+  built from the result's own `…_seo_name`s (an empty street leaves its dash: `brno-zabrdovice-`).
+  **The words matter**: `/detail/prodej/dum/x/x/<hash_id>` answered 404. Built links matched the
+  site's own for all 24 homes that were both in our answers and in four search pages another
+  session had saved that day.
+- Photos are on `d18-a.sdn.cz` (in the app's Content-Security-Policy; a photo on any other host
+  is left out). No image was requested.
+- What was probed (2026-12-08, from the Mac, 6 requests 3 to 4 s apart, about 1 s each, no
+  refusal): one cell of central Brno (16.60 to 16.65, 49.15 to 49.20): rentals page 1 and page 2
+  (60 each of 182), sales (300 of 495), rentals with the three filters (38); then a home's page
+  under made-up words, twice (a 302 to Seznam's sign-in bounce, as its pages give any first
+  visit, then 404 with `?noredirect=1`).
+- Fixtures: `sreality_*.json` are the four search answers cut to the fields the adapter reads,
+  one photo each: no agencies (`premise`) or advertisers (`user_id`). The search sends no phone
+  numbers or emails.
+
+```bash
+python -m hah_listings.cli probe sreality --channel rent --max-price 25000 --save /tmp/sreality
 ```
 
 ## Transports: direct, ProxyEmpire, Firecrawl
