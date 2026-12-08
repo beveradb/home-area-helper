@@ -183,6 +183,8 @@ interface Language {
   ordinal?: RegExp;
   /** a number written "1896/46" is the building's register number, then the number on the street: the second is the address (Czech) */
   streetNumberAfterSlash?: boolean;
+  /** words that start an address in a hamlet rather than on a street ("Lugar Onao 19", "Aldea Granda 11"): such an address is placed at the hamlet when no street answers */
+  placeStart?: Set<string>;
   /** the language's articles, which start many place names ("El Ejido", "Sa Pobla"): never the word a name is looked up by (LANGUAGE_NAME_STOP in pipeline/hah/geocode.py) */
   nameStop?: Set<string>;
   /** how people shorten and pad an address in this language, put the way the index has it ("C/ Mayor, 5, 3º B" is "Calle Mayor 5") */
@@ -249,7 +251,7 @@ export const LANGUAGES: Record<string, Language> = {
     streetStart: words("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement clos ruelle chaussee venelle hameau cite dreve montee traverse domaine cour sente villa steenweg"),
     ordinal: DUTCH_ORDINAL,
   },
-  es: { numberAfter: true, tidy: (t) => tidySpanish(t), nameStop: words("el los las lo del al els les dels sa ses es na en da do das dos y i"), streetStart: words("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa passeig rua kalea glorieta pasaje urbanizacion callejon calleja cuesta carril poligono travessera travessia cami passatge praza estrada etorbidea bidea errepidea lugar barrio aldea caserio poblado partida paraje sector diseminado diseminados") },
+  es: { numberAfter: true, tidy: (t) => tidySpanish(t), placeStart: words("lugar aldea caserio barrio poblado"), nameStop: words("el los las lo del al els les dels sa ses es na en da do das dos y i"), streetStart: words("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa passeig rua kalea glorieta pasaje urbanizacion callejon calleja cuesta carril poligono travessera travessia cami passatge praza estrada etorbidea bidea errepidea lugar barrio aldea caserio poblado partida paraje sector diseminado diseminados") },
   it: { numberAfter: true, streetStart: words("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita") },
   pt: { numberAfter: true, streetStart: words("rua avenida praca travessa estrada largo alameda calcada beco") },
 };
@@ -1439,6 +1441,8 @@ export class Geocoder {
     // a Dutch street that starts with an ordinal and has no number after it ("2e Weteringdwarsstraat"):
     // its "2e" is part of its name. (Checked before moving a number: "Hoofdweg 67e" is house 67e)
     const ordinalStreet = !!this.lang?.ordinal?.test(nameQuery.trim()) && numberFirst(nameQuery) === nameQuery;
+    // "Lugar Onao 19, Onao": an address in a hamlet, which has no street of its own on the map
+    const hamletP = this.hamletAddress(nameQuery);
     if (this.lang?.streetNumberAfterSlash) nameQuery = nameQuery.replace(/\b\d{1,5}\/(\d{1,4}[a-z]?)\b/gi, "$1");
     if (this.lang?.numberAfter) nameQuery = numberFirst(nameQuery);
     // a ZIP code in an address says roughly where, when nothing else does
@@ -1469,7 +1473,8 @@ export class Geocoder {
     // (only a name typed in full, or Google's "Name, address": not a hotel that is merely on King Street)
     const building = exact[0] ? [...whole, ...partial].find((p) => p.kind !== "street" && km(p.at, exact[0].at) < reach) : undefined;
     const numbered = exact.filter((r) => r.kind === "address");
-    const order = [...(building ? [building] : []), ...numbered, ...whole, ...exact, ...strong, ...partial];
+    const hamlet = await hamletP;
+    const order = [...(building ? [building] : []), ...numbered, ...(hamlet ? [hamlet] : []), ...whole, ...exact, ...strong, ...partial];
     // nothing matched well: a typo? ("Collage St", "King Stret", "Picadilly Circus")
     if (!order.length && fixTypos) {
       const fixed = await this.corrected(nameQuery);
@@ -1485,6 +1490,35 @@ export class Geocoder {
     }
     if (postcodeAfter) results.splice(Math.min(1, results.length), 0, postcodeAfter);
     return results.slice(0, 8);
+  }
+
+  /**
+   * "Lugar Onao 19, Onao" (`Language.placeStart`): the hamlet named after the kind word, as the
+   * address's rough position, when the gazetteer has a place of exactly that name (near the town
+   * given, when one is). Null otherwise.
+   */
+  private async hamletAddress(text: string): Promise<PlaceResult | null> {
+    const kinds = this.lang?.placeStart;
+    if (!kinds) return null;
+    const [first, ...after] = text.split(",").map((p) => p.trim());
+    // (the town may follow the number without a comma: "lugar llueves 12 llueves")
+    const m = /^(\S+)\s+(.+?)\s+(\d{1,4}[a-z]?)(?:\s+(\D.*))?$/i.exec(first ?? "");
+    if (!m || !kinds.has(normalise(m[1]))) return null;
+    const name = streetWords(m[2]);
+    const town = streetWords([m?.[4] ?? "", ...after].join(" ")).filter((t) => !STOP.has(t) && !/^\d+$/.test(t));
+    const found = (await this.scoredNames(m[2], undefined, false)).filter(
+      (s) => PLACE_KINDS.has(s.result.kind) && s.result.kind !== "city" && startsWithWords(streetWords(s.result.label), name) && streetWords(s.result.label).filter((w) => !STOP.has(w)).length === name.filter((w) => !STOP.has(w)).length,
+    );
+    if (!found.length) return null;
+    let pick = found[0].result;
+    if (town.length && !startsWithWords(name, town) && !startsWithWords(town, name)) {
+      const near = await this.placesNamed(town);
+      const close = found.find((s) => near.some((p) => km(p.at, s.result.at) <= p.km) || town.every((t) => streetWords(s.result.detail).some((w) => w.startsWith(t))));
+      // (a town nothing is called, "Insongu" for Isongu: only when the hamlet's name is unique)
+      if (!close && found.length > 1) return null;
+      pick = (close ?? found[0]).result;
+    }
+    return { label: `${m[1][0].toUpperCase()}${m[1].slice(1).toLowerCase()} ${pick.label} ${m[3]}`, detail: ["Address (approximate position)", pick.detail].filter(Boolean).join(", "), kind: "address", at: pick.at };
   }
 
   /** Gazetteer and named things together, best first. Comma parts after the first narrow it down. */
