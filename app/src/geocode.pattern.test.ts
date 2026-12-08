@@ -118,3 +118,12 @@ describe("other languages' addresses (geocode.language)", () => {
     expect((await es.search("calle mayor"))[0]).toMatchObject({ kind: "street", label: "Calle Mayor" });
   });
 });
+
+test("a full code the data doesn't hold gives its area (Ireland: only Eircode routing keys are open)", async () => {
+  const IE: PostcodeFormat = { pattern: "(?:[AC-FHKNPRTV-Y]\\d{2}|D6W)(?:\\s?[0-9AC-FHKNPRTV-Y]{4})?", shard: 3, areas: [3], position: "end", label: "Eircode", areaLabel: "Eircode area" };
+  const ie = geocoder({ "geocode/pc/D02.json": { D02: [-6.2546, 53.3382] } }, { postcode: "pattern", postcodeFormat: IE, countryNames: ["Ireland"], locale: "en-GB", find, bbox: [-10.7, 51.3, -5.3, 55.5] });
+  expect((await ie.search("D02 X285"))[0]).toMatchObject({ label: "D02", detail: "Eircode area", kind: "postcode", at: [-6.2546, 53.3382] });
+  expect((await ie.search("d02"))[0]).toMatchObject({ label: "D02", detail: "Eircode area" });
+  expect(await ie.search("T12 AB34")).toEqual([]);
+  expect((await ie.resolve("1 Grafton Street, Dublin 2, D02 X285"))?.detail).toBe("Eircode area");
+});

@@ -670,12 +670,22 @@ export class Geocoder {
     return shard?.[`${digits}${letters.toUpperCase()}`] ?? null;
   }
 
-  /** A point for a code of a country whose format the data describes, or null when there is no such code. */
-  async patternPostcode(code: string): Promise<LngLat | null> {
+  /**
+   * A point for a code of a country whose format the data describes, or null when there is no such
+   * code. Where the data holds only a code's area (Ireland: Eircode routing keys are open, full
+   * Eircodes aren't), a full code gives its area's point: `area` is then the part that was found.
+   */
+  async patternPostcode(code: string): Promise<{ at: LngLat; area?: string } | null> {
     if (!this.format) return null;
     const key = patternKey(code);
     const shard = await this.getJSON<Record<string, LngLat>>(`geocode/pc/${key.slice(0, this.format.shard)}.json`).catch(() => null);
-    return shard?.[key] ?? null;
+    if (!shard) return null;
+    if (shard[key]) return { at: shard[key], ...(this.format.areas?.includes(key.length) ? { area: key } : {}) };
+    for (const n of [...(this.format.areas ?? [])].sort((a, b) => b - a)) {
+      const area = key.slice(0, n);
+      if (key.length > n && shard[area]) return { at: shard[area], area };
+    }
+    return null;
   }
 
   /** A US ZIP code's point, from the shard named by its first three digits. */
@@ -1300,11 +1310,11 @@ export class Geocoder {
       // the whole text a code or one of its areas; or a code where an address has it, which is
       // dropped from the address and says roughly where. A number that isn't a code is left alone
       const found = postcodeInText(q, this.format);
-      const at = found ? await this.patternPostcode(found.code) : null;
-      if (found && at) {
-        const key = patternKey(found.code);
-        const area = !!this.format.areas?.includes(key.length);
-        const here: PlaceResult = { label: found.code.toUpperCase().replace(/\s+/g, " "), detail: area ? (this.format.areaLabel ?? this.format.label) : this.format.label, kind: "postcode", at };
+      const hit = found ? await this.patternPostcode(found.code) : null;
+      if (found && hit) {
+        const at = hit.at;
+        // (a full code the data doesn't hold is shown as its area: "D02", not a point it isn't at)
+        const here: PlaceResult = { label: hit.area ?? found.code.toUpperCase().replace(/\s+/g, " "), detail: hit.area ? (this.format.areaLabel ?? this.format.label) : this.format.label, kind: "postcode", at };
         if (found.whole || found.rest.length < 2 || /^\d+\s?[a-z]?$/i.test(found.rest)) return [here];
         postcodeAfter = here;
         nameQuery = found.rest;
@@ -1418,8 +1428,8 @@ export class Geocoder {
     }
     if (this.format) {
       const found = postcodeInText(text, this.format);
-      const at = found ? await this.patternPostcode(found.code) : null;
-      if (at) return { label: text, detail: this.format.label, kind: "postcode", at };
+      const hit = found ? await this.patternPostcode(found.code) : null;
+      if (hit) return { label: text, detail: hit.area ? (this.format.areaLabel ?? this.format.label) : this.format.label, kind: "postcode", at: hit.at };
     }
     const pc = this.ukCodes ? findPostcode(text) : null;
     if (pc) {
