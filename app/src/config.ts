@@ -39,6 +39,9 @@ export const REGIONS: Record<string, { path: string; blurb: string; home?: [numb
   no: { path: "/no", blurb: "The mainland and coastal islands" },
   nz: { path: "/nz", blurb: "North, South and Stewart Islands" },
   se: { path: "/se", blurb: "All 21 counties" },
+  // Alaska and Hawaii: no outline (neither has a neighbour that is a region)
+  "us-ak": { path: "/us/ak", blurb: "United States" },
+  "us-hi": { path: "/us/hi", blurb: "United States" },
   // every US state the outlines file holds (the lower 48 and DC), published or not: "/us/sc"
   ...Object.fromEntries(
     Object.entries(usHomes as unknown as Record<string, [number, number][]>).map(([code, home]) => [`us-${code}`, { path: `/us/${code}`, blurb: "United States", home }]),

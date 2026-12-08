@@ -72,15 +72,23 @@ for (const entry of index.regions) {
   const url = (override ?? m.listings.url).replace(/\/$/, "");
   services.add(url);
   for (const { name, body } of contractRequests(m, at)) {
-    const r = await fetch(`${url}/v1/check`, { method: "POST", headers, body: JSON.stringify(body) });
-    const text = await r.text();
+    // /v1/check takes 60 requests a minute from one address, and there are four for each of
+    // sixty-odd regions: paced under that, and a 429 waits as long as it says before asking again
+    let r = await fetch(`${url}/v1/check`, { method: "POST", headers, body: JSON.stringify(body) });
+    let text = await r.text();
+    for (let again = 0; r.status === 429 && again < 3; again++) {
+      const wait = Number((/"retryAfter":\s*(\d+)/.exec(text) ?? [])[1] ?? 30);
+      await sleep((wait + 1) * 1000);
+      r = await fetch(`${url}/v1/check`, { method: "POST", headers, body: JSON.stringify(body) });
+      text = await r.text();
+    }
     checked++;
     if (r.status === 200) console.log(`ok    ${name}`);
     else {
       console.log(`FAIL  ${name}: HTTP ${r.status} ${text.slice(0, 200)}`);
       failures.push(`${name}: ${r.status} ${text.slice(0, 80)}`);
     }
-    await sleep(300);
+    await sleep(1100);
   }
 }
 

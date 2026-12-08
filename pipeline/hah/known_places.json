@@ -477,5 +477,19 @@
   {"index": "pc", "code": "33000"},
   {"index": "find", "name": "Tour Eiffel"},
   {"index": "addr", "name": "Rue de la Paix", "town": "Paris"}
+ ],
+ "us-ak": [
+  {"index": "names", "name": "Anchorage", "kind": "city"},
+  {"index": "names", "name": "Fairbanks", "kind": "city"},
+  {"index": "names", "name": "University of Alaska Anchorage", "kind": "university"},
+  {"index": "pc", "code": "99501"},
+  {"index": "addr", "name": "Spenard Road", "town": "Anchorage"}
+ ],
+ "us-hi": [
+  {"index": "names", "name": "Honolulu", "kind": "city"},
+  {"index": "names", "name": "Hilo", "kind": "city"},
+  {"index": "names", "name": "University of Hawaiʻi at Mānoa", "kind": "university"},
+  {"index": "pc", "code": "96813"},
+  {"index": "addr", "name": "Kapahulu Avenue", "town": "Honolulu"}
  ]
 }

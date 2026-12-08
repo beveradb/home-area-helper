@@ -683,5 +683,27 @@
     "town": 0.94,
     "cdp-bare": 0.93,
     "cdp": 0.85
+  },
+  "us-hi": {
+    "all": 0.85,
+    "address-google": 0.88,
+    "address": 0.78,
+    "address-typed": 0.81,
+    "address-street-only": 0.91,
+    "zip": 0.98,
+    "cdp-bare": 0.85,
+    "cdp": 0.78
+  },
+  "us-ak": {
+    "all": 0.75,
+    "address-google": 0.74,
+    "address": 0.73,
+    "address-typed": 0.7,
+    "address-street-only": 0.8,
+    "zip": 0.98,
+    "town-bare": 0.86,
+    "town": 0.74,
+    "cdp-bare": 0.63,
+    "cdp": 0.5
   }
 }

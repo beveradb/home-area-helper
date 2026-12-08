@@ -540,7 +540,11 @@ def check_neighbours(region_dir: Path, region: str, report: Report) -> None:
         return
     have = {a["names"][-1].lower().replace(" ", "-") for a in areas if a.get("names")}
     missing = [e for e in extracts if e not in have]
-    if missing:
+    if missing == extracts[:1] and len(extracts) == 1:
+        # Alaska: its own boundary doesn't assemble (it crosses the antimeridian), and it has no
+        # neighbour to mistake a town for; its boroughs are there, and the manifest names the state
+        report.add("WARN", "neighbours", f"no admin area for {extracts[0]} itself (the only state in the region)")
+    elif missing:
         report.add("FAIL", "neighbours", f"no admin area for {', '.join(missing)}: its boundary is incomplete in the merged extract "
                    "(delete the cached us/<region>-buffered.osm.pbf and build geocode again)")
     else:
