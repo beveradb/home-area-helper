@@ -183,6 +183,49 @@ interface Language {
   ordinal?: RegExp;
   /** a number written "1896/46" is the building's register number, then the number on the street: the second is the address (Czech) */
   streetNumberAfterSlash?: boolean;
+  /** how people shorten and pad an address in this language, put the way the index has it ("C/ Mayor, 5, 3º B" is "Calle Mayor 5") */
+  tidy?: (text: string) => string;
+}
+
+/** Spanish (and Catalan, Galician) kinds of street as people shorten them, with or without a full stop. */
+const SPANISH_ABBREVIATIONS: [RegExp, string][] = [
+  [/(?<![\p{L}\d])c\s*\/\s*/giu, "Calle "], // "C/ Mayor", "c/mayor"
+  [/(?<![\p{L}\d])(?:cl|cll|clle)\.?(?=\s)/giu, "Calle"],
+  [/(?<![\p{L}\d])(?:avda|avd|avnda|av)\.?(?=\s)/giu, "Avenida"],
+  [/(?<![\p{L}\d])(?:pza|plza|pl)\.?(?=\s)/giu, "Plaza"],
+  [/(?<![\p{L}\d])(?:p\.?\s?º|pº|pso|po)\.?(?=\s)/giu, "Paseo"],
+  [/(?<![\p{L}\d])(?:ctra|crta)\.?(?=\s)/giu, "Carretera"],
+  [/(?<![\p{L}\d])(?:trav|trva|tvra)\.?(?=\s)/giu, "Travesía"],
+  [/(?<![\p{L}\d])urb\.?(?=\s)/giu, "Urbanización"],
+  [/(?<![\p{L}\d])rbla\.?(?=\s)/giu, "Rambla"],
+  [/(?<![\p{L}\d])(?:pg|pgde)\.?(?=\s)/giu, "Passeig"],
+  [/(?<![\p{L}\d])(?:gta|glta)\.?(?=\s)/giu, "Glorieta"],
+  [/(?<![\p{L}\d])(?:cmno|cno)\.?(?=\s)/giu, "Camino"],
+  [/(?<![\p{L}\d])(?:pje|psje)\.?(?=\s)/giu, "Pasaje"],
+  [/(?<![\p{L}\d])(?:ronda|rda)\.?(?=\s)/giu, "Ronda"],
+  [/(?<![\p{L}\d])pol\.?(?:\s+ind\.?)?(?=\s)/giu, "Polígono"],
+];
+/** What follows the number in a Spanish address and isn't the street's: floor and door ("3º 2ª", "2º izq.", "bajo B"), staircase, block. */
+const SPANISH_FLAT =
+  /(?<=\d[a-z]?)(?:(?:\s*,\s*|\s+)(?:(?:\d{1,2}\s?[ºª°]|\d{1,2}(?:er|r|n|t|o|a)\b|piso\s+\d+|planta\s+\d+|bajo|bj|entresuelo|entlo|ático|atico|principal|pral)\.?(?:\s*(?:[a-z]\b|\d{1,2}\s?[ºª°]?|izq(?:uierda|da)?|dcha|dch|der(?:echa)?|centro|ctro|int(?:erior)?|ext(?:erior)?)\.?)*|(?:esc(?:alera)?|bl(?:oque|q)?|pta|puerta|portal|local|apto|apartamento)\.?\s*[a-z\d]{1,3}))+(?=\s*(?:,|$))/giu;
+
+/**
+ * A Spanish address as the index has it: abbreviations spelled out ("C/", "Avda.", "Pº"), "nº"
+ * dropped, "s/n" (no number) dropped, the number moved up when a comma divides it from its street
+ * ("C/ Mayor, 5"), and the floor and door after it left out ("…, 3º 2ª").
+ */
+export function tidySpanish(text: string): string {
+  let t = text.replace(/\s+/g, " ").trim();
+  for (const [re, word] of SPANISH_ABBREVIATIONS) t = t.replace(re, word);
+  t = t
+    .replace(/(?<![\p{L}\d])(?:n\.?\s?º|nº|n°|núm|num|número|numero|no)\.?\s*(?=\d)/giu, "") // "nº 5", "núm. 5"
+    .replace(/(?<![\p{L}\d])s\s*\/\s*n(?![\p{L}\d])\.?/giu, "") // "s/n": sin número
+    .replace(/(?<=[\p{L}.])\s*,\s*(\d{1,4}[a-z]?)(?=\s*(?:,|$|\s+\d{1,2}\s?[ºª°]|\s+(?:bajo|piso|planta|esc|pta|puerta)\b))/iu, " $1"); // "Calle Mayor, 5"
+  t = t.replace(SPANISH_FLAT, "");
+  return t
+    .replace(/\s*,\s*(?:,\s*)*/g, ", ")
+    .replace(/^[,\s]+|[,\s]+$/g, "")
+    .replace(/\s+/g, " ");
 }
 const words = (s: string) => new Set(s.split(" "));
 export const LANGUAGES: Record<string, Language> = {
@@ -204,7 +247,7 @@ export const LANGUAGES: Record<string, Language> = {
     streetStart: words("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement clos ruelle chaussee venelle hameau cite dreve montee traverse domaine cour sente villa steenweg"),
     ordinal: DUTCH_ORDINAL,
   },
-  es: { numberAfter: true, streetStart: words("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa passeig rua kalea glorieta pasaje urbanizacion callejon calleja cuesta carril poligono travessera travessia cami passatge praza estrada etorbidea bidea errepidea") },
+  es: { numberAfter: true, tidy: (t) => tidySpanish(t), streetStart: words("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa passeig rua kalea glorieta pasaje urbanizacion callejon calleja cuesta carril poligono travessera travessia cami passatge praza estrada etorbidea bidea errepidea lugar barrio aldea caserio poblado partida paraje sector diseminado diseminados") },
   it: { numberAfter: true, streetStart: words("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita") },
   pt: { numberAfter: true, streetStart: words("rua avenida praca travessa estrada largo alameda calcada beco") },
 };
@@ -1298,7 +1341,8 @@ export class Geocoder {
    */
   async search(query: string, around?: LngLat, fixTypos = true): Promise<PlaceResult[]> {
     // ("13, rue Erasme": a comma after the house number, as Luxembourg and France write it, is no break)
-    const raw = dropCountry(query.trim(), this.opts.countryNames).replace(/^(\d{1,3}[a-z]?)\s*,\s*(?=\p{L})/iu, "$1 ");
+    const typed = this.lang?.tidy ? this.lang.tidy(query) : query;
+    const raw = dropCountry(typed.trim(), this.opts.countryNames).replace(/^(\d{1,3}[a-z]?)\s*,\s*(?=\p{L})/iu, "$1 ");
     if (raw.length < 2) return [];
     // `around` is passed down, not kept: two searches at once each rank around their own spot
     const pt = await this.point(raw, around);

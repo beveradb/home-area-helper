@@ -37,7 +37,7 @@ Sources and why: ``docs/DATA-SOURCES.md``; the data: ``docs/DATA.md`` "Spain". D
 - Timetables (lead): every feed that needs no key. Read from their publishers: Renfe (Cercanías;
   AVE, long and medium distance), Madrid (CRTM's interurban and urban buses and Metro Ligero, EMT
   without its ``frequencies.txt``: see ``emt_madrid``; and Metro de Madrid's last published file,
-  which ended in May 2026: Madrid's metro is missing), FGC, Valencia (EMT, Metrovalencia, the Generalitat's
+  which ended in May 2026: read on the same weekday inside its dates), FGC, Valencia (EMT, Metrovalencia, the Generalitat's
   intercity buses), Bizkaibus, Metro Bilbao, Málaga's EMT, Mallorca's TIB and Vigo. Everything
   else the Mobility Database's mirror holds for Spain, which includes its copies of the feeds
   that the national access point (nap.transportes.gob.es) gives out only with a key: those may
@@ -125,8 +125,8 @@ def postcodes() -> Iterator[tuple[str, float, float]]:
 
 
 # ---- timetables ------------------------------------------------------------------------------------
-def _feed(name: str, url: str, licence: str, attribution: str) -> Feed:
-    return Feed(name, Source(key=f"transit/es/{name}.zip", url=url, licence=licence, attribution=attribution))
+def _feed(name: str, url: str, licence: str, attribution: str, *, same_weekday: bool = False) -> Feed:
+    return Feed(name, Source(key=f"transit/es/{name}.zip", url=url, licence=licence, attribution=attribution), same_weekday=same_weekday)
 
 
 CRTM = "https://crtm.maps.arcgis.com/sharing/rest/content/items/{}/data"
@@ -142,8 +142,10 @@ PUBLISHERS: list[Feed] = [
     _feed("crtm-interurbanos", CRTM.format("885399f83408473c8d815e40c5e702b7"), CRTM_TERMS, "CRTM Madrid, interurban buses"),
     _feed("crtm-urbanos", CRTM.format("357e63c2904f43aeb5d8a267a64346d8"), CRTM_TERMS, "CRTM Madrid, urban buses of other towns"),
     _feed("crtm-metro-ligero", CRTM.format("aaed26cc0ff64b0c947ac0bc3e033196"), CRTM_TERMS, "CRTM Madrid, Metro Ligero"),
-    # stale when checked (calendar to 2026-05-27): no newer file was found, so Madrid's metro is a gap
-    _feed("crtm-metro", CRTM.format("5c7f2951962540d69ffe8f640d94c246"), CRTM_TERMS, "CRTM Madrid, Metro de Madrid"),
+    # CRTM's last file (published 2025-05-30) runs to 2026-05-27 and no newer one is public: Metro de
+    # Madrid's timetable (a headway per line and hour) hardly changes, so it is read on the same
+    # weekday inside its dates rather than left out (2026-12-08)
+    _feed("crtm-metro", CRTM.format("5c7f2951962540d69ffe8f640d94c246"), CRTM_TERMS, "CRTM Madrid, Metro de Madrid", same_weekday=True),
     _feed("fgc", "https://www.fgc.cat/google/google_transit.zip", "FGC open data terms (dadesobertes.fgc.cat; not read)",
           "Ferrocarrils de la Generalitat de Catalunya"),
     _feed("emt-valencia",
@@ -158,7 +160,8 @@ PUBLISHERS: list[Feed] = [
     _feed("emt-malaga", "https://gtfs.emtmalaga.es/GTFS/google_transit.zip", "not stated", "EMT Málaga"),
     _feed("tib-mallorca", "https://www.tib.org/documents/20124/478141/ctm-mallorca-es.zip", "TIB open data terms (not read)",
           "Consorci de Transports de Mallorca (TIB)"),
-    _feed("vitrasa-vigo", "https://datos.vigo.org/data/transporte/gtfs_vigo.zip", "not stated", "Vitrasa (Vigo)"),
+    # Vigo publishes one rolling week: read on the same weekday inside it
+    _feed("vitrasa-vigo", "https://datos.vigo.org/data/transporte/gtfs_vigo.zip", "not stated", "Vitrasa (Vigo)", same_weekday=True),
 ]
 EMT_MADRID_PUBLISHED = Source(key="transit/es/emt-madrid-published.zip", url="https://servicios.emtmadrid.es:8443/gtfs/transitemt.zip",
                               licence="not stated", attribution="EMT Madrid")
