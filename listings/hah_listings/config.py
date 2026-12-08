@@ -212,7 +212,18 @@ REGIONS: dict[str, RegionConfig] = {
 # The states added on 2026-12-08: Redfin's market (the state's name, with hyphens) and the bounds of
 # the ring the state's data is clipped to (pipeline/hah/regions/us_<st>.py).
 STATES: dict[str, tuple[str, tuple[float, float, float, float]]] = {
+    "us-az": ("arizona", (-115.35, 31.3, -108.47, 37.45)),
+    "us-fl": ("florida", (-88.24, 23.98, -79.46, 31.54)),
+    "us-ga": ("georgia", (-86.18, 29.88, -80.3, 35.48)),
+    "us-il": ("illinois", (-92.12, 36.49, -86.88, 42.99)),
+    "us-ma": ("massachusetts", (-74.13, 40.78, -69.31, 43.35)),
+    "us-mi": ("michigan", (-91.16, 41.17, -82.03, 48.44)),
+    "us-nj": ("new-jersey", (-76.15, 38.47, -73.29, 41.81)),
+    "us-oh": ("ohio", (-85.42, 37.95, -79.9, 42.4)),
+    "us-pa": ("pennsylvania", (-81.12, 39.27, -74.08, 42.67)),
+    "us-va": ("virginia", (-84.25, 36.06, -74.64, 39.94)),
     "us-vt": ("vermont", (-74.07, 42.27, -70.83, 45.36)),
+    "us-wa": ("washington", (-125.47, 45.04, -116.23, 49.08)),
 }
 REGIONS.update({
     id_: RegionConfig(id=id_, bbox=bbox, adapters=["redfin", "realtor", "rentcast"], redfin_market=market, currency="USD")

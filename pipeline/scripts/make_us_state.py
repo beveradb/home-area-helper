@@ -9,8 +9,8 @@ each state, done the same way for all of them:
 - the basemap's deepest zoom: 13 if the box's file stays under 450 MB (a dry run), else 12;
 - the address points: OpenAddresses' sources for the state, merged by
   ``scripts/make_openaddresses_csv.py`` (run that first);
-- the two counties held out of the index for the search corpus: one with a city and one rural,
-  neither among the most-searched. By rule: among counties with at least 1,500 usable points (a
+- the two counties held out of the index for the search corpus (two ZIP codes, in a state with
+  fewer than six usable counties): one with a city and one rural, neither among the most-searched. By rule: among counties with at least 1,500 usable points (a
   number, a street, a town and a ZIP), the one nearest 1.5% of the state's points (at least
   25,000; never one of the three biggest), and a smaller one nearest 0.3% (at least 5,000).
 
@@ -81,8 +81,11 @@ MIN_USABLE = 1500
 
 def ring_for(fips: str) -> tuple[list[list[float]], dict]:
     """``make_area.py``'s ring, rounded as it rounds it."""
-    for corners in (40, 48, 56, 64):
-        ring, info, state = area(fips, 30, corners)
+    for corners in (40, 48, 56, 64, 36, 32):
+        try:
+            ring, info, state = area(fips, 30, corners)
+        except RuntimeError:
+            continue  # "the simplified ring lost part of the margin" at this many corners
         cx, cy = ring.centroid.coords[0]
         away = lambda v, c: (math.ceil if v > c else math.floor)(v * 100) / 100  # noqa: E731
         coords = [[away(x, cx), away(y, cy)] for x, y in ring.exterior.coords[:-1]]
@@ -90,6 +93,28 @@ def ring_for(fips: str) -> tuple[list[list[float]], dict]:
         if p.is_valid and p.contains(state):
             info["state_bounds"] = state.bounds
             return coords, info
+    # A state that is nearly a rectangle (Colorado, Wyoming): make_area's simplifier loses part
+    # of its margin at every corner count. The margin's own bounds are within a few per cent of
+    # it, so they are the ring (only where no other country is near: nothing to leave out).
+    from shapely import make_valid
+
+    from scripts import make_area as ma
+
+    all_states = ma.states()
+    state = make_valid(all_states[fips])
+    keep = make_valid(ma.transform(ma.TO_DEG, ma.transform(ma.TO_M, state).buffer(30 * ma.METRES_PER_MILE)))
+    if ma.foreign_land().intersects(keep):
+        raise RuntimeError(f"no valid rounded ring for {fips}, and another country is near: draw it by hand")
+    w, s_, e, n = keep.bounds
+    w, s_, e, n = math.floor(w * 100) / 100, math.floor(s_ * 100) / 100, math.ceil(e * 100) / 100, math.ceil(n * 100) / 100
+    coords = [[w, s_], [e, s_], [e, n], [w, n]]
+    box = Polygon(coords)
+    if box.area > keep.area * 1.1:
+        raise RuntimeError(f"no valid rounded ring for {fips}, and it is no rectangle: draw it by hand")
+    km2 = lambda g: ma.transform(ma.TO_M, g).area / 1e6  # noqa: E731
+    reaches = {f"{k} {ma.GEOFABRIK[k]}": round(km2(make_valid(g).intersection(keep))) for k, g in sorted(all_states.items())
+               if k != fips and k in ma.GEOFABRIK and g.intersects(box)}
+    return coords, {"reaches": reaches, "state_bounds": state.bounds}
     raise RuntimeError(f"no valid rounded ring for {fips}: draw it by hand")
 
 
@@ -119,8 +144,8 @@ def basemap_zoom(bbox: list[float]) -> tuple[int, float]:
     raise RuntimeError(f"the basemap is over the limit even at z12 ({size / 1e6:.0f} MB)")
 
 
-def county_counts(st: str) -> tuple[Counter, Counter, int]:
-    """Points per county in the state's OpenAddresses CSV: all, and those the corpus can use."""
+def county_counts(st: str, column: str = "County") -> tuple[Counter, Counter, int]:
+    """Points per county (or ZIP code) in the state's OpenAddresses CSV: all, and those the corpus can use."""
     path = cache_dir() / f"us/oa-{st}-addresses.csv"
     if not path.exists():
         raise SystemExit(f"{path} is missing: run scripts/make_openaddresses_csv.py {st} {STATES[st][1]} first")
@@ -129,8 +154,8 @@ def county_counts(st: str) -> tuple[Counter, Counter, int]:
     with open(path, encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
             total += 1
-            c = r["County"]
-            if not c:
+            c = r[column].strip()
+            if not c or (column == "Post_Code" and not re.fullmatch(r"\d{5}", c)):
                 continue
             every[c] += 1
             if r["Post_Comm"].strip() and re.fullmatch(r"\d{5}", r["Post_Code"].strip()):
@@ -138,17 +163,21 @@ def county_counts(st: str) -> tuple[Counter, Counter, int]:
     return every, usable, total
 
 
-def hold_out(every: Counter, usable: Counter) -> tuple[str, str]:
+class TooFewCounties(Exception):
+    pass
+
+
+def hold_out(every: Counter, usable: Counter, floor: int = 25_000) -> tuple[str, str]:
     """A county with a city (about 1.5% of the state's points, at least 25,000; never one of the
     three biggest) and a rural one (about 0.3%, at least 5,000), both with enough usable points."""
     ranked = [c for c, _ in every.most_common() if usable[c] >= MIN_USABLE]
     if len(ranked) < 6:
-        raise SystemExit(f"only {len(ranked)} counties have {MIN_USABLE:,} usable points: choose the held-out areas by hand")
+        raise TooFewCounties(f"only {len(ranked)} counties have {MIN_USABLE:,} usable points")
     total = sum(every.values())
-    want = max(0.015 * total, 25_000)
+    want = max(0.015 * total, floor)
     city = min(ranked[3:], key=lambda c: abs(every[c] - want))
     smaller = [c for c in ranked if every[c] < every[city]] or [c for c in ranked[4:] if c != city]
-    want = max(0.003 * total, 5_000)
+    want = max(0.003 * total, floor / 5)
     rural = min(smaller, key=lambda c: abs(every[c] - want))
     return city, rural
 
@@ -163,7 +192,14 @@ def module(st: str) -> str:
     reach_note = ", ".join(f"{n} {km2:,}" for n, km2 in sorted(reaches.items(), key=lambda kv: -kv[1]) if km2 >= MIN_REACH_KM2)
     z, mb = basemap_zoom(bbox)
     every, usable, total = county_counts(st)
-    city, rural = hold_out(every, usable)
+    column, what = "County", "counties"
+    try:
+        city, rural = hold_out(every, usable)
+    except TooFewCounties:
+        # a state with a handful of counties (Delaware has three): two ZIP codes instead
+        column, what = "Post_Code", "ZIP codes"
+        every, usable, _ = county_counts(st, column)
+        city, rural = hold_out(every, usable, floor=6_000)
     rows = [coords[i:i + 6] for i in range(0, len(coords), 6)]
     ring = "\n".join("        " + " ".join(f"[{x}, {y}]," for x, y in row) for row in rows)
     kw = []
@@ -202,7 +238,7 @@ STATE = UsState(
     # Andrew's account and merged into one CSV by scripts/make_openaddresses_csv.py, each point
     # tagged with its Census county. Terms differ by source (docs/DATA-SOURCES.md, "OpenAddresses,
     # state by state"); Andrew's rule (2026-12-05) is to use every source we can reasonably reach.
-    # Two counties are held out of the index for the search corpus (app/corpus/search/README.md):
+    # Two {what} are held out of the index for the search corpus (app/corpus/search/README.md):
     # {city} ({every[city]:,} points) and {rural} ({every[rural]:,}, rural).
     address_points=AddressPoints(
         source=Source(
@@ -214,7 +250,7 @@ STATE = UsState(
                    "set -a; . ../.env; set +a; uv run python scripts/make_openaddresses_csv.py {st} {fips}",
         ),
         schema="nena-csv",
-        hold_out={{"County": frozenset({{"{city.upper()}", "{rural.upper()}"}})}},
+        hold_out={{"{column}": frozenset({{"{city.upper()}", "{rural.upper()}"}})}},
     ),
     address_points_credit={{"text": "Address points: {possessive} state, county and city registers, via OpenAddresses",
                            "url": "https://openaddresses.io"}},

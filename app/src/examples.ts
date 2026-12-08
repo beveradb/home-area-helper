@@ -118,7 +118,18 @@ export const EXAMPLES: Record<string, Example> = {
  * caption says it, lon, lat]. A state appears once its picture is in `assets/`.
  */
 const STATE_EXAMPLES: [string, string, string, number, number][] = [
+  ["az", "Arizona State University", "Arizona State University", -111.934, 33.4242],
+  ["fl", "University of Florida", "the University of Florida", -82.3549, 29.6436],
+  ["ga", "Georgia Institute of Technology", "Georgia Institute of Technology", -84.3963, 33.7756],
+  ["il", "University of Chicago", "the University of Chicago", -87.5987, 41.7886],
+  ["ma", "Harvard University", "Harvard University", -71.1167, 42.377],
+  ["mi", "University of Michigan", "the University of Michigan", -83.7382, 42.278],
+  ["nj", "Princeton University", "Princeton University", -74.6551, 40.3431],
+  ["oh", "The Ohio State University", "Ohio State University", -83.0305, 40.0067],
+  ["pa", "University of Pennsylvania", "the University of Pennsylvania", -75.1932, 39.9522],
+  ["va", "University of Virginia", "the University of Virginia", -78.508, 38.0336],
   ["vt", "University of Vermont", "the University of Vermont", -73.1965, 44.4779],
+  ["wa", "University of Washington", "the University of Washington", -122.3035, 47.6553],
 ];
 const pictures = import.meta.glob<string>("./assets/example-us-*.jpg", { eager: true, import: "default" });
 for (const [code, label, said, lon, lat] of STATE_EXAMPLES) {

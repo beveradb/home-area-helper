@@ -71,5 +71,82 @@
   {"index": "names", "name": "University of Vermont", "kind": "university"},
   {"index": "pc", "code": "05401"},
   {"index": "addr", "name": "Church Street", "town": "Burlington"}
+ ],
+ "us-fl": [
+  {"index": "names", "name": "Miami", "kind": "city"},
+  {"index": "names", "name": "Tampa", "kind": "city"},
+  {"index": "names", "name": "University of Florida", "kind": "university"},
+  {"index": "pc", "code": "33130"},
+  {"index": "addr", "name": "Biscayne Boulevard", "town": "Miami"}
+ ],
+ "us-pa": [
+  {"index": "names", "name": "Philadelphia", "kind": "city"},
+  {"index": "names", "name": "Pittsburgh", "kind": "city"},
+  {"index": "names", "name": "University of Pennsylvania", "kind": "university"},
+  {"index": "pc", "code": "19103"},
+  {"index": "addr", "name": "Market Street", "town": "Philadelphia"}
+ ],
+ "us-il": [
+  {"index": "names", "name": "Chicago", "kind": "city"},
+  {"index": "names", "name": "Springfield", "kind": "city"},
+  {"index": "names", "name": "University of Chicago", "kind": "university"},
+  {"index": "pc", "code": "60601"},
+  {"index": "addr", "name": "North Michigan Avenue", "town": "Chicago"}
+ ],
+ "us-oh": [
+  {"index": "names", "name": "Columbus", "kind": "city"},
+  {"index": "names", "name": "Cleveland", "kind": "city"},
+  {"index": "names", "name": "The Ohio State University", "kind": "university"},
+  {"index": "pc", "code": "43215"},
+  {"index": "addr", "name": "Euclid Avenue", "town": "Cleveland"}
+ ],
+ "us-ga": [
+  {"index": "names", "name": "Atlanta", "kind": "city"},
+  {"index": "names", "name": "Savannah", "kind": "city"},
+  {"index": "names", "name": "Georgia Institute of Technology", "kind": "university"},
+  {"index": "pc", "code": "30303"},
+  {"index": "addr", "name": "Bull Street", "town": "Savannah"}
+ ],
+ "us-mi": [
+  {"index": "names", "name": "Detroit", "kind": "city"},
+  {"index": "names", "name": "Grand Rapids", "kind": "city"},
+  {"index": "names", "name": "University of Michigan", "kind": "university"},
+  {"index": "pc", "code": "48226"},
+  {"index": "addr", "name": "Woodward Avenue", "town": "Detroit"}
+ ],
+ "us-nj": [
+  {"index": "names", "name": "Newark", "kind": "city"},
+  {"index": "names", "name": "Jersey City", "kind": "city"},
+  {"index": "names", "name": "Princeton University", "kind": "university"},
+  {"index": "pc", "code": "07102"},
+  {"index": "addr", "name": "Nassau Street", "town": "Princeton"}
+ ],
+ "us-va": [
+  {"index": "names", "name": "Richmond", "kind": "city"},
+  {"index": "names", "name": "Virginia Beach", "kind": "city"},
+  {"index": "names", "name": "University of Virginia", "kind": "university"},
+  {"index": "pc", "code": "23219"},
+  {"index": "addr", "name": "Monument Avenue", "town": "Richmond"}
+ ],
+ "us-wa": [
+  {"index": "names", "name": "Seattle", "kind": "city"},
+  {"index": "names", "name": "Spokane", "kind": "city"},
+  {"index": "names", "name": "University of Washington", "kind": "university"},
+  {"index": "pc", "code": "98101"},
+  {"index": "addr", "name": "Pike Street", "town": "Seattle"}
+ ],
+ "us-az": [
+  {"index": "names", "name": "Phoenix", "kind": "city"},
+  {"index": "names", "name": "Tucson", "kind": "city"},
+  {"index": "names", "name": "Arizona State University", "kind": "university"},
+  {"index": "pc", "code": "85004"},
+  {"index": "addr", "name": "Mill Avenue", "town": "Tempe"}
+ ],
+ "us-ma": [
+  {"index": "names", "name": "Boston", "kind": "city"},
+  {"index": "names", "name": "Worcester", "kind": "city"},
+  {"index": "names", "name": "Harvard University", "kind": "university"},
+  {"index": "pc", "code": "02108"},
+  {"index": "addr", "name": "Massachusetts Avenue", "town": "Cambridge"}
  ]
 }

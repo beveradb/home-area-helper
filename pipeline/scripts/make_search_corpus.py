@@ -243,7 +243,8 @@ def us_addresses(rng: random.Random, ap, rows_csv: Path, abbr: str, src: str, n:
 
     ``statewide`` draws from every other county instead: addresses that ARE in the index. Not an
     answer key (see reference/ in the corpus README): it shows what the points changed."""
-    held = ap.hold_out["County"]
+    # the column the region holds areas out by: counties, or ZIP codes in a state with few counties
+    column, held = next(iter(ap.hold_out.items()))
     out: list[dict] = []
     by_county: dict[str, list[dict]] = {"": []} if statewide else {c: [] for c in sorted(held)}
     # a register with its own names (New York's SAM) is read by NENA's, as the index reads it
@@ -252,7 +253,7 @@ def us_addresses(rng: random.Random, ap, rows_csv: Path, abbr: str, src: str, n:
         reader = csv.DictReader(f)
         reader.fieldnames = [own.get(c, c) for c in reader.fieldnames or []]
         for i, r in enumerate(reader):
-            county = (r["County"] or "").strip().upper()
+            county = (r[column] or "").strip().upper()
             if not (r["Add_Number"] and r["St_Name"] and r["X"]):
                 continue
             if statewide and county not in held:

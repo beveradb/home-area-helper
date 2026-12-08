@@ -155,6 +155,31 @@ playbook for candidates per country.
 
 ## Adding another US state (since 2026-11-30; corrected after North Carolina and Texas)
 
+**Since 2026-12-08 most of this list is one command.** `scripts/make_us_state.py <st>` writes the
+state's module from OpenAddresses' points: the ring, the neighbours' extracts, the view, the
+basemap's zoom, and the two held-out counties (two ZIP codes where a state has few counties), each
+by a stated rule (its docstring). The shared pieces need no per-state code: one test file checks
+every scaffolded module (`tests/test_us_more_states.py`, with the places each area must hold or
+leave out in `tests/us_state_places.json`), the corpus builder takes any state
+(`make_search_corpus.py us-xx`, ZIP prefixes in its `ZIP3`), the app's region table and addresses
+come from `app/src/data/us-home-outlines.json` (every state, published or not), examples and named
+searches are rows (`STATE_EXAMPLES` in `examples.ts`, `search.states.ts`), the listings service
+has a table (`STATES` in `listings/hah_listings/config.py`), and the example's picture is taken
+headless (`app/scripts/capture-example.mjs`). In short, for a new state:
+
+```bash
+cd pipeline
+set -a; . ../.env; set +a                                   # OPENADDRESSES_API_KEY
+uv run python scripts/make_openaddresses_csv.py xx <fips>   # its address points, one CSV
+uv run python scripts/make_us_state.py xx                   # hah/regions/us_xx.py
+# add its places to tests/us_state_places.json and hah/known_places.json; then:
+uv run hah build us-xx && uv run python scripts/make_search_corpus.py us-xx
+```
+
+Then measure, add its rows and picture, deploy the listings table, publish and merge, as below.
+Every US extract in the cache must be the same day's: fetch all the states' together. The steps
+that follow are what the command automates and what still needs a person: read them once.
+
 Everything US states share is in `pipeline/hah/regions/us_state.py` (`UsState`: the build
 steps, the national sources, the wording, the listings service). A state's own module is one
 `UsState(...)` with its configuration: `us_sc.py` (a `bbox`), `us_nc.py` (a hand-drawn `area`)
