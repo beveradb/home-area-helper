@@ -181,6 +181,8 @@ interface Language {
   streetEnd?: RegExp;
   streetStart?: Set<string>;
   ordinal?: RegExp;
+  /** a number written "1896/46" is the building's register number, then the number on the street: the second is the address (Czech) */
+  streetNumberAfterSlash?: boolean;
 }
 const words = (s: string) => new Set(s.split(" "));
 export const LANGUAGES: Record<string, Language> = {
@@ -193,7 +195,7 @@ export const LANGUAGES: Record<string, Language> = {
   // Icelandic: one word, the number after; the nominative and the dative an address is written in
   is: { numberAfter: true, streetEnd: /(?:gata|gotu|vegur|vegi|braut|stigur|stig|straeti|trod|sund|sundi|torg|torgi)$/ },
   // Czech: the number after the street; most streets are an adjective with no kind of street at all
-  cs: { numberAfter: true, streetStart: words("ulice trida namesti nabrezi") },
+  cs: { numberAfter: true, streetStart: words("ulice trida namesti nabrezi"), streetNumberAfterSlash: true },
   fr: { streetStart: words("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement clos ruelle chaussee venelle hameau cite dreve") },
   // Belgium: Dutch, French and German in one country, the number after the street in all three
   be: {
@@ -1374,6 +1376,7 @@ export class Geocoder {
     // a Dutch street that starts with an ordinal and has no number after it ("2e Weteringdwarsstraat"):
     // its "2e" is part of its name. (Checked before moving a number: "Hoofdweg 67e" is house 67e)
     const ordinalStreet = !!this.lang?.ordinal?.test(nameQuery.trim()) && numberFirst(nameQuery) === nameQuery;
+    if (this.lang?.streetNumberAfterSlash) nameQuery = nameQuery.replace(/\b\d{1,5}\/(\d{1,4}[a-z]?)\b/gi, "$1");
     if (this.lang?.numberAfter) nameQuery = numberFirst(nameQuery);
     // a ZIP code in an address says roughly where, when nothing else does
     const typedZip = this.zip ? zipInAddress(raw) : null;

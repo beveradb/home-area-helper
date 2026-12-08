@@ -141,6 +141,15 @@ describe("other languages' addresses (geocode.language)", () => {
     const fr = geocoder(nordic, { ...base, postcode: "none", language: "fr" });
     expect((await fr.search("12, rue de Rivoli, Paris"))[0]).toMatchObject({ kind: "address", label: "12 Rue de Rivoli" });
   });
+  test("Czech: the number after the street; of \"1896/46\" the second is the number on the street", async () => {
+    const files: Record<string, unknown> = {
+      "geocode/addr/keys/v.json": { vin: 1 },
+      "geocode/addr/vin.json": [["Vinohradská", "Praha, 12000", [["46", 14.4414, 50.0769], ["12", 14.4345, 50.0786]], [], 0]],
+    };
+    const cz = geocoder(files, { ...base, postcode: "none", language: "cs" });
+    expect((await cz.search("Vinohradská 12, Praha"))[0]).toMatchObject({ kind: "address", label: "Vinohradská 12" });
+    expect((await cz.search("Vinohradská 1896/46, Praha"))[0]).toMatchObject({ kind: "address", label: "Vinohradská 46", at: [14.4414, 50.0769] });
+  });
   test("Spanish: the kind of street first, the number after", async () => {
     const es = geocoder(nordic, { ...base, postcode: "none", language: "es" });
     expect((await es.search("Calle Mayor 3, Madrid"))[0]).toMatchObject({ kind: "address", label: "Calle Mayor 3" });

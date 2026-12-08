@@ -304,6 +304,17 @@ const CASES: Record<string, Case[]> = {
     { q: "Aalto University", expect: (r) => /Aalto/.test(r.label), near: [24.826, 60.185], km: 1.5 },
     { q: "Ateneum", expect: { label: "Ateneum" }, near: [24.944, 60.17], km: 0.5 },
   ],
+  cz: [
+    { q: "Praha", expect: { label: "Praha", kind: "city" }, near: [14.42, 50.087], km: 5 },
+    { q: "Prague", expect: { label: "Praha" }, near: [14.42, 50.087], km: 5 },
+    { q: "Brno", expect: { label: "Brno" }, near: [16.61, 49.192], km: 5 },
+    { q: "Plzen", expect: { label: "Plzeň" }, near: [13.378, 49.748], km: 5 },
+    { q: "602 00", expect: { label: "602 00", kind: "postcode" }, near: [16.6, 49.2], km: 3 },
+    { q: "Vinohradská 12, Praha", expect: { label: "Vinohradská 12", kind: "address" }, near: [14.4345, 50.0786], km: 0.3 },
+    // the register number, a slash, the number on the street: the second is the address
+    { q: "Vinohradská 1896/46, 120 00 Praha", expect: { label: "Vinohradská 46", kind: "address" }, near: [14.4414, 50.0769], km: 0.4 },
+    { q: "Karlův most", expect: { label: "Karlův most" }, near: [14.4117, 50.0864], km: 0.5 },
+  ],
   ie: [
     { q: "Dublin", expect: { label: "Dublin", kind: "city" }, near: [-6.26, 53.35], km: 5 },
     { q: "Cork", expect: { label: "Cork" }, near: [-8.47, 51.9], km: 5 },
