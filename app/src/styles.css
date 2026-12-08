@@ -151,6 +151,22 @@ button:disabled { cursor: not-allowed; }
   box-shadow: 0 2px 8px -2px rgba(42, 34, 51, 0.35);
 }
 @media (prefers-reduced-motion: reduce) { .overview-region { transition: none; } }
+/* zoom: a wheel, a pinch, a drag, or these buttons (the map is for a pointer; the list is the keyboard's) */
+.overview-map { touch-action: none; user-select: none; -webkit-user-select: none; }
+.overview[data-zoomed] .overview-map { cursor: grab; }
+.overview[data-zoomed] .overview-map:active { cursor: grabbing; }
+.overview-zoom {
+  position: absolute; right: 12px; bottom: 12px; display: flex; flex-direction: column; overflow: hidden;
+  border-radius: var(--r-ctl); background: #fff; box-shadow: 0 2px 8px -2px rgba(42, 34, 51, 0.35);
+}
+.overview-zoom button {
+  display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: none; color: var(--ink); cursor: pointer;
+}
+.overview-zoom button + button { border-top: 1px solid var(--rule); }
+.overview-zoom button:hover:not(:disabled) { background: var(--action-soft); }
+.overview-zoom button:disabled { color: #7b7382; opacity: 0.45; cursor: default; }
+/* Alaska and Hawaii, drawn small beside the United States: a frame says they are moved */
+.overview-inset { fill: none; stroke: #9fb9cb; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .map-why {
   position: absolute; left: 10px; top: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 0.4rem;
   min-height: 44px; padding: 0 0.9rem; border: 0; border-radius: 999px; background: #fff; font-weight: 700; font-size: var(--t1);
@@ -394,6 +410,9 @@ dialog.sheet.short { max-height: 55dvh; }
 .checks { display: flex; flex-direction: column; }
 .sources { display: flex; flex-direction: column; gap: 0.35rem; }
 .sources a { display: inline-flex; align-items: center; min-height: 44px; }
+/* "On this device" at the foot of "How this works": what's kept here, and clearing it (InfoSheet.tsx) */
+.start-again, .start-again [role="group"] { display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem; }
+.start-again h3, .start-again p { margin: 0; }
 
 .why-list { display: flex; flex-direction: column; gap: 0.25rem; }
 .why-list > li:first-child { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; font-weight: 700; padding-left: calc(22px + 0.6rem); }
