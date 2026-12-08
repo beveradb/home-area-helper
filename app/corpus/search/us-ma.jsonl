@@ -1,0 +1,836 @@
+{"q": "45 Dell Street, Montague, MA 01376, USA", "cat": "address-google", "at": [-72.55782, 42.59252], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "329 West Gill Road, Gill", "cat": "address", "at": [-72.52049, 42.65509], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "32 forest avenue greenfield ma 01301", "cat": "address-typed", "at": [-72.5978, 42.59992], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "15 I Street", "cat": "address-street-only", "at": [-72.5657, 42.60458], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "21 River Street, Conway, MA 01341, USA", "cat": "address-google", "at": [-72.69947, 42.50944], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "18 Highland Avenue, Greenfield", "cat": "address", "at": [-72.59331, 42.58487], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "16 bayberry court greenfield ma 01301", "cat": "address-typed", "at": [-72.61505, 42.61848], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "17 Hillside Road", "cat": "address-street-only", "at": [-72.54281, 42.58085], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "62 Northfield Road, Erving, MA 01344, USA", "cat": "address-google", "at": [-72.47954, 42.59229], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "412 Main Road, Gill", "cat": "address", "at": [-72.48664, 42.64633], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "3045 shelburne falls road conway ma 01341", "cat": "address-typed", "at": [-72.71719, 42.56752], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "68 Conway Street", "cat": "address-street-only", "at": [-72.73688, 42.59953], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "4 Grove Street, Gill, MA 01354, USA", "cat": "address-google", "at": [-72.54817, 42.60981], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "72 Watson Road, Ashfield", "cat": "address", "at": [-72.85874, 42.53952], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "16 cooleyville road new salem ma 01355", "cat": "address-typed", "at": [-72.35402, 42.47427], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "141 Westbrook Road", "cat": "address-street-only", "at": [-72.63792, 42.41944], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "416 Log Plain Road, Greenfield, MA 01301, USA", "cat": "address-google", "at": [-72.55484, 42.63893], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "104 Butterworth Road, Orange", "cat": "address", "at": [-72.26327, 42.66407], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "255 pine nook road deerfield ma 01342", "cat": "address-typed", "at": [-72.59191, 42.54083], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "5 Academy Drive", "cat": "address-street-only", "at": [-72.32985, 42.49972], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "8 Valley View Lane, Sunderland, MA 01375, USA", "cat": "address-google", "at": [-72.57801, 42.44535], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "367 Hoosac Road, Conway", "cat": "address", "at": [-72.65844, 42.52104], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "863 north main street orange ma 01364", "cat": "address-typed", "at": [-72.28397, 42.6292], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "31 Cheapside Street", "cat": "address-street-only", "at": [-72.5894, 42.5708], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "61 Hillside Road, Apt 1, Montague, MA 01351, USA", "cat": "address-google", "at": [-72.5384, 42.58625], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "194 Briar Way, Greenfield", "cat": "address", "at": [-72.5954, 42.5749], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "44 cave hill road leverett ma 01054", "cat": "address-typed", "at": [-72.49621, 42.48898], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "225 Hoosac Road", "cat": "address-street-only", "at": [-72.65887, 42.51832], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "29 Winchester Road, Warwick, MA 01378, USA", "cat": "address-google", "at": [-72.33914, 42.68505], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "10 Chester Street, Montague", "cat": "address", "at": [-72.54421, 42.5906], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "194 north main street south deerfield ma 01373", "cat": "address-typed", "at": [-72.60633, 42.49342], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "679 Bald Mountain Road", "cat": "address-street-only", "at": [-72.55703, 42.72594], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "909 Wendell Road, Warwick, MA 01378, USA", "cat": "address-google", "at": [-72.35554, 42.62571], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "10 Spring Street, Buckland", "cat": "address", "at": [-72.74371, 42.60047], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "100 hemenway road leverett ma 01054", "cat": "address-typed", "at": [-72.48222, 42.49831], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "3 High Street", "cat": "address-street-only", "at": [-72.7349, 42.60412], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "294 West Pelham Road, Shutesbury, MA 01072, USA", "cat": "address-google", "at": [-72.43504, 42.43063], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "84 Munson Street, Greenfield", "cat": "address", "at": [-72.62518, 42.57924], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "166 moosehorn road new salem ma 01355", "cat": "address-typed", "at": [-72.3528, 42.52828], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "22 Wellington Street", "cat": "address-street-only", "at": [-72.74357, 42.60595], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "466 Adams Road, Greenfield, MA 01301, USA", "cat": "address-google", "at": [-72.55532, 42.63845], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "199 Main Street, Northfield", "cat": "address", "at": [-72.44757, 42.71034], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "185 river road whately ma 01373", "cat": "address-typed", "at": [-72.59529, 42.44672], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "17 Frederick Road", "cat": "address-street-only", "at": [-72.61229, 42.60022], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "27 Riverside Drive, Orange, MA 01364, USA", "cat": "address-google", "at": [-72.26869, 42.57816], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "8 Coolidge Avenue, Montague", "cat": "address", "at": [-72.54487, 42.5908], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "106 main street shelburne ma 01370", "cat": "address-typed", "at": [-72.73702, 42.61052], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "55 Turners Falls Road", "cat": "address-street-only", "at": [-72.54923, 42.59389], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "118 Emerson Hollow Road, Conway, MA 01341, USA", "cat": "address-google", "at": [-72.69717, 42.51494], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "15 Brookside Avenue, Greenfield", "cat": "address", "at": [-72.59292, 42.64179], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "113 new athol road orange ma 01364", "cat": "address-typed", "at": [-72.26618, 42.58532], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "493 Daniel Shays Highway", "cat": "address-street-only", "at": [-72.33797, 42.49446], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "35 Abbott Street, Greenfield, MA 01301, USA", "cat": "address-google", "at": [-72.59986, 42.59628], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "308 Buckland Road, Ashfield", "cat": "address", "at": [-72.80057, 42.53502], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "111 bungalow avenue greenfield ma 01301", "cat": "address-typed", "at": [-72.59148, 42.61328], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "200 Legate Hill Road", "cat": "address-street-only", "at": [-72.89606, 42.64539], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "70 Devens Street, Greenfield, MA 01301, USA", "cat": "address-google", "at": [-72.61024, 42.58939], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "31/2 Osgood Street, Greenfield", "cat": "address", "at": [-72.59968, 42.58994], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "15 sunset drive orange ma 01364", "cat": "address-typed", "at": [-72.3016, 42.5658], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "74 Long Hill Road", "cat": "address-street-only", "at": [-72.51529, 42.45575], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "280 Holtshire Road, Orange, MA 01364, USA", "cat": "address-google", "at": [-72.32685, 42.56744], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "309 Millers Falls Road, Northfield", "cat": "address", "at": [-72.46782, 42.62609], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "41 eagleville road orange ma 01364", "cat": "address-typed", "at": [-72.28284, 42.55728], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "146 Munson Street", "cat": "address-street-only", "at": [-72.6247, 42.57609], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "80 South Mill River Road, South Deerfield, MA 01373, USA", "cat": "address-google", "at": [-72.63307, 42.48299], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "85 Whately Road, Conway", "cat": "address", "at": [-72.69664, 42.50414], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "30 silver street greenfield ma 01301", "cat": "address-typed", "at": [-72.58331, 42.6046], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "3 Millers Falls Road", "cat": "address-street-only", "at": [-72.55079, 42.59917], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "72 Federal Street, Greenfield, MA 01301, USA", "cat": "address-google", "at": [-72.59954, 42.58991], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "62 King Street, Orange", "cat": "address", "at": [-72.30612, 42.5853], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "39 broad hill road leverett ma 01054", "cat": "address-typed", "at": [-72.46112, 42.44613], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "43 Grove Street", "cat": "address-street-only", "at": [-72.60948, 42.5938], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "16 North/South Road, Shelburne, MA 01370, USA", "cat": "address-google", "at": [-72.65528, 42.61033], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "28 Montague Street, Montague", "cat": "address", "at": [-72.55925, 42.59853], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "85 bald mountain road bernardston ma 01337", "cat": "address-typed", "at": [-72.54064, 42.67595], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "155 Hemenway Road", "cat": "address-street-only", "at": [-72.48085, 42.49312], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "161 Van Nuys Road, Colrain, MA 01340, USA", "cat": "address-google", "at": [-72.64664, 42.64473], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "16 East Brook Drive, Heath", "cat": "address", "at": [-72.7945, 42.67244], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "132 sand gully road north south deerfield ma 01373", "cat": "address-typed", "at": [-72.62846, 42.5135], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "69 Boyle Road", "cat": "address-street-only", "at": [-72.5, 42.65142], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "1 Osgood Street, Greenfield, MA 01301, USA", "cat": "address-google", "at": [-72.59954, 42.58991], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "118 Conway Street, Greenfield", "cat": "address", "at": [-72.60747, 42.59151], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "30 whitney street orange ma 01364", "cat": "address-typed", "at": [-72.29981, 42.58978], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "274 French King Highway", "cat": "address-street-only", "at": [-72.50444, 42.60681], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "43 Archambo Road, Colrain, MA 01340, USA", "cat": "address-google", "at": [-72.75488, 42.68402], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "621 Amherst Road, Sunderland", "cat": "address", "at": [-72.54605, 42.43302], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "56 rockland road greenfield ma 01301", "cat": "address-typed", "at": [-72.58435, 42.61722], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "69 Orange Road", "cat": "address-street-only", "at": [-72.33971, 42.67674], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "80 Tower Road, Charlemont, MA 01339, USA", "cat": "address-google", "at": [-72.91108, 42.63529], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "90 Birch Street, Greenfield", "cat": "address", "at": [-72.60083, 42.60435], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "31 pickett lane greenfield ma 01301", "cat": "address-typed", "at": [-72.61036, 42.61311], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "118 North Leverett Road", "cat": "address-street-only", "at": [-72.48435, 42.50525], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "66 Oakman Street, Montague, MA 01376, USA", "cat": "address-google", "at": [-72.55375, 42.59112], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "510 Little Mohawk Road, Shelburne", "cat": "address", "at": [-72.68601, 42.62464], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "21 kings highway rowe ma 01367", "cat": "address-typed", "at": [-72.89812, 42.69067], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "42 Thibodeau Drive", "cat": "address-street-only", "at": [-72.76718, 42.66756], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "5 Camp Drive, Orange, MA 01364, USA", "cat": "address-google", "at": [-72.31599, 42.56348], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "244 Old Winchester Road, Warwick", "cat": "address", "at": [-72.33348, 42.69535], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "548 wendell road shutesbury ma 01072", "cat": "address-typed", "at": [-72.42053, 42.4875], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "236 East Oxbow Road", "cat": "address-street-only", "at": [-72.78003, 42.63893], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "350 Chestnut Hill Road, Warwick, MA 01378, USA", "cat": "address-google", "at": [-72.36358, 42.66103], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "921 Bernardston Road, Greenfield", "cat": "address", "at": [-72.57292, 42.63014], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "11 phillips street greenfield ma 01301", "cat": "address-typed", "at": [-72.60767, 42.59084], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "82 Fort Square", "cat": "address-street-only", "at": [-72.6083, 42.58769], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "449 Millers Falls Road, Montague, MA 01349, USA", "cat": "address-google", "at": [-72.49997, 42.57707], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "13 Ridge Road, Erving", "cat": "address", "at": [-72.45447, 42.58843], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "131 mechanic street orange ma 01364", "cat": "address-typed", "at": [-72.30527, 42.59558], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "519 East River Street", "cat": "address-street-only", "at": [-72.2818, 42.5778], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "53 Conway Street, Greenfield, MA 01301, USA", "cat": "address-google", "at": [-72.60618, 42.58916], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "150 Parmenter Road, Bernardston", "cat": "address", "at": [-72.53288, 42.67225], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "152c john ford road ashfield ma 01330", "cat": "address-typed", "at": [-72.85594, 42.49831], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "599 Bald Mountain Road", "cat": "address-street-only", "at": [-72.54807, 42.7083], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "16 Avery Brook Road, Charlemont, MA 01370, USA", "cat": "address-google", "at": [-72.80413, 42.61967], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "4 Wentworth Avenue, Montague", "cat": "address", "at": [-72.54056, 42.5913], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "80c turners falls road montague ma 01376", "cat": "address-typed", "at": [-72.54915, 42.59146], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "218 Log Plain Road", "cat": "address-street-only", "at": [-72.56943, 42.64125], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "362 Montague Road, Shutesbury, MA 01072, USA", "cat": "address-google", "at": [-72.43663, 42.47269], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "11 Pray Drive, Greenfield", "cat": "address", "at": [-72.61192, 42.59297], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "40 thayer street south deerfield ma 01373", "cat": "address-typed", "at": [-72.60933, 42.47317], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "1284 Williamsburg Road", "cat": "address-street-only", "at": [-72.76213, 42.48009], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "1 Navaho Lane, Heath, MA 01340, USA", "cat": "address-google", "at": [-72.79471, 42.67311], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "520 East River Street, Orange", "cat": "address", "at": [-72.28665, 42.57852], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "433 turners falls road montague ma 01351", "cat": "address-typed", "at": [-72.533, 42.55138], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "61 Old North Dana Road", "cat": "address-street-only", "at": [-72.26918, 42.50762], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "85 Randall Road, Montague, MA 01351, USA", "cat": "address-google", "at": [-72.55566, 42.5749], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "245 South Main Street, Orange", "cat": "address", "at": [-72.30829, 42.58228], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "85 lee road south deerfield ma 01373", "cat": "address-typed", "at": [-72.63245, 42.50353], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "80 Fourth Street", "cat": "address-street-only", "at": [-72.55663, 42.60676], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "215 West Oxbow Road, Charlemont, MA 01370, USA", "cat": "address-google", "at": [-72.79658, 42.63546], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "15 Sycamore Meadow Road, Sunderland", "cat": "address", "at": [-72.57488, 42.46841], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "14 wood place orange ma 01364", "cat": "address-typed", "at": [-72.30768, 42.59551], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "2029 Hawley Road", "cat": "address-street-only", "at": [-72.85874, 42.55663], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "29 Wendell Road, New Salem, MA 01355, USA", "cat": "address-google", "at": [-72.3362, 42.50623], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "855 Wendell Road, Warwick", "cat": "address", "at": [-72.35186, 42.62561], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "75 phillips street greenfield ma 01301", "cat": "address-typed", "at": [-72.61274, 42.59047], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "23 Beech Street", "cat": "address-street-only", "at": [-72.60687, 42.59497], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "306 Davis Street, Apt 2, Greenfield, MA 01301, USA", "cat": "address-google", "at": [-72.60021, 42.60071], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "171 Wells Street, Greenfield", "cat": "address", "at": [-72.6055, 42.59456], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "37 fosters road montague ma 01351", "cat": "address-typed", "at": [-72.54403, 42.50962], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "436 Huckle Hill Road", "cat": "address-street-only", "at": [-72.52854, 42.6996], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "2 Warner Street, Montague, MA 01376, USA", "cat": "address-google", "at": [-72.57248, 42.58916], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "51 State Street, Buckland", "cat": "address", "at": [-72.74119, 42.60499], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "186 mountain road erving ma 01344", "cat": "address-typed", "at": [-72.4159, 42.62428], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "57 Clesson Brook Road", "cat": "address-street-only", "at": [-72.81371, 42.57771], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "19 Pray Drive, Greenfield, MA 01301, USA", "cat": "address-google", "at": [-72.61192, 42.59297], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "22 Stage Road, South Deerfield", "cat": "address", "at": [-72.5865, 42.49549], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "14 halligan avenue shelburne ma 01370", "cat": "address-typed", "at": [-72.72999, 42.60151], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "1296 Conway Road", "cat": "address-street-only", "at": [-72.77467, 42.50983], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "51 Madison Circle, Greenfield, MA 01301, USA", "cat": "address-google", "at": [-72.58983, 42.59242], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "6 Dusty Lane, Orange", "cat": "address", "at": [-72.23622, 42.61861], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "127 hillcrest drive bernardston ma 01337", "cat": "address-typed", "at": [-72.56718, 42.66082], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "3A Griswold Street", "cat": "address-street-only", "at": [-72.55161, 42.59792], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "44 Prospect Street, Greenfield, MA 01301, USA", "cat": "address-google", "at": [-72.59637, 42.58487], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "33 Linden Avenue, Greenfield", "cat": "address", "at": [-72.59825, 42.59956], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "175 east buckland road buckland ma 01370", "cat": "address-typed", "at": [-72.77412, 42.56887], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "85 Overland Road", "cat": "address-street-only", "at": [-72.57682, 42.61057], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "11 Cabot Street, Montague, MA 01376, USA", "cat": "address-google", "at": [-72.57851, 42.58642], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "6 Coates Avenue, South Deerfield", "cat": "address", "at": [-72.6087, 42.47604], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "14 high street shelburne ma 01370", "cat": "address-typed", "at": [-72.73536, 42.60504], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "23 Warfield Road", "cat": "address-street-only", "at": [-72.88072, 42.62852], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "116 Federal Street, Apt 2, Greenfield, MA 01301, USA", "cat": "address-google", "at": [-72.59879, 42.59125], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "197 Wendell Road, Shutesbury", "cat": "address", "at": [-72.40979, 42.46579], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "5w keegan lane greenfield ma 01301", "cat": "address-typed", "at": [-72.62528, 42.59141], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "8 Lake Drive", "cat": "address-street-only", "at": [-72.43572, 42.50082], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "28 Conway Street, Greenfield, MA 01301, USA", "cat": "address-google", "at": [-72.60647, 42.58837], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "36 Green Pond Road, Montague", "cat": "address", "at": [-72.50251, 42.5687], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "80 beech street greenfield ma 01301", "cat": "address-typed", "at": [-72.60758, 42.59826], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "30 Walnut Street", "cat": "address-street-only", "at": [-72.54454, 42.60975], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "136 Turnpike Road, Montague, MA 01376, USA", "cat": "address-google", "at": [-72.55498, 42.58818], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "130 Colrain Street, Greenfield", "cat": "address", "at": [-72.61651, 42.59071], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "29 deer run path heath ma 01340", "cat": "address-typed", "at": [-72.7917, 42.6711], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "13 Wisdom Place", "cat": "address-street-only", "at": [-72.61909, 42.57453], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "7 Sugarloaf Street, South Deerfield, MA 01373, USA", "cat": "address-google", "at": [-72.60674, 42.47675], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "245 Briar Way, Greenfield", "cat": "address", "at": [-72.5962, 42.57586], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "772 colrain road greenfield ma 01301", "cat": "address-typed", "at": [-72.63545, 42.61978], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "32 Coombs Avenue", "cat": "address-street-only", "at": [-72.31878, 42.58483], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "831 Shelburne Falls Road, Conway, MA 01341, USA", "cat": "address-google", "at": [-72.70203, 42.5305], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "1411 Mohawk Trail, Shelburne", "cat": "address", "at": [-72.65454, 42.60848], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "174 locke hill road wendell ma 01379", "cat": "address-typed", "at": [-72.41626, 42.51184], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "73 State Street", "cat": "address-street-only", "at": [-72.74011, 42.60664], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "12 Columbia Avenue, Orange, MA 01364, USA", "cat": "address-google", "at": [-72.26539, 42.57966], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "286 Montague Road, Shutesbury", "cat": "address", "at": [-72.43231, 42.46919], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "108 colrain shelburne road shelburne ma 01370", "cat": "address-typed", "at": [-72.67135, 42.61759], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "25 Freeman Drive", "cat": "address-street-only", "at": [-72.5913, 42.59147], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "19 Sycamore Meadow Road, Sunderland, MA 01375, USA", "cat": "address-google", "at": [-72.57492, 42.46899], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "65 Beech Street, Greenfield", "cat": "address", "at": [-72.60699, 42.59736], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "120 christian lane whately ma 01373", "cat": "address-typed", "at": [-72.61357, 42.44543], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "319 Brattleboro Road", "cat": "address-street-only", "at": [-72.54878, 42.69223], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "99 Jones Corner Road, Conway, MA 01341, USA", "cat": "address-google", "at": [-72.7294, 42.5512], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "10 Kendrick Road, Buckland", "cat": "address", "at": [-72.74701, 42.59966], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "552 south river road charlemont ma 01339", "cat": "address-typed", "at": [-72.83789, 42.61626], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "429 Turners Falls Road", "cat": "address-street-only", "at": [-72.53295, 42.55177], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "73 Adams Street, Orange, MA 01364, USA", "cat": "address-google", "at": [-72.30738, 42.58478], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "521 Jones Cemetery Road, Orange", "cat": "address", "at": [-72.27453, 42.62057], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "64 bald mountain road bernardston ma 01337", "cat": "address-typed", "at": [-72.54169, 42.67441], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "36 Highland Avenue", "cat": "address-street-only", "at": [-72.44725, 42.70604], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "20B Duncan Drive, South Deerfield, MA 01373, USA", "cat": "address-google", "at": [-72.6354, 42.50985], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "7 Franklin Street, Montague", "cat": "address", "at": [-72.49347, 42.57894], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "488 fox hill road bernardston ma 01337", "cat": "address-typed", "at": [-72.57568, 42.67951], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "21 Old County Road", "cat": "address-street-only", "at": [-72.26478, 42.50697], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "15 Pray Drive, Greenfield, MA 01301, USA", "cat": "address-google", "at": [-72.61192, 42.59297], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "14 South Plain Road, Sunderland", "cat": "address", "at": [-72.55235, 42.43079], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "41 hemenway road leverett ma 01054", "cat": "address-typed", "at": [-72.4903, 42.5038], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "179 Bald Mountain Road", "cat": "address-street-only", "at": [-72.53936, 42.68273], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "50 Sugarloaf Street, South Deerfield, MA 01373, USA", "cat": "address-google", "at": [-72.60348, 42.47359], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "60 Steam Mill Road, Deerfield", "cat": "address", "at": [-72.59887, 42.52704], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "5 waterfall drive heath ma 01340", "cat": "address-typed", "at": [-72.79367, 42.67741], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "30 Glenwood Avenue", "cat": "address-street-only", "at": [-72.26612, 42.57963], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "75 Cheney Street, Orange, MA 01364, USA", "cat": "address-google", "at": [-72.3103, 42.58579], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "159 Hope Street, Greenfield", "cat": "address", "at": [-72.59659, 42.58058], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "242 green river road greenfield ma 01301", "cat": "address-typed", "at": [-72.63016, 42.63202], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "85 Bungalow Avenue", "cat": "address-street-only", "at": [-72.58975, 42.61285], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "193 Turnpike Road, Montague, MA 01376, USA", "cat": "address-google", "at": [-72.54714, 42.58868], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "23 Stone Road, Wendell", "cat": "address", "at": [-72.40315, 42.57025], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "111 hidden ledge drive conway ma 01341", "cat": "address-typed", "at": [-72.65736, 42.51538], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "42 Adams Road", "cat": "address-street-only", "at": [-72.56257, 42.61719], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "317 West Gill Road, Gill, MA 01354, USA", "cat": "address-google", "at": [-72.52026, 42.65323], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "225 Main Street, Northfield", "cat": "address", "at": [-72.44705, 42.71215], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "1 i street montague ma 01376", "cat": "address-typed", "at": [-72.56534, 42.60483], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "72 Brittingham Hill Road", "cat": "address-street-only", "at": [-72.92955, 42.68812], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "116 Main Street, Orange, MA 01364, USA", "cat": "address-google", "at": [-72.26864, 42.63562], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "156 Chestnut Hill Road, Orange", "cat": "address", "at": [-72.34562, 42.55228], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "232 west river street orange ma 01364", "cat": "address-typed", "at": [-72.3209, 42.58942], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "160 Long Plain Road", "cat": "address-street-only", "at": [-72.52919, 42.45201], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "40 Sugarloaf Street, South Deerfield, MA 01373, USA", "cat": "address-google", "at": [-72.60479, 42.47458], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "4D Sugarloaf Street, South Deerfield", "cat": "address", "at": [-72.60791, 42.47695], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "302 leverett road shutesbury ma 01072", "cat": "address-typed", "at": [-72.43666, 42.44841], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "241 Conway Street", "cat": "address-street-only", "at": [-72.60903, 42.59802], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "506 Tea Street, Charlemont, MA 01339, USA", "cat": "address-google", "at": [-72.91697, 42.6415], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "229 Thompson Road, Colrain", "cat": "address", "at": [-72.75167, 42.72724], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "36 beech street greenfield ma 01301", "cat": "address-typed", "at": [-72.60737, 42.59558], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "13 Fourth Street", "cat": "address-street-only", "at": [-72.55831, 42.60819], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "65A Mill Village Road, South Deerfield, MA 01373, USA", "cat": "address-google", "at": [-72.61755, 42.50602], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "1 Henry Avenue, Montague", "cat": "address", "at": [-72.54904, 42.59592], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "18 franklin hill road colrain ma 01340", "cat": "address-typed", "at": [-72.70143, 42.71214], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "113B Conway Street", "cat": "address-street-only", "at": [-72.60656, 42.59133], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "87 Cross Street, Bernardston, MA 01337, USA", "cat": "address-google", "at": [-72.54904, 42.66332], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "36 Russell Street, Greenfield", "cat": "address", "at": [-72.5948, 42.58189], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "39 lake pleasant road montague ma 01351", "cat": "address-typed", "at": [-72.51847, 42.55378], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "10 Quincy Street", "cat": "address-street-only", "at": [-72.59794, 42.59811], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "72 Haydenville Road, Whately, MA 01039, USA", "cat": "address-google", "at": [-72.6678, 42.41916], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "68 Academy Hill Road, Conway", "cat": "address", "at": [-72.69918, 42.50753], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "14 miner street greenfield ma 01301", "cat": "address-typed", "at": [-72.61801, 42.58606], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "333 Hope Street", "cat": "address-street-only", "at": [-72.59045, 42.57238], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "9 Burnett Street, Montague, MA 01376, USA", "cat": "address-google", "at": [-72.55841, 42.59989], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "3B Keegan Lane, Greenfield", "cat": "address", "at": [-72.62528, 42.59141], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "387 montague road wendell ma 01379", "cat": "address-typed", "at": [-72.45326, 42.54963], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "85 Avenue A", "cat": "address-street-only", "at": [-72.55635, 42.60813], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "24 Harwood Drive, Bernardston, MA 01337, USA", "cat": "address-google", "at": [-72.53597, 42.67166], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "179 Main Street, Northfield", "cat": "address", "at": [-72.44788, 42.70843], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "26 snowberry circle south deerfield ma 01373", "cat": "address-typed", "at": [-72.59533, 42.47181], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "48 Dell Street", "cat": "address-street-only", "at": [-72.55841, 42.59276], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "46 Schoolhouse Road, Conway, MA 01341, USA", "cat": "address-google", "at": [-72.70515, 42.50735], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "2 Wigwam Drive, Heath", "cat": "address", "at": [-72.79122, 42.67862], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "36 green river road greenfield ma 01301", "cat": "address-typed", "at": [-72.6353, 42.62349], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "34 Winter Street", "cat": "address-street-only", "at": [-72.30699, 42.59589], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "143 Clesson Brook Road, Buckland, MA 01339, USA", "cat": "address-google", "at": [-72.8374, 42.58133], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "90A Sugarloaf Street, South Deerfield", "cat": "address", "at": [-72.59762, 42.46939], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "466 four mile brook road northfield ma 01360", "cat": "address-typed", "at": [-72.43826, 42.63518], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "426 Long Plain Road", "cat": "address-street-only", "at": [-72.51658, 42.48738], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "70 South Mill River Road, South Deerfield, MA 01373, USA", "cat": "address-google", "at": [-72.63266, 42.48437], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "8 Heather Court, Greenfield", "cat": "address", "at": [-72.6175, 42.62015], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "554 east main street orange ma 01364", "cat": "address-typed", "at": [-72.28513, 42.58667], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "497R Mohawk Trail", "cat": "address-street-only", "at": [-72.63373, 42.59669], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "269 Captain Beers Plain Road, Northfield, MA 01360, USA", "cat": "address-google", "at": [-72.45225, 42.68462], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "1 East Buckland Road, Buckland", "cat": "address", "at": [-72.7614, 42.61261], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "519 east river street orange ma 01364", "cat": "address-typed", "at": [-72.28318, 42.57743], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "369 Oxbow Road", "cat": "address-street-only", "at": [-72.31224, 42.61542], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "87 East Taylor Hill Road, Montague, MA 01351, USA", "cat": "address-google", "at": [-72.54673, 42.52387], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "50 Baptist Corner Road, Ashfield", "cat": "address", "at": [-72.78859, 42.52719], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "16 knapp avenue greenfield ma 01301", "cat": "address-typed", "at": [-72.58201, 42.61004], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "54 Main Street", "cat": "address-street-only", "at": [-72.60701, 42.58801], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "10 Memorial Drive, Orange, MA 01364, USA", "cat": "address-google", "at": [-72.23525, 42.61532], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "75 East River Street, Orange", "cat": "address", "at": [-72.30556, 42.58749], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "252 lower road deerfield ma 01342", "cat": "address-typed", "at": [-72.61877, 42.54847], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "51 Freeman Drive", "cat": "address-street-only", "at": [-72.58947, 42.59119], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "54 Maple Street, Greenfield, MA 01301, USA", "cat": "address-google", "at": [-72.5942, 42.59225], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "100 Hastings Pond Road, Warwick", "cat": "address", "at": [-72.32804, 42.67344], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "671 mount hermon station road northfield ma 01360", "cat": "address-typed", "at": [-72.46392, 42.72052], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "61 Pudding Hollow Road", "cat": "address-street-only", "at": [-72.91562, 42.59341], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "75 South Street, Apt 8, Bernardston, MA 01337, USA", "cat": "address-google", "at": [-72.55841, 42.66684], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "445 West River Street, Orange", "cat": "address", "at": [-72.3297, 42.59104], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "17b duncan drive south deerfield ma 01373", "cat": "address-typed", "at": [-72.63387, 42.51018], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "165A Hope Street", "cat": "address-street-only", "at": [-72.59641, 42.58026], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "251 Williamsburg Road, Conway, MA 01096, USA", "cat": "address-google", "at": [-72.75139, 42.46201], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "531 Mount Hermon Station Road, Northfield", "cat": "address", "at": [-72.46981, 42.71149], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "89 call road colrain ma 01340", "cat": "address-typed", "at": [-72.71585, 42.64327], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "681 Country Club Road", "cat": "address-street-only", "at": [-72.59054, 42.64143], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "103 Upper Road, Deerfield, MA 01342, USA", "cat": "address-google", "at": [-72.63074, 42.53898], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "87 Whately Road, Conway", "cat": "address", "at": [-72.69664, 42.50414], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "544 west mountain road bernardston ma 01337", "cat": "address-typed", "at": [-72.57413, 42.67632], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "355 Federal Street", "cat": "address-street-only", "at": [-72.5191, 42.54159], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "35 Ferrante Avenue, Greenfield, MA 01301, USA", "cat": "address-google", "at": [-72.59029, 42.60851], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "144 Horton Road, Orange", "cat": "address", "at": [-72.27421, 42.55373], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "42 adams road greenfield ma 01301", "cat": "address-typed", "at": [-72.56294, 42.61761], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "235 Holtshire Road", "cat": "address-street-only", "at": [-72.33073, 42.57472], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "51 Vernon Street, Greenfield, MA 01301, USA", "cat": "address-google", "at": [-72.60216, 42.60261], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "91 Plain Road West, South Deerfield", "cat": "address", "at": [-72.6271, 42.49936], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "7 cascade drive heath ma 01340", "cat": "address-typed", "at": [-72.79279, 42.67851], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin"}
+{"q": "31 Mountain Road", "cat": "address-street-only", "at": [-72.53868, 42.61442], "km": 0.3, "src": "openaddresses-ma", "county": "Franklin", "top": 5}
+{"q": "1 Old Tom Nevers Road, Siasconset, MA 02564, USA", "cat": "address-google", "at": [-69.99527, 41.2464], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "36D Sesachacha Road, Nantucket", "cat": "address", "at": [-69.9786, 41.30458], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "98 goldfinch drive nantucket ma 02554", "cat": "address-typed", "at": [-70.07514, 41.26368], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "144 Orange Street", "cat": "address-street-only", "at": [-70.0903, 41.27385], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "5 Perry Lane, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.10586, 41.26644], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "21 Cornwall Street, Siasconset", "cat": "address", "at": [-70.01375, 41.25826], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "8 appleton road nantucket ma 02554", "cat": "address-typed", "at": [-70.10662, 41.26615], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "10 Nobadeer Way", "cat": "address-street-only", "at": [-70.06636, 41.25935], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "7 Autopscot Circle, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.10255, 41.27194], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "36 Appleton Road, Nantucket", "cat": "address", "at": [-70.10815, 41.2624], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "5 center street nantucket ma 02554", "cat": "address-typed", "at": [-70.09946, 41.2835], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "50R Quidnet Road", "cat": "address-street-only", "at": [-69.98169, 41.30531], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "6 Chester Street, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.10216, 41.28719], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "39 India Street, Nantucket", "cat": "address", "at": [-70.10303, 41.2837], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "4 salt marsh road nantucket ma 02554", "cat": "address-typed", "at": [-70.08515, 41.27315], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "69 Baxter Road", "cat": "address-street-only", "at": [-69.96175, 41.27562], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "9 Backus Lane, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.09759, 41.26767], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "10 Broadway, Siasconset", "cat": "address", "at": [-69.9638, 41.26281], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "12 monomoy creek road nantucket ma 02554", "cat": "address-typed", "at": [-70.08438, 41.27705], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "4R Jefferson Avenue", "cat": "address-street-only", "at": [-70.10625, 41.29199], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "1D Freedom Square, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.09465, 41.27417], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "12 Pond Road, Nantucket", "cat": "address", "at": [-70.11441, 41.27316], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "131 wauwinet road nantucket ma 02554", "cat": "address-typed", "at": [-69.9969, 41.33058], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "48 Nobadeer Avenue", "cat": "address-street-only", "at": [-70.08283, 41.2462], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "8 Mount Vernon Street, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.10652, 41.27906], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "9 Pilgrim Court, Nantucket", "cat": "address", "at": [-70.11203, 41.28822], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "106 main street nantucket ma 02554", "cat": "address-typed", "at": [-70.10332, 41.28083], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "9 Friendship Lane", "cat": "address-street-only", "at": [-70.10905, 41.26767], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "7 Dooley Court, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.08289, 41.26436], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "57 Meadow View Drive, Nantucket", "cat": "address", "at": [-70.11238, 41.27042], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "6 huntington street siasconset ma 02564", "cat": "address-typed", "at": [-70.01001, 41.25742], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "45 Miacomet Avenue", "cat": "address-street-only", "at": [-70.10484, 41.26197], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "20A Daffodil Lane, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.07208, 41.26009], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "57 Dukes Road, Nantucket", "cat": "address", "at": [-70.12268, 41.27872], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "14 osprey way nantucket ma 02554", "cat": "address-typed", "at": [-70.15015, 41.25597], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "9 Youngs Way", "cat": "address-street-only", "at": [-70.08386, 41.26561], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "5 Bayberry Lane, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.08617, 41.26292], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "3A Benjamin Drive, Nantucket", "cat": "address", "at": [-70.10148, 41.26143], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "155 old south road nantucket ma 02554", "cat": "address-typed", "at": [-70.05914, 41.26021], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "6 Pippens Way", "cat": "address-street-only", "at": [-70.06834, 41.28219], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "18 Mill Street, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.10376, 41.27866], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "4B Mary Ann Drive, Nantucket", "cat": "address", "at": [-70.0667, 41.26168], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "8 whitetail circle siasconset ma 02564", "cat": "address-typed", "at": [-70.00165, 41.26065], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "60 Milestone Road", "cat": "address-street-only", "at": [-70.06678, 41.27054], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "17 Top Gale Lane, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.04887, 41.29433], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "22 Willard Street, Nantucket", "cat": "address", "at": [-70.09824, 41.29054], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "7 fishers landing road nantucket ma 02554", "cat": "address-typed", "at": [-70.17703, 41.28468], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "48 York Street", "cat": "address-street-only", "at": [-70.10107, 41.277], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "32 Washington Street, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.09562, 41.28153], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "2 Orange Street, Nantucket", "cat": "address", "at": [-70.09895, 41.28297], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "24 washington street nantucket ma 02554", "cat": "address-typed", "at": [-70.09611, 41.28209], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "8 Sandpiper Way", "cat": "address-street-only", "at": [-70.00021, 41.25429], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "7 South Shore Road, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.09917, 41.25828], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "43A Macys Lane, Nantucket", "cat": "address", "at": [-70.06349, 41.26389], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "8 milk street nantucket ma 02554", "cat": "address-typed", "at": [-70.10356, 41.28038], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "20 Burnell Street", "cat": "address-street-only", "at": [-69.97198, 41.26493], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "73A Old South Road, Apt 3, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.07447, 41.2623], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "7 Meadow Lane, Nantucket", "cat": "address", "at": [-70.11094, 41.2835], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "21 long pond drive nantucket ma 02554", "cat": "address-typed", "at": [-70.18215, 41.2772], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "63 Lovers Lane", "cat": "address-street-only", "at": [-70.08523, 41.25025], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "31 Washington Street, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.0963, 41.28119], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "8 Millbrook Road, Nantucket", "cat": "address", "at": [-70.12788, 41.2707], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "22 cannonbury lane siasconset ma 02564", "cat": "address-typed", "at": [-69.97322, 41.25629], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "10 Rhode Island Avenue", "cat": "address-street-only", "at": [-70.20563, 41.27332], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "19B Old South Road, Apt 11, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.08539, 41.26771], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "2 Dukes Road, Nantucket", "cat": "address", "at": [-70.11283, 41.28041], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "2 lilac court nantucket ma 02554", "cat": "address-typed", "at": [-70.07467, 41.25901], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "1 Hydrangea Lane", "cat": "address-street-only", "at": [-69.97469, 41.26328], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "24 Clarendon Street, Siasconset, MA 02564, USA", "cat": "address-google", "at": [-70.00808, 41.25227], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "44 Madequecham Valley Road, Nantucket", "cat": "address", "at": [-70.06368, 41.24541], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "1 maine avenue nantucket ma 02554", "cat": "address-typed", "at": [-70.20585, 41.2728], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "19 Tomahawk Road", "cat": "address-street-only", "at": [-70.05829, 41.26109], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "122 Main Street, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.10512, 41.28113], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "17 Tetawkimmo Drive, Nantucket", "cat": "address", "at": [-70.05668, 41.27374], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "41 dukes road nantucket ma 02554", "cat": "address-typed", "at": [-70.11941, 41.27895], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "3 Goose Cove Avenue", "cat": "address-street-only", "at": [-70.18876, 41.27333], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "2 Cow Pond Lane, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.09653, 41.2705], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "3 Morey Lane, Siasconset", "cat": "address", "at": [-69.96906, 41.26132], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "32 dukes road nantucket ma 02554", "cat": "address-typed", "at": [-70.11689, 41.27904], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "34 Somerset Lane", "cat": "address-street-only", "at": [-70.11985, 41.26521], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "8B Daffodil Lane, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.07059, 41.25914], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "21A Evergreen Way, Nantucket", "cat": "address", "at": [-70.07348, 41.25969], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "3b witherspoon drive nantucket ma 02554", "cat": "address-typed", "at": [-70.07192, 41.26278], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "13 India Street", "cat": "address-street-only", "at": [-70.10058, 41.28411], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "13 Vesper Lane, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.10371, 41.27497], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "4 Capaum Road, Nantucket", "cat": "address", "at": [-70.10907, 41.2922], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "14 airport road nantucket ma 02554", "cat": "address-typed", "at": [-70.06309, 41.25873], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "50 Burnell Street", "cat": "address-street-only", "at": [-69.97221, 41.26913], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "8 Kelley Road, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.06451, 41.27879], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "5 Morey Lane, Siasconset", "cat": "address", "at": [-69.96875, 41.26116], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "18b atlantic avenue nantucket ma 02554", "cat": "address-typed", "at": [-70.09869, 41.2754], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "87 Baxter Road", "cat": "address-street-only", "at": [-69.96241, 41.27875], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "14 Clara Drive, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.1193, 41.26041], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "7 Winter Street, Nantucket", "cat": "address", "at": [-70.10186, 41.28276], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "55 bartlett road nantucket ma 02554", "cat": "address-typed", "at": [-70.11359, 41.26542], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "5 Hillers Lane", "cat": "address-street-only", "at": [-70.10058, 41.28052], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "75 Pochick Avenue, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.0783, 41.24809], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "56 South Shore Road, Nantucket", "cat": "address", "at": [-70.10197, 41.24921], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "1 sunset ridge lane siasconset ma 02564", "cat": "address-typed", "at": [-69.96848, 41.26358], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "6 Wood Hollow Road", "cat": "address-street-only", "at": [-69.99304, 41.26077], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "16 Madequecham Valley Road, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.05392, 41.24472], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "144 Surfside Road, Nantucket", "cat": "address", "at": [-70.09375, 41.24857], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "1 station street nantucket ma 02554", "cat": "address-typed", "at": [-70.09754, 41.24432], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "11 New Street", "cat": "address-street-only", "at": [-70.09685, 41.27675], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "16 Cannonbury Lane, Siasconset, MA 02564, USA", "cat": "address-google", "at": [-69.97291, 41.2555], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "26 Bluebird Lane, Nantucket", "cat": "address", "at": [-70.07546, 41.2634], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "20b bishops rise nantucket ma 02554", "cat": "address-typed", "at": [-70.14844, 41.28257], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "9 Hinsdale Road", "cat": "address-street-only", "at": [-70.07945, 41.26738], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "6 North Liberty Street, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.10457, 41.28413], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "18 Nonantum Avenue, Nantucket", "cat": "address", "at": [-70.09263, 41.246], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "11 mamack lane nantucket ma 02554", "cat": "address-typed", "at": [-70.10381, 41.27143], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "14B Still Dock Street", "cat": "address-street-only", "at": [-70.0964, 41.28436], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "12 Davkim Lane, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.07832, 41.25814], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "31 Tomahawk Road, Nantucket", "cat": "address", "at": [-70.05737, 41.26158], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "157 surfside road nantucket ma 02554", "cat": "address-typed", "at": [-70.0951, 41.24594], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "29 Quaise Road", "cat": "address-street-only", "at": [-70.0356, 41.29823], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "25 Willard Street, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.09805, 41.29084], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "4 Fintry Lane, Nantucket", "cat": "address", "at": [-70.15858, 41.28484], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "264 polpis road nantucket ma 02554", "cat": "address-typed", "at": [-70.01567, 41.29657], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "5 Nickanoose Way", "cat": "address-street-only", "at": [-70.10353, 41.27128], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "2 Jonathan Way, Siasconset, MA 02564, USA", "cat": "address-google", "at": [-69.99123, 41.2464], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "24 Sesapana Road, Nantucket", "cat": "address", "at": [-70.07043, 41.26685], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "16 clarendon street siasconset ma 02564", "cat": "address-typed", "at": [-70.00758, 41.25334], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "51 Eel Point Road", "cat": "address-street-only", "at": [-70.15772, 41.2927], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "2 Orchid Place, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.07593, 41.25998], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "18 Hinckley Lane, Nantucket", "cat": "address", "at": [-70.11835, 41.29215], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "14 irving street nantucket ma 02554", "cat": "address-typed", "at": [-70.08083, 41.24774], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "30R Quidnet Road", "cat": "address-street-only", "at": [-69.98805, 41.30546], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "10 Sheep Commons Lane, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.0661, 41.27242], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "4 Harbor Terrace, Nantucket", "cat": "address", "at": [-70.09075, 41.2751], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "21 roberts lane nantucket ma 02554", "cat": "address-typed", "at": [-70.10847, 41.27391], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "157 Main Street", "cat": "address-street-only", "at": [-70.1091, 41.28207], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "2 Upper Tawpawshaw Road, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.05931, 41.27331], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "161/2 Federal Street, Nantucket", "cat": "address", "at": [-70.09962, 41.28435], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "4 deer run road nantucket ma 02554", "cat": "address-typed", "at": [-70.12865, 41.269], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "12 Alexandia Drive", "cat": "address-street-only", "at": [-70.09684, 41.2666], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "17 Long Pond Drive, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.18155, 41.27741], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "63 Starbuck Road, Nantucket", "cat": "address", "at": [-70.19123, 41.2729], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "58 north liberty street nantucket ma 02554", "cat": "address-typed", "at": [-70.10803, 41.28764], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "11 Comeau Lane", "cat": "address-street-only", "at": [-69.96574, 41.26852], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "9 Crows Nest Way, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-69.99439, 41.32829], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "11 Cottage Avenue, Siasconset", "cat": "address", "at": [-69.96555, 41.2611], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "37 somerset road nantucket ma 02554", "cat": "address-typed", "at": [-70.11132, 41.26953], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "3 Brooks Farm Road", "cat": "address-street-only", "at": [-70.11079, 41.28795], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "11 Pitman Road, Siasconset, MA 02564, USA", "cat": "address-google", "at": [-69.96468, 41.26489], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "6 Larrabee Lane, Nantucket", "cat": "address", "at": [-70.10141, 41.26874], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "7 skiff lane nantucket ma 02554", "cat": "address-typed", "at": [-70.10605, 41.2694], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "11 Bayberry Lane", "cat": "address-street-only", "at": [-70.08711, 41.26208], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "4B Park Circle, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.05927, 41.26537], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "15 Vesper Lane, Nantucket", "cat": "address", "at": [-70.1039, 41.27505], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "23 sherburne commons nantucket ma 02554", "cat": "address-typed", "at": [-70.10374, 41.25695], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "162 Madaket Road", "cat": "address-street-only", "at": [-70.15374, 41.27949], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "38 Pleasant Street, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.09913, 41.27828], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "14 Columbus Avenue, Nantucket", "cat": "address", "at": [-70.1902, 41.27088], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "3 poplar street nantucket ma 02554", "cat": "address-typed", "at": [-70.09386, 41.24471], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "33 Rugged Road", "cat": "address-street-only", "at": [-70.08848, 41.26001], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "2 Boynton Lane, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.10048, 41.26739], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "41 Sparks Avenue, Nantucket", "cat": "address", "at": [-70.09376, 41.2722], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "18 center street nantucket ma 02554", "cat": "address-typed", "at": [-70.09998, 41.28363], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "51A Milk Street", "cat": "address-street-only", "at": [-70.10911, 41.27831], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "5 West Creek Road, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.09065, 41.27234], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "3 Heller Way, Nantucket", "cat": "address", "at": [-70.14351, 41.25639], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "5 king's way nantucket ma 02554", "cat": "address-typed", "at": [-70.11359, 41.29007], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "15 Old Tom Nevers Road", "cat": "address-street-only", "at": [-69.99323, 41.24522], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "20 Cherry Street, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.09571, 41.27464], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "28 Western Avenue, Nantucket", "cat": "address", "at": [-70.09723, 41.24373], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "55r polpis road nantucket ma 02554", "cat": "address-typed", "at": [-70.06762, 41.27797], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "2 Wiggles Way", "cat": "address-street-only", "at": [-70.09083, 41.26646], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "22 Fulling Mill Road, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.04755, 41.29373], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "17 Woodland Drive, Nantucket", "cat": "address", "at": [-70.07845, 41.25753], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "72 cato lane nantucket ma 02554", "cat": "address-typed", "at": [-70.10706, 41.26814], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "44 Center Street", "cat": "address-street-only", "at": [-70.10065, 41.28466], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "12 Woodbury Lane, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.10692, 41.28359], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "7 North Liberty Street, Nantucket", "cat": "address", "at": [-70.10487, 41.28456], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "15 nobadeer farm road nantucket ma 02554", "cat": "address-typed", "at": [-70.06176, 41.26575], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "16 Nanahumacke Lane", "cat": "address-street-only", "at": [-70.13139, 41.26858], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "2 Tetawkimmo Drive, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.05793, 41.27277], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "11 Trotts Hills Road, Nantucket", "cat": "address", "at": [-70.14448, 41.28935], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "68r hooper farm road nantucket ma 02554", "cat": "address-typed", "at": [-70.09638, 41.26341], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "10 Old North Wharf", "cat": "address-street-only", "at": [-70.09685, 41.28458], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "15 Broad Street, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.09888, 41.28555], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "26A Evergreen Way, Nantucket", "cat": "address", "at": [-70.07371, 41.25849], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "2 juniper hill nantucket ma 02554", "cat": "address-typed", "at": [-70.07171, 41.27921], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "5 Coffin Road", "cat": "address-street-only", "at": [-69.99998, 41.24519], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "11 E Street, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.19842, 41.27385], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "4A Crestwood Circle, Siasconset", "cat": "address", "at": [-70.0036, 41.25613], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "22 ahab drive nantucket ma 02554", "cat": "address-typed", "at": [-70.1382, 41.25751], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "30 Pilgrim Road", "cat": "address-street-only", "at": [-70.11465, 41.28965], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "128 Hummock Pond Road, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.1278, 41.26717], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "7 Topaz Circle, Nantucket", "cat": "address", "at": [-70.11258, 41.26605], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "17 gloucester street siasconset ma 02564", "cat": "address-typed", "at": [-70.01052, 41.25617], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "337 Madaket Road", "cat": "address-street-only", "at": [-70.20146, 41.27151], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "20 Brant Point Road, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.10076, 41.2909], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "178 Cliff Road, Nantucket", "cat": "address", "at": [-70.12675, 41.28714], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "6 bayberry lane nantucket ma 02554", "cat": "address-typed", "at": [-70.08552, 41.26245], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "55 Cliff Road", "cat": "address-street-only", "at": [-70.10765, 41.2907], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "16 Eat Fire Spring Road, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.00131, 41.30391], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "14 Creek Lane, Nantucket", "cat": "address", "at": [-70.17976, 41.28332], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "73 washington street nantucket ma 02554", "cat": "address-typed", "at": [-70.11488, 41.27078], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "21 Field Avenue", "cat": "address-street-only", "at": [-70.10069, 41.24716], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "37D Old South Road, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.08262, 41.26631], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "4 Sesapana Road, Nantucket", "cat": "address", "at": [-70.07042, 41.26905], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "2 the captains lane nantucket ma 02554", "cat": "address-typed", "at": [-70.1108, 41.29087], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "9 Fair Street", "cat": "address-street-only", "at": [-70.09981, 41.282], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "20 Shawkemo Road, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.06539, 41.28953], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "6 Gold Star Drive, Nantucket", "cat": "address", "at": [-70.08829, 41.26991], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "12 greenleaf road nantucket ma 02554", "cat": "address-typed", "at": [-70.15181, 41.28581], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "5 Bayberry Lane", "cat": "address-street-only", "at": [-69.96291, 41.2761], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "16 Greenleaf Road, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.15102, 41.2844], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "27 East Lincoln Avenue, Nantucket", "cat": "address", "at": [-70.10097, 41.29], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "21 honeysuckle drive nantucket ma 02554", "cat": "address-typed", "at": [-70.07452, 41.26073], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "7 Heller Way", "cat": "address-street-only", "at": [-70.142, 41.25599], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "124 Cliff Road, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.11929, 41.28933], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "4 North Road, Siasconset", "cat": "address", "at": [-69.96579, 41.26664], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "10 paupamo way nantucket ma 02554", "cat": "address-typed", "at": [-70.10542, 41.27214], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "21 Burnell Street", "cat": "address-street-only", "at": [-69.9688, 41.26557], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "12 Clifton Street, Siasconset, MA 02564, USA", "cat": "address-google", "at": [-69.96599, 41.26722], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "40 Nobadeer Avenue, Nantucket", "cat": "address", "at": [-70.08393, 41.2462], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "6 windsor road siasconset ma 02564", "cat": "address-typed", "at": [-69.97532, 41.26954], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "12 Swayzes Drive", "cat": "address-street-only", "at": [-70.12199, 41.25818], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "30 Hummock Pond Road, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.11444, 41.27568], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "15 Tetawkimmo Drive, Nantucket", "cat": "address", "at": [-70.05631, 41.27336], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "10 pleasant street nantucket ma 02554", "cat": "address-typed", "at": [-70.10165, 41.28049], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "5 Huntington Street", "cat": "address-street-only", "at": [-70.01041, 41.25781], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "7 Aurora Way, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.11994, 41.27307], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "4 Spruce Street, Nantucket", "cat": "address", "at": [-70.0924, 41.27519], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "5 goose cove way nantucket ma 02554", "cat": "address-typed", "at": [-70.18743, 41.27561], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "95 Low Beach Road", "cat": "address-street-only", "at": [-69.98326, 41.24878], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "120 Baxter Road, Siasconset, MA 02564, USA", "cat": "address-google", "at": [-69.96518, 41.28277], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "8 Wood Lily Road, Nantucket", "cat": "address", "at": [-70.09139, 41.26143], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "19 lily street nantucket ma 02554", "cat": "address-typed", "at": [-70.10337, 41.28529], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "26 Willard Street", "cat": "address-street-only", "at": [-70.09844, 41.29092], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "10 Killdeer Lane, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.07449, 41.2641], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "6 Nobska Way, Nantucket", "cat": "address", "at": [-70.10678, 41.26447], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "25 ticcoma way nantucket ma 02554", "cat": "address-typed", "at": [-70.08666, 41.2637], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "1 Hatch Circle", "cat": "address-street-only", "at": [-70.11809, 41.26156], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "1D Manta Drive, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.10048, 41.26243], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "64 Cliff Road, Nantucket", "cat": "address", "at": [-70.10978, 41.29063], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "1 goose pond lane nantucket ma 02554", "cat": "address-typed", "at": [-70.09259, 41.2754], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "10A Daffodil Lane", "cat": "address-street-only", "at": [-70.07086, 41.25935], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "14 Squam Road, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-69.9845, 41.30675], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "8 Massachusetts Avenue, Nantucket", "cat": "address", "at": [-70.20481, 41.27396], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "18 nanina drive nantucket ma 02554", "cat": "address-typed", "at": [-70.09913, 41.2603], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "1 Miller Lane", "cat": "address-street-only", "at": [-70.0666, 41.25883], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "134 Old South Road, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.06115, 41.26117], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "164 Hummock Pond Road, Nantucket", "cat": "address", "at": [-70.1338, 41.26333], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "3 pinkham circle nantucket ma 02554", "cat": "address-typed", "at": [-70.11268, 41.27262], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "44 Main Street", "cat": "address-street-only", "at": [-70.09873, 41.28317], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "111 Wauwinet Road, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-69.99647, 41.32798], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "14 Midland Avenue, Nantucket", "cat": "address", "at": [-70.18978, 41.271], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "205 hummock pond road nantucket ma 02554", "cat": "address-typed", "at": [-70.14178, 41.26049], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "15A Meader Street", "cat": "address-street-only", "at": [-70.09495, 41.27996], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "37 Wigwam Road, Nantucket, MA 02564, USA", "cat": "address-google", "at": [-70.03394, 41.25111], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "28 Burnell Street, Siasconset", "cat": "address", "at": [-69.97052, 41.26526], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "16 rhode island avenue nantucket ma 02554", "cat": "address-typed", "at": [-70.20632, 41.27322], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "119 Main Street", "cat": "address-street-only", "at": [-70.10489, 41.28142], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "20 Vesper Lane, Apt E1, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.10106, 41.27397], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "24 Easton Street, Nantucket", "cat": "address", "at": [-70.09365, 41.28948], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "89 somerset road nantucket ma 02554", "cat": "address-typed", "at": [-70.12014, 41.26299], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "53 Cato Lane", "cat": "address-street-only", "at": [-70.10751, 41.26964], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "57 Pocomo Road, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.02432, 41.31546], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "8 Lily Street, Siasconset", "cat": "address", "at": [-69.96705, 41.2603], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "47 massachusetts avenue nantucket ma 02554", "cat": "address-typed", "at": [-70.21073, 41.27373], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "74 Hooper Farm Road", "cat": "address-street-only", "at": [-70.09724, 41.26262], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "15 Columbus Avenue, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.1918, 41.27006], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "4 Fayette Street, Nantucket", "cat": "address", "at": [-70.09513, 41.28003], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "15 swain street nantucket ma 02554", "cat": "address-typed", "at": [-70.09952, 41.28923], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "37 Quaise Road", "cat": "address-street-only", "at": [-70.03676, 41.29772], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "5 Tetawkimmo Drive, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.05583, 41.27243], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "50 Quidnet Road, Nantucket", "cat": "address", "at": [-69.98147, 41.3052], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "111 surfside road nantucket ma 02554", "cat": "address-typed", "at": [-70.09402, 41.25559], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "10 Hendersons Drive", "cat": "address-street-only", "at": [-70.12129, 41.25931], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "20 Nancy Ann Lane, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.07686, 41.25846], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "6 Hedge Row, Siasconset", "cat": "address", "at": [-69.96865, 41.2577], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "32 evergreen way nantucket ma 02554", "cat": "address-typed", "at": [-70.07398, 41.25991], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "4 Chins Way", "cat": "address-street-only", "at": [-70.09138, 41.2727], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "26A Daffodil Lane, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.07321, 41.26075], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "34 Pine Street, Nantucket", "cat": "address", "at": [-70.09956, 41.27929], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "4 somerset road nantucket ma 02554", "cat": "address-typed", "at": [-70.10969, 41.27498], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "12 West Miacomet Road", "cat": "address-street-only", "at": [-70.12257, 41.25681], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "8 Celtic Drive, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.10134, 41.26393], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "12 Uncatena Street, Nantucket", "cat": "address", "at": [-70.08795, 41.24796], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "43 pochick avenue nantucket ma 02554", "cat": "address-typed", "at": [-70.08527, 41.24777], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "25 Bank Street", "cat": "address-street-only", "at": [-69.96262, 41.26385], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "6 Candle House Lane, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.10151, 41.27909], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "30 Dartmouth Street, Siasconset", "cat": "address", "at": [-70.00872, 41.2528], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "5 amelia drive nantucket ma 02554", "cat": "address-typed", "at": [-70.08519, 41.26725], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "12 Wanoma Way", "cat": "address-street-only", "at": [-69.99429, 41.24341], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "2 Daley Court, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.10698, 41.26242], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "15 Quidnet Road, Nantucket", "cat": "address", "at": [-69.99213, 41.30168], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "25 codfish park road siasconset ma 02564", "cat": "address-typed", "at": [-69.96222, 41.2629], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "11 Pine Street", "cat": "address-street-only", "at": [-70.10125, 41.28067], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "31 Quidnet Road, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-69.98594, 41.302], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "14 Field Avenue, Nantucket", "cat": "address", "at": [-70.09887, 41.25008], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "76 hummock pond road nantucket ma 02554", "cat": "address-typed", "at": [-70.12045, 41.27262], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "12B Oak Hollow Lane", "cat": "address-street-only", "at": [-70.11748, 41.27263], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "8 Fox Grape Lane, Nantucket, MA 02554, USA", "cat": "address-google", "at": [-70.09193, 41.2617], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "7 Wamasquid Place, Nantucket", "cat": "address", "at": [-70.11665, 41.27075], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "10 gay street nantucket ma 02554", "cat": "address-typed", "at": [-70.10236, 41.28484], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket"}
+{"q": "3 South Valley Road", "cat": "address-street-only", "at": [-70.07487, 41.2819], "km": 0.3, "src": "openaddresses-ma", "county": "Nantucket", "top": 5}
+{"q": "01254", "cat": "zip", "at": [-73.36553, 42.38186], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "02072", "cat": "zip", "at": [-71.10365, 42.11901], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "02210", "cat": "zip", "at": [-71.03928, 42.34804], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "01223", "cat": "zip", "at": [-73.1115, 42.30429], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "01504", "cat": "zip", "at": [-71.53241, 42.03999], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "01801", "cat": "zip", "at": [-71.15438, 42.4887], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "01529", "cat": "zip", "at": [-71.57877, 42.0366], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "02747", "cat": "zip", "at": [-71.01346, 41.658], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "01535", "cat": "zip", "at": [-72.06705, 42.26748], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "02467", "cat": "zip", "at": [-71.15276, 42.3143], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "01002", "cat": "zip", "at": [-72.46479, 42.37721], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "01109", "cat": "zip", "at": [-72.54973, 42.11967], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "02650", "cat": "zip", "at": [-69.96145, 41.70195], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "01969", "cat": "zip", "at": [-70.88664, 42.7215], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "02646", "cat": "zip", "at": [-70.07103, 41.67061], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "02370", "cat": "zip", "at": [-70.90874, 42.12925], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "01518", "cat": "zip", "at": [-72.11369, 42.10833], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "02330", "cat": "zip", "at": [-70.74671, 41.87518], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "01103", "cat": "zip", "at": [-72.59008, 42.10442], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "02745", "cat": "zip", "at": [-70.94706, 41.7027], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "01532", "cat": "zip", "at": [-71.64624, 42.32334], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "01523", "cat": "zip", "at": [-71.67558, 42.48357], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "01434", "cat": "zip", "at": [-71.61378, 42.53297], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "01224", "cat": "zip", "at": [-73.20132, 42.50337], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "02148", "cat": "zip", "at": [-71.05903, 42.42939], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "01247", "cat": "zip", "at": [-73.09385, 42.6957], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "01562", "cat": "zip", "at": [-71.99187, 42.24721], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "02553", "cat": "zip", "at": [-70.62179, 41.71296], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "02534", "cat": "zip", "at": [-70.61528, 41.669], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "02743", "cat": "zip", "at": [-70.89811, 41.7096], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "01368", "cat": "zip", "at": [-72.18405, 42.67669], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "02535", "cat": "zip", "at": [-70.76167, 41.33796], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "02702", "cat": "zip", "at": [-71.05905, 41.78511], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "01721", "cat": "zip", "at": [-71.47533, 42.25803], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "01741", "cat": "zip", "at": [-71.36132, 42.53681], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "02133", "cat": "zip", "at": [-71.06386, 42.35835], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "01201", "cat": "zip", "at": [-73.28207, 42.4543], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "01255", "cat": "zip", "at": [-73.12599, 42.1029], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "02131", "cat": "zip", "at": [-71.12475, 42.28232], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "02571", "cat": "zip", "at": [-70.69935, 41.75143], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "Marlborough", "cat": "town-bare", "at": [-71.54721, 42.34962], "km": 4.15, "src": "census-place-gazetteer", "top": 5}
+{"q": "Marlborough, MA", "cat": "town", "at": [-71.54721, 42.34962], "km": 4.15, "src": "census-place-gazetteer"}
+{"q": "Springfield", "cat": "town-bare", "at": [-72.53998, 42.11545], "km": 5.13, "src": "census-place-gazetteer", "top": 5}
+{"q": "Springfield, MA", "cat": "town", "at": [-72.53998, 42.11545], "km": 5.13, "src": "census-place-gazetteer"}
+{"q": "Salem", "cat": "town-bare", "at": [-70.8982, 42.49925], "km": 2.61, "src": "census-place-gazetteer", "top": 5}
+{"q": "Salem, MA", "cat": "town", "at": [-70.8982, 42.49925], "km": 2.61, "src": "census-place-gazetteer"}
+{"q": "Leominster", "cat": "town-bare", "at": [-71.77061, 42.52088], "km": 4.87, "src": "census-place-gazetteer", "top": 5}
+{"q": "Leominster, MA", "cat": "town", "at": [-71.77061, 42.52088], "km": 4.87, "src": "census-place-gazetteer"}
+{"q": "Fall River", "cat": "town-bare", "at": [-71.09416, 41.72535], "km": 5.23, "src": "census-place-gazetteer", "top": 5}
+{"q": "Fall River, MA", "cat": "town", "at": [-71.09416, 41.72535], "km": 5.23, "src": "census-place-gazetteer"}
+{"q": "Peabody", "cat": "town-bare", "at": [-70.96944, 42.53431], "km": 3.66, "src": "census-place-gazetteer", "top": 5}
+{"q": "Peabody, MA", "cat": "town", "at": [-70.96944, 42.53431], "km": 3.66, "src": "census-place-gazetteer"}
+{"q": "Agawam Town", "cat": "town-bare", "at": [-72.65359, 42.06358], "km": 4.38, "src": "census-place-gazetteer", "top": 5}
+{"q": "Agawam Town, MA", "cat": "town", "at": [-72.65359, 42.06358], "km": 4.38, "src": "census-place-gazetteer"}
+{"q": "Gloucester", "cat": "town-bare", "at": [-70.68587, 42.62885], "km": 4.65, "src": "census-place-gazetteer", "top": 5}
+{"q": "Gloucester, MA", "cat": "town", "at": [-70.68587, 42.62885], "km": 4.65, "src": "census-place-gazetteer"}
+{"q": "Fitchburg", "cat": "town-bare", "at": [-71.81587, 42.60198], "km": 4.79, "src": "census-place-gazetteer", "top": 5}
+{"q": "Fitchburg, MA", "cat": "town", "at": [-71.81587, 42.60198], "km": 4.79, "src": "census-place-gazetteer"}
+{"q": "Palmer Town", "cat": "town-bare", "at": [-72.30648, 42.18886], "km": 5.1, "src": "census-place-gazetteer", "top": 5}
+{"q": "Palmer Town, MA", "cat": "town", "at": [-72.30648, 42.18886], "km": 5.1, "src": "census-place-gazetteer"}
+{"q": "Cambridge", "cat": "town-bare", "at": [-71.11868, 42.37604], "km": 2.3, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cambridge, MA", "cat": "town", "at": [-71.11868, 42.37604], "km": 2.3, "src": "census-place-gazetteer"}
+{"q": "Methuen", "cat": "town-bare", "at": [-71.17865, 42.74264], "km": 4.28, "src": "census-place-gazetteer", "top": 5}
+{"q": "Methuen, MA", "cat": "town", "at": [-71.17865, 42.74264], "km": 4.28, "src": "census-place-gazetteer"}
+{"q": "Winthrop Town", "cat": "town-bare", "at": [-70.97065, 42.37554], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Winthrop Town, MA", "cat": "town", "at": [-70.97065, 42.37554], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Worcester", "cat": "town-bare", "at": [-71.80778, 42.26948], "km": 5.55, "src": "census-place-gazetteer", "top": 5}
+{"q": "Worcester, MA", "cat": "town", "at": [-71.80778, 42.26948], "km": 5.55, "src": "census-place-gazetteer"}
+{"q": "Somerville", "cat": "town-bare", "at": [-71.10103, 42.39044], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Somerville, MA", "cat": "town", "at": [-71.10103, 42.39044], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lawrence", "cat": "town-bare", "at": [-71.16136, 42.70027], "km": 2.39, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lawrence, MA", "cat": "town", "at": [-71.16136, 42.70027], "km": 2.39, "src": "census-place-gazetteer"}
+{"q": "Barnstable Town", "cat": "town-bare", "at": [-70.35695, 41.66148], "km": 7.03, "src": "census-place-gazetteer", "top": 5}
+{"q": "Barnstable Town, MA", "cat": "town", "at": [-70.35695, 41.66148], "km": 7.03, "src": "census-place-gazetteer"}
+{"q": "Southbridge Town", "cat": "town-bare", "at": [-72.03391, 42.05974], "km": 4.09, "src": "census-place-gazetteer", "top": 5}
+{"q": "Southbridge Town, MA", "cat": "town", "at": [-72.03391, 42.05974], "km": 4.09, "src": "census-place-gazetteer"}
+{"q": "Easthampton", "cat": "town-bare", "at": [-72.67081, 42.26543], "km": 3.31, "src": "census-place-gazetteer", "top": 5}
+{"q": "Easthampton, MA", "cat": "town", "at": [-72.67081, 42.26543], "km": 3.31, "src": "census-place-gazetteer"}
+{"q": "Amherst Town", "cat": "town-bare", "at": [-72.50729, 42.36353], "km": 4.77, "src": "census-place-gazetteer", "top": 5}
+{"q": "Amherst Town, MA", "cat": "town", "at": [-72.50729, 42.36353], "km": 4.77, "src": "census-place-gazetteer"}
+{"q": "New Bedford", "cat": "town-bare", "at": [-70.93791, 41.6613], "km": 4.06, "src": "census-place-gazetteer", "top": 5}
+{"q": "New Bedford, MA", "cat": "town", "at": [-70.93791, 41.6613], "km": 4.06, "src": "census-place-gazetteer"}
+{"q": "Woburn", "cat": "town-bare", "at": [-71.15438, 42.4887], "km": 3.23, "src": "census-place-gazetteer", "top": 5}
+{"q": "Woburn, MA", "cat": "town", "at": [-71.15438, 42.4887], "km": 3.23, "src": "census-place-gazetteer"}
+{"q": "Malden", "cat": "town-bare", "at": [-71.05871, 42.42938], "km": 2.04, "src": "census-place-gazetteer", "top": 5}
+{"q": "Malden, MA", "cat": "town", "at": [-71.05871, 42.42938], "km": 2.04, "src": "census-place-gazetteer"}
+{"q": "Greenfield", "cat": "town-bare", "at": [-72.59706, 42.61467], "km": 4.2, "src": "census-place-gazetteer", "top": 5}
+{"q": "Greenfield, MA", "cat": "town", "at": [-72.59706, 42.61467], "km": 4.2, "src": "census-place-gazetteer"}
+{"q": "Westfield", "cat": "town-bare", "at": [-72.75591, 42.13884], "km": 6.18, "src": "census-place-gazetteer", "top": 5}
+{"q": "Westfield, MA", "cat": "town", "at": [-72.75591, 42.13884], "km": 6.18, "src": "census-place-gazetteer"}
+{"q": "Taunton", "cat": "town-bare", "at": [-71.09499, 41.90332], "km": 6.21, "src": "census-place-gazetteer", "top": 5}
+{"q": "Taunton, MA", "cat": "town", "at": [-71.09499, 41.90332], "km": 6.21, "src": "census-place-gazetteer"}
+{"q": "Revere", "cat": "town-bare", "at": [-70.99036, 42.42101], "km": 2.17, "src": "census-place-gazetteer", "top": 5}
+{"q": "Revere, MA", "cat": "town", "at": [-70.99036, 42.42101], "km": 2.17, "src": "census-place-gazetteer"}
+{"q": "Randolph Town", "cat": "town-bare", "at": [-71.05265, 42.17899], "km": 2.85, "src": "census-place-gazetteer", "top": 5}
+{"q": "Randolph Town, MA", "cat": "town", "at": [-71.05265, 42.17899], "km": 2.85, "src": "census-place-gazetteer"}
+{"q": "West Springfield Town", "cat": "town-bare", "at": [-72.64973, 42.12545], "km": 3.71, "src": "census-place-gazetteer", "top": 5}
+{"q": "West Springfield Town, MA", "cat": "town", "at": [-72.64973, 42.12545], "km": 3.71, "src": "census-place-gazetteer"}
+{"q": "Watertown", "cat": "town-bare", "at": [-71.17793, 42.36945], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Watertown, MA", "cat": "town", "at": [-71.17793, 42.36945], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "North Attleborough Town", "cat": "town-bare", "at": [-71.33493, 41.97045], "km": 3.94, "src": "census-place-gazetteer", "top": 5}
+{"q": "North Attleborough Town, MA", "cat": "town", "at": [-71.33493, 41.97045], "km": 3.94, "src": "census-place-gazetteer"}
+{"q": "Melrose", "cat": "town-bare", "at": [-71.05902, 42.45572], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Melrose, MA", "cat": "town", "at": [-71.05902, 42.45572], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Gardner", "cat": "town-bare", "at": [-71.98874, 42.58421], "km": 4.27, "src": "census-place-gazetteer", "top": 5}
+{"q": "Gardner, MA", "cat": "town", "at": [-71.98874, 42.58421], "km": 4.27, "src": "census-place-gazetteer"}
+{"q": "Lowell", "cat": "town-bare", "at": [-71.32102, 42.639], "km": 3.35, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lowell, MA", "cat": "town", "at": [-71.32102, 42.639], "km": 3.35, "src": "census-place-gazetteer"}
+{"q": "Brockton", "cat": "town-bare", "at": [-71.02464, 42.08254], "km": 4.19, "src": "census-place-gazetteer", "top": 5}
+{"q": "Brockton, MA", "cat": "town", "at": [-71.02464, 42.08254], "km": 4.19, "src": "census-place-gazetteer"}
+{"q": "Everett", "cat": "town-bare", "at": [-71.05465, 42.40594], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Everett, MA", "cat": "town", "at": [-71.05465, 42.40594], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Amesbury", "cat": "town-bare", "at": [-70.95579, 42.85128], "km": 3.18, "src": "census-place-gazetteer", "top": 5}
+{"q": "Amesbury, MA", "cat": "town", "at": [-70.95579, 42.85128], "km": 3.18, "src": "census-place-gazetteer"}
+{"q": "Boston", "cat": "town-bare", "at": [-71.01825, 42.33855], "km": 6.31, "src": "census-place-gazetteer", "top": 5}
+{"q": "Boston, MA", "cat": "town", "at": [-71.01825, 42.33855], "km": 6.31, "src": "census-place-gazetteer"}
+{"q": "Quincy", "cat": "town-bare", "at": [-71.00899, 42.26101], "km": 3.7, "src": "census-place-gazetteer", "top": 5}
+{"q": "Quincy, MA", "cat": "town", "at": [-71.00899, 42.26101], "km": 3.7, "src": "census-place-gazetteer"}
+{"q": "Medford", "cat": "town-bare", "at": [-71.10923, 42.42384], "km": 2.58, "src": "census-place-gazetteer", "top": 5}
+{"q": "Medford, MA", "cat": "town", "at": [-71.10923, 42.42384], "km": 2.58, "src": "census-place-gazetteer"}
+{"q": "Weymouth Town", "cat": "town-bare", "at": [-70.94369, 42.2073], "km": 3.72, "src": "census-place-gazetteer", "top": 5}
+{"q": "Weymouth Town, MA", "cat": "town", "at": [-70.94369, 42.2073], "km": 3.72, "src": "census-place-gazetteer"}
+{"q": "Beverly", "cat": "town-bare", "at": [-70.84496, 42.55666], "km": 3.53, "src": "census-place-gazetteer", "top": 5}
+{"q": "Beverly, MA", "cat": "town", "at": [-70.84496, 42.55666], "km": 3.53, "src": "census-place-gazetteer"}
+{"q": "Waltham", "cat": "town-bare", "at": [-71.24227, 42.38892], "km": 3.24, "src": "census-place-gazetteer", "top": 5}
+{"q": "Waltham, MA", "cat": "town", "at": [-71.24227, 42.38892], "km": 3.24, "src": "census-place-gazetteer"}
+{"q": "Braintree Town", "cat": "town-bare", "at": [-71.00232, 42.20619], "km": 3.37, "src": "census-place-gazetteer", "top": 5}
+{"q": "Braintree Town, MA", "cat": "town", "at": [-71.00232, 42.20619], "km": 3.37, "src": "census-place-gazetteer"}
+{"q": "Holyoke", "cat": "town-bare", "at": [-72.64245, 42.21166], "km": 4.18, "src": "census-place-gazetteer", "top": 5}
+{"q": "Holyoke, MA", "cat": "town", "at": [-72.64245, 42.21166], "km": 4.18, "src": "census-place-gazetteer"}
+{"q": "Haverhill", "cat": "town-bare", "at": [-71.08744, 42.78294], "km": 5.22, "src": "census-place-gazetteer", "top": 5}
+{"q": "Haverhill, MA", "cat": "town", "at": [-71.08744, 42.78294], "km": 5.22, "src": "census-place-gazetteer"}
+{"q": "North Adams", "cat": "town-bare", "at": [-73.11811, 42.67556], "km": 4.1, "src": "census-place-gazetteer", "top": 5}
+{"q": "North Adams, MA", "cat": "town", "at": [-73.11811, 42.67556], "km": 4.1, "src": "census-place-gazetteer"}
+{"q": "Framingham", "cat": "town-bare", "at": [-71.4362, 42.3079], "km": 4.54, "src": "census-place-gazetteer", "top": 5}
+{"q": "Framingham, MA", "cat": "town", "at": [-71.4362, 42.3079], "km": 4.54, "src": "census-place-gazetteer"}
+{"q": "Franklin Town", "cat": "town-bare", "at": [-71.41057, 42.08486], "km": 4.69, "src": "census-place-gazetteer", "top": 5}
+{"q": "Franklin Town, MA", "cat": "town", "at": [-71.41057, 42.08486], "km": 4.69, "src": "census-place-gazetteer"}
+{"q": "Northampton", "cat": "town-bare", "at": [-72.67463, 42.32704], "km": 5.31, "src": "census-place-gazetteer", "top": 5}
+{"q": "Northampton, MA", "cat": "town", "at": [-72.67463, 42.32704], "km": 5.31, "src": "census-place-gazetteer"}
+{"q": "Lynn", "cat": "town-bare", "at": [-70.96203, 42.47476], "km": 2.98, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lynn, MA", "cat": "town", "at": [-70.96203, 42.47476], "km": 2.98, "src": "census-place-gazetteer"}
+{"q": "Bridgewater Town", "cat": "town-bare", "at": [-70.97877, 41.97238], "km": 4.74, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bridgewater Town, MA", "cat": "town", "at": [-70.97877, 41.97238], "km": 4.74, "src": "census-place-gazetteer"}
+{"q": "Chelsea", "cat": "town-bare", "at": [-71.03135, 42.39682], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Chelsea, MA", "cat": "town", "at": [-71.03135, 42.39682], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Newburyport", "cat": "town-bare", "at": [-70.88665, 42.81214], "km": 2.62, "src": "census-place-gazetteer", "top": 5}
+{"q": "Newburyport, MA", "cat": "town", "at": [-70.88665, 42.81214], "km": 2.62, "src": "census-place-gazetteer"}
+{"q": "Chicopee", "cat": "town-bare", "at": [-72.57019, 42.17759], "km": 4.35, "src": "census-place-gazetteer", "top": 5}
+{"q": "Chicopee, MA", "cat": "town", "at": [-72.57019, 42.17759], "km": 4.35, "src": "census-place-gazetteer"}
+{"q": "Pittsfield", "cat": "town-bare", "at": [-73.26068, 42.45184], "km": 5.78, "src": "census-place-gazetteer", "top": 5}
+{"q": "Pittsfield, MA", "cat": "town", "at": [-73.26068, 42.45184], "km": 5.78, "src": "census-place-gazetteer"}
+{"q": "Attleboro", "cat": "town-bare", "at": [-71.2945, 41.93165], "km": 4.7, "src": "census-place-gazetteer", "top": 5}
+{"q": "Attleboro, MA", "cat": "town", "at": [-71.2945, 41.93165], "km": 4.7, "src": "census-place-gazetteer"}
+{"q": "Newton", "cat": "town-bare", "at": [-71.2084, 42.33177], "km": 3.83, "src": "census-place-gazetteer", "top": 5}
+{"q": "Newton, MA", "cat": "town", "at": [-71.2084, 42.33177], "km": 3.83, "src": "census-place-gazetteer"}
+{"q": "Reading", "cat": "cdp-bare", "at": [-71.10542, 42.53518], "km": 2.87, "src": "census-place-gazetteer", "top": 5}
+{"q": "Reading, MA", "cat": "cdp", "at": [-71.10542, 42.53518], "km": 2.87, "src": "census-place-gazetteer"}
+{"q": "Mattapoisett Center", "cat": "cdp-bare", "at": [-70.79917, 41.67196], "km": 2.01, "src": "census-place-gazetteer", "top": 5}
+{"q": "Mattapoisett Center, MA", "cat": "cdp", "at": [-70.79917, 41.67196], "km": 2.01, "src": "census-place-gazetteer"}
+{"q": "Dover", "cat": "cdp-bare", "at": [-71.26807, 42.24667], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Dover, MA", "cat": "cdp", "at": [-71.26807, 42.24667], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Westborough", "cat": "cdp-bare", "at": [-71.61749, 42.26744], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Westborough, MA", "cat": "cdp", "at": [-71.61749, 42.26744], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Weweantic", "cat": "cdp-bare", "at": [-70.74002, 41.7476], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Weweantic, MA", "cat": "cdp", "at": [-70.74002, 41.7476], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Raynham Center", "cat": "cdp-bare", "at": [-71.04621, 41.93048], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Raynham Center, MA", "cat": "cdp", "at": [-71.04621, 41.93048], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hanscom AFB", "cat": "cdp-bare", "at": [-71.27932, 42.45823], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hanscom AFB, MA", "cat": "cdp", "at": [-71.27932, 42.45823], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "South Lancaster", "cat": "cdp-bare", "at": [-71.69709, 42.43702], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "South Lancaster, MA", "cat": "cdp", "at": [-71.69709, 42.43702], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Fiskdale", "cat": "cdp-bare", "at": [-72.11091, 42.1247], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Fiskdale, MA", "cat": "cdp", "at": [-72.11091, 42.1247], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hudson", "cat": "cdp-bare", "at": [-71.56495, 42.39209], "km": 2.18, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hudson, MA", "cat": "cdp", "at": [-71.56495, 42.39209], "km": 2.18, "src": "census-place-gazetteer"}
+{"q": "Plymouth", "cat": "cdp-bare", "at": [-70.6638, 41.95834], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Plymouth, MA", "cat": "cdp", "at": [-70.6638, 41.95834], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hanson", "cat": "cdp-bare", "at": [-70.84977, 42.06503], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hanson, MA", "cat": "cdp", "at": [-70.84977, 42.06503], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Pepperell", "cat": "cdp-bare", "at": [-71.59209, 42.67549], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Pepperell, MA", "cat": "cdp", "at": [-71.59209, 42.67549], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hatfield", "cat": "cdp-bare", "at": [-72.60374, 42.37288], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hatfield, MA", "cat": "cdp", "at": [-72.60374, 42.37288], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lynnfield", "cat": "cdp-bare", "at": [-71.03833, 42.53415], "km": 2.85, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lynnfield, MA", "cat": "cdp", "at": [-71.03833, 42.53415], "km": 2.85, "src": "census-place-gazetteer"}
+{"q": "New Seabury", "cat": "cdp-bare", "at": [-70.47903, 41.57485], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "New Seabury, MA", "cat": "cdp", "at": [-70.47903, 41.57485], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Wakefield", "cat": "cdp-bare", "at": [-71.06406, 42.50436], "km": 2.47, "src": "census-place-gazetteer", "top": 5}
+{"q": "Wakefield, MA", "cat": "cdp", "at": [-71.06406, 42.50436], "km": 2.47, "src": "census-place-gazetteer"}
+{"q": "North Eastham", "cat": "cdp-bare", "at": [-70.00379, 41.83332], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "North Eastham, MA", "cat": "cdp", "at": [-70.00379, 41.83332], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Siasconset", "cat": "cdp-bare", "at": [-69.97303, 41.26526], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Siasconset, MA", "cat": "cdp", "at": [-69.97303, 41.26526], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Ocean Grove", "cat": "cdp-bare", "at": [-71.20919, 41.72881], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Ocean Grove, MA", "cat": "cdp", "at": [-71.20919, 41.72881], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Wilmington", "cat": "cdp-bare", "at": [-71.16452, 42.56465], "km": 3.74, "src": "census-place-gazetteer", "top": 5}
+{"q": "Wilmington, MA", "cat": "cdp", "at": [-71.16452, 42.56465], "km": 3.74, "src": "census-place-gazetteer"}
+{"q": "Marshfield Hills", "cat": "cdp-bare", "at": [-70.72907, 42.14331], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Marshfield Hills, MA", "cat": "cdp", "at": [-70.72907, 42.14331], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Milton", "cat": "cdp-bare", "at": [-71.08244, 42.24156], "km": 3.28, "src": "census-place-gazetteer", "top": 5}
+{"q": "Milton, MA", "cat": "cdp", "at": [-71.08244, 42.24156], "km": 3.28, "src": "census-place-gazetteer"}
+{"q": "Nantucket", "cat": "cdp-bare", "at": [-70.09588, 41.27145], "km": 2.19, "src": "census-place-gazetteer", "top": 5}
+{"q": "Nantucket, MA", "cat": "cdp", "at": [-70.09588, 41.27145], "km": 2.19, "src": "census-place-gazetteer"}
+{"q": "North Lakeville", "cat": "cdp-bare", "at": [-70.93927, 41.86001], "km": 2.04, "src": "census-place-gazetteer", "top": 5}
+{"q": "North Lakeville, MA", "cat": "cdp", "at": [-70.93927, 41.86001], "km": 2.04, "src": "census-place-gazetteer"}
+{"q": "Danvers", "cat": "cdp-bare", "at": [-70.95052, 42.57417], "km": 3.31, "src": "census-place-gazetteer", "top": 5}
+{"q": "Danvers, MA", "cat": "cdp", "at": [-70.95052, 42.57417], "km": 3.31, "src": "census-place-gazetteer"}
+{"q": "Edgartown", "cat": "cdp-bare", "at": [-70.51967, 41.38991], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Edgartown, MA", "cat": "cdp", "at": [-70.51967, 41.38991], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Groton", "cat": "cdp-bare", "at": [-71.56474, 42.61163], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Groton, MA", "cat": "cdp", "at": [-71.56474, 42.61163], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Cordaville", "cat": "cdp-bare", "at": [-71.5228, 42.27206], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cordaville, MA", "cat": "cdp", "at": [-71.5228, 42.27206], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Harwich Port", "cat": "cdp-bare", "at": [-70.06542, 41.67344], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Harwich Port, MA", "cat": "cdp", "at": [-70.06542, 41.67344], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Athol", "cat": "cdp-bare", "at": [-72.23023, 42.59338], "km": 2.6, "src": "census-place-gazetteer", "top": 5}
+{"q": "Athol, MA", "cat": "cdp", "at": [-72.23023, 42.59338], "km": 2.6, "src": "census-place-gazetteer"}
+{"q": "Hingham", "cat": "cdp-bare", "at": [-70.88953, 42.23314], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hingham, MA", "cat": "cdp", "at": [-70.88953, 42.23314], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lunenburg", "cat": "cdp-bare", "at": [-71.72697, 42.59342], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lunenburg, MA", "cat": "cdp", "at": [-71.72697, 42.59342], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Upton", "cat": "cdp-bare", "at": [-71.61085, 42.18215], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Upton, MA", "cat": "cdp", "at": [-71.61085, 42.18215], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "South Dennis", "cat": "cdp-bare", "at": [-70.15065, 41.70407], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "South Dennis, MA", "cat": "cdp", "at": [-70.15065, 41.70407], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Great Barrington", "cat": "cdp-bare", "at": [-73.36147, 42.19397], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Great Barrington, MA", "cat": "cdp", "at": [-73.36147, 42.19397], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Petersham", "cat": "cdp-bare", "at": [-72.18725, 42.49104], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Petersham, MA", "cat": "cdp", "at": [-72.18725, 42.49104], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Oxford", "cat": "cdp-bare", "at": [-71.87009, 42.11588], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Oxford, MA", "cat": "cdp", "at": [-71.87009, 42.11588], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "North Scituate", "cat": "cdp-bare", "at": [-70.76629, 42.21281], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "North Scituate, MA", "cat": "cdp", "at": [-70.76629, 42.21281], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Medfield", "cat": "cdp-bare", "at": [-71.30041, 42.18701], "km": 2.02, "src": "census-place-gazetteer", "top": 5}
+{"q": "Medfield, MA", "cat": "cdp", "at": [-71.30041, 42.18701], "km": 2.02, "src": "census-place-gazetteer"}

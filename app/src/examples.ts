@@ -199,7 +199,7 @@ const STATE_EXAMPLES: [string, string, string, number, number][] = [
   ["me", "Bowdoin College", "Bowdoin College", -69.9632, 43.9077],
   ["mi", "University of Michigan", "the University of Michigan", -83.7382, 42.278],
   ["mn", "University of Minnesota", "the University of Minnesota", -93.2277, 44.974],
-  ["mo", "Washington University in St. Louis", "Washington University in St. Louis", -90.3108, 38.6488],
+  ["mo", "Saint Louis University", "Saint Louis University", -90.2338, 38.6366],
   ["ms", "University of Mississippi", "the University of Mississippi", -89.5384, 34.3647],
   ["mt", "University of Montana", "the University of Montana", -113.9847, 46.8619],
   ["nd", "North Dakota State University", "North Dakota State University", -96.801, 46.8978],

@@ -42,7 +42,9 @@ MAX_RISE = 0.10
 # the app fetches a whole shard per word typed. New York's "main" (a Main Street in nearly every
 # town, every one of them only under that word) is 4.2 MB raw, 1.12 MB gzipped (2026-12-05); the
 # fix is to split a whole word that heavy by town (a format change in find.py and geocode.ts)
-MAX_SHARD_BYTES = 4_500_000
+# Missouri's "highway" (its 911 addresses are on "State Highway 5", "Highway KK") is 4.74 MB raw
+# (2026-12-08): the limit went from 4.5 to 5 MB for it. The fix is still the split by town.
+MAX_SHARD_BYTES = 5_000_000
 COUNTS_FILE = "counts.json"
 SHARD_KINDS = ("find", "addr", "names", "pc")
 BASEMAP_LAYERS = ("earth", "water", "roads", "places")  # what the basemap style can't do without

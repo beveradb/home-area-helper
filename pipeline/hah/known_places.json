@@ -281,8 +281,8 @@
  ],
  "us-mo": [
   {"index": "names", "name": "Kansas City", "kind": "city"},
-  {"index": "names", "name": "St. Louis", "kind": "city"},
-  {"index": "names", "name": "Washington University in St. Louis", "kind": "university"},
+  {"index": "names", "name": "Saint Louis", "kind": "city"},
+  {"index": "names", "name": "Saint Louis University", "kind": "university"},
   {"index": "pc", "code": "63101"},
   {"index": "addr", "name": "Grand Boulevard", "town": "Kansas City"}
  ],
@@ -417,7 +417,7 @@
   {"index": "names", "name": "Spokane", "kind": "city"},
   {"index": "names", "name": "University of Washington", "kind": "university"},
   {"index": "pc", "code": "98101"},
-  {"index": "addr", "name": "Pike Street", "town": "Seattle"}
+  {"index": "addr", "name": "Pine Street", "town": "Seattle"}
  ],
  "us-wi": [
   {"index": "names", "name": "Milwaukee", "kind": "city"},

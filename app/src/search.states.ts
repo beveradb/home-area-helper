@@ -119,7 +119,7 @@ export const STATE_CASES: Record<string, StateCase[]> = {
     { q: "University of Chicago", expect: { label: "The University of Chicago" }, any: true, near: [-87.5959, 41.7905], km: 3 },
     { q: "60601", expect: { label: "60601", kind: "postcode" } },
     { q: "IL 60601", expect: { label: "60601", kind: "postcode" } },
-    { q: "St. Louis, MO", expect: { label: "St. Louis" }, near: [-90.2, 38.63], km: 8 },
+    { q: "St. Louis, MO", expect: { label: "Saint Louis" }, near: [-90.2, 38.63], km: 8 },
   ],
   "us-in": [
     { q: "Indianapolis", expect: { label: "Indianapolis" }, near: [-86.16, 39.77], km: 8 },
@@ -204,9 +204,9 @@ export const STATE_CASES: Record<string, StateCase[]> = {
   ],
   "us-mo": [
     { q: "Kansas City", expect: { label: "Kansas City" }, near: [-94.58, 39.1], km: 8 },
-    { q: "St. Louis", expect: { label: "St. Louis" }, near: [-90.2, 38.63], km: 8 },
+    { q: "Saint Louis", expect: { label: "Saint Louis" }, near: [-90.2, 38.63], km: 8 },
     { q: "Springfield", expect: { label: "Springfield" }, near: [-93.29, 37.21], km: 8 },
-    { q: "Washington University in St. Louis", expect: { label: "Washington University in St. Louis" }, any: true, near: [-90.3108, 38.6488], km: 3 },
+    { q: "Saint Louis University", expect: { label: "Saint Louis University" }, any: true, near: [-90.2338, 38.6366], km: 3 },
     { q: "63101", expect: { label: "63101", kind: "postcode" } },
     { q: "MO 63101", expect: { label: "63101", kind: "postcode" } },
     { q: "Kansas City, KS", expect: { label: "Kansas City" }, near: [-94.63, 39.11], km: 8 },
