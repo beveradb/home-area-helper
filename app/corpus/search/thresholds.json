@@ -80,5 +80,11 @@
     "place-bare": 0.96,
     "postcode": 0.97,
     "postcode-area": 0.9
+  },
+  "nz": {
+    "all": 0.95,
+    "town-bare": 0.95,
+    "village-bare": 0.92,
+    "postcode": 0.98
   }
 }

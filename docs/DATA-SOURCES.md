@@ -119,6 +119,11 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 | [OpenFreeMap](#openfreemap) | any | alternative basemap | researched, not tried | unverified |
 | [Mapbox, IoD 2019, SIMD16, Eurostat cities](#retired-2019-app-sources) | gb, EU | the 2019 app | retired | — |
 | [European candidates](#european-candidates) | NL, IE, FR, BE, DK | future regions | researched, not tried | see playbook |
+| [IMD23, University of Auckland](#new-zealand-nz) | nz | neighbourhood measure (overall and seven domains, crime included) and the SA2 shapes | in use (2026-12-08) | CC BY 4.0 NZ; yes |
+| [NZDep2023, University of Otago](#new-zealand-nz) | nz | index candidate | rejected: sole-parent families among its ingredients, only the combined figure published | CC BY 4.0 |
+| [GeoNames postal codes](#new-zealand-nz) | nz (and other countries without an open postcode file) | postcode points | in use (2026-12-08) | CC BY 4.0; yes, credited |
+| [New Zealand's regional GTFS feeds](#new-zealand-nz) | nz | public transport: twelve regional feeds | in use (2026-12-08) | CC BY 4.0 where stated; five not stated |
+| [homes.co.nz](#new-zealand-nz) | nz | homes for sale and to rent (listings service) | in use (listings 0.8.0) | terms not read; the rung 2 decision |
 
 ---
 
@@ -1341,6 +1346,67 @@ NIMDM 2017, 890 super output areas (design spec non-goal); NISRA content is OGL 
 2026-12-03) except Land & Property Services / OSNI mapping, which needs an LPS licence; 2017 is
 still the current measure. The playbook below has a longer list
 to verify.
+
+## Countries added on 2026-12-08
+
+One session researched, built and published several countries in a night, each as one `Country`
+(`pipeline/hah/regions/country.py`; `ADDING-A-REGION.md`, "Adding a country the short way"). Each
+country's sources are here, in the order they were added; the full research notes (every URL
+tried, what refused) are summarised, not repeated. What decided the neighbourhood measure in
+each case is in the entry.
+
+### New Zealand (`nz`)
+
+
+**Index of Multiple Deprivation 2023 (IMD23): adopted.** University of Auckland, Health
+Geography and Deprivation group (`https://hgd.auckland.ac.nz/data/`). One file,
+`https://hgd.auckland.ac.nz/files/2025/12/IMD2023.gdb_.zip` (10.9 MB, file geodatabase, layer
+`IMD2023`, EPSG:2193): 2,311 SA2 2023 polygons with ranks and deciles overall and for
+Employment, Income, Crime, Housing, Health, Education and Access; 2,286 have an index. Decile 10
+is the most deprived (flipped). Licence as read in the workbook's conditions of supply:
+"licensed by The University of Auckland for re-use under the Creative Commons Attribution 4.0
+New Zealand licence"; made in Stats NZ's IDI ("not official statistics"). 2,285 zones written
+(the Chatham Islands are outside the box). No domain measures a protected characteristic; the
+Income domain counts income-tested benefits and family tax credits (income: kept).
+
+**NZDep2023: rejected.** University of Otago, SA1 (32,523 areas of about 150 people), CC BY 4.0.
+One of its nine ingredients is people in sole-parent families (family status) and only the
+combined decile and score are published, so it can't be removed. Also: otago.ac.nz answers
+scripts with a Cloudflare challenge (a keyless copy is on EHINZ's ArcGIS service).
+
+**SA2 boundaries: Stats NZ**, CC BY 4.0, used as they come inside the IMD23 file. Stats NZ's
+own keyless ArcGIS service (`services2.arcgis.com/vKb0s8tBIA3bdocZ/…/Statistical_Area_2_2023`)
+was not needed; `datafinder.stats.govt.nz` needs a login (401).
+
+**Addresses: OpenStreetMap only, for now.** LINZ NZ Addresses (2,440,245 points, CC BY 4.0)
+were imported into OSM, which has about 96% of them (2,333,274 with a house number).
+`data.linz.govt.nz` needs a key (401); LINZ's own ArcGIS copy is keyless
+(`https://services.arcgis.com/xdsHIIxuCWByZiCB/arcgis/rest/services/LINZ_NZ_Addresses/FeatureServer/0`,
+2,000 a page). Not read yet: it needs a paged reader (see below). No postcode field.
+
+**Postcodes: GeoNames** `NZ.zip`, CC BY 4.0: 1,737 four-digit codes, one point each. NZ Post's
+file isn't open. Could be refined from OSM's `addr:postcode` (444,729 objects).
+
+**Timetables: twelve feeds, no national one.** Read from publishers: Auckland Transport
+(`gtfs.at.govt.nz/gtfs.zip`, CC BY 4.0), Metlink (`static.opendata.metlink.org.nz/v1/gtfs/full.zip`,
+own terms), Otago (`orc.govt.nz/transit/google_transit.zip`, CC BY 4.0), Waikato BUSIT
+(`wrcscheduledata.blob.core.windows.net/wrcgtfs/busit-nz-public.zip`), Bay of Plenty
+(`au-gtfs.remix.com/boprc-nz-public.zip`, CC BY 4.0), Hawke's Bay, Nelson and Taranaki
+(`data.trilliumtransit.com/gtfs/{hbrc,nsn,trc}-nz/…`), Northland (`au-gtfs.remix.com/nrc-nz-public.zip`).
+From the Mobility Database's mirror: Christchurch (`mdb-1313`; the publisher's URL needs a
+key), Horizons (`tld-7912`; publisher's URL 404, mirror last refreshed 2026-07-08, service
+dates to 2026-12-31: going stale) and Mahu City Express (`mdb-3425`). Built 2026-12-08 for
+2026-12-15: 129,987 connections (bus 128,033, rail 1,791, tram 72, ferry 91). Missing, no feed
+found: InterCity coaches, KiwiRail long-distance trains, the Cook Strait ferries, Invercargill,
+Gisborne, Timaru, Marlborough, West Coast. No FlixBus.
+
+**homes.co.nz (homes on our own map): adopted.**
+- **What:** homes.co.nz's JSON gateway (Trade Me's site), the listings service's only source for `nz` (`adapters/homesnz.py`). Built in listings 0.8.0, not deployed.
+- **Requests:** `POST https://gateway.homes.co.nz/map/cards`: `polylines` (encoded, latitude first), `limit`, `page`, channel flags, price and bedroom filters. No key or cookie.
+- **Gives:** own coordinates, price as words (rents per week), beds, baths, floor area, address, agency, photo on S3 (`homes-listing-images`), page link. No property type.
+- **Probed 2026-12-08 (Mac, 8 requests, all 200):** Ponsonby 35 to rent, 82 for sale; central Wellington 172 and 116; filters honoured.
+- **Limits:** 300 lookups a day, up to 2 pages of 350, cached 12 h. A 403, 429 or non-JSON answer pauses it; getting round a refusal is not approved.
+- **Terms:** not read; used under the rung 2 standing decision. Photos load from its host; credited "Listings via homes.co.nz".
 
 ---
 
