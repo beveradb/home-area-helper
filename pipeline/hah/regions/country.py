@@ -298,3 +298,15 @@ class Country:
                       postcode_format=self.postcode.manifest() if pattern else None,
                       language=self.language, country_names=list(self.country_names) or None,
                       listings=self.listings, home_links=self.home_links or None, mode_labels=self.mode_labels or None)
+
+
+def register_postcodes(ap: AddressPoints, bbox: list[float]) -> Iterator[tuple[str, float, float]]:
+    """``(postcode, lon, lat)`` for every address of a register that carries postcodes (the
+    held-out areas' too: postcodes are their own search). ``build_pattern_postcodes`` puts each
+    code at the middle of its addresses, as the Dutch build does."""
+    from dataclasses import replace
+
+    from .. import address_points
+
+    points, _ = address_points.read_points(replace(ap, hold_out={}), bbox)
+    return ((p[3], p[4], p[5]) for p in points if p[3])
