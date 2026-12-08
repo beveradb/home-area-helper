@@ -730,6 +730,10 @@ Built on 2026-12-08 on the Mac while three or four other builds ran: Vermont too
 Florida 31 minutes in company. What each published state holds:
 
 <!-- states-table:start (pipeline numbers; regenerated as states are published) -->
+| State | Extracts merged | Address points in the index (held out) | Held out | Block groups | Timetable connections (07:00–09:00) | Size | First result right (all / addresses) |
+|---|---|---|---|---|---|---|---|
+| Connecticut (`us-ct`) | 5 | 1,312,733 (93,849) | Northeastern Connecticut, Northwest Hills | 2,693 | 483,394 | 614.12 MB | 92% / 93% |
+| Vermont (`us-vt`) | 5 | 310,414 (33,659) | Essex, Franklin | 540 | 62,935 | 242.05 MB | 96% / 95% |
 <!-- states-table:end -->
 
 Not measured for these states: driving times (no reference isochrones), public transport against

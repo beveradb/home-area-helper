@@ -1,0 +1,600 @@
+{"q": "2604 Sw 63rd St, Oklahoma City, OK 73165, USA", "cat": "address-google", "at": [-97.55911, 35.40183], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "400 Heritage Blvd, Edmond", "cat": "address", "at": [-97.4866, 35.7194], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "37 south 73rd east avenue tulsa ok 74112", "cat": "address-typed", "at": [-95.89527, 36.15931], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "424 East Hobson Avenue", "cat": "address-street-only", "at": [-96.10787, 35.99963], "km": 0.3, "src": "openaddresses-ok", "county": "Creek", "top": 5}
+{"q": "2828 Ne 17th St, Oklahoma City, OK 73111, USA", "cat": "address-google", "at": [-97.46077, 35.48654], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "556 South Zunis Avenue, Tulsa", "cat": "address", "at": [-95.96133, 36.15223], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "2404 sw 77th pl oklahoma city ok 73159", "cat": "address-typed", "at": [-97.55437, 35.38792], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1301 Sims Ave", "cat": "address-street-only", "at": [-97.46462, 35.61753], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "10125 Bellview Dr, Midwest City, OK 73020, USA", "cat": "address-google", "at": [-97.35169, 35.45761], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "200 N Bryant Ave, Edmond", "cat": "address", "at": [-97.45975, 35.65702], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "300 s rankin st edmond ok 73034", "cat": "address-typed", "at": [-97.47314, 35.65149], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "8748 North Mingo Road", "cat": "address-street-only", "at": [-95.86665, 36.27979], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "1005 Woodland Dr, Norman, OK 73072, USA", "cat": "address-google", "at": [-97.45532, 35.19923], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "2724 Paxton Pl, Spencer", "cat": "address", "at": [-97.37305, 35.49772], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "14412 east 38th street south tulsa ok 74134", "cat": "address-typed", "at": [-95.81704, 36.10833], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "7911 Broadway Ext", "cat": "address-street-only", "at": [-97.51504, 35.55163], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "2008 Preston Pl, Edmond, OK 73013, USA", "cat": "address-google", "at": [-97.45395, 35.62685], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3204 East Woodrow Street, Tulsa", "cat": "address", "at": [-95.94211, 36.18501], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1451 8th newcastle ok 73065", "cat": "address-typed", "at": [-97.61559, 35.25489], "km": 0.3, "src": "openaddresses-ok", "county": "McClain"}
+{"q": "2630 Nw 65th St", "cat": "address-street-only", "at": [-97.56036, 35.53799], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "2018 Nw 33rd St, Oklahoma City, OK 73118, USA", "cat": "address-google", "at": [-97.54645, 35.50394], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2222 Forest Boulevard, Tulsa", "cat": "address", "at": [-95.95858, 36.12206], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "3805 nw 24th st oklahoma city ok 73107", "cat": "address-typed", "at": [-97.58594, 35.49449], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1008 Nw 7th St", "cat": "address-street-only", "at": [-97.50914, 35.34273], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland", "top": 5}
+{"q": "3614 Truman Dr, Norman, OK 73072, USA", "cat": "address-google", "at": [-97.43327, 35.1743], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "3109 Firewheel Rd, Edmond", "cat": "address", "at": [-97.50122, 35.62488], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3134 nw 17th st oklahoma city ok 73107", "cat": "address-typed", "at": [-97.57182, 35.48664], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3527 Sw 38th St", "cat": "address-street-only", "at": [-97.58007, 35.42682], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "909 Klare Ln, Midwest City, OK 73130, USA", "cat": "address-google", "at": [-97.33982, 35.4768], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "216 East 8th Street, Chelsea", "cat": "address", "at": [-95.43009, 36.53129], "km": 0.3, "src": "openaddresses-ok", "county": "Rogers"}
+{"q": "6529 east independence street tulsa ok 74115", "cat": "address-typed", "at": [-95.90293, 36.16669], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "2624 N Reeves Ave", "cat": "address-street-only", "at": [-97.62349, 35.49672], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "2525 Nw Expressway St, Unit 325, Oklahoma City, OK 73109, USA", "cat": "address-google", "at": [-97.55812, 35.52601], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1536 Nw 48th St, Oklahoma City", "cat": "address", "at": [-97.53826, 35.52024], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "5616 nw 130th st oklahoma city ok 73142", "cat": "address-typed", "at": [-97.61725, 35.60342], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "4651 Augusta Dr", "cat": "address-street-only", "at": [-97.42152, 35.16229], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland", "top": 5}
+{"q": "3643 Southeast 40th Street, Newcastle, OK 73065, USA", "cat": "address-google", "at": [-97.53412, 35.19398], "km": 0.3, "src": "openaddresses-ok", "county": "McClain"}
+{"q": "911 West Memphis Street, Broken Arrow", "cat": "address", "at": [-95.79976, 36.04165], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "818 north norwood avenue tulsa ok 74115", "cat": "address-typed", "at": [-95.90747, 36.16688], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "5115 South Troost Avenue", "cat": "address-street-only", "at": [-95.9672, 36.08908], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "9419 East 114th Street North, Owasso, OK 74055, USA", "cat": "address-google", "at": [-95.86822, 36.31891], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "316 N Western Ave, Unit 1/2, Oklahoma City", "cat": "address", "at": [-97.52944, 35.47085], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2020 136th ave se norman ok 73026", "cat": "address-typed", "at": [-97.24318, 35.19308], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "1017 North 2nd Place", "cat": "address-street-only", "at": [-95.96744, 36.03137], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "11324 Markwell Dr, Oklahoma City, OK 73162, USA", "cat": "address-google", "at": [-97.65737, 35.58606], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "6266 South 31st West Avenue, Tulsa", "cat": "address", "at": [-96.0275, 36.07164], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "179 south 122nd east avenue tulsa ok 74128", "cat": "address-typed", "at": [-95.84109, 36.15594], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "15913 Stillmeadows Dr", "cat": "address-street-only", "at": [-97.6168, 35.63226], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "624 Nw 187th Ct, Oklahoma City, OK 73012, USA", "cat": "address-google", "at": [-97.52553, 35.66237], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "6500 S Villa Ave, Oklahoma City", "cat": "address", "at": [-97.55701, 35.40186], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1416 sadie creek rd edmond ok 73034", "cat": "address-typed", "at": [-97.39977, 35.66891], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "210 South Indianapolis Avenue", "cat": "address-street-only", "at": [-95.93952, 36.1579], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "2507 North Columbia Place, Tulsa, OK 74110, USA", "cat": "address-google", "at": [-95.95012, 36.19], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "3301 E 15th St, Edmond", "cat": "address", "at": [-97.43777, 35.6392], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1623 south delaware avenue tulsa ok 74104", "cat": "address-typed", "at": [-95.94893, 36.13788], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "3409 Shadow St", "cat": "address-street-only", "at": [-97.41298, 35.17697], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland", "top": 5}
+{"q": "2213 Red Elm Dr, Oklahoma City, OK 73013, USA", "cat": "address-google", "at": [-97.47415, 35.60786], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "9115 N Western Ave, Oklahoma City", "cat": "address", "at": [-97.53168, 35.56329], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "8200 e sorghum mill rd edmond ok 73034", "cat": "address-typed", "at": [-97.37597, 35.70949], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2156 West Archer Place", "cat": "address-street-only", "at": [-96.01881, 36.15543], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "2832 Sw 39th St, Oklahoma City, OK 73119, USA", "cat": "address-google", "at": [-97.56452, 35.42536], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3217 Orlando Rd, Village", "cat": "address", "at": [-97.57427, 35.5764], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1824 graham cir oklahoma city ok 04605", "cat": "address-typed", "at": [-97.65941, 35.48763], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "5920 N Ann Arbor Ave", "cat": "address-street-only", "at": [-97.60956, 35.53148], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "7301 North 127th East Avenue, Owasso, OK 74055, USA", "cat": "address-google", "at": [-95.83328, 36.25984], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "10613 East 99th Street South, Tulsa", "cat": "address", "at": [-95.85818, 36.02082], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "11607 shasta ln oklahoma city ok 73162", "cat": "address-typed", "at": [-97.64329, 35.58818], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3405 South Sheridan Road", "cat": "address-street-only", "at": [-95.90364, 36.11392], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "2620 Ne 20th St, Oklahoma City, OK 73121, USA", "cat": "address-google", "at": [-97.46394, 35.49019], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1632 East Fargo Street, Broken Arrow", "cat": "address", "at": [-95.76902, 36.08152], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1129 sw 35th st oklahoma city ok 73083", "cat": "address-typed", "at": [-97.53623, 35.42897], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3009 South 69th East Avenue", "cat": "address-street-only", "at": [-95.89803, 36.11986], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "2048 East 13th Street South, Tulsa, OK 74104, USA", "cat": "address-google", "at": [-95.9618, 36.1439], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1204 Caddell Ln, Norman", "cat": "address", "at": [-97.45972, 35.20821], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "7451 n hiwassee rd jones ok 73049", "cat": "address-typed", "at": [-97.30111, 35.54673], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1911 Twisted Oak Dr", "cat": "address-street-only", "at": [-97.41243, 35.19443], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland", "top": 5}
+{"q": "8802 East 95th Street South, Tulsa, OK 74133, USA", "cat": "address-google", "at": [-95.87869, 36.0258], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1301 Ridgecrest Rd, Edmond", "cat": "address", "at": [-97.46298, 35.63198], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "10204 northland rd village ok 73120", "cat": "address-typed", "at": [-97.57023, 35.57419], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "8332 East 112th Street South", "cat": "address-street-only", "at": [-95.87882, 36.00095], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "6100 N Post Oak Rd, Oklahoma City, OK 73105, USA", "cat": "address-google", "at": [-97.50115, 35.53437], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "4240 South Victor Avenue, Tulsa", "cat": "address", "at": [-95.96643, 36.10137], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "3516 east 39th street south tulsa ok 74135", "cat": "address-typed", "at": [-95.93664, 36.10659], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "7223 East 132nd Street South", "cat": "address-street-only", "at": [-95.89731, 35.97123], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "645 Nw 4th St, Oklahoma City, OK 73189, USA", "cat": "address-google", "at": [-97.52405, 35.47227], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1816 Nw 36th St, Oklahoma City", "cat": "address", "at": [-97.54289, 35.50734], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "4604 nw 31st st oklahoma city ok 73122", "cat": "address-typed", "at": [-97.60414, 35.50194], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "5320 E Covell Rd", "cat": "address-street-only", "at": [-97.41269, 35.68075], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "1100 West Tucson Street, Broken Arrow, OK 74011, USA", "cat": "address-google", "at": [-95.80222, 35.98929], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "128 Elwood Dr, Edmond", "cat": "address", "at": [-97.47887, 35.63007], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1370 n interstate dr norman ok 73072", "cat": "address-typed", "at": [-97.48658, 35.23542], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "12422 East 14th Street South", "cat": "address-street-only", "at": [-95.83654, 36.14228], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "1305 North Butternut Avenue, Broken Arrow, OK 74012, USA", "cat": "address-google", "at": [-95.84433, 36.06508], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "124 North Sandusky Avenue, Tulsa", "cat": "address", "at": [-95.92837, 36.16343], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "14920 south pin oak street glenpool ok 74033", "cat": "address-typed", "at": [-95.99925, 35.94659], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "603 North Main Street", "cat": "address-street-only", "at": [-95.85476, 36.27361], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "714 W Main St, Oklahoma City, OK 73102, USA", "cat": "address-google", "at": [-97.525, 35.46744], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "4243 South Sandusky Avenue, Tulsa", "cat": "address", "at": [-95.92698, 36.10083], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "5609 n warren ave oklahoma city ok 73123", "cat": "address-typed", "at": [-97.60034, 35.52729], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1817 Woodland Rd", "cat": "address-street-only", "at": [-97.45588, 35.63326], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "9717 Lakeland Rd, Oklahoma City, OK 73162, USA", "cat": "address-google", "at": [-97.63226, 35.56879], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3225 E Covell Rd, Edmond", "cat": "address", "at": [-97.43716, 35.68189], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2404 west boston street broken arrow ok 74012", "cat": "address-typed", "at": [-95.81915, 36.02813], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "2128 Churchill Pl", "cat": "address-street-only", "at": [-97.55972, 35.56179], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "3121 Ne 17th St, Oklahoma City, OK 73121, USA", "cat": "address-google", "at": [-97.45572, 35.48715], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3808 Jim Robison Dr, Edmond", "cat": "address", "at": [-97.46828, 35.61787], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1505 apollo rd edmond ok 73012", "cat": "address-typed", "at": [-97.50341, 35.6454], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "15659 Kent Dr", "cat": "address-street-only", "at": [-97.25375, 35.47539], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "10608 Sunnymeade Pl, Village, OK 73120, USA", "cat": "address-google", "at": [-97.56196, 35.57672], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1519 Charles St, Norman", "cat": "address", "at": [-97.46472, 35.22847], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "555 e indian dr midwest city ok 73143", "cat": "address-typed", "at": [-97.38923, 35.44229], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "13800 Shoreline Blvd", "cat": "address-street-only", "at": [-97.3951, 35.6107], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "708 Winning Colors Dr, Edmond, OK 73025, USA", "cat": "address-google", "at": [-97.49309, 35.70117], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "825 Ne 21st St, Moore", "cat": "address", "at": [-97.47525, 35.35762], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "2410 forest crossing dr midwest city ok 73116", "cat": "address-typed", "at": [-97.3083, 35.44096], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "14101 Smithurst Rd", "cat": "address-street-only", "at": [-97.44592, 35.61342], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "3213 Nw 192nd Ter, Oklahoma City, OK 73012, USA", "cat": "address-google", "at": [-97.57552, 35.6673], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "408 East Natchez Street, Broken Arrow", "cat": "address", "at": [-95.78506, 35.96993], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1029 west 117th street south jenks ok 74037", "cat": "address-typed", "at": [-95.98222, 35.99417], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "6431 South 87th East Avenue", "cat": "address-street-only", "at": [-95.88001, 36.06923], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "2300 W Main St, Norman, OK 73069, USA", "cat": "address-google", "at": [-97.47607, 35.21704], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "1407 West Madison Street, Broken Arrow", "cat": "address", "at": [-95.80926, 36.06391], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "603 south kenosha avenue tulsa ok 74120", "cat": "address-typed", "at": [-95.982, 36.15256], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "2320 Mustang St", "cat": "address-street-only", "at": [-97.45189, 35.44109], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "8004 Nw 18th St, Oklahoma City, OK 73127, USA", "cat": "address-google", "at": [-97.65458, 35.48753], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3704 South 31st West Avenue, Tulsa", "cat": "address", "at": [-96.02725, 36.10957], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "601 vista ln edmond ok 73034", "cat": "address-typed", "at": [-97.45577, 35.64855], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "5213 South Sandusky Avenue", "cat": "address-street-only", "at": [-95.92752, 36.08757], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "513 Hedgewood Dr, Moore, OK 73160, USA", "cat": "address-google", "at": [-97.45511, 35.3332], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "2001 West J Street, Jenks", "cat": "address", "at": [-95.99513, 36.03089], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "12128 east 30th place south tulsa ok 74129", "cat": "address-typed", "at": [-95.84042, 36.11924], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "5116 Jessie James Dr", "cat": "address-street-only", "at": [-97.4551, 35.70779], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "950 Dakota St, Norman, OK 73069, USA", "cat": "address-google", "at": [-97.45859, 35.22485], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "7649 Sw 34th St, Oklahoma City", "cat": "address", "at": [-97.64834, 35.43027], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "9405 ne sherwell dr midwest city ok 73113", "cat": "address-typed", "at": [-97.36426, 35.48521], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "14709 East 77th Place North", "cat": "address-street-only", "at": [-95.80876, 36.26567], "km": 0.3, "src": "openaddresses-ok", "county": "Rogers", "top": 5}
+{"q": "3257 Sw 45th St, Oklahoma City, OK 73026, USA", "cat": "address-google", "at": [-97.57366, 35.41999], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "8544 N Lindsay Ave, Oklahoma City", "cat": "address", "at": [-97.5028, 35.55775], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2505 n key blvd midwest city ok 73110", "cat": "address-typed", "at": [-97.39815, 35.46255], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3640 South 132nd East Avenue", "cat": "address-street-only", "at": [-95.83028, 36.10952], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "11611 East 102nd Street North, Owasso, OK 74055, USA", "cat": "address-google", "at": [-95.84368, 36.30102], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "3202 West 48th Street South, Tulsa", "cat": "address", "at": [-96.02859, 36.0933], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "3130 effie dr choctaw ok 73020", "cat": "address-typed", "at": [-97.27473, 35.50126], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1044 Nw 69th St", "cat": "address-street-only", "at": [-97.52893, 35.54205], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "227 South College Avenue, Tulsa, OK 74104, USA", "cat": "address-google", "at": [-95.94573, 36.15658], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "2700 E Rock Creek Rd, Norman", "cat": "address", "at": [-97.40018, 35.24603], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "701 sw 11th st moore ok 73160", "cat": "address-typed", "at": [-97.50119, 35.32684], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "3310 East 68th Street South", "cat": "address-street-only", "at": [-95.93929, 36.06367], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "6441 S Drexel Ave, Oklahoma City, OK 73159, USA", "cat": "address-google", "at": [-97.56978, 35.39953], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "10509 Ricky Ln, Midwest City", "cat": "address", "at": [-97.34395, 35.45533], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "11013 east 119th street north owasso ok 74021", "cat": "address-typed", "at": [-95.85178, 36.32689], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "18409 Chestnut Oak Dr", "cat": "address-street-only", "at": [-97.54042, 35.65891], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "4001 Derby Run Dr, Edmond, OK 73034, USA", "cat": "address-google", "at": [-97.45144, 35.69548], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "4716 East 21st Street South, Tulsa", "cat": "address", "at": [-95.92449, 36.13306], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1149 south norwood avenue tulsa ok 74112", "cat": "address-typed", "at": [-95.90652, 36.14643], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1607 Iowa St", "cat": "address-street-only", "at": [-97.46537, 35.22462], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland", "top": 5}
+{"q": "514 N University Blvd, Norman, OK 73069, USA", "cat": "address-google", "at": [-97.45036, 35.22269], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "1224 Nw 104th Ter, Oklahoma City", "cat": "address", "at": [-97.53467, 35.57626], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2816 nw 204th ter oklahoma city ok 73116", "cat": "address-typed", "at": [-97.56478, 35.67886], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "6707 South 111th East Avenue", "cat": "address-street-only", "at": [-95.85248, 36.06709], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "8357 East 114th Street South, Bixby, OK 74008, USA", "cat": "address-google", "at": [-95.88119, 35.99879], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "400 Nw 88th St, Oklahoma City", "cat": "address", "at": [-97.52042, 35.5604], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "11712 east 109th street north owasso ok 74055", "cat": "address-typed", "at": [-95.84391, 36.31137], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "3409 Arrowhead Dr", "cat": "address-street-only", "at": [-97.43588, 35.62708], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "810 Smalley Dr, Norman, OK 73071, USA", "cat": "address-google", "at": [-97.40286, 35.20772], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "4750 Ridgeway Dr, Del City", "cat": "address", "at": [-97.42968, 35.43315], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3517 sunset ter spencer ok 73084", "cat": "address-typed", "at": [-97.35593, 35.50556], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "403 E Kerr Dr", "cat": "address-street-only", "at": [-97.39084, 35.4571], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "516 Se 17th St, Oklahoma City, OK 73013, USA", "cat": "address-google", "at": [-97.50277, 35.44756], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3701 S Pennsylvania Ave, Oklahoma City", "cat": "address", "at": [-97.54827, 35.42751], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2801 west 91st street south tulsa ok 74132", "cat": "address-typed", "at": [-96.02455, 36.03242], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1232 Se 21st St", "cat": "address-street-only", "at": [-97.48842, 35.44313], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "3901 N Midwest Blvd, Edmond, OK 73034, USA", "cat": "address-google", "at": [-97.38989, 35.69428], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "6349 East 125th Street South, Tulsa", "cat": "address", "at": [-95.90626, 35.98166], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "12525 east 60th street south tulsa ok 74146", "cat": "address-typed", "at": [-95.83653, 36.07898], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "8007 Redbud Creek Dr", "cat": "address-street-only", "at": [-97.37695, 35.6813], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "1021 Jasmine Ln, Midwest City, OK 73110, USA", "cat": "address-google", "at": [-97.38206, 35.47514], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "16605 Riverbirch Ln, Oklahoma City", "cat": "address", "at": [-97.57198, 35.64051], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "833 east 46th street north tulsa ok 74126", "cat": "address-typed", "at": [-95.98052, 36.22143], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "6952 East 74th Street South", "cat": "address-street-only", "at": [-95.89864, 36.05576], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "8925 Hidden Meadow Dr, Edmond, OK 73007, USA", "cat": "address-google", "at": [-97.36566, 35.68868], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1305 Ne 20th Pl, Moore", "cat": "address", "at": [-97.47106, 35.35522], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "311 hood ct norman ok 73072", "cat": "address-typed", "at": [-97.50839, 35.22186], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "11916 Wind Flower Pl", "cat": "address-street-only", "at": [-97.59772, 35.59143], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "3701 Churchill Rd, Oklahoma City, OK 73165, USA", "cat": "address-google", "at": [-97.43012, 35.30233], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "2244 Sw 23rd St, Oklahoma City", "cat": "address", "at": [-97.55221, 35.44119], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2601 nw grand blvd oklahoma city ok 73116", "cat": "address-typed", "at": [-97.55974, 35.54901], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3800 Deerbrook Ct", "cat": "address-street-only", "at": [-97.48464, 35.6931], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "4525 Moorgate Dr, Norman, OK 73072, USA", "cat": "address-google", "at": [-97.50501, 35.27607], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "3816 Mallard Dr, Del City", "cat": "address", "at": [-97.44542, 35.44268], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2109 sweetgrass cir edmond ok 73013", "cat": "address-typed", "at": [-97.5012, 35.63294], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3509 East 102nd Place South", "cat": "address-street-only", "at": [-95.93799, 36.01513], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "410 East 11th Street North, Claremore, OK 74017, USA", "cat": "address-google", "at": [-95.60095, 36.31615], "km": 0.3, "src": "openaddresses-ok", "county": "Rogers"}
+{"q": "11617 East 3rd Street South, Tulsa", "cat": "address", "at": [-95.84753, 36.15646], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1918 north eucalyptus court broken arrow ok 74012", "cat": "address-typed", "at": [-95.84967, 36.071], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1104 North Allegheny Avenue", "cat": "address-street-only", "at": [-95.92164, 36.17001], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "1912 Lakeview Cir, Norman, OK 73026, USA", "cat": "address-google", "at": [-97.27356, 35.24139], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "20675 Landmark Dr, Harrah", "cat": "address", "at": [-97.16454, 35.4598], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1927 west toledo court broken arrow ok 74012", "cat": "address-typed", "at": [-95.81271, 36.03365], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "6709 Nw 28th St", "cat": "address-street-only", "at": [-97.63035, 35.49812], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "3315 S Lee Ave, Oklahoma City, OK 73109, USA", "cat": "address-google", "at": [-97.52392, 35.43154], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "206 West K Place, Jenks", "cat": "address", "at": [-95.97059, 36.03147], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1313 prospect ct norman ok 73071", "cat": "address-typed", "at": [-97.42236, 35.25925], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "7017 Cherokee Crossing West", "cat": "address-street-only", "at": [-97.61291, 35.54163], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "6705 Nw 23rd St, Bethany, OK 73160, USA", "cat": "address-google", "at": [-97.63092, 35.4936], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "505 Partridge Ln, Edmond", "cat": "address", "at": [-97.47429, 35.67176], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "9412 north 95th east place owasso ok 74055", "cat": "address-typed", "at": [-95.86954, 36.29096], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "8117 Nw 13th St", "cat": "address-street-only", "at": [-97.65725, 35.48272], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "3105 Nw 23rd St, Oklahoma City, OK 73118, USA", "cat": "address-google", "at": [-97.57046, 35.49346], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "5804 Smoky Hill Trl, Edmond", "cat": "address", "at": [-97.42802, 35.71357], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "10624 south 91st east avenue bixby ok 74133", "cat": "address-typed", "at": [-95.87629, 36.00852], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1039 East Hastain Avenue", "cat": "address-street-only", "at": [-96.09907, 35.98647], "km": 0.3, "src": "openaddresses-ok", "county": "Creek", "top": 5}
+{"q": "1835 East 31st Place South, Tulsa, OK 74105, USA", "cat": "address-google", "at": [-95.96433, 36.11815], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1125 Sequoyah Pl, Unit A, Edmond", "cat": "address", "at": [-97.48501, 35.66613], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1809 south 120th east avenue tulsa ok 74128", "cat": "address-typed", "at": [-95.84239, 36.13642], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "318 North Main Street", "cat": "address-street-only", "at": [-95.85546, 36.27111], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "4605 South Evanston Avenue, Tulsa, OK 74105, USA", "cat": "address-google", "at": [-95.94666, 36.09686], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "10012 Sunnymeade Pl, Village", "cat": "address", "at": [-97.56246, 35.5723], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2900 s i-35 service rd moore ok 73160", "cat": "address-typed", "at": [-97.48619, 35.31131], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "7001 Nw 128th Ter", "cat": "address-street-only", "at": [-97.63695, 35.60065], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "7621 Clayton Dr, Oklahoma City, OK 73132, USA", "cat": "address-google", "at": [-97.62483, 35.55], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "4009 Lamar Dr, Del City", "cat": "address", "at": [-97.42589, 35.42565], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "6540 south gary avenue tulsa ok 74136", "cat": "address-typed", "at": [-95.94193, 36.06787], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "2012 Sw 15th St", "cat": "address-street-only", "at": [-97.55094, 35.44936], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "14041 Bridge Creek Dr, Norman, OK 73026, USA", "cat": "address-google", "at": [-97.23576, 35.18095], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "2237 Ne 15th St, Oklahoma City", "cat": "address", "at": [-97.47125, 35.48479], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "400 w edmond rd edmond ok 73003", "cat": "address-typed", "at": [-97.48942, 35.64963], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "5619 North Frankfort Avenue", "cat": "address-street-only", "at": [-95.98873, 36.23571], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "5017 Kennington Ln, Oklahoma City, OK 73150, USA", "cat": "address-google", "at": [-97.34828, 35.4155], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "4614 East 31st Place South, Tulsa", "cat": "address", "at": [-95.92472, 36.11761], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "14601 south oak court glenpool ok 74033", "cat": "address-typed", "at": [-95.98751, 35.9532], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "9709 Lakeland Ter", "cat": "address-street-only", "at": [-97.63048, 35.5685], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "4116 Corbett Dr, Del City, OK 74037, USA", "cat": "address-google", "at": [-97.44469, 35.42442], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2416 Butler Dr, Norman", "cat": "address", "at": [-97.47772, 35.21625], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "8943 east 4th street south tulsa ok 74112", "cat": "address-typed", "at": [-95.87583, 36.15598], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "6521 Bentley Dr", "cat": "address-street-only", "at": [-97.66475, 35.40122], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "9134 East 24th Street South, Tulsa, OK 74129, USA", "cat": "address-google", "at": [-95.87399, 36.12813], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "451 North Dorothy Avenue, Claremore", "cat": "address", "at": [-95.59961, 36.31041], "km": 0.3, "src": "openaddresses-ok", "county": "Rogers"}
+{"q": "4400 hemingway dr, unit 104 oklahoma city ok 10040", "cat": "address-typed", "at": [-97.54307, 35.51697], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "5261 South Peoria Avenue", "cat": "address-street-only", "at": [-95.97532, 36.08627], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "2816 Ne Success St, Oklahoma City, OK 73111, USA", "cat": "address-google", "at": [-97.46127, 35.48927], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "8305 Nw 66th St, Oklahoma City", "cat": "address", "at": [-97.66075, 35.5404], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2411 s kelly ave edmond ok 73013", "cat": "address-typed", "at": [-97.49696, 35.63124], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "423 East 59th Place North", "cat": "address-street-only", "at": [-95.98988, 36.24023], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "14301 Gaillardia Dr, Oklahoma City, OK 73142, USA", "cat": "address-google", "at": [-97.62025, 35.61554], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2001 Anthony Cir, Midwest City", "cat": "address", "at": [-97.40882, 35.45513], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "423 se 21st st oklahoma city ok 73119", "cat": "address-typed", "at": [-97.50392, 35.44414], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "7032 East 33rd Street South", "cat": "address-street-only", "at": [-95.89702, 36.1154], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "4120 Nw 10th St, Oklahoma City, OK 73147, USA", "cat": "address-google", "at": [-97.59424, 35.47819], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "6621 Nw 155th St, Oklahoma City", "cat": "address", "at": [-97.63256, 35.62866], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "5531 north mingo road tulsa ok 74117", "cat": "address-typed", "at": [-95.8684, 36.23349], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1101 South Gum Avenue", "cat": "address-street-only", "at": [-95.79877, 36.04165], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "9706 East 102nd Street North, Owasso, OK 74055, USA", "cat": "address-google", "at": [-95.86554, 36.30132], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "3410 South 117th East Avenue, Tulsa", "cat": "address", "at": [-95.84733, 36.11316], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "708 north cheyenne avenue tulsa ok 74106", "cat": "address-typed", "at": [-95.99844, 36.16459], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "6401 N Sterling Dr", "cat": "address-street-only", "at": [-97.60873, 35.5371], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "1112 Nw 15th St, Oklahoma City, OK 73106, USA", "cat": "address-google", "at": [-97.53087, 35.48443], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2012 Downing St, Village", "cat": "address", "at": [-97.5572, 35.56378], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1807 south carson avenue tulsa ok 74119", "cat": "address-typed", "at": [-95.99092, 36.13579], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "6804 East 26th Court South", "cat": "address-street-only", "at": [-95.89556, 36.12475], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "5 West Burnham Avenue, Sapulpa, OK 74066, USA", "cat": "address-google", "at": [-96.11465, 35.98039], "km": 0.3, "src": "openaddresses-ok", "county": "Creek"}
+{"q": "1308 Tarman Cir, Norman", "cat": "address", "at": [-97.42988, 35.21163], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "1208 south lions avenue broken arrow ok 74012", "cat": "address-typed", "at": [-95.80432, 36.04026], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "6005 N Redmond Ave", "cat": "address-street-only", "at": [-97.6254, 35.53263], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "11085 East 43rd Street South, Tulsa, OK 74146, USA", "cat": "address-google", "at": [-95.85457, 36.10169], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "4708 Sarava Dr, Edmond", "cat": "address", "at": [-97.48843, 35.7035], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "13417 coventry park ln oklahoma city ok 73131", "cat": "address-typed", "at": [-97.38178, 35.60692], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "13316 Carriage Way", "cat": "address-street-only", "at": [-97.66006, 35.6039], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "15100 Amber Run, Oklahoma City, OK 73013, USA", "cat": "address-google", "at": [-97.62306, 35.624], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "937 Nw 33rd St, Moore", "cat": "address", "at": [-97.51132, 35.36847], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "8213 nw 83rd st oklahoma city ok 73132", "cat": "address-typed", "at": [-97.66077, 35.55742], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3105 South Summit Place", "cat": "address-street-only", "at": [-96.11265, 36.11862], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "307 North 9th Street, Broken Arrow, OK 74012, USA", "cat": "address-google", "at": [-95.77925, 36.05531], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "14380 Glenview Dr, Choctaw", "cat": "address", "at": [-97.27603, 35.47972], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "11206 south 93rd east avenue bixby ok 74008", "cat": "address-typed", "at": [-95.87222, 36.0016], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "14604 Wayfield Cir", "cat": "address-street-only", "at": [-97.65779, 35.61941], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "3700 Sw 44th St, Oklahoma City, OK 73154, USA", "cat": "address-google", "at": [-97.58415, 35.42005], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "7913 North 146th East Avenue, Owasso", "cat": "address", "at": [-95.8103, 36.26872], "km": 0.3, "src": "openaddresses-ok", "county": "Rogers"}
+{"q": "301 dennis st edmond ok 73003", "cat": "address-typed", "at": [-97.49134, 35.64516], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "610 S Littler Ave", "cat": "address-street-only", "at": [-97.47926, 35.6484], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "1411 East 46th Street South, Tulsa, OK 74105, USA", "cat": "address-google", "at": [-95.97245, 36.09697], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "10309 Elk Canyon Rd, Oklahoma City", "cat": "address", "at": [-97.63807, 35.57466], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "6207 east oklahoma street tulsa ok 74115", "cat": "address-typed", "at": [-95.90872, 36.17507], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1675 Wellington Road", "cat": "address-street-only", "at": [-97.58338, 35.2313], "km": 0.3, "src": "openaddresses-ok", "county": "McClain", "top": 5}
+{"q": "3008 East 101st Place South, Tulsa, OK 74137, USA", "cat": "address-google", "at": [-95.94357, 36.01657], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "804 E Bouse Dr, Midwest City", "cat": "address", "at": [-97.38442, 35.46251], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "795 east seminole street tulsa ok 74106", "cat": "address-typed", "at": [-95.9805, 36.18082], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "8165 East 5th Place South", "cat": "address-street-only", "at": [-95.88478, 36.1537], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "2401 N Classen Blvd, Oklahoma City, OK 73013, USA", "cat": "address-google", "at": [-97.53217, 35.4935], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1809 Marian Dr, Norman", "cat": "address", "at": [-97.46863, 35.2091], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "1918 ne grand blvd oklahoma city ok 73120", "cat": "address-typed", "at": [-97.46464, 35.48844], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2425 Nw 34th St", "cat": "address-street-only", "at": [-97.55536, 35.50523], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "1229 Se 21st St, Oklahoma City, OK 73129, USA", "cat": "address-google", "at": [-97.48863, 35.44361], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1313 West 41st Street South, Tulsa", "cat": "address", "at": [-96.00759, 36.10479], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1416 nw 97th st oklahoma city ok 73114", "cat": "address-typed", "at": [-97.53883, 35.56919], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2501 South Cincinnati Avenue", "cat": "address-street-only", "at": [-95.98246, 36.12867], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "2414 South 85th East Avenue, Tulsa, OK 74129, USA", "cat": "address-google", "at": [-95.88249, 36.1267], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "8259 South Harvard Avenue, Tulsa", "cat": "address", "at": [-95.93856, 36.04487], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1725 shady ct edmond ok 73003", "cat": "address-typed", "at": [-97.50719, 35.65769], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2625 Keats Pl", "cat": "address-street-only", "at": [-97.56175, 35.57201], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "704 Morningside Dr, Norman, OK 73071, USA", "cat": "address-google", "at": [-97.4322, 35.21518], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "2820 Nw 115th Pl, Oklahoma City", "cat": "address", "at": [-97.56349, 35.5879], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1728 meyers pl oklahoma city ok 32245", "cat": "address-typed", "at": [-97.48043, 35.51885], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "733 South 101st East Avenue", "cat": "address-street-only", "at": [-95.86423, 36.15016], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "450 Donner Trl, Edmond, OK 73034, USA", "cat": "address-google", "at": [-97.48662, 35.67479], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1812 Nw 2nd St, Oklahoma City", "cat": "address", "at": [-97.54628, 35.46966], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3111 south 88th east avenue tulsa ok 74145", "cat": "address-typed", "at": [-95.87785, 36.11841], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "7117 Nw 8th St", "cat": "address-street-only", "at": [-97.63829, 35.47683], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "2806 East 41st Place North, Tulsa, OK 74110, USA", "cat": "address-google", "at": [-95.94905, 36.2136], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "12506 East 77th Street North, Owasso", "cat": "address", "at": [-95.83411, 36.26511], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "5201 canaan creek rd edmond ok 73034", "cat": "address-typed", "at": [-97.41405, 35.70277], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1809 Dodge Trl", "cat": "address-street-only", "at": [-97.50797, 35.65264], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "1232 North New Haven Avenue, Tulsa, OK 74115, USA", "cat": "address-google", "at": [-95.93339, 36.17302], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "11242 South 102nd East Avenue, Bixby", "cat": "address", "at": [-95.86384, 36.00067], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "2805 n ann arbor ave oklahoma city ok 73127", "cat": "address-typed", "at": [-97.61074, 35.49799], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "4300 The Ranch Rd", "cat": "address-street-only", "at": [-97.44786, 35.69833], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "7244 East 154th Place South, Bixby, OK 74008, USA", "cat": "address-google", "at": [-95.89537, 35.94005], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "3508 South Rawson Road, Sand Springs", "cat": "address", "at": [-96.11275, 36.11089], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "3815 kellogg dr edmond ok 73034", "cat": "address-typed", "at": [-97.38377, 35.69422], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3113 Cruden Dr", "cat": "address-street-only", "at": [-97.49687, 35.25718], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland", "top": 5}
+{"q": "5608 Norman Rd, Warr Acres, OK 73122, USA", "cat": "address-google", "at": [-97.61517, 35.5335], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1300 Creekside Dr, Norman", "cat": "address", "at": [-97.41628, 35.20274], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "7605 nw 29th st bethany ok 73099", "cat": "address-typed", "at": [-97.64711, 35.50001], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "13801 Jills Garden Dr", "cat": "address-street-only", "at": [-97.45956, 35.61019], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "1705 Pennington Way, Nichols Hills, OK 73116, USA", "cat": "address-google", "at": [-97.54848, 35.54109], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3516 Woodside Dr, Midwest City", "cat": "address", "at": [-97.37994, 35.47322], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1542 east 60th place south tulsa ok 74105", "cat": "address-typed", "at": [-95.96962, 36.07597], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "689 Pedras", "cat": "address-street-only", "at": [-97.60837, 35.23629], "km": 0.3, "src": "openaddresses-ok", "county": "McClain", "top": 5}
+{"q": "1101 West Houston Street, Broken Arrow, OK 74012, USA", "cat": "address-google", "at": [-95.80038, 36.04425], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1507 Casady Ln, Village", "cat": "address", "at": [-97.5461, 35.5649], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "5740 east 28th street south tulsa ok 74114", "cat": "address-typed", "at": [-95.91172, 36.12201], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1103 West Odessa Road", "cat": "address-street-only", "at": [-95.62185, 36.28453], "km": 0.3, "src": "openaddresses-ok", "county": "Rogers", "top": 5}
+{"q": "2320 Creekview Tr, Moore, OK 73160, USA", "cat": "address-google", "at": [-97.44384, 35.31466], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "615 East 1st Street South, Claremore", "cat": "address", "at": [-95.60401, 36.30585], "km": 0.3, "src": "openaddresses-ok", "county": "Rogers"}
+{"q": "311 west 40th place sand springs ok 74063", "cat": "address-typed", "at": [-96.12722, 36.1058], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "260 South Locust Street", "cat": "address-street-only", "at": [-95.71102, 36.44477], "km": 0.3, "src": "openaddresses-ok", "county": "Rogers", "top": 5}
+{"q": "2412 Barclay Rd, Village, OK 73120, USA", "cat": "address-google", "at": [-97.55724, 35.56856], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1312 North Birmingham Place, Tulsa", "cat": "address", "at": [-95.9535, 36.17399], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "517 west denny street catoosa ok 74015", "cat": "address-typed", "at": [-95.754, 36.194], "km": 0.3, "src": "openaddresses-ok", "county": "Rogers"}
+{"q": "5116 South Narcissus Avenue", "cat": "address-street-only", "at": [-95.80741, 35.99867], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "7828 South 69th East Place, Tulsa, OK 74133, USA", "cat": "address-google", "at": [-95.89954, 36.05062], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "3737 Se 24th St, Del City", "cat": "address", "at": [-97.4485, 35.43931], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3440 windy hill ln edmond ok 74152", "cat": "address-typed", "at": [-97.43574, 35.69147], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "417 Sw 41st St", "cat": "address-street-only", "at": [-97.52077, 35.42401], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "516 Nw 115th St, Oklahoma City, OK 73013, USA", "cat": "address-google", "at": [-97.52342, 35.58704], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "315 West 11th Street South, Tulsa", "cat": "address", "at": [-95.99305, 36.14616], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "813 ne 30th st oklahoma city ok 73130", "cat": "address-typed", "at": [-97.49806, 35.50075], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "104 East Beaver Street", "cat": "address-street-only", "at": [-95.96899, 36.02035], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "7521 South 67th East Avenue, Tulsa, OK 74133, USA", "cat": "address-google", "at": [-95.90328, 36.05516], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "917 Pecan Lane, Claremore", "cat": "address", "at": [-95.62054, 36.29735], "km": 0.3, "src": "openaddresses-ok", "county": "Rogers"}
+{"q": "6042 nw 49th st warr acres ok 73116", "cat": "address-typed", "at": [-97.62537, 35.52118], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2530 North Quincy Avenue", "cat": "address-street-only", "at": [-95.97367, 36.1907], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "719 Nw 19th St, Oklahoma City, OK 73103, USA", "cat": "address-google", "at": [-97.52527, 35.48944], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2736 Nw 19th St, Oklahoma City", "cat": "address", "at": [-97.56122, 35.48865], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2616 barry switzer ave norman ok 73072", "cat": "address-typed", "at": [-97.47311, 35.19306], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "1420 S Air Depot Blvd", "cat": "address-street-only", "at": [-97.40564, 35.45041], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "1226 Taurus Dr, Edmond, OK 73003, USA", "cat": "address-google", "at": [-97.50056, 35.63921], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "13841 South Lansing Avenue, Glenpool", "cat": "address", "at": [-95.97956, 35.96248], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1501 north 9th street sapulpa ok 74066", "cat": "address-typed", "at": [-96.11159, 36.01833], "km": 0.3, "src": "openaddresses-ok", "county": "Creek"}
+{"q": "1425 Sw 29th St", "cat": "address-street-only", "at": [-97.54164, 35.43596], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "1452 Ne 15th St, Oklahoma City, OK 73153, USA", "cat": "address-google", "at": [-97.48522, 35.48439], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "822 Nw 137th St, Oklahoma City", "cat": "address", "at": [-97.52784, 35.61059], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "6617 east 134th street south bixby ok 74008", "cat": "address-typed", "at": [-95.90241, 35.97083], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1512 Sw 22nd St", "cat": "address-street-only", "at": [-97.54432, 35.44221], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "2444 Sw 46th St, Oklahoma City, OK 73119, USA", "cat": "address-google", "at": [-97.55662, 35.4185], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2220 Nw 187th St, Oklahoma City", "cat": "address", "at": [-97.55115, 35.66266], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "6500 gold cypress dr edmond ok 73025", "cat": "address-typed", "at": [-97.49314, 35.72182], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3923 Se 10th St", "cat": "address-street-only", "at": [-97.44781, 35.45448], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "1139 North Sheridan Road, Tulsa, OK 74115, USA", "cat": "address-google", "at": [-95.90422, 36.17122], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "3016 North Pl, Oklahoma City", "cat": "address", "at": [-97.56892, 35.49032], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "13616 south lansing avenue glenpool ok 74033", "cat": "address-typed", "at": [-95.97988, 35.96472], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "8403 North 134th East Avenue", "cat": "address-street-only", "at": [-95.82504, 36.27627], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "1520 Pecan Ave, Norman, OK 73072, USA", "cat": "address-google", "at": [-97.4731, 35.19918], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "2301 Berrywood Dr, Edmond", "cat": "address", "at": [-97.44374, 35.6777], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "309 north cedar street jenks ok 74037", "cat": "address-typed", "at": [-95.9729, 36.02495], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1016 Silver Maple Ct", "cat": "address-street-only", "at": [-97.46375, 35.32773], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland", "top": 5}
+{"q": "12302 South Cedar Avenue, Jenks, OK 74037, USA", "cat": "address-google", "at": [-95.97343, 35.98592], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "3336 Goodger Dr, Oklahoma City", "cat": "address", "at": [-97.57679, 35.53423], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "5000 ryan dr oklahoma city ok 73135", "cat": "address-typed", "at": [-97.42712, 35.41604], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1327 South Florence Avenue", "cat": "address-street-only", "at": [-95.94448, 36.14319], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "1201 Northgate Ter, Oklahoma City, OK 73013, USA", "cat": "address-google", "at": [-97.49198, 35.61377], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "12820 South Memorial Drive, Bixby", "cat": "address", "at": [-95.8879, 35.97762], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "2107 west greeley street broken arrow ok 74012", "cat": "address-typed", "at": [-95.81453, 36.05719], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "8701 Muzny Ln", "cat": "address-street-only", "at": [-97.4232, 35.37976], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "1801 Serenade Dr, Midwest City, OK 73130, USA", "cat": "address-google", "at": [-97.36397, 35.44642], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "6217 Se 10th St, Midwest City", "cat": "address", "at": [-97.41575, 35.45496], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "216 s english dr moore ok 73160", "cat": "address-typed", "at": [-97.46921, 35.33647], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "4608 East 25th Street South", "cat": "address-street-only", "at": [-95.92502, 36.12717], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "8303 Nw 78th Ter, Oklahoma City, OK 06468, USA", "cat": "address-google", "at": [-97.6627, 35.55188], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1445 Whippoorwill Dr, Choctaw", "cat": "address", "at": [-97.28786, 35.45134], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3909 nw 167th ter oklahoma city ok 73012", "cat": "address-typed", "at": [-97.59012, 35.64109], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "5622 South 88th East Avenue", "cat": "address-street-only", "at": [-95.87848, 36.0814], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "2410 South 83rd East Avenue, Tulsa, OK 74129, USA", "cat": "address-google", "at": [-95.88509, 36.12816], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "14232 North 73rd East Avenue, Collinsville", "cat": "address", "at": [-95.89298, 36.36156], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "7800 east 81st street south tulsa ok 74133", "cat": "address-typed", "at": [-95.8885, 36.04601], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "2653 Texoma Dr", "cat": "address-street-only", "at": [-97.56156, 35.41716], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "2500 Thomas Dr, Edmond, OK 73003, USA", "cat": "address-google", "at": [-97.48199, 35.68034], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "13820 East 94th Street North, Owasso", "cat": "address", "at": [-95.81773, 36.2899], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "302 north atlanta street owasso ok 74055", "cat": "address-typed", "at": [-95.85652, 36.26938], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "4149 Southwest Boulevard", "cat": "address-street-only", "at": [-96.02451, 36.10325], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "11108 East 68th Street South, Tulsa, OK 74133, USA", "cat": "address-google", "at": [-95.85228, 36.06513], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "6457 Masons Dr, Oklahoma City", "cat": "address", "at": [-97.62927, 35.60356], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "227 e daws st norman ok 73069", "cat": "address-typed", "at": [-97.44278, 35.22508], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "1333 S Fairmont Ave", "cat": "address-street-only", "at": [-97.47061, 35.45217], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "1518 Cambridge Dr, Norman, OK 73069, USA", "cat": "address-google", "at": [-97.46465, 35.22899], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "8216 Webb Drive, Sapulpa", "cat": "address", "at": [-96.0574, 36.04449], "km": 0.3, "src": "openaddresses-ok", "county": "Creek"}
+{"q": "4300 n bryant ave forest park ok 73121", "cat": "address-typed", "at": [-97.45863, 35.51534], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "5301 N Marshall", "cat": "address-street-only", "at": [-97.34854, 35.52519], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "224 Tecumseh Meadows Dr, Norman, OK 73069, USA", "cat": "address-google", "at": [-97.44476, 35.25857], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "5316 Creekwood Ter, Oklahoma City", "cat": "address", "at": [-97.45624, 35.41145], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3024 hidden creek dr edmond ok 73034", "cat": "address-typed", "at": [-97.44975, 35.68547], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "4405 Se 39th St", "cat": "address-street-only", "at": [-97.43868, 35.4266], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "440 Nw 23rd St, Oklahoma City, OK 73112, USA", "cat": "address-google", "at": [-97.52085, 35.49297], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1400 Nw 9th St, Oklahoma City", "cat": "address", "at": [-97.53464, 35.47748], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "9475 north owasso expressway owasso ok 74055", "cat": "address-typed", "at": [-95.83505, 36.29114], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "8305 Nw 161st Ter", "cat": "address-street-only", "at": [-97.6623, 35.63486], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "9634 South Sandusky Avenue, Tulsa, OK 74137, USA", "cat": "address-google", "at": [-95.92661, 36.02348], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "5324 South Barr Drive, Sand Springs", "cat": "address", "at": [-96.13066, 36.08638], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "23 east dewey avenue sapulpa ok 74066", "cat": "address-typed", "at": [-96.11315, 35.99875], "km": 0.3, "src": "openaddresses-ok", "county": "Creek"}
+{"q": "20601 West Wekiwa Road", "cat": "address-street-only", "at": [-96.22275, 36.15074], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "5101 N Hudson Ave, Oklahoma City, OK 73118, USA", "cat": "address-google", "at": [-97.52, 35.52267], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3908 East 33rd Street South, Tulsa", "cat": "address", "at": [-95.93316, 36.11492], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1101 falls bridge ct edmond ok 73034", "cat": "address-typed", "at": [-97.4646, 35.70786], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "4524 West Freeport Place", "cat": "address-street-only", "at": [-95.84737, 36.05702], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "312 East 45th Court South, Tulsa, OK 74105, USA", "cat": "address-google", "at": [-95.98041, 36.09722], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "2141 South Florence Avenue, Tulsa", "cat": "address", "at": [-95.94447, 36.13184], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "2885 n main st choctaw ok 73020", "cat": "address-typed", "at": [-97.27127, 35.49855], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "14402 South Toledo Avenue", "cat": "address-street-only", "at": [-95.9263, 35.95378], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "2900 North 16th Street, Broken Arrow, OK 74012, USA", "cat": "address-google", "at": [-95.7686, 36.08158], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "13001 South 30th Place East, Jenks", "cat": "address", "at": [-95.9296, 35.97507], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "2108 north delaware avenue tulsa ok 74110", "cat": "address-typed", "at": [-95.94957, 36.18464], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "7020 S Shields Blvd", "cat": "address-street-only", "at": [-97.50716, 35.395], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "131 South 117th East Avenue, Tulsa, OK 74128, USA", "cat": "address-google", "at": [-95.84693, 36.15818], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "140 South 167th East Avenue, Tulsa", "cat": "address", "at": [-95.79138, 36.15791], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "514 n laird ave oklahoma city ok 73102", "cat": "address-typed", "at": [-97.49672, 35.47214], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2608 Sw 24th St", "cat": "address-street-only", "at": [-97.5596, 35.44011], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "4700 Nw 58th St, Oklahoma City, OK 73122, USA", "cat": "address-google", "at": [-97.60571, 35.53027], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1205 Ne 44th St, Oklahoma City", "cat": "address", "at": [-97.48951, 35.51744], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "4564 east 45th street south tulsa ok 74135", "cat": "address-typed", "at": [-95.924, 36.09821], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "8204 Nw 38th St", "cat": "address-street-only", "at": [-97.65964, 35.50997], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "3717 South 152nd East Avenue, Tulsa, OK 74134, USA", "cat": "address-google", "at": [-95.80663, 36.10969], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1621 Thompson Dr, Midwest City", "cat": "address", "at": [-97.40772, 35.45258], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "216 south harvard avenue tulsa ok 74104", "cat": "address-typed", "at": [-95.94066, 36.15762], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1201 Caddell Ln", "cat": "address-street-only", "at": [-97.45922, 35.20873], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland", "top": 5}
+{"q": "11303 South Harvard Avenue, Tulsa, OK 74137, USA", "cat": "address-google", "at": [-95.93859, 36.0008], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "12002 South Kingston Place, Tulsa", "cat": "address", "at": [-95.9081, 35.98945], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "2110 hallbrooke dr norman ok 73071", "cat": "address-typed", "at": [-97.41224, 35.24461], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "1605 Eureka St", "cat": "address-street-only", "at": [-97.46563, 35.26867], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland", "top": 5}
+{"q": "707 E 27th Pl, Edmond, OK 73083, USA", "cat": "address-google", "at": [-97.47092, 35.62986], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "310 West Will Rogers Boulevard, Claremore", "cat": "address", "at": [-95.6131, 36.31152], "km": 0.3, "src": "openaddresses-ok", "county": "Rogers"}
+{"q": "332 rosewood dr norman ok 73069", "cat": "address-typed", "at": [-97.47519, 35.2232], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "8948 East Latimer Place", "cat": "address-street-only", "at": [-95.87574, 36.17037], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "3909 24th Ave Se, Apt 2, Norman, OK 73071, USA", "cat": "address-google", "at": [-97.40432, 35.1714], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "627 Sisken Ct, Edmond", "cat": "address", "at": [-97.49726, 35.66056], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "5209 lyon dr norman ok 73072", "cat": "address-typed", "at": [-97.51675, 35.22025], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "1111 Sw 66th St", "cat": "address-street-only", "at": [-97.53531, 35.39975], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "8520 East 32nd Place South, Tulsa, OK 74145, USA", "cat": "address-google", "at": [-95.88073, 36.11583], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1433 North Toledo Avenue, Tulsa", "cat": "address", "at": [-95.92662, 36.17645], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "2135 north 88 expressway claremore ok 74017", "cat": "address-typed", "at": [-95.63343, 36.32828], "km": 0.3, "src": "openaddresses-ok", "county": "Rogers"}
+{"q": "2415 East 25th Street South", "cat": "address-street-only", "at": [-95.95738, 36.12809], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "2809 Sw 66th St, Oklahoma City, OK 73159, USA", "cat": "address-google", "at": [-97.56404, 35.39795], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "9223 Ne 63rd St, Oklahoma City", "cat": "address", "at": [-97.36543, 35.54182], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1709 redland dr edmond ok 73003", "cat": "address-typed", "at": [-97.50661, 35.68164], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "11209 South Tamarack Street", "cat": "address-street-only", "at": [-95.99582, 36.00064], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "4313 Woodedge Dr, Del City, OK 73115, USA", "cat": "address-google", "at": [-97.44056, 35.45382], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "6318 East 58th Street South, Tulsa", "cat": "address", "at": [-95.90464, 36.07918], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "802 west taft avenue sapulpa ok 74066", "cat": "address-typed", "at": [-96.12315, 35.98801], "km": 0.3, "src": "openaddresses-ok", "county": "Creek"}
+{"q": "16309 N Santa Fe Ave, Unit A", "cat": "address-street-only", "at": [-97.51436, 35.63685], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "2000 N Alexander Ln, Bethany, OK 73008, USA", "cat": "address-google", "at": [-97.64317, 35.48913], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1417 East 148th Street South, Glenpool", "cat": "address", "at": [-95.98622, 35.95054], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "11707 east 117th street north owasso ok 74021", "cat": "address-typed", "at": [-95.84376, 36.32371], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "14275 South Elm Street", "cat": "address-street-only", "at": [-96.00332, 35.95785], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "1644 North Delaware Place, Tulsa, OK 74110, USA", "cat": "address-google", "at": [-95.94903, 36.18058], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "2111 Lakecrest Dr, Moore", "cat": "address", "at": [-97.52081, 35.31873], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "505 sw 42nd st oklahoma city ok 73109", "cat": "address-typed", "at": [-97.52182, 35.42274], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "717 Chautauqua Ave", "cat": "address-street-only", "at": [-97.44979, 35.20878], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland", "top": 5}
+{"q": "10413 N Indian Meridian Rd, Oklahoma City, OK 73049, USA", "cat": "address-google", "at": [-97.24949, 35.57608], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1410 Mickey Perry Lane, Claremore", "cat": "address", "at": [-95.58145, 36.32988], "km": 0.3, "src": "openaddresses-ok", "county": "Rogers"}
+{"q": "8517 bellmon ave oklahoma city ok 73149", "cat": "address-typed", "at": [-97.50779, 35.38146], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3125 Willow Brook Rd", "cat": "address-street-only", "at": [-97.57307, 35.58728], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "1615 North 88 Expressway, Claremore, OK 74017, USA", "cat": "address-google", "at": [-95.63353, 36.32458], "km": 0.3, "src": "openaddresses-ok", "county": "Rogers"}
+{"q": "3836 Sw 26th St, Oklahoma City", "cat": "address", "at": [-97.58729, 35.43864], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1508 valley view drive claremore ok 74017", "cat": "address-typed", "at": [-95.62901, 36.32778], "km": 0.3, "src": "openaddresses-ok", "county": "Rogers"}
+{"q": "1440 Sw 15th St", "cat": "address-street-only", "at": [-97.53869, 35.44946], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "5536 East 140th Street North, Collinsville, OK 74021, USA", "cat": "address-google", "at": [-95.91375, 36.3572], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "18729 East 49th Place South, Tulsa", "cat": "address", "at": [-95.7675, 36.09231], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "3013 west albuquerque street broken arrow ok 74011", "cat": "address-typed", "at": [-95.82597, 35.98346], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "3231 South 70th East Avenue", "cat": "address-street-only", "at": [-95.89812, 36.1165], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "619 South Hiawatha Street, Sapulpa, OK 74066, USA", "cat": "address-google", "at": [-96.09747, 35.99083], "km": 0.3, "src": "openaddresses-ok", "county": "Creek"}
+{"q": "3121 Nw 54th St, Oklahoma City", "cat": "address", "at": [-97.57143, 35.52509], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "7101 sears ter oklahoma city ok 73149", "cat": "address-typed", "at": [-97.50061, 35.39528], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1313 Pennington Ave", "cat": "address-street-only", "at": [-97.51552, 35.64006], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "12642 East 31st Street South, Tulsa, OK 74146, USA", "cat": "address-google", "at": [-95.83534, 36.11857], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "8501 Wakefield St, Oklahoma City", "cat": "address", "at": [-97.5068, 35.38216], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1604 cynthia dr midwest city ok 84070", "cat": "address-typed", "at": [-97.3678, 35.48478], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "233 South Harvard Avenue", "cat": "address-street-only", "at": [-95.93999, 36.15704], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "6305 Nw 160th Ter, Oklahoma City, OK 73013, USA", "cat": "address-google", "at": [-97.62756, 35.63415], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "7211 South 92nd East Avenue, Tulsa", "cat": "address", "at": [-95.87242, 36.05838], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "8905 nw 85th pl oklahoma city ok 73132", "cat": "address-typed", "at": [-97.6722, 35.55825], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2575 East 48th Street North", "cat": "address-street-only", "at": [-95.95401, 36.22407], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "1410 North Choctaw Avenue, Claremore, OK 74017, USA", "cat": "address-google", "at": [-95.60194, 36.3232], "km": 0.3, "src": "openaddresses-ok", "county": "Rogers"}
+{"q": "7917 Nw 162nd St, Oklahoma City", "cat": "address", "at": [-97.65463, 35.63748], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "10709 east 120th court north owasso ok 74021", "cat": "address-typed", "at": [-95.85512, 36.33046], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "12448 East 128th Place North", "cat": "address-street-only", "at": [-95.83544, 36.33969], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "4500 Oscar Dr, Edmond, OK 73025, USA", "cat": "address-google", "at": [-97.47864, 35.70054], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "332 Kristy Dr, Edmond", "cat": "address", "at": [-97.50554, 35.65888], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "5527 east 121st place south tulsa ok 74008", "cat": "address-typed", "at": [-95.91418, 35.98796], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "17000 South 86th East Avenue", "cat": "address-street-only", "at": [-95.88138, 35.91746], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "1251 Triad Village Dr, Norman, OK 73071, USA", "cat": "address-google", "at": [-97.42166, 35.21464], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "2204 Nw 15th St, Oklahoma City", "cat": "address", "at": [-97.55026, 35.48463], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3730 w rock creek rd norman ok 73072", "cat": "address-typed", "at": [-97.49692, 35.24598], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "10308 Sunnymeade Pl", "cat": "address-street-only", "at": [-97.56254, 35.57478], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "9 Alexis Ct, Oklahoma City, OK 73139, USA", "cat": "address-google", "at": [-97.51317, 35.39948], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "5814 South 30th West Avenue, Tulsa", "cat": "address", "at": [-96.02622, 36.07809], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "5716 se 85th st oklahoma city ok 73135", "cat": "address-typed", "at": [-97.42147, 35.38033], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3102 South Howard Street", "cat": "address-street-only", "at": [-96.12478, 36.11815], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "1105 Sw 17th St, Oklahoma City, OK 73159, USA", "cat": "address-google", "at": [-97.53496, 35.44808], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "5205 Se 45th Ter, Oklahoma City", "cat": "address", "at": [-97.42821, 35.41936], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "7601 nw 12th st oklahoma city ok 73127", "cat": "address-typed", "at": [-97.64676, 35.48187], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "7469 East 30th Place South", "cat": "address-street-only", "at": [-95.8921, 36.12016], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "17629 Nantucket Ave, Oklahoma City, OK 73069, USA", "cat": "address-google", "at": [-97.52487, 35.6506], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3221 Southwest 4th Street, Newcastle", "cat": "address", "at": [-97.65266, 35.24399], "km": 0.3, "src": "openaddresses-ok", "county": "McClain"}
+{"q": "10914 east 11th place south tulsa ok 74128", "cat": "address-typed", "at": [-95.85506, 36.14703], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "34597 South Faraday Road", "cat": "address-street-only", "at": [-95.55554, 36.10693], "km": 0.3, "src": "openaddresses-ok", "county": "Rogers", "top": 5}
+{"q": "3713 Beal Ave, Spencer, OK 73084, USA", "cat": "address-google", "at": [-97.37699, 35.50887], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "20223 Tuscany Dr, Harrah", "cat": "address", "at": [-97.1728, 35.49573], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "9913 north 117th east avenue owasso ok 74055", "cat": "address-typed", "at": [-95.8425, 36.29857], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "13342 South Fern Street", "cat": "address-street-only", "at": [-96.00251, 35.96997], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "405 Eagle Creek Way, Del City, OK 73117, USA", "cat": "address-google", "at": [-97.42484, 35.46946], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "8604 Nw 92nd St, Oklahoma City", "cat": "address", "at": [-97.66777, 35.56492], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1911 twisted oak dr norman ok 73071", "cat": "address-typed", "at": [-97.41241, 35.1951], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "933 Sw 15th St", "cat": "address-street-only", "at": [-97.51, 35.32323], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland", "top": 5}
+{"q": "1904 Nw 31st St, Oklahoma City, OK 73099, USA", "cat": "address-google", "at": [-97.54404, 35.50136], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "3800 Nw 24th St, Oklahoma City", "cat": "address", "at": [-97.58575, 35.49397], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "9124 east 49th street south tulsa ok 74145", "cat": "address-typed", "at": [-95.87362, 36.09317], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1014 Taurus Dr", "cat": "address-street-only", "at": [-97.49805, 35.6404], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "1501 East Line Avenue, Sapulpa, OK 74066, USA", "cat": "address-google", "at": [-96.08799, 36.00362], "km": 0.3, "src": "openaddresses-ok", "county": "Creek"}
+{"q": "15400 Se 58th St, Oklahoma City", "cat": "address", "at": [-97.25812, 35.40662], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "6500 sw 15th st oklahoma city ok 73142", "cat": "address-typed", "at": [-97.6319, 35.4485], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "804 Dawn Lane", "cat": "address-street-only", "at": [-96.08726, 35.98806], "km": 0.3, "src": "openaddresses-ok", "county": "Creek", "top": 5}
+{"q": "7537 S Eagle Ln, Oklahoma City, OK 73169, USA", "cat": "address-google", "at": [-97.66342, 35.39009], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "10925 South Juniper Street, Jenks", "cat": "address", "at": [-95.98345, 36.00505], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "7805 westwood ln oklahoma city ok 73169", "cat": "address-typed", "at": [-97.66741, 35.3874], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1808 South Hickory Street", "cat": "address-street-only", "at": [-96.12078, 35.97784], "km": 0.3, "src": "openaddresses-ok", "county": "Creek", "top": 5}
+{"q": "6212 Nw 35th St, Warr Acres, OK 73008, USA", "cat": "address-google", "at": [-97.62389, 35.5066], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "9222 East Skelly Drive, Tulsa", "cat": "address", "at": [-95.87237, 36.12974], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "2720 n sooner rd oklahoma city ok 60690", "cat": "address-typed", "at": [-97.42301, 35.49693], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "7008 Nw 128th Ter", "cat": "address-street-only", "at": [-97.63721, 35.60002], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "2000 Frederick Road, Claremore, OK 74019, USA", "cat": "address-google", "at": [-95.62686, 36.28645], "km": 0.3, "src": "openaddresses-ok", "county": "Rogers"}
+{"q": "2808 North Juniper Place, Broken Arrow", "cat": "address", "at": [-95.80601, 36.07878], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "4512 newport dr norman ok 73072", "cat": "address-typed", "at": [-97.50825, 35.22024], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "3520 Miles Dr", "cat": "address-street-only", "at": [-97.46218, 35.69065], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "3802 Black Mesa Rd, Norman, OK 73071, USA", "cat": "address-google", "at": [-97.4273, 35.26699], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "6257 East 38th Street South, Tulsa", "cat": "address", "at": [-95.90577, 36.11006], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "5540 n shawnee ave oklahoma city ok 73116", "cat": "address-typed", "at": [-97.58703, 35.52561], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1371 South Dr", "cat": "address-street-only", "at": [-97.54186, 35.41441], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "13406 East 42nd Street South, Tulsa, OK 74134, USA", "cat": "address-google", "at": [-95.82653, 36.10187], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1323 East University Avenue, Sapulpa", "cat": "address", "at": [-96.09332, 35.99771], "km": 0.3, "src": "openaddresses-ok", "county": "Creek"}
+{"q": "2708 nw 186th ter oklahoma city ok 73012", "cat": "address-typed", "at": [-97.56382, 35.66111], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "1440 Sw 32nd St", "cat": "address-street-only", "at": [-97.54319, 35.43145], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "5919 South 13th Place, Broken Arrow, OK 74011, USA", "cat": "address-google", "at": [-95.77292, 35.99048], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1617 South Kalanchoe Avenue, Broken Arrow", "cat": "address", "at": [-95.82782, 36.03621], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "2532 east 26th street south tulsa ok 74114", "cat": "address-typed", "at": [-95.95447, 36.12582], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "8710 East 161st Street South", "cat": "address-street-only", "at": [-95.87501, 35.92974], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "10320 East 116th Street North, Owasso, OK 74055, USA", "cat": "address-google", "at": [-95.85807, 36.31943], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "8922 Nw 109th Ln, Oklahoma City", "cat": "address", "at": [-97.67359, 35.5819], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2012 willow creek rd edmond ok 73013", "cat": "address-typed", "at": [-97.46511, 35.63248], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "733 Secretariat Ln", "cat": "address-street-only", "at": [-97.49349, 35.70088], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "1616 Alameda St, Apt 5, Norman, OK 73071, USA", "cat": "address-google", "at": [-97.41689, 35.21751], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "4802 South 109th East Avenue, Tulsa", "cat": "address", "at": [-95.85575, 36.09318], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "836 sw 10th st moore ok 73160", "cat": "address-typed", "at": [-97.50528, 35.32722], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "235 East 55th Street North", "cat": "address-street-only", "at": [-95.99186, 36.23316], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "3404 S Choctaw Dr, Edmond, OK 73013, USA", "cat": "address-google", "at": [-97.45785, 35.62255], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "13509 N Meridian Ave, Unit 4, Oklahoma City", "cat": "address", "at": [-97.60354, 35.60745], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "29 ne 63rd st oklahoma city ok 73105", "cat": "address-typed", "at": [-97.5099, 35.53716], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "5712 Empire Blvd", "cat": "address-street-only", "at": [-97.46275, 35.40871], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "8421 South 98th East Place, Tulsa, OK 74133, USA", "cat": "address-google", "at": [-95.86685, 36.041], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "601 West C Street, Jenks", "cat": "address", "at": [-95.9761, 36.02553], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "208 south walnut avenue broken arrow ok 74012", "cat": "address-typed", "at": [-95.81491, 36.05126], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "10320 E Reno Ave", "cat": "address-street-only", "at": [-97.34623, 35.46352], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "2144 Nw 15th St, Oklahoma City, OK 73107, USA", "cat": "address-google", "at": [-97.54974, 35.4847], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2608 Nw 27th St, Oklahoma City", "cat": "address", "at": [-97.55935, 35.49652], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "408 south gum avenue broken arrow ok 74012", "cat": "address-typed", "at": [-95.80155, 36.04801], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "7005 Nw 157th Ter", "cat": "address-street-only", "at": [-97.63732, 35.63073], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "8025 South 85th East Avenue, Tulsa, OK 74133, USA", "cat": "address-google", "at": [-95.88101, 36.04678], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1729 South Pecan Court, Broken Arrow", "cat": "address", "at": [-95.80668, 36.03369], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1704 south college avenue tulsa ok 74104", "cat": "address-typed", "at": [-95.94624, 36.13675], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "5949 Nw 39th St", "cat": "address-street-only", "at": [-97.6211, 35.51179], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "2925 Astoria Way, Edmond, OK 73034, USA", "cat": "address-google", "at": [-97.44179, 35.64815], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "604 N Norman Ave, Moore", "cat": "address", "at": [-97.50418, 35.34207], "km": 0.3, "src": "openaddresses-ok", "county": "Cleveland"}
+{"q": "1816 south carson avenue tulsa ok 74119", "cat": "address-typed", "at": [-95.99147, 36.13553], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "3704 Oak Grove Dr", "cat": "address-street-only", "at": [-97.4028, 35.47771], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
+{"q": "807 Ne 29th St, Oklahoma City, OK 73141, USA", "cat": "address-google", "at": [-97.49829, 35.49982], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "2520 Mickey Rd, Del City", "cat": "address", "at": [-97.43773, 35.43931], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "7520 south 85th east avenue tulsa ok 74133", "cat": "address-typed", "at": [-95.88263, 36.0542], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "5521 North Lewis Avenue", "cat": "address-street-only", "at": [-95.95771, 36.23351], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa", "top": 5}
+{"q": "724 Briarwood Dr, Midwest City, OK 73130, USA", "cat": "address-google", "at": [-97.36071, 35.47614], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "400 West Lansing Street, Broken Arrow", "cat": "address", "at": [-95.79529, 36.06339], "km": 0.3, "src": "openaddresses-ok", "county": "Tulsa"}
+{"q": "1813 yosemite pl edmond ok 73003", "cat": "address-typed", "at": [-97.50826, 35.66276], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma"}
+{"q": "5380 Century Oaks Way", "cat": "address-street-only", "at": [-97.41148, 35.68447], "km": 0.3, "src": "openaddresses-ok", "county": "Oklahoma", "top": 5}
