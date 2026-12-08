@@ -266,3 +266,22 @@ def test_live_checks_start_after_a_publish_unless_asked_not_to(r2, tmp_path, mon
     # a new region's checks are in the app's pull request, not on main yet: the deploy starts them
     pub.publish(out, "gb", "2026-11-28b", prune=False, live_checks=False)
     assert started == ["published gb/2026-11-28"]
+
+
+def test_stage_copies_when_a_hard_link_is_refused(tmp_path, monkeypatch):
+    """In a container the cache and the build are two mounts of one disk: same device, but
+    os.link fails with EXDEV (a cloud builder's first publish, 2026-12-08)."""
+    region = tmp_path / "out" / "lu"
+    (region / "basemap").mkdir(parents=True)
+    big = tmp_path / "cache.pmtiles"
+    big.write_bytes(b"PMTiles" + b"\1" * 50)
+    (region / "basemap/lu.pmtiles").symlink_to(big)
+
+    def refuse(a, b):
+        raise OSError(18, "Invalid cross-device link")
+
+    monkeypatch.setattr(pub.os, "link", refuse)
+    staging = tmp_path / "stage"
+    staging.mkdir()
+    assert stage(region, staging) == (0, 1)
+    assert (staging / "raw/basemap/lu.pmtiles").read_bytes().startswith(b"PMTiles")

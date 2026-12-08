@@ -99,7 +99,10 @@ def stage(region_dir: Path, staging: Path) -> tuple[int, int]:
         else:
             dest = staging / "raw" / rel
             dest.parent.mkdir(parents=True, exist_ok=True)
-            os.link(real, dest) if real.stat().st_dev == staging.stat().st_dev else shutil.copy2(real, dest)
+            try:  # a hard link where it can; across two mounts of one disk (a container's) it can't
+                os.link(real, dest)
+            except OSError:
+                shutil.copy2(real, dest)
             n_raw += 1
     return n_gz, n_raw
 
