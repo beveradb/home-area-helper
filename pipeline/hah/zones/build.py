@@ -37,10 +37,31 @@ GB_LEVELS = [
 GB_ENDS = ["Anywhere", "Only the best areas"]
 
 
-def gb_words(indicator: str) -> dict:
+#: A short caution beside an indicator whose published score counts a protected characteristic,
+#: shown while the filter is in use (Andrew, 2026-12-08; ``zones/index.py`` ``Indicator.caution``).
+#: Checked against the technical reports: IoD 2025 (England), WIMD 2025, SIMD 2020. Disability:
+#: the Health domains count disability benefits (England's Comparative Illness and Disability
+#: Ratio, Scotland's Comparative Illness Factor, Wales's limiting long-term illness) and the
+#: Employment domains count people on ESA, Incapacity Benefit and Severe Disablement Allowance.
+#: Language: England's Education domain counts adults who cannot speak English well. Each
+#: overall index weights those domains in.
+UNDERSTAND = "Use it to understand an area, not to rule people out."
+GB_CAUTIONS = {
+    "overall": f"This score counts disability among its measures, and in England poor spoken English too. {UNDERSTAND}",
+    "health": f"This score counts disability among its measures. {UNDERSTAND}",
+    "employment": f"This score counts people out of work because of illness or disability. {UNDERSTAND}",
+}
+#: England's alone: Wales's and Scotland's education domains have no such measure
+GB_ENGLAND_CAUTIONS = {
+    "education": f"In England, this score counts adults who can't speak English well among its measures. {UNDERSTAND}",
+}
+
+
+def gb_words(indicator: str, nations: Iterable[str] = ("eng", "wal", "sco")) -> dict:
     """The words the app shows for a GB indicator; chips call the overall one "Deprivation"."""
+    caution = GB_CAUTIONS.get(indicator) or (GB_ENGLAND_CAUTIONS.get(indicator) if "eng" in nations else None)
     return {"chip": "Deprivation" if indicator == "overall" else LABELS[indicator],
-            "levels": [dict(level) for level in GB_LEVELS], "ends": list(GB_ENDS)}
+            "levels": [dict(level) for level in GB_LEVELS], "ends": list(GB_ENDS), **({"caution": caution} if caution else {})}
 
 
 def join_features(
@@ -106,7 +127,7 @@ def zones_meta(counts: Counter, sources: list[dict]) -> dict:
                 "label": LABELS[ind],
                 "nations": {nat: NATION_SOURCES[nat][ind] for nat in counts if ind in NATION_SOURCES[nat]},
                 "featured": ind in GB_FEATURED,
-                "words": gb_words(ind),
+                "words": gb_words(ind, counts),
             }
             for ind in CANONICAL
             if any(ind in present[nat] for nat in counts)

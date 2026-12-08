@@ -11,10 +11,11 @@ Decisions made by the lead session for the owner to check (the research, with wh
   the Cocos Islands are outside. ``timezone=None``: the
   country has five clocks in summer, so each timetable is read on its own and "arrive by 09:00"
   is local time in every state.
-- **Neighbourhoods:** homearea.info's own economic-hardship index from the 2021 Census, not SEIFA,
-  whose broad indexes carry protected characteristics (``zones/au.py`` has the method, what was
-  left out and the validation); SEIFA's Index of Education and Occupation, household income and
-  unemployment beside it.
+- **Neighbourhoods:** the ABS's SEIFA 2021 Index of Relative Socio-economic Disadvantage (IRSD)
+  per SA1, as published, with a short caution beside it (it counts disability, one-parent
+  families and poor English); SEIFA's Index of Education and Occupation, household income and
+  unemployment beside it (``zones/au.py``). Andrew chose the published index on 2026-12-08; it
+  replaced the own economic-hardship index the region first shipped with.
 - **Addresses:** G-NAF (Geoscape Australia, on data.gov.au), made into one CSV by
   ``scripts/make_gnaf_csv.py``; two postcodes are held out for the search answer key.
   **Postcodes:** the middle of each postcode's G-NAF addresses (GeoNames if the CSV is missing).
@@ -244,11 +245,12 @@ HOME_LINKS = [
 ATTRIBUTION = [
     OSM_ATTRIBUTION,
     PROTOMAPS_ATTRIBUTION,
-    {"text": "Economic hardship, income and employment: homearea.info's own ranking of Census 2021 figures from the "
-             "Australian Bureau of Statistics (CC BY 4.0); the Bureau doesn't endorse this site.",
-     "url": "https://www.abs.gov.au/census/find-census-data/datapacks"},
-    {"text": "Education and occupation: SEIFA 2021 Index of Education and Occupation, Australian Bureau of Statistics (CC BY 4.0)",
+    {"text": "Socio-economic disadvantage, and education and occupation: SEIFA 2021 Index of Relative Socio-economic "
+             "Disadvantage and Index of Education and Occupation, Australian Bureau of Statistics (CC BY 4.0)",
      "url": "https://www.abs.gov.au/statistics/people/people-and-communities/socio-economic-indexes-areas-seifa-australia/latest-release"},
+    {"text": "Income and employment: homearea.info's own ranking of Census 2021 figures from the Australian Bureau of "
+             "Statistics (CC BY 4.0); the Bureau doesn't endorse this site.",
+     "url": "https://www.abs.gov.au/census/find-census-data/datapacks"},
     {"text": "Neighbourhood boundaries: Australian Statistical Geography Standard Edition 3 (SA1), Australian Bureau of Statistics (CC BY 4.0)"},
     {"text": f"Addresses and postcodes: {GNAF_ATTRIBUTION}.", "url": GNAF.url},
     WALKABILITY_ATTRIBUTION,

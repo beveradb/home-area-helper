@@ -94,6 +94,9 @@ def test_indicators_are_worded_as_great_britains():
     assert "1 is the most deprived tenth, 10 the least" in meta["decileNote"] and "stops at the border" in meta["coverageNote"]
     assert [s["licence"] for s in meta["sources"]] == ["OGL v3", "OGL v3"]
     assert zones_nir.BOUNDARY_CRS == "EPSG:29902" and zones_nir.SMALL_AREAS == 4537
+    # the five whose scores count disability carry a caution, as Great Britain's do
+    assert [i["id"] for i in meta["indicators"] if "caution" in i["words"]] == ["overall", "education", "employment", "health", "environment"]
+    assert "special educational needs" in by_id["education"].caution
 
 
 def test_reader_ranks_into_tenths_with_ten_the_least_deprived(tmp_path):

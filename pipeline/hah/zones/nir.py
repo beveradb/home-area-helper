@@ -31,7 +31,9 @@ access, environment, crime.
   without adaptations. England's, Wales's and Scotland's indices have the same ingredients and
   the Great Britain region shows those domains, so **they are kept here too, for consistency**:
   the two parts of the UK should not differ. Only domain ranks are published per Small Area, so
-  an ingredient could not be taken out anyway.
+  an ingredient could not be taken out anyway. Andrew (2026-12-08): use the published index, and
+  at most add a subtle caution; so those five indicators (overall, health, employment, education,
+  living environment) carry one (``CAUTIONS``), as Great Britain's do (``build.GB_CAUTIONS``).
 - The file's other columns are not read. In particular the larger Super Output Area file's
   cuts of the Income domain by age (children, people over 65) are supplementary figures, not
   domains, and are not used.
@@ -85,30 +87,45 @@ COLUMNS: dict[str, str] = {
 }
 
 _FROM = "From Northern Ireland's official deprivation measure (NISRA, 2017)."
+#: the reminder beside a filter whose score counts disability (NIMDM 2017 technical report,
+#: checked 2026-12-08), shown while it is in use
+_UNDERSTAND = "Use it to understand an area, not to rule people out."
+CAUTIONS = {
+    "overall": f"This score counts disability among its measures. {_UNDERSTAND}",
+    "health": f"This score counts long-term health problems and disability among its measures. {_UNDERSTAND}",
+    "employment": f"This score counts people out of work because of illness or disability. {_UNDERSTAND}",
+    "education": f"This score counts pupils with special educational needs among its measures. {_UNDERSTAND}",
+    "environment": f"This score counts disabled people in homes without adaptations among its measures. {_UNDERSTAND}",
+}
 INDICATORS = [
     Indicator("overall", "Overall deprivation", "NIMDM 2017", featured=True, chip="Deprivation",
               help="Northern Ireland's official deprivation measure: one figure made from income, work, health, education, "
                    "distance to services, housing and surroundings, and crime. Each neighbourhood is compared with the "
-                   "rest of Northern Ireland. Published by NISRA in 2017."),
+                   "rest of Northern Ireland. Published by NISRA in 2017.",
+              caution=CAUTIONS["overall"]),
     Indicator("crime", "Crime", "Crime and Disorder", featured=True,
               help="Recorded violence, burglary, theft, vehicle crime and criminal damage, with deliberate fires and "
                    f"anti-social behaviour, for the number of people living there. {_FROM}"),
     Indicator("education", "Education & skills", "Education, Skills and Training", featured=True,
               help="School results and attendance, young people not in education, work or training, and adults with few or "
-                   f"no qualifications. {_FROM}"),
+                   f"no qualifications. {_FROM}",
+              caution=CAUTIONS["education"]),
     Indicator("income", "Income", "Income",
               help=f"How many people live in households on low incomes. {_FROM}"),
     Indicator("employment", "Employment", "Employment",
-              help=f"How many people of working age are not in paid work or are on out-of-work benefits. {_FROM}"),
+              help=f"How many people of working age are not in paid work or are on out-of-work benefits. {_FROM}",
+              caution=CAUTIONS["employment"]),
     Indicator("health", "Health", "Health Deprivation and Disability",
               help="Early deaths, illness, long-term health problems and disability, and mental health among the people "
-                   f"living there. {_FROM}"),
+                   f"living there. {_FROM}",
+              caution=CAUTIONS["health"]),
     Indicator("access", "Access to services", "Access to Services", scale=("Furthest", "Nearest"),
               help="How long it takes to reach everyday services such as a GP, a shop and a school, by car and by public "
                    f"transport, and how good the broadband is. Rural areas rank lowest. {_FROM}"),
     Indicator("environment", "Living environment", "Living Environment",
               help="The condition of homes (disrepair, heating and insulation, overcrowding) and of the surroundings (road defects, road "
-                   f"collisions, flood risk). {_FROM}"),
+                   f"collisions, flood risk). {_FROM}",
+              caution=CAUTIONS["environment"]),
 ]
 
 DECILE_NOTE = ("Ranked among Northern Ireland's neighbourhoods (4,537 Small Areas of about 400 people) on the Northern "

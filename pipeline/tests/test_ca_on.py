@@ -1,4 +1,4 @@
-"""Ontario, and what Canadian provinces share: the region, the index from the Census Profile, the
+"""Ontario, and what Canadian provinces share: the region, the CIMD and the Census Profile, the
 address register's converter and the feeds. No network and no GDAL: every source is stubbed (CI
 has neither)."""
 
@@ -187,24 +187,29 @@ def test_build_manifest(tmp_path):
     assert m["geocode"]["postcodeFormat"]["label"] == "Postal code" and m["geocode"]["postcodeFormat"]["areas"] == [3]
     assert m["portals"] == [] and m["homeLinks"] == ca_province.HOME_LINKS and m["listings"]["channels"] == ["buy"]
     inds = {i["id"]: i for i in m["zones"]["indicators"]}
-    assert list(inds) == ["overall", "income", "education", "employment"]
+    assert list(inds) == ["vulnerability", "income", "education", "dependency", "instability", "ethnocultural", "employment"]
     assert all(set(i["nations"]) == {"on"} for i in inds.values()) and m["zones"]["nations"] == {"on": {"name": "Ontario", "zones": 19732}}
-    assert inds["overall"]["label"] == "Economic hardship" and inds["overall"]["words"]["chip"] == "Hardship"
-    assert inds["overall"]["words"]["scale"] == ["Most hardship", "Least hardship"]
-    assert inds["overall"]["words"]["ends"] == ["Anywhere", "Only the lowest-hardship areas"]
-    assert inds["overall"]["words"]["levels"][1]["label"] == "Avoid the highest 30%"  # not "worst"
+    assert inds["vulnerability"]["label"] == "Situational vulnerability" and inds["vulnerability"]["words"]["chip"] == "Vulnerability"
+    assert inds["vulnerability"]["words"]["scale"] == ["Most deprived", "Least deprived"]
+    assert inds["vulnerability"]["words"]["levels"][1]["label"] == "Avoid the highest 30%"  # not "worst"
     assert inds["income"]["words"]["levels"][1]["label"] == "Avoid the lowest 30%"
-    assert [i for i, v in inds.items() if v["featured"]] == ["overall", "income", "education"]
+    assert [i for i, v in inds.items() if v["featured"]] == ["vulnerability", "income", "education"]
+    # every CIMD dimension carries its caution; the Census figures none
+    assert [i for i, v in inds.items() if "caution" in v["words"]] == ["vulnerability", "dependency", "instability", "ethnocultural"]
+    assert re.search(r"Indigenous.*single-parent", inds["vulnerability"]["words"]["caution"])
+    assert re.search(r"aged 65", inds["dependency"]["words"]["caution"])
     texts = " ".join(a["text"] for a in m["attribution"])
     assert "Statistics Canada" in texts and "does not constitute an endorsement" in texts and "National Address Register" in texts
+    assert "Canadian Index of Multiple Deprivation" in texts and "Open Government Licence - Canada" in texts
 
 
-def test_words_never_give_our_index_the_cimds_name_or_use_jargon():
-    inds = zones.indicators("Ontario")
-    for text in (inds[0].label, inds[0].source, inds[0].help, zones.decile_note("Ontario"), zones.coverage_note("Ontario")):
-        assert not re.search(r"CIMD|Multiple Deprivation|vulnerab", text, re.I), text
-    for ind in inds:
-        assert not re.search(r"decile|quintile|percentile", ind.help, re.I), ind.id
+def test_words_name_the_published_index_and_use_no_jargon():
+    inds = {i.id: i for i in zones.indicators("Ontario")}
+    for dim in zones.DIMENSIONS:
+        assert "Canadian Index of Multiple Deprivation 2021" in inds[dim].help and "Ontario" in inds[dim].help
+        assert inds[dim].caution and len(inds[dim].caution) <= 200 and inds[dim].caution.endswith("not to rule people out.")
+    for ind in inds.values():
+        assert not re.search(r"decile|quintile|percentile|homearea\.info", ind.help, re.I), ind.id
     assert "Ontario" in zones.decile_note("Ontario") and "border" in zones.coverage_note("Ontario")
 
 
@@ -288,7 +293,7 @@ def test_profile_is_read_once_and_cached_per_province(cache, sample, monkeypatch
         zones.PROVINCES["59"] and zones.profile("59")
 
 
-def test_nothing_about_who_lives_there_is_read(sample):
+def test_nothing_about_who_lives_there_is_read_from_the_census(sample):
     names = " ".join(zones.CHARACTERISTICS.values())
     assert not re.search(r"age|indig|immig|minorit|language|married|parent|alone|religio|transfer", names, re.I)
     rows = zones.parse_profile(api_lines(sample))
@@ -296,46 +301,47 @@ def test_nothing_about_who_lives_there_is_read(sample):
     assert not set(PROTECTED) & set(zones.CHARACTERISTICS)
 
 
-def test_measures_and_missing_values():
-    row = {k: (float(v) if v is not None else None) for k, v in area("x").items() if k != "code"}
-    m = zones.measures(row)
-    assert set(m) == set(zones.MEASURES)
-    assert m["low_income"] == pytest.approx(0.10) and m["unemployment"] == pytest.approx(0.08)
-    assert m["no_certificate"] == pytest.approx(30 / 260) and m["core_need"] == pytest.approx(10 / 190) and m["major_repairs"] == 0.05
-    # no median published, a blank cell, and a labour force too small for a rate: missing, not zero
-    thin = row | {"income": None, "major_repairs": None, "labour_force": 20.0, "unemployed": 10.0}
-    assert set(zones.measures(thin)) == {"low_income", "no_certificate", "core_need"}
+def cimd_csv(path: Path, areas: list[dict]) -> Path:
+    """The CSV ogr2ogr makes from the CIMD's regional layer: a DA's scores rise with deprivation."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["DAUID", *(f"{stem}_S" for stem in zones.DIMENSIONS.values())])
+        for i, a in enumerate(areas):
+            w.writerow([a["code"], *[round(1.5 - 0.3 * i + 0.01 * k, 3) for k in range(len(zones.DIMENSIONS))]])
+    return path
 
 
-def test_index_runs_ten_for_the_best_off_within_the_province(sample):
+def test_cimd_is_read_from_the_provinces_regional_layer(cache, sample):
+    assert {p: zones.REGIONAL_LAYERS[p] for p in ("35", "24", "59", "12", "48")} == {"35": "on", "24": "qc", "59": "bc", "12": "atl",
+                                                                                   "48": "prairies"}
+    assert zones.cimd_path("35") == cache / "ca/cimd-2021-on-35.csv"
+    cimd_csv(zones.cimd_path("35"), sample[:10])
+    scores = zones.cimd_scores("35")  # cached: no ogr2ogr
+    assert set(scores) == set(zones.DIMENSIONS) and len(scores["vulnerability"]) == 10
+    assert scores["vulnerability"]["35200000"] == 1.5
+    with pytest.raises(ValueError, match="no regional layer"):
+        zones.cimd_scores("62")
+
+
+def test_every_indicator_runs_ten_for_the_best_off_within_the_province(cache, sample):
     rows = {c: {k: zones.number(v) for k, v in r.items()} for c, r in zones.parse_profile(api_lines(sample)).items()}
     ontario = {c: r for c, r in rows.items() if c.startswith("35")}
-    ranked = zones.ranked(ontario)
+    ranked = zones.ranked(ontario, zones.read_cimd(cimd_csv(cache / "cimd.csv", sample[:10])))
     ten = codes(10)
-    assert set(ranked["overall"]) == set(ten)  # not the tiny one, nor the one without income figures
-    for ind in ("overall", "income", "education", "employment"):
+    assert list(ranked) == ["vulnerability", "income", "education", "dependency", "instability", "ethnocultural", "employment"]
+    assert set(ranked["income"]) == set(ten)  # not the tiny one, nor the one without income figures
+    assert "35200090" not in ranked["education"] and "35200091" in ranked["education"]  # its other figures count
+    for ind in ("vulnerability", "dependency", "instability", "ethnocultural", "income"):  # the highest CIMD score is 1
         assert [ranked[ind][c] for c in ten] == list(range(1, 11)), ind
-    # a protected figure changes nothing: it is never read
+    for ind in ("education", "employment"):  # eleven areas: still the hardest-up first
+        got = [ranked[ind][c] for c in ten]
+        assert got == sorted(got) and (got[0], got[-1]) == (1, 10), ind
+    # a protected figure from the Census changes nothing: it is never read
     for a in sample:
         a["protected"] = 7
     again = {c: {k: zones.number(v) for k, v in r.items()} for c, r in zones.parse_profile(api_lines(sample)).items() if c.startswith("35")}
-    assert zones.ranked(again) == ranked
-    # turned round, our score follows a deprivation score that rises as ours falls
-    rho, n = zones.spearman({c: -v for c, v in zones.hardship_scores(ontario).items()}, {c: 10.0 - i for i, c in enumerate(ten)})
-    assert rho == pytest.approx(1.0) and n == 10
-
-
-def test_an_area_needs_four_measures_and_an_income_figure():
-    def rows_for(areas):
-        return {a["code"]: {k: (float(v) if v is not None else None) for k, v in a.items() if k not in ("code", "protected")} for a in areas}
-
-    areas = [area(c, income=40000 + 9000 * i) for i, c in enumerate(codes(6))]
-    areas[1] |= {"income": None}  # one gone, low income still there: scored
-    areas[2] |= {"income": None, "low_income": None}  # four left, but no income figure
-    areas[3] |= {"dwellings": 0, "households_assessed": 0, "labour_force": 0}  # three left
-    areas[4] |= {"dwellings": 0, "households_assessed": 0}  # four left, with income
-    scores = zones.hardship_scores(rows_for(areas))
-    assert zones.MIN_MEASURES == 4 and set(scores) == {c for i, c in enumerate(codes(6)) if i not in (2, 3)}
+    assert zones.ranked(again, zones.read_cimd(cache / "cimd.csv")) == ranked
 
 
 def test_census_divisions_name_the_zones():
@@ -351,6 +357,7 @@ def test_census_divisions_name_the_zones():
 
 def test_build_zones_joins_the_index_to_the_boundaries(cache, tmp_path, sample, monkeypatch):
     zones.write_profiles(zones.parse_profile(api_lines(sample)))
+    cimd_csv(zones.cimd_path("35"), sample[:10])
     (cache / zones.CENSUS_DIVISIONS.key).write_text(
         '<structure:Code id="2021A00033520"><common:Name xml:lang="en">Toronto</common:Name></structure:Code>')
     lines = []
@@ -369,16 +376,19 @@ def test_build_zones_joins_the_index_to_the_boundaries(cache, tmp_path, sample, 
     from hah.zones import build
 
     monkeypatch.setattr(build, "write_pmtiles", fake_pmtiles)
-    with pytest.raises(RuntimeError, match="wrote 9 of 10"):
+    with pytest.raises(RuntimeError, match="wrote 10 of 11"):
         ca_on.build_zones(tmp_path / "out")  # nine of ten is under the share that must find a polygon
     meta = zones.zones_builder("35", "on", min_share=0.9)(tmp_path / "out")
-    assert len(written) == 18 and meta["nations"] == {"on": {"name": "Ontario", "zones": 9}}
+    assert len(written) == 20 and meta["nations"] == {"on": {"name": "Ontario", "zones": 10}}
     worst = next(f for f in written if f["properties"]["c"] == "35200000")["properties"]
-    assert worst == {"c": "35200000", "n": "Dissemination area 35200000, Toronto", "nat": "on", "overall": 1, "income": 1,
-                     "education": 1, "employment": 1}
+    assert worst == {"c": "35200000", "n": "Dissemination area 35200000, Toronto", "nat": "on", "vulnerability": 1, "income": 1,
+                     "education": 1, "dependency": 1, "instability": 1, "ethnocultural": 1, "employment": 1}
+    no_income = next(f for f in written if f["properties"]["c"] == "35200091")["properties"]
+    assert "income" not in no_income and "vulnerability" not in no_income and 1 <= no_income["education"] <= 10
     saved = json.loads((tmp_path / "out/zones-meta.json").read_text())
     assert saved["decileNote"].startswith("Ranked among Ontario's neighbourhoods") and "left out" in saved["coverageNote"]
     assert {s["licence"] for s in saved["sources"]} == {"Statistics Canada Open Licence", "Open Government Licence - Canada"}
+    assert {i["id"]: "caution" in i["words"] for i in saved["indicators"]}["ethnocultural"]
 
 
 def test_outline_is_the_land_with_its_holes_filled(cache):

@@ -30,9 +30,10 @@ Decisions marked (lead) were made by the lead session on 2026-12-08 for the owne
   same cached file as the Ireland region) reaches the box almost only with the border counties'
   own buses, which would switch "Bus" on with nothing behind it in Belfast: it is kept in
   ``FEEDS`` for a converter to join, and not used.
-- Homes (lead): none yet, so the region shows the site's apology. Rightmove and OnTheMarket
-  take the drawn-area link but list almost nothing here (5 and 2 homes for sale in Greater
-  Belfast); Zoopla, PropertyPal and PropertyNews refused plain requests.
+- Homes: on our map from PropertyPal (the API behind its map, the cell's box;
+  ``listings/hah_listings/adapters/propertypal.py``; limits in docs/DATA-SOURCES.md). Rightmove
+  and OnTheMarket take the drawn-area link but list almost nothing here (5 and 2 homes for sale
+  in Greater Belfast), so they aren't offered.
 """
 
 from __future__ import annotations
@@ -102,7 +103,7 @@ COUNTRY = Country(
     mode_labels={"train": "Train"},
     portals=[],
     home_links=[],
-    listings=None,
+    listings={"url": "https://listings.homearea.info", "channels": ["rent", "buy"], "source": "propertypal"},
     basemap_max_zoom=14,
 )
 REGION = COUNTRY.region

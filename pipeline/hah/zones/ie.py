@@ -1,51 +1,46 @@
-"""Ireland's neighbourhood measure: homearea.info's own economic-hardship index for the 18,919
-Small Areas of Census 2022, made from the Central Statistics Office's Small Area Population
-Statistics (SAPS; CC BY 4.0) (2026-12-08). It is our index: never call it the "Pobal HP index".
+"""Ireland's neighbourhood measure: the Pobal HP Deprivation Index 2022 for the 18,919 Small Areas
+of Census 2022, with education and employment from the Central Statistics Office's Small Area
+Population Statistics (SAPS; CC BY 4.0) beside it.
 
-**Why our own** (decided by the lead session, 2026-12-08, for the owner to check). The index
-people know, the Pobal HP Deprivation Index, is not published here: at Small Area level it
-carries no licence statement (Pobal's open files stop at Electoral Division), and its single
-score has the age dependency ratio (age) and the lone-parent ratio (family status) among its
-ten ingredients, which can't be taken out of a combined figure. ``acs.py`` (US states) is the
-precedent for an index of our own.
+**Overall ("Deprivation")**: the Pobal HP Deprivation Index 2022 (Pobal; Trutz Haase and Jonathan
+Pratschke), its relative score per Small Area (``pobal_hp_index_2022``: mean 0, -56.1 to 29.4;
+higher is more affluent), ranked among Ireland's Small Areas into tenths, 10 the most affluent
+(``index.deciles``, as other published scores are). Andrew, 2026-12-08: use the published index;
+what goes into it is the publisher's call. It replaces homearea.info's own economic-hardship
+index, used overnight on 2026-12-08 (Spearman 0.916 with Pobal's score).
 
-**Method.** Five rates per Small Area, each a count over the people or households who answered
-(``MEASURES``; "not stated" is left out of every denominator):
+**Its ingredients** (Pobal's 2022 briefing, table 1): ten Census measures in three dimensions
+(demographic vitality, social class composition, labour market situation): age dependency,
+population change, low and high education, professional and managerial, persons per room, lone
+parents, low-skilled, male and female unemployment. Age dependency (age) and lone parents
+(family status) are protected characteristics, so the filter carries a short caution
+(``CAUTION``, ``Indicator.caution``) shown while it is in use.
 
-1. unemployment: unemployed or looking for a first job, of the labour force (theme 8);
-2. little schooling: adults whose education stopped at lower secondary or before (theme 10);
-3. no degree: adults without an ordinary degree or higher (theme 10);
-4. semi-skilled and unskilled work: people in those two social classes, of everyone with a
-   class (theme 9);
-5. council housing: households renting from a local authority (theme 6; tenure).
+**Where it comes from, and its terms** (checked 2026-12-08). Pobal publishes the Small Area
+scores only in its own public ArcGIS layer (item ``9e0e876cb65d420b91ef60aa07669e33``, owner
+PobalMaps, ``PobalHPDeprivationIndexSmallArea2022/FeatureServer/84``; no token), read through
+its open-data hub's CSV export (``POBAL``). The item states no licence (``licenseInfo`` is empty).
+Pobal's Electoral Division files of the same index are CC BY 4.0 (data.gov.ie, and the hub's ED
+item); a 2024 bulletin quoting Pobal's launch says the Small Area data is "on license with
+authors". Used, credited to Pobal with the authors named, as a publicly served file
+(``docs/DATA-SOURCES.md``, Ireland): Andrew to confirm.
 
-A rate with fewer than ``MIN_DENOMINATOR`` in its denominator is missing, not zero. Each rate is
-standardised across the country and the five are averaged with equal weights (``combine``); an
-area needs ``AT_LEAST`` of them. Areas are then ranked among Ireland's Small Areas into tenths,
-**10 = least hardship**, as every zone indicator in this project. 18,899 of the 18,919 areas get
-a figure (the rest have too few people in work or households: halls of residence, institutions).
+**The other indicators**, from SAPS (``MEASURES``; "not stated" is left out of every
+denominator; a rate needs ``MIN_DENOMINATOR``):
 
-Two more indicators come from the same rates: ``education`` (2 and 3 together) and
-``employment`` (1 alone).
+- ``education``: adults whose education stopped at lower secondary or before, and adults
+  without an ordinary degree or higher (theme 10), standardised and averaged;
+- ``employment``: unemployed or looking for a first job, of the labour force (theme 8).
 
-**Left out on purpose.** Everything in SAPS about age, marital status, families and household
-type (themes 1, 4, 5), migration, nationality, ethnicity, religion (theme 2), the Irish language
-(theme 3), disability, carers and general health (theme 12). Also three clean measures that were
-tried and dropped: households without a car (in Ireland it says "city centre" as much as
-"hardship": its rank correlation with Pobal's score is only 0.35), households without internet
-(follows the age of the people living there), and persons per room (follows household size, so
-family status; no relation to Pobal's score in this file, 0.07).
-
-**Validation.** Spearman rank correlation with Pobal's HP 2022 score over the 18,899 scored
-Small Areas: **0.916** (measured 2026-12-08; Pobal's scores were fetched once from its public
-ArcGIS service for this check and are not stored in the build or published). With "no car" as
-a sixth measure it was 0.873.
+Nothing in SAPS about age, marital status, families, migration, ethnicity, religion, the Irish
+language, disability or health is read for them.
 
 **Boundaries.** Tailte Éireann's "CSO Small Areas - National Statistical Boundaries - 2022 -
 Generalised 20m" (CC BY 4.0), GeoJSON in Irish Transverse Mercator (EPSG:2157), turned into
-WGS84 by ``ogr2ogr``. ``SA_PUB2022`` is the join key and equals SAPS's ``GEOGID`` for all 18,919.
-Ids are text: 2,082 have a suffix or are a joined pair ("017002003/01"). Small Areas have no
-names; each takes its Electoral Division's ("Arran Quay B"), so several areas share a name.
+WGS84 by ``ogr2ogr``. ``SA_PUB2022`` is the join key and equals SAPS's ``GEOGID`` and Pobal's
+``small_area_id`` for all 18,919. Ids are text: 2,082 have a suffix or are a joined pair
+("017002003/01"). Small Areas have no names; each takes its Electoral Division's ("Arran Quay
+B"), so several areas share a name.
 """
 
 from __future__ import annotations
@@ -56,8 +51,7 @@ from collections.abc import Callable, Iterable, Iterator
 from pathlib import Path
 
 from ..sources import Source, cache_dir, fetch
-from .acs import HARDSHIP_LEVELS
-from .index import Indicator, combine, deciles, geojson_features, index_meta, number, write_zones, zone_data
+from .index import HARDSHIP_LEVELS, Indicator, combine, deciles, geojson_features, index_meta, number, spearman, write_zones, zone_data
 
 NATION = "ie"
 CODE_KEY = "SA_PUB2022"
@@ -70,6 +64,14 @@ SAPS = Source(
     licence="CC BY 4.0",
     attribution="Central Statistics Office, Census 2022 Small Area Population Statistics",
 )
+POBAL_ITEM = "9e0e876cb65d420b91ef60aa07669e33"
+POBAL = Source(
+    key="ie/pobal-hp-2022-small-areas.csv",
+    url=f"https://datadownload-pobal.hub.arcgis.com/api/download/v1/items/{POBAL_ITEM}/csv?layers=84",
+    licence="none stated (Pobal's public ArcGIS layer; its Electoral Division files are CC BY 4.0)",
+    attribution="Pobal HP Deprivation Index 2022 (Small Areas), Trutz Haase and Jonathan Pratschke, for Pobal",
+)
+POBAL_PAGE = "https://www.pobal.ie/pobal-hp-deprivation-index/"
 BOUNDARIES = Source(
     key="ie/small-areas-2022-generalised-20m.geojson",
     url="https://data-osi.opendata.arcgis.com/api/download/v1/items/9472cff586d74f2ba3c240d4344c5720/geojson?layers=0",
@@ -78,7 +80,6 @@ BOUNDARIES = Source(
 )
 
 MIN_DENOMINATOR = 20
-AT_LEAST = 3
 
 _UNEMPLOYED = ("T8_1_LFFJT", "T8_1_STUT", "T8_1_LTUT")  # looking for a first job, short-term, long-term
 _DEGREE = ("T10_4_ODNDT", "T10_4_HDPQT", "T10_4_PDT", "T10_4_DT")  # ordinary degree and up
@@ -93,26 +94,24 @@ def _answered_education(row: dict) -> float:
 
 
 #: name -> (numerator, denominator) from one SAPS row; every rate rises with hardship. Only the
-#: columns named here are read: nothing from the themes left out can reach the index.
+#: columns named here are read.
 MEASURES: dict[str, tuple[Callable[[dict], float], Callable[[dict], float]]] = {
     "unemployment": (lambda r: _sum(r, _UNEMPLOYED), lambda r: _sum(r, ("T8_1_WT", *_UNEMPLOYED))),
     "little_schooling": (lambda r: _sum(r, ("T10_4_NFT", "T10_4_PT", "T10_4_LST")), _answered_education),
     "no_degree": (lambda r: _answered_education(r) - _sum(r, _DEGREE), _answered_education),
-    "manual_class": (lambda r: _sum(r, ("T9_1_SST", "T9_1_UST")), lambda r: _sum(r, ["T9_1_TT"]) - _sum(r, ["T9_1_OTHGEUT"])),
-    "council_rent": (lambda r: _sum(r, ["T6_3_RLAH"]), lambda r: _sum(r, ["T6_3_TH"]) - _sum(r, ["T6_3_NSH"])),
 }
-OVERALL = ("unemployment", "little_schooling", "no_degree", "manual_class", "council_rent")
 EDUCATION = ("little_schooling", "no_degree")
 EMPLOYMENT = ("unemployment",)
 
-SOURCE_NAME = "homearea.info index from Census 2022"
+CAUTION = ("This score counts lone parents and the share of children and older people among its measures. Use it to "
+           "understand an area, not to rule people out.")
 INDICATORS = [
-    Indicator("overall", "Economic hardship", SOURCE_NAME, featured=True, chip="Hardship",
-              scale=("Most hardship", "Least hardship"), ends=("Anywhere", "Only the lowest-hardship areas"),
-              help="Five Census 2022 measures of an area's economic circumstances (unemployment, adults who left "
-                   "school early, adults without a degree, semi-skilled and unskilled work, and council housing), "
-                   "weighted equally. It is homearea.info's own index from the Central Statistics Office's figures; "
-                   "each neighbourhood is compared with the rest of Ireland."),
+    Indicator("overall", "Deprivation", "Pobal HP Deprivation Index 2022", featured=True, chip="Deprivation",
+              scale=("Most disadvantaged", "Most affluent"), ends=("Anywhere", "Only the most affluent areas"),
+              levels=tuple(HARDSHIP_LEVELS), caution=CAUTION,
+              help="The Pobal HP Deprivation Index 2022, Ireland's best-known measure of affluence and disadvantage: "
+                   "one score from ten Census 2022 measures such as education, social class, unemployment, lone "
+                   "parents, the age of the people and crowding. Each neighbourhood is compared with the rest of Ireland."),
     Indicator("education", "Education", "Education (Census 2022)", featured=True, scale=("Lowest", "Highest"),
               help="How many adults left school at 15 or 16 or earlier, and how many have a degree. From the Central "
                    "Statistics Office's Census 2022."),
@@ -122,10 +121,10 @@ INDICATORS = [
                    "From the Central Statistics Office."),
 ]
 
-DECILE_NOTE = ("Ranked among Ireland's neighbourhoods (the census's Small Areas, about 270 people each) on homearea.info's "
-               "index from Census 2022: 1 is the tenth with the most economic hardship, 10 the least.")
-COVERAGE_NOTE = ("Economic hardship is only measured in the Republic of Ireland. Northern Ireland has its own map on "
-                 "this site and no figures here, so places north of the border are left out when you use it.")
+DECILE_NOTE = ("Ranked among Ireland's neighbourhoods (the census's Small Areas, about 270 people each): for "
+               "deprivation, 1 is the most disadvantaged tenth on the Pobal HP index and 10 the most affluent.")
+COVERAGE_NOTE = ("These measures cover the Republic of Ireland only. Northern Ireland has its own map on this site and "
+                 "no figures here, so places north of the border are left out when you use them.")
 
 
 def read_saps(path: Path) -> Iterator[dict]:
@@ -135,6 +134,16 @@ def read_saps(path: Path) -> Iterator[dict]:
             code = (row.get("GEOGID") or "").strip()
             if code and code[0].isdigit():
                 yield {**row, "GEOGID": code}
+
+
+def read_pobal(path: Path) -> dict[str, float]:
+    """Pobal's relative index score per Small Area code (higher is more affluent)."""
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        if not {"small_area_id", "pobal_hp_index_2022"} <= set(reader.fieldnames or []):
+            raise RuntimeError(f"{path}: no small_area_id or pobal_hp_index_2022 column")
+        return {code: v for r in reader if (code := (r["small_area_id"] or "").strip())
+                and (v := number(r["pobal_hp_index_2022"])) is not None}
 
 
 def rates(rows: Iterable[dict]) -> dict[str, dict[str, float]]:
@@ -149,14 +158,20 @@ def rates(rows: Iterable[dict]) -> dict[str, dict[str, float]]:
 
 
 def scores(r: dict[str, dict[str, float]]) -> dict[str, dict[str, float]]:
-    """Per indicator, a score per area where **higher is better off**."""
-    lower = lambda names, at_least: combine([(r[m], False) for m in names], at_least=at_least)  # noqa: E731
-    return {"overall": lower(OVERALL, AT_LEAST), "education": lower(EDUCATION, len(EDUCATION)), "employment": lower(EMPLOYMENT, 1)}
+    """Per Census indicator, a score per area where **higher is better off**."""
+    lower = lambda names: combine([(r[m], False) for m in names], at_least=len(names))  # noqa: E731
+    return {"education": lower(EDUCATION), "employment": lower(EMPLOYMENT)}
 
 
-def rank(rows: Iterable[dict]) -> dict[str, dict[str, int]]:
-    """Deciles per indicator (``ranked[indicator][code]``, 10 = least hardship) from SAPS rows."""
-    return {ind: deciles(s) for ind, s in scores(rates(rows)).items()}
+def rank(rows: Iterable[dict], pobal: dict[str, float]) -> dict[str, dict[str, int]]:
+    """Deciles per indicator (``ranked[indicator][code]``, 10 = best-off): Pobal's score and the SAPS rates."""
+    return {"overall": deciles(pobal), **{ind: deciles(s) for ind, s in scores(rates(rows)).items()}}
+
+
+def correlations() -> dict[str, tuple[float, int]]:
+    """Pobal's score against the SAPS indicators (the validation in ``docs/DATA-SOURCES.md``)."""
+    pobal = read_pobal(fetch(POBAL))
+    return {ind: spearman(pobal, s) for ind, s in scores(rates(read_saps(fetch(SAPS)))).items()}
 
 
 _SMALL_WORDS = {"and", "of", "the", "on", "in", "upon", "le", "na", "an", "de"}
@@ -188,20 +203,18 @@ def names_from(features: Iterable[dict]) -> dict[str, str]:
     return {str(f["properties"][CODE_KEY]): place_name(str(f["properties"].get(NAME_KEY) or "")) for f in features}
 
 
-def hardship_meta(zones: int) -> dict:
-    meta = index_meta(
+def zones_meta(zones: int) -> dict:
+    return index_meta(
         nations={NATION: ("Ireland", zones)}, indicators=INDICATORS, decile_note=DECILE_NOTE, coverage_note=COVERAGE_NOTE,
-        sources=[{"name": SAPS.attribution, "licence": SAPS.licence,
+        sources=[{"name": POBAL.attribution, "licence": POBAL.licence, "url": POBAL_PAGE},
+                 {"name": SAPS.attribution, "licence": SAPS.licence,
                   "url": "https://www.cso.ie/en/census/census2022/census2022smallareapopulationstatistics/"},
                  {"name": BOUNDARIES.attribution, "licence": BOUNDARIES.licence,
                   "url": "https://data-osi.opendata.arcgis.com/datasets/9472cff586d74f2ba3c240d4344c5720"}])
-    # the hardship index's own levels, as the US states': it describes the measure, not "best" places
-    meta["indicators"][0]["words"]["levels"] = [dict(level) for level in HARDSHIP_LEVELS]
-    return meta
 
 
 def build_zones(out_dir: Path) -> dict:
     """Write ``zones.pmtiles`` and ``zones-meta.json`` for Ireland's Small Areas."""
-    ranked = rank(read_saps(fetch(SAPS)))
-    data = zone_data(NATION, names_from(boundary_features()), ranked)
-    return write_zones(out_dir, boundary_features(), data, CODE_KEY, NAME_KEY, lambda counts: hardship_meta(counts[NATION]))
+    ranked = rank(read_saps(fetch(SAPS)), read_pobal(fetch(POBAL)))
+    data = zone_data(NATION, names_from(boundary_features()), ranked, need="")
+    return write_zones(out_dir, boundary_features(), data, CODE_KEY, NAME_KEY, lambda counts: zones_meta(counts[NATION]))

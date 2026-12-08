@@ -223,7 +223,11 @@
     "viewau",
     "oikotie",
     "bienici",
-    "sreality"
+    "sreality",
+    "daft",
+    "propertypal",
+    "boligsiden",
+    "boligportal"
    ],
    "tag": "types",
    "complete": true,
@@ -263,7 +267,10 @@
     "redfin",
     "rightmove",
     "homesnz",
-    "viewau"
+    "viewau",
+    "daft",
+    "propertypal",
+    "boligsiden"
    ],
    "field": "baths",
    "complete": true,
@@ -453,7 +460,10 @@
     "oikotie",
     "homeq",
     "bienici",
-    "sreality"
+    "sreality",
+    "daft",
+    "boligsiden",
+    "boligportal"
    ],
    "field": "m2",
    "complete": true,
@@ -499,6 +509,11 @@
      "buy": {
       "*": "floor_area={v}-"
      }
+    },
+    "boligsiden": {
+     "buy": {
+      "*": "areaMin={v}"
+     }
     }
    }
   },
@@ -517,7 +532,10 @@
     "oikotie",
     "homeq",
     "bienici",
-    "sreality"
+    "sreality",
+    "daft",
+    "boligsiden",
+    "boligportal"
    ],
    "field": "m2",
    "complete": true,
@@ -562,6 +580,11 @@
      },
      "buy": {
       "*": "floor_area=-{v}"
+     }
+    },
+    "boligsiden": {
+     "buy": {
+      "*": "areaMax={v}"
      }
     }
    }
@@ -632,7 +655,8 @@
    "sources": [
     "redfin",
     "oikotie",
-    "bienici"
+    "bienici",
+    "boligsiden"
    ],
    "field": "yearBuilt",
    "complete": true,
@@ -685,7 +709,8 @@
    "sources": [
     "redfin",
     "oikotie",
-    "bienici"
+    "bienici",
+    "boligsiden"
    ],
    "field": "yearBuilt",
    "complete": true,
@@ -831,7 +856,8 @@
    ],
    "sources": [
     "redfin",
-    "rightmove"
+    "rightmove",
+    "boligportal"
    ],
    "tag": "parking",
    "complete": false,
@@ -1208,7 +1234,9 @@
     "redfin",
     "rightmove",
     "homeq",
-    "bienici"
+    "bienici",
+    "propertypal",
+    "boligportal"
    ],
    "tag": "student",
    "complete": true,
@@ -1228,7 +1256,8 @@
    "default": {
     "redfin": "hide",
     "homeq": "hide",
-    "bienici": "hide"
+    "bienici": "hide",
+    "boligportal": "hide"
    }
   },
   {
@@ -1338,7 +1367,9 @@
    ],
    "sources": [
     "redfin",
-    "sreality"
+    "sreality",
+    "propertypal",
+    "boligportal"
    ],
    "tag": "roomShare",
    "complete": true,
@@ -1358,7 +1389,9 @@
     "rightmove",
     "funda",
     "oikotie",
-    "bienici"
+    "bienici",
+    "daft",
+    "propertypal"
    ],
    "tag": "newHome",
    "complete": true,
@@ -1618,7 +1651,10 @@
     "homesnz",
     "viewau",
     "oikotie",
-    "bienici"
+    "bienici",
+    "daft",
+    "propertypal",
+    "boligsiden"
    ],
    "field": "daysOnMarket",
    "complete": true,

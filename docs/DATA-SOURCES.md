@@ -124,18 +124,22 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 | [GeoNames postal codes](#new-zealand-nz) | nz (and other countries without an open postcode file) | postcode points | in use (2026-12-08) | CC BY 4.0; yes, credited |
 | [New Zealand's regional GTFS feeds](#new-zealand-nz) | nz | public transport: twelve regional feeds | in use (2026-12-08) | CC BY 4.0 where stated; five not stated |
 | [homes.co.nz](#new-zealand-nz) | nz | homes for sale and to rent (listings service) | in use (listings 0.8.0) | terms not read; the rung 2 decision |
-| [CSO Census 2022 SAPS](#ireland-ie) | ie | our "Economic hardship" index, education and employment, per Small Area | in use (2026-12-08) | CC BY 4.0 (as data.gov.ie lists it); yes |
-| [Pobal HP Deprivation Index 2022](#ireland-ie) | ie | index candidate; fetched once to validate ours (Spearman 0.916) | not published: no licence statement at Small Area level; age dependency and lone parents among its ingredients | none stated (Electoral Division files CC BY 4.0) |
+| [CSO Census 2022 SAPS](#ireland-ie) | ie | education and employment per Small Area (until 2026-12-08 also our own "Economic hardship" index, now replaced) | in use (2026-12-08) | CC BY 4.0 (as data.gov.ie lists it); yes |
+| [Pobal HP Deprivation Index 2022](#ireland-ie) | ie | the neighbourhood measure (`overall`, "Deprivation"), per Small Area, with a caution (lone parents, age dependency) | in use (2026-12-08, Andrew's rule: use the published index) | none stated on the Small Area layer (Electoral Division files CC BY 4.0): Andrew to confirm; credited |
 | [Tailte Éireann Small Areas 2022](#ireland-ie) | ie | zone shapes | in use (2026-12-08) | CC BY 4.0; yes |
 | [GeoNames postal codes, `IE`](#ireland-ie) | ie | Eircode routing keys (139 points) | in use (2026-12-08) | CC BY 4.0; yes, credited |
 | [NTA `GTFS_All.zip`](#ireland-ie) | ie | public transport: every licensed operator, cross-border services | in use (2026-12-08); tested and rejected for nir | CC BY 4.0 |
-| [Daft.ie, Rent.ie, Property.ie, MyHome.ie](#ireland-ie) | ie | homes | refused plain requests (403); Daft's gateway is the lead, not called | not read |
+| [Daft.ie](#ireland-ie) | ie | homes to rent and for sale (listings service: its app gateway, a point and radius) | in use (listings 0.12.0, 2026-12-08); the site itself refused plain requests (403) | not read; Andrew's rule on blocks (2026-12-08); hard limits |
+| [Rent.ie, Property.ie, MyHome.ie](#ireland-ie) | ie | homes | refused plain requests (403); not needed | not read |
 | [NIMDM 2017, NISRA](#northern-ireland-nir) | nir | neighbourhood measure (overall and seven domains, crime included), per Small Area | in use (2026-12-08) | OGL; yes |
 | [NISRA Small Areas 2011](#northern-ireland-nir) | nir | zone shapes | in use (2026-12-08) | OGL; yes |
 | [GeoNames postal codes, `GB_full`](#northern-ireland-nir) | nir | BT postcode points (48,990) | in use (2026-12-08) | CC BY 4.0; yes, credited |
 | [ONS Postcode Directory, BT rows](#northern-ireland-nir) | nir | postcode points | noted, not used | Northern Ireland End User Licence (internal business use only) |
 | [Translink TransXChange (OpenDataNI)](#northern-ireland-nir) | nir | public transport | not yet usable: needs a converter (next job) | OGL |
-| [PropertyPal, PropertyNews, Zoopla; Rightmove, OnTheMarket](#northern-ireland-nir) | nir | homes | the first three refused plain requests (403); the last two take the area link but list almost nothing | not read |
+| [PropertyPal](#northern-ireland-nir) | nir, ie (second) | homes to rent and for sale (listings service: its map's signed API, a box); map link with a centre and zoom | in use (listings 0.12.0, 2026-12-08); the site's pages refused plain requests (403) | its `llms.txt` asks agents not to use its map endpoints; Andrew's rule on blocks (2026-12-08); hard limits |
+| [PropertyNews, Zoopla; Rightmove, OnTheMarket](#northern-ireland-nir) | nir | homes | the first two refused plain requests (403); the last two take the area link but list almost nothing | not read |
+| [Boligsiden](#denmark-dk) | dk | homes for sale (listings service: its search API, a polygon); a link that carries the drawn area | in use (listings 0.12.0, 2026-12-08) | the API's robots.txt disallows all; Andrew's rule on blocks (2026-12-08); hard limits |
+| [BoligPortal](#denmark-dk) | dk | homes to rent (listings service: its map API, a box, then details); a box link | in use (listings 0.12.0, 2026-12-08); the site's pages refused plain requests (403) | terms forbid automated use without consent; Andrew's rule on blocks (2026-12-08); hard limits |
 | [SSB table 06944, median household income](#norway-no) | no | neighbourhood measure: income after tax of the middle household, per delområde (one indicator) | in use (2026-12-08) | CC BY 4.0; yes |
 | [Levekårssoner; SSB table 14737](#norway-no) | no | index candidates | not used: the zones cover 66 kommuner so far (look again in 2027 or 2028); 14737 is a modelled dwelling price | levekårssoner: none stated; SSB: CC BY 4.0 |
 | [Kartverket grunnkretser](#norway-no) | no | zone shapes (joined into delområder) | in use (2026-12-08) | CC BY 4.0; yes |
@@ -148,8 +152,8 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 | [BeST Address (BOSA)](#belgium-be) | be | address points, postcode points, the held-out answer key | in use (2026-12-08) | "Creative Commons 4.0 Attribution"; yes |
 | [GTFS.be national feed](#belgium-be) | be | public transport: SNCB/NMBS, De Lijn, TEC, STIB in one feed | in use (2026-12-08) | its own licence: any use, journey planning included; not for a database competing with the publisher's |
 | [Immoweb](#belgium-be) | be | homes: links that carry the drawn area | link in use (2026-12-08); listings on our map not built | terms not read |
-| [ABS Census 2021 DataPack, SA1](#australia-au) | au | our "Economic hardship" index, income and employment, per SA1 | in use (2026-12-08) | CC BY 4.0; yes |
-| [SEIFA 2021, ABS](#australia-au) | au | the Index of Education and Occupation as the education indicator; IRSAD's score to validate our index (Spearman 0.90) | in use in part (2026-12-08): IRSD, IRSAD and IER rejected (disability, one-parent families, separated or divorced, lone-person households and poor English inside single scores) | CC BY 4.0; yes |
+| [ABS Census 2021 DataPack, SA1](#australia-au) | au | income and employment per SA1 (until 2026-12-08 also our own "Economic hardship" index, now replaced) | in use (2026-12-08) | CC BY 4.0; yes |
+| [SEIFA 2021, ABS](#australia-au) | au | the IRSD as the neighbourhood measure (`overall`, with a caution: disability, one-parent families, separation and divorce, poor English); the IEO as `education`. IRSAD and IER not used (they add little) | in use (2026-12-08; the IRSD since Andrew's rule that day) | CC BY 4.0; yes |
 | [ASGS Edition 3 SA1 boundaries, ABS](#australia-au) | au | zone shapes | in use (2026-12-08) | CC BY 4.0; yes |
 | [G-NAF, Geoscape Australia](#australia-au) | au | address points, postcode points, the held-out answer key | in use (2026-12-08) | Open G-NAF End User Licence Agreement (CC BY 4.0 terms plus a restriction on compiling mailing lists); yes |
 | [Australia's state GTFS feeds](#australia-au) | au | public transport: a feed per state or operator, each read on its own clock | in use (2026-12-08); Hobart's file has expired and Canberra's buses need a key | "Creative Commons Attribution" (New South Wales), CC BY 4.0 (Victoria, Queensland, Canberra light rail); the rest not stated or not read |
@@ -193,8 +197,8 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 | [PID; IDS JMK; IDZK; Olomouc and Plzeň](#czechia-cz) | cz | public transport: the integrated systems left out of the bus register's file | in use (2026-12-08) | PID "CC BY", no version; IDS JMK CC BY (data.brno.cz); IDZK, Olomouc, Plzeň: not stated |
 | [Sreality.cz](#czechia-cz) | cz | homes to rent and to buy (listings service), and box links | in use (listings 0.10.0) | terms not read; the rung 2 decision |
 | [Bezrealitky.cz; Reality.iDNES.cz](#czechia-cz) | cz | homes | not used: no box or drawn area found in their searches | not read |
-| [Statistics Canada Census Profile 2021, dissemination areas](#ontario-ca-on) | ca-on | our "Economic hardship" index, income, education and employment, per dissemination area | in use (2026-12-08) | Statistics Canada Open Licence; credited as it asks |
-| [Canadian Index of Multiple Deprivation 2021](#ontario-ca-on) | ca-on | index candidate; zone shapes (the dissemination area polygons in its geodatabase); a check on ours (Spearman 0.75 against situational vulnerability, 0.32 against economic dependency) | rejected as the measure: no overall score, and protected characteristics inside each of its four dimensions; in use for the shapes | Open Government Licence – Canada; credited |
+| [Statistics Canada Census Profile 2021, dissemination areas](#ontario-ca-on) | ca-on | income, education and employment per dissemination area (until 2026-12-08 also our own "Economic hardship" index, now replaced) | in use (2026-12-08) | Statistics Canada Open Licence; credited as it asks |
+| [Canadian Index of Multiple Deprivation 2021](#ontario-ca-on) | ca-on (every province) | the neighbourhood measure: its four dimensions from the province's regional layer, ranked within the province, each with a caution; and the zone shapes | in use (2026-12-08, Andrew's rule: use the published index) | Open Government Licence – Canada (the file); the publication page says Statistics Canada Open Licence; credited |
 | [Statistics Canada 2021 boundary file (`lda_000b21a_e.zip`)](#ontario-ca-on) | ca-on | zone shapes | blocked: 403 with a browser check; its ArcGIS layer timed out | not read |
 | [National Address Register (Statistics Canada)](#ontario-ca-on) | ca-on | address points, postal code points, the held-out answer key | in use (2026-12-08) | Statistics Canada Open Licence (and the Open Government Licence – Yukon for Yukon's rows); credited as it asks |
 | [GeoNames postal codes, `CA_full.csv.zip`](#ontario-ca-on) | ca-on | postal code points the register has no address for (18,538 of 299,797) | in use (2026-12-08) | CC BY 4.0; yes, credited |
@@ -1554,13 +1558,15 @@ The Republic, in a box that is the whole island (`[-10.7, 51.3, -5.3, 55.5]`), b
 commute across the border: roads, places, walkability and the map cover Northern Ireland too,
 the neighbourhood measure covers the Republic only (`pipeline/hah/regions/ie.py`).
 
-**CSO Census 2022 Small Area Population Statistics (SAPS): adopted, for an index of our own.**
+**CSO Census 2022 Small Area Population Statistics (SAPS): adopted; since 2026-12-08 for
+education and employment only.** (What follows is the first build's own index, retired the same
+day for Pobal's: below.)
 Central Statistics Office
 (`https://www.cso.ie/en/census/census2022/census2022smallareapopulationstatistics/`). One file,
 `https://www.cso.ie/en/media/csoie/census/census2022/SAPS_2022_Small_Area_UR_171024.csv`
 (39.6 MB, 795 columns of counts, 18,919 Small Areas and a national row). Licence: CC BY 4.0 as
 data.gov.ie lists the CSO's datasets; the CSO's own copyright page returned 404 on the day, so
-its wording is unread. homearea.info's "Economic hardship" index (`zones/ie.py`) is five rates,
+its wording is unread. homearea.info's former "Economic hardship" index was five rates,
 standardised and weighted equally: unemployment (theme 8), adults whose education stopped at
 lower secondary or before and adults without a degree (theme 10), semi-skilled and unskilled
 social class (theme 9), households renting from a local authority (theme 6). A rate needs 20 in
@@ -1574,18 +1580,43 @@ and health. Tried and dropped: households without a car (rank correlation with P
 residents' age) and persons per room (follows household size; 0.07). SAPS has no income, and
 recorded crime is by Garda station, so there is no income or crime indicator.
 
-**Pobal HP Deprivation Index 2022: not published; fetched once to validate ours.** The index
-people know (Pobal; Trutz Haase and Jonathan Pratschke). Small Area scores are on Pobal's public
-ArcGIS layer
-(`https://services8.arcgis.com/AF8wcIoCeDo33LsM/arcgis/rest/services/PobalHPDeprivationIndexSmallArea2022/FeatureServer/84`,
-18,919 rows, no token) with no licence statement on the layer or its item; the files Pobal marks
-CC BY 4.0 (`https://datadownload-pobal.hub.arcgis.com`, and the data.gov.ie record) stop at
-Electoral Division, which is too coarse. One combined score only, and the age dependency ratio
-(age) and the lone-parent ratio (family status) are among its ingredients, which can't be taken
-out of a combined figure. So we publish our own index, never called the "Pobal HP index".
-**Spearman rank correlation of ours with Pobal's score over the 18,899 scored Small Areas:
-0.916** (education alone 0.893, unemployment alone 0.736; with "no car" as a sixth measure it
-fell to 0.873). Pobal's scores are not in the cache, the build or the module.
+**Pobal HP Deprivation Index 2022: adopted as the measure (2026-12-08, Andrew's rule).** The
+index people know (Pobal; Trutz Haase and Jonathan Pratschke). Until that afternoon it was only
+fetched to validate our own index (Spearman 0.916); then Andrew: "if there's a public
+deprivation index dataset which can be used, we should use it. It's not our decision to make
+re. what characteristics are acceptable to include". **Where:** Pobal serves the Small Area
+scores only in its own public ArcGIS layer, item `9e0e876cb65d420b91ef60aa07669e33` (owner
+PobalMaps, public, no token;
+`https://services8.arcgis.com/AF8wcIoCeDo33LsM/arcgis/rest/services/PobalHPDeprivationIndexSmallArea2022/FeatureServer/84`).
+The build reads it through Pobal's open-data hub's CSV export,
+`https://datadownload-pobal.hub.arcgis.com/api/download/v1/items/9e0e876cb65d420b91ef60aa07669e33/csv?layers=84`
+(redirects to a hub.arcgis.com export; 3.76 MB, 18,919 rows; cached as
+`ie/pobal-hp-2022-small-areas.csv`). The hub's catalogue doesn't list the item: its 18 items stop
+at Electoral Division, County, LDC and SICAP lot. **Terms (checked 2026-12-08):** the Small Area
+item states none (`licenseInfo`, `accessInformation` and `description` are empty; the hub's API
+says `license: none`). Pobal's ED item for 2022 says "licensed under a Creative Commons
+Attribution 4.0 International license (CC-BY 4.0), except where otherwise stated", and
+data.gov.ie lists the ED dataset as CC BY 4.0. A February 2024 INOU bulletin quoting Pobal's
+launch says "at Small Area level on license with authors". pobal.ie timed out on the day (read
+through archive.org); haase.ie did not answer. **Used as a publicly served file, credited to
+Pobal with the authors named: Andrew to confirm, or to ask Pobal (pobalmaps@pobal.ie).**
+**Fields:** `small_area_id` (equals `SA_PUB2022` and SAPS's `GEOGID` for all 18,919),
+`pobal_hp_index_2022` (the relative score: mean about 0, -56.14 to 29.37; higher is more
+affluent), `pobal_hp_description_2022` (Pobal's bands: under -30 extremely disadvantaged, then
+very disadvantaged, disadvantaged, marginally below and above average, affluent, very affluent,
+over 30 extremely affluent; no Small Area is extremely affluent in 2022), population, and seven
+of the ten ingredients. **Ingredients** (Pobal's 2022 briefing, table 1): ten Census measures in
+three dimensions (demographic vitality, social class composition, labour market situation): age
+dependency, population change, low education, high education, professional and managerial,
+persons per room, lone parents, low-skilled, male unemployment, female unemployment. Age
+dependency (age) and lone parents (family status) are protected characteristics, so the filter
+carries a caution: "This score counts lone parents and the share of children and older people
+among its measures. Use it to understand an area, not to rule people out." **How it is used:**
+`zones/ie.py`; the score is ranked into tenths among the Small Areas (10 the most affluent),
+`overall` "Deprivation", featured; every Small Area has one (18,919). **Validation:** Spearman of
+Pobal's score with our old own index 0.916 (18,899), with the SAPS education indicator 0.893
+(18,887), with the unemployment indicator 0.736 (18,906). Our own index is retired; `education`
+and `employment` stay as plain Census figures.
 
 **Small Area boundaries 2022: Tailte Éireann, adopted.** "CSO Small Areas - National Statistical
 Boundaries - 2022 - Generalised 20m", ArcGIS item `9472cff586d74f2ba3c240d4344c5720`:
@@ -1635,23 +1666,44 @@ Ireland's eleven districts. So a place in the north shows no county and has "Nor
 Tuaisceart Éireann" among its names; "Northern Ireland" is also one of the region's country
 names. Road profile `ie` (km/h; the 60 km/h rural local limit of February 2025 is `ie:local`).
 
-**Homes: none yet; the region shows the apology.** The ladder, as tried on 2026-12-08:
+**Homes: Daft, then PropertyPal, in the listings service (listings 0.12.0, 2026-12-08).** Andrew's
+rule, the same day: getting round a block on a portal "is always a 'yes' from me, as long as
+we're not doing anything which could harm the underlying service, and as long as we ensure we
+strictly self-impose reasonable, low volume rate limits against those underlying services, so even
+if our site gets attacked/spammed by someone malicious, we aren't handing on any high volume
+scraping/spammy traffic to any underlying data source." The ladder:
 - **1 API:** none open to us. Daft's documented API (`https://api.daft.ie/doc/v3/`) gives keys
   to advertisers through an account manager, and filters by named areas and counties only.
-- **2 Scraped:** not built. Daft.ie, Rent.ie and Property.ie (one owner) answered a plain request
-  with 403 ("Security Check"), MyHome.ie with 403 ("Service unavailable"); we stopped at each
-  first refusal. **What would unlock it:** Daft's own gateway (`gateway.daft.ie`, POST
-  `/api/v2/ads/listings`, headers `brand: daft`, `platform: web`) takes a box (`geoFilter`
-  `MAP_SEARCH`: top, left, right, bottom) or a point and radius, according to two public clients
-  on GitHub (`AnthonyBloomer/daftlistings`, `lortonx/daft-adverts-mcp`). Not called by us. A box
-  with our own point-in-polygon filter would do, through the listings service's transports with
-  an Irish proxy, as for Funda. Getting round a block needs Andrew's explicit yes: not yet asked.
+- **2 Scraped: Daft's app gateway, in use** (`listings/hah_listings/adapters/daft.py`).
+  `POST https://gateway.daft.ie/old/v1/listings` with the Android app's headers (`brand: daft`,
+  `platform: android`, `version: 9.8.1`), curl_cffi as Chrome: **200 from the Mac with no proxy**
+  (2026-12-08), and 200 through ProxyEmpire with an Irish IP. The website's own endpoint
+  (`/api/v2/ads/listings`, `platform: web`) and its pages answered 403 (Cloudflare "Service
+  Unavailable"). The box form (`geoFilter.geoSearchType: MAP_SEARCH`) is ignored by this endpoint
+  (it answered all 3,293 rentals in Ireland), so the cell is asked as `POINT_AND_RADIUS` (`rad` in
+  metres: 1,000 round central Dublin gave 120 rentals) sorted by `distance`, and homes outside the
+  ring are dropped. A page holds at most 50 (asking 100 gave 50); a home is about 40 kB (photos in
+  nine sizes), so a page is about 2 MB. Live probe, the cell -6.30 to -6.25, 53.30 to 53.35
+  (central Dublin): **for sale 624 in the circle, 25 of the first 49 inside the cell (date order);
+  to rent 569 in the circle, 44 of the first 50, all inside the cell (distance order)**. A
+  dense Dublin cell is `truncated` at 100 homes. Fields: price text ("€2,000 per month", "From
+  €2,395 per month" for a block let by a Private Rental Sector landlord, whose units give the
+  range), bedrooms, bathrooms, type, floor area, BER, date listed, photo on `media.daft.ie`.
+  Rent.ie and Property.ie (Daft's owner) and MyHome.ie were not needed.
+  **PropertyPal** (see Northern Ireland) is the second source: it lists the Republic too, and a
+  lookup goes to it when Daft is paused or its budget is spent.
+- **Limits (both sources, hard, across all visitors):** Daft `budget_daft` 150 lookups a day, at
+  most 2 requests each (`daft_max_pages`), so at most 300 requests a day; `pace_daft_s` 4 s
+  (jittered) between lookups and between a lookup's pages, so about 15 a minute at the very most.
+  Answers are cached 12 h (a day's budget covers 150 cells per channel). A spent budget or a
+  refusal (breaker: 1 h, 6 h, 24 h) is the service's usual "can't fetch homes right now".
+  Transports: direct, then ProxyEmpire (Irish IP; `transports_daft`). Firecrawl can't send a POST.
 - **3 Area links:** none found. No URL form on Daft or MyHome is known to carry a drawn shape
-  (Daft's API types have only its own stored shape ids); neither site could be loaded to check.
-- **4 Apology:** what the region ships with, and with no links under it: Daft's known URLs take
-  its own area slugs, not coordinates, and no radius or box link could be verified. Someone
-  opening a Daft map search in a real browser and copying the address bar would settle rungs 3
-  and 4. PropertyPal lists the Republic too (coverage not measured): see Northern Ireland.
+  (Daft's API types have only its own stored shape ids). PropertyPal's map link takes a centre
+  and zoom (see Northern Ireland), and covers the Republic.
+- **4 Apology:** the fallback when both sources are down. Daft's known URLs take its own area
+  slugs, not coordinates. Terms: Daft's robots.txt on the gateway is a 404; the site's own was
+  behind the same check.
 
 ### Northern Ireland (`nir`)
 
@@ -1734,24 +1786,42 @@ no level 7 area in the extract, show nothing after the name. The box's north-eas
 corner holds the tip of Kintyre, which the extract doesn't cover: it is blank. Road profile
 `gb` (mph; 30, 60, 70).
 
-**Homes: none yet; the region shows the apology.** The ladder, as tried on 2026-12-08:
+**Homes: PropertyPal in the listings service (listings 0.12.0, 2026-12-08)**, under Andrew's rule
+of the same day on getting round blocks (quoted under Ireland). The ladder:
 - **1 API:** none found. Daft's partner API has a `ni` country value, but its keys are for
   advertisers.
-- **2 Scraped:** not built. PropertyPal is the one portal with real stock here; it and
-  PropertyNews answered a plain request with a Cloudflare challenge (403), and we stopped.
-  PropertyPal's `llms.txt` asks agents not to use its map endpoints or internal APIs, or to
-  build a property database. Getting round a block needs Andrew's explicit yes: not yet asked.
-- **3 Area links:** none usable. Rightmove and OnTheMarket take Great Britain's drawn-area links
-  and answer 200, but list almost nothing: for Greater Belfast (about 600,000 people) 5 and 2
-  homes for sale, 2 and 3 to rent. Zoopla's link answered 403 to a plain request and was not
-  retried: untested in a browser.
-- **4 Apology:** what the region ships with, and with no links under it. **What would unlock
-  a link:** PropertyPal documents a place-name search in its `llms.txt`,
-  `https://www.propertypal.com/search?pt=residential&st=sale|rent&q=<town>&min=&max=&minbeds=&maxbeds=`
-  (never loaded here). It takes a place name, not coordinates, so `roughLink` would need a
-  `{place}` value (the nearest town to the middle of the area). Two things to try by hand in a
-  browser: whether Zoopla's polygon link shows Northern Ireland homes, and how PropertyPal's
-  draw tool writes a shape into its URL.
+- **2 Scraped: PropertyPal's map API, in use** (`listings/hah_listings/adapters/propertypal.py`).
+  The site's pages and static files answer a Cloudflare challenge (403) to curl_cffi as Safari or
+  Chrome; through ProxyEmpire with a UK IP they answered 200, which is how its JavaScript was read.
+  The map asks `GET https://web.p.propertypal.app/v4/search-map/properties?category=residential
+  &saleType=sale|rent&currency=GBP&q=&format=geoJson&north=&south=&east=&west=&zoom=18` (the site
+  reaches it as `/_wapi/…`) with a header `X-API-Signature`, the HMAC-SHA256 of the whole URL keyed
+  with the `integrityKey` in its `_app` bundle (a constant every browser receives; if it changes,
+  answers turn 401, the breaker pauses the source, and `HAH_LISTINGS_PROPERTYPAL_KEY` takes the
+  new one). **This API answered 200 from the Mac with no proxy**, and through ProxyEmpire (UK IP;
+  one SSL error from the proxy first). Each marker is a point with its homes; at zoom 18 a cell's
+  homes are almost all apart (a few "2 properties" clusters are counted as `truncated`). Homes with
+  no point of their own are stacked at the town's middle (central Belfast held homes from BT3, BT5
+  and BT8): **a marker whose homes are in different postcode districts is left out**. Live probe,
+  the cell -5.95 to -5.90, 54.55 to 54.60 (central Belfast): **for sale 221 homes, to rent 222**
+  (one request each, about 900 kB). Fields: price with its currency and how often a rent is paid,
+  bedrooms (from "2 Bed Ground Floor Apartment"), bathrooms, style (type), date listed, status
+  (sale agreed and let agreed are left out), photo on `media.propertypal.com`. No floor area.
+  PropertyPal's `llms.txt` asks agents not to use its map endpoints or internal APIs, or to build
+  a property database: we ask one cell at a time, on a visitor's request, under the limits below,
+  and keep nothing beyond the 7-day cache. PropertyNews was not needed.
+- **Limits (hard, across all visitors):** `budget_propertypal` 150 lookups a day, one request
+  each (150 requests a day at most); `pace_propertypal_s` 4 s (jittered) between lookups, about
+  15 a minute at the very most; answers cached 12 h. A spent budget or a refusal is the usual
+  "can't fetch homes right now". Transports: direct, then ProxyEmpire (UK IP;
+  `transports_propertypal`).
+- **3 Area links:** none that carry a drawn shape. PropertyPal's draw tool posts the shape to
+  `/search-map/polygons` and gets stored polygon ids back, so a shape can't be written into a
+  link by us. **Its map takes a centre and zoom:** `https://www.propertypal.com/map/property-for-sale/northern-ireland?region={lat},{lng},{zoom}`
+  (and `/map/property-to-rent/…`), read by its map page (`region` split into lat, lng, zoom: seen
+  in `pages/map-*.js`); the page loaded 200 through a UK proxy (its map is drawn in the browser).
+  Rightmove and OnTheMarket take Great Britain's drawn-area links but list almost nothing here.
+- **4 Apology:** the fallback when PropertyPal is down, with the map link above.
 
 ### Norway (`no`)
 
@@ -2049,8 +2119,9 @@ per state; the owner's rule is whole countries, so it is one. The north edge is 
 10°S, because thirteen inhabited SA1s in the Torres Strait lie north of 10°S (Boigu, Saibai, the
 Murray Islands). Lord Howe, Norfolk, Christmas and the Cocos Islands are outside.
 
-**Census 2021 General Community Profile DataPack, SA1: adopted, as our own "Economic hardship"
-index (`overall`), with `income` and `employment` beside it.** Australian Bureau of Statistics:
+**Census 2021 General Community Profile DataPack, SA1: adopted; since 2026-12-08 for `income`
+(G02) and `employment` (G43) only.** (What follows is the first build's own "Economic hardship"
+index, retired the same day for SEIFA's IRSD: below.) Australian Bureau of Statistics:
 `https://www.abs.gov.au/census/find-census-data/datapacks/download/2021_GCP_SA1_for_AUS_short-header.zip`
 (382 MB; 119 CSVs, 2.35 GB unzipped). Licence: CC BY 4.0, from the licence readme inside the zip.
 Tables G01, G02, G33, G34 and G43 are read. Six measures, none a protected characteristic:
@@ -2076,23 +2147,34 @@ correlation was 0.87). **What the index can't avoid:** household income and leav
 both follow age, and "under $650 a week" is not adjusted for household size (there is no
 equivalised income at SA1), so it picks up single pensioners. Few cars pulls the inner cities'
 figure down. Rent or mortgage stress and internet access are not in the 2021 SA1 DataPack, and
-no national small-area crime or health figures exist (crime is per state police force). The
-index is ours: it is never called SEIFA, IRSAD or IRSD.
+no national small-area crime or health figures exist (crime is per state police force).
 
-**SEIFA 2021 at SA1: the broad indexes rejected; the Index of Education and Occupation adopted
-as `education`.** Australian Bureau of Statistics, Socio-Economic Indexes for Areas 2021
+**SEIFA 2021 at SA1: the IRSD adopted as the measure (2026-12-08, Andrew's rule), the Index of
+Education and Occupation as `education`; IRSAD and IER not used.** Australian Bureau of Statistics, Socio-Economic Indexes for Areas 2021
 (released 27 April 2023): one workbook, `Statistical Area Level 1, Indexes, SEIFA 2021.xlsx`
 (24 MB; the URL is in `zones/au.py`). Licence: CC BY 4.0, as the ABS's copyright page states for
-its website. 59,421 SA1s have at least one score (a median of 409 people each). **Why the broad
-indexes are not used:** each is a single principal-component score, so an ingredient can't be
-taken out of it, and the ABS's methodology page lists protected characteristics among them.
-IRSD has disability under 70, one-parent families, separated or divorced and poor English;
-IRSAD the first three of those; IER lone-person households and one-parent families. The Index
-of Education and Occupation (IEO) has none: schooling, qualifications, the skill level of
-occupations and unemployment. Its national deciles are kept as published (59,284 SA1s); decile
-1 is the most disadvantaged, which is the way round this project uses (checked in the
-workbook). IRSAD's score is read only to validate our index, and the workbook's list of scored
-SA1s gives the ABS's exclusions. SEIFA 2026 is not out.
+its website. 59,421 SA1s have at least one score (a median of 409 people each). **Until the
+afternoon of 2026-12-08 the broad indexes were rejected** because each single score has
+protected characteristics among its ingredients; then Andrew: "if there's a public deprivation
+index dataset which can be used, we should use it. It's not our decision to make re. what
+characteristics are acceptable to include". **Ingredients** (ABS technical paper 2021,
+"Construction of the indexes", checked 2026-12-08): the IRSD's 15 variables are INC_LOW,
+CHILDJOBLESS, NOYR12ORHIGHER, LOWRENT, UNEMPLOYED, OCC_LABOUR, DISABILITYU70, ONEPARENT,
+OVERCROWD, OCC_DRIVERS, SEPDIVORCED, NOEDU, OCC_SERVICE_L, NOCAR, ENGLISHPOOR. Protected among
+them: DISABILITYU70 (people under 70 who need assistance with core activities), ONEPARENT,
+SEPDIVORCED and ENGLISHPOOR. IRSAD (23 variables) has the first three of those; IER (14) has
+ONEPARENT and LONE (lone-person households); the IEO (8) has none. **How it is used**
+(`zones/au.py`): `overall` "Socio-economic disadvantage" is the IRSD's national decile as
+published (59,280 SA1s, 59,268 in the states and mainland territories; decile 1 the most
+disadvantaged, this project's way round), featured, with the caution "This score counts
+disability, one-parent families, separation and divorce, and poor English among its measures.
+Use it to understand an area, not to rule people out." `education` is the IEO's decile as
+published (59,397 zones have it). A zone is any SA1 the ABS scored (59,408). **Validation**
+(Spearman of the IRSD score, 2026-12-08): with our old own index 0.89 (59,234), median household
+income 0.83 (59,280), the unemployment rate -0.57 (59,230), IEO 0.79, IRSAD 0.94, IER 0.79.
+**IRSAD not used:** it ranks within 0.94 of the IRSD and adds only the advantaged end, which
+income and the IEO already show. **IER not used:** income, rent, tenure and household type,
+0.78 with median household income, which is here as a plain figure. SEIFA 2026 is not out.
 
 **Boundaries: ASGS Edition 3 (2021) SA1s, adopted.** Australian Bureau of Statistics,
 `SA1_2021_AUST_SHP_GDA2020.zip` (100.6 MB; the URL is in `zones/au.py`). CC BY 4.0. 61,845
@@ -3105,8 +3187,9 @@ spelling (`locale="en-GB"`: neighbourhood, centre). In the app a clock on Canadi
 Canadian province first, and Ontario's row carries Canada's flag. The overview map has no shape
 for provinces yet (a later job, with Quebec).
 
-**Census Profile, 2021 Census, dissemination areas: adopted, as our own "Economic hardship"
-index (`overall`), with `income`, `education` and `employment` beside it.** Statistics Canada,
+**Census Profile, 2021 Census, dissemination areas: adopted; since 2026-12-08 for `income`,
+`education` and `employment` only** (DAs with 100 people or more). (What follows is the first
+build's own "Economic hardship" index, retired the same day for the CIMD: below.) Statistics Canada,
 through the Census Profile web service, no key:
 `https://api.statcan.gc.ca/census-recensement/profile/sdmx/rest/data/STC_CP,DF_DA/A5..1.<ids>.1`
 with `Accept: text/csv`. Licence: Statistics Canada Open Licence (read at
@@ -3148,28 +3231,50 @@ rough. Student streets rank as high hardship (by the University of Waterloo: ove
 1, education 10), as in every other region. No national small-area crime or health figures
 exist (crime is per police service). The index is ours: it is never called the CIMD.
 
-**Canadian Index of Multiple Deprivation 2021 (CIMD): rejected as the measure; used for its
-boundaries and as a check.** Statistics Canada, catalogue 45-20-0001, one file geodatabase
-(176 MB):
+**Canadian Index of Multiple Deprivation 2021 (CIMD): adopted as the measure (2026-12-08,
+Andrew's rule), and for its boundaries.** Statistics Canada, catalogue 45-20-0001, one file
+geodatabase (176 MB):
 `https://ftp.maps.canada.ca/pub/statcan_statcan/Economic-indicators_Indicateur-economique/multiple_deprivation/2021/multiple_deprivation_2021.gdb.zip`.
-Licence: Open Government Licence – Canada. **Why it is not used:** it has no overall score, and
-each of its four dimensions is a single principal-component score with protected characteristics
-inside it that can't be taken out: residential instability (married or common-law, living
-alone), economic dependency (aged 65 and over, the dependency ratio), ethno-cultural composition
-(foreign-born, visible minority, language, recent immigrants) and situational vulnerability
-(Indigenous identity, single-parent families). **Validation** of our index against its national
-scores (Spearman, the 19,732 Ontario DAs with both, our score turned round because the CIMD's
-rise with deprivation):
+Licence: the federal geospatial platform's record gives the Open Government Licence – Canada;
+the publication page (user guide, `https://www150.statcan.gc.ca/n1/pub/45-20-0001/452000012023002-eng.htm`,
+read 2026-12-08) says "Use of this publication is governed by the Statistics Canada Open Licence
+Agreement". Both allow reuse with credit; credited as the OGL asks ("Contains information
+licensed under the Open Government Licence – Canada"). **Until the afternoon of 2026-12-08 it was
+rejected** (no overall score, and protected characteristics inside each dimension); then Andrew:
+"if there's a public deprivation index dataset which can be used, we should use it". **What it
+is:** four dimensions, each one principal-component score per DA, published as scores and
+quintiles (1 the least deprived, 5 the most; a higher score is more deprived), and no overall
+score (the guide says users "may" sum the quintiles themselves: we don't). A national layer
+(`multiple_deprivation_can_DA`) and regional ones computed separately: `_qc_`, `_on_`, `_bc_`,
+`_atl_` (the four Atlantic provinces), `_prairies_` (Manitoba, Saskatchewan, Alberta); no
+territory. **Ingredients** (the user guide's national model; which load on each dimension varies
+by region): residential instability (apartments, living alone, owned dwellings reversed, movers
+in five years, married or common-law reversed, median household income reversed); economic
+dependency (participation rate reversed, aged 65 and over, employment rate reversed, the
+dependency ratio, government transfers); ethno-cultural composition (foreign-born, visible
+minority, no knowledge of English or French, persons per room, recent immigrants); situational
+vulnerability (Indigenous identity, homes needing major repairs, aged 25 to 64 without a high
+school diploma, single-parent families, median dwelling value reversed). **How it is used**
+(`zones/ca.py`): each dimension's score from the **province's regional layer**, ranked among the
+province's DAs into tenths (10 the least deprived), as four indicators: `vulnerability`
+(featured), `dependency`, `instability`, `ethnocultural`, each with a caution naming its
+protected ingredients (Indigenous identity and single-parent families; age; living alone and
+marital status; immigration, birthplace, visible minorities and language). Ontario: 20,159 DAs
+have the CIMD; 20,177 zones in all with the Census figures. **Validation** (Ontario's layer,
+Spearman, 2026-12-08), each dimension's score with median after-tax household income and with
+our old own index (turned round):
 
-| Against the CIMD's | Our index | Each measure alone |
-|---|---|---|
-| Situational vulnerability | 0.75 | no certificate 0.73, income 0.64, major repairs 0.55, low income 0.54, core housing need 0.37, unemployment 0.31 |
-| Economic dependency | 0.32 | income 0.39, low income 0.27, no certificate 0.25, unemployment 0.18, core housing need 0.13, major repairs 0.10 |
+| Dimension | With income | With the old own index | With its own quintile |
+|---|---|---|---|
+| Situational vulnerability | -0.62 | 0.70 | 0.98 |
+| Residential instability | -0.73 | 0.65 | 0.98 |
+| Economic dependency | -0.35 | 0.28 | 0.98 |
+| Ethno-cultural composition | 0.16 | 0.10 | 0.98 |
 
-That is lower than the US index (0.85 against SVI theme 1) and Australia's (0.90 against
-IRSAD), and neither CIMD dimension is a like-for-like reference. The rest of situational
-vulnerability is what this index leaves out (Indigenous identity, single-parent families) and
-dwelling values; economic dependency is mostly age.
+Against the national layer the old own index got 0.75 (situational vulnerability) and 0.32
+(economic dependency) over 19,732 DAs. Ethno-cultural composition runs with income, not against
+it: it measures immigration and language, not hardship (Manitoulin's mean tenth is 9.4,
+Toronto's 3.1).
 
 **Boundaries: the 2021 cartographic dissemination areas as carried in the CIMD's geodatabase,
 adopted.** Layer `multiple_deprivation_can_DA`: the land-only DA polygons for the 55,726 DAs the
@@ -3305,6 +3410,144 @@ Quebec's own listings site, whose results page answered a plain request (its map
 probed). Quebec's rural default is 90 km/h, where the `ca` profile has 80. Ottawa-Gatineau
 straddles the two provinces: each needs the other's roads to serve its commuters.
 
+### Denmark (`dk`)
+
+The whole country with Bornholm and Christiansø, as a ring of the country plus 25 km
+(`[7.66, 54.3, 15.59, 58.02]`; `pipeline/hah/regions/dk.py`; pipeline built 2026-12-08, evening,
+not yet published). Greenland and the Faroes are not part of it. Research:
+`docs/research/2026-12-08-countries/dk.md`.
+
+**Datafordeleren: the key works.** Since DAWA closed (1 October 2026) the parish boundaries and
+the address register are only on Datafordeleren, behind a free account's API key
+(`DATAFORDELER_API_KEY`, in `~/Projects/beveradb/.envrc`; the pipeline reads it from the
+environment, adds it to the request only, and never writes it to the cache, a log or an error).
+Documentation: "Fildownload DAGI" and "Fildownload på Datafordeleren" (`confluence.sdfi.dk/x/r4BwCQ`,
+`/x/CVUPCQ`, now on `confluence.kds.dk`). The parameter is **`apikey`**, lower case:
+`https://api.datafordeler.dk/FileDownloads/GetAvailableFileDownloads?Register=DAGI&apikey=…`
+answered 200 (11,704 files listed, 17:27 UTC 2026-12-08), and
+`https://api.datafordeler.dk/FileDownloads/GetFile?Register=DAGI&LatestTotalForEntity=Sogneinddeling&type=current&format=gpkg&apikey=…`
+returned `DAGI_V4_Sogneinddeling_TotalDownload_gpkg_Current_285.zip` (22 MB; one GeoPackage of
+50 MB). DAGI's version 4 is the current model (version 1 stopped updating; the `_250000`-style
+generalised entities are empty stubs). Files are generated each Sunday night and kept seven days,
+so the `LatestTotalForEntity` form is used, not a file name. The service is slow (150 to 500
+kB/s).
+
+**Parishes: DAGI `Sogneinddeling`, adopted.** 2,094 current parishes (layer `sogneinddeling`,
+ETRS89 / UTM 32N, 3D multipolygons with a height of 0, dropped), columns `sognekode` (four
+digits, the join key) and `navn`. Licence CC BY 4.0, from Datafordeler's terms for DMI/KDS
+geographic data (`https://datafordeler.dk/vejledning/brugervilkaar/dmikg-geografiske-data/`):
+"CC BY 4.0 licens gælder for frie geografiske data … Du skal kreditere Danmarks Meteorologiske
+Institut, Kort og Grunddata på et passende sted". **Merged parishes:** StatBank's 2025 figures
+still count 14 parishes that DAGI has since merged into 6 (9360 Skellerup-Ellinge, 9361
+Fuglse-Krønge-Torslunde, 9362 Hjerk-Harre, 9363 Holsted-Sankt Peders, 9364
+Houlbjerg-Granslev-Haurum, 9367 Nordrupøster-Farendløse); `zones/dk.py` adds the parts into the
+new parish by name (StatBank's Danish parish names from its table metadata). All 2,094 DAGI
+parishes get a figure.
+
+**The measure: our own index of unemployment and education, adopted (lead's rule: an own index
+of clean census measures when no published index exists).** Statistics Denmark's StatBank API,
+keyless, one GET each, codes not labels, church membership left out of the query so that StatBank
+sums it away (`FKMED` is religion and never reaches the pipeline):
+`https://api.statbank.dk/v1/data/KMSTA005/CSV?lang=en&valuePresentation=Code&SOGN=*&SOCIO=*&Tid=2025`
+(167 kB: people 15+ by socio-economic status, 1 January 2025) and
+`…/KMST007A/CSV?…&SOGN=*&UDDANNELSEF=*&Tid=2025` (414 kB: highest education completed, 1 October
+2025). Licence, read on `https://www.dst.dk/en/presse/kildeangivelse`: "can be used free of
+charge commercially as well as non-commercially. It is, however, required to indicate the
+source. This corresponds to the license known as Creative Commons, CC 4.0 BY"; credited as
+Statistics Denmark, own calculations. Three indicators: `employment` (unemployed ÷ employed plus
+unemployed: parish median 2.1%, range 0.7% to 6.8%), `education` (primary school only, median
+27%, and a higher education H40 to H80, median 28%, of those whose education is known;
+standardised and averaged) and `overall`, "Work and education", the two standardised and
+averaged with equal weights, ranked into tenths, 10 the best conditions. Small parishes (200 have
+under 200 adults; the smallest 22) have each rate pulled towards the national one by 100 people
+(unemployment) or 50 (education). **Not used:** "outside the labour force" (it measures age),
+ancestry (KMSTA001), age and sex (SOGN1, KM5, KMGALDER), church tables. **No income table exists
+below the 98 municipalities**, nor crime, health or housing: so it is not called deprivation.
+
+**Validation.** Nothing exists per parish to check against. Added up to the 98 municipalities
+(weighted by adults), the overall score correlates 0.76 (Spearman 0.84) with average disposable
+income (INDKP101, 2024) and −0.56 (−0.62) with the share in families at risk of poverty (IFOR12P,
+60% of median, 2024). Education alone: 0.73 with income, −0.22 with poverty; unemployment alone:
+0.34 with income, −0.69 with poverty. Across parishes the two domains hardly correlate (0.03):
+city parishes are highly educated with more unemployment, rural ones the reverse, so the overall
+mixes two different things, and each is offered as its own filter. Face check: the lowest are
+Gellerup (Aarhus), Vollsmose (Odense) and Tingbjerg (Copenhagen); the highest Rungsted,
+Søllerød, Virum and Risskov. Unemployment is counted on 1 January, so towns with seasonal work
+rank low on it (Skagen: 3.5%, bottom tenth).
+
+**Addresses: DAR (Danmarks Adresseregister), from Datafordeleren's file download.** CC BY 4.0,
+credit as above (`…/brugervilkaar/danmarks-adresseregister-dar/`). `pipeline/scripts/make_dar_csv.py`
+joins two V4 total downloads: `Husnummer` (470 MB zipped; `husnummertekst`,
+`adgangsadressebetegnelse` "Pragtstjernevej 2, Tørring, 7620 Lemvig", `status`, `adgangspunkt`)
+and `Adressepunkt` (324 MB; `id_lokalId`, `position` as WKT in UTM 32N). Status 2 and 3 kept
+(provisional, in force). Held out by postcode for the search answer key: 6760 Ribe and 7800
+Skive. OpenStreetMap carries the same addresses (2.6 million, copied daily from DAR by the
+`autoAWS` bot), so DAR adds an official answer key more than coverage. `Husnummer` also carries
+each address's DAGI parish (`sogneinddeling`), the fallback for parish shapes if DAGI's polygons
+ever go.
+
+**Postcodes:** four digits before the post town, each at the middle of its DAR addresses.
+GeoNames' `DK.zip` (1,159 rows) is the corpus's source of place names only.
+
+**Timetables: Rejseplanen's national feed, adopted.** `https://www.rejseplanen.info/labs/GTFS.zip`
+(53.4 MB, keyless, last modified 2026-11-30; the Mobility Database's `mdb-1292` is the same file).
+Licence now verified on Rejseplanen Labs' "Retningslinjer for Labs"
+(`labs.rejseplanen.dk/hc/da/articles/21553298043165`, read through Firecrawl past its Cloudflare
+check): "Adgang til Rejseplans data sker under Creative Commons BY 4.0 licens"; static data may be
+used commercially; "Use it – don't abuse it!": don't alter the data so it differs from the
+original or present it misleadingly. FlixBus has no Danish feed (`gtfs_generic_dk.zip` → 403).
+
+**Roads and places:** Geofabrik `europe/denmark` (499 MB). Profile `dk` (50 urban, 80 rural,
+130 motorway; `DK:urban`, `DK:rural`, `DK:motorway`, `DK:zone30/40`). Admin levels 2, 4 (5
+regioner), 7 (98 kommuner, shown after a place). Language `da` (already in `LANGUAGES`).
+
+**Homes: Boligsiden to buy and BoligPortal to rent, in the listings service (listings 0.12.0,
+2026-12-08)**, under Andrew's rule of the same day on getting round blocks (quoted under Ireland).
+The region names each source for one channel (`channels` in `listings/hah_listings/config.py`),
+so a lookup asks only the one for its channel. The ladder:
+- **1 API:** none open to us.
+- **2 Scraped, for sale: Boligsiden's search API, in use** (`adapters/boligsiden.py`).
+  `GET https://api.boligsiden.dk/search/cases?polygon=<lon,lat|…>&addressTypes=…&per_page=100&page=1`,
+  curl_cffi as Chrome: **200 from the Mac with no proxy**, and through ProxyEmpire (Danish IP). The
+  cell goes as a polygon (longitude first, `|`-joined, closed); `addressTypes`, `priceMin`/`priceMax`,
+  `numberOfRoomsMin`/`Max` and `areaMin`/`areaMax` each narrowed the answer (467 homes in a box of
+  inner Copenhagen; 214 with 4 rooms or more; 98 with 150 m² or more). `per_page=100` is honoured.
+  A home is about 35 kB (its building records and sale history). Live probe, the cell 12.55 to
+  12.60, 55.65 to 55.70 (inner Copenhagen): **100 homes on the first page, all inside, of more
+  than 200**; two pages a lookup at most, so a dense cell is `truncated` at 200. Rooms (værelser)
+  count the living room: bedrooms are rooms less one, and the bedroom filters go up as rooms.
+  Home pages: `https://www.boligsiden.dk/adresse/<slugAddress>` (200, canonical, through a Danish
+  IP). Terms: the API's robots.txt disallows everything; the website is behind Cloudflare's check.
+  Boliga (Cloudflare) was not needed.
+- **2 Scraped, to rent: BoligPortal's map API, in use** (`adapters/boligportal.py`). The site's
+  pages answer Cloudflare's block page (403) to plain requests (200 through a Danish IP); its
+  JSON endpoints answered **200 from the Mac with no proxy**: `POST https://www.boligportal.dk/api/search/map`
+  with `{"filter": {categories, min/max_monthly_rent, min_lat…max_lng}, "bbox": {…}}` gives every
+  home to let in the box as a point (543 in the cell above, 93 kB), and `POST /api/listings` with
+  up to 100 ids gives their details (rent a month, rooms, m², kind, the date it is free, students
+  only, parking, photo on `image-lambda.boligportal.dk`, the street when shown). Live probe, the
+  same cell: **200 homes placed** (the newest 200 of 543 inside: `truncated`), three requests.
+  BoligPortal's robots.txt says crawling "is not permitted without written permission" and its
+  terms forbid automated use without consent: recorded here for Andrew; the limits below keep it
+  to a trickle on visitors' requests. Findboliger.dk (town pages with coordinates) is the
+  fallback if BoligPortal turns us away for good.
+- **Limits (hard, across all visitors):** Boligsiden `budget_boligsiden` 150 lookups a day, at
+  most 2 requests each (300 a day); BoligPortal `budget_boligportal` 100 lookups a day, at most 3
+  requests each (the map, then up to 2 batches of 100 details: 300 a day). Both `pace_*_s` 4 s
+  (jittered) between lookups and between a lookup's requests, about 15 requests a minute at the
+  very most. Answers cached 12 h. A spent budget or a refusal is the usual "can't fetch homes
+  right now". Transports: direct, then ProxyEmpire with a Danish IP (`transports_boligsiden`,
+  `transports_boligportal`).
+- **3 Area links: Boligsiden's website takes the drawn area**, as its API does:
+  `https://www.boligsiden.dk/tilsalg?polygon=<lon,lat|lon,lat|…|first>` (`|` as `%7C`). Checked
+  2026-12-08 through a Danish IP: the page's title said "Se 467 boliger til salg", the API's count
+  for the same polygon. EDC's `https://www.edc.dk/soeg/?polygon=<lat,lon,lat,lon,…>` (latitude
+  first, ring left open) is read by its own JavaScript, its results unconfirmed. For rentals,
+  BoligPortal's map page carries a box: `https://www.boligportal.dk/lejeboliger/?min_lat=…&max_lat=…&min_lng=…&max_lng=…`
+  (the `current_url` its map API returns for the box; through a Danish IP the page said 335
+  results, the map API's count for the same box).
+- **4 Apology:** the fallback when a source is down, with the links above.
+
 ## Researched on 2026-12-08, not yet shipped
 
 The same session researched more countries than it shipped. Two were built and then held back;
@@ -3383,7 +3626,8 @@ Findboliger's pages for rentals (coordinates in the page, by town); BoligPortal,
 Boligzonen refused. EDC links carry a drawn area (`polygon=lat,lon,…`, read in its own JS; the
 result not confirmed in a browser). **Blocker: parish boundaries (and the address register)
 moved behind a free Datafordeler account and API key when DAWA closed on 2026-10-01. Everything
-else is ready: it needs the owner to create the account.**
+else is ready: it needs the owner to create the account.** (The account and key exist since
+2026-12-08 and the pipeline side is built: see "Denmark (`dk`)" above.)
 
 #### Germany (`de`)
 
@@ -3571,7 +3815,7 @@ read Portal Inmobiliario's and TocToc's map URLs in a browser, and find TocToc's
 | France | built | own index, 46,791 IRIS | Bien'ici adapter, deployed | disk for the roads build |
 | Spain | built | own index, 33,390 sections | Fotocasa area links | `hah validate` (shard sizes), search at 78% |
 | Canada beyond Ontario | not graded | own index per dissemination area | Redfin.ca (sale), Kijiji (rent, radius) | boundary file needs a manual download |
-| Denmark | medium | own, per parish, two ingredients | Boligsiden API (polygon), EDC area link | Datafordeler account and API key |
+| Denmark | medium | own, per parish, two ingredients | Boligsiden API (polygon) and BoligPortal map API, both in the listings service (0.12.0); Boligsiden's polygon link | Datafordeler account and API key |
 | Germany | medium-hard | none small-area (GISD, grid rent) | ImmoScout24 area link, unverified | owner's choice of measure; one browser check |
 | Hong Kong | medium | GHESI 2021, 2,252 areas | Centaline box search and link | none (Midland's token is the owner's call) |
 | Italy | medium to hard | own, two domains, sections merged | Subito; Immobiliare link unverified | no income; 500,000 sections to merge |
@@ -3614,6 +3858,29 @@ blocks or agreements signed for access.
 | Answer keys | Land Registry, OS Open Names, Code-Point (GB); NG911 points, ZCTA (US) | an address source that is not in the index; a national gazetteer | national |
 | Public transport | OVapi (nl), BODS + rail GTFS (gb), Mobility Database feeds + Flix (us) | a national GTFS; national rail; every agency's feed (Mobility Database, Transitland); TravelTime where they're thin | usually national |
 | Travel-time reference | TravelTime cache (GB, roads); TravelTime captures per region (public transport) | TravelTime (Andrew's agreement) | national |
+
+**Published indices and protected characteristics (Andrew, 2026-12-08).** "If there's a public
+deprivation index dataset which can be used, we should use it. It's not our decision to make re.
+what characteristics are acceptable to include or not, that's the responsibility of the
+governments or other organizations who produce those scores." Where a single published score
+counts a protected characteristic, the indicator carries a short `caution` (`Indicator.caution`
+in the zones module; `words.caution` in the manifest), shown as a quiet hint under the filter
+while it is in use. The audit of that day (ingredients checked against each publisher's
+technical report):
+
+| Region | Index | Caution on | Why |
+|---|---|---|---|
+| au | SEIFA 2021 IRSD | overall | disability (under 70, needing assistance), one-parent families, separated or divorced, poor English |
+| ie | Pobal HP 2022 | overall | lone parents; age dependency |
+| ca-on (every province) | CIMD 2021 | all four dimensions | Indigenous identity, single-parent families; age; living alone, marital status; immigration, birthplace, visible minority, language |
+| gb | IoD 2025, WIMD 2025, SIMD 2020v2 | overall, health, employment; education (England only) | disability benefits in Health and Employment in all three; England's adult skills count people who can't speak English well |
+| nir | NIMDM 2017 | overall, health, employment, education, living environment | long-term health problem or disability; incapacity benefits; special educational needs; disabled people in homes without adaptations |
+| nz | IMD23 | none | no domain names a protected characteristic in the brief report. Not verified: whether the Income domain's "main benefits" include Sole Parent Support or Supported Living Payment, and whether Employment's Jobseeker Support includes its Health Condition and Disability type (both likely) |
+| nl | Leefbaarometer 3.0 | none | 3.0 dropped migration background, age, benefits, household make-up and education. Borderline: social cohesion includes a life-stage mix (heterogeneity of household stages), not a share of any group |
+| se | SCB socio-economic index | none | low economic standard, pre-secondary education, unemployment |
+| US states, fi, is, cz, lu, es, fr, no, be | our own indices or single figures | none | built from measures with no protected characteristic |
+
+GB's and NIR's cautions appear at their next rebuild.
 
 ### Tier 1: global, works anywhere (start here)
 
@@ -3991,8 +4258,9 @@ What each region has today:
 | us-* | RentCast (last fallback) | Redfin, Realtor.com | none: Redfin drops a drawn shape from its URLs (re-tested 2026-12-06); Zillow showed a human check and Realtor.com a 429 to the automated browser | the fallback if the service fails, with Redfin box links (state page + `viewport=`; from each state's next build) |
 | nl | none open to us (2026-12-05) | Funda's web search with a Safari TLS fingerprint (`curl_cffi`), the polygon in `custom_area` (2026-12-06; Andrew approved), direct, else through ProxyEmpire (Dutch IPs), else Firecrawl; Pararius: Cloudflare challenge, not yet tried through them | **Funda** (`custom_area`, longitude first; tested 2026-12-06) | the fallback, if the service fails |
 | nz | none open to us: Trade Me's API needs approved credentials | homes.co.nz's gateway (listings 0.8.0) | none verified | the fallback if the service fails |
-| ie | none open to us: Daft's documented API gives keys to advertisers, and has no geographic filter beyond named areas (2026-12-08) | not built: Daft.ie, Rent.ie, Property.ie and MyHome.ie refused plain requests (403). The lead is Daft's gateway, which takes a box; it needs Andrew's yes to go round the block (not yet asked) | none found | **what the region ships with**, with no links: no radius or box link could be verified |
-| nir | none found | not built: PropertyPal (the one portal with real stock) and PropertyNews refused plain requests (403); needs Andrew's yes (not yet asked) | none usable: Rightmove and OnTheMarket take the Great Britain polygon links but list almost nothing here (Greater Belfast: 5 and 2 for sale); Zoopla refused a plain request | **what the region ships with**, with no links; PropertyPal's place-name search would need a `{place}` value in `roughLink` |
+| ie | none open to us: Daft's documented API gives keys to advertisers, and has no geographic filter beyond named areas (2026-12-08) | **Daft's app gateway** (point and radius round the cell, POST), then **PropertyPal's** map API (listings 0.12.0, 2026-12-08; Andrew's yes on blocks); direct, else ProxyEmpire (Irish or UK IP) | none that carry a shape; PropertyPal's map takes a centre and zoom (`region=lat,lng,zoom`) | the fallback if both sources are down |
+| nir | none found | **PropertyPal's map API** (the box, signed; listings 0.12.0, 2026-12-08; Andrew's yes on blocks); direct, else ProxyEmpire (UK IP) | none that carry a shape: PropertyPal stores a drawn shape server-side; its map takes a centre and zoom (`region=lat,lng,zoom`). Rightmove and OnTheMarket take the GB polygon links but list almost nothing here | the fallback if PropertyPal is down |
+| dk | none open to us | **Boligsiden's search API** for sale (the polygon) and **BoligPortal's map API** to rent (the box, then details; listings 0.12.0, 2026-12-08; Andrew's yes on blocks); direct, else ProxyEmpire (Danish IP) | **Boligsiden** (`tilsalg?polygon=`, longitude first, points joined with `%7C`; its count matched the API's, 2026-12-08); BoligPortal's box (`min_lat`…`max_lng`); EDC's polygon link unconfirmed | the fallback if a source is down |
 | no | none found: FINN's APIs are for agents and advertisers | not built: FINN.no's search answers plain requests with listings and coordinates (a later job) | **FINN.no** (`polylocation`, longitude first; a 300-point ring, 5,159 characters, came back whole; 2026-12-08) | no listings service to fail; FINN's radius and box links are verified, not set |
 | be | none found | not built: Immoweb's search JSON answers plain requests with the polygon (a later job); Zimmo: Cloudflare challenge | **Immoweb** (`geoSearchAreas`, encoded polyline, latitude first; a 401-point ring, 2,311 characters, came back whole; `minPrice`, `maxPrice`, `minBedroomCount` verified; 2026-12-08) | no listings service to fail; no rough links set |
 | au | none open to us: Domain's API needs an approved account (2026-12-08) | **view.com.au's own map search** by the drawn area's box, for renting and buying (listings 0.9.0; one request a lookup, the first 200 homes of a cell; rents per week). realestate.com.au and Domain refused plain requests (429; 403); needs Andrew's yes (not yet asked) | none found: no Australian portal link carries a drawn area (the two big portals could not be read) | the fallback if the service fails, with view.com.au box links for renting and buying (central Brisbane: 463 and 692 homes, all inside the box; 2026-12-08) |

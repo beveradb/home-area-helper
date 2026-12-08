@@ -1,4 +1,4 @@
-"""Australia: the region, its own index, G-NAF's CSV and the feeds. No network and no GDAL: every
+"""Australia: the region, SEIFA and the Census figures, G-NAF's CSV and the feeds. No network and no GDAL: every
 source is stubbed (CI has neither)."""
 
 import csv
@@ -103,40 +103,36 @@ def test_build_manifest(tmp_path):
     assert m["portals"] == [] and m["homeLinks"] == au.HOME_LINKS and m["listings"]["channels"] == ["rent", "buy"]
     inds = {i["id"]: i for i in m["zones"]["indicators"]}
     assert list(inds) == ["overall", "education", "income", "employment"]
-    assert inds["overall"]["label"] == "Economic hardship" and inds["overall"]["words"]["chip"] == "Hardship"
-    assert inds["overall"]["words"]["scale"] == ["Most hardship", "Least hardship"]
+    assert inds["overall"]["label"] == "Socio-economic disadvantage" and inds["overall"]["words"]["chip"] == "Disadvantage"
+    assert inds["overall"]["words"]["scale"] == ["Most disadvantaged", "Least disadvantaged"]
     assert inds["overall"]["words"]["levels"][1]["label"] == "Avoid the highest 30%"  # not "worst"
     assert inds["education"]["words"]["levels"][1]["label"] == "Avoid the worst 30%"
     assert [i for i, v in inds.items() if v["featured"]] == ["overall", "education", "income"]
+    # the IRSD's caution travels with it, and only with it
+    assert re.search(r"disability.*one-parent.*English", inds["overall"]["words"]["caution"])
+    assert [i for i, v in inds.items() if "caution" in v["words"]] == ["overall"]
     texts = " ".join(a["text"] for a in m["attribution"])
-    assert "G-NAF © Geoscape Australia" in texts and "Australian Bureau of Statistics" in texts and "doesn't endorse" in texts
+    assert "G-NAF © Geoscape Australia" in texts and "Index of Relative Socio-economic Disadvantage" in texts
+    assert "doesn't endorse" in texts and "homearea.info's own" not in texts.split("Income and employment")[0]
 
 
-def test_words_never_give_our_index_seifas_name_or_use_jargon():
+def test_words_name_the_published_index_and_use_no_jargon():
     overall = zones.INDICATORS[0]
-    for text in (overall.label, overall.source, overall.help, zones.DECILE_NOTE):
-        assert not re.search(r"SEIFA|IRSA?D|IER\b", text), text
+    assert "Index of Relative Socio-economic Disadvantage" in overall.source and "SEIFA" in overall.help
+    assert not re.search(r"homearea\.info|own index|hardship", overall.help + zones.DECILE_NOTE, re.I)
     for ind in zones.INDICATORS:
         assert not re.search(r"decile|quintile|percentile", ind.help, re.I), ind.id
+        assert ind.caution is None or (len(ind.caution) <= 200 and ind.caution.endswith("not to rule people out."))
 
 
-# ---- the index -------------------------------------------------------------------------------------
-G01 = ["Tot_P_P", "High_yr_schl_comp_Yr_12_eq_P", *zones.LEFT_SCHOOL_EARLY, "Indigenous_P_Tot_P", "Lang_used_home_Oth_Lang_P"]
-
-
-def gcp_row(code, *, pop=400, income=1800, low=20, unemployed=10, early=100, degree=120, no_car=10, protected=0):
-    """One SA1 across the five tables, from a few dials (households 150, labour force 200, adults 300)."""
+# ---- the indicators --------------------------------------------------------------------------------
+def gcp_row(code, *, income=1800, unemployed=10, protected=0):
+    """One SA1 across the tables read, and one that isn't (labour force 200)."""
     return {
-        "G01": {"SA1_CODE_2021": code, "Tot_P_P": pop, "High_yr_schl_comp_Yr_12_eq_P": 300 - early,
-                **{c: (early if i == 0 else 0) for i, c in enumerate(zones.LEFT_SCHOOL_EARLY)},
-                "Indigenous_P_Tot_P": protected, "Lang_used_home_Oth_Lang_P": protected},
+        "G01": {"SA1_CODE_2021": code, "Tot_P_P": 400, "Indigenous_P_Tot_P": protected, "Lang_used_home_Oth_Lang_P": protected},
         "G02": {"SA1_CODE_2021": code, "Median_age_persons": 20 + protected, "Median_tot_hhd_inc_weekly": income,
                 "Average_num_psns_per_bedroom": 0.8},
-        "G33": {"SA1_CODE_2021": code, **{c: (low if i == 0 else 0) for i, c in enumerate(zones.LOW_INCOME)},
-                "Tot_Tot": 160, "Partial_income_stated_Tot": 6, "All_incomes_not_stated_Tot": 4},
-        "G34": {"SA1_CODE_2021": code, "Num_MVs_per_dweling_0_MVs": no_car, "Num_MVs_per_dweling_Tot": 150},
-        "G43": {"SA1_CODE_2021": code, "P_15_yrs_over_P": 300, "lfs_Unmplyed_lookng_for_wrk_P": unemployed, "lfs_Tot_LF_P": 200,
-                **{c: (degree if i == 0 else 0) for i, c in enumerate(zones.DEGREE)}},
+        "G43": {"SA1_CODE_2021": code, "P_15_yrs_over_P": 300, "lfs_Unmplyed_lookng_for_wrk_P": unemployed, "lfs_Tot_LF_P": 200},
     }
 
 
@@ -144,7 +140,7 @@ def write_gcp(path: Path, areas: list[dict]) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(path, "w") as z:
         z.writestr("Readme/CreativeCommons_Licensing_readme.txt", "CC BY 4.0")
-        for table in zones.TABLES:
+        for table in ("G01", "G02", "G43"):
             buf = io.StringIO()
             w = csv.DictWriter(buf, fieldnames=list(areas[0][table]))
             w.writeheader()
@@ -154,7 +150,8 @@ def write_gcp(path: Path, areas: list[dict]) -> Path:
 
 
 def write_seifa(path: Path, rows: dict[str, tuple]) -> Path:
-    """The workbook's Table 1 as the ABS lays it out: titles, the index names, then Score and Decile pairs."""
+    """The workbook's Table 1 as the ABS lays it out: titles, the index names, then Score and Decile
+    pairs. ``rows``: code -> (IRSD decile or None, IEO decile, population); the scores follow the deciles."""
     import openpyxl
 
     wb = openpyxl.Workbook()
@@ -168,8 +165,9 @@ def write_seifa(path: Path, rows: dict[str, tuple]) -> Path:
                None, "Index of Economic Resources", None, "Index of Education and Occupation"])
     ws.append(["2021 Statistical Area Level 1 (SA1)", "Score", "Decile", "Score", "Decile", "Score", "Decile", "Score", "Decile",
                "Usual Resident Population"])
-    for code, (irsad, ieo_decile, pop) in rows.items():
-        ws.append([int(code), 1000.5, 5, irsad, 5, 990.1, 5, 1001.2, ieo_decile, pop])
+    for code, (irsd, ieo, pop) in rows.items():
+        score = None if irsd is None else 900.0 + 20 * irsd
+        ws.append([int(code), score if score else "-", irsd if irsd else "-", score and score + 1, irsd, 990.1, 5, 1001.2, ieo, pop])
     ws.append(["© Commonwealth of Australia 2023"])
     path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(path)
@@ -182,82 +180,50 @@ def codes(n: int, state: str = "1") -> list[str]:
 
 @pytest.fixture
 def sample():
-    """Ten ordinary SA1s from the hardest-up (0) to the best-off (9), then the ones to leave out."""
-    areas = [gcp_row(c, income=600 + 300 * i, low=80 - 8 * i, unemployed=40 - 4 * i, early=250 - 25 * i, degree=10 + 20 * i,
-                     no_car=60 - 6 * i, protected=300 - 30 * i)
-             for i, c in enumerate(codes(10))]
-    areas.append(gcp_row("10102100790", pop=12))  # too few people
+    """Ten ordinary SA1s from the hardest-up (0) to the best-off (9), then the ones to leave out or keep in part."""
+    areas = [gcp_row(c, income=600 + 300 * i, unemployed=40 - 4 * i, protected=300 - 30 * i) for i, c in enumerate(codes(10))]
     areas.append(gcp_row("10102100791"))  # the ABS gave it no score
     areas.append(gcp_row("90101100101"))  # Jervis Bay: an other territory
+    ieo_only = gcp_row("10102100792", income=0)  # the ABS scored it on the IEO only; no median, a tiny labour force
+    ieo_only["G43"]["lfs_Tot_LF_P"] = 5
+    areas.append(ieo_only)
     return areas
 
 
 def seifa_for(areas: list[dict]) -> dict[str, tuple]:
-    keep = [a["G01"]["SA1_CODE_2021"] for a in areas if a["G01"]["SA1_CODE_2021"] != "10102100791"]
-    return {c: (900.0 + 10 * i, min(10, i + 1), 400) for i, c in enumerate(keep)}
+    rows = {c: (i + 1, min(10, i + 1), 400) for i, c in enumerate(codes(10))}
+    return rows | {"90101100101": (5, 5, 300), "10102100792": (None, 3, 30)}
 
 
 def test_readers(tmp_path, sample):
     rows = zones.read_gcp(write_gcp(tmp_path / "gcp.zip", sample))
-    assert len(rows) == 13 and rows["10102100700"]["Median_tot_hhd_inc_weekly"] == 600.0
+    assert len(rows) == 13 and rows["10102100700"] == {"Median_tot_hhd_inc_weekly": 600.0, "lfs_Unmplyed_lookng_for_wrk_P": 40.0,
+                                                       "lfs_Tot_LF_P": 200.0}
     # nothing about who lives there is read, only their circumstances
     read = {c for cols in zones.TABLES.values() for c in cols}
     assert not [c for c in read if re.search(r"Indig|Lang|Birthplace|Age_|Median_age|citizen|bedroom", c)]
-    assert "Indigenous_P_Tot_P" not in rows["10102100700"]
     seifa = zones.read_seifa(write_seifa(tmp_path / "seifa.xlsx", seifa_for(sample)))
-    assert len(seifa) == 12 and seifa["10102100703"] == {"irsad": 930.0, "ieo": 4.0, "pop": 400.0}
+    assert len(seifa) == 12 and seifa["10102100703"]["irsd_decile"] == 4.0 and seifa["10102100703"]["ieo_decile"] == 4.0
+    assert seifa["10102100703"]["irsd"] == 980.0 and seifa["10102100703"]["pop"] == 400.0
+    assert seifa["10102100792"]["irsd"] is None and seifa["10102100792"]["ieo_decile"] == 3.0
     with pytest.raises(RuntimeError, match="no column"):
         zones.gcp_table(tmp_path / "gcp.zip", "G02", ["Median_rent_monthly"])
 
 
-def test_measures_and_missing_values():
-    m = zones.measures({k: v for t in gcp_row("x").values() for k, v in t.items() if k != "SA1_CODE_2021"})
-    assert set(m) == set(zones.MEASURES)
-    assert m["low_income"] == pytest.approx(20 / 150) and m["unemployment"] == 0.05 and m["left_school_early"] == pytest.approx(1 / 3)
-    assert m["no_degree"] == pytest.approx(0.6) and m["no_vehicle"] == pytest.approx(10 / 150)
-    # no median published (0), a blank cell, and a labour force too small for a rate: missing, not zero
-    r = {k: v for t in gcp_row("x", income=0).values() for k, v in t.items()}
-    r |= {"Num_MVs_per_dweling_0_MVs": None, "lfs_Tot_LF_P": 6.0, "lfs_Unmplyed_lookng_for_wrk_P": 3.0}
-    assert set(zones.measures(r)) == {"low_income", "left_school_early", "no_degree"}
-
-
-def test_index_runs_ten_for_the_best_off_and_leaves_out_who_it_should(tmp_path, sample):
+def test_seifas_deciles_are_kept_as_published_and_census_figures_ranked(tmp_path, sample):
     rows = zones.read_gcp(write_gcp(tmp_path / "gcp.zip", sample))
     seifa = zones.read_seifa(write_seifa(tmp_path / "seifa.xlsx", seifa_for(sample)))
     ranked = zones.ranked(rows, seifa)
     ten = codes(10)
-    assert set(ranked["overall"]) == set(ten)  # not the tiny one, the ABS's exclusion or the other territory
-    assert [ranked["overall"][c] for c in ten] == list(range(1, 11))
-    assert [ranked["income"][c] for c in ten] == list(range(1, 11))
-    assert [ranked["employment"][c] for c in ten] == list(range(1, 11))  # least unemployment is 10
-    assert [ranked["education"][c] for c in ten] == list(range(1, 11))  # the ABS's own deciles, as published
-    # our score follows the ABS's broad index here, and a protected column changes nothing
-    rho, n = zones.spearman(zones.hardship_scores(rows, seifa), {c: r["irsad"] for c, r in seifa.items()})
-    assert rho == pytest.approx(1.0) and n == 10
+    assert set(ranked["overall"]) == set(ten)  # not the ABS's exclusion, the other territory or the IEO-only one
+    assert set(ranked["education"]) == {*ten, "10102100792"}
+    for ind in ("overall", "education", "income", "employment"):  # least unemployment is 10
+        assert [ranked[ind][c] for c in ten] == list(range(1, 11)), ind
+    # a protected column changes nothing: it is never read
     for a in sample:
         a["G01"]["Indigenous_P_Tot_P"] = 7
         a["G02"]["Median_age_persons"] = 99
     assert zones.ranked(zones.read_gcp(write_gcp(tmp_path / "gcp2.zip", sample)), seifa) == ranked
-
-
-def test_an_area_short_of_measures_has_no_overall_score(tmp_path):
-    areas = [gcp_row(c, income=600 + 300 * i) for i, c in enumerate(codes(6))]
-    thin = areas[2]  # two of the six measures gone: four left, under MIN_MEASURES
-    thin["G02"]["Median_tot_hhd_inc_weekly"] = 0
-    thin["G34"]["Num_MVs_per_dweling_Tot"] = 0
-    bare = areas[4]  # three gone
-    for table, col in (("G02", "Median_tot_hhd_inc_weekly"), ("G34", "Num_MVs_per_dweling_Tot"), ("G43", "lfs_Tot_LF_P")):
-        bare[table][col] = 0
-    one = areas[5]
-    one["G02"]["Median_tot_hhd_inc_weekly"] = ""  # one gone: still scored
-    scores = zones.hardship_scores(zones.read_gcp(write_gcp(tmp_path / "gcp.zip", areas)))
-    assert zones.MIN_MEASURES == 5 and set(scores) == {c for i, c in enumerate(codes(6)) if i not in (2, 4)}
-
-
-def test_spearman_shares_ranks_between_ties():
-    assert zones.spearman({"a": 1, "b": 2, "c": 3}, {"a": 30, "b": 20, "c": 10, "d": 0}) == (pytest.approx(-1.0), 3)
-    rho, n = zones.spearman({"a": 1, "b": 1, "c": 2, "d": 3}, {"a": 1, "b": 2, "c": 3, "d": 4})
-    assert n == 4 and 0.9 < rho < 1
 
 
 def test_build_zones_joins_the_index_to_the_boundaries(cache, tmp_path, sample, monkeypatch):
@@ -282,12 +248,15 @@ def test_build_zones_joins_the_index_to_the_boundaries(cache, tmp_path, sample, 
 
     monkeypatch.setattr(build, "write_pmtiles", fake_pmtiles)
     meta = au.build_zones(tmp_path / "out")
-    assert len(written) == 10 and meta["nations"] == {"au": {"name": "Australia", "zones": 10}}
+    assert len(written) == 11 and meta["nations"] == {"au": {"name": "Australia", "zones": 11}}
     best = next(f for f in written if f["properties"]["c"] == "10102100709")["properties"]
     assert best == {"c": "10102100709", "n": "Suburb 1", "nat": "au", "overall": 10, "education": 10, "income": 10, "employment": 10}
+    ieo_only = next(f for f in written if f["properties"]["c"] == "10102100792")["properties"]
+    assert "overall" not in ieo_only and ieo_only["education"] == 3
     saved = json.loads((tmp_path / "out/zones-meta.json").read_text())
     assert saved["decileNote"].startswith("Ranked among Australia's neighbourhoods") and "left out" in saved["coverageNote"]
     assert {s["licence"] for s in saved["sources"]} == {"CC BY 4.0"}
+    assert saved["indicators"][0]["words"]["caution"] == zones.IRSD_CAUTION
 
 
 # ---- postcodes ---------------------------------------------------------------------------------------

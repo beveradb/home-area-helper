@@ -178,12 +178,17 @@ class FakeSession:
         self.kw, self.closed, self.fail = kw, False, False
         FakeSession.made.append(self)
 
-    async def get(self, url, timeout):
+    async def get(self, url, timeout, headers=None):
+        self.sent = ("GET", url, None, headers)
         if self.fail:
             from curl_cffi.requests.exceptions import RequestException
 
             raise RequestException("timed out")
         return type("R", (), {"status_code": 200, "text": f"<html>{url}</html>", "content": b"12345"})()
+
+    async def post(self, url, data, headers, timeout):
+        self.sent = ("POST", url, data, headers)
+        return type("R", (), {"status_code": 200, "text": '{"ok": true}', "content": b"{}"})()
 
     async def close(self):
         self.closed = True
@@ -276,3 +281,42 @@ async def test_firecrawl_unreachable_is_a_source_error():
     respx.post(transport.FIRECRAWL_URL).mock(side_effect=httpx.ConnectTimeout("slow"))
     with pytest.raises(SourceError):
         await firecrawl().get(URL, "nl")
+
+
+# A request with a body, or headers of its own (listings 0.12.0: Daft, BoligPortal, PropertyPal)
+
+
+async def test_direct_posts_a_body_as_json_and_adds_headers(sessions):
+    d = transport.Direct(S, "chrome", {"brand": "daft"})
+    page = await d.get("https://api/x", "ie", b'{"a":1}', {"X-Extra": "1"})
+    assert page.text == '{"ok": true}' and sessions[0].sent == ("POST", "https://api/x", b'{"a":1}', {"Content-Type": "application/json", "X-Extra": "1"})
+    await d.get("https://api/y", "ie", None, {"X-API-Signature": "abc"})
+    assert sessions[0].sent == ("GET", "https://api/y", None, {"X-API-Signature": "abc"})
+
+
+async def test_the_chain_passes_a_body_and_headers_on():
+    class Taking(Fake):
+        async def get(self, url, country, body=None, headers=None):
+            self.asked.append((url, country, body, headers))
+            return Page(200, "{}", self.name, 2)
+
+    direct = Taking("direct")
+    c, *_ = chain(direct)
+    await c.get(URL, "ie", b"{}", {"h": "1"})
+    await c.get(URL, "ie")
+    assert direct.asked == [(URL, "ie", b"{}", {"h": "1"}), (URL, "ie", None, None)]
+
+
+async def test_a_transport_that_takes_no_body_is_asked_the_plain_way():
+    direct = Fake("direct", (200, "{}"))  # get(url, country) only, like the older fakes
+    c, *_ = chain(direct)
+    assert (await c.get(URL, "nl")).text == "{}"
+
+
+async def test_firecrawl_cannot_post_and_passes_headers_on():
+    with pytest.raises(Unavailable):
+        await firecrawl().get(URL, "dk", b"{}")
+    with respx.mock:
+        route = respx.post(transport.FIRECRAWL_URL).respond(200, json={"success": True, "data": {"rawHtml": "{}", "metadata": {"statusCode": 200}}})
+        await firecrawl().get(URL, "gb", None, {"X-API-Signature": "abc"})
+        assert json.loads(route.calls[0].request.content)["headers"] == {"X-API-Signature": "abc"}

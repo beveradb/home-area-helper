@@ -61,6 +61,11 @@ class Indicator:
     ends: tuple[str, str] = ("Anywhere", "Only the best areas")
     #: its own words for the levels (HARDSHIP_LEVELS, INCOME_LEVELS), else LEVELS
     levels: tuple[dict, ...] | None = None
+    #: a short reminder shown beside the filter while it is in use, when the publisher's single
+    #: score counts a protected characteristic (disability, family status, age, ethnicity,
+    #: language, religion, sex): names those ingredients and says why to be careful. Andrew,
+    #: 2026-12-08: use the published index; at most a subtle caution.
+    caution: str | None = None
 
     def __post_init__(self) -> None:
         if self.id not in CANONICAL:
@@ -127,6 +132,35 @@ def combine(measures: list[tuple[dict[str, float], bool]], *, at_least: int = 1)
         if len(got) >= at_least:
             out[code] = sum(got) / len(got)
     return out
+
+
+def spearman(a: dict[str, float], b: dict[str, float]) -> tuple[float, int]:
+    """Spearman's rank correlation over the keys both have (ties share their mean rank), and how many."""
+    import math
+
+    keys = sorted(set(a) & set(b))
+
+    def ranks(vals: list[float]) -> list[float]:
+        order = sorted(range(len(vals)), key=vals.__getitem__)
+        out = [0.0] * len(vals)
+        i = 0
+        while i < len(order):
+            j = i
+            while j + 1 < len(order) and vals[order[j + 1]] == vals[order[i]]:
+                j += 1
+            for k in range(i, j + 1):
+                out[order[k]] = (i + j) / 2 + 1
+            i = j + 1
+        return out
+
+    n = len(keys)
+    if n < 2:
+        return 0.0, n
+    ra, rb = ranks([a[k] for k in keys]), ranks([b[k] for k in keys])
+    ma, mb = sum(ra) / n, sum(rb) / n
+    cov = sum((x - ma) * (y - mb) for x, y in zip(ra, rb, strict=True))
+    va, vb = sum((x - ma) ** 2 for x in ra), sum((y - mb) ** 2 for y in rb)
+    return (cov / math.sqrt(va * vb) if va and vb else 0.0), n
 
 
 def zone_data(nation: str, names: dict[str, str], ranked: dict[str, dict[str, int]], *, need: str = "overall") -> dict[str, ZoneData]:
@@ -198,7 +232,7 @@ def index_meta(*, nations: dict[str, tuple[str, int]], indicators: list[Indicato
                 "nations": in_nations(ind),
                 "featured": ind.featured,
                 "words": {"chip": ind.chip or ind.label, "help": ind.help, "levels": [dict(level) for level in (ind.levels or LEVELS)],
-                          "ends": list(ind.ends), "scale": list(ind.scale)},
+                          "ends": list(ind.ends), "scale": list(ind.scale), **({"caution": ind.caution} if ind.caution else {})},
             }
             for ind in indicators if in_nations(ind)
         ],

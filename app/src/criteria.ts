@@ -33,6 +33,11 @@ export interface Criterion {
   missingIn: string[];
   /** said under the criterion while it's in use, where the region's data stops at a border */
   coverageNote?: string;
+  /**
+   * said under the criterion while it's in use, where the publisher's score counts a protected
+   * characteristic (disability, family status, age, ethnicity, language): the region's own words
+   */
+  caution?: string;
 }
 
 /**
@@ -87,6 +92,7 @@ export function buildCriteria(m: RegionManifest): Criterion[] {
       scale: ind.words?.scale ?? DECILE_SCALE,
       missingIn: nations.filter((n) => !ind.nations?.[n]).map((n) => m.zones.nations[n].name),
       ...(m.zones.coverageNote ? { coverageNote: m.zones.coverageNote } : {}),
+      ...(ind.words?.caution ? { caution: ind.words.caution } : {}),
     });
   return out;
 }

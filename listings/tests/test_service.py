@@ -560,3 +560,12 @@ async def test_lookups_left():
     deps = make_deps()
     r = await run(deps, _rent())
     assert r.lookupsLeft == deps.settings.session_quota - 1
+
+
+def test_a_region_can_name_a_source_for_one_channel_only():
+    from hah_listings.config import REGIONS
+
+    assert REGIONS["dk"].adapters_for("buy") == ["boligsiden"] and REGIONS["dk"].adapters_for("rent") == ["boligportal"]
+    assert REGIONS["dk"].adapters_for(None) == ["boligsiden", "boligportal"]
+    assert REGIONS["us-sc"].adapters_for("rent") == ["redfin", "realtor", "rentcast"]
+    assert REGIONS["nir"].adapters == ["propertypal"] and REGIONS["ie"].adapters == ["daft", "propertypal"]

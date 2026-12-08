@@ -78,6 +78,7 @@ export function InfoSheet({ manifest, onClose }: { manifest: RegionManifest; onC
         <p key={c.id}>
           {c.label}: {c.help}
           {c.coverageNote ? ` ${c.coverageNote}` : ""}
+          {c.caution ? ` ${c.caution}` : ""}
         </p>
       ))}
       <p>

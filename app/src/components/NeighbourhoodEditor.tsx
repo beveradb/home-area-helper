@@ -32,6 +32,7 @@ function LevelPicker({ criterion }: { criterion: Criterion }) {
         <p className="hint warn">Not published for {criterion.missingIn.join(" or ")}, so areas there are left out.</p>
       )}
       {criterion.coverageNote && value > 0 && <p className="hint">{criterion.coverageNote}</p>}
+      {criterion.caution && value > 0 && <p className="hint">{criterion.caution}</p>}
     </fieldset>
   );
 }

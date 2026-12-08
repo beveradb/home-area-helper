@@ -86,17 +86,17 @@ through the area's portal link.
   kilometres, each with public transport from its timetables: **New Zealand** (`/nz`: the
   University of Auckland's Index of Multiple Deprivation 2023, overall and seven domains with
   crime among them, ranked among New Zealand's neighbourhoods; homes on the site's map from
-  homes.co.nz); **Ireland** (`/ie`: the whole island's roads, and for the Republic the site's own
-  economic-hardship index from the 2022 census's Small Area tables, with education and
-  employment; Eircode areas); **Northern Ireland** (`/nir`, in miles: the official NIMDM 2017,
+  homes.co.nz); **Ireland** (`/ie`: the whole island's roads, and for the Republic the Pobal HP
+  Deprivation Index 2022 per Small Area, with education and employment from the 2022 census;
+  Eircode areas); **Northern Ireland** (`/nir`, in miles: the official NIMDM 2017,
   overall and seven domains with crime, over 4,537 Small Areas; BT postcodes; no timetables
   yet). Ireland and Northern Ireland have no source of homes yet: their Homes button says so
   and asks for one. **Norway** (`/no`: household income after tax per delområde, from
   Statistics Norway, the only open small-area figure; every address from the national register;
   FINN.no links that carry the drawn area) and **Belgium** (`/be`: the middle tax declaration's
   income per statistical sector, from Statbel; addresses in Dutch, French and German from the
-  national register; Immoweb links that carry the drawn area). **Australia** (`/au`: the site's
-  own economic-hardship index from the 2021 census per SA1, with SEIFA's education and
+  national register; Immoweb links that carry the drawn area). **Australia** (`/au`: the ABS's
+  SEIFA 2021 Index of Relative Socio-economic Disadvantage per SA1, with SEIFA's education and
   occupation index, income and employment; every G-NAF address; homes on the site's map from
   view.com.au, rents by the week); **Sweden** (`/se`: Statistics Sweden's socio-economic
   ingredients per DeSO; rentals on the site's map from HomeQ; nothing yet for buying);
@@ -106,8 +106,9 @@ through the area's portal link.
   (`/lu`: salaries and unemployment per commune; athome.lu links that carry the drawn area);
   **Czechia** (`/cz`: the site's own index per municipality and city borough; every RÚIAN
   address; homes on the site's map from Sreality). **Ontario** (`/ca/on`), the first Canadian
-  province (Canada goes province by province, as the USA goes by state): the site's own
-  economic-hardship index per dissemination area from the 2021 census, every address from the
+  province (Canada goes province by province, as the USA goes by state): Statistics Canada's
+  Canadian Index of Multiple Deprivation 2021 per dissemination area (its four dimensions), with
+  income, education and employment from the 2021 census, every address from the
   National Address Register, postal codes, homes for sale on the site's map from Redfin.ca and
   a Kijiji link for rentals. A clock in one of these countries puts it first in "Where are you looking?".
   How each was chosen and built: `docs/DATA-SOURCES.md`, "Countries added on 2026-12-08".
@@ -136,7 +137,10 @@ through the area's portal link.
   domain (income, crime, health, education, access to services, housing, living environment).
   In a US state the one measure is economic hardship: deciles among that state's census
   block groups (10 = least hardship), which stops at the state line. A region's measures, and
-  the words for them, come from its data manifest.
+  the words for them, come from its data manifest. Where a region has a published index we use
+  it (Andrew, 2026-12-08); where its score counts something like disability, lone parents or
+  ethnicity, a one-line reminder sits under that filter while it is in use: use it to
+  understand an area, not to rule people out.
 - Results: the matching area as polygons, areas ruled out by filters, per-area portal links
   for rent or buy.
 - Why not here: tap anywhere on the map, or look a place up, to see each part of the search

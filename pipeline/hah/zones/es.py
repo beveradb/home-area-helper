@@ -416,7 +416,7 @@ def correlation_with_ip2011(values: dict[str, dict[str, float]] | None = None) -
     """Spearman's rank correlation of our index with the 2011 one (turned round, so that agreement
     is positive) over the sections whose code exists in both, and how many those are. A code that
     is in both years is usually, not always, the same streets: sections are split and merged."""
-    from .au import spearman
+    from .index import spearman
 
     ours = hardship_scores(values if values is not None else figures())
     return spearman(ours, {c: -v for c, v in read_ip2011(fetch(IP2011)).items()})

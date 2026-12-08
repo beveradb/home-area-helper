@@ -118,6 +118,18 @@ def test_gb_zones_meta_carries_featured_and_words():
     assert "within each nation" in meta["decileNote"]
 
 
+def test_gb_cautions_where_an_index_counts_disability_or_language():
+    by_id = {i["id"]: i for i in zones_meta({"eng": 3, "wal": 2, "sco": 1}, [])["indicators"]}
+    cautioned = {k for k, i in by_id.items() if "caution" in i["words"]}
+    assert cautioned == {"overall", "health", "employment", "education"}
+    assert "disability" in by_id["overall"]["words"]["caution"] and "English" in by_id["overall"]["words"]["caution"]
+    assert by_id["education"]["words"]["caution"].startswith("In England")
+    assert all(i["words"]["caution"].endswith("not to rule people out.") for k, i in by_id.items() if k in cautioned)
+    # Wales and Scotland alone: their education domains count no language
+    alone = {i["id"]: i for i in zones_meta({"wal": 2, "sco": 1}, [])["indicators"]}
+    assert "caution" not in alone["education"]["words"] and "caution" in alone["health"]["words"]
+
+
 def test_gb_levels_match_the_app_constants():
     """The app's fallback constants and the manifest words must not drift apart."""
     import re
