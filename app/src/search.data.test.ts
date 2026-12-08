@@ -246,6 +246,31 @@ const CASES: Record<string, Case[]> = {
     { q: "Second Avenue, Hove", expect: { label: "Second Avenue" }, near: [-0.1668, 50.8259], km: 0.5 },
   ],
   // countries added 2026-12-08: cities, a university, a postcode, a street, a suburb
+  ie: [
+    { q: "Dublin", expect: { label: "Dublin", kind: "city" }, near: [-6.26, 53.35], km: 5 },
+    { q: "Cork", expect: { label: "Cork" }, near: [-8.47, 51.9], km: 5 },
+    { q: "Galway, Ireland", expect: { label: "Galway" }, near: [-9.05, 53.27], km: 5 },
+    { q: "Trinity College Dublin", expect: (r) => /Trinity College/.test(r.label), near: [-6.2546, 53.3438], km: 1 },
+    // only Eircode routing keys are open: a full Eircode gives its area
+    { q: "D02 X285", expect: { label: "D02", kind: "postcode" }, near: [-6.254, 53.34], km: 2 },
+    { q: "T12", expect: { label: "T12", kind: "postcode" }, near: [-8.49, 51.87], km: 6 },
+    { q: "Kells, Co. Meath", expect: { label: "Kells" }, near: [-6.877, 53.727], km: 3 },
+    { q: "Grafton Street, Dublin", expect: (r) => /Grafton Street/.test(r.label), near: [-6.26, 53.341], km: 0.6 },
+    // the whole island's roads and places are in the region: Northern Ireland's too
+    { q: "Belfast, Northern Ireland", expect: { label: "Belfast" }, near: [-5.93, 54.597], km: 5 },
+  ],
+  nir: [
+    { q: "Belfast", expect: { label: "Belfast", kind: "city" }, near: [-5.93, 54.597], km: 5 },
+    // the city's name in OpenStreetMap carries both: either finds it
+    { q: "Derry", expect: (r) => /Derry/.test(r.label), near: [-7.32, 54.997], km: 4 },
+    { q: "Londonderry", expect: (r) => /Londonderry/.test(r.label), near: [-7.32, 54.997], km: 4 },
+    { q: "Queen's University Belfast", expect: (r) => /Queen.s University/.test(r.label), near: [-5.934, 54.584], km: 1 },
+    { q: "BT7 1NN", expect: { label: "BT7 1NN", kind: "postcode" }, near: [-5.934, 54.585], km: 1 },
+    { q: "BT1", expect: { label: "BT1", kind: "postcode" }, near: [-5.93, 54.6], km: 2 },
+    { q: "Ormeau Road, Belfast", expect: (r) => /Ormeau Road/.test(r.label), near: [-5.92, 54.58], km: 2 },
+    { q: "Lisburn, County Antrim", expect: { label: "Lisburn" }, near: [-6.047, 54.511], km: 3 },
+    { q: "Newry, Northern Ireland", expect: { label: "Newry" }, near: [-6.34, 54.18], km: 3 },
+  ],
   nz: [
     { q: "Auckland", expect: { label: "Auckland", kind: "city" }, near: [174.76, -36.85], km: 6 },
     { q: "Christchurch", expect: { label: "Christchurch" }, near: [172.63, -43.53], km: 5 },

@@ -26,7 +26,13 @@ export const REGIONS: Record<string, { path: string; blurb: string; home?: [numb
   gb: { path: "/gb", blurb: "England, Scotland and Wales" },
   nl: { path: "/nl", blurb: "All twelve provinces" },
   // countries added 2026-12-08 (pipeline/hah/regions/country.py), alphabetical by id
+  au: { path: "/au", blurb: "All states and territories" },
+  fi: { path: "/fi", blurb: "The mainland and Åland" },
+  ie: { path: "/ie", blurb: "All 26 counties" },
+  nir: { path: "/nir", blurb: "All six counties, and just over the border" },
+  no: { path: "/no", blurb: "The mainland and coastal islands" },
   nz: { path: "/nz", blurb: "North, South and Stewart Islands" },
+  se: { path: "/se", blurb: "All 21 counties" },
   // every US state the outlines file holds (the lower 48 and DC), published or not: "/us/sc"
   ...Object.fromEntries(
     Object.entries(usHomes as unknown as Record<string, [number, number][]>).map(([code, home]) => [`us-${code}`, { path: `/us/${code}`, blurb: "United States", home }]),

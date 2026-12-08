@@ -36,7 +36,7 @@ export interface PropertyPrefs {
 // (FINN's area is written out point by point, about 17 characters each; its budget is in the same
 // measure as the others, the escaped polyline, at about 6 characters a point. A 300-point ring,
 // 5,159 characters, came back whole on 2026-12-08: the budget is about 250 points)
-export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500, funda: 1450, finn: 1500, immoweb: 1450 };
+export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500, funda: 1450, finn: 1500, immoweb: 2200 };
 export const MAX_PARTS = 8;
 /** Portals that respect keyhole holes; others search the whole outer ring. */
 export const HONOURS_HOLES: Record<PortalId, boolean> = { zoopla: true, rightmove: false, onthemarket: true, funda: false, finn: false, immoweb: false };
@@ -136,13 +136,14 @@ export function finnUrl(_enc: string, p: PropertyPrefs, ring: Position[]): strin
 /**
  * Immoweb (Belgium): `geoSearchAreas` is a Google encoded polyline, latitude first, the ring
  * closed (fetched 2026-12-08: a box round central Leuven returned 154 rentals, every one inside
- * it; the same ring longitude first returned none). Its longest area is untested: the budget is
- * Funda's until it is. Holes: untested, so not relied on.
+ * it; the same ring longitude first returned none). A 401-point ring round Ghent (a 2,311 character
+ * link) came back whole, and `minPrice`, `maxPrice` and `minBedroomCount` were obeyed (rentals,
+ * 2026-12-08). Holes: untested, so not relied on.
  */
 export function immowebUrl(enc: string, p: PropertyPrefs): string {
   return (
     `https://www.immoweb.be/en/search/house-and-apartment/${p.channel === "buy" ? "for-sale" : "for-rent"}?` +
-    qs({ countries: "BE", geoSearchAreas: enc, page: 1, orderBy: "relevance" })
+    qs({ countries: "BE", geoSearchAreas: enc, minPrice: p.minPrice, maxPrice: p.maxPrice, minBedroomCount: p.minBeds, page: 1, orderBy: "relevance" })
   );
 }
 

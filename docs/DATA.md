@@ -780,3 +780,102 @@ The North, South and Stewart Islands and the islands close to them (box 166.3, -
   129,987 morning connections, 15,710 stops, 2.4 MB. Trains: Auckland and Wellington suburban,
   Te Huia. No intercity coaches, long-distance trains or Cook Strait ferries.
 - **Homes:** on our own map from homes.co.nz through the listings service (rent and sale; rents by the week). No portal link carries the area yet.
+
+## Ireland (`ie`)
+
+The Republic, in a box that is the whole island (`[-10.7, 51.3, -5.3, 55.5]`), because people
+commute across the border (`pipeline/hah/regions/ie.py`). Roads, places, walkability and the map
+cover Northern Ireland too; the neighbourhood measure covers the Republic only, and the app says
+so (`coverageNote`). Kilometres; "Northern Ireland" is among the region's country names.
+
+- **Zones:** 18,899 of the 18,919 Census 2022 Small Areas (about 270 people each; the other 20
+  are halls of residence and institutions with too few people for a rate), on Tailte Éireann's
+  generalised 20 m boundaries (CC BY 4.0). Three indicators, all featured: homearea.info's own
+  "Economic hardship" index from the CSO's Small Area Population Statistics (CC BY 4.0; five
+  rates, equal weights: unemployment, early school leaving, no degree, semi-skilled and
+  unskilled work, council renting), `education` and `employment`. Ranked into tenths among
+  Ireland's Small Areas, 10 the least hardship. Its Spearman correlation with the Pobal HP
+  index 2022, which is not published here, is 0.916 (`DATA-SOURCES.md`, Ireland). Each area
+  carries its Electoral Division's name.
+- **Roads, places, walkability, addresses:** Geofabrik `europe/ireland-and-northern-ireland`
+  (420 MB), speed profile `ie` (untuned). Admin levels 2, 4 and 6: the county is shown after a
+  place name ("County Meath"); a place in the north shows none. No address register: OSM only.
+- **Postcodes:** 139 Eircode routing keys ("D02", "F12", "D6W") from GeoNames (CC BY 4.0), one
+  point each. A whole Eircode falls back to its routing key.
+- **Timetables:** the National Transport Authority's `GTFS_All.zip` (CC BY 4.0), service date
+  2026-12-15. Modes: bus, "Train, DART & Luas", any public transport; no coach mode (the feed
+  files coaches as buses). Translink's services inside Northern Ireland are not in it.
+- **Homes:** none yet: the region shows the apology, with no links (`DATA-SOURCES.md`, Ireland).
+
+### Outputs (`pipeline/out/ie`, build of 2026-12-08)
+
+13,780 files, about 460 MB with the basemap.
+
+- Zones: `zones.pmtiles` 12.7 MB (18,899 areas, 3 indicators).
+- Roads 174 MB: walk 81 MB (2,790 tiles, 2.8M nodes), cycle 67 MB (750 tiles, 2.4M nodes), drive
+  26 MB (206 tiles, 0.9M nodes).
+- Search index 93 MB: 474,407 addresses on 74,801 street rows (largest address shard
+  `saint_.json` 302 kB), 72,303 place names, 139 postcodes, 30 admin areas.
+- Transit 2.2 MB: 96,878 connections (bus 92,549, rail 1,320, tram 3,009), 12,112 stops, 4,301
+  trips.
+- Walkability 7.0 MB (4,688,800 cells of 100 m with a score).
+- Basemap: Protomaps extract of the box, z0–13, 139 MB.
+
+### Spot checks (2026-12-08)
+
+The overall tenths of the Small Areas in an Electoral Division (10 is the least hardship):
+
+- Foxrock-Carrickmines (Dublin): 18 of 20 areas are 10. Blackrock-Carysfort: 16 of 20 are 10.
+- Ballymun B (Dublin): 13 of 15 are 1, the other two 2. Priorswood B (Darndale): all 7 are 1.
+- Knocknaheeny (Cork): 11 of 13 are 1.
+- Tallaght-Jobstown: 21 areas at 1 but the rest spread up to 9 (the division also holds newer
+  estates): the Electoral Division's name on a zone is not the zone.
+
+## Northern Ireland (`nir`)
+
+Northern Ireland with the country just over the border (box `[-8.3, 53.9, -5.3, 55.4]`:
+Letterkenny, Donegal town, Monaghan, Cavan, Dundalk; Rathlin Island is inside), so that Derry,
+Strabane, Enniskillen and Newry see both sides (`pipeline/hah/regions/nir.py`). The
+neighbourhood measure stops at the border. Miles. The box's north-east corner holds the tip of
+Kintyre, which the island's extract doesn't cover: it is blank.
+
+- **Zones:** all 4,537 Small Areas (2011 Census, about 400 people each) with NISRA's Northern
+  Ireland Multiple Deprivation Measure 2017 (OGL): overall, crime, education (those three
+  featured), income, employment, health, access to services, living environment. Published as
+  ranks (1 the most deprived); ranked into tenths here, 10 the least deprived. Boundaries:
+  NISRA's Small Areas 2011 (OGL; Irish Grid with no CRS declared, reprojected explicitly). Each
+  area carries its Super Output Area's name ("Malone 1").
+- **Roads, places, walkability, addresses:** the same Geofabrik extract as Ireland, clipped to
+  the box; speed profile `gb`, without Great Britain's tuning. Admin levels 4, 6 and 7: a place
+  shows its district ("Lisburn and Castlereagh District"), not its county, because OpenStreetMap
+  maps the six counties as historic boundaries, which the build doesn't read. No address
+  register: OSM only.
+- **Postcodes:** 48,990 BT postcodes in 80 districts, from GeoNames' `GB_full` (CC BY 4.0).
+- **Timetables:** none. Translink publishes TransXChange, which nothing reads yet, so bus,
+  coach, train and "any public transport" show "Coming soon" (`DATA-SOURCES.md`, Northern
+  Ireland).
+- **Homes:** none yet: the region shows the apology, with no links.
+
+### Outputs (`pipeline/out/nir`, build of 2026-12-08)
+
+7,778 files, about 200 MB with the basemap.
+
+- Zones: `zones.pmtiles` 6.2 MB (4,537 areas, 8 indicators).
+- Roads 54 MB: walk 24 MB (1,052 tiles, 0.8M nodes), cycle 20 MB (333 tiles, 0.7M nodes), drive
+  10 MB (110 tiles, 0.3M nodes).
+- Search index 34 MB: 94,633 addresses on 32,736 street rows (largest address shard `bal.json`
+  119 kB), 21,790 place names, 48,990 postcodes, 25 admin areas.
+- Transit: none.
+- Walkability 2.4 MB (1,419,922 cells of 100 m with a score).
+- Basemap: Protomaps extract of the box, z0–14, 86 MB.
+
+### Spot checks (2026-12-08)
+
+Tenths of the Small Area at a point (10 is the least deprived):
+
+- Shankill Road, Belfast ("Crumlin 1"): overall 1, crime 1, education 1. Falls Road at Divis
+  ("Falls 3") the same. Creggan, Derry ("Creggan Central 1"): overall 1, crime 2.
+- Malone Park, Belfast ("Malone 1"): overall, crime and education all 10. Hillsborough
+  ("Hillsborough 2"): overall 10, crime 5.
+- Belleek, Fermanagh ("Belleek and Boa"): overall 2, access to services 2: the rural area ranks
+  low on access, as expected.

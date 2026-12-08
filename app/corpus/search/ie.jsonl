@@ -1,0 +1,260 @@
+{"q": "Rathgar", "cat": "town-bare", "at": [-6.275, 53.31457], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Mulhuddart", "cat": "village-bare", "at": [-6.40111, 53.40361], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Waterford", "cat": "town-bare", "at": [-7.11194, 52.25833], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Nenagh", "cat": "town-bare", "at": [-8.19953, 52.86284], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Derrybeg", "cat": "village-bare", "at": [-8.28944, 55.08333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sutton", "cat": "town-bare", "at": [-6.11059, 53.38947], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ferns", "cat": "village-bare", "at": [-6.49972, 52.58833], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Birr", "cat": "town-bare", "at": [-7.91333, 53.09139], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Tallaght", "cat": "town-bare", "at": [-6.37344, 53.2859], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Kilcoole", "cat": "village-bare", "at": [-6.065, 53.10278], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Rathcormac", "cat": "village-bare", "at": [-8.28194, 52.07694], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Killucan", "cat": "village-bare", "at": [-7.14194, 53.51439], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Droichead Nua", "cat": "town-bare", "at": [-6.79667, 53.18194], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Mountmellick", "cat": "village-bare", "at": [-7.32, 53.11361], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Balally", "cat": "town-bare", "at": [-6.23594, 53.27504], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Sandymount", "cat": "town-bare", "at": [-6.22224, 53.32815], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Leixlip", "cat": "town-bare", "at": [-6.49556, 53.36583], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Maynooth", "cat": "town-bare", "at": [-6.59361, 53.385], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Slane", "cat": "village-bare", "at": [-6.54333, 53.71], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Charleville", "cat": "village-bare", "at": [-8.68333, 52.35], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bailieborough", "cat": "village-bare", "at": [-6.96667, 53.91667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Rathdrum", "cat": "village-bare", "at": [-6.22945, 52.93179], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Prosperous", "cat": "village-bare", "at": [-6.75389, 53.29028], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ballymun", "cat": "town-bare", "at": [-6.26693, 53.39807], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Bundoran", "cat": "village-bare", "at": [-8.28094, 54.47782], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Castledermot", "cat": "village-bare", "at": [-6.84222, 52.90889], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Drumcondra", "cat": "village-bare", "at": [-6.25298, 53.37058], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Edgeworthstown", "cat": "village-bare", "at": [-7.61667, 53.7], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Palmerstown", "cat": "town-bare", "at": [-6.37778, 53.35019], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Donegal", "cat": "village-bare", "at": [-8.11134, 54.65378], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Oldbawn", "cat": "town-bare", "at": [-6.3675, 53.27556], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ballyjamesduff", "cat": "village-bare", "at": [-7.20278, 53.86528], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Stradbally", "cat": "village-bare", "at": [-7.15278, 53.01556], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "New Ross", "cat": "town-bare", "at": [-6.93667, 52.39667], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Saggart", "cat": "village-bare", "at": [-6.44444, 53.28028], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bandon", "cat": "town-bare", "at": [-8.7425, 51.74694], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Listowel", "cat": "village-bare", "at": [-9.485, 52.44639], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Newmarket on Fergus", "cat": "village-bare", "at": [-8.89556, 52.76], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Rochfortbridge", "cat": "village-bare", "at": [-7.29611, 53.41417], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sallynoggin", "cat": "town-bare", "at": [-6.14058, 53.27917], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Dingle", "cat": "village-bare", "at": [-10.26889, 52.14083], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cahir", "cat": "village-bare", "at": [-7.92167, 52.37694], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Roscommon", "cat": "town-bare", "at": [-8.18333, 53.63333], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Kilquade", "cat": "town-bare", "at": [-6.08411, 53.09743], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Wicklow", "cat": "town-bare", "at": [-6.04944, 52.975], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ballybay", "cat": "village-bare", "at": [-6.90056, 54.12611], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Newtownmountkennedy", "cat": "village-bare", "at": [-6.11149, 53.09052], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Enniscorthy", "cat": "town-bare", "at": [-6.55778, 52.50083], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Gorey", "cat": "town-bare", "at": [-6.2925, 52.67472], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Dalkey", "cat": "town-bare", "at": [-6.10028, 53.27833], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Youghal", "cat": "town-bare", "at": [-7.85056, 51.95], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Donabate", "cat": "town-bare", "at": [-6.15194, 53.48722], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ballysadare", "cat": "village-bare", "at": [-8.50944, 54.21167], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Thomastown", "cat": "village-bare", "at": [-7.13722, 52.52667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Passage West", "cat": "town-bare", "at": [-8.3355, 51.87083], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Athy", "cat": "town-bare", "at": [-6.98028, 52.99139], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Boyle", "cat": "village-bare", "at": [-8.3, 53.96667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Oughterard", "cat": "village-bare", "at": [-9.33333, 53.41667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hartstown", "cat": "town-bare", "at": [-6.42694, 53.39306], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Moroe", "cat": "village-bare", "at": [-8.39611, 52.65111], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Collooney", "cat": "village-bare", "at": [-8.48911, 54.18382], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Carrick-on-Suir", "cat": "town-bare", "at": [-7.41306, 52.34917], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Castleisland", "cat": "village-bare", "at": [-9.46667, 52.23333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Dublin", "cat": "town-bare", "at": [-6.24889, 53.33306], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Raheny", "cat": "town-bare", "at": [-6.18067, 53.38681], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ashford", "cat": "village-bare", "at": [-6.11139, 53.00833], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cloyne", "cat": "village-bare", "at": [-8.12444, 51.86278], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ratoath", "cat": "town-bare", "at": [-6.4625, 53.50806], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Cobh", "cat": "town-bare", "at": [-8.2948, 51.85046], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Kill", "cat": "village-bare", "at": [-6.59167, 53.25139], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Dungarvan", "cat": "town-bare", "at": [-7.62528, 52.08806], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Blackrock", "cat": "town-bare", "at": [-6.36514, 53.96405], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Convoy", "cat": "village-bare", "at": [-7.66556, 54.86083], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Callan", "cat": "village-bare", "at": [-7.39111, 52.545], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Moate", "cat": "village-bare", "at": [-7.71722, 53.39389], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ballincollig", "cat": "town-bare", "at": [-8.58333, 51.88333], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Celbridge", "cat": "town-bare", "at": [-6.54419, 53.34165], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Balrothery", "cat": "village-bare", "at": [-6.18728, 53.58828], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Athlone", "cat": "town-bare", "at": [-7.93722, 53.42278], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Tipperary", "cat": "village-bare", "at": [-8.15583, 52.47333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kildare", "cat": "town-bare", "at": [-6.91444, 53.15611], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Castletroy", "cat": "town-bare", "at": [-8.55333, 52.67349], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Enniskerry", "cat": "village-bare", "at": [-6.16917, 53.1925], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ballybofey", "cat": "village-bare", "at": [-7.78333, 54.8], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Belturbet", "cat": "village-bare", "at": [-7.45, 54.1], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ballinrobe", "cat": "village-bare", "at": [-9.23333, 53.63333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Fairview", "cat": "village-bare", "at": [-6.23985, 53.36597], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Westport", "cat": "town-bare", "at": [-9.51667, 53.8], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Tullow", "cat": "village-bare", "at": [-6.73694, 52.80028], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ballina", "cat": "village-bare", "at": [-8.43556, 52.80778], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Trá Mhór", "cat": "town-bare", "at": [-7.15244, 52.16235], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Longford", "cat": "town-bare", "at": [-7.79823, 53.72536], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Tower", "cat": "village-bare", "at": [-8.60747, 51.92599], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Rathkeale", "cat": "village-bare", "at": [-8.93806, 52.52444], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ballyfermot", "cat": "town-bare", "at": [-6.3548, 53.34283], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Greystones", "cat": "town-bare", "at": [-6.06306, 53.14083], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Malahide", "cat": "town-bare", "at": [-6.15444, 53.45083], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ballinasloe", "cat": "town-bare", "at": [-8.21944, 53.3275], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Kilcullen", "cat": "village-bare", "at": [-6.74444, 53.13028], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Killorglin", "cat": "village-bare", "at": [-9.78333, 52.1], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Belmullet", "cat": "village-bare", "at": [-9.99083, 54.225], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Louth", "cat": "village-bare", "at": [-6.54139, 53.94861], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bweeng", "cat": "village-bare", "at": [-8.72626, 52.04522], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Foynes", "cat": "village-bare", "at": [-9.11028, 52.61139], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Fountainstown", "cat": "village-bare", "at": [-8.30097, 51.78392], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Rathmore", "cat": "village-bare", "at": [-9.21667, 52.08333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Allenwood Cross Roads", "cat": "village-bare", "at": [-6.86161, 53.28392], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ferbane", "cat": "village-bare", "at": [-7.82694, 53.26944], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Rhode", "cat": "village-bare", "at": [-7.20167, 53.35222], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Knockbridge", "cat": "village-bare", "at": [-6.48597, 53.9732], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Rathard", "cat": "village-bare", "at": [-8.73812, 51.84816], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Shanagarry", "cat": "village-bare", "at": [-8.02877, 51.85261], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Castlefin", "cat": "village-bare", "at": [-7.59567, 54.80306], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Straffan", "cat": "village-bare", "at": [-6.61373, 53.314], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ballitore", "cat": "village-bare", "at": [-6.81944, 53.00694], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ardara", "cat": "village-bare", "at": [-8.4075, 54.76444], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ballinroad", "cat": "village-bare", "at": [-6.40619, 52.51789], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ballyconnell", "cat": "village-bare", "at": [-7.58333, 54.11667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Crinkill", "cat": "village-bare", "at": [-7.89722, 53.07722], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ballymore Eustace", "cat": "village-bare", "at": [-6.61496, 53.13316], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Drumshanbo", "cat": "village-bare", "at": [-8.03333, 54.05], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Urlingford", "cat": "village-bare", "at": [-7.5825, 52.72056], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Headford", "cat": "village-bare", "at": [-9.1, 53.46667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kilrane", "cat": "village-bare", "at": [-6.35615, 52.24202], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Castlepollard", "cat": "village-bare", "at": [-7.29736, 53.67935], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tarmon", "cat": "village-bare", "at": [-9.37889, 52.53806], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Castletown", "cat": "village-bare", "at": [-6.18905, 52.72233], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kilmacrenan", "cat": "village-bare", "at": [-7.77917, 55.03083], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Newtownforbes", "cat": "village-bare", "at": [-7.8336, 53.76718], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Charlestown", "cat": "village-bare", "at": [-8.79417, 53.96417], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Rathwire", "cat": "village-bare", "at": [-7.1351, 53.50767], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Adare", "cat": "village-bare", "at": [-8.79556, 52.56194], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Rathvilly", "cat": "village-bare", "at": [-6.69333, 52.87889], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Donore", "cat": "village-bare", "at": [-6.41972, 53.69306], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Twomileborris", "cat": "village-bare", "at": [-7.72, 52.67167], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Doon", "cat": "village-bare", "at": [-8.24444, 52.60361], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Paulstown", "cat": "village-bare", "at": [-7.02222, 52.68111], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kilmacanoge", "cat": "village-bare", "at": [-6.13361, 53.16722], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Doneraile", "cat": "village-bare", "at": [-8.58333, 52.21667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Killeagh", "cat": "village-bare", "at": [-7.99778, 51.94222], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Brownstown Cross Roads", "cat": "village-bare", "at": [-6.84024, 53.13815], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Passage East", "cat": "village-bare", "at": [-6.97388, 52.23059], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Conna", "cat": "village-bare", "at": [-8.11056, 52.09083], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Millford", "cat": "village-bare", "at": [-7.69889, 55.08806], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kilpedder", "cat": "village-bare", "at": [-6.10667, 53.10917], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Borrisoleigh", "cat": "village-bare", "at": [-7.95306, 52.75222], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Timahoe", "cat": "village-bare", "at": [-7.20528, 52.95833], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Pallaskenry", "cat": "village-bare", "at": [-8.86889, 52.64306], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kilmessan", "cat": "village-bare", "at": [-6.65895, 53.55882], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Churchtown", "cat": "village-bare", "at": [-8.73333, 52.26667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Strokestown", "cat": "village-bare", "at": [-8.1, 53.78333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Moone", "cat": "village-bare", "at": [-6.815, 52.97556], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Manorcunningham", "cat": "village-bare", "at": [-7.61667, 54.95], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Clonmellon", "cat": "village-bare", "at": [-7.01779, 53.66374], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ringaskiddy", "cat": "village-bare", "at": [-8.31694, 51.83389], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "The Ballagh", "cat": "village-bare", "at": [-6.42104, 52.47962], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ballyclerahan", "cat": "village-bare", "at": [-7.75759, 52.41127], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kildrum", "cat": "village-bare", "at": [-7.41213, 54.97977], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Aherla", "cat": "village-bare", "at": [-8.73233, 51.85402], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Moylough", "cat": "village-bare", "at": [-8.56667, 53.48333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Killenaule", "cat": "village-bare", "at": [-7.67139, 52.56833], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Glanworth", "cat": "village-bare", "at": [-8.3575, 52.18667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Dromcollogher", "cat": "village-bare", "at": [-8.90837, 52.33953], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ross Carbery", "cat": "village-bare", "at": [-9.03248, 51.57814], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hacketstown", "cat": "village-bare", "at": [-6.55694, 52.86389], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Mucklagh", "cat": "village-bare", "at": [-7.54915, 53.25099], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Leighlinbridge", "cat": "village-bare", "at": [-6.9725, 52.73639], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Carrignavar", "cat": "village-bare", "at": [-8.47972, 51.98861], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Calverstown", "cat": "village-bare", "at": [-6.7977, 53.08279], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Pallasgreen", "cat": "village-bare", "at": [-8.33794, 52.5679], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kilkishen", "cat": "village-bare", "at": [-8.74583, 52.80667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Borris", "cat": "village-bare", "at": [-6.9175, 52.6], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Corofin", "cat": "village-bare", "at": [-9.06306, 52.94778], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Glin", "cat": "village-bare", "at": [-9.28278, 52.57028], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kinlough", "cat": "village-bare", "at": [-8.28333, 54.45], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kilkee", "cat": "village-bare", "at": [-9.64344, 52.67976], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Clonee", "cat": "village-bare", "at": [-6.44417, 53.41167], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Courtmacsherry", "cat": "village-bare", "at": [-8.70521, 51.63308], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Newmarket", "cat": "village-bare", "at": [-9.0, 52.21667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Courtbrack", "cat": "village-bare", "at": [-8.64611, 51.96677], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Riverstick", "cat": "village-bare", "at": [-8.49404, 51.77239], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Knocknalower", "cat": "village-bare", "at": [-9.82198, 54.24134], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Glenealy", "cat": "village-bare", "at": [-6.15739, 52.96166], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Muff", "cat": "village-bare", "at": [-7.26667, 55.06667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Killumney", "cat": "village-bare", "at": [-8.64781, 51.87243], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Schull", "cat": "village-bare", "at": [-9.54798, 51.52487], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kilmuckridge", "cat": "village-bare", "at": [-6.285, 52.512], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Daingean", "cat": "village-bare", "at": [-7.28944, 53.29611], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Lixnaw", "cat": "village-bare", "at": [-9.61694, 52.40556], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Glenties", "cat": "village-bare", "at": [-8.2825, 54.7975], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Knock", "cat": "village-bare", "at": [-8.92111, 53.79059], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Castletownbere", "cat": "village-bare", "at": [-9.9104, 51.65132], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Newcastle", "cat": "village-bare", "at": [-6.06583, 53.06833], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Whitegate", "cat": "village-bare", "at": [-8.22972, 51.83056], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kilcornan", "cat": "village-bare", "at": [-8.88333, 52.61667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Mooncoin", "cat": "village-bare", "at": [-7.24833, 52.28944], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Coolaney", "cat": "village-bare", "at": [-8.60217, 54.17282], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ballyragget", "cat": "village-bare", "at": [-7.33028, 52.78889], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ballycannan", "cat": "village-bare", "at": [-8.65061, 52.70199], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Avoca", "cat": "village-bare", "at": [-6.21694, 52.85278], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "p14", "cat": "postcode", "at": [-6.8106, 53.0153], "km": 0.5, "src": "built-postcodes"}
+{"q": "Y14", "cat": "postcode", "at": [-6.1414, 52.7931], "km": 0.5, "src": "built-postcodes"}
+{"q": "D11", "cat": "postcode", "at": [-6.293, 53.3899], "km": 0.5, "src": "built-postcodes"}
+{"q": "p32", "cat": "postcode", "at": [-8.8333, 51.9833], "km": 0.5, "src": "built-postcodes"}
+{"q": "h14", "cat": "postcode", "at": [-7.45, 54.1], "km": 0.5, "src": "built-postcodes"}
+{"q": "V92", "cat": "postcode", "at": [-9.7026, 52.2704], "km": 0.5, "src": "built-postcodes"}
+{"q": "p12", "cat": "postcode", "at": [-8.95, 51.9], "km": 0.5, "src": "built-postcodes"}
+{"q": "A63", "cat": "postcode", "at": [-6.0631, 53.1408], "km": 0.5, "src": "built-postcodes"}
+{"q": "A83", "cat": "postcode", "at": [-6.8323, 53.4142], "km": 0.5, "src": "built-postcodes"}
+{"q": "r42", "cat": "postcode", "at": [-7.9133, 53.0914], "km": 0.5, "src": "built-postcodes"}
+{"q": "v31", "cat": "postcode", "at": [-9.485, 52.4464], "km": 0.5, "src": "built-postcodes"}
+{"q": "v95", "cat": "postcode", "at": [-9.3983, 52.8553], "km": 0.5, "src": "built-postcodes"}
+{"q": "F31", "cat": "postcode", "at": [-9.2333, 53.6333], "km": 0.5, "src": "built-postcodes"}
+{"q": "d24", "cat": "postcode", "at": [-6.3713, 53.2851], "km": 0.5, "src": "built-postcodes"}
+{"q": "r14", "cat": "postcode", "at": [-6.9803, 52.9914], "km": 0.5, "src": "built-postcodes"}
+{"q": "e32", "cat": "postcode", "at": [-7.4131, 52.3492], "km": 0.5, "src": "built-postcodes"}
+{"q": "H16", "cat": "postcode", "at": [-7.0819, 54.0725], "km": 0.5, "src": "built-postcodes"}
+{"q": "v42", "cat": "postcode", "at": [-9.0611, 52.4492], "km": 0.5, "src": "built-postcodes"}
+{"q": "r32", "cat": "postcode", "at": [-7.2998, 53.0344], "km": 0.5, "src": "built-postcodes"}
+{"q": "r56", "cat": "postcode", "at": [-6.8304, 53.1469], "km": 0.5, "src": "built-postcodes"}
+{"q": "H62", "cat": "postcode", "at": [-8.5669, 53.1969], "km": 0.5, "src": "built-postcodes"}
+{"q": "V23", "cat": "postcode", "at": [-10.2222, 51.9486], "km": 0.5, "src": "built-postcodes"}
+{"q": "y21", "cat": "postcode", "at": [-6.5578, 52.5008], "km": 0.5, "src": "built-postcodes"}
+{"q": "A75", "cat": "postcode", "at": [-6.7333, 54.1167], "km": 0.5, "src": "built-postcodes"}
+{"q": "p67", "cat": "postcode", "at": [-8.2681, 52.2658], "km": 0.5, "src": "built-postcodes"}
+{"q": "E91", "cat": "postcode", "at": [-7.7039, 52.355], "km": 0.5, "src": "built-postcodes"}
+{"q": "D07", "cat": "postcode", "at": [-6.2918, 53.3615], "km": 0.5, "src": "built-postcodes"}
+{"q": "d14", "cat": "postcode", "at": [-6.2593, 53.296], "km": 0.5, "src": "built-postcodes"}
+{"q": "D04", "cat": "postcode", "at": [-6.2335, 53.3334], "km": 0.5, "src": "built-postcodes"}
+{"q": "P17", "cat": "postcode", "at": [-8.5306, 51.7075], "km": 0.5, "src": "built-postcodes"}
+{"q": "k67", "cat": "postcode", "at": [-6.2181, 53.4597], "km": 0.5, "src": "built-postcodes"}
+{"q": "D17", "cat": "postcode", "at": [-6.2058, 53.4006], "km": 0.5, "src": "built-postcodes"}
+{"q": "D06", "cat": "postcode", "at": [-6.2631, 53.3088], "km": 0.5, "src": "built-postcodes"}
+{"q": "V93", "cat": "postcode", "at": [-9.5833, 51.8833], "km": 0.5, "src": "built-postcodes"}
+{"q": "h65", "cat": "postcode", "at": [-8.7431, 53.2964], "km": 0.5, "src": "built-postcodes"}
+{"q": "n39", "cat": "postcode", "at": [-7.7982, 53.7254], "km": 0.5, "src": "built-postcodes"}
+{"q": "D10", "cat": "postcode", "at": [-6.3545, 53.3409], "km": 0.5, "src": "built-postcodes"}
+{"q": "P31", "cat": "postcode", "at": [-8.5833, 51.8833], "km": 0.5, "src": "built-postcodes"}
+{"q": "D20", "cat": "postcode", "at": [-6.3693, 53.3518], "km": 0.5, "src": "built-postcodes"}
+{"q": "p43", "cat": "postcode", "at": [-8.3986, 51.8117], "km": 0.5, "src": "built-postcodes"}
+{"q": "Y25", "cat": "postcode", "at": [-6.2925, 52.6747], "km": 0.5, "src": "built-postcodes"}
+{"q": "X91", "cat": "postcode", "at": [-7.1119, 52.2583], "km": 0.5, "src": "built-postcodes"}
+{"q": "T23", "cat": "postcode", "at": [-8.4702, 51.8972], "km": 0.5, "src": "built-postcodes"}
+{"q": "F93", "cat": "postcode", "at": [-7.4836, 54.8319], "km": 0.5, "src": "built-postcodes"}
+{"q": "a94", "cat": "postcode", "at": [-6.1778, 53.3015], "km": 0.5, "src": "built-postcodes"}
+{"q": "k45", "cat": "postcode", "at": [-6.1642, 53.5274], "km": 0.5, "src": "built-postcodes"}
+{"q": "P72", "cat": "postcode", "at": [-8.7425, 51.7469], "km": 0.5, "src": "built-postcodes"}
+{"q": "r35", "cat": "postcode", "at": [-7.4889, 53.2739], "km": 0.5, "src": "built-postcodes"}
+{"q": "r45", "cat": "postcode", "at": [-7.0497, 53.3453], "km": 0.5, "src": "built-postcodes"}
+{"q": "f52", "cat": "postcode", "at": [-8.3, 53.9667], "km": 0.5, "src": "built-postcodes"}
+{"q": "v14", "cat": "postcode", "at": [-8.8642, 52.7039], "km": 0.5, "src": "built-postcodes"}
+{"q": "A91", "cat": "postcode", "at": [-6.4167, 54.0], "km": 0.5, "src": "built-postcodes"}
+{"q": "D18", "cat": "postcode", "at": [-6.1774, 53.2469], "km": 0.5, "src": "built-postcodes"}
+{"q": "x35", "cat": "postcode", "at": [-7.6253, 52.0881], "km": 0.5, "src": "built-postcodes"}
+{"q": "e53", "cat": "postcode", "at": [-7.8017, 52.9511], "km": 0.5, "src": "built-postcodes"}
+{"q": "A42", "cat": "postcode", "at": [-6.3856, 53.5661], "km": 0.5, "src": "built-postcodes"}
+{"q": "X42", "cat": "postcode", "at": [-7.4258, 52.2097], "km": 0.5, "src": "built-postcodes"}
+{"q": "e21", "cat": "postcode", "at": [-7.9217, 52.3769], "km": 0.5, "src": "built-postcodes"}
+{"q": "A92", "cat": "postcode", "at": [-6.3478, 53.7189], "km": 0.5, "src": "built-postcodes"}
+{"q": "P61", "cat": "postcode", "at": [-8.2758, 52.1358], "km": 0.5, "src": "built-postcodes"}

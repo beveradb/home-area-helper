@@ -62,8 +62,8 @@ GENERIC_STREET = {
 # the word a street is filed under when it has another, in a region whose manifest names that
 # language (``geocode.language``). Keep in step with LANGUAGES in app/src/geocode.ts.
 LANGUAGE_GENERIC: dict[str, frozenset[str]] = {
-    "fr": frozenset("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier "
-                    "esplanade promenade faubourg residence lotissement".split()),
+    "fr": frozenset("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement clos ruelle chaussee venelle hameau cite dreve".split()),
+    "be": frozenset("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement clos ruelle chaussee venelle hameau cite dreve steenweg".split()),
     "es": frozenset("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa "
                     "passeig rua kalea glorieta pasaje".split()),
     "it": frozenset("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita".split()),

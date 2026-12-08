@@ -420,6 +420,8 @@ test.describe("A researcher moving to Utrecht for a job at the university hospit
 // shape. Someone opens the country's own address, names a real place there as people write it,
 // cycles 20 minutes, and gets areas. Each needs its region on the data host: it fails until then.
 const NEWCOMERS: { id: string; name: string; path: string; timezone: string; who: string; types: string; picks: RegExp }[] = [
+  { id: "ie", name: "Ireland", path: "/ie", timezone: "Europe/Dublin", who: "A lecturer moving to Dublin for a job at Trinity College", types: "Trinity College Dublin", picks: /Trinity College Dublin/ },
+  { id: "nir", name: "Northern Ireland", path: "/nir", timezone: "Europe/London", who: "A researcher moving to Belfast for a job at Queen's University", types: "Queen's University Belfast", picks: /Queen.s University Belfast/ },
   { id: "nz", name: "New Zealand", path: "/nz", timezone: "Pacific/Auckland", who: "A nurse moving to Auckland for a job at the city hospital", types: "Auckland City Hospital", picks: /Auckland City Hospital/ },
 ];
 for (const c of NEWCOMERS) {

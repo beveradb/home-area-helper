@@ -87,6 +87,18 @@
     "village-bare": 0.92,
     "postcode": 0.98
   },
+  "ie": {
+    "all": 0.96,
+    "town-bare": 0.96,
+    "village-bare": 0.95,
+    "postcode": 0.98
+  },
+  "nir": {
+    "all": 0.97,
+    "town-bare": 0.96,
+    "village-bare": 0.96,
+    "postcode": 0.98
+  },
   "us-vt": {
     "all": 0.93,
     "address-google": 0.92,
