@@ -469,7 +469,7 @@
   {"index": "names", "name": "Skagen"},
   {"index": "pc", "code": "5000"},
   {"index": "pc", "code": "8000"},
-  {"index": "find", "name": "Danmarks Tekniske Universitet"},
+  {"index": "names", "name": "Danmarks Tekniske Universitet", "kind": "university"},
   {"index": "addr", "name": "Nørrebrogade", "town": "København N"}
  ],
  "cz": [

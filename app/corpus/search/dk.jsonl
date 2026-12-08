@@ -1,0 +1,560 @@
+{"q": "dagmarsgade 4 ribe", "cat": "address-typed", "at": [8.76376, 55.32767], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Ydunsvej 62, 7800 Skive, Denmark", "cat": "address-full", "at": [9.05353, 56.54624], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "jasminparken 89a ribe", "cat": "address-typed", "at": [8.78969, 55.34902], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Viborgvej 28B, Skive", "cat": "address", "at": [9.04604, 56.56015], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "roagervej 348 ribe", "cat": "address-typed", "at": [8.82546, 55.25156], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Ramsdahlsvej 85, 7800 Skive, Denmark", "cat": "address-full", "at": [9.07448, 56.55062], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Brårupvej 8, 7800 Skive, Denmark", "cat": "address-full", "at": [9.03409, 56.55936], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "damparken 32 ribe", "cat": "address-typed", "at": [8.75892, 55.3236], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Syrenparken 22, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.78927, 55.34508], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "strandvejen 42e skive", "cat": "address-typed", "at": [9.05346, 56.57639], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "rosenbakken 4 skive", "cat": "address-typed", "at": [9.0365, 56.58006], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Solsikkevej 160, Skive", "cat": "address", "at": [9.0374, 56.58547], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Resenvej 54C, 7800 Skive, Denmark", "cat": "address-full", "at": [9.03045, 56.57781], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Toften 8, Ribe", "cat": "address", "at": [8.73609, 55.31442], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Skovbryder 2, Ribe", "cat": "address", "at": [8.75096, 55.31358], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Falhedevej 1A, 7800 Skive, Denmark", "cat": "address-full", "at": [8.96702, 56.43224], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Strandvejen 12, 7800 Skive, Denmark", "cat": "address-full", "at": [9.05208, 56.57265], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "frejasvej 19 skive", "cat": "address-typed", "at": [9.04901, 56.55105], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "bøge alle 4g ribe", "cat": "address-typed", "at": [8.77527, 55.32684], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Brårupvej 176, Skive", "cat": "address", "at": [9.03382, 56.54401], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "brorsons vej 3 skive", "cat": "address-typed", "at": [9.02932, 56.54915], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Engdraget 49, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.73539, 55.31269], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Møllegade 42, Skive", "cat": "address", "at": [9.02118, 56.56684], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Flyvej 18C, Skive", "cat": "address", "at": [9.03446, 56.52861], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "aage nielsens vej 28 skive", "cat": "address-typed", "at": [9.03395, 56.57581], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Vestervej 11, Ribe", "cat": "address", "at": [8.53559, 55.2748], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Arnumvej 39, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.92469, 55.25537], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "klokkedybet 1 skive", "cat": "address-typed", "at": [9.01855, 56.57935], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "primulavej 16 skive", "cat": "address-typed", "at": [9.03697, 56.58693], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Petuniavej 215, 7800 Skive, Denmark", "cat": "address-full", "at": [9.03854, 56.59346], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "kastanievænget 55 skive", "cat": "address-typed", "at": [9.0097, 56.54983], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "præstevejen 78 skive", "cat": "address-typed", "at": [8.88501, 56.54031], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Skovhaverne 14, 7800 Skive, Denmark", "cat": "address-full", "at": [9.04484, 56.57103], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Ved Mosen 35, 7800 Skive, Denmark", "cat": "address-full", "at": [9.02015, 56.57361], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Krabbes Alle 4, Ribe", "cat": "address", "at": [8.79392, 55.33823], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Dølbyvej 121E, Skive", "cat": "address", "at": [9.00502, 56.58327], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "gartnerjorden 15 skive", "cat": "address-typed", "at": [9.02538, 56.57015], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Frederiksgade 22, 7800 Skive, Denmark", "cat": "address-full", "at": [9.02325, 56.5675], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Jasminparken 14, Ribe", "cat": "address", "at": [8.78726, 55.3472], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Skovbakken 23, Skive", "cat": "address", "at": [9.03914, 56.57194], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Sportsvej 8, Ribe", "cat": "address", "at": [8.78016, 55.33234], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Primulavej 7, Skive", "cat": "address", "at": [9.03603, 56.58667], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "hemmersvej 37 skive", "cat": "address-typed", "at": [9.03459, 56.57343], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "rønnebærparken 80 ribe", "cat": "address-typed", "at": [8.79863, 55.34564], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "jasminparken 28 ribe", "cat": "address-typed", "at": [8.7884, 55.34743], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Frødalvej 8, 7800 Skive, Denmark", "cat": "address-full", "at": [8.96088, 56.59739], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Dåsbjergvej 46, 7800 Skive, Denmark", "cat": "address-full", "at": [9.01553, 56.47886], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Mejsevej 5, Skive", "cat": "address", "at": [9.03023, 56.57901], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Fyrrevænget 30, Skive", "cat": "address", "at": [9.01175, 56.55621], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Baldersvej 9B, Skive", "cat": "address", "at": [9.04353, 56.54418], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Huginsvej 4, Skive", "cat": "address", "at": [9.04607, 56.55546], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Varde Hovedvej 41, Ribe", "cat": "address", "at": [8.75394, 55.38405], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Ahornvænget 69, Skive", "cat": "address", "at": [9.00971, 56.55938], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Hasselvænget 37, Skive", "cat": "address", "at": [9.01054, 56.55229], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Dåsbjergvej 74B, Skive", "cat": "address", "at": [9.01043, 56.49047], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "svanes vej 86 ribe", "cat": "address-typed", "at": [8.79899, 55.33384], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "fiskergade 2c ribe", "cat": "address-typed", "at": [8.76281, 55.32903], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Åløkken 1B, 7800 Skive, Denmark", "cat": "address-full", "at": [9.00642, 56.44174], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Tangevej 59, Ribe", "cat": "address", "at": [8.78102, 55.32775], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Petuniavej 240, 7800 Skive, Denmark", "cat": "address-full", "at": [9.03315, 56.59309], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "sallinggade 2c skive", "cat": "address-typed", "at": [9.02663, 56.56849], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Skole Alle 6, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.6818, 55.29015], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Strengevej 11, Ribe", "cat": "address", "at": [8.77659, 55.31662], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "østergårdsbakken 1d skive", "cat": "address-typed", "at": [8.9981, 56.56916], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Gl Åvej 7, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.77979, 55.32494], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Hvitfeltsgade 26, 7800 Skive, Denmark", "cat": "address-full", "at": [9.02069, 56.57208], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "møllekrogen 9 skive", "cat": "address-typed", "at": [9.07437, 56.55463], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Norgaardsvej 13, 7800 Skive, Denmark", "cat": "address-full", "at": [9.02726, 56.57589], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Resenvej 74, 7800 Skive, Denmark", "cat": "address-full", "at": [9.02957, 56.57867], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "granvænget 11 skive", "cat": "address-typed", "at": [9.0134, 56.55407], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "hermelintoften 42 ribe", "cat": "address-typed", "at": [8.72748, 55.28053], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Sdr Kirkevej 9, Ribe", "cat": "address", "at": [8.67786, 55.28982], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Ø Åbølling Vej 15, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.8357, 55.2392], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Birkebakken 43, 7800 Skive, Denmark", "cat": "address-full", "at": [9.01438, 56.4343], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Asylgade 3, 7800 Skive, Denmark", "cat": "address-full", "at": [9.02548, 56.56674], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Gl Landevej 18, Ribe", "cat": "address", "at": [8.88063, 55.33177], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Ørstedsvej 11, Ribe", "cat": "address", "at": [8.77366, 55.34941], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Damparken 72, Ribe", "cat": "address", "at": [8.75965, 55.32346], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "jegstrupvej 2c skive", "cat": "address-typed", "at": [9.04824, 56.5421], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Odgaardsvej 30B, Skive", "cat": "address", "at": [9.02088, 56.56995], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Amstrupvej 1B, 7800 Skive, Denmark", "cat": "address-full", "at": [9.03284, 56.44074], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Roagervej 155, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.78233, 55.28855], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "kanalstien 19c ribe", "cat": "address-typed", "at": [8.68229, 55.33872], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Seminarievej 54B, Ribe", "cat": "address", "at": [8.78081, 55.32966], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "hedetoften 73 skive", "cat": "address-typed", "at": [9.03686, 56.54855], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "kirsebærvej 35 skive", "cat": "address-typed", "at": [9.01786, 56.59427], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Lyngtoften 59, 7800 Skive, Denmark", "cat": "address-full", "at": [9.0394, 56.54751], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Vindevej 116, 7800 Skive, Denmark", "cat": "address-full", "at": [9.00748, 56.58224], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Hillerupvej 20A, Ribe", "cat": "address", "at": [8.73466, 55.36136], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Trojelsvej 46, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.77962, 55.34802], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "sagasvej 100 skive", "cat": "address-typed", "at": [9.04897, 56.54308], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "frederiksgade 19d skive", "cat": "address-typed", "at": [9.02268, 56.56739], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Vestermarksvej 14, Ribe", "cat": "address", "at": [8.82455, 55.24542], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "roagervej 141c ribe", "cat": "address-typed", "at": [8.76932, 55.30076], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "feldingvang 10a skive", "cat": "address-typed", "at": [9.02474, 56.57663], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Vester Fælled Vej 4, 7800 Skive, Denmark", "cat": "address-full", "at": [9.00403, 56.56845], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Jebjerggårdvej 18, 7800 Skive, Denmark", "cat": "address-full", "at": [9.03335, 56.64259], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "koldingvej 84 ribe", "cat": "address-typed", "at": [8.89571, 55.39357], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "gartnerjorden 16 skive", "cat": "address-typed", "at": [9.02522, 56.57019], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Frederiksgade 20C, Skive", "cat": "address", "at": [9.0236, 56.56759], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "vindevej 7 skive", "cat": "address-typed", "at": [9.016, 56.57121], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "grønnegade 1 ribe", "cat": "address-typed", "at": [8.76158, 55.32864], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Petravej 11, Skive", "cat": "address", "at": [9.0123, 56.58175], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "dølbyvej 111 skive", "cat": "address-typed", "at": [9.00698, 56.58303], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "moltkes alle 4 ribe", "cat": "address-typed", "at": [8.77207, 55.3339], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "frederiksdal alle 83 skive", "cat": "address-typed", "at": [9.00596, 56.56711], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "lundgaardsvej 9 ribe", "cat": "address-typed", "at": [8.76786, 55.3434], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Svankærvej 38, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.79262, 55.32745], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Skjoldborgs Vej 28, Skive", "cat": "address", "at": [9.03009, 56.54641], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Normavej 57, 7800 Skive, Denmark", "cat": "address-full", "at": [9.02292, 56.58209], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Bjørnevej 3, 7800 Skive, Denmark", "cat": "address-full", "at": [9.03322, 56.53539], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Overdammen 5C, Ribe", "cat": "address", "at": [8.7626, 55.32871], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Frederiksgade 25, 7800 Skive, Denmark", "cat": "address-full", "at": [9.02112, 56.56741], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "hjortevej 4 skive", "cat": "address-typed", "at": [9.03371, 56.54094], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Resenvej 62A, 7800 Skive, Denmark", "cat": "address-full", "at": [9.02903, 56.57834], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Reberbanen 14, Skive", "cat": "address", "at": [9.02431, 56.56518], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Margretevej 75, 7800 Skive, Denmark", "cat": "address-full", "at": [8.99794, 56.58337], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Nordbanevej 17C, 7800 Skive, Denmark", "cat": "address-full", "at": [9.03126, 56.56846], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Huginsvej 87D, 7800 Skive, Denmark", "cat": "address-full", "at": [9.04856, 56.55359], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Katrinevej 59, Skive", "cat": "address", "at": [8.99405, 56.58676], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Rudemøllevej 89, 7800 Skive, Denmark", "cat": "address-full", "at": [9.01695, 56.6084], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Ørstedsvej 19, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.77119, 55.34881], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "hemmersvej 14 skive", "cat": "address-typed", "at": [9.03441, 56.57106], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Kjeldbjergvej 25B, 7800 Skive, Denmark", "cat": "address-full", "at": [9.05776, 56.46751], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "harevej 37 ribe", "cat": "address-typed", "at": [8.72195, 55.28234], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Tranevænget 11, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.7837, 55.34827], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Øster Vedsted Vej 70, Ribe", "cat": "address", "at": [8.73738, 55.31585], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "brombærvej 15 skive", "cat": "address-typed", "at": [9.02671, 56.58664], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Katkjærvej 30, Skive", "cat": "address", "at": [8.9979, 56.56674], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Obbekærparken 84, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.77977, 55.33829], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "jasminparken 59 ribe", "cat": "address-typed", "at": [8.78909, 55.34839], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Haulundvej 95, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.76132, 55.31831], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "østertorv 9b skive", "cat": "address-typed", "at": [9.03078, 56.56532], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Brorsons Vej 13, Skive", "cat": "address", "at": [9.02793, 56.54876], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "skrænten 1 skive", "cat": "address-typed", "at": [9.03604, 56.55827], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Vesterlundvej 20, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.81771, 55.27887], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Østergårdsbakken 1B, 7800 Skive, Denmark", "cat": "address-full", "at": [8.99851, 56.56939], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Samsøgade 12, 7800 Skive, Denmark", "cat": "address-full", "at": [9.01728, 56.57201], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "odgaardsvej 9a skive", "cat": "address-typed", "at": [9.02035, 56.56972], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Bakkevænget 5, Skive", "cat": "address", "at": [9.05088, 56.47464], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Flynderstræde 90, Skive", "cat": "address", "at": [9.05162, 56.56511], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Grævlingetoften 17, Ribe", "cat": "address", "at": [8.72384, 55.28336], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "krokusvej 1 skive", "cat": "address-typed", "at": [9.03368, 56.58572], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Sagasvej 176, Skive", "cat": "address", "at": [9.0506, 56.54299], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "sønderportsgade 9 ribe", "cat": "address-typed", "at": [8.76185, 55.32743], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "sdr farup vej 36 ribe", "cat": "address-typed", "at": [8.69425, 55.30543], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Rudemøllevej 85, 7800 Skive, Denmark", "cat": "address-full", "at": [9.01515, 56.60766], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "kløjsvej 1 ribe", "cat": "address-typed", "at": [8.68247, 55.29424], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Villebølvej 8, Ribe", "cat": "address", "at": [8.88237, 55.39606], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Thøgersens Alle 43, Ribe", "cat": "address", "at": [8.79651, 55.34003], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Tangevej 25B, Ribe", "cat": "address", "at": [8.77545, 55.32859], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Mejsevænget 6, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.77608, 55.3418], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "fasanvej 3 ribe", "cat": "address-typed", "at": [8.77627, 55.34104], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Glentevænget 5C, Ribe", "cat": "address", "at": [8.78726, 55.34392], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "V. Børstingvej 3, Skive", "cat": "address", "at": [9.05631, 56.46319], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Farupvej 8C, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.76384, 55.3426], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "kisumvej 34 skive", "cat": "address-typed", "at": [8.94074, 56.53497], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "åkjærvej 17 skive", "cat": "address-typed", "at": [8.99575, 56.47489], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "svankærvej 12 ribe", "cat": "address-typed", "at": [8.78923, 55.32762], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Hindborgvej 75, Skive", "cat": "address", "at": [8.9571, 56.63102], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Furvej 41, Skive", "cat": "address", "at": [9.04123, 56.63347], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "ole rømers vej 27 ribe", "cat": "address-typed", "at": [8.77865, 55.35615], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Grønnegade 9A, Ribe", "cat": "address", "at": [8.76122, 55.3289], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "villebølvej 12 ribe", "cat": "address-typed", "at": [8.88933, 55.39893], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Strengevej 55A, Ribe", "cat": "address", "at": [8.78067, 55.29924], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Toftevej 23, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.723, 55.27518], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "hermelintoften 36 ribe", "cat": "address-typed", "at": [8.72703, 55.28045], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "marianevej 45 skive", "cat": "address-typed", "at": [9.00956, 56.58436], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "baldersvej 33 skive", "cat": "address-typed", "at": [9.04283, 56.54506], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Huginsvej 81F, Skive", "cat": "address", "at": [9.04804, 56.55371], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Idræts Alle 2, Ribe", "cat": "address", "at": [8.78001, 55.32567], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Sallinggade 10I, Skive", "cat": "address", "at": [9.02505, 56.56899], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Nattergalevænget 10, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.7826, 55.34591], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "kammerslusevej 8 ribe", "cat": "address-typed", "at": [8.72964, 55.35499], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Margretevej 35, Skive", "cat": "address", "at": [9.00072, 56.58243], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Brøndumvej 57, 7800 Skive, Denmark", "cat": "address-full", "at": [8.9557, 56.59378], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Bjerreskovparken 64, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.79186, 55.35026], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "kastanievænget 26 skive", "cat": "address-typed", "at": [9.01181, 56.55183], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Brårupparken 56C, Skive", "cat": "address", "at": [9.03865, 56.54554], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "furvej 7b skive", "cat": "address-typed", "at": [9.02442, 56.59019], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "frederiksdal alle 16b skive", "cat": "address-typed", "at": [9.01753, 56.56729], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Villebølvej 14, Ribe", "cat": "address", "at": [8.88428, 55.40288], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Kielgastvej 16, 7800 Skive, Denmark", "cat": "address-full", "at": [9.03182, 56.57158], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "korsbrødregade 26 ribe", "cat": "address-typed", "at": [8.75922, 55.32932], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "strandvejen 38a skive", "cat": "address-typed", "at": [9.05177, 56.57638], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "hedetoften 9 skive", "cat": "address-typed", "at": [9.03622, 56.55214], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Haderslevvej 48, Ribe", "cat": "address", "at": [8.77355, 55.31742], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Hølleskovvej 1, Ribe", "cat": "address", "at": [8.9014, 55.24838], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Haulundvej 104, Ribe", "cat": "address", "at": [8.75953, 55.32033], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Falkevej 18, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.78189, 55.34113], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "sandbyvej 26 skive", "cat": "address-typed", "at": [9.03966, 56.57442], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Sct Nicolaj Gade 12, Ribe", "cat": "address", "at": [8.76808, 55.32889], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "begonievej 7 skive", "cat": "address-typed", "at": [9.02894, 56.59296], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Fredensgade 9, Skive", "cat": "address", "at": [9.02839, 56.56457], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Fjordvej 78, Skive", "cat": "address", "at": [9.05019, 56.56665], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Lyngtoften 36, Skive", "cat": "address", "at": [9.03901, 56.54907], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Petuniavej 262, Skive", "cat": "address", "at": [9.03609, 56.59261], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Vesterengevej 10, Ribe", "cat": "address", "at": [8.83414, 55.35251], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Højgade 7, 7800 Skive, Denmark", "cat": "address-full", "at": [9.01592, 56.56935], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "liselund 13 skive", "cat": "address-typed", "at": [9.02323, 56.56134], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Bøgevænget 7, 7800 Skive, Denmark", "cat": "address-full", "at": [9.01386, 56.55651], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Erantisvej 8, Skive", "cat": "address", "at": [9.03006, 56.5886], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Sandvigvej 1, Skive", "cat": "address", "at": [9.05734, 56.55397], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Bækkeblink 11, 7800 Skive, Denmark", "cat": "address-full", "at": [9.01522, 56.57398], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Koldingvej 60, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.86728, 55.38753], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Svansøvej 7, Skive", "cat": "address", "at": [9.00695, 56.52399], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Ll Roagervej 4, Ribe", "cat": "address", "at": [8.82449, 55.25162], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "engdraget 3 ribe", "cat": "address-typed", "at": [8.73492, 55.31399], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Rønnebærparken 192, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.79554, 55.34497], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Bilstrupvej 27, 7800 Skive, Denmark", "cat": "address-full", "at": [9.02023, 56.5502], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Tolstrupvej 14, Skive", "cat": "address", "at": [8.98494, 56.59634], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Frilandsvej 7, 7800 Skive, Denmark", "cat": "address-full", "at": [9.01217, 56.57216], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "skrubbestræde 40 skive", "cat": "address-typed", "at": [9.05053, 56.56538], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Sagasvej 59, Skive", "cat": "address", "at": [9.04912, 56.54429], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Gravsgade 31, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.7613, 55.32594], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Vestre Alle 21, 7800 Skive, Denmark", "cat": "address-full", "at": [9.01276, 56.57089], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Gl Grænse Vej 28, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.82288, 55.26012], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Krarupvej 6B, 7800 Skive, Denmark", "cat": "address-full", "at": [8.95772, 56.59557], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "bregendalsvej 19 skive", "cat": "address-typed", "at": [9.01793, 56.48315], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Norgaardsvej 108, 7800 Skive, Denmark", "cat": "address-full", "at": [9.01715, 56.57263], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "harald kiddes vej 4 skive", "cat": "address-typed", "at": [9.0546, 56.47354], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Baldersvej 97, 7800 Skive, Denmark", "cat": "address-full", "at": [9.04171, 56.54664], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Kirkevej 5, 7800 Skive, Denmark", "cat": "address-full", "at": [9.03026, 56.59004], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Anlægsgade 5, 7800 Skive, Denmark", "cat": "address-full", "at": [9.03237, 56.56875], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Stampemøllevej 18A, Ribe", "cat": "address", "at": [8.75878, 55.32205], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Erik Menveds Vej 8, Ribe", "cat": "address", "at": [8.75899, 55.33066], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "baldersvej 8 skive", "cat": "address-typed", "at": [9.04544, 56.54582], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "mågevænget 5 ribe", "cat": "address-typed", "at": [8.78509, 55.34721], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Øster Vedsted Vej 90, Ribe", "cat": "address", "at": [8.73377, 55.3162], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Lundhedevej 10, Skive", "cat": "address", "at": [8.96407, 56.55652], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Sallinggade 4D, 7800 Skive, Denmark", "cat": "address-full", "at": [9.02591, 56.56856], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Finsensvej 4, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.7856, 55.3255], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Vibevænget 10, Ribe", "cat": "address", "at": [8.77977, 55.34129], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Brøndumvej 67, 7800 Skive, Denmark", "cat": "address-full", "at": [8.95374, 56.59401], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "thinggade 9a skive", "cat": "address-typed", "at": [9.02794, 56.56618], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "tørvevej 32 ribe", "cat": "address-typed", "at": [8.73963, 55.29731], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Marienlyst Strand 13, Skive", "cat": "address", "at": [9.03778, 56.59693], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Kirsebærvej 63, 7800 Skive, Denmark", "cat": "address-full", "at": [9.01954, 56.59529], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Enderupvej 27, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.72273, 55.27636], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "willemoesvej 2 ribe", "cat": "address-typed", "at": [8.77951, 55.32921], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "viborgvej 102 skive", "cat": "address-typed", "at": [9.07707, 56.55318], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "rudemøllevej 8 skive", "cat": "address-typed", "at": [8.96245, 56.5957], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Vester Fælled Vej 14, 7800 Skive, Denmark", "cat": "address-full", "at": [9.0032, 56.56787], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "frejasvej 47 skive", "cat": "address-typed", "at": [9.04723, 56.55114], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "vindevej 13d skive", "cat": "address-typed", "at": [9.0153, 56.57134], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Frederiksdal Alle 66B, Skive", "cat": "address", "at": [9.00549, 56.56756], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Ringparken 9B, Skive", "cat": "address", "at": [9.02362, 56.57431], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "dåsbjergvej 5 skive", "cat": "address-typed", "at": [9.0057, 56.4436], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "engdraget 11 ribe", "cat": "address-typed", "at": [8.73667, 55.31378], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Marius Jensens Vej 18, Skive", "cat": "address", "at": [9.02602, 56.56145], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Lærkevej 21, 7800 Skive, Denmark", "cat": "address-full", "at": [9.02674, 56.57661], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "V. Børstingvej 1, 7800 Skive, Denmark", "cat": "address-full", "at": [9.05716, 56.4673], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Petuniavej 25, Skive", "cat": "address", "at": [9.03182, 56.59413], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Sdr Strandvej 38, Ribe", "cat": "address", "at": [8.53801, 55.26978], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Tornskadevænget 7, Ribe", "cat": "address", "at": [8.78237, 55.34528], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Skovbakken 54, Skive", "cat": "address", "at": [9.04247, 56.57563], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "åparken 2 skive", "cat": "address-typed", "at": [9.0322, 56.56424], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Frederiksdal Alle 81, 7800 Skive, Denmark", "cat": "address-full", "at": [9.0061, 56.56715], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "kærvænget 33 skive", "cat": "address-typed", "at": [9.06726, 56.55167], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "enghavevej 30 skive", "cat": "address-typed", "at": [9.02205, 56.57204], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Egerisvej 128, 7800 Skive, Denmark", "cat": "address-full", "at": [9.03063, 56.55584], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "damparken 91 ribe", "cat": "address-typed", "at": [8.7608, 55.32397], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Bjerreskovparken 44, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.78985, 55.35085], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "holstebrovej 15 skive", "cat": "address-typed", "at": [9.0177, 56.56786], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Kjeldbjergvej 38, Skive", "cat": "address", "at": [9.0543, 56.47104], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Frederiksdal Alle 15B, Skive", "cat": "address", "at": [9.01722, 56.56608], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Normavej 22, 7800 Skive, Denmark", "cat": "address-full", "at": [9.0228, 56.58072], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "ballingvej 31 skive", "cat": "address-typed", "at": [8.96219, 56.5946], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "ahornvænget 106 skive", "cat": "address-typed", "at": [9.00852, 56.56041], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Engdalsvej 2B, 7800 Skive, Denmark", "cat": "address-full", "at": [9.03336, 56.55855], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Gefionsvej 48, 7800 Skive, Denmark", "cat": "address-full", "at": [9.04862, 56.55322], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Enghavevej 12, Skive", "cat": "address", "at": [9.02121, 56.57093], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Gl Grænse Vej 2, Ribe", "cat": "address", "at": [8.82368, 55.27767], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "rønbjergparken 49 skive", "cat": "address-typed", "at": [8.93906, 56.5367], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Solhaven 18, Skive", "cat": "address", "at": [9.01645, 56.53883], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Allegade 40, 7800 Skive, Denmark", "cat": "address-full", "at": [9.02493, 56.57215], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "allegade 53 skive", "cat": "address-typed", "at": [9.02547, 56.57323], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "frødalvej 12 skive", "cat": "address-typed", "at": [8.96133, 56.59716], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Fjordvej 70, Skive", "cat": "address", "at": [9.05033, 56.5673], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Margretevej 5, 7800 Skive, Denmark", "cat": "address-full", "at": [9.00549, 56.5821], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "købmandsvej 6 ribe", "cat": "address-typed", "at": [8.73638, 55.36036], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Valmuevej 3, Skive", "cat": "address", "at": [9.03259, 56.58887], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Bundgårdsvej 9A, 7800 Skive, Denmark", "cat": "address-full", "at": [9.0541, 56.4749], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Horslundvej 5, Ribe", "cat": "address", "at": [8.88038, 55.35176], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "hermelintoften 26 ribe", "cat": "address-typed", "at": [8.72624, 55.2802], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Kærbølvej 46T, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.73898, 55.35822], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Violvej 283, 7800 Skive, Denmark", "cat": "address-full", "at": [9.04021, 56.58587], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Skyttevej 13D, Skive", "cat": "address", "at": [9.02393, 56.54328], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Egerishave 32, 7800 Skive, Denmark", "cat": "address-full", "at": [9.03196, 56.54933], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Industrivej 38A, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.77332, 55.35596], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "kastanievænget 42 skive", "cat": "address-typed", "at": [9.01014, 56.55159], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Jyllandsgade 34, 7800 Skive, Denmark", "cat": "address-full", "at": [9.02512, 56.57119], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Vestre Skivevej 101, 7800 Skive, Denmark", "cat": "address-full", "at": [9.0715, 56.44644], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Spurvevænget 6, Ribe", "cat": "address", "at": [8.77651, 55.34257], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Hvitfeltsgade 12, 7800 Skive, Denmark", "cat": "address-full", "at": [9.02002, 56.57106], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Parcelvej 4, Skive", "cat": "address", "at": [9.03486, 56.55928], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Hjelmvej 1, 7800 Skive, Denmark", "cat": "address-full", "at": [8.96648, 56.47063], "km": 0.3, "src": "register-held-out", "county": "Skive"}
+{"q": "Haulundvej 168F, Ribe", "cat": "address", "at": [8.75853, 55.31682], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Tvedgade 21, 6760 Ribe, Denmark", "cat": "address-full", "at": [8.76948, 55.3302], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "kløvertoft 14 ribe", "cat": "address-typed", "at": [8.72299, 55.27432], "km": 0.3, "src": "register-held-out", "county": "Ribe"}
+{"q": "Maribo", "cat": "town-bare", "at": [11.50017, 54.77662], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Slagelse", "cat": "town-bare", "at": [11.35459, 55.40276], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Stoholm", "cat": "village-bare", "at": [9.14617, 56.48454], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Vester Hassing", "cat": "village-bare", "at": [10.12558, 57.06767], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Dianalund", "cat": "village-bare", "at": [11.4925, 55.53133], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Lystrup", "cat": "town-bare", "at": [10.46887, 56.49839], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Holstebro", "cat": "town-bare", "at": [8.61607, 56.36009], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Hjørring", "cat": "town-bare", "at": [9.98229, 57.46417], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Framlev", "cat": "village-bare", "at": [10.01318, 56.15664], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Frejlev", "cat": "village-bare", "at": [9.81711, 57.00623], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Horsens", "cat": "town-bare", "at": [9.85034, 55.86066], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Vrå", "cat": "village-bare", "at": [9.94176, 57.3537], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tårnby", "cat": "town-bare", "at": [12.60035, 55.6303], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Nordby", "cat": "village-bare", "at": [8.39786, 55.44603], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Skælskør", "cat": "town-bare", "at": [11.29352, 55.25058], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Taastrup", "cat": "town-bare", "at": [12.3016, 55.65006], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Mariager", "cat": "village-bare", "at": [9.97515, 56.64985], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sakskøbing", "cat": "village-bare", "at": [11.62599, 54.7997], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sindal", "cat": "village-bare", "at": [10.20312, 57.47117], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Helsinge", "cat": "town-bare", "at": [12.19752, 56.02283], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Aars", "cat": "town-bare", "at": [9.51441, 56.80399], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Høruphav", "cat": "village-bare", "at": [9.89872, 54.91017], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Viborg", "cat": "town-bare", "at": [9.40201, 56.45319], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Åbybro", "cat": "town-bare", "at": [9.72996, 57.16249], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Nordborg", "cat": "town-bare", "at": [9.7408, 55.05732], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Løkken", "cat": "town-bare", "at": [9.71466, 57.37047], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Assens", "cat": "town-bare", "at": [9.90081, 55.27023], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Sønderborg", "cat": "town-bare", "at": [9.78917, 54.90896], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Helsingør", "cat": "town-bare", "at": [12.6136, 56.03606], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Rønde", "cat": "village-bare", "at": [10.47505, 56.30145], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Assentoft", "cat": "village-bare", "at": [10.1517, 56.4421], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Greve", "cat": "town-bare", "at": [12.3, 55.58333], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Gråsten", "cat": "village-bare", "at": [9.59523, 54.91918], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Copenhagen", "cat": "town-bare", "at": [12.56553, 55.67594], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Nibe", "cat": "town-bare", "at": [9.63917, 56.9815], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Farum", "cat": "town-bare", "at": [12.36066, 55.80858], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Græsted", "cat": "village-bare", "at": [12.28512, 56.06558], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Beder", "cat": "town-bare", "at": [10.21179, 56.06025], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Tranbjerg", "cat": "town-bare", "at": [10.13605, 56.09519], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Mårslet", "cat": "town-bare", "at": [10.16112, 56.0669], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ganløse", "cat": "village-bare", "at": [12.26421, 55.79124], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Rønnede", "cat": "village-bare", "at": [12.02125, 55.2571], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hørning", "cat": "town-bare", "at": [10.20018, 56.412], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Hornslet", "cat": "town-bare", "at": [10.32041, 56.3155], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Glamsbjerg", "cat": "village-bare", "at": [10.10483, 55.27237], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ølgod", "cat": "village-bare", "at": [8.62859, 55.80682], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hillerød", "cat": "town-bare", "at": [12.30081, 55.92791], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Nyborg", "cat": "town-bare", "at": [10.78964, 55.31274], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Skagen", "cat": "town-bare", "at": [10.58394, 57.72093], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Tranekær", "cat": "town-bare", "at": [10.84381, 54.9976], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Svogerslev", "cat": "village-bare", "at": [12.01465, 55.63423], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ringe", "cat": "town-bare", "at": [10.4786, 55.23828], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Strib", "cat": "town-bare", "at": [9.76748, 55.54021], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Faaborg", "cat": "town-bare", "at": [10.24226, 55.0951], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Harlev", "cat": "village-bare", "at": [9.99601, 56.14105], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Toftlund", "cat": "village-bare", "at": [9.06925, 55.18858], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hammel", "cat": "town-bare", "at": [9.86316, 56.25762], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Trige", "cat": "village-bare", "at": [10.1484, 56.25291], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tølløse", "cat": "village-bare", "at": [11.77034, 55.6125], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gammel Virum", "cat": "town-bare", "at": [12.46958, 55.78997], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Gjellerup", "cat": "village-bare", "at": [9.05467, 56.14616], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Give", "cat": "town-bare", "at": [9.23769, 55.84523], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Frederiksværk", "cat": "town-bare", "at": [12.0225, 55.97073], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ringsted", "cat": "town-bare", "at": [11.79011, 55.4426], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Tommerup Stationsby", "cat": "village-bare", "at": [10.17594, 55.34535], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hundested", "cat": "town-bare", "at": [11.85044, 55.96397], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ry", "cat": "town-bare", "at": [9.76505, 56.09038], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ribe", "cat": "town-bare", "at": [8.76966, 55.33051], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Nexø", "cat": "village-bare", "at": [15.13058, 55.06067], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Varde", "cat": "town-bare", "at": [8.48069, 55.62112], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Juelsminde", "cat": "village-bare", "at": [10.01668, 55.70876], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Glostrup", "cat": "town-bare", "at": [12.40377, 55.6666], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Århus", "cat": "town-bare", "at": [10.21076, 56.15674], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Tarm", "cat": "village-bare", "at": [8.53041, 55.90861], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Avlum", "cat": "village-bare", "at": [8.79256, 56.26539], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Skanderborg", "cat": "town-bare", "at": [9.93177, 56.03434], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Klarup", "cat": "town-bare", "at": [10.05617, 57.01194], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Taulov", "cat": "village-bare", "at": [9.61553, 55.54582], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Farsø", "cat": "village-bare", "at": [9.33925, 56.77276], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kerteminde", "cat": "town-bare", "at": [10.65769, 55.44903], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Malling", "cat": "town-bare", "at": [10.19632, 56.03632], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Hammerum", "cat": "village-bare", "at": [9.06121, 56.13361], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Brøndby Strand", "cat": "town-bare", "at": [12.42219, 55.61782], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Viby", "cat": "town-bare", "at": [10.15145, 56.12259], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Strøby Egede", "cat": "village-bare", "at": [12.24502, 55.41382], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hørsholm", "cat": "town-bare", "at": [12.50111, 55.88098], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Hjallerup", "cat": "village-bare", "at": [10.14571, 57.16466], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hadsten", "cat": "town-bare", "at": [10.04931, 56.32819], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Aabenraa", "cat": "town-bare", "at": [9.41741, 55.04434], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Frederiksberg", "cat": "village-bare", "at": [11.56934, 55.41618], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Birkerød", "cat": "town-bare", "at": [12.42791, 55.84759], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Rødovre", "cat": "town-bare", "at": [12.45373, 55.68062], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Randers", "cat": "town-bare", "at": [10.03639, 56.4607], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Auning", "cat": "village-bare", "at": [10.37818, 56.43079], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Esbjerg", "cat": "town-bare", "at": [8.45187, 55.47028], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Seden", "cat": "village-bare", "at": [10.44265, 55.42648], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ebeltoft", "cat": "town-bare", "at": [10.6821, 56.19442], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Skive", "cat": "town-bare", "at": [9.02707, 56.56699], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Hurup", "cat": "village-bare", "at": [8.41953, 56.74944], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Pandrup", "cat": "village-bare", "at": [9.67569, 57.22147], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kirke Eskilstrup", "cat": "village-bare", "at": [11.76723, 55.57461], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Klemensker", "cat": "village-bare", "at": [14.8099, 55.17267], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Skals", "cat": "village-bare", "at": [9.40381, 56.55676], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gadstrup", "cat": "village-bare", "at": [12.09493, 55.56915], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Thyborøn", "cat": "village-bare", "at": [8.21238, 56.69846], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Skårup", "cat": "village-bare", "at": [10.6904, 55.09108], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Marielyst", "cat": "village-bare", "at": [11.96405, 54.69218], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sulsted", "cat": "village-bare", "at": [9.95667, 57.16343], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Birkende", "cat": "village-bare", "at": [10.56317, 55.38074], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Svebølle", "cat": "village-bare", "at": [11.28658, 55.65183], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gevninge", "cat": "village-bare", "at": [11.95724, 55.64544], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Vammen", "cat": "village-bare", "at": [9.573, 56.53062], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kvistgård", "cat": "village-bare", "at": [12.50446, 55.99348], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gørlev", "cat": "village-bare", "at": [11.22708, 55.53926], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ulfborg", "cat": "village-bare", "at": [8.32167, 56.26725], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Nagelsti", "cat": "village-bare", "at": [11.84497, 54.74757], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Fuglebjerg", "cat": "village-bare", "at": [11.54766, 55.30604], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Nørre Vejrup", "cat": "village-bare", "at": [8.78346, 55.52153], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Liseleje", "cat": "village-bare", "at": [11.96544, 56.01295], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Neder Vindinge", "cat": "village-bare", "at": [11.88356, 55.03211], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Vivild", "cat": "village-bare", "at": [10.44531, 56.4837], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Reersø", "cat": "village-bare", "at": [11.11027, 55.52472], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Store Darum", "cat": "village-bare", "at": [8.65469, 55.42643], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Herskind", "cat": "village-bare", "at": [9.96667, 56.18333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Andrup", "cat": "village-bare", "at": [8.53682, 55.50004], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Harndrup", "cat": "village-bare", "at": [10.02165, 55.46658], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Skovby", "cat": "village-bare", "at": [9.94523, 56.15672], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Osted", "cat": "village-bare", "at": [11.95786, 55.56228], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Svaneke", "cat": "village-bare", "at": [15.14139, 55.13574], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Søvang", "cat": "village-bare", "at": [12.61608, 55.56886], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ruds-Vedby", "cat": "village-bare", "at": [11.37957, 55.54093], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tistrup", "cat": "village-bare", "at": [8.61028, 55.72363], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Nørager", "cat": "village-bare", "at": [9.62996, 56.70642], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Nissumby", "cat": "village-bare", "at": [8.39707, 56.55624], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gelsted", "cat": "village-bare", "at": [9.97314, 55.39878], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Søllested", "cat": "village-bare", "at": [11.27123, 54.81019], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gørding", "cat": "village-bare", "at": [8.7974, 55.47465], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Birkelse", "cat": "village-bare", "at": [9.68599, 57.15002], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gredstedbro", "cat": "village-bare", "at": [8.74456, 55.39749], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ejby", "cat": "village-bare", "at": [11.84725, 55.68923], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tisvilde", "cat": "village-bare", "at": [12.09752, 56.05743], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tommerup", "cat": "village-bare", "at": [10.20659, 55.31952], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Brejning", "cat": "village-bare", "at": [9.67217, 55.66594], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Nødebo", "cat": "village-bare", "at": [12.34685, 55.97877], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Store Andst", "cat": "village-bare", "at": [9.23197, 55.48338], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Løjt Kirkeby", "cat": "village-bare", "at": [9.46084, 55.08959], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Eskilstrup", "cat": "village-bare", "at": [11.88668, 54.85574], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Guldager", "cat": "village-bare", "at": [8.40071, 55.53162], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Brenderup", "cat": "village-bare", "at": [9.97908, 55.48407], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Allinge", "cat": "village-bare", "at": [14.80236, 55.27589], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ålbæk", "cat": "village-bare", "at": [10.40456, 57.59253], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Rødby", "cat": "village-bare", "at": [11.38885, 54.69495], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gjern", "cat": "village-bare", "at": [9.73912, 56.23023], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Vester Hornum", "cat": "village-bare", "at": [9.3599, 56.8316], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Spentrup", "cat": "village-bare", "at": [10.03792, 56.53703], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Rågeleje", "cat": "village-bare", "at": [12.16538, 56.0981], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Holeby", "cat": "village-bare", "at": [11.46416, 54.71148], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ulstrup", "cat": "village-bare", "at": [9.79354, 56.38994], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Veksø", "cat": "village-bare", "at": [12.23837, 55.75473], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Store Damme", "cat": "village-bare", "at": [12.1631, 54.9151], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Elling", "cat": "village-bare", "at": [10.47988, 57.47689], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Undløse", "cat": "village-bare", "at": [11.58826, 55.60451], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Buddinge", "cat": "village-bare", "at": [12.49532, 55.74818], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Blenstrup", "cat": "village-bare", "at": [10.01241, 56.88002], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Idestrup", "cat": "village-bare", "at": [11.95674, 54.74312], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Glumsø", "cat": "village-bare", "at": [11.68557, 55.35679], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tylstrup", "cat": "village-bare", "at": [9.95308, 57.1947], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Lønstrup", "cat": "village-bare", "at": [9.79616, 57.46956], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Over Holluf", "cat": "village-bare", "at": [10.46977, 55.35771], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Karup", "cat": "village-bare", "at": [9.16835, 56.30673], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hatting", "cat": "village-bare", "at": [9.76948, 55.85295], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tørring", "cat": "village-bare", "at": [9.48333, 55.85], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kruså", "cat": "village-bare", "at": [9.40129, 54.85097], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Nørre Vorupør", "cat": "village-bare", "at": [8.37533, 56.95103], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Solrød", "cat": "village-bare", "at": [12.1827, 55.53628], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bække", "cat": "village-bare", "at": [9.13974, 55.57025], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Algestrup", "cat": "village-bare", "at": [12.07801, 55.37731], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Troense", "cat": "village-bare", "at": [10.64361, 55.03324], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ørbæk", "cat": "village-bare", "at": [10.67075, 55.25849], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bækmarksbro", "cat": "village-bare", "at": [8.307, 56.41528], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tejn", "cat": "village-bare", "at": [14.8405, 55.2469], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hvalpsund", "cat": "village-bare", "at": [9.19752, 56.70037], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Nysted", "cat": "village-bare", "at": [11.73426, 54.66513], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bælum", "cat": "village-bare", "at": [10.11978, 56.83002], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Them", "cat": "village-bare", "at": [9.54866, 56.09426], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Janderup", "cat": "village-bare", "at": [8.37283, 55.62546], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tårs", "cat": "village-bare", "at": [10.11667, 57.38333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Byrum", "cat": "village-bare", "at": [10.99738, 57.25679], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Thorsø", "cat": "village-bare", "at": [9.78916, 56.29953], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Nørre Bindslev", "cat": "village-bare", "at": [10.19868, 57.54161], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ranum", "cat": "village-bare", "at": [9.22872, 56.89725], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Agerskov", "cat": "village-bare", "at": [9.13552, 55.12889], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Øster Vedsted", "cat": "village-bare", "at": [8.73607, 55.31471], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kettinge", "cat": "village-bare", "at": [11.72828, 54.69669], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tarp", "cat": "village-bare", "at": [8.4639, 55.52511], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gedsted", "cat": "village-bare", "at": [9.33667, 56.68915], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gudhjem", "cat": "village-bare", "at": [14.97128, 55.21047], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Assens", "cat": "village-bare", "at": [10.06238, 56.67604], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gedser", "cat": "village-bare", "at": [11.93004, 54.57644], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Knebel", "cat": "village-bare", "at": [10.48865, 56.21411], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "6933", "cat": "postcode", "at": [8.86108, 56.01851], "km": 0.5, "src": "built-postcodes"}
+{"q": "3050", "cat": "postcode", "at": [12.5221, 55.96042], "km": 0.5, "src": "built-postcodes"}
+{"q": "5853", "cat": "postcode", "at": [10.66099, 55.26403], "km": 0.5, "src": "built-postcodes"}
+{"q": "8950", "cat": "postcode", "at": [10.33339, 56.52941], "km": 0.5, "src": "built-postcodes"}
+{"q": "4230", "cat": "postcode", "at": [11.30406, 55.25188], "km": 0.5, "src": "built-postcodes"}
+{"q": "9600", "cat": "postcode", "at": [9.49786, 56.80568], "km": 0.5, "src": "built-postcodes"}
+{"q": "9310", "cat": "postcode", "at": [10.06587, 57.10002], "km": 0.5, "src": "built-postcodes"}
+{"q": "6100", "cat": "postcode", "at": [9.52374, 55.24323], "km": 0.5, "src": "built-postcodes"}
+{"q": "4140", "cat": "postcode", "at": [11.97876, 55.49528], "km": 0.5, "src": "built-postcodes"}
+{"q": "8530", "cat": "postcode", "at": [10.24946, 56.26327], "km": 0.5, "src": "built-postcodes"}
+{"q": "3200", "cat": "postcode", "at": [12.18512, 56.01616], "km": 0.5, "src": "built-postcodes"}
+{"q": "9000", "cat": "postcode", "at": [9.91345, 57.03943], "km": 0.5, "src": "built-postcodes"}
+{"q": "8000", "cat": "postcode", "at": [10.20225, 56.15291], "km": 0.5, "src": "built-postcodes"}
+{"q": "2100", "cat": "postcode", "at": [12.57201, 55.70718], "km": 0.5, "src": "built-postcodes"}
+{"q": "1401", "cat": "postcode", "at": [12.5923, 55.67519], "km": 0.5, "src": "built-postcodes"}
+{"q": "8420", "cat": "postcode", "at": [10.47275, 56.17911], "km": 0.5, "src": "built-postcodes"}
+{"q": "6052", "cat": "postcode", "at": [9.49228, 55.59012], "km": 0.5, "src": "built-postcodes"}
+{"q": "6430", "cat": "postcode", "at": [9.79066, 55.03379], "km": 0.5, "src": "built-postcodes"}
+{"q": "1057", "cat": "postcode", "at": [12.58933, 55.67838], "km": 0.5, "src": "built-postcodes"}
+{"q": "9740", "cat": "postcode", "at": [10.11029, 57.28983], "km": 0.5, "src": "built-postcodes"}
+{"q": "3730", "cat": "postcode", "at": [15.10727, 55.04256], "km": 0.5, "src": "built-postcodes"}
+{"q": "6640", "cat": "postcode", "at": [9.30738, 55.48277], "km": 0.5, "src": "built-postcodes"}
+{"q": "5300", "cat": "postcode", "at": [10.64872, 55.45184], "km": 0.5, "src": "built-postcodes"}
+{"q": "6210", "cat": "postcode", "at": [9.55549, 55.12142], "km": 0.5, "src": "built-postcodes"}
+{"q": "9830", "cat": "postcode", "at": [10.13106, 57.38032], "km": 0.5, "src": "built-postcodes"}
+{"q": "2500", "cat": "postcode", "at": [12.50072, 55.66093], "km": 0.5, "src": "built-postcodes"}
+{"q": "8832", "cat": "postcode", "at": [9.37201, 56.57968], "km": 0.5, "src": "built-postcodes"}
+{"q": "2300", "cat": "postcode", "at": [12.60241, 55.65089], "km": 0.5, "src": "built-postcodes"}
+{"q": "9440", "cat": "postcode", "at": [9.74214, 57.14641], "km": 0.5, "src": "built-postcodes"}
+{"q": "6720", "cat": "postcode", "at": [8.40357, 55.41747], "km": 0.5, "src": "built-postcodes"}
+{"q": "1553", "cat": "postcode", "at": [12.5708, 55.67462], "km": 0.5, "src": "built-postcodes"}
+{"q": "5464", "cat": "postcode", "at": [9.97307, 55.49853], "km": 0.5, "src": "built-postcodes"}
+{"q": "1105", "cat": "postcode", "at": [12.58208, 55.6802], "km": 0.5, "src": "built-postcodes"}
+{"q": "7960", "cat": "postcode", "at": [8.57874, 56.75329], "km": 0.5, "src": "built-postcodes"}
+{"q": "4305", "cat": "postcode", "at": [11.81288, 55.77168], "km": 0.5, "src": "built-postcodes"}
+{"q": "2740", "cat": "postcode", "at": [12.39888, 55.71546], "km": 0.5, "src": "built-postcodes"}
+{"q": "7200", "cat": "postcode", "at": [8.91322, 55.75091], "km": 0.5, "src": "built-postcodes"}
+{"q": "6330", "cat": "postcode", "at": [9.35387, 54.83655], "km": 0.5, "src": "built-postcodes"}
+{"q": "5900", "cat": "postcode", "at": [10.73987, 54.92334], "km": 0.5, "src": "built-postcodes"}
+{"q": "3450", "cat": "postcode", "at": [12.3491, 55.86941], "km": 0.5, "src": "built-postcodes"}
+{"q": "7730", "cat": "postcode", "at": [8.63839, 57.10725], "km": 0.5, "src": "built-postcodes"}
+{"q": "5000", "cat": "postcode", "at": [10.39194, 55.40285], "km": 0.5, "src": "built-postcodes"}
+{"q": "4622", "cat": "postcode", "at": [12.12057, 55.54378], "km": 0.5, "src": "built-postcodes"}
+{"q": "3520", "cat": "postcode", "at": [12.37102, 55.81706], "km": 0.5, "src": "built-postcodes"}
+{"q": "4913", "cat": "postcode", "at": [11.21044, 54.92122], "km": 0.5, "src": "built-postcodes"}
+{"q": "8620", "cat": "postcode", "at": [9.41287, 56.28588], "km": 0.5, "src": "built-postcodes"}
+{"q": "5210", "cat": "postcode", "at": [10.31239, 55.41519], "km": 0.5, "src": "built-postcodes"}
+{"q": "2000", "cat": "postcode", "at": [12.51796, 55.68256], "km": 0.5, "src": "built-postcodes"}
+{"q": "1813", "cat": "postcode", "at": [12.53865, 55.67224], "km": 0.5, "src": "built-postcodes"}
+{"q": "4030", "cat": "postcode", "at": [12.18514, 55.59568], "km": 0.5, "src": "built-postcodes"}
+{"q": "4850", "cat": "postcode", "at": [12.03858, 54.8844], "km": 0.5, "src": "built-postcodes"}
+{"q": "1606", "cat": "postcode", "at": [12.5623, 55.67726], "km": 0.5, "src": "built-postcodes"}
+{"q": "7000", "cat": "postcode", "at": [9.70896, 55.56396], "km": 0.5, "src": "built-postcodes"}
+{"q": "1310", "cat": "postcode", "at": [12.58846, 55.68635], "km": 0.5, "src": "built-postcodes"}
+{"q": "1908", "cat": "postcode", "at": [12.55358, 55.6748], "km": 0.5, "src": "built-postcodes"}
+{"q": "7441", "cat": "postcode", "at": [9.27097, 56.15062], "km": 0.5, "src": "built-postcodes"}
+{"q": "8200", "cat": "postcode", "at": [10.18935, 56.19], "km": 0.5, "src": "built-postcodes"}
+{"q": "5762", "cat": "postcode", "at": [10.46037, 55.07215], "km": 0.5, "src": "built-postcodes"}
+{"q": "2400", "cat": "postcode", "at": [12.52643, 55.7086], "km": 0.5, "src": "built-postcodes"}
+{"q": "7140", "cat": "postcode", "at": [9.7977, 55.70726], "km": 0.5, "src": "built-postcodes"}
