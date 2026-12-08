@@ -190,7 +190,10 @@ class Country:
     #: than itself; the map is then blank beyond its coast and border.
     #: (Or a function returning a GeoJSON feature: a province's outline from its own boundaries.)
     basemap_outline: tuple[str, tuple[float, float, float, float]] | Callable[[], dict] | None = None
-    #: zooms at which a new basemap file starts, where one file would be over 500 MB (``basemap.py``)
+    #: zooms at which a new basemap file starts, where one file would be over 500 MB (``basemap.py``).
+    #: A band still over 450 MB on its own is then split by area, with no setting here: into
+    #: stripes of tile columns west to east, each measured with a pmtiles dry run (Canada as one
+    #: region is 1.2 GB at z0-11, 1.1 GB at z12, 2.2 GB at z13). See docs/DATA.md, "basemap/".
     basemap_bands: tuple[int, ...] = ()
 
     def __post_init__(self) -> None:
