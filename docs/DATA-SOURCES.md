@@ -124,6 +124,18 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 | [GeoNames postal codes](#new-zealand-nz) | nz (and other countries without an open postcode file) | postcode points | in use (2026-12-08) | CC BY 4.0; yes, credited |
 | [New Zealand's regional GTFS feeds](#new-zealand-nz) | nz | public transport: twelve regional feeds | in use (2026-12-08) | CC BY 4.0 where stated; five not stated |
 | [homes.co.nz](#new-zealand-nz) | nz | homes for sale and to rent (listings service) | in use (listings 0.8.0) | terms not read; the rung 2 decision |
+| [CSO Census 2022 SAPS](#ireland-ie) | ie | our "Economic hardship" index, education and employment, per Small Area | in use (2026-12-08) | CC BY 4.0 (as data.gov.ie lists it); yes |
+| [Pobal HP Deprivation Index 2022](#ireland-ie) | ie | index candidate; fetched once to validate ours (Spearman 0.916) | not published: no licence statement at Small Area level; age dependency and lone parents among its ingredients | none stated (Electoral Division files CC BY 4.0) |
+| [Tailte Éireann Small Areas 2022](#ireland-ie) | ie | zone shapes | in use (2026-12-08) | CC BY 4.0; yes |
+| [GeoNames postal codes, `IE`](#ireland-ie) | ie | Eircode routing keys (139 points) | in use (2026-12-08) | CC BY 4.0; yes, credited |
+| [NTA `GTFS_All.zip`](#ireland-ie) | ie | public transport: every licensed operator, cross-border services | in use (2026-12-08); tested and rejected for nir | CC BY 4.0 |
+| [Daft.ie, Rent.ie, Property.ie, MyHome.ie](#ireland-ie) | ie | homes | refused plain requests (403); Daft's gateway is the lead, not called | not read |
+| [NIMDM 2017, NISRA](#northern-ireland-nir) | nir | neighbourhood measure (overall and seven domains, crime included), per Small Area | in use (2026-12-08) | OGL; yes |
+| [NISRA Small Areas 2011](#northern-ireland-nir) | nir | zone shapes | in use (2026-12-08) | OGL; yes |
+| [GeoNames postal codes, `GB_full`](#northern-ireland-nir) | nir | BT postcode points (48,990) | in use (2026-12-08) | CC BY 4.0; yes, credited |
+| [ONS Postcode Directory, BT rows](#northern-ireland-nir) | nir | postcode points | noted, not used | Northern Ireland End User Licence (internal business use only) |
+| [Translink TransXChange (OpenDataNI)](#northern-ireland-nir) | nir | public transport | not yet usable: needs a converter (next job) | OGL |
+| [PropertyPal, PropertyNews, Zoopla; Rightmove, OnTheMarket](#northern-ireland-nir) | nir | homes | the first three refused plain requests (403); the last two take the area link but list almost nothing | not read |
 
 ---
 
@@ -1408,6 +1420,211 @@ Gisborne, Timaru, Marlborough, West Coast. No FlixBus.
 - **Limits:** 300 lookups a day, up to 2 pages of 350, cached 12 h. A 403, 429 or non-JSON answer pauses it; getting round a refusal is not approved.
 - **Terms:** not read; used under the rung 2 standing decision. Photos load from its host; credited "Listings via homes.co.nz".
 
+### Ireland (`ie`)
+
+The Republic, in a box that is the whole island (`[-10.7, 51.3, -5.3, 55.5]`), because people
+commute across the border: roads, places, walkability and the map cover Northern Ireland too,
+the neighbourhood measure covers the Republic only (`pipeline/hah/regions/ie.py`).
+
+**CSO Census 2022 Small Area Population Statistics (SAPS): adopted, for an index of our own.**
+Central Statistics Office
+(`https://www.cso.ie/en/census/census2022/census2022smallareapopulationstatistics/`). One file,
+`https://www.cso.ie/en/media/csoie/census/census2022/SAPS_2022_Small_Area_UR_171024.csv`
+(39.6 MB, 795 columns of counts, 18,919 Small Areas and a national row). Licence: CC BY 4.0 as
+data.gov.ie lists the CSO's datasets; the CSO's own copyright page returned 404 on the day, so
+its wording is unread. homearea.info's "Economic hardship" index (`zones/ie.py`) is five rates,
+standardised and weighted equally: unemployment (theme 8), adults whose education stopped at
+lower secondary or before and adults without a degree (theme 10), semi-skilled and unskilled
+social class (theme 9), households renting from a local authority (theme 6). A rate needs 20 in
+its denominator and an area three of the five; areas are ranked into tenths among Ireland's
+Small Areas. 18,899 of the 18,919 get a figure (the rest are halls of residence and
+institutions: seven are UCD's Belfield campus). `education` (the two education rates) and
+`employment` (unemployment alone) are indicators of their own. Not read: the themes on age,
+marital status, families, migration, ethnicity, religion, the Irish language, disability, carers
+and health. Tried and dropped: households without a car (rank correlation with Pobal's score
+0.35: in Ireland it says "city centre" as much as hardship), without internet (follows the
+residents' age) and persons per room (follows household size; 0.07). SAPS has no income, and
+recorded crime is by Garda station, so there is no income or crime indicator.
+
+**Pobal HP Deprivation Index 2022: not published; fetched once to validate ours.** The index
+people know (Pobal; Trutz Haase and Jonathan Pratschke). Small Area scores are on Pobal's public
+ArcGIS layer
+(`https://services8.arcgis.com/AF8wcIoCeDo33LsM/arcgis/rest/services/PobalHPDeprivationIndexSmallArea2022/FeatureServer/84`,
+18,919 rows, no token) with no licence statement on the layer or its item; the files Pobal marks
+CC BY 4.0 (`https://datadownload-pobal.hub.arcgis.com`, and the data.gov.ie record) stop at
+Electoral Division, which is too coarse. One combined score only, and the age dependency ratio
+(age) and the lone-parent ratio (family status) are among its ingredients, which can't be taken
+out of a combined figure. So we publish our own index, never called the "Pobal HP index".
+**Spearman rank correlation of ours with Pobal's score over the 18,899 scored Small Areas:
+0.916** (education alone 0.893, unemployment alone 0.736; with "no car" as a sixth measure it
+fell to 0.873). Pobal's scores are not in the cache, the build or the module.
+
+**Small Area boundaries 2022: Tailte Éireann, adopted.** "CSO Small Areas - National Statistical
+Boundaries - 2022 - Generalised 20m", ArcGIS item `9472cff586d74f2ba3c240d4344c5720`:
+`https://data-osi.opendata.arcgis.com/api/download/v1/items/9472cff586d74f2ba3c240d4344c5720/geojson?layers=0`
+(GeoJSON, 38.6 MB, EPSG:2157; the `shapefile` form of the URL answers 400). Licence, from the
+item's own text: "Tailte Éireann content published as open data is licenced under a Creative
+Commons Attribution 4.0 International (CC BY 4.0) licence". `SA_PUB2022` equals SAPS's `GEOGID`
+for all 18,919; ids are text (2,082 have a suffix or are a joined pair, "017002003/01"). Small
+Areas have no names, so each takes its Electoral Division's (`ED_ENGLISH`, "Arran Quay B").
+
+**Addresses: OpenStreetMap only; no open register exists.** Eircode's address database (ECAD)
+and GeoDirectory are sold, and OpenAddresses has no Irish source. Geofabrik's taginfo for the
+island (data to 2026-11-30): 494,423 objects with `addr:housenumber`, against roughly 2.9
+million dwellings on the island (the researcher's own figure, not fetched), so about 17% of
+dwellings have a house number. Many rural addresses have neither number nor street (townland
+addresses) and can only be found by the townland's name. The build's index holds 474,407
+addresses.
+
+**Postcodes: Eircode routing keys only, from GeoNames.** `https://download.geonames.org/export/zip/IE.zip`
+(3.7 kB), CC BY 4.0: 139 routing keys (the first three characters of an Eircode: "D02", "F12",
+and "D6W"), one point each. No open file has whole Eircodes (one per address); the app falls
+back to a code's routing key, so "D02 X285" finds D02's point. OSM's `addr:postcode` (29,837
+objects on the whole island, BT postcodes among them) is too thin to refine them.
+
+**Timetables: the National Transport Authority's national feed, adopted.**
+`https://www.transportforireland.ie/transitData/Data/GTFS_All.zip` (187 MB, rebuilt daily, no
+key). Licence, from `https://www.transportforireland.ie/transitData/PT_Data.html`: "This data is
+licensed under CC BY 4.0". 102 agencies and 831 routes: Dublin Bus, Bus Éireann, Go-Ahead
+Ireland, Irish Rail with the DART, Luas, TFI Local Link, private coaches, and the cross-border
+services to Belfast and Derry. Built for Tuesday 2026-12-15: 96,878 connections arriving
+07:00 to 09:00 (bus 92,549, rail 1,320, tram 3,009), 12,112 stops, 4,301 trips. The feed files
+Expressway, Citylink, Aircoach and the other coaches as ordinary buses, so there is no coach
+mode. The rail figure was counted again straight from the feed (160 trains in the window, 880
+all day): the build reads all of it. Not in it: Translink's services inside Northern Ireland
+(the box covers the north, so Belfast to Lisburn by bus has no timetable here). FlixBus has no
+Irish feed (`https://gtfs.gis.flix.tech/gtfs_generic_ie.zip` answers 403). The Arranmore
+ferry's own feed (the only active Irish entry in the Mobility Database that isn't an NTA file)
+is not read.
+
+**OpenStreetMap: Geofabrik's whole-island extract.** `europe/ireland-and-northern-ireland`
+(420 MB); Geofabrik has no separate file for either part. Admin levels as read from the extract
+and set in the code: 2 is "Éire / Ireland" (the home area; also the United Kingdom), 4 is
+"Northern Ireland / Tuaisceart Éireann", 6 is the 26 counties ("County Meath": what is shown
+after a place name). Not kept: 5, the provinces (nobody writes them in an address, and Ulster
+crosses the border), and 7, which mixes the Republic's city and county councils with Northern
+Ireland's eleven districts. So a place in the north shows no county and has "Northern Ireland /
+Tuaisceart Éireann" among its names; "Northern Ireland" is also one of the region's country
+names. Road profile `ie` (km/h; the 60 km/h rural local limit of February 2025 is `ie:local`).
+
+**Homes: none yet; the region shows the apology.** The ladder, as tried on 2026-12-08:
+- **1 API:** none open to us. Daft's documented API (`https://api.daft.ie/doc/v3/`) gives keys
+  to advertisers through an account manager, and filters by named areas and counties only.
+- **2 Scraped:** not built. Daft.ie, Rent.ie and Property.ie (one owner) answered a plain request
+  with 403 ("Security Check"), MyHome.ie with 403 ("Service unavailable"); we stopped at each
+  first refusal. **What would unlock it:** Daft's own gateway (`gateway.daft.ie`, POST
+  `/api/v2/ads/listings`, headers `brand: daft`, `platform: web`) takes a box (`geoFilter`
+  `MAP_SEARCH`: top, left, right, bottom) or a point and radius, according to two public clients
+  on GitHub (`AnthonyBloomer/daftlistings`, `lortonx/daft-adverts-mcp`). Not called by us. A box
+  with our own point-in-polygon filter would do, through the listings service's transports with
+  an Irish proxy, as for Funda. Getting round a block needs Andrew's explicit yes: not yet asked.
+- **3 Area links:** none found. No URL form on Daft or MyHome is known to carry a drawn shape
+  (Daft's API types have only its own stored shape ids); neither site could be loaded to check.
+- **4 Apology:** what the region ships with, and with no links under it: Daft's known URLs take
+  its own area slugs, not coordinates, and no radius or box link could be verified. Someone
+  opening a Daft map search in a real browser and copying the address bar would settle rungs 3
+  and 4. PropertyPal lists the Republic too (coverage not measured): see Northern Ireland.
+
+### Northern Ireland (`nir`)
+
+Northern Ireland with the country just over the border (box `[-8.3, 53.9, -5.3, 55.4]`:
+Letterkenny, Donegal town, Monaghan, Cavan, Dundalk), so that Derry, Strabane, Enniskillen and
+Newry see both sides (`pipeline/hah/regions/nir.py`). The measure stops at the border.
+
+**Northern Ireland Multiple Deprivation Measure 2017 (NIMDM 2017): adopted, at Small Area
+level.** NISRA, on OpenDataNI:
+`https://admin.opendatani.gov.uk/dataset/e202fde9-7f0b-4d88-8711-e18a8817cff8/resource/b29fa439-a314-4573-889e-648d3a118691/download/nimdm2017-sa.csv`
+(466 kB, 4,537 rows, about 400 people each). Licence: UK Open Government Licence, as the
+OpenDataNI record states. Ranks only (1 is the most deprived of 4,537) for the overall measure
+and seven domains: Income, Employment, Health Deprivation and Disability, Education, Skills and
+Training, Access to Services, Living Environment, Crime and Disorder. Each rank becomes a tenth
+here (`rank_to_decile`: ranks 1 to 453 are 1), with no turning round; no ties, no blanks, and
+all 4,537 areas are written. The Super Output Area file (890 areas of about 2,100 people, 93
+columns with every ingredient) was not used: Small Areas are five times finer. **Why the
+disability-related ingredients are kept:** the Health domain counts people with a long-term
+health problem or disability, Employment counts incapacity-type benefits, Education has special
+educational needs in two of its eight measures and Living Environment one measure of disabled
+people in homes without adaptations. England's index has the same ingredients and the Great
+Britain region shows those domains, so they are shown here too: the two parts of the UK should
+not differ, and only domain ranks are published per Small Area, so an ingredient could not be
+removed anyway. The Income domain's cuts by age (children, over-65s) exist only in the Super
+Output Area file and are not read. The measure is from 2017 (data mostly 2015-16) on 2011
+areas; NISRA has announced no replacement.
+
+**Small Area boundaries 2011: NISRA, adopted.**
+`https://admin.opendatani.gov.uk/dataset/519e5019-6726-445d-8821-12d88f164c1e/resource/b64d8909-883e-42b1-bc79-50dc43f6769e/download/sa2011.json`
+(GeoJSON, 142 MB, full resolution, 4,537 polygons; `SA2011` matched every row of the index).
+OGL. **The coordinates are Irish Grid (EPSG:29902) and the file declares no CRS**: reproject
+explicitly (`s_srs`). The host answers GET only (a HEAD gives 403), and NISRA's shapefile links
+return 404. Small Areas have no names, so each shows its Super Output Area's from the index
+file ("Malone 1"); several share one.
+
+**Postcodes: BT postcodes from GeoNames, adopted.**
+`https://download.geonames.org/export/zip/GB_full.csv.zip` (15 MB, 1,839,678 rows for the whole
+UK), CC BY 4.0 as GeoNames states it: 48,990 BT postcodes in 80 districts, all with a point
+inside the box. GeoNames doesn't say where its BT points come from.
+
+**ONS Postcode Directory, BT rows: noted, not used.** It has more (50,148 BT postcodes, 49,337
+with coordinates) and better points, and the Small Area code of each. ONS's licences page
+(`https://www.ons.gov.uk/methodology/geography/licences`): "If you also use the Northern Ireland
+data (postcodes starting with 'BT'), you need a separate licence for commercial use direct from
+Land and Property Services. We only issue a Northern Ireland End User Licence (for internal
+business use only) with the data." No login is needed to download it; whether Andrew's "include
+all" rule for addresses extends to it is his to decide. Code-Point Open, which Great Britain
+uses, stops at Great Britain.
+
+**Addresses: OpenStreetMap only; no open register exists.** Land & Property Services' Pointer is
+licensed. OpenDataNI has only street names and place names (OSNI's gazetteers, OGL; seen in the
+catalogue, not downloaded). The build's index holds 94,633 addresses.
+
+**Timetables: none in the build yet (`feeds=None`).** Translink publishes TransXChange 2.4, not
+GTFS, on OpenDataNI (OGL, no login), and nothing in the pipeline reads that yet. Three packages:
+Metro and Glider (1.7 MB zipped, one 101 MB XML, valid 2026-11-12 to 2027-06-30), Ulsterbus and
+Goldliner (4.4 MB, two XML files, 156 MB), NI Railways and Enterprise (111 kB, 5.6 MB of XML,
+valid only to 2026-12-13, before the builds' service date: a newer file is needed). File names
+carry dates and the resource URLs change with each upload, so find the current ones through
+`https://admin.opendatani.gov.uk/api/3/action/package_search?q=translink`. Stops carry their
+coordinates inline. **A TransXChange converter is the next job**; tools to try first:
+planarnetwork's `transxchange2gtfs`, and `gtfsni` on PyPI (unofficial, untried). Translink is
+not in the Mobility Database (only a Belfast bike share is).
+**The Republic's national feed: tested, rejected for this region.** The NTA's `GTFS_All.zip`
+(CC BY 4.0; see Ireland), clipped to the box for 2026-12-15, gave 1,442 connections (1,426 bus,
+16 rail) at 781 stops, but 1,370 of them join two stops in the Republic's part of the box
+(Donegal, Monaghan, Cavan and Louth's local buses); 41 join two stops in Northern Ireland and
+31 cross the border, and only 38 stops are in Northern Ireland. It would have switched "Bus" on
+with nothing behind it in Belfast, so the public transport modes are off until Translink's
+timetables are read.
+
+**OpenStreetMap: the same whole-island extract, clipped to the box** (Geofabrik's Great Britain
+file leaves Northern Ireland out). Admin levels as set in the code: 4 is "Northern Ireland /
+Tuaisceart Éireann" (the home area), 6 the Republic's counties over the border ("County
+Donegal"), 7 Northern Ireland's eleven districts, which is what is shown after a place name
+("Lisburn, Lisburn and Castlereagh District"). **The six counties people write ("Lisburn, County
+Antrim") are mapped as `boundary=historic`** at level 6, which `AdminAreas` (`pipeline/hah/admin.py`)
+doesn't read: it takes `boundary=administrative` only. Places in Monaghan and Louth, which have
+no level 7 area in the extract, show nothing after the name. The box's north-east
+corner holds the tip of Kintyre, which the extract doesn't cover: it is blank. Road profile
+`gb` (mph; 30, 60, 70).
+
+**Homes: none yet; the region shows the apology.** The ladder, as tried on 2026-12-08:
+- **1 API:** none found. Daft's partner API has a `ni` country value, but its keys are for
+  advertisers.
+- **2 Scraped:** not built. PropertyPal is the one portal with real stock here; it and
+  PropertyNews answered a plain request with a Cloudflare challenge (403), and we stopped.
+  PropertyPal's `llms.txt` asks agents not to use its map endpoints or internal APIs, or to
+  build a property database. Getting round a block needs Andrew's explicit yes: not yet asked.
+- **3 Area links:** none usable. Rightmove and OnTheMarket take Great Britain's drawn-area links
+  and answer 200, but list almost nothing: for Greater Belfast (about 600,000 people) 5 and 2
+  homes for sale, 2 and 3 to rent. Zoopla's link answered 403 to a plain request and was not
+  retried: untested in a browser.
+- **4 Apology:** what the region ships with, and with no links under it. **What would unlock
+  a link:** PropertyPal documents a place-name search in its `llms.txt`,
+  `https://www.propertypal.com/search?pt=residential&st=sale|rent&q=<town>&min=&max=&minbeds=&maxbeds=`
+  (never loaded here). It takes a place name, not coordinates, so `roughLink` would need a
+  `{place}` value (the nearest town to the middle of the area). Two things to try by hand in a
+  browser: whether Zoopla's polygon link shows Northern Ireland homes, and how PropertyPal's
+  draw tool writes a shape into its URL.
+
 ---
 
 ## Playbook: sources for a new geography
@@ -1813,3 +2030,6 @@ What each region has today:
 | gb | — | — | Zoopla, Rightmove, OnTheMarket (polygon) | — (no listings service to fail) |
 | us-* | RentCast (last fallback) | Redfin, Realtor.com | none: Redfin drops a drawn shape from its URLs (re-tested 2026-12-06); Zillow showed a human check and Realtor.com a 429 to the automated browser | the fallback if the service fails, with Redfin box links (state page + `viewport=`; from each state's next build) |
 | nl | none open to us (2026-12-05) | Funda's web search with a Safari TLS fingerprint (`curl_cffi`), the polygon in `custom_area` (2026-12-06; Andrew approved), direct, else through ProxyEmpire (Dutch IPs), else Firecrawl; Pararius: Cloudflare challenge, not yet tried through them | **Funda** (`custom_area`, longitude first; tested 2026-12-06) | the fallback, if the service fails |
+| nz | none open to us: Trade Me's API needs approved credentials | homes.co.nz's gateway (listings 0.8.0) | none verified | the fallback if the service fails |
+| ie | none open to us: Daft's documented API gives keys to advertisers, and has no geographic filter beyond named areas (2026-12-08) | not built: Daft.ie, Rent.ie, Property.ie and MyHome.ie refused plain requests (403). The lead is Daft's gateway, which takes a box; it needs Andrew's yes to go round the block (not yet asked) | none found | **what the region ships with**, with no links: no radius or box link could be verified |
+| nir | none found | not built: PropertyPal (the one portal with real stock) and PropertyNews refused plain requests (403); needs Andrew's yes (not yet asked) | none usable: Rightmove and OnTheMarket take the Great Britain polygon links but list almost nothing here (Greater Belfast: 5 and 2 for sale); Zoopla refused a plain request | **what the region ships with**, with no links; PropertyPal's place-name search would need a `{place}` value in `roughLink` |

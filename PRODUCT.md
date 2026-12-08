@@ -85,7 +85,12 @@ through the area's portal link.
   kilometres, each with public transport from its timetables: **New Zealand** (`/nz`: the
   University of Auckland's Index of Multiple Deprivation 2023, overall and seven domains with
   crime among them, ranked among New Zealand's neighbourhoods; homes on the site's map from
-  homes.co.nz). A clock in one of these countries puts it first in "Where are you looking?".
+  homes.co.nz); **Ireland** (`/ie`: the whole island's roads, and for the Republic the site's own
+  economic-hardship index from the 2022 census's Small Area tables, with education and
+  employment; Eircode areas); **Northern Ireland** (`/nir`, in miles: the official NIMDM 2017,
+  overall and seven domains with crime, over 4,537 Small Areas; BT postcodes; no timetables
+  yet). Ireland and Northern Ireland have no source of homes yet: their Homes button says so
+  and asks for one. A clock in one of these countries puts it first in "Where are you looking?".
   How each was chosen and built: `docs/DATA-SOURCES.md`, "Countries added on 2026-12-08".
 - The US states have no property-portal links (no US portal takes a drawn area in a link);
   their homes come from the site's own listings service and are shown on its map.

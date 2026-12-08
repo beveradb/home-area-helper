@@ -116,6 +116,21 @@ describe("other languages' addresses (geocode.language)", () => {
     expect((await fr.search("12 rue de Rivoli, Paris"))[0]).toMatchObject({ kind: "address", label: "12 Rue de Rivoli" });
     expect((await fr.search("rue de rivoli"))[0]).toMatchObject({ kind: "street", label: "Rue de Rivoli" });
   });
+  test("Belgium: Dutch and French street names in one region, the number after in both", async () => {
+    const files: Record<string, unknown> = {
+      "geocode/addr/keys/b.json": { bon: 1 },
+      "geocode/addr/bon.json": [["Bondgenotenlaan", "Leuven, 3000", [["20A", 4.7036, 50.8797]], [], 0]],
+      "geocode/addr/keys/l.json": { loi: 1 },
+      "geocode/addr/loi.json": [["Rue de la Loi", "Bruxelles, 1000", [["16", 4.3665, 50.8455]], [], 0]],
+      "geocode/pc/30.json": { "3000": [4.7, 50.88] },
+    };
+    const be = geocoder(files, { ...base, postcode: "pattern", postcodeFormat: { pattern: "\\d{4}", shard: 2, position: "before-town", label: "Postcode" }, language: "be", countryNames: ["Belgium", "België", "Belgique"] });
+    expect((await be.search("Bondgenotenlaan 20A, 3000 Leuven, België"))[0]).toMatchObject({ kind: "address", label: "Bondgenotenlaan 20A" });
+    expect((await be.search("bondgenotenlaan"))[0]).toMatchObject({ kind: "street", label: "Bondgenotenlaan" });
+    expect((await be.search("Rue de la Loi 16, Bruxelles"))[0]).toMatchObject({ kind: "address", label: "Rue de la Loi 16" });
+    expect((await be.search("rue de la loi"))[0]).toMatchObject({ kind: "street", label: "Rue de la Loi" });
+    expect((await be.search("3000 Leuven")).map((r) => r.kind)).toContain("postcode");
+  });
   test("Spanish: the kind of street first, the number after", async () => {
     const es = geocoder(nordic, { ...base, postcode: "none", language: "es" });
     expect((await es.search("Calle Mayor 3, Madrid"))[0]).toMatchObject({ kind: "address", label: "Calle Mayor 3" });
