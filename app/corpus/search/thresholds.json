@@ -131,5 +131,13 @@
     "town-bare": 0.96,
     "village-bare": 0.9,
     "postcode": 0.98
+  },
+  "lu": {
+    "all": 0.9,
+    "address-full": 0.83,
+    "address": 0.9,
+    "address-typed": 0.88,
+    "village-bare": 0.95,
+    "postcode": 0.98
   }
 }

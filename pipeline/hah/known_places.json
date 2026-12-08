@@ -147,5 +147,20 @@
   {"index": "pc", "code": "752 37"},
   {"index": "find", "name": "Vasamuseet"},
   {"index": "addr", "name": "Drottninggatan", "town": "Stockholm"}
+ ],
+ "lu": [
+  {"index": "names", "name": "Luxembourg", "kind": "city"},
+  {"index": "names", "name": "Esch-sur-Alzette"},
+  {"index": "pc", "code": "1468"},
+  {"index": "pc", "code": "L-4365"},
+  {"index": "find", "name": "Philharmonie Luxembourg"},
+  {"index": "addr", "name": "Avenue de la Liberté", "town": "Luxembourg"}
+ ],
+ "cz": [
+  {"index": "names", "name": "Praha", "kind": "city"},
+  {"index": "names", "name": "Brno", "kind": "city"},
+  {"index": "pc", "code": "60200"},
+  {"index": "find", "name": "Karlův most"},
+  {"index": "addr", "name": "Vinohradská", "town": "Praha"}
  ]
 }

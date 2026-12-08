@@ -305,6 +305,17 @@ const CASES: Record<string, Case[]> = {
     { q: "Laugavegi 12", expect: { kind: "address" }, near: [-21.9312, 64.146], km: 0.3 },
     { q: "Hallgrímskirkja", expect: { label: "Hallgrímskirkja" }, near: [-21.927, 64.142], km: 0.5 },
   ],
+  lu: [
+    { q: "Luxembourg", expect: { label: "Luxembourg", kind: "city" }, near: [6.13, 49.611], km: 4 },
+    { q: "Esch-sur-Alzette", expect: { label: "Esch-sur-Alzette" }, near: [5.985, 49.496], km: 3 },
+    { q: "Kirchberg", expect: { label: "Kirchberg" }, near: [6.16, 49.628], km: 2 },
+    // "L-1468" and "1468" are the same code
+    { q: "L-1468", expect: { kind: "postcode" }, near: [6.15, 49.624], km: 1 },
+    { q: "1468", expect: { kind: "postcode" }, near: [6.15, 49.624], km: 1 },
+    // as Luxembourg writes an address: the number, a comma, the street; the city has the country's name
+    { q: "13, rue Erasme, L-1468 Luxembourg", expect: { kind: "address" }, near: [6.1485, 49.6245], km: 0.3 },
+    { q: "2 Avenue de la Liberté, Luxembourg", expect: { label: "2 Avenue de la Liberté", kind: "address" }, near: [6.1279, 49.6069], km: 0.3 },
+  ],
   nir: [
     { q: "Belfast", expect: { label: "Belfast", kind: "city" }, near: [-5.93, 54.597], km: 5 },
     // the city's name in OpenStreetMap carries both: either finds it

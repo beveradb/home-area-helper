@@ -144,3 +144,25 @@ describe("Fotocasa (Spain)", () => {
     expect(new URL(buy.url).searchParams.get("searchArea")).toMatch(/^[A-Za-z0-9_-]+$/);
   });
 });
+
+describe("athome.lu (Luxembourg)", () => {
+  test("the ring as JSON, latitude first, closed, and never long enough to come back empty", () => {
+    const tri: Position[] = [[6.12, 49.6], [6.14, 49.6], [6.13, 49.62], [6.12, 49.6]];
+    const [rent] = areaLinks([tri], { channel: "rent", propertyType: "any" }, ["athome"]);
+    const u = new URL(rent.url);
+    expect(u.origin + u.pathname).toBe("https://www.athome.lu/en/srp/");
+    expect(u.searchParams.get("tr")).toBe("rent");
+    const poly = JSON.parse(u.searchParams.get("geopolygon")!).polygon as number[][];
+    expect(poly[0]).toEqual(poly[poly.length - 1]);
+    expect(poly).toContainEqual([49.62, 6.13]);
+    const ring: Position[] = Array.from({ length: 1500 }, (_, i) => {
+      const a = (i / 1500) * 2 * Math.PI;
+      const r = 0.03 + 0.003 * Math.sin(i * 1.7);
+      return [6.13 + Math.cos(a) * r * 1.5, 49.61 + Math.sin(a) * r] as Position;
+    });
+    ring.push(ring[0]);
+    const [buy] = areaLinks([ring], { channel: "buy", propertyType: "any" }, ["athome"]);
+    expect(JSON.parse(new URL(buy.url).searchParams.get("geopolygon")!).polygon.length).toBeLessThanOrEqual(100);
+    expect(buy.url.length).toBeLessThan(2800);
+  });
+});

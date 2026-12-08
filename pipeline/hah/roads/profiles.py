@@ -99,6 +99,10 @@ DRIVE_DEFAULTS_KMH = {
     "es": _metric(120, 90, 50, 30),
     # Iceland: 90 on paved open roads (80 on gravel), 50 built-up; no motorways.
     "is": _metric(90, 90, 50, 40) | {"trunk": 90, "primary": 85, "secondary": 75, "tertiary": 65, "unclassified": 55},
+    # Luxembourg: motorways 130, open roads 90, built-up 50.
+    "lu": _metric(130, 90, 50, 40),
+    # Czechia: motorways 130, open roads 90, built-up 50.
+    "cz": _metric(130, 90, 50, 40),
     # Norway: 80 outside built-up areas, 50 inside, motorways 110 (90 to 110 as signed)
     "no": _metric(110, 80, 50, 40) | {"trunk": 85, "primary": 75, "secondary": 65, "tertiary": 55, "unclassified": 50},
     # a European country with 130 motorways and 50 in town (France, Belgium 120, Spain 120 …): each
@@ -115,6 +119,8 @@ IMPLIED_KMH = {
     "no": {"no:urban": 50, "no:rural": 80, "no:motorway": 110, "no:living_street": 15},
     "es": {"es:urban": 50, "es:rural": 90, "es:trunk": 100, "es:motorway": 120, "es:living_street": 20, "es:zone30": 30},
     "is": {"is:urban": 50, "is:rural": 90},
+    "cz": {"cz:urban": 50, "cz:rural": 90, "cz:trunk": 110, "cz:motorway": 130, "cz:living_street": 20},
+    "lu": {"lu:urban": 50, "lu:rural": 90, "lu:motorway": 130},
     "se": {"se:urban": 50, "se:rural": 70, "se:trunk": 90, "se:motorway": 110},
     "be": {"be:urban": 50, "be:rural": 80, "be:motorway": 120, "be:trunk": 120, "be-vlg:urban": 50, "be-vlg:rural": 70, "be-vlg:motorway": 120,
            "be-wal:urban": 50, "be-wal:rural": 90, "be-wal:motorway": 120, "be-bru:urban": 30, "be-bru:rural": 70, "be-bru:motorway": 120,

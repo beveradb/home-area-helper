@@ -137,6 +137,10 @@ describe("other languages' addresses (geocode.language)", () => {
     expect((await be.search("rue de la loi"))[0]).toMatchObject({ kind: "street", label: "Rue de la Loi" });
     expect((await be.search("3000 Leuven")).map((r) => r.kind)).toContain("postcode");
   });
+  test("a comma after the house number is no break (Luxembourg, France)", async () => {
+    const fr = geocoder(nordic, { ...base, postcode: "none", language: "fr" });
+    expect((await fr.search("12, rue de Rivoli, Paris"))[0]).toMatchObject({ kind: "address", label: "12 Rue de Rivoli" });
+  });
   test("Spanish: the kind of street first, the number after", async () => {
     const es = geocoder(nordic, { ...base, postcode: "none", language: "es" });
     expect((await es.search("Calle Mayor 3, Madrid"))[0]).toMatchObject({ kind: "address", label: "Calle Mayor 3" });

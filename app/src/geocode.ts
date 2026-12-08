@@ -192,6 +192,8 @@ export const LANGUAGES: Record<string, Language> = {
   fi: { numberAfter: true, streetEnd: /(?:katu|tie|kuja|polku|vayla|kaari|kaarre|kierto|portti|raitti|rinne|tori|aukio|puistikko|gatan|vagen|gata|vag|granden|grand|stigen|backen|brinken|bagen|svangen|stranden|esplanaden|allen)$/ },
   // Icelandic: one word, the number after; the nominative and the dative an address is written in
   is: { numberAfter: true, streetEnd: /(?:gata|gotu|vegur|vegi|braut|stigur|stig|straeti|trod|sund|sundi|torg|torgi)$/ },
+  // Czech: the number after the street; most streets are an adjective with no kind of street at all
+  cs: { numberAfter: true, streetStart: words("ulice trida namesti nabrezi") },
   fr: { streetStart: words("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement clos ruelle chaussee venelle hameau cite dreve") },
   // Belgium: Dutch, French and German in one country, the number after the street in all three
   be: {
@@ -1277,7 +1279,8 @@ export class Geocoder {
    * looking at), so the Starbucks nearby comes before one across the state.
    */
   async search(query: string, around?: LngLat, fixTypos = true): Promise<PlaceResult[]> {
-    const raw = dropCountry(query.trim(), this.opts.countryNames);
+    // ("13, rue Erasme": a comma after the house number, as Luxembourg and France write it, is no break)
+    const raw = dropCountry(query.trim(), this.opts.countryNames).replace(/^(\d{1,4}[a-z]?)\s*,\s*(?=\p{L})/iu, "$1 ");
     if (raw.length < 2) return [];
     // `around` is passed down, not kept: two searches at once each rank around their own spot
     const pt = await this.point(raw, around);

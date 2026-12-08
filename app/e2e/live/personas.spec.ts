@@ -424,6 +424,7 @@ const NEWCOMERS: { id: string; name: string; path: string; timezone: string; who
   { id: "no", name: "Norway", path: "/no", timezone: "Europe/Oslo", who: "An engineer moving to Oslo for a job at the university", types: "Universitetet i Oslo", picks: /Universitetet i Oslo/ },
   { id: "ie", name: "Ireland", path: "/ie", timezone: "Europe/Dublin", who: "A lecturer moving to Dublin for a job at Trinity College", types: "Trinity College Dublin", picks: /Trinity College Dublin/ },
   { id: "isl", name: "Iceland", path: "/is", timezone: "Atlantic/Reykjavik", who: "A guide moving to Reykjavík for a job by the church on the hill", types: "Hallgrímskirkja", picks: /Hallgrímskirkja/ },
+  { id: "lu", name: "Luxembourg", path: "/lu", timezone: "Europe/Luxembourg", who: "An analyst moving to Luxembourg for a job on the Kirchberg plateau", types: "Kirchberg", picks: /Kirchberg/ },
   { id: "nir", name: "Northern Ireland", path: "/nir", timezone: "Europe/London", who: "A researcher moving to Belfast for a job at Queen's University", types: "Queen's University Belfast", picks: /Queen.s University Belfast/ },
   { id: "se", name: "Sweden", path: "/se", timezone: "Europe/Stockholm", who: "An engineer moving to Stockholm for a job at the technical university", types: "Kungliga Tekniska högskolan", picks: /Kungliga Tekniska högskolan/ },
   { id: "nz", name: "New Zealand", path: "/nz", timezone: "Pacific/Auckland", who: "A nurse moving to Auckland for a job at the city hospital", types: "Auckland City Hospital", picks: /Auckland City Hospital/ },
