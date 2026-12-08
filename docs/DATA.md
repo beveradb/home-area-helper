@@ -1064,6 +1064,76 @@ hardship):
 - The caveat shows in the data: Newtown (Sydney) is 6.9 / 9.9 / 8.0 / 6.5. Few cars pulls the
   inner city's overall figure below its education and income.
 
+## Finland (`fi`)
+
+The mainland and Åland as one region: the country plus 25 km, inside a ring of 46 corners (box
+`[18.93, 59.42, 32.23, 70.46]`; `pipeline/hah/regions/fi.py`). A ring, not a box, because
+Finland's rectangle holds a lot of Sweden, Russia and Estonia. Mariehamn and Eckerö are inside;
+Stockholm, Tallinn, Umeå, St Petersburg and Tromsø are outside. Kilometres. The neighbourhood
+measure stops at the border.
+
+- **Zones:** 2,817 of the 3,018 postcode areas of Statistics Finland's Paavo postal code area
+  statistics 2026 (CC BY 4.0; figures for 31 December 2024). The written areas hold 99.9% of the
+  population (5,551,305 of 5,557,765); the other 201 have nobody living in them, suppressed
+  figures, or fewer than four of the five measures. Four indicators: `overall` "Economic
+  hardship", homearea.info's own index of five measures (median income, low-income households,
+  unemployment, basic education only, no degree), `income` (median income of adults) and
+  `education` (basic education only), all three featured, and `employment` (the unemployment
+  rate). Ranked among Finland's postcode areas, 10 the least hardship. Nothing about age, sex,
+  household type, language or origin is read. **Coarse in the cities:** half of the areas have
+  fewer than 435 inhabitants, but 58% of people live in an area of more than 5,000, and
+  Helsinki's 84 areas have a median of about 7,600, so one figure covers a whole district. An
+  area carries its Finnish name.
+- **Roads, places, walkability:** Geofabrik `europe/finland` (780 MB), speed profile `fi`
+  (built-up 50, outside 80, motorways 100, the winter figure; untuned). Admin levels 2, 4 and
+  8: the municipality is shown after a place name ("Kallio, Helsinki"). Language `fi`: Finnish
+  and Swedish street endings, the number after the street. Swedish names of Finnish places
+  ("Helsingfors", "Åbo") do not find the city.
+- **Addresses:** OpenStreetMap alone. Syke's Ryhti register (3,877,163 building address points,
+  CC BY 4.0) is a paged service in projected coordinates and needs a converter first: a later
+  job. Nothing is held out for a search answer key.
+- **Postcodes:** 3,018 five-digit codes, written before the post town ("00100 Helsinki"), each
+  at a point inside its Paavo postcode area. PO-box and company codes are not among them.
+- **Timetables:** Fintraffic's national GTFS dump (CC BY 4.0), alone, service date 2026-12-15.
+  Modes: bus, "Train, metro & tram", any public transport; no coach mode (the feed files
+  express coaches as buses).
+- **Homes:** to rent and for sale on our own map from Oikotie through the listings service
+  (`listings.source` is `oikotie`): a lookup searches up to 8 postcodes near the area, using
+  this region's published postcode points, and places homes by Oikotie's own coordinates. No
+  links: none that takes a drawn area, a box or a point was verified (`portals=[]`,
+  `home_links=[]`; `DATA-SOURCES.md`, Finland).
+
+### Outputs (`pipeline/out/fi`, build of 2026-12-08)
+
+36,436 files, about 1.0 GB on disk with the basemap.
+
+- Zones: `zones.pmtiles` 10.2 MB (2,817 areas, 4 indicators).
+- Roads 311 MB of tiles (353 MB on disk): walk 150 MB (19,034 tiles, 5.1M nodes), cycle 133 MB
+  (5,177 tiles, 4.6M nodes), drive 28 MB (1,278 tiles, 1.0M nodes).
+- Search index 101 MB on disk: 1,098,852 addresses from OpenStreetMap on 227,815 street rows
+  (no register points, none held out; largest address shard `man` 249 kB), 31,735 place names,
+  3,018 postcodes, 320 admin areas.
+- Transit 6.7 MB: 262,154 connections (bus 249,383, tram 8,439, metro 1,940, rail 1,715, ferry
+  677), 52,501 stops, 10,706 trips; largest tile 631 kB.
+- Walkability 6.9 MB (12,854,889 cells of 100 m with a score).
+- Basemap: cut to Finland's own outline, with Åland, in two files by zoom (the manifest's
+  `basemap.more`): `fi.pmtiles` to z12 310 MB, `fi-z13.pmtiles` 253 MB; 563 MB in all.
+
+### Spot checks (2026-12-08)
+
+The tenth of a postcode area, as overall / income / education / employment (10 is the least
+hardship):
+
+- Kauniainen (02700): 10 / 10 / 10 / 8. Westend, Espoo (02160): 10 / 10 / 10 / 9. Helsinki's
+  Kaivopuisto and Ullanlinna (00140): 10 / 10 / 10 / 8.
+- Jakomäki (00770): 1 / 4 / 1 / 1. Kontula - Vesala - Kivikko (00940; 26,432 people in one
+  area): 1 / 3 / 1 / 1. Varissuo, Turku (20610): 1 / 2 / 1 / 1.
+- The middle: Kallio, Helsinki (00530) 9 / 8 / 9 / 4; Mariehamn (22100, written "Maarianhamina")
+  8 / 9 / 4 / 8; Utsjoki (99980) 5 / 5 / 3 / 8.
+- The caveats show in the data. Student districts rank low on income: Hervanta, Tampere (33720)
+  is 1 / 1 / 4 / 2, and Linnanmaa, Oulu (90570) 2 / 1 / 6 / 3. Ranking is by area, not by
+  people: 41 of Helsinki's 83 scored areas are in the top tenth and 3 in the bottom two.
+
 ## Sweden (`se`)
 
 The country plus 25 km, inside a ring of 48 corners (box `[10.58, 55.0, 24.88, 69.42]`;

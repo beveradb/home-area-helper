@@ -176,6 +176,28 @@ and the Great Britain and Netherlands figures above say nothing about this regio
 Capture TravelTime references through the backend when the month turns (ask Andrew first) and
 record a baseline here before tuning anything.
 
+## Finland (unmeasured)
+
+Built 2026-12-08. **Driving and public transport are unmeasured.** There are no reference
+isochrones: the TravelTime key's month is spent (100 hits a month), so nothing was captured,
+and the Great Britain and Netherlands figures above say nothing about this region.
+
+- Finland (`fi`) uses the `fi` road profile (`pipeline/hah/roads/profiles.py`): km/h defaults
+  of 50 in town and 80 outside (trunk 90, secondary 70, tertiary 60), and 100 on motorways,
+  with the implied limits `fi:urban` (50), `fi:rural` (80), `fi:trunk` (100) and `fi:motorway`
+  (100). Motorways are signed 120 in summer and 100 in winter: the profile holds the winter
+  figure, as the timetables are December's, so untagged motorways are slow in summer. No
+  tuning file.
+- The timetable areas (Fintraffic's national feed, 262,154 connections for Tuesday 2026-12-15)
+  have no reference to compare with. The only checks so far are counts: the trains in the
+  window, 208 against 213 in Digitraffic's own passenger feed for the same day, and repeats,
+  85 of the 59,351 trips running that day being exact copies of another. Express coaches ride
+  as buses.
+- Walking and cycling use the same speeds as GB.
+
+Capture TravelTime references through the backend when the month turns (ask Andrew first) and
+record a baseline here before tuning anything.
+
 ## Sweden, Iceland and Luxembourg (unmeasured)
 
 All three built 2026-12-08. **Driving and public transport are unmeasured in all three.** There
@@ -611,6 +633,40 @@ centre and carried the larger population, so "Sydney" went there. The point now 
 Not scored: addresses where G-NAF is indexed, unit and flat numbers ("3/12 King Street": the
 index holds one point per number per street), and lot-only addresses, which are left out of the
 address file.
+
+### 2026-12-08: Finland's first build
+
+Finland (`fi`) on a key of 260 cases (`app/corpus/search/fi.jsonl`): 200 places from GeoNames (81
+towns, 119 villages) and 60 of the built postcodes. Scored against the local build of
+2026-12-08.
+
+| Local build of 2026-12-08 | Finland, first result right |
+|---|---|
+| Towns, bare (81) | 99% |
+| Villages, bare (119) | 95% |
+| Postcodes (60) | 100% |
+| **All (260)** | **97%** |
+
+Floors (`app/corpus/search/thresholds.json`): 94% overall (towns 95%, villages 91%, postcodes
+98%).
+
+**Addresses are not scored: nothing is held out.** Every address in the index comes from
+OpenStreetMap, because the national register (Syke's Ryhti building addresses) needs a
+converter first (`DATA-SOURCES.md`, Finland). The postcode cases are the build's own postcodes
+(a point inside each Paavo postcode area), so they test the search, not the points.
+
+The seven misses are one town and six villages: a name that other places share ("Pyhäjärvi"
+gives a municipality of that name 379 km from the key's point, "Myllymäki" a station 259 km
+away, "Längelmäki" a village 137 km away), a first result further off than the key allows
+("Virolahti" 5 km, "Ullava" 15 km), and two with no result at all ("Broby", "Kuhmalahden
+Kirkonkylä").
+
+**Known gap: Swedish names of Finnish places.** "Helsingfors" and "Åbo" do not find Helsinki
+and Turku, because only `name`, `name:en` and a few other name tags are indexed. The scorecard
+does not measure it.
+
+Not scored: addresses, Swedish names of places and streets, and Åland's places (GeoNames files
+them under `AX`, not `FI`, so none is in the key).
 
 ### 2026-12-08: Sweden's, Iceland's and Luxembourg's first builds
 
