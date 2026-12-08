@@ -91,6 +91,9 @@ DRIVE_DEFAULTS_KMH = {
     # December's: 100).
     "se": _metric(110, 80, 50, 40) | {"trunk": 90, "primary": 80, "secondary": 70, "tertiary": 60, "unclassified": 50},
     "fi": _metric(100, 80, 50, 40) | {"trunk": 90, "primary": 80, "secondary": 70, "tertiary": 60, "unclassified": 50},
+    # Belgium: motorways 120; open roads 70 in Flanders and Brussels, 90 in Wallonia (80 here);
+    # built-up 50 (30 across Brussels, which is tagged).
+    "be": _metric(120, 80, 50, 40) | {"trunk": 90, "primary": 75, "secondary": 65, "tertiary": 55, "unclassified": 50, "residential": 30},
     # Norway: 80 outside built-up areas, 50 inside, motorways 110 (90 to 110 as signed)
     "no": _metric(110, 80, 50, 40) | {"trunk": 85, "primary": 75, "secondary": 65, "tertiary": 55, "unclassified": 50},
     # a European country with 130 motorways and 50 in town (France, Belgium 120, Spain 120 …): each
@@ -106,6 +109,9 @@ IMPLIED_KMH = {
     "nz": {"nz:urban": 50, "nz:rural": 100, "nz:motorway": 100},
     "no": {"no:urban": 50, "no:rural": 80, "no:motorway": 110, "no:living_street": 15},
     "se": {"se:urban": 50, "se:rural": 70, "se:trunk": 90, "se:motorway": 110},
+    "be": {"be:urban": 50, "be:rural": 80, "be:motorway": 120, "be:trunk": 120, "be-vlg:urban": 50, "be-vlg:rural": 70, "be-vlg:motorway": 120,
+           "be-wal:urban": 50, "be-wal:rural": 90, "be-wal:motorway": 120, "be-bru:urban": 30, "be-bru:rural": 70, "be-bru:motorway": 120,
+           "be:zone30": 30, "be:living_street": 20, "be:cyclestreet": 30},
     "fi": {"fi:urban": 50, "fi:rural": 80, "fi:trunk": 100, "fi:motorway": 100},
     "ca": {"ca:urban": 50, "ca:rural": 80, "ca:motorway": 100,
            **{f"ca-{p}:urban": 50 for p in ("on", "qc", "bc", "ab", "mb", "sk", "ns", "nb", "nl", "pe")},

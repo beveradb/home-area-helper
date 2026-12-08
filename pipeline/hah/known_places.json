@@ -116,5 +116,14 @@
   {"index": "pc", "code": "0800"},
   {"index": "find", "name": "Sydney Opera House"},
   {"index": "addr", "name": "King Street", "town": "Newtown"}
+ ],
+ "be": [
+  {"index": "names", "name": "Antwerpen", "kind": "city"},
+  {"index": "names", "name": "Liège", "kind": "city"},
+  {"index": "names", "name": "Gent", "kind": "city"},
+  {"index": "pc", "code": "9000"},
+  {"index": "pc", "code": "6940"},
+  {"index": "find", "name": "Atomium"},
+  {"index": "addr", "name": "Bondgenotenlaan", "town": "Leuven"}
  ]
 }
