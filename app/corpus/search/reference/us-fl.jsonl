@@ -1,0 +1,600 @@
+{"q": "5454 Firenze Dr, Apt E, Boynton Beach, FL 33437, USA", "cat": "address-google", "at": [-80.13053, 26.53222], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "5256 County Line Rd, Lakeland", "cat": "address", "at": [-82.05285, 27.9693], "km": 0.3, "src": "openaddresses-fl", "county": "Polk"}
+{"q": "649 kensington pl wilton manors fl 33305", "cat": "address-typed", "at": [-80.13647, 26.15247], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "322 Brambly Vine Dr", "cat": "address-street-only", "at": [-81.62738, 30.06219], "km": 0.3, "src": "openaddresses-fl", "county": "St. Johns", "top": 5}
+{"q": "7924 Ambleside Way, Lake Worth, FL 33467, USA", "cat": "address-google", "at": [-80.17116, 26.58092], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "29283 Grandview Mnr, Yulee", "cat": "address", "at": [-81.54863, 30.68321], "km": 0.3, "src": "openaddresses-fl", "county": "Nassau"}
+{"q": "585 sky harbor dr clearwater fl 33759", "cat": "address-typed", "at": [-82.72229, 27.95752], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas"}
+{"q": "7277 Pine Lakes Blvd", "cat": "address-street-only", "at": [-80.31953, 27.33225], "km": 0.3, "src": "openaddresses-fl", "county": "St. Lucie", "top": 5}
+{"q": "524 Hopi Tr, Patrick Space Force Base, FL 32925, USA", "cat": "address-google", "at": [-80.60704, 28.26339], "km": 0.3, "src": "openaddresses-fl", "county": "Brevard"}
+{"q": "2157 Conway Rd, Orlando", "cat": "address", "at": [-81.32921, 28.51684], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "323 sw 13th pl boca raton fl 33432", "cat": "address-typed", "at": [-80.0922, 26.33741], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "257 Sw Lakehurst Dr", "cat": "address-street-only", "at": [-80.35388, 27.30816], "km": 0.3, "src": "openaddresses-fl", "county": "St. Lucie", "top": 5}
+{"q": "1214 Lakeridge Way, Lake Alfred, FL 33850, USA", "cat": "address-google", "at": [-81.7424, 28.13794], "km": 0.3, "src": "openaddresses-fl", "county": "Polk"}
+{"q": "304 Kiwanis Cir, Chuluota", "cat": "address", "at": [-81.10232, 28.64941], "km": 0.3, "src": "openaddresses-fl", "county": "Seminole"}
+{"q": "826 a1a beach blvd saint augustine fl 32080", "cat": "address-typed", "at": [-81.26646, 29.83904], "km": 0.3, "src": "openaddresses-fl", "county": "St. Johns"}
+{"q": "367 Moorings Cove Dr", "cat": "address-street-only", "at": [-82.76008, 28.13964], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas", "top": 5}
+{"q": "4514 Harlow Blvd, Jacksonville, FL 32210, USA", "cat": "address-google", "at": [-81.75552, 30.25686], "km": 0.3, "src": "openaddresses-fl", "county": "Duval"}
+{"q": "4729 Arrow Rd, Orlando", "cat": "address", "at": [-81.31698, 28.49388], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "1470 river hills cir e jacksonville fl 32211", "cat": "address-typed", "at": [-81.59588, 30.31489], "km": 0.3, "src": "openaddresses-fl", "county": "Duval"}
+{"q": "209 1st Ave", "cat": "address-street-only", "at": [-81.67329, 29.47733], "km": 0.3, "src": "openaddresses-fl", "county": "Putnam", "top": 5}
+{"q": "401 Ne 26th Ave, Pompano Beach, FL 33062, USA", "cat": "address-google", "at": [-80.09794, 26.23547], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "140 Mayfair Rd, Punta Gorda", "cat": "address", "at": [-82.03179, 26.80133], "km": 0.3, "src": "openaddresses-fl", "county": "Charlotte"}
+{"q": "1760 gulf blvd englewood fl 34223", "cat": "address-typed", "at": [-82.35897, 26.92077], "km": 0.3, "src": "openaddresses-fl", "county": "Charlotte"}
+{"q": "112 Kopsia Dr", "cat": "address-street-only", "at": [-80.09939, 26.91364], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach", "top": 5}
+{"q": "874 Parrotfish St, Palm Bay, FL 32908, USA", "cat": "address-google", "at": [-80.69518, 27.93244], "km": 0.3, "src": "openaddresses-fl", "county": "Brevard"}
+{"q": "3417 W Sevilla St, Tampa", "cat": "address", "at": [-82.50035, 27.91346], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough"}
+{"q": "1320 star ct deltona fl 32725", "cat": "address-typed", "at": [-81.23517, 28.913], "km": 0.3, "src": "openaddresses-fl", "county": "Volusia"}
+{"q": "20650 Cedar Park Drive", "cat": "address-street-only", "at": [-81.73904, 26.76089], "km": 0.3, "src": "openaddresses-fl", "county": "Lee", "top": 5}
+{"q": "5411 Se 29th Ct, Ocala, FL 34480, USA", "cat": "address-google", "at": [-82.09632, 29.13325], "km": 0.3, "src": "openaddresses-fl", "county": "Marion"}
+{"q": "2366 Sw Alminar St, Port St Lucie", "cat": "address", "at": [-80.42355, 27.27278], "km": 0.3, "src": "openaddresses-fl", "county": "St. Lucie"}
+{"q": "114 meadowbrook ln defuniak springs fl 32435", "cat": "address-typed", "at": [-86.10426, 30.71554], "km": 0.3, "src": "openaddresses-fl", "county": "Walton"}
+{"q": "2659 West Gulf Drive", "cat": "address-street-only", "at": [-82.08438, 26.42274], "km": 0.3, "src": "openaddresses-fl", "county": "Lee", "top": 5}
+{"q": "2367 Cypress Cove Dr, Tallahassee, FL 32310, USA", "cat": "address-google", "at": [-84.34628, 30.41307], "km": 0.3, "src": "openaddresses-fl", "county": "Leon"}
+{"q": "4066 Happiness St, West Palm Beach", "cat": "address", "at": [-80.10557, 26.65814], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "831 w chelsea st deland fl 32720", "cat": "address-typed", "at": [-81.31871, 29.01464], "km": 0.3, "src": "openaddresses-fl", "county": "Volusia"}
+{"q": "500 Harrison Av", "cat": "address-street-only", "at": [-81.3045, 28.94425], "km": 0.3, "src": "openaddresses-fl", "county": "Volusia", "top": 5}
+{"q": "500 1st Ave, Melbourne Beach, FL 32951, USA", "cat": "address-google", "at": [-80.56314, 28.06734], "km": 0.3, "src": "openaddresses-fl", "county": "Brevard"}
+{"q": "8272 Matanzas Rd, Fort Myers", "cat": "address", "at": [-81.81207, 26.464], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "1360 plover ct punta gorda fl 33950", "cat": "address-typed", "at": [-82.0598, 26.89707], "km": 0.3, "src": "openaddresses-fl", "county": "Charlotte"}
+{"q": "470 W 27th St", "cat": "address-street-only", "at": [-80.0614, 26.78441], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach", "top": 5}
+{"q": "20077 Palm Island Dr, Boca Raton, FL 33498, USA", "cat": "address-google", "at": [-80.21237, 26.3767], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "212 Roat St, Lehigh Acres", "cat": "address", "at": [-81.62873, 26.58994], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "6410 w newberry rd gainesville fl 32605", "cat": "address-typed", "at": [-82.4097, 29.66331], "km": 0.3, "src": "openaddresses-fl", "county": "Alachua"}
+{"q": "1405 Caprice Dr", "cat": "address-street-only", "at": [-81.98536, 27.99524], "km": 0.3, "src": "openaddresses-fl", "county": "Polk", "top": 5}
+{"q": "5460 Nw 90th Ter, Sunrise, FL 33351, USA", "cat": "address-google", "at": [-80.2704, 26.19122], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "10743 Paso Fino Dr, Lake Worth", "cat": "address", "at": [-80.21908, 26.62912], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "4312 greenleaf cir panama city fl 32404", "cat": "address-typed", "at": [-85.58796, 30.26524], "km": 0.3, "src": "openaddresses-fl", "county": "Bay"}
+{"q": "604 E 8th Pl", "cat": "address-street-only", "at": [-85.65233, 30.16278], "km": 0.3, "src": "openaddresses-fl", "county": "Bay", "top": 5}
+{"q": "4451 Timber Bluff Ct, Jacksonville, FL 32224, USA", "cat": "address-google", "at": [-81.48927, 30.27205], "km": 0.3, "src": "openaddresses-fl", "county": "Duval"}
+{"q": "902 Avenue E, Fort Pierce", "cat": "address", "at": [-80.33256, 27.45435], "km": 0.3, "src": "openaddresses-fl", "county": "St. Lucie"}
+{"q": "30607 forest parke dr fernandina beach fl 32034", "cat": "address-typed", "at": [-81.53714, 30.61826], "km": 0.3, "src": "openaddresses-fl", "county": "Nassau"}
+{"q": "13644 84", "cat": "address-street-only", "at": [-80.33166, 26.11649], "km": 0.3, "src": "openaddresses-fl", "county": "Broward", "top": 5}
+{"q": "182 Durham C, Deerfield Beach, FL 33442, USA", "cat": "address-google", "at": [-80.13494, 26.31573], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "1415 S Trafalgar Cir, Hollywood", "cat": "address", "at": [-80.13655, 26.02658], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "39606 windward ave eustis fl 32736", "cat": "address-typed", "at": [-81.5117, 28.92716], "km": 0.3, "src": "openaddresses-fl", "county": "Lake"}
+{"q": "3856 Edgewood Avenue", "cat": "address-street-only", "at": [-81.83649, 26.66746], "km": 0.3, "src": "openaddresses-fl", "county": "Lee", "top": 5}
+{"q": "7621 Sw 3rd Pl, Gainesville, FL 32607, USA", "cat": "address-google", "at": [-82.42402, 29.64908], "km": 0.3, "src": "openaddresses-fl", "county": "Alachua"}
+{"q": "5345 Lorilawn Dr, Orlando", "cat": "address", "at": [-81.48774, 28.60936], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "1301 nw 43 st miami fl 33142", "cat": "address-typed", "at": [-80.21813, 25.81516], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "3110 Southride Ln", "cat": "address-street-only", "at": [-85.68628, 30.75235], "km": 0.3, "src": "openaddresses-fl", "county": "Holmes", "top": 5}
+{"q": "988 Serchio St, Haines City, FL 33844, USA", "cat": "address-google", "at": [-81.62108, 28.07651], "km": 0.3, "src": "openaddresses-fl", "county": "Polk"}
+{"q": "13077 Sw Two View Rd, Port St. Lucie", "cat": "address", "at": [-80.45842, 27.24333], "km": 0.3, "src": "openaddresses-fl", "county": "St. Lucie"}
+{"q": "1375 pasadena ave s south pasadena fl 33707", "cat": "address-typed", "at": [-82.74159, 27.7572], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas"}
+{"q": "3917 Wellington Cir", "cat": "address-street-only", "at": [-82.67505, 28.10775], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas", "top": 5}
+{"q": "180 Bass St, Eustis, FL 32726, USA", "cat": "address-google", "at": [-81.69702, 28.87796], "km": 0.3, "src": "openaddresses-fl", "county": "Lake"}
+{"q": "12827 127th Ave N, Largo", "cat": "address", "at": [-82.81758, 27.88847], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas"}
+{"q": "6503 43rd ct e sarasota fl 34243", "cat": "address-typed", "at": [-82.50767, 27.42468], "km": 0.3, "src": "openaddresses-fl", "county": "Manatee"}
+{"q": "599 Dunrobin Dr", "cat": "address-street-only", "at": [-81.7556, 30.16936], "km": 0.3, "src": "openaddresses-fl", "county": "Clay", "top": 5}
+{"q": "617 Park Valley Cir, Minneola, FL 34715, USA", "cat": "address-google", "at": [-81.76073, 28.59162], "km": 0.3, "src": "openaddresses-fl", "county": "Lake"}
+{"q": "604 S State Road 7, Margate", "cat": "address", "at": [-80.20427, 26.22316], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "16111 sw 107th st archer fl 32618", "cat": "address-typed", "at": [-82.45675, 29.505], "km": 0.3, "src": "openaddresses-fl", "county": "Alachua"}
+{"q": "7915 103rd St", "cat": "address-street-only", "at": [-81.7792, 30.25141], "km": 0.3, "src": "openaddresses-fl", "county": "Duval", "top": 5}
+{"q": "1500 Cr 1, Lot 237, Dunedin, FL 34698, USA", "cat": "address-google", "at": [-82.76476, 28.02896], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas"}
+{"q": "1045 Ne 30th Ct, Oakland Park", "cat": "address", "at": [-80.13279, 26.16594], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "9052 sw 7th st boca raton fl 33433", "cat": "address-typed", "at": [-80.18683, 26.34056], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "9403 Grande Park Dr", "cat": "address-street-only", "at": [-82.56689, 28.5256], "km": 0.3, "src": "openaddresses-fl", "county": "Hernando", "top": 5}
+{"q": "5470 Sw 58th Ave, Miami, FL 33155, USA", "cat": "address-google", "at": [-80.28827, 25.72002], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "9757 Kamena Cir, Boynton Beach", "cat": "address", "at": [-80.10496, 26.53109], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "11702 winn rd riverview fl 33569", "cat": "address-typed", "at": [-82.30404, 27.87903], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough"}
+{"q": "1116 Brenton Leaf Dr", "cat": "address-street-only", "at": [-82.41948, 27.7291], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough", "top": 5}
+{"q": "5368 Navigators Way, Jacksonville, FL 32277, USA", "cat": "address-google", "at": [-81.61475, 30.38348], "km": 0.3, "src": "openaddresses-fl", "county": "Duval"}
+{"q": "386 Nw Bayshore Blvd, Port St. Lucie", "cat": "address", "at": [-80.37188, 27.3264], "km": 0.3, "src": "openaddresses-fl", "county": "St. Lucie"}
+{"q": "123 mcmullen booth rd s clearwater fl 33759", "cat": "address-typed", "at": [-82.70613, 27.96355], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas"}
+{"q": "20305 Nw 52nd Ct", "cat": "address-street-only", "at": [-80.28713, 25.95878], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade", "top": 5}
+{"q": "4651 Paladin Cir, Vero Beach, FL 32967, USA", "cat": "address-google", "at": [-80.44702, 27.67828], "km": 0.3, "src": "openaddresses-fl", "county": "Indian River"}
+{"q": "2711 Nw 8th St, Pompano Beach", "cat": "address", "at": [-80.15963, 26.23897], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "1356 hickman rd jacksonville fl 32216", "cat": "address-typed", "at": [-81.59919, 30.29657], "km": 0.3, "src": "openaddresses-fl", "county": "Duval"}
+{"q": "14334 Edinburgh Moor Dr", "cat": "address-street-only", "at": [-82.32752, 27.76296], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough", "top": 5}
+{"q": "1152 Whitewood Way, Clermont, FL 34714, USA", "cat": "address-google", "at": [-81.67293, 28.36412], "km": 0.3, "src": "openaddresses-fl", "county": "Lake"}
+{"q": "5087 Dulce Ct, Palm Beach Gardens", "cat": "address", "at": [-80.10796, 26.86341], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "1776 nw 47th st miami fl 33142", "cat": "address-typed", "at": [-80.22595, 25.81759], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "10881 Nw 79 St", "cat": "address-street-only", "at": [-80.37419, 25.84597], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade", "top": 5}
+{"q": "2339 Huntington Green Ct, Orlando, FL 32839, USA", "cat": "address-google", "at": [-81.40974, 28.48841], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "1231 Northeast 36th Lane, Cape Coral", "cat": "address", "at": [-81.94624, 26.72546], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "2785 le mans ct ponte vedra beach fl 32082", "cat": "address-typed", "at": [-81.37495, 30.20411], "km": 0.3, "src": "openaddresses-fl", "county": "St. Johns"}
+{"q": "2830 Moorsfield Ln", "cat": "address-street-only", "at": [-81.49266, 30.36325], "km": 0.3, "src": "openaddresses-fl", "county": "Duval", "top": 5}
+{"q": "10901 Clarendon Street, Fort Myers, FL 33913, USA", "cat": "address-google", "at": [-81.77716, 26.56952], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "5053 W Welbourne Ave, Winter Park", "cat": "address", "at": [-81.35612, 28.59693], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "8780 nw 3rd ct coral springs fl 33071", "cat": "address-typed", "at": [-80.2427, 26.23544], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "9180 Winborough Dr", "cat": "address-street-only", "at": [-82.23556, 26.89696], "km": 0.3, "src": "openaddresses-fl", "county": "Charlotte", "top": 5}
+{"q": "1112 W 44th St, Hialeah, FL 33012, USA", "cat": "address-google", "at": [-80.30568, 25.86159], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "3839 Arden St, Jacksonville", "cat": "address", "at": [-81.70806, 30.29042], "km": 0.3, "src": "openaddresses-fl", "county": "Duval"}
+{"q": "6721 greenfern ln jacksonville fl 32277", "cat": "address-typed", "at": [-81.58556, 30.35876], "km": 0.3, "src": "openaddresses-fl", "county": "Duval"}
+{"q": "11565 Privado Way", "cat": "address-street-only", "at": [-80.13476, 26.50438], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach", "top": 5}
+{"q": "7912 W Adirondack St, Dunnellon, FL 34433, USA", "cat": "address-google", "at": [-82.56716, 28.98875], "km": 0.3, "src": "openaddresses-fl", "county": "Citrus"}
+{"q": "3914 23rd Street Southwest, Lehigh Acres", "cat": "address", "at": [-81.70186, 26.59166], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "9005 nw 37th pl coral springs fl 33065", "cat": "address-typed", "at": [-80.2466, 26.27476], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "19206 Woodcrest Dr", "cat": "address-street-only", "at": [-81.32639, 28.58192], "km": 0.3, "src": "openaddresses-fl", "county": "Orange", "top": 5}
+{"q": "2804 Granada Ct, Lake Wales, FL 33898, USA", "cat": "address-google", "at": [-81.42253, 27.85973], "km": 0.3, "src": "openaddresses-fl", "county": "Polk"}
+{"q": "12981 179th Ct N, Jupiter", "cat": "address", "at": [-80.23862, 26.94144], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "1350 enclave dr rockledge fl 32955", "cat": "address-typed", "at": [-80.73497, 28.30434], "km": 0.3, "src": "openaddresses-fl", "county": "Brevard"}
+{"q": "2700 Wild Wood Dr", "cat": "address-street-only", "at": [-80.66562, 28.17984], "km": 0.3, "src": "openaddresses-fl", "county": "Brevard", "top": 5}
+{"q": "1203 Palmetto Dr, Lady Lake, FL 32159, USA", "cat": "address-google", "at": [-81.93234, 28.94217], "km": 0.3, "src": "openaddresses-fl", "county": "Lake"}
+{"q": "35 Durbin Station Ct, Saint Johns", "cat": "address", "at": [-81.53647, 30.08583], "km": 0.3, "src": "openaddresses-fl", "county": "St. Johns"}
+{"q": "3108 plaza terrace dr orlando fl 32803", "cat": "address-typed", "at": [-81.34392, 28.56192], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "2810 Sw 106th Ave", "cat": "address-street-only", "at": [-80.36689, 25.7431], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade", "top": 5}
+{"q": "4964 Sw 134th Ave, Miramar, FL 33027, USA", "cat": "address-google", "at": [-80.32366, 25.96293], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "5235 Sw 3rd Ave, Cape Coral", "cat": "address", "at": [-81.98089, 26.55375], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "14605 shadowwood blvd hudson fl 34667", "cat": "address-typed", "at": [-82.66694, 28.36993], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco"}
+{"q": "3901 W Estrella St", "cat": "address-street-only", "at": [-82.50827, 27.92864], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough", "top": 5}
+{"q": "3472 Bowthorpe Ln, Apopka, FL 32703, USA", "cat": "address-google", "at": [-81.53327, 28.62476], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "4964 Sw 165th Ave, Miramar", "cat": "address", "at": [-80.36618, 25.96456], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "1328 hillcrest dr daytona beach fl 32114", "cat": "address-typed", "at": [-81.05685, 29.20886], "km": 0.3, "src": "openaddresses-fl", "county": "Volusia"}
+{"q": "1 Harbor Access Loop", "cat": "address-street-only", "at": [-81.88691, 28.85538], "km": 0.3, "src": "openaddresses-fl", "county": "Lake", "top": 5}
+{"q": "2821 West Ave, Panama City Beach, FL 32408, USA", "cat": "address-google", "at": [-85.72658, 30.15626], "km": 0.3, "src": "openaddresses-fl", "county": "Bay"}
+{"q": "5501 Colinas Verde Dr, Milton", "cat": "address", "at": [-87.0634, 30.63282], "km": 0.3, "src": "openaddresses-fl", "county": "Santa Rosa"}
+{"q": "13980 sw 152nd ter miami fl 33177", "cat": "address-typed", "at": [-80.4203, 25.62555], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "126 114th Ter Ne", "cat": "address-street-only", "at": [-82.63314, 27.87654], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas", "top": 5}
+{"q": "3942 Valentia Way, Naples, FL 34119, USA", "cat": "address-google", "at": [-81.70851, 26.25164], "km": 0.3, "src": "openaddresses-fl", "county": "Collier"}
+{"q": "4223 Salerno Rd S, Jacksonville", "cat": "address", "at": [-81.69335, 30.24275], "km": 0.3, "src": "openaddresses-fl", "county": "Duval"}
+{"q": "6112 sw 68th st south miami fl 33143", "cat": "address-typed", "at": [-80.29224, 25.70745], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "651 East Ln", "cat": "address-street-only", "at": [-80.07358, 26.83856], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach", "top": 5}
+{"q": "8736 Sw 114th Pl, Miami, FL 33173, USA", "cat": "address-google", "at": [-80.37987, 25.68702], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "403 Philadelphia Dr, Jupiter", "cat": "address", "at": [-80.10439, 26.93764], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "5809 w costa mesa ln beverly hills fl 34465", "cat": "address-typed", "at": [-82.53122, 28.89392], "km": 0.3, "src": "openaddresses-fl", "county": "Citrus"}
+{"q": "4431 Gulfside Drive", "cat": "address-street-only", "at": [-82.74065, 28.25078], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco", "top": 5}
+{"q": "1468 Se Becker Rd, Port St. Lucie, FL 34984, USA", "cat": "address-google", "at": [-80.30088, 27.20904], "km": 0.3, "src": "openaddresses-fl", "county": "St. Lucie"}
+{"q": "140 Ne 71st Ct, Ocala", "cat": "address", "at": [-82.03476, 29.18783], "km": 0.3, "src": "openaddresses-fl", "county": "Marion"}
+{"q": "3030 free bird loop green cove springs fl 32043", "cat": "address-typed", "at": [-81.71945, 30.03268], "km": 0.3, "src": "openaddresses-fl", "county": "Clay"}
+{"q": "10020 Parsons St", "cat": "address-street-only", "at": [-82.59598, 28.00733], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough", "top": 5}
+{"q": "16247 Hillside Cir, Montverde, FL 34756, USA", "cat": "address-google", "at": [-81.68826, 28.6006], "km": 0.3, "src": "openaddresses-fl", "county": "Lake"}
+{"q": "720 Palmer Rd, Lakeland", "cat": "address", "at": [-81.86665, 28.05109], "km": 0.3, "src": "openaddresses-fl", "county": "Polk"}
+{"q": "708 fox valley dr longwood fl 32779", "cat": "address-typed", "at": [-81.4209, 28.70857], "km": 0.3, "src": "openaddresses-fl", "county": "Seminole"}
+{"q": "5774 Premier Park Dr", "cat": "address-street-only", "at": [-80.12532, 26.76239], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach", "top": 5}
+{"q": "8144 Se Woodlake Ln, Hobe Sound, FL 33455, USA", "cat": "address-google", "at": [-80.18899, 27.10446], "km": 0.3, "src": "openaddresses-fl", "county": "Martin"}
+{"q": "10824 Glen Cove Cir, Orlando", "cat": "address", "at": [-81.22924, 28.60164], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "903 anita avenue south lehigh acres fl 33976", "cat": "address-typed", "at": [-81.66291, 26.60476], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "8216 Rolla Ct", "cat": "address-street-only", "at": [-81.49417, 28.44739], "km": 0.3, "src": "openaddresses-fl", "county": "Orange", "top": 5}
+{"q": "1109 Nw 36th Rd, Gainesville, FL 32609, USA", "cat": "address-google", "at": [-82.33573, 29.68654], "km": 0.3, "src": "openaddresses-fl", "county": "Alachua"}
+{"q": "17174 Curry Preserve Dr, Punta Gorda", "cat": "address", "at": [-81.74924, 26.77718], "km": 0.3, "src": "openaddresses-fl", "county": "Charlotte"}
+{"q": "552397 us highway 1 hilliard fl 32046", "cat": "address-typed", "at": [-81.9296, 30.70681], "km": 0.3, "src": "openaddresses-fl", "county": "Nassau"}
+{"q": "512 Woodview Way", "cat": "address-street-only", "at": [-82.39789, 27.49002], "km": 0.3, "src": "openaddresses-fl", "county": "Manatee", "top": 5}
+{"q": "7754 Kay Marie Avenue, Zephyrhills, FL 33541, USA", "cat": "address-google", "at": [-82.19253, 28.27103], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco"}
+{"q": "3212 Pres Barack Obama Parkway, Orlando", "cat": "address", "at": [-81.44506, 28.50816], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "10535 lem turner rd jacksonville fl 32218", "cat": "address-typed", "at": [-81.69294, 30.42629], "km": 0.3, "src": "openaddresses-fl", "county": "Duval"}
+{"q": "508 E Jordan St", "cat": "address-street-only", "at": [-87.2132, 30.4348], "km": 0.3, "src": "openaddresses-fl", "county": "Escambia", "top": 5}
+{"q": "4892 Ranch Way, West Palm Beach, FL 33415, USA", "cat": "address-google", "at": [-80.11888, 26.65573], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "3208 Spainwood Dr, Sarasota", "cat": "address", "at": [-82.45902, 27.30644], "km": 0.3, "src": "openaddresses-fl", "county": "Sarasota"}
+{"q": "15127 hallow trl parrish fl 34219", "cat": "address-typed", "at": [-82.38822, 27.60565], "km": 0.3, "src": "openaddresses-fl", "county": "Manatee"}
+{"q": "12100 Via Del Fontana Way", "cat": "address-street-only", "at": [-81.91249, 26.56548], "km": 0.3, "src": "openaddresses-fl", "county": "Lee", "top": 5}
+{"q": "467 Bonifay Ave, Orlando, FL 32825, USA", "cat": "address-google", "at": [-81.25812, 28.53556], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "38704 Tucker Road, Zephyrhills", "cat": "address", "at": [-82.17653, 28.21516], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco"}
+{"q": "108 golfview dr homosassa fl 34446", "cat": "address-typed", "at": [-82.54258, 28.74716], "km": 0.3, "src": "openaddresses-fl", "county": "Citrus"}
+{"q": "2912 10th Ave Se", "cat": "address-street-only", "at": [-81.54801, 26.2123], "km": 0.3, "src": "openaddresses-fl", "county": "Collier", "top": 5}
+{"q": "1114 Southern Ave, Lakeland, FL 33801, USA", "cat": "address-google", "at": [-81.98563, 28.02886], "km": 0.3, "src": "openaddresses-fl", "county": "Polk"}
+{"q": "3261 Nw 207th St, Miami Gardens", "cat": "address", "at": [-80.25561, 25.96423], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "497 deer path rd green cove springs fl 32043", "cat": "address-typed", "at": [-81.64752, 29.92085], "km": 0.3, "src": "openaddresses-fl", "county": "Clay"}
+{"q": "750 N Verda St", "cat": "address-street-only", "at": [-81.08408, 26.66108], "km": 0.3, "src": "openaddresses-fl", "county": "Hendry", "top": 5}
+{"q": "10209 Boger Ranch Court, Wesley Chapel, FL 33545, USA", "cat": "address-google", "at": [-82.27609, 28.30504], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco"}
+{"q": "6215 Sw 147th Pl, Miami", "cat": "address", "at": [-80.43226, 25.70847], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "1850 nebraska ave fort pierce fl 34950", "cat": "address-typed", "at": [-80.34257, 27.43559], "km": 0.3, "src": "openaddresses-fl", "county": "St. Lucie"}
+{"q": "612 Hill Top Ter", "cat": "address-street-only", "at": [-81.62075, 28.11494], "km": 0.3, "src": "openaddresses-fl", "county": "Polk", "top": 5}
+{"q": "14001 Ridgedale Way, Tampa, FL 33625, USA", "cat": "address-google", "at": [-82.55585, 28.07607], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough"}
+{"q": "1328 Kelridge Pl, Brandon", "cat": "address", "at": [-82.30969, 27.91483], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough"}
+{"q": "12371 lear pl port st lucie fl 34987", "cat": "address-typed", "at": [-80.4845, 27.23929], "km": 0.3, "src": "openaddresses-fl", "county": "St. Lucie"}
+{"q": "5200 Playpen Dr", "cat": "address-street-only", "at": [-81.77888, 30.24932], "km": 0.3, "src": "openaddresses-fl", "county": "Duval", "top": 5}
+{"q": "414 Danube Way, Poinciana, FL 34759, USA", "cat": "address-google", "at": [-81.5075, 28.07166], "km": 0.3, "src": "openaddresses-fl", "county": "Polk"}
+{"q": "2699 Sand Lake Rd, Orlando", "cat": "address", "at": [-81.41962, 28.45055], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "5041 ne 24th ave lighthouse point fl 33064", "cat": "address-typed", "at": [-80.09071, 26.29367], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "11048 Yellow Poplar Dr", "cat": "address-street-only", "at": [-81.78778, 26.58366], "km": 0.3, "src": "openaddresses-fl", "county": "Lee", "top": 5}
+{"q": "13539 Exotica Ln, Wellington, FL 33414, USA", "cat": "address-google", "at": [-80.25998, 26.66541], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "17690 Ne 6th Ave, Miami", "cat": "address", "at": [-80.18864, 25.9377], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "7601 alvina st tampa fl 33625", "cat": "address-typed", "at": [-82.57037, 28.08105], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough"}
+{"q": "1708 W Barclay Rd", "cat": "address-street-only", "at": [-82.47615, 28.03867], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough", "top": 5}
+{"q": "1062 Suwanee St, Safety Harbor, FL 34695, USA", "cat": "address-google", "at": [-82.69915, 27.9892], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas"}
+{"q": "1718 Loch Berry Rd, Winter Park", "cat": "address", "at": [-81.33048, 28.59297], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "10283 kristen park dr orlando fl 32832", "cat": "address-typed", "at": [-81.24005, 28.42998], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "1615 Nw 49th St", "cat": "address-street-only", "at": [-80.22366, 25.81983], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade", "top": 5}
+{"q": "8119 Laureate Blvd, Orlando, FL 32827, USA", "cat": "address-google", "at": [-81.29144, 28.42693], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "5730 E Highway 98, Panama City", "cat": "address", "at": [-85.59358, 30.12074], "km": 0.3, "src": "openaddresses-fl", "county": "Bay"}
+{"q": "2834 25th ave n st petersburg fl 33713", "cat": "address-typed", "at": [-82.67213, 27.79436], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas"}
+{"q": "1054 Monticello Blvd N", "cat": "address-street-only", "at": [-82.64947, 27.81178], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas", "top": 5}
+{"q": "9833 Halston Mnr, Boynton Beach, FL 33473, USA", "cat": "address-google", "at": [-80.19572, 26.52393], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "15 La Villa Ct, Fort Pierce", "cat": "address", "at": [-80.38894, 27.554], "km": 0.3, "src": "openaddresses-fl", "county": "St. Lucie"}
+{"q": "4842 sw 155th ter miramar fl 33027", "cat": "address-typed", "at": [-80.35645, 25.96563], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "1721 Carandis Rd", "cat": "address-street-only", "at": [-80.07759, 26.65574], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach", "top": 5}
+{"q": "5297 Nw 5th St, Miami, FL 33126, USA", "cat": "address-google", "at": [-80.28209, 25.77689], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "4150 Se 138th Ter, Morriston", "cat": "address", "at": [-82.54187, 29.27302], "km": 0.3, "src": "openaddresses-fl", "county": "Levy"}
+{"q": "326 grand central ave safety harbor fl 34695", "cat": "address-typed", "at": [-82.68262, 27.99922], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas"}
+{"q": "535 W Palmeden Dr", "cat": "address-street-only", "at": [-81.96219, 28.01451], "km": 0.3, "src": "openaddresses-fl", "county": "Polk", "top": 5}
+{"q": "1443 Lake Florence Way, Winter Park, FL 32792, USA", "cat": "address-google", "at": [-81.29134, 28.62429], "km": 0.3, "src": "openaddresses-fl", "county": "Seminole"}
+{"q": "514 Cape Cod Cir, Valrico", "cat": "address", "at": [-82.22772, 27.93147], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough"}
+{"q": "1714 lighty ln neptune beach fl 32266", "cat": "address-typed", "at": [-81.40743, 30.31043], "km": 0.3, "src": "openaddresses-fl", "county": "Duval"}
+{"q": "357 Mehlenbacher Rd", "cat": "address-street-only", "at": [-82.81634, 27.92422], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas", "top": 5}
+{"q": "8303 Nw 20th Ct, Sunrise, FL 33322, USA", "cat": "address-google", "at": [-80.2596, 26.15048], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "13340 Reeder Rd, Palmetto", "cat": "address", "at": [-82.54691, 27.63447], "km": 0.3, "src": "openaddresses-fl", "county": "Manatee"}
+{"q": "9322 picasso st spring hill fl 34608", "cat": "address-typed", "at": [-82.5648, 28.45117], "km": 0.3, "src": "openaddresses-fl", "county": "Hernando"}
+{"q": "3013 Gallinule Ct", "cat": "address-street-only", "at": [-82.03102, 28.79541], "km": 0.3, "src": "openaddresses-fl", "county": "Sumter", "top": 5}
+{"q": "13252 Newport Shores Dr, Hudson, FL 34669, USA", "cat": "address-google", "at": [-82.59296, 28.35769], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco"}
+{"q": "1000 Ne Zebrina Senda, Jensen Beach", "cat": "address", "at": [-80.23908, 27.22994], "km": 0.3, "src": "openaddresses-fl", "county": "Martin"}
+{"q": "3360 citation dr green cove springs fl 32043", "cat": "address-typed", "at": [-81.80274, 30.03784], "km": 0.3, "src": "openaddresses-fl", "county": "Clay"}
+{"q": "4472 Harbor Blvd", "cat": "address-street-only", "at": [-82.10819, 26.96149], "km": 0.3, "src": "openaddresses-fl", "county": "Charlotte", "top": 5}
+{"q": "4823 10th Ave S, St Petersburg, FL 33711, USA", "cat": "address-google", "at": [-82.69887, 27.76023], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas"}
+{"q": "12035 Livery Dr, Jacksonville", "cat": "address", "at": [-81.50366, 30.30579], "km": 0.3, "src": "openaddresses-fl", "county": "Duval"}
+{"q": "132 white cliff blvd auburndale fl 33823", "cat": "address-typed", "at": [-81.79054, 28.12658], "km": 0.3, "src": "openaddresses-fl", "county": "Polk"}
+{"q": "167 Se Birch Ter", "cat": "address-street-only", "at": [-80.24884, 27.11851], "km": 0.3, "src": "openaddresses-fl", "county": "Martin", "top": 5}
+{"q": "1460 3rd Av, Deland, FL 32724, USA", "cat": "address-google", "at": [-81.25596, 29.05372], "km": 0.3, "src": "openaddresses-fl", "county": "Volusia"}
+{"q": "1815 Elm St, Quincy", "cat": "address", "at": [-84.60064, 30.58132], "km": 0.3, "src": "openaddresses-fl", "county": "Gadsden"}
+{"q": "2243 opal ct the villages fl 32162", "cat": "address-typed", "at": [-81.95572, 28.8789], "km": 0.3, "src": "openaddresses-fl", "county": "Sumter"}
+{"q": "1010 Northwest 21st Terrace", "cat": "address-street-only", "at": [-81.99539, 26.69231], "km": 0.3, "src": "openaddresses-fl", "county": "Lee", "top": 5}
+{"q": "2233 N Brentwood Cir, Lecanto, FL 34461, USA", "cat": "address-google", "at": [-82.46666, 28.89905], "km": 0.3, "src": "openaddresses-fl", "county": "Citrus"}
+{"q": "940 W 22nd St, Hialeah", "cat": "address", "at": [-80.30072, 25.84144], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "1321 indian rocks rd largo fl 33770", "cat": "address-typed", "at": [-82.82194, 27.90448], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas"}
+{"q": "34321 Sue Dr", "cat": "address-street-only", "at": [-82.24823, 28.20473], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco", "top": 5}
+{"q": "2906 Sw 32nd St, Cape Coral, FL 33914, USA", "cat": "address-google", "at": [-82.03418, 26.59277], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "4421 Windergate Dr, Jacksonville", "cat": "address", "at": [-81.60284, 30.18014], "km": 0.3, "src": "openaddresses-fl", "county": "Duval"}
+{"q": "721 theta ln melbourne fl 32934", "cat": "address-typed", "at": [-80.69433, 28.10905], "km": 0.3, "src": "openaddresses-fl", "county": "Brevard"}
+{"q": "3529 Sw 12th Ct", "cat": "address-street-only", "at": [-80.19464, 26.10637], "km": 0.3, "src": "openaddresses-fl", "county": "Broward", "top": 5}
+{"q": "1103 Sunflower Trl, Orlando, FL 32828, USA", "cat": "address-google", "at": [-81.15325, 28.55662], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "673 Shiloh Dr, Pensacola", "cat": "address", "at": [-87.23421, 30.48921], "km": 0.3, "src": "openaddresses-fl", "county": "Escambia"}
+{"q": "341 regatta bay blvd destin fl 32541", "cat": "address-typed", "at": [-86.4127, 30.39488], "km": 0.3, "src": "openaddresses-fl", "county": "Okaloosa"}
+{"q": "2619 Kilgore Street", "cat": "address-street-only", "at": [-81.34907, 28.54353], "km": 0.3, "src": "openaddresses-fl", "county": "Orange", "top": 5}
+{"q": "959 Luna Ln, The Villages, FL 32159, USA", "cat": "address-google", "at": [-81.96779, 28.93717], "km": 0.3, "src": "openaddresses-fl", "county": "Sumter"}
+{"q": "7317 Skyview Ave, New Port Richey", "cat": "address", "at": [-82.70123, 28.26366], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco"}
+{"q": "1688 montgomery ave holly hill fl 32117", "cat": "address-typed", "at": [-81.05791, 29.25258], "km": 0.3, "src": "openaddresses-fl", "county": "Volusia"}
+{"q": "7663 Sw River St St Sw", "cat": "address-street-only", "at": [-81.96888, 27.08574], "km": 0.3, "src": "openaddresses-fl", "county": "Desoto", "top": 5}
+{"q": "112 Coastline Way, Saint Augustine, FL 32092, USA", "cat": "address-google", "at": [-81.52664, 30.02336], "km": 0.3, "src": "openaddresses-fl", "county": "St. Johns"}
+{"q": "1453 Sw Birley Ave, Lake City", "cat": "address", "at": [-82.73596, 30.17305], "km": 0.3, "src": "openaddresses-fl", "county": "Columbia"}
+{"q": "4721 turkey scratch way jacksonville fl 32257", "cat": "address-typed", "at": [-81.59189, 30.18434], "km": 0.3, "src": "openaddresses-fl", "county": "Duval"}
+{"q": "17600 N Bay Rd", "cat": "address-street-only", "at": [-80.12639, 25.9392], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade", "top": 5}
+{"q": "11 Lime St, Pensacola, FL 32505, USA", "cat": "address-google", "at": [-87.26745, 30.42797], "km": 0.3, "src": "openaddresses-fl", "county": "Escambia"}
+{"q": "100 Kays Landing Dr, Sanford", "cat": "address", "at": [-81.31128, 28.79637], "km": 0.3, "src": "openaddresses-fl", "county": "Seminole"}
+{"q": "300 sw 11th ct fort lauderdale fl 33315", "cat": "address-typed", "at": [-80.1465, 26.10824], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "2531 Edgewater Ave", "cat": "address-street-only", "at": [-80.94916, 29.06251], "km": 0.3, "src": "openaddresses-fl", "county": "Volusia", "top": 5}
+{"q": "65 Cortez Way, Fort Myers Beach, FL 33931, USA", "cat": "address-google", "at": [-81.94087, 26.45864], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "1625 Lakeshore Cir, Weston", "cat": "address", "at": [-80.3694, 26.09931], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "8440 sw 55th ct davie fl 33328", "cat": "address-typed", "at": [-80.2596, 26.05127], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "18097 Nw 250th Ter", "cat": "address-street-only", "at": [-82.60956, 29.82075], "km": 0.3, "src": "openaddresses-fl", "county": "Alachua", "top": 5}
+{"q": "2515 Pioneer Rd, Chipley, FL 32428, USA", "cat": "address-google", "at": [-85.61194, 30.62974], "km": 0.3, "src": "openaddresses-fl", "county": "Washington"}
+{"q": "18 San Carlos Dr, Palm Coast", "cat": "address", "at": [-81.20689, 29.64514], "km": 0.3, "src": "openaddresses-fl", "county": "Flagler"}
+{"q": "8631 brackenwood dr orlando fl 32829", "cat": "address-typed", "at": [-81.26595, 28.48933], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "10871 Sw 32nd St", "cat": "address-street-only", "at": [-80.3712, 25.7395], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade", "top": 5}
+{"q": "1024 S Orange Blossom Trl, Orlando, FL 32805, USA", "cat": "address-google", "at": [-81.39732, 28.52941], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "1745 Sand Pine Tr, Deland", "cat": "address", "at": [-81.26965, 29.11179], "km": 0.3, "src": "openaddresses-fl", "county": "Volusia"}
+{"q": "3801 morgons castle ct land o lakes fl 34638", "cat": "address-typed", "at": [-82.51541, 28.2126], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco"}
+{"q": "43 Oakview Cir", "cat": "address-street-only", "at": [-81.07356, 29.35137], "km": 0.3, "src": "openaddresses-fl", "county": "Volusia", "top": 5}
+{"q": "18431 Livingston Ave, Lutz, FL 33559, USA", "cat": "address-google", "at": [-82.43049, 28.14175], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough"}
+{"q": "3604 Seminole Avenue, Fort Myers", "cat": "address", "at": [-81.84015, 26.66328], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "1611 corsica dr wellington fl 33414", "cat": "address-typed", "at": [-80.29544, 26.65966], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "121 Brandy Branch Rd", "cat": "address-street-only", "at": [-82.00468, 30.30912], "km": 0.3, "src": "openaddresses-fl", "county": "Duval", "top": 5}
+{"q": "620 St Johns Av, Green Cove Springs, FL 32043, USA", "cat": "address-google", "at": [-81.68059, 30.00094], "km": 0.3, "src": "openaddresses-fl", "county": "Clay"}
+{"q": "4098 McCarty Rd, Fort Pierce", "cat": "address", "at": [-80.448, 27.39058], "km": 0.3, "src": "openaddresses-fl", "county": "St. Lucie"}
+{"q": "2650 tierra cir winter park fl 32792", "cat": "address-typed", "at": [-81.31531, 28.6118], "km": 0.3, "src": "openaddresses-fl", "county": "Seminole"}
+{"q": "4328 Nw 32nd Ter", "cat": "address-street-only", "at": [-82.06216, 26.71361], "km": 0.3, "src": "openaddresses-fl", "county": "Lee", "top": 5}
+{"q": "3523 Waterchase Way W, Jacksonville, FL 32224, USA", "cat": "address-google", "at": [-81.4505, 30.28426], "km": 0.3, "src": "openaddresses-fl", "county": "Duval"}
+{"q": "9747 Hogan Rd, Jacksonville", "cat": "address", "at": [-81.55715, 30.27442], "km": 0.3, "src": "openaddresses-fl", "county": "Duval"}
+{"q": "3400 dawn ct lake mary fl 32746", "cat": "address-typed", "at": [-81.37723, 28.77399], "km": 0.3, "src": "openaddresses-fl", "county": "Seminole"}
+{"q": "4911 Lee Blvd", "cat": "address-street-only", "at": [-81.72862, 26.61685], "km": 0.3, "src": "openaddresses-fl", "county": "Lee", "top": 5}
+{"q": "1024 Lake Shore Ranch Dr, Seffner, FL 33584, USA", "cat": "address-google", "at": [-82.26727, 27.9755], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough"}
+{"q": "3001 Mahan Dr, Tallahassee", "cat": "address", "at": [-84.22744, 30.46013], "km": 0.3, "src": "openaddresses-fl", "county": "Leon"}
+{"q": "15321 sw 78 pl palmetto bay fl 33157", "cat": "address-typed", "at": [-80.31998, 25.62792], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "9370 Sw 26th St", "cat": "address-street-only", "at": [-80.34738, 25.74552], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade", "top": 5}
+{"q": "831 Stinson St Nw, Lake Placid, FL 33852, USA", "cat": "address-google", "at": [-81.40705, 27.2403], "km": 0.3, "src": "openaddresses-fl", "county": "Highlands"}
+{"q": "20183 Tesoro Dr, Venice", "cat": "address", "at": [-82.33786, 27.05229], "km": 0.3, "src": "openaddresses-fl", "county": "Sarasota"}
+{"q": "104 jardin de mer pl jacksonville beach fl 32250", "cat": "address-typed", "at": [-81.40775, 30.28638], "km": 0.3, "src": "openaddresses-fl", "county": "Duval"}
+{"q": "6805 Sw 133rd Ter", "cat": "address-street-only", "at": [-80.30394, 25.64752], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade", "top": 5}
+{"q": "8889 Canopy Oaks Dr, Jacksonville, FL 32256, USA", "cat": "address-google", "at": [-81.51591, 30.20651], "km": 0.3, "src": "openaddresses-fl", "county": "Duval"}
+{"q": "956 37th Ave, Vero Beach", "cat": "address", "at": [-80.42367, 27.61927], "km": 0.3, "src": "openaddresses-fl", "county": "Indian River"}
+{"q": "1421 s 14th st fernandina beach fl 32034", "cat": "address-typed", "at": [-81.45437, 30.64195], "km": 0.3, "src": "openaddresses-fl", "county": "Nassau"}
+{"q": "1568 Vermeer Dr", "cat": "address-street-only", "at": [-82.43591, 27.14366], "km": 0.3, "src": "openaddresses-fl", "county": "Sarasota", "top": 5}
+{"q": "16533 Kingletridge Ave, Lithia, FL 33547, USA", "cat": "address-google", "at": [-82.20469, 27.85191], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough"}
+{"q": "7 Westgate Ln, Boynton Beach", "cat": "address", "at": [-80.11102, 26.48797], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "1919 sw poma dr palm city fl 34990", "cat": "address-typed", "at": [-80.37261, 27.18248], "km": 0.3, "src": "openaddresses-fl", "county": "Martin"}
+{"q": "1522 W Sola Vista Path", "cat": "address-street-only", "at": [-82.45983, 28.89767], "km": 0.3, "src": "openaddresses-fl", "county": "Citrus", "top": 5}
+{"q": "24 Sevilla Ave, Arcadia, FL 34266, USA", "cat": "address-google", "at": [-81.85214, 27.21998], "km": 0.3, "src": "openaddresses-fl", "county": "Desoto"}
+{"q": "5803 Garden Lakes Fern, Bradenton", "cat": "address", "at": [-82.51706, 27.43766], "km": 0.3, "src": "openaddresses-fl", "county": "Manatee"}
+{"q": "5349 angel wing dr boynton beach fl 33437", "cat": "address-typed", "at": [-80.13006, 26.501], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "5059 Fiorella Ln", "cat": "address-street-only", "at": [-81.34919, 28.81259], "km": 0.3, "src": "openaddresses-fl", "county": "Seminole", "top": 5}
+{"q": "1407 Gordon Rd, Plant City, FL 33566, USA", "cat": "address-google", "at": [-82.20064, 28.02259], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough"}
+{"q": "6916 9th Avenue Dr Nw, Bradenton", "cat": "address", "at": [-82.63152, 27.50821], "km": 0.3, "src": "openaddresses-fl", "county": "Manatee"}
+{"q": "33222 kaylee way leesburg fl 34788", "cat": "address-typed", "at": [-81.78413, 28.83509], "km": 0.3, "src": "openaddresses-fl", "county": "Lake"}
+{"q": "1832 Warringwood Dr", "cat": "address-street-only", "at": [-81.4091, 28.50199], "km": 0.3, "src": "openaddresses-fl", "county": "Orange", "top": 5}
+{"q": "1313 Nw 14th Ave, Cape Coral, FL 33993, USA", "cat": "address-google", "at": [-82.00288, 26.67754], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "8537 N Linwood Loop, Dunnellon", "cat": "address", "at": [-82.49735, 28.98913], "km": 0.3, "src": "openaddresses-fl", "county": "Citrus"}
+{"q": "12549 maleo rd weeki wachee fl 34614", "cat": "address-typed", "at": [-82.53735, 28.60975], "km": 0.3, "src": "openaddresses-fl", "county": "Hernando"}
+{"q": "11611 2nd Ave E", "cat": "address-street-only", "at": [-82.42588, 27.49872], "km": 0.3, "src": "openaddresses-fl", "county": "Manatee", "top": 5}
+{"q": "19388 E Country Club Dr, Aventura, FL 33180, USA", "cat": "address-google", "at": [-80.13146, 25.95798], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "790 Walnut Av, Orange City", "cat": "address", "at": [-81.32702, 28.93613], "km": 0.3, "src": "openaddresses-fl", "county": "Volusia"}
+{"q": "150 german club rd defuniak springs fl 32433", "cat": "address-typed", "at": [-86.09096, 30.73493], "km": 0.3, "src": "openaddresses-fl", "county": "Walton"}
+{"q": "7233 N Ireland Dr", "cat": "address-street-only", "at": [-82.43675, 28.96905], "km": 0.3, "src": "openaddresses-fl", "county": "Citrus", "top": 5}
+{"q": "7513 Nw 47th Dr, Coral Springs, FL 33067, USA", "cat": "address-google", "at": [-80.22527, 26.28917], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "1271 Marsh Creek Ln, Orlando", "cat": "address", "at": [-81.17133, 28.56021], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "780 south village dr st petersburg fl 33716", "cat": "address-typed", "at": [-82.64479, 27.86896], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas"}
+{"q": "390 W 33rd St", "cat": "address-street-only", "at": [-80.06022, 26.7891], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach", "top": 5}
+{"q": "2781 2nd Ave N, Apt 140, Lake Worth, FL 33461, USA", "cat": "address-google", "at": [-80.0868, 26.61945], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "28692 Wahoo Drive, Bonita Springs", "cat": "address", "at": [-81.69825, 26.31924], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "941 almeria ln palm bay fl 32908", "cat": "address-typed", "at": [-80.67747, 27.97594], "km": 0.3, "src": "openaddresses-fl", "county": "Brevard"}
+{"q": "15400 Sw 46th Ln", "cat": "address-street-only", "at": [-80.44295, 25.72224], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade", "top": 5}
+{"q": "2644 W 69th Ter, Hialeah, FL 33016, USA", "cat": "address-google", "at": [-80.33667, 25.88528], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "3598 E Glenn St, Inverness", "cat": "address", "at": [-82.3747, 28.85525], "km": 0.3, "src": "openaddresses-fl", "county": "Citrus"}
+{"q": "3427 eagle ridge ct valrico fl 33596", "cat": "address-typed", "at": [-82.26367, 27.89176], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough"}
+{"q": "969 Ne Oats Ave", "cat": "address-street-only", "at": [-83.4194, 30.5864], "km": 0.3, "src": "openaddresses-fl", "county": "Madison", "top": 5}
+{"q": "1711 Jacobs Rd, South Daytona, FL 32119, USA", "cat": "address-google", "at": [-81.01517, 29.17786], "km": 0.3, "src": "openaddresses-fl", "county": "Volusia"}
+{"q": "15390 Hughes Black Rd, Punta Gorda", "cat": "address", "at": [-81.82518, 26.80877], "km": 0.3, "src": "openaddresses-fl", "county": "Charlotte"}
+{"q": "203 21st st w jacksonville fl 32206", "cat": "address-typed", "at": [-81.65729, 30.3573], "km": 0.3, "src": "openaddresses-fl", "county": "Duval"}
+{"q": "190 Tuscany C", "cat": "address-street-only", "at": [-80.15467, 26.44893], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach", "top": 5}
+{"q": "406 N Mobley St, Plant City, FL 33563, USA", "cat": "address-google", "at": [-82.14199, 28.01664], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough"}
+{"q": "3850 S Swan Ter, Homosassa", "cat": "address", "at": [-82.54354, 28.80604], "km": 0.3, "src": "openaddresses-fl", "county": "Citrus"}
+{"q": "223 casa pl panama city beach fl 32413", "cat": "address-typed", "at": [-85.92617, 30.24313], "km": 0.3, "src": "openaddresses-fl", "county": "Bay"}
+{"q": "85021 Terry Rd", "cat": "address-street-only", "at": [-81.57795, 30.60097], "km": 0.3, "src": "openaddresses-fl", "county": "Nassau", "top": 5}
+{"q": "105 Lifeguard Loop W, Inlet Beach, FL 32461, USA", "cat": "address-google", "at": [-86.01794, 30.28442], "km": 0.3, "src": "openaddresses-fl", "county": "Walton"}
+{"q": "13115 Feather Sound Drive, Fort Myers", "cat": "address", "at": [-81.90986, 26.55236], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "14510 nw 12th ave miami fl 33168", "cat": "address-typed", "at": [-80.21993, 25.90752], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "4545 Nw 37th Ave", "cat": "address-street-only", "at": [-80.25672, 25.81565], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade", "top": 5}
+{"q": "8113 Sw 24th St, Davie, FL 33324, USA", "cat": "address-google", "at": [-80.25523, 26.09056], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "5590 Sw 28th Ter, Dania Beach", "cat": "address", "at": [-80.17799, 26.04963], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "14412 rosewood rd miami lakes fl 33014", "cat": "address-typed", "at": [-80.31726, 25.90619], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "9804 Lemon Drop Loop", "cat": "address-street-only", "at": [-82.35319, 27.76573], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough", "top": 5}
+{"q": "384 Meggett Way, The Villages, FL 32162, USA", "cat": "address-google", "at": [-81.95745, 28.9019], "km": 0.3, "src": "openaddresses-fl", "county": "Sumter"}
+{"q": "13487 Sw 263 Ter, Unincorporated County", "cat": "address", "at": [-80.41026, 25.52247], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "34427 smart drive zephyrhills fl 33541", "cat": "address-typed", "at": [-82.2455, 28.23428], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco"}
+{"q": "212 Twelve Oaks Pl", "cat": "address-street-only", "at": [-81.37149, 28.81405], "km": 0.3, "src": "openaddresses-fl", "county": "Seminole", "top": 5}
+{"q": "1435 Santa Anna Dr, Dunedin, FL 34698, USA", "cat": "address-google", "at": [-82.78709, 28.02398], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas"}
+{"q": "1957 Pinehurst Dr, Clearwater", "cat": "address", "at": [-82.75626, 28.00314], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas"}
+{"q": "48077 coachmans dr orlando fl 32812", "cat": "address-typed", "at": [-81.32643, 28.51662], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "14821 Sw 171st Ave", "cat": "address-street-only", "at": [-80.48657, 27.02568], "km": 0.3, "src": "openaddresses-fl", "county": "Martin", "top": 5}
+{"q": "396 N Palm Villas Way, Palm Springs, FL 33461, USA", "cat": "address-google", "at": [-80.10509, 26.64684], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "110 N Oakland Ave, San Mateo", "cat": "address", "at": [-81.57742, 29.60915], "km": 0.3, "src": "openaddresses-fl", "county": "Putnam"}
+{"q": "1544 abyss drive odessa fl 33556", "cat": "address-typed", "at": [-82.56598, 28.18148], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco"}
+{"q": "8120 Loch Seaforth Ct", "cat": "address-street-only", "at": [-81.7742, 30.19789], "km": 0.3, "src": "openaddresses-fl", "county": "Duval", "top": 5}
+{"q": "44426 Pinebreeze Blvd, Callahan, FL 32011, USA", "cat": "address-google", "at": [-81.8038, 30.53888], "km": 0.3, "src": "openaddresses-fl", "county": "Nassau"}
+{"q": "1210 S Ramona Ave, Indialantic", "cat": "address", "at": [-80.57075, 28.08116], "km": 0.3, "src": "openaddresses-fl", "county": "Brevard"}
+{"q": "1430 chaffee dr titusville fl 32780", "cat": "address-typed", "at": [-80.81797, 28.52622], "km": 0.3, "src": "openaddresses-fl", "county": "Brevard"}
+{"q": "7340 Sw 19 Ter", "cat": "address-street-only", "at": [-80.31457, 25.75196], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade", "top": 5}
+{"q": "554 Socastee Pl, The Villages, FL 32163, USA", "cat": "address-google", "at": [-81.96265, 28.82574], "km": 0.3, "src": "openaddresses-fl", "county": "Sumter"}
+{"q": "451 Harvard Ct, Dundee", "cat": "address", "at": [-81.62962, 28.02895], "km": 0.3, "src": "openaddresses-fl", "county": "Polk"}
+{"q": "604 west 13th street lehigh acres fl 33972", "cat": "address-typed", "at": [-81.64027, 26.64743], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "1103 N 63rd Ave", "cat": "address-street-only", "at": [-80.21386, 26.01949], "km": 0.3, "src": "openaddresses-fl", "county": "Broward", "top": 5}
+{"q": "10027 South Glen Avenue, Glen Saint Mary, FL 32040, USA", "cat": "address-google", "at": [-82.16054, 30.2755], "km": 0.3, "src": "openaddresses-fl", "county": "Baker"}
+{"q": "94 Ravine Rd, Inlet Beach", "cat": "address", "at": [-86.00579, 30.30439], "km": 0.3, "src": "openaddresses-fl", "county": "Walton"}
+{"q": "14941 nw magnolia church rd blountstown fl 32424", "cat": "address-typed", "at": [-85.14118, 30.46031], "km": 0.3, "src": "openaddresses-fl", "county": "Calhoun"}
+{"q": "2404 Townsend Blvd", "cat": "address-street-only", "at": [-81.57749, 30.34437], "km": 0.3, "src": "openaddresses-fl", "county": "Duval", "top": 5}
+{"q": "2598 Gary Cir, Unit 406, Dunedin, FL 34698, USA", "cat": "address-google", "at": [-82.78956, 28.05065], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas"}
+{"q": "2442 S Federal Hwy, Boynton Beach", "cat": "address", "at": [-80.05932, 26.50609], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "19 roxboro dr palm coast fl 32164", "cat": "address-typed", "at": [-81.25511, 29.51495], "km": 0.3, "src": "openaddresses-fl", "county": "Flagler"}
+{"q": "2378 Nw 8th Ct", "cat": "address-street-only", "at": [-80.1741, 26.13344], "km": 0.3, "src": "openaddresses-fl", "county": "Broward", "top": 5}
+{"q": "467 Bridgeport Ave Nw, Palm Bay, FL 32907, USA", "cat": "address-google", "at": [-80.69553, 28.00868], "km": 0.3, "src": "openaddresses-fl", "county": "Brevard"}
+{"q": "2526 Chaires Cross Rd, Tallahassee", "cat": "address", "at": [-84.12785, 30.46991], "km": 0.3, "src": "openaddresses-fl", "county": "Leon"}
+{"q": "2011 us highway 41 n palmetto fl 34221", "cat": "address-typed", "at": [-82.56089, 27.5318], "km": 0.3, "src": "openaddresses-fl", "county": "Manatee"}
+{"q": "1941 Se 10th St", "cat": "address-street-only", "at": [-80.44772, 25.4604], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade", "top": 5}
+{"q": "3260 Nw 63rd St, Fort Lauderdale, FL 33309, USA", "cat": "address-google", "at": [-80.19144, 26.20288], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "19 Lexington Dr, Dunedin", "cat": "address", "at": [-82.77184, 27.99781], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas"}
+{"q": "101 wild hickory ln longwood fl 32779", "cat": "address-typed", "at": [-81.39513, 28.69478], "km": 0.3, "src": "openaddresses-fl", "county": "Seminole"}
+{"q": "6141 Exchange Lane", "cat": "address-street-only", "at": [-81.84951, 26.52771], "km": 0.3, "src": "openaddresses-fl", "county": "Lee", "top": 5}
+{"q": "1435 E Venice Ave, Suite 106, Venice, FL 34292, USA", "cat": "address-google", "at": [-82.41575, 27.0985], "km": 0.3, "src": "openaddresses-fl", "county": "Sarasota"}
+{"q": "2325 Park Road, Lehigh Acres", "cat": "address", "at": [-81.70953, 26.63715], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "10244 sw 183rd st miami fl 33157", "cat": "address-typed", "at": [-80.35765, 25.5993], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "960 Ne Stokes Ter", "cat": "address-street-only", "at": [-80.23961, 27.24956], "km": 0.3, "src": "openaddresses-fl", "county": "Martin", "top": 5}
+{"q": "542 Sloane St, Sebastian, FL 32958, USA", "cat": "address-google", "at": [-80.48357, 27.79876], "km": 0.3, "src": "openaddresses-fl", "county": "Indian River"}
+{"q": "8356 72nd St E, Bradenton", "cat": "address", "at": [-82.46664, 27.39196], "km": 0.3, "src": "openaddresses-fl", "county": "Manatee"}
+{"q": "681 north shore dr deerfield beach fl 33442", "cat": "address-typed", "at": [-80.14761, 26.32581], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "1709 Hickory Ave", "cat": "address-street-only", "at": [-86.47066, 30.50323], "km": 0.3, "src": "openaddresses-fl", "county": "Okaloosa", "top": 5}
+{"q": "1921 Nw 151st St, Opa Locka, FL 33054, USA", "cat": "address-google", "at": [-80.23255, 25.91239], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "17348 Sw 20th Ct, Miramar", "cat": "address", "at": [-80.37981, 25.98973], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "1161 w 53 st hialeah fl 33012", "cat": "address-typed", "at": [-80.30647, 25.87043], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "12 Oak Ln", "cat": "address-street-only", "at": [-81.25696, 29.02894], "km": 0.3, "src": "openaddresses-fl", "county": "Volusia", "top": 5}
+{"q": "1223 Buccaneer Ave, Deltona, FL 32725, USA", "cat": "address-google", "at": [-81.27422, 28.89717], "km": 0.3, "src": "openaddresses-fl", "county": "Volusia"}
+{"q": "11098 Ne 125th St, Archer", "cat": "address", "at": [-82.5873, 29.51538], "km": 0.3, "src": "openaddresses-fl", "county": "Levy"}
+{"q": "37 dorchester dr s greenacres fl 33463", "cat": "address-typed", "at": [-80.13576, 26.62928], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "2856 Cottondale Dr", "cat": "address-street-only", "at": [-81.18251, 28.93956], "km": 0.3, "src": "openaddresses-fl", "county": "Volusia", "top": 5}
+{"q": "3230 Harrelson Rd, Lakeland, FL 33810, USA", "cat": "address-google", "at": [-82.02732, 28.08361], "km": 0.3, "src": "openaddresses-fl", "county": "Polk"}
+{"q": "760 Eldorado Ave, Clearwater", "cat": "address", "at": [-82.82767, 27.99204], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas"}
+{"q": "8961 sw 9th st boca raton fl 33433", "cat": "address-typed", "at": [-80.18608, 26.33872], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "2405 Nw 31st Ter", "cat": "address-street-only", "at": [-82.36868, 29.67523], "km": 0.3, "src": "openaddresses-fl", "county": "Alachua", "top": 5}
+{"q": "1305 Nw 10th St, Cape Coral, FL 33993, USA", "cat": "address-google", "at": [-82.00156, 26.6709], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "3135 Sw 19 St, Miami", "cat": "address", "at": [-80.24525, 25.75413], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "5801 nw 83rd ter gainesville fl 32653", "cat": "address-typed", "at": [-82.43086, 29.70778], "km": 0.3, "src": "openaddresses-fl", "county": "Alachua"}
+{"q": "13809 Royal Palm Ct", "cat": "address-street-only", "at": [-80.13202, 26.48115], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach", "top": 5}
+{"q": "1470 Riverland Rd, Fort Lauderdale, FL 33312, USA", "cat": "address-google", "at": [-80.17757, 26.10254], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "2889 Fountainhead Dr, Largo", "cat": "address", "at": [-82.81692, 27.909], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas"}
+{"q": "416 eighth av indialantic fl 32903", "cat": "address-typed", "at": [-80.57295, 28.08774], "km": 0.3, "src": "openaddresses-fl", "county": "Brevard"}
+{"q": "26 Cone Rd", "cat": "address-street-only", "at": [-84.35279, 30.25015], "km": 0.3, "src": "openaddresses-fl", "county": "Wakulla", "top": 5}
+{"q": "617 Buckingham Dr, Oviedo, FL 32765, USA", "cat": "address-google", "at": [-81.18465, 28.66535], "km": 0.3, "src": "openaddresses-fl", "county": "Seminole"}
+{"q": "2513 Turtleback Way, Ruskin", "cat": "address", "at": [-82.45998, 27.70009], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough"}
+{"q": "2118 white eagle st clermont fl 34714", "cat": "address-typed", "at": [-81.68139, 28.37773], "km": 0.3, "src": "openaddresses-fl", "county": "Lake"}
+{"q": "524 Nw 7th Ct", "cat": "address-street-only", "at": [-80.07774, 26.53185], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach", "top": 5}
+{"q": "1770 Nw 86th Ter, Miami, FL 33147, USA", "cat": "address-google", "at": [-80.22706, 25.85327], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "6245 Firestone Rd, Jacksonville", "cat": "address", "at": [-81.76386, 30.23621], "km": 0.3, "src": "openaddresses-fl", "county": "Duval"}
+{"q": "1045 deer springs rd port orange fl 32129", "cat": "address-typed", "at": [-81.01646, 29.14333], "km": 0.3, "src": "openaddresses-fl", "county": "Volusia"}
+{"q": "1880 Chaffee Rd S", "cat": "address-street-only", "at": [-81.84862, 30.28456], "km": 0.3, "src": "openaddresses-fl", "county": "Duval", "top": 5}
+{"q": "41 S Cortez Dr, Margate, FL 33068, USA", "cat": "address-google", "at": [-80.19839, 26.22532], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "561 Hampton Ln, Key Biscayne", "cat": "address", "at": [-80.16823, 25.69143], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "956 s apopka blvd apopka fl 32703", "cat": "address-typed", "at": [-81.50027, 28.66598], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "1721 Sw Mockingbird Dr", "cat": "address-street-only", "at": [-80.39691, 27.30162], "km": 0.3, "src": "openaddresses-fl", "county": "St. Lucie", "top": 5}
+{"q": "3681 Amelia Way, Palm Harbor, FL 34684, USA", "cat": "address-google", "at": [-82.71212, 28.05588], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas"}
+{"q": "922 E Toledo Dr, Dunnellon", "cat": "address", "at": [-82.41977, 28.99966], "km": 0.3, "src": "openaddresses-fl", "county": "Citrus"}
+{"q": "276 se jonathan way lake city fl 32025", "cat": "address-typed", "at": [-82.60752, 30.14485], "km": 0.3, "src": "openaddresses-fl", "county": "Columbia"}
+{"q": "827 Nw 49th Ave", "cat": "address-street-only", "at": [-80.21737, 26.13364], "km": 0.3, "src": "openaddresses-fl", "county": "Broward", "top": 5}
+{"q": "1012 Sw 21st Ln, Cape Coral, FL 33991, USA", "cat": "address-google", "at": [-81.99386, 26.6124], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "6897 Starboard St, Mount Dora", "cat": "address", "at": [-81.62242, 28.83464], "km": 0.3, "src": "openaddresses-fl", "county": "Lake"}
+{"q": "13834 sw 11th st miami fl 33184", "cat": "address-typed", "at": [-80.41977, 25.75674], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "16014 Chichester Ct", "cat": "address-street-only", "at": [-81.68915, 28.37335], "km": 0.3, "src": "openaddresses-fl", "county": "Lake", "top": 5}
+{"q": "13012 Aztec Cir, Pensacola, FL 32507, USA", "cat": "address-google", "at": [-87.41716, 30.33475], "km": 0.3, "src": "openaddresses-fl", "county": "Escambia"}
+{"q": "9720 Sparrow Hill Isle, Dade City", "cat": "address", "at": [-82.23238, 28.29881], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco"}
+{"q": "13303 arena pl tampa fl 33612", "cat": "address-typed", "at": [-82.47616, 28.06734], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough"}
+{"q": "115 Benicia Pl", "cat": "address-street-only", "at": [-85.91864, 30.23711], "km": 0.3, "src": "openaddresses-fl", "county": "Bay", "top": 5}
+{"q": "4709 Washington St, Hollywood, FL 33021, USA", "cat": "address-google", "at": [-80.19063, 26.00308], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "4262 S Cypress Green Ln, Vero Beach", "cat": "address", "at": [-80.43515, 27.67535], "km": 0.3, "src": "openaddresses-fl", "county": "Indian River"}
+{"q": "906 bruen st saint augustine fl 32084", "cat": "address-typed", "at": [-81.34557, 29.89522], "km": 0.3, "src": "openaddresses-fl", "county": "St. Johns"}
+{"q": "316 Villa Sorrento Cir", "cat": "address-street-only", "at": [-81.6279, 28.13713], "km": 0.3, "src": "openaddresses-fl", "county": "Polk", "top": 5}
+{"q": "7921 Horned Lark Cir, Port St Lucie, FL 34952, USA", "cat": "address-google", "at": [-80.29563, 27.32015], "km": 0.3, "src": "openaddresses-fl", "county": "St. Lucie"}
+{"q": "4705 Ida Avenue South, Lehigh Acres", "cat": "address", "at": [-81.67177, 26.5693], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "24875 sw 127th ct homestead fl 33032", "cat": "address-typed", "at": [-80.39674, 25.53559], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "11121 Sw 172nd Ter", "cat": "address-street-only", "at": [-80.37267, 25.60865], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade", "top": 5}
+{"q": "10918 Whitly Ct, Jacksonville, FL 32246, USA", "cat": "address-google", "at": [-81.51761, 30.3116], "km": 0.3, "src": "openaddresses-fl", "county": "Duval"}
+{"q": "7402 Donlon Rd, Fort Pierce", "cat": "address", "at": [-80.39927, 27.54318], "km": 0.3, "src": "openaddresses-fl", "county": "St. Lucie"}
+{"q": "2424 se tropical east cir port st lucie fl 34952", "cat": "address-typed", "at": [-80.2725, 27.26898], "km": 0.3, "src": "openaddresses-fl", "county": "St. Lucie"}
+{"q": "13168 Lexington Summit St", "cat": "address-street-only", "at": [-81.19909, 28.55768], "km": 0.3, "src": "openaddresses-fl", "county": "Orange", "top": 5}
+{"q": "23382 Swallow Ave, Port Charlotte, FL 33954, USA", "cat": "address-google", "at": [-82.06253, 27.02613], "km": 0.3, "src": "openaddresses-fl", "county": "Charlotte"}
+{"q": "4576 Sw 14th St, Deerfield Beach", "cat": "address", "at": [-80.16604, 26.29676], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "5723 navarre st hampton fl 32044", "cat": "address-typed", "at": [-82.13455, 29.86462], "km": 0.3, "src": "openaddresses-fl", "county": "Bradford"}
+{"q": "13312 Sw Sun River Rd", "cat": "address-street-only", "at": [-80.45429, 27.22267], "km": 0.3, "src": "openaddresses-fl", "county": "St. Lucie", "top": 5}
+{"q": "3804 N Davis Hwy, Pensacola, FL 32503, USA", "cat": "address-google", "at": [-87.21826, 30.45176], "km": 0.3, "src": "openaddresses-fl", "county": "Escambia"}
+{"q": "1431 Pine St, Clearwater", "cat": "address", "at": [-82.77785, 27.95773], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas"}
+{"q": "17311 nw 37th ave miami gardens fl 33056", "cat": "address-typed", "at": [-80.2607, 25.93179], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "2436 Nw 9th St", "cat": "address-street-only", "at": [-80.09965, 26.47571], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach", "top": 5}
+{"q": "7322 Sea Grape Ave, Port Richey, FL 34668, USA", "cat": "address-google", "at": [-82.69334, 28.31281], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco"}
+{"q": "420 Marine Dr, Hallandale", "cat": "address", "at": [-80.16878, 25.9776], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "958 orange avenue winter park fl 32789", "cat": "address-typed", "at": [-81.35949, 28.59006], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "6510 Sw 38th St", "cat": "address-street-only", "at": [-80.30127, 25.7355], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade", "top": 5}
+{"q": "3751 Militia Dr, Titusville, FL 32796, USA", "cat": "address-google", "at": [-80.85972, 28.64448], "km": 0.3, "src": "openaddresses-fl", "county": "Brevard"}
+{"q": "29040 Coral Harbour Dr, Englewood", "cat": "address", "at": [-82.36046, 27.00734], "km": 0.3, "src": "openaddresses-fl", "county": "Sarasota"}
+{"q": "1327 high rd tallahassee fl 32304", "cat": "address-typed", "at": [-84.31149, 30.45894], "km": 0.3, "src": "openaddresses-fl", "county": "Leon"}
+{"q": "13344 Sorrento Dr", "cat": "address-street-only", "at": [-82.82345, 27.87315], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas", "top": 5}
+{"q": "8065 Nevis Run, Bradenton, FL 34202, USA", "cat": "address-google", "at": [-82.35506, 27.394], "km": 0.3, "src": "openaddresses-fl", "county": "Manatee"}
+{"q": "22816 Markham Way, Boca Raton", "cat": "address", "at": [-80.22099, 26.33678], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "1520 sw 96th st gainesville fl 32607", "cat": "address-typed", "at": [-82.44428, 29.63858], "km": 0.3, "src": "openaddresses-fl", "county": "Alachua"}
+{"q": "1601 Oak Ave", "cat": "address-street-only", "at": [-81.33791, 27.31867], "km": 0.3, "src": "openaddresses-fl", "county": "Highlands", "top": 5}
+{"q": "1548 Bloomingdale Ave, Valrico, FL 33596, USA", "cat": "address-google", "at": [-82.25722, 27.89436], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough"}
+{"q": "2085 Magnolia Ln, Vero Beach", "cat": "address", "at": [-80.40363, 27.76892], "km": 0.3, "src": "openaddresses-fl", "county": "Indian River"}
+{"q": "3555 3rd ave n st petersburg fl 33713", "cat": "address-typed", "at": [-82.68154, 27.77465], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas"}
+{"q": "14533 Sunny Waters Ln", "cat": "address-street-only", "at": [-80.14054, 26.46023], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach", "top": 5}
+{"q": "9043 Silver Glen Way, Lake Worth, FL 33467, USA", "cat": "address-google", "at": [-80.191, 26.61127], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "1215 4th Ave E, Bradenton", "cat": "address", "at": [-82.55033, 27.49642], "km": 0.3, "src": "openaddresses-fl", "county": "Manatee"}
+{"q": "4728 webber st sarasota fl 34232", "cat": "address-typed", "at": [-82.47364, 27.30805], "km": 0.3, "src": "openaddresses-fl", "county": "Sarasota"}
+{"q": "2720 Venus Dr", "cat": "address-street-only", "at": [-80.83616, 28.6278], "km": 0.3, "src": "openaddresses-fl", "county": "Brevard", "top": 5}
+{"q": "15637 Sw 37th Cir, Ocala, FL 34473, USA", "cat": "address-google", "at": [-82.18357, 28.99398], "km": 0.3, "src": "openaddresses-fl", "county": "Marion"}
+{"q": "8240 Sw 95 St, Unincorporated County", "cat": "address", "at": [-80.32831, 25.68169], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "925 oleander st lady lake fl 32159", "cat": "address-typed", "at": [-81.94517, 28.95886], "km": 0.3, "src": "openaddresses-fl", "county": "Lake"}
+{"q": "168 Sea Mist Dr", "cat": "address-street-only", "at": [-85.23894, 29.67938], "km": 0.3, "src": "openaddresses-fl", "county": "Gulf", "top": 5}
+{"q": "8413 Monte Ln, Tallahassee, FL 32305, USA", "cat": "address-google", "at": [-84.32398, 30.32899], "km": 0.3, "src": "openaddresses-fl", "county": "Leon"}
+{"q": "905 Addington Ct, Venice", "cat": "address", "at": [-82.36313, 27.07735], "km": 0.3, "src": "openaddresses-fl", "county": "Sarasota"}
+{"q": "5031 w opaline ln dunnellon fl 34433", "cat": "address-typed", "at": [-82.51939, 28.99066], "km": 0.3, "src": "openaddresses-fl", "county": "Citrus"}
+{"q": "9487 E Sandpiper Dr", "cat": "address-street-only", "at": [-82.27717, 28.81181], "km": 0.3, "src": "openaddresses-fl", "county": "Citrus", "top": 5}
+{"q": "10330 Sw 51st St, Cooper City, FL 33328, USA", "cat": "address-google", "at": [-80.28418, 26.05477], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "1261 Meadowlark Ave, Miami Springs", "cat": "address", "at": [-80.30485, 25.83554], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "3658 sabal springs blvd north fort myers fl 33917", "cat": "address-typed", "at": [-81.89596, 26.72467], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "2306 N Glenwood Dr", "cat": "address-street-only", "at": [-82.46968, 27.96463], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough", "top": 5}
+{"q": "3801 Nw 183rd St, Miami Gardens, FL 33055, USA", "cat": "address-google", "at": [-80.26299, 25.94067], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "5813 Cranbrook Street, Zephyrhills", "cat": "address", "at": [-82.18949, 28.24206], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco"}
+{"q": "3320 wilts cir s orlando fl 32805", "cat": "address-typed", "at": [-81.41907, 28.52336], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "309 Flint St", "cat": "address-street-only", "at": [-81.61767, 28.1332], "km": 0.3, "src": "openaddresses-fl", "county": "Polk", "top": 5}
+{"q": "14836 Sw 34th St, Davie, FL 33331, USA", "cat": "address-google", "at": [-80.347, 26.07727], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "5187 Indian Mound St, Sarasota", "cat": "address", "at": [-82.46681, 27.32937], "km": 0.3, "src": "openaddresses-fl", "county": "Sarasota"}
+{"q": "912 bayshore dr englewood fl 34223", "cat": "address-typed", "at": [-82.37478, 26.98594], "km": 0.3, "src": "openaddresses-fl", "county": "Sarasota"}
+{"q": "1717 Elm Hammock Cir", "cat": "address-street-only", "at": [-81.39498, 26.40719], "km": 0.3, "src": "openaddresses-fl", "county": "Collier", "top": 5}
+{"q": "2120 Sw 93rd Way, Unit 1401, Davie, FL 33324, USA", "cat": "address-google", "at": [-80.27202, 26.09274], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "5580 Rowan Rd, New Port Richey", "cat": "address", "at": [-82.69376, 28.23997], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco"}
+{"q": "811 laurel dr fort walton beach fl 32547", "cat": "address-typed", "at": [-86.65362, 30.43868], "km": 0.3, "src": "openaddresses-fl", "county": "Okaloosa"}
+{"q": "355 Montgomery Avenue", "cat": "address-street-only", "at": [-81.82142, 26.67687], "km": 0.3, "src": "openaddresses-fl", "county": "Lee", "top": 5}
+{"q": "6445 Birch Ln, Lake Worth, FL 33462, USA", "cat": "address-google", "at": [-80.10615, 26.58034], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "1441 Falkirk Ct, Jacksonville", "cat": "address", "at": [-81.84482, 30.29502], "km": 0.3, "src": "openaddresses-fl", "county": "Duval"}
+{"q": "8680 e baypoint cir parkland fl 33076", "cat": "address-typed", "at": [-80.28363, 26.33842], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "120 N Timber Trl", "cat": "address-street-only", "at": [-81.9816, 28.80755], "km": 0.3, "src": "openaddresses-fl", "county": "Sumter", "top": 5}
+{"q": "15012 Derna Ter, Bradenton, FL 34211, USA", "cat": "address-google", "at": [-82.38929, 27.4595], "km": 0.3, "src": "openaddresses-fl", "county": "Manatee"}
+{"q": "5019 N Peachtree Cir, Labelle", "cat": "address", "at": [-81.39921, 26.74], "km": 0.3, "src": "openaddresses-fl", "county": "Hendry"}
+{"q": "240 chippewa cir ormond beach fl 32174", "cat": "address-typed", "at": [-81.11124, 29.26506], "km": 0.3, "src": "openaddresses-fl", "county": "Volusia"}
+{"q": "8475 Nw 44th Ct", "cat": "address-street-only", "at": [-80.23928, 26.28486], "km": 0.3, "src": "openaddresses-fl", "county": "Broward", "top": 5}
+{"q": "8235 Nw 158 Ter, Miami Lakes, FL 33016, USA", "cat": "address-google", "at": [-80.33373, 25.91766], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "8819 Hare Ave, Jacksonville", "cat": "address", "at": [-81.56444, 30.32096], "km": 0.3, "src": "openaddresses-fl", "county": "Duval"}
+{"q": "13119 lake live oak dr orlando fl 32828", "cat": "address-typed", "at": [-81.15203, 28.50628], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "1026 18th St", "cat": "address-street-only", "at": [-80.13971, 25.7935], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade", "top": 5}
+{"q": "6430 Se 159th Ct, Ocklawaha, FL 32179, USA", "cat": "address-google", "at": [-81.88714, 29.12259], "km": 0.3, "src": "openaddresses-fl", "county": "Marion"}
+{"q": "4135 E 11th Ave, Hialeah", "cat": "address", "at": [-80.26026, 25.86079], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "284 montura ave clewiston fl 33440", "cat": "address-typed", "at": [-81.11193, 26.62858], "km": 0.3, "src": "openaddresses-fl", "county": "Hendry"}
+{"q": "1037 Pine Isle Ln", "cat": "address-street-only", "at": [-81.74904, 26.12135], "km": 0.3, "src": "openaddresses-fl", "county": "Collier", "top": 5}
+{"q": "1443 25th St, Sarasota, FL 34234, USA", "cat": "address-google", "at": [-82.54202, 27.35896], "km": 0.3, "src": "openaddresses-fl", "county": "Sarasota"}
+{"q": "3781 Brantley Cir, Rockledge", "cat": "address", "at": [-80.70306, 28.29892], "km": 0.3, "src": "openaddresses-fl", "county": "Brevard"}
+{"q": "13145 152nd rd n jupiter fl 33478", "cat": "address-typed", "at": [-80.24213, 26.90215], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "15405 Sw 77 Ct", "cat": "address-street-only", "at": [-80.31816, 25.62735], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade", "top": 5}
+{"q": "2880 Sanderling St, Haines City, FL 33844, USA", "cat": "address-google", "at": [-81.61788, 28.14627], "km": 0.3, "src": "openaddresses-fl", "county": "Polk"}
+{"q": "15273 White Tail Loop, Mascotte", "cat": "address", "at": [-81.89756, 28.56919], "km": 0.3, "src": "openaddresses-fl", "county": "Lake"}
+{"q": "8351 formel ave port richey fl 34668", "cat": "address-typed", "at": [-82.7101, 28.27909], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco"}
+{"q": "11650 Chitwood Drive", "cat": "address-street-only", "at": [-81.94618, 26.50645], "km": 0.3, "src": "openaddresses-fl", "county": "Lee", "top": 5}
+{"q": "1019 Dartmouth Drive, Holiday, FL 34691, USA", "cat": "address-google", "at": [-82.76424, 28.17363], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco"}
+{"q": "328 N Hart Blvd, Orlando", "cat": "address", "at": [-81.47007, 28.54549], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "10028 leafwood dr tallahassee fl 32312", "cat": "address-typed", "at": [-84.24246, 30.61627], "km": 0.3, "src": "openaddresses-fl", "county": "Leon"}
+{"q": "8338 Crystal Harbour Dr", "cat": "address-street-only", "at": [-82.57655, 28.00181], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough", "top": 5}
+{"q": "6014 Williams Rd, Seffner, FL 33584, USA", "cat": "address-google", "at": [-82.31888, 28.00242], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough"}
+{"q": "1500 South Pointe Dr, Leesburg", "cat": "address", "at": [-81.89003, 28.79556], "km": 0.3, "src": "openaddresses-fl", "county": "Lake"}
+{"q": "6255 viola lane new port richey fl 34653", "cat": "address-typed", "at": [-82.71207, 28.26026], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco"}
+{"q": "828 Medical Commons Ct", "cat": "address-street-only", "at": [-84.29, 30.41], "km": 0.3, "src": "openaddresses-fl", "county": "Leon", "top": 5}
+{"q": "6675 Highway 1, Grant Valkaria, FL 32949, USA", "cat": "address-google", "at": [-80.51432, 27.90748], "km": 0.3, "src": "openaddresses-fl", "county": "Brevard"}
+{"q": "1801 Rodman St, Hollywood", "cat": "address", "at": [-80.14285, 26.00138], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "1674 w avon blvd avon park fl 33825", "cat": "address-typed", "at": [-81.52648, 27.62682], "km": 0.3, "src": "openaddresses-fl", "county": "Highlands"}
+{"q": "10858 Standing Stone Dr", "cat": "address-street-only", "at": [-82.32874, 27.76217], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough", "top": 5}
+{"q": "808 Hull St, Lakeland, FL 33805, USA", "cat": "address-google", "at": [-81.96565, 28.08698], "km": 0.3, "src": "openaddresses-fl", "county": "Polk"}
+{"q": "359 Portland Ave, Spring Hill", "cat": "address", "at": [-82.59588, 28.44073], "km": 0.3, "src": "openaddresses-fl", "county": "Hernando"}
+{"q": "243 southeast 29th street cape coral fl 33904", "cat": "address-typed", "at": [-81.9686, 26.59874], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "13740 Sw 171st Ln", "cat": "address-street-only", "at": [-80.41486, 25.60792], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade", "top": 5}
+{"q": "10910 43rd Ave E, Palmetto, FL 34221, USA", "cat": "address-google", "at": [-82.5204, 27.61258], "km": 0.3, "src": "openaddresses-fl", "county": "Manatee"}
+{"q": "10024 Majestic Avenue, Fort Myers", "cat": "address", "at": [-81.79458, 26.59572], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "1196 virgo dr port charlotte fl 33948", "cat": "address-typed", "at": [-82.13876, 26.98816], "km": 0.3, "src": "openaddresses-fl", "county": "Charlotte"}
+{"q": "990517111 Dowden Rd", "cat": "address-street-only", "at": [-81.24054, 28.43172], "km": 0.3, "src": "openaddresses-fl", "county": "Orange", "top": 5}
+{"q": "746 97th Ave N, Naples, FL 34108, USA", "cat": "address-google", "at": [-81.80735, 26.25974], "km": 0.3, "src": "openaddresses-fl", "county": "Collier"}
+{"q": "9854 Boca Gardens Trl, Boca Raton", "cat": "address", "at": [-80.20123, 26.40385], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "15210 nw 7th st pembroke pines fl 33028", "cat": "address-typed", "at": [-80.34663, 26.01298], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "23284 Sw 53rd Ave", "cat": "address-street-only", "at": [-80.18272, 26.33111], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach", "top": 5}
+{"q": "116 Mockingbird Ln, Winter Springs, FL 32708, USA", "cat": "address-google", "at": [-81.28631, 28.701], "km": 0.3, "src": "openaddresses-fl", "county": "Seminole"}
+{"q": "6230 Emerson Dr, New Port Richey", "cat": "address", "at": [-82.70955, 28.26257], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco"}
+{"q": "14244 nw 83 pl miami lakes fl 33016", "cat": "address-typed", "at": [-80.33514, 25.90287], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "6059 Florida Ave S", "cat": "address-street-only", "at": [-81.97013, 27.95621], "km": 0.3, "src": "openaddresses-fl", "county": "Polk", "top": 5}
+{"q": "5337 Sw 183rd Ave, Miramar, FL 33029, USA", "cat": "address-google", "at": [-80.39058, 25.95815], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "4735 Coastal Hwy, Crawfordville", "cat": "address", "at": [-84.3162, 30.14034], "km": 0.3, "src": "openaddresses-fl", "county": "Wakulla"}
+{"q": "85148 st john ct yulee fl 32097", "cat": "address-typed", "at": [-81.57454, 30.62664], "km": 0.3, "src": "openaddresses-fl", "county": "Nassau"}
+{"q": "7435 Sw 164th St", "cat": "address-street-only", "at": [-80.31359, 25.61856], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade", "top": 5}
+{"q": "1750 Van Arsdale St, Oviedo, FL 32765, USA", "cat": "address-google", "at": [-81.16851, 28.69634], "km": 0.3, "src": "openaddresses-fl", "county": "Seminole"}
+{"q": "5132 Sherry Ln, New Port Richey", "cat": "address", "at": [-82.70617, 28.23387], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco"}
+{"q": "4603 summerwind dr sarasota fl 34234", "cat": "address-typed", "at": [-82.54729, 27.37394], "km": 0.3, "src": "openaddresses-fl", "county": "Sarasota"}
+{"q": "6801 Whitman Pl", "cat": "address-street-only", "at": [-82.55294, 27.41956], "km": 0.3, "src": "openaddresses-fl", "county": "Manatee", "top": 5}
+{"q": "5228 Cataline Cove Ave, Wimauma, FL 33598, USA", "cat": "address-google", "at": [-82.32948, 27.6924], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough"}
+{"q": "11452 103rd St N, Largo", "cat": "address", "at": [-82.78248, 27.87703], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas"}
+{"q": "144 smith trl palatka fl 32177", "cat": "address-typed", "at": [-81.67465, 29.63719], "km": 0.3, "src": "openaddresses-fl", "county": "Putnam"}
+{"q": "506 Pine St", "cat": "address-street-only", "at": [-81.39889, 30.31724], "km": 0.3, "src": "openaddresses-fl", "county": "Duval", "top": 5}
+{"q": "16693 Shell Bay Drive, Land O Lakes, FL 34638, USA", "cat": "address-google", "at": [-82.53802, 28.31125], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco"}
+{"q": "8340 Chasco Woods Boulevard, Port Richey", "cat": "address", "at": [-82.68826, 28.27895], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco"}
+{"q": "535 nw 12th ave fort lauderdale fl 33311", "cat": "address-typed", "at": [-80.15799, 26.12874], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "5810 Imperial Ky", "cat": "address-street-only", "at": [-82.60682, 28.00169], "km": 0.3, "src": "openaddresses-fl", "county": "Hillsborough", "top": 5}
+{"q": "8370 Lake Cypress Rd, Lake Worth, FL 33467, USA", "cat": "address-google", "at": [-80.17729, 26.62249], "km": 0.3, "src": "openaddresses-fl", "county": "Palm Beach"}
+{"q": "1851 Sw 63rd Ave, West Miami", "cat": "address", "at": [-80.29761, 25.75354], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "4832 deermoss way s jacksonville fl 32217", "cat": "address-typed", "at": [-81.60094, 30.2206], "km": 0.3, "src": "openaddresses-fl", "county": "Duval"}
+{"q": "4378 Melis St", "cat": "address-street-only", "at": [-82.14281, 26.96443], "km": 0.3, "src": "openaddresses-fl", "county": "Charlotte", "top": 5}
+{"q": "24335 Buckingham Way, Port Charlotte, FL 33980, USA", "cat": "address-google", "at": [-82.05073, 27.01029], "km": 0.3, "src": "openaddresses-fl", "county": "Charlotte"}
+{"q": "2306 Sw 61 Ave, Unincorporated County", "cat": "address", "at": [-80.29474, 25.74886], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "28088 mango drive bonita springs fl 34134", "cat": "address-typed", "at": [-81.81736, 26.32924], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "6551 Nw 32nd Ave", "cat": "address-street-only", "at": [-80.17054, 26.31085], "km": 0.3, "src": "openaddresses-fl", "county": "Broward", "top": 5}
+{"q": "3230 44th Ave N, St Petersburg, FL 33714, USA", "cat": "address-google", "at": [-82.677, 27.81192], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas"}
+{"q": "9176 Bryan Dairy Rd, Seminole", "cat": "address", "at": [-82.76583, 27.87223], "km": 0.3, "src": "openaddresses-fl", "county": "Pinellas"}
+{"q": "14015 shoal dr hudson fl 34667", "cat": "address-typed", "at": [-82.68159, 28.36084], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco"}
+{"q": "102 Ramonde Ct", "cat": "address-street-only", "at": [-86.43701, 30.51083], "km": 0.3, "src": "openaddresses-fl", "county": "Okaloosa", "top": 5}
+{"q": "6092 Topher Trl, Mulberry, FL 33860, USA", "cat": "address-google", "at": [-81.9866, 27.93306], "km": 0.3, "src": "openaddresses-fl", "county": "Polk"}
+{"q": "492 Ink Spot Way, The Villages", "cat": "address", "at": [-81.96112, 28.85147], "km": 0.3, "src": "openaddresses-fl", "county": "Sumter"}
+{"q": "14501 nw 57th ave opa locka fl 33054", "cat": "address-typed", "at": [-80.29193, 25.90746], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "8033 Cooper Creek Blvd", "cat": "address-street-only", "at": [-82.45416, 27.39805], "km": 0.3, "src": "openaddresses-fl", "county": "Manatee", "top": 5}
+{"q": "17146 Dill Ct, Punta Gorda, FL 33955, USA", "cat": "address-google", "at": [-82.04311, 26.78136], "km": 0.3, "src": "openaddresses-fl", "county": "Charlotte"}
+{"q": "1401 Transmitter Rd, Panama City", "cat": "address", "at": [-85.60892, 30.17312], "km": 0.3, "src": "openaddresses-fl", "county": "Bay"}
+{"q": "6019 charles dr panama city fl 32404", "cat": "address-typed", "at": [-85.54827, 30.25823], "km": 0.3, "src": "openaddresses-fl", "county": "Bay"}
+{"q": "10370 Se 172nd Ln", "cat": "address-street-only", "at": [-81.98132, 28.9708], "km": 0.3, "src": "openaddresses-fl", "county": "Marion", "top": 5}
+{"q": "180 Hawthorne Rd, Saint Augustine, FL 32086, USA", "cat": "address-google", "at": [-81.31123, 29.84077], "km": 0.3, "src": "openaddresses-fl", "county": "St. Johns"}
+{"q": "815 W 33rd St, Hialeah", "cat": "address", "at": [-80.29879, 25.85183], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "44 willow winds pkwy saint johns fl 32259", "cat": "address-typed", "at": [-81.54555, 30.07244], "km": 0.3, "src": "openaddresses-fl", "county": "St. Johns"}
+{"q": "10420 Sw 149 St", "cat": "address-street-only", "at": [-80.36296, 25.63082], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade", "top": 5}
+{"q": "4301 Nw 7th Ave, Miami, FL 33127, USA", "cat": "address-google", "at": [-80.20773, 25.81522], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "3748 Prairie Ave, Miami Beach", "cat": "address", "at": [-80.13084, 25.81155], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "8 vista gardens trl vero beach fl 32962", "cat": "address-typed", "at": [-80.37761, 27.60817], "km": 0.3, "src": "openaddresses-fl", "county": "Indian River"}
+{"q": "46 Kelly Way", "cat": "address-street-only", "at": [-86.5099, 30.53008], "km": 0.3, "src": "openaddresses-fl", "county": "Okaloosa", "top": 5}
+{"q": "1150 Ne 196 Ter, Unincorporated County, FL 33179, USA", "cat": "address-google", "at": [-80.17875, 25.95621], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "11090 Sw 57 Ter, Unincorporated County", "cat": "address", "at": [-80.37389, 25.71354], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "115 sw 4th st trenton fl 32693", "cat": "address-typed", "at": [-82.82259, 29.61324], "km": 0.3, "src": "openaddresses-fl", "county": "Gilchrist"}
+{"q": "1420 Eddy Rd", "cat": "address-street-only", "at": [-81.56949, 30.33645], "km": 0.3, "src": "openaddresses-fl", "county": "Duval", "top": 5}
+{"q": "1709 Nw 3rd Ter, Fort Lauderdale, FL 33311, USA", "cat": "address-google", "at": [-80.14809, 26.15013], "km": 0.3, "src": "openaddresses-fl", "county": "Broward"}
+{"q": "7810 111th Ter E, Parrish", "cat": "address", "at": [-82.45037, 27.58416], "km": 0.3, "src": "openaddresses-fl", "county": "Manatee"}
+{"q": "753 alabama rd s lehigh acres fl 33974", "cat": "address-typed", "at": [-81.65543, 26.57726], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "3421 Coralberry Lane", "cat": "address-street-only", "at": [-81.81181, 26.43753], "km": 0.3, "src": "openaddresses-fl", "county": "Lee", "top": 5}
+{"q": "7430 Lake Breeze Drive, Apt 507, Fort Myers, FL 33907, USA", "cat": "address-google", "at": [-81.88093, 26.5473], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "1524 Rutledge Ave, Lake Placid", "cat": "address", "at": [-81.32078, 27.3361], "km": 0.3, "src": "openaddresses-fl", "county": "Highlands"}
+{"q": "7297 se bruce ter hobe sound fl 33455", "cat": "address-typed", "at": [-80.15512, 27.09714], "km": 0.3, "src": "openaddresses-fl", "county": "Martin"}
+{"q": "13303 56th Ct E", "cat": "address-street-only", "at": [-82.40831, 27.56365], "km": 0.3, "src": "openaddresses-fl", "county": "Manatee", "top": 5}
+{"q": "6958 S Florida Ave, Floral City, FL 34436, USA", "cat": "address-google", "at": [-82.29362, 28.76215], "km": 0.3, "src": "openaddresses-fl", "county": "Citrus"}
+{"q": "16165 Biscayne Blvd, Aventura", "cat": "address", "at": [-80.15364, 25.92453], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "8801 nw 114 st hialeah gardens fl 33018", "cat": "address-typed", "at": [-80.34198, 25.87726], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "7501 June Avenue North", "cat": "address-street-only", "at": [-81.67459, 26.68554], "km": 0.3, "src": "openaddresses-fl", "county": "Lee", "top": 5}
+{"q": "1226 Michigan Ave, Winter Park, FL 32789, USA", "cat": "address-google", "at": [-81.36552, 28.58855], "km": 0.3, "src": "openaddresses-fl", "county": "Orange"}
+{"q": "1722 Sw 102 Pl, Unincorporated County", "cat": "address", "at": [-80.36175, 25.75299], "km": 0.3, "src": "openaddresses-fl", "county": "Miami-Dade"}
+{"q": "8004 hutchinson dr new port richey fl 34653", "cat": "address-typed", "at": [-82.6825, 28.27184], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco"}
+{"q": "7424 Holly Lake Lane", "cat": "address-street-only", "at": [-82.68609, 28.26509], "km": 0.3, "src": "openaddresses-fl", "county": "Pasco", "top": 5}
+{"q": "14947 Portico Blvd, Fort Myers, FL 33905, USA", "cat": "address-google", "at": [-81.69942, 26.68768], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "3053 Dr Martin Luther King Jr Boulevard, Fort Myers", "cat": "address", "at": [-81.85093, 26.64124], "km": 0.3, "src": "openaddresses-fl", "county": "Lee"}
+{"q": "9615 blountstown hwy tallahassee fl 32310", "cat": "address-typed", "at": [-84.44173, 30.44123], "km": 0.3, "src": "openaddresses-fl", "county": "Leon"}
+{"q": "3701 Baynard Dr", "cat": "address-street-only", "at": [-82.04117, 26.90181], "km": 0.3, "src": "openaddresses-fl", "county": "Charlotte", "top": 5}

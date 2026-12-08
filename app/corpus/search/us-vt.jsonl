@@ -1,0 +1,800 @@
+{"q": "13 Wendel Rd, Concord, VT 05824, USA", "cat": "address-google", "at": [-71.86885, 44.45863], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "530 Ten Mile Square Rd, Brighton", "cat": "address", "at": [-71.91117, 44.82801], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "144 sunset dr brighton vt 05846", "cat": "address-typed", "at": [-71.85909, 44.79867], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "2277 Vt Route 102", "cat": "address-street-only", "at": [-71.59101, 44.52714], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "6 Judd Rd, Canaan, VT 05903, USA", "cat": "address-google", "at": [-71.55335, 45.00374], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "5145 Shadow Lake Rd, Concord", "cat": "address", "at": [-71.85152, 44.37477], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1775 pond hill rd lunenburg vt 05906", "cat": "address-typed", "at": [-71.71838, 44.50806], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "2244 Canaan Hill Rd", "cat": "address-street-only", "at": [-71.64268, 44.9735], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "117 Charlotte Ln, Concord, VT 05824, USA", "cat": "address-google", "at": [-71.87202, 44.40539], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1998 Oregon Rd, Concord", "cat": "address", "at": [-71.76012, 44.43807], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "84 alder st brighton vt 05846", "cat": "address-typed", "at": [-71.88222, 44.81424], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "850 Cottage Rd", "cat": "address-street-only", "at": [-71.69832, 44.98925], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "1449 River Rd, Lunenburg, VT 05906, USA", "cat": "address-google", "at": [-71.67964, 44.43351], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "3661 Vt Route 114 S, Norton", "cat": "address", "at": [-71.82447, 44.96303], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "184 middle st brighton vt 05846", "cat": "address-typed", "at": [-71.8842, 44.8181], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1501 Westside Lake Rd", "cat": "address-street-only", "at": [-71.65146, 44.64795], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "7654 Vt Route 102, Maidstone, VT 05905, USA", "cat": "address-google", "at": [-71.59064, 44.65983], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "150 Cedarwood Dr, Brighton", "cat": "address", "at": [-71.89516, 44.79845], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1142 henshaw rd brighton vt 05846", "cat": "address-typed", "at": [-71.85083, 44.82688], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "366 Baptist Hill Rd", "cat": "address-street-only", "at": [-71.70574, 44.45381], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "6923 Vt Route 102, Brunswick, VT 05905, USA", "cat": "address-google", "at": [-71.59266, 44.66587], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "810 Rosebrook Hill Rd, Brighton", "cat": "address", "at": [-71.92016, 44.79201], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "377 gale st canaan vt 05903", "cat": "address-typed", "at": [-71.54174, 44.99791], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "2421 Canaan Hill Rd", "cat": "address-street-only", "at": [-71.63991, 44.97262], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "62 River Rd, Canaan, VT 05902, USA", "cat": "address-google", "at": [-71.50659, 45.00838], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "3344 Canaan Hill Rd, Canaan", "cat": "address", "at": [-71.59607, 44.97649], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "286 christian hl canaan vt 05903", "cat": "address-typed", "at": [-71.53406, 44.99888], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1494 River Rd", "cat": "address-street-only", "at": [-71.67981, 44.43247], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "8845 Granby Rd, Granby, VT 05858, USA", "cat": "address-google", "at": [-71.7559, 44.57106], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "629 Vt Route 102, Canaan", "cat": "address", "at": [-71.52184, 44.91678], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "230 lake rd lunenburg vt 05906", "cat": "address-typed", "at": [-71.68931, 44.49148], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "2719 S America Pond Rd", "cat": "address-street-only", "at": [-71.74845, 44.73141], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "7392 Vt Route 114, Canaan, VT 05903, USA", "cat": "address-google", "at": [-71.6855, 45.00601], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "462 Vt Route 114, Canaan", "cat": "address", "at": [-71.55253, 45.00399], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "15 park ave lunenburg vt 05906", "cat": "address-typed", "at": [-71.68365, 44.46357], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1980 Lost Nation Rd", "cat": "address-street-only", "at": [-71.85088, 44.68514], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "182 Dance Hall Rd, Lunenburg, VT 05906, USA", "cat": "address-google", "at": [-71.75863, 44.46359], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "3745 Shadow Lake Rd, Concord", "cat": "address", "at": [-71.86353, 44.39288], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "895 pleasant st brighton vt 05846", "cat": "address-typed", "at": [-71.87432, 44.79989], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "183 Fuller Rd", "cat": "address-street-only", "at": [-71.59659, 44.78427], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "433 Charleston Rd, Brighton, VT 05846, USA", "cat": "address-google", "at": [-71.89511, 44.80083], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1700 Baptist Hill Rd, Lunenburg", "cat": "address", "at": [-71.71927, 44.42344], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1048 lakeshore dr brighton vt 05846", "cat": "address-typed", "at": [-71.85719, 44.7992], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "3407 East Haven Rd", "cat": "address-street-only", "at": [-71.88833, 44.75426], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "301 Spencer Hill Rd, Bloomfield, VT 05905, USA", "cat": "address-google", "at": [-71.6325, 44.75789], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "2521 Vt Route 114, Canaan", "cat": "address", "at": [-71.58966, 45.00811], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "964 moulthrop rd east haven vt 05837", "cat": "address-typed", "at": [-71.86978, 44.65861], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "249 Road Maker Ln", "cat": "address-street-only", "at": [-71.53951, 45.00745], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "4937 Vt Route 102, Maidstone, VT 05905, USA", "cat": "address-google", "at": [-71.55911, 44.63034], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "5260 Shadow Lake Rd, Concord", "cat": "address", "at": [-71.8546, 44.37397], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "229 miltimore rd concord vt 05824", "cat": "address-typed", "at": [-71.89294, 44.40814], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "234 Hastings Rd", "cat": "address-street-only", "at": [-71.73822, 44.458], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "604 Beach Dr, Concord, VT 05858, USA", "cat": "address-google", "at": [-71.79346, 44.44806], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "100 South St, Brighton", "cat": "address", "at": [-71.88019, 44.8166], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "376 oregon rd concord vt 05906", "cat": "address-typed", "at": [-71.77272, 44.45995], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "142 Rod Ln", "cat": "address-street-only", "at": [-71.78045, 44.56909], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "4913 Vt Route 114, Canaan, VT 05903, USA", "cat": "address-google", "at": [-71.6356, 45.00737], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "754 Cottage Rd, Averill", "cat": "address", "at": [-71.69939, 44.99011], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "5044 maidstone lake rd maidstone vt 05905", "cat": "address-typed", "at": [-71.64057, 44.65082], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "154 Sladyk Trl", "cat": "address-street-only", "at": [-71.86997, 44.93539], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "6192 Vt Route 102, Lemington, VT 05905, USA", "cat": "address-google", "at": [-71.50928, 44.89751], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "2335 Westside Lake Rd, Maidstone", "cat": "address", "at": [-71.66115, 44.63991], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "317 vt route 102 bloomfield vt 05905", "cat": "address-typed", "at": [-71.63072, 44.75392], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1520 Campers Ln", "cat": "address-street-only", "at": [-71.82128, 44.44659], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "1796 Vt Route 105, Bloomfield, VT 05905, USA", "cat": "address-google", "at": [-71.6447, 44.77431], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "966 Vt Route 114, Canaan", "cat": "address", "at": [-71.55976, 45.00813], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "223 goudreault hill rd concord vt 05824", "cat": "address-typed", "at": [-71.86057, 44.43519], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "510 Leclair Rd", "cat": "address-street-only", "at": [-71.83968, 44.3987], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "465 Vt Route 102, Canaan, VT 05903, USA", "cat": "address-google", "at": [-71.51328, 44.91587], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "15 Mountain St, Brighton", "cat": "address", "at": [-71.88134, 44.81654], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "308 youngs rd east haven vt 05837", "cat": "address-typed", "at": [-71.87506, 44.64006], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "856 Ten Mile Square Rd", "cat": "address-street-only", "at": [-71.91653, 44.83098], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "8 W Side Rd, Lunenburg, VT 05906, USA", "cat": "address-google", "at": [-71.7005, 44.48652], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "155 Bellawood Rd, Brighton", "cat": "address", "at": [-71.887, 44.798], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "31 johnny cake ave lunenburg vt 05906", "cat": "address-typed", "at": [-71.68687, 44.46188], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "200 Masters Rd", "cat": "address-street-only", "at": [-71.60465, 44.65637], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "266 Moise Wood Rd, Brighton, VT 05846, USA", "cat": "address-google", "at": [-71.86639, 44.77994], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "3589 E Brighton Rd, Brighton", "cat": "address", "at": [-71.8281, 44.78991], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "34 victory rd concord vt 05858", "cat": "address-typed", "at": [-71.85664, 44.46965], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "180 Kimball Rd", "cat": "address-street-only", "at": [-71.69578, 44.46693], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "1153 Hall Rd, Lunenburg, VT 05906, USA", "cat": "address-google", "at": [-71.69568, 44.53107], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "668 Newark Rd, Brighton", "cat": "address", "at": [-71.92095, 44.78213], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1141 westside lake rd maidstone vt 05905", "cat": "address-typed", "at": [-71.65263, 44.65255], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "504 Simonds Rd", "cat": "address-street-only", "at": [-71.64224, 44.49618], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "38 Pleasant St, Brighton, VT 05846, USA", "cat": "address-google", "at": [-71.88448, 44.81016], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "5725 Vt Route 102, Canaan", "cat": "address", "at": [-71.54301, 44.98082], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "521 vt route 102 canaan vt 05903", "cat": "address-typed", "at": [-71.5171, 44.91611], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1052 River Rd", "cat": "address-street-only", "at": [-71.66604, 44.44201], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "59 Cedarwood Dr, Brighton, VT 05846, USA", "cat": "address-google", "at": [-71.89547, 44.79985], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1536 Vt Route 102, Maidstone", "cat": "address", "at": [-71.54802, 44.59098], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1734 w lunenburg rd lunenburg vt 05906", "cat": "address-typed", "at": [-71.76178, 44.46907], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "421 South St", "cat": "address-street-only", "at": [-71.88587, 44.81822], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "40 Lancaster Rd, Lunenburg, VT 05906, USA", "cat": "address-google", "at": [-71.65192, 44.46599], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "2543 Westside Lake Rd, Maidstone", "cat": "address", "at": [-71.66175, 44.63851], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "320 norton rd brighton vt 05846", "cat": "address-typed", "at": [-71.90534, 44.8294], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1065 Jackson Rd", "cat": "address-street-only", "at": [-71.70383, 44.97653], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "444 Arthur John Rd, Brighton, VT 05846, USA", "cat": "address-google", "at": [-71.83952, 44.76057], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1341 Lancaster Rd, Lunenburg", "cat": "address", "at": [-71.61821, 44.48642], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "6 haven st east haven vt 05837", "cat": "address-typed", "at": [-71.89025, 44.64305], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1100 Spencer Hill Rd", "cat": "address-street-only", "at": [-71.62803, 44.76678], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "30 Paradis Mountain Rd, Brighton, VT 05846, USA", "cat": "address-google", "at": [-71.88905, 44.80481], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "79 George St, Concord", "cat": "address", "at": [-71.8887, 44.42567], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "50 huntington rd maidstone vt 05905", "cat": "address-typed", "at": [-71.59294, 44.60349], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "87 Wilderness Rd", "cat": "address-street-only", "at": [-71.76193, 44.47101], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "93 Walnut St, Brighton, VT 05846, USA", "cat": "address-google", "at": [-71.88284, 44.81792], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "159 School St, East Haven", "cat": "address", "at": [-71.89146, 44.64168], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1277 lakeshore dr brighton vt 05846", "cat": "address-typed", "at": [-71.85842, 44.80264], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "174 Moise Wood Rd", "cat": "address-street-only", "at": [-71.86541, 44.78093], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "108 Maple Tree Ln, Concord, VT 05824, USA", "cat": "address-google", "at": [-71.87323, 44.40512], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "4273 Vt Route 102, Bloomfield", "cat": "address", "at": [-71.57789, 44.79411], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "34 folsom ave concord vt 05824", "cat": "address-typed", "at": [-71.8858, 44.42913], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "718 Woodward Rd", "cat": "address-street-only", "at": [-71.8905, 44.44055], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "1929 Vt Route 114 E, Norton, VT 05907, USA", "cat": "address-google", "at": [-71.75808, 45.00225], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "73 Auburn Star Rd, Lunenburg", "cat": "address", "at": [-71.62216, 44.48154], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "167 main st concord vt 05824", "cat": "address-typed", "at": [-71.89198, 44.42985], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1012 E Brighton Rd", "cat": "address-street-only", "at": [-71.86508, 44.81427], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "175 Maple St, Concord, VT 05906, USA", "cat": "address-google", "at": [-71.76015, 44.42618], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "125 Bona Rd, Concord", "cat": "address", "at": [-71.85611, 44.4712], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "5314 vt route 114 canaan vt 05903", "cat": "address-typed", "at": [-71.64319, 45.00669], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "649 Dana Moore Rd", "cat": "address-street-only", "at": [-71.72052, 44.94964], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "12 Wendel Rd, Concord, VT 05824, USA", "cat": "address-google", "at": [-71.86888, 44.45852], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "85 Woodbury Dr, Concord", "cat": "address", "at": [-71.7556, 44.42425], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "752 mountain st brighton vt 05846", "cat": "address-typed", "at": [-71.87518, 44.82603], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "877 Mountain Rd", "cat": "address-street-only", "at": [-71.87693, 44.64346], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "90 Kimball Rd, Lunenburg, VT 05906, USA", "cat": "address-google", "at": [-71.69416, 44.46412], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "9023 Granby Rd, Granby", "cat": "address", "at": [-71.75853, 44.56977], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1189 bobbin mill rd lunenburg vt 05906", "cat": "address-typed", "at": [-71.66944, 44.49366], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "35 Lake Vw", "cat": "address-street-only", "at": [-71.63427, 45.00777], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "268 E Main St, Lunenburg, VT 05906, USA", "cat": "address-google", "at": [-71.67202, 44.4635], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "2070 Oregon Rd, Concord", "cat": "address", "at": [-71.7596, 44.43775], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "727 baptist hill rd lunenburg vt 05906", "cat": "address-typed", "at": [-71.71445, 44.44611], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "4358 Lewis Pond Rd", "cat": "address-street-only", "at": [-71.75884, 44.82423], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "3708 Maidstone Lake Rd, Maidstone, VT 05905, USA", "cat": "address-google", "at": [-71.64907, 44.66669], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "54 Chamberlain Rd, Canaan", "cat": "address", "at": [-71.54953, 44.96865], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "26 wavy ln concord vt 05824", "cat": "address-typed", "at": [-71.87159, 44.40576], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1291 Granby Rd", "cat": "address-street-only", "at": [-71.62489, 44.55827], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "118 Riverside Ave, Lunenburg, VT 05906, USA", "cat": "address-google", "at": [-71.72434, 44.41249], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "801 Hatchery Brook Rd, Averill", "cat": "address", "at": [-71.69172, 44.96466], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "2155 fellows rd guildhall vt 05905", "cat": "address-typed", "at": [-71.62548, 44.53143], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1999 Five Mile Square Rd", "cat": "address-street-only", "at": [-71.91201, 44.80189], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "543 Mountain Rd, East Haven, VT 05837, USA", "cat": "address-google", "at": [-71.8823, 44.64399], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "169 East Haven Rd, Brighton", "cat": "address", "at": [-71.91021, 44.79544], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1541 n concord rd concord vt 05858", "cat": "address-typed", "at": [-71.84887, 44.46969], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "2303 Bobbin Mill Rd", "cat": "address-street-only", "at": [-71.64991, 44.47778], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "3611 Shadow Lake Rd, Concord, VT 05824, USA", "cat": "address-google", "at": [-71.86334, 44.39475], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "166 Folsom Ave, Concord", "cat": "address", "at": [-71.88483, 44.4308], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "2782 leonard hill rd concord vt 05824", "cat": "address-typed", "at": [-71.80777, 44.42141], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "2101 Lost Nation Rd", "cat": "address-street-only", "at": [-71.85213, 44.68673], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "332 McRae Rd, Brighton, VT 05846, USA", "cat": "address-google", "at": [-71.93895, 44.80161], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "31 Canaan Mobile Home Park, Canaan", "cat": "address", "at": [-71.54019, 44.9946], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1298 county rd brighton vt 05846", "cat": "address-typed", "at": [-71.95261, 44.80279], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "227 Cote Dr", "cat": "address-street-only", "at": [-71.646, 45.00232], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "49 Mill St Ext, Brighton, VT 05846, USA", "cat": "address-google", "at": [-71.87999, 44.81495], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "10 Blue Heron Ln, Concord", "cat": "address", "at": [-71.80225, 44.44676], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "725 beede rd concord vt 05824", "cat": "address-typed", "at": [-71.87498, 44.39441], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "6175 Vt Route 102", "cat": "address-street-only", "at": [-71.50979, 44.89763], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "2410 Cross Rd, Concord, VT 05824, USA", "cat": "address-google", "at": [-71.895, 44.42726], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "212 Dolloff Mountain Rd, Brighton", "cat": "address", "at": [-71.93174, 44.82227], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "2141 hurricane brook rd warrens gore vt 05907", "cat": "address-typed", "at": [-71.88877, 44.93586], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "3797 E Branch Rd", "cat": "address-street-only", "at": [-71.67535, 44.82925], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "267 Lake St, Brighton, VT 05846, USA", "cat": "address-google", "at": [-71.8659, 44.81333], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "357 Vt Route 114 S, Norton", "cat": "address", "at": [-71.79734, 45.00407], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1280 clay brook rd canaan vt 05903", "cat": "address-typed", "at": [-71.59779, 44.95361], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "379 Simonds Rd", "cat": "address-street-only", "at": [-71.64638, 44.4967], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "293 Dupuis Rd, Brighton, VT 05846, USA", "cat": "address-google", "at": [-71.82493, 44.77739], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "449 Vt Route 114, East Haven", "cat": "address", "at": [-71.89374, 44.64556], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "84 elm st brighton vt 05846", "cat": "address-typed", "at": [-71.8808, 44.81723], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "4399 Vt Route 102", "cat": "address-street-only", "at": [-71.57668, 44.7959], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "77 Devost Ln, Norton, VT 05907, USA", "cat": "address-google", "at": [-71.84851, 44.94774], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "655 Snow Hill Rd, Bloomfield", "cat": "address", "at": [-71.61796, 44.79412], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "661 mill brook rd bloomfield vt 05905", "cat": "address-typed", "at": [-71.61036, 44.78297], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "350 Walker Pit Rd", "cat": "address-street-only", "at": [-71.7421, 44.40566], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "252 Hall Stream Rd, Canaan, VT 05902, USA", "cat": "address-google", "at": [-71.50025, 45.01082], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "2541 West Mountain Pond Rd, Ferdinand", "cat": "address", "at": [-71.67731, 44.65993], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "630 five mile square rd brighton vt 05846", "cat": "address-typed", "at": [-71.9036, 44.81739], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "3 Maple Tree Ln", "cat": "address-street-only", "at": [-71.87198, 44.40665], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "959 Norton Rd, Brighton, VT 05846, USA", "cat": "address-google", "at": [-71.90857, 44.83777], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "32 Meadow St, Brighton", "cat": "address", "at": [-71.88695, 44.81698], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "933 river rd victory vt 05858", "cat": "address-typed", "at": [-71.78887, 44.56788], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "5068 Maidstone Lake Rd", "cat": "address-street-only", "at": [-71.64049, 44.65027], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "1768 Lost Nation Rd, East Haven, VT 05837, USA", "cat": "address-google", "at": [-71.85334, 44.68068], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "681 Dana Moore Rd, Averill", "cat": "address", "at": [-71.71899, 44.94899], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "47 powell rd lunenburg vt 05906", "cat": "address-typed", "at": [-71.65577, 44.48458], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "263 Streeter Rd", "cat": "address-street-only", "at": [-71.8333, 44.43368], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "1588 Five Mile Square Rd, Brighton, VT 05846, USA", "cat": "address-google", "at": [-71.91187, 44.80687], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "175 Pond Hill Rd, Lunenburg", "cat": "address", "at": [-71.68652, 44.47294], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "5452 lewis pond rd lewis vt 05907", "cat": "address-typed", "at": [-71.7603, 44.83924], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "317 Bunnell Brook Dr", "cat": "address-street-only", "at": [-71.57631, 44.98748], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "191 Curran Ave, Brighton, VT 05846, USA", "cat": "address-google", "at": [-71.87711, 44.81804], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "177 Sandy Ln, Concord", "cat": "address", "at": [-71.80563, 44.4501], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "145 vt route 102 guildhall vt 05905", "cat": "address-typed", "at": [-71.59815, 44.49682], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "629 Hagan Rd", "cat": "address-street-only", "at": [-71.71918, 44.49038], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "100 Mountain View Ln, Norton, VT 05907, USA", "cat": "address-google", "at": [-71.74148, 44.99797], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "54 Main St, Brighton", "cat": "address", "at": [-71.87988, 44.81506], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "30 lake rd lunenburg vt 05906", "cat": "address-typed", "at": [-71.69098, 44.49677], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "23 Fairchild Dr", "cat": "address-street-only", "at": [-71.83918, 44.7979], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "904 Cottage Rd, Averill, VT 05901, USA", "cat": "address-google", "at": [-71.69766, 44.98862], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "314 Head Of The Pond Rd, Brighton", "cat": "address", "at": [-71.86858, 44.7869], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1785 jackson rd averill vt 05901", "cat": "address-typed", "at": [-71.69879, 44.96717], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1727 Ladd Rd", "cat": "address-street-only", "at": [-71.83784, 44.45627], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "276 Henry Rd, Norton, VT 05907, USA", "cat": "address-google", "at": [-71.76027, 44.99827], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "336 Campers Ln, Concord", "cat": "address", "at": [-71.80025, 44.44612], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "550 river rd lunenburg vt 05906", "cat": "address-typed", "at": [-71.65798, 44.45099], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "30 Holmes St", "cat": "address-street-only", "at": [-71.53221, 45.00045], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "25 Clark St, Brighton, VT 05846, USA", "cat": "address-google", "at": [-71.88763, 44.81685], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "3622 Shadow Lake Rd, Concord", "cat": "address", "at": [-71.86444, 44.39475], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "39 leonard hill rd concord vt 05906", "cat": "address-typed", "at": [-71.75606, 44.42532], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "268 Fishing Village Rd", "cat": "address-street-only", "at": [-71.85613, 44.80245], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "1676 Leclair Rd, Concord, VT 05824, USA", "cat": "address-google", "at": [-71.83973, 44.38253], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "206 Wendel Rd, Concord", "cat": "address", "at": [-71.86753, 44.45936], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "16 e main st lunenburg vt 05906", "cat": "address-typed", "at": [-71.68188, 44.46302], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "97 Thorn Apple Dr", "cat": "address-street-only", "at": [-71.86043, 44.4721], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "210 Cole Hill Rd, Lunenburg, VT 05906, USA", "cat": "address-google", "at": [-71.66869, 44.50781], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "4367 Vt Route 102, Maidstone", "cat": "address", "at": [-71.55702, 44.62362], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "4064 vt route 114 canaan vt 05903", "cat": "address-typed", "at": [-71.61961, 45.00981], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "118 Hall Stream Rd", "cat": "address-street-only", "at": [-71.50104, 45.00894], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "368 Blueberry Ln, Brighton, VT 05846, USA", "cat": "address-google", "at": [-71.87057, 44.79543], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1106 McConnel Pond Rd, Ferdinand", "cat": "address", "at": [-71.7865, 44.79302], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "126 south st brighton vt 05846", "cat": "address-typed", "at": [-71.88071, 44.81656], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "92 Maillett Rd", "cat": "address-street-only", "at": [-71.69158, 44.46053], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "1383 Canaan Hill Rd, Averill, VT 05901, USA", "cat": "address-google", "at": [-71.6562, 44.98161], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "528 N Concord Rd, Concord", "cat": "address", "at": [-71.86173, 44.46205], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1271 hatchery brook rd averill vt 05901", "cat": "address-typed", "at": [-71.68236, 44.9676], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "46 Private West 9", "cat": "address-street-only", "at": [-71.66059, 44.6406], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "1224 Newark Rd, Brighton, VT 05846, USA", "cat": "address-google", "at": [-71.92851, 44.77739], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "201 E Main St, Concord", "cat": "address", "at": [-71.87813, 44.44391], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "807 temple barway rd lunenburg vt 05906", "cat": "address-typed", "at": [-71.73379, 44.5242], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "371 Chamberlain Rd", "cat": "address-street-only", "at": [-71.54556, 44.96549], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "3407 Vt Route 114 S, Norton, VT 05907, USA", "cat": "address-google", "at": [-71.81999, 44.96511], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "90 Holmes St, Canaan", "cat": "address", "at": [-71.53349, 45.00022], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1096 snow hill rd bloomfield vt 05905", "cat": "address-typed", "at": [-71.62532, 44.80097], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "978 W Lunenburg Rd", "cat": "address-street-only", "at": [-71.73449, 44.46458], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "1597 Vt Route 102, Brunswick, VT 05905, USA", "cat": "address-google", "at": [-71.63474, 44.72783], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "153 Pleasant St, Brighton", "cat": "address", "at": [-71.88264, 44.80903], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "144 haggard hollow rd lunenburg vt 05906", "cat": "address-typed", "at": [-71.71022, 44.47546], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "5261 Vt Route 114 S", "cat": "address-street-only", "at": [-71.84659, 44.94716], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "1047 Pond Hill Rd, Lunenburg, VT 05906, USA", "cat": "address-google", "at": [-71.70325, 44.49296], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "401 Vt Route 114 S, Norton", "cat": "address", "at": [-71.79902, 45.00393], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "3941 vt route 114 canaan vt 05903", "cat": "address-typed", "at": [-71.61703, 45.00925], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "231 Sy Lewis Mountain Rd", "cat": "address-street-only", "at": [-71.88382, 44.42083], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "11 South St, Concord, VT 05824, USA", "cat": "address-google", "at": [-71.88729, 44.42691], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "343 Victory Rd, Victory", "cat": "address", "at": [-71.84916, 44.5971], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "61 lydia ln brighton vt 05846", "cat": "address-typed", "at": [-71.83768, 44.76771], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "195 Hastings Rd", "cat": "address-street-only", "at": [-71.73822, 44.45938], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "951 Kirby Mountain Rd, Concord, VT 05824, USA", "cat": "address-google", "at": [-71.9047, 44.45245], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "374 Norton Rd, Brighton", "cat": "address", "at": [-71.90633, 44.82948], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "105 stoddard rd lunenburg vt 05906", "cat": "address-typed", "at": [-71.69694, 44.48803], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "102 Mountain St", "cat": "address-street-only", "at": [-71.87977, 44.81736], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "27 Washington Ave, Lunenburg, VT 05904, USA", "cat": "address-google", "at": [-71.71831, 44.41277], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "9020 Granby Rd, Granby", "cat": "address", "at": [-71.75887, 44.5699], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "563 derby st brighton vt 05846", "cat": "address-typed", "at": [-71.88744, 44.80639], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "132 W Main St", "cat": "address-street-only", "at": [-71.68767, 44.46292], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "1381 Maillett Rd, Lunenburg, VT 05906, USA", "cat": "address-google", "at": [-71.68243, 44.43085], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "189 Dale Ave, Brighton", "cat": "address", "at": [-71.88004, 44.80853], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "213 glenside ln concord vt 05858", "cat": "address-typed", "at": [-71.86012, 44.46932], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "812 Clay Brook Rd", "cat": "address-street-only", "at": [-71.59239, 44.96198], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "628 Masten Rd, Victory, VT 05858, USA", "cat": "address-google", "at": [-71.86278, 44.52804], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "160 Mayberry Rd, Maidstone", "cat": "address", "at": [-71.65949, 44.68947], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1400 cross rd concord vt 05824", "cat": "address-typed", "at": [-71.91173, 44.42257], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "4122 Maidstone Lake Rd", "cat": "address-street-only", "at": [-71.64348, 44.66195], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "746 Moise Wood Rd, Brighton, VT 05846, USA", "cat": "address-google", "at": [-71.86466, 44.77298], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "437 Middle St, Brighton", "cat": "address", "at": [-71.88778, 44.8195], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "3741 vt route 102 bloomfield vt 05905", "cat": "address-typed", "at": [-71.58552, 44.7877], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "41 Hall Rd", "cat": "address-street-only", "at": [-71.70997, 44.50609], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "370 Loop Rd, Averill, VT 05901, USA", "cat": "address-google", "at": [-71.69379, 44.96663], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1316 Victory Hl, Victory", "cat": "address", "at": [-71.84953, 44.52766], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "48 kemp hill rd canaan vt 05903", "cat": "address-typed", "at": [-71.54265, 44.97883], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "214 Lewis Ln", "cat": "address-street-only", "at": [-71.54386, 44.92398], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "25 Schoolhouse Rd, Bloomfield, VT 05905, USA", "cat": "address-google", "at": [-71.62908, 44.75464], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "298 Colby Rd, Lunenburg", "cat": "address", "at": [-71.67665, 44.48582], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "126 whitehead ln concord vt 05824", "cat": "address-typed", "at": [-71.87124, 44.39636], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "37 Stagecoach Rd", "cat": "address-street-only", "at": [-71.85717, 44.40136], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "6008 Vt Route 114, Canaan, VT 05903, USA", "cat": "address-google", "at": [-71.65785, 45.00609], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "989 Jackson Rd, Averill", "cat": "address", "at": [-71.70494, 44.97708], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "2849 vt route 102 bloomfield vt 05905", "cat": "address-typed", "at": [-71.59763, 44.78066], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "890 Lewis Pond Trl", "cat": "address-street-only", "at": [-71.78453, 44.88536], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "136 Riverside Ave, Lunenburg, VT 05906, USA", "cat": "address-google", "at": [-71.72533, 44.4126], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1096 Cottage Rd, Averill", "cat": "address", "at": [-71.69461, 44.98597], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "369 powers rd lunenburg vt 05906", "cat": "address-typed", "at": [-71.70658, 44.43935], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "86 Alberts Way", "cat": "address-street-only", "at": [-71.68501, 44.9847], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "567 Penn Rd, Canaan, VT 05903, USA", "cat": "address-google", "at": [-71.59158, 45.0005], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "1435 Vt Route 114, East Haven", "cat": "address", "at": [-71.89178, 44.65955], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "875 hatchery brook rd averill vt 05901", "cat": "address-typed", "at": [-71.68971, 44.9658], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "3074 Kemp Hill Rd", "cat": "address-street-only", "at": [-71.55539, 44.95774], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "2489 Leclair Rd, Concord, VT 05824, USA", "cat": "address-google", "at": [-71.84276, 44.37796], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "8200 Granby Rd, Granby", "cat": "address", "at": [-71.74708, 44.57261], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "124 mountain st brighton vt 05846", "cat": "address-typed", "at": [-71.8805, 44.81837], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "835 Dana Moore Rd", "cat": "address-street-only", "at": [-71.71769, 44.94758], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "400 Davis Rd, Brighton, VT 05846, USA", "cat": "address-google", "at": [-71.91705, 44.77148], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "115 Vt Route 141, Canaan", "cat": "address", "at": [-71.55725, 45.00849], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "57 riva vue rd lunenburg vt 05906", "cat": "address-typed", "at": [-71.67141, 44.48187], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "150 Daley Brook Ln", "cat": "address-street-only", "at": [-71.61325, 44.76603], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "42 W Thomas Rd, Concord, VT 05906, USA", "cat": "address-google", "at": [-71.75123, 44.42649], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "111 Loop Rd, Averill", "cat": "address", "at": [-71.69496, 44.96377], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "3399 vt route 102 bloomfield vt 05905", "cat": "address-typed", "at": [-71.58844, 44.78531], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "735 Brook Rd", "cat": "address-street-only", "at": [-71.88407, 44.45397], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "336 Pleasant St, Brighton, VT 05846, USA", "cat": "address-google", "at": [-71.8812, 44.80656], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "73 W Main St, Lunenburg", "cat": "address", "at": [-71.68515, 44.46285], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "4847 e brighton rd brighton vt 05846", "cat": "address-typed", "at": [-71.80459, 44.78617], "km": 0.3, "src": "openaddresses-vt", "county": "Essex"}
+{"q": "664 Lost Nation Rd", "cat": "address-street-only", "at": [-71.87265, 44.67677], "km": 0.3, "src": "openaddresses-vt", "county": "Essex", "top": 5}
+{"q": "1166 Pattee Hill Rd, Georgia, VT 05468, USA", "cat": "address-google", "at": [-73.15241, 44.73225], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "829 Georgia Mountain Rd, Georgia", "cat": "address", "at": [-73.06317, 44.67744], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "57 collins dr fletcher vt 05454", "cat": "address-typed", "at": [-72.98928, 44.74351], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "18 Brewster Rd", "cat": "address-street-only", "at": [-72.97329, 44.6561], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "1344 Ballard Rd, Georgia, VT 05478, USA", "cat": "address-google", "at": [-73.12355, 44.70224], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "4233 Highbridge Rd, Georgia", "cat": "address", "at": [-73.10413, 44.69167], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "256 maquam shore rd swanton vt 05488", "cat": "address-typed", "at": [-73.16669, 44.89881], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "19 Edward St", "cat": "address-street-only", "at": [-73.09406, 44.80985], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "1942 Sheldon Rd, Swanton, VT 05478, USA", "cat": "address-google", "at": [-73.04071, 44.83902], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "10 Cross St, Berkshire", "cat": "address", "at": [-72.81351, 44.99039], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "61 samson dr sheldon vt 05478", "cat": "address-typed", "at": [-73.04198, 44.90901], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "132 Crosby Dr", "cat": "address-street-only", "at": [-73.09651, 44.80204], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "79 Lydias Rdg, Swanton, VT 05478, USA", "cat": "address-google", "at": [-73.07005, 44.85188], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "19 Reynolds Rd, Fairfield", "cat": "address", "at": [-72.96805, 44.8538], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "16 delorme rd fairfax vt 05454", "cat": "address-typed", "at": [-73.00612, 44.6482], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "10 Beverly Ct", "cat": "address-street-only", "at": [-73.0756, 44.8063], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "10 Upper Welden St, Saint Albans City, VT 05478, USA", "cat": "address-google", "at": [-73.084, 44.80624], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "53 First St, Swanton", "cat": "address", "at": [-73.11989, 44.91985], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "196 stagecoach rd berkshire vt 05450", "cat": "address-typed", "at": [-72.7678, 44.93362], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "91 Canada St", "cat": "address-street-only", "at": [-73.11674, 44.92225], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "265 Raven Woodland Dr, Montgomery, VT 05471, USA", "cat": "address-google", "at": [-72.61146, 44.81587], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "130 Fairfield St, Saint Albans City", "cat": "address", "at": [-73.07406, 44.80681], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "115 mcginn dr saint albans town vt 05478", "cat": "address-typed", "at": [-73.14003, 44.81071], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "25 Berkley Ter", "cat": "address-street-only", "at": [-73.07247, 44.80892], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "190 Lahue Rd, Fairfield, VT 05483, USA", "cat": "address-google", "at": [-72.9911, 44.85952], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "7 Linda Ave, Swanton", "cat": "address", "at": [-73.11857, 44.92577], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1 memorial dr richford vt 05476", "cat": "address-typed", "at": [-72.68873, 44.9767], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "27 Huntington St", "cat": "address-street-only", "at": [-73.09971, 44.80961], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "8 Vivian Ln, Saint Albans Town, VT 05478, USA", "cat": "address-google", "at": [-73.0984, 44.80508], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "204 Main St, Montgomery", "cat": "address", "at": [-72.61103, 44.87931], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "67 butler st fairfax vt 05454", "cat": "address-typed", "at": [-73.00331, 44.66644], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "23 Bishop St", "cat": "address-street-only", "at": [-73.07989, 44.81053], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "133 School St, Sheldon, VT 05483, USA", "cat": "address-google", "at": [-72.97405, 44.9017], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "16 Smith St, Saint Albans City", "cat": "address", "at": [-73.07368, 44.81209], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1391 saint pierre rd enosburgh vt 05450", "cat": "address-typed", "at": [-72.8269, 44.86039], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1030 Pleasant View Rd", "cat": "address-street-only", "at": [-72.70619, 44.99975], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "125 Hill West Rd, Montgomery, VT 05470, USA", "cat": "address-google", "at": [-72.64871, 44.89954], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "97 Bank St, Saint Albans City", "cat": "address", "at": [-73.07505, 44.81196], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "57 saint albans rd swanton vt 05488", "cat": "address-typed", "at": [-73.0994, 44.90687], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "317 Dewing Rd", "cat": "address-street-only", "at": [-72.85306, 44.98323], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "3505 Black Falls Rd, Montgomery, VT 05470, USA", "cat": "address-google", "at": [-72.58302, 44.92272], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "31 Indian Head Rd, Fairfax", "cat": "address", "at": [-72.97152, 44.65445], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "3216 morses line rd franklin vt 05457", "cat": "address-typed", "at": [-72.96433, 45.00308], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "2250 Corliss Rd", "cat": "address-street-only", "at": [-72.60695, 45.00161], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "5519 W Berkshire Rd, Berkshire, VT 05450, USA", "cat": "address-google", "at": [-72.81763, 44.98644], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1 Winters Ct, Swanton", "cat": "address", "at": [-73.12066, 44.92717], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "2555 hathaway point rd saint albans town vt 05478", "cat": "address-typed", "at": [-73.17617, 44.7816], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1697 Egypt Rd", "cat": "address-street-only", "at": [-72.84851, 44.81036], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "415 Bingham Shore Rd, Saint Albans Town, VT 05478, USA", "cat": "address-google", "at": [-73.13772, 44.79614], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "100 Samson Rd, Saint Albans Town", "cat": "address", "at": [-73.17556, 44.8304], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "5 ferris st swanton vt 05488", "cat": "address-typed", "at": [-73.11723, 44.91296], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "102 Lower Newton St", "cat": "address-street-only", "at": [-73.08954, 44.82311], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "397 Pudvah Hill Rd, Bakersfield, VT 05450, USA", "cat": "address-google", "at": [-72.80522, 44.82323], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "56 Rhodeside Acres, Georgia", "cat": "address", "at": [-73.17678, 44.70438], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "42 brainerd st saint albans city vt 05478", "cat": "address-typed", "at": [-73.0782, 44.81591], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "39 Leach Rd", "cat": "address-street-only", "at": [-73.04531, 44.68029], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "242 Hardwood Hill Rd, Richford, VT 05476, USA", "cat": "address-google", "at": [-72.6757, 44.96396], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "27 Butler St, Fairfax", "cat": "address", "at": [-73.00448, 44.66584], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "578 perry rd saint albans town vt 05488", "cat": "address-typed", "at": [-73.17244, 44.85129], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "745 Reynolds Rd", "cat": "address-street-only", "at": [-72.97863, 44.84766], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "4 Lake St, Swanton, VT 05488, USA", "cat": "address-google", "at": [-73.12951, 44.9211], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "3624 N Sheldon Rd, Franklin", "cat": "address", "at": [-72.90578, 44.9604], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "478 georgia mountain rd georgia vt 05454", "cat": "address-typed", "at": [-73.07289, 44.67689], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "121 Reynolds Rd", "cat": "address-street-only", "at": [-72.88302, 44.73431], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "430 Chimney Rd, Enosburgh, VT 05450, USA", "cat": "address-google", "at": [-72.7774, 44.84336], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "2384 Duffy Hill Rd, Enosburgh", "cat": "address", "at": [-72.83221, 44.87747], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "2365 main st n bakersfield vt 05450", "cat": "address-typed", "at": [-72.79062, 44.81321], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "27 Lakewood Campground Fifth St", "cat": "address-street-only", "at": [-73.21443, 44.9263], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "1650 Fisher Pond Rd, Saint Albans Town, VT 05478, USA", "cat": "address-google", "at": [-73.05466, 44.82621], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1170 Pond Rd, Fairfield", "cat": "address", "at": [-72.96835, 44.85614], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "559 rushford rd fletcher vt 05464", "cat": "address-typed", "at": [-72.87566, 44.68724], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "768 Vt Route 78", "cat": "address-street-only", "at": [-73.08514, 44.93207], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "529 Missisquoi St, Enosburgh, VT 05450, USA", "cat": "address-google", "at": [-72.79574, 44.90965], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "843 Stonehouse Rd, Enosburgh", "cat": "address", "at": [-72.77957, 44.8972], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "684 mill st sheldon vt 05483", "cat": "address-typed", "at": [-72.97377, 44.90296], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "435 Box St", "cat": "address-street-only", "at": [-73.09414, 44.93553], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "238 State Dr, Swanton, VT 05478, USA", "cat": "address-google", "at": [-73.07179, 44.84837], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "7 Blackberry Hill Rd, Fairfax", "cat": "address", "at": [-73.03237, 44.75057], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "70 champlain st swanton vt 05488", "cat": "address-typed", "at": [-73.2137, 44.9297], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "615 Black Falls Ext", "cat": "address-street-only", "at": [-72.579, 44.91939], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "2925 Kellogg Rd, Saint Albans Town, VT 05488, USA", "cat": "address-google", "at": [-73.10386, 44.84966], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "102 Canada St, Swanton", "cat": "address", "at": [-73.11449, 44.92259], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1059 vt route 78 highgate vt 05459", "cat": "address-typed", "at": [-73.07938, 44.93394], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "15 Driscoll Dr", "cat": "address-street-only", "at": [-73.07119, 44.81073], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "166 Blackberry Hill Rd, Fletcher, VT 05448, USA", "cat": "address-google", "at": [-72.93389, 44.71399], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "172 Pierce Rd, Swanton", "cat": "address", "at": [-73.1748, 44.99205], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "313 montgomery rd berkshire vt 05447", "cat": "address-typed", "at": [-72.70474, 44.93196], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "367 Dewing Rd", "cat": "address-street-only", "at": [-72.85277, 44.98242], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "27 Upper Welden St, Saint Albans City, VT 05478, USA", "cat": "address-google", "at": [-73.08222, 44.8061], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "145 Square Rd, Franklin", "cat": "address", "at": [-72.91922, 44.98299], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "362 berry rd berkshire vt 05476", "cat": "address-typed", "at": [-72.72035, 45.01009], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "61 Johnny Bull Hl", "cat": "address-street-only", "at": [-72.91265, 44.80652], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "3273 Vt Route 78, Highgate, VT 05459, USA", "cat": "address-google", "at": [-73.04164, 44.93979], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "20 Broadway St, Swanton", "cat": "address", "at": [-73.12139, 44.91843], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "79 cameron dr saint albans town vt 05478", "cat": "address-typed", "at": [-73.09551, 44.80333], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "4 Cedar St", "cat": "address-street-only", "at": [-73.09556, 44.81159], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "66 North Ave, Richford, VT 05476, USA", "cat": "address-google", "at": [-72.67262, 44.9996], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "14 Center St, Richford", "cat": "address", "at": [-72.67265, 44.99126], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "26 craftsfield rd fairfax vt 05454", "cat": "address-typed", "at": [-73.04896, 44.72746], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "16 Radharc Dr", "cat": "address-street-only", "at": [-73.11741, 44.73164], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "379 Bryce Blvd, Georgia, VT 05454, USA", "cat": "address-google", "at": [-73.09113, 44.68976], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "414 Maquam Shore Rd, Swanton", "cat": "address", "at": [-73.16774, 44.89166], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "920 talcott rd fairfield vt 05450", "cat": "address-typed", "at": [-72.91492, 44.86376], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "335 Polly Hubbard Rd", "cat": "address-street-only", "at": [-73.12015, 44.74626], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "151 Quarry Ln, Highgate, VT 05488, USA", "cat": "address-google", "at": [-73.08629, 44.96606], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "2 Church Rd, Saint Albans Town", "cat": "address", "at": [-73.13432, 44.80573], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "310 old dock rd highgate vt 05488", "cat": "address-typed", "at": [-73.10509, 44.97847], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "7 Bowles Ln", "cat": "address-street-only", "at": [-73.09691, 44.80792], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "124 School St, Sheldon, VT 05483, USA", "cat": "address-google", "at": [-72.97367, 44.90202], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "2142 Middle Rd, Franklin", "cat": "address", "at": [-72.88493, 44.99746], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "124 sam webb rd fairfax vt 05454", "cat": "address-typed", "at": [-73.02486, 44.69019], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "74 Pattee Hill Rd", "cat": "address-street-only", "at": [-73.12868, 44.73336], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "21 Thorpe Ave, Saint Albans City, VT 05478, USA", "cat": "address-google", "at": [-73.0769, 44.80162], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "3 Butternut Ln, Swanton", "cat": "address", "at": [-73.07085, 44.8992], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "456 main st enosburgh vt 05450", "cat": "address-typed", "at": [-72.80374, 44.90884], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "62 School St", "cat": "address-street-only", "at": [-72.97262, 44.90203], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "110 Main St, Enosburgh, VT 05450, USA", "cat": "address-google", "at": [-72.80633, 44.90421], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "3633 Saint Armand Rd, Highgate", "cat": "address", "at": [-73.0646, 44.98465], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "260 decker rd georgia vt 05468", "cat": "address-typed", "at": [-73.14024, 44.71585], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "499 Simonds Rd", "cat": "address-street-only", "at": [-72.98761, 44.85044], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "14 Spring St, Swanton, VT 05488, USA", "cat": "address-google", "at": [-73.12099, 44.92173], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "39 Brainerd St, Saint Albans City", "cat": "address", "at": [-73.0784, 44.81629], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "79 gibson dr enosburgh vt 05450", "cat": "address-typed", "at": [-72.78879, 44.91347], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1492 Davis Rd", "cat": "address-street-only", "at": [-72.76622, 44.90722], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "582 Vt Route 105, Sheldon, VT 05483, USA", "cat": "address-google", "at": [-73.01067, 44.89044], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "47 Browns River Rd, Fairfax", "cat": "address", "at": [-73.01128, 44.65227], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "7896 maquam shore rd saint albans town vt 05488", "cat": "address-typed", "at": [-73.16148, 44.81378], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "2434 Highgate Rd", "cat": "address-street-only", "at": [-73.07635, 44.86896], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "4 Huntville Rd, Fairfax, VT 05454, USA", "cat": "address-google", "at": [-73.01594, 44.67212], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "36 Pine Haven Estate B, Richford", "cat": "address", "at": [-72.6686, 44.98799], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "24 maquam shore rd swanton vt 05488", "cat": "address-typed", "at": [-73.16167, 44.91833], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "26 Kings Ct", "cat": "address-street-only", "at": [-72.65933, 45.00053], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "743 Jones Rd, Highgate, VT 05457, USA", "cat": "address-google", "at": [-72.93618, 44.94533], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "829 Reynolds Rd, Georgia", "cat": "address", "at": [-73.13218, 44.73884], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "7 beverly ct saint albans city vt 05478", "cat": "address-typed", "at": [-73.07579, 44.80674], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "567 Lower Newton Rd", "cat": "address-street-only", "at": [-73.09028, 44.82416], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "18 Pine St, Swanton, VT 05488, USA", "cat": "address-google", "at": [-73.11548, 44.92053], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "59 Bank St, Saint Albans City", "cat": "address", "at": [-73.07925, 44.81229], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1495 morey rd sheldon vt 05483", "cat": "address-typed", "at": [-73.02798, 44.9132], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "2219 Saint Armand Rd", "cat": "address-street-only", "at": [-73.05213, 44.96731], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "456 Maple Glen Rd, Sheldon, VT 05483, USA", "cat": "address-google", "at": [-72.97361, 44.88646], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "191 Goose Pond Rd, Fairfax", "cat": "address", "at": [-72.97443, 44.65264], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "144 middle rd swanton vt 05488", "cat": "address-typed", "at": [-73.14327, 44.90662], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "30 Guilmette Rd", "cat": "address-street-only", "at": [-72.67354, 44.95864], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "73 Pond Rd, Swanton, VT 05483, USA", "cat": "address-google", "at": [-73.01024, 44.85801], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "961 King Rd, Bakersfield", "cat": "address", "at": [-72.78902, 44.79368], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "8 bayview dr saint albans town vt 05478", "cat": "address-typed", "at": [-73.09509, 44.79006], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "298 Whites Camp Rd", "cat": "address-street-only", "at": [-72.98218, 44.85438], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "13 Parsons Ave, Saint Albans Town, VT 05478, USA", "cat": "address-google", "at": [-73.09175, 44.79416], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "106 Sandy Birch Rd, Georgia", "cat": "address", "at": [-73.12584, 44.69595], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "38 wiggins rd fairfax vt 05454", "cat": "address-typed", "at": [-73.06971, 44.74224], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "2320 Vt Route 105", "cat": "address-street-only", "at": [-72.98569, 44.9046], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "63 Meadow Ln, Highgate, VT 05459, USA", "cat": "address-google", "at": [-73.0305, 44.93861], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "60 Barlow St, Saint Albans City", "cat": "address", "at": [-73.07912, 44.80428], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "68 perch st saint albans town vt 05488", "cat": "address-typed", "at": [-73.17817, 44.87363], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "51 Rice Rd", "cat": "address-street-only", "at": [-73.13583, 44.80532], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "173 Lakewood Dr, Swanton, VT 05488, USA", "cat": "address-google", "at": [-73.22002, 44.95257], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1725 Kinsley Rd, Fletcher", "cat": "address", "at": [-72.85274, 44.71454], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1288 franklin rd highgate vt 05459", "cat": "address-typed", "at": [-72.99394, 44.95709], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "689 Lapland Rd", "cat": "address-street-only", "at": [-72.87596, 44.77182], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "234 Cline Rd, Georgia, VT 05478, USA", "cat": "address-google", "at": [-73.14741, 44.75693], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "195 Bingham Shore Rd, Saint Albans Town", "cat": "address", "at": [-73.13891, 44.79312], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "34 jaquelyn pkwy georgia vt 05468", "cat": "address-typed", "at": [-73.14223, 44.69839], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "2390 Plains Rd", "cat": "address-street-only", "at": [-73.16111, 44.7212], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "20 Thorpe Ave, Saint Albans City, VT 05478, USA", "cat": "address-google", "at": [-73.0773, 44.80201], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "7 Liberty St, Swanton", "cat": "address", "at": [-73.11713, 44.92123], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "423 stevens mills slide rd richford vt 05476", "cat": "address-typed", "at": [-72.59588, 44.9847], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "3750 S Main St", "cat": "address-street-only", "at": [-72.61024, 44.82402], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "43 Dragon Dr, Highgate, VT 05483, USA", "cat": "address-google", "at": [-72.99596, 44.93057], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "32 Ally Dr, Swanton", "cat": "address", "at": [-73.1314, 44.91864], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1163 buck hollow rd fletcher vt 05454", "cat": "address-typed", "at": [-72.99131, 44.74445], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "98 Fairfield Hill Rd", "cat": "address-street-only", "at": [-73.06093, 44.8018], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "5115 Main St, Franklin, VT 05457, USA", "cat": "address-google", "at": [-72.91541, 44.98081], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "28 Brault Park, Swanton", "cat": "address", "at": [-73.11709, 44.92787], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "285 lake st saint albans city vt 05478", "cat": "address-typed", "at": [-73.09697, 44.81156], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "127 S Main St", "cat": "address-street-only", "at": [-73.08561, 44.80505], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "1858 Fairfax Rd, Saint Albans Town, VT 05478, USA", "cat": "address-google", "at": [-73.08041, 44.77963], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "48 Chester A Arthur Rd, Fairfield", "cat": "address", "at": [-72.93926, 44.81097], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "130 saint albans rd swanton vt 05488", "cat": "address-typed", "at": [-73.09396, 44.89522], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "4441 Us Route 7", "cat": "address-street-only", "at": [-73.08713, 44.99164], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "34 Church St, Swanton, VT 05488, USA", "cat": "address-google", "at": [-73.12366, 44.91571], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1 Noyes St, Richford", "cat": "address", "at": [-72.67481, 44.99023], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "228 n main st saint albans city vt 05478", "cat": "address-typed", "at": [-73.082, 44.82071], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "10 Dunning St", "cat": "address-street-only", "at": [-73.11967, 44.9218], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "104 Messenger St, Saint Albans City, VT 05478, USA", "cat": "address-google", "at": [-73.07937, 44.82036], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1359 Hill West Rd, Montgomery", "cat": "address", "at": [-72.64528, 44.8833], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "341 lake shore rd saint albans town vt 05488", "cat": "address-typed", "at": [-73.18317, 44.83619], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "255 Reynolds Rd", "cat": "address-street-only", "at": [-72.88422, 44.73296], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "306 Montcalm Rd, Georgia, VT 05468, USA", "cat": "address-google", "at": [-73.16267, 44.7384], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "116 Decker Rd, Georgia", "cat": "address", "at": [-73.13745, 44.71515], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "3 beverly ct saint albans city vt 05478", "cat": "address-typed", "at": [-73.07628, 44.80691], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "90 Sholan Rd", "cat": "address-street-only", "at": [-73.04788, 44.84572], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "6875 Boston Post Rd, Bakersfield, VT 05450, USA", "cat": "address-google", "at": [-72.77975, 44.82573], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "69 Pearl St, Saint Albans City", "cat": "address", "at": [-73.08809, 44.81459], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "8 upper gilman st saint albans city vt 05478", "cat": "address-typed", "at": [-73.08598, 44.80403], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "117 Emch Rd", "cat": "address-street-only", "at": [-72.59809, 45.00284], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "497 Bouchard Rd, Sheldon, VT 05483, USA", "cat": "address-google", "at": [-72.93756, 44.8925], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "45 Flanagan Dr, Saint Albans Town", "cat": "address", "at": [-73.18766, 44.82907], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "94 middle rd swanton vt 05488", "cat": "address-typed", "at": [-73.13917, 44.91293], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "90 Guilder Ln", "cat": "address-street-only", "at": [-73.10843, 44.68655], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "1005 Lawyer Rd, Bakersfield, VT 05448, USA", "cat": "address-google", "at": [-72.83664, 44.7876], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "870 Vt Route 78, Sheldon", "cat": "address", "at": [-72.95485, 44.91376], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "6 sugarbush rd fairfax vt 05454", "cat": "address-typed", "at": [-73.00683, 44.7195], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "15 Diamond St", "cat": "address-street-only", "at": [-73.08403, 44.80516], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "45 Hance Rd, Swanton, VT 05488, USA", "cat": "address-google", "at": [-73.19459, 44.97679], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "2891 Carter Hill Rd, Highgate", "cat": "address", "at": [-73.10018, 44.96409], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "2100 lower newton rd saint albans town vt 05478", "cat": "address-typed", "at": [-73.10649, 44.84319], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1 Old Homestead Rd", "cat": "address-street-only", "at": [-73.04023, 44.7161], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "3815 W Berkshire Rd, Berkshire, VT 05450, USA", "cat": "address-google", "at": [-72.81587, 44.96406], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "48 Troy St, Richford", "cat": "address", "at": [-72.67293, 44.99197], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "3438 n sheldon rd franklin vt 05457", "cat": "address-typed", "at": [-72.90588, 44.95759], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1812 Colton Rd", "cat": "address-street-only", "at": [-72.82651, 44.93288], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "5701 W Berkshire Rd, Berkshire, VT 05450, USA", "cat": "address-google", "at": [-72.81456, 44.98871], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1751 Berry Rd, Richford", "cat": "address", "at": [-72.69636, 45.00625], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "8 home st richford vt 05476", "cat": "address-typed", "at": [-72.67189, 44.9873], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "450 Main St", "cat": "address-street-only", "at": [-72.96459, 44.64827], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "23 Messenger St, Saint Albans City, VT 05478, USA", "cat": "address-google", "at": [-73.07983, 44.81515], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "127 Dubois Dr, Highgate", "cat": "address", "at": [-73.07517, 44.93575], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "71 church rd saint albans town vt 05478", "cat": "address-typed", "at": [-73.12874, 44.80879], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "508 Lakewood Dr", "cat": "address-street-only", "at": [-73.22454, 44.93427], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "221 Hennessey Rd, Bakersfield, VT 05450, USA", "cat": "address-google", "at": [-72.79834, 44.83424], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "999 Mayotte Rd, Fletcher", "cat": "address", "at": [-72.93471, 44.71941], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1640 main st sheldon vt 05483", "cat": "address-typed", "at": [-72.94677, 44.88064], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "52 Second St", "cat": "address-street-only", "at": [-72.81438, 44.90825], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "126 Radharc Dr, Georgia, VT 05478, USA", "cat": "address-google", "at": [-73.11888, 44.73022], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "261 Tabor Rd, Swanton", "cat": "address", "at": [-73.20754, 44.93852], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "96 lakewood campground main st swanton vt 05488", "cat": "address-typed", "at": [-73.2141, 44.92968], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "4 Anna Dr", "cat": "address-street-only", "at": [-73.15083, 44.92188], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "1748 N Main St, Montgomery, VT 05470, USA", "cat": "address-google", "at": [-72.6349, 44.90062], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1717 Duffy Hill Rd, Enosburgh", "cat": "address", "at": [-72.82401, 44.88435], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "2455 plains rd georgia vt 05468", "cat": "address-typed", "at": [-73.16258, 44.7208], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "39 Camp Rd", "cat": "address-street-only", "at": [-72.85746, 44.98643], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "1407 Fairfax Rd, Saint Albans Town, VT 05478, USA", "cat": "address-google", "at": [-73.07587, 44.78552], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1319 Us Route 7, Highgate", "cat": "address", "at": [-73.11355, 44.9519], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "44 buck hollow rd fairfax vt 05454", "cat": "address-typed", "at": [-73.01725, 44.67636], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "108 Main St", "cat": "address-street-only", "at": [-72.67362, 44.99444], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "2501 Highgate Rd, Swanton, VT 05478, USA", "cat": "address-google", "at": [-73.07454, 44.8587], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "102 Saint Albans Rd, Swanton", "cat": "address", "at": [-73.09647, 44.89987], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "2665 oakland station rd georgia vt 05478", "cat": "address-typed", "at": [-73.0849, 44.74882], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "11 Brown Ave", "cat": "address-street-only", "at": [-73.07655, 44.80912], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "3008 Carter Hill Rd, Highgate, VT 05488, USA", "cat": "address-google", "at": [-73.10063, 44.96618], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "108 Saint Albans Rd, Swanton", "cat": "address", "at": [-73.09537, 44.8982], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "118 barrywilde rd fairfield vt 05448", "cat": "address-typed", "at": [-72.90562, 44.76494], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "107 Messenger St", "cat": "address-street-only", "at": [-73.0786, 44.82091], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "179 Eastern Ave, Richford, VT 05476, USA", "cat": "address-google", "at": [-72.66658, 44.99394], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "421 Patton Shore Rd, Franklin", "cat": "address", "at": [-72.87578, 44.98409], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "688 browns corner rd franklin vt 05457", "cat": "address-typed", "at": [-72.9392, 44.97745], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "3 Lakeview Ter", "cat": "address-street-only", "at": [-73.08006, 44.82378], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "64 Scott Rd, Fletcher, VT 05464, USA", "cat": "address-google", "at": [-72.88458, 44.72408], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "316 Green Mountain Rd, Montgomery", "cat": "address", "at": [-72.63679, 44.90794], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "312 s main st richford vt 05476", "cat": "address-typed", "at": [-72.67767, 44.98842], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "11 Lavoie Ave", "cat": "address-street-only", "at": [-73.11704, 44.92761], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "26 Ceres Cir, Swanton, VT 05478, USA", "cat": "address-google", "at": [-73.06993, 44.86325], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "3544 Saint Armand Rd, Highgate", "cat": "address", "at": [-73.06191, 44.98406], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "93 grand ave swanton vt 05488", "cat": "address-typed", "at": [-73.11685, 44.91469], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "156 Heritage Dr", "cat": "address-street-only", "at": [-73.11378, 44.68527], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "395 Fairfield Rd, Bakersfield, VT 05448, USA", "cat": "address-google", "at": [-72.80848, 44.77995], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "218 Pudvah Hill Rd, Bakersfield", "cat": "address", "at": [-72.80399, 44.82534], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "123 high st saint albans city vt 05478", "cat": "address-typed", "at": [-73.07684, 44.81744], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "305 Lake St", "cat": "address-street-only", "at": [-73.09918, 44.81174], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "58 Bishop St, Saint Albans City, VT 05478, USA", "cat": "address-google", "at": [-73.07662, 44.80986], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "150 The Hill Rd, Fletcher", "cat": "address", "at": [-72.90471, 44.65978], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1573 lost nation rd berkshire vt 05450", "cat": "address-typed", "at": [-72.73265, 44.99746], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "2271 North Rd", "cat": "address-street-only", "at": [-72.94233, 44.83295], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "16 Overlook Rd, Fairfax, VT 05454, USA", "cat": "address-google", "at": [-72.98637, 44.65012], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1525 Fairfax Rd, Saint Albans Town", "cat": "address", "at": [-73.07643, 44.7838], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "17 twin ct saint albans town vt 05478", "cat": "address-typed", "at": [-73.08665, 44.79742], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1002 Fortin Rd", "cat": "address-street-only", "at": [-73.0834, 44.97356], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "61 Amidon Rd, Montgomery, VT 05471, USA", "cat": "address-google", "at": [-72.56361, 44.88069], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "2981 Main St, Fairfax", "cat": "address", "at": [-73.08175, 44.76849], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "5054 enosburg mountain rd montgomery vt 05450", "cat": "address-typed", "at": [-72.66094, 44.8646], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "90 Lincoln Ave", "cat": "address-street-only", "at": [-73.08159, 44.80683], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "333 Seven Saplings Ln, Richford, VT 05476, USA", "cat": "address-google", "at": [-72.65584, 44.94235], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1380 Chester A Arthur Rd, Fairfield", "cat": "address", "at": [-72.91581, 44.81983], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "21 demar rd montgomery vt 05471", "cat": "address-typed", "at": [-72.60164, 44.87773], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "25 Homestead Acres Park", "cat": "address-street-only", "at": [-73.06135, 44.85593], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "21 Foundry St, Swanton, VT 05488, USA", "cat": "address-google", "at": [-73.12609, 44.92276], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "221 Main St, Enosburgh", "cat": "address", "at": [-72.80661, 44.9058], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "139 gricebrook rd saint albans town vt 05478", "cat": "address-typed", "at": [-73.07891, 44.79983], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "21 Cedar Ln", "cat": "address-street-only", "at": [-72.85521, 44.98042], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "2232 Main St, Fairfax, VT 05454, USA", "cat": "address-google", "at": [-73.04753, 44.7329], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "77 Crosby Dr, Saint Albans Town", "cat": "address", "at": [-73.09661, 44.80285], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "15 beverly ct saint albans city vt 05478", "cat": "address-typed", "at": [-73.07482, 44.80647], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "15 Jones Ct", "cat": "address-street-only", "at": [-73.11538, 44.92884], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "188 Hammond Shore Rd, Franklin, VT 05457, USA", "cat": "address-google", "at": [-72.85535, 44.98025], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "8 Summit View St, Fairfax", "cat": "address", "at": [-73.01828, 44.67262], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "140 penny ln highgate vt 05488", "cat": "address-typed", "at": [-73.1219, 44.93457], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "10 Ferris St", "cat": "address-street-only", "at": [-73.11654, 44.9124], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "595 Mill St, Sheldon, VT 05483, USA", "cat": "address-google", "at": [-72.97459, 44.90426], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "70 Red Barn Hill Rd, Georgia", "cat": "address", "at": [-73.11304, 44.6838], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "2011 east sheldon rd sheldon vt 05450", "cat": "address-typed", "at": [-72.89493, 44.89976], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "6942 Vt Route 36", "cat": "address-street-only", "at": [-72.89972, 44.80528], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "21 Middle Rd, Swanton, VT 05488, USA", "cat": "address-google", "at": [-73.13246, 44.92034], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "64 Diggers Ln, Richford", "cat": "address", "at": [-72.66861, 45.00273], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1038 regan rd montgomery vt 05471", "cat": "address-typed", "at": [-72.60294, 44.86545], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "14 Sunset Mdws", "cat": "address-street-only", "at": [-73.08641, 44.82187], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "44 Russell Rd, Swanton, VT 05478, USA", "cat": "address-google", "at": [-73.0314, 44.88087], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "45 Crystal Rd, Fairfax", "cat": "address", "at": [-73.00002, 44.65065], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "4925 state park rd franklin vt 05450", "cat": "address-typed", "at": [-72.8453, 44.9786], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin"}
+{"q": "1514 Skunk Hollow Rd", "cat": "address-street-only", "at": [-72.79373, 45.00814], "km": 0.3, "src": "openaddresses-vt", "county": "Franklin", "top": 5}
+{"q": "05674", "cat": "zip", "at": [-72.87403, 44.11253], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05439", "cat": "zip", "at": [-73.16522, 44.49565], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05077", "cat": "zip", "at": [-72.45941, 43.90876], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05149", "cat": "zip", "at": [-72.69927, 43.40194], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05070", "cat": "zip", "at": [-72.34329, 43.8516], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05494", "cat": "zip", "at": [-73.01599, 44.60332], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05744", "cat": "zip", "at": [-73.08046, 43.69401], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05068", "cat": "zip", "at": [-72.5481, 43.7808], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05669", "cat": "zip", "at": [-72.75562, 44.05329], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05857", "cat": "zip", "at": [-72.3127, 44.92891], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05907", "cat": "zip", "at": [-71.82734, 44.95473], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05862", "cat": "zip", "at": [-72.21612, 44.31818], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05473", "cat": "zip", "at": [-73.19471, 44.24184], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05053", "cat": "zip", "at": [-72.48491, 43.71366], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05872", "cat": "zip", "at": [-72.02504, 44.8706], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05492", "cat": "zip", "at": [-72.76232, 44.73792], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05649", "cat": "zip", "at": [-72.37059, 44.13893], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05150", "cat": "zip", "at": [-72.52908, 43.33715], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05340", "cat": "zip", "at": [-72.97279, 43.16887], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05101", "cat": "zip", "at": [-72.48561, 43.1615], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05487", "cat": "zip", "at": [-72.99337, 44.21033], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05359", "cat": "zip", "at": [-72.7248, 43.15071], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05260", "cat": "zip", "at": [-73.26265, 42.81162], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05067", "cat": "zip", "at": [-72.54007, 43.68464], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05362", "cat": "zip", "at": [-72.66042, 42.93522], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05450", "cat": "zip", "at": [-72.79572, 44.89428], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05055", "cat": "zip", "at": [-72.32401, 43.77763], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05485", "cat": "zip", "at": [-72.97568, 44.90405], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05405", "cat": "zip", "at": [-73.19637, 44.47414], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05350", "cat": "zip", "at": [-72.97264, 42.79094], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05361", "cat": "zip", "at": [-72.87783, 42.78725], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05454", "cat": "zip", "at": [-73.02888, 44.71029], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05746", "cat": "zip", "at": [-72.79008, 43.71892], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05031", "cat": "zip", "at": [-72.58054, 43.72112], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05158", "cat": "zip", "at": [-72.47347, 43.109], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05841", "cat": "zip", "at": [-72.28929, 44.61779], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05443", "cat": "zip", "at": [-73.03982, 44.13955], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05681", "cat": "zip", "at": [-72.37913, 44.45808], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05766", "cat": "zip", "at": [-72.99677, 43.98494], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "05739", "cat": "zip", "at": [-73.02874, 43.34494], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "Winooski", "cat": "town-bare", "at": [-73.18486, 44.49559], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Winooski, VT", "cat": "town", "at": [-73.18486, 44.49559], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "South Burlington", "cat": "town-bare", "at": [-73.1811, 44.43657], "km": 3.68, "src": "census-place-gazetteer", "top": 5}
+{"q": "South Burlington, VT", "cat": "town", "at": [-73.1811, 44.43657], "km": 3.68, "src": "census-place-gazetteer"}
+{"q": "Wells River", "cat": "town-bare", "at": [-72.06798, 44.15648], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Wells River, VT", "cat": "town", "at": [-72.06798, 44.15648], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "North Troy", "cat": "town-bare", "at": [-72.40351, 44.99633], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "North Troy, VT", "cat": "town", "at": [-72.40351, 44.99633], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Newport", "cat": "town-bare", "at": [-72.21116, 44.93687], "km": 2.2, "src": "census-place-gazetteer", "top": 5}
+{"q": "Newport, VT", "cat": "town", "at": [-72.21116, 44.93687], "km": 2.2, "src": "census-place-gazetteer"}
+{"q": "West Burke", "cat": "town-bare", "at": [-71.9793, 44.64383], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "West Burke, VT", "cat": "town", "at": [-71.9793, 44.64383], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Swanton", "cat": "town-bare", "at": [-73.11935, 44.92454], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Swanton, VT", "cat": "town", "at": [-73.11935, 44.92454], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Orleans", "cat": "town-bare", "at": [-72.1995, 44.80877], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Orleans, VT", "cat": "town", "at": [-72.1995, 44.80877], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Newbury", "cat": "town-bare", "at": [-72.05772, 44.08083], "km": 2.02, "src": "census-place-gazetteer", "top": 5}
+{"q": "Newbury, VT", "cat": "town", "at": [-72.05772, 44.08083], "km": 2.02, "src": "census-place-gazetteer"}
+{"q": "Jacksonville", "cat": "town-bare", "at": [-72.81556, 42.79403], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Jacksonville, VT", "cat": "town", "at": [-72.81556, 42.79403], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Ludlow", "cat": "town-bare", "at": [-72.69921, 43.40186], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Ludlow, VT", "cat": "town", "at": [-72.69921, 43.40186], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Albany", "cat": "town-bare", "at": [-72.38176, 44.72993], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Albany, VT", "cat": "town", "at": [-72.38176, 44.72993], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Essex Junction", "cat": "town-bare", "at": [-73.11412, 44.49029], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Essex Junction, VT", "cat": "town", "at": [-73.11412, 44.49029], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Johnson", "cat": "town-bare", "at": [-72.6787, 44.63697], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Johnson, VT", "cat": "town", "at": [-72.6787, 44.63697], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hyde Park", "cat": "town-bare", "at": [-72.60836, 44.59908], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hyde Park, VT", "cat": "town", "at": [-72.60836, 44.59908], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Barton", "cat": "town-bare", "at": [-72.17855, 44.74797], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Barton, VT", "cat": "town", "at": [-72.17855, 44.74797], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Vergennes", "cat": "town-bare", "at": [-73.25532, 44.16766], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Vergennes, VT", "cat": "town", "at": [-73.25532, 44.16766], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Cambridge", "cat": "town-bare", "at": [-72.88141, 44.63731], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cambridge, VT", "cat": "town", "at": [-72.88141, 44.63731], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Manchester", "cat": "town-bare", "at": [-73.0671, 43.16004], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Manchester, VT", "cat": "town", "at": [-73.0671, 43.16004], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Rutland", "cat": "town-bare", "at": [-72.97779, 43.60967], "km": 2.5, "src": "census-place-gazetteer", "top": 5}
+{"q": "Rutland, VT", "cat": "town", "at": [-72.97779, 43.60967], "km": 2.5, "src": "census-place-gazetteer"}
+{"q": "Bellows Falls", "cat": "town-bare", "at": [-72.4591, 43.13456], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bellows Falls, VT", "cat": "town", "at": [-72.4591, 43.13456], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Old Bennington", "cat": "town-bare", "at": [-73.2143, 42.88486], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Old Bennington, VT", "cat": "town", "at": [-73.2143, 42.88486], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Poultney", "cat": "town-bare", "at": [-73.23597, 43.51781], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Poultney, VT", "cat": "town", "at": [-73.23597, 43.51781], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Jericho", "cat": "town-bare", "at": [-72.99029, 44.50268], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Jericho, VT", "cat": "town", "at": [-72.99029, 44.50268], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Saxtons River", "cat": "town-bare", "at": [-72.51114, 43.13937], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Saxtons River, VT", "cat": "town", "at": [-72.51114, 43.13937], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Newfane", "cat": "town-bare", "at": [-72.65589, 42.98741], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Newfane, VT", "cat": "town", "at": [-72.65589, 42.98741], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Westminster", "cat": "town-bare", "at": [-72.45431, 43.07854], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Westminster, VT", "cat": "town", "at": [-72.45431, 43.07854], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Derby Center", "cat": "town-bare", "at": [-72.13621, 44.95456], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Derby Center, VT", "cat": "town", "at": [-72.13621, 44.95456], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "St. Albans", "cat": "town-bare", "at": [-73.08446, 44.81154], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "St. Albans, VT", "cat": "town", "at": [-73.08446, 44.81154], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "North Bennington", "cat": "town-bare", "at": [-73.24093, 42.92055], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "North Bennington, VT", "cat": "town", "at": [-73.24093, 42.92055], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Derby Line", "cat": "town-bare", "at": [-72.10728, 44.99873], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Derby Line, VT", "cat": "town", "at": [-72.10728, 44.99873], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Jeffersonville", "cat": "town-bare", "at": [-72.8261, 44.64659], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Jeffersonville, VT", "cat": "town", "at": [-72.8261, 44.64659], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Morrisville", "cat": "town-bare", "at": [-72.58997, 44.55723], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Morrisville, VT", "cat": "town", "at": [-72.58997, 44.55723], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Marshfield", "cat": "town-bare", "at": [-72.34973, 44.35336], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Marshfield, VT", "cat": "town", "at": [-72.34973, 44.35336], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Burlington", "cat": "town-bare", "at": [-73.23888, 44.49193], "km": 2.91, "src": "census-place-gazetteer", "top": 5}
+{"q": "Burlington, VT", "cat": "town", "at": [-73.23888, 44.49193], "km": 2.91, "src": "census-place-gazetteer"}
+{"q": "Woodstock", "cat": "town-bare", "at": [-72.513, 43.62344], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Woodstock, VT", "cat": "town", "at": [-72.513, 43.62344], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Barre", "cat": "town-bare", "at": [-72.50798, 44.19909], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Barre, VT", "cat": "town", "at": [-72.50798, 44.19909], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Montpelier", "cat": "town-bare", "at": [-72.57152, 44.26645], "km": 2.88, "src": "census-place-gazetteer", "top": 5}
+{"q": "Montpelier, VT", "cat": "town", "at": [-72.57152, 44.26645], "km": 2.88, "src": "census-place-gazetteer"}
+{"q": "Enosburg Falls", "cat": "town-bare", "at": [-72.80149, 44.90847], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Enosburg Falls, VT", "cat": "town", "at": [-72.80149, 44.90847], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Alburgh", "cat": "town-bare", "at": [-73.30257, 44.97673], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Alburgh, VT", "cat": "town", "at": [-73.30257, 44.97673], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hardwick", "cat": "cdp-bare", "at": [-72.36445, 44.49696], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hardwick, VT", "cat": "cdp", "at": [-72.36445, 44.49696], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "East Burke", "cat": "cdp-bare", "at": [-71.94097, 44.58766], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "East Burke, VT", "cat": "cdp", "at": [-71.94097, 44.58766], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Huntington Center", "cat": "cdp-bare", "at": [-72.96916, 44.28904], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Huntington Center, VT", "cat": "cdp", "at": [-72.96916, 44.28904], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Richford", "cat": "cdp-bare", "at": [-72.66944, 44.99401], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Richford, VT", "cat": "cdp", "at": [-72.66944, 44.99401], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Benson", "cat": "cdp-bare", "at": [-73.30298, 43.71006], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Benson, VT", "cat": "cdp", "at": [-73.30298, 43.71006], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Wells", "cat": "cdp-bare", "at": [-73.21228, 43.41868], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Wells, VT", "cat": "cdp", "at": [-73.21228, 43.41868], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lincoln", "cat": "cdp-bare", "at": [-72.99377, 44.10271], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lincoln, VT", "cat": "cdp", "at": [-72.99377, 44.10271], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Townshend", "cat": "cdp-bare", "at": [-72.67037, 43.04946], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Townshend, VT", "cat": "cdp", "at": [-72.67037, 43.04946], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Brattleboro", "cat": "cdp-bare", "at": [-72.55922, 42.86162], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Brattleboro, VT", "cat": "cdp", "at": [-72.55922, 42.86162], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Cabot", "cat": "cdp-bare", "at": [-72.31669, 44.40678], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Cabot, VT", "cat": "cdp", "at": [-72.31669, 44.40678], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Coventry", "cat": "cdp-bare", "at": [-72.27004, 44.86494], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Coventry, VT", "cat": "cdp", "at": [-72.27004, 44.86494], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Whitingham", "cat": "cdp-bare", "at": [-72.88335, 42.78919], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Whitingham, VT", "cat": "cdp", "at": [-72.88335, 42.78919], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Sutton", "cat": "cdp-bare", "at": [-72.03153, 44.63009], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Sutton, VT", "cat": "cdp", "at": [-72.03153, 44.63009], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hartford Village", "cat": "cdp-bare", "at": [-72.33774, 43.66674], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hartford Village, VT", "cat": "cdp", "at": [-72.33774, 43.66674], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "West Pawlet", "cat": "cdp-bare", "at": [-73.24757, 43.35437], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "West Pawlet, VT", "cat": "cdp", "at": [-73.24757, 43.35437], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Troy", "cat": "cdp-bare", "at": [-72.40164, 44.9111], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Troy, VT", "cat": "cdp", "at": [-72.40164, 44.9111], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Grafton", "cat": "cdp-bare", "at": [-72.60853, 43.17074], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Grafton, VT", "cat": "cdp", "at": [-72.60853, 43.17074], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Concord", "cat": "cdp-bare", "at": [-71.8864, 44.4356], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Concord, VT", "cat": "cdp", "at": [-71.8864, 44.4356], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Bakersfield", "cat": "cdp-bare", "at": [-72.80328, 44.78202], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bakersfield, VT", "cat": "cdp", "at": [-72.80328, 44.78202], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Gilman", "cat": "cdp-bare", "at": [-71.71228, 44.41398], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Gilman, VT", "cat": "cdp", "at": [-71.71228, 44.41398], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "St. George", "cat": "cdp-bare", "at": [-73.13156, 44.37974], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "St. George, VT", "cat": "cdp", "at": [-73.13156, 44.37974], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hanksville", "cat": "cdp-bare", "at": [-72.96089, 44.25337], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hanksville, VT", "cat": "cdp", "at": [-72.96089, 44.25337], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Fairlee", "cat": "cdp-bare", "at": [-72.15914, 43.89382], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Fairlee, VT", "cat": "cdp", "at": [-72.15914, 43.89382], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Barnet", "cat": "cdp-bare", "at": [-72.04983, 44.29548], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Barnet, VT", "cat": "cdp", "at": [-72.04983, 44.29548], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Stowe", "cat": "cdp-bare", "at": [-72.68377, 44.46724], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Stowe, VT", "cat": "cdp", "at": [-72.68377, 44.46724], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Peacham", "cat": "cdp-bare", "at": [-72.17245, 44.32958], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Peacham, VT", "cat": "cdp", "at": [-72.17245, 44.32958], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Springfield", "cat": "cdp-bare", "at": [-72.48187, 43.29664], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Springfield, VT", "cat": "cdp", "at": [-72.48187, 43.29664], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Milton", "cat": "cdp-bare", "at": [-73.12244, 44.63038], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Milton, VT", "cat": "cdp", "at": [-73.12244, 44.63038], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Groton", "cat": "cdp-bare", "at": [-72.2011, 44.21892], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Groton, VT", "cat": "cdp", "at": [-72.2011, 44.21892], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Castleton Four Corners", "cat": "cdp-bare", "at": [-73.21057, 43.61196], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Castleton Four Corners, VT", "cat": "cdp", "at": [-73.21057, 43.61196], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Plainfield", "cat": "cdp-bare", "at": [-72.43182, 44.28096], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Plainfield, VT", "cat": "cdp", "at": [-72.43182, 44.28096], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Chelsea", "cat": "cdp-bare", "at": [-72.45121, 43.99174], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Chelsea, VT", "cat": "cdp", "at": [-72.45121, 43.99174], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Proctor", "cat": "cdp-bare", "at": [-73.04534, 43.67639], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Proctor, VT", "cat": "cdp", "at": [-73.04534, 43.67639], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "North Hartland", "cat": "cdp-bare", "at": [-72.35972, 43.59699], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "North Hartland, VT", "cat": "cdp", "at": [-72.35972, 43.59699], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Hartland", "cat": "cdp-bare", "at": [-72.40115, 43.54264], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hartland, VT", "cat": "cdp", "at": [-72.40115, 43.54264], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Wolcott", "cat": "cdp-bare", "at": [-72.47007, 44.55181], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Wolcott, VT", "cat": "cdp", "at": [-72.47007, 44.55181], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Irasburg", "cat": "cdp-bare", "at": [-72.29057, 44.80077], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Irasburg, VT", "cat": "cdp", "at": [-72.29057, 44.80077], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Sheffield", "cat": "cdp-bare", "at": [-72.11518, 44.59609], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Sheffield, VT", "cat": "cdp", "at": [-72.11518, 44.59609], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Northfield", "cat": "cdp-bare", "at": [-72.6571, 44.14652], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Northfield, VT", "cat": "cdp", "at": [-72.6571, 44.14652], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Bradford", "cat": "cdp-bare", "at": [-72.12446, 43.99593], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bradford, VT", "cat": "cdp", "at": [-72.12446, 43.99593], "km": 2.0, "src": "census-place-gazetteer"}

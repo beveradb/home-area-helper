@@ -121,6 +121,46 @@ def osm_extract(name: str) -> Source:
     )
 
 
+def state_boundaries(same_day_as: Path) -> Path | None:
+    """Every state's boundary, whole, from all the Geofabrik US extracts in the cache that were cut
+    on the same day as ``same_day_as`` (a state's own extract): one small file (3 MB for all 49).
+
+    A state's extract does not always hold its own boundary complete (Georgia's and Wyoming's
+    don't, 2026-12-07: some of the ways along their lines are only in a neighbour's extract), so a
+    region built from a state and the neighbours its margin reaches could not say that Valdosta is
+    in Georgia unless Georgia's other neighbours were merged in too. With every state's extract in
+    the cache this file has all of them; with only a few, as many as those can complete."""
+    import shutil
+    import subprocess
+
+    from ..roads.extract import snapshot
+
+    if shutil.which("osmium") is None:
+        return None
+    day = snapshot(same_day_as)
+    if not day:
+        return None  # not a dated Geofabrik extract (a development file)
+    extracts = sorted(p for p in (cache_dir() / "us").glob("*-latest.osm.pbf") if snapshot(p) == day)
+    dest = cache_dir() / "us/us-state-boundaries.osm.pbf"
+    if dest.exists() and dest.stat().st_size > 0 and all(dest.stat().st_mtime >= p.stat().st_mtime for p in extracts):
+        return dest
+    import tempfile
+
+    # its own folder: two states building at once may both find the file missing
+    parts = Path(tempfile.mkdtemp(prefix="us-state-boundaries.", dir=dest.parent))
+    try:
+        for p in extracts:
+            subprocess.run(["osmium", "tags-filter", "--overwrite", "-o", str(parts / p.name), str(p), "r/admin_level=4"],
+                           check=True, capture_output=True)
+        tmp = parts / "all.tmp.osm.pbf"
+        subprocess.run(["osmium", "merge", "--overwrite", "-o", str(tmp), *(str(parts / p.name) for p in extracts)],
+                       check=True, capture_output=True)
+        tmp.replace(dest)
+    finally:
+        shutil.rmtree(parts, ignore_errors=True)
+    return dest
+
+
 @dataclass
 class UsState:
     id: str  # "us-nc"
@@ -197,6 +237,10 @@ class UsState:
         if dest.exists() and dest.stat().st_size > 0:
             return dest  # like every cached source: delete it to rebuild from fresh extracts
         pbfs = [fetch(s) for s in self.osm_extracts]
+        # every state's boundary whole, so a town over the line knows its state ("Valdosta, GA")
+        whole = state_boundaries(pbfs[0])
+        if whole is not None:
+            pbfs.append(whole)
         if self.clip is None:
             return merge_and_clip(pbfs, self.bbox, dest)
         ring = self.clip.write(cache_dir() / f"us/{self.id}-area.geojson")

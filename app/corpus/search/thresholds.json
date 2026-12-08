@@ -117,6 +117,78 @@
     "village-bare": 0.96,
     "postcode": 0.98
   },
+  "us-vt": {
+    "all": 0.93,
+    "address-google": 0.92,
+    "address": 0.9,
+    "address-typed": 0.92,
+    "address-street-only": 0.96,
+    "zip": 0.98,
+    "town-bare": 0.98,
+    "town": 0.95,
+    "cdp-bare": 0.9,
+    "cdp": 0.9
+  },
+  "us-de": {
+    "all": 0.86,
+    "address-google": 0.84,
+    "address": 0.84,
+    "address-typed": 0.8,
+    "address-street-only": 0.91,
+    "zip": 0.98,
+    "town-bare": 0.94,
+    "town": 0.9,
+    "cdp-bare": 0.88,
+    "cdp": 0.78
+  },
+  "us-fl": {
+    "all": 0.86,
+    "address-google": 0.87,
+    "address": 0.82,
+    "address-typed": 0.88,
+    "address-street-only": 0.86,
+    "zip": 0.98,
+    "town-bare": 0.91,
+    "town": 0.83,
+    "cdp-bare": 0.83,
+    "cdp": 0.73
+  },
+  "us-pa": {
+    "all": 0.69,
+    "address-google": 0.66,
+    "address": 0.67,
+    "address-typed": 0.65,
+    "address-street-only": 0.46,
+    "zip": 0.98,
+    "town-bare": 0.96,
+    "town": 0.94,
+    "cdp-bare": 0.93,
+    "cdp": 0.75
+  },
+  "us-ct": {
+    "all": 0.89,
+    "address-google": 0.94,
+    "address": 0.92,
+    "address-typed": 0.88,
+    "address-street-only": 0.88,
+    "zip": 0.98,
+    "town-bare": 0.98,
+    "town": 0.82,
+    "cdp-bare": 0.83,
+    "cdp": 0.73
+  },
+  "us-co": {
+    "all": 0.64,
+    "address-google": 0.54,
+    "address": 0.54,
+    "address-typed": 0.5,
+    "address-street-only": 0.48,
+    "zip": 0.98,
+    "town-bare": 0.96,
+    "town": 0.9,
+    "cdp-bare": 0.9,
+    "cdp": 0.78
+  },
   "isl": {
     "all": 0.77,
     "address-full": 0.7,

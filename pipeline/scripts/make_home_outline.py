@@ -16,10 +16,16 @@ From the Census cartographic boundary file of the states (1:500,000). Run from p
                                                          # (on stderr) how much they overlap
     uv run python scripts/make_home_outline.py 45        # one state, coarse all the way round
 
-When a neighbouring state becomes a region, run it again with every region's state and replace
-them all.
+Since 2026-12-08 the app holds every state's outline (the lower 48 and DC), drawn together so
+each keeps close to all its neighbours' lines, in `app/src/data/us-home-outlines.json`:
 
-Paste the output into `REGIONS` in `app/src/config.ts`.
+    uv run python scripts/make_home_outline.py --fine 0.015 --max-vertices 110 \
+        --json ../app/src/data/us-home-outlines.json 01 04 05 06 08 09 10 11 12 13 16 17 18 19 20 21 22 \
+        23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 44 45 46 47 48 49 50 51 53 54 55 56
+
+(`--fine`: degrees the line may stray along a shared state line; `--max-vertices`: corners a
+state may have. With a neighbour on every side the defaults, made for two or three states,
+don't fit.) Without `--json` it prints TypeScript arrays to paste.
 """
 
 from __future__ import annotations
@@ -30,6 +36,8 @@ import subprocess
 import sys
 
 from shapely.geometry import Polygon, shape
+
+sys.path.insert(0, ".")
 from shapely.ops import unary_union
 
 from hah.sources import Source, cache_dir, fetch
@@ -94,6 +102,12 @@ def outline(fips: str, all_states: dict[str, object], neighbours: list[str]) -> 
         coarse = generous.buffer(tolerance + FINE * 0.5).simplify(tolerance, preserve_topology=True).difference(near)
         # (a metre's buffer closes the hairline gaps the cut along `near` leaves between the two)
         ring = unary_union([coarse, fine]).buffer(1e-5)
+        # a scrap of the state over the water from the rest (Delaware's on the New Jersey shore):
+        # joined by the smallest closing that does
+        for r in (0.005, 0.01, 0.02, 0.05):
+            if ring.geom_type == "Polygon":
+                break
+            ring = unary_union([coarse, fine]).buffer(r).buffer(-r * 0.99)
         if ring.geom_type != "Polygon":
             raise RuntimeError(f"the outline of {fips} is in {len(ring.geoms)} pieces at tolerance {tolerance}")
         if tolerance > 0.5:
@@ -112,10 +126,25 @@ def km2(geom, lat: float) -> float:
 
 
 def main(argv: list[str]) -> None:
+    global FINE, MAX_VERTICES
     if not argv:
         raise SystemExit(__doc__)
+    # options, for drawing every state at once: each has neighbours all the way round, so the
+    # line is fine everywhere and needs more corners than a state with a region on one side
+    save = None
+    while argv and argv[0].startswith("--"):
+        flag, value, argv = argv[0], argv[1], argv[2:]
+        if flag == "--fine":
+            FINE = float(value)
+        elif flag == "--max-vertices":
+            MAX_VERTICES = int(value)
+        elif flag == "--json":
+            save = value
+        else:
+            raise SystemExit(f"unknown option {flag}")
     all_states = states()
     rings = {}
+    saved: dict[str, list[list[float]]] = {}
     for fips in argv:
         ring = outline(fips, all_states, [k for k in argv if k != fips])
         # 4 decimals, rounded away from the middle so rounding can't cut a corner off the state
@@ -131,8 +160,19 @@ def main(argv: list[str]) -> None:
         missed = km2(state.difference(rounded), lat)
         print(f"// FIPS {fips}: {len(coords)} vertices; {km2(rounded, lat):,.0f} km² around a state of {km2(state, lat):,.0f} km²; "
               f"{missed:.1f} km² of the state outside", file=sys.stderr)
+        saved[fips] = coords
+        if save:
+            continue
         rows = [coords[i:i + 6] for i in range(0, len(coords), 6)]
         print("[\n" + "\n".join("  " + " ".join(f"[{x}, {y}]," for x, y in row) for row in rows) + "\n]")
+    if save:
+        from scripts.make_us_state import STATES as BY_CODE
+
+        code = {v[1]: k for k, v in BY_CODE.items()}
+        lines = [f' "{code[f]}": {json.dumps(saved[f], separators=(",", ":"))}' for f in sorted(saved, key=lambda f: code[f])]
+        with open(save, "w") as out:
+            out.write("{\n" + ",\n".join(lines) + "\n}\n")
+        print(f"// {save}: {len(saved)} states, {sum(len(c) for c in saved.values())} vertices", file=sys.stderr)
     keys = list(rings)
     for i, a in enumerate(keys):
         for b in keys[i + 1:]:

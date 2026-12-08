@@ -85,7 +85,7 @@ export function PlaceSearch({ label, value, placed, onPick, role, onFocus, hint,
       const results = await geocoder.search(q, around).catch(() => []);
       // nothing here: perhaps it's in another region (only the first few words typed are skipped)
       const elsewhere =
-        role !== "check" && !results.length && regions && regions.length > 1 && q.length >= 3 ? await searchElsewhere(regions, regionId, q).catch(() => []) : [];
+        role !== "check" && !results.length && regions && regions.length > 1 && q.length >= 3 ? await searchElsewhere(regions, regionId, q, 3, () => n === seq.current).catch(() => []) : [];
       if (n === seq.current) {
         setFound({ q, results, elsewhere });
         setHi(0);

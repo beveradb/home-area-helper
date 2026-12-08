@@ -65,15 +65,37 @@ const byName = (a: RegionEntry, b: RegionEntry) => (a.name < b.name ? -1 : a.nam
 
 /**
  * A first guess from the browser's time zone (no network): the Americas mean a US region, and a
- * time zone in `ZONE_REGIONS` that region (Amsterdam's, the Netherlands). The
- * time zone can't tell one US state from another (both Carolinas are America/New_York), so it is
- * the first state by name; `orderRegions` then lists every state before anything else.
+ * time zone in `ZONE_REGIONS` that region (Amsterdam's, the Netherlands). A US time zone covers
+ * many states, so the guess is the most populous one of them that is published (`ZONE_STATES`),
+ * else the first state by name; `orderRegions` then lists every state before anything else.
  */
 export function guessRegion(regions: RegionEntry[], timeZone: string | undefined): string {
+  const states = timeZone?.startsWith("America/") ? regions.filter((r) => countryOf(r.id) === "us").sort(byName) : [];
+  const zone = Object.keys(ZONE_STATES).find((z) => timeZone === z || timeZone?.startsWith(`${z}/`));
+  const likely = zone ? ZONE_STATES[zone].map((st) => states.find((r) => r.id === `us-${st}`)).find(Boolean) : undefined;
+  const us = likely ?? states[0];
   const zoned = timeZone ? regions.find((r) => r.id === zoneRegion(timeZone)) : undefined;
-  const us = timeZone?.startsWith("America/") ? regions.filter((r) => countryOf(r.id) === "us").sort(byName)[0] : undefined;
   return (zoned ?? us ?? regions.find((r) => r.id === DEFAULT_REGION) ?? regions[0]).id;
 }
+
+/**
+ * The states that keep each US time zone, the most populous first (a zone with places under it,
+ * "America/Indiana/Knox", is matched by its start). A guess for the example on the first
+ * screen, no more: the list of states is always by name.
+ */
+const ZONE_STATES: Record<string, string[]> = {
+  "America/New_York": ["ny", "fl", "pa", "oh", "ga", "nc", "nj", "va", "ma", "md", "sc", "ct", "wv", "nh", "me", "ri", "de", "vt", "dc"],
+  "America/Chicago": ["tx", "il", "tn", "mo", "wi", "mn", "al", "la", "ok", "ia", "ar", "ms", "ks", "ne", "sd", "nd"],
+  "America/Denver": ["co", "ut", "nm", "mt", "wy"],
+  "America/Phoenix": ["az"],
+  "America/Los_Angeles": ["ca", "wa", "or", "nv"],
+  "America/Detroit": ["mi"],
+  "America/Indiana": ["in"],
+  "America/Kentucky": ["ky"],
+  "America/Boise": ["id"],
+  "America/North_Dakota": ["nd"],
+  "America/Menominee": ["wi", "mi"],
+};
 
 /**
  * Time zones that are one region's country: a clock on Amsterdam time puts the Netherlands first.

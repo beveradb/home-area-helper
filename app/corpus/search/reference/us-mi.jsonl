@@ -1,0 +1,600 @@
+{"q": "223 Saint Louis St, Ferndale, MI 48220, USA", "cat": "address-google", "at": [-83.13396, 42.44744], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "294 Massoit St, Clawson", "cat": "address", "at": [-83.15119, 42.52817], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "5505 keller road delton mi 49046", "cat": "address-typed", "at": [-85.39648, 42.55884], "km": 0.3, "src": "openaddresses-mi", "county": "Barry"}
+{"q": "4236 Hipp", "cat": "address-street-only", "at": [-83.23913, 42.27912], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "18003 Pennington, Detroit, MI 48221, USA", "cat": "address-google", "at": [-83.14813, 42.42262], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "1042 E State St, Traverse City", "cat": "address", "at": [-85.5958, 44.76286], "km": 0.3, "src": "openaddresses-mi", "county": "Grand Traverse"}
+{"q": "20521 fayette detroit mi 48203", "cat": "address-typed", "at": [-83.11079, 42.4451], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "2128 McPherson", "cat": "address-street-only", "at": [-83.06956, 42.40502], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "5768 Dix Dr Ne, Belmont, MI 49306, USA", "cat": "address-google", "at": [-85.4889, 43.06735], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "9966 Yellowstone, Detroit", "cat": "address", "at": [-83.13136, 42.37203], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "52275 covington ln new baltimore mi 48047", "cat": "address-typed", "at": [-82.75063, 42.68588], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "37627 Wabash", "cat": "address-street-only", "at": [-83.40742, 42.20794], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "733 White Pine Dr, Brutus, MI 49716, USA", "cat": "address-google", "at": [-84.78098, 45.54201], "km": 0.3, "src": "openaddresses-mi", "county": "Emmet"}
+{"q": "22754 Lingemann St, Saint Clair Shores", "cat": "address", "at": [-82.89253, 42.45929], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "70 churchill rd auburn hills mi 48326", "cat": "address-typed", "at": [-83.22421, 42.63506], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "17809 Dewberry Place", "cat": "address-street-only", "at": [-86.23039, 43.03137], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa", "top": 5}
+{"q": "3732 Brookfield Drive, Hudsonville, MI 49426, USA", "cat": "address-google", "at": [-85.87496, 42.88422], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "8064 Wisner, Detroit", "cat": "address", "at": [-83.02206, 42.41139], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "26036 east river grosse ile mi 48138", "cat": "address-typed", "at": [-83.14455, 42.11832], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "6412 Heritage", "cat": "address-street-only", "at": [-83.4113, 42.55104], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland", "top": 5}
+{"q": "1244 Superior, Wyandotte, MI 48192, USA", "cat": "address-google", "at": [-83.16856, 42.2065], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "134 Suburban St, Ecorse", "cat": "address", "at": [-83.15197, 42.23958], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "7383 17 mile rd ne cedar springs mi 49319", "cat": "address-typed", "at": [-85.48666, 43.22091], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "3288 Slocum Rd", "cat": "address-street-only", "at": [-85.93607, 43.19385], "km": 0.3, "src": "openaddresses-mi", "county": "Muskegon", "top": 5}
+{"q": "19711 Avon, Detroit, MI 48219, USA", "cat": "address-google", "at": [-83.2271, 42.43554], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "640 Hidden Cove Dr Ne, Ada", "cat": "address", "at": [-85.53657, 42.97438], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "16241 freeland detroit mi 48235", "cat": "address-typed", "at": [-83.1862, 42.41119], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "13440 Catalpa", "cat": "address-street-only", "at": [-83.18804, 42.20119], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "19366 Hull, Detroit, MI 48203, USA", "cat": "address-google", "at": [-83.08857, 42.4362], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "25512 Eton, Dearborn Heights", "cat": "address", "at": [-83.28642, 42.27444], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "18033 fenmore detroit mi 48235", "cat": "address-typed", "at": [-83.21829, 42.42151], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "45859 Heather Ridge Dr", "cat": "address-street-only", "at": [-82.95803, 42.63462], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb", "top": 5}
+{"q": "2163 Beechnut Trail, Holt, MI 48842, USA", "cat": "address-google", "at": [-84.57245, 42.64481], "km": 0.3, "src": "openaddresses-mi", "county": "Ingham"}
+{"q": "8505 Piedmont, Detroit", "cat": "address", "at": [-83.22889, 42.35559], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "114 maple st barry township mi 49046", "cat": "address-typed", "at": [-85.40735, 42.49878], "km": 0.3, "src": "openaddresses-mi", "county": "Barry"}
+{"q": "1705 Homecrest Ave", "cat": "address-street-only", "at": [-85.5589, 42.26522], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo", "top": 5}
+{"q": "13564 Cherrylawn, Detroit, MI 48238, USA", "cat": "address-google", "at": [-83.15379, 42.38718], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "4667 Meleana Ct Sw, Wyoming", "cat": "address", "at": [-85.72114, 42.88016], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "29100 hillview ave roseville mi 48066", "cat": "address-typed", "at": [-82.9395, 42.51078], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "967 N Chevrolet Ave", "cat": "address-street-only", "at": [-83.72061, 43.01827], "km": 0.3, "src": "openaddresses-mi", "county": "Genesee", "top": 5}
+{"q": "20100 Five Points, Detroit, MI 48240, USA", "cat": "address-google", "at": [-83.28729, 42.43913], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "561 Lakewood Ln, Chocolay", "cat": "address", "at": [-87.30502, 46.49071], "km": 0.3, "src": "openaddresses-mi", "county": "Marquette"}
+{"q": "14157 harrison livonia mi 48154", "cat": "address-typed", "at": [-83.32518, 42.38787], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "187 Cicotte St", "cat": "address-street-only", "at": [-83.15049, 42.24607], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "2172 Commons Parkway, Okemos, MI 48864, USA", "cat": "address-google", "at": [-84.42864, 42.6816], "km": 0.3, "src": "openaddresses-mi", "county": "Ingham"}
+{"q": "10383 Birdseye Court, West Olive", "cat": "address", "at": [-86.20465, 42.95681], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "9721 otsego detroit mi 48204", "cat": "address-typed", "at": [-83.12619, 42.37203], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "13988 Ridgewood Drive", "cat": "address-street-only", "at": [-86.13144, 42.83337], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa", "top": 5}
+{"q": "30075 Foxrun Cir, Warren, MI 48092, USA", "cat": "address-google", "at": [-83.05106, 42.51462], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "1421 Graves Rd, Crystal Lake Twp", "cat": "address", "at": [-86.21177, 44.64708], "km": 0.3, "src": "openaddresses-mi", "county": "Benzie"}
+{"q": "5633 blackmoor st commerce township mi 48382", "cat": "address-typed", "at": [-83.47771, 42.60483], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "824 Bates St", "cat": "address-street-only", "at": [-85.60249, 44.75246], "km": 0.3, "src": "openaddresses-mi", "county": "Grand Traverse", "top": 5}
+{"q": "2729 Oldrew Cir, Kalamazoo, MI 49009, USA", "cat": "address-google", "at": [-85.69782, 42.3132], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo"}
+{"q": "15487 Turner, Detroit", "cat": "address", "at": [-83.14878, 42.40565], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "468 e big beaver rd troy mi 48083", "cat": "address-typed", "at": [-83.1372, 42.56109], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "3435 Co Rd Cg", "cat": "address-street-only", "at": [-87.75201, 46.40435], "km": 0.3, "src": "openaddresses-mi", "county": "Marquette", "top": 5}
+{"q": "6719 West Mill Run Se, Caledonia, MI 49316, USA", "cat": "address-google", "at": [-85.57858, 42.84262], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "9 Erie Ct, Midland", "cat": "address", "at": [-84.22898, 43.62139], "km": 0.3, "src": "openaddresses-mi", "county": "Midland"}
+{"q": "10931 lakepointe detroit mi 48224", "cat": "address-typed", "at": [-82.95286, 42.41908], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "8496 Sandhill Ct", "cat": "address-street-only", "at": [-83.45255, 42.63938], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland", "top": 5}
+{"q": "432 4th Ave, South Haven, MI 49090, USA", "cat": "address-google", "at": [-86.24697, 42.45097], "km": 0.3, "src": "openaddresses-mi", "county": "Allegan"}
+{"q": "25 5th St, Mount Clemens", "cat": "address", "at": [-82.87183, 42.59364], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "915 washburn ave kalamazoo mi 49048", "cat": "address-typed", "at": [-85.55034, 42.30083], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo"}
+{"q": "19768 Bentler", "cat": "address-street-only", "at": [-83.25334, 42.43569], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "26325 Spaulding Rd, New Hudson, MI 48165, USA", "cat": "address-google", "at": [-83.61892, 42.47922], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "9247 Osprey Bay Cir, Davisburg", "cat": "address", "at": [-83.52634, 42.76997], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "9307 california livonia mi 48150", "cat": "address-typed", "at": [-83.36523, 42.35902], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "4517 Pittsford Ave", "cat": "address-street-only", "at": [-85.53511, 42.23583], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo", "top": 5}
+{"q": "216 Van Buren St, South Haven, MI 49090, USA", "cat": "address-google", "at": [-86.2785, 42.39878], "km": 0.3, "src": "openaddresses-mi", "county": "Van Buren"}
+{"q": "28136 Rollcrest Rd, Farmington Hills", "cat": "address", "at": [-83.34538, 42.50338], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "1652 southpoint trl otsego mi 49078", "cat": "address-typed", "at": [-85.70593, 42.43959], "km": 0.3, "src": "openaddresses-mi", "county": "Allegan"}
+{"q": "10326 7th St", "cat": "address-street-only", "at": [-83.36896, 44.44411], "km": 0.3, "src": "openaddresses-mi", "county": "Iosco", "top": 5}
+{"q": "5068 West Campus Drive, Apt J36, Allendale, MI 49401, USA", "cat": "address-google", "at": [-85.91093, 42.96144], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "1412 Washington Avenue, Grand Haven", "cat": "address", "at": [-86.20785, 43.06097], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "14297 marlowe detroit mi 48227", "cat": "address-typed", "at": [-83.18981, 42.39236], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "8492 N Cochran Rd", "cat": "address-street-only", "at": [-84.83678, 42.69003], "km": 0.3, "src": "openaddresses-mi", "county": "Eaton", "top": 5}
+{"q": "723 East 24th Street, Apt 200, Holland, MI 49423, USA", "cat": "address-google", "at": [-86.07598, 42.77717], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "18433 Cranbrook Dr, Clinton Township", "cat": "address", "at": [-82.93523, 42.60309], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "17127 barlow detroit mi 48205", "cat": "address-typed", "at": [-82.99605, 42.42329], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "20135 West River", "cat": "address-street-only", "at": [-83.16044, 42.16265], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "4474 Academy, Dearborn Heights, MI 48125, USA", "cat": "address-google", "at": [-83.26449, 42.2772], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "27432 Wagner Dr, Warren", "cat": "address", "at": [-83.00075, 42.49528], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "423 w w elm ave monroe mi 48162", "cat": "address-typed", "at": [-83.40243, 41.91974], "km": 0.3, "src": "openaddresses-mi", "county": "Monroe"}
+{"q": "2479 Mayfair Dr", "cat": "address-street-only", "at": [-83.52178, 42.61643], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland", "top": 5}
+{"q": "5551 Courville, Detroit, MI 48224, USA", "cat": "address-google", "at": [-82.94188, 42.4066], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "8522 Oakwood Ct, Jackson", "cat": "address", "at": [-84.25397, 42.19326], "km": 0.3, "src": "openaddresses-mi", "county": "Jackson"}
+{"q": "24620 willowbrook dr novi mi 48375", "cat": "address-typed", "at": [-83.44547, 42.47086], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "11489 Barkton Drive", "cat": "address-street-only", "at": [-86.06577, 42.83244], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa", "top": 5}
+{"q": "20745 McKishnie Ave, Clinton Township, MI 48035, USA", "cat": "address-google", "at": [-82.90955, 42.5483], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "5925 Iowa Ave, Portage", "cat": "address", "at": [-85.59477, 42.23081], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo"}
+{"q": "4927 eisenhower drive hudsonville mi 49426", "cat": "address-typed", "at": [-85.84472, 42.85865], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "1366 Otter Ave", "cat": "address-street-only", "at": [-83.34882, 42.61932], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland", "top": 5}
+{"q": "37966 Haylander Dr, Sterling Heights, MI 48312, USA", "cat": "address-google", "at": [-82.98733, 42.57401], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "14894 Greenview, Detroit", "cat": "address", "at": [-83.22356, 42.39743], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "1753 hightree dr sw byron center mi 49315", "cat": "address-typed", "at": [-85.70757, 42.80565], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "5895 Corrigan Ave Ne", "cat": "address-street-only", "at": [-85.37308, 43.07022], "km": 0.3, "src": "openaddresses-mi", "county": "Kent", "top": 5}
+{"q": "19272 Highlite Dr N, Clinton Township, MI 48035, USA", "cat": "address-google", "at": [-82.92638, 42.55934], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "4208 Avery, Detroit", "cat": "address", "at": [-83.07776, 42.3461], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "3714 greenbrook ln flint mi 48507", "cat": "address-typed", "at": [-83.70801, 42.98941], "km": 0.3, "src": "openaddresses-mi", "county": "Genesee"}
+{"q": "6530 Johnson Rd", "cat": "address-street-only", "at": [-85.09433, 44.93637], "km": 0.3, "src": "openaddresses-mi", "county": "Antrim", "top": 5}
+{"q": "1406 Boyd St, Troy, MI 48083, USA", "cat": "address-google", "at": [-83.11965, 42.56618], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "39843 Edmundton, Canton", "cat": "address", "at": [-83.43613, 42.34363], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "4207 n atlantic blvd auburn hills mi 48326", "cat": "address-typed", "at": [-83.27129, 42.70175], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "11816 Northern Shrs", "cat": "address-street-only", "at": [-86.07378, 42.83069], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa", "top": 5}
+{"q": "2811 137th Ave, Dorr, MI 49323, USA", "cat": "address-google", "at": [-85.82144, 42.68896], "km": 0.3, "src": "openaddresses-mi", "county": "Allegan"}
+{"q": "16546 Norfolk Dr, Macomb Township", "cat": "address", "at": [-82.95696, 42.6352], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "2911 s lake wilson rd hillsdale mi 49242", "cat": "address-typed", "at": [-84.66549, 41.88502], "km": 0.3, "src": "openaddresses-mi", "county": "Hillsdale"}
+{"q": "100 North Lakeshore Drive", "cat": "address-street-only", "at": [-86.20986, 42.80005], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa", "top": 5}
+{"q": "9555 Holland, Taylor, MI 48180, USA", "cat": "address-google", "at": [-83.29774, 42.23643], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "18250 Stephens Dr, Eastpointe", "cat": "address", "at": [-82.93287, 42.47241], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "46514 chalmers dr macomb township mi 48044", "cat": "address-typed", "at": [-82.88666, 42.63915], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "6230 Wilden Ridge Dr Ne", "cat": "address-street-only", "at": [-85.51626, 43.01987], "km": 0.3, "src": "openaddresses-mi", "county": "Kent", "top": 5}
+{"q": "12440 Delta Dr, Taylor, MI 48180, USA", "cat": "address-google", "at": [-83.27745, 42.21577], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "16084 W 11 Mile Rd, Southfield", "cat": "address", "at": [-83.20728, 42.48864], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "5444 riverlook dr ne comstock park mi 49321", "cat": "address-typed", "at": [-85.63784, 43.06196], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "5408 Greenridge Dr", "cat": "address-street-only", "at": [-84.29053, 43.64721], "km": 0.3, "src": "openaddresses-mi", "county": "Midland", "top": 5}
+{"q": "39050 Eastridge Dr, Clinton Township, MI 48038, USA", "cat": "address-google", "at": [-82.94694, 42.58431], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "609 Madison Ave, City Of Grand Haven", "cat": "address", "at": [-86.22216, 43.06542], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "483 graafschap rd city of holland mi 49423", "cat": "address-typed", "at": [-86.13691, 42.77907], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "5959 Cannonsburg Rd Ne", "cat": "address-street-only", "at": [-85.5214, 43.05877], "km": 0.3, "src": "openaddresses-mi", "county": "Kent", "top": 5}
+{"q": "2968 Ashbury Dr, Troy, MI 48083, USA", "cat": "address-google", "at": [-83.09016, 42.57615], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "38326 Kelmar St, Clinton Township", "cat": "address", "at": [-82.9167, 42.58058], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "902 fero ave ne lowell mi 49331", "cat": "address-typed", "at": [-85.41954, 42.98234], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "1830 172nd Ave", "cat": "address-street-only", "at": [-86.21423, 43.04221], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa", "top": 5}
+{"q": "11180 Co Rd Cf, Ely, MI 49849, USA", "cat": "address-google", "at": [-87.7999, 46.33414], "km": 0.3, "src": "openaddresses-mi", "county": "Marquette"}
+{"q": "7653 Ritz, Westland", "cat": "address", "at": [-83.35656, 42.34501], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "4896 e mt hope hwy grand ledge mi 48837", "cat": "address-typed", "at": [-84.74178, 42.7114], "km": 0.3, "src": "openaddresses-mi", "county": "Eaton"}
+{"q": "1423 Fairview Dr", "cat": "address-street-only", "at": [-85.39131, 42.67296], "km": 0.3, "src": "openaddresses-mi", "county": "Barry", "top": 5}
+{"q": "1600 Kilburn Rd N, Rochester Hills, MI 48306, USA", "cat": "address-google", "at": [-83.19465, 42.7034], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "12697 Gregware Dr Ne, Sand Lake", "cat": "address", "at": [-85.35526, 43.28165], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "2808 victor ave lansing mi 48911", "cat": "address-typed", "at": [-84.58798, 42.70549], "km": 0.3, "src": "openaddresses-mi", "county": "Ingham"}
+{"q": "5108 Pinewood Ave", "cat": "address-street-only", "at": [-83.44479, 42.5583], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland", "top": 5}
+{"q": "2611 Auburn Rd, Auburn Hills, MI 48326, USA", "cat": "address-google", "at": [-83.23631, 42.63466], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "184 Wales Center Rd, Columbus Twp", "cat": "address", "at": [-82.67526, 42.89612], "km": 0.3, "src": "openaddresses-mi", "county": "St. Clair"}
+{"q": "1084 24th avenue hudsonville mi 49426", "cat": "address-typed", "at": [-85.84127, 42.78702], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "405 Bartlett Pl", "cat": "address-street-only", "at": [-83.71722, 43.00859], "km": 0.3, "src": "openaddresses-mi", "county": "Genesee", "top": 5}
+{"q": "1044 E Robert Ave, Hazel Park, MI 48030, USA", "cat": "address-google", "at": [-83.09388, 42.45835], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "4133 Glenburne Blvd, Lansing", "cat": "address", "at": [-84.60929, 42.68945], "km": 0.3, "src": "openaddresses-mi", "county": "Eaton"}
+{"q": "2338 six mile lake rd east jordan mi 49727", "cat": "address-typed", "at": [-85.1756, 45.06781], "km": 0.3, "src": "openaddresses-mi", "county": "Antrim"}
+{"q": "17316 Pennington", "cat": "address-street-only", "at": [-83.14723, 42.41922], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "3351 Frederick, Detroit, MI 48211, USA", "cat": "address-google", "at": [-83.03493, 42.37084], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "20200 Wahrman Rd, New Boston", "cat": "address", "at": [-83.38439, 42.15749], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "3217 caroline st auburn hills mi 48326", "cat": "address-typed", "at": [-83.22404, 42.62718], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "25657 Madden", "cat": "address-street-only", "at": [-83.28558, 42.22759], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "960 Queens Way, Canton, MI 48188, USA", "cat": "address-google", "at": [-83.46138, 42.30196], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "1229 Sumac Lane, Holt", "cat": "address", "at": [-84.52184, 42.61894], "km": 0.3, "src": "openaddresses-mi", "county": "Ingham"}
+{"q": "1249 116th ave martin mi 49070", "cat": "address-typed", "at": [-85.66988, 42.53833], "km": 0.3, "src": "openaddresses-mi", "county": "Allegan"}
+{"q": "22619 Leewright Ave", "cat": "address-street-only", "at": [-83.28766, 42.45448], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland", "top": 5}
+{"q": "5897 Hummingbird Ln, Clarkston, MI 48346, USA", "cat": "address-google", "at": [-83.41339, 42.72379], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "2005 Roseann Dr, Sterling Heights", "cat": "address", "at": [-83.08914, 42.60295], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "519 s elizabeth st marine city mi 48039", "cat": "address-typed", "at": [-82.49591, 42.71521], "km": 0.3, "src": "openaddresses-mi", "county": "St. Clair"}
+{"q": "700 Kings Hwy", "cat": "address-street-only", "at": [-83.16111, 42.23197], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "11352 Whitcomb, Detroit, MI 48227, USA", "cat": "address-google", "at": [-83.19498, 42.37104], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "510 Clement Rd, Lansing", "cat": "address", "at": [-84.6012, 42.72865], "km": 0.3, "src": "openaddresses-mi", "county": "Ingham"}
+{"q": "810 crystal ln marysville mi 48040", "cat": "address-typed", "at": [-82.46309, 42.91932], "km": 0.3, "src": "openaddresses-mi", "county": "St. Clair"}
+{"q": "46119 Brentwood St", "cat": "address-street-only", "at": [-82.86306, 42.63836], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb", "top": 5}
+{"q": "17018 Plymouth, Detroit, MI 48227, USA", "cat": "address-google", "at": [-83.2137, 42.37257], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "1603 Plumtree Ave, Portage", "cat": "address", "at": [-85.57092, 42.19776], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo"}
+{"q": "18143 fleur de lis clinton township mi 48038", "cat": "address-typed", "at": [-82.93987, 42.61461], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "1319 Merrill", "cat": "address-street-only", "at": [-83.18144, 42.23799], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "30035 Beechwood, Garden City, MI 48135, USA", "cat": "address-google", "at": [-83.3372, 42.32689], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "14248 Ace Pl, Olive Township", "cat": "address", "at": [-86.13801, 42.93461], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "6115 westwood detroit mi 48228", "cat": "address-typed", "at": [-83.23049, 42.33401], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "276 Lake Shore Rd", "cat": "address-street-only", "at": [-82.88584, 42.40236], "km": 0.3, "src": "openaddresses-mi", "county": "", "top": 5}
+{"q": "278 Lesa St, Plainwell, MI 49080, USA", "cat": "address-google", "at": [-85.65895, 42.44081], "km": 0.3, "src": "openaddresses-mi", "county": "Allegan"}
+{"q": "303 Baldwin St, Georgetown Township", "cat": "address", "at": [-85.78949, 42.90825], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "7349 yellowstone drive hudsonville mi 49426", "cat": "address-typed", "at": [-85.87697, 42.90268], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "14649 Livernois", "cat": "address-street-only", "at": [-83.14037, 42.39748], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "37177 Fox Gln, Farmington Hills, MI 48331, USA", "cat": "address-google", "at": [-83.41786, 42.51711], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "41648 Fairmouth Park Dr, Clinton Township", "cat": "address", "at": [-82.94552, 42.60379], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "3843 highland dr lake twp mi 49617", "cat": "address-typed", "at": [-86.1634, 44.6847], "km": 0.3, "src": "openaddresses-mi", "county": "Benzie"}
+{"q": "4325 Carolyn St", "cat": "address-street-only", "at": [-86.19037, 43.17369], "km": 0.3, "src": "openaddresses-mi", "county": "Muskegon", "top": 5}
+{"q": "5570 Beech Ave, Kalamazoo, MI 49006, USA", "cat": "address-google", "at": [-85.65515, 42.30593], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo"}
+{"q": "9088 Monroe, Taylor", "cat": "address", "at": [-83.25017, 42.24221], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "14775 indian trails drive grand haven mi 49417", "cat": "address-typed", "at": [-86.17983, 43.03692], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "2092 Cummings Ave", "cat": "address-street-only", "at": [-83.19854, 42.49179], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland", "top": 5}
+{"q": "261 Lindy Ln, Zeeland Township, MI 49423, USA", "cat": "address-google", "at": [-86.00163, 42.77536], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "3805 Woodgate Dr, East Bay Twp", "cat": "address", "at": [-85.50161, 44.74117], "km": 0.3, "src": "openaddresses-mi", "county": "Grand Traverse"}
+{"q": "20051 stotter detroit mi 48234", "cat": "address-typed", "at": [-83.02618, 42.44349], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "86 Lakeshore Dr", "cat": "address-street-only", "at": [-86.20995, 42.79968], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa", "top": 5}
+{"q": "28036 Red Leaf Ln, Southfield, MI 48076, USA", "cat": "address-google", "at": [-83.21516, 42.49594], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "5359 Franklin Ave, Trenton", "cat": "address", "at": [-83.19932, 42.11778], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "14503 prairie detroit mi 48238", "cat": "address-typed", "at": [-83.1448, 42.39555], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "24024 Manila St", "cat": "address-street-only", "at": [-82.86909, 42.54745], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb", "top": 5}
+{"q": "11376 Bryce Rd, Emmett Twp, MI 48022, USA", "cat": "address-google", "at": [-82.78656, 43.01463], "km": 0.3, "src": "openaddresses-mi", "county": "St. Clair"}
+{"q": "15233 161st Avenue, Grand Haven", "cat": "address", "at": [-86.18839, 43.0455], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "463 victorian ct west branch mi 48661", "cat": "address-typed", "at": [-84.22722, 44.27968], "km": 0.3, "src": "openaddresses-mi", "county": "Ogemaw"}
+{"q": "49131 Plum Tree Dr", "cat": "address-street-only", "at": [-83.52551, 42.36363], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "11424 Greenfield, Detroit, MI 48227, USA", "cat": "address-google", "at": [-83.19715, 42.37199], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "14433 Alma, Detroit", "cat": "address", "at": [-82.97416, 42.42169], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "1570 middle rd highland mi 48357", "cat": "address-typed", "at": [-83.63997, 42.66808], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "9663 Marlowe", "cat": "address-street-only", "at": [-83.18916, 42.36695], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "8065 Lessiter Ave Ne, Belding, MI 48809, USA", "cat": "address-google", "at": [-85.37773, 43.11096], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "4405 Rose Ct, Lake Orion", "cat": "address", "at": [-83.33233, 42.78959], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "58098 cr 657 mattawan mi 49071", "cat": "address-typed", "at": [-85.82388, 42.20751], "km": 0.3, "src": "openaddresses-mi", "county": "Van Buren"}
+{"q": "866 S Claremont", "cat": "address-street-only", "at": [-83.27672, 42.30561], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "155 Algonac Sp Campground, Clay Twp, MI 48001, USA", "cat": "address-google", "at": [-82.51598, 42.65314], "km": 0.3, "src": "openaddresses-mi", "county": "St. Clair"}
+{"q": "3891 22nd, Wyandotte", "cat": "address", "at": [-83.17745, 42.19294], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "2005 davison rd flint mi 48506", "cat": "address-typed", "at": [-83.66397, 43.03339], "km": 0.3, "src": "openaddresses-mi", "county": "Genesee"}
+{"q": "602 Tulip Dr", "cat": "address-street-only", "at": [-85.62304, 42.12051], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo", "top": 5}
+{"q": "26768 Arcadia, Flat Rock, MI 48134, USA", "cat": "address-google", "at": [-83.29726, 42.10973], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "5098 E 92nd St, Newaygo", "cat": "address", "at": [-85.67484, 43.38298], "km": 0.3, "src": "openaddresses-mi", "county": "Newaygo"}
+{"q": "9518 cameron detroit mi 48211", "cat": "address-typed", "at": [-83.07236, 42.38929], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "38483 Lancaster", "cat": "address-street-only", "at": [-83.42341, 42.39788], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "8555 Quincy St, Zeeland Township, MI 49464, USA", "cat": "address-google", "at": [-85.99298, 42.84215], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "7515 Rawsonville Rd, Belleville", "cat": "address", "at": [-83.54181, 42.18073], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "6650 birch lake rd kewadin mi 49648", "cat": "address-typed", "at": [-85.37414, 44.93682], "km": 0.3, "src": "openaddresses-mi", "county": "Antrim"}
+{"q": "28404 Harper Ave", "cat": "address-street-only", "at": [-82.89745, 42.50236], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb", "top": 5}
+{"q": "14016 Ohio, Detroit, MI 48238, USA", "cat": "address-google", "at": [-83.15485, 42.39032], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "15493 Ilene, Detroit", "cat": "address", "at": [-83.16228, 42.4056], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "399 maple avenue holland mi 49423", "cat": "address-typed", "at": [-86.11451, 42.78245], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "5830 Hartwick Dr", "cat": "address-street-only", "at": [-83.39952, 42.59191], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland", "top": 5}
+{"q": "29157 Brooke Meadows Ct, Chesterfield Township, MI 48047, USA", "cat": "address-google", "at": [-82.81538, 42.65006], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "4449 Conmoore Ct, Bloomfield Hills", "cat": "address", "at": [-83.26772, 42.57527], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "29823 sherry ave madison heights mi 48071", "cat": "address-typed", "at": [-83.12279, 42.51279], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "13115 Gallagher", "cat": "address-street-only", "at": [-83.06382, 42.41249], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "20460 Tracey, Detroit, MI 48235, USA", "cat": "address-google", "at": [-83.18182, 42.44372], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "29227 Gloede St, Warren", "cat": "address", "at": [-82.9753, 42.51013], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "18246 ashton detroit mi 48219", "cat": "address-typed", "at": [-83.21958, 42.42344], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "44221 Harsdale", "cat": "address-street-only", "at": [-83.4754, 42.30923], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "1700 McDonald St Nw, Grand Rapids, MI 49504, USA", "cat": "address-google", "at": [-85.71055, 42.98427], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "8708 92nd St Se, Alto", "cat": "address", "at": [-85.45034, 42.79631], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "22079 saxony ave eastpointe mi 48021", "cat": "address-typed", "at": [-82.94282, 42.46108], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "1434 Alpine Ave Nw", "cat": "address-street-only", "at": [-85.68775, 42.98991], "km": 0.3, "src": "openaddresses-mi", "county": "Kent", "top": 5}
+{"q": "1688 McDougal Rd, Ste A, Petoskey, MI 49770, USA", "cat": "address-google", "at": [-84.93649, 45.35209], "km": 0.3, "src": "openaddresses-mi", "county": "Emmet"}
+{"q": "6627 Thornapple River Dr Se, Alto", "cat": "address", "at": [-85.48266, 42.84419], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "854 floresta st garfield twp mi 49686", "cat": "address-typed", "at": [-85.60264, 44.73675], "km": 0.3, "src": "openaddresses-mi", "county": "Grand Traverse"}
+{"q": "700 Henrietta St (Block)", "cat": "address-street-only", "at": [-84.37198, 42.2472], "km": 0.3, "src": "openaddresses-mi", "county": "Jackson", "top": 5}
+{"q": "4192 Dix, Lincoln Park, MI 48146, USA", "cat": "address-google", "at": [-83.19451, 42.22203], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "950 W Oakridge St, Ferndale", "cat": "address", "at": [-83.15265, 42.46748], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "7870 hugh westland mi 48185", "cat": "address-typed", "at": [-83.33301, 42.34614], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "740 Second Ave", "cat": "address-street-only", "at": [-86.19285, 42.76861], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa", "top": 5}
+{"q": "3734 Leenheer Dr, Jamestown Township, MI 49418, USA", "cat": "address-google", "at": [-85.83653, 42.83563], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "1515 Whipple St, Port Huron", "cat": "address", "at": [-82.43655, 42.9921], "km": 0.3, "src": "openaddresses-mi", "county": "St. Clair"}
+{"q": "216 e lincoln st grand ledge mi 48837", "cat": "address-typed", "at": [-84.74718, 42.75039], "km": 0.3, "src": "openaddresses-mi", "county": "Eaton"}
+{"q": "5694 St Clair", "cat": "address-street-only", "at": [-82.99679, 42.39066], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "647 East 10th Street, Holland, MI 49423, USA", "cat": "address-google", "at": [-86.07942, 42.78891], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "5811 Cabrena Dr, Lansing", "cat": "address", "at": [-84.63344, 42.74856], "km": 0.3, "src": "openaddresses-mi", "county": "Eaton"}
+{"q": "6527 wickert rd plainfield township mi 48739", "cat": "address-typed", "at": [-83.78611, 44.45193], "km": 0.3, "src": "openaddresses-mi", "county": "Iosco"}
+{"q": "25805 Coach Ln", "cat": "address-street-only", "at": [-83.62893, 42.47521], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland", "top": 5}
+{"q": "6808 Montrose, Detroit, MI 48228, USA", "cat": "address-google", "at": [-83.19826, 42.34158], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "10507 West Boulter Road, Delton", "cat": "address", "at": [-85.49662, 42.51298], "km": 0.3, "src": "openaddresses-mi", "county": "Barry"}
+{"q": "309 harwood rd homestead twp mi 49617", "cat": "address-typed", "at": [-86.00582, 44.62648], "km": 0.3, "src": "openaddresses-mi", "county": "Benzie"}
+{"q": "14265 Salem", "cat": "address-street-only", "at": [-83.28479, 42.38997], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "1216 S Terrace Dr, Sims Township, MI 48703, USA", "cat": "address-google", "at": [-83.58342, 44.05122], "km": 0.3, "src": "openaddresses-mi", "county": "Arenac"}
+{"q": "301 N East St, Waldron", "cat": "address", "at": [-84.41732, 41.72985], "km": 0.3, "src": "openaddresses-mi", "county": "Hillsdale"}
+{"q": "8270 maxwell ave warren mi 48089", "cat": "address-typed", "at": [-83.02223, 42.46151], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "1104 Abigail Ct", "cat": "address-street-only", "at": [-83.46483, 42.53757], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland", "top": 5}
+{"q": "23157 Cass Ave, Farmington, MI 48335, USA", "cat": "address-google", "at": [-83.38066, 42.45998], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "21 Pine St, City Of Zeeland", "cat": "address", "at": [-86.02286, 42.81171], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "7416 buhr detroit mi 48212", "cat": "address-typed", "at": [-83.0275, 42.42409], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "361 W Wright Pl", "cat": "address-street-only", "at": [-87.36129, 46.4962], "km": 0.3, "src": "openaddresses-mi", "county": "Marquette", "top": 5}
+{"q": "6321 Pheasant Run, West Bloomfield, MI 48322, USA", "cat": "address-google", "at": [-83.42761, 42.54659], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "660 Market St, Oxford", "cat": "address", "at": [-83.28989, 42.83852], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "182 washington st mount clemens mi 48043", "cat": "address-typed", "at": [-82.88505, 42.60513], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "3263 Jamesfield Drive", "cat": "address-street-only", "at": [-85.85605, 42.82688], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa", "top": 5}
+{"q": "2989 Calvert, Detroit, MI 48206, USA", "cat": "address-google", "at": [-83.11706, 42.37773], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "5706 Crane, Detroit", "cat": "address", "at": [-83.00811, 42.38412], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "13850 provincial dr sterling heights mi 48313", "cat": "address-typed", "at": [-82.98816, 42.6178], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "6989 Barryville Rd", "cat": "address-street-only", "at": [-85.17265, 42.55233], "km": 0.3, "src": "openaddresses-mi", "county": "Barry", "top": 5}
+{"q": "4302 Gillings Rd, Richland Township, MI 48756, USA", "cat": "address-google", "at": [-83.98579, 44.21133], "km": 0.3, "src": "openaddresses-mi", "county": "Ogemaw"}
+{"q": "20206 Northlawn, Detroit", "cat": "address", "at": [-83.15434, 42.44261], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "2006 alamo ave kalamazoo mi 49006", "cat": "address-typed", "at": [-85.61366, 42.3058], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo"}
+{"q": "2310 W State Rd", "cat": "address-street-only", "at": [-84.21938, 44.28542], "km": 0.3, "src": "openaddresses-mi", "county": "Ogemaw", "top": 5}
+{"q": "22355 Columbus Ave, Warren, MI 48089, USA", "cat": "address-google", "at": [-82.97351, 42.4629], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "51175 Battanwood Dr, Macomb Township", "cat": "address", "at": [-82.92894, 42.67354], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "7910 daphne dr lansing mi 48917", "cat": "address-typed", "at": [-84.66599, 42.75248], "km": 0.3, "src": "openaddresses-mi", "county": "Eaton"}
+{"q": "8055 Warfield", "cat": "address-street-only", "at": [-83.47875, 42.34457], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "2132 Regency Hills Dr, Shelby Township, MI 48316, USA", "cat": "address-google", "at": [-83.09269, 42.68723], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "10383 Cooley Lake Rd, Commerce Township", "cat": "address", "at": [-83.48888, 42.61294], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "36180 bauman st richmond mi 48062", "cat": "address-typed", "at": [-82.75148, 42.8025], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "15845 Alexander", "cat": "address-street-only", "at": [-83.32887, 42.40345], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "3615 Helen, Detroit, MI 48207, USA", "cat": "address-google", "at": [-83.01493, 42.36403], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "2830 18th St, Hopkins", "cat": "address", "at": [-85.72222, 42.62637], "km": 0.3, "src": "openaddresses-mi", "county": "Allegan"}
+{"q": "5209 e michigan ave sims township mi 48703", "cat": "address-typed", "at": [-83.59714, 44.05747], "km": 0.3, "src": "openaddresses-mi", "county": "Arenac"}
+{"q": "1001 E 6th St", "cat": "address-street-only", "at": [-83.13284, 42.48602], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland", "top": 5}
+{"q": "306 N Washington Ave, Royal Oak, MI 48067, USA", "cat": "address-google", "at": [-83.1464, 42.49164], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "17401 Park Ln, Fraser", "cat": "address", "at": [-82.93982, 42.53751], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "1541 hitching post rd east lansing mi 48823", "cat": "address-typed", "at": [-84.47566, 42.75024], "km": 0.3, "src": "openaddresses-mi", "county": "Ingham"}
+{"q": "753 Leenhouts St", "cat": "address-street-only", "at": [-85.52345, 42.29525], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo", "top": 5}
+{"q": "210 Amos Ave, Portage, MI 49002, USA", "cat": "address-google", "at": [-85.58798, 42.23765], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo"}
+{"q": "4451 Lightfoot Rd, Harbor Springs", "cat": "address", "at": [-84.99498, 45.48648], "km": 0.3, "src": "openaddresses-mi", "county": "Emmet"}
+{"q": "9511 terry plymouth mi 48170", "cat": "address-typed", "at": [-83.43987, 42.35993], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "17658 Hoover", "cat": "address-street-only", "at": [-83.00387, 42.4247], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "221 W Van Buren St, Bellevue, MI 49021, USA", "cat": "address-google", "at": [-85.02045, 42.44983], "km": 0.3, "src": "openaddresses-mi", "county": "Eaton"}
+{"q": "7496 E W Ave, Vicksburg", "cat": "address", "at": [-85.48102, 42.11457], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo"}
+{"q": "21525 atlantic ave warren mi 48091", "cat": "address-typed", "at": [-83.05294, 42.45407], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "601 Central Bay Avenue", "cat": "address-street-only", "at": [-86.16382, 42.77458], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa", "top": 5}
+{"q": "2635 Woodridge Dr, Georgetown Township, MI 49428, USA", "cat": "address-google", "at": [-85.84814, 42.9043], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "1901 Condor Dr, Troy", "cat": "address", "at": [-83.1852, 42.57198], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "24603 napier rd south lyon mi 48178", "cat": "address-typed", "at": [-83.55469, 42.47105], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "4110 Beeline Rd", "cat": "address-street-only", "at": [-86.16504, 42.71908], "km": 0.3, "src": "openaddresses-mi", "county": "Allegan", "top": 5}
+{"q": "6691 12th Ave, Georgetown Township, MI 49428, USA", "cat": "address-google", "at": [-85.81218, 42.89025], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "12718 S 18th St, Vicksburg", "cat": "address", "at": [-85.58943, 42.13277], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo"}
+{"q": "2318 chesning ave jackson mi 49202", "cat": "address-typed", "at": [-84.44266, 42.26026], "km": 0.3, "src": "openaddresses-mi", "county": "Jackson"}
+{"q": "1130 Chalmers", "cat": "address-street-only", "at": [-82.94503, 42.37483], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "3002 Woodridge Cir Ne, Grand Rapids, MI 49525, USA", "cat": "address-google", "at": [-85.58406, 43.01724], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "2674 Tapestry, Okemos", "cat": "address", "at": [-84.44635, 42.69279], "km": 0.3, "src": "openaddresses-mi", "county": "Ingham"}
+{"q": "3087 camden dr troy mi 48084", "cat": "address-typed", "at": [-83.18911, 42.5468], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "10440 Laker Village Dr", "cat": "address-street-only", "at": [-85.89136, 42.9592], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa", "top": 5}
+{"q": "3266 41st St, Hamilton, MI 49419, USA", "cat": "address-google", "at": [-85.95158, 42.65649], "km": 0.3, "src": "openaddresses-mi", "county": "Allegan"}
+{"q": "114 Euclid Ave, Mount Clemens", "cat": "address", "at": [-82.86877, 42.60406], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "23040 manistee ave oak park mi 48237", "cat": "address-typed", "at": [-83.16558, 42.4609], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "529 Pineway Cir", "cat": "address-street-only", "at": [-83.26623, 42.58066], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland", "top": 5}
+{"q": "3841 Milner Rd, Stockbridge, MI 49285, USA", "cat": "address-google", "at": [-84.2069, 42.48848], "km": 0.3, "src": "openaddresses-mi", "county": "Ingham"}
+{"q": "20237 Steel, Detroit", "cat": "address", "at": [-83.17362, 42.44259], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "3788 e pontaluna rd fruitport mi 49415", "cat": "address-typed", "at": [-86.15152, 43.13252], "km": 0.3, "src": "openaddresses-mi", "county": "Muskegon"}
+{"q": "9350 South Cedar Drive", "cat": "address-street-only", "at": [-86.01848, 42.99665], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa", "top": 5}
+{"q": "3525 E Court St, Flint, MI 48506, USA", "cat": "address-google", "at": [-83.63867, 43.01918], "km": 0.3, "src": "openaddresses-mi", "county": "Genesee"}
+{"q": "2213 N Stevenson St, Flint", "cat": "address", "at": [-83.71901, 43.02384], "km": 0.3, "src": "openaddresses-mi", "county": "Genesee"}
+{"q": "5731 crooked hoof trail middleville mi 49333", "cat": "address-typed", "at": [-85.53445, 42.73539], "km": 0.3, "src": "openaddresses-mi", "county": "Barry"}
+{"q": "283 Martin Luther King Jr Blvd S", "cat": "address-street-only", "at": [-83.26821, 42.63036], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland", "top": 5}
+{"q": "50027 Braintree Ct, Shelby Township, MI 48315, USA", "cat": "address-google", "at": [-82.99076, 42.66323], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "119 10th Ave, Tawas City", "cat": "address", "at": [-83.52869, 44.27158], "km": 0.3, "src": "openaddresses-mi", "county": "Iosco"}
+{"q": "16189 old orchard drive spring lake mi 49456", "cat": "address-typed", "at": [-86.18852, 43.1088], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "12853 Herrod Dr", "cat": "address-street-only", "at": [-83.00011, 42.59519], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb", "top": 5}
+{"q": "11975 Applegrove Ln, Sterling Heights, MI 48313, USA", "cat": "address-google", "at": [-83.00878, 42.62093], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "2441 Interlake Walk, Holland", "cat": "address", "at": [-86.20823, 42.76955], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "4555 giddings rd orion mi 48359", "cat": "address-typed", "at": [-83.25938, 42.71205], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "2009 Highbury Dr", "cat": "address-street-only", "at": [-83.10957, 42.60342], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland", "top": 5}
+{"q": "28466 Bock, Garden City, MI 48135, USA", "cat": "address-google", "at": [-83.32262, 42.32252], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "2332 W 112th St, Grant", "cat": "address", "at": [-85.85607, 43.35054], "km": 0.3, "src": "openaddresses-mi", "county": "Newaygo"}
+{"q": "423 w cherry mason mi 48854", "cat": "address-typed", "at": [-84.44908, 42.57589], "km": 0.3, "src": "openaddresses-mi", "county": "Ingham"}
+{"q": "1410 Waldo Ct", "cat": "address-street-only", "at": [-84.18851, 43.57155], "km": 0.3, "src": "openaddresses-mi", "county": "Midland", "top": 5}
+{"q": "2095 Campbell Dr, Jackson, MI 49202, USA", "cat": "address-google", "at": [-84.43676, 42.27589], "km": 0.3, "src": "openaddresses-mi", "county": "Jackson"}
+{"q": "409 E Buttles St, Midland", "cat": "address", "at": [-84.2399, 43.61301], "km": 0.3, "src": "openaddresses-mi", "county": "Midland"}
+{"q": "121 sorrento drive holland mi 49423", "cat": "address-typed", "at": [-86.05708, 42.79244], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "2501 E Second St", "cat": "address-street-only", "at": [-83.658, 43.02229], "km": 0.3, "src": "openaddresses-mi", "county": "Genesee", "top": 5}
+{"q": "8499 Grand River Dr Se, Ada, MI 49301, USA", "cat": "address-google", "at": [-85.45506, 42.93329], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "237 E Michigan Ave, Paw Paw", "cat": "address", "at": [-85.88965, 42.21776], "km": 0.3, "src": "openaddresses-mi", "county": "Van Buren"}
+{"q": "11710 harold st warren mi 48089", "cat": "address-typed", "at": [-83.00491, 42.48352], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "2217 E Centre Ave", "cat": "address-street-only", "at": [-85.56254, 42.20123], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo", "top": 5}
+{"q": "3019 Lehigh Trail, Jenison, MI 49428, USA", "cat": "address-google", "at": [-85.85866, 42.92629], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "1439 Port Sheldon Street, Jenison", "cat": "address", "at": [-85.8177, 42.88845], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "1089 pointe place blvd rochester mi 48307", "cat": "address-typed", "at": [-83.11576, 42.68947], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "2960 Washington Ave", "cat": "address-street-only", "at": [-86.4855, 42.06407], "km": 0.3, "src": "openaddresses-mi", "county": "Berrien", "top": 5}
+{"q": "1515 Sandy Point Ave Se, Grand Rapids, MI 49546, USA", "cat": "address-google", "at": [-85.49765, 42.93947], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "14425 St Marys, Detroit", "cat": "address", "at": [-83.20627, 42.39351], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "311 w bundy ave flint mi 48505", "cat": "address-typed", "at": [-83.70857, 43.07433], "km": 0.3, "src": "openaddresses-mi", "county": "Genesee"}
+{"q": "36 S Roselawn St", "cat": "address-street-only", "at": [-83.27874, 42.63684], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland", "top": 5}
+{"q": "4119 Evelyn St, Acme Twp, MI 49686, USA", "cat": "address-google", "at": [-85.52545, 44.74578], "km": 0.3, "src": "openaddresses-mi", "county": "Grand Traverse"}
+{"q": "25405 Fairgrove, Woodhaven", "cat": "address", "at": [-83.21673, 42.12384], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "4801 brookwood trl oscoda township mi 48750", "cat": "address-typed", "at": [-83.33031, 44.47754], "km": 0.3, "src": "openaddresses-mi", "county": "Iosco"}
+{"q": "9172 Pontiac Lake Rd", "cat": "address-street-only", "at": [-83.4682, 42.66551], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland", "top": 5}
+{"q": "201 Gull Lake Island, Richland, MI 49083, USA", "cat": "address-google", "at": [-85.39951, 42.38638], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo"}
+{"q": "147 Crocker Blvd, Mount Clemens", "cat": "address", "at": [-82.87198, 42.59234], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "1598 sharkey rd east bay twp mi 49696", "cat": "address-typed", "at": [-85.56512, 44.66326], "km": 0.3, "src": "openaddresses-mi", "county": "Grand Traverse"}
+{"q": "10053 Cottage Wood Dr", "cat": "address-street-only", "at": [-85.89331, 42.95309], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa", "top": 5}
+{"q": "1602 10 Mile Rd Ne, Comstock Park, MI 49321, USA", "cat": "address-google", "at": [-85.63074, 43.11625], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "11588 Monroe Pike, Brooklyn", "cat": "address", "at": [-84.23515, 42.09331], "km": 0.3, "src": "openaddresses-mi", "county": "Jackson"}
+{"q": "45948 hull rd belleville mi 48111", "cat": "address-typed", "at": [-83.48876, 42.19027], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "1080 Paw Paw Dr", "cat": "address-street-only", "at": [-86.06098, 42.7977], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa", "top": 5}
+{"q": "19740 Kingsville, Detroit, MI 48236, USA", "cat": "address-google", "at": [-82.93807, 42.43009], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "7388 Guthrie, Detroit", "cat": "address", "at": [-83.02462, 42.39855], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "10132 cliff view ct clarkston mi 48348", "cat": "address-typed", "at": [-83.35792, 42.79122], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "5709 Leland Ct", "cat": "address-street-only", "at": [-83.04982, 42.51801], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb", "top": 5}
+{"q": "52482 Vineyard Ln, Mattawan, MI 49071, USA", "cat": "address-google", "at": [-85.77967, 42.22765], "km": 0.3, "src": "openaddresses-mi", "county": "Van Buren"}
+{"q": "11682 Spruceview Drive, Allendale", "cat": "address", "at": [-85.93006, 42.98124], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "1822 roseland ave royal oak mi 48073", "cat": "address-typed", "at": [-83.16616, 42.50493], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "14918 Lakeshore Rd", "cat": "address-street-only", "at": [-86.67407, 41.85003], "km": 0.3, "src": "openaddresses-mi", "county": "Berrien", "top": 5}
+{"q": "8218 Cedar Run Rd, Long Lake Twp, MI 49684, USA", "cat": "address-google", "at": [-85.73988, 44.7605], "km": 0.3, "src": "openaddresses-mi", "county": "Grand Traverse"}
+{"q": "32750 Merritt, Westland", "cat": "address", "at": [-83.36727, 42.35042], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "320 bedlington dr rochester hills mi 48307", "cat": "address-typed", "at": [-83.12586, 42.65698], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "29639 Curtis", "cat": "address-street-only", "at": [-83.33868, 42.41928], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "408 Riverdale St, Mancelona, MI 49659, USA", "cat": "address-google", "at": [-85.06981, 44.90705], "km": 0.3, "src": "openaddresses-mi", "county": "Antrim"}
+{"q": "2300 McIlwraith St, Muskegon Heights", "cat": "address", "at": [-86.23171, 43.21029], "km": 0.3, "src": "openaddresses-mi", "county": "Muskegon"}
+{"q": "1395 beachland blvd waterford mi 48328", "cat": "address-typed", "at": [-83.34763, 42.61881], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "504 Elliott Ave", "cat": "address-street-only", "at": [-86.2246, 43.06483], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa", "top": 5}
+{"q": "15765 Chapel, Detroit, MI 48223, USA", "cat": "address-google", "at": [-83.25373, 42.40539], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "2631 Farmdale Dr, Sterling Heights", "cat": "address", "at": [-83.08271, 42.60203], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "4490 blackfoot dr sw grandville mi 49418", "cat": "address-typed", "at": [-85.77447, 42.89695], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "120 N High", "cat": "address-street-only", "at": [-84.4386, 42.45243], "km": 0.3, "src": "openaddresses-mi", "county": "Ingham", "top": 5}
+{"q": "1727 Nor Wyn, West Branch Township, MI 48661, USA", "cat": "address-google", "at": [-84.21282, 44.28464], "km": 0.3, "src": "openaddresses-mi", "county": "Ogemaw"}
+{"q": "50674 Oak St, Grand Junction", "cat": "address", "at": [-86.04018, 42.38784], "km": 0.3, "src": "openaddresses-mi", "county": "Van Buren"}
+{"q": "4904 chauncey dr ne belmont mi 49306", "cat": "address-typed", "at": [-85.55, 43.05159], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "26 Exit Sb I196 Hwy", "cat": "address-street-only", "at": [-86.22263, 42.48306], "km": 0.3, "src": "openaddresses-mi", "county": "Allegan", "top": 5}
+{"q": "11240 Garbow Rd, Thornapple Township, MI 49333, USA", "cat": "address-google", "at": [-85.50954, 42.74019], "km": 0.3, "src": "openaddresses-mi", "county": "Barry"}
+{"q": "644 E Kennett Rd, Pontiac", "cat": "address", "at": [-83.27627, 42.65814], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "716 s main st reading mi 49274", "cat": "address-typed", "at": [-84.74829, 41.83313], "km": 0.3, "src": "openaddresses-mi", "county": "Hillsdale"}
+{"q": "24345 El Marco Dr", "cat": "address-street-only", "at": [-83.34731, 42.47201], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland", "top": 5}
+{"q": "3031 E 40th St, White Cloud, MI 49349, USA", "cat": "address-google", "at": [-85.72777, 43.4858], "km": 0.3, "src": "openaddresses-mi", "county": "Newaygo"}
+{"q": "9260 Quincy, Detroit", "cat": "address", "at": [-83.12143, 42.36972], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "9152 cottage pl richland mi 49083", "cat": "address-typed", "at": [-85.4523, 42.38865], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo"}
+{"q": "422 Gladstone Ave Se", "cat": "address-street-only", "at": [-85.62901, 42.95477], "km": 0.3, "src": "openaddresses-mi", "county": "Kent", "top": 5}
+{"q": "18672 Lennane, Redford, MI 48240, USA", "cat": "address-google", "at": [-83.29174, 42.42592], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "19620 Parker, Livonia", "cat": "address", "at": [-83.36269, 42.43114], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "3000 belcher dr sterling heights mi 48310", "cat": "address-typed", "at": [-83.07829, 42.56757], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "3318 Grantham Ct", "cat": "address-street-only", "at": [-83.15238, 42.75095], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland", "top": 5}
+{"q": "807 Fox Hunt Ln, East Bay Twp, MI 49686, USA", "cat": "address-google", "at": [-85.56013, 44.73296], "km": 0.3, "src": "openaddresses-mi", "county": "Grand Traverse"}
+{"q": "1457 Cambria Dr, Troy", "cat": "address", "at": [-83.12137, 42.62117], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "2315 dobson rd ogemaw township mi 48661", "cat": "address-typed", "at": [-84.32642, 44.26724], "km": 0.3, "src": "openaddresses-mi", "county": "Ogemaw"}
+{"q": "8005 North Asterwood Court", "cat": "address-street-only", "at": [-85.44725, 42.71583], "km": 0.3, "src": "openaddresses-mi", "county": "Barry", "top": 5}
+{"q": "13533 120th Ave, Robinson Township, MI 49417, USA", "cat": "address-google", "at": [-86.08622, 43.01448], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "1814 Sunnyside Ave, Lansing", "cat": "address", "at": [-84.53212, 42.71235], "km": 0.3, "src": "openaddresses-mi", "county": "Ingham"}
+{"q": "3534 yellowstone dr sw grandville mi 49418", "cat": "address-typed", "at": [-85.75168, 42.89839], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "927 S Saginaw Rd", "cat": "address-street-only", "at": [-84.21924, 43.62004], "km": 0.3, "src": "openaddresses-mi", "county": "Midland", "top": 5}
+{"q": "1452 Hagley Rd, Arenac Township, MI 48749, USA", "cat": "address-google", "at": [-83.88732, 44.04178], "km": 0.3, "src": "openaddresses-mi", "county": "Arenac"}
+{"q": "303 Oakland St, Holly", "cat": "address", "at": [-83.63062, 42.7927], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "390 ashland detroit mi 48215", "cat": "address-typed", "at": [-82.93442, 42.36644], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "4426 W Vernor", "cat": "address-street-only", "at": [-83.09646, 42.32027], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "7050 Willard Ave Se, Grand Rapids, MI 49548, USA", "cat": "address-google", "at": [-85.64784, 42.83622], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "3834 Cherry St, Clarkston", "cat": "address", "at": [-83.36495, 42.79679], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "40 court st pontiac mi 48342", "cat": "address-typed", "at": [-83.27771, 42.64654], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "8609 W Mt Hope Hwy", "cat": "address-street-only", "at": [-84.67844, 42.71184], "km": 0.3, "src": "openaddresses-mi", "county": "Eaton", "top": 5}
+{"q": "1301 Lejeune, Lincoln Park, MI 48146, USA", "cat": "address-google", "at": [-83.15833, 42.2503], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "4033 Clairmount, Detroit", "cat": "address", "at": [-83.11994, 42.36816], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "5329 elmwood detroit mi 48211", "cat": "address-typed", "at": [-83.03629, 42.37059], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "3619 Swift Dr", "cat": "address-street-only", "at": [-85.63447, 42.27328], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo", "top": 5}
+{"q": "2178 Walter Ct, Warren, MI 48092, USA", "cat": "address-google", "at": [-83.08248, 42.51099], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "1218 Sheldon St, Jackson", "cat": "address", "at": [-84.41267, 42.23393], "km": 0.3, "src": "openaddresses-mi", "county": "Jackson"}
+{"q": "15375 lakeside village dr clinton township mi 48038", "cat": "address-typed", "at": [-82.97047, 42.61785], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "6434 Willow Hwy", "cat": "address-street-only", "at": [-84.71131, 42.75415], "km": 0.3, "src": "openaddresses-mi", "county": "Eaton", "top": 5}
+{"q": "735 Bay Road, Apt 6, Holland, MI 49423, USA", "cat": "address-google", "at": [-86.20422, 42.7695], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "18864 Caldwell, Detroit", "cat": "address", "at": [-83.04676, 42.43258], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "17580 pennington detroit mi 48221", "cat": "address-typed", "at": [-83.14736, 42.42191], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "50181 Ambleside Ct", "cat": "address-street-only", "at": [-82.99108, 42.66428], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb", "top": 5}
+{"q": "1103 Garfield St, Wright Township, MI 49435, USA", "cat": "address-google", "at": [-85.81591, 43.04984], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "8892 Dicey St, Montague", "cat": "address", "at": [-86.35657, 43.42007], "km": 0.3, "src": "openaddresses-mi", "county": "Muskegon"}
+{"q": "5640 duncan ln se caledonia mi 49316", "cat": "address-typed", "at": [-85.52664, 42.77287], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "7092 Imlay City Rd", "cat": "address-street-only", "at": [-82.61728, 43.03487], "km": 0.3, "src": "openaddresses-mi", "county": "St. Clair", "top": 5}
+{"q": "504 Keyes Dr, Parchment, MI 49004, USA", "cat": "address-google", "at": [-85.56797, 42.33115], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo"}
+{"q": "4228 Buchanan Ave Sw, Wyoming", "cat": "address", "at": [-85.66956, 42.88708], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "8483 francine st warren mi 48093", "cat": "address-typed", "at": [-83.0203, 42.50113], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "4340 Morrice Rd", "cat": "address-street-only", "at": [-84.17151, 42.70935], "km": 0.3, "src": "openaddresses-mi", "county": "Ingham", "top": 5}
+{"q": "278 Churchill Dr, Muskegon, MI 49441, USA", "cat": "address-google", "at": [-86.25125, 43.1645], "km": 0.3, "src": "openaddresses-mi", "county": "Muskegon"}
+{"q": "1449 Water St, Eaton Rapids", "cat": "address", "at": [-84.64552, 42.49975], "km": 0.3, "src": "openaddresses-mi", "county": "Eaton"}
+{"q": "2238 autumn ridge dr sterling heights mi 48310", "cat": "address-typed", "at": [-83.0851, 42.55963], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "3021 Fort Park", "cat": "address-street-only", "at": [-83.18179, 42.24165], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "3595 Parnell Ave Ne, Ada, MI 49301, USA", "cat": "address-google", "at": [-85.41393, 43.02794], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "42916 Biland Dr, Clinton Township", "cat": "address", "at": [-82.90911, 42.61284], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "1240 goodman mason mi 48854", "cat": "address-typed", "at": [-84.46696, 42.58193], "km": 0.3, "src": "openaddresses-mi", "county": "Ingham"}
+{"q": "19260 Klinger", "cat": "address-street-only", "at": [-83.06905, 42.43534], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "12838 Tyler Street, Holland, MI 49424, USA", "cat": "address-google", "at": [-86.10161, 42.8989], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "10070 Doubleday Dr, Richland", "cat": "address", "at": [-85.43082, 42.40609], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo"}
+{"q": "1002 mill st algonac mi 48001", "cat": "address-typed", "at": [-82.53364, 42.629], "km": 0.3, "src": "openaddresses-mi", "county": "St. Clair"}
+{"q": "609 N 1st St", "cat": "address-street-only", "at": [-87.66779, 46.49392], "km": 0.3, "src": "openaddresses-mi", "county": "Marquette", "top": 5}
+{"q": "9200 Hannan Rd, Wayne, MI 48184, USA", "cat": "address-google", "at": [-83.42553, 42.237], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "28397 Golf Pointe Blvd, Farmington Hills", "cat": "address", "at": [-83.42258, 42.50553], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "25775 pattow ave roseville mi 48066", "cat": "address-typed", "at": [-82.92329, 42.4863], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "4657 Jerome Rd", "cat": "address-street-only", "at": [-83.38123, 42.7073], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland", "top": 5}
+{"q": "11965 Brookfield, Livonia, MI 48150, USA", "cat": "address-google", "at": [-83.3654, 42.37269], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "4143 Fordline, Lincoln Park", "cat": "address", "at": [-83.2001, 42.22288], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "33661 sebastian lane dr sterling heights mi 48312", "cat": "address-typed", "at": [-83.02051, 42.54173], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "136 Cora St", "cat": "address-street-only", "at": [-85.84491, 42.53826], "km": 0.3, "src": "openaddresses-mi", "county": "Allegan", "top": 5}
+{"q": "1021 Charest Ave, Waterford, MI 48327, USA", "cat": "address-google", "at": [-83.37989, 42.62466], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "4140 Plum Ln, Rochester", "cat": "address", "at": [-83.20728, 42.73703], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "300 s york dearborn mi 48124", "cat": "address-typed", "at": [-83.26487, 42.31042], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "13773 Hutchisson Rd", "cat": "address-street-only", "at": [-84.65505, 42.2322], "km": 0.3, "src": "openaddresses-mi", "county": "Jackson", "top": 5}
+{"q": "1486 Hubbard, Detroit, MI 48209, USA", "cat": "address-google", "at": [-83.08981, 42.31951], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "2576 Bewick, Detroit", "cat": "address", "at": [-82.98428, 42.3689], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "5926 madison ave se kentwood mi 49548", "cat": "address-typed", "at": [-85.65412, 42.85619], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "315 Regent St", "cat": "address-street-only", "at": [-84.52337, 42.73042], "km": 0.3, "src": "openaddresses-mi", "county": "Ingham", "top": 5}
+{"q": "49371 Conservation Trl, Shelby Township, MI 48315, USA", "cat": "address-google", "at": [-83.01034, 42.65678], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "406 N Main St, Reading", "cat": "address", "at": [-84.74882, 41.84428], "km": 0.3, "src": "openaddresses-mi", "county": "Hillsdale"}
+{"q": "4882 newport detroit mi 48213", "cat": "address-typed", "at": [-82.96065, 42.3942], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "14535 Ashton", "cat": "address-street-only", "at": [-83.2194, 42.39445], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "3542 Edsel, Detroit, MI 48217, USA", "cat": "address-google", "at": [-83.16623, 42.26189], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "20228 Burgess, Detroit", "cat": "address", "at": [-83.25591, 42.44032], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "73850 mcfadden rd armada township mi 48005", "cat": "address-typed", "at": [-82.97283, 42.84056], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "2720 18th Ave", "cat": "address-street-only", "at": [-82.44585, 43.0027], "km": 0.3, "src": "openaddresses-mi", "county": "St. Clair", "top": 5}
+{"q": "1199 Birdie Lane, Holland, MI 49423, USA", "cat": "address-google", "at": [-86.05724, 42.7951], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "17126 Asbury Park, Detroit", "cat": "address", "at": [-83.20869, 42.41635], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "3008 mcclellan detroit mi 48214", "cat": "address-typed", "at": [-82.99108, 42.36839], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "15645 Rossini Drive", "cat": "address-street-only", "at": [-82.95998, 42.44403], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "94 Carter Dr, Troy, MI 48098, USA", "cat": "address-google", "at": [-83.15043, 42.58002], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "15653 Lake Avenue, Grand Haven", "cat": "address", "at": [-86.17681, 43.02975], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "8276 s 10th st kalamazoo mi 49009", "cat": "address-typed", "at": [-85.66764, 42.19664], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo"}
+{"q": "3412 Stephanie Dr", "cat": "address-street-only", "at": [-85.86831, 42.90031], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa", "top": 5}
+{"q": "3032 Debra Ct, Auburn Hills, MI 48326, USA", "cat": "address-google", "at": [-83.22983, 42.68638], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "23940 Meadowcreek Cir E, South Lyon", "cat": "address", "at": [-83.61307, 42.45975], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "1495 leffingwell ave ne grand rapids mi 49525", "cat": "address-typed", "at": [-85.6015, 42.98903], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "8412 Republic Ave", "cat": "address-street-only", "at": [-83.02094, 42.46536], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb", "top": 5}
+{"q": "21811 Rockwell Ave, Farmington Hills, MI 48336, USA", "cat": "address-google", "at": [-83.33132, 42.45274], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "6469 Edgar St, Pellston", "cat": "address", "at": [-84.78257, 45.55369], "km": 0.3, "src": "openaddresses-mi", "county": "Emmet"}
+{"q": "45028 deepwood ct shelby township mi 48317", "cat": "address-typed", "at": [-83.06706, 42.62578], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "12234 Windcliff Dr", "cat": "address-street-only", "at": [-83.53252, 42.75992], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland", "top": 5}
+{"q": "41742 Chesterfield Ct, Novi, MI 48375, USA", "cat": "address-google", "at": [-83.46145, 42.44985], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "8932 Kaelin Ln, Richland", "cat": "address", "at": [-85.45672, 42.3863], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo"}
+{"q": "479 north dr wyandotte mi 48192", "cat": "address-typed", "at": [-83.15781, 42.2333], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "5501 S Clarendon", "cat": "address-street-only", "at": [-83.13115, 42.35936], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "23329 Elmgrove St, Farmington Hills, MI 48336, USA", "cat": "address-google", "at": [-83.33175, 42.46409], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "9348 West Point, Taylor", "cat": "address", "at": [-83.268, 42.23953], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "6385 mallow st kalamazoo mi 49009", "cat": "address-typed", "at": [-85.67497, 42.23242], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo"}
+{"q": "5637 Norborne", "cat": "address-street-only", "at": [-83.29477, 42.3272], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "17304 Littlefield, Detroit, MI 48235, USA", "cat": "address-google", "at": [-83.17599, 42.41858], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "1925 John St, Lansing", "cat": "address", "at": [-84.54762, 42.75511], "km": 0.3, "src": "openaddresses-mi", "county": "Ingham"}
+{"q": "38020 leverette ave clinton township mi 48038", "cat": "address-typed", "at": [-82.96323, 42.57403], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "1521 Gull Rd", "cat": "address-street-only", "at": [-85.56133, 42.307], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo", "top": 5}
+{"q": "22102 Karam Ct, Warren, MI 48091, USA", "cat": "address-google", "at": [-83.0548, 42.45798], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "7379 East Cloverdale Road, Nashville", "cat": "address", "at": [-85.14369, 42.53907], "km": 0.3, "src": "openaddresses-mi", "county": "Barry"}
+{"q": "404 e kalamazoo st bloomingdale mi 49026", "cat": "address-typed", "at": [-85.95299, 42.38264], "km": 0.3, "src": "openaddresses-mi", "county": "Van Buren"}
+{"q": "20760 Lockwood", "cat": "address-street-only", "at": [-83.23993, 42.24522], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "9745 Rives Junction Rd, Rives Junction, MI 49277, USA", "cat": "address-google", "at": [-84.4622, 42.37648], "km": 0.3, "src": "openaddresses-mi", "county": "Jackson"}
+{"q": "2783 Blue Bird Ln, Highland", "cat": "address", "at": [-83.63003, 42.66443], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "23249 s rosedale ct saint clair shores mi 48080", "cat": "address-typed", "at": [-82.88538, 42.45157], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "2565 Koper Dr", "cat": "address-street-only", "at": [-83.08125, 42.54575], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb", "top": 5}
+{"q": "4950 Anderson Rd, Muskegon, MI 49445, USA", "cat": "address-google", "at": [-86.20388, 43.34487], "km": 0.3, "src": "openaddresses-mi", "county": "Muskegon"}
+{"q": "17010 New Hampshire Dr, Southfield", "cat": "address", "at": [-83.21274, 42.47114], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "9477 jojemika st scotts mi 49088", "cat": "address-typed", "at": [-85.50087, 42.17978], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo"}
+{"q": "4811 Dalson Rd", "cat": "address-street-only", "at": [-86.15868, 43.34189], "km": 0.3, "src": "openaddresses-mi", "county": "Muskegon", "top": 5}
+{"q": "14236 Taft Street, Spring Lake, MI 49456, USA", "cat": "address-google", "at": [-86.14216, 43.10223], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "319 Willow Ln, Lake Orion", "cat": "address", "at": [-83.32248, 42.79089], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "14155 grandmont detroit mi 48227", "cat": "address-typed", "at": [-83.2111, 42.39003], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "56847 Orchard Ln", "cat": "address-street-only", "at": [-86.09979, 42.31], "km": 0.3, "src": "openaddresses-mi", "county": "Van Buren", "top": 5}
+{"q": "9169 E O Ave, Kalamazoo, MI 49048, USA", "cat": "address-google", "at": [-85.44907, 42.23435], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo"}
+{"q": "105 Booth Rd, Troy", "cat": "address", "at": [-83.14786, 42.61352], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "22658 w 11 mile rd southfield mi 48034", "cat": "address-typed", "at": [-83.26794, 42.48745], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "2506 Foxgrove Ct", "cat": "address-street-only", "at": [-83.58164, 42.66504], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland", "top": 5}
+{"q": "909 E Alma Ave, Flint, MI 48505, USA", "cat": "address-google", "at": [-83.68925, 43.0734], "km": 0.3, "src": "openaddresses-mi", "county": "Genesee"}
+{"q": "4666 S Manor Wood Dr, Blair Twp", "cat": "address", "at": [-85.66968, 44.64739], "km": 0.3, "src": "openaddresses-mi", "county": "Grand Traverse"}
+{"q": "3283 lorrimar ln saugatuck mi 49453", "cat": "address-typed", "at": [-86.16256, 42.65696], "km": 0.3, "src": "openaddresses-mi", "county": "Allegan"}
+{"q": "425 Maple St", "cat": "address-street-only", "at": [-84.75203, 42.75234], "km": 0.3, "src": "openaddresses-mi", "county": "Eaton", "top": 5}
+{"q": "1137 Wildwood Trl, Big Creek Township, MI 48636, USA", "cat": "address-google", "at": [-84.16642, 44.64844], "km": 0.3, "src": "openaddresses-mi", "county": "Oscoda"}
+{"q": "5751 Crystal Creek Ln, Washington Township", "cat": "address", "at": [-83.05787, 42.71906], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "2647 ridgecrest dr shelby township mi 48316", "cat": "address-typed", "at": [-83.08641, 42.6741], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "3880 Autumn Acres Dr Ne", "cat": "address-street-only", "at": [-85.57561, 43.11257], "km": 0.3, "src": "openaddresses-mi", "county": "Kent", "top": 5}
+{"q": "29264 Wagner Ave, Warren, MI 48093, USA", "cat": "address-google", "at": [-83.00117, 42.50957], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "14885 Snowden, Detroit", "cat": "address", "at": [-83.1771, 42.39856], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "2601 10th ave port huron mi 48060", "cat": "address-typed", "at": [-82.43573, 43.00212], "km": 0.3, "src": "openaddresses-mi", "county": "St. Clair"}
+{"q": "333 East Lakewood Boulevard", "cat": "address-street-only", "at": [-86.09482, 42.81113], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa", "top": 5}
+{"q": "12561 Red Ivy St, Holland Township, MI 49424, USA", "cat": "address-google", "at": [-86.09255, 42.8366], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "4181 Tributary Drive, Holland", "cat": "address", "at": [-86.1267, 42.84425], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "3079 ewald circle detroit mi 48238", "cat": "address-typed", "at": [-83.14498, 42.38567], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "12890 Centralia", "cat": "address-street-only", "at": [-83.29617, 42.38174], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "5031 E Nevada, Detroit, MI 48234, USA", "cat": "address-google", "at": [-83.05226, 42.42631], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "420 S Church St, Charlotte", "cat": "address", "at": [-84.84395, 42.55746], "km": 0.3, "src": "openaddresses-mi", "county": "Eaton"}
+{"q": "17253 anglin detroit mi 48212", "cat": "address-typed", "at": [-83.07462, 42.42081], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "5384 Hereford", "cat": "address-street-only", "at": [-82.92611, 42.4128], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "6233 S 25th St, Kalamazoo, MI 49048, USA", "cat": "address-google", "at": [-85.52034, 42.22699], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo"}
+{"q": "7612 E Pontaluna Rd, Nunica", "cat": "address", "at": [-86.05611, 43.13449], "km": 0.3, "src": "openaddresses-mi", "county": "Muskegon"}
+{"q": "6516 madison ave se grand rapids mi 49548", "cat": "address-typed", "at": [-85.65552, 42.84579], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "15523 West Parkway", "cat": "address-street-only", "at": [-83.26718, 42.40373], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "10718 Wayburn, Detroit, MI 48224, USA", "cat": "address-google", "at": [-82.95614, 42.41655], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "5495 E Summit Ave, Muskegon", "cat": "address", "at": [-86.10957, 43.19769], "km": 0.3, "src": "openaddresses-mi", "county": "Muskegon"}
+{"q": "13780 aylsworth rd homestead twp mi 49617", "cat": "address-typed", "at": [-85.96154, 44.60244], "km": 0.3, "src": "openaddresses-mi", "county": "Benzie"}
+{"q": "1748 Wyngate Dr", "cat": "address-street-only", "at": [-83.18342, 42.61111], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland", "top": 5}
+{"q": "372 Beaver Run, Holly, MI 48442, USA", "cat": "address-google", "at": [-83.64591, 42.79014], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "16856 Beech Daly, Redford", "cat": "address", "at": [-83.29593, 42.4121], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "1039 brooklawn rd troy mi 48084", "cat": "address-typed", "at": [-83.20244, 42.55697], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "12830 Maiden", "cat": "address-street-only", "at": [-82.97556, 42.40539], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "192 N Adams Rd, Rochester Hills, MI 48309, USA", "cat": "address-google", "at": [-83.19242, 42.68295], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "1046 Truxton Ave Ne, Grand Rapids", "cat": "address", "at": [-85.64296, 42.99754], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "37317 pocahontas dr clinton township mi 48036", "cat": "address-typed", "at": [-82.92718, 42.57115], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "16584 Chapel", "cat": "address-street-only", "at": [-83.25332, 42.41071], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "3365 W River Rd, Muskegon, MI 49445, USA", "cat": "address-google", "at": [-86.32627, 43.29552], "km": 0.3, "src": "openaddresses-mi", "county": "Muskegon"}
+{"q": "19975 Waltham, Detroit", "cat": "address", "at": [-82.9956, 42.44358], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "4547 spring hill inkster mi 48141", "cat": "address-typed", "at": [-83.32201, 42.27551], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "4140 Menton Ave", "cat": "address-street-only", "at": [-83.66584, 42.98551], "km": 0.3, "src": "openaddresses-mi", "county": "Genesee", "top": 5}
+{"q": "3445 Breton Valley Dr Se, Kentwood, MI 49512, USA", "cat": "address-google", "at": [-85.60606, 42.90114], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "20065 Delaware, Redford", "cat": "address", "at": [-83.30751, 42.43796], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "31 w breitmeyer pl mount clemens mi 48043", "cat": "address-typed", "at": [-82.89398, 42.58965], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "11660 Coyle", "cat": "address-street-only", "at": [-83.1929, 42.37362], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "21751 Randall St, Farmington Hills, MI 48336, USA", "cat": "address-google", "at": [-83.3533, 42.45118], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "8545 Harbor-Petoskey Rd, Harbor Springs", "cat": "address", "at": [-84.90305, 45.42553], "km": 0.3, "src": "openaddresses-mi", "county": "Emmet"}
+{"q": "5671 mabel rd whitewater twp mi 49690", "cat": "address-typed", "at": [-85.3588, 44.76812], "km": 0.3, "src": "openaddresses-mi", "county": "Grand Traverse"}
+{"q": "439 Coolidge Street", "cat": "address-street-only", "at": [-85.80072, 43.14754], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa", "top": 5}
+{"q": "2006 Waldons Ct, West Bloomfield, MI 48322, USA", "cat": "address-google", "at": [-83.32149, 42.5347], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "481 Alton Ave, Pontiac", "cat": "address", "at": [-83.28942, 42.61165], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "4281 heritage dr georgetown township mi 49426", "cat": "address-typed", "at": [-85.88957, 42.90353], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "10300 Young Ave Ne", "cat": "address-street-only", "at": [-85.46559, 43.15272], "km": 0.3, "src": "openaddresses-mi", "county": "Kent", "top": 5}
+{"q": "5447 Curtis Rd, Blair Twp, MI 49685, USA", "cat": "address-google", "at": [-85.68563, 44.66807], "km": 0.3, "src": "openaddresses-mi", "county": "Grand Traverse"}
+{"q": "22925 Venture Dr, Novi", "cat": "address", "at": [-83.46361, 42.45881], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "102 worden ave kalamazoo mi 49048", "cat": "address-typed", "at": [-85.50924, 42.28915], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo"}
+{"q": "6856 Norborne", "cat": "address-street-only", "at": [-83.29471, 42.33806], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "236 Riverside Dr, Mount Clemens, MI 48043, USA", "cat": "address-google", "at": [-82.86898, 42.58708], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "4288 Escape Dr, Kalamazoo", "cat": "address", "at": [-85.64158, 42.27793], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo"}
+{"q": "1100 bolen rd muskegon mi 49442", "cat": "address-typed", "at": [-86.11489, 43.23302], "km": 0.3, "src": "openaddresses-mi", "county": "Muskegon"}
+{"q": "218 S Water St", "cat": "address-street-only", "at": [-85.76309, 42.62251], "km": 0.3, "src": "openaddresses-mi", "county": "Allegan", "top": 5}
+{"q": "600 Cypress St, Midland, MI 48642, USA", "cat": "address-google", "at": [-84.18587, 43.60594], "km": 0.3, "src": "openaddresses-mi", "county": "Midland"}
+{"q": "20046 Kingsville, Detroit", "cat": "address", "at": [-82.93499, 42.42883], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "1196 north white street grand rapids mi 49534", "cat": "address-typed", "at": [-85.81457, 42.98061], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "18317 Ohio", "cat": "address-street-only", "at": [-83.15672, 42.42588], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}
+{"q": "3890 Mapleleaf Rd, Waterford, MI 48328, USA", "cat": "address-google", "at": [-83.36253, 42.62812], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "19230 Brady, Redford", "cat": "address", "at": [-83.28825, 42.43011], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "5864 french rd detroit mi 48213", "cat": "address-typed", "at": [-82.99666, 42.39401], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "5526 Traverse Rd", "cat": "address-street-only", "at": [-85.82161, 44.54775], "km": 0.3, "src": "openaddresses-mi", "county": "Benzie", "top": 5}
+{"q": "16141 Via Mera, Macomb Township, MI 48042, USA", "cat": "address-google", "at": [-82.96404, 42.70934], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "4961 Chauncey Dr Ne, Belmont", "cat": "address", "at": [-85.55286, 43.05019], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "19480 scenic harbour dr northville mi 48167", "cat": "address-typed", "at": [-83.45867, 42.42938], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "19 19th St", "cat": "address-street-only", "at": [-86.10622, 42.78052], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa", "top": 5}
+{"q": "7837 Emmett Rd, Brockway Twp, MI 48097, USA", "cat": "address-google", "at": [-82.76853, 43.12607], "km": 0.3, "src": "openaddresses-mi", "county": "St. Clair"}
+{"q": "21517 Statler St, Saint Clair Shores", "cat": "address", "at": [-82.8993, 42.48379], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb"}
+{"q": "14954 hartwell detroit mi 48227", "cat": "address-typed", "at": [-83.1776, 42.39948], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "43176 Emerson Way", "cat": "address-street-only", "at": [-83.47565, 42.50524], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland", "top": 5}
+{"q": "4043 56th Ave, Zeeland Township, MI 49426, USA", "cat": "address-google", "at": [-85.9228, 42.84131], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "1575 Cortland, Detroit", "cat": "address", "at": [-83.10592, 42.39106], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "148 west roosevelt avenue zeeland mi 49464", "cat": "address-typed", "at": [-86.02352, 42.81944], "km": 0.3, "src": "openaddresses-mi", "county": "Ottawa"}
+{"q": "45014 Tanglewood Ct", "cat": "address-street-only", "at": [-83.06261, 42.62579], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb", "top": 5}
+{"q": "8341 Interlochen St, Kalamazoo, MI 49009, USA", "cat": "address-google", "at": [-85.69513, 42.19618], "km": 0.3, "src": "openaddresses-mi", "county": "Kalamazoo"}
+{"q": "6092 Wilderness Dr, Mancelona", "cat": "address", "at": [-84.89608, 44.94352], "km": 0.3, "src": "openaddresses-mi", "county": "Antrim"}
+{"q": "21613 glenco detroit mi 48219", "cat": "address-typed", "at": [-83.25589, 42.42113], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "3822 Galaxy Blvd", "cat": "address-street-only", "at": [-83.07319, 42.6185], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb", "top": 5}
+{"q": "3925 Lone Pine Rd, West Bloomfield, MI 48323, USA", "cat": "address-google", "at": [-83.35934, 42.57276], "km": 0.3, "src": "openaddresses-mi", "county": "Oakland"}
+{"q": "2640 Elmridge Dr Nw, Grand Rapids", "cat": "address", "at": [-85.74226, 43.01281], "km": 0.3, "src": "openaddresses-mi", "county": "Kent"}
+{"q": "7000 kinmore dearborn heights mi 48127", "cat": "address-typed", "at": [-83.28868, 42.33935], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "26905 Koerber St", "cat": "address-street-only", "at": [-82.88571, 42.4888], "km": 0.3, "src": "openaddresses-mi", "county": "Macomb", "top": 5}
+{"q": "27226 Helen, Taylor, MI 48180, USA", "cat": "address-google", "at": [-83.30491, 42.19036], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "4310 Adams Cir, Wayne", "cat": "address", "at": [-83.37038, 42.27542], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne"}
+{"q": "2100 26th st allegan mi 49010", "cat": "address-typed", "at": [-85.80078, 42.57318], "km": 0.3, "src": "openaddresses-mi", "county": "Allegan"}
+{"q": "5858 St Aubin", "cat": "address-street-only", "at": [-83.04875, 42.37152], "km": 0.3, "src": "openaddresses-mi", "county": "Wayne", "top": 5}

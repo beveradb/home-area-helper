@@ -1,0 +1,758 @@
+{"q": "76 George Heck Rd, Union, CT 06076, USA", "cat": "address-google", "at": [-72.21257, 41.99892], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "403 Maple St, Killingly", "cat": "address", "at": [-71.89239, 41.81556], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "7 lockwood st brooklyn ct 06234", "cat": "address-typed", "at": [-71.89546, 41.79375], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "75 E Old Route 6", "cat": "address-street-only", "at": [-72.03204, 41.78007], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "18 Old Route 12, Thompson, CT 06277, USA", "cat": "address-google", "at": [-71.89466, 41.9412], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "252 Pickett Rd, Plainfield", "cat": "address", "at": [-71.91112, 41.70404], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "279 dow rd plainfield ct 06374", "cat": "address-typed", "at": [-71.89118, 41.66871], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "1 Jackson Rd", "cat": "address-street-only", "at": [-71.92659, 41.71413], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "462 Woodstock Ave, Putnam, CT 06260, USA", "cat": "address-google", "at": [-71.92899, 41.92874], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "320 Thompson Hill Rd, Thompson", "cat": "address", "at": [-71.86587, 41.96234], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "127 thompson pike killingly ct 06241", "cat": "address-typed", "at": [-71.86907, 41.88374], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "230 Woodward Rd", "cat": "address-street-only", "at": [-71.99645, 41.79853], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "92 Gloria Ave, Killingly, CT 06239, USA", "cat": "address-google", "at": [-71.90235, 41.77259], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "18 Lake View Dr, Ashford", "cat": "address", "at": [-72.19338, 41.94142], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "826 westford rd ashford ct 06278", "cat": "address-typed", "at": [-72.17427, 41.91796], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "710 Chestnut Hill Rd", "cat": "address-street-only", "at": [-71.86077, 41.87505], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "442 Wylie School Rd, Voluntown, CT 06384, USA", "cat": "address-google", "at": [-71.8349, 41.60578], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "284 Barrett Hill Rd, Brooklyn", "cat": "address", "at": [-71.94203, 41.82115], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "20 gorman rd brooklyn ct 06234", "cat": "address-typed", "at": [-71.93195, 41.79201], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "66 Ring St", "cat": "address-street-only", "at": [-71.90259, 41.91247], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "19 Cottage St, Plainfield, CT 06354, USA", "cat": "address-google", "at": [-71.86433, 41.7189], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "199 Gooseneck Hill Rd, Canterbury", "cat": "address", "at": [-72.00817, 41.65695], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "207 quassett rd pomfret ct 06259", "cat": "address-typed", "at": [-71.98006, 41.90876], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "697 Plainfield Pike", "cat": "address-street-only", "at": [-71.84956, 41.689], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "10 James St, Plainfield, CT 06374, USA", "cat": "address-google", "at": [-71.92946, 41.67364], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "268 Mashamoquet Rd, Pomfret", "cat": "address", "at": [-71.98198, 41.86072], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "455 n main st plainfield ct 06354", "cat": "address-typed", "at": [-71.86874, 41.71862], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "136 Old Town Rd", "cat": "address-street-only", "at": [-72.20195, 41.93909], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "353 Kennedy Dr, Putnam, CT 06260, USA", "cat": "address-google", "at": [-71.90682, 41.92193], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "200 Wormwood Hill Rd, Ashford", "cat": "address", "at": [-72.19128, 41.83755], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "94 miller rd chaplin ct 06235", "cat": "address-typed", "at": [-72.11636, 41.77365], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "69 Elmdale Rd", "cat": "address-street-only", "at": [-71.97359, 41.6884], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "16 Winsor Ave, Plainfield, CT 06374, USA", "cat": "address-google", "at": [-71.91801, 41.68289], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "24 Brunswick Ave, Plainfield", "cat": "address", "at": [-71.86489, 41.7178], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "143 green hollow rd killingly ct 06239", "cat": "address-typed", "at": [-71.88035, 41.7911], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "225 N Shore Rd", "cat": "address-street-only", "at": [-71.90272, 41.86264], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "90 Estabrook Rd, Hampton, CT 06247, USA", "cat": "address-google", "at": [-72.07707, 41.79958], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "400 N Society Rd, Canterbury", "cat": "address", "at": [-71.99434, 41.73769], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "259 thompson hill rd thompson ct 06277", "cat": "address-typed", "at": [-71.87111, 41.96455], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "122 Childs Hill Rd", "cat": "address-street-only", "at": [-71.97297, 41.95705], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "365 Pomfret St, Pomfret, CT 06259, USA", "cat": "address-google", "at": [-71.96154, 41.88334], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "148 Main St, Sterling", "cat": "address", "at": [-71.83262, 41.71197], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "74 school st putnam ct 06260", "cat": "address-typed", "at": [-71.90677, 41.91514], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "9 Leon St", "cat": "address-street-only", "at": [-71.83873, 42.02308], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "397 Thompson Rd, Thompson, CT 06277, USA", "cat": "address-google", "at": [-71.86045, 41.96137], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "1178 Plainfield Pike, Sterling", "cat": "address", "at": [-71.8072, 41.6938], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "232 old colony rd eastford ct 06242", "cat": "address-typed", "at": [-72.08114, 41.89994], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "11 Sunset Dr", "cat": "address-street-only", "at": [-71.94779, 41.76503], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "58 First St(Plainfield), Plainfield, CT 06374, USA", "cat": "address-google", "at": [-71.92186, 41.67623], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "110 Gate St, Voluntown", "cat": "address", "at": [-71.86739, 41.57644], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "9 pitkin rd putnam ct 06260", "cat": "address-typed", "at": [-71.87793, 41.91252], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "17 Sunset Ave", "cat": "address-street-only", "at": [-71.90125, 41.90405], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "164 Squaw Hollow Rd, Ashford, CT 06278, USA", "cat": "address-google", "at": [-72.19122, 41.85273], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "407 Tarbox Rd, Plainfield", "cat": "address", "at": [-71.94945, 41.65482], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "22 n society rd canterbury ct 06331", "cat": "address-typed", "at": [-71.97211, 41.7063], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "129 Woodward St", "cat": "address-street-only", "at": [-71.88104, 41.82312], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "137 Quaddick Town Farm Rd, Thompson, CT 06277, USA", "cat": "address-google", "at": [-71.80473, 41.99618], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "26 High St, Putnam", "cat": "address", "at": [-71.91441, 41.91469], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "62 snake meadow hill rd plainfield ct 06354", "cat": "address-typed", "at": [-71.84433, 41.73286], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "17 Quaddick Rd", "cat": "address-street-only", "at": [-71.86121, 41.95768], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "327 Ference Rd, Ashford, CT 06278, USA", "cat": "address-google", "at": [-72.19239, 41.93955], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "36 Seward St, Putnam", "cat": "address", "at": [-71.90311, 41.91087], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "60 old tpke thompson ct 06262", "cat": "address-typed", "at": [-71.95615, 42.02024], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "195 Cemetery Rd", "cat": "address-street-only", "at": [-72.0456, 41.68039], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "496 Center Rd, Woodstock, CT 06282, USA", "cat": "address-google", "at": [-72.04237, 41.96843], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "24 Breaults Landing Rd, Thompson", "cat": "address", "at": [-71.81428, 41.95915], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "209 gorman rd brooklyn ct 06234", "cat": "address-typed", "at": [-71.93657, 41.77929], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "501 Perrin Rd", "cat": "address-street-only", "at": [-72.04735, 41.92382], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "44 Bennett Rd, Voluntown, CT 06384, USA", "cat": "address-google", "at": [-71.80795, 41.57913], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "26 Gayhead Rd, Canterbury", "cat": "address", "at": [-72.02546, 41.68332], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "64 pheasant ln brooklyn ct 06234", "cat": "address-typed", "at": [-71.9277, 41.79044], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "54 Chaplin St", "cat": "address-street-only", "at": [-72.12781, 41.79534], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "77 Loyola Rd, Woodstock, CT 06281, USA", "cat": "address-google", "at": [-71.98161, 41.92089], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "54 Aldrich Ave, Plainfield", "cat": "address", "at": [-71.88171, 41.70642], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "100 tatnic rd brooklyn ct 06234", "cat": "address-typed", "at": [-71.96803, 41.78084], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "40 Fitts Rd", "cat": "address-street-only", "at": [-72.12456, 41.87394], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "11 Pierce Ave, Brooklyn, CT 06234, USA", "cat": "address-google", "at": [-71.95173, 41.78224], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "55 Rodgers Rd, Killingly", "cat": "address", "at": [-71.79682, 41.89899], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "30 furnace st killingly ct 06239", "cat": "address-typed", "at": [-71.88318, 41.80394], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "15 Highland Rd", "cat": "address-street-only", "at": [-71.84363, 41.9969], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "5 Huntley Rd, Killingly, CT 06241, USA", "cat": "address-google", "at": [-71.88371, 41.86314], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "127 Daggett St, Plainfield", "cat": "address", "at": [-71.87997, 41.71933], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "242 moosup pond rd plainfield ct 06354", "cat": "address-typed", "at": [-71.8856, 41.73718], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "10 Vosler Dr", "cat": "address-street-only", "at": [-71.8812, 41.71058], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "296 Route 171, Woodstock, CT 06281, USA", "cat": "address-google", "at": [-71.96309, 41.93765], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "133 Bailey Woods Rd, Brooklyn", "cat": "address", "at": [-71.9448, 41.76516], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "65 pudding hill rd scotland ct 06247", "cat": "address-typed", "at": [-72.06853, 41.70319], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "28 Old Town Rd", "cat": "address-street-only", "at": [-72.1949, 41.93502], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "40 Colleen St, Killingly, CT 06239, USA", "cat": "address-google", "at": [-71.83522, 41.79586], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "253 Wilsonville Rd, Thompson", "cat": "address", "at": [-71.86536, 42.00901], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "59 oak dr woodstock ct 06282", "cat": "address-typed", "at": [-72.05812, 41.95677], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "142 Cooney Rd", "cat": "address-street-only", "at": [-71.93882, 41.83595], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "305 E Quasset Rd, Woodstock, CT 06281, USA", "cat": "address-google", "at": [-71.98158, 41.91723], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "6 Deerfield Shrs, Sterling", "cat": "address", "at": [-71.79943, 41.69154], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "424 south st brooklyn ct 06234", "cat": "address-typed", "at": [-71.89407, 41.79853], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "273 Cemetery Rd", "cat": "address-street-only", "at": [-72.05235, 41.67383], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "36 Walnut St, Killingly, CT 06239, USA", "cat": "address-google", "at": [-71.8936, 41.81372], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "105 Ragged Hill Rd, Pomfret", "cat": "address", "at": [-72.03805, 41.90295], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "18 smith st putnam ct 06260", "cat": "address-typed", "at": [-71.90915, 41.9251], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "23 Woodstock Mdws", "cat": "address-street-only", "at": [-71.96212, 41.95761], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "44 Senexet Village Rd, Woodstock, CT 06281, USA", "cat": "address-google", "at": [-71.93554, 41.92945], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "186 S Bear Hill Rd, Chaplin", "cat": "address", "at": [-72.12096, 41.77997], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "275 breakneck hill rd killingly ct 06241", "cat": "address-typed", "at": [-71.85883, 41.85825], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "20 Leyden St", "cat": "address-street-only", "at": [-71.89942, 41.91849], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "83 Aspinock Rd, Putnam, CT 06260, USA", "cat": "address-google", "at": [-71.8633, 41.88897], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "147 Mansfield Rd, Ashford", "cat": "address", "at": [-72.1634, 41.8546], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "31 river rd sterling ct 06377", "cat": "address-typed", "at": [-71.82937, 41.72188], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "173 Angel Rd", "cat": "address-street-only", "at": [-72.00591, 41.91009], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "29 Red Bridge Rd, Thompson, CT 06255, USA", "cat": "address-google", "at": [-71.90541, 41.98008], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "131 Kozey Rd, Eastford", "cat": "address", "at": [-72.12591, 41.93416], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "443 pumpkin hill rd ashford ct 06278", "cat": "address-typed", "at": [-72.12578, 41.84219], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "290 Pendleton Hill Rd", "cat": "address-street-only", "at": [-71.85374, 41.55719], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "295 Snake Meadow Rd, Plainfield, CT 06354, USA", "cat": "address-google", "at": [-71.85352, 41.7487], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "546 E Thompson Rd, Thompson", "cat": "address", "at": [-71.81638, 42.00393], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "137 s main st brooklyn ct 06234", "cat": "address-typed", "at": [-71.89187, 41.80005], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "250 Calvin French Rd", "cat": "address-street-only", "at": [-71.79615, 41.75534], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "360 Child Rd, Woodstock, CT 06281, USA", "cat": "address-google", "at": [-72.04908, 41.99185], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "506 Westford Rd, Ashford", "cat": "address", "at": [-72.16864, 41.89672], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "359 s main st putnam ct 06260", "cat": "address-typed", "at": [-71.89696, 41.90511], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "11 Pleasantview Dr", "cat": "address-street-only", "at": [-71.89197, 41.79566], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "291 Bingham Rd, Lot 9, Canterbury, CT 06331, USA", "cat": "address-google", "at": [-72.04112, 41.68365], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "4 Beech St, Woodstock", "cat": "address", "at": [-71.94574, 41.94664], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "14 collelo ave plainfield ct 06354", "cat": "address-typed", "at": [-71.8673, 41.72493], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "208 Putnam Pike", "cat": "address-street-only", "at": [-71.87886, 41.85543], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "43 Five Mile River Rd, Putnam, CT 06260, USA", "cat": "address-google", "at": [-71.86271, 41.90094], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "449 Main St, Killingly", "cat": "address", "at": [-71.87717, 41.81271], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "61 shippee schoolhouse rd killingly ct 06239", "cat": "address-typed", "at": [-71.7934, 41.79868], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "293 Valentine Rd", "cat": "address-street-only", "at": [-71.98214, 41.82831], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "129 Breakneck Hill Rd, Killingly, CT 06241, USA", "cat": "address-google", "at": [-71.85787, 41.84909], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "54 Mechanic St, Killingly", "cat": "address", "at": [-71.88357, 41.80796], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "7 sunset ave putnam ct 06260", "cat": "address-typed", "at": [-71.90179, 41.90349], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "74 Mill St", "cat": "address-street-only", "at": [-71.91026, 41.92302], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "35 Carter St, Killingly, CT 06239, USA", "cat": "address-google", "at": [-71.88182, 41.79941], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "11 Kerr Rd, Canterbury", "cat": "address", "at": [-71.95806, 41.7432], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "1630 route 171 woodstock ct 06282", "cat": "address-typed", "at": [-72.06943, 41.94204], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "977 Providence Pike", "cat": "address-street-only", "at": [-71.80782, 41.78914], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "821 Pomfret St, Pomfret, CT 06259, USA", "cat": "address-google", "at": [-71.95494, 41.91257], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "621 Route 171, Woodstock", "cat": "address", "at": [-71.9934, 41.93887], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "64 fay rd pomfret ct 06259", "cat": "address-typed", "at": [-72.02353, 41.84019], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "70 Jackson Rd", "cat": "address-street-only", "at": [-71.92045, 41.71275], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "249 Mechanic St, Killingly, CT 06239, USA", "cat": "address-google", "at": [-71.88392, 41.81458], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "1619 North Rd, Killingly", "cat": "address", "at": [-71.82408, 41.88432], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "261 turnpike rd ashford ct 06278", "cat": "address-typed", "at": [-72.19604, 41.91712], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "21 Pickett Rd", "cat": "address-street-only", "at": [-71.91605, 41.71833], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "60 Red Oak Dr, Killingly, CT 06239, USA", "cat": "address-google", "at": [-71.87474, 41.77925], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "334 Brandy Hill Rd, Thompson", "cat": "address", "at": [-71.82379, 41.96163], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "77 old brown rd union ct 06076", "cat": "address-typed", "at": [-72.21061, 41.99202], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "105 Wylie School Rd", "cat": "address-street-only", "at": [-71.82296, 41.58728], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "289 Drown Rd, Pomfret, CT 06259, USA", "cat": "address-google", "at": [-72.02734, 41.84168], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "449 Newport Rd, Sterling", "cat": "address", "at": [-71.79743, 41.67153], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "318 newport rd sterling ct 06373", "cat": "address-typed", "at": [-71.80436, 41.67746], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "162 Laurel Hill Dr", "cat": "address-street-only", "at": [-72.06439, 41.95265], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "281 Main St, Killingly, CT 06239, USA", "cat": "address-google", "at": [-71.88023, 41.80855], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "10 Johnson Rd, Pomfret", "cat": "address", "at": [-72.00385, 41.91128], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "23 fieldstone rd killingly ct 06241", "cat": "address-typed", "at": [-71.85569, 41.88017], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "769 Ekonk Hill Rd", "cat": "address-street-only", "at": [-71.84569, 41.6231], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "395 S Canterbury Rd, Canterbury, CT 06331, USA", "cat": "address-google", "at": [-71.97443, 41.66089], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "307 E Quasset Rd, Woodstock", "cat": "address", "at": [-71.9819, 41.91708], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "165 westford hill rd ashford ct 06278", "cat": "address-typed", "at": [-72.18355, 41.89422], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "41 Rachel Dr", "cat": "address-street-only", "at": [-71.88733, 41.96852], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "38 Laurel Dr, Woodstock, CT 06281, USA", "cat": "address-google", "at": [-71.94709, 41.94642], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "686 Squaw Rock Rd, Plainfield", "cat": "address", "at": [-71.86734, 41.75733], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "29 bonosconi dr putnam ct 06260", "cat": "address-typed", "at": [-71.92043, 41.92766], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "142 Canterbury Rd", "cat": "address-street-only", "at": [-71.93177, 41.68627], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "162 Coomer Hill Rd, Killingly, CT 06241, USA", "cat": "address-google", "at": [-71.82551, 41.81333], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "137 Southworth Dr, Ashford", "cat": "address", "at": [-72.17108, 41.85103], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "116 laurel dr killingly ct 06241", "cat": "address-typed", "at": [-71.90534, 41.82718], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "190 Singleton Rd", "cat": "address-street-only", "at": [-72.10442, 41.81133], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "236 Killingly Rd, Pomfret, CT 06259, USA", "cat": "address-google", "at": [-71.93991, 41.8501], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "224 Ballard Rd, Thompson", "cat": "address", "at": [-71.88995, 41.93725], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "215 stetson rd brooklyn ct 06234", "cat": "address-typed", "at": [-72.00769, 41.773], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "839 Wrights Crossing Rd", "cat": "address-street-only", "at": [-71.9304, 41.89729], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "219 Parish Hill Rd, Chaplin, CT 06235, USA", "cat": "address-google", "at": [-72.10197, 41.7562], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "50 Richmond Rd, Putnam", "cat": "address", "at": [-71.92116, 41.91107], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "141 daggett st plainfield ct 06354", "cat": "address-typed", "at": [-71.87951, 41.72004], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "16 Stearns St", "cat": "address-street-only", "at": [-71.87673, 41.811], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "1 Fairway Dr, Thompson, CT 06255, USA", "cat": "address-google", "at": [-71.879, 42.00753], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "60 Day St, Brooklyn", "cat": "address", "at": [-71.90139, 41.80366], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "3 jason hts thompson ct 06277", "cat": "address-typed", "at": [-71.84602, 41.988], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "400 Deerfield Rd", "cat": "address-street-only", "at": [-71.96817, 41.898], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "148 Furnace St, Killingly, CT 06239, USA", "cat": "address-google", "at": [-71.883, 41.79984], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "55 Rich Rd, Thompson", "cat": "address", "at": [-71.85238, 42.01277], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "469 east putnam rd putnam ct 06260", "cat": "address-typed", "at": [-71.82147, 41.93205], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "246 Prospect St", "cat": "address-street-only", "at": [-71.98084, 42.00055], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "399 East Putnam Rd, Putnam, CT 06260, USA", "cat": "address-google", "at": [-71.82184, 41.92706], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "179 Stetson Rd, Brooklyn", "cat": "address", "at": [-72.00937, 41.77461], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "887 riverside dr thompson ct 06255", "cat": "address-typed", "at": [-71.89634, 41.98321], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "1005 Buckley Hwy", "cat": "address-street-only", "at": [-72.1545, 41.99326], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "51 High Meadow Dr, Plainfield, CT 06374, USA", "cat": "address-google", "at": [-71.89069, 41.67266], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "278 Paine Rd, Pomfret", "cat": "address", "at": [-72.03834, 41.84424], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "309 barlow cemetery rd woodstock ct 06281", "cat": "address-typed", "at": [-72.06293, 41.92739], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "5 Lake St", "cat": "address-street-only", "at": [-71.87417, 41.71995], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "1103 Buckley Hwy, Union, CT 06076, USA", "cat": "address-google", "at": [-72.14758, 42.00534], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "235 Main St(Moosup), Plainfield", "cat": "address", "at": [-71.87709, 41.71837], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "9 river ridge rd killingly ct 06239", "cat": "address-typed", "at": [-71.89186, 41.81058], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "199 Sunset Ave", "cat": "address-street-only", "at": [-71.90096, 41.90387], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "27 Valley View Rd, Woodstock, CT 06281, USA", "cat": "address-google", "at": [-72.06848, 41.94979], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "25 Ward Ave, Plainfield", "cat": "address", "at": [-71.88312, 41.71181], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "3020 david ave killingly ct 06239", "cat": "address-typed", "at": [-71.84824, 41.80064], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "75 Cranska Oaks Rd", "cat": "address-street-only", "at": [-71.87829, 41.71224], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "39 Woodstock Ave, Putnam, CT 06260, USA", "cat": "address-google", "at": [-71.91188, 41.92096], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "19 Snake Meadow Hill Rd, Plainfield", "cat": "address", "at": [-71.84717, 41.73047], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "169 brown rd brooklyn ct 06234", "cat": "address-typed", "at": [-71.93392, 41.80035], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "276 N Canterbury Rd", "cat": "address-street-only", "at": [-71.96624, 41.72872], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "49 Bonnette Ave, Thompson, CT 06277, USA", "cat": "address-google", "at": [-71.83918, 42.02225], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "263 S Bear Hill Rd, Chaplin", "cat": "address", "at": [-72.11561, 41.78297], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "669 bailey hill rd killingly ct 06241", "cat": "address-typed", "at": [-71.81408, 41.82816], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "18 Phillips St", "cat": "address-street-only", "at": [-71.92414, 41.68218], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "21 Easy St, Plainfield, CT 06374, USA", "cat": "address-google", "at": [-71.92653, 41.67341], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "265 S Main St, Putnam", "cat": "address", "at": [-71.90103, 41.90776], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "1158 riverside dr thompson ct 06255", "cat": "address-typed", "at": [-71.90034, 41.99993], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "20 Sara Ln", "cat": "address-street-only", "at": [-71.88329, 41.72449], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "148 Sand Hill Rd, Voluntown, CT 06384, USA", "cat": "address-google", "at": [-71.82544, 41.51878], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "224 Pomfret St, Putnam", "cat": "address", "at": [-71.91523, 41.91074], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "586 hampton rd pomfret ct 06259", "cat": "address-typed", "at": [-72.00725, 41.85489], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "2 Pratt Rd", "cat": "address-street-only", "at": [-71.91237, 41.66479], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "71 Bunny Ln, Brooklyn, CT 06234, USA", "cat": "address-google", "at": [-71.9087, 41.80373], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "4 Anne Cir, Sterling", "cat": "address", "at": [-71.82959, 41.71204], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "4 wolf den rd brooklyn ct 06234", "cat": "address-typed", "at": [-71.94996, 41.78828], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "195 Cranberry Bog Rd", "cat": "address-street-only", "at": [-71.83817, 41.80111], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "140 Putnam Rd, Killingly, CT 06241, USA", "cat": "address-google", "at": [-71.85448, 41.89066], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "20 Linda Ln, Thompson", "cat": "address", "at": [-71.93487, 42.02141], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "65 cady ln woodstock ct 06281", "cat": "address-typed", "at": [-71.986, 41.98035], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "282 W Thompson Rd", "cat": "address-street-only", "at": [-71.91281, 41.94427], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "38 Edwardsen St, Killingly, CT 06239, USA", "cat": "address-google", "at": [-71.89731, 41.77931], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "272 Gorman Rd, Brooklyn", "cat": "address", "at": [-71.93493, 41.77534], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "1008 buckley hwy union ct 06076", "cat": "address-typed", "at": [-72.15591, 41.99386], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "91 Bennett Dr", "cat": "address-street-only", "at": [-72.05236, 41.746], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "65 Ide Perrin Rd, Woodstock, CT 06281, USA", "cat": "address-google", "at": [-72.05092, 42.02118], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "230 Lake St, Plainfield", "cat": "address", "at": [-71.86221, 41.72722], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "76 five mile river rd putnam ct 06260", "cat": "address-typed", "at": [-71.85962, 41.90209], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "17 George St", "cat": "address-street-only", "at": [-71.9525, 41.70978], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "71 Flat Rock Rd, Plainfield, CT 06374, USA", "cat": "address-google", "at": [-71.87994, 41.64782], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "77 Day St, Brooklyn", "cat": "address", "at": [-71.90262, 41.80427], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "49 hagstrom rd thompson ct 06281", "cat": "address-typed", "at": [-71.93592, 41.99444], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "146 Squaw Rock Rd", "cat": "address-street-only", "at": [-71.88528, 41.72523], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "19 Hell Hollow Rd, Sterling, CT 06384, USA", "cat": "address-google", "at": [-71.84896, 41.64528], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "45 Country Club Rd, Killingly", "cat": "address", "at": [-71.88347, 41.8715], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "430 sterling hill rd plainfield ct 06354", "cat": "address-typed", "at": [-71.85071, 41.6985], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "188 Sherman Rd", "cat": "address-street-only", "at": [-72.09047, 41.97216], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "394 Walnut St, Putnam, CT 06260, USA", "cat": "address-google", "at": [-71.87906, 41.91436], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "271 Brooklyn Tpke, Scotland", "cat": "address", "at": [-72.11182, 41.71633], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "513 fallbrook road ext killingly ct 06239", "cat": "address-typed", "at": [-71.87708, 41.78902], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "21 Putnam Rd", "cat": "address-street-only", "at": [-71.90789, 41.7239], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "84 Church St, Thompson, CT 06277, USA", "cat": "address-google", "at": [-71.90466, 41.93695], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "356 Westford Rd, Ashford", "cat": "address", "at": [-72.1657, 41.8873], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "67 james rd voluntown ct 06384", "cat": "address-typed", "at": [-71.81254, 41.57036], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "41 Rindge Rd", "cat": "address-street-only", "at": [-72.10186, 41.97608], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "28 Aldrich Rd, Putnam, CT 06260, USA", "cat": "address-google", "at": [-71.86866, 41.91454], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "49 Ridge Rd, Chaplin", "cat": "address", "at": [-72.13212, 41.78916], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "214 n society rd canterbury ct 06331", "cat": "address-typed", "at": [-71.98904, 41.71918], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "394 Thompson Rd", "cat": "address-street-only", "at": [-71.86144, 41.96133], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "359 Waterfall Rd, Ashford, CT 06278, USA", "cat": "address-google", "at": [-72.18388, 41.94273], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "65 Ide Perrin Rd, Woodstock", "cat": "address", "at": [-72.05133, 42.01914], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "20 sand hill rd woodstock ct 06282", "cat": "address-typed", "at": [-72.06457, 41.94884], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "605 Margaret Henry Rd", "cat": "address-street-only", "at": [-71.82431, 41.75383], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "53 Colleen St, Killingly, CT 06239, USA", "cat": "address-google", "at": [-71.83448, 41.79539], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "241 Church St, Putnam", "cat": "address", "at": [-71.9093, 41.92204], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "39 flagg st putnam ct 06260", "cat": "address-typed", "at": [-71.89649, 41.9164], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "65 Wylie School Rd", "cat": "address-street-only", "at": [-71.82448, 41.58403], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "1111 Buckley Hwy, Union, CT 06076, USA", "cat": "address-google", "at": [-72.14745, 42.00632], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "530 Porter Pond Rd, Sterling", "cat": "address", "at": [-71.8221, 41.65973], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "26 old plainfield rd canterbury ct 06331", "cat": "address-typed", "at": [-71.96582, 41.70003], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "230 N Shore Rd", "cat": "address-street-only", "at": [-71.90353, 41.86243], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "93 Woodstock Rd, Woodstock, CT 06281, USA", "cat": "address-google", "at": [-71.9901, 41.98628], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "84 Dark Lantern Hill Rd, Killingly", "cat": "address", "at": [-71.8025, 41.79346], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "218 five mile river rd putnam ct 06260", "cat": "address-typed", "at": [-71.85042, 41.90845], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "19 Winthrop St", "cat": "address-street-only", "at": [-71.88211, 41.81068], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "162 Wright Pond Rd, Canterbury, CT 06331, USA", "cat": "address-google", "at": [-72.01358, 41.74941], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "55 Indian Spring Rd, Woodstock", "cat": "address", "at": [-72.069, 41.94654], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "23 john perry rd eastford ct 06242", "cat": "address-typed", "at": [-72.08294, 41.89067], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "39 Stickney Hill Rd", "cat": "address-street-only", "at": [-72.19149, 41.97756], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "220 Pumpkin Hill Rd, Ashford, CT 06278, USA", "cat": "address-google", "at": [-72.12674, 41.85728], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "40 Park Rd, Plainfield", "cat": "address", "at": [-71.9158, 41.72586], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "136 woodstock rd woodstock ct 06281", "cat": "address-typed", "at": [-71.98641, 41.98969], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "49 Ross Hill Rd", "cat": "address-street-only", "at": [-71.81695, 41.90017], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "131 Shippee Schoolhouse Rd, Killingly, CT 06239, USA", "cat": "address-google", "at": [-71.7932, 41.80349], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "178 S Main St, Brooklyn", "cat": "address", "at": [-71.88873, 41.80136], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "44 slade rd ashford ct 06278", "cat": "address-typed", "at": [-72.15677, 41.86171], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "383 Green Hollow Rd", "cat": "address-street-only", "at": [-71.88605, 41.7443], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "27 Ridgewood Dr, Woodstock, CT 06281, USA", "cat": "address-google", "at": [-71.99514, 41.9774], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "3 Mohegan St, Putnam", "cat": "address", "at": [-71.90577, 41.92234], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "101 david cir putnam ct 06260", "cat": "address-typed", "at": [-71.90923, 41.93144], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "89 Route 169", "cat": "address-street-only", "at": [-71.95523, 41.9226], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "49 Green Acres Ln, Thompson, CT 06255, USA", "cat": "address-google", "at": [-71.93523, 42.01954], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "7 S Main St, Plainfield", "cat": "address", "at": [-71.88047, 41.71263], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "57 exley rd plainfield ct 06374", "cat": "address-typed", "at": [-71.95413, 41.69723], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "174 N Sterling Rd", "cat": "address-street-only", "at": [-71.84645, 41.72731], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "65 Ide Perrin Rd, Woodstock, CT 06281, USA", "cat": "address-google", "at": [-72.05061, 42.01973], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "623 Fabyan Rd, Thompson", "cat": "address", "at": [-71.93974, 42.01471], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "19 richard st killingly ct 06239", "cat": "address-typed", "at": [-71.87706, 41.82517], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "326 Fabyan Rd", "cat": "address-street-only", "at": [-71.93155, 42.00315], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "786 Five Mile River Rd, Putnam, CT 06260, USA", "cat": "address-google", "at": [-71.80449, 41.91002], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "78 Daggett St, Plainfield", "cat": "address", "at": [-71.88143, 41.71694], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "97 colonial rd plainfield ct 06374", "cat": "address-typed", "at": [-71.90295, 41.67381], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "359 Valley Rd", "cat": "address-street-only", "at": [-71.84171, 41.83642], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "101 Sawmill Hill Rd, Sterling, CT 06377, USA", "cat": "address-google", "at": [-71.82706, 41.76367], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "462 Providence Pike, Putnam", "cat": "address", "at": [-71.84149, 41.92269], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "78 drown rd pomfret ct 06259", "cat": "address-typed", "at": [-72.03253, 41.85404], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut"}
+{"q": "29 W View Dr", "cat": "address-street-only", "at": [-71.9868, 41.94189], "km": 0.3, "src": "openaddresses-ct", "county": "Northeastern Connecticut", "top": 5}
+{"q": "360 Doolittle Dr, Norfolk, CT 06058, USA", "cat": "address-google", "at": [-73.16489, 42.0239], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "29 Hillside Rd, Harwinton", "cat": "address", "at": [-73.09748, 41.74313], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "140 sandy beach rd goshen ct 06756", "cat": "address-typed", "at": [-73.25661, 41.83257], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "40 Middle Ln", "cat": "address-street-only", "at": [-73.0807, 41.85682], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "284 Locust Rd, Harwinton, CT 06791, USA", "cat": "address-google", "at": [-73.03621, 41.75801], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "113 Newfield Rd, Winchester", "cat": "address", "at": [-73.13401, 41.89538], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "309 colebrook river rd colebrook ct 06098", "cat": "address-typed", "at": [-73.04533, 41.98089], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "74 Hemlock Rd", "cat": "address-street-only", "at": [-73.31861, 41.56194], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "51 Spencer Brook Rd, New Hartford, CT 06057, USA", "cat": "address-google", "at": [-72.99845, 41.81011], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "29 Jonathan Dr, Roxbury", "cat": "address", "at": [-73.29857, 41.59296], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "575 main st new hartford ct 06057", "cat": "address-typed", "at": [-72.98269, 41.8816], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "114 Litchfield Tpke", "cat": "address-street-only", "at": [-73.31913, 41.6922], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "101 Dibble St, Torrington, CT 06790, USA", "cat": "address-google", "at": [-73.08887, 41.82205], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "78 Wetmore Ave, Winchester", "cat": "address", "at": [-73.0648, 41.92578], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "39 great elm dr sharon ct 06069", "cat": "address-typed", "at": [-73.47024, 41.87283], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "60 Church St", "cat": "address-street-only", "at": [-73.33443, 42.02706], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "149 New Harwinton Rd, Torrington, CT 06790, USA", "cat": "address-google", "at": [-73.10544, 41.80734], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "47 South St, Roxbury", "cat": "address", "at": [-73.30692, 41.55006], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "28 weatogue rd salisbury ct 06068", "cat": "address-typed", "at": [-73.35917, 42.01819], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "154 Camp Workcoeman Rd", "cat": "address-street-only", "at": [-73.04209, 41.88538], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "223 Carriage Ln, Torrington, CT 06790, USA", "cat": "address-google", "at": [-73.08734, 41.81399], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "48 Maple Hollow Rd, New Hartford", "cat": "address", "at": [-73.02922, 41.8332], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "94 belden rd burlington ct 06013", "cat": "address-typed", "at": [-72.95026, 41.77562], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "175 Old Town Rd", "cat": "address-street-only", "at": [-72.91131, 42.01121], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "2777 Torringford West St, Torrington, CT 06790, USA", "cat": "address-google", "at": [-73.08152, 41.86243], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "46 Senff Rd, Washington", "cat": "address", "at": [-73.26629, 41.68138], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "13 chiswick ln barkhamsted ct 06063", "cat": "address-typed", "at": [-72.90218, 41.94087], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "311 Dennison Dr", "cat": "address-street-only", "at": [-73.08904, 41.86371], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "386 East Litchfield Rd, Litchfield, CT 06759, USA", "cat": "address-google", "at": [-73.12975, 41.76051], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "50 Dug Rd, Sharon", "cat": "address", "at": [-73.45619, 41.92103], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "156 danbury quarter rd winchester ct 06098", "cat": "address-typed", "at": [-73.12831, 41.94767], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "20 Stone Hill Rd", "cat": "address-street-only", "at": [-73.3071, 41.89219], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "23 Benjamin Ct, Goshen, CT 06756, USA", "cat": "address-google", "at": [-73.24159, 41.81357], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "142 New Preston Hl, Washington", "cat": "address", "at": [-73.37895, 41.67333], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "725 klug hill rd torrington ct 06790", "cat": "address-typed", "at": [-73.16113, 41.81388], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "6 W Shore Rd", "cat": "address-street-only", "at": [-73.3537, 41.68277], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "187 W West Hill Rd, Barkhamsted, CT 06063, USA", "cat": "address-google", "at": [-73.03459, 41.88993], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "1350 E Main St, Torrington", "cat": "address", "at": [-73.09083, 41.81719], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "157 eastwood rd torrington ct 06790", "cat": "address-typed", "at": [-73.11975, 41.8175], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "194 Allen Rd", "cat": "address-street-only", "at": [-73.14737, 41.80555], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "260 Ratlum Rd, Canton, CT 06057, USA", "cat": "address-google", "at": [-72.94139, 41.89445], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "135 Sandy Beach Rd, Goshen", "cat": "address", "at": [-73.25565, 41.83306], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "130 vineyard rd burlington ct 06013", "cat": "address-typed", "at": [-72.95775, 41.78329], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "85 Segar Mountain Rd", "cat": "address-street-only", "at": [-73.46143, 41.719], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "8 Burlington Ave, Burlington, CT 06013, USA", "cat": "address-google", "at": [-72.92666, 41.80455], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "15 Pine Ridge Dr, Harwinton", "cat": "address", "at": [-73.07491, 41.77972], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "12 emmons ln no canaan ct 06024", "cat": "address-typed", "at": [-73.25651, 42.03101], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "206 Amenia Rd", "cat": "address-street-only", "at": [-73.49764, 41.872], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "492 Kent Cornwall Rd, Kent, CT 06757, USA", "cat": "address-google", "at": [-73.41183, 41.78014], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "234 Sawyer Hill Rd, Kent", "cat": "address", "at": [-73.38817, 41.68329], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "7 ridge view ter new hartford ct 06057", "cat": "address-typed", "at": [-72.96576, 41.86869], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "30 Keith Rd", "cat": "address-street-only", "at": [-73.36006, 41.75941], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "30 Maple Ave, Norfolk, CT 06058, USA", "cat": "address-google", "at": [-73.19649, 41.99082], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "181 Colebrook River Rd, Winchester", "cat": "address", "at": [-73.04972, 41.96454], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "150 blue st winchester ct 06790", "cat": "address-typed", "at": [-73.15583, 41.89576], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "60 Rockwell Dr", "cat": "address-street-only", "at": [-73.07129, 41.85251], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "22 West Woods Rd, Burlington, CT 06013, USA", "cat": "address-google", "at": [-72.95771, 41.77372], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "58 Nutmeg Dr, Torrington", "cat": "address", "at": [-73.08768, 41.81032], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "1 victoria st torrington ct 06790", "cat": "address-typed", "at": [-73.11741, 41.81855], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "27 Hunters Xing", "cat": "address-street-only", "at": [-72.94391, 41.78767], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "191 Treasure Hill Rd, Kent, CT 06785, USA", "cat": "address-google", "at": [-73.41301, 41.68554], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "46 Ratlum Mountain Rd, Barkhamsted", "cat": "address", "at": [-72.92728, 41.90469], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "237 ginger ln torrington ct 06790", "cat": "address-typed", "at": [-73.07788, 41.84061], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "64 High St", "cat": "address-street-only", "at": [-72.98209, 41.87524], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "71 N Lake St, Litchfield, CT 06759, USA", "cat": "address-google", "at": [-73.20079, 41.7484], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "187 Red Mountain Ave, Torrington", "cat": "address", "at": [-73.12695, 41.81619], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "223 edgewood dr torrington ct 06790", "cat": "address-typed", "at": [-73.0954, 41.80193], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "136 Old Litchfield Rd", "cat": "address-street-only", "at": [-73.28112, 41.65165], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "135 Stillman Hill Rd, Colebrook, CT 06098, USA", "cat": "address-google", "at": [-73.12622, 41.98561], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "69 Newton Rd, Litchfield", "cat": "address", "at": [-73.10462, 41.70586], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "202 new milford tpke washington ct 06777", "cat": "address-typed", "at": [-73.36352, 41.66794], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "55 Jardon St", "cat": "address-street-only", "at": [-73.12822, 41.81608], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "178 Southbury Rd, Roxbury, CT 06783, USA", "cat": "address-google", "at": [-73.28601, 41.5401], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "108 Richards Rd, Kent", "cat": "address", "at": [-73.42553, 41.70535], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "292 jerome ave burlington ct 06013", "cat": "address-typed", "at": [-72.92836, 41.73617], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "25 Hubbard St", "cat": "address-street-only", "at": [-73.08157, 41.92682], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "29 Thomaston Rd, Litchfield, CT 06791, USA", "cat": "address-google", "at": [-73.11709, 41.76698], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "126 Punch Brook Rd, Burlington", "cat": "address", "at": [-72.9322, 41.76329], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "143 sharon valley rd sharon ct 06069", "cat": "address-typed", "at": [-73.49334, 41.88384], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "272 Steele Rd", "cat": "address-street-only", "at": [-72.98777, 41.86161], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "33 Cook St, Washington, CT 06794, USA", "cat": "address-google", "at": [-73.32436, 41.64319], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "8 Perkins Rd, Barkhamsted", "cat": "address", "at": [-73.03499, 41.89038], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "10 orchard rd burlington ct 06013", "cat": "address-typed", "at": [-72.93035, 41.76145], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "92 Stanton Ave", "cat": "address-street-only", "at": [-73.05652, 41.92681], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "134 Lyon Rd, Burlington, CT 06013, USA", "cat": "address-google", "at": [-72.98117, 41.79375], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "86 Pythian Ave, Torrington", "cat": "address", "at": [-73.11875, 41.81219], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "1032 new litchfield st torrington ct 06790", "cat": "address-typed", "at": [-73.1423, 41.78655], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "42 Tracy Ave", "cat": "address-street-only", "at": [-73.11672, 41.78777], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "761 Niles Rd, New Hartford, CT 06057, USA", "cat": "address-google", "at": [-73.03995, 41.84844], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "12 Meadow Ln, Salisbury", "cat": "address", "at": [-73.49271, 41.95539], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "74 west mountain rd washington ct 06793", "cat": "address-typed", "at": [-73.27565, 41.61211], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "101 Hoffman St", "cat": "address-street-only", "at": [-73.13124, 41.79888], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "9 Greenwoods Rd E, Norfolk, CT 06058, USA", "cat": "address-google", "at": [-73.19866, 41.98983], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "71 Chalybes Rd W, Roxbury", "cat": "address", "at": [-73.32268, 41.55801], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "86 scoville hill rd harwinton ct 06791", "cat": "address-typed", "at": [-73.09855, 41.7708], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "18 Woodcrest Dr", "cat": "address-street-only", "at": [-72.90134, 41.73425], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "62 River Rd, Sharon, CT 06754, USA", "cat": "address-google", "at": [-73.38825, 41.81077], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "111 Torringford St, Winchester", "cat": "address", "at": [-73.05277, 41.91168], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "44 east litchfield rd s litchfield ct 06759", "cat": "address-typed", "at": [-73.12257, 41.76074], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "57 Main St", "cat": "address-street-only", "at": [-72.94304, 41.73333], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "462 East Hartland Rd, Barkhamsted, CT 06063, USA", "cat": "address-google", "at": [-72.91627, 41.96099], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "7 Ranney Hill Rd, Roxbury", "cat": "address", "at": [-73.31086, 41.56301], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "96 e chestnut hill rd litchfield ct 06759", "cat": "address-typed", "at": [-73.16382, 41.7288], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "159 Torrington Rd", "cat": "address-street-only", "at": [-73.18562, 41.75257], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "12 Pinehurst Rd, Hartland, CT 06091, USA", "cat": "address-google", "at": [-73.00871, 42.01517], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "549 Lime Rock Rd, Salisbury", "cat": "address", "at": [-73.36788, 41.93024], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "86 bergemann hill rd morris ct 06758", "cat": "address-typed", "at": [-73.22572, 41.66687], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "18 Barnes Rd", "cat": "address-street-only", "at": [-73.33128, 41.96182], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "78 Weatogue Rd, Salisbury, CT 06068, USA", "cat": "address-google", "at": [-73.35867, 42.02492], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "59 Hornfischer Ter, Torrington", "cat": "address", "at": [-73.10954, 41.80554], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "5 walker brook rd n washington ct 06776", "cat": "address-typed", "at": [-73.35705, 41.63503], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "136 N Elm St", "cat": "address-street-only", "at": [-73.12522, 41.81226], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "229 Bulls Bridge Rd, Kent, CT 06785, USA", "cat": "address-google", "at": [-73.50437, 41.67684], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "261 Taconic Rd, Salisbury", "cat": "address", "at": [-73.40934, 42.03124], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "4 brook hill rd litchfield ct 06759", "cat": "address-typed", "at": [-73.19103, 41.76367], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "32 Punch Brook Rd", "cat": "address-street-only", "at": [-72.92958, 41.77627], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "48 Hillside Ave, Winchester, CT 06098, USA", "cat": "address-google", "at": [-73.07496, 41.92486], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "176 Music Mountain Rd, Canaan", "cat": "address", "at": [-73.31496, 41.92352], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "266 thomaston rd morris ct 06763", "cat": "address-typed", "at": [-73.16389, 41.67639], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "72 Orchard Hill Rd", "cat": "address-street-only", "at": [-73.0996, 41.76806], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "5 Neidt Rd, Harwinton, CT 06791, USA", "cat": "address-google", "at": [-73.09123, 41.79825], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "20 Arnott Dr, Canaan", "cat": "address", "at": [-73.35959, 41.92954], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "201 stone rd burlington ct 06013", "cat": "address-typed", "at": [-72.9379, 41.7451], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "60 Johnnycake Mountain Rd", "cat": "address-street-only", "at": [-73.00349, 41.76942], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "593 Northfield Rd, Litchfield, CT 06778, USA", "cat": "address-google", "at": [-73.11753, 41.70267], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "32 Revere Rd, Washington", "cat": "address", "at": [-73.27602, 41.67015], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "11 james st torrington ct 06790", "cat": "address-typed", "at": [-73.12313, 41.80956], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "385 Undermountain Rd", "cat": "address-street-only", "at": [-73.42801, 42.02701], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "509 Northfield Rd, Litchfield, CT 06759, USA", "cat": "address-google", "at": [-73.12555, 41.70524], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "209 W Hyerdale Dr, Goshen", "cat": "address", "at": [-73.25714, 41.81536], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "72 n elm st no canaan ct 06018", "cat": "address-typed", "at": [-73.32247, 42.02793], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "97 Cole St", "cat": "address-street-only", "at": [-73.1058, 41.7987], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "109 College Ave, Torrington, CT 06790, USA", "cat": "address-google", "at": [-73.11619, 41.82119], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "88 Birdsall St, Winchester", "cat": "address", "at": [-73.07471, 41.91705], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "93 spencer brook rd new hartford ct 06057", "cat": "address-typed", "at": [-72.99695, 41.81347], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "7 Dunbar Rd", "cat": "address-street-only", "at": [-73.42764, 41.83061], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "84 Old Forge Hollow Rd, Litchfield, CT 06750, USA", "cat": "address-google", "at": [-73.27574, 41.72815], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "80 Millard St, Torrington", "cat": "address", "at": [-73.12884, 41.81568], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "79 stub hollow rd new hartford ct 06057", "cat": "address-typed", "at": [-73.00361, 41.87314], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "531 W Wakefield Blvd", "cat": "address-street-only", "at": [-73.09974, 41.90038], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "18 Arbor Ridge Rd, Torrington, CT 06790, USA", "cat": "address-google", "at": [-73.06548, 41.85841], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "20 Dogwood Dr, Torrington", "cat": "address", "at": [-73.07803, 41.80613], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "80 hurlbut st winchester ct 06098", "cat": "address-typed", "at": [-73.07653, 41.91558], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "26 Bradley Rd", "cat": "address-street-only", "at": [-72.94518, 41.7259], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "48 Woodland Dr, Salisbury, CT 06039, USA", "cat": "address-google", "at": [-73.42865, 41.94942], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "493 Winthrop St, Torrington", "cat": "address", "at": [-73.10821, 41.81499], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "93 nichols hill rd washington ct 06793", "cat": "address-typed", "at": [-73.303, 41.60955], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "25 Academy St", "cat": "address-street-only", "at": [-73.42087, 41.98251], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "291 Beach St, Goshen, CT 06756, USA", "cat": "address-google", "at": [-73.24015, 41.80984], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "80 Smokey Hollow Rd, Morris", "cat": "address", "at": [-73.26942, 41.69096], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "191 white pine rd torrington ct 06790", "cat": "address-typed", "at": [-73.07254, 41.86341], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "32 Grove St", "cat": "address-street-only", "at": [-73.06231, 41.92305], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "131 High View Dr, Harwinton, CT 06791, USA", "cat": "address-google", "at": [-73.07544, 41.78204], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "28 Meadow Ridge Rd, Litchfield", "cat": "address", "at": [-73.09489, 41.70792], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "721 w wakefield blvd winchester ct 06098", "cat": "address-typed", "at": [-73.0967, 41.89624], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "20 Rengerman Hill Rd", "cat": "address-street-only", "at": [-72.90963, 41.98804], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "8 Ford Ln, Torrington, CT 06790, USA", "cat": "address-google", "at": [-73.14806, 41.80237], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "1096 New Harwinton Rd, Torrington", "cat": "address", "at": [-73.08421, 41.79852], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "453 spielman hwy burlington ct 06013", "cat": "address-typed", "at": [-72.99659, 41.77402], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "9 Terrace Vw", "cat": "address-street-only", "at": [-73.19505, 41.99145], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "63 Looking Glass Hill Rd, Morris, CT 06763, USA", "cat": "address-google", "at": [-73.25391, 41.70846], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "176 Romford Rd, Washington", "cat": "address", "at": [-73.29019, 41.68014], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "8 bridge st new hartford ct 06098", "cat": "address-typed", "at": [-72.97901, 41.87884], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "51 Carmel Hill Rd", "cat": "address-street-only", "at": [-73.26619, 41.64356], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "295 Alvord Park Rd, Torrington, CT 06790, USA", "cat": "address-google", "at": [-73.10236, 41.82391], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "200 E Elm St, Torrington", "cat": "address", "at": [-73.11772, 41.80895], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "109 w wakefield blvd winchester ct 06098", "cat": "address-typed", "at": [-73.08766, 41.9221], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "368 Brick School Rd", "cat": "address-street-only", "at": [-73.35878, 41.77115], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "149 Johnnycake Mountain Rd, Burlington, CT 06013, USA", "cat": "address-google", "at": [-72.99845, 41.75765], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "46 Johnnycake Mountain Rd, Burlington", "cat": "address", "at": [-73.00381, 41.77103], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "20 perkins st torrington ct 06790", "cat": "address-typed", "at": [-73.1131, 41.78808], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "453 Loon Meadow Dr", "cat": "address-street-only", "at": [-73.18089, 42.00912], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "178 Washington Ave, Torrington, CT 06790, USA", "cat": "address-google", "at": [-73.13203, 41.80077], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "12 Arbor Ridge Rd, Torrington", "cat": "address", "at": [-73.06581, 41.85901], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "110 kent rd kent ct 06757", "cat": "address-typed", "at": [-73.4921, 41.70217], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "111 Riverton Rd", "cat": "address-street-only", "at": [-73.04842, 41.94968], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "59 Wilson Ave, Torrington, CT 06790, USA", "cat": "address-google", "at": [-73.12293, 41.79678], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "56 Reservoir Rd, Goshen", "cat": "address", "at": [-73.20254, 41.81161], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "43 wheaton rd washington ct 06794", "cat": "address-typed", "at": [-73.36982, 41.65832], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "76 Fairchild Rd", "cat": "address-street-only", "at": [-73.43595, 41.87354], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "204 Wykeham Rd, Washington, CT 06793, USA", "cat": "address-google", "at": [-73.27697, 41.64283], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "12 Little Pitch Rd, Litchfield", "cat": "address", "at": [-73.1848, 41.72784], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "28 findlay rd washington ct 06777", "cat": "address-typed", "at": [-73.36966, 41.66893], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "115 Willow St", "cat": "address-street-only", "at": [-73.06755, 41.92079], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "2380 Newfield Rd, Torrington, CT 06790, USA", "cat": "address-google", "at": [-73.13304, 41.86522], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "41 Cobblestone Ct, Torrington", "cat": "address", "at": [-73.08537, 41.81257], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "652 litchfield tpke new hartford ct 06057", "cat": "address-typed", "at": [-72.98769, 41.83105], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "203 Park Rd", "cat": "address-street-only", "at": [-72.98422, 41.94575], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "38 Liberty Ln, Torrington, CT 06790, USA", "cat": "address-google", "at": [-73.08541, 41.81484], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "833 Bantam Rd, Litchfield", "cat": "address", "at": [-73.2379, 41.72371], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "46 broad st torrington ct 06790", "cat": "address-typed", "at": [-73.12383, 41.79124], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "6 Robin Dr", "cat": "address-street-only", "at": [-72.93004, 41.90329], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "173 Knibloe Hill Rd, Sharon, CT 06069, USA", "cat": "address-google", "at": [-73.49862, 41.79861], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "55 Royer St, Winchester", "cat": "address", "at": [-73.05229, 41.92638], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "15 south st morris ct 06763", "cat": "address-typed", "at": [-73.19899, 41.68275], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "1975 E Main St", "cat": "address-street-only", "at": [-73.0755, 41.82208], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "130 Stonehouse Way, Torrington, CT 06790, USA", "cat": "address-google", "at": [-73.0739, 41.81926], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "15 Horace St, Torrington", "cat": "address", "at": [-73.14, 41.80277], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "130 old north rd barkhamsted ct 06063", "cat": "address-typed", "at": [-73.02829, 41.92618], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "34 Briscoe Rd", "cat": "address-street-only", "at": [-73.43014, 41.96049], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "74 Mygatt Rd, Washington, CT 06777, USA", "cat": "address-google", "at": [-73.35732, 41.66865], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "51 Segar Mountain Rd, Kent", "cat": "address", "at": [-73.46432, 41.7147], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "26 rabbit hill rd warren ct 06754", "cat": "address-typed", "at": [-73.33073, 41.71406], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "155 Silver Fox Ln", "cat": "address-street-only", "at": [-73.08404, 41.82845], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "22 Upson Ave, Winchester, CT 06098, USA", "cat": "address-google", "at": [-73.07167, 41.9185], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "189 Smith Hill Rd, Winchester", "cat": "address", "at": [-73.06197, 41.95717], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "8 yorkshire way burlington ct 06013", "cat": "address-typed", "at": [-72.99555, 41.77251], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "196 Marshall St", "cat": "address-street-only", "at": [-73.08653, 41.85012], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "311 Campville Rd, Litchfield, CT 06778, USA", "cat": "address-google", "at": [-73.10223, 41.72828], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "95 West Morris Rd, Morris", "cat": "address", "at": [-73.25986, 41.68303], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "31 westledge dr torrington ct 06790", "cat": "address-typed", "at": [-73.1528, 41.80876], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "21 Lazo Dr", "cat": "address-street-only", "at": [-73.10685, 41.72562], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "48 Winston Dr, Washington, CT 06794, USA", "cat": "address-google", "at": [-73.3269, 41.63869], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "34 Alain White Rd, Morris", "cat": "address", "at": [-73.19983, 41.68898], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "7 shelbourne dr goshen ct 06756", "cat": "address-typed", "at": [-73.24968, 41.82364], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "87 Knox Rd", "cat": "address-street-only", "at": [-73.23653, 41.74199], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "396 Sharon Rd, Salisbury, CT 06039, USA", "cat": "address-google", "at": [-73.44006, 41.92614], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "19 Blueberry Ln, Roxbury", "cat": "address", "at": [-73.31636, 41.56142], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "645 beach st goshen ct 06756", "cat": "address-typed", "at": [-73.22556, 41.79034], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "41 Hayes St", "cat": "address-street-only", "at": [-73.11433, 41.79196], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "47 E Main St, Salisbury, CT 06068, USA", "cat": "address-google", "at": [-73.41962, 41.98554], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "37 Shingle Mill Rd, Harwinton", "cat": "address", "at": [-73.05333, 41.75346], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "60 green acres rd harwinton ct 06791", "cat": "address-typed", "at": [-73.09352, 41.7969], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "224 Stafford Rd", "cat": "address-street-only", "at": [-72.91478, 41.72193], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "117 South Rd, Winchester, CT 06098, USA", "cat": "address-google", "at": [-73.12864, 41.89505], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "15 Lincoln City Rd, Salisbury", "cat": "address", "at": [-73.43876, 41.97151], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "35 bantam lake rd morris ct 06763", "cat": "address-typed", "at": [-73.23258, 41.68595], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "100 High View Dr", "cat": "address-street-only", "at": [-73.07303, 41.78073], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "76 E Pearl St, Torrington, CT 06790, USA", "cat": "address-google", "at": [-73.11885, 41.80612], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "162 Gilbert Ave, Winchester", "cat": "address", "at": [-73.0572, 41.92501], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "80 circle dr torrington ct 06790", "cat": "address-typed", "at": [-73.08854, 41.80192], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "29 Blackberry St", "cat": "address-street-only", "at": [-73.20631, 41.99423], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "14 Lane St, Kent, CT 06757, USA", "cat": "address-google", "at": [-73.47646, 41.72753], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "59 Litchfield Rd, Morris", "cat": "address", "at": [-73.18489, 41.69262], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "26 coe st winchester ct 06098", "cat": "address-typed", "at": [-73.08278, 41.93242], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "59 Chelton St", "cat": "address-street-only", "at": [-73.11932, 41.82026], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "11 Fairview Ave, Winchester, CT 06098, USA", "cat": "address-google", "at": [-73.07235, 41.92309], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "15 New St, Sharon", "cat": "address", "at": [-73.47851, 41.88003], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "71 margerie st torrington ct 06790", "cat": "address-typed", "at": [-73.11965, 41.8158], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "103 Thompson Dr", "cat": "address-street-only", "at": [-73.12568, 41.79245], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "59 Claire Hill Rd, Burlington, CT 06013, USA", "cat": "address-google", "at": [-72.92829, 41.80586], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "1120 Pothier Rd, Torrington", "cat": "address", "at": [-73.17194, 41.84629], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "60 orchard st no canaan ct 06018", "cat": "address-typed", "at": [-73.32527, 42.02905], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "85 Hopkins Rd", "cat": "address-street-only", "at": [-73.09345, 41.70657], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "60 Sandy Beach Rd, Goshen, CT 06756, USA", "cat": "address-google", "at": [-73.25578, 41.83781], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "153 Wangum Rd, Canaan", "cat": "address", "at": [-73.2632, 41.98376], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "9 riverside ave torrington ct 06790", "cat": "address-typed", "at": [-73.13231, 41.80483], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "9 Hill Top Rd", "cat": "address-street-only", "at": [-72.9945, 41.75626], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "200 Dennison Dr, Torrington, CT 06790, USA", "cat": "address-google", "at": [-73.09042, 41.86128], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "52 Cottage St, Winchester", "cat": "address", "at": [-73.06459, 41.92791], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "148 taine mountain rd burlington ct 06013", "cat": "address-typed", "at": [-72.90668, 41.76132], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "277 Norfolk Rd", "cat": "address-street-only", "at": [-73.15086, 41.82131], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "207 Southeast Rd, New Hartford, CT 06057, USA", "cat": "address-google", "at": [-72.98954, 41.81379], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "68 Irving Ave, Torrington", "cat": "address", "at": [-73.10594, 41.8083], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "339 mountain laurel ln torrington ct 06790", "cat": "address-typed", "at": [-73.06383, 41.8591], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "9 Macedonia Brook Rd", "cat": "address-street-only", "at": [-73.49782, 41.74366], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "9 Ryans Way, Burlington, CT 06013, USA", "cat": "address-google", "at": [-72.93383, 41.76504], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "194 Highfield Dr, Torrington", "cat": "address", "at": [-73.09703, 41.8011], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "342 w wakefield blvd winchester ct 06098", "cat": "address-typed", "at": [-73.0959, 41.90906], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "130 Circle Dr", "cat": "address-street-only", "at": [-73.24071, 41.7199], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "146 Kent Rd, Cornwall, CT 06754, USA", "cat": "address-google", "at": [-73.38613, 41.80679], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "260 Highfield Dr, Torrington", "cat": "address", "at": [-73.09602, 41.80007], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "45 duane ln burlington ct 06013", "cat": "address-typed", "at": [-72.98977, 41.78971], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "3 Wadsworth Rd", "cat": "address-street-only", "at": [-73.31928, 41.88896], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "230 White Oak Way, Torrington, CT 06790, USA", "cat": "address-google", "at": [-73.06446, 41.86007], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "138 Mountain Spring Rd, Burlington", "cat": "address", "at": [-72.93757, 41.76663], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "100 irving ave torrington ct 06790", "cat": "address-typed", "at": [-73.10509, 41.80839], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "237 Judds Bridge Rd", "cat": "address-street-only", "at": [-73.34246, 41.58336], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "10 Schoolhouse Rd, Norfolk, CT 06058, USA", "cat": "address-google", "at": [-73.17253, 41.9412], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "371 Salisbury Rd, No Canaan", "cat": "address", "at": [-73.35404, 42.00955], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "88 white pine rd torrington ct 06790", "cat": "address-typed", "at": [-73.07346, 41.86536], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "3 White Fence Holw", "cat": "address-street-only", "at": [-72.92153, 41.73532], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "40 Birchwood Ln, Goshen, CT 06756, USA", "cat": "address-google", "at": [-73.24468, 41.82392], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "96 Cemetery Hill Rd, Cornwall", "cat": "address", "at": [-73.31317, 41.84779], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "4 conboy hts kent ct 06757", "cat": "address-typed", "at": [-73.48532, 41.70809], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "36 Schoolhouse Rd", "cat": "address-street-only", "at": [-73.08612, 41.99195], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "1055 Litchfield Tpke, New Hartford, CT 06057, USA", "cat": "address-google", "at": [-73.0234, 41.83087], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "56 Brookfield Rd, Harwinton", "cat": "address", "at": [-73.02126, 41.76488], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "310 upper valley rd torrington ct 06790", "cat": "address-typed", "at": [-73.07661, 41.85565], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "60 Hardscrabble Rd", "cat": "address-street-only", "at": [-73.33056, 41.74862], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "46 Village Ln, Burlington, CT 06013, USA", "cat": "address-google", "at": [-72.9561, 41.77781], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "260 Hageman Shean Rd, Goshen", "cat": "address", "at": [-73.2335, 41.87948], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "72 five & 1/2 mile rd goshen ct 06756", "cat": "address-typed", "at": [-73.26139, 41.86028], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "48 Magnolia Ct", "cat": "address-street-only", "at": [-73.06552, 41.85122], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "98 Carriage Ln, Roxbury, CT 06783, USA", "cat": "address-google", "at": [-73.28117, 41.5408], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "21 Fitzpatrick Ave, Harwinton", "cat": "address", "at": [-73.10364, 41.78874], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "71 barberry dr burlington ct 06013", "cat": "address-typed", "at": [-72.94405, 41.78361], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "58 Cedar Ln", "cat": "address-street-only", "at": [-73.03437, 41.83429], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "11 Carriage Ln, Barkhamsted, CT 06063, USA", "cat": "address-google", "at": [-73.0039, 41.90474], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "32 Cottage St, New Hartford", "cat": "address", "at": [-72.97335, 41.87982], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "45 warren gln burlington ct 06013", "cat": "address-typed", "at": [-72.99926, 41.74501], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "145 Bunnell St", "cat": "address-street-only", "at": [-73.11632, 42.00426], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "3 Nanni Dr, Bldg G, Winchester, CT 06098, USA", "cat": "address-google", "at": [-73.05292, 41.93404], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "203 Highland Ave, Torrington", "cat": "address", "at": [-73.13737, 41.80363], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "31 old smith rd litchfield ct 06787", "cat": "address-typed", "at": [-73.08167, 41.70317], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "18 Allen St", "cat": "address-street-only", "at": [-73.06389, 41.92647], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "66 South St, Roxbury, CT 06783, USA", "cat": "address-google", "at": [-73.3043, 41.54799], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "40 Arrowpoint Rd, Warren", "cat": "address", "at": [-73.37569, 41.70034], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "2 hans dr hartland ct 06065", "cat": "address-typed", "at": [-73.00463, 41.97954], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills"}
+{"q": "656 Hill Rd", "cat": "address-street-only", "at": [-73.06931, 41.72427], "km": 0.3, "src": "openaddresses-ct", "county": "Northwest Hills", "top": 5}
+{"q": "06248", "cat": "zip", "at": [-72.40865, 41.68859], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06032", "cat": "zip", "at": [-72.8571, 41.73105], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06470", "cat": "zip", "at": [-73.31766, 41.39508], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06456", "cat": "zip", "at": [-72.54829, 41.53973], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06336", "cat": "zip", "at": [-72.19587, 41.58058], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06096", "cat": "zip", "at": [-72.65796, 41.92976], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06053", "cat": "zip", "at": [-72.79194, 41.69015], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06018", "cat": "zip", "at": [-73.31158, 42.03673], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06716", "cat": "zip", "at": [-72.96851, 41.59503], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06231", "cat": "zip", "at": [-72.36735, 41.63294], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06068", "cat": "zip", "at": [-73.42223, 42.00724], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06057", "cat": "zip", "at": [-72.99866, 41.84105], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06281", "cat": "zip", "at": [-72.01414, 41.97348], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06384", "cat": "zip", "at": [-71.83123, 41.5792], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06614", "cat": "zip", "at": [-73.12908, 41.22848], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06051", "cat": "zip", "at": [-72.76986, 41.66518], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06791", "cat": "zip", "at": [-73.06052, 41.76226], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06510", "cat": "zip", "at": [-72.92661, 41.30619], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06851", "cat": "zip", "at": [-73.40155, 41.13824], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06390", "cat": "zip", "at": [-71.96942, 41.27598], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06770", "cat": "zip", "at": [-73.05175, 41.48854], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06478", "cat": "zip", "at": [-73.14823, 41.44403], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06611", "cat": "zip", "at": [-73.2119, 41.27289], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06450", "cat": "zip", "at": [-72.77601, 41.53589], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06095", "cat": "zip", "at": [-72.67681, 41.87383], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06412", "cat": "zip", "at": [-72.48715, 41.41173], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06027", "cat": "zip", "at": [-72.9157, 42.00493], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06437", "cat": "zip", "at": [-72.69581, 41.33093], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06419", "cat": "zip", "at": [-72.57833, 41.37442], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06232", "cat": "zip", "at": [-72.37466, 41.73298], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06607", "cat": "zip", "at": [-73.16804, 41.17074], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06249", "cat": "zip", "at": [-72.24009, 41.63296], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06811", "cat": "zip", "at": [-73.47835, 41.42258], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06351", "cat": "zip", "at": [-71.94839, 41.58979], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06039", "cat": "zip", "at": [-73.44437, 41.962], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06794", "cat": "zip", "at": [-73.32513, 41.64932], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06840", "cat": "zip", "at": [-73.50011, 41.16039], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06483", "cat": "zip", "at": [-73.08364, 41.38547], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06610", "cat": "zip", "at": [-73.16537, 41.2086], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "06278", "cat": "zip", "at": [-72.17143, 41.89712], "km": 3.0, "src": "census-zcta-gazetteer"}
+{"q": "Shelton", "cat": "town-bare", "at": [-73.13921, 41.30458], "km": 5.03, "src": "census-place-gazetteer", "top": 5}
+{"q": "Shelton, CT", "cat": "town", "at": [-73.13921, 41.30458], "km": 5.03, "src": "census-place-gazetteer"}
+{"q": "New Britain", "cat": "town-bare", "at": [-72.78616, 41.67656], "km": 3.32, "src": "census-place-gazetteer", "top": 5}
+{"q": "New Britain, CT", "cat": "town", "at": [-72.78616, 41.67656], "km": 3.32, "src": "census-place-gazetteer"}
+{"q": "Norwich", "cat": "town-bare", "at": [-72.08945, 41.54801], "km": 4.81, "src": "census-place-gazetteer", "top": 5}
+{"q": "Norwich, CT", "cat": "town", "at": [-72.08945, 41.54801], "km": 4.81, "src": "census-place-gazetteer"}
+{"q": "Bristol", "cat": "town-bare", "at": [-72.94075, 41.68158], "km": 4.67, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bristol, CT", "cat": "town", "at": [-72.94075, 41.68158], "km": 4.67, "src": "census-place-gazetteer"}
+{"q": "Stamford", "cat": "town-bare", "at": [-73.54608, 41.07961], "km": 5.57, "src": "census-place-gazetteer", "top": 5}
+{"q": "Stamford, CT", "cat": "town", "at": [-73.54608, 41.07961], "km": 5.57, "src": "census-place-gazetteer"}
+{"q": "Bridgeport", "cat": "town-bare", "at": [-73.19576, 41.18739], "km": 3.64, "src": "census-place-gazetteer", "top": 5}
+{"q": "Bridgeport, CT", "cat": "town", "at": [-73.19576, 41.18739], "km": 3.64, "src": "census-place-gazetteer"}
+{"q": "Waterbury", "cat": "town-bare", "at": [-73.03669, 41.5585], "km": 4.85, "src": "census-place-gazetteer", "top": 5}
+{"q": "Waterbury, CT", "cat": "town", "at": [-73.03669, 41.5585], "km": 4.85, "src": "census-place-gazetteer"}
+{"q": "Hartford", "cat": "town-bare", "at": [-72.68158, 41.76593], "km": 3.79, "src": "census-place-gazetteer", "top": 5}
+{"q": "Hartford, CT", "cat": "town", "at": [-72.68158, 41.76593], "km": 3.79, "src": "census-place-gazetteer"}
+{"q": "New London", "cat": "town-bare", "at": [-72.09618, 41.33296], "km": 2.15, "src": "census-place-gazetteer", "top": 5}
+{"q": "New London, CT", "cat": "town", "at": [-72.09618, 41.33296], "km": 2.15, "src": "census-place-gazetteer"}
+{"q": "Meriden", "cat": "town-bare", "at": [-72.79454, 41.53678], "km": 4.42, "src": "census-place-gazetteer", "top": 5}
+{"q": "Meriden, CT", "cat": "town", "at": [-72.79454, 41.53678], "km": 4.42, "src": "census-place-gazetteer"}
+{"q": "Norwalk", "cat": "town-bare", "at": [-73.4198, 41.09274], "km": 4.34, "src": "census-place-gazetteer", "top": 5}
+{"q": "Norwalk, CT", "cat": "town", "at": [-73.4198, 41.09274], "km": 4.34, "src": "census-place-gazetteer"}
+{"q": "Torrington", "cat": "town-bare", "at": [-73.13141, 41.83407], "km": 5.73, "src": "census-place-gazetteer", "top": 5}
+{"q": "Torrington, CT", "cat": "town", "at": [-73.13141, 41.83407], "km": 5.73, "src": "census-place-gazetteer"}
+{"q": "West Haven", "cat": "town-bare", "at": [-72.9675, 41.27212], "km": 2.98, "src": "census-place-gazetteer", "top": 5}
+{"q": "West Haven, CT", "cat": "town", "at": [-72.9675, 41.27212], "km": 2.98, "src": "census-place-gazetteer"}
+{"q": "New Haven", "cat": "town-bare", "at": [-72.92495, 41.31081], "km": 3.93, "src": "census-place-gazetteer", "top": 5}
+{"q": "New Haven, CT", "cat": "town", "at": [-72.92495, 41.31081], "km": 3.93, "src": "census-place-gazetteer"}
+{"q": "Groton", "cat": "town-bare", "at": [-72.06686, 41.32505], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Groton, CT", "cat": "town", "at": [-72.06686, 41.32505], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Danbury", "cat": "town-bare", "at": [-73.4781, 41.39874], "km": 5.89, "src": "census-place-gazetteer", "top": 5}
+{"q": "Danbury, CT", "cat": "town", "at": [-73.4781, 41.39874], "km": 5.89, "src": "census-place-gazetteer"}
+{"q": "Derby", "cat": "town-bare", "at": [-73.08257, 41.32612], "km": 2.04, "src": "census-place-gazetteer", "top": 5}
+{"q": "Derby, CT", "cat": "town", "at": [-73.08257, 41.32612], "km": 2.04, "src": "census-place-gazetteer"}
+{"q": "Ansonia", "cat": "town-bare", "at": [-73.06982, 41.34425], "km": 2.23, "src": "census-place-gazetteer", "top": 5}
+{"q": "Ansonia, CT", "cat": "town", "at": [-73.06982, 41.34425], "km": 2.23, "src": "census-place-gazetteer"}
+{"q": "Middletown", "cat": "town-bare", "at": [-72.65678, 41.54861], "km": 5.82, "src": "census-place-gazetteer", "top": 5}
+{"q": "Middletown, CT", "cat": "town", "at": [-72.65678, 41.54861], "km": 5.82, "src": "census-place-gazetteer"}
+{"q": "Darien Downtown", "cat": "cdp-bare", "at": [-73.46967, 41.07674], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Darien Downtown, CT", "cat": "cdp", "at": [-73.46967, 41.07674], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Plantsville", "cat": "cdp-bare", "at": [-72.89185, 41.58316], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Plantsville, CT", "cat": "cdp", "at": [-72.89185, 41.58316], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Waterford", "cat": "cdp-bare", "at": [-72.12934, 41.34627], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Waterford, CT", "cat": "cdp", "at": [-72.12934, 41.34627], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Candlewood Shores", "cat": "cdp-bare", "at": [-73.43805, 41.48005], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Candlewood Shores, CT", "cat": "cdp", "at": [-73.43805, 41.48005], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Newington", "cat": "cdp-bare", "at": [-72.73084, 41.68699], "km": 3.29, "src": "census-place-gazetteer", "top": 5}
+{"q": "Newington, CT", "cat": "cdp", "at": [-72.73084, 41.68699], "km": 3.29, "src": "census-place-gazetteer"}
+{"q": "West Mountain", "cat": "cdp-bare", "at": [-73.54232, 41.30008], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "West Mountain, CT", "cat": "cdp", "at": [-73.54232, 41.30008], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Woodbury Center", "cat": "cdp-bare", "at": [-73.20486, 41.54387], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Woodbury Center, CT", "cat": "cdp", "at": [-73.20486, 41.54387], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Mill Plain", "cat": "cdp-bare", "at": [-73.26828, 41.15469], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Mill Plain, CT", "cat": "cdp", "at": [-73.26828, 41.15469], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Compo", "cat": "cdp-bare", "at": [-73.35153, 41.12276], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Compo, CT", "cat": "cdp", "at": [-73.35153, 41.12276], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Tokeneke", "cat": "cdp-bare", "at": [-73.46256, 41.05346], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Tokeneke, CT", "cat": "cdp", "at": [-73.46256, 41.05346], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Wauregan", "cat": "cdp-bare", "at": [-71.91486, 41.75047], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Wauregan, CT", "cat": "cdp", "at": [-71.91486, 41.75047], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Trumbull Center", "cat": "cdp-bare", "at": [-73.18348, 41.2424], "km": 2.17, "src": "census-place-gazetteer", "top": 5}
+{"q": "Trumbull Center, CT", "cat": "cdp", "at": [-73.18348, 41.2424], "km": 2.17, "src": "census-place-gazetteer"}
+{"q": "Coventry Lake", "cat": "cdp-bare", "at": [-72.33402, 41.77917], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Coventry Lake, CT", "cat": "cdp", "at": [-72.33402, 41.77917], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Staples", "cat": "cdp-bare", "at": [-73.32563, 41.15537], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Staples, CT", "cat": "cdp", "at": [-73.32563, 41.15537], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Mystic", "cat": "cdp-bare", "at": [-71.95588, 41.35598], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Mystic, CT", "cat": "cdp", "at": [-71.95588, 41.35598], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Broad Brook", "cat": "cdp-bare", "at": [-72.54113, 41.91115], "km": 2.21, "src": "census-place-gazetteer", "top": 5}
+{"q": "Broad Brook, CT", "cat": "cdp", "at": [-72.54113, 41.91115], "km": 2.21, "src": "census-place-gazetteer"}
+{"q": "Wallingford Center", "cat": "cdp-bare", "at": [-72.81833, 41.44992], "km": 2.45, "src": "census-place-gazetteer", "top": 5}
+{"q": "Wallingford Center, CT", "cat": "cdp", "at": [-72.81833, 41.44992], "km": 2.45, "src": "census-place-gazetteer"}
+{"q": "Lakeside Woods", "cat": "cdp-bare", "at": [-73.48402, 41.55481], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lakeside Woods, CT", "cat": "cdp", "at": [-73.48402, 41.55481], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Moodus", "cat": "cdp-bare", "at": [-72.43554, 41.50189], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Moodus, CT", "cat": "cdp", "at": [-72.43554, 41.50189], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Colchester", "cat": "cdp-bare", "at": [-72.33274, 41.57759], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Colchester, CT", "cat": "cdp", "at": [-72.33274, 41.57759], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Rockville", "cat": "cdp-bare", "at": [-72.45127, 41.86652], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Rockville, CT", "cat": "cdp", "at": [-72.45127, 41.86652], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Glenville", "cat": "cdp-bare", "at": [-73.66416, 41.03522], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Glenville, CT", "cat": "cdp", "at": [-73.66416, 41.03522], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Old Mystic", "cat": "cdp-bare", "at": [-71.98625, 41.38363], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Old Mystic, CT", "cat": "cdp", "at": [-71.98625, 41.38363], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "North Granby", "cat": "cdp-bare", "at": [-72.84318, 42.01599], "km": 2.62, "src": "census-place-gazetteer", "top": 5}
+{"q": "North Granby, CT", "cat": "cdp", "at": [-72.84318, 42.01599], "km": 2.62, "src": "census-place-gazetteer"}
+{"q": "Orange", "cat": "cdp-bare", "at": [-73.02464, 41.28495], "km": 3.76, "src": "census-place-gazetteer", "top": 5}
+{"q": "Orange, CT", "cat": "cdp", "at": [-73.02464, 41.28495], "km": 3.76, "src": "census-place-gazetteer"}
+{"q": "Route 7 Gateway", "cat": "cdp-bare", "at": [-73.47538, 41.31876], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Route 7 Gateway, CT", "cat": "cdp", "at": [-73.47538, 41.31876], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lake Pocotopaug", "cat": "cdp-bare", "at": [-72.50177, 41.602], "km": 2.13, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lake Pocotopaug, CT", "cat": "cdp", "at": [-72.50177, 41.602], "km": 2.13, "src": "census-place-gazetteer"}
+{"q": "Windsor Locks", "cat": "cdp-bare", "at": [-72.65162, 41.92779], "km": 2.73, "src": "census-place-gazetteer", "top": 5}
+{"q": "Windsor Locks, CT", "cat": "cdp", "at": [-72.65162, 41.92779], "km": 2.73, "src": "census-place-gazetteer"}
+{"q": "Collinsville", "cat": "cdp-bare", "at": [-72.92449, 41.82225], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Collinsville, CT", "cat": "cdp", "at": [-72.92449, 41.82225], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Niantic", "cat": "cdp-bare", "at": [-72.19987, 41.31677], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Niantic, CT", "cat": "cdp", "at": [-72.19987, 41.31677], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Durham", "cat": "cdp-bare", "at": [-72.68452, 41.46892], "km": 2.61, "src": "census-place-gazetteer", "top": 5}
+{"q": "Durham, CT", "cat": "cdp", "at": [-72.68452, 41.46892], "km": 2.61, "src": "census-place-gazetteer"}
+{"q": "Brookfield Center", "cat": "cdp-bare", "at": [-73.38753, 41.46236], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Brookfield Center, CT", "cat": "cdp", "at": [-73.38753, 41.46236], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Branchville", "cat": "cdp-bare", "at": [-73.44337, 41.26784], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Branchville, CT", "cat": "cdp", "at": [-73.44337, 41.26784], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Lakes West", "cat": "cdp-bare", "at": [-73.51194, 41.33632], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Lakes West, CT", "cat": "cdp", "at": [-73.51194, 41.33632], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Somers", "cat": "cdp-bare", "at": [-72.44512, 41.99168], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Somers, CT", "cat": "cdp", "at": [-72.44512, 41.99168], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Long Hill", "cat": "cdp-bare", "at": [-73.22836, 41.2666], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Long Hill, CT", "cat": "cdp", "at": [-73.22836, 41.2666], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Plainfield Village", "cat": "cdp-bare", "at": [-71.92471, 41.67518], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Plainfield Village, CT", "cat": "cdp", "at": [-71.92471, 41.67518], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Taylor Corners", "cat": "cdp-bare", "at": [-73.52869, 41.44641], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Taylor Corners, CT", "cat": "cdp", "at": [-73.52869, 41.44641], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Guilford Center", "cat": "cdp-bare", "at": [-72.67622, 41.28051], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Guilford Center, CT", "cat": "cdp", "at": [-72.67622, 41.28051], "km": 2.0, "src": "census-place-gazetteer"}
+{"q": "Branford Center", "cat": "cdp-bare", "at": [-72.8161, 41.27765], "km": 2.0, "src": "census-place-gazetteer", "top": 5}
+{"q": "Branford Center, CT", "cat": "cdp", "at": [-72.8161, 41.27765], "km": 2.0, "src": "census-place-gazetteer"}

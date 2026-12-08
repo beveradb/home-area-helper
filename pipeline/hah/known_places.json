@@ -133,6 +133,313 @@
   {"index": "pc", "code": "28013"},
   {"index": "pc", "code": "07001"}
  ],
+ "us-al": [
+  {"index": "names", "name": "Birmingham", "kind": "city"},
+  {"index": "names", "name": "Montgomery", "kind": "city"},
+  {"index": "names", "name": "University of Alabama at Birmingham", "kind": "university"},
+  {"index": "pc", "code": "35203"},
+  {"index": "addr", "name": "Dexter Avenue", "town": "Montgomery"}
+ ],
+ "us-ar": [
+  {"index": "names", "name": "Little Rock", "kind": "city"},
+  {"index": "names", "name": "Fayetteville", "kind": "city"},
+  {"index": "names", "name": "University of Arkansas", "kind": "university"},
+  {"index": "pc", "code": "72201"},
+  {"index": "addr", "name": "Dickson Street", "town": "Fayetteville"}
+ ],
+ "us-az": [
+  {"index": "names", "name": "Phoenix", "kind": "city"},
+  {"index": "names", "name": "Tucson", "kind": "city"},
+  {"index": "names", "name": "Arizona State University", "kind": "university"},
+  {"index": "pc", "code": "85004"},
+  {"index": "addr", "name": "Mill Avenue", "town": "Tempe"}
+ ],
+ "us-co": [
+  {"index": "names", "name": "Denver", "kind": "city"},
+  {"index": "names", "name": "Colorado Springs", "kind": "city"},
+  {"index": "names", "name": "University of Denver", "kind": "university"},
+  {"index": "pc", "code": "80202"},
+  {"index": "addr", "name": "Pearl Street", "town": "Boulder"}
+ ],
+ "us-ct": [
+  {"index": "names", "name": "Hartford", "kind": "city"},
+  {"index": "names", "name": "New Haven", "kind": "city"},
+  {"index": "names", "name": "Yale University", "kind": "university"},
+  {"index": "pc", "code": "06103"},
+  {"index": "addr", "name": "Chapel Street", "town": "New Haven"}
+ ],
+ "us-dc": [
+  {"index": "names", "name": "Washington", "kind": "city"},
+  {"index": "names", "name": "Georgetown University", "kind": "university"},
+  {"index": "pc", "code": "20001"},
+  {"index": "addr", "name": "Pennsylvania Avenue Northwest", "town": "Washington"}
+ ],
+ "us-de": [
+  {"index": "names", "name": "Wilmington", "kind": "city"},
+  {"index": "names", "name": "Dover", "kind": "city"},
+  {"index": "names", "name": "University of Delaware", "kind": "university"},
+  {"index": "pc", "code": "19801"},
+  {"index": "addr", "name": "Market Street", "town": "Wilmington"}
+ ],
+ "us-fl": [
+  {"index": "names", "name": "Miami", "kind": "city"},
+  {"index": "names", "name": "Tampa", "kind": "city"},
+  {"index": "names", "name": "University of Florida", "kind": "university"},
+  {"index": "pc", "code": "33130"},
+  {"index": "addr", "name": "Biscayne Boulevard", "town": "Miami"}
+ ],
+ "us-ga": [
+  {"index": "names", "name": "Atlanta", "kind": "city"},
+  {"index": "names", "name": "Savannah", "kind": "city"},
+  {"index": "names", "name": "Georgia Institute of Technology", "kind": "university"},
+  {"index": "pc", "code": "30303"},
+  {"index": "addr", "name": "Bull Street", "town": "Savannah"}
+ ],
+ "us-ia": [
+  {"index": "names", "name": "Des Moines", "kind": "city"},
+  {"index": "names", "name": "Cedar Rapids", "kind": "city"},
+  {"index": "names", "name": "University of Iowa", "kind": "university"},
+  {"index": "pc", "code": "50309"},
+  {"index": "addr", "name": "Grand Avenue", "town": "Des Moines"}
+ ],
+ "us-id": [
+  {"index": "names", "name": "Boise", "kind": "city"},
+  {"index": "names", "name": "Idaho Falls", "kind": "city"},
+  {"index": "names", "name": "Boise State University", "kind": "university"},
+  {"index": "pc", "code": "83702"},
+  {"index": "addr", "name": "Main Street", "town": "Boise"}
+ ],
+ "us-il": [
+  {"index": "names", "name": "Chicago", "kind": "city"},
+  {"index": "names", "name": "Springfield", "kind": "city"},
+  {"index": "names", "name": "The University of Chicago", "kind": "university"},
+  {"index": "pc", "code": "60601"},
+  {"index": "addr", "name": "North Michigan Avenue", "town": "Chicago"}
+ ],
+ "us-in": [
+  {"index": "names", "name": "Indianapolis", "kind": "city"},
+  {"index": "names", "name": "Fort Wayne", "kind": "city"},
+  {"index": "names", "name": "Indiana University Bloomington", "kind": "university"},
+  {"index": "pc", "code": "46204"},
+  {"index": "addr", "name": "Massachusetts Avenue", "town": "Indianapolis"}
+ ],
+ "us-ks": [
+  {"index": "names", "name": "Wichita", "kind": "city"},
+  {"index": "names", "name": "Topeka", "kind": "city"},
+  {"index": "names", "name": "University of Kansas", "kind": "university"},
+  {"index": "pc", "code": "67202"},
+  {"index": "addr", "name": "Massachusetts Street", "town": "Lawrence"}
+ ],
+ "us-ky": [
+  {"index": "names", "name": "Louisville", "kind": "city"},
+  {"index": "names", "name": "Lexington", "kind": "city"},
+  {"index": "names", "name": "University of Kentucky", "kind": "university"},
+  {"index": "pc", "code": "40202"},
+  {"index": "addr", "name": "Bardstown Road", "town": "Louisville"}
+ ],
+ "us-la": [
+  {"index": "names", "name": "New Orleans", "kind": "city"},
+  {"index": "names", "name": "Baton Rouge", "kind": "city"},
+  {"index": "names", "name": "Tulane University", "kind": "university"},
+  {"index": "pc", "code": "70112"},
+  {"index": "addr", "name": "Magazine Street", "town": "New Orleans"}
+ ],
+ "us-ma": [
+  {"index": "names", "name": "Boston", "kind": "city"},
+  {"index": "names", "name": "Worcester", "kind": "city"},
+  {"index": "names", "name": "Harvard University", "kind": "university"},
+  {"index": "pc", "code": "02108"},
+  {"index": "addr", "name": "Massachusetts Avenue", "town": "Cambridge"}
+ ],
+ "us-md": [
+  {"index": "names", "name": "Baltimore", "kind": "city"},
+  {"index": "names", "name": "Annapolis", "kind": "city"},
+  {"index": "names", "name": "Johns Hopkins University", "kind": "university"},
+  {"index": "pc", "code": "21201"},
+  {"index": "addr", "name": "North Charles Street", "town": "Baltimore"}
+ ],
+ "us-me": [
+  {"index": "names", "name": "Portland", "kind": "city"},
+  {"index": "names", "name": "Bangor", "kind": "city"},
+  {"index": "names", "name": "Bowdoin College", "kind": "university"},
+  {"index": "pc", "code": "04101"},
+  {"index": "addr", "name": "Congress Street", "town": "Portland"}
+ ],
+ "us-mi": [
+  {"index": "names", "name": "Detroit", "kind": "city"},
+  {"index": "names", "name": "Grand Rapids", "kind": "city"},
+  {"index": "names", "name": "University of Michigan", "kind": "university"},
+  {"index": "pc", "code": "48226"},
+  {"index": "addr", "name": "Woodward Avenue", "town": "Detroit"}
+ ],
+ "us-mn": [
+  {"index": "names", "name": "Minneapolis", "kind": "city"},
+  {"index": "names", "name": "Duluth", "kind": "city"},
+  {"index": "names", "name": "University of Minnesota", "kind": "university"},
+  {"index": "pc", "code": "55401"},
+  {"index": "addr", "name": "Hennepin Avenue", "town": "Minneapolis"}
+ ],
+ "us-mo": [
+  {"index": "names", "name": "Kansas City", "kind": "city"},
+  {"index": "names", "name": "St. Louis", "kind": "city"},
+  {"index": "names", "name": "Washington University in St. Louis", "kind": "university"},
+  {"index": "pc", "code": "63101"},
+  {"index": "addr", "name": "Grand Boulevard", "town": "Kansas City"}
+ ],
+ "us-ms": [
+  {"index": "names", "name": "Jackson", "kind": "city"},
+  {"index": "names", "name": "Gulfport", "kind": "city"},
+  {"index": "names", "name": "University of Mississippi", "kind": "university"},
+  {"index": "pc", "code": "39201"},
+  {"index": "addr", "name": "East Capitol Street", "town": "Jackson"}
+ ],
+ "us-mt": [
+  {"index": "names", "name": "Billings", "kind": "city"},
+  {"index": "names", "name": "Missoula", "kind": "city"},
+  {"index": "names", "name": "University of Montana", "kind": "university"},
+  {"index": "pc", "code": "59101"},
+  {"index": "addr", "name": "North Higgins Avenue", "town": "Missoula"}
+ ],
+ "us-nd": [
+  {"index": "names", "name": "Fargo", "kind": "city"},
+  {"index": "names", "name": "Bismarck", "kind": "city"},
+  {"index": "names", "name": "North Dakota State University", "kind": "university"},
+  {"index": "pc", "code": "58102"},
+  {"index": "addr", "name": "Main Avenue", "town": "Fargo"}
+ ],
+ "us-ne": [
+  {"index": "names", "name": "Omaha", "kind": "city"},
+  {"index": "names", "name": "Lincoln", "kind": "city"},
+  {"index": "names", "name": "Creighton University", "kind": "university"},
+  {"index": "pc", "code": "68102"},
+  {"index": "addr", "name": "O Street", "town": "Lincoln"}
+ ],
+ "us-nh": [
+  {"index": "names", "name": "Manchester", "kind": "city"},
+  {"index": "names", "name": "Concord", "kind": "city"},
+  {"index": "names", "name": "Dartmouth College", "kind": "university"},
+  {"index": "pc", "code": "03101"},
+  {"index": "addr", "name": "Elm Street", "town": "Manchester"}
+ ],
+ "us-nj": [
+  {"index": "names", "name": "Newark", "kind": "city"},
+  {"index": "names", "name": "Jersey City", "kind": "city"},
+  {"index": "names", "name": "Princeton University", "kind": "university"},
+  {"index": "pc", "code": "07102"},
+  {"index": "addr", "name": "Nassau Street", "town": "Princeton"}
+ ],
+ "us-nm": [
+  {"index": "names", "name": "Albuquerque", "kind": "city"},
+  {"index": "names", "name": "Santa Fe", "kind": "city"},
+  {"index": "names", "name": "University of New Mexico", "kind": "university"},
+  {"index": "pc", "code": "87102"},
+  {"index": "addr", "name": "Canyon Road", "town": "Santa Fe"}
+ ],
+ "us-nv": [
+  {"index": "names", "name": "Las Vegas", "kind": "city"},
+  {"index": "names", "name": "Reno", "kind": "city"},
+  {"index": "names", "name": "University of Nevada, Reno", "kind": "university"},
+  {"index": "pc", "code": "89101"},
+  {"index": "addr", "name": "Fremont Street", "town": "Las Vegas"}
+ ],
+ "us-oh": [
+  {"index": "names", "name": "Columbus", "kind": "city"},
+  {"index": "names", "name": "Cleveland", "kind": "city"},
+  {"index": "names", "name": "The Ohio State University", "kind": "university"},
+  {"index": "pc", "code": "43215"},
+  {"index": "addr", "name": "Euclid Avenue", "town": "Cleveland"}
+ ],
+ "us-ok": [
+  {"index": "names", "name": "Oklahoma City", "kind": "city"},
+  {"index": "names", "name": "Tulsa", "kind": "city"},
+  {"index": "names", "name": "University of Oklahoma", "kind": "university"},
+  {"index": "pc", "code": "73102"},
+  {"index": "addr", "name": "South Boston Avenue", "town": "Tulsa"}
+ ],
+ "us-or": [
+  {"index": "names", "name": "Portland", "kind": "city"},
+  {"index": "names", "name": "Eugene", "kind": "city"},
+  {"index": "names", "name": "University of Oregon", "kind": "university"},
+  {"index": "pc", "code": "97204"},
+  {"index": "addr", "name": "Willamette Street", "town": "Eugene"}
+ ],
+ "us-pa": [
+  {"index": "names", "name": "Philadelphia", "kind": "city"},
+  {"index": "names", "name": "Pittsburgh", "kind": "city"},
+  {"index": "names", "name": "University of Pennsylvania", "kind": "university"},
+  {"index": "pc", "code": "19103"},
+  {"index": "addr", "name": "Market Street", "town": "Philadelphia"}
+ ],
+ "us-ri": [
+  {"index": "names", "name": "Providence", "kind": "city"},
+  {"index": "names", "name": "Newport", "kind": "city"},
+  {"index": "names", "name": "Brown University", "kind": "university"},
+  {"index": "pc", "code": "02903"},
+  {"index": "addr", "name": "Thayer Street", "town": "Providence"}
+ ],
+ "us-sd": [
+  {"index": "names", "name": "Sioux Falls", "kind": "city"},
+  {"index": "names", "name": "Rapid City", "kind": "city"},
+  {"index": "names", "name": "Augustana University", "kind": "university"},
+  {"index": "pc", "code": "57104"},
+  {"index": "addr", "name": "South Phillips Avenue", "town": "Sioux Falls"}
+ ],
+ "us-tn": [
+  {"index": "names", "name": "Nashville", "kind": "city"},
+  {"index": "names", "name": "Memphis", "kind": "city"},
+  {"index": "names", "name": "Vanderbilt University", "kind": "university"},
+  {"index": "pc", "code": "37203"},
+  {"index": "addr", "name": "Beale Street", "town": "Memphis"}
+ ],
+ "us-ut": [
+  {"index": "names", "name": "Salt Lake City", "kind": "city"},
+  {"index": "names", "name": "Provo", "kind": "city"},
+  {"index": "names", "name": "University of Utah", "kind": "university"},
+  {"index": "pc", "code": "84101"},
+  {"index": "addr", "name": "South State Street", "town": "Salt Lake City"}
+ ],
+ "us-va": [
+  {"index": "names", "name": "Richmond", "kind": "city"},
+  {"index": "names", "name": "Virginia Beach", "kind": "city"},
+  {"index": "names", "name": "University of Virginia", "kind": "university"},
+  {"index": "pc", "code": "23219"},
+  {"index": "addr", "name": "Monument Avenue", "town": "Richmond"}
+ ],
+ "us-vt": [
+  {"index": "names", "name": "Burlington", "kind": "city"},
+  {"index": "names", "name": "Montpelier", "kind": "city"},
+  {"index": "names", "name": "University of Vermont", "kind": "university"},
+  {"index": "pc", "code": "05401"},
+  {"index": "addr", "name": "Church Street", "town": "Burlington"}
+ ],
+ "us-wa": [
+  {"index": "names", "name": "Seattle", "kind": "city"},
+  {"index": "names", "name": "Spokane", "kind": "city"},
+  {"index": "names", "name": "University of Washington", "kind": "university"},
+  {"index": "pc", "code": "98101"},
+  {"index": "addr", "name": "Pike Street", "town": "Seattle"}
+ ],
+ "us-wi": [
+  {"index": "names", "name": "Milwaukee", "kind": "city"},
+  {"index": "names", "name": "Madison", "kind": "city"},
+  {"index": "names", "name": "Marquette University", "kind": "university"},
+  {"index": "pc", "code": "53202"},
+  {"index": "addr", "name": "State Street", "town": "Madison"}
+ ],
+ "us-wv": [
+  {"index": "names", "name": "Charleston", "kind": "city"},
+  {"index": "names", "name": "Huntington", "kind": "city"},
+  {"index": "names", "name": "West Virginia University", "kind": "university"},
+  {"index": "pc", "code": "25301"},
+  {"index": "addr", "name": "High Street", "town": "Morgantown"}
+ ],
+ "us-wy": [
+  {"index": "names", "name": "Cheyenne", "kind": "city"},
+  {"index": "names", "name": "Casper", "kind": "city"},
+  {"index": "names", "name": "University of Wyoming", "kind": "university"},
+  {"index": "pc", "code": "82001"},
+  {"index": "addr", "name": "Capitol Avenue", "town": "Cheyenne"}
+ ],
  "isl": [
   {"index": "names", "name": "Reykjavík", "kind": "city"},
   {"index": "names", "name": "Akureyri"},

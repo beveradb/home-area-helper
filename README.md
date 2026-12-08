@@ -35,7 +35,8 @@ It covers Great Britain: England (IoD2025), Wales (WIMD 2025) and Scotland (SIMD
 Netherlands; New Zealand, Australia, Ireland, Northern Ireland, Norway, Sweden, Finland, Iceland, Belgium,
 Luxembourg and the other countries added since
 (`docs/DATA-SOURCES.md`); and
-five US states, South Carolina, North Carolina, Texas, New York and California, each with the site's own economic-hardship
+US states, the first five (South Carolina, North Carolina, Texas, New York and California) and, since
+2026-12-08, the other states of the lower 48 as each is built (`docs/DATA.md`, "The other US states"), each with the site's own economic-hardship
 index from Census survey data and homes for sale or to rent on the site's own map.
 
 ## How it works

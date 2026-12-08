@@ -95,10 +95,13 @@ def test_osm_pbf_merges_the_neighbours_once_and_clips_to_the_ring(cache, monkeyp
         (cache / s.key).parent.mkdir(parents=True, exist_ok=True)
         (cache / s.key).write_bytes(b"pbf")
     monkeypatch.setattr(us_state, "merge_and_clip", fake_merge)
+    # the file of every state's boundary is merged in after the extracts (made with osmium: stubbed)
+    whole = cache / "us/us-state-boundaries.osm.pbf"
+    monkeypatch.setattr(us_state, "state_boundaries", lambda same_day_as: whole)
     assert us_tx.STATE.osm_pbf() == cache / "us/us-tx-buffered.osm.pbf"
     assert us_tx.STATE.osm_pbf() == cache / "us/us-tx-buffered.osm.pbf"
     assert calls == [(["texas-latest.osm.pbf", "oklahoma-latest.osm.pbf", "new-mexico-latest.osm.pbf",
-                       "louisiana-latest.osm.pbf", "arkansas-latest.osm.pbf"], BBOX, "us-tx-area.geojson")]
+                       "louisiana-latest.osm.pbf", "arkansas-latest.osm.pbf", "us-state-boundaries.osm.pbf"], BBOX, "us-tx-area.geojson")]
 
 
 def _manifest_inputs(tmp_path: Path, code: str, name: str) -> None:
