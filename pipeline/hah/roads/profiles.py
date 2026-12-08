@@ -103,6 +103,7 @@ DRIVE_DEFAULTS_KMH = {
     "lu": _metric(130, 90, 50, 40),
     # Czechia: motorways 130, open roads 90, built-up 50.
     "cz": _metric(130, 90, 50, 40),
+    "dk": _metric(130, 80, 50, 40) | {"trunk": 90, "primary": 80, "secondary": 70, "tertiary": 60, "unclassified": 50},
     # France: motorways 130 (110 in rain), dual carriageways 110, open roads 80, built-up 50.
     "fr": _metric(130, 80, 50, 30) | {"trunk": 110, "primary": 80, "secondary": 75, "tertiary": 65, "unclassified": 50},
     # Norway: 80 outside built-up areas, 50 inside, motorways 110 (90 to 110 as signed)
@@ -122,6 +123,8 @@ IMPLIED_KMH = {
     "es": {"es:urban": 50, "es:rural": 90, "es:trunk": 100, "es:motorway": 120, "es:living_street": 20, "es:zone30": 30},
     "is": {"is:urban": 50, "is:rural": 90},
     "fr": {"fr:urban": 50, "fr:rural": 80, "fr:trunk": 110, "fr:motorway": 130, "fr:zone30": 30, "fr:zone20": 20, "fr:walk": 6},
+    "dk": {"dk:urban": 50, "dk:rural": 80, "dk:motorway": 130, "dk:motorroad": 80, "dk:zone30": 30, "dk:zone40": 40,
+           "dk:zone:30": 30, "dk:zone:40": 40, "dk:living_street": 15},
     "cz": {"cz:urban": 50, "cz:rural": 90, "cz:trunk": 110, "cz:motorway": 130, "cz:living_street": 20},
     "lu": {"lu:urban": 50, "lu:rural": 90, "lu:motorway": 130},
     "se": {"se:urban": 50, "se:rural": 70, "se:trunk": 90, "se:motorway": 110},

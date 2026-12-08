@@ -1577,10 +1577,11 @@ heavy steps are the lead's).
   (kommune) is shown after a place name. Language `da`: the number after the street, streets
   written as one word ("Nørrebrogade").
 - **Addresses:** DAR, the national register (CC BY 4.0), joined from Datafordeleren's Husnummer
-  and Adressepunkt by `pipeline/scripts/make_dar_csv.py`. Postcodes 6760 (Ribe) and 7800 (Skive)
-  are held out for the search answer key. OpenStreetMap carries the same addresses.
-- **Postcodes:** four digits, written before the post town ("8000 Aarhus C"), each at the middle
-  of its addresses in DAR.
+  and Adressepunkt by `pipeline/scripts/make_dar_csv.py`: 2,619,212 house numbers with their
+  points (131 MB). Postcodes 6760 (Ribe) and 7800 (Skive) are held out for the search answer key
+  (21,102 rows; 2,598,110 indexed). OpenStreetMap carries the same addresses.
+- **Postcodes:** 1,089 four-digit codes, written before the post town ("8000 Aarhus C"), each at
+  the middle of its addresses in DAR.
 - **Timetables:** Rejseplanen's national feed (CC BY 4.0): DSB, the metro, the light rails,
   Movia, Midttrafik, FynBus, NT, Sydtrafik, BAT, ferries. FlixBus has no Danish feed.
 - **Homes:** on the map through the listings service: Boligsiden to buy, BoligPortal to rent. No

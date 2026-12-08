@@ -93,7 +93,7 @@ def test_region_config():
     assert c.admin_levels == (2, 4, 6) and c.show_level == 6 and c.home == "Éire / Ireland"
     assert c.country_names == ("Ireland", "Éire", "Eire", "Republic of Ireland", "IE", "IRL", "Northern Ireland")
     assert c.address_points is None and c.language is None
-    assert c.portals == [] and c.home_links == [] and c.listings is None  # no homes source was verified
+    assert c.portals == [] and c.home_links == [] and c.listings["source"] == "daft"
     assert c.osm[0].url == "https://download.geofabrik.de/europe/ireland-and-northern-ireland-latest.osm.pbf"
     assert c.osm[0].key == "osm/ireland-and-northern-ireland-latest.osm.pbf"
     assert c.mode_labels == {"train": "Train, DART & Luas"}
@@ -287,7 +287,7 @@ def test_build_manifest(tmp_path):
     assert m["geocode"]["postcode"] == "pattern" and m["geocode"]["postcodeFormat"]["label"] == "Eircode"
     assert m["geocode"]["postcodeFormat"]["areas"] == [3] and "language" not in m["geocode"]
     assert m["geocode"]["countryNames"] == ["Ireland", "Éire", "Eire", "Republic of Ireland", "IE", "IRL", "Northern Ireland"]
-    assert m["portals"] == [] and "homeLinks" not in m and "listings" not in m
+    assert m["portals"] == [] and "homeLinks" not in m and m["listings"]["source"] == "daft"
     assert m["modes"]["train"]["label"] == "Train, DART & Luas"
     assert [i["id"] for i in m["zones"]["indicators"]] == ["overall", "education", "employment"]
     texts = " ".join(a["text"] for a in m["attribution"])

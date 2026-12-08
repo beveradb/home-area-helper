@@ -463,6 +463,15 @@
   {"index": "find", "name": "Philharmonie Luxembourg"},
   {"index": "addr", "name": "Avenue de la Liberté", "town": "Luxembourg"}
  ],
+ "dk": [
+  {"index": "names", "name": "København", "kind": "city"},
+  {"index": "names", "name": "Aarhus"},
+  {"index": "names", "name": "Skagen"},
+  {"index": "pc", "code": "5000"},
+  {"index": "pc", "code": "8000"},
+  {"index": "find", "name": "Danmarks Tekniske Universitet"},
+  {"index": "addr", "name": "Nørrebrogade", "town": "København N"}
+ ],
  "cz": [
   {"index": "names", "name": "Praha", "kind": "city"},
   {"index": "names", "name": "Brno", "kind": "city"},

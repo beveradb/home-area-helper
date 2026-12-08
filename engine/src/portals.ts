@@ -12,7 +12,7 @@ import { ringArea } from "./contour";
 import { simplifyRing } from "./simplify";
 import { effective, sourceParams, withLegacy } from "./homeFilters";
 
-export type PortalId = "zoopla" | "rightmove" | "onthemarket" | "funda" | "finn" | "immoweb" | "fotocasa" | "athome";
+export type PortalId = "zoopla" | "rightmove" | "onthemarket" | "funda" | "finn" | "immoweb" | "fotocasa" | "athome" | "boligsiden";
 
 export interface PropertyPrefs {
   channel: "buy" | "rent";
@@ -36,10 +36,12 @@ export interface PropertyPrefs {
 // (FINN's area is written out point by point, about 17 characters each; its budget is in the same
 // measure as the others, the escaped polyline, at about 6 characters a point. A 300-point ring,
 // 5,159 characters, came back whole on 2026-12-08: the budget is about 250 points)
-export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500, funda: 1450, finn: 1500, immoweb: 2200, fotocasa: 1500, athome: 520 };
+export const POLYLINE_BUDGET: Record<PortalId, number> = { zoopla: 3500, rightmove: 3500, onthemarket: 3500, funda: 1450, finn: 1500, immoweb: 2200, fotocasa: 1500, athome: 520, boligsiden: 1500 };
+/** Portals that list only one channel (Boligsiden: homes for sale). Others take both. */
+export const ONLY_CHANNEL: Partial<Record<PortalId, PropertyPrefs["channel"]>> = { boligsiden: "buy" };
 export const MAX_PARTS = 8;
 /** Portals that respect keyhole holes; others search the whole outer ring. */
-export const HONOURS_HOLES: Record<PortalId, boolean> = { zoopla: true, rightmove: false, onthemarket: true, funda: false, finn: false, immoweb: false, fotocasa: false, athome: false };
+export const HONOURS_HOLES: Record<PortalId, boolean> = { zoopla: true, rightmove: false, onthemarket: true, funda: false, finn: false, immoweb: false, fotocasa: false, athome: false, boligsiden: false };
 
 export interface PortalLink {
   portal: PortalId;
@@ -131,6 +133,16 @@ export function fundaUrl(_enc: string, p: PropertyPrefs, ring: Position[]): stri
 export function finnUrl(_enc: string, p: PropertyPrefs, ring: Position[]): string {
   const pts = ring.map(([lon, lat]) => `${lon.toFixed(4)}+${lat.toFixed(4)}`).join("%2C");
   return `https://www.finn.no/realestate/${p.channel === "buy" ? "homes" : "lettings"}/search.html?polylocation=${pts}`;
+}
+
+/**
+ * Boligsiden (Denmark, homes for sale only): `polygon` is the ring written out, longitude first:
+ * "lon,lat|lon,lat|…", closed (checked 2026-12-08 through a Danish IP: the page said "Se 467
+ * boliger til salg", the count Boligsiden's API gave for the same polygon). Five decimals.
+ */
+export function boligsidenUrl(_enc: string, _p: PropertyPrefs, ring: Position[]): string {
+  const pts = ring.map(([lon, lat]) => `${lon.toFixed(5)}%2C${lat.toFixed(5)}`).join("%7C");
+  return `https://www.boligsiden.dk/tilsalg?polygon=${pts}`;
 }
 
 /**
@@ -267,12 +279,14 @@ const BUILDERS: Record<PortalId, (enc: string, p: PropertyPrefs, ring: Position[
   immoweb: immowebUrl,
   fotocasa: fotocasaUrl,
   athome: athomeUrl,
+  boligsiden: boligsidenUrl,
 };
 
 /** Links for one polygon of a result (one area), one per portal that can take it. */
 export function areaLinks(rings: Position[][], prefs: PropertyPrefs, portals: PortalId[] = ["zoopla", "rightmove", "onthemarket"]): { portal: PortalId; url: string }[] {
   const out: { portal: PortalId; url: string }[] = [];
   for (const portal of portals) {
+    if (ONLY_CHANNEL[portal] && ONLY_CHANNEL[portal] !== prefs.channel) continue;
     try {
       const fitted = fitPolygon(rings, POLYLINE_BUDGET[portal]);
       out.push({ portal, url: BUILDERS[portal](fitted.encoded, prefs, fitted.ring) });
@@ -295,6 +309,7 @@ export function portalLinks(result: MultiPolygon, prefs: PropertyPrefs, portals:
   const links: PortalLink[] = [];
   parts.forEach(({ rings, area }, k) => {
     for (const portal of portals) {
+      if (ONLY_CHANNEL[portal] && ONLY_CHANNEL[portal] !== prefs.channel) continue;
       let fitted: { ring: Position[]; encoded: string };
       try {
         fitted = fitPolygon(rings, POLYLINE_BUDGET[portal]);

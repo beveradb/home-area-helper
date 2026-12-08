@@ -3480,8 +3480,10 @@ credit as above (`…/brugervilkaar/danmarks-adresseregister-dar/`). `pipeline/s
 joins two V4 total downloads: `Husnummer` (470 MB zipped; `husnummertekst`,
 `adgangsadressebetegnelse` "Pragtstjernevej 2, Tørring, 7620 Lemvig", `status`, `adgangspunkt`)
 and `Adressepunkt` (324 MB; `id_lokalId`, `position` as WKT in UTM 32N). Status 2 and 3 kept
-(provisional, in force). Held out by postcode for the search answer key: 6760 Ribe and 7800
-Skive. OpenStreetMap carries the same addresses (2.6 million, copied daily from DAR by the
+(provisional, in force). First run (2026-12-08, 75 s once downloaded): 2,706,559 house numbers,
+87,341 closed or withdrawn, 5 without a number, **2,619,212 rows written** (131 MB), every one
+with its point. Held out by postcode for the search answer key: 6760 Ribe and 7800 Skive (21,102
+rows held out, 2,598,110 indexed); 1,089 postcodes. OpenStreetMap carries the same addresses (2.6 million, copied daily from DAR by the
 `autoAWS` bot), so DAR adds an official answer key more than coverage. `Husnummer` also carries
 each address's DAGI parish (`sogneinddeling`), the fallback for parish shapes if DAGI's polygons
 ever go.
