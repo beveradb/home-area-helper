@@ -9,7 +9,9 @@
 | Edge cache | zone `homearea.info` cache rule "Edge-cache all region data on data.homearea.info" | free |
 | Builds | Andrew's Mac (pipeline), GitHub Actions (app) | free |
 
-All in the personal Cloudflare account (token in the `PERSONAL_CLOUDFLARE_API_TOKEN` env var). Nothing runs on hf1/hf2.
+All in the personal Cloudflare account: `hah publish` reads `CLOUDFLARE_API_TOKEN` and
+`CLOUDFLARE_ACCOUNT_ID` from `~/Projects/beveradb/.envrc` (the repo's own `.envrc` doesn't load it:
+`direnv exec ~/Projects/beveradb uv run hah publish <region>`), else `HAH_CF_TOKEN`/`HAH_CF_ACCOUNT`. Nothing runs on hf1/hf2.
 
 ## Deploying the app
 

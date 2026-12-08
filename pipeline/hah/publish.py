@@ -40,10 +40,13 @@ API = "https://api.cloudflare.com/client/v4"
 
 
 def _token() -> tuple[str, str]:
-    tok = os.environ.get("HAH_CF_TOKEN") or os.environ.get("PERSONAL_CLOUDFLARE_API_TOKEN")
-    acct = os.environ.get("HAH_CF_ACCOUNT") or os.environ.get("PERSONAL_CLOUDFLARE_ACCOUNT_ID")
+    # ~/Projects/beveradb/.envrc gives CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (direnv loads it
+    # for anything under ~/Projects/beveradb): the usual source
+    tok = os.environ.get("HAH_CF_TOKEN") or os.environ.get("CLOUDFLARE_API_TOKEN") or os.environ.get("PERSONAL_CLOUDFLARE_API_TOKEN")
+    acct = os.environ.get("HAH_CF_ACCOUNT") or os.environ.get("CLOUDFLARE_ACCOUNT_ID") or os.environ.get("PERSONAL_CLOUDFLARE_ACCOUNT_ID")
     if not tok or not acct:
-        raise SystemExit("Set HAH_CF_TOKEN and HAH_CF_ACCOUNT (or source the personal Cloudflare .envrc).")
+        raise SystemExit("No Cloudflare token: run under ~/Projects/beveradb's .envrc "
+                         "(`direnv exec ~/Projects/beveradb uv run hah publish …`), or set HAH_CF_TOKEN and HAH_CF_ACCOUNT.")
     return tok, acct
 
 

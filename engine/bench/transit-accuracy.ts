@@ -16,6 +16,7 @@ import { LocalProjection, type LngLat } from "../src/geo";
 import { extendBBox, gridForBBox, unionBBox } from "../src/grid";
 import type { TransitMode } from "../src/manifest";
 import { closeMask, fillHoles } from "../src/morph";
+import { contourMask } from "../src/contour";
 import { computeReach, DEFAULT_TUNING, rasterizeReach, type RoadsMeta, WALK_MS } from "../src/surface";
 import { computeTransitReach, DEFAULT_TRANSIT_TUNING, rasterizeTransit, TransitData, type TransitMeta, type TransitTuning } from "../src/transit";
 import { fillEvenOdd } from "../src/zones";
@@ -36,6 +37,8 @@ interface Score {
   areaRatio: number;
   ms: number;
   bytes: number;
+  /** our area, for --geojson */
+  geom?: MultiPolygon;
 }
 
 function args() {
@@ -44,7 +47,7 @@ function args() {
     const i = a.indexOf(`--${k}`);
     return i >= 0 ? a[i + 1] : undefined;
   };
-  return { data: get("data")!, refs: get("refs")!, mode: get("mode"), tuning: get("tuning"), out: get("out") };
+  return { data: get("data")!, refs: get("refs")!, mode: get("mode"), tuning: get("tuning"), out: get("out"), geojson: get("geojson") };
 }
 
 function transitMeta(dir: string): TransitMeta {
@@ -99,7 +102,7 @@ async function scoreOne(dir: string, roads: RoadsMeta, data: TransitData, ref: R
     na += m;
     nb += t;
   }
-  return { mode: ref.mode, minutes: ref.minutes, label: ref.label, iou: uni ? inter / uni : 1, areaRatio: nb ? na / nb : Infinity, ms: performance.now() - t0, bytes: data.bytesLoaded - before };
+  return { geom: contourMask(mine, grid), mode: ref.mode, minutes: ref.minutes, label: ref.label, iou: uni ? inter / uni : 1, areaRatio: nb ? na / nb : Infinity, ms: performance.now() - t0, bytes: data.bytesLoaded - before };
 }
 
 const median = (xs: number[]) => {
@@ -150,7 +153,9 @@ async function main() {
   const table = summarise(scores);
   console.log(table);
   console.log(`transit bytes loaded (all searches): ${(data.bytesLoaded / 1e6).toFixed(1)} MB`);
-  if (a.out) writeFileSync(a.out, JSON.stringify(scores, null, 1));
+  if (a.out) writeFileSync(a.out, JSON.stringify(scores.map(({ geom: _g, ...x }) => x), null, 1));
+  if (a.geojson)
+    writeFileSync(a.geojson, JSON.stringify({ type: "FeatureCollection", features: scores.map(({ geom, ...p }) => ({ type: "Feature", geometry: geom, properties: p })) }));
 }
 
 void main();
