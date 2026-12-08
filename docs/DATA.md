@@ -1637,3 +1637,36 @@ school only and higher education among adults:
 - Added up to municipalities (weighted by adults), the overall score correlates 0.76 (Spearman
   0.84) with average disposable income and −0.56 (−0.62) with the share at risk of poverty, both
   2024 (`zones.dk.compare_with_income`).
+
+## Germany (`de`)
+
+The whole country, clipped to a ring of the country plus 20 km (`[5.47, 46.99, 15.43, 55.35]`;
+`pipeline/hah/regions/de.py`). Kilometres. Built on `hah cloud` (spot, `--step-by-step`),
+2026-12-08. Sources and licences: `DATA-SOURCES.md`, "Germany (`de`)".
+
+- **Zones:** 10,775 municipalities (Gemeinden, BKG VG250-EW at 31 December 2023), one indicator:
+  `overall`, "Socio-economic deprivation", the RKI's GISD 2023 deciles as published, turned round
+  (10 the least deprived tenth; each tenth 1,077 or 1,078 municipalities). One value per
+  municipality: a city is one zone (Berlin, Hamburg, Munich each one). No caution: no protected
+  characteristic among GISD's ingredients.
+- **Roads, places, walkability:** Geofabrik `europe/germany` (4.6 GB), speed profile `de` (50 in
+  town, 100 outside, 130 on motorways and for `maxspeed=none`; untuned). Admin levels 2, 4, 6 and
+  8: the Land is shown after a place name. Language `de`: the number after the street, streets
+  written as one word, "Str." read as "Straße".
+- **Addresses:** the Länder's house coordinates, 19,301,281 points from 15 Länder
+  (`scripts/make_de_csv.py`, OpenAddresses' processed copies of each Land's file, October and
+  November 2026): Berlin 394,932; Brandenburg 867,290; Baden-Württemberg 3,382,559; Bremen
+  176,374; Hessen 1,630,797; Hamburg 285,001; Mecklenburg-Vorpommern 516,639; Niedersachsen
+  2,562,470; Nordrhein-Westfalen 4,509,541; Rheinland-Pfalz 1,406,086; Schleswig-Holstein 953,360;
+  Saarland 335,622; Sachsen 991,191; Sachsen-Anhalt 664,459; Thüringen 624,960. Bavaria: none
+  (OpenStreetMap's). Only Berlin, Brandenburg, Bremen, Hamburg, Schleswig-Holstein, Saarland and
+  Sachsen carry postcodes (4.0 million points). Held out for the answer key: the town of
+  Quedlinburg and postcode 24937 (central Flensburg).
+- **Postcodes:** five digits before the town ("10115 Berlin"); each at the middle of its
+  addresses where the Land's file has postcodes, GeoNames' points for the rest.
+- **Timetables:** gtfs.de's free national feed (from DELFI; 370 MB; about 30 days ahead of its
+  build) and FlixBus's European feed as coaches.
+- **Basemap:** cut to Germany's outline, z0–11 (283 MB) and z12 (369 MB) files; z13 (675 MB)
+  left out.
+- **Homes:** ImmoScout24 on the site's map (rent and buy, listings `immoscout`), ImmoScout24 links
+  that carry the drawn area, and its radius links.
