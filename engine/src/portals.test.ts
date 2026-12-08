@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { rightmoveOnly } from "./homeFilters";
 import type { Position } from "geojson";
-import { areaLinks, type PropertyPrefs, rightmoveUrl } from "./portals";
+import { areaLinks, fotocasaCode, type PropertyPrefs, rightmoveUrl } from "./portals";
 
 
 describe("Rightmove links carry the home filters", () => {
@@ -126,5 +126,21 @@ describe("FINN.no (Norway)", () => {
     ring.push(ring[0]);
     const [link] = areaLinks([ring], { channel: "buy", propertyType: "any" }, ["finn"]);
     expect(link.url.length).toBeLessThan(4500);
+  });
+});
+
+describe("Fotocasa (Spain)", () => {
+  test("its code for a ring: the vectors checked against the site", () => {
+    expect(fotocasaCode([[-3.71, 40.43], [-3.69, 40.43], [-3.69, 40.415], [-3.71, 40.415], [-3.71, 40.43]])).toBe("-xin50iujBwrq0HkippEvum0H8-rpE");
+    expect(fotocasaCode([[-0.01, 39.99], [0.02, 40.0], [0.0, 40.03], [-0.01, 39.99]])).toBe("v2-pmqqjdw47we3k71vB4tv1vB");
+    expect(fotocasaCode([[2.6402, 39.5667], [2.6611, 39.5598], [2.6689, 39.5743], [2.6523, 39.5852], [2.6377, 39.5791], [2.6402, 39.5667]])).toBe("ii8u0y9sgB4833O2s0vJhiztOu3tlIqlvnE");
+  });
+  test("links to rent and to buy", () => {
+    const square: Position[] = [[-3.71, 40.415], [-3.69, 40.415], [-3.69, 40.43], [-3.71, 40.43], [-3.71, 40.415]];
+    const [rent] = areaLinks([square], { channel: "rent", propertyType: "any" }, ["fotocasa"]);
+    expect(rent.url.startsWith("https://www.fotocasa.es/es/alquiler/viviendas/espana/todas-las-zonas/l?searchArea=")).toBe(true);
+    const [buy] = areaLinks([square], { channel: "buy", propertyType: "any" }, ["fotocasa"]);
+    expect(new URL(buy.url).pathname).toBe("/es/comprar/viviendas/espana/todas-las-zonas/l");
+    expect(new URL(buy.url).searchParams.get("searchArea")).toMatch(/^[A-Za-z0-9_-]+$/);
   });
 });

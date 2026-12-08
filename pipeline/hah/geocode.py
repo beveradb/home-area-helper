@@ -39,11 +39,17 @@ NEAR_CELL_LAT = 0.25
 NEAR_META = {"path": "geocode/near/{cell}.json", "cellLon": NEAR_CELL_LON, "cellLat": NEAR_CELL_LAT}
 
 
+FOLD = str.maketrans({"ß": "ss", "ø": "o", "æ": "ae", "œ": "oe", "ð": "d", "þ": "th", "ł": "l", "đ": "d", "ı": "i"})
+
+
 def normalise(text: str) -> str:
     """Lowercase ASCII letters/digits and single spaces ('St. Albans' -> 'st albans')."""
     # "McDonald's" -> "mcdonalds": an apostrophe joins, it doesn't split; "A1(M)" is "a1m"
     text = re.sub(r"\((m)\)", r"\1", text, flags=re.I)
-    t = unicodedata.normalize("NFKD", re.sub(r"['’`]", "", text)).encode("ascii", "ignore").decode().lower()
+    # letters that have no accent to drop are written out as people type them without a Nordic,
+    # German or Polish keyboard ("Tromso", "Strasse"): the same table as app/src/geocode.ts
+    t = re.sub(r"['’`]", "", text).lower().translate(FOLD)
+    t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode()
     t = re.sub(r"[^a-z0-9]+", " ", t)
     return t.strip()
 

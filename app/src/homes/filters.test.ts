@@ -26,6 +26,13 @@ describe("the catalogue in the app", () => {
     expect(sourceFor({ listings: { url: "x", channels: ["rent", "buy"], source: "homesnz" }, portals: [] })).toBe("homesnz");
     expect(entriesFor("homesnz", "rent").map((e) => e.id)).toEqual(["minBaths", "minM2", "maxM2"]);
     expect(entriesFor("homesnz", "buy").map((e) => e.id)).toEqual(["minBaths", "minM2", "maxM2", "maxDays"]);
+    // Australia (view.com.au), Finland (Oikotie) and Sweden (HomeQ, rentals only): what each one's listings can answer
+    expect(entriesFor("viewau", "rent").map((e) => e.id)).toEqual(["objectType", "minBaths"]);
+    expect(entriesFor("viewau", "buy").map((e) => e.id)).toEqual(["objectType", "minBaths", "maxDays"]);
+    expect(entriesFor("oikotie", "rent").map((e) => e.id)).toEqual(["objectType", "minM2", "maxM2"]);
+    expect(entriesFor("oikotie", "buy").map((e) => e.id)).toEqual(["objectType", "minM2", "maxM2", "minYear", "maxYear", "newHome", "maxDays"]);
+    expect(entriesFor("homeq", "rent").map((e) => e.id)).toEqual(["minM2", "maxM2", "student", "senior"]);
+    expect(sourceFor({ listings: { url: "x", channels: ["rent"], source: "homeq" }, portals: [] })).toBe("homeq");
     expect(sourceFor({})).toBeNull();
   });
 

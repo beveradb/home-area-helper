@@ -133,6 +133,31 @@ test("a homes.co.nz home (New Zealand): dollars a week, square metres, the site 
   expect(priceLabel(null, true, gb)).toBe("Rent, £ per month");
 });
 
+test("homes from view.com.au, Oikotie and HomeQ: each in its own money, the site named as it writes itself", async () => {
+  const { sizeText, priceLabel } = await import("./format");
+  const sydney: Listing = { id: "viewau:18293952", source: "viewau", lat: -33.8853, lon: 151.1796, url: "https://view.com.au/property/nsw/camperdown-2050/204d-30-barr-street-18293952/", price: 800, pricePeriod: "week", currency: "AUD", beds: 1, baths: 1, address: "204D/30 Barr Street, Camperdown NSW 2050" };
+  expect(priceText(sydney, gb)).toBe("$800 pw"); // "$", not "A$": everything in the region is in its dollars
+  expect(pinText(sydney, gb)).toBe("$800");
+  expect(pinText({ ...sydney, price: 1_300_000, pricePeriod: undefined }, gb)).toBe("$1.3M");
+  expect(viewLabel(sydney)).toBe("View on view.com.au");
+  expect(priceLabel("viewau", true, gb)).toBe("Rent, $ per week");
+  expect(priceLabel("viewau", false, gb)).toBe("Price, $");
+
+  const helsinki: Listing = { id: "oikotie:24814084", source: "oikotie", lat: 60.1875, lon: 24.9194, url: "https://asunnot.oikotie.fi/vuokra-asunnot/helsinki/24814084", price: 1800, pricePeriod: "month", currency: "EUR", beds: 3, m2: 92, sqft: 990, address: "Mannerheimintie 41 a, 00250 Helsinki" };
+  expect(priceText(helsinki, gb)).toBe("€1,800 pcm");
+  expect(pinText(helsinki, gb)).toBe("€1,800");
+  expect(sizeText(helsinki, gb)).toBe("92 m²");
+  expect(viewLabel(helsinki)).toBe("View on Oikotie");
+  expect(priceLabel("oikotie", true, gb)).toBe("Rent, € per month");
+  expect(priceLabel("oikotie", false, gb)).toBe("Price, €");
+
+  const goteborg: Listing = { id: "homeq:298618", source: "homeq", lat: 57.7344, lon: 11.8913, url: "https://www.homeq.se/lagenhet/298618", price: 7686, pricePeriod: "month", currency: "SEK", beds: 2, m2: 78, sqft: 840, address: "Lufttrycksgatan 5, Göteborg" };
+  expect(priceText(goteborg, gb)?.replace(/\s/g, " ")).toBe("kr 7,686 pcm"); // kronor, as English writes them
+  expect(pinText(goteborg, gb)).toBe("kr7,686");
+  expect(viewLabel(goteborg)).toBe("View on HomeQ");
+  expect(priceLabel("homeq", true, gb)).toBe("Rent, kr per month");
+});
+
 test("a Funda home (the Netherlands): euros a month, square metres, Funda named", async () => {
   const { sizeText } = await import("./format");
   const home: Listing = { id: "funda:8107391", source: "funda", lat: 52.08, lon: 4.88, url: "https://www.funda.nl/detail/huur/woerden/huis-willem-van-naaldwijkstraat-5/44552754/", price: 2500, pricePeriod: "month", currency: "EUR", beds: 3, m2: 106, sqft: 1141, address: "Willem van Naaldwijkstraat 5, 3442 BT Woerden" } as Listing;

@@ -198,7 +198,7 @@ export const LANGUAGES: Record<string, Language> = {
     streetStart: words("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement clos ruelle chaussee venelle hameau cite dreve steenweg"),
     ordinal: DUTCH_ORDINAL,
   },
-  es: { numberAfter: true, streetStart: words("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa passeig rua kalea glorieta pasaje") },
+  es: { numberAfter: true, streetStart: words("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa passeig rua kalea glorieta pasaje urbanizacion callejon calleja cuesta carril poligono travessera travessia cami passatge praza estrada etorbidea bidea errepidea") },
   it: { numberAfter: true, streetStart: words("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita") },
   pt: { numberAfter: true, streetStart: words("rua avenida praca travessa estrada largo alameda calcada beco") },
 };
@@ -222,12 +222,15 @@ export function numberFirst(text: string): string {
   return [...parts.slice(0, i), ...moved, ...parts.slice(i + 1)].join(", ");
 }
 
+const FOLDED: Record<string, string> = { ß: "ss", ø: "o", æ: "ae", œ: "oe", ð: "d", þ: "th", ł: "l", đ: "d", ı: "i" };
 export function normalise(text: string): string {
   return text
     .replace(/['’`]/g, "") // "McDonald's" is "mcdonalds": an apostrophe joins, it doesn't split
     .replace(/\((m)\)/gi, "$1") // "A1(M)" is "a1m" (as in pipeline/hah/geocode.py)
     .toLowerCase() // before the marks go: "İ" lower-cases to "i" plus a mark
-    .replace(/ß/g, "ss")
+    // letters with no accent to drop, as people type them without the keyboard ("Tromso",
+    // "Strasse"): the same table as FOLD in pipeline/hah/geocode.py
+    .replace(/[ßøæœðþłđı]/g, (c) => FOLDED[c])
     .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "")
     .replace(/[^a-z0-9]+/g, " ")

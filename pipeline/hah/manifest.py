@@ -125,7 +125,8 @@ def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, t
                     **({"near": NEAR_META} if (out_dir / "geocode" / "near").is_dir() else {}),
                     **({"find": FIND_META} if (out_dir / "geocode" / "find" / "keys").is_dir() else {}),
                     **({"admin": "geocode/admin.json"} if (out_dir / "geocode" / "admin.json").is_file() else {})},
-        "basemap": {k: basemap[k] for k in ("file", "glyphs", "sprite", "maxzoom")},
+        # (`more`: a large country's basemap is several files, each a band of zooms)
+        "basemap": {k: basemap[k] for k in ("file", "glyphs", "sprite", "maxzoom", "more") if k in basemap},
         "portals": portals,
         # rough links (a circle or box around an area) for finding homes where no site takes its shape
         **({"homeLinks": home_links} if home_links else {}),

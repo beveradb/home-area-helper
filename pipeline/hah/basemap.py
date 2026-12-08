@@ -34,15 +34,26 @@ def latest_build() -> str:
     return sorted(builds)[-2]
 
 
-def extract_basemap(bbox: list[float], maxzoom: int, key: str, *, build: str | None = None, refresh: bool = False) -> Path:
-    dest = cache_dir() / "basemap" / f"{key}-z{maxzoom}.pmtiles"
+def extract_basemap(bbox: list[float], maxzoom: int, key: str, *, build: str | None = None, refresh: bool = False,
+                    outline: dict | None = None, minzoom: int = 0) -> Path:
+    """The region's tiles from the Protomaps build: its box, or, given an ``outline`` (a GeoJSON
+    feature: ``area.country_outline``), only the tiles that touch that shape. ``minzoom`` above 0
+    cuts a band of zooms (``build_basemap``'s ``bands``)."""
+    dest = cache_dir() / "basemap" / (f"{key}-z{maxzoom}.pmtiles" if not minzoom else f"{key}-z{minzoom}-{maxzoom}.pmtiles")
     if dest.exists() and not refresh:
         return dest
     build = build or latest_build()
     tmp = dest.with_suffix(".tmp.pmtiles")
+    if outline is not None:
+        shape_file = dest.with_suffix(".outline.geojson")
+        shape_file.parent.mkdir(parents=True, exist_ok=True)
+        shape_file.write_text(json.dumps(outline))
+        where = f"--region={shape_file}"
+    else:
+        where = f"--bbox={','.join(str(v) for v in bbox)}"
     subprocess.run(
-        ["pmtiles", "extract", f"https://build.protomaps.com/{build}", str(tmp),
-         f"--bbox={','.join(str(v) for v in bbox)}", f"--maxzoom={maxzoom}", "--download-threads=8"],
+        ["pmtiles", "extract", f"https://build.protomaps.com/{build}", str(tmp), where, f"--maxzoom={maxzoom}",
+         *([f"--minzoom={minzoom}"] if minzoom else []), "--download-threads=8"],
         check=True,
     )
     tmp.replace(dest)
@@ -73,15 +84,27 @@ def install_assets(out_dir: Path) -> dict:
     return {"fonts": fonts, "sprites": sprites}
 
 
-def build_basemap(out_dir: Path, bbox: list[float], key: str, maxzoom: int = 13) -> dict:
-    src = extract_basemap(bbox, maxzoom, key)
-    dest = out_dir / "basemap" / f"{key}.pmtiles"
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    if dest.exists() or dest.is_symlink():
-        dest.unlink()
-    dest.symlink_to(src)  # large; publish uploads the target
+def build_basemap(out_dir: Path, bbox: list[float], key: str, maxzoom: int = 13, outline: dict | None = None,
+                  bands: tuple[int, ...] = ()) -> dict:
+    """``bands``: zooms at which a new file starts, for a country whose basemap is over the 500 MB
+    a file may be (Sweden to z13 is 992 MB even cut to its outline): ``(12, 13)`` with ``maxzoom``
+    13 writes ``<key>.pmtiles`` (zooms 0 to 11), ``<key>-z12.pmtiles`` and ``<key>-z13.pmtiles``,
+    and the manifest lists the later ones in ``basemap.more`` for the app to read by zoom."""
+    starts = [0, *sorted(b for b in bands if 0 < b <= maxzoom)]
+    ends = [*(s - 1 for s in starts[1:]), maxzoom]
+    (out_dir / "basemap").mkdir(parents=True, exist_ok=True)
+    for old in (out_dir / "basemap").glob(f"{key}*.pmtiles"):
+        old.unlink()
+    files = []
+    for lo, hi in zip(starts, ends, strict=True):
+        src = extract_basemap(bbox, hi, key, outline=outline, minzoom=lo)
+        name = f"{key}.pmtiles" if lo == 0 else f"{key}-z{lo}.pmtiles"
+        (out_dir / "basemap" / name).symlink_to(src)  # large; publish uploads the target
+        files.append({"file": f"basemap/{name}", "minzoom": lo, "maxzoom": hi, "bytes": src.stat().st_size})
+    src = cache_dir() / "basemap"  # (only its files' sizes are reported below)
     info = install_assets(out_dir)
-    meta = {"file": f"basemap/{key}.pmtiles", "maxzoom": maxzoom, "bytes": src.stat().st_size,
+    meta = {"file": files[0]["file"], "maxzoom": maxzoom, "bytes": sum(f["bytes"] for f in files),
+            **({"more": [{k: f[k] for k in ("file", "minzoom", "maxzoom")} for f in files[1:]]} if len(files) > 1 else {}),
             "glyphs": "basemap/fonts/{fontstack}/{range}.pbf", "sprite": "basemap/sprites/v4", **info}
     (out_dir / "basemap" / "basemap-meta.json").write_text(json.dumps(meta, indent=1))
     log.info("basemap: %.0f MB, %d font files, %d sprite files", meta["bytes"] / 1e6, info["fonts"], info["sprites"])

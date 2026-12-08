@@ -136,6 +136,18 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 | [ONS Postcode Directory, BT rows](#northern-ireland-nir) | nir | postcode points | noted, not used | Northern Ireland End User Licence (internal business use only) |
 | [Translink TransXChange (OpenDataNI)](#northern-ireland-nir) | nir | public transport | not yet usable: needs a converter (next job) | OGL |
 | [PropertyPal, PropertyNews, Zoopla; Rightmove, OnTheMarket](#northern-ireland-nir) | nir | homes | the first three refused plain requests (403); the last two take the area link but list almost nothing | not read |
+| [SSB table 06944, median household income](#norway-no) | no | neighbourhood measure: income after tax of the middle household, per delområde (one indicator) | in use (2026-12-08) | CC BY 4.0; yes |
+| [Levekårssoner; SSB table 14737](#norway-no) | no | index candidates | not used: the zones cover 66 kommuner so far (look again in 2027 or 2028); 14737 is a modelled dwelling price | levekårssoner: none stated; SSB: CC BY 4.0 |
+| [Kartverket grunnkretser](#norway-no) | no | zone shapes (joined into delområder) | in use (2026-12-08) | CC BY 4.0; yes |
+| [Kartverket Matrikkelen - Adresse](#norway-no) | no | address points, postcode points, the held-out answer key | in use (2026-12-08) | CC BY 4.0; yes |
+| [Entur national GTFS](#norway-no) | no | public transport: every operator in one feed | in use (2026-12-08) | NLOD |
+| [FINN.no](#norway-no) | no | homes: links that carry the drawn area | link in use (2026-12-08); listings on our map not built | terms not read |
+| [Statbel fiscal income per statistical sector](#belgium-be) | be | neighbourhood measure: median net taxable income per declaration (one indicator) | in use (2026-12-08) | CC BY 4.0; yes |
+| [BIMD 2011](#belgium-be) | be | index candidate; used once as a check (Spearman 0.67) | rejected: 2011, pre-reform sector codes, disability in its employment domain, crime per municipality | no licence file (the paper is CC BY 4.0) |
+| [Statbel statistical sectors 2026](#belgium-be) | be | zone shapes | in use (2026-12-08) | CC BY 4.0; yes |
+| [BeST Address (BOSA)](#belgium-be) | be | address points, postcode points, the held-out answer key | in use (2026-12-08) | "Creative Commons 4.0 Attribution"; yes |
+| [GTFS.be national feed](#belgium-be) | be | public transport: SNCB/NMBS, De Lijn, TEC, STIB in one feed | in use (2026-12-08) | its own licence: any use, journey planning included; not for a database competing with the publisher's |
+| [Immoweb](#belgium-be) | be | homes: links that carry the drawn area | link in use (2026-12-08); listings on our map not built | terms not read |
 
 ---
 
@@ -1625,6 +1637,294 @@ corner holds the tip of Kintyre, which the extract doesn't cover: it is blank. R
   browser: whether Zoopla's polygon link shows Northern Ireland homes, and how PropertyPal's
   draw tool writes a shape into its URL.
 
+### Norway (`no`)
+
+The mainland and its coastal islands, as a ring of 47 corners (the country plus 25 km; box
+`[3.92, 57.63, 31.97, 71.59]`), because Norway's rectangle holds half of Sweden and much of
+Finland (`pipeline/hah/regions/no.py`). Svalbard and Jan Mayen are outside it.
+
+**SSB table 06944, median household income after tax per delområde: adopted, as the one
+indicator (`income`).** Statistisk sentralbyrå (Statistics Norway), through its keyless PxWebApi:
+one POST to `https://data.ssb.no/api/v0/no/table/06944` (JSON-stat 2; all households, `InntSkatt`
+and `AntallHushold`, the latest year; the answer is 234 kB). Licence, from
+`https://www.ssb.no/diverse/lisens`: "Vi benytter lisensen Creative Commons Navngivelse 4.0
+Internasjonal (CC BY 4.0)". The latest year is 2024: 1,545 delområder with a figure, in all 357
+kommuner, 2,611,575 households, a median of 1,133 households per area (45 to 16,350; Oslo has
+only 60 delområder). A figure in kroner, ranked here into tenths among Norway's delområder, 10
+the highest (`zones/no.py`). **Why
+income alone:** Norway publishes no small-area deprivation index, and this is the only national
+socio-economic figure that is open below the kommune. Low income (tables 06947, 12944),
+inequality (09114), overcrowding (14902, 14903) and education (09434) stop at the kommune and
+the districts of Oslo, Bergen, Stavanger and Trondheim; the 2011 census tables per grunnkrets
+are discontinued. So there is no overall indicator, and the levels are worded for income
+("Avoid the lowest 30%" to "Highest 10%"). The figure is not adjusted for household size, so
+areas where many people live alone (city centres, student areas) rank lower than they are, and
+the help text says so. The table's split by household type (living alone, couples, single
+parents) is family status: it is not read, as a filter or to standardise, and the reader raises
+if an answer holds any type but all households.
+
+**Levekårssoner (Helsedirektoratet and SSB): not used; look again in 2027 or 2028.** A new
+sub-municipal geography for living-conditions statistics, still a pilot (SSB Klass classification
+745: 1,137 zones in 66 kommuner on 2026-12-01). Oslo, Trondheim, Lillestrøm, Nordre Follo, Gjøvik
+and about 290 smaller kommuner are not covered yet; the rollout runs by county through autumn
+2027. Its statistics are on Helsedirektoratet's keyless API
+(`https://statistikk-data.fhi.no/api/open/v1/nokkel/Table`): education level, persistent low
+income, people not in work or education, debt and social assistance per zone (education, 2025:
+1,134 of the 1,137 zones have a value). Several tables are split by immigration background,
+which would be left out. No licence is stated on Helsedirektoratet's page. When it covers the
+country it could replace the income figure with a proper index of several domains.
+
+**SSB table 14737, the dwelling-value model per grunnkrets: rejected.** The coefficients of
+SSB's model of dwelling values, per grunnkrets, dwelling type and age band (2024). Finer than a
+delområde (areas of a few hundred people), but it is a modelled price, not income or hardship,
+and many grunnkrets coefficients are 0 (price zones group grunnkretser). SSB's grid statistics
+(250 m and 1 km) carry population, dwellings and buildings, not income or education.
+
+**Boundaries: Kartverket's "Statistiske enheter grunnkretser", adopted.**
+`https://nedlasting.geonorge.no/geonorge/Basisdata/Grunnkretser/GeoJSON/Basisdata_0000_Norge_4258_Grunnkretser_GeoJSON.zip`
+(41.4 MB; a GeoJSON of 172 MB, UTF-8 with a byte-order mark, EPSG:4258). CC BY 4.0 per the
+Geonorge metadata. 14,126 grunnkretser, joined into 1,547 delområder by the first six digits of
+`grunnkretsnummer` (kommune 4, delområde 2); SSB's code is those six digits and `00`, and every
+delområde with a figure found its boundary. Two have no figure (Oslo's 030104 Filipstad and
+030157 Øyene). Each grunnkrets is repaired first (`ST_MakeValid`): four delområder (111101,
+323202, 323203, 504901) came out with no outline from a plain union, because a grunnkrets in
+each crosses itself. Names are SSB's labels, so many repeat across towns ("Sentrum").
+
+**Addresses: Kartverket's "Matrikkelen - Adresse", the official register, adopted.**
+`https://nedlasting.geonorge.no/geonorge/Basisdata/MatrikkelenAdresse/CSV/Basisdata_0000_Norge_4258_MatrikkelenAdresse_CSV.zip`
+(151.9 MB zip, one semicolon-separated CSV of 813 MB, updated weekly). CC BY 4.0 ("Ingen
+begrensninger på bruk" in the Geonorge metadata). 2,605,811 rows (2,571,521 with a street,
+34,290 without), 76,933 distinct street names, 1,834 post towns, 3,375 postcodes; Svalbard's
+rows are clipped out. Read with the `csv` schema (`Øst` is the longitude and `Nord` the latitude,
+in degrees; house letters in `bokstav`, "Storgata 5B"). Post towns are in capitals in the file
+("OSLO", "MO I RANA": all 1,834) and streets in their own case ("Henriks vei"), so only the towns
+are title-cased (`title_city`); streets keep the register's case. **Held out of the index for
+the search answer key:** Ålesund (kommune 1508; 22,133 addresses) and Lom (3434; 2,020), by
+`kommunenummer`: 24,153 points held out, 2,546,438 indexed. The key is weak for Norway:
+OpenStreetMap imports the same register, so the held-out addresses are in the index from OSM
+anyway (see `ACCURACY.md`).
+
+**Postcodes: from the address register.** Four digits before the post town ("0150 Oslo", the
+leading zero kept), each put at the middle of its addresses: 3,368 in the build. Not used:
+Kartverket's "Postnummerområder" polygons (CC BY 4.0, 3,450 polygons, 3,382 codes), Bring's
+`postnummerregister-ansi.txt` (5,112 codes, PO boxes included, no coordinates, licence not
+read) and GeoNames' `NO.zip` (place-level points: 1300, 1301 and 1302 Sandvika share one).
+
+**Timetables: Entur's national feed, adopted.**
+`https://storage.googleapis.com/marduk-production/outbound/gtfs/rb_norway-aggregated-gtfs-basic.zip`
+(105.3 MB, rebuilt daily, no key). Licence, from
+`https://developer.entur.org/stops-and-timetable-data`: "License: NLOD" (Norsk lisens for
+offentlige data). 64 agencies (Ruter, Vy, SJ, Go-Ahead, Flytoget, Skyss, AtB, Kolumbus,
+Hurtigruten, Norled, Fjord1 and others); routes: 3,627 bus, 251 ferry, 50 rail, 9 tram, 5 metro,
+2 other. Built for Tuesday 2026-12-15: 314,325 connections arriving 07:00 to 09:00 (bus 302,449,
+tram 5,334, metro 3,305, rail 2,024, ferry 1,213), 74,366 stops, 16,122 trips. The rail figure
+was checked against the feed (1,606 rail trips run that day, 285 of them with a hop in the
+window, 2,234 hops by a rough count): Norway's railway is small, so about 2,000 is right. The
+feed files NOR-WAY Bussekspress (19 routes), Vy Buss (25) and FlixBus (7) as ordinary buses
+(route type 3), so they ride as buses and there is no coach mode. Not read: Entur's extended
+feed (`rb_norway-aggregated-gtfs.zip`, 569.4 MB, extended route types, which might separate the
+coaches) and the Mobility Database's Norwegian entries (one Entur sub-feed, three Samtrafiken
+feeds that need a key, two deprecated; the national file is not in the catalogue).
+
+**OpenStreetMap: Geofabrik's Norway extract.** `europe/norway` (1,380 MB). Admin levels as set
+in the code: 2 is "Norge" (the home area), 4 the fylke (county), which is shown after a place
+name, 7 the kommune; Norway has no level 8. Road profile `no` (km/h: 50 in town, 80 outside,
+110 on motorways; implied limits `no:urban`, `no:rural`, `no:motorway`, and `no:living_street`
+at 15). Language `nb`: the number follows the street, and streets are recognised by their
+ending in Bokmål and Nynorsk alike (`-veien` and `-vegen`, `-gate` and `-gata`, and the rest of
+the `nb` list in `app/src/geocode.ts`); the report's count had the list matching 73,057 of the
+register's 108,286 street names per kommune (67.5%); the endings it found missing (`-stubben`,
+`-gutua`, `-toppen`, `-grenda` and others) are in the list now. Endings shared with farms and
+places (`-lia`, `-åsen`, `-haugen`, `-dalen`) are left out. The
+letters ø and æ are folded in search, so "Tromso" finds Tromsø. **The basemap is cut to
+Norway's own outline and split into three files by zoom** (to z11, z12 alone, z13 alone: the
+manifest's `basemap.more`), because the ring's basemap was 567 MB at z12 and the box's 1.4 GB:
+244 MB, 246 MB and 438 MB.
+
+**Homes: FINN.no links that carry the drawn area; none on our own map yet.** The ladder, as
+tried on 2026-12-08:
+- **1 API:** none found. FINN has partner and import APIs for agents and advertisers, not an
+  open one to read (not researched further; `https://www.finn.no/api/search-qf`, named in old
+  scrapers, returns 404).
+- **2 Scraped:** not built (`listings=None`): a later job. FINN's search pages answered plain
+  requests (a Safari User-Agent, 4 to 5 s apart, all 200, no challenge) with every listing in
+  the page's data: id, address, coordinates, price, area, bedrooms, type, agent, photos on
+  `images.finncdn.no`, 50 a page. The data is a React Router "turbo-stream", which an adapter
+  must decode. Not tested: from hf2, paging, filters. Terms not read.
+- **3 Area links: FINN.no, shipped** (`portals=["finn"]`; `finnUrl` in `engine/src/portals.ts`).
+  `https://www.finn.no/realestate/homes/search.html?polylocation=<lon>+<lat>%2C<lon>+<lat>%2C…`
+  for sale and `…/realestate/lettings/search.html?polylocation=…` to rent: longitude first, the
+  ring closed by repeating the first point, four decimals. A square over Grünerløkka came back
+  as "Egendefinert utsnitt" (custom area) with 75 homes for sale and 107 to rent, every
+  coordinate inside it. **A 300-point ring round central Bergen, 5,159 characters, came back
+  whole** (sale search; 214 results, 42 of the 43 on page 1 with coordinates inside the ring, the
+  other 5 to 7 m outside it: rounding; the ring covers about half of its own box, so the shape
+  is honoured, not its box). A 150-point ring (2,609 characters) gave 213. The app keeps the
+  written ring to 1,500 characters (`POLYLINE_BUDGET.finn`). Not tested: rentals with a long
+  ring, holes.
+- **4 Rough links:** none set (`home_links=[]`), since the area link works. Verified and
+  unused: `…/search.html?lat={lat}&lon={lon}&radius=<metres>` and
+  `…/search.html?bbox={west},{south},{east},{north}`, for `homes` and `lettings`.
+- **Others:** Hybel.no (rentals) takes a place slug in its path; no polygon found (one request).
+  Not probed: Eiendom.no, Krogsveen, Husleie.no.
+
+### Belgium (`be`)
+
+The whole country in a box (`[2.4, 49.4, 6.5, 51.6]`: the country and about 8 km round it;
+`pipeline/hah/regions/be.py`).
+
+**Statbel fiscal income per statistical sector: adopted, as the one indicator (`income`).**
+Statbel (`https://statbel.fgov.be/en/open-data/fiscal-statistics-income-statistical-sector`):
+`TF_PSNL_INC_TAX_SECTOR.zip` (12.3 MB; one pipe-delimited table of 37.9 MB, income years 2005 to
+2024; `CD_YEAR` is the income year, per Statbel's variable notes). Licence: CC BY 4.0, as
+stated on Statbel's open-data pages. The measure is the median net taxable income per tax
+declaration (`MS_MEDIAN_NET_TAXABLE_INC`), income year 2024: 20,453 rows, of which 18,196
+sectors have a published median (Statbel prints `.` where there are too few declarations), and
+every one of those joins the 2026 boundaries. They hold 99.68% of the 2026 population
+(11,829,296 of 11,867,634). Ranked here into tenths among those sectors, 10 the highest
+(`zones/be.py`). The 2024 file is already on the sector codes of the 2025 reform: against the
+2024 boundaries only 10,664 match, so the boundaries must be 2025's or 2026's. **Why income
+alone:** Belgium publishes no current index of deprivation (see BIMD below), and no open census
+2021 table of unemployment or education per sector was found (the census pages give those per
+municipality). So there is no overall indicator. The figure is per declaration, not per
+household or adjusted for household size, so sectors of pensioners, students and single filers
+read low: the help text says so. Nothing in it measures a protected characteristic. Statbel's
+server answers the pipeline's User-Agent; curl's default gets a bot-check page (HTTP 200, HTML).
+
+**Belgian Indices of Multiple Deprivation 2011 (BIMD 2011): rejected as the measure, used once
+as a check.** Martina Otavova and others (UCLouvain, UHasselt, Sciensano); files on GitHub
+(`bimd-project/bimd`, no licence file; the paper is CC BY 4.0). The only index of several
+domains for Belgium: 18,764 sectors, deciles overall and for income, employment, education,
+housing, health and crime, 1 the most deprived. Rejected because it is from 2011 and on the
+sector codes from before the 2025 reform (it matches 18,754 of the 2024 polygons but only
+10,295 of 2026's, and no machine-readable crosswalk was found); its employment domain counts
+working-age people not working because of a disability, which can't be taken out of a
+published score; and its crime domain is per municipality (589 distinct scores for 18,764
+sectors), not a neighbourhood measure. No BIMD 2021 was found. **The check:** 9,588 of our
+18,196 scored sectors still carry a code that is in BIMD's file; on those the Spearman rank
+correlation between our income tenth and BIMD's overall decile is 0.67 (0.51 against BIMD's own
+income domain, which counts low-income shares, not the median). The same direction, 13 years
+apart; a matching code is not proof the area is unchanged. BIMD's figures are not in the build.
+
+**Other Statbel tables per sector: noted, not used.** Cars per household
+(`TF_CAR_HH_SECTOR_2024.zip`, link seen, not downloaded): households without a car is a classic
+ingredient, but it follows city living (Ireland's test found the same). Not researched:
+Brussels' "Monitoring des Quartiers" (145 quartiers), Flanders' `provincies.incijfers.be`,
+Wallonia's WalStat.
+
+**Boundaries: Statbel's statistical sectors 2026, adopted.**
+`https://statbel.fgov.be/en/open-data/statistical-sectors-2026`:
+`sh_statbel_statistical_sectors_3812_20260101.sqlite.zip` (38 MB; the zip holds a folder named
+`….sqlite` with the 94 MB SpatiaLite file inside). CC BY 4.0. 20,781 polygons in EPSG:3812
+(Belgian Lambert 2008; no WGS84 file is published, so they are reprojected), a median of 324
+people each. 18,196 are written; the 2,585 left out have no figure or nobody living there. A
+sector shows its name and its municipality ("Kuip, Gent"), because hundreds are called
+"Centrum" or "Centre"; in Brussels both languages, French first ("Grand-Place / Grote Markt,
+Bruxelles / Brussel"). Outside Brussels the file's name columns are identical in the three
+languages. Reading the zip needs GDAL with SpatiaLite, and its brace form for the path
+(`/vsizip/{archive}/inner`).
+
+**Addresses: BeST Address (BOSA), adopted.** The federal merge of the three regions' registers
+(Flanders' Adressenregister, Brussels' UrbIS, Wallonia's ICAR), `https://opendata.bosa.be`: one
+zip of CSV per region, weekly (`…/download/best/openaddress-bevlg.zip` 153 MB, `-bebru.zip`
+18 MB, `-bewal.zip` 59 MB). Licence as written on BOSA's page: "Creative Commons 4.0
+Attribution", which settles the conflict between catalogues noted in the playbook below. (The
+NGI GeoPackage listed on the same page is "non-commercial use only": not used.) The `csv`
+schema reads one file, so `pipeline/scripts/make_best_csv.py` makes it
+(`be/best-addresses.csv`, 305 MB, in 57 s): current addresses only, one row per house number
+(box numbers dropped, the first row seen gives the point), the street in the municipality's
+language, and in Brussels a row for each of French and Dutch, so "Rue de la Loi 16, Bruxelles"
+and "Wetstraat 16, Brussel" are both found.
+
+| Region | Rows in BOSA's file | Not current | No position or number | Boxes and repeats dropped | Rows written |
+|---|---|---|---|---|---|
+| Flanders | 4,228,009 | 338,844 | 35 | 1,124,265 | 2,764,865 |
+| Brussels | 849,470 | 185,658 | 0 | 437,066 | 451,195 (226,746 addresses, most written twice) |
+| Wallonia | 2,110,479 | 0 | 134,186 | 456,549 | 1,519,744 |
+
+4,735,804 rows written (Dutch 2,989,314, French 1,711,881, German 34,609). **134,186 Walloon
+rows have no position** (the file puts them at Lambert 0, 0) and are dropped: those addresses
+are found only where OpenStreetMap has them. The town is the postal name where a postcode has
+one ("Heverlee"), else the municipality; house numbers are kept as written ("40A"). Read with
+the `csv` schema, not `openaddresses`, which title-cases every street ("Rue De La Loi"). **Held
+out of the index for the search answer key:** Mechelen (NIS 12025, a Dutch-speaking city of
+about 90,000) and Vielsalm (82032, French-speaking villages in the Ardennes): 37,365 points
+held out, 4,698,439 indexed. BOSA's own caveat: quality is not yet sufficient for every use.
+
+**Postcodes: from the address register.** Four digits before the town ("9000 Gent"), each put
+at the middle of its addresses: 1,143 (9000 at 3.7186, 51.0517; 3000 at 4.7033, 50.8776; 1000 at
+4.3588, 50.8456). No open file of postcode points from bpost was found. Not needed: GeoNames'
+`BE.zip` (CC BY 4.0; 1,147 codes, one point per locality name).
+
+**Timetables: GTFS.be's national feed, adopted.**
+`https://data.gtfs.be/belgium/gtfs/be-gtfs.zip` (175 MB, rebuilt daily, no key; Mobility
+Database `mdb-3685`). Agencies: NMBS/SNCB, De Lijn, LETEC (TEC), STIB, Eurostar, NS
+International, GoVolta. Who runs GTFS.be is not stated on its site ("beta"); it republishes
+the operators' data. **Licence as read** (`https://data.gtfs.be/LICENSE.txt`, 2026-12-08): a
+text of its own. Commercial and non-commercial use; it permits "Providing passenger
+information, journey planning, accessibility information and other derived services" and
+forbids using the data to build or supply a database that competes with the publisher's "EPIAP
+Database". No attribution clause; it is credited anyway. Built for Tuesday 2026-12-15: 303,553
+connections arriving 07:00 to 09:00 (bus 268,071, tram 24,067, rail 6,192, metro 5,223), 52,344
+stops, 14,701 trips. **Fallback if it goes:** the Belgian Mobility Company's four keyless
+operator feeds (`https://api-management-opendata-production.azure-api.net/api/gtfs/feed/{nmbssncb,stibmivb,tec,delijn}/static/`,
+all answered 200; licences not read). De Lijn's own URL needs a key. The Mobility Database's
+other active Belgian rows are the same four operators and two French border networks, so its
+catalogue is not read.
+
+**FlixBus: no Belgian feed.** `https://gtfs.gis.flix.tech/gtfs_generic_be.zip` answers 403. The
+Europe-wide `gtfs_generic_eu.zip` (34.5 MB) has 41 stops in Belgium's box and could be added as
+a coach feed; it is not, so there is no coach mode.
+
+**OpenStreetMap: Geofabrik's Belgium extract.** `europe/belgium` (701 MB). Admin levels as read
+from the extract and set in the code: 2 is "België / Belgique / Belgien" (the home area: without
+level 2 every Belgian place would rank as abroad), 4 the three regions, 6 the ten provinces,
+which is what is shown after a place name, 8 the municipalities. **Brussels has no province**,
+so a place there shows nothing after its name ("Ixelles"), while its names still hold the
+municipality, the region and the country for matching. Road profile `be` (km/h: motorways 120,
+built-up 50, residential streets 30). Belgium's general limit on open roads differs by region
+(70 in Flanders and Brussels, 90 in Wallonia), and one profile can't hold that: the default is
+80, and the regional implied limits are read where a road is tagged with one (`be-vlg:rural`
+70, `be-wal:rural` 90, `be-bru:urban` 30, `be:zone30`, `be:living_street` 20,
+`be:cyclestreet` 30). Language `be` (`LANGUAGES` in `app/src/geocode.ts`): one region with
+Dutch street endings ("Bondgenotenlaan"), French leading street words ("Rue de la Loi") and
+German endings ("Gospertstraße"), the number after the street in all three. Counted over
+149,161 distinct streets in BeST: 68,499 of the 85,881 Dutch names (80%) end in a Dutch
+ending, 52,300 of the 61,729 French names (85%) start with a French street word, and 513 of
+the 1,551 German names end in a German ending; with Dutch alone none of the French ones would
+be recognised as streets. OpenStreetMap writes Brussels' streets bilingually ("Rue de la Loi -
+Wetstraat"), which groups with neither of BeST's rows, so a Brussels street is in the index
+three times: either spelling is found.
+
+**Homes: Immoweb links that carry the drawn area; none on our own map yet.** The ladder, as
+tried on 2026-12-08:
+- **1 API:** none found (not researched in depth).
+- **2 Scraped:** not built (`listings=None`): a later job. Immoweb's search JSON answered a
+  plain request with the polygon:
+  `https://www.immoweb.be/en/search-results/house-and-apartment/for-sale?countries=BE&geoSearchAreas=<polyline>&page=1&orderBy=relevance`
+  with `Accept: application/json` (200; `totalItems` 393, 60 a page; each result has its own
+  latitude and longitude, address, price or rent, bedrooms, floor area, type, energy
+  certificate, agency, photos on `media-resize.immowebstatic.be`). Seven requests in all that
+  day from the Mac, a Safari User-Agent, spaced, all 200; not tried from hf2. Its `robots.txt`
+  disallows `*countries=*` and `*orderBy*` for crawlers; terms not read.
+- **3 Area links: Immoweb, shipped** (`portals=["immoweb"]`; `immowebUrl` in
+  `engine/src/portals.ts`).
+  `https://www.immoweb.be/en/search/house-and-apartment/for-rent?countries=BE&geoSearchAreas=<polyline>&page=1&orderBy=relevance`
+  (and `/for-sale`): a Google encoded polyline, precision 5, latitude first, the ring closed. A
+  box round central Leuven returned 154 rentals, the 60 on page 1 all inside it; the same ring
+  longitude first returned none, and a nonsense string was ignored (9,960 results, all
+  Belgium), so a bad polygon fails open. **A 401-point ring round Ghent's Korenmarkt, a link of
+  2,311 characters, came back whole** (213 rentals, the 60 on page 1 all inside; a 151-point
+  ring, 861 characters, gave the same 213). `minPrice`, `maxPrice` and `minBedroomCount` are
+  verified: with 900, 1,300 and 2 a 41-point ring gave 110 rentals, page 1's rents €900 to
+  €1,300 and bedrooms 2 to 3 (unfiltered, the same city ran €471 to €4,600 and 0 to 4). The
+  app keeps the encoded area to 2,200 characters (`POLYLINE_BUDGET.immoweb`). Not tested: `for-sale` with a long ring, anything longer, the filters one at a time, holes.
+- **4 Rough links:** none set (`home_links=[]`), since the area link works.
+- **Others:** Zimmo answered the first request with a Cloudflare challenge (403), and we
+  stopped; Logic-Immo.be redirects to it. Immoscoop has a draw-on-map tool that writes a
+  `geoShape` polyline, but two direct tests returned no results: its URL shape is unverified.
+  Immovlan and Realo have box or bounds fields in their pages; the parameters are unverified.
+
 ---
 
 ## Playbook: sources for a new geography
@@ -1746,8 +2046,8 @@ the result in an entry above, and change its status.
 | France | addresses | **Base Adresse Nationale** (`adresse.data.gouv.fr/donnees-nationales`) | Licence Ouverte 2.0 (etalab-2.0) (page read); CSV and more, daily |
 | France | index | **INSEE Filosofi 200 m grid** (`insee.fr/fr/statistiques/7655475`) | 2019 incomes; cells with fewer than 11 tax households are imputed (`i_est_200`); licence not on the page (INSEE usually uses Licence Ouverte: unverified). Income only |
 | Denmark | addresses | DAR / DAWA | DAR must be free by law; **the free DAWA API is being shut down** in favour of Datafordeler (account needed) (search only) |
-| Norway | addresses | Kartverket Matrikkelen Adresse via Geonorge | CC BY 4.0, CSV/FGDB/GML (search only) |
-| Belgium | addresses | BeST Address (national merge of the three regions) | licence conflicting between catalogues (CC BY 4.0 vs CC0): unverified |
+| Norway | addresses | Kartverket Matrikkelen Adresse via Geonorge | CC BY 4.0, CSV/FGDB/GML. **In use since 2026-12-08: see [Norway](#norway-no)** |
+| Belgium | addresses | BeST Address (national merge of the three regions) | BOSA's own page says "Creative Commons 4.0 Attribution" (read 2026-12-08; catalogues had differed, CC BY 4.0 vs CC0). **In use: see [Belgium](#belgium-be)** |
 | EU | postcodes | **Eurostat GISCO postal code points** 2020 and 2024 | **CC BY-SA 4.0** (page read): share-alike may bind what we derive; some codes missing or misplaced |
 | EU | population grid | GISCO Census 2021 1 km grid (V3, 2026-05-30) | licence not stated on the page (refers to Eurostat's copyright notice): unverified; too coarse for an index alone |
 | EU | boundaries | GISCO NUTS, LAU | licence unclear: the administrative-units page suggests non-commercial use, with commercial use through EuroGeographics. Prefer national boundaries or OSM |
@@ -2033,3 +2333,5 @@ What each region has today:
 | nz | none open to us: Trade Me's API needs approved credentials | homes.co.nz's gateway (listings 0.8.0) | none verified | the fallback if the service fails |
 | ie | none open to us: Daft's documented API gives keys to advertisers, and has no geographic filter beyond named areas (2026-12-08) | not built: Daft.ie, Rent.ie, Property.ie and MyHome.ie refused plain requests (403). The lead is Daft's gateway, which takes a box; it needs Andrew's yes to go round the block (not yet asked) | none found | **what the region ships with**, with no links: no radius or box link could be verified |
 | nir | none found | not built: PropertyPal (the one portal with real stock) and PropertyNews refused plain requests (403); needs Andrew's yes (not yet asked) | none usable: Rightmove and OnTheMarket take the Great Britain polygon links but list almost nothing here (Greater Belfast: 5 and 2 for sale); Zoopla refused a plain request | **what the region ships with**, with no links; PropertyPal's place-name search would need a `{place}` value in `roughLink` |
+| no | none found: FINN's APIs are for agents and advertisers | not built: FINN.no's search answers plain requests with listings and coordinates (a later job) | **FINN.no** (`polylocation`, longitude first; a 300-point ring, 5,159 characters, came back whole; 2026-12-08) | no listings service to fail; FINN's radius and box links are verified, not set |
+| be | none found | not built: Immoweb's search JSON answers plain requests with the polygon (a later job); Zimmo: Cloudflare challenge | **Immoweb** (`geoSearchAreas`, encoded polyline, latitude first; a 401-point ring, 2,311 characters, came back whole; `minPrice`, `maxPrice`, `minBedroomCount` verified; 2026-12-08) | no listings service to fail; no rough links set |

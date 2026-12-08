@@ -24,9 +24,14 @@ test("the Content-Security-Policy allows exactly what the app needs", () => {
     "worker-src": ["'self'", "blob:"],
     "style-src": ["'self'", "'unsafe-inline'"],
     // Redfin's photo CDN, Realtor.com's (ap.rdcpix.com, ar.rdcpix.com and its other lettered hosts),
-    // Funda's (the Netherlands: cloud.funda.nl/tiara-media/…), and homes.co.nz's (New Zealand: one bucket
-    // on a host it shares with the rest of Amazon S3, so the bucket's path is named, not the whole host)
-    "img-src": ["'self'", "data:", "blob:", "https://ssl.cdn-redfin.com", "https://*.rdcpix.com", "https://cloud.funda.nl", "https://s3-ap-southeast-2.amazonaws.com/homes-listing-images/"],
+    // Funda's (the Netherlands: cloud.funda.nl/tiara-media/…), homes.co.nz's (New Zealand: one bucket
+    // on a host it shares with the rest of Amazon S3, so the bucket's path is named, not the whole host),
+    // view.com.au's (Australia: the site's own host, so only its listing-images folder), Oikotie's
+    // (Finland) and HomeQ's (Sweden)
+    "img-src": [
+      "'self'", "data:", "blob:", "https://ssl.cdn-redfin.com", "https://*.rdcpix.com", "https://cloud.funda.nl", "https://s3-ap-southeast-2.amazonaws.com/homes-listing-images/",
+      "https://view.com.au/viewstatic/images/", "https://cdn.asunnot.oikotie.fi", "https://media.homeq.se",
+    ],
     "font-src": ["'self'"],
     "connect-src": ["'self'", "https://data.homearea.info", "https://listings.homearea.info"],
     "frame-src": ["https://challenges.cloudflare.com"],

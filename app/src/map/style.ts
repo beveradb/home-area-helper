@@ -39,6 +39,34 @@ export function zonesCredit(m: RegionManifest): string {
   return sources.join(" · ").replace(/[<>&]/g, "");
 }
 
+/**
+ * Where the basemap's tiles come from: one PMTiles file, or, for a large country whose basemap is
+ * several files (`basemap.more`, each a band of zooms), a tile address per zoom that `bandedTile`
+ * turns into a request to the right file.
+ */
+export function basemapTiles(m: RegionManifest, base: string): { url: string } | { tiles: string[]; minzoom: number; maxzoom: number } {
+  if (!m.basemap.more?.length) return { url: `pmtiles://${base}/${m.basemap.file}` };
+  const files = [{ file: m.basemap.file, minzoom: 0 }, ...m.basemap.more].map((f) => `${f.minzoom}:${f.file}`).join(",");
+  return { tiles: [`${BANDS}://${base}/?${files}#{z}/{x}/{y}`], minzoom: 0, maxzoom: m.basemap.maxzoom };
+}
+
+/** The protocol name of a basemap in several files. */
+export const BANDS = "pmbands";
+
+/**
+ * A banded tile address ("pmbands://<region base>/?0:basemap/se.pmtiles,12:basemap/se-z12.pmtiles#12/2200/1210")
+ * as the PMTiles address of the same tile in the file whose band holds its zoom: the last file
+ * that starts at or below it.
+ */
+export function bandedTile(url: string): string {
+  const m = /^pmbands:\/\/(.*)\/\?([^#]*)#(\d+)\/(\d+)\/(\d+)$/.exec(url);
+  if (!m) throw new Error(`not a banded basemap tile: ${url}`);
+  const z = Number(m[3]);
+  const files = m[2].split(",").map((f) => ({ from: Number(f.slice(0, f.indexOf(":"))), file: f.slice(f.indexOf(":") + 1) }));
+  const band = files.filter((f) => f.from <= z).sort((a, b) => b.from - a.from)[0] ?? files[0];
+  return `pmtiles://${m[1]}/${band.file}/${m[3]}/${m[4]}/${m[5]}`;
+}
+
 export function buildStyle(m: RegionManifest, base: string): StyleSpecification {
   // pale and warm, so the only strong colour on the map is the answer
   const flavor = { ...namedFlavor("light"), background: "#C9DDEA", earth: "#FBF4EC", water: "#C9DDEA", park_a: "#E4ECD9", park_b: "#DCE7D0" };
@@ -52,7 +80,7 @@ export function buildStyle(m: RegionManifest, base: string): StyleSpecification 
     sources: {
       basemap: {
         type: "vector",
-        url: `pmtiles://${base}/${m.basemap.file}`,
+        ...basemapTiles(m, base),
         attribution: '<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>, <a href="https://protomaps.com">Protomaps</a>',
       },
       zones: {

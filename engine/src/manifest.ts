@@ -109,7 +109,12 @@ export interface RegionManifest {
     /** A US region's home state: its name and abbreviation are dropped from the end of what's typed. */
     state?: { name: string; abbr: string };
   };
-  basemap: { file: string; glyphs: string; sprite: string; maxzoom: number };
+  /**
+   * `more`: further files of the basemap, each a band of zooms above `file`'s own (a large
+   * country's is over the 500 MB one file may be); the app reads each tile from the file whose
+   * band holds its zoom.
+   */
+  basemap: { file: string; glyphs: string; sprite: string; maxzoom: number; more?: { file: string; minzoom: number; maxzoom: number }[] };
   /** Portal ids with a link builder in portals.ts; may be empty (a region with in-site listings only). */
   portals: string[];
   /**

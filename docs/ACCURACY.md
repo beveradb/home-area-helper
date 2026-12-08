@@ -127,6 +127,31 @@ region.
 Capture TravelTime references through the backend when the month turns (ask Andrew first) and
 record a baseline here before tuning anything.
 
+## Norway and Belgium (unmeasured)
+
+Both built 2026-12-08. **Driving and public transport are unmeasured in both.** There are no
+reference isochrones: the TravelTime key's month is spent (100 hits a month), so nothing was
+captured, and the Great Britain and Netherlands figures above say nothing about either region.
+
+- Norway (`no`) uses the `no` road profile (`pipeline/hah/roads/profiles.py`): km/h defaults
+  from the general limits (50 in town, 80 outside, motorways 110, which are signed 90 to 110)
+  and the implied limits `no:urban` (50), `no:rural` (80), `no:motorway` (110) and
+  `no:living_street` (15). No tuning file.
+- Belgium (`be`) uses the `be` profile: motorways 120, built-up 50, residential streets 30, and
+  80 on open roads, where the law says 70 in Flanders and Brussels and 90 in Wallonia. The
+  regional implied limits are read where a road carries one (`be-vlg:rural` 70, `be-wal:rural`
+  90, `be-bru:urban` 30). So untagged rural roads are a little fast in Flanders and a little
+  slow in Wallonia. No tuning file.
+- The timetable areas (Entur's feed, 314,325 connections; GTFS.be's, 303,553; both for Tuesday
+  2026-12-15) have no reference to compare with. The only checks so far are counts: Norway's
+  2,024 rail connections in the window against a rough count of 2,234 hops straight from the
+  feed, and Belgium's 6,192 against what SNCB's network should give. Express coaches ride as
+  buses in Norway; Belgium has no coach timetables.
+- Walking and cycling use the same speeds as GB.
+
+Capture TravelTime references through the backend when the month turns (ask Andrew first) and
+record a baseline here before tuning anything.
+
 ## Place search
 
 Scored against real queries with answers from outside the index (`app/corpus/search/`,
@@ -462,6 +487,38 @@ is an estimate), so most street-and-number searches in Ireland can at best find 
 townland addresses only the townland. The postcode cases are the builds' own postcodes (drawn
 from GeoNames), so they test the search, not the points: a whole Eircode finds only its routing
 key's point, and where GeoNames' BT points come from is not stated.
+
+### 2026-12-08: Norway's and Belgium's first builds
+
+Norway (`no`) and Belgium (`be`) on a key of 560 cases each (`app/corpus/search/no.jsonl`,
+`be.jsonl`): 300 addresses from the two municipalities held out of each index (Ålesund and
+Lom; Mechelen and Vielsalm), written three ways, 200 places from GeoNames and 60 postcodes.
+Scored against the local builds of 2026-12-08.
+
+| Local builds of 2026-12-08 | Norway, first result right | Belgium, first result right |
+|---|---|---|
+| Address in full, "Naustvegen 54, 6006 Ålesund, Norway" (99; 100) | 100% | 93% |
+| A letter's "Hamerstraat 13, Mechelen" (97; 97) | 99% | 94% |
+| Typed "heembeemd 11 mechelen" (104; 103) | 99% | 95% |
+| Towns, bare (40; 119) | 100% | 100% |
+| Villages, bare (160; 81) | 98% | 100% |
+| Postcodes (60; 60) | 100% | 100% |
+| **All (560; 560)** | **99%** | **97%** |
+
+Floors (`app/corpus/search/thresholds.json`): Norway 96% overall (each address shape 96%, towns
+96%, villages 94%, postcodes 98%); Belgium 94% (address in full 90%, a letter's 91%, typed 92%,
+towns 96%, villages 96%, postcodes 98%).
+
+**Norway's address key is weak.** OpenStreetMap imports the same register (Kartverket's
+Matrikkelen), so the addresses of the held-out kommuner are in the index from OSM anyway: the
+key measures the search over OSM's addresses, not what the register adds, as with the BAG in
+the Netherlands. Belgium's key is from BeST, with Mechelen (Dutch) and Vielsalm (French) held
+out, so its address scores are over what OpenStreetMap has there. The postcode cases are the
+builds' own postcodes, so they test the search, not the points.
+
+Not scored: Brussels, where a street is in the index in French, in Dutch and under
+OpenStreetMap's bilingual name (neither held-out municipality is bilingual), and the 134,186
+Walloon register rows without a position.
 
 ## Tuning history
 
