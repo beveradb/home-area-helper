@@ -45,6 +45,11 @@ SIZES = {
     "small": ["m8gd.2xlarge", "m7gd.2xlarge", "r8gd.xlarge", "r7gd.xlarge", "m6gd.2xlarge"],
 }
 DEFAULT_MAX_HOURS = 6
+QUOTA_CODES = ("VcpuLimitExceeded", "MaxSpotInstanceCountExceeded", "InstanceLimitExceeded")
+
+
+class QuotaFull(Exception):
+    """Every builder type was refused for the account's vCPU quota: other builds hold it."""
 INTERRUPTED = 75  # exit code of a run whose spot builder AWS took back
 
 
@@ -137,7 +142,20 @@ class Cloud:
             best[p["InstanceType"]] = min(best.get(p["InstanceType"], 1e9), float(p["SpotPrice"]))
         return best
 
-    def launch(self, run: str, user_data: str, size: str, spot: bool) -> dict:
+    def launch(self, run: str, user_data: str, size: str, spot: bool, wait_minutes: int = 0) -> dict:
+        """Start a builder, the cheapest type first; when every type is refused only for the account's
+        quota (other builds hold the vCPUs), try again every 5 minutes for up to ``wait_minutes``."""
+        deadline = time.time() + wait_minutes * 60
+        while True:
+            try:
+                return self._launch(run, user_data, size, spot)
+            except QuotaFull as e:
+                if time.time() >= deadline:
+                    raise SystemExit(f"no builder could start: {e}; try later, --on-demand or --size small") from e
+                log.warning("every builder type is over the account's quota (other builds): trying again in 5 minutes")
+                time.sleep(300)
+
+    def _launch(self, run: str, user_data: str, size: str, spot: bool) -> dict:
         types = SIZES[size]
         if spot:
             prices = self.spot_prices(types)
@@ -170,6 +188,9 @@ class Cloud:
                     last = e
                     continue
                 raise
+        code = getattr(last, "response", {}).get("Error", {}).get("Code", "")
+        if code in QUOTA_CODES:
+            raise QuotaFull(code)
         raise SystemExit(f"no builder could start ({last}); try --on-demand or --size small")
 
 
@@ -209,7 +230,7 @@ def start(args: argparse.Namespace, commands: str, _interrupted: int = 0) -> tup
     sha = _pushed_sha(args.ref)
     run = dt.datetime.now(dt.UTC).strftime("%Y%m%d-%H%M%S-") + secrets.token_hex(2)
     ud = user_data(run, cloud, sha, commands, args.max_hours, args.cache or [], not args.no_save, " ".join(args.from_run or []))
-    cloud.launch(run, ud, args.size, spot=not args.on_demand)
+    cloud.launch(run, ud, args.size, spot=not args.on_demand, wait_minutes=getattr(args, "wait", 0))
     print(f"run {run}: {sha[:10]}: {commands}")
     print(f"  logs:   hah cloud logs {run} -f\n  status: hah cloud status {run}\n  stop:   hah cloud stop {run}")
     rc = 0 if args.detach else follow(cloud, run)
@@ -268,7 +289,7 @@ def build_by_step(args: argparse.Namespace) -> tuple[str, int]:
     region = shlex.quote(args.region)
     done: list[str] = list(args.from_run or [])
     run, rc = "", 0
-    for step in STEPS:
+    for step in (args.steps or STEPS):
         args.from_run = list(done)
         run, rc = start(args, f"uv run hah build {region} --only {step}")
         if rc:
@@ -285,6 +306,7 @@ def cmd_build(args: argparse.Namespace) -> None:
     if args.step_by_step:
         if args.detach:
             raise SystemExit("--step-by-step follows each step: it can't --detach")
+        args.wait = args.wait or 120  # a step waits for a free builder rather than end the build
         run, rc = build_by_step(args)
         if rc:
             raise SystemExit(rc)
@@ -458,6 +480,8 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
         p.add_argument("--from", dest="from_run", metavar="RUN", nargs="+",
                        help="start from these runs' saved builds (pipeline/out), in order: add the next steps of a long build")
         p.add_argument("--detach", action="store_true", help="start it and return")
+        p.add_argument("--wait", type=int, default=0, metavar="MINUTES",
+                       help="if other builds hold the account's vCPU quota, keep trying this long (--step-by-step: 120)")
         p.add_argument("--no-retry", action="store_true",
                        help="if AWS takes a spot builder back, don't start again on demand")
 
@@ -467,6 +491,8 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
     b.add_argument("--version", help="data version for the publish (default: the manifest's)")
     b.add_argument("--step-by-step", action="store_true",
                    help="one build step a run, each saved: for long builds on spot (an interruption loses a step)")
+    b.add_argument("--steps", nargs="+", metavar="STEP",
+                   help="with --step-by-step: only these steps, in order (to carry on: --from the runs of the ones done)")
     b.add_argument("--corpus", action="store_true",
                    help="also make the search corpus (app/corpus/search/<region>.jsonl); `hah cloud fetch` brings it back")
     launch_opts(b)

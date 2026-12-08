@@ -80,13 +80,13 @@ def test_an_interrupted_spot_run_starts_again_on_spot_then_on_demand(monkeypatch
     class C:
         bucket, ecr = "b", "e"
 
-        def launch(self, run, ud, size, spot):
+        def launch(self, run, ud, size, spot, wait_minutes=0):
             launched.append(spot)
 
     monkeypatch.setattr(cloud, "Cloud", C)
     monkeypatch.setattr(cloud, "_pushed_sha", lambda ref: "abc1234567")
     args = types.SimpleNamespace(ref="HEAD", max_hours=6, cache=None, no_save=False, size="small",
-                                 on_demand=False, detach=False, no_retry=False, from_run=None)
+                                 on_demand=False, detach=False, no_retry=False, from_run=None, wait=0)
     # reclaims come in waves: twice more on spot, then on demand
     results = iter([cloud.INTERRUPTED] * 3 + [0])
     monkeypatch.setattr(cloud, "follow", lambda c, run: next(results))
@@ -108,12 +108,36 @@ def test_step_by_step_runs_each_step_on_top_of_the_ones_before(monkeypatch):
         return f"r{len(calls)}", 0
 
     monkeypatch.setattr(cloud, "start", fake_start)
-    args = types.SimpleNamespace(region="ca", from_run=["r0"])
+    args = types.SimpleNamespace(region="ca", from_run=["r0"], steps=None)
     run, rc = cloud.build_by_step(args)
     assert [c for c, _ in calls] == [f"uv run hah build ca --only {s}" for s in STEPS]
     assert calls[1][1] == ["r0", "r1"] and args.from_run == ["r0", *[f"r{i}" for i in range(1, len(STEPS) + 1)]]
     # a failed step stops there, and says how to carry on
     calls.clear()
     monkeypatch.setattr(cloud, "start", lambda a, c, _i=0: ("rx", 1) if "roads" in c else ("ry", 0))
-    args = types.SimpleNamespace(region="ca", from_run=None)
+    args = types.SimpleNamespace(region="ca", from_run=None, steps=None)
     assert cloud.build_by_step(args) == ("rx", 1)
+    # carrying on: only the steps asked for
+    monkeypatch.setattr(cloud, "start", lambda a, c, _i=0: calls.append(c) or ("rz", 0))
+    calls.clear()
+    cloud.build_by_step(types.SimpleNamespace(region="ca", from_run=["r1"], steps=["roads", "manifest"]))
+    assert calls == ["uv run hah build ca --only roads", "uv run hah build ca --only manifest"]
+
+
+def test_a_launch_waits_while_other_builds_hold_the_quota(monkeypatch):
+    c = _cloud()
+    c.ec2 = FakeEC2(refuse=set())
+    tries = iter([cloud.QuotaFull("VcpuLimitExceeded"), {"InstanceId": "i-1"}])
+
+    def fake(run, ud, size, spot):
+        t = next(tries)
+        if isinstance(t, Exception):
+            raise t
+        return t
+
+    monkeypatch.setattr(c, "_launch", fake)
+    monkeypatch.setattr(cloud.time, "sleep", lambda s: None)
+    assert c.launch("r", "#!/bin/bash", "large", spot=True, wait_minutes=10)["InstanceId"] == "i-1"
+    tries = iter([cloud.QuotaFull("VcpuLimitExceeded")])
+    with pytest.raises(SystemExit, match="no builder could start"):
+        c.launch("r", "#!/bin/bash", "large", spot=True, wait_minutes=0)
