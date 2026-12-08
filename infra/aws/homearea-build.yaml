@@ -1,0 +1,227 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  homearea.info region builds (hah cloud). Everything homearea.info has in this AWS account is in
+  this stack, tagged project=homearea, except the SSM parameters under /homearea/ and the operator's
+  access key (infra/aws/teardown.sh removes those too). Builders are one-off EC2 instances that
+  terminate themselves; at rest the stack costs only the S3 cache.
+
+Parameters:
+  AlertEmail:
+    Type: String
+    Description: Where the monthly budget alert goes
+  MonthlyBudgetUsd:
+    Type: Number
+    Default: 100
+    Description: Andrew's ceiling for homearea builds on the credits (2026-12-08)
+
+Resources:
+  # Source cache (cache/), build results (out/) and run logs and status (runs/)
+  Bucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub homearea-build-${AWS::AccountId}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: results-expire
+            Status: Enabled
+            Prefix: out/
+            ExpirationInDays: 30
+          - Id: runs-expire
+            Status: Enabled
+            Prefix: runs/
+            ExpirationInDays: 90
+          - Id: abort-uploads
+            Status: Enabled
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 2
+      Tags:
+        - { Key: project, Value: homearea }
+
+  # The pipeline's image, built on a builder from pipeline/Dockerfile when its hash is new
+  Images:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: homearea-pipeline
+      EmptyOnDelete: true
+      LifecyclePolicy:
+        LifecyclePolicyText: |
+          {"rules":[{"rulePriority":1,"description":"keep the last 5","selection":{"tagStatus":"any","countType":"imageCountMoreThan","countNumber":5},"action":{"type":"expire"}}]}
+      Tags:
+        - { Key: project, Value: homearea }
+
+  BuilderRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: homearea-builder
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ec2.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore # `aws ssm start-session` into a running builder
+      Policies:
+        - PolicyName: builder
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: [s3:ListBucket]
+                Resource: !GetAtt Bucket.Arn
+              - Effect: Allow
+                Action: [s3:GetObject, s3:PutObject, s3:DeleteObject]
+                Resource: !Sub ${Bucket.Arn}/*
+              - Effect: Allow
+                Action: [ssm:GetParametersByPath, ssm:GetParameter, ssm:GetParameters]
+                Resource: !Sub arn:aws:ssm:${AWS::Region}:${AWS::AccountId}:parameter/homearea/*
+              - Effect: Allow
+                Action: [kms:Decrypt]
+                Resource: '*'
+                Condition:
+                  StringEquals: { 'kms:ViaService': !Sub 'ssm.${AWS::Region}.amazonaws.com' }
+              - Effect: Allow
+                Action: [ecr:GetAuthorizationToken]
+                Resource: '*'
+              - Effect: Allow
+                Action:
+                  - ecr:BatchCheckLayerAvailability
+                  - ecr:BatchGetImage
+                  - ecr:GetDownloadUrlForLayer
+                  - ecr:DescribeImages
+                  - ecr:InitiateLayerUpload
+                  - ecr:UploadLayerPart
+                  - ecr:CompleteLayerUpload
+                  - ecr:PutImage
+                Resource: !GetAtt Images.Arn
+      Tags:
+        - { Key: project, Value: homearea }
+
+  BuilderProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      InstanceProfileName: homearea-builder
+      Roles: [!Ref BuilderRole]
+
+  # No inbound rules at all (a new group allows all outbound: downloads, R2, S3), in the default VPC
+  BuilderSecurityGroup:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupName: homearea-builder
+      GroupDescription: homearea builders (no inbound)
+      Tags:
+        - { Key: project, Value: homearea }
+
+  BuilderTemplate:
+    Type: AWS::EC2::LaunchTemplate
+    Properties:
+      LaunchTemplateName: homearea-builder
+      TagSpecifications:
+        - ResourceType: launch-template
+          Tags:
+            - { Key: project, Value: homearea }
+      LaunchTemplateData:
+        # Amazon Linux 2023 for Graviton, latest at each launch
+        ImageId: resolve:ssm:/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-arm64
+        IamInstanceProfile: { Arn: !GetAtt BuilderProfile.Arn }
+        SecurityGroupIds: [!GetAtt BuilderSecurityGroup.GroupId]
+        InstanceInitiatedShutdownBehavior: terminate
+        MetadataOptions: { HttpTokens: required }
+        BlockDeviceMappings:
+          # the root disk; the build itself runs on the instance's own NVMe (the "d" types)
+          - DeviceName: /dev/xvda
+            Ebs: { VolumeSize: 60, VolumeType: gp3, DeleteOnTermination: true }
+        TagSpecifications:
+          - ResourceType: instance
+            Tags:
+              - { Key: project, Value: homearea }
+              - { Key: Name, Value: homearea-builder }
+          - ResourceType: volume
+            Tags:
+              - { Key: project, Value: homearea }
+          - ResourceType: spot-instances-request
+            Tags:
+              - { Key: project, Value: homearea }
+
+  # What `hah cloud` on a laptop may do: start and stop builders, read and write the bucket,
+  # store the build's secrets. Its access key is made by infra/aws/deploy.sh, not here.
+  Operator:
+    Type: AWS::IAM::User
+    Properties:
+      UserName: homearea-operator
+      Policies:
+        - PolicyName: operator
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - ec2:CreateFleet
+                  - ec2:RunInstances
+                  - ec2:CreateTags
+                  - ec2:Describe*
+                  - ec2:DeleteFleets
+                  - ec2:GetLaunchTemplateData
+                  - ec2:DescribeSpotPriceHistory
+                Resource: '*'
+              - Effect: Allow
+                Action: [ec2:TerminateInstances, ec2:StopInstances]
+                Resource: '*'
+                Condition:
+                  StringEquals: { 'aws:ResourceTag/project': homearea }
+              - Effect: Allow
+                Action: [iam:PassRole]
+                Resource: !GetAtt BuilderRole.Arn
+              - Effect: Allow
+                Action: [iam:CreateServiceLinkedRole]
+                Resource: '*'
+                Condition:
+                  StringLike: { 'iam:AWSServiceName': ['spot.amazonaws.com', 'ec2fleet.amazonaws.com'] }
+              - Effect: Allow
+                Action: [s3:ListBucket]
+                Resource: !GetAtt Bucket.Arn
+              - Effect: Allow
+                Action: [s3:GetObject, s3:PutObject, s3:DeleteObject]
+                Resource: !Sub ${Bucket.Arn}/*
+              - Effect: Allow
+                Action: [ssm:PutParameter, ssm:GetParametersByPath, ssm:DeleteParameter, ssm:DescribeParameters]
+                Resource: '*'
+              - Effect: Allow
+                Action: [ssm:StartSession, ssm:TerminateSession]
+                Resource: '*'
+              - Effect: Allow
+                Action: [ce:GetCostAndUsage]
+                Resource: '*'
+      Tags:
+        - { Key: project, Value: homearea }
+
+  Budget:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetName: homearea-builds
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit: { Amount: !Ref MonthlyBudgetUsd, Unit: USD }
+        # Credits are excluded so the budget counts what the builds use, not what is billed
+        CostTypes: { IncludeCredit: false, IncludeRefund: false }
+        CostFilters:
+          TagKeyValue: ['user:project$homearea']
+      NotificationsWithSubscribers:
+        - Notification: { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 50, ThresholdType: PERCENTAGE }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref AlertEmail }]
+        - Notification: { NotificationType: ACTUAL, ComparisonOperator: GREATER_THAN, Threshold: 90, ThresholdType: PERCENTAGE }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref AlertEmail }]
+        - Notification: { NotificationType: FORECASTED, ComparisonOperator: GREATER_THAN, Threshold: 100, ThresholdType: PERCENTAGE }
+          Subscribers: [{ SubscriptionType: EMAIL, Address: !Ref AlertEmail }]
+
+Outputs:
+  Bucket: { Value: !Ref Bucket }
+  ImageRepository: { Value: !GetAtt Images.RepositoryUri }
+  LaunchTemplate: { Value: !Ref BuilderTemplate }
+  SecurityGroup: { Value: !GetAtt BuilderSecurityGroup.GroupId }
