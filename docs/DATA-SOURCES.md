@@ -3550,6 +3550,96 @@ so a lookup asks only the one for its channel. The ladder:
   results, the map API's count for the same box).
 - **4 Apology:** the fallback when a source is down, with the links above.
 
+### Germany (`de`)
+
+The whole country as one region, clipped to a ring of the country plus 20 km (`[5.47, 46.99,
+15.43, 55.35]`; `pipeline/hah/regions/de.py`), built in the cloud (2026-12-08). Research:
+`docs/research/2026-12-08-countries/de.md`. Licences below were read on each publisher's own page
+on 2026-12-08.
+
+**The measure: GISD 2023, as published (Andrew, 2026-12-08: use a public deprivation index where
+one exists).** The Robert Koch-Institut's German Index of Socioeconomic Deprivation, release 2026
+v0.1 (data year 2023), `GISD_Bund.tsv` pinned to commit `c29045c` of
+`github.com/robert-koch-institut/German_Index_of_Socioeconomic_Deprivation_GISD`. Licence (README,
+"Lizenz"): CC BY 4.0, the RKI named as source; citation Michalski et al. (2026), Zenodo,
+doi:10.5281/zenodo.18983808. Its nine ingredients (education, employment, income; no protected
+characteristic, so no caution) are combined per municipality (Gemeinde, 10,775 in 2023); the
+published deciles `gisd_10` (1 the least deprived tenth, counted over municipalities) are turned
+round to 11 − decile. **One value per municipality:** Berlin, Hamburg, Munich and every other city
+is one area, and the filter's help and coverage note say so. **Boundaries:** BKG's VG250-EW at
+31 December 2023 (the state GISD uses; the current 2025 file misses 25 of GISD's municipalities
+after mergers), layer `vg250_gem`, `GF = 4` (land), joined on `AGS`: all 10,775 joined; the 203
+boundaries without a value are unpopulated forest districts. Licence (gdz.bkg.bund.de):
+dl-de/by-2-0, "© BKG (year) dl-de/by-2-0" with the data-sources note. Spot checks (published
+decile, 10 the most deprived): Munich 1, Hamburg 2, Dresden 3, Berlin 5, Duisburg 10.
+**Not used:** the Zensus 2022 grid (rent per m², vacancy, ownership, living space per person; no
+income, unemployment or education). Rent is price, not deprivation, and would need ranking within
+each housing market (our judgement); the others mostly measure city against suburb; a grid filter
+would need its own 200,000-cell layer. Left for later if a rent filter is wanted.
+
+**Addresses: the Länder's house coordinates, 15 of 16.** Read from OpenAddresses' processed output
+of each Land's statewide source (one schema for fifteen layouts; `scripts/make_de_csv.py`, run on
+the builder with `OPENADDRESSES_API_KEY`, which is in SSM for `hah cloud`). Bavaria sells its house
+coordinates (LDBV, €0.15 an address) and publishes only building outlines openly: its addresses
+are OpenStreetMap's. Licences on the publishers' pages:
+
+| Land | Licence | Credit asked for | Postcodes in the file |
+|---|---|---|---|
+| Berlin | dl-de/zero-2-0 | none | yes |
+| Brandenburg | dl-de/by-2-0 | © GeoBasis-DE/LGB (year), dl-de/by-2-0 | yes |
+| Baden-Württemberg | dl-de/by-2-0 | Datenquelle: LGL, www.lgl-bw.de, dl-de/by-2-0 | no ("ohne Postinformationen") |
+| Bremen | CC BY 4.0 | © GeoBasis-DE / Landesamt GeoInformation Bremen (year) | yes |
+| Hessen | dl-de/zero-2-0 | none | no ("ohne postalische Angaben") |
+| Hamburg | dl-de/by-2-0 | Freie und Hansestadt Hamburg, LGV | see DATA.md |
+| Mecklenburg-Vorpommern | CC BY 4.0 | ©GeoBasis-DE/MV/CC BY 4.0 | see DATA.md |
+| Niedersachsen | CC BY 4.0 | LGLN (year), CC BY 4.0 | see DATA.md |
+| Nordrhein-Westfalen | dl-de/zero-2-0 | none | no |
+| Rheinland-Pfalz | dl-de/by-2-0 | ©GeoBasis-DE / LVermGeoRP (year), dl-de/by-2-0, www.lvermgeo.rlp.de | see DATA.md |
+| Schleswig-Holstein | CC BY 4.0 | ©GeoBasis-DE/LVermGeo SH/CC BY 4.0 | yes (cadastre's, not checked against Deutsche Post) |
+| Saarland | dl-de/by-2-0 | © GeoBasis DE/LVGL-SL (year) | yes |
+| Sachsen | dl-de/by-2-0 | Quelle: GeoSN, dl-de/by-2-0 | see DATA.md |
+| Sachsen-Anhalt | dl-de/by-2-0 | © GeoBasis-DE / LVermGeo ST | no |
+| Thüringen | CC BY 4.0 (the page's text; its licence button still links dl-de/by-2-0) | © GDI-Th | see DATA.md |
+
+Five of these reach OpenAddresses as its own cached uploads (Brandenburg, Mecklenburg-Vorpommern,
+Niedersachsen, Schleswig-Holstein, Saarland); the data and licence are still the Land's. Some
+Länder write the municipality's title after a comma ("Flensburg, Stadt"): the converter keeps the
+town alone. Held out for the search corpus: the town of Quedlinburg (by name: Sachsen-Anhalt's
+file has no postcodes) and postcode 24937, central Flensburg.
+
+**Postcodes:** five digits before the town. Each code at the middle of its addresses where a
+Land's file carries postcodes, else GeoNames' `DE.zip` (CC BY 4.0, "a link to www.geonames.org").
+
+**Timetables:** gtfs.de's free "Germany Full" feed (`download.gtfs.de/germany/free/latest.zip`,
+370 MB; from DELFI e.V.'s national NeTEx; CC BY 4.0 per gtfs.de/en/feeds/de_full/; no shapes;
+each daily rebuild covers the next 30 days, so rebuild transit within a month of publishing), and
+FlixBus's European feed as coaches. DELFI's own GTFS needs a login: not used.
+
+**Roads:** Geofabrik's Germany extract; profile `de`: 50 in town, 100 outside, motorways 130 (no
+general limit: 130, the advisory speed, also for `maxspeed=none`); `DE:urban`, `DE:rural`,
+`DE:motorway`, `DE:zone30`, `walk` understood. Untuned.
+
+**Homes: ImmoScout24, on the map and in links.**
+- *On the map* (listings 0.13.0, `listings/hah_listings/adapters/immoscout.py`): the JSON API
+  behind ImmoScout24's app (`api.mobile.immobilienscout24.de/search/list`) takes the drawn cell
+  as an encoded polyline, rent and buy, newest first; it answered plain requests (no robot check).
+  About half the homes show only a postcode and are left out (central Berlin, rent: 122 of 200
+  placed; buy: 49 of 200). Limits: 150 lookups a day, 4 s apart, 2 pages of 100, 12 h cache,
+  pause after a refusal; a German proxy as fallback. **Terms:** ImmoScout24's terms of use §8.2
+  forbid automated queries ("Eine automatisierte Abfrage durch Skripte, Bots, Crawler … sind nicht
+  gestattet"); its robots.txt allows `/Suche/`, and the API host has none. Shipped under Andrew's
+  standing yes (2026-12-08: low, self-imposed limits; as BoligPortal's terms forbid it too), but
+  flagged for him.
+- *A link that carries the drawn area* (`immoscoutUrl`, `engine/src/portals.ts`):
+  `/Suche/shape/<wohnung|haus|immobilie>-<mieten|kaufen>?shape=<base64 of a Google encoded
+  polyline, latitude first, ring left open; + → _, / → -, = → .>`; checked live through Firecrawl
+  (2026-12-08): the research's sample reproduces byte for byte, three kinds opened "im
+  gezeichneten Suchgebiet", a 300-point ring came back whole, price and rooms obeyed.
+- *Radius links* (`home_links`): `/Suche/radius/immobilie-<mieten|kaufen>?centerofsearchaddress=;;;;;&geocoordinates={lat};{lon};{km}`
+  (checked with immobilie-kaufen, 2.3 km).
+- Not used: Immowelt (DataDome; no coordinate or polygon parameter found), Kleinanzeigen and
+  WG-Gesucht (search by their own place ids only; no coordinate link).
+
 ## Researched on 2026-12-08, not yet shipped
 
 The same session researched more countries than it shipped. Two were built and then held back;
@@ -3645,7 +3735,9 @@ numbers and would do for a first build. **Postcodes:** OpenStreetMap's own postc
 no shapes); DELFI's own needs registration. **Homes:** ImmoScout24 and Immowelt refused (robot
 check, DataDome); Kleinanzeigen and WG-Gesucht answer but search by their own place ids.
 **ImmoScout24's drawn-area link (`/Suche/shape/…?shape=`, base64 of an encoded polyline,
-decoded from a public sample) needs one check in a real browser** before it ships.
+decoded from a public sample) needs one check in a real browser** before it ships. **Built
+2026-12-08: see "Germany (`de`)" above** (GISD as published, the Länder's coordinates, ImmoScout24
+on the map and in links).
 
 #### Hong Kong (`hk`)
 
@@ -3818,7 +3910,7 @@ read Portal Inmobiliario's and TocToc's map URLs in a browser, and find TocToc's
 | Spain | built | own index, 33,390 sections | Fotocasa area links | `hah validate` (shard sizes), search at 78% |
 | Canada beyond Ontario | not graded | own index per dissemination area | Redfin.ca (sale), Kijiji (rent, radius) | boundary file needs a manual download |
 | Denmark | medium | own, per parish, two ingredients | Boligsiden API (polygon) and BoligPortal map API, both in the listings service (0.12.0); Boligsiden's polygon link | Datafordeler account and API key |
-| Germany | medium-hard | none small-area (GISD, grid rent) | ImmoScout24 area link, unverified | owner's choice of measure; one browser check |
+| Germany | built 2026-12-08 | GISD per municipality, as published | ImmoScout24 on the map and area links | publish (lead) |
 | Hong Kong | medium | GHESI 2021, 2,252 areas | Centaline box search and link | none (Midland's token is the owner's call) |
 | Italy | medium to hard | own, two domains, sections merged | Subito; Immobiliare link unverified | no income; 500,000 sections to merge |
 | Portugal | medium | own, per parish | Casa Sapo, Imovirtual | none (coarse in Lisbon and Porto) |
