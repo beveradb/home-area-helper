@@ -221,7 +221,9 @@
    "sources": [
     "funda",
     "viewau",
-    "oikotie"
+    "oikotie",
+    "bienici",
+    "sreality"
    ],
    "tag": "types",
    "complete": true,
@@ -449,7 +451,9 @@
     "funda",
     "homesnz",
     "oikotie",
-    "homeq"
+    "homeq",
+    "bienici",
+    "sreality"
    ],
    "field": "m2",
    "complete": true,
@@ -511,7 +515,9 @@
     "funda",
     "homesnz",
     "oikotie",
-    "homeq"
+    "homeq",
+    "bienici",
+    "sreality"
    ],
    "field": "m2",
    "complete": true,
@@ -625,7 +631,8 @@
    ],
    "sources": [
     "redfin",
-    "oikotie"
+    "oikotie",
+    "bienici"
    ],
    "field": "yearBuilt",
    "complete": true,
@@ -677,7 +684,8 @@
    ],
    "sources": [
     "redfin",
-    "oikotie"
+    "oikotie",
+    "bienici"
    ],
    "field": "yearBuilt",
    "complete": true,
@@ -1199,7 +1207,8 @@
    "sources": [
     "redfin",
     "rightmove",
-    "homeq"
+    "homeq",
+    "bienici"
    ],
    "tag": "student",
    "complete": true,
@@ -1218,7 +1227,8 @@
    },
    "default": {
     "redfin": "hide",
-    "homeq": "hide"
+    "homeq": "hide",
+    "bienici": "hide"
    }
   },
   {
@@ -1327,7 +1337,8 @@
     "rent"
    ],
    "sources": [
-    "redfin"
+    "redfin",
+    "sreality"
    ],
    "tag": "roomShare",
    "complete": true,
@@ -1346,7 +1357,8 @@
     "redfin",
     "rightmove",
     "funda",
-    "oikotie"
+    "oikotie",
+    "bienici"
    ],
    "tag": "newHome",
    "complete": true,
@@ -1605,7 +1617,8 @@
     "funda",
     "homesnz",
     "viewau",
-    "oikotie"
+    "oikotie",
+    "bienici"
    ],
    "field": "daysOnMarket",
    "complete": true,

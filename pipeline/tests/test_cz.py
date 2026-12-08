@@ -160,7 +160,7 @@ def test_postcode_format():
 
 def test_homes_are_sreality_box_links():
     c = cz.COUNTRY
-    assert c.portals == [] and c.listings is None
+    assert c.portals == [] and c.listings["source"] == "sreality"
     assert [h["name"] for h in c.home_links] == ["Sreality: flats to rent", "Sreality: houses to rent", "Sreality: flats for sale",
                                                  "Sreality: houses for sale"]
     assert all(h["shape"] == "box" for h in c.home_links)
@@ -455,7 +455,7 @@ def test_build_manifest(tmp_path):
     assert m["geocode"]["postcode"] == "pattern" and m["geocode"]["postcodeFormat"]["position"] == "before-town"
     assert m["geocode"]["postcodeFormat"]["pattern"] == r"\d{3}\s?\d{2}" and m["geocode"]["language"] == "cs"
     assert m["geocode"]["countryNames"] == ["Czechia", "Czech Republic", "Česko", "Cesko", "Česká republika", "CZ"]
-    assert m["portals"] == [] and "listings" not in m
+    assert m["portals"] == [] and m["listings"]["source"] == "sreality"
     assert [h["shape"] for h in m["homeLinks"]] == ["box"] * 4 and m["homeLinks"][0]["name"] == "Sreality: flats to rent"
     assert m["modes"]["train"]["label"] == "Train, metro & tram"
     assert [i["id"] for i in m["zones"]["indicators"]] == ["overall", "education", "employment"]

@@ -33,6 +33,11 @@ describe("the catalogue in the app", () => {
     expect(entriesFor("oikotie", "buy").map((e) => e.id)).toEqual(["objectType", "minM2", "maxM2", "minYear", "maxYear", "newHome", "maxDays"]);
     expect(entriesFor("homeq", "rent").map((e) => e.id)).toEqual(["minM2", "maxM2", "student", "senior"]);
     expect(sourceFor({ listings: { url: "x", channels: ["rent"], source: "homeq" }, portals: [] })).toBe("homeq");
+    // France (Bien'ici) and Czechia (Sreality)
+    expect(entriesFor("bienici", "rent").map((e) => e.id)).toEqual(["objectType", "minM2", "maxM2", "student"]);
+    expect(entriesFor("bienici", "buy").map((e) => e.id)).toEqual(["objectType", "minM2", "maxM2", "minYear", "maxYear", "newHome", "maxDays"]);
+    expect(entriesFor("sreality", "rent").map((e) => e.id)).toEqual(["objectType", "minM2", "maxM2", "roomShare"]);
+    expect(entriesFor("sreality", "buy").map((e) => e.id)).toEqual(["objectType", "minM2", "maxM2"]);
     expect(sourceFor({})).toBeNull();
   });
 

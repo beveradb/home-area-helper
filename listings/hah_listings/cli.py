@@ -1,4 +1,4 @@
-"""Manual probe: `python -m hah_listings.cli probe redfin|realtor|rentcast|funda|homesnz|viewau|oikotie|homeq [--save DIR]`.
+"""Manual probe: `python -m hah_listings.cli probe redfin|realtor|rentcast|funda|homesnz|viewau|oikotie|homeq|bienici|sreality [--save DIR]`.
 
 Makes one real request per channel, a pause apart, and stops at the first sign of a block.
 Funda pages: `--pages N` lets it fetch up to N pages per channel (one request each, paced).
@@ -27,10 +27,11 @@ from .models import Filters
 # A small square of downtown Charleston, one grid cell.
 DEFAULT_BBOX = "-79.95,32.75,-79.90,32.80"
 # Each source's home region and a cell in it (Woerden, for Funda; central Wellington, for homes.co.nz;
-# Sydney's inner west, for view.com.au; Töölö in Helsinki, for Oikotie; central Göteborg, for HomeQ);
+# Sydney's inner west, for view.com.au; Töölö in Helsinki, for Oikotie; central Göteborg, for HomeQ;
+# central Lyon, for Bien'ici; central Brno, for Sreality);
 # the US sources use the defaults above.
-DEFAULT_REGION = {"funda": "nl", "homesnz": "nz", "viewau": "au", "oikotie": "fi", "homeq": "se"}
-REGION_BBOX = {"nl": "4.85,52.05,4.90,52.10", "nz": "174.75,-41.30,174.80,-41.25", "au": "151.15,-33.90,151.20,-33.85", "fi": "24.90,60.15,24.95,60.20", "se": "11.95,57.70,12.00,57.75"}
+DEFAULT_REGION = {"funda": "nl", "homesnz": "nz", "viewau": "au", "oikotie": "fi", "homeq": "se", "bienici": "fr", "sreality": "cz"}
+REGION_BBOX = {"nl": "4.85,52.05,4.90,52.10", "nz": "174.75,-41.30,174.80,-41.25", "au": "151.15,-33.90,151.20,-33.85", "fi": "24.90,60.15,24.95,60.20", "se": "11.95,57.70,12.00,57.75", "fr": "4.80,45.75,4.85,45.80", "cz": "16.60,49.15,16.65,49.20"}
 # what a Funda page says it read from the URL: shows whether a parameter took
 CRITERIA = ("offering_type", "page", "price", "bedrooms", "floor_area", "object_type", "availability")
 

@@ -199,7 +199,8 @@ COUNTRY = Country(
     mode_labels={"train": "Train, metro & tram"},
     portals=[],
     home_links=HOME_LINKS,
-    listings=None,
+    # homes on the map: the listings service (listings/hah_listings/adapters/sreality.py)
+    listings={"url": "https://listings.homearea.info", "channels": ["rent", "buy"], "source": "sreality"},
     basemap_max_zoom=13,
     basemap_outline=("CZE", (12.0, 48.4, 19.0, 51.2)),
 )

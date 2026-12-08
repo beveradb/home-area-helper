@@ -158,6 +158,29 @@ test("homes from view.com.au, Oikotie and HomeQ: each in its own money, the site
   expect(priceLabel("homeq", true, gb)).toBe("Rent, kr per month");
 });
 
+test("homes from Bien'ici and Sreality: euros and koruna, the sites named as they write themselves", async () => {
+  const { sizeText, priceLabel } = await import("./format");
+  const lyon: Listing = { id: "bienici:apimo-87672897", source: "bienici", lat: 45.767, lon: 4.8481, url: "https://www.bienici.com/annonce/apimo-87672897", price: 700, pricePeriod: "month", currency: "EUR", beds: 1, m2: 34, sqft: 366, address: "Tête d'Or - Vitton, 69006 Lyon 6e" };
+  expect(priceText(lyon, gb)).toBe("€700 pcm");
+  expect(pinText(lyon, gb)).toBe("€700");
+  expect(sizeText(lyon, gb)).toBe("34 m²");
+  expect(viewLabel(lyon)).toBe("View on Bien'ici");
+  expect(priceLabel("bienici", true, gb)).toBe("Rent, € per month");
+  expect(priceLabel("bienici", false, gb)).toBe("Price, €");
+  // a new development gives a range of prices: "From", as for an American rental building
+  const development: Listing = { ...lyon, price: undefined, pricePeriod: undefined, beds: undefined, units: { minPrice: 290000, maxPrice: 545000, minBeds: 1, maxBeds: 3 } };
+  expect(priceText(development, gb)).toBe("From €290,000");
+  expect(pinText(development, gb)).toBe("from €290k");
+
+  const brno: Listing = { id: "sreality:4096749644", source: "sreality", lat: 49.1998, lon: 16.6145, url: "https://www.sreality.cz/detail/pronajem/byt/2+1/brno-zabrdovice-prikop/4096749644", price: 28490, pricePeriod: "month", currency: "CZK", beds: 1, m2: 112, sqft: 1206, address: "Příkop, Zábrdovice, Brno" };
+  expect(priceText(brno, gb)?.replace(/\s/g, " ")).toBe("Kč 28,490 pcm"); // koruna, as English writes them
+  expect(pinText(brno, gb)).toBe("Kč28,490");
+  expect(pinText({ ...brno, price: 6_990_000, pricePeriod: undefined }, gb)).toBe("Kč7M");
+  expect(viewLabel(brno)).toBe("View on Sreality");
+  expect(priceLabel("sreality", true, gb)).toBe("Rent, Kč per month");
+  expect(priceLabel("sreality", false, gb)).toBe("Price, Kč");
+});
+
 test("a Funda home (the Netherlands): euros a month, square metres, Funda named", async () => {
   const { sizeText } = await import("./format");
   const home: Listing = { id: "funda:8107391", source: "funda", lat: 52.08, lon: 4.88, url: "https://www.funda.nl/detail/huur/woerden/huis-willem-van-naaldwijkstraat-5/44552754/", price: 2500, pricePeriod: "month", currency: "EUR", beds: 3, m2: 106, sqft: 1141, address: "Willem van Naaldwijkstraat 5, 3442 BT Woerden" } as Listing;

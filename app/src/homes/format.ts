@@ -4,7 +4,7 @@ import { cap, type Phrases } from "../words";
 import { ENTRIES } from "./filters";
 import type { Listing } from "./types";
 
-const SOURCES: Record<string, string> = { redfin: "Redfin", realtor: "Realtor.com", rentcast: "RentCast", homesnz: "homes.co.nz", viewau: "view.com.au", homeq: "HomeQ" };
+const SOURCES: Record<string, string> = { redfin: "Redfin", realtor: "Realtor.com", rentcast: "RentCast", homesnz: "homes.co.nz", viewau: "view.com.au", homeq: "HomeQ", bienici: "Bien'ici", sreality: "Sreality" };
 
 /** The name people know a source by. */
 export const sourceName = (source: string): string => SOURCES[source] ?? cap(source);
@@ -42,6 +42,8 @@ const MONEY: Record<string, { sign: string; rentPer?: "week" }> = {
   viewau: { sign: "$", rentPer: "week" },
   oikotie: { sign: "€" },
   homeq: { sign: "kr" },
+  bienici: { sign: "€" },
+  sreality: { sign: "Kč" },
 };
 
 /** What the price fields of the filter form are called: "Rent, $ per week", "Price, €". */
