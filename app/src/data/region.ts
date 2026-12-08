@@ -74,7 +74,9 @@ export function guessRegion(regions: RegionEntry[], timeZone: string | undefined
   const zone = Object.keys(ZONE_STATES).find((z) => timeZone === z || timeZone?.startsWith(`${z}/`));
   const likely = zone ? ZONE_STATES[zone].map((st) => states.find((r) => r.id === `us-${st}`)).find(Boolean) : undefined;
   const us = likely ?? states[0];
-  const zoned = timeZone ? regions.find((r) => r.id === zoneRegion(timeZone)) : undefined;
+  // (a country split into regions, Canada: its first region by name)
+  const z = timeZone ? zoneRegion(timeZone) : undefined;
+  const zoned = z ? (regions.find((r) => r.id === z) ?? regions.filter((r) => r.id.includes("-") && countryOf(r.id) === z).sort(byName)[0]) : undefined;
   return (zoned ?? us ?? regions.find((r) => r.id === DEFAULT_REGION) ?? regions[0]).id;
 }
 
@@ -120,7 +122,7 @@ const ZONE_REGIONS: Record<string, string> = {
 };
 /** Countries with several time zones, by the start of the zone's name. */
 const ZONE_PREFIXES: [string, string][] = [["Australia/", "au"]];
-const CANADA_ZONES = new Set(["America/Toronto", "America/Vancouver", "America/Edmonton", "America/Winnipeg", "America/Halifax", "America/St_Johns", "America/Regina", "America/Moncton", "America/Montreal"]);
+const CANADA_ZONES = new Set(["America/Toronto", "America/Vancouver", "America/Edmonton", "America/Winnipeg", "America/Halifax", "America/St_Johns", "America/Regina", "America/Moncton", "America/Montreal", "America/Thunder_Bay", "America/Nipigon", "America/Rainy_River", "America/Atikokan"]);
 function zoneRegion(timeZone: string): string | undefined {
   return ZONE_REGIONS[timeZone] ?? ZONE_PREFIXES.find(([p]) => timeZone.startsWith(p))?.[1] ?? (CANADA_ZONES.has(timeZone) ? "ca" : undefined);
 }

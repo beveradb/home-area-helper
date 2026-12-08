@@ -28,6 +28,7 @@ export const REGIONS: Record<string, { path: string; blurb: string; home?: [numb
   // countries added 2026-12-08 (pipeline/hah/regions/country.py), alphabetical by id
   au: { path: "/au", blurb: "All states and territories" },
   be: { path: "/be", blurb: "Flanders, Wallonia and Brussels" },
+  "ca-on": { path: "/ca/on", blurb: "Canada" },
   cz: { path: "/cz", blurb: "Bohemia, Moravia and Silesia" },
   es: { path: "/es", blurb: "The mainland and the Balearic Islands" },
   fi: { path: "/fi", blurb: "The mainland and Åland" },

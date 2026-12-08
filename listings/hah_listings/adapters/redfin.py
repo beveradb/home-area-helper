@@ -140,7 +140,7 @@ class RedfinAdapter:
         params, uipt = _filter_params(filters, channel)
         if uipt:
             template = re.sub(r"uipt=[\d,]+", f"uipt={uipt}", template)
-        return ORIGIN + template.format(market=region.redfin_market, cap=self.s.source_cap, filters=params, ring=encode_ring(ring))
+        return region.redfin_origin + template.format(market=region.redfin_market, cap=self.s.source_cap, filters=params, ring=encode_ring(ring))
 
     async def fetch(self, url: str) -> str:
         """The response body. Raises Blocked on 403 or 429, SourceError on other failures."""
@@ -200,7 +200,7 @@ class RedfinAdapter:
             id=f"redfin:{pid}",
             lat=lat,
             lon=lon,
-            url=ORIGIN + path,
+            url=region.redfin_origin + path,
             source="redfin",
             price=price,
             currency=region.currency if price is not None else None,
@@ -283,7 +283,7 @@ class RedfinAdapter:
             id=f"redfin:{pid}",
             lat=lat,
             lon=lon,
-            url=ORIGIN + path,
+            url=region.redfin_origin + path,
             source="redfin",
             price=price,
             currency=region.currency if price is not None else None,

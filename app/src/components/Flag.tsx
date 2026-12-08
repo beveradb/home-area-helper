@@ -199,6 +199,8 @@ const FLAGS: Record<string, (id: string) => ReactNode> = {
   gb: unionFlag,
   // Northern Ireland has no flag of its own in official use: the Union Flag, as on its public buildings
   nir: unionFlag,
+  // a Canadian province's row carries the country's flag until its own is drawn
+  "ca-on": COUNTRY_FLAGS.ca,
   nl: netherlands,
   us: unitedStates,
   "us-sc": southCarolina,
