@@ -390,7 +390,7 @@ CARTOCIUDAD_ROWS = [
     ("-1.8582", "38.9944", "Portal", "CALLE", "MAYOR", "12", "A", "Albacete", "02001", "02003", "Albacete"),  # a second door of 12
     ("-1.8590", "38.9950", "Portal", "CALLE", "EMBUDOS LOS", "3", "", "", "02001", "02003", "Albacete"),
     ("-1.8600", "38.9960", "Portal", "CALLE", "MAYOR", "S-N", "", "Albacete", "02001", "02003", "Albacete"),  # no number
-    ("-2.4450", "42.4650", "Portal", "CALLE", "PORTALES", "1", "", "Logroño", "26001", "26089", "Logroño"),
+    ("-2.4450", "42.4650", "Portal", "CALLE", "PORTALES", "1", "", "Valladolid", "47001", "47186", "Valladolid"),
     ("-15.43", "28.12", "Portal", "CALLE", "TRIANA", "1", "", "Las Palmas", "35002", "35016", "Las Palmas de Gran Canaria"),
     ("-5.316", "35.889", "Portal", "CALLE", "REAL", "1", "", "Ceuta", "51001", "51001", "Ceuta"),
 ]
@@ -409,24 +409,24 @@ def test_the_converter_keeps_doors_once_and_drops_kilometre_posts():
     rows = list(csv.reader(io.StringIO(text)))
     assert rows == [["Calle Mayor", "12", "Albacete", "02001", "-1.858100", "38.994300", "02003"],
                     ["Calle los Embudos", "3", "Albacete", "02001", "-1.859000", "38.995000", "02003"],  # no locality: the municipality
-                    ["Calle Portales", "1", "Logroño", "26001", "-2.445000", "42.465000", "26089"]]
+                    ["Calle Portales", "1", "Valladolid", "47001", "-2.445000", "42.465000", "47186"]]
     assert stats["rows"] == 8 and stats["kilometre posts"] == 1 and stats["outside the region"] == 2
     assert stats["no number or street"] == 1 and stats["doors"] == 4 and stats["second doors of a number"] == 1 and stats["written"] == 3
-    assert sorted(lons) == ["02001", "26001"] and len(lons["02001"]) == 3  # postcodes count every door
+    assert sorted(lons) == ["02001", "47001"] and len(lons["02001"]) == 3  # postcodes count every door
 
 
 def test_address_points_read_the_converted_file_and_hold_two_municipalities_out(cache, monkeypatch):
     from hah import address_points
 
     ap = es.ADDRESS_POINTS
-    assert ap.schema == "csv" and ap.hold_out == {"ine_mun": frozenset({"26089", "33012"})} and not ap.title_case
+    assert ap.schema == "csv" and ap.hold_out == {"ine_mun": frozenset({"47186", "25217"})} and not ap.title_case
     assert ap.source.key == "es/cartociudad-addresses.csv.gz" and "CC BY 4.0" in ap.source.licence and "scne.es" in ap.source.licence
     path = cache / ap.source.key
     path.parent.mkdir(parents=True)
     with gzip.open(path, "wt", encoding="utf-8", newline="") as g:
         g.write("street,number,city,postcode,lon,lat,ine_mun\n" + _converted()[0])
     points, held = address_points.read_points(ap, es.BBOX)
-    assert held == 1  # Logroño's
+    assert held == 1  # Valladolid's
     assert points == [("Calle Mayor", "12", "Albacete", "02001", -1.8581, 38.9943), ("Calle los Embudos", "3", "Albacete", "02001", -1.859, 38.995)]
 
 

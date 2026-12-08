@@ -29,7 +29,7 @@ Sources and why: ``docs/DATA-SOURCES.md``; the data: ``docs/DATA.md`` "Spain". D
   behind a form a script can't send). It can't be read as published (the street is in two
   columns, in capitals with the article last, and road kilometre posts are mixed in), so
   ``scripts/make_cartociudad_csv.py`` streams it once into ``cartociudad-addresses.csv.gz``,
-  which is what ``ADDRESS_POINTS`` reads. Logroño (26089) and Cangas de Onís (33012) are held out
+  which is what ``ADDRESS_POINTS`` reads. Valladolid (47186) and Tàrrega (25217) are held out
   for the search answer key.
 - Postcodes: five digits before the town ("28013 Madrid"), each at the middle of its addresses
   in CartoCiudad (``cartociudad-postcodes.csv``, made by the same script); GeoNames where that
@@ -82,10 +82,15 @@ BBOX = [-9.77, 35.91, 4.77, 44.17]
 OSM_ES = geofabrik("europe/spain")
 
 # ---- addresses and postcodes ---------------------------------------------------------------------
-#: municipalities kept out of the street index, for the search answer key, by INE code: Logroño
-#: (a provincial capital of 150,000, not among the ten largest cities) and Cangas de Onís (a
-#: mountain municipality of 6,000 in Asturias, most of it hamlets)
-HELD_OUT_MUNICIPALITIES = frozenset({"26089", "33012"})
+#: municipalities kept out of the street index, for the search answer key, by INE code: Valladolid
+#: (a provincial capital of 300,000) and Tàrrega (a Catalan market town of 17,000 in Lleida). Their
+#: addresses must then be found from OpenStreetMap alone, so they are chosen where OSM numbers the
+#: doors too: 85% and 93% of CartoCiudad's doors have the same number in OSM within 60 m, against
+#: 15% for Spain as a whole (``scripts/es_osm_address_coverage.py``, 2026-12-08). The first choice,
+#: Logroño (16%) and Cangas de Onís (2%), measured OSM's coverage rather than the search: most of
+#: their answers could only be a street, hundreds of metres from the door, or a street renamed since
+#: the cadastre's name (Logroño's "Calle Milicias"), which the register in the index still finds.
+HELD_OUT_MUNICIPALITIES = frozenset({"47186", "25217"})
 
 CARTOCIUDAD_URL = "https://centrodedescargas.cnig.es/CentroDescargas/cartociudad"
 CARTOCIUDAD = Source(

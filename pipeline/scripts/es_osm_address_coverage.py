@@ -50,7 +50,8 @@ class Numbers(osmium.SimpleHandler):
 
 def main() -> None:
     h = Numbers()
-    h.apply_file(str(es.COUNTRY.osm_pbf()), locations=True)
+    # the whole extract, not clipped: every door is inside Spain anyway
+    h.apply_file(str(cache_dir() / es.OSM_ES.key), locations=True, idx="flex_mem")
     print(f"# OSM numbered points: {sum(len(v) for v in h.cells.values())}", file=sys.stderr)
     total: Counter = Counter()
     hit: Counter = Counter()
