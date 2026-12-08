@@ -148,10 +148,12 @@
       "required": ["file", "glyphs", "sprite", "maxzoom"],
       "properties": {
         "more": {
-          "description": "Further files of the basemap, each holding a band of zooms above `file`'s own (a large country's basemap is over the 500 MB one file may be).",
+          "description": "Further files of the basemap, each holding a band of zooms above `file`'s own (a large country's basemap is over the 500 MB one file may be). A band split by area has one entry per stripe, each with the same zooms and its `x`.",
           "type": "array",
           "items": {"type": "object", "required": ["file", "minzoom", "maxzoom"],
-                    "properties": {"file": {"type": "string"}, "minzoom": {"type": "integer"}, "maxzoom": {"type": "integer"}}}
+                    "properties": {"file": {"type": "string"}, "minzoom": {"type": "integer", "minimum": 1}, "maxzoom": {"type": "integer"},
+                                   "x": {"description": "A stripe of the band: tile columns x[0] <= x < x[1] at `minzoom`. A tile at zoom z is in the stripe holding x >> (z - minzoom). The stripes of a band are contiguous, west to east.",
+                                         "type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 2, "maxItems": 2}}}
         }
       }
     },

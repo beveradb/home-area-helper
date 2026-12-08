@@ -120,9 +120,17 @@ export interface RegionManifest {
   /**
    * `more`: further files of the basemap, each a band of zooms above `file`'s own (a large
    * country's is over the 500 MB one file may be); the app reads each tile from the file whose
-   * band holds its zoom.
+   * band holds its zoom. A band too big for one file is split by area into stripes, one entry
+   * each with the band's zooms and `x`: tile columns x[0] <= x < x[1] at `minzoom` (a tile at
+   * zoom z is in the stripe holding x >> (z - minzoom)); a band's stripes are contiguous.
    */
-  basemap: { file: string; glyphs: string; sprite: string; maxzoom: number; more?: { file: string; minzoom: number; maxzoom: number }[] };
+  basemap: {
+    file: string;
+    glyphs: string;
+    sprite: string;
+    maxzoom: number;
+    more?: { file: string; minzoom: number; maxzoom: number; x?: [number, number] }[];
+  };
   /** Portal ids with a link builder in portals.ts; may be empty (a region with in-site listings only). */
   portals: string[];
   /**
