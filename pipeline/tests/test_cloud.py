@@ -141,3 +141,22 @@ def test_a_launch_waits_while_other_builds_hold_the_quota(monkeypatch):
     tries = iter([cloud.QuotaFull("VcpuLimitExceeded")])
     with pytest.raises(SystemExit, match="no builder could start"):
         c.launch("r", "#!/bin/bash", "large", spot=True, wait_minutes=0)
+
+
+def test_following_a_run_rides_out_a_lost_connection(monkeypatch, capsys):
+    from botocore.exceptions import EndpointConnectionError
+
+    c = _cloud()
+    calls = iter([EndpointConnectionError(endpoint_url="https://s3"), b"hello\n", b""])
+
+    def get_bytes(key, start=0):
+        v = next(calls)
+        if isinstance(v, Exception):
+            raise v
+        return v
+
+    c.get_bytes = get_bytes
+    c.status = lambda run: {"phase": "done", "exit": 0}
+    c.instances = lambda run=None, live=True: []
+    monkeypatch.setattr(cloud.time, "sleep", lambda s: None)
+    assert cloud.follow(c, "r1") == 0 and "hello" in capsys.readouterr().out
