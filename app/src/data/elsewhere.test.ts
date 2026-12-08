@@ -124,6 +124,7 @@ describe("which other regions are asked, with every US state published", () => {
     expect(ids("University of South Carolina")).toEqual(["us-sc"]);
     expect(ids("1600 Main St, Columbia, SC 29201")).toEqual(["us-sc"]);
     expect(ids("main st, columbia, sc")).toEqual(["us-sc"]);
+    expect(ids("Main St, Columbia, SC.")).toEqual(["us-sc"]);
     expect(ids("West Virginia University")).toEqual(["us-va", "us-wv"]);
     // two letters that are also words name nothing unless written as a state
     expect(ids("a flat in or near the centre")).toEqual([]);

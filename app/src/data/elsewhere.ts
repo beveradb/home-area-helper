@@ -79,7 +79,7 @@ export function namedRegions(others: RegionEntry[], query: string): RegionEntry[
     const esc = r.name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     if (new RegExp(`(^|[^a-z])${esc}($|[^a-z])`).test(q)) return true;
     if (abbr.length !== 2) return false;
-    return new RegExp(`(^|[\\s,])${abbr.toUpperCase()}($|[\\s,])`).test(query) || new RegExp(`,\\s*${abbr}($|[\\s,])`).test(q);
+    return new RegExp(`(^|[\\s,])${abbr.toUpperCase()}($|[\\s,.])`).test(query) || new RegExp(`,\\s*${abbr}($|[\\s,.])`).test(q);
   });
 }
 

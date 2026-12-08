@@ -1313,6 +1313,59 @@ commercial API). None is needed while our own timetables pass the accuracy gate.
   for the Target Cities page). All replaced; documented in `docs/legacy/LEGACY-APP.md` and
   `docs/legacy/dataset-info/`.
 
+### OpenAddresses, state by state (the other US states, 2026-12-08)
+
+- **What:** OpenAddresses' processed outputs for every source under `us/<st>/` (a state's own
+  register where it has one, and its counties' and cities'), for the 44 states of the lower 48
+  and DC that had no region yet. Downloaded with Andrew's account
+  (`scripts/make_openaddresses_csv.py <st> <fips>`), merged into one CSV a state
+  (`hah-data-cache/us/oa-<st>-addresses.csv`), each point tagged with its Census county, a number
+  on a street at one spot kept once. About 131 million points in all; Florida's 79 sources give
+  24.0 million, Vermont's two 360,000.
+- **Licence:** per source, and mostly not stated in OpenAddresses' own records (1,479 of its
+  1,943 US address layers record none). Every source, its publisher's page and the terms recorded
+  are listed in [`OPENADDRESSES-US.md`](OPENADDRESSES-US.md), generated from OpenAddresses' source
+  definitions. Andrew's rule (2026-12-05) applies: use every publicly reachable address source,
+  record its terms, credit it. The app credits "<State>'s state, county and city registers, via
+  OpenAddresses". The publishers' own pages were not read again for these 44 states: for a state
+  that matters, go to the publisher for the current file, as North Carolina, Texas and New York did.
+- **Why this route:** it is the same for every state, so a state is one command
+  (`scripts/make_us_state.py`). OpenAddresses' copies were processed in October 2026 for nearly
+  all of these states (New Jersey's and Virginia's statewide files are from 2024, Maryland's from
+  January 2026).
+- **Gotchas found:**
+  - Delaware's statewide file has no house numbers at OpenAddresses (every row skipped); its three
+    counties' own files fill the state.
+  - Vermont's file has thousands of parcels numbered "0": a number of only zeros is no longer
+    read as an address (`address_points.parse_rows`, and the corpus).
+  - New Hampshire's and Montana's files carry no town and no ZIP code. The index places such a
+    street by its nearest town and the Census's ZIP code; the corpus can only ask for a number
+    and a street there (the "street-only" shape).
+  - Coverage is uneven inside a state: Illinois has sources for 74 of its 102 counties, and in
+    Pennsylvania only 38 of 67 counties' points carry a town and ZIP code (Philadelphia's don't).
+    Where there are no points, OpenStreetMap's addresses and the Census ranges answer, as before.
+  - Several sources overlap with slightly different points for the same address (Florida: 24
+    million points for about 10 million addresses): the index keeps one number per street.
+- **Held out:** two counties a state (two ZIP codes in a state with fewer than six usable
+  counties: Delaware, Rhode Island, DC, Nevada, Nebraska, Wyoming), chosen by rule in
+  `make_us_state.py`: about 1.5% and 0.3% of the state's points, never one of the three biggest.
+- **Status:** in use, for each state as it is published (`docs/DATA.md`, "The other US states").
+
+### Geofabrik state extracts: a state's own boundary can be incomplete (2026-12-08)
+
+Georgia's and Wyoming's extracts (2026-12-07) do not hold their own state boundary whole: some
+ways along the state line are only in a neighbour's extract. A region built from Florida, Georgia
+and Alabama then cannot say that Valdosta is in Georgia, and "Valdosta, GA" finds nothing.
+`us_state.state_boundaries` now makes one small file (3 MB) of every state's boundary from all
+the US extracts in the cache and merges it into each state's build. Keep all 49 extracts in the
+cache, all of the same day, when building US states.
+
+### Census downloads refuse several builds at once (2026-12-08)
+
+`www2.census.gov` answered some TIGER address-range downloads with a "Request Rejected" page (HTTP
+200) while four state builds ran at once; the page was cached as a `.zip` and the build failed on
+it. `sources.fetch` now refuses a `.zip` that isn't one, waits and asks again (five tries).
+
 ### OpenAddresses California sources (us-ca)
 
 - **What:** every California address source OpenAddresses gathers: 112 with output (58 counties,
