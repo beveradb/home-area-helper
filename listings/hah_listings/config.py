@@ -221,3 +221,58 @@ REGIONS: dict[str, RegionConfig] = {
         currency="NZD",
     ),
 }
+
+# The states added on 2026-12-08: Redfin's market (the state's name, with hyphens) and the bounds of
+# the ring the state's data is clipped to (pipeline/hah/regions/us_<st>.py; for a state not yet
+# built, of the ring scripts/make_area.py draws). A state here before its data is published does
+# nothing: the app only asks for regions it shows.
+STATES: dict[str, tuple[str, tuple[float, float, float, float]]] = {
+    "us-al": ("alabama", (-89.01, 29.77, -84.36, 35.46)),
+    "us-ar": ("arkansas", (-95.18, 32.54, -89.07, 36.96)),
+    "us-az": ("arizona", (-115.35, 31.3, -108.47, 37.45)),
+    "us-co": ("colorado", (-109.63, 36.56, -101.47, 41.44)),
+    "us-ct": ("connecticut", (-74.32, 40.53, -71.18, 42.5)),
+    "us-dc": ("district-of-columbia", (-77.69, 38.35, -76.33, 39.44)),
+    "us-de": ("delaware", (-76.37, 38.0, -74.48, 40.28)),
+    "us-fl": ("florida", (-88.24, 23.98, -79.46, 31.54)),
+    "us-ga": ("georgia", (-86.18, 29.88, -80.3, 35.48)),
+    "us-ia": ("iowa", (-97.26, 39.92, -89.52, 43.96)),
+    "us-id": ("idaho", (-117.89, 41.53, -110.4, 49.03)),
+    "us-il": ("illinois", (-92.12, 36.49, -86.88, 42.99)),
+    "us-in": ("indiana", (-88.68, 37.31, -84.19, 42.22)),
+    "us-ks": ("kansas", (-102.64, 36.55, -94.01, 40.45)),
+    "us-ky": ("kentucky", (-90.17, 36.0, -81.36, 39.64)),
+    "us-la": ("louisiana", (-94.63, 28.42, -88.25, 33.52)),
+    "us-ma": ("massachusetts", (-74.13, 40.78, -69.31, 43.35)),
+    "us-md": ("maryland", (-80.07, 37.46, -74.47, 40.18)),
+    "us-me": ("maine", (-71.75, 42.49, -66.28, 47.54)),
+    "us-mi": ("michigan", (-91.16, 41.17, -82.03, 48.44)),
+    "us-mn": ("minnesota", (-97.99, 42.97, -88.75, 49.48)),
+    "us-mo": ("missouri", (-96.4, 35.52, -88.52, 41.1)),
+    "us-ms": ("mississippi", (-92.19, 29.71, -87.54, 35.46)),
+    "us-mt": ("montana", (-116.74, 43.9, -103.36, 49.03)),
+    "us-nd": ("north-dakota", (-104.72, 45.49, -95.91, 49.03)),
+    "us-ne": ("nebraska", (-104.67, 39.54, -94.71, 43.46)),
+    "us-nh": ("new-hampshire", (-73.17, 42.24, -69.99, 45.64)),
+    "us-nj": ("new-jersey", (-76.15, 38.47, -73.29, 41.81)),
+    "us-nm": ("new-mexico", (-109.61, 31.31, -102.44, 37.45)),
+    "us-nv": ("nevada", (-120.6, 34.56, -113.44, 42.45)),
+    "us-oh": ("ohio", (-85.42, 37.95, -79.9, 42.4)),
+    "us-ok": ("oklahoma", (-103.58, 33.15, -93.86, 37.46)),
+    "us-or": ("oregon", (-125.21, 41.51, -115.81, 46.75)),
+    "us-pa": ("pennsylvania", (-81.12, 39.27, -74.08, 42.67)),
+    "us-ri": ("rhode-island", (-72.46, 40.7, -70.53, 42.47)),
+    "us-sd": ("south-dakota", (-104.69, 42.03, -95.82, 46.4)),
+    "us-tn": ("tennessee", (-90.87, 34.53, -81.07, 37.15)),
+    "us-ut": ("utah", (-114.64, 36.55, -108.45, 42.45)),
+    "us-va": ("virginia", (-84.25, 36.06, -74.64, 39.94)),
+    "us-vt": ("vermont", (-74.07, 42.27, -70.83, 45.36)),
+    "us-wa": ("washington", (-125.47, 45.04, -116.23, 49.08)),
+    "us-wi": ("wisconsin", (-93.57, 41.99, -86.12, 47.58)),
+    "us-wv": ("west-virginia", (-83.25, 36.74, -77.11, 41.1)),
+    "us-wy": ("wyoming", (-111.68, 40.55, -103.43, 45.46)),
+}
+REGIONS.update({
+    id_: RegionConfig(id=id_, bbox=bbox, adapters=["redfin", "realtor", "rentcast"], redfin_market=market, currency="USD")
+    for id_, (market, bbox) in STATES.items()
+})
