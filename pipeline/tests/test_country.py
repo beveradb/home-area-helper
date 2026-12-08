@@ -173,10 +173,14 @@ def test_basemap_in_bands(tmp_path, monkeypatch):
         f.write_bytes(b"x" * (10 + maxzoom))
         return f
 
+    monkeypatch.setenv("HAH_CACHE", str(tmp_path / "cache"))
     monkeypatch.setattr(basemap, "extract_basemap", fake_extract)
+    monkeypatch.setattr(basemap, "extract_size", lambda build, region, lo, hi: 1000)  # every band fits: no split
+    monkeypatch.setattr(basemap, "latest_build", lambda: "20261207.pmtiles")
     monkeypatch.setattr(basemap, "install_assets", lambda out: {"fonts": 0, "sprites": 0})
     out = tmp_path / "out"
-    meta = basemap.build_basemap(out, [10, 55, 25, 69], "se", maxzoom=13, outline={"type": "Feature"}, bands=(12, 13))
+    outline = {"type": "Feature", "properties": {}, "geometry": {"type": "Polygon", "coordinates": [[[11, 55], [24, 55], [24, 69], [11, 69], [11, 55]]]}}
+    meta = basemap.build_basemap(out, [10, 55, 25, 69], "se", maxzoom=13, outline=outline, bands=(12, 13))
     assert cut == [(0, 11, True), (12, 12, True), (13, 13, True)]
     assert meta["file"] == "basemap/se.pmtiles" and meta["maxzoom"] == 13
     assert meta["more"] == [{"file": "basemap/se-z12.pmtiles", "minzoom": 12, "maxzoom": 12},

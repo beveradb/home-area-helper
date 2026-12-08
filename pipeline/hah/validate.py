@@ -88,7 +88,8 @@ def _mb(n: int) -> str:
 def templates(m: dict) -> list[tuple[str, str]]:
     """(what, path template) for every file the manifest points the app at."""
     out = [("zones", m["zones"]["file"]), ("basemap", m["basemap"]["file"]),
-           *((f"basemap z{b['minzoom']}", b["file"]) for b in m["basemap"].get("more", [])), ("glyphs", m["basemap"]["glyphs"]),
+           *((f"basemap z{b['minzoom']}" + (f" x{b['x'][0]}-{b['x'][1]}" if "x" in b else ""), b["file"])
+             for b in m["basemap"].get("more", [])), ("glyphs", m["basemap"]["glyphs"]),
            ("sprite", m["basemap"]["sprite"] + "{sprite}")]
     if m.get("walkability"):
         out.append(("walkability", m["walkability"]["file"]))
@@ -140,6 +141,62 @@ def load_keys(index_dir: Path) -> dict[str, int]:
     return keys
 
 
+def basemap_problems(basemap: dict) -> list[str]:
+    """What's wrong with the way a basemap in several files is cut (``basemap.more``): bands of
+    zooms that overlap or leave a gap, and a band split by area (entries with ``x``) whose stripes
+    aren't one contiguous run of tile columns."""
+    more = basemap.get("more", [])
+    bands: dict[tuple[int, int], list[dict]] = {}
+    for b in more:
+        bands.setdefault((b["minzoom"], b["maxzoom"]), []).append(b)
+    out, next_zoom = [], None
+    for lo, hi in sorted(bands):
+        if hi < lo:
+            out.append(f"band z{lo}-{hi} is empty")
+        if next_zoom is not None and lo != next_zoom:
+            out.append(f"band z{lo}-{hi} doesn't follow on from z{next_zoom - 1}")
+        next_zoom = hi + 1
+        entries = bands[(lo, hi)]
+        striped = [b for b in entries if "x" in b]
+        if not striped:
+            if len(entries) > 1:
+                out.append(f"band z{lo}-{hi} has {len(entries)} files and no stripes")
+            continue
+        if len(striped) != len(entries):
+            out.append(f"band z{lo}-{hi} mixes stripes and a whole file")
+            continue
+        xs = sorted(tuple(b["x"]) for b in striped)
+        if any(x0 >= x1 for x0, x1 in xs):
+            out.append(f"band z{lo}-{hi}: an empty stripe in {xs}")
+        if any(a[1] != b[0] for a, b in zip(xs, xs[1:])):
+            out.append(f"band z{lo}-{hi}: stripes {xs} aren't one contiguous run of columns")
+        if xs[-1][1] > 1 << lo:
+            out.append(f"band z{lo}-{hi}: stripes reach column {xs[-1][1]}, past the {1 << lo} at z{lo}")
+    if sorted(bands) and sorted(bands)[-1][1] != basemap["maxzoom"]:
+        out.append(f"the last band ends at z{sorted(bands)[-1][1]}, not the basemap's maxzoom {basemap['maxzoom']}")
+    return out
+
+
+def check_basemap_files(region_dir: Path, basemap: dict, report: Report, *, limit: int = MAX_OBJECT_BYTES) -> None:
+    """A basemap in several files: each there and under the size limit, and cut cleanly (``basemap_problems``)."""
+    problems = basemap_problems(basemap)
+    files = [basemap["file"], *(b["file"] for b in basemap["more"])]
+    sizes = {}
+    for f in files:
+        p = region_dir / f
+        if not p.exists():
+            problems.append(f"{f} missing")
+            continue
+        sizes[f] = p.resolve().stat().st_size
+        if sizes[f] > limit:
+            problems.append(f"{f} is {_mb(sizes[f])}, over {_mb(limit)}")
+    if problems:
+        report.add("FAIL", "manifest", "basemap: " + "; ".join(problems[:6]))
+    else:
+        stripes = sum(1 for b in basemap["more"] if "x" in b)
+        report.add("PASS", "manifest", f"basemap: {len(files)} files ({stripes} of them stripes), largest {_mb(max(sizes.values()))}")
+
+
 def check_manifest(region_dir: Path, report: Report) -> dict | None:
     path = region_dir / "manifest.json"
     if not path.exists():
@@ -166,6 +223,9 @@ def check_manifest(region_dir: Path, report: Report) -> dict | None:
         report.add("FAIL", "manifest", "no files for " + ", ".join(missing))
     else:
         report.add("PASS", "manifest", f"{len(templates(m))} paths resolve ({found:,} files)")
+
+    if m["basemap"].get("more"):
+        check_basemap_files(region_dir, m["basemap"], report)
 
     for kind in ("find", "addr") if m["geocode"].get("find") else ():
         d = region_dir / "geocode" / kind

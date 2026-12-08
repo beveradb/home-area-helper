@@ -188,11 +188,11 @@ def _pushed_sha(ref: str) -> str:
 
 
 def user_data(run: str, cloud: Cloud, sha: str, commands: str, max_hours: int, cache_prefixes: list[str],
-              save_out: bool) -> str:
+              save_out: bool, from_run: str = "") -> str:
     head = {
         "RUN_ID": run, "BUCKET": cloud.bucket, "ECR": cloud.ecr, "AWS_REGION": AWS_REGION, "SHA": sha,
         "MAX_HOURS": str(max_hours), "CACHE_PREFIXES": " ".join(cache_prefixes), "COMMANDS": commands,
-        "SAVE_OUT": "1" if save_out else "0",
+        "SAVE_OUT": "1" if save_out else "0", "FROM_RUN": from_run,
     }
     script = BUILDER_SCRIPT.read_text()
     lines = script.split("\n")
@@ -200,22 +200,30 @@ def user_data(run: str, cloud: Cloud, sha: str, commands: str, max_hours: int, c
     return "\n".join([lines[0], *vars_, *lines[1:]])
 
 
-def start(args: argparse.Namespace, commands: str) -> tuple[str, int]:
+SPOT_RETRIES = 2  # spot launches after an interruption before trying on demand
+
+
+def start(args: argparse.Namespace, commands: str, _interrupted: int = 0) -> tuple[str, int]:
     """Start a run; follow it unless --detach. Returns the run's id and exit code (0 if detached)."""
     cloud = Cloud()
     sha = _pushed_sha(args.ref)
     run = dt.datetime.now(dt.UTC).strftime("%Y%m%d-%H%M%S-") + secrets.token_hex(2)
-    ud = user_data(run, cloud, sha, commands, args.max_hours, args.cache or [], not args.no_save)
+    ud = user_data(run, cloud, sha, commands, args.max_hours, args.cache or [], not args.no_save, " ".join(args.from_run or []))
     cloud.launch(run, ud, args.size, spot=not args.on_demand)
     print(f"run {run}: {sha[:10]}: {commands}")
     print(f"  logs:   hah cloud logs {run} -f\n  status: hah cloud status {run}\n  stop:   hah cloud stop {run}")
     rc = 0 if args.detach else follow(cloud, run)
     if rc == INTERRUPTED and not args.on_demand and not args.no_retry:
-        # nothing of the run was saved (the cache goes up at the end): start again where AWS can't
-        # take the builder back
-        print("AWS took the spot builder back: starting the run again on demand (--no-retry to stop this)")
-        args.on_demand = True
-        return start(args, commands)
+        # nothing of the run was saved (the cache goes up at the end): start again, on spot a
+        # couple of times (reclaims come in waves, and the on-demand vCPU quota is small), then
+        # where AWS can't take the builder back
+        _interrupted += 1
+        if _interrupted > SPOT_RETRIES:
+            print("AWS took the spot builder back again: starting the run on demand (--no-retry to stop this)")
+            args.on_demand = True
+        else:
+            print(f"AWS took the spot builder back: starting the run again ({_interrupted} of {SPOT_RETRIES} on spot)")
+        return start(args, commands, _interrupted)
     return run, rc
 
 
@@ -252,9 +260,38 @@ def follow(cloud: Cloud, run: str, poll: float = 10.0) -> int:
         time.sleep(poll)
 
 
+def build_by_step(args: argparse.Namespace) -> tuple[str, int]:
+    """``hah build`` one step a run, each run starting from the ones before (``--from``), so an
+    interrupted spot builder loses one step, not the whole build. The last run validates."""
+    from .cli import STEPS
+
+    region = shlex.quote(args.region)
+    done: list[str] = list(args.from_run or [])
+    run, rc = "", 0
+    for step in STEPS:
+        args.from_run = list(done)
+        run, rc = start(args, f"uv run hah build {region} --only {step}")
+        if rc:
+            print(f"step {step} failed (run {run}); the steps before it are saved: hah cloud build {args.region} "
+                  f"--step-by-step --from {' '.join(done)}")
+            return run, rc
+        done.append(run)
+    args.from_run = done
+    return run, rc
+
+
 def cmd_build(args: argparse.Namespace) -> None:
     region = args.region
-    cmds = [f"uv run hah build {shlex.quote(region)}"]
+    if args.step_by_step:
+        if args.detach:
+            raise SystemExit("--step-by-step follows each step: it can't --detach")
+        run, rc = build_by_step(args)
+        if rc:
+            raise SystemExit(rc)
+        # the steps are in args.from_run: validate (and the rest) in one last run on top of them
+        cmds = [f"uv run hah validate {shlex.quote(region)}"]
+    else:
+        cmds = [f"uv run hah build {shlex.quote(region)}"]
     if args.corpus:
         # the held-out addresses are in the builder's cache: make the answer key there
         cmds.append(f"uv run python scripts/make_search_corpus.py {shlex.quote(region)}")
@@ -418,6 +455,8 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
         p.add_argument("--cache", nargs="+", metavar="PREFIX",
                        help="sync only these cache folders down (default: the whole cache)")
         p.add_argument("--no-save", action="store_true", help="don't keep pipeline/out in S3")
+        p.add_argument("--from", dest="from_run", metavar="RUN", nargs="+",
+                       help="start from these runs' saved builds (pipeline/out), in order: add the next steps of a long build")
         p.add_argument("--detach", action="store_true", help="start it and return")
         p.add_argument("--no-retry", action="store_true",
                        help="if AWS takes a spot builder back, don't start again on demand")
@@ -426,6 +465,8 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
     b.add_argument("region")
     b.add_argument("--publish", action="store_true")
     b.add_argument("--version", help="data version for the publish (default: the manifest's)")
+    b.add_argument("--step-by-step", action="store_true",
+                   help="one build step a run, each saved: for long builds on spot (an interruption loses a step)")
     b.add_argument("--corpus", action="store_true",
                    help="also make the search corpus (app/corpus/search/<region>.jsonl); `hah cloud fetch` brings it back")
     launch_opts(b)

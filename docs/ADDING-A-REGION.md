@@ -47,8 +47,14 @@ What else it does:
   One was reclaimed 8 minutes in on 2026-12-08. The run's work is lost, because the cache goes up
   only at the end. A followed run then starts again on demand by itself, unless `--no-retry`.
   A `--detach`ed run shows `interrupted` in `hah cloud status`: start it again with `--on-demand`.
-  For anything over an hour, start with `--on-demand`: about three times the price, and nothing
-  lost.
+  A followed run tries spot twice more before on demand: reclaims come in waves (all three
+  builders running at 20:50 UTC on 2026-12-08 were taken at once), and the account's on-demand
+  quota is 16 vCPUs (one large builder; an increase to 64 was asked for on 2026-12-08).
+- **Long builds: `hah cloud build <id> --step-by-step`.** Each build step (zones, roads, geocode,
+  basemap, …) runs on its own builder, starting from the saved output of the steps before it
+  (`--from`). An interruption then loses one step of a few minutes. If a step fails, the command
+  prints how to carry on from the steps already done. `hah cloud run --from <run>…` does the same
+  for anything else.
 - **A refresh** (new OSM, new timetables): `hah cloud run -- "rm /cache/osm/<extract> && uv run hah
   build <id>"`. The cache in S3 is replaced by the new download at the end of the run.
 

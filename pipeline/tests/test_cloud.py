@@ -74,7 +74,7 @@ def test_unpushed_commits_are_refused(monkeypatch):
         cloud._pushed_sha("HEAD")
 
 
-def test_an_interrupted_spot_run_starts_again_on_demand(monkeypatch):
+def test_an_interrupted_spot_run_starts_again_on_spot_then_on_demand(monkeypatch):
     launched = []
 
     class C:
@@ -85,13 +85,35 @@ def test_an_interrupted_spot_run_starts_again_on_demand(monkeypatch):
 
     monkeypatch.setattr(cloud, "Cloud", C)
     monkeypatch.setattr(cloud, "_pushed_sha", lambda ref: "abc1234567")
-    results = iter([cloud.INTERRUPTED, 0])
-    monkeypatch.setattr(cloud, "follow", lambda c, run: next(results))
     args = types.SimpleNamespace(ref="HEAD", max_hours=6, cache=None, no_save=False, size="small",
-                                 on_demand=False, detach=False, no_retry=False)
+                                 on_demand=False, detach=False, no_retry=False, from_run=None)
+    # reclaims come in waves: twice more on spot, then on demand
+    results = iter([cloud.INTERRUPTED] * 3 + [0])
+    monkeypatch.setattr(cloud, "follow", lambda c, run: next(results))
     run, rc = cloud.start(args, "uv run hah build lu")
-    assert launched == [True, False] and rc == 0  # spot, then on demand
+    assert launched == [True, True, True, False] and rc == 0
     launched.clear()
     results = iter([cloud.INTERRUPTED])
     args.on_demand, args.no_retry = False, True
     assert cloud.start(args, "x")[1] == cloud.INTERRUPTED and launched == [True]
+
+
+def test_step_by_step_runs_each_step_on_top_of_the_ones_before(monkeypatch):
+    from hah.cli import STEPS
+
+    calls = []
+
+    def fake_start(args, commands, _interrupted=0):
+        calls.append((commands, list(args.from_run or [])))
+        return f"r{len(calls)}", 0
+
+    monkeypatch.setattr(cloud, "start", fake_start)
+    args = types.SimpleNamespace(region="ca", from_run=["r0"])
+    run, rc = cloud.build_by_step(args)
+    assert [c for c, _ in calls] == [f"uv run hah build ca --only {s}" for s in STEPS]
+    assert calls[1][1] == ["r0", "r1"] and args.from_run == ["r0", *[f"r{i}" for i in range(1, len(STEPS) + 1)]]
+    # a failed step stops there, and says how to carry on
+    calls.clear()
+    monkeypatch.setattr(cloud, "start", lambda a, c, _i=0: ("rx", 1) if "roads" in c else ("ry", 0))
+    args = types.SimpleNamespace(region="ca", from_run=None)
+    assert cloud.build_by_step(args) == ("rx", 1)
