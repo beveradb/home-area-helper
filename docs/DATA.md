@@ -724,7 +724,13 @@ Every state after the first five is built the same way, from a module scaffolded
 - **Public transport:** every active Mobility Database feed whose box touches the state's, and
   Flix's; timetables for Tuesday 2026-12-15.
 - **Homes:** the listings service (Redfin, Realtor.com, RentCast), and Redfin's box links.
-- **Basemap:** z13 for every state (the largest file is Florida's, 352 MB).
+- **Basemap:** z13 for every state (the largest files are Alaska's, 397 MB, and Florida's, 352 MB).
+- **Alaska and Hawaii** have rings drawn by hand (`HAND_RINGS` in `make_us_state.py`). Alaska's
+  follows the Canadian border from about 30 miles outside and stops at the antimeridian: the Near
+  Islands beyond it (Attu, Shemya) are left out, because a region's box can't cross 180°. Its own
+  state boundary doesn't assemble from the extract, so its boroughs show without "Alaska" after
+  them (`hah validate` warns). Hawaii is the eight main islands and 30 miles of sea. Neither is
+  drawn on the overview map's second level (the 48 states): the list of states reaches them.
 
 Built on 2026-12-08 on the Mac while three or four other builds ran: Vermont took 4 minutes alone,
 Florida 31 minutes in company. What each published state holds:
@@ -733,6 +739,7 @@ Florida 31 minutes in company. What each published state holds:
 | State | Extracts merged | Address points in the index (held out) | Held out | Block groups | Timetable connections (07:00–09:00) | Size | First result right (all / addresses) |
 |---|---|---|---|---|---|---|---|
 | Alabama (`us-al`) | 5 | 2,048,020 (63,420) | Houston, Pike | 3,902 | 13,954 | 596.03 MB | 84% / 79% |
+| Alaska (`us-ak`) | 1 | 530,893 (14,240) | Ketchikan Gateway, Kodiak Island | 500 | 4,299 | 467.80 MB | 77% / 77% |
 | Arizona (`us-az`) | 6 | 6,382,780 (137,709) | Coconino, Graham | 4,693 | 68,462 | 588.59 MB | 82% / 79% |
 | Arkansas (`us-ar`) | 7 | 1,737,587 (31,717) | Baxter, Lee | 2,287 | 9,128 | 421.57 MB | 85% / 81% |
 | Colorado (`us-co`) | 8 | 3,335,862 (61,381) | Park, Yuma | 4,012 | 96,618 | 547.55 MB | 66% / 54% |
@@ -741,6 +748,7 @@ Florida 31 minutes in company. What each published state holds:
 | District of Columbia (`us-dc`) | 3 | 134,219 (8,406) | 20017, 20024 (ZIP codes) | 546 | 177,350 | 249.47 MB | 93% / 92% |
 | Florida (`us-fl`) | 3 | 23,488,049 (435,304) | Monroe, Osceola | 13,255 | 108,260 | 1433.72 MB | 88% / 88% |
 | Georgia (`us-ga`) | 6 | 4,202,210 (79,974) | Berrien, Coweta | 7,411 | 41,146 | 944.24 MB | 80% / 73% |
+| Hawaii (`us-hi`) | 1 | 362,476 (8,027) | 96732, 96763 (ZIP codes) | 1,022 | 22,950 | 54.20 MB | 87% / 87% |
 | Idaho (`us-id`) | 7 | 1,215,136 (29,526) | Latah, Washington | 1,276 | 17,595 | 388.56 MB | 77% / 68% |
 | Illinois (`us-il`) | 6 | 4,257,980 (71,197) | Kendall, Randolph | 9,871 | 264,100 | 962.60 MB | 89% / 87% |
 | Indiana (`us-in`) | 5 | 3,943,781 (74,258) | Clark, Orange | 5,251 | 248,299 | 860.58 MB | 77% / 68% |

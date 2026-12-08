@@ -1,0 +1,1616 @@
+{
+ "al": {
+  "cities": [
+   [
+    "Birmingham",
+    -86.8,
+    33.52
+   ],
+   [
+    "Montgomery",
+    -86.3,
+    32.38
+   ],
+   [
+    "Huntsville",
+    -86.59,
+    34.73
+   ]
+  ],
+  "univ": [
+   "University of Alabama at Birmingham",
+   -86.8036,
+   33.5021
+  ],
+  "zip": "35203",
+  "street": [
+   "Dexter Avenue",
+   "Montgomery"
+  ],
+  "neighbour": [
+   "Columbus, GA",
+   "Columbus",
+   -84.99,
+   32.46
+  ]
+ },
+ "az": {
+  "cities": [
+   [
+    "Phoenix",
+    -112.07,
+    33.45
+   ],
+   [
+    "Tucson",
+    -110.97,
+    32.22
+   ],
+   [
+    "Flagstaff",
+    -111.65,
+    35.2
+   ]
+  ],
+  "univ": [
+   "Arizona State University",
+   -111.934,
+   33.4242
+  ],
+  "zip": "85004",
+  "street": [
+   "Mill Avenue",
+   "Tempe"
+  ],
+  "neighbour": [
+   "Gallup, NM",
+   "Gallup",
+   -108.74,
+   35.53
+  ]
+ },
+ "ar": {
+  "cities": [
+   [
+    "Little Rock",
+    -92.29,
+    34.75
+   ],
+   [
+    "Fayetteville",
+    -94.16,
+    36.06
+   ],
+   [
+    "Fort Smith",
+    -94.4,
+    35.39
+   ]
+  ],
+  "univ": [
+   "University of Arkansas",
+   -94.1748,
+   36.0687
+  ],
+  "zip": "72201",
+  "street": [
+   "Kavanaugh Boulevard",
+   "Little Rock"
+  ],
+  "neighbour": [
+   "Memphis, TN",
+   "Memphis",
+   -90.05,
+   35.15
+  ]
+ },
+ "co": {
+  "cities": [
+   [
+    "Denver",
+    -104.99,
+    39.74
+   ],
+   [
+    "Colorado Springs",
+    -104.82,
+    38.83
+   ],
+   [
+    "Fort Collins",
+    -105.08,
+    40.59
+   ]
+  ],
+  "univ": [
+   "University of Denver",
+   -104.9627,
+   39.6771
+  ],
+  "zip": "80202",
+  "street": [
+   "Pearl Street",
+   "Boulder"
+  ],
+  "neighbour": [
+   "Cheyenne, WY",
+   "Cheyenne",
+   -104.82,
+   41.14
+  ],
+  "citykm": 15
+ },
+ "ct": {
+  "cities": [
+   [
+    "Hartford",
+    -72.68,
+    41.76
+   ],
+   [
+    "New Haven",
+    -72.93,
+    41.31
+   ],
+   [
+    "Stamford",
+    -73.54,
+    41.05
+   ]
+  ],
+  "univ": [
+   "Yale University",
+   -72.9223,
+   41.3163
+  ],
+  "zip": "06103",
+  "street": [
+   "Chapel Street",
+   "New Haven"
+  ],
+  "neighbour": [
+   "Springfield, MA",
+   "Springfield",
+   -72.59,
+   42.1
+  ]
+ },
+ "de": {
+  "cities": [
+   [
+    "Wilmington",
+    -75.55,
+    39.74
+   ],
+   [
+    "Dover",
+    -75.52,
+    39.16
+   ],
+   [
+    "Newark",
+    -75.75,
+    39.68
+   ]
+  ],
+  "univ": [
+   "University of Delaware",
+   -75.7527,
+   39.678
+  ],
+  "zip": "19801",
+  "street": [
+   "Market Street",
+   "Wilmington"
+  ],
+  "neighbour": [
+   "Philadelphia, PA",
+   "Philadelphia",
+   -75.16,
+   39.95
+  ]
+ },
+ "dc": {
+  "cities": [
+   [
+    "Washington",
+    -77.04,
+    38.9
+   ]
+  ],
+  "univ": [
+   "Georgetown University",
+   -77.0723,
+   38.9076
+  ],
+  "zip": "20001",
+  "street": [
+   "Pennsylvania Avenue Northwest",
+   "Washington"
+  ],
+  "neighbour": [
+   "Arlington, VA",
+   "Arlington",
+   -77.09,
+   38.88
+  ]
+ },
+ "fl": {
+  "cities": [
+   [
+    "Miami",
+    -80.19,
+    25.76
+   ],
+   [
+    "Tampa",
+    -82.46,
+    27.95
+   ],
+   [
+    "Orlando",
+    -81.38,
+    28.54
+   ],
+   [
+    "Jacksonville",
+    -81.66,
+    30.33
+   ]
+  ],
+  "univ": [
+   "University of Florida",
+   -82.3549,
+   29.6436
+  ],
+  "zip": "33130",
+  "street": [
+   "Biscayne Boulevard",
+   "Miami"
+  ],
+  "neighbour": [
+   "Valdosta, GA",
+   "Valdosta",
+   -83.28,
+   30.83
+  ],
+  "citykm": 15
+ },
+ "ga": {
+  "cities": [
+   [
+    "Atlanta",
+    -84.39,
+    33.75
+   ],
+   [
+    "Savannah",
+    -81.1,
+    32.08
+   ],
+   [
+    "Augusta",
+    -81.97,
+    33.47
+   ]
+  ],
+  "univ": [
+   "Georgia Tech",
+   -84.4031,
+   33.7708
+  ],
+  "zip": "30303",
+  "street": [
+   "Bull Street",
+   "Savannah"
+  ],
+  "neighbour": [
+   "Chattanooga, TN",
+   "Chattanooga",
+   -85.31,
+   35.05
+  ]
+ },
+ "id": {
+  "cities": [
+   [
+    "Boise",
+    -116.2,
+    43.62
+   ],
+   [
+    "Idaho Falls",
+    -112.03,
+    43.49
+   ],
+   [
+    "Coeur d'Alene",
+    -116.78,
+    47.68
+   ]
+  ],
+  "univ": [
+   "Boise State University",
+   -116.2029,
+   43.6036
+  ],
+  "zip": "83702",
+  "street": [
+   "Main Street",
+   "Boise"
+  ],
+  "neighbour": [
+   "Spokane, WA",
+   "Spokane",
+   -117.43,
+   47.66
+  ]
+ },
+ "il": {
+  "cities": [
+   [
+    "Chicago",
+    -87.63,
+    41.88
+   ],
+   [
+    "Springfield",
+    -89.65,
+    39.8
+   ],
+   [
+    "Peoria",
+    -89.59,
+    40.69
+   ]
+  ],
+  "univ": [
+   "The University of Chicago",
+   -87.5959,
+   41.7905
+  ],
+  "zip": "60601",
+  "street": [
+   "North Michigan Avenue",
+   "Chicago"
+  ],
+  "neighbour": [
+   "St. Louis, MO",
+   "Saint Louis",
+   -90.2,
+   38.63
+  ],
+  "univq": "University of Chicago"
+ },
+ "in": {
+  "cities": [
+   [
+    "Indianapolis",
+    -86.16,
+    39.77
+   ],
+   [
+    "Fort Wayne",
+    -85.14,
+    41.08
+   ],
+   [
+    "Bloomington",
+    -86.53,
+    39.17
+   ]
+  ],
+  "univ": [
+   "Indiana University Bloomington",
+   -86.5264,
+   39.1682
+  ],
+  "zip": "46204",
+  "street": [
+   "Massachusetts Avenue",
+   "Indianapolis"
+  ],
+  "neighbour": [
+   "Louisville, KY",
+   "Louisville",
+   -85.76,
+   38.25
+  ]
+ },
+ "ia": {
+  "cities": [
+   [
+    "Des Moines",
+    -93.62,
+    41.59
+   ],
+   [
+    "Cedar Rapids",
+    -91.67,
+    41.98
+   ],
+   [
+    "Iowa City",
+    -91.53,
+    41.66
+   ]
+  ],
+  "univ": [
+   "University of Iowa",
+   -91.541,
+   41.6309
+  ],
+  "zip": "50309",
+  "street": [
+   "Grand Avenue",
+   "Des Moines"
+  ],
+  "neighbour": [
+   "Omaha, NE",
+   "Omaha",
+   -95.93,
+   41.26
+  ]
+ },
+ "ks": {
+  "cities": [
+   [
+    "Wichita",
+    -97.34,
+    37.69
+   ],
+   [
+    "Topeka",
+    -95.68,
+    39.05
+   ],
+   [
+    "Lawrence",
+    -95.24,
+    38.97
+   ]
+  ],
+  "univ": [
+   "University of Kansas",
+   -95.2526,
+   38.9543
+  ],
+  "zip": "67202",
+  "street": [
+   "Massachusetts Street",
+   "Lawrence"
+  ],
+  "neighbour": [
+   "Kansas City, MO",
+   "Kansas City",
+   -94.58,
+   39.1
+  ]
+ },
+ "ky": {
+  "cities": [
+   [
+    "Louisville",
+    -85.76,
+    38.25
+   ],
+   [
+    "Lexington",
+    -84.5,
+    38.04
+   ],
+   [
+    "Bowling Green",
+    -86.44,
+    36.99
+   ]
+  ],
+  "univ": [
+   "University of Kentucky",
+   -84.504,
+   38.0307
+  ],
+  "zip": "40202",
+  "street": [
+   "Bardstown Road",
+   "Louisville"
+  ],
+  "neighbour": [
+   "Cincinnati, OH",
+   "Cincinnati",
+   -84.51,
+   39.1
+  ]
+ },
+ "la": {
+  "cities": [
+   [
+    "New Orleans",
+    -90.07,
+    29.95
+   ],
+   [
+    "Baton Rouge",
+    -91.19,
+    30.45
+   ],
+   [
+    "Shreveport",
+    -93.75,
+    32.52
+   ]
+  ],
+  "univ": [
+   "Tulane University",
+   -90.1207,
+   29.9403
+  ],
+  "zip": "70112",
+  "street": [
+   "Magazine Street",
+   "New Orleans"
+  ],
+  "neighbour": [
+   "Natchez, MS",
+   "Natchez",
+   -91.4,
+   31.56
+  ],
+  "citykm": 15
+ },
+ "me": {
+  "cities": [
+   [
+    "Portland",
+    -70.26,
+    43.66
+   ],
+   [
+    "Bangor",
+    -68.77,
+    44.8
+   ],
+   [
+    "Augusta",
+    -69.78,
+    44.31
+   ]
+  ],
+  "univ": [
+   "University of Southern Maine Portland Campus",
+   -70.2757,
+   43.6621
+  ],
+  "zip": "04101",
+  "street": [
+   "Congress Street",
+   "Portland"
+  ],
+  "neighbour": [
+   "Portsmouth, NH",
+   "Portsmouth",
+   -70.76,
+   43.07
+  ],
+  "univq": "University of Southern Maine",
+  "said": "the University of Southern Maine in Portland"
+ },
+ "md": {
+  "cities": [
+   [
+    "Baltimore",
+    -76.61,
+    39.29
+   ],
+   [
+    "Annapolis",
+    -76.49,
+    38.98
+   ],
+   [
+    "Frederick",
+    -77.41,
+    39.41
+   ]
+  ],
+  "univ": [
+   "Johns Hopkins University",
+   -76.6205,
+   39.3299
+  ],
+  "zip": "21201",
+  "street": [
+   "North Charles Street",
+   "Baltimore"
+  ],
+  "neighbour": [
+   "Washington, DC",
+   "Washington",
+   -77.04,
+   38.9
+  ]
+ },
+ "ma": {
+  "cities": [
+   [
+    "Boston",
+    -71.06,
+    42.36
+   ],
+   [
+    "Worcester",
+    -71.8,
+    42.26
+   ],
+   [
+    "Springfield",
+    -72.59,
+    42.1
+   ]
+  ],
+  "univ": [
+   "Harvard University",
+   -71.1167,
+   42.377
+  ],
+  "zip": "02108",
+  "street": [
+   "Massachusetts Avenue",
+   "Cambridge"
+  ],
+  "neighbour": [
+   "Providence, RI",
+   "Providence",
+   -71.41,
+   41.82
+  ]
+ },
+ "mi": {
+  "cities": [
+   [
+    "Detroit",
+    -83.05,
+    42.33
+   ],
+   [
+    "Grand Rapids",
+    -85.67,
+    42.96
+   ],
+   [
+    "Lansing",
+    -84.55,
+    42.73
+   ]
+  ],
+  "univ": [
+   "University of Michigan",
+   -83.7382,
+   42.278
+  ],
+  "zip": "48226",
+  "street": [
+   "Woodward Avenue",
+   "Detroit"
+  ],
+  "neighbour": [
+   "Toledo, OH",
+   "Toledo",
+   -83.56,
+   41.65
+  ]
+ },
+ "mn": {
+  "cities": [
+   [
+    "Minneapolis",
+    -93.27,
+    44.98
+   ],
+   [
+    "Duluth",
+    -92.1,
+    46.79
+   ],
+   [
+    "Rochester",
+    -92.46,
+    44.02
+   ]
+  ],
+  "univ": [
+   "Augsburg University",
+   -93.2413,
+   44.9662
+  ],
+  "zip": "55401",
+  "street": [
+   "Hennepin Avenue",
+   "Minneapolis"
+  ],
+  "neighbour": [
+   "Fargo, ND",
+   "Fargo",
+   -96.79,
+   46.88
+  ]
+ },
+ "ms": {
+  "cities": [
+   [
+    "Jackson",
+    -90.18,
+    32.3
+   ],
+   [
+    "Gulfport",
+    -89.09,
+    30.37
+   ],
+   [
+    "Hattiesburg",
+    -89.29,
+    31.33
+   ]
+  ],
+  "univ": [
+   "University of Mississippi",
+   -89.5384,
+   34.3647
+  ],
+  "zip": "39201",
+  "street": [
+   "East Capitol Street",
+   "Jackson"
+  ],
+  "neighbour": [
+   "Memphis, TN",
+   "Memphis",
+   -90.05,
+   35.15
+  ]
+ },
+ "mo": {
+  "cities": [
+   [
+    "Kansas City",
+    -94.58,
+    39.1
+   ],
+   [
+    "Saint Louis",
+    -90.2,
+    38.63
+   ],
+   [
+    "Springfield",
+    -93.29,
+    37.21
+   ]
+  ],
+  "univ": [
+   "Saint Louis University",
+   -90.2338,
+   38.6366
+  ],
+  "zip": "63101",
+  "street": [
+   "Grand Boulevard",
+   "Kansas City"
+  ],
+  "neighbour": [
+   "Overland Park, KS",
+   "Overland Park",
+   -94.67,
+   38.98
+  ]
+ },
+ "mt": {
+  "cities": [
+   [
+    "Billings",
+    -108.5,
+    45.78
+   ],
+   [
+    "Missoula",
+    -113.99,
+    46.87
+   ],
+   [
+    "Bozeman",
+    -111.04,
+    45.68
+   ]
+  ],
+  "univ": [
+   "University of Montana",
+   -113.9847,
+   46.8619
+  ],
+  "zip": "59101",
+  "street": [
+   "North Higgins Avenue",
+   "Missoula"
+  ],
+  "neighbour": [
+   "Sheridan, WY",
+   "Sheridan",
+   -106.96,
+   44.8
+  ]
+ },
+ "ne": {
+  "cities": [
+   [
+    "Omaha",
+    -95.93,
+    41.26
+   ],
+   [
+    "Lincoln",
+    -96.7,
+    40.81
+   ],
+   [
+    "Grand Island",
+    -98.34,
+    40.93
+   ]
+  ],
+  "univ": [
+   "Creighton University",
+   -95.9476,
+   41.2659
+  ],
+  "zip": "68102",
+  "street": [
+   "Farnam Street",
+   "Omaha"
+  ],
+  "neighbour": [
+   "Council Bluffs, IA",
+   "Council Bluffs",
+   -95.86,
+   41.26
+  ]
+ },
+ "nv": {
+  "cities": [
+   [
+    "Las Vegas",
+    -115.14,
+    36.17
+   ],
+   [
+    "Reno",
+    -119.81,
+    39.53
+   ],
+   [
+    "Carson City",
+    -119.77,
+    39.16
+   ]
+  ],
+  "univ": [
+   "University of Nevada, Reno",
+   -119.8163,
+   39.5442
+  ],
+  "zip": "89101",
+  "street": [
+   "Fremont Street",
+   "Las Vegas"
+  ],
+  "neighbour": [
+   "South Lake Tahoe, CA",
+   "South Lake Tahoe",
+   -119.98,
+   38.94
+  ]
+ },
+ "nh": {
+  "cities": [
+   [
+    "Manchester",
+    -71.45,
+    42.99
+   ],
+   [
+    "Concord",
+    -71.54,
+    43.21
+   ],
+   [
+    "Nashua",
+    -71.46,
+    42.77
+   ]
+  ],
+  "univ": [
+   "Dartmouth College",
+   -72.2887,
+   43.7044
+  ],
+  "zip": "03101",
+  "street": [
+   "Elm Street",
+   "Manchester"
+  ],
+  "neighbour": [
+   "Lowell, MA",
+   "Lowell",
+   -71.32,
+   42.63
+  ]
+ },
+ "nj": {
+  "cities": [
+   [
+    "Newark",
+    -74.17,
+    40.74
+   ],
+   [
+    "Jersey City",
+    -74.07,
+    40.72
+   ],
+   [
+    "Trenton",
+    -74.76,
+    40.22
+   ]
+  ],
+  "univ": [
+   "Princeton University",
+   -74.6551,
+   40.3431
+  ],
+  "zip": "07102",
+  "street": [
+   "Nassau Street",
+   "Princeton"
+  ],
+  "neighbour": [
+   "Philadelphia, PA",
+   "Philadelphia",
+   -75.16,
+   39.95
+  ]
+ },
+ "nm": {
+  "cities": [
+   [
+    "Albuquerque",
+    -106.65,
+    35.08
+   ],
+   [
+    "Santa Fe",
+    -105.94,
+    35.69
+   ],
+   [
+    "Las Cruces",
+    -106.78,
+    32.32
+   ]
+  ],
+  "univ": [
+   "University of New Mexico",
+   -106.6191,
+   35.0843
+  ],
+  "zip": "87102",
+  "street": [
+   "Canyon Road",
+   "Santa Fe"
+  ],
+  "neighbour": [
+   "El Paso, TX",
+   "El Paso",
+   -106.49,
+   31.76
+  ]
+ },
+ "nd": {
+  "cities": [
+   [
+    "Fargo",
+    -96.79,
+    46.88
+   ],
+   [
+    "Bismarck",
+    -100.78,
+    46.81
+   ],
+   [
+    "Grand Forks",
+    -97.03,
+    47.93
+   ]
+  ],
+  "univ": [
+   "North Dakota State University",
+   -96.801,
+   46.8978
+  ],
+  "zip": "58102",
+  "street": [
+   "Main Avenue",
+   "Fargo"
+  ],
+  "neighbour": [
+   "Moorhead, MN",
+   "Moorhead",
+   -96.77,
+   46.87
+  ]
+ },
+ "oh": {
+  "cities": [
+   [
+    "Columbus",
+    -83.0,
+    39.96
+   ],
+   [
+    "Cleveland",
+    -81.69,
+    41.5
+   ],
+   [
+    "Cincinnati",
+    -84.51,
+    39.1
+   ]
+  ],
+  "univ": [
+   "The Ohio State University",
+   -83.0305,
+   40.0067
+  ],
+  "zip": "43215",
+  "street": [
+   "Euclid Avenue",
+   "Cleveland"
+  ],
+  "neighbour": [
+   "Covington, KY",
+   "Covington",
+   -84.51,
+   39.08
+  ]
+ },
+ "ok": {
+  "cities": [
+   [
+    "Oklahoma City",
+    -97.52,
+    35.47
+   ],
+   [
+    "Tulsa",
+    -95.99,
+    36.15
+   ],
+   [
+    "Norman",
+    -97.44,
+    35.22
+   ]
+  ],
+  "univ": [
+   "University of Oklahoma",
+   -97.4457,
+   35.2059
+  ],
+  "zip": "73102",
+  "street": [
+   "South Boston Avenue",
+   "Tulsa"
+  ],
+  "neighbour": [
+   "Fort Smith, AR",
+   "Fort Smith",
+   -94.4,
+   35.39
+  ]
+ },
+ "or": {
+  "cities": [
+   [
+    "Portland",
+    -122.68,
+    45.52
+   ],
+   [
+    "Eugene",
+    -123.09,
+    44.05
+   ],
+   [
+    "Salem",
+    -123.04,
+    44.94
+   ]
+  ],
+  "univ": [
+   "University of Oregon",
+   -123.0726,
+   44.0448
+  ],
+  "zip": "97204",
+  "street": [
+   "Willamette Street",
+   "Eugene"
+  ],
+  "neighbour": [
+   "Vancouver, WA",
+   "Vancouver",
+   -122.67,
+   45.63
+  ]
+ },
+ "pa": {
+  "cities": [
+   [
+    "Philadelphia",
+    -75.16,
+    39.95
+   ],
+   [
+    "Pittsburgh",
+    -80.0,
+    40.44
+   ],
+   [
+    "Harrisburg",
+    -76.88,
+    40.27
+   ]
+  ],
+  "univ": [
+   "University of Pennsylvania",
+   -75.1932,
+   39.9522
+  ],
+  "zip": "19103",
+  "street": [
+   "Market Street",
+   "Philadelphia"
+  ],
+  "neighbour": [
+   "Camden, NJ",
+   "Camden",
+   -75.12,
+   39.93
+  ]
+ },
+ "ri": {
+  "cities": [
+   [
+    "Providence",
+    -71.41,
+    41.82
+   ],
+   [
+    "Newport",
+    -71.31,
+    41.49
+   ],
+   [
+    "Warwick",
+    -71.42,
+    41.7
+   ]
+  ],
+  "univ": [
+   "Brown University",
+   -71.4025,
+   41.8268
+  ],
+  "zip": "02903",
+  "street": [
+   "Thayer Street",
+   "Providence"
+  ],
+  "neighbour": [
+   "Fall River, MA",
+   "Fall River",
+   -71.16,
+   41.7
+  ]
+ },
+ "sd": {
+  "cities": [
+   [
+    "Sioux Falls",
+    -96.73,
+    43.55
+   ],
+   [
+    "Rapid City",
+    -103.23,
+    44.08
+   ],
+   [
+    "Pierre",
+    -100.35,
+    44.37
+   ]
+  ],
+  "univ": [
+   "Augustana University",
+   -96.7386,
+   43.5247
+  ],
+  "zip": "57104",
+  "street": [
+   "South Phillips Avenue",
+   "Sioux Falls"
+  ],
+  "neighbour": [
+   "Sioux City, IA",
+   "Sioux City",
+   -96.4,
+   42.5
+  ]
+ },
+ "tn": {
+  "cities": [
+   [
+    "Nashville",
+    -86.78,
+    36.16
+   ],
+   [
+    "Memphis",
+    -90.05,
+    35.15
+   ],
+   [
+    "Knoxville",
+    -83.92,
+    35.96
+   ]
+  ],
+  "univ": [
+   "Vanderbilt University",
+   -86.8027,
+   36.1447
+  ],
+  "zip": "37203",
+  "street": [
+   "Beale Street",
+   "Memphis"
+  ],
+  "neighbour": [
+   "Huntsville, AL",
+   "Huntsville",
+   -86.59,
+   34.73
+  ]
+ },
+ "ut": {
+  "cities": [
+   [
+    "Salt Lake City",
+    -111.89,
+    40.76
+   ],
+   [
+    "Provo",
+    -111.66,
+    40.23
+   ],
+   [
+    "Ogden",
+    -111.97,
+    41.22
+   ]
+  ],
+  "univ": [
+   "University of Utah",
+   -111.8421,
+   40.7649
+  ],
+  "zip": "84101",
+  "street": [
+   "Douglas Street",
+   "Salt Lake City"
+  ],
+  "neighbour": [
+   "Evanston, WY",
+   "Evanston",
+   -110.96,
+   41.27
+  ]
+ },
+ "vt": {
+  "cities": [
+   [
+    "Burlington",
+    -73.21,
+    44.48
+   ],
+   [
+    "Montpelier",
+    -72.58,
+    44.26
+   ],
+   [
+    "Rutland",
+    -72.97,
+    43.61
+   ]
+  ],
+  "univ": [
+   "University of Vermont",
+   -73.1965,
+   44.4779
+  ],
+  "zip": "05401",
+  "street": [
+   "Church Street",
+   "Burlington"
+  ],
+  "neighbour": [
+   "Plattsburgh, NY",
+   "Plattsburgh",
+   -73.45,
+   44.7
+  ]
+ },
+ "va": {
+  "cities": [
+   [
+    "Richmond",
+    -77.44,
+    37.54
+   ],
+   [
+    "Virginia Beach",
+    -75.98,
+    36.85
+   ],
+   [
+    "Norfolk",
+    -76.29,
+    36.85
+   ]
+  ],
+  "univ": [
+   "University of Virginia",
+   -78.508,
+   38.0336
+  ],
+  "zip": "23219",
+  "street": [
+   "Monument Avenue",
+   "Richmond"
+  ],
+  "neighbour": [
+   "Washington, DC",
+   "Washington",
+   -77.04,
+   38.9
+  ]
+ },
+ "wa": {
+  "cities": [
+   [
+    "Seattle",
+    -122.33,
+    47.61
+   ],
+   [
+    "Spokane",
+    -117.43,
+    47.66
+   ],
+   [
+    "Tacoma",
+    -122.44,
+    47.25
+   ]
+  ],
+  "univ": [
+   "University of Washington",
+   -122.3035,
+   47.6553
+  ],
+  "zip": "98101",
+  "street": [
+   "Pine Street",
+   "Seattle"
+  ],
+  "neighbour": [
+   "Portland, OR",
+   "Portland",
+   -122.68,
+   45.52
+  ]
+ },
+ "wv": {
+  "cities": [
+   [
+    "Charleston",
+    -81.63,
+    38.35
+   ],
+   [
+    "Huntington",
+    -82.45,
+    38.42
+   ],
+   [
+    "Morgantown",
+    -79.96,
+    39.63
+   ]
+  ],
+  "univ": [
+   "West Virginia University",
+   -79.9559,
+   39.635
+  ],
+  "zip": "25301",
+  "street": [
+   "High Street",
+   "Morgantown"
+  ],
+  "neighbour": [
+   "Marietta, OH",
+   "Marietta",
+   -81.45,
+   39.42
+  ]
+ },
+ "wi": {
+  "cities": [
+   [
+    "Milwaukee",
+    -87.91,
+    43.04
+   ],
+   [
+    "Madison",
+    -89.4,
+    43.07
+   ],
+   [
+    "Green Bay",
+    -88.02,
+    44.51
+   ]
+  ],
+  "univ": [
+   "Marquette University",
+   -87.929,
+   43.0389
+  ],
+  "zip": "53202",
+  "street": [
+   "Williamson Street",
+   "Madison"
+  ],
+  "neighbour": [
+   "Duluth, MN",
+   "Duluth",
+   -92.1,
+   46.79
+  ]
+ },
+ "wy": {
+  "cities": [
+   [
+    "Cheyenne",
+    -104.82,
+    41.14
+   ],
+   [
+    "Casper",
+    -106.31,
+    42.85
+   ],
+   [
+    "Laramie",
+    -105.59,
+    41.31
+   ]
+  ],
+  "univ": [
+   "University of Wyoming",
+   -105.5666,
+   41.3149
+  ],
+  "zip": "82001",
+  "street": [
+   "Capitol Avenue",
+   "Cheyenne"
+  ],
+  "neighbour": [
+   "Scottsbluff, NE",
+   "Scottsbluff",
+   -103.67,
+   41.87
+  ]
+ },
+ "ak": {
+  "cities": [
+   [
+    "Anchorage",
+    -149.9,
+    61.22
+   ],
+   [
+    "Fairbanks",
+    -147.72,
+    64.84
+   ],
+   [
+    "Juneau",
+    -134.42,
+    58.3
+   ]
+  ],
+  "citykm": 12,
+  "univ": [
+   "University of Alaska Anchorage",
+   -149.826,
+   61.19
+  ],
+  "zip": "99501",
+  "street": [
+   "Spenard Road",
+   "Anchorage"
+  ],
+  "neighbour": [
+   "Wasilla, AK",
+   "Wasilla",
+   -149.44,
+   61.58
+  ]
+ },
+ "hi": {
+  "cities": [
+   [
+    "Honolulu",
+    -157.86,
+    21.31
+   ],
+   [
+    "Hilo",
+    -155.09,
+    19.72
+   ],
+   [
+    "Kahului",
+    -156.47,
+    20.89
+   ]
+  ],
+  "citykm": 10,
+  "univ": [
+   "University of Hawaiʻi at Mānoa",
+   -157.818,
+   21.298
+  ],
+  "zip": "96813",
+  "street": [
+   "Kapahulu Avenue",
+   "Honolulu"
+  ],
+  "neighbour": [
+   "Kailua, HI",
+   "Kailua",
+   -157.74,
+   21.4
+  ],
+  "univq": "University of Hawaii at Manoa"
+ }
+}
