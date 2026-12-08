@@ -1,0 +1,600 @@
+{"q": "2690 Pennsylvania Ave, # 5, Ogden, UT 84401, USA", "cat": "address-google", "at": [-112.00584, 41.21719], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "1272 S 1150 West St, Payson", "cat": "address", "at": [-111.75264, 40.02471], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "1800 n state st provo ut 84604", "cat": "address-typed", "at": [-111.67315, 40.25864], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "4487 S 5400 W", "cat": "address-street-only", "at": [-112.0192, 40.67284], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "1434 S 680 W, Payson, UT 84651, USA", "cat": "address-google", "at": [-111.74361, 40.02152], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "554 N Hill Farms Ln, Kaysville", "cat": "address", "at": [-111.98092, 41.04391], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "957 s lake st salt lake city ut 84105", "cat": "address-typed", "at": [-111.86936, 40.74833], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "593 N 600 W", "cat": "address-street-only", "at": [-111.67016, 40.24152], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "353 W 300 North St, Payson, UT 84651, USA", "cat": "address-google", "at": [-111.73769, 40.04674], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "240 S 200 W, Huntington", "cat": "address", "at": [-110.9697, 39.32209], "km": 0.3, "src": "openaddresses-ut", "county": "Emery"}
+{"q": "370 n 100 e salem ut 84653", "cat": "address-typed", "at": [-111.67091, 40.06014], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "770 N University Ave", "cat": "address-street-only", "at": [-111.65823, 40.24397], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "215 E Vidas Ave, South Salt Lake City, UT 84115, USA", "cat": "address-google", "at": [-111.88487, 40.71465], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "547 S Wild Indigo Way, Ivins", "cat": "address", "at": [-113.69639, 37.15828], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "3764 n 15530 s altamont ut 84001", "cat": "address-typed", "at": [-110.285, 40.35588], "km": 0.3, "src": "openaddresses-ut", "county": "Duchesne"}
+{"q": "193 E 210 N", "cat": "address-street-only", "at": [-111.90716, 40.84537], "km": 0.3, "src": "openaddresses-ut", "county": "Davis", "top": 5}
+{"q": "301 N Peach St, Santaquin, UT 84655, USA", "cat": "address-google", "at": [-111.76572, 39.98058], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "105 S 100 W, Providence", "cat": "address", "at": [-111.82082, 41.70593], "km": 0.3, "src": "openaddresses-ut", "county": "Cache"}
+{"q": "3556 n browning st eagle mountain ut 84005", "cat": "address-typed", "at": [-112.02413, 40.29896], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "2307 N 2400 W", "cat": "address-street-only", "at": [-111.8888, 40.4164], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "282 W Beverlee Ann Dr, Draper City (Sl Co), UT 84020, USA", "cat": "address-google", "at": [-111.90005, 40.53836], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1780 W Sequoia Vista Cir, Salt Lake City", "cat": "address", "at": [-111.94121, 40.74391], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1461 e gentile st layton ut 84040", "cat": "address-typed", "at": [-111.93889, 41.0639], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "660 W 580 S", "cat": "address-street-only", "at": [-111.71129, 40.28678], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "13 S 4th Ave, Helper City, UT 84526, USA", "cat": "address-google", "at": [-110.86578, 39.69085], "km": 0.3, "src": "openaddresses-ut", "county": "Carbon"}
+{"q": "8750 S Sandy Pkwy, Sandy City", "cat": "address", "at": [-111.90654, 40.59225], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1999 s kerrybrook dr kaysville ut 84037", "cat": "address-typed", "at": [-111.93406, 41.00196], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "61 E 470 N", "cat": "address-street-only", "at": [-112.27145, 38.17927], "km": 0.3, "src": "openaddresses-ut", "county": "Piute", "top": 5}
+{"q": "448 N Fairfield Rd, Unit 49, Layton, UT 84041, USA", "cat": "address-google", "at": [-111.94927, 41.06656], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "875 W East Promontory, Farmington", "cat": "address", "at": [-111.90656, 40.98275], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "1700 w 2700 n pleasant view ut 84404", "cat": "address-typed", "at": [-112.01904, 41.30853], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "612 W 1720 N", "cat": "address-street-only", "at": [-111.6693, 40.25749], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "94 N 500 W, Clearfield, UT 84015, USA", "cat": "address-google", "at": [-112.03523, 41.1141], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "1295 W Harrisville Rd, Farr West City", "cat": "address", "at": [-112.01062, 41.2858], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "716 n 660 w west bountiful ut 84087", "cat": "address-typed", "at": [-111.89668, 40.89761], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "261 N 840 E", "cat": "address-street-only", "at": [-111.83187, 41.63837], "km": 0.3, "src": "openaddresses-ut", "county": "Cache", "top": 5}
+{"q": "4311 W 4745 S, Kearns, UT 84118, USA", "cat": "address-google", "at": [-111.9941, 40.66633], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "786 E Utah Valley Dr, American Fork", "cat": "address", "at": [-111.77706, 40.35754], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "3723 w 8030 s west jordan city ut 84088", "cat": "address-typed", "at": [-111.97968, 40.60512], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1106 W Olympic Cir", "cat": "address-street-only", "at": [-111.49571, 40.52121], "km": 0.3, "src": "openaddresses-ut", "county": "Wasatch", "top": 5}
+{"q": "830 S 550 E, Unit 5C, Clearfield, UT 84015, USA", "cat": "address-google", "at": [-112.01597, 41.10217], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "4349 S Aspen Glow Dr, St George", "cat": "address", "at": [-113.61482, 37.03386], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "8 e 600 n mendon ut 84325", "cat": "address-typed", "at": [-111.97576, 41.72029], "km": 0.3, "src": "openaddresses-ut", "county": "Cache"}
+{"q": "180 E 300 S", "cat": "address-street-only", "at": [-111.66994, 40.04972], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "792 W 2250 S, Woods Cross City, UT 84087, USA", "cat": "address-google", "at": [-111.9018, 40.8666], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "1393 N 70 E, American Fork", "cat": "address", "at": [-111.79435, 40.40444], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "7003 s cherry leaf dr west jordan city ut 84084", "cat": "address-typed", "at": [-111.98467, 40.62295], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "689 E 355 North St", "cat": "address-street-only", "at": [-111.73691, 40.30364], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "11 N Cutler Dr, North Salt Lake, UT 84054, USA", "cat": "address-google", "at": [-111.93438, 40.84253], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "31 W Gregson Ave, South Salt Lake City", "cat": "address", "at": [-111.89227, 40.70449], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "3651 s 1730 w st st george ut 84790", "cat": "address-typed", "at": [-113.62037, 37.04595], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "385 E Cleveland Ave", "cat": "address-street-only", "at": [-111.88009, 40.73865], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "4337 E Shelby Ln, St George, UT 84790, USA", "cat": "address-google", "at": [-113.49372, 37.00857], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "8922 S Sunspring Dr, West Jordan City", "cat": "address", "at": [-111.99753, 40.58926], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "280 n 400 e payson ut 84651", "cat": "address-typed", "at": [-111.72714, 40.04645], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "53 S Stagecoach Dr", "cat": "address-street-only", "at": [-113.65136, 37.36764], "km": 0.3, "src": "openaddresses-ut", "county": "Washington", "top": 5}
+{"q": "1132 E 2700 S, Apt E33, Salt Lake City, UT 84106, USA", "cat": "address-google", "at": [-111.85877, 40.71156], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "35 W 1930 N, Tooele", "cat": "address", "at": [-112.30393, 40.56444], "km": 0.3, "src": "openaddresses-ut", "county": "Tooele"}
+{"q": "1124 w 500 n lehi ut 84043", "cat": "address-typed", "at": [-111.86737, 40.39389], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "8550 W Elegance Ct", "cat": "address-street-only", "at": [-112.09555, 40.69065], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "11754 S Grandville Ave, Apt 104, South Jordan, UT 84009, USA", "cat": "address-google", "at": [-112.00957, 40.53773], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "661 E 5720 S, Murray", "cat": "address", "at": [-111.87308, 40.64768], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1362 e copper creek rd sandy city ut 84093", "cat": "address-typed", "at": [-111.85171, 40.5852], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "13904 S 7300 W", "cat": "address-street-only", "at": [-112.0654, 40.49851], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "4978 W Robin Hill Rd, West Jordan City, UT 84081, USA", "cat": "address-google", "at": [-112.00965, 40.62376], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1221 S Valley Grove Way, Pleasant Grove", "cat": "address", "at": [-111.76183, 40.34973], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "830 e bryan ave salt lake city ut 84105", "cat": "address-typed", "at": [-111.86721, 40.73541], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1937 E Maple Hollow Way", "cat": "address-street-only", "at": [-111.83871, 40.86686], "km": 0.3, "src": "openaddresses-ut", "county": "Davis", "top": 5}
+{"q": "4957 S Hensley Cir, Taylorsville City, UT 84129, USA", "cat": "address-google", "at": [-111.95701, 40.66139], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "4352 S 125 St W, Washington Terrace", "cat": "address", "at": [-111.97898, 41.18259], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "1428 n 2575 e layton ut 84040", "cat": "address-typed", "at": [-111.91616, 41.08042], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "1927 E Claremont Way", "cat": "address-street-only", "at": [-111.83566, 40.74145], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "2894 E Crestview Dr, Salt Lake City, UT 84108, USA", "cat": "address-google", "at": [-111.80772, 40.74545], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1536 E Siesta Dr, Cottonwood Heights", "cat": "address", "at": [-111.84803, 40.61349], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "2567 n hill field rd layton ut 84041", "cat": "address-typed", "at": [-111.97658, 41.09717], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "8271 S Jayson Bend Dr", "cat": "address-street-only", "at": [-112.0578, 40.60103], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "6675 S Romans Ct, Midvale, UT 84047, USA", "cat": "address-google", "at": [-111.88075, 40.63025], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "268 S 540 W, Spanish Fork", "cat": "address", "at": [-111.66392, 40.10614], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "5235 s glendon st murray ut 84123", "cat": "address-typed", "at": [-111.90927, 40.65781], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "945 N 920 West St", "cat": "address-street-only", "at": [-111.71805, 40.31461], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "4569 W 4275 St S, West Haven, UT 84401, USA", "cat": "address-google", "at": [-112.08975, 41.18551], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "5382 W Rochdale Ln, Herriman Town", "cat": "address", "at": [-112.01935, 40.51023], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1789 e northern harrier way layton ut 84040", "cat": "address-typed", "at": [-111.93256, 41.1062], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "574 S 1400 E", "cat": "address-street-only", "at": [-111.7074, 40.03537], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "1512 W Fiore Dr, Farmington, UT 84025, USA", "cat": "address-google", "at": [-111.92042, 40.98194], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "2138 E Falcon Ridge Dr, Draper", "cat": "address", "at": [-111.82738, 40.47065], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "692 e 2400 n north ogden city ut 84414", "cat": "address-typed", "at": [-111.95852, 41.30217], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "1019 W 650 S", "cat": "address-street-only", "at": [-113.30793, 37.16664], "km": 0.3, "src": "openaddresses-ut", "county": "Washington", "top": 5}
+{"q": "206 E Shorewood Dr, Saratoga Springs, UT 84045, USA", "cat": "address-google", "at": [-111.88952, 40.31654], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "865 S 1150 W, Clearfield", "cat": "address", "at": [-112.04978, 41.1011], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "397 e 600 n tooele ut 84074", "cat": "address-typed", "at": [-112.28708, 40.54269], "km": 0.3, "src": "openaddresses-ut", "county": "Tooele"}
+{"q": "3193 S 2700 E", "cat": "address-street-only", "at": [-111.81465, 40.70154], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "99 W Farm Springs Ln, Midway, UT 84049, USA", "cat": "address-google", "at": [-111.47448, 40.52106], "km": 0.3, "src": "openaddresses-ut", "county": "Wasatch"}
+{"q": "1175 E 500 S, Hyrum", "cat": "address", "at": [-111.82218, 41.62323], "km": 0.3, "src": "openaddresses-ut", "county": "Cache"}
+{"q": "1446 e skyline dr bountiful ut 84010", "cat": "address-typed", "at": [-111.84899, 40.89703], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "3877 W Dean Dr", "cat": "address-street-only", "at": [-111.98328, 40.67406], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "190 N Main St, Randolph, UT 84064, USA", "cat": "address-google", "at": [-111.18473, 41.66933], "km": 0.3, "src": "openaddresses-ut", "county": "Rich"}
+{"q": "6172 W Birch Run Rd, South Jordan", "cat": "address", "at": [-112.03815, 40.5461], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "2002 w 730 s st george city ut 84770", "cat": "address-typed", "at": [-113.62581, 37.09604], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "1507 W 110 N", "cat": "address-street-only", "at": [-111.76218, 40.36504], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "379 E Clubview Ln, Lehi, UT 84043, USA", "cat": "address-google", "at": [-111.84358, 40.43108], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "6699 E 950 St S, Ogden Valley City", "cat": "address", "at": [-111.78657, 41.24827], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "4759 w 3000 s hurricane ut 84737", "cat": "address-typed", "at": [-113.39709, 37.12698], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "247 S Ridge Rd", "cat": "address-street-only", "at": [-113.08191, 37.67296], "km": 0.3, "src": "openaddresses-ut", "county": "Iron", "top": 5}
+{"q": "2574 N 600 E, North Ogden City, UT 84414, USA", "cat": "address-google", "at": [-111.96162, 41.30508], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "5278 W Amberview Cv, West Valley City", "cat": "address", "at": [-112.01716, 40.68818], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "187 e 400 south st springville ut 84663", "cat": "address-typed", "at": [-111.60745, 40.16149], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "314 W 650 N", "cat": "address-street-only", "at": [-111.88777, 40.89627], "km": 0.3, "src": "openaddresses-ut", "county": "Davis", "top": 5}
+{"q": "4903 S Regency St, Holladay, UT 84117, USA", "cat": "address-google", "at": [-111.81331, 40.66274], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "165 S 100 W, Henrieville", "cat": "address", "at": [-111.99635, 37.56065], "km": 0.3, "src": "openaddresses-ut", "county": "Garfield"}
+{"q": "2081 w knights way west jordan city ut 84084", "cat": "address-typed", "at": [-111.9458, 40.61717], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "990 E Edgewood Dr", "cat": "address-street-only", "at": [-111.95494, 41.17518], "km": 0.3, "src": "openaddresses-ut", "county": "Weber", "top": 5}
+{"q": "3692 S Redwood Rd, West Valley City, UT 84119, USA", "cat": "address-google", "at": [-111.93925, 40.69202], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "150 E Main St, Green River", "cat": "address", "at": [-110.16019, 38.99505], "km": 0.3, "src": "openaddresses-ut", "county": "Emery"}
+{"q": "1203 s crest dale ln santaquin ut 84655", "cat": "address-typed", "at": [-111.82266, 39.95629], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "556 S 170 West St", "cat": "address-street-only", "at": [-111.61406, 40.1592], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "901 E Belay Ct, Saratoga Springs, UT 84045, USA", "cat": "address-google", "at": [-111.89496, 40.369], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "2872 W Oak Springs Rd, Cedar City", "cat": "address", "at": [-113.10534, 37.64178], "km": 0.3, "src": "openaddresses-ut", "county": "Iron"}
+{"q": "1033 s 1560 east st spanish fork ut 84660", "cat": "address-typed", "at": [-111.62778, 40.09653], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "1184 E Michigan Ave", "cat": "address-street-only", "at": [-111.85693, 40.74744], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "460 E 1080 S, Roosevelt, UT 84066, USA", "cat": "address-google", "at": [-109.98458, 40.28338], "km": 0.3, "src": "openaddresses-ut", "county": "Duchesne"}
+{"q": "3962 S 2700 E, Holladay", "cat": "address", "at": [-111.81539, 40.68532], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "6488 w wilshire park ave west jordan city ut 84081", "cat": "address-typed", "at": [-112.04545, 40.58294], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "868 W Samber Cir", "cat": "address-street-only", "at": [-111.93654, 40.33603], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "837 E Center St, Salem, UT 84653, USA", "cat": "address-google", "at": [-111.65665, 40.05476], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "1325 E 1300 S, Salt Lake City", "cat": "address", "at": [-111.85299, 40.74185], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "2737 w 410 n hurricane ut 84737", "cat": "address-typed", "at": [-113.34432, 37.18257], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "413 W 700 S", "cat": "address-street-only", "at": [-111.90285, 40.75369], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "184 W 300 S, Mount Pleasant City, UT 84647, USA", "cat": "address-google", "at": [-111.4588, 39.54252], "km": 0.3, "src": "openaddresses-ut", "county": "Sanpete"}
+{"q": "340 W 1275 St N, Harrisville", "cat": "address", "at": [-111.97081, 41.28112], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "5426 w pilgrim dr west jordan city ut 84081", "cat": "address-typed", "at": [-112.02026, 40.58922], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1539 S 125 East St", "cat": "address-street-only", "at": [-111.69182, 40.26905], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "425 E 200 S, Salt Lake City, UT 84111, USA", "cat": "address-google", "at": [-111.87862, 40.76556], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "3363 W Coybrook Dr, Taylorsville City", "cat": "address", "at": [-111.97132, 40.63594], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1129 n 80 east st saratoga springs ut 84045", "cat": "address-typed", "at": [-111.91455, 40.3826], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "27 E Fort Union Blvd", "cat": "address-street-only", "at": [-111.8899, 40.62151], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "1053 W Castleton Dr, North Salt Lake, UT 84054, USA", "cat": "address-google", "at": [-111.93876, 40.86186], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "172 W Parkside Loop, Elk Ridge", "cat": "address", "at": [-111.6848, 40.01434], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "5322 s 2100 st w roy ut 84067", "cat": "address-typed", "at": [-112.03067, 41.16679], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "146 E Center St", "cat": "address-street-only", "at": [-111.73807, 40.36366], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "1488 W 200 South St, Lehi, UT 84043, USA", "cat": "address-google", "at": [-111.87361, 40.3854], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "3586 N Main St, Spanish Fork", "cat": "address", "at": [-111.6555, 40.15583], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "680 e 11000 s avon ut 84328", "cat": "address-typed", "at": [-111.81828, 41.53232], "km": 0.3, "src": "openaddresses-ut", "county": "Cache"}
+{"q": "566 N 600 E", "cat": "address-street-only", "at": [-111.68113, 40.30747], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "632 S 1300 W, Marriott-Slaterville City, UT 84404, USA", "cat": "address-google", "at": [-112.01097, 41.25328], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "2234 S 460 E, South Salt Lake City", "cat": "address", "at": [-111.87811, 40.72208], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "3130 s buena verde ln magna city ut 84044", "cat": "address-typed", "at": [-112.08741, 40.70318], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "335 W Clover Ln", "cat": "address-street-only", "at": [-113.51465, 37.09786], "km": 0.3, "src": "openaddresses-ut", "county": "Washington", "top": 5}
+{"q": "3102 S Claire Ave, Syracuse, UT 84075, USA", "cat": "address-google", "at": [-112.06994, 41.06877], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "10838 S Lamond Dr, South Jordan", "cat": "address", "at": [-112.01265, 40.55438], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1907 n corral ln salt lake city ut 84116", "cat": "address-typed", "at": [-111.94685, 40.80945], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "3752 W 5675 S", "cat": "address-street-only", "at": [-112.07012, 41.16071], "km": 0.3, "src": "openaddresses-ut", "county": "Weber", "top": 5}
+{"q": "780 W 500 S, Escalante, UT 84726, USA", "cat": "address-google", "at": [-111.61498, 37.76248], "km": 0.3, "src": "openaddresses-ut", "county": "Garfield"}
+{"q": "460 E 300 South St, Pleasant Grove", "cat": "address", "at": [-111.7319, 40.3599], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "4444 s state st murray ut 84107", "cat": "address-typed", "at": [-111.88867, 40.6749], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1879 E Grandeur Cir", "cat": "address-street-only", "at": [-111.83827, 40.61935], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "833 N Main St, Orem, UT 84057, USA", "cat": "address-google", "at": [-111.69607, 40.31267], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "961 S 400 E, Salt Lake City", "cat": "address", "at": [-111.87939, 40.74824], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "2678 n 1050 w clinton ut 84015", "cat": "address-typed", "at": [-112.04629, 41.15248], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "1338 S 1050 West St", "cat": "address-street-only", "at": [-111.75104, 40.02329], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "1149 W 150 South St, Springville, UT 84663, USA", "cat": "address-google", "at": [-111.63134, 40.16397], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "422 N Winchester Dr, North Salt Lake", "cat": "address", "at": [-111.93426, 40.84967], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "1087 e arlington way bountiful ut 84010", "cat": "address-typed", "at": [-111.8588, 40.87024], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "4424 S Lemans Dr", "cat": "address-street-only", "at": [-111.86448, 40.67531], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "1867 W 3100 S, West Valley City, UT 84119, USA", "cat": "address-google", "at": [-111.94209, 40.70369], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "84 W 1400 S, Bountiful", "cat": "address", "at": [-111.88271, 40.87616], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "825 w 400 s vernal ut 84078", "cat": "address-typed", "at": [-109.54305, 40.44913], "km": 0.3, "src": "openaddresses-ut", "county": "Uintah"}
+{"q": "12389 S Huron Rd", "cat": "address-street-only", "at": [-111.99546, 40.5261], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "6180 S Rocky Talus Way, St George, UT 84790, USA", "cat": "address-google", "at": [-113.50827, 37.00283], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "280 W 2025 S Cir, St George", "cat": "address", "at": [-113.58933, 37.07283], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "13528 s commodus dr riverton ut 84096", "cat": "address-typed", "at": [-112.00159, 40.50564], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "2232 S Foothill Dr", "cat": "address-street-only", "at": [-111.81344, 40.72275], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "56 W 200 N, Panguitch, UT 84759, USA", "cat": "address-google", "at": [-112.43675, 37.82597], "km": 0.3, "src": "openaddresses-ut", "county": "Garfield"}
+{"q": "1201 E Ridgedale Ln, Millcreek", "cat": "address", "at": [-111.85672, 40.69839], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "3078 s 8000 w magna city ut 84044", "cat": "address-typed", "at": [-112.08259, 40.70486], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "837 S 1700 West St", "cat": "address-street-only", "at": [-111.87652, 40.37767], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "3088 W Royal Meadows Way, South Jordan, UT 84095, USA", "cat": "address-google", "at": [-111.96476, 40.56477], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1256 W 400 S, Vernal", "cat": "address", "at": [-109.55287, 40.44975], "km": 0.3, "src": "openaddresses-ut", "county": "Uintah"}
+{"q": "40 s arena rd wellington ut 84542", "cat": "address-typed", "at": [-110.68886, 39.54148], "km": 0.3, "src": "openaddresses-ut", "county": "Carbon"}
+{"q": "2967 E Orson F Dr", "cat": "address-street-only", "at": [-111.91007, 41.07567], "km": 0.3, "src": "openaddresses-ut", "county": "Davis", "top": 5}
+{"q": "1414 W Pocket Mesa Dr, St George, UT 84770, USA", "cat": "address-google", "at": [-113.61468, 37.19089], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "1057 W 8600 S, West Jordan City", "cat": "address", "at": [-111.92151, 40.5948], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "187 s main st loa ut 84747", "cat": "address-typed", "at": [-111.64244, 38.399], "km": 0.3, "src": "openaddresses-ut", "county": "Wayne"}
+{"q": "1490 E Kayscreek Dr", "cat": "address-street-only", "at": [-111.93736, 41.08554], "km": 0.3, "src": "openaddresses-ut", "county": "Davis", "top": 5}
+{"q": "2944 S Doodle Bug Pl, West Valley City, UT 84128, USA", "cat": "address-google", "at": [-112.03542, 40.70659], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "115 E 100 N, Spring City", "cat": "address", "at": [-111.49393, 39.47967], "km": 0.3, "src": "openaddresses-ut", "county": "Sanpete"}
+{"q": "193 w 200 n hyde park ut 84318", "cat": "address-typed", "at": [-111.8239, 41.8034], "km": 0.3, "src": "openaddresses-ut", "county": "Cache"}
+{"q": "2851 S River Rd", "cat": "address-street-only", "at": [-113.54287, 37.05961], "km": 0.3, "src": "openaddresses-ut", "county": "Washington", "top": 5}
+{"q": "1415 Lowell Ave, Apt 144, Park City (Summit Co), UT 84060, USA", "cat": "address-google", "at": [-111.50751, 40.65253], "km": 0.3, "src": "openaddresses-ut", "county": "Summit"}
+{"q": "2698 S Redwood Rd, West Valley City", "cat": "address", "at": [-111.94052, 40.71158], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1661 e nichole cir sandy city ut 84093", "cat": "address-typed", "at": [-111.8444, 40.58519], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "627 S Wellington Dr", "cat": "address-street-only", "at": [-111.97231, 41.02441], "km": 0.3, "src": "openaddresses-ut", "county": "Davis", "top": 5}
+{"q": "1754 S 1860 E, Spanish Fork, UT 84660, USA", "cat": "address-google", "at": [-111.62368, 40.08728], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "3242 E Alta Hills Dr, Cottonwood Heights", "cat": "address", "at": [-111.80204, 40.59145], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "935 s 150 e orem ut 84058", "cat": "address-typed", "at": [-111.69152, 40.27999], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "4555 S 5100 St W", "cat": "address-street-only", "at": [-112.10305, 41.18057], "km": 0.3, "src": "openaddresses-ut", "county": "Weber", "top": 5}
+{"q": "857 E Southfork Dr, Draper City (Sl Co), UT 84020, USA", "cat": "address-google", "at": [-111.86703, 40.49884], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "4546 W 400 N, Cedar City", "cat": "address", "at": [-113.1442, 37.68461], "km": 0.3, "src": "openaddresses-ut", "county": "Iron"}
+{"q": "375 n 100 east st american fork ut 84003", "cat": "address-typed", "at": [-111.7961, 40.38459], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "128 N 1190 West St", "cat": "address-street-only", "at": [-111.86845, 40.38906], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "7178 S Mantova Way, West Jordan City, UT 84081, USA", "cat": "address-google", "at": [-112.02963, 40.62078], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1610 W 100 N, St George City", "cat": "address", "at": [-113.61741, 37.11293], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "2342 s 1480 w west valley city ut 84119", "cat": "address-typed", "at": [-111.93409, 40.72022], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "726 E 320 South St", "cat": "address-street-only", "at": [-111.65896, 40.04935], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "101 E 8640 S, Sandy City, UT 84070, USA", "cat": "address-google", "at": [-111.88706, 40.59472], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "4731 S Shakestone Cir, Taylorsville City", "cat": "address", "at": [-111.96193, 40.66687], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1003 e 2650 n north ogden city ut 84414", "cat": "address-typed", "at": [-111.94886, 41.3073], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "3800 S 1900 W", "cat": "address-street-only", "at": [-112.02332, 41.19113], "km": 0.3, "src": "openaddresses-ut", "county": "Weber", "top": 5}
+{"q": "615 W 3650 St S, Riverdale, UT 84405, USA", "cat": "address-google", "at": [-111.99418, 41.19538], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "960 E 100 S, Salt Lake City", "cat": "address", "at": [-111.86324, 40.76689], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "2967 n 700 east st lehi ut 84043", "cat": "address-typed", "at": [-111.83822, 40.42529], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "4493 S 3425 W", "cat": "address-street-only", "at": [-112.06286, 41.1822], "km": 0.3, "src": "openaddresses-ut", "county": "Weber", "top": 5}
+{"q": "1509 S 400 E, Orem, UT 84058, USA", "cat": "address-google", "at": [-111.68524, 40.26953], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "3134 S Forest Ave, Saratoga Springs", "cat": "address", "at": [-111.89568, 40.30534], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "2139 w 1760 s roosevelt ut 84066", "cat": "address-typed", "at": [-110.03301, 40.27527], "km": 0.3, "src": "openaddresses-ut", "county": "Duchesne"}
+{"q": "801 N 150 East St", "cat": "address-street-only", "at": [-111.60865, 40.17737], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "714 E 1400 N, Bountiful, UT 84010, USA", "cat": "address-google", "at": [-111.86552, 40.90328], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "1560 S Kodachrome Rd, Cannonville", "cat": "address", "at": [-112.04905, 37.53877], "km": 0.3, "src": "openaddresses-ut", "county": "Garfield"}
+{"q": "8073 s flaxton ln west jordan city ut 84081", "cat": "address-typed", "at": [-112.06274, 40.6045], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "354 W 825 S", "cat": "address-street-only", "at": [-109.53642, 40.44373], "km": 0.3, "src": "openaddresses-ut", "county": "Uintah", "top": 5}
+{"q": "555 S 100 E, Apt 44, Smithfield, UT 84321, USA", "cat": "address-google", "at": [-111.83053, 41.82514], "km": 0.3, "src": "openaddresses-ut", "county": "Cache"}
+{"q": "956 N 1475 E, Layton", "cat": "address", "at": [-111.93807, 41.07326], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "919 e 240 south st salem ut 84653", "cat": "address-typed", "at": [-111.65485, 40.05], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "467 S Sunland Way", "cat": "address-street-only", "at": [-111.91028, 40.35366], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "9344 S Sweet Meadow Ln, Sandy City, UT 84070, USA", "cat": "address-google", "at": [-111.91462, 40.58147], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "50 S 300 W, American Fork", "cat": "address", "at": [-111.80688, 40.37598], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "1984 s eucalyptus cir st george ut 84790", "cat": "address-typed", "at": [-113.56455, 37.07513], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "692 E 5500 St S", "cat": "address-street-only", "at": [-111.96355, 41.16321], "km": 0.3, "src": "openaddresses-ut", "county": "Weber", "top": 5}
+{"q": "2949 S Greenhead Dr, Saratoga Springs, UT 84045, USA", "cat": "address-google", "at": [-111.88454, 40.30857], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "1152 S 4700 W, West Point", "cat": "address", "at": [-112.11664, 41.09727], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "5410 e pioneer fork rd emigration canyon ut 84108", "cat": "address-typed", "at": [-111.75125, 40.77644], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "2883 S 9000 W", "cat": "address-street-only", "at": [-112.1061, 40.70785], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "665 S 2000 W, Rm Gym, Syracuse, UT 84075, USA", "cat": "address-google", "at": [-112.0626, 41.10619], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "416 S Bishop's St, Kaysville", "cat": "address", "at": [-111.96359, 41.02761], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "1878 e harvard ave salt lake city ut 84108", "cat": "address-typed", "at": [-111.83699, 40.74404], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "107 E Craner Peak Dr", "cat": "address-street-only", "at": [-112.04174, 40.31331], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "10185 S Millbury Way, Sandy City, UT 84092, USA", "cat": "address-google", "at": [-111.84126, 40.56609], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1889 S Texas St, Salt Lake City", "cat": "address", "at": [-111.82155, 40.72915], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "957 w 500 s salt lake city ut 84104", "cat": "address-typed", "at": [-111.91881, 40.75828], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "3452 W 5200 S", "cat": "address-street-only", "at": [-112.06338, 41.16911], "km": 0.3, "src": "openaddresses-ut", "county": "Weber", "top": 5}
+{"q": "243 S Megozzo Dr, St George, UT 84770, USA", "cat": "address-google", "at": [-113.649, 37.10444], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "3279 S Claire Ave, Syracuse", "cat": "address", "at": [-112.06938, 41.06629], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "3238 w 8050 s west jordan city ut 84088", "cat": "address-typed", "at": [-111.96832, 40.60529], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "4864 N 350 East St", "cat": "address-street-only", "at": [-111.65197, 40.29861], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "793 E 975 N, Layton, UT 84041, USA", "cat": "address-google", "at": [-111.9516, 41.07432], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "3299 E Millcreek Canyon Rd, Millcreek", "cat": "address", "at": [-111.80064, 40.69498], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "2269 e greens ln spanish fork ut 84660", "cat": "address-typed", "at": [-111.60085, 40.08058], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "510 S 300 W", "cat": "address-street-only", "at": [-111.90044, 40.75792], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "674 E 730 N, Hyrum, UT 84319, USA", "cat": "address-google", "at": [-111.83576, 41.6485], "km": 0.3, "src": "openaddresses-ut", "county": "Cache"}
+{"q": "325 W 910 S, Heber City", "cat": "address", "at": [-111.41912, 40.49567], "km": 0.3, "src": "openaddresses-ut", "county": "Wasatch"}
+{"q": "1896 w 890 north st provo ut 84604", "cat": "address-typed", "at": [-111.69204, 40.24607], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "6690 S Georgia Dr", "cat": "address-street-only", "at": [-111.97998, 40.62964], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "247 E Center St, Fayette, UT 84630, USA", "cat": "address-google", "at": [-111.85102, 39.22553], "km": 0.3, "src": "openaddresses-ut", "county": "Sanpete"}
+{"q": "130 N Old Station Way, North Salt Lake", "cat": "address", "at": [-111.91071, 40.84401], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "4346 s walnut ln mapleton ut 84664", "cat": "address-typed", "at": [-111.57782, 40.0913], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "4316 W Dixon Way", "cat": "address-street-only", "at": [-111.9176, 40.41479], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "3730 W Bawden Ave, West Valley City, UT 84120, USA", "cat": "address-google", "at": [-111.98012, 40.68008], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "756 N Devonshire Dr, Saratoga Springs", "cat": "address", "at": [-111.91235, 40.37561], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "1212 e 320 s payson ut 84651", "cat": "address-typed", "at": [-111.71176, 40.03912], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "460 E Stonehedge Dr", "cat": "address-street-only", "at": [-111.8783, 40.68058], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "723 E 800 N, Apt BSMT, Logan, UT 84321, USA", "cat": "address-google", "at": [-111.81605, 41.74666], "km": 0.3, "src": "openaddresses-ut", "county": "Cache"}
+{"q": "119 N 800 W, Cedar City", "cat": "address", "at": [-113.07414, 37.67941], "km": 0.3, "src": "openaddresses-ut", "county": "Iron"}
+{"q": "3785 s cumbria cir west valley city ut 84119", "cat": "address-typed", "at": [-111.93246, 40.68977], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "6434 S 1040 W", "cat": "address-street-only", "at": [-111.91824, 40.62998], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "1561 E Highland Trails Rd, Enoch, UT 84721, USA", "cat": "address-google", "at": [-113.02853, 37.7707], "km": 0.3, "src": "openaddresses-ut", "county": "Iron"}
+{"q": "10176 S Gilly St, South Jordan", "cat": "address", "at": [-111.98478, 40.56641], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "2516 s 2355 st w west haven ut 84401", "cat": "address-typed", "at": [-112.03639, 41.2203], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "25 N 500 East St", "cat": "address-street-only", "at": [-111.64625, 40.11026], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "1941 S 700 E, Salt Lake City, UT 84105, USA", "cat": "address-google", "at": [-111.87081, 40.72798], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "7137 S 1700 E, Cottonwood Heights", "cat": "address", "at": [-111.84356, 40.6215], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "5025 s 4700 st w hooper ut 84315", "cat": "address-typed", "at": [-112.09338, 41.17231], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "1589 E Palo Verde Way", "cat": "address-street-only", "at": [-111.847, 40.62382], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "969 E Oak Creek Dr, Lehi, UT 84043, USA", "cat": "address-google", "at": [-111.83398, 40.41818], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "839 S 2325 W, Syracuse", "cat": "address", "at": [-112.07047, 41.10187], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "530 e main st mount pleasant city ut 84647", "cat": "address-typed", "at": [-111.44492, 39.54672], "km": 0.3, "src": "openaddresses-ut", "county": "Sanpete"}
+{"q": "2400 S Elizabeth St", "cat": "address-street-only", "at": [-111.85862, 40.71825], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "6246 S Maestro Ln, Taylorsville City, UT 84129, USA", "cat": "address-google", "at": [-111.98705, 40.63772], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "136 W 150 North St, Alpine", "cat": "address", "at": [-111.78056, 40.45504], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "10813 s river front pkwy south jordan ut 84095", "cat": "address-typed", "at": [-111.91243, 40.55452], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "845 S Blair St", "cat": "address-street-only", "at": [-111.88079, 40.75085], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "9140 S Sterling Dr, Sandy City, UT 84093, USA", "cat": "address-google", "at": [-111.84409, 40.5853], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "337 N 900 W, Cedar City", "cat": "address", "at": [-113.07532, 37.6833], "km": 0.3, "src": "openaddresses-ut", "county": "Iron"}
+{"q": "6359 hickory ave riverdale ut 84056", "cat": "address-typed", "at": [-112.01708, 41.15339], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "2665 W Jean Way", "cat": "address-street-only", "at": [-111.95721, 40.61995], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "1013 W 540 N, Apt B, St George City, UT 84770, USA", "cat": "address-google", "at": [-113.60671, 37.11708], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "584 E Price Hills Dr, St George", "cat": "address", "at": [-113.5714, 37.04533], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "914 n 170 west st spanish fork ut 84660", "cat": "address-typed", "at": [-111.65734, 40.12165], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "1405 N 3300 West St", "cat": "address-street-only", "at": [-111.71741, 40.25328], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "409 E 750 S, Salem, UT 84653, USA", "cat": "address-google", "at": [-111.66541, 40.04315], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "1015 S 900 W, Heber City", "cat": "address", "at": [-111.42863, 40.4948], "km": 0.3, "src": "openaddresses-ut", "county": "Wasatch"}
+{"q": "650 n 300 w salt lake city ut 84103", "cat": "address-typed", "at": [-111.89843, 40.78355], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "585 N Westridge Dr", "cat": "address-street-only", "at": [-113.6153, 37.1198], "km": 0.3, "src": "openaddresses-ut", "county": "Washington", "top": 5}
+{"q": "312 W Landview Dr, Saratoga Springs, UT 84045, USA", "cat": "address-google", "at": [-111.92388, 40.33219], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "3458 E Fairway Ln, Spanish Fork", "cat": "address", "at": [-111.59742, 40.08826], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "386 e 1480 n salem ut 84653", "cat": "address-typed", "at": [-111.6651, 40.07704], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "3375 W 7800 S", "cat": "address-street-only", "at": [-111.97209, 40.60685], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "3997 S 3715 W, West Valley City, UT 84120, USA", "cat": "address-google", "at": [-111.97977, 40.68472], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "249 E South Temple St, Salt Lake City", "cat": "address", "at": [-111.88383, 40.7696], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "5788 w winder view way west valley city ut 84118", "cat": "address-typed", "at": [-112.02906, 40.6363], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "2930 E 450 N", "cat": "address-street-only", "at": [-113.52336, 37.11555], "km": 0.3, "src": "openaddresses-ut", "county": "Washington", "top": 5}
+{"q": "3949 E Viewcrest Dr, Millcreek, UT 84124, USA", "cat": "address-google", "at": [-111.78541, 40.67707], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "298 W 1775 St N, North Ogden", "cat": "address", "at": [-111.98349, 41.29031], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "523 w 1000 n torrey ut 84775", "cat": "address-typed", "at": [-111.4323, 38.31618], "km": 0.3, "src": "openaddresses-ut", "county": "Wayne"}
+{"q": "472 E 370 N", "cat": "address-street-only", "at": [-112.56411, 39.35824], "km": 0.3, "src": "openaddresses-ut", "county": "Millard", "top": 5}
+{"q": "3085A Concord Way, Clearfield, UT 84056, USA", "cat": "address-google", "at": [-111.99674, 41.10935], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "91 N 800 W, Cedar City", "cat": "address", "at": [-113.07417, 37.67872], "km": 0.3, "src": "openaddresses-ut", "county": "Iron"}
+{"q": "344 w 13165 s draper city (sl co) ut 84020", "cat": "address-typed", "at": [-111.90073, 40.51243], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "3261 S 520 W", "cat": "address-street-only", "at": [-111.8457, 41.67337], "km": 0.3, "src": "openaddresses-ut", "county": "Cache", "top": 5}
+{"q": "178 S Alpine Blvd, Alpine, UT 84004, USA", "cat": "address-google", "at": [-111.76432, 40.45081], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "3353 S Celebration Dr, West Valley City", "cat": "address", "at": [-112.05032, 40.69919], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "7497 n open range rd eagle mountain ut 84005", "cat": "address-typed", "at": [-111.95909, 40.35474], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "3627 N Lakeview Dr", "cat": "address-street-only", "at": [-111.96863, 41.32685], "km": 0.3, "src": "openaddresses-ut", "county": "Weber", "top": 5}
+{"q": "2735 Juniper Cir, North Logan, UT 84341, USA", "cat": "address-google", "at": [-111.77981, 41.78079], "km": 0.3, "src": "openaddresses-ut", "county": "Cache"}
+{"q": "926 Maple St, Ogden", "cat": "address", "at": [-111.9562, 41.1968], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "1853 n 2600 west st lehi ut 84043", "cat": "address-typed", "at": [-111.89152, 40.41025], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "1589 W Merlin Way", "cat": "address-street-only", "at": [-111.9947, 41.08568], "km": 0.3, "src": "openaddresses-ut", "county": "Davis", "top": 5}
+{"q": "2850 S Decker Lake Dr, West Valley City, UT 84119, USA", "cat": "address-google", "at": [-111.94477, 40.70909], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "3007 N 650 W, Pleasant Grove", "cat": "address", "at": [-111.75084, 40.39587], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "2005 e pinecone rd eagle mountain ut 84005", "cat": "address-typed", "at": [-112.00477, 40.35487], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "355 S 37th St", "cat": "address-street-only", "at": [-111.9723, 41.19576], "km": 0.3, "src": "openaddresses-ut", "county": "Weber", "top": 5}
+{"q": "107 N Sterling Dr, Cedar City, UT 84720, USA", "cat": "address-google", "at": [-113.10007, 37.67955], "km": 0.3, "src": "openaddresses-ut", "county": "Iron"}
+{"q": "21 E Gray Ave, Salt Lake City", "cat": "address", "at": [-111.89023, 40.77525], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "3153 e fourteen fairway dr washington ut 84780", "cat": "address-typed", "at": [-113.45791, 37.14335], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "741 W Shavey Ln", "cat": "address-street-only", "at": [-111.62449, 40.14925], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "1416 E Ridge St, Washington, UT 84780, USA", "cat": "address-google", "at": [-113.48458, 37.11267], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "964 E Center St, Provo", "cat": "address", "at": [-111.64215, 40.23332], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "441 w pope ln castle valley ut 84532", "cat": "address-typed", "at": [-109.40277, 38.62253], "km": 0.3, "src": "openaddresses-ut", "county": "Grand"}
+{"q": "8918 S Alpen Way", "cat": "address-street-only", "at": [-111.79292, 40.58911], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "3718 S Keaton Hill Dr, West Valley City, UT 84128, USA", "cat": "address-google", "at": [-112.05081, 40.69123], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "61 N 2975 E, Layton", "cat": "address", "at": [-111.90966, 41.06152], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "425 e 400 n myton ut 84052", "cat": "address-typed", "at": [-110.05615, 40.1995], "km": 0.3, "src": "openaddresses-ut", "county": "Duchesne"}
+{"q": "863 Cahoon Cir", "cat": "address-street-only", "at": [-111.95748, 41.22369], "km": 0.3, "src": "openaddresses-ut", "county": "Weber", "top": 5}
+{"q": "2553 E Neffs Ln, Millcreek, UT 84109, USA", "cat": "address-google", "at": [-111.81831, 40.69505], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "787 E 13800 S, Draper City (Sl Co)", "cat": "address", "at": [-111.8691, 40.5009], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "649 e acoma rd midvale ut 84047", "cat": "address-typed", "at": [-111.8735, 40.62959], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1800 E 1300 S", "cat": "address-street-only", "at": [-111.99051, 41.09728], "km": 0.3, "src": "openaddresses-ut", "county": "Davis", "top": 5}
+{"q": "516 E 100 S, Kaysville, UT 84037, USA", "cat": "address-google", "at": [-111.92676, 41.03294], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "236 E Thornberry Dr, Draper City (Sl Co)", "cat": "address", "at": [-111.88368, 40.5408], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "672 s 1250 e hyrum ut 84319", "cat": "address-typed", "at": [-111.82047, 41.62022], "km": 0.3, "src": "openaddresses-ut", "county": "Cache"}
+{"q": "1515 W 500 S", "cat": "address-street-only", "at": [-111.93381, 40.75826], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "14 N 500 West St, Springville, UT 84663, USA", "cat": "address-google", "at": [-111.61979, 40.16698], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "106 W 5600 N, Provo", "cat": "address", "at": [-111.65668, 40.30788], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "1258 n commerce dr saratoga springs ut 84045", "cat": "address-typed", "at": [-111.91327, 40.38453], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "1038 S Washington St", "cat": "address-street-only", "at": [-111.89826, 40.74633], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "463 N 1300 W, Salt Lake City, UT 84116, USA", "cat": "address-google", "at": [-111.92867, 40.77949], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "20 S 100 E, Woodruff", "cat": "address", "at": [-111.15974, 41.52376], "km": 0.3, "src": "openaddresses-ut", "county": "Rich"}
+{"q": "3687 w 2380 north st lehi ut 84048", "cat": "address-typed", "at": [-111.9082, 40.41644], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "3013 W Hayden Ridge Way", "cat": "address-street-only", "at": [-111.96435, 40.5271], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "4918 N Ravencrest Ln, Lehi, UT 84048, USA", "cat": "address-google", "at": [-111.89219, 40.4482], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "1301 W Indian Hills Dr, St George", "cat": "address", "at": [-113.61122, 37.10237], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "2001 w 1800 n st george city ut 84770", "cat": "address-typed", "at": [-113.62652, 37.13924], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "957 W Sir Monte Dr", "cat": "address-street-only", "at": [-113.60411, 37.06739], "km": 0.3, "src": "openaddresses-ut", "county": "Washington", "top": 5}
+{"q": "1319 W 3775 N, Pleasant View, UT 84414, USA", "cat": "address-google", "at": [-112.00722, 41.32779], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "2207 S 1070 W, West Valley City", "cat": "address", "at": [-111.92463, 40.72378], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "338 w hansen ave salt lake city ut 84115", "cat": "address-typed", "at": [-111.90079, 40.7341], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "391 W 1420 S", "cat": "address-street-only", "at": [-111.73839, 40.02214], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "3832 W 5750 St S, Roy, UT 84067, USA", "cat": "address-google", "at": [-112.07262, 41.15925], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "5559 N Canyon Rim Rd, Lehi", "cat": "address", "at": [-111.87849, 40.45575], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "416 s 200 w vernal ut 84078", "cat": "address-typed", "at": [-109.53246, 40.44947], "km": 0.3, "src": "openaddresses-ut", "county": "Uintah"}
+{"q": "334 N 100 W", "cat": "address-street-only", "at": [-111.73357, 40.04742], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "365 N Hwy 143, Brian Head City, UT 84719, USA", "cat": "address-google", "at": [-112.84994, 37.70213], "km": 0.3, "src": "openaddresses-ut", "county": "Iron"}
+{"q": "1284 N Farm Lane Cir, Orem", "cat": "address", "at": [-111.69345, 40.321], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "501 w deer meadow dr saratoga springs ut 84045", "cat": "address-typed", "at": [-111.89981, 40.30363], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "4125 S 5500 W", "cat": "address-street-only", "at": [-112.11283, 41.1888], "km": 0.3, "src": "openaddresses-ut", "county": "Weber", "top": 5}
+{"q": "1672 S 70 W, Lehi, UT 84043, USA", "cat": "address-google", "at": [-111.85049, 40.36785], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "175 N 300 W, Tropic", "cat": "address", "at": [-112.08776, 37.62655], "km": 0.3, "src": "openaddresses-ut", "county": "Garfield"}
+{"q": "460 e stonehedge dr millcreek ut 84107", "cat": "address-typed", "at": [-111.87814, 40.68058], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1175 E 900 S St", "cat": "address-street-only", "at": [-113.55825, 37.09258], "km": 0.3, "src": "openaddresses-ut", "county": "Washington", "top": 5}
+{"q": "294 W South St, Grantsville, UT 84029, USA", "cat": "address-google", "at": [-112.47328, 40.58565], "km": 0.3, "src": "openaddresses-ut", "county": "Tooele"}
+{"q": "815 W 1500 N, Lehi", "cat": "address", "at": [-111.86128, 40.40584], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "1979 s 2620 e cir st george ut 84790", "cat": "address-typed", "at": [-113.53019, 37.07465], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "963 W Shadow Brook Ln", "cat": "address-street-only", "at": [-111.86491, 40.43762], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "931 N 3050 E, St George City, UT 84790, USA", "cat": "address-google", "at": [-113.52162, 37.12462], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "249 N 725 East St, Vineyard", "cat": "address", "at": [-111.73613, 40.30149], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "3974 e hudson way eagle mountain ut 84005", "cat": "address-typed", "at": [-111.96755, 40.36677], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "11372 N Vantage Ln", "cat": "address-street-only", "at": [-111.40789, 40.64577], "km": 0.3, "src": "openaddresses-ut", "county": "Wasatch", "top": 5}
+{"q": "3621 S Cutter Rd, Syracuse, UT 84075, USA", "cat": "address-google", "at": [-112.04578, 41.06151], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "5369 S Montrose St, Murray", "cat": "address", "at": [-111.88179, 40.65441], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "2002 w 6000 s roy city ut 84067", "cat": "address-typed", "at": [-112.02846, 41.15453], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "440 S 700 E", "cat": "address-street-only", "at": [-111.87134, 40.7595], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "2614 S 1030 W, South Salt Lake City, UT 84119, USA", "cat": "address-google", "at": [-111.92293, 40.71482], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1295 N 3125 E, Layton", "cat": "address", "at": [-111.90515, 41.07887], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "7750 s 300 e midvale ut 84047", "cat": "address-typed", "at": [-111.88199, 40.61044], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "900 W 2100 S", "cat": "address-street-only", "at": [-112.00036, 41.22802], "km": 0.3, "src": "openaddresses-ut", "county": "Weber", "top": 5}
+{"q": "235 E Beryl Ave, South Salt Lake City, UT 84115, USA", "cat": "address-google", "at": [-111.88429, 40.7156], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "4072 S Minuet Ct, West Valley City", "cat": "address", "at": [-111.96299, 40.68272], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "26 w 100 north st american fork ut 84003", "cat": "address-typed", "at": [-111.79939, 40.37935], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "343 S 500 E", "cat": "address-street-only", "at": [-111.87554, 40.76211], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "1518 N 1870 East St, Spanish Fork, UT 84660, USA", "cat": "address-google", "at": [-111.62243, 40.12923], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "6896 S Mineral Mount Dr, West Jordan City", "cat": "address", "at": [-112.03372, 40.62586], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "444 e 3000 n north ogden city ut 84414", "cat": "address-typed", "at": [-111.96703, 41.31537], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "1078 S 800 E", "cat": "address-street-only", "at": [-111.79932, 41.68778], "km": 0.3, "src": "openaddresses-ut", "county": "Cache", "top": 5}
+{"q": "6106 W Contadora Ln, West Valley City, UT 84128, USA", "cat": "address-google", "at": [-112.0368, 40.6847], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "27 W Apple St, Grantsville", "cat": "address", "at": [-112.46477, 40.5973], "km": 0.3, "src": "openaddresses-ut", "county": "Tooele"}
+{"q": "1974 n 420 e north logan ut 84341", "cat": "address-typed", "at": [-111.82271, 41.768], "km": 0.3, "src": "openaddresses-ut", "county": "Cache"}
+{"q": "3145 N Whitetail Way", "cat": "address-street-only", "at": [-111.93293, 41.10382], "km": 0.3, "src": "openaddresses-ut", "county": "Davis", "top": 5}
+{"q": "559 S 250 East St, Santaquin, UT 84655, USA", "cat": "address-google", "at": [-111.77887, 39.96633], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "12399 S Laurel Chase Dr, Riverton", "cat": "address", "at": [-111.9347, 40.52597], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "180 e 500 n hyde park ut 84318", "cat": "address-typed", "at": [-111.81431, 41.80849], "km": 0.3, "src": "openaddresses-ut", "county": "Cache"}
+{"q": "647 W 1100 North St", "cat": "address-street-only", "at": [-111.71143, 40.31707], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "3055 S Crescent Dr, Millcreek, UT 84106, USA", "cat": "address-google", "at": [-111.85039, 40.7044], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "13241 S Hazel Oak Ct, Herriman Town", "cat": "address", "at": [-112.05705, 40.51166], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1239 s 620 west st orem ut 84058", "cat": "address-typed", "at": [-111.70924, 40.27448], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "236 W 1175 N", "cat": "address-street-only", "at": [-113.06675, 37.69838], "km": 0.3, "src": "openaddresses-ut", "county": "Iron", "top": 5}
+{"q": "10989 S Eureka Dune Dr, South Jordan, UT 84009, USA", "cat": "address-google", "at": [-111.98353, 40.55242], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1453 E Colony Dr, Holladay", "cat": "address", "at": [-111.85017, 40.66412], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "3596 s 300 w south salt lake city ut 84115", "cat": "address-typed", "at": [-111.90002, 40.69293], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "353 W 370 S", "cat": "address-street-only", "at": [-111.80793, 40.36915], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "1610 W Hathaway Dr S, Roy, UT 84067, USA", "cat": "address-google", "at": [-112.02042, 41.17844], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "150 W 1700 S, Bountiful", "cat": "address", "at": [-111.88413, 40.87248], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "2908 s tundra ln west valley city ut 84119", "cat": "address-typed", "at": [-111.95, 40.70744], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "3690 E Golden Hills Ave", "cat": "address-street-only", "at": [-111.79157, 40.59173], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "1350 W 7125 S, West Jordan City, UT 84084, USA", "cat": "address-google", "at": [-111.93172, 40.62203], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "5711 S 2665 W, Taylorsville City", "cat": "address", "at": [-111.95691, 40.64745], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "86 s 2000 e st st george ut 84790", "cat": "address-typed", "at": [-113.54086, 37.10673], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "1976 W 8350 S", "cat": "address-street-only", "at": [-111.94404, 40.59976], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "221 S 680 W, Centerville, UT 84014, USA", "cat": "address-google", "at": [-111.88896, 40.91496], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "118 E 580 N, Vineyard", "cat": "address", "at": [-111.75091, 40.30728], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "5502 w 13400 s herriman town ut 84096", "cat": "address-typed", "at": [-112.02205, 40.50829], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "6692 E Via Cortina St S", "cat": "address-street-only", "at": [-111.78717, 41.24426], "km": 0.3, "src": "openaddresses-ut", "county": "Weber", "top": 5}
+{"q": "161 N 2560 West St, Provo, UT 84601, USA", "cat": "address-google", "at": [-111.70412, 40.23587], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "289 S Mustang Ridge Rd, Grantsville", "cat": "address", "at": [-112.43563, 40.5925], "km": 0.3, "src": "openaddresses-ut", "county": "Tooele"}
+{"q": "1546 n 3790 west st lehi ut 84048", "cat": "address-typed", "at": [-111.91026, 40.4065], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "540 E 400 N", "cat": "address-street-only", "at": [-110.80057, 39.60647], "km": 0.3, "src": "openaddresses-ut", "county": "Carbon", "top": 5}
+{"q": "90 N 100 E, Salina, UT 84654, USA", "cat": "address-google", "at": [-111.858, 38.95875], "km": 0.3, "src": "openaddresses-ut", "county": "Sevier"}
+{"q": "325 W 300 S, Heber City", "cat": "address", "at": [-111.41941, 40.50363], "km": 0.3, "src": "openaddresses-ut", "county": "Wasatch"}
+{"q": "4240 s 950 w riverdale ut 84405", "cat": "address-typed", "at": [-112.00151, 41.1863], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "110 N 500 E", "cat": "address-street-only", "at": [-111.64562, 40.11135], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "417 N M St, Salt Lake City, UT 84103, USA", "cat": "address-google", "at": [-111.86588, 40.77901], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "12 W 100 N, Lynndyl", "cat": "address", "at": [-112.37576, 39.52058], "km": 0.3, "src": "openaddresses-ut", "county": "Millard"}
+{"q": "1066 n 400 w logan ut 84341", "cat": "address-typed", "at": [-111.84449, 41.75138], "km": 0.3, "src": "openaddresses-ut", "county": "Cache"}
+{"q": "350 Blake St", "cat": "address-street-only", "at": [-110.85155, 39.69087], "km": 0.3, "src": "openaddresses-ut", "county": "Carbon", "top": 5}
+{"q": "3330 S Midland Dr, Apt K6, West Haven, UT 84401, USA", "cat": "address-google", "at": [-112.02747, 41.20397], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "7194 W Schuler Ave, West Valley City", "cat": "address", "at": [-112.06281, 40.71557], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "185 s val vista dr tooele ut 84074", "cat": "address-typed", "at": [-112.27712, 40.5272], "km": 0.3, "src": "openaddresses-ut", "county": "Tooele"}
+{"q": "4024 W 4490 S", "cat": "address-street-only", "at": [-111.98719, 40.67288], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "365 W 500 S, Ferron, UT 84523, USA", "cat": "address-google", "at": [-111.14033, 39.08052], "km": 0.3, "src": "openaddresses-ut", "county": "Emery"}
+{"q": "223 W Hunter Ridge Rd, Brian Head City", "cat": "address", "at": [-112.84887, 37.70477], "km": 0.3, "src": "openaddresses-ut", "county": "Iron"}
+{"q": "1105 hislop dr ogden ut 84404", "cat": "address-typed", "at": [-111.9358, 41.24497], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "1807 W Eaglewood Dr", "cat": "address-street-only", "at": [-111.95927, 40.36736], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "1202 N Lacroix Ln, Apt 113, Tooele, UT 84074, USA", "cat": "address-google", "at": [-112.30242, 40.55551], "km": 0.3, "src": "openaddresses-ut", "county": "Tooele"}
+{"q": "2714 W 1750 N, Plain City", "cat": "address", "at": [-112.04565, 41.28944], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "267 s 100 w helper city ut 84526", "cat": "address-typed", "at": [-110.85543, 39.68308], "km": 0.3, "src": "openaddresses-ut", "county": "Carbon"}
+{"q": "60 S Firelight Dr", "cat": "address-street-only", "at": [-113.30521, 37.24652], "km": 0.3, "src": "openaddresses-ut", "county": "Washington", "top": 5}
+{"q": "12724 S Ruby Falls Cv, Herriman Town, UT 84096, USA", "cat": "address-google", "at": [-112.04718, 40.52021], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1526 N Dixie Downs Rd, St George", "cat": "address", "at": [-113.62353, 37.13481], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "1620 e 1450 s st george city ut 84790", "cat": "address-typed", "at": [-113.55037, 37.08309], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "1933 Swiss Cir", "cat": "address-street-only", "at": [-113.66001, 37.1411], "km": 0.3, "src": "openaddresses-ut", "county": "Washington", "top": 5}
+{"q": "780 E 1740 South St, Orem, UT 84097, USA", "cat": "address-google", "at": [-111.6764, 40.26535], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "10993 S Rasor Dune Dr, South Jordan", "cat": "address", "at": [-111.9825, 40.55221], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "3607 s garibaldi way saratoga springs ut 84045", "cat": "address-typed", "at": [-111.88183, 40.2966], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "2720 W 3375 N", "cat": "address-street-only", "at": [-112.04584, 41.32312], "km": 0.3, "src": "openaddresses-ut", "county": "Weber", "top": 5}
+{"q": "2029 E 6060 S, Holladay, UT 84121, USA", "cat": "address-google", "at": [-111.83342, 40.64117], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1012 Deerwalk Ln, Ogden", "cat": "address", "at": [-111.95291, 41.24275], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "14788 s castle valley dr bluffdale (sl co) ut 84065", "cat": "address-typed", "at": [-111.97166, 40.4824], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "2832 E 1400 S", "cat": "address-street-only", "at": [-113.5259, 37.08453], "km": 0.3, "src": "openaddresses-ut", "county": "Washington", "top": 5}
+{"q": "4603 W Thayn Dr, West Valley City, UT 84120, USA", "cat": "address-google", "at": [-112.00092, 40.6859], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "2318 E Bengal Blvd, Cottonwood Heights", "cat": "address", "at": [-111.82439, 40.61282], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "3657 s granger dr west valley city ut 84119", "cat": "address-typed", "at": [-111.96355, 40.69275], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "940 N Workman Dr", "cat": "address-street-only", "at": [-110.39169, 40.17427], "km": 0.3, "src": "openaddresses-ut", "county": "Duchesne", "top": 5}
+{"q": "6374 S Glen Oaks St, Murray, UT 84107, USA", "cat": "address-google", "at": [-111.86776, 40.63544], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "2500 N Fort Ln, Layton", "cat": "address", "at": [-111.96057, 41.09654], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "3192 n 1500 st w pleasant view ut 84414", "cat": "address-typed", "at": [-112.01579, 41.32574], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "120 S 200 E", "cat": "address-street-only", "at": [-110.96029, 39.32422], "km": 0.3, "src": "openaddresses-ut", "county": "Emery", "top": 5}
+{"q": "440 E Foothill Dr, Provo, UT 84604, USA", "cat": "address-google", "at": [-111.65016, 40.29323], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "4568 W 4100 S, West Valley City", "cat": "address", "at": [-112.00018, 40.68232], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1979 n cherry ln heber city ut 84032", "cat": "address-typed", "at": [-111.40103, 40.53136], "km": 0.3, "src": "openaddresses-ut", "county": "Wasatch"}
+{"q": "294 W Holyoak Ln", "cat": "address-street-only", "at": [-109.39483, 38.61983], "km": 0.3, "src": "openaddresses-ut", "county": "Grand", "top": 5}
+{"q": "585 W 4100 North St, Lehi, UT 84048, USA", "cat": "address-google", "at": [-111.85801, 40.43971], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "644 E 400 N, Springville", "cat": "address", "at": [-111.59893, 40.1721], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "4949 w duncan meadow ln riverton ut 84096", "cat": "address-typed", "at": [-112.0087, 40.50704], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1698 E Hidden Valley Club Dr", "cat": "address-street-only", "at": [-111.84375, 40.52987], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "96 E Sequoia Hills Dr, Draper City (Sl Co), UT 84020, USA", "cat": "address-google", "at": [-111.88815, 40.53858], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "3333 W Windmill Dr, Santa Clara City", "cat": "address", "at": [-113.65589, 37.14225], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "557 e 1130 s providence ut 84332", "cat": "address-typed", "at": [-111.80533, 41.68722], "km": 0.3, "src": "openaddresses-ut", "county": "Cache"}
+{"q": "211 E 520 N", "cat": "address-street-only", "at": [-111.81164, 41.71795], "km": 0.3, "src": "openaddresses-ut", "county": "Cache", "top": 5}
+{"q": "417 E 590 North St, Salem, UT 84653, USA", "cat": "address-google", "at": [-111.66477, 40.06389], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "665 S Stone Creek Dr, American Fork", "cat": "address", "at": [-111.80782, 40.36357], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "1194 w 220 n st george city ut 84770", "cat": "address-typed", "at": [-113.60876, 37.11246], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "2555 E Cavalier Dr", "cat": "address-street-only", "at": [-111.81929, 40.62114], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "417 Brookside Dr, Springville, UT 84663, USA", "cat": "address-google", "at": [-111.59466, 40.15749], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "1977 W Black Angus Dr, Salt Lake City", "cat": "address", "at": [-111.94794, 40.80869], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "274 s 200 w st george city ut 84770", "cat": "address-typed", "at": [-113.58796, 37.10364], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "12405 S 3240 W", "cat": "address-street-only", "at": [-111.96773, 40.52542], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "5553 S Edgeberry Dr, Murray, UT 84123, USA", "cat": "address-google", "at": [-111.92784, 40.65024], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "2955 N Hill Field Rd, Layton", "cat": "address", "at": [-111.97486, 41.10281], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "921 n 800 w lewiston ut 84320", "cat": "address-typed", "at": [-111.87686, 41.99457], "km": 0.3, "src": "openaddresses-ut", "county": "Cache"}
+{"q": "2892 E 3460 S", "cat": "address-street-only", "at": [-113.52487, 37.04915], "km": 0.3, "src": "openaddresses-ut", "county": "Washington", "top": 5}
+{"q": "1889 S 2825 St W, West Haven, UT 84401, USA", "cat": "address-google", "at": [-112.04853, 41.23265], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "650 S 640 West St, Lehi", "cat": "address", "at": [-111.85971, 40.38042], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "6593 w normandy way highland ut 84003", "cat": "address-typed", "at": [-111.8151, 40.43576], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "3826 W Cadbury Cir", "cat": "address-street-only", "at": [-112.09981, 41.0981], "km": 0.3, "src": "openaddresses-ut", "county": "Davis", "top": 5}
+{"q": "2845 W Willow Way, Lehi, UT 84043, USA", "cat": "address-google", "at": [-111.89501, 40.38496], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "2944 E 40 N, Spanish Fork", "cat": "address", "at": [-111.605, 40.11002], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "260 n terrace dr clearfield ut 84015", "cat": "address-typed", "at": [-112.01798, 41.11755], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "9105 S Greenwood Dr", "cat": "address-street-only", "at": [-111.87764, 40.58617], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "605 N Loafer Canyon Rd, Elk Ridge, UT 84651, USA", "cat": "address-google", "at": [-111.66943, 40.01933], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "285 S 300 W, Price", "cat": "address", "at": [-110.81567, 39.59574], "km": 0.3, "src": "openaddresses-ut", "county": "Carbon"}
+{"q": "121 n 100 w clarkston ut 84305", "cat": "address-typed", "at": [-112.05422, 41.92258], "km": 0.3, "src": "openaddresses-ut", "county": "Cache"}
+{"q": "8652 S 1220 W", "cat": "address-street-only", "at": [-111.92718, 40.59424], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "1971 Rainbow Rd, St George, UT 84765, USA", "cat": "address-google", "at": [-113.65878, 37.14154], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "363 S 1800 West St, Provo", "cat": "address", "at": [-111.69044, 40.22867], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "409 w 5000 st s washington terrace ut 84405", "cat": "address-typed", "at": [-111.98542, 41.17243], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "5274 W 5900 St S", "cat": "address-street-only", "at": [-112.10747, 41.15651], "km": 0.3, "src": "openaddresses-ut", "county": "Weber", "top": 5}
+{"q": "905 E 900 South St, Orem, UT 84097, USA", "cat": "address-google", "at": [-111.67364, 40.2806], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "596 N 2040 E, Spanish Fork", "cat": "address", "at": [-111.61974, 40.11744], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "3412 s 3570 e millcreek ut 84109", "cat": "address-typed", "at": [-111.79466, 40.6973], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "3927 W Burgess Rd", "cat": "address-street-only", "at": [-111.98466, 40.65499], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "528 N 500 E, Apt 1, Logan, UT 84321, USA", "cat": "address-google", "at": [-111.82152, 41.74134], "km": 0.3, "src": "openaddresses-ut", "county": "Cache"}
+{"q": "5176 W 1930 S, Hurricane", "cat": "address", "at": [-113.40423, 37.14449], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "147 w 1800 s bountiful ut 84010", "cat": "address-typed", "at": [-111.88414, 40.87093], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "1977 W North Temple St", "cat": "address-street-only", "at": [-111.94779, 40.7712], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "9584 N Deerfield Ln, Cedar Hills, UT 84062, USA", "cat": "address-google", "at": [-111.76457, 40.4062], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "1184 S Lynnwood Dr, Orem", "cat": "address", "at": [-111.67199, 40.27539], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "496 s 875 e santaquin city (utah co) ut 84655", "cat": "address-typed", "at": [-111.76834, 39.96762], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "692 N 220 East St", "cat": "address-street-only", "at": [-111.66883, 40.06521], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "177 S 930 W, Bay 5, Ogden, UT 84404, USA", "cat": "address-google", "at": [-112.00117, 41.26192], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "126 S 500 East St, Pleasant Grove", "cat": "address", "at": [-111.73089, 40.36204], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "4079 w paskay dr west valley city ut 84120", "cat": "address-typed", "at": [-111.9885, 40.67462], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "2384 E 390 N St", "cat": "address-street-only", "at": [-113.53296, 37.11483], "km": 0.3, "src": "openaddresses-ut", "county": "Washington", "top": 5}
+{"q": "295 E Glen Canyon St, Toquerville, UT 84774, USA", "cat": "address-google", "at": [-113.27419, 37.23032], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "139 E Harvest Ln, Grantsville", "cat": "address", "at": [-112.45936, 40.56884], "km": 0.3, "src": "openaddresses-ut", "county": "Tooele"}
+{"q": "2510 n charleston ave harrisville ut 84414", "cat": "address-typed", "at": [-111.9789, 41.30298], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "1056 S Suncrest Ln", "cat": "address-street-only", "at": [-111.96532, 41.01724], "km": 0.3, "src": "openaddresses-ut", "county": "Davis", "top": 5}
+{"q": "2520 School Way, Unit 8, St George, UT 84765, USA", "cat": "address-google", "at": [-113.66069, 37.15116], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "11641 S Country Brook Ct, South Jordan", "cat": "address", "at": [-111.98785, 40.53981], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "2750 w victorian dr riverton ut 84065", "cat": "address-typed", "at": [-111.95893, 40.53466], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "2913 W 6000 St S", "cat": "address-street-only", "at": [-112.05022, 41.15429], "km": 0.3, "src": "openaddresses-ut", "county": "Weber", "top": 5}
+{"q": "9997 S Birdie Way, South Jordan, UT 84009, USA", "cat": "address-google", "at": [-112.00222, 40.56974], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1060 12th St, Ogden", "cat": "address", "at": [-111.951, 41.24446], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "1667 n 110 w orem ut 84057", "cat": "address-typed", "at": [-111.69937, 40.32818], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "2282 S 1800 E", "cat": "address-street-only", "at": [-111.83983, 40.72124], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "3075 Van Buren Ave, Apt A3, Ogden, UT 84403, USA", "cat": "address-google", "at": [-111.95157, 41.20852], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "1747 W Pirgos Ln, South Jordan", "cat": "address", "at": [-111.93957, 40.57529], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1429 canyon cove gln ogden ut 84401", "cat": "address-typed", "at": [-111.94256, 41.23196], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "14831 S Alden View Cir", "cat": "address-street-only", "at": [-112.02151, 40.48167], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "1852 E 700 South St, Springville, UT 84663, USA", "cat": "address-google", "at": [-111.57751, 40.15688], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "1682 S Chaparell Dr, Toquerville", "cat": "address", "at": [-113.28212, 37.22098], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "4141 n cresthaven ln lehi ut 84048", "cat": "address-typed", "at": [-111.88711, 40.43952], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "4767 W 3525 St S", "cat": "address-street-only", "at": [-112.09457, 41.20032], "km": 0.3, "src": "openaddresses-ut", "county": "Weber", "top": 5}
+{"q": "2898 S Florence Cir, Millcreek, UT 84109, USA", "cat": "address-google", "at": [-111.80829, 40.70837], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "2118 W Cannon Park Ln, South Jordan", "cat": "address", "at": [-111.94608, 40.57804], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "438 w canyonlands st saratoga springs ut 84045", "cat": "address-typed", "at": [-111.92674, 40.35898], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "390 W 300 S", "cat": "address-street-only", "at": [-111.65115, 38.39735], "km": 0.3, "src": "openaddresses-ut", "county": "Wayne", "top": 5}
+{"q": "1175 E Laird Ave, Salt Lake City, UT 84105, USA", "cat": "address-google", "at": [-111.85717, 40.74292], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "14925 S Hidden Falls Way, Bluffdale (Sl Co)", "cat": "address", "at": [-111.92043, 40.48021], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "4522 w meadow bend dr herriman town ut 84096", "cat": "address-typed", "at": [-111.99865, 40.49143], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "975 E 1175 S", "cat": "address-street-only", "at": [-111.91503, 41.01517], "km": 0.3, "src": "openaddresses-ut", "county": "Davis", "top": 5}
+{"q": "1651 N 400 E, Apt 624, North Logan, UT 84341, USA", "cat": "address-google", "at": [-111.826, 41.76165], "km": 0.3, "src": "openaddresses-ut", "county": "Cache"}
+{"q": "2825 W 5875 St S, Roy", "cat": "address", "at": [-112.04821, 41.15651], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "5321 w 4600 st s hooper ut 84315", "cat": "address-typed", "at": [-112.10826, 41.1787], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "2526 W 650 N", "cat": "address-street-only", "at": [-112.07512, 41.12338], "km": 0.3, "src": "openaddresses-ut", "county": "Davis", "top": 5}
+{"q": "508 S 1300 E, Bountiful, UT 84010, USA", "cat": "address-google", "at": [-111.85372, 40.88421], "km": 0.3, "src": "openaddresses-ut", "county": "Davis"}
+{"q": "4824 S Highland Cir, Holladay", "cat": "address", "at": [-111.84062, 40.66459], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "2173 e 620 n st st george ut 84790", "cat": "address-typed", "at": [-113.53787, 37.11932], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "1840 S 800 E", "cat": "address-street-only", "at": [-111.86847, 40.73019], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "2288 W 4600 N, Benson, UT 84335, USA", "cat": "address-google", "at": [-111.888, 41.81592], "km": 0.3, "src": "openaddresses-ut", "county": "Cache"}
+{"q": "637 W 1550 North St, Orem", "cat": "address", "at": [-111.71132, 40.32538], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "3207 e nutree dr cottonwood heights ut 84121", "cat": "address-typed", "at": [-111.80249, 40.61948], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "3810 S Redwood Rd", "cat": "address-street-only", "at": [-111.94062, 40.68913], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "1267 W 900 South St, Mapleton, UT 84664, USA", "cat": "address-google", "at": [-111.59374, 40.12147], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "368 E 3325 N, North Ogden City", "cat": "address", "at": [-111.97036, 41.32169], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "19 w whetstone cir lehi ut 84043", "cat": "address-typed", "at": [-111.85, 40.41155], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "103 S Hayata Ln", "cat": "address-street-only", "at": [-111.75754, 40.29515], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "103 W Lester Ave, Murray, UT 84107, USA", "cat": "address-google", "at": [-111.89496, 40.62786], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "2322 E Yellow Blossom St, Eagle Mountain", "cat": "address", "at": [-111.99946, 40.29964], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "6234 s zelda dr st george ut 84790", "cat": "address-typed", "at": [-113.51786, 37.00186], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "245 N 600 W", "cat": "address-street-only", "at": [-109.54018, 40.45865], "km": 0.3, "src": "openaddresses-ut", "county": "Uintah", "top": 5}
+{"q": "1582 N Hampshire Ln, Lehi, UT 84043, USA", "cat": "address-google", "at": [-111.88322, 40.40725], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "767 E 100 S, Alpine", "cat": "address", "at": [-111.76436, 40.45217], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "1167 w 2600 s nibley ut 84321", "cat": "address-typed", "at": [-111.86139, 41.68574], "km": 0.3, "src": "openaddresses-ut", "county": "Cache"}
+{"q": "23 E 675 S", "cat": "address-street-only", "at": [-113.67885, 37.15608], "km": 0.3, "src": "openaddresses-ut", "county": "Washington", "top": 5}
+{"q": "4752 S Cathedral Dr, St George, UT 84790, USA", "cat": "address-google", "at": [-113.62994, 37.02658], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "380 W 700 S, Tooele", "cat": "address", "at": [-112.3092, 40.51926], "km": 0.3, "src": "openaddresses-ut", "county": "Tooele"}
+{"q": "375 n 4375 w cedar city ut 84720", "cat": "address-typed", "at": [-113.13937, 37.68445], "km": 0.3, "src": "openaddresses-ut", "county": "Iron"}
+{"q": "229 N 600 W", "cat": "address-street-only", "at": [-111.62227, 40.16967], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "674 N 380 W, Unit 102, Vineyard, UT 84059, USA", "cat": "address-google", "at": [-111.76246, 40.30937], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "3429 Quincy Ave, Ogden", "cat": "address", "at": [-111.95726, 41.20104], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "131 n sun village dr orem ut 84057", "cat": "address-typed", "at": [-111.69912, 40.29955], "km": 0.3, "src": "openaddresses-ut", "county": "Utah"}
+{"q": "1051 N 300 W", "cat": "address-street-only", "at": [-111.42825, 38.31712], "km": 0.3, "src": "openaddresses-ut", "county": "Wayne", "top": 5}
+{"q": "1430 E Circle Way, Salt Lake City, UT 84103, USA", "cat": "address-google", "at": [-111.84649, 40.77261], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "633 N Rambler Dr, Salt Lake City", "cat": "address", "at": [-111.92278, 40.78329], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "3126 w 1650 n cedar city ut 84721", "cat": "address-typed", "at": [-113.11158, 37.70767], "km": 0.3, "src": "openaddresses-ut", "county": "Iron"}
+{"q": "101 N 100 W", "cat": "address-street-only", "at": [-113.01185, 38.3984], "km": 0.3, "src": "openaddresses-ut", "county": "Beaver", "top": 5}
+{"q": "988 S 1000 W, Heber City, UT 84032, USA", "cat": "address-google", "at": [-111.43077, 40.49509], "km": 0.3, "src": "openaddresses-ut", "county": "Wasatch"}
+{"q": "191 S 2060 E, St George City", "cat": "address", "at": [-113.53838, 37.10493], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "6704 e 1100 st s ogden valley city ut 84317", "cat": "address-typed", "at": [-111.78719, 41.24602], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "476 S 520 E", "cat": "address-street-only", "at": [-111.68322, 40.28829], "km": 0.3, "src": "openaddresses-ut", "county": "Utah", "top": 5}
+{"q": "1252 W 2445, Nibley, UT 84321, USA", "cat": "address-google", "at": [-111.86351, 41.68825], "km": 0.3, "src": "openaddresses-ut", "county": "Cache"}
+{"q": "968 W 1600 N, Harrisville", "cat": "address", "at": [-112.00239, 41.28748], "km": 0.3, "src": "openaddresses-ut", "county": "Weber"}
+{"q": "111 e broadway st salt lake city ut 84111", "cat": "address-typed", "at": [-111.88751, 40.76347], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "392 E 1700 N", "cat": "address-street-only", "at": [-111.96978, 41.28921], "km": 0.3, "src": "openaddresses-ut", "county": "Weber", "top": 5}
+{"q": "1057 W Rooftop Dr, Midvale, UT 84047, USA", "cat": "address-google", "at": [-111.92002, 40.61021], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "1926 S 2620 E Cir, St George", "cat": "address", "at": [-113.53088, 37.0756], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "339 e deer ridge dr midway ut 84049", "cat": "address-typed", "at": [-111.46535, 40.5301], "km": 0.3, "src": "openaddresses-ut", "county": "Wasatch"}
+{"q": "3393 S Edison St", "cat": "address-street-only", "at": [-111.88637, 40.6977], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake", "top": 5}
+{"q": "290 S 100 E, Vernal, UT 84078, USA", "cat": "address-google", "at": [-109.52687, 40.45146], "km": 0.3, "src": "openaddresses-ut", "county": "Uintah"}
+{"q": "127 E 650 S, St George City", "cat": "address", "at": [-113.5806, 37.09736], "km": 0.3, "src": "openaddresses-ut", "county": "Washington"}
+{"q": "2118 e terra linda dr holladay ut 84124", "cat": "address-typed", "at": [-111.83056, 40.6778], "km": 0.3, "src": "openaddresses-ut", "county": "Salt Lake"}
+{"q": "2143 E 6450 St S", "cat": "address-street-only", "at": [-111.9238, 41.1457], "km": 0.3, "src": "openaddresses-ut", "county": "Weber", "top": 5}

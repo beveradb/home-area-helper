@@ -1344,6 +1344,11 @@ commercial API). None is needed while our own timetables pass the accuracy gate.
   - Coverage is uneven inside a state: Illinois has sources for 74 of its 102 counties, and in
     Pennsylvania only 38 of 67 counties' points carry a town and ZIP code (Philadelphia's don't).
     Where there are no points, OpenStreetMap's addresses and the Census ranges answer, as before.
+  - Wisconsin's sources (and Pittsburgh's, Detroit's) write the town with its kind first, "CITY OF
+    MADISON", "Village of Shorewood Hills": over half of Wisconsin's points. The town is now read as
+    what follows (`address_points.nena_city`).
+  - Some sources put a unit in the street ("W Dickson St 201"): left as it is; such a street is a
+    row of its own beside the real one.
   - Several sources overlap with slightly different points for the same address (Florida: 24
     million points for about 10 million addresses): the index keeps one number per street.
 - **Held out:** two counties a state (two ZIP codes in a state with fewer than six usable
@@ -1364,7 +1369,10 @@ cache, all of the same day, when building US states.
 
 `www2.census.gov` answered some TIGER address-range downloads with a "Request Rejected" page (HTTP
 200) while four state builds ran at once; the page was cached as a `.zip` and the build failed on
-it. `sources.fetch` now refuses a `.zip` that isn't one, waits and asks again (five tries).
+it. `sources.fetch` now refuses a `.zip` that isn't one, waits and asks again (five tries). For one
+county's file (Haralson, Georgia, `tl_2025_13143_addrfeat.zip`) the cache in front of the server
+went on serving the rejection page for an hour; asked with a query it hadn't seen (`?again=1`) the
+file came at once, so that is how `fetch` asks again.
 
 ### OpenAddresses California sources (us-ca)
 

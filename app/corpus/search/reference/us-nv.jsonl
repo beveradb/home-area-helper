@@ -1,0 +1,424 @@
+{"q": "50 N Sierra St, Apt 602, Reno, NV 89501, USA", "cat": "address-google", "at": [-119.81388, 39.52517], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "277 Us 93 Hwy, Panaca", "cat": "address", "at": [-114.40813, 37.78655], "km": 0.3, "src": "openaddresses-nv", "county": "Lincoln"}
+{"q": "805 camino real dr sparks nv 89434", "cat": "address-typed", "at": [-119.73219, 39.53839], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "565 Sparks Blvd", "cat": "address-street-only", "at": [-119.71864, 39.53917], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "13410 Rim Rock Dr, Reno, NV 89521, USA", "cat": "address-google", "at": [-119.72462, 39.40044], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "6721 Fabric Dr, Sparks", "cat": "address", "at": [-119.66589, 39.61411], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "4300 neil rd reno nv 89502", "cat": "address-typed", "at": [-119.7789, 39.4852], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "145 Greenridge Dr", "cat": "address-street-only", "at": [-119.82462, 39.4964], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "2855 Phritzie Ln, Fallon, NV 89406, USA", "cat": "address-google", "at": [-118.81644, 39.4922], "km": 0.3, "src": "openaddresses-nv", "county": "Churchill"}
+{"q": "2426 Skyview Dr, Reno", "cat": "address", "at": [-119.8644, 39.53849], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1335 greg st sparks nv 89431", "cat": "address-typed", "at": [-119.76053, 39.52098], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "27 S Amanda Cir", "cat": "address-street-only", "at": [-119.72469, 39.63081], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "235 W Stillwater Ave, Fallon, NV 89406, USA", "cat": "address-google", "at": [-118.77962, 39.47113], "km": 0.3, "src": "openaddresses-nv", "county": "Churchill"}
+{"q": "2406 Khoury Ln, Elko", "cat": "address", "at": [-115.75212, 40.85636], "km": 0.3, "src": "openaddresses-nv", "county": "Elko"}
+{"q": "20890 rice rd mt wilson nv 89043", "cat": "address-typed", "at": [-114.43905, 38.24183], "km": 0.3, "src": "openaddresses-nv", "county": "Lincoln"}
+{"q": "2450 Oddie Blvd", "cat": "address-street-only", "at": [-119.77991, 39.54715], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "190 La Rue Ave, Reno, NV 89509, USA", "cat": "address-google", "at": [-119.81102, 39.51536], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "265 Washington St, Reno", "cat": "address", "at": [-119.82423, 39.5261], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1317 jones st reno nv 89503", "cat": "address-typed", "at": [-119.82945, 39.52193], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1136 Saffron Woods Way", "cat": "address-street-only", "at": [-119.70917, 39.66416], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "4500 Baker Ln, Apt 104, Reno, NV 89509, USA", "cat": "address-google", "at": [-119.79789, 39.4838], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1450 Castle Way, Reno", "cat": "address", "at": [-119.79555, 39.54311], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "6825 arthur ave ryndon nv 89801", "cat": "address-typed", "at": [-115.61286, 40.96947], "km": 0.3, "src": "openaddresses-nv", "county": "Elko"}
+{"q": "5000 Smithridge Dr", "cat": "address-street-only", "at": [-119.7889, 39.47834], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "70 Hawken Rd, Reno, NV 89519, USA", "cat": "address-google", "at": [-119.87878, 39.48692], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "872 Tanager St, Incline Village", "cat": "address", "at": [-119.9551, 39.24891], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1074 idaho st elko nv 89801", "cat": "address-typed", "at": [-115.75775, 40.83689], "km": 0.3, "src": "openaddresses-nv", "county": "Elko"}
+{"q": "1400 Avenue Of The Oaks", "cat": "address-street-only", "at": [-119.75967, 39.5367], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "630 Denslowe Dr, Apt A, Reno, NV 89512, USA", "cat": "address-google", "at": [-119.80608, 39.54399], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "24 Silver Springs Ct, Sparks", "cat": "address", "at": [-119.72181, 39.63875], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "9840 sea breeze ln reno nv 89521", "cat": "address-typed", "at": [-119.70901, 39.43618], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1970 Reed St", "cat": "address-street-only", "at": [-119.79449, 39.54764], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "948 Harold Dr, Apt 16, Incline Village, NV 89451, USA", "cat": "address-google", "at": [-119.945, 39.25364], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "2990 Rock Blvd, Sparks", "cat": "address", "at": [-119.76144, 39.55685], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "3032 lida ln sparks nv 89434", "cat": "address-typed", "at": [-119.71499, 39.55965], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "357 Court St", "cat": "address-street-only", "at": [-118.77204, 39.47424], "km": 0.3, "src": "openaddresses-nv", "county": "Churchill", "top": 5}
+{"q": "210 Booth St, Apt G, Reno, NV 89509, USA", "cat": "address-google", "at": [-119.82603, 39.51949], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "968 W Center St, Fallon", "cat": "address", "at": [-118.78937, 39.47353], "km": 0.3, "src": "openaddresses-nv", "county": "Churchill"}
+{"q": "1407 5th st sparks nv 89431", "cat": "address-typed", "at": [-119.75026, 39.54618], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "3601 Heron's Landing Dr", "cat": "address-street-only", "at": [-119.7399, 39.48304], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "5250 Rosehill Ct, Reno, NV 89502, USA", "cat": "address-google", "at": [-119.7316, 39.48581], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "325 Neilson Rd, Reno", "cat": "address", "at": [-119.75073, 39.35544], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "60 mayberry dr reno nv 89509", "cat": "address-typed", "at": [-119.8327, 39.51176], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "750 Arrowcreek Pkwy", "cat": "address-street-only", "at": [-119.75932, 39.4109], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "632 Moran St, Reno, NV 89502, USA", "cat": "address-google", "at": [-119.8011, 39.52105], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "975 Harvard Way, Reno", "cat": "address", "at": [-119.78594, 39.51508], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "3074 ten mile dr sparks nv 89436", "cat": "address-typed", "at": [-119.68465, 39.60518], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "148 Crimean St", "cat": "address-street-only", "at": [-119.79339, 39.52814], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "4650 Sierra Madre Dr, Apt 768, Reno, NV 89502, USA", "cat": "address-google", "at": [-119.7445, 39.48299], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1250 E Greg St, Sparks", "cat": "address", "at": [-119.72386, 39.52209], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "680 yukon st elko nv 89801", "cat": "address-typed", "at": [-115.75766, 40.82244], "km": 0.3, "src": "openaddresses-nv", "county": "Elko"}
+{"q": "5303 Louie Ln", "cat": "address-street-only", "at": [-119.76858, 39.47491], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "7900 N Virginia St, Apt 193, Reno, NV 89506, USA", "cat": "address-google", "at": [-119.84239, 39.60103], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "339 W 1st St, Reno", "cat": "address", "at": [-119.81796, 39.52484], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1365 bodega ct sparks nv 89436", "cat": "address-typed", "at": [-119.71766, 39.58811], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1111 Marsh Ave", "cat": "address-street-only", "at": [-119.82762, 39.5134], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "148 Lamoille Summer Home Loop, Apt 12, Elko County, NV 89828, USA", "cat": "address-google", "at": [-115.4096, 40.65254], "km": 0.3, "src": "openaddresses-nv", "county": "Elko"}
+{"q": "6040 Golden Triangle Way, Sparks", "cat": "address", "at": [-119.7081, 39.60263], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "4841 santa barbara ave sparks nv 89436", "cat": "address-typed", "at": [-119.71436, 39.57965], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "409 Autumn Breeze Cir", "cat": "address-street-only", "at": [-119.76244, 39.41919], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "2903 Pinewood Dr, Sparks, NV 89434, USA", "cat": "address-google", "at": [-119.72657, 39.56337], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "855 Hoge Rd, Reno", "cat": "address", "at": [-119.83971, 39.57417], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1217 freddie ct reno nv 89503", "cat": "address-typed", "at": [-119.85616, 39.53614], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "875 Calle Myriam", "cat": "address-street-only", "at": [-119.72995, 39.56945], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "10575 Malloy Springs Rd, Malloy Springs, NV 89043, USA", "cat": "address-google", "at": [-114.6293, 38.26425], "km": 0.3, "src": "openaddresses-nv", "county": "Lincoln"}
+{"q": "1225 Glenda Way, Reno", "cat": "address", "at": [-119.81038, 39.49278], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "4650 sierra madre dr reno nv 89502", "cat": "address-typed", "at": [-119.74694, 39.48334], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "231 McGoldrick Way", "cat": "address-street-only", "at": [-119.74611, 39.55339], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "1478 Tuscan Ct, Fallon, NV 89406, USA", "cat": "address-google", "at": [-118.80962, 39.4813], "km": 0.3, "src": "openaddresses-nv", "county": "Churchill"}
+{"q": "1855 Greenbrae Dr, Sparks", "cat": "address", "at": [-119.76808, 39.54707], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1400 golden park way fallon nv 89406", "cat": "address-typed", "at": [-118.77974, 39.49373], "km": 0.3, "src": "openaddresses-nv", "county": "Churchill"}
+{"q": "1825 Caughlin Creek Rd", "cat": "address-street-only", "at": [-119.86445, 39.49316], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "755 E Greg St, Apt 8, Sparks, NV 89431, USA", "cat": "address-google", "at": [-119.73246, 39.52041], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1588 Reno View Dr, Reno", "cat": "address", "at": [-119.85705, 39.52324], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "252 valhalla ridge rd sparks nv 89436", "cat": "address-typed", "at": [-119.73441, 39.61252], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1498 Hagar Rd", "cat": "address-street-only", "at": [-119.82186, 39.57663], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "1400 Avenue Of The Oaks, Apt 236, Sparks, NV 89431, USA", "cat": "address-google", "at": [-119.76016, 39.53535], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1205 Tarleton Way, Reno", "cat": "address", "at": [-119.94276, 39.52118], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1155 us 93 hwy panaca nv 89008", "cat": "address-typed", "at": [-114.42067, 37.77268], "km": 0.3, "src": "openaddresses-nv", "county": "Lincoln"}
+{"q": "11845 Fir Dr", "cat": "address-street-only", "at": [-119.84061, 39.68862], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "4675 N Virginia St, Reno, NV 89503, USA", "cat": "address-google", "at": [-119.82637, 39.56995], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "130 Spearhead Ct, Reno", "cat": "address", "at": [-119.81644, 39.59777], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1291 19th st sparks nv 89431", "cat": "address-typed", "at": [-119.76897, 39.54347], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "5273 Terrace Heights Ct", "cat": "address-street-only", "at": [-119.87054, 39.53072], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "5695 Dixie Ct, Sun Valley, NV 89433, USA", "cat": "address-google", "at": [-119.77437, 39.59925], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "4543 Mount Bachelor Dr, Sparks", "cat": "address", "at": [-119.71809, 39.57633], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "2718 wind feather trl reno nv 89511", "cat": "address-typed", "at": [-119.80536, 39.4091], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "817 Plumas St", "cat": "address-street-only", "at": [-119.81286, 39.51654], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "9350 Double R Blvd, Apt 3311, Reno, NV 89521, USA", "cat": "address-google", "at": [-119.75464, 39.45134], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1285 Marietta Way, Sparks", "cat": "address", "at": [-119.75436, 39.5227], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "6189 pennsylvania canyon rd elgin nv 89008", "cat": "address-typed", "at": [-114.53554, 37.35204], "km": 0.3, "src": "openaddresses-nv", "county": "Lincoln"}
+{"q": "700 E Peckham Ln", "cat": "address-street-only", "at": [-119.78714, 39.48486], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "15485 Toll Rd, Reno, NV 89521, USA", "cat": "address-google", "at": [-119.72307, 39.38203], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "7711 Sky Vista Pkwy, Reno", "cat": "address", "at": [-119.86229, 39.61608], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "4895 ciarra kennedy ln reno nv 89503", "cat": "address-typed", "at": [-119.82946, 39.57017], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1800 Sullivan Ln", "cat": "address-street-only", "at": [-119.76955, 39.54834], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "1895 W Huffaker Ln, Reno, NV 89511, USA", "cat": "address-google", "at": [-119.805, 39.45567], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1072 Ranch House Rd, Sparks", "cat": "address", "at": [-119.72596, 39.60807], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1425 hymer ave sparks nv 89431", "cat": "address-typed", "at": [-119.76084, 39.53014], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "8685 Bagpipe Cir", "cat": "address-street-only", "at": [-119.89974, 39.63337], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "825 Delucchi Ln, Apt 61, Reno, NV 89502, USA", "cat": "address-google", "at": [-119.77935, 39.4703], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "399 Regan Pl, Fallon", "cat": "address", "at": [-118.79761, 39.48042], "km": 0.3, "src": "openaddresses-nv", "county": "Churchill"}
+{"q": "7272 offenhauser dr reno nv 89511", "cat": "address-typed", "at": [-119.76763, 39.45873], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "2144 Idlewild Dr", "cat": "address-street-only", "at": [-119.83781, 39.51945], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "468 Mountain View St, Pioche, NV 89043, USA", "cat": "address-google", "at": [-114.45468, 37.95382], "km": 0.3, "src": "openaddresses-nv", "county": "Lincoln"}
+{"q": "3300 Skyline Blvd, Reno", "cat": "address", "at": [-119.83657, 39.4806], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "229 blakeland dr spring creek housing nv 89815", "cat": "address-typed", "at": [-115.60158, 40.73028], "km": 0.3, "src": "openaddresses-nv", "county": "Elko"}
+{"q": "2576 Sunny Slope Dr", "cat": "address-street-only", "at": [-119.71762, 39.55353], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "1848 Millpond Ct, Reno, NV 89523, USA", "cat": "address-google", "at": [-119.89521, 39.52891], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "742 Us 93 Hwy, Alamo", "cat": "address", "at": [-115.15804, 37.37487], "km": 0.3, "src": "openaddresses-nv", "county": "Lincoln"}
+{"q": "1663 london cir sparks nv 89431", "cat": "address-typed", "at": [-119.76465, 39.55142], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "4326 Roundstone Dr", "cat": "address-street-only", "at": [-119.72222, 39.57339], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "445 Gypsum Ln, Spring Crk Trlr Sec, NV 89815, USA", "cat": "address-google", "at": [-115.65891, 40.80036], "km": 0.3, "src": "openaddresses-nv", "county": "Elko"}
+{"q": "5051 N Virginia St, Reno", "cat": "address", "at": [-119.82983, 39.5728], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "8435 sopwith blvd reno nv 89506", "cat": "address-typed", "at": [-119.90481, 39.62815], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "665 Bullion Rd", "cat": "address-street-only", "at": [-115.76928, 40.81455], "km": 0.3, "src": "openaddresses-nv", "county": "Elko", "top": 5}
+{"q": "11403 Rocky Mountain St, Reno, NV 89506, USA", "cat": "address-google", "at": [-119.87941, 39.63141], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "583 Knotty Pine Dr, Incline Village", "cat": "address", "at": [-119.97823, 39.2554], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "9900 wilbur may pkwy reno nv 89521", "cat": "address-typed", "at": [-119.73643, 39.43659], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1400 Midnight Way", "cat": "address-street-only", "at": [-115.79441, 40.80999], "km": 0.3, "src": "openaddresses-nv", "county": "Elko", "top": 5}
+{"q": "710 Robinhood Dr, Apt 151, Reno, NV 89509, USA", "cat": "address-google", "at": [-119.80593, 39.49371], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "3300 Kauai Ct, Reno", "cat": "address", "at": [-119.80498, 39.49273], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "4954 cocoa ave reno nv 89506", "cat": "address-typed", "at": [-119.87471, 39.65669], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1530 Elmcrest Dr", "cat": "address-street-only", "at": [-119.83602, 39.53276], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "6823 Flower St, Reno, NV 89506, USA", "cat": "address-google", "at": [-119.88939, 39.62425], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "4500 Mira Loma Dr, Reno", "cat": "address", "at": [-119.74324, 39.48361], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "5601 osprey ct sun valley nv 89433", "cat": "address-typed", "at": [-119.75904, 39.59742], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "2230 Stowe Dr", "cat": "address-street-only", "at": [-119.77419, 39.39559], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "7730 Basin River Ct, Reno, NV 89523, USA", "cat": "address-google", "at": [-119.91687, 39.54243], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "11565 Desert Bloom Dr, Reno", "cat": "address", "at": [-119.87027, 39.6334], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "734 f st sparks nv 89431", "cat": "address-typed", "at": [-119.75253, 39.53898], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1850 Royal Crest Dr", "cat": "address-street-only", "at": [-115.81087, 40.83743], "km": 0.3, "src": "openaddresses-nv", "county": "Elko", "top": 5}
+{"q": "198 Country Club Dr, Apt 44, Incline Village, NV 89451, USA", "cat": "address-google", "at": [-119.93837, 39.24161], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "409 River Flow Ct, Reno", "cat": "address", "at": [-119.90659, 39.50465], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "900 north hills blvd reno nv 89506", "cat": "address-typed", "at": [-119.83491, 39.59961], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "2005 Long Meadow Dr", "cat": "address-street-only", "at": [-119.73118, 39.4453], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "300 Theobald Ln, Reno, NV 89521, USA", "cat": "address-google", "at": [-119.74774, 39.36179], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "15370 Sylvester Rd, Reno", "cat": "address", "at": [-119.72629, 39.38373], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "21310 fey rd reno nv 89521", "cat": "address-typed", "at": [-119.659, 39.35436], "km": 0.3, "src": "openaddresses-nv", "county": "Storey"}
+{"q": "2775 Shadow Dancer Trl", "cat": "address-street-only", "at": [-119.80468, 39.41221], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "3176 Winze Way, Reno, NV 89512, USA", "cat": "address-google", "at": [-119.82253, 39.56316], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "9267 Lone Wolf Cir, Reno", "cat": "address", "at": [-119.87027, 39.62437], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "3327 forest view ln reno nv 89511", "cat": "address-typed", "at": [-119.81505, 39.41857], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "8839 Wolf Moon Dr", "cat": "address-street-only", "at": [-119.86635, 39.61721], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "1782 Driftwood Dr, Sparks, NV 89431, USA", "cat": "address-google", "at": [-119.73425, 39.54865], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "536 Commercial St, Elko", "cat": "address", "at": [-115.76141, 40.832], "km": 0.3, "src": "openaddresses-nv", "county": "Elko"}
+{"q": "3240 schindler rd fallon nv 89406", "cat": "address-typed", "at": [-118.82346, 39.4322], "km": 0.3, "src": "openaddresses-nv", "county": "Churchill"}
+{"q": "185 Daisy Mae Ln", "cat": "address-street-only", "at": [-119.77686, 39.5948], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "280 Glen Way, Apt 9, Incline Village, NV 89451, USA", "cat": "address-google", "at": [-119.94226, 39.24623], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "795 Elkhorn Way, Fallon", "cat": "address", "at": [-118.77887, 39.48596], "km": 0.3, "src": "openaddresses-nv", "county": "Churchill"}
+{"q": "107 smithridge park reno nv 89502", "cat": "address-typed", "at": [-119.782, 39.48359], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "225 Cottonwood Dr", "cat": "address-street-only", "at": [-115.79008, 40.84347], "km": 0.3, "src": "openaddresses-nv", "county": "Elko", "top": 5}
+{"q": "2815 Monterey Dr, Reno, NV 89509, USA", "cat": "address-google", "at": [-119.82522, 39.49343], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1125 H St, Sparks", "cat": "address", "at": [-119.75757, 39.5412], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "65 w sky ranch blvd sparks nv 89441", "cat": "address-typed", "at": [-119.71052, 39.64507], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "13563 Mount Shasta St", "cat": "address-street-only", "at": [-119.87866, 39.6511], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "7565 Misty Springs Dr, Apt A, Sparks, NV 89436, USA", "cat": "address-google", "at": [-119.69805, 39.62706], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "120 Village Blvd, Incline Village", "cat": "address", "at": [-119.94811, 39.24245], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "103 westbrook ln reno nv 89506", "cat": "address-typed", "at": [-119.85614, 39.60762], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1085 Silver Fox Cir", "cat": "address-street-only", "at": [-119.99912, 39.52663], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "111 Memorial Dr, Apt 1067, Reno, NV 89506, USA", "cat": "address-google", "at": [-119.85041, 39.60817], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "5731 Indigo Dr, Osino", "cat": "address", "at": [-115.65566, 40.94382], "km": 0.3, "src": "openaddresses-nv", "county": "Elko"}
+{"q": "2930 salem pl reno nv 89509", "cat": "address-typed", "at": [-119.8109, 39.49598], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "4095 Bristlecone Ct", "cat": "address-street-only", "at": [-119.75753, 39.48533], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "505 Spring Valley Pl, Spring Crk Trlr Sec, NV 89815, USA", "cat": "address-google", "at": [-115.66894, 40.78523], "km": 0.3, "src": "openaddresses-nv", "county": "Elko"}
+{"q": "4607 Aircenter Cir, Reno", "cat": "address", "at": [-119.75814, 39.49092], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "400 e tolas pl fallon nv 89406", "cat": "address-typed", "at": [-118.77063, 39.46416], "km": 0.3, "src": "openaddresses-nv", "county": "Churchill"}
+{"q": "158 Magna Carta Ln", "cat": "address-street-only", "at": [-119.73974, 39.53744], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "2800 Lake Ridge Shores E, Reno, NV 89519, USA", "cat": "address-google", "at": [-119.82453, 39.47191], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "884 Northwood Blvd, Incline Village", "cat": "address", "at": [-119.95283, 39.25307], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "75 gazelle rd reno nv 89511", "cat": "address-typed", "at": [-119.7847, 39.4158], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "400 Kess Way", "cat": "address-street-only", "at": [-119.83181, 39.6415], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "695 Nectar St, Reno, NV 89506, USA", "cat": "address-google", "at": [-119.81525, 39.66525], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "5875 Alpha Ave, Reno", "cat": "address", "at": [-119.88434, 39.6606], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "2805 skyline blvd reno nv 89509", "cat": "address-typed", "at": [-119.83399, 39.48396], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "3326 Forest View Ln", "cat": "address-street-only", "at": [-119.81542, 39.4182], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "690 E Patriot Blvd, Apt 258, Reno, NV 89511, USA", "cat": "address-google", "at": [-119.77513, 39.45586], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "14108 Glowing Amber Ct, Reno", "cat": "address", "at": [-119.78629, 39.39111], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "4405 sheckler rd fallon nv 89406", "cat": "address-typed", "at": [-118.84566, 39.45681], "km": 0.3, "src": "openaddresses-nv", "county": "Churchill"}
+{"q": "4597 Chromium Ct", "cat": "address-street-only", "at": [-119.69232, 39.57705], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "1015 Marsh Ave, Reno, NV 89509, USA", "cat": "address-google", "at": [-119.82694, 39.51368], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "2340 Logan Way, Sparks", "cat": "address", "at": [-119.75389, 39.55245], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "623 tumbleweed cir incline village nv 89451", "cat": "address-typed", "at": [-119.98371, 39.26024], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "5999 Solias Rd", "cat": "address-street-only", "at": [-118.83761, 39.40261], "km": 0.3, "src": "openaddresses-nv", "county": "Churchill", "top": 5}
+{"q": "123 Juanita Dr, Apt 37, Incline Village, NV 89451, USA", "cat": "address-google", "at": [-119.95242, 39.24496], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "2987 Rustic Manor Cir, Reno", "cat": "address", "at": [-119.84129, 39.49569], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "3201 sterling ridge cir sparks nv 89431", "cat": "address-typed", "at": [-119.77787, 39.55759], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1836 Sawyer Way", "cat": "address-street-only", "at": [-115.75856, 40.85102], "km": 0.3, "src": "openaddresses-nv", "county": "Elko", "top": 5}
+{"q": "1940 Stardust St, Reno, NV 89503, USA", "cat": "address-google", "at": [-119.84243, 39.52757], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "4105 Garlan Ln, Reno", "cat": "address", "at": [-119.80172, 39.48536], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "307 quail covey ln sparks nv 89441", "cat": "address-typed", "at": [-119.69453, 39.67398], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "785 Peacepipe Loop", "cat": "address-street-only", "at": [-119.80498, 39.42037], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "4700 Sun Valley Blvd, Apt 228, Sun Valley, NV 89433, USA", "cat": "address-google", "at": [-119.78061, 39.57142], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1945 4th St, Sparks", "cat": "address", "at": [-119.74843, 39.55027], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1020 country ridge dr sparks nv 89434", "cat": "address-typed", "at": [-119.70319, 39.54404], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "3425 Western Way", "cat": "address-street-only", "at": [-115.81533, 40.84911], "km": 0.3, "src": "openaddresses-nv", "county": "Elko", "top": 5}
+{"q": "219 University Way, Apt 620, Reno, NV 89501, USA", "cat": "address-google", "at": [-119.81252, 39.52728], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "9755 Silver Sky Pkwy, Reno", "cat": "address", "at": [-119.87412, 39.63687], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1621 n virginia st reno nv 89503", "cat": "address-typed", "at": [-119.82072, 39.5454], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "4839 Lakeridge Ter W", "cat": "address-street-only", "at": [-119.81426, 39.47855], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "115 Kietzke Ln, Reno, NV 89502, USA", "cat": "address-google", "at": [-119.78978, 39.52894], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "2366 Napoli Dr, Sparks", "cat": "address", "at": [-119.70452, 39.55223], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "4800 kietzke ln reno nv 89502", "cat": "address-typed", "at": [-119.7887, 39.48218], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "5530 Crabtree Grove Ct", "cat": "address-street-only", "at": [-119.73098, 39.59102], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "1072 Ranch House Rd, Apt 1210, Sparks, NV 89436, USA", "cat": "address-google", "at": [-119.72601, 39.6077], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "451 N Broadway St, Fallon", "cat": "address", "at": [-118.77512, 39.48132], "km": 0.3, "src": "openaddresses-nv", "county": "Churchill"}
+{"q": "2445 rice rd fallon nv 89406", "cat": "address-typed", "at": [-118.80541, 39.48705], "km": 0.3, "src": "openaddresses-nv", "county": "Churchill"}
+{"q": "3416 Careggi Ct", "cat": "address-street-only", "at": [-119.68014, 39.55737], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "2286 Soar Dr, Sparks, NV 89441, USA", "cat": "address-google", "at": [-119.71949, 39.66771], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1291 Dawson Dr, Reno", "cat": "address", "at": [-119.89711, 39.52356], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "676 commercial st elko nv 89801", "cat": "address-typed", "at": [-115.7602, 40.83301], "km": 0.3, "src": "openaddresses-nv", "county": "Elko"}
+{"q": "4807 Jacmel Ct", "cat": "address-street-only", "at": [-119.65605, 39.62324], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "3400 Belterra Park Ln, Reno, NV 89512, USA", "cat": "address-google", "at": [-119.8193, 39.56456], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "2006 Prater Way, Sparks", "cat": "address", "at": [-119.77049, 39.53748], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "7576 evans bridge st sparks nv 89436", "cat": "address-typed", "at": [-119.70126, 39.62628], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "461 W 7th Ave", "cat": "address-street-only", "at": [-119.79572, 39.60156], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "3083 Tibbets Blvd, Apt 6, West Wendover, NV 89883, USA", "cat": "address-google", "at": [-114.10056, 40.72637], "km": 0.3, "src": "openaddresses-nv", "county": "Elko"}
+{"q": "3342 Dux Ave, Elko", "cat": "address", "at": [-115.79202, 40.84557], "km": 0.3, "src": "openaddresses-nv", "county": "Elko"}
+{"q": "917 croston springs dr sparks nv 89436", "cat": "address-typed", "at": [-119.72809, 39.60294], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "564 Abarr Dr", "cat": "address-street-only", "at": [-115.57025, 40.70826], "km": 0.3, "src": "openaddresses-nv", "county": "Elko", "top": 5}
+{"q": "5751 Crooked Stick Way, Sparks, NV 89436, USA", "cat": "address-google", "at": [-119.73038, 39.59601], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "2380 E 9th St, Reno", "cat": "address", "at": [-119.78508, 39.53872], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1604 shadow wood rd reno nv 89523", "cat": "address-typed", "at": [-119.89135, 39.52746], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "835 H St", "cat": "address-street-only", "at": [-119.7544, 39.54174], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "2485 Manzanita Ln, Reno, NV 89509, USA", "cat": "address-google", "at": [-119.83135, 39.48027], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "5070 Rampion Way, Sun Valley", "cat": "address", "at": [-119.77324, 39.57759], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "4456 kings peak cir sparks nv 89436", "cat": "address-typed", "at": [-119.7171, 39.57416], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1072 Ranch House Rd", "cat": "address-street-only", "at": [-119.72642, 39.60873], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "1000 Harvard Way, Apt 139, Reno, NV 89502, USA", "cat": "address-google", "at": [-119.78448, 39.5144], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "86 N B St, Virginia City", "cat": "address", "at": [-119.64989, 39.31215], "km": 0.3, "src": "openaddresses-nv", "county": "Storey"}
+{"q": "955 lyon ave elko nv 89801", "cat": "address-typed", "at": [-115.75261, 40.83214], "km": 0.3, "src": "openaddresses-nv", "county": "Elko"}
+{"q": "815 Kiley Pkwy", "cat": "address-street-only", "at": [-119.73165, 39.60201], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "900 Tahoe Blvd, Incline Village, NV 89451, USA", "cat": "address-google", "at": [-119.95221, 39.25008], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "9657 Dills Rd, Atlanta Farms", "cat": "address", "at": [-114.60808, 38.35558], "km": 0.3, "src": "openaddresses-nv", "county": "Lincoln"}
+{"q": "555 lantern ct incline village nv 89451", "cat": "address-typed", "at": [-119.98311, 39.25582], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "213 Cottonwood Dr", "cat": "address-street-only", "at": [-115.78944, 40.84309], "km": 0.3, "src": "openaddresses-nv", "county": "Elko", "top": 5}
+{"q": "2445 Tamarisk Dr, Reno, NV 89502, USA", "cat": "address-google", "at": [-119.71793, 39.49664], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "608 Tyner Way, Incline Village", "cat": "address", "at": [-119.97687, 39.25704], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1839 gold st west wendover nv 89883", "cat": "address-typed", "at": [-114.0778, 40.73462], "km": 0.3, "src": "openaddresses-nv", "county": "Elko"}
+{"q": "2665 Relevant Ct", "cat": "address-street-only", "at": [-119.71639, 39.43631], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "2922 Tierra Verde W, Reno, NV 89512, USA", "cat": "address-google", "at": [-119.79598, 39.55705], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "7755 Tierra Del Sol Pkwy, Sparks", "cat": "address", "at": [-119.71652, 39.62875], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "16 saint lawrence ave reno nv 89501", "cat": "address-typed", "at": [-119.80955, 39.51812], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "215 Bartmess Blvd", "cat": "address-street-only", "at": [-119.72076, 39.63754], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "11165 Veterans Pkwy, Apt 3037, Reno, NV 89521, USA", "cat": "address-google", "at": [-119.73495, 39.41066], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "439 Beau Ct, Sparks", "cat": "address", "at": [-119.7317, 39.64781], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "6045 diplomat dr reno nv 89523", "cat": "address-typed", "at": [-119.88362, 39.52134], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "770 Aspen Trl", "cat": "address-street-only", "at": [-119.8828, 39.49938], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "1705 Manchester Cir, Fallon, NV 89406, USA", "cat": "address-google", "at": [-118.79416, 39.46697], "km": 0.3, "src": "openaddresses-nv", "county": "Churchill"}
+{"q": "2325 Clear Acre Ln, Reno", "cat": "address", "at": [-119.79179, 39.55395], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "2980 comstock dr reno nv 89512", "cat": "address-typed", "at": [-119.81866, 39.5538], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "5078 Reno Hwy", "cat": "address-street-only", "at": [-118.85886, 39.48625], "km": 0.3, "src": "openaddresses-nv", "county": "Churchill", "top": 5}
+{"q": "737 6th St, Sparks, NV 89431, USA", "cat": "address-google", "at": [-119.7507, 39.54051], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "3485 Mario Rd, Reno", "cat": "address", "at": [-119.93737, 39.50468], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1577 palisade dr reno nv 89509", "cat": "address-typed", "at": [-119.83217, 39.50834], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "7554 Fallen Grove Ln", "cat": "address-street-only", "at": [-119.70375, 39.62639], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "1380 Greg St, Apt 215, Sparks, NV 89431, USA", "cat": "address-google", "at": [-119.76073, 39.5242], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1851 Steamboat Pkwy, Reno", "cat": "address", "at": [-119.7313, 39.42414], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "5315 kietzke ln reno nv 89511", "cat": "address-typed", "at": [-119.79455, 39.47109], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "607 Fallon Station Rd", "cat": "address-street-only", "at": [-119.84744, 39.64131], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "2371 Lousetown Rd, Reno, NV 89521, USA", "cat": "address-google", "at": [-119.63383, 39.38603], "km": 0.3, "src": "openaddresses-nv", "county": "Storey"}
+{"q": "780 Devon Dr, Reno", "cat": "address", "at": [-119.84517, 39.59322], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "750 e stillwater ave fallon nv 89406", "cat": "address-typed", "at": [-118.76929, 39.46834], "km": 0.3, "src": "openaddresses-nv", "county": "Churchill"}
+{"q": "140 Court St", "cat": "address-street-only", "at": [-119.81417, 39.52284], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "1255 Bench Rd, Fallon, NV 89406, USA", "cat": "address-google", "at": [-118.98711, 39.51448], "km": 0.3, "src": "openaddresses-nv", "county": "Churchill"}
+{"q": "7877 Anchor Point Dr, Reno", "cat": "address", "at": [-119.90959, 39.633], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "9750 s legacy ct reno nv 89521", "cat": "address-typed", "at": [-119.74129, 39.44117], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "209 Robin Dr", "cat": "address-street-only", "at": [-119.95822, 39.24758], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "1635 Linda Way, Sparks, NV 89431, USA", "cat": "address-google", "at": [-119.74831, 39.51994], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1275 Wesley Dr, Reno", "cat": "address", "at": [-119.83392, 39.53725], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "4020 kietzke ln reno nv 89502", "cat": "address-typed", "at": [-119.78833, 39.48606], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "6518 Enlightenment Dr", "cat": "address-street-only", "at": [-119.89212, 39.52573], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "111 Memorial Dr, Apt 1027, Reno, NV 89506, USA", "cat": "address-google", "at": [-119.85079, 39.60956], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "2525 Deer Valley Dr, Reno", "cat": "address", "at": [-119.78099, 39.3945], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "4567 goodwin rd sparks nv 89436", "cat": "address-typed", "at": [-119.7044, 39.57431], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "3495 Balboa Dr", "cat": "address-street-only", "at": [-119.85562, 39.54478], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "659 Elm St, Elko, NV 89801, USA", "cat": "address-google", "at": [-115.76926, 40.83894], "km": 0.3, "src": "openaddresses-nv", "county": "Elko"}
+{"q": "1879 Merchant St, Sparks", "cat": "address", "at": [-119.76878, 39.54414], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "485 gonowabie rd crystal bay nv 89402", "cat": "address-typed", "at": [-120.00007, 39.24043], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "493 W Patrician Dr", "cat": "address-street-only", "at": [-119.84306, 39.644], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "9756 Ripple Way, Reno, NV 89521, USA", "cat": "address-google", "at": [-119.75001, 39.43747], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1412 Kinglet Dr, Sparks", "cat": "address", "at": [-119.71823, 39.66137], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "29 brookshire dr reno nv 89506", "cat": "address-typed", "at": [-119.83992, 39.59443], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "2910 Slater Ave", "cat": "address-street-only", "at": [-119.85096, 39.53578], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "235 Chism St, Reno, NV 89503, USA", "cat": "address-google", "at": [-119.83009, 39.5242], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "151 Bellevue Rd, Carson City", "cat": "address", "at": [-119.82417, 39.2467], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "566 tioga pass ct sparks nv 89436", "cat": "address-typed", "at": [-119.73337, 39.59826], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "210 Middle Fork Pl", "cat": "address-street-only", "at": [-119.77544, 39.61422], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "2020 Red Dr, Apt 206, Reno, NV 89502, USA", "cat": "address-google", "at": [-119.79951, 39.50373], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "645 Denslowe Dr, Reno", "cat": "address", "at": [-119.8057, 39.54444], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "2445 hayden ln fallon nv 89406", "cat": "address-typed", "at": [-118.81104, 39.45387], "km": 0.3, "src": "openaddresses-nv", "county": "Churchill"}
+{"q": "656 1st St", "cat": "address-street-only", "at": [-114.9672, 41.10519], "km": 0.3, "src": "openaddresses-nv", "county": "Elko", "top": 5}
+{"q": "1100 Berrum Ln, Apt 3, Reno, NV 89509, USA", "cat": "address-google", "at": [-119.81014, 39.49333], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "11558 Anthem Dr, Sparks", "cat": "address", "at": [-119.70119, 39.68634], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "605 boxington way sparks nv 89434", "cat": "address-typed", "at": [-119.71434, 39.53998], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "632 Tarn Way", "cat": "address-street-only", "at": [-119.83357, 39.55984], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "1395 Argonaught Way, Reno, NV 89506, USA", "cat": "address-google", "at": [-119.81897, 39.73916], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "4340 Slide Mountain Cir, Reno", "cat": "address", "at": [-119.80676, 39.43376], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1385 dartmouth dr reno nv 89509", "cat": "address-typed", "at": [-119.81931, 39.50602], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "455 F St", "cat": "address-street-only", "at": [-119.74899, 39.53867], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "1530 Taos Ln, Reno, NV 89511, USA", "cat": "address-google", "at": [-119.78597, 39.3973], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "9140 Rising Sun Dr, Reno", "cat": "address", "at": [-119.87365, 39.62413], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "238 2nd st wells nv 89835", "cat": "address-typed", "at": [-114.97133, 41.10984], "km": 0.3, "src": "openaddresses-nv", "county": "Elko"}
+{"q": "2244 Greenbrae Dr", "cat": "address-street-only", "at": [-119.77209, 39.548], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "228 Lucky Ln, Reno, NV 89502, USA", "cat": "address-google", "at": [-119.7592, 39.48315], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "238 W Liberty St, Reno", "cat": "address", "at": [-119.81457, 39.5208], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "650 beckwourth dr reno nv 89506", "cat": "address-typed", "at": [-119.82152, 39.59925], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "7634 Badelona Ct", "cat": "address-street-only", "at": [-119.67836, 39.62463], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "205 W Moana Ln, Reno, NV 89509, USA", "cat": "address-google", "at": [-119.79926, 39.49147], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "101 Hollywood Way, Pioche", "cat": "address", "at": [-114.44861, 37.93985], "km": 0.3, "src": "openaddresses-nv", "county": "Lincoln"}
+{"q": "825 e patriot blvd reno nv 89511", "cat": "address-typed", "at": [-119.77788, 39.45736], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1360 Nannette Cir", "cat": "address-street-only", "at": [-119.7792, 39.49045], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "203 Avenue De La Demerald, Sparks, NV 89434, USA", "cat": "address-google", "at": [-119.64293, 39.51159], "km": 0.3, "src": "openaddresses-nv", "county": "Storey"}
+{"q": "955 Avenue Of The Oaks, Sparks", "cat": "address", "at": [-119.75496, 39.53568], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "198 country club dr incline village nv 89451", "cat": "address-typed", "at": [-119.93825, 39.24019], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "150 Crimean St", "cat": "address-street-only", "at": [-119.79339, 39.5281], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "455 Camden Aly, Reno, NV 89502, USA", "cat": "address-google", "at": [-119.8008, 39.51347], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "2950 Frehner Ranch Rd, Dry Valley", "cat": "address", "at": [-114.30622, 37.89342], "km": 0.3, "src": "openaddresses-nv", "county": "Lincoln"}
+{"q": "9224 maplehurst trl reno nv 89523", "cat": "address-typed", "at": [-119.94399, 39.51476], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "3305 Marthiam Ave", "cat": "address-street-only", "at": [-119.84097, 39.49173], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "3333 Saratoga Ct, Sparks, NV 89431, USA", "cat": "address-google", "at": [-119.75524, 39.56049], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "8475 Chalk Ridge Ct, Reno", "cat": "address", "at": [-119.9312, 39.54306], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1875 fife dr reno nv 89512", "cat": "address-typed", "at": [-119.79372, 39.54753], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "328 Martin Ln", "cat": "address-street-only", "at": [-119.55786, 39.31252], "km": 0.3, "src": "openaddresses-nv", "county": "Storey", "top": 5}
+{"q": "312 Blakeland Dr, Spring Creek Housing, NV 89815, USA", "cat": "address-google", "at": [-115.59413, 40.73185], "km": 0.3, "src": "openaddresses-nv", "county": "Elko"}
+{"q": "622 Victorian Ave, Sparks", "cat": "address", "at": [-119.75119, 39.53532], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "315 neilson rd reno nv 89521", "cat": "address-typed", "at": [-119.74854, 39.35507], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "6900 Sharlands Ave", "cat": "address-street-only", "at": [-119.89945, 39.51688], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "2760 S Virginia St, Apt 22, Reno, NV 89502, USA", "cat": "address-google", "at": [-119.79681, 39.49797], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "750 4th St, Sparks", "cat": "address", "at": [-119.74739, 39.54078], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "430 aswan st sparks nv 89441", "cat": "address-typed", "at": [-119.71028, 39.6511], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1105 Mayflower Dr", "cat": "address-street-only", "at": [-119.85404, 39.50962], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "10410 Chantilly Way, Reno, NV 89521, USA", "cat": "address-google", "at": [-119.7401, 39.43005], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "2 Lucky Ln, Reno", "cat": "address", "at": [-119.76004, 39.48222], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "9050 double r blvd reno nv 89511", "cat": "address-typed", "at": [-119.75764, 39.45565], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "545 Lyyski St", "cat": "address-street-only", "at": [-119.74183, 39.53937], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "1075 Oak St, Apt 4, Reno, NV 89503, USA", "cat": "address-google", "at": [-119.81947, 39.53764], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "2139 Albatross Way, Sparks", "cat": "address", "at": [-119.72482, 39.66185], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1350 kirman ave reno nv 89502", "cat": "address-typed", "at": [-119.79795, 39.51223], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "9000 Blue Pinion Dr", "cat": "address-street-only", "at": [-119.94546, 39.53684], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "1800 Dant Blvd, Reno, NV 89509, USA", "cat": "address-google", "at": [-119.8268, 39.49148], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "10555 Chesapeake Dr, Reno", "cat": "address", "at": [-119.82292, 39.65881], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1580 orchard park trl reno nv 89523", "cat": "address-typed", "at": [-119.94626, 39.52473], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "3075 Parkland Dr", "cat": "address-street-only", "at": [-119.71721, 39.55946], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "67 Franks Ln, Sun Valley, NV 89433, USA", "cat": "address-google", "at": [-119.77781, 39.5754], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "12205 Jeppson Ln, Reno", "cat": "address", "at": [-119.76131, 39.4221], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "2755 indiana ave last chance nv 89801", "cat": "address-typed", "at": [-115.71444, 40.85242], "km": 0.3, "src": "openaddresses-nv", "county": "Elko"}
+{"q": "150 Glen Brier Dr", "cat": "address-street-only", "at": [-115.60721, 40.74156], "km": 0.3, "src": "openaddresses-nv", "county": "Elko", "top": 5}
+{"q": "2450 Valley Rd, Apt 625, Reno, NV 89512, USA", "cat": "address-google", "at": [-119.80705, 39.55156], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "160 Sinclair St, Reno", "cat": "address", "at": [-119.80895, 39.52426], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "163 metropolis rd wells nv 89835", "cat": "address-typed", "at": [-114.96666, 41.11686], "km": 0.3, "src": "openaddresses-nv", "county": "Elko"}
+{"q": "3522 Willow Hills Cir", "cat": "address-street-only", "at": [-119.79023, 39.55171], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "168 S D St, Virginia City, NV 89440, USA", "cat": "address-google", "at": [-119.6499, 39.30833], "km": 0.3, "src": "openaddresses-nv", "county": "Storey"}
+{"q": "105 Deer Mountain Rd, Reno", "cat": "address", "at": [-119.95723, 39.5095], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "345 abies rd reno nv 89511", "cat": "address-typed", "at": [-119.84457, 39.34779], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "3800 Kietzke Ln", "cat": "address-street-only", "at": [-119.787, 39.4879], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "4945 Pradera St, Sparks, NV 89436, USA", "cat": "address-google", "at": [-119.72648, 39.58298], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "5813 Crooked Stick Way, Sparks", "cat": "address", "at": [-119.72895, 39.59632], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "105 shadycrest dr verdi nv 89439", "cat": "address-typed", "at": [-119.9711, 39.52146], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "520 Madeline Jane Ln", "cat": "address-street-only", "at": [-119.83048, 39.56751], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "7540 Jonquil Ct, Reno, NV 89506, USA", "cat": "address-google", "at": [-119.82163, 39.59594], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "4715 Solias Rd, Fallon", "cat": "address", "at": [-118.83718, 39.41967], "km": 0.3, "src": "openaddresses-nv", "county": "Churchill"}
+{"q": "3240 delna dr sparks nv 89431", "cat": "address-typed", "at": [-119.73959, 39.55933], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "3334 Poco Rey Ct", "cat": "address-street-only", "at": [-119.67834, 39.6108], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "5811 Desert Bell Way, Sparks, NV 89436, USA", "cat": "address-google", "at": [-119.66639, 39.59804], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "5181 Orinda Dr, Sparks", "cat": "address", "at": [-119.70937, 39.58476], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "4910 reno hwy fallon nv 89406", "cat": "address-typed", "at": [-118.85588, 39.48689], "km": 0.3, "src": "openaddresses-nv", "county": "Churchill"}
+{"q": "1020 Roberts St", "cat": "address-street-only", "at": [-119.79495, 39.51991], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "1030 Gentry Way, Apt 8, Reno, NV 89502, USA", "cat": "address-google", "at": [-119.78369, 39.49403], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "600 University Way, Reno", "cat": "address", "at": [-119.8133, 39.53341], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "688 johnson ranch rd elko county nv 89830", "cat": "address-typed", "at": [-114.51402, 40.96791], "km": 0.3, "src": "openaddresses-nv", "county": "Elko"}
+{"q": "1933 Phaethon Ln", "cat": "address-street-only", "at": [-119.72841, 39.43608], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "9870 Shadowless Trl, Reno, NV 89521, USA", "cat": "address-google", "at": [-119.72122, 39.4348], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "260 Grandmaster Cir, Sun Valley", "cat": "address", "at": [-119.78796, 39.59527], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "5322 desertstone ct sparks nv 89436", "cat": "address-typed", "at": [-119.69329, 39.58791], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "230 Bear St", "cat": "address-street-only", "at": [-115.43125, 41.87508], "km": 0.3, "src": "openaddresses-nv", "county": "Elko", "top": 5}
+{"q": "7734 Enclave Key Rd, Reno, NV 89506, USA", "cat": "address-google", "at": [-119.85957, 39.6196], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1609 Plumas St, Reno", "cat": "address", "at": [-119.81283, 39.50805], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "820 oriole way incline village nv 89451", "cat": "address-typed", "at": [-119.95852, 39.24949], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "7279 Silver King Dr", "cat": "address-street-only", "at": [-119.68313, 39.62005], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "9731 Woodhollow Dr, Reno, NV 89521, USA", "cat": "address-google", "at": [-119.73541, 39.44175], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "3548 Niblick Dr, Sparks", "cat": "address", "at": [-119.77319, 39.5627], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "770 stoker ave reno nv 89503", "cat": "address-typed", "at": [-119.83778, 39.53195], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "607 Dorothy Ct", "cat": "address-street-only", "at": [-119.97213, 39.26558], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "487 E Emerson Way, Sparks, NV 89431, USA", "cat": "address-google", "at": [-119.73564, 39.55727], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "9755 Silver Sky Pkwy, Reno", "cat": "address", "at": [-119.87169, 39.63899], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "808 brinkby ave reno nv 89509", "cat": "address-typed", "at": [-119.80623, 39.49716], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "5391 Coit Dr", "cat": "address-street-only", "at": [-119.87295, 39.5408], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "598 Needles Ct, Reno, NV 89521, USA", "cat": "address-google", "at": [-119.73061, 39.40324], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "550 Colby Ln, Reno", "cat": "address", "at": [-119.8416, 39.59296], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "3300 kauai ct reno nv 89509", "cat": "address-typed", "at": [-119.80455, 39.4932], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "3555 Airway Dr", "cat": "address-street-only", "at": [-119.76987, 39.46979], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "14580 Rim Rock Dr, Reno, NV 89521, USA", "cat": "address-google", "at": [-119.71684, 39.39536], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "661 University Way, Reno", "cat": "address", "at": [-119.81445, 39.5332], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "9350 double r blvd reno nv 89521", "cat": "address-typed", "at": [-119.75559, 39.45044], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "14255 Black Eagle Ct", "cat": "address-street-only", "at": [-119.79989, 39.39728], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "7265 Souverain Ln, Reno, NV 89506, USA", "cat": "address-google", "at": [-119.83489, 39.61059], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "777 W 5th St, Reno", "cat": "address", "at": [-119.8258, 39.52965], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "2175 stanhope ln reno nv 89502", "cat": "address-typed", "at": [-119.75027, 39.49951], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "3295 S Virginia St", "cat": "address-street-only", "at": [-119.80072, 39.49311], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "266 7th St, Wells, NV 89835, USA", "cat": "address-google", "at": [-114.96574, 41.11339], "km": 0.3, "src": "openaddresses-nv", "county": "Elko"}
+{"q": "1570 Vivian Ln, Incline Village", "cat": "address", "at": [-119.9361, 39.23529], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "7181 mount nimba st sparks nv 89436", "cat": "address-typed", "at": [-119.74186, 39.6201], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1399 Satellite Dr", "cat": "address-street-only", "at": [-119.71761, 39.56744], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "207 Hillcrest Dr, Apt 1, Reno, NV 89509, USA", "cat": "address-google", "at": [-119.80658, 39.50496], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "834 Four Mile Trl, Hamilton Stage", "cat": "address", "at": [-115.79015, 40.79878], "km": 0.3, "src": "openaddresses-nv", "county": "Elko"}
+{"q": "408 s rock blvd sparks nv 89431", "cat": "address-typed", "at": [-119.76566, 39.53029], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "8828 Dane Grove Dr", "cat": "address-street-only", "at": [-119.84747, 39.62697], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "3745 Serenghetti Dr, Sparks, NV 89436, USA", "cat": "address-google", "at": [-119.67528, 39.62107], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "4575 Ridgetop Ct, Sparks", "cat": "address", "at": [-119.70113, 39.57539], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "531 lander st reno nv 89509", "cat": "address-typed", "at": [-119.81619, 39.51952], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "653 Pine Meadows Dr", "cat": "address-street-only", "at": [-119.73683, 39.53922], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "4837 Lakeridge Ter W, Reno, NV 89509, USA", "cat": "address-google", "at": [-119.8143, 39.47899], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "8161 Monterey Shores Dr, Reno", "cat": "address", "at": [-119.91217, 39.6296], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "4210 pinto dr reno nv 89519", "cat": "address-typed", "at": [-119.87074, 39.50233], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "3810 N Westpoint Dr", "cat": "address-street-only", "at": [-119.86027, 39.48954], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "6020 Red Stable Rd, Sparks, NV 89436, USA", "cat": "address-google", "at": [-119.72007, 39.60097], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "3517 Willow Hills Cir, Reno", "cat": "address", "at": [-119.79036, 39.55195], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "1115 altdorf ter incline village nv 89451", "cat": "address-typed", "at": [-119.92918, 39.24535], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "5196UTIL1 Summit Ridge Dr", "cat": "address-street-only", "at": [-119.8652, 39.51993], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}
+{"q": "1632 Calusa Ln, Reno, NV 89523, USA", "cat": "address-google", "at": [-119.89942, 39.52817], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "4050 Baker Ln, Reno", "cat": "address", "at": [-119.79843, 39.4859], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "2397 cuzco dr sparks nv 89436", "cat": "address-typed", "at": [-119.69705, 39.59073], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe"}
+{"q": "9250 Fleetwood Dr", "cat": "address-street-only", "at": [-119.84071, 39.64004], "km": 0.3, "src": "openaddresses-nv", "county": "Washoe", "top": 5}

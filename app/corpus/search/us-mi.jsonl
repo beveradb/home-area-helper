@@ -298,67 +298,67 @@
 {"q": "4437 W Angling Rd, Ludington", "cat": "address", "at": [-86.39138, 44.04411], "km": 0.3, "src": "openaddresses-mi", "county": "Mason"}
 {"q": "702 w ludington ave ludington mi 49431", "cat": "address-typed", "at": [-86.45663, 43.95584], "km": 0.3, "src": "openaddresses-mi", "county": "Mason"}
 {"q": "1325 W Harold St", "cat": "address-street-only", "at": [-86.31245, 43.95774], "km": 0.3, "src": "openaddresses-mi", "county": "Mason", "top": 5}
-{"q": "2335 2335 Markle Pl, City Of Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.91249, 43.42464], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "3 3 Kingsley Ct, City Of Frankenmuth", "cat": "address", "at": [-83.71172, 43.3338], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "457 457 s 20th st city of saginaw mi 48601", "cat": "address-typed", "at": [-83.91059, 43.42569], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "2335 2335 Markle Pl, Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.91249, 43.42464], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "3 3 Kingsley Ct, Frankenmuth", "cat": "address", "at": [-83.71172, 43.3338], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "457 457 s 20th st saginaw mi 48601", "cat": "address-typed", "at": [-83.91059, 43.42569], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "321 321 S 17th St", "cat": "address-street-only", "at": [-83.91393, 43.42845], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "8100 8100 King Rd, Frankenmuth Township, MI 48601, USA", "cat": "address-google", "at": [-83.79791, 43.37751], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "3905 3905 S Hemlock Rd, Fremont Township", "cat": "address", "at": [-84.22526, 43.36485], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "7055 7055 bell rd bridgeport charter township mi 48415", "cat": "address-typed", "at": [-83.8939, 43.32131], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "13675 13675 S Gera Rd", "cat": "address-street-only", "at": [-83.73389, 43.22596], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "6000 6000 Ditch Rd, Maple Grove Township, MI 48616, USA", "cat": "address-google", "at": [-84.04005, 43.14908], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "635 635 Athens St, City Of Saginaw", "cat": "address", "at": [-83.91345, 43.43849], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "635 635 Athens St, Saginaw", "cat": "address", "at": [-83.91345, 43.43849], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "8700 8700 carter rd tittabawassee township mi 48623", "cat": "address-typed", "at": [-84.1285, 43.53477], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "3696 3696 Dale Rd", "cat": "address-street-only", "at": [-83.98921, 43.44751], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "427 427 S Melze St, Village Of Merrill, MI 48637, USA", "cat": "address-google", "at": [-84.32865, 43.40681], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "3466 3466 Mackinaw St, City Of Saginaw", "cat": "address", "at": [-83.99142, 43.43538], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "415 415 e franconian dr city of frankenmuth mi 48734", "cat": "address-typed", "at": [-83.7519, 43.33742], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "427 427 S Melze St, Merrill, MI 48637, USA", "cat": "address-google", "at": [-84.32865, 43.40681], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "3466 3466 Mackinaw St, Saginaw", "cat": "address", "at": [-83.99142, 43.43538], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "415 415 e franconian dr frankenmuth mi 48734", "cat": "address-typed", "at": [-83.7519, 43.33742], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "11700 11700 S Fenmore Rd", "cat": "address-street-only", "at": [-84.34853, 43.24814], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "4758 4758 Eva St, Buena Vista Charter Township, MI 48601, USA", "cat": "address-google", "at": [-83.89468, 43.39359], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "1037 1037 N 8th St, City Of Saginaw", "cat": "address", "at": [-83.92504, 43.44345], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "1037 1037 N 8th St, Saginaw", "cat": "address", "at": [-83.92504, 43.44345], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "15145 15145 corunna rd chesaning township mi 48616", "cat": "address-typed", "at": [-84.10981, 43.19932], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "421 421 S Chapman St", "cat": "address-street-only", "at": [-84.1176, 43.18193], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "1190 1190 Barbeau Dr, Saginaw Charter Township, MI 48638, USA", "cat": "address-google", "at": [-84.0286, 43.42522], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "802 802 W Belle Ave, Village Of St. Charles", "cat": "address", "at": [-84.14774, 43.29199], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "802 802 W Belle Ave, St. Charles", "cat": "address", "at": [-84.14774, 43.29199], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "4541 4541 cadillac pl carrollton township mi 48604", "cat": "address-typed", "at": [-83.94195, 43.4731], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "2715 2715 Hemmeter Rd", "cat": "address-street-only", "at": [-84.00553, 43.44713], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "13477 13477 Ferden Rd, Brady Township, MI 48649, USA", "cat": "address-google", "at": [-84.17803, 43.15728], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "451 451 S 4th Ave, City Of Saginaw", "cat": "address", "at": [-83.92767, 43.42541], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "3321 3321 patricia pl city of saginaw mi 48602", "cat": "address-typed", "at": [-83.98795, 43.44278], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "451 451 S 4th Ave, Saginaw", "cat": "address", "at": [-83.92767, 43.42541], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "3321 3321 patricia pl saginaw mi 48602", "cat": "address-typed", "at": [-83.98795, 43.44278], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "4569 4569 Baylor Ct", "cat": "address-street-only", "at": [-83.94813, 43.47346], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "2632 2632 Needham St, City Of Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.90899, 43.44555], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "2632 2632 Needham St, Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.90899, 43.44555], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "4771 4771 N Graham Rd, Thomas Township", "cat": "address", "at": [-84.1321, 43.4785], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "3150 3150 hallmark ct saginaw charter township mi 48603", "cat": "address-typed", "at": [-83.9823, 43.45194], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "3421 3421 Grant St", "cat": "address-street-only", "at": [-83.95922, 43.3926], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "1034 1034 Woodbine Dr, Thomas Township, MI 48609, USA", "cat": "address-google", "at": [-84.05908, 43.40823], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "1918 1918 Benjamin St, City Of Saginaw", "cat": "address", "at": [-83.95575, 43.43469], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "1918 1918 Benjamin St, Saginaw", "cat": "address", "at": [-83.95575, 43.43469], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "11860 11860 geddes rd thomas township mi 48609", "cat": "address-typed", "at": [-84.14785, 43.43135], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "5453 5453 E Townline Rd", "cat": "address-street-only", "at": [-83.84564, 43.30766], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "4195 4195 Vera St, Saginaw Charter Township, MI 48603, USA", "cat": "address-google", "at": [-83.99884, 43.43752], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "5864 5864 McGrandy Rd, Bridgeport Charter Township", "cat": "address", "at": [-83.83918, 43.35717], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "10473 10473 s gera rd birch run township mi 48415", "cat": "address-typed", "at": [-83.73529, 43.27191], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "17745 17745 Gratiot Rd", "cat": "address-street-only", "at": [-84.26391, 43.41249], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "1723 1723 Mackinaw St, City Of Saginaw, MI 48602, USA", "cat": "address-google", "at": [-83.97879, 43.42193], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "1723 1723 Mackinaw St, Saginaw, MI 48602, USA", "cat": "address-google", "at": [-83.97879, 43.42193], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "7340 7340 Flint St, Frankenmuth Township", "cat": "address", "at": [-83.7531, 43.3183], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "3380 3380 williamson rd bridgeport charter township mi 48601", "cat": "address-typed", "at": [-83.90741, 43.37301], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "305 305 E Water St", "cat": "address-street-only", "at": [-84.13946, 43.29931], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "7721 7721 Hospital Rd, Tittabawassee Township, MI 48623, USA", "cat": "address-google", "at": [-84.05196, 43.51955], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "1 1 Tuscola St, City Of Saginaw", "cat": "address", "at": [-83.94008, 43.43463], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "1 1 Tuscola St, Saginaw", "cat": "address", "at": [-83.94008, 43.43463], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "3500 3500 taylor ave carrollton township mi 48604", "cat": "address-typed", "at": [-83.93367, 43.46377], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "14210 14210 W Burt Rd", "cat": "address-street-only", "at": [-84.19374, 43.23177], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "1715 1715 Cooper Ave, City Of Saginaw, MI 48602, USA", "cat": "address-google", "at": [-83.96369, 43.43015], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "94 94 W Genesee Ave, City Of Saginaw", "cat": "address", "at": [-83.94244, 43.43422], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "1715 1715 Cooper Ave, Saginaw, MI 48602, USA", "cat": "address-google", "at": [-83.96369, 43.43015], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "94 94 W Genesee Ave, Saginaw", "cat": "address", "at": [-83.94244, 43.43422], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "11720 11720 elms rd taymouth township mi 48415", "cat": "address-typed", "at": [-83.81529, 43.25411], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "2606 2606 Valley Dr", "cat": "address-street-only", "at": [-83.99827, 43.44538], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "2812 2812 Hess Ave, City Of Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.92899, 43.39939], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "2812 2812 Hess Ave, Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.92899, 43.39939], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "2466 2466 Yellowstone St, Saginaw Charter Township", "cat": "address", "at": [-83.96505, 43.44812], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "3395 3395 creekwood dr bridgeport charter township mi 48601", "cat": "address-typed", "at": [-83.9047, 43.37441], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "1109 1109 S Wheeler St", "cat": "address-street-only", "at": [-83.99262, 43.40549], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "6225 6225 State St, Saginaw Charter Township, MI 48603, USA", "cat": "address-google", "at": [-84.03912, 43.43637], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "626 626 N 8th St, City Of Saginaw", "cat": "address", "at": [-83.92409, 43.43832], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "626 626 N 8th St, Saginaw", "cat": "address", "at": [-83.92409, 43.43832], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "4440 4440 teft rd swan creek township mi 48655", "cat": "address-typed", "at": [-84.12686, 43.36344], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "2400 2400 E Townline Rd", "cat": "address-street-only", "at": [-83.90651, 43.30733], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "601 601 N 5th Ave, City Of Saginaw, MI 48607, USA", "cat": "address-google", "at": [-83.92794, 43.43888], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "601 601 N 5th Ave, Saginaw, MI 48607, USA", "cat": "address-google", "at": [-83.92794, 43.43888], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "85 85 Tuscany Circle, Saginaw Charter Township", "cat": "address", "at": [-83.9831, 43.46805], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "9270 9270 dice rd thomas township mi 48623", "cat": "address-typed", "at": [-84.09695, 43.46665], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "2117 2117 Jarabec Rd", "cat": "address-street-only", "at": [-84.08105, 43.39282], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
@@ -366,8 +366,8 @@
 {"q": "11723 11723 Peet Rd, Chesaning Township", "cat": "address", "at": [-84.14133, 43.17222], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "5162 5162 loganberry dr saginaw charter township mi 48603", "cat": "address-typed", "at": [-84.00284, 43.4704], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "4345 4345 S Portsmouth Rd", "cat": "address-street-only", "at": [-83.83602, 43.35932], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "2217 2217 Whittier St, City Of Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.91496, 43.41662], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "426 426 N Line St, Village Of Chesaning", "cat": "address", "at": [-84.11889, 43.18958], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "2217 2217 Whittier St, Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.91496, 43.41662], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "426 426 N Line St, Chesaning", "cat": "address", "at": [-84.11889, 43.18958], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "5063 5063 volkmer rd maple grove township mi 48616", "cat": "address-typed", "at": [-84.01015, 43.1897], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "7065 7065 Ginger Ln", "cat": "address-street-only", "at": [-84.05327, 43.41273], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "14457 14457 S Raucholz Rd, Brady Township, MI 48616, USA", "cat": "address-google", "at": [-84.20749, 43.2059], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
@@ -378,20 +378,20 @@
 {"q": "341 341 Cranbrook Dr, Saginaw Charter Township", "cat": "address", "at": [-84.02686, 43.41777], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "4095 4095 eastport dr bridgeport charter township mi 48722", "cat": "address-typed", "at": [-83.85784, 43.36317], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "3745 3745 Birch Run Rd", "cat": "address-street-only", "at": [-83.87963, 43.2516], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "712 712 Nietling St, Village Of Chesaning, MI 48616, USA", "cat": "address-google", "at": [-84.10722, 43.17755], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "712 712 Nietling St, Chesaning, MI 48616, USA", "cat": "address-google", "at": [-84.10722, 43.17755], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "13015 13015 S Merrill Rd, Marion Township", "cat": "address", "at": [-84.327, 43.22892], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "5360 5360 fort rd bridgeport charter township mi 48601", "cat": "address-typed", "at": [-83.88814, 43.34508], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "1901 1901 Montana Ave", "cat": "address-street-only", "at": [-83.91973, 43.38698], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "2855 2855 Capehart Dr, City Of Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.92754, 43.39837], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "243 243 W Broad St, Village Of Chesaning", "cat": "address", "at": [-84.11743, 43.18528], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "2855 2855 Capehart Dr, Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.92754, 43.39837], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "243 243 W Broad St, Chesaning", "cat": "address", "at": [-84.11743, 43.18528], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "3159 3159 n thomas rd thomas township mi 48623", "cat": "address-typed", "at": [-84.11203, 43.45458], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "10749 10749 Busch Rd", "cat": "address-street-only", "at": [-83.74049, 43.294], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "9023 9023 Webster Rd, Tittabawassee Township, MI 48623, USA", "cat": "address-google", "at": [-84.11043, 43.53957], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "1910 1910 Court St, City Of Saginaw", "cat": "address", "at": [-83.97565, 43.42629], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "803 803 superior st city of saginaw mi 48602", "cat": "address-typed", "at": [-83.99424, 43.40867], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "1910 1910 Court St, Saginaw", "cat": "address", "at": [-83.97565, 43.42629], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "803 803 superior st saginaw mi 48602", "cat": "address-typed", "at": [-83.99424, 43.40867], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "3557 3557 Holly Ln", "cat": "address-street-only", "at": [-83.98654, 43.4773], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "4318 4318 Alvin St, Saginaw Charter Township, MI 48603, USA", "cat": "address-google", "at": [-84.00141, 43.44735], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "602 602 W Genesee Ave, City Of Saginaw", "cat": "address", "at": [-83.95056, 43.43544], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "602 602 W Genesee Ave, Saginaw", "cat": "address", "at": [-83.95056, 43.43544], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "8516 8516 king rd frankenmuth township mi 48601", "cat": "address-typed", "at": [-83.78866, 43.3792], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "433 433 Mary Ln", "cat": "address-street-only", "at": [-83.7459, 43.33058], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "341 341 Sugar St, Carrollton Township, MI 48724, USA", "cat": "address-google", "at": [-83.93839, 43.45769], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
@@ -399,12 +399,12 @@
 {"q": "7060 7060 holland rd blumfield township mi 48601", "cat": "address-typed", "at": [-83.81508, 43.41408], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "4442 4442 Hess Rd", "cat": "address-street-only", "at": [-83.903, 43.39987], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "3761 3761 W White Trillium Dr, Saginaw Charter Township, MI 48603, USA", "cat": "address-google", "at": [-84.00988, 43.46212], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "1615 1615 Walnut St, City Of Saginaw", "cat": "address", "at": [-83.92243, 43.42395], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "1615 1615 Walnut St, Saginaw", "cat": "address", "at": [-83.92243, 43.42395], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "13285 13285 east rd albee township mi 48457", "cat": "address-typed", "at": [-83.94935, 43.23024], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "2815 2815 Clairmount Dr", "cat": "address-street-only", "at": [-83.98942, 43.44658], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "4680 4680 McCarty Rd, Saginaw Charter Township, MI 48603, USA", "cat": "address-google", "at": [-84.00867, 43.46617], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "1475 1475 S Washington Ave, City Of Saginaw", "cat": "address", "at": [-83.94985, 43.41755], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "1320 1320 gratiot ave city of saginaw mi 48602", "cat": "address-typed", "at": [-83.9801, 43.41565], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "1475 1475 S Washington Ave, Saginaw", "cat": "address", "at": [-83.94985, 43.41755], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "1320 1320 gratiot ave saginaw mi 48602", "cat": "address-typed", "at": [-83.9801, 43.41565], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "3039 3039 Rust Ave", "cat": "address-street-only", "at": [-83.9258, 43.41021], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "15585 15585 Baldwin Rd, Brady Township, MI 48616, USA", "cat": "address-google", "at": [-84.22059, 43.1977], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "13361 13361 Budd Rd, Taymouth Township", "cat": "address", "at": [-83.92304, 43.23066], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
@@ -412,19 +412,19 @@
 {"q": "404 404 W Saginaw St", "cat": "address-street-only", "at": [-84.33429, 43.4101], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "7000 7000 Kraenzlein Rd, Kochville Township, MI 48602, USA", "cat": "address-google", "at": [-83.98477, 43.51828], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "11276 11276 Sheridan Rd, Albee Township", "cat": "address", "at": [-83.9329, 43.25955], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "515 515 lockwood st village of chesaning mi 48616", "cat": "address-typed", "at": [-84.12013, 43.18131], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "515 515 lockwood st chesaning mi 48616", "cat": "address-typed", "at": [-84.12013, 43.18131], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "16537 16537 Gratiot Rd", "cat": "address-street-only", "at": [-84.24052, 43.41263], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "530 530 S 11th St, City Of Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.92148, 43.42461], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "2920 2920 S Washington Ave, City Of Saginaw", "cat": "address", "at": [-83.95826, 43.39975], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "530 530 S 11th St, Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.92148, 43.42461], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "2920 2920 S Washington Ave, Saginaw", "cat": "address", "at": [-83.95826, 43.39975], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "10815 10815 s brennan rd brant township mi 48614", "cat": "address-typed", "at": [-84.24842, 43.26155], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "3391 3391 Homewood Dr", "cat": "address-street-only", "at": [-83.85448, 43.37362], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "1525 1525 Prueter Rd, Buena Vista Charter Township, MI 48601, USA", "cat": "address-google", "at": [-83.8996, 43.41226], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "520 520 S 23rd St, Buena Vista Charter Township", "cat": "address", "at": [-83.90633, 43.42493], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "1911 1911 bay st city of saginaw mi 48602", "cat": "address-typed", "at": [-83.97589, 43.43465], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "1911 1911 bay st saginaw mi 48602", "cat": "address-typed", "at": [-83.97589, 43.43465], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "1731 1731 N Michigan Ave", "cat": "address-street-only", "at": [-83.95044, 43.43221], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "425 425 Ardussi St, City Of Frankenmuth, MI 48734, USA", "cat": "address-google", "at": [-83.74447, 43.33061], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "425 425 Ardussi St, Frankenmuth, MI 48734, USA", "cat": "address-google", "at": [-83.74447, 43.33061], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "4490 4490 Brockway Rd, Saginaw Charter Township", "cat": "address", "at": [-84.0041, 43.42604], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "1620 1620 annesley st city of saginaw mi 48601", "cat": "address-typed", "at": [-83.92225, 43.42015], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "1620 1620 annesley st saginaw mi 48601", "cat": "address-typed", "at": [-83.92225, 43.42015], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "636 636 Thurman St", "cat": "address-street-only", "at": [-83.98485, 43.41954], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "1719 1719 S Fenmore Rd, Jonesfield Township, MI 48637, USA", "cat": "address-google", "at": [-84.34754, 43.39388], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "844 844 S 23rd St, Buena Vista Charter Township", "cat": "address", "at": [-83.90631, 43.41901], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
@@ -438,37 +438,37 @@
 {"q": "3858 3858 Hermansau Dr, Saginaw Charter Township", "cat": "address", "at": [-83.95906, 43.46311], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "12170 12170 stratford dr st charles township mi 48655", "cat": "address-typed", "at": [-84.15249, 43.26767], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "207 207 N Harrison St", "cat": "address-street-only", "at": [-83.96487, 43.41987], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "3701 3701 Hess Ave, City Of Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.9171, 43.40082], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "2515 2515 N Woodbridge St, City Of Saginaw", "cat": "address", "at": [-83.96229, 43.44214], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "3701 3701 Hess Ave, Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.9171, 43.40082], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "2515 2515 N Woodbridge St, Saginaw", "cat": "address", "at": [-83.96229, 43.44214], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "4056 4056 parsons walk saginaw charter township mi 48603", "cat": "address-typed", "at": [-84.00539, 43.46638], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "602 602 W Hosmer St", "cat": "address-street-only", "at": [-84.14363, 43.29209], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "538 538 S 5th Ave, City Of Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.92511, 43.4246], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "1110 1110 Tuscola St, City Of Saginaw", "cat": "address", "at": [-83.92847, 43.43296], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "538 538 S 5th Ave, Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.92511, 43.4246], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "1110 1110 Tuscola St, Saginaw", "cat": "address", "at": [-83.92847, 43.43296], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "630 630 swanson rd thomas township mi 48609", "cat": "address-typed", "at": [-84.05821, 43.41127], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "1010 1010 Weiss St", "cat": "address-street-only", "at": [-83.95494, 43.44391], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "6560 6560 S Iva Rd, Fremont Township, MI 48655, USA", "cat": "address-google", "at": [-84.26891, 43.32453], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "414 414 S Park Ave, City Of Saginaw", "cat": "address", "at": [-83.93188, 43.42845], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "414 414 S Park Ave, Saginaw", "cat": "address", "at": [-83.93188, 43.42845], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "2320 2320 linda st saginaw charter township mi 48603", "cat": "address-typed", "at": [-84.00055, 43.44139], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "5361 5361 Heritage Dr", "cat": "address-street-only", "at": [-84.0221, 43.45776], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "2072 2072 Hemmeter Rd, Saginaw Charter Township, MI 48603, USA", "cat": "address-google", "at": [-84.00269, 43.43815], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "2416 2416 Avon St, City Of Saginaw", "cat": "address", "at": [-83.97269, 43.44188], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "2416 2416 Avon St, Saginaw", "cat": "address", "at": [-83.97269, 43.44188], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "1236 1236 crestlane dr spaulding township mi 48601", "cat": "address-typed", "at": [-83.93903, 43.34456], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "3673 3673 Cottage Grove Ct", "cat": "address-street-only", "at": [-83.98881, 43.4747], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "2219 2219 Cherry St, City Of Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.91403, 43.42773], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "2219 2219 Cherry St, Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.91403, 43.42773], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "63 63 Benton Rd, Saginaw Charter Township", "cat": "address", "at": [-83.9954, 43.40876], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "3254 3254 congress st city of saginaw mi 48602", "cat": "address-typed", "at": [-83.98566, 43.43107], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "3254 3254 congress st saginaw mi 48602", "cat": "address-typed", "at": [-83.98566, 43.43107], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "3645 3645 W White Trillium Dr", "cat": "address-street-only", "at": [-84.00978, 43.46057], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "3294 3294 S Reese Rd, Blumfield Township, MI 48734, USA", "cat": "address-google", "at": [-83.69897, 43.41323], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "17875 17875 Ithaca Rd, Brant Township", "cat": "address", "at": [-84.26948, 43.28693], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "2528 2528 eddy st city of saginaw mi 48604", "cat": "address-typed", "at": [-83.94847, 43.44133], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "2528 2528 eddy st saginaw mi 48604", "cat": "address-typed", "at": [-83.94847, 43.44133], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "3901 3901 Bay Rd", "cat": "address-street-only", "at": [-83.97684, 43.46438], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "1918 1918 Glenwood Ave, City Of Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.93834, 43.40944], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "2132 2132 Bancroft St, City Of Saginaw", "cat": "address", "at": [-83.91616, 43.42086], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "2017 2017 n mason st city of saginaw mi 48602", "cat": "address-typed", "at": [-83.96107, 43.43579], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "1918 1918 Glenwood Ave, Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.93834, 43.40944], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "2132 2132 Bancroft St, Saginaw", "cat": "address", "at": [-83.91616, 43.42086], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "2017 2017 n mason st saginaw mi 48602", "cat": "address-typed", "at": [-83.96107, 43.43579], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "3109 3109 Ray St", "cat": "address-street-only", "at": [-83.92065, 43.39824], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "116 116 Wylie Ct, City Of Saginaw, MI 48602, USA", "cat": "address-google", "at": [-83.97754, 43.42647], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "116 116 Wylie Ct, Saginaw, MI 48602, USA", "cat": "address-google", "at": [-83.97754, 43.42647], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "11616 11616 E Townline Rd, Birch Run Township", "cat": "address", "at": [-83.72263, 43.30618], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "1622 1622 stanley st city of saginaw mi 48602", "cat": "address-typed", "at": [-83.98314, 43.39999], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "1622 1622 stanley st saginaw mi 48602", "cat": "address-typed", "at": [-83.98314, 43.39999], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "3184 3184 Columbine Dr", "cat": "address-street-only", "at": [-84.00725, 43.45376], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "1685 1685 Champagne Dr E, Kochville Township, MI 48604, USA", "cat": "address-google", "at": [-83.94979, 43.48374], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "3883 3883 Pear St, Bridgeport Charter Township", "cat": "address", "at": [-83.90603, 43.38196], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
@@ -484,42 +484,42 @@
 {"q": "2117 2117 Lynnwood Ave", "cat": "address-street-only", "at": [-83.93153, 43.40692], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "6000 6000 Willard Rd, Taymouth Township, MI 48415, USA", "cat": "address-google", "at": [-83.8257, 43.22492], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "15060 15060 Gasper Rd, Chesaning Township", "cat": "address", "at": [-84.05113, 43.20347], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "2312 2312 n mason st city of saginaw mi 48602", "cat": "address-typed", "at": [-83.96044, 43.4386], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "2312 2312 n mason st saginaw mi 48602", "cat": "address-typed", "at": [-83.96044, 43.4386], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "1465 1465 N Block Rd", "cat": "address-street-only", "at": [-83.71868, 43.42733], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "10420 10420 Swan Creek Rd, Swan Creek Township, MI 48609, USA", "cat": "address-google", "at": [-84.11964, 43.38074], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "2985 2985 Clayburn Rd, Saginaw Charter Township", "cat": "address", "at": [-83.98592, 43.45037], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "1932 1932 hancock st city of saginaw mi 48602", "cat": "address-typed", "at": [-83.97459, 43.42778], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "1932 1932 hancock st saginaw mi 48602", "cat": "address-typed", "at": [-83.97459, 43.42778], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "16812 16812 S Brennan Rd", "cat": "address-street-only", "at": [-84.24855, 43.1742], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "5420 5420 Hickory Pl, Saginaw Charter Township, MI 48603, USA", "cat": "address-google", "at": [-84.02355, 43.4591], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "4041 4041 Hess Ave, City Of Saginaw", "cat": "address", "at": [-83.90974, 43.40059], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "2328 2328 perkins st city of saginaw mi 48601", "cat": "address-typed", "at": [-83.91282, 43.42165], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "4041 4041 Hess Ave, Saginaw", "cat": "address", "at": [-83.90974, 43.40059], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "2328 2328 perkins st saginaw mi 48601", "cat": "address-typed", "at": [-83.91282, 43.42165], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "2350 2350 California Ave", "cat": "address-street-only", "at": [-83.9091, 43.38745], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "2014 2014 Irving Ave, City Of Saginaw, MI 48602, USA", "cat": "address-google", "at": [-83.96727, 43.43186], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "2014 2014 Irving Ave, Saginaw, MI 48602, USA", "cat": "address-google", "at": [-83.96727, 43.43186], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "5825 5825 Willowbrook Dr, Saginaw Charter Township", "cat": "address", "at": [-84.03106, 43.42679], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "909 909 cleveland st city of saginaw mi 48602", "cat": "address-typed", "at": [-83.96529, 43.422], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "909 909 cleveland st saginaw mi 48602", "cat": "address-typed", "at": [-83.96529, 43.422], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "209 209 S Front St", "cat": "address-street-only", "at": [-84.11622, 43.18313], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "6321 6321 Weiss St, Saginaw Charter Township, MI 48603, USA", "cat": "address-google", "at": [-84.04091, 43.44376], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "4219 4219 Village Green, Thomas Township", "cat": "address", "at": [-84.10382, 43.46979], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "116 116 n porter st city of saginaw mi 48602", "cat": "address-typed", "at": [-83.96757, 43.42081], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "116 116 n porter st saginaw mi 48602", "cat": "address-typed", "at": [-83.96757, 43.42081], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "5342 5342 Constance Dr", "cat": "address-street-only", "at": [-84.02178, 43.45738], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "4677 4677 Towne Centre Rd 110, Saginaw Charter Township, MI 48604, USA", "cat": "address-google", "at": [-83.96466, 43.47472], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "26 26 Riverside Blvd, City Of Saginaw", "cat": "address", "at": [-83.977, 43.38508], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "26 26 Riverside Blvd, Saginaw", "cat": "address", "at": [-83.977, 43.38508], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "3150 3150 johann dr swan creek township mi 48609", "cat": "address-typed", "at": [-84.14774, 43.37757], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "3 3 Davis Dr", "cat": "address-street-only", "at": [-84.00001, 43.41467], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "4036 4036 Lamson St, City Of Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.9099, 43.40437], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "2233 2233 Marshall Ct, City Of Saginaw", "cat": "address", "at": [-83.99172, 43.43891], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "2305 2305 patton st city of saginaw mi 48602", "cat": "address-typed", "at": [-83.98414, 43.40435], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "4036 4036 Lamson St, Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.9099, 43.40437], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "2233 2233 Marshall Ct, Saginaw", "cat": "address", "at": [-83.99172, 43.43891], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "2305 2305 patton st saginaw mi 48602", "cat": "address-typed", "at": [-83.98414, 43.40435], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "623 623 Summergreen Dr", "cat": "address-street-only", "at": [-83.74242, 43.34765], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "1822 1822 Ring St, City Of Saginaw, MI 48602, USA", "cat": "address-google", "at": [-83.98868, 43.40453], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "1822 1822 Ring St, Saginaw, MI 48602, USA", "cat": "address-google", "at": [-83.98868, 43.40453], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "5944 5944 Mackinaw Rd, Kochville Township", "cat": "address", "at": [-83.99206, 43.49261], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "2214 2214 arnette st city of saginaw mi 48601", "cat": "address-typed", "at": [-83.92799, 43.40615], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "2214 2214 arnette st saginaw mi 48601", "cat": "address-typed", "at": [-83.92799, 43.40615], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "5815 5815 Shattuck Rd", "cat": "address-street-only", "at": [-84.03099, 43.45092], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "2138 2138 Edgebrook Dr, Thomas Township, MI 48609, USA", "cat": "address-google", "at": [-84.06715, 43.43937], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "3096 3096 Aspin Ct, Thomas Township", "cat": "address", "at": [-84.11283, 43.4535], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "17638 17638 swan creek rd fremont township mi 48626", "cat": "address-typed", "at": [-84.26372, 43.37825], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "500 500 State St", "cat": "address-street-only", "at": [-83.94945, 43.43668], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "9658 9658 Midland Rd, Tittabawassee Township, MI 48623, USA", "cat": "address-google", "at": [-84.15131, 43.54943], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "801 801 State St, City Of Saginaw", "cat": "address", "at": [-83.95317, 43.43592], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "801 801 State St, Saginaw", "cat": "address", "at": [-83.95317, 43.43592], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "2380 2380 s hemlock rd fremont township mi 48626", "cat": "address-typed", "at": [-84.23493, 43.3858], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "18287 18287 Nelson Rd", "cat": "address-street-only", "at": [-84.27561, 43.33101], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "16534 16534 Bueche Rd, Maple Grove Township, MI 48616, USA", "cat": "address-google", "at": [-83.96987, 43.18346], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
@@ -530,7 +530,7 @@
 {"q": "4794 4794 Eva St, Buena Vista Charter Township", "cat": "address", "at": [-83.89317, 43.39358], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "100 100 briar hill ln thomas township mi 48609", "cat": "address-typed", "at": [-84.06283, 43.41666], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "1418 1418 W Willard Rd", "cat": "address-street-only", "at": [-83.713, 43.22206], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "328 328 S 19th St, City Of Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.91101, 43.42829], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "328 328 S 19th St, Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.91101, 43.42829], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "10481 10481 Swan Creek Rd, Swan Creek Township", "cat": "address", "at": [-84.12089, 43.37949], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "2537 2537 yosemite st saginaw charter township mi 48603", "cat": "address-typed", "at": [-83.96645, 43.44953], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "12095 12095 Dixie Hwy", "cat": "address-street-only", "at": [-83.76766, 43.24899], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
@@ -539,59 +539,59 @@
 {"q": "11238 11238 geddes rd thomas township mi 48623", "cat": "address-typed", "at": [-84.13502, 43.43189], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "322 322 S 24th St", "cat": "address-street-only", "at": [-83.90502, 43.42839], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "7620 7620 Rathbun Rd, Birch Run Township, MI 48415, USA", "cat": "address-google", "at": [-83.80184, 43.27816], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "1610 1610 Adams St, City Of Saginaw", "cat": "address", "at": [-83.97481, 43.42336], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "131 131 n 11th st city of saginaw mi 48601", "cat": "address-typed", "at": [-83.92168, 43.4328], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "1610 1610 Adams St, Saginaw", "cat": "address", "at": [-83.97481, 43.42336], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "131 131 n 11th st saginaw mi 48601", "cat": "address-typed", "at": [-83.92168, 43.4328], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "1520 1520 N Michigan Ave", "cat": "address-street-only", "at": [-83.9503, 43.42969], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "9420 9420 E Burt Rd, Birch Run Township, MI 48415, USA", "cat": "address-google", "at": [-83.76605, 43.23197], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "2739 2739 Morgan St, City Of Saginaw", "cat": "address", "at": [-83.97703, 43.44037], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "2739 2739 Morgan St, Saginaw", "cat": "address", "at": [-83.97703, 43.44037], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "703 703 s 24th st buena vista charter township mi 48601", "cat": "address-typed", "at": [-83.90581, 43.42167], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "909 909 Oak St", "cat": "address-street-only", "at": [-83.95364, 43.44218], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "841 841 S 15th St, City Of Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.91781, 43.41901], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "841 841 S 15th St, Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.91781, 43.41901], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "9285 9285 Schomaker Rd, Thomas Township", "cat": "address", "at": [-84.09863, 43.40125], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "4780 4780 n merrill rd jonesfield township mi 48637", "cat": "address-typed", "at": [-84.3255, 43.47785], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "411 411 S Woodbridge St", "cat": "address-street-only", "at": [-83.97515, 43.42047], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "607 607 N Bates St, City Of Saginaw, MI 48602, USA", "cat": "address-google", "at": [-83.96702, 43.42729], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "2523 2523 S Jefferson Ave, City Of Saginaw", "cat": "address", "at": [-83.94615, 43.40324], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "607 607 N Bates St, Saginaw, MI 48602, USA", "cat": "address-google", "at": [-83.96702, 43.42729], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "2523 2523 S Jefferson Ave, Saginaw", "cat": "address", "at": [-83.94615, 43.40324], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "1075 1075 schust rd carrollton township mi 48604", "cat": "address-typed", "at": [-83.93768, 43.47195], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "2530 2530 Ivy Hill 30", "cat": "address-street-only", "at": [-84.04502, 43.44509], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "1915 1915 Fairfield St, City Of Saginaw, MI 48602, USA", "cat": "address-google", "at": [-83.99377, 43.43406], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "1502 1502 Maine St, City Of Saginaw", "cat": "address", "at": [-83.98307, 43.40899], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "1915 1915 Fairfield St, Saginaw, MI 48602, USA", "cat": "address-google", "at": [-83.99377, 43.43406], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "1502 1502 Maine St, Saginaw", "cat": "address", "at": [-83.98307, 43.40899], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "15455 15455 ring rd brant township mi 48614", "cat": "address-typed", "at": [-84.21708, 43.26577], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "3981 3981 Chipping Norton Ct", "cat": "address-street-only", "at": [-84.01235, 43.46531], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "1914 1914 E Remington St, City Of Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.92703, 43.41577], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "3485 3485 Bagshaw Dr, City Of Saginaw", "cat": "address", "at": [-83.9298, 43.39102], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "1914 1914 E Remington St, Saginaw, MI 48601, USA", "cat": "address-google", "at": [-83.92703, 43.41577], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "3485 3485 Bagshaw Dr, Saginaw", "cat": "address", "at": [-83.9298, 43.39102], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "14771 14771 gratiot rd richland township mi 48626", "cat": "address-typed", "at": [-84.20531, 43.41523], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "3112 3112 Bundy St", "cat": "address-street-only", "at": [-83.95727, 43.39738], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "4480 4480 Concord St, Saginaw Charter Township, MI 48603, USA", "cat": "address-google", "at": [-84.00476, 43.45453], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "526 526 S 12th St, City Of Saginaw", "cat": "address", "at": [-83.92022, 43.42476], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "3234 3234 rust ave city of saginaw mi 48601", "cat": "address-typed", "at": [-83.92281, 43.40974], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "526 526 S 12th St, Saginaw", "cat": "address", "at": [-83.92022, 43.42476], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "3234 3234 rust ave saginaw mi 48601", "cat": "address-typed", "at": [-83.92281, 43.40974], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "2271 2271 King St", "cat": "address-street-only", "at": [-83.98014, 43.40135], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "4616 4616 King Rd, Bridgeport Charter Township, MI 48601, USA", "cat": "address-google", "at": [-83.8644, 43.3786], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "4667 4667 S Graham Rd, Swan Creek Township", "cat": "address", "at": [-84.13781, 43.35508], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "705 705 n steel rd jonesfield township mi 48637", "cat": "address-typed", "at": [-84.29079, 43.41657], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "721 721 Johnson St", "cat": "address-street-only", "at": [-83.93183, 43.43494], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
-{"q": "2324 2324 Deindorfer St, City Of Saginaw, MI 48602, USA", "cat": "address-google", "at": [-83.97164, 43.44235], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "2324 2324 Deindorfer St, Saginaw, MI 48602, USA", "cat": "address-google", "at": [-83.97164, 43.44235], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "2441 2441 Nebraska Ave, Bridgeport Charter Township", "cat": "address", "at": [-83.90718, 43.38611], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "5695 5695 barberry ln saginaw charter township mi 48603", "cat": "address-typed", "at": [-84.02863, 43.44898], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "1421 1421 Veterans Memorial Pkwy", "cat": "address-street-only", "at": [-83.91336, 43.44807], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "11645 11645 S Gera Rd, Birch Run Township, MI 48415, USA", "cat": "address-google", "at": [-83.73299, 43.25526], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "11648 11648 Clubmoss Dr, Tittabawassee Township", "cat": "address", "at": [-84.1429, 43.52371], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "35 35 brian scott pl city of saginaw mi 48602", "cat": "address-typed", "at": [-83.98952, 43.42669], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "35 35 brian scott pl saginaw mi 48602", "cat": "address-typed", "at": [-83.98952, 43.42669], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "2725 2725 Hazelwood Ave", "cat": "address-street-only", "at": [-83.93267, 43.4014], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "3680 3680 W Christy Way, Saginaw Charter Township, MI 48603, USA", "cat": "address-google", "at": [-83.98683, 43.46084], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "1 1 Mueller Ct, City Of Frankenmuth", "cat": "address", "at": [-83.74364, 43.33165], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "1 1 Mueller Ct, Frankenmuth", "cat": "address", "at": [-83.74364, 43.33165], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "7841 7841 abbe ct thomas township mi 48609", "cat": "address-typed", "at": [-84.0684, 43.41968], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "2311 2311 Lowell Ave", "cat": "address-street-only", "at": [-83.94376, 43.40536], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "6827 6827 S Lamplighter Dr, Saginaw Charter Township, MI 48603, USA", "cat": "address-google", "at": [-84.04914, 43.45898], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "213 213 E Vates St, City Of Frankenmuth", "cat": "address", "at": [-83.7363, 43.3374], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "1925 1925 division st city of saginaw mi 48602", "cat": "address-typed", "at": [-83.99007, 43.41123], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "213 213 E Vates St, Frankenmuth", "cat": "address", "at": [-83.7363, 43.3374], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "1925 1925 division st saginaw mi 48602", "cat": "address-typed", "at": [-83.99007, 43.41123], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "527 527 E Belle Ave", "cat": "address-street-only", "at": [-84.13591, 43.29952], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "6100 6100 Jade Ln, Bridgeport Charter Township, MI 48722, USA", "cat": "address-google", "at": [-83.8347, 43.36177], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "7062 7062 Ginger Ln, Thomas Township", "cat": "address", "at": [-84.05325, 43.41321], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "438 438 winthrop ln saginaw charter township mi 48638", "cat": "address-typed", "at": [-84.01374, 43.41225], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "500 500 N 5th Ave", "cat": "address-street-only", "at": [-83.92804, 43.43803], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "1171 1171 Kendale Pl, Thomas Township, MI 48609, USA", "cat": "address-google", "at": [-84.09378, 43.42568], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
-{"q": "2722 2722 S Washington Ave, City Of Saginaw", "cat": "address", "at": [-83.95898, 43.40173], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
+{"q": "2722 2722 S Washington Ave, Saginaw", "cat": "address", "at": [-83.95898, 43.40173], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "4407 4407 state st saginaw charter township mi 48603", "cat": "address-typed", "at": [-84.00309, 43.43615], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}
 {"q": "5225 5225 McGrandy Rd", "cat": "address-street-only", "at": [-83.85186, 43.35849], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw", "top": 5}
 {"q": "7601 7601 Madeline St, Thomas Township, MI 48609, USA", "cat": "address-google", "at": [-84.06391, 43.42417], "km": 0.3, "src": "openaddresses-mi", "county": "Saginaw"}

@@ -145,7 +145,7 @@
   {"index": "names", "name": "Fayetteville", "kind": "city"},
   {"index": "names", "name": "University of Arkansas", "kind": "university"},
   {"index": "pc", "code": "72201"},
-  {"index": "addr", "name": "Dickson Street", "town": "Fayetteville"}
+  {"index": "addr", "name": "Kavanaugh Boulevard", "town": "Little Rock"}
  ],
  "us-az": [
   {"index": "names", "name": "Phoenix", "kind": "city"},
@@ -191,7 +191,7 @@
  "us-ga": [
   {"index": "names", "name": "Atlanta", "kind": "city"},
   {"index": "names", "name": "Savannah", "kind": "city"},
-  {"index": "names", "name": "Georgia Institute of Technology", "kind": "university"},
+  {"index": "names", "name": "Georgia Tech", "kind": "university"},
   {"index": "pc", "code": "30303"},
   {"index": "addr", "name": "Bull Street", "town": "Savannah"}
  ],
@@ -312,7 +312,7 @@
   {"index": "names", "name": "Lincoln", "kind": "city"},
   {"index": "names", "name": "Creighton University", "kind": "university"},
   {"index": "pc", "code": "68102"},
-  {"index": "addr", "name": "O Street", "town": "Lincoln"}
+  {"index": "addr", "name": "Farnam Street", "town": "Omaha"}
  ],
  "us-nh": [
   {"index": "names", "name": "Manchester", "kind": "city"},
@@ -396,7 +396,7 @@
   {"index": "names", "name": "Provo", "kind": "city"},
   {"index": "names", "name": "University of Utah", "kind": "university"},
   {"index": "pc", "code": "84101"},
-  {"index": "addr", "name": "South State Street", "town": "Salt Lake City"}
+  {"index": "addr", "name": "Douglas Street", "town": "Salt Lake City"}
  ],
  "us-va": [
   {"index": "names", "name": "Richmond", "kind": "city"},

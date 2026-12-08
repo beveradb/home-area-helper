@@ -525,6 +525,28 @@ def check_sizes(region_dir: Path, report: Report, *, limit: int = MAX_OBJECT_BYT
         report.add("PASS", "sizes", f"{len(sizes):,} files, {_mb(sum(s for s, _ in sizes))}; largest {biggest[1]} {_mb(biggest[0])}")
 
 
+def check_neighbours(region_dir: Path, region: str, report: Report) -> None:
+    """A US state's region is built from its own extract and its neighbours': each of those states
+    must be among the admin areas, or a town over the line doesn't know its state ("Columbus, GA"
+    from Alabama found nothing when Georgia's boundary came incomplete, 2026-12-08)."""
+    import importlib
+
+    if not region.startswith("us-"):
+        return
+    try:
+        extracts = importlib.import_module(f"hah.regions.{region.replace('-', '_')}").STATE.extracts
+        areas = _json(region_dir / "geocode" / "admin.json")["areas"]
+    except (ImportError, AttributeError, FileNotFoundError, KeyError):
+        return
+    have = {a["names"][-1].lower().replace(" ", "-") for a in areas if a.get("names")}
+    missing = [e for e in extracts if e not in have]
+    if missing:
+        report.add("FAIL", "neighbours", f"no admin area for {', '.join(missing)}: its boundary is incomplete in the merged extract "
+                   "(delete the cached us/<region>-buffered.osm.pbf and build geocode again)")
+    else:
+        report.add("PASS", "neighbours", f"all {len(extracts)} states the region is built from are among the admin areas")
+
+
 # ---------------------------------------------------------------------------------------------
 
 
@@ -541,6 +563,7 @@ def run(out_root: Path, region: str, *, against: str | None = PUBLIC_URL, max_dr
     check_shards(region_dir, report, limit=max_shard_bytes)
     if m is not None:
         check_places(region_dir, m, region, report, known)
+        check_neighbours(region_dir, region, report)
         check_transit(region_dir, m, report)
     check_sizes(region_dir, report)
     if echo:

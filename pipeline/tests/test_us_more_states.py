@@ -126,3 +126,22 @@ def test_zip_prefixes_for_the_corpus_cover_every_scaffolded_state():
         for p in (p for r in ranges for p in r):
             assert p not in seen, f"{p:03d} is listed for {seen.get(p)} and {st}"
             seen[p] = st
+
+
+def test_validate_fails_a_state_whose_neighbour_has_no_admin_area(tmp_path):
+    from hah import validate
+
+    region = tmp_path / "us-al"
+    (region / "geocode").mkdir(parents=True)
+    areas = [{"names": ["Madison County", "Alabama"]}, {"names": ["Escambia County", "Florida"]}, {"names": ["Hamilton County", "Tennessee"]}, {"names": []}]
+    (region / "geocode/admin.json").write_text(json.dumps({"areas": areas}))
+    report = validate.Report(echo=False)
+    validate.check_neighbours(region, "us-al", report)
+    assert report.failed and "mississippi, georgia" in str(report.lines[-1])
+    areas += [{"names": ["Lowndes County", "Mississippi"]}, {"names": ["Muscogee County", "Georgia"]}]
+    (region / "geocode/admin.json").write_text(json.dumps({"areas": areas}))
+    report = validate.Report(echo=False)
+    validate.check_neighbours(region, "us-al", report)
+    assert not report.failed
+    validate.check_neighbours(tmp_path / "gb", "gb", report)  # not a US state: nothing to check
+    assert not report.failed
