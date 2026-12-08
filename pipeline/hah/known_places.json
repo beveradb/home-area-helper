@@ -64,5 +64,13 @@
   {"index": "pc", "code": "3511"},
   {"index": "find", "name": "Rijksmuseum"},
   {"index": "addr", "name": "Kalverstraat", "town": "Amsterdam"}
+ ],
+ "nz": [
+  {"index": "names", "name": "Auckland", "kind": "city"},
+  {"index": "names", "name": "Christchurch", "kind": "city"},
+  {"index": "names", "name": "Wellington", "kind": "city"},
+  {"index": "pc", "code": "6011"},
+  {"index": "find", "name": "Sky Tower"},
+  {"index": "addr", "name": "Lambton Quay", "town": "Wellington"}
  ]
 }

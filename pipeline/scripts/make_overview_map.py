@@ -44,6 +44,7 @@ OUTLINE_REGIONS = ["gb", "us-sc", "us-nc", "us-tx", "us-ny", "us-ca", "nl"]
 # Northern Ireland is the United Kingdom's part on the island of Ireland. Each gets an outline too.
 COUNTRY_REGIONS: dict[str, tuple[str, tuple[float, float, float, float]]] = {
     "nl": ("NLD", (0.0, 50.0, 8.0, 54.0)),
+    "nz": ("NZL", (165.0, -48.0, 179.5, -33.5)),
 }
 TOL_OUTLINE = 0.003  # degrees a region's own outline may stray (about 300 m)
 # what the map can ever show: the inhabited world (it showed North America and Europe only until

@@ -22,6 +22,8 @@ export const DEFAULT_REGION = "gb";
 export const REGIONS: Record<string, { path: string; blurb: string; home?: [number, number][] }> = {
   gb: { path: "/gb", blurb: "England, Scotland and Wales" },
   nl: { path: "/nl", blurb: "All twelve provinces" },
+  // countries added 2026-12-08 (pipeline/hah/regions/country.py), alphabetical by id
+  nz: { path: "/nz", blurb: "North, South and Stewart Islands" },
   "us-sc": {
     path: "/us/sc",
     blurb: "United States",

@@ -646,6 +646,7 @@ def _spaced(at: int):
 
 #: region id -> its cases. A country with a register adds held-out addresses in its own function.
 COUNTRIES = {
+    "nz": lambda: country_cases("nz", "NZ", bbox=[166.3, -47.4, 178.7, -34.3]),
 }
 
 
