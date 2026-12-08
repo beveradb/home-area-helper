@@ -7,7 +7,8 @@
 | Site | Cloudflare Pages project `homearea` → `homearea.info` | free |
 | Data | R2 bucket `homearea-data` → `data.homearea.info` (custom domain) | free tier (≤ 10 GB, egress free) |
 | Edge cache | zone `homearea.info` cache rule "Edge-cache all region data on data.homearea.info" | free |
-| Builds | Andrew's Mac (small regions, development); one-off AWS builders (`hah cloud`, big regions); GitHub Actions (app) | Mac and Actions free; AWS from the Nomad Karaoke account's credits (below) |
+| Builds | one-off AWS builders (`hah cloud`, every region since 2026-12-08); the Mac for development only; GitHub Actions (app) | AWS from the Nomad Karaoke account's credits (below); Actions free |
+| Source cache | S3 `homearea-build-790139457751/cache/` (every source any build has used, kept) | about $0.023/GB-month of credits (100 GB: $2.30) |
 
 All in the personal Cloudflare account: `hah publish` reads `CLOUDFLARE_API_TOKEN` and
 `CLOUDFLARE_ACCOUNT_ID` from `~/Projects/beveradb/.envrc` (the repo's own `.envrc` doesn't load it:
@@ -80,10 +81,24 @@ Options:
 reads the list again and retries, so a cloud publish and a Mac publish can't drop each other's
 region. The folder lock (`HAH_PUBLISH_FLIP_LOCK`) still works on the Mac.
 
+**The source cache is kept.** Every run syncs what it downloaded back to `cache/`. The Mac's own
+cache (`~/Projects/beveradb/hah-data-cache`: every source used before 2026-12-08, 80 GB) was copied
+up on 2026-12-08 with `hah cloud cache push --all --max-bandwidth 4MB/s`. Rerun that if a Mac
+build ever adds something; it sends only what S3 lacks, never `.secrets/`. Some OSM extracts had
+already been deleted from the Mac after publishing (Norway, Sweden, Finland, Belgium, Czechia,
+New Zealand and others). They are fetched fresh on their next build. A rebuild of every region
+re-downloads nothing else. `cache/` replaces a file when a run re-downloads it (a refresh); there
+are no older copies.
+
 **Removing it all** (when the pipeline no longer runs regularly). With the Nomad Karaoke admin key
 (`NOMAD_AWS_*` in `~/Projects/nomadkaraoke/.envrc`), run `infra/aws/teardown.sh`. It terminates
 builders, empties the bucket, deletes `/homearea/` parameters and the operator's keys, then deletes
-the stack. The site and its data stay on Cloudflare and are unaffected. `infra/aws/deploy.sh`
+the stack. **`teardown.sh --keep-cache`** first copies `cache/` server-side into its own bucket,
+`homearea-archive-790139457751`, as S3 Deep Archive: 100 GB costs about $0.10 a month, pennies on
+the credits until 2028-10-31. To use it again:
+1. Run `deploy.sh`.
+2. Restore the objects with `aws s3api restore-object` (Bulk: 12–48 hours, about $0.0025 per GB).
+3. `aws s3 sync s3://homearea-archive-…/cache/ s3://homearea-build-…/cache/`. The site and its data stay on Cloudflare and are unaffected. `infra/aws/deploy.sh`
 recreates the stack, after which the cache refills on the first builds.
 
 ## Deploying the app
@@ -104,11 +119,13 @@ Manual deploy: `npm run build -w app && wrangler pages deploy app/dist --project
 
 ## Refreshing data (monthly is plenty)
 
+In the cloud (`hah cloud`, below). A fresh OSM extract is a delete in the builder's copy of the
+cache, then a build:
+
 ```bash
-cd pipeline
-rm ~/Projects/beveradb/hah-data-cache/osm/great-britain-latest.osm.pbf   # force a fresh OSM download
-uv run hah build gb      # ends with `hah validate gb`; exits non-zero if a check fails
-uv run hah publish gb   # validates again first, then uploads (Cloudflare env vars: see PIPELINE.md)
+cd pipeline   # direnv exec ~/Projects/beveradb uv run hah cloud …
+hah cloud run -- "rm -f /cache/osm/great-britain-latest*.pbf && uv run hah build gb"
+hah cloud build gb --publish --version 2027-01-12   # validates against live first, then uploads and switches
 ```
 
 ### Validating a build

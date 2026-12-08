@@ -45,6 +45,7 @@ SIZES = {
     "small": ["m8gd.2xlarge", "m7gd.2xlarge", "r8gd.xlarge", "r7gd.xlarge", "m6gd.2xlarge"],
 }
 DEFAULT_MAX_HOURS = 6
+INTERRUPTED = 75  # exit code of a run whose spot builder AWS took back
 
 
 # ----------------------------------------------------------------------------------------- AWS
@@ -63,12 +64,18 @@ def _session():
     return boto3.session.Session(region_name=AWS_REGION, **_creds())
 
 
-def _aws_env() -> dict[str, str]:
-    """Environment for the `aws` CLI (s3 sync): the operator's key, nothing from a profile."""
+def _aws_env(max_bandwidth: str | None = None) -> dict[str, str]:
+    """Environment for the `aws` CLI (s3 sync): the operator's key, nothing from a profile;
+    ``max_bandwidth`` ("4MB/s") caps a transfer so a home connection stays usable."""
     c = _creds()
     env = {k: v for k, v in os.environ.items() if not k.startswith("AWS_")}
     env.update(AWS_ACCESS_KEY_ID=c["aws_access_key_id"], AWS_SECRET_ACCESS_KEY=c["aws_secret_access_key"],
                AWS_DEFAULT_REGION=AWS_REGION)
+    if max_bandwidth:
+        cfg = Path.home() / ".cache" / "hah-cloud-aws-config"
+        cfg.parent.mkdir(parents=True, exist_ok=True)
+        cfg.write_text(f"[default]\ns3 =\n  max_bandwidth = {max_bandwidth}\n  max_concurrent_requests = 8\n")
+        env["AWS_CONFIG_FILE"] = str(cfg)
     return env
 
 
@@ -112,6 +119,15 @@ class Cloud:
             out += r["Instances"]
         return out
 
+    def end_reason(self, run: str) -> str | None:
+        """Why a run's builder ended, if it has: "interrupted" (AWS took a spot instance back) or
+        AWS's own reason."""
+        for i in self.instances(run, live=False):
+            if i["State"]["Name"] in ("shutting-down", "terminated"):
+                code = (i.get("StateReason") or {}).get("Code", "")
+                return "interrupted" if "SpotInstanceTermination" in code else (code or "terminated")
+        return None
+
     def spot_prices(self, types: list[str]) -> dict[str, float]:
         now = dt.datetime.now(dt.UTC)
         h = self.ec2.describe_spot_price_history(InstanceTypes=types, ProductDescriptions=["Linux/UNIX"],
@@ -139,6 +155,9 @@ class Cloud:
             if spot:
                 kw["InstanceMarketOptions"] = {"MarketType": "spot", "SpotOptions": {
                     "SpotInstanceType": "one-time", "InstanceInterruptionBehavior": "terminate"}}
+                # only here: AWS refuses a spot request's tags on an on-demand launch
+                kw["TagSpecifications"].append({"ResourceType": "spot-instances-request",
+                                                "Tags": [{"Key": "project", "Value": "homearea"}]})
             try:
                 inst = self.ec2.run_instances(**kw)["Instances"][0]
                 log.info("started %s %s (%s) for run %s", "spot" if spot else "on-demand", t, inst["InstanceId"], run)
@@ -191,6 +210,12 @@ def start(args: argparse.Namespace, commands: str) -> tuple[str, int]:
     print(f"run {run}: {sha[:10]}: {commands}")
     print(f"  logs:   hah cloud logs {run} -f\n  status: hah cloud status {run}\n  stop:   hah cloud stop {run}")
     rc = 0 if args.detach else follow(cloud, run)
+    if rc == INTERRUPTED and not args.on_demand and not args.no_retry:
+        # nothing of the run was saved (the cache goes up at the end): start again where AWS can't
+        # take the builder back
+        print("AWS took the spot builder back: starting the run again on demand (--no-retry to stop this)")
+        args.on_demand = True
+        return start(args, commands)
     return run, rc
 
 
@@ -218,10 +243,10 @@ def follow(cloud: Cloud, run: str, poll: float = 10.0) -> int:
             show()
             print(f"\nrun {run} {st['phase']} (exit {st['exit']})")
             return int(st["exit"] if st["exit"] is not None else 1)
-        if not cloud.instances(run) and time.time() - missing_since > 120:
-            print(f"\nrun {run}: the builder is gone without a final status (a spot interruption, or the "
-                  f"time limit). Last status: {st}")
-            return 1
+        if not cloud.instances(run) and time.time() - missing_since > 60:
+            reason = cloud.end_reason(run)
+            print(f"\nrun {run}: the builder is gone without a final status ({reason or 'unknown'}). Last status: {st}")
+            return INTERRUPTED if reason == "interrupted" else 1
         if cloud.instances(run):
             missing_since = time.time()
         time.sleep(poll)
@@ -230,6 +255,9 @@ def follow(cloud: Cloud, run: str, poll: float = 10.0) -> int:
 def cmd_build(args: argparse.Namespace) -> None:
     region = args.region
     cmds = [f"uv run hah build {shlex.quote(region)}"]
+    if args.corpus:
+        # the held-out addresses are in the builder's cache: make the answer key there
+        cmds.append(f"uv run python scripts/make_search_corpus.py {shlex.quote(region)}")
     if args.publish:
         version = f" --version {shlex.quote(args.version)}" if args.version else ""
         # the live checks are started from here when the run ends (the builder has no gh)
@@ -268,6 +296,8 @@ def cmd_status(args: argparse.Namespace) -> None:
         st = cloud.status(run) or {}
         inst = cloud.instances(run)
         state = ", ".join(f"{i['InstanceType']} {i['State']['Name']}" for i in inst) or "no instance"
+        if not inst and st.get("phase") not in ("done", "failed"):
+            st["phase"] = cloud.end_reason(run) or "lost"  # gone without a final status
         print(f"{run}  {st.get('phase', '?'):<10} exit={st.get('exit')}  {state}  updated {st.get('updated', '?')}")
     others = [i for i in cloud.instances() if not any(t["Key"] == "hah-run" for t in i.get("Tags", []))]
     for i in others:
@@ -292,13 +322,18 @@ def cmd_fetch(args: argparse.Namespace) -> None:
     listing = cloud.s3.list_objects_v2(Bucket=cloud.bucket, Prefix=f"out/{args.run}/").get("Contents", [])
     if not listing:
         raise SystemExit(f"no saved build for run {args.run} (results are kept 30 days)")
+    repo_root = Path(_git("rev-parse", "--show-toplevel"))
     for obj in listing:
         name = obj["Key"].rsplit("/", 1)[1]
-        log.info("fetching %s (%.0f MB) into %s", name, obj["Size"] / 1e6, out)
+        if name == "repo-files.tar.zst" and args.no_repo_files:
+            continue
+        # the build goes to pipeline/out; files the run made in the repo (a corpus) to this checkout
+        dest = repo_root if name == "repo-files.tar.zst" else out
+        log.info("fetching %s (%.0f MB) into %s", name, obj["Size"] / 1e6, dest)
         get = subprocess.Popen(["aws", "s3", "cp", f"s3://{cloud.bucket}/{obj['Key']}", "-"], stdout=subprocess.PIPE,
                                env=_aws_env())
         unz = subprocess.Popen(["zstd", "-dcq"], stdin=get.stdout, stdout=subprocess.PIPE)
-        subprocess.run(["tar", "-x", "-C", str(out)], stdin=unz.stdout, check=True)
+        subprocess.run(["tar", "-xv" if dest == repo_root else "-x", "-C", str(dest)], stdin=unz.stdout, check=True)
         if get.wait() or unz.wait():
             raise SystemExit("download failed")
 
@@ -312,6 +347,13 @@ def cmd_cache(args: argparse.Namespace) -> None:
         prefix = (args.paths[0].rstrip("/") + "/") if args.paths else ""
         subprocess.run(["aws", "s3", "ls", f"{dest}/{prefix}"], env=_aws_env(), check=False)
         return
+    if args.action == "push" and args.all:
+        # everything this machine has, but nothing half-written or local-only
+        cmd = ["aws", "s3", "sync", str(cache_dir()), dest, "--exclude", ".DS_Store", "--exclude", "*/.DS_Store",
+               "--exclude", ".publish.lock/*", "--exclude", ".secrets/*", "--exclude", "*tmp*", "--exclude", "osm-dev/*", "--no-progress"]
+        log.info("%s", " ".join(cmd))
+        subprocess.run(cmd, env=_aws_env(args.max_bandwidth), check=True)
+        return
     for p in args.paths or []:
         local = cache_dir() / p
         if args.action == "push" and not local.exists():
@@ -321,7 +363,7 @@ def cmd_cache(args: argparse.Namespace) -> None:
         src, dst = (str(local), remote) if args.action == "push" else (remote, str(local))
         cmd = ["aws", "s3", verb, src, dst, *(["--exclude", ".DS_Store"] if verb == "sync" else [])]
         log.info("%s", " ".join(cmd))
-        subprocess.run(cmd, env=_aws_env(), check=True)
+        subprocess.run(cmd, env=_aws_env(args.max_bandwidth), check=True)
 
 
 def cmd_secrets(args: argparse.Namespace) -> None:
@@ -377,11 +419,15 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
                        help="sync only these cache folders down (default: the whole cache)")
         p.add_argument("--no-save", action="store_true", help="don't keep pipeline/out in S3")
         p.add_argument("--detach", action="store_true", help="start it and return")
+        p.add_argument("--no-retry", action="store_true",
+                       help="if AWS takes a spot builder back, don't start again on demand")
 
     b = cs.add_parser("build", help="build a region (and with --publish, publish it)")
     b.add_argument("region")
     b.add_argument("--publish", action="store_true")
     b.add_argument("--version", help="data version for the publish (default: the manifest's)")
+    b.add_argument("--corpus", action="store_true",
+                   help="also make the search corpus (app/corpus/search/<region>.jsonl); `hah cloud fetch` brings it back")
     launch_opts(b)
     b.set_defaults(func=cmd_build)
 
@@ -406,11 +452,14 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
     f = cs.add_parser("fetch", help="download a run's build into pipeline/out")
     f.add_argument("run")
     f.add_argument("--out", default=str(DEFAULT_OUT))
+    f.add_argument("--no-repo-files", action="store_true", help="only the build, not files the run made in the repo")
     f.set_defaults(func=cmd_fetch)
 
     ca = cs.add_parser("cache", help="the S3 source cache: ls, push (from this machine's cache) or pull")
     ca.add_argument("action", choices=["ls", "push", "pull"])
     ca.add_argument("paths", nargs="*", help="paths relative to the cache folder")
+    ca.add_argument("--all", action="store_true", help="push: this machine's whole cache (what S3 lacks)")
+    ca.add_argument("--max-bandwidth", help='cap the transfer, e.g. "4MB/s" (a home upload is about 7 MB/s)')
     ca.set_defaults(func=cmd_cache)
 
     se = cs.add_parser("secrets", help="environment for the builder (SSM /homearea/env/): ls, push NAME…, rm NAME…")

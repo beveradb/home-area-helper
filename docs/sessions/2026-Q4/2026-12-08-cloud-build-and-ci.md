@@ -86,3 +86,28 @@ and publish on one-off AWS spot instances paid from the Nomad Karaoke account's 
 ## Related docs
 - `docs/handoff/2026-12-08-cloud-build-pipeline-handoff.md`, `docs/OPERATIONS.md`, `docs/ADDING-A-REGION.md`
 - Previous: `docs/sessions/2026-Q4/2026-12-08-countries-overnight.md`, `docs/sessions/2026-Q4/2026-12-08-us-states.md`
+
+## Afterwards: the cloud for every region, and the sources kept (2026-12-08, evening)
+**Andrew:** use the cloud for all new regions, not the laptop's disk and connection. Keep all
+source data on cheap cloud storage, so a rebuild of every region (say for a new feature) doesn't
+download it all again.
+- **Docs.**
+  - `CLAUDE.md` and `ADDING-A-REGION.md` ("Where to build: in the cloud") now make `hah cloud` the
+    way to build and publish. The Mac is for development only.
+  - `hah cloud build <id> --corpus` also makes the search corpus on the builder.
+  - `hah cloud fetch <run>` brings back the build and any files the run made in the repo. Tested
+    with `lu`: the corpus came out byte-identical; build and corpus took 73 s.
+- **Sources.**
+  - The Mac's cache (80 GB: every source since the start, except some OSM extracts deleted after
+    publishing for Norway, Sweden, Finland, Belgium, Czechia and New Zealand) is being copied to
+    S3 `cache/` with `hah cloud cache push --all --max-bandwidth 4MB/s`, at about 5–6 hours. It
+    never copies `.secrets/`: one token went up by mistake in the first minute and was deleted
+    from S3 at once.
+  - Every cloud run already syncs its downloads back.
+  - `teardown.sh --keep-cache` copies the cache into its own Deep Archive bucket (100 GB: about
+    $0.10 a month) before removing everything else.
+- **Spot interruptions.** AWS took a builder back 8 minutes into making Canada's address files.
+  A followed spot run now starts again on demand by itself, and `status` says `interrupted`. That
+  also showed that on-demand launches had never worked: the launch template tagged a spot request
+  that didn't exist. Fixed and tested.
+- Canada's address CSVs (all ten provinces) are being made on an on-demand builder for `ca`.

@@ -144,9 +144,6 @@ Resources:
           - ResourceType: volume
             Tags:
               - { Key: project, Value: homearea }
-          - ResourceType: spot-instances-request
-            Tags:
-              - { Key: project, Value: homearea }
 
   # What `hah cloud` on a laptop may do: start and stop builders, read and write the bucket,
   # store the build's secrets. Its access key is made by infra/aws/deploy.sh, not here.

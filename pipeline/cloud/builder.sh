@@ -71,7 +71,8 @@ if ! docker pull -q "$IMAGE"; then
   docker push -q "$IMAGE" || echo "push failed (the next run builds it again)"
 fi
 
-# --- sources
+# --- sources: the whole cache (S3 to the instance in one region is free and fast)
+aws configure set default.s3.max_concurrent_requests 64
 status cache-down
 if [ -n "$CACHE_PREFIXES" ]; then
   for p in $CACHE_PREFIXES; do aws s3 sync "s3://$BUCKET/cache/$p" "/data/cache/$p" --only-show-errors; done
@@ -96,7 +97,7 @@ echo "commands exited $RC"
 
 # --- keep what was downloaded, and the build
 status saving
-aws s3 sync /data/cache/ "s3://$BUCKET/cache/" --only-show-errors --exclude '.publish.lock/*' --exclude '*.tmp' --exclude 'tmp*'
+aws s3 sync /data/cache/ "s3://$BUCKET/cache/" --only-show-errors --exclude '.publish.lock/*' --exclude '.secrets/*' --exclude '*.tmp' --exclude 'tmp*'
 if [ "$SAVE_OUT" = 1 ]; then
   for d in /data/out/*/; do
     [ -d "$d" ] || continue
@@ -109,6 +110,18 @@ if [ "$SAVE_OUT" = 1 ]; then
       echo "SAVE FAILED for out/$r"; [ "$RC" = 0 ] && RC=1
     fi
   done
+fi
+# files the commands made or changed in the repo (a search corpus, a region's generated rows):
+# `hah cloud fetch` puts them in the local checkout
+cd /data/repo || exit 1
+changed=$(git status --porcelain --untracked-files=all | awk '{print $NF}' | grep -v '^pipeline/out/' || true)
+if [ -n "$changed" ]; then
+  echo "repo files made or changed:"; echo "$changed" | head -50
+  if echo "$changed" | tar -cf - -T - | zstd -q -T0 | aws s3 cp - "s3://$BUCKET/out/$RUN_ID/repo-files.tar.zst" --quiet; then
+    echo "saved them (hah cloud fetch $RUN_ID)"
+  else
+    echo "SAVE FAILED for the repo files"; [ "$RC" = 0 ] && RC=1
+  fi
 fi
 [ "$RC" = 0 ] && PHASE_DONE="done"
 exit "$RC"

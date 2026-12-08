@@ -7,6 +7,57 @@ Finding the data comes first: [`DATA-SOURCES.md`](DATA-SOURCES.md) records every
 rejected so far and has a playbook (what's global, what's usually national, what's hard, a list of
 candidates per country, and what in the code is still GB- or South Carolina-specific).
 
+## Where to build: in the cloud (the default since 2026-12-08)
+
+Build and publish every region on a one-off AWS builder with `hah cloud`, not on the Mac (Andrew,
+2026-12-08). The builder has 32–64 GB RAM, 474–950 GB of NVMe and a fast, fresh IP that Geofabrik
+hasn't throttled. It costs Andrew nothing: it runs on the Nomad Karaoke AWS credits, at most $100
+a month, and a small region costs a few cents. The source cache lives in S3 and is kept between
+runs, so a rebuild of every region downloads nothing that was fetched before. How it works and
+what it costs: `OPERATIONS.md`, "Building in the cloud".
+
+Every command runs from `pipeline/` with the personal `.envrc` loaded:
+`direnv exec ~/Projects/beveradb uv run hah cloud …`. The usual loop for a new region:
+
+```bash
+git push -u origin HEAD                          # the builder checks out this commit from GitHub
+hah cloud build <id> --corpus                    # build + hah validate + the search corpus; follows the log
+hah cloud fetch <run>                            # the build into pipeline/out; the corpus into app/corpus/search/
+uv run hah serve --out out --port 8788 &         # then the corpus test against it (app/: HAH_DATA_URL=http://localhost:8788 npx vitest run src/search.corpus.test.ts)
+#   …fix, commit, push, build again…
+hah cloud build <id> --publish --version <date>  # when it's right: build, validate against live, publish, live checks
+```
+
+What else it does:
+- **Size.** Use `--size small` (32 GB) for a state or a small country. The default `large` (64 GB)
+  is for France, Canada or Germany.
+- **One step, or anything else:** `hah cloud run -- "uv run hah build <id> --only zones"`. Any
+  commands, run in `pipeline/`.
+- **Files a run makes in the repo** (a corpus, generated rows) come back with `hah cloud fetch`.
+  Commit them as usual.
+- **Sources only the Mac has** (a converter's output, a `ManualDownloadRequired` file saved from a
+  browser): `hah cloud cache push <path under the cache>`. Better, run the converter on the builder:
+  `hah cloud run -- "uv run python scripts/make_x.py && uv run hah build <id>"`. Sources go to S3
+  after every run.
+- **Secrets** a build reads from the environment: `hah cloud secrets push NAME` (copied from your
+  environment into SSM). The builder gets every one.
+- **Watching a run:** `hah cloud status`, `hah cloud logs <run> -f`, `hah cloud stop <run>`. A run
+  powers off by itself at `--max-hours` (6).
+- **Spot interruptions.** Builders are spot instances, and AWS can take one back at any moment.
+  One was reclaimed 8 minutes in on 2026-12-08. The run's work is lost, because the cache goes up
+  only at the end. A followed run then starts again on demand by itself, unless `--no-retry`.
+  A `--detach`ed run shows `interrupted` in `hah cloud status`: start it again with `--on-demand`.
+  For anything over an hour, start with `--on-demand`: about three times the price, and nothing
+  lost.
+- **A refresh** (new OSM, new timetables): `hah cloud run -- "rm /cache/osm/<extract> && uv run hah
+  build <id>"`. The cache in S3 is replaced by the new download at the end of the run.
+
+**On the Mac**, `uv run hah build <id>` still works the same way. Use it for quick development
+(a county extract, one step, `--out out-dev`) and for tests. Don't publish from the Mac. If a
+source only the Mac can fetch turns up, push it into the cache (above) and build in the cloud.
+**Never delete sources from any cache after a publish**: they are what a rebuild of every region
+reuses.
+
 ## 1. Create the adapter
 
 `pipeline/hah/regions/<id>.py` (id like `us-sc` → module `us_sc.py`) exposing:
@@ -355,13 +406,7 @@ What a country needs, in the order that works:
 
 ## Building a big region (since 2026-12-08)
 
-The Mac has room for a state or a small country. Anything with a multi-GB extract or tens of
-millions of addresses (France, Canada, Germany) builds on a one-off AWS builder:
-`hah cloud build <region> [--publish]` (`docs/OPERATIONS.md`, "Building in the cloud"). The
-builder checks out a **pushed** commit, so push the region's branch first. It fetches every
-`Source` itself, from a fresh IP with fast bandwidth. Sources that only exist on the Mac have to be
-sent up first with `hah cloud cache push <cache path>`: outputs of converter scripts (`make_nar_csv.py`,
-`make_gnaf_csv.py`, …) and `ManualDownloadRequired` files. Alternatively, run the converter on the
-builder: `hah cloud run -- "uv run python scripts/make_nar_csv.py … && uv run hah build ca"`.
-Afterwards, `hah cloud fetch <run>` brings the build back for `make_search_corpus.py` and the
-corpus test (`uv run hah serve --out out`).
+The same as any region (see "Where to build" at the top), with `--size large` (the default) and,
+for a build of more than a few hours, `--on-demand` (a spot interruption would lose the run) and
+`--max-hours` to fit. France's address register and Canada's national extract were the reasons
+this moved off the Mac.

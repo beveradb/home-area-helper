@@ -5,8 +5,12 @@ Static site + browser routing engine + offline data pipeline. Start with the new
 `docs/DATA-SOURCES.md` (every data source, and the playbook for new regions).
 
 - **Default branch is `main`.** Merging to it deploys the app to Cloudflare Pages.
-- **Data is not deployed by CI.** It's built and published from the Mac:
-  `cd pipeline && uv run hah build gb && uv run hah publish gb` (see `docs/OPERATIONS.md`).
+- **Data is not deployed by CI.** Regions are built and published **in the cloud** (Andrew,
+  2026-12-08): `cd pipeline && direnv exec ~/Projects/beveradb uv run hah cloud build <id> --corpus
+  [--publish]` runs on a one-off AWS builder (Nomad Karaoke credits, ≤ $100 a month), so a build
+  needs neither the Mac's disk nor its connection. Push the branch first: the builder checks it
+  out. The source cache lives in S3 and is kept: never delete sources after a publish. Build on
+  the Mac only for quick development (`docs/ADDING-A-REGION.md`, "Where to build"; `docs/OPERATIONS.md`).
 - **Data sources are catalogued in `docs/DATA-SOURCES.md`.** Any session that tests, adopts or
   rejects a data source updates `docs/DATA-SOURCES.md` with what it found and why (status,
   licence checked against the publisher's page, numbers).
