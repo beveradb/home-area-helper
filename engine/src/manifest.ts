@@ -93,6 +93,9 @@ export interface RegionManifest {
   geocode: {
     postcodes: string;
     names: string;
+    /** Two-letter name keys too big for one shard: a word starting with one is looked up by its
+     * first three letters ("cas"), a two-letter word by the key and "_" ("ca_"). */
+    namesSplit?: string[];
     /** How postcode-like input is read and sharded. Older manifests lack it: "uk". */
     postcode?: "uk" | "us-zip" | "nl" | "pattern" | "none";
     /**

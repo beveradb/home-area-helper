@@ -32,7 +32,7 @@ import jsonschema
 import requests
 
 from .find import GENERIC_STREET, LANGUAGE_GENERIC, STOP_WORDS, street_words
-from .geocode import normalise, pattern_key, postcode_key
+from .geocode import name_key, normalise, pattern_key, postcode_key
 from .manifest import check
 from .publish import MAX_OBJECT_BYTES, PUBLIC_URL
 
@@ -395,12 +395,13 @@ def lookup(region_dir: Path, m: dict, place: dict) -> str | None:
         every = normalise(place["name"]).split()
         tokens = [t for t in every if not (t in KIND_HINTS and len(every) > 1)]
         tok = next((t for t in tokens if len(t) >= 2 and t not in STOP_WORDS), None) or next((t for t in tokens if len(t) >= 2), None)
-        p = geo / "names" / f"{tok[:2]}.json" if tok else None
+        key = name_key(tok, set(m["geocode"].get("namesSplit", []))) if tok else None
+        p = geo / "names" / f"{key}.json" if key else None
         if not p or not p.exists():
             return None
         want = normalise(place["name"])
         hit = any(normalise(e[0]) == want and (not place.get("kind") or e[1] == place["kind"]) for e in _json(p))
-        return f"names/{tok[:2]}.json" if hit else None
+        return f"names/{key}.json" if hit else None
     if not m["geocode"].get("find"):
         return None
     want = street_words(place["name"])

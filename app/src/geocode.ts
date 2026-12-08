@@ -273,6 +273,17 @@ export interface GeocoderOptions {
   admin?: string;
   /** a US region's home state (the manifest's `geocode.state`) */
   state?: StateNames;
+  /** two-letter name keys split by three letters (the manifest's `geocode.namesSplit`) */
+  namesSplit?: string[];
+}
+
+/** The names shard a normalised word is filed under (`name_key` in pipeline/hah/geocode.py): its
+ * first two letters, or three where the build split that key ("cas"; a two-letter word "ca_"). */
+export function nameKey(word: string, split?: ReadonlySet<string> | string[]): string {
+  const k = word.slice(0, 2);
+  const isSplit = Array.isArray(split) ? split.includes(k) : !!split?.has(k);
+  if (!isSplit) return k;
+  return word.length >= 3 ? word.slice(0, 3) : `${k}_`;
 }
 
 /** A country's postcodes, described by its data (see `PostcodeFormat` in pipeline/hah/regions/country.py). */
@@ -780,7 +791,7 @@ export class Geocoder {
     if (!keyTok || tokens.every((t) => STOP.has(t))) return [];
     // the shard is named by the word as typed (and the expanded word: "mt" is filed under "mo")
     const raw = normalise(query).split(" ").find((t) => t.length >= 2 && !STOP.has(t) && !(KIND_HINTS[t] && all.length > 1));
-    const keys = [...new Set([keyTok.slice(0, 2), ...(raw ? [raw.slice(0, 2)] : [])])];
+    const keys = [...new Set([keyTok, ...(raw ? [raw] : [])].map((w) => nameKey(w, this.opts.namesSplit)))];
     const [shard, areas] = await Promise.all([
       Promise.all(keys.map((k) => this.getJSON<NameEntry[]>(`geocode/names/${k}.json`).catch(() => null))).then((s) => [...new Set(s.flatMap((x) => x ?? []))]),
       this.admin(),
@@ -1483,6 +1494,7 @@ export function geocoderFor(manifest: RegionManifest, base: string, fetchFn?: ty
     language: manifest.geocode.language,
     admin: manifest.geocode.admin,
     state: manifest.geocode.state,
+    namesSplit: manifest.geocode.namesSplit,
     locale: manifest.locale,
     find: manifest.geocode.find,
     bbox: manifest.bbox,

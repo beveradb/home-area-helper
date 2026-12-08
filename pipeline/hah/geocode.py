@@ -17,6 +17,7 @@ import io
 import json
 import math
 import re
+import shutil
 import unicodedata
 import zipfile
 from collections import defaultdict
@@ -54,8 +55,32 @@ def normalise(text: str) -> str:
     return t.strip()
 
 
-def shard_keys(name: str) -> set[str]:
-    return {w[:2] for w in normalise(name).split() if len(w) >= 2}
+#: words a name is never looked up by (the app's STOP in app/src/geocode.ts, find.py's STOP_WORDS):
+#: the app looks a name up by its first other word, so a name isn't filed under these unless it has
+#: nothing else. Spanish names are full of "de" and "la" ("Villanueva de la Serena"): filed under
+#: them, those two shards were 11 MB each (2026-12-08).
+NAME_STOP = frozenset({"the", "of", "and", "at", "in", "on", "for", "a", "an", "de", "la", "le", "by"})
+#: a names shard bigger than this (bytes of JSON) is split by the first three letters of its words
+#: ("ca" -> "cas", "cam", …; a two-letter word "ca" under "ca_"); the manifest lists the split keys
+#: (``geocode.namesSplit``) and the app looks those up by three letters
+NAMES_SPLIT_BYTES = 3_000_000
+
+
+def shard_keys(name: str, split: frozenset[str] | set[str] = frozenset()) -> set[str]:
+    """The names shards a name is filed under: the first two letters of each of its words (of
+    three for a word whose two letters are in ``split``), leaving out NAME_STOP words unless the
+    name has no other."""
+    words = [w for w in normalise(name).split() if len(w) >= 2]
+    words = [w for w in words if w not in NAME_STOP] or words
+    return {name_key(w, split) for w in words}
+
+
+def name_key(word: str, split: frozenset[str] | set[str] = frozenset()) -> str:
+    """The names shard for a normalised word (``nameKey`` in app/src/geocode.ts)."""
+    k = word[:2]
+    if k not in split:
+        return k
+    return word[:3] if len(word) >= 3 else f"{k}_"
 
 
 # Other names people use: short and official forms, and Welsh and Gaelic names ("Caerdydd",
@@ -335,17 +360,35 @@ def add_context(entries: list[list], max_km: float = 25.0, away: list[bool] | No
         e.insert(5, ctx)
 
 
-def write_gazetteer(entries: list[list], out_dir: Path) -> dict:
+def _gazetteer_shards(entries: list[list], split: frozenset[str]) -> dict[str, list[list]]:
     shards: dict[str, list[list]] = defaultdict(list)
     for e in entries:
-        for k in shard_keys(e[0]) | (shard_keys(e[6]) if len(e) > 6 else set()):
+        for k in shard_keys(e[0], split) | (shard_keys(e[6], split) if len(e) > 6 else set()):
             shards[k].append(e)
+    return shards
+
+
+def _shard_json(items: list[list]) -> str:
+    return json.dumps(sorted(items, key=lambda e: -e[4]), separators=(",", ":"), ensure_ascii=False)
+
+
+def names_split(names_dir: Path) -> list[str]:
+    """The two-letter keys a build split by three letters (the files ``cas.json``, ``ca_.json``)."""
+    return sorted({p.stem[:2] for p in names_dir.glob("*.json") if len(p.stem) == 3}) if names_dir.is_dir() else []
+
+
+def write_gazetteer(entries: list[list], out_dir: Path) -> dict:
+    shards = _gazetteer_shards(entries, frozenset())
+    split = frozenset(k for k, items in shards.items() if len(_shard_json(items).encode()) > NAMES_SPLIT_BYTES)
+    if split:
+        shards = _gazetteer_shards(entries, split)
     names_dir = out_dir / "geocode" / "names"
+    if names_dir.is_dir():
+        shutil.rmtree(names_dir)  # a rebuild's split may differ: no stale two-letter shard left behind
     names_dir.mkdir(parents=True, exist_ok=True)
     for k, items in shards.items():
-        items.sort(key=lambda e: -e[4])
-        (names_dir / f"{k}.json").write_text(json.dumps(items, separators=(",", ":"), ensure_ascii=False))
-    return {"names": len(entries), "shards": len(shards)}
+        (names_dir / f"{k}.json").write_text(_shard_json(items))
+    return {"names": len(entries), "shards": len(shards), **({"split": sorted(split)} if split else {})}
 
 
 def near_cell(lon: float, lat: float) -> str:

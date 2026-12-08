@@ -9,7 +9,7 @@ from pathlib import Path
 import jsonschema
 
 from .find import FIND_META
-from .geocode import NEAR_META
+from .geocode import NEAR_META, names_split
 
 SCHEMA = json.loads((Path(__file__).parent / "manifest.schema.json").read_text())
 
@@ -117,6 +117,8 @@ def build_manifest(out_dir: Path, region: dict, *, version: str | None = None, t
                   **({"coverageNote": zones["coverageNote"]} if zones.get("coverageNote") else {})},
         **({"walkability": {k: walk[k] for k in ("file", "layer", "minzoom", "maxzoom", "step", "note")}} if walk else {}),
         "geocode": {"postcodes": "geocode/pc/{outward}.json", "names": "geocode/names/{key}.json",
+                    # two-letter keys too big for one shard: looked up by a word's first three letters
+                    **({"namesSplit": split} if (split := names_split(out_dir / "geocode" / "names")) else {}),
                     "postcode": postcode,
                     **({"postcodeFormat": postcode_format} if postcode_format else {}),
                     **({"language": language} if language else {}),
