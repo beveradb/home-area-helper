@@ -1,0 +1,123 @@
+"""The shared country module and its parts. No network and no GDAL: every source is stubbed."""
+
+import io
+import json
+import zipfile
+
+import jsonschema
+import pytest
+
+from hah import manifest as manifest_mod
+from hah.geocode import build_pattern_postcodes, pattern_key
+from hah.regions.country import Country, PostcodeFormat, geofabrik, mobility_feeds, read_geonames_postcodes
+from hah.zones.index import Indicator, combine, deciles, index_meta, number, zone_data
+
+
+def test_pattern_postcodes_shards_areas_and_repeats(tmp_path):
+    rows = [("M5V 3L9", -79.39, 43.64), ("m5v 2t6", -79.38, 43.65), ("M5V 3L9", -79.37, 43.66), ("K1A 0B1", -75.7, 45.42), ("x", 0, 0)]
+    meta = build_pattern_postcodes(rows, tmp_path, shard=3, areas=(3,))
+    assert meta == {"postcodes": 3, "outwards": 2, "postcodeAreas": 2}
+    m5v = json.loads((tmp_path / "geocode/pc/M5V.json").read_text())
+    assert m5v["M5V3L9"] == [-79.38, 43.65]  # the middle of its two rows
+    assert m5v["M5V"] == [-79.38, 43.65] and set(m5v) == {"M5V", "M5V2T6", "M5V3L9"}
+    assert pattern_key("k1a 0b1") == "K1A0B1"
+    # a rebuild clears what was there
+    build_pattern_postcodes([("2000", 151.2, -33.87), ("2010", 151.21, -33.88)], tmp_path, shard=2)
+    assert sorted(p.name for p in (tmp_path / "geocode/pc").iterdir()) == ["20.json"]
+
+
+def test_uk_layout_for_northern_ireland(tmp_path):
+    build_pattern_postcodes([("BT1 5GS", -5.93, 54.6), ("BT71 4AA", -6.7, 54.5)], tmp_path, shard=1, scheme="uk")
+    assert json.loads((tmp_path / "geocode/pc/BT1.json").read_text()) == {"BT15GS": [-5.93, 54.6]}
+    assert (tmp_path / "geocode/pc/BT71.json").exists()
+
+
+def test_read_geonames_postcodes(tmp_path):
+    z = tmp_path / "AU.zip"
+    with zipfile.ZipFile(z, "w") as f:
+        f.writestr("readme.txt", "about")
+        f.writestr("AU.txt", "AU\t2000\tSydney\tNew South Wales\tNSW\t\t\t\t\t-33.87\t151.21\t4\n"
+                             "AU\t0800\tDarwin\tNorthern Territory\tNT\t\t\t\t\t-12.46\t130.84\t4\nAU\tbad\n")
+    assert list(read_geonames_postcodes(z)) == [("2000", 151.21, -33.87), ("0800", 130.84, -12.46)]
+    assert list(read_geonames_postcodes(z, [140, -40, 155, -30])) == [("2000", 151.21, -33.87)]
+
+
+def test_mobility_feeds_by_country_and_box(tmp_path):
+    cat = tmp_path / "feeds.csv"
+    head = ("id,data_type,location.country_code,redirect.id,status,provider,name,urls.latest,urls.direct_download,urls.license,"
+            "location.bounding_box.minimum_latitude,location.bounding_box.maximum_latitude,"
+            "location.bounding_box.minimum_longitude,location.bounding_box.maximum_longitude")
+    rows = ["mdb-1,gtfs,IE,,active,Dublin Bus,,https://m/1.zip,,CC BY,53.2,53.5,-6.5,-6.0",
+            "mdb-2,gtfs,IE,,deprecated,Old,,https://m/2.zip,,,53.2,53.5,-6.5,-6.0",
+            "mdb-3,gtfs,GB,,active,Translink,Metro,https://m/3.zip,,,54.5,54.7,-6.1,-5.8",
+            "mdb-4,gtfs,IE,,active,No box,,https://m/4.zip,,,,,,",
+            "mdb-5,gtfs,IE,,active,FlixBus,,https://m/5.zip,,,50,56,-10,-5",
+            "mdb-6,gtfs-rt,IE,,active,Realtime,,https://m/6,,,50,56,-10,-5"]
+    cat.write_text(head + "\n" + "\n".join(rows) + "\n")
+    feeds = mobility_feeds([-10.7, 51.3, -5.3, 55.5], ("IE", "GB"), prefix="ie", skip=("flixbus",), catalogue=cat)
+    assert [f.id for f in feeds] == ["mdb-1", "mdb-3"]
+    assert feeds[1].source.attribution == "Translink (Metro)" and feeds[0].source.key == "transit/ie/mdb-1.zip"
+
+
+def test_deciles_number_and_combine():
+    assert deciles({str(i): float(i) for i in range(20)})["0"] == 1
+    assert deciles({str(i): float(i) for i in range(20)}, higher_is_better=False)["0"] == 10
+    assert [number(v) for v in ("12", "1,5", "1,234", "..", "x", " 7.5 ", None, "")] == [12.0, 1.5, 1234.0, None, None, 7.5, None, None]
+    income = {"a": 10.0, "b": 20.0, "c": 30.0}
+    jobless = {"a": 9.0, "b": 5.0}  # c has no figure
+    both = combine([(income, True), (jobless, False)], at_least=2)
+    assert set(both) == {"a", "b"} and both["b"] > both["a"]
+    assert set(combine([(income, True), (jobless, False)])) == {"a", "b", "c"}
+
+
+def test_zone_data_and_meta():
+    ranked = {"overall": {"A1": 3, "A2": 9}, "crime": {"A1": 5}}
+    z = zone_data("ie", {"A1": "Ballymun"}, ranked)
+    assert z["A1"].deciles == {"overall": 3, "crime": 5} and z["A2"].name == "A2" and z["A2"].nation == "ie"
+    inds = [Indicator("overall", "Deprivation", "Index 2022", "What it is.", featured=True), Indicator("crime", "Crime", "Crime", "Recorded crime.")]
+    meta = index_meta(nations={"ie": ("Ireland", 2)}, indicators=inds, decile_note="Ranked.", coverage_note="Only here.", sources=[])
+    assert [i["id"] for i in meta["indicators"]] == ["overall", "crime"] and meta["indicators"][0]["featured"]
+    assert meta["nations"] == {"ie": {"name": "Ireland", "zones": 2}}
+    with pytest.raises(ValueError):
+        Indicator("wealth", "Wealth", "x", "y")
+
+
+def _country(**kw):
+    return Country(id="xx", name="Testland", bbox=[0.0, 0.0, 2.0, 2.0], default_view={"center": [1, 1], "zoom": 6},
+                   osm=[geofabrik("europe/testland")], profile="ie", admin_levels=(2, 6), show_level=6, home="Testland",
+                   zones=lambda out: {}, attribution=[{"text": "© OpenStreetMap contributors"}], **kw)
+
+
+def test_country_region_steps_and_area():
+    c = _country()
+    assert c.region == {"id": "xx", "name": "Testland", "bbox": [0.0, 0.0, 2.0, 2.0], "defaultView": {"center": [1, 1], "zoom": 6}, "units": "metric"}
+    assert len(c.steps()) == 7 and c.within is None
+    ring = [[0, 0], [4, 0], [4, 4], [0, 4]]
+    c = _country(area=ring)
+    assert c.bbox == [0.0, 0.0, 4.0, 4.0] and c.region["area"] == ring and c.within(1, 1) and not c.within(5, 5)
+    with pytest.raises(ValueError):
+        _country(postcode=PostcodeFormat(r"\d{4}", 2))
+    assert c.build_transit(None) is None  # no feeds: no step
+
+
+def test_country_manifest(tmp_path):
+    (tmp_path / "roads").mkdir()
+    (tmp_path / "basemap").mkdir()
+    inds = [Indicator("overall", "Deprivation", "Index", "Help.", featured=True)]
+    (tmp_path / "zones-meta.json").write_text(json.dumps(index_meta(
+        nations={"xx": ("Testland", 10)}, indicators=inds, decile_note="n", coverage_note="c", sources=[])))
+    (tmp_path / "roads/roads-meta.json").write_text(json.dumps({
+        "walk": {"z": 12, "maxSpeedMs": 1.34}, "cycle": {"z": 11, "maxSpeedMs": 4.4}, "drive": {"z": 10, "maxSpeedMs": 34.7}}))
+    (tmp_path / "basemap/basemap-meta.json").write_text(json.dumps(
+        {"file": "basemap/xx.pmtiles", "glyphs": "basemap/fonts/{fontstack}/{range}.pbf", "sprite": "basemap/sprites/v4", "maxzoom": 13}))
+    fmt = PostcodeFormat(r"[A-Z]\d[A-Z](?:\s?\d[A-Z]\d)?", 3, areas=(3,), label="Postal code", area_label="Postal code area")
+    links = [{"name": "Homes", "url": "https://example.test/?lat={lat}&lon={lon}", "shape": "circle"}]
+    m = _country(postcode=fmt, postcodes=lambda: [], country_names=("Testland", "TL"), home_links=links).build_manifest(tmp_path)
+    jsonschema.validate(m, manifest_mod.SCHEMA)
+    assert m["geocode"]["postcode"] == "pattern" and m["geocode"]["countryNames"] == ["Testland", "TL"]
+    assert m["geocode"]["postcodeFormat"] == {"pattern": fmt.pattern, "shard": 3, "position": "end", "label": "Postal code",
+                                              "areaLabel": "Postal code area", "areas": [3]}
+    assert m["portals"] == [] and m["homeLinks"] == links and "listings" not in m and m["units"] == "metric"
+    m = _country(postcode="uk", postcodes=lambda: []).build_manifest(tmp_path)
+    assert m["geocode"]["postcode"] == "uk" and "postcodeFormat" not in m["geocode"]
+    assert _country().build_manifest(tmp_path)["geocode"]["postcode"] == "none"
