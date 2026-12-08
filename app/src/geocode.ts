@@ -206,7 +206,11 @@ export function findPostcode(text: string): { outward: string; full: string } | 
 
 export interface GeocoderOptions {
   /** how postcode-like input is read and sharded (the manifest's `geocode.postcode`) */
-  postcode?: "uk" | "us-zip" | "nl";
+  postcode?: "uk" | "us-zip" | "nl" | "pattern" | "none";
+  /** with `postcode: "pattern"`, how the country writes its codes (the manifest's `geocode.postcodeFormat`) */
+  postcodeFormat?: PostcodeFormat;
+  /** what people write for the country at the end of an address (the manifest's `geocode.countryNames`) */
+  countryNames?: string[];
   /** the language addresses are written in, where it isn't English (the manifest's `geocode.language`) */
   language?: "nl";
   /** the region's spelling, for the kind of place shown beside a name */
@@ -223,6 +227,44 @@ export interface GeocoderOptions {
   admin?: string;
   /** a US region's home state (the manifest's `geocode.state`) */
   state?: StateNames;
+}
+
+/** A country's postcodes, described by its data (see `PostcodeFormat` in pipeline/hah/regions/country.py). */
+export interface PostcodeFormat {
+  pattern: string;
+  shard: number;
+  areas?: number[];
+  position: "end" | "before-town";
+  label: string;
+  areaLabel?: string;
+}
+
+/** A typed code as the data files it: letters and digits only, upper case. */
+export const patternKey = (code: string) => code.toUpperCase().replace(/[^A-Z0-9]/g, "");
+
+/**
+ * A postcode in what was typed, for a country whose format the data describes: the whole text
+ * ("2000", "D02 X285"), or a code where the country puts it in an address: last ("12 Smith St,
+ * Sydney NSW 2000") or before the town at the end ("12 rue de Rivoli, 75001 Paris"). Never the
+ * number an address starts with. `rest` is the text without it.
+ */
+export function postcodeInText(text: string, format: PostcodeFormat): { code: string; whole: boolean; rest: string } | null {
+  const q = text.trim();
+  const whole = new RegExp(`^(?:${format.pattern})$`, "i").exec(q);
+  if (whole) return { code: whole[0], whole: true, rest: "" };
+  const tail = format.position === "end" ? String.raw`[\s,]*$` : String.raw`(?=[\s,]+[^\d,]+$)`;
+  const m = new RegExp(String.raw`(?<=[\s,])(?:${format.pattern})${tail}`, "i").exec(q);
+  if (!m) return null;
+  const rest = (q.slice(0, m.index) + " " + q.slice(m.index + m[0].length)).replace(/\s+/g, " ").replace(/\s*,\s*(?:,\s*)*/g, ", ").replace(/^[,\s]+|[,\s]+$/g, "");
+  return { code: m[0].replace(/[\s,]+$/, ""), whole: false, rest };
+}
+
+/** The country's own names dropped from the end of what was typed ("…, Dublin 2, Ireland"). */
+export function dropCountry(text: string, names: string[] | undefined): string {
+  if (!names?.length) return text;
+  const alt = names.map((n) => escape(n)).join("|");
+  const out = text.replace(new RegExp(String.raw`[\s,]+(?:${alt})[\s,.]*$`, "i"), "");
+  return out.trim().length >= 2 ? out : text;
 }
 
 export interface FindMeta {
@@ -503,6 +545,10 @@ export class Geocoder {
   private readonly nl: boolean;
   /** addresses written the Dutch way: the number after the street, streets as one word */
   private readonly dutch: boolean;
+  /** a country whose postcodes its data describes (`postcode: "pattern"`) */
+  private readonly format: PostcodeFormat | null;
+  /** UK postcodes (districts, sectors, OS grid references) */
+  private readonly ukCodes: boolean;
   private readonly kindLabel: Record<string, string>;
   private readonly state?: StateNames;
   private readonly stateWord: string | null;
@@ -513,6 +559,8 @@ export class Geocoder {
   ) {
     this.zip = opts.postcode === "us-zip";
     this.nl = opts.postcode === "nl";
+    this.format = opts.postcode === "pattern" ? (opts.postcodeFormat ?? null) : null;
+    this.ukCodes = !opts.postcode || opts.postcode === "uk";
     this.dutch = opts.language === "nl";
     this.kindLabel = opts.locale === "en-US" ? table({ ...KIND_LABEL, neighbourhood: "Neighborhood" }) : KIND_LABEL;
     // data built before 2026-12-03 doesn't name its state; the only US region then was South Carolina
@@ -590,6 +638,14 @@ export class Geocoder {
   async nlPostcode(digits: string, letters = ""): Promise<LngLat | null> {
     const shard = await this.getJSON<Record<string, LngLat>>(`geocode/pc/${digits}.json`).catch(() => null);
     return shard?.[`${digits}${letters.toUpperCase()}`] ?? null;
+  }
+
+  /** A point for a code of a country whose format the data describes, or null when there is no such code. */
+  async patternPostcode(code: string): Promise<LngLat | null> {
+    if (!this.format) return null;
+    const key = patternKey(code);
+    const shard = await this.getJSON<Record<string, LngLat>>(`geocode/pc/${key.slice(0, this.format.shard)}.json`).catch(() => null);
+    return shard?.[key] ?? null;
   }
 
   /** A US ZIP code's point, from the shard named by its first three digits. */
@@ -1110,7 +1166,7 @@ export class Geocoder {
   /** A point read from coordinates, a map link or a Plus Code; flagged when it's off this region's map. */
   private async point(text: string, around?: LngLat): Promise<PlaceResult[] | null> {
     // OS grid references only where they mean something: "SC 2920" is a ZIP being typed
-    const p = parsePlace(text, { grid: !this.zip && !this.nl });
+    const p = parsePlace(text, { grid: this.ukCodes });
     if (!p) return null;
     if (p.kind === "short-link")
       return [
@@ -1159,7 +1215,7 @@ export class Geocoder {
    * looking at), so the Starbucks nearby comes before one across the state.
    */
   async search(query: string, around?: LngLat, fixTypos = true): Promise<PlaceResult[]> {
-    const raw = query.trim();
+    const raw = dropCountry(query.trim(), this.opts.countryNames);
     if (raw.length < 2) return [];
     // `around` is passed down, not kept: two searches at once each rank around their own spot
     const pt = await this.point(raw, around);
@@ -1204,7 +1260,21 @@ export class Geocoder {
         // the number alone would find things numbered like it anywhere
         if (/^\d+\s?[a-z]?(?:\s?[-/]\s?[a-z\d]{1,4})?$/i.test(nameQuery)) return postcodeAfter ? [postcodeAfter] : [];
       }
-    } else {
+    } else if (this.format) {
+      // the whole text a code or one of its areas; or a code where an address has it, which is
+      // dropped from the address and says roughly where. A number that isn't a code is left alone
+      const found = postcodeInText(q, this.format);
+      const at = found ? await this.patternPostcode(found.code) : null;
+      if (found && at) {
+        const key = patternKey(found.code);
+        const area = !!this.format.areas?.includes(key.length);
+        const here: PlaceResult = { label: found.code.toUpperCase().replace(/\s+/g, " "), detail: area ? (this.format.areaLabel ?? this.format.label) : this.format.label, kind: "postcode", at };
+        if (found.whole || found.rest.length < 2 || /^\d+\s?[a-z]?$/i.test(found.rest)) return [here];
+        postcodeAfter = here;
+        nameQuery = found.rest;
+        if (!around) around = at;
+      }
+    } else if (this.ukCodes) {
       const pc = findPostcode(q);
       const sector = SECTOR_PC.exec(q);
       // a district with a place's name beside it: "M14 Manchester", "Islington N1"
@@ -1310,7 +1380,12 @@ export class Geocoder {
       const at = await this.zipCode(zip);
       if (at) return { label: text, detail: "ZIP code", kind: "postcode", at };
     }
-    const pc = this.zip ? null : findPostcode(text);
+    if (this.format) {
+      const found = postcodeInText(text, this.format);
+      const at = found ? await this.patternPostcode(found.code) : null;
+      if (at) return { label: text, detail: this.format.label, kind: "postcode", at };
+    }
+    const pc = this.ukCodes ? findPostcode(text) : null;
     if (pc) {
       const at = await this.postcode(pc.full);
       if (at) return { label: text, detail: "Postcode", kind: "postcode", at };
@@ -1328,6 +1403,8 @@ export class Geocoder {
 export function geocoderFor(manifest: RegionManifest, base: string, fetchFn?: typeof fetch): Geocoder {
   return new Geocoder(base, fetchFn, {
     postcode: manifest.geocode.postcode,
+    postcodeFormat: manifest.geocode.postcodeFormat,
+    countryNames: manifest.geocode.countryNames,
     language: manifest.geocode.language,
     admin: manifest.geocode.admin,
     state: manifest.geocode.state,

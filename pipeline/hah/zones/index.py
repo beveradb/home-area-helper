@@ -1,0 +1,192 @@
+"""Shared parts for a country's neighbourhood measure (2026-12-08): ranking values into deciles,
+joining them to boundaries, and the ``zones-meta.json`` every reader writes. A country's own
+reader (``zones/<country>.py``) names its indicators and reads its files; this does the rest.
+``leefbaarometer.py`` (the Netherlands) and ``acs.py`` (US states) were written before it and
+keep their own copies of the words.
+
+Every value becomes a decile 1-10 ranked within the country (or the part of it that has its own
+index), **10 the best-off tenth**. An index that publishes its own deciles keeps them (turned
+round when its 1 is the best-off); one that publishes scores or ranks is ranked here.
+"""
+
+from __future__ import annotations
+
+import json
+import subprocess
+from collections.abc import Iterable, Iterator
+from dataclasses import dataclass
+from pathlib import Path
+
+from .canonical import CANONICAL, ZoneData
+
+LEVELS = [
+    {"value": 0, "label": "Any", "short": "Any"},
+    {"value": 4, "label": "Avoid the worst 30%", "short": "Top 70%"},
+    {"value": 6, "label": "Better half", "short": "Top half"},
+    {"value": 8, "label": "Best 30%", "short": "Top 30%"},
+    {"value": 10, "label": "Best 10%", "short": "Top 10%"},
+]
+
+
+@dataclass(frozen=True)
+class Indicator:
+    """One filter the region offers: a canonical id (``canonical.CANONICAL``), the label shown,
+    what its publisher calls it, and a sentence or two saying what it measures."""
+
+    id: str
+    label: str
+    source: str
+    help: str
+    featured: bool = False
+    chip: str | None = None
+    #: the two ends of its scale, worst first
+    scale: tuple[str, str] = ("Worst", "Best")
+    ends: tuple[str, str] = ("Anywhere", "Only the best areas")
+
+    def __post_init__(self) -> None:
+        if self.id not in CANONICAL:
+            raise ValueError(f"unknown indicator {self.id}: add it to zones/canonical.py")
+
+
+def deciles(values: dict[str, float], *, higher_is_better: bool = True) -> dict[str, int]:
+    """Rank ``values`` into deciles 1-10, 10 the best tenth. Equal values share the decile of the
+    first of them."""
+    order = sorted(values, key=lambda k: values[k] if higher_is_better else -values[k])
+    n = len(order)
+    out: dict[str, int] = {}
+    prev, prev_d = None, 0
+    for i, code in enumerate(order):
+        v = values[code]
+        d = prev_d if v == prev else min(10, (i * 10) // n + 1)
+        out[code] = d
+        prev, prev_d = v, d
+    return out
+
+
+def number(text) -> float | None:
+    """A figure from a statistics office's file, or None for its ways of saying "none": blanks,
+    dashes, "NA", "..", "x", "c" (confidential), "s" (suppressed), "nd", "F"."""
+    if text is None:
+        return None
+    if isinstance(text, (int, float)):
+        return None if text != text else float(text)
+    t = str(text).strip().replace("−", "-")
+    if not t or t.lower() in {"na", "n/a", "nan", "null", "..", "...", "-", "--", "x", "c", "s", "nd", "f", "np", "nc", "ns", "*", "z"}:
+        return None
+    try:
+        return float(t.replace(",", "")) if not ("," in t and "." not in t and t.count(",") == 1 and len(t.split(",")[1]) != 3) else float(t.replace(",", "."))
+    except ValueError:
+        return None
+
+
+def zscores(values: dict[str, float]) -> dict[str, float]:
+    """Standardised values (mean 0, standard deviation 1), for an index made of several measures."""
+    n = len(values)
+    if n < 2:
+        return {k: 0.0 for k in values}
+    mean = sum(values.values()) / n
+    sd = (sum((v - mean) ** 2 for v in values.values()) / n) ** 0.5 or 1.0
+    return {k: (v - mean) / sd for k, v in values.items()}
+
+
+def combine(measures: list[tuple[dict[str, float], bool]], *, at_least: int = 1) -> dict[str, float]:
+    """An own index from several measures, as ``acs.py`` makes the US one: each standardised,
+    turned so that higher is better, and averaged with equal weights over the measures an area
+    has (``at_least`` of them, or it is left out). ``measures``: (values, higher_is_better)."""
+    parts = [({k: (v if up else -v) for k, v in zscores(vals).items()}) for vals, up in measures]
+    out: dict[str, float] = {}
+    for code in set().union(*[p.keys() for p in parts]) if parts else ():
+        got = [p[code] for p in parts if code in p]
+        if len(got) >= at_least:
+            out[code] = sum(got) / len(got)
+    return out
+
+
+def zone_data(nation: str, names: dict[str, str], ranked: dict[str, dict[str, int]], *, need: str = "overall") -> dict[str, ZoneData]:
+    """``ZoneData`` per area from deciles per indicator (``ranked[indicator][code]``); an area
+    without the ``need`` indicator is left out (``need=""`` keeps every area with any)."""
+    codes = set(ranked[need]) if need else set().union(*[set(v) for v in ranked.values()])
+    zones = {}
+    for code in codes:
+        z = ZoneData(code=code, name=names.get(code) or code, nation=nation,
+                     deciles={ind: vals[code] for ind, vals in ranked.items() if code in vals})
+        z.validate()
+        zones[code] = z
+    return zones
+
+
+def geojson_features(path: Path, *, layer: str | None = None, select: Iterable[str] = (), s_srs: str | None = None,
+                     where: str | None = None, cache: Path | None = None) -> Iterator[dict]:
+    """A boundary file's features in WGS84, through ``ogr2ogr`` (any format GDAL reads: a
+    shapefile in a zip as ``/vsizip/…``, a GeoPackage, GeoJSON), made once into GeoJSON lines
+    beside it (or at ``cache``)."""
+    out = cache or path.with_name(path.name + (f".{layer}" if layer else "") + ".geojsonseq")
+    if not (out.exists() and out.stat().st_size > 0):
+        src = f"/vsizip/{path}" if path.suffix.lower() == ".zip" and not str(path).startswith("/vsizip/") else str(path)
+        tmp = out.with_name(out.name + ".partial")
+        cmd = ["ogr2ogr", "-f", "GeoJSONSeq", str(tmp), src, *([layer] if layer else []), "-t_srs", "EPSG:4326",
+               "-lco", "COORDINATE_PRECISION=6", "-nlt", "PROMOTE_TO_MULTI"]
+        if select:
+            cmd += ["-select", ",".join(select)]
+        if s_srs:
+            cmd += ["-s_srs", s_srs]
+        if where:
+            cmd += ["-where", where]
+        subprocess.run(cmd, check=True)
+        tmp.replace(out)
+    with open(out, encoding="utf-8") as f:
+        for line in f:
+            line = line.strip().lstrip("\x1e")
+            if line:
+                yield json.loads(line)
+
+
+def index_meta(*, nations: dict[str, tuple[str, int]], indicators: list[Indicator], sources_by_nation: dict[str, dict[str, str]] | None = None,
+               decile_note: str, coverage_note: str, sources: list[dict]) -> dict:
+    """``zones-meta.json``. ``nations``: code -> (name as written in a sentence, zones written).
+    ``sources_by_nation``: where parts of the region have different indices, each one's name for
+    each indicator it has (else every nation has every indicator, under ``Indicator.source``)."""
+    from .build import MAX_ZOOM, MIN_ZOOM
+
+    def in_nations(ind: Indicator) -> dict[str, str]:
+        if sources_by_nation is None:
+            return {nat: ind.source for nat in nations}
+        return {nat: names[ind.id] for nat, names in sources_by_nation.items() if ind.id in names}
+
+    return {
+        "layer": "zones",
+        "minzoom": MIN_ZOOM,
+        "maxzoom": MAX_ZOOM,
+        "indicators": [
+            {
+                "id": ind.id,
+                "label": ind.label,
+                "nations": in_nations(ind),
+                "featured": ind.featured,
+                "words": {"chip": ind.chip or ind.label, "help": ind.help, "levels": [dict(level) for level in LEVELS],
+                          "ends": list(ind.ends), "scale": list(ind.scale)},
+            }
+            for ind in indicators if in_nations(ind)
+        ],
+        "nations": {nat: {"name": name, "zones": n} for nat, (name, n) in nations.items()},
+        "decileNote": decile_note,
+        "coverageNote": coverage_note,
+        "sources": sources,
+    }
+
+
+def write_zones(out_dir: Path, features: Iterable[dict], data: dict[str, ZoneData], code_key: str, name_key: str | None,
+                meta_for, *, min_share: float = 0.98) -> dict:
+    """Join ``data`` to boundary ``features`` and write ``zones.pmtiles`` and ``zones-meta.json``.
+    ``meta_for(counts)`` makes the meta from the zones written per nation. Fails when fewer than
+    ``min_share`` of the scored areas found a boundary (the wrong year's boundaries, usually)."""
+    from .build import join_features, write_pmtiles
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    counts = write_pmtiles(join_features(features, data, code_key, name_key), out_dir / "zones.pmtiles")
+    wrote = sum(counts.values())
+    if wrote < min_share * len(data):
+        raise RuntimeError(f"zones missing boundaries: wrote {wrote} of {len(data)} scored areas")
+    meta = meta_for(counts)
+    (out_dir / "zones-meta.json").write_text(json.dumps(meta, indent=1))
+    return meta

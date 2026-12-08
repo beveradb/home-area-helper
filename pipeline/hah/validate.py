@@ -32,7 +32,7 @@ import jsonschema
 import requests
 
 from .find import GENERIC_STREET, STOP_WORDS, street_words
-from .geocode import normalise, postcode_key
+from .geocode import normalise, pattern_key, postcode_key
 from .manifest import check
 from .publish import MAX_OBJECT_BYTES, PUBLIC_URL
 
@@ -378,6 +378,9 @@ def lookup(region_dir: Path, m: dict, place: dict) -> str | None:
         code = place["code"]
         if m["geocode"].get("postcode") == "us-zip":
             shard, key = code[:3], code
+        elif m["geocode"].get("postcode") == "pattern":
+            key = pattern_key(code)
+            shard = key[: m["geocode"]["postcodeFormat"]["shard"]]
         elif m["geocode"].get("postcode") == "nl":
             key = code.replace(" ", "").upper()  # "1012 LG", or a four-digit area "1012"
             shard = key[:4]
