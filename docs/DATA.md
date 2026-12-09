@@ -1821,3 +1821,30 @@ The whole country, clipped to a ring of the country plus 20 km (`[5.47, 46.99, 1
 the town 91%; towns 98%, villages 99%, postcodes 100%); floors in `thresholds.json` a few points
 under. Named searches (`search.data.test.ts`) include "Hauptstr. 120, 69117 Heidelberg" and
 "Koeln" (umlauts written out are indexed as other names).
+
+## Hong Kong (`hk`)
+
+The whole territory, clipped to a ring of Hong Kong plus about 3 km (`[113.78, 22.12, 114.47,
+22.61]`; `pipeline/hah/regions/hk.py`); a strip of Shenzhen is inside it, as far as Geofabrik's
+extract reaches. Kilometres. Built on `hah cloud` (spot, small), 2026-12-09. Sources and licences:
+`DATA-SOURCES.md`, "Hong Kong (`hk`)".
+
+- **Zones:** 2,252 small areas: C&SD's 2021 Small Subunit Groups, 72 of them merged by the index
+  and dissolved from their parts. One indicator: `overall`, "Household economic status", the Health
+  Bureau's GHESI 2021 mean household decile ranked into tenths, 10 the most well-off (chip
+  "Economic status"; levels worded as for income). No caution: no protected ingredient. Each zone
+  is named after the nearest OSM neighbourhood, suburb, town or village within 2 km.
+- **Roads, places, walkability:** Geofabrik `asia/china/hong-kong` (38 MB), read with English
+  names (`hah/osm_names.py`); speed profile `hk` (50 unsigned, expressways 80 unless signed;
+  untuned). Admin levels 3 (Hong Kong, home), 5 (Hong Kong Island, Kowloon, New Territories) and 6
+  (the 18 districts, shown after a place name). A street or a name is written with its suburb or
+  new town (`context_kinds`: town and suburb). English addresses: the number before the street.
+- **Addresses:** the Address Lookup Service's buildings (182,274; 2,088 held out: Tseung Kwan O and
+  Tsing Yi); its housing estates, named buildings and villages are named things in search.
+- **Postcodes:** none (Hong Kong has none).
+- **Timetables:** the Hong Kong Community GTFS (MTR, Light Rail, buses, about half the green
+  minibuses, ferries) and the Transport Department's trams and Peak Tram (stops between the first
+  and last timed by distance). The "train" button is "MTR, light rail & tram".
+- **Basemap:** Protomaps to z13, not cut to an outline (Shenzhen shows as context).
+- **Homes:** Centaline on the site's map (rent and buy, listings `centaline`); no links.
+
