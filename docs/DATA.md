@@ -1863,7 +1863,8 @@ report: `docs/research/2026-12-08-countries/ch-impl.md`.
 
 ### Search (2026-12-09)
 
-`app/corpus/search/ch.jsonl`, 560 cases: 96% first right (addresses in full 96%, with the town
+`app/corpus/search/ch.jsonl`, 560 cases: 96% first right, on the build and on the published data
+(`ch/2026-12-09`, published from run `20261209-201046-a820`) (addresses in full 96%, with the town
 93%, typed 97%; towns 98%, villages 95%, postcodes 100%). The misses are almost all numbers
 OpenStreetMap lacks in held-out Delémont (the index has the register's for real users). Floors in
 `thresholds.json` a few points under. Named searches include "Genf" (Genève), "Buchs SG" and
