@@ -37,7 +37,7 @@ def test_region_config():
     assert (c.profile, c.locale, c.timezone, c.holidays, c.language) == ("hk", "en-GB", "Asia/Hong_Kong", "HK", None)
     assert c.admin_levels == (3, 5, 6) and c.show_level == 6 and c.home == "Hong Kong"
     assert c.postcode is None and c.english_names and c.context_kinds == ("town", "suburb")
-    assert "Hong Kong" in c.country_names and "Kowloon" in c.country_names
+    assert "Hong Kong" in c.country_names and "Kowloon" not in c.country_names
     assert c.osm[0].url == "https://download.geofabrik.de/asia/china/hong-kong-latest.osm.pbf"
     assert c.listings == {"url": "https://listings.homearea.info", "channels": ["rent", "buy"], "source": "centaline"}
 
@@ -48,12 +48,6 @@ def test_module_exposes_the_build_steps_and_loads_by_its_id():
     for step in STEPS:
         assert callable(getattr(hk, f"build_{step}")), step
     assert _region("hk") is hk
-
-
-def test_feeds_are_the_community_feed():
-    feeds = hk.feeds()
-    assert [f.source.url for f in feeds] == ["https://files.mobilitydatabase.org/mdb-2933/latest.zip"]
-    assert feeds[0].source.licence.startswith("ODbL")
 
 
 def test_attribution_credits_every_source():
@@ -241,3 +235,47 @@ def test_named_rows_estates_buildings_villages():
     assert ("A Kung Ngam", "Village") in by
     # the held-out area's building would give its street away
     assert ("The Wellington", "Building") not in by
+
+
+# ---- timetables ---------------------------------------------------------------------------------
+def test_untimed_stops_get_times_by_distance():
+    at = {"a": (114.0, 22.0), "b": (114.001, 22.0), "c": (114.003, 22.0), "d": (114.004, 22.0)}
+    rows = [{"trip_id": "t", "stop_id": s, "stop_sequence": str(i + 1), "arrival_time": t, "departure_time": t, "timepoint": "1" if t else "0"}
+            for i, (s, t) in enumerate([("a", "07:00:00"), ("b", ""), ("c", ""), ("d", "07:04:00")])]
+    out = hk.interpolate(list(reversed(rows)), at)
+    assert [r["arrival_time"] for r in out] == ["07:00:00", "07:01:00", "07:03:00", "07:04:00"]
+    assert hk.interpolate(rows[1:3], at) == []  # nothing timed: nothing to go on
+
+
+def write_td(path):
+    files = {
+        "agency.txt": "agency_id,agency_name,agency_url,agency_timezone\nKMB,KMB,https://kmb.hk,Asia/Hong_Kong\nTRAM,HK Tramways,https://hktramways.com,Asia/Hong_Kong\n",
+        "routes.txt": "route_id,agency_id,route_short_name,route_long_name,route_type\n1,KMB,1,Bus,3\n4001,TRAM,,Shau Kei Wan - Western Market,0\n",
+        "trips.txt": "route_id,service_id,trip_id\n1,287,bus-1\n4001,287,tram-1\n",
+        "stops.txt": "stop_id,stop_name,stop_lat,stop_lon\na,A,22.28,114.15\nb,B,22.28,114.16\nc,C,22.28,114.17\nz,Z,22.3,114.2\n",
+        "stop_times.txt": "trip_id,arrival_time,departure_time,stop_id,stop_sequence\nbus-1,07:00:00,07:00:00,z,1\nbus-1,07:10:00,07:10:00,a,2\n"
+                          "tram-1,07:00:00,07:00:00,a,1\ntram-1,,,b,2\ntram-1,07:10:00,07:10:00,c,3\n",
+        "calendar.txt": "service_id,monday,tuesday,wednesday,thursday,friday,saturday,sunday,start_date,end_date\n287,1,1,1,1,1,0,0,20200101,20991231\n",
+        "frequencies.txt": "trip_id,start_time,end_time,headway_secs\ntram-1,07:00:00,09:00:00,120\nbus-1,07:00:00,09:00:00,600\n",
+    }
+    with zipfile.ZipFile(path, "w") as z:
+        for name, text in files.items():
+            z.writestr(name, text)
+
+
+def test_feeds_add_the_transport_departments_trams(cache):
+    import csv
+    import io
+
+    td = cache / hk.GTFS_TD.key
+    td.parent.mkdir(parents=True)
+    write_td(td)
+    feeds = hk.feeds()
+    assert [f.id for f in feeds] == ["hk-community", "td-trams"]
+    assert feeds[0].source.url == "https://files.mobilitydatabase.org/mdb-2933/latest.zip"
+    with zipfile.ZipFile(cache / hk.TD_TRAMS.key) as z:
+        routes = list(csv.DictReader(io.TextIOWrapper(z.open("routes.txt"))))
+        times = list(csv.DictReader(io.TextIOWrapper(z.open("stop_times.txt"))))
+        freq = list(csv.DictReader(io.TextIOWrapper(z.open("frequencies.txt"))))
+    assert [r["agency_id"] for r in routes] == ["TRAM"] and [f["trip_id"] for f in freq] == ["tram-1"]
+    assert [(r["stop_id"], r["arrival_time"]) for r in times] == [("a", "07:00:00"), ("b", "07:05:00"), ("c", "07:10:00")]

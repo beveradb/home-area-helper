@@ -25,8 +25,9 @@ Sources and why: ``docs/DATA-SOURCES.md`` ("Hong Kong") and the research,
 - Timetables: the Hong Kong Community GTFS ("Just Use Wheels", ODbL, rebuilt daily from
   data.gov.hk and OSM): MTR (ten lines), Light Rail, KMB, Citybus, green minibuses (about half the
   routes), New Lantao Bus, MTR Bus and ferries, every stop timed. The Transport Department's own
-  feed has no MTR and times only each trip's first and last stop, so it isn't used: trams, the
-  Peak Tram, red minibuses and the other half of the green minibuses are missing.
+  feed has no MTR and times only each trip's first and last stop: its trams and the Peak Tram are
+  read from it, with the stops between given times by distance (``td_trams``). Red minibuses
+  (no timetable anywhere) and the other half of the green minibuses are missing.
 - Homes: Centaline (hk.centanet.com), on the map through the listings service (its map search
   takes a box; the drawn area is clipped there) and a link to its own map list of the same box.
 """
@@ -38,9 +39,10 @@ import json
 import zipfile
 from collections import defaultdict
 from collections.abc import Iterator
+from pathlib import Path
 
 from ..address_points import AddressPoints, title
-from ..sources import Source, fetch
+from ..sources import Source, cache_dir, fetch
 from ..transit import Feed
 from ..zones import hk as zones_hk
 from .country import OSM_ATTRIBUTION, PROTOMAPS_ATTRIBUTION, WALKABILITY_ATTRIBUTION, Country, geofabrik
@@ -155,9 +157,123 @@ GTFS_HK = Source(
 )
 
 
+#: the Transport Department's feed: read only for what the community feed lacks (the trams)
+GTFS_TD = Source(
+    key="transit/hk/td-pt-headway-en.zip",
+    url="https://static.data.gov.hk/td/pt-headway-en/gtfs.zip",
+    licence="data.gov.hk Terms of Use (free, commercial use allowed, attribution)",
+    attribution="Transport Department, Headway information of public transport services (DATA.GOV.HK)",
+)
+#: made from GTFS_TD by td_trams(): Hong Kong Tramways and the Peak Tram, every stop timed
+TD_TRAMS = Source(
+    key="transit/hk/td-trams.zip",
+    url=GTFS_TD.url,
+    licence=GTFS_TD.licence,
+    attribution="Transport Department: Hong Kong Tramways and the Peak Tram (DATA.GOV.HK)",
+)
+TRAM_AGENCIES = ("TRAM", "PTRAM")
+
+
+def _secs(t: str) -> int | None:
+    try:
+        h, m, s = (int(x) for x in t.strip().split(":"))
+    except ValueError:
+        return None
+    return h * 3600 + m * 60 + s
+
+
+def _hms(v: float) -> str:
+    v = int(round(v))
+    return f"{v // 3600:02d}:{v % 3600 // 60:02d}:{v % 60:02d}"
+
+
+def interpolate(rows: list[dict], at: dict[str, tuple[float, float]]) -> list[dict]:
+    """One trip's stop times with the untimed stops given times between the timed ones before and
+    after them, in proportion to the distance along the stops (the Transport Department times only
+    a trip's first and last stop)."""
+    import math
+
+    rows = sorted(rows, key=lambda r: int(r["stop_sequence"]))
+    dist = [0.0]
+    for a, b in zip(rows, rows[1:]):
+        (x1, y1), (x2, y2) = at.get(a["stop_id"], (0.0, 0.0)), at.get(b["stop_id"], (0.0, 0.0))
+        dist.append(dist[-1] + math.hypot((x2 - x1) * math.cos(math.radians(y1)), y2 - y1))
+    timed = [i for i, r in enumerate(rows) if _secs(r["arrival_time"] or "") is not None]
+    if len(timed) < 2:
+        return []
+    out = []
+    for i, r in enumerate(rows):
+        if i < timed[0] or i > timed[-1]:
+            continue
+        t = _secs(r["arrival_time"] or "")
+        if t is None:
+            lo = max(j for j in timed if j < i)
+            hi = min(j for j in timed if j > i)
+            t0, t1 = _secs(rows[lo]["departure_time"] or rows[lo]["arrival_time"]), _secs(rows[hi]["arrival_time"])
+            span = dist[hi] - dist[lo]
+            share = (dist[i] - dist[lo]) / span if span > 0 else (i - lo) / (hi - lo)
+            t = t0 + (t1 - t0) * share
+            r = {**r, "arrival_time": _hms(t), "departure_time": _hms(t), **({"timepoint": "0"} if "timepoint" in r else {})}
+        out.append(r)
+    return out
+
+
+def td_trams(src: Path, dest: Path, agencies: tuple[str, ...] = TRAM_AGENCIES) -> Path:
+    """A feed of the Transport Department's ``agencies`` alone, every stop timed (``interpolate``)."""
+    import csv
+    import io
+
+    def read(z: zipfile.ZipFile, name: str) -> list[dict]:
+        if name not in z.namelist():
+            return []
+        return list(csv.DictReader(io.TextIOWrapper(z.open(name), encoding="utf-8-sig", newline="")))
+
+    with zipfile.ZipFile(src) as z:
+        agency = [r for r in read(z, "agency.txt") if r["agency_id"] in agencies]
+        routes = [r for r in read(z, "routes.txt") if r["agency_id"] in agencies]
+        route_ids = {r["route_id"] for r in routes}
+        trips = [r for r in read(z, "trips.txt") if r["route_id"] in route_ids]
+        trip_ids = {r["trip_id"] for r in trips}
+        services = {r["service_id"] for r in trips}
+        by_trip: dict[str, list[dict]] = defaultdict(list)
+        with z.open("stop_times.txt") as f:
+            for r in csv.DictReader(io.TextIOWrapper(f, encoding="utf-8-sig", newline="")):
+                if r["trip_id"] in trip_ids:
+                    by_trip[r["trip_id"]].append(r)
+        stop_ids = {r["stop_id"] for rows in by_trip.values() for r in rows}
+        stops = [r for r in read(z, "stops.txt") if r["stop_id"] in stop_ids]
+        at = {r["stop_id"]: (float(r["stop_lon"]), float(r["stop_lat"])) for r in stops}
+        files = {
+            "agency.txt": agency, "routes.txt": routes, "trips.txt": trips, "stops.txt": stops,
+            "calendar.txt": [r for r in read(z, "calendar.txt") if r["service_id"] in services],
+            "calendar_dates.txt": [r for r in read(z, "calendar_dates.txt") if r["service_id"] in services],
+            "frequencies.txt": [r for r in read(z, "frequencies.txt") if r["trip_id"] in trip_ids],
+            "stop_times.txt": [r for rows in by_trip.values() for r in interpolate(rows, at)],
+        }
+    if not routes or not files["stop_times.txt"]:
+        raise RuntimeError(f"{src}: no {', '.join(agencies)} services")
+    tmp = dest.with_name(dest.name + ".partial")
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as out:
+        for name, rows in files.items():
+            if not rows:
+                continue
+            buf = io.StringIO()
+            w = csv.DictWriter(buf, fieldnames=list(dict.fromkeys(k for r in rows for k in r)), lineterminator="\n")
+            w.writeheader()
+            w.writerows(rows)
+            out.writestr(name, buf.getvalue())
+    tmp.replace(dest)
+    return dest
+
+
 def feeds() -> list[Feed]:
-    """The community feed: MTR, Light Rail, buses, green minibuses and ferries."""
-    return [Feed("hk-community", GTFS_HK)]
+    """The community feed (MTR, Light Rail, buses, green minibuses, ferries) and the Transport
+    Department's trams, which it lacks."""
+    trams = cache_dir() / TD_TRAMS.key
+    if not (trams.exists() and trams.stat().st_size > 0):
+        td_trams(fetch(GTFS_TD), trams)
+    return [Feed("hk-community", GTFS_HK), Feed("td-trams", TD_TRAMS)]
 
 
 # Homes (docs/DATA-SOURCES.md, "Hong Kong"): Centaline's map search takes a box; the listings
@@ -172,7 +288,7 @@ ATTRIBUTION = [
     {"text": "Small area boundaries: Census and Statistics Department (2021 Population Census), via CSDI",
      "url": "https://portal.csdi.gov.hk"},
     {"text": "Addresses: Address Lookup Service, Digital Policy Office (DATA.GOV.HK)", "url": "https://www.als.gov.hk"},
-    {"text": "Timetables: Hong Kong Community GTFS (ODbL), from DATA.GOV.HK and OpenStreetMap",
+    {"text": "Timetables: Hong Kong Community GTFS (ODbL), from DATA.GOV.HK and OpenStreetMap; trams: Transport Department (DATA.GOV.HK)",
      "url": "https://github.com/wheelstransit/hongkong-community-gtfs"},
     WALKABILITY_ATTRIBUTION,
 ]
@@ -201,12 +317,14 @@ COUNTRY = Country(
     units="metric",
     locale="en-GB",
     postcode=None,
-    country_names=("Hong Kong", "Hong Kong SAR", "HKSAR", "HK", "Kowloon", "KLN", "New Territories", "NT"),
+    # (not "Kowloon" or "New Territories": the app drops one name from the end, and "West Kowloon"
+    # is a place)
+    country_names=("Hong Kong", "Hong Kong SAR", "HKSAR", "HK"),
     address_points=ADDRESS_POINTS,
     feeds=feeds,
     holidays="HK",
     timezone="Asia/Hong_Kong",
-    mode_labels={"train": "MTR & light rail"},
+    mode_labels={"train": "MTR, light rail & tram"},
     portals=PORTALS,
     listings=LISTINGS,
     english_names=True,
