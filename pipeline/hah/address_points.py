@@ -231,8 +231,13 @@ def _held(r: dict, hold_out: dict[str, frozenset[str]]) -> bool:
 
 
 def parse_rows(rows, schema: str, bbox: list[float], hold_out: dict[str, frozenset[str]] | None = None,
-               city_fields: tuple[str, ...] = ("Post_Comm", "Inc_Muni", "Uninc_Comm")) -> tuple[list[Point], int]:
-    """The points inside ``bbox`` with a number and a street, and how many were held out."""
+               city_fields: tuple[str, ...] = ("Post_Comm", "Inc_Muni", "Uninc_Comm"), tally: dict | None = None) -> tuple[list[Point], int]:
+    """The points inside ``bbox`` with a number and a street, and how many were held out.
+    ``tally`` counts the rows inside the box (``inBox``) and those kept (``kept``): a register
+    whose numbers or streets don't read is a shortfall ``hah validate`` fails."""
+    tally = tally if tally is not None else {}
+    tally.setdefault("inBox", 0)
+    tally.setdefault("kept", 0)
     w, s, e, n = bbox
     out: list[Point] = []
     held = 0
@@ -246,6 +251,7 @@ def parse_rows(rows, schema: str, bbox: list[float], hold_out: dict[str, frozens
             continue
         if not (w <= lon <= e and s <= lat <= n):
             continue
+        tally["inBox"] += 1
         if schema == "bag":
             number, street, city, code = bag_number(r), _v(r, "openbare_ruimte_naam"), _v(r, "woonplaats_naam"), _v(r, "postcode")
         elif schema == "nena":
@@ -260,6 +266,7 @@ def parse_rows(rows, schema: str, bbox: list[float], hold_out: dict[str, frozens
             continue
         if not number.strip("0"):
             continue  # "0 Colby Road": a parcel with no house yet (Vermont's file has thousands)
+        tally["kept"] += 1
         out.append((street, number, city, code, round(lon, 5), round(lat, 5)))
     return out, held
 
@@ -292,8 +299,12 @@ def csv_rows(ap: AddressPoints):
             yield from rows(f)
 
 
-def parse_csv_rows(rows, ap: AddressPoints, bbox: list[float]) -> tuple[list[Point], int]:
-    """The points of a ``csv`` register inside ``bbox`` with a number and a street, and how many were held out."""
+def parse_csv_rows(rows, ap: AddressPoints, bbox: list[float], tally: dict | None = None) -> tuple[list[Point], int]:
+    """The points of a ``csv`` register inside ``bbox`` with a number and a street, and how many were held out
+    (``tally``: as ``parse_rows``)."""
+    tally = tally if tally is not None else {}
+    tally.setdefault("inBox", 0)
+    tally.setdefault("kept", 0)
     c = ap.columns
     for need in ("street", "number", "lon", "lat"):
         if need not in c:
@@ -313,31 +324,38 @@ def parse_csv_rows(rows, ap: AddressPoints, bbox: list[float]) -> tuple[list[Poi
             continue
         if not (w <= lon <= e and s <= lat <= n):
             continue
+        tally["inBox"] += 1
         street, number = _v(r, c["street"]), _v(r, c["number"])
         if "letter" in c:
             number += _v(r, c["letter"]).lower()
         number = number.replace(" ", "")
         if not number or not street or not any(ch.isdigit() for ch in number):
             continue
+        tally["kept"] += 1
         out.append((fix(street), number, fix_city(_v(r, c["city"])) if "city" in c else "", _v(r, c["postcode"]) if "postcode" in c else "",
                     round(lon, 5), round(lat, 5)))
     return out, held
 
 
-def read_points(ap: AddressPoints, bbox: list[float]) -> tuple[list[Point], int]:
-    """A region's address points, less those held out (and how many were)."""
+def read_points(ap: AddressPoints, bbox: list[float], tally: dict | None = None) -> tuple[list[Point], int]:
+    """A region's address points, less those held out (and how many were). ``tally``: rows in the
+    box and rows kept (``parse_rows``)."""
     if ap.schema == "csv":
+<<<<<<< HEAD
         return parse_csv_rows(csv_rows(ap), ap, bbox)
     if ap.schema == "rows":
         if ap.rows is None:
             raise ValueError("rows address points need their rows")
         return parse_csv_rows(ap.rows(), ap, bbox)
+=======
+        return parse_csv_rows(csv_rows(ap), ap, bbox, tally)
+>>>>>>> origin/main
     if ap.schema == "bag":
         points: list[Point] = []
         held = 0
         for path in bag_csvs(ap):
             with open(path, encoding="utf-8", newline="") as f:
-                got, h = parse_rows(csv.DictReader(f), "bag", bbox, ap.hold_out)
+                got, h = parse_rows(csv.DictReader(f), "bag", bbox, ap.hold_out, tally=tally)
             points += got
             held += h
         return points, held
@@ -361,4 +379,4 @@ def read_points(ap: AddressPoints, bbox: list[float]) -> tuple[list[Point], int]
             canon = {f.lower(): f for f in dict.fromkeys([*NENA_FIELDS, *ap.city_fields, *ap.hold_out])}
             canon |= {own.lower(): nena for nena, own in ap.aliases.items()}
             reader.fieldnames = [canon.get(f.lower(), f) for f in reader.fieldnames or []]
-        return parse_rows(reader, "nena" if ap.schema == "nena-csv" else ap.schema, bbox, ap.hold_out, ap.city_fields)
+        return parse_rows(reader, "nena" if ap.schema == "nena-csv" else ap.schema, bbox, ap.hold_out, ap.city_fields, tally)

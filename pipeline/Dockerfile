@@ -18,6 +18,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       osmium-tool p7zip-full libarchive-tools git curl unzip jq ca-certificates libsqlite3-0 zlib1g \
  && rm -rf /var/lib/apt/lists/*
 COPY --from=tippecanoe /opt/tippecanoe/bin/ /usr/local/bin/
+# Node, for `hah plausible` (the app's own engine searches the build before it's published)
+COPY --from=node:22-bookworm-slim /usr/local/bin/node /usr/local/bin/node
+COPY --from=node:22-bookworm-slim /usr/local/lib/node_modules /usr/local/lib/node_modules
+RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm && ln -s ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx \
+ && node --version && npm --version
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
 RUN set -eux; arch="$(uname -m)"; \
     case "$arch" in aarch64) pm=arm64; rc=arm64 ;; x86_64) pm=x86_64; rc=amd64 ;; *) exit 1 ;; esac; \

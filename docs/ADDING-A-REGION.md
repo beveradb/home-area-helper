@@ -25,8 +25,16 @@ hah cloud build <id> --corpus                    # build + hah validate + the se
 hah cloud fetch <run>                            # the build into pipeline/out; the corpus into app/corpus/search/
 uv run hah serve --out out --port 8788 &         # then the corpus test against it (app/: HAH_DATA_URL=http://localhost:8788 npx vitest run src/search.corpus.test.ts)
 #   …fix, commit, push, build again…
-hah cloud build <id> --publish --version <date>  # when it's right: build, validate against live, publish, live checks
+hah cloud build <id> --publish --version <date>  # when it's right: build, validate against live, hah plausible, publish, live checks
 ```
+
+**What a region must pass before it ships** (all automatic; nobody signs it off):
+- **`hah validate`:** files, counts against live (or against the region it replaces), search
+  shards, known places, transit feeds with service on the day, no step that did less than it could.
+- **`hah plausible`:** real searches from its 5 biggest towns (GeoNames). Every rule passes, and
+  every warning is fixed or accepted with a reason. Read `plausible.md` in the build: the numbers
+  should look like a place you know. `OPERATIONS.md`, "Is the answer believable?".
+- **The search corpus** above its floors.
 
 What else it does:
 - **Size.** Use `--size small` (32 GB) for a state or a small country. The default `large` (64 GB)

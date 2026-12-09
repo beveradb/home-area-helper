@@ -1,0 +1,119 @@
+{
+ "made": "2026-12-09",
+ "towns": 2,
+ "regions": {
+  "us-sc": [
+   "transit-towns"
+  ],
+  "nz": [
+   "transit-region",
+   "transit-beats-walk@Christchurch"
+  ],
+  "isl": [
+   "transit-towns"
+  ],
+  "fi": [
+   "transit-region",
+   "transit-beats-walk@Espoo"
+  ],
+  "us-ga": [
+   "transit-region",
+   "transit-beats-walk@Atlanta",
+   "transit-beats-walk@Columbus",
+   "peer-transitRatio@Atlanta"
+  ],
+  "us-wi": [
+   "transit-region",
+   "transit-beats-walk@Milwaukee",
+   "peer-transitRatio@Milwaukee"
+  ],
+  "us-va": [
+   "transit-region",
+   "transit-beats-walk@Virginia Beach",
+   "transit-beats-walk@Norfolk"
+  ],
+  "us-nd": [
+   "transit-towns"
+  ],
+  "us-wv": [
+   "transit-towns"
+  ],
+  "us-ri": [
+   "transit-towns"
+  ],
+  "us-in": [
+   "transit-region",
+   "transit-beats-walk@Indianapolis",
+   "transit-beats-walk@Fort Wayne",
+   "peer-transitRatio@Indianapolis"
+  ],
+  "us-ne": [
+   "transit-region",
+   "transit-beats-walk@Omaha"
+  ],
+  "us-sd": [
+   "transit-towns"
+  ],
+  "us-ms": [
+   "transit-towns",
+   "walkability-varies@Jackson"
+  ],
+  "us-wy": [
+   "transit-towns"
+  ],
+  "us-nh": [
+   "transit-towns"
+  ],
+  "us-id": [
+   "transit-region",
+   "transit-beats-walk@Boise"
+  ],
+  "us-ar": [
+   "transit-region",
+   "transit-beats-walk@Little Rock"
+  ],
+  "us-ma": [
+   "transit-region",
+   "transit-beats-walk@Worcester"
+  ],
+  "us-mt": [
+   "transit-towns"
+  ],
+  "us-ok": [
+   "transit-region",
+   "transit-beats-walk@Tulsa"
+  ],
+  "us-la": [
+   "transit-region",
+   "transit-beats-walk@Baton Rouge"
+  ],
+  "us-az": [
+   "transit-region",
+   "transit-beats-walk@Tucson",
+   "peer-transitRatio@Tucson"
+  ],
+  "us-ky": [
+   "transit-region",
+   "transit-beats-walk@Lexington"
+  ],
+  "us-co": [
+   "transit-region",
+   "transit-beats-walk@Colorado Springs"
+  ],
+  "us-al": [
+   "transit-region",
+   "transit-beats-walk@Huntsville"
+  ],
+  "us-me": [
+   "transit-towns"
+  ],
+  "us-wa": [
+   "transit-region",
+   "transit-beats-walk@Tri-Cities"
+  ],
+  "us-ak": [
+   "transit-region",
+   "transit-beats-walk@Anchorage"
+  ]
+ }
+}

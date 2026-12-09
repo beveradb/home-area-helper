@@ -237,7 +237,8 @@ def validate_build(out_root: Path, region: str) -> None:
 
 
 def publish(out_root: Path, region: str, version: str | None, *, prune: bool = True, force: bool = False,
-            skip_validate: bool = False, live_checks: bool = True) -> None:
+            skip_validate: bool = False, live_checks: bool = True, skip_plausible: bool = False,
+            accept: list[str] | None = None) -> None:
     region_dir = out_root / region
     if skip_validate:
         log.warning("--skip-validate: publishing %s without checking it", region)
@@ -248,6 +249,12 @@ def publish(out_root: Path, region: str, version: str | None, *, prune: bool = T
     if manifest["version"] != version:
         manifest["version"] = version
         (region_dir / "manifest.json").write_text(json.dumps(manifest, indent=1))
+    if skip_plausible or skip_validate:
+        log.warning("publishing %s without `hah plausible`", region)
+    else:
+        from .plausible import plausible_build
+
+        plausible_build(out_root, region, accept)  # writes plausible.json and .md, published with the build
     env = rclone_env()
     prefix = f"{region}/{version}"
     index = read_index(env)  # fail before uploading anything if the live index is unreadable
@@ -410,8 +417,12 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
     p.add_argument("--skip-validate", action="store_true", help="publish even if `hah validate` fails")
     p.add_argument("--no-live-checks", action="store_true",
                    help="don't start the live checks: for a new region, whose checks are in the app's PR, not yet on main")
+    p.add_argument("--skip-plausible", action="store_true", help="publish without `hah plausible` (an emergency only)")
+    p.add_argument("--accept", action="append", default=[], metavar="ID=REASON",
+                   help="accept a `hah plausible` warning (rule or rule@Town) with the reason")
     p.set_defaults(func=lambda a: publish(Path(a.out), a.region, a.version, prune=not a.no_prune, force=a.force,
-                                          skip_validate=a.skip_validate, live_checks=not a.no_live_checks))
+                                          skip_validate=a.skip_validate, live_checks=not a.no_live_checks,
+                                          skip_plausible=a.skip_plausible, accept=a.accept))
     r = sub.add_parser("rollback", help="point a region back at its previous published version")
     r.add_argument("region")
     r.set_defaults(func=lambda a: rollback(a.region))

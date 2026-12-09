@@ -143,6 +143,8 @@ class Timetable:
     flags: np.ndarray | None = None
     n_trips: int = 0
     feeds: list[dict] = field(default_factory=list)
+    # how many feeds' own dates hold the day, of those with dates (None: the day was given)
+    date_coverage: dict | None = None
 
 
 def service_date(today: dt.date, country: str, subdiv: str | None = None, *, ranges: list[tuple[dt.date, dt.date]] = ()) -> dt.date:
@@ -397,10 +399,16 @@ def build_timetable(feeds: list[Feed], date: dt.date, *, arrive_by: str = "09:00
             f["cat"] = np.where(f["cat"] == BUS, COACH, f["cat"]).astype(np.uint8)
         coords = {sid: (lon, lat) for sid, lon, lat in zip(f["stop_id"], f["stop_lon"], f["stop_lat"], strict=True)}
         ok = np.array([d in coords and a in coords for d, a in zip(f["dep_stop"], f["arr_stop"], strict=True)], dtype=bool)
-        if bbox is not None and ok.any():
+        # the feed's stops in the region, whatever runs on the day: how big a part of the region's
+        # transit it is, so a big feed with no service on the day fails validation (validate.check_transit_feeds)
+        if bbox is not None:
             w, s, e, n = bbox
             inside = {sid for sid, (lon, lat) in coords.items() if w <= lon <= e and s <= lat <= n}
-            ok &= np.array([d in inside or a in inside for d, a in zip(f["dep_stop"], f["arr_stop"], strict=True)], dtype=bool)
+            feed_stops = len(inside)
+            if ok.any():
+                ok &= np.array([d in inside or a in inside for d, a in zip(f["dep_stop"], f["arr_stop"], strict=True)], dtype=bool)
+        else:
+            feed_stops = len(coords)
 
         def sidx(sid: str, feed_id: str = feed.id) -> int:
             k = (feed_id, sid)
@@ -428,7 +436,8 @@ def build_timetable(feeds: list[Feed], date: dt.date, *, arrive_by: str = "09:00
         counts = {CATEGORY_NAMES[c]: int((f["cat"][ok] == c).sum()) for c in CATEGORY_NAMES if (f["cat"][ok] == c).any()}
         log.info("transit feed %s: %d connections %s (tz %s, shift %ds)", feed.id, n_conn, counts, f["timezone"], f["shift_s"])
         tt.feeds.append({"id": feed.id, "name": feed.source.attribution, "licence": feed.source.licence, "url": feed.source.url,
-                         "connections": n_conn, "categories": counts, **({"readOn": read_on.isoformat()} if read_on != date else {})})
+                         "connections": n_conn, "stops": feed_stops, "categories": counts,
+                         **({"readOn": read_on.isoformat()} if read_on != date else {})})
     tt.stop_lon = np.array(lons, dtype=np.float64)
     tt.stop_lat = np.array(lats, dtype=np.float64)
     tt.dep_stop = np.concatenate(cols["dep_stop"]) if cols["dep_stop"] else np.zeros(0, np.uint32)
@@ -508,6 +517,7 @@ def write_transit(tt: Timetable, out_dir: Path) -> dict:
         "modes": modes,
         "maxTileBytes": max_tile,
         "feeds": tt.feeds,
+        **({"dateCoverage": tt.date_coverage} if tt.date_coverage else {}),
     }
     (out_dir / "transit-meta.json").write_text(json.dumps(meta, indent=1))
     log.info("transit: %d stops, %d trips, %d connections, %s; modes %s", n, tt.n_trips, len(tt.cat), cat_counts, list(modes))
@@ -521,6 +531,7 @@ def build_transit(out_dir: Path, feeds: list[Feed], *, country: str, subdiv: str
 
     if date is None and os.environ.get("HAH_TRANSIT_DATE"):
         date = dt.date.fromisoformat(os.environ["HAH_TRANSIT_DATE"])
+    coverage = None
     if date is None:
         ranges = []
         for f in feeds:
@@ -534,8 +545,10 @@ def build_transit(out_dir: Path, feeds: list[Feed], *, country: str, subdiv: str
             if r:
                 ranges.append(r)
         date = service_date(dt.date.today(), country, subdiv, ranges=ranges)
+        coverage = {"suits": sum(a <= date <= b for a, b in ranges), "of": len(ranges)}
     log.info("transit: service date %s", date)
     tt = build_timetable(feeds, date, region_tz=region_tz, bbox=bbox)
+    tt.date_coverage = coverage
     return write_transit(tt, out_dir)
 
 

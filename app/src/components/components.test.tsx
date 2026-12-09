@@ -7,7 +7,7 @@ vi.mock("../worker/client", () => ({ engineWorker: () => ({ init: vi.fn(), run: 
 
 import { exampleFor } from "../examples";
 import { saveSearch } from "../state/saved";
-import { canRun, kindOf, readyToRun, toQuery, useApp } from "../state/store";
+import { allWhyLayers, canRun, kindOf, readyToRun, toQuery, useApp } from "../state/store";
 import { newTarget, noFilters } from "../state/types";
 import { targetChip } from "../words";
 import { AreaEditor } from "./AreaEditor";
@@ -93,7 +93,7 @@ beforeEach(() => {
     areasNamed: false,
     areaWalk: null,
     fallbackOk: {},
-    why: { excluded: false, reach: false, extent: true },
+    why: allWhyLayers(),
     choropleth: null,
     notice: null,
     saved: [],
@@ -495,19 +495,44 @@ describe("HomesFallback when the listings service fails", () => {
 });
 
 describe("WhySheet", () => {
-  test("explanatory layers start off, carry their own key, and only offer what the result has", async () => {
+  test("opening it turns every layer on; each way of travelling gets its own named, coloured row", async () => {
     const u = userEvent.setup();
-    useApp.setState({ result: result({ excluded: square }) });
+    const st = useApp.getState();
+    useApp.setState({
+      result: result({ excluded: square, targets: [{ ...result().targets[0], modes: { walk: square, cycle: square } }] }),
+      search: { ...st.search, targets: [newTarget({ id: "t1", label: "Station", at: [-0.25, 52.575], modes: { walk: 15, cycle: 20 } })] },
+      why: { excluded: false, extent: false, hiddenReach: ["0:walk"] },
+    });
+    useApp.getState().openSheet({ kind: "why" });
+    expect(useApp.getState().why).toEqual(allWhyLayers()); // a fresh look every time it opens
     render(<WhySheet manifest={manifest} onClose={() => undefined} />);
+    expect(screen.getByText(/one of your ways of getting to Station fits your time, and not ruled out/)).toBeInTheDocument();
+    const walk = screen.getByRole("checkbox", { name: "Walk · 15 min" });
+    const cycle = screen.getByRole("checkbox", { name: "Cycle · 20 min" });
     const ruledOut = screen.getByRole("checkbox", { name: /Ruled out/ });
-    expect(ruledOut).not.toBeChecked();
+    for (const box of [walk, cycle, ruledOut]) expect(box).toBeChecked();
+    await u.click(walk);
+    expect(useApp.getState().why.hiddenReach).toEqual(["0:walk"]);
+    await u.click(walk);
+    expect(useApp.getState().why.hiddenReach).toEqual([]);
     await u.click(ruledOut);
-    expect(useApp.getState().why.excluded).toBe(true);
-    expect(screen.queryByRole("checkbox", { name: /Where you chose to look/ })).not.toBeInTheDocument(); // no extent in this search
-    expect(screen.queryByRole("checkbox", { name: /How far/ })).toBeInTheDocument();
+    expect(useApp.getState().why.excluded).toBe(false);
+    expect(screen.queryByRole("checkbox", { name: /Within|In the map area/ })).not.toBeInTheDocument(); // no extent in this search
     await u.selectOptions(screen.getByRole("combobox", { name: "Colour the whole map by" }), "crime");
     expect(useApp.getState().choropleth).toBe("crime");
     expect(screen.getByText("Worst")).toBeInTheDocument();
+  });
+
+  test("the area searched is named as it was chosen", () => {
+    const st = useApp.getState();
+    useApp.setState({
+      result: result({ extent: square }),
+      search: { ...st.search, area: { kind: "circle", at: [-0.25, 52.575], miles: 3, label: "Peterborough" } },
+      why: allWhyLayers(),
+    });
+    render(<WhySheet manifest={manifest} onClose={() => undefined} />);
+    expect(screen.getByRole("checkbox", { name: /Within 3 miles of Peterborough/ })).toBeChecked();
+    expect(screen.getByText(/inside the area you chose/)).toBeInTheDocument();
   });
 });
 

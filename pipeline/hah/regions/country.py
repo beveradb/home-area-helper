@@ -283,16 +283,19 @@ class Country:
         else:
             (out_dir / "geocode" / "pc").mkdir(parents=True, exist_ok=True)
         # HAH_NO_ADDRESS_POINTS=1 builds without the register: what OpenStreetMap alone gives, to compare
+        tally: dict = {}
         if self.address_points is None or os.environ.get("HAH_NO_ADDRESS_POINTS"):
             points, held = [], 0
         else:
-            points, held = address_points.read_points(self.address_points, self.bbox)
+            points, held = address_points.read_points(self.address_points, self.bbox, tally)
             if within is not None:
                 points = [p for p in points if within(p[4], p[5])]
         named = [] if self.named is None else [r for r in self.named() if within is None or within(r[2], r[3])]
         entries, found = build_find(self.osm_pbf(), out_dir, cache_dir() / "find", admin=admin, points=points, within=within,
                                     language=self.language, named=named, context_kinds=self.context_kinds)
         found["addressPointsHeldOut"] = held
+        if tally:
+            found["addressRows"] = tally  # rows in the box and kept: validate.check_shortfalls
         names = write_gazetteer(entries, out_dir, language=self.language)
         meta = {**pcs, **names, **found, **write_near(entries, out_dir)}
         (out_dir / "geocode" / "geocode-meta.json").write_text(json.dumps(meta, indent=1))

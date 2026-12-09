@@ -46,7 +46,7 @@ def main(argv: list[str] | None = None) -> None:
     b.add_argument("--out", default=str(DEFAULT_OUT))
     b.add_argument("--skip-validate", action="store_true", help="don't run `hah validate` after a full build")
     b.set_defaults(func=cmd_build)
-    for name in ("publish", "serve", "validate", "cloud"):
+    for name in ("publish", "serve", "validate", "plausible", "cloud"):
         try:
             mod = importlib.import_module(f"hah.{name}")
             mod.add_parser(sub)

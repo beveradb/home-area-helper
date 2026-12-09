@@ -330,3 +330,101 @@ def test_publish_refuses_a_failing_build_before_uploading(tmp_path, monkeypatch)
     monkeypatch.setattr(pub, "rclone_env", stop)
     with pytest.raises(Uploading):  # --skip-validate goes on to upload
         pub.publish(root, "gb", None, skip_validate=True)
+
+
+# --- transit feeds, shortfalls, replaced regions (2026-12-09: Canada's day past most feeds' end) ---
+
+TRANSIT = {"transit": {"stops": "transit/stops.bin"}}
+
+
+def write_transit_meta(d: Path, feeds, **extra):
+    _w(d / "transit-meta.json", {"date": "2027-01-12", "feeds": feeds, **extra})
+
+
+def feed(fid, connections, stops=None, **kw):
+    f = {"id": fid, "name": fid.upper(), "connections": connections, **kw}
+    if stops is not None:
+        f["stops"] = stops
+    return f
+
+
+def test_a_big_feed_with_no_service_on_the_day_fails(tmp_path):
+    # TransLink, TTC and STM at 0 on 2027-01-12 while the region as a whole had connections
+    feeds = [feed("ttc", 0, 9000), feed("go", 5000, 4000), *[feed(f"small{i}", 100, 100) for i in range(60)]]
+    write_transit_meta(tmp_path, feeds)
+    report = v.Report(echo=False)
+    v.check_transit_feeds(tmp_path, TRANSIT, report)
+    fails = messages(report, "FAIL")
+    assert len(fails) == 1 and "TTC (47% of stops)" in fails[0] and "only 53% of the feeds' stops" in fails[0]
+
+
+def test_small_idle_feeds_pass_and_unread_feeds_and_a_doubtful_day_warn(tmp_path):
+    feeds = [feed("big", 9000, 9000), feed("school", 0, 300), feed("broken", 0, error="HTTP 404")]
+    write_transit_meta(tmp_path, feeds, dateCoverage={"suits": 7, "of": 10})
+    report = v.Report(echo=False)
+    v.check_transit_feeds(tmp_path, TRANSIT, report)
+    assert statuses(report, "transit feeds") == ["WARN", "WARN", "PASS"]
+    warns = messages(report, "WARN")
+    assert "couldn't be read: broken" in warns[0] and "inside 7 of 10 feeds' own dates" in warns[1]
+    assert "97% of 9,300 stops served" in messages(report, "PASS")[0]
+
+
+def test_feeds_built_before_their_sizes_were_recorded_only_warn(tmp_path):
+    write_transit_meta(tmp_path, [feed("a", 0), feed("b", 10)])
+    report = v.Report(echo=False)
+    v.check_transit_feeds(tmp_path, TRANSIT, report)
+    assert statuses(report) == ["WARN"] and "1 of 2 feeds have no service" in report.lines[0][2]
+
+
+def test_feeds_are_counted_and_compared_with_the_live_version_one_by_one(tmp_path):
+    root = make_build(tmp_path)
+    d = root / "gb"
+    m = json.loads((d / "manifest.json").read_text())
+    _w(d / "manifest.json", {**m, **TRANSIT})
+    write_transit_meta(d, [feed("ttc", 0, 9000), feed("go", 400, 4000), feed("tiny", 1, 10)])
+    counts = v.build_counts(d, {**m, **TRANSIT})
+    assert counts["transit.feed.ttc"] == 0 and counts["transit.feed.go"] == 400
+    live = {**counts, "transit.feed.ttc": 90_000, "transit.feed.go": 5000, "transit.feed.tiny": 50, "transit.feed.gone": 3000}
+    report = v.Report(echo=False)
+    v.check_counts(d, {**m, **TRANSIT}, "gb", LIVE, report, fetch=Live({**INDEX, f"{LIVE}/gb/2026-12-01/counts.json": live}))
+    fails, warns = messages(report, "FAIL"), messages(report, "WARN")
+    assert any("ttc (90,000 -> 0)" in f and "gone (3,000 -> 0)" in f for f in fails)
+    assert any("go (5,000 -> 400)" in w for w in warns)
+    # the 10% rule doesn't apply to feeds: no "counts" line for them
+    assert not any("transit.feed" in x for x in fails + warns if x.startswith("counts:"))
+
+
+def test_address_rows_that_dont_read_are_a_shortfall(tmp_path):
+    for kept, status in ((40, "FAIL"), (70, "WARN"), (95, "PASS")):
+        _w(tmp_path / "geocode/geocode-meta.json", {"addressPoints": kept, "addressRows": {"inBox": 100, "kept": kept}})
+        report = v.Report(echo=False)
+        v.check_shortfalls(tmp_path, report)
+        assert statuses(report, "shortfalls") == [status]
+    # no register, or a build from before the tally (addressPoints alone, a number)
+    for meta in ({}, {"addressPoints": 5000}):
+        _w(tmp_path / "geocode/geocode-meta.json", meta)
+        report = v.Report(echo=False)
+        v.check_shortfalls(tmp_path, report)
+        assert report.lines == []
+
+
+def test_a_region_holds_at_least_what_the_region_it_replaces_did(tmp_path, monkeypatch):
+    mod = types.ModuleType("hah.regions.zz")
+    mod.REPLACES = {"zz-old": "zz-old/2026-12-08b"}
+    monkeypatch.setitem(sys.modules, "hah.regions.zz", mod)
+    old = {"geocode.postcodes": 1000, "roads.walk.nodes": 500, "zones.indicators": 9, "find.shards": 40, "transit.feed.x": 5,
+           "addr.noNumberRowsFiled": 300}
+    fetch = Live({f"{LIVE}/zz-old/2026-12-08b/counts.json": old})
+    report = v.Report(echo=False)
+    v.check_replaced("zz", {"geocode.postcodes": 800, "roads.walk.nodes": 600, "zones.indicators": 4, "find.shards": 3}, LIVE, report, fetch=fetch)
+    fails = messages(report, "FAIL")
+    assert len(fails) == 1 and "geocode.postcodes: 1,000 in zz-old/2026-12-08b, 800 here" in fails[0]
+    assert "indicators" not in fails[0] and "shards" not in fails[0]
+    report = v.Report(echo=False)
+    v.check_replaced("zz", {"geocode.postcodes": 5000, "roads.walk.nodes": 600}, LIVE, report, fetch=fetch)
+    assert statuses(report) == ["PASS"]
+    # no REPLACES, or offline: nothing to say
+    report = v.Report(echo=False)
+    v.check_replaced("gb", {}, LIVE, report, fetch=fetch)
+    v.check_replaced("zz", {}, None, report, fetch=fetch)
+    assert report.lines == []
