@@ -938,6 +938,26 @@ amenities differs between places, so agreement in GB may differ from Austin's; i
 measured (Walk Score's GB coverage isn't something we have data for). Spot-check GB towns you
 know when changing the method.
 
+## Place search: Canada (`ca`, 2026-12-09)
+
+660 cases (`app/corpus/search/ca.jsonl`) on the cloud build of 2026-12-09: National Address
+Register addresses from the four held-out municipalities, written three ways; GeoNames towns and
+villages across the country (the territories too); and built postal codes. Floors in
+`thresholds.json` are a few points under these. Named searches (`search.data.test.ts`, `ca`):
+16 of 16.
+
+| Kind | Cases | First result right |
+|---|---|---|
+| Address in full | 97 | 99% |
+| Address, town only | 100 | 99% |
+| Address as typed | 103 | 96% |
+| Town | 182 | 97% |
+| Village | 118 | 90% |
+| Postal code | 60 | 100% |
+| **All** | **660** | **96%** |
+
+Ontario alone (`ca-on`) was 91% on its own 530 cases.
+
 ## Ontario (unmeasured)
 
 Built 2026-12-08. **Driving and public transport are unmeasured.** There are no reference

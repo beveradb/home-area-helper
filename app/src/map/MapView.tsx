@@ -12,6 +12,7 @@ import { isPending, useApp } from "../state/store";
 import { setMapInstance } from "./instance";
 import { areaLabel, zonePopup } from "./nodes";
 import { ACTION, BANDS, bandedTile, buildStyle, decileColourExpr, INK, RULED_OUT, WALK_SHADE } from "./style";
+import { initialBounds } from "./initialView";
 
 let protocolAdded = false;
 /** Camera moves and fades are instant for people who ask for less motion. */
@@ -92,8 +93,9 @@ export function MapView() {
     const map = new maplibregl.Map({
       container: el.current,
       style: buildStyle(manifest, base),
-      center: manifest.defaultView.center,
-      zoom: manifest.defaultView.zoom,
+      // the whole region, fitted to the screen (initialView.ts)
+      bounds: initialBounds(manifest),
+      fitBoundsOptions: { padding: 24 },
       maxBounds: [
         [manifest.bbox[0] - 4, manifest.bbox[1] - 3],
         [manifest.bbox[2] + 4, manifest.bbox[3] + 3],

@@ -111,8 +111,8 @@ through the area's portal link.
   **France** (`/fr`, the mainland and Corsica: the French European Deprivation Index (F-EDI 2021)
   per IRIS, with a caution, and Insee's income, education and employment; every Base Adresse
   Nationale address; homes to rent and buy on the site's map from Bien'ici, and Bien'ici links
-  that carry the drawn area). **Ontario** (`/ca/on`), the first Canadian
-  province (Canada goes province by province, as the USA goes by state): Statistics Canada's
+  that carry the drawn area). **Canada** (`/ca`, the whole country since 2026-12-09; `/ca/on`, Ontario alone before it, redirects
+  there), each province ranked within itself: Statistics Canada's
   Canadian Index of Multiple Deprivation 2021 per dissemination area (its four dimensions), with
   income, education and employment from the 2021 census, every address from the
   National Address Register, postal codes, homes for sale on the site's map from Redfin.ca and
