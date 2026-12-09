@@ -39,7 +39,7 @@ def test_region_config():
         assert not ch.COUNTRY.within(lon, lat), name
     c = ch.COUNTRY
     assert (c.profile, c.locale, c.timezone, c.holidays, c.language) == ("ch", "en-GB", "Europe/Zurich", "CH", "ch")
-    assert c.admin_levels == (2, 4, 6, 8) and c.show_level == 4 and c.home == "Schweiz/Suisse/Svizzera/Svizra"
+    assert c.admin_levels == (2, 4, 6, 8) and c.show_level == 4 and c.home == "Schweiz / Suisse / Svizzera / Svizra"
     for name in ("Switzerland", "Schweiz", "Suisse", "Svizzera", "CH"):
         assert name in c.country_names
     assert isinstance(c.postcode, PostcodeFormat)

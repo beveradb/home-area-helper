@@ -267,7 +267,7 @@ COUNTRY = Country(
     # 2: the country (the home area); 4: cantons, written after a place; 6: districts; 8: communes
     admin_levels=(2, 4, 6, 8),
     show_level=4,
-    home="Schweiz/Suisse/Svizzera/Svizra",
+    home="Schweiz / Suisse / Svizzera / Svizra",  # OSM's name as written
     zones=zones_ch.build_zones,
     attribution=ATTRIBUTION,
     units="metric",
