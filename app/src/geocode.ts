@@ -189,6 +189,8 @@ interface Language {
   placeStart?: Set<string>;
   /** the language's articles, which start many place names ("El Ejido", "Sa Pobla"): never the word a name is looked up by (LANGUAGE_NAME_STOP in pipeline/hah/geocode.py) */
   nameStop?: Set<string>;
+  /** articles an address register leaves out of street names ("Rua das Flores" filed as "Rua Flores"): typed, they are not missing from the name */
+  streetArticles?: Set<string>;
   /** how people shorten and pad an address in this language, put the way the index has it ("C/ Mayor, 5, 3º B" is "Calle Mayor 5") */
   tidy?: (text: string) => string;
 }
@@ -233,6 +235,70 @@ export function tidySpanish(text: string): string {
     .replace(/^[,\s]+|[,\s]+$/g, "")
     .replace(/\s+/g, " ");
 }
+/** Portuguese kinds of street and titles as people shorten them ("R. Augusta", "Av. da Liberdade", "Pç. do Comércio", "Dr."). */
+const PORTUGUESE_ABBREVIATIONS: [RegExp, string][] = [
+  // "R." always; a bare "R" only where it starts the address or a part ("R Augusta 5")
+  [/(?<![\p{L}\d])r\.\s*(?=\p{L})/giu, "Rua "],
+  [/(?:^|(?<=,\s*))r\s+(?=\p{L}{2})/giu, "Rua "],
+  [/(?<![\p{L}\d])(?:av|avd|avda|av\.ª|avª)\.?(?=\s)/giu, "Avenida"],
+  [/(?<![\p{L}\d])(?:pç|pça|pc)\.?(?=\s)/giu, "Praça"],
+  [/(?<![\p{L}\d])(?:pct|pcta)\.?(?=\s)/giu, "Praceta"],
+  [/(?<![\p{L}\d])(?:tv|trav|tvª|tv\.ª)\.?(?=\s)/giu, "Travessa"],
+  [/(?<![\p{L}\d])(?:lg|lgo)\.?(?=\s)/giu, "Largo"],
+  [/(?<![\p{L}\d])(?:estr|est)\.?(?=\s)/giu, "Estrada"],
+  [/(?<![\p{L}\d])(?:cç|calç)\.?(?=\s)/giu, "Calçada"],
+  [/(?<![\p{L}\d])al\.(?=\s)/giu, "Alameda"],
+  [/(?<![\p{L}\d])bc\.?(?=\s)/giu, "Beco"],
+  [/(?<![\p{L}\d])urb\.?(?=\s)/giu, "Urbanização"],
+  [/(?<![\p{L}\d])qta\.?(?=\s)/giu, "Quinta"],
+  [/(?<![\p{L}\d])(?:b\.º|bº|b\.°)(?=\s)/giu, "Bairro"],
+  [/(?<![\p{L}\d])rot\.?(?=\s)/giu, "Rotunda"],
+  // titles in a street's name: OpenStreetMap spells them out
+  [/(?<![\p{L}\d])dr\.(?=\s)/giu, "Doutor"],
+  [/(?<![\p{L}\d])dra\.(?=\s)/giu, "Doutora"],
+  [/(?<![\p{L}\d])(?:eng|engº|eng\.º)\.?(?=\s)/giu, "Engenheiro"],
+  [/(?<![\p{L}\d])prof\.?(?=\s)/giu, "Professor"],
+  [/(?<![\p{L}\d])sto\.(?=\s)/giu, "Santo"],
+  [/(?<![\p{L}\d])sta\.(?=\s)/giu, "Santa"],
+  [/(?<![\p{L}\d])s\.(?=\s)/giu, "São"],
+  [/(?<![\p{L}\d])gen\.(?=\s)/giu, "General"],
+  [/(?<![\p{L}\d])cons\.(?=\s)/giu, "Conselheiro"],
+  [/(?<![\p{L}\d])visc\.(?=\s)/giu, "Visconde"],
+  [/(?<![\p{L}\d])pe\.(?=\s)/giu, "Padre"],
+  // "D." is Dom or Dona: left out, the rest of the name finds the street
+  [/(?<![\p{L}\d])d\.\s*(?=\p{L})/giu, ""],
+];
+/** What follows the number in a Portuguese address and isn't the street's: floor and side ("2.º Esq.", "r/c Dto", "1º A", "3 Fte"). */
+const PORTUGUESE_FLAT =
+  /(?<=\d[a-z]?)(?:\s*,\s*|\s+)(?:(?:\d{1,2}\s?\.?\s?[ºª°]|\d{1,2}(?=\s*(?:esq|dto|dt|fte|frente|direito|esquerdo)\b)|r\s*\/\s*c|rc|cave|sub-?cave|loja)\.?(?:\s*(?:esq(?:uerdo)?|dto|dt|dir(?:eito)?|fte|frente|tras|[a-z](?![\p{L}]))\.?)*)(?=\s*(?:,|$))/giu;
+
+const MONTHS = "janeiro|fevereiro|março|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro";
+const DATED_STREET = new RegExp(`^(\\s*\\p{L}[^,\\d]*\\b\\d{1,2}(?:\\.?\\s?[ºo°])?\\s+(?:de\\s+)?(?:${MONTHS})(?:\\s+de\\s+\\d{4})?)\\s+(\\d{1,4}[a-z]?)(?![\\p{L}\\d])(.*)$`, "iu");
+/**
+ * A Portuguese address as the index has it: short forms spelled out ("R.", "Av.", "Dr."), "nº"
+ * and "s/n" dropped, the number moved up when a comma divides it from its street ("Rua Augusta,
+ * 100"), and the floor and side after it left out ("…, 2.º Esq.").
+ */
+export function tidyPortuguese(text: string): string {
+  let t = text.replace(/\s+/g, " ").trim();
+  for (const [re, word] of PORTUGUESE_ABBREVIATIONS) t = t.replace(re, word);
+  t = t
+    .replace(/(?<![\p{L}\d])(?:n\.?\s?º|nº|n°|nr|núm|num|número|numero)\.?\s*(?=\d)/giu, "") // "nº 5", "n.º 5"
+    .replace(/(?<![\p{L}\d])s\s*\/\s*n(?![\p{L}\d])\.?/giu, "") // "s/n": sem número
+    .replace(/(?<=[\p{L}.])\s*,\s*(\d{1,4}[a-z]?)(?=\s*(?:,|$|\s+\d{1,2}\s?\.?\s?[ºª°]|\s+r\s*\/\s*c\b))/iu, " $1"); // "Rua Augusta, 100"
+  t = t.replace(PORTUGUESE_FLAT, "");
+  // a street named after a date ("Rua 5 de Outubro 14", "Avenida 25 Abril 46"): its door number is the
+  // last number, put first so that the date stays the street's ("14 Rua 5 de Outubro")
+  t = t
+    .split(",")
+    .map((part) => part.replace(DATED_STREET, (_m, street: string, n: string, rest: string) => `${n} ${street.trim()}${rest}`))
+    .join(",");
+  return t
+    .replace(/\s+,/g, ",")
+    .replace(/\s*,\s*(?:,\s*)*/g, ", ")
+    .replace(/^[,\s]+|[,\s]+$/g, "")
+    .replace(/\s+/g, " ");
+}
 const words = (s: string) => new Set(s.split(" "));
 export const LANGUAGES: Record<string, Language> = {
   nl: { numberAfter: true, streetEnd: DUTCH_STREET_END, ordinal: DUTCH_ORDINAL },
@@ -263,7 +329,19 @@ export const LANGUAGES: Record<string, Language> = {
   },
   es: { numberAfter: true, tidy: (t) => tidySpanish(t), placeStart: words("lugar aldea caserio barrio poblado"), nameStop: words("el los las lo del al els les dels sa ses es na en da do das dos y i"), streetStart: words("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa passeig rua kalea glorieta pasaje urbanizacion callejon calleja cuesta carril poligono travessera travessia cami passatge praza estrada etorbidea bidea errepidea lugar barrio aldea caserio poblado partida paraje sector diseminado diseminados") },
   it: { numberAfter: true, streetStart: words("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita") },
-  pt: { numberAfter: true, streetStart: words("rua avenida praca travessa estrada largo alameda calcada beco") },
+  // (keep streetStart in step with LANGUAGE_GENERIC["pt"] in pipeline/hah/find.py; "das", "dos" are articles, never the word to look up by)
+  pt: {
+    numberAfter: true,
+    tidy: (t) => tidyPortuguese(t),
+    placeStart: words("lugar"),
+    nameStop: words("o os as do da dos das e"),
+    // articles, and titles before a person's name, which the register and OpenStreetMap give or leave out
+    // independently (pipeline/hah/find.py, PT_KEY_DROP)
+    streetArticles: words(
+      "de da do das dos e d dom dona doutor doutora dr dra drive professor professora prof engenheiro eng general gen coronel capitao tenente comandante almirante conselheiro visconde marques duque padre frei infante senhor presidente brigadeiro major",
+    ),
+    streetStart: words("rua avenida praca praceta travessa estrada largo alameda calcada calcadinha beco caminho rotunda azinhaga escadinhas escadas ladeira viela rampa urbanizacao bairro impasse vereda quelha das dos"),
+  },
 };
 /**
  * A Dutch street part with its house number after it, and maybe a house letter and an addition:
@@ -1056,7 +1134,10 @@ export class Geocoder {
     if (!parsed && !types.length && !street.some((w, i) => i > 0 && STREETISH.has(w)) && !WELSH_STREET.has(street[0]) && !this.streetLike(street)) return [];
     // "Bank Foot station", "Gipsy Hill station": a kind of place, not a street, unless one is named
     if (!parsed && street.some((w) => KIND_HINTS[w]) && !types.length) return [];
-    const usable = street.filter((w) => (w.length >= 3 || /^\d+$/.test(w)) && !STOP.has(w));
+    // articles a register leaves out of a street's name ("Rua das Flores" is "Rua Flores" in Portugal's): not missing when typed
+    const articles = this.lang?.streetArticles;
+    const stop = (w: string) => STOP.has(w) || !!articles?.has(w);
+    const usable = street.filter((w) => (w.length >= 3 || /^\d+$/.test(w)) && !stop(w));
     const core = usable.filter((w) => !this.generic(w));
     // "185 park cir branchville": with commas missing, the only core word may be the town, so
     // words like "park" and "hill" are looked up too (never kinds of street or directions)
@@ -1091,9 +1172,9 @@ export class Geocoder {
         // ("Holland Park School" is not School Field in a hamlet called Holland)
         // (a word's first place: "88 o king road tseung kwan o" has the street's "o" in its town too)
         const lastInName = Math.max(...inName.map((t) => street.indexOf(t)));
-        const before = parsed?.rest.length ? [] : street.filter((t, i) => i < lastInName && !inName.includes(t) && !STOP.has(t) && !this.generic(t) && !KIND_HINTS[t]);
+        const before = parsed?.rest.length ? [] : street.filter((t, i) => i < lastInName && !inName.includes(t) && !stop(t) && !this.generic(t) && !KIND_HINTS[t]);
         if (before.length) return null;
-        const keep = (t: string) => !STOP.has(t) && !this.generic(t) && !KIND_HINTS[t];
+        const keep = (t: string) => !stop(t) && !this.generic(t) && !KIND_HINTS[t];
         const leftOfStreet = street.filter((t) => !inName.includes(t)).filter(keep);
         // what's left to say where: the street part's leftover words (no commas: "main st
         // columbia"), and each part after a comma ("…, Whitchurch, Cardiff")
@@ -1152,7 +1233,7 @@ export class Geocoder {
         // a direction typed but missing from the name counts against it
         const named = street.filter((t) => inName.includes(t) || DIRECTIONS.has(t));
         // with commas, words in the street's part that its name lacks count against it
-        const missing = parsed?.rest.length ? street.filter((t) => !inName.includes(t) && !STOP.has(t) && !DIRECTIONS.has(t)).length : 0;
+        const missing = parsed?.rest.length ? street.filter((t) => !inName.includes(t) && !stop(t) && !DIRECTIONS.has(t)).length : 0;
         return { r, at, fit: nameFit(named, r[0]) * 100 - extraWords(named, r[0]) - 150 * missing, town, fromTown, number, named: left.length > 0, away: !!area?.away };
       }),
     );

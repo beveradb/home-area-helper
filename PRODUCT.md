@@ -122,7 +122,10 @@ through the area's portal link.
   **Germany** (`/de`: the Robert Koch Institute's GISD per municipality, as published, one value
   for a whole city; the official house coordinates of fifteen Länder, OpenStreetMap's in Bavaria;
   homes to rent and buy on the site's map from ImmoScout24, and ImmoScout24 links that carry the
-  drawn area); **Hong Kong** (`/hk`: the Health Bureau's household economic status index (GHESI)
+  drawn area); **Portugal** (`/pt`: the mainland; the site's own index of income, work, education
+  and overcrowding per parish from INE, coarse in Lisbon and Porto; INE's 2.3 million addresses;
+  homes to rent and buy on the site's map from Casa Sapo, and Imovirtual links that carry the drawn
+  area). **Hong Kong** (`/hk`: the Health Bureau's household economic status index (GHESI)
   per small area, as published; every building in the government's address file, with its estate
   and building names; MTR, buses, minibuses, trams and ferries; homes to rent and buy on the site's
   map from Centaline, no portal link). **Canada** (`/ca`, the whole country since 2026-12-09; `/ca/on`, Ontario alone before it, redirects

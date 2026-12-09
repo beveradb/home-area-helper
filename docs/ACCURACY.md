@@ -255,6 +255,18 @@ the Great Britain and Netherlands figures above say nothing about this region.
 Capture TravelTime references through the backend when the month turns (ask Andrew first) and
 record a baseline here before tuning anything.
 
+## Portugal (unmeasured)
+
+Built 2026-12-09. **Driving and public transport are unmeasured:** no TravelTime references (the
+month's 100 hits; ask Andrew first). The `pt` road profile (`pipeline/hah/roads/profiles.py`):
+motorways 120, vias reservadas 100, open roads 90, built-up 50; implied limits `pt:urban`,
+`pt:rural`, `pt:trunk`, `pt:motorroad`, `pt:motorway`, `pt:living_street`. No tuning file. The
+timetables were checked only by counts and reach (CP's 2,793 rail connections in the window match
+its own file's 2,876 hops from 07:00 to 09:00; 30 minutes of transit from Rossio 56 km² against 3.3
+on foot). Coimbra has train only (its city buses' feed is inactive), and 30 minutes from
+Coimbra-B by train reached no further than walking in this check (16 CP hops arrive there between
+07:00 and 09:00; why none counts was not investigated: look before measuring).
+
 ## Hong Kong (unmeasured)
 
 Built 2026-12-09. **Driving and public transport are unmeasured:** no TravelTime references

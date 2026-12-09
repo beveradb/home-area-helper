@@ -230,6 +230,7 @@
     "boligportal",
     "fotocasa",
     "immoscout",
+    "casasapo",
     "centaline"
    ],
    "tag": "types",
@@ -469,7 +470,8 @@
     "boligsiden",
     "boligportal",
     "fotocasa",
-    "immoscout"
+    "immoscout",
+    "casasapo"
    ],
    "field": "m2",
    "complete": true,
@@ -543,7 +545,8 @@
     "boligsiden",
     "boligportal",
     "fotocasa",
-    "immoscout"
+    "immoscout",
+    "casasapo"
    ],
    "field": "m2",
    "complete": true,

@@ -133,6 +133,14 @@
   {"index": "pc", "code": "28013"},
   {"index": "pc", "code": "07001"}
  ],
+ "pt": [
+  {"index": "names", "name": "Lisboa", "kind": "city"},
+  {"index": "names", "name": "Porto", "kind": "city"},
+  {"index": "names", "name": "Coimbra", "kind": "city"},
+  {"index": "names", "name": "Óbidos"},
+  {"index": "pc", "code": "1000-003"},
+  {"index": "pc", "code": "4000-072"}
+ ],
  "us-al": [
   {"index": "names", "name": "Birmingham", "kind": "city"},
   {"index": "names", "name": "Montgomery", "kind": "city"},

@@ -429,6 +429,7 @@ const NEWCOMERS: { id: string; name: string; path: string; timezone: string; who
   { id: "dk", name: "Denmark", path: "/dk", timezone: "Europe/Copenhagen", who: "A nurse moving to Aarhus for a job at the university hospital", types: "Aarhus Universitetshospital", picks: /^Aarhus Universitetshospital/ },
   { id: "fr", name: "France", path: "/fr", timezone: "Europe/Paris", who: "An engineer moving to Lyon for a job by Part-Dieu station", types: "Gare de Lyon Part-Dieu", picks: /Part-Dieu/ },
   { id: "es", name: "Spain", path: "/es", timezone: "Europe/Madrid", who: "A doctor moving to Madrid for a job at La Paz hospital", types: "Ciudad Sanitaria La Paz", picks: /^Ciudad Sanitaria La Paz/ },
+  { id: "pt", name: "Portugal", path: "/pt", timezone: "Europe/Lisbon", who: "A doctor moving to Lisbon for a job at Santa Maria hospital", types: "Hospital Santa Maria", picks: /^Hospital Santa Maria/ },
   { id: "fi", name: "Finland", path: "/fi", timezone: "Europe/Helsinki", who: "A designer moving to Helsinki for a job near the Ateneum", types: "Ateneum", picks: /Ateneum/ },
   { id: "cz", name: "Czechia", path: "/cz", timezone: "Europe/Prague", who: "A developer moving to Brno for a job by the main station", types: "Brno hlavní nádraží", picks: /Brno hlavní nádraží/ },
   { id: "be", name: "Belgium", path: "/be", timezone: "Europe/Brussels", who: "A researcher moving to Leuven for a job at the university hospital", types: "UZ Leuven", picks: /UZ Leuven/ },
