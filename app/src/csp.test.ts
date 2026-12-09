@@ -40,6 +40,8 @@ test("the Content-Security-Policy allows exactly what the app needs", () => {
       "https://media.casasapo.pt",
       // Flatfox's (Switzerland)
       "https://flatfox.ch/thumb/",
+      // willhaben's (Austria: its listing photos under /mmo/)
+      "https://cache.willhaben.at/mmo/",
     ],
     "font-src": ["'self'"],
     "connect-src": ["'self'", "https://data.homearea.info", "https://listings.homearea.info"],

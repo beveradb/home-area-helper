@@ -26,6 +26,7 @@ export const REGIONS: Record<string, { path: string; blurb: string; home?: [numb
   gb: { path: "/gb", blurb: "England, Scotland and Wales" },
   nl: { path: "/nl", blurb: "All twelve provinces" },
   // countries added 2026-12-08 (pipeline/hah/regions/country.py), alphabetical by id
+  at: { path: "/at", blurb: "All nine Länder" },
   au: { path: "/au", blurb: "All states and territories" },
   be: { path: "/be", blurb: "Flanders, Wallonia and Brussels" },
   // the whole country since 2026-12-08; /ca/on (Ontario alone, the first Canadian region) redirects here
