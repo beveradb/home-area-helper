@@ -1585,6 +1585,59 @@ least hardship), with the median after-tax household income, from the zones buil
   hardship). The per-area figures above are the first build's own index.
 - The held-out municipalities, Peterborough and Chatsworth, were not looked up.
 
+## France (`fr`)
+
+Metropolitan France with Corsica, clipped to a ring of the country plus 25 km (23 corners, box
+`[-5.5, 41.11, 9.88, 51.34]`; `pipeline/hah/regions/fr.py`). The overseas départements are not
+part of it. Kilometres. Built in the cloud on 2026-12-08 (run `20261208-205148-45a2`, a spot
+m8gd.4xlarge: 3 h; geocode rebuilt in run `20261209-000905-027f`).
+
+- **Zones:** the 48,569 IRIS of 2024 (IGN and INSEE, Contours… IRIS). Four indicators:
+  `overall` "Deprivation", the French European Deprivation Index (F-EDI 2021) as published,
+  ranked into tenths among metropolitan France's IRIS, with a caution for its protected
+  ingredients (48,554 IRIS); `income` (Filosofi 2021 200 m grid summed into IRIS, 48,011),
+  `education` (census 2022, 47,873), both featured; `employment` (census 2022, 46,483).
+- **Roads, places, walkability:** openstreetmap.fr's France extract (Geofabrik's `europe/france`
+  cut), speed profile `fr` (50 in town, 80 outside, 110 on dual carriageways, 130 on motorways;
+  untuned). Admin levels 3, 4, 6 and 8 with home "France métropolitaine": the département is
+  shown after a place name. Language `fr`: the number before the street, kinds of street first.
+  Walk 22.8 M nodes and 55.1 M edges (690 MB), cycle 19.8 M and 44.4 M (572 MB), drive 7.5 M and
+  16.2 M (212 MB).
+- **Addresses:** the Base Adresse Nationale, 25,281,166 points (Colmar and
+  Florac-Trois-Rivières held out: 13,394), plus OpenStreetMap's 6.8 M; 2,431,553 streets.
+  Street words in thousands of communes ("Général", "Grande", "Jean", "l'Église", "Moulin") are
+  split by town (`TOWN_SPLIT` in `find.py`): the largest address shard is 4.0 MB.
+- **Postcodes:** 6,049 five-digit codes, written before the town ("75011 Paris"), each at the
+  middle of its addresses in the register.
+- **Place names:** 1,088,217, many of them hamlets and lieux-dits; a place-name shard keeps its
+  best-ranked entries under 4.5 MB (`NAMES_SHARD_BYTES`).
+- **Timetables:** 259 feeds from transport.data.gouv.fr (SNCF, Île-de-France Mobilités, seven
+  regional aggregates, the other networks, FlixBus, BlaBlaCar Bus): 270,097 stops, 1,684,735
+  connections and 112,564 trips, 07:00 to 09:00 on Tuesday 2026-12-15. Six feeds unreadable
+  (Sophia Antipolis and Le Puy-en-Velay's hosts time out; Angers' river ferries have no
+  `agency_timezone`). Modes: bus, coach, train ("Train, metro & tram"), any public transport.
+- **Homes:** on the map through the listings service (Bien'ici, rent and buy), and Bien'ici
+  links that carry the drawn area.
+
+### Outputs (`pipeline/out/fr`, build of 2026-12-08)
+
+- 80,248 files, 3,975 MB: basemap 658 MB in two files (to z11 291 MB, z12 367 MB), roads 1.4 GB,
+  geocode 1.7 GB, zones 77.6 MB, walkability 73.2 MB, transit 31 MB.
+- Step times: zones 255 s, roads 1,083 s, geocode 6,227 s, basemap 9 s, walkability 1,037 s,
+  transit 1,795 s.
+
+### Spot checks (2026-12-08)
+
+Mean F-EDI decile of a commune's IRIS, 10 the least deprived: Neuilly-sur-Seine 8.4, Versailles
+7.8, Paris 7e 7.1, Paris 16e 6.3; La Courneuve 1.1, Saint-Denis 1.2, Roubaix 1.4, Clichy-sous-Bois
+1.8, Marseille 15e 1.9, Pézenas 2.0. Central Paris sits lower than on income: F-EDI counts
+households without a car and renters as deprived.
+
+Search (`app/corpus/search/fr.jsonl`, 560 cases; floors in
+`thresholds.json`): held-out addresses can only be found where OpenStreetMap has them: it holds
+3,376 numbered addresses in the two held-out communes against the register's 13,394, so the
+address categories understate search everywhere the register is indexed.
+
 ## Denmark (`dk`)
 
 The whole country with Bornholm and Christiansø, clipped to a ring of the country plus 25 km
