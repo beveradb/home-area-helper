@@ -49,7 +49,7 @@ What else it does:
   A `--detach`ed run shows `interrupted` in `hah cloud status`: start it again with `--on-demand`.
   A followed run tries spot twice more before on demand: reclaims come in waves (all three
   builders running at 20:50 UTC on 2026-12-08 were taken at once), and the account's on-demand
-  quota is 16 vCPUs (one large builder; an increase to 64 was asked for on 2026-12-08).
+  quota was 16 vCPUs. Since 2026-12-09 it is 64 on demand and 96 spot (four and six large builders).
 - **Long builds: `hah cloud build <id> --step-by-step`.** Each build step (zones, roads, geocode,
   basemap, …) runs on its own builder, starting from the saved output of the steps before it
   (`--from`). An interruption then loses one step of a few minutes. If a step fails, the command
