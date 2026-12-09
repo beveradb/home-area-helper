@@ -35,9 +35,10 @@ session that added it, for the owner to check.
   coaches. Missing: every regional and city bus outside Vienna, and the trams of Graz, Linz,
   Innsbruck and Gmunden. Those are published by the Mobilitätsverbünde Österreich
   (data.mobilitaetsverbuende.at) only after a sign-up with a reCAPTCHA and a licence agreement:
-  not done here. **ÖBB's 2026 file ends on 12 December 2026** (its 2027 file was not out on
-  2026-12-09), so the day is pinned to Thursday 2026-12-10 (``TRANSIT_DATE``); when the 2027 file
-  appears, change ``OEBB_YEAR`` and the date.
+  not done here. **Both files end on 12 December 2026** with the timetable year (ÖBB's 2027 file
+  was not out on 2026-12-09; Wiener Linien's daily file then held the 2026 year only), so the day
+  is pinned to Thursday 2026-12-10 (``TRANSIT_DATE``); after 13 December, change ``OEBB_YEAR``
+  and the date.
 - Homes: willhaben on the map (its search page, sorted by distance from the drawn area's middle,
   cut to the area: ``listings/hah_listings/adapters/willhaben.py``), and willhaben's own search,
   nearest the area's middle first, in links.
