@@ -3550,6 +3550,66 @@ so a lookup asks only the one for its channel. The ladder:
   results, the map API's count for the same box).
 - **4 Apology:** the fallback when a source is down, with the links above.
 
+### Spain (`es`)
+
+The mainland and the Balearic Islands (`pipeline/hah/regions/es.py`; built in the cloud on
+2026-12-08). Research: `docs/research/2026-12-08-countries/es.md`, build report `es-impl.md`.
+
+**The measure: our own index, kept (Andrew's rule: a published index where one can be used).**
+No current small-area deprivation index is published for Spain: the Sociedad Española de
+Epidemiología's IP2011 is from the 2011 census and has no stated licence, its IP2021 is not
+published (checked again 2026-12-08), and the Basque Government's 2021 index covers Euskadi
+only. So the index is homearea.info's own, of clean measures: INE's Atlas de distribución de renta
+de los hogares 2024 (net income per person, median income per consumption unit, share below 60%
+of the median) and Censo anual 2024 (unemployment; first stage of secondary or less, and no
+higher education), equal weights, at least four of five, ranked among 35,047 sections. Spearman
+0.83 against IP2011 over 31,939 sections. Not read: nationality, birthplace, age, sex, household
+type. No caution is needed (no protected characteristic among its ingredients).
+
+**INE Atlas de distribución de renta de los hogares (ADRH) — adopted.** Per census section, 2024
+figures on the sections of 2025-01-01, through INE's JSON service per province (table ids in
+`zones/es.py`), filtered to the variables used. CC BY 4.0 (INE's Aviso legal).
+
+**INE Censo anual de población, tables 66594 and 66592 — adopted.** Activity and education per
+section, `https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/<table>.csv` (375 and 354 MB). CC BY 4.0.
+
+**INE census section boundaries (`seccionado_2025.zip`) — adopted.** CC BY 4.0. Its folder name
+isn't UTF-8: unpacked with Python.
+
+**CartoCiudad addresses through OpenAddresses' countrywide file — adopted.**
+`https://data.openaddresses.io/cache/uploads/jeffdefacto/2026-11-11-5r8yr/es_addresses.csv.zip`
+(481.5 MB, no login), CC BY 4.0, "CartoCiudad, © Sistema Cartográfico Nacional (scne.es)".
+Converted by `scripts/make_cartociudad_csv.py` to 13.37 million points. **Held out:** Valladolid
+(47186) and Tàrrega (25217). They were Logroño and Cangas de Onís; but OpenStreetMap numbers only
+15% of Spain's doors (2.25 million numbered points against CartoCiudad's 14.6 million; Logroño
+16%, Cangas de Onís 2%), so a held-out address there could only come back as its street, often
+hundreds of metres from the door, and the corpus measured OSM's coverage rather than the search.
+Valladolid (85%) and Tàrrega (93%) are among the best covered (`scripts/es_osm_address_coverage.py`;
+also Bilbao 97%, Vitoria 92%, Palma 91%, A Coruña 88%). CartoCiudad also keeps street names that
+have since changed (Logroño's "Calle Milicias", "Calle García Morato"): with the register in the
+index both the old and the OSM name are found.
+
+**Postcodes:** 10,460 at the middle of their CartoCiudad doors; GeoNames ES as a fallback only.
+
+**Timetables — adopted, with gaps.** The publishers' own files (Renfe, CRTM Madrid, EMT Madrid
+without its `frequencies.txt`, FGC, Valencia, Bizkaia, Málaga, Mallorca, Vigo) and the Mobility
+Database's mirror for the rest (Catalonia from ATM's integrated feed), plus FlixBus's Europe-wide
+feed. Fixed on 2026-12-08:
+- **Metro de Madrid**: CRTM's last public file (published 2025-05-30) runs to 2026-05-27 and no
+  newer one is public without a key; its timetable is a headway per line and hour, so it is read
+  on the same weekday inside its dates (`Feed.same_weekday`; the date is in the feed's
+  `readOn`). **Vigo** publishes one rolling week: read the same way.
+- **Andalusia's metropolitan consortia** (`mdb-2721`: Sevilla, Málaga, Granada, Cádiz interurban
+  buses) is UTF-8 after all; its stop names have quotes inside quotes left undoubled (`"Oasis "
+  Viveros ""`), and DuckDB's sniffer took the file for one column. Every feed is now read with
+  the comma said and not strictly (`transit.read_feed`): 15,826 connections from it in the window.
+- On 2026-12-15: 101 of 111 feeds with connections, 729,857 in all (689,628 before; Metro de
+  Madrid 13,303, Vigo 8,546, Andalusia 15,826).
+- Still thin: Ouigo and iryo (the mirror's copies expire), former FEVE lines. A free account at
+  nap.transportes.gob.es would give current copies (a login: not done).
+
+**Homes:** Fotocasa (ladder row below): on the map to rent and buy, and area links.
+
 ## Researched on 2026-12-08, not yet shipped
 
 The same session researched more countries than it shipped. Two were built and then held back;
@@ -3580,21 +3640,18 @@ and "unverified" is repeated here wherever it matters.
 
 #### Spain (`es`)
 
-- **Built, all of it:** 33,390 census sections with our own index (Spearman 0.83 against
-  IP2011); 13.4 million CartoCiudad addresses; 98 feeds, 689,628 connections; Fotocasa links
-  that carry the drawn area, with its own polygon code in `engine/src/portals.ts`.
-- **Not published because `hah validate` failed and search was poor.** The place-name shards
-  `geocode/names/de.json`, `la.json` and `ca.json` are 11.8, 11.2 and 6.8 MB against a 4.5 MB
-  limit: Spanish place names are full of "de" and "la", and the gazetteer files every word by
-  its first two letters. The corpus scored 78% first result right (addresses from the two
-  held-out municipalities 56 to 67%, places 97 to 99%, postcodes 100%) and took 111 s for 548
-  queries.
-- **What it needs:** `shard_keys` in `pipeline/hah/geocode.py`, and the app's choice of lookup
-  word in `app/src/geocode.ts`, to skip a language's particles; a look at why held-out Spanish
-  addresses miss (street type words and the "Calle de X" / "Calle X" forms are the likely
-  cause); then a rebuild of `geocode`.
-- **Gaps:** Madrid's metro has no current keyless feed; Andalusia's interurban buses are
-  unreadable (see `es-impl.md`).
+Finished on 2026-12-08 (evening) in its own PR: see "Spain (`es`)" above, under the countries
+added that day. What held it back, and what was done:
+- The place-name shards `de`, `la` (11.8, 11.2 MB) and `ca` (6.8 MB): names are no longer filed
+  under "de" and "la", nor under Spanish articles (`LANGUAGE_NAME_STOP["es"]`: "el" alone was
+  5.4 MB after the first fix), and a shard still over 3 MB is split by three letters
+  (`geocode.namesSplit`, read by the app).
+- Address search at 56 to 67%: most misses were the held-out municipalities themselves, where
+  OpenStreetMap numbers 16% (Logroño) and 2% (Cangas de Onís) of the doors, so the answer could
+  only be a street hundreds of metres away, or a street renamed since the cadastre's name. Held
+  out now: Valladolid and Tàrrega (85% and 93%). And the app reads Spanish addresses as people
+  write them ("C/", "Avda.", "nº", "s/n", a comma before the number, floor and door after it)
+  and puts "Lugar Onao 19" at the hamlet.
 
 ### Researched only
 
@@ -3815,7 +3872,7 @@ read Portal Inmobiliario's and TocToc's map URLs in a browser, and find TocToc's
 | Country | Difficulty | Measure | Homes | Blocker |
 |---|---|---|---|---|
 | France | built | own index, 46,791 IRIS | Bien'ici adapter, deployed | disk for the roads build |
-| Spain | built | own index, 33,390 sections | Fotocasa area links | `hah validate` (shard sizes), search at 78% |
+| Spain | built, in a PR (2026-12-08) | own index, 33,390 sections | Fotocasa on the map (listings 0.13.0) and area links | none |
 | Canada beyond Ontario | not graded | own index per dissemination area | Redfin.ca (sale), Kijiji (rent, radius) | boundary file needs a manual download |
 | Denmark | medium | own, per parish, two ingredients | Boligsiden API (polygon) and BoligPortal map API, both in the listings service (0.12.0); Boligsiden's polygon link | Datafordeler account and API key |
 | Germany | medium-hard | none small-area (GISD, grid rent) | ImmoScout24 area link, unverified | owner's choice of measure; one browser check |
@@ -4272,3 +4329,4 @@ What each region has today:
 | lu | none found | not built: athome.lu's `/srp/` pages carry the results as JSON and answer plain requests (a later job); immotop.lu: captcha (403) | **athome.lu** (`geopolygon`, JSON `{"polygon": [[lat, lon], …]}`, latitude first; a 100-point ring, 2,784 characters, came back whole; 200 and 300 points returned an empty page, so the app keeps to about 85; 2026-12-08) | no listings service to fail; no rough links set |
 | cz | none found | **Sreality's own search API** by the drawn area's box, for renting and buying (listings 0.10.0; up to two requests of 300 homes a lookup; homes outside the area dropped; 98.6% of homes have a usable point). Bezrealitky and Reality.iDNES take no box and are not used | none found: no Czech portal link carries a drawn area (not tested in a browser) | the fallback if the service fails, with Sreality box links for flats and houses, to rent and for sale (central Brno: 278, 1, 605 and 7 homes, every one in the page inside the box; 2026-12-08) |
 | ca-on | none open to us: CREA's DDF needs a member agent's opt-in and a data agreement (2026-12-08) | **for sale: Redfin.ca** through the Redfin adapter with the region's own site (`redfin_origin`; listings 0.11.0; `market=ontario`, CAD). To rent: not built (Kijiji's search page carries coordinates: a later job). REALTOR.ca, Zolo, Rentals.ca, Zumper and PadMapper refused plain requests; needs Andrew's yes (not yet asked) | none found: no Canadian portal link carries a drawn area (REALTOR.ca could not be read; Redfin drops a drawn shape from its URLs) | the fallback if the service fails, with a **Kijiji** link for renting by point and radius (central Guelph, 3 km: 212 homes, the 40 on the page all within 2.9 km; 2026-12-08). **Renting has no homes on our map** |
+| es | none open to us: Idealista's API needs an approved account | **Fotocasa's own search pages** for the drawn area (`searchArea=<code>`, the ring in Fotocasa's point encoding), to rent and to buy (listings 0.13.0, `adapters/fotocasa.py`): the results are JSON in the page (`__initial_props__`), 30 homes a page, each at its own point; 150 lookups a day, two pages a lookup, 4 s apart, cached 12 h. robots.txt allows the search paths and disallows price, room and sort parameters, so none are sent. Probed 2026-12-08 (10 requests, all 200 but one 404 for a wrong path) | **Fotocasa** (`searchArea`, both channels: `engine/src/portals.ts`) | not needed |

@@ -1,0 +1,87 @@
+/**
+ * Spanish addresses as people write them (`geocode.language: "es"`): abbreviations ("C/",
+ * "Avda."), "nº", "s/n", a comma between street and number, floor and door after it; and the
+ * names shards a build splits by three letters (`geocode.namesSplit`).
+ */
+import { describe, expect, test } from "vitest";
+import { Geocoder, nameKey, tidySpanish } from "./geocode";
+
+describe("tidySpanish", () => {
+  test("abbreviations spelled out", () => {
+    expect(tidySpanish("C/ Mayor 5, Madrid")).toBe("Calle Mayor 5, Madrid");
+    expect(tidySpanish("c/mayor 5")).toBe("Calle mayor 5");
+    expect(tidySpanish("Avda. de la Constitución 12, Sevilla")).toBe("Avenida de la Constitución 12, Sevilla");
+    expect(tidySpanish("Av Diagonal 640, Barcelona")).toBe("Avenida Diagonal 640, Barcelona");
+    expect(tidySpanish("Pza. Mayor 1")).toBe("Plaza Mayor 1");
+    expect(tidySpanish("Pº de la Castellana 100")).toBe("Paseo de la Castellana 100");
+    expect(tidySpanish("Ctra. de Valencia 3")).toBe("Carretera de Valencia 3");
+    expect(tidySpanish("Pg. de Gràcia 43, Barcelona")).toBe("Passeig de Gràcia 43, Barcelona");
+    expect(tidySpanish("Urb. Los Pinos 7")).toBe("Urbanización Los Pinos 7");
+  });
+  test("words that are part of a name are left alone", () => {
+    expect(tidySpanish("Calle Avellaneda 3")).toBe("Calle Avellaneda 3");
+    expect(tidySpanish("Plaza Clavel 2")).toBe("Plaza Clavel 2");
+    expect(tidySpanish("Calle Ponzano 12a, Madrid")).toBe("Calle Ponzano 12a, Madrid");
+    expect(tidySpanish("Calle Dos de Mayo 4")).toBe("Calle Dos de Mayo 4");
+    expect(tidySpanish("Avenida 1º de Mayo 5")).toBe("Avenida 1º de Mayo 5");
+  });
+  test("nº and s/n", () => {
+    expect(tidySpanish("Calle Mayor nº 5, Madrid")).toBe("Calle Mayor 5, Madrid");
+    expect(tidySpanish("Calle Mayor, nº 5, Madrid")).toBe("Calle Mayor 5, Madrid");
+    expect(tidySpanish("Calle Mayor núm. 5")).toBe("Calle Mayor 5");
+    expect(tidySpanish("Calle Mayor s/n, Madrid")).toBe("Calle Mayor, Madrid");
+  });
+  test("a comma between the street and its number", () => {
+    expect(tidySpanish("C/ Mayor, 5")).toBe("Calle Mayor 5");
+    expect(tidySpanish("Calle Mayor, 5, 28013 Madrid")).toBe("Calle Mayor 5, 28013 Madrid");
+    expect(tidySpanish("Calle Mayor, 28013 Madrid")).toBe("Calle Mayor, 28013 Madrid");
+  });
+  test("floor and door after the number", () => {
+    expect(tidySpanish("Calle Mayor 5, 3º 2ª, Madrid")).toBe("Calle Mayor 5, Madrid");
+    expect(tidySpanish("Calle Mayor 5 3º B, Madrid")).toBe("Calle Mayor 5, Madrid");
+    expect(tidySpanish("C/ Mayor, 5, 2º izq., 28013 Madrid")).toBe("Calle Mayor 5, 28013 Madrid");
+    expect(tidySpanish("Calle Mayor 5, bajo B")).toBe("Calle Mayor 5");
+    expect(tidySpanish("Carrer de Balmes 120, 4t 1a, Barcelona")).toBe("Carrer de Balmes 120, Barcelona");
+    expect(tidySpanish("Calle Mayor 5, esc. A, 3º D")).toBe("Calle Mayor 5");
+  });
+});
+
+describe("names shards split by three letters", () => {
+  test("nameKey", () => {
+    expect(nameKey("casas")).toBe("ca");
+    expect(nameKey("casas", ["ca"])).toBe("cas");
+    expect(nameKey("ca", ["ca"])).toBe("ca_");
+    expect(nameKey("toledo", new Set(["ca"]))).toBe("to");
+  });
+  test("a name in a split shard is found", async () => {
+    const asked: string[] = [];
+    const files: Record<string, unknown> = {
+      "geocode/names/cas.json": [["Casas de Haro", "village", -2.25, 39.33, 1000, "Cuenca"]],
+      "geocode/names/ha.json": [["Casas de Haro", "village", -2.25, 39.33, 1000, "Cuenca"]],
+    };
+    const fetchFn = (async (url: string) => {
+      const path = String(url).replace("https://data.test/r/", "");
+      asked.push(path);
+      const body = files[path];
+      return { ok: body !== undefined, status: body === undefined ? 404 : 200, json: async () => body } as Response;
+    }) as unknown as typeof fetch;
+    const g = new Geocoder("https://data.test/r", fetchFn, { language: "es", namesSplit: ["ca"] });
+    const r = await g.search("Casas de Haro");
+    expect(r[0]).toMatchObject({ label: "Casas de Haro" });
+    expect(asked).toContain("geocode/names/cas.json");
+    expect(asked).not.toContain("geocode/names/ca.json");
+  });
+});
+
+test("a name that starts with an article is looked up by its next word", async () => {
+  const asked: string[] = [];
+  const fetchFn = (async (url: string) => {
+    const path = String(url).replace("https://data.test/r/", "");
+    asked.push(path);
+    const body = path === "geocode/names/ej.json" ? [["El Ejido", "town", -2.8, 36.77, 20000, ""]] : undefined;
+    return { ok: body !== undefined, status: body === undefined ? 404 : 200, json: async () => body } as Response;
+  }) as unknown as typeof fetch;
+  const g = new Geocoder("https://data.test/r", fetchFn, { language: "es" });
+  expect((await g.search("El Ejido"))[0]).toMatchObject({ label: "El Ejido" });
+  expect(asked).not.toContain("geocode/names/el.json");
+});

@@ -279,7 +279,7 @@ class Country:
         entries, found = build_find(self.osm_pbf(), out_dir, cache_dir() / "find", admin=admin, points=points, within=within,
                                     language=self.language)
         found["addressPointsHeldOut"] = held
-        names = write_gazetteer(entries, out_dir)
+        names = write_gazetteer(entries, out_dir, language=self.language)
         meta = {**pcs, **names, **found, **write_near(entries, out_dir)}
         (out_dir / "geocode" / "geocode-meta.json").write_text(json.dumps(meta, indent=1))
         return meta

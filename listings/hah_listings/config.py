@@ -125,6 +125,15 @@ class Settings:
     boligportal_max_batches: int = 2
     pace_boligportal_s: float = 4.0
     transports_boligportal: tuple[str, ...] = ("direct", "proxyempire")
+    # Fotocasa (Spain, listings 0.13.0): its website's search pages for the cell drawn as a polygon, 30 homes a
+    # page as JSON in the page; a busier cell is asked for a second page. Pages are big (~1.4 MB, ~270 kB
+    # compressed), so the same low limits as the sources above: a day budget of lookups, two pages at most, 4 s
+    # (jittered) between requests. robots.txt disallows its price and room filters: the service applies them
+    fotocasa_page_size: int = 30
+    budget_fotocasa: int = 150
+    fotocasa_max_pages: int = 2
+    pace_fotocasa_s: float = 4.0
+    transports_fotocasa: tuple[str, ...] = ("direct", "proxyempire")
     # How a scraped source's pages are fetched, in order (transport.py): direct, proxyempire, firecrawl.
     # A transport without its secret is left out. A refusal rests that transport (breaker steps) and the next is tried.
     transports_funda: tuple[str, ...] = ("direct", "proxyempire", "firecrawl")
@@ -395,6 +404,16 @@ REGIONS: dict[str, RegionConfig] = {
         redfin_market=None,
         currency="DKK",
         channels={"boligsiden": ("buy",), "boligportal": ("rent",)},
+    ),
+    # Spain: the peninsula and the Balearics (the bounds of the ring its data is clipped to:
+    # pipeline/hah/regions/es.py). Fotocasa, to rent and for sale: the cell as a drawn polygon, each home
+    # at its own point (adapters/fotocasa.py). Prices in euro.
+    "es": RegionConfig(
+        id="es",
+        bbox=(-9.77, 35.91, 4.77, 44.17),
+        adapters=["fotocasa"],
+        redfin_market=None,
+        currency="EUR",
     ),
 }
 
