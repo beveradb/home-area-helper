@@ -1,0 +1,560 @@
+{"q": "Rue Emile-Boéchat 110a, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.35772, 47.35989], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "hansenstrasse 27 langnau im emmental", "cat": "address-typed", "at": [7.77639, 46.94386], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Pitirolo 3, Biasca", "cat": "address", "at": [8.96794, 46.38266], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "rue denise-péronne 1 delémont", "cat": "address-typed", "at": [7.35679, 47.36826], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Rue Vers-la-Croix 30, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.34871, 47.3751], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "ey 49e langnau im emmental", "cat": "address-typed", "at": [7.76609, 46.94162], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Via Berna 10, Biasca", "cat": "address", "at": [8.96903, 46.35591], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "sonnweg 1a langnau im emmental", "cat": "address-typed", "at": [7.79565, 46.93842], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Via del Torchio 22, 6710 Biasca, Switzerland", "cat": "address-full", "at": [8.97203, 46.3645], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Rue des Moulins 3, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.34526, 47.36533], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "via iragna 3 biasca", "cat": "address-typed", "at": [8.97127, 46.35459], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Bauche 421a, 3551 Oberfrittenbach, Switzerland", "cat": "address-full", "at": [7.78835, 46.96425], "km": 0.3, "src": "register-held-out", "county": "Oberfrittenbach"}
+{"q": "stössi 678a gohl", "cat": "address-typed", "at": [7.79705, 46.96027], "km": 0.3, "src": "register-held-out", "county": "Gohl"}
+{"q": "la beuchille 1 delémont", "cat": "address-typed", "at": [7.35225, 47.35142], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Via Lucomagno 97, Biasca", "cat": "address", "at": [8.96966, 46.36604], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Ilfisgraben 100c, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.77199, 46.932], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Rue des Moissons 10, Delémont", "cat": "address", "at": [7.3548, 47.3717], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Rue du Murgier 5, Delémont", "cat": "address", "at": [7.35083, 47.37486], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Rue Emile-Boéchat 119, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.36008, 47.35927], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Hinter Schwendi 964a, 3553 Gohl, Switzerland", "cat": "address-full", "at": [7.83894, 46.9701], "km": 0.3, "src": "register-held-out", "county": "Gohl"}
+{"q": "rue des pins 20 delémont", "cat": "address-typed", "at": [7.35163, 47.36974], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "via case sulgoni 8 biasca", "cat": "address-typed", "at": [8.96864, 46.35943], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Via Iragna 32, Biasca", "cat": "address", "at": [8.96596, 46.3556], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "alpe di cava 19 biasca", "cat": "address-typed", "at": [9.03199, 46.36048], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Kreuzstrasse 54a, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.79906, 46.94078], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Sägestrasse 15, Langnau im Emmental", "cat": "address", "at": [7.78207, 46.93836], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Ruelle de l'Etoile 5, Delémont", "cat": "address", "at": [7.34587, 47.36424], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "oberfeldstrasse 16 langnau im emmental", "cat": "address-typed", "at": [7.78869, 46.9415], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Hüselmatte 330, Langnau im Emmental", "cat": "address", "at": [7.76298, 46.94558], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Via V. Castelnuovo 33, 6710 Biasca, Switzerland", "cat": "address-full", "at": [8.96572, 46.35731], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "mittler olternen 897c bärau", "cat": "address-typed", "at": [7.83533, 46.96009], "km": 0.3, "src": "register-held-out", "county": "Bärau"}
+{"q": "rue des bergers 3 delémont", "cat": "address-typed", "at": [7.35572, 47.37242], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Canvagia 24, 6710 Biasca, Switzerland", "cat": "address-full", "at": [8.98897, 46.36169], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "bäraugrundstrasse 18 bärau", "cat": "address-typed", "at": [7.80139, 46.93803], "km": 0.3, "src": "register-held-out", "county": "Bärau"}
+{"q": "länggrat 1013h gohl", "cat": "address-typed", "at": [7.83218, 46.99553], "km": 0.3, "src": "register-held-out", "county": "Gohl"}
+{"q": "Haldenstrasse 44, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.79265, 46.94288], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Rue de Dozière 4, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.34444, 47.35879], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Case di Dentro 6, Biasca", "cat": "address", "at": [9.00586, 46.39202], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Bäraustrasse 26a, Bärau", "cat": "address", "at": [7.8089, 46.93372], "km": 0.3, "src": "register-held-out", "county": "Bärau"}
+{"q": "rue saint-maurice 24 delémont", "cat": "address-typed", "at": [7.34048, 47.35267], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Via D. Rossetti 4, 6710 Biasca, Switzerland", "cat": "address-full", "at": [8.96974, 46.36512], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Rue des Carrières 3a, Delémont", "cat": "address", "at": [7.35763, 47.37384], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Via Sosto 3, Biasca", "cat": "address", "at": [8.96776, 46.36785], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Oberstrasse 15, Langnau im Emmental", "cat": "address", "at": [7.78162, 46.943], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Bäreggfeld 830c, Bärau", "cat": "address", "at": [7.81441, 46.93144], "km": 0.3, "src": "register-held-out", "county": "Bärau"}
+{"q": "chemin des adelles 9 delémont", "cat": "address-typed", "at": [7.34421, 47.36863], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "lenggenweg 8b langnau im emmental", "cat": "address-typed", "at": [7.79822, 46.93976], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "via iragna 33 biasca", "cat": "address-typed", "at": [8.96399, 46.35399], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Rue des Hirondelles 10, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.35176, 47.35857], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Rue des Sillons 5, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.35103, 47.37123], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Rue des Carrières 4, Delémont", "cat": "address", "at": [7.35722, 47.37359], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Via Lucomagno 130, Biasca", "cat": "address", "at": [8.96868, 46.36803], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Via Verbano 17, Biasca", "cat": "address", "at": [8.96986, 46.35921], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Lehmbach 171, Langnau im Emmental", "cat": "address", "at": [7.79138, 46.91914], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Via G. Motta 30, Biasca", "cat": "address", "at": [8.9681, 46.36224], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Pontirone 24, Biasca", "cat": "address", "at": [9.02079, 46.38204], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Ober Labach 501, Oberfrittenbach", "cat": "address", "at": [7.7867, 46.95535], "km": 0.3, "src": "register-held-out", "county": "Oberfrittenbach"}
+{"q": "Marktstrasse 16, Langnau im Emmental", "cat": "address", "at": [7.78409, 46.93975], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "pedemonte 1 biasca", "cat": "address-typed", "at": [8.973, 46.35435], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "case di dentro 12 biasca", "cat": "address-typed", "at": [9.00591, 46.39205], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Hansenstrasse 24, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.77696, 46.94355], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Rue du Voirnet 64a, Delémont", "cat": "address", "at": [7.35156, 47.3576], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Via Adula 5, 6710 Biasca, Switzerland", "cat": "address-full", "at": [8.96863, 46.37013], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "ilfis 106a langnau im emmental", "cat": "address-typed", "at": [7.77523, 46.9394], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Rue du Réservoir 9, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.34376, 47.36789], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Eggweid 465, Oberfrittenbach", "cat": "address", "at": [7.8082, 46.98006], "km": 0.3, "src": "register-held-out", "county": "Oberfrittenbach"}
+{"q": "chemin du creux-de-la-terre 1 delémont", "cat": "address-typed", "at": [7.34077, 47.36935], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Stegfeldweg 7a, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.78069, 46.94054], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Via G. Pioda 31, 6710 Biasca, Switzerland", "cat": "address-full", "at": [8.96506, 46.36345], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "route de la communance 17 delémont", "cat": "address-typed", "at": [7.3421, 47.35579], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Via alla Riva 11, 6710 Biasca, Switzerland", "cat": "address-full", "at": [8.9735, 46.36051], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Schlossstrasse 1, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.78717, 46.93952], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "rue du haut-fourneau 12 delémont", "cat": "address-typed", "at": [7.35433, 47.36387], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "rue emile-boéchat 14a delémont", "cat": "address-typed", "at": [7.34768, 47.36003], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Rue des Prés 4a, Delémont", "cat": "address", "at": [7.35282, 47.3632], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Dorfstrasse 25, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.78728, 46.93895], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Via Prada 8, 6710 Biasca, Switzerland", "cat": "address-full", "at": [8.97397, 46.34761], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Rue Meret-Oppenheim 2, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.33609, 47.36666], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Bluttenriedschwand 1009e, Gohl", "cat": "address", "at": [7.84797, 46.99912], "km": 0.3, "src": "register-held-out", "county": "Gohl"}
+{"q": "Aeugstmatt 430, Oberfrittenbach", "cat": "address", "at": [7.79703, 46.97723], "km": 0.3, "src": "register-held-out", "county": "Oberfrittenbach"}
+{"q": "Faubourg des Capucins 41, Delémont", "cat": "address", "at": [7.33994, 47.36523], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "schützenweg 253e langnau im emmental", "cat": "address-typed", "at": [7.79796, 46.9374], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Sägestrasse 3b, Langnau im Emmental", "cat": "address", "at": [7.78381, 46.93813], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Grindlenbach 925e, 3553 Gohl, Switzerland", "cat": "address-full", "at": [7.81696, 46.94478], "km": 0.3, "src": "register-held-out", "county": "Gohl"}
+{"q": "Vecchio Borgo 12, 6710 Biasca, Switzerland", "cat": "address-full", "at": [8.97146, 46.36178], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "rue des pinsons 6 delémont", "cat": "address-typed", "at": [7.35158, 47.359], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Mättenberg 80e, Schüpbach", "cat": "address", "at": [7.75985, 46.93464], "km": 0.3, "src": "register-held-out", "county": "Schüpbach"}
+{"q": "via adula 12 biasca", "cat": "address-typed", "at": [8.96882, 46.37044], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "route de bâle 37 delémont", "cat": "address-typed", "at": [7.34771, 47.36699], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Rue de la Jeunesse 26, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.34116, 47.35857], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Haldenstrasse 41a, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.7925, 46.94318], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Inseliweg 1, Langnau im Emmental", "cat": "address", "at": [7.79318, 46.93681], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Bäraugrundstrasse 15, 3552 Bärau, Switzerland", "cat": "address-full", "at": [7.80121, 46.93842], "km": 0.3, "src": "register-held-out", "county": "Bärau"}
+{"q": "rue des viviers 18 delémont", "cat": "address-typed", "at": [7.32784, 47.36544], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "pfaffenbach 402b oberfrittenbach", "cat": "address-typed", "at": [7.77812, 46.95159], "km": 0.3, "src": "register-held-out", "county": "Oberfrittenbach"}
+{"q": "Chemin de Charreratte 19, Delémont", "cat": "address", "at": [7.33656, 47.37207], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "eygässli 15 langnau im emmental", "cat": "address-typed", "at": [7.77566, 46.94073], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "via al ponte 29 biasca", "cat": "address-typed", "at": [8.96193, 46.36104], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Rue Alfred-Comte 9, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.34764, 47.35668], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Censo 4, 6710 Biasca, Switzerland", "cat": "address-full", "at": [8.95343, 46.3783], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "hackboden 895c bärau", "cat": "address-typed", "at": [7.8368, 46.95845], "km": 0.3, "src": "register-held-out", "county": "Bärau"}
+{"q": "oberstrasse 70b langnau im emmental", "cat": "address-typed", "at": [7.77595, 46.94526], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Oberfeldstrasse 51, Langnau im Emmental", "cat": "address", "at": [7.79374, 46.93971], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "bad 506c oberfrittenbach", "cat": "address-typed", "at": [7.77934, 46.95202], "km": 0.3, "src": "register-held-out", "county": "Oberfrittenbach"}
+{"q": "rue de l'industrie 23 delémont", "cat": "address-typed", "at": [7.34754, 47.36559], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Ilfisgraben 101, Langnau im Emmental", "cat": "address", "at": [7.7741, 46.93368], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "chievrèi 9 biasca", "cat": "address-typed", "at": [9.03992, 46.38023], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "via pianselva 2 biasca", "cat": "address-typed", "at": [8.96831, 46.36594], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "rue des texerans 3 delémont", "cat": "address-typed", "at": [7.34718, 47.36234], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "rue des pâtres 2 delémont", "cat": "address-typed", "at": [7.35522, 47.3744], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Brügglen 93d, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.78012, 46.9187], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Route du Vorbourg 23, Delémont", "cat": "address", "at": [7.34647, 47.36881], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Dorfstrasse 4, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.78404, 46.94045], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Napfstrasse 34a, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.79711, 46.94133], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Passage des Ponts 8, Delémont", "cat": "address", "at": [7.34685, 47.36306], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Pré-Mochel 6, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.33463, 47.35852], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "rue des rauraques 7 delémont", "cat": "address-typed", "at": [7.34595, 47.35672], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Rue des Javelles 5a, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.35143, 47.37198], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Brunnengrat 481, Oberfrittenbach", "cat": "address", "at": [7.79616, 46.96787], "km": 0.3, "src": "register-held-out", "county": "Oberfrittenbach"}
+{"q": "Via Quinta 54a, 6710 Biasca, Switzerland", "cat": "address-full", "at": [8.97144, 46.35073], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Ober Langenegg 668, 3553 Gohl, Switzerland", "cat": "address-full", "at": [7.7987, 46.95468], "km": 0.3, "src": "register-held-out", "county": "Gohl"}
+{"q": "Rue de la Blancherie 8, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.34267, 47.36037], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Vorder Kammershaus 868b, Bärau", "cat": "address", "at": [7.81698, 46.93572], "km": 0.3, "src": "register-held-out", "county": "Bärau"}
+{"q": "Via al Ponte 16, 6710 Biasca, Switzerland", "cat": "address-full", "at": [8.96158, 46.36026], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Pedemonte 17, 6710 Biasca, Switzerland", "cat": "address-full", "at": [8.97205, 46.35476], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "niedermoos 230 langnau im emmental", "cat": "address-typed", "at": [7.79393, 46.93547], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Bäraugässli 13, 3552 Bärau, Switzerland", "cat": "address-full", "at": [7.80871, 46.93291], "km": 0.3, "src": "register-held-out", "county": "Bärau"}
+{"q": "rue des rauraques 6 delémont", "cat": "address-typed", "at": [7.3462, 47.35633], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Rue de l'Hôpital 5, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.34392, 47.36646], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Vorder Stoss 675b, Gohl", "cat": "address", "at": [7.79707, 46.95752], "km": 0.3, "src": "register-held-out", "county": "Gohl"}
+{"q": "via lucomagno 20 biasca", "cat": "address-typed", "at": [8.97085, 46.36153], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Fansrütistrasse 43, Langnau im Emmental", "cat": "address", "at": [7.79546, 46.94304], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Bäraustrasse 97a, 3552 Bärau, Switzerland", "cat": "address-full", "at": [7.81569, 46.92611], "km": 0.3, "src": "register-held-out", "county": "Bärau"}
+{"q": "via g. end 5 biasca", "cat": "address-typed", "at": [8.97485, 46.36697], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Route du Vorbourg 66, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.34912, 47.36988], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "hansenstrasse 13 langnau im emmental", "cat": "address-typed", "at": [7.77923, 46.94221], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Höheweg 13b, Langnau im Emmental", "cat": "address", "at": [7.78859, 46.94053], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "via ai castagni 8 biasca", "cat": "address-typed", "at": [8.97436, 46.36696], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Rue du Marché 3, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.3435, 47.36546], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Via Case Sulgoni 6, 6710 Biasca, Switzerland", "cat": "address-full", "at": [8.96885, 46.35923], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Stadel 715d, 3553 Gohl, Switzerland", "cat": "address-full", "at": [7.81187, 46.96387], "km": 0.3, "src": "register-held-out", "county": "Gohl"}
+{"q": "bleicheweg 4 langnau im emmental", "cat": "address-typed", "at": [7.77784, 46.94156], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Unter Stärenberg 195, Langnau im Emmental", "cat": "address", "at": [7.81581, 46.92035], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Alleestrasse 1b, Langnau im Emmental", "cat": "address", "at": [7.78583, 46.94178], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Bäraustrasse 61a, Bärau", "cat": "address", "at": [7.81097, 46.93115], "km": 0.3, "src": "register-held-out", "county": "Bärau"}
+{"q": "route de porrentruy 4a delémont", "cat": "address-typed", "at": [7.34114, 47.36371], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Hübeli 360a, Langnau im Emmental", "cat": "address", "at": [7.76991, 46.94496], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "via b. longhena 7 biasca", "cat": "address-typed", "at": [8.96195, 46.35726], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "pontirone 38 biasca", "cat": "address-typed", "at": [9.02058, 46.38168], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Ilfisgraben 97f, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.77664, 46.92966], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "ilfis 105 langnau im emmental", "cat": "address-typed", "at": [7.77552, 46.93907], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Zürchermatte 56, Langnau im Emmental", "cat": "address", "at": [7.77235, 46.94424], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Rue Emile-Boéchat 48, Delémont", "cat": "address", "at": [7.35203, 47.36052], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Dorfberg 550e, Langnau im Emmental", "cat": "address", "at": [7.78638, 46.94484], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Ober Mösli 661a, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.79931, 46.94676], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "rue des voignous 4 delémont", "cat": "address-typed", "at": [7.34171, 47.37099], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Rue des Pèlerins 45, Delémont", "cat": "address", "at": [7.34983, 47.37203], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Avenue de la Gare 39, Delémont", "cat": "address", "at": [7.34964, 47.36358], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Salita alle Chiese 4, 6710 Biasca, Switzerland", "cat": "address-full", "at": [8.97154, 46.35966], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "rue des gaulois 8 delémont", "cat": "address-typed", "at": [7.34641, 47.3559], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "faubourg des capucins 73 delémont", "cat": "address-typed", "at": [7.33875, 47.36664], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "rue des erables 8 delémont", "cat": "address-typed", "at": [7.36444, 47.36115], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Haldenstrasse 41, Langnau im Emmental", "cat": "address", "at": [7.79239, 46.94319], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Kreuzstrasse 50a, Langnau im Emmental", "cat": "address", "at": [7.79953, 46.94068], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "bäraustrasse 27b bärau", "cat": "address-typed", "at": [7.80918, 46.9342], "km": 0.3, "src": "register-held-out", "county": "Bärau"}
+{"q": "Rue des Bouleaux 6a, Delémont", "cat": "address", "at": [7.36201, 47.36058], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "rue de chêtre 52 delémont", "cat": "address-typed", "at": [7.34187, 47.37022], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Dorfstrasse 11, Langnau im Emmental", "cat": "address", "at": [7.78549, 46.94034], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Bluttenriedschwand 1009, 3553 Gohl, Switzerland", "cat": "address-full", "at": [7.84817, 46.99916], "km": 0.3, "src": "register-held-out", "county": "Gohl"}
+{"q": "rue du temple 68a delémont", "cat": "address-typed", "at": [7.35234, 47.36824], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "unter lohngrat 1000 gohl", "cat": "address-typed", "at": [7.84412, 46.9926], "km": 0.3, "src": "register-held-out", "county": "Gohl"}
+{"q": "brennerstrasse 7b langnau im emmental", "cat": "address-typed", "at": [7.79155, 46.93782], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Sous-Maichereux 19, Delémont", "cat": "address", "at": [7.34861, 47.37361], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Via Bellinzona 38, Biasca", "cat": "address", "at": [8.97409, 46.3507], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Via D. Fontana 4, Biasca", "cat": "address", "at": [8.96676, 46.35715], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Le Domont 10, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.30519, 47.36789], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "rue du bois-gentil 19 delémont", "cat": "address-typed", "at": [7.33051, 47.36718], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Burgdorfstrasse 35b, Langnau im Emmental", "cat": "address", "at": [7.77554, 46.9437], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Rue des Labours 6, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.34992, 47.37349], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Rue du Jura 15, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.35311, 47.36415], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "hinter riegenen 855a bärau", "cat": "address-typed", "at": [7.83348, 46.93424], "km": 0.3, "src": "register-held-out", "county": "Bärau"}
+{"q": "Rue des Semailles 5, Delémont", "cat": "address", "at": [7.35392, 47.37242], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "via gottardo 42 biasca", "cat": "address-typed", "at": [8.96471, 46.35993], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "unter altenei 162d langnau im emmental", "cat": "address-typed", "at": [7.79384, 46.93162], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Via Sprügasc 2, Biasca", "cat": "address", "at": [8.97047, 46.38085], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Ilfisschachen 23c, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.77459, 46.94157], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "chemin du creux-de-la-terre 21 delémont", "cat": "address-typed", "at": [7.33617, 47.36924], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "via v. vela 12 biasca", "cat": "address-typed", "at": [8.96376, 46.35798], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "via lucerna 19 biasca", "cat": "address-typed", "at": [8.96908, 46.35727], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Brügglen 93, Langnau im Emmental", "cat": "address", "at": [7.77968, 46.91869], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Pfaffenbach 402, Oberfrittenbach", "cat": "address", "at": [7.77822, 46.95127], "km": 0.3, "src": "register-held-out", "county": "Oberfrittenbach"}
+{"q": "Via G. Pioda 69, Biasca", "cat": "address", "at": [8.96577, 46.36514], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Rue des Pâtres 3, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.35566, 47.37416], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "obere beichlenstrasse 27 langnau im emmental", "cat": "address-typed", "at": [7.79735, 46.94245], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Rue Denise-Péronne 6, Delémont", "cat": "address", "at": [7.35596, 47.36843], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "schindelegg 860b bärau", "cat": "address-typed", "at": [7.83684, 46.93869], "km": 0.3, "src": "register-held-out", "county": "Bärau"}
+{"q": "Bäraugrundstrasse 49b, Bärau", "cat": "address", "at": [7.80499, 46.93632], "km": 0.3, "src": "register-held-out", "county": "Bärau"}
+{"q": "Ilfisgraben 100b, Langnau im Emmental", "cat": "address", "at": [7.77186, 46.93212], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Obere Tannen 134a, Langnau im Emmental", "cat": "address", "at": [7.78169, 46.93353], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Alpenstrasse 20, Langnau im Emmental", "cat": "address", "at": [7.79368, 46.93892], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Canvagia 36, Biasca", "cat": "address", "at": [8.98849, 46.36527], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Via Lugano 5, 6710 Biasca, Switzerland", "cat": "address-full", "at": [8.97376, 46.3466], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "bäraustrasse 26d bärau", "cat": "address-typed", "at": [7.80873, 46.93369], "km": 0.3, "src": "register-held-out", "county": "Bärau"}
+{"q": "Oberstrasse 77, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.77471, 46.94512], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Bäraustrasse 45, Bärau", "cat": "address", "at": [7.81134, 46.93282], "km": 0.3, "src": "register-held-out", "county": "Bärau"}
+{"q": "La Promenade 5, Delémont", "cat": "address", "at": [7.34284, 47.36655], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Via Stall Danz 35, 6710 Biasca, Switzerland", "cat": "address-full", "at": [8.96692, 46.35331], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Rue des Champois 17, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.35672, 47.37113], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Via Negressima 2, Biasca", "cat": "address", "at": [8.96905, 46.36789], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Rue du Crêt 44, Delémont", "cat": "address", "at": [7.35342, 47.36972], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "burgdorfstrasse 1a langnau im emmental", "cat": "address-typed", "at": [7.7805, 46.94006], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Pianezza di Sopra 4, 6710 Biasca, Switzerland", "cat": "address-full", "at": [8.98271, 46.3668], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Rue Jean-Jacques-de-Staal 1a, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.34176, 47.36877], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Vorder Schabenlehn 472, Oberfrittenbach", "cat": "address", "at": [7.80005, 46.97405], "km": 0.3, "src": "register-held-out", "county": "Oberfrittenbach"}
+{"q": "Ausser Grindlen 924, 3553 Gohl, Switzerland", "cat": "address-full", "at": [7.82093, 46.95018], "km": 0.3, "src": "register-held-out", "county": "Gohl"}
+{"q": "rue de dozière 22a delémont", "cat": "address-typed", "at": [7.34475, 47.3585], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Via Chiasso 8b, Biasca", "cat": "address", "at": [8.97443, 46.34594], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Rue de la Paix 1, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.35479, 47.36595], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Via Quinta 38, 6710 Biasca, Switzerland", "cat": "address-full", "at": [8.97116, 46.35274], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Via Pasquerio 25, 6710 Biasca, Switzerland", "cat": "address-full", "at": [8.96987, 46.36832], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Ilfisschachen 22b, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.7739, 46.94135], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "route de bâle 139 delémont", "cat": "address-typed", "at": [7.35473, 47.36959], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Alleestrasse 5c, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.78649, 46.94145], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "rue du pâturin 4 delémont", "cat": "address-typed", "at": [7.35278, 47.37474], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Rue du Nord 1, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.34322, 47.36648], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Via D. Fontana 27, 6710 Biasca, Switzerland", "cat": "address-full", "at": [8.96355, 46.35703], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Fansrütistrasse 47a, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.79488, 46.94313], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Pâturage de Gentie Pran 1, Delémont", "cat": "address", "at": [7.30973, 47.38015], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Stradone Vecchio Nord 20a, Biasca", "cat": "address", "at": [8.96347, 46.35635], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "rue des chaumes 5a delémont", "cat": "address-typed", "at": [7.35438, 47.37207], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "via case sulgoni 3 biasca", "cat": "address-typed", "at": [8.96863, 46.35909], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Rue des Pervenches 50, Delémont", "cat": "address", "at": [7.35525, 47.36733], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Via Case Sulgoni 29, Biasca", "cat": "address", "at": [8.96544, 46.35855], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Via A. Giovannini 50, 6710 Biasca, Switzerland", "cat": "address-full", "at": [8.97257, 46.35656], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Faubourg des Capucins 29a, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.33993, 47.3648], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Sciresa 4, Biasca", "cat": "address", "at": [9.03566, 46.38083], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Stegfeldweg 9, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.78039, 46.94073], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "bädligässli 26c langnau im emmental", "cat": "address-typed", "at": [7.79233, 46.9365], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "hüselmatte 337 langnau im emmental", "cat": "address-typed", "at": [7.76389, 46.9467], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Rue des Bouleaux 12a, Delémont", "cat": "address", "at": [7.36267, 47.36052], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Rue des Herbages 12, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.35897, 47.37573], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Unter Altenei 162a, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.79449, 46.93153], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "länggrat 1013i gohl", "cat": "address-typed", "at": [7.82925, 46.99556], "km": 0.3, "src": "register-held-out", "county": "Gohl"}
+{"q": "via verbano 7 biasca", "cat": "address-typed", "at": [8.96998, 46.3593], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "hansenstrasse 18a langnau im emmental", "cat": "address-typed", "at": [7.77824, 46.94308], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Chemin du Palastre 14, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.33283, 47.37008], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "kanalweg 12a langnau im emmental", "cat": "address-typed", "at": [7.78977, 46.93865], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "biborgo 12 biasca", "cat": "address-typed", "at": [9.05348, 46.37653], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Place de la Foire 6, Delémont", "cat": "address", "at": [7.34497, 47.36669], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Via Quinta 47, Biasca", "cat": "address", "at": [8.97355, 46.34922], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "fansrütistrasse 27b langnau im emmental", "cat": "address-typed", "at": [7.79363, 46.94267], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "bäraustrasse 81 bärau", "cat": "address-typed", "at": [7.81311, 46.9272], "km": 0.3, "src": "register-held-out", "county": "Bärau"}
+{"q": "Via Bellinzona 34, Biasca", "cat": "address", "at": [8.97401, 46.35099], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Rue des Moissons 42a, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.35804, 47.37211], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Ilfisboden 71e, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.77437, 46.93867], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Via Sechign 10, Biasca", "cat": "address", "at": [8.96428, 46.36423], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Kreuzstrasse 46, Langnau im Emmental", "cat": "address", "at": [7.79905, 46.94056], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Rue du Pâturin 12, Delémont", "cat": "address", "at": [7.35208, 47.37465], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Via Sechign 3, Biasca", "cat": "address", "at": [8.96334, 46.36209], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "rue des moissons 12 delémont", "cat": "address-typed", "at": [7.35516, 47.37176], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Hansenstrasse 6, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.78121, 46.94124], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "rue des fauvettes 4a delémont", "cat": "address-typed", "at": [7.35306, 47.35744], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "hinterdorfstrasse 12 langnau im emmental", "cat": "address-typed", "at": [7.79378, 46.93803], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Hinterdorfstrasse 6, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.79276, 46.93813], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "march 320a langnau im emmental", "cat": "address-typed", "at": [7.7585, 46.94871], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Rue des Romains 2, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.34606, 47.35786], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "via lucomagno 136 biasca", "cat": "address-typed", "at": [8.96843, 46.36863], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Rue des Tilleuls 10a, Delémont", "cat": "address", "at": [7.36252, 47.36095], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Rue de la Jeunesse 30, Delémont", "cat": "address", "at": [7.33973, 47.35795], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Bäreggstrasse 51a, 3552 Bärau, Switzerland", "cat": "address-full", "at": [7.8111, 46.9322], "km": 0.3, "src": "register-held-out", "county": "Bärau"}
+{"q": "oberfeldstrasse 22 langnau im emmental", "cat": "address-typed", "at": [7.78958, 46.94131], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "route de bâle 129a delémont", "cat": "address-typed", "at": [7.35441, 47.36939], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Fansrütistrasse 42, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.79681, 46.94257], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Route de Bellerive 23, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.36335, 47.38489], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Rue Saint-Maurice 30i, Delémont", "cat": "address", "at": [7.34105, 47.35204], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Halden 586, Langnau im Emmental", "cat": "address", "at": [7.79011, 46.94402], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "via a. giovannini 14 biasca", "cat": "address-typed", "at": [8.97129, 46.35873], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Quai de la Sorne 8, Delémont", "cat": "address", "at": [7.34813, 47.36275], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Route de Develier 30a, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.32706, 47.36364], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "fuhren 219d langnau im emmental", "cat": "address-typed", "at": [7.80302, 46.93286], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "kreuzstrasse 45 langnau im emmental", "cat": "address-typed", "at": [7.79773, 46.94102], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Rue Robert-Caze 5, Delémont", "cat": "address", "at": [7.33608, 47.34977], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Route de Moutier 93, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.35633, 47.3636], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "rue vers-la-croix 21 delémont", "cat": "address-typed", "at": [7.34863, 47.37474], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Bäraustrasse 13, Bärau", "cat": "address", "at": [7.80762, 46.9347], "km": 0.3, "src": "register-held-out", "county": "Bärau"}
+{"q": "Rue Saint-Georges 20, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.34395, 47.35331], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Rue des Regains 2, Delémont", "cat": "address", "at": [7.35252, 47.37058], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "ilfis 60 langnau im emmental", "cat": "address-typed", "at": [7.77619, 46.93993], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Kehrstrasse 1d, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.77645, 46.9453], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Bahnhofstrasse 29a, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.78677, 46.93849], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Via Quinta 35, Biasca", "cat": "address", "at": [8.97358, 46.35049], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Bäraustrasse 83, 3552 Bärau, Switzerland", "cat": "address-full", "at": [7.81351, 46.92691], "km": 0.3, "src": "register-held-out", "county": "Bärau"}
+{"q": "Rue de Sache-Pran 6, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.35042, 47.35973], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "via a. e m. pini 22 biasca", "cat": "address-typed", "at": [8.96976, 46.3603], "km": 0.3, "src": "register-held-out", "county": "Biasca"}
+{"q": "Rue de l'Hôpital 33, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.34219, 47.36546], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Rue des Javelles 5, 2800 Delémont, Switzerland", "cat": "address-full", "at": [7.35166, 47.37201], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Petit-Brunchenal 2a, Delémont", "cat": "address", "at": [7.34123, 47.39084], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Fansrütistrasse 9a, 3550 Langnau im Emmental, Switzerland", "cat": "address-full", "at": [7.79003, 46.94291], "km": 0.3, "src": "register-held-out", "county": "Langnau im Emmental"}
+{"q": "Rue du Voirnet 47, Delémont", "cat": "address", "at": [7.35281, 47.35741], "km": 0.3, "src": "register-held-out", "county": "Delémont"}
+{"q": "Hinter Hauetershaus 970b, 3553 Gohl, Switzerland", "cat": "address-full", "at": [7.82375, 46.9744], "km": 0.3, "src": "register-held-out", "county": "Gohl"}
+{"q": "Flawil", "cat": "town-bare", "at": [9.18324, 47.41301], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Buchs", "cat": "town-bare", "at": [9.47794, 47.16743], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Gstaad", "cat": "town-bare", "at": [7.28685, 46.47215], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Bulle", "cat": "town-bare", "at": [7.0569, 46.61797], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Estavayer-le-Lac", "cat": "town-bare", "at": [6.8465, 46.84876], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Bad Ragaz", "cat": "town-bare", "at": [9.50266, 47.00601], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Gränichen", "cat": "town-bare", "at": [8.10243, 47.3593], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Wülflingen (Kreis 6)", "cat": "town-bare", "at": [8.68333, 47.51036], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Wil", "cat": "town-bare", "at": [9.04552, 47.46152], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Baar", "cat": "town-bare", "at": [8.52954, 47.19625], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Uetendorf", "cat": "town-bare", "at": [7.57251, 46.77392], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Münchwilen", "cat": "town-bare", "at": [8.99677, 47.47719], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Lugano", "cat": "town-bare", "at": [8.96004, 46.01008], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Rümlang", "cat": "town-bare", "at": [8.52993, 47.45041], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Glarus", "cat": "town-bare", "at": [9.06804, 47.04057], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Rüti", "cat": "town-bare", "at": [8.85552, 47.25603], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Kriens", "cat": "town-bare", "at": [8.28547, 47.0311], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Orbe", "cat": "town-bare", "at": [6.53069, 46.72504], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Neuenhof", "cat": "town-bare", "at": [8.32682, 47.44985], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Adligenswil", "cat": "town-bare", "at": [8.36124, 47.06521], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Münsingen", "cat": "town-bare", "at": [7.561, 46.87298], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Lenzburg", "cat": "town-bare", "at": [8.17503, 47.38853], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Blonay", "cat": "town-bare", "at": [6.89615, 46.46778], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Neuchâtel", "cat": "town-bare", "at": [6.931, 46.99179], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Weinfelden", "cat": "town-bare", "at": [9.1, 47.56667], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Zollikofen", "cat": "town-bare", "at": [7.45809, 46.99905], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Brugg", "cat": "town-bare", "at": [8.20869, 47.48096], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Suhr", "cat": "town-bare", "at": [8.07967, 47.37172], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Aarau", "cat": "town-bare", "at": [8.04422, 47.39254], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Wetzikon", "cat": "town-bare", "at": [8.79779, 47.3264], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Oberengstringen", "cat": "town-bare", "at": [8.46515, 47.40841], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Wollerau", "cat": "town-bare", "at": [8.71903, 47.19478], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Rapperswil", "cat": "town-bare", "at": [8.82228, 47.22557], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Aadorf", "cat": "town-bare", "at": [8.90099, 47.49204], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Zürich", "cat": "town-bare", "at": [8.55, 47.36667], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Eschenbach", "cat": "town-bare", "at": [8.92156, 47.23981], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Baden", "cat": "town-bare", "at": [8.30592, 47.47333], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Bremgarten", "cat": "town-bare", "at": [8.34214, 47.35109], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Münchenstein", "cat": "town-bare", "at": [7.60966, 47.51848], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Aigle", "cat": "town-bare", "at": [6.96457, 46.3181], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Lachen", "cat": "town-bare", "at": [8.85324, 47.19224], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Buchrain", "cat": "town-bare", "at": [8.34729, 47.09625], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Urtenen", "cat": "town-bare", "at": [7.50081, 47.02667], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Prilly", "cat": "town-bare", "at": [6.60456, 46.53698], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Therwil", "cat": "town-bare", "at": [7.55669, 47.49941], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Chêne-Bougeries", "cat": "town-bare", "at": [6.18642, 46.19843], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Minusio", "cat": "town-bare", "at": [8.81473, 46.17769], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Frauenfeld", "cat": "town-bare", "at": [8.89893, 47.55776], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Muttenz", "cat": "town-bare", "at": [7.64511, 47.52271], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Neuhausen", "cat": "town-bare", "at": [8.61474, 47.68579], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Küssnacht", "cat": "town-bare", "at": [8.44206, 47.08557], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Epalinges", "cat": "town-bare", "at": [6.66831, 46.54896], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Brig", "cat": "town-bare", "at": [7.98333, 46.31667], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Landquart", "cat": "town-bare", "at": [9.56667, 46.95], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Veyrier", "cat": "town-bare", "at": [6.18436, 46.16699], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Langnau am Albis", "cat": "town-bare", "at": [8.5411, 47.28885], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Malters", "cat": "town-bare", "at": [8.18193, 47.03628], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Oberwil", "cat": "town-bare", "at": [7.55786, 47.51407], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Untersiggenthal", "cat": "town-bare", "at": [8.25554, 47.50213], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Embrach", "cat": "town-bare", "at": [8.59406, 47.50561], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Grenchen", "cat": "town-bare", "at": [7.39586, 47.1921], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ollon", "cat": "town-bare", "at": [6.99314, 46.29524], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Lutry", "cat": "town-bare", "at": [6.68647, 46.50241], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Pratteln", "cat": "town-bare", "at": [7.69356, 47.52071], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Vevey", "cat": "town-bare", "at": [6.84345, 46.46299], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ascona", "cat": "town-bare", "at": [8.77327, 46.15451], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Davos", "cat": "town-bare", "at": [9.83723, 46.80429], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Sursee", "cat": "town-bare", "at": [8.11113, 47.17088], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Plan-les-Ouates", "cat": "town-bare", "at": [6.11664, 46.16789], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Crissier", "cat": "town-bare", "at": [6.57567, 46.54586], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Morges", "cat": "town-bare", "at": [6.49854, 46.51127], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Saanen", "cat": "town-bare", "at": [7.26003, 46.48945], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Riehen", "cat": "town-bare", "at": [7.64683, 47.57884], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Geneva", "cat": "town-bare", "at": [6.14569, 46.20222], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Pfäffikon", "cat": "town-bare", "at": [8.77816, 47.20109], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Bottmingen", "cat": "town-bare", "at": [7.57211, 47.52343], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Adliswil", "cat": "town-bare", "at": [8.52462, 47.30997], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Urdorf", "cat": "town-bare", "at": [8.42581, 47.38507], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Meggen", "cat": "town-bare", "at": [8.37467, 47.04691], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Derendingen", "cat": "town-bare", "at": [7.58844, 47.1985], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Hombrechtikon", "cat": "town-bare", "at": [8.77212, 47.25298], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Altdorf", "cat": "town-bare", "at": [8.64441, 46.88042], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Le Mont-sur-Lausanne", "cat": "town-bare", "at": [6.63145, 46.55815], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Wädenswil", "cat": "town-bare", "at": [8.6687, 47.22683], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Horgen", "cat": "town-bare", "at": [8.59778, 47.25983], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Alpnach", "cat": "town-bare", "at": [8.2718, 46.94227], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Chur", "cat": "town-bare", "at": [9.53287, 46.84986], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Biberist", "cat": "town-bare", "at": [7.56246, 47.18009], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "La Tour-de-Peilz", "cat": "town-bare", "at": [6.85856, 46.45312], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Burgdorf", "cat": "town-bare", "at": [7.62786, 47.05901], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Massagno", "cat": "town-bare", "at": [8.94354, 46.01257], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Carouge", "cat": "town-bare", "at": [6.13921, 46.18096], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Zug", "cat": "town-bare", "at": [8.51745, 47.17242], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Luzern", "cat": "town-bare", "at": [8.30635, 47.05048], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Frenkendorf", "cat": "town-bare", "at": [7.71648, 47.50686], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Winterthur", "cat": "town-bare", "at": [8.72413, 47.50564], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Au", "cat": "town-bare", "at": [9.63448, 47.43093], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Le Locle", "cat": "town-bare", "at": [6.74913, 47.05619], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Reinach", "cat": "town-bare", "at": [7.59172, 47.49702], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Altendorf", "cat": "town-bare", "at": [8.83823, 47.18994], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Chancy", "cat": "village-bare", "at": [5.97153, 46.15003], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Birmenstorf", "cat": "village-bare", "at": [8.24816, 47.46152], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Grüt", "cat": "village-bare", "at": [8.78339, 47.31151], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ottenbach", "cat": "village-bare", "at": [8.40432, 47.28228], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sulz", "cat": "village-bare", "at": [8.09628, 47.53602], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Saint-Blaise", "cat": "village-bare", "at": [6.98832, 47.01511], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Boniswil", "cat": "village-bare", "at": [8.18963, 47.31725], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tecknau", "cat": "village-bare", "at": [7.88491, 47.4491], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Schwerzenbach", "cat": "village-bare", "at": [8.65727, 47.38213], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sarmenstorf", "cat": "village-bare", "at": [8.2495, 47.31109], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Poschiavo", "cat": "village-bare", "at": [10.05823, 46.32441], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Oberhünigen", "cat": "village-bare", "at": [7.65696, 46.88049], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Balgach", "cat": "village-bare", "at": [9.60702, 47.40556], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Flühli", "cat": "village-bare", "at": [8.01558, 46.88391], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Uebeschi", "cat": "village-bare", "at": [7.5558, 46.73774], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Varen", "cat": "village-bare", "at": [7.60743, 46.3186], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Weid (bei Adetswil)", "cat": "village-bare", "at": [8.84918, 47.34], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Noréaz", "cat": "village-bare", "at": [7.02784, 46.80145], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Merlischachen", "cat": "village-bare", "at": [8.4054, 47.0662], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Flamatt", "cat": "village-bare", "at": [7.32204, 46.88994], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Brüttisellen", "cat": "village-bare", "at": [8.63263, 47.42173], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Rickenbach", "cat": "village-bare", "at": [8.79654, 47.55191], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Laupersdorf", "cat": "village-bare", "at": [7.65465, 47.3126], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Lütisburg", "cat": "village-bare", "at": [9.08312, 47.39451], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Heitenried", "cat": "village-bare", "at": [7.29944, 46.82762], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Kirchdorf", "cat": "village-bare", "at": [7.54847, 46.82085], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Fahrweid (südl. Teil)", "cat": "village-bare", "at": [8.41367, 47.40814], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Attinghausen", "cat": "village-bare", "at": [8.63036, 46.86255], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gerzensee", "cat": "village-bare", "at": [7.54503, 46.84023], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Vionnaz", "cat": "village-bare", "at": [6.90062, 46.31101], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Unterstammheim", "cat": "village-bare", "at": [8.79064, 47.63921], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Riddes", "cat": "village-bare", "at": [7.2236, 46.17276], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Flaach", "cat": "village-bare", "at": [8.60633, 47.57608], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Linden", "cat": "village-bare", "at": [7.67831, 46.8469], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Jonschwil", "cat": "village-bare", "at": [9.08689, 47.42402], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ringgenberg", "cat": "village-bare", "at": [7.89445, 46.70114], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Braggio", "cat": "village-bare", "at": [9.1238, 46.30277], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Lucens", "cat": "village-bare", "at": [6.83931, 46.70854], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Unterwasser", "cat": "village-bare", "at": [9.30856, 47.197], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bözen", "cat": "village-bare", "at": [8.08451, 47.49568], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Verscio", "cat": "village-bare", "at": [8.73224, 46.18482], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Beatenberg", "cat": "village-bare", "at": [7.79428, 46.69896], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Turtmann", "cat": "village-bare", "at": [7.702, 46.30028], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Wolfwil", "cat": "village-bare", "at": [7.79652, 47.26871], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Péry", "cat": "village-bare", "at": [7.24913, 47.19398], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Benglen", "cat": "village-bare", "at": [8.63687, 47.36077], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Grosswangen", "cat": "village-bare", "at": [8.05041, 47.1331], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Dompierre", "cat": "village-bare", "at": [6.99075, 46.85208], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Spiringen", "cat": "village-bare", "at": [8.73017, 46.87259], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Coppet", "cat": "village-bare", "at": [6.19114, 46.31682], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Schinznach Dorf", "cat": "village-bare", "at": [8.14089, 47.4465], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Jonen", "cat": "village-bare", "at": [8.39282, 47.2975], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Malix", "cat": "village-bare", "at": [9.53196, 46.81248], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sils-Segl Maria", "cat": "village-bare", "at": [9.76364, 46.42886], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Stein am Rhein", "cat": "village-bare", "at": [8.85964, 47.65933], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Courtedoux", "cat": "village-bare", "at": [7.04088, 47.40799], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Uitikon", "cat": "village-bare", "at": [8.45699, 47.36911], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Yvorne", "cat": "village-bare", "at": [6.95872, 46.33122], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sulz", "cat": "village-bare", "at": [8.78887, 47.53954], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Zizers", "cat": "village-bare", "at": [9.56491, 46.93575], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Stettlen", "cat": "village-bare", "at": [7.52508, 46.95835], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Niederbipp", "cat": "village-bare", "at": [7.69583, 47.27175], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ferenbalm", "cat": "village-bare", "at": [7.21124, 46.9488], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Berolle", "cat": "village-bare", "at": [6.33551, 46.55798], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Pfaffhausen", "cat": "village-bare", "at": [8.62375, 47.36476], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Riva San Vitale", "cat": "village-bare", "at": [8.97167, 45.90123], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Mollens", "cat": "village-bare", "at": [6.3632, 46.5776], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Champagne", "cat": "village-bare", "at": [6.65977, 46.83213], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bevaix", "cat": "village-bare", "at": [6.8147, 46.92958], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Seglingen", "cat": "village-bare", "at": [8.52093, 47.57244], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Saillon", "cat": "village-bare", "at": [7.18771, 46.17035], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Oberbipp", "cat": "village-bare", "at": [7.66359, 47.2607], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Zell", "cat": "village-bare", "at": [7.92495, 47.13673], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Pfeffingen", "cat": "village-bare", "at": [7.58975, 47.45984], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Genestrerio", "cat": "village-bare", "at": [8.96115, 45.85333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Flums", "cat": "village-bare", "at": [9.34301, 47.09058], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ueberstorf", "cat": "village-bare", "at": [7.30998, 46.86587], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Crassier", "cat": "village-bare", "at": [6.16367, 46.37465], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Arogno", "cat": "village-bare", "at": [8.98441, 45.95909], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cresciano", "cat": "village-bare", "at": [9.00261, 46.27875], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Aesch", "cat": "village-bare", "at": [8.2409, 47.25637], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Villigen", "cat": "village-bare", "at": [8.21486, 47.52682], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Oberdorf", "cat": "village-bare", "at": [7.75169, 47.39353], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Müllheim", "cat": "village-bare", "at": [9.00357, 47.60195], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Avegno", "cat": "village-bare", "at": [8.74546, 46.20519], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Wangen an der Aare", "cat": "village-bare", "at": [7.65253, 47.23208], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Grancy", "cat": "village-bare", "at": [6.46391, 46.59214], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Genolier", "cat": "village-bare", "at": [6.21809, 46.43537], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Arbaz", "cat": "village-bare", "at": [7.38542, 46.2781], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sankt Niklaus", "cat": "village-bare", "at": [7.80349, 46.17717], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Choulex", "cat": "village-bare", "at": [6.22799, 46.22454], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Penthéréaz", "cat": "village-bare", "at": [6.6039, 46.68171], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bioggio", "cat": "village-bare", "at": [8.91103, 46.01357], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Rueyres", "cat": "village-bare", "at": [6.69213, 46.69337], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Stetten", "cat": "village-bare", "at": [8.66298, 47.74025], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Brissago", "cat": "village-bare", "at": [8.71181, 46.12013], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bergün", "cat": "village-bare", "at": [9.74762, 46.62934], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bönigen", "cat": "village-bare", "at": [7.8935, 46.68736], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Biberstein", "cat": "village-bare", "at": [8.08508, 47.41641], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Oberegg", "cat": "village-bare", "at": [9.55134, 47.42531], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "8107", "cat": "postcode", "at": [8.43759, 47.45724], "km": 0.5, "src": "built-postcodes"}
+{"q": "2114", "cat": "postcode", "at": [6.58295, 46.9021], "km": 0.5, "src": "built-postcodes"}
+{"q": "1431", "cat": "postcode", "at": [6.5819, 46.82457], "km": 0.5, "src": "built-postcodes"}
+{"q": "9424", "cat": "postcode", "at": [9.58559, 47.46699], "km": 0.5, "src": "built-postcodes"}
+{"q": "5707", "cat": "postcode", "at": [8.20787, 47.32532], "km": 0.5, "src": "built-postcodes"}
+{"q": "6314", "cat": "postcode", "at": [8.57975, 47.1361], "km": 0.5, "src": "built-postcodes"}
+{"q": "1027", "cat": "postcode", "at": [6.51912, 46.52624], "km": 0.5, "src": "built-postcodes"}
+{"q": "5504", "cat": "postcode", "at": [8.21466, 47.40165], "km": 0.5, "src": "built-postcodes"}
+{"q": "3703", "cat": "postcode", "at": [7.70813, 46.65142], "km": 0.5, "src": "built-postcodes"}
+{"q": "6546", "cat": "postcode", "at": [9.12067, 46.33345], "km": 0.5, "src": "built-postcodes"}
+{"q": "5004", "cat": "postcode", "at": [8.06071, 47.40074], "km": 0.5, "src": "built-postcodes"}
+{"q": "4105", "cat": "postcode", "at": [7.52408, 47.50728], "km": 0.5, "src": "built-postcodes"}
+{"q": "5413", "cat": "postcode", "at": [8.25173, 47.46066], "km": 0.5, "src": "built-postcodes"}
+{"q": "8841", "cat": "postcode", "at": [8.77273, 47.11474], "km": 0.5, "src": "built-postcodes"}
+{"q": "3312", "cat": "postcode", "at": [7.52583, 47.0858], "km": 0.5, "src": "built-postcodes"}
+{"q": "9523", "cat": "postcode", "at": [9.09158, 47.46573], "km": 0.5, "src": "built-postcodes"}
+{"q": "1246", "cat": "postcode", "at": [6.22192, 46.26343], "km": 0.5, "src": "built-postcodes"}
+{"q": "9037", "cat": "postcode", "at": [9.43958, 47.42607], "km": 0.5, "src": "built-postcodes"}
+{"q": "7432", "cat": "postcode", "at": [9.45015, 46.63982], "km": 0.5, "src": "built-postcodes"}
+{"q": "4513", "cat": "postcode", "at": [7.51413, 47.22172], "km": 0.5, "src": "built-postcodes"}
+{"q": "2516", "cat": "postcode", "at": [7.15103, 47.11993], "km": 0.5, "src": "built-postcodes"}
+{"q": "8544", "cat": "postcode", "at": [8.79732, 47.53628], "km": 0.5, "src": "built-postcodes"}
+{"q": "7028", "cat": "postcode", "at": [9.64953, 46.83975], "km": 0.5, "src": "built-postcodes"}
+{"q": "5611", "cat": "postcode", "at": [8.26409, 47.36503], "km": 0.5, "src": "built-postcodes"}
+{"q": "3426", "cat": "postcode", "at": [7.55659, 47.09506], "km": 0.5, "src": "built-postcodes"}
+{"q": "8308", "cat": "postcode", "at": [8.72316, 47.40958], "km": 0.5, "src": "built-postcodes"}
+{"q": "4803", "cat": "postcode", "at": [7.9008, 47.27471], "km": 0.5, "src": "built-postcodes"}
+{"q": "4442", "cat": "postcode", "at": [7.83831, 47.44688], "km": 0.5, "src": "built-postcodes"}
+{"q": "3507", "cat": "postcode", "at": [7.62857, 46.92721], "km": 0.5, "src": "built-postcodes"}
+{"q": "4712", "cat": "postcode", "at": [7.65517, 47.31363], "km": 0.5, "src": "built-postcodes"}
+{"q": "7741", "cat": "postcode", "at": [10.06605, 46.34899], "km": 0.5, "src": "built-postcodes"}
+{"q": "6438", "cat": "postcode", "at": [8.64507, 47.01096], "km": 0.5, "src": "built-postcodes"}
+{"q": "2016", "cat": "postcode", "at": [6.84753, 46.94492], "km": 0.5, "src": "built-postcodes"}
+{"q": "1832", "cat": "postcode", "at": [6.92293, 46.45941], "km": 0.5, "src": "built-postcodes"}
+{"q": "3818", "cat": "postcode", "at": [8.03126, 46.62757], "km": 0.5, "src": "built-postcodes"}
+{"q": "8406", "cat": "postcode", "at": [8.70455, 47.48793], "km": 0.5, "src": "built-postcodes"}
+{"q": "4916", "cat": "postcode", "at": [7.84215, 47.20795], "km": 0.5, "src": "built-postcodes"}
+{"q": "6102", "cat": "postcode", "at": [8.18076, 47.03858], "km": 0.5, "src": "built-postcodes"}
+{"q": "1642", "cat": "postcode", "at": [7.05168, 46.6706], "km": 0.5, "src": "built-postcodes"}
+{"q": "2318", "cat": "postcode", "at": [6.75429, 46.98362], "km": 0.5, "src": "built-postcodes"}
+{"q": "6742", "cat": "postcode", "at": [8.94845, 46.36349], "km": 0.5, "src": "built-postcodes"}
+{"q": "1321", "cat": "postcode", "at": [6.51891, 46.69349], "km": 0.5, "src": "built-postcodes"}
+{"q": "2906", "cat": "postcode", "at": [6.9979, 47.39399], "km": 0.5, "src": "built-postcodes"}
+{"q": "7530", "cat": "postcode", "at": [10.09679, 46.69697], "km": 0.5, "src": "built-postcodes"}
+{"q": "1715", "cat": "postcode", "at": [7.26655, 46.79226], "km": 0.5, "src": "built-postcodes"}
+{"q": "6034", "cat": "postcode", "at": [8.35214, 47.12435], "km": 0.5, "src": "built-postcodes"}
+{"q": "2822", "cat": "postcode", "at": [7.37637, 47.36006], "km": 0.5, "src": "built-postcodes"}
+{"q": "3148", "cat": "postcode", "at": [7.35989, 46.84495], "km": 0.5, "src": "built-postcodes"}
+{"q": "4053", "cat": "postcode", "at": [7.5942, 47.54123], "km": 0.5, "src": "built-postcodes"}
+{"q": "2405", "cat": "postcode", "at": [6.70254, 47.01298], "km": 0.5, "src": "built-postcodes"}
+{"q": "1933", "cat": "postcode", "at": [7.14848, 46.07589], "km": 0.5, "src": "built-postcodes"}
+{"q": "2206", "cat": "postcode", "at": [6.85015, 47.01541], "km": 0.5, "src": "built-postcodes"}
+{"q": "2720", "cat": "postcode", "at": [7.10941, 47.22284], "km": 0.5, "src": "built-postcodes"}
+{"q": "8004", "cat": "postcode", "at": [8.52203, 47.37768], "km": 0.5, "src": "built-postcodes"}
+{"q": "3625", "cat": "postcode", "at": [7.67654, 46.75071], "km": 0.5, "src": "built-postcodes"}
+{"q": "9305", "cat": "postcode", "at": [9.40875, 47.4878], "km": 0.5, "src": "built-postcodes"}
+{"q": "2604", "cat": "postcode", "at": [7.22437, 47.1905], "km": 0.5, "src": "built-postcodes"}
+{"q": "3013", "cat": "postcode", "at": [7.45091, 46.95509], "km": 0.5, "src": "built-postcodes"}
+{"q": "1513", "cat": "postcode", "at": [6.76115, 46.64239], "km": 0.5, "src": "built-postcodes"}
+{"q": "5103", "cat": "postcode", "at": [8.17873, 47.4151], "km": 0.5, "src": "built-postcodes"}

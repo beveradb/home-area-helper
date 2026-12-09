@@ -11,5 +11,8 @@
  },
  "hk": {
   "peer-driveRatio@Tuen Mun": "Tuen Mun sits between Castle Peak's hills and the sea, with two expressways out: 20 minutes by car reaches 196 km² (more than Hong Kong's centre), but its open-land peers reach further. Checked 2026-12-09"
+ },
+ "ch": {
+  "measure-varies": "the Federal Tax Administration's income is one value per commune, as published: Zürich, Geneva, Basel and Bern are each one area, and the help text says so (as Germany's GISD)"
  }
 }

@@ -100,14 +100,22 @@ ALT_NAME_TAGS = ("short_name", "alt_name", "official_name", "name:en", "name:cy"
 _UMLAUTS = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue"})
 
 
-def alt_names(tags) -> str:
+#: a region's own languages' names for its places, where it has several ("Genf" and "Genève",
+#: "Sitten" and "Sion"): read as other names of its places and stations (``Country.language``)
+LANGUAGE_ALT_TAGS: dict[str, tuple[str, ...]] = {
+    "ch": ("name:de", "name:fr", "name:it", "name:rm"),
+}
+
+
+def alt_names(tags, extra: tuple[str, ...] = ()) -> str:
     """The other names people use ("USC" for the University of South Carolina), joined by
     "; ", leaving out any that are just the name itself; a name with an umlaut also comes with
-    it written out ("Koeln": folding alone makes "Köln" "Koln")."""
+    it written out ("Koeln": folding alone makes "Köln" "Koln"). ``extra``: more tags to read
+    (LANGUAGE_ALT_TAGS)."""
     name = normalise(tags.get("name", ""))
     seen, out = {name}, []
     spelled = (tags.get("name") or "").translate(_UMLAUTS)
-    for k in (*ALT_NAME_TAGS, "_umlauts"):
+    for k in (*ALT_NAME_TAGS, *extra, "_umlauts"):
         for v in (spelled if k == "_umlauts" else tags.get(k) or "").split(";"):
             v = v.strip()
             if v and normalise(v) not in seen:
@@ -236,8 +244,9 @@ class _PlaceHandler:
     #: how far (degrees) a city's or town's outline may put its middle from the point people gave it
     AREA_TWIN_DEG = {"city": 1.0, "town": 0.3}
 
-    def __init__(self) -> None:
+    def __init__(self, extra_alt: tuple[str, ...] = ()) -> None:
         self.entries: list[list] = []
+        self.extra_alt = extra_alt
         self._points: dict[tuple[str, str], list[tuple[float, float]]] = defaultdict(list)
 
     def add(self, tags, kind: str, lon: float, lat: float, *, area: bool = False) -> None:
@@ -264,7 +273,7 @@ class _PlaceHandler:
         if kind in PLACE_RANK and pop.replace(",", "").isdigit():
             rank = max(rank, int(pop.replace(",", "")))
         e = [name, kind, round(lon, 5), round(lat, 5), rank]
-        alt = alt_names(tags)
+        alt = alt_names(tags, self.extra_alt)
         if alt:
             e.append(alt)  # becomes index 6 once add_context puts the context at 5
         self.entries.append(e)

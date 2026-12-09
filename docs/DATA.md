@@ -1874,6 +1874,56 @@ the town 91%; towns 98%, villages 99%, postcodes 100%); floors in `thresholds.js
 under. Named searches (`search.data.test.ts`) include "Hauptstr. 120, 69117 Heidelberg" and
 "Koeln" (umlauts written out are indexed as other names).
 
+## Switzerland (`ch`)
+
+The whole country, clipped to a ring of the country plus 15 km (`[5.71, 45.64, 10.71, 47.99]`;
+`pipeline/hah/regions/ch.py`). Kilometres. Built on `hah cloud` (`--step-by-step`, small
+builders), 2026-12-09. Sources and licences: `DATA-SOURCES.md`, "Switzerland (`ch`)"; the build
+report: `docs/research/2026-12-08-countries/ch-impl.md`.
+
+- **Zones:** 2,148 communes (swissBOUNDARIES3D, January 2022), one indicator: `income`, the
+  ESTV's median equivalised net income per taxpayer for tax year 2022, ranked into tenths among
+  the communes (10 the highest). One value per commune: Zürich, Geneva, Basel and Bern are each
+  one zone. No caution.
+- **Roads, places, walkability:** Geofabrik `europe/switzerland`, speed profile `ch` (50 in town,
+  80 outside, 120 on motorways; untuned). Admin levels 2, 4, 6 and 8: the canton is shown after a
+  place name, and its two letters ("Buchs SG") are another name for it. Language `ch`: German,
+  French and Italian addresses at once (the number after the street); places' `name:de`,
+  `name:fr`, `name:it` and `name:rm` are searchable.
+- **Addresses:** swisstopo's official directory of building addresses, projected from LV95 on the
+  builder (`ch/ch-addresses.csv`). Held out for the answer key: Langnau im Emmental, Delémont and
+  Biasca.
+- **Postcodes:** four digits before the town ("8001 Zürich"); each at the middle of its
+  addresses, swisstopo's locality points for the rest.
+- **Timetables:** opentransportdata.swiss's national GTFS for the 2027 timetable year (from 13
+  December 2026; `GTFS_YEAR` in `regions/ch.py` changes each December) and FlixBus's European
+  feed as coaches.
+- **Basemap:** cut to Switzerland's outline.
+- **Homes:** Flatfox on the site's map (rent, and the few homes for sale; listings `flatfox`) and
+  Flatfox box links.
+
+### Outputs (`pipeline/out/ch`, built 2026-12-09 on `hah cloud`, one step a run; validated in run `20261209-200152-26ab`)
+
+- Zones 5.3 MB (2,148 communes); walkability 10 MB; basemap 183 MB (context to z7, z8–13 162 MB);
+  415 MB saved in all, 561 MB served (16,057 files).
+- Geocode: 72,740 place names; 206,424 named things; 194,534 streets; 2,244,847 OSM addresses and
+  2,466,671 register points (10,866 held out); 3,190 postcodes; 2,339 admin areas.
+- Transit: 371,934 connections on Tuesday 2027-01-12 (07:00–09:00), 49,880 stops, 34,862 trips;
+  modes bus, train, transit (FlixBus's 21 connections are under the 200 a coach mode needs).
+- Step times on the builder: zones 15 s, roads 7 min, walkability 3 min, geocode 6 min, basemap
+  13 s, transit 10 s. Two spot reclaims (roads); the rest ran on demand.
+
+### Search (2026-12-09)
+
+`app/corpus/search/ch.jsonl`, 560 cases: 96% first right, on the build and on the published data
+(`ch/2026-12-09`, published from run `20261209-201046-a820`) (addresses in full 96%, with the town
+93%, typed 97%; towns 98%, villages 95%, postcodes 100%). The misses are almost all numbers
+OpenStreetMap lacks in held-out Delémont (the index has the register's for real users). Floors in
+`thresholds.json` a few points under. Named searches include "Genf" (Genève), "Buchs SG" and
+"Buchs AG", and an address in each of German, French and Italian. Known weak spot: "ETH Zürich"
+puts an office of that name in Glattbrugg first; the main campus ("ETH Zürich, Zentrum") is in
+the first five.
+
 ## Hong Kong (`hk`)
 
 The whole territory, clipped to a ring of Hong Kong plus about 3 km (`[113.78, 22.12, 114.47,

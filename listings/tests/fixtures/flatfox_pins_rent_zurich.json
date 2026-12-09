@@ -1,0 +1,182 @@
+[
+ {
+  "pk": 86622484,
+  "latitude": 47.380716091258016,
+  "longitude": 8.51727420634802,
+  "price_display": 2000,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "selling_price": null
+ },
+ {
+  "pk": 86622448,
+  "latitude": 47.3757679,
+  "longitude": 8.5229648,
+  "price_display": 1290,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "selling_price": null
+ },
+ {
+  "pk": 86622445,
+  "latitude": 47.3807562,
+  "longitude": 8.517289,
+  "price_display": 2000,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "selling_price": null
+ },
+ {
+  "pk": 86622073,
+  "latitude": 47.3776967,
+  "longitude": 8.5267722,
+  "price_display": 3600,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "selling_price": null
+ },
+ {
+  "pk": 86621772,
+  "latitude": 47.38076215484092,
+  "longitude": 8.517246155993892,
+  "price_display": 4222,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "selling_price": null
+ },
+ {
+  "pk": 86621666,
+  "latitude": 47.3787661,
+  "longitude": 8.5178101,
+  "price_display": 1500,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "selling_price": null
+ },
+ {
+  "pk": 86621663,
+  "latitude": 47.3720222,
+  "longitude": 8.5189609,
+  "price_display": 1194,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "selling_price": null
+ },
+ {
+  "pk": 86621561,
+  "latitude": 47.372182871499085,
+  "longitude": 8.516204092578775,
+  "price_display": 1700,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "selling_price": null
+ },
+ {
+  "pk": 86621353,
+  "latitude": 47.3727843,
+  "longitude": 8.5231383,
+  "price_display": 2490,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "selling_price": null
+ },
+ {
+  "pk": 86621351,
+  "latitude": 47.3727843,
+  "longitude": 8.5231383,
+  "price_display": 2490,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "selling_price": null
+ },
+ {
+  "pk": 86621347,
+  "latitude": 47.3727843,
+  "longitude": 8.5231383,
+  "price_display": 2390,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "selling_price": null
+ },
+ {
+  "pk": 86621346,
+  "latitude": 47.3727843,
+  "longitude": 8.5231383,
+  "price_display": 2390,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "selling_price": null
+ },
+ {
+  "pk": 86621279,
+  "latitude": 47.38076105838571,
+  "longitude": 8.517312450080622,
+  "price_display": 1100,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "selling_price": null
+ },
+ {
+  "pk": 86620713,
+  "latitude": 47.37221717291065,
+  "longitude": 8.516231751915338,
+  "price_display": 1900,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "selling_price": null
+ },
+ {
+  "pk": 86620265,
+  "latitude": 47.38073409250321,
+  "longitude": 8.517257706351968,
+  "price_display": 900,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "selling_price": null
+ },
+ {
+  "pk": 86620264,
+  "latitude": 47.380678457028374,
+  "longitude": 8.517275913924495,
+  "price_display": 1300,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "selling_price": null
+ },
+ {
+  "pk": 86620191,
+  "latitude": 47.3762579,
+  "longitude": 8.5281047,
+  "price_display": 4100,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "selling_price": null
+ },
+ {
+  "pk": 86619490,
+  "latitude": 47.37634569999999,
+  "longitude": 8.529216,
+  "price_display": 1035,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "selling_price": null
+ },
+ {
+  "pk": 86619356,
+  "latitude": 47.3706542,
+  "longitude": 8.5204746,
+  "price_display": 1000,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "selling_price": null
+ },
+ {
+  "pk": 86619242,
+  "latitude": 47.3759235,
+  "longitude": 8.5276807,
+  "price_display": 3050,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "selling_price": null
+ }
+]

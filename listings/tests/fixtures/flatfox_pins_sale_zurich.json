@@ -1,0 +1,110 @@
+[
+ {
+  "pk": 86620075,
+  "latitude": 47.4046323,
+  "longitude": 8.5585323,
+  "price_display": 1650000,
+  "price_display_type": "TOTAL",
+  "price_unit": "sell",
+  "selling_price": 1650000
+ },
+ {
+  "pk": 86590504,
+  "latitude": 47.41603560000001,
+  "longitude": 8.554968,
+  "price_display": 9000,
+  "price_display_type": "TOTAL",
+  "price_unit": "sell",
+  "selling_price": 9000
+ },
+ {
+  "pk": 86576310,
+  "latitude": 47.3722579,
+  "longitude": 8.5409246,
+  "price_display": 7900000,
+  "price_display_type": "TOTAL",
+  "price_unit": "sell",
+  "selling_price": 7900000
+ },
+ {
+  "pk": 86561681,
+  "latitude": 47.418745,
+  "longitude": 8.5572406,
+  "price_display": 2170000,
+  "price_display_type": "TOTAL",
+  "price_unit": "sell",
+  "selling_price": 2170000
+ },
+ {
+  "pk": 86549861,
+  "latitude": 47.3425301,
+  "longitude": 8.4711311,
+  "price_display": null,
+  "price_display_type": null,
+  "price_unit": "sell",
+  "selling_price": null
+ },
+ {
+  "pk": 86515292,
+  "latitude": 47.3618876,
+  "longitude": 8.559732,
+  "price_display": 40000,
+  "price_display_type": "TOTAL",
+  "price_unit": "sell",
+  "selling_price": 40000
+ },
+ {
+  "pk": 86505299,
+  "latitude": 47.3589988913628,
+  "longitude": 8.552938737936373,
+  "price_display": 3215000,
+  "price_display_type": "TOTAL",
+  "price_unit": "sell",
+  "selling_price": 3215000
+ },
+ {
+  "pk": 86482824,
+  "latitude": 47.3414254,
+  "longitude": 8.484778,
+  "price_display": 1790000,
+  "price_display_type": "TOTAL",
+  "price_unit": "sell",
+  "selling_price": 1790000
+ },
+ {
+  "pk": 86482531,
+  "latitude": 47.398256,
+  "longitude": 8.503311199999999,
+  "price_display": 1380000,
+  "price_display_type": "TOTAL",
+  "price_unit": "sell",
+  "selling_price": 1380000
+ },
+ {
+  "pk": 86482528,
+  "latitude": 47.39840239999999,
+  "longitude": 8.5037234,
+  "price_display": 1850000,
+  "price_display_type": "TOTAL",
+  "price_unit": "sell",
+  "selling_price": 1850000
+ },
+ {
+  "pk": 86466976,
+  "latitude": 47.38926309679147,
+  "longitude": 8.513192496431495,
+  "price_display": 2325000,
+  "price_display_type": "TOTAL",
+  "price_unit": "sell",
+  "selling_price": 2325000
+ },
+ {
+  "pk": 86412348,
+  "latitude": 47.4092317,
+  "longitude": 8.5331037,
+  "price_display": 2490000,
+  "price_display_type": "TOTAL",
+  "price_unit": "sell",
+  "selling_price": 2490000
+ }
+]

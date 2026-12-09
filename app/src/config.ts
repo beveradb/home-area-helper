@@ -30,6 +30,7 @@ export const REGIONS: Record<string, { path: string; blurb: string; home?: [numb
   be: { path: "/be", blurb: "Flanders, Wallonia and Brussels" },
   // the whole country since 2026-12-08; /ca/on (Ontario alone, the first Canadian region) redirects here
   ca: { path: "/ca", blurb: "All ten provinces and the three territories" },
+  ch: { path: "/ch", blurb: "All 26 cantons" },
   cz: { path: "/cz", blurb: "Bohemia, Moravia and Silesia" },
   de: { path: "/de", blurb: "All sixteen Länder" },
   dk: { path: "/dk", blurb: "Jutland, the islands and Bornholm" },

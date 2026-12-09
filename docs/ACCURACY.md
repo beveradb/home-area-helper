@@ -255,6 +255,36 @@ the Great Britain and Netherlands figures above say nothing about this region.
 Capture TravelTime references through the backend when the month turns (ask Andrew first) and
 record a baseline here before tuning anything.
 
+## Switzerland (unmeasured)
+
+Built 2026-12-09. **Driving and public transport are unmeasured.** There are no reference
+isochrones (TravelTime is not called without Andrew), and the Great Britain and Netherlands
+figures above say nothing about this region.
+
+- Switzerland (`ch`) uses the `ch` road profile (`pipeline/hah/roads/profiles.py`): motorways 120,
+  Autostrassen (mostly `trunk`) 100 where tagged `CH:trunk`, open roads 80, built-up 50,
+  residential streets 30; implied limits `ch:urban`, `ch:rural`, `ch:motorway`, `ch:trunk`,
+  `ch:zone30`, `ch:zone20`. Mountain passes are as fast as their class says: a drive over the
+  Alps is optimistic. No tuning file.
+- The timetable (opentransportdata.swiss's national feed, 2027 timetable year) is read for
+  Tuesday 2027-01-12: 371,913 connections in the 07:00 to 09:00 window (bus 314,456, tram
+  29,358, rail 18,421, cable cars and funiculars 8,035, metro 1,499, boats 135), FlixBus 21. A
+  plausibility check on the build (engine, from the station, no filters; km²):
+
+  | From | Walk 30 | Cycle 20 | Train 30 | Bus 30 | Any transit 30 |
+  |---|---|---|---|---|---|
+  | Zürich HB | 13.4 | 51.4 | 72.7 | 27.9 | 89.7 |
+  | Bern | 14.1 | 52.1 | 52.4 | 43.4 | 74.4 |
+  | Basel SBB | 14.1 | 56.4 | 57.6 | 33.7 | 69.2 |
+  | Lausanne | 12.2 | 36.2 | 46.8 | 22.9 | 60.6 |
+  | Genève Cornavin | 13.3 | 48.4 | 44.6 | 29.7 | 57.9 |
+  | Lugano | 11.6 | 36.6 | 22.6 | 23.6 | 37.9 |
+  | Chur | 11.7 | 33.2 | 18.9 | 22.9 | 33.9 |
+
+  Transit 30 reaches three to seven times walk 30 at every city station (Vancouver's broken
+  build gave 5.1 km²). "Train" is rail, metro, tram and cable car, so Zürich's trams count there.
+- Walking and cycling use the same speeds as GB.
+
 ## Portugal (unmeasured)
 
 Built 2026-12-09. **Driving and public transport are unmeasured:** no TravelTime references (the

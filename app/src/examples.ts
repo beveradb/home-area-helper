@@ -29,6 +29,7 @@ import oslo from "./assets/example-no.jpg";
 import dublin from "./assets/example-ie.jpg";
 import belfast from "./assets/example-nir.jpg";
 import madrid from "./assets/example-es.jpg";
+import bern from "./assets/example-ch.jpg";
 import porto from "./assets/example-pt.jpg";
 import { type AnySearch, DEFAULT_PREFS, newTarget } from "./state/types";
 
@@ -212,6 +213,17 @@ export const EXAMPLES: Record<string, Example> = {
       targets: [newTarget({ id: "example", label: "Helsingin päärautatieasema", at: [24.9414, 60.1719], modes: { cycle: 20 } })],
       combine: "all",
       filters: { deprivation: { overall: 6 }, walkability: 0 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
+  ch: {
+    caption: "Within a 20 minute cycle of Bern station, in the upper half for income",
+    image: bern,
+    search: {
+      targets: [newTarget({ id: "example", label: "Bern station", at: [7.4391, 46.949], modes: { cycle: 20 } })],
+      combine: "all",
+      filters: { deprivation: { income: 6 }, walkability: 0 },
       area: null,
       prefs: { ...DEFAULT_PREFS },
     },

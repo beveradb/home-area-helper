@@ -125,7 +125,10 @@ through the area's portal link.
   drawn area); **Portugal** (`/pt`: the mainland; the site's own index of income, work, education
   and overcrowding per parish from INE, coarse in Lisbon and Porto; INE's 2.3 million addresses;
   homes to rent and buy on the site's map from Casa Sapo, and Imovirtual links that carry the drawn
-  area). **Hong Kong** (`/hk`: the Health Bureau's household economic status index (GHESI)
+  area). **Switzerland** (`/ch`: the Federal Tax Administration's median equivalised net
+  income per commune, one value for a whole town; every address in swisstopo's official
+  directory, read in German, French and Italian; homes on the site's map from Flatfox, mostly to
+  rent, and Flatfox links for the box round the drawn area). **Hong Kong** (`/hk`: the Health Bureau's household economic status index (GHESI)
   per small area, as published; every building in the government's address file, with its estate
   and building names; MTR, buses, minibuses, trams and ferries; homes to rent and buy on the site's
   map from Centaline, no portal link). **Canada** (`/ca`, the whole country since 2026-12-09; `/ca/on`, Ontario alone before it, redirects
