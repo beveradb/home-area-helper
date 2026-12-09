@@ -384,21 +384,24 @@ def test_feeds_are_counted_and_compared_with_the_live_version_one_by_one(tmp_pat
 
 def test_address_rows_that_dont_read_are_a_shortfall(tmp_path):
     for kept, status in ((40, "FAIL"), (70, "WARN"), (95, "PASS")):
-        _w(tmp_path / "geocode/geocode-meta.json", {"addressPoints": {"inBox": 100, "kept": kept}})
+        _w(tmp_path / "geocode/geocode-meta.json", {"addressPoints": kept, "addressRows": {"inBox": 100, "kept": kept}})
         report = v.Report(echo=False)
         v.check_shortfalls(tmp_path, report)
         assert statuses(report, "shortfalls") == [status]
-    _w(tmp_path / "geocode/geocode-meta.json", {})
-    report = v.Report(echo=False)
-    v.check_shortfalls(tmp_path, report)
-    assert report.lines == []
+    # no register, or a build from before the tally (addressPoints alone, a number)
+    for meta in ({}, {"addressPoints": 5000}):
+        _w(tmp_path / "geocode/geocode-meta.json", meta)
+        report = v.Report(echo=False)
+        v.check_shortfalls(tmp_path, report)
+        assert report.lines == []
 
 
 def test_a_region_holds_at_least_what_the_region_it_replaces_did(tmp_path, monkeypatch):
     mod = types.ModuleType("hah.regions.zz")
     mod.REPLACES = {"zz-old": "zz-old/2026-12-08b"}
     monkeypatch.setitem(sys.modules, "hah.regions.zz", mod)
-    old = {"geocode.postcodes": 1000, "roads.walk.nodes": 500, "zones.indicators": 9, "find.shards": 40, "transit.feed.x": 5}
+    old = {"geocode.postcodes": 1000, "roads.walk.nodes": 500, "zones.indicators": 9, "find.shards": 40, "transit.feed.x": 5,
+           "addr.noNumberRowsFiled": 300}
     fetch = Live({f"{LIVE}/zz-old/2026-12-08b/counts.json": old})
     report = v.Report(echo=False)
     v.check_replaced("zz", {"geocode.postcodes": 800, "roads.walk.nodes": 600, "zones.indicators": 4, "find.shards": 3}, LIVE, report, fetch=fetch)

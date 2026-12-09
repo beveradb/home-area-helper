@@ -71,7 +71,7 @@ FEED_SHARE = 0.02
 ADDRESS_KEPT_FAIL = 0.50
 ADDRESS_KEPT_WARN = 0.80
 #: counts that say how a build is organised, not how much it holds: not compared with a replaced region
-NOT_QUANTITIES = ("zones.indicators", "roads.modes", "basemap.glyphs", "geocode.pcShards")
+NOT_QUANTITIES = ("zones.indicators", "roads.modes", "basemap.glyphs", "geocode.pcShards", "addr.noNumberRowsFiled")
 SHARD_KINDS = ("find", "addr", "names", "pc")
 BASEMAP_LAYERS = ("earth", "water", "roads", "places")  # what the basemap style can't do without
 # words that say what kind of place, not which one (app/src/geocode.ts KIND_HINTS)
@@ -440,7 +440,10 @@ def check_feed_counts(prev: dict[str, int], counts: dict[str, int], label: str, 
 def check_transit_feeds(region_dir: Path, m: dict, report: Report) -> None:
     """The feeds behind the timetables: no big feed without service on the day, and nearly every
     stop served. Built on 2026-12-09, Canada's day was past the end of 55 of 133 feeds: TTC, STM,
-    TransLink had no service, and validate passed (the region as a whole had connections)."""
+    TransLink had no service, and validate passed (the region as a whole had connections).
+    A feed that couldn't be read has no size: it only warns here, and fails in
+    ``check_feed_counts`` when the live version had it carrying 2%+ of the connections (a new
+    region's broken big feed shows in ``hah plausible`` as a city without transit)."""
     tm = region_dir / "transit-meta.json"
     if not m.get("transit") or not tm.exists():
         return
@@ -485,9 +488,9 @@ def check_shortfalls(region_dir: Path, report: Report) -> None:
     """Steps that did less than they could, from what each step records: address rows in the
     region's box that didn't read (no number, no street: a register's fields have changed)."""
     gm = region_dir / "geocode" / "geocode-meta.json"
-    ap = _json(gm).get("addressPoints") if gm.exists() else None
-    if not ap or not ap.get("inBox"):
-        return
+    ap = _json(gm).get("addressRows") if gm.exists() else None
+    if not isinstance(ap, dict) or not ap.get("inBox"):
+        return  # no register, or built before 2026-12-09
     share = ap["kept"] / ap["inBox"]
     msg = f"{ap['kept']:,} of {ap['inBox']:,} address rows in the region read ({share:.0%})"
     if share < ADDRESS_KEPT_FAIL:

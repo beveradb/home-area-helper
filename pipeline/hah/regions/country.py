@@ -281,7 +281,7 @@ class Country:
                                     language=self.language)
         found["addressPointsHeldOut"] = held
         if tally:
-            found["addressPoints"] = tally  # rows in the box and kept: validate.check_shortfalls
+            found["addressRows"] = tally  # rows in the box and kept: validate.check_shortfalls
         names = write_gazetteer(entries, out_dir, language=self.language)
         meta = {**pcs, **names, **found, **write_near(entries, out_dir)}
         (out_dir / "geocode" / "geocode-meta.json").write_text(json.dumps(meta, indent=1))

@@ -287,7 +287,7 @@ async function main() {
     const peers = results.flatMap((r) => peerRows(r.region, r.towns));
     // the warnings each region's publish accepted (in its plausible.json) still stand
     const published = await Promise.all(index.regions.map((e) => publishedAccepted(o.host, e.path)));
-    const known: Record<string, string[]> = o.baseline ? JSON.parse(readFileSync(o.baseline, "utf8")).regions : {};
+    const known: Record<string, string[]> = o.baseline && existsSync(o.baseline) ? JSON.parse(readFileSync(o.baseline, "utf8")).regions : {};
     let blocked = 0;
     for (const [i, r] of results.entries()) {
       finish(r, peers, { ...published[i], ...o.accept });

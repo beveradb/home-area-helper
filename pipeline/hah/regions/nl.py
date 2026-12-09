@@ -197,7 +197,7 @@ def build_geocode(out_dir: Path) -> dict:
     entries, found = build_find(osm_pbf(), out_dir, cache_dir() / "find", admin=admin, points=points)
     found["addressPointsHeldOut"] = held
     if tally:
-        found["addressPoints"] = tally  # rows in the box and kept: validate.check_shortfalls
+        found["addressRows"] = tally  # rows in the box and kept: validate.check_shortfalls
     names = write_gazetteer(entries, out_dir)
     meta = {**pcs, **names, **found, **write_near(entries, out_dir)}
     (out_dir / "geocode" / "geocode-meta.json").write_text(json.dumps(meta, indent=1))
