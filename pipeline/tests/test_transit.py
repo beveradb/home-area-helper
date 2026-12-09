@@ -167,8 +167,12 @@ def test_validate_checks_the_timetables(tmp_path, monkeypatch):
     check_transit(tmp_path, m, r, today=dt.date(2027, 1, 1))
     assert [x[0] for x in r.lines] == ["PASS"]
     r = Report(echo=False)
-    check_transit(tmp_path, m, r, today=dt.date(2027, 3, 1))  # the day has passed
+    check_transit(tmp_path, m, r, today=dt.date(2027, 4, 1))  # long past: rebuild
     assert [x[0] for x in r.lines] == ["WARN", "PASS"]
+    r = Report(echo=False)
+    # a recent Tuesday, chosen on purpose when no future one suits every feed: no warning
+    check_transit(tmp_path, m, r, today=dt.date.fromisoformat(meta["date"]) + dt.timedelta(days=10))
+    assert [x[0] for x in r.lines] == ["PASS"]
     modes["train"]["enabled"] = True  # offered, but no trains in the timetables
     r = Report(echo=False)
     check_transit(tmp_path, m, r, today=dt.date(2027, 1, 1))
