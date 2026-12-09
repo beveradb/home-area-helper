@@ -198,8 +198,9 @@ export function townFindings(m: TownMeasure, transitModes: string[]): Finding[] 
   }
   // Land runs out: walking 30 minutes barely reaches more than 20 (a disc grows 2.25×), so the town
   // is a small island or headland (Cheung Chau, car-free, 2.5 km²). A faster mode can't reach
-  // further there: the bike and car rules don't apply.
-  const bounded = w20 != null && w30 != null && w20 > 0 && w30 > w20 && w30 < BOUNDED_GROWTH * w20;
+  // further there: the bike and car rules don't apply. Towns only: a city's walk that stops
+  // growing is a broken road graph.
+  const bounded = m.town.pop < CITY_POP && w20 != null && w30 != null && w20 > 0 && w30 > w20 && w30 < BOUNDED_GROWTH * w20;
   if (bounded) {
     add("land-runs-out", "PASS", `walking 30 min reaches ${fmt(w30)}, 20 min ${fmt(w20)}: the land runs out, so faster modes aren't compared`);
   } else if (c20 != null && w20 != null) {

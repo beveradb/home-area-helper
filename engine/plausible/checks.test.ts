@@ -95,6 +95,8 @@ describe("rules for a town", () => {
     expect(ids(fs, "FAIL")).toEqual([]);
     expect(ids(fs, "WARN")).toEqual([]);
     expect(ids(fs, "PASS")).toContain("land-runs-out@Cheung Chau");
+    // a city whose walk stops growing is a broken graph, not an island
+    expect(ids(townFindings(town("Big", 500_000, island), []), "FAIL").sort()).toEqual(["cycle-beats-walk@Big", "drive-beats-walk@Big"]);
   });
   test("a car slower than a bike in a city centre at 9 am warns (central London), slower than walking fails", () => {
     const london = { walk30: 12, walk20: 5.7, walk10: 1.4, cycle20: 77.1, drive20: 21.6 };

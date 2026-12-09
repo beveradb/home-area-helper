@@ -68,7 +68,7 @@ comparisons a person makes at a glance, for every region, from data:
 | Rule | Level |
 |---|---|
 | walking 10 < 20 < 30 minutes, each > 0; no search throws (dropped connections are retried) | FAIL |
-| cycle 20 ≥ 1.5 × walk 20; drive 20 ≥ 2 × walk 20 | FAIL, except where the land runs out: walk 30 < 1.5 × walk 20 (a small island like car-free Cheung Chau; since 2026-12-09) |
+| cycle 20 ≥ 1.5 × walk 20; drive 20 ≥ 2 × walk 20 | FAIL, except where the land runs out: walk 30 < 1.5 × walk 20 in a town under 200,000 (a small island like car-free Cheung Chau; since 2026-12-09) |
 | drive 20 ≥ cycle 20 | WARN (at 9 am a city centre's car can be slower: central London) |
 | "any public transport" 30 ≥ each single mode's 30 | FAIL |
 | transit 30 ≥ 1.5 × walk 30 in a city of 200,000+ | WARN; FAIL at 1,000,000+, or when a third of the region's cities fall short |
