@@ -758,8 +758,9 @@ Every state after the first five is built the same way, from a module scaffolded
   follows the Canadian border from about 30 miles outside and stops at the antimeridian: the Near
   Islands beyond it (Attu, Shemya) are left out, because a region's box can't cross 180°. Its own
   state boundary doesn't assemble from the extract, so its boroughs show without "Alaska" after
-  them (`hah validate` warns). Hawaii is the eight main islands and 30 miles of sea. Neither is
-  drawn on the overview map's second level (the 48 states): the list of states reaches them.
+  them (`hah validate` warns). Hawaii is the eight main islands and 30 miles of sea. Both are
+  drawn on the overview map's second level as insets in the sea west of the 48 states
+  (`insetFor` in `OverviewMap.tsx`).
 
 Built on 2026-12-08 on the Mac while three or four other builds ran: Vermont took 4 minutes alone,
 Florida 31 minutes in company. What each published state holds:

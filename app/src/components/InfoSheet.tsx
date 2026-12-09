@@ -1,5 +1,5 @@
 import type { RegionManifest } from "@homearea/engine";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { buildCriteria } from "../criteria";
 import { useApp } from "../state/store";
 import { COMING_SOON, PITCH } from "../intro";
@@ -7,6 +7,7 @@ import { clock, criteriaNames, t } from "../words";
 import { FEEDBACK_EMAIL } from "./HomesFallback";
 import { Flag } from "./Flag";
 import { Sheet } from "./Sheet";
+import { clearAndStartAgain } from "../state/reset";
 
 /** What the site is and what's coming: the part of "How this works" that needs no region. */
 function About() {
@@ -33,6 +34,54 @@ function Coming() {
   );
 }
 
+/**
+ * What this browser keeps, and a way to clear it and see the site as a first visit does. Two
+ * presses, the second saying what will go, because saved searches can't be brought back.
+ */
+export function StartAgain({ go }: { go?: (url: string) => void }) {
+  const saved = useApp((s) => s.saved.length);
+  const [asking, setAsking] = useState(false);
+  // the pressed button goes when the question opens or closes: the keyboard moves with it, to
+  // the safe answer when asked, and back to the first button after
+  const cancel = useRef<HTMLButtonElement>(null);
+  const open = useRef<HTMLButtonElement>(null);
+  const moved = useRef(false);
+  useEffect(() => {
+    if (!moved.current) return;
+    (asking ? cancel : open).current?.focus();
+  }, [asking]);
+  const ask = (on: boolean) => {
+    moved.current = true;
+    setAsking(on);
+  };
+  return (
+    <section className="start-again" aria-labelledby="start-again-title">
+      <h3 id="start-again-title">On this device</h3>
+      <p>Your saved searches and the place you chose are kept in this browser, and nowhere else.</p>
+      {asking ? (
+        <div role="group" aria-label="Clear and start again?" aria-describedby="start-again-what">
+          <p id="start-again-what">
+            {saved ? `Your ${saved === 1 ? "saved search" : `${saved} saved searches`} and everything else this site keeps in this browser will go.` : "Everything this site keeps in this browser will go."}{" "}
+            The site then opens as it does on a first visit.
+          </p>
+          <div className="btn-row">
+            <button className="btn" onClick={() => clearAndStartAgain(go)}>
+              Clear everything
+            </button>
+            <button className="btn quiet" ref={cancel} onClick={() => ask(false)}>
+              Cancel
+            </button>
+          </div>
+        </div>
+      ) : (
+        <button className="btn" ref={open} onClick={() => ask(true)}>
+          Clear and start again
+        </button>
+      )}
+    </section>
+  );
+}
+
 /** Before a region is chosen there is no data to describe: what the site is, and what's coming. */
 export function AboutSheet({ onClose }: { onClose(): void }) {
   return (
@@ -40,6 +89,7 @@ export function AboutSheet({ onClose }: { onClose(): void }) {
       <About />
       <p>Choose where you’re looking to see how the answer is worked out there, and the data it comes from.</p>
       <Coming />
+      <StartAgain />
     </Sheet>
   );
 }
@@ -115,6 +165,7 @@ export function InfoSheet({ manifest, onClose }: { manifest: RegionManifest; onC
         </a>
         .
       </p>
+      <StartAgain />
     </Sheet>
   );
 }
