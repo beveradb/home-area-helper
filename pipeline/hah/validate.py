@@ -32,13 +32,15 @@ import jsonschema
 import requests
 
 from .find import GENERIC_STREET, LANGUAGE_GENERIC, STOP_WORDS, street_words
-from .geocode import normalise, pattern_key, postcode_key
+from .geocode import LANGUAGE_NAME_STOP, name_key, normalise, pattern_key, postcode_key
 from .manifest import check
 from .publish import MAX_OBJECT_BYTES, PUBLIC_URL
 
 KNOWN_PLACES = json.loads((Path(__file__).parent / "known_places.json").read_text())
 MAX_DROP = 0.10
 MAX_RISE = 0.10
+#: a timetable this many days old wants a rebuild (a recent one is chosen on purpose: transit.service_date)
+STALE_TIMETABLE_DAYS = 28
 # the app fetches a whole shard per word typed. New York's "main" (a Main Street in nearly every
 # town, every one of them only under that word) is 4.2 MB raw, 1.12 MB gzipped (2026-12-05); the
 # fix is to split a whole word that heavy by town (a format change in find.py and geocode.ts)
@@ -454,13 +456,15 @@ def lookup(region_dir: Path, m: dict, place: dict) -> str | None:
     if idx == "names":
         every = normalise(place["name"]).split()
         tokens = [t for t in every if not (t in KIND_HINTS and len(every) > 1)]
-        tok = next((t for t in tokens if len(t) >= 2 and t not in STOP_WORDS), None) or next((t for t in tokens if len(t) >= 2), None)
-        p = geo / "names" / f"{tok[:2]}.json" if tok else None
+        skip = STOP_WORDS | LANGUAGE_NAME_STOP.get(m["geocode"].get("language") or "", frozenset())
+        tok = next((t for t in tokens if len(t) >= 2 and t not in skip), None) or next((t for t in tokens if len(t) >= 2), None)
+        key = name_key(tok, set(m["geocode"].get("namesSplit", []))) if tok else None
+        p = geo / "names" / f"{key}.json" if key else None
         if not p or not p.exists():
             return None
         want = normalise(place["name"])
         hit = any(normalise(e[0]) == want and (not place.get("kind") or e[1] == place["kind"]) for e in _json(p))
-        return f"names/{tok[:2]}.json" if hit else None
+        return f"names/{key}.json" if hit else None
     if not m["geocode"].get("find"):
         return None
     want = street_words(place["name"])
@@ -565,8 +569,10 @@ def check_transit(region_dir: Path, m: dict, report: Report, *, today=None) -> N
         report.add("FAIL", "transit", "; ".join(problems[:5]))
         return
     day = dt.date.fromisoformat(t["date"])
-    if day < (today or dt.date.today()):
-        report.add("WARN", "transit", f"the timetables are for {day}, which has passed: rebuild `transit`")
+    # a recent Tuesday is chosen on purpose when no future one suits every feed (transit.service_date,
+    # up to three weeks back): only a timetable older than that, with slack, wants a rebuild
+    if day < (today or dt.date.today()) - dt.timedelta(days=STALE_TIMETABLE_DAYS):
+        report.add("WARN", "transit", f"the timetables are for {day}, over {STALE_TIMETABLE_DAYS} days ago: rebuild `transit`")
     report.add("PASS", "transit", f"{n:,} stops, {total:,} connections, {t['trips']:,} trips for {day}; modes {sorted(on)}")
 
 

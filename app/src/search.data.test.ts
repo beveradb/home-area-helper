@@ -315,6 +315,17 @@ const CASES: Record<string, Case[]> = {
     { q: "Kurfürstendamm 21, Berlin", expect: { kind: "address" }, near: [13.3325, 52.5034], km: 0.5 },
     { q: "Hauptstr. 120, 69117 Heidelberg", expect: { kind: "address" }, near: [8.7, 49.411], km: 1 },
   ],
+  es: [
+    { q: "Madrid", expect: { label: "Madrid", kind: "city" }, near: [-3.7038, 40.4168], km: 6 },
+    { q: "Barcelona", expect: { label: "Barcelona", kind: "city" }, near: [2.1734, 41.3851], km: 6 },
+    { q: "28013", expect: { label: "28013", kind: "postcode" }, near: [-3.7085, 40.4186], km: 2 },
+    { q: "Calle de Alcalá 45, Madrid", expect: { kind: "address" }, near: [-3.69628, 40.41911], km: 0.5 },
+    // as people write them: "C/", a comma before the number, the postcode and the country
+    { q: "C/ Sierpes, 30, 41004 Sevilla, España", expect: { kind: "address" }, near: [-5.99466, 37.39117], km: 0.5 },
+    { q: "Carrer de Balmes 120, Barcelona", expect: { kind: "address" }, near: [2.15801, 41.39297], km: 0.5 },
+    // a name that starts with an article ("el" is never the word it is looked up by)
+    { q: "El Ejido", expect: { label: "El Ejido" }, near: [-2.8125, 36.7744], km: 5 },
+  ],
   dk: [
     { q: "København", expect: { label: "København", kind: "city" }, near: [12.568, 55.676], km: 5 },
     { q: "Aarhus", expect: { label: "Aarhus" }, near: [10.203, 56.157], km: 5 },
