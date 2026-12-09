@@ -341,15 +341,11 @@ def read_points(ap: AddressPoints, bbox: list[float], tally: dict | None = None)
     """A region's address points, less those held out (and how many were). ``tally``: rows in the
     box and rows kept (``parse_rows``)."""
     if ap.schema == "csv":
-<<<<<<< HEAD
-        return parse_csv_rows(csv_rows(ap), ap, bbox)
+        return parse_csv_rows(csv_rows(ap), ap, bbox, tally)
     if ap.schema == "rows":
         if ap.rows is None:
             raise ValueError("rows address points need their rows")
-        return parse_csv_rows(ap.rows(), ap, bbox)
-=======
-        return parse_csv_rows(csv_rows(ap), ap, bbox, tally)
->>>>>>> origin/main
+        return parse_csv_rows(ap.rows(), ap, bbox, tally)
     if ap.schema == "bag":
         points: list[Point] = []
         held = 0
