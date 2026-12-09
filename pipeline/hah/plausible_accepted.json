@@ -14,5 +14,8 @@
  },
  "ch": {
   "measure-varies": "the Federal Tax Administration's income is one value per commune, as published: Zürich, Geneva, Basel and Bern are each one area, and the help text says so (as Germany's GISD)"
+ },
+ "at": {
+  "measure-varies": "homearea.info's own index from Statistik Austria's commune table is one value per commune, Vienna one per district, as published: Graz, Linz, Salzburg and Innsbruck are each one area, and the help text says so (as Switzerland's and Germany's measures)"
  }
 }

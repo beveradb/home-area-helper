@@ -74,6 +74,8 @@ LANGUAGE_GENERIC: dict[str, frozenset[str]] = {
                     "rue avenue boulevard chemin impasse place cours route passage ruelle sentier allee esplanade faubourg "
                     "via viale vicolo piazza strada corso salita contrada piazzetta "
                     "veia voa plazza streda".split()),
+    # Austria: as German, with Vienna's kinds of street ("Linke Wienzeile", "Rossauer Lände")
+    "at": frozenset("strasse str weg gasse allee platz ring zeile steig stiege kai lande gurtel promenade damm ufer pfad".split()),
     "cs": frozenset("ulice trida namesti nabrezi".split()),
     "it": frozenset("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita".split()),
     "pt": frozenset("rua avenida praca praceta travessa estrada largo alameda calcada calcadinha beco caminho rotunda azinhaga "

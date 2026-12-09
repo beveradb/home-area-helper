@@ -489,6 +489,17 @@
   {"index": "names", "name": "Technische Universität München", "kind": "university"},
   {"index": "addr", "name": "Kurfürstendamm", "town": "Berlin"}
  ],
+ "at": [
+  {"index": "names", "name": "Wien", "kind": "city"},
+  {"index": "names", "name": "Graz"},
+  {"index": "names", "name": "Innsbruck"},
+  {"index": "names", "name": "Hallstatt"},
+  {"index": "pc", "code": "1010"},
+  {"index": "pc", "code": "5020"},
+  {"index": "addr", "name": "Stephansplatz", "town": "Wien"},
+  {"index": "addr", "name": "Innrain", "town": "Innsbruck"},
+  {"index": "addr", "name": "Neubaugasse", "town": "Wien"}
+ ],
  "ch": [
   {"index": "names", "name": "Zürich", "kind": "city"},
   {"index": "names", "name": "Genève"},
