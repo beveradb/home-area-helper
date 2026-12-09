@@ -9,8 +9,8 @@ education or work is published below the commune. The ESTV's "Statistische Kennz
 Bundessteuer, natürliche Personen" give, for each commune, the number of taxpayers and the mean,
 median and Gini of their taxable and net income, as they are and equivalised (adjusted for the
 size of the household). The **median equivalised net income** (``median_reinka``) is the one
-used: the median is not moved by a few very rich taxpayers (Wollerau's mean is two and a half
-times its median), and equivalising makes a family's income comparable with a single person's.
+used: the median is not moved by a few very rich taxpayers (Wollerau's mean is three times its
+median), and equivalising makes a family's income comparable with a single person's.
 The research (``docs/research/2026-12-08-countries/ch.md``) recommends it; the lead's brief
 called it "commune taxable income", and taxable income ranks almost the same (it is net income
 less social deductions).

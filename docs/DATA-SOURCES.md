@@ -3782,13 +3782,90 @@ general limit: 130, the advisory speed, also for `maxspeed=none`); `DE:urban`, `
 - Not used: Immowelt (DataDome; no coordinate or polygon parameter found), Kleinanzeigen and
   WG-Gesucht (search by their own place ids only; no coordinate link).
 
+### Switzerland (`ch`)
+
+The whole country as one region, clipped to a ring of the country plus 15 km (`[5.71, 45.64,
+10.71, 47.99]`; `pipeline/hah/regions/ch.py`), built in the cloud (2026-12-09). Research:
+`docs/research/2026-12-08-countries/ch.md`; build report: `ch-impl.md` beside it. Licences
+below were read on each publisher's own page.
+
+**The measure: the median equivalised net income per commune (ESTV, tax year 2022).** No open
+deprivation index exists (Swiss-SEP 3, per building neighbourhood, is released only under a signed
+research contract with the Swiss National Cohort), and nothing on income, education or work is
+published openly below the commune. The Federal Tax Administration's "Statistische Kennzahlen
+direkte Bundessteuer, natürliche Personen", file `statistik-dbst-np-kennzahlen-ohne-2022.xlsx`
+(all taxpayers, with and without a tax bill), sheet `Gemeinden - Communes`, column
+`median_reinka`: the net income of the middle taxpayer, adjusted for household size. Ranked into
+tenths among the 2,148 communes (10 the highest incomes); one indicator, `income`, as Belgium's.
+No protected characteristic; no caution. **One value per commune:** Zürich, Geneva, Basel, Bern
+and Lausanne are each one area, and the filter's help and coverage note say so; most communes are
+small (median about 1,700 people). People taxed at source are not counted. Licence: **none
+stated** on the ESTV's statistics pages ("© ESTV"; federal administration content). The median
+was chosen over the mean (Wollerau's mean is three times its median) and over taxable income
+(net income less social deductions; it ranks almost the same). Spot checks, median equivalised
+net income (CHF): Wollerau 69,600, Küsnacht 68,667, Zürich 52,550, Bern 47,550, Basel 45,300,
+the median commune 46,300, Genève 38,900, Lugano 37,700, Chiasso 30,658. **Boundaries:** swisstopo's swissBOUNDARIES3D of January 2022 (the commune list
+the ESTV file uses: all 2,148 joined; the 2026 release has 2,131 after mergers), layer
+`tlm_hoheitsgebiet`, `objektart = 'Gemeindegebiet'`, `icc = 'CH'`, joined on `bfs_nummer`.
+Licence (swisstopo "Terms of use for free geodata"): free use, changes and commercial use, with
+"©swisstopo". Not used: city quarters (Zürich's 34, CC0; Basel's Wohnviertel; FSO City
+Statistics): a mixed map of communes and quarters from other years and definitions would need
+rescaling within each city. Worth doing for Zürich first if the flat cities matter.
+
+**Addresses: swisstopo's official directory of building addresses** (`Amtliches Verzeichnis der
+Gebäudeadressen`, one CSV, 143 MB zipped, updated daily; ©swisstopo, free geodata terms), in LV95
+only: projected to WGS84 with pyproj on the builder (`make_addresses` in `regions/ch.py`). Real
+addresses with a door number are kept (planned ones and the register's own sub-numbers such as
+"31.1" are not); a street with two names ("Bahnhofstrasse/Rue de la Gare", Biel/Bienne) is filed
+under each. ADDRESS_COUNT_PLACEHOLDER Held out for the search corpus, one commune per language: Langnau im Emmental
+(902), Delémont (6711), Biasca (5281).
+
+**Postcodes:** four digits before the town ("8001 Zürich"), each at the middle of its addresses;
+swisstopo's official directory of localities (`ortschaftenverzeichnis_plz_4326.csv.zip`, WGS84,
+©swisstopo) for codes no address carries.
+
+**Languages:** German, French, Italian and Romansh street names in one region:
+`language="ch"` (the number after the street in all, German streets as one word, French and Italian
+kinds first; "Str.", "Av.", "Ch.", "Rte" written out), as Belgium's `be`. Places' `name:de`,
+`name:fr`, `name:it` and `name:rm` are searchable ("Genf", "Sitten", "Neuenburg").
+
+**Timetables:** opentransportdata.swiss's national GTFS (every operator in the Swiss timetable:
+SBB, BLS, PostBus, the city networks, boats, cable cars), free and without registration; terms
+(opentransportdata.swiss/en/terms-of-use): "Users are not required to register or pay in order
+to obtain and use the file-based data", may be processed and published, cite
+opentransportdata.swiss. **The dataset is per timetable year**: `timetable-2027-gtfs2020` (from
+13 December 2026) is read from this build; change `GTFS_YEAR` each December. TRANSIT_PLACEHOLDER
+FlixBus's European feed as coaches.
+
+**Roads:** Geofabrik's Switzerland extract; profile `ch`: 50 in town, 80 outside, motorways 120
+(Autostrassen 100); `CH:urban`, `CH:rural`, `CH:motorway`, `CH:trunk`, `CH:zone30` understood.
+Untuned.
+
+**Homes: Flatfox on the map, and Flatfox's search in a box link.**
+- *On the map* (`listings/hah_listings/adapters/flatfox.py`): Flatfox's public JSON API, the one
+  its own search page uses (checked headless, 2026-12-09): `GET /api/v1/pin/?west&south&east&north
+  &offer_type=RENT|SALE&object_category=…&max_count=400` (pins in a box, newest first; no polygon:
+  cut to the drawn ring here), then `GET /api/v1/public-listing/?pk=…&expand=cover_image&limit=0`
+  (details, up to 2 batches of 50). Keyless; answered plain requests. Mostly rentals: in a box
+  over Zürich 18 homes for sale against 400+ to rent; over 1,000 for sale nationally. A real probe
+  (central Zürich, rent, 2026-12-09): 100 homes placed, 81 with a photo, 34 rooms in shared flats.
+  Limits as every portal since 2026-12-08: 150 lookups a day, 4 s apart, 12 h cache, a Swiss proxy
+  as fallback. **Terms:** the API is documented (`flatfox.ch/en/docs/api/`, PublicListing; the
+  docs describe keys for advertisers' own resources); no terms page reachable without the cookie
+  wall was found (`/en/terms/` is 404). Flagged for Andrew.
+- *Box links* (`home_links`): `https://flatfox.ch/en/search/?east=…&north=…&south=…&west=…&offerType=RENT|SALE`;
+  checked headless (2026-12-09): the page asked its pins for exactly that box and offer type.
+- *No link that carries the drawn area:* Homegate, ImmoScout24.ch (both SMG, as Flatfox),
+  Newhome and Comparis answered 403 to a plain fetch (research, 2026-12-08); not retried, since
+  Flatfox gives homes on the map.
+
 ## Researched on 2026-12-08, not yet shipped
 
 **The queue of countries to add next is the "At a glance" table below** (kept current: a
 country leaves it when it ships). A new session asked for "more countries" starts there: pick the
 easiest rows first, read the country's report, build with `hah cloud` (`ADDING-A-REGION.md`).
 Shipped since this research: Denmark (2026-12-08, #91); France, Spain and Germany (2026-12-09,
-#98, #97, #105); Canada as one region (2026-12-09, #100). Their notes below are kept as history.
+#98, #97, #105); Canada as one region (2026-12-09, #100); Switzerland (2026-12-09). Their notes below are kept as history.
 Two rules changed after the reports were written (Andrew, 2026-12-08): use a published index
 wherever one exists, with a short caution if it counts protected characteristics (so "a check
 only" verdicts on published indices no longer stand); and getting round a portal's block is a
@@ -4048,7 +4125,6 @@ read Portal Inmobiliario's and TocToc's map URLs in a browser, and find TocToc's
 | Hong Kong | medium | GHESI 2021, 2,252 areas | Centaline box search and link | none (Midland's token is the owner's call) |
 | Italy | medium to hard | own, two domains, sections merged | Subito; Immobiliare link unverified | no income; 500,000 sections to merge |
 | Portugal | medium | own, per parish | Casa Sapo, Imovirtual | none (coarse in Lisbon and Porto) |
-| Switzerland | medium | commune tax income | Flatfox API (box, mostly rent) | commune-level measure |
 | Austria | medium to hard | own, per commune | willhaben pages | commune-level measure; no keyless national GTFS |
 | Estonia | medium | grid employment rate | City24 MCP by place name only | homes; one-ingredient measure |
 | Poland | medium to hard | own, per gmina (variables unchosen) | Otodom pages, no coordinates | homes |
@@ -4498,3 +4574,4 @@ What each region has today:
 | cz | none found | **Sreality's own search API** by the drawn area's box, for renting and buying (listings 0.10.0; up to two requests of 300 homes a lookup; homes outside the area dropped; 98.6% of homes have a usable point). Bezrealitky and Reality.iDNES take no box and are not used | none found: no Czech portal link carries a drawn area (not tested in a browser) | the fallback if the service fails, with Sreality box links for flats and houses, to rent and for sale (central Brno: 278, 1, 605 and 7 homes, every one in the page inside the box; 2026-12-08) |
 | ca-on | none open to us: CREA's DDF needs a member agent's opt-in and a data agreement (2026-12-08) | **for sale: Redfin.ca** through the Redfin adapter with the region's own site (`redfin_origin`; listings 0.11.0; `market=ontario`, CAD). To rent: not built (Kijiji's search page carries coordinates: a later job). REALTOR.ca, Zolo, Rentals.ca, Zumper and PadMapper refused plain requests; needs Andrew's yes (not yet asked) | none found: no Canadian portal link carries a drawn area (REALTOR.ca could not be read; Redfin drops a drawn shape from its URLs) | the fallback if the service fails, with a **Kijiji** link for renting by point and radius (central Guelph, 3 km: 212 homes, the 40 on the page all within 2.9 km; 2026-12-08). **Renting has no homes on our map** |
 | es | none open to us: Idealista's API needs an approved account | **Fotocasa's own search pages** for the drawn area (`searchArea=<code>`, the ring in Fotocasa's point encoding), to rent and to buy (listings 0.13.0, `adapters/fotocasa.py`): the results are JSON in the page (`__initial_props__`), 30 homes a page, each at its own point; 150 lookups a day, two pages a lookup, 4 s apart, cached 12 h. robots.txt allows the search paths and disallows price, room and sort parameters, so none are sent. Probed 2026-12-08 (10 requests, all 200 but one 404 for a wrong path) | **Fotocasa** (`searchArea`, both channels: `engine/src/portals.ts`) | not needed |
+| ch | **Flatfox's public API** (documented, keyless): pins in the drawn area's box, then details (listings, `adapters/flatfox.py`, 2026-12-09); mostly rentals, thin for sale | not needed; Homegate, ImmoScout24.ch, Newhome and Comparis refused plain fetches (2026-12-08) | none that carry a shape | the fallback if Flatfox is down, with **Flatfox** box links to rent and for sale (checked headless, 2026-12-09) |
