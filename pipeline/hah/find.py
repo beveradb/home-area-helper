@@ -65,6 +65,9 @@ LANGUAGE_GENERIC: dict[str, frozenset[str]] = {
     "fr": frozenset("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement clos ruelle chaussee venelle hameau cite dreve montee traverse domaine cour sente villa".split()),
     "be": frozenset("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement clos ruelle chaussee venelle hameau cite dreve montee traverse domaine cour sente villa steenweg".split()),
     "es": frozenset("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa passeig rua kalea glorieta pasaje urbanizacion callejon calleja cuesta carril poligono travessera travessia cami passatge praza estrada etorbidea bidea errepidea lugar barrio aldea caserio poblado partida paraje sector diseminado diseminados".split()),
+    # German streets are mostly one word ("Hauptstrasse", filed under itself); these are the kinds
+    # written apart ("Berliner Strasse", "Am Markt", "Platz der Republik"), never looked up by
+    "de": frozenset("strasse str weg gasse allee platz ring damm ufer chaussee steig stieg pfad promenade".split()),
     "cs": frozenset("ulice trida namesti nabrezi".split()),
     "it": frozenset("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita".split()),
     "pt": frozenset("rua avenida praca travessa estrada largo alameda calcada beco".split()),

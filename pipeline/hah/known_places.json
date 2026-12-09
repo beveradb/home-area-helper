@@ -472,6 +472,15 @@
   {"index": "names", "name": "Danmarks Tekniske Universitet", "kind": "university"},
   {"index": "addr", "name": "Nørrebrogade", "town": "København N"}
  ],
+ "de": [
+  {"index": "names", "name": "Berlin", "kind": "city"},
+  {"index": "names", "name": "München"},
+  {"index": "names", "name": "Quedlinburg"},
+  {"index": "pc", "code": "10115"},
+  {"index": "pc", "code": "80331"},
+  {"index": "names", "name": "Technische Universität München", "kind": "university"},
+  {"index": "addr", "name": "Kurfürstendamm", "town": "Berlin"}
+ ],
  "cz": [
   {"index": "names", "name": "Praha", "kind": "city"},
   {"index": "names", "name": "Brno", "kind": "city"},

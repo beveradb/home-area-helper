@@ -221,6 +221,15 @@
     "village-bare": 0.94,
     "postcode": 0.98
   },
+  "de": {
+    "all": 0.92,
+    "address-full": 0.89,
+    "address": 0.88,
+    "address-typed": 0.91,
+    "town-bare": 0.95,
+    "village-bare": 0.96,
+    "postcode": 0.98
+  },
   "dk": {
     "all": 0.94,
     "address-full": 0.95,
