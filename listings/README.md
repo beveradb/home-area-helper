@@ -170,7 +170,7 @@ debug level only.
 
 A region lists its sources in order (`REGIONS` in `config.py`; every US state is `redfin`, `realtor`,
 `rentcast`; `nl` is `funda` alone, `nz` is `homesnz` alone, `au` is `viewau`, `fi` is `oikotie`, `se` is `homeq`, `fr` is `bienici`, `cz` is `sreality`,
-`ie` is `daft` then `propertypal`, `nir` is `propertypal`, `dk` is `boligsiden` to buy and `boligportal` to rent, `de` is `immoscout`, `ch` is `flatfox`).
+`ie` is `daft` then `propertypal`, `nir` is `propertypal`, `dk` is `boligsiden` to buy and `boligportal` to rent, `de` is `immoscout`, `pt` is `casasapo`, `hk` is `centaline`, `ch` is `flatfox`).
 A region may name a source for one channel only (`channels`): a lookup asks only the sources for
 its channel. Each missing cell is asked of the first source that is not paused and has budget
 left; if that one is blocked or fails, the next is tried. `app.py` builds only the sources whose
@@ -193,6 +193,8 @@ module exists and which are enabled.
 | `boligportal` (`dk`; **to rent only**) | BoligPortal's map API (`POST www.boligportal.dk/api/search/map`, the cell's box): every home's id and point, then their details (`POST /api/listings`) in up to 2 batches of 100 (`boligportal_batch`, `boligportal_max_batches`), paced `pace_boligportal_s` apart; through the transports | rent a month in kroner, beds (whole rooms less one), type, floor area, the date it is free, days listed, street when shown, photo; rooms (`roomShare`), student-only (`student`), parking and new builds tagged; extra costs, deposit, longest lease in `extra` | 200 homes a lookup (the newest); **100 lookups a day** (`budget_boligportal`) | as Daft |
 | `immoscout` (`de`) | ImmoScout24's app API (`POST api.mobile.immobilienscout24.de/search/list`, the app's User-Agent, German texts asked for), the cell as a `shape` (an encoded polyline), newest first, flat swaps left out; up to 2 pages of 100 (`immoscout_max_pages`), paced `pace_immoscout_s` apart; through the transports (`transports_immoscout`) | price in euro (rents are cold rents a month), beds (whole rooms less one), type, floor area, address, its own point, days listed (to the day, where the source says it), photo; rooms, energy class, private seller, members-only (Suchen+) in `extra`. **Homes that show only their postcode are left out** (a quarter to two thirds of a page, 2026-12-08) | 200 homes a lookup (the newest); **150 lookups a day** (`budget_immoscout`) | as Daft |
 | `flatfox` (`ch`) | Flatfox's public API, as its own search page uses it: the pins in the cell's box (`GET flatfox.ch/api/v1/pin/`, `offer_type` RENT or SALE, homes only: APARTMENT, HOUSE, SHARED; at most `flatfox_max_pins` 400, newest first), then the details of those inside the ring (`GET /api/v1/public-listing/?pk=…&expand=cover_image&limit=0`) in up to 2 batches of 50 (`flatfox_batch`, `flatfox_max_batches`), paced `pace_flatfox_s` apart; keyless; through the transports (`transports_flatfox`) | rent a month in francs (gross, with charges; net and charges in `extra`), beds (whole Swiss rooms less one: "3.5" is two), type, floor area, year built, the date it is free ("immediately" is today), days listed, address, the pin's point, cover photo; rooms in shared flats (`roomShare`), parking; floor, furnished, pets in `extra`. Mostly rentals: few homes for sale | 100 homes a lookup (the newest); **150 lookups a day** (`budget_flatfox`) | as Daft |
+| `casasapo` (`pt`) | Casa Sapo's drawn-area map (`POST casa.sapo.pt/pt-pt/realestate/getdrawareainfo`, a form): `SAVESHAPE` with the cell as WKT gives every advert's id and point; then the newest flats, houses and estates' pop-ups (`GETRE`) in up to 2 batches of 100 (`casasapo_batch`, `casasapo_max_batches`), paced `pace_casasapo_s` apart; through the transports (`transports_casasapo`) | price in euro (rents a month), beds (the typology: T2 is two bedrooms; the "+1" of T2+1 in `extra`), type (semi-detached and terraced houses as townhouses), floor area, street and parish, its point (`extra.placement`: the advertiser's own or approximate), photo. Rooms to rent, offices, shops, land and garages are left out. **No days listed, baths or town** | 200 homes a lookup (the highest ids); **150 lookups a day** (`budget_casasapo`). It answered 429 to a ninth request in about 90 s (2026-12-09) | as Daft |
+| `centaline` (`hk`) | Centaline's map search (`POST hk.centanet.com/mapproject/api/Post/Search`, the header `lang: en`), the cell's **box** (the search keeps to the box of the points it is sent, not a polygon), clipped to the ring here; up to 2 pages of 100 (`centaline_max_pages`), paced `pace_centaline_s` apart; through the transports (`transports_centaline`) | price in Hong Kong dollars (rents a month), bedrooms, house or flat, saleable area in square feet (no m²), building, estate and street, its building's point, photo; gross area, building age and the date listed in `extra`. One agency's stock, not the whole market | 200 homes a lookup; **150 lookups a day** (`budget_centaline`) | as Daft |
 | `sreality` (`cz` only) | Sreality's website search API (`GET www.sreality.cz/api/v1/estates/search`), plain HTTP, the cell's box as `lat_min`…`lon_max`; one request of up to 300 homes (`sreality_page_size`), a second page for a busier cell (`sreality_max_pages`), paced `pace_s` apart | price in koruna (rents per month), beds (a flat's rooms less one, from its layout: "2+kk"), type, floor area and plot read from the advert's name, address in Czech order, its own coordinates, photo; layout, quarter and district in `extra`. A home placed only at the middle of a quarter or ward is left out (about 1 in 70) | 600 homes a lookup; 300 lookups a day (`budget_sreality`) | HTTP 403 or 429, or an answer that isn't JSON: as Redfin. **No transports, no getting round a refusal** |
 
 Realtor.com and RentCast take a centre and a radius, not a polygon. The radius is the distance
@@ -675,7 +677,7 @@ Firecrawl answering 401/402/403 (key, credits) rests it with an ACTION alert.
 | Setting | Default | Meaning |
 |---|---|---|
 | `transports_funda` | `direct,proxyempire,firecrawl` | Funda's order |
-| `transports_daft`, `transports_propertypal`, `transports_boligsiden`, `transports_boligportal`, `transports_immoscout`, `transports_flatfox` | `direct,proxyempire` | their order (an Irish, UK, Danish, German or Swiss IP) |
+| `transports_daft`, `transports_propertypal`, `transports_boligsiden`, `transports_boligportal`, `transports_immoscout`, `transports_casasapo`, `transports_centaline`, `transports_flatfox` | `direct,proxyempire` | their order (an Irish, UK, Danish, German or Portuguese IP) |
 | `budget_proxyempire` | 150000 | kB received through ProxyEmpire a day, all sources (alert at 80%) |
 | `budget_firecrawl` | 200 | Firecrawl credits (pages) a day, all sources (alert at 80%) |
 | `firecrawl_max_pages` | 1 | Result pages a lookup fetches through Firecrawl |
@@ -701,7 +703,7 @@ so that even someone spamming us hands on only a trickle. So each has:
 
 A spent budget or an open breaker is the usual 503 "can't fetch homes right now"; the app then
 shows its links. What was probed, the fields, the terms and the links that carry an area are in
-docs/DATA-SOURCES.md (Ireland, Northern Ireland, Denmark, Germany, Switzerland).
+docs/DATA-SOURCES.md (Ireland, Northern Ireland, Denmark, Germany, Portugal, Switzerland).
 
 ```bash
 python -m hah_listings.cli probe daft --channel rent --save /tmp/daft           # central Dublin
@@ -710,12 +712,18 @@ python -m hah_listings.cli probe boligsiden --channel buy                       
 python -m hah_listings.cli probe boligportal --channel rent --transport proxyempire
 python -m hah_listings.cli probe immoscout --channel both                        # central Berlin
 python -m hah_listings.cli probe flatfox --channel rent                          # central Zürich
+python -m hah_listings.cli probe casasapo --channel rent                         # central Lisbon
+python -m hah_listings.cli probe centaline --channel both                        # Quarry Bay and Taikoo Shing
 ```
 
 The probe runs each source's whole lookup for one cell (every request it makes, each answer saved
 as `<source>_<sale|rent>_<n>.json`). Fixtures: `daft_*_dublin.json`, `propertypal_*_belfast.json`,
 `boligsiden_sale_copenhagen.json`, `boligportal_{map,details}_copenhagen.json`,
-`immoscout_{rent_berlin_mitte,buy_berlin_kopenick}.json`, `flatfox_{pins,details}_{rent,sale}_zurich.json` (2026-12-09), the answers of 2026-12-08 cut to the fields read and with no sellers, agents or phone numbers.
+`immoscout_{rent_berlin_mitte,buy_berlin_kopenick}.json`, the answers of 2026-12-08 cut to the fields read and with no sellers, agents or phone numbers;
+`casasapo_{saveshape,getre}_{rent,buy}_lisbon.json` (2026-12-09, a box of central Lisbon, cut to a few points) and
+`casasapo_busy.html`, its 429 page;
+`centaline_{rent,buy}_taikoo_shing.json`, Centaline's answers of 2026-12-09 (English) cut to eight homes and the fields read (no agents' WhatsApp links);
+`flatfox_{pins,details}_{rent,sale}_zurich.json` (2026-12-09), cut the same way.
 
 ## Redfin: what was probed (2026-11-30, from hf1)
 

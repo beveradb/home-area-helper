@@ -344,6 +344,29 @@ const CASES: Record<string, Case[]> = {
     // a name that starts with an article ("el" is never the word it is looked up by)
     { q: "El Ejido", expect: { label: "El Ejido" }, near: [-2.8125, 36.7744], km: 5 },
   ],
+  pt: [
+    { q: "Lisboa", expect: { label: "Lisboa", kind: "city" }, near: [-9.139, 38.722], km: 6 },
+    { q: "Porto", expect: { label: "Porto", kind: "city" }, near: [-8.611, 41.149], km: 5 },
+    { q: "Óbidos", expect: { label: "Óbidos" }, near: [-9.157, 39.361], km: 3 },
+    { q: "1100-053", expect: { label: "1100-053", kind: "postcode" }, near: [-9.1374, 38.7102], km: 1 },
+    { q: "Rua Augusta 100, Lisboa", expect: { kind: "address" }, near: [-9.1374, 38.7102], km: 0.3 },
+    // as people write them: short forms, a comma before the number, floor and side, the postcode and the country
+    { q: "Av. da Liberdade, 105, 2.º Esq., 1250-140 Lisboa, Portugal", expect: { kind: "address" }, near: [-9.1446, 38.7184], km: 0.3 },
+    { q: "Rua de Santa Catarina 120, Porto", expect: { kind: "address" }, near: [-8.6066, 41.1473], km: 0.3 },
+  ],
+  hk: [
+    { q: "Hong Kong", expect: { label: "Hong Kong", kind: "city" }, near: [114.158, 22.282], km: 3 },
+    { q: "Sha Tin", expect: { label: "Sha Tin", kind: "town" }, near: [114.19, 22.382], km: 3 },
+    // no postcodes: people give an estate's name (the Address Lookup Service's estates and OSM's)
+    { q: "Taikoo Shing", expect: { label: "Taikoo Shing" }, near: [114.2185, 22.286], km: 1 },
+    { q: "Mei Foo Sun Chuen", expect: { label: "Mei Foo Sun Chuen" }, near: [114.1385, 22.3365], km: 1 },
+    { q: "18 Taikoo Shing Road", expect: { label: "18 Taikoo Shing Road", kind: "address" }, near: [114.2173, 22.2868], km: 0.3 },
+    // the suburb after the street, and the territory's name dropped
+    { q: "23 Oil Street, North Point, Hong Kong", expect: { label: "23 Oil Street", kind: "address" }, near: [114.1919, 22.289], km: 0.3 },
+    // the town's last word is also a word of the street
+    { q: "88 o king road tseung kwan o", expect: { label: "88 O King Road", kind: "address" }, near: [114.2535, 22.3055], km: 0.6 },
+    { q: "The University of Hong Kong", expect: { label: "The University of Hong Kong" }, near: [114.1374, 22.2832], km: 1 },
+  ],
   dk: [
     { q: "København", expect: { label: "København", kind: "city" }, near: [12.568, 55.676], km: 5 },
     { q: "Aarhus", expect: { label: "Aarhus" }, near: [10.203, 56.157], km: 5 },

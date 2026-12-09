@@ -65,6 +65,7 @@ NAME_STOP = frozenset({"the", "of", "and", "at", "in", "on", "for", "a", "an", "
 #: ``Language.nameStop``). Spain's "el" alone was 5.4 MB after the split (2026-12-08).
 LANGUAGE_NAME_STOP: dict[str, frozenset[str]] = {
     "es": frozenset({"el", "los", "las", "lo", "del", "al", "els", "les", "dels", "sa", "ses", "es", "na", "en", "da", "do", "das", "dos", "y", "i"}),
+    "pt": frozenset({"o", "os", "as", "do", "da", "dos", "das", "e"}),
 }
 #: a names shard bigger than this (bytes of JSON) is split by the first three letters of its words
 #: ("ca" -> "cas", "cam", …; a two-letter word "ca" under "ca_"); the manifest lists the split keys
@@ -339,7 +340,7 @@ def dedupe(entries: list[list]) -> list[list]:
     return out
 
 
-def add_context(entries: list[list], max_km: float = 25.0, away: list[bool] | None = None) -> None:
+def add_context(entries: list[list], max_km: float = 25.0, away: list[bool] | None = None, kinds=None) -> None:
     """Append a nearby city/town name for disambiguation ("Newport, near Cardiff").
 
     Places (villages, suburbs...) take the nearest *bigger* city/town. Stations, universities
@@ -348,16 +349,27 @@ def add_context(entries: list[list], max_km: float = 25.0, away: list[bool] | No
 
     ``away`` (a US region): for each entry, whether it is outside the home state. A town on the
     same side of the state line comes first: Times Square is near New York, not Weehawken.
+
+    ``kinds``: the kinds of place named as the town beside a station, university or hospital
+    (CONTEXT_KINDS unless a region gives its own: Hong Kong's suburbs). Places themselves always
+    take a bigger city or town.
     """
     side = {id(e): a for e, a in zip(entries, away)} if away is not None else {}
-    towns = [e for e in entries if e[1] in CONTEXT_KINDS]
     cell = 0.25
-    grid: dict[tuple[int, int], list[list]] = defaultdict(list)
-    for t in towns:
-        grid[(int(t[2] // cell), int(t[3] // cell))].append(t)
+
+    def grid_of(ks) -> dict[tuple[int, int], list[list]]:
+        g: dict[tuple[int, int], list[list]] = defaultdict(list)
+        for t in entries:
+            if t[1] in ks:
+                g[(int(t[2] // cell), int(t[3] // cell))].append(t)
+        return g
+
+    place_grid = grid_of(CONTEXT_KINDS)
+    other_grid = grid_of(frozenset(kinds)) if kinds else place_grid
     for e in entries:
         mine = side.get(id(e))
         is_place = e[1] in PLACE_RANK
+        grid = place_grid if is_place else other_grid
         gx, gy = int(e[2] // cell), int(e[3] // cell)
         best, best_score = None, float("inf")
         for dx in (-1, 0, 1):

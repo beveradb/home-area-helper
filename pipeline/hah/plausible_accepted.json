@@ -1,0 +1,15 @@
+{
+ "gb": {
+  "drive-beats-cycle": "GB's driving models the weekday morning peak in towns (urbanFactor 3, regions/gb_tuning.json, measured against TravelTime in docs/ACCURACY.md): in central London and Manchester a car at 9 am is slower than a bike",
+  "peer-driveRatio": "GB's driving models the weekday morning peak in towns (regions/gb_tuning.json, docs/ACCURACY.md); other regions use the engine's default speeds, so GB's city drives are smaller than its peers' by design"
+ },
+ "de": {
+  "measure-varies": "GISD 2023 is one value per municipality, as published (Andrew's published-index rule, 2026-12-08): it can't tell districts apart inside Berlin, Hamburg or Munich, and its help text says so"
+ },
+ "cz": {
+  "measure-varies@Prague": "the index is per municipality and city borough, ranked across Czechia: Prague's boroughs all rank in the better half of the country, so the top half keeps all of its centre"
+ },
+ "hk": {
+  "peer-driveRatio@Tuen Mun": "Tuen Mun sits between Castle Peak's hills and the sea, with two expressways out: 20 minutes by car reaches 196 km² (more than Hong Kong's centre), but its open-land peers reach further. Checked 2026-12-09"
+ }
+}

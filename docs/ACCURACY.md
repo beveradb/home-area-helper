@@ -285,6 +285,29 @@ figures above say nothing about this region.
   build gave 5.1 km²). "Train" is rail, metro, tram and cable car, so Zürich's trams count there.
 - Walking and cycling use the same speeds as GB.
 
+## Portugal (unmeasured)
+
+Built 2026-12-09. **Driving and public transport are unmeasured:** no TravelTime references (the
+month's 100 hits; ask Andrew first). The `pt` road profile (`pipeline/hah/roads/profiles.py`):
+motorways 120, vias reservadas 100, open roads 90, built-up 50; implied limits `pt:urban`,
+`pt:rural`, `pt:trunk`, `pt:motorroad`, `pt:motorway`, `pt:living_street`. No tuning file. The
+timetables were checked only by counts and reach (CP's 2,793 rail connections in the window match
+its own file's 2,876 hops from 07:00 to 09:00; 30 minutes of transit from Rossio 56 km² against 3.3
+on foot). Coimbra has train only (its city buses' feed is inactive), and 30 minutes from
+Coimbra-B by train reached no further than walking in this check (16 CP hops arrive there between
+07:00 and 09:00; why none counts was not investigated: look before measuring).
+
+## Hong Kong (unmeasured)
+
+Built 2026-12-09. **Driving and public transport are unmeasured:** no TravelTime references
+(the key's month is spent). Hong Kong (`hk`) uses the `hk` road profile: 50 wherever unsigned,
+expressways 80 unless signed, `HK:urban` and `HK:rural` 50; no tuning file. Its timetables (the
+community feed and the Transport Department's trams, Tuesday 2027-01-12) are checked only by
+counts and one comparison: from Central station, 30 minutes of public transport against 30 of
+walking (`docs/research/2026-12-08-countries/hk-impl.md`). The MTR's headways in the community
+feed are built from MTR's published frequencies, not a timetable; tram stops between the first and
+last are timed by distance.
+
 ## Place search
 
 Scored against real queries with answers from outside the index (`app/corpus/search/`,

@@ -312,3 +312,27 @@ def test_service_date_built_before_christmas_uses_a_recent_tuesday_the_feeds_sti
 def test_service_date_still_looks_ahead_when_a_future_tuesday_suits_every_feed():
     d = transit.service_date(dt.date(2027, 2, 1), "NL", ranges=[(dt.date(2027, 1, 1), dt.date(2027, 6, 30))])
     assert d >= dt.date(2027, 2, 8)  # at least a week ahead, as before
+
+
+def test_each_feed_records_its_stops_in_the_region_whatever_runs_on_the_day(tmp_path, monkeypatch):
+    """validate.check_transit_feeds weighs feeds by stops: a feed with no service on the day still
+    says how big it is (TTC on 2027-01-12)."""
+    monkeypatch.setattr(transit, "fetch", lambda src: make_feed(tmp_path / f"{src.key}.zip"))
+    src = lambda k: Source(key=k, url="https://x", licence="x", attribution=k)  # noqa: E731
+    saturday = TUESDAY + dt.timedelta(days=4)
+    bbox = (4.95, 51.9, 5.1, 52.1)  # S1, S2, S4 inside; S3 outside
+    tt = transit.build_timetable([transit.Feed("a", src("a"))], saturday, region_tz="Europe/Amsterdam", bbox=bbox)
+    assert tt.feeds[0]["connections"] == 0 and tt.feeds[0]["stops"] == 3
+    tt = transit.build_timetable([transit.Feed("a", src("a"))], TUESDAY, region_tz="Europe/Amsterdam")
+    assert tt.feeds[0]["connections"] > 0 and tt.feeds[0]["stops"] == 4
+
+
+def test_the_transit_step_records_how_many_feeds_dates_hold_the_day(tmp_path, monkeypatch):
+    monkeypatch.setattr(transit, "fetch", lambda src: make_feed(tmp_path / f"{src.key}.zip"))
+    monkeypatch.setattr(transit, "service_date", lambda *a, **k: TUESDAY)
+    feeds = [transit.Feed(k, Source(key=k, url="https://x", licence="x", attribution=k)) for k in ("a", "b")]
+    meta = transit.build_transit(tmp_path / "out", feeds, country="NL", region_tz="Europe/Amsterdam")
+    assert meta["dateCoverage"] == {"suits": 2, "of": 2}
+    # a day given (HAH_TRANSIT_DATE) chose nothing: no coverage said
+    meta = transit.build_transit(tmp_path / "out2", feeds, country="NL", region_tz="Europe/Amsterdam", date=TUESDAY)
+    assert "dateCoverage" not in meta

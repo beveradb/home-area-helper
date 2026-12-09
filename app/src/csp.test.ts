@@ -33,7 +33,13 @@ test("the Content-Security-Policy allows exactly what the app needs", () => {
       "'self'", "data:", "blob:", "https://ssl.cdn-redfin.com", "https://*.rdcpix.com", "https://cloud.funda.nl", "https://s3-ap-southeast-2.amazonaws.com/homes-listing-images/",
       "https://view.com.au/viewstatic/images/", "https://cdn.asunnot.oikotie.fi", "https://media.homeq.se",
       "https://file.bienici.com", "https://d18-a.sdn.cz",
-      "https://media.daft.ie", "https://media.propertypal.com", "https://images.boligsiden.dk", "https://image-lambda.boligportal.dk", "https://static.fotocasa.es/images/ads/", "https://pictures.immobilienscout24.de", "https://flatfox.ch/thumb/",
+      "https://media.daft.ie", "https://media.propertypal.com", "https://images.boligsiden.dk", "https://image-lambda.boligportal.dk", "https://static.fotocasa.es/images/ads/", "https://pictures.immobilienscout24.de",
+      // Centaline's (Hong Kong: listing photos on hkvrdata, a few on hkcdn)
+      "https://hkvrdata.centanet.com", "https://hkcdn.centanet.com",
+      // Casa Sapo's (Portugal)
+      "https://media.casasapo.pt",
+      // Flatfox's (Switzerland)
+      "https://flatfox.ch/thumb/",
     ],
     "font-src": ["'self'"],
     "connect-src": ["'self'", "https://data.homearea.info", "https://listings.homearea.info"],

@@ -180,7 +180,7 @@ def test_build_geocode_writes_zips_and_places(cache, tmp_path, monkeypatch):
     seen_bbox = []
     monkeypatch.setattr(tiger, "read_ranges", lambda bbox, within=None: seen_bbox.append(bbox) or [("Joan St", "29203", 609, 699, -0.25, 52.57, -0.24, 52.57)])
     from hah import address_points
-    monkeypatch.setattr(address_points, "read_points", lambda ap, bbox: ([("Joan Street", "612", "Columbia", "29203", -0.245, 52.57)], 7))
+    monkeypatch.setattr(address_points, "read_points", lambda ap, bbox, tally=None: ([("Joan Street", "612", "Columbia", "29203", -0.245, 52.57)], 7))
     meta = us_sc.build_geocode(tmp_path)
     assert seen_bbox == [us_sc.REGION["bbox"]]
     assert meta["addressRanges"] == 1

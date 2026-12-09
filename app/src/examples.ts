@@ -18,6 +18,7 @@ import brno from "./assets/example-cz.jpg";
 import copenhagen from "./assets/example-dk.jpg";
 import heidelberg from "./assets/example-de.jpg";
 import lyon from "./assets/example-fr.jpg";
+import hongKong from "./assets/example-hk.jpg";
 import helsinki from "./assets/example-fi.jpg";
 import sydney from "./assets/example-au.jpg";
 import luxembourg from "./assets/example-lu.jpg";
@@ -29,6 +30,7 @@ import dublin from "./assets/example-ie.jpg";
 import belfast from "./assets/example-nir.jpg";
 import madrid from "./assets/example-es.jpg";
 import bern from "./assets/example-ch.jpg";
+import porto from "./assets/example-pt.jpg";
 import { type AnySearch, DEFAULT_PREFS, newTarget } from "./state/types";
 
 export interface Example {
@@ -237,6 +239,17 @@ export const EXAMPLES: Record<string, Example> = {
       prefs: { ...DEFAULT_PREFS },
     },
   },
+  hk: {
+    caption: "Within 30 minutes of Central station by public transport, in the better-off half",
+    image: hongKong,
+    search: {
+      targets: [newTarget({ id: "example", label: "Central", at: [114.1582, 22.2819], modes: { transit: 30 } })],
+      combine: "all",
+      filters: { deprivation: { overall: 6 }, walkability: 0 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
   dk: {
     caption: "Within a 20 minute cycle of Copenhagen Central Station, in the upper half for work and education",
     image: copenhagen,
@@ -264,6 +277,17 @@ export const EXAMPLES: Record<string, Example> = {
     image: madrid,
     search: {
       targets: [newTarget({ id: "example", label: "Universidad Complutense de Madrid", at: [-3.7285, 40.449], modes: { cycle: 20 } })],
+      combine: "all",
+      filters: { deprivation: { overall: 6 }, walkability: 0 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
+  pt: {
+    caption: "Within 30 minutes of Porto's São Bento station by public transport, in the lower half for hardship",
+    image: porto,
+    search: {
+      targets: [newTarget({ id: "example", label: "Porto - São Bento", at: [-8.6107, 41.1456], modes: { transit: 30 } })],
       combine: "all",
       filters: { deprivation: { overall: 6 }, walkability: 0 },
       area: null,

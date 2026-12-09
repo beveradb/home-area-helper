@@ -61,14 +61,17 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
   // while the region question is up, none of the three cards below it shows
   const step = asking ? 0 : wizard.step;
   const ready = readyToRun(search, fallbackOk);
-  // a first visit: the first screen (whichever question that is) also says what the site is
-  const intro = useApp((s) => s.intro) && (asking || step === 1);
+  // the first screen always says what the site is: it's the home screen. The pitch is for the very
+  // first question only ("Where are you looking?" when that's asked); once a country has been
+  // chosen, How it works below step 1 covers the same ground (Andrew, 2026-12-09)
+  const intro = asking || step === 1;
+  const pitch = asking || (step === 1 && !wizard.region);
   const regions = useApp((s) => s.regions);
   const askRegion = useApp((s) => s.askRegion);
   const regionName = useApp((s) => s.regions?.find((r) => r.id === s.regionId)?.name);
   const showExample = useApp((s) => s.showExample);
-  // before a region is chosen the example is the likeliest region's, and pressing it goes there
-  const guess = asking && intro && regions ? guessRegion(regions, browserTimeZone()) : null;
+  // while the region is asked the example is the likeliest region's, and pressing it goes there
+  const guess = asking && regions ? guessRegion(regions, browserTimeZone()) : null;
   const example = guess ? EXAMPLES[guess] : manifest ? exampleFor(manifest) : undefined;
   const found = areas?.length ? splitAreas(areas).main.length : 0;
   // the button says what pressing it will show, and when the answer is still being worked out
@@ -84,7 +87,7 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
 
   return (
     <div className="steps">
-      {intro && <Pitch />}
+      {pitch && <Pitch />}
       <div className="progress-row">
         <div className="progress" role="img" aria-label={`Step ${count.n} of ${count.of}`}>
           {Array.from({ length: count.of }, (_, i) => (
@@ -102,7 +105,7 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
         <section className="card">
           <h2>Is there somewhere you need to get to regularly?</h2>
           <p className="lede">
-            {intro ? "A few quick questions and the map shows where you could live." : "A few quick questions and the map shows where you could live. Nothing you enter leaves your browser."}
+            A few quick questions and the map shows where you could live.
           </p>
           {/* the region was decided without asking (remembered, or the address): say so, and how to change it */}
           {!wizard.region && regionName && (regions?.length ?? 0) > 1 && (

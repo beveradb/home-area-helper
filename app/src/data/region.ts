@@ -116,6 +116,7 @@ const ZONE_REGIONS: Record<string, string> = {
   "Europe/Paris": "fr",
   "Europe/Brussels": "be",
   "Europe/Madrid": "es",
+  "Europe/Lisbon": "pt",
   "Europe/Oslo": "no",
   "Europe/Stockholm": "se",
   "Europe/Copenhagen": "dk",
@@ -126,6 +127,7 @@ const ZONE_REGIONS: Record<string, string> = {
   "Europe/Berlin": "de",
   "Europe/Busingen": "de",
   "Europe/Zurich": "ch",
+  "Asia/Hong_Kong": "hk",
 };
 /** Countries with several time zones, by the start of the zone's name. */
 const ZONE_PREFIXES: [string, string][] = [["Australia/", "au"]];

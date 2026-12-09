@@ -244,3 +244,26 @@ describe("Bien'ici (France)", () => {
     expect(new URL(buy.url).pathname).toBe("/recherche/achat/zone-recherchee");
   });
 });
+
+describe("Imovirtual (Portugal)", () => {
+  // the box of central Lisbon fetched on 2026-12-09
+  const box: Position[] = [[-9.16, 38.71], [-9.13, 38.71], [-9.13, 38.73], [-9.16, 38.73], [-9.16, 38.71]];
+  test("the area as a polyline, latitude first and closed, on the whole country's results; rent and buy", () => {
+    const [rent] = areaLinks([box], { channel: "rent", propertyType: "any" }, ["imovirtual"]);
+    expect(rent.url).toBe("https://www.imovirtual.com/pt/resultados/arrendar/apartamento/todo-o-pais?geometry=opgkF~%60%7Cv%40%3FozD_%7CB%3F%3FnzD~%7BB%3F");
+    const pts = polyline.decode(new URL(rent.url).searchParams.get("geometry")!);
+    expect(pts).toEqual(box.map(([lon, lat]) => [lat, lon]));
+    const [buy] = areaLinks([box], { channel: "buy", propertyType: "houses" }, ["imovirtual"]);
+    expect(new URL(buy.url).pathname).toBe("/pt/resultados/comprar/moradia/todo-o-pais");
+  });
+
+  test("a big area is simplified to fit the budget", () => {
+    const ring: Position[] = Array.from({ length: 2000 }, (_, i) => {
+      const a = (i / 2000) * 2 * Math.PI;
+      const r = 0.05 * (1 + 0.2 * Math.sin(17 * a));
+      return [-9.14 + r * Math.cos(a), 38.72 + 0.78 * r * Math.sin(a)];
+    });
+    const [link] = areaLinks([[...ring, ring[0]]], { channel: "rent", propertyType: "any" }, ["imovirtual"]);
+    expect(link.url.split("geometry=")[1].length).toBeLessThanOrEqual(1500);
+  });
+});

@@ -134,7 +134,7 @@ cache, then a build:
 ```bash
 cd pipeline   # direnv exec ~/Projects/beveradb uv run hah cloud …
 hah cloud run -- "rm -f /cache/osm/great-britain-latest*.pbf && uv run hah build gb"
-hah cloud build gb --publish --version 2027-01-12   # validates against live first, then uploads and switches
+hah cloud build gb --publish --version 2027-01-12   # validates against live, `hah plausible`, then uploads and switches
 ```
 
 ### Validating a build
@@ -162,6 +162,44 @@ every street with no house numbers, and nothing noticed.
    does (`leaves()`/`rows()` in `app/src/geocode.ts`) and must be there. Add a line when a search
    that should work didn't.
 5. **sizes**: no published file over 500 MB (publish would refuse it after the upload started).
+6. **transit feeds** (since 2026-12-09):
+   - Fails when a feed holding 5% or more of the region's stops has no service on the day.
+   - Fails when under 90% of all feeds' stops are served.
+   - Each feed's connections go into `counts.json` (`transit.feed.<id>`). A feed that carried 2%+
+     of the live version's connections and now carries none fails. One that lost over half warns.
+   - It warns when feeds couldn't be read, or when the day is inside under 90% of the feeds' own
+     dates.
+   - Builds before 2026-12-09 didn't record each feed's stops; they only warn until `transit` is
+     rebuilt.
+7. **shortfalls**: a step that did less than it could. Today that's address rows inside the region
+   that didn't read (no number or street): under 50% fails, under 80% warns.
+8. **replaced**: a region that replaces another (`REPLACES` in its module: Canada for Ontario)
+   must hold at least what the other's last version did, count by count.
+
+### Is the answer believable? (`hah plausible`)
+
+`uv run hah plausible <region>` runs real searches on the build with the app's own engine
+(`engine/scripts/plausible.ts`). `hah publish` runs it after `hah validate` and refuses to publish
+on anything that blocks. It writes `plausible.json` and the sanity sheet `plausible.md` into the
+build, and both are published with it. Read the sheet before calling a region done. It needs Node:
+the cloud image has it, and the engine's packages install on first use.
+
+- **Targets:** the region's 5 biggest towns, from GeoNames (`engine/plausible/towns.json`). A new
+  region whose id isn't a country code or `us-xx` needs a line in `REGION_PLACES`
+  (`engine/plausible/checks.ts`), or it fails with "no towns".
+- **What blocks:** any FAIL, and any WARN nobody accepted. The rules are in `docs/TESTING.md`,
+  "Plausibility".
+- **Accepting a warning:** give a reason. For one publish:
+  `hah publish <id> --accept "measure-varies@Berlin=GISD is one value per municipality"`, or
+  `hah cloud build <id> --publish --accept …`. For good: `pipeline/hah/plausible_accepted.json`,
+  by region. A rule name alone (`measure-varies`) covers every town. Accepted warnings are
+  recorded in `plausible.json`, and the engine-PR run honours them. A FAIL can't be accepted:
+  fix the build.
+- **Skipping it** (`--skip-plausible`) is for an emergency only.
+- **On engine PRs**, CI runs it over every live region. Findings listed in
+  `engine/plausible/baseline.json` are known data problems and don't block; new ones do. After
+  fixing a region, rewrite the baseline:
+  `cd engine && npx tsx scripts/plausible.ts --all --towns 2 --baseline plausible/baseline.json --write-baseline plausible/baseline.json`.
 
 A WARN on a count that rose is expected after a deliberate change (more data, a new index): read
 it, then publish. A FAIL on a drop needs a reason before you publish over it.

@@ -1770,6 +1770,58 @@ zone, another extract), Ceuta and Melilla are not part of it. Kilometres. Built 
 - **Homes:** Fotocasa on the map, to rent and buy (listings 0.13.0), and Fotocasa links that
   carry the drawn area.
 
+## Portugal (`pt`)
+
+The mainland, clipped to a ring of the country plus 25 km (`[-9.86, 36.66, -5.88, 42.46]`;
+`pipeline/hah/regions/pt.py`). Kilometres. Built on `hah cloud` (one small on-demand builder, about
+20 minutes), 2026-12-09. Madeira and the Azores are not in it. Sources and licences:
+`DATA-SOURCES.md`, "Portugal (`pt`)".
+
+- **Zones:** 2,874 parishes (freguesias, BGRI 2021 subsections dissolved by `DTMNFR21`), five
+  indicators: `overall` ("Economic hardship", the site's own index of income, unemployment, degree,
+  lower secondary and overcrowding, equal weights), `income` (median gross income per taxpayer 2024;
+  the municipality's where INE doesn't publish the parish's), `education`, `employment`, `housing`
+  (overcrowding). Tenths among the mainland's parishes, 10 the least hardship. Lisbon has 24
+  parishes and Porto 7: one value each.
+- **Roads, places, walkability:** Geofabrik `europe/portugal` (430 MB), speed profile `pt` (50 in
+  town, 90 outside, 100 on vias reservadas, 120 on motorways; untuned). Admin levels 6, 7 and 8: the
+  municipality (concelho) is shown after a place name. Language `pt`: the number after the street,
+  "R.", "Av.", "Pç.", "Dr." and the like spelled out, "nº", "s/n" and the floor ("2.º Esq.", "r/c")
+  dropped, and articles a register leaves out ("Rua Flores") not counted as missing.
+- **Addresses:** INE's address dataset via OpenAddresses, made readable by
+  `scripts/make_pt_addresses_csv.py` (`pt/ine-addresses.csv.gz`, 40 MB): 2,314,373 doors on the
+  mainland (2,302,138 in the ring after 12,235 held out: postcode areas 3000, central Coimbra, and
+  7100, Estremoz), and OpenStreetMap's 491,224 numbered addresses. A register street and OSM's of the
+  same words without articles and with titles in one form are one row, under OSM's name.
+- **Postcodes:** 142,812 seven-digit codes ("1000-289", before the town) and their 524 four-digit
+  areas, each at the middle of its register addresses.
+- **Timetables:** 22 feeds (CP, Metro de Lisboa, Metro do Porto, STCP, Carris Metropolitana,
+  Fertagus from their publishers; the rest from the Mobility Database's mirror; FlixBus Europe as
+  coaches): 210,463 connections between 07:00 and 09:00 on Tuesday 2026-12-15
+  (`HAH_TRANSIT_DATE` set: four city feeds end on 2026-12-31), 23,918 stops. Modes: bus, "Train,
+  metro & tram" and any public transport; coaches (47) are under the 200 a mode needs.
+- **Basemap:** cut to Portugal's outline, z0–7 context (8 MB) and z8–13 (151 MB).
+- **Homes:** Casa Sapo on the site's map (rent and buy, listings `casasapo`), and Imovirtual links
+  that carry the drawn area.
+
+### Outputs (`pipeline/out/pt`, built 2026-12-09 on `hah cloud`)
+
+- 625 MB in 18,064 files. Zones 7 MB; roads (walk 3.1 M nodes / 7.4 M edges, cycle 2.8 M / 6.2 M,
+  drive 1.0 M / 2.3 M); geocode (34,599 place names; 187,184 named things; 360,214 streets);
+  walkability 9 MB (149,030 POIs); transit as above.
+- Step times on a small builder: zones 3 min (the BGRI dissolve), roads 7 min, geocode 5 min,
+  basemap 28 s, walkability 2 min, transit 23 s.
+- Check: 30 minutes by any public transport from Lisbon's Rossio reaches 56 km² (walking 3.3, a
+  20-minute cycle 29); from Porto's São Bento 49 km²; Braga (city buses) 40 km².
+
+### Search (2026-12-09)
+
+`app/corpus/search/pt.jsonl`, 557 cases: 95% first right (addresses typed 95%, in full 94%, with
+the town 92%; towns 95%, villages 94%, postcodes 100%); floors in `thresholds.json` a few points
+under. The first build scored 88% (addresses 80%); the fixes are in
+`docs/research/2026-12-08-countries/pt-impl.md`. Named searches (`search.data.test.ts`) include
+"Av. da Liberdade, 105, 2.º Esq., 1250-140 Lisboa, Portugal" and "Rua de Santa Catarina 120, Porto".
+
 ## Germany (`de`)
 
 The whole country, clipped to a ring of the country plus 20 km (`[5.47, 46.99, 15.43, 55.35]`;
@@ -1871,3 +1923,57 @@ OpenStreetMap lacks in held-out Delémont (the index has the register's for real
 "Buchs AG", and an address in each of German, French and Italian. Known weak spot: "ETH Zürich"
 puts an office of that name in Glattbrugg first; the main campus ("ETH Zürich, Zentrum") is in
 the first five.
+
+## Hong Kong (`hk`)
+
+The whole territory, clipped to a ring of Hong Kong plus about 3 km (`[113.78, 22.12, 114.47,
+22.61]`; `pipeline/hah/regions/hk.py`); a strip of Shenzhen is inside it, as far as Geofabrik's
+extract reaches. Kilometres. Built on `hah cloud` (spot, small), 2026-12-09. Sources and licences:
+`DATA-SOURCES.md`, "Hong Kong (`hk`)".
+
+- **Zones:** 2,252 small areas: C&SD's 2021 Small Subunit Groups, 72 of them merged by the index
+  and dissolved from their parts. One indicator: `overall`, "Household economic status", the Health
+  Bureau's GHESI 2021 mean household decile ranked into tenths, 10 the most well-off (chip
+  "Economic status"; levels worded as for income). No caution: no protected ingredient. Each zone
+  is named after the nearest OSM neighbourhood, suburb, town or village within 2 km.
+- **Roads, places, walkability:** Geofabrik `asia/china/hong-kong` (38 MB), read with English
+  names (`hah/osm_names.py`); speed profile `hk` (50 unsigned, expressways 80 unless signed;
+  untuned). Admin levels 3 (Hong Kong, home), 5 (Hong Kong Island, Kowloon, New Territories) and 6
+  (the 18 districts, shown after a place name). A street or a name is written with its suburb or
+  new town (`context_kinds`: town and suburb). English addresses: the number before the street.
+- **Addresses:** the Address Lookup Service's buildings (182,274; 2,088 held out: Tseung Kwan O and
+  Tsing Yi); its housing estates, named buildings and villages are named things in search.
+- **Postcodes:** none (Hong Kong has none).
+- **Timetables:** the Hong Kong Community GTFS (MTR, Light Rail, buses, about half the green
+  minibuses, ferries) and the Transport Department's trams and Peak Tram (stops between the first
+  and last timed by distance). The "train" button is "MTR, light rail & tram".
+- **Basemap:** Protomaps to z13, not cut to an outline (Shenzhen shows as context).
+- **Homes:** Centaline on the site's map (rent and buy, listings `centaline`); no links.
+
+### Outputs (`pipeline/out/hk`, built 2026-12-09 on `hah cloud`, run `20261209-184815-c619`)
+
+- Zones 0.9 MB (2,252 small areas, all of GHESI's); roads 11 MB (walk 251,316 nodes / 629,702
+  edges, cycle 94,077 / 168,954, drive 68,261 / 115,526); geocode 63 MB (3,198 place names;
+  75,335 named things, 49,624 of them the register's estates, buildings and villages; 6,513
+  streets; 63,202 OSM addresses and 176,609 register points, 2,088 held out; no postcodes);
+  walkability 0.5 MB; transit 4.3 MB; basemap 11.5 MB (z13).
+- Timetables for Tuesday 2027-01-12 (both feeds run to 2099), 07:00 to 09:00: 256,730
+  connections, 12,782 stops, 19,795 trips: bus 238,860, metro (MTR) 8,683, tram 8,919 (Light Rail
+  4,050 from the community feed, Hong Kong Tramways 4,869 from the Transport Department's), ferry
+  208, Peak Tram 60. No feed at 0. From Central station, 30 minutes reach 7.8 km² on foot, 30.2 by
+  bike, 50.7 by bus, 57.7 by train and 84.6 by any public transport (Sha Tin: 10.8, 48.0, 60.5,
+  35.3, 76.9; `engine/bench/reach-check.ts`).
+- Step times on the builder: zones 2 min (the extract's English names are written first, about a
+  minute), roads 7 s, geocode about 2 min, transit seconds.
+
+### Search (2026-12-09)
+
+`app/corpus/search/hk.jsonl`, 379 cases (300 held-out register addresses in Tseung Kwan O and
+Tsing Yi, 79 GeoNames places: Hong Kong has few of 500 people or more): 93% first right (addresses
+in full 97%, with the town 89%, typed 90%; towns 98%, villages 96%; the same against the published
+data, hk/2026-12-09); floors a few points under.
+Most misses are held-out numbers OpenStreetMap doesn't have (the answer is then the street,
+hundreds of metres away) and village names written differently ("Tsing Fai San Tsuen" against
+OSM's "San Tsuen"). Named searches (`search.data.test.ts`) include estates ("Taikoo Shing", "Mei
+Foo Sun Chuen") and "88 o king road tseung kwan o" (a street word that is also the town's).
+

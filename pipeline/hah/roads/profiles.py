@@ -114,6 +114,12 @@ DRIVE_DEFAULTS_KMH = {
     # Switzerland: motorways 120, motorroads (Autostrassen, mostly trunk) 100, open roads 80,
     # built-up 50 (30 in the many signed zones, tagged)
     "ch": _metric(120, 80, 50, 30) | {"trunk": 90, "primary": 75, "secondary": 65, "tertiary": 55, "unclassified": 50},
+    # Portugal: motorways 120, roads reserved for motor vehicles (vias reservadas) 100, open roads
+    # 90, built-up 50 (OSM wiki "Default speed limits", 2026-12-09)
+    "pt": _metric(120, 90, 50, 40) | {"trunk": 100},
+    # Hong Kong: 50 wherever unsigned (urban and rural alike); expressways are signed 70 to 110
+    # (80 the commonest, so the default); trunk roads 70 or 50 (OSM wiki "Maxspeed", Hong Kong).
+    "hk": _metric(80, 50, 50, 40) | {"trunk": 70, "primary": 50, "secondary": 50, "tertiary": 50, "unclassified": 40},
     # a European country with 130 motorways and 50 in town (France, Belgium 120, Spain 120 …): each
     # gets its own line when it is added, with its own limits
 }
@@ -135,12 +141,14 @@ IMPLIED_KMH = {
            "de:zone20": 20, "de:zone:20": 20, "de:living_street": 7, "de:walk": 7, "walk": 7, "de:bicycle_road": 30},
     "ch": {"ch:urban": 50, "ch:rural": 80, "ch:trunk": 100, "ch:motorway": 120, "ch:zone30": 30, "ch:zone:30": 30,
            "ch:zone20": 20, "ch:zone:20": 20, "ch:living_street": 20},
+    "pt": {"pt:urban": 50, "pt:rural": 90, "pt:trunk": 100, "pt:motorroad": 100, "pt:motorway": 120, "pt:living_street": 20},
     "cz": {"cz:urban": 50, "cz:rural": 90, "cz:trunk": 110, "cz:motorway": 130, "cz:living_street": 20},
     "lu": {"lu:urban": 50, "lu:rural": 90, "lu:motorway": 130},
     "se": {"se:urban": 50, "se:rural": 70, "se:trunk": 90, "se:motorway": 110},
     "be": {"be:urban": 50, "be:rural": 80, "be:motorway": 120, "be:trunk": 120, "be-vlg:urban": 50, "be-vlg:rural": 70, "be-vlg:motorway": 120,
            "be-wal:urban": 50, "be-wal:rural": 90, "be-wal:motorway": 120, "be-bru:urban": 30, "be-bru:rural": 70, "be-bru:motorway": 120,
            "be:zone30": 30, "be:living_street": 20, "be:cyclestreet": 30},
+    "hk": {"hk:urban": 50, "hk:rural": 50, "hk:motorway": 80},
     "fi": {"fi:urban": 50, "fi:rural": 80, "fi:trunk": 100, "fi:motorway": 100},
     "ca": {"ca:urban": 50, "ca:rural": 80, "ca:motorway": 100,
            **{f"ca-{p}:urban": 50 for p in ("on", "qc", "bc", "ab", "mb", "sk", "ns", "nb", "nl", "pe")},

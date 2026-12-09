@@ -230,6 +230,8 @@
     "boligportal",
     "fotocasa",
     "immoscout",
+    "casasapo",
+    "centaline",
     "flatfox"
    ],
    "tag": "types",
@@ -470,6 +472,7 @@
     "boligportal",
     "fotocasa",
     "immoscout",
+    "casasapo",
     "flatfox"
    ],
    "field": "m2",
@@ -545,6 +548,7 @@
     "boligportal",
     "fotocasa",
     "immoscout",
+    "casasapo",
     "flatfox"
    ],
    "field": "m2",

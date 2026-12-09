@@ -77,11 +77,18 @@ test("there is no run button: editing a chip re-runs the search, and 'why' layer
   await page.getByRole("combobox", { name: "Walk: longest journey" }).selectOption("20");
   await page.getByRole("button", { name: "Done" }).click();
   await expect.poll(() => listedSize(page), { timeout: 15_000 }).toBeGreaterThan(before);
+  // "Why these areas?" turns its layers on, each named on the map; closing it puts them away
   await page.getByRole("button", { name: "Why these areas?" }).click();
-  const reach = page.getByRole("checkbox", { name: /How far you can travel/ });
-  await expect(reach).not.toBeChecked();
-  await reach.check();
+  const reach = page.getByRole("checkbox", { name: "Walk · 20 min" });
   await expect(reach).toBeChecked();
+  await expect(page.locator(".why-label", { hasText: "Walk · 20 min" })).toBeVisible();
+  await reach.uncheck();
+  await expect(page.locator(".why-label", { hasText: "Walk · 20 min" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Done" }).click();
+  await page.getByRole("button", { name: "Why these areas?" }).click();
+  await expect(reach).toBeChecked(); // a fresh look every time
+  await page.getByRole("button", { name: "Done" }).click();
+  await expect(page.locator(".why-label")).toHaveCount(0);
 });
 
 test("when nothing matches it says why and one tap loosens a choice", async ({ page }) => {
@@ -187,7 +194,8 @@ test("no commute: the most walkable parts around a place", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Zoopla" })).toHaveAttribute("href", /polyenc=/);
   await page.getByRole("button", { name: "Done" }).click();
   await page.getByRole("button", { name: "Why these areas?" }).click();
-  await expect(page.getByRole("checkbox", { name: "Where you chose to look" })).toBeChecked();
+  await expect(page.getByRole("checkbox", { name: "Within 1 mile of PE1 1QL" })).toBeChecked();
+  await expect(page.locator(".why-label", { hasText: "Within 1 mile of PE1 1QL" })).toBeVisible();
   await expect(page.getByRole("checkbox", { name: /Ruled out/ })).toBeEnabled();
   // the link carries the area and the choice, and reproduces the search
   const url = page.url();

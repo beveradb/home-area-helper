@@ -142,6 +142,22 @@ class Settings:
     immoscout_max_pages: int = 2
     pace_immoscout_s: float = 4.0
     transports_immoscout: tuple[str, ...] = ("direct", "proxyempire")
+    # Casa Sapo (Portugal): its website's drawn-area map, the cell as a polygon (one POST: every advert's
+    # point), then the newest homes' details in batches of casasapo_batch (POST), at most
+    # casasapo_max_batches. Casa Sapo answered 429 to a ninth request in about 90 s (2026-12-09), so the
+    # same strict limits as the sources above
+    budget_casasapo: int = 150
+    casasapo_batch: int = 100
+    casasapo_max_batches: int = 2
+    pace_casasapo_s: float = 4.0
+    transports_casasapo: tuple[str, ...] = ("direct", "proxyempire")
+    # Centaline (Hong Kong, 2026-12-09): its map's search, the cell's box (clipped to the ring here), up to
+    # centaline_page_size homes a page; a busier cell is asked for a second page. The same strict limits
+    budget_centaline: int = 150
+    centaline_page_size: int = 100
+    centaline_max_pages: int = 2
+    pace_centaline_s: float = 4.0
+    transports_centaline: tuple[str, ...] = ("direct", "proxyempire")
     # Flatfox (Switzerland): its public API, the pins in the cell's box (one GET, at most flatfox_max_pins,
     # newest first), then the details of the homes inside in batches of flatfox_batch (GET), at most
     # flatfox_max_batches. Open and keyless, but the same strict limits as the sources above
@@ -441,6 +457,25 @@ REGIONS: dict[str, RegionConfig] = {
         adapters=["immoscout"],
         redfin_market=None,
         currency="EUR",
+    ),
+    # Portugal, the mainland (pipeline/hah/regions/pt.py). Casa Sapo, to rent and to buy: the cell as a
+    # drawn polygon, each home at its advertiser's point (adapters/casasapo.py). Prices in euro.
+    "pt": RegionConfig(
+        id="pt",
+        bbox=(-9.6, 36.9, -6.1, 42.2),
+        adapters=["casasapo"],
+        redfin_market=None,
+        currency="EUR",
+    ),
+    # Hong Kong (the bounds of the ring its data is clipped to: pipeline/hah/regions/hk.py). Centaline, to
+    # rent and for sale: the cell's box, clipped to the ring; each home at its building; prices in Hong Kong
+    # dollars, rents a month; sizes saleable square feet (adapters/centaline.py).
+    "hk": RegionConfig(
+        id="hk",
+        bbox=(113.78, 22.12, 114.47, 22.61),
+        adapters=["centaline"],
+        redfin_market=None,
+        currency="HKD",
     ),
     # Switzerland (the bounds of the ring its data is clipped to: pipeline/hah/regions/ch.py). Flatfox, to
     # rent and the few homes it has for sale: the cell's box, cut to the ring by each home's own point;

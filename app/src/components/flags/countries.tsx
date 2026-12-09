@@ -142,6 +142,19 @@ const czechia = () => (
   </>
 );
 
+/** Hong Kong: a white five-petalled bauhinia on red, each petal curled the same way, with a red star in it. */
+const hongKong = () => (
+  <>
+    <rect width="300" height="200" fill="#DE2910" />
+    {[0, 72, 144, 216, 288].map((a) => (
+      <g key={a} transform={`rotate(${a} 150 100)`}>
+        <path d="M150 100 C128 86 126 52 146 34 C160 22 178 30 172 48 C166 64 150 70 150 100 Z" fill="#fff" />
+        {star(152, 56, 7, 5, "#DE2910")}
+      </g>
+    ))}
+  </>
+);
+
 export const COUNTRY_FLAGS: Record<string, (id: string) => ReactNode> = {
   ie: () => bands(["#169B62", "#fff", "#FF883E"], true),
   fr: () => bands(["#0055A4", "#fff", "#EF4135"], true),
@@ -164,4 +177,5 @@ export const COUNTRY_FLAGS: Record<string, (id: string) => ReactNode> = {
   au: australia,
   nz: newZealand,
   ca: canada,
+  hk: hongKong,
 };

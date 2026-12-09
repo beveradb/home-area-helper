@@ -1,4 +1,4 @@
-"""Manual probe: `python -m hah_listings.cli probe redfin|realtor|rentcast|funda|homesnz|viewau|oikotie|homeq|bienici|sreality|daft|propertypal|boligsiden|boligportal|fotocasa|immoscout|flatfox [--save DIR]`.
+"""Manual probe: `python -m hah_listings.cli probe redfin|realtor|rentcast|funda|homesnz|viewau|oikotie|homeq|bienici|sreality|daft|propertypal|boligsiden|boligportal|fotocasa|immoscout|centaline|casasapo|flatfox [--save DIR]`.
 
 Makes one real request per channel, a pause apart, and stops at the first sign of a block.
 Funda pages: `--pages N` lets it fetch up to N pages per channel (one request each, paced).
@@ -29,13 +29,16 @@ DEFAULT_BBOX = "-79.95,32.75,-79.90,32.80"
 # Each source's home region and a cell in it (Woerden, for Funda; central Wellington, for homes.co.nz;
 # Sydney's inner west, for view.com.au; Töölö in Helsinki, for Oikotie; central Göteborg, for HomeQ;
 # central Lyon, for Bien'ici; central Brno, for Sreality; central Dublin, for Daft; central Belfast, for
-# PropertyPal; inner Copenhagen, for Boligsiden and BoligPortal; central Madrid, for Fotocasa; central Berlin, for ImmoScout24; central Zürich, for Flatfox);
+# PropertyPal; inner Copenhagen, for Boligsiden and BoligPortal; central Madrid, for Fotocasa; central Berlin, for ImmoScout24;
+# central Lisbon, for Casa Sapo; Quarry Bay and Taikoo Shing, for Centaline; central Zürich, for Flatfox);
 # the US sources use the defaults above.
 DEFAULT_REGION = {"funda": "nl", "homesnz": "nz", "viewau": "au", "oikotie": "fi", "homeq": "se", "bienici": "fr", "sreality": "cz",
-                  "daft": "ie", "propertypal": "nir", "boligsiden": "dk", "boligportal": "dk", "fotocasa": "es", "immoscout": "de", "flatfox": "ch"}
+                  "daft": "ie", "propertypal": "nir", "boligsiden": "dk", "boligportal": "dk", "fotocasa": "es", "immoscout": "de",
+                  "centaline": "hk", "casasapo": "pt", "flatfox": "ch"}
 REGION_BBOX = {"nl": "4.85,52.05,4.90,52.10", "nz": "174.75,-41.30,174.80,-41.25", "au": "151.15,-33.90,151.20,-33.85", "fi": "24.90,60.15,24.95,60.20", "se": "11.95,57.70,12.00,57.75", "fr": "4.80,45.75,4.85,45.80", "cz": "16.60,49.15,16.65,49.20",
                "ie": "-6.30,53.30,-6.25,53.35", "nir": "-5.95,54.55,-5.90,54.60", "dk": "12.55,55.65,12.60,55.70",
-               "es": "-3.70,40.40,-3.65,40.45", "de": "13.40,52.50,13.45,52.55", "ch": "8.50,47.35,8.55,47.40"}
+               "es": "-3.70,40.40,-3.65,40.45", "de": "13.40,52.50,13.45,52.55",
+               "pt": "-9.15,38.70,-9.10,38.75", "hk": "114.20,22.25,114.25,22.30", "ch": "8.50,47.35,8.55,47.40"}
 # what a Funda page says it read from the URL: shows whether a parameter took
 CRITERIA = ("offering_type", "page", "price", "bedrooms", "floor_area", "object_type", "availability")
 
@@ -51,7 +54,7 @@ def _parser() -> argparse.ArgumentParser:
     probe.add_argument("--pages", type=int, default=1, help="result pages to fetch at most (funda; each is a request)")
     probe.add_argument(
         "--transport", action="append", metavar="NAME",
-        help="direct, proxyempire or firecrawl (funda, daft, propertypal, boligsiden, boligportal, fotocasa, immoscout, flatfox; repeat for an order). Default: the settings' order"
+        help="direct, proxyempire or firecrawl (funda, daft, propertypal, boligsiden, boligportal, fotocasa, immoscout, centaline, casasapo, flatfox; repeat for an order). Default: the settings' order"
     )
     probe.add_argument("--save", metavar="DIR", help="write each raw response body here")
     probe.add_argument("--pause", type=float, default=5.0, help="seconds between requests")
@@ -219,7 +222,7 @@ async def _paged(adapter, args, channel, ring, bbox, filters, region, extra) -> 
 
 
 async def _whole(adapter, args, channel, ring, bbox, filters, region, extra) -> int:
-    """A source whose lookup takes more than one request (Daft, PropertyPal, Boligsiden, BoligPortal, Fotocasa): its
+    """A source whose lookup takes more than one request (Daft, PropertyPal, Boligsiden, BoligPortal, Fotocasa, Casa Sapo): its
     whole search for the cell, as the service runs it, each answer saved."""
     count = [0]
 

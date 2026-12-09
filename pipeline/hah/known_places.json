@@ -133,6 +133,14 @@
   {"index": "pc", "code": "28013"},
   {"index": "pc", "code": "07001"}
  ],
+ "pt": [
+  {"index": "names", "name": "Lisboa", "kind": "city"},
+  {"index": "names", "name": "Porto", "kind": "city"},
+  {"index": "names", "name": "Coimbra", "kind": "city"},
+  {"index": "names", "name": "Óbidos"},
+  {"index": "pc", "code": "1000-003"},
+  {"index": "pc", "code": "4000-072"}
+ ],
  "us-al": [
   {"index": "names", "name": "Birmingham", "kind": "city"},
   {"index": "names", "name": "Montgomery", "kind": "city"},
@@ -539,5 +547,15 @@
   {"index": "pc", "code": "H2X"},
   {"index": "pc", "code": "V6B"},
   {"index": "find", "name": "CN Tower"}
+ ],
+ "hk": [
+  {"index": "names", "name": "Hong Kong", "kind": "city"},
+  {"index": "names", "name": "Sha Tin", "kind": "town"},
+  {"index": "names", "name": "Mui Wo", "kind": "town"},
+  {"index": "names", "name": "Mong Kok", "kind": "suburb"},
+  {"index": "names", "name": "The Chinese University of Hong Kong", "kind": "university"},
+  {"index": "find", "name": "Taikoo Shing"},
+  {"index": "find", "name": "Mei Foo Sun Chuen"},
+  {"index": "addr", "name": "King's Road", "town": "North Point"}
  ]
 }

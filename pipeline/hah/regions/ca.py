@@ -136,4 +136,7 @@ COUNTRY = Canada(
     basemap_bands=(12, 13),
 )
 REGION = COUNTRY.region
+# Canada replaced Ontario on 2026-12-09: `hah validate` checks it holds at least what Ontario's last
+# version did (validate.check_replaced)
+REPLACES = {"ca-on": "ca-on/2026-12-08b"}
 build_zones, build_roads, build_walkability, build_geocode, build_basemap, build_transit, build_manifest = COUNTRY.steps()

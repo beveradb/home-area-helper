@@ -58,9 +58,12 @@ COUNTRY_REGIONS: dict[str, tuple[str, tuple[float, float, float, float]]] = {
     "isl": ("ISL", (-25.0, 63.0, -13.0, 67.0)),
     "lu": ("LUX", (5.5, 49.3, 6.7, 50.3)),
     "nir": ("GBR", (-8.3, 53.9, -5.3, 55.4)),
+    # the mainland: Madeira and the Azores are outside the home box (not part of the region)
+    "pt": ("PRT", (-9.6, 36.9, -6.1, 42.2)),
     "no": ("NOR", (4.0, 57.5, 31.5, 71.5)),
     "se": ("SWE", (10.0, 55.0, 25.0, 69.5)),
     "nz": ("NZL", (165.0, -48.0, 179.5, -33.5)),
+    "hk": ("HKG", (113.8, 22.1, 114.55, 22.6)),
 }
 TOL_OUTLINE = 0.003  # degrees a region's own outline may stray (about 300 m)
 # coarser where a country's far coast is all islands: Canada's Arctic made its outline 309 kB at

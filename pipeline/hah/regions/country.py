@@ -195,6 +195,15 @@ class Country:
     #: stripes of tile columns west to east, each measured with a pmtiles dry run (Canada as one
     #: region is 1.2 GB at z0-11, 1.1 GB at z12, 2.2 GB at z13). See docs/DATA.md, "basemap/".
     basemap_bands: tuple[int, ...] = ()
+    #: names written in two languages in one tag ("黃竹坑道 Wong Chuk Hang Road", Hong Kong): read
+    #: the extract with English names (``hah/osm_names.py``)
+    english_names: bool = False
+    #: named things beyond OpenStreetMap's, as find rows ``[name, kind, lon, lat, rank, street,
+    #: other names]`` (Hong Kong's housing estates and buildings, from its address register)
+    named: Callable[[], Iterable[list]] | None = None
+    #: the kinds of place written as the town after a street or a name (``find.build_find``):
+    #: city and town unless given (Hong Kong is one city: its suburbs and towns)
+    context_kinds: tuple[str, ...] | None = None
 
     def __post_init__(self) -> None:
         self.clip = Area(self.area) if self.area else None
@@ -229,11 +238,15 @@ class Country:
         if override:
             return Path(override)
         dest = cache_dir() / f"{self.id}/{self.id}-clipped.osm.pbf"
-        if dest.exists() and dest.stat().st_size > 0:
-            return dest  # like every cached source: delete it to rebuild from a fresh extract
-        w, s, e, n = self.bbox
-        ring = (self.clip or Area([[w, s], [e, s], [e, n], [w, n]])).write(cache_dir() / f"{self.id}/{self.id}-area.geojson")
-        return merge_and_clip([fetch(src) for src in self.osm], self.bbox, dest, polygon=ring)
+        if not (dest.exists() and dest.stat().st_size > 0):  # like every cached source: delete it to rebuild from a fresh extract
+            w, s, e, n = self.bbox
+            ring = (self.clip or Area([[w, s], [e, s], [e, n], [w, n]])).write(cache_dir() / f"{self.id}/{self.id}-area.geojson")
+            merge_and_clip([fetch(src) for src in self.osm], self.bbox, dest, polygon=ring)
+        if self.english_names:
+            from ..osm_names import english_extract
+
+            return english_extract(dest, dest.with_name(f"{self.id}-clipped-en.osm.pbf"))
+        return dest
 
     def build_zones(self, out_dir: Path) -> dict:
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -270,15 +283,19 @@ class Country:
         else:
             (out_dir / "geocode" / "pc").mkdir(parents=True, exist_ok=True)
         # HAH_NO_ADDRESS_POINTS=1 builds without the register: what OpenStreetMap alone gives, to compare
+        tally: dict = {}
         if self.address_points is None or os.environ.get("HAH_NO_ADDRESS_POINTS"):
             points, held = [], 0
         else:
-            points, held = address_points.read_points(self.address_points, self.bbox)
+            points, held = address_points.read_points(self.address_points, self.bbox, tally)
             if within is not None:
                 points = [p for p in points if within(p[4], p[5])]
+        named = [] if self.named is None else [r for r in self.named() if within is None or within(r[2], r[3])]
         entries, found = build_find(self.osm_pbf(), out_dir, cache_dir() / "find", admin=admin, points=points, within=within,
-                                    language=self.language)
+                                    language=self.language, named=named, context_kinds=self.context_kinds)
         found["addressPointsHeldOut"] = held
+        if tally:
+            found["addressRows"] = tally  # rows in the box and kept: validate.check_shortfalls
         names = write_gazetteer(entries, out_dir, language=self.language)
         meta = {**pcs, **names, **found, **write_near(entries, out_dir)}
         (out_dir / "geocode" / "geocode-meta.json").write_text(json.dumps(meta, indent=1))

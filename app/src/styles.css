@@ -421,9 +421,11 @@ dialog.sheet.short { max-height: 55dvh; }
 .why-list > li:first-child { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; font-weight: 700; padding-left: calc(22px + 0.6rem); }
 .key { width: 30px; height: 18px; border-radius: 5px; flex: none; }
 .key-answer { background: var(--action); box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--rule); }
-.key-excluded { background: rgba(138, 127, 142, 0.45); }
-.key-reach { border: 2px dashed var(--ink); background: none; }
+.key-excluded { background: repeating-linear-gradient(45deg, #8a7f8e 0 2px, rgba(138, 127, 142, 0.3) 2px 7px); border: 1.5px solid #8a7f8e; }
+/* each way of travelling in its own colour (map/style.ts MODE_COLOURS), as drawn on the map */
+.key-reach { border: 2.5px solid var(--c); background: color-mix(in srgb, var(--c) 18%, #fff); }
 .key-extent { border: 2px dotted var(--ink); background: none; border-radius: 50%; }
+.why-list > li.why-note { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; padding-left: calc(22px + 0.6rem); color: var(--ink-2); }
 .key-region { border: 2px solid rgba(42, 34, 51, 0.6); background: none; border-radius: 3px; }
 .ramp { display: flex; align-items: center; gap: 0.6rem; font-size: var(--t1); color: var(--ink-2); font-weight: 700; }
 .ramp .bar { flex: 1; height: 12px; border-radius: 6px; }
@@ -451,6 +453,15 @@ dialog.sheet.short { max-height: 55dvh; }
 .check-rows .fact .check-mark { color: var(--ink-2); font-weight: 800; }
 .check-invite { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; margin: 0 0.35rem; }
 .why-check { display: flex; flex-direction: column; gap: 0.5rem; align-items: flex-start; margin: 0.9rem 0; }
+/* "Why these areas?": each layer named on its own edge (MapView whyLabel); not pressable */
+.why-label {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 11px 3px 4px; border-radius: 999px; background: #fff;
+  border: 2px solid var(--c); color: var(--ink); font-size: 13px; font-weight: 800; white-space: nowrap; pointer-events: none;
+  box-shadow: 0 1px 4px rgba(42, 34, 51, 0.25);
+}
+.why-label.why-extent { border-style: dashed; padding-left: 11px; }
+.why-dot { width: 22px; height: 22px; border-radius: 50%; background: var(--c); color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+.why-dot svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .area-label {
   border: 0; padding: 4px 10px; min-height: 28px; border-radius: 999px; background: #fff; color: var(--ink);
   box-shadow: 0 1px 4px rgba(42, 34, 51, 0.35);
