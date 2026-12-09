@@ -146,8 +146,11 @@ The UI is "Guided cards" (see `PRODUCT.md`, `DESIGN.md` and
 - **Area names** (`areaNames.ts`) come from `geocode/near/`: the best-ranked place inside the
   area, or the nearest within 3 km, else its position relative to the search's first place.
 - **Map drawing** (`map/MapView.tsx`): the answer is the one strong colour (the action indigo,
-  white edge, names on the larger areas). Reach, ruled-out areas, the extent and whole-map
-  shading are off until asked for in "Why these areas?", which carries its own key.
+  white edge, names on the larger areas). Reach (one shape per place and way of travelling, each
+  in its own colour), ruled-out areas and their labels on each shape's edge are drawn only while
+  "Why these areas?" is open; opening it turns them all on (`store.openSheet`), and the answer
+  goes see-through on top. The extent's outline stays after it closes; whole-map shading is chosen
+  there. Layer names come from `map/whyLayers.ts`, label spots from `map/edgeLabels.ts`.
 
 ### Home filters (`listings/hah_listings/filters.json`)
 
