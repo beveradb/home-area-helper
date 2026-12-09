@@ -117,6 +117,9 @@ DRIVE_DEFAULTS_KMH = {
     # Portugal: motorways 120, roads reserved for motor vehicles (vias reservadas) 100, open roads
     # 90, built-up 50 (OSM wiki "Default speed limits", 2026-12-09)
     "pt": _metric(120, 90, 50, 40) | {"trunk": 100},
+    # Mexico (2026-12-09, session): autopistas 110, two-lane highways 80 to 90, built-up 50, local
+    # streets 30 (Mexico City's rule since 2015; topes slow most others). States set their own limits.
+    "mx": _metric(110, 80, 50, 30) | {"trunk": 90},
     # Hong Kong: 50 wherever unsigned (urban and rural alike); expressways are signed 70 to 110
     # (80 the commonest, so the default); trunk roads 70 or 50 (OSM wiki "Maxspeed", Hong Kong).
     "hk": _metric(80, 50, 50, 40) | {"trunk": 70, "primary": 50, "secondary": 50, "tertiary": 50, "unclassified": 40},
@@ -142,6 +145,7 @@ IMPLIED_KMH = {
     "ch": {"ch:urban": 50, "ch:rural": 80, "ch:trunk": 100, "ch:motorway": 120, "ch:zone30": 30, "ch:zone:30": 30,
            "ch:zone20": 20, "ch:zone:20": 20, "ch:living_street": 20},
     "pt": {"pt:urban": 50, "pt:rural": 90, "pt:trunk": 100, "pt:motorroad": 100, "pt:motorway": 120, "pt:living_street": 20},
+    "mx": {"mx:urban": 50, "mx:rural": 80, "mx:motorway": 110, "mx:trunk": 90, "mx:living_street": 20},
     "cz": {"cz:urban": 50, "cz:rural": 90, "cz:trunk": 110, "cz:motorway": 130, "cz:living_street": 20},
     "lu": {"lu:urban": 50, "lu:rural": 90, "lu:motorway": 130},
     "se": {"se:urban": 50, "se:rural": 70, "se:trunk": 90, "se:motorway": 110},

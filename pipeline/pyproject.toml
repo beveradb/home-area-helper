@@ -17,6 +17,7 @@ dependencies = [
   "duckdb>=2.0.1",
   "holidays>=0.110",
   "boto3>=1.44.20",
+  "xlrd>=2.0",
 ]
 
 [project.scripts]

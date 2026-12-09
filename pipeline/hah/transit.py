@@ -121,6 +121,10 @@ class Feed:
     # changes (Metro de Madrid's last file ended in May 2026; Vigo publishes one rolling week): read
     # on the nearest same weekday inside its dates. Said in the feed's entry in transit-meta.json.
     same_weekday: bool = False
+    # With ``same_weekday``: the dates to read it inside, where its own span misleads. Mexico City's
+    # feed (2026-12-09) has one small 2026 service and twelve, Metro's and RTP's among them, that end
+    # on 2025-12-31: its span holds the service date, but its network doesn't run on it.
+    within: tuple[dt.date, dt.date] | None = None
 
 
 @dataclass
@@ -385,7 +389,7 @@ def build_timetable(feeds: list[Feed], date: dt.date, *, arrive_by: str = "09:00
         read_on = date
         try:
             path = fetch(feed.source)
-            if feed.same_weekday and (r := feed_dates(path, calendar_dates=True)):
+            if feed.same_weekday and (r := feed.within or feed_dates(path, calendar_dates=True)):
                 read_on = same_weekday_inside(date, *r)
                 if read_on != date:
                     log.info("transit feed %s: its dates are %s to %s; read on %s", feed.id, r[0], r[1], read_on)
