@@ -740,6 +740,7 @@ COUNTRIES = {
     "ca": lambda: country_cases("ca", "CA", places=300, show=_spaced(3)),
     "cz": lambda: country_cases("cz", "CZ", show=_spaced(3)),
     "ch": lambda: country_cases("ch", "CH", bbox=[5.9, 45.8, 10.5, 47.85]),
+    "mx": lambda: country_cases("mx", "MX", places=300, bbox=[-118.4, 14.5, -86.7, 32.72]),
     "dk": lambda: country_cases("dk", "DK", bbox=[7.9, 54.5, 15.3, 57.8]),
     "de": lambda: country_cases("de", "DE", bbox=[5.8, 47.2, 15.1, 55.1]),
     "fr": lambda: country_cases("fr", "FR", bbox=[-5.5, 41.11, 9.88, 51.34]),

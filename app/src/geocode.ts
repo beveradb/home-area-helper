@@ -211,9 +211,25 @@ const SPANISH_ABBREVIATIONS: [RegExp, string][] = [
   [/(?<![\p{L}\d])(?:cmno|cno)\.?(?=\s)/giu, "Camino"],
   [/(?<![\p{L}\d])(?:pje|psje)\.?(?=\s)/giu, "Pasaje"],
   [/(?<![\p{L}\d])(?:ronda|rda)\.?(?=\s)/giu, "Ronda"],
+  // Mexico's ("Blvd. Agua Caliente", "Calz. de Tlalpan", "Priv. Valle Dorado", "Cda. Pino", "Prol. Reforma")
+  [/(?<![\p{L}\d])(?:blvd|blvr|bvd|blv)\.?(?=\s)/giu, "Boulevard"],
+  [/(?<![\p{L}\d])calz\.?(?=\s)/giu, "Calzada"],
+  [/(?<![\p{L}\d])priv\.?(?=\s)/giu, "Privada"],
+  [/(?<![\p{L}\d])cda\.?(?=\s)/giu, "Cerrada"],
+  [/(?<![\p{L}\d])prol\.?(?=\s)/giu, "Prolongación"],
+  [/(?<![\p{L}\d])cto\.?(?=\s)/giu, "Circuito"],
+  [/(?<![\p{L}\d])and\.(?=\s)/giu, "Andador"],
+  [/(?<![\p{L}\d])(?:cjón|cjon|callejón)\.?(?=\s)/giu, "Callejón"],
+  [/(?<![\p{L}\d])rtno\.?(?=\s)/giu, "Retorno"],
+  [/(?<![\p{L}\d])c\.\s?p\.?\s*(?=\d{5})/giu, ""], // "C.P. 06600": the postcode
+  [/(?<![\p{L}\d])col\.?\s+(?=\p{L})/giu, ""], // "Col. Roma Norte": the colonia's name alone
   [/(?<![\p{L}\d])pol\.?(?:\s+ind\.?)?(?=\s)/giu, "Polígono"],
 ];
 /** What follows the number in a Spanish address and isn't the street's: floor and door ("3º 2ª", "2º izq.", "bajo B"), staircase, block. */
+/** What follows the number in a Mexican address and isn't the street's: the flat or unit ("Int. 4", "Depto. 302", "Local 5"). */
+const MEXICAN_UNIT = /(?<=\d[a-z]?)(?:\s*,\s*|\s+)(?:int|interior|depto|dpto|departamento|depa|local|loc|piso|edif|edificio|torre)\.?\s*[a-z\d-]{1,6}(?=\s*(?:,|$))/giu;
+const SPANISH_MONTHS = "enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre";
+const SPANISH_DATED_STREET = new RegExp(`^(\\s*(?:\\p{L}[^,\\d]*\\s)?\\d{1,2}(?:\\.?\\s?[ºo°])?\\s+(?:de\\s+)?(?:${SPANISH_MONTHS})(?:\\s+de\\s+\\d{4})?)\\s+(\\d{1,5}[a-z]?)(?![\\p{L}\\d])(.*)$`, "iu");
 const SPANISH_FLAT =
   /(?<=\d[a-z]?)(?:(?:\s*,\s*|\s+)(?:(?:\d{1,2}\s?[ºª°]|\d{1,2}(?:er|r|n|t|o|a)\b|piso\s+\d+|planta\s+\d+|bajo|bj|entresuelo|entlo|ático|atico|principal|pral)\.?(?:\s*(?:[a-z]\b|\d{1,2}\s?[ºª°]?|izq(?:uierda|da)?|dcha|dch|der(?:echa)?|centro|ctro|int(?:erior)?|ext(?:erior)?)\.?)*|(?:esc(?:alera)?|bl(?:oque|q)?|pta|puerta|portal|local|apto|apartamento)\.?\s*[a-z\d]{1,3}))+(?=\s*(?:,|$))/giu;
 
@@ -227,9 +243,16 @@ export function tidySpanish(text: string): string {
   for (const [re, word] of SPANISH_ABBREVIATIONS) t = t.replace(re, word);
   t = t
     .replace(/(?<![\p{L}\d])(?:n\.?\s?º|nº|n°|núm|num|número|numero|no)\.?\s*(?=\d)/giu, "") // "nº 5", "núm. 5"
+    .replace(/(?<![\p{L}\d])#\s*(?=\d)/gu, "") // "#12" (Mexico)
     .replace(/(?<![\p{L}\d])s\s*\/\s*n(?![\p{L}\d])\.?/giu, "") // "s/n": sin número
     .replace(/(?<=[\p{L}.])\s*,\s*(\d{1,4}[a-z]?)(?=\s*(?:,|$|\s+\d{1,2}\s?[ºª°]|\s+(?:bajo|piso|planta|esc|pta|puerta)\b))/iu, " $1"); // "Calle Mayor, 5"
-  t = t.replace(SPANISH_FLAT, "");
+  t = t.replace(SPANISH_FLAT, "").replace(MEXICAN_UNIT, "");
+  // a street named after a date ("Calle 5 de Mayo 12", "16 de Septiembre 45"): its door number is the
+  // last number, put first so that the date stays the street's ("12 Calle 5 de Mayo")
+  t = t
+    .split(",")
+    .map((part) => part.replace(SPANISH_DATED_STREET, (_m, street: string, n: string, rest: string) => `${n} ${street.trim()}${rest}`))
+    .join(",");
   return t
     .replace(/\s*,\s*(?:,\s*)*/g, ", ")
     .replace(/^[,\s]+|[,\s]+$/g, "")
@@ -327,7 +350,7 @@ export const LANGUAGES: Record<string, Language> = {
     streetStart: words("rue avenue boulevard allee chemin impasse place quai cours route passage square voie sentier esplanade promenade faubourg residence lotissement clos ruelle chaussee venelle hameau cite dreve montee traverse domaine cour sente villa steenweg"),
     ordinal: DUTCH_ORDINAL,
   },
-  es: { numberAfter: true, tidy: (t) => tidySpanish(t), placeStart: words("lugar aldea caserio barrio poblado"), nameStop: words("el los las lo del al els les dels sa ses es na en da do das dos y i"), streetStart: words("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa passeig rua kalea glorieta pasaje urbanizacion callejon calleja cuesta carril poligono travessera travessia cami passatge praza estrada etorbidea bidea errepidea lugar barrio aldea caserio poblado partida paraje sector diseminado diseminados") },
+  es: { numberAfter: true, tidy: (t) => tidySpanish(t), placeStart: words("lugar aldea caserio barrio poblado"), nameStop: words("el los las lo del al els les dels sa ses es na en da do das dos y i"), streetStart: words("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa passeig rua kalea glorieta pasaje urbanizacion callejon calleja cuesta carril poligono travessera travessia cami passatge praza estrada etorbidea bidea errepidea lugar barrio aldea caserio poblado partida paraje sector diseminado diseminados privada cerrada boulevard bulevar calzada circuito andador prolongacion retorno periferico eje viaducto diagonal libramiento") },
   it: { numberAfter: true, streetStart: words("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita") },
   // (keep streetStart in step with LANGUAGE_GENERIC["pt"] in pipeline/hah/find.py; "das", "dos" are articles, never the word to look up by)
   pt: {
