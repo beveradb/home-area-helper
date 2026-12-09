@@ -43,8 +43,15 @@ BUILDER_SCRIPT = Path(__file__).resolve().parents[1] / "cloud" / "builder.sh"
 SIZES = {
     "large": ["m8gd.4xlarge", "m7gd.4xlarge", "r8gd.2xlarge", "r7gd.2xlarge", "m6gd.4xlarge"],
     "small": ["m8gd.2xlarge", "m7gd.2xlarge", "r8gd.xlarge", "r7gd.xlarge", "m6gd.2xlarge"],
+    # 128 GB, still 16 vCPU (the on-demand quota): Canada's walkability step was killed at 64 GB
+    "xlarge": ["r8gd.4xlarge", "r7gd.4xlarge", "r6gd.4xlarge"],
 }
 DEFAULT_MAX_HOURS = 6
+QUOTA_CODES = ("VcpuLimitExceeded", "MaxSpotInstanceCountExceeded", "InstanceLimitExceeded")
+
+
+class QuotaFull(Exception):
+    """Every builder type was refused for the account's vCPU quota: other builds hold it."""
 INTERRUPTED = 75  # exit code of a run whose spot builder AWS took back
 
 
@@ -137,7 +144,20 @@ class Cloud:
             best[p["InstanceType"]] = min(best.get(p["InstanceType"], 1e9), float(p["SpotPrice"]))
         return best
 
-    def launch(self, run: str, user_data: str, size: str, spot: bool) -> dict:
+    def launch(self, run: str, user_data: str, size: str, spot: bool, wait_minutes: int = 0) -> dict:
+        """Start a builder, the cheapest type first; when every type is refused only for the account's
+        quota (other builds hold the vCPUs), try again every 5 minutes for up to ``wait_minutes``."""
+        deadline = time.time() + wait_minutes * 60
+        while True:
+            try:
+                return self._launch(run, user_data, size, spot)
+            except QuotaFull as e:
+                if time.time() >= deadline:
+                    raise SystemExit(f"no builder could start: {e}; try later, --on-demand or --size small") from e
+                log.warning("every builder type is over the account's quota (other builds): trying again in 5 minutes")
+                time.sleep(300)
+
+    def _launch(self, run: str, user_data: str, size: str, spot: bool) -> dict:
         types = SIZES[size]
         if spot:
             prices = self.spot_prices(types)
@@ -170,6 +190,9 @@ class Cloud:
                     last = e
                     continue
                 raise
+        code = getattr(last, "response", {}).get("Error", {}).get("Code", "")
+        if code in QUOTA_CODES:
+            raise QuotaFull(code)
         raise SystemExit(f"no builder could start ({last}); try --on-demand or --size small")
 
 
@@ -209,7 +232,7 @@ def start(args: argparse.Namespace, commands: str, _interrupted: int = 0) -> tup
     sha = _pushed_sha(args.ref)
     run = dt.datetime.now(dt.UTC).strftime("%Y%m%d-%H%M%S-") + secrets.token_hex(2)
     ud = user_data(run, cloud, sha, commands, args.max_hours, args.cache or [], not args.no_save, " ".join(args.from_run or []))
-    cloud.launch(run, ud, args.size, spot=not args.on_demand)
+    cloud.launch(run, ud, args.size, spot=not args.on_demand, wait_minutes=getattr(args, "wait", 0))
     print(f"run {run}: {sha[:10]}: {commands}")
     print(f"  logs:   hah cloud logs {run} -f\n  status: hah cloud status {run}\n  stop:   hah cloud stop {run}")
     rc = 0 if args.detach else follow(cloud, run)
@@ -227,10 +250,17 @@ def start(args: argparse.Namespace, commands: str, _interrupted: int = 0) -> tup
     return run, rc
 
 
+def _offline_errors() -> tuple[type[Exception], ...]:
+    from botocore.exceptions import ConnectionClosedError, ConnectTimeoutError, EndpointConnectionError, ReadTimeoutError
+
+    return (EndpointConnectionError, ConnectionClosedError, ConnectTimeoutError, ReadTimeoutError)
+
+
 def follow(cloud: Cloud, run: str, poll: float = 10.0) -> int:
     """Print the run's log as it grows; return its exit code when it ends."""
     import codecs
 
+    OFFLINE = _offline_errors()
     pos = 0
     text = codecs.getincrementaldecoder("utf-8")(errors="replace")  # a chunk may end mid-character
     missing_since = time.time()
@@ -244,18 +274,25 @@ def follow(cloud: Cloud, run: str, poll: float = 10.0) -> int:
             sys.stdout.flush()
 
     while True:
-        show()
-        st = cloud.status(run)
+        try:
+            show()
+            st = cloud.status(run)
+            alive = bool(cloud.instances(run))
+        except OFFLINE as e:  # this machine lost its connection (a laptop on the move): the run goes on
+            log.warning("lost the connection (%s); the run goes on: trying again in a minute", type(e).__name__)
+            time.sleep(60)
+            missing_since = time.time()
+            continue
         if st and st["phase"] in ("done", "failed"):
             time.sleep(5)  # the builder's last copy of the log lands just after its status
             show()
             print(f"\nrun {run} {st['phase']} (exit {st['exit']})")
             return int(st["exit"] if st["exit"] is not None else 1)
-        if not cloud.instances(run) and time.time() - missing_since > 60:
+        if not alive and time.time() - missing_since > 60:
             reason = cloud.end_reason(run)
             print(f"\nrun {run}: the builder is gone without a final status ({reason or 'unknown'}). Last status: {st}")
             return INTERRUPTED if reason == "interrupted" else 1
-        if cloud.instances(run):
+        if alive:
             missing_since = time.time()
         time.sleep(poll)
 
@@ -268,7 +305,7 @@ def build_by_step(args: argparse.Namespace) -> tuple[str, int]:
     region = shlex.quote(args.region)
     done: list[str] = list(args.from_run or [])
     run, rc = "", 0
-    for step in STEPS:
+    for step in (args.steps or STEPS):
         args.from_run = list(done)
         run, rc = start(args, f"uv run hah build {region} --only {step}")
         if rc:
@@ -285,6 +322,7 @@ def cmd_build(args: argparse.Namespace) -> None:
     if args.step_by_step:
         if args.detach:
             raise SystemExit("--step-by-step follows each step: it can't --detach")
+        args.wait = args.wait or 120  # a step waits for a free builder rather than end the build
         run, rc = build_by_step(args)
         if rc:
             raise SystemExit(rc)
@@ -389,8 +427,28 @@ def cmd_cache(args: argparse.Namespace) -> None:
         cmd = ["aws", "s3", "sync", str(cache_dir()), dest, "--exclude", ".DS_Store", "--exclude", "*/.DS_Store",
                "--exclude", ".publish.lock/*", "--exclude", ".secrets/*", "--exclude", "*tmp*", "--exclude", "osm-dev/*", "--no-progress"]
         log.info("%s", " ".join(cmd))
-        subprocess.run(cmd, env=_aws_env(args.max_bandwidth), check=True)
-        return
+        if not args.until_done:
+            subprocess.run(cmd, env=_aws_env(args.max_bandwidth), check=True)
+            return
+        # a laptop on the move: wait for the network, sync (only what S3 lacks), and again until a
+        # pass ends with nothing failed. Each pass's output: ~/.cache/hah-cloud/cache-push.log
+        logf = Path.home() / ".cache" / "hah-cloud" / "cache-push.log"
+        logf.parent.mkdir(parents=True, exist_ok=True)
+        n = 0
+        while True:
+            while subprocess.run(["curl", "-s", "-o", "/dev/null", "--max-time", "10", "https://s3.us-east-1.amazonaws.com"]).returncode:
+                time.sleep(30)
+            n += 1
+            with open(logf, "a") as out:
+                out.write(f"\n== pass {n} {dt.datetime.now().isoformat(timespec='seconds')}\n")
+                out.flush()
+                r = subprocess.run(cmd, env=_aws_env(args.max_bandwidth), stdout=out, stderr=subprocess.STDOUT)
+            failed = logf.read_text(errors="replace").split(f"== pass {n} ")[-1].count("upload failed")
+            log.info("pass %d: exit %d, %d failed", n, r.returncode, failed)
+            if r.returncode == 0 and failed == 0:
+                log.info("the cache is all in S3")
+                return
+            time.sleep(60)
     for p in args.paths or []:
         local = cache_dir() / p
         if args.action == "push" and not local.exists():
@@ -449,7 +507,7 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
 
     def launch_opts(p: argparse.ArgumentParser) -> None:
         p.add_argument("--ref", default="HEAD", help="commit or branch to build (must be pushed); default HEAD")
-        p.add_argument("--size", choices=sorted(SIZES), default="large", help="large: 16 vCPU 64 GB; small: 8 vCPU 32 GB")
+        p.add_argument("--size", choices=sorted(SIZES), default="large", help="large: 16 vCPU 64 GB; small: 8 vCPU 32 GB; xlarge: 16 vCPU 128 GB")
         p.add_argument("--on-demand", action="store_true", help="not spot (dearer; can't be interrupted)")
         p.add_argument("--max-hours", type=int, default=DEFAULT_MAX_HOURS, help="the builder powers off after this")
         p.add_argument("--cache", nargs="+", metavar="PREFIX",
@@ -458,6 +516,8 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
         p.add_argument("--from", dest="from_run", metavar="RUN", nargs="+",
                        help="start from these runs' saved builds (pipeline/out), in order: add the next steps of a long build")
         p.add_argument("--detach", action="store_true", help="start it and return")
+        p.add_argument("--wait", type=int, default=0, metavar="MINUTES",
+                       help="if other builds hold the account's vCPU quota, keep trying this long (--step-by-step: 120)")
         p.add_argument("--no-retry", action="store_true",
                        help="if AWS takes a spot builder back, don't start again on demand")
 
@@ -467,6 +527,8 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
     b.add_argument("--version", help="data version for the publish (default: the manifest's)")
     b.add_argument("--step-by-step", action="store_true",
                    help="one build step a run, each saved: for long builds on spot (an interruption loses a step)")
+    b.add_argument("--steps", nargs="+", metavar="STEP",
+                   help="with --step-by-step: only these steps, in order (to carry on: --from the runs of the ones done)")
     b.add_argument("--corpus", action="store_true",
                    help="also make the search corpus (app/corpus/search/<region>.jsonl); `hah cloud fetch` brings it back")
     launch_opts(b)
@@ -500,6 +562,8 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
     ca.add_argument("action", choices=["ls", "push", "pull"])
     ca.add_argument("paths", nargs="*", help="paths relative to the cache folder")
     ca.add_argument("--all", action="store_true", help="push: this machine's whole cache (what S3 lacks)")
+    ca.add_argument("--until-done", action="store_true",
+                    help="with --all: wait out disconnections and sync again until a pass is clean (log: ~/.cache/hah-cloud/)")
     ca.add_argument("--max-bandwidth", help='cap the transfer, e.g. "4MB/s" (a home upload is about 7 MB/s)')
     ca.set_defaults(func=cmd_cache)
 
