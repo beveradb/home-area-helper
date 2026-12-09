@@ -24,7 +24,9 @@ Sources and why: ``docs/DATA-SOURCES.md`` ("Germany") and the research,
   (North Rhine-Westphalia, Hesse and Bavaria publish no postcodes with their coordinates).
 - Timetables: gtfs.de's free national feed (every operator in DELFI's national timetable, CC BY
   4.0; no shapes; valid about a month from each daily rebuild), and FlixBus's European feed as
-  coaches.
+  coaches. **Set ``HAH_TRANSIT_DATE`` when building transit in December:** the step's own choice
+  skips the weeks around Christmas and New Year, which leaves no Tuesday inside the feed's month,
+  and it then picks one after the feed ends (0 connections; 2026-12-09). Built for 2026-12-15.
 - Homes: ImmoScout24, on the map and in links that carry the drawn area (``PORTALS`` below).
 """
 

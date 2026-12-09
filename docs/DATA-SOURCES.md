@@ -3613,7 +3613,10 @@ Land's file carries postcodes, else GeoNames' `DE.zip` (CC BY 4.0, "a link to ww
 **Timetables:** gtfs.de's free "Germany Full" feed (`download.gtfs.de/germany/free/latest.zip`,
 370 MB; from DELFI e.V.'s national NeTEx; CC BY 4.0 per gtfs.de/en/feeds/de_full/; no shapes;
 each daily rebuild covers the next 30 days, so rebuild transit within a month of publishing), and
-FlixBus's European feed as coaches. DELFI's own GTFS needs a login: not used.
+FlixBus's European feed as coaches. The step's own choice of day skips the weeks around Christmas and New
+Year, so in December no Tuesday falls inside the feed's 30 days and it picked 2027-01-12, after the
+feed ends (0 connections): build with `HAH_TRANSIT_DATE=2026-12-15` (1,780,186 connections: bus
+1,517,923, rail 65,819, tram 146,840, metro 48,930, ferry 281; FlixBus 99, under the 200 a mode needs). DELFI's own GTFS needs a login: not used.
 
 **Roads:** Geofabrik's Germany extract; profile `de`: 50 in town, 100 outside, motorways 130 (no
 general limit: 130, the advisory speed, also for `maxspeed=none`); `DE:urban`, `DE:rural`,
