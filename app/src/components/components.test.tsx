@@ -704,7 +704,8 @@ describe("Where are you looking?", () => {
     render(<StepFlow manifest={null} />);
     expect(screen.getByRole("heading", { name: "Where are you looking?" })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Step 1 of 4" })).toBeInTheDocument();
-    const rows = screen.getAllByRole("button");
+    // the country rows (the likeliest region's example sits below them)
+    const rows = screen.getAllByRole("button").filter((b) => b.classList.contains("option"));
     expect(rows.map((r) => r.textContent)).toEqual(["Great BritainEngland, Scotland and Wales", "United StatesMaps of 2 states"]);
     expect(rows.every((r) => !r.hasAttribute("aria-pressed") && !r.hasAttribute("aria-current"))).toBe(true); // rows have no chosen state
     expect(screen.queryByRole("button", { name: /Yes, one place/ })).not.toBeInTheDocument(); // one question at a time
@@ -716,7 +717,7 @@ describe("Where are you looking?", () => {
     expect(chooseRegion).not.toHaveBeenCalled();
     expect(useApp.getState().regionLevel).toBe("us");
     expect(screen.getByRole("heading", { name: "Where in the United States?" })).toBeInTheDocument();
-    expect(screen.getAllByRole("button").map((r) => r.textContent)).toEqual(["All countries", "South Carolina", "Texas"]);
+    expect(screen.getAllByRole("button").filter((b) => !b.classList.contains("example")).map((r) => r.textContent)).toEqual(["All countries", "South Carolina", "Texas"]);
     expect(screen.getByRole("button", { name: "South Carolina" })).toHaveFocus();
     // and back, to the country it came from
     screen.getByRole("button", { name: "All countries" }).focus();

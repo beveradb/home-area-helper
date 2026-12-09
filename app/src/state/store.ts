@@ -6,7 +6,6 @@ import { geocoderFor, type Geocoder } from "../geocode";
 import { DATA_URL, DEFAULT_REGION } from "../config";
 import { decideRegion, loadIndex, startLevel, loadManifest, pathFor, type RegionEntry, regionFromPath, rememberedRegion, rememberRegion, rememberRegionIfUnset } from "../data/region";
 import { engineWorker } from "../worker/client";
-import { introSeen, markIntroSeen } from "../intro";
 import { parseLegacyHash } from "./legacy";
 import { deleteSaved, loadSaved, type SavedSearch, saveSearch } from "./saved";
 import { type AnySearch, type AreaDraft, DEFAULT_PREFS, MILE_M, newTarget, noFilters, normaliseSearch, type SearchState, type TargetDraft } from "./types";
@@ -94,8 +93,6 @@ export interface AppState {
   view: View;
   /** the three first-visit questions; inactive once answered or when a search was loaded */
   wizard: Wizard;
-  /** a first visit: the first screen also says what the site is, until an answer has been seen */
-  intro: boolean;
   sheet: Sheet | null;
   /** selected area (index into the result) and where it was chosen, so the other side follows */
   selectedArea: { index: number; from: "map" | "list" } | null;
@@ -337,7 +334,6 @@ export const useApp = create<AppState>((set, get) => {
     resultFor: null,
     view: "search",
     wizard: { active: true, step: 1, kind: null },
-    intro: !introSeen(),
     sheet: null,
     selectedArea: null,
     areaNames: {},
@@ -546,8 +542,7 @@ export const useApp = create<AppState>((set, get) => {
     },
     wizardGo: (step) => set({ wizard: { ...get().wizard, step } }),
     finishWizard: () => {
-      markIntroSeen();
-      set({ wizard: { ...get().wizard, active: false }, view: "areas", intro: false });
+      set({ wizard: { ...get().wizard, active: false }, view: "areas" });
     },
     async loadExample() {
       const m = get().manifest;
@@ -648,9 +643,7 @@ export const useApp = create<AppState>((set, get) => {
         wizard: { active: false, step: 1, kind: kindOf(loaded) },
         view: "areas",
         sheet: null,
-        intro: false,
       });
-      markIntroSeen();
       const undo = prior
         ? () => {
             runSeq++;

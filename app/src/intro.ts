@@ -1,7 +1,8 @@
 /**
- * What a first-time visitor is told the site is, who it's for and what's coming (Andrew,
- * 2026-12-06: "it's not obvious what purpose the site serves, who it serves, why people might
- * want to try using it"). One place for the words, so the first screen and "How this works"
+ * What the site is, who it's for and what's coming (Andrew, 2026-12-06: "it's not obvious what
+ * purpose the site serves, who it serves, why people might want to try using it"). Shown on the
+ * first screen every time, to everyone (Andrew, 2026-12-09: it is the site's home screen, a
+ * returning visitor may need it again, and a demo shouldn't need a reset first). One place for the words, so the first screen and "How this works"
  * stay in step, and a feature that ships moves out of COMING_SOON in one edit.
  *
  * These words are read before a region is chosen, so they avoid anything spelt differently in
@@ -43,23 +44,3 @@ export const COMING_SOON: string[] = [
   "more countries, with Germany, France, Italy, Spain, Sweden and Norway next",
   "a city finder, for when you don’t yet know which city",
 ];
-
-/** localStorage key: set once someone has seen an answer, so the pitch isn't repeated to them. */
-export const INTRO_SEEN_KEY = "homearea.introSeen";
-
-/** localStorage can throw (blocked storage): then the pitch simply shows again next visit. */
-export function introSeen(): boolean {
-  try {
-    return localStorage.getItem(INTRO_SEEN_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-export function markIntroSeen(): void {
-  try {
-    localStorage.setItem(INTRO_SEEN_KEY, "1");
-  } catch {
-    /* best-effort */
-  }
-}
