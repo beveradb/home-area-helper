@@ -3817,7 +3817,9 @@ Gebäudeadressen`, one CSV, 143 MB zipped, updated daily; ©swisstopo, free geod
 only: projected to WGS84 with pyproj on the builder (`make_addresses` in `regions/ch.py`). Real
 addresses with a door number are kept (planned ones and the register's own sub-numbers such as
 "31.1" are not); a street with two names ("Bahnhofstrasse/Rue de la Gare", Biel/Bienne) is filed
-under each. ADDRESS_COUNT_PLACEHOLDER Held out for the search corpus, one commune per language: Langnau im Emmental
+under each. 3,310,801 rows on 2026-12-09; 2,466,671 points kept (the
+official addresses with a door number, almost exactly: the non-official ones are mostly second
+buildings numbered "31.1"); 10,866 held out. Held out for the search corpus, one commune per language: Langnau im Emmental
 (902), Delémont (6711), Biasca (5281).
 
 **Postcodes:** four digits before the town ("8001 Zürich"), each at the middle of its addresses;
@@ -3834,7 +3836,9 @@ SBB, BLS, PostBus, the city networks, boats, cable cars), free and without regis
 (opentransportdata.swiss/en/terms-of-use): "Users are not required to register or pay in order
 to obtain and use the file-based data", may be processed and published, cite
 opentransportdata.swiss. **The dataset is per timetable year**: `timetable-2027-gtfs2020` (from
-13 December 2026) is read from this build; change `GTFS_YEAR` each December. TRANSIT_PLACEHOLDER
+13 December 2026) is read from this build; change `GTFS_YEAR` each December. Built for Tuesday 2027-01-12 (the step's own choice; the
+2027 file covers it): 371,913 connections in the morning window (bus 314,456, tram 29,358, rail
+18,421, cable cars and funiculars 8,035, metro 1,499, boats 135); no feed at zero.
 FlixBus's European feed as coaches.
 
 **Roads:** Geofabrik's Switzerland extract; profile `ch`: 50 in town, 80 outside, motorways 120

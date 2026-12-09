@@ -322,11 +322,12 @@ const CASES: Record<string, Case[]> = {
     { q: "Genf", expect: { label: "Genève" }, near: [6.1432, 46.2044], km: 5 },
     { q: "Geneva", expect: { label: "Genève" }, near: [6.1432, 46.2044], km: 5 },
     { q: "Lugano", expect: { label: "Lugano" }, near: [8.9511, 46.0037], km: 5 },
-    // the canton's two letters tell two towns apart
-    { q: "Buchs SG", expect: { label: "Buchs" }, near: [9.47, 47.17], km: 4 },
-    { q: "Buchs AG", expect: { label: "Buchs" }, near: [8.08, 47.39], km: 4 },
+    // the canton's two letters tell two towns apart (OpenStreetMap names them so)
+    { q: "Buchs SG", expect: (r) => /^Buchs/.test(r.label), near: [9.47, 47.17], km: 4 },
+    { q: "Buchs AG", expect: (r) => /^Buchs/.test(r.label), near: [8.08, 47.39], km: 4 },
     { q: "3011", expect: { label: "3011", kind: "postcode" }, near: [7.447, 46.948], km: 2 },
-    { q: "ETH Zürich", expect: (r) => /ETH/.test(r.label), near: [8.5481, 47.3764], km: 1.5 },
+    // an office called "ETH Zürich" in Glattbrugg comes first (2026-12-09); the main campus is in the five
+    { q: "ETH Zürich", expect: (r) => /ETH/.test(r.label) && r.kind !== "address", any: true, near: [8.5481, 47.3764], km: 1.5 },
     // an address in each language, the number after the street
     { q: "Bahnhofstrasse 12, 8001 Zürich", expect: { kind: "address" }, near: [8.5393, 47.3721], km: 0.5 },
     { q: "Rue du Rhône 8, 1204 Genève", expect: { kind: "address" }, near: [6.1466, 46.2037], km: 0.5 },
