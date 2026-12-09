@@ -7,6 +7,8 @@
 export type Px = [number, number];
 /** pixels between the points tried along a side */
 const STEP = 16;
+/** a part of a shape at least this share of its biggest part's size can carry the label */
+const BIG_PART = 0.3;
 
 export interface EdgeShape {
   id: string;
@@ -74,9 +76,19 @@ export function placeEdgeLabels(shapes: EdgeShape[], o: PlaceOptions): Record<st
       if (av && p[0] > av.x0 - box.w / 2 && p[0] < av.x1 + box.w / 2 && p[1] > av.y0 - box.h / 2 && p[1] < av.y1 + box.h / 2) return;
       inView.push({ p, score: (p[0] - cx) * dx + (p[1] - cy) * dy });
     };
+    // the shape's big parts only: a reach is often one large area and many small islands
+    // (the streets round each far-off station), and a label on an island explains little
+    const size = (ring: Px[]) => {
+      let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
+      for (const [x, y] of ring) [x0, y0, x1, y1] = [Math.min(x0, x), Math.min(y0, y), Math.max(x1, x), Math.max(y1, y)];
+      return Math.hypot(x1 - x0, y1 - y0);
+    };
+    const sizes = s.rings.map(size);
+    const biggest = Math.max(0, ...sizes);
+    const rings = s.rings.filter((_, i) => sizes[i] >= biggest * BIG_PART);
     // along each side, not just at corners, and only the part of it on screen: a long straight
     // side (a box, or any side when zoomed in) can cross the screen with both ends off it
-    for (const ring of s.rings)
+    for (const ring of rings)
       for (let i = 1; i < ring.length; i++) {
         const [a, b] = [ring[i - 1], ring[i]];
         const part = clip(a, b, mx, my, o.width - mx, o.height - my);
