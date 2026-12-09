@@ -172,16 +172,17 @@ export function MapView() {
       // ruled out: grey hatching, so it reads as "not here" over any colour beneath
       if (!map.hasImage("ruled-out")) map.addImage("ruled-out", hatch());
       map.addLayer({ id: "excluded-fill", type: "fill", source: "excluded", paint: { "fill-pattern": "ruled-out" } }, firstLabel);
-      map.addLayer({ id: "excluded-line", type: "line", source: "excluded", paint: { "line-color": RULED_OUT, "line-width": 1.5 } }, firstLabel);
       // how far each way of travelling reaches: its own colour, a pale fill and a solid edge
       map.addLayer({ id: "modes-fill", type: "fill", source: "modes", paint: { "fill-color": ["get", "c"], "fill-opacity": 0.16 } }, firstLabel);
-      map.addLayer({ id: "modes-line", type: "line", source: "modes", layout: { "line-join": "round" }, paint: { "line-color": ["get", "c"], "line-width": 2.5, "line-opacity": 0.9 } }, firstLabel);
       // the answer: one solid colour with a white edge, stronger when selected
       map.addLayer(
         { id: "result-fill", type: "fill", source: "result", paint: { "fill-color": ACTION, "fill-opacity": ["case", ["==", ["get", "sel"], 1], 0.95, 0.85], "fill-opacity-transition": { duration: ms(350) } } },
         firstLabel,
       );
       map.addLayer({ id: "result-edge", type: "line", source: "result", paint: { "line-color": "#FFFFFF", "line-width": ["case", ["==", ["get", "sel"], 1], 4, 2.5] } }, firstLabel);
+      // the why layers' edges go over the see-through answer, so each keeps its own colour
+      map.addLayer({ id: "excluded-line", type: "line", source: "excluded", paint: { "line-color": RULED_OUT, "line-width": 1.5 } }, firstLabel);
+      map.addLayer({ id: "modes-line", type: "line", source: "modes", layout: { "line-join": "round" }, paint: { "line-color": ["get", "c"], "line-width": 2.5, "line-opacity": 0.9 } }, firstLabel);
       map.on("mouseenter", "result-fill", () => (map.getCanvas().style.cursor = "pointer"));
       map.on("mouseleave", "result-fill", () => (map.getCanvas().style.cursor = ""));
       setReady(true);

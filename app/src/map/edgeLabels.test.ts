@@ -58,3 +58,10 @@ describe("labels when zoomed in or partly covered", () => {
     expect(spots.a![1]).toBeGreaterThan(400);
   });
 });
+
+test("a label goes on a shape's big part, not on a small island further out", () => {
+  const island = square(880, 380, 900, 400); // far right, tiny
+  const main = square(300, 200, 700, 600);
+  const spots = placeEdgeLabels([{ id: "x", rings: [main] }, { id: "a", rings: [main, island] }], { width: 1000, height: 800 });
+  expect(spots.a![0]).toBeLessThanOrEqual(700); // pulled right, but onto the big part's edge
+});
