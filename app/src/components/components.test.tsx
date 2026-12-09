@@ -1,7 +1,7 @@
 import type { AreaInfo, QueryResult, RegionManifest } from "@homearea/engine";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, onTestFinished, test, vi } from "vitest";
 
 vi.mock("../worker/client", () => ({ engineWorker: () => ({ init: vi.fn(), run: vi.fn(), areaWalkability: vi.fn() }) }));
 
@@ -288,6 +288,10 @@ describe("changing your mind", () => {
     const u = userEvent.setup();
     useApp.getState().updateTarget("t1", { at: [-0.25, 52.57], label: "Station" });
     useApp.setState({ view: "saved", wizard: { active: false, step: 1, kind: "one" }, saved: saveSearch("Work", { targets: [newTarget({ id: "w", label: "Office", at: [-0.24, 52.58] })], combine: "all", filters: noFilters(), area: null, prefs: { channel: "rent", propertyType: "any" } }, "gb") });
+    // the engine isn't here: opening the search mustn't try to run it
+    const run = useApp.getState().run;
+    useApp.setState({ run: async () => {} });
+    onTestFinished(() => useApp.setState({ run }));
     render(<SavedView />);
     await u.click(screen.getByRole("button", { name: /^Work/ }));
     expect(useApp.getState().search.targets[0].label).toBe("Office");
