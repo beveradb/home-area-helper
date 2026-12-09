@@ -3794,8 +3794,10 @@ left out its Canaries the same way.
 **The measure: our own index per parish (freguesia), because no current published one exists.**
 Re-checked on 2026-12-09 under the published-index rule: the only small-area index is EDI-PT, the
 Portuguese European Deprivation Index (Ribeiro et al.; figshare article 7188554, `EDI_2011.xlsx`,
-no licence stated), built from the **2011** census on 18,084 census block groups and published as
-quintiles: fifteen years and a parish reform old, so not shown (as Spain's IP2011). INE publishes
+no licence stated), built from the **2011** census (described on 18,084 census block groups; the
+public file has a score and quintile for each of 3,082 parishes on their 2020 codes): fifteen years
+old, so not shown, as Spain's IP2011 (the owner may decide otherwise). It agrees only loosely with
+ours: Spearman 0.33 over 2,872 parishes (overcrowding alone 0.44, unemployment 0.32, income 0.05). INE publishes
 no index. Ours is made from INE's keyless indicator service (`pindica.jsp`; CC BY 4.0 per INE's
 terms page and each indicator's dados.gov.pt entry): unemployment (`0012328`), share with a degree
 (`0012316`), share who finished lower secondary (`0012315`), overcrowded households over households

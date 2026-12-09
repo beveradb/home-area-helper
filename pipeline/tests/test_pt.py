@@ -187,6 +187,8 @@ def test_street_names_from_the_register():
     assert s("R S MARIA") == "Rua Santa Maria" and s("LG S CRUZ") == "Largo Santa Cruz" and s("R S TOMA") == "Rua São Toma"
     assert s("R BRIG CORREIA CARDOSO") == "Rua Brigadeiro Correia Cardoso"
     assert converter.title_pt("VILA NOVA DE GAIA") == "Vila Nova de Gaia"
+    assert [converter.city_name(c) for c in ("FORNOS VFR", "VEIROS ETZ", "FIGUEIRA DA FOZ", "LISBOA", "PONTE DE SOR")] == \
+        ["Fornos", "Veiros", "Figueira da Foz", "Lisboa", "Ponte de Sor"]
     assert [converter.number_of(x) for x in ("20", "1a", "", "SN", " 2 C")] == ["20", "1A", "", "", "2C"]
 
 

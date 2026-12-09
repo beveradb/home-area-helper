@@ -20,7 +20,8 @@ their articles and titles) and shows OpenStreetMap's spelling. Run from pipeline
 
     uv run python scripts/make_pt_addresses_csv.py      # -> cache/pt/ine-addresses.csv.gz
 
-Columns: ``street``, ``number``, ``city`` (the postal locality, title case), ``postcode``
+Columns: ``street``, ``number``, ``city`` (the postal locality, title case, without the postal
+service's three-letter municipality code: "FORNOS VFR" is "Fornos"), ``postcode``
 ("1000-289"), ``lon``, ``lat`` (WGS84), ``cp4`` (the postcode's first four digits: what the region
 holds out by).
 """
@@ -97,6 +98,20 @@ def title_pt(text: str) -> str:
     return " ".join(_word(w, i == 0) for i, w in enumerate(text.split()))
 
 
+#: the postal service tells localities of one name apart by their municipality's three-letter code
+#: ("FORNOS VFR", "VEIROS ETZ", "RORIZ BCL"), which nobody writes: dropped, unless it is a word
+REAL_WORDS = frozenset({"FOZ", "SAL", "REI", "SOR", "VER", "SUL", "SOL", "MAR", "AVE", "LUZ", "PAZ", "RIO", "MAU", "BOM", "SÉ",
+                        "CAL", "LIS", "MEL", "OLA", "UVA", "ALI"})
+
+
+def city_name(city: str) -> str:
+    """ "FORNOS VFR" -> "Fornos", "FIGUEIRA DA FOZ" -> "Figueira da Foz", "LISBOA" -> "Lisboa"."""
+    words = city.split()
+    if len(words) > 1 and len(words[-1]) == 3 and words[-1].isascii() and words[-1].isalpha() and words[-1].upper() not in REAL_WORDS:
+        words = words[:-1]
+    return title_pt(" ".join(words))
+
+
 def street_name(street: str) -> str:
     """The street as people write it: "R FLORES" -> "Rua Flores", "AV VISC DE VALMOR" -> "Avenida
     Visconde de Valmor", "R S PEDRO" -> "Rua São Pedro", "BR S JOÃO DO DESERTO" -> "Bairro São João do
@@ -164,7 +179,7 @@ def convert(lines, out, stats: Counter) -> None:
         stats[f"kind:{street.split()[0]}"] += 1
         code = (p.get("postcode") or "").strip()
         stats["written"] += 1
-        out.writerow([name, number, title_pt(city), code, f"{lon:.6f}", f"{lat:.6f}", code[:4] if code[:4].isdigit() else ""])
+        out.writerow([name, number, city_name(city), code, f"{lon:.6f}", f"{lat:.6f}", code[:4] if code[:4].isdigit() else ""])
 
 
 def main() -> None:

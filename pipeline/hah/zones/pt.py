@@ -5,8 +5,9 @@
 **No published index to use.** Andrew's rule (2026-12-08) is to use a public deprivation index
 wherever one exists. Portugal's only small-area one is the Portuguese version of the European
 Deprivation Index (EDI-PT, Ribeiro et al., figshare 7188554): built from the **2011** census on the
-2011 census sections (18,084), and published as quintiles only. Fifteen years and a parish reform
-old (2013), it is too old to show, as Spain's 2011 index was (``zones/es.py``). INE publishes no
+2011 census sections (18,084); the public file has a score per parish on 2020 codes. Fifteen years
+old, it is too old to show, as Spain's 2011 index was (``zones/es.py``); it agrees loosely with ours
+(Spearman 0.33 over 2,872 parishes, 2026-12-09). INE publishes no
 index of its own. So this is our index, made the way ``es.py`` and ``acs.py`` make theirs
 (``index.combine``): never call it INE's.
 
