@@ -1868,7 +1868,8 @@ extract reaches. Kilometres. Built on `hah cloud` (spot, small), 2026-12-09. Sou
 
 `app/corpus/search/hk.jsonl`, 379 cases (300 held-out register addresses in Tseung Kwan O and
 Tsing Yi, 79 GeoNames places: Hong Kong has few of 500 people or more): 93% first right (addresses
-in full 97%, with the town 89%, typed 88%; towns 98%, villages 96%); floors a few points under.
+in full 97%, with the town 89%, typed 90%; towns 98%, villages 96%; the same against the published
+data, hk/2026-12-09); floors a few points under.
 Most misses are held-out numbers OpenStreetMap doesn't have (the answer is then the street,
 hundreds of metres away) and village names written differently ("Tsing Fai San Tsuen" against
 OSM's "San Tsuen"). Named searches (`search.data.test.ts`) include estates ("Taikoo Shing", "Mei
