@@ -229,7 +229,8 @@
     "boligsiden",
     "boligportal",
     "fotocasa",
-    "immoscout"
+    "immoscout",
+    "casasapo"
    ],
    "tag": "types",
    "complete": true,
@@ -468,7 +469,8 @@
     "boligsiden",
     "boligportal",
     "fotocasa",
-    "immoscout"
+    "immoscout",
+    "casasapo"
    ],
    "field": "m2",
    "complete": true,
@@ -542,7 +544,8 @@
     "boligsiden",
     "boligportal",
     "fotocasa",
-    "immoscout"
+    "immoscout",
+    "casasapo"
    ],
    "field": "m2",
    "complete": true,

@@ -116,6 +116,7 @@ const ZONE_REGIONS: Record<string, string> = {
   "Europe/Paris": "fr",
   "Europe/Brussels": "be",
   "Europe/Madrid": "es",
+  "Europe/Lisbon": "pt",
   "Europe/Oslo": "no",
   "Europe/Stockholm": "se",
   "Europe/Copenhagen": "dk",

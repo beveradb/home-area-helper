@@ -142,6 +142,15 @@ class Settings:
     immoscout_max_pages: int = 2
     pace_immoscout_s: float = 4.0
     transports_immoscout: tuple[str, ...] = ("direct", "proxyempire")
+    # Casa Sapo (Portugal): its website's drawn-area map, the cell as a polygon (one POST: every advert's
+    # point), then the newest homes' details in batches of casasapo_batch (POST), at most
+    # casasapo_max_batches. Casa Sapo answered 429 to a ninth request in about 90 s (2026-12-09), so the
+    # same strict limits as the sources above
+    budget_casasapo: int = 150
+    casasapo_batch: int = 100
+    casasapo_max_batches: int = 2
+    pace_casasapo_s: float = 4.0
+    transports_casasapo: tuple[str, ...] = ("direct", "proxyempire")
     # How a scraped source's pages are fetched, in order (transport.py): direct, proxyempire, firecrawl.
     # A transport without its secret is left out. A refusal rests that transport (breaker steps) and the next is tried.
     transports_funda: tuple[str, ...] = ("direct", "proxyempire", "firecrawl")
@@ -430,6 +439,15 @@ REGIONS: dict[str, RegionConfig] = {
         id="de",
         bbox=(5.47, 46.99, 15.43, 55.34),
         adapters=["immoscout"],
+        redfin_market=None,
+        currency="EUR",
+    ),
+    # Portugal, the mainland (pipeline/hah/regions/pt.py). Casa Sapo, to rent and to buy: the cell as a
+    # drawn polygon, each home at its advertiser's point (adapters/casasapo.py). Prices in euro.
+    "pt": RegionConfig(
+        id="pt",
+        bbox=(-9.6, 36.9, -6.1, 42.2),
+        adapters=["casasapo"],
         redfin_market=None,
         currency="EUR",
     ),
