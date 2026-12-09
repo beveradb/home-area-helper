@@ -77,6 +77,7 @@ function Sheets() {
 }
 
 export function App() {
+  const whyOpen = useApp((s) => s.sheet?.kind === "why");
   const init = useApp((s) => s.init);
   const manifest = useApp((s) => s.manifest);
   const regionError = useApp((s) => s.regionError);
@@ -184,7 +185,8 @@ export function App() {
             Updating…
           </p>
         )}
-        {manifest && hasResult && !asking && (
+        {/* hidden while its sheet is open, where it would only cover a layer's name */}
+        {manifest && hasResult && !asking && !whyOpen && (
           <button className="map-why" onClick={() => openSheet({ kind: "why" })}>
             <Icon name="layers" size={18} /> Why these areas?
           </button>

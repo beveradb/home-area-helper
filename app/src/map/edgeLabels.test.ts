@@ -1,0 +1,60 @@
+import { describe, expect, test } from "vitest";
+import { direction, placeEdgeLabels, type Px } from "./edgeLabels";
+
+const square = (x0: number, y0: number, x1: number, y1: number): Px[] => [
+  [x0, y0],
+  [x1, y0],
+  [x1, y1],
+  [x0, y1],
+  [x0, y0],
+];
+
+describe("labels on the edges of the why layers", () => {
+  test("the first label goes up, the next ones round the clock", () => {
+    expect(direction(0, 4)[1]).toBeCloseTo(-1);
+    expect(direction(1, 4)[0]).toBeCloseTo(1);
+    expect(direction(2, 4)[1]).toBeCloseTo(1);
+  });
+
+  test("a label sits on its shape's edge, the side it is pulled to", () => {
+    const spots = placeEdgeLabels([{ id: "a", rings: [square(100, 100, 900, 700)] }], { width: 1000, height: 800 });
+    expect(spots.a?.[1]).toBe(100); // the top edge
+  });
+
+  test("only edges in view count; a shape with none in view gets no label", () => {
+    const spots = placeEdgeLabels(
+      [
+        { id: "big", rings: [square(-500, 300, 1500, 2000)] },
+        { id: "gone", rings: [square(-900, -900, -100, -100)] },
+      ],
+      { width: 1000, height: 800 },
+    );
+    expect(spots.big?.[1]).toBe(300); // its top edge, the part on screen
+    expect(spots.gone).toBeNull();
+  });
+
+  test("two shapes with the same edge don't put their labels on top of each other", () => {
+    const ring = square(200, 200, 800, 600);
+    const spots = placeEdgeLabels(
+      [
+        { id: "a", rings: [ring] },
+        { id: "b", rings: [ring] },
+      ],
+      { width: 1000, height: 800 },
+    );
+    const [a, b] = [spots.a!, spots.b!];
+    expect(Math.abs(a[0] - b[0]) > 150 || Math.abs(a[1] - b[1]) > 34).toBe(true);
+  });
+});
+
+describe("labels when zoomed in or partly covered", () => {
+  test("a side far longer than the screen still gets its label where it crosses the screen", () => {
+    const huge = square(-400_000, 300, 400_000, 900_000);
+    expect(placeEdgeLabels([{ id: "a", rings: [huge] }], { width: 1000, height: 800 }).a?.[1]).toBeCloseTo(300);
+  });
+
+  test("no label under something covering the map", () => {
+    const spots = placeEdgeLabels([{ id: "a", rings: [square(100, 100, 900, 700)] }], { width: 1000, height: 800, avoid: { x0: 0, y0: 0, x1: 1000, y1: 400 } });
+    expect(spots.a![1]).toBeGreaterThan(400);
+  });
+});
