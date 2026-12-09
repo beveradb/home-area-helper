@@ -3602,7 +3602,9 @@ feed. Fixed on 2026-12-08:
 - **Andalusia's metropolitan consortia** (`mdb-2721`: Sevilla, Málaga, Granada, Cádiz interurban
   buses) is UTF-8 after all; its stop names have quotes inside quotes left undoubled (`"Oasis "
   Viveros ""`), and DuckDB's sniffer took the file for one column. Every feed is now read with
-  the comma said and not strictly (`transit.read_feed`): 18,382 connections from it in the window.
+  the comma said and not strictly (`transit.read_feed`): 15,826 connections from it in the window.
+- On 2026-12-15: 101 of 111 feeds with connections, 729,857 in all (689,628 before; Metro de
+  Madrid 13,303, Vigo 8,546, Andalusia 15,826).
 - Still thin: Ouigo and iryo (the mirror's copies expire), former FEVE lines. A free account at
   nap.transportes.gob.es would give current copies (a login: not done).
 

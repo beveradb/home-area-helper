@@ -519,7 +519,8 @@ function matchesAll(query: string[], words: string[]): boolean {
 }
 
 /** Words in the name beyond those typed: among equal matches, "University of South Carolina" before its campuses. */
-const extraWords = (query: string[], name: string) => Math.max(0, streetWords(name).length - query.length);
+// ("of", "de" and the like don't count: "Calle de Santiago" answers "Calle Santiago" as well as a "Calle Santiago" does)
+const extraWords = (query: string[], name: string) => Math.max(0, streetWords(name).filter((w) => !STOP.has(w)).length - query.filter((w) => !STOP.has(w)).length);
 
 /** A tie-break for words beyond those typed, small enough never to drop a match to a lower tier (ranks start at 50). */
 const extraPenalty = (query: string[], name: string) => Math.min(49, 10 * extraWords(query, name));
@@ -1100,7 +1101,10 @@ export class Geocoder {
           const unnamed = place.filter((t) => !adminWords.includes(t) && !ADMIN_FILLER.has(t));
           const near = (await towns(unnamed.length ? unnamed : place)).map((p) => ({ d: km(p.at, at), max: p.km })).filter((p) => p.d <= p.max);
           if (!unnamed.length) {
-            town += 1 + (near.length ? 2 : 0);
+            // (2, not 3, beside a town of that name: a street filed under the town itself is the
+            // better answer, as Spain's provinces are named like their capitals: "…, Valladolid"
+            // is the city before Laguna de Duero in its province)
+            town += 1 + (near.length ? 1 : 0);
             // (Keighley is in Bradford's district and near it; a street in Bradford itself first)
             fromTown = Math.max(fromTown, near.length ? Math.min(...near.map((p) => p.d)) : Infinity);
             continue;

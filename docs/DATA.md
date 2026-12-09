@@ -1681,8 +1681,9 @@ school only and higher education among adults:
 The mainland and the Balearic Islands, clipped to a ring of the country plus 25 km with its
 corner in the Strait of Gibraltar moved north, so that Ceuta and Morocco are outside
 (`[-9.77, 35.91, 4.77, 44.17]`; `pipeline/hah/regions/es.py`). The Canary Islands (another time
-zone, another extract), Ceuta and Melilla are not part of it. Kilometres. Built in the cloud on
-2026-12-08 (runs `20261208-203510-cbb8`, then geocode and transit again: see the PR).
+zone, another extract), Ceuta and Melilla are not part of it. Kilometres. Built in the cloud: run
+`20261208-203510-cbb8` (2026-12-08), then geocode, transit and manifest again on top of it in run
+`20261209-040736-8782` (validated, 0 failures).
 
 - **Zones:** 33,390 of INE's 35,047 census sections in scope (`seccionado_2025`) with
   homearea.info's own economic-hardship index (no current published index exists: the SEE's
@@ -1706,7 +1707,11 @@ zone, another extract), Ceuta and Melilla are not part of it. Kilometres. Built 
 - **Timetables:** see "Spain (`es`)" in `DATA-SOURCES.md`. Metro de Madrid's last file (to
   2026-05-27) and Vigo's rolling week are read on the same weekday inside their own dates
   (`Feed.same_weekday`); Andalusia's consortia feed is read since feeds are parsed with commas
-  said and not strictly (quotes left undoubled in its stop names).
+  said and not strictly (quotes left undoubled in its stop names). Service date 2026-12-15: 111
+  feeds, 101 with connections, 729,857 connections (bus 670,788, metro 29,940, rail 18,115, tram
+  10,260, coach 619), 107,435 stops.
+- **Search (corpus, 548 cases, first result right):** 91% overall; addresses 84 to 86%, towns 98%,
+  villages 99%, postcodes 100%.
 - **Basemap:** cut to Spain's outline, to z12 in `es.pmtiles` (293 MB) and z13 in
   `es-z13.pmtiles` (312 MB).
 - **Homes:** Fotocasa on the map, to rent and buy (listings 0.13.0), and Fotocasa links that
