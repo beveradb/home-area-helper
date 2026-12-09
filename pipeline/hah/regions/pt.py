@@ -21,7 +21,7 @@ Sources and why: ``docs/DATA-SOURCES.md``; the data: ``docs/DATA.md`` "Portugal"
 - Addresses: INE's address dataset (its building register's addresses, INSPIRE, CC BY 4.0), from
   the copy OpenAddresses serves without a login, made readable by ``scripts/make_pt_addresses_csv.py``
   (the postal service's short forms spelled out: "R FLORES" is "Rua Flores"): 2,314,373 doors on
-  the mainland, against about 600,000 numbers in OpenStreetMap. Two postcode areas are held out for
+  the mainland, against about 600,000 numbers in OpenStreetMap. Two postcode areas (central Coimbra, Estremoz) are held out for
   the search answer key (``HELD_OUT_CP4``).
 - Postcodes: seven digits written "1000-289", before the town; each at the middle of its addresses
   in the same file (about 190,000 codes, one a street or a stretch of one). The first four digits
@@ -76,8 +76,10 @@ OSM_PT = geofabrik("europe/portugal")
 #: postcode areas (the first four digits) kept out of the street index, for the search answer key:
 #: their addresses must then be found from OpenStreetMap alone, so they are chosen where OSM numbers
 #: the doors too (Spain's lesson, 2026-12-08: a held-out town OSM barely numbers measures OSM, not
-#: the search). See docs/DATA.md "Portugal".
-HELD_OUT_CP4 = frozenset({"4710", "2510"})
+#: the search). Counted on the builder (``scripts/pt_osm_address_coverage.py``, 2026-12-09): OSM numbers
+#: 15% of INE's doors nationally, but 88% in 3000 (central Coimbra, 4,126 doors) and 85% in 7100
+#: (Estremoz, an Alentejo town, 3,929): those two are held out.
+HELD_OUT_CP4 = frozenset({"3000", "7100"})
 
 INE_ADDRESSES_URL = "https://inspire.ine.pt/AD/atom/downloadservice.html"
 INE_ADDRESSES = Source(

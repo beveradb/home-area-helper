@@ -214,13 +214,13 @@ def test_addresses_and_postcodes_read_the_converted_file(cache, monkeypatch):
         w = csv.writer(g)
         w.writerow(["street", "number", "city", "postcode", "lon", "lat", "cp4"])
         w.writerow(["Rua Augusta", "100", "Lisboa", "1100-053", "-9.1366", "38.7107", "1100"])
-        w.writerow(["Avenida da Liberdade", "1", "Braga", "4710-251", "-8.42", "41.55", "4710"])  # held out
-        w.writerow(["Rua Direita", "5", "Óbidos", "2510-001", "-9.157", "39.361", "2510"])  # held out
+        w.writerow(["Avenida Sá da Bandeira", "1", "Coimbra", "3000-351", "-8.42", "40.21", "3000"])  # held out
+        w.writerow(["Rua Direita", "5", "Estremoz", "7100-001", "-7.59", "38.84", "7100"])  # held out
     from hah import address_points
 
     points, held = address_points.read_points(pt.ADDRESS_POINTS, pt.BBOX)
     assert points == [("Rua Augusta", "100", "Lisboa", "1100-053", -9.1366, 38.7107)] and held == 2
-    assert sorted(c for c, _, _ in pt.postcodes()) == ["1100-053", "2510-001", "4710-251"]
+    assert sorted(c for c, _, _ in pt.postcodes()) == ["1100-053", "3000-351", "7100-001"]
 
 
 def test_build_geocode_says_how_to_make_the_file(cache, tmp_path, monkeypatch):

@@ -326,6 +326,16 @@ const CASES: Record<string, Case[]> = {
     // a name that starts with an article ("el" is never the word it is looked up by)
     { q: "El Ejido", expect: { label: "El Ejido" }, near: [-2.8125, 36.7744], km: 5 },
   ],
+  pt: [
+    { q: "Lisboa", expect: { label: "Lisboa", kind: "city" }, near: [-9.139, 38.722], km: 6 },
+    { q: "Porto", expect: { label: "Porto", kind: "city" }, near: [-8.611, 41.149], km: 5 },
+    { q: "Óbidos", expect: { label: "Óbidos" }, near: [-9.157, 39.361], km: 3 },
+    { q: "1100-053", expect: { label: "1100-053", kind: "postcode" }, near: [-9.1374, 38.7102], km: 1 },
+    { q: "Rua Augusta 100, Lisboa", expect: { kind: "address" }, near: [-9.1374, 38.7102], km: 0.3 },
+    // as people write them: short forms, a comma before the number, floor and side, the postcode and the country
+    { q: "Av. da Liberdade, 105, 2.º Esq., 1250-140 Lisboa, Portugal", expect: { kind: "address" }, near: [-9.1446, 38.7184], km: 0.3 },
+    { q: "Rua de Santa Catarina 120, Porto", expect: { kind: "address" }, near: [-8.6066, 41.1473], km: 0.3 },
+  ],
   dk: [
     { q: "København", expect: { label: "København", kind: "city" }, near: [12.568, 55.676], km: 5 },
     { q: "Aarhus", expect: { label: "Aarhus" }, near: [10.203, 56.157], km: 5 },
