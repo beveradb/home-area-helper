@@ -55,6 +55,11 @@ What else it does:
   (`--from`). An interruption then loses one step of a few minutes. If a step fails, the command
   prints how to carry on from the steps already done. `hah cloud run --from <run>…` does the same
   for anything else.
+  `--from` lays each run's saved build over the last: files a later run *deleted* come back. Build
+  on one chain, each run started `--from` everything before it, as `--step-by-step` does. Don't
+  combine sibling runs. On 2026-12-09 a transit rebuilt beside a basemap rebuild left an old
+  tile behind; `hah validate` caught it ("306 tiles on disk, the build wrote 305"). Rebuild the
+  step in the final run instead.
 - **A refresh** (new OSM, new timetables): `hah cloud run -- "rm /cache/osm/<extract> && uv run hah
   build <id>"`. The cache in S3 is replaced by the new download at the end of the run.
 

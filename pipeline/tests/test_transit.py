@@ -167,8 +167,12 @@ def test_validate_checks_the_timetables(tmp_path, monkeypatch):
     check_transit(tmp_path, m, r, today=dt.date(2027, 1, 1))
     assert [x[0] for x in r.lines] == ["PASS"]
     r = Report(echo=False)
-    check_transit(tmp_path, m, r, today=dt.date(2027, 3, 1))  # the day has passed
+    check_transit(tmp_path, m, r, today=dt.date(2027, 4, 1))  # long past: rebuild
     assert [x[0] for x in r.lines] == ["WARN", "PASS"]
+    r = Report(echo=False)
+    # a recent Tuesday, chosen on purpose when no future one suits every feed: no warning
+    check_transit(tmp_path, m, r, today=dt.date.fromisoformat(meta["date"]) + dt.timedelta(days=10))
+    assert [x[0] for x in r.lines] == ["PASS"]
     modes["train"]["enabled"] = True  # offered, but no trains in the timetables
     r = Report(echo=False)
     check_transit(tmp_path, m, r, today=dt.date(2027, 1, 1))
@@ -291,3 +295,20 @@ def test_quotes_left_undoubled_inside_a_name(tmp_path):
              "S3,Three,52.30,4.90\nS4,Four,52.02,5.02\n")
     f = transit.read_feed(make_feed(tmp_path / "f.zip", extra={"stops.txt": stops}), TUESDAY, 7 * 3600, 9 * 3600, region_tz="Europe/Amsterdam")
     assert {"S1", "S2"} <= set(f["stop_id"]) and len(f["dep"]) == 3
+
+def test_service_date_built_before_christmas_uses_a_recent_tuesday_the_feeds_still_cover():
+    """Canada, built 2026-12-09: every Tuesday a week or more ahead was festive or past the end of
+    most feeds (their winter timetables weren't out), and 2027-01-12 had no TTC, STM or TransLink.
+    A recent ordinary Tuesday the feeds still cover is as real a timetable."""
+    today = dt.date(2026, 12, 9)
+    current = (dt.date(2026, 9, 1), dt.date(2027, 1, 3))  # most feeds: this autumn to early January
+    ranges = [current] * 50 + [(dt.date(2026, 9, 1), dt.date(2027, 6, 30))] * 5
+    d = transit.service_date(today, "CA", ranges=ranges)
+    assert d.weekday() == 1 and current[0] <= d <= current[1]
+    assert not (d.month == 12 and d.day >= 20)
+    assert today - dt.timedelta(days=21) <= d <= today + dt.timedelta(days=7)
+
+
+def test_service_date_still_looks_ahead_when_a_future_tuesday_suits_every_feed():
+    d = transit.service_date(dt.date(2027, 2, 1), "NL", ranges=[(dt.date(2027, 1, 1), dt.date(2027, 6, 30))])
+    assert d >= dt.date(2027, 2, 8)  # at least a week ahead, as before

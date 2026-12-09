@@ -146,30 +146,38 @@ class Timetable:
 
 
 def service_date(today: dt.date, country: str, subdiv: str | None = None, *, ranges: list[tuple[dt.date, dt.date]] = ()) -> dt.date:
-    """An ordinary Tuesday: at least a week ahead (feeds firm up close to the day, and the build is
-    published days later), not in a week with a public holiday, and inside as many feeds' dates as
-    any such Tuesday (the earliest of the best, within about two months)."""
+    """An ordinary Tuesday: not in a week with a public holiday or round Christmas and New Year,
+    and inside as many feeds' dates as possible. The first one at least a week ahead that every
+    feed covers, as before (feeds firm up close to the day, and the build is published days later).
+    Failing that, the one inside the most feeds among the next two months *and the last three
+    weeks*, the nearest to a week ahead on a tie: a recent Tuesday the feeds still hold is as real
+    a timetable. Built on 2026-12-09, the first ordinary Tuesday ahead was 2027-01-12, past the
+    end of most Canadian feeds (their winter timetables weren't out): no TTC, STM or TransLink."""
     import holidays
 
-    hols = holidays.country_holidays(country, subdiv=subdiv, years=range(today.year, today.year + 2))
-    d = today + dt.timedelta(days=7)
-    d += dt.timedelta(days=(1 - d.weekday()) % 7)  # Tuesday
-    best: tuple[int, dt.date] | None = None
-    for i in range(26):
+    hols = holidays.country_holidays(country, subdiv=subdiv, years=range(today.year - 1, today.year + 2))
+
+    def ordinary(d: dt.date) -> bool:
         week = [d - dt.timedelta(days=1) + dt.timedelta(days=k) for k in range(5)]  # Mon..Fri
-        # also skip the weeks around Christmas and New Year, when timetables thin out
         festive = (d.month == 12 and d.day >= 20) or (d.month == 1 and d.day <= 6)
-        if not festive and not any(w in hols for w in week):
-            covered = sum(a <= d <= b for a, b in ranges)
-            if covered == len(ranges):
-                return d
-            if i < 9 and (best is None or covered > best[0]):
-                best = (covered, d)
-        d += dt.timedelta(days=7)
-    if best is None:
-        raise RuntimeError("no ordinary Tuesday in the next six months")
-    log.warning("no Tuesday suits every feed's dates; %s suits %d of %d", best[1], best[0], len(ranges))
-    return best[1]
+        return not festive and not any(w in hols for w in week)
+
+    def tuesday_on_or_after(d: dt.date) -> dt.date:
+        return d + dt.timedelta(days=(1 - d.weekday()) % 7)
+
+    ahead = tuesday_on_or_after(today + dt.timedelta(days=7))
+    for i in range(26):
+        d = ahead + dt.timedelta(days=7 * i)
+        if ordinary(d) and all(a <= d <= b for a, b in ranges):
+            return d
+    candidates = [d for i in range(-4, 9) if ordinary(d := ahead + dt.timedelta(days=7 * i)) and d >= today - dt.timedelta(days=21)]
+    if not candidates:
+        raise RuntimeError("no ordinary Tuesday near this date")
+    best = max(candidates, key=lambda d: (sum(a <= d <= b for a, b in ranges), -abs((d - ahead).days)))
+    covered = sum(a <= best <= b for a, b in ranges)
+    log.warning("no ordinary Tuesday from a week ahead suits every feed's dates; %s (from the last few weeks or the "
+                "next two months) suits %d of %d", best, covered, len(ranges))
+    return best
 
 
 def feed_dates(zip_path: Path, *, calendar_dates: bool = False) -> tuple[dt.date, dt.date] | None:
