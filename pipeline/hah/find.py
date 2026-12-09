@@ -34,7 +34,7 @@ from pathlib import Path
 import osmium
 
 from .admin import AdminAreas, write_admin
-from .geocode import CONTEXT_KINDS, PLACE_RANK, POI_RANK, _PlaceHandler, add_context, alt_names, normalise
+from .geocode import CONTEXT_KINDS, LANGUAGE_ALT_TAGS, PLACE_RANK, POI_RANK, _PlaceHandler, add_context, alt_names, normalise
 
 # Abbreviations people type, and the full words OSM uses. Keep in step with app/src/geocode.ts.
 STREET_WORDS = {
@@ -68,6 +68,12 @@ LANGUAGE_GENERIC: dict[str, frozenset[str]] = {
     # German streets are mostly one word ("Hauptstrasse", filed under itself); these are the kinds
     # written apart ("Berliner Strasse", "Am Markt", "Platz der Republik"), never looked up by
     "de": frozenset("strasse str weg gasse allee platz ring damm ufer chaussee steig stieg pfad promenade".split()),
+    # Switzerland: German streets mostly one word ("Bahnhofstrasse"), the French and Italian kinds
+    # first ("Rue du Rhône", "Via Nassa"), and the German kinds written apart ("Untere Gasse")
+    "ch": frozenset("strasse str weg gasse allee platz ring quai promenade "
+                    "rue avenue boulevard chemin impasse place cours route passage ruelle sentier allee esplanade faubourg "
+                    "via viale vicolo piazza strada corso salita contrada piazzetta "
+                    "veia voa plazza streda".split()),
     "cs": frozenset("ulice trida namesti nabrezi".split()),
     "it": frozenset("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita".split()),
     "pt": frozenset("rua avenida praca travessa estrada largo alameda calcada beco".split()),
@@ -249,12 +255,12 @@ def prefilter(pbf: Path, work: Path) -> Path:
     return out
 
 
-def collect(pbf: Path, admin: AdminAreas | None = None) -> Collected:
+def collect(pbf: Path, admin: AdminAreas | None = None, language: str | None = None) -> Collected:
     """One pass over the extract: places (for the gazetteer, now including multipolygons such as
     campuses), named things, addresses, motorway junctions and (into ``admin``) the boundaries
     of counties and districts. Closed ways arrive twice (as a way and as an area); only the area
     is used."""
-    places = _PlaceHandler()
+    places = _PlaceHandler(LANGUAGE_ALT_TAGS.get(language or "", ()))
     c = Collected()
     fp = (osmium.FileProcessor(str(pbf), osmium.osm.NODE | osmium.osm.WAY | osmium.osm.RELATION)
           .with_areas().with_filter(osmium.filter.KeyFilter("name", "addr:housenumber", "highway")))
@@ -720,7 +726,7 @@ def build_find(pbf: Path, out_dir: Path, work: Path, prefiltered: bool = False, 
 
     Rows gain their admin area's number (see admin.py) last: gazetteer and find rows at 7 (after
     the other names, "" when there are none), street rows at 4 (after the ranges, [] when none)."""
-    c = collect(pbf if prefiltered else prefilter(pbf, work), admin)
+    c = collect(pbf if prefiltered else prefilter(pbf, work), admin, language)
     if within is not None:
         c = keep_within(c, within)
     from .geocode import dedupe

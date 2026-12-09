@@ -264,6 +264,21 @@ export const LANGUAGES: Record<string, Language> = {
   es: { numberAfter: true, tidy: (t) => tidySpanish(t), placeStart: words("lugar aldea caserio barrio poblado"), nameStop: words("el los las lo del al els les dels sa ses es na en da do das dos y i"), streetStart: words("calle avenida plaza paseo carrer camino carretera ronda travesia rambla via avinguda placa passeig rua kalea glorieta pasaje urbanizacion callejon calleja cuesta carril poligono travessera travessia cami passatge praza estrada etorbidea bidea errepidea lugar barrio aldea caserio poblado partida paraje sector diseminado diseminados") },
   it: { numberAfter: true, streetStart: words("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita") },
   pt: { numberAfter: true, streetStart: words("rua avenida praca travessa estrada largo alameda calcada beco") },
+  // Switzerland: German, French, Italian and Romansh street names in one country, the number after
+  // the street in all of them ("Bahnhofstrasse 12", "Rue du Rhône 8", "Via Nassa 5"); Swiss German
+  // writes "Strasse", never "Straße" (the two read the same once folded)
+  ch: {
+    numberAfter: true,
+    streetEnd: /(?:strasse|str|weg|gasse|allee|platz|ring|rain|halde|matte|acker|steig|quai|promenade|markt|damm|ufer|pfad)$/,
+    streetStart: words("rue avenue boulevard chemin impasse place cours route passage ruelle sentier allee esplanade faubourg via viale vicolo piazza strada corso salita contrada piazzetta"),
+    shortForms: [
+      [/(\p{L})str\.?(?=[\s,\d]|$)/giu, "$1strasse"], // "Bahnhofstr. 1"
+      [/(?<![\p{L}\p{N}])str\.?(?=[\s,\d]|$)/giu, "Strasse"],
+      [/(?<![\p{L}\p{N}])av\.(?=\s)/giu, "Avenue"], // "Av. de la Gare 5"
+      [/(?<![\p{L}\p{N}])ch\.(?=\s)/giu, "Chemin"], // "Ch. des Vignes 3"
+      [/(?<![\p{L}\p{N}])rte\.?(?=\s)/giu, "Route"], // "Rte de Berne 12"
+    ],
+  },
 };
 /**
  * A Dutch street part with its house number after it, and maybe a house letter and an addition:

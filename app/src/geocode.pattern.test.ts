@@ -167,6 +167,27 @@ describe("other languages' addresses (geocode.language)", () => {
     expect((await de.search("Berliner Str 5"))[0]).toMatchObject({ kind: "address", label: "Berliner Straße 5" });
     expect((await de.search("hauptstraße"))[0]).toMatchObject({ kind: "street", label: "Hauptstraße" });
   });
+  test("Switzerland: German, French and Italian streets, the number after in all three; \"Str.\" and \"Av.\" written out", async () => {
+    const files: Record<string, unknown> = {
+      "geocode/addr/keys/b.json": { bah: 1 },
+      "geocode/addr/bah.json": [["Bahnhofstrasse", "Zürich, 8001", [["12", 8.5393, 47.3721]], [], 0]],
+      "geocode/addr/keys/r.json": { rho: 1 },
+      "geocode/addr/rho.json": [["Rue du Rhône", "Genève, 1204", [["8", 6.1466, 46.2037]], [], 0]],
+      "geocode/addr/keys/n.json": { nas: 1 },
+      "geocode/addr/nas.json": [["Via Nassa", "Lugano, 6900", [["5", 8.9511, 46.0036]], [], 0]],
+      "geocode/addr/keys/g.json": { gar: 1 },
+      "geocode/addr/gar.json": [["Avenue de la Gare", "Lausanne, 1003", [["5", 6.6302, 46.5181]], [], 0]],
+      "geocode/pc/80.json": { "8001": [8.54, 47.37] },
+    };
+    const ch = geocoder(files, { ...base, postcode: "pattern", postcodeFormat: { pattern: "\\d{4}", shard: 2, position: "before-town", label: "Postcode" }, language: "ch", countryNames: ["Switzerland", "Schweiz", "Suisse", "Svizzera", "CH"] });
+    expect((await ch.search("Bahnhofstrasse 12, 8001 Zürich, Schweiz"))[0]).toMatchObject({ kind: "address", label: "Bahnhofstrasse 12" });
+    expect((await ch.search("Bahnhofstr. 12, Zürich"))[0]).toMatchObject({ kind: "address", label: "Bahnhofstrasse 12" });
+    expect((await ch.search("Rue du Rhône 8, 1204 Genève"))[0]).toMatchObject({ kind: "address", label: "Rue du Rhône 8" });
+    expect((await ch.search("rue du rhone"))[0]).toMatchObject({ kind: "street", label: "Rue du Rhône" });
+    expect((await ch.search("Via Nassa 5, 6900 Lugano"))[0]).toMatchObject({ kind: "address", label: "Via Nassa 5" });
+    expect((await ch.search("Av. de la Gare 5, Lausanne"))[0]).toMatchObject({ kind: "address", label: "Avenue de la Gare 5" });
+    expect((await ch.search("8001 Zürich")).map((r) => r.kind)).toContain("postcode");
+  });
   test("Spanish: the kind of street first, the number after", async () => {
     const es = geocoder(nordic, { ...base, postcode: "none", language: "es" });
     expect((await es.search("Calle Mayor 3, Madrid"))[0]).toMatchObject({ kind: "address", label: "Calle Mayor 3" });

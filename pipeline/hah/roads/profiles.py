@@ -111,6 +111,9 @@ DRIVE_DEFAULTS_KMH = {
     # Germany: no general motorway limit (130 advised; 130 is used here, and for maxspeed=none),
     # 100 outside built-up areas, 50 inside (30 in the many signed zones, tagged as such)
     "de": _metric(130, 100, 50, 30) | {"trunk": 100, "primary": 90, "secondary": 80, "tertiary": 70, "unclassified": 60},
+    # Switzerland: motorways 120, motorroads (Autostrassen, mostly trunk) 100, open roads 80,
+    # built-up 50 (30 in the many signed zones, tagged)
+    "ch": _metric(120, 80, 50, 30) | {"trunk": 90, "primary": 75, "secondary": 65, "tertiary": 55, "unclassified": 50},
     # a European country with 130 motorways and 50 in town (France, Belgium 120, Spain 120 …): each
     # gets its own line when it is added, with its own limits
 }
@@ -130,6 +133,8 @@ IMPLIED_KMH = {
            "dk:zone:30": 30, "dk:zone:40": 40, "dk:living_street": 15},
     "de": {"de:urban": 50, "de:rural": 100, "de:motorway": 130, "de:trunk": 130, "none": 130, "de:zone30": 30, "de:zone:30": 30,
            "de:zone20": 20, "de:zone:20": 20, "de:living_street": 7, "de:walk": 7, "walk": 7, "de:bicycle_road": 30},
+    "ch": {"ch:urban": 50, "ch:rural": 80, "ch:trunk": 100, "ch:motorway": 120, "ch:zone30": 30, "ch:zone:30": 30,
+           "ch:zone20": 20, "ch:zone:20": 20, "ch:living_street": 20},
     "cz": {"cz:urban": 50, "cz:rural": 90, "cz:trunk": 110, "cz:motorway": 130, "cz:living_street": 20},
     "lu": {"lu:urban": 50, "lu:rural": 90, "lu:motorway": 130},
     "se": {"se:urban": 50, "se:rural": 70, "se:trunk": 90, "se:motorway": 110},
