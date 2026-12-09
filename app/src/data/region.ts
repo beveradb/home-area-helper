@@ -127,6 +127,7 @@ const ZONE_REGIONS: Record<string, string> = {
   "Europe/Berlin": "de",
   "Europe/Busingen": "de",
   "Europe/Zurich": "ch",
+  "Europe/Tallinn": "ee",
   "Asia/Hong_Kong": "hk",
 };
 /** Countries with several time zones, by the start of the zone's name. */

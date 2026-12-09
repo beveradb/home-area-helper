@@ -232,7 +232,8 @@
     "immoscout",
     "casasapo",
     "centaline",
-    "flatfox"
+    "flatfox",
+    "city24"
    ],
    "tag": "types",
    "complete": true,
@@ -473,7 +474,8 @@
     "fotocasa",
     "immoscout",
     "casasapo",
-    "flatfox"
+    "flatfox",
+    "city24"
    ],
    "field": "m2",
    "complete": true,
@@ -549,7 +551,8 @@
     "fotocasa",
     "immoscout",
     "casasapo",
-    "flatfox"
+    "flatfox",
+    "city24"
    ],
    "field": "m2",
    "complete": true,
@@ -1672,7 +1675,8 @@
     "propertypal",
     "boligsiden",
     "fotocasa",
-    "flatfox"
+    "flatfox",
+    "city24"
    ],
    "field": "daysOnMarket",
    "complete": true,

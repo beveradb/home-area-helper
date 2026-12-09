@@ -167,6 +167,13 @@ class Settings:
     flatfox_max_batches: int = 2
     pace_flatfox_s: float = 4.0
     transports_flatfox: tuple[str, ...] = ("direct", "proxyempire")
+    # City24 (Estonia): its own search API, the cell's box (one GET of city24_page_size homes, newest first).
+    # Behind Cloudflare's managed challenge: direct is refused (and rested), Firecrawl gets through, one credit
+    # a lookup. Firecrawl's daily credits are shared (budget_firecrawl), so a low budget of lookups
+    budget_city24: int = 60
+    city24_page_size: int = 100
+    pace_city24_s: float = 4.0
+    transports_city24: tuple[str, ...] = ("direct", "firecrawl")
     # How a scraped source's pages are fetched, in order (transport.py): direct, proxyempire, firecrawl.
     # A transport without its secret is left out. A refusal rests that transport (breaker steps) and the next is tried.
     transports_funda: tuple[str, ...] = ("direct", "proxyempire", "firecrawl")
@@ -486,6 +493,16 @@ REGIONS: dict[str, RegionConfig] = {
         adapters=["flatfox"],
         redfin_market=None,
         currency="CHF",
+    ),
+    # Estonia (the bounds of the ring its data is clipped to: pipeline/hah/regions/ee.py). City24, to rent and
+    # for sale: the cell's box, cut to the ring by each home's own point; rents a month, in euro
+    # (adapters/city24.py).
+    "ee": RegionConfig(
+        id="ee",
+        bbox=(21.55, 57.36, 28.48, 59.83),
+        adapters=["city24"],
+        redfin_market=None,
+        currency="EUR",
     ),
 }
 
