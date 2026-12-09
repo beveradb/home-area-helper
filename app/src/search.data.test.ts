@@ -309,6 +309,8 @@ const CASES: Record<string, Case[]> = {
     { q: "Berlin", expect: { label: "Berlin", kind: "city" }, near: [13.405, 52.52], km: 6 },
     { q: "München", expect: { label: "München" }, near: [11.575, 48.137], km: 5 },
     { q: "Hamburg", expect: { label: "Hamburg" }, near: [10.0, 53.55], km: 6 },
+    // umlauts written out, as on a keyboard without them
+    { q: "Koeln", expect: { label: "Köln" }, near: [6.958, 50.938], km: 6 },
     { q: "10115", expect: { label: "10115", kind: "postcode" }, near: [13.385, 52.532], km: 3 },
     { q: "Kurfürstendamm 21, Berlin", expect: { kind: "address" }, near: [13.3325, 52.5034], km: 0.5 },
     { q: "Hauptstr. 120, 69117 Heidelberg", expect: { kind: "address" }, near: [8.7, 49.411], km: 1 },
