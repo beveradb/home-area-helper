@@ -301,7 +301,9 @@ def test_transit_is_read_for_a_day_the_trains_run(monkeypatch, tmp_path):
 
     seen = []
     monkeypatch.setattr(ee, "_build_transit", lambda out: seen.append(os.environ.get("HAH_TRANSIT_DATE")) or {})
-    monkeypatch.delenv("HAH_TRANSIT_DATE", raising=False)
+    # set, then removed, so that monkeypatch puts the environment back after the step sets it
+    monkeypatch.setenv("HAH_TRANSIT_DATE", "x")
+    monkeypatch.delenv("HAH_TRANSIT_DATE")
     ee.build_transit(tmp_path)
     assert seen == ([ee.TRANSIT_DATE] if dt.date.today() < dt.date(2026, 12, 31) else [None])
     monkeypatch.setenv("HAH_TRANSIT_DATE", "2027-02-02")
