@@ -1848,3 +1848,29 @@ extract reaches. Kilometres. Built on `hah cloud` (spot, small), 2026-12-09. Sou
 - **Basemap:** Protomaps to z13, not cut to an outline (Shenzhen shows as context).
 - **Homes:** Centaline on the site's map (rent and buy, listings `centaline`); no links.
 
+### Outputs (`pipeline/out/hk`, built 2026-12-09 on `hah cloud`, run `20261209-184815-c619`)
+
+- Zones 0.9 MB (2,252 small areas, all of GHESI's); roads 11 MB (walk 251,316 nodes / 629,702
+  edges, cycle 94,077 / 168,954, drive 68,261 / 115,526); geocode 63 MB (3,198 place names;
+  75,335 named things, 49,624 of them the register's estates, buildings and villages; 6,513
+  streets; 63,202 OSM addresses and 176,609 register points, 2,088 held out; no postcodes);
+  walkability 0.5 MB; transit 4.3 MB; basemap 11.5 MB (z13).
+- Timetables for Tuesday 2027-01-12 (both feeds run to 2099), 07:00 to 09:00: 256,730
+  connections, 12,782 stops, 19,795 trips: bus 238,860, metro (MTR) 8,683, tram 8,919 (Light Rail
+  4,050 from the community feed, Hong Kong Tramways 4,869 from the Transport Department's), ferry
+  208, Peak Tram 60. No feed at 0. From Central station, 30 minutes reach 7.8 km² on foot, 30.2 by
+  bike, 50.7 by bus, 57.7 by train and 84.6 by any public transport (Sha Tin: 10.8, 48.0, 60.5,
+  35.3, 76.9; `engine/bench/reach-check.ts`).
+- Step times on the builder: zones 2 min (the extract's English names are written first, about a
+  minute), roads 7 s, geocode about 2 min, transit seconds.
+
+### Search (2026-12-09)
+
+`app/corpus/search/hk.jsonl`, 379 cases (300 held-out register addresses in Tseung Kwan O and
+Tsing Yi, 79 GeoNames places: Hong Kong has few of 500 people or more): 93% first right (addresses
+in full 97%, with the town 89%, typed 88%; towns 98%, villages 96%); floors a few points under.
+Most misses are held-out numbers OpenStreetMap doesn't have (the answer is then the street,
+hundreds of metres away) and village names written differently ("Tsing Fai San Tsuen" against
+OSM's "San Tsuen"). Named searches (`search.data.test.ts`) include estates ("Taikoo Shing", "Mei
+Foo Sun Chuen") and "88 o king road tseung kwan o" (a street word that is also the town's).
+
