@@ -158,7 +158,10 @@ def ranked(imu: dict[str, dict]) -> dict[str, dict[str, int]]:
 
 def boundaries(path: Path) -> Iterator[dict]:
     """Urban AGEBs from the 2020 frame, in WGS84 (``CVEGEO``)."""
-    yield from geojson_features(path, layer="00a", select=(CODE_KEY,), where="Ambito = 'Urbana'")
+    # GDAL can't open the zip as a whole (its folders hold dozens of layers and file names in a legacy
+    # encoding): the AGEB shapefile is named inside it
+    yield from geojson_features(Path(f"/vsizip/{path}/conjunto_de_datos/00a.shp"), select=(CODE_KEY,),
+                                where="Ambito = 'Urbana'", cache=path.with_name(path.name + ".00a-urbana.geojsonseq"))
 
 
 #: the OSM places a zone may be named after (colonias are mostly neighbourhoods or suburbs)
