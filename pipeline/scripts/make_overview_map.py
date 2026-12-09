@@ -46,6 +46,7 @@ COUNTRY_REGIONS: dict[str, tuple[str, tuple[float, float, float, float]]] = {
     "nl": ("NLD", (0.0, 50.0, 8.0, 54.0)),
     "au": ("AUS", (112.0, -44.5, 154.5, -9.0)),
     "be": ("BEL", (2.0, 49.0, 7.0, 52.0)),
+    "ca": ("CAN", (-141.1, 41.6, -52.5, 83.2)),
     "cz": ("CZE", (12.0, 48.4, 19.0, 51.2)),
     "de": ("DEU", (5.5, 47.0, 15.5, 55.2)),
     "dk": ("DNK", (7.9, 54.5, 15.3, 57.8)),
@@ -61,6 +62,9 @@ COUNTRY_REGIONS: dict[str, tuple[str, tuple[float, float, float, float]]] = {
     "nz": ("NZL", (165.0, -48.0, 179.5, -33.5)),
 }
 TOL_OUTLINE = 0.003  # degrees a region's own outline may stray (about 300 m)
+# coarser where a country's far coast is all islands: Canada's Arctic made its outline 309 kB at
+# the default; nobody looks for a home on Ellesmere Island at 300 m
+TOL_OUTLINE_BY_REGION = {"ca": (0.02, 0.05)}  # (tolerance, smallest island kept), degrees
 # what the map can ever show: the inhabited world (it showed North America and Europe only until
 # regions were added beyond them, 2026-12-08). The picker's view fits the regions published.
 FRAME = (-170.0, -56.0, 180.0, 78.0)
@@ -193,7 +197,9 @@ def main() -> None:
             # (a country may be several of Natural Earth's: Finland is "FIN+ALD", with Åland)
             if code in a3.split("+"):
                 shapes[rid] = unary_union([shapes[rid], home_land(geom, home)]) if rid in shapes else home_land(geom, home)
-                regions[rid] = path(projected(shapes[rid]), TOL_FINE, 0.5)
+                # Canada's Arctic coast at the regions' fine tolerance is 36 kB of a 120 kB file
+                fine = (TOL_LAND, 20.0) if rid == "ca" else (TOL_FINE, 0.5)
+                regions[rid] = path(projected(shapes[rid]), *fine)
         d = path(projected(g), TOL_LAND, 30.0)
         if d:
             land.append([name, d])
@@ -232,7 +238,7 @@ def main() -> None:
         if rid not in shapes:
             raise SystemExit(f"no shape for {rid}: add it to this script")
         f = OUTLINES / f"{rid}.json"
-        f.write_text(json.dumps({"rings": outline_rings(shapes[rid])}, separators=(",", ":")) + "\n")
+        f.write_text(json.dumps({"rings": outline_rings(shapes[rid], *TOL_OUTLINE_BY_REGION.get(rid, (TOL_OUTLINE, 1e-4)))}, separators=(",", ":")) + "\n")
         print(f"{f}: {f.stat().st_size / 1024:.0f} kB")
 
 

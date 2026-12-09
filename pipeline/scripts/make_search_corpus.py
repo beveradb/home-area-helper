@@ -735,6 +735,8 @@ COUNTRIES = {
     "nz": lambda: country_cases("nz", "NZ", bbox=[166.3, -47.4, 178.7, -34.3]),
     "be": lambda: country_cases("be", "BE"),
     "ca-on": lambda: country_cases("ca_on", "CA", admin1={"08"}, show=_spaced(3)),
+    # every province; the territories too for places (the region covers them; only the index stops)
+    "ca": lambda: country_cases("ca", "CA", places=300, show=_spaced(3)),
     "cz": lambda: country_cases("cz", "CZ", show=_spaced(3)),
     "dk": lambda: country_cases("dk", "DK", bbox=[7.9, 54.5, 15.3, 57.8]),
     "de": lambda: country_cases("de", "DE", bbox=[5.8, 47.2, 15.1, 55.1]),

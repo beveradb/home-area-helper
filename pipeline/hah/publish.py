@@ -379,6 +379,25 @@ def rollback(region: str) -> None:
     update_index(env, change)
 
 
+def retire(region: str, *, purge: bool = False) -> None:
+    """Take a region out of regions.json (a region replaced by another: Ontario by Canada,
+    2026-12-08). Its files stay in R2, so a tab opened before keeps working, unless ``purge``."""
+    env = rclone_env()
+
+    def change(index: dict) -> list[str]:
+        gone = [r for r in index["regions"] if r["id"] == region]
+        if not gone:
+            raise SystemExit(f"region {region} is not in regions.json")
+        index["regions"] = [r for r in index["regions"] if r["id"] != region]
+        return [p for r in gone for p in (r["path"], r.get("previous")) if p]
+
+    paths = update_index(env, change)
+    log.info("retired %s: no longer in regions.json (its versions %s are %s)", region, ", ".join(paths),
+             "being deleted" if purge else "kept in R2")
+    if purge:
+        subprocess.run(["rclone", "purge", f"hahr2:{BUCKET}/{region}"], check=True, env=env)
+
+
 def add_parser(sub: argparse._SubParsersAction) -> None:
     from .cli import DEFAULT_OUT
 
@@ -396,3 +415,7 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
     r = sub.add_parser("rollback", help="point a region back at its previous published version")
     r.add_argument("region")
     r.set_defaults(func=lambda a: rollback(a.region))
+    t = sub.add_parser("retire", help="take a region out of regions.json (its files stay in R2 unless --purge)")
+    t.add_argument("region")
+    t.add_argument("--purge", action="store_true", help="delete its files from R2 too")
+    t.set_defaults(func=lambda a: retire(a.region, purge=a.purge))

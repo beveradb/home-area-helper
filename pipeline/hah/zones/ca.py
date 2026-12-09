@@ -441,3 +441,54 @@ def zones_builder(pruid: str, nation: str, *, min_share: float = 0.98) -> Callab
         return m
 
     return build_zones
+
+
+# ---- Canada as one region (2026-12-08) -----------------------------------------------------------
+#: a province's code in a national build's tileset and manifest: its postal abbreviation
+NATIONS = {"10": "nl", "11": "pe", "12": "ns", "13": "nb", "24": "qc", "35": "on", "46": "mb", "47": "sk", "48": "ab", "59": "bc"}
+
+
+def national_decile_note() -> str:
+    return ("Ranked among the neighbourhoods of the same province (the 2021 Census's dissemination areas, about 400 to "
+            "700 people each), as Statistics Canada compares them: 10 is the tenth with the least deprivation, or the "
+            "highest incomes, most qualifications or least unemployment; 1 is the other end.")
+
+
+def national_coverage_note() -> str:
+    return ("These measures cover the ten provinces. Yukon, the Northwest Territories and Nunavut have no index, and "
+            "places in another country or areas where too few people live for figures to be published are left out "
+            "when you use them.")
+
+
+def national_meta(counts: dict[str, int]) -> dict:
+    sources = [
+        {"name": "Statistics Canada, The Canadian Index of Multiple Deprivation, 2021 (catalogue no. 45-20-0001)",
+         "licence": CIMD.licence, "url": CIMD_URL},
+        {"name": PROFILE.attribution, "licence": STATCAN_LICENCE, "url": "https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/index.cfm"},
+    ]
+    nations = {NATIONS[p]: (PROVINCES[p], counts.get(NATIONS[p], 0)) for p in NATIONS}
+    return index_meta(nations=nations, indicators=indicators("its province"), decile_note=national_decile_note(),
+                      coverage_note=national_coverage_note(), sources=sources)
+
+
+def national_zones_builder(*, min_share: float = 0.98) -> Callable[[Path], dict]:
+    """Canada's ``build_zones``: every province built as a province's region builds it (its CIMD
+    regional layer and Census figures, ranked within the province), written as one layer in
+    which each province is a nation, as Great Britain's England, Scotland and Wales are."""
+    from itertools import chain
+
+    def build_zones(out_dir: Path) -> dict:
+        divisions = census_division_names(fetch(CENSUS_DIVISIONS).read_text(encoding="utf-8"))
+        data: dict = {}
+        for pruid, nation in NATIONS.items():
+            rows = read_profile(profile(pruid))
+            scores = ranked(rows, cimd_scores(pruid))
+            codes = set().union(*[set(v) for v in scores.values()])
+            data.update(zone_data(nation, zone_names(codes, divisions), scores, need=""))
+            log.info("zones: %s: %d dissemination areas with a figure", PROVINCES[pruid], len(codes))
+        features = chain.from_iterable(iter_boundaries(da_boundaries(p)) for p in NATIONS)
+        m = write_zones(out_dir, features, data, "DAUID", None, national_meta, min_share=min_share)
+        log.info("zones: Canada: %d scored, %d written", len(data), sum(n["zones"] for n in m["nations"].values()))
+        return m
+
+    return build_zones

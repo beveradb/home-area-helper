@@ -93,6 +93,12 @@ New Zealand and others). They are fetched fresh on their next build. A rebuild o
 re-downloads nothing else. `cache/` replaces a file when a run re-downloads it (a refresh); there
 are no older copies.
 
+**Retiring a region** (one replaced by another: Ontario by Canada): `hah retire <id>` takes it
+out of `regions.json` (a conditional write); its files stay in R2 for open tabs unless `--purge`.
+
+**Known:** `hah publish` and `hah retire` log "cache purge failed: Authentication error". The
+token can't purge the zone's cache. `regions.json` then goes live within its 5-minute cache life.
+
 **Removing it all** (when the pipeline no longer runs regularly). With the Nomad Karaoke admin key
 (`NOMAD_AWS_*` in `~/Projects/nomadkaraoke/.envrc`), run `infra/aws/teardown.sh`. It terminates
 builders, empties the bucket, deletes `/homearea/` parameters and the operator's keys, then deletes

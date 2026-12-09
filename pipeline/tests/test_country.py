@@ -165,10 +165,11 @@ def test_basemap_in_bands(tmp_path, monkeypatch):
     """A large country's basemap: one file per band of zooms, the later ones listed in `more`."""
     from hah import basemap
 
-    cut = []
+    cut, boxes = [], []
 
     def fake_extract(bbox, maxzoom, key, *, outline=None, minzoom=0, **_):
         cut.append((minzoom, maxzoom, outline is not None))
+        boxes.append(bbox)
         f = tmp_path / f"{key}-{minzoom}-{maxzoom}.pmtiles"
         f.write_bytes(b"x" * (10 + maxzoom))
         return f
@@ -181,11 +182,14 @@ def test_basemap_in_bands(tmp_path, monkeypatch):
     out = tmp_path / "out"
     outline = {"type": "Feature", "properties": {}, "geometry": {"type": "Polygon", "coordinates": [[[11, 55], [24, 55], [24, 69], [11, 69], [11, 55]]]}}
     meta = basemap.build_basemap(out, [10, 55, 25, 69], "se", maxzoom=13, outline=outline, bands=(12, 13))
-    assert cut == [(0, 11, True), (12, 12, True), (13, 13, True)]
+    # zooms 0-7 uncut over the box and 10 degrees more (context round the country), then cut
+    assert cut == [(0, 7, False), (8, 11, True), (12, 12, True), (13, 13, True)]
+    assert boxes[0] == [0.0, 45.0, 35.0, 79.0]
     assert meta["file"] == "basemap/se.pmtiles" and meta["maxzoom"] == 13
-    assert meta["more"] == [{"file": "basemap/se-z12.pmtiles", "minzoom": 12, "maxzoom": 12},
+    assert meta["more"] == [{"file": "basemap/se-z8.pmtiles", "minzoom": 8, "maxzoom": 11},
+                            {"file": "basemap/se-z12.pmtiles", "minzoom": 12, "maxzoom": 12},
                             {"file": "basemap/se-z13.pmtiles", "minzoom": 13, "maxzoom": 13}]
-    assert sorted(p.name for p in (out / "basemap").glob("*.pmtiles")) == ["se-z12.pmtiles", "se-z13.pmtiles", "se.pmtiles"]
+    assert sorted(p.name for p in (out / "basemap").glob("*.pmtiles")) == ["se-z12.pmtiles", "se-z13.pmtiles", "se-z8.pmtiles", "se.pmtiles"]
     # one file, as before: no `more`
     meta = basemap.build_basemap(out, [10, 55, 25, 69], "se", maxzoom=12)
     assert "more" not in meta and [p.name for p in (out / "basemap").glob("*.pmtiles")] == ["se.pmtiles"]

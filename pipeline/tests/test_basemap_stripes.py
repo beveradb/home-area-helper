@@ -126,13 +126,15 @@ def test_build_basemap_writes_stripes_and_lists_them(tmp_path, fake_build, monke
     outline = basemap._feature(box(*CANADA))
     meta = basemap.build_basemap(out, CANADA, "ca", maxzoom=13, outline=outline, bands=(12, 13))
     names = sorted(p.name for p in (out / "basemap").glob("*.pmtiles"))
-    # z0-11 fits whole; z12 (550 MB) in two stripes; z13 (2.2 GB) in eight
-    assert names == sorted(["ca.pmtiles", "ca-z12-0.pmtiles", "ca-z12-1.pmtiles", *(f"ca-z13-{n}.pmtiles" for n in range(8))])
+    # z0-7 the uncut context; z8-11 fits whole; z12 (550 MB) in two stripes; z13 (2.2 GB) in eight
+    assert names == sorted(["ca.pmtiles", "ca-z8.pmtiles", "ca-z12-0.pmtiles", "ca-z12-1.pmtiles", *(f"ca-z13-{n}.pmtiles" for n in range(8))])
+    assert fake_build[0] == (0, 7, None, None)
     assert meta["file"] == "basemap/ca.pmtiles"
     z12 = [b for b in meta["more"] if b["minzoom"] == 12]
     assert [b["file"] for b in z12] == ["basemap/ca-z12-0.pmtiles", "basemap/ca-z12-1.pmtiles"]
     assert z12[0]["x"][1] == z12[1]["x"][0] and z12[0]["x"][0] == basemap.tile_x(CANADA[0], 12)
-    assert all(b["maxzoom"] == b["minzoom"] and len(b["x"]) == 2 for b in meta["more"])
+    assert meta["more"][0] == {"file": "basemap/ca-z8.pmtiles", "minzoom": 8, "maxzoom": 11}
+    assert all(b["maxzoom"] == b["minzoom"] and len(b["x"]) == 2 for b in meta["more"][1:])
     assert basemap_problems(meta) == []
     # each stripe was cut to its own columns
     for lo, _, x, region in fake_build:
