@@ -125,7 +125,7 @@ class Settings:
     boligportal_max_batches: int = 2
     pace_boligportal_s: float = 4.0
     transports_boligportal: tuple[str, ...] = ("direct", "proxyempire")
-    # ImmoScout24 (Germany, listings 0.14.0): the API behind its apps, the cell as a polygon (POST), up to
+    # ImmoScout24 (Germany, listings 0.15.0): the API behind its apps, the cell as a polygon (POST), up to
     # immoscout_page_size homes a page, newest first; a busier cell is asked for a second page. The same
     # strict limits as the sources above
     budget_immoscout: int = 150
