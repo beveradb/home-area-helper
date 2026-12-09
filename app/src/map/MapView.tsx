@@ -8,7 +8,7 @@ import { Protocol } from "pmtiles";
 import { useEffect, useRef, useState } from "react";
 import { splitAreas } from "../components/AreasView";
 import { scaleWords } from "../criteria";
-import { isPending, useApp } from "../state/store";
+import { isPending, resultQuery, useApp } from "../state/store";
 import { setMapInstance } from "./instance";
 import { areaLabel, zonePopup } from "./nodes";
 import { ACTION, BANDS, bandedTile, buildStyle, decileColourExpr, INK, RULED_OUT, WALK_SHADE } from "./style";
@@ -98,6 +98,7 @@ export function MapView() {
   // the explanatory layers show only while "Why these areas?" is open
   const whyOpen = useApp((s) => s.sheet?.kind === "why");
   const search = useApp((s) => s.search);
+  const resultFor = useApp((s) => s.resultFor);
   const whyLabels = useRef<maplibregl.Marker[]>([]);
   const selected = useApp((s) => s.selectedArea);
   const names = useApp((s) => s.areaNames);
@@ -270,7 +271,7 @@ export function MapView() {
     const map = mapRef.current;
     if (!map || !ready || !map.getSource("result")) return;
     const st = useApp.getState();
-    const reach = whyOpen && st.manifest ? reachLayers(result, st.search, st.manifest).filter((l) => !why.hiddenReach.includes(l.key)) : [];
+    const reach = whyOpen && st.manifest ? reachLayers(result, resultQuery(st), st.manifest).filter((l) => !why.hiddenReach.includes(l.key)) : [];
     const modeFeatures: GeoJSON.Feature[] = reach.map((l) => ({ type: "Feature", properties: { c: l.colour }, geometry: l.geometry }));
     // the edge of the search is the edge of the answer: shown unless switched off in the sheet
     const showExtent = !whyOpen || why.extent;
@@ -307,7 +308,7 @@ export function MapView() {
     const st = useApp.getState();
     if (!map || !ready || !whyOpen || !result || !st.manifest) return;
     const items: { id: string; text: string; icon?: string; colour: string; kind: string; geometry: GeoJSON.MultiPolygon }[] = [];
-    for (const l of reachLayers(result, search, st.manifest))
+    for (const l of reachLayers(result, resultQuery(st), st.manifest))
       if (!why.hiddenReach.includes(l.key)) items.push({ id: l.key, text: l.label, icon: l.mode, colour: l.colour, kind: "reach", geometry: l.geometry });
     if (result.excluded && why.excluded) items.push({ id: "excluded", text: "Ruled out", icon: "minus", colour: RULED_OUT, kind: "excluded", geometry: result.excluded });
     if (result.extent && why.extent && search.area)
@@ -318,11 +319,12 @@ export function MapView() {
     const place = () => {
       const canvas = map.getCanvas();
       const width = canvas.clientWidth;
-      // on a phone the sheet covers the bottom of the map: only the part above it counts
+      const height = canvas.clientHeight;
+      // where the sheet covers the map (the bottom of it on a phone), no label goes
       const box = canvas.getBoundingClientRect();
       const sheet = document.querySelector("dialog.sheet[open]")?.getBoundingClientRect();
-      const covered = sheet && sheet.left <= box.left + 1 && sheet.right >= box.right - 1 && sheet.top > box.top && sheet.top < box.bottom;
-      const height = covered ? sheet.top - box.top : canvas.clientHeight;
+      const overlaps = sheet && sheet.right > box.left && sheet.left < box.right && sheet.bottom > box.top && sheet.top < box.bottom;
+      const avoid = overlaps ? { x0: sheet.left - box.left, y0: sheet.top - box.top, x1: sheet.right - box.left, y1: sheet.bottom - box.top } : null;
       const shapes: EdgeShape[] = items.map((it) => ({
         id: it.id,
         rings: it.geometry.coordinates.map((poly) => poly[0].map((c) => {
@@ -330,7 +332,7 @@ export function MapView() {
           return [p.x, p.y] as [number, number];
         })),
       }));
-      const spots = placeEdgeLabels(shapes, { width, height, margin: 8, box: { w: 180, h: 36 } });
+      const spots = placeEdgeLabels(shapes, { width, height, margin: 8, box: { w: 180, h: 36 }, avoid });
       for (const [id, mk] of markersById) {
         const spot = spots[id];
         if (!spot) {
@@ -352,7 +354,7 @@ export function MapView() {
       cancelAnimationFrame(frame);
       clear();
     };
-  }, [result, search, why, whyOpen, ready]);
+  }, [result, resultFor, search, why, whyOpen, ready]);
 
   // area names on the map: the bigger areas only, so they don't pile up
   useEffect(() => {

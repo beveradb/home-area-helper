@@ -4,7 +4,7 @@ import { scaleWords } from "../criteria";
 import { hasOutline } from "../map/regionOutline";
 import { howItsMade, reachLayers } from "../map/whyLayers";
 import { DECILE_COLOURS, WALK_COLOURS, WALK_SHADE } from "../map/style";
-import { useApp } from "../state/store";
+import { resultQuery, useApp } from "../state/store";
 import { areaChip, cap, t } from "../words";
 import { Icon } from "./Icon";
 import { Sheet } from "./Sheet";
@@ -19,13 +19,14 @@ export function WhySheet({ manifest, onClose }: { manifest: RegionManifest; onCl
   const setWhy = useApp((s) => s.setWhy);
   const result = useApp((s) => s.result);
   const search = useApp((s) => s.search);
+  const resultFor = useApp((s) => s.resultFor);
   const choropleth = useApp((s) => s.choropleth);
   const setChoropleth = useApp((s) => s.setChoropleth);
   const openSheet = useApp((s) => s.openSheet);
   const w = t(manifest.locale);
   // the two ends of the ramp in the region's words for that measure
   const ends = choropleth === WALK_SHADE ? ["Car-dependent", "Very walkable"] : scaleWords(manifest, choropleth ?? undefined);
-  const reach = reachLayers(result, search, manifest);
+  const reach = reachLayers(result, resultQuery({ resultFor, search }), manifest);
   const made = result ? howItsMade(result, reach, search.combine, w.neighbourhood) : "";
   const toggleReach = (key: string, on: boolean) => setWhy({ hiddenReach: on ? why.hiddenReach.filter((k) => k !== key) : [...why.hiddenReach, key] });
   return (

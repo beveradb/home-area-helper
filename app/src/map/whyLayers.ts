@@ -1,7 +1,6 @@
-import type { Mode, QueryResult, RegionManifest } from "@homearea/engine";
+import type { Mode, Query, QueryResult, RegionManifest } from "@homearea/engine";
 
 type MultiPolygon = GeoJSON.MultiPolygon;
-import type { SearchState } from "../state/types";
 import { modeLabel } from "../words";
 import { MODE_COLOURS, INK } from "./style";
 import { reachKey } from "../state/store";
@@ -17,10 +16,13 @@ export interface ReachLayer {
   geometry: MultiPolygon;
 }
 
-/** Every reach shape in a result, in the search's order, named with the time it was given. */
-export function reachLayers(result: QueryResult | null, search: SearchState, manifest: RegionManifest): ReachLayer[] {
+/**
+ * Every reach shape in a result, in the search's order, named with the time it was given. `query`
+ * is the search the result was worked out for (store resultQuery), so its targets line up.
+ */
+export function reachLayers(result: QueryResult | null, query: Pick<Query, "targets">, manifest: RegionManifest): ReachLayer[] {
   if (!result) return [];
-  const placed = search.targets.filter((t) => t.at);
+  const placed = query.targets;
   const many = result.targets.length > 1;
   const out: ReachLayer[] = [];
   result.targets.forEach((t, ti) => {

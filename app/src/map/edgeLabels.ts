@@ -21,6 +21,32 @@ export interface PlaceOptions {
   margin?: number;
   /** a label's box, to keep two from overlapping */
   box?: { w: number; h: number };
+  /** a part of the map covered by something else (a sheet), in the same pixels */
+  avoid?: { x0: number; y0: number; x1: number; y1: number } | null;
+}
+
+/** The part of segment a→b inside the box, as fractions along it (Liang–Barsky), or null. */
+function clip(a: Px, b: Px, x0: number, y0: number, x1: number, y1: number): [number, number] | null {
+  const dx = b[0] - a[0];
+  const dy = b[1] - a[1];
+  let t0 = 0;
+  let t1 = 1;
+  for (const [p, q] of [
+    [-dx, a[0] - x0],
+    [dx, x1 - a[0]],
+    [-dy, a[1] - y0],
+    [dy, y1 - a[1]],
+  ]) {
+    if (p === 0) {
+      if (q < 0) return null;
+      continue;
+    }
+    const r = q / p;
+    if (p < 0) t0 = Math.max(t0, r);
+    else t1 = Math.min(t1, r);
+    if (t0 > t1) return null;
+  }
+  return [t0, t1];
 }
 
 /** The way the k-th of n labels is pulled from the centre: first up, then round the clock. */
@@ -42,16 +68,25 @@ export function placeEdgeLabels(shapes: EdgeShape[], o: PlaceOptions): Record<st
   shapes.forEach((s, k) => {
     const [dx, dy] = direction(k, shapes.length);
     const inView: { p: Px; score: number }[] = [];
+    const av = o.avoid;
     const consider = (p: Px) => {
-      if (p[0] < mx || p[1] < my || p[0] > o.width - mx || p[1] > o.height - my) return;
+      // centred on its spot, a label must clear whatever covers the map
+      if (av && p[0] > av.x0 - box.w / 2 && p[0] < av.x1 + box.w / 2 && p[1] > av.y0 - box.h / 2 && p[1] < av.y1 + box.h / 2) return;
       inView.push({ p, score: (p[0] - cx) * dx + (p[1] - cy) * dy });
     };
-    // along each side, not just at corners: a long straight side can cross the screen
+    // along each side, not just at corners, and only the part of it on screen: a long straight
+    // side (a box, or any side when zoomed in) can cross the screen with both ends off it
     for (const ring of s.rings)
       for (let i = 1; i < ring.length; i++) {
         const [a, b] = [ring[i - 1], ring[i]];
-        const steps = Math.min(200, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / STEP));
-        for (let j = 0; j < steps; j++) consider([a[0] + ((b[0] - a[0]) * j) / steps, a[1] + ((b[1] - a[1]) * j) / steps]);
+        const part = clip(a, b, mx, my, o.width - mx, o.height - my);
+        if (!part) continue;
+        const len = Math.hypot(b[0] - a[0], b[1] - a[1]) * (part[1] - part[0]);
+        const steps = Math.max(1, Math.ceil(len / STEP));
+        for (let j = 0; j <= steps; j++) {
+          const f = part[0] + ((part[1] - part[0]) * j) / steps;
+          consider([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]);
+        }
       }
     inView.sort((a, b) => b.score - a.score);
     const clear = (p: Px) => placed.every((q) => Math.abs(q[0] - p[0]) > box.w || Math.abs(q[1] - p[1]) > box.h);

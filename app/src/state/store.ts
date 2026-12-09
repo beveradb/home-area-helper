@@ -169,6 +169,17 @@ export function toExtent(a: AreaDraft | null): Extent | null {
   return { kind: "circle", at: a.at, radiusM: a.miles * MILE_M, label: a.label || "the chosen area" };
 }
 
+/** The search the shown answer was worked out for (the current one until the first answer). */
+export function resultQuery(s: Pick<AppState, "resultFor" | "search">): Query {
+  if (s.resultFor)
+    try {
+      return JSON.parse(s.resultFor) as Query;
+    } catch {
+      // fall through to the current search
+    }
+  return toQuery(s.search);
+}
+
 export function toQuery(s: SearchState): Query {
   return {
     combine: s.combine,

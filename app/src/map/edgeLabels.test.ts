@@ -46,3 +46,15 @@ describe("labels on the edges of the why layers", () => {
     expect(Math.abs(a[0] - b[0]) > 150 || Math.abs(a[1] - b[1]) > 34).toBe(true);
   });
 });
+
+describe("labels when zoomed in or partly covered", () => {
+  test("a side far longer than the screen still gets its label where it crosses the screen", () => {
+    const huge = square(-400_000, 300, 400_000, 900_000);
+    expect(placeEdgeLabels([{ id: "a", rings: [huge] }], { width: 1000, height: 800 }).a?.[1]).toBeCloseTo(300);
+  });
+
+  test("no label under something covering the map", () => {
+    const spots = placeEdgeLabels([{ id: "a", rings: [square(100, 100, 900, 700)] }], { width: 1000, height: 800, avoid: { x0: 0, y0: 0, x1: 1000, y1: 400 } });
+    expect(spots.a![1]).toBeGreaterThan(400);
+  });
+});
