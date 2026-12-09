@@ -153,3 +153,20 @@ The France, Spain and Germany work belongs to the indices session.
     Long-running helpers now live in `~/.cache/hah-cloud/`.
 - **Disk:** the Mac's cache (78 GB, all 5,047 files checked in S3 by size) and old builds were
   deleted, taking free space from 28 GB to 122 GB. S3 `cache/` holds 134 GB.
+
+## Canada follow-ups from Andrew's checks (2026-12-09)
+- **The map opens on the whole region** (#102, app 2.33.1). Canada opened on the Windsor–Quebec
+  corridor, which cut off Vancouver. Andrew: "it should zoom in to show the whole country", for
+  every country. `initialView.ts` fits the region's area or box; `defaultView` is now only a
+  search hint.
+- **Basemap context** (#102). A map cut to a country's outline showed a blank band past the
+  border at low zoom. Zooms 0–7 are now uncut over the box plus 10° (Canada 47 MB).
+- **Timetable day** (#103, #104). Built on 2026-12-09, the first ordinary Tuesday a week ahead
+  was 2027-01-12, past the end of most Canadian feeds. 55 of 133 had no service, among them
+  TransLink, TTC, STM and OC Transpo: 30 minutes of transit from Vancouver reached 5.1 km²,
+  against 44.5 km² for 20 minutes of cycling. A recent Tuesday is now allowed when no future one
+  suits every feed. Canada uses 2026-12-08: 128 of 133 feeds, 945 k connections, and 60.8 km²
+  from Vancouver. Spain had the same bug (Cercanías at zero) and was rebuilt with the fix.
+- **`--from` lays runs over each other.** Combining sibling runs left a stale transit tile,
+  which `hah validate` caught. Documented: build on one chain.
+- Live: `ca/2026-12-09c`. The AWS quotas are 64 on-demand and 96 spot vCPUs.
