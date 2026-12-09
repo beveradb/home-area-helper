@@ -111,3 +111,45 @@ download it all again.
   also showed that on-demand launches had never worked: the launch template tagged a spot request
   that didn't exist. Fixed and tested.
 - Canada's address CSVs (all ten provinces) are being made on an on-demand builder for `ca`.
+
+## Canada as one region: live (2026-12-09, 03:20 UTC)
+`ca/2026-12-09` is live; `ca-on` is retired (`hah retire`, files kept in R2); app 2.33.0 has `/ca`,
+and `/ca/on` 301-redirects there; listings 0.13.0 (PR #100, and #94, #95, #99 for the tooling).
+The France, Spain and Germany work belongs to the indices session.
+- **Build** (`hah cloud build ca --step-by-step`), with the numbers in `DATA.md`, "Canada":
+  - Each step ran on its own builder. Total time was about 6 hours, much of it waiting: for free
+    vCPU quota (the other session's three countries), and two spot reclaim waves.
+  - Each step's run time: roads 38 min, geocode 17 min, walkability 8 min.
+  - `hah validate` 25/25. Corpus 660 cases, 96% first result right (Ontario alone was 91%). Named
+    searches 16/16.
+- **What it took, beyond the region module:**
+  - **Basemap split by area** (#94): 4.5 GB in 14 files.
+  - **Walkability in chunks:** one grid was 2.1 billion cells, killed at 64 and 128 GB.
+  - **`hah cloud`:**
+    - `--step-by-step` and `--from`;
+    - waiting for quota;
+    - spot retried before on demand;
+    - `--size xlarge`;
+    - following a run survives a dropped connection.
+  - **`hah retire`.**
+- **Decisions (check these):**
+  - **Places:** the province is shown after a place ("Kingston, Ontario"), as Australia shows its
+    states; for `ca-on` it was the county or city.
+  - **Hold-outs:** four municipalities across three provinces (Peterborough, Chatsworth,
+    Sherbrooke, Kamloops).
+  - **Territories:** in the region (map, roads, search, timetables) but with no neighbourhood index.
+  - **Homes:** Redfin.ca with one market for the whole country (a probe showed the market doesn't
+    narrow a shape search).
+  - **Example:** the `ca` example filters on situational vulnerability, since CIMD has no overall
+    score.
+- **Learned:**
+  - **Spot reclaims come in waves:** every builder at 20:50 UTC on 2026-12-08.
+  - **The account's quotas:** 16 vCPUs on demand and 32 spot. Increases to 64 and 96 are open
+    AWS support cases.
+  - **Two sessions building at once** contend for those quotas.
+  - **`hah publish`'s cache purge** answers "Authentication error": the token can't purge. It's
+    harmless, because `regions.json` has a 5-minute cache life.
+  - **Scratchpad cleanup:** this session's temp folder was cleaned under a running upload loop.
+    Long-running helpers now live in `~/.cache/hah-cloud/`.
+- **Disk:** the Mac's cache (78 GB, all 5,047 files checked in S3 by size) and old builds were
+  deleted, taking free space from 28 GB to 122 GB. S3 `cache/` holds 134 GB.
