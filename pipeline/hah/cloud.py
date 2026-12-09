@@ -336,7 +336,8 @@ def cmd_build(args: argparse.Namespace) -> None:
     if args.publish:
         version = f" --version {shlex.quote(args.version)}" if args.version else ""
         # the live checks are started from here when the run ends (the builder has no gh)
-        cmds.append(f"uv run hah publish {shlex.quote(region)} --no-live-checks{version}")
+        accept = "".join(f" --accept {shlex.quote(a)}" for a in (args.accept or []))
+        cmds.append(f"uv run hah publish {shlex.quote(region)} --no-live-checks{version}{accept}")
     run, rc = start(args, " && ".join(cmds))
     if args.publish and not args.detach and rc == 0:
         from .publish import start_live_checks
@@ -524,6 +525,8 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
     b = cs.add_parser("build", help="build a region (and with --publish, publish it)")
     b.add_argument("region")
     b.add_argument("--publish", action="store_true")
+    b.add_argument("--accept", action="append", default=[], metavar="ID=REASON",
+                   help="with --publish: accept a `hah plausible` warning, with the reason (hah publish --accept)")
     b.add_argument("--version", help="data version for the publish (default: the manifest's)")
     b.add_argument("--step-by-step", action="store_true",
                    help="one build step a run, each saved: for long builds on spot (an interruption loses a step)")

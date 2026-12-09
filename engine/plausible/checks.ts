@@ -1,0 +1,342 @@
+/**
+ * Plausibility: is a region's answer believable? (docs/TESTING.md, "Plausibility")
+ *
+ * The comparisons a person makes at a glance, generated for every region from data:
+ * - targets are the region's biggest towns from GeoNames (towns.json), not from the build;
+ * - the rules are ratios between answers (more time reaches more; a bike beats walking; transit
+ *   beats walking in a city), so no number is tuned to one region;
+ * - peers: the same ratios in comparable cities in other regions.
+ *
+ * Pure functions here; `scripts/plausible.ts` runs the searches and writes the report.
+ */
+
+export type Level = "FAIL" | "WARN" | "PASS";
+
+export interface Finding {
+  /** stable id, `rule` or `rule@Town`: what `--accept` names */
+  id: string;
+  level: Level;
+  message: string;
+  /** set when a warning was accepted, with the reason given */
+  accepted?: string;
+}
+
+/** [name, lon, lat, population, country, admin1] (towns.json, from GeoNames cities15000) */
+export type TownRow = [string, number, number, number, string, string];
+
+export interface Town {
+  name: string;
+  at: [number, number];
+  pop: number;
+}
+
+/** Areas in km² by query key ("walk30", "transit30", ...); null where the search failed. */
+export interface TownMeasure {
+  town: Town;
+  areas: Record<string, number | null>;
+  /** query key -> error message, for searches that threw */
+  errors: Record<string, string>;
+  /** biggest town only: share (0..1) of a circle round it that a neighbourhood filter keeps */
+  filterShares?: { deprivation?: number; walkability?: number };
+}
+
+export interface RegionResult {
+  region: string;
+  version: string;
+  measuredAt: string;
+  transitDate?: string;
+  modes: string[];
+  towns: TownMeasure[];
+  findings: Finding[];
+  /** per town of PEER_MIN_POP or more: the numbers peers are compared on */
+  peers: PeerRow[];
+}
+
+export interface PeerRow {
+  region: string;
+  town: string;
+  pop: number;
+  /** transit 30 ÷ walk 30, where the region offers transit */
+  transitRatio?: number;
+  /** cycle 20 ÷ walk 20 */
+  cycleRatio?: number;
+  /** drive 20 ÷ walk 20 */
+  driveRatio?: number;
+}
+
+export const ROAD_QUERIES = [
+  ["walk", 30],
+  ["walk", 20],
+  ["walk", 10],
+  ["cycle", 20],
+  ["drive", 20],
+] as const;
+export const TRANSIT_MINUTES = 30;
+/** towns of this size or more should have public transport worth the name, where the region has it */
+export const CITY_POP = 200_000;
+/** in a city this size, public transport that doesn't beat walking is a broken build, not a gap */
+export const BIG_CITY_POP = 1_000_000;
+/** towns this size or more are compared with their peers in other regions */
+export const PEER_MIN_POP = 500_000;
+/** a town closer than this to a bigger one is the same city (New York and Brooklyn) */
+export const SAME_CITY_M = 15_000;
+
+/** GeoNames country (and first-level area) for a region id, where the id doesn't say it plainly. */
+const REGION_PLACES: Record<string, { cc: string; admin1?: string[]; notAdmin1?: string[] }> = {
+  gb: { cc: "GB", notAdmin1: ["NIR"] },
+  nir: { cc: "GB", admin1: ["NIR"] },
+  isl: { cc: "IS" },
+  "ca-on": { cc: "CA", admin1: ["08"] },
+};
+
+/** The GeoNames filter for a region: `us-xx` is a state, a two-letter id is a country. */
+export function regionPlaces(region: string): { cc: string; admin1?: string[]; notAdmin1?: string[] } | null {
+  if (REGION_PLACES[region]) return REGION_PLACES[region];
+  const us = /^us-([a-z]{2})$/.exec(region);
+  if (us) return { cc: "US", admin1: [us[1].toUpperCase()] };
+  if (/^[a-z]{2}$/.test(region)) return { cc: region.toUpperCase() };
+  return null;
+}
+
+export function pointInRing(p: [number, number], ring: [number, number][]): boolean {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if (yi > p[1] !== yj > p[1] && p[0] < ((xj - xi) * (p[1] - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+
+function distanceM(a: [number, number], b: [number, number]): number {
+  const r = Math.PI / 180;
+  const x = (b[0] - a[0]) * r * Math.cos(((a[1] + b[1]) / 2) * r);
+  const y = (b[1] - a[1]) * r;
+  return Math.hypot(x, y) * 6_371_000;
+}
+
+/**
+ * A region's biggest towns: in its country (and state), inside its area (or box), biggest first,
+ * one per city (a town within SAME_CITY_M of a bigger one is left out).
+ */
+export function pickTowns(
+  rows: TownRow[],
+  region: string,
+  bbox: [number, number, number, number],
+  area: [number, number][] | undefined,
+  n: number,
+): Town[] {
+  const where = regionPlaces(region);
+  if (!where) return [];
+  const out: Town[] = [];
+  for (const [name, lon, lat, pop, cc, admin1] of rows) {
+    if (cc !== where.cc) continue;
+    if (where.admin1 && !where.admin1.includes(admin1)) continue;
+    if (where.notAdmin1?.includes(admin1)) continue;
+    const at: [number, number] = [lon, lat];
+    if (lon < bbox[0] || lon > bbox[2] || lat < bbox[1] || lat > bbox[3]) continue;
+    if (area && area.length > 3 && !pointInRing(at, area)) continue;
+    if (out.some((t) => distanceM(t.at, at) < SAME_CITY_M)) continue;
+    out.push({ name, at, pop });
+    if (out.length >= n) break;
+  }
+  return out;
+}
+
+/** how far from a town's GeoNames point its centre may be looked for */
+export const CENTRE_RADIUS_M = 3000;
+const CENTRE_CELL_M = 500;
+
+/**
+ * A town's centre for transit: the 500 m cell with the most stops within 3 km of its GeoNames
+ * point (the mean of those stops). GeoNames puts some cities on a park or a hill (Montréal: Mount
+ * Royal, out of reach of any stop in a short walk), where no one would start a transit search.
+ * The point itself when no stop is near.
+ */
+export function busiestSpot(lon: ArrayLike<number>, lat: ArrayLike<number>, at: [number, number], radiusM = CENTRE_RADIUS_M): [number, number] {
+  const r = Math.PI / 180;
+  const kx = Math.cos(at[1] * r) * r * 6_371_000;
+  const ky = r * 6_371_000;
+  const cells = new Map<string, { n: number; sx: number; sy: number }>();
+  for (let i = 0; i < lon.length; i++) {
+    const x = (lon[i] - at[0]) * kx;
+    const y = (lat[i] - at[1]) * ky;
+    if (Math.abs(x) > radiusM || Math.abs(y) > radiusM || Math.hypot(x, y) > radiusM) continue;
+    const key = `${Math.floor(x / CENTRE_CELL_M)},${Math.floor(y / CENTRE_CELL_M)}`;
+    const c = cells.get(key) ?? { n: 0, sx: 0, sy: 0 };
+    c.n++;
+    c.sx += lon[i];
+    c.sy += lat[i];
+    cells.set(key, c);
+  }
+  let best: { n: number; sx: number; sy: number } | null = null;
+  for (const c of cells.values()) if (!best || c.n > best.n) best = c;
+  return best ? [best.sx / best.n, best.sy / best.n] : at;
+}
+
+const fmt = (x: number | null | undefined) => (x == null ? "none" : `${x.toFixed(1)} km²`);
+
+/** The rules for one town. `transitModes`: the transit modes the region offers. */
+export function townFindings(m: TownMeasure, transitModes: string[]): Finding[] {
+  const out: Finding[] = [];
+  const t = m.town.name;
+  const a = m.areas;
+  const add = (rule: string, level: Level, message: string) => out.push({ id: `${rule}@${t}`, level, message: `${t}: ${message}` });
+
+  for (const [key, err] of Object.entries(m.errors)) {
+    add(`search-${key}`, "FAIL", `${key} failed: ${err}`);
+  }
+  const w10 = a.walk10, w20 = a.walk20, w30 = a.walk30, c20 = a.cycle20, d20 = a.drive20;
+  if (w10 != null && w20 != null && w30 != null) {
+    if (!(w10 > 0 && w20 > w10 && w30 > w20)) add("more-time", "FAIL", `walking 10, 20, 30 min reach ${fmt(w10)}, ${fmt(w20)}, ${fmt(w30)}: more time should reach more`);
+    else add("more-time", "PASS", `walking 10/20/30 min: ${fmt(w10)} < ${fmt(w20)} < ${fmt(w30)}`);
+  }
+  if (c20 != null && w20 != null) {
+    if (c20 < 1.5 * w20) add("cycle-beats-walk", "FAIL", `cycling 20 min reaches ${fmt(c20)}, walking 20 min ${fmt(w20)}: a bike should reach at least 1.5× as far`);
+    else add("cycle-beats-walk", "PASS", `cycle 20 ${fmt(c20)} vs walk 20 ${fmt(w20)}`);
+  }
+  if (d20 != null && c20 != null) {
+    if (d20 < c20) add("drive-beats-cycle", "FAIL", `driving 20 min reaches ${fmt(d20)}, cycling ${fmt(c20)}: a car should reach at least as far`);
+    else add("drive-beats-cycle", "PASS", `drive 20 ${fmt(d20)} vs cycle 20 ${fmt(c20)}`);
+  }
+  if (transitModes.includes("transit")) {
+    const any = a.transit30;
+    for (const mode of transitModes.filter((x) => x !== "transit")) {
+      const one = a[`${mode}30`];
+      if (any == null || one == null) continue;
+      if (any < 0.98 * one) add(`any-covers-${mode}`, "FAIL", `any public transport 30 min reaches ${fmt(any)}, ${mode} alone ${fmt(one)}: "any" should cover each`);
+    }
+  }
+  const tr = a.transit30 ?? null;
+  if (tr != null && w30 != null && w30 > 0) {
+    const ratio = tr / w30;
+    if (m.town.pop >= CITY_POP && ratio < 1.5)
+      add("transit-beats-walk", m.town.pop >= BIG_CITY_POP ? "FAIL" : "WARN", `public transport 30 min reaches ${fmt(tr)}, walking 30 min ${fmt(w30)} (${ratio.toFixed(1)}×) in a town of ${m.town.pop.toLocaleString("en")}: a city's transit should reach at least 1.5× as far`);
+    else if (ratio < 1) add("transit-beats-walk", "WARN", `public transport 30 min reaches ${fmt(tr)}, less than walking 30 min ${fmt(w30)}`);
+    else add("transit-beats-walk", "PASS", `transit 30 ${fmt(tr)} = ${ratio.toFixed(1)}× walk 30`);
+  }
+  const fs = m.filterShares;
+  if (fs?.deprivation != null) {
+    if (fs.deprivation < 0.02 || fs.deprivation > 0.98)
+      add("measure-varies", "WARN", `the top half of the neighbourhood measure keeps ${(fs.deprivation * 100).toFixed(0)}% of 5 km round the centre: the measure looks flat here`);
+    else add("measure-varies", "PASS", `top half of the measure keeps ${(fs.deprivation * 100).toFixed(0)}% of 5 km round the centre`);
+  }
+  if (fs?.walkability != null) {
+    if (fs.walkability < 0.02 || fs.walkability > 0.98)
+      add("walkability-varies", "WARN", `"very walkable" keeps ${(fs.walkability * 100).toFixed(0)}% of 5 km round the centre: walkability looks flat here`);
+    else add("walkability-varies", "PASS", `"very walkable" keeps ${(fs.walkability * 100).toFixed(0)}% of 5 km round the centre`);
+  }
+  return out;
+}
+
+/**
+ * Rules across a region's towns. Public transport that doesn't beat walking in one city is a
+ * warning (its agency may publish no timetable); in a city of a million, or in a third of the
+ * region's cities, it's a broken build (Canada's timetable day, 2026-12-09: TTC, STM and TransLink had no service).
+ */
+export function regionFindings(towns: TownMeasure[], transitModes: string[]): Finding[] {
+  const out: Finding[] = [];
+  if (!towns.length) {
+    out.push({ id: "towns", level: "FAIL", message: "no towns of 15,000+ people found for this region in towns.json: add it to REGION_PLACES in engine/plausible/checks.ts" });
+    return out;
+  }
+  if (transitModes.includes("transit")) {
+    const cities = towns.filter((t) => t.town.pop >= CITY_POP && t.areas.transit30 != null && t.areas.walk30);
+    const pool = cities.length ? cities : towns.filter((t) => t.areas.transit30 != null && t.areas.walk30);
+    const bar = cities.length ? 1.5 : 1;
+    const good = pool.filter((t) => (t.areas.transit30 as number) >= bar * (t.areas.walk30 as number));
+    if (pool.length && (pool.length - good.length) * 3 >= pool.length)
+      out.push({
+        id: "transit-region",
+        level: "FAIL",
+        message: `public transport beats walking ${bar}× in ${good.length} of ${pool.length} ${cities.length ? "cities" : "towns"} (${pool
+          .map((t) => `${t.town.name} ${((t.areas.transit30 as number) / (t.areas.walk30 as number)).toFixed(1)}×`)
+          .join(", ")}): the timetables are missing service (the service day? a big feed?)`,
+      });
+    else if (pool.length) out.push({ id: "transit-region", level: "PASS", message: `public transport beats walking in ${good.length} of ${pool.length} ${cities.length ? "cities" : "towns"}` });
+  }
+  for (const t of towns) out.push(...townFindings(t, transitModes));
+  return out;
+}
+
+export function peerRows(region: string, towns: TownMeasure[]): PeerRow[] {
+  return towns
+    .filter((t) => t.town.pop >= PEER_MIN_POP)
+    .map((t) => {
+      const a = t.areas;
+      const row: PeerRow = { region, town: t.town.name, pop: t.town.pop };
+      if (a.transit30 != null && a.walk30) row.transitRatio = a.transit30 / a.walk30;
+      if (a.cycle20 != null && a.walk20) row.cycleRatio = a.cycle20 / a.walk20;
+      if (a.drive20 != null && a.walk20) row.driveRatio = a.drive20 / a.walk20;
+      return row;
+    });
+}
+
+function median(xs: number[]): number {
+  const s = [...xs].sort((a, b) => a - b);
+  const m = s.length >> 1;
+  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+}
+
+/** Enough peers to say what's normal */
+export const MIN_PEERS = 5;
+/** a city under this share of its peers' median stands out */
+export const PEER_FLOOR = 1 / 3;
+
+/**
+ * This region's cities against the same numbers in other regions' cities (warnings): Vancouver at
+ * 0.4× transit-to-walk beside Toronto and Montréal at 5× would have stood out at once.
+ */
+export function peerFindings(region: string, mine: PeerRow[], others: PeerRow[]): Finding[] {
+  const out: Finding[] = [];
+  const pool = others.filter((r) => r.region !== region);
+  for (const key of ["transitRatio", "cycleRatio", "driveRatio"] as const) {
+    const vals = pool.map((r) => r[key]).filter((v): v is number => v != null && Number.isFinite(v));
+    if (vals.length < MIN_PEERS) continue;
+    const med = median(vals);
+    for (const r of mine) {
+      const v = r[key];
+      if (v == null) continue;
+      const label = { transitRatio: "transit 30 ÷ walk 30", cycleRatio: "cycle 20 ÷ walk 20", driveRatio: "drive 20 ÷ walk 20" }[key];
+      if (v < med * PEER_FLOOR)
+        out.push({ id: `peer-${key}@${r.town}`, level: "WARN", message: `${r.town}: ${label} is ${v.toFixed(1)}×, against a median of ${med.toFixed(1)}× in ${vals.length} cities of 500,000+ in other regions` });
+    }
+  }
+  return out;
+}
+
+/**
+ * Accepted warnings: `rule` (every town) or `rule@Town`, with a reason. A FAIL can't be accepted.
+ * Returns the findings with `accepted` set where it applies.
+ */
+export function applyAccepted(findings: Finding[], accepted: Record<string, string>): Finding[] {
+  return findings.map((f) => {
+    if (f.level !== "WARN") return f;
+    const rule = f.id.split("@")[0];
+    const reason = accepted[f.id] ?? accepted[rule];
+    return reason ? { ...f, accepted: reason } : f;
+  });
+}
+
+/** What stops a publish or a merge: a FAIL, or a warning nobody accepted. */
+export function blocking(findings: Finding[]): Finding[] {
+  return findings.filter((f) => f.level === "FAIL" || (f.level === "WARN" && !f.accepted));
+}
+
+/** The sanity sheet: one page a session reads before calling a region done. */
+export function sheet(r: RegionResult): string {
+  const lines: string[] = [];
+  const block = blocking(r.findings);
+  lines.push(`# ${r.region} ${r.version}: ${block.length ? `${block.length} to fix` : "plausible"}`, "");
+  lines.push(`Measured ${r.measuredAt}${r.transitDate ? `; timetables for ${r.transitDate}` : ""}; modes ${r.modes.join(", ")}.`, "");
+  const keys = [...new Set(r.towns.flatMap((t) => Object.keys(t.areas)))];
+  lines.push(`| Town | Population | ${keys.join(" | ")} |`, `|---|---:|${keys.map(() => "---:").join("|")}|`);
+  for (const t of r.towns)
+    lines.push(`| ${t.town.name} | ${t.town.pop.toLocaleString("en")} | ${keys.map((k) => (t.areas[k] == null ? "—" : t.areas[k]!.toFixed(1))).join(" | ")} |`);
+  lines.push("", "Areas in km². Walk, cycle and drive at 10–30 minutes; public transport at 30.", "");
+  const order: Record<Level, number> = { FAIL: 0, WARN: 1, PASS: 2 };
+  lines.push("## Findings", "");
+  for (const f of [...r.findings].sort((a, b) => order[a.level] - order[b.level]))
+    lines.push(`- **${f.level}${f.accepted ? " (accepted)" : ""}** \`${f.id}\`: ${f.message}${f.accepted ? ` — accepted: ${f.accepted}` : ""}`);
+  return `${lines.join("\n")}\n`;
+}

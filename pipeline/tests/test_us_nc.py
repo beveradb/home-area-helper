@@ -172,7 +172,7 @@ def test_build_geocode_keeps_to_the_area(cache, tmp_path, monkeypatch):
     monkeypatch.setattr(tiger, "read_ranges", ranges)
     asked = []
     monkeypatch.setattr(address_points, "read_points",
-                        lambda ap, bbox: asked.append((ap, bbox)) or ([("Fayetteville Street", "150", "Raleigh", "27601", -0.245, 52.57)], 9))
+                        lambda ap, bbox, tally=None: asked.append((ap, bbox)) or ([("Fayetteville Street", "150", "Raleigh", "27601", -0.245, 52.57)], 9))
     meta = us_nc.build_geocode(tmp_path)
     assert seen == [(BBOX, True, False)]
     assert asked == [(us_nc.ADDRESS_POINTS, BBOX)]
@@ -200,6 +200,6 @@ def test_build_geocode_without_address_points(cache, tmp_path, monkeypatch):
     monkeypatch.setattr(us_nc.STATE, "clip", type("Everywhere", (), {"contains": staticmethod(lambda lon, lat: True)}))
 
     monkeypatch.setattr(tiger, "read_ranges", lambda bbox, within=None: [])
-    monkeypatch.setattr(address_points, "read_points", lambda ap, bbox: pytest.fail("the points were read"))
+    monkeypatch.setattr(address_points, "read_points", lambda ap, bbox, tally=None: pytest.fail("the points were read"))
     meta = us_nc.build_geocode(tmp_path)
     assert meta["addressPoints"] == 0 and meta["addressPointsHeldOut"] == 0

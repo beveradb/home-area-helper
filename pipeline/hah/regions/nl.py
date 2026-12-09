@@ -184,6 +184,7 @@ def build_geocode(out_dir: Path) -> dict:
     admin = AdminAreas((3, 4, 8), show_level=4, home="Nederland")
     # HAH_NO_ADDRESS_POINTS=1 builds without the BAG at all (no addresses, no postcodes): what
     # OpenStreetMap alone gives, to compare
+    tally: dict = {}
     if os.environ.get("HAH_NO_ADDRESS_POINTS"):
         points, held, pcs = [], 0, build_nl_postcodes([], out_dir)
     else:
@@ -192,9 +193,11 @@ def build_geocode(out_dir: Path) -> dict:
         every = address_points.read_points(AddressPoints(source=BAG, schema="bag"), REGION["bbox"])[0]
         pcs = build_nl_postcodes(every, out_dir)
         del every
-        points, held = address_points.read_points(ADDRESS_POINTS, REGION["bbox"])
+        points, held = address_points.read_points(ADDRESS_POINTS, REGION["bbox"], tally)
     entries, found = build_find(osm_pbf(), out_dir, cache_dir() / "find", admin=admin, points=points)
     found["addressPointsHeldOut"] = held
+    if tally:
+        found["addressPoints"] = tally  # rows in the box and kept: validate.check_shortfalls
     names = write_gazetteer(entries, out_dir)
     meta = {**pcs, **names, **found, **write_near(entries, out_dir)}
     (out_dir / "geocode" / "geocode-meta.json").write_text(json.dumps(meta, indent=1))

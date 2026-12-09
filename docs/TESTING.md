@@ -9,7 +9,8 @@ the code against fixtures written to fit it. So there are two kinds of test here
 | Unit (engine, app, pipeline, listings) | logic, against small fixtures | `npm test`, `cd pipeline && uv run pytest`, `cd listings && uv run pytest` | every PR that touches that part (docs-only PRs run none) |
 | Fuzz and property tests | parsers and share links that throw, hang or misread | `app/src/*.fuzz.test.ts` (fast-check) | every PR |
 | End-to-end, fixture region | the UI's journeys on a fake Peterborough region | `cd app && npx playwright test` | every PR that touches the app, engine or packages |
-| `hah validate` | a build missing data, broken paths, oversized shards | `uv run hah validate <region>`; runs after `hah build` and before `hah publish` | every build |
+| `hah validate` | a build missing data, broken paths, oversized shards, big transit feeds with no service, steps that did less | `uv run hah validate <region>`; runs after `hah build` and before `hah publish` | every build |
+| Plausibility, real searches | answers that aren't believable: transit no better than walking in a city, more time reaching less, a flat measure, a city far from its peers | `uv run hah plausible <region>` (`engine/scripts/plausible.ts`); every live region on engine PRs | every publish (blocks it); every PR touching `engine/` (blocks the merge); never on a schedule |
 | Real searches, named | real queries people typed, hand-checked | `app/src/search.data.test.ts` | nightly, after publish |
 | Search corpus, scored | how often search is right, by kind of query | `app/src/search.corpus.test.ts`, `app/corpus/search/` | nightly, after publish |
 | Persona journeys, real data | each person in PRODUCT.md, start to answer, with real inputs; time to answer | `app/e2e/live/personas.spec.ts` | nightly, after deploy |
@@ -49,6 +50,54 @@ HAH_CORPUS_DIR=../docs/handoff/2026-12-02-search-failures HAH_DATA_URL=… npx v
 `geocode.test.ts` that reproduces it with a small fixture, fix it, then re-run the corpus for every
 region to see nothing else dropped (ranking changes often trade one kind of query for another:
 the floors exist to catch that).
+
+## Plausibility: is the answer believable?
+
+On 2026-12-09, 30 minutes of public transport from Vancouver reached 5.1 km², less than a 20 minute
+bike ride, and every test passed: they asked whether the pieces were there, not whether the answer
+made sense. The day picked for the timetables was past the end of 55 of 133 feeds (TTC, STM and
+TransLink among them). The clues were in a build log nobody read. The plausibility suite makes the
+comparisons a person makes at a glance, for every region, from data:
+
+- **Targets** are the region's biggest towns from GeoNames (`engine/plausible/towns.json`), a list
+  kept apart from the build. For transit each search starts at the busiest 500 m of stops within
+  3 km of the town's point (GeoNames puts Montréal on Mount Royal).
+- **Rules** (`engine/plausible/checks.ts`) compare answers with each other, not with numbers fitted
+  to one region:
+
+| Rule | Level |
+|---|---|
+| walking 10 < 20 < 30 minutes, each > 0; no search throws | FAIL |
+| cycle 20 ≥ 1.5 × walk 20; drive 20 ≥ cycle 20 | FAIL |
+| "any public transport" 30 ≥ each single mode's 30 | FAIL |
+| transit 30 ≥ 1.5 × walk 30 in a town of 200,000+ | WARN; FAIL at 1,000,000+, or in a third of the region's cities |
+| transit 30 ≥ walk 30 in a smaller town | WARN |
+| the top half of the measure, and "very walkable", keep 2–98% of 5 km round the biggest town | WARN (a flat measure) |
+| a city of 500,000+ under a third of the median of its peers in other regions (transit ÷ walk, cycle ÷ walk, drive ÷ walk) | WARN |
+
+- **Blocks:** any FAIL, and any WARN nobody accepted with a reason (`OPERATIONS.md`, "Is the answer
+  believable?"). It is fully automated: no one is sent anything. The session publishing a region
+  fixes or accepts each warning, and reads `plausible.md`.
+- **Runs:** at every publish (`hah publish`), on the build before upload. On every PR that touches
+  `engine/src`, CI runs it over every live region, 2 towns each, against data.homearea.info. Never
+  on a schedule (Andrew, 2026-12-09).
+- **Proof:** `ca/2026-12-09b` (timetables for 2027-01-12, still in R2) fails it: transit beats
+  walking in 3 of 5 cities, Toronto 0.6×, Montréal 0.3×. `ca/2026-12-09c` passes.
+
+```sh
+cd engine
+npx tsx scripts/plausible.ts --region ca --data https://data.homearea.info/ca/2026-12-09b   # a published version
+npx tsx scripts/plausible.ts --region ca --data ../pipeline/out/ca                          # a build
+npx tsx scripts/plausible.ts --all --towns 2 --out /tmp/p                                  # every live region
+```
+
+Not covered here, and why:
+- **Rendered pictures, and a vision model's verdict:** not built. The two picture failures seen so
+  far are prevented by construction (#102): the basemap's context zooms, and a first view fitted
+  to the region's area.
+- **Homes found:** the listings contract checks the service nightly. A real lookup goes through
+  Turnstile and the sources' rate limits.
+- **Towns over a border:** `validate.check_neighbours` covers the US states.
 
 ## Persona journeys
 

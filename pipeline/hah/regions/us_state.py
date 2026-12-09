@@ -286,16 +286,19 @@ class UsState:
         # states (4) and counties (6); places outside the home state rank after those in it
         admin = AdminAreas((4, 6), show_level=6, home=self.name)
         # address points, where the state publishes them; HAH_NO_ADDRESS_POINTS=1 builds without (to compare)
+        tally: dict = {}
         if self.address_points is None or os.environ.get("HAH_NO_ADDRESS_POINTS"):
             points, held = [], 0
         else:
-            points, held = address_points.read_points(self.address_points, self.bbox)
+            points, held = address_points.read_points(self.address_points, self.bbox, tally)
         # Census address ranges place house numbers OSM doesn't map ("612 Joan St"); one pass over
         # the extract for the gazetteer's places and the index of everything else (find.py)
         ranges = tiger.read_ranges(self.bbox, within=within)
         entries, found = build_find(self.osm_pbf(), out_dir, cache_dir() / "find", ranges=ranges, admin=admin,
                                     points=points, within=within)
         found["addressPointsHeldOut"] = held
+        if tally:
+            found["addressPoints"] = tally  # rows in the box and kept: validate.check_shortfalls
         names = write_gazetteer(entries, out_dir)
         meta = {**zips, **names, **found, **write_near(entries, out_dir)}
         (out_dir / "geocode" / "geocode-meta.json").write_text(json.dumps(meta, indent=1))

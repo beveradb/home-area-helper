@@ -256,3 +256,11 @@ def test_a_town_written_with_its_kind_first_is_the_town():
     assert ap.nena_city({"Post_Comm": "Village of Shorewood Hills"}) == "Shorewood Hills"
     assert ap.nena_city({"Post_Comm": "TOWN OF"}) == "Town Of"  # nothing follows: left alone
     assert ap.nena_city({"Post_Comm": "Townsend"}) == "Townsend"
+
+
+def test_a_tally_counts_rows_in_the_box_and_rows_kept():
+    """validate.check_shortfalls fails a register whose rows stop reading (its fields changed)."""
+    rows = [nena(), nena(St_Name=""), nena(Add_Number=""), nena(X="-90.0")]
+    tally: dict = {}
+    pts, _ = ap.parse_rows(rows, "nena", BBOX, tally=tally)
+    assert len(pts) == 1 and tally == {"inBox": 3, "kept": 1}

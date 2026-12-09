@@ -27,6 +27,7 @@ jobs:
       e2e: ${{ steps.filter.outputs.node == 'true' || steps.app.outputs.runtime == 'true' || steps.site.outputs.changed == 'true' }}
       pipeline: ${{ steps.filter.outputs.pipeline }}
       listings: ${{ steps.filter.outputs.listings }}
+      engine: ${{ steps.filter.outputs.engine }}
       playwright: ${{ steps.pw.outputs.version }}
     steps:
       - uses: actions/checkout@v4
@@ -53,6 +54,11 @@ jobs:
             listings:
               - *ci
               - listings/**
+            engine:
+              - *ci
+              - engine/src/**
+              - engine/plausible/**
+              - engine/scripts/plausible.ts
       # The app files the end-to-end suite exercises: not the live checks, corpus or scripts.
       # (A negated pattern only excludes when every pattern must match, hence a second step.)
       - uses: dorny/paths-filter@v3
@@ -92,6 +98,30 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  # The engine's answers on real data, every live region: a change to routing, speeds or how
+  # transit is read changes every region at once. Blocks the merge on a FAIL (docs/TESTING.md,
+  # "Plausibility"). Reads only data.homearea.info; regions' accepted warnings don't block.
+  plausible:
+    name: Plausible answers, every live region (engine changes)
+    needs: changes
+    if: github.event_name == 'pull_request' && needs.changes.outputs.engine == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --workspace engine
+      - run: npx tsx scripts/plausible.ts --all --towns 2 --jobs 4 --out ../plausible-out
+        working-directory: engine
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: plausible-sheets
+          path: plausible-out
 
   pipeline:
     name: Pipeline (pytest, fixture data only)
