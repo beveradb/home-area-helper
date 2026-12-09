@@ -13,6 +13,9 @@ def test_normalise_and_keys():
     assert normalise("St. Albans") == "st albans"
     assert normalise("Bryn-y-Maen (Conwy)") == "bryn y maen conwy"
     assert shard_keys("Edinburgh Waverley") == {"ed", "wa"}
+    # stop words are never looked up when another word is typed (app STOP): not filed under them
+    assert shard_keys("Saint-Martin-de-la-Place") == {"sa", "ma", "pl"} and shard_keys("Le Mans") == {"ma"}
+    assert shard_keys("The") == {"th"}
     assert postcode_key("CB2 1TN") == ("CB2", "CB21TN")
     assert postcode_key("B1  1AA") == ("B1", "B11AA")
 
@@ -185,6 +188,15 @@ def test_build_nl_postcodes(tmp_path):
     assert a["1012NX"] == [4.8915, 52.3702]
     assert a["1012"] == [4.89325, 52.3731]  # the middle of its two postcodes
     assert json.loads((tmp_path / "geocode/pc/3511.json").read_text()) == {"3511AB": [5.111, 52.091], "3511": [5.111, 52.091]}
+
+
+def test_a_heavy_names_shard_keeps_its_best_ranked_entries(tmp_path):
+    entries = [[f"Champ {i}", "locality", 1.0, 45.0, 40, ""] for i in range(200)] + [["Chartres", "city", 1.5, 48.4, 100_000, ""]]
+    stats = write_gazetteer(entries, tmp_path, max_bytes=2_000)
+    shard = json.loads((tmp_path / "geocode/names/ch.json").read_text())
+    assert shard[0][0] == "Chartres" and len(shard) < 201 and len((tmp_path / "geocode/names/ch.json").read_bytes()) <= 2_000
+    assert stats["namesTrimmed"]["ch"] == 201 - len(shard)
+    assert write_gazetteer(entries[:3], tmp_path / "small").get("namesTrimmed") is None
 
 
 def test_a_shard_still_too_heavy_keeps_its_best_ranked(tmp_path):

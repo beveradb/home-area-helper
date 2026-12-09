@@ -45,7 +45,8 @@ STALE_TIMETABLE_DAYS = 28
 # town, every one of them only under that word) is 4.2 MB raw, 1.12 MB gzipped (2026-12-05); the
 # fix is to split a whole word that heavy by town (a format change in find.py and geocode.ts)
 # Missouri's "highway" (its 911 addresses are on "State Highway 5", "Highway KK") is 4.74 MB raw
-# (2026-12-08): the limit went from 4.5 to 5 MB for it. The fix is still the split by town.
+# (2026-12-08): the limit went from 4.5 to 5 MB for it. Since France (2026-12-08) a street word
+# over 4 MB is split by town (``TOWN_SPLIT`` in find.py), so a rebuild brings these under it.
 MAX_SHARD_BYTES = 5_000_000
 COUNTS_FILE = "counts.json"
 SHARD_KINDS = ("find", "addr", "names", "pc")

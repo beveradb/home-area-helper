@@ -1,0 +1,560 @@
+{"q": "13 Rue des Frères Lumière, 68000 Colmar, France", "cat": "address-full", "at": [7.37191, 48.11096], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "13 rue gambetta colmar", "cat": "address-typed", "at": [7.34918, 48.07214], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "73 Route de Rouffach, 68000 Colmar, France", "cat": "address-full", "at": [7.34299, 48.06661], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "2 lotissement desbouis florac trois rivières", "cat": "address-typed", "at": [3.5919, 44.32689], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "2 Rue du Vieux-Muhlbach, Colmar", "cat": "address", "at": [7.34962, 48.0862], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "3 Rue de l'Abbé Wetterlé, Colmar", "cat": "address", "at": [7.36758, 48.08488], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "13 Rue de Genève, 68000 Colmar, France", "cat": "address-full", "at": [7.33166, 48.07337], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "24 Rue des Bonnes Gens, Colmar", "cat": "address", "at": [7.37042, 48.08372], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "23 Rue des Serruriers, 68000 Colmar, France", "cat": "address-full", "at": [7.35658, 48.07798], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "1 rue du pin colmar", "cat": "address-typed", "at": [7.37094, 48.08911], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "3 Rue des Remparts, 48400 Florac Trois Rivières, France", "cat": "address-full", "at": [3.59263, 44.32503], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "105 rue du ladhof colmar", "cat": "address-typed", "at": [7.37021, 48.09043], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "103 rue des mésanges colmar", "cat": "address-typed", "at": [7.32598, 48.08613], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "43 Route de Neuf-Brisach, 68000 Colmar, France", "cat": "address-full", "at": [7.3666, 48.08008], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "7 rue saint-louis florac trois rivières", "cat": "address-typed", "at": [3.59507, 44.32379], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "7 rue du chanoine boxler colmar", "cat": "address-typed", "at": [7.36666, 48.08727], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "53 Chemin de la Silberrunz, 68000 Colmar, France", "cat": "address-full", "at": [7.3678, 48.06455], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "8 Noehlen-Pfad, Colmar", "cat": "address", "at": [7.37079, 48.06633], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "52 Sentier de la Luss, 68000 Colmar, France", "cat": "address-full", "at": [7.38307, 48.0746], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "2 Rue du Tour de l’Eglise, 48400 Florac Trois Rivières, France", "cat": "address-full", "at": [3.593, 44.32408], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "15 Rue Etroite, Colmar", "cat": "address", "at": [7.36027, 48.07978], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "41 Rue du Thérond, Florac Trois Rivières", "cat": "address", "at": [3.5922, 44.32706], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "18a Rue Ampère, 68000 Colmar, France", "cat": "address-full", "at": [7.37193, 48.08307], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "34 rue de mulhouse colmar", "cat": "address-typed", "at": [7.3414, 48.07116], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "9 quai de la poissonnerie colmar", "cat": "address-typed", "at": [7.35933, 48.07405], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "61 Avenue d'Alsace, 68000 Colmar, France", "cat": "address-full", "at": [7.36678, 48.07578], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "17 Rue du Hohlandsbourg, 68000 Colmar, France", "cat": "address-full", "at": [7.33624, 48.07311], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "15 rue léon blum colmar", "cat": "address-typed", "at": [7.35806, 48.06879], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "40 Rue des Marchands, Colmar", "cat": "address", "at": [7.35825, 48.07644], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "12 Route de Rouffach, 68000 Colmar, France", "cat": "address-full", "at": [7.34647, 48.07084], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "5 place saint joseph colmar", "cat": "address-typed", "at": [7.34757, 48.08156], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "10a Rue Victor Schoelcher, 68000 Colmar, France", "cat": "address-full", "at": [7.33246, 48.06807], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "22 Rue des Vosges, Colmar", "cat": "address", "at": [7.33642, 48.07263], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "136 Avenue d'Alsace, Colmar", "cat": "address", "at": [7.36453, 48.06824], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "20 Niklausbrunn-Weg, 68000 Colmar, France", "cat": "address-full", "at": [7.36552, 48.062], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "56 Rue Charles Marie Widor, 68000 Colmar, France", "cat": "address-full", "at": [7.36911, 48.09102], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "16 Cours Sainte Anne, 68000 Colmar, France", "cat": "address-full", "at": [7.35701, 48.08015], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "10 rue de reiset colmar", "cat": "address-typed", "at": [7.35768, 48.07901], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "5 Avenue de la Foire aux Vins, Colmar", "cat": "address", "at": [7.35609, 48.09704], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "26 rue de la semm colmar", "cat": "address-typed", "at": [7.36444, 48.06981], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "19 Rue du Stauffen, 68000 Colmar, France", "cat": "address-full", "at": [7.33981, 48.08645], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "7 Rue Blaise Pascal, 68000 Colmar, France", "cat": "address-full", "at": [7.37534, 48.09125], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "8 rue de guebwiller colmar", "cat": "address-typed", "at": [7.34023, 48.07759], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "20 rue de la grenouillère colmar", "cat": "address-typed", "at": [7.36313, 48.07711], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "59 rue de mulhouse colmar", "cat": "address-typed", "at": [7.3412, 48.07059], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "11 rue kléber colmar", "cat": "address-typed", "at": [7.3553, 48.07928], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "8 Rue d'Eguisheim, Colmar", "cat": "address", "at": [7.32627, 48.06719], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "6 rue des maraîchers colmar", "cat": "address-typed", "at": [7.36748, 48.06511], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "13 Rue Mathias Grunewald, 68000 Colmar, France", "cat": "address-full", "at": [7.36144, 48.08145], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "21 Rue Charles Sandherr, Colmar", "cat": "address", "at": [7.34778, 48.06615], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "25 Rue des Belges, 68000 Colmar, France", "cat": "address-full", "at": [7.3575, 48.09053], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "1bis Avenue de la Foire aux Vins, 68000 Colmar, France", "cat": "address-full", "at": [7.35621, 48.09613], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "15d Rue Saint Josse, 68000 Colmar, France", "cat": "address-full", "at": [7.36419, 48.0746], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "15 Lauch-Werb, Colmar", "cat": "address", "at": [7.357, 48.06567], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "29 Rue des Fleurs, Colmar", "cat": "address", "at": [7.366, 48.07357], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "9 Rue du Chasselas, 68000 Colmar, France", "cat": "address-full", "at": [7.34596, 48.08905], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "33 impasse du four à pain florac trois rivières", "cat": "address-typed", "at": [3.57134, 44.34084], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "11 Rue de la 1ère Armée Française, 68000 Colmar, France", "cat": "address-full", "at": [7.35697, 48.08486], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "12 chemin de sainte croix colmar", "cat": "address-typed", "at": [7.35933, 48.06197], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "5 Rue Mathias Grunewald, Colmar", "cat": "address", "at": [7.36112, 48.08089], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "41 rue des iris colmar", "cat": "address-typed", "at": [7.35016, 48.0631], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "7 Rue Thomas Murner, 68000 Colmar, France", "cat": "address-full", "at": [7.33793, 48.07124], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "7 rue des bains colmar", "cat": "address-typed", "at": [7.3543, 48.07973], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "25 Rue Golbéry, Colmar", "cat": "address", "at": [7.35588, 48.08095], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "18 chemin de la silberrunz colmar", "cat": "address-typed", "at": [7.36783, 48.06325], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "50 Rue Robert Schuman, 68000 Colmar, France", "cat": "address-full", "at": [7.32624, 48.08247], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "7h Rue de la Bleich, 68000 Colmar, France", "cat": "address-full", "at": [7.36979, 48.07901], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "50 chemin de la silberrunz colmar", "cat": "address-typed", "at": [7.37054, 48.06388], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "12 Rue Charles Sandherr, 68000 Colmar, France", "cat": "address-full", "at": [7.34537, 48.06633], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "26 rue du grillenbreit colmar", "cat": "address-typed", "at": [7.36843, 48.078], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "2 rue de verdun colmar", "cat": "address-typed", "at": [7.34662, 48.06996], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "2 Rue du Weibelambach, Colmar", "cat": "address", "at": [7.34989, 48.08442], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "62 Sentier de la Luss, 68000 Colmar, France", "cat": "address-full", "at": [7.38343, 48.07388], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "15 Rue des Serruriers, Colmar", "cat": "address", "at": [7.357, 48.07799], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "10 Rue de Gérardmer, Colmar", "cat": "address", "at": [7.34184, 48.07993], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "110 Chemin des Jalses, 48400 Florac Trois Rivières, France", "cat": "address-full", "at": [3.59148, 44.29334], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "53 Rue des Aunes, 68000 Colmar, France", "cat": "address-full", "at": [7.3468, 48.05971], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "170a rue du ladhof colmar", "cat": "address-typed", "at": [7.37954, 48.0999], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "8 rue des carlovingiens colmar", "cat": "address-typed", "at": [7.35756, 48.08686], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "160 Route d'Ingersheim, Colmar", "cat": "address", "at": [7.33295, 48.08638], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "22 rue alfred de musset colmar", "cat": "address-typed", "at": [7.34661, 48.06134], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "7 Rue Schoepflin, 68000 Colmar, France", "cat": "address-full", "at": [7.34711, 48.07857], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "27 Rue du Stauffen, Colmar", "cat": "address", "at": [7.33865, 48.08635], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "1 Rue des Tanneurs, Colmar", "cat": "address", "at": [7.35949, 48.07545], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "9 rue de l'ancienne mairie colmar", "cat": "address-typed", "at": [7.35815, 48.07292], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "18 Rue du Petit Ballon, Colmar", "cat": "address", "at": [7.32345, 48.07801], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "8 Place de la Gare, 68000 Colmar, France", "cat": "address-full", "at": [7.34738, 48.07184], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "5 rue grandidier colmar", "cat": "address-typed", "at": [7.34054, 48.07392], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "7 boulevard saint pierre colmar", "cat": "address-typed", "at": [7.35934, 48.07247], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "3 Rue de la Chicane, 48400 Florac Trois Rivières, France", "cat": "address-full", "at": [3.59491, 44.32525], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "27 rue du dagsbourg colmar", "cat": "address-typed", "at": [7.3245, 48.07274], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "16 rue de la corneille colmar", "cat": "address-typed", "at": [7.36175, 48.0778], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "44 Rue d'Amsterdam, 68000 Colmar, France", "cat": "address-full", "at": [7.32511, 48.07651], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "1 Cours de Provence, 68000 Colmar, France", "cat": "address-full", "at": [7.34023, 48.07997], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "5 Rue de Husseren, Colmar", "cat": "address", "at": [7.32872, 48.06798], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "5 Place du Palais, Florac Trois Rivières", "cat": "address", "at": [3.59421, 44.32353], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "4 rue de peyerimhoff colmar", "cat": "address-typed", "at": [7.35061, 48.08128], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "24b Rue des Anémones, 68000 Colmar, France", "cat": "address-full", "at": [7.35604, 48.0646], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "13 Place de l'École, Colmar", "cat": "address", "at": [7.35621, 48.07771], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "24 Rue Ampère, Colmar", "cat": "address", "at": [7.37453, 48.08573], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "16 Chemin de la Niederau, Colmar", "cat": "address", "at": [7.37514, 48.07577], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "30 Rue Edmond Marin la Meslée, Colmar", "cat": "address", "at": [7.36197, 48.10279], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "6 rue stoeber colmar", "cat": "address-typed", "at": [7.33579, 48.07146], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "6 rue de reiset colmar", "cat": "address-typed", "at": [7.35754, 48.07881], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "8 petite rue des tanneurs colmar", "cat": "address-typed", "at": [7.35979, 48.07541], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "32 Rue Ludwig van Beethoven, 68000 Colmar, France", "cat": "address-full", "at": [7.36792, 48.09003], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "16 Rue des Vignes, 68000 Colmar, France", "cat": "address-full", "at": [7.34517, 48.08549], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "23 Grosser Semm-Pfad, Colmar", "cat": "address", "at": [7.37226, 48.0715], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "6 Rue Jules Woelfflé, Colmar", "cat": "address", "at": [7.37133, 48.06434], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "24 Rue du Weckmund, Colmar", "cat": "address", "at": [7.32272, 48.07246], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "28 Rue du 1er Cuirassiers, Colmar", "cat": "address", "at": [7.3435, 48.06354], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "7 Rue de Wihr-au-Val, Colmar", "cat": "address", "at": [7.32455, 48.07965], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "96 Route d'Ingersheim, Colmar", "cat": "address", "at": [7.3404, 48.08503], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "36 Rue Saint Josse, Colmar", "cat": "address", "at": [7.36097, 48.07305], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "21 Grosser Semm-Pfad, Colmar", "cat": "address", "at": [7.37203, 48.07123], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "4a chemin de la niederau colmar", "cat": "address-typed", "at": [7.37498, 48.07561], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "4 rue de l'est colmar", "cat": "address-typed", "at": [7.36425, 48.07845], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "12 Lotissement d’Azinieres, 48400 Florac Trois Rivières, France", "cat": "address-full", "at": [3.59156, 44.33859], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "20 Rue Fischart, Colmar", "cat": "address", "at": [7.33851, 48.07027], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "19 Rue de Marbach, 68000 Colmar, France", "cat": "address-full", "at": [7.33041, 48.06859], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "33 rue de l'ours colmar", "cat": "address-typed", "at": [7.36479, 48.07812], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "97 Route d'Ingersheim, 68000 Colmar, France", "cat": "address-full", "at": [7.33669, 48.08531], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "30 Rue de la Semm, Colmar", "cat": "address", "at": [7.36575, 48.06908], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "110 route de rouffach colmar", "cat": "address-typed", "at": [7.33569, 48.05959], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "6a Rue des Carlovingiens, 68000 Colmar, France", "cat": "address-full", "at": [7.35771, 48.08671], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "4 Rue de Thann, 68000 Colmar, France", "cat": "address-full", "at": [7.36297, 48.08067], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "1a rue ruest colmar", "cat": "address-typed", "at": [7.36172, 48.07925], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "20 Rue Camille Sée, 68000 Colmar, France", "cat": "address-full", "at": [7.33966, 48.07044], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "2 Rue Jean-Jacques Rousseau, 68000 Colmar, France", "cat": "address-full", "at": [7.34672, 48.06764], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "96 rue des trois châteaux colmar", "cat": "address-typed", "at": [7.33108, 48.06977], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "57 rue des fossés colmar", "cat": "address-typed", "at": [7.36691, 48.07145], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "20 Rue du Petit Ballon, Colmar", "cat": "address", "at": [7.32309, 48.0779], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "132 Rue Cap Del Lioc, 48400 Florac Trois Rivières, France", "cat": "address-full", "at": [3.66656, 44.31687], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "19 Rue de la Fecht, 68000 Colmar, France", "cat": "address-full", "at": [7.35507, 48.08603], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "27 Rue Wimpfeling, 68000 Colmar, France", "cat": "address-full", "at": [7.33525, 48.0686], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "12 Rue des Tirailleurs, Colmar", "cat": "address", "at": [7.33654, 48.07075], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "8 Lotissement Terre Rouge, Florac Trois Rivières", "cat": "address", "at": [3.59181, 44.3397], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "28 Avenue de Rome, Colmar", "cat": "address", "at": [7.33045, 48.07516], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "21 rue du haut-ribeaupierre colmar", "cat": "address-typed", "at": [7.32325, 48.07075], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "2 Rue du Canal, Colmar", "cat": "address", "at": [7.37269, 48.07997], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "48a Rue de Turckheim, 68000 Colmar, France", "cat": "address-full", "at": [7.3419, 48.07888], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "48 Rue de la Semm, 68000 Colmar, France", "cat": "address-full", "at": [7.36883, 48.06927], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "6 impasse de la maison-rouge colmar", "cat": "address-typed", "at": [7.3586, 48.07508], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "16 Rue des Glaïeuls, Colmar", "cat": "address", "at": [7.35339, 48.06081], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "70 rue de turckheim colmar", "cat": "address-typed", "at": [7.33875, 48.07972], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "51 sentier de la luss colmar", "cat": "address-typed", "at": [7.38326, 48.07465], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "15 Rue de Riedwihr, 68000 Colmar, France", "cat": "address-full", "at": [7.36498, 48.08573], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "28 Avenue de la République, 68000 Colmar, France", "cat": "address-full", "at": [7.35235, 48.07675], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "1 Rue George Sand, Colmar", "cat": "address", "at": [7.34636, 48.06361], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "22 Avenue de la République, 68000 Colmar, France", "cat": "address-full", "at": [7.35266, 48.07704], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "9 chemin d’azinieres florac trois rivières", "cat": "address-typed", "at": [3.59252, 44.33849], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "7 rue de walbach colmar", "cat": "address-typed", "at": [7.32493, 48.0794], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "1 Rue Wickram, Colmar", "cat": "address", "at": [7.35968, 48.07339], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "64a rue robert schuman colmar", "cat": "address-typed", "at": [7.3254, 48.08263], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "42 rue de la luss colmar", "cat": "address-typed", "at": [7.38374, 48.07558], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "7b Rue des Laboureurs, 68000 Colmar, France", "cat": "address-full", "at": [7.36289, 48.07853], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "5 Rue Wickram, 68000 Colmar, France", "cat": "address-full", "at": [7.36012, 48.07382], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "21 krebs-weg colmar", "cat": "address-typed", "at": [7.37622, 48.07296], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "9 avenue du 8 mai 1945 florac trois rivières", "cat": "address-typed", "at": [3.58945, 44.33031], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "84 Lauch-Werb, Colmar", "cat": "address", "at": [7.35175, 48.05561], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "6 rue jean-baptiste fleurent colmar", "cat": "address-typed", "at": [7.35542, 48.07776], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "3 rue david ortlieb colmar", "cat": "address-typed", "at": [7.33988, 48.0817], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "55 Lotissement les Grezes, Florac Trois Rivières", "cat": "address", "at": [3.58649, 44.32741], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "24 mittlerer noehlen-pfad colmar", "cat": "address-typed", "at": [7.37203, 48.06494], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "2 rue voltaire colmar", "cat": "address-typed", "at": [7.3453, 48.06889], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "27 rue henner colmar", "cat": "address-typed", "at": [7.35161, 48.06883], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "71a route d'ingersheim colmar", "cat": "address-typed", "at": [7.33844, 48.08466], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "5 Rue Henri Schaedelin, 68000 Colmar, France", "cat": "address-full", "at": [7.33557, 48.08161], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "14 Bangerthütten-Weg, Colmar", "cat": "address", "at": [7.37472, 48.09313], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "19 Vorderer Semm-Weg, 68000 Colmar, France", "cat": "address-full", "at": [7.37008, 48.07004], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "8 Lotissement les Grezes, 48400 Florac Trois Rivières, France", "cat": "address-full", "at": [3.58715, 44.32895], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "9 Chemin de la Silberrunz, Colmar", "cat": "address", "at": [7.36521, 48.06866], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "29 Rue de la Mittelharth, 68000 Colmar, France", "cat": "address-full", "at": [7.34289, 48.08998], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "24 route de rouffach colmar", "cat": "address-typed", "at": [7.34504, 48.06963], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "72 Rue de la Cavalerie, 68000 Colmar, France", "cat": "address-full", "at": [7.35928, 48.08333], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "3 Rue Schongauer, Colmar", "cat": "address", "at": [7.35777, 48.07628], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "41 Rue de l'Oberharth, 68000 Colmar, France", "cat": "address-full", "at": [7.33779, 48.09054], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "30 Rue de Wihr-au-Val, 68000 Colmar, France", "cat": "address-full", "at": [7.32461, 48.07986], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "18 Rue du Noyer, 68000 Colmar, France", "cat": "address-full", "at": [7.37333, 48.08955], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "9 Rue de Katzenthal, Colmar", "cat": "address", "at": [7.32761, 48.08862], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "21 Rue de Mulhouse, 68000 Colmar, France", "cat": "address-full", "at": [7.34354, 48.07335], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "51 Rue du Hohnack, 68000 Colmar, France", "cat": "address-full", "at": [7.33443, 48.07419], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "2a rue timken colmar", "cat": "address-typed", "at": [7.36309, 48.10071], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "10 Rue Justin Gruat, 48400 Florac Trois Rivières, France", "cat": "address-full", "at": [3.59178, 44.32599], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "35 rue du prunier colmar", "cat": "address-typed", "at": [7.37258, 48.09034], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "28 Rue du Weckmund, 68000 Colmar, France", "cat": "address-full", "at": [7.32315, 48.07237], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "18 Chemin du Grand Corbeau, Florac Trois Rivières", "cat": "address", "at": [3.59189, 44.29324], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "10a sentier de la luss colmar", "cat": "address-typed", "at": [7.38093, 48.07889], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "4 Impasse Michel de Montaigne, Colmar", "cat": "address", "at": [7.34467, 48.06009], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "8 Rue du Rainkopf, 68000 Colmar, France", "cat": "address-full", "at": [7.32649, 48.07115], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "14 place du capitaine dreyfus colmar", "cat": "address-typed", "at": [7.34276, 48.07571], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "3 Rue des Hirondelles, 68000 Colmar, France", "cat": "address-full", "at": [7.33646, 48.08343], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "74 avenue de la république colmar", "cat": "address-typed", "at": [7.34864, 48.07287], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "3 Rue Charles François Gounod, Colmar", "cat": "address", "at": [7.36538, 48.09], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "9 rue de la treille colmar", "cat": "address-typed", "at": [7.34431, 48.09012], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "18 Lotissement Terre Rouge, 48400 Florac Trois Rivières, France", "cat": "address-full", "at": [3.59085, 44.34039], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "5 Rue des Pétunias, 68000 Colmar, France", "cat": "address-full", "at": [7.33009, 48.0857], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "12 Rue du Tanet, 68000 Colmar, France", "cat": "address-full", "at": [7.32801, 48.08306], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "9 rue de lisbonne colmar", "cat": "address-typed", "at": [7.32804, 48.07268], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "4 Petite rue des Ancêtres, Colmar", "cat": "address", "at": [7.35953, 48.08114], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "6 Rue de Wihr-au-Val, Colmar", "cat": "address", "at": [7.3251, 48.07979], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "6b Biberacker-Weg, Colmar", "cat": "address", "at": [7.35679, 48.06142], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "15 rue du pin colmar", "cat": "address-typed", "at": [7.3714, 48.08896], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "8a Rue Saint Jean, Colmar", "cat": "address", "at": [7.35717, 48.07444], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "6 place de l'école colmar", "cat": "address-typed", "at": [7.35596, 48.07785], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "4 rue grandidier colmar", "cat": "address-typed", "at": [7.34115, 48.07398], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "10a Scherersbrunn-Weg, 68000 Colmar, France", "cat": "address-full", "at": [7.35468, 48.06196], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "29 rue henner colmar", "cat": "address-typed", "at": [7.35192, 48.06884], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "16 Rue des Boulangers, Colmar", "cat": "address", "at": [7.35513, 48.07809], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "3 Lotissement d’Azinieres, Florac Trois Rivières", "cat": "address", "at": [3.5915, 44.33849], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "5 Sentier de la Bleich, Colmar", "cat": "address", "at": [7.3794, 48.07742], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "20 Rue du Linge, 68000 Colmar, France", "cat": "address-full", "at": [7.3341, 48.07331], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "9 rue charles marie widor colmar", "cat": "address-typed", "at": [7.36282, 48.08936], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "28 Rue du Bouleau, Colmar", "cat": "address", "at": [7.36989, 48.08779], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "27 Rue Golbéry, Colmar", "cat": "address", "at": [7.35535, 48.0808], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "15 Rue de Lugano, 68000 Colmar, France", "cat": "address-full", "at": [7.3306, 48.07147], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "12 place saint joseph colmar", "cat": "address-typed", "at": [7.34648, 48.08192], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "21 rue de thann colmar", "cat": "address-typed", "at": [7.36114, 48.08106], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "100 rue du logelbach colmar", "cat": "address-typed", "at": [7.33833, 48.0831], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "35a Rue de la Semm, Colmar", "cat": "address", "at": [7.36771, 48.06987], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "37b Chemin de la Silberrunz, Colmar", "cat": "address", "at": [7.36755, 48.06639], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "24a rue de turckheim colmar", "cat": "address-typed", "at": [7.34491, 48.07828], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "2 Rue Ruest, Colmar", "cat": "address", "at": [7.36171, 48.07933], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "10 rue de castelnau colmar", "cat": "address-typed", "at": [7.35062, 48.06812], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "5 Place du Capitaine Dreyfus, Colmar", "cat": "address", "at": [7.34401, 48.07537], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "46 Rue Bartholdi, 68000 Colmar, France", "cat": "address-full", "at": [7.36038, 48.0714], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "4 rue du baron florac trois rivières", "cat": "address-typed", "at": [3.59489, 44.32344], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "10 rue du weckmund colmar", "cat": "address-typed", "at": [7.32276, 48.07297], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "88bis avenue jean monestier florac trois rivières", "cat": "address-typed", "at": [3.59317, 44.32725], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "4 Cour du Hirzensteg, Colmar", "cat": "address", "at": [7.36839, 48.07386], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "22 Rue Voltaire, Colmar", "cat": "address", "at": [7.35134, 48.06931], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "43 Rue de la Semm, Colmar", "cat": "address", "at": [7.36845, 48.06953], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "8 Rue Stockmeyer, 68000 Colmar, France", "cat": "address-full", "at": [7.35908, 48.07209], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "63 rue charles marie widor colmar", "cat": "address-typed", "at": [7.37024, 48.09095], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "2 Rue de Beblenheim, Colmar", "cat": "address", "at": [7.33076, 48.08997], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "21 Route d'Ingersheim, 68000 Colmar, France", "cat": "address-full", "at": [7.34672, 48.08382], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "34 Rue du Grillenbreit, 68000 Colmar, France", "cat": "address-full", "at": [7.37096, 48.0773], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "58 rue de la semm colmar", "cat": "address-typed", "at": [7.37117, 48.06882], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "1 Place Haslinger, Colmar", "cat": "address", "at": [7.36024, 48.08181], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "15 rue alfred de musset colmar", "cat": "address-typed", "at": [7.34598, 48.06191], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "12a rue de la poudrière colmar", "cat": "address-typed", "at": [7.33035, 48.08531], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "0 La Calade, Florac Trois Rivières", "cat": "address", "at": [3.65882, 44.31749], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "44 Rue du Pflixbourg, 68000 Colmar, France", "cat": "address-full", "at": [7.33404, 48.07233], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "9 avenue du général de gaulle colmar", "cat": "address-typed", "at": [7.34783, 48.07675], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "4 rue de verdun colmar", "cat": "address-typed", "at": [7.34685, 48.06988], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "33 rue des carlovingiens colmar", "cat": "address-typed", "at": [7.35755, 48.08875], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "9 Rue des Clefs, Colmar", "cat": "address", "at": [7.36033, 48.07809], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "50 Rue de l'Abbé Lemire, Colmar", "cat": "address", "at": [7.33091, 48.08473], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "22 Rue Anne Frank, Colmar", "cat": "address", "at": [7.32791, 48.06961], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "12 Rue de Belfort, 68000 Colmar, France", "cat": "address-full", "at": [7.33599, 48.08225], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "47 rue de la soie colmar", "cat": "address-typed", "at": [7.37096, 48.08644], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "34 Rue des Clefs, Colmar", "cat": "address", "at": [7.35938, 48.07876], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "1 rue du rempart colmar", "cat": "address-typed", "at": [7.35631, 48.07998], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "160a Rue du Ladhof, Colmar", "cat": "address", "at": [7.37612, 48.0963], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "1 Rue Mangold, Colmar", "cat": "address", "at": [7.36029, 48.07746], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "15 Rue Wilson, Colmar", "cat": "address", "at": [7.34738, 48.06998], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "25 Rue Voltaire, Colmar", "cat": "address", "at": [7.35128, 48.06951], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "9 Rue du Cerisier, Colmar", "cat": "address", "at": [7.37285, 48.09061], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "138 Route d'Ingersheim, 68000 Colmar, France", "cat": "address-full", "at": [7.33617, 48.08563], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "2 rue du hagueneck colmar", "cat": "address-typed", "at": [7.34272, 48.07495], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "3 Rue de Zurich, 68000 Colmar, France", "cat": "address-full", "at": [7.33268, 48.07406], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "36 Rue du Vieux-Muhlbach, Colmar", "cat": "address", "at": [7.34664, 48.08614], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "20 Rue Victor Hugo, Colmar", "cat": "address", "at": [7.34717, 48.0666], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "11 Rue des Carlovingiens, 68000 Colmar, France", "cat": "address-full", "at": [7.35737, 48.08697], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "4 Rue de Belgrade, 68000 Colmar, France", "cat": "address-full", "at": [7.32627, 48.07484], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "26 Rue Wimpfeling, Colmar", "cat": "address", "at": [7.3337, 48.06868], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "2 Rue du Tir, Colmar", "cat": "address", "at": [7.34777, 48.07617], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "30 rue de la mittelharth colmar", "cat": "address-typed", "at": [7.344, 48.08926], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "4 Rue des Fileurs, 68000 Colmar, France", "cat": "address-full", "at": [7.32864, 48.0838], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "36 Rue des Papeteries, 68000 Colmar, France", "cat": "address-full", "at": [7.35105, 48.08806], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "20a Rue Berthe Molly, Colmar", "cat": "address", "at": [7.35627, 48.07577], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "43 Rue des Bonnes Gens, 68000 Colmar, France", "cat": "address-full", "at": [7.37092, 48.08581], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "25 route de mende florac trois rivières", "cat": "address-typed", "at": [3.58008, 44.34535], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "18 Rue Schickele, Colmar", "cat": "address", "at": [7.36638, 48.07475], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "3 Rue Marco Diener, 68000 Colmar, France", "cat": "address-full", "at": [7.33093, 48.08198], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "21 Rue Chauffour, 68000 Colmar, France", "cat": "address-full", "at": [7.35521, 48.07476], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "76c Rue de l'Oberharth, 68000 Colmar, France", "cat": "address-full", "at": [7.33915, 48.09057], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "15bis Rue Justin Gruat, 48400 Florac Trois Rivières, France", "cat": "address-full", "at": [3.59161, 44.32546], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "44 sentier de la luss colmar", "cat": "address-typed", "at": [7.38256, 48.07552], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "90 Rue du Logelbach, 68000 Colmar, France", "cat": "address-full", "at": [7.33946, 48.08328], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "9 rue du raisin colmar", "cat": "address-typed", "at": [7.34474, 48.08827], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "12 Rue Saint Guidon, 68000 Colmar, France", "cat": "address-full", "at": [7.36505, 48.07773], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "29 Rue Kléber, 68000 Colmar, France", "cat": "address-full", "at": [7.35449, 48.0789], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "9a Rue Franklin Roosevelt, 68000 Colmar, France", "cat": "address-full", "at": [7.35905, 48.07051], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "26 Rue Charles Sandherr, Colmar", "cat": "address", "at": [7.34957, 48.06562], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "20 Rue du Frêne, Colmar", "cat": "address", "at": [7.36899, 48.0852], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "15 rue pierre meister colmar", "cat": "address-typed", "at": [7.34002, 48.08202], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "15 esplanade marceau farelle florac trois rivières", "cat": "address-typed", "at": [3.5934, 44.32509], "km": 0.3, "src": "register-held-out", "county": "Florac Trois Rivières"}
+{"q": "1 Rue des Bateliers, Colmar", "cat": "address", "at": [7.35805, 48.07332], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "28 Rue de l'Acacia, Colmar", "cat": "address", "at": [7.37174, 48.08553], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "32 Rue Turenne, 68000 Colmar, France", "cat": "address-full", "at": [7.35933, 48.07303], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "5 Place Claude Debussy, 68000 Colmar, France", "cat": "address-full", "at": [7.36281, 48.09001], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "9 Rue Morel, Colmar", "cat": "address", "at": [7.35966, 48.07733], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "20 Rue de la Houblonnière, 68000 Colmar, France", "cat": "address-full", "at": [7.36313, 48.08615], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "11 rue des aunes colmar", "cat": "address-typed", "at": [7.34995, 48.06445], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "24c rue charles grad colmar", "cat": "address-typed", "at": [7.3438, 48.07997], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "27a Rue Docteur Albert Schweitzer, Colmar", "cat": "address", "at": [7.33751, 48.0795], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "7 Rue de l'Espérance, 68000 Colmar, France", "cat": "address-full", "at": [7.35502, 48.09874], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "13 Rue Charles Grad, 68000 Colmar, France", "cat": "address-full", "at": [7.34275, 48.07935], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "9 rue de la luss colmar", "cat": "address-typed", "at": [7.38214, 48.0791], "km": 0.3, "src": "register-held-out", "county": "Colmar"}
+{"q": "Créteil", "cat": "town-bare", "at": [2.46569, 48.79266], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Marignane", "cat": "town-bare", "at": [5.21462, 43.41727], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Le Blanc-Mesnil", "cat": "town-bare", "at": [2.46138, 48.93872], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Orange", "cat": "town-bare", "at": [4.81025, 44.13806], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Franconville", "cat": "town-bare", "at": [2.23333, 48.98333], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Paris 17 Batignolles-Monceau", "cat": "town-bare", "at": [2.3219, 48.8835], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Lyon", "cat": "town-bare", "at": [4.84789, 45.74906], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Salon-de-Provence", "cat": "town-bare", "at": [5.09478, 43.64229], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Draguignan", "cat": "town-bare", "at": [6.46458, 43.53692], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Villepinte", "cat": "town-bare", "at": [2.53253, 48.96203], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Massy", "cat": "town-bare", "at": [2.28301, 48.72692], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Dreux", "cat": "town-bare", "at": [1.36566, 48.73649], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Meaux", "cat": "town-bare", "at": [2.87885, 48.96014], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Montreuil", "cat": "town-bare", "at": [2.44322, 48.86415], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Saint-Médard-en-Jalles", "cat": "town-bare", "at": [-0.71779, 44.8955], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Villejuif", "cat": "town-bare", "at": [2.35992, 48.7939], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Marseille 01", "cat": "town-bare", "at": [5.38407, 43.29814], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Le Havre", "cat": "town-bare", "at": [0.10785, 49.49346], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Viry-Châtillon", "cat": "town-bare", "at": [2.39318, 48.67211], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Colomiers", "cat": "town-bare", "at": [1.33467, 43.61058], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Brive-la-Gaillarde", "cat": "town-bare", "at": [1.53326, 45.1589], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Marseille 14", "cat": "town-bare", "at": [5.38004, 43.34447], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Bourg-en-Bresse", "cat": "town-bare", "at": [5.2258, 46.20574], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Chalon-sur-Saône", "cat": "town-bare", "at": [4.85372, 46.78112], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Hyères", "cat": "town-bare", "at": [6.12857, 43.12038], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Sarcelles", "cat": "town-bare", "at": [2.37821, 48.99739], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Villefranche-sur-Saône", "cat": "town-bare", "at": [4.71961, 45.98967], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Wattrelos", "cat": "town-bare", "at": [3.21812, 50.70118], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Pontoise", "cat": "town-bare", "at": [2.1, 49.05], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Schiltigheim", "cat": "town-bare", "at": [7.74931, 48.60749], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Saint-Herblain", "cat": "town-bare", "at": [-1.651, 47.21154], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Bordeaux", "cat": "town-bare", "at": [-0.58046, 44.84124], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Vaulx-en-Velin", "cat": "town-bare", "at": [4.9251, 45.78693], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Le Mans", "cat": "town-bare", "at": [0.20251, 48.0021], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Lille", "cat": "town-bare", "at": [3.05512, 50.63391], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Marseille 03", "cat": "town-bare", "at": [5.37583, 43.30257], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Vierzon", "cat": "town-bare", "at": [2.0684, 47.22186], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Saint-Maur-des-Fossés", "cat": "town-bare", "at": [2.49323, 48.79395], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Échirolles", "cat": "town-bare", "at": [5.71441, 45.14603], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Versailles", "cat": "town-bare", "at": [2.13424, 48.80359], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Colmar", "cat": "town-bare", "at": [7.35584, 48.08078], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Saint-Dizier", "cat": "town-bare", "at": [4.94892, 48.63773], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Vénissieux", "cat": "town-bare", "at": [4.88593, 45.69706], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Le Cannet", "cat": "town-bare", "at": [7.01912, 43.57662], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Besançon", "cat": "town-bare", "at": [6.01815, 47.24878], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Marseille 09", "cat": "town-bare", "at": [5.4057, 43.25433], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Stains", "cat": "town-bare", "at": [2.38333, 48.95], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Saint-Priest", "cat": "town-bare", "at": [4.94385, 45.69651], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Guyancourt", "cat": "town-bare", "at": [2.07393, 48.77334], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Vienne", "cat": "town-bare", "at": [4.87484, 45.52569], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Boulogne-sur-Mer", "cat": "town-bare", "at": [1.61373, 50.72485], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Montélimar", "cat": "town-bare", "at": [4.75469, 44.55468], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Paris 20 Ménilmontant", "cat": "town-bare", "at": [2.3984, 48.8646], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "L'Haÿ-les-Roses", "cat": "town-bare", "at": [2.33729, 48.77935], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Melun", "cat": "town-bare", "at": [2.65356, 48.5457], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Agen", "cat": "town-bare", "at": [0.62055, 44.20199], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Périgueux", "cat": "town-bare", "at": [0.71439, 45.18691], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Aurillac", "cat": "town-bare", "at": [2.43983, 44.92539], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Clichy", "cat": "town-bare", "at": [2.30952, 48.90018], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Chatou", "cat": "town-bare", "at": [2.15863, 48.8898], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Carpentras", "cat": "town-bare", "at": [5.04813, 44.05507], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Vincennes", "cat": "town-bare", "at": [2.43769, 48.8486], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Lens", "cat": "town-bare", "at": [2.82791, 50.43302], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Villeneuve-Saint-Georges", "cat": "town-bare", "at": [2.44925, 48.73219], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Aubagne", "cat": "town-bare", "at": [5.57067, 43.29276], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Paris 13 Gobelins", "cat": "town-bare", "at": [2.3561, 48.8322], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Pantin", "cat": "town-bare", "at": [2.40935, 48.89437], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Chartres", "cat": "town-bare", "at": [1.48925, 48.44685], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Saint-Brieuc", "cat": "town-bare", "at": [-2.76838, 48.51513], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Haguenau", "cat": "town-bare", "at": [7.79051, 48.81557], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Nice", "cat": "town-bare", "at": [7.26608, 43.70313], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Menton", "cat": "town-bare", "at": [7.50435, 43.77649], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Perpignan", "cat": "town-bare", "at": [2.89541, 42.69764], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Épinay-sur-Seine", "cat": "town-bare", "at": [2.31514, 48.9535], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Nogent-sur-Marne", "cat": "town-bare", "at": [2.48255, 48.83669], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "La Rochelle", "cat": "town-bare", "at": [-1.15222, 46.16308], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Reims", "cat": "town-bare", "at": [4.02853, 49.26526], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Dieppe", "cat": "town-bare", "at": [1.07772, 49.9216], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Roanne", "cat": "town-bare", "at": [4.06802, 46.03624], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Drancy", "cat": "town-bare", "at": [2.44533, 48.92578], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Montauban", "cat": "town-bare", "at": [1.3542, 44.01759], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Avignon", "cat": "town-bare", "at": [4.80892, 43.94834], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Nanterre", "cat": "town-bare", "at": [2.20675, 48.89198], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Marseille 04", "cat": "town-bare", "at": [5.40141, 43.30213], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Six-Fours-les-Plages", "cat": "town-bare", "at": [5.82465, 43.09174], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Joué-lès-Tours", "cat": "town-bare", "at": [0.66513, 47.34907], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Les Mureaux", "cat": "town-bare", "at": [1.90972, 48.99173], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "La Courneuve", "cat": "town-bare", "at": [2.39627, 48.92805], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Cannes", "cat": "town-bare", "at": [7.01275, 43.55135], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Bondy", "cat": "town-bare", "at": [2.48931, 48.9018], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Tourcoing", "cat": "town-bare", "at": [3.16117, 50.72391], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Rueil-Malmaison", "cat": "town-bare", "at": [2.18967, 48.8765], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Laval", "cat": "town-bare", "at": [-0.77019, 48.07247], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Paris 18 Buttes-Montmartre", "cat": "town-bare", "at": [2.3444, 48.8925], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Tremblay-en-France", "cat": "town-bare", "at": [2.5684, 48.94956], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Compiègne", "cat": "town-bare", "at": [2.82606, 49.41794], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Arles", "cat": "town-bare", "at": [4.63031, 43.67681], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Arras", "cat": "town-bare", "at": [2.78186, 50.29301], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Cagnes-sur-Mer", "cat": "town-bare", "at": [7.1479, 43.66352], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Marseille 12", "cat": "town-bare", "at": [5.43617, 43.29614], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Chantilly", "cat": "town-bare", "at": [2.47124, 49.19461], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Les Villettes", "cat": "village-bare", "at": [4.18324, 45.23495], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Dammartin-sur-Tigeaux", "cat": "village-bare", "at": [2.91912, 48.81933], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Seyne-les-Alpes", "cat": "village-bare", "at": [6.35634, 44.35042], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Clichy-sous-Bois", "cat": "town-bare", "at": [2.55323, 48.9102], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Saint-Rémy-sur-Durolle", "cat": "village-bare", "at": [3.59257, 45.88815], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Villerbon", "cat": "village-bare", "at": [1.37229, 47.66258], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bouaye", "cat": "town-bare", "at": [-1.68902, 47.14343], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Mesnières-en-Bray", "cat": "village-bare", "at": [1.38187, 49.76172], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gouy", "cat": "village-bare", "at": [3.25556, 50.00085], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Toury", "cat": "village-bare", "at": [1.93484, 48.19397], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Estagel", "cat": "village-bare", "at": [2.69819, 42.77276], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Saint-Yzan-de-Soudiac", "cat": "village-bare", "at": [-0.4109, 45.14054], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Saint-Briac-sur-Mer", "cat": "village-bare", "at": [-2.13348, 48.62048], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Laruns", "cat": "village-bare", "at": [-0.42658, 42.98826], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Peyruis", "cat": "village-bare", "at": [5.94032, 44.0288], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ledringhem", "cat": "village-bare", "at": [2.44178, 50.85576], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Froideconche", "cat": "village-bare", "at": [6.41523, 47.82121], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Saint-Quentin-sur-le-Homme", "cat": "village-bare", "at": [-1.31806, 48.64751], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Le Gault-Saint-Denis", "cat": "village-bare", "at": [1.48333, 48.23333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Royat", "cat": "village-bare", "at": [3.05013, 45.76497], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Médis", "cat": "village-bare", "at": [-0.96522, 45.64299], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Les Champs-Géraux", "cat": "village-bare", "at": [-1.97148, 48.41649], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Saint-Claude-de-Diray", "cat": "village-bare", "at": [1.41798, 47.61651], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Saint-Laurent", "cat": "village-bare", "at": [6.35826, 46.04571], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bambiderstroff", "cat": "village-bare", "at": [6.59232, 49.10311], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Le Mêle-sur-Sarthe", "cat": "village-bare", "at": [0.35501, 48.51265], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Machilly", "cat": "village-bare", "at": [6.33242, 46.25058], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Heilles", "cat": "village-bare", "at": [2.26593, 49.33497], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "La Rivière", "cat": "village-bare", "at": [5.50622, 45.23568], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Blénod-lès-Toul", "cat": "village-bare", "at": [5.83685, 48.59882], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Festieux", "cat": "village-bare", "at": [3.75583, 49.52273], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "La Buissière", "cat": "village-bare", "at": [5.98333, 45.4], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Lanmeur", "cat": "village-bare", "at": [-3.71667, 47.83333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Dornecy", "cat": "village-bare", "at": [3.58476, 47.43607], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Le Vigeant", "cat": "village-bare", "at": [0.65002, 46.22464], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sourcieux-les-Mines", "cat": "village-bare", "at": [4.62254, 45.80606], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Mauléon-Licharre", "cat": "village-bare", "at": [-0.88717, 43.22422], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Perrignier", "cat": "village-bare", "at": [6.43928, 46.30558], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Castets-en-Dorthe", "cat": "village-bare", "at": [-0.15293, 44.56171], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Givonne", "cat": "village-bare", "at": [4.9879, 49.721], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "La Chapelle-du-Genêt", "cat": "village-bare", "at": [-1.01857, 47.18203], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Romegoux", "cat": "village-bare", "at": [-0.80525, 45.87201], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cappelle-en-Pévèle", "cat": "village-bare", "at": [3.17133, 50.51011], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Longuesse", "cat": "village-bare", "at": [1.93154, 49.06164], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ascain", "cat": "village-bare", "at": [-1.62118, 43.34595], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cenon", "cat": "town-bare", "at": [-0.53355, 44.85614], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Lavilletertre", "cat": "village-bare", "at": [1.92998, 49.19605], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Saint-Georges-sur-Allier", "cat": "village-bare", "at": [3.24261, 45.71015], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Wittisheim", "cat": "village-bare", "at": [7.58683, 48.26451], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Vivoin", "cat": "village-bare", "at": [0.15581, 48.23382], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Arquenay", "cat": "village-bare", "at": [-0.57047, 47.98593], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Chaumontel", "cat": "village-bare", "at": [2.43237, 49.1247], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Autruy-sur-Juine", "cat": "village-bare", "at": [2.10106, 48.27638], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Guilberville", "cat": "village-bare", "at": [-0.94358, 48.98881], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ruillé-sur-Loir", "cat": "village-bare", "at": [0.6205, 47.75096], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Plailly", "cat": "village-bare", "at": [2.58549, 49.10288], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Mirande", "cat": "village-bare", "at": [0.40389, 43.51443], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Blodelsheim", "cat": "village-bare", "at": [7.53635, 47.88538], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sainte-Suzanne-sur-Vire", "cat": "village-bare", "at": [-1.05941, 49.06206], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Lagord", "cat": "town-bare", "at": [-1.15387, 46.18915], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ganac", "cat": "village-bare", "at": [1.56292, 42.94694], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Commer", "cat": "village-bare", "at": [-0.62025, 48.24009], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Baigneaux", "cat": "village-bare", "at": [1.81667, 48.13333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Murat", "cat": "village-bare", "at": [2.86859, 45.11011], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Poey-de-Lescar", "cat": "village-bare", "at": [-0.46957, 43.35072], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Vieux-Thann", "cat": "village-bare", "at": [7.12067, 47.804], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gauchy", "cat": "town-bare", "at": [3.27371, 49.82765], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Sainte-Luce-sur-Loire", "cat": "town-bare", "at": [-1.48269, 47.25508], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Limeray", "cat": "village-bare", "at": [1.04043, 47.45939], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Courtonne-les-Deux-Églises", "cat": "village-bare", "at": [0.36667, 49.08333], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Mayenne", "cat": "town-bare", "at": [-0.61383, 48.30337], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Cuisery", "cat": "village-bare", "at": [4.99797, 46.55696], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Compertrix", "cat": "village-bare", "at": [4.34631, 48.94179], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Saint-Paul-de-Vence", "cat": "village-bare", "at": [7.11667, 43.7], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Saint-Senoux", "cat": "village-bare", "at": [-1.78847, 47.90485], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Nouic", "cat": "village-bare", "at": [0.91919, 46.06021], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Marsonnas", "cat": "village-bare", "at": [5.07098, 46.34099], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Semur-en-Brionnais", "cat": "village-bare", "at": [4.09466, 46.26626], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bidarray", "cat": "village-bare", "at": [-1.34522, 43.26673], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Le Plessis-Grammoire", "cat": "village-bare", "at": [-0.4302, 47.49935], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Nay", "cat": "village-bare", "at": [-0.26229, 43.17987], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Varreddes", "cat": "village-bare", "at": [2.92788, 49.00305], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Saint-Julien-les-Rosiers", "cat": "village-bare", "at": [4.10803, 44.17445], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Hennezis", "cat": "village-bare", "at": [1.46487, 49.19328], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Demigny", "cat": "village-bare", "at": [4.83381, 46.93048], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Bouchet", "cat": "village-bare", "at": [4.87414, 44.29941], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Vigneux-de-Bretagne", "cat": "town-bare", "at": [-1.73732, 47.32545], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Beaulieu-lès-Loches", "cat": "village-bare", "at": [1.01585, 47.12526], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sigoyer", "cat": "village-bare", "at": [5.9757, 44.47796], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Londinières", "cat": "village-bare", "at": [1.40232, 49.83187], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gisors", "cat": "town-bare", "at": [1.7801, 49.28178], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Béthisy-Saint-Pierre", "cat": "village-bare", "at": [2.79636, 49.30482], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "La Falaise", "cat": "village-bare", "at": [1.82992, 48.94362], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Faverges", "cat": "town-bare", "at": [6.29151, 45.75116], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Rancennes", "cat": "village-bare", "at": [4.8191, 50.11594], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Eybens", "cat": "town-bare", "at": [5.75014, 45.14771], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Saulnes", "cat": "village-bare", "at": [5.8213, 49.53189], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Obersaasheim", "cat": "village-bare", "at": [7.5576, 47.98984], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Montaigu-de-Quercy", "cat": "village-bare", "at": [1.01793, 44.3397], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "69004", "cat": "postcode", "at": [4.82819, 45.77807], "km": 0.5, "src": "built-postcodes"}
+{"q": "73170", "cat": "postcode", "at": [5.77265, 45.68791], "km": 0.5, "src": "built-postcodes"}
+{"q": "44170", "cat": "postcode", "at": [-1.62202, 47.5696], "km": 0.5, "src": "built-postcodes"}
+{"q": "87330", "cat": "postcode", "at": [0.90115, 46.09222], "km": 0.5, "src": "built-postcodes"}
+{"q": "01200", "cat": "postcode", "at": [5.81255, 46.10841], "km": 0.5, "src": "built-postcodes"}
+{"q": "08150", "cat": "postcode", "at": [4.5493, 49.82192], "km": 0.5, "src": "built-postcodes"}
+{"q": "63250", "cat": "postcode", "at": [3.67608, 45.86678], "km": 0.5, "src": "built-postcodes"}
+{"q": "33150", "cat": "postcode", "at": [-0.52359, 44.85458], "km": 0.5, "src": "built-postcodes"}
+{"q": "38118", "cat": "postcode", "at": [5.31052, 45.79502], "km": 0.5, "src": "built-postcodes"}
+{"q": "48220", "cat": "postcode", "at": [3.80747, 44.35324], "km": 0.5, "src": "built-postcodes"}
+{"q": "59164", "cat": "postcode", "at": [4.07745, 50.29223], "km": 0.5, "src": "built-postcodes"}
+{"q": "66310", "cat": "postcode", "at": [2.69886, 42.77213], "km": 0.5, "src": "built-postcodes"}
+{"q": "37290", "cat": "postcode", "at": [0.92018, 46.82882], "km": 0.5, "src": "built-postcodes"}
+{"q": "53170", "cat": "postcode", "at": [-0.57928, 47.95781], "km": 0.5, "src": "built-postcodes"}
+{"q": "32300", "cat": "postcode", "at": [0.42735, 43.49742], "km": 0.5, "src": "built-postcodes"}
+{"q": "89290", "cat": "postcode", "at": [3.621, 47.74996], "km": 0.5, "src": "built-postcodes"}
+{"q": "23100", "cat": "postcode", "at": [2.29027, 45.71831], "km": 0.5, "src": "built-postcodes"}
+{"q": "82210", "cat": "postcode", "at": [1.01933, 44.04098], "km": 0.5, "src": "built-postcodes"}
+{"q": "42000", "cat": "postcode", "at": [4.38727, 45.44777], "km": 0.5, "src": "built-postcodes"}
+{"q": "12380", "cat": "postcode", "at": [2.60974, 43.86037], "km": 0.5, "src": "built-postcodes"}
+{"q": "19230", "cat": "postcode", "at": [1.37656, 45.3946], "km": 0.5, "src": "built-postcodes"}
+{"q": "24160", "cat": "postcode", "at": [1.08401, 45.33272], "km": 0.5, "src": "built-postcodes"}
+{"q": "64130", "cat": "postcode", "at": [-0.88188, 43.2219], "km": 0.5, "src": "built-postcodes"}
+{"q": "68118", "cat": "postcode", "at": [7.22221, 47.59775], "km": 0.5, "src": "built-postcodes"}
+{"q": "51000", "cat": "postcode", "at": [4.36549, 48.95458], "km": 0.5, "src": "built-postcodes"}
+{"q": "46120", "cat": "postcode", "at": [1.91248, 44.74773], "km": 0.5, "src": "built-postcodes"}
+{"q": "50410", "cat": "postcode", "at": [-1.16896, 48.91848], "km": 0.5, "src": "built-postcodes"}
+{"q": "26230", "cat": "postcode", "at": [4.87186, 44.42037], "km": 0.5, "src": "built-postcodes"}
+{"q": "41190", "cat": "postcode", "at": [1.17256, 47.60556], "km": 0.5, "src": "built-postcodes"}
+{"q": "28000", "cat": "postcode", "at": [1.4936, 48.4463], "km": 0.5, "src": "built-postcodes"}
+{"q": "14120", "cat": "postcode", "at": [-0.31648, 49.17284], "km": 0.5, "src": "built-postcodes"}
+{"q": "94300", "cat": "postcode", "at": [2.43766, 48.84809], "km": 0.5, "src": "built-postcodes"}
+{"q": "72120", "cat": "postcode", "at": [0.72576, 47.92188], "km": 0.5, "src": "built-postcodes"}
+{"q": "93270", "cat": "postcode", "at": [2.52914, 48.93683], "km": 0.5, "src": "built-postcodes"}
+{"q": "58190", "cat": "postcode", "at": [3.65156, 47.36425], "km": 0.5, "src": "built-postcodes"}
+{"q": "13270", "cat": "postcode", "at": [4.94056, 43.45312], "km": 0.5, "src": "built-postcodes"}
+{"q": "70230", "cat": "postcode", "at": [6.2439, 47.47859], "km": 0.5, "src": "built-postcodes"}
+{"q": "16200", "cat": "postcode", "at": [-0.1812, 45.7014], "km": 0.5, "src": "built-postcodes"}
+{"q": "17160", "cat": "postcode", "at": [-0.30619, 45.86226], "km": 0.5, "src": "built-postcodes"}
+{"q": "49140", "cat": "postcode", "at": [-0.3529, 47.55776], "km": 0.5, "src": "built-postcodes"}
+{"q": "31180", "cat": "postcode", "at": [1.51611, 43.68157], "km": 0.5, "src": "built-postcodes"}
+{"q": "55100", "cat": "postcode", "at": [5.37844, 49.15874], "km": 0.5, "src": "built-postcodes"}
+{"q": "06230", "cat": "postcode", "at": [7.31815, 43.70015], "km": 0.5, "src": "built-postcodes"}
+{"q": "03300", "cat": "postcode", "at": [3.46445, 46.14094], "km": 0.5, "src": "built-postcodes"}
+{"q": "54150", "cat": "postcode", "at": [5.9123, 49.26271], "km": 0.5, "src": "built-postcodes"}
+{"q": "78220", "cat": "postcode", "at": [2.17289, 48.80322], "km": 0.5, "src": "built-postcodes"}
+{"q": "43120", "cat": "postcode", "at": [4.17445, 45.29595], "km": 0.5, "src": "built-postcodes"}
+{"q": "84190", "cat": "postcode", "at": [5.0166, 44.13494], "km": 0.5, "src": "built-postcodes"}
+{"q": "04200", "cat": "postcode", "at": [5.91968, 44.1963], "km": 0.5, "src": "built-postcodes"}
+{"q": "22140", "cat": "postcode", "at": [-3.3112, 48.64753], "km": 0.5, "src": "built-postcodes"}
+{"q": "67206", "cat": "postcode", "at": [7.69221, 48.61295], "km": 0.5, "src": "built-postcodes"}
+{"q": "07330", "cat": "postcode", "at": [4.17709, 44.67504], "km": 0.5, "src": "built-postcodes"}
+{"q": "90130", "cat": "postcode", "at": [6.99461, 47.60795], "km": 0.5, "src": "built-postcodes"}
+{"q": "47230", "cat": "postcode", "at": [0.30087, 44.18968], "km": 0.5, "src": "built-postcodes"}
+{"q": "21200", "cat": "postcode", "at": [4.85511, 47.01711], "km": 0.5, "src": "built-postcodes"}
+{"q": "92250", "cat": "postcode", "at": [2.24653, 48.90716], "km": 0.5, "src": "built-postcodes"}
+{"q": "61210", "cat": "postcode", "at": [-0.26859, 48.77855], "km": 0.5, "src": "built-postcodes"}
+{"q": "10270", "cat": "postcode", "at": [4.23923, 48.26028], "km": 0.5, "src": "built-postcodes"}
+{"q": "83110", "cat": "postcode", "at": [5.79609, 43.12703], "km": 0.5, "src": "built-postcodes"}
+{"q": "81100", "cat": "postcode", "at": [2.24803, 43.60815], "km": 0.5, "src": "built-postcodes"}

@@ -323,6 +323,19 @@ const CASES: Record<string, Case[]> = {
     { q: "8000", expect: { label: "8000", kind: "postcode" }, near: [10.2, 56.155], km: 4 },
     { q: "DTU", expect: (r) => /Danmarks Tekniske Universitet/.test(r.label), near: [12.515, 55.782], km: 1.5 },
   ],
+  fr: [
+    { q: "Lyon", expect: { label: "Lyon", kind: "city" }, near: [4.835, 45.764], km: 5 },
+    { q: "Pézenas, Hérault", expect: { label: "Pézenas" }, near: [3.423, 43.461], km: 3 },
+    { q: "33000", expect: { label: "33000", kind: "postcode" }, near: [-0.5855, 44.8383], km: 3 },
+    // the postcode before the town; Paris's addresses are filed by arrondissement
+    { q: "12 rue de la Paix, 75002 Paris", expect: (r) => /Rue de la Paix/.test(r.label), near: [2.3313, 48.8691], km: 0.3 },
+    { q: "4 rue Blaise Pascal, Strasbourg", expect: (r) => /Rue Blaise Pascal/.test(r.label), near: [7.7666, 48.5807], km: 0.3 },
+    { q: "15 cours de l'Intendance, Bordeaux", expect: (r) => /Cours de l'Intendance/.test(r.label), near: [-0.5758, 44.8421], km: 0.3 },
+    { q: "Tour Eiffel", expect: (r) => /Eiffel/.test(r.label), near: [2.2945, 48.8584], km: 1 },
+    // street names in thousands of towns are found through the town typed (find.py TOWN_SPLIT)
+    { q: "12 rue Jean Jaurès, Annecy", expect: (r) => /Jean Jaur/.test(r.label), near: [6.1279, 45.9032], km: 0.3 },
+    { q: "3 rue jean jaures vannes", expect: (r) => /Jean Jaur/.test(r.label), near: [-2.7565, 47.6514], km: 0.3 },
+  ],
   ca: [
     { q: "Toronto", expect: { label: "Toronto", kind: "city" }, near: [-79.384, 43.653], km: 5 },
     { q: "Montréal", expect: { label: "Montréal" }, near: [-73.567, 45.509], km: 6 },

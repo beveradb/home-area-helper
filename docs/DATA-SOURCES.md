@@ -206,7 +206,14 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 | [Redfin.ca](#ontario-ca-on) | ca, ca-on | homes for sale (listings service; for `ca` one market serves every province: Redfin.ca searches by the drawn shape, checked 2026-12-08) | in use (listings 0.11.0) | terms not read; the rung 2 decision |
 | [Kijiji](#ontario-ca-on) | ca-on | homes to rent: a link by point and radius | link in use (2026-12-08); listings on our map not built | terms not read |
 | [REALTOR.ca; Zolo, Rentals.ca, Zumper, PadMapper](#ontario-ca-on) | ca-on | homes | refused plain requests (403, or a bot-check page); going round needs the owner's yes | not read |
-| [Countries researched on 2026-12-08](#researched-on-2026-12-08-not-yet-shipped) | fr, es, ca, dk, de, hk, it, pt, ch, at, ee, pl, sg, mx, br, cl | every need, per country | researched (France and Spain built, not shipped) | see section |
+| [F-EDI 2021, French European Deprivation Index (MapInMed, Anticipe; Santé publique France)](#france-fr) | fr | the neighbourhood measure (`overall`, "Deprivation"), per IRIS, ranked into tenths, with a caution (large households, single parents, foreign nationality, unmarried people) | in use (2026-12-08, Andrew's rule: use the published index) | Licence Ouverte 2.0; yes, credited |
+| [INSEE Filosofi 2021 200 m grid; census 2022 IRIS bases](#france-fr) | fr | income, education and employment per IRIS | in use (2026-12-08) | Licence Ouverte 2.0; yes, credited |
+| [IGN and INSEE Contours… IRIS 2024](#france-fr) | fr | zone shapes | in use (2026-12-08) | Licence Ouverte 2.0; yes |
+| [Base Adresse Nationale](#france-fr) | fr | address points, postcode points, the held-out answer key | in use (2026-12-08) | Licence Ouverte 2.0; yes |
+| [transport.data.gouv.fr GTFS catalogue (259 feeds)](#france-fr) | fr | public transport | in use (2026-12-08) | per dataset: Licence Ouverte 2.0, ODbL, Licence Mobilités, or not stated |
+| [Bien'ici](#france-fr) | fr | homes to rent and buy on our map (listings service), and links that carry the drawn area | in use (listings 0.10.0; links 2026-12-08) | terms not read; the rung 2 decision |
+| [FDep20 (Cnam, Santé publique France)](#france-fr) | fr | a check on F-EDI (communes only) | not used | none stated |
+| [Countries researched on 2026-12-08](#researched-on-2026-12-08-not-yet-shipped) | es, ca, dk, de, hk, it, pt, ch, at, ee, pl, sg, mx, br, cl | every need, per country | researched (Spain built, not shipped) | see section |
 
 ---
 
@@ -3550,6 +3557,78 @@ so a lookup asks only the one for its channel. The ladder:
   results, the map API's count for the same box).
 - **4 Apology:** the fallback when a source is down, with the links above.
 
+### France (`fr`)
+
+Metropolitan France with Corsica, as a ring of the country plus 25 km (23 corners, box
+`[-5.5, 41.11, 9.88, 51.34]`; `pipeline/hah/regions/fr.py`, `zones/fr.py`). Overseas
+départements are not part of it. Research: `docs/research/2026-12-08-countries/fr.md` and
+`fr-impl.md` (the overnight build). Built in the cloud on 2026-12-08 (evening): see `DATA.md`.
+
+**Neighbourhood measure: F-EDI 2021 as published, adopted.** The French European Deprivation
+Index 2021 per IRIS (MapInMed and Anticipe, Inserm U1086, Caen), on Santé publique France's Odissé:
+`https://odisse.santepubliquefrance.fr/api/explore/v2.1/catalog/datasets/french-european-deprivation-index-f-edi-2021-par-iris/exports/csv`
+(5.6 MB, `;`, 48,577 rows, metropolitan France only, no blanks; dataset metadata: Licence Ouverte
+2.0, publisher "MapInMed et Anticipe"). Columns `iris`, `typ_iris`, `edi` (score, higher is more
+deprived), `quintile`. It was left out overnight for its protected ingredients; Andrew's rule of
+the same afternoon (use a published index as its publisher presents it, with a caution) brings
+it in. Its ten ingredients: households without a car, overcrowding, non-owners, unemployment,
+manual and lower-grade jobs, low education, and four protected ones: households of six or more,
+single-parent households, foreign nationality, unmarried people. Caution shown under the filter:
+"This score counts large households, single parents, foreign nationality and unmarried people
+among its measures. Use it to understand an area, not to rule people out." Ranked into tenths
+among metropolitan France's IRIS by homearea.info (the publishers give fifths). Its geography is
+2023: 48,554 of its codes match the 2024 boundaries; 15 IRIS of merged communes have INSEE's
+figures only. **Checks** (Spearman, F-EDI turned so that higher is better off): the old own index
+0.80 (46,777 IRIS), mean standard of living 0.64, poverty share -0.72, unemployment -0.76, no
+diploma -0.58. Spot checks (mean decile, 10 least deprived): Neuilly-sur-Seine 8.4, Versailles
+7.8, Paris 7e 7.1, Paris 16e 6.3; La Courneuve 1.1, Saint-Denis 1.2, Roubaix 1.4,
+Clichy-sous-Bois 1.8, Marseille 15e 1.9. Central Paris ranks lower than on income because no car
+and renting count as deprivation in F-EDI. **Not used**: FDep20 (communes only, no licence
+stated); homearea.info's own four-measure index (overnight build; kept in code as a check).
+
+**Income, education, employment: INSEE, adopted** (beside the index, as plain figures).
+Filosofi 2021 200 m grid (`https://www.insee.fr/fr/statistiques/8735162`; 91.6 MB zip, 2,298,582
+metropolitan cells; `ind`, `men`, `men_pauv`, `ind_snv` read) summed into IRIS: the mean standard
+of living (Spearman 0.975 against Filosofi's own IRIS medians over 14,046 IRIS). Census 2022 IRIS
+bases for activity (`/statistiques/8647006`) and diplomas (`/statistiques/8647010`): unemployment
+15-64, no diploma 15+. Licence Ouverte 2.0 (INSEE's legal page); credit "Insee". insee.fr serves
+under 0.5 MB/s and does not resume.
+
+**Boundaries: IGN and INSEE, Contours… IRIS 2024, adopted.**
+`https://data.geopf.fr/telechargement/resource/CONTOURS-IRIS` (42.3 MB `.7z`, GeoPackage in
+Lambert-93), 48,569 polygons, `code_iris`. Licence Ouverte 2.0.
+
+**Addresses and postcodes: Base Adresse Nationale, adopted.**
+`https://adresse.data.gouv.fr/data/ban/adresses/latest/csv/adresses-france.csv.gz` (949 MB, rebuilt
+daily; 26,130,031 rows, 25,294,560 in the box). Licence Ouverte 2.0. One byte in the file is not
+UTF-8 (a lenient codec in `regions/fr.py`). 6,049 postcodes at the mean of their addresses.
+Colmar (68066) and Florac-Trois-Rivières (48061) held out. Streets: 2,156,794 street-and-commune
+pairs; several street words are in thousands of communes ("l'Église" about 6 MB of rows, "Jean",
+"Grande", "Moulin", "Général", "Saint"), so a word still over 4 MB after the lighter-word rule is
+split by town (`TOWN_SPLIT` in `find.py`: rows also filed under "leglise-colmar", which the app
+looks up from the town typed). **Not needed**: La Poste's Hexasmal (no coordinates), GeoNames FR
+(commune centroids; a quarter CEDEX).
+
+**Timetables: transport.data.gouv.fr, adopted.** No national feed. The national access point's
+dataset API (`https://transport.data.gouv.fr/api/datasets`, keyless) lists 568 GTFS resources;
+`fr_feeds` keeps 259 (SNCF national, IDFM, seven regional aggregates, the networks outside them,
+FlixBus's European file, BlaBlaCar Bus; `plan_feeds` says why each other one is left out).
+Licences per dataset: 182 Licence Ouverte 2.0, 61 ODbL, 2 Licence Mobilités, 14 not stated.
+Overnight build: 1,689,682 connections for Tuesday 2026-12-15; six feeds unreadable (two hosts
+timing out, one malformed). EPCI and département to région from `https://geo.api.gouv.fr`.
+
+**Homes: Bien'ici, on our map and in links that carry the drawn area.** The ladder, 2026-12-08:
+rung 1 (an API): none. Rung 2 (on demand): Bien'ici's `realEstateAds.json` takes a polygon; the
+listings adapter (`adapters/bienici.py`, listings 0.10.0, deployed; `/healthz` "bienici": "ok")
+gives rentals and homes for sale, kept where an ad's point is within 250 m of the home (most ads
+blur their position). Rung 3 (a link with the area): Bien'ici's
+`/recherche/{location|achat}/zone-recherchee?limite=<polyline, latitude first>&camera=<zoom>_<lon>_<lat>`,
+checked in headless Chrome: the page sent the polyline unchanged as its search's `limit` for rings
+of 40, 200 and 300 points (1,409 characters), a pentagon round central Lyon gave 514 rentals and
+1,592 homes for sale; without `camera` it searched its default view instead. Price and bedroom
+parameters not checked. SeLoger, Leboncoin, Logic-Immo, PAP: 403 with DataDome to a plain fetch;
+not tried further.
+
 ### Spain (`es`)
 
 The mainland and the Balearic Islands (`pipeline/hah/regions/es.py`; built in the cloud on
@@ -3620,23 +3699,7 @@ and "unverified" is repeated here wherever it matters.
 
 ### Built but not shipped
 
-#### France (`fr`)
-
-- **Built:** the region module (`pipeline/hah/regions/fr.py`, `zones/fr.py`). Zones: our own
-  index per IRIS from INSEE's Filosofi 2021 grid and the 2022 census, four measures at equal
-  weights: **46,791 IRIS scored of 48,569**; Spearman 0.975 against Filosofi's own IRIS medians
-  (14,046 IRIS) and 0.90 against FDep20 for communes of 2,000 people or more (0.72 over all).
-  Timetables: 259 feeds, **1,689,682 connections** for 2026-12-15. Postcodes: 6,049 from the
-  Base Adresse Nationale (BAN). Homes: the Bien'ici adapter (listings 0.10.0, deployed).
-- **Not shipped because** the OpenStreetMap extract (5.1 to 5.9 GB) and its build needed about
-  19 GB of disk that the night didn't have (two sessions shared one disk), and Geofabrik had
-  slowed to 50 kB/s (openstreetmap.fr's copy came at 12 MB/s).
-- **To finish:** `uv run hah build fr --only roads walkability geocode basemap manifest` (zones
-  and transit are in `pipeline/out/fr` only if that folder still exists: else a full build), then
-  `ADDING-A-REGION.md`, "Adding a country the short way", from step 5. The basemap is set to z12
-  in two files. The address index will hold 26 million BAN addresses, memory unmeasured
-  (Australia's 10.5 million took 3.5 GB to read). `fr-impl.md` lists what else is open (`home`
-  never matches at the configured admin levels; the Dutch drive profile stands in).
+France moved to "Countries added on 2026-12-08" when it was finished (evening, built in the cloud).
 
 #### Spain (`es`)
 
@@ -3871,8 +3934,6 @@ read Portal Inmobiliario's and TocToc's map URLs in a browser, and find TocToc's
 
 | Country | Difficulty | Measure | Homes | Blocker |
 |---|---|---|---|---|
-| France | built | own index, 46,791 IRIS | Bien'ici adapter, deployed | disk for the roads build |
-| Spain | built, in a PR (2026-12-08) | own index, 33,390 sections | Fotocasa on the map (listings 0.13.0) and area links | none |
 | Canada beyond Ontario | not graded | own index per dissemination area | Redfin.ca (sale), Kijiji (rent, radius) | boundary file needs a manual download |
 | Denmark | medium | own, per parish, two ingredients | Boligsiden API (polygon) and BoligPortal map API, both in the listings service (0.12.0); Boligsiden's polygon link | Datafordeler account and API key |
 | Germany | medium-hard | none small-area (GISD, grid rent) | ImmoScout24 area link, unverified | owner's choice of measure; one browser check |
