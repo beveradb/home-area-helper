@@ -10,7 +10,7 @@
           "listings/tests/fixtures/casasapo_busy.html"
         ],
         "createdAt": "2026-12-09T21:27:53.284Z",
-        "reason": "Claude: recorded third-party Casa Sapo page used as a listings test fixture, not homearea UI"
+        "reason": "Claude: recorded third-party Casa Sapo page used as a listings-scraper test fixture, not homearea.info UI"
       },
       {
         "rule": "overused-font",
@@ -19,7 +19,7 @@
           "listings/tests/fixtures/casasapo_busy.html"
         ],
         "createdAt": "2026-12-09T21:27:53.307Z",
-        "reason": "Claude: recorded third-party Casa Sapo page used as a listings test fixture, not homearea UI"
+        "reason": "Claude: recorded third-party Casa Sapo page used as a listings-scraper test fixture, not homearea.info UI"
       }
     ]
   }
