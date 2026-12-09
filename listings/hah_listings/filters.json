@@ -232,7 +232,9 @@
     "immoscout",
     "casasapo",
     "centaline",
-    "flatfox"
+    "flatfox",
+    "inmuebles24",
+    "casasyterrenos"
    ],
    "tag": "types",
    "complete": true,
@@ -276,7 +278,9 @@
     "daft",
     "propertypal",
     "boligsiden",
-    "fotocasa"
+    "fotocasa",
+    "inmuebles24",
+    "casasyterrenos"
    ],
    "field": "baths",
    "complete": true,
@@ -473,7 +477,9 @@
     "fotocasa",
     "immoscout",
     "casasapo",
-    "flatfox"
+    "flatfox",
+    "inmuebles24",
+    "casasyterrenos"
    ],
    "field": "m2",
    "complete": true,
@@ -549,7 +555,9 @@
     "fotocasa",
     "immoscout",
     "casasapo",
-    "flatfox"
+    "flatfox",
+    "inmuebles24",
+    "casasyterrenos"
    ],
    "field": "m2",
    "complete": true,

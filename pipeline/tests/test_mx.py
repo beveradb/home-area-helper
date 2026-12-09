@@ -58,6 +58,11 @@ def test_region_config():
     assert c.postcode.manifest() == {"pattern": r"\d{5}", "shard": 2, "position": "before-town", "label": "Postcode"}
     assert c.osm[0].url == "https://download.geofabrik.de/north-america/mexico-latest.osm.pbf"
     assert c.basemap_outline == ("MEX", (-118.6, 14.3, -86.5, 32.8))
+    assert c.listings == {"url": "https://listings.homearea.info", "channels": ["rent", "buy"], "source": "inmuebles24"}
+    assert c.portals == [] and [h["shape"] for h in c.home_links] == ["box", "box"]
+    assert c.home_links[0]["url"] == ("https://inmuebles.mercadolibre.com.mx/renta/_DisplayType_M_item*location_lat:{south}*{north},"
+                                      "lon:{west}*{east}")
+    assert "/venta/" in c.home_links[1]["url"]
 
 
 def test_module_exposes_the_build_steps():
@@ -309,6 +314,7 @@ def test_build_manifest(tmp_path):
     assert (m["id"], m["name"], m["units"], m["locale"]) == ("mx", "Mexico", "metric", "en-GB")
     assert m["geocode"]["postcode"] == "pattern" and m["geocode"]["language"] == "es"
     assert [i["id"] for i in m["zones"]["indicators"]] == ["overall", "education", "housing"]
+    assert m["listings"]["source"] == "inmuebles24" and len(m["homeLinks"]) == 2
     texts = " ".join(a["text"] for a in m["attribution"])
     for word in ("CONAPO", "INEGI", "OpenAddresses", "GeoNames", "SEMOVI", "Codeando México", "OpenStreetMap"):
         assert word in texts, word

@@ -38,7 +38,8 @@ session that added it, for the owner to check.
   network on services that ended on 2025-12-31: it is read on the same weekday a year before
   (``Feed.within``); its frequencies hardly change.
 - Several clocks (Mexico City, Cancún, the Pacific, Tijuana): ``timezone=None``, each feed on its own.
-- Homes: see ``LISTINGS``, ``PORTALS`` and ``HOME_LINKS`` below, and ``docs/DATA-SOURCES.md``.
+- Homes: Inmuebles24 on the map (its website's own search, the drawn cell as a polygon, through a
+  Mexican proxy), Casas y Terrenos after it; Mercado Libre's map view in box links (``HOME_LINKS``).
 """
 
 from __future__ import annotations
@@ -172,9 +173,18 @@ def feeds() -> list[Feed]:
 
 
 # ---- homes -----------------------------------------------------------------------------------------
+# Homes (docs/DATA-SOURCES.md, "Mexico"). On the map: Inmuebles24's own website search, the cell as a
+# polygon, through a Mexican residential IP (Cloudflare refuses others), newest 60 a lookup; then
+# Casas y Terrenos' map search by box (``listings/hah_listings/adapters/``). No Mexican portal takes
+# a drawn area in a link: Mercado Libre's map view takes a box (checked 2026-12-09 through the proxy:
+# Monterrey 1,349 to rent and 1,435 for sale; it lists land and premises too).
+MERCADO_LIBRE = "https://inmuebles.mercadolibre.com.mx/{channel}/_DisplayType_M_item*location_lat:{{south}}*{{north}},lon:{{west}}*{{east}}"
 PORTALS: list[str] = []
-HOME_LINKS: list[dict] = []
-LISTINGS: dict | None = None
+HOME_LINKS = [
+    {"name": "Mercado Libre: homes to rent", "url": MERCADO_LIBRE.format(channel="renta"), "shape": "box"},
+    {"name": "Mercado Libre: homes for sale", "url": MERCADO_LIBRE.format(channel="venta"), "shape": "box"},
+]
+LISTINGS = {"url": "https://listings.homearea.info", "channels": ["rent", "buy"], "source": "inmuebles24"}
 
 ATTRIBUTION = [
     OSM_ATTRIBUTION,
