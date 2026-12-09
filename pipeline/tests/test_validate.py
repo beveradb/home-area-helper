@@ -127,6 +127,18 @@ def test_manifest_against_schema_and_missing_files(tmp_path):
     assert any("schema" in x for x in messages(report, "FAIL"))
 
 
+def test_a_region_with_no_postcodes_needs_no_postcode_files(tmp_path):
+    # Hong Kong has no postcodes: its manifest says "none" and geocode/pc is empty
+    root = make_build(tmp_path)
+    for f in (root / "gb/geocode/pc").glob("*.json"):
+        f.unlink()
+    m = json.loads((root / "gb/manifest.json").read_text())
+    m["geocode"]["postcode"] = "none"
+    _w(root / "gb/manifest.json", m)
+    report = run(root, known={"gb": KNOWN["gb"][:2]})
+    assert not report.failed, messages(report, "FAIL")
+
+
 def test_a_key_without_its_shard_fails(tmp_path):
     root = make_build(tmp_path)
     (root / "gb/geocode/addr/duk.json").unlink()

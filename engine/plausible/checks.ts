@@ -145,6 +145,9 @@ export function pickTowns(
   return out;
 }
 
+/** walk 30 ÷ walk 20 under this: the town's land runs out (open ground gives about 2) */
+export const BOUNDED_GROWTH = 1.5;
+
 /** how far from a town's GeoNames point its centre may be looked for */
 export const CENTRE_RADIUS_M = 3000;
 const CENTRE_CELL_M = 500;
@@ -193,12 +196,19 @@ export function townFindings(m: TownMeasure, transitModes: string[]): Finding[] 
     if (!(w10 > 0 && w20 > w10 && w30 > w20)) add("more-time", "FAIL", `walking 10, 20, 30 min reach ${fmt(w10)}, ${fmt(w20)}, ${fmt(w30)}: more time should reach more`);
     else add("more-time", "PASS", `walking 10/20/30 min: ${fmt(w10)} < ${fmt(w20)} < ${fmt(w30)}`);
   }
-  if (c20 != null && w20 != null) {
+  // Land runs out: walking 30 minutes barely reaches more than 20 (a disc grows 2.25×), so the town
+  // is a small island or headland (Cheung Chau, car-free, 2.5 km²). A faster mode can't reach
+  // further there: the bike and car rules don't apply. Towns only: a city's walk that stops
+  // growing is a broken road graph.
+  const bounded = m.town.pop < CITY_POP && w20 != null && w30 != null && w20 > 0 && w30 > w20 && w30 < BOUNDED_GROWTH * w20;
+  if (bounded) {
+    add("land-runs-out", "PASS", `walking 30 min reaches ${fmt(w30)}, 20 min ${fmt(w20)}: the land runs out, so faster modes aren't compared`);
+  } else if (c20 != null && w20 != null) {
     if (c20 < 1.5 * w20) add("cycle-beats-walk", "FAIL", `cycling 20 min reaches ${fmt(c20)}, walking 20 min ${fmt(w20)}: a bike should reach at least 1.5× as far`);
     else add("cycle-beats-walk", "PASS", `cycle 20 ${fmt(c20)} vs walk 20 ${fmt(w20)}`);
   }
-  if (d20 != null && w20 != null && d20 < 2 * w20) add("drive-beats-walk", "FAIL", `driving 20 min reaches ${fmt(d20)}, walking ${fmt(w20)}: a car should reach at least twice as far`);
-  if (d20 != null && c20 != null) {
+  if (!bounded && d20 != null && w20 != null && d20 < 2 * w20) add("drive-beats-walk", "FAIL", `driving 20 min reaches ${fmt(d20)}, walking ${fmt(w20)}: a car should reach at least twice as far`);
+  if (!bounded && d20 != null && c20 != null) {
     // a warning: at 9 am in a city centre a car can be slower than a bike (GB's driving is tuned to
     // TravelTime's rush-hour answers: central London 21.6 km² by car, 77 by bike)
     if (d20 < c20) add("drive-beats-cycle", "WARN", `driving 20 min reaches ${fmt(d20)}, cycling ${fmt(c20)}: a car should usually reach at least as far`);

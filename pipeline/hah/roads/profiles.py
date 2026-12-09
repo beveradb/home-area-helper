@@ -111,6 +111,9 @@ DRIVE_DEFAULTS_KMH = {
     # Germany: no general motorway limit (130 advised; 130 is used here, and for maxspeed=none),
     # 100 outside built-up areas, 50 inside (30 in the many signed zones, tagged as such)
     "de": _metric(130, 100, 50, 30) | {"trunk": 100, "primary": 90, "secondary": 80, "tertiary": 70, "unclassified": 60},
+    # Hong Kong: 50 wherever unsigned (urban and rural alike); expressways are signed 70 to 110
+    # (80 the commonest, so the default); trunk roads 70 or 50 (OSM wiki "Maxspeed", Hong Kong).
+    "hk": _metric(80, 50, 50, 40) | {"trunk": 70, "primary": 50, "secondary": 50, "tertiary": 50, "unclassified": 40},
     # a European country with 130 motorways and 50 in town (France, Belgium 120, Spain 120 …): each
     # gets its own line when it is added, with its own limits
 }
@@ -136,6 +139,7 @@ IMPLIED_KMH = {
     "be": {"be:urban": 50, "be:rural": 80, "be:motorway": 120, "be:trunk": 120, "be-vlg:urban": 50, "be-vlg:rural": 70, "be-vlg:motorway": 120,
            "be-wal:urban": 50, "be-wal:rural": 90, "be-wal:motorway": 120, "be-bru:urban": 30, "be-bru:rural": 70, "be-bru:motorway": 120,
            "be:zone30": 30, "be:living_street": 20, "be:cyclestreet": 30},
+    "hk": {"hk:urban": 50, "hk:rural": 50, "hk:motorway": 80},
     "fi": {"fi:urban": 50, "fi:rural": 80, "fi:trunk": 100, "fi:motorway": 100},
     "ca": {"ca:urban": 50, "ca:rural": 80, "ca:motorway": 100,
            **{f"ca-{p}:urban": 50 for p in ("on", "qc", "bc", "ab", "mb", "sk", "ns", "nb", "nl", "pe")},

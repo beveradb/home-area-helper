@@ -1089,7 +1089,8 @@ export class Geocoder {
         const area = r[4] !== undefined ? areas[r[4]] : undefined;
         // without commas, a town comes after the street ("main st columbia"), never before it
         // ("Holland Park School" is not School Field in a hamlet called Holland)
-        const lastInName = Math.max(...inName.map((t) => street.lastIndexOf(t)));
+        // (a word's first place: "88 o king road tseung kwan o" has the street's "o" in its town too)
+        const lastInName = Math.max(...inName.map((t) => street.indexOf(t)));
         const before = parsed?.rest.length ? [] : street.filter((t, i) => i < lastInName && !inName.includes(t) && !STOP.has(t) && !this.generic(t) && !KIND_HINTS[t]);
         if (before.length) return null;
         const keep = (t: string) => !STOP.has(t) && !this.generic(t) && !KIND_HINTS[t];

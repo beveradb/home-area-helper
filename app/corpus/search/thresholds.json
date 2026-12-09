@@ -759,5 +759,13 @@
     "town-bare": 0.95,
     "village-bare": 0.96,
     "postcode": 0.97
+  },
+  "hk": {
+    "all": 0.89,
+    "address-full": 0.93,
+    "address": 0.85,
+    "address-typed": 0.84,
+    "town-bare": 0.94,
+    "village-bare": 0.9
   }
 }

@@ -1,0 +1,352 @@
+{
+ "count": 97,
+ "data": [
+  {
+   "id": "e2801f9a-4793-cd24-6780-08dc61dca017",
+   "refNo": "DAA859",
+   "postType": "R",
+   "priceInfo": {
+    "rent": 23500
+   },
+   "areaInfo": {
+    "size": 662,
+    "nSize": 508,
+    "nSizeRatio": 0.7673716
+   },
+   "bedroomCount": 2,
+   "isHouse": false,
+   "buildingType": "Apartment",
+   "unitType": "Simplex",
+   "bigEstateName": "TAIKOO SHING",
+   "estateName": "Kwun Hoi Terrace",
+   "buildingName": "(T-54)  NAM HOI MANSION",
+   "address": "2 Tai Wing Avenue",
+   "displayText": {
+    "addr": {
+     "line1": "TAIKOO SHING・Kwun Hoi Terrace・(T-54)  NAM HOI MANSION",
+     "line2": "FLAT H・2 Rooms",
+     "line5": "Taikoo Shing"
+    },
+    "priceInfo": {
+     "rent": "Rent $23,500"
+    }
+   },
+   "buildingAge": 41,
+   "publishDate": "2026-05-09T17:18:23",
+   "updateDate": "2026-12-09T18:46:19",
+   "detailUrl": "https://hk.centanet.com/findproperty/en/detail/TAIKOO-SHING_DAA859",
+   "picture": {
+    "thumbnailType": "AIDecoTalk",
+    "thumbnailPath": "https://hkvrdata.centanet.com/CNHK-41200_4136e199691848dea937b5728267717e/CoverImage/Cover.jpg?x-oss-process=style/1080xauto_f"
+   },
+   "gMap": {
+    "lat": 22.286369999999998,
+    "lng": 114.220166
+   }
+  },
+  {
+   "id": "0b44a2bf-48cc-cf49-452b-08df4e924f38",
+   "refNo": "DAB781",
+   "postType": "R",
+   "priceInfo": {
+    "rent": 25000
+   },
+   "areaInfo": {
+    "size": 635,
+    "nSize": 518,
+    "nSizeRatio": 0.81574804
+   },
+   "bedroomCount": 2,
+   "isHouse": false,
+   "buildingType": "Apartment",
+   "unitType": "Simplex",
+   "bigEstateName": "Taikoo Shing",
+   "estateName": "Kao Shan Terrace",
+   "buildingName": "(T-09)  Lu Shan Mansion",
+   "address": "5 Taikoo Shing Road",
+   "displayText": {
+    "addr": {
+     "line1": "Taikoo Shing・Kao Shan Terrace・(T-09)  Lu Shan Mansion",
+     "line2": "High Floor・FLAT A・2 Rooms",
+     "line5": "Taikoo Shing"
+    },
+    "priceInfo": {
+     "rent": "Rent $25,000"
+    }
+   },
+   "buildingAge": 49,
+   "publishDate": "2026-11-30T11:30:41",
+   "updateDate": "2026-12-09T15:01:38",
+   "detailUrl": "https://hk.centanet.com/findproperty/en/detail/Taikoo-Shing_DAB781",
+   "picture": {
+    "thumbnailType": "AIDecoTalk",
+    "thumbnailPath": "https://hkvrdata.centanet.com/CNHK-29010_2d69bfb22dd747f3a2c8ac9e36468792/CoverImage/Cover.jpg?x-oss-process=style/1080xauto_f"
+   },
+   "gMap": {
+    "lat": 22.285232999999998,
+    "lng": 114.220069
+   }
+  },
+  {
+   "id": "d25fad9f-b16f-c5d0-2f1c-08df51cf6696",
+   "refNo": "DAH145",
+   "postType": "R",
+   "priceInfo": {
+    "rent": 42000
+   },
+   "areaInfo": {
+    "size": 876,
+    "nSize": 760,
+    "nSizeRatio": 0.86757994
+   },
+   "bedroomCount": 3,
+   "isHouse": false,
+   "buildingType": "Apartment",
+   "unitType": "",
+   "bigEstateName": "Taikoo Shing",
+   "estateName": "Horizon Gardens",
+   "buildingName": "(T-58)  Choi Tien Mansion",
+   "address": "11 Taikoo Wan Road",
+   "displayText": {
+    "addr": {
+     "line1": "Taikoo Shing・Horizon Gardens・(T-58)  Choi Tien Mansion",
+     "line2": "High Floor・3 Rooms・(1 Suite)",
+     "line5": "Taikoo Shing"
+    },
+    "priceInfo": {
+     "rent": "Rent $42,000"
+    }
+   },
+   "buildingAge": 39,
+   "publishDate": "2026-12-04T14:25:33",
+   "updateDate": "2026-12-09T18:41:53",
+   "detailUrl": "https://hk.centanet.com/findproperty/en/detail/Taikoo-Shing_DAH145",
+   "picture": {
+    "thumbnailType": "AIDecoTalk",
+    "thumbnailPath": "https://hkvrdata.centanet.com/CNHK-47225_481d3b80621a43ef8c713dabba80150a/CoverImage/Cover.jpg?x-oss-process=style/1080xauto_f"
+   },
+   "gMap": {
+    "lat": 22.287039,
+    "lng": 114.217875
+   }
+  },
+  {
+   "id": "1cedd077-79a2-c826-c2c7-08dcb6d758b9",
+   "refNo": "ZAN358",
+   "postType": "B",
+   "priceInfo": {
+    "price": 6800000,
+    "rent": 19000
+   },
+   "areaInfo": {
+    "nSize": 224
+   },
+   "bedroomCount": 0,
+   "isHouse": false,
+   "buildingType": "Apartment",
+   "unitType": "",
+   "bigEstateName": "",
+   "estateName": "THE HOLBORN",
+   "buildingName": "Tower B",
+   "address": "1 Shau Kei Wan Road",
+   "displayText": {
+    "addr": {
+     "line1": "THE HOLBORN・Tower B",
+     "line2": "High Floor・Studio",
+     "line5": "Sai Wan Ho"
+    },
+    "priceInfo": {
+     "price": "Sell $6.8M",
+     "rent": "Rent $19,000"
+    }
+   },
+   "buildingAge": 3,
+   "publishDate": "2026-12-04T10:46:32",
+   "updateDate": "2026-12-09T18:44:49",
+   "detailUrl": "https://hk.centanet.com/findproperty/en/detail/THE-HOLBORN_ZAN358",
+   "picture": {
+    "thumbnailType": "AIDecoTalk",
+    "thumbnailPath": "https://hkvrdata.centanet.com/CNHK-34808_07ad143e5e3f40eca46f1efa6d854a5c/CoverImage/Cover.jpg?x-oss-process=style/1080xauto_f"
+   },
+   "gMap": {
+    "lat": 22.284077,
+    "lng": 114.220612
+   }
+  },
+  {
+   "id": "3344702c-ea5e-ce62-3a7f-08df4c43bd5b",
+   "refNo": "DAJ483",
+   "postType": "R",
+   "priceInfo": {
+    "rent": 43000
+   },
+   "areaInfo": {
+    "size": 1029,
+    "nSize": 922,
+    "nSizeRatio": 0.8960155
+   },
+   "bedroomCount": 3,
+   "isHouse": false,
+   "buildingType": "Apartment",
+   "unitType": "",
+   "bigEstateName": "Taikoo Shing",
+   "estateName": "Harbour View Gardens (West)",
+   "buildingName": "(T-34)  Banyan Mansion",
+   "address": "24 Taikoo Wan Road",
+   "displayText": {
+    "addr": {
+     "line1": "Taikoo Shing・Harbour View Gardens (West)・(T-34)  Banyan Mansion",
+     "line2": "3 Rooms・(1 Suite)",
+     "line5": "Taikoo Shing"
+    },
+    "priceInfo": {
+     "rent": "Rent $43,000"
+    }
+   },
+   "buildingAge": 45,
+   "publishDate": "2026-11-27T13:03:13",
+   "updateDate": "2026-12-07T09:35:35",
+   "detailUrl": "https://hk.centanet.com/findproperty/en/detail/Taikoo-Shing_DAJ483",
+   "picture": {
+    "thumbnailType": "AITalk",
+    "thumbnailPath": "https://hkvrdata.centanet.com/CNHK-29010_3edaee6c67134fa4b506f0c540b77f81/CoverImage/Cover.jpg?x-oss-process=style/1080xauto_f"
+   },
+   "gMap": {
+    "lat": 22.287553,
+    "lng": 114.214429
+   }
+  },
+  {
+   "id": "c251ea48-1044-4fa7-b571-f28f59ecef80",
+   "refNo": "DAD464",
+   "postType": "R",
+   "priceInfo": {
+    "rent": 29000
+   },
+   "areaInfo": {
+    "size": 641,
+    "nSize": 545,
+    "nSizeRatio": 0.85023403
+   },
+   "bedroomCount": 2,
+   "isHouse": false,
+   "buildingType": "Apartment",
+   "unitType": "Simplex",
+   "bigEstateName": "TAIKOO SHING",
+   "estateName": "Kam Din Terrace",
+   "buildingName": "",
+   "address": "31 Taikoo Shing Road",
+   "displayText": {
+    "addr": {
+     "line1": "TAIKOO SHING・Kam Din Terrace",
+     "line2": "High Floor・2 Rooms",
+     "line5": "Taikoo Shing"
+    },
+    "priceInfo": {
+     "rent": "Rent $29,000"
+    }
+   },
+   "publishDate": "2026-11-25T15:55:41",
+   "updateDate": "2026-12-09T15:36:54",
+   "detailUrl": "https://hk.centanet.com/findproperty/en/detail/TAIKOO-SHING_DAD464",
+   "picture": {
+    "thumbnailType": "AIDeco",
+    "thumbnailPath": "https://hkvrdata.centanet.com/CNHK-37147_4af7c30053f54d2b85929ddf87cb4014/CoverImage/Cover.jpg?x-oss-process=style/1080xauto_f"
+   },
+   "gMap": {
+    "lat": 22.286524,
+    "lng": 114.215759
+   }
+  },
+  {
+   "id": "af04e14f-8235-ca9e-6ec1-08defd007aac",
+   "refNo": "DAM332",
+   "postType": "B",
+   "priceInfo": {
+    "price": 16500000,
+    "rent": 37000
+   },
+   "areaInfo": {
+    "size": 825,
+    "nSize": 708,
+    "nSizeRatio": 0.85818183
+   },
+   "bedroomCount": 3,
+   "isHouse": false,
+   "buildingType": "Apartment",
+   "unitType": "Simplex",
+   "bigEstateName": "Taikoo Shing",
+   "estateName": "Kwun Hoi Terrace",
+   "buildingName": "(T-44)  Pak Hoi Mansion",
+   "address": "1 Taikoo Wan Road",
+   "displayText": {
+    "addr": {
+     "line1": "Taikoo Shing・Kwun Hoi Terrace・(T-44)  Pak Hoi Mansion",
+     "line2": "High Floor・3 Rooms",
+     "line5": "Taikoo Shing"
+    },
+    "priceInfo": {
+     "price": "Sell $16.5M",
+     "rent": "Rent $37,000"
+    }
+   },
+   "buildingAge": 41,
+   "publishDate": "2026-08-18T19:15:56",
+   "updateDate": "2026-12-09T18:46:19",
+   "detailUrl": "https://hk.centanet.com/findproperty/en/detail/Taikoo-Shing_DAM332",
+   "picture": {
+    "thumbnailType": "AIDecoTalk",
+    "thumbnailPath": "https://hkvrdata.centanet.com/CNHK-50023_cd7ea0bc2e5b4640bb103a485cfb2ffa/CoverImage/Cover.jpg?x-oss-process=style/1080xauto_f"
+   },
+   "gMap": {
+    "lat": 22.287021,
+    "lng": 114.220505
+   }
+  },
+  {
+   "id": "697f27fb-2d22-c2dd-a6ff-08ded31f352e",
+   "refNo": "DAW394",
+   "postType": "B",
+   "priceInfo": {
+    "price": 16800000,
+    "rent": 45000
+   },
+   "areaInfo": {
+    "size": 983,
+    "nSize": 897,
+    "nSizeRatio": 0.9125127
+   },
+   "bedroomCount": 3,
+   "isHouse": false,
+   "buildingType": "Apartment",
+   "unitType": "",
+   "bigEstateName": "Taikoo Shing",
+   "estateName": "HARBOUR VIEW GARDENS (EAST)",
+   "buildingName": "(T-41)  Lotus Mansion",
+   "address": "6 Taikoo Wan Road",
+   "displayText": {
+    "addr": {
+     "line1": "Taikoo Shing・HARBOUR VIEW GARDENS (EAST)・(T-41)  Lotus Mansion",
+     "line2": "FLAT F・3 Rooms・(1 Suite)",
+     "line5": "Taikoo Shing"
+    },
+    "priceInfo": {
+     "price": "Sell $16.8M",
+     "rent": "Rent $45,000"
+    }
+   },
+   "buildingAge": 43,
+   "publishDate": "2026-06-26T13:03:59",
+   "updateDate": "2026-12-09T18:46:19",
+   "detailUrl": "https://hk.centanet.com/findproperty/en/detail/Taikoo-Shing_DAW394",
+   "picture": {
+    "thumbnailType": "AIDecoTalk",
+    "thumbnailPath": "https://hkvrdata.centanet.com/CNHK-32915_8565393de6c34f6a8452e7dab8ed62d3/CoverImage/Cover.jpg?x-oss-process=style/1080xauto_f"
+   },
+   "gMap": {
+    "lat": 22.287589999999998,
+    "lng": 114.219554
+   }
+  }
+ ]
+}

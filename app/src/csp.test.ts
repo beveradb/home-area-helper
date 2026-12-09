@@ -34,6 +34,8 @@ test("the Content-Security-Policy allows exactly what the app needs", () => {
       "https://view.com.au/viewstatic/images/", "https://cdn.asunnot.oikotie.fi", "https://media.homeq.se",
       "https://file.bienici.com", "https://d18-a.sdn.cz",
       "https://media.daft.ie", "https://media.propertypal.com", "https://images.boligsiden.dk", "https://image-lambda.boligportal.dk", "https://static.fotocasa.es/images/ads/", "https://pictures.immobilienscout24.de",
+      // Centaline's (Hong Kong: listing photos on hkvrdata, a few on hkcdn)
+      "https://hkvrdata.centanet.com", "https://hkcdn.centanet.com",
     ],
     "font-src": ["'self'"],
     "connect-src": ["'self'", "https://data.homearea.info", "https://listings.homearea.info"],

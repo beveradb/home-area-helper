@@ -170,7 +170,7 @@ debug level only.
 
 A region lists its sources in order (`REGIONS` in `config.py`; every US state is `redfin`, `realtor`,
 `rentcast`; `nl` is `funda` alone, `nz` is `homesnz` alone, `au` is `viewau`, `fi` is `oikotie`, `se` is `homeq`, `fr` is `bienici`, `cz` is `sreality`,
-`ie` is `daft` then `propertypal`, `nir` is `propertypal`, `dk` is `boligsiden` to buy and `boligportal` to rent, `de` is `immoscout`).
+`ie` is `daft` then `propertypal`, `nir` is `propertypal`, `dk` is `boligsiden` to buy and `boligportal` to rent, `de` is `immoscout`, `hk` is `centaline`).
 A region may name a source for one channel only (`channels`): a lookup asks only the sources for
 its channel. Each missing cell is asked of the first source that is not paused and has budget
 left; if that one is blocked or fails, the next is tried. `app.py` builds only the sources whose
@@ -192,6 +192,7 @@ module exists and which are enabled.
 | `boligsiden` (`dk`; **for sale only**) | Boligsiden's website search API (`GET api.boligsiden.dk/search/cases`), the cell as a polygon; up to 2 pages of 100 (`boligsiden_max_pages`), paced `pace_boligsiden_s` apart; through the transports | price in kroner, beds (rooms less one), baths, type, floor area, plot, year built, days listed, address with floor and door, photo; kind, rooms, energy label and monthly owner's costs in `extra` | 200 homes a lookup; **150 lookups a day** (`budget_boligsiden`) | as Daft |
 | `boligportal` (`dk`; **to rent only**) | BoligPortal's map API (`POST www.boligportal.dk/api/search/map`, the cell's box): every home's id and point, then their details (`POST /api/listings`) in up to 2 batches of 100 (`boligportal_batch`, `boligportal_max_batches`), paced `pace_boligportal_s` apart; through the transports | rent a month in kroner, beds (whole rooms less one), type, floor area, the date it is free, days listed, street when shown, photo; rooms (`roomShare`), student-only (`student`), parking and new builds tagged; extra costs, deposit, longest lease in `extra` | 200 homes a lookup (the newest); **100 lookups a day** (`budget_boligportal`) | as Daft |
 | `immoscout` (`de`) | ImmoScout24's app API (`POST api.mobile.immobilienscout24.de/search/list`, the app's User-Agent, German texts asked for), the cell as a `shape` (an encoded polyline), newest first, flat swaps left out; up to 2 pages of 100 (`immoscout_max_pages`), paced `pace_immoscout_s` apart; through the transports (`transports_immoscout`) | price in euro (rents are cold rents a month), beds (whole rooms less one), type, floor area, address, its own point, days listed (to the day, where the source says it), photo; rooms, energy class, private seller, members-only (Suchen+) in `extra`. **Homes that show only their postcode are left out** (a quarter to two thirds of a page, 2026-12-08) | 200 homes a lookup (the newest); **150 lookups a day** (`budget_immoscout`) | as Daft |
+| `centaline` (`hk`) | Centaline's map search (`POST hk.centanet.com/mapproject/api/Post/Search`, the header `lang: en`), the cell's **box** (the search keeps to the box of the points it is sent, not a polygon), clipped to the ring here; up to 2 pages of 100 (`centaline_max_pages`), paced `pace_centaline_s` apart; through the transports (`transports_centaline`) | price in Hong Kong dollars (rents a month), bedrooms, house or flat, saleable area in square feet (no m²), building, estate and street, its building's point, photo; gross area, building age and the date listed in `extra`. One agency's stock, not the whole market | 200 homes a lookup; **150 lookups a day** (`budget_centaline`) | as Daft |
 | `sreality` (`cz` only) | Sreality's website search API (`GET www.sreality.cz/api/v1/estates/search`), plain HTTP, the cell's box as `lat_min`…`lon_max`; one request of up to 300 homes (`sreality_page_size`), a second page for a busier cell (`sreality_max_pages`), paced `pace_s` apart | price in koruna (rents per month), beds (a flat's rooms less one, from its layout: "2+kk"), type, floor area and plot read from the advert's name, address in Czech order, its own coordinates, photo; layout, quarter and district in `extra`. A home placed only at the middle of a quarter or ward is left out (about 1 in 70) | 600 homes a lookup; 300 lookups a day (`budget_sreality`) | HTTP 403 or 429, or an answer that isn't JSON: as Redfin. **No transports, no getting round a refusal** |
 
 Realtor.com and RentCast take a centre and a radius, not a polygon. The radius is the distance
@@ -674,7 +675,7 @@ Firecrawl answering 401/402/403 (key, credits) rests it with an ACTION alert.
 | Setting | Default | Meaning |
 |---|---|---|
 | `transports_funda` | `direct,proxyempire,firecrawl` | Funda's order |
-| `transports_daft`, `transports_propertypal`, `transports_boligsiden`, `transports_boligportal`, `transports_immoscout` | `direct,proxyempire` | their order (an Irish, UK, Danish or German IP) |
+| `transports_daft`, `transports_propertypal`, `transports_boligsiden`, `transports_boligportal`, `transports_immoscout`, `transports_centaline` | `direct,proxyempire` | their order (an Irish, UK, Danish, German or Hong Kong IP) |
 | `budget_proxyempire` | 150000 | kB received through ProxyEmpire a day, all sources (alert at 80%) |
 | `budget_firecrawl` | 200 | Firecrawl credits (pages) a day, all sources (alert at 80%) |
 | `firecrawl_max_pages` | 1 | Result pages a lookup fetches through Firecrawl |
@@ -708,12 +709,14 @@ python -m hah_listings.cli probe propertypal --channel buy                      
 python -m hah_listings.cli probe boligsiden --channel buy                        # inner Copenhagen
 python -m hah_listings.cli probe boligportal --channel rent --transport proxyempire
 python -m hah_listings.cli probe immoscout --channel both                        # central Berlin
+python -m hah_listings.cli probe centaline --channel both                        # Quarry Bay and Taikoo Shing
 ```
 
 The probe runs each source's whole lookup for one cell (every request it makes, each answer saved
 as `<source>_<sale|rent>_<n>.json`). Fixtures: `daft_*_dublin.json`, `propertypal_*_belfast.json`,
 `boligsiden_sale_copenhagen.json`, `boligportal_{map,details}_copenhagen.json`,
 `immoscout_{rent_berlin_mitte,buy_berlin_kopenick}.json`, the answers of 2026-12-08 cut to the fields read and with no sellers, agents or phone numbers.
+`centaline_{rent,buy}_taikoo_shing.json`, Centaline's answers of 2026-12-09 (English) cut to eight homes and the fields read (no agents' WhatsApp links).
 
 ## Redfin: what was probed (2026-11-30, from hf1)
 
