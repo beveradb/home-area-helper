@@ -239,6 +239,7 @@ def _write_addresses(cache):
         w.writerow(converter.COLUMNS)
         w.writerow(["Avenida Álvaro Obregón", "123", "Cuauhtémoc", "06700", "-99.16", "19.42", "Roma Norte", "Ciudad de México/Cuauhtémoc"])
         w.writerow(["Avenida Álvaro Obregón", "125", "Cuauhtémoc", "06700", "-99.1602", "19.4202", "Roma Norte", "Ciudad de México/Cuauhtémoc"])
+        w.writerow(["Calle Juárez", "10", "Irapuato", "36500", "-101.35", "20.67", "Centro", "Guanajuato/Irapuato"])  # held out
     return path
 
 
@@ -260,10 +261,10 @@ def test_addresses_and_postcodes_read_the_converted_file(cache):
     from hah import address_points
 
     points, held = address_points.read_points(mx.ADDRESS_POINTS, mx.BBOX)
-    assert ("Avenida Álvaro Obregón", "123", "Cuauhtémoc", "06700", -99.16, 19.42) in points and held == 0
+    assert ("Avenida Álvaro Obregón", "123", "Cuauhtémoc", "06700", -99.16, 19.42) in points and held == 1
     codes = list(mx.postcodes())
     # the register's code at its addresses; GeoNames only for a code no address has
-    assert sorted(c for c, _, _ in codes) == ["06700", "06700", "44100"]
+    assert sorted(c for c, _, _ in codes) == ["06700", "06700", "36500", "44100"]
     assert ("44100", -103.3475, 20.6767) in codes
 
 

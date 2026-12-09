@@ -87,10 +87,12 @@ INEGI_ADDRESSES = Source(
     attribution="INEGI, geographic addresses, via digital-guard and OpenAddresses",
     manual="run scripts/make_mx_addresses_csv.py (in pipeline/)",
 )
-#: municipalities ("State/Municipality", as the CSV's ``mun``) kept out of the street index for the
-#: search answer key: their addresses must then be found from OpenStreetMap alone (session; chosen
-#: where OSM numbers the most doors: ``scripts/mx_osm_address_coverage.py``)
-HELD_OUT: frozenset[str] = frozenset()
+#: municipalities ("State/Municipality", as the CSV's ``mun``, in capitals) kept out of the street
+#: index for the search answer key: their addresses must then be found from OpenStreetMap alone, so
+#: they are chosen where OSM numbers the doors too (Spain's lesson). Counted on the builder
+#: (``scripts/mx_osm_address_coverage.py``, 2026-12-09): OSM numbers 7.7% of INEGI's doors nationally,
+#: but Guanajuato's were imported: Irapuato 99.3% of 85,084; and Lagos de Moreno, Jalisco, 95.9% of 26,405.
+HELD_OUT = frozenset({"GUANAJUATO/IRAPUATO", "JALISCO/LAGOS DE MORENO"})
 ADDRESS_POINTS = AddressPoints(
     source=INEGI_ADDRESSES,
     schema="csv",
