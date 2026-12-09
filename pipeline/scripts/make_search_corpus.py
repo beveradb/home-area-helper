@@ -744,6 +744,8 @@ COUNTRIES = {
     "isl": lambda: country_cases("isl", "IS"),
     "lu": lambda: country_cases("lu", "LU", places=120),
     "es": lambda: country_cases("es", "ES", bbox=[-9.77, 35.91, 4.77, 44.17]),
+    # the mainland (GeoNames' Madeira and Azores fall outside the box); codes written "1000-289"
+    "pt": lambda: country_cases("pt", "PT", bbox=[-9.6, 36.9, -6.1, 42.2], show=lambda k: f"{k[:4]}-{k[4:]}" if len(k) == 7 else k),
     "au": lambda: country_cases("au", "AU", bbox=[112.9, -43.8, 153.7, -9.1]),
     "fi": lambda: country_cases("fi", "FI", bbox=[18.93, 59.42, 32.23, 70.46]),
     "ie": lambda: country_cases("ie", "IE", bbox=[-10.7, 51.3, -5.3, 55.5]),

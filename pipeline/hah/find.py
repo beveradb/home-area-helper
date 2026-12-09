@@ -70,8 +70,34 @@ LANGUAGE_GENERIC: dict[str, frozenset[str]] = {
     "de": frozenset("strasse str weg gasse allee platz ring damm ufer chaussee steig stieg pfad promenade".split()),
     "cs": frozenset("ulice trida namesti nabrezi".split()),
     "it": frozenset("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita".split()),
-    "pt": frozenset("rua avenida praca travessa estrada largo alameda calcada beco".split()),
+    "pt": frozenset("rua avenida praca praceta travessa estrada largo alameda calcada calcadinha beco caminho rotunda azinhaga "
+                    "escadinhas escadas ladeira viela rampa urbanizacao bairro impasse vereda quelha das dos".split()),
 }
+# Portuguese street names as the register writes them and as OpenStreetMap does: "R FLORES" is
+# "Rua das Flores", "R S PEDRO" "Rua de São Pedro", "AV DR MIGUEL BOMBARDA" "Avenida Doutor Miguel
+# Bombarda". The register's names are spelled out by scripts/make_pt_addresses_csv.py but its
+# articles are gone and some titles stay short: pieces of a street are grouped (``group_streets``)
+# by their words without articles, and with titles in one form, so that OSM's spelling is the one
+# shown wherever OSM has the street.
+PT_KEY_DROP = frozenset("de da do das dos d dom dona e".split())
+PT_KEY_WORDS = {
+    "doutor": "dr", "drive": "dr", "doutora": "dra", "sao": "s", "south": "s", "santo": "sto", "santa": "sta",
+    "professor": "prof", "professora": "prof", "engenheiro": "eng", "general": "gen", "senhora": "sra",
+    "nossa": "n", "nsa": "n", "infante": "inf", "capitao": "cap", "frei": "fr", "almirante": "alm", "comandante": "cmdt",
+    "tenente": "ten", "coronel": "cor", "conselheiro": "cons", "visconde": "visc", "marques": "mq", "duque": "dq",
+    "padre": "pe", "avenue": "avenida", "senhor": "sr", "presidente": "pres",
+}
+
+
+def street_group_key(street: str, language: str | None = None) -> str:
+    """What pieces of one street share: its words with abbreviations spelled out ("Main St" and
+    "Main Street" are one); for Portuguese, without articles and with titles in one form."""
+    words = street_words(street)
+    if language == "pt":
+        words = [PT_KEY_WORDS.get(w, w) for w in words if w not in PT_KEY_DROP]
+    return " ".join(words)
+
+
 STOP_WORDS = {"the", "of", "and", "at", "in", "on", "for", "a", "an", "de", "la", "le", "by", "les", "des", "du", "aux"}
 
 # What a named thing is, from its tags, in the order checked. The value of the first key present
@@ -402,7 +428,7 @@ def _grow(g: dict, lon: float, lat: float) -> None:
     g["box"] = [min(b[0], lon), min(b[1], lat), max(b[2], lon), max(b[3], lat)]
 
 
-def group_streets(addresses, places: list[list], ranges=(), ways=(), points=()) -> list[list]:
+def group_streets(addresses, places: list[list], ranges=(), ways=(), points=(), language: str | None = None) -> list[list]:
     """One row per street: ``[street, context, [[number, lon, lat], ...], ranges?]``.
 
     A street is a name and a place: pieces of the same name (addresses, OSM's street lines, Census
@@ -422,7 +448,7 @@ def group_streets(addresses, places: list[list], ranges=(), ways=(), points=()) 
 
     tagged = [(p, False) for p in points] + [(a, True) for a in addresses]
     for (street, number, city, postcode, lon, lat), from_osm in tagged:
-        groups = streets[" ".join(street_words(street))]  # "Main St" and "Main Street" are one
+        groups = streets[street_group_key(street, language)]  # "Main St" and "Main Street" are one
         s = None
         for g in groups:
             w, so, e, n = g["box"]
@@ -446,7 +472,7 @@ def group_streets(addresses, places: list[list], ranges=(), ways=(), points=()) 
         _grow(s, lon, lat)
 
     for name, lon, lat in ways:
-        groups = streets[" ".join(street_words(name))]
+        groups = streets[street_group_key(name, language)]
         g = _group_for(groups, lon, lat)
         if g is None:
             g = new_group(name, lon, lat)
@@ -459,7 +485,7 @@ def group_streets(addresses, places: list[list], ranges=(), ways=(), points=()) 
 
     for name, zip_code, frm, to, x1, y1, x2, y2 in ranges:
         lon, lat = (x1 + x2) / 2, (y1 + y2) / 2
-        groups = streets[" ".join(street_words(name))]
+        groups = streets[street_group_key(name, language)]
         g = _group_for(groups, lon, lat)
         if g is None:
             g = new_group(name, lon, lat)
@@ -737,7 +763,7 @@ def build_find(pbf: Path, out_dir: Path, work: Path, prefiltered: bool = False, 
         away = [bool(table[i].get("away")) for i in ids]
     add_context(places, away=away[: len(places)] if away is not None else None)
     pois = finish_pois(pois, places, away)
-    streets = group_streets(c.addresses, places, ranges=ranges, ways=c.ways, points=points)
+    streets = group_streets(c.addresses, places, ranges=ranges, ways=c.ways, points=points, language=language)
     stats: dict = {}
     if admin is not None:
         rows = places + pois

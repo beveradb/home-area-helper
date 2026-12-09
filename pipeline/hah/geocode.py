@@ -65,6 +65,7 @@ NAME_STOP = frozenset({"the", "of", "and", "at", "in", "on", "for", "a", "an", "
 #: ``Language.nameStop``). Spain's "el" alone was 5.4 MB after the split (2026-12-08).
 LANGUAGE_NAME_STOP: dict[str, frozenset[str]] = {
     "es": frozenset({"el", "los", "las", "lo", "del", "al", "els", "les", "dels", "sa", "ses", "es", "na", "en", "da", "do", "das", "dos", "y", "i"}),
+    "pt": frozenset({"o", "os", "as", "do", "da", "dos", "das", "e"}),
 }
 #: a names shard bigger than this (bytes of JSON) is split by the first three letters of its words
 #: ("ca" -> "cas", "cam", …; a two-letter word "ca" under "ca_"); the manifest lists the split keys

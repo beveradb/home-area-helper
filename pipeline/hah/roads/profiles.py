@@ -111,6 +111,9 @@ DRIVE_DEFAULTS_KMH = {
     # Germany: no general motorway limit (130 advised; 130 is used here, and for maxspeed=none),
     # 100 outside built-up areas, 50 inside (30 in the many signed zones, tagged as such)
     "de": _metric(130, 100, 50, 30) | {"trunk": 100, "primary": 90, "secondary": 80, "tertiary": 70, "unclassified": 60},
+    # Portugal: motorways 120, roads reserved for motor vehicles (vias reservadas) 100, open roads
+    # 90, built-up 50 (OSM wiki "Default speed limits", 2026-12-09)
+    "pt": _metric(120, 90, 50, 40) | {"trunk": 100},
     # a European country with 130 motorways and 50 in town (France, Belgium 120, Spain 120 …): each
     # gets its own line when it is added, with its own limits
 }
@@ -130,6 +133,7 @@ IMPLIED_KMH = {
            "dk:zone:30": 30, "dk:zone:40": 40, "dk:living_street": 15},
     "de": {"de:urban": 50, "de:rural": 100, "de:motorway": 130, "de:trunk": 130, "none": 130, "de:zone30": 30, "de:zone:30": 30,
            "de:zone20": 20, "de:zone:20": 20, "de:living_street": 7, "de:walk": 7, "walk": 7, "de:bicycle_road": 30},
+    "pt": {"pt:urban": 50, "pt:rural": 90, "pt:trunk": 100, "pt:motorroad": 100, "pt:motorway": 120, "pt:living_street": 20},
     "cz": {"cz:urban": 50, "cz:rural": 90, "cz:trunk": 110, "cz:motorway": 130, "cz:living_street": 20},
     "lu": {"lu:urban": 50, "lu:rural": 90, "lu:motorway": 130},
     "se": {"se:urban": 50, "se:rural": 70, "se:trunk": 90, "se:motorway": 110},
