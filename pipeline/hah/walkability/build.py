@@ -5,7 +5,13 @@ Output (in ``out_dir``):
   property ``s`` (10, 20, ... 90 = the band's lower bound). Cells below 10 have no polygon,
   so "no polygon" means "score under 10".
 - ``walkability-meta.json``: method, sources, band step and counts, for the manifest.
-- ``walkability-grid.npz`` (not published): the 100 m score raster, for calibration and QA.
+- ``walkability-grid.npz`` (not published): the 100 m score raster, for calibration and QA
+  (not for a region built in chunks).
+
+A region too big for one grid (Canada: about 90° of longitude, 2 billion 100 m cells in one UTM
+zone, killed at 128 GB on 2026-12-08) is built in chunks (``chunk_boxes``): each chunk is scored on
+its own part of the graph, in its own UTM zone, with a margin wider than anything a score looks at
+(``CHUNK_MARGIN_M``), and its band polygons are clipped back to the chunk before they are joined.
 """
 
 from __future__ import annotations
@@ -28,6 +34,14 @@ from . import score as S
 from .pois import extract_pois
 
 log = logging.getLogger(__name__)
+
+#: a grid over more cells than this is built in chunks (one is about 6 arrays of 8 bytes a cell)
+MAX_CELLS = 400_000_000
+#: a chunk, in degrees (at 45°N about 470 x 445 km: 21 M cells)
+CHUNK_LON, CHUNK_LAT = 6.0, 4.0
+#: what a chunk sees beyond its edge: the score's cutoff (1.5 miles), the snap (400 m) and the
+#: density window (550 m), with room to spare
+CHUNK_MARGIN_M = 5000.0
 
 CELL_M = 100.0
 BAND = 10
@@ -174,6 +188,67 @@ def write_band_features(features, out: Path) -> dict[int, int]:
     return dict(sorted(counts.items()))
 
 
+def grid_cells(bbox: tuple[float, float, float, float], cell: float = CELL_M) -> float:
+    """About how many cells one grid over ``bbox`` would have."""
+    mid = np.radians((bbox[1] + bbox[3]) / 2)
+    w = (bbox[2] - bbox[0]) * 111_320 * max(np.cos(mid), 0.05)
+    h = (bbox[3] - bbox[1]) * 110_574
+    return (w / cell) * (h / cell)
+
+
+def chunk_boxes(bbox: tuple[float, float, float, float], lon: float = CHUNK_LON, lat: float = CHUNK_LAT):
+    """The region's box cut into chunks of ``lon`` x ``lat`` degrees, west to east, south to north."""
+    w, s, e, n = bbox
+    xs = list(np.arange(w, e, lon)) + [e]
+    ys = list(np.arange(s, n, lat)) + [n]
+    return [(float(x0), float(y0), float(x1), float(y1)) for y0, y1 in zip(ys, ys[1:]) for x0, x1 in zip(xs, xs[1:])]
+
+
+def subgraph(g: Graph, keep: np.ndarray) -> Graph:
+    """The nodes in ``keep`` (a mask) and the edges between them, renumbered."""
+    new = np.full(g.n_nodes, -1, dtype=np.int64)
+    new[keep] = np.arange(int(keep.sum()))
+    e = keep[g.src] & keep[g.dst]
+    return Graph(lon=g.lon[keep], lat=g.lat[keep], flags=g.flags[keep], src=new[g.src[e]], dst=new[g.dst[e]],
+                 seconds=g.seconds[e], cls=g.cls[e])
+
+
+def chunked_band_features(g: Graph, pois: dict[str, np.ndarray], bbox: tuple[float, float, float, float]):
+    """Band polygons (GeoJSON features) for a region built in chunks; also returns the stats."""
+    import shapely
+    from shapely.geometry import box, mapping
+
+    stats = {"nodes": int(g.n_nodes), "cells": 0, "cellsWithData": 0, "chunks": 0,
+             "pois": {c: int(len(p)) for c, p in pois.items()}}
+    t0 = time.time()
+
+    def features():
+        for inner in chunk_boxes(bbox, CHUNK_LON, CHUNK_LAT):
+            mid = np.radians((inner[1] + inner[3]) / 2)
+            dlat = CHUNK_MARGIN_M / 110_574
+            dlon = CHUNK_MARGIN_M / (111_320 * max(np.cos(mid), 0.05))
+            outer = (inner[0] - dlon, inner[1] - dlat, inner[2] + dlon, inner[3] + dlat)
+            keep = (g.lon >= outer[0]) & (g.lon <= outer[2]) & (g.lat >= outer[1]) & (g.lat <= outer[3])
+            if keep.sum() < 2:
+                continue
+            sub = subgraph(g, keep)
+            sub_pois = {c: p[(p[:, 0] >= outer[0]) & (p[:, 0] <= outer[2]) & (p[:, 1] >= outer[1]) & (p[:, 1] <= outer[3])]
+                        if len(p) else p for c, p in pois.items()}
+            grid, st = score_grid(sub, sub_pois, outer)
+            stats["cells"] += st["cells"]
+            stats["cellsWithData"] += st["cellsWithData"]
+            stats["chunks"] += 1
+            clip = box(*inner)
+            for v, poly in band_polygons(grid):
+                part = shapely.intersection(poly, clip)
+                if not part.is_empty and part.area > 0:
+                    yield {"type": "Feature", "properties": {"s": v}, "geometry": mapping(part)}
+            log.info("walkability: chunk %s: %d nodes", tuple(round(c, 1) for c in inner), int(keep.sum()))
+        stats["seconds"] = round(time.time() - t0)
+
+    return features(), stats
+
+
 def walk_graph(pbf: Path) -> Graph:
     filtered = prefilter_highways(pbf, pbf.with_name(pbf.name.replace(".osm.pbf", "") + ".highways.osm.pbf"))
     return build_graph(read_ways(filtered), "walk", 250.0)
@@ -182,10 +257,16 @@ def walk_graph(pbf: Path) -> Graph:
 def build_walkability(pbf: Path, out_dir: Path, bbox: tuple[float, float, float, float] | None = None) -> dict:
     g = walk_graph(pbf)
     pois = extract_pois(pbf)
-    grid, stats = score_grid(g, pois, bbox)
     out_dir.mkdir(parents=True, exist_ok=True)
-    np.savez_compressed(out_dir / "walkability-grid.npz", score=grid.score, crs=grid.crs, x0=grid.x0, y0=grid.y0, cell=grid.cell)
-    counts = write_pmtiles(grid, out_dir / "walkability.pmtiles")
+    whole = bbox or (float(g.lon.min()), float(g.lat.min()), float(g.lon.max()), float(g.lat.max()))
+    if grid_cells(whole) > MAX_CELLS:
+        log.info("walkability: %.1e cells in one grid: building in chunks", grid_cells(whole))
+        features, stats = chunked_band_features(g, pois, whole)
+        counts = write_band_features(features, out_dir / "walkability.pmtiles")
+    else:
+        grid, stats = score_grid(g, pois, bbox)
+        np.savez_compressed(out_dir / "walkability-grid.npz", score=grid.score, crs=grid.crs, x0=grid.x0, y0=grid.y0, cell=grid.cell)
+        counts = write_pmtiles(grid, out_dir / "walkability.pmtiles")
     meta = {
         "file": "walkability.pmtiles",
         "layer": "walk",
