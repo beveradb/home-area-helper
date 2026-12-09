@@ -1764,7 +1764,7 @@ The whole country, clipped to a ring of the country plus 20 km (`[5.47, 46.99, 1
 
 ### Search (2026-12-09)
 
-`app/corpus/search/de.jsonl`, 560 cases: 95% first right (addresses typed 94%, in full 92%, with
+`app/corpus/search/de.jsonl`, 560 cases: 96% first right (addresses typed 95%, in full 92%, with
 the town 91%; towns 98%, villages 99%, postcodes 100%); floors in `thresholds.json` a few points
 under. Named searches (`search.data.test.ts`) include "Hauptstr. 120, 69117 Heidelberg" and
 "Koeln" (umlauts written out are indexed as other names).
