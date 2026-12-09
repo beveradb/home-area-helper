@@ -64,6 +64,8 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
   // a first visit: the first screen (whichever question that is) also says what the site is
   const intro = useApp((s) => s.intro) && (asking || step === 1);
   const regions = useApp((s) => s.regions);
+  const askRegion = useApp((s) => s.askRegion);
+  const regionName = useApp((s) => s.regions?.find((r) => r.id === s.regionId)?.name);
   const showExample = useApp((s) => s.showExample);
   // before a region is chosen the example is the likeliest region's, and pressing it goes there
   const guess = asking && intro && regions ? guessRegion(regions, browserTimeZone()) : null;
@@ -102,6 +104,15 @@ export function StepFlow({ manifest }: { manifest: RegionManifest | null }) {
           <p className="lede">
             {intro ? "A few quick questions and the map shows where you could live." : "A few quick questions and the map shows where you could live. Nothing you enter leaves your browser."}
           </p>
+          {/* the region was decided without asking (remembered, or the address): say so, and how to change it */}
+          {!wizard.region && regionName && (regions?.length ?? 0) > 1 && (
+            <p className="hint where">
+              Looking in {regionName}.{" "}
+              <button className="link" onClick={askRegion}>
+                Look somewhere else
+              </button>
+            </p>
+          )}
           <div className="options">
             {KINDS.map((k) => (
               <button key={k.kind} className="option" onClick={() => chooseKind(k.kind)}>

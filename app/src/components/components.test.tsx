@@ -1,7 +1,7 @@
 import type { AreaInfo, QueryResult, RegionManifest } from "@homearea/engine";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, onTestFinished, test, vi } from "vitest";
 
 vi.mock("../worker/client", () => ({ engineWorker: () => ({ init: vi.fn(), run: vi.fn(), areaWalkability: vi.fn() }) }));
 
@@ -235,6 +235,91 @@ describe("NeighbourhoodEditor", () => {
   });
 });
 
+describe("changing your mind", () => {
+  const twoRegions = [
+    { id: "gb", name: "Great Britain", version: "v", path: "gb/v", bbox: [-8.7, 49.8, 1.8, 60.9] as [number, number, number, number] },
+    { id: "nl", name: "Netherlands", version: "v", path: "nl/v", bbox: [3.3, 50.7, 7.3, 53.6] as [number, number, number, number] },
+  ];
+
+  test("the neighbourhood goes back to Any in one tap, and Undo restores it", async () => {
+    const u = userEvent.setup();
+    render(<NeighbourhoodEditor manifest={manifest} />);
+    expect(screen.queryByRole("button", { name: "Set all back to Any" })).not.toBeInTheDocument(); // nothing to undo yet
+    act(() => {
+      useApp.getState().setFilter("crime", 8);
+      useApp.getState().setWalkability(70);
+    });
+    await u.click(screen.getByRole("button", { name: "Set all back to Any" }));
+    expect(useApp.getState().search.filters).toEqual(noFilters());
+    expect(useApp.getState().notice?.text).toBe("Neighbourhood set back to Any.");
+    act(() => useApp.getState().notice!.undo!());
+    expect(useApp.getState().search.filters).toMatchObject({ walkability: 70, deprivation: { crime: 8 } });
+  });
+
+  test("removing a chosen place says so, with Undo; an empty one goes quietly", () => {
+    useApp.getState().updateTarget("t1", { at: [-0.25, 52.57], label: "Station" });
+    useApp.getState().addTarget();
+    const blank = useApp.getState().search.targets[1].id;
+    useApp.getState().removeTarget(blank);
+    expect(useApp.getState().notice).toBeNull();
+    useApp.getState().removeTarget("t1");
+    expect(useApp.getState().search.targets[0].at).toBeNull();
+    expect(useApp.getState().notice?.text).toBe("Removed Station.");
+    act(() => useApp.getState().notice!.undo!());
+    expect(useApp.getState().search.targets[0].label).toBe("Station");
+  });
+
+  test("Undo puts back only the removed place: changes made since are kept", () => {
+    useApp.getState().updateTarget("t1", { at: [-0.25, 52.57], label: "Station" });
+    useApp.getState().addTarget();
+    const b = useApp.getState().search.targets[1].id;
+    useApp.getState().updateTarget(b, { at: [-0.24, 52.58], label: "School" });
+    useApp.getState().removeTarget("t1");
+    useApp.getState().setMode(b, "cycle", 20);
+    useApp.getState().setWalkability(70);
+    act(() => useApp.getState().notice!.undo!());
+    const s = useApp.getState().search;
+    expect(s.targets.map((t) => t.label)).toEqual(["Station", "School"]);
+    expect(s.targets[1].modes.cycle).toBe(20);
+    expect(s.filters.walkability).toBe(70);
+  });
+
+  test("opening a saved search over an answered one can be undone", async () => {
+    const u = userEvent.setup();
+    useApp.getState().updateTarget("t1", { at: [-0.25, 52.57], label: "Station" });
+    useApp.setState({ view: "saved", wizard: { active: false, step: 1, kind: "one" }, saved: saveSearch("Work", { targets: [newTarget({ id: "w", label: "Office", at: [-0.24, 52.58] })], combine: "all", filters: noFilters(), area: null, prefs: { channel: "rent", propertyType: "any" } }, "gb") });
+    // the engine isn't here: opening the search mustn't try to run it
+    const run = useApp.getState().run;
+    useApp.setState({ run: async () => {} });
+    onTestFinished(() => useApp.setState({ run }));
+    render(<SavedView />);
+    await u.click(screen.getByRole("button", { name: /^Work/ }));
+    expect(useApp.getState().search.targets[0].label).toBe("Office");
+    expect(useApp.getState().notice?.text).toBe("Your search was replaced.");
+    act(() => useApp.getState().notice!.undo!());
+    expect(useApp.getState().search.targets[0].label).toBe("Station");
+    expect(useApp.getState().view).toBe("saved");
+  });
+
+  test("the first question says where you're looking and offers somewhere else, unless it just asked", async () => {
+    const u = userEvent.setup();
+    useApp.setState({ regions: twoRegions });
+    const { unmount } = render(<StepFlow manifest={manifest} />);
+    expect(screen.getByText(/Looking in Great Britain\./)).toBeInTheDocument();
+    await u.click(screen.getByRole("button", { name: "Look somewhere else" }));
+    expect(useApp.getState().regionAsk).toMatchObject({ from: "change" });
+    unmount();
+    useApp.setState({ regionAsk: null, wizard: { active: true, step: 1, kind: null, region: true } });
+    render(<StepFlow manifest={manifest} />);
+    expect(screen.queryByRole("button", { name: "Look somewhere else" })).not.toBeInTheDocument();
+  });
+
+  test("with only one region there's nowhere else to offer", () => {
+    render(<StepFlow manifest={manifest} />);
+    expect(screen.queryByText(/Looking in/)).not.toBeInTheDocument();
+  });
+});
+
 describe("AreaEditor", () => {
   test("around a place with a distance, or the area the map shows", async () => {
     const u = userEvent.setup();
@@ -312,6 +397,21 @@ describe("AreasView", () => {
     await u.click(screen.getByRole("button", { name: "Drop “Somewhat walkable”" }));
     expect(useApp.getState().search.filters.walkability).toBe(0);
     expect(screen.queryByRole("button", { name: /^Homes/ })).not.toBeInTheDocument();
+  });
+
+  test("Start again sits under the answer, whether or not anything matched, and goes back to the first question", async () => {
+    const u = userEvent.setup();
+    useApp.getState().updateTarget("t1", { at: [-0.25, 52.57], label: "Station" });
+    useApp.setState({ result: result({ result: { type: "MultiPolygon", coordinates: [] }, parts: 0, areaKm2: 0, areas: [], emptyBecause: "Nothing." }), status: "done", view: "areas", wizard: { active: false, step: 1, kind: "one" } });
+    const { unmount } = render(<AreasView manifest={manifest} />);
+    expect(screen.getByRole("button", { name: "Start again" })).toBeInTheDocument();
+    unmount();
+    useApp.setState({ result: result(), areaNames: { 0: "Woodston" } });
+    render(<AreasView manifest={manifest} />);
+    await u.click(screen.getByRole("button", { name: "Start again" }));
+    expect(useApp.getState()).toMatchObject({ view: "search", wizard: { active: true, step: 1 }, result: null });
+    expect(useApp.getState().search.targets[0].at).toBeNull();
+    expect(useApp.getState().notice?.undo).toBeTypeOf("function");
   });
 
   test("a failed search is an alert with a way back; no search yet invites one", async () => {

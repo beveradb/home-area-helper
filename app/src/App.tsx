@@ -54,7 +54,16 @@ function Sheets() {
     );
   if (sheet.kind === "area")
     return (
-      <Sheet title="Where to look" onClose={close} variant="edit">
+      <Sheet
+        title="Where to look"
+        onClose={() => {
+          // "+ Area" closed without a place: no limit, rather than a chip that limits nothing
+          const { search: s, setArea } = useApp.getState();
+          if (s.area?.kind === "circle" && !s.area.at && s.targets.some((t) => t.at)) setArea(null);
+          close();
+        }}
+        variant="edit"
+      >
         <AreaEditor label="Only look around this place" />
       </Sheet>
     );

@@ -56,6 +56,16 @@ test("on a phone: one question at a time, then the map above the area cards, all
   expect(await tooSmall(page)).toEqual([]);
   await page.getByRole("button", { name: /^Homes/ }).first().click();
   await expect(page.getByRole("link", { name: "Zoopla" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  // "+ Area" closed without choosing a place leaves no empty limit behind
+  await page.getByRole("button", { name: "Area", exact: true }).click();
+  await page.getByRole("button", { name: "Close" }).click();
+  await expect(page.locator(".chips")).not.toContainText("Within");
+  await expect(page.getByRole("button", { name: "Area", exact: true })).toBeVisible();
+  // under the answer, a way to begin a new search (the region pill in the header changes country)
+  await page.getByRole("button", { name: "Start again" }).click();
+  await expect(page.getByRole("button", { name: /Yes, one place/ })).toBeVisible();
+  await expect(page.getByText("Search cleared.")).toBeVisible();
 });
 
 // Homes on the map (homes.spec.ts has the behaviour; this is the phone's layout and sizes).

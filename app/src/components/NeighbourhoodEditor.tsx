@@ -2,6 +2,7 @@ import type { RegionManifest } from "@homearea/engine";
 import { useId, useMemo } from "react";
 import { buildCriteria, type Criterion, getLevel, indicatorsNote, levelLabel, levelsFor, withLevel } from "../criteria";
 import { useApp } from "../state/store";
+import { noFilters } from "../state/types";
 import { cap, t } from "../words";
 
 function LevelPicker({ criterion }: { criterion: Criterion }) {
@@ -45,6 +46,8 @@ export function NeighbourhoodEditor({ manifest }: { manifest: RegionManifest }) 
   const rest = criteria.filter((c) => !c.featured);
   const note = indicatorsNote(manifest);
   const restOn = rest.filter((c) => getLevel(filters, c) > 0).length;
+  const anyOn = criteria.some((c) => getLevel(filters, c) > 0);
+  const setFilters = useApp((s) => s.setFilters);
   return (
     <section className="editor" aria-label={cap(t(manifest.locale).neighbourhood)}>
       {featured.map((c) => (
@@ -57,6 +60,19 @@ export function NeighbourhoodEditor({ manifest }: { manifest: RegionManifest }) 
             <LevelPicker key={c.id} criterion={c} />
           ))}
         </details>
+      )}
+      {/* changing your mind about all of it at once, with Undo in case that was a slip */}
+      {anyOn && (
+        <button
+          className="btn"
+          onClick={() => {
+            const before = filters;
+            setFilters(noFilters());
+            useApp.setState({ notice: { text: `${cap(t(manifest.locale).neighbourhood)} set back to Any.`, undo: () => useApp.setState((s) => ({ search: { ...s.search, filters: before }, notice: null })) } });
+          }}
+        >
+          Set all back to Any
+        </button>
       )}
       {note && <p className="hint">{note}</p>}
     </section>

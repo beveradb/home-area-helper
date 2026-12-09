@@ -50,7 +50,7 @@ export function SavedView() {
         <ul className="area-list">
           {saved.map((s) => (
             <li key={s.id} className="area">
-              <button className="area-main" onClick={() => void load(s.search, { run: true })}>
+              <button className="area-main" onClick={() => void load(s.search, { run: true, undoable: true })}>
                 <b>{s.name}</b>
                 <small>Saved {new Date(s.savedAt).toLocaleDateString(w.locale)}</small>
               </button>

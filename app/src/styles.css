@@ -218,6 +218,9 @@ button:disabled { cursor: not-allowed; }
 .btn.primary:hover:not(:disabled) { background: var(--action-press); }
 .btn:disabled { background: #efe6de; color: #7b7382; }
 .btn.quiet { background: none; color: var(--ink-2); }
+/* a text action inside a sentence: indigo because it can be pressed, a finger's height */
+.link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--action); cursor: pointer; }
+.hint.where { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.35rem; margin: -0.6rem 0 0.25rem; }
 .btn.wide { width: 100%; min-height: 54px; font-size: var(--t3); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; background: none; color: var(--ink-2); }
