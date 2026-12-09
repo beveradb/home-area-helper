@@ -26,6 +26,8 @@ A region names its file in an :class:`AddressPoints` (see ``regions/us_sc.py``).
   of a zip), read as it streams: ``columns`` says which of its columns is the street, number,
   letter, town, postcode, longitude and latitude (Norway's Matrikkelen, France's Base Adresse
   Nationale). Coordinates must be degrees (WGS84 or ETRS89).
+- ``rows``: a register the region reads itself (``rows``: a function yielding one dict per
+  address, read as ``csv`` with ``columns``): Hong Kong's Address Lookup Service, nested GeoJSON.
 
 Units ("Apt 3") are dropped: the index holds a point per number per street.
 
@@ -41,6 +43,7 @@ import json
 import re
 import shutil
 import subprocess
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -58,7 +61,7 @@ NENA_FIELDS = ("AddNum_Pre", "Add_Number", "AddNum_Suf", "Unit", *NENA_STREET, "
 @dataclass(frozen=True)
 class AddressPoints:
     source: Source
-    schema: str  # "nena", "nena-csv", "bag", "openaddresses" or "csv"
+    schema: str  # "nena", "nena-csv", "bag", "openaddresses", "csv" or "rows"
     #: inside the zip: the geodatabase and its layer (nena)
     layer: str = ""
     gdb: str = ""
@@ -81,6 +84,8 @@ class AddressPoints:
     title_case: bool = False
     #: (csv) only its towns are in capitals ("OSLO", Norway's post towns): title-case those alone
     title_city: bool = False
+    #: (rows) the register's addresses, one dict each, read with ``columns``
+    rows: Callable[[], Iterable[dict]] | None = None
 
 
 def title(s: str) -> str:
@@ -323,6 +328,10 @@ def read_points(ap: AddressPoints, bbox: list[float]) -> tuple[list[Point], int]
     """A region's address points, less those held out (and how many were)."""
     if ap.schema == "csv":
         return parse_csv_rows(csv_rows(ap), ap, bbox)
+    if ap.schema == "rows":
+        if ap.rows is None:
+            raise ValueError("rows address points need their rows")
+        return parse_csv_rows(ap.rows(), ap, bbox)
     if ap.schema == "bag":
         points: list[Point] = []
         held = 0
