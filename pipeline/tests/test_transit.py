@@ -254,3 +254,21 @@ def test_an_empty_timetable_reads_back(tmp_path):
     transit.write_transit(tt, tmp_path)
     back = transit.read_transit(tmp_path)
     assert len(back.cat) == 0 and len(back.stop_lon) == 0
+
+
+def test_service_date_built_before_christmas_uses_a_recent_tuesday_the_feeds_still_cover():
+    """Canada, built 2026-12-09: every Tuesday a week or more ahead was festive or past the end of
+    most feeds (their winter timetables weren't out), and 2027-01-12 had no TTC, STM or TransLink.
+    A recent ordinary Tuesday the feeds still cover is as real a timetable."""
+    today = dt.date(2026, 12, 9)
+    current = (dt.date(2026, 9, 1), dt.date(2027, 1, 3))  # most feeds: this autumn to early January
+    ranges = [current] * 50 + [(dt.date(2026, 9, 1), dt.date(2027, 6, 30))] * 5
+    d = transit.service_date(today, "CA", ranges=ranges)
+    assert d.weekday() == 1 and current[0] <= d <= current[1]
+    assert not (d.month == 12 and d.day >= 20)
+    assert today - dt.timedelta(days=21) <= d <= today + dt.timedelta(days=7)
+
+
+def test_service_date_still_looks_ahead_when_a_future_tuesday_suits_every_feed():
+    d = transit.service_date(dt.date(2027, 2, 1), "NL", ranges=[(dt.date(2027, 1, 1), dt.date(2027, 6, 30))])
+    assert d >= dt.date(2027, 2, 8)  # at least a week ahead, as before
