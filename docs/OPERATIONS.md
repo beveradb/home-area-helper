@@ -196,6 +196,10 @@ the cloud image has it, and the engine's packages install on first use.
   recorded in `plausible.json`, and the engine-PR run honours them. A FAIL can't be accepted:
   fix the build.
 - **Skipping it** (`--skip-plausible`) is for an emergency only.
+- **On engine PRs**, CI runs it over every live region. Findings listed in
+  `engine/plausible/baseline.json` are known data problems and don't block; new ones do. After
+  fixing a region, rewrite the baseline:
+  `cd engine && npx tsx scripts/plausible.ts --all --towns 2 --baseline plausible/baseline.json --write-baseline plausible/baseline.json`.
 
 A WARN on a count that rose is expected after a deliberate change (more data, a new index): read
 it, then publish. A FAIL on a drop needs a reason before you publish over it.

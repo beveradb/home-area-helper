@@ -20,6 +20,10 @@ OUT = Path(__file__).resolve().parents[2] / "engine" / "plausible" / "towns.json
 # populated places, not their sections (PPLX: a district of a city, often with its own population),
 # nor abandoned, historical or destroyed ones
 SKIP_CODES = {"PPLX", "PPLH", "PPLQ", "PPLW", "PPLCH"}
+# GeoNames populations that are wrong, found by the suite: (name, country, admin1) -> why
+WRONG = {
+    ("Meads", "US", "KY"): "a small place near Ashland given 288,649 people (2026-12-09)",
+}
 
 
 def rows(path: Path):
@@ -29,7 +33,7 @@ def rows(path: Path):
             if len(c) < 15 or c[6] != "P" or c[7] in SKIP_CODES:
                 continue
             pop = int(c[14] or 0)
-            if pop < 15_000:
+            if pop < 15_000 or (c[1], c[8], c[10]) in WRONG:
                 continue
             yield [c[1], round(float(c[5]), 4), round(float(c[4]), 4), pop, c[8], c[10]]
 

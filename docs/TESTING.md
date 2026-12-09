@@ -67,20 +67,26 @@ comparisons a person makes at a glance, for every region, from data:
 
 | Rule | Level |
 |---|---|
-| walking 10 < 20 < 30 minutes, each > 0; no search throws | FAIL |
-| cycle 20 ≥ 1.5 × walk 20; drive 20 ≥ cycle 20 | FAIL |
+| walking 10 < 20 < 30 minutes, each > 0; no search throws (dropped connections are retried) | FAIL |
+| cycle 20 ≥ 1.5 × walk 20; drive 20 ≥ 2 × walk 20 | FAIL |
+| drive 20 ≥ cycle 20 | WARN (at 9 am a city centre's car can be slower: central London) |
 | "any public transport" 30 ≥ each single mode's 30 | FAIL |
-| transit 30 ≥ 1.5 × walk 30 in a town of 200,000+ | WARN; FAIL at 1,000,000+, or in a third of the region's cities |
-| transit 30 ≥ walk 30 in a smaller town | WARN |
-| the top half of the measure, and "very walkable", keep 2–98% of 5 km round the biggest town | WARN (a flat measure) |
+| transit 30 ≥ 1.5 × walk 30 in a city of 200,000+ | WARN; FAIL at 1,000,000+, or when a third of the region's cities fall short |
+| in a region of smaller towns only, transit 30 ≥ walk 30 in most of them | WARN (many small agencies publish no timetable) |
+| the top half of the measure keeps 2–98% of 5 km round the biggest town | WARN (a flat measure) |
+| "very walkable" keeps at least 2% of 5 km round the biggest town | WARN |
 | a city of 500,000+ under a third of the median of its peers in other regions (transit ÷ walk, cycle ÷ walk, drive ÷ walk) | WARN |
 
 - **Blocks:** any FAIL, and any WARN nobody accepted with a reason (`OPERATIONS.md`, "Is the answer
   believable?"). It is fully automated: no one is sent anything. The session publishing a region
   fixes or accepts each warning, and reads `plausible.md`.
 - **Runs:** at every publish (`hah publish`), on the build before upload. On every PR that touches
-  `engine/src`, CI runs it over every live region, 2 towns each, against data.homearea.info. Never
-  on a schedule (Andrew, 2026-12-09).
+  `engine/src`, CI runs it over every live region, 2 towns each, against data.homearea.info (about
+  5 minutes). There, findings already in `engine/plausible/baseline.json` are known data problems
+  and don't block; anything new does. Never on a schedule (Andrew, 2026-12-09).
+- **First run, 2026-12-09:** it found 28 cities of 200,000+ whose transit is missing or nearly so
+  (Atlanta without MARTA, Milwaukee, Indianapolis: their catalogue entries are `inactive`).
+  They're in the baseline and in `docs/handoff/2026-12-09-transit-gaps-handoff.md`.
 - **Proof:** `ca/2026-12-09b` (timetables for 2027-01-12, still in R2) fails it: transit beats
   walking in 3 of 5 cities, Toronto 0.6×, Montréal 0.3×. `ca/2026-12-09c` passes.
 

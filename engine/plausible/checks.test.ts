@@ -3,6 +3,7 @@ import {
   applyAccepted,
   blocking,
   busiestSpot,
+  markKnown,
   type Finding,
   peerFindings,
   peerRows,
@@ -79,15 +80,23 @@ describe("rules for a town", () => {
   test("transit that doesn't beat walking: a warning in a city, a failure in a city of a million", () => {
     expect(ids(townFindings(town("Vancouver", 600_000, broken), TRANSIT), "WARN")).toEqual(["transit-beats-walk@Vancouver"]);
     expect(ids(townFindings(town("Toronto", 2_794_356, broken), TRANSIT), "FAIL")).toEqual(["transit-beats-walk@Toronto"]);
-    // a small town: only when transit is worse than walking at all
-    expect(ids(townFindings(town("Kamloops", 90_000, { ...roads, transit30: 13 }), ["transit"]), "WARN")).toEqual([]);
-    expect(ids(townFindings(town("Kamloops", 90_000, { ...roads, transit30: 8 }), ["transit"]), "WARN")).toEqual(["transit-beats-walk@Kamloops"]);
+    // a small town: said for the region as a whole (transit-towns), not town by town
+    expect(ids(townFindings(town("Kamloops", 90_000, { ...roads, transit30: 4 }), ["transit"]), "WARN")).toEqual([]);
   });
   test("more time, a bike, a car, and 'any public transport' covering each kind", () => {
     const bad = { walk30: 5, walk20: 6, walk10: 1, cycle20: 7, drive20: 6, bus30: 30, train30: 10, transit30: 20 };
     expect(ids(townFindings(town("X", 50_000, bad), TRANSIT), "FAIL").sort()).toEqual(
-      ["any-covers-bus@X", "cycle-beats-walk@X", "drive-beats-cycle@X", "more-time@X"].sort(),
+      ["any-covers-bus@X", "cycle-beats-walk@X", "drive-beats-walk@X", "more-time@X"].sort(),
     );
+  });
+  test("a car slower than a bike in a city centre at 9 am warns (central London), slower than walking fails", () => {
+    const london = { walk30: 12, walk20: 5.7, walk10: 1.4, cycle20: 77.1, drive20: 21.6 };
+    expect(ids(townFindings(town("London", 8_900_000, london), []), "WARN")).toEqual(["drive-beats-cycle@London"]);
+    expect(ids(townFindings(town("London", 8_900_000, london), []), "FAIL")).toEqual([]);
+  });
+  test("a centre that is all very walkable is fine; none of it warns", () => {
+    expect(ids(townFindings(town("London", 8_900_000, roads, { filterShares: { walkability: 0.99 } }), []), "WARN")).toEqual([]);
+    expect(ids(townFindings(town("Jackson", 150_000, roads, { filterShares: { walkability: 0 } }), []), "WARN")).toEqual(["walkability-varies@Jackson"]);
   });
   test("a search that throws fails", () => {
     const m = town("Y", 50_000, { walk30: null }, { errors: { walk30: "No walkable roads within 2 km of this point" } });
@@ -105,7 +114,13 @@ describe("rules for a region", () => {
   test("Canada on 2027-01-12 fails: transit no better than walking in a third of its cities", () => {
     const fs = regionFindings(five(broken), TRANSIT);
     expect(ids(fs, "FAIL")).toContain("transit-region");
-    expect(fs.find((f) => f.id === "transit-region")!.message).toMatch(/3 of 5 cities/);
+    expect(fs.find((f) => f.id === "transit-region")!.message).toMatch(/3 of the region.s 5 cities of 200,000\+/);
+  });
+  test("a region of small towns with no timetabled service warns (many publish none), not fails", () => {
+    const towns = ["Cheyenne", "Casper", "Gillette"].map((n) => town(n, 60_000, { ...roads, transit30: 3.7 }));
+    const fs = regionFindings(towns, ["transit"]);
+    expect(ids(fs, "FAIL")).toEqual([]);
+    expect(ids(fs, "WARN")).toContain("transit-towns");
   });
   test("Canada fixed passes", () => {
     expect(ids(regionFindings(five(good), TRANSIT), "FAIL")).toEqual([]);
@@ -145,6 +160,11 @@ describe("accepting warnings", () => {
     expect(blocking(applyAccepted(fs, { "transit-beats-walk@Lyon": "metro closed for works" })).map((f) => f.id)).toEqual(
       ["measure-varies@Berlin", "measure-varies@Hamburg", "more-time@Lyon"],
     );
+  });
+  test("an engine PR is blocked only by what's new: findings in the baseline are known", () => {
+    const out = markKnown(fs, ["more-time@Lyon", "transit-beats-walk@Lyon"]);
+    expect(blocking(out).map((f) => f.id)).toEqual(["measure-varies@Berlin", "measure-varies@Hamburg"]);
+    expect(out.find((f) => f.id === "more-time@Lyon")!.known).toBe(true);
   });
   test("the sheet leads with what to fix and says what was accepted", () => {
     const r = {

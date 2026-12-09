@@ -19,6 +19,8 @@ export interface Finding {
   message: string;
   /** set when a warning was accepted, with the reason given */
   accepted?: string;
+  /** in the engine-PR baseline (plausible/baseline.json): a data problem already known, so not the change's */
+  known?: boolean;
 }
 
 /** [name, lon, lat, population, country, admin1] (towns.json, from GeoNames cities15000) */
@@ -195,8 +197,11 @@ export function townFindings(m: TownMeasure, transitModes: string[]): Finding[] 
     if (c20 < 1.5 * w20) add("cycle-beats-walk", "FAIL", `cycling 20 min reaches ${fmt(c20)}, walking 20 min ${fmt(w20)}: a bike should reach at least 1.5× as far`);
     else add("cycle-beats-walk", "PASS", `cycle 20 ${fmt(c20)} vs walk 20 ${fmt(w20)}`);
   }
+  if (d20 != null && w20 != null && d20 < 2 * w20) add("drive-beats-walk", "FAIL", `driving 20 min reaches ${fmt(d20)}, walking ${fmt(w20)}: a car should reach at least twice as far`);
   if (d20 != null && c20 != null) {
-    if (d20 < c20) add("drive-beats-cycle", "FAIL", `driving 20 min reaches ${fmt(d20)}, cycling ${fmt(c20)}: a car should reach at least as far`);
+    // a warning: at 9 am in a city centre a car can be slower than a bike (GB's driving is tuned to
+    // TravelTime's rush-hour answers: central London 21.6 km² by car, 77 by bike)
+    if (d20 < c20) add("drive-beats-cycle", "WARN", `driving 20 min reaches ${fmt(d20)}, cycling ${fmt(c20)}: a car should usually reach at least as far`);
     else add("drive-beats-cycle", "PASS", `drive 20 ${fmt(d20)} vs cycle 20 ${fmt(c20)}`);
   }
   if (transitModes.includes("transit")) {
@@ -212,7 +217,7 @@ export function townFindings(m: TownMeasure, transitModes: string[]): Finding[] 
     const ratio = tr / w30;
     if (m.town.pop >= CITY_POP && ratio < 1.5)
       add("transit-beats-walk", m.town.pop >= BIG_CITY_POP ? "FAIL" : "WARN", `public transport 30 min reaches ${fmt(tr)}, walking 30 min ${fmt(w30)} (${ratio.toFixed(1)}×) in a town of ${m.town.pop.toLocaleString("en")}: a city's transit should reach at least 1.5× as far`);
-    else if (ratio < 1) add("transit-beats-walk", "WARN", `public transport 30 min reaches ${fmt(tr)}, less than walking 30 min ${fmt(w30)}`);
+    // a smaller town's agency may publish no timetable: said once for the region (transit-towns)
     else add("transit-beats-walk", "PASS", `transit 30 ${fmt(tr)} = ${ratio.toFixed(1)}× walk 30`);
   }
   const fs = m.filterShares;
@@ -222,8 +227,9 @@ export function townFindings(m: TownMeasure, transitModes: string[]): Finding[] 
     else add("measure-varies", "PASS", `top half of the measure keeps ${(fs.deprivation * 100).toFixed(0)}% of 5 km round the centre`);
   }
   if (fs?.walkability != null) {
-    if (fs.walkability < 0.02 || fs.walkability > 0.98)
-      add("walkability-varies", "WARN", `"very walkable" keeps ${(fs.walkability * 100).toFixed(0)}% of 5 km round the centre: walkability looks flat here`);
+    // all of it can be right (central London is 99%); none of a big town's centre is a gap in the data
+    if (fs.walkability < 0.02)
+      add("walkability-varies", "WARN", `"very walkable" keeps ${(fs.walkability * 100).toFixed(0)}% of 5 km round the centre: no very walkable streets in the biggest town?`);
     else add("walkability-varies", "PASS", `"very walkable" keeps ${(fs.walkability * 100).toFixed(0)}% of 5 km round the centre`);
   }
   return out;
@@ -242,18 +248,19 @@ export function regionFindings(towns: TownMeasure[], transitModes: string[]): Fi
   }
   if (transitModes.includes("transit")) {
     const cities = towns.filter((t) => t.town.pop >= CITY_POP && t.areas.transit30 != null && t.areas.walk30);
+    // a region of small towns only: many publish no timetable, so a gap is a warning
     const pool = cities.length ? cities : towns.filter((t) => t.areas.transit30 != null && t.areas.walk30);
     const bar = cities.length ? 1.5 : 1;
     const good = pool.filter((t) => (t.areas.transit30 as number) >= bar * (t.areas.walk30 as number));
+    const list = pool.map((t) => `${t.town.name} ${((t.areas.transit30 as number) / (t.areas.walk30 as number)).toFixed(1)}×`).join(", ");
+    const what = cities.length ? "cities of 200,000+" : "biggest towns";
     if (pool.length && (pool.length - good.length) * 3 >= pool.length)
       out.push({
-        id: "transit-region",
-        level: "FAIL",
-        message: `public transport beats walking ${bar}× in ${good.length} of ${pool.length} ${cities.length ? "cities" : "towns"} (${pool
-          .map((t) => `${t.town.name} ${((t.areas.transit30 as number) / (t.areas.walk30 as number)).toFixed(1)}×`)
-          .join(", ")}): the timetables are missing service (the service day? a big feed?)`,
+        id: cities.length ? "transit-region" : "transit-towns",
+        level: cities.length ? "FAIL" : "WARN",
+        message: `public transport beats walking ${bar}× in ${good.length} of the region's ${pool.length} ${what} (${list}): the timetables are missing service (the service day? a big feed missing?)`,
       });
-    else if (pool.length) out.push({ id: "transit-region", level: "PASS", message: `public transport beats walking in ${good.length} of ${pool.length} ${cities.length ? "cities" : "towns"}` });
+    else if (pool.length) out.push({ id: "transit-region", level: "PASS", message: `public transport beats walking ${bar}× in ${good.length} of ${pool.length} ${what}` });
   }
   for (const t of towns) out.push(...townFindings(t, transitModes));
   return out;
@@ -318,9 +325,19 @@ export function applyAccepted(findings: Finding[], accepted: Record<string, stri
   });
 }
 
-/** What stops a publish or a merge: a FAIL, or a warning nobody accepted. */
+/**
+ * Findings already known before an engine change (`plausible/baseline.json`, {region: [id]}): an
+ * engine PR is blocked only by what it changed. Used on engine PRs only; a publish fixes or
+ * accepts every finding of its own.
+ */
+export function markKnown(findings: Finding[], known: string[]): Finding[] {
+  const set = new Set(known);
+  return findings.map((f) => (f.level !== "PASS" && !f.accepted && set.has(f.id) ? { ...f, known: true } : f));
+}
+
+/** What stops a publish or a merge: a FAIL, or a warning nobody accepted (and not a known one). */
 export function blocking(findings: Finding[]): Finding[] {
-  return findings.filter((f) => f.level === "FAIL" || (f.level === "WARN" && !f.accepted));
+  return findings.filter((f) => !f.known && (f.level === "FAIL" || (f.level === "WARN" && !f.accepted)));
 }
 
 /** The sanity sheet: one page a session reads before calling a region done. */
@@ -337,6 +354,6 @@ export function sheet(r: RegionResult): string {
   const order: Record<Level, number> = { FAIL: 0, WARN: 1, PASS: 2 };
   lines.push("## Findings", "");
   for (const f of [...r.findings].sort((a, b) => order[a.level] - order[b.level]))
-    lines.push(`- **${f.level}${f.accepted ? " (accepted)" : ""}** \`${f.id}\`: ${f.message}${f.accepted ? ` — accepted: ${f.accepted}` : ""}`);
+    lines.push(`- **${f.level}${f.accepted ? " (accepted)" : f.known ? " (known)" : ""}** \`${f.id}\`: ${f.message}${f.accepted ? ` — accepted: ${f.accepted}` : ""}`);
   return `${lines.join("\n")}\n`;
 }

@@ -51,10 +51,13 @@ generated for every region from data, so a new region is covered on the day it s
   - **Reach:** walk 10 < 20 < 30, each > 0. "No roads within 2 km" of a town with 15k+ people
     fails.
   - **Mode order at 20 min:** cycle ≥ 1.5 × walk, and drive ≥ cycle.
-  - **Transit, where the region offers it:**
+  - **Transit, where the region offers it**, searched from the busiest 500 m of stops within 3 km
+    of the town's point: GeoNames puts Montréal on Mount Royal, and the first live run flagged it.
     - "any public transport" 30 ≥ 0.98 × each single mode's 30.
-    - In towns of 200k+, transit 30 ≥ 1.5 × walk 30. Broken Canada had 5.1 against 12.2 (0.4×);
-      fixed Canada has 60.1 (4.9×).
+    - In towns of 200k+, transit 30 ≥ 1.5 × walk 30. Short of it is a WARN, and a FAIL in a city
+      of 1M+ (a city that size always has transit).
+    - The whole region FAILs when a third or more of its cities fall short. Broken Canada had 3 of
+      5 (Toronto 0.6×, Montréal 0.3×); fixed Canada passes all 5.
     - In smaller towns, transit 30 < walk 30 is a WARN.
   - **Neighbourhood, biggest town only:**
     - a 5 km circle filtered to the top half of the first indicator keeps 2–98% (WARN: a flat

@@ -100,8 +100,9 @@ jobs:
       - run: npm run build
 
   # The engine's answers on real data, every live region: a change to routing, speeds or how
-  # transit is read changes every region at once. Blocks the merge on a FAIL (docs/TESTING.md,
-  # "Plausibility"). Reads only data.homearea.info; regions' accepted warnings don't block.
+  # transit is read changes every region at once. Blocks the merge on anything new (docs/TESTING.md,
+  # "Plausibility"): findings in plausible/baseline.json are data problems already known. Reads only
+  # data.homearea.info.
   plausible:
     name: Plausible answers, every live region (engine changes)
     needs: changes
@@ -115,7 +116,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --workspace engine
-      - run: npx tsx scripts/plausible.ts --all --towns 2 --jobs 4 --out ../plausible-out
+      - run: npx tsx scripts/plausible.ts --all --towns 2 --jobs 4 --baseline plausible/baseline.json --out ../plausible-out
         working-directory: engine
       - uses: actions/upload-artifact@v4
         if: always()

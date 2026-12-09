@@ -11,7 +11,9 @@
  *
  * Options: --towns N (default 5), --out DIR (plausible.json and plausible.md; default: the build
  * when --data is a folder), --accept rule[@Town]=reason (repeatable), --host URL (the data site:
- * regions.json and other regions' plausible.json for peers), --jobs N (regions at once, --all).
+ * regions.json and other regions' plausible.json for peers), --jobs N (regions at once, --all),
+ * --baseline FILE (--all: findings already known don't block: plausible/baseline.json),
+ * --write-baseline FILE (--all: record today's findings as known).
  *
  * Exits 1 when anything blocks: a FAIL, or a warning not accepted (here, or for the region in
  * pipeline/hah/plausible_accepted.json).
@@ -23,6 +25,7 @@ import {
   applyAccepted,
   blocking,
   busiestSpot,
+  markKnown,
   type Finding,
   peerFindings,
   type PeerRow,
@@ -50,6 +53,8 @@ const STANDING = join(HERE, "../../pipeline/hah/plausible_accepted.json");
 const TRANSIT_MODES = ["bus", "coach", "train", "transit"] as const;
 /** the radius round the biggest town in which a neighbourhood filter should keep some, not all */
 const FILTER_RADIUS_M = 5000;
+/** errors that say the network failed, not the search ("terminated": undici's dropped connection) */
+const TRANSIENT = /terminated|fetch failed|ECONNRESET|ETIMEDOUT|socket|HTTP 5\d\d/i;
 
 interface Opts {
   region?: string;
@@ -60,6 +65,8 @@ interface Opts {
   host: string;
   jobs: number;
   accept: Record<string, string>;
+  baseline?: string;
+  writeBaseline?: string;
 }
 
 function parseArgs(argv: string[]): Opts {
@@ -74,6 +81,8 @@ function parseArgs(argv: string[]): Opts {
     else if (a === "--out") o.out = next();
     else if (a === "--host") o.host = next().replace(/\/$/, "");
     else if (a === "--jobs") o.jobs = Number(next());
+    else if (a === "--baseline") o.baseline = next();
+    else if (a === "--write-baseline") o.writeBaseline = next();
     else if (a === "--accept") {
       const [id, ...reason] = next().split("=");
       if (!reason.join("=").trim()) throw new Error(`--accept ${id} needs a reason: --accept "${id}=why it's fine"`);
@@ -117,11 +126,19 @@ async function measureTown(engine: QueryEngine, town: Town, transitModes: string
   const m: TownMeasure = { town, areas: {}, errors: {} };
   const one = async (mode: string, minutes: number) => {
     const key = `${mode}${minutes}`;
-    try {
-      m.areas[key] = await areaOf(engine, { targets: [{ at: town.at, label: town.name, modes: { [mode]: minutes }, fallbackRadiusM: 1000 }], combine: "all", filters: none });
-    } catch (e) {
-      m.areas[key] = null;
-      m.errors[key] = e instanceof Error ? e.message : String(e);
+    for (let attempt = 1; ; attempt++) {
+      try {
+        m.areas[key] = await areaOf(engine, { targets: [{ at: town.at, label: town.name, modes: { [mode]: minutes }, fallbackRadiusM: 1000 }], combine: "all", filters: none });
+        delete m.errors[key];
+        return;
+      } catch (e) {
+        const msg = e instanceof Error ? e.message : String(e);
+        m.areas[key] = null;
+        m.errors[key] = msg;
+        // a dropped connection or a busy edge, not an answer: again, twice at most
+        if (attempt >= 3 || !TRANSIENT.test(msg)) return;
+        await new Promise((r) => setTimeout(r, 2000 * attempt));
+      }
     }
   };
   for (const [mode, minutes] of ROAD_QUERIES) await one(mode, minutes);
@@ -254,10 +271,15 @@ async function main() {
   if (o.all) {
     if (!index) throw new Error(`can't read ${o.host}/regions.json`);
     const t0 = performance.now();
+    let done = 0;
     const results = await pool(index.regions, o.jobs, async (e) => {
+      const t1 = performance.now();
       try {
-        return await measureRegion(e.id, `${o.host}/${e.path}`, o.towns, index);
+        const r = await measureRegion(e.id, `${o.host}/${e.path}`, o.towns, index);
+        console.log(`measured ${e.id} (${++done} of ${index.regions.length}) in ${Math.round((performance.now() - t1) / 1000)} s`);
+        return r;
       } catch (err) {
+        console.log(`couldn't measure ${e.id} (${++done} of ${index.regions.length}): ${err instanceof Error ? err.message : err}`);
         return { region: e.id, version: e.version, measuredAt: new Date().toISOString(), modes: [], towns: [], peers: [],
           findings: [{ id: "measure", level: "FAIL", message: `couldn't measure: ${err instanceof Error ? err.message : err}` }] } as RegionResult;
       }
@@ -265,8 +287,20 @@ async function main() {
     const peers = results.flatMap((r) => peerRows(r.region, r.towns));
     // the warnings each region's publish accepted (in its plausible.json) still stand
     const published = await Promise.all(index.regions.map((e) => publishedAccepted(o.host, e.path)));
+    const known: Record<string, string[]> = o.baseline ? JSON.parse(readFileSync(o.baseline, "utf8")).regions : {};
     let blocked = 0;
-    for (const [i, r] of results.entries()) blocked += report(finish(r, peers, { ...published[i], ...o.accept })) ? 1 : 0;
+    for (const [i, r] of results.entries()) {
+      finish(r, peers, { ...published[i], ...o.accept });
+      r.findings = markKnown(r.findings, known[r.region] ?? []);
+      blocked += report(r) ? 1 : 0;
+    }
+    if (o.writeBaseline) {
+      const regions = Object.fromEntries(
+        results.map((r) => [r.region, r.findings.filter((f) => f.level !== "PASS" && !f.accepted).map((f) => f.id)] as const).filter(([, ids]) => ids.length),
+      );
+      writeFileSync(o.writeBaseline, `${JSON.stringify({ made: new Date().toISOString().slice(0, 10), towns: o.towns, regions }, null, 1)}\n`);
+      console.log(`wrote ${o.writeBaseline}: ${Object.keys(regions).length} regions with known findings`);
+    }
     if (o.out) {
       mkdirSync(o.out, { recursive: true });
       writeFileSync(join(o.out, "plausible-all.json"), JSON.stringify(results, null, 1));
