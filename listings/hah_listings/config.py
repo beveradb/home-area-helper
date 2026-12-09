@@ -142,6 +142,15 @@ class Settings:
     immoscout_max_pages: int = 2
     pace_immoscout_s: float = 4.0
     transports_immoscout: tuple[str, ...] = ("direct", "proxyempire")
+    # Flatfox (Switzerland): its public API, the pins in the cell's box (one GET, at most flatfox_max_pins,
+    # newest first), then the details of the homes inside in batches of flatfox_batch (GET), at most
+    # flatfox_max_batches. Open and keyless, but the same strict limits as the sources above
+    budget_flatfox: int = 150
+    flatfox_max_pins: int = 400
+    flatfox_batch: int = 50
+    flatfox_max_batches: int = 2
+    pace_flatfox_s: float = 4.0
+    transports_flatfox: tuple[str, ...] = ("direct", "proxyempire")
     # How a scraped source's pages are fetched, in order (transport.py): direct, proxyempire, firecrawl.
     # A transport without its secret is left out. A refusal rests that transport (breaker steps) and the next is tried.
     transports_funda: tuple[str, ...] = ("direct", "proxyempire", "firecrawl")
@@ -432,6 +441,16 @@ REGIONS: dict[str, RegionConfig] = {
         adapters=["immoscout"],
         redfin_market=None,
         currency="EUR",
+    ),
+    # Switzerland (the bounds of the ring its data is clipped to: pipeline/hah/regions/ch.py). Flatfox, to
+    # rent and the few homes it has for sale: the cell's box, cut to the ring by each home's own point;
+    # rents are gross (with the charges) a month, in francs (adapters/flatfox.py).
+    "ch": RegionConfig(
+        id="ch",
+        bbox=(5.71, 45.64, 10.71, 47.99),
+        adapters=["flatfox"],
+        redfin_market=None,
+        currency="CHF",
     ),
 }
 

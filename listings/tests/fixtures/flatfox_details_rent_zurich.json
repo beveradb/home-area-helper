@@ -1,0 +1,996 @@
+[
+ {
+  "pk": 86619242,
+  "url": "/en/flat/backerstr-62-8004-zurich/86619242/",
+  "status": "act",
+  "offer_type": "RENT",
+  "object_category": "APARTMENT",
+  "object_type": "APARTMENT",
+  "price_display": 3050,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "rent_net": 2800,
+  "rent_charges": 250,
+  "rent_gross": 3050,
+  "number_of_rooms": "3.0",
+  "livingspace": 61,
+  "surface_property": null,
+  "floor": 4,
+  "attributes": [],
+  "is_furnished": false,
+  "is_temporary": false,
+  "street": "Bäckerstr. 62",
+  "zipcode": 8004,
+  "city": "Zürich",
+  "public_address": "Bäckerstr. 62, 8004 Zürich",
+  "latitude": 47.3759235,
+  "longitude": 8.5276807,
+  "year_built": null,
+  "moving_date_type": "imm",
+  "moving_date": null,
+  "published": "2026-12-08T17:25:35.318953+01:00",
+  "reserved": false,
+  "short_title": "3 rooms apartment",
+  "cover_image": {
+   "pk": 52155772,
+   "url_thumb_m": "/thumb/ff/2026/12/wcrrp0aqssyojfmdw9r7c32g91brheehw9in83i5vizl1i2h85.jpg?alias=thumb_m&signature=9h7s3VPLw7_B6DxpdncuDtf3khrsunx2CCLnR4jHz1U"
+  }
+ },
+ {
+  "pk": 86619356,
+  "url": "/en/flat/zentralstrasse-7-8003-zurich/86619356/",
+  "status": "act",
+  "offer_type": "RENT",
+  "object_category": "SHARED",
+  "object_type": "SHARED_FLAT",
+  "price_display": 1000,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "rent_net": null,
+  "rent_charges": null,
+  "rent_gross": 1000,
+  "number_of_rooms": "1.0",
+  "livingspace": 18,
+  "surface_property": null,
+  "floor": 3,
+  "attributes": [
+   {
+    "name": "balconygarden"
+   },
+   {
+    "name": "lift"
+   },
+   {
+    "name": "view"
+   },
+   {
+    "name": "parquetflooring"
+   },
+   {
+    "name": "dishwasher"
+   },
+   {
+    "name": "cable"
+   }
+  ],
+  "is_furnished": true,
+  "is_temporary": true,
+  "street": "Zentralstrasse 7",
+  "zipcode": 8003,
+  "city": "Zürich",
+  "public_address": "Zentralstrasse 7, 8003 Zürich",
+  "latitude": 47.3706542,
+  "longitude": 8.5204746,
+  "year_built": null,
+  "moving_date_type": "dat",
+  "moving_date": "2026-12-18",
+  "published": "2026-12-08T18:22:33.927366+01:00",
+  "reserved": false,
+  "short_title": "Room in a shared flat",
+  "cover_image": {
+   "pk": 52157194,
+   "url_thumb_m": "/thumb/ff/2026/12/a9k2delw2jv339fozobn5ej9f0c52s6nf7z1wjznkp214p7d0t.jpg?alias=thumb_m&signature=aadvmmkSlesjI6tIgBa8mwFlRqD079FAHKkIu_bu3ZA"
+  }
+ },
+ {
+  "pk": 86619490,
+  "url": "/en/flat/zeughausstrasse-61-8004-zurich/86619490/",
+  "status": "act",
+  "offer_type": "RENT",
+  "object_category": "SHARED",
+  "object_type": "SHARED_FLAT",
+  "price_display": 1035,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "rent_net": null,
+  "rent_charges": null,
+  "rent_gross": 1035,
+  "number_of_rooms": "1.0",
+  "livingspace": null,
+  "surface_property": null,
+  "floor": null,
+  "attributes": [
+   {
+    "name": "view"
+   },
+   {
+    "name": "balconygarden"
+   },
+   {
+    "name": "lift"
+   },
+   {
+    "name": "dishwasher"
+   },
+   {
+    "name": "tumbler"
+   },
+   {
+    "name": "washingmachine"
+   }
+  ],
+  "is_furnished": false,
+  "is_temporary": false,
+  "street": "Zeughausstrasse 61",
+  "zipcode": 8004,
+  "city": "Zürich",
+  "public_address": "Zeughausstrasse 61, 8004 Zürich",
+  "latitude": 47.37634569999999,
+  "longitude": 8.529216,
+  "year_built": null,
+  "moving_date_type": "agr",
+  "moving_date": null,
+  "published": "2026-12-08T19:10:55.362464+01:00",
+  "reserved": false,
+  "short_title": "Room in a shared flat",
+  "cover_image": {
+   "pk": 52158764,
+   "url_thumb_m": "/thumb/ff/2026/12/z34c3pk8uv4w3ejgq9el97zuslp6fbgikbnui1bknzxhd6u6a0.jpg?alias=thumb_m&signature=-mo1LaKVY4a0TlQ_vBE-QMCPjWcd2BrAwnLHOoK5A8s"
+  }
+ },
+ {
+  "pk": 86620191,
+  "url": "/en/flat/ankerstrasse-114-8004-zurich/86620191/",
+  "status": "act",
+  "offer_type": "RENT",
+  "object_category": "APARTMENT",
+  "object_type": "APARTMENT",
+  "price_display": 4100,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "rent_net": 3750,
+  "rent_charges": 350,
+  "rent_gross": 0,
+  "number_of_rooms": "2.5",
+  "livingspace": 71,
+  "surface_property": null,
+  "floor": 2,
+  "attributes": [
+   {
+    "name": "cable"
+   },
+   {
+    "name": "petsallowed"
+   },
+   {
+    "name": "lift"
+   },
+   {
+    "name": "view"
+   }
+  ],
+  "is_furnished": false,
+  "is_temporary": false,
+  "street": "Ankerstrasse 114",
+  "zipcode": 8004,
+  "city": "Zürich",
+  "public_address": "Ankerstrasse 114, 8004 Zürich",
+  "latitude": 47.3762579,
+  "longitude": 8.5281047,
+  "year_built": 2022,
+  "moving_date_type": "agr",
+  "moving_date": null,
+  "published": "2026-12-09T09:00:17.692629+01:00",
+  "reserved": false,
+  "short_title": "2 ½ rooms apartment",
+  "cover_image": {
+   "pk": 52166100,
+   "url_thumb_m": "/thumb/ff/2026/12/iun16ub9ugeb3ll0auloam1ekuve68xg6mesdr60x2lgk5nlrx.jpg?alias=thumb_m&signature=Htz46fHzK3O4Dvrcii-iJ4JaV_VBNdmGuMHAqY0sD7w"
+  }
+ },
+ {
+  "pk": 86620264,
+  "url": "/en/flat/8004-zurich/86620264/",
+  "status": "act",
+  "offer_type": "RENT",
+  "object_category": "APARTMENT",
+  "object_type": "APARTMENT",
+  "price_display": 1300,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "rent_net": 1250,
+  "rent_charges": 50,
+  "rent_gross": null,
+  "number_of_rooms": "1.0",
+  "livingspace": null,
+  "surface_property": null,
+  "floor": null,
+  "attributes": [
+   {
+    "name": "view"
+   },
+   {
+    "name": "balconygarden"
+   },
+   {
+    "name": "parquetflooring"
+   },
+   {
+    "name": "dishwasher"
+   },
+   {
+    "name": "tumbler"
+   },
+   {
+    "name": "washingmachine"
+   },
+   {
+    "name": "broadbandinternet"
+   }
+  ],
+  "is_furnished": true,
+  "is_temporary": true,
+  "street": null,
+  "zipcode": 8004,
+  "city": "Zurich",
+  "public_address": "8004 Zurich",
+  "latitude": 47.380678457028374,
+  "longitude": 8.517275913924495,
+  "year_built": null,
+  "moving_date_type": "imm",
+  "moving_date": null,
+  "published": "2026-12-09T09:15:14.285018+01:00",
+  "reserved": false,
+  "short_title": "1 room apartment",
+  "cover_image": {
+   "pk": 52166679,
+   "url_thumb_m": "/thumb/ff/2026/12/8vobevir0z770u8pd3ioqt6nas017zcwjiomxm1ueyowbg2dq8.jpg?alias=thumb_m&signature=APKsWPARRhDEShxJ705-kpzDqtL2dxIOD43IVI1ToZY"
+  }
+ },
+ {
+  "pk": 86620265,
+  "url": "/en/flat/8004-zurich/86620265/",
+  "status": "act",
+  "offer_type": "RENT",
+  "object_category": "SHARED",
+  "object_type": "SHARED_FLAT",
+  "price_display": 900,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "rent_net": null,
+  "rent_charges": null,
+  "rent_gross": 900,
+  "number_of_rooms": "1.0",
+  "livingspace": 20,
+  "surface_property": null,
+  "floor": null,
+  "attributes": [
+   {
+    "name": "lift"
+   },
+   {
+    "name": "garage"
+   },
+   {
+    "name": "balconygarden"
+   },
+   {
+    "name": "dishwasher"
+   },
+   {
+    "name": "broadbandinternet"
+   },
+   {
+    "name": "parquetflooring"
+   },
+   {
+    "name": "washingmachine"
+   }
+  ],
+  "is_furnished": false,
+  "is_temporary": true,
+  "street": null,
+  "zipcode": 8004,
+  "city": "Zürich",
+  "public_address": "8004 Zürich",
+  "latitude": 47.38073409250321,
+  "longitude": 8.517257706351968,
+  "year_built": null,
+  "moving_date_type": "dat",
+  "moving_date": "2027-01-04",
+  "published": "2026-12-09T09:18:01.085691+01:00",
+  "reserved": false,
+  "short_title": "Room in a shared flat",
+  "cover_image": {
+   "pk": 52166759,
+   "url_thumb_m": "/thumb/ff/2026/12/ktauy1xk6mzs9js3z1vuc7e7rcfqrq1w073fixddcqokaothgh.jpg?alias=thumb_m&signature=hSbeUz5TAqvqxOK9hOZyd8hs5OJLTjStff2pyAlYpVc"
+  }
+ },
+ {
+  "pk": 86620713,
+  "url": "/en/flat/8003-zurich/86620713/",
+  "status": "act",
+  "offer_type": "RENT",
+  "object_category": "APARTMENT",
+  "object_type": "APARTMENT",
+  "price_display": 1900,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "rent_net": null,
+  "rent_charges": null,
+  "rent_gross": 1900,
+  "number_of_rooms": "2.5",
+  "livingspace": 90,
+  "surface_property": null,
+  "floor": null,
+  "attributes": [
+   {
+    "name": "balconygarden"
+   },
+   {
+    "name": "parkingspace"
+   },
+   {
+    "name": "minergie"
+   },
+   {
+    "name": "parquetflooring"
+   },
+   {
+    "name": "dishwasher"
+   },
+   {
+    "name": "washingmachine"
+   },
+   {
+    "name": "tumbler"
+   }
+  ],
+  "is_furnished": true,
+  "is_temporary": true,
+  "street": null,
+  "zipcode": 8003,
+  "city": "Zürich",
+  "public_address": "8003 Zürich",
+  "latitude": 47.37221717291065,
+  "longitude": 8.516231751915338,
+  "year_built": null,
+  "moving_date_type": "agr",
+  "moving_date": null,
+  "published": "2026-12-09T10:22:25.303305+01:00",
+  "reserved": false,
+  "short_title": "2 ½ rooms apartment",
+  "cover_image": {
+   "pk": 52171132,
+   "url_thumb_m": "/thumb/ff/2026/12/aqx4makpu8zsifmquymuwctj3blbspcizejyk1zjcamf4kwc0g.jpg?alias=thumb_m&signature=ZC7LdeiZJJvHm0eDd39JD3mbJkFlN0tkTPCN8aJg8ok"
+  }
+ },
+ {
+  "pk": 86621279,
+  "url": "/en/flat/8004-zurich/86621279/",
+  "status": "act",
+  "offer_type": "RENT",
+  "object_category": "SHARED",
+  "object_type": "SHARED_FLAT",
+  "price_display": 1100,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "rent_net": null,
+  "rent_charges": null,
+  "rent_gross": 1100,
+  "number_of_rooms": "1.0",
+  "livingspace": null,
+  "surface_property": null,
+  "floor": -3,
+  "attributes": [
+   {
+    "name": "lift"
+   },
+   {
+    "name": "tumbler"
+   },
+   {
+    "name": "dishwasher"
+   },
+   {
+    "name": "petsallowed"
+   }
+  ],
+  "is_furnished": false,
+  "is_temporary": true,
+  "street": null,
+  "zipcode": 8004,
+  "city": "Zürich",
+  "public_address": "8004 Zürich",
+  "latitude": 47.38076105838571,
+  "longitude": 8.517312450080622,
+  "year_built": null,
+  "moving_date_type": "imm",
+  "moving_date": null,
+  "published": "2026-12-09T12:25:53.476300+01:00",
+  "reserved": false,
+  "short_title": "Room in a shared flat",
+  "cover_image": {
+   "pk": 52176282,
+   "url_thumb_m": "/thumb/ff/2026/12/yseh46uh5ls0131thw92h1ts38askmvcq9lui0pifpv5gtzaf9.jpg?alias=thumb_m&signature=47S9joa3SakQ7znUEJmz_tByUdMZSx6hb3FQPzK4CF4"
+  }
+ },
+ {
+  "pk": 86621346,
+  "url": "/en/flat/elisabethenstrasse-6-8004-zurich/86621346/",
+  "status": "act",
+  "offer_type": "RENT",
+  "object_category": "APARTMENT",
+  "object_type": "FURNISHED_FLAT",
+  "price_display": 2390,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "rent_net": 2300,
+  "rent_charges": 90,
+  "rent_gross": 2390,
+  "number_of_rooms": "2.0",
+  "livingspace": 26,
+  "surface_property": null,
+  "floor": null,
+  "attributes": [
+   {
+    "name": "garage"
+   },
+   {
+    "name": "lift"
+   }
+  ],
+  "is_furnished": true,
+  "is_temporary": false,
+  "street": "Elisabethenstrasse 6",
+  "zipcode": 8004,
+  "city": "Zürich",
+  "public_address": "Elisabethenstrasse 6, 8004 Zürich",
+  "latitude": 47.3727843,
+  "longitude": 8.5231383,
+  "year_built": null,
+  "moving_date_type": "imm",
+  "moving_date": null,
+  "published": "2026-12-09T13:09:39.181147+01:00",
+  "reserved": false,
+  "short_title": "2 rooms furnished flat",
+  "cover_image": {
+   "pk": 52177250,
+   "url_thumb_m": "https://cdn.flatfox.ch/t_size_m/listings/v2/x243chsky/4003690098/image/d2777a2a8c588a99908aa93a675d86aa.jpg"
+  }
+ },
+ {
+  "pk": 86621347,
+  "url": "/en/flat/elisabethenstrasse-6-8004-zurich/86621347/",
+  "status": "act",
+  "offer_type": "RENT",
+  "object_category": "APARTMENT",
+  "object_type": "APARTMENT",
+  "price_display": 2390,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "rent_net": 2300,
+  "rent_charges": 90,
+  "rent_gross": 2390,
+  "number_of_rooms": "2.0",
+  "livingspace": 26,
+  "surface_property": null,
+  "floor": null,
+  "attributes": [
+   {
+    "name": "garage"
+   },
+   {
+    "name": "lift"
+   }
+  ],
+  "is_furnished": false,
+  "is_temporary": false,
+  "street": "Elisabethenstrasse 6",
+  "zipcode": 8004,
+  "city": "Zürich",
+  "public_address": "Elisabethenstrasse 6, 8004 Zürich",
+  "latitude": 47.3727843,
+  "longitude": 8.5231383,
+  "year_built": null,
+  "moving_date_type": "imm",
+  "moving_date": null,
+  "published": "2026-12-09T13:09:39.578132+01:00",
+  "reserved": false,
+  "short_title": "2 rooms apartment",
+  "cover_image": {
+   "pk": 52177257,
+   "url_thumb_m": "https://cdn.flatfox.ch/t_size_m/listings/v2/x243chsky/4003690097/image/399f66673d40d899595eb526c927521f.jpg"
+  }
+ },
+ {
+  "pk": 86621351,
+  "url": "/en/flat/elisabethenstrasse-6-8004-zurich/86621351/",
+  "status": "act",
+  "offer_type": "RENT",
+  "object_category": "APARTMENT",
+  "object_type": "APARTMENT",
+  "price_display": 2490,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "rent_net": 2400,
+  "rent_charges": 90,
+  "rent_gross": 2490,
+  "number_of_rooms": "2.0",
+  "livingspace": 28,
+  "surface_property": null,
+  "floor": null,
+  "attributes": [
+   {
+    "name": "garage"
+   },
+   {
+    "name": "lift"
+   }
+  ],
+  "is_furnished": false,
+  "is_temporary": false,
+  "street": "Elisabethenstrasse 6",
+  "zipcode": 8004,
+  "city": "Zürich",
+  "public_address": "Elisabethenstrasse 6, 8004 Zürich",
+  "latitude": 47.3727843,
+  "longitude": 8.5231383,
+  "year_built": null,
+  "moving_date_type": "imm",
+  "moving_date": null,
+  "published": "2026-12-09T13:09:40.645921+01:00",
+  "reserved": false,
+  "short_title": "2 rooms apartment",
+  "cover_image": {
+   "pk": 52177277,
+   "url_thumb_m": "https://cdn.flatfox.ch/t_size_m/listings/v2/x243chsky/4003690094/image/f11674688b99ca265208e62f439bbcd7.jpg"
+  }
+ },
+ {
+  "pk": 86621353,
+  "url": "/en/flat/elisabethenstrasse-6-8004-zurich/86621353/",
+  "status": "act",
+  "offer_type": "RENT",
+  "object_category": "APARTMENT",
+  "object_type": "FURNISHED_FLAT",
+  "price_display": 2490,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "rent_net": 2400,
+  "rent_charges": 90,
+  "rent_gross": 2490,
+  "number_of_rooms": "2.0",
+  "livingspace": 28,
+  "surface_property": null,
+  "floor": null,
+  "attributes": [
+   {
+    "name": "garage"
+   },
+   {
+    "name": "lift"
+   }
+  ],
+  "is_furnished": true,
+  "is_temporary": false,
+  "street": "Elisabethenstrasse 6",
+  "zipcode": 8004,
+  "city": "Zürich",
+  "public_address": "Elisabethenstrasse 6, 8004 Zürich",
+  "latitude": 47.3727843,
+  "longitude": 8.5231383,
+  "year_built": null,
+  "moving_date_type": "imm",
+  "moving_date": null,
+  "published": "2026-12-09T13:09:41.343691+01:00",
+  "reserved": false,
+  "short_title": "2 rooms furnished flat",
+  "cover_image": {
+   "pk": 52177289,
+   "url_thumb_m": "https://cdn.flatfox.ch/t_size_m/listings/v2/x243chsky/4003690101/image/b7467c5f82f3be1d55b7daf6045c8cce.jpg"
+  }
+ },
+ {
+  "pk": 86621561,
+  "url": "/en/flat/8003-zurich/86621561/",
+  "status": "act",
+  "offer_type": "RENT",
+  "object_category": "APARTMENT",
+  "object_type": "APARTMENT",
+  "price_display": 1700,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "rent_net": 1700,
+  "rent_charges": null,
+  "rent_gross": null,
+  "number_of_rooms": "1.5",
+  "livingspace": 24,
+  "surface_property": null,
+  "floor": null,
+  "attributes": [],
+  "is_furnished": false,
+  "is_temporary": false,
+  "street": null,
+  "zipcode": 8003,
+  "city": "Zurich",
+  "public_address": "8003 Zurich",
+  "latitude": 47.372182871499085,
+  "longitude": 8.516204092578775,
+  "year_built": null,
+  "moving_date_type": "dat",
+  "moving_date": "2026-12-20",
+  "published": "2026-12-09T13:53:37.198001+01:00",
+  "reserved": false,
+  "short_title": "1 ½ rooms apartment",
+  "cover_image": {
+   "pk": 52178621,
+   "url_thumb_m": "/thumb/ff/2026/12/ctzhdcjhjajxyxxha2tqqfnphtiro08upg90z7mie4aqmimh2x.jpg?alias=thumb_m&signature=JFHmgT-il966aDShPUDper9eBr8M01VuQyNHqWoR6wA"
+  }
+ },
+ {
+  "pk": 86621663,
+  "url": "/en/flat/zentralstrasse-51-8003-zurich/86621663/",
+  "status": "act",
+  "offer_type": "RENT",
+  "object_category": "APARTMENT",
+  "object_type": "APARTMENT",
+  "price_display": 1194,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "rent_net": null,
+  "rent_charges": 102,
+  "rent_gross": 1194,
+  "number_of_rooms": "1.0",
+  "livingspace": 19,
+  "surface_property": null,
+  "floor": 1,
+  "attributes": [
+   {
+    "name": "parquetflooring"
+   }
+  ],
+  "is_furnished": false,
+  "is_temporary": false,
+  "street": "Zentralstrasse 51",
+  "zipcode": 8003,
+  "city": "Zürich",
+  "public_address": "Zentralstrasse 51, 8003 Zürich",
+  "latitude": 47.3720222,
+  "longitude": 8.5189609,
+  "year_built": null,
+  "moving_date_type": "dat",
+  "moving_date": "2026-01-01",
+  "published": "2026-12-09T14:19:30.463378+01:00",
+  "reserved": false,
+  "short_title": "1 room apartment",
+  "cover_image": {
+   "pk": 52179691,
+   "url_thumb_m": "/thumb/ff/2026/12/bbmg2tq2vy1qg8hq5zd7ctthua1040xkkuslc5zbyjteygr6rv.jpg?alias=thumb_m&signature=b6pDxdFrY9oYv3leSguuksfZcE3nR6if__fwe_iugp4"
+  }
+ },
+ {
+  "pk": 86621666,
+  "url": "/en/flat/erismannstrasse-34-8004-zurich/86621666/",
+  "status": "act",
+  "offer_type": "RENT",
+  "object_category": "SHARED",
+  "object_type": "SHARED_FLAT",
+  "price_display": 1500,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "rent_net": null,
+  "rent_charges": null,
+  "rent_gross": 1500,
+  "number_of_rooms": "1.0",
+  "livingspace": 60,
+  "surface_property": null,
+  "floor": 3,
+  "attributes": [
+   {
+    "name": "dishwasher"
+   }
+  ],
+  "is_furnished": true,
+  "is_temporary": true,
+  "street": "Erismannstrasse 34",
+  "zipcode": 8004,
+  "city": "Zürich",
+  "public_address": "Erismannstrasse 34, 8004 Zürich",
+  "latitude": 47.3787661,
+  "longitude": 8.5178101,
+  "year_built": null,
+  "moving_date_type": "dat",
+  "moving_date": "2027-01-04",
+  "published": "2026-12-09T14:20:48.555644+01:00",
+  "reserved": false,
+  "short_title": "Room in a shared flat",
+  "cover_image": {
+   "pk": 52179687,
+   "url_thumb_m": "/thumb/ff/2026/12/y2ijqw5jfd5ihy1j1nogro70nm06wn0wm2zjbzc2ks34f317c5.jpg?alias=thumb_m&signature=gsrXgo6YU0KrZ_bK4IeIb655y23s97ATCawfAeDKU2c"
+  }
+ },
+ {
+  "pk": 86621772,
+  "url": "/en/flat/8004-zurich/86621772/",
+  "status": "act",
+  "offer_type": "RENT",
+  "object_category": "APARTMENT",
+  "object_type": "APARTMENT",
+  "price_display": 4222,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "rent_net": null,
+  "rent_charges": 400,
+  "rent_gross": 4222,
+  "number_of_rooms": "4.5",
+  "livingspace": 127,
+  "surface_property": null,
+  "floor": -2,
+  "attributes": [
+   {
+    "name": "parquetflooring"
+   },
+   {
+    "name": "dishwasher"
+   },
+   {
+    "name": "tumbler"
+   },
+   {
+    "name": "washingmachine"
+   }
+  ],
+  "is_furnished": false,
+  "is_temporary": false,
+  "street": null,
+  "zipcode": 8004,
+  "city": "Zürich",
+  "public_address": "8004 Zürich",
+  "latitude": 47.38076215484092,
+  "longitude": 8.517246155993892,
+  "year_built": 1889,
+  "moving_date_type": "dat",
+  "moving_date": "2027-01-15",
+  "published": "2026-12-09T15:03:50.451440+01:00",
+  "reserved": false,
+  "short_title": "4 ½ rooms apartment",
+  "cover_image": {
+   "pk": 52180834,
+   "url_thumb_m": "/thumb/ff/2026/12/heafuu5x0idis96xd0rt034ui7nt6xgzsdttmtyu56mhqph5r2.jpg?alias=thumb_m&signature=9vjXe2rlhCw1RFln4QMJ7n91RmlEaEe8ePnOGZA6zx0"
+  }
+ },
+ {
+  "pk": 86622073,
+  "url": "/en/flat/brauerstrasse-37-8004-zurich/86622073/",
+  "status": "act",
+  "offer_type": "RENT",
+  "object_category": "APARTMENT",
+  "object_type": "APARTMENT",
+  "price_display": 3600,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "rent_net": 3350,
+  "rent_charges": 250,
+  "rent_gross": null,
+  "number_of_rooms": "4.0",
+  "livingspace": 103,
+  "surface_property": null,
+  "floor": 2,
+  "attributes": [
+   {
+    "name": "balconygarden"
+   },
+   {
+    "name": "lift"
+   },
+   {
+    "name": "accessiblewithwheelchair"
+   },
+   {
+    "name": "parquetflooring"
+   },
+   {
+    "name": "dishwasher"
+   },
+   {
+    "name": "tumbler"
+   },
+   {
+    "name": "washingmachine"
+   },
+   {
+    "name": "cable"
+   },
+   {
+    "name": "broadbandinternet"
+   }
+  ],
+  "is_furnished": false,
+  "is_temporary": false,
+  "street": "Brauerstrasse 37",
+  "zipcode": 8004,
+  "city": "Zürich",
+  "public_address": "Brauerstrasse 37, 8004 Zürich",
+  "latitude": 47.3776967,
+  "longitude": 8.5267722,
+  "year_built": 2017,
+  "moving_date_type": "dat",
+  "moving_date": "2027-02-01",
+  "published": "2026-12-09T16:28:46.236195+01:00",
+  "reserved": false,
+  "short_title": "4 rooms apartment",
+  "cover_image": {
+   "pk": 52166805,
+   "url_thumb_m": "/thumb/ff/2026/12/4mlsrm2vc5tqzlo8lv7u0h8c7lq6asw5wybycem2ab77nklv9e.jpg?alias=thumb_m&signature=_UR6zqSgtDFGAzO7xC1Jgu04HB-PbXBPzb7K82o1fPE"
+  }
+ },
+ {
+  "pk": 86622445,
+  "url": "/en/flat/engelstrass-43-8004-zurich/86622445/",
+  "status": "act",
+  "offer_type": "RENT",
+  "object_category": "APARTMENT",
+  "object_type": "APARTMENT",
+  "price_display": 2000,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "rent_net": null,
+  "rent_charges": null,
+  "rent_gross": 2000,
+  "number_of_rooms": "2.0",
+  "livingspace": 47,
+  "surface_property": null,
+  "floor": 0,
+  "attributes": [],
+  "is_furnished": true,
+  "is_temporary": true,
+  "street": "Engelstrass 43",
+  "zipcode": 8004,
+  "city": "Zürich",
+  "public_address": "Engelstrass 43, 8004 Zürich",
+  "latitude": 47.3807562,
+  "longitude": 8.517289,
+  "year_built": null,
+  "moving_date_type": "imm",
+  "moving_date": null,
+  "published": "2026-12-09T18:11:45.493407+01:00",
+  "reserved": false,
+  "short_title": "2 rooms apartment",
+  "cover_image": {
+   "pk": 52188619,
+   "url_thumb_m": "/thumb/ff/2026/12/rx5ksgud7fm3trsuq2ckcuf7r153dn4a4cin5twjpoo1rw3hj7.jpg?alias=thumb_m&signature=rIDbHA_wrRDPe6uJhamjtbiysrJ0by5Oed6wPJndVXQ"
+  }
+ },
+ {
+  "pk": 86622448,
+  "url": "/en/flat/engelstrasse-43-8004-zurich/86622448/",
+  "status": "act",
+  "offer_type": "RENT",
+  "object_category": "SHARED",
+  "object_type": "SHARED_FLAT",
+  "price_display": 1290,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "rent_net": null,
+  "rent_charges": null,
+  "rent_gross": 1290,
+  "number_of_rooms": "1.0",
+  "livingspace": 60,
+  "surface_property": null,
+  "floor": 0,
+  "attributes": [
+   {
+    "name": "dishwasher"
+   },
+   {
+    "name": "parquetflooring"
+   },
+   {
+    "name": "tumbler"
+   },
+   {
+    "name": "broadbandinternet"
+   },
+   {
+    "name": "stonefloor"
+   },
+   {
+    "name": "washingmachine"
+   },
+   {
+    "name": "cable"
+   }
+  ],
+  "is_furnished": true,
+  "is_temporary": false,
+  "street": "Engelstrasse 43",
+  "zipcode": 8004,
+  "city": "Zürich",
+  "public_address": "Engelstrasse 43, 8004 Zürich",
+  "latitude": 47.3757679,
+  "longitude": 8.5229648,
+  "year_built": null,
+  "moving_date_type": "dat",
+  "moving_date": "2027-04-01",
+  "published": "2026-12-09T18:12:45.928792+01:00",
+  "reserved": false,
+  "short_title": "Room in a shared flat",
+  "cover_image": {
+   "pk": 52188672,
+   "url_thumb_m": "/thumb/ff/2026/12/dr2w1i5boz9mtwcmd4u3oay2eu8ehux7hh1cgy7d54uupsztjk.png?alias=thumb_m&signature=LEC7_URwDsDmuxi99-Q70Ja4bSZeE01OHZPBbTUOc_o"
+  }
+ },
+ {
+  "pk": 86622484,
+  "url": "/en/flat/8004-zurich/86622484/",
+  "status": "act",
+  "offer_type": "RENT",
+  "object_category": "APARTMENT",
+  "object_type": "APARTMENT",
+  "price_display": 2000,
+  "price_display_type": "TOTAL",
+  "price_unit": "monthly",
+  "rent_net": 2000,
+  "rent_charges": null,
+  "rent_gross": null,
+  "number_of_rooms": "3.0",
+  "livingspace": 64,
+  "surface_property": null,
+  "floor": 3,
+  "attributes": [
+   {
+    "name": "balconygarden"
+   },
+   {
+    "name": "lift"
+   },
+   {
+    "name": "parquetflooring"
+   },
+   {
+    "name": "tumbler"
+   },
+   {
+    "name": "stonefloor"
+   },
+   {
+    "name": "washingmachine"
+   },
+   {
+    "name": "dishwasher"
+   },
+   {
+    "name": "broadbandinternet"
+   }
+  ],
+  "is_furnished": true,
+  "is_temporary": true,
+  "street": null,
+  "zipcode": 8004,
+  "city": "Zürich",
+  "public_address": "8004 Zürich",
+  "latitude": 47.380716091258016,
+  "longitude": 8.51727420634802,
+  "year_built": null,
+  "moving_date_type": "dat",
+  "moving_date": "2027-02-01",
+  "published": "2026-12-09T18:42:12.688961+01:00",
+  "reserved": false,
+  "short_title": "3 rooms apartment",
+  "cover_image": {
+   "pk": 52189140,
+   "url_thumb_m": "/thumb/ff/2026/12/vj4jj1fktjrf3yg6higw9mwvb6vcx83zbh24n1ckyp4062299e.jpg?alias=thumb_m&signature=HPNGUiLkXMhhlwz34l7hAKtiOlQaH0Ha8YcX2R7-gnQ"
+  }
+ }
+]

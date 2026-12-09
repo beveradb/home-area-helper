@@ -1,0 +1,755 @@
+[
+ {
+  "pk": 86412348,
+  "url": "/en/flat/aehrenweg-11-8050-zurich/86412348/",
+  "status": "act",
+  "offer_type": "SALE",
+  "object_category": "APARTMENT",
+  "object_type": "ATTIC_FLAT",
+  "price_display": 2490000,
+  "price_display_type": "TOTAL",
+  "price_unit": "sell",
+  "rent_net": null,
+  "rent_charges": null,
+  "rent_gross": null,
+  "number_of_rooms": "3.5",
+  "livingspace": 115,
+  "surface_property": null,
+  "floor": 4,
+  "attributes": [
+   {
+    "name": "view"
+   },
+   {
+    "name": "accessiblewithwheelchair"
+   },
+   {
+    "name": "balconygarden"
+   },
+   {
+    "name": "garage"
+   },
+   {
+    "name": "lift"
+   },
+   {
+    "name": "parkingspace"
+   },
+   {
+    "name": "dishwasher"
+   },
+   {
+    "name": "cable"
+   },
+   {
+    "name": "parquetflooring"
+   },
+   {
+    "name": "tumbler"
+   },
+   {
+    "name": "stonefloor"
+   },
+   {
+    "name": "washingmachine"
+   }
+  ],
+  "is_furnished": false,
+  "is_temporary": false,
+  "street": "Aehrenweg 11",
+  "zipcode": 8050,
+  "city": "Zürich",
+  "public_address": "Aehrenweg 11, 8050 Zürich",
+  "latitude": 47.4092317,
+  "longitude": 8.5331037,
+  "year_built": 2026,
+  "moving_date_type": "agr",
+  "moving_date": null,
+  "published": "2026-10-01T15:30:05.071475+02:00",
+  "reserved": false,
+  "short_title": "3 ½ rooms attic flat",
+  "cover_image": {
+   "pk": 50362151,
+   "url_thumb_m": "/thumb/ff/2026/10/1ywjnveabpk2ngg2zw3dlmn9h9nr8fd2jhk6h0jmfyyymx4dxq.jpg?alias=thumb_m&signature=JGEqJafKlcYzw09ODc1Vx8kfAKM0gOZJoaF0FHluleg"
+  }
+ },
+ {
+  "pk": 86466976,
+  "url": "/en/flat/8005-zurich/86466976/",
+  "status": "act",
+  "offer_type": "SALE",
+  "object_category": "APARTMENT",
+  "object_type": "APARTMENT",
+  "price_display": 2325000,
+  "price_display_type": "TOTAL",
+  "price_unit": "sell",
+  "rent_net": null,
+  "rent_charges": null,
+  "rent_gross": null,
+  "number_of_rooms": "3.5",
+  "livingspace": 113,
+  "surface_property": null,
+  "floor": 6,
+  "attributes": [
+   {
+    "name": "view"
+   },
+   {
+    "name": "balconygarden"
+   },
+   {
+    "name": "garage"
+   },
+   {
+    "name": "lift"
+   },
+   {
+    "name": "minergie"
+   },
+   {
+    "name": "parkingspace"
+   },
+   {
+    "name": "dishwasher"
+   },
+   {
+    "name": "cable"
+   },
+   {
+    "name": "parquetflooring"
+   },
+   {
+    "name": "tumbler"
+   },
+   {
+    "name": "washingmachine"
+   }
+  ],
+  "is_furnished": false,
+  "is_temporary": false,
+  "street": null,
+  "zipcode": 8005,
+  "city": "Zürich",
+  "public_address": "8005 Zürich",
+  "latitude": 47.38926309679147,
+  "longitude": 8.513192496431495,
+  "year_built": 2004,
+  "moving_date_type": "agr",
+  "moving_date": null,
+  "published": "2026-10-20T09:00:10.029141+02:00",
+  "reserved": false,
+  "short_title": "3 ½ rooms apartment",
+  "cover_image": {
+   "pk": 50854549,
+   "url_thumb_m": "/thumb/ff/2026/10/xlxsa1l4vmtef33xt2f438s01ljrcoloyzcf1kup21tpn7vpvv.jpg?alias=thumb_m&signature=d7XJgz8Gqj8oKWSEzIS3n8BuoKoqc9Qg3nyX_Pa6S_4"
+  }
+ },
+ {
+  "pk": 86482528,
+  "url": "/en/flat/ackersteinstrasse-141-8049-zurich/86482528/",
+  "status": "act",
+  "offer_type": "SALE",
+  "object_category": "APARTMENT",
+  "object_type": "APARTMENT",
+  "price_display": 1850000,
+  "price_display_type": "TOTAL",
+  "price_unit": "sell",
+  "rent_net": null,
+  "rent_charges": null,
+  "rent_gross": null,
+  "number_of_rooms": "3.5",
+  "livingspace": 82,
+  "surface_property": null,
+  "floor": 0,
+  "attributes": [
+   {
+    "name": "view"
+   },
+   {
+    "name": "parkingspace"
+   },
+   {
+    "name": "accessiblewithwheelchair"
+   },
+   {
+    "name": "balconygarden"
+   },
+   {
+    "name": "garage"
+   },
+   {
+    "name": "lift"
+   },
+   {
+    "name": "dishwasher"
+   },
+   {
+    "name": "parquetflooring"
+   },
+   {
+    "name": "tumbler"
+   },
+   {
+    "name": "stonefloor"
+   },
+   {
+    "name": "washingmachine"
+   },
+   {
+    "name": "petsallowed"
+   },
+   {
+    "name": "raisedgroundfloor"
+   }
+  ],
+  "is_furnished": false,
+  "is_temporary": false,
+  "street": "Ackersteinstrasse 141",
+  "zipcode": 8049,
+  "city": "Zürich",
+  "public_address": "Ackersteinstrasse 141, 8049 Zürich",
+  "latitude": 47.39840239999999,
+  "longitude": 8.5037234,
+  "year_built": 2028,
+  "moving_date_type": "agr",
+  "moving_date": null,
+  "published": "2026-10-26T07:52:44.985639+01:00",
+  "reserved": false,
+  "short_title": "3 ½ rooms apartment",
+  "cover_image": {
+   "pk": 50985881,
+   "url_thumb_m": "/thumb/ff/2026/10/wsaang348aouc7krp93k9m16u61wr2tdnwud6b2xx9cvcyj45p.png?alias=thumb_m&signature=NlOcJpYuNVtp-tXMxV_vgjb8vHU-gVdrwL0zWRNjzsQ"
+  }
+ },
+ {
+  "pk": 86482531,
+  "url": "/en/flat/tobeleggweg-32-8049-zurich/86482531/",
+  "status": "act",
+  "offer_type": "SALE",
+  "object_category": "APARTMENT",
+  "object_type": "APARTMENT",
+  "price_display": 1380000,
+  "price_display_type": "TOTAL",
+  "price_unit": "sell",
+  "rent_net": null,
+  "rent_charges": null,
+  "rent_gross": null,
+  "number_of_rooms": "2.5",
+  "livingspace": 65,
+  "surface_property": null,
+  "floor": 0,
+  "attributes": [
+   {
+    "name": "view"
+   },
+   {
+    "name": "parkingspace"
+   },
+   {
+    "name": "accessiblewithwheelchair"
+   },
+   {
+    "name": "balconygarden"
+   },
+   {
+    "name": "garage"
+   },
+   {
+    "name": "lift"
+   },
+   {
+    "name": "dishwasher"
+   },
+   {
+    "name": "parquetflooring"
+   },
+   {
+    "name": "tumbler"
+   },
+   {
+    "name": "stonefloor"
+   },
+   {
+    "name": "washingmachine"
+   },
+   {
+    "name": "petsallowed"
+   },
+   {
+    "name": "raisedgroundfloor"
+   }
+  ],
+  "is_furnished": false,
+  "is_temporary": false,
+  "street": "Tobeleggweg 32",
+  "zipcode": 8049,
+  "city": "Zürich",
+  "public_address": "Tobeleggweg 32, 8049 Zürich",
+  "latitude": 47.398256,
+  "longitude": 8.503311199999999,
+  "year_built": 2028,
+  "moving_date_type": "agr",
+  "moving_date": null,
+  "published": "2026-10-26T07:54:16.921803+01:00",
+  "reserved": false,
+  "short_title": "2 ½ rooms apartment",
+  "cover_image": {
+   "pk": 50985890,
+   "url_thumb_m": "/thumb/ff/2026/10/6t139eh4gb5hwrzqx23p17z4wq6ndhyhuxw6ozl2lo568vswj0.png?alias=thumb_m&signature=ItrW3LhisNzjiPyQ1mpO3jBVXuztyT39x5EIkYnvP28"
+  }
+ },
+ {
+  "pk": 86482824,
+  "url": "/en/flat/rainstrasse-118-8143-stallikon/86482824/",
+  "status": "act",
+  "offer_type": "SALE",
+  "object_category": "APARTMENT",
+  "object_type": "APARTMENT",
+  "price_display": 1790000,
+  "price_display_type": "TOTAL",
+  "price_unit": "sell",
+  "rent_net": null,
+  "rent_charges": null,
+  "rent_gross": null,
+  "number_of_rooms": "5.5",
+  "livingspace": 232,
+  "surface_property": null,
+  "floor": 1,
+  "attributes": [
+   {
+    "name": "view"
+   },
+   {
+    "name": "balconygarden"
+   },
+   {
+    "name": "garage"
+   },
+   {
+    "name": "parkingspace"
+   },
+   {
+    "name": "fireplace"
+   },
+   {
+    "name": "parquetflooring"
+   },
+   {
+    "name": "washingmachine"
+   },
+   {
+    "name": "tumbler"
+   },
+   {
+    "name": "dishwasher"
+   },
+   {
+    "name": "petsallowed"
+   }
+  ],
+  "is_furnished": false,
+  "is_temporary": false,
+  "street": "Rainstrasse 118",
+  "zipcode": 8143,
+  "city": "Stallikon",
+  "public_address": "Rainstrasse 118, 8143 Stallikon",
+  "latitude": 47.3414254,
+  "longitude": 8.484778,
+  "year_built": 1972,
+  "moving_date_type": "agr",
+  "moving_date": null,
+  "published": "2026-10-26T09:24:43.664076+01:00",
+  "reserved": false,
+  "short_title": "5 ½ rooms apartment",
+  "cover_image": {
+   "pk": 50987700,
+   "url_thumb_m": "/thumb/ff/2026/10/61xhh64k5gu9mhkilvsv4jvz8ogch1useezrjb4x76o1l15w48.jpg?alias=thumb_m&signature=0eDicy36cL5jeB5tT4kp0iLHynsb6VrPN75RGR225d0"
+  }
+ },
+ {
+  "pk": 86505299,
+  "url": "/en/flat/8008-zurich/86505299/",
+  "status": "act",
+  "offer_type": "SALE",
+  "object_category": "HOUSE",
+  "object_type": "SINGLE_HOUSE",
+  "price_display": 3215000,
+  "price_display_type": "TOTAL",
+  "price_unit": "sell",
+  "rent_net": null,
+  "rent_charges": null,
+  "rent_gross": null,
+  "number_of_rooms": "6.0",
+  "livingspace": 366,
+  "surface_property": 1299,
+  "floor": null,
+  "attributes": [
+   {
+    "name": "view"
+   },
+   {
+    "name": "parkingspace"
+   },
+   {
+    "name": "balconygarden"
+   },
+   {
+    "name": "fireplace"
+   },
+   {
+    "name": "dishwasher"
+   },
+   {
+    "name": "cable"
+   },
+   {
+    "name": "parquetflooring"
+   },
+   {
+    "name": "tumbler"
+   },
+   {
+    "name": "broadbandinternet"
+   },
+   {
+    "name": "stonefloor"
+   },
+   {
+    "name": "washingmachine"
+   }
+  ],
+  "is_furnished": false,
+  "is_temporary": false,
+  "street": null,
+  "zipcode": 8008,
+  "city": "Zürich",
+  "public_address": "8008 Zürich",
+  "latitude": 47.3589988913628,
+  "longitude": 8.552938737936373,
+  "year_built": 2002,
+  "moving_date_type": "imm",
+  "moving_date": null,
+  "published": "2026-11-01T17:29:43.592982+01:00",
+  "reserved": false,
+  "short_title": "6 rooms single house",
+  "cover_image": {
+   "pk": 51176379,
+   "url_thumb_m": "/thumb/ff/2026/11/nrm41u4bpcul4393t4c67k1r2ni4suymfps6og7u462ayu0s0o.jpg?alias=thumb_m&signature=FgX6xyfg9b0r2U5jOXLKut6omkeeb34kiyH5Qfrqj8M"
+  }
+ },
+ {
+  "pk": 86515292,
+  "url": "/en/flat/forchstrasse-92-8008-zurich/86515292/",
+  "status": "act",
+  "offer_type": "SALE",
+  "object_category": "INDUSTRY",
+  "object_type": "COMMERCIAL",
+  "price_display": 40000,
+  "price_display_type": "TOTAL",
+  "price_unit": "sell",
+  "rent_net": null,
+  "rent_charges": null,
+  "rent_gross": null,
+  "number_of_rooms": null,
+  "livingspace": 16,
+  "surface_property": 80,
+  "floor": 0,
+  "attributes": [
+   {
+    "name": "tumbler"
+   },
+   {
+    "name": "dishwasher"
+   },
+   {
+    "name": "washingmachine"
+   },
+   {
+    "name": "balconygarden"
+   },
+   {
+    "name": "broadbandinternet"
+   }
+  ],
+  "is_furnished": true,
+  "is_temporary": false,
+  "street": "Forchstrasse 92.",
+  "zipcode": 8008,
+  "city": "Zürich",
+  "public_address": "Forchstrasse 92., 8008 Zürich",
+  "latitude": 47.3618876,
+  "longitude": 8.559732,
+  "year_built": null,
+  "moving_date_type": "imm",
+  "moving_date": null,
+  "published": "2026-11-04T14:54:15.211339+01:00",
+  "reserved": false,
+  "short_title": "16m² commercial",
+  "cover_image": {
+   "pk": 51312040,
+   "url_thumb_m": "/thumb/ff/2026/11/dav4lp6lgsx4y143lo7r7gbf16smrm31yx640ltmm9kuuxl9nz.jpg?alias=thumb_m&signature=CE0i-mQoar0A9H4Br9_u929egkRxg3qRKSxZqIseFGc"
+  }
+ },
+ {
+  "pk": 86549861,
+  "url": "/en/flat/baumlisacherstrasse-10-8907-wettswil-am-albis/86549861/",
+  "status": "act",
+  "offer_type": "SALE",
+  "object_category": "APARTMENT",
+  "object_type": "ATTIC_FLAT",
+  "price_display": null,
+  "price_display_type": null,
+  "price_unit": "sell",
+  "rent_net": null,
+  "rent_charges": null,
+  "rent_gross": null,
+  "number_of_rooms": "5.5",
+  "livingspace": null,
+  "surface_property": null,
+  "floor": 4,
+  "attributes": [
+   {
+    "name": "lift"
+   },
+   {
+    "name": "view"
+   },
+   {
+    "name": "fireplace"
+   },
+   {
+    "name": "garage"
+   },
+   {
+    "name": "balconygarden"
+   }
+  ],
+  "is_furnished": false,
+  "is_temporary": false,
+  "street": "Bäumlisächerstrasse 10",
+  "zipcode": 8907,
+  "city": "Wettswil am Albis",
+  "public_address": "Bäumlisächerstrasse 10, 8907 Wettswil am Albis",
+  "latitude": 47.3425301,
+  "longitude": 8.4711311,
+  "year_built": 1973,
+  "moving_date_type": "dat",
+  "moving_date": "2027-01-01",
+  "published": "2026-11-17T08:18:49.272109+01:00",
+  "reserved": false,
+  "short_title": "5 ½ rooms attic flat",
+  "cover_image": {
+   "pk": 51813011,
+   "url_thumb_m": "/thumb/ff/2026/11/pflyewjenbik7xkktc21ay4kpqkp5cnbzavivezi1f0jatb6dv.jpg?alias=thumb_m&signature=EZkLC7MgSqwlwGqose4VQ_9lybOxVV4VN3mX-IPq7sA"
+  }
+ },
+ {
+  "pk": 86561681,
+  "url": "/en/flat/scharenmoosstrasse-78-8052-zurich/86561681/",
+  "status": "act",
+  "offer_type": "SALE",
+  "object_category": "APARTMENT",
+  "object_type": "APARTMENT",
+  "price_display": 2170000,
+  "price_display_type": "TOTAL",
+  "price_unit": "sell",
+  "rent_net": null,
+  "rent_charges": null,
+  "rent_gross": null,
+  "number_of_rooms": "3.5",
+  "livingspace": 115,
+  "surface_property": null,
+  "floor": 6,
+  "attributes": [
+   {
+    "name": "view"
+   },
+   {
+    "name": "balconygarden"
+   },
+   {
+    "name": "minergie"
+   },
+   {
+    "name": "lift"
+   },
+   {
+    "name": "dishwasher"
+   },
+   {
+    "name": "cable"
+   },
+   {
+    "name": "parquetflooring"
+   },
+   {
+    "name": "tumbler"
+   },
+   {
+    "name": "broadbandinternet"
+   },
+   {
+    "name": "washingmachine"
+   },
+   {
+    "name": "petsallowed"
+   }
+  ],
+  "is_furnished": false,
+  "is_temporary": false,
+  "street": "Schärenmoosstrasse 78",
+  "zipcode": 8052,
+  "city": "Zürich",
+  "public_address": "Schärenmoosstrasse 78, 8052 Zürich",
+  "latitude": 47.418745,
+  "longitude": 8.5572406,
+  "year_built": 2016,
+  "moving_date_type": "agr",
+  "moving_date": null,
+  "published": "2026-11-20T12:59:19.808720+01:00",
+  "reserved": false,
+  "short_title": "3 ½ rooms apartment",
+  "cover_image": {
+   "pk": 51664584,
+   "url_thumb_m": "/thumb/ff/2026/11/o1dkdll2wrpydj96fo5hcjary46zg8r2qtq977x4nlrjz4vqnj.jpg?alias=thumb_m&signature=vfit7lrKM7103K_b-WeVSrComDHAfVDEedRvtb4Bkc8"
+  }
+ },
+ {
+  "pk": 86576310,
+  "url": "/en/flat/strehlgasse-20-8001-zurich/86576310/",
+  "status": "act",
+  "offer_type": "SALE",
+  "object_category": "HOUSE",
+  "object_type": "MULTI_FAMILY_HOUSE",
+  "price_display": 7900000,
+  "price_display_type": "TOTAL",
+  "price_unit": "sell",
+  "rent_net": null,
+  "rent_charges": null,
+  "rent_gross": null,
+  "number_of_rooms": null,
+  "livingspace": 415,
+  "surface_property": 84,
+  "floor": null,
+  "attributes": [
+   {
+    "name": "view"
+   },
+   {
+    "name": "lift"
+   }
+  ],
+  "is_furnished": false,
+  "is_temporary": false,
+  "street": "Strehlgasse, 20",
+  "zipcode": 8001,
+  "city": "Zürich",
+  "public_address": "Strehlgasse, 20, 8001 Zürich",
+  "latitude": 47.3722579,
+  "longitude": 8.5409246,
+  "year_built": 1800,
+  "moving_date_type": "imm",
+  "moving_date": null,
+  "published": "2026-11-25T09:21:57.350589+01:00",
+  "reserved": false,
+  "short_title": "Multi family house",
+  "cover_image": {
+   "pk": 51779297,
+   "url_thumb_m": "/thumb/ff/2026/11/0vnz5tv0e0vt1gillbneij6fn5gvnjyaldsmtasi648r1r49ps.jpg?alias=thumb_m&signature=OTCxpKVkh3A_7V_IanG6l3PQMPk9gr7kRTQqxBK3H2E"
+  }
+ },
+ {
+  "pk": 86590504,
+  "url": "/en/flat/leutschenbachstrasse-46-8050-zurich/86590504/",
+  "status": "act",
+  "offer_type": "SALE",
+  "object_category": "PARK",
+  "object_type": "GARAGE_SLOT",
+  "price_display": 9000,
+  "price_display_type": "TOTAL",
+  "price_unit": "sell",
+  "rent_net": null,
+  "rent_charges": null,
+  "rent_gross": null,
+  "number_of_rooms": null,
+  "livingspace": null,
+  "surface_property": null,
+  "floor": -1,
+  "attributes": [
+   {
+    "name": "parkingspace"
+   },
+   {
+    "name": "garage"
+   },
+   {
+    "name": "lift"
+   }
+  ],
+  "is_furnished": false,
+  "is_temporary": false,
+  "street": "Leutschenbachstrasse 46",
+  "zipcode": 8050,
+  "city": "Zürich",
+  "public_address": "Leutschenbachstrasse 46, 8050 Zürich",
+  "latitude": 47.41603560000001,
+  "longitude": 8.554968,
+  "year_built": null,
+  "moving_date_type": "imm",
+  "moving_date": null,
+  "published": "2026-11-28T23:51:59.047084+01:00",
+  "reserved": false,
+  "short_title": "Underground slot",
+  "cover_image": {
+   "pk": 51891334,
+   "url_thumb_m": "/thumb/ff/2026/11/pdigtjgdzvo58vsxwehw6fuikp29a9c455las7akhlgskn38gx.png?alias=thumb_m&signature=UQn45BLQEVFpCCoTGpGAKzMWKAPBTXqOWqZAWqm7-lE"
+  }
+ },
+ {
+  "pk": 86620075,
+  "url": "/en/flat/riedgrabenweg-2-8051-zurich/86620075/",
+  "status": "act",
+  "offer_type": "SALE",
+  "object_category": "APARTMENT",
+  "object_type": "APARTMENT",
+  "price_display": 1650000,
+  "price_display_type": "TOTAL",
+  "price_unit": "sell",
+  "rent_net": null,
+  "rent_charges": null,
+  "rent_gross": null,
+  "number_of_rooms": "4.5",
+  "livingspace": 91,
+  "surface_property": null,
+  "floor": 0,
+  "attributes": [
+   {
+    "name": "balconygarden"
+   },
+   {
+    "name": "garage"
+   },
+   {
+    "name": "lift"
+   }
+  ],
+  "is_furnished": false,
+  "is_temporary": false,
+  "street": "Riedgrabenweg 2",
+  "zipcode": 8051,
+  "city": "Zürich",
+  "public_address": "Riedgrabenweg 2, 8051 Zürich",
+  "latitude": 47.4046323,
+  "longitude": 8.5585323,
+  "year_built": 2019,
+  "moving_date_type": "agr",
+  "moving_date": null,
+  "published": "2026-12-09T08:10:26.639829+01:00",
+  "reserved": false,
+  "short_title": "4 ½ rooms apartment",
+  "cover_image": {
+   "pk": 52164515,
+   "url_thumb_m": "/thumb/ff/2026/12/0z39il1fgo710iyozokckh0a9e4gvxsh3k7283wauqjzqle74p.jpg?alias=thumb_m&signature=yM4ln2oIW2S7zlpj4mGQ8pkBeLhSJ3iR0SuXtMOGdyA"
+  }
+ }
+]

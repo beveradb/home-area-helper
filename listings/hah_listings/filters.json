@@ -229,7 +229,8 @@
     "boligsiden",
     "boligportal",
     "fotocasa",
-    "immoscout"
+    "immoscout",
+    "flatfox"
    ],
    "tag": "types",
    "complete": true,
@@ -468,7 +469,8 @@
     "boligsiden",
     "boligportal",
     "fotocasa",
-    "immoscout"
+    "immoscout",
+    "flatfox"
    ],
    "field": "m2",
    "complete": true,
@@ -542,7 +544,8 @@
     "boligsiden",
     "boligportal",
     "fotocasa",
-    "immoscout"
+    "immoscout",
+    "flatfox"
    ],
    "field": "m2",
    "complete": true,
@@ -1376,7 +1379,8 @@
     "redfin",
     "sreality",
     "propertypal",
-    "boligportal"
+    "boligportal",
+    "flatfox"
    ],
    "tag": "roomShare",
    "complete": true,
@@ -1663,7 +1667,8 @@
     "daft",
     "propertypal",
     "boligsiden",
-    "fotocasa"
+    "fotocasa",
+    "flatfox"
    ],
    "field": "daysOnMarket",
    "complete": true,
