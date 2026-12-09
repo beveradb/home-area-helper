@@ -100,6 +100,7 @@ def test_address_parts():
     assert ee.parse_short("Uus tn 15") == ("Uus", "15") and ee.parse_short("Uus tn 15-3") == ("Uus", "15")
     assert ee.parse_short("Narva mnt 5") == ("Narva mnt", "5") and ee.parse_short("Side tn 8A") == ("Side", "8a")
     assert ee.parse_short("Lille tn 2/3") == ("Lille", "2/3") and ee.parse_short("Kadaka tee 4-12") == ("Kadaka tee", "4")
+    assert ee.parse_short("Lagle AÜ 9") == ("Lagle aiandusühistu", "9")
     assert ee.parse_short("Mastialuse") is None and ee.parse_short("Tähtvere tänav T27") is None
     assert ee.parse_short("25 Mäeküla-Koeru-Kapu tee L9") is None and ee.parse_short("Rava metskond 146") is None
     assert ee.town_of("Harju maakond, Tallinn, Kesklinna linnaosa, Uus tn 15") == ("Tallinn", "Tallinn")

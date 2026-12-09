@@ -76,7 +76,7 @@ LANGUAGE_GENERIC: dict[str, frozenset[str]] = {
                     "veia voa plazza streda".split()),
     # Estonian: the kind after the name ("Kadaka tee", "Narva mnt", "Sõpruse pst"), as folded; never the
     # word a street is filed under. (OpenStreetMap leaves "tänav" off: "Pikk", not "Pikk tänav".)
-    "et": frozenset("tee mnt maantee pst puiestee tn tanav poik plats valjak allee".split()),
+    "et": frozenset("tee mnt maantee pst puiestee tn tanav poik plats valjak allee aiandusuhistu".split()),
     "cs": frozenset("ulice trida namesti nabrezi".split()),
     "it": frozenset("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita".split()),
     "pt": frozenset("rua avenida praca praceta travessa estrada largo alameda calcada calcadinha beco caminho rotunda azinhaga "

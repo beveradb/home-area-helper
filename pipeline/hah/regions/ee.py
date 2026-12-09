@@ -81,17 +81,17 @@ ADS = Source(
     licence="ADS open data: no licence agreement; name Maa- ja Ruumiamet as the provider",
     attribution="Maa- ja Ruumiamet, Aadressiandmete süsteem (ADS), extract 17 of 2026-11-20",
 )
-# Made by make_addresses() from ADS, on the builder: the doors (a street and a number) in one file,
+# Made by make_addresses() from ADS, on the builder ("-2": allotment societies spelled out, 2026-12-09): the doors (a street and a number) in one file,
 # the other addresses (a farm's name) in another. Columns: NUMBER, STREET, CITY, POSTCODE, LON,
 # LAT, MUNI, UNITS (the building's addresses with its flats: the homes there).
 ADDRESSES = Source(
-    key="ee/ee-addresses.csv",
+    key="ee/ee-addresses-2.csv",
     url=ADS_PAGE,
     licence=ADS.licence,
     attribution=ADS.attribution,
     manual="Made by the build from the ADS extract (hah.regions.ee.make_addresses): run `hah build ee --only geocode`",
 )
-OTHER_ADDRESSES_KEY = "ee/ee-addresses-other.csv"
+OTHER_ADDRESSES_KEY = "ee/ee-addresses-other-2.csv"
 COLUMNS = ["NUMBER", "STREET", "CITY", "POSTCODE", "LON", "LAT", "MUNI", "UNITS"]
 #: held out of the index for the search corpus: a town and a rural municipality near Tallinn
 HOLD_OUT = {"MUNI": frozenset({"VILJANDI LINN", "SAUE VALD"})}
@@ -106,6 +106,8 @@ _SHORT = re.compile(r"^(?P<street>.*?\S)\s+(?P<number>\d{1,4}[A-Za-zÕÄÖÜõä
 _NOT_A_DOOR = re.compile(r"(?:\s[LT]\d+$|\bmetskond\b|\bmetskonna\b|\bkvartal\b)", re.I)
 #: the kinds of street left off as OpenStreetMap does ("tn", tänav); the others stay ("mnt", "pst", "tee")
 _DROP_KIND = re.compile(r"\s+(?:tn|tänav)$")
+#: an allotment society, as OpenStreetMap writes it: "Lagle AÜ" is "Lagle aiandusühistu"
+_SOCIETY = re.compile(r"\s+AÜ$")
 _TOWN_KIND = re.compile(r"\s+(?:linn|alev|alevik|küla|linnaosa)$")
 
 
@@ -118,7 +120,7 @@ def parse_short(short: str) -> tuple[str, str] | None:
     m = _SHORT.match(s)
     if not m:
         return None
-    street = _DROP_KIND.sub("", m.group("street")).strip()
+    street = _SOCIETY.sub(" aiandusühistu", _DROP_KIND.sub("", m.group("street"))).strip()
     if not street or not any(ch.isalpha() for ch in street):
         return None
     return street, m.group("number").lower()

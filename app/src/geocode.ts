@@ -354,6 +354,8 @@ export const LANGUAGES: Record<string, Language> = {
       [/(?<![\p{L}\p{N}])mnt\.(?=[\s,\d]|$)/giu, "mnt"],
       [/(?<![\p{L}\p{N}])puiestee(?=[\s,\d]|$)/giu, "pst"], // "Estonia puiestee 9"
       [/(?<![\p{L}\p{N}])pst\.(?=[\s,\d]|$)/giu, "pst"],
+      // an allotment society's lanes: the register writes "Lagle AÜ 9", OpenStreetMap "Lagle aiandusühistu"
+      [/(?<![\p{L}\p{N}])aü\.?(?=[\s,\d]|$)/giu, "aiandusühistu"],
     ],
   },
   // Switzerland: German, French, Italian and Romansh street names in one country, the number after
