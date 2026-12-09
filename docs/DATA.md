@@ -1708,3 +1708,22 @@ The whole country, clipped to a ring of the country plus 20 km (`[5.47, 46.99, 1
   left out.
 - **Homes:** ImmoScout24 on the site's map (rent and buy, listings `immoscout`), ImmoScout24 links
   that carry the drawn area, and its radius links.
+
+### Outputs (`pipeline/out/de`, built 2026-12-08/09 on `hah cloud`, one step a run)
+
+- Zones 22 MB (10,775 municipalities); roads 1.5 GB (walk 25.0 M nodes / 61.2 M edges, cycle 21.0 M /
+  49.0 M, drive 7.0 M / 15.2 M); geocode 1.5 GB (230,286 place names; 1,938,004 named things;
+  1,319,078 streets; 20.9 M OSM addresses and 19,291,795 register points, 9,486 held out; 10,868
+  postcodes); walkability 80 MB; transit 33 MB (1,780,186 connections on Tuesday 2026-12-15,
+  316,519 stops; `HAH_TRANSIT_DATE` set, see above); basemap 688 MB (context to z7, z8–11, z12).
+- Step times on the builder: zones 26 s, roads 20 min, geocode 2 h 27 min (silent while it runs),
+  basemap under a minute, walkability about 20 min, transit 33 s. Walkability was lost to spot
+  reclaims four times; it ran on demand. Street words as common as "Hauptstraße" (9.2 MB in one
+  shard) are split by town (`find.py`, `TOWN_SPLIT`).
+
+### Search (2026-12-09)
+
+`app/corpus/search/de.jsonl`, 560 cases: 95% first right (addresses typed 94%, in full 92%, with
+the town 91%; towns 98%, villages 99%, postcodes 100%); floors in `thresholds.json` a few points
+under. Named searches (`search.data.test.ts`) include "Hauptstr. 120, 69117 Heidelberg" and
+"Koeln" (umlauts written out are indexed as other names).
