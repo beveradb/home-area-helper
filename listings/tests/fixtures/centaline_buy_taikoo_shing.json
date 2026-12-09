@@ -1,0 +1,347 @@
+{
+ "count": 546,
+ "data": [
+  {
+   "id": "2e67e8f1-d03b-c85b-d3c3-08dee7cfddd4",
+   "refNo": "DAQ339",
+   "postType": "S",
+   "priceInfo": {
+    "price": 12900000
+   },
+   "areaInfo": {
+    "size": 853,
+    "nSize": 760,
+    "nSizeRatio": 0.89097303
+   },
+   "bedroomCount": 3,
+   "isHouse": false,
+   "buildingType": "Apartment",
+   "unitType": "",
+   "bigEstateName": "Taikoo Shing",
+   "estateName": "Kao Shan Terrace",
+   "buildingName": "(T-06)  Tung Shan Mansion",
+   "address": "11 Taikoo Shing Road",
+   "displayText": {
+    "addr": {
+     "line1": "Taikoo Shing・Kao Shan Terrace・(T-06)  Tung Shan Mansion",
+     "line2": "FLAT H・3 Rooms・(1 Suite)",
+     "line5": "Taikoo Shing"
+    },
+    "priceInfo": {
+     "price": "Sell $12.9M"
+    }
+   },
+   "buildingAge": 48,
+   "publishDate": "2026-07-22T17:33:04",
+   "updateDate": "2026-12-09T18:46:19",
+   "detailUrl": "https://hk.centanet.com/findproperty/en/detail/Taikoo-Shing_DAQ339",
+   "picture": {
+    "thumbnailType": "AIDecoTalk",
+    "thumbnailPath": "https://hkvrdata.centanet.com/CNHK-32915_03e4f04a11174a949b047764221ec978/CoverImage/Cover.jpg?x-oss-process=style/1080xauto_f"
+   },
+   "gMap": {
+    "lat": 22.285901,
+    "lng": 114.220437
+   }
+  },
+  {
+   "id": "8dbdaf61-0423-ccbc-3e0c-08df38afec3a",
+   "refNo": "DAU010",
+   "postType": "S",
+   "priceInfo": {
+    "price": 15000000
+   },
+   "areaInfo": {
+    "size": 905,
+    "nSize": 809,
+    "nSizeRatio": 0.8939226
+   },
+   "bedroomCount": 3,
+   "isHouse": false,
+   "buildingType": "Apartment",
+   "unitType": "",
+   "bigEstateName": "Taikoo Shing",
+   "estateName": "Sing Fai Terrace",
+   "buildingName": "(T-53)  Ngan Sing Mansion",
+   "address": "1 Tai Fung Avenue",
+   "displayText": {
+    "addr": {
+     "line1": "Taikoo Shing・Sing Fai Terrace・(T-53)  Ngan Sing Mansion",
+     "line2": "Middle Floor・3 Rooms・(1 Suite)",
+     "line5": "Taikoo Shing"
+    },
+    "priceInfo": {
+     "price": "Sell $15M"
+    }
+   },
+   "buildingAge": 44,
+   "publishDate": "2026-11-02T15:07:14",
+   "updateDate": "2026-12-09T18:46:19",
+   "detailUrl": "https://hk.centanet.com/findproperty/en/detail/Taikoo-Shing_DAU010",
+   "picture": {
+    "thumbnailType": "AIDecoTalk",
+    "thumbnailPath": "https://hkvrdata.centanet.com/CNHK-37147_ef022f2a680b434497acadc2a745be8a/CoverImage/Cover.jpg?x-oss-process=style/1080xauto_f"
+   },
+   "gMap": {
+    "lat": 22.286974999999998,
+    "lng": 114.21871
+   }
+  },
+  {
+   "id": "2f665aef-9df6-c8c8-7f5a-08df273cb75f",
+   "refNo": "DAZ019",
+   "postType": "S",
+   "priceInfo": {
+    "price": 14000000
+   },
+   "areaInfo": {
+    "size": 843,
+    "nSize": 747,
+    "nSizeRatio": 0.886121
+   },
+   "bedroomCount": 3,
+   "isHouse": false,
+   "buildingType": "Apartment",
+   "unitType": "Simplex",
+   "bigEstateName": "Taikoo Shing",
+   "estateName": "KAM DIN TERRACE",
+   "buildingName": "(T-20)  Yen Kung Mansion",
+   "address": "1 Tai Mou Avenue",
+   "displayText": {
+    "addr": {
+     "line1": "Taikoo Shing・KAM DIN TERRACE・(T-20)  Yen Kung Mansion",
+     "line2": "3 Rooms・(1 Suite)",
+     "line5": "Taikoo Shing"
+    },
+    "priceInfo": {
+     "price": "Sell $14M"
+    }
+   },
+   "buildingAge": 47,
+   "publishDate": "2026-10-12T00:03:48",
+   "updateDate": "2026-12-09T18:46:19",
+   "detailUrl": "https://hk.centanet.com/findproperty/en/detail/Taikoo-Shing_DAZ019",
+   "picture": {
+    "thumbnailType": "VirtualTour",
+    "thumbnailPath": "https://hkcdn.centanet.com/imgresize/matterport/SBPGGKBXSDGD_70af16c3-def4-4d91-af61-4329cc167a95.jpg?d=0"
+   },
+   "gMap": {
+    "lat": 22.286768,
+    "lng": 114.21629300000001
+   }
+  },
+  {
+   "id": "3818dde7-9d8e-c05f-fb1a-08df147293d1",
+   "refNo": "DCA004",
+   "postType": "S",
+   "priceInfo": {
+    "price": 8280000
+   },
+   "areaInfo": {
+    "nSize": 583
+   },
+   "bedroomCount": 2,
+   "isHouse": false,
+   "buildingType": "Apartment",
+   "unitType": "",
+   "bigEstateName": "Taikoo Shing",
+   "estateName": "Tsui Woo Terrace",
+   "buildingName": "(T-02)  Poyang Mansion",
+   "address": "6 Taikoo Shing Road",
+   "displayText": {
+    "addr": {
+     "line1": "Taikoo Shing・Tsui Woo Terrace・(T-02)  Poyang Mansion",
+     "line2": "Middle Floor・2 Rooms",
+     "line5": "Taikoo Shing"
+    },
+    "priceInfo": {
+     "price": "Sell $8.28M"
+    }
+   },
+   "buildingAge": 49,
+   "publishDate": "2026-09-17T18:21:12",
+   "updateDate": "2026-12-09T18:46:19",
+   "detailUrl": "https://hk.centanet.com/findproperty/en/detail/Taikoo-Shing_DCA004",
+   "picture": {
+    "thumbnailType": "AIDecoTalk",
+    "thumbnailPath": "https://hkvrdata.centanet.com/CNHK-35494_edf2ebd657894e26a01802808a075dcb/CoverImage/Cover.jpg?x-oss-process=style/1080xauto_f"
+   },
+   "gMap": {
+    "lat": 22.284754,
+    "lng": 114.220855
+   }
+  },
+  {
+   "id": "00d67cc8-d7f0-c05f-dce7-08df2b501d42",
+   "refNo": "DAA355",
+   "postType": "S",
+   "priceInfo": {
+    "price": 10500000
+   },
+   "areaInfo": {
+    "size": 676,
+    "nSize": 572,
+    "nSizeRatio": 0.84615386
+   },
+   "bedroomCount": 2,
+   "isHouse": false,
+   "buildingType": "Apartment",
+   "unitType": "",
+   "bigEstateName": "Taikoo Shing",
+   "estateName": "Kwun Hoi Terrace",
+   "buildingName": "(T-44)  Pak Hoi Mansion",
+   "address": "1 Taikoo Wan Road",
+   "displayText": {
+    "addr": {
+     "line1": "Taikoo Shing・Kwun Hoi Terrace・(T-44)  Pak Hoi Mansion",
+     "line2": "2 Rooms",
+     "line5": "Taikoo Shing"
+    },
+    "priceInfo": {
+     "price": "Sell $10.5M"
+    }
+   },
+   "buildingAge": 41,
+   "publishDate": "2026-10-16T14:39:35",
+   "updateDate": "2026-12-09T18:44:49",
+   "detailUrl": "https://hk.centanet.com/findproperty/en/detail/Taikoo-Shing_DAA355",
+   "picture": {
+    "thumbnailType": "AIDecoTalk",
+    "thumbnailPath": "https://hkvrdata.centanet.com/CNHK-42616_c8e747c0b4fe454aaec9a4b3f22b148e/CoverImage/Cover.jpg?x-oss-process=style/1080xauto_f"
+   },
+   "gMap": {
+    "lat": 22.287021,
+    "lng": 114.220505
+   }
+  },
+  {
+   "id": "e1bb9293-27f5-cc0b-dc48-08df46f3c518",
+   "refNo": "DAS717",
+   "postType": "S",
+   "priceInfo": {
+    "price": 16380000
+   },
+   "areaInfo": {
+    "size": 983,
+    "nSize": 897,
+    "nSizeRatio": 0.9125127
+   },
+   "bedroomCount": 3,
+   "isHouse": false,
+   "buildingType": "Apartment",
+   "unitType": "Simplex",
+   "bigEstateName": "Taikoo Shing",
+   "estateName": "Harbour View Gardens (West)",
+   "buildingName": "(T-34)  Banyan Mansion",
+   "address": "24 Taikoo Wan Road",
+   "displayText": {
+    "addr": {
+     "line1": "Taikoo Shing・Harbour View Gardens (West)・(T-34)  Banyan Mansion",
+     "line2": "Middle Floor・3 Rooms・(1 Suite)",
+     "line5": "Taikoo Shing"
+    },
+    "priceInfo": {
+     "price": "Sell $16.38M"
+    }
+   },
+   "buildingAge": 45,
+   "publishDate": "2026-11-20T18:48:10",
+   "updateDate": "2026-12-09T18:35:47",
+   "detailUrl": "https://hk.centanet.com/findproperty/en/detail/Taikoo-Shing_DAS717",
+   "picture": {
+    "thumbnailType": "AIDecoTalk",
+    "thumbnailPath": "https://hkvrdata.centanet.com/CNHK-29010_5322bb3c09764c08a824895a3e0aac1c/CoverImage/Cover.jpg?x-oss-process=style/1080xauto_f"
+   },
+   "gMap": {
+    "lat": 22.287553,
+    "lng": 114.214429
+   }
+  },
+  {
+   "id": "45b68ef5-964f-c887-515b-08def8fcdc6a",
+   "refNo": "DAM953",
+   "postType": "S",
+   "priceInfo": {
+    "price": 15300000
+   },
+   "areaInfo": {
+    "size": 905,
+    "nSize": 809,
+    "nSizeRatio": 0.8939226
+   },
+   "bedroomCount": 3,
+   "isHouse": false,
+   "buildingType": "Apartment",
+   "unitType": "Simplex",
+   "bigEstateName": "Taikoo Shing",
+   "estateName": "Sing Fai Terrace",
+   "buildingName": "(T-46)  Hang Sing Mansion",
+   "address": "3 Tai Wing Avenue",
+   "displayText": {
+    "addr": {
+     "line1": "Taikoo Shing・Sing Fai Terrace・(T-46)  Hang Sing Mansion",
+     "line2": "Middle Floor・FLAT B・3 Rooms・(1 Suite)",
+     "line5": "Taikoo Shing"
+    },
+    "priceInfo": {
+     "price": "Sell $15.3M"
+    }
+   },
+   "buildingAge": 44,
+   "publishDate": "2026-08-13T13:39:44",
+   "updateDate": "2026-12-09T18:46:19",
+   "detailUrl": "https://hk.centanet.com/findproperty/en/detail/Taikoo-Shing_DAM953",
+   "picture": {
+    "thumbnailType": "AIDecoTalk",
+    "thumbnailPath": "https://hkvrdata.centanet.com/CNHK-44311_e076259bb2f2425d8444fc67f49deeed/CoverImage/Cover.jpg?x-oss-process=style/1080xauto_f"
+   },
+   "gMap": {
+    "lat": 22.286966,
+    "lng": 114.219748
+   }
+  },
+  {
+   "id": "3b1612dd-95fc-c6ea-2d6b-08de7f6079fd",
+   "refNo": "DAG470",
+   "postType": "S",
+   "priceInfo": {
+    "price": 11000000
+   },
+   "areaInfo": {
+    "size": 675,
+    "nSize": 583,
+    "nSizeRatio": 0.8637037
+   },
+   "bedroomCount": 2,
+   "isHouse": false,
+   "buildingType": "Apartment",
+   "unitType": "Simplex",
+   "bigEstateName": "Taikoo Shing",
+   "estateName": "On Shing Terrace",
+   "buildingName": "(T-30)  Hing On Mansion",
+   "address": "5 Tai Yue Avenue",
+   "displayText": {
+    "addr": {
+     "line1": "Taikoo Shing・On Shing Terrace・(T-30)  Hing On Mansion",
+     "line2": "2 Rooms",
+     "line5": "Taikoo Shing"
+    },
+    "priceInfo": {
+     "price": "Sell $11M"
+    }
+   },
+   "buildingAge": 46,
+   "publishDate": "2026-03-11T19:27:59",
+   "updateDate": "2026-12-09T18:46:19",
+   "detailUrl": "https://hk.centanet.com/findproperty/en/detail/Taikoo-Shing_DAG470",
+   "picture": {
+    "thumbnailType": "AIDecoTalk",
+    "thumbnailPath": "https://hkvrdata.centanet.com/CNHK-39299_ef894a946dd54892a92516a7154a6b35/CoverImage/Cover.jpg?x-oss-process=style/1080xauto_f"
+   },
+   "gMap": {
+    "lat": 22.286469999999998,
+    "lng": 114.214031
+   }
+  }
+ ]
+}
