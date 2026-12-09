@@ -89,6 +89,13 @@ describe("rules for a town", () => {
       ["any-covers-bus@X", "cycle-beats-walk@X", "drive-beats-walk@X", "more-time@X"].sort(),
     );
   });
+  test("a small island where the land runs out (Cheung Chau, car-free) isn't held to the bike and car rules", () => {
+    const island = { walk30: 4.7, walk20: 3.4, walk10: 1.3, cycle20: 3.6, drive20: 3.0 };
+    const fs = townFindings(town("Cheung Chau", 19_769, island), []);
+    expect(ids(fs, "FAIL")).toEqual([]);
+    expect(ids(fs, "WARN")).toEqual([]);
+    expect(ids(fs, "PASS")).toContain("land-runs-out@Cheung Chau");
+  });
   test("a car slower than a bike in a city centre at 9 am warns (central London), slower than walking fails", () => {
     const london = { walk30: 12, walk20: 5.7, walk10: 1.4, cycle20: 77.1, drive20: 21.6 };
     expect(ids(townFindings(town("London", 8_900_000, london), []), "WARN")).toEqual(["drive-beats-cycle@London"]);
