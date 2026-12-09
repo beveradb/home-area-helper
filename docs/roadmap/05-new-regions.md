@@ -40,8 +40,9 @@ dimensions) over 13,987 buurten; addresses and postcodes from the BAG (CC0); Dut
 number after the street, compound street names, "1012 LG"). The corpus scores 96% first right.
 No homes yet: Funda and Pararius stopped automated browsers before it could be learnt whether a
 drawn area goes in a link. About 1.1 GB a version raw. Details: `docs/DATA.md` "Netherlands",
-`docs/ACCURACY.md`. Next in Andrew's order: Germany, France, Italy, Spain, Sweden and Norway, by
-how good their open data is.
+`docs/ACCURACY.md`. Next in Andrew's order then: Germany, France, Italy, Spain, Sweden and Norway, by how good
+their open data is (all but Italy shipped by 2026-12-09). **The current queue of countries to
+add is `DATA-SOURCES.md`, "Researched on 2026-12-08, not yet shipped", its "At a glance" table.**
 
 **Countries in a night (2026-12-08).** Andrew asked for as many countries as could be added
 overnight, easiest and best-documented first, while another session added US states. A country

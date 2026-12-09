@@ -3784,6 +3784,16 @@ general limit: 130, the advisory speed, also for `maxspeed=none`); `DE:urban`, `
 
 ## Researched on 2026-12-08, not yet shipped
 
+**The queue of countries to add next is the "At a glance" table below** (kept current: a
+country leaves it when it ships). A new session asked for "more countries" starts there: pick the
+easiest rows first, read the country's report, build with `hah cloud` (`ADDING-A-REGION.md`).
+Shipped since this research: Denmark (2026-12-08, #91); France, Spain and Germany (2026-12-09,
+#98, #97, #105); Canada as one region (2026-12-09, #100). Their notes below are kept as history.
+Two rules changed after the reports were written (Andrew, 2026-12-08): use a published index
+wherever one exists, with a short caution if it counts protected characteristics (so "a check
+only" verdicts on published indices no longer stand); and getting round a portal's block is a
+standing yes, with strict self-imposed limits (so "refused" homes blockers are worth a retry).
+
 The same session researched more countries than it shipped. Two were built and then held back;
 the rest have a research report and nothing else. The full notes are in
 `docs/research/2026-12-08-countries/` (`<cc>.md`; build reports `<cc>-impl.md`): read a country's
@@ -3813,6 +3823,8 @@ added that day. What held it back, and what was done:
 
 #### Canada beyond Ontario (`ca`)
 
+*Shipped (see above); kept as the research record.*
+
 No overall grade in the report. **By province**, as with US states: Quebec next, then British
 Columbia and Alberta, Manitoba, Saskatchewan, a "Maritimes" region, Newfoundland and Labrador;
 the territories last or never. **Measure:** our own index per dissemination area from the 2021
@@ -3828,6 +3840,8 @@ examined) and Ottawa-Gatineau's other half. **Blocker: the complete boundary fil
 Statistics Canada's browser check (one manual download).**
 
 #### Denmark (`dk`)
+
+*Shipped (see above); kept as the research record.*
 
 **Medium.** **Measure:** no published index; our own from Statistics Denmark's parish tables
 (keyless API, CC BY 4.0): unemployment (KMSTA005) and education (KMST007A). Weakness: two
@@ -3845,6 +3859,8 @@ else is ready: it needs the owner to create the account.** (The account and key 
 2026-12-08 and the pipeline side is built: see "Denmark (`dk`)" above.)
 
 #### Germany (`de`)
+
+*Shipped (see above); kept as the research record.*
 
 **Medium-hard.** **Measure: there is no small-area one.** GISD 2023 (Robert Koch-Institut, CC BY
 4.0) is built per municipality and is flat inside cities (all 191 Berlin postcodes share one
@@ -4029,9 +4045,6 @@ read Portal Inmobiliario's and TocToc's map URLs in a browser, and find TocToc's
 
 | Country | Difficulty | Measure | Homes | Blocker |
 |---|---|---|---|---|
-| Canada beyond Ontario | not graded | own index per dissemination area | Redfin.ca (sale), Kijiji (rent, radius) | boundary file needs a manual download |
-| Denmark | medium | own, per parish, two ingredients | Boligsiden API (polygon) and BoligPortal map API, both in the listings service (0.12.0); Boligsiden's polygon link | Datafordeler account and API key |
-| Germany | built 2026-12-08 | GISD per municipality, as published | ImmoScout24 on the map and area links | publish (lead) |
 | Hong Kong | medium | GHESI 2021, 2,252 areas | Centaline box search and link | none (Midland's token is the owner's call) |
 | Italy | medium to hard | own, two domains, sections merged | Subito; Immobiliare link unverified | no income; 500,000 sections to merge |
 | Portugal | medium | own, per parish | Casa Sapo, Imovirtual | none (coarse in Lisbon and Porto) |
@@ -4187,7 +4200,6 @@ the result in an entry above, and change its status.
 | Ireland | addresses, postcodes | Eircode (ECAD), GeoDirectory | **not open**: sold through resellers; GeoNames has only routing keys. The address answer key will be the hard part |
 | France | addresses | **Base Adresse Nationale** (`adresse.data.gouv.fr/donnees-nationales`) | Licence Ouverte 2.0 (etalab-2.0) (page read); CSV and more, daily |
 | France | index | **INSEE Filosofi 200 m grid** (`insee.fr/fr/statistiques/7655475`) | 2019 incomes; cells with fewer than 11 tax households are imputed (`i_est_200`); licence not on the page (INSEE usually uses Licence Ouverte: unverified). Income only |
-| Denmark | addresses | DAR / DAWA | DAR must be free by law; **the free DAWA API is being shut down** in favour of Datafordeler (account needed) (search only) |
 | Norway | addresses | Kartverket Matrikkelen Adresse via Geonorge | CC BY 4.0, CSV/FGDB/GML. **In use since 2026-12-08: see [Norway](#norway-no)** |
 | Belgium | addresses | BeST Address (national merge of the three regions) | BOSA's own page says "Creative Commons 4.0 Attribution" (read 2026-12-08; catalogues had differed, CC BY 4.0 vs CC0). **In use: see [Belgium](#belgium-be)** |
 | EU | postcodes | **Eurostat GISCO postal code points** 2020 and 2024 | **CC BY-SA 4.0** (page read): share-alike may bind what we derive; some codes missing or misplaced |
