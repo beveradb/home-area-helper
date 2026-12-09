@@ -272,6 +272,8 @@ const PORTUGUESE_ABBREVIATIONS: [RegExp, string][] = [
 const PORTUGUESE_FLAT =
   /(?<=\d[a-z]?)(?:\s*,\s*|\s+)(?:(?:\d{1,2}\s?\.?\s?[ºª°]|\d{1,2}(?=\s*(?:esq|dto|dt|fte|frente|direito|esquerdo)\b)|r\s*\/\s*c|rc|cave|sub-?cave|loja)\.?(?:\s*(?:esq(?:uerdo)?|dto|dt|dir(?:eito)?|fte|frente|tras|[a-z](?![\p{L}]))\.?)*)(?=\s*(?:,|$))/giu;
 
+const MONTHS = "janeiro|fevereiro|março|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro";
+const DATED_STREET = new RegExp(`^(\\s*\\p{L}[^,\\d]*\\b\\d{1,2}(?:\\.?\\s?[ºo°])?\\s+(?:de\\s+)?(?:${MONTHS})(?:\\s+de\\s+\\d{4})?)\\s+(\\d{1,4}[a-z]?)(?![\\p{L}\\d])(.*)$`, "iu");
 /**
  * A Portuguese address as the index has it: short forms spelled out ("R.", "Av.", "Dr."), "nº"
  * and "s/n" dropped, the number moved up when a comma divides it from its street ("Rua Augusta,
@@ -285,6 +287,12 @@ export function tidyPortuguese(text: string): string {
     .replace(/(?<![\p{L}\d])s\s*\/\s*n(?![\p{L}\d])\.?/giu, "") // "s/n": sem número
     .replace(/(?<=[\p{L}.])\s*,\s*(\d{1,4}[a-z]?)(?=\s*(?:,|$|\s+\d{1,2}\s?\.?\s?[ºª°]|\s+r\s*\/\s*c\b))/iu, " $1"); // "Rua Augusta, 100"
   t = t.replace(PORTUGUESE_FLAT, "");
+  // a street named after a date ("Rua 5 de Outubro 14", "Avenida 25 Abril 46"): its door number is the
+  // last number, put first so that the date stays the street's ("14 Rua 5 de Outubro")
+  t = t
+    .split(",")
+    .map((part) => part.replace(DATED_STREET, (_m, street: string, n: string, rest: string) => `${n} ${street.trim()}${rest}`))
+    .join(",");
   return t
     .replace(/\s+,/g, ",")
     .replace(/\s*,\s*(?:,\s*)*/g, ", ")
@@ -327,7 +335,11 @@ export const LANGUAGES: Record<string, Language> = {
     tidy: (t) => tidyPortuguese(t),
     placeStart: words("lugar"),
     nameStop: words("o os as do da dos das e"),
-    streetArticles: words("de da do das dos e"),
+    // articles, and titles before a person's name, which the register and OpenStreetMap give or leave out
+    // independently (pipeline/hah/find.py, PT_KEY_DROP)
+    streetArticles: words(
+      "de da do das dos e d dom dona doutor doutora dr dra drive professor professora prof engenheiro eng general gen coronel capitao tenente comandante almirante conselheiro visconde marques duque padre frei infante senhor presidente brigadeiro major",
+    ),
     streetStart: words("rua avenida praca praceta travessa estrada largo alameda calcada calcadinha beco caminho rotunda azinhaga escadinhas escadas ladeira viela rampa urbanizacao bairro impasse vereda quelha das dos"),
   },
 };

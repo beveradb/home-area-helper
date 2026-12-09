@@ -69,8 +69,13 @@ TITLES = {
     "GEN": "General", "SRA": "Senhora", "NSA": "Nossa", "N": "Nossa", "INF": "Infante", "CAP": "Capitão", "FR": "Frei",
     "ALM": "Almirante", "CMDT": "Comandante", "TEN": "Tenente", "COR": "Coronel", "CONS": "Conselheiro",
     "VISC": "Visconde", "MQ": "Marquês", "DQ": "Duque", "PE": "Padre", "SR": "Senhor", "PRES": "Presidente",
-    "MAJ": "Major", "SARG": "Sargento", "CONDE": "Conde", "D": "D.",
+    "MAJ": "Major", "SARG": "Sargento", "CONDE": "Conde", "D": "D.", "BRIG": "Brigadeiro", "CEL": "Coronel",
+    "CMTE": "Comandante", "ENGO": "Engenheiro", "AV": "Avenida",
 }
+#: "S" is São before a man's name and Santa before a woman's ("R S PEDRO", "R S MARIA"): a name ending
+#: in "a" is a woman's, with these exceptions either way
+SANTA_ALSO = frozenset({"CRUZ", "ISABEL", "LUZ", "BEATRIZ", "INÊS", "INES", "MARGARIDA", "IRIA"})
+SAO_ALSO = frozenset({"TOMA", "BENTA"})
 #: words written small inside a name
 SMALL = frozenset({"de", "da", "do", "das", "dos", "e", "a", "o", "as", "os", "em", "na", "no", "nas", "nos", "d'"})
 ROMAN = re.compile(r"^(?=[IVXLC])(X{0,3})(IX|IV|V?I{0,3})$")
@@ -108,7 +113,10 @@ def street_name(street: str) -> str:
     for i, w in enumerate(rest):
         up = w.upper()
         # a title before a name ("DR MÁRIO"), never the last word ("R S" is the street called S)
-        if up in TITLES and i < len(rest) - 1:
+        if up == "S" and i < len(rest) - 1:
+            nxt = rest[i + 1].upper()
+            out.append("Santa" if (nxt.endswith("A") and nxt not in SAO_ALSO) or nxt in SANTA_ALSO else "São")
+        elif up in TITLES and i < len(rest) - 1:
             out.append(TITLES[up])
         else:
             out.append(_word(w, not out))

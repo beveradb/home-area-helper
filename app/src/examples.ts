@@ -28,6 +28,7 @@ import oslo from "./assets/example-no.jpg";
 import dublin from "./assets/example-ie.jpg";
 import belfast from "./assets/example-nir.jpg";
 import madrid from "./assets/example-es.jpg";
+import porto from "./assets/example-pt.jpg";
 import { type AnySearch, DEFAULT_PREFS, newTarget } from "./state/types";
 
 export interface Example {
@@ -252,6 +253,17 @@ export const EXAMPLES: Record<string, Example> = {
     image: madrid,
     search: {
       targets: [newTarget({ id: "example", label: "Universidad Complutense de Madrid", at: [-3.7285, 40.449], modes: { cycle: 20 } })],
+      combine: "all",
+      filters: { deprivation: { overall: 6 }, walkability: 0 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
+  pt: {
+    caption: "Within 30 minutes of Porto's São Bento station by public transport, in the lower half for hardship",
+    image: porto,
+    search: {
+      targets: [newTarget({ id: "example", label: "Porto - São Bento", at: [-8.6107, 41.1456], modes: { transit: 30 } })],
       combine: "all",
       filters: { deprivation: { overall: 6 }, walkability: 0 },
       area: null,

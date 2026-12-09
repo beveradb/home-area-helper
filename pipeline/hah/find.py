@@ -77,21 +77,22 @@ LANGUAGE_GENERIC: dict[str, frozenset[str]] = {
 # "Rua das Flores", "R S PEDRO" "Rua de São Pedro", "AV DR MIGUEL BOMBARDA" "Avenida Doutor Miguel
 # Bombarda". The register's names are spelled out by scripts/make_pt_addresses_csv.py but its
 # articles are gone and some titles stay short: pieces of a street are grouped (``group_streets``)
-# by their words without articles, and with titles in one form, so that OSM's spelling is the one
+# by their words without articles and titles, and with saints in one form, so that OSM's spelling is the one
 # shown wherever OSM has the street.
-PT_KEY_DROP = frozenset("de da do das dos d dom dona e".split())
-PT_KEY_WORDS = {
-    "doutor": "dr", "drive": "dr", "doutora": "dra", "sao": "s", "south": "s", "santo": "sto", "santa": "sta",
-    "professor": "prof", "professora": "prof", "engenheiro": "eng", "general": "gen", "senhora": "sra",
-    "nossa": "n", "nsa": "n", "infante": "inf", "capitao": "cap", "frei": "fr", "almirante": "alm", "comandante": "cmdt",
-    "tenente": "ten", "coronel": "cor", "conselheiro": "cons", "visconde": "visc", "marques": "mq", "duque": "dq",
-    "padre": "pe", "avenue": "avenida", "senhor": "sr", "presidente": "pres",
-}
+#: articles, and the titles before a person's name ("Doutor", "Dr.", "Engenheiro"), which the register
+#: and OpenStreetMap give or leave out independently ("R DR ANTÓNIO JOSÉ DE ALMEIDA" is OSM's "Rua
+#: António José de Almeida"): not part of the key
+PT_KEY_DROP = frozenset(
+    "de da do das dos d dom dona e doutor doutora dr dra drive professor professora prof engenheiro eng general gen "
+    "coronel cor capitao cap tenente ten comandante cmdt almirante alm conselheiro cons visconde visc marques mq duque dq "
+    "padre pe frei fr infante inf senhor sr presidente pres brigadeiro brig major maj".split())
+PT_KEY_WORDS = {"sao": "s", "south": "s", "santo": "sto", "santa": "sta", "senhora": "sra", "nossa": "n", "nsa": "n",
+                "avenue": "avenida"}
 
 
 def street_group_key(street: str, language: str | None = None) -> str:
     """What pieces of one street share: its words with abbreviations spelled out ("Main St" and
-    "Main Street" are one); for Portuguese, without articles and with titles in one form."""
+    "Main Street" are one); for Portuguese, without articles or titles, and with saints in one form."""
     words = street_words(street)
     if language == "pt":
         words = [PT_KEY_WORDS.get(w, w) for w in words if w not in PT_KEY_DROP]

@@ -3782,13 +3782,95 @@ general limit: 130, the advisory speed, also for `maxspeed=none`); `DE:urban`, `
 - Not used: Immowelt (DataDome; no coordinate or polygon parameter found), Kleinanzeigen and
   WG-Gesucht (search by their own place ids only; no coordinate link).
 
+### Portugal (`pt`)
+
+The mainland as one region, clipped to a ring of the country plus 25 km (`[-9.86, 36.66, -5.88,
+42.46]`; `pipeline/hah/regions/pt.py`), built in the cloud (2026-12-09). Research:
+`docs/research/2026-12-08-countries/pt.md`; build report `pt-impl.md`. **Madeira and the Azores are
+left out** (session's decision): a region is one ring, the Azores are 1,400 km out in another time
+zone with no timetables, and Madeira would be a small region of its own (it has two bus feeds); Spain
+left out its Canaries the same way.
+
+**The measure: our own index per parish (freguesia), because no current published one exists.**
+Re-checked on 2026-12-09 under the published-index rule: the only small-area index is EDI-PT, the
+Portuguese European Deprivation Index (Ribeiro et al.; figshare article 7188554, `EDI_2011.xlsx`,
+no licence stated), built from the **2011** census on 18,084 census block groups and published as
+quintiles: fifteen years and a parish reform old, so not shown (as Spain's IP2011). INE publishes
+no index. Ours is made from INE's keyless indicator service (`pindica.jsp`; CC BY 4.0 per INE's
+terms page and each indicator's dados.gov.pt entry): unemployment (`0012328`), share with a degree
+(`0012316`), share who finished lower secondary (`0012315`), overcrowded households over households
+(`0012480` / `0012470`), all Census 2021, and the median gross income declared per taxpayer, 2024
+(`0012749`; published for 787 parishes with 2,000+ taxpayers, the municipality's figure elsewhere).
+Equal weights, ranked among the mainland's 2,874 parishes. Nothing about age, sex, nationality,
+religion or disability goes in. Boundaries: the BGRI 2021 subsections (`BGRI21_CONT.zip`, 247 MB;
+"acesso público sem restrições") dissolved by `DTMNFR21`, which is the indicators' parish code: all
+2,874 joined. **Coarse in the big cities:** Lisbon has 24 parishes and Porto 7 (20,000 to 70,000
+people each); the help text says so. The census's small areas (about 725 people) carry housing
+counts only: not used.
+
+**Addresses: INE's address dataset, 2,314,373 doors** (research said there was no open register:
+there is). INE publishes its building register's addresses as INSPIRE Addresses
+(`inspire.ine.pt/AD/atom/downloadservice.html`, down for maintenance on 2026-12-09), CC BY 4.0
+("Instituto Nacional de Estatística, I.P."), and OpenAddresses serves its copy (`pt/countrywide`,
+dated 2026-02-23) without a login: `v2.openaddresses.io/batch-prod/job/946702/source.geojson.gz`,
+203 MB, 5,911,139 rows (one per dwelling; mainland 5,669,971). Streets are in the postal
+service's short form, in capitals and often without their article ("R FLORES" for Rua das Flores):
+`scripts/make_pt_addresses_csv.py` spells out the kind of street and the common titles and keeps one
+row per door; the index groups a register street with OpenStreetMap's of the same words without
+articles (`find.py`, `street_group_key`), so OSM's spelling is shown where OSM has the street.
+OpenStreetMap numbers 609,353 doors, 15% of INE's (`scripts/pt_osm_address_coverage.py`).
+Held out for the answer key: postcode areas 3000 (central Coimbra, 88% in OSM) and 7100 (Estremoz,
+85%).
+
+**Postcodes:** seven digits "1000-289" before the town; each at the middle of its INE addresses
+(the four-digit area searchable alone). Not used: Eurostat GISCO's 2020 points (198,393, CC BY-SA
+4.0; the register is newer and its own) and GeoNames' (a code at its locality).
+
+**Timetables** (publishers' files first; licences as stated, mostly none):
+| Feed | Source | Connections 07:00–09:00, Tue 2026-12-15 |
+|---|---|---|
+| CP (national rail, Lisbon and Porto suburban) | `publico.cp.pt/gtfs/gtfs.zip` | 2,793 rail |
+| Metro de Lisboa | `metrolisboa.pt/google_transit/googleTransit.zip` (ends 2026-12-31) | 2,339 metro |
+| Metro do Porto | linked from `metrodoporto.pt/pages/337` (the upload's number changes: read from the page) | 2,819 metro |
+| STCP (Porto buses) | Porto's CKAN (`dadosabertos.cm-porto.pt`, CC0; newest upload read from the catalogue) | 26,217 bus (its file ended 2026-11-26: read on Tuesday 2026-11-24) |
+| Carris Metropolitana | `api.carrismetropolitana.pt/gtfs` | 105,385 bus |
+| Fertagus | `fertagus.pt/GTFSTMLzip/Fertagus_GTFS.zip` | 246 rail |
+| Carris (Lisbon), Metro Sul do Tejo, Transtejo, TCB Barreiro, MobiCascais, TUB Braga, the Algarve's Vamus and town networks, AUTNA | the Mobility Database's mirror | 37,180; 1,115 tram; 76 ferry; 2,955; 8,444; 9,903; 4,891 + 6,049; 4 |
+| FlixBus Europe | `gtfs.gis.flix.tech/gtfs_generic_eu.zip` | 47 coach (under 200: not offered) |
+
+Total 210,463 connections, 23,918 stops; no feed at 0. Left out: TML's combined file (mdb-3412,
+the Lisbon agencies again), Transtejo's older entry, three Leiria-area feeds that ended in 2025,
+STCP's inactive catalogue entry. **Built with `HAH_TRANSIT_DATE=2026-12-15`**: Metro de Lisboa,
+Metro do Porto, Carris and TCB end on 2026-12-31, and the step's own choice would have been
+2027-01-12. Rebuild transit in January when their new files are out. Missing: Rede Expressos, the
+north's and centre's regional buses, Porto's suburban buses (UNIR), Coimbra's SMTUC (inactive). Check:
+30 minutes of transit from Rossio reaches 56 km² (walking 3.3), from Porto São Bento 49 km².
+
+**Roads:** Geofabrik's Portugal extract, clipped to the ring; profile `pt`: 50 in town, 90 outside,
+100 on vias reservadas, 120 on motorways; `PT:urban`, `PT:rural`, `PT:motorway` understood. Untuned.
+
+**Homes: Casa Sapo on the map, Imovirtual links.**
+- *On the map* (`listings/hah_listings/adapters/casasapo.py`): Casa Sapo's "Desenhar zona" map
+  search, POSTed as its own script does: `SAVESHAPE` with the cell as WKT returns every advert with a
+  point, then `GETRE` for price, typology, area and photo (at most 3 requests a lookup, 4 s apart,
+  150 lookups a day, 12 h cache, pause after a refusal; a Portuguese proxy as fallback). Central
+  Lisbon box: 680 adverts to rent (345 homes with a point), 1,912 for sale. robots.txt does not
+  cover these paths; content signals `search=yes, ai-input=yes, ai-train=no`; terms page not read.
+  Its ninth request in about 90 s from one IP was answered 429 ("tráfego fora do normal").
+- *A link that carries the drawn area* (`imovirtualUrl`, `engine/src/portals.ts`):
+  `imovirtual.com/pt/resultados/<arrendar|comprar>/<apartamento|moradia>/todo-o-pais?geometry=<encoded
+  polyline, latitude first, closed>`; checked 2026-12-09 ("Desenho no mapa": 980 rentals in a
+  central Lisbon box; a 300-point ring came back whole). robots.txt disallows `/api/query` and
+  `?…map=1`, not `geometry=`.
+- Not used: Idealista.pt (DataDome), Supercasa (Cloudflare challenge), CustoJusto (not inspected).
+
 ## Researched on 2026-12-08, not yet shipped
 
 **The queue of countries to add next is the "At a glance" table below** (kept current: a
 country leaves it when it ships). A new session asked for "more countries" starts there: pick the
 easiest rows first, read the country's report, build with `hah cloud` (`ADDING-A-REGION.md`).
 Shipped since this research: Denmark (2026-12-08, #91); France, Spain and Germany (2026-12-09,
-#98, #97, #105); Canada as one region (2026-12-09, #100). Their notes below are kept as history.
+#98, #97, #105); Canada as one region (2026-12-09, #100); Portugal (2026-12-09). Their notes below are kept as history.
 Two rules changed after the reports were written (Andrew, 2026-12-08): use a published index
 wherever one exists, with a short caution if it counts protected characteristics (so "a check
 only" verdicts on published indices no longer stand); and getting round a portal's block is a
@@ -3910,6 +3992,10 @@ forbids automatic access). Immobiliare's drawn-area link (`vrt=lat,lng;…`) com
 scraper's documentation: not confirmed, needs a check by hand.
 
 #### Portugal (`pt`)
+
+*Shipped (see "Portugal (`pt`)" above); kept as the research record. Two findings changed: INE's
+address dataset is open (2.3 million doors, via OpenAddresses), and Imovirtual takes a drawn area
+in a link (`geometry=`).*
 
 **Medium.** **Measure:** our own index per parish (3,092 freguesias) from INE's keyless
 indicator API (CC BY 4.0): unemployment, education, overcrowding, and income where published
@@ -4047,7 +4133,6 @@ read Portal Inmobiliario's and TocToc's map URLs in a browser, and find TocToc's
 |---|---|---|---|---|
 | Hong Kong | medium | GHESI 2021, 2,252 areas | Centaline box search and link | none (Midland's token is the owner's call) |
 | Italy | medium to hard | own, two domains, sections merged | Subito; Immobiliare link unverified | no income; 500,000 sections to merge |
-| Portugal | medium | own, per parish | Casa Sapo, Imovirtual | none (coarse in Lisbon and Porto) |
 | Switzerland | medium | commune tax income | Flatfox API (box, mostly rent) | commune-level measure |
 | Austria | medium to hard | own, per commune | willhaben pages | commune-level measure; no keyless national GTFS |
 | Estonia | medium | grid employment rate | City24 MCP by place name only | homes; one-ingredient measure |
@@ -4498,3 +4583,4 @@ What each region has today:
 | cz | none found | **Sreality's own search API** by the drawn area's box, for renting and buying (listings 0.10.0; up to two requests of 300 homes a lookup; homes outside the area dropped; 98.6% of homes have a usable point). Bezrealitky and Reality.iDNES take no box and are not used | none found: no Czech portal link carries a drawn area (not tested in a browser) | the fallback if the service fails, with Sreality box links for flats and houses, to rent and for sale (central Brno: 278, 1, 605 and 7 homes, every one in the page inside the box; 2026-12-08) |
 | ca-on | none open to us: CREA's DDF needs a member agent's opt-in and a data agreement (2026-12-08) | **for sale: Redfin.ca** through the Redfin adapter with the region's own site (`redfin_origin`; listings 0.11.0; `market=ontario`, CAD). To rent: not built (Kijiji's search page carries coordinates: a later job). REALTOR.ca, Zolo, Rentals.ca, Zumper and PadMapper refused plain requests; needs Andrew's yes (not yet asked) | none found: no Canadian portal link carries a drawn area (REALTOR.ca could not be read; Redfin drops a drawn shape from its URLs) | the fallback if the service fails, with a **Kijiji** link for renting by point and radius (central Guelph, 3 km: 212 homes, the 40 on the page all within 2.9 km; 2026-12-08). **Renting has no homes on our map** |
 | es | none open to us: Idealista's API needs an approved account | **Fotocasa's own search pages** for the drawn area (`searchArea=<code>`, the ring in Fotocasa's point encoding), to rent and to buy (listings 0.13.0, `adapters/fotocasa.py`): the results are JSON in the page (`__initial_props__`), 30 homes a page, each at its own point; 150 lookups a day, two pages a lookup, 4 s apart, cached 12 h. robots.txt allows the search paths and disallows price, room and sort parameters, so none are sent. Probed 2026-12-08 (10 requests, all 200 but one 404 for a wrong path) | **Fotocasa** (`searchArea`, both channels: `engine/src/portals.ts`) | not needed |
+| pt | none open to us: Idealista's API needs an approved account (not tried) | **Casa Sapo's own map search** (`SAVESHAPE` with the cell as WKT, then `GETRE` for details; listings `casasapo`, 2026-12-09): rent and buy, at most 3 requests a lookup, 4 s apart, 150 lookups a day; a Portuguese proxy as fallback. Imovirtual's list has no coordinates (not built); Idealista.pt and Supercasa refused | **Imovirtual** (`geometry=`, encoded polyline, latitude first; both channels; flats or houses) | not needed |

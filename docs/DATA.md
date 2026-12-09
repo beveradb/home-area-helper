@@ -1770,6 +1770,50 @@ zone, another extract), Ceuta and Melilla are not part of it. Kilometres. Built 
 - **Homes:** Fotocasa on the map, to rent and buy (listings 0.13.0), and Fotocasa links that
   carry the drawn area.
 
+## Portugal (`pt`)
+
+The mainland, clipped to a ring of the country plus 25 km (`[-9.86, 36.66, -5.88, 42.46]`;
+`pipeline/hah/regions/pt.py`). Kilometres. Built on `hah cloud` (one small on-demand builder, about
+20 minutes), 2026-12-09. Madeira and the Azores are not in it. Sources and licences:
+`DATA-SOURCES.md`, "Portugal (`pt`)".
+
+- **Zones:** 2,874 parishes (freguesias, BGRI 2021 subsections dissolved by `DTMNFR21`), five
+  indicators: `overall` ("Economic hardship", the site's own index of income, unemployment, degree,
+  lower secondary and overcrowding, equal weights), `income` (median gross income per taxpayer 2024;
+  the municipality's where INE doesn't publish the parish's), `education`, `employment`, `housing`
+  (overcrowding). Tenths among the mainland's parishes, 10 the least hardship. Lisbon has 24
+  parishes and Porto 7: one value each.
+- **Roads, places, walkability:** Geofabrik `europe/portugal` (430 MB), speed profile `pt` (50 in
+  town, 90 outside, 100 on vias reservadas, 120 on motorways; untuned). Admin levels 6, 7 and 8: the
+  municipality (concelho) is shown after a place name. Language `pt`: the number after the street,
+  "R.", "Av.", "Pç.", "Dr." and the like spelled out, "nº", "s/n" and the floor ("2.º Esq.", "r/c")
+  dropped, and articles a register leaves out ("Rua Flores") not counted as missing.
+- **Addresses:** INE's address dataset via OpenAddresses, made readable by
+  `scripts/make_pt_addresses_csv.py` (`pt/ine-addresses.csv.gz`, 40 MB): 2,314,373 doors on the
+  mainland (2,302,138 in the ring after 12,235 held out: postcode areas 3000, central Coimbra, and
+  7100, Estremoz), and OpenStreetMap's 491,224 numbered addresses. A register street and OSM's of the
+  same words without articles and with titles in one form are one row, under OSM's name.
+- **Postcodes:** 142,812 seven-digit codes ("1000-289", before the town) and their 524 four-digit
+  areas, each at the middle of its register addresses.
+- **Timetables:** 22 feeds (CP, Metro de Lisboa, Metro do Porto, STCP, Carris Metropolitana,
+  Fertagus from their publishers; the rest from the Mobility Database's mirror; FlixBus Europe as
+  coaches): 210,463 connections between 07:00 and 09:00 on Tuesday 2026-12-15
+  (`HAH_TRANSIT_DATE` set: four city feeds end on 2026-12-31), 23,918 stops. Modes: bus, "Train,
+  metro & tram" and any public transport; coaches (47) are under the 200 a mode needs.
+- **Basemap:** cut to Portugal's outline, z0–7 context (8 MB) and z8–13 (151 MB).
+- **Homes:** Casa Sapo on the site's map (rent and buy, listings `casasapo`), and Imovirtual links
+  that carry the drawn area.
+
+### Outputs (`pipeline/out/pt`, built 2026-12-09 on `hah cloud`)
+
+- 625 MB in 18,064 files. Zones 7 MB; roads (walk 3.1 M nodes / 7.4 M edges, cycle 2.8 M / 6.2 M,
+  drive 1.0 M / 2.3 M); geocode (34,599 place names; 187,184 named things; 360,214 streets);
+  walkability 9 MB (149,030 POIs); transit as above.
+- Step times on a small builder: zones 3 min (the BGRI dissolve), roads 7 min, geocode 5 min,
+  basemap 28 s, walkability 2 min, transit 23 s.
+- Check: 30 minutes by any public transport from Lisbon's Rossio reaches 56 km² (walking 3.3, a
+  20-minute cycle 29); from Porto's São Bento 49 km²; Braga (city buses) 40 km².
+
 ## Germany (`de`)
 
 The whole country, clipped to a ring of the country plus 20 km (`[5.47, 46.99, 15.43, 55.35]`;

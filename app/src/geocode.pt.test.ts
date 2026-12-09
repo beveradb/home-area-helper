@@ -28,7 +28,6 @@ describe("tidyPortuguese", () => {
   test("words that are part of a name are left alone", () => {
     expect(tidyPortuguese("Rua Avelino Cunhal 3")).toBe("Rua Avelino Cunhal 3");
     expect(tidyPortuguese("Rua de Santa Catarina 123, Porto")).toBe("Rua de Santa Catarina 123, Porto");
-    expect(tidyPortuguese("Rua 25 de Abril 4")).toBe("Rua 25 de Abril 4");
     expect(tidyPortuguese("Estrela, Lisboa")).toBe("Estrela, Lisboa");
     expect(tidyPortuguese("Rossio")).toBe("Rossio");
   });
@@ -82,5 +81,39 @@ describe("Portuguese addresses", () => {
     const r = await geocoder(files).search("R. Augusta, nº 100, 2.º Esq., 1100-053 Lisboa, Portugal");
     expect(r[0]).toMatchObject({ kind: "address" });
     expect(r[0].at).toEqual([-9.1366, 38.7107]);
+  });
+});
+
+describe("streets named after a date", () => {
+  test("the door number is the last number, put first", () => {
+    expect(tidyPortuguese("Rua 5 de Outubro 14, Estremoz")).toBe("14 Rua 5 de Outubro, Estremoz");
+    expect(tidyPortuguese("Avenida 25 Abril 46, 7100-105 Estremoz")).toBe("46 Avenida 25 Abril, 7100-105 Estremoz");
+    expect(tidyPortuguese("rua 5 de outubro 18 arcos etz")).toBe("18 rua 5 de outubro arcos etz");
+    expect(tidyPortuguese("Rua 1º de Maio 33")).toBe("33 Rua 1º de Maio");
+    expect(tidyPortuguese("Rua 25 de Abril, Lisboa")).toBe("Rua 25 de Abril, Lisboa");
+    expect(tidyPortuguese("Rua 25 de Abril 4")).toBe("4 Rua 25 de Abril");
+  });
+  test("a typed title the street's name lacks is not missing", async () => {
+    const g = geocoder({
+      ...files,
+      "geocode/addr/keys/j.json": { jos: 1 },
+      "geocode/addr/jos.json": [["Rua António José de Almeida", "Coimbra, 3000-044", [["129", -8.42, 40.21]], [], 0]],
+      "geocode/names/co.json": [["Coimbra", "city", -8.42, 40.21, 100000, "", "", 0]],
+    });
+    const r = await g.search("rua doutor antónio josé de almeida 129 coimbra");
+    expect(r[0]?.at).toEqual([-8.42, 40.21]);
+  });
+  test("a dated street's door is found", async () => {
+    const g = geocoder({
+      ...files,
+      "geocode/addr/keys/o.json": { out: 1 },
+      "geocode/addr/out.json": [
+        ["Rua 5 de Outubro", "Estremoz, 7100-500", [["5", -7.59, 38.84], ["14", -7.591, 38.841]], [], 0],
+        ["Rua 5 de Outubro", "Maia, 4470-719", [["14", -8.6, 41.2]], [], 1],
+      ],
+      "geocode/names/es.json": [["Estremoz", "town", -7.59, 38.84, 7000, "", "", 0]],
+    });
+    expect((await g.search("Rua 5 de Outubro 14, Estremoz"))[0]?.at).toEqual([-7.591, 38.841]);
+    expect((await g.search("rua 5 de outubro 14 estremoz"))[0]?.at).toEqual([-7.591, 38.841]);
   });
 });

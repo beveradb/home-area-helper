@@ -184,6 +184,8 @@ def test_street_names_from_the_register():
     assert s("CRC URBANA D LUIS I") == "Circular Urbana D. Luis I"
     assert s("TV D'EL-REI") == "Travessa d'El-Rei"
     assert s("R S") == "Rua S"  # a title is never the last word
+    assert s("R S MARIA") == "Rua Santa Maria" and s("LG S CRUZ") == "Largo Santa Cruz" and s("R S TOMA") == "Rua São Toma"
+    assert s("R BRIG CORREIA CARDOSO") == "Rua Brigadeiro Correia Cardoso"
     assert converter.title_pt("VILA NOVA DE GAIA") == "Vila Nova de Gaia"
     assert [converter.number_of(x) for x in ("20", "1a", "", "SN", " 2 C")] == ["20", "1A", "", "", "2C"]
 
@@ -233,7 +235,8 @@ def test_streets_from_the_register_and_osm_are_one_with_osms_name():
     k = street_group_key
     for a, b in [("Rua Flores", "Rua das Flores"), ("Rua São Pedro", "Rua de São Pedro"),
                  ("Avenida Doutor Miguel Bombarda", "Avenida Dr. Miguel Bombarda"),
-                 ("Rua D. António Castro Meireles", "Rua Dom António Castro Meireles")]:
+                 ("Rua D. António Castro Meireles", "Rua Dom António Castro Meireles"),
+                 ("Rua Doutor António José de Almeida", "Rua António José de Almeida"), ("Rua Santa Maria", "Rua de Santa Maria")]:
         assert k(a, "pt") == k(b, "pt"), (a, b)
     assert k("Rua Flores") != k("Rua das Flores")  # only for Portuguese
     points = [("Rua Flores", "12", "Porto", "4050-262", -8.6125, 41.1430)]

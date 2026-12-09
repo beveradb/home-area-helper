@@ -118,7 +118,10 @@ through the area's portal link.
   **Germany** (`/de`: the Robert Koch Institute's GISD per municipality, as published, one value
   for a whole city; the official house coordinates of fifteen Länder, OpenStreetMap's in Bavaria;
   homes to rent and buy on the site's map from ImmoScout24, and ImmoScout24 links that carry the
-  drawn area). **Canada** (`/ca`, the whole country since 2026-12-09; `/ca/on`, Ontario alone before it, redirects
+  drawn area); **Portugal** (`/pt`: the mainland; the site's own index of income, work, education
+  and overcrowding per parish from INE, coarse in Lisbon and Porto; INE's 2.3 million addresses;
+  homes to rent and buy on the site's map from Casa Sapo, and Imovirtual links that carry the drawn
+  area). **Canada** (`/ca`, the whole country since 2026-12-09; `/ca/on`, Ontario alone before it, redirects
   there), each province ranked within itself: Statistics Canada's
   Canadian Index of Multiple Deprivation 2021 per dissemination area (its four dimensions), with
   income, education and employment from the 2021 census, every address from the
