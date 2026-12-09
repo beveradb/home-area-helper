@@ -138,7 +138,7 @@ def named_rows(rows: tuple[dict, ...] | None = None) -> Iterator[list]:
         if _held(r):
             continue
         if r["ESTATE"]:
-            groups[("Housing estate", r["ESTATE"], r["DISTRICT"])].append((float(r["LON"]), float(r["LAT"])))
+            groups[("Estate", r["ESTATE"], r["DISTRICT"])].append((float(r["LON"]), float(r["LAT"])))
         if r["VILLAGE"]:
             groups[("Village", r["VILLAGE"], r["LOCATION"] or r["DISTRICT"])].append((float(r["LON"]), float(r["LAT"])))
         if r["BUILDING"]:
@@ -146,7 +146,7 @@ def named_rows(rows: tuple[dict, ...] | None = None) -> Iterator[list]:
             yield [title(r["BUILDING"]), "Building", round(float(r["LON"]), 5), round(float(r["LAT"]), 5), BUILDING_RANK, context, ""]
     for (kind, name, _), pts in groups.items():
         lon, lat = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
-        yield [title(name), kind, round(lon, 5), round(lat, 5), ESTATE_RANK if kind == "Housing estate" else VILLAGE_RANK, "", ""]
+        yield [title(name), kind, round(lon, 5), round(lat, 5), ESTATE_RANK if kind == "Estate" else VILLAGE_RANK, "", ""]
 
 
 GTFS_HK = Source(

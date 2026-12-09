@@ -230,7 +230,7 @@ def test_named_rows_estates_buildings_villages():
     named = list(hk.named_rows(rows))
     by = {(r[0], r[1]): r for r in named}
     assert by[("Nam Hoi Mansion", "Building")][5] == "2 Tai Wing Avenue"
-    estate = by[("Taikoo Shing", "Housing estate")]
+    estate = by[("Taikoo Shing", "Estate")]
     assert estate[2:4] == [114.2178, 22.2865] and estate[4] == hk.ESTATE_RANK
     assert ("A Kung Ngam", "Village") in by
     # the held-out area's building would give its street away

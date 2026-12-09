@@ -255,6 +255,17 @@ the Great Britain and Netherlands figures above say nothing about this region.
 Capture TravelTime references through the backend when the month turns (ask Andrew first) and
 record a baseline here before tuning anything.
 
+## Hong Kong (unmeasured)
+
+Built 2026-12-09. **Driving and public transport are unmeasured:** no TravelTime references
+(the key's month is spent). Hong Kong (`hk`) uses the `hk` road profile: 50 wherever unsigned,
+expressways 80 unless signed, `HK:urban` and `HK:rural` 50; no tuning file. Its timetables (the
+community feed and the Transport Department's trams, Tuesday 2027-01-12) are checked only by
+counts and one comparison: from Central station, 30 minutes of public transport against 30 of
+walking (`docs/research/2026-12-08-countries/hk-impl.md`). The MTR's headways in the community
+feed are built from MTR's published frequencies, not a timetable; tram stops between the first and
+last are timed by distance.
+
 ## Place search
 
 Scored against real queries with answers from outside the index (`app/corpus/search/`,

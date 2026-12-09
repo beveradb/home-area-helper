@@ -96,7 +96,8 @@ def templates(m: dict) -> list[tuple[str, str]]:
     if m.get("walkability"):
         out.append(("walkability", m["walkability"]["file"]))
     g = m["geocode"]
-    out += [("postcodes", g["postcodes"]), ("names", g["names"])]
+    # a region with no postcodes at all (Hong Kong: "none") has no postcode files
+    out += [*([("postcodes", g["postcodes"])] if g.get("postcode") != "none" else []), ("names", g["names"])]
     if g.get("near"):
         out.append(("near", g["near"]["path"]))
     for k, v in (g.get("find") or {}).items():
@@ -387,10 +388,11 @@ def check_counts(region_dir: Path, m: dict, region: str, against: str | None, re
 # 3. shards
 
 
-def check_shards(region_dir: Path, report: Report, *, limit: int = MAX_SHARD_BYTES) -> None:
+def check_shards(region_dir: Path, report: Report, *, limit: int = MAX_SHARD_BYTES, postcodes: bool = True) -> None:
+    """``postcodes``: whether the region has any (not Hong Kong): its ``pc`` folder is then empty."""
     for kind in SHARD_KINDS:
         d = region_dir / "geocode" / kind
-        if not d.is_dir():
+        if not d.is_dir() or (kind == "pc" and not postcodes):
             continue
         top = sorted(((p.stat().st_size, p.name) for p in d.glob("*.json")), reverse=True)[:3]
         if not top:
@@ -631,7 +633,7 @@ def run(out_root: Path, region: str, *, against: str | None = PUBLIC_URL, max_dr
     m = check_manifest(region_dir, report)
     if m is not None:
         check_counts(region_dir, m, region, against, report, max_drop=max_drop, max_rise=max_rise, fetch=fetch)
-    check_shards(region_dir, report, limit=max_shard_bytes)
+    check_shards(region_dir, report, limit=max_shard_bytes, postcodes=m is None or m["geocode"].get("postcode") != "none")
     if m is not None:
         check_places(region_dir, m, region, report, known)
         check_neighbours(region_dir, region, report)
