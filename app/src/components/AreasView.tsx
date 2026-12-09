@@ -75,6 +75,7 @@ export function AreasView({ manifest }: { manifest: RegionManifest }) {
   const search = useApp((s) => s.search);
   const setView = useApp((s) => s.setView);
   const shareUrl = useApp((s) => s.shareUrl);
+  const clear = useApp((s) => s.clear);
   const [copied, setCopied] = useState(false);
 
   if (!result && status === "error" && error)
@@ -165,6 +166,10 @@ export function AreasView({ manifest }: { manifest: RegionManifest }) {
         </button>
         <button className="btn" onClick={() => setView("saved")}>
           <Icon name="saved" size={18} /> Save
+        </button>
+        {/* a new search, perhaps somewhere else: back to the first question (Undo puts this one back) */}
+        <button className="btn" onClick={clear}>
+          <Icon name="restart" size={18} /> Start again
         </button>
       </div>
       <p className="hint">Worked out in your browser in {(result.stats.ms / 1000).toFixed(1)} s.</p>

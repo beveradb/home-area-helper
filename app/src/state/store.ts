@@ -148,7 +148,7 @@ export interface AppState {
   check: PointCheck | null;
   checkPoint(at: LngLat, label?: string): Promise<void>;
   run(): Promise<void>;
-  load(search: AnySearch, opts?: { run?: boolean }): Promise<void>;
+  load(search: AnySearch, opts?: { run?: boolean; undoable?: boolean }): Promise<void>;
   save(name: string): void;
   removeSaved(id: string): void;
   shareUrl(): string;
@@ -455,7 +455,27 @@ export const useApp = create<AppState>((set, get) => {
       mutate((s) => ({ ...s, targets: [...s.targets, t] }));
       set({ activeTarget: t.id });
     },
-    removeTarget: (id) => mutate((s) => ({ ...s, targets: s.targets.length > 1 ? s.targets.filter((t) => t.id !== id) : [newTarget()] })),
+    removeTarget: (id) => {
+      const targets = get().search.targets;
+      const at = targets.findIndex((t) => t.id === id);
+      const gone = targets[at];
+      const last = targets.length === 1;
+      mutate((s) => ({ ...s, targets: s.targets.length > 1 ? s.targets.filter((t) => t.id !== id) : [newTarget()] }));
+      // a place that was chosen took some finding: taking it out can be undone, and Undo puts back
+      // only that place, so whatever was changed since stays changed
+      if (gone?.at)
+        set({
+          notice: {
+            text: `Removed ${gone.label || "the place"}.`,
+            undo: () => {
+              const now = get().search.targets;
+              const blank = last && now.length === 1 && !now[0].at;
+              const back = blank ? [gone] : [...now.slice(0, at), gone, ...now.slice(at)];
+              set({ search: { ...get().search, targets: back }, notice: null });
+            },
+          },
+        });
+    },
     setCombine: (combine) => mutate((s) => ({ ...s, combine })),
     setPrefs: (p) => mutate((s) => ({ ...s, prefs: { ...s.prefs, ...p } })),
     setActive: (activeTarget) => set({ activeTarget }),
@@ -515,7 +535,7 @@ export const useApp = create<AppState>((set, get) => {
     async loadExample() {
       const m = get().manifest;
       const ex = m ? exampleFor(m) : undefined;
-      if (ex) await get().load(ex.search, { run: true });
+      if (ex) await get().load(ex.search, { run: true, undoable: true });
     },
     async showExample(regionId) {
       await get().chooseRegion(regionId);
@@ -582,6 +602,8 @@ export const useApp = create<AppState>((set, get) => {
     },
 
     async load(raw, opts = {}) {
+      // what Undo puts back when a saved search or the example replaces one that was answered
+      const prior = opts.undoable && canRun(get().search) ? { search: get().search, wizard: get().wizard, view: get().view, fallbackOk: get().fallbackOk } : null;
       const search = normaliseSearch(raw);
       const geo = get().geocoder;
       const unresolved: string[] = [];
@@ -612,8 +634,15 @@ export const useApp = create<AppState>((set, get) => {
         intro: false,
       });
       markIntroSeen();
+      const undo = prior
+        ? () => {
+            runSeq++;
+            set({ ...prior, activeTarget: prior.search.targets[0]?.id ?? null, result: null, resultFor: null, notice: null }); // it runs again by itself
+          }
+        : undefined;
       if (unresolved.length)
-        set({ notice: { text: `Couldn't find ${unresolved.map((u) => `“${u}”`).join(", ")}. Search for it again or tap the map to place it.` } });
+        set({ notice: { text: `Couldn't find ${unresolved.map((u) => `“${u}”`).join(", ")}. Search for it again or tap the map to place it.`, ...(undo ? { undo } : {}) } });
+      else if (undo) set({ notice: { text: "Your search was replaced.", undo } });
       if (opts.run) await get().run();
     },
 

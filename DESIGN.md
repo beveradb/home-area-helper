@@ -273,7 +273,8 @@ Controls are big, soft and obvious. A control's resting state is a quiet warm fi
 - **Shape:** softly rounded (16 px), at least 48 px tall, 1.1rem side padding, weight 800, no border.
 - **Primary:** Action Indigo with white text. One per card or sheet at most. On steps 2 and 3 it is full width (54 px, t3). Step 2 says "Next"; the last step says what pressing it will show: "Show 14 areas", or "Working it out…" while the answer is in progress. The portal links in the Homes sheet are full-width primaries stacked in one column at every width.
 - **Secondary:** Peach Tint with ink text on a card; white with the hairline ring when it sits straight on the ground.
-- **Quiet:** no fill, Soft Ink text. For Start again and the Done of a modal sheet.
+- **Quiet:** no fill, Soft Ink text. For Start again under Your search and the Done of a modal sheet. On the Areas view, Start again is a secondary beside Copy link and Save.
+- **Text action:** a bold indigo word or two inside a sentence, 44 px tall (`.link`), such as "Look somewhere else" on step 1.
 - **Icon button:** a 44 px circle, Soft Ink icon, Peach Tint disc on hover. Always has an accessible name.
 - **Hover / Press / Disabled:** primary darkens to Indigo Pressed; every button shrinks to 98% while pressed (0.12 s ease-out); disabled is a flat `#efe6de` with `#7b7382` text, and a line of help says what is missing.
 
@@ -294,6 +295,15 @@ The search, restated above the map on the Areas view as a single scrolling row: 
 - **Example card:** a capture of the app's own phone map, cropped to 16:7 with `object-fit: cover`, over an indigo "See an example first" line; the whole card is one button.
 - **Why not here?:** an `edit` sheet (no scrim, the map stays usable) with a place search at the top, the spot's name in t3/800, a one-line verdict, then one row per part of the search: missed first (a warn-coloured ✕ in a peach disc, the text in 700), then met (an ink ✓ in a tint disc), then plain facts the search didn't ask about in Soft Ink. The spot on the map is an ink ring with a white halo: it reports, so it is ink, not indigo.
 - **Notice:** a solid ink bar with white text, a white Undo button and a white close icon. Appears for anything that can be undone.
+
+### Changing your mind
+Every choice can be taken back from where the person is, and anything that throws work away offers Undo in the notice:
+- **Start again** clears the search and returns to step 1: under Your search (Search tab) and under the answer (Areas view, beside Copy link and Save, whether or not anything matched).
+- **Another region:** the region pill in the header on every screen; step 1 also says "Looking in Canada." with "Look somewhere else" when the region was decided without asking (on phones the pill shows only the flag).
+- **The questions:** the back arrow returns to the question before; Escape or Close leaves any sheet.
+- **Neighbourhood:** "Set all back to Any" appears once any criterion is set, with Undo.
+- **Places:** removing a chosen place says "Removed Station." with Undo; "+ Area" closed without a place leaves no limit behind.
+- **Saved searches and the example** replace an answered search with "Your search was replaced." and Undo.
 
 ### Inputs / Fields
 - **Style:** white, 2 px Field Grey border, 14 px radius, 48 px tall. The label sits above in t3/700; a hint in t1 below.
