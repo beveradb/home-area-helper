@@ -267,6 +267,17 @@ on foot). Coimbra has train only (its city buses' feed is inactive), and 30 minu
 Coimbra-B by train reached no further than walking in this check (16 CP hops arrive there between
 07:00 and 09:00; why none counts was not investigated: look before measuring).
 
+## Hong Kong (unmeasured)
+
+Built 2026-12-09. **Driving and public transport are unmeasured:** no TravelTime references
+(the key's month is spent). Hong Kong (`hk`) uses the `hk` road profile: 50 wherever unsigned,
+expressways 80 unless signed, `HK:urban` and `HK:rural` 50; no tuning file. Its timetables (the
+community feed and the Transport Department's trams, Tuesday 2027-01-12) are checked only by
+counts and one comparison: from Central station, 30 minutes of public transport against 30 of
+walking (`docs/research/2026-12-08-countries/hk-impl.md`). The MTR's headways in the community
+feed are built from MTR's published frequencies, not a timetable; tram stops between the first and
+last are timed by distance.
+
 ## Place search
 
 Scored against real queries with answers from outside the index (`app/corpus/search/`,

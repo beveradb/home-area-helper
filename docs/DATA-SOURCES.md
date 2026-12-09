@@ -59,6 +59,7 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 | [Scottish IMD 2020v2](#scottish-index-of-multiple-deprivation-2020v2) | gb (Scotland) | deprivation index and 7 domains | in use | OGL v3; yes |
 | [ONS LSOA 2021 boundaries](#ons-lsoa-2021-boundaries) | gb (England, Wales) | zone shapes | in use | OGL v3; yes |
 | [Scottish data zones 2011](#scottish-data-zone-boundaries-2011) | gb (Scotland) | zone shapes | in use | OGL v3; yes |
+| [GeoNames `cities15000`](#geonames-cities15000) | every region | targets for `hah plausible` (each region's biggest towns) | in use (2026-12-09; test only, nothing published) | CC BY 4.0; a snapshot is kept in the repo |
 | [OS Code-Point Open](#os-code-point-open) | gb | postcode search; answer key for postcodes and for locating Land Registry addresses | in use | OS OpenData (OGL v3); yes, with three attribution lines |
 | [Census ACS 5-year summary files](#census-acs-5-year-summary-files) | us-sc, us-nc, us-tx, us-ny, us-ca | our "Economic hardship" index | in use | US government work, public domain; yes |
 | [Census cartographic boundaries (block groups)](#census-cartographic-boundary-files) | us-sc, us-nc, us-tx, us-ny, us-ca | zone shapes | in use | public domain; yes |
@@ -1036,6 +1037,26 @@ Census TIGER are in the index, so neither may grade search.
   the place's radius (at least 2 km); "(part)" and hyphenated twin places are skipped; CDPs are a
   statistical convenience and some carry names nobody uses.
 - **Status:** answer key since 2026-12-04. Never put it in the index without replacing it here.
+
+### GeoNames `cities15000`
+
+- **What:** every populated place in the world of 15,000 or more people, with its point,
+  population, country and first-level area (a US state's postal code; `NIR` for Northern Ireland).
+- **File:** `https://download.geonames.org/export/dump/cities15000.zip` (3.4 MB, tab-separated).
+  CC BY 4.0 (the export's readme.txt, checked on 2026-12-09).
+- **Used for:** the targets of `hah plausible` (`docs/TESTING.md`, "Plausibility"). A region's
+  biggest towns are searched from with the real engine, and the answers are compared. It is a
+  list kept apart from every build, so a region can't pass by leaving its towns out.
+- **Snapshot:** `engine/plausible/towns.json`, 31,766 towns as `[name, lon, lat, population,
+  country, admin1]`. It skips districts of a city (`PPLX`) and historical places. Made by
+  `pipeline/scripts/make_plausible_towns.py`. It's in the repo so CI calls nothing but
+  data.homearea.info.
+- **Limits:**
+  - Some points sit on a park or a hill (Montréal: Mount Royal). For transit, the search starts
+    from the busiest 500 m of stops within 3 km.
+  - Boroughs carry their own population (Brooklyn), so a town within 15 km of a bigger one is
+    skipped.
+- **Status:** test only since 2026-12-09. Nothing from it is published.
 
 ### OS Open Names
 
@@ -3866,13 +3887,90 @@ north's and centre's regional buses, Porto's suburban buses (UNIR), Coimbra's SM
   `?…map=1`, not `geometry=`.
 - Not used: Idealista.pt (DataDome), Supercasa (Cloudflare challenge), CustoJusto (not inspected).
 
+### Hong Kong (`hk`)
+
+The whole territory as one region, clipped to a ring of Hong Kong plus about 3 km (`[113.78,
+22.12, 114.47, 22.61]`; `pipeline/hah/regions/hk.py`), built in the cloud (2026-12-09). Research:
+`docs/research/2026-12-08-countries/hk.md`; the build: `hk-impl.md` beside it.
+
+**The measure: GHESI 2021, as published (Andrew, 2026-12-08: use a public index where one
+exists).** The Health Bureau's General Household Economic Status Index, built with C&SD and the
+Rating and Valuation Department from 2021 census households (method: BMC Public Health 2024,
+doi:10.1186/s12889-024-21067-7, CC BY-NC-ND 4.0). Workbook per Small Subunit Group, public ArcGIS
+item `cf9b4d7fbb3c4aca930095105b9f9720` (sheet `SSUG`, 2,252 areas). **Licence: none stated**
+(`licenseInfo` null on the item; the dashboard has a disclaimer only; the paper says the area
+figures "are available for online public access"): used under the standing decision, credited to
+the Health Bureau. Ingredients: income per household member, live-in workers, owned outright,
+housing type, subdivided units, saleable area per member, rateable value per foot: no protected
+characteristic, so no caution. Each area's figure is the mean of its households' territory-wide
+deciles (1 the most well-off): ranked into tenths here and turned round (10 the most well-off).
+72 areas are merged SSUGs (`…(A)`, named "[113/24] & [113/25]"): dissolved from their parts,
+found by name in C&SD's boundaries (all 72). 14 of C&SD's 2,342 SSUGs have no GHESI figure. Zones
+are named after the nearest OpenStreetMap neighbourhood, suburb, town or village within 2 km.
+**Boundaries:** C&SD's 2021 SSUGs on CSDI (`censtatd_rcd_1635933365202_19171`, GeoJSON in WGS84),
+data.gov.hk terms (free, commercial use allowed, attribution). **Not used:** C&SD's census tables
+per Large Subunit Group (income, education, housing), which could make an own index: the published
+one comes first.
+
+**Addresses: the Address Lookup Service's bulk file** (Digital Policy Office,
+`www.als.gov.hk/data/ALS-GeoJSON.zip`, monthly; data.gov.hk terms). 18 district files, 182,274
+buildings (the public rental flats' 3D file is not read). Read straight from the zip
+(`AddressPoints(schema="rows")`): number and street, else number and village (more than half are
+village houses); the town is the first part of its location name where it has one ("Shap Pat
+Heung, Yuen Long" is Shap Pat Heung). Its **housing estates, named buildings and villages** go into
+search as named things (`Country.named`): people give an estate where others give a postcode.
+Held out for the answer key: Tseung Kwan O and Tsing Yi (by location name; OpenStreetMap has 76%
+and 71% of their numbers within 50 m, so the corpus measures search rather than OSM). Chinese
+names are in the file but not indexed: search folds text to ASCII, and a Chinese index needs its
+own key scheme (not cheap; left for later).
+
+**No postcodes:** Hong Kong has none (Hongkong Post). `postcode` is unset (`none` in the manifest).
+
+**Names:** OSM writes "黃竹坑道 Wong Chuk Hang Road" in one `name` tag, with `name:en` and
+`name:zh` beside it. The extract is rewritten once with English names (`hah/osm_names.py`:
+`<key>:en`, else the Latin part) for every step; `addr:city` holding the whole territory ("Hong
+Kong", "九龍") is dropped. A street or a name is written with its suburb or new town
+(`context_kinds`), not "Hong Kong".
+
+**Timetables:** the **Hong Kong Community GTFS** (Just Use Wheels; `files.mobilitydatabase.org/mdb-2933`,
+filed under `CN` in the Mobility Database; rebuilt daily; data ODbL, code MIT): MTR (ten lines),
+Light Rail, KMB, Citybus, about half the green minibuses, New Lantao Bus, MTR Bus, ferries; every
+stop timed (MTR headways are the project's, built from MTR's published frequencies, not an MTR
+timetable). Plus **trams and the Peak Tram from the Transport Department's feed**
+(`static.data.gov.hk/td/pt-headway-en/gtfs.zip`, data.gov.hk terms), which the community feed
+lacks: TD times only each trip's first and last stop, so the stops between are timed by distance
+along the line (`td_trams` in `hk.py`). Not covered: red minibuses (no timetable anywhere), the
+other half of the green minibuses, residents' buses, cross-boundary coaches.
+
+**Roads:** Geofabrik's `asia/china/hong-kong` extract (38 MB; a strip of Shenzhen with it); profile
+`hk`: 50 wherever unsigned, expressways 80 unless signed (70 to 110 are), `HK:urban` and
+`HK:rural` 50. Untuned.
+
+**Homes: Centaline on the map.**
+- *On the map* (`listings/hah_listings/adapters/centaline.py`): Centaline's map search
+  (`POST hk.centanet.com/mapproject/api/Post/Search`, no key, no cookie; `lang: en` for English
+  names and pages) takes the four corners of a view and keeps to their **box**, so the cell's box
+  is sent and the homes are clipped to the drawn area. Rent and sale, 100 a page, two pages a
+  lookup, 4 s apart, 150 lookups a day, 12 h cache; a Hong Kong proxy as fallback. Probed
+  2026-12-09 (8 requests, all 200): a box over Taikoo Shing, 97 to rent and 546 for sale; through
+  the adapter, Quarry Bay and Taikoo Shing gave 200 of each, every one inside. Prices in HK$
+  (rents a month), saleable area in square feet, the building's point. One agency's stock.
+  **Terms:** not found; robots.txt disallows `/centanetapi/api/` (another path) and asks a crawl
+  delay of 1 s.
+- *A link that carries the area:* **none.** Centaline's list page takes only a hash
+  (`?q=…`) that its API makes from a search (`/api/Post/CalculateHash`); its map script reads no
+  coordinates from the URL (2026-12-09). Midland's list page reads none either, and its API needs
+  the guest token in its page (401 without; left alone, as the research advised). 28Hse searches
+  by its own district ids; Squarefoot, Spacious and House730 refused plain requests (research).
+  No radius or box link either.
+
 ## Researched on 2026-12-08, not yet shipped
 
 **The queue of countries to add next is the "At a glance" table below** (kept current: a
 country leaves it when it ships). A new session asked for "more countries" starts there: pick the
 easiest rows first, read the country's report, build with `hah cloud` (`ADDING-A-REGION.md`).
 Shipped since this research: Denmark (2026-12-08, #91); France, Spain and Germany (2026-12-09,
-#98, #97, #105); Canada as one region (2026-12-09, #100); Portugal (2026-12-09). Their notes below are kept as history.
+#98, #97, #105); Canada as one region (2026-12-09, #100); Portugal and Hong Kong (2026-12-09). Their notes below are kept as history.
 Two rules changed after the reports were written (Andrew, 2026-12-08): use a published index
 wherever one exists, with a short caution if it counts protected characteristics (so "a check
 only" verdicts on published indices no longer stand); and getting round a portal's block is a
@@ -3963,6 +4061,8 @@ decoded from a public sample) needs one check in a real browser** before it ship
 on the map and in links).
 
 #### Hong Kong (`hk`)
+
+*Shipped (see above); kept as the research record.*
 
 **Medium.** **Measure:** the Health Bureau's General Household Economic Status Index 2021:
 2,252 small subunit groups (median 1,293 people), no protected ingredient. Weakness: no licence
@@ -4133,7 +4233,6 @@ read Portal Inmobiliario's and TocToc's map URLs in a browser, and find TocToc's
 
 | Country | Difficulty | Measure | Homes | Blocker |
 |---|---|---|---|---|
-| Hong Kong | medium | GHESI 2021, 2,252 areas | Centaline box search and link | none (Midland's token is the owner's call) |
 | Italy | medium to hard | own, two domains, sections merged | Subito; Immobiliare link unverified | no income; 500,000 sections to merge |
 | Switzerland | medium | commune tax income | Flatfox API (box, mostly rent) | commune-level measure |
 | Austria | medium to hard | own, per commune | willhaben pages | commune-level measure; no keyless national GTFS |
@@ -4586,3 +4685,4 @@ What each region has today:
 | ca-on | none open to us: CREA's DDF needs a member agent's opt-in and a data agreement (2026-12-08) | **for sale: Redfin.ca** through the Redfin adapter with the region's own site (`redfin_origin`; listings 0.11.0; `market=ontario`, CAD). To rent: not built (Kijiji's search page carries coordinates: a later job). REALTOR.ca, Zolo, Rentals.ca, Zumper and PadMapper refused plain requests; needs Andrew's yes (not yet asked) | none found: no Canadian portal link carries a drawn area (REALTOR.ca could not be read; Redfin drops a drawn shape from its URLs) | the fallback if the service fails, with a **Kijiji** link for renting by point and radius (central Guelph, 3 km: 212 homes, the 40 on the page all within 2.9 km; 2026-12-08). **Renting has no homes on our map** |
 | es | none open to us: Idealista's API needs an approved account | **Fotocasa's own search pages** for the drawn area (`searchArea=<code>`, the ring in Fotocasa's point encoding), to rent and to buy (listings 0.13.0, `adapters/fotocasa.py`): the results are JSON in the page (`__initial_props__`), 30 homes a page, each at its own point; 150 lookups a day, two pages a lookup, 4 s apart, cached 12 h. robots.txt allows the search paths and disallows price, room and sort parameters, so none are sent. Probed 2026-12-08 (10 requests, all 200 but one 404 for a wrong path) | **Fotocasa** (`searchArea`, both channels: `engine/src/portals.ts`) | not needed |
 | pt | none open to us: Idealista's API needs an approved account (not tried) | **Casa Sapo's own map search** (`SAVESHAPE` with the cell as WKT, then `GETRE` for details; listings `casasapo`, 2026-12-09): rent and buy, at most 3 requests a lookup, 4 s apart, 150 lookups a day; a Portuguese proxy as fallback. Imovirtual's list has no coordinates (not built); Idealista.pt and Supercasa refused | **Imovirtual** (`geometry=`, encoded polyline, latitude first; both channels; flats or houses) | not needed |
+| hk | none found | **Centaline's map search** by the cell's box, clipped to the area, to rent and for sale (`adapters/centaline.py`, 2026-12-09; 150 lookups a day, two pages of 100, 4 s apart); Midland's API needs its page's guest token (left alone); Squarefoot, Spacious and House730 refused | none: Centaline's list link is a hash its API makes, and no Hong Kong portal reads coordinates from a URL (2026-12-09) | the fallback if the service fails, with no links |

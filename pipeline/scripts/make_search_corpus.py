@@ -705,8 +705,9 @@ def held_out_addresses(region: str, rng: random.Random, n: int = 300) -> list[di
     if ap is None or not ap.hold_out:
         return []
     held = lambda r: ap_mod._held(r, ap.hold_out)  # noqa: E731
-    if ap.schema == "csv":
-        points, _ = ap_mod.parse_csv_rows((r for r in ap_mod.csv_rows(ap) if held(r)), replace(ap, hold_out={}), country.bbox)
+    if ap.schema in ("csv", "rows"):
+        rows = ap_mod.csv_rows(ap) if ap.schema == "csv" else ap.rows()
+        points, _ = ap_mod.parse_csv_rows((r for r in rows if held(r)), replace(ap, hold_out={}), country.bbox)
     else:
         with open(ap_mod.cache_dir() / ap.source.key, encoding="utf-8", newline="") as f:
             rows = ({k.upper(): v for k, v in r.items()} for r in csv.DictReader(f))
@@ -741,6 +742,8 @@ COUNTRIES = {
     "dk": lambda: country_cases("dk", "DK", bbox=[7.9, 54.5, 15.3, 57.8]),
     "de": lambda: country_cases("de", "DE", bbox=[5.8, 47.2, 15.1, 55.1]),
     "fr": lambda: country_cases("fr", "FR", bbox=[-5.5, 41.11, 9.88, 51.34]),
+    # no postcodes; GeoNames has about 90 places in Hong Kong of 500 people or more
+    "hk": lambda: country_cases("hk", "HK", bbox=[113.8, 22.1, 114.5, 22.6], places=120),
     "isl": lambda: country_cases("isl", "IS"),
     "lu": lambda: country_cases("lu", "LU", places=120),
     "es": lambda: country_cases("es", "ES", bbox=[-9.77, 35.91, 4.77, 44.17]),

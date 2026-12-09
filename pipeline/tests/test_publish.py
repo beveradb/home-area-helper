@@ -46,7 +46,10 @@ import types
 
 import pytest
 
+from hah import plausible
 from hah import publish as pub
+
+REAL_PLAUSIBLE_BUILD = plausible.plausible_build
 
 
 class FakeR2:
@@ -57,6 +60,7 @@ class FakeR2:
         self.fail_cat = fail_cat
         self.copies = []
         self.before_put = None  # a callable run just before a put lands: another publisher
+        self.plausible = []  # (region, accepted) per `hah plausible` run
 
     # regions.json goes through R2's S3 API (conditional writes), the rest through rclone
     @staticmethod
@@ -128,6 +132,7 @@ def r2(monkeypatch):
     monkeypatch.setattr(pub, "purge", lambda urls: None)
     monkeypatch.setattr(pub, "validate", lambda url, m: None)
     monkeypatch.setattr(pub, "validate_build", lambda out, region: None)  # tests/test_validate.py
+    monkeypatch.setattr(plausible, "plausible_build", lambda out, region, accept=None: fake.plausible.append((region, accept)))
     monkeypatch.setattr(pub, "start_live_checks", lambda reason: None)
     return fake
 
@@ -296,3 +301,19 @@ def test_retire_takes_a_region_out_and_keeps_its_files(r2):
     assert "ca-on/b/manifest.json" in r2.objects  # a tab opened before keeps working
     with pytest.raises(SystemExit, match="not in regions.json"):
         pub.retire("ca-on")
+
+
+
+def test_publish_runs_plausible_with_the_warnings_accepted(r2, tmp_path):
+    pub.publish(_built(tmp_path), "gb", "2026-12-09", prune=False, accept=["measure-varies=GISD is one value per municipality"])
+    assert r2.plausible == [("gb", ["measure-varies=GISD is one value per municipality"])]
+    pub.publish(_built(tmp_path / "b"), "gb", "2026-12-10", prune=False, skip_plausible=True)
+    assert len(r2.plausible) == 1
+
+
+def test_a_build_that_isnt_plausible_is_not_published(r2, tmp_path, monkeypatch):
+    monkeypatch.setattr(plausible, "plausible_build", REAL_PLAUSIBLE_BUILD)
+    monkeypatch.setattr(plausible, "plausible", lambda out, region, accept=None: 1)
+    with pytest.raises(SystemExit, match="not published"):
+        pub.publish(_built(tmp_path), "gb", "2026-12-09", prune=False)
+    assert not r2.copies  # nothing uploaded

@@ -107,7 +107,7 @@ def test_build_geocode_postcodes_from_every_address_but_holds_out_two_municipali
     asked = []
     every = [("Damrak", "1", "Amsterdam", "1012LG", -0.245, 52.57), ("Brink", "3", "Deventer", "7411BR", -0.24, 52.571)]
 
-    def fake_read(ap, bbox):
+    def fake_read(ap, bbox, tally=None):
         asked.append(ap.hold_out)
         return (every, 0) if not ap.hold_out else (every[:1], 1)
 

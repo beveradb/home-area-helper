@@ -162,7 +162,7 @@ def test_build_geocode_keeps_to_the_area(cache, tmp_path, monkeypatch):
     monkeypatch.setattr(tiger, "read_ranges", lambda bbox, within=None: seen.append((bbox, within is not None)) or [])
     asked = []
     monkeypatch.setattr(address_points, "read_points",
-                        lambda ap, bbox: asked.append((ap, bbox)) or ([("Congress Avenue", "100", "Austin", "78701", -0.245, 52.57)], 5))
+                        lambda ap, bbox, tally=None: asked.append((ap, bbox)) or ([("Congress Avenue", "100", "Austin", "78701", -0.245, 52.57)], 5))
     meta = us_tx.build_geocode(tmp_path)
     assert seen == [(BBOX, True)] and asked == [(us_tx.ADDRESS_POINTS, BBOX)]
     assert meta["postcodes"] == 2 and meta["addressPoints"] == 1 and meta["addressPointsHeldOut"] == 5

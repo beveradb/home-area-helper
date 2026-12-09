@@ -151,6 +151,13 @@ class Settings:
     casasapo_max_batches: int = 2
     pace_casasapo_s: float = 4.0
     transports_casasapo: tuple[str, ...] = ("direct", "proxyempire")
+    # Centaline (Hong Kong, 2026-12-09): its map's search, the cell's box (clipped to the ring here), up to
+    # centaline_page_size homes a page; a busier cell is asked for a second page. The same strict limits
+    budget_centaline: int = 150
+    centaline_page_size: int = 100
+    centaline_max_pages: int = 2
+    pace_centaline_s: float = 4.0
+    transports_centaline: tuple[str, ...] = ("direct", "proxyempire")
     # How a scraped source's pages are fetched, in order (transport.py): direct, proxyempire, firecrawl.
     # A transport without its secret is left out. A refusal rests that transport (breaker steps) and the next is tried.
     transports_funda: tuple[str, ...] = ("direct", "proxyempire", "firecrawl")
@@ -450,6 +457,16 @@ REGIONS: dict[str, RegionConfig] = {
         adapters=["casasapo"],
         redfin_market=None,
         currency="EUR",
+    ),
+    # Hong Kong (the bounds of the ring its data is clipped to: pipeline/hah/regions/hk.py). Centaline, to
+    # rent and for sale: the cell's box, clipped to the ring; each home at its building; prices in Hong Kong
+    # dollars, rents a month; sizes saleable square feet (adapters/centaline.py).
+    "hk": RegionConfig(
+        id="hk",
+        bbox=(113.78, 22.12, 114.47, 22.61),
+        adapters=["centaline"],
+        redfin_market=None,
+        currency="HKD",
     ),
 }
 

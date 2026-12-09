@@ -536,5 +536,15 @@
   {"index": "pc", "code": "H2X"},
   {"index": "pc", "code": "V6B"},
   {"index": "find", "name": "CN Tower"}
+ ],
+ "hk": [
+  {"index": "names", "name": "Hong Kong", "kind": "city"},
+  {"index": "names", "name": "Sha Tin", "kind": "town"},
+  {"index": "names", "name": "Mui Wo", "kind": "town"},
+  {"index": "names", "name": "Mong Kok", "kind": "suburb"},
+  {"index": "names", "name": "The Chinese University of Hong Kong", "kind": "university"},
+  {"index": "find", "name": "Taikoo Shing"},
+  {"index": "find", "name": "Mei Foo Sun Chuen"},
+  {"index": "addr", "name": "King's Road", "town": "North Point"}
  ]
 }

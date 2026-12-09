@@ -37,6 +37,7 @@ export const REGIONS: Record<string, { path: string; blurb: string; home?: [numb
   pt: { path: "/pt", blurb: "The mainland" },
   fi: { path: "/fi", blurb: "The mainland and Åland" },
   fr: { path: "/fr", blurb: "Mainland France and Corsica" },
+  hk: { path: "/hk", blurb: "Hong Kong Island, Kowloon and the New Territories" },
   ie: { path: "/ie", blurb: "All 26 counties" },
   isl: { path: "/is", blurb: "The whole island" },
   lu: { path: "/lu", blurb: "All 100 communes" },

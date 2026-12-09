@@ -6,7 +6,6 @@ import { geocoderFor, type Geocoder } from "../geocode";
 import { DATA_URL, DEFAULT_REGION } from "../config";
 import { decideRegion, loadIndex, startLevel, loadManifest, pathFor, type RegionEntry, regionFromPath, rememberedRegion, rememberRegion, rememberRegionIfUnset } from "../data/region";
 import { engineWorker } from "../worker/client";
-import { introSeen, markIntroSeen } from "../intro";
 import { parseLegacyHash } from "./legacy";
 import { deleteSaved, loadSaved, type SavedSearch, saveSearch } from "./saved";
 import { type AnySearch, type AreaDraft, DEFAULT_PREFS, MILE_M, newTarget, noFilters, normaliseSearch, type SearchState, type TargetDraft } from "./types";
@@ -38,14 +37,19 @@ export interface PointCheck {
   error?: string;
 }
 /**
- * Explanatory map layers. Ruled-out areas and reach are off unless asked for ("Why these
- * areas?"); the outline of where you chose to look is on, because it is the edge of the answer.
+ * Explanatory map layers, drawn only while "Why these areas?" is open: what was ruled out, how
+ * far each way of travelling reaches, and the edge of where you chose to look. Opening the sheet
+ * turns them all on; closing it leaves the answer (and the edge of the search, which is the edge
+ * of the answer).
  */
 export interface WhyLayers {
   excluded: boolean;
-  reach: boolean;
   extent: boolean;
+  /** reach shapes switched off, by reachKey(target, mode) */
+  hiddenReach: string[];
 }
+export const reachKey = (target: number, mode: string): string => `${target}:${mode}`;
+export const allWhyLayers = (): WhyLayers => ({ excluded: true, extent: true, hiddenReach: [] });
 export interface Notice {
   text: string;
   undo?: () => void | Promise<void>;
@@ -89,8 +93,6 @@ export interface AppState {
   view: View;
   /** the three first-visit questions; inactive once answered or when a search was loaded */
   wizard: Wizard;
-  /** a first visit: the first screen also says what the site is, until an answer has been seen */
-  intro: boolean;
   sheet: Sheet | null;
   /** selected area (index into the result) and where it was chosen, so the other side follows */
   selectedArea: { index: number; from: "map" | "list" } | null;
@@ -162,6 +164,17 @@ export function toExtent(a: AreaDraft | null): Extent | null {
   if (a.kind === "bbox") return { kind: "bbox", bbox: a.bbox, label: a.label || "the map view" };
   if (!a.at || !(a.miles > 0)) return null;
   return { kind: "circle", at: a.at, radiusM: a.miles * MILE_M, label: a.label || "the chosen area" };
+}
+
+/** The search the shown answer was worked out for (the current one until the first answer). */
+export function resultQuery(s: Pick<AppState, "resultFor" | "search">): Query {
+  if (s.resultFor)
+    try {
+      return JSON.parse(s.resultFor) as Query;
+    } catch {
+      // fall through to the current search
+    }
+  return toQuery(s.search);
 }
 
 export function toQuery(s: SearchState): Query {
@@ -321,7 +334,6 @@ export const useApp = create<AppState>((set, get) => {
     resultFor: null,
     view: "search",
     wizard: { active: true, step: 1, kind: null },
-    intro: !introSeen(),
     sheet: null,
     selectedArea: null,
     areaNames: {},
@@ -330,7 +342,7 @@ export const useApp = create<AppState>((set, get) => {
     fallbackOk: {},
     activeTarget: null,
     choropleth: null,
-    why: { excluded: false, reach: false, extent: true },
+    why: allWhyLayers(),
     saved: [],
     notice: null,
     viewBBox: null,
@@ -485,7 +497,8 @@ export const useApp = create<AppState>((set, get) => {
     // leaving Search while "Where are you looking?" is up to change region means not changing it
     setView: (view) => set(get().regionAsk?.from === "change" && view !== "search" ? { view, regionAsk: null } : { view }),
     // the checked spot goes with its sheet: another sheet, or none, takes the pin away
-    openSheet: (sheet) => set(sheet?.kind === "check" ? { sheet } : { sheet, check: null }),
+    openSheet: (sheet) =>
+      set(sheet?.kind === "check" ? { sheet } : sheet?.kind === "why" ? { sheet, check: null, why: allWhyLayers() } : { sheet, check: null }),
     selectArea: (index, from = "list") => set({ selectedArea: index === null ? null : { index, from } }),
     async checkPoint(at, label) {
       const resultFor = get().resultFor;
@@ -529,8 +542,7 @@ export const useApp = create<AppState>((set, get) => {
     },
     wizardGo: (step) => set({ wizard: { ...get().wizard, step } }),
     finishWizard: () => {
-      markIntroSeen();
-      set({ wizard: { ...get().wizard, active: false }, view: "areas", intro: false });
+      set({ wizard: { ...get().wizard, active: false }, view: "areas" });
     },
     async loadExample() {
       const m = get().manifest;
@@ -631,9 +643,7 @@ export const useApp = create<AppState>((set, get) => {
         wizard: { active: false, step: 1, kind: kindOf(loaded) },
         view: "areas",
         sheet: null,
-        intro: false,
       });
-      markIntroSeen();
       const undo = prior
         ? () => {
             runSeq++;

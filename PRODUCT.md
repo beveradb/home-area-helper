@@ -61,10 +61,14 @@ through the area's portal link.
   Zoopla and OnTheMarket honour holes in the area; Rightmove ignores them.
 - Searches are shared as links (format v3; v2 and 2019 links still import) and saved in the
   browser.
-- A first visit says what the site is before asking anything more than the first question: who
+- The first screen says what the site is before asking anything more than the first question: who
   it is for (anyone looking for a place to rent or buy), the idea (find the right area first,
   leaving out the rough parts of town), how it works in three steps, and what is coming soon.
-  It shows until the visitor has seen an answer, then never again (`app/src/intro.ts`).
+  It shows every time, to everyone, including after Start again (`app/src/intro.ts`). Andrew,
+  2026-12-09: the site needs one consistent home screen, a returning visitor may need the
+  reminder, and a demo shouldn't need "Clear and start again" first. The pitch sits on the very
+  first question only: once a country has been picked, step 1 keeps How it works, which covers
+  the same ground.
 - A search computes in the browser in seconds, and re-runs automatically when inputs change.
 - Coverage: Great Britain, with deprivation from England (IoD2025), Wales (WIMD 2025) and
   Scotland (SIMD 2020v2); the Netherlands, with the government's Leefbaarometer 2024
@@ -121,7 +125,10 @@ through the area's portal link.
   drawn area); **Portugal** (`/pt`: the mainland; the site's own index of income, work, education
   and overcrowding per parish from INE, coarse in Lisbon and Porto; INE's 2.3 million addresses;
   homes to rent and buy on the site's map from Casa Sapo, and Imovirtual links that carry the drawn
-  area). **Canada** (`/ca`, the whole country since 2026-12-09; `/ca/on`, Ontario alone before it, redirects
+  area). **Hong Kong** (`/hk`: the Health Bureau's household economic status index (GHESI)
+  per small area, as published; every building in the government's address file, with its estate
+  and building names; MTR, buses, minibuses, trams and ferries; homes to rent and buy on the site's
+  map from Centaline, no portal link). **Canada** (`/ca`, the whole country since 2026-12-09; `/ca/on`, Ontario alone before it, redirects
   there), each province ranked within itself: Statistics Canada's
   Canadian Index of Multiple Deprivation 2021 per dissemination area (its four dimensions), with
   income, education and employment from the 2021 census, every address from the

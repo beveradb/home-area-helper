@@ -328,6 +328,15 @@ describe("named things and addresses (the find index)", () => {
     expect((await g().search("King Street Charleston"))[0]).toMatchObject({ label: "King Street", kind: "street" });
   });
 
+  test("a word of the street that is also the town's last word ('88 o king road tseung kwan o')", async () => {
+    files["geocode/addr/keys/k.json"] = { kin: 2 };
+    files["geocode/addr/kin.json"] = [
+      ["King Street", "Charleston, 29401", [["", -79.935, 32.784]]],
+      ["O King Road", "Tiu Keng Leng", [["88", -81.0, 34.01]]],
+    ];
+    expect((await g().search("88 o king road tseung kwan o"))[0]).toMatchObject({ label: "88 O King Road", kind: "address" });
+  });
+
   test("a town nobody has heard of doesn't hide the street", async () => {
     const r = await g().search("1620 College St, Nowhereville");
     expect(r.map((x) => x.label)).toContain("1620 College Street");

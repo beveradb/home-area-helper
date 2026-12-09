@@ -362,7 +362,7 @@ def _nearest_town(towns_grid, cell: float, lon: float, lat: float, max_km: float
         for dy in range(-span_y, span_y + 1):
             for t in towns_grid.get((gx + dx, gy + dy), ()):
                 d = math.hypot((t[2] - lon) * 111 * math.cos(math.radians(lat)), (t[3] - lat) * 111)
-                big = t[1] in CONTEXT_KINDS
+                big = t[1] in towns_grid.kinds
                 same = away is None or towns_grid.away.get(id(t), away) == away
                 if d < (max_km if big else max_km / 3) and d < best.get((same, big), (math.inf, ""))[0]:
                     best[(same, big)] = (d, t[0])
@@ -373,24 +373,28 @@ class _Grid(dict):
     """Towns by grid cell, and (``away``, by the row's id) which side of the home state's line each is."""
 
     away: dict[int, bool] = {}
+    kinds: frozenset[str] = frozenset(CONTEXT_KINDS)
 
 
-def _towns_grid(places: list[list], cell: float = 0.25, away: list[bool] | None = None):
+def _towns_grid(places: list[list], cell: float = 0.25, away: list[bool] | None = None, kinds=None):
+    """``kinds``: the places given as the town (``CONTEXT_KINDS``, or a region's own: Hong Kong's
+    suburbs, where everything is in one city)."""
     grid = _Grid()
     grid.away = {}
+    grid.kinds = frozenset(kinds or CONTEXT_KINDS)
     for i, t in enumerate(places):
-        if t[1] in CONTEXT_KINDS or t[1] == "village":
+        if t[1] in grid.kinds or t[1] == "village":
             grid.setdefault((int(t[2] // cell), int(t[3] // cell)), []).append(t)
             if away is not None:
                 grid.away[id(t)] = away[i]
     return grid, cell
 
 
-def finish_pois(pois: list[list], places: list[list], away: list[bool] | None = None) -> list[list]:
+def finish_pois(pois: list[list], places: list[list], away: list[bool] | None = None, kinds=None) -> list[list]:
     """Drop repeats (the same name and kind within ~150 m) and add context: "1620 College Street,
     Columbia", or just the town. ``away``: for each place, then each poi, whether it is outside
     the home state (a US region), so a town over the state line isn't given first."""
-    grid, cell = _towns_grid(places, away=away[: len(places)] if away is not None else None)
+    grid, cell = _towns_grid(places, away=away[: len(places)] if away is not None else None, kinds=kinds)
     poi_away = {id(e): a for e, a in zip(pois, away[len(places):])} if away is not None else {}
     seen: dict[tuple[str, str], list[tuple[float, float]]] = defaultdict(list)
     out = []
@@ -429,7 +433,7 @@ def _grow(g: dict, lon: float, lat: float) -> None:
     g["box"] = [min(b[0], lon), min(b[1], lat), max(b[2], lon), max(b[3], lat)]
 
 
-def group_streets(addresses, places: list[list], ranges=(), ways=(), points=(), language: str | None = None) -> list[list]:
+def group_streets(addresses, places: list[list], ranges=(), ways=(), points=(), language: str | None = None, kinds=None) -> list[list]:
     """One row per street: ``[street, context, [[number, lon, lat], ...], ranges?]``.
 
     A street is a name and a place: pieces of the same name (addresses, OSM's street lines, Census
@@ -440,7 +444,7 @@ def group_streets(addresses, places: list[list], ranges=(), ways=(), points=(), 
     ``points`` are a public register's address points (``address_points.py``), in the shape of
     ``addresses``. They go first, so where both have a number the register's point is the one
     kept; OSM's spelling of the name still wins, and either beats the Census's abbreviations."""
-    grid, cell = _towns_grid(places)
+    grid, cell = _towns_grid(places, kinds=kinds)
     streets: dict[str, list[dict]] = defaultdict(list)
 
     def new_group(name: str, lon: float, lat: float) -> dict:
@@ -738,12 +742,16 @@ def keep_within(c: Collected, within) -> Collected:
 
 
 def build_find(pbf: Path, out_dir: Path, work: Path, prefiltered: bool = False, ranges=(),
-               admin: AdminAreas | None = None, points=(), within=None, language: str | None = None) -> tuple[list[list], dict]:
+               admin: AdminAreas | None = None, points=(), within=None, language: str | None = None,
+               named=(), context_kinds=None) -> tuple[list[list], dict]:
     """Collect from the extract and write ``find``, ``addr`` and (given ``admin``) ``admin.json``.
     Returns the places, with their context and admin areas, for the caller to write as the
     gazetteer, and stats.
 
     ``within(lon, lat)`` keeps only what is inside a region's clip area (``hah/area.py``).
+    ``named``: more named things, as poi rows (``Collected.pois``), from a source other than OSM.
+    ``context_kinds``: the kinds of place given as the town after a name (``CONTEXT_KINDS``: city
+    and town; Hong Kong, one city, gives its suburbs).
 
     Rows gain their admin area's number (see admin.py) last: gazetteer and find rows at 7 (after
     the other names, "" when there are none), street rows at 4 (after the ranges, [] when none)."""
@@ -756,15 +764,15 @@ def build_find(pbf: Path, out_dir: Path, work: Path, prefiltered: bool = False, 
     if admin is not None:
         # (a county that straddles the clip area's edge may have its point outside it)
         places += [p for p in admin.places(places) if within is None or within(p[2], p[3])]
-    pois = c.pois + junction_rows(c.junctions)
+    pois = c.pois + [list(r) for r in named] + junction_rows(c.junctions)
     away = None
     if admin is not None and admin.home is not None:
         # which side of the home state's line each place and poi is, for their "near" town
         ids, table = admin.assign([r[2] for r in places + pois], [r[3] for r in places + pois])
         away = [bool(table[i].get("away")) for i in ids]
-    add_context(places, away=away[: len(places)] if away is not None else None)
-    pois = finish_pois(pois, places, away)
-    streets = group_streets(c.addresses, places, ranges=ranges, ways=c.ways, points=points, language=language)
+    add_context(places, away=away[: len(places)] if away is not None else None, kinds=context_kinds)
+    pois = finish_pois(pois, places, away, kinds=context_kinds)
+    streets = group_streets(c.addresses, places, ranges=ranges, ways=c.ways, points=points, language=language, kinds=context_kinds)
     stats: dict = {}
     if admin is not None:
         rows = places + pois
@@ -786,7 +794,7 @@ def build_find(pbf: Path, out_dir: Path, work: Path, prefiltered: bool = False, 
                          split_over=TOWN_SPLIT, towns_of=town_words)
     return places, {**stats, "junctions": sum(1 for j in c.junctions.values() if j[4]), "findRows": find["rows"], "findShards": find["shards"], "addrStreets": addr["rows"],
                     "addrShards": addr["shards"], "addresses": len(c.addresses), "addressPoints": len(points), "streetWays": len(c.ways),
-                    "addressRanges": len(ranges), "addrLargestShard": f"{addr['largest']} ({addr['largestBytes'] // 1000} kB)",
+                    "addressRanges": len(ranges), "namedRows": len(named), "addrLargestShard": f"{addr['largest']} ({addr['largestBytes'] // 1000} kB)",
                     "addrLeftToLighterWord": addr["lighterWord"], "addrSplitByTown": addr["splitByTown"],
                     "findLargestShard": f"{find['largest']} ({find['largestBytes'] // 1000} kB)"}
 
