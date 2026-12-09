@@ -56,8 +56,9 @@ def normalise(text: str) -> str:
 
 #: words the app never looks a name up by when another word is typed (``STOP`` in
 #: app/src/geocode.ts; ``STOP_WORDS`` in find.py): filing names under them only makes those
-#: shards huge in French and Spanish ("de", "la", "le": Spain's "de.json" was 11.8 MB)
-NAME_STOP = frozenset({"the", "of", "and", "at", "in", "on", "for", "a", "an", "de", "la", "le", "by"})
+#: shards huge in French and Spanish ("de", "la", "le": Spain's "de.json" was 11.8 MB; France's
+#: "le.json", with every "Les …", lost 109,318 hamlets and lieux-dits to the size cap)
+NAME_STOP = frozenset({"the", "of", "and", "at", "in", "on", "for", "a", "an", "de", "la", "le", "by", "les", "des", "du", "aux"})
 
 
 def shard_keys(name: str) -> set[str]:

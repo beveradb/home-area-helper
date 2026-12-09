@@ -16,6 +16,7 @@ import auckland from "./assets/example-nz.jpg";
 import toronto from "./assets/example-ca-on.jpg";
 import brno from "./assets/example-cz.jpg";
 import copenhagen from "./assets/example-dk.jpg";
+import lyon from "./assets/example-fr.jpg";
 import helsinki from "./assets/example-fi.jpg";
 import sydney from "./assets/example-au.jpg";
 import luxembourg from "./assets/example-lu.jpg";
@@ -216,6 +217,17 @@ export const EXAMPLES: Record<string, Example> = {
     image: copenhagen,
     search: {
       targets: [newTarget({ id: "example", label: "København H", at: [12.5649, 55.6727], modes: { cycle: 20 } })],
+      combine: "all",
+      filters: { deprivation: { overall: 6 }, walkability: 0 },
+      area: null,
+      prefs: { ...DEFAULT_PREFS },
+    },
+  },
+  fr: {
+    caption: "Within a 20 minute cycle of Lyon Part-Dieu station, in the less deprived half",
+    image: lyon,
+    search: {
+      targets: [newTarget({ id: "example", label: "Gare de Lyon Part-Dieu", at: [4.8594, 45.7606], modes: { cycle: 20 } })],
       combine: "all",
       filters: { deprivation: { overall: 6 }, walkability: 0 },
       area: null,

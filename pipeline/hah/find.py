@@ -69,7 +69,7 @@ LANGUAGE_GENERIC: dict[str, frozenset[str]] = {
     "it": frozenset("via viale piazza corso vicolo largo piazzale strada lungomare contrada salita".split()),
     "pt": frozenset("rua avenida praca travessa estrada largo alameda calcada beco".split()),
 }
-STOP_WORDS = {"the", "of", "and", "at", "in", "on", "for", "a", "an", "de", "la", "le", "by"}
+STOP_WORDS = {"the", "of", "and", "at", "in", "on", "for", "a", "an", "de", "la", "le", "by", "les", "des", "du", "aux"}
 
 # What a named thing is, from its tags, in the order checked. The value of the first key present
 # (made readable: "fast_food" -> "Fast food") is the kind shown beside the name.

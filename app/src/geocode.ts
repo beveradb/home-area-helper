@@ -380,7 +380,9 @@ const WELSH_STREET = new Set(["heol", "ffordd", "stryd", "lon", "rhodfa"]);
 /** Directions: when typed, they count towards which street it is ("N Lakewood Dr"). */
 const DIRECTIONS = new Set(["north", "south", "east", "west", "northeast", "northwest", "southeast", "southwest"]);
 /** Words that are in names but that nobody needs to type. */
-const STOP = new Set(["the", "of", "and", "at", "in", "on", "for", "a", "an", "de", "la", "le", "by"]);
+// French "les", "des", "du", "aux" too: "Les Granges" is looked up by "granges" (France's
+// place names put hundreds of thousands under "le"; pipeline/hah/geocode.py NAME_STOP)
+const STOP = new Set(["the", "of", "and", "at", "in", "on", "for", "a", "an", "de", "la", "le", "by", "les", "des", "du", "aux"]);
 /** A US region's home state ("South Carolina", "SC"): its name is dropped from the end of what's typed. */
 export interface StateNames {
   name: string;
@@ -871,8 +873,19 @@ export class Geocoder {
    * returned together, once each.
    */
   private async rows<T extends unknown[]>(keysPath: string, rowsPath: string, words: string[], tries = 2): Promise<T[]> {
-    const found = (await Promise.all([...new Set(words)].map((w) => this.leavesOf(keysPath, w))))
-      .filter((l): l is { keys: string[]; count: number } => !!l)
+    const unique = [...new Set(words)];
+    const leaves = await Promise.all(unique.map((w) => this.leavesOf(keysPath, w)));
+    const seenKeys = new Set<string>();
+    const found = leaves
+      // a "<word>-<town>" key (find.py TOWN_SPLIT) counts only where it exists: in a region
+      // without it, the lookup lands on the word's own shard, which the word brings anyway
+      .filter((l, i): l is { keys: string[]; count: number } => !!l && (!unique[i].includes("-") || l.keys.every((k) => k.includes("-"))))
+      .filter((l) => {
+        const id = l.keys.join(",");
+        if (seenKeys.has(id)) return false;
+        seenKeys.add(id);
+        return true;
+      })
       .sort((a, b) => a.count - b.count)
       .slice(0, tries);
     // at most MAX_SHARDS files for one search (a word under a split key can mean several)
