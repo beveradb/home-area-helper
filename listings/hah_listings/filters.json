@@ -232,7 +232,8 @@
     "immoscout",
     "casasapo",
     "centaline",
-    "flatfox"
+    "flatfox",
+    "willhaben"
    ],
    "tag": "types",
    "complete": true,
@@ -473,7 +474,8 @@
     "fotocasa",
     "immoscout",
     "casasapo",
-    "flatfox"
+    "flatfox",
+    "willhaben"
    ],
    "field": "m2",
    "complete": true,
@@ -549,7 +551,8 @@
     "fotocasa",
     "immoscout",
     "casasapo",
-    "flatfox"
+    "flatfox",
+    "willhaben"
    ],
    "field": "m2",
    "complete": true,
@@ -1384,7 +1387,8 @@
     "sreality",
     "propertypal",
     "boligportal",
-    "flatfox"
+    "flatfox",
+    "willhaben"
    ],
    "tag": "roomShare",
    "complete": true,
@@ -1672,7 +1676,8 @@
     "propertypal",
     "boligsiden",
     "fotocasa",
-    "flatfox"
+    "flatfox",
+    "willhaben"
    ],
    "field": "daysOnMarket",
    "complete": true,

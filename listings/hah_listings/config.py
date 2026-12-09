@@ -167,6 +167,14 @@ class Settings:
     flatfox_max_batches: int = 2
     pace_flatfox_s: float = 4.0
     transports_flatfox: tuple[str, ...] = ("direct", "proxyempire")
+    # willhaben (Austria): its search pages, nearest first from the cell's middle (sort=2&lat&lon), up to
+    # willhaben_max_pages pages of willhaben_rows flats, then one page of houses (GET). robots.txt forbids
+    # automated access in its preamble, so the same strict limits as every scraped portal
+    budget_willhaben: int = 150
+    willhaben_rows: int = 100
+    willhaben_max_pages: int = 2
+    pace_willhaben_s: float = 4.0
+    transports_willhaben: tuple[str, ...] = ("direct", "proxyempire")
     # How a scraped source's pages are fetched, in order (transport.py): direct, proxyempire, firecrawl.
     # A transport without its secret is left out. A refusal rests that transport (breaker steps) and the next is tried.
     transports_funda: tuple[str, ...] = ("direct", "proxyempire", "firecrawl")
@@ -486,6 +494,15 @@ REGIONS: dict[str, RegionConfig] = {
         adapters=["flatfox"],
         redfin_market=None,
         currency="CHF",
+    ),
+    # Austria (the bounds of the ring its data is clipped to: pipeline/hah/regions/at.py). willhaben, to rent and
+    # for sale: the homes nearest the cell's middle, cut to the ring by each home's own point (adapters/willhaben.py).
+    "at": RegionConfig(
+        id="at",
+        bbox=(9.29, 46.18, 17.42, 49.21),
+        adapters=["willhaben"],
+        redfin_market=None,
+        currency="EUR",
     ),
 }
 
