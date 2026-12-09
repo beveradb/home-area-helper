@@ -237,12 +237,12 @@ async def test_build_adapters_builds_what_exists_and_is_enabled_in_the_regions_o
         assert REGIONS["us-sc"].adapters == ["redfin", "realtor", "rentcast"]
         # RentCast declines without its key: it is not built, so /healthz does not list it.
         assert list(build_adapters(client, Settings())) == ["redfin", "realtor", "funda", "homesnz", "viewau", "oikotie", "homeq", "bienici", "sreality",
-                                                                 "daft", "propertypal", "boligsiden", "boligportal", "fotocasa", "immoscout", "centaline", "casasapo"]
+                                                                 "daft", "propertypal", "boligsiden", "boligportal", "fotocasa", "immoscout", "casasapo", "centaline"]
         with_key = build_adapters(client, replace(Settings(), rentcast_key="rc-key"))
         assert list(with_key) == ["redfin", "realtor", "rentcast", "funda", "homesnz", "viewau", "oikotie", "homeq", "bienici", "sreality",
-                                                                 "daft", "propertypal", "boligsiden", "boligportal", "fotocasa", "immoscout", "centaline", "casasapo"]
+                                                                 "daft", "propertypal", "boligsiden", "boligportal", "fotocasa", "immoscout", "casasapo", "centaline"]
         assert [a.name for a in with_key.values()] == ["redfin", "realtor", "rentcast", "funda", "homesnz", "viewau", "oikotie", "homeq", "bienici", "sreality",
-                                                                 "daft", "propertypal", "boligsiden", "boligportal", "fotocasa", "immoscout", "centaline", "casasapo"]
+                                                                 "daft", "propertypal", "boligsiden", "boligportal", "fotocasa", "immoscout", "casasapo", "centaline"]
         # A module that does not exist is skipped; a name listed twice is built once.
         regions = {"x": RegionConfig("x", (0, 0, 1, 1), ["nosuch", "rentcast", "redfin", "redfin"], None, "USD")}
         assert list(build_adapters(client, Settings(), regions)) == ["redfin"]
@@ -257,7 +257,7 @@ def test_real_wiring_and_module_level_app(tmp_path, monkeypatch):
     assert app_module.app is app
     deps = app.state.deps
     assert list(deps.adapters) == ["redfin", "realtor", "funda", "homesnz", "viewau", "oikotie", "homeq", "bienici", "sreality", "daft", "propertypal",
-                                  "boligsiden", "boligportal", "fotocasa", "immoscout", "centaline", "casasapo"] and deps.settings.db.endswith("listings.sqlite")
+                                  "boligsiden", "boligportal", "fotocasa", "immoscout", "casasapo", "centaline"] and deps.settings.db.endswith("listings.sqlite")
     with TestClient(app) as client:  # runs startup and shutdown
         assert health(client.get("/healthz")) == {"ok": True, "sources": {"redfin": "ok", "realtor": "ok", "funda": "ok", "homesnz": "ok", "viewau": "ok", "oikotie": "ok", "homeq": "ok", "bienici": "ok", "sreality": "ok", "daft": "ok",
                                                                   "propertypal": "ok", "boligsiden": "ok", "boligportal": "ok", "fotocasa": "ok", "immoscout": "ok", "centaline": "ok", "casasapo": "ok"}}
