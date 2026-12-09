@@ -72,6 +72,8 @@ reuses.
 REGION = {"id": "us-sc", "name": "South Carolina", "bbox": [w, s, e, n],
           "defaultView": {"center": [lon, lat], "zoom": 7}, "units": "imperial"}
 # optional: AREA = Area([[lon, lat], ...]), a ring to clip to when the rectangle is a poor fit
+# The map opens on the whole region, its AREA or else its bbox, fitted to the screen (since
+# 2026-12-09: app/src/map/initialView.ts). defaultView's centre is only a hint for search.
 
 def build_zones(out_dir): ...     # → zones.pmtiles + zones-meta.json
 def build_roads(out_dir): ...     # usually: roads.build.build_roads(fetch(OSM_EXTRACT), out_dir)
