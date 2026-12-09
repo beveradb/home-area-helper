@@ -4,7 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from hah.geocode import (add_context, build_postcodes, dedupe, normalise, postcode_key, read_places,
+from hah import geocode
+from hah.geocode import (add_context, build_postcodes, dedupe, name_key, names_split, normalise, postcode_key, read_places,
                          shard_keys, write_gazetteer, write_near, near_cell)
 
 
@@ -17,6 +18,32 @@ def test_normalise_and_keys():
     assert shard_keys("The") == {"th"}
     assert postcode_key("CB2 1TN") == ("CB2", "CB21TN")
     assert postcode_key("B1  1AA") == ("B1", "B11AA")
+
+
+def test_shard_keys_skip_particles():
+    # Spanish names are full of "de" and "la": they aren't keys unless the name has nothing else
+    assert shard_keys("Villanueva de la Serena") == {"vi", "se"}
+    assert shard_keys("La Paz") == {"pa"}
+    assert shard_keys("De La") == {"de", "la"}
+    assert shard_keys("Casas de Haro", {"ca"}) == {"cas", "ha"}
+    assert name_key("ca", {"ca"}) == "ca_" and name_key("cam", {"ca"}) == "cam" and name_key("cam") == "ca"
+
+
+def test_gazetteer_splits_a_heavy_shard(tmp_path, monkeypatch):
+    monkeypatch.setattr(geocode, "NAMES_SPLIT_BYTES", 200)
+    entries = [[f"Casa {i}", "hamlet", -3.0, 40.0, 100, ""] for i in range(6)]
+    entries += [["Camino Real", "hamlet", -3.1, 40.1, 100, ""], ["Ca Na Negreta", "village", 1.4, 38.9, 1_000, ""], ["Toledo", "city", -4.0, 39.9, 100_000, ""]]
+    stats = write_gazetteer(entries, tmp_path)
+    names = tmp_path / "geocode/names"
+    assert stats["split"] == ["ca"] and not (names / "ca.json").exists()
+    assert len(json.loads((names / "cas.json").read_text())) == 6
+    assert [e[0] for e in json.loads((names / "cam.json").read_text())] == ["Camino Real"]
+    assert [e[0] for e in json.loads((names / "ca_.json").read_text())] == ["Ca Na Negreta"]
+    assert (names / "to.json").exists() and names_split(names) == ["ca"]
+    # a rebuild without the split leaves no three-letter shard behind
+    monkeypatch.setattr(geocode, "NAMES_SPLIT_BYTES", 10_000_000)
+    write_gazetteer(entries, tmp_path)
+    assert names_split(names) == [] and (names / "ca.json").exists()
 
 
 def test_build_postcodes(tmp_path):
@@ -170,3 +197,21 @@ def test_a_heavy_names_shard_keeps_its_best_ranked_entries(tmp_path):
     assert shard[0][0] == "Chartres" and len(shard) < 201 and len((tmp_path / "geocode/names/ch.json").read_bytes()) <= 2_000
     assert stats["namesTrimmed"]["ch"] == 201 - len(shard)
     assert write_gazetteer(entries[:3], tmp_path / "small").get("namesTrimmed") is None
+
+
+def test_a_shard_still_too_heavy_keeps_its_best_ranked(tmp_path):
+    entries = [[f"Toledo {i}", "hamlet", -4.0, 39.9, i, ""] for i in range(50)]
+    stats = write_gazetteer(entries, tmp_path, max_bytes=400)
+    kept = json.loads((tmp_path / "geocode/names/to.json").read_text())
+    assert kept and kept[0][4] == 49 and stats["namesTrimmed"]["to"] == 50 - len(kept)
+
+
+def test_language_articles_are_not_keys_and_match_the_app(tmp_path):
+    import re
+    entries = [["El Ejido", "town", -2.8, 36.77, 20_000, ""], ["Sa Pobla", "town", 3.02, 39.77, 20_000, ""]]
+    write_gazetteer(entries, tmp_path, language="es")
+    names = tmp_path / "geocode/names"
+    assert sorted(p.stem for p in names.glob("*.json")) == ["ej", "po"]
+    app = (Path(__file__).parents[2] / "app/src/geocode.ts").read_text()
+    listed = re.search(r'es: \{[^\n]*nameStop: words\("([^"]+)"\)', app).group(1).split()
+    assert set(listed) == geocode.LANGUAGE_NAME_STOP["es"]

@@ -167,8 +167,12 @@ def test_validate_checks_the_timetables(tmp_path, monkeypatch):
     check_transit(tmp_path, m, r, today=dt.date(2027, 1, 1))
     assert [x[0] for x in r.lines] == ["PASS"]
     r = Report(echo=False)
-    check_transit(tmp_path, m, r, today=dt.date(2027, 3, 1))  # the day has passed
+    check_transit(tmp_path, m, r, today=dt.date(2027, 4, 1))  # long past: rebuild
     assert [x[0] for x in r.lines] == ["WARN", "PASS"]
+    r = Report(echo=False)
+    # a recent Tuesday, chosen on purpose when no future one suits every feed: no warning
+    check_transit(tmp_path, m, r, today=dt.date.fromisoformat(meta["date"]) + dt.timedelta(days=10))
+    assert [x[0] for x in r.lines] == ["PASS"]
     modes["train"]["enabled"] = True  # offered, but no trains in the timetables
     r = Report(echo=False)
     check_transit(tmp_path, m, r, today=dt.date(2027, 1, 1))
@@ -255,6 +259,42 @@ def test_an_empty_timetable_reads_back(tmp_path):
     back = transit.read_transit(tmp_path)
     assert len(back.cat) == 0 and len(back.stop_lon) == 0
 
+
+def test_a_stale_feed_is_read_on_the_same_weekday_inside_its_dates(tmp_path, monkeypatch):
+    # Metro de Madrid's last file ended months before the service date; its timetable is a pattern
+    feed_zip = make_feed(tmp_path / "f.zip")  # 2027 only
+    monkeypatch.setattr(transit, "fetch", lambda src: feed_zip)
+    late = dt.date(2028, 2, 8)  # a Tuesday after the feed's end
+    src = Source(key="x", url="https://x", licence="x", attribution="Metro")
+    assert len(transit.build_timetable([transit.Feed("m", src)], late, region_tz="Europe/Amsterdam").cat) == 0
+    tt = transit.build_timetable([transit.Feed("m", src, same_weekday=True)], late, region_tz="Europe/Amsterdam")
+    assert len(tt.cat) == 3 and tt.feeds[0]["readOn"] == "2027-12-28"
+    assert transit.same_weekday_inside(dt.date(2026, 12, 15), dt.date(2026, 12, 8), dt.date(2026, 12, 14)) == dt.date(2026, 12, 8)
+    assert transit.same_weekday_inside(dt.date(2026, 12, 1), dt.date(2026, 12, 8), dt.date(2026, 12, 14)) == dt.date(2026, 12, 8)
+    assert transit.same_weekday_inside(dt.date(2026, 12, 10), dt.date(2026, 12, 8), dt.date(2026, 12, 14)) == dt.date(2026, 12, 10)
+
+
+def test_a_feed_not_in_utf8_is_read(tmp_path):
+    # Andalusia's consortia write stops.txt in Windows-1252 ("Estación" with a lone 0xF3)
+    stops = "stop_id,stop_name,stop_lat,stop_lon\nS1,Estación,52.00,5.00\nS2,Two,52.01,5.01\nS3,Three,52.30,4.90\nS4,Four,52.02,5.02\n"
+    path = tmp_path / "f.zip"
+    make_feed(path)
+    with zipfile.ZipFile(path) as z:
+        files = {n: z.read(n) for n in z.namelist()}
+    files["stops.txt"] = stops.encode("cp1252")
+    with zipfile.ZipFile(path, "w") as z:
+        for n, b in files.items():
+            z.writestr(n, b)
+    f = transit.read_feed(path, TUESDAY, 7 * 3600, 9 * 3600, region_tz="Europe/Amsterdam")
+    assert "S1" in list(f["stop_id"]) and len(f["dep"]) == 3
+
+
+def test_quotes_left_undoubled_inside_a_name(tmp_path):
+    # Andalusia's consortia: `"Oasis " Viveros "",…` (DuckDB's sniffer gave up on the whole file)
+    stops = ('stop_id,stop_name,stop_lat,stop_lon\nS1,"Oasis " Viveros "",52.00,5.00\nS2,"Polígono "La Rosa"",52.01,5.01\n'
+             "S3,Three,52.30,4.90\nS4,Four,52.02,5.02\n")
+    f = transit.read_feed(make_feed(tmp_path / "f.zip", extra={"stops.txt": stops}), TUESDAY, 7 * 3600, 9 * 3600, region_tz="Europe/Amsterdam")
+    assert {"S1", "S2"} <= set(f["stop_id"]) and len(f["dep"]) == 3
 
 def test_service_date_built_before_christmas_uses_a_recent_tuesday_the_feeds_still_cover():
     """Canada, built 2026-12-09: every Tuesday a week or more ahead was festive or past the end of

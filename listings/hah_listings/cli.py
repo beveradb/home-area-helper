@@ -1,4 +1,4 @@
-"""Manual probe: `python -m hah_listings.cli probe redfin|realtor|rentcast|funda|homesnz|viewau|oikotie|homeq|bienici|sreality|daft|propertypal|boligsiden|boligportal [--save DIR]`.
+"""Manual probe: `python -m hah_listings.cli probe redfin|realtor|rentcast|funda|homesnz|viewau|oikotie|homeq|bienici|sreality|daft|propertypal|boligsiden|boligportal|fotocasa [--save DIR]`.
 
 Makes one real request per channel, a pause apart, and stops at the first sign of a block.
 Funda pages: `--pages N` lets it fetch up to N pages per channel (one request each, paced).
@@ -29,12 +29,13 @@ DEFAULT_BBOX = "-79.95,32.75,-79.90,32.80"
 # Each source's home region and a cell in it (Woerden, for Funda; central Wellington, for homes.co.nz;
 # Sydney's inner west, for view.com.au; Töölö in Helsinki, for Oikotie; central Göteborg, for HomeQ;
 # central Lyon, for Bien'ici; central Brno, for Sreality; central Dublin, for Daft; central Belfast, for
-# PropertyPal; inner Copenhagen, for Boligsiden and BoligPortal);
+# PropertyPal; inner Copenhagen, for Boligsiden and BoligPortal; central Madrid, for Fotocasa);
 # the US sources use the defaults above.
 DEFAULT_REGION = {"funda": "nl", "homesnz": "nz", "viewau": "au", "oikotie": "fi", "homeq": "se", "bienici": "fr", "sreality": "cz",
-                  "daft": "ie", "propertypal": "nir", "boligsiden": "dk", "boligportal": "dk"}
+                  "daft": "ie", "propertypal": "nir", "boligsiden": "dk", "boligportal": "dk", "fotocasa": "es"}
 REGION_BBOX = {"nl": "4.85,52.05,4.90,52.10", "nz": "174.75,-41.30,174.80,-41.25", "au": "151.15,-33.90,151.20,-33.85", "fi": "24.90,60.15,24.95,60.20", "se": "11.95,57.70,12.00,57.75", "fr": "4.80,45.75,4.85,45.80", "cz": "16.60,49.15,16.65,49.20",
-               "ie": "-6.30,53.30,-6.25,53.35", "nir": "-5.95,54.55,-5.90,54.60", "dk": "12.55,55.65,12.60,55.70"}
+               "ie": "-6.30,53.30,-6.25,53.35", "nir": "-5.95,54.55,-5.90,54.60", "dk": "12.55,55.65,12.60,55.70",
+               "es": "-3.70,40.40,-3.65,40.45"}
 # what a Funda page says it read from the URL: shows whether a parameter took
 CRITERIA = ("offering_type", "page", "price", "bedrooms", "floor_area", "object_type", "availability")
 
@@ -50,7 +51,7 @@ def _parser() -> argparse.ArgumentParser:
     probe.add_argument("--pages", type=int, default=1, help="result pages to fetch at most (funda; each is a request)")
     probe.add_argument(
         "--transport", action="append", metavar="NAME",
-        help="direct, proxyempire or firecrawl (funda, daft, propertypal, boligsiden, boligportal; repeat for an order). Default: the settings' order"
+        help="direct, proxyempire or firecrawl (funda, daft, propertypal, boligsiden, boligportal, fotocasa; repeat for an order). Default: the settings' order"
     )
     probe.add_argument("--save", metavar="DIR", help="write each raw response body here")
     probe.add_argument("--pause", type=float, default=5.0, help="seconds between requests")
@@ -218,7 +219,7 @@ async def _paged(adapter, args, channel, ring, bbox, filters, region, extra) -> 
 
 
 async def _whole(adapter, args, channel, ring, bbox, filters, region, extra) -> int:
-    """A source whose lookup takes more than one request (Daft, PropertyPal, Boligsiden, BoligPortal): its
+    """A source whose lookup takes more than one request (Daft, PropertyPal, Boligsiden, BoligPortal, Fotocasa): its
     whole search for the cell, as the service runs it, each answer saved."""
     count = [0]
 
@@ -226,7 +227,8 @@ async def _whole(adapter, args, channel, ring, bbox, filters, region, extra) -> 
         count[0] += 1
         print(f"{channel}: answer {count[0]}, {len(text)} characters, from {url.split('?')[0]}")
         if args.save:
-            out = Path(args.save) / f"{adapter.name}_{'rent' if channel == 'rent' else 'sale'}_{count[0]}.json"
+            kind = "html" if text.lstrip()[:1] == "<" else "json"
+            out = Path(args.save) / f"{adapter.name}_{'rent' if channel == 'rent' else 'sale'}_{count[0]}.{kind}"
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(text)
 

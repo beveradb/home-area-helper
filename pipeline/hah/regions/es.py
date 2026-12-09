@@ -29,7 +29,7 @@ Sources and why: ``docs/DATA-SOURCES.md``; the data: ``docs/DATA.md`` "Spain". D
   behind a form a script can't send). It can't be read as published (the street is in two
   columns, in capitals with the article last, and road kilometre posts are mixed in), so
   ``scripts/make_cartociudad_csv.py`` streams it once into ``cartociudad-addresses.csv.gz``,
-  which is what ``ADDRESS_POINTS`` reads. Logroño (26089) and Cangas de Onís (33012) are held out
+  which is what ``ADDRESS_POINTS`` reads. Valladolid (47186) and Tàrrega (25217) are held out
   for the search answer key.
 - Postcodes: five digits before the town ("28013 Madrid"), each at the middle of its addresses
   in CartoCiudad (``cartociudad-postcodes.csv``, made by the same script); GeoNames where that
@@ -37,15 +37,17 @@ Sources and why: ``docs/DATA-SOURCES.md``; the data: ``docs/DATA.md`` "Spain". D
 - Timetables (lead): every feed that needs no key. Read from their publishers: Renfe (Cercanías;
   AVE, long and medium distance), Madrid (CRTM's interurban and urban buses and Metro Ligero, EMT
   without its ``frequencies.txt``: see ``emt_madrid``; and Metro de Madrid's last published file,
-  which ended in May 2026: Madrid's metro is missing), FGC, Valencia (EMT, Metrovalencia, the Generalitat's
+  which ended in May 2026: read on the same weekday inside its dates), FGC, Valencia (EMT, Metrovalencia, the Generalitat's
   intercity buses), Bizkaibus, Metro Bilbao, Málaga's EMT, Mallorca's TIB and Vigo. Everything
   else the Mobility Database's mirror holds for Spain, which includes its copies of the feeds
   that the national access point (nap.transportes.gob.es) gives out only with a key: those may
   be old, and a feed with no service on the day adds nothing. Catalonia comes from the ATM's
   integrated feed there (``CATALONIA_IN_ATM``). FlixBus publishes no
   Spanish feed (403); its Europe-wide one is read, as coaches.
-- Homes (lead): Fotocasa takes the drawn area in a link (``portals=["fotocasa"]``; the link is
-  built in ``engine/src/portals.ts``). No listings service for now.
+- Homes: Fotocasa takes the drawn area in a link (``portals=["fotocasa"]``; the link is built in
+  ``engine/src/portals.ts``), and on the map the listings service reads Fotocasa's own search
+  pages for that area, to rent and to buy (``listings/hah_listings/adapters/fotocasa.py``: 150
+  lookups a day, two pages each, 4 s apart; 2026-12-08).
 """
 
 from __future__ import annotations
@@ -80,10 +82,15 @@ BBOX = [-9.77, 35.91, 4.77, 44.17]
 OSM_ES = geofabrik("europe/spain")
 
 # ---- addresses and postcodes ---------------------------------------------------------------------
-#: municipalities kept out of the street index, for the search answer key, by INE code: Logroño
-#: (a provincial capital of 150,000, not among the ten largest cities) and Cangas de Onís (a
-#: mountain municipality of 6,000 in Asturias, most of it hamlets)
-HELD_OUT_MUNICIPALITIES = frozenset({"26089", "33012"})
+#: municipalities kept out of the street index, for the search answer key, by INE code: Valladolid
+#: (a provincial capital of 300,000) and Tàrrega (a Catalan market town of 17,000 in Lleida). Their
+#: addresses must then be found from OpenStreetMap alone, so they are chosen where OSM numbers the
+#: doors too: 85% and 93% of CartoCiudad's doors have the same number in OSM within 60 m, against
+#: 15% for Spain as a whole (``scripts/es_osm_address_coverage.py``, 2026-12-08). The first choice,
+#: Logroño (16%) and Cangas de Onís (2%), measured OSM's coverage rather than the search: most of
+#: their answers could only be a street, hundreds of metres from the door, or a street renamed since
+#: the cadastre's name (Logroño's "Calle Milicias"), which the register in the index still finds.
+HELD_OUT_MUNICIPALITIES = frozenset({"47186", "25217"})
 
 CARTOCIUDAD_URL = "https://centrodedescargas.cnig.es/CentroDescargas/cartociudad"
 CARTOCIUDAD = Source(
@@ -125,8 +132,8 @@ def postcodes() -> Iterator[tuple[str, float, float]]:
 
 
 # ---- timetables ------------------------------------------------------------------------------------
-def _feed(name: str, url: str, licence: str, attribution: str) -> Feed:
-    return Feed(name, Source(key=f"transit/es/{name}.zip", url=url, licence=licence, attribution=attribution))
+def _feed(name: str, url: str, licence: str, attribution: str, *, same_weekday: bool = False) -> Feed:
+    return Feed(name, Source(key=f"transit/es/{name}.zip", url=url, licence=licence, attribution=attribution), same_weekday=same_weekday)
 
 
 CRTM = "https://crtm.maps.arcgis.com/sharing/rest/content/items/{}/data"
@@ -142,8 +149,10 @@ PUBLISHERS: list[Feed] = [
     _feed("crtm-interurbanos", CRTM.format("885399f83408473c8d815e40c5e702b7"), CRTM_TERMS, "CRTM Madrid, interurban buses"),
     _feed("crtm-urbanos", CRTM.format("357e63c2904f43aeb5d8a267a64346d8"), CRTM_TERMS, "CRTM Madrid, urban buses of other towns"),
     _feed("crtm-metro-ligero", CRTM.format("aaed26cc0ff64b0c947ac0bc3e033196"), CRTM_TERMS, "CRTM Madrid, Metro Ligero"),
-    # stale when checked (calendar to 2026-05-27): no newer file was found, so Madrid's metro is a gap
-    _feed("crtm-metro", CRTM.format("5c7f2951962540d69ffe8f640d94c246"), CRTM_TERMS, "CRTM Madrid, Metro de Madrid"),
+    # CRTM's last file (published 2025-05-30) runs to 2026-05-27 and no newer one is public: Metro de
+    # Madrid's timetable (a headway per line and hour) hardly changes, so it is read on the same
+    # weekday inside its dates rather than left out (2026-12-08)
+    _feed("crtm-metro", CRTM.format("5c7f2951962540d69ffe8f640d94c246"), CRTM_TERMS, "CRTM Madrid, Metro de Madrid", same_weekday=True),
     _feed("fgc", "https://www.fgc.cat/google/google_transit.zip", "FGC open data terms (dadesobertes.fgc.cat; not read)",
           "Ferrocarrils de la Generalitat de Catalunya"),
     _feed("emt-valencia",
@@ -158,7 +167,8 @@ PUBLISHERS: list[Feed] = [
     _feed("emt-malaga", "https://gtfs.emtmalaga.es/GTFS/google_transit.zip", "not stated", "EMT Málaga"),
     _feed("tib-mallorca", "https://www.tib.org/documents/20124/478141/ctm-mallorca-es.zip", "TIB open data terms (not read)",
           "Consorci de Transports de Mallorca (TIB)"),
-    _feed("vitrasa-vigo", "https://datos.vigo.org/data/transporte/gtfs_vigo.zip", "not stated", "Vitrasa (Vigo)"),
+    # Vigo publishes one rolling week: read on the same weekday inside it
+    _feed("vitrasa-vigo", "https://datos.vigo.org/data/transporte/gtfs_vigo.zip", "not stated", "Vitrasa (Vigo)", same_weekday=True),
 ]
 EMT_MADRID_PUBLISHED = Source(key="transit/es/emt-madrid-published.zip", url="https://servicios.emtmadrid.es:8443/gtfs/transitemt.zip",
                               licence="not stated", attribution="EMT Madrid")
@@ -264,7 +274,7 @@ COUNTRY = Country(
     mode_labels={"train": "Train, metro & tram"},
     portals=["fotocasa"],
     home_links=[],
-    listings=None,
+    listings={"url": "https://listings.homearea.info", "channels": ["rent", "buy"], "source": "fotocasa"},
     # cut to Spain's own land, in two files by zoom: to z12 293 MB, z13 313 MB (dry runs, 2026-12-08)
     basemap_max_zoom=13,
     basemap_outline=("ESP", (-9.5, 35.9, 4.5, 43.9)),

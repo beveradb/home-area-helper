@@ -117,6 +117,10 @@ class Feed:
     timezone: str | None = None
     # Intercity operators that file their routes as buses (FlixBus, Greyhound): count them as coaches.
     coach: bool = False
+    # A feed whose dates stop short of the service date, for a network whose timetable hardly
+    # changes (Metro de Madrid's last file ended in May 2026; Vigo publishes one rolling week): read
+    # on the nearest same weekday inside its dates. Said in the feed's entry in transit-meta.json.
+    same_weekday: bool = False
 
 
 @dataclass
@@ -176,25 +180,62 @@ def service_date(today: dt.date, country: str, subdiv: str | None = None, *, ran
     return best
 
 
-def feed_dates(zip_path: Path) -> tuple[dt.date, dt.date] | None:
-    """The dates a feed says it covers (feed_info.txt, else calendar.txt's extremes)."""
+def feed_dates(zip_path: Path, *, calendar_dates: bool = False) -> tuple[dt.date, dt.date] | None:
+    """The dates a feed says it covers (feed_info.txt, else calendar.txt's extremes; with
+    ``calendar_dates``, calendar.txt and calendar_dates.txt only: the days it actually runs)."""
     import duckdb
 
+    sources = (("calendar.txt", ("start_date", "end_date")), ("calendar_dates.txt", ("date", "date"))) if calendar_dates else \
+        (("feed_info.txt", ("feed_start_date", "feed_end_date")), ("calendar.txt", ("start_date", "end_date")))
+    found: list[tuple[dt.date, dt.date]] = []
     with zipfile.ZipFile(zip_path) as z, tempfile.TemporaryDirectory() as tmp:
-        names = set(z.namelist())
+        names = {Path(n).name: n for n in z.namelist() if not n.endswith("/")}
         con = duckdb.connect()
-        for name, cols in (("feed_info.txt", ("feed_start_date", "feed_end_date")), ("calendar.txt", ("start_date", "end_date"))):
+        for name, cols in sources:
             if name not in names:
                 continue
-            z.extract(name, tmp)
             path = str(Path(tmp) / name)
+            with z.open(names[name]) as fin, open(path, "wb") as fout:
+                shutil.copyfileobj(fin, fout)
             try:
-                row = con.execute(f"SELECT min({cols[0]}), max({cols[1]}) FROM read_csv(?, all_varchar=true, header=true)", [path]).fetchone()
+                row = con.execute(f"SELECT min(trim({cols[0]})), max(trim({cols[1]})) FROM read_csv(?, all_varchar=true, header=true)", [path]).fetchone()
             except Exception:  # noqa: BLE001 - a feed_info without the optional dates
                 continue
             if row and row[0] and row[1]:
-                return dt.datetime.strptime(row[0].strip(), "%Y%m%d").date(), dt.datetime.strptime(row[1].strip(), "%Y%m%d").date()
-    return None
+                r = dt.datetime.strptime(row[0].strip(), "%Y%m%d").date(), dt.datetime.strptime(row[1].strip(), "%Y%m%d").date()
+                if not calendar_dates:
+                    return r
+                found.append(r)
+    return (min(a for a, _ in found), max(b for _, b in found)) if found else None
+
+
+def same_weekday_inside(date: dt.date, start: dt.date, end: dt.date) -> dt.date:
+    """``date`` moved by whole weeks to the nearest day inside ``start``..``end`` (``date`` itself when inside)."""
+    if date > end:
+        return date - dt.timedelta(days=7 * -(-(date - end).days // 7))
+    if date < start:
+        return date + dt.timedelta(days=7 * -(-(start - date).days // 7))
+    return date
+
+
+def _utf8(path: Path) -> None:
+    """A feed file that isn't UTF-8 (GTFS says it must be; some are Windows-1252) rewritten as
+    UTF-8, so the reader doesn't drop its rows."""
+    import codecs
+
+    dec = codecs.getincrementaldecoder("utf-8")()
+    try:
+        with open(path, "rb") as f:
+            while chunk := f.read(1 << 20):
+                dec.decode(chunk)
+            dec.decode(b"", final=True)
+        return
+    except UnicodeDecodeError:
+        pass
+    tmp = path.with_name(path.name + ".utf8")
+    with open(path, encoding="cp1252", errors="replace", newline="") as fin, open(tmp, "w", encoding="utf-8", newline="") as fout:
+        shutil.copyfileobj(fin, fout, 1 << 20)
+    tmp.replace(path)
 
 
 _SECS = """CREATE OR REPLACE MACRO secs(t) AS CASE WHEN t IS NULL OR trim(t) = '' THEN NULL ELSE
@@ -217,6 +258,7 @@ def read_feed(zip_path: Path, date: dt.date, lo_s: int, hi_s: int, *, region_tz:
             if w in names:
                 with z.open(names[w]) as fin, open(Path(tmp) / w, "wb") as fout:
                     shutil.copyfileobj(fin, fout)
+                _utf8(Path(tmp) / w)
                 if (Path(tmp) / w).stat().st_size > 0:
                     have[w] = str(Path(tmp) / w)
         for need in ("stops.txt", "routes.txt", "trips.txt", "stop_times.txt"):
@@ -227,7 +269,10 @@ def read_feed(zip_path: Path, date: dt.date, lo_s: int, hi_s: int, *, region_tz:
         con.execute(_SECS)
 
         def table(name: str) -> str:
-            return f"read_csv('{have[name]}', all_varchar=true, header=true, quote='\"', ignore_errors=true)"
+            # (the delimiter said, not sniffed: GTFS is always commas; and not strict, for quotes
+            # inside quotes left undoubled: Andalusia's stops.txt has `"Oasis " Viveros ""`, and
+            # DuckDB's sniffer gave up on the file or took it for one column)
+            return f"read_csv('{have[name]}', all_varchar=true, header=true, delim=',', quote='\"', ignore_errors=true, strict_mode=false)"
 
         # the feed's time zone, against the region's: times shift by the difference on the day
         tz = feed_tz
@@ -335,9 +380,14 @@ def build_timetable(feeds: list[Feed], date: dt.date, *, arrive_by: str = "09:00
     trip_index: dict[tuple[str, str], int] = {}
     cols: dict[str, list[np.ndarray]] = {k: [] for k in ("dep_stop", "arr_stop", "trip", "dep", "arr", "cat", "seq", "flags")}
     for feed in feeds:
+        read_on = date
         try:
             path = fetch(feed.source)
-            f = read_feed(path, date, lo, hi, region_tz=region_tz, feed_tz=feed.timezone)
+            if feed.same_weekday and (r := feed_dates(path, calendar_dates=True)):
+                read_on = same_weekday_inside(date, *r)
+                if read_on != date:
+                    log.info("transit feed %s: its dates are %s to %s; read on %s", feed.id, r[0], r[1], read_on)
+            f = read_feed(path, read_on, lo, hi, region_tz=region_tz, feed_tz=feed.timezone)
         except Exception as e:  # noqa: BLE001 - one broken feed of a hundred mustn't stop a state
             log.warning("transit feed %s skipped: %s", feed.id, e)
             tt.feeds.append({"id": feed.id, "name": feed.source.attribution, "licence": feed.source.licence,
@@ -378,7 +428,7 @@ def build_timetable(feeds: list[Feed], date: dt.date, *, arrive_by: str = "09:00
         counts = {CATEGORY_NAMES[c]: int((f["cat"][ok] == c).sum()) for c in CATEGORY_NAMES if (f["cat"][ok] == c).any()}
         log.info("transit feed %s: %d connections %s (tz %s, shift %ds)", feed.id, n_conn, counts, f["timezone"], f["shift_s"])
         tt.feeds.append({"id": feed.id, "name": feed.source.attribution, "licence": feed.source.licence, "url": feed.source.url,
-                         "connections": n_conn, "categories": counts})
+                         "connections": n_conn, "categories": counts, **({"readOn": read_on.isoformat()} if read_on != date else {})})
     tt.stop_lon = np.array(lons, dtype=np.float64)
     tt.stop_lat = np.array(lats, dtype=np.float64)
     tt.dep_stop = np.concatenate(cols["dep_stop"]) if cols["dep_stop"] else np.zeros(0, np.uint32)
@@ -474,6 +524,8 @@ def build_transit(out_dir: Path, feeds: list[Feed], *, country: str, subdiv: str
     if date is None:
         ranges = []
         for f in feeds:
+            if f.same_weekday:  # read on a day inside its own dates, whatever the date
+                continue
             try:
                 r = feed_dates(fetch(f.source))
             except Exception as e:  # noqa: BLE001 - reported again, and skipped, when the feed is read

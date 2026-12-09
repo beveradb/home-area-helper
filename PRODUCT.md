@@ -111,7 +111,10 @@ through the area's portal link.
   **France** (`/fr`, the mainland and Corsica: the French European Deprivation Index (F-EDI 2021)
   per IRIS, with a caution, and Insee's income, education and employment; every Base Adresse
   Nationale address; homes to rent and buy on the site's map from Bien'ici, and Bien'ici links
-  that carry the drawn area). **Canada** (`/ca`, the whole country since 2026-12-09; `/ca/on`, Ontario alone before it, redirects
+  that carry the drawn area);
+  **Spain** (`/es`: the mainland and the Balearic Islands; the site's own index of
+  income, poverty, work and education per census section from INE; every CartoCiudad address;
+  homes to rent and buy on the site's map from Fotocasa, and Fotocasa links that carry the drawn area). **Canada** (`/ca`, the whole country since 2026-12-09; `/ca/on`, Ontario alone before it, redirects
   there), each province ranked within itself: Statistics Canada's
   Canadian Index of Multiple Deprivation 2021 per dissemination area (its four dimensions), with
   income, education and employment from the 2021 census, every address from the

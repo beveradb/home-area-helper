@@ -1728,3 +1728,44 @@ school only and higher education among adults:
 - Added up to municipalities (weighted by adults), the overall score correlates 0.76 (Spearman
   0.84) with average disposable income and −0.56 (−0.62) with the share at risk of poverty, both
   2024 (`zones.dk.compare_with_income`).
+
+## Spain (`es`)
+
+The mainland and the Balearic Islands, clipped to a ring of the country plus 25 km with its
+corner in the Strait of Gibraltar moved north, so that Ceuta and Morocco are outside
+(`[-9.77, 35.91, 4.77, 44.17]`; `pipeline/hah/regions/es.py`). The Canary Islands (another time
+zone, another extract), Ceuta and Melilla are not part of it. Kilometres. Built in the cloud: run
+`20261208-203510-cbb8` (2026-12-08), then geocode, transit and manifest again on top of it in run
+`20261209-040736-8782` (validated, 0 failures).
+
+- **Zones:** 33,390 of INE's 35,047 census sections in scope (`seccionado_2025`) with
+  homearea.info's own economic-hardship index (no current published index exists: the SEE's
+  IP2011 is from the 2011 census, IP2021 is unpublished; ours agrees with IP2011 at Spearman 0.83).
+  Five measures at equal weights: net income per person and median income per consumption unit
+  and the share below 60% of the median (INE ADRH 2024), unemployment and low education (Censo
+  anual 2024). Indicators `overall` (featured), `income`, `education`, `employment`. Nothing about
+  nationality, birthplace, age, sex or household type is read. `zones.pmtiles` 31 MB.
+- **Addresses:** CartoCiudad (IGN/CNIG, CC BY 4.0), from the countrywide file merged for
+  OpenAddresses, converted by `scripts/make_cartociudad_csv.py`: 13.37 million points, one per
+  number per street per municipality. **Held out** for the search answer key: Valladolid (47186)
+  and Tàrrega (25217), chosen where OpenStreetMap numbers the doors too (85% and 93% of their
+  doors, against 15% for Spain: `scripts/es_osm_address_coverage.py`).
+- **Postcodes:** 10,460 five-digit codes, written before the town ("28013 Madrid"), each at the
+  middle of its CartoCiudad addresses.
+- **Names:** 677,981 places and stations. Place names aren't filed under "de", "la" or Spanish
+  articles (`LANGUAGE_NAME_STOP`), and a shard over 3 MB is split by three letters
+  (`geocode.namesSplit`).
+- **Roads:** walk 12.5 M nodes, 30.6 M edges; cycle 10.8 M, 24.1 M; drive 3.3 M, 7.2 M (profile
+  `es`: 50 in town, 90 outside, 120 on motorways).
+- **Timetables:** see "Spain (`es`)" in `DATA-SOURCES.md`. Metro de Madrid's last file (to
+  2026-05-27) and Vigo's rolling week are read on the same weekday inside their own dates
+  (`Feed.same_weekday`); Andalusia's consortia feed is read since feeds are parsed with commas
+  said and not strictly (quotes left undoubled in its stop names). Service date 2026-12-15: 111
+  feeds, 101 with connections, 729,857 connections (bus 670,788, metro 29,940, rail 18,115, tram
+  10,260, coach 619), 107,435 stops.
+- **Search (corpus, 548 cases, first result right):** 91% overall; addresses 84 to 86%, towns 98%,
+  villages 99%, postcodes 100%.
+- **Basemap:** cut to Spain's outline, to z12 in `es.pmtiles` (293 MB) and z13 in
+  `es-z13.pmtiles` (312 MB).
+- **Homes:** Fotocasa on the map, to rent and buy (listings 0.13.0), and Fotocasa links that
+  carry the drawn area.
