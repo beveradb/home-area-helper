@@ -10,6 +10,7 @@ const PATHS: Record<string, string> = {
   back: "M15 5l-7 7l7 7",
   down: "M6 9l6 6l6-6",
   plus: "M12 5v14M5 12h14",
+  minus: "M5 12h14",
   layers: "M12 4l9 5l-9 5l-9-5zM4 14l8 4.500l8-4.500",
   edit: "M4 20h4L19 9l-4-4L4 16zM13.500 6.500l4 4",
   bin: "M5 7h14M10 7V4.500h4V7M7 7l1 13h8l1-13",
