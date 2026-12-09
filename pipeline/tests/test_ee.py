@@ -292,3 +292,17 @@ def test_build_zones_writes_the_index(cache, tmp_path, monkeypatch):
     assert ids == ["overall", "employment", "education"] and meta["indicators"][0]["featured"]
     assert "our own index" in meta["indicators"][0]["words"]["help"].lower()
     assert "people" in meta["decileNote"]
+
+
+def test_transit_is_read_for_a_day_the_trains_run(monkeypatch, tmp_path):
+    import datetime as dt
+    import os
+
+    seen = []
+    monkeypatch.setattr(ee, "_build_transit", lambda out: seen.append(os.environ.get("HAH_TRANSIT_DATE")) or {})
+    monkeypatch.delenv("HAH_TRANSIT_DATE", raising=False)
+    ee.build_transit(tmp_path)
+    assert seen == ([ee.TRANSIT_DATE] if dt.date.today() < dt.date(2026, 12, 31) else [None])
+    monkeypatch.setenv("HAH_TRANSIT_DATE", "2027-02-02")
+    ee.build_transit(tmp_path)
+    assert seen[-1] == "2027-02-02"

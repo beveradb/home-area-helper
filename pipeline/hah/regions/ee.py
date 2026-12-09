@@ -28,7 +28,8 @@ session that added it, for the owner to check.
   "maantee" and "puiestee" written short (mnt, pst), as the index has them.
 - Postcodes: five digits before the town ("10117 Tallinn"), each at the middle of its addresses
   in the same extract (5,400 codes).
-- Timetables: the ministry's national feed (``estonia_unified_gtfs.zip``, rebuilt daily: every
+- Timetables (``TRANSIT_DATE``: read for Tuesday 2026-12-15 while the feed's trains and trams end
+  on 2026-12-31): the ministry's national feed (``estonia_unified_gtfs.zip``, rebuilt daily: every
   bus, Elron's and Tallinn's trains, Tallinn's trams, the island ferries; free, no key). FlixBus's
   European feed as coaches.
 - Homes: City24 on the map (its own search API, which takes a box, fetched through Firecrawl:
@@ -284,7 +285,24 @@ COUNTRY = Country(
     basemap_outline=("EST", (21.6, 57.4, 28.3, 59.9)),
 )
 REGION = COUNTRY.region
-build_zones, build_roads, build_walkability, _build_geocode, build_basemap, build_transit, build_manifest = COUNTRY.steps()
+build_zones, build_roads, build_walkability, _build_geocode, build_basemap, _build_transit, build_manifest = COUNTRY.steps()
+
+
+#: the day the timetables are read for, until the new year's are in the feed: Elron's trains and
+#: Tallinn's trams run to 2026-12-31 (or to the 13 December timetable change) and the step's own
+#: choice, a Tuesday clear of Christmas, is 2027-01-12, when they have no service (run
+#: 20261209-213223-1a65: 0 rail, 0 tram). ``HAH_TRANSIT_DATE`` still wins; past this date's month the
+#: step chooses again.
+TRANSIT_DATE = "2026-12-15"
+
+
+def build_transit(out_dir: Path) -> dict | None:
+    import datetime as dt
+    import os
+
+    if not os.environ.get("HAH_TRANSIT_DATE") and dt.date.today() < dt.date(2026, 12, 31):
+        os.environ["HAH_TRANSIT_DATE"] = TRANSIT_DATE
+    return _build_transit(out_dir)
 
 
 def build_geocode(out_dir: Path) -> dict:
