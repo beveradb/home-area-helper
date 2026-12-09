@@ -1,65 +1,68 @@
-"""France's neighbourhood measure: homearea.info's own economic-hardship index per IRIS, made
-from INSEE's open tables (2026-12-08). Metropolitan France with Corsica.
+"""France's neighbourhood measure: the French European Deprivation Index (F-EDI) 2021 per IRIS,
+as its publishers score it, with three of INSEE's own figures beside it (2026-12-08).
+Metropolitan France with Corsica.
 
-France publishes no deprivation index with domains. The two published ones are single scores:
-FDep (communes only) and F-EDI (per IRIS, but four of its ten ingredients are protected
-characteristics: households of six or more, single-parent households, foreign nationality,
-unmarried people; they cannot be taken out of one score, so it is not used). So this is our
-index, made the way ``acs.py`` makes the US one (``index.combine``): never call it INSEE's.
+**Overall ("Deprivation")**: F-EDI 2021 (MapInMed and Anticipe, Inserm U1086, Caen; published by
+Santé publique France on Odissé under the Licence Ouverte 2.0), one score per IRIS from ten
+census measures. Andrew, 2026-12-08: where a public deprivation index exists, use it as its
+publisher presents it; what goes into it is the publisher's call. F-EDI publishes the score and
+quintiles; homearea.info ranks the score into tenths among metropolitan France's IRIS (higher
+score = more deprived, so it is turned: 10 the least deprived). **The caution:** four of its ten
+ingredients are protected characteristics (households of six or more people, single-parent
+households, foreign nationality, people who are not married), so the filter carries a short
+reminder (``Indicator.caution``) shown while it is in use. The other six: households without a
+car, overcrowding, not owning one's home, unemployment, manual and lower-grade jobs, and no
+education beyond school. It replaced homearea.info's own economic-hardship index (the overnight
+build of 2026-12-08, never shipped), which left F-EDI out for its protected ingredients.
+
+Not used: **FDep20** (Cnam and Santé publique France): communes only, no licence stated; a check.
+
+**Validation** (``correlations``, measured 2026-12-08 over the IRIS both have): Spearman of the
+F-EDI score, turned so that higher is better off, against the old own index 0.80 (46,777 IRIS),
+the mean standard of living 0.64 (47,996), the poverty share -0.72, unemployment -0.76 and no
+diploma -0.58. Spot checks (mean decile of a commune's IRIS, 10 the least deprived):
+Neuilly-sur-Seine 8.4, Versailles 7.8, Paris 7e 7.1, Paris 16e 6.3; La Courneuve 1.1,
+Saint-Denis 1.2, Roubaix 1.4, Clichy-sous-Bois 1.8, Marseille 15e 1.9. Central Paris ranks lower
+than on income because households without a car and renters count as deprived in F-EDI: the
+income filter is beside it for that.
+
+The other indicators, each ranked into tenths among metropolitan France's IRIS:
+
+- ``income``: the mean standard of living (disposable income per consumption unit, winsorised by
+  INSEE), euros a year: ``sum(ind_snv) / sum(ind)`` over the cells of the Filosofi 2021 200 m
+  grid whose centre is in the IRIS
+- ``employment``: the unemployed as a share of the active population aged 15 to 64, census 2022
+  (``P22_CHOM1564 / P22_ACT1564``), 10 the least unemployment
+- ``education``: people aged 15 or over and out of education with no diploma, or at most the
+  primary certificate, as a share of them, census 2022 (``P22_NSCOL15P_DIPLMIN / P22_NSCOL15P``),
+  10 the fewest
 
 The area is the **IRIS** (INSEE's "îlots regroupés pour l'information statistique"): towns of
 10,000 people or more, and most of 5,000 to 10,000, are cut into IRIS of about 2,000 residents;
 every other commune is one IRIS. 48,569 in metropolitan France (geography of 1 January 2024).
-
-**The index** (decisions by the lead session, 2026-12-08, for the owner to check). Four
-measures, each standardised across France's IRIS, turned so that higher is better, and averaged
-with equal weights; an IRIS needs at least three of them (``MIN_MEASURES``). IRIS are then
-ranked into tenths among metropolitan France's, **10 the least hardship**.
-
-- ``living_standard``: the mean standard of living (disposable income per consumption unit,
-  winsorised by INSEE), euros a year: ``sum(ind_snv) / sum(ind)`` over the cells of the Filosofi
-  2021 200 m grid whose centre is in the IRIS
-- ``poverty``: households below the poverty line (60% of the median standard of living) as a
-  share of households: ``sum(men_pauv) / sum(men)`` over the same cells
-- ``unemployment``: the unemployed as a share of the active population aged 15 to 64, census
-  2022 (``P22_CHOM1564 / P22_ACT1564``)
-- ``no_diploma``: people aged 15 or over and out of education with no diploma, or at most the
-  primary certificate, as a share of them, census 2022 (``P22_NSCOL15P_DIPLMIN / P22_NSCOL15P``)
-
-Three of them are also indicators on their own: ``income`` (the mean standard of living),
-``employment`` (unemployment) and ``education`` (no diploma). Income counts twice in the overall
-index (its level and the share of households in poverty): it is half of it.
+F-EDI 2021 is in the geography of 2023: 48,554 of its codes are the boundaries' too; the 15 IRIS
+whose code changed in 2024 (merged communes) have INSEE's figures but no F-EDI decile.
 
 **Why the grid for income.** Filosofi's own IRIS file has a median for only 14,490 IRIS (towns of
-5,000 or more), and its commune file has no poverty rate outside the big communes and nothing at
-all for 3,600 small ones. The 200 m grid covers every inhabited cell of the country with the
-same four counts, so one method serves everywhere. Each cell goes to the IRIS its centre falls
-in (the cell's corner is in its identifier, in EPSG:3035); a cell whose centre is just outside
-every IRIS (the coast, the border) goes to the nearest one within ``NEAR_DEG``. Cells with fewer
-than 11 households carry values INSEE has imputed from their neighbours (four cells in five,
-holding one person in five): summing to IRIS smooths that out. ``income_check`` compares the
-result with Filosofi's published IRIS medians.
+5,000 or more), and its commune file has nothing for 3,600 small ones. The 200 m grid covers every
+inhabited cell of the country, so one method serves everywhere. Each cell goes to the IRIS its
+centre falls in (the cell's corner is in its identifier, in EPSG:3035); a cell whose centre is
+just outside every IRIS (the coast, the border) goes to the nearest one within ``NEAR_DEG``.
+Cells with fewer than 11 households carry values INSEE has imputed from their neighbours: summing
+to IRIS smooths that out. ``income_check`` compares the result with Filosofi's published IRIS
+medians (Spearman 0.975 over 14,046 IRIS).
 
 **Missing figures.** A rate over fewer than ``MIN_BASE`` people or households is *missing*, not
-zero: the census counts of an IRIS are estimates from a sample in the larger communes. An IRIS
-with fewer than three measures has no index and is left out of the layer (activity zones, and
-communes of a few dozen people).
+zero: the census counts of an IRIS are estimates from a sample in the larger communes.
 
-**Protected characteristics.** Nothing about age, sex, household type, nationality or origin is
-an ingredient. Not read at all: the grid's age bands (``ind_0_3`` … ``ind_80p``), its
-single-parent households (``men_fmp``) and household sizes (``men_1ind``, ``men_5ind``); the
-census tables' breakdowns by sex (``P22_H…``, ``P22_F…``) and by age band, and the census's
-population and household tables (nationality, immigrants, family types), which are not
-downloaded. "Aged 15 to 64" and "aged 15 or over and out of education" appear only as the
-denominators INSEE gives for unemployment and diplomas. Borderline, kept: the share with no
-diploma falls with each generation, so the education measure leans against areas with many old
-people (as Finland's does).
+Nothing about age, sex, household type, nationality or origin is read for the three plain
+figures: the grid's age bands, single-parent households and household sizes, and the census
+tables' breakdowns by sex and age, are not read.
 
-Vintages: the grid is incomes of 2021 (the last Filosofi vintage: INSEE did not produce 2022),
-placed by coordinates, so its commune geography doesn't matter; the census is 2022 in the
-geography of 1 January 2024, which is the boundaries' (IGN and INSEE's Contours… IRIS, edition
-2024). Everything is under the Licence Ouverte / Open Licence 2.0 (Etalab), read on INSEE's
-legal page and data.gouv.fr's record of the boundaries: credit "Insee" and "IGN" with the date.
+Vintages: the grid is incomes of 2021 (the last Filosofi vintage), placed by coordinates; the
+census is 2022 in the geography of 1 January 2024, which is the boundaries' (IGN and INSEE's
+Contours… IRIS, edition 2024). Everything is under the Licence Ouverte / Open Licence 2.0
+(Etalab): credit "Insee", "IGN" and F-EDI's publishers with the date.
 """
 
 from __future__ import annotations
@@ -76,11 +79,11 @@ from pathlib import Path
 import numpy as np
 
 from ..sources import Source, cache_dir, fetch
-from .acs import HARDSHIP_LEVELS
-from .index import Indicator, combine, deciles, geojson_features, index_meta, number, write_zones, zone_data
+from .index import HARDSHIP_LEVELS, Indicator, combine, deciles, geojson_features, index_meta, number, spearman, write_zones, zone_data
 
 NATION = "fr"
 CODE_KEY = "code_iris"  # "751010102": the commune's five characters and the IRIS's four ("0000": the whole commune)
+#: for the old own index, kept as a check on F-EDI (``correlations``): an IRIS needed three of its four measures
 MIN_MEASURES = 3
 #: the fewest people or households a rate is worked out over
 MIN_BASE = 30
@@ -117,6 +120,14 @@ CONTOURS = Source(
     attribution="IGN et Insee, Contours… IRIS, édition 2024",
 )
 CONTOURS_PAGE = "https://geoservices.ign.fr/contoursiris"
+FEDI = Source(
+    key="fr/f-edi-2021-iris.csv",
+    url="https://odisse.santepubliquefrance.fr/api/explore/v2.1/catalog/datasets/"
+        "french-european-deprivation-index-f-edi-2021-par-iris/exports/csv",
+    licence=LICENCE,
+    attribution="MapInMed et Anticipe (Inserm U1086), French European Deprivation Index (F-EDI) 2021 par IRIS, via Santé publique France (Odissé)",
+)
+FEDI_PAGE = "https://odisse.santepubliquefrance.fr/explore/dataset/french-european-deprivation-index-f-edi-2021-par-iris/"
 #: only for ``income_check``: Filosofi's own figures for the IRIS of towns of 5,000 people or more
 FILOSOFI_IRIS = Source(
     key="fr/BASE_TD_FILO_IRIS_2021_DISP_CSV.zip",
@@ -125,23 +136,27 @@ FILOSOFI_IRIS = Source(
     attribution="Insee, Filosofi 2021, revenus et pauvreté des ménages à l'IRIS (revenus disponibles)",
 )
 
-#: measure -> whether higher is better
+#: the measures of the old own index (``own_index``, a check on F-EDI) -> whether higher is better
 MEASURES: dict[str, bool] = {
     "living_standard": True,
     "poverty": False,
     "unemployment": False,
     "no_diploma": False,
 }
-#: the indicators made from one measure each
+#: the indicators made from one of INSEE's figures each
 SINGLE: dict[str, str] = {"income": "living_standard", "employment": "unemployment", "education": "no_diploma"}
 
+CAUTION = ("This score counts large households, single parents, foreign nationality and unmarried people among its "
+           "measures. Use it to understand an area, not to rule people out.")
+
 INDICATORS = [
-    Indicator("overall", "Economic hardship", "homearea.info index from Insee's Filosofi 2021 and census 2022", featured=True,
-              chip="Hardship", scale=("Most hardship", "Least hardship"), ends=("Anywhere", "Only the lowest-hardship areas"),
-              help="Four figures from Insee, France's statistics office, about the people living in a neighbourhood, weighted "
-                   "equally: average income, households below the poverty line, unemployment, and how many adults left "
-                   "education with no diploma. Neighbourhoods are compared with the rest of mainland France and Corsica. "
-                   "homearea.info puts the figures together; it is not an official index."),
+    Indicator("overall", "Deprivation", "French European Deprivation Index (F-EDI) 2021", featured=True,
+              chip="Deprivation", scale=("Most deprived", "Least deprived"), ends=("Anywhere", "Only the least deprived areas"),
+              levels=tuple(HARDSHIP_LEVELS), caution=CAUTION,
+              help="The French European Deprivation Index (F-EDI 2021), made by researchers at Inserm in Caen and "
+                   "published by Santé publique France: one score from ten census measures such as unemployment, "
+                   "jobs, education, cars, crowding, home ownership and the make-up of households. Each "
+                   "neighbourhood is compared with the rest of mainland France and Corsica."),
     Indicator("income", "Income", "Mean standard of living (Filosofi 2021)", featured=True,
               scale=("Lowest incomes", "Highest incomes"), ends=("Anywhere", "Only the highest-income areas"),
               help="The average income after taxes and benefits of the people living there, adjusted for the size of each "
@@ -156,10 +171,10 @@ INDICATORS = [
 ]
 
 DECILE_NOTE = ("Ranked among the neighbourhoods of mainland France and Corsica (Insee's IRIS: a district of about 2,000 "
-               "people in a town, a whole commune elsewhere) on homearea.info's own index, made from Insee's 2021 income "
-               "figures and 2022 census: 1 is the tenth with the most economic hardship, 10 the least.")
-COVERAGE_NOTE = ("Economic hardship is only measured inside France. Places over the border are left out when you use it, and "
-                 "so are business districts and communes with too few inhabitants for a reliable figure.")
+               "people in a town, a whole commune elsewhere): for deprivation, 1 is the most deprived tenth on the F-EDI "
+               "score and 10 the least. F-EDI's publishers give fifths; homearea.info ranks the score into tenths.")
+COVERAGE_NOTE = ("These measures cover France only. Places over the border are left out when you use them, and so are "
+                 "communes with too few inhabitants for a reliable figure.")
 
 
 # ---- boundaries -------------------------------------------------------------------------------
@@ -382,17 +397,46 @@ def read_measures(known: set[str] | None = None) -> dict[str, dict[str, float]]:
     return values
 
 
-def scores(values: dict[str, dict[str, float]]) -> dict[str, float]:
-    """The index before ranking: higher is less hardship."""
+def read_fedi(rows: Iterable[dict]) -> dict[str, float]:
+    """F-EDI's score per IRIS code (higher: more deprived), metropolitan France only (the file
+    holds the overseas départements too, codes starting 97, which are not ranked with it)."""
+    out: dict[str, float] = {}
+    for r in rows:
+        code = (r.get("iris") or "").strip()
+        v = number(r.get("edi"))
+        if code and v is not None and not code.startswith("97"):
+            out[code] = v
+    return out
+
+
+def fedi_scores() -> dict[str, float]:
+    with open(fetch(FEDI), encoding="utf-8-sig", newline="") as f:
+        return read_fedi(csv.DictReader(f, delimiter=";"))
+
+
+def own_index(values: dict[str, dict[str, float]]) -> dict[str, float]:
+    """The old own index (four measures, equal weights; higher is less hardship): a check on F-EDI."""
     return combine([(values[m], up) for m, up in MEASURES.items()], at_least=MIN_MEASURES)
 
 
-def ranked(values: dict[str, dict[str, float]]) -> dict[str, dict[str, int]]:
-    """Deciles per indicator (``ranked[indicator][code]``), **10 the least hardship**."""
-    out = {"overall": deciles(scores(values))}
+def ranked(values: dict[str, dict[str, float]], fedi: dict[str, float]) -> dict[str, dict[str, int]]:
+    """Deciles per indicator (``ranked[indicator][code]``), **10 the least deprived**, among the
+    IRIS in ``fedi`` and ``values`` (the caller keeps both to metropolitan France's boundaries)."""
+    out = {"overall": deciles(fedi, higher_is_better=False)}
     for indicator, measure in SINGLE.items():
         out[indicator] = deciles(values[measure], higher_is_better=MEASURES[measure])
     return out
+
+
+def correlations() -> dict[str, tuple[float, int]]:
+    """F-EDI's score (turned: higher is better off) against INSEE's figures and the old own index:
+    the validation in the module docstring."""
+    names = iris_names(iris_features())
+    values = read_measures(set(names))
+    fedi = {c: -v for c, v in fedi_scores().items() if c in names}
+    return {"own_index": spearman(fedi, own_index(values)), "living_standard": spearman(fedi, values["living_standard"]),
+            "poverty": spearman(fedi, values["poverty"]), "unemployment": spearman(fedi, values["unemployment"]),
+            "no_diploma": spearman(fedi, values["no_diploma"])}
 
 
 def income_check() -> dict:
@@ -414,16 +458,16 @@ def income_check() -> dict:
 
 def meta(zones: int) -> dict:
     sources = [{"name": s.attribution, "licence": s.licence, "url": url}
-               for s, url in ((GRID, GRID_PAGE), (ACTIVITY, ACTIVITY_PAGE), (DIPLOMAS, DIPLOMAS_PAGE), (CONTOURS, CONTOURS_PAGE))]
-    m = index_meta(nations={NATION: ("France", zones)}, indicators=INDICATORS, decile_note=DECILE_NOTE,
-                   coverage_note=COVERAGE_NOTE, sources=sources)
-    # the hardship index's own level words (as the US one's): it doesn't call places "best" and "worst"
-    m["indicators"][0]["words"]["levels"] = [dict(level) for level in HARDSHIP_LEVELS]
-    return m
+               for s, url in ((FEDI, FEDI_PAGE), (GRID, GRID_PAGE), (ACTIVITY, ACTIVITY_PAGE), (DIPLOMAS, DIPLOMAS_PAGE),
+                              (CONTOURS, CONTOURS_PAGE))]
+    return index_meta(nations={NATION: ("France", zones)}, indicators=INDICATORS, decile_note=DECILE_NOTE,
+                      coverage_note=COVERAGE_NOTE, sources=sources)
 
 
 def build_zones(out_dir: Path) -> dict:
     """Write ``zones.pmtiles`` and ``zones-meta.json`` for France."""
     names = iris_names(iris_features())
-    data = zone_data(NATION, names, ranked(read_measures(set(names))))
+    fedi = {c: v for c, v in fedi_scores().items() if c in names}
+    # every IRIS with any figure: the 15 whose code changed after F-EDI's geography keep INSEE's
+    data = zone_data(NATION, names, ranked(read_measures(set(names)), fedi), need="")
     return write_zones(out_dir, iris_features(), data, CODE_KEY, None, lambda counts: meta(counts[NATION]))

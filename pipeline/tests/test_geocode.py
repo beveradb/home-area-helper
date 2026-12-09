@@ -190,6 +190,15 @@ def test_build_nl_postcodes(tmp_path):
     assert json.loads((tmp_path / "geocode/pc/3511.json").read_text()) == {"3511AB": [5.111, 52.091], "3511": [5.111, 52.091]}
 
 
+def test_a_heavy_names_shard_keeps_its_best_ranked_entries(tmp_path):
+    entries = [[f"Champ {i}", "locality", 1.0, 45.0, 40, ""] for i in range(200)] + [["Chartres", "city", 1.5, 48.4, 100_000, ""]]
+    stats = write_gazetteer(entries, tmp_path, max_bytes=2_000)
+    shard = json.loads((tmp_path / "geocode/names/ch.json").read_text())
+    assert shard[0][0] == "Chartres" and len(shard) < 201 and len((tmp_path / "geocode/names/ch.json").read_bytes()) <= 2_000
+    assert stats["namesTrimmed"]["ch"] == 201 - len(shard)
+    assert write_gazetteer(entries[:3], tmp_path / "small").get("namesTrimmed") is None
+
+
 def test_a_shard_still_too_heavy_keeps_its_best_ranked(tmp_path):
     entries = [[f"Toledo {i}", "hamlet", -4.0, 39.9, i, ""] for i in range(50)]
     stats = write_gazetteer(entries, tmp_path, max_bytes=400)

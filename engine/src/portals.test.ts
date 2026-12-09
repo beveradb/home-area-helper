@@ -225,3 +225,22 @@ describe("ImmoScout24 (Germany)", () => {
     }
   });
 });
+
+describe("Bien'ici (France)", () => {
+  const pentagon: Position[] = [[4.82, 45.75], [4.86, 45.745], [4.875, 45.765], [4.85, 45.785], [4.815, 45.772], [4.82, 45.75]];
+  test("the area as a polyline, latitude first, with a camera on its middle; rent and buy", () => {
+    const [rent] = areaLinks([pentagon], { channel: "rent", propertyType: "any" }, ["bienici"]);
+    const u = new URL(rent.url);
+    expect(u.pathname).toBe("/recherche/location/zone-recherchee");
+    const pts = polyline.decode(u.searchParams.get("limite")!);
+    expect(pts[0]).toEqual(pts[pts.length - 1]);
+    expect(pts).toContainEqual([45.75, 4.82]);
+    const [zoom, lon, lat] = u.searchParams.get("camera")!.split("_").map(Number);
+    expect(zoom).toBeGreaterThanOrEqual(11);
+    expect(zoom).toBeLessThanOrEqual(14);
+    expect(lon).toBeCloseTo(4.845, 3);
+    expect(lat).toBeCloseTo(45.765, 3);
+    const [buy] = areaLinks([pentagon], { channel: "buy", propertyType: "any" }, ["bienici"]);
+    expect(new URL(buy.url).pathname).toBe("/recherche/achat/zone-recherchee");
+  });
+});
