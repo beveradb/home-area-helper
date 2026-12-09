@@ -1,5 +1,5 @@
 /** One small authored icon set: 24 px grid, 2 px round strokes. */
-const PATHS: Record<string, string> = {
+export const PATHS: Record<string, string> = {
   search: "M11 4a7 7 0 1 1 0 14a7 7 0 0 1 0-14zM20 20l-4-4",
   areas: "M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 0 1 13 0C18.500 15.400 12 21 12 21zM12 8.200a2.300 2.300 0 1 0 0 4.600a2.300 2.300 0 0 0 0-4.600z",
   saved: "M6.500 4h11v16.500l-5.500-4l-5.500 4z",

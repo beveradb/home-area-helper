@@ -38,14 +38,19 @@ export interface PointCheck {
   error?: string;
 }
 /**
- * Explanatory map layers. Ruled-out areas and reach are off unless asked for ("Why these
- * areas?"); the outline of where you chose to look is on, because it is the edge of the answer.
+ * Explanatory map layers, drawn only while "Why these areas?" is open: what was ruled out, how
+ * far each way of travelling reaches, and the edge of where you chose to look. Opening the sheet
+ * turns them all on; closing it leaves the answer (and the edge of the search, which is the edge
+ * of the answer).
  */
 export interface WhyLayers {
   excluded: boolean;
-  reach: boolean;
   extent: boolean;
+  /** reach shapes switched off, by reachKey(target, mode) */
+  hiddenReach: string[];
 }
+export const reachKey = (target: number, mode: string): string => `${target}:${mode}`;
+export const allWhyLayers = (): WhyLayers => ({ excluded: true, extent: true, hiddenReach: [] });
 export interface Notice {
   text: string;
   undo?: () => void | Promise<void>;
@@ -330,7 +335,7 @@ export const useApp = create<AppState>((set, get) => {
     fallbackOk: {},
     activeTarget: null,
     choropleth: null,
-    why: { excluded: false, reach: false, extent: true },
+    why: allWhyLayers(),
     saved: [],
     notice: null,
     viewBBox: null,
@@ -485,7 +490,8 @@ export const useApp = create<AppState>((set, get) => {
     // leaving Search while "Where are you looking?" is up to change region means not changing it
     setView: (view) => set(get().regionAsk?.from === "change" && view !== "search" ? { view, regionAsk: null } : { view }),
     // the checked spot goes with its sheet: another sheet, or none, takes the pin away
-    openSheet: (sheet) => set(sheet?.kind === "check" ? { sheet } : { sheet, check: null }),
+    openSheet: (sheet) =>
+      set(sheet?.kind === "check" ? { sheet } : sheet?.kind === "why" ? { sheet, check: null, why: allWhyLayers() } : { sheet, check: null }),
     selectArea: (index, from = "list") => set({ selectedArea: index === null ? null : { index, from } }),
     async checkPoint(at, label) {
       const resultFor = get().resultFor;

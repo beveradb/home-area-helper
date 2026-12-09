@@ -12,6 +12,10 @@ import { isPending, useApp } from "../state/store";
 import { setMapInstance } from "./instance";
 import { areaLabel, zonePopup } from "./nodes";
 import { ACTION, BANDS, bandedTile, buildStyle, decileColourExpr, INK, RULED_OUT, WALK_SHADE } from "./style";
+import { placeEdgeLabels, type EdgeShape } from "./edgeLabels";
+import { reachLayers } from "./whyLayers";
+import { PATHS } from "../components/Icon";
+import { areaChip } from "../words";
 import { initialBounds } from "./initialView";
 
 let protocolAdded = false;
@@ -36,6 +40,43 @@ function resultBounds(result: QueryResult | null): maplibregl.LngLatBounds | nul
   return b;
 }
 
+/** Grey diagonal hatching for "ruled out", drawn once into an image the map can repeat. */
+function hatch(): { width: number; height: number; data: Uint8Array } {
+  const n = 10;
+  const data = new Uint8Array(n * n * 4);
+  for (let y = 0; y < n; y++)
+    for (let x = 0; x < n; x++) {
+      const i = (y * n + x) * 4;
+      const line = (x + y) % n < 2;
+      // #8A7F8E: solid on the stripes, faint between them
+      data.set([0x8a, 0x7f, 0x8e, line ? 230 : 70], i);
+    }
+  return { width: n, height: n, data };
+}
+
+/** A why layer's name on the map: its colour, an icon from the app's set, and plain text. */
+function whyLabel(text: string, colour: string, kind: string, icon?: string): HTMLElement {
+  const node = document.createElement("div");
+  node.className = `why-label why-${kind}`;
+  node.style.setProperty("--c", colour);
+  if (icon && PATHS[icon]) {
+    const dot = document.createElement("span");
+    dot.className = "why-dot";
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", "14");
+    svg.setAttribute("height", "14");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    path.setAttribute("d", PATHS[icon]);
+    svg.append(path);
+    dot.append(svg);
+    node.append(dot);
+  }
+  node.append(document.createTextNode(text));
+  return node;
+}
+
 function boundsOfRing(ring: number[][]): maplibregl.LngLatBounds {
   const b = new maplibregl.LngLatBounds(ring[0] as LngLat, ring[0] as LngLat);
   ring.forEach((p) => b.extend(p as LngLat));
@@ -54,6 +95,10 @@ export function MapView() {
   const area = useApp((s) => s.search.area);
   const choropleth = useApp((s) => s.choropleth);
   const why = useApp((s) => s.why);
+  // the explanatory layers show only while "Why these areas?" is open
+  const whyOpen = useApp((s) => s.sheet?.kind === "why");
+  const search = useApp((s) => s.search);
+  const whyLabels = useRef<maplibregl.Marker[]>([]);
   const selected = useApp((s) => s.selectedArea);
   const names = useApp((s) => s.areaNames);
   const named = useApp((s) => s.areasNamed);
@@ -123,8 +168,13 @@ export function MapView() {
         firstLabel,
       );
       map.addLayer({ id: "extent-line", type: "line", source: "extent", paint: { "line-color": INK, "line-width": 1.5, "line-dasharray": [1, 2], "line-opacity": 0.7 } }, firstLabel);
-      map.addLayer({ id: "excluded-fill", type: "fill", source: "excluded", paint: { "fill-color": RULED_OUT, "fill-opacity": 0.3 } }, firstLabel);
-      map.addLayer({ id: "modes-line", type: "line", source: "modes", paint: { "line-color": INK, "line-width": 2, "line-dasharray": [2, 1.5], "line-opacity": 0.75 } }, firstLabel);
+      // ruled out: grey hatching, so it reads as "not here" over any colour beneath
+      if (!map.hasImage("ruled-out")) map.addImage("ruled-out", hatch());
+      map.addLayer({ id: "excluded-fill", type: "fill", source: "excluded", paint: { "fill-pattern": "ruled-out" } }, firstLabel);
+      map.addLayer({ id: "excluded-line", type: "line", source: "excluded", paint: { "line-color": RULED_OUT, "line-width": 1.5 } }, firstLabel);
+      // how far each way of travelling reaches: its own colour, a pale fill and a solid edge
+      map.addLayer({ id: "modes-fill", type: "fill", source: "modes", paint: { "fill-color": ["get", "c"], "fill-opacity": 0.16 } }, firstLabel);
+      map.addLayer({ id: "modes-line", type: "line", source: "modes", layout: { "line-join": "round" }, paint: { "line-color": ["get", "c"], "line-width": 2.5, "line-opacity": 0.9 } }, firstLabel);
       // the answer: one solid colour with a white edge, stronger when selected
       map.addLayer(
         { id: "result-fill", type: "fill", source: "result", paint: { "fill-color": ACTION, "fill-opacity": ["case", ["==", ["get", "sel"], 1], 0.95, 0.85], "fill-opacity-transition": { duration: ms(350) } } },
@@ -219,14 +269,14 @@ export function MapView() {
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready || !map.getSource("result")) return;
-    const modeFeatures: GeoJSON.Feature[] = [];
-    if (why.reach)
-      result?.targets.forEach((t, ti) => {
-        for (const geom of Object.values(t.modes) as GeoJSON.MultiPolygon[]) modeFeatures.push({ type: "Feature", properties: { target: ti }, geometry: geom });
-      });
-    (map.getSource("extent") as GeoJSONSource).setData(result?.extent && why.extent ? { type: "Feature", properties: {}, geometry: result.extent } : EMPTY);
+    const st = useApp.getState();
+    const reach = whyOpen && st.manifest ? reachLayers(result, st.search, st.manifest).filter((l) => !why.hiddenReach.includes(l.key)) : [];
+    const modeFeatures: GeoJSON.Feature[] = reach.map((l) => ({ type: "Feature", properties: { c: l.colour }, geometry: l.geometry }));
+    // the edge of the search is the edge of the answer: shown unless switched off in the sheet
+    const showExtent = !whyOpen || why.extent;
+    (map.getSource("extent") as GeoJSONSource).setData(result?.extent && showExtent ? { type: "Feature", properties: {}, geometry: result.extent } : EMPTY);
     (map.getSource("modes") as GeoJSONSource).setData({ type: "FeatureCollection", features: modeFeatures });
-    (map.getSource("excluded") as GeoJSONSource).setData(result?.excluded && why.excluded ? { type: "Feature", properties: {}, geometry: result.excluded } : EMPTY);
+    (map.getSource("excluded") as GeoJSONSource).setData(result?.excluded && whyOpen && why.excluded ? { type: "Feature", properties: {}, geometry: result.excluded } : EMPTY);
     (map.getSource("result") as GeoJSONSource).setData({
       type: "FeatureCollection",
       features: (result?.result.coordinates ?? []).map((rings, i) => ({
@@ -235,14 +285,74 @@ export function MapView() {
         geometry: { type: "Polygon", coordinates: rings },
       })),
     });
-  }, [result, why, selected, ready]);
+  }, [result, why, whyOpen, selected, ready]);
 
   // while a changed search is being worked out the old answer fades back, then the new one arrives
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready || !map.getLayer("result-fill")) return;
-    map.setPaintProperty("result-fill", "fill-opacity", stale ? 0.3 : ["case", ["==", ["get", "sel"], 1], 0.95, 0.85]);
-  }, [stale, ready]);
+    // while "Why these areas?" is open the answer lets the layers beneath show through it
+    map.setPaintProperty("result-fill", "fill-opacity", stale ? 0.3 : whyOpen ? 0.45 : ["case", ["==", ["get", "sel"], 1], 0.95, 0.85]);
+    map.setPaintProperty("result-edge", "line-opacity", whyOpen ? 0 : 1);
+  }, [stale, whyOpen, ready]);
+
+  // each "why" layer named on its own edge, inside the visible map; re-placed as the map moves
+  useEffect(() => {
+    const map = mapRef.current;
+    const clear = () => {
+      whyLabels.current.forEach((m) => m.remove());
+      whyLabels.current = [];
+    };
+    clear();
+    const st = useApp.getState();
+    if (!map || !ready || !whyOpen || !result || !st.manifest) return;
+    const items: { id: string; text: string; icon?: string; colour: string; kind: string; geometry: GeoJSON.MultiPolygon }[] = [];
+    for (const l of reachLayers(result, search, st.manifest))
+      if (!why.hiddenReach.includes(l.key)) items.push({ id: l.key, text: l.label, icon: l.mode, colour: l.colour, kind: "reach", geometry: l.geometry });
+    if (result.excluded && why.excluded) items.push({ id: "excluded", text: "Ruled out", icon: "minus", colour: RULED_OUT, kind: "excluded", geometry: result.excluded });
+    if (result.extent && why.extent && search.area)
+      items.push({ id: "extent", text: areaChip(search.area, st.manifest.units === "imperial"), colour: INK, kind: "extent", geometry: result.extent });
+    if (!items.length) return;
+    const markersById = new Map(items.map((it) => [it.id, new maplibregl.Marker({ element: whyLabel(it.text, it.colour, it.kind, it.icon), anchor: "center" })]));
+    whyLabels.current = [...markersById.values()];
+    const place = () => {
+      const canvas = map.getCanvas();
+      const width = canvas.clientWidth;
+      // on a phone the sheet covers the bottom of the map: only the part above it counts
+      const box = canvas.getBoundingClientRect();
+      const sheet = document.querySelector("dialog.sheet[open]")?.getBoundingClientRect();
+      const covered = sheet && sheet.left <= box.left + 1 && sheet.right >= box.right - 1 && sheet.top > box.top && sheet.top < box.bottom;
+      const height = covered ? sheet.top - box.top : canvas.clientHeight;
+      const shapes: EdgeShape[] = items.map((it) => ({
+        id: it.id,
+        rings: it.geometry.coordinates.map((poly) => poly[0].map((c) => {
+          const p = map.project(c as [number, number]);
+          return [p.x, p.y] as [number, number];
+        })),
+      }));
+      const spots = placeEdgeLabels(shapes, { width, height, margin: 8, box: { w: 180, h: 36 } });
+      for (const [id, mk] of markersById) {
+        const spot = spots[id];
+        if (!spot) {
+          mk.remove();
+          continue;
+        }
+        const ll = map.unproject(spot);
+        mk.setLngLat(ll).addTo(map);
+      }
+    };
+    place();
+    // and again once the sheet has opened and taken its place on screen
+    const frame = requestAnimationFrame(place);
+    map.on("moveend", place);
+    map.on("resize", place);
+    return () => {
+      map.off("moveend", place);
+      map.off("resize", place);
+      cancelAnimationFrame(frame);
+      clear();
+    };
+  }, [result, search, why, whyOpen, ready]);
 
   // area names on the map: the bigger areas only, so they don't pile up
   useEffect(() => {
