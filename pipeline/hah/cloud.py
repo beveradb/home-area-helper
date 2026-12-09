@@ -43,6 +43,8 @@ BUILDER_SCRIPT = Path(__file__).resolve().parents[1] / "cloud" / "builder.sh"
 SIZES = {
     "large": ["m8gd.4xlarge", "m7gd.4xlarge", "r8gd.2xlarge", "r7gd.2xlarge", "m6gd.4xlarge"],
     "small": ["m8gd.2xlarge", "m7gd.2xlarge", "r8gd.xlarge", "r7gd.xlarge", "m6gd.2xlarge"],
+    # 128 GB, still 16 vCPU (the on-demand quota): Canada's walkability step was killed at 64 GB
+    "xlarge": ["r8gd.4xlarge", "r7gd.4xlarge", "r6gd.4xlarge"],
 }
 DEFAULT_MAX_HOURS = 6
 QUOTA_CODES = ("VcpuLimitExceeded", "MaxSpotInstanceCountExceeded", "InstanceLimitExceeded")
@@ -505,7 +507,7 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
 
     def launch_opts(p: argparse.ArgumentParser) -> None:
         p.add_argument("--ref", default="HEAD", help="commit or branch to build (must be pushed); default HEAD")
-        p.add_argument("--size", choices=sorted(SIZES), default="large", help="large: 16 vCPU 64 GB; small: 8 vCPU 32 GB")
+        p.add_argument("--size", choices=sorted(SIZES), default="large", help="large: 16 vCPU 64 GB; small: 8 vCPU 32 GB; xlarge: 16 vCPU 128 GB")
         p.add_argument("--on-demand", action="store_true", help="not spot (dearer; can't be interrupted)")
         p.add_argument("--max-hours", type=int, default=DEFAULT_MAX_HOURS, help="the builder powers off after this")
         p.add_argument("--cache", nargs="+", metavar="PREFIX",
