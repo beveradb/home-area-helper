@@ -1498,7 +1498,44 @@ Tenths, 10 the least hardship (overall / education / employment), from the zones
 - Prague and Brno: 82 of their 86 boroughs are in the top tenth and the other 4 in the ninth
   (Praha 14 and Brno-sever are 10). This is the measure's weak point inside the two cities.
 
-## Ontario (`ca-on`)
+## Canada (`ca`, since 2026-12-09; replaces `ca-on`)
+
+The whole country as one region (`pipeline/hah/regions/ca.py`), built in the cloud: a 6.5 GB extract
+and 7.5 million register addresses. `/ca/on` redirects to `/ca`. What every province shares is
+in `ca_province.py`, and Ontario's section below still describes the parts that work the same way.
+- **Zones:** each of the ten provinces is built as its own region builds it (the CIMD's regional
+  layer and Census figures, ranked within the province) and is a nation of one layer
+  (`zones/ca.py`, `national_zones_builder`): 55,726 dissemination areas (Ontario 20,159, Quebec
+  13,537, British Columbia 7,394, Alberta 6,025 …). The territories have no index.
+- **Addresses:** the National Address Register for all ten provinces (`make_nar_csv.py` per
+  province, joined into `ca/nar-ca.csv`). 6,350,983 indexed. Held out for the answer key:
+  Peterborough and Chatsworth (Ontario), Sherbrooke (Quebec) and Kamloops (British Columbia).
+  908,341 postal codes, plus GeoNames' points for codes with no address.
+- **Places:** levels 2, 4, 6 and 8, with the province shown after a place ("Kingston, Ontario").
+  Abbreviations after a place are dropped ("ON", "Que.", "B.C."); full province names are kept.
+- **Timetables:** every active Canadian feed (55,269 stops, 411,353 connections for Tuesday
+  2027-01-12), each read on its own clock.
+- **Walkability:** built in 99 chunks (`walkability/build.py`). One 100 m grid in one UTM zone
+  would have been 2.1 billion cells, and was killed at 64 GB and at 128 GB.
+- **Basemap:** cut to Canada's land, to z13: 4.5 GB in 14 files. z0–9 is one file; z10–11, z12
+  and z13 are split by area into 3, 3 and 7 stripes, each under 450 MB (`basemap.py`, `x` in
+  `basemap.more`).
+- **Homes:** Redfin.ca for the whole country (listings 0.13.0, `ca`). Its search goes by the drawn
+  shape whatever the market. Kijiji's point-and-radius link for rentals.
+- **Build** (`hah cloud build ca --step-by-step`, m8gd.4xlarge on demand):
+
+  | Step | Time |
+  |---|---|
+  | zones | 51 s |
+  | roads | 38 min |
+  | geocode | 17 min |
+  | basemap | 3.6 min |
+  | walkability | 7.9 min |
+  | transit | 43 s |
+
+  141,704 files, 1.8 GB without the basemap. `hah validate`: 25 checks, none failed.
+
+## Ontario (`ca-on`, 2026-12-08 to 2026-12-09; now part of `ca`)
 
 The first Canadian province, at `/ca/on`: Canada goes province by province, as the USA goes
 state by state (`pipeline/hah/regions/ca_province.py` holds what provinces share, `ca_on.py`

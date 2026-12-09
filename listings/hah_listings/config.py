@@ -352,6 +352,18 @@ REGIONS: dict[str, RegionConfig] = {
         currency="CAD",
         redfin_origin="https://www.redfin.ca",
     ),
+    # Canada, the whole country (pipeline/hah/regions/ca.py). Redfin.ca searches by the drawn shape whatever
+    # the market (checked 2026-12-08: a Vancouver polygon gave the same 50 homes with "ontario" and
+    # "british-columbia"), so one market serves every province (not "ontario", which ca-on uses while it is
+    # live: markets stay one a region). For sale only: Redfin.ca has no rentals.
+    "ca": RegionConfig(
+        id="ca",
+        bbox=(-141.01, 41.68, -52.62, 83.11),
+        adapters=["redfin"],
+        redfin_market="british-columbia",
+        currency="CAD",
+        redfin_origin="https://www.redfin.ca",
+    ),
     # Ireland: the whole island, as the region's data is (pipeline/hah/regions/ie.py). Daft first (a point
     # and radius around the cell; homes kept by their own coordinates), PropertyPal when Daft is paused
     # or spent (adapters/daft.py, adapters/propertypal.py). Prices in euro.

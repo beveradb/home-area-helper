@@ -3,7 +3,9 @@
 /nl / 200
 /au / 200
 /be / 200
-/ca/on / 200
+/ca / 200
+# Ontario was its own region until Canada was built whole (2026-12-08)
+/ca/on /ca 301
 /cz / 200
 /dk / 200
 /es / 200

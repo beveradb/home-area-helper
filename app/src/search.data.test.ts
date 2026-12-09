@@ -312,8 +312,16 @@ const CASES: Record<string, Case[]> = {
     { q: "8000", expect: { label: "8000", kind: "postcode" }, near: [10.2, 56.155], km: 4 },
     { q: "DTU", expect: (r) => /Danmarks Tekniske Universitet/.test(r.label), near: [12.515, 55.782], km: 1.5 },
   ],
-  "ca-on": [
+  ca: [
     { q: "Toronto", expect: { label: "Toronto", kind: "city" }, near: [-79.384, 43.653], km: 5 },
+    { q: "Montréal", expect: { label: "Montréal" }, near: [-73.567, 45.509], km: 6 },
+    { q: "Montreal", expect: { label: "Montréal" }, near: [-73.567, 45.509], km: 6 },
+    { q: "Vancouver", expect: { label: "Vancouver" }, near: [-123.116, 49.246], km: 6 },
+    { q: "Calgary", expect: { label: "Calgary" }, near: [-114.066, 51.045], km: 8 },
+    { q: "Halifax", expect: { label: "Halifax" }, near: [-63.575, 44.649], km: 8 },
+    { q: "Kingston, ON", expect: { label: "Kingston" }, near: [-76.486, 44.231], km: 6 },
+    { q: "H2X", expect: { label: "H2X", kind: "postcode" }, near: [-73.57, 45.512], km: 2 },
+    { q: "1155 Rue Metcalfe, Montréal, QC H3B 2V6", expect: (r) => /Metcalfe/.test(r.label), near: [-73.5715, 45.4996], km: 0.4 },
     { q: "Ottawa", expect: { label: "Ottawa" }, near: [-75.69, 45.421], km: 5 },
     { q: "Thunder Bay", expect: { label: "Thunder Bay" }, near: [-89.26, 48.406], km: 6 },
     // a full postal code, and its first three characters alone

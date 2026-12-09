@@ -237,6 +237,14 @@ async def test_ontario_is_asked_of_redfin_ca_and_its_homes_link_there():
     assert REGIONS["us-sc"].redfin_origin == "https://www.redfin.com"
 
 
+def test_canada_is_one_redfin_ca_region_whatever_the_province():
+    """Redfin.ca searches by the drawn shape, not the market: the whole country has one."""
+    ca = REGIONS["ca"]
+    assert (ca.redfin_origin, ca.currency, ca.adapters, ca.channels) == ("https://www.redfin.ca", "CAD", ["redfin"], {})
+    w, s, e, n = ca.bbox
+    assert w < -140 and e > -53 and s < 42 and n > 83  # Yukon to Newfoundland, Point Pelee to Ellesmere
+
+
 @respx.mock
 async def test_rent_tags_from_the_record():
     respx.get(RENT_URL).respond(200, json=fixture_json("redfin_rent.json"))

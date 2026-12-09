@@ -107,8 +107,8 @@ through the area's portal link.
   **Czechia** (`/cz`: the site's own index per municipality and city borough; every RÚIAN
   address; homes on the site's map from Sreality); **Denmark** (`/dk`: the site's own index of
   work and education per parish from Statistics Denmark; every DAR address; homes for sale on the
-  site's map from Boligsiden, rentals from BoligPortal, Boligsiden links that carry the drawn area). **Ontario** (`/ca/on`), the first Canadian
-  province (Canada goes province by province, as the USA goes by state): Statistics Canada's
+  site's map from Boligsiden, rentals from BoligPortal, Boligsiden links that carry the drawn area). **Canada** (`/ca`, the whole country since 2026-12-09; `/ca/on`, Ontario alone before it, redirects
+  there), each province ranked within itself: Statistics Canada's
   Canadian Index of Multiple Deprivation 2021 per dissemination area (its four dimensions), with
   income, education and employment from the 2021 census, every address from the
   National Address Register, postal codes, homes for sale on the site's map from Redfin.ca and
