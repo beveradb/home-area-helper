@@ -153,3 +153,48 @@ def test_band_polygons_and_clip():
     assert sub.score.shape[0] <= 8 and sub.score.shape[1] <= 8
     assert np.nanmax(sub.score) == 75
     assert g.sample(np.array([p70.centroid.x]), np.array([p70.centroid.y]))[0] == 75
+
+
+# ---- a region too big for one grid is built in chunks (Canada, 2026-12-08) -----------------------
+from hah.walkability import build as B  # noqa: E402
+
+
+def test_chunk_boxes_cover_the_region_exactly():
+    boxes = B.chunk_boxes((-141.0, 41.7, -52.6, 83.1))
+    assert boxes[0][:2] == (-141.0, 41.7) and boxes[-1][2:] == (-52.6, 83.1)
+    area = sum((b[2] - b[0]) * (b[3] - b[1]) for b in boxes)
+    assert abs(area - (141.0 - 52.6) * (83.1 - 41.7)) < 1e-6
+    assert B.grid_cells((-141.0, 41.7, -52.6, 83.1)) > B.MAX_CELLS > B.grid_cells((5.6, 49.4, 6.7, 50.3))  # Canada, Luxembourg
+
+
+def test_subgraph_keeps_only_edges_between_kept_nodes():
+    g = line_graph(5, 100.0)
+    keep = np.array([False, True, True, True, False])
+    sub = B.subgraph(g, keep)
+    assert sub.n_nodes == 3 and set(zip(sub.src.tolist(), sub.dst.tolist())) <= {(a, b) for a in range(3) for b in range(3)}
+    assert sub.n_edges == sum(1 for s, d in zip(g.src, g.dst) if keep[s] and keep[d])
+
+
+def test_chunks_give_the_same_bands_as_one_grid(monkeypatch):
+    """A 3 km street with its shops at the west end, cut by chunk edges: the clipped chunks'
+    polygons cover what one grid's do, and never cross their own chunk."""
+    import shapely
+    from shapely.geometry import box, shape
+
+    g = line_graph(31, 100.0)
+    west = np.array([[g.lon[0], g.lat[0]]] * 10)
+    pois = {c: west[: len(w)] for c, w in S.WEIGHTS.items()}
+    bbox = (float(g.lon.min()) - 0.01, float(g.lat.min()) - 0.01, float(g.lon.max()) + 0.01, float(g.lat.max()) + 0.01)
+    whole = shapely.union_all([poly for v, poly in B.band_polygons(score_grid(g, pois, bbox)[0]) if v >= 50])
+    monkeypatch.setattr(B, "CHUNK_LON", 0.012)
+    monkeypatch.setattr(B, "CHUNK_LAT", 0.02)
+    feats, stats = B.chunked_band_features(g, pois, bbox)
+    feats = list(feats)
+    assert stats["chunks"] >= 2 and feats
+    boxes = [box(*b) for b in B.chunk_boxes(bbox, B.CHUNK_LON, B.CHUNK_LAT)]
+    for f in feats:
+        geom = shape(f["geometry"])
+        assert any(b.buffer(1e-9).contains(geom) for b in boxes)  # clipped to one chunk
+    chunked = shapely.union_all([shape(f["geometry"]) for f in feats if f["properties"]["s"] >= 50])
+    # the same walkable area, give or take the grid's alignment
+    assert abs(chunked.area - whole.area) / whole.area < 0.15

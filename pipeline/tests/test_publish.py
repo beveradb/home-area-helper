@@ -285,3 +285,14 @@ def test_stage_copies_when_a_hard_link_is_refused(tmp_path, monkeypatch):
     staging.mkdir()
     assert stage(region, staging) == (0, 1)
     assert (staging / "raw/basemap/lu.pmtiles").read_bytes().startswith(b"PMTiles")
+
+
+def test_retire_takes_a_region_out_and_keeps_its_files(r2):
+    r2.objects["regions.json"] = json.dumps({"regions": [{"id": "ca-on", "path": "ca-on/b", "previous": "ca-on/a"},
+                                                         {"id": "ca", "path": "ca/v1"}]})
+    r2.objects["ca-on/b/manifest.json"] = "{}"
+    pub.retire("ca-on")
+    assert [r["id"] for r in json.loads(r2.objects["regions.json"])["regions"]] == ["ca"]
+    assert "ca-on/b/manifest.json" in r2.objects  # a tab opened before keeps working
+    with pytest.raises(SystemExit, match="not in regions.json"):
+        pub.retire("ca-on")

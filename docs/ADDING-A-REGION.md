@@ -49,7 +49,7 @@ What else it does:
   A `--detach`ed run shows `interrupted` in `hah cloud status`: start it again with `--on-demand`.
   A followed run tries spot twice more before on demand: reclaims come in waves (all three
   builders running at 20:50 UTC on 2026-12-08 were taken at once), and the account's on-demand
-  quota is 16 vCPUs (one large builder; an increase to 64 was asked for on 2026-12-08).
+  quota was 16 vCPUs. Since 2026-12-09 it is 64 on demand and 96 spot (four and six large builders).
 - **Long builds: `hah cloud build <id> --step-by-step`.** Each build step (zones, roads, geocode,
   basemap, …) runs on its own builder, starting from the saved output of the steps before it
   (`--from`). An interruption then loses one step of a few minutes. If a step fails, the command
@@ -72,6 +72,8 @@ reuses.
 REGION = {"id": "us-sc", "name": "South Carolina", "bbox": [w, s, e, n],
           "defaultView": {"center": [lon, lat], "zoom": 7}, "units": "imperial"}
 # optional: AREA = Area([[lon, lat], ...]), a ring to clip to when the rectangle is a poor fit
+# The map opens on the whole region, its AREA or else its bbox, fitted to the screen (since
+# 2026-12-09: app/src/map/initialView.ts). defaultView's centre is only a hint for search.
 
 def build_zones(out_dir): ...     # → zones.pmtiles + zones-meta.json
 def build_roads(out_dir): ...     # usually: roads.build.build_roads(fetch(OSM_EXTRACT), out_dir)

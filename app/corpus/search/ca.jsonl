@@ -1,0 +1,660 @@
+{"q": "1590 rue john-griffith sherbrooke", "cat": "address-typed", "at": [-71.91536, 45.41309], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "592 McKellar Street, Peterborough K9J 7C2, Canada", "cat": "address-full", "at": [-78.32588, 44.27986], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "875 Rue Larocque, Sherbrooke", "cat": "address", "at": [-71.89098, 45.39289], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1177 rue samuel-brisson sherbrooke", "cat": "address-typed", "at": [-71.84163, 45.41961], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "2053 Skeena Drive, Kamloops V2E 2M4, Canada", "cat": "address-full", "at": [-120.26318, 50.66012], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "1066 raven drive kamloops", "cat": "address-typed", "at": [-120.3682, 50.72263], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "4443 rue de gatineau sherbrooke", "cat": "address-typed", "at": [-71.99431, 45.3359], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "13 Rideau Crescent, Peterborough", "cat": "address", "at": [-78.30488, 44.28474], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "663 Rue de Vichy, Sherbrooke J1N 1Z2, Canada", "cat": "address-full", "at": [-71.96833, 45.37694], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "379 Dominion Crescent, Peterborough", "cat": "address", "at": [-78.33443, 44.31774], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "595 Rue du Québec, Sherbrooke", "cat": "address", "at": [-71.90496, 45.40754], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1085 Rue Samuel-Brisson, Sherbrooke J1E 0B8, Canada", "cat": "address-full", "at": [-71.8437, 45.42001], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "160 Rue de l'Ancêtre, Sherbrooke", "cat": "address", "at": [-72.03943, 45.34122], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1710 chemin des pèlerins sherbrooke", "cat": "address-typed", "at": [-71.88644, 45.42995], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "928 northminster avenue peterborough", "cat": "address-typed", "at": [-78.32975, 44.32349], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "215 Rue Codère, Sherbrooke", "cat": "address", "at": [-71.87759, 45.41035], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "908 Southill Street, Kamloops V2B 5M2, Canada", "cat": "address-full", "at": [-120.3979, 50.70303], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "1597 Chemin du 6e Rang, Sherbrooke J1C 0H8, Canada", "cat": "address-full", "at": [-71.9614, 45.44915], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "37 Morrow Street, Peterborough", "cat": "address", "at": [-78.30913, 44.28966], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "9 rue saint-joseph sherbrooke", "cat": "address-typed", "at": [-71.94169, 45.47546], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "5915 Rue Léas, Sherbrooke", "cat": "address", "at": [-71.99829, 45.31418], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "670 rue des coquelicots sherbrooke", "cat": "address-typed", "at": [-71.85875, 45.41873], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "992 Chemong Road, Peterborough", "cat": "address", "at": [-78.33591, 44.32342], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "53 Rue Landry, Sherbrooke J1L 2H7, Canada", "cat": "address-full", "at": [-71.95489, 45.39798], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "943 southlawn drive peterborough", "cat": "address-typed", "at": [-78.30335, 44.28454], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "9981 Rue des Riverains, Sherbrooke J1N 3H6, Canada", "cat": "address-full", "at": [-72.0478, 45.30615], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "418 Chemin du 2e rang, Sherbrooke", "cat": "address", "at": [-71.94007, 45.49266], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "72 Victoria Avenue, Peterborough K9H 4W1, Canada", "cat": "address-full", "at": [-78.33111, 44.31363], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "523 Arndon Avenue, Peterborough", "cat": "address", "at": [-78.32295, 44.27855], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "365 avenue du parc sherbrooke", "cat": "address-typed", "at": [-72.03834, 45.33872], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "85 Lansdowne Street West, Peterborough", "cat": "address", "at": [-78.31269, 44.28997], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1297 Rue de l'Ontario, Sherbrooke J1J 3S8, Canada", "cat": "address-full", "at": [-71.91175, 45.41832], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "135 rue de la cathédrale sherbrooke", "cat": "address-typed", "at": [-71.89351, 45.40182], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "496 Rue Lajeunesse, Sherbrooke J1E 4H8, Canada", "cat": "address-full", "at": [-71.89019, 45.43135], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1111 danita boulevard peterborough", "cat": "address-typed", "at": [-78.35319, 44.29645], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "478 Cordach Crescent, Peterborough", "cat": "address", "at": [-78.33457, 44.30972], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "4377 Rue Sainte-Bernadette, Sherbrooke", "cat": "address", "at": [-71.97537, 45.38035], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1184 Rue de Courcelette, Sherbrooke J1H 3Y3, Canada", "cat": "address-full", "at": [-71.89821, 45.38836], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "2910 Rue Chamberland, Sherbrooke", "cat": "address", "at": [-71.82769, 45.41549], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "115 Rue Jean-Paul-Gauvin, Sherbrooke J1N 3R1, Canada", "cat": "address-full", "at": [-72.02957, 45.33636], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "26 eldon court peterborough", "cat": "address-typed", "at": [-78.30724, 44.33711], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "101 Arthur Avenue, Peterborough K9J 5X7, Canada", "cat": "address-full", "at": [-78.34304, 44.28679], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "15 hilliard street peterborough", "cat": "address-typed", "at": [-78.31657, 44.32182], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "844 parkhill road west peterborough", "cat": "address-typed", "at": [-78.35157, 44.30852], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "2790 Joyce Avenue, Kamloops V2B 4M3, Canada", "cat": "address-full", "at": [-120.42931, 50.70372], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "3400 rue mimi-shea sherbrooke", "cat": "address-typed", "at": [-71.95144, 45.40573], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "2180 rue belvédère sud sherbrooke", "cat": "address-typed", "at": [-71.8932, 45.37095], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "241 Rue du Cardinal, Sherbrooke J1R 0M1, Canada", "cat": "address-full", "at": [-72.01681, 45.40068], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1365 Rue Paradis, Sherbrooke", "cat": "address", "at": [-71.9848, 45.37537], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1580 Rue Matisse, Sherbrooke J1N 4J5, Canada", "cat": "address-full", "at": [-71.99204, 45.383], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "5055A Chemin Laliberté, Sherbrooke J1R 0C2, Canada", "cat": "address-full", "at": [-72.05187, 45.4369], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1155 Rue Fairmount, Sherbrooke", "cat": "address", "at": [-71.90331, 45.38869], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "2679 Young Place, Kamloops", "cat": "address", "at": [-120.426, 50.7043], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "862 Rue de Honfleur, Sherbrooke J1N 1C9, Canada", "cat": "address-full", "at": [-71.98938, 45.36368], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "3722 rue de tourville sherbrooke", "cat": "address-typed", "at": [-71.94749, 45.3669], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "911 boulevard jacques-cartier nord sherbrooke", "cat": "address-typed", "at": [-71.91873, 45.41238], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "946 Rue Bérubé, Sherbrooke J1N 1B6, Canada", "cat": "address-full", "at": [-71.99784, 45.3506], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1225 Rue Marini, Sherbrooke J1N 0L1, Canada", "cat": "address-full", "at": [-71.98149, 45.38695], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1941 rue mondor sherbrooke", "cat": "address-typed", "at": [-71.99254, 45.38879], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "70 Rue Oliva-Turgeon, Sherbrooke", "cat": "address", "at": [-71.94556, 45.47021], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "287 Chemin Plante, Sherbrooke J1G 3K1, Canada", "cat": "address-full", "at": [-71.84901, 45.40374], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "2253 park drive kamloops", "cat": "address-typed", "at": [-120.25858, 50.67828], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "192 Houston Place, Kamloops V2C 5R5, Canada", "cat": "address-full", "at": [-120.15685, 50.66894], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "145 Rue Bernier, Sherbrooke", "cat": "address", "at": [-71.84297, 45.40893], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "2445 Rue O'Neil, Sherbrooke", "cat": "address", "at": [-71.93353, 45.40729], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "2506 Rue Yvonne-Bolduc, Sherbrooke J1L 0J5, Canada", "cat": "address-full", "at": [-71.94874, 45.42347], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "701 Rue de la Victoire, Sherbrooke J1N 1Z6, Canada", "cat": "address-full", "at": [-71.96988, 45.37626], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1320 Rue de Séville, Sherbrooke J1E 3P2, Canada", "cat": "address-full", "at": [-71.87576, 45.4247], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "681 romaine street peterborough", "cat": "address-typed", "at": [-78.3342, 44.28844], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "54 St. Paul Street West, Kamloops", "cat": "address", "at": [-120.34025, 50.67489], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "2567 rue du taurus sherbrooke", "cat": "address-typed", "at": [-71.83946, 45.42252], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1260 Rue Massé, Sherbrooke J1H 2V6, Canada", "cat": "address-full", "at": [-71.90746, 45.38604], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "767 Seymour Street, Kamloops V2C 2H4, Canada", "cat": "address-full", "at": [-120.32231, 50.67473], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "5040 rue gabriel sherbrooke", "cat": "address-typed", "at": [-71.98241, 45.3697], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "146 avenue 4e sherbrooke", "cat": "address-typed", "at": [-71.87869, 45.40578], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "958 rue des jacinthes sherbrooke", "cat": "address-typed", "at": [-71.86852, 45.4182], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "170 rue rené sherbrooke", "cat": "address-typed", "at": [-71.83711, 45.41007], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "4381 Rue de Gatineau, Sherbrooke", "cat": "address", "at": [-71.99269, 45.33628], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "234 wade place kamloops", "cat": "address-typed", "at": [-120.17865, 50.66923], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "5317 Boulevard René-Lévesque, Sherbrooke J1R 0X5, Canada", "cat": "address-full", "at": [-71.99325, 45.3897], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "4625 Rue Barrette, Sherbrooke", "cat": "address", "at": [-71.97752, 45.3879], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "133 Rue Léger, Sherbrooke J1L 1P7, Canada", "cat": "address-full", "at": [-71.96865, 45.38868], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1337 Rue de Dorval, Sherbrooke J1H 4K9, Canada", "cat": "address-full", "at": [-71.89239, 45.38598], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1018 Rue Véronique, Sherbrooke J1E 4B7, Canada", "cat": "address-full", "at": [-71.86645, 45.42741], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "3719 Rue Imelda-Lefebvre, Sherbrooke", "cat": "address", "at": [-71.95427, 45.37156], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "42 Nevin Avenue, Peterborough", "cat": "address", "at": [-78.35006, 44.29274], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "225 Avenue 8e Sud, Sherbrooke J1G 2P6, Canada", "cat": "address-full", "at": [-71.87494, 45.40426], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "2115 walker avenue peterborough", "cat": "address-typed", "at": [-78.29679, 44.30006], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1052 Silverdale Road, Peterborough K9J 7W6, Canada", "cat": "address-full", "at": [-78.35307, 44.28961], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "227 oak road kamloops", "cat": "address-typed", "at": [-120.3549, 50.69424], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "723 Moody Place, Kamloops", "cat": "address", "at": [-120.41302, 50.70054], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "6166 todd road kamloops", "cat": "address-typed", "at": [-120.16015, 50.65187], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "148 Rue du Pin-Solitaire, Sherbrooke J1E 1S5, Canada", "cat": "address-full", "at": [-71.89238, 45.41213], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "444 rue de la goudrelle sherbrooke", "cat": "address-typed", "at": [-71.82891, 45.40386], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1919 Sedgewick Drive, Kamloops", "cat": "address", "at": [-120.33858, 50.64759], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "557 chemin giroux sherbrooke", "cat": "address-typed", "at": [-71.95024, 45.46285], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1780 Glenforest Boulevard, Peterborough K9K 2M3, Canada", "cat": "address-full", "at": [-78.37419, 44.29297], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "2046 Rue Coaticook, Sherbrooke J1L 2K3, Canada", "cat": "address-full", "at": [-71.98119, 45.39179], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "358 rue marcel-gingras sherbrooke", "cat": "address-typed", "at": [-71.85613, 45.41442], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "466 O'Connell Road, Peterborough K9J 4C9, Canada", "cat": "address-full", "at": [-78.3224, 44.28283], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "795 stewart drive peterborough", "cat": "address-typed", "at": [-78.30352, 44.27764], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "56 rue vanier sherbrooke", "cat": "address-typed", "at": [-71.90943, 45.39823], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1918 Manning Court, Kamloops", "cat": "address", "at": [-120.35049, 50.64849], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "9 Matthews Court, Peterborough K9K 2S8, Canada", "cat": "address-full", "at": [-78.3793, 44.29561], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "439 Rue Cliff, Sherbrooke", "cat": "address", "at": [-71.8985, 45.4042], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1268 Parkhill Road West, Peterborough", "cat": "address", "at": [-78.37359, 44.30324], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1488 Rose Hill Road, Kamloops V2E 1L4, Canada", "cat": "address-full", "at": [-120.2865, 50.65308], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "1652 Rue Morand, Sherbrooke J1N 4K2, Canada", "cat": "address-full", "at": [-71.98304, 45.38714], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1082 rue mcmanamy sherbrooke", "cat": "address-typed", "at": [-71.90384, 45.38941], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "19 kingswood drive peterborough", "cat": "address-typed", "at": [-78.35813, 44.30463], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "2182 Chemin Alfred-Champigny, Sherbrooke", "cat": "address", "at": [-71.82185, 45.43722], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1379 rue marini sherbrooke", "cat": "address-typed", "at": [-71.98131, 45.38539], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "869 Rue Paul-Desruisseaux, Sherbrooke J1J 4G7, Canada", "cat": "address-full", "at": [-71.93129, 45.41125], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "7109 Old Highway 5, Kamloops", "cat": "address", "at": [-120.26547, 50.86073], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "1896 Rue Mondor, Sherbrooke", "cat": "address", "at": [-71.99152, 45.38895], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "2300 saddleback drive kamloops", "cat": "address-typed", "at": [-120.36599, 50.73467], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "5101 Rue Bertrand-Fabi, Sherbrooke", "cat": "address", "at": [-71.97445, 45.36225], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1640 Waddell Avenue, Peterborough K9K 2G9, Canada", "cat": "address-full", "at": [-78.36767, 44.27424], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "2266 rue montante sherbrooke", "cat": "address-typed", "at": [-71.92784, 45.36352], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "661 rue alexandre-mignault sherbrooke", "cat": "address-typed", "at": [-71.95835, 45.40847], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "266 Euclid Avenue, Peterborough K9H 1M4, Canada", "cat": "address-full", "at": [-78.30641, 44.31565], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1182 13th street kamloops", "cat": "address-typed", "at": [-120.37455, 50.70666], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "2467 rhonmore crescent kamloops", "cat": "address-typed", "at": [-120.35789, 50.74414], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "1351 Rue McManamy, Sherbrooke J1H 2P3, Canada", "cat": "address-full", "at": [-71.90935, 45.38983], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "12 Avenue 7e Nord, Sherbrooke J1E 2R5, Canada", "cat": "address-full", "at": [-71.87558, 45.40835], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "819 Rue Larocque, Sherbrooke", "cat": "address", "at": [-71.89088, 45.39375], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "55 Rue René, Sherbrooke", "cat": "address", "at": [-71.8397, 45.41058], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1839 rue de l'aurore-boréale sherbrooke", "cat": "address-typed", "at": [-71.88766, 45.37634], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1188 Royal Drive, Peterborough K9H 6R1, Canada", "cat": "address-full", "at": [-78.32048, 44.33766], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1116 Linthorpe Road, Kamloops", "cat": "address", "at": [-120.37055, 50.71432], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "1813 McKinley Court, Kamloops", "cat": "address", "at": [-120.35332, 50.65379], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "7521 Boulevard Bourque, Sherbrooke", "cat": "address", "at": [-72.04774, 45.34023], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "536 Edison Avenue, Peterborough", "cat": "address", "at": [-78.32826, 44.28466], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "2340 rue d'youville sherbrooke", "cat": "address-typed", "at": [-71.93054, 45.40667], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "559 settlers ridge peterborough", "cat": "address-typed", "at": [-78.31441, 44.3469], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "2210 rue des platanes sherbrooke", "cat": "address-typed", "at": [-71.83326, 45.39971], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1270 Haggis Drive, Peterborough K9K 2S9, Canada", "cat": "address-full", "at": [-78.37291, 44.29506], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "931 Rue Hugues-le-Grand, Sherbrooke J1N 3R6, Canada", "cat": "address-full", "at": [-71.98973, 45.36086], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "439 Garibaldi Drive, Kamloops", "cat": "address", "at": [-120.34828, 50.64876], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "4310 Rue Manon, Sherbrooke", "cat": "address", "at": [-71.97953, 45.38307], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "927 Rue Woodward, Sherbrooke", "cat": "address", "at": [-71.86864, 45.39932], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "80 Rue Caleb, Sherbrooke", "cat": "address", "at": [-72.07817, 45.38527], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "2675 Westsyde Road, Kamloops", "cat": "address", "at": [-120.35539, 50.75019], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "621 Rue Chalifoux, Sherbrooke", "cat": "address", "at": [-71.87504, 45.40122], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "4310 Rue Decelles, Sherbrooke", "cat": "address", "at": [-71.97062, 45.38749], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "2805 Rue Descôteaux, Sherbrooke", "cat": "address", "at": [-71.94276, 45.38643], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "656 christopher road peterborough", "cat": "address-typed", "at": [-78.30239, 44.28566], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "2311 rue belvédère sud sherbrooke", "cat": "address-typed", "at": [-71.89485, 45.36822], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "2605 Rue des Secrétaires, Sherbrooke J1G 4M7, Canada", "cat": "address-full", "at": [-71.83306, 45.41302], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1770 Rue d'Anjou, Sherbrooke", "cat": "address", "at": [-71.91809, 45.42316], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "871 Rue Hervé, Sherbrooke J1N 3T2, Canada", "cat": "address-full", "at": [-71.99089, 45.36489], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1014 rue fleurie sherbrooke", "cat": "address-typed", "at": [-71.99607, 45.35809], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "5551 Chemin McFarland, Sherbrooke J1N 0E4, Canada", "cat": "address-full", "at": [-71.96428, 45.31735], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "2520 Tupela Drive, Kamloops", "cat": "address", "at": [-120.35237, 50.74433], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "670 rue mccrea sherbrooke", "cat": "address-typed", "at": [-71.95606, 45.40841], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1386 Rue Dunant, Sherbrooke J1H 3Z9, Canada", "cat": "address-full", "at": [-71.89712, 45.3852], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "514 Rue d'Hochelaga, Sherbrooke J1N 1E3, Canada", "cat": "address-full", "at": [-71.987, 45.36335], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1562 rue kesteman sherbrooke", "cat": "address-typed", "at": [-71.98707, 45.39274], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "240 Rue Olivier, Sherbrooke J1H 1X2, Canada", "cat": "address-full", "at": [-71.88876, 45.39451], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "8655 Rue Saroy, Sherbrooke J1N 3J4, Canada", "cat": "address-full", "at": [-72.04452, 45.32365], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "548 carmel court kamloops", "cat": "address-typed", "at": [-120.354, 50.64519], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "449 rue de boischatel sherbrooke", "cat": "address-typed", "at": [-71.92981, 45.40563], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "586 Simmons Avenue, Peterborough", "cat": "address", "at": [-78.30315, 44.31372], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "440 Reighmount Drive, Kamloops V2H 1L8, Canada", "cat": "address-full", "at": [-120.31082, 50.80385], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "2800 Rue Mézy, Sherbrooke J1L 1A5, Canada", "cat": "address-full", "at": [-71.94148, 45.40441], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1201 Rue Bowen Sud, Sherbrooke J1G 2H2, Canada", "cat": "address-full", "at": [-71.86931, 45.38852], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "26 Charles Street, Peterborough", "cat": "address", "at": [-78.31194, 44.30146], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "167 Vicars Road, Kamloops", "cat": "address", "at": [-120.2832, 50.67694], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "3820 Rue de l'Impériale, Sherbrooke", "cat": "address", "at": [-71.95248, 45.36871], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1019 oriole drive peterborough", "cat": "address-typed", "at": [-78.31903, 44.33191], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1951 Bankside Drive, Peterborough", "cat": "address", "at": [-78.36658, 44.27981], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "2637 Telford Drive, Kamloops V1S 0A3, Canada", "cat": "address-full", "at": [-120.35262, 50.63455], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "230 Rue du Vent-du-Nord, Sherbrooke J1H 0K8, Canada", "cat": "address-full", "at": [-71.88208, 45.37517], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "2736 rue charles-baudelaire sherbrooke", "cat": "address-typed", "at": [-71.94099, 45.41533], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1818 Stratton Avenue, Peterborough", "cat": "address", "at": [-78.36324, 44.2684], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "179 bethune street peterborough", "cat": "address-typed", "at": [-78.32416, 44.29856], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1417 todd road kamloops", "cat": "address-typed", "at": [-120.17574, 50.6482], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "318 Rue des Mille-Abeilles, Sherbrooke J1H 0A1, Canada", "cat": "address-full", "at": [-71.88581, 45.377], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "191 Rue Gillespie, Sherbrooke J1H 4X2, Canada", "cat": "address-full", "at": [-71.89179, 45.39758], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "3594 Rue Nicolas-Scheib, Sherbrooke", "cat": "address", "at": [-71.95363, 45.41622], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "162 Adeline Street, Peterborough K9J 5E3, Canada", "cat": "address-full", "at": [-78.33225, 44.2979], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "471 chemin plante sherbrooke", "cat": "address-typed", "at": [-71.84906, 45.40122], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "205 rue de l'assomption sherbrooke", "cat": "address-typed", "at": [-71.87834, 45.40999], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "312 Greenlawn Avenue, Peterborough", "cat": "address", "at": [-78.3309, 44.32095], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1725 greenfield avenue kamloops", "cat": "address-typed", "at": [-120.38916, 50.70435], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "2775 rue brûlé sherbrooke", "cat": "address-typed", "at": [-71.94135, 45.38431], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "768 Rue Galt Est, Sherbrooke J1G 1Y3, Canada", "cat": "address-full", "at": [-71.87133, 45.39601], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "630 Valdes Drive, Kamloops V2B 5J2, Canada", "cat": "address-full", "at": [-120.39185, 50.69862], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "1824 rue d'orléans sherbrooke", "cat": "address-typed", "at": [-71.90228, 45.37866], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1247 rue saint-louis sherbrooke", "cat": "address-typed", "at": [-71.89154, 45.38756], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "2221 Crescent Drive, Kamloops", "cat": "address", "at": [-120.26099, 50.6774], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "907 12th street kamloops", "cat": "address-typed", "at": [-120.37295, 50.70179], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "731 ivy avenue kamloops", "cat": "address-typed", "at": [-120.3659, 50.6953], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "5939 Rue Rodrigue, Sherbrooke", "cat": "address", "at": [-72.00414, 45.33911], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1029 water street peterborough", "cat": "address-typed", "at": [-78.31597, 44.32945], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "471 park street north peterborough", "cat": "address-typed", "at": [-78.3317, 44.30776], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "332 avenue 8e sud sherbrooke", "cat": "address-typed", "at": [-71.87441, 45.40298], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1110 rue musset sherbrooke", "cat": "address-typed", "at": [-71.92664, 45.4162], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "985 Clonsilla Avenue, Peterborough K9J 5Y2, Canada", "cat": "address-full", "at": [-78.34617, 44.28883], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "3440 Rue Bel-Air, Sherbrooke", "cat": "address", "at": [-71.95491, 45.39543], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "286 St. Paul Street, Kamloops V2C 6G4, Canada", "cat": "address-full", "at": [-120.33476, 50.67425], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "1183 Rue Évangéline, Sherbrooke J1H 5A1, Canada", "cat": "address-full", "at": [-71.88745, 45.38873], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "729 Huntington Drive, Kamloops", "cat": "address", "at": [-120.3529, 50.75004], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "2115 Rue Lamartine, Sherbrooke J1J 4E3, Canada", "cat": "address-full", "at": [-71.92592, 45.41783], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "2371 rue des saules sherbrooke", "cat": "address-typed", "at": [-71.8373, 45.40578], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1481 Wildlark Drive, Peterborough K9K 1X4, Canada", "cat": "address-full", "at": [-78.36115, 44.29767], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "320 Rue des Trembles, Sherbrooke", "cat": "address", "at": [-71.84672, 45.40333], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "624 Rue Saint-Matthieu, Sherbrooke J1R 0T4, Canada", "cat": "address-full", "at": [-71.99549, 45.39052], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "981 Rue Thibault, Sherbrooke J1H 0H6, Canada", "cat": "address-full", "at": [-71.90465, 45.37586], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "679 Rue de Charlemagne, Sherbrooke J1N 0S9, Canada", "cat": "address-full", "at": [-71.96922, 45.36925], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "376 Bianco Crescent, Peterborough", "cat": "address", "at": [-78.36964, 44.29633], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1590 Chemin Mitchell, Sherbrooke J1M 0C4, Canada", "cat": "address-full", "at": [-71.84135, 45.34087], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "575 King Street, Peterborough K9J 2T4, Canada", "cat": "address-full", "at": [-78.33428, 44.30034], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "194 michael way kamloops", "cat": "address-typed", "at": [-120.32083, 50.79528], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "2115 Rue Sainte-Hélène, Sherbrooke J1E 4H9, Canada", "cat": "address-full", "at": [-71.88187, 45.42689], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "2057 panorama court kamloops", "cat": "address-typed", "at": [-120.34552, 50.64847], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "1224 Rue Alice-Campbell, Sherbrooke J1L 0K3, Canada", "cat": "address-full", "at": [-71.95056, 45.4207], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "763 Brunswick Avenue, Peterborough", "cat": "address", "at": [-78.33879, 44.29193], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "136229 grey 40 road chatsworth", "cat": "address-typed", "at": [-80.99178, 44.40643], "km": 0.3, "src": "register-held-out", "county": "Chatsworth"}
+{"q": "461 Rue de Vimy, Sherbrooke", "cat": "address", "at": [-71.91089, 45.4054], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1402 Rue Tétreault, Sherbrooke J1K 2N6, Canada", "cat": "address-full", "at": [-71.92605, 45.38527], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1132 moncton avenue kamloops", "cat": "address-typed", "at": [-120.37145, 50.70269], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "388 Rue de Normandie, Sherbrooke J1G 2Y8, Canada", "cat": "address-full", "at": [-71.86461, 45.40206], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "51 avenue 9e nord sherbrooke", "cat": "address-typed", "at": [-71.87399, 45.40901], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "212 Avenue 7e Nord, Sherbrooke", "cat": "address", "at": [-71.87562, 45.4107], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "889 rue aline sherbrooke", "cat": "address-typed", "at": [-71.90109, 45.37168], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "10219 Boulevard Bourque, Sherbrooke J1N 0G2, Canada", "cat": "address-full", "at": [-72.09191, 45.30487], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "89 de Windsor Route, Sherbrooke J1C 0E5, Canada", "cat": "address-full", "at": [-71.94242, 45.48035], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "925 Water Street, Peterborough K9H 3P4, Canada", "cat": "address-full", "at": [-78.3153, 44.32421], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "45 rue richmond sherbrooke", "cat": "address-typed", "at": [-71.90045, 45.39925], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1191 Rue de Cherbourg, Sherbrooke", "cat": "address", "at": [-71.92527, 45.38779], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1167 Laroque Street, Kamloops", "cat": "address", "at": [-120.39552, 50.70925], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "426 George Street North, Peterborough", "cat": "address", "at": [-78.31991, 44.3067], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1181 schreiner street kamloops", "cat": "address-typed", "at": [-120.41551, 50.71025], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "1004 Columbia Street, Kamloops", "cat": "address", "at": [-120.31634, 50.67161], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "2526 partridge drive kamloops", "cat": "address-typed", "at": [-120.35255, 50.74614], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "1135 rue champlain sherbrooke", "cat": "address-typed", "at": [-71.90492, 45.39061], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "2674 Rue des Rocheuses, Sherbrooke J1E 0E3, Canada", "cat": "address-full", "at": [-71.83382, 45.42029], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "43 beechwood drive peterborough", "cat": "address-typed", "at": [-78.36141, 44.28577], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "94 Rue Wellington Nord, Sherbrooke", "cat": "address", "at": [-71.89098, 45.40301], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1893 Trans Canada Highway East, Kamloops", "cat": "address", "at": [-120.27805, 50.67921], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "1555 Redwood Drive, Peterborough", "cat": "address", "at": [-78.36655, 44.28271], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "3322 Place François-Baillairgé, Sherbrooke J1K 3B4, Canada", "cat": "address-full", "at": [-71.95688, 45.37646], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "253 rue des mille-abeilles sherbrooke", "cat": "address-typed", "at": [-71.88312, 45.37708], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1410 Rue Milan, Sherbrooke", "cat": "address", "at": [-71.98168, 45.37921], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "22 Charles Street, Peterborough", "cat": "address", "at": [-78.31255, 44.30145], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "535 Joslin Street, Peterborough K9J 0H9, Canada", "cat": "address-full", "at": [-78.37154, 44.30759], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "494 cameron street peterborough", "cat": "address-typed", "at": [-78.32119, 44.27796], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1015 rue des quatre-saisons sherbrooke", "cat": "address-typed", "at": [-71.86756, 45.42052], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1208 rue saint-hubert sherbrooke", "cat": "address-typed", "at": [-71.92253, 45.38764], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "2562 Parkcrest Avenue, Kamloops", "cat": "address", "at": [-120.41965, 50.70826], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "815 McGillivray Street, Kamloops", "cat": "address", "at": [-120.40599, 50.70092], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "736 valleyview drive peterborough", "cat": "address-typed", "at": [-78.34957, 44.31029], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "244 Rue McManamy, Sherbrooke", "cat": "address", "at": [-71.88775, 45.39], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "3995 rue monseigneur-moisan sherbrooke", "cat": "address-typed", "at": [-71.96087, 45.41435], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1303 Barlesan Road, Peterborough", "cat": "address", "at": [-78.31897, 44.34108], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "498 Avenue 11e Nord, Sherbrooke J1E 2V8, Canada", "cat": "address-full", "at": [-71.87411, 45.41596], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1402 hancox court peterborough", "cat": "address-typed", "at": [-78.36176, 44.29395], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1480 rue jolliet sherbrooke", "cat": "address-typed", "at": [-71.94859, 45.38432], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1840 rue leech sherbrooke", "cat": "address-typed", "at": [-71.91989, 45.39527], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1551 Lethbridge Avenue, Kamloops", "cat": "address", "at": [-120.38244, 50.7068], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "863 Avenue du Parc, Sherbrooke", "cat": "address", "at": [-72.01952, 45.33916], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1242 Olympus Avenue, Peterborough", "cat": "address", "at": [-78.32189, 44.33959], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "616 Lundy's Lane, Peterborough K9J 4J8, Canada", "cat": "address-full", "at": [-78.33224, 44.29017], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "1599 adams avenue kamloops", "cat": "address-typed", "at": [-120.24292, 50.65972], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "4300 Westsyde Road, Kamloops", "cat": "address", "at": [-120.3295, 50.7936], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "733 Hargrove Trail, Peterborough K9L 0A9, Canada", "cat": "address-full", "at": [-78.29327, 44.30329], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "637 Lombard Street, Kamloops V2C 1B5, Canada", "cat": "address-full", "at": [-120.35449, 50.67733], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "14 edward street kamloops", "cat": "address-typed", "at": [-120.36868, 50.69368], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "260 Rue Routhier, Sherbrooke", "cat": "address", "at": [-71.92245, 45.40276], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "350 seymour street kamloops", "cat": "address-typed", "at": [-120.33295, 50.67512], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "4624 rue de la mirabelle sherbrooke", "cat": "address-typed", "at": [-71.98794, 45.37677], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1520 Rue Simard, Sherbrooke", "cat": "address", "at": [-71.91389, 45.42124], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "190 Rue Bruno-Dandenault, Sherbrooke J1G 2J3, Canada", "cat": "address-full", "at": [-71.88156, 45.40399], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1657 rue marini sherbrooke", "cat": "address-typed", "at": [-71.99241, 45.38654], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "261 lake street peterborough", "cat": "address-typed", "at": [-78.32308, 44.29301], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "936 ida lane kamloops", "cat": "address-typed", "at": [-120.34469, 50.77719], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "534 Harold Place, Peterborough", "cat": "address", "at": [-78.32608, 44.27503], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "33 Rue Champigny, Sherbrooke", "cat": "address", "at": [-71.84753, 45.37687], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "4086 Rue Rouleau, Sherbrooke", "cat": "address", "at": [-71.96488, 45.38671], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "863 Moncton Avenue, Kamloops V2B 1S1, Canada", "cat": "address-full", "at": [-120.36475, 50.70243], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "386 downie street peterborough", "cat": "address-typed", "at": [-78.32916, 44.30544], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "435 Cardinal Drive, Peterborough", "cat": "address", "at": [-78.28835, 44.2939], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "4687 westsyde road kamloops", "cat": "address-typed", "at": [-120.32882, 50.80423], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "2620 Rue des Genévriers, Sherbrooke", "cat": "address", "at": [-72.05233, 45.39149], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "2583 Skeena Drive, Kamloops", "cat": "address", "at": [-120.24365, 50.65839], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "1194 Pulpit Road, Peterborough", "cat": "address", "at": [-78.35706, 44.29811], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "5386 Rue Duval, Sherbrooke", "cat": "address", "at": [-71.99926, 45.36328], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1664 Hornby Avenue, Kamloops", "cat": "address", "at": [-120.36957, 50.71564], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "1970 Parkcrest Avenue, Kamloops V2B 4X4, Canada", "cat": "address-full", "at": [-120.40043, 50.70799], "km": 0.3, "src": "register-held-out", "county": "Kamloops"}
+{"q": "1200 rue du phénix sherbrooke", "cat": "address-typed", "at": [-72.01386, 45.39159], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "1046 Chemin Gendron, Sherbrooke J1R 0J6, Canada", "cat": "address-full", "at": [-72.03182, 45.41831], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "2786 Rue Georges-Cusson, Sherbrooke", "cat": "address", "at": [-71.94034, 45.4097], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "988 Rue Wellington Sud, Sherbrooke", "cat": "address", "at": [-71.88415, 45.39137], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "209 Rue Albert-Dion, Sherbrooke J1N 3J9, Canada", "cat": "address-full", "at": [-72.04904, 45.33684], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "437 Bellevue Street, Peterborough K9H 5G5, Canada", "cat": "address-full", "at": [-78.33635, 44.31557], "km": 0.3, "src": "register-held-out", "county": "Peterborough"}
+{"q": "144 Rue Paul-Gagné, Sherbrooke", "cat": "address", "at": [-71.85447, 45.41229], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "2196 Rue du Vermont, Sherbrooke", "cat": "address", "at": [-71.92549, 45.41634], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "2435 rue raimbault sherbrooke", "cat": "address-typed", "at": [-71.93188, 45.39548], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "2279 Rue des Cyprès, Sherbrooke J1G 4G4, Canada", "cat": "address-full", "at": [-71.83945, 45.40458], "km": 0.3, "src": "register-held-out", "county": "Sherbrooke"}
+{"q": "Whitchurch-Stouffville", "cat": "town-bare", "at": [-79.3163, 44.00012], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Brockville", "cat": "town-bare", "at": [-75.68705, 44.59132], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Airdrie", "cat": "town-bare", "at": [-114.03528, 51.30011], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Candiac", "cat": "town-bare", "at": [-73.51587, 45.38338], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Port Colborne", "cat": "town-bare", "at": [-79.23288, 42.90012], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Rivière-des-Prairies–Pointe-aux-Trembles", "cat": "town-bare", "at": [-73.58463, 45.64064], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "North Vancouver", "cat": "town-bare", "at": [-123.06934, 49.31636], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Gatineau", "cat": "town-bare", "at": [-75.70164, 45.47723], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Pierrefonds-Roxboro", "cat": "town-bare", "at": [-73.8417, 45.5019], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Coquitlam", "cat": "town-bare", "at": [-122.78217, 49.2846], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Mont-Saint-Hilaire", "cat": "town-bare", "at": [-73.1868, 45.56515], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Welland", "cat": "town-bare", "at": [-79.24958, 42.98342], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Pierrefonds", "cat": "town-bare", "at": [-73.89284, 45.45989], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Mississauga", "cat": "town-bare", "at": [-79.6583, 43.5789], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Strathroy", "cat": "town-bare", "at": [-81.62232, 42.9551], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Bolton", "cat": "town-bare", "at": [-79.73791, 43.87952], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Val-d'Or", "cat": "town-bare", "at": [-77.79737, 48.0974], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "L'Île-Bizard–Sainte-Geneviève", "cat": "town-bare", "at": [-73.8956, 45.49391], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Regina", "cat": "town-bare", "at": [-104.6178, 50.45008], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Belleville", "cat": "town-bare", "at": [-77.38277, 44.16682], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Fergus", "cat": "town-bare", "at": [-80.37761, 43.70604], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Richmond Hill", "cat": "town-bare", "at": [-79.43725, 43.87111], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Fallingbrook", "cat": "town-bare", "at": [-75.48401, 45.47558], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Saint-Jean-sur-Richelieu", "cat": "town-bare", "at": [-73.26259, 45.30713], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Dartmouth", "cat": "town-bare", "at": [-63.57719, 44.67134], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Sydney", "cat": "town-bare", "at": [-60.1831, 46.1351], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Cranbrook", "cat": "town-bare", "at": [-115.76879, 49.49991], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Charlottetown", "cat": "town-bare", "at": [-63.1256, 46.23459], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Rivière-du-Loup", "cat": "town-bare", "at": [-69.54243, 47.82699], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Bracebridge", "cat": "town-bare", "at": [-79.31633, 45.03341], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Calgary", "cat": "town-bare", "at": [-114.08529, 51.05011], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Vaudreuil-Dorion", "cat": "town-bare", "at": [-74.03251, 45.40008], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Collingwood", "cat": "town-bare", "at": [-80.21638, 44.4834], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Wasaga Beach", "cat": "town-bare", "at": [-80.01637, 44.5168], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Chambly", "cat": "town-bare", "at": [-73.28246, 45.45008], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Dollard-Des Ormeaux", "cat": "town-bare", "at": [-73.82419, 45.49452], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Whitby", "cat": "town-bare", "at": [-78.93287, 43.88342], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Glace Bay", "cat": "town-bare", "at": [-59.95698, 46.19695], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Shawinigan", "cat": "town-bare", "at": [-72.74913, 46.56675], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Prince Edward", "cat": "town-bare", "at": [-77.24946, 44.00012], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "London", "cat": "town-bare", "at": [-81.23304, 42.98339], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Cornwall", "cat": "town-bare", "at": [-74.72815, 45.01809], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Sarnia", "cat": "town-bare", "at": [-82.40407, 42.97866], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Chestermere", "cat": "town-bare", "at": [-113.81867, 51.03341], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Leamington", "cat": "town-bare", "at": [-82.59981, 42.05009], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Orillia", "cat": "town-bare", "at": [-79.42068, 44.60868], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Swift Current", "cat": "town-bare", "at": [-107.80135, 50.28337], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Sherbrooke", "cat": "town-bare", "at": [-71.89908, 45.40008], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "New Glasgow", "cat": "town-bare", "at": [-62.64863, 45.58344], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Tecumseh", "cat": "town-bare", "at": [-82.884, 42.316], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Stouffville", "cat": "town-bare", "at": [-79.2496, 43.96682], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Baie-Comeau", "cat": "town-bare", "at": [-68.14894, 49.21679], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Innisfil", "cat": "town-bare", "at": [-79.64964, 44.30011], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Stoney Creek", "cat": "town-bare", "at": [-79.76633, 43.21681], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "East Gwillimbury", "cat": "town-bare", "at": [-79.43785, 44.10087], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Kirkland", "cat": "town-bare", "at": [-73.86586, 45.45008], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Sooke", "cat": "town-bare", "at": [-123.72762, 48.37463], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Clarence-Rockland", "cat": "town-bare", "at": [-75.29101, 45.5501], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Kingsville", "cat": "town-bare", "at": [-82.73312, 42.10009], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Châteauguay", "cat": "town-bare", "at": [-73.74919, 45.38338], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Kanata", "cat": "town-bare", "at": [-75.91606, 45.3001], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Edmonton", "cat": "town-bare", "at": [-113.46871, 53.55014], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Aylmer", "cat": "town-bare", "at": [-75.80644, 45.4002], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Victoriaville", "cat": "town-bare", "at": [-71.96579, 46.05007], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Markham", "cat": "town-bare", "at": [-79.2663, 43.86682], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Winnipeg", "cat": "town-bare", "at": [-97.14704, 49.8844], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Le Sud-Ouest", "cat": "town-bare", "at": [-73.58986, 45.47187], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Montréal", "cat": "town-bare", "at": [-73.58781, 45.50884], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Villeray–Saint-Michel–Parc-Extension", "cat": "town-bare", "at": [-73.60535, 45.55869], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Chatham", "cat": "town-bare", "at": [-82.18494, 42.41224], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Nepean", "cat": "town-bare", "at": [-75.7225, 45.33619], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Lévis", "cat": "town-bare", "at": [-71.17793, 46.80326], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Salmon Arm", "cat": "town-bare", "at": [-119.26907, 50.69981], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ottawa South", "cat": "town-bare", "at": [-75.68725, 45.3921], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Caledon", "cat": "town-bare", "at": [-79.99322, 43.86544], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Saskatoon", "cat": "town-bare", "at": [-106.66892, 52.13238], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Chilliwack", "cat": "town-bare", "at": [-121.95257, 49.16638], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "St. John's", "cat": "town-bare", "at": [-52.70931, 47.56494], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Conception Bay South", "cat": "town-bare", "at": [-52.99806, 47.49989], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Newmarket", "cat": "town-bare", "at": [-79.46631, 44.05011], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Cartierville", "cat": "town-bare", "at": [-73.70358, 45.53118], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Etobicoke", "cat": "town-bare", "at": [-79.56985, 43.64415], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Sainte-Catherine", "cat": "town-bare", "at": [-73.58248, 45.40008], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Colwood", "cat": "town-bare", "at": [-123.48591, 48.43293], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Fort St. John", "cat": "town-bare", "at": [-120.85292, 56.24988], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Saint-Augustin-de-Desmaures", "cat": "town-bare", "at": [-71.45131, 46.74064], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Pitt Meadows", "cat": "town-bare", "at": [-122.68965, 49.22119], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "St. Albert", "cat": "town-bare", "at": [-113.63533, 53.63344], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Valley East", "cat": "town-bare", "at": [-80.9973, 46.64499], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Penticton", "cat": "town-bare", "at": [-119.58584, 49.48062], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Niagara-on-the-Lake", "cat": "town-bare", "at": [-79.08527, 43.25655], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Stratford", "cat": "town-bare", "at": [-80.94972, 43.36679], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Saint John West", "cat": "town-bare", "at": [-66.07776, 45.25937], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Camrose", "cat": "town-bare", "at": [-112.83525, 53.01684], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Sainte-Julie", "cat": "town-bare", "at": [-73.33246, 45.58338], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Quispamsis", "cat": "town-bare", "at": [-65.95127, 45.42135], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "North Battleford", "cat": "town-bare", "at": [-108.2967, 52.77972], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "White Rock", "cat": "town-bare", "at": [-122.79507, 49.02049], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "St. Catharines", "cat": "town-bare", "at": [-79.24267, 43.17126], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Moose Jaw", "cat": "town-bare", "at": [-105.53445, 50.40005], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Vernon", "cat": "town-bare", "at": [-119.27337, 50.26729], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Cobourg", "cat": "town-bare", "at": [-78.16515, 43.95977], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Laval", "cat": "town-bare", "at": [-73.692, 45.56995], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Rouyn-Noranda", "cat": "town-bare", "at": [-79.02311, 48.23656], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Prince George", "cat": "town-bare", "at": [-122.75301, 53.9166], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Salaberry-de-Valleyfield", "cat": "town-bare", "at": [-74.13253, 45.25008], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Saint-Louis-de-Terrebonne", "cat": "town-bare", "at": [-73.78669, 45.70198], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Thornhill", "cat": "town-bare", "at": [-79.4242, 43.815], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Prince Albert", "cat": "town-bare", "at": [-105.76772, 53.20008], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Beaconsfield", "cat": "town-bare", "at": [-73.86586, 45.43341], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Brooklin", "cat": "town-bare", "at": [-78.95972, 43.95833], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Surrey", "cat": "town-bare", "at": [-122.82509, 49.10635], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Bridlewood", "cat": "town-bare", "at": [-75.8569, 45.28522], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Nanaimo", "cat": "town-bare", "at": [-123.94003, 49.16638], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "St. Thomas", "cat": "town-bare", "at": [-81.18038, 42.77361], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Orléans", "cat": "town-bare", "at": [-75.50433, 45.45732], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Niagara Falls", "cat": "town-bare", "at": [-79.06627, 43.10012], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Woodstock", "cat": "town-bare", "at": [-80.7497, 43.13339], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Vaughan", "cat": "town-bare", "at": [-79.49827, 43.8361], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Duncan", "cat": "town-bare", "at": [-123.70266, 48.78293], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "North Cowichan", "cat": "town-bare", "at": [-123.68596, 48.84133], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Langford", "cat": "town-bare", "at": [-123.50261, 48.44963], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Joliette", "cat": "town-bare", "at": [-73.4236, 46.0164], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Mirabel", "cat": "town-bare", "at": [-74.08251, 45.65008], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Fleetwood", "cat": "town-bare", "at": [-122.8, 49.16667], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Brampton", "cat": "town-bare", "at": [-79.76633, 43.68341], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Saint-Constant", "cat": "town-bare", "at": [-73.56588, 45.36678], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Tillsonburg", "cat": "town-bare", "at": [-80.72617, 42.85986], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Sault Ste. Marie", "cat": "town-bare", "at": [-84.33325, 46.51677], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Toronto", "cat": "town-bare", "at": [-79.38389, 43.65333], "km": 12.0, "src": "geonames", "top": 5}
+{"q": "Owen Sound", "cat": "town-bare", "at": [-80.94349, 44.56717], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Cochrane", "cat": "town-bare", "at": [-114.46871, 51.18341], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Burnaby", "cat": "town-bare", "at": [-122.95263, 49.26636], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Terrace", "cat": "town-bare", "at": [-128.60345, 54.51634], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Kingston", "cat": "town-bare", "at": [-76.48098, 44.22976], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Ville-Marie", "cat": "town-bare", "at": [-73.57046, 45.49899], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Greenfield Park", "cat": "town-bare", "at": [-73.46223, 45.48649], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Dieppe", "cat": "town-bare", "at": [-64.68735, 46.07844], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Sainte-Thérèse", "cat": "town-bare", "at": [-73.82757, 45.63922], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Kenora", "cat": "town-bare", "at": [-94.48985, 49.76741], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Dorval", "cat": "town-bare", "at": [-73.75335, 45.4473], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Saint-Hyacinthe", "cat": "town-bare", "at": [-72.95699, 45.63076], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Oakville", "cat": "town-bare", "at": [-79.68292, 43.45011], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "L'Assomption", "cat": "town-bare", "at": [-73.4294, 45.82318], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Rimouski", "cat": "town-bare", "at": [-68.52396, 48.44879], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Moncton", "cat": "town-bare", "at": [-64.7965, 46.09454], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Ancaster", "cat": "town-bare", "at": [-79.98716, 43.21806], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Strawberry Hill", "cat": "town-bare", "at": [-122.88333, 49.13333], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Alliston", "cat": "town-bare", "at": [-79.86635, 44.15011], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Waterloo", "cat": "town-bare", "at": [-80.51639, 43.4668], "km": 6.0, "src": "geonames", "top": 5}
+{"q": "Lac-des-Aigles", "cat": "village-bare", "at": [-68.67777, 47.99038], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Cap-de-Richibucto", "cat": "village-bare", "at": [-64.77935, 46.59458], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Carman", "cat": "village-bare", "at": [-98.00156, 49.4992], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Viscount Alexander Park", "cat": "town-bare", "at": [-75.6312, 45.45273], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Lunenburg", "cat": "village-bare", "at": [-64.31658, 44.37847], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Greendale", "cat": "village-bare", "at": [-66.10327, 45.2532], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Godmanchester", "cat": "village-bare", "at": [-74.17202, 45.12576], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Behchokǫ̀", "cat": "village-bare", "at": [-116.04639, 62.8025], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Saint-Eusèbe", "cat": "village-bare", "at": [-68.91909, 47.54255], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Dalhousie", "cat": "village-bare", "at": [-66.37495, 48.06442], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Norris Point", "cat": "village-bare", "at": [-57.88456, 49.52721], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "The Pas", "cat": "town-bare", "at": [-101.24488, 53.82159], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Williams Lake", "cat": "town-bare", "at": [-122.14451, 52.14153], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Le Goulet", "cat": "village-bare", "at": [-64.7128, 47.70569], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Red Head", "cat": "village-bare", "at": [-66.00041, 45.24936], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Pictou", "cat": "village-bare", "at": [-62.70936, 45.67875], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Notre-Dame-du-Lac", "cat": "village-bare", "at": [-79.04961, 46.75012], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Calumet", "cat": "village-bare", "at": [-74.63536, 45.65148], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ayr", "cat": "town-bare", "at": [-80.44968, 43.2834], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "St. Alban's", "cat": "village-bare", "at": [-55.84832, 47.86665], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "McAdam", "cat": "village-bare", "at": [-67.307, 45.59232], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Glencoe", "cat": "village-bare", "at": [-81.71648, 42.75009], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sundre", "cat": "village-bare", "at": [-114.63532, 51.8001], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Devon", "cat": "town-bare", "at": [-113.73533, 53.36683], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Colchester", "cat": "village-bare", "at": [-82.93314, 41.98339], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Lewin's Cove", "cat": "village-bare", "at": [-55.215, 47.08324], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Glen Cairn", "cat": "town-bare", "at": [-64.85, 46.11667], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Blackville", "cat": "village-bare", "at": [-65.83186, 46.7398], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tweed", "cat": "village-bare", "at": [-77.31616, 44.47512], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Lantzville", "cat": "village-bare", "at": [-124.07547, 49.2454], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Saint-Bruno", "cat": "village-bare", "at": [-71.6491, 48.46679], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Tottenham", "cat": "town-bare", "at": [-79.80553, 44.02437], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Saint-Apollinaire", "cat": "town-bare", "at": [-71.51258, 46.61289], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Carleton Place", "cat": "town-bare", "at": [-76.14938, 45.13341], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Rosthern", "cat": "village-bare", "at": [-106.33446, 52.66679], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Mulgrave", "cat": "village-bare", "at": [-61.39119, 45.61246], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Aldergrove", "cat": "town-bare", "at": [-122.47087, 49.05801], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Westmorland Heights", "cat": "village-bare", "at": [-66.04228, 45.29198], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Leblanc", "cat": "village-bare", "at": [-74.34914, 48.26683], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Lakeburn", "cat": "town-bare", "at": [-64.68205, 46.10014], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Balgonie", "cat": "village-bare", "at": [-104.26778, 50.48338], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Green Acres", "cat": "village-bare", "at": [-63.59942, 44.59496], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Mannheim", "cat": "village-bare", "at": [-80.54538, 43.39812], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Lefebvre", "cat": "village-bare", "at": [-72.41581, 45.71677], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Five Rivers", "cat": "village-bare", "at": [-64.90456, 46.55684], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Lac-Brome", "cat": "town-bare", "at": [-72.51581, 45.21678], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Kearney Lake", "cat": "village-bare", "at": [-63.68498, 44.68695], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Lanoraie", "cat": "village-bare", "at": [-73.21585, 45.96677], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Albanel", "cat": "village-bare", "at": [-72.44867, 48.88324], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Lac-Lapierre", "cat": "village-bare", "at": [-73.77308, 45.89837], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Irishtown", "cat": "village-bare", "at": [-64.79206, 46.18789], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Chibougamau", "cat": "town-bare", "at": [-74.36586, 49.91684], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Sackville", "cat": "village-bare", "at": [-64.36836, 45.89868], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Pepper Creek", "cat": "village-bare", "at": [-66.59038, 45.95286], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Notre-Dame-des-Pins", "cat": "village-bare", "at": [-70.70943, 46.18778], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Eastern Passage", "cat": "town-bare", "at": [-63.48199, 44.61685], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Greenwood", "cat": "town-bare", "at": [-64.93169, 44.97413], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Anten Mills", "cat": "village-bare", "at": [-79.81722, 44.4815], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Pont-Rouge", "cat": "town-bare", "at": [-71.69566, 46.75468], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Bertrand", "cat": "village-bare", "at": [-65.0655, 47.75675], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Stratford", "cat": "town-bare", "at": [-63.07948, 46.21792], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Beeton", "cat": "village-bare", "at": [-79.7816, 44.07988], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Langenburg", "cat": "village-bare", "at": [-101.71763, 50.84999], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Saint-Raphaël", "cat": "village-bare", "at": [-70.75576, 46.796], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Two Hills", "cat": "village-bare", "at": [-111.74595, 53.71031], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Saint-Norbert-d'Arthabaska", "cat": "village-bare", "at": [-71.76871, 46.09215], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Terence Bay", "cat": "village-bare", "at": [-63.72159, 44.47011], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Grand-Bouctouche", "cat": "village-bare", "at": [-64.71034, 46.48888], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Oyama", "cat": "village-bare", "at": [-119.36667, 50.11667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Mississippi Mills", "cat": "town-bare", "at": [-76.19939, 45.23341], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Heffley Creek", "cat": "village-bare", "at": [-120.27472, 50.85722], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Port Perry", "cat": "town-bare", "at": [-78.94441, 44.10676], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Pond Inlet", "cat": "village-bare", "at": [-77.9595, 72.6992], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Dunham", "cat": "village-bare", "at": [-72.79913, 45.13338], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Scotch Creek", "cat": "village-bare", "at": [-119.4524, 50.89981], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Chemainus", "cat": "village-bare", "at": [-123.71937, 48.91633], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Grande-Digue", "cat": "village-bare", "at": [-64.56546, 46.30014], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Saint-Jean-Baptiste", "cat": "village-bare", "at": [-74.0121, 45.3806], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Coleman", "cat": "village-bare", "at": [-114.502, 49.63332], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ellison", "cat": "village-bare", "at": [-119.36907, 49.93307], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Saint-Esprit", "cat": "village-bare", "at": [-73.66587, 45.90007], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Channel-Port aux Basques", "cat": "village-bare", "at": [-59.13808, 47.57286], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Carlisle Road", "cat": "village-bare", "at": [-66.75876, 45.98808], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sussex Corner", "cat": "village-bare", "at": [-65.48334, 45.71024], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Clair", "cat": "village-bare", "at": [-68.60589, 47.25407], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Montebello", "cat": "village-bare", "at": [-74.93258, 45.6501], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Gambo", "cat": "village-bare", "at": [-54.21482, 48.7832], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Trail", "cat": "town-bare", "at": [-117.70223, 49.09983], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "St. Paul", "cat": "town-bare", "at": [-111.28507, 53.98347], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Ignace", "cat": "village-bare", "at": [-91.65902, 49.41633], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Mount Albert", "cat": "village-bare", "at": [-79.3163, 44.13341], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Springbrook", "cat": "village-bare", "at": [-113.87981, 52.1792], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Elk Point", "cat": "village-bare", "at": [-110.9017, 53.90017], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Fogo Island", "cat": "village-bare", "at": [-54.16981, 49.71649], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Ange-Gardien", "cat": "village-bare", "at": [-72.93244, 45.35008], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Métabetchouan", "cat": "village-bare", "at": [-72.01583, 48.36679], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Barrhead", "cat": "village-bare", "at": [-114.40211, 54.13345], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Atikokan", "cat": "village-bare", "at": [-91.62409, 48.75667], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Rossland", "cat": "village-bare", "at": [-117.80224, 49.08313], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Donnacona", "cat": "town-bare", "at": [-71.7239, 46.68042], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Igloolik", "cat": "village-bare", "at": [-81.79991, 69.37771], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Athens", "cat": "village-bare", "at": [-75.94936, 44.63341], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "New Minas", "cat": "village-bare", "at": [-64.46958, 45.0691], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Whisky Creek", "cat": "village-bare", "at": [-124.50556, 49.30833], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Westville", "cat": "village-bare", "at": [-62.71534, 45.56685], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Aldergrove East", "cat": "village-bare", "at": [-122.45457, 49.05614], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Notre-Dame-de-Lourdes", "cat": "village-bare", "at": [-71.82695, 46.32107], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sainte-Clotilde-de-Horton", "cat": "village-bare", "at": [-72.2324, 45.98336], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Saint-Benoît-Labre", "cat": "village-bare", "at": [-70.79325, 46.0702], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Amherstview", "cat": "town-bare", "at": [-76.64538, 44.22327], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Dubreuilville", "cat": "village-bare", "at": [-84.52555, 48.37165], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Saint-Pierre-les-Becquets", "cat": "village-bare", "at": [-72.1991, 46.50005], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Balmoral", "cat": "village-bare", "at": [-66.4455, 47.97262], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Renfrew", "cat": "town-bare", "at": [-76.68272, 45.46681], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Preeceville", "cat": "village-bare", "at": [-102.66766, 51.94998], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Harrow", "cat": "village-bare", "at": [-82.91654, 42.03339], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Eagle Bay", "cat": "village-bare", "at": [-119.21908, 50.93311], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Scotchtown", "cat": "village-bare", "at": [-60.09968, 46.23888], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Okanagan Centre", "cat": "village-bare", "at": [-119.45, 50.05], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Beaumont", "cat": "town-bare", "at": [-113.41871, 53.35013], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Hampstead", "cat": "town-bare", "at": [-73.6467, 45.48075], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Spryfield", "cat": "town-bare", "at": [-63.61771, 44.61163], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Daajing Giids", "cat": "village-bare", "at": [-132.08788, 53.25494], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sainte-Clotilde", "cat": "village-bare", "at": [-73.68249, 45.15008], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Lanigan", "cat": "village-bare", "at": [-105.03443, 51.85006], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Fruitvale", "cat": "village-bare", "at": [-117.55222, 49.11654], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Nahanni Butte", "cat": "village-bare", "at": [-123.38639, 61.03346], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Labelle", "cat": "village-bare", "at": [-74.73255, 46.28339], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "East Sooke", "cat": "village-bare", "at": [-123.68361, 48.36639], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Prévost", "cat": "town-bare", "at": [-74.08251, 45.86678], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Wyoming", "cat": "village-bare", "at": [-82.11651, 42.95008], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "St. George", "cat": "village-bare", "at": [-80.25144, 43.24495], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Athabasca", "cat": "village-bare", "at": [-113.28537, 54.71687], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Swan River", "cat": "village-bare", "at": [-101.26759, 52.1058], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Peachland", "cat": "town-bare", "at": [-119.74633, 49.76862], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Umiujaq", "cat": "village-bare", "at": [-76.54947, 56.55305], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Notre-Dame-du-Sacré-Coeur-d'Issoudun", "cat": "village-bare", "at": [-71.61242, 46.58816], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Sainte-Béatrix", "cat": "village-bare", "at": [-73.61587, 46.20007], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Brooks", "cat": "town-bare", "at": [-111.88509, 50.58341], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Azilda", "cat": "village-bare", "at": [-81.09975, 46.55008], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Belfast", "cat": "village-bare", "at": [-62.88197, 46.08341], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Mandeville", "cat": "village-bare", "at": [-73.34915, 46.36677], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Debert", "cat": "village-bare", "at": [-63.46539, 45.43345], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Manners Sutton", "cat": "village-bare", "at": [-67.03985, 45.68885], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Beaupré", "cat": "village-bare", "at": [-70.89529, 47.04428], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Spallumcheen", "cat": "town-bare", "at": [-119.22039, 50.40146], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Princeville", "cat": "town-bare", "at": [-71.87462, 46.17163], "km": 4.0, "src": "geonames", "top": 5}
+{"q": "Notre-Dame-du-Portage", "cat": "village-bare", "at": [-69.60747, 47.76812], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Altona", "cat": "village-bare", "at": [-97.55961, 49.10469], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "Robert's Arm", "cat": "village-bare", "at": [-55.81489, 49.48325], "km": 3.0, "src": "geonames", "top": 5}
+{"q": "v4s 0e8", "cat": "postcode", "at": [-122.35191, 49.15613], "km": 0.5, "src": "built-postcodes"}
+{"q": "p5a 1b9", "cat": "postcode", "at": [-82.66784, 46.37401], "km": 0.5, "src": "built-postcodes"}
+{"q": "j5v 1t2", "cat": "postcode", "at": [-72.94569, 46.25045], "km": 0.5, "src": "built-postcodes"}
+{"q": "l9t 1t8", "cat": "postcode", "at": [-79.88212, 43.52088], "km": 0.5, "src": "built-postcodes"}
+{"q": "G6L 3B9", "cat": "postcode", "at": [-71.78943, 46.20801], "km": 0.5, "src": "built-postcodes"}
+{"q": "T2B 0Y3", "cat": "postcode", "at": [-113.98137, 51.03201], "km": 0.5, "src": "built-postcodes"}
+{"q": "k8n 1r8", "cat": "postcode", "at": [-77.3484, 44.17203], "km": 0.5, "src": "built-postcodes"}
+{"q": "r2j 0l4", "cat": "postcode", "at": [-97.10185, 49.88511], "km": 0.5, "src": "built-postcodes"}
+{"q": "h9b 1t5", "cat": "postcode", "at": [-73.79419, 45.50129], "km": 0.5, "src": "built-postcodes"}
+{"q": "r2l 0g5", "cat": "postcode", "at": [-97.0991, 49.9101], "km": 0.5, "src": "built-postcodes"}
+{"q": "r5p 0a4", "cat": "postcode", "at": [-96.75274, 49.84115], "km": 0.5, "src": "built-postcodes"}
+{"q": "V3Z 0H2", "cat": "postcode", "at": [-122.79434, 49.06982], "km": 0.5, "src": "built-postcodes"}
+{"q": "L2P 2C1", "cat": "postcode", "at": [-79.21531, 43.15346], "km": 0.5, "src": "built-postcodes"}
+{"q": "H7S 1R7", "cat": "postcode", "at": [-73.72318, 45.57245], "km": 0.5, "src": "built-postcodes"}
+{"q": "P0N 0A3", "cat": "postcode", "at": [-81.2267, 48.5703], "km": 0.5, "src": "built-postcodes"}
+{"q": "g8z 1h5", "cat": "postcode", "at": [-72.55338, 46.35042], "km": 0.5, "src": "built-postcodes"}
+{"q": "R0J 0B9", "cat": "postcode", "at": [-100.206, 50.521], "km": 0.5, "src": "built-postcodes"}
+{"q": "H7T 1L5", "cat": "postcode", "at": [-73.76188, 45.55274], "km": 0.5, "src": "built-postcodes"}
+{"q": "t4r 0h9", "cat": "postcode", "at": [-113.7653, 52.23807], "km": 0.5, "src": "built-postcodes"}
+{"q": "v7y 1c6", "cat": "postcode", "at": [-123.1247, 49.2816], "km": 0.5, "src": "built-postcodes"}
+{"q": "n5p 1w3", "cat": "postcode", "at": [-81.20752, 42.7835], "km": 0.5, "src": "built-postcodes"}
+{"q": "E5V 1E1", "cat": "postcode", "at": [-66.9461, 45.01779], "km": 0.5, "src": "built-postcodes"}
+{"q": "B2E 0A4", "cat": "postcode", "at": [-60.59654, 45.74608], "km": 0.5, "src": "built-postcodes"}
+{"q": "V3E 0L3", "cat": "postcode", "at": [-122.75021, 49.30111], "km": 0.5, "src": "built-postcodes"}
+{"q": "B2W 0E4", "cat": "postcode", "at": [-63.47855, 44.67931], "km": 0.5, "src": "built-postcodes"}
+{"q": "L1W 1K9", "cat": "postcode", "at": [-79.08545, 43.82827], "km": 0.5, "src": "built-postcodes"}
+{"q": "l5b 2b6", "cat": "postcode", "at": [-79.6169, 43.56724], "km": 0.5, "src": "built-postcodes"}
+{"q": "v4n 2b6", "cat": "postcode", "at": [-122.77316, 49.17631], "km": 0.5, "src": "built-postcodes"}
+{"q": "a0l 0a1", "cat": "postcode", "at": [-57.7378, 48.923], "km": 0.5, "src": "built-postcodes"}
+{"q": "v7m 1x7", "cat": "postcode", "at": [-123.08014, 49.32631], "km": 0.5, "src": "built-postcodes"}
+{"q": "R4B 0A3", "cat": "postcode", "at": [-97.23499, 49.95399], "km": 0.5, "src": "built-postcodes"}
+{"q": "k8v 2r1", "cat": "postcode", "at": [-77.5798, 44.11934], "km": 0.5, "src": "built-postcodes"}
+{"q": "V5P 2S1", "cat": "postcode", "at": [-123.06294, 49.20828], "km": 0.5, "src": "built-postcodes"}
+{"q": "V3C 3A7", "cat": "postcode", "at": [-122.77841, 49.25774], "km": 0.5, "src": "built-postcodes"}
+{"q": "H4M 1X1", "cat": "postcode", "at": [-73.6914, 45.50109], "km": 0.5, "src": "built-postcodes"}
+{"q": "l6t 1k3", "cat": "postcode", "at": [-79.69519, 43.71102], "km": 0.5, "src": "built-postcodes"}
+{"q": "S4Y 0A4", "cat": "postcode", "at": [-104.69784, 50.47409], "km": 0.5, "src": "built-postcodes"}
+{"q": "V5B 1T7", "cat": "postcode", "at": [-122.98297, 49.27901], "km": 0.5, "src": "built-postcodes"}
+{"q": "k0a 0b5", "cat": "postcode", "at": [-75.6248, 45.0858], "km": 0.5, "src": "built-postcodes"}
+{"q": "J0Y 0C2", "cat": "postcode", "at": [-78.297, 48.6177], "km": 0.5, "src": "built-postcodes"}
+{"q": "K6J 1L1", "cat": "postcode", "at": [-74.75749, 45.01336], "km": 0.5, "src": "built-postcodes"}
+{"q": "H4V 1W4", "cat": "postcode", "at": [-73.64516, 45.45952], "km": 0.5, "src": "built-postcodes"}
+{"q": "H1L 1Z5", "cat": "postcode", "at": [-73.52164, 45.60723], "km": 0.5, "src": "built-postcodes"}
+{"q": "E5H 1L5", "cat": "postcode", "at": [-66.74215, 45.07415], "km": 0.5, "src": "built-postcodes"}
+{"q": "T1K 0R4", "cat": "postcode", "at": [-112.7969, 49.67977], "km": 0.5, "src": "built-postcodes"}
+{"q": "A2V 1L8", "cat": "postcode", "at": [-66.91516, 52.94368], "km": 0.5, "src": "built-postcodes"}
+{"q": "a0m 0a1", "cat": "postcode", "at": [-58.1358, 47.9356], "km": 0.5, "src": "built-postcodes"}
+{"q": "m8y 2e5", "cat": "postcode", "at": [-79.49957, 43.63897], "km": 0.5, "src": "built-postcodes"}
+{"q": "j4h 1p3", "cat": "postcode", "at": [-73.51218, 45.53052], "km": 0.5, "src": "built-postcodes"}
+{"q": "j0v 0b8", "cat": "postcode", "at": [-74.6934, 45.6429], "km": 0.5, "src": "built-postcodes"}
+{"q": "v0h 1h5", "cat": "postcode", "at": [-118.51079, 49.01833], "km": 0.5, "src": "built-postcodes"}
+{"q": "L2E 2X7", "cat": "postcode", "at": [-79.06345, 43.11356], "km": 0.5, "src": "built-postcodes"}
+{"q": "l9j 0l1", "cat": "postcode", "at": [-79.6452, 44.3424], "km": 0.5, "src": "built-postcodes"}
+{"q": "r4h 0a9", "cat": "postcode", "at": [-97.38058, 49.88214], "km": 0.5, "src": "built-postcodes"}
+{"q": "N6L 0C2", "cat": "postcode", "at": [-81.27048, 42.93553], "km": 0.5, "src": "built-postcodes"}
+{"q": "l4l 5h8", "cat": "postcode", "at": [-79.57345, 43.79123], "km": 0.5, "src": "built-postcodes"}
+{"q": "A2B 1C1", "cat": "postcode", "at": [-55.67697, 48.95282], "km": 0.5, "src": "built-postcodes"}
+{"q": "A1V 1L2", "cat": "postcode", "at": [-54.61915, 48.95469], "km": 0.5, "src": "built-postcodes"}
+{"q": "G7Y 1A3", "cat": "postcode", "at": [-71.26558, 48.3877], "km": 0.5, "src": "built-postcodes"}
+{"q": "G1P 1Y5", "cat": "postcode", "at": [-71.31017, 46.80218], "km": 0.5, "src": "built-postcodes"}

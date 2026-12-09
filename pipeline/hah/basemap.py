@@ -76,6 +76,12 @@ def _cache_name(key: str, minzoom: int, maxzoom: int, x: tuple[int, int] | None 
 #: a band is split once its extract would be over this: under publish.MAX_OBJECT_BYTES (500 MB)
 #: with room to spare, as the dry run's figure is rounded and isn't the file to the byte
 SPLIT_BYTES = 450_000_000
+#: a basemap cut to a country's outline keeps zooms 0 to CONTEXT_ZOOM uncut, over its box and
+#: CONTEXT_MARGIN_DEG more, so the first view isn't the country floating in blank sea: cut tiles stop
+#: a tile row past the border, and at zoom 5 that is a band of nothing under southern Canada
+#: (2026-12-09). Canada's costs 47 MB, Norway's 43 MB.
+CONTEXT_ZOOM = 7
+CONTEXT_MARGIN_DEG = 10.0
 _SIZE = re.compile(r"archive size of ([\d.]+)\s*([kKMGT]?i?B)\b")
 _UNITS = {"B": 1, "kB": 1e3, "KB": 1e3, "MB": 1e6, "GB": 1e9, "TB": 1e12,
           "KiB": 2**10, "MiB": 2**20, "GiB": 2**30, "TiB": 2**40}
@@ -239,7 +245,8 @@ def build_basemap(out_dir: Path, bbox: list[float], key: str, maxzoom: int = 13,
     its low zooms whole in ``<key>.pmtiles`` and stripes the rest. Sizes come from pmtiles' dry
     runs; a split is remembered in the cache (``<name>.plan.json``) so a rebuild doesn't measure
     again. A band that fits is built exactly as before."""
-    starts = [0, *sorted(b for b in bands if 0 < b <= maxzoom)]
+    context = outline is not None and maxzoom > CONTEXT_ZOOM
+    starts = sorted({0, *(b for b in bands if 0 < b <= maxzoom), *([CONTEXT_ZOOM + 1] if context else [])})
     ends = [*(s - 1 for s in starts[1:]), maxzoom]
     (out_dir / "basemap").mkdir(parents=True, exist_ok=True)
     for old in (out_dir / "basemap").glob(f"{key}*.pmtiles"):
@@ -258,6 +265,14 @@ def build_basemap(out_dir: Path, bbox: list[float], key: str, maxzoom: int = 13,
     for lo, hi in zip(starts, ends, strict=True):
         plan_file = cache_dir() / "basemap" / f"{_cache_name(key, lo, hi)}.plan.json"
         cached = cache_dir() / "basemap" / f"{_cache_name(key, lo, hi)}.pmtiles"
+        if context and lo == 0:
+            # the context band: the box and a margin, not cut, small enough for one file
+            m = CONTEXT_MARGIN_DEG
+            wide = [max(bbox[0] - m, -180.0), max(bbox[1] - m, -85.0), min(bbox[2] + m, 180.0), min(bbox[3] + m, 85.0)]
+            src = extract_basemap(wide, hi, f"{key}-context", minzoom=0, build=build)
+            (out_dir / "basemap" / f"{key}.pmtiles").symlink_to(src)
+            files.append({"file": f"basemap/{key}.pmtiles", "minzoom": 0, "maxzoom": hi, "bytes": src.stat().st_size})
+            continue
         if plan_file.exists():
             pieces = [(a, b, tuple(x) if x else None) for a, b, x in json.loads(plan_file.read_text())]
         elif cached.exists() and cached.stat().st_size <= limit:

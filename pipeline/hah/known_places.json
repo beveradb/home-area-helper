@@ -507,5 +507,17 @@
   {"index": "names", "name": "Thunder Bay", "kind": "city"},
   {"index": "pc", "code": "M5V 3L9"},
   {"index": "pc", "code": "M5V"}
+ ],
+ "ca": [
+  {"index": "names", "name": "Toronto", "kind": "city"},
+  {"index": "names", "name": "Montréal", "kind": "city"},
+  {"index": "names", "name": "Vancouver", "kind": "city"},
+  {"index": "names", "name": "Calgary", "kind": "city"},
+  {"index": "names", "name": "Halifax", "kind": "city"},
+  {"index": "names", "name": "Whitehorse", "kind": "city"},
+  {"index": "pc", "code": "M5V 3L9"},
+  {"index": "pc", "code": "H2X"},
+  {"index": "pc", "code": "V6B"},
+  {"index": "find", "name": "CN Tower"}
  ]
 }
