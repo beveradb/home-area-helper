@@ -158,10 +158,25 @@ def ranked(imu: dict[str, dict]) -> dict[str, dict[str, int]]:
 
 def boundaries(path: Path) -> Iterator[dict]:
     """Urban AGEBs from the 2020 frame, in WGS84 (``CVEGEO``)."""
-    # GDAL can't open the zip as a whole (its folders hold dozens of layers and file names in a legacy
-    # encoding): the AGEB shapefile is named inside it
-    yield from geojson_features(Path(f"/vsizip/{path}/conjunto_de_datos/00a.shp"), select=(CODE_KEY,),
-                                where="Ambito = 'Urbana'", cache=path.with_name(path.name + ".00a-urbana.geojsonseq"))
+    yield from geojson_features(ageb_shapefile(path), select=(CODE_KEY,), where="Ambito = 'Urbana'")
+
+
+def ageb_shapefile(path: Path) -> Path:
+    """The AGEB layer's files (``conjunto_de_datos/00a.*``), taken out of INEGI's zip once: GDAL can't
+    open the zip as a whole (dozens of layers in its folders, file names in a legacy encoding)."""
+    folder = path.with_name("mg_2020_00a")
+    shp = folder / "00a.shp"
+    if not (shp.exists() and shp.stat().st_size > 0):
+        folder.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(path) as z:
+            for name in z.namelist():
+                if name.startswith("conjunto_de_datos/00a."):
+                    tmp = folder / (name.rsplit("/", 1)[1] + ".partial")
+                    with z.open(name) as src, open(tmp, "wb") as dst:
+                        while chunk := src.read(1 << 20):
+                            dst.write(chunk)
+                    tmp.replace(folder / name.rsplit("/", 1)[1])
+    return shp
 
 
 #: the OSM places a zone may be named after (colonias are mostly neighbourhoods or suburbs)
