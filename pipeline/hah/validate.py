@@ -11,6 +11,14 @@
 3. **shards**: the largest search shards (find, addr, names, pc) stay under a limit.
 4. **places**: the places in ``known_places.json`` are found the way the app looks them up.
 5. **sizes**: no published file is over ``publish.MAX_OBJECT_BYTES``.
+6. **transit feeds**: a big feed (5%+ of the region's stops) with no service on the day, or under
+   90% of the stops served, fails: the day picked is past most feeds' end (Canada, 2026-12-09). Each
+   feed's connections are in ``counts.json`` and compared with the live version feed by feed.
+7. **shortfalls**: a step that did less than it could (address rows that didn't read) fails.
+8. **replaced**: a region that replaces another (``REPLACES`` in its module: Canada for Ontario)
+   holds at least what the other's last version did.
+
+Engine-run checks (is the answer believable?) are ``hah plausible``, after this.
 
 Each line is PASS, WARN, FAIL or SKIP; any FAIL fails the run.
 """
@@ -49,6 +57,21 @@ STALE_TIMETABLE_DAYS = 28
 # over 4 MB is split by town (``TOWN_SPLIT`` in find.py), so a rebuild brings these under it.
 MAX_SHARD_BYTES = 5_000_000
 COUNTS_FILE = "counts.json"
+#: per-feed connection counts in counts.json, compared by ``check_feed_counts``, not the 10% rule
+FEED_PREFIX = "transit.feed."
+#: a feed with this share of the region's stops is big: no service on the day fails
+BIG_FEED_STOPS = 0.05
+#: stops served (in feeds with service on the day) of all the feeds' stops, below which the build fails
+MIN_STOPS_SERVED = 0.90
+#: feeds whose own dates hold the day, below which the day is in doubt (a warning: the stops served say whether it mattered)
+MIN_DATE_COVERAGE = 0.90
+#: a live feed with this share of the region's connections that drops to none fails
+FEED_SHARE = 0.02
+#: address rows kept of those in the region's box: below FAIL fails, below WARN warns
+ADDRESS_KEPT_FAIL = 0.50
+ADDRESS_KEPT_WARN = 0.80
+#: counts that say how a build is organised, not how much it holds: not compared with a replaced region
+NOT_QUANTITIES = ("zones.indicators", "roads.modes", "basemap.glyphs", "geocode.pcShards", "addr.noNumberRowsFiled")
 SHARD_KINDS = ("find", "addr", "names", "pc")
 BASEMAP_LAYERS = ("earth", "water", "roads", "places")  # what the basemap style can't do without
 # words that say what kind of place, not which one (app/src/geocode.ts KIND_HINTS)
@@ -312,6 +335,10 @@ def build_counts(region_dir: Path, m: dict) -> dict[str, int]:
         for k, v in stats.get("pois", {}).items():
             c[f"walkability.pois.{k}"] = v
     c["basemap.glyphs"] = resolve(region_dir, m["basemap"]["glyphs"])
+    tm = region_dir / "transit-meta.json"
+    if m.get("transit") and tm.exists():
+        for f in _json(tm).get("feeds", []):
+            c[f"{FEED_PREFIX}{f['id']}"] = int(f.get("connections", 0))
     return dict(sorted(c.items()))
 
 
@@ -364,6 +391,8 @@ def check_counts(region_dir: Path, m: dict, region: str, against: str | None, re
         report.add("WARN", "counts", f"couldn't read the live version from {against}: {e}")
         return counts
     label = f"live {entry['path']}"
+    check_feed_counts(prev, counts, label, report)
+    prev = {k: v for k, v in prev.items() if not k.startswith(FEED_PREFIX)}
     ok = 0
     for k in sorted(prev):
         before, now = prev[k], counts.get(k)
@@ -377,10 +406,130 @@ def check_counts(region_dir: Path, m: dict, region: str, against: str | None, re
             report.add("WARN", "counts", f"{k}: 0 -> {now:,}")
         else:
             ok += 1
-    new = [k for k in counts if k not in prev]
+    new = [k for k in counts if k not in prev and not k.startswith(FEED_PREFIX)]
     report.add("PASS", "counts", f"{ok} of {len(prev)} counts within limits vs {label} (from {source})"
                + (f"; {len(new)} not in it" if new else ""))
     return counts
+
+
+def check_feed_counts(prev: dict[str, int], counts: dict[str, int], label: str, report: Report) -> None:
+    """Feed by feed against the live version: one that carried 2%+ of the region's connections and
+    now carries none fails (its timetable ran out, or it broke); one that lost over half warns."""
+    before = {k: v for k, v in prev.items() if k.startswith(FEED_PREFIX)}
+    total = sum(before.values())
+    if not total:
+        return
+    gone, fell = [], []
+    for k, v in sorted(before.items(), key=lambda kv: -kv[1]):
+        if v < FEED_SHARE * total:
+            continue
+        now = counts.get(k, 0)
+        name = k[len(FEED_PREFIX):]
+        if now == 0:
+            gone.append(f"{name} ({v:,} -> 0)")
+        elif now < v / 2:
+            fell.append(f"{name} ({v:,} -> {now:,})")
+    if gone:
+        report.add("FAIL", "transit feeds", f"no connections now in feeds that carried 2%+ of {label}'s: {', '.join(gone[:8])}")
+    if fell:
+        report.add("WARN", "transit feeds", f"feeds down by over half against {label}: {', '.join(fell[:8])}")
+    if not gone and not fell:
+        report.add("PASS", "transit feeds", f"every feed with 2%+ of {label}'s connections still runs, none down by half")
+
+
+def check_transit_feeds(region_dir: Path, m: dict, report: Report) -> None:
+    """The feeds behind the timetables: no big feed without service on the day, and nearly every
+    stop served. Built on 2026-12-09, Canada's day was past the end of 55 of 133 feeds: TTC, STM,
+    TransLink had no service, and validate passed (the region as a whole had connections).
+    A feed that couldn't be read has no size: it only warns here, and fails in
+    ``check_feed_counts`` when the live version had it carrying 2%+ of the connections (a new
+    region's broken big feed shows in ``hah plausible`` as a city without transit)."""
+    tm = region_dir / "transit-meta.json"
+    if not m.get("transit") or not tm.exists():
+        return
+    meta = _json(tm)
+    feeds = meta.get("feeds", [])
+    if not feeds:
+        return
+    day = meta.get("date")
+    broken = [f["id"] for f in feeds if f.get("error")]
+    if broken:
+        report.add("WARN", "transit feeds", f"{len(broken)} of {len(feeds)} feeds couldn't be read: {', '.join(broken[:8])}")
+    cov = meta.get("dateCoverage")
+    if cov and cov.get("of") and cov["suits"] < MIN_DATE_COVERAGE * cov["of"]:
+        report.add("WARN", "transit feeds", f"{day} is inside {cov['suits']} of {cov['of']} feeds' own dates")
+    sized = [f for f in feeds if "stops" in f]
+    if not sized:
+        idle = sum(1 for f in feeds if not f.get("connections"))
+        report.add("WARN", "transit feeds", f"{idle} of {len(feeds)} feeds have no service on {day}; their sizes weren't recorded "
+                   "(built before 2026-12-09): rebuild `transit` to check them")
+        return
+    total = sum(f["stops"] for f in sized)
+    if not total:
+        report.add("FAIL", "transit feeds", "the feeds have no stops in the region")
+        return
+    served = sum(f["stops"] for f in sized if f.get("connections"))
+    big_idle = sorted((f for f in sized if not f.get("connections") and f["stops"] >= BIG_FEED_STOPS * total), key=lambda f: -f["stops"])
+    problems = []
+    if big_idle:
+        problems.append("no service on " + str(day) + " in " + ", ".join(
+            f"{f.get('name') or f['id']} ({f['stops'] / total:.0%} of stops)" for f in big_idle[:6]))
+    if served < MIN_STOPS_SERVED * total:
+        problems.append(f"only {served / total:.0%} of the feeds' stops have service on {day} (at least {MIN_STOPS_SERVED:.0%}): "
+                        "is the day past the feeds' end?")
+    if problems:
+        report.add("FAIL", "transit feeds", "; ".join(problems))
+    else:
+        idle = sum(1 for f in sized if not f.get("connections"))
+        report.add("PASS", "transit feeds", f"{served / total:.0%} of {total:,} stops served on {day}; {idle} small feeds idle")
+
+
+def check_shortfalls(region_dir: Path, report: Report) -> None:
+    """Steps that did less than they could, from what each step records: address rows in the
+    region's box that didn't read (no number, no street: a register's fields have changed)."""
+    gm = region_dir / "geocode" / "geocode-meta.json"
+    ap = _json(gm).get("addressRows") if gm.exists() else None
+    if not isinstance(ap, dict) or not ap.get("inBox"):
+        return  # no register, or built before 2026-12-09
+    share = ap["kept"] / ap["inBox"]
+    msg = f"{ap['kept']:,} of {ap['inBox']:,} address rows in the region read ({share:.0%})"
+    if share < ADDRESS_KEPT_FAIL:
+        report.add("FAIL", "shortfalls", f"{msg}: most of the register didn't read (its fields changed?)")
+    elif share < ADDRESS_KEPT_WARN:
+        report.add("WARN", "shortfalls", msg)
+    else:
+        report.add("PASS", "shortfalls", msg)
+
+
+def check_replaced(region: str, counts: dict[str, int], against: str | None, report: Report, *, fetch=None,
+                   max_drop: float = MAX_DROP, region_dir: Path | None = None) -> None:
+    """A region that replaces others (``REPLACES`` in its module, {id: published path}) holds at
+    least what each did: Canada, Ontario's addresses, roads and postcodes."""
+    import importlib
+
+    try:
+        replaces = getattr(importlib.import_module(f"hah.regions.{region.replace('-', '_')}"), "REPLACES", {})
+    except ImportError:
+        return
+    if not replaces or not against:
+        return
+    fetch = fetch or fetch_json
+    for old, path in replaces.items():
+        try:
+            prev, _ = live_counts(f"{against}/{path}", region_dir or Path("."), fetch)
+        except Exception as e:  # noqa: BLE001 - say so, don't block
+            report.add("WARN", "replaced", f"couldn't read {path}'s counts: {e}")
+            continue
+        short = []
+        for k, v in sorted(prev.items()):
+            if k.startswith(FEED_PREFIX) or k in NOT_QUANTITIES or k.endswith(".shards") or k not in counts or v <= 0:
+                continue
+            if counts[k] < v * (1 - max_drop):
+                short.append(f"{k}: {v:,} in {path}, {counts[k]:,} here")
+        if short:
+            report.add("FAIL", "replaced", f"holds less than {old}, which it replaces: {'; '.join(short[:6])}")
+        else:
+            report.add("PASS", "replaced", f"holds at least what {path} did")
 
 
 # ---------------------------------------------------------------------------------------------
@@ -630,12 +779,15 @@ def run(out_root: Path, region: str, *, against: str | None = PUBLIC_URL, max_dr
         print(f"validating {region_dir}", flush=True)
     m = check_manifest(region_dir, report)
     if m is not None:
-        check_counts(region_dir, m, region, against, report, max_drop=max_drop, max_rise=max_rise, fetch=fetch)
+        counts = check_counts(region_dir, m, region, against, report, max_drop=max_drop, max_rise=max_rise, fetch=fetch)
+        check_replaced(region, counts, against, report, fetch=fetch, max_drop=max_drop, region_dir=region_dir)
     check_shards(region_dir, report, limit=max_shard_bytes)
     if m is not None:
         check_places(region_dir, m, region, report, known)
         check_neighbours(region_dir, region, report)
         check_transit(region_dir, m, report)
+        check_transit_feeds(region_dir, m, report)
+    check_shortfalls(region_dir, report)
     check_sizes(region_dir, report)
     if echo:
         f = report.failed

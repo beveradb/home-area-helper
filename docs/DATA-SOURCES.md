@@ -59,6 +59,7 @@ unless an entry says otherwise (North Carolina's: 2026-12-04).
 | [Scottish IMD 2020v2](#scottish-index-of-multiple-deprivation-2020v2) | gb (Scotland) | deprivation index and 7 domains | in use | OGL v3; yes |
 | [ONS LSOA 2021 boundaries](#ons-lsoa-2021-boundaries) | gb (England, Wales) | zone shapes | in use | OGL v3; yes |
 | [Scottish data zones 2011](#scottish-data-zone-boundaries-2011) | gb (Scotland) | zone shapes | in use | OGL v3; yes |
+| [GeoNames `cities15000`](#geonames-cities15000) | every region | targets for `hah plausible` (each region's biggest towns) | in use (2026-12-09; test only, nothing published) | CC BY 4.0; a snapshot is kept in the repo |
 | [OS Code-Point Open](#os-code-point-open) | gb | postcode search; answer key for postcodes and for locating Land Registry addresses | in use | OS OpenData (OGL v3); yes, with three attribution lines |
 | [Census ACS 5-year summary files](#census-acs-5-year-summary-files) | us-sc, us-nc, us-tx, us-ny, us-ca | our "Economic hardship" index | in use | US government work, public domain; yes |
 | [Census cartographic boundaries (block groups)](#census-cartographic-boundary-files) | us-sc, us-nc, us-tx, us-ny, us-ca | zone shapes | in use | public domain; yes |
@@ -1036,6 +1037,26 @@ Census TIGER are in the index, so neither may grade search.
   the place's radius (at least 2 km); "(part)" and hyphenated twin places are skipped; CDPs are a
   statistical convenience and some carry names nobody uses.
 - **Status:** answer key since 2026-12-04. Never put it in the index without replacing it here.
+
+### GeoNames `cities15000`
+
+- **What:** every populated place in the world of 15,000 or more people, with its point,
+  population, country and first-level area (a US state's postal code; `NIR` for Northern Ireland).
+- **File:** `https://download.geonames.org/export/dump/cities15000.zip` (3.4 MB, tab-separated).
+  CC BY 4.0 (the export's readme.txt, checked on 2026-12-09).
+- **Used for:** the targets of `hah plausible` (`docs/TESTING.md`, "Plausibility"). A region's
+  biggest towns are searched from with the real engine, and the answers are compared. It is a
+  list kept apart from every build, so a region can't pass by leaving its towns out.
+- **Snapshot:** `engine/plausible/towns.json`, 31,766 towns as `[name, lon, lat, population,
+  country, admin1]`. It skips districts of a city (`PPLX`) and historical places. Made by
+  `pipeline/scripts/make_plausible_towns.py`. It's in the repo so CI calls nothing but
+  data.homearea.info.
+- **Limits:**
+  - Some points sit on a park or a hill (Montréal: Mount Royal). For transit, the search starts
+    from the busiest 500 m of stops within 3 km.
+  - Boroughs carry their own population (Brooklyn), so a town within 15 km of a bigger one is
+    skipped.
+- **Status:** test only since 2026-12-09. Nothing from it is published.
 
 ### OS Open Names
 
