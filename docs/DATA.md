@@ -1814,6 +1814,14 @@ The mainland, clipped to a ring of the country plus 25 km (`[-9.86, 36.66, -5.88
 - Check: 30 minutes by any public transport from Lisbon's Rossio reaches 56 km² (walking 3.3, a
   20-minute cycle 29); from Porto's São Bento 49 km²; Braga (city buses) 40 km².
 
+### Search (2026-12-09)
+
+`app/corpus/search/pt.jsonl`, 557 cases: 95% first right (addresses typed 95%, in full 94%, with
+the town 92%; towns 95%, villages 94%, postcodes 100%); floors in `thresholds.json` a few points
+under. The first build scored 88% (addresses 80%); the fixes are in
+`docs/research/2026-12-08-countries/pt-impl.md`. Named searches (`search.data.test.ts`) include
+"Av. da Liberdade, 105, 2.º Esq., 1250-140 Lisboa, Portugal" and "Rua de Santa Catarina 120, Porto".
+
 ## Germany (`de`)
 
 The whole country, clipped to a ring of the country plus 20 km (`[5.47, 46.99, 15.43, 55.35]`;

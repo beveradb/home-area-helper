@@ -3,21 +3,21 @@
 {"q": "Travessa Montarroio 45B, 3000-289 Coimbra, Portugal", "cat": "address-full", "at": [-8.42731, 40.21214], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "rua nova de são sebastião 15 coimbra", "cat": "address-typed", "at": [-8.3988, 40.21681], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Estalagem 7, 7100-116 Estremoz, Portugal", "cat": "address-full", "at": [-7.54873, 38.84959], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
-{"q": "Bairro Carrascal 14A, 7100-013 Arcos Etz, Portugal", "cat": "address-full", "at": [-7.51616, 38.83365], "km": 0.3, "src": "register-held-out", "county": "Arcos Etz"}
+{"q": "Bairro Carrascal 14A, 7100-013 Arcos, Portugal", "cat": "address-full", "at": [-7.51616, 38.83365], "km": 0.3, "src": "register-held-out", "county": "Arcos"}
 {"q": "Rua Arco do Ivo 6, Coimbra", "cat": "address", "at": [-8.43022, 40.21145], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Narciso Ribeiro 1517, Estremoz", "cat": "address", "at": [-7.58934, 38.84324], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "rua alexandre herculano 83 estremoz", "cat": "address-typed", "at": [-7.59262, 38.84332], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "Rua Sobre Ripas 41, 3000-395 Coimbra, Portugal", "cat": "address-full", "at": [-8.4283, 40.20984], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Alexandre Herculano 66, Estremoz", "cat": "address", "at": [-7.59239, 38.8432], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "rua falcao resende 59 coimbra", "cat": "address-typed", "at": [-8.40745, 40.20964], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
-{"q": "Rua Brig Correia Cardoso 144, 3000-083 Coimbra, Portugal", "cat": "address-full", "at": [-8.40048, 40.21716], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
-{"q": "rua brig correia cardoso 193 coimbra", "cat": "address-typed", "at": [-8.39901, 40.21724], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
+{"q": "Rua Brigadeiro Correia Cardoso 144, 3000-083 Coimbra, Portugal", "cat": "address-full", "at": [-8.40048, 40.21716], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
+{"q": "rua brigadeiro correia cardoso 193 coimbra", "cat": "address-typed", "at": [-8.39901, 40.21724], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "avenida doutor dias da silva 1a coimbra", "cat": "address-typed", "at": [-8.41458, 40.20707], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
-{"q": "Rua Nossa Senhora dos Remedios 13, Veiros Etz", "cat": "address", "at": [-7.50387, 38.95309], "km": 0.3, "src": "register-held-out", "county": "Veiros Etz"}
-{"q": "Rua Brig Correia Cardoso 16, 3000-083 Coimbra, Portugal", "cat": "address-full", "at": [-8.40274, 40.21766], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
+{"q": "Rua Nossa Senhora dos Remedios 13, Veiros", "cat": "address", "at": [-7.50387, 38.95309], "km": 0.3, "src": "register-held-out", "county": "Veiros"}
+{"q": "Rua Brigadeiro Correia Cardoso 16, 3000-083 Coimbra, Portugal", "cat": "address-full", "at": [-8.40274, 40.21766], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Lavadouro Municipal 26, Estremoz", "cat": "address", "at": [-7.5922, 38.84341], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "Rua Borges Carneiro 40, Coimbra", "cat": "address", "at": [-8.42581, 40.20878], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
-{"q": "Rua Sousa Maldonado 7, 7100-709 Veiros Etz, Portugal", "cat": "address-full", "at": [-7.50734, 38.95338], "km": 0.3, "src": "register-held-out", "county": "Veiros Etz"}
+{"q": "Rua Sousa Maldonado 7, 7100-709 Veiros, Portugal", "cat": "address-full", "at": [-7.50734, 38.95338], "km": 0.3, "src": "register-held-out", "county": "Veiros"}
 {"q": "Rua Maozinha 11, Coimbra", "cat": "address", "at": [-8.40529, 40.21706], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "rua antonio vasconcelos 39 coimbra", "cat": "address-typed", "at": [-8.42494, 40.2125], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "rua pedro monteiro 34 coimbra", "cat": "address-typed", "at": [-8.41575, 40.20843], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
@@ -25,7 +25,7 @@
 {"q": "Rua Misericórdia 26, 7100-528 Estremoz, Portugal", "cat": "address-full", "at": [-7.58856, 38.8428], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "Rua Visconde de Montessao 52, 3000-415 Coimbra, Portugal", "cat": "address-full", "at": [-8.4028, 40.21582], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua de Montarroio 45A, Coimbra", "cat": "address", "at": [-8.42734, 40.21195], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
-{"q": "rua capitão mousinho de albuquerque 55 veiros etz", "cat": "address-typed", "at": [-7.50545, 38.95259], "km": 0.3, "src": "register-held-out", "county": "Veiros Etz"}
+{"q": "rua capitão mousinho de albuquerque 55 veiros", "cat": "address-typed", "at": [-7.50545, 38.95259], "km": 0.3, "src": "register-held-out", "county": "Veiros"}
 {"q": "Rua 5 de Outubro 14, Estremoz", "cat": "address", "at": [-7.58826, 38.84227], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "rua 29 de julho 56 coimbra", "cat": "address-typed", "at": [-8.42859, 40.21558], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Guerra Junqueiro 94, Coimbra", "cat": "address", "at": [-8.42616, 40.21324], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
@@ -40,7 +40,7 @@
 {"q": "Rua Adelino Veiga 67, 3000-003 Coimbra, Portugal", "cat": "address-full", "at": [-8.43098, 40.20908], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "travessa brito capelo 10112 estremoz", "cat": "address-typed", "at": [-7.5881, 38.83998], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "Rua São João de Deus 28, 7100-451 Estremoz, Portugal", "cat": "address-full", "at": [-7.58608, 38.84773], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
-{"q": "rua estremoz 10 veiros etz", "cat": "address-typed", "at": [-7.50742, 38.95232], "km": 0.3, "src": "register-held-out", "county": "Veiros Etz"}
+{"q": "rua estremoz 10 veiros", "cat": "address-typed", "at": [-7.50742, 38.95232], "km": 0.3, "src": "register-held-out", "county": "Veiros"}
 {"q": "Rua 5 de Outubro 53, São Lourenço de Mamporcão", "cat": "address", "at": [-7.5466, 38.8878], "km": 0.3, "src": "register-held-out", "county": "São Lourenço de Mamporcão"}
 {"q": "Rua Pedreira 10, São Bento do Cortiço", "cat": "address", "at": [-7.56892, 38.92474], "km": 0.3, "src": "register-held-out", "county": "São Bento do Cortiço"}
 {"q": "Rua da Quinta da Misericórdia 33, 3000-279 Coimbra, Portugal", "cat": "address-full", "at": [-8.42952, 40.21891], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
@@ -50,7 +50,7 @@
 {"q": "Rua Gil Vicente 2D, 3000-202 Coimbra, Portugal", "cat": "address-full", "at": [-8.40805, 40.21307], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "rua gala 38 coimbra", "cat": "address-typed", "at": [-8.4307, 40.20987], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "rua doutor dias ferreira 47 coimbra", "cat": "address-typed", "at": [-8.42823, 40.21328], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
-{"q": "Rua Fronteira 16, 7100-695 Veiros Etz, Portugal", "cat": "address-full", "at": [-7.50902, 38.95899], "km": 0.3, "src": "register-held-out", "county": "Veiros Etz"}
+{"q": "Rua Fronteira 16, 7100-695 Veiros, Portugal", "cat": "address-full", "at": [-7.50902, 38.95899], "km": 0.3, "src": "register-held-out", "county": "Veiros"}
 {"q": "rua são cristóvão 2 coimbra", "cat": "address-typed", "at": [-8.42789, 40.20824], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "avenida d. afonso henriques 99 coimbra", "cat": "address-typed", "at": [-8.41378, 40.21097], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Direita 44, 7100-535 Estremoz, Portugal", "cat": "address-full", "at": [-7.59458, 38.84244], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
@@ -62,7 +62,7 @@
 {"q": "Rua Esteireiros 60, 3000-159 Coimbra, Portugal", "cat": "address-full", "at": [-8.43032, 40.20826], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "avenida d. afonso henriques 18 coimbra", "cat": "address-typed", "at": [-8.41468, 40.20809], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "rua peixeiro 3 estremoz", "cat": "address-typed", "at": [-7.59474, 38.84204], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
-{"q": "Rua São Maria 25, 7100-314 Évora Monte, Portugal", "cat": "address-full", "at": [-7.71626, 38.77114], "km": 0.3, "src": "register-held-out", "county": "Évora Monte"}
+{"q": "Rua Santa Maria 25, 7100-314 Évora Monte, Portugal", "cat": "address-full", "at": [-7.71626, 38.77114], "km": 0.3, "src": "register-held-out", "county": "Évora Monte"}
 {"q": "Avenida Fernão de Magalhães 448, 3000-173 Coimbra, Portugal", "cat": "address-full", "at": [-8.43446, 40.21463], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "rua gil vicente 14 coimbra", "cat": "address-typed", "at": [-8.40785, 40.21443], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Gomes Freire 77, Coimbra", "cat": "address", "at": [-8.41042, 40.21279], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
@@ -78,7 +78,7 @@
 {"q": "Rua Luis de Camões 119, Coimbra", "cat": "address", "at": [-8.40682, 40.21427], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "rua padre manuel da nobrega 93 coimbra", "cat": "address-typed", "at": [-8.41902, 40.216], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Calçada Espírito Santo 94, 3000-458 Coimbra, Portugal", "cat": "address-full", "at": [-8.40266, 40.22034], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
-{"q": "Bairro Carrascal 22, 7100-013 Arcos Etz, Portugal", "cat": "address-full", "at": [-7.51608, 38.8334], "km": 0.3, "src": "register-held-out", "county": "Arcos Etz"}
+{"q": "Bairro Carrascal 22, 7100-013 Arcos, Portugal", "cat": "address-full", "at": [-7.51608, 38.8334], "km": 0.3, "src": "register-held-out", "county": "Arcos"}
 {"q": "rua quebra costas 53 coimbra", "cat": "address-typed", "at": [-8.42814, 40.2089], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "avenida sa da bandeira 111 coimbra", "cat": "address-typed", "at": [-8.42117, 40.21064], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "rua doutor antónio jose de almeida 6 coimbra", "cat": "address-typed", "at": [-8.4278, 40.21407], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
@@ -94,19 +94,19 @@
 {"q": "Rua Serpa Pinto 114, Estremoz", "cat": "address", "at": [-7.59037, 38.8452], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "Rua Borges Carneiro 15, 3000-079 Coimbra, Portugal", "cat": "address-full", "at": [-8.42637, 40.20897], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "rua escola 44 coimbra", "cat": "address-typed", "at": [-8.42066, 40.22606], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
-{"q": "Rua Brig Correia Cardoso 112, 3000-083 Coimbra, Portugal", "cat": "address-full", "at": [-8.40144, 40.21743], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
+{"q": "Rua Brigadeiro Correia Cardoso 112, 3000-083 Coimbra, Portugal", "cat": "address-full", "at": [-8.40144, 40.21743], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "avenida doutor marques crespo 27 estremoz", "cat": "address-typed", "at": [-7.58442, 38.83902], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "Rua Infante D. Henrique 3, Coimbra", "cat": "address", "at": [-8.42834, 40.21394], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "rua jose pinto loureiro 20 coimbra", "cat": "address-typed", "at": [-8.41714, 40.21339], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Almeida 1, 7100-537 Estremoz, Portugal", "cat": "address-full", "at": [-7.58976, 38.84256], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "rua lavadouro 23 estremoz", "cat": "address-typed", "at": [-7.59208, 38.84344], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "Avenida Doutor Dias da Silva 154, Coimbra", "cat": "address", "at": [-8.408, 40.21538], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
-{"q": "rua capitão mousinho de albuquerque 69 veiros etz", "cat": "address-typed", "at": [-7.50516, 38.9524], "km": 0.3, "src": "register-held-out", "county": "Veiros Etz"}
+{"q": "rua capitão mousinho de albuquerque 69 veiros", "cat": "address-typed", "at": [-7.50516, 38.9524], "km": 0.3, "src": "register-held-out", "county": "Veiros"}
 {"q": "Rua Goncalo Velho 23, 7100-551 Estremoz, Portugal", "cat": "address-full", "at": [-7.59524, 38.84255], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "Rua Batalha do Ameixial 14, 7100-405 Santa Vitória do Ameixial, Portugal", "cat": "address-full", "at": [-7.67494, 38.89864], "km": 0.3, "src": "register-held-out", "county": "Santa Vitória do Ameixial"}
-{"q": "avenida barbadao 58 veiros etz", "cat": "address-typed", "at": [-7.50912, 38.95775], "km": 0.3, "src": "register-held-out", "county": "Veiros Etz"}
+{"q": "avenida barbadao 58 veiros", "cat": "address-typed", "at": [-7.50912, 38.95775], "km": 0.3, "src": "register-held-out", "county": "Veiros"}
 {"q": "Largo Conchada 8, 3000-118 Coimbra, Portugal", "cat": "address-full", "at": [-8.42877, 40.2143], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
-{"q": "bairro novo do lagar 8 arcos etz", "cat": "address-typed", "at": [-7.50732, 38.8311], "km": 0.3, "src": "register-held-out", "county": "Arcos Etz"}
+{"q": "bairro novo do lagar 8 arcos", "cat": "address-typed", "at": [-7.50732, 38.8311], "km": 0.3, "src": "register-held-out", "county": "Arcos"}
 {"q": "rossio marques de pombal 95 estremoz", "cat": "address-typed", "at": [-7.58656, 38.84161], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "Rua Gil Vicente 103, Coimbra", "cat": "address", "at": [-8.40829, 40.21108], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Adelino Veiga 33, 3000-003 Coimbra, Portugal", "cat": "address-full", "at": [-8.43027, 40.20929], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
@@ -134,10 +134,10 @@
 {"q": "Travessa Rua 1 de Maio 42, Estremoz", "cat": "address", "at": [-7.58734, 38.83503], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "Rua 1 de Maio 33/33A, Estremoz", "cat": "address", "at": [-7.58728, 38.83791], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "avenida doutor dias da silva 186 coimbra", "cat": "address-typed", "at": [-8.40827, 40.21501], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
-{"q": "Rua Sousa Maldonado 28, 7100-709 Veiros Etz, Portugal", "cat": "address-full", "at": [-7.50669, 38.95296], "km": 0.3, "src": "register-held-out", "county": "Veiros Etz"}
+{"q": "Rua Sousa Maldonado 28, 7100-709 Veiros, Portugal", "cat": "address-full", "at": [-7.50669, 38.95296], "km": 0.3, "src": "register-held-out", "county": "Veiros"}
 {"q": "Avenida Doutor Bissaya Barreto 85, Coimbra", "cat": "address", "at": [-8.41066, 40.21655], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua São Domingos 22B, Estremoz", "cat": "address", "at": [-7.5819, 38.84078], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
-{"q": "Rua São Teresa 5, Coimbra", "cat": "address", "at": [-8.41662, 40.20719], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
+{"q": "Rua Santa Teresa 5, Coimbra", "cat": "address", "at": [-8.41662, 40.20719], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua D. Afonso III 5, Estremoz", "cat": "address", "at": [-7.59358, 38.84278], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "rua estudos 1 coimbra", "cat": "address-typed", "at": [-8.41044, 40.21842], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "traseiras rua de são pedro 2 estremoz", "cat": "address-typed", "at": [-7.5891, 38.84624], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
@@ -166,7 +166,7 @@
 {"q": "rua d. manuel de bastos pina 25 coimbra", "cat": "address-typed", "at": [-8.42019, 40.2125], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Sobre Ripas 11, 3000-395 Coimbra, Portugal", "cat": "address-full", "at": [-8.42818, 40.20902], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Largo Terreiro do Loureiro 14, 7100-511 Estremoz, Portugal", "cat": "address-full", "at": [-7.59514, 38.84336], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
-{"q": "rua 5 de outubro 18 arcos etz", "cat": "address-typed", "at": [-7.51177, 38.83335], "km": 0.3, "src": "register-held-out", "county": "Arcos Etz"}
+{"q": "rua 5 de outubro 18 arcos", "cat": "address-typed", "at": [-7.51177, 38.83335], "km": 0.3, "src": "register-held-out", "county": "Arcos"}
 {"q": "beco anarda 11 coimbra", "cat": "address-typed", "at": [-8.42654, 40.2102], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Carvoeiros 5, Estremoz", "cat": "address", "at": [-7.58885, 38.84106], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "Rua Direita 36, 7100-535 Estremoz, Portugal", "cat": "address-full", "at": [-7.59442, 38.8424], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
@@ -174,7 +174,7 @@
 {"q": "Rua Pinheiro Chagas 34, 3000-333 Coimbra, Portugal", "cat": "address-full", "at": [-8.41333, 40.20974], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Avenida D. Afonso Henriques 117, Coimbra", "cat": "address", "at": [-8.41404, 40.2104], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Capitão Mousinho de Albuquerque 5149, Estremoz", "cat": "address", "at": [-7.58292, 38.84188], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
-{"q": "Rua Teles Matos 20, Arcos Etz", "cat": "address", "at": [-7.51089, 38.83494], "km": 0.3, "src": "register-held-out", "county": "Arcos Etz"}
+{"q": "Rua Teles Matos 20, Arcos", "cat": "address", "at": [-7.51089, 38.83494], "km": 0.3, "src": "register-held-out", "county": "Arcos"}
 {"q": "rua banhos 35 estremoz", "cat": "address-typed", "at": [-7.59022, 38.84292], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "Rua 1 de Maio 34FRACB, Estremoz", "cat": "address", "at": [-7.58735, 38.83551], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "Rua Guilherme Gomes Fernandes 28, 3000-209 Coimbra, Portugal", "cat": "address-full", "at": [-8.42892, 40.21575], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
@@ -182,16 +182,16 @@
 {"q": "rua padre manuel da nobrega 86 coimbra", "cat": "address-typed", "at": [-8.41888, 40.21632], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Casa Grande 10, São Bento do Cortiço", "cat": "address", "at": [-7.5767, 38.92759], "km": 0.3, "src": "register-held-out", "county": "São Bento do Cortiço"}
 {"q": "rua fonseca pinto 51 coimbra", "cat": "address-typed", "at": [-8.40919, 40.2215], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
-{"q": "rua coronel galhardo 54 veiros etz", "cat": "address-typed", "at": [-7.50594, 38.95276], "km": 0.3, "src": "register-held-out", "county": "Veiros Etz"}
+{"q": "rua coronel galhardo 54 veiros", "cat": "address-typed", "at": [-7.50594, 38.95276], "km": 0.3, "src": "register-held-out", "county": "Veiros"}
 {"q": "Rua Vicente Gomes 5, 7100-669 São Lourenço de Mamporcão, Portugal", "cat": "address-full", "at": [-7.54465, 38.89225], "km": 0.3, "src": "register-held-out", "county": "São Lourenço de Mamporcão"}
 {"q": "Rua Gil Vicente 33, 3000-203 Coimbra, Portugal", "cat": "address-full", "at": [-8.40804, 40.21462], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Paco do Conde 13, Coimbra", "cat": "address", "at": [-8.43054, 40.20961], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
-{"q": "Rua Paias 17, 7100-697 Veiros Etz, Portugal", "cat": "address-full", "at": [-7.50634, 38.95371], "km": 0.3, "src": "register-held-out", "county": "Veiros Etz"}
+{"q": "Rua Paias 17, 7100-697 Veiros, Portugal", "cat": "address-full", "at": [-7.50634, 38.95371], "km": 0.3, "src": "register-held-out", "county": "Veiros"}
 {"q": "travessa montarroio 55 coimbra", "cat": "address-typed", "at": [-8.42737, 40.21231], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "rua carmo 28 coimbra", "cat": "address-typed", "at": [-8.43094, 40.21254], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Travessa Rua de São Pedro 18-10-15, Estremoz", "cat": "address", "at": [-7.58967, 38.84545], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "venda ferrador 2 são domingos de ana loura", "cat": "address-typed", "at": [-7.4982, 38.86571], "km": 0.3, "src": "register-held-out", "county": "São Domingos de Ana Loura"}
-{"q": "avenida barbadao 97 veiros etz", "cat": "address-typed", "at": [-7.50784, 38.95966], "km": 0.3, "src": "register-held-out", "county": "Veiros Etz"}
+{"q": "avenida barbadao 97 veiros", "cat": "address-typed", "at": [-7.50784, 38.95966], "km": 0.3, "src": "register-held-out", "county": "Veiros"}
 {"q": "Rua Visconde de Montessao 52A, 3000-415 Coimbra, Portugal", "cat": "address-full", "at": [-8.40277, 40.21572], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Victor Cordon 36, 7100-560 Estremoz, Portugal", "cat": "address-full", "at": [-7.5841, 38.84137], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "rua herois do ultramar 28 são domingos de ana loura", "cat": "address-typed", "at": [-7.51732, 38.85187], "km": 0.3, "src": "register-held-out", "county": "São Domingos de Ana Loura"}
@@ -199,10 +199,10 @@
 {"q": "Largo Romal 17, Coimbra", "cat": "address", "at": [-8.42986, 40.20847], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "rua são francisco xavier 17 estremoz", "cat": "address-typed", "at": [-7.58051, 38.84083], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "rua couraca de lisboa 63 coimbra", "cat": "address-typed", "at": [-8.42686, 40.20652], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
-{"q": "Rua Outeiro 17, Veiros Etz", "cat": "address", "at": [-7.5044, 38.95288], "km": 0.3, "src": "register-held-out", "county": "Veiros Etz"}
+{"q": "Rua Outeiro 17, Veiros", "cat": "address", "at": [-7.5044, 38.95288], "km": 0.3, "src": "register-held-out", "county": "Veiros"}
 {"q": "rua ferreira borges 68 coimbra", "cat": "address-typed", "at": [-8.42918, 40.20857], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "rua banhos 24 estremoz", "cat": "address-typed", "at": [-7.58994, 38.84283], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
-{"q": "rua outeiro 3 veiros etz", "cat": "address-typed", "at": [-7.50487, 38.95313], "km": 0.3, "src": "register-held-out", "county": "Veiros Etz"}
+{"q": "rua outeiro 3 veiros", "cat": "address-typed", "at": [-7.50487, 38.95313], "km": 0.3, "src": "register-held-out", "county": "Veiros"}
 {"q": "rua tomar 3 coimbra", "cat": "address-typed", "at": [-8.41929, 40.20719], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Almeida 33, 7100-537 Estremoz, Portugal", "cat": "address-full", "at": [-7.58923, 38.84281], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "Rua Machado de Castro 14, Coimbra", "cat": "address", "at": [-8.41853, 40.2135], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
@@ -220,7 +220,7 @@
 {"q": "Rua Doutor António Jose de Almeida 10, 3000-040 Coimbra, Portugal", "cat": "address-full", "at": [-8.42767, 40.21402], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Meiras 11-13-15, 7100-532 Estremoz, Portugal", "cat": "address-full", "at": [-7.58804, 38.84126], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "rua gil vicente 56 coimbra", "cat": "address-typed", "at": [-8.40712, 40.21046], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
-{"q": "Praça 1 de Maio 15, 7100-019 Arcos Etz, Portugal", "cat": "address-full", "at": [-7.51158, 38.83583], "km": 0.3, "src": "register-held-out", "county": "Arcos Etz"}
+{"q": "Praça 1 de Maio 15, 7100-019 Arcos, Portugal", "cat": "address-full", "at": [-7.51158, 38.83583], "km": 0.3, "src": "register-held-out", "county": "Arcos"}
 {"q": "rua almeida 15 estremoz", "cat": "address-typed", "at": [-7.58945, 38.84273], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "Rua Ferreira Borges 103, 3000-179 Coimbra, Portugal", "cat": "address-full", "at": [-8.42898, 40.20846], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Alfredo Lopes Xisto 4, Coimbra", "cat": "address", "at": [-8.40666, 40.22236], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
@@ -233,20 +233,20 @@
 {"q": "Rua Capitão Luis Gonzaga 17, Coimbra", "cat": "address", "at": [-8.40631, 40.2169], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "rua padre manuel da nobrega 92 coimbra", "cat": "address-typed", "at": [-8.41906, 40.21628], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Jose Maria de Abreu 19, 3000-234 Coimbra, Portugal", "cat": "address-full", "at": [-8.40828, 40.22112], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
-{"q": "Rua Estação 63, 7100-011 Arcos Etz, Portugal", "cat": "address-full", "at": [-7.51975, 38.82992], "km": 0.3, "src": "register-held-out", "county": "Arcos Etz"}
+{"q": "Rua Estação 63, 7100-011 Arcos, Portugal", "cat": "address-full", "at": [-7.51975, 38.82992], "km": 0.3, "src": "register-held-out", "county": "Arcos"}
 {"q": "Rua Narciso Ribeiro 15, 7100-554 Estremoz, Portugal", "cat": "address-full", "at": [-7.59081, 38.84323], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "largo santa catarina 10 estremoz", "cat": "address-typed", "at": [-7.58785, 38.84671], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
-{"q": "Largo Colmeal 10, Arcos Etz", "cat": "address", "at": [-7.50955, 38.83346], "km": 0.3, "src": "register-held-out", "county": "Arcos Etz"}
+{"q": "Largo Colmeal 10, Arcos", "cat": "address", "at": [-7.50955, 38.83346], "km": 0.3, "src": "register-held-out", "county": "Arcos"}
 {"q": "Rua Doutor António Saraiva 12, São Lourenço de Mamporcão", "cat": "address", "at": [-7.54385, 38.89129], "km": 0.3, "src": "register-held-out", "county": "São Lourenço de Mamporcão"}
 {"q": "Rua Doutor Alexandre da Silva 1, Coimbra", "cat": "address", "at": [-8.42716, 40.21604], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
-{"q": "bairro carrascal 27a arcos etz", "cat": "address-typed", "at": [-7.51647, 38.83305], "km": 0.3, "src": "register-held-out", "county": "Arcos Etz"}
+{"q": "bairro carrascal 27a arcos", "cat": "address-typed", "at": [-7.51647, 38.83305], "km": 0.3, "src": "register-held-out", "county": "Arcos"}
 {"q": "Rua Doutor Henriques Seco 33, Coimbra", "cat": "address", "at": [-8.41267, 40.20938], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "rua doutor antonio jose almeida 101 coimbra", "cat": "address-typed", "at": [-8.42273, 40.21321], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "rua professor joaquim peres 4 estremoz", "cat": "address-typed", "at": [-7.59201, 38.84849], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "Rua Machado de Castro 4, 3000-254 Coimbra, Portugal", "cat": "address-full", "at": [-8.41905, 40.21291], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "rua 5 de outubro 2 são lourenço de mamporcão", "cat": "address-typed", "at": [-7.54575, 38.89022], "km": 0.3, "src": "register-held-out", "county": "São Lourenço de Mamporcão"}
-{"q": "Rua Jose Lucio Silva Cardoso 15, Arcos Etz", "cat": "address", "at": [-7.50854, 38.83285], "km": 0.3, "src": "register-held-out", "county": "Arcos Etz"}
-{"q": "Rua Brig Correia Cardoso 340, Coimbra", "cat": "address", "at": [-8.39686, 40.21568], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
+{"q": "Rua Jose Lucio Silva Cardoso 15, Arcos", "cat": "address", "at": [-7.50854, 38.83285], "km": 0.3, "src": "register-held-out", "county": "Arcos"}
+{"q": "Rua Brigadeiro Correia Cardoso 340, Coimbra", "cat": "address", "at": [-8.39686, 40.21568], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Doutor António Jose de Almeida 84, Coimbra", "cat": "address", "at": [-8.42295, 40.21303], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Nicolau Chanterenne 205, 3000-293 Coimbra, Portugal", "cat": "address-full", "at": [-8.41949, 40.21423], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "rua cruz vermelha 3 estremoz", "cat": "address-typed", "at": [-7.58943, 38.84208], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
@@ -270,7 +270,7 @@
 {"q": "Rua Professor Egas Moniz 11, Estremoz", "cat": "address", "at": [-7.58763, 38.84873], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "Rua Nova 8, São Lourenço de Mamporcão", "cat": "address", "at": [-7.54749, 38.89339], "km": 0.3, "src": "register-held-out", "county": "São Lourenço de Mamporcão"}
 {"q": "Rua Cega 14, 7100-523 Estremoz, Portugal", "cat": "address-full", "at": [-7.58749, 38.84118], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
-{"q": "rua jose lucio da silva cardoso 31 arcos etz", "cat": "address-typed", "at": [-7.50794, 38.83245], "km": 0.3, "src": "register-held-out", "county": "Arcos Etz"}
+{"q": "rua jose lucio da silva cardoso 31 arcos", "cat": "address-typed", "at": [-7.50794, 38.83245], "km": 0.3, "src": "register-held-out", "county": "Arcos"}
 {"q": "Rua Gil Vicente 3, Coimbra", "cat": "address", "at": [-8.40855, 40.21283], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Avenida Doutor Marques Crespo 22A, 7100-101 Estremoz, Portugal", "cat": "address-full", "at": [-7.58226, 38.83763], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "Rua General Humberto Delgado 35, 7100-666 São Lourenço de Mamporcão, Portugal", "cat": "address-full", "at": [-7.54614, 38.89119], "km": 0.3, "src": "register-held-out", "county": "São Lourenço de Mamporcão"}
@@ -279,20 +279,20 @@
 {"q": "avenida doutor marnoco sousa 20 coimbra", "cat": "address-typed", "at": [-8.41694, 40.20444], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "avenida emídio navarro 81 coimbra", "cat": "address-typed", "at": [-8.4261, 40.20475], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Conde Vila Flor 13, Santa Vitória do Ameixial", "cat": "address", "at": [-7.67677, 38.89816], "km": 0.3, "src": "register-held-out", "county": "Santa Vitória do Ameixial"}
-{"q": "Rua Coronel Galhardo 91, 7100-692 Veiros Etz, Portugal", "cat": "address-full", "at": [-7.5066, 38.9523], "km": 0.3, "src": "register-held-out", "county": "Veiros Etz"}
+{"q": "Rua Coronel Galhardo 91, 7100-692 Veiros, Portugal", "cat": "address-full", "at": [-7.5066, 38.9523], "km": 0.3, "src": "register-held-out", "county": "Veiros"}
 {"q": "rua almeida 52 estremoz", "cat": "address-typed", "at": [-7.58919, 38.84288], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "rua alegria 152 coimbra", "cat": "address-typed", "at": [-8.42531, 40.20448], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "rua louça 26 coimbra", "cat": "address-typed", "at": [-8.4297, 40.2107], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Campainha 12, Estremoz", "cat": "address", "at": [-7.5893, 38.84185], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
-{"q": "Rua Jose Lucio da Silva Cardoso 1, Arcos Etz", "cat": "address", "at": [-7.50946, 38.83384], "km": 0.3, "src": "register-held-out", "county": "Arcos Etz"}
+{"q": "Rua Jose Lucio da Silva Cardoso 1, Arcos", "cat": "address", "at": [-7.50946, 38.83384], "km": 0.3, "src": "register-held-out", "county": "Arcos"}
 {"q": "Rua Porta da Lage 19, Estremoz", "cat": "address", "at": [-7.5938, 38.84302], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "Avenida Santo Antonio 37, 7100-106 Estremoz, Portugal", "cat": "address-full", "at": [-7.58234, 38.83979], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "rua jose alberto dos reis 98 coimbra", "cat": "address-typed", "at": [-8.40808, 40.218], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
-{"q": "Rua Capitão Mousinho de Albuquerque 36, Veiros Etz", "cat": "address", "at": [-7.50565, 38.95279], "km": 0.3, "src": "register-held-out", "county": "Veiros Etz"}
+{"q": "Rua Capitão Mousinho de Albuquerque 36, Veiros", "cat": "address", "at": [-7.50565, 38.95279], "km": 0.3, "src": "register-held-out", "county": "Veiros"}
 {"q": "rua nova 3 estremoz", "cat": "address-typed", "at": [-7.59072, 38.84116], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
 {"q": "Rua Antero de Quental 208, Coimbra", "cat": "address", "at": [-8.42155, 40.21156], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Banhos 31, Estremoz", "cat": "address", "at": [-7.59014, 38.84291], "km": 0.3, "src": "register-held-out", "county": "Estremoz"}
-{"q": "Largo 25 Abril 23, Arcos Etz", "cat": "address", "at": [-7.51189, 38.83834], "km": 0.3, "src": "register-held-out", "county": "Arcos Etz"}
+{"q": "Largo 25 Abril 23, Arcos", "cat": "address", "at": [-7.51189, 38.83834], "km": 0.3, "src": "register-held-out", "county": "Arcos"}
 {"q": "Urbanização Quinta da Maozinha 3, Coimbra", "cat": "address", "at": [-8.4053, 40.21324], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Rua Doutor Antonio Jose Almeida 255, Coimbra", "cat": "address", "at": [-8.41623, 40.21279], "km": 0.3, "src": "register-held-out", "county": "Coimbra"}
 {"q": "Faro", "cat": "town-bare", "at": [-7.92716, 37.01869], "km": 6.0, "src": "geonames", "top": 5}

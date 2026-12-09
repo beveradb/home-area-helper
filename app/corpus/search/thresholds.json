@@ -759,5 +759,14 @@
     "town-bare": 0.95,
     "village-bare": 0.96,
     "postcode": 0.97
+  },
+  "pt": {
+    "all": 0.91,
+    "address-full": 0.9,
+    "address": 0.88,
+    "address-typed": 0.91,
+    "town-bare": 0.92,
+    "village-bare": 0.91,
+    "postcode": 0.97
   }
 }
