@@ -241,8 +241,8 @@ def feeds() -> list[Feed]:
 FLATFOX_SEARCH = "https://flatfox.ch/en/search/?east={east}&north={north}&south={south}&west={west}"
 PORTALS: list[str] = []
 HOME_LINKS = [
-    {"name": "Flatfox: homes to rent", "url": FLATFOX_SEARCH + "&offer_type=RENT", "shape": "box"},
-    {"name": "Flatfox: homes for sale", "url": FLATFOX_SEARCH + "&offer_type=SALE", "shape": "box"},
+    {"name": "Flatfox: homes to rent", "url": FLATFOX_SEARCH + "&offerType=RENT", "shape": "box"},
+    {"name": "Flatfox: homes for sale", "url": FLATFOX_SEARCH + "&offerType=SALE", "shape": "box"},
 ]
 LISTINGS = {"url": "https://listings.homearea.info", "channels": ["rent", "buy"], "source": "flatfox"}
 
