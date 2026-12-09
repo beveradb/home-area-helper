@@ -53,7 +53,8 @@ export function RegionStep() {
   const changing = useApp((s) => s.regionAsk?.from === "change");
   const hover = useApp((s) => s.regionHover);
   // on a first visit the pitch above this card has already said what the site is for
-  const intro = useApp((s) => s.intro && s.wizard.active);
+  // within the questions the pitch above has said what the site is for
+  const inQuestions = useApp((s) => s.wizard.active);
   const setLevel = useApp((s) => s.setRegionLevel);
   const wanted = useApp((s) => s.regionLevel);
   // a country's regions, if it has any here (a level with none shows the countries)
@@ -135,7 +136,7 @@ export function RegionStep() {
       ) : level ? (
         <p className="lede">We have maps of these {COUNTRIES[level].part}s so far.</p>
       ) : (
-        <p className="lede">{intro ? "We have maps for these places so far." : "Choose where you’re house-hunting. We have maps for these places so far."}</p>
+        <p className="lede">{inQuestions ? "We have maps for these places so far." : "Choose where you’re house-hunting. We have maps for these places so far."}</p>
       )}
       {level && (
         <button className="back-countries" onClick={(e) => go(null, e.detail === 0)}>

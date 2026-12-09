@@ -47,7 +47,7 @@ test.describe("first visit", () => {
     await expect(question(page)).toHaveCount(0);
   });
 
-  test("says what the site is and who it's for, until an answer has been seen", async ({ page }) => {
+  test("says what the site is and who it's for on the first screen, every time", async ({ page }) => {
     const pitch = page.getByRole("heading", { name: "Looking for a place to rent or buy? Find the right area first." });
     await page.goto("/");
     await expect(pitch).toBeVisible();
@@ -57,19 +57,20 @@ test.describe("first visit", () => {
     await page.getByRole("button", { name: "How this works" }).click();
     await expect(page.getByRole("dialog")).toContainText("Home Area Helper is for anyone looking for a place to rent or buy");
     await page.getByRole("dialog").getByRole("button", { name: "Done" }).click();
-    // the question is on the same screen: choosing a region needs no extra press, and the pitch stays for the next question
+    // a country chosen: the next question keeps How it works, and the pitch has made its point
     await page.locator(".option").nth(0).click();
     await expect(firstOfThree(page)).toBeVisible();
-    await expect(pitch).toBeVisible();
-    // a question later it is gone
-    await firstOfThree(page).click();
     await expect(pitch).toHaveCount(0);
-    // and once an answer has been seen, it doesn't come back
+    await expect(page.getByRole("region", { name: "How it works" })).toBeVisible();
+    // a question later How it works is gone too
+    await firstOfThree(page).click();
+    await expect(page.getByRole("region", { name: "How it works" })).toHaveCount(0);
+    // after an answer has been seen, the site's address still opens on the same first screen
     await page.goto(`/${OLD_GB_LINK}`);
     await expect(answer(page)).toBeVisible();
     await page.goto("/gb");
     await expect(firstOfThree(page)).toBeVisible();
-    await expect(pitch).toHaveCount(0);
+    await expect(pitch).toBeVisible();
   });
 
   test("on a desktop the map pane shows where there are maps: countries, then a country's states", async ({ page }) => {
@@ -159,9 +160,8 @@ test.describe("first visit", () => {
     await page.goto("/");
     await page.locator(".option").nth(0).click();
     await firstOfThree(page).click();
-    await page.evaluate(() => localStorage.setItem("homearea.introSeen", "1"));
     await page.goto("/gb");
-    await expect(page.locator(".pitch")).toHaveCount(0);
+    await expect(page.locator(".pitch")).toBeVisible(); // the first screen always says what the site is
     await page.getByRole("button", { name: "How this works" }).click();
     await page.getByRole("button", { name: "Clear and start again" }).click();
     await page.getByRole("button", { name: "Clear everything" }).click();
