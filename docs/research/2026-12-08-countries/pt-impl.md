@@ -58,3 +58,12 @@ postal service's three-letter municipality codes dropped from localities ("Veiro
 - Rede Expressos, the north's and centre's regional buses, Porto's UNIR and Coimbra's SMTUC have no
   open feed in the catalogue.
 - Imovirtual on the map (its list has no coordinates); Idealista.pt (DataDome).
+
+## Runs and publish
+
+- Validated build: `20261209-193926-6d4e` (the corpus and floors come from it).
+- Published: `20261209-195245-66fe` (the same commit's build again, with `HAH_TRANSIT_DATE`, then
+  `hah publish pt --no-live-checks --version 2026-12-09`); live as `pt/2026-12-09`. Its Cloudflare
+  cache purge failed ("Authentication error"); `regions.json` already listed `pt` afterwards.
+- Against live data: the corpus scores the same (95% first right) and the seven named searches pass.
+- The listings service needs a deploy (Casa Sapo adapter, `pt` region) before "Show homes" works.
