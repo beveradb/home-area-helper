@@ -2,7 +2,7 @@ import type { RegionManifest } from "@homearea/engine";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, test, vi } from "vitest";
-import { COMING_SOON, HOW_IT_WORKS, INTRO_SEEN_KEY, introSeen, PITCH } from "../intro";
+import { COMING_SOON, HOW_IT_WORKS, PITCH } from "../intro";
 import { useApp } from "../state/store";
 import { newTarget, noFilters } from "../state/types";
 import { AboutSheet } from "./InfoSheet";
@@ -38,12 +38,11 @@ beforeEach(() => {
     result: null,
     view: "search",
     wizard: { active: true, step: 1, kind: null },
-    intro: true,
     sheet: null,
   });
 });
 
-describe("what the site is, on a first visit", () => {
+describe("what the site is, on the first screen every time", () => {
   test("the first question comes with who it's for, how it works and what's coming", () => {
     render(<StepFlow manifest={manifest} />);
     expect(pitch()).toBeInTheDocument();
@@ -79,25 +78,37 @@ describe("what the site is, on a first visit", () => {
     expect(screen.queryByRole("region", { name: "How it works" })).not.toBeInTheDocument();
   });
 
-  test("once an answer has been seen it never shows again: not after Start again, not next visit", () => {
-    expect(introSeen()).toBe(false);
+  test("it shows again after an answer, after Start again, and after opening a search: the first screen is always the same", async () => {
     useApp.getState().finishWizard();
-    expect(useApp.getState().intro).toBe(false);
-    expect(localStorage.getItem(INTRO_SEEN_KEY)).toBe("1");
+    useApp.getState().clear();
+    const { unmount } = render(<StepFlow manifest={manifest} />);
+    expect(pitch()).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "How it works" })).toBeInTheDocument();
+    unmount();
+    await useApp.getState().load({ targets: [newTarget({ id: "a", label: "Station", at: [-0.25, 52.575], modes: { walk: 10 } })], combine: "all", filters: noFilters(), area: null, prefs: { channel: "rent", propertyType: "any" } });
     useApp.getState().clear();
     render(<StepFlow manifest={manifest} />);
+    expect(pitch()).toBeInTheDocument();
+    expect(localStorage.getItem("homearea.introSeen")).toBeNull(); // nothing remembers having seen it
+  });
+
+  test("once a country is chosen, step 1 keeps How it works but drops the pitch: it would say the same twice", () => {
+    useApp.setState({ wizard: { active: true, step: 1, kind: null, region: true } });
+    render(<StepFlow manifest={manifest} />);
     expect(pitch()).not.toBeInTheDocument();
-    expect(screen.getByText(/Nothing you enter leaves your browser/)).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "How it works" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Coming soon" })).toBeInTheDocument();
   });
 
-  test("opening a search (a shared link, a saved one, the example) counts as seeing an answer", async () => {
-    await useApp.getState().load({ targets: [newTarget({ id: "a", label: "Station", at: [-0.25, 52.575], modes: { walk: 10 } })], combine: "all", filters: noFilters(), area: null, prefs: { channel: "rent", propertyType: "any" } });
-    expect(useApp.getState().intro).toBe(false);
-    expect(introSeen()).toBe(true);
+  test("asked again after Start again, the region question has the pitch above it, as on a first visit", () => {
+    useApp.setState({ regions, regionAsk: { from: "change", view: "search" }, wizard: { active: true, step: 1, kind: null, region: true } });
+    render(<StepFlow manifest={manifest} />);
+    expect(pitch()).toBeInTheDocument();
+    expect(screen.getByText("We have maps for these places so far.")).toBeInTheDocument();
   });
 
-  test("changing region later asks the plain question, without the pitch's shorter lede", () => {
-    useApp.setState({ intro: false, regions, regionAsk: { from: "first", view: "search" } });
+  test("changing region from the answer asks the plain question, with its own fuller lede", () => {
+    useApp.setState({ regions, regionAsk: { from: "change", view: "areas" }, wizard: { active: false, step: 1, kind: "one" } });
     render(<RegionStep />);
     expect(screen.getByText("Choose where you’re house-hunting. We have maps for these places so far.")).toBeInTheDocument();
   });
